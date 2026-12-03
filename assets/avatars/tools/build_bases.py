@@ -94,6 +94,7 @@ ANIMALS["cat-tuxedo"] = ("Tuxedo cat", cat(
     coat="#3d465e", light="#fffaf2", inner="#f7b7a8", iris="#ffc94d", muzzle=False, chest=False,
     head_marks='<path d="M120 88C114 108 92 120 86 140C90 160 106 170 120 170C134 170 150 160 154 140C148 120 126 108 120 88Z" fill="#fffaf2" stroke="none"/>',
     body_marks='<path d="M92 150H148C152 190 150 220 144 244H96C90 220 88 190 92 150Z" fill="#fffaf2" stroke="none"/>'))
+ANIMALS["cat-tuxedo"][1]["paw"] = "#fffaf2"  # white mittens
 
 ANIMALS["cat-calico"] = ("Calico cat", cat(
     coat="#fffaf2", light="#fffaf2", inner="#f7b7a8", iris="#8fca7a", ear_l="#f3a556", ear_r="#3d465e",
@@ -104,9 +105,9 @@ ANIMALS["cat-calico"] = ("Calico cat", cat(
                '<path d="M200 250C198 222 190 204 176 192C160 206 158 232 162 250Z" fill="#f3a556" stroke="none"/>'))
 
 ANIMALS["cat-siamese"] = ("Siamese cat", cat(
-    coat="#f6e7cf", light="#f6e7cf", inner="#a47a63", iris="#6fa8e8", nose="#5a3d33",
+    coat="#f6e7cf", light="#f6e7cf", inner="#a87453", iris="#6fa8e8", nose="#4a3340",
     ear_l="#7a5646", ear_r="#7a5646", muzzle=False, chest=False,
-    head_marks='<path d="M120 90C110 104 96 112 92 130C90 152 106 172 120 172C134 172 150 152 148 130C144 112 130 104 120 90Z" fill="#8a6450" stroke="none"/>'))
+    head_marks='<path d="M120 90C110 104 96 112 92 130C90 152 106 172 120 172C134 172 150 152 148 130C144 112 130 104 120 90Z" fill="#7a5646" stroke="none"/>'))
 ANIMALS["cat-siamese"][1]["paw"] = "#7a5646"
 
 # ---- dogs -------------------------------------------------------------------------------------
@@ -119,9 +120,9 @@ ANIMALS["dog-beagle"] = ("Beagle", dict(
     front=mirror(f'<path d="{EAR_FLOPPY}" fill="#8a5536"/>'), paw="#fff1dc"))
 
 ANIMALS["dog-quiltro"] = ("Scruffy grey mixed-breed dog", dict(
-    back=f'<path d="{EAR_POINTED}" fill="#737b91"/><path d="{EAR_POINTED_INNER}" fill="#5d6478" stroke="none"/>',
+    back=f'<path d="{EAR_POINTED}" fill="#737b91"/><path d="{EAR_POINTED_INNER}" fill="#a4abbc" stroke="none"/>',
     coat="#a4abbc", body_marks=CHEST.format(c="#fff1dc"),
-    head_marks='<path d="M150 40H200V112C176 116 156 96 150 40Z" fill="#737b91" stroke="none"/>',
+    head_marks='<ellipse cx="92" cy="104" rx="23" ry="26" fill="#8790a6" stroke="none" transform="rotate(-12 92 104)"/>',
     face=dog_face("#fff1dc"),
     front=f'<g transform="matrix(-1 0 0 1 240 0)"><path d="{EAR_FLOPPY}" fill="#737b91"/></g>'
           '<path d="M104 53q2-16 13-6q6-13 15 0q9-4 6 8" fill="#a4abbc"/>',

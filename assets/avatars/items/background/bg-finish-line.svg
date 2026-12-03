@@ -9,6 +9,5 @@
 <g clip-path="url(#bg-finish-line-clip)">
 <rect width="240" height="240" fill="#eef1f8"/>
 <rect width="240" height="240" fill="url(#bg-finish-line-check)"/>
-<path d="M0 0h240v14H0zM0 226h240v14H0z" fill="#ff6b4a"/>
 </g>
 </svg>

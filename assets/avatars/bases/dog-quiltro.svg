@@ -11,7 +11,7 @@
 <g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
 <!-- behind the head: ears, whiskers -->
 <path d="M56 100L51 36Q50 27 58 31L110 58Z" fill="#737b91"/>
-<path d="M63 86L60 46L90 62Z" fill="#5d6478" stroke="none"/>
+<path d="M63 86L60 46L90 62Z" fill="#a4abbc" stroke="none"/>
 <!-- body -->
 <path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z" fill="#a4abbc" stroke="none"/>
 <g clip-path="url(#dog-quiltro-body)">
@@ -21,7 +21,7 @@
 <!-- head -->
 <path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z" fill="#a4abbc" stroke="none"/>
 <g clip-path="url(#dog-quiltro-head)">
-<path d="M150 40H200V112C176 116 156 96 150 40Z" fill="#737b91" stroke="none"/>
+<ellipse cx="92" cy="104" rx="23" ry="26" fill="#8790a6" stroke="none" transform="rotate(-12 92 104)"/>
 </g>
 <path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
 <!-- in front of the head: floppy ears, tufts -->
