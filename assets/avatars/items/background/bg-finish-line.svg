@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Chequered finish line</title>
+<defs>
+<clipPath id="bg-finish-line-clip"><rect width="240" height="240" rx="52"/></clipPath>
+<pattern id="bg-finish-line-check" width="80" height="80" patternUnits="userSpaceOnUse">
+<path d="M0 0h40v40H0zM40 40h40v40H40z" fill="#c5cde3"/>
+</pattern>
+</defs>
+<g clip-path="url(#bg-finish-line-clip)">
+<rect width="240" height="240" fill="#eef1f8"/>
+<rect width="240" height="240" fill="url(#bg-finish-line-check)"/>
+<path d="M0 0h240v14H0zM0 226h240v14H0z" fill="#ff6b4a"/>
+</g>
+</svg>

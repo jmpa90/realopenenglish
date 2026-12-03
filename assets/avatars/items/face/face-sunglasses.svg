@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Sunglasses</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M76 98L54 96M164 98L186 96"/>
+<path d="M74 96H118V108C118 122 108 127 96 127C84 127 74 122 74 108Z" fill="#2f3d6e"/>
+<path d="M122 96H166V108C166 122 156 127 144 127C132 127 122 122 122 108Z" fill="#2f3d6e"/>
+<path d="M118 99h4"/>
+<path d="M82 103l8 0M130 103l8 0" stroke="#fffaf2" stroke-width="3"/>
+</g>
+</svg>

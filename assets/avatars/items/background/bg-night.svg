@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Night sky with moon and stars</title>
+<defs>
+<clipPath id="bg-night-clip"><rect width="240" height="240" rx="52"/></clipPath>
+</defs>
+<g clip-path="url(#bg-night-clip)">
+<rect width="240" height="240" fill="#2b3766"/>
+<circle cx="190" cy="52" r="20" fill="#ffc94d"/>
+<circle cx="181" cy="46" r="18" fill="#2b3766"/>
+<g fill="#fffaf2">
+<circle cx="34" cy="40" r="3"/><circle cx="70" cy="22" r="2"/><circle cx="24" cy="96" r="2"/>
+<circle cx="214" cy="110" r="3"/><circle cx="150" cy="24" r="2"/><circle cx="222" cy="170" r="2"/>
+<circle cx="18" cy="160" r="3"/><circle cx="30" cy="212" r="2"/><circle cx="206" cy="212" r="2.5"/>
+</g>
+<path d="M40 128l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM206 138l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffc94d"/>
+</g>
+</svg>

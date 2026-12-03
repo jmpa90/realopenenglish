@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Striped scarf</title>
+<defs>
+<pattern id="neck-scarf-striped-stripes" width="24" height="24" patternUnits="userSpaceOnUse">
+<rect width="24" height="24" fill="#fffaf2"/>
+<rect width="12" height="24" fill="#3557e0"/>
+</pattern>
+</defs>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M90 180L82 226H108L112 184Z" fill="url(#neck-scarf-striped-stripes)"/>
+<path d="M88 226v8M95 226v8M102 226v8" stroke-width="3"/>
+<path d="M66 152Q120 184 174 152L178 174Q120 208 62 174Z" fill="url(#neck-scarf-striped-stripes)"/>
+</g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Necktie</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M94 166L120 180L104 196Z" fill="#fffaf2"/>
+<path d="M146 166L120 180L136 196Z" fill="#fffaf2"/>
+<path d="M115 192L108 232L120 244L132 232L125 192Z" fill="#2f3d6e"/>
+<path d="M113 212l14-6M111 226l18-7" stroke="#ff6b4a" stroke-width="3"/>
+<path d="M112 178H128L125 192H115Z" fill="#2f3d6e"/>
+</g>
+</svg>

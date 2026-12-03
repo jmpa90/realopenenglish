@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Party hat</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M90 68L120 8L150 68Q120 58 90 68Z" fill="#ffc94d"/>
+<circle cx="120" cy="36" r="4" fill="#3557e0" stroke="none"/>
+<circle cx="109" cy="54" r="4" fill="#ff6b4a" stroke="none"/>
+<circle cx="131" cy="52" r="4" fill="#1f9d6b" stroke="none"/>
+<circle cx="120" cy="10" r="8" fill="#ff6b4a"/>
+</g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Wool beanie</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 72C70 26 170 26 170 72Z" fill="#1f9d6b"/>
+<circle cx="120" cy="30" r="11" fill="#fffaf2"/>
+<path d="M64 64Q120 48 176 64V82Q120 66 64 82Z" fill="#fffaf2"/>
+<path d="M84 61v15M102 57v15M120 56v15M138 57v15M156 61v15" stroke-width="3"/>
+</g>
+</svg>
