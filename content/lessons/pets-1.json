@@ -91,8 +91,8 @@
         {"id": "fan", "type": "choice", "ask_es": "¿Cuál te describe mejor?", "options": [{"en": "a cat person", "es": "amante de los gatos", "say": "a kat PER-son"}, {"en": "a dog person", "es": "amante de los perros", "say": "a dog PER-son"}, {"en": "an animal lover", "es": "amante de los animales", "say": "an A-ni-mal LA-ver"}]}
       ],
       "phrases": [
-        {"id": "p2", "en": "I love {pet} a lot.", "es": "Quiero mucho a {pet}.", "say": "ai lav {pet} a lat"},
-        {"id": "p3", "en": "My favorite animal is {petname}.", "es": "Mi animal favorito es {petname}.", "say": "mai FEI-vrit A-ni-mal is {petname}"},
+        {"id": "p2", "en": "My favorite animal is {pet}.", "es": "Mi animal favorito es {pet}.", "say": "mai FEI-vrit A-ni-mal is {pet}"},
+        {"id": "p3", "en": "I love {petname} a lot.", "es": "Quiero mucho a {petname}.", "say": "ai lav {petname} a lat"},
         {"id": "p4", "en": "I think of {petname} a lot.", "es": "Pienso mucho en {petname}.", "say": "ai zink ov {petname} a lat"}
       ],
       "words": [
@@ -109,7 +109,7 @@
         "id": "subject-i",
         "title_es": "En inglés siempre se dice I",
         "text_es": "En español decimos «Quiero» o «Pienso» y ya se entiende quién. En inglés hay que decirlo siempre: «Quiero» es «I love» y «Pienso» es «I think». La palabra I (yo) va adelante y se escribe siempre con mayúscula.",
-        "phrases": ["p2", "p4"]
+        "phrases": ["p3", "p4"]
       },
       "sound": {
         "id": "v",
@@ -122,15 +122,15 @@
       },
       "exercises": [
         {"type": "choose_meaning", "phrase": "p1"},
-        {"type": "fill_gap", "phrase": "p2", "gap": "lot", "options": ["lot", "is", "of"]},
+        {"type": "fill_gap", "phrase": "p2", "gap": "favorite", "options": ["favorite", "think", "of"]},
         {"type": "order_words", "phrase": "p3"},
         {"type": "choose_phrase", "phrase": "p4"},
         {"type": "fill_gap", "phrase": "p1", "gap": "love", "options": ["love", "think", "is"]},
         {"type": "choose_meaning", "phrase": "p5"}
       ],
       "dialogue": [
-        {"id": "q2", "en": "What animal do you love?", "es": "¿A qué animal quieres mucho?", "say": "uat A-ni-mal du iu lav", "answer": "p2", "keywords": ["love"]},
-        {"id": "q3", "en": "Who's your favorite animal?", "es": "¿Cuál es tu animal favorito?", "say": "jus ior FEI-vrit A-ni-mal", "answer": "p3", "keywords": ["favorite", "animal"]}
+        {"id": "q2", "en": "What's your favorite animal?", "es": "¿Cuál es tu animal favorito?", "say": "uats ior FEI-vrit A-ni-mal", "answer": "p2", "keywords": ["favorite", "animal"]},
+        {"id": "q3", "en": "Do you love {petname}?", "es": "¿Quieres mucho a {petname}?", "say": "du iu lav {petname}", "answer": "p3", "keywords": ["love"]}
       ]
     }
   }
