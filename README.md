@@ -10,10 +10,10 @@ Current state: static proof of concept (`index.html`). Open it in a browser; sig
 - `backend/app.py`: login (Google) and profile API, a single Lambda. Tests: `cd backend && python3 -m unittest test_app`.
 - `infra/site.yaml`, `infra/deploy.sh`: S3 + CloudFront + Lambda + DynamoDB, deployed with one command.
 - `docs/google-login.md`: how to turn on Google sign-in.
-- `content/`: version 2 lesson content as static files: lessons, the interest catalogue, the ChatGPT hand-off
-  templates. `docs/content-spec.md` is the design, `docs/content-authoring.md` the brief for authors.
-  Check with `python3 tools/validate_content.py`. The page does not read `content/` yet, and CI does not
-  upload it yet.
+- `content/`: version 2 lesson content as static files: lessons, the interest catalogue and table, the ChatGPT
+  hand-off templates. `docs/content-plan.md` is the binding plan, `docs/content-spec.md` the design and
+  `docs/content-authoring.md` the brief for authors. `python3 tools/validate_content.py` checks it and runs in
+  CI with its tests. The page does not read `content/` yet, and CI does not upload it yet.
 
 ## Status (3 Dec 2026)
 

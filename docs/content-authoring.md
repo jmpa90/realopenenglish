@@ -1,99 +1,230 @@
 # Writing lessons: the author's brief
 
-You are writing the three lessons of one topic for a beginner. Read these first, in this order:
+You write one batch of lessons for adult beginners. This brief is enough to do it; `docs/content-spec.md` is
+the long form, for when you need the exact definition of a field (section 4) or the respelling table
+(section 3).
 
-1. `docs/content-spec.md`, sections 2 (the lesson), 3 (respelling), 4 (file format, limits, grammar by lesson
-   number) and the row for your topic in 5.2.
-2. `content/lessons/formula1-1.json` and `content/lessons/data-science-1.json`. Match their standard.
-3. `content/say-lexicon.json`: respellings you must use as they are.
+## 1. Your batch
 
-You deliver `content/lessons/<topic>-1.json`, `-2.json` and `-3.json`. You do not edit the catalogue, the
-hand-off, the lexicon, the validator or the page. If one of them blocks you, say so in your report.
+Your lessons and the focus of each are in the table of `docs/content-plan.md`, section 13, under your batch
+letter. For sessions 1 to 3 of a topic, the plan says "Spec": that is the topic's row in
+`docs/content-spec.md`, section 5.2.
 
-## Who you are writing for
+**You touch only the lesson files of your batch,** in `content/lessons/`, plus one optional file of your own:
+`content/lexicon/<your batch letter>.json` (section 7 below). Never edit the spec, this brief, the catalogue,
+`content/interests.json`, `content/handoff.json`, `content/say-lexicon.json`, the validator, its tests or
+another batch's lessons. Other authors are working at the same time. If one of those files blocks you or
+looks wrong, say so in your report and carry on.
+
+Files that already exist in your batch (`formula1-1`, `-5`, `-6`, `-8` and `data-science-1`) are examples to
+imitate. Their author may improve them, and must update `formula1-6` once sessions 2 to 4 exist.
+
+**File names:** `content/lessons/<topic>-<session>.json`, for example `pets-7.json`. The `id` inside equals
+the file name without `.json`. Topic ids are those of `content/catalogue.json`.
+
+## 2. Examples
+
+| File | Shows |
+|---|---|
+| `content/lessons/formula1-1.json` | Session 1 of a hobby: slots, core phrases, chunks as words, `hunt` |
+| `content/lessons/data-science-1.json` | Session 1 of a job |
+| `content/lessons/formula1-5.json` | Session 5: a person the learner names, `{pron}` and `{poss}` |
+| `content/lessons/formula1-6.json` | A checkpoint |
+| `content/lessons/formula1-8.json` | Session 8: the learner's own past with *was* |
+
+## 3. Who you are writing for
 
 An adult in Chile who speaks Spanish and almost no English, on a phone. Think of an older adult who has never
-studied English and a younger one who left a bad course. Both must finish lesson 1 feeling "this was about me
-and I could do it".
+studied English and a younger one who left a bad course. Both must finish a lesson feeling "this was about me
+and I could do it". What the product is after is the day they understand something in English without
+trying; your lesson gives them words they will meet again.
 
-## The rules that matter most
+## 4. The rules
 
-1. **Every phrase is a true sentence the learner says about themselves.** If it is not true for everyone who
-   likes the topic, it needs a slot whose options cover the common true answers.
-2. **Lesson number decides the grammar** (spec 4.4). Lesson 1: *I like*, *I'm*, *I* + verb, *My … is …*.
-   Lesson 2 adds *don't*, *It's* + adjective, frequency words, *and*, *but*. Lesson 3 adds *I want to*,
-   *I can*, and two questions the learner asks. Present tense only. No *he / she / they*.
-3. **Five phrases. The first three are a complete short lesson.** Seven words at most in lesson 1, eight in
-   lesson 2, nine in lesson 3, counting the longest slot option.
-4. **Only new words go in `words`,** and every fixed word of every phrase is taught there or in an earlier
-   lesson of the topic. 6 to 9 in lesson 1, 4 to 8 afterwards.
-5. **Natural American English.** Say each phrase aloud: would a person say it? Short is good.
-6. **Spanish that reads naturally in Chile:** "tú", "auto", "computador", "celular", "fútbol", "en la mañana".
-   No "usted", no Spain-only words, no slang.
-7. **Respelling by the rules of section 3,** one respelled word per English word, capitals on the stressed
-   syllable. Use the lexicon's form when the word is there.
-8. **No facts about real people or real results.** Real names may appear only as the learner's own choice.
-9. **Do not assume a life:** no assumed job, partner, children or retirement. Offer them as options.
+1. **Every phrase is a true sentence the learner says about themselves, their own people or their own past.**
+   If it is not true for everyone in the topic, it needs a slot whose options cover the common true answers.
+2. **The session number decides the grammar** (the table below). It is the same in every topic. Do not use a
+   form before its session, and do include what the session must contain.
+3. **Five phrases. The first three are a complete short lesson** with at most five new words between them.
+   `p1` is the one most worth saying to another person.
+4. **Phrase length:** 2 to 7 words in session 1, 8 in session 2, 9 from session 3, counting the longest slot
+   option (a name counts as 2).
+5. **Only new words go in `words`,** and every fixed word of every phrase is taught there or in an earlier
+   session of the topic. 6 to 9 in session 1, 4 to 8 afterwards. Teach chunks as one piece (*I like*,
+   *my favorite*, *I was*). About a third at most are nouns of the topic; the rest are useful anywhere.
+6. **No third-person verb with -s, ever:** no *likes, has, does, doesn't*. The learner's people get *is*,
+   *can* and, from session 8, *was*.
+7. **Own people.** From session 5, *he* and *she* are a person or pet the learner names, through `{pron}`
+   (He's / She's, always first in the phrase) and `{poss}` (His / Her). Never write *He's, She's, His, Her* as
+   fixed words. Never a public figure: *He's fast* about a driver is not a lesson phrase.
+8. **Own past.** From session 8, a past statement starts with *I*, *It*, *We* or *My* and says what the
+   learner did or how it was. After *My …* only *was* or *were*. Never a result: not *Ferrari won*, not
+   *My team won*.
+9. **`hunt`: three things to listen for this week.** At least two are words of your lesson; at most one is a
+   short line of real content the learner only listens for (`"heard": true`), never a fact.
+10. **Natural American English** (*favorite, soccer, movie*). Say each phrase aloud: would a person say it?
+    Short is good. Contractions are the taught form (*I'm, don't, didn't*).
+11. **Spanish that reads naturally in Chile, with no slang:** "tú", "auto", "computador", "celular", "fútbol",
+    "en la mañana". No "usted", no Spain-only words. Prefer wording without gender; otherwise "cansado/a".
+12. **Respelling by the rules of spec section 3,** one respelled word per English word, capitals on the
+    stressed syllable. Use the lexicon's form when the word is there.
+13. **No facts about real people or real results.** Real names appear only as the learner's own choice.
+14. **Do not assume a life:** no assumed job, partner, children or retirement. Offer them as options.
+    `daily-life` assumes nothing at all: learners of every three-session topic continue there.
+15. **`pets` is cat-first:** option lists start with cats, and every phrase sounds right for a person with one
+    cat.
 
-## How to work
+## 5. Grammar by session
 
-1. Read your topic's row in spec 5.2. Decide the slots first: what would a fan or a worker in this topic want
-   to say about themselves? Reuse lesson 1's slots in lessons 2 and 3, with the identical definition.
-2. Write the 15 phrases as plain English before any JSON. Check them against the grammar table.
+A row adds to the rows above it.
+
+| # | Session | New here | A statement may start with | Must contain |
+|---|---|---|---|---|
+| 1 | Yo y mi tema | *I like, I'm, I* + action, *My (favorite) … is …* | *I, I'm, My, Hello, Hi* | 2 phrases with a slot (every session) |
+| 2 | Lo que hago | *I don't*, *It's* + quality, *always, sometimes, never*, *and, but* | + *It, It's, The* | a negative; an *It's* |
+| 3 | Conversemos | *I want to*, *I can, I can't*; two questions the learner asks | | exactly 2 questions, in `p4` and `p5`; *want* or *can* |
+| 4 | Por qué | *because*; *really, very, too*; frames of 1 to 3 recombined | | *because*; one of *really, very, too* |
+| 5 | Mi gente | `{pron}` + quality or noun; `{poss}`; *They're*; a name + *is* or *can* | + `{pron}`, `{poss}`, *They're*, a name the learner gave | 2 phrases about their own person or pet |
+| 6 | Checkpoint | nothing | | |
+| 7 | Cuándo y dónde | numbers, days, times; *There's, There are*; *When is…? How many…?* | + *There, There's* | a *There* phrase; a question the learner asks |
+| 8 | Cómo estuvo | *I was, It was*; *yesterday, last week* | | 2 phrases with *was* |
+| 9 | Qué hice | four to six past actions as words (*watched, went, made*); *we* | + *We* | 4 to 6 different past actions |
+| 10 | Preguntas del pasado | *Did you…?*, *I didn't* | | a question with *Did*; a *didn't* |
+| 11 | Lo que viene | *I'm going to*; *tomorrow, this weekend* | + *We're* | 2 phrases with *going to* |
+| 12 | Checkpoint | nothing | | |
+
+- **Questions the learner asks** (phrases ending in `?`): none before session 3; at most two, in `p4` and
+  `p5`; session 10 may have one in the core. Openers: *Do, What, What's, Where, When, Who, How, Is, Are*; from
+  3 *Can, And*; from 4 *Why*; from 8 *Was, Were*; from 10 *Did*.
+- **Questions the learner hears** (`dialogue`): the same openers, and *Did* already in session 9.
+- **Never:** *he, she, they* as bare words, *would, could, should, will*, *have* + past.
+- **Tips** (`tip.id`) and **sounds** (`sound.id`) come from the lists in spec 4.2. The tip must be one for
+  your session. A sound is used once per topic.
+
+## 6. The parts of a lesson, briefly
+
+- `slots`: 2 to 4 questions in Spanish. `choice` with 2 to 8 options `{en, es, say}` (at most 3 English
+  words), or `name` for a proper name (at most one per lesson). `other: true` only on lists of proper names.
+  A slot reused from an earlier session of the topic is copied exactly.
+- `phrases`: `p1` to `p5`, each `{id, en, es, say}`, at most one slot of the lesson plus one reserved slot
+  (`{name}`, `{pron}`, `{poss}`; in `my-interest` also `{thing}`, `{do}` and, in Spanish only, `{doinf}`).
+  With `{pron}`, the Spanish is `{pron} es …` or `{pron} está …`; with `{poss}`, the Spanish says "Su".
+- `words`: the new words and chunks, with an optional `note_es`.
+- `tip`, `sound`: one each, in Spanish, by contrast with Spanish, in everyday words.
+- `hunt`: three `{en, es, say}`.
+- `exercises`: 5 or 6, at least three types, every phrase practised once or twice.
+- `dialogue`: `q1` to `q3`, each answered by a different statement of the lesson; `q1` and `q2` by core
+  phrases.
+- `review`: from session 2, two or three `{lesson, phrase}` from earlier sessions of the topic.
+- **A checkpoint** (sessions 6 and 12) has no slots, phrases, words, tip, sound, hunt or exercises: only
+  `title_es`, `goal_es`, twelve `review` entries (core phrases, at least two from each of the five sessions
+  before it, the six best first) and five `dialogue` entries `{lesson, question}` from at least three of
+  those sessions. Write it last.
+- **In `my-interest`,** `{thing}` counts as 3 words and `{do}` as 4, so keep the rest of the phrase short, and
+  read every phrase with every interest row (`--render my-interest`).
+
+## 7. Respellings and the lexicon
+
+`content/say-lexicon.json` fixes the respelling of common words; the validator makes you use them. For any
+other word, respell it by the rules and use the same form every time: the validator rejects a word respelled
+two ways.
+
+If you introduce a word you expect other topics to share (a day, a number, a common verb), record it in your
+own file, `content/lexicon/<batch letter>.json`:
+
+```json
+{"format": 2, "words": {"engine": "EN-yin", "garden": "GAR-den"}}
+```
+
+The validator then holds your lessons to it. You never need this file to make a lesson valid; it only fixes
+your own choices. The shared lexicon always wins. If your form and another batch's differ, the validator
+reports it when the batches are merged, and the reviewer decides. If you think the shared lexicon is wrong,
+say so in your report.
+
+## 8. How to work
+
+1. Decide the slots first: what would a person in this topic want to say about themselves? Reuse session 1's
+   slots later, with the identical definition.
+2. Write all the phrases of a topic as plain English before any JSON, session by session, and check each
+   against the grammar table. Plan which words each session teaches, so that later sessions can reuse them.
 3. For each slot, write every option into every phrase that uses it, in English and in Spanish. Fix anything
    that reads wrong (gender, plural, article, *a / an*).
-4. Fill in the files. Write the Spanish first as you would say it, not as a word-for-word copy.
-5. Run `python3 tools/validate_content.py`, fix every error, then run it with `--render` and read every line
-   of your lessons aloud, English and respelling.
-6. Run `python3 tools/validate_content.py --prompt <lesson id>` and read the hand-off as if you were the tutor.
+4. Fill in the files. Write the Spanish as you would say it, not word for word.
+5. Validate, fix every error, then read your lessons with `--render`, aloud, English and respelling.
+6. Read the spoken class with `--prompt` as if you were the tutor.
 
-## Checklist before you hand in
+```
+python3 tools/validate_content.py                      # everything; exits 1 on errors
+python3 tools/validate_content.py --render pets        # your lessons with every slot option filled in
+python3 tools/validate_content.py --prompt pets-1      # the text sent to ChatGPT for one lesson
+python3 tools/validate_content.py --complete pets family   # when those topics are whole: nothing may be pending
+python3 -m unittest tools/test_validate_content.py     # the validator's own tests (must stay green)
+```
 
-- [ ] The validator prints `OK`.
+Lines that start with `PENDING` are not errors: they name things that wait for a lesson not yet written (a
+checkpoint that reviews session 3 before session 3 exists; a word that an unwritten earlier session may
+teach). They must be gone when your topic is whole: `--complete` followed by your topic ids fails on any that
+remain and on any missing session. A three-session topic is whole with sessions 1 to 3, a twelve-session
+topic with all twelve.
+
+## 9. Checklist before you hand in
+
+- [ ] `--complete` with your topic ids prints `OK`.
 - [ ] `--render` read in full: every slot option gives a correct sentence in both languages.
-- [ ] Each lesson says something the learner will want to say to another person.
-- [ ] Lesson 2 has a negative and an *It's*; lesson 3 has *want* or *can* and ends with two questions.
-- [ ] Lessons 2 and 3 reuse at least three words from earlier lessons, and their `review` picks the phrases
-      most worth remembering.
-- [ ] No past tense, no third-person verb (*likes, has, wins*), anywhere, including questions and options.
+- [ ] Each lesson's `p1` is something the learner will want to say to another person.
+- [ ] Each session contains what its row requires, and nothing from a later row.
+- [ ] No third-person verb (*likes, has, wins*) and no bare *he, she, they*, anywhere, including questions,
+      options and `hunt`.
+- [ ] From session 5: the person is one the learner names. From session 8: every past phrase is the
+      learner's own, and none states a result.
+- [ ] Later sessions reuse words and slots of earlier ones; `review` picks the phrases most worth
+      remembering.
 - [ ] Each `fill_gap` has one right answer only, given the Spanish shown.
 - [ ] The tip explains by contrast with Spanish, in everyday words, and quotes phrases of the lesson.
-- [ ] The sound is one the lesson's own words show, and differs across the three lessons.
-- [ ] Notes on words are true and useful (a false friend, a usage), not filler.
+- [ ] `hunt` words are ones the learner is likely to hear in real content about the topic.
 - [ ] A person who knows the topic would not find anything odd or wrong.
 
-## Common mistakes
+## 10. Common mistakes
 
 | Mistake | Example | Instead |
 |---|---|---|
 | Respelling copies English spelling | *like* → `like`, *watch* → `watch` | `laik`, `uach` |
 | Using `c`, `h`, `w` or doubled vowels | `cat`, `have`, `wi`, `fuud` | `kat`, `jav`, `ui`, `fud` |
+| Past ending respelled as written | *watched* → `UA-ched` | `uacht` |
 | Stress on the Spanish-sounding syllable | *computer* → `KOM-piu-ter` | `kom-PIU-ter` |
 | Two respellings of one word | *team* as `tim` and `tiim` | the lexicon's, everywhere |
 | Translating word for word | *I like soccer* → "Yo gusto fútbol" | "Me gusta el fútbol" |
 | An option that breaks the Spanish | "Me gusta {like}" with "los números" | options that agree, or reword the phrase |
 | An option that breaks the English | *I'm {role}* with "engineer" | put the article in the option: "an engineer" |
 | A phrase true only for some | *I play every weekend.* | a slot, or a phrase true for all |
-| Third-person verb slipping in | *My team plays on Sundays.* | *My favorite team is {team}.* |
-| Past tense slipping in | *I watched the race.* | *I watch the races {when}.* |
+| A third-person verb | *My dad likes Ferrari.* *My cat doesn't sleep.* | *{pron} a big fan.* *{petname} can jump.* |
+| *He's* or *Her* typed as a word | *He's my dad.* | `{pron} my {relation}.` |
+| A public figure | *He's fast.* about a driver | the person the learner watches with |
+| A real result | *Ferrari won.* *My team won.* | *It was great.* *I watched the race.* |
+| A past phrase about someone else | *The race was long.* | *It was long.* |
+| Grammar from a later session | *because* in session 2, *was* in session 5 | wait for its session |
+| Too much new in the core | six new words in `p1` to `p3` | move a phrase to `p4`, or teach a chunk |
 | British words or spelling | *favourite, football, film* | *favorite, soccer, movie* |
-| Spain-only Spanish | "coche", "ordenador", "vale" | "auto", "computador", "ya" |
-| A claim about a real person | *Hamilton is the best.* | *My favorite driver is {driver}.* |
-| Teaching a word twice | *I watch* in `words` of lessons 1 and 2 | list it once, reuse it freely |
-| A distractor that also works | *I ___ Formula 1*: like / watch | pick words of another kind: like / my / team |
+| Spain-only Spanish, or slang | "coche", "ordenador", "vale", "bacán" | "auto", "computador", "ya", "muy bueno" |
+| Teaching a word twice | *I watch* in `words` of sessions 1 and 2 | list it once, reuse it freely |
+| A distractor that also works | *I ___ Formula 1*: like / watch | words of another kind: like / my / team |
 | A question harder than its answer | *How often do you usually train?* | *Do you train every week?* |
 | A tip in grammar jargon | "El adjetivo antecede al sustantivo" | "Primero cómo es, después la cosa" |
-| Too many topic nouns | five car parts in lesson 1 | at most a third of the new words are topic nouns; the rest are words useful everywhere |
+| A `hunt` line that states a fact | *Hamilton wins* | *lights out*, *what a race* |
+| A checkpoint with something new | a new question in session 6 | only entries that point at earlier sessions |
+| Assuming a life | *I play with my kids.* | a slot with options, none preselected |
 
-## What the validator cannot see
+## 11. What the validator cannot see
 
-It checks format, limits, word-for-word respelling shape, banned words and consistency. It cannot tell whether
-the English is natural, the Spanish is right, a respelling matches the real sound, an irregular past (*won*,
-*saw*) or a third-person verb slipped in, or whether the lesson is interesting. Those are yours, and the
-reviewer will check them.
+It checks format, limits, the session each word is allowed from, respelling shape and consistency. It cannot
+tell whether the English is natural, the Spanish is right, a respelling matches the real sound, an irregular
+past or third-person verb it does not know slipped in, whether a named person is a public figure, or whether
+the lesson is interesting. Those are yours, and the reviewer will check them.
 
-## Report
+## 12. Your report
 
-Say which decisions you were unsure about (an option list that may not cover real answers, a word whose
-respelling you doubted, a phrase you could not make true for everyone). The reviewer would rather read a doubt
-than find it.
+List the files you wrote, the validator's last line, and what you were unsure about: an option list that may
+not cover real answers, a word whose respelling you doubted, a phrase you could not make true for everyone, a
+word the shared lexicon lacks or has wrong, an adjective the validator took for a past tense. The reviewer
+would rather read a doubt than find it. Authors of `my-interest` also list every interest row that reads
+wrong inside one of their phrases.
