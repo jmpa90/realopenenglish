@@ -16,14 +16,14 @@
       {"en": "Williams", "es": "Williams", "say": "UIL-iams"},
       {"en": "Aston Martin", "es": "Aston Martin", "say": "AS-ton MAR-tin"},
       {"en": "Alpine", "es": "Alpine", "say": "al-PIIN"},
-      {"en": "Haas", "es": "Haas", "say": "jas"}
+      {"en": "Audi", "es": "Audi", "say": "AU-di"}
     ]},
     {"id": "driver", "type": "name", "ask_es": "¿Quién es tu piloto favorito?", "placeholder_es": "Escribe su nombre"},
     {"id": "when", "type": "choice", "ask_es": "¿Cuándo ves las carreras?", "options": [
       {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
       {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
       {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
-      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}
+      {"en": "at night", "es": "en la noche", "say": "at nait"}
     ]},
     {"id": "who", "type": "choice", "ask_es": "¿Con quién las ves?", "options": [
       {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},

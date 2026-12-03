@@ -20,7 +20,7 @@
     {"id": "day", "type": "choice", "ask_es": "¿Qué día ves la carrera?", "options": [
       {"en": "Sundays", "es": "los domingos", "say": "SAN-deis"},
       {"en": "Saturdays", "es": "los sábados", "say": "SA-ter-deis"},
-      {"en": "Mondays", "es": "los lunes", "say": "MAN-deis"}
+      {"en": "weekends", "es": "los fines de semana", "say": "UIIK-ends"}
     ]},
     {"id": "hour", "type": "choice", "ask_es": "¿A qué hora la ves normalmente?", "options": [
       {"en": "7", "es": "7", "say": "SE-ven"},

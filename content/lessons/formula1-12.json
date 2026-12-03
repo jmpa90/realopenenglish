@@ -10,13 +10,13 @@
   "review": [
     {"lesson": "formula1-9", "phrase": "p1"},
     {"lesson": "formula1-8", "phrase": "p2"},
-    {"lesson": "formula1-10", "phrase": "p1"},
+    {"lesson": "formula1-10", "phrase": "p2"},
     {"lesson": "formula1-11", "phrase": "p1"},
     {"lesson": "formula1-7", "phrase": "p1"},
     {"lesson": "formula1-8", "phrase": "p1"},
     {"lesson": "formula1-7", "phrase": "p2"},
     {"lesson": "formula1-9", "phrase": "p2"},
-    {"lesson": "formula1-10", "phrase": "p2"},
+    {"lesson": "formula1-10", "phrase": "p1"},
     {"lesson": "formula1-10", "phrase": "p3"},
     {"lesson": "formula1-11", "phrase": "p3"},
     {"lesson": "formula1-8", "phrase": "p3"}

@@ -12,7 +12,7 @@
       {"en": "Brazil", "es": "Brasil", "say": "bra-SIL"},
       {"en": "Mexico", "es": "México", "say": "MEK-si-kou"},
       {"en": "Miami", "es": "Miami", "say": "mai-A-mi"},
-      {"en": "Las Vegas", "es": "Las Vegas", "say": "las VEI-gas"},
+      {"en": "England", "es": "Inglaterra", "say": "IN-gland"},
       {"en": "Monaco", "es": "Mónaco", "say": "MA-na-kou"},
       {"en": "Italy", "es": "Italia", "say": "I-ta-li"},
       {"en": "Spain", "es": "España", "say": "spein"},
@@ -26,7 +26,7 @@
       {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"}
     ]},
     {"id": "able", "type": "choice", "ask_es": "¿Puedes ver todas las carreras?", "options": [
-      {"en": "can", "es": "sí puedo", "say": "kan"},
+      {"en": "can", "es": "puedo", "say": "kan"},
       {"en": "can't", "es": "no puedo", "say": "kant"}
     ]}
   ],
