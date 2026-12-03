@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Coffee mug</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M214 168h5q10 0 10 11t-10 11h-5"/>
+<path d="M172 156H214V196Q214 208 202 208H184Q172 208 172 196Z" fill="#fffaf2"/>
+<path d="M172 174H214V186H172Z" fill="#ff6b4a" stroke-width="3"/>
+<ellipse cx="193" cy="157" rx="21" ry="5" fill="#8a5536" stroke-width="3"/>
+</g>
+</svg>

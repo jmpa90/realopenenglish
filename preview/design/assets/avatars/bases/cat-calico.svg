@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Calico cat</title>
+<defs>
+<clipPath id="cat-calico-head">
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+</clipPath>
+<clipPath id="cat-calico-body">
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+</clipPath>
+</defs>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<!-- behind the head: ears, whiskers -->
+<path d="M62 126L37 120M62 137L39 141" stroke-width="3"/>
+<g transform="matrix(-1 0 0 1 240 0)">
+<path d="M62 126L37 120M62 137L39 141" stroke-width="3"/>
+</g>
+<path d="M56 100L51 36Q50 27 58 31L110 58Z" fill="#f3a556"/>
+<path d="M63 86L60 46L90 62Z" fill="#f7b7a8" stroke="none"/>
+<g transform="matrix(-1 0 0 1 240 0)">
+<path d="M56 100L51 36Q50 27 58 31L110 58Z" fill="#3d465e"/>
+<path d="M63 86L60 46L90 62Z" fill="#f7b7a8" stroke="none"/>
+</g>
+<!-- body -->
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z" fill="#fffaf2" stroke="none"/>
+<g clip-path="url(#cat-calico-body)">
+<path d="M40 250C44 216 54 196 72 182C88 196 92 226 86 250Z" fill="#3d465e" stroke="none"/>
+<path d="M200 250C198 222 190 204 176 192C160 206 158 232 162 250Z" fill="#f3a556" stroke="none"/>
+</g>
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+<!-- head -->
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z" fill="#fffaf2" stroke="none"/>
+<g clip-path="url(#cat-calico-head)">
+<path d="M40 40H118C120 78 112 108 84 128C66 126 52 120 40 112Z" fill="#f3a556" stroke="none"/>
+<path d="M148 40H200V100C176 104 152 86 148 40Z" fill="#3d465e" stroke="none"/>
+</g>
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+<!-- face -->
+<ellipse cx="96" cy="108" rx="10" ry="11" fill="#8fca7a" stroke-width="3"/>
+<ellipse cx="96" cy="108" rx="4" ry="8" fill="#17203a" stroke="none"/>
+<circle cx="93" cy="104" r="2" fill="#fff" stroke="none"/>
+<ellipse cx="144" cy="108" rx="10" ry="11" fill="#8fca7a" stroke-width="3"/>
+<ellipse cx="144" cy="108" rx="4" ry="8" fill="#17203a" stroke="none"/>
+<circle cx="141" cy="104" r="2" fill="#fff" stroke="none"/>
+<path d="M113 124Q120 121 127 124Q125 131 120 132Q115 131 113 124Z" fill="#f08a80" stroke-width="3"/>
+<path d="M120 132v5M120 137q-6 7-13 2M120 137q6 7 13 2" stroke-width="3"/>
+</g>
+</svg>

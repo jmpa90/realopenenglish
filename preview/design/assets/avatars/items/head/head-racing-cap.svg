@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Racing cap with chequered band</title>
+<defs>
+<pattern id="head-racing-cap-check" x="70" y="48" width="20" height="20" patternUnits="userSpaceOnUse">
+<rect width="20" height="20" fill="#fffaf2"/>
+<path d="M0 0h10v10H0zM10 10h10v10H10z" fill="#17203a"/>
+</pattern>
+</defs>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M72 72C72 24 168 24 168 72Q120 60 72 72Z" fill="#ff6b4a"/>
+<path d="M76 54Q120 38 164 54L168 72Q120 60 72 72Z" fill="url(#head-racing-cap-check)" stroke-width="3"/>
+<path d="M70 70Q120 56 170 70C174 84 148 90 120 90C92 90 66 84 70 70Z" fill="#ff6b4a"/>
+</g>
+</svg>
