@@ -20,6 +20,12 @@ jobs:
       - name: Backend tests
         working-directory: backend
         run: python3 -m unittest -v test_app
+      # A broken lesson, catalogue, lexicon or hand-off fails the build. While topics are being written,
+      # things that wait for an unwritten lesson are listed as PENDING and pass; add --complete when all are in.
+      - name: Lesson content
+        run: python3 tools/validate_content.py
+      - name: Content validator tests
+        run: python3 -m unittest tools/test_validate_content.py
 
   deploy:
     needs: test
