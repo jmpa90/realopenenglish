@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "formula1-8",
+  "topic": "formula1",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La última carrera que vi",
+  "goal_es": "Vas a poder contar cómo estuvo la última carrera que viste: dónde estabas, cómo fue y cómo te sentías.",
+  "slots": [
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde estabas para la última carrera?", "options": [
+      {"en": "at home", "es": "en casa", "say": "at joum"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "at a bar", "es": "en un bar", "say": "at a bar"},
+      {"en": "at the track", "es": "en el autódromo", "say": "at de trak"}
+    ]},
+    {"id": "how", "type": "choice", "ask_es": "¿Cómo estuvo la carrera?", "options": [
+      {"en": "great", "es": "buenísima", "say": "greit"},
+      {"en": "exciting", "es": "emocionante", "say": "ik-SAI-ting"},
+      {"en": "close", "es": "reñida", "say": "klous"},
+      {"en": "long", "es": "larga", "say": "long"},
+      {"en": "boring", "es": "aburrida", "say": "BO-ring"}
+    ]},
+    {"id": "feel", "type": "choice", "ask_es": "¿Cómo estabas tú?", "options": [
+      {"en": "nervous", "es": "nervioso/a", "say": "NER-vas"},
+      {"en": "happy", "es": "feliz", "say": "JA-pi"},
+      {"en": "excited", "es": "emocionado/a", "say": "ik-SAI-tid"},
+      {"en": "tired", "es": "cansado/a", "say": "TAI-erd"}
+    ]},
+    {"id": "buddy", "type": "name", "ask_es": "¿Con quién ves o comentas las carreras?", "placeholder_es": "Escribe su nombre"}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I was {where} for the last race.", "es": "Para la última carrera estaba {where}.", "say": "ai uas {where} for de last reis"},
+    {"id": "p2", "en": "It was {how}.", "es": "Estuvo {how}.", "say": "it uas {how}"},
+    {"id": "p3", "en": "I was {feel}.", "es": "Estaba {feel}.", "say": "ai uas {feel}"},
+    {"id": "p4", "en": "My favorite part was the start.", "es": "Mi parte favorita fue la largada.", "say": "mai FEI-vrit part uas de start"},
+    {"id": "p5", "en": "I was with {buddy}.", "es": "Estaba con {buddy}.", "say": "ai uas uiz {buddy}"}
+  ],
+  "words": [
+    {"en": "I was", "es": "estaba, estuve", "say": "ai uas"},
+    {"en": "for", "es": "para", "say": "for"},
+    {"en": "the last race", "es": "la última carrera", "say": "de last reis"},
+    {"en": "It was", "es": "fue, estuvo", "say": "it uas"},
+    {"en": "part", "es": "parte", "say": "part"},
+    {"en": "the start", "es": "la largada", "say": "de start"}
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Was: así se cuenta cómo estuvo",
+    "text_es": "Para hablar de algo que ya pasó, am e is cambian a was: «I'm at home» pasa a «I was at home», «It's great» pasa a «It was great». En español hay varias formas (fue, estuvo, era, estaba); en inglés basta con was.",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "w",
+    "title_es": "Was suena «uas»",
+    "text_es": "La w en inglés suena como una u rápida, pegada a la vocal que sigue. Was se dice «uas», de un solo golpe, y with se dice «uiz». No es una v ni una «gu».",
+    "words": [{"en": "was", "say": "uas"}, {"en": "with", "say": "uiz"}]
+  },
+  "hunt": [
+    {"en": "start", "es": "largada, partida", "say": "start"},
+    {"en": "last race", "es": "última carrera", "say": "last reis"},
+    {"en": "what a race", "es": "¡qué carrera!", "say": "uat a reis", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "was", "options": ["was", "for", "part"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "with", "options": ["with", "last", "start"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How was the race?", "es": "¿Cómo estuvo la carrera?", "say": "jau uas de reis", "answer": "p2", "keywords": ["was"]},
+    {"id": "q2", "en": "Where were you?", "es": "¿Dónde estabas?", "say": "uer uer iu", "answer": "p1", "keywords": ["was", "race"]},
+    {"id": "q3", "en": "Who were you with?", "es": "¿Con quién estabas?", "say": "ju uer iu uiz", "answer": "p5", "keywords": ["was", "with"]}
+  ],
+  "review": [
+    {"lesson": "formula1-5", "phrase": "p1"},
+    {"lesson": "formula1-5", "phrase": "p3"},
+    {"lesson": "formula1-1", "phrase": "p2"}
+  ]
+}

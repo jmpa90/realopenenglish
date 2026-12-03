@@ -1,60 +1,40 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "data-science-1",
   "topic": "data-science",
   "lesson": 1,
+  "kind": "lesson",
   "level": "a0",
   "title_es": "Mi trabajo con datos",
   "goal_es": "Vas a poder decir en inglés a qué te dedicas, qué herramienta usas, qué haces cada semana y qué te gusta.",
   "slots": [
-    {
-      "id": "role",
-      "type": "choice",
-      "ask_es": "¿Cuál te describe mejor hoy?",
-      "options": [
-        {"en": "a data scientist", "es": "científico/a de datos", "say": "a DEI-ta SAI-en-tist"},
-        {"en": "a data analyst", "es": "analista de datos", "say": "a DEI-ta A-na-list"},
-        {"en": "a data engineer", "es": "ingeniero/a de datos", "say": "a DEI-ta en-yi-NIR"},
-        {"en": "a student", "es": "estudiante", "say": "a STU-dent"}
-      ]
-    },
-    {
-      "id": "tool",
-      "type": "choice",
-      "ask_es": "¿Qué herramienta usas más?",
-      "other": true,
-      "options": [
-        {"en": "Python", "es": "Python", "say": "PAI-zan"},
-        {"en": "SQL", "es": "SQL", "say": "es-kiu-EL"},
-        {"en": "Excel", "es": "Excel", "say": "ik-SEL"},
-        {"en": "R", "es": "R", "say": "ar"},
-        {"en": "Power BI", "es": "Power BI", "say": "PAU-er bi-AI"},
-        {"en": "Tableau", "es": "Tableau", "say": "ta-BLOU"}
-      ]
-    },
-    {
-      "id": "task",
-      "type": "choice",
-      "ask_es": "¿Qué haces todas las semanas?",
-      "options": [
-        {"en": "make charts", "es": "hago gráficos", "say": "meik charts"},
-        {"en": "write code", "es": "escribo código", "say": "rait koud"},
-        {"en": "clean data", "es": "limpio datos", "say": "kliin DEI-ta"},
-        {"en": "build models", "es": "construyo modelos", "say": "bild MA-dels"},
-        {"en": "write reports", "es": "escribo informes", "say": "rait ri-PORTS"}
-      ]
-    },
-    {
-      "id": "like",
-      "type": "choice",
-      "ask_es": "¿Qué te gusta más?",
-      "options": [
-        {"en": "my job", "es": "mi trabajo", "say": "mai yab"},
-        {"en": "my team", "es": "mi equipo", "say": "mai tiim"},
-        {"en": "statistics", "es": "la estadística", "say": "sta-TIS-tiks"},
-        {"en": "programming", "es": "la programación", "say": "PROU-gra-ming"}
-      ]
-    }
+    {"id": "role", "type": "choice", "ask_es": "¿Cuál te describe mejor hoy?", "options": [
+      {"en": "a data scientist", "es": "científico/a de datos", "say": "a DEI-ta SAI-en-tist"},
+      {"en": "a data analyst", "es": "analista de datos", "say": "a DEI-ta A-na-list"},
+      {"en": "a data engineer", "es": "ingeniero/a de datos", "say": "a DEI-ta en-yi-NIR"},
+      {"en": "a student", "es": "estudiante", "say": "a STU-dent"}
+    ]},
+    {"id": "tool", "type": "choice", "ask_es": "¿Qué herramienta usas más?", "other": true, "options": [
+      {"en": "Python", "es": "Python", "say": "PAI-zan"},
+      {"en": "SQL", "es": "SQL", "say": "es-kiu-EL"},
+      {"en": "Excel", "es": "Excel", "say": "ik-SEL"},
+      {"en": "R", "es": "R", "say": "ar"},
+      {"en": "Power BI", "es": "Power BI", "say": "PAU-er bi-AI"},
+      {"en": "Tableau", "es": "Tableau", "say": "ta-BLOU"}
+    ]},
+    {"id": "task", "type": "choice", "ask_es": "¿Qué haces todas las semanas?", "options": [
+      {"en": "make charts", "es": "hago gráficos", "say": "meik charts"},
+      {"en": "write code", "es": "escribo código", "say": "rait koud"},
+      {"en": "clean data", "es": "limpio datos", "say": "kliin DEI-ta"},
+      {"en": "build models", "es": "construyo modelos", "say": "bild MA-dels"},
+      {"en": "write reports", "es": "escribo informes", "say": "rait ri-PORTS"}
+    ]},
+    {"id": "like", "type": "choice", "ask_es": "¿Qué te gusta más?", "options": [
+      {"en": "my job", "es": "mi trabajo", "say": "mai yab"},
+      {"en": "my team", "es": "mi equipo", "say": "mai tiim"},
+      {"en": "statistics", "es": "la estadística", "say": "sta-TIS-tiks"},
+      {"en": "programming", "es": "la programación", "say": "PROU-gra-ming"}
+    ]}
   ],
   "phrases": [
     {"id": "p1", "en": "I work with data.", "es": "Trabajo con datos.", "say": "ai uerk uiz DEI-ta"},
@@ -82,10 +62,13 @@
     "id": "er",
     "title_es": "Work no suena «uork»",
     "text_es": "La «or» de work no suena como se escribe. Suena parecido a «er», con la boca casi cerrada: «uerk». Escúchala lento y repite: I work.",
-    "words": [
-      {"en": "work", "say": "uerk"}
-    ]
+    "words": [{"en": "work", "say": "uerk"}]
   },
+  "hunt": [
+    {"en": "data", "es": "datos", "say": "DEI-ta"},
+    {"en": "chart", "es": "gráfico", "say": "chart"},
+    {"en": "team", "es": "equipo", "say": "tiim"}
+  ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
     {"type": "fill_gap", "phrase": "p3", "gap": "use", "options": ["use", "data", "week"]},
