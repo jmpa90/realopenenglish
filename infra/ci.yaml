@@ -34,7 +34,8 @@ Resources:
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                token.actions.githubusercontent.com:sub: repo:jmpa90/realopenenglish:ref:refs/heads/main
+                # GitHub's subject carries the immutable owner and repository ids (owner@id/repo@id).
+                token.actions.githubusercontent.com:sub: repo:jmpa90@112003342/realopenenglish@1481471739:ref:refs/heads/main
       Policies:
         - PolicyName: deploy
           PolicyDocument:
