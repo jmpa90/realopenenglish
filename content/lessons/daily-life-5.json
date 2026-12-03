@@ -1,0 +1,89 @@
+{
+  "format": 2,
+  "id": "daily-life-5",
+  "topic": "daily-life",
+  "lesson": 5,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien importante para mí",
+  "goal_es": "Vas a poder hablar de una persona cercana: con quién hablas todos los días, quién es para ti, cómo es y de dónde es.",
+  "slots": [
+    {"id": "person", "type": "name", "ask_es": "¿Con quién hablas todos los días?", "placeholder_es": "Escribe su nombre", "max": 20},
+    {"id": "relation", "type": "choice", "ask_es": "¿Quién es para ti?", "options": [
+      {"en": "friend", "es": "amigo/a", "say": "frend"},
+      {"en": "partner", "es": "pareja", "say": "PART-ner"},
+      {"en": "mom", "es": "mamá", "say": "mam"},
+      {"en": "dad", "es": "papá", "say": "dad"},
+      {"en": "sister", "es": "hermana", "say": "SIS-ter"},
+      {"en": "brother", "es": "hermano", "say": "BRA-der"},
+      {"en": "daughter", "es": "hija", "say": "DO-ter"},
+      {"en": "son", "es": "hijo", "say": "san"}
+    ]},
+    {"id": "trait", "type": "choice", "ask_es": "¿Cómo es?", "options": [
+      {"en": "funny", "es": "divertido/a", "say": "FA-ni"},
+      {"en": "nice", "es": "simpático/a", "say": "nais"},
+      {"en": "kind", "es": "amable", "say": "kaind"},
+      {"en": "quiet", "es": "callado/a", "say": "KUAI-et"},
+      {"en": "smart", "es": "inteligente", "say": "smart"},
+      {"en": "strong", "es": "fuerte", "say": "strong"},
+      {"en": "hard-working", "es": "trabajador/a", "say": "JARD-uer-king"}
+    ]},
+    {"id": "origin", "type": "choice", "ask_es": "¿De dónde es?", "options": [
+      {"en": "here", "es": "de aquí", "say": "jir"},
+      {"en": "another city", "es": "de otra ciudad", "say": "a-NA-der SI-ti"},
+      {"en": "the north", "es": "del norte", "say": "de norz"},
+      {"en": "the south", "es": "del sur", "say": "de sauz"},
+      {"en": "another country", "es": "de otro país", "say": "a-NA-der KAN-tri"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I talk to {person} every day.", "es": "Hablo con {person} todos los días.", "say": "ai tok tu {person} EV-ri dei"},
+    {"id": "p2", "en": "{pron} my {relation}.", "es": "{pron} es mi {relation}.", "say": "{pron} mai {relation}"},
+    {"id": "p3", "en": "{pron} {trait}.", "es": "{pron} es {trait}.", "say": "{pron} {trait}"},
+    {"id": "p4", "en": "{pron} from {origin}.", "es": "{pron} es {origin}.", "say": "{pron} from {origin}"},
+    {"id": "p5", "en": "{person} is very important to me.", "es": "{person} es muy importante para mí.", "say": "{person} is VE-ri im-POR-tant tu mi"}
+  ],
+  "words": [
+    {"en": "I talk to", "es": "hablo con", "say": "ai tok tu", "note_es": "La l de talk no se dice: suena «tok»."},
+    {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+    {"en": "He's", "es": "él es, él está", "say": "jis", "note_es": "Es la forma corta de He is."},
+    {"en": "She's", "es": "ella es, ella está", "say": "shis", "note_es": "Es la forma corta de She is."},
+    {"en": "important", "es": "importante", "say": "im-POR-tant"},
+    {"en": "to me", "es": "para mí", "say": "tu mi"}
+  ],
+  "tip": {
+    "id": "he-she",
+    "title_es": "He's para él, She's para ella",
+    "text_es": "En español basta con decir «Es mi mamá» o «Es de aquí». En inglés siempre se dice quién: He's si es hombre, She's si es mujer. La terminación 's es la forma corta de is, la misma palabra para «es» y para «está». Una frase nunca empieza solo con is.",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "sh",
+    "title_es": "La sh de She's: como pedir silencio",
+    "text_es": "El sonido sh no existe en español, pero lo haces cuando pides silencio: «shhh». She's empieza así: «shis». No es «chis» ni «sis»: el aire sale suave y seguido, sin golpe.",
+    "words": [{"en": "She's", "say": "shis"}]
+  },
+  "hunt": [
+    {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+    {"en": "important", "es": "importante", "say": "im-POR-tant"},
+    {"en": "my best friend", "es": "mi mejor amigo/a", "say": "mai best frend", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "important", "options": ["important", "every", "talk"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Who do you talk to every day?", "es": "¿Con quién hablas todos los días?", "say": "ju du iu tok tu EV-ri dei", "answer": "p1", "keywords": ["talk", "every", "day"]},
+    {"id": "q2", "en": "Who is {person}?", "es": "¿Quién es {person}?", "say": "ju is {person}", "answer": "p2", "keywords": ["my"]},
+    {"id": "q3", "en": "Where is {person} from?", "es": "¿De dónde es {person}?", "say": "uer is {person} from", "answer": "p4", "keywords": ["from"]}
+  ],
+  "review": [
+    {"lesson": "daily-life-1", "phrase": "p2"},
+    {"lesson": "daily-life-4", "phrase": "p2"},
+    {"lesson": "daily-life-3", "phrase": "p2"}
+  ]
+}
