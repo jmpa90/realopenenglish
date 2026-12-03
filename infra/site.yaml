@@ -158,6 +158,7 @@ Resources:
                 Action: ssm:GetParameters
                 Resource:
                   - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/anthropic-api-key'
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/anthropic-workspace-id'
                   - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/session-key'
                   - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/public-base-url'
 

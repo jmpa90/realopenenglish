@@ -58,6 +58,9 @@ aws lambda wait function-updated --function-name "$FN"
 log "lesson generator worker (off until /realopenenglish/anthropic-api-key holds a key; docs/lesson-generator.md)"
 have anthropic-api-key || aws ssm put-parameter --name "$SSM/anthropic-api-key" --type SecureString --value unset \
   --tags Key=project,Value=realopenenglish >/dev/null
+# Only for a key that is not scoped to a workspace; never overwritten once it exists.
+have anthropic-workspace-id || aws ssm put-parameter --name "$SSM/anthropic-workspace-id" --type String --value unset \
+  --tags Key=project,Value=realopenenglish >/dev/null
 WZIP="$(mktemp -d)/worker.zip"
 "$PY" "$ROOT/tools/build_worker.py" "$WZIP" >/dev/null
 aws lambda update-function-code --function-name "$(out WorkerFunction)" --zip-file "fileb://$WZIP" >/dev/null

@@ -107,7 +107,7 @@ class Params:
 
     def _all(self):
         if time.time() - self.cache[0] > 120:
-            names = [f"{self.prefix}/{n}" for n in ("anthropic-api-key", "session-key", "public-base-url")]
+            names = [f"{self.prefix}/{n}" for n in ("anthropic-api-key", "anthropic-workspace-id", "session-key", "public-base-url")]
             got = self.ssm.get_parameters(Names=names, WithDecryption=True)
             self.cache = (time.time(), {p["Name"].rsplit("/", 1)[1]: p["Value"] for p in got["Parameters"]})
         return self.cache[1]
