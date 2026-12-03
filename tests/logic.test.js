@@ -1,0 +1,182 @@
+/* Checks js/logic.js against the content files and against the reference algorithms in
+   tools/validate_content.py. Run: node tests/logic.test.js (needs python3 for the reference). */
+'use strict';
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+const YE = require('../js/logic.js');
+
+const root = path.join(__dirname, '..');
+const read = f => JSON.parse(fs.readFileSync(path.join(root, 'content', f), 'utf8'));
+const cat = read('catalogue.json'), interests = read('interests.json'), handoff = read('handoff.json');
+let n = 0;
+const test = (name, fn) => { fn(); n++; console.log('ok ' + name); };
+
+test('topic matching agrees with the tests in catalogue.json', () => {
+  for (const t of cat.tests) assert.deepStrictEqual(YE.matchTopics(t.text, cat), t.expect, t.text);
+});
+test('interest matching agrees with the tests in interests.json', () => {
+  for (const t of interests.tests) assert.deepStrictEqual(YE.matchInterests(t.text, interests), t.expect, t.text);
+});
+test("the owner's sentence lands on formula1 and data-science", () => {
+  assert.deepStrictEqual(YE.matchTopics('Me gusta la Fórmula 1 y soy data scientist', cat), ['formula1', 'data-science']);
+});
+test('the note parser agrees with note_tests in handoff.json', () => {
+  for (const t of handoff.note_tests) {
+    const got = YE.parseNote(t.text, t.phrases);
+    for (const k of Object.keys(t.expect)) assert.deepStrictEqual(got[k], t.expect[k], t.about + ': ' + k);
+    assert.ok(got.raw.length <= handoff.limits.raw_note);
+  }
+  assert.strictEqual(YE.parseNote('', 5).parsed, false);
+  assert.strictEqual(YE.parseNote(null, 5).parsed, false);
+});
+
+// The same cases through the Python reference: the texts must be identical, cut by cut.
+const lesson = id => JSON.parse(fs.readFileSync(path.join(root, 'content', 'lessons', id + '.json'), 'utf8'));
+const f1 = lesson('formula1-1');
+const V = YE.valuesFor(f1, { team: 'Aston Martin', driver: 'W'.repeat(24), when: 'on weekends', who: 'with my partner' }, { name: 'Camila' });
+const five = f1.phrases.map(p => YE.fillItem(p, V, f1).en);
+const long = 'x'.repeat(140);
+const cases = [
+  { template: 'beginner', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 1: La Fórmula 1 y yo', opt: {} },
+  { template: 'beginner', phrases: five.slice(0, 3), name: 'José Miguel', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
+    opt: { last: { title: 'La Fórmula 1 y yo', ok: 3, total: 4, comment: 'Dijiste muy claro tu equipo favorito.' },
+      review: ['My favorite driver is Alex.', 'I like Formula 1.', 'A third one.'], week: '4 de 7 días con inglés. Reconocí una palabra mía en una canción o un video.' } },
+  { template: 'beginner', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
+    opt: { last: { title: 'La Fórmula 1 y yo', how: 'mas-o-menos', hard: 'My favorite driver is Alex.' }, review: ['My favorite driver is Alex.'], week: '1 de 7 días con inglés.' } },
+  { template: 'beginner', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
+    opt: { last: { title: 'La Fórmula 1 y yo', how: 'bien', hard: null } } },
+  { template: 'beginner', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
+    opt: { last: { title: 'La Fórmula 1 y yo' }, review: ['I like Formula 1.'] } },
+  // Everything long, so the cuts are applied in order until the text fits.
+  { template: 'beginner', phrases: five.map(() => 'W'.repeat(48)), name: 'W'.repeat(40), label: 'L'.repeat(90),
+    opt: { last: { title: 'T'.repeat(50), ok: 4, total: 5, comment: long }, review: ['R'.repeat(48), 'S'.repeat(48)], week: long } },
+  { template: 'checkpoint', phrases: five.concat(['I watch the races with Alex.']), name: 'Camila', label: 'Fórmula 1, clase 6: Yo y la Fórmula 1',
+    opt: { last: { title: 'Con quién veo las carreras', ok: 5, total: 5, comment: 'Muy bien.' }, week: '5 de 7 días con inglés.' } },
+  { template: 'checkpoint', phrases: Array(6).fill('W'.repeat(48)), name: 'W'.repeat(30), label: 'L'.repeat(80),
+    opt: { last: { title: 'T'.repeat(40), ok: 4, total: 5, comment: long }, week: long } }
+];
+const py = `
+import json, sys
+sys.path.insert(0, ${JSON.stringify(path.join(root, 'tools'))})
+import validate_content as v
+h = json.load(open(${JSON.stringify(path.join(root, 'content', 'handoff.json'))}, encoding='utf-8'))
+out = []
+for c in json.load(sys.stdin):
+    o = c['opt']
+    text, cuts = v.build_handoff(h, c['template'], c['phrases'], c['name'], c['label'], last=o.get('last'), review=o.get('review', ()), week=o.get('week', ''))
+    out.append({'text': text, 'cuts': cuts})
+print(json.dumps(out))
+`;
+const ref = JSON.parse(execFileSync('python3', ['-c', py], { input: JSON.stringify(cases), encoding: 'utf8' }));
+test('the hand-off text is identical to the reference builder, cut by cut', () => {
+  cases.forEach((c, i) => {
+    const got = YE.buildHandoff(handoff, c.template, c.phrases, c.name, c.label, c.opt);
+    assert.strictEqual(got.text, ref[i].text, 'case ' + i);
+    assert.deepStrictEqual(got.cuts, ref[i].cuts, 'cuts of case ' + i);
+    assert.ok(got.chars <= handoff.max_chars, 'case ' + i + ' fits');
+  });
+  const first = YE.buildHandoff(handoff, 'beginner', five, 'Camila', cases[0].label, {});
+  assert.ok(first.text.includes('CLASE PASADA: ninguna, es mi primera clase') && first.text.includes('REPASO:\nhoy no hay'));
+  assert.ok(ref[5].cuts.length >= 3 && ref[7].cuts.length >= 1, 'the long cases are cut: ' + JSON.stringify([ref[5].cuts, ref[7].cuts]));
+});
+
+test('slots: reserved slots, él o ella, o/a endings', () => {
+  const f5 = lesson('formula1-5');
+  const she = YE.valuesFor(f5, { buddy: 'Ana', 'pron:buddy': 'she', relation: 'friend', trait: 'funny', buddyteam: 'Haas' }, { name: 'Camila' });
+  const p = id => YE.fillItem(f5.phrases.find(x => x.id === id), she, f5);
+  assert.deepStrictEqual([p('p2').en, p('p2').es, p('p2').say], ["She's my friend.", 'Ella es mi amiga.', 'shis mai frend']);
+  assert.strictEqual(p('p3').es, 'Ella es muy fanática.');
+  assert.strictEqual(p('p4').es, 'Ella es divertida.');
+  assert.deepStrictEqual([p('p5').en, p('p5').say], ['Her favorite team is Haas.', 'jer FEI-vrit tiim is jas']);
+  const he = YE.valuesFor(f5, { buddy: 'Pedro', 'pron:buddy': 'he', relation: 'dad', trait: 'nervous', buddyteam: 'Colo Team' }, { name: 'Camila' });
+  assert.strictEqual(YE.fillItem(f5.phrases[3], he, f5).es, 'Él es nervioso.');
+  assert.strictEqual(YE.fillItem(f5.phrases[4], he, f5).en, 'His favorite team is Colo Team.');
+  assert.strictEqual(YE.fillItem(f5.phrases[1], YE.valuesFor(f5, { buddy: 'Ana' }, {}), f5).ok, false, 'no answer yet: not usable');
+  assert.strictEqual(YE.fillItem(f1.phrases[4], YE.valuesFor(f1, { who: 'alone' }, {}), f1).es, 'Las veo solo/a.', 'no person in this lesson: left as written');
+  const f8 = lesson('formula1-8'), v8 = YE.valuesFor(f8, { buddy: 'Ana', 'pron:buddy': 'she', feel: 'nervous' }, {});
+  assert.strictEqual(YE.fillItem(f8.phrases[2], v8, f8).es, 'Estaba nervioso/a.', 'a lesson about the learner keeps o/a, whoever was named before');
+  assert.strictEqual(v8.g, null);
+  const words = YE.wordsByPhrase(f5, 'she');
+  assert.deepStrictEqual(words.p2.map(w => w.en), ["She's"]);
+  assert.deepStrictEqual(words.p5.map(w => w.en), ['Her']);
+});
+test('exercise pieces and gaps', () => {
+  assert.deepStrictEqual(YE.orderPieces(f1.phrases[1], V), ['My', 'favorite', 'team', 'is', 'Aston Martin']);
+  assert.strictEqual(YE.gapSentence(f1.phrases[1], 'favorite', V), 'My _____ team is Aston Martin.');
+});
+test('the respelling for a Spanish voice', () => {
+  assert.strictEqual(YE.sayForSpanishVoice('ai laik FOR-miu-la uan'), 'ai laik fórmiula uan');
+  assert.strictEqual(YE.sayForSpanishVoice('mai FEI-vrit tiim is Verstappen'), 'mai féivrit tim is Verstappen');
+  assert.strictEqual(YE.sayForSpanishVoice('DRAI-ver UIIK-ends'), 'dráiver uíkends');
+});
+test('recognition never needs more than one keyword', () => {
+  assert.ok(YE.heardOk("I’m a data scientist", ["i'm"]));
+  assert.ok(YE.heardOk('my favorite team is Ferrari', YE.phraseKeywords(f1.phrases[1], V)));
+  assert.ok(!YE.heardOk('hola', ['like']));
+});
+
+const index = { lessons: { formula1: [1, 5, 6, 8], 'data-science': [1] } };
+test('the path: skins, fallbacks and going ahead while a lesson is unwritten', () => {
+  const u = YE.newProfile(); u.name = 'Ana'; u.topics = ['formula1', 'data-science'];
+  assert.deepStrictEqual(YE.planNext(u, cat, index).skins, ['formula1', 'data-science']);
+  u.classes.push({ lesson: 'formula1-1', date: '2026-12-03', values: {} });
+  let p = YE.planNext(u, cat, index);
+  assert.strictEqual(p.n, 2); assert.deepStrictEqual(p.skins, []); assert.strictEqual(p.fallback, null);
+  assert.deepStrictEqual(p.ahead, { n: 5, skins: ['formula1'] });
+  assert.deepStrictEqual(YE.otraVuelta(u, cat, index), [{ topic: 'data-science', n: 1 }]);
+  u.classes.push({ lesson: 'formula1-5', date: '2026-12-03', values: {} });
+  assert.strictEqual(YE.planNext(u, cat, index).ahead.n, 6);
+  const withDaily = { lessons: Object.assign({ 'daily-life': [2, 4] }, index.lessons) };
+  p = YE.planNext(u, cat, withDaily);
+  assert.strictEqual(p.fallback, 'daily-life'); assert.strictEqual(p.why, 'unwritten');
+  const s = YE.newProfile(); s.topics = ['soccer'];
+  s.classes = [1, 2, 3].map(k => ({ lesson: 'soccer-' + k, date: '2026-12-03', values: {} }));
+  p = YE.planNext(s, cat, withDaily);
+  assert.strictEqual(p.n, 4); assert.strictEqual(p.fallback, 'daily-life'); assert.strictEqual(p.why, 'ends');
+  const none = YE.newProfile(); none.topics = ['health'];
+  p = YE.planNext(none, cat, index);
+  assert.deepStrictEqual(p.others, ['formula1', 'data-science']);
+});
+test('the week line, the log and seven-day recall', () => {
+  const u = YE.newProfile();
+  assert.strictEqual(YE.weekLine(u, '2026-12-10'), '');
+  YE.addLog(u, '2026-12-03', 'lesson'); YE.addLog(u, '2026-12-03', 'lesson'); YE.addLog(u, '2026-12-08', 'song', 1); YE.addLog(u, '2026-12-10', 'song', 2);
+  assert.strictEqual(u.log.length, 3); assert.strictEqual(u.days, 3);
+  u.ms.caught_word = { d: '2026-12-08' }; u.ms.said_it = { d: '2026-12-08' };
+  assert.strictEqual(YE.weekLine(u, '2026-12-10'), '2 de 7 días con inglés. Reconocí una palabra mía en una canción o un video.');
+  YE.learn(u, 'formula1-1.p1', '2026-12-03');
+  assert.deepStrictEqual(YE.duePhrases(u, '2026-12-03'), []);
+  assert.deepStrictEqual(YE.duePhrases(u, '2026-12-04'), ['formula1-1.p1']);
+  YE.recallResult(u, 'formula1-1.p1', true, '2026-12-04');
+  assert.deepStrictEqual(u.ph['formula1-1.p1'], ['2026-12-03', 2, '2026-12-06', 0]);
+  YE.recallResult(u, 'formula1-1.p1', false, '2026-12-06');
+  assert.deepStrictEqual(u.ph['formula1-1.p1'].slice(1, 3), [1, '2026-12-06']);
+  YE.recallResult(u, 'formula1-1.p1', true, '2026-12-11');
+  assert.strictEqual(YE.recalled7(u), 1);
+});
+test('a version-1 profile is converted and a full profile fits the server limit', () => {
+  const m = YE.migrate({ name: 'Juan Pablo', level: 'basico', about: 'Me gusta la Fórmula 1 y soy data scientist', xp: 40, lessons: 2, facts: [{ when: '3-12-2026', topic: 'futbol', es: 'x' }] });
+  assert.strictEqual(m.from, 'v1'); assert.strictEqual(m.profile.door, 'otra-vez'); assert.strictEqual(m.profile.classes.length, 0);
+  assert.strictEqual(m.profile.about, 'Me gusta la Fórmula 1 y soy data scientist');
+  for (const bad of [null, 3, 'x', [], {}, { name: '' }, { name: 5 }]) assert.strictEqual(YE.migrate(bad).profile, null);
+  const again = YE.migrate(JSON.parse(JSON.stringify(Object.assign(YE.newProfile(), { name: 'Ana', door: 'cero', classes: 'broken', set: { pace: 5 } }))));
+  assert.strictEqual(again.from, 'v2'); assert.deepStrictEqual(again.profile.classes, []); assert.strictEqual(again.profile.set.pace, 5);
+  // The heaviest plausible learner: every session done twice over, long names, a long note on every class.
+  const u = YE.newProfile(); u.name = 'W'.repeat(30); u.about = 'á'.repeat(600); u.topics = cat.topics.map(t => t.id);
+  for (let k = 1; k <= 24; k++) {
+    const id = (k <= 12 ? 'formula1-' : 'data-science-') + (k <= 12 ? k : k - 12);
+    u.classes.push({ lesson: id, date: '2026-12-03', t: 'T'.repeat(40), n: 5, values: { a: 'W'.repeat(24), b: 'W'.repeat(24), c: 'W'.repeat(24), d: 'W'.repeat(24) },
+      note: { ok: [1, 2, 3], review: [4], skipped: [5], comment: 'ñ'.repeat(200), raw: 'ñ'.repeat(300) } });
+    for (let j = 1; j <= 5; j++) YE.learn(u, id + '.p' + j, '2026-12-03');
+    u.vals[id] = { a: 'W'.repeat(24), b: 'W'.repeat(24), c: 'W'.repeat(24), d: 'W'.repeat(24) };
+  }
+  for (let d = 0; d < 200; d++) YE.addLog(u, YE.addDays('2026-12-03', d), 'song', 1);
+  YE.MILESTONES.forEach(m2 => { u.ms[m2.id] = { d: '2026-12-03', w: 'ñ'.repeat(80) }; });
+  assert.ok(YE.bytes(u) > 32768, 'the test profile starts too big');
+  YE.fitProfile(u);
+  assert.ok(YE.bytes(u) <= 32768, 'after trimming it fits: ' + YE.bytes(u));
+  assert.strictEqual(u.classes.length, 24); assert.ok(u.classes[23].note.raw);
+});
+console.log(`\n${n} tests passed`);

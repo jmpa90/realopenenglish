@@ -1,0 +1,433 @@
+/* Ya Entendí, page logic without the DOM: matching, slot filling, the ChatGPT hand-off, the tutor's note,
+   the learner's path and the profile. Ports of the reference algorithms in tools/validate_content.py
+   (match_topics, match_interests, fill, build_handoff, parse_note); tests/logic.test.js checks both agree.
+   Loaded by index.html as window.YE and by Node in the tests. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.YE = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  /* ---------- Text ---------- */
+  const stripAccents = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const normText = text => ' ' + stripAccents(String(text).toLowerCase()).replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+  const codePoints = s => Array.from(String(s)).length;
+  const SLOT_RE = /\{([a-z]+)\}/g;
+  const fill = (text, values) => String(text).replace(SLOT_RE, (m, k) => (values[k] != null ? values[k] : m));
+  const sentence = (text, values) => { const s = fill(text, values); return s.slice(0, 1).toUpperCase() + s.slice(1); };
+  const clip = (text, limit) => {
+    text = String(text).replace(/\s+/g, ' ').trim();
+    return text.length <= limit ? text : text.slice(0, limit - 1).replace(/\s+$/, '') + '…';
+  };
+
+  /* ---------- Topics and interests (spec 7.1) ---------- */
+  function keywordHits(t, keywords) {
+    let hits = 0, first = t.length;
+    for (const kw of keywords) {
+      const pos = t.indexOf(kw.endsWith('*') ? ' ' + kw.slice(0, -1) : ' ' + kw + ' ');
+      if (pos >= 0) { hits++; first = Math.min(first, pos); }
+    }
+    return [hits, first];
+  }
+  function matchRows(text, rows) {
+    const t = normText(text), found = [];
+    for (const row of rows) {
+      const [hits, first] = keywordHits(t, row.keywords || []);
+      if (hits) found.push([-hits, first, row.id]);
+    }
+    found.sort((a, b) => a[0] - b[0] || a[1] - b[1] || (a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : 0));
+    return found.map(f => f[2]);
+  }
+  const matchTopics = (text, catalogue) => matchRows(text, catalogue.topics);
+  const matchInterests = (text, interests) => matchRows(text, interests.rows);
+
+  /* ---------- Slots (spec 4.2) ---------- */
+  const RESERVED = {
+    pron: { he: { en: "he's", es: 'él', say: 'jis' }, she: { en: "she's", es: 'ella', say: 'shis' } },
+    poss: { he: { en: 'his', es: 'su', say: 'jis' }, she: { en: 'her', es: 'su', say: 'jer' } }
+  };
+  const RESERVED_WORDS = { "he's": 'he', "she's": 'she', his: 'he', her: 'she' };
+  const usesPerson = lesson => /\{(pron|poss)\}/.test(JSON.stringify([lesson.phrases || [], lesson.dialogue || []]));
+  // The answer to "¿Él o ella?" is kept with the slot that names the person, so later lessons reuse it.
+  const genderKey = lesson => { const s = (lesson.slots || []).find(x => x.type === 'name'); return s ? 'pron:' + s.id : 'pron'; };
+  const cleanValue = (v, max) => String(v).replace(/[{}\r\n]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max || 24);
+  // "divertido/a" becomes "divertido" or "divertida" once the page knows who the phrase is about.
+  const genderize = (es, g) => String(es).replace(/([a-zñáéíóú]+)o\/a(?![a-zñáéíóú])/gi, (m, stem) => stem + (g === 'she' ? 'a' : 'o'));
+
+  /* The values of every slot a lesson can use, in the three renderings. tv: the learner's saved answers for the
+     topic (slot id -> the option's English text, or the name given). ctx: {name, row} with the interest row. */
+  function valuesFor(lesson, tv, ctx) {
+    const V = { en: {}, es: {}, say: {}, g: null };
+    const put = (k, en, es, say) => { V.en[k] = en; V.es[k] = es; V.say[k] = say; };
+    tv = tv || {};
+    if (ctx && ctx.name) put('name', ctx.name, ctx.name, ctx.name);
+    const g = tv[genderKey(lesson)];
+    if ((g === 'he' || g === 'she') && usesPerson(lesson)) {   // only a lesson about that person resolves "o/a"
+      V.g = g;
+      for (const k of Object.keys(RESERVED)) put(k, RESERVED[k][g].en, RESERVED[k][g].es, RESERVED[k][g].say);
+    }
+    if (ctx && ctx.row) {
+      put('thing', ctx.row.thing.en, ctx.row.thing.es, ctx.row.thing.say);
+      put('do', ctx.row.do.en, ctx.row.do.es, ctx.row.do.say);
+      V.es.doinf = ctx.row.do.es_inf;
+    }
+    for (const s of lesson.slots || []) {
+      const v = tv[s.id];
+      if (v == null || v === '') continue;
+      if (s.type === 'choice') {
+        const o = s.options.find(x => x.en === v);
+        if (o) put(s.id, o.en, V.g ? genderize(o.es, V.g) : o.es, o.say);
+        else if (s.other) put(s.id, v, v, v);
+      } else put(s.id, v, v, v);
+    }
+    return V;
+  }
+  function fillItem(item, V, lesson) {
+    const en = sentence(item.en, V.en);
+    let es = sentence(item.es, V.es);
+    if (V.g && lesson && usesPerson(lesson)) es = genderize(es, V.g);
+    const say = fill(item.say, V.say);
+    return { id: item.id, en, es, say, ok: !/\{[a-z]+\}/.test(en + es + say) };
+  }
+  // Which slots a text uses, in order.
+  const slotsIn = text => { const out = []; String(text).replace(SLOT_RE, (m, k) => { out.push(k); return m; }); return out; };
+
+  /* Pieces for "order_words": one per word, a slot value is one piece (spec 4.2). */
+  function orderPieces(item, V) {
+    return item.en.split(' ').map((tok, i) => {
+      let piece = fill(tok, V.en).replace(/[.,?]+$/, '');
+      if (i === 0) piece = piece.slice(0, 1).toUpperCase() + piece.slice(1);
+      return piece;
+    }).filter(Boolean);
+  }
+  /* "fill_gap": the English sentence with one fixed word replaced by a blank. */
+  function gapSentence(item, gap, V) {
+    let done = false;
+    const toks = item.en.split(' ').map(tok => {
+      const m = /^([A-Za-z0-9'-]+)([.,?]*)$/.exec(tok);
+      if (!done && m && m[1].toLowerCase() === gap.toLowerCase()) { done = true; return '_____' + m[2]; }
+      return tok;
+    });
+    return sentence(toks.join(' '), V.en);
+  }
+  /* The lesson's new words that belong to a phrase: each word is listed once, under the first phrase that has it. */
+  function wordsByPhrase(lesson, g) {
+    const out = {}, taken = new Set();
+    for (const p of lesson.phrases) {
+      const flat = ' ' + p.en.toLowerCase().replace(/\{[a-z]+\}/g, ' ').replace(/[.,?]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+      const used = slotsIn(p.en);
+      out[p.id] = [];
+      lesson.words.forEach((w, i) => {
+        if (taken.has(i)) return;
+        const low = w.en.toLowerCase(), person = RESERVED_WORDS[low];
+        if (person) {
+          const slot = low === "he's" || low === "she's" ? 'pron' : 'poss';
+          if (!used.includes(slot)) return;
+          taken.add(i);
+          if (!g || person === g) out[p.id].push(w);
+        } else if (flat.includes(' ' + low + ' ')) { taken.add(i); out[p.id].push(w); }
+      });
+    }
+    return out;
+  }
+
+  /* ---------- Speech ---------- */
+  // What recognition heard counts when it holds one of the keywords (spec 2.5). Never a grade.
+  function heardOk(heard, keywords) {
+    const toks = new Set(stripAccents(String(heard).toLowerCase()).replace(/[’`]/g, "'").replace(/[^a-z0-9']+/g, ' ').trim().split(' '));
+    return keywords.some(k => toks.has(stripAccents(String(k).toLowerCase())));
+  }
+  const valueWords = v => stripAccents(String(v || '').toLowerCase()).replace(/[^a-z0-9']+/g, ' ').trim().split(' ').filter(w => w.length > 1);
+  function phraseKeywords(item, V) {
+    const fixed = item.en.replace(/\{[a-z]+\}/g, ' ').toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim().split(' ').filter(w => w.length > 2);
+    let extra = [];
+    for (const k of slotsIn(item.en)) extra = extra.concat(valueWords(V.en[k]));
+    return fixed.concat(extra);
+  }
+  /* The respelling prepared for a Spanish voice (spec 3.4): lower case, no hyphens, "ii" as "i", and a written
+     accent on the vowel of the stressed syllable. A name the learner gave is left as it is. */
+  function sayForSpanishVoice(say) {
+    const ACC = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' };
+    return String(say).split(' ').map(tok => {
+      if (!/^[A-Za-z]+(-[A-Za-z]+)*$/.test(tok)) return tok;
+      const syl = tok.split('-');
+      if (syl.length === 1) return tok === tok.toLowerCase() ? tok.replace(/ii/g, 'i') : tok;
+      if (!syl.every(s => s === s.toLowerCase() || s === s.toUpperCase())) return tok;
+      return syl.map(s => {
+        let low = s.toLowerCase().replace(/ii/g, 'i');
+        if (s !== s.toUpperCase() || s === s.toLowerCase()) return low;
+        let at = -1;
+        for (let i = 0; i < low.length; i++) if ('aeo'.includes(low[i])) { at = i; break; }
+        if (at < 0) for (let i = low.length - 1; i >= 0; i--) if ('iu'.includes(low[i])) { at = i; break; }
+        return at < 0 ? low : low.slice(0, at) + ACC[low[at]] + low.slice(at + 1);
+      }).join('');
+    }).join(' ');
+  }
+
+  /* ---------- The ChatGPT hand-off (spec 6.2, 6.5) ---------- */
+  function buildHandoff(handoff, template, phrases, name, classLabel, opt) {
+    opt = opt || {};
+    const last = opt.last || null, week = opt.week || '';
+    const lim = handoff.limits, empty = handoff.empty, selfr = handoff.self_report;
+    name = clip(name, lim.name);
+    const review = (opt.review || []).slice(0, lim.review_phrases);
+    const state = { comment: true, review: review.length, week: true, lastTitleOnly: false };
+    const render = () => {
+      let lastLine;
+      if (!last) lastLine = empty.last;
+      else {
+        lastLine = clip(last.title, lim.last_title) + '.';
+        if (!state.lastTitleOnly) {
+          let detail = '';
+          if (last.ok != null) {
+            lastLine += ` Nota: ${last.ok} de ${last.total} frases bien.`;
+            detail = last.comment || '';
+          } else if (last.how) {
+            const how = selfr.how.find(h => h.id === last.how);
+            if (how) lastLine += ' ' + how.last;
+            detail = last.hard ? selfr.last_hard.replace('{phrase}', last.hard) : '';
+          }
+          if (state.comment && detail) lastLine += ' ' + clip(detail, lim.last_comment);
+        }
+      }
+      const parts = {
+        name,
+        class_label: clip(classLabel, lim.class_label),
+        last: lastLine,
+        week: state.week && week ? clip(week, lim.week) : empty.week,
+        review: review.slice(0, state.review).map((s, i) => `R${i + 1}. ${s}`).join('\n') || empty.review,
+        phrases: phrases.map((s, i) => `${i + 1}. ${s}`).join('\n')
+      };
+      return handoff.templates[template].join('\n').replace(/\{(\w+)\}/g, (m, k) => (parts[k] != null ? parts[k] : m));
+    };
+    const cuts = [];
+    let text = render();
+    for (const cut of handoff.cut_order[template]) {
+      if (codePoints(text) <= handoff.max_chars) break;
+      if (cut === 'week') state.week = false;
+      else if (cut === 'last_comment') state.comment = false;
+      else if (cut === 'review_to_1') state.review = Math.min(state.review, 1);
+      else if (cut === 'review_to_0') state.review = 0;
+      else if (cut === 'last_to_title') state.lastTitleOnly = true;
+      cuts.push(cut);
+      text = render();
+    }
+    return { text, cuts, chars: codePoints(text), fits: codePoints(text) <= handoff.max_chars };
+  }
+
+  /* ---------- The tutor's note (spec 6.3) ---------- */
+  const NUMBER_WORDS = { uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6 };
+  const NOTE_LABELS = [['ok', 'frases bien'], ['review', 'frases por repasar'], ['skipped', 'no alcanzamos'],
+    ['comment', 'comentario'], ['end', 'fin de nota']];
+  function parseNote(pasted, phrases, rawLimit) {
+    phrases = phrases || 5; rawLimit = rawLimit || 300;
+    let text = String(pasted == null ? '' : pasted).normalize('NFC').trim().slice(-3000);
+    const out = { parsed: false, ok: [], review: [], skipped: [], comment: '', raw: text.slice(0, rawLimit) };
+    text = text.replace(/[*_`#>]/g, ' ');
+    let flat = '';
+    for (let i = 0; i < text.length; i++) {   // same length as text, so positions carry over
+      const c = stripAccents(text[i].toLowerCase());
+      flat += c.length === 1 ? c : ' ';
+    }
+    const start = flat.lastIndexOf('nota de clase');
+    if (start < 0) return out;
+    const squash = s => s.split(/\s+/).filter(Boolean).join(' ');
+    out.raw = squash(text.slice(start)).slice(0, rawLimit);
+    const marks = [];
+    for (const [key, label] of NOTE_LABELS) {
+      const m = new RegExp(label.replace(/ /g, ' ') + (key !== 'end' ? '\\s*:' : '')).exec(flat.slice(start));
+      if (m) marks.push([start + m.index, start + m.index + m[0].length, key]);
+    }
+    marks.sort((a, b) => a[0] - b[0]);
+    const numbers = value => {
+      const found = new Set();
+      for (let i = 0; i < value.length; i++) {
+        const c = value[i], before = i ? value[i - 1] : ' ', after = i + 1 < value.length ? value[i + 1] : ' ';
+        if (c >= '1' && c <= '9' && !/[a-z0-9]/.test(before) && !/[0-9]/.test(after)) found.add(+c);
+      }
+      for (const w of value.match(/[a-z]+/g) || []) if (NUMBER_WORDS[w]) found.add(NUMBER_WORDS[w]);
+      return [...found].filter(n => n >= 1 && n <= phrases).sort((a, b) => a - b);
+    };
+    marks.forEach(([, from, key], i) => {
+      const to = i + 1 < marks.length ? marks[i + 1][0] : flat.length;
+      const value = flat.slice(from, to), original = squash(text.slice(from, to));
+      if (key === 'ok' || key === 'review' || key === 'skipped') out[key] = numbers(value);
+      else if (key === 'comment' && !original.startsWith('(')) out.comment = original.replace(/^[ -]+|[ -]+$/g, '').slice(0, 200);
+    });
+    out.review = out.review.filter(n => !out.ok.includes(n));
+    out.skipped = out.skipped.filter(n => !out.ok.includes(n) && !out.review.includes(n));
+    out.parsed = !!(out.ok.length || out.review.length || out.skipped.length);
+    if (!out.parsed) out.comment = '';
+    return out;
+  }
+
+  /* ---------- Dates ---------- */
+  const pad = n => String(n).padStart(2, '0');
+  const dayStr = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parseDay = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+  const addDays = (s, n) => { const d = parseDay(s); d.setDate(d.getDate() + n); return dayStr(d); };
+  const daysBetween = (a, b) => Math.round((parseDay(b) - parseDay(a)) / 86400000);
+  const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const niceDay = s => { const d = parseDay(s); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+
+  /* ---------- The learner ---------- */
+  const DOORS = [
+    { id: 'cero', icon: '🌱', label: 'Parto de cero' },
+    { id: 'otra-vez', icon: '🔁', label: 'He empezado varias veces y siempre quedo en lo mismo' },
+    { id: 'me-defiendo', icon: '🚶', label: 'Me defiendo' }
+  ];
+  // Plan, section 8. The hints are ours and only the first four have one.
+  const MILESTONES = [
+    { id: 'said_it', name: 'Le dije una frase mía a alguien', hint: 'Puede pasar hoy mismo.' },
+    { id: 'caught_word', name: 'Reconocí una palabra mía en una canción o un video', hint: 'Suele pasar en la primera semana.' },
+    { id: 'read_it', name: 'Entendí un letrero o un botón sin traducir', hint: 'Suele pasar en las primeras semanas.' },
+    { id: 'got_question', name: 'Entendí la pregunta sin mirar el español', hint: 'Puede pasar en tus primeras clases.' },
+    { id: 'whole_sentence', name: 'Entendí una frase entera de mi tema' },
+    { id: 'real_exchange', name: 'Crucé unas frases en inglés con alguien' },
+    { id: 'by_accident', name: 'Entendí algo sin querer' },
+    { id: 'laughed', name: 'Me reí de un chiste sin intentarlo' }
+  ];
+  const LOG_KINDS = [
+    { id: 'song', icon: '🎵', label: 'Una canción' }, { id: 'video', icon: '📺', label: 'Un video o una serie' },
+    { id: 'audio', icon: '🎧', label: 'Un audio o podcast' }, { id: 'game', icon: '🎮', label: 'Un juego' },
+    { id: 'talk', icon: '💬', label: 'Una conversación' }
+  ];
+  const UNDERSTOOD = ['Nada', 'Algo', 'Mucho'];
+  const SPINE = ['Yo y mi tema', 'Lo que hago', 'Conversemos', 'Por qué', 'Mi gente', 'Repaso: yo en un minuto',
+    'Cuándo y dónde', 'Cómo estuvo', 'Qué hice', 'Preguntas del pasado', 'Lo que viene', 'Repaso: mi semana'];
+  const CHECKPOINTS = { 6: [1, 2, 3, 4, 5], 12: [7, 8, 9, 10, 11] };
+  const SESSIONS = 12;
+
+  const doorDefaults = door => ({ pace: door === 'cero' ? 3 : 5, slow: 0.7, norm: 1, big: 0, es: 'show', mode: 'said',
+    try: door !== 'cero' && !!door, first: '' });
+  function newProfile() {
+    return { v: 2, name: '', door: '', about: '', unmatched: false, topics: [], interests: [], wanted: [],
+      set: doorDefaults(''), vals: {}, classes: [], ph: {}, hid: [], cp: {}, log: [], days: 0, ms: {},
+      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null };
+  }
+  /* Reads whatever was stored. Returns {profile, from}: from is 'v2', or 'v1' when a version-1 profile was
+     converted (name and "about" kept, lesson progress reset, set-up to be finished), or null for nothing usable. */
+  function migrate(stored) {
+    if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return { profile: null, from: null };
+    const name = typeof stored.name === 'string' ? stored.name.trim().slice(0, 30) : '';
+    if (!name) return { profile: null, from: null };
+    const p = newProfile();
+    if (stored.v === 2) {
+      for (const k of Object.keys(p)) if (stored[k] != null && typeof stored[k] === typeof p[k] && Array.isArray(stored[k]) === Array.isArray(p[k])) p[k] = stored[k];
+      for (const k of ['hunt', 'avatar']) if (stored[k] && typeof stored[k] === 'object') p[k] = stored[k];
+      p.set = Object.assign(doorDefaults(p.door), stored.set && typeof stored.set === 'object' ? stored.set : {});
+      p.name = name;
+      return { profile: p, from: 'v2' };
+    }
+    p.name = name;
+    p.about = typeof stored.about === 'string' ? stored.about.slice(0, 600) : '';
+    p.door = ({ cero: 'cero', basico: 'otra-vez', intermedio: 'me-defiendo', avanzado: 'me-defiendo' })[stored.level] || '';
+    p.set = doorDefaults(p.door);
+    return { profile: p, from: 'v1' };
+  }
+
+  const lessonParts = id => { const i = String(id).lastIndexOf('-'); return { topic: id.slice(0, i), n: +id.slice(i + 1) }; };
+  const doneSessions = user => new Set(user.classes.map(c => lessonParts(c.lesson).n));
+  const hasLesson = (index, topic, n) => !!(index && index.lessons && (index.lessons[topic] || []).includes(n));
+  const topicById = (cat, id) => cat.topics.find(t => t.id === id);
+  const ownTopics = user => user.topics.concat(user.interests.length && !user.topics.includes('my-interest') ? ['my-interest'] : []);
+
+  /* What the home screen offers next (spec 8, "The path"). The position is the lowest session not done yet.
+     skins: the learner's topics that have it. Otherwise daily-life (why: 'ends' when their topics stop before it,
+     'unwritten' when the file is not there yet). Otherwise others (any topic that has it) and ahead (the next
+     later session that can be done now, offered as an extra while the missing one is written). */
+  function planNext(user, cat, index) {
+    const done = doneSessions(user), own = ownTopics(user);
+    let n = 1;
+    while (n <= SESSIONS && done.has(n)) n++;
+    if (n > SESSIONS) return { n: null, finished: true, skins: [], others: [], ahead: null };
+    const sessionsOf = id => { const t = topicById(cat, id); return t ? t.sessions : 0; };
+    const skinsAt = k => own.filter(id => sessionsOf(id) >= k && hasLesson(index, id, k));
+    const out = { n, finished: false, skins: skinsAt(n), fallback: null, why: null, others: [], ahead: null };
+    if (out.skins.length) return out;
+    const fb = (cat.topics.find(t => t.fallback) || { id: 'daily-life' }).id;
+    out.why = own.length && own.every(id => sessionsOf(id) < n) ? 'ends' : 'unwritten';
+    if (hasLesson(index, fb, n)) { out.fallback = fb; return out; }
+    out.others = cat.topics.filter(t => !own.includes(t.id) && t.kind !== 'generic' && hasLesson(index, t.id, n)).map(t => t.id);
+    for (let k = n + 1; k <= SESSIONS; k++) {
+      if (done.has(k)) continue;
+      const skins = skinsAt(k).concat(!skinsAt(k).length && hasLesson(index, fb, k) ? [fb] : []);
+      if (skins.length) { out.ahead = { n: k, skins }; break; }
+    }
+    return out;
+  }
+  /* "Otra vuelta": the session just done, in another of the learner's topics. An extra, never the way forward. */
+  function otraVuelta(user, cat, index) {
+    if (!user.classes.length) return [];
+    const last = lessonParts(user.classes[user.classes.length - 1].lesson);
+    const have = new Set(user.classes.map(c => c.lesson));
+    return ownTopics(user).filter(id => hasLesson(index, id, last.n) && !have.has(id + '-' + last.n)).map(id => ({ topic: id, n: last.n }));
+  }
+
+  /* Days with English in the seven days that end today, and the line the hand-off carries (spec 6.2). */
+  function weekDays(user, today) {
+    const days = [];
+    for (let i = 6; i >= 0; i--) { const d = addDays(today, -i); days.push({ d, on: user.log.some(e => e.d === d) }); }
+    return days;
+  }
+  function newestMilestone(user) {
+    let best = null;
+    MILESTONES.forEach((m, i) => {
+      const got = user.ms[m.id];
+      if (got && (!best || got.d > best.d || (got.d === best.d && i > best.i))) best = { d: got.d, i, m };
+    });
+    return best && best.m;
+  }
+  function weekLine(user, today) {
+    const n = weekDays(user, today).filter(x => x.on).length, m = newestMilestone(user);
+    if (!n && !m) return '';
+    return `${n} de 7 días con inglés.` + (m ? ` ${m.name}.` : '');
+  }
+  // One entry per day for what logs itself (a lesson, "Mis frases"); the two-tap log keeps every entry.
+  function addLog(user, today, what, understood) {
+    if (understood == null && user.log.some(e => e.d === today && e.w === what)) return false;
+    if (!user.log.some(e => e.d === today)) user.days = (user.days || 0) + 1;
+    const e = { d: today, w: what };
+    if (understood != null) e.u = understood;
+    user.log.push(e);
+    if (user.log.length > 120) user.log = user.log.slice(-120);
+    return true;
+  }
+
+  /* "Mis frases": ph[key] = [day learned, gap in days, day due, recalled after 7+ days (0/1)]. */
+  const phraseKey = (lessonId, pid) => lessonId + '.' + pid;
+  function learn(user, key, today) { if (!user.ph[key]) user.ph[key] = [today, 1, addDays(today, 1), 0]; }
+  function recallResult(user, key, hit, today) {
+    const e = user.ph[key];
+    if (!e) return;
+    if (hit) {
+      if (daysBetween(e[0], today) >= 7) e[3] = 1;
+      e[1] = Math.min(e[1] * 2, 64); e[2] = addDays(today, e[1]);   // a hit doubles its gap
+    } else { e[1] = 1; e[2] = today; }                              // a miss returns next time
+  }
+  const duePhrases = (user, today) => Object.keys(user.ph).filter(k => user.ph[k][2] <= today)
+    .sort((a, b) => (user.ph[a][2] < user.ph[b][2] ? -1 : user.ph[a][2] > user.ph[b][2] ? 1 : 0));
+  const recalled7 = user => Object.keys(user.ph).filter(k => user.ph[k][3]).length;
+
+  /* The profile must fit the server's 32 KiB. Drops, in order: old raw notes, old log entries, old comments. */
+  const bytes = o => new TextEncoder().encode(JSON.stringify(o)).length;
+  function fitProfile(user, max) {
+    max = max || 30000;
+    if (bytes(user) <= max) return user;
+    user.classes.slice(0, -1).forEach(c => { if (c.note) delete c.note.raw; });
+    if (bytes(user) <= max) return user;
+    user.log = user.log.slice(-30);
+    if (bytes(user) <= max) return user;
+    user.about = user.about.slice(0, 200);
+    user.classes.slice(0, -1).forEach(c => { if (c.note) c.note.comment = ''; });
+    Object.keys(user.ms).forEach(k => { delete user.ms[k].w; });
+    return user;
+  }
+
+  return { stripAccents, normText, fill, sentence, clip, codePoints, matchTopics, matchInterests, RESERVED, usesPerson, genderKey,
+    cleanValue, genderize, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
+    phraseKeywords, sayForSpanishVoice, buildHandoff, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
+    DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
+    lessonParts, doneSessions, hasLesson, topicById, ownTopics, planNext, otraVuelta, weekDays, newestMilestone,
+    weekLine, addLog, phraseKey, learn, recallResult, duePhrases, recalled7, bytes, fitProfile };
+});
