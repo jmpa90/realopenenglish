@@ -38,8 +38,8 @@
   "words": [
     {"en": "part of", "es": "parte de", "say": "part ov"},
     {"en": "family", "es": "familia", "say": "FA-mi-li"},
-    {"en": "He's", "es": "él es, él está", "say": "jis", "note_es": "Forma corta de He is. Se usa si tu mascota es macho."},
-    {"en": "She's", "es": "ella es, ella está", "say": "shis", "note_es": "Forma corta de She is. Se usa si tu mascota es hembra."},
+    {"en": "He's", "es": "él es, él está", "say": "jiis", "note_es": "Forma corta de He is. Se usa si tu mascota es macho."},
+    {"en": "She's", "es": "ella es, ella está", "say": "shiis", "note_es": "Forma corta de She is. Se usa si tu mascota es hembra."},
     {"en": "sleep all day", "es": "dormir todo el día", "say": "sliip ol dei", "note_es": "Después de can la acción va igual que con I: can sleep."},
     {"en": "His", "es": "su (de él)", "say": "jis"},
     {"en": "Her", "es": "su (de ella)", "say": "jer"},
@@ -54,8 +54,8 @@
   "sound": {
     "id": "sh",
     "title_es": "La sh de She's",
-    "text_es": "Es el sonido con que se pide silencio: «shhh». She's suena «shis». No es la ch de «chao»: la lengua no golpea, el aire sale suave y largo.",
-    "words": [{"en": "She's", "say": "shis"}]
+    "text_es": "Es el sonido con que se pide silencio: «shhh». She's suena «shiis». No es la ch de «chao»: la lengua no golpea, el aire sale suave y largo.",
+    "words": [{"en": "She's", "say": "shiis"}]
   },
   "hunt": [
     {"en": "family", "es": "familia", "say": "FA-mi-li"},

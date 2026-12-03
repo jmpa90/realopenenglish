@@ -150,7 +150,7 @@ class ValidatorTest(unittest.TestCase):
         self.rejects("no third-person verb", phrase(1, en="My favorite team wins {team}."))
         self.rejects("'has' is not allowed", phrase(1, en="My team has {team}."))
         self.rejects("only verbs allowed", phrase(1, en="My favorite team and {team}."))
-        self.rejects("use the {pron} or {poss} slot", phrase(2, en="He's a big fan.", es="Él es muy fanático.", say="jis a big fan"), F5)
+        self.rejects("use the {pron} or {poss} slot", phrase(2, en="He's a big fan.", es="Él es muy fanático.", say="jiis a big fan"), F5)
         self.rejects("after a name as subject", phrase(0, en="{buddy} and the races.", es="{buddy} y las carreras.", say="{buddy} and de REI-sis"), F5)
         self.rejects("starts at session 5", phrase(4, en="{pron} {who}.", es="{pron} {who}.", say="{pron} {who}"))
 

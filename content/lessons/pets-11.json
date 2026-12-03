@@ -21,7 +21,7 @@
       {"en": "this week", "es": "esta semana", "say": "dis uiik"},
       {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"},
       {"en": "next month", "es": "el próximo mes", "say": "nekst manz"},
-      {"en": "this year", "es": "este año", "say": "dis iir"}
+      {"en": "this year", "es": "este año", "say": "dis yir"}
     ]},
     {"id": "weekend", "type": "choice", "ask_es": "¿Qué van a hacer tu mascota y tú?", "options": [
       {"en": "stay home", "es": "quedarnos en casa", "say": "stei joum"},

@@ -86,7 +86,7 @@ test('slots: reserved slots, él o ella, o/a endings', () => {
   const f5 = lesson('formula1-5');
   const she = YE.valuesFor(f5, { buddy: 'Ana', 'pron:buddy': 'she', relation: 'friend', trait: 'funny', buddyteam: 'Haas' }, { name: 'Camila' });
   const p = id => YE.fillItem(f5.phrases.find(x => x.id === id), she, f5);
-  assert.deepStrictEqual([p('p2').en, p('p2').es, p('p2').say], ["She's my friend.", 'Ella es mi amiga.', 'shis mai frend']);
+  assert.deepStrictEqual([p('p2').en, p('p2').es, p('p2').say], ["She's my friend.", 'Ella es mi amiga.', 'shiis mai frend']);
   assert.strictEqual(p('p3').es, 'Ella es muy fanática.');
   assert.strictEqual(p('p4').es, 'Ella es divertida.');
   assert.deepStrictEqual([p('p5').en, p('p5').say], ['Her favorite team is Haas.', 'jer FEI-vrit tiim is jas']);

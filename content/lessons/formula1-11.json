@@ -29,7 +29,7 @@
       {"en": "in two weeks", "es": "en dos semanas", "say": "in tu uiiks"},
       {"en": "this month", "es": "este mes", "say": "dis manz"},
       {"en": "next month", "es": "el próximo mes", "say": "nekst manz"},
-      {"en": "next year", "es": "el próximo año", "say": "nekst iir"}
+      {"en": "next year", "es": "el próximo año", "say": "nekst yir"}
     ]},
     {"id": "buddy", "type": "name", "ask_es": "¿Con quién hablas de las carreras?", "placeholder_es": "Escribe su nombre", "max": 15}
   ],

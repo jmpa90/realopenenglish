@@ -71,8 +71,8 @@ def new_words(n):
 RESERVED = {"name", "pron", "poss", "thing", "do"}
 ES_ONLY = {"doinf": "do"}
 RESERVED_VALUES = {
-    "pron": [{"id": "he", "en": "he's", "es": "él", "say": "jis"},
-             {"id": "she", "en": "she's", "es": "ella", "say": "shis"}],
+    "pron": [{"id": "he", "en": "he's", "es": "él", "say": "jiis"},
+             {"id": "she", "en": "she's", "es": "ella", "say": "shiis"}],
     "poss": [{"id": "he", "en": "his", "es": "su", "say": "jis"},
              {"id": "she", "en": "her", "es": "su", "say": "jer"}],
 }
