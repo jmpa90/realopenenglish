@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "daily-life-7",
+  "topic": "daily-life",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mis horarios y mi barrio",
+  "goal_es": "Vas a poder decir a qué hora te levantas, qué hay cerca de tu casa y qué haces los sábados. Y preguntar dónde está el baño y cuándo es un cumpleaños.",
+  "slots": [
+    {"id": "wake", "type": "choice", "ask_es": "¿A qué hora te levantas?", "options": [
+      {"en": "five", "es": "cinco", "say": "faiv"},
+      {"en": "six", "es": "seis", "say": "siks"},
+      {"en": "six thirty", "es": "seis y media", "say": "siks ZER-ti"},
+      {"en": "seven", "es": "siete", "say": "SE-ven"},
+      {"en": "seven thirty", "es": "siete y media", "say": "SE-ven ZER-ti"},
+      {"en": "eight", "es": "ocho", "say": "eit"},
+      {"en": "nine", "es": "nueve", "say": "nain"},
+      {"en": "ten", "es": "diez", "say": "ten"}
+    ]},
+    {"id": "near", "type": "choice", "ask_es": "¿Qué hay cerca de tu casa?", "options": [
+      {"en": "a park", "es": "un parque", "say": "a park"},
+      {"en": "a store", "es": "un almacén", "say": "a stor"},
+      {"en": "a bakery", "es": "una panadería", "say": "a BEI-ke-ri"},
+      {"en": "a pharmacy", "es": "una farmacia", "say": "a FAR-ma-si"},
+      {"en": "a supermarket", "es": "un supermercado", "say": "a SU-per-mar-ket"},
+      {"en": "a school", "es": "un colegio", "say": "a skul"},
+      {"en": "a church", "es": "una iglesia", "say": "a cherch"},
+      {"en": "a bus stop", "es": "un paradero", "say": "a bas stap"}
+    ]},
+    {"id": "sat", "type": "choice", "ask_es": "¿Qué haces los sábados?", "options": [
+      {"en": "rest", "es": "descanso", "say": "rest"},
+      {"en": "clean the house", "es": "limpio la casa", "say": "kliin de jaus"},
+      {"en": "go shopping", "es": "voy de compras", "say": "gou SHA-ping"},
+      {"en": "see my family", "es": "veo a mi familia", "say": "sii mai FA-mi-li"},
+      {"en": "see my friends", "es": "veo a mis amigos", "say": "sii mai frends"},
+      {"en": "work", "es": "trabajo", "say": "uerk"},
+      {"en": "sleep late", "es": "duermo hasta tarde", "say": "sliip leit"},
+      {"en": "play soccer", "es": "juego fútbol", "say": "plei SA-ker"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I get up at {wake}.", "es": "Me levanto a las {wake}.", "say": "ai guet ap at {wake}"},
+    {"id": "p2", "en": "There's {near} near my home.", "es": "Hay {near} cerca de mi casa.", "say": "ders {near} nir mai joum"},
+    {"id": "p3", "en": "I {sat} on Saturdays.", "es": "Los sábados {sat}.", "say": "ai {sat} on SA-ter-deis"},
+    {"id": "p4", "en": "Where is the bathroom?", "es": "¿Dónde está el baño?", "say": "uer is de BAZ-rum"},
+    {"id": "p5", "en": "When is your birthday?", "es": "¿Cuándo es tu cumpleaños?", "say": "uen is ior BERZ-dei"}
+  ],
+  "words": [
+    {"en": "at", "es": "a (con la hora)", "say": "at"},
+    {"en": "There's", "es": "hay (una cosa)", "say": "ders", "note_es": "Para varias cosas se dice There are."},
+    {"en": "near", "es": "cerca de", "say": "nir"},
+    {"en": "home", "es": "casa, hogar", "say": "joum", "note_es": "Es el lugar donde vives, sea casa o departamento."},
+    {"en": "on Saturdays", "es": "los sábados", "say": "on SA-ter-deis"},
+    {"en": "the bathroom", "es": "el baño", "say": "de BAZ-rum"},
+    {"en": "When", "es": "cuándo", "say": "uen"},
+    {"en": "your birthday", "es": "tu cumpleaños", "say": "ior BERZ-dei"}
+  ],
+  "tip": {
+    "id": "time-at-on",
+    "title_es": "At con la hora, on con el día",
+    "text_es": "En español decimos «a las siete» y «los sábados». En inglés la hora lleva at: «at seven». El día lleva on: «on Saturdays», con una s al final cuando es todos los sábados. Y los días se escriben siempre con mayúscula.",
+    "phrases": ["p1", "p3"]
+  },
+  "sound": {
+    "id": "th-d",
+    "title_es": "La th de There's y de the",
+    "text_es": "Esta th se parece a la d suave de «nada»: la punta de la lengua toca apenas los dientes de arriba. There's suena «ders» y the suena «de». No es una t, ni una d fuerte como la de «dos».",
+    "words": [{"en": "There's", "say": "ders"}, {"en": "the", "say": "de"}]
+  },
+  "hunt": [
+    {"en": "near", "es": "cerca", "say": "nir"},
+    {"en": "Saturday", "es": "sábado", "say": "SA-ter-dei"},
+    {"en": "happy birthday", "es": "feliz cumpleaños", "say": "JA-pi BERZ-dei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "near", "options": ["near", "at", "when"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "birthday", "options": ["birthday", "near", "get"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What time do you get up?", "es": "¿A qué hora te levantas?", "say": "uat taim du iu guet ap", "answer": "p1", "keywords": ["get", "up", "at"]},
+    {"id": "q2", "en": "What is there near your home?", "es": "¿Qué hay cerca de tu casa?", "say": "uat is der nir ior joum", "answer": "p2", "keywords": ["there's", "near", "home"]},
+    {"id": "q3", "en": "What do you do on Saturdays?", "es": "¿Qué haces los sábados?", "say": "uat du iu du on SA-ter-deis", "answer": "p3", "keywords": ["saturdays"]}
+  ],
+  "review": [
+    {"lesson": "daily-life-2", "phrase": "p1"},
+    {"lesson": "daily-life-5", "phrase": "p1"},
+    {"lesson": "daily-life-4", "phrase": "p2"}
+  ]
+}

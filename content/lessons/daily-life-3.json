@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "daily-life-3",
+  "topic": "daily-life",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Quiero aprender inglés",
+  "goal_es": "Vas a poder decir para qué quieres aprender inglés y qué puedes hacer, preguntar a qué se dedica otra persona y pedir que te repitan.",
+  "slots": [
+    {"id": "reason", "type": "choice", "ask_es": "¿Para qué quieres aprender inglés?", "options": [
+      {"en": "for work", "es": "para el trabajo", "say": "for uerk"},
+      {"en": "to travel", "es": "para viajar", "say": "tu TRA-vel"},
+      {"en": "for my family", "es": "por mi familia", "say": "for mai FA-mi-li"},
+      {"en": "for school", "es": "para mis estudios", "say": "for skul"},
+      {"en": "for fun", "es": "por gusto", "say": "for fan"},
+      {"en": "to watch movies", "es": "para ver películas", "say": "tu uach MU-vis"},
+      {"en": "for myself", "es": "para mí", "say": "for mai-SELF"}
+    ]},
+    {"id": "cant", "type": "choice", "ask_es": "¿Cuál de estas cosas no sabes hacer?", "options": [
+      {"en": "sing", "es": "cantar", "say": "sing"},
+      {"en": "dance", "es": "bailar", "say": "dans"},
+      {"en": "swim", "es": "nadar", "say": "suim"},
+      {"en": "drive", "es": "manejar", "say": "draiv"},
+      {"en": "cook", "es": "cocinar", "say": "kuk"},
+      {"en": "draw", "es": "dibujar", "say": "dro"},
+      {"en": "play the guitar", "es": "tocar guitarra", "say": "plei de gui-TAR"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to learn English {reason}.", "es": "Quiero aprender inglés {reason}.", "say": "ai uant tu lern IN-glish {reason}"},
+    {"id": "p2", "en": "I can say a few things in English.", "es": "Puedo decir algunas cosas en inglés.", "say": "ai kan sei a fiu zings in IN-glish"},
+    {"id": "p3", "en": "I can't {cant}.", "es": "No sé {cant}.", "say": "ai kant {cant}"},
+    {"id": "p4", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du"},
+    {"id": "p5", "en": "Can you repeat that, please?", "es": "¿Puedes repetir eso, por favor?", "say": "kan iu ri-PIIT dat pliis"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},
+    {"en": "learn English", "es": "aprender inglés", "say": "lern IN-glish"},
+    {"en": "I can say", "es": "puedo decir", "say": "ai kan sei"},
+    {"en": "a few things", "es": "algunas cosas", "say": "a fiu zings"},
+    {"en": "I can't", "es": "no puedo, no sé", "say": "ai kant", "note_es": "Can también es saber hacer algo: I can't swim es «No sé nadar»."},
+    {"en": "What do you", "es": "¿qué … (tú)?", "say": "uat du iu", "note_es": "Con otro do al final («What do you do») se pregunta a qué se dedica alguien."},
+    {"en": "repeat that", "es": "repetir eso", "say": "ri-PIIT dat"},
+    {"en": "please", "es": "por favor", "say": "pliis"}
+  ],
+  "tip": {
+    "id": "can",
+    "title_es": "Después de can, la acción va directo",
+    "text_es": "Con want se dice to antes de la acción: «I want to learn». Con can y can't no: «I can say», nunca «I can to say». Y can cubre dos ideas del español: «puedo» y «sé hacer algo». Por eso «I can't» seguido de una acción muchas veces es «No sé…».",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "long-i",
+    "title_es": "La i larga de please y repeat",
+    "text_es": "En please y en repeat, las letras «ea» suenan como una i estirada: «pliis», «ri-PIIT». En cambio, la i de in y de things es corta y rápida. Estira la i de please y te van a entender mucho mejor.",
+    "words": [{"en": "please", "say": "pliis"}, {"en": "repeat", "say": "ri-PIIT"}]
+  },
+  "hunt": [
+    {"en": "please", "es": "por favor", "say": "pliis"},
+    {"en": "I can't", "es": "no puedo", "say": "ai kant"},
+    {"en": "one more time", "es": "una vez más", "say": "uan mor taim", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "say", "options": ["say", "please", "that"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "repeat", "options": ["repeat", "few", "things"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you want to learn English?", "es": "¿Quieres aprender inglés?", "say": "du iu uant tu lern IN-glish", "answer": "p1", "keywords": ["want", "learn"]},
+    {"id": "q2", "en": "Can you speak English?", "es": "¿Sabes hablar inglés?", "say": "kan iu spiik IN-glish", "answer": "p2", "keywords": ["can", "say", "things"]},
+    {"id": "q3", "en": "Can you {cant}?", "es": "¿Sabes {cant}?", "say": "kan iu {cant}", "answer": "p3", "keywords": ["can't"]}
+  ],
+  "review": [
+    {"lesson": "daily-life-1", "phrase": "p2"},
+    {"lesson": "daily-life-2", "phrase": "p1"},
+    {"lesson": "daily-life-2", "phrase": "p5"}
+  ]
+}

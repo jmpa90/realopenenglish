@@ -1,0 +1,76 @@
+{
+  "format": 2,
+  "id": "daily-life-10",
+  "topic": "daily-life",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Dormiste bien?",
+  "goal_es": "Vas a poder preguntar y responder sobre ayer: si alguien durmió bien y qué hizo, y contar lo que tú no hiciste o no entendiste.",
+  "slots": [
+    {"id": "slept", "type": "choice", "ask_es": "¿Cómo dormiste anoche?", "options": [
+      {"en": "well", "es": "bien", "say": "uel"},
+      {"en": "very well", "es": "muy bien", "say": "VE-ri uel"},
+      {"en": "badly", "es": "mal", "say": "BAD-li"},
+      {"en": "a little", "es": "poco", "say": "a LI-tol"},
+      {"en": "a lot", "es": "mucho", "say": "a lat"}
+    ]},
+    {"id": "didnt", "type": "choice", "ask_es": "¿Cuál de estas cosas no hiciste ayer?", "options": [
+      {"en": "go out", "es": "salí", "say": "gou aut"},
+      {"en": "cook", "es": "cociné", "say": "kuk"},
+      {"en": "work", "es": "trabajé", "say": "uerk"},
+      {"en": "watch TV", "es": "vi televisión", "say": "uach ti-VII"},
+      {"en": "study", "es": "estudié", "say": "STA-di"},
+      {"en": "rest", "es": "descansé", "say": "rest"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Did you sleep well?", "es": "¿Dormiste bien?", "say": "did iu sliip uel"},
+    {"id": "p2", "en": "I slept {slept}.", "es": "Dormí {slept}.", "say": "ai slept {slept}"},
+    {"id": "p3", "en": "I didn't {didnt} yesterday.", "es": "Ayer no {didnt}.", "say": "ai DI-dent {didnt} IES-ter-dei"},
+    {"id": "p4", "en": "What did you do yesterday?", "es": "¿Qué hiciste ayer?", "say": "uat did iu du IES-ter-dei"},
+    {"id": "p5", "en": "I didn't understand.", "es": "No entendí.", "say": "ai DI-dent an-der-STAND"}
+  ],
+  "words": [
+    {"en": "Did you", "es": "¿tú …? (en pasado)", "say": "did iu", "note_es": "Con Did parten las preguntas sobre algo que ya pasó."},
+    {"en": "sleep", "es": "dormir", "say": "sliip"},
+    {"en": "well", "es": "bien", "say": "uel"},
+    {"en": "I slept", "es": "dormí", "say": "ai slept", "note_es": "Es el pasado de sleep."},
+    {"en": "I didn't", "es": "yo no … (en pasado)", "say": "ai DI-dent", "note_es": "Es el pasado de I don't."}
+  ],
+  "tip": {
+    "id": "did-question",
+    "title_es": "Con Did, la acción vuelve a su forma simple",
+    "text_es": "Para preguntar por algo que ya pasó, la pregunta parte con Did you. Y como Did ya avisa que es pasado, la acción vuelve a su forma simple: se dice «I slept well», pero se pregunta «Did you sleep well». Con didn't pasa lo mismo: «I didn't understand».",
+    "phrases": ["p1", "p4"]
+  },
+  "sound": {
+    "id": "s-start",
+    "title_es": "Sleep empieza con s, sin «e» adelante",
+    "text_es": "En español ninguna palabra empieza con s seguida de otra consonante, y por eso se nos escapa una e: «esliip». En inglés se parte directo con la s, como un silbido corto: «sliip», «slept». Alarga la s un momento y después di el resto.",
+    "words": [{"en": "sleep", "say": "sliip"}, {"en": "slept", "say": "slept"}]
+  },
+  "hunt": [
+    {"en": "sleep well", "es": "que duermas bien", "say": "sliip uel"},
+    {"en": "I didn't", "es": "yo no… (en pasado)", "say": "ai DI-dent"},
+    {"en": "good morning", "es": "buenos días", "say": "gud MOR-ning", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "didn't", "options": ["didn't", "sleep", "well"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "understand", "options": ["understand", "well", "yesterday"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Did you sleep well?", "es": "¿Dormiste bien?", "say": "did iu sliip uel", "answer": "p2", "keywords": ["slept"]},
+    {"id": "q2", "en": "What didn't you do yesterday?", "es": "¿Qué no hiciste ayer?", "say": "uat DI-dent iu du IES-ter-dei", "answer": "p3", "keywords": ["didn't", "yesterday"]},
+    {"id": "q3", "en": "Did you understand?", "es": "¿Entendiste?", "say": "did iu an-der-STAND", "answer": "p5", "keywords": ["didn't", "understand"]}
+  ],
+  "review": [
+    {"lesson": "daily-life-9", "phrase": "p2"},
+    {"lesson": "daily-life-9", "phrase": "p3"},
+    {"lesson": "daily-life-2", "phrase": "p5"}
+  ]
+}

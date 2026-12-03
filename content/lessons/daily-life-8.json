@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "id": "daily-life-8",
+  "topic": "daily-life",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo estuvo mi día",
+  "goal_es": "Vas a poder contar cómo estuvo ayer: dónde estuviste, cómo fue el día y cómo estabas tú. Y preguntar por el fin de semana de otra persona.",
+  "slots": [
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde estuviste ayer la mayor parte del día?", "options": [
+      {"en": "at home", "es": "en casa", "say": "at joum"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "at school", "es": "en clases", "say": "at skul"},
+      {"en": "downtown", "es": "en el centro", "say": "daun-TAUN"},
+      {"en": "out of town", "es": "fuera de la ciudad", "say": "aut ov taun"},
+      {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"}
+    ]},
+    {"id": "dayq", "type": "choice", "ask_es": "¿Cómo fue tu día de ayer?", "options": [
+      {"en": "nice", "es": "bonito", "say": "nais"},
+      {"en": "quiet", "es": "tranquilo", "say": "KUAI-et"},
+      {"en": "long", "es": "largo", "say": "long"},
+      {"en": "busy", "es": "agitado", "say": "BI-si"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "normal", "es": "normal", "say": "NOR-mal"}
+    ]},
+    {"id": "feel", "type": "choice", "ask_es": "¿Cómo estabas tú?", "options": [
+      {"en": "tired", "es": "cansado/a", "say": "TAI-erd"},
+      {"en": "happy", "es": "contento/a", "say": "JA-pi"},
+      {"en": "relaxed", "es": "relajado/a", "say": "ri-LAKST"},
+      {"en": "bored", "es": "aburrido/a", "say": "bord"},
+      {"en": "sick", "es": "enfermo/a", "say": "sik"},
+      {"en": "worried", "es": "preocupado/a", "say": "UER-id"}
+    ]},
+    {"id": "wkq", "type": "choice", "ask_es": "¿Cómo estuvo tu último fin de semana?", "options": [
+      {"en": "great", "es": "muy bueno", "say": "greit"},
+      {"en": "quiet", "es": "tranquilo", "say": "KUAI-et"},
+      {"en": "fun", "es": "entretenido", "say": "fan"},
+      {"en": "short", "es": "corto", "say": "short"},
+      {"en": "long", "es": "largo", "say": "long"},
+      {"en": "boring", "es": "aburrido", "say": "BO-ring"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I was {where} yesterday.", "es": "Ayer estuve {where}.", "say": "ai uas {where} IES-ter-dei"},
+    {"id": "p2", "en": "It was a {dayq} day.", "es": "Fue un día {dayq}.", "say": "it uas a {dayq} dei"},
+    {"id": "p3", "en": "I was {feel}.", "es": "Estaba {feel}.", "say": "ai uas {feel}"},
+    {"id": "p4", "en": "My weekend was {wkq}.", "es": "Mi fin de semana estuvo {wkq}.", "say": "mai UIIK-end uas {wkq}"},
+    {"id": "p5", "en": "How was your weekend?", "es": "¿Cómo estuvo tu fin de semana?", "say": "jau uas ior UIIK-end"}
+  ],
+  "words": [
+    {"en": "I was", "es": "estaba, estuve", "say": "ai uas"},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "It was", "es": "fue, estuvo", "say": "it uas"},
+    {"en": "weekend", "es": "fin de semana", "say": "UIIK-end"},
+    {"en": "How was", "es": "¿cómo estuvo?", "say": "jau uas"}
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Was: una sola palabra para contar cómo estuvo",
+    "text_es": "Para hablar de algo que ya pasó, I'm e It's cambian a was: «I'm at home» pasa a «I was at home», «It's a long day» pasa a «It was a long day». En español hay que elegir entre fue, estuvo, era y estaba. En inglés basta con was.",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "w",
+    "title_es": "Was suena «uas»",
+    "text_es": "La w en inglés es una u rápida, pegada a la vocal que sigue. Was se dice «uas», de un solo golpe, y weekend empieza igual: «UIIK-end». No es una v ni una «gu».",
+    "words": [{"en": "was", "say": "uas"}, {"en": "weekend", "say": "UIIK-end"}]
+  },
+  "hunt": [
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "weekend", "es": "fin de semana", "say": "UIIK-end"},
+    {"en": "last night", "es": "anoche", "say": "last nait", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "was", "options": ["was", "how", "my"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where were you yesterday?", "es": "¿Dónde estuviste ayer?", "say": "uer uer iu IES-ter-dei", "answer": "p1", "keywords": ["was", "yesterday"]},
+    {"id": "q2", "en": "How was your day?", "es": "¿Cómo estuvo tu día?", "say": "jau uas ior dei", "answer": "p2", "keywords": ["was", "day"]},
+    {"id": "q3", "en": "How was your weekend?", "es": "¿Cómo estuvo tu fin de semana?", "say": "jau uas ior UIIK-end", "answer": "p4", "keywords": ["weekend", "was"]}
+  ],
+  "review": [
+    {"lesson": "daily-life-7", "phrase": "p1"},
+    {"lesson": "daily-life-7", "phrase": "p3"},
+    {"lesson": "daily-life-5", "phrase": "p3"}
+  ]
+}

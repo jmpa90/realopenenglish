@@ -1,0 +1,90 @@
+{
+  "format": 2,
+  "id": "daily-life-9",
+  "topic": "daily-life",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hice ayer",
+  "goal_es": "Vas a poder contar lo que hiciste: qué tomaste al levantarte, a dónde fuiste, qué hiciste anoche y con quién hablaste.",
+  "slots": [
+    {"id": "drink", "type": "choice", "ask_es": "¿Qué tomas en la mañana?", "options": [
+      {"en": "coffee", "es": "café", "say": "KO-fi"},
+      {"en": "tea", "es": "té", "say": "tii"},
+      {"en": "milk", "es": "leche", "say": "milk"},
+      {"en": "juice", "es": "jugo", "say": "yus"},
+      {"en": "yerba mate", "es": "mate", "say": "IER-ba MA-tei"},
+      {"en": "water", "es": "agua", "say": "UO-ter"}
+    ]},
+    {"id": "outing", "type": "choice", "ask_es": "¿A dónde fuiste esta semana?", "options": [
+      {"en": "to work", "es": "al trabajo", "say": "tu uerk"},
+      {"en": "to school", "es": "a clases", "say": "tu skul"},
+      {"en": "to the store", "es": "a comprar", "say": "tu de stor"},
+      {"en": "to the supermarket", "es": "al supermercado", "say": "tu de SU-per-mar-ket"},
+      {"en": "to the doctor", "es": "al médico", "say": "tu de DAK-ter"},
+      {"en": "to the park", "es": "al parque", "say": "tu de park"},
+      {"en": "for a walk", "es": "a caminar", "say": "for a uok"},
+      {"en": "to church", "es": "a la iglesia", "say": "tu cherch"}
+    ]},
+    {"id": "evening", "type": "choice", "ask_es": "¿Qué hiciste anoche?", "options": [
+      {"en": "watched TV", "es": "vi televisión", "say": "uacht ti-VII"},
+      {"en": "cooked", "es": "cociné", "say": "kukt"},
+      {"en": "read", "es": "leí", "say": "red"},
+      {"en": "listened to music", "es": "escuché música", "say": "LI-send tu MIU-sik"},
+      {"en": "studied", "es": "estudié", "say": "STA-did"},
+      {"en": "worked", "es": "trabajé", "say": "uerkt"},
+      {"en": "rested", "es": "descansé", "say": "RES-tid"},
+      {"en": "watched a movie", "es": "vi una película", "say": "uacht a MU-vi"}
+    ]},
+    {"id": "person", "type": "name", "ask_es": "¿Con quién hablas todos los días?", "placeholder_es": "Escribe su nombre", "max": 20}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I got up and had {drink}.", "es": "Me levanté y tomé {drink}.", "say": "ai gat ap and jad {drink}"},
+    {"id": "p2", "en": "I went {outing}.", "es": "Fui {outing}.", "say": "ai uent {outing}"},
+    {"id": "p3", "en": "I {evening} last night.", "es": "Anoche {evening}.", "say": "ai {evening} last nait"},
+    {"id": "p4", "en": "I talked to {person}.", "es": "Hablé con {person}.", "say": "ai tokt tu {person}"},
+    {"id": "p5", "en": "How was your day?", "es": "¿Cómo estuvo tu día?", "say": "jau uas ior dei"}
+  ],
+  "words": [
+    {"en": "I got up", "es": "me levanté", "say": "ai gat ap", "note_es": "Es el pasado de I get up."},
+    {"en": "had", "es": "tomé, comí; también «tuve»", "say": "jad", "note_es": "Es el pasado de have."},
+    {"en": "I went", "es": "fui", "say": "ai uent", "note_es": "Es el pasado de go, «ir»."},
+    {"en": "last night", "es": "anoche", "say": "last nait"},
+    {"en": "I talked to", "es": "hablé con", "say": "ai tokt tu"}
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Algunas acciones cambian enteras en pasado",
+    "text_es": "Para contar lo que ya hiciste, muchas acciones en inglés cambian por completo y se aprenden como palabras nuevas: get up pasa a got up, have pasa a had y go pasa a went. Lo bueno es que no cambian según la persona, como en español: aprendes una sola forma y te sirve siempre.",
+    "phrases": ["p1", "p2"]
+  },
+  "sound": {
+    "id": "ed",
+    "title_es": "La -ed del pasado casi no suena",
+    "text_es": "Talked se escribe con -ed, pero esa e no se dice: es «tokt», de una sola sílaba. Lo mismo pasa con watched («uacht») y cooked («kukt»). No digas «tok-ed»: solo agrega una t cortita al final.",
+    "words": [{"en": "talked", "say": "tokt"}, {"en": "watched", "say": "uacht"}, {"en": "cooked", "say": "kukt"}]
+  },
+  "hunt": [
+    {"en": "last night", "es": "anoche", "say": "last nait"},
+    {"en": "I went", "es": "fui", "say": "ai uent"},
+    {"en": "what happened", "es": "¿qué pasó?", "say": "uat JA-pend", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "went", "options": ["went", "last", "night"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "had", "options": ["had", "went", "night"]},
+    {"type": "choose_phrase", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did you do yesterday?", "es": "¿Qué hiciste ayer?", "say": "uat did iu du IES-ter-dei", "answer": "p2", "keywords": ["went"]},
+    {"id": "q2", "en": "What did you do last night?", "es": "¿Qué hiciste anoche?", "say": "uat did iu du last nait", "answer": "p3", "keywords": ["last", "night"]},
+    {"id": "q3", "en": "Who did you talk to?", "es": "¿Con quién hablaste?", "say": "ju did iu tok tu", "answer": "p4", "keywords": ["talked"]}
+  ],
+  "review": [
+    {"lesson": "daily-life-8", "phrase": "p1"},
+    {"lesson": "daily-life-8", "phrase": "p2"},
+    {"lesson": "daily-life-2", "phrase": "p4"}
+  ]
+}

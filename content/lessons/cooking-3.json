@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "cooking-3",
+  "topic": "cooking",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que quiero aprender a cocinar",
+  "goal_es": "Vas a poder decir qué plato quieres aprender, qué sabes preparar y qué no, y preguntarle a otra persona si cocina y cuál es su comida favorita.",
+  "slots": [
+    {"id": "learn", "type": "name", "ask_es": "¿Qué plato quieres aprender a preparar?", "placeholder_es": "Escribe el plato", "max": 20},
+    {"id": "food", "type": "choice", "ask_es": "¿Qué sabes preparar bien?", "options": [
+      {"en": "bread", "es": "pan", "say": "bred"},
+      {"en": "empanadas", "es": "empanadas", "say": "em-pa-NA-das"},
+      {"en": "a cake", "es": "una torta", "say": "a keik"},
+      {"en": "good barbecue", "es": "un buen asado", "say": "gud BAR-bi-kiu"},
+      {"en": "soup", "es": "sopa", "say": "sup"},
+      {"en": "rice", "es": "arroz", "say": "rais"},
+      {"en": "salads", "es": "ensaladas", "say": "SA-lads"},
+      {"en": "desserts", "es": "postres", "say": "di-SERTS"}
+    ]},
+    {"id": "cantmake", "type": "choice", "ask_es": "¿Qué no sabes preparar?", "options": [
+      {"en": "bread", "es": "pan", "say": "bred"},
+      {"en": "cakes", "es": "tortas", "say": "keiks"},
+      {"en": "rice", "es": "arroz", "say": "rais"},
+      {"en": "sushi", "es": "sushi", "say": "SU-shi"},
+      {"en": "fish", "es": "pescado", "say": "fish"},
+      {"en": "sauces", "es": "salsas", "say": "SO-sis"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to learn to make {learn}.", "es": "Quiero aprender a preparar {learn}.", "say": "ai uant tu lern tu meik {learn}"},
+    {"id": "p2", "en": "I can make {food}.", "es": "Sé preparar {food}.", "say": "ai kan meik {food}"},
+    {"id": "p3", "en": "I can't make {cantmake}.", "es": "No sé preparar {cantmake}.", "say": "ai kant meik {cantmake}"},
+    {"id": "p4", "en": "Do you cook?", "es": "¿Tú cocinas?", "say": "du iu kuk"},
+    {"id": "p5", "en": "What's your favorite food?", "es": "¿Cuál es tu comida favorita?", "say": "uats ior FEI-vrit fud"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},
+    {"en": "learn", "es": "aprender", "say": "lern"},
+    {"en": "make", "es": "hacer, preparar", "say": "meik"},
+    {"en": "I can", "es": "puedo, sé", "say": "ai kan", "note_es": "Can también es saber hacer algo."},
+    {"en": "I can't", "es": "no puedo, no sé", "say": "ai kant"},
+    {"en": "Do you", "es": "¿tú …?", "say": "du iu", "note_es": "Con Do you parten muchas preguntas."},
+    {"en": "What's your", "es": "¿cuál es tu…?", "say": "uats ior"},
+    {"en": "food", "es": "comida", "say": "fud"}
+  ],
+  "tip": {
+    "id": "can",
+    "title_es": "Después de can, la acción va directo",
+    "text_es": "Con want se dice to antes de la acción: «I want to learn». Con can y can't no: «I can make», nunca «I can to make». Y can cubre dos ideas del español, «puedo» y «sé hacer algo». Por eso «I can make…» es «Sé preparar…».",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "w",
+    "title_es": "Want y What's empiezan con una u rápida",
+    "text_es": "La w en inglés suena como una u corta, pegada a la vocal que sigue: want es «uant» y What's es «uats». No es una v ni una «gu»: los labios parten redondos, como para decir «u», y se abren de inmediato.",
+    "words": [{"en": "want", "say": "uant"}, {"en": "What's", "say": "uats"}]
+  },
+  "hunt": [
+    {"en": "make", "es": "hacer, preparar", "say": "meik"},
+    {"en": "food", "es": "comida", "say": "fud"},
+    {"en": "enjoy your meal", "es": "buen provecho", "say": "en-YOI ior miil", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "make", "options": ["make", "food", "favorite"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want to learn?", "es": "¿Qué quieres aprender?", "say": "uat du iu uant tu lern", "answer": "p1", "keywords": ["want", "learn", "make"]},
+    {"id": "q2", "en": "What can you make?", "es": "¿Qué sabes preparar?", "say": "uat kan iu meik", "answer": "p2", "keywords": ["can", "make"]},
+    {"id": "q3", "en": "Can you make {cantmake}?", "es": "¿Sabes preparar {cantmake}?", "say": "kan iu meik {cantmake}", "answer": "p3", "keywords": ["can't", "make"]}
+  ],
+  "review": [
+    {"lesson": "cooking-1", "phrase": "p2"},
+    {"lesson": "cooking-2", "phrase": "p1"},
+    {"lesson": "cooking-2", "phrase": "p3"}
+  ]
+}
