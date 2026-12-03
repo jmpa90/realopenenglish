@@ -51,8 +51,21 @@
   // The answer to "¿Él o ella?" is kept with the slot that names the person, so later lessons reuse it.
   const genderKey = lesson => { const s = (lesson.slots || []).find(x => x.type === 'name'); return s ? 'pron:' + s.id : 'pron'; };
   const cleanValue = (v, max) => String(v).replace(/[{}\r\n]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max || 24);
-  // "divertido/a" becomes "divertido" or "divertida" once the page knows who the phrase is about.
-  const genderize = (es, g) => String(es).replace(/([a-zñáéíóú]+)o\/a(?![a-zñáéíóú])/gi, (m, stem) => stem + (g === 'she' ? 'a' : 'o'));
+  /* Spanish written with both genders (spec 4.2). A bare form, "divertido/a", is about the person the learner
+     names in a lesson with {pron} or {poss}, or about the thing chosen in the slot the lesson names in 'agree'.
+     A form in square brackets, "[cansado/a]", is about the learner. The learner never reads a slash. */
+  const feminine = w => (/[oe]$/i.test(w) ? w.slice(0, -1) + 'a' : /ón$/i.test(w) ? w.slice(0, -2) + 'ona' : /és$/i.test(w) ? w.slice(0, -2) + 'esa' : w + 'a');
+  const genderize = (es, g) => String(es).replace(/(?<!\[)([a-zñáéíóú]+)\/a(?![a-zñáéíóú\]])/gi, (m, w) => (g === 'she' ? feminine(w) : w));
+  // g: 'she', 'he', or anything else ("Prefiero no decir", or not asked yet), which writes both words in full.
+  const forLearner = (text, g) => String(text).replace(/\[([a-zñáéíóú]+)\/a\]/gi,
+    (m, w) => (g === 'he' ? w : g === 'she' ? feminine(w) : w + ' o ' + feminine(w)));
+  // A copy of a lesson with every "[x/a]" written for this learner, in all its texts.
+  function lessonFor(lesson, g) {
+    const walk = v => (typeof v === 'string' ? forLearner(v, g) : Array.isArray(v) ? v.map(walk)
+      : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v);
+    return lesson ? walk(lesson) : lesson;
+  }
+  const LEARNER_G = [['she', 'Como a ella'], ['he', 'Como a él'], ['x', 'Prefiero no decir']];
 
   /* The values of every slot a lesson can use, in the three renderings. tv: the learner's saved answers for the
      topic (slot id -> the option's English text, or the name given). ctx: {name, row} with the interest row. */
@@ -302,8 +315,9 @@
   const CHECKPOINTS = { 6: [1, 2, 3, 4, 5], 12: [7, 8, 9, 10, 11] };
   const SESSIONS = 12;
 
+  // g: how the learner wants to be addressed ('she', 'he', 'x' for "Prefiero no decir"; '' until asked).
   const doorDefaults = door => ({ pace: door === 'cero' ? 3 : 5, slow: 0.7, norm: 1, big: 0, es: 'show', mode: 'said',
-    try: door !== 'cero' && !!door, first: '' });
+    try: door !== 'cero' && !!door, first: '', g: '' });
   function newProfile() {
     return { v: 2, name: '', door: '', about: '', unmatched: false, topics: [], interests: [], wanted: [],
       set: doorDefaults(''), vals: {}, classes: [], ph: {}, hid: [], cp: {}, log: [], days: 0, ms: {},
@@ -424,7 +438,7 @@
   }
 
   return { stripAccents, normText, fill, sentence, clip, codePoints, matchTopics, matchInterests, RESERVED, usesPerson, genderKey,
-    cleanValue, genderize, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
+    cleanValue, genderize, feminine, forLearner, lessonFor, LEARNER_G, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
     phraseKeywords, sayForSpanishVoice, buildHandoff, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
     lessonParts, doneSessions, hasLesson, topicById, ownTopics, planNext, otraVuelta, weekDays, newestMilestone,

@@ -94,11 +94,31 @@ test('slots: reserved slots, él o ella, o/a endings', () => {
   assert.strictEqual(YE.fillItem(f5.phrases[3], he, f5).es, 'Él es nervioso.');
   assert.strictEqual(YE.fillItem(f5.phrases[4], he, f5).en, 'His favorite team is Colo Team.');
   assert.strictEqual(YE.fillItem(f5.phrases[1], YE.valuesFor(f5, { buddy: 'Ana' }, {}), f5).ok, false, 'no answer yet: not usable');
-  assert.strictEqual(YE.fillItem(f1.phrases[4], YE.valuesFor(f1, { who: 'alone' }, {}), f1).es, 'Las veo por mi cuenta.');
+  assert.strictEqual(YE.fillItem(f1.phrases[4], YE.valuesFor(f1, { who: 'alone' }, {}), f1).es, 'Las veo [solo/a].', 'the file as written');
   const f8 = lesson('formula1-8'), v8 = YE.valuesFor(f8, { buddy: 'Ana', 'pron:buddy': 'she', feel: 'nervous' }, {});
-  assert.strictEqual(YE.fillItem(f8.phrases[2], v8, f8).es, 'Estaba con nervios.', 'about the learner: worded without gender');
   assert.strictEqual(v8.g, null, 'a person named in an earlier lesson decides nothing here');
-  assert.strictEqual(YE.fillItem({ id: 'p9', en: 'I was tired.', es: 'Estaba cansado/a.', say: 'x' }, v8, f8).es, 'Estaba cansado/a.');
+  // "[x/a]" is the learner: written from their own answer when the lesson is loaded, never from anyone else's
+  const as = (l, g, tv, i) => { const w = YE.lessonFor(l, g); return YE.fillItem(w.phrases[i], YE.valuesFor(w, tv, {}), w).es; };
+  assert.strictEqual(as(f8, 'she', { feel: 'nervous' }, 2), 'Estaba nerviosa.');
+  assert.strictEqual(as(f8, 'he', { feel: 'nervous' }, 2), 'Estaba nervioso.');
+  assert.strictEqual(as(f8, 'x', { feel: 'nervous' }, 2), 'Estaba nervioso o nerviosa.');
+  assert.strictEqual(as(f8, '', { feel: 'tired' }, 2), 'Estaba cansado o cansada.', 'not asked yet: both words, never the slash');
+  assert.strictEqual(as(f1, 'she', { who: 'alone' }, 4), 'Las veo sola.');
+  assert.deepStrictEqual(['[profesor/a] [universitario/a]', '[jefe/a] de tienda', '[matrón/a]'].map(t => YE.forLearner(t, 'she')), ['profesora universitaria', 'jefa de tienda', 'matrona']);
+  assert.strictEqual(YE.forLearner('Soy [científico/a] de datos.', 'x'), 'Soy científico o científica de datos.');
+  // a man with a female cat: his feeling is his, her health is hers
+  const p8 = lesson('pets-8'), man = YE.lessonFor(p8, 'he'), nameSlot = man.slots.find(s => s.type === 'name');
+  const feel = man.slots.find(s => s.id === 'feel'), now = man.slots.find(s => s.id === 'now');
+  const tv8 = { [YE.genderKey(man)]: 'she', feel: feel.options[0].en, now: now.options[2].en };
+  if (nameSlot) tv8[nameSlot.id] = 'Luna';
+  const V8 = YE.valuesFor(man, tv8, {});
+  assert.strictEqual(V8.es.feel, 'preocupado'); assert.strictEqual(V8.es.now, 'está sana');
+  // no lesson leaves a slash for any learner
+  for (const f of fs.readdirSync(path.join(root, 'content', 'lessons'))) for (const g of ['she', 'he', 'x', '']) {
+    const l = YE.lessonFor(lesson(f.replace('.json', '')), g), person = YE.usesPerson(l) || l.agree;
+    const left = JSON.stringify(person ? Object.assign({}, l, { slots: 0, phrases: 0, dialogue: 0 }) : l).match(/[a-zñáéíóú]+\/[ao]\b|[\[\]]{2}|\[[a-zñ]/gi);
+    assert.ok(!left || left.every(x => x === 'y/o'), f + ' ' + g + ': ' + left);
+  }
   // 'agree': the thing the learner chose decides the endings
   const c2 = lesson('cars-2');
   const moto = YE.valuesFor(c2, { ride: 'my motorcycle', quality: 'fast', flaw: 'loud' }, {});
