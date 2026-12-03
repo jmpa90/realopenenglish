@@ -2,7 +2,7 @@
 
     python3 tests/local_server.py [port]        then open http://localhost:8765
 
-Serves index.html, js/ and content/ as the site bucket does (a missing file answers 403, like S3 behind
+Serves index.html, js/, content/, assets/ and preview/ as the site bucket does (a missing file answers 403, like S3 behind
 CloudFront), builds content/index.json on the fly as the deploy job does, and runs backend/app.py in memory
 with a fake Google that signs everybody in as the same person. --no-google leaves sign-in off, as in production.
 """
@@ -24,7 +24,7 @@ cfg = app.Config(f'http://localhost:{PORT}', 'k' * 40, 'cid' if GOOGLE else '', 
                  auth_url=f'http://localhost:{GPORT}/auth', token_url=f'http://localhost:{GPORT}/token',
                  userinfo_url=f'http://localhost:{GPORT}/userinfo')
 WHO = {'sub': 'g-1', 'given_name': 'Cata', 'email': 'c@example.com', 'email_verified': True}
-TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8'}
+TYPES = {'.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.md': 'text/plain; charset=utf-8', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8'}
 
 
 def index_json():
@@ -53,13 +53,15 @@ class Edge(BaseHTTPRequestHandler):
         body = None
         if rel == 'content/index.json':
             body = index_json()
-        elif rel == 'index.html' or rel.startswith(('js/', 'content/', 'intro/')):
+        elif rel == 'preview/design/':   # the deploy job stores the preview's index under this key too
+            body = (ROOT / 'preview/design/index.html').read_bytes()
+        elif rel == 'index.html' or rel.startswith(('js/', 'content/', 'intro/', 'assets/', 'preview/')):
             f = (ROOT / rel).resolve()
             if ROOT in f.parents and f.is_file():
                 body = f.read_bytes()
         if body is None:
             self.send_response(403); self.send_header('content-type', 'application/xml'); self.end_headers(); self.wfile.write(b'<Error><Code>AccessDenied</Code></Error>'); return
-        self.send_response(200); self.send_header('content-type', TYPES.get(Path(rel).suffix, 'application/octet-stream'))
+        self.send_response(200); self.send_header('content-type', TYPES.get(Path(rel).suffix or '.html', 'application/octet-stream'))
         self.send_header('cache-control', 'no-cache'); self.send_header('content-length', str(len(body))); self.end_headers(); self.wfile.write(body)
 
     def _go(self):
