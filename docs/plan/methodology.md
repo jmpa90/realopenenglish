@@ -8,6 +8,26 @@ independent reviewer, a merge tool that nobody bypasses, one-line incident notes
 that project. The differences are deliberate: this is a small web product on GitHub Actions, so the pull request
 is the pipeline, and several changes can be in flight at once as long as they do not share files.
 
+## In short
+
+1. The owner decides what the product is, anything that costs money, touches data or opens access, and the
+   plan itself. The coordinator decides technical matters inside the plan. Agents decide how to do one task.
+2. The coordinator delegates everything and believes nothing it has not seen checked: green checks on the
+   exact commit, a verdict from a reviewer on a different model, and a passing check on production.
+3. One change is one branch, one worktree and one pull request. Tests are written first by someone other than
+   the author, and are never weakened.
+4. Changes may run in parallel only when they touch different files. They land one at a time, through a merge
+   tool that is the only way onto `main`.
+5. The same build goes to staging, is tested there, then goes to production; a failed check rolls back by
+   itself.
+6. Lessons have their own path: a machine check, two language reviews, a person's sample, and the learner's
+   word above all of them.
+7. The learner's issues are answered the same day, in plain Spanish, with at most one question, and are never
+   closed silently.
+8. The owner is asked in batches, each question with a recommended answer; some answers may default after 48
+   hours, and the ones that matter never do.
+9. An incident gets one line, not a new rule. A rule is added only if a reviewer can check it in a minute.
+
 ## 1. Roles and who decides what
 
 | Role | Who | Decides | Never does |
