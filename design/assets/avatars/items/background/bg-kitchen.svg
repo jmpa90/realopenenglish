@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Kitchen tiles</title>
+<defs>
+<clipPath id="bg-kitchen-clip"><rect width="240" height="240" rx="52"/></clipPath>
+</defs>
+<g clip-path="url(#bg-kitchen-clip)">
+<rect width="240" height="240" fill="#fffaf2"/>
+<path d="M0 40h240M0 80h240M0 120h240M0 160h240M0 200h240M40 0v240M80 0v240M120 0v240M160 0v240M200 0v240" stroke="#f1e2c8" stroke-width="4"/>
+<path d="M42 42h36v36H42zM162 2h36v36h-36zM202 122h36v36h-36zM2 162h36v36H2z" fill="#ffe2b8"/>
+<path d="M2 82h36v36H2zM202 42h36v36h-36zM42 202h36v36H42zM162 162h36v36h-36z" fill="#cdebdb"/>
+</g>
+</svg>

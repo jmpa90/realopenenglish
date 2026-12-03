@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Baseball cap</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M72 72C72 24 168 24 168 72Q120 60 72 72Z" fill="#3557e0"/>
+<path d="M120 38v24" stroke-width="3"/>
+<circle cx="120" cy="36" r="4.5" fill="#ffc94d" stroke-width="3"/>
+<path d="M70 70Q120 56 170 70C174 84 148 90 120 90C92 90 66 84 70 70Z" fill="#2f3d6e"/>
+</g>
+</svg>

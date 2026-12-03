@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portada · Cuaderno · Ya Entendí</title>
+<meta name="robots" content="noindex">
+<script>
+/* Reader settings. The real build stores these in the profile; the mock-ups read them
+   from the address (?texto=grande&contraste=alto&movimiento=menos) so each state can be rendered. */
+(function(){var q=new URLSearchParams(location.search),d=document.documentElement;
+['texto','contraste','movimiento'].forEach(function(k){var v=q.get(k);if(v)d.setAttribute('data-'+k,v);});})();
+</script>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="dir-a">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <a class="wordmark " href="01-landing.html" aria-label="Ya Entendí">Ya <i>entendí</i></a>
+  <a class="btn quiet" href="04-home.html">Ya tengo cuenta</a>
+</header>
+<main id="contenido" class="landing">
+  <section class="hero">
+    <div class="copy">
+      <p class="eyebrow">Inglés desde cero, explicado en español</p>
+      <h1>Un día vas a entender algo en inglés <mark>sin haberlo intentado.</mark></h1>
+      <p class="lead">Este es tu cuaderno para llegar a ese día: clases cortas sobre tu vida, en voz alta desde la primera, y un poco de inglés cada día.</p>
+      <div class="btn-row col">
+        <a class="btn primary" href="02-calibration.html">Empezar ahora <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn secondary" href="02-calibration.html">Continuar con Google</a>
+      </div>
+      <p class="fine">Gratis. Sin tarjeta, sin contrato y sin anuncios. Puedes empezar sin cuenta.</p>
+    </div>
+    <figure class="sheet sample" aria-label="Ejemplo de una página del cuaderno">
+      <div class="sheet-head"><span class="eyebrow">Jueves 3 de diciembre</span><span class="fine">Clase 3</span></div>
+      <p class="fine">Hoy dije:</p>
+      <p class="en" lang="en">Cazuela is a soup.<br>It is from Chile.<br>It is my favourite dish.</p>
+      <div class="sample-foot"><span class="av " role="img" aria-label="Luna, gata calicó con gorro de chef y pañuelo"><img src="../assets/avatars/items/background/bg-mint.svg" alt="" loading="lazy"><img src="../assets/avatars/bases/cat-calico.svg" alt="" loading="lazy"><img src="../assets/avatars/items/neck/neck-bandana.svg" alt="" loading="lazy"><img src="../assets/avatars/items/head/head-chef.svg" alt="" loading="lazy"></span><p class="fine">Carolina, Valparaíso.<br>Le gusta cocinar.</p></div>
+    </figure>
+  </section>
+
+  <section class="stack-lg" aria-labelledby="como">
+    <h2 id="como">Cómo es una clase</h2>
+    <ol class="steps-list">
+      <li><h3>Trata de ti</h3><p>Tu comida, tu equipo, tu gente. Nada de diálogos de aeropuerto.</p></li>
+      <li><h3>Dura cinco minutos</h3><p>Escuchas tres frases y las dices en voz alta. Nadie te pone nota.</p></li>
+      <li><h3>Sigue en tu ChatGPT</h3><p>Si quieres, continúas la conversación hablando con tu propio ChatGPT.</p></li>
+      <li><h3>Queda anotada</h3><p>Lo que dijiste y lo que viviste en inglés queda en tu diario.</p></li>
+    </ol>
+  </section>
+
+  <section class="sheet stack" aria-labelledby="momentos">
+    <h2 id="momentos">Momentos que vas a reconocer</h2>
+    <p>No vas a recordar una nota. Vas a recordar el día en que te pasó algo como esto:</p>
+    <ul class="moments-list">
+      <li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Reconociste una palabra en una canción.</span></li>
+      <li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="9" rx="1.5"/><path d="M12 13v8M8 8.5h8"/></svg><span>Entendiste un letrero, un menú o un botón sin traducir.</span></li>
+      <li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Seguiste una frase en un video de algo que te gusta.</span></li>
+      <li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c1 1.5 2.2 2.2 3.5 2.2s2.5-.7 3.5-2.2M9 9.5v.5M15 9.5v.5"/></svg><span>Te reíste de un chiste en inglés.</span></li>
+    </ul>
+    <p>Aquí los anotas con tus palabras cuando ocurren.</p>
+  </section>
+
+  <section class="sheet note stack" aria-labelledby="honesto">
+    <h2 id="honesto">Lo que esta página no hace sola</h2>
+    <p>Esta página y ChatGPT ayudan, pero no alcanzan solos. Lo que más cambia es escuchar un poco de inglés cada día. Cinco minutos cuentan.</p>
+  </section>
+
+  <div class="btn-row col"><a class="btn primary" href="02-calibration.html">Empezar ahora <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <footer class="foot"><p>yaentendi.cl · Gratis, hecho en Chile para quienes hablan español.</p></footer>
+</main>
+</body>
+</html>
