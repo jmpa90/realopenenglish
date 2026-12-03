@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 RULES = {"free": [], "lessons": ["count"], "checkpoint": ["lesson"], "streak": ["days"],
-         "chatgpt_note": [], "topic": ["topic", "lessons"]}
+         "chatgpt_note": [], "topic": ["topic", "lessons"], "milestone": ["milestone"]}
 MAX_BYTES = 6000
 errors = []
 
@@ -51,7 +51,9 @@ for e in entries:
             err(f"{e['id']}: unlock rule {u} does not match the vocabulary")
         if u["type"] == "topic" and u.get("topic") not in m["topics"]:
             err(f"{e['id']}: unknown topic {u.get('topic')}")
-        if any(not isinstance(u[k], int) or u[k] < 1 for k in u if k not in ("type", "topic")):
+        if u["type"] == "milestone" and u.get("milestone") not in m["milestones"]:
+            err(f"{e['id']}: unknown milestone {u.get('milestone')}")
+        if any(not isinstance(u[k], int) or u[k] < 1 for k in u if k not in ("type", "topic", "milestone")):
             err(f"{e['id']}: unlock numbers must be positive integers")
     for key in ("file", "paw_file"):
         if key in e:

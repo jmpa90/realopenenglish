@@ -12,8 +12,8 @@ logos, team or brand marks, and nothing traced.
 | Path | What it is |
 |---|---|
 | `bases/<id>.svg` | The nine animals: four cats, two dogs, a fox, a penguin and an owl. |
-| `bases/<id>.paw.svg` | The animal's paw, drawn on top of a held object so the animal holds it. |
-| `items/<slot>/<id>.svg` | 42 items: 10 backgrounds, 11 for the head, 4 glasses, 7 for the neck, 10 held objects. |
+| `bases/<id>.paw.svg` | The animal's paw (a flipper for the penguin), drawn on top of a held object so the animal holds it. |
+| `items/<slot>/<id>.svg` | 47 items: 10 backgrounds, 12 for the head, 5 glasses, 7 for the neck, 13 held objects. |
 | `manifest.json` | Every base and item: id, Spanish name, slot, file, layer order, unlock rule. Also sample outfits. |
 | `gallery.html` | Loads the manifest; pick an animal, toggle items, see every animal in several outfits and at 48 px. |
 | `tools/build_bases.py` | Generates `bases/` from one shared template. Edit it, not the base SVGs. |
@@ -69,7 +69,7 @@ background. Backgrounds stay flat and low in contrast so the animal stands out.
 | Whites | warm white `#fffaf2`, cream `#fff1dc`, sand `#f6e7cf` |
 | Coats | orange `#f3a556`, stripe orange `#d87f35`, fox `#ee7b3c`, tan `#c07a42`, brown `#8a5536`, owl `#a87453`, dark brown `#7d5239`, points `#7a5646`, fox ears `#4a3340`, grey `#a4abbc`, grey patch `#8790a6`, dark grey `#737b91` |
 | Small accents | pink `#f7b7a8`, nose `#f08a80`, eye green `#8fca7a`, light blue `#6fa8e8`, straw `#edcf85`, wood `#d9a066` |
-| Background tints | `#f1e2c8`, `#ffcfc2`, `#cfdcff`, `#cdebdb`, `#ffe2b8`, `#9fb0e0`, `#8cc7a6`, `#c5cde3`, `#eef1f8`, book spines `#e8826a` and `#f0cf7a` |
+| Background tints | `#f1e2c8`, `#ffcfc2`, `#cfdcff`, `#cdebdb`, `#ffe2b8`, `#9fb0e0`, `#8cc7a6`, `#c5cde3`, `#eef1f8`, muted accents `#e8826a` and `#f0cf7a` |
 
 Pure black and pure white are not used, except white for the eye highlight. No gradients, shadows, or filters.
 Transparency is used only for the lens tint of glasses (`fill-opacity=".14"`).
@@ -89,11 +89,16 @@ All animals share these. An item drawn to them fits every animal.
 | Nose | (120, 128) | Muzzle and mouth reach down to y 165. |
 | Chin / neck | (120, 168) | Shoulders appear under the head at about (86, 161) and (154, 161). |
 | Body outline | `M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z` | Same for every animal. |
-| Paw | ellipse centre (182, 214), radii 17 x 14 | Covers x 165..199, y 200..228. |
+| Paw | a mitten with three toes, centre (182, 214) | Covers x 160..201, y 197..231. |
 
 Ears differ per animal and are the reason for the zones below: pointed ears (cats, fox, owl tufts) rise from the
 sides of the head to about y 20 and x 42..114 (mirrored on the right); floppy ears (dogs) hang over the sides of
 the head from y 55 to y 148, out to x 34 and x 206.
+
+The paw has to read as a paw on every coat. Its outline has three toes, and on a dark coat the lines between
+the toes are drawn in a light colour (`toes` in `tools/build_bases.py`). The penguin has a two-tone flipper.
+A dog must not read as a cat: no upright triangle ears, a broad muzzle with a large nose, and for the quiltro
+a beard, a tongue and a shaggy chest.
 
 ### Zones per slot
 
@@ -104,7 +109,8 @@ the eyes stay clear. Headphones follow the head: band `M50 112C50 26 190 26 190 
 180..206, y 92..140.
 
 **Face.** Lenses are centred on the eyes, at most 22 in radius. Arms run to (54, 98) and (186, 98). Nothing below
-y 127, so the nose stays visible.
+y 130, so the nose stays visible. A cap brim ends at y 90 and anything hanging from a hat stays above y 82 or
+right of x 170, so hats and glasses can be worn together.
 
 **Neck.** A band wraps the join between head and body: `M66 152Q120 184 174 152L178 174Q120 208 62 174Z`. The
 top edge touches the chin at (120, 168). Things that hang (scarf tail, tie, medal) stay inside x 82..158.
@@ -141,7 +147,7 @@ the main page could offer them as one-tap looks.
 
 ### Unlock rules
 
-A rule is one of six shapes. Numbers are whole and at least 1.
+A rule is one of seven shapes. Numbers are whole and at least 1.
 
 | Rule | Unlocked when |
 |---|---|
@@ -151,8 +157,29 @@ A rule is one of six shapes. Numbers are whole and at least 1.
 | `{"type": "streak", "days": N}` | The learner reaches N days in a row with a lesson. |
 | `{"type": "chatgpt_note"}` | The learner pastes a ChatGPT conversation note back for the first time. |
 | `{"type": "topic", "topic": T, "lessons": N}` | The learner has completed N lessons of topic T. |
+| `{"type": "milestone", "milestone": M}` | The learner records the lived moment M. |
 
 Topics are listed under `topics` in the manifest: `formula1`, `cooking`, `football`, `series`.
+
+### Lived moments
+
+The site exists for the moment a learner notices they understood English without trying. Those moments happen
+outside the lessons, so they have a rule of their own, `milestone`, and their items cannot be earned by lesson
+counts. The moments are listed under `milestones` in the manifest, each with the Spanish sentence the learner
+would recognise:
+
+| Milestone | The moment | Item |
+|---|---|---|
+| `song_word` | Caught a word in a song | vinyl record (held) |
+| `joke_laugh` | Laughed at a joke in English | star glasses (face) |
+| `no_translation` | Understood something without translating it | light bulb (head) |
+| `series_line` | Understood a line of a series without subtitles | clapperboard (held) |
+| `real_conversation` | Spoke with someone in English | HI! sign (held) |
+
+A moment is recorded once, when the learner says it happened (a "me pasó" button, or the tutor asking at the
+start of a lesson) or when a pasted ChatGPT note mentions it. It rests on the learner's word: there is nothing
+to verify, and the items are keepsakes of the moment, not prizes for effort. To add one, add the moment to
+`milestones` and give an item the rule.
 
 ### The schedule
 
@@ -178,9 +205,10 @@ Topics are listed under `topics` in the manifest: `formula1`, `cooking`, `footba
 | Cooking, lessons 1, 2, 3 | chef hat, wooden spoon, kitchen background |
 | Football, lesson 1 | football |
 | Series, lesson 1 | popcorn |
+| Lived moments | vinyl record, star glasses, light bulb, clapperboard, HI! sign |
 
 A new learner can already choose among five animals and nine items. Every lesson up to the twelfth unlocks
-something, and the streak, ChatGPT and topic rewards run alongside.
+something, and the streak, ChatGPT, topic and lived-moment rewards run alongside.
 
 ## Integrating with the main page later
 
@@ -193,8 +221,9 @@ Nothing below is done; these are the points to settle when the avatar moves into
   profile and at the end of a lesson.
 - **What the page already knows.** `user.lessons` covers `lessons` rules. A pasted ChatGPT summary (a fact with
   topic `chatgpt`) covers `chatgpt_note`.
-- **What the page does not track yet.** Streak days, lessons per topic, and checkpoint lessons. Until
-  checkpoints exist, a `checkpoint` rule can be treated as `lessons` with the same number.
+- **What the page does not track yet.** Streak days, lessons per topic, checkpoint lessons and lived moments.
+  Until checkpoints exist, a `checkpoint` rule can be treated as `lessons` with the same number. Lived moments
+  need a list in the profile, such as `milestones: ["song_word"]`, and a place to record one.
 - **Topic keys.** The page uses Spanish keys: `futbol` maps to `football`, `cocina` to `cooking`, `series` to
   `series`. There is no Formula 1 topic in the page yet, and `semana` has no items.
 - **Who decides.** In guest mode the browser can work out unlocks from the local profile. With accounts, the

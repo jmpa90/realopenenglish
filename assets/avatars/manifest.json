@@ -24,13 +24,21 @@
     "checkpoint": "Unlocked when the learner passes the checkpoint (review) lesson placed at position `lesson`.",
     "streak": "Unlocked on reaching a streak of `days` consecutive days with a lesson.",
     "chatgpt_note": "Unlocked the first time the learner pastes a ChatGPT conversation note back into the site.",
-    "topic": "Unlocked after completing `lessons` lessons of the topic `topic`."
+    "topic": "Unlocked after completing `lessons` lessons of the topic `topic`.",
+    "milestone": "Unlocked when the learner records the lived moment `milestone`: something that happened outside the lessons."
   },
   "topics": {
     "formula1": "Fórmula 1",
     "cooking": "Cocina",
     "football": "Fútbol",
     "series": "Series y películas"
+  },
+  "milestones": {
+    "song_word": "Entendí una palabra en una canción",
+    "joke_laugh": "Me reí con un chiste en inglés",
+    "no_translation": "Entendí algo sin traducirlo",
+    "series_line": "Entendí una frase de una serie sin subtítulos",
+    "real_conversation": "Hablé con alguien en inglés"
   },
   "defaults": {"base": "cat-orange", "background": "bg-cream"},
   "bases": [
@@ -86,7 +94,12 @@
     {"id": "held-flag", "name": "Bandera a cuadros", "slot": "held", "file": "items/held/held-flag.svg", "order": 60, "unlock": {"type": "topic", "topic": "formula1", "lessons": 2}},
     {"id": "held-spoon", "name": "Cuchara de palo", "slot": "held", "file": "items/held/held-spoon.svg", "order": 60, "unlock": {"type": "topic", "topic": "cooking", "lessons": 2}},
     {"id": "held-ball", "name": "Pelota de fútbol", "slot": "held", "file": "items/held/held-ball.svg", "order": 60, "unlock": {"type": "topic", "topic": "football", "lessons": 1}},
-    {"id": "held-popcorn", "name": "Cabritas", "slot": "held", "file": "items/held/held-popcorn.svg", "order": 60, "unlock": {"type": "topic", "topic": "series", "lessons": 1}}
+    {"id": "held-popcorn", "name": "Cabritas", "slot": "held", "file": "items/held/held-popcorn.svg", "order": 60, "unlock": {"type": "topic", "topic": "series", "lessons": 1}},
+    {"id": "held-vinyl", "name": "Disco de vinilo", "slot": "held", "file": "items/held/held-vinyl.svg", "order": 60, "unlock": {"type": "milestone", "milestone": "song_word"}},
+    {"id": "face-star", "name": "Lentes de estrella", "slot": "face", "file": "items/face/face-star.svg", "order": 40, "unlock": {"type": "milestone", "milestone": "joke_laugh"}},
+    {"id": "head-idea", "name": "Ampolleta", "slot": "head", "file": "items/head/head-idea.svg", "order": 50, "unlock": {"type": "milestone", "milestone": "no_translation"}},
+    {"id": "held-clapperboard", "name": "Claqueta", "slot": "held", "file": "items/held/held-clapperboard.svg", "order": 60, "unlock": {"type": "milestone", "milestone": "series_line"}},
+    {"id": "held-hello", "name": "Cartel de saludo", "slot": "held", "file": "items/held/held-hello.svg", "order": 60, "unlock": {"type": "milestone", "milestone": "real_conversation"}}
   ],
   "outfits": [
     {"id": "starter", "name": "Primer día", "items": ["bg-coral", "head-beanie", "face-round", "neck-scarf", "held-mug"]},
@@ -99,6 +112,8 @@
     {"id": "fan", "name": "Día de partido", "items": ["bg-mint", "head-cap", "neck-scarf-striped", "held-ball"]},
     {"id": "movie", "name": "Noche de series", "items": ["bg-sky", "head-beret", "neck-bowtie", "held-popcorn"]},
     {"id": "royal", "name": "Realeza", "items": ["bg-coral", "head-crown", "face-monocle", "neck-tie", "held-fish"]},
-    {"id": "student", "name": "Tarde de estudio", "items": ["bg-cream", "head-flower", "face-reading", "neck-bandana", "held-pencil"]}
+    {"id": "student", "name": "Tarde de estudio", "items": ["bg-cream", "head-flower", "face-reading", "neck-bandana", "held-pencil"]},
+    {"id": "moment", "name": "Lo entendí", "items": ["bg-sky", "head-idea", "neck-scarf-striped", "held-hello"]},
+    {"id": "song", "name": "Mi canción", "items": ["bg-mint", "head-headphones", "face-star", "neck-bandana", "held-vinyl"]}
   ]
 }
