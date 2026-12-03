@@ -1,0 +1,77 @@
+{
+  "format": 2,
+  "id": "business-1",
+  "topic": "business",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi negocio",
+  "goal_es": "Vas a poder decir en inglés que tienes tu propio negocio, qué haces, dónde está y con quién trabajas.",
+  "slots": [
+    {"id": "does", "type": "choice", "ask_es": "¿Qué haces en tu negocio?", "options": [
+      {"en": "sell food", "es": "vendo comida", "say": "sel fud"},
+      {"en": "sell clothes", "es": "vendo ropa", "say": "sel klous"},
+      {"en": "sell many things", "es": "vendo de todo", "say": "sel ME-ni zings"},
+      {"en": "make food", "es": "preparo comida", "say": "meik fud"},
+      {"en": "make clothes", "es": "hago ropa", "say": "meik klous"},
+      {"en": "make crafts", "es": "hago artesanía", "say": "meik krafts"},
+      {"en": "offer services", "es": "ofrezco servicios", "say": "O-fer SER-vi-sis"},
+      {"en": "fix things", "es": "hago reparaciones", "say": "fiks zings"}
+    ]},
+    {"id": "city", "type": "name", "ask_es": "¿En qué ciudad o comuna está tu negocio?", "placeholder_es": "Escribe la ciudad o la comuna"},
+    {"id": "who", "type": "choice", "ask_es": "¿Con quién trabajas?", "options": [
+      {"en": "alone", "es": "solo/a", "say": "a-LOUN"},
+      {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
+      {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
+      {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
+      {"en": "with a friend", "es": "con un amigo/a", "say": "uiz a frend"},
+      {"en": "with my team", "es": "con mi equipo", "say": "uiz mai tiim"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I have my own business.", "es": "Tengo mi propio negocio.", "say": "ai jav mai oun BIS-nes"},
+    {"id": "p2", "en": "I {does}.", "es": "{does}.", "say": "ai {does}"},
+    {"id": "p3", "en": "My business is in {city}.", "es": "Mi negocio está en {city}.", "say": "mai BIS-nes is in {city}"},
+    {"id": "p4", "en": "I work {who}.", "es": "Trabajo {who}.", "say": "ai uerk {who}"},
+    {"id": "p5", "en": "I work for myself.", "es": "Trabajo por mi cuenta.", "say": "ai uerk for mai-SELF"}
+  ],
+  "words": [
+    {"en": "I have", "es": "tengo", "say": "ai jav"},
+    {"en": "my own", "es": "mi propio, mi propia", "say": "mai oun"},
+    {"en": "business", "es": "negocio, empresa", "say": "BIS-nes", "note_es": "La i del medio no se dice: son solo dos sílabas."},
+    {"en": "is", "es": "es, está", "say": "is"},
+    {"en": "in", "es": "en", "say": "in"},
+    {"en": "I work", "es": "trabajo", "say": "ai uerk"},
+    {"en": "for myself", "es": "por mi cuenta, para mí", "say": "for mai-SELF"}
+  ],
+  "tip": {
+    "id": "subject-i",
+    "title_es": "En inglés siempre se dice I",
+    "text_es": "En español decimos «Tengo mi propio negocio» y ya se entiende quién. En inglés hay que decir siempre quién: «I have my own business», «I work for myself». Sin I la frase queda incompleta. I se escribe siempre con mayúscula.",
+    "phrases": ["p1", "p5"]
+  },
+  "sound": {
+    "id": "h",
+    "title_es": "La h de have sí suena",
+    "text_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave. Have suena «jav», no «av». Pon la mano frente a la boca: tienes que sentir el aire.",
+    "words": [{"en": "have", "say": "jav"}]
+  },
+  "hunt": [
+    {"en": "business", "es": "negocio, empresa", "say": "BIS-nes"},
+    {"en": "sell", "es": "vender", "say": "sel"},
+    {"en": "for sale", "es": "en venta, se vende", "say": "for seil", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "business", "options": ["business", "have", "work"]},
+    {"type": "order_words", "phrase": "p1"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "myself", "options": ["myself", "have", "is"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du", "answer": "p1", "keywords": ["have", "business"]},
+    {"id": "q2", "en": "Where is your business?", "es": "¿Dónde está tu negocio?", "say": "uer is ior BIS-nes", "answer": "p3", "keywords": ["business", "in"]},
+    {"id": "q3", "en": "Who do you work with?", "es": "¿Con quién trabajas?", "say": "ju du iu uerk uiz", "answer": "p4", "keywords": ["work"]}
+  ]
+}

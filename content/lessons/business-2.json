@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "id": "business-2",
+  "topic": "business",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo es mi negocio",
+  "goal_es": "Vas a poder decir que no tienes jefe, cuándo trabajas, cómo es tu negocio y cómo son tus clientes.",
+  "slots": [
+    {"id": "days", "type": "choice", "ask_es": "¿Cuándo trabajas?", "options": [
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "almost every day", "es": "casi todos los días", "say": "OL-moust EV-ri dei"},
+      {"en": "Monday to Friday", "es": "de lunes a viernes", "say": "MAN-dei tu FRAI-dei"},
+      {"en": "Monday to Saturday", "es": "de lunes a sábado", "say": "MAN-dei tu SA-ter-dei"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"}
+    ]},
+    {"id": "kind", "type": "choice", "ask_es": "¿Cómo es tu negocio?", "options": [
+      {"en": "small", "es": "pequeño", "say": "smol"},
+      {"en": "new", "es": "nuevo", "say": "nu"},
+      {"en": "family", "es": "familiar", "say": "FA-mi-li"},
+      {"en": "growing", "es": "en crecimiento", "say": "GROU-ing"},
+      {"en": "good", "es": "bueno", "say": "gud"},
+      {"en": "big", "es": "grande", "say": "big"}
+    ]},
+    {"id": "trait", "type": "choice", "ask_es": "¿Cómo son tus clientes?", "options": [
+      {"en": "nice", "es": "amables", "say": "nais"},
+      {"en": "loyal", "es": "fieles", "say": "LOI-al"},
+      {"en": "friendly", "es": "simpáticos", "say": "FREND-li"},
+      {"en": "great", "es": "muy buenos", "say": "greit"},
+      {"en": "my neighbors", "es": "mis vecinos", "say": "mai NEI-bers"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I don't have a boss.", "es": "No tengo jefe.", "say": "ai dount jav a bos"},
+    {"id": "p2", "en": "I work {days}.", "es": "Trabajo {days}.", "say": "ai uerk {days}"},
+    {"id": "p3", "en": "It's a {kind} business.", "es": "Es un negocio {kind}.", "say": "its a {kind} BIS-nes"},
+    {"id": "p4", "en": "It's a lot of work, but it's mine.", "es": "Es mucho trabajo, pero es mío.", "say": "its a lat ov uerk bat its main"},
+    {"id": "p5", "en": "My customers are {trait}.", "es": "Mis clientes son {trait}.", "say": "mai KAS-to-mers ar {trait}"}
+  ],
+  "words": [
+    {"en": "I don't", "es": "yo no", "say": "ai dount", "note_es": "Es la forma corta de I do not. Va antes de la acción."},
+    {"en": "a boss", "es": "un jefe, una jefa", "say": "a bos"},
+    {"en": "It's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de It is. En inglés no se puede omitir."},
+    {"en": "a lot of", "es": "mucho, mucha", "say": "a lat ov"},
+    {"en": "but", "es": "pero", "say": "bat"},
+    {"en": "mine", "es": "mío, mía", "say": "main"},
+    {"en": "customers", "es": "clientes", "say": "KAS-to-mers", "note_es": "Es la gente que te compra. Uno solo es a customer."},
+    {"en": "are", "es": "son, están", "say": "ar"}
+  ],
+  "tip": {
+    "id": "and-but",
+    "title_es": "But une dos ideas que se oponen",
+    "text_es": "But es «pero»: une dos ideas cuando la segunda le da otro sentido a la primera. «It's a lot of work, but it's mine» es «Es mucho trabajo, pero es mío». Fíjate que después de but se repite it's: en inglés no se puede omitir.",
+    "phrases": ["p4"]
+  },
+  "sound": {
+    "id": "o-a",
+    "title_es": "La o de lot suena casi como una a",
+    "text_es": "En inglés americano, la o de lot no suena como nuestra o. Se abre bien la boca y sale casi una a: «lat». Por eso «a lot» se dice «a lat». Pasa lo mismo en otras palabras cortas, como job y not.",
+    "words": [{"en": "lot", "say": "lat"}]
+  },
+  "hunt": [
+    {"en": "boss", "es": "jefe, jefa", "say": "bos"},
+    {"en": "customers", "es": "clientes", "say": "KAS-to-mers"},
+    {"en": "a lot", "es": "mucho", "say": "a lat"}
+  ],
+  "exercises": [
+    {"type": "fill_gap", "phrase": "p1", "gap": "boss", "options": ["boss", "work", "mine"]},
+    {"type": "choose_meaning", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "are", "options": ["are", "have", "but"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Who is your boss?", "es": "¿Quién es tu jefe?", "say": "ju is ior bos", "answer": "p1", "keywords": ["boss"]},
+    {"id": "q2", "en": "Do you work every day?", "es": "¿Trabajas todos los días?", "say": "du iu uerk EV-ri dei", "answer": "p2", "keywords": ["work"]},
+    {"id": "q3", "en": "Is it a big business?", "es": "¿Es un negocio grande?", "say": "is it a big BIS-nes", "answer": "p3", "keywords": ["business"]}
+  ],
+  "review": [
+    {"lesson": "business-1", "phrase": "p1"},
+    {"lesson": "business-1", "phrase": "p2"}
+  ]
+}
