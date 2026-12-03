@@ -402,4 +402,32 @@ test('a generated topic joins the catalogue, takes the generic topic\'s place, a
   free.unmatched = false; assert.strictEqual(YE.genReport(free), null);
   assert.deepStrictEqual(YE.migrate(JSON.parse(JSON.stringify(u))).profile.gen, { use: 'gen-vegetable-garden' });
 });
+test('tester round 2: a pet that died is never a topic; names of several words; a skipped name says neutral words', () => {
+  // r2b: "Tuve una perra que se llamaba Kira, murió el año pasado." matches pets, but pets is never her topic or class.
+  const about = 'Me gusta la cumbia y cocinar. Soy enfermera en Concepción. Tuve una perra que se llamaba Kira, murió el año pasado.';
+  assert.ok(YE.matchTopics(about, cat).includes('pets'), 'the words match');
+  const u = YE.newProfile(); u.name = 'Paola'; u.about = about; u.topics = ['music', 'cooking', 'health', 'pets'];
+  const index = { lessons: { music: [1, 2, 3], cooking: [1, 2, 3], health: [1, 2, 3], pets: [1, 2, 3] } };
+  assert.ok(YE.petGone(u));
+  assert.deepStrictEqual(YE.myTopics(u), ['music', 'cooking', 'health']);
+  u.classes.push({ lesson: 'music-1', date: '2026-12-03', t: 'x', n: 3, values: {} });
+  assert.ok(!YE.planNext(u, cat, index).skins.includes('pets'), 'no pets class');
+  assert.ok(!YE.otraVuelta(u, cat, index).some(x => x.topic === 'pets'), 'no "repeat with" pets');
+  for (const w of ['mi perro murió', 'ya no está mi gata, se murió', 'tuve un gato', 'mi gato ya no está conmigo']) assert.ok(YE.petGone({ about: w }), w);
+  for (const w of ['tengo una perra', 'tuve un perro y ahora tengo una gata', 'me gustan los gatos']) assert.ok(!YE.petGone({ about: w }), w);
+  assert.ok(YE.petGone({ about: '', lost: 1 }), '«Mi mascota ya no está» in the animal picker');
+  assert.ok(!YE.petGone({ about: about, petPick: 1 }), 'picked from the list by the learner');
+  assert.ok(!YE.petGone({ about: about, gates: { pets: 'yes' } }), 'she says she has one today');
+  // r2b, r2d: a band's name has several words
+  for (const v of ['Los Ángeles Azules', 'Los Prisioneros', 'La Ley', 'Christiane Endler']) assert.ok(!YE.notAName(v, 'person'), v);
+  for (const v of ['mi abuela', 'la abuela', 'un amigo', 'mi abuelo, que vive lejos']) assert.ok(YE.notAName(v, 'person'), v);
+  // r2a: «Prefiero saltar esta»: the phrase says neutral words, never a guess
+  const l = JSON.parse(fs.readFileSync(path.join(root, 'content/lessons/soccer-1.json'), 'utf8'));
+  const V = YE.valuesFor(l, { team: 'Colo-Colo', player: YE.SKIPPED }, { name: 'Hernán' });
+  const p3 = YE.fillItem(l.phrases[2], V, l);
+  assert.deepStrictEqual([p3.en, p3.es, p3.ok], ['I like the players.', 'Me gustan los futbolistas.', true]);
+  assert.ok(!/número uno/.test(l.phrases[2].es));
+  const named = YE.fillItem(l.phrases[2], YE.valuesFor(l, { player: 'Vidal' }, {}), l);
+  assert.strictEqual(named.es, 'De los futbolistas, me gusta más Vidal.');
+});
 console.log(`\n${n} tests passed`);

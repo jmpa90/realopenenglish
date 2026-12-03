@@ -180,7 +180,9 @@
     const v = String(value || '').trim();
     if (!v) return false;
     if (/[,;:.!?¿¡]/.test(v) || v.split(/\s+/).length > 4) return true;
-    return (kind === 'person' || kind === 'pet') && /^(mi|mis|tu|tus|su|sus|el|la|los|las|un|una|unos|unas)\s/i.test(v);
+    if ((kind === 'person' || kind === 'pet') && /^(mi|mis|tu|tus|su|sus)\s/i.test(v)) return true;
+    // "la abuela", "un amigo" are not names; "Los Ángeles Azules", "Los Prisioneros" are (tester round 2).
+    return (kind === 'person' || kind === 'pet') && /^(el|la|los|las|un|una|unos|unas)\s+(abuel|mam[aá]|pap[aá]|madre|padre|herman|hij[oa]|t[ií][oa]s?\b|prim[oa]|amig|espos|marido|novi[oa]|pareja|vecin|jef[ea]|señor|compañer|profe|niet|suegr|cuñad|perr|gat|mascota|cachorr)/i.test(v);
   }
   // "una gata" is "ella", "un gato" is "él": the animal's sex when the learner's own word says it. '' otherwise.
   const sexOfEs = es => (/^una (gata|perra|gatita|perrita|yegua)$/i.test(es || '') ? 'she' : /^un (gato|perro)$/i.test(es || '') ? 'he' : '');
@@ -190,7 +192,7 @@
   /* The values of every slot a lesson can use, in the three renderings. tv: the learner's saved answers for the
      topic (slot id -> the option's English text, or the name given). ctx: {name, row} with the interest row. */
   function valuesFor(lesson, tv, ctx) {
-    const V = { en: {}, es: {}, say: {}, g: null };
+    const V = { en: {}, es: {}, say: {}, g: null, skip: {} };
     const put = (k, en, es, say) => { V.en[k] = en; V.es[k] = es; V.say[k] = say; };
     tv = tv || {};
     if (ctx && ctx.name) put('name', ctx.name, ctx.name, ctx.name);
@@ -210,6 +212,7 @@
     }
     for (const s of lesson.slots || []) {
       const v = tv[s.id];
+      if (v === SKIPPED && s.type === 'name') { V.skip[s.id] = true; continue; }   // «Prefiero saltar esta»
       if (v == null || v === '') continue;
       if (s.type === 'choice') {
         const o = optionOf(s, v);
@@ -219,7 +222,14 @@
     }
     return V;
   }
+  /* A name the learner preferred not to give: an item that uses it (or the person it names, through {pron} and
+     {poss}) is said in its neutral words, item.skip (tester round 2). Nothing is ever said in the learner's place. */
+  const SKIPPED = '-';
+  const isSkipped = (item, V) => !!(item && item.skip && V && V.skip && slotsIn(item.en + ' ' + item.es).some(k => V.skip[k]
+    || ((k === 'pron' || k === 'poss') && Object.keys(V.skip).length)));
+  const effective = (item, V) => (isSkipped(item, V) ? Object.assign({}, item, { en: item.skip.en, es: item.skip.es, say: item.skip.say }) : item);
   function fillItem(item, V, lesson) {
+    item = effective(item, V);
     const en = sentence(item.en, V.en);
     let es = sentence(item.es, V.es);
     if (V.g && lesson && (usesPerson(lesson) || lesson.agree)) es = genderize(es, V.g);
@@ -232,6 +242,7 @@
 
   /* Pieces for "order_words": one per word, a slot value is one piece (spec 4.2). */
   function orderPieces(item, V) {
+    item = effective(item, V);
     return item.en.split(' ').map((tok, i) => {
       let piece = fill(tok, V.en).replace(/[.,?]+$/, '');
       if (i === 0) piece = piece.slice(0, 1).toUpperCase() + piece.slice(1);
@@ -240,6 +251,7 @@
   }
   /* "fill_gap": the English sentence with one fixed word replaced by a blank. */
   function gapSentence(item, gap, V) {
+    item = effective(item, V);
     let done = false;
     const toks = item.en.split(' ').map(tok => {
       const m = /^([A-Za-z0-9'-]+)([.,?]*)$/.exec(tok);
@@ -277,6 +289,7 @@
   }
   const valueWords = v => stripAccents(String(v || '').toLowerCase()).replace(/[^a-z0-9']+/g, ' ').trim().split(' ').filter(w => w.length > 1);
   function phraseKeywords(item, V) {
+    item = effective(item, V);
     const fixed = item.en.replace(/\{[a-z]+\}/g, ' ').toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim().split(' ').filter(w => w.length > 2);
     let extra = [];
     for (const k of slotsIn(item.en)) extra = extra.concat(valueWords(V.en[k]));
@@ -451,7 +464,7 @@
   function newProfile() {
     return { v: 2, name: '', door: '', about: '', unmatched: false, topics: [], interests: [], wanted: [],
       set: doorDefaults(''), vals: {}, classes: [], ph: {}, hid: [], cp: {}, log: [], days: 0, ms: {},
-      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {}, rc: '', gen: {}, lost: 0 };
+      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {}, rc: '', gen: {}, lost: 0, petPick: 0 };
   }
   /* Reads whatever was stored. Returns {profile, from}: from is 'v2', or 'v1' when a version-1 profile was
      converted (name and "about" kept, lesson progress reset, set-up to be finished), or null for nothing usable. */
@@ -479,7 +492,17 @@
   const doneSessions = user => new Set(user.classes.map(c => lessonParts(c.lesson).n));
   const hasLesson = (index, topic, n) => !!(index && index.lessons && (index.lessons[topic] || []).includes(n));
   const topicById = (cat, id) => cat.topics.find(t => t.id === id);
-  const ownTopics = user => user.topics.concat(user.interests.length && !user.topics.includes('my-interest') ? ['my-interest'] : []);
+  /* A pet the learner says died or is no longer theirs never becomes a topic, a class or an offer (tester round 2):
+     pets stays only when they say they have one today, or picked the topic themselves from the list. */
+  const petGone = user => !!user && !user.petPick && !['yes', 'loved'].includes((user.gates || {}).pets)
+    && (!!user.lost || (() => { const f = aboutFacts(user.about); return f.past && !f.pet; })());
+  // What a learner whose pet is gone says they like: the generic topic's row for those animals, or ''.
+  const likedAnimals = about => {
+    const t = normText(about), m = new RegExp(LIKES.source.replace(/ $/, '') + ' (?:(?:mucho|los|las|a los|a las) )*(gat|michi|perr|animal|mascota)').exec(t);
+    return !m ? '' : /^(gat|michi)/.test(m[1]) ? 'cats' : m[1] === 'perr' ? 'dogs' : 'animals';
+  };
+  const myTopics = user => user.topics.filter(id => id !== 'pets' || !petGone(user));
+  const ownTopics = user => myTopics(user).concat(user.interests.length && !user.topics.includes('my-interest') ? ['my-interest'] : []);
 
   /* A topic written for this learner's interest (docs/lesson-generator.md) takes the place of the generic one
      for the sessions it has; my-interest comes back after them. */
@@ -675,10 +698,10 @@
 
   return { stripAccents, normText, fill, sentence, clip, codePoints, matchTopics, matchInterests, RESERVED, usesPerson, genderKey,
     cleanValue, genderize, feminine, forLearner, applyVariant, lessonFor, optKey, optionOf, LEARNER_G, learnerWord,
-    aboutFacts, notAName, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
+    aboutFacts, notAName, SKIPPED, isSkipped, effective, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
     phraseKeywords, sayForSpanishVoice, buildHandoff, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
-    lessonParts, doneSessions, hasLesson, topicById, ownTopics, planNext, genFirst, mergeGenerated, genReport, otraVuelta, weekDays, newestMilestone,
+    lessonParts, doneSessions, hasLesson, topicById, ownTopics, myTopics, petGone, likedAnimals, planNext, genFirst, mergeGenerated, genReport, otraVuelta, weekDays, newestMilestone,
     weekLine, addLog, phraseKey, learn, recallResult, duePhrases, recalled7, bytes, fitProfile,
     ANIMALS, AVATAR_SLOTS, KEEPSAKES, lostAnimal, animalsFor, animalById, avatarFile, livedAt, keepsakesOf, wornItems, avatarLayers, avatarLabel, cleanAvatar };
 });
