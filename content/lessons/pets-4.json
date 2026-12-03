@@ -1,0 +1,88 @@
+{
+  "format": 2,
+  "id": "pets-4",
+  "topic": "pets",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué quiero a mi mascota",
+  "goal_es": "Vas a poder decir por qué estás feliz con tu mascota, qué te gusta de verdad y qué otros animales te gustan también.",
+  "slots": [
+    {"id": "petname", "type": "name", "ask_es": "¿Cómo se llama tu gato o tu mascota?", "placeholder_es": "Escribe su nombre", "max": 18},
+    {"id": "animal", "type": "choice", "ask_es": "¿Qué animales te encantan?", "options": [
+      {"en": "cats", "es": "los gatos", "say": "kats"},
+      {"en": "dogs", "es": "los perros", "say": "dogs"},
+      {"en": "animals", "es": "los animales", "say": "A-ni-mals"},
+      {"en": "birds", "es": "los pájaros", "say": "berds"},
+      {"en": "rabbits", "es": "los conejos", "say": "RA-bits"},
+      {"en": "horses", "es": "los caballos", "say": "JOR-sis"}
+    ]},
+    {"id": "other", "type": "choice", "ask_es": "¿Qué otros animales te gustan?", "options": [
+      {"en": "cats", "es": "los gatos", "say": "kats"},
+      {"en": "dogs", "es": "los perros", "say": "dogs"},
+      {"en": "birds", "es": "los pájaros", "say": "berds"},
+      {"en": "rabbits", "es": "los conejos", "say": "RA-bits"},
+      {"en": "horses", "es": "los caballos", "say": "JOR-sis"},
+      {"en": "all animals", "es": "todos los animales", "say": "ol A-ni-mals"}
+    ]},
+    {"id": "pet", "type": "choice", "ask_es": "¿Qué mascota tienes?", "options": [
+      {"en": "a cat", "es": "un gato", "say": "a kat"},
+      {"en": "two cats", "es": "dos gatos", "say": "tu kats"},
+      {"en": "three cats", "es": "tres gatos", "say": "zrii kats"},
+      {"en": "a kitten", "es": "un gatito", "say": "a KI-ten"},
+      {"en": "a dog", "es": "un perro", "say": "a dog"},
+      {"en": "two dogs", "es": "dos perros", "say": "tu dogs"},
+      {"en": "a rabbit", "es": "un conejo", "say": "a RA-bit"},
+      {"en": "a bird", "es": "un pájaro", "say": "a berd"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm happy because I have {petname}.", "es": "Estoy feliz porque tengo a {petname}.", "say": "aim JA-pi bi-KOS ai jav {petname}"},
+    {"id": "p2", "en": "I really love {animal}.", "es": "De verdad me encantan {animal}.", "say": "ai RII-li lav {animal}"},
+    {"id": "p3", "en": "I like {other} too.", "es": "También me gustan {other}.", "say": "ai laik {other} tu"},
+    {"id": "p4", "en": "I really like to play with {petname}.", "es": "Me gusta mucho jugar con {petname}.", "say": "ai RII-li laik tu plei uiz {petname}"},
+    {"id": "p5", "en": "I'm never alone because I have {pet}.", "es": "Nunca estoy solo/a porque tengo {pet}.", "say": "aim NE-ver a-LOUN bi-KOS ai jav {pet}"}
+  ],
+  "words": [
+    {"en": "happy", "es": "feliz, contento/a", "say": "JA-pi"},
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad, mucho", "say": "RII-li", "note_es": "Va antes de la acción: I really love, I really like."},
+    {"en": "I like", "es": "me gusta", "say": "ai laik", "note_es": "Like es gustar. Love es más fuerte: encantar, amar."},
+    {"en": "too", "es": "también", "say": "tu", "note_es": "Con este sentido va al final de la frase."}
+  ],
+  "tip": {
+    "id": "because",
+    "title_es": "Because: después va la frase completa",
+    "text_es": "«Porque» es because. Después va una frase entera, con su I: «because I have a cat». En español decimos «porque tengo», sin el «yo»; en inglés el I no se puede sacar. Así se une todo: «I'm happy because I have…».",
+    "phrases": ["p1", "p5"]
+  },
+  "sound": {
+    "id": "silent-e",
+    "title_es": "La e final de like no suena",
+    "text_es": "Like, love y have terminan en una e que se escribe pero no se dice. Like es «laik», no «li-ke». Love es «lav», no «lo-ve». Termina la palabra en la consonante y corta ahí.",
+    "words": [{"en": "like", "say": "laik"}, {"en": "love", "say": "lav"}, {"en": "have", "say": "jav"}]
+  },
+  "hunt": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad", "say": "RII-li"},
+    {"en": "happy", "es": "feliz", "say": "JA-pi"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "really", "options": ["really", "happy", "alone"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "because", "options": ["because", "really", "like"]},
+    {"type": "order_words", "phrase": "p4"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why are you happy?", "es": "¿Por qué estás feliz?", "say": "uai ar iu JA-pi", "answer": "p1", "keywords": ["happy", "because"]},
+    {"id": "q2", "en": "Do you love {animal}?", "es": "¿Te encantan {animal}?", "say": "du iu lav {animal}", "answer": "p2", "keywords": ["really", "love"]},
+    {"id": "q3", "en": "Do you like other animals too?", "es": "¿También te gustan otros animales?", "say": "du iu laik A-der A-ni-mals tu", "answer": "p3", "keywords": ["like", "too"]}
+  ],
+  "review": [
+    {"lesson": "pets-2", "phrase": "p5"},
+    {"lesson": "pets-1", "phrase": "p1"},
+    {"lesson": "pets-3", "phrase": "p1"}
+  ]
+}

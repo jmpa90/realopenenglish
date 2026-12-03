@@ -1,0 +1,89 @@
+{
+  "format": 2,
+  "id": "pets-3",
+  "topic": "pets",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Tienes mascota?",
+  "goal_es": "Vas a poder decir qué animal quieres adoptar, qué puedes y qué no puedes tener en casa, y preguntarle a otra persona por su mascota.",
+  "slots": [
+    {"id": "next", "type": "choice", "ask_es": "¿Qué animal te gustaría adoptar?", "options": [
+      {"en": "another cat", "es": "otro gato", "say": "a-NA-der kat"},
+      {"en": "a kitten", "es": "un gatito", "say": "a KI-ten"},
+      {"en": "a dog", "es": "un perro", "say": "a dog"},
+      {"en": "a puppy", "es": "un cachorro", "say": "a PA-pi"},
+      {"en": "a rabbit", "es": "un conejo", "say": "a RA-bit"},
+      {"en": "a bird", "es": "un pájaro", "say": "a berd"}
+    ]},
+    {"id": "pet", "type": "choice", "ask_es": "¿Qué mascota tienes?", "options": [
+      {"en": "a cat", "es": "un gato", "say": "a kat"},
+      {"en": "two cats", "es": "dos gatos", "say": "tu kats"},
+      {"en": "three cats", "es": "tres gatos", "say": "zrii kats"},
+      {"en": "a kitten", "es": "un gatito", "say": "a KI-ten"},
+      {"en": "a dog", "es": "un perro", "say": "a dog"},
+      {"en": "two dogs", "es": "dos perros", "say": "tu dogs"},
+      {"en": "a rabbit", "es": "un conejo", "say": "a RA-bit"},
+      {"en": "a bird", "es": "un pájaro", "say": "a berd"}
+    ]},
+    {"id": "limit", "type": "choice", "ask_es": "¿Qué no puedes tener en tu casa?", "options": [
+      {"en": "another cat", "es": "otro gato", "say": "a-NA-der kat"},
+      {"en": "a dog", "es": "un perro", "say": "a dog"},
+      {"en": "a big dog", "es": "un perro grande", "say": "a big dog"},
+      {"en": "more pets", "es": "más mascotas", "say": "mor pets"},
+      {"en": "a horse", "es": "un caballo", "say": "a jors"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to adopt {next}.", "es": "Quiero adoptar {next}.", "say": "ai uant tu a-DAPT {next}"},
+    {"id": "p2", "en": "I can have {pet} at home.", "es": "Puedo tener {pet} en casa.", "say": "ai kan jav {pet} at joum"},
+    {"id": "p3", "en": "I can't have {limit} at home.", "es": "No puedo tener {limit} en casa.", "say": "ai kant jav {limit} at joum"},
+    {"id": "p4", "en": "Do you have a pet?", "es": "¿Tienes mascota?", "say": "du iu jav a pet"},
+    {"id": "p5", "en": "What's your pet's name?", "es": "¿Cómo se llama tu mascota?", "say": "uats ior pets neim"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero", "say": "ai uant tu", "note_es": "Después va la acción: I want to adopt, I want to play."},
+    {"en": "adopt", "es": "adoptar", "say": "a-DAPT"},
+    {"en": "I can", "es": "puedo", "say": "ai kan"},
+    {"en": "at home", "es": "en casa", "say": "at joum"},
+    {"en": "I can't", "es": "no puedo", "say": "ai kant"},
+    {"en": "Do you", "es": "¿tú…?", "say": "du iu", "note_es": "Así empieza una pregunta. Do you have es «tienes»."},
+    {"en": "a pet", "es": "una mascota", "say": "a pet"},
+    {"en": "What's your", "es": "¿cuál es tu…?", "say": "uats ior"}
+  ],
+  "tip": {
+    "id": "can",
+    "title_es": "Can y can't van sin to",
+    "text_es": "«Puedo tener» es «I can have» y «No puedo tener» es «I can't have». Después de can o can't la acción va directa: se dice «I can have», nunca «I can to have». Con want es distinto y sí lleva to: «I want to adopt».",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "h",
+    "title_es": "La h sí suena: have, home",
+    "text_es": "En inglés la h no es muda. Es un soplo de aire, parecido a una j muy suave: have suena «jav» y home suena «joum». Si no la dices, la palabra no se entiende.",
+    "words": [{"en": "have", "say": "jav"}, {"en": "home", "say": "joum"}]
+  },
+  "hunt": [
+    {"en": "adopt", "es": "adoptar", "say": "a-DAPT"},
+    {"en": "pet", "es": "mascota", "say": "pet"},
+    {"en": "forever home", "es": "un hogar para siempre", "say": "fo-RE-ver joum", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "can", "options": ["can", "name", "pet"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "adopt", "options": ["adopt", "home", "your"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you want another pet?", "es": "¿Quieres otra mascota?", "say": "du iu uant a-NA-der pet", "answer": "p1", "keywords": ["want", "adopt"]},
+    {"id": "q2", "en": "Can you have pets at home?", "es": "¿Puedes tener mascotas en casa?", "say": "kan iu jav pets at joum", "answer": "p2", "keywords": ["can", "home"]},
+    {"id": "q3", "en": "What can't you have at home?", "es": "¿Qué no puedes tener en casa?", "say": "uat kant iu jav at joum", "answer": "p3", "keywords": ["can't"]}
+  ],
+  "review": [
+    {"lesson": "pets-1", "phrase": "p1"},
+    {"lesson": "pets-2", "phrase": "p1"},
+    {"lesson": "pets-2", "phrase": "p3"}
+  ]
+}
