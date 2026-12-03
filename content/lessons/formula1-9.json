@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "formula1-9",
+  "topic": "formula1",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "El día de la carrera",
+  "goal_es": "Vas a poder contar qué hiciste el día de la última carrera: dónde la viste, si madrugaste, qué preparaste y con quién la comentaste.",
+  "slots": [
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde estabas para la última carrera?", "options": [
+      {"en": "at home", "es": "en casa", "say": "at joum"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "at a bar", "es": "en un bar", "say": "at a bar"},
+      {"en": "at the track", "es": "en el autódromo", "say": "at de trak"}
+    ]},
+    {"id": "wake", "type": "choice", "ask_es": "¿Te levantaste temprano ese día?", "options": [
+      {"en": "early", "es": "temprano", "say": "ER-li"},
+      {"en": "very early", "es": "muy temprano", "say": "VE-ri ER-li"},
+      {"en": "late", "es": "tarde", "say": "leit"}
+    ]},
+    {"id": "food", "type": "choice", "ask_es": "¿Qué preparaste ese día?", "options": [
+      {"en": "coffee", "es": "café", "say": "KO-fi"},
+      {"en": "tea", "es": "té", "say": "tii"},
+      {"en": "breakfast", "es": "el desayuno", "say": "BREK-fast"},
+      {"en": "lunch", "es": "el almuerzo", "say": "lanch"},
+      {"en": "a snack", "es": "algo para picar", "say": "a snak"},
+      {"en": "dinner", "es": "la cena", "say": "DI-ner"}
+    ]},
+    {"id": "buddy", "type": "name", "ask_es": "¿Con quién hablas de las carreras?", "placeholder_es": "Escribe su nombre", "max": 15}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I watched the race {where}.", "es": "Vi la carrera {where}.", "say": "ai uacht de reis {where}"},
+    {"id": "p2", "en": "I got up {wake}.", "es": "Me levanté {wake}.", "say": "ai gat ap {wake}"},
+    {"id": "p3", "en": "I made {food}.", "es": "Preparé {food}.", "say": "ai meid {food}"},
+    {"id": "p4", "en": "I talked about the race with {buddy}.", "es": "Hablé de la carrera con {buddy}.", "say": "ai tokt a-BAUT de reis uiz {buddy}"},
+    {"id": "p5", "en": "We always talk about the races.", "es": "Siempre hablamos de las carreras.", "say": "ui OL-ueis tok a-BAUT de REI-sis"}
+  ],
+  "words": [
+    {"en": "I watched", "es": "vi", "say": "ai uacht", "note_es": "Es el pasado de I watch."},
+    {"en": "I got up", "es": "me levanté", "say": "ai gat ap"},
+    {"en": "I made", "es": "preparé, hice", "say": "ai meid"},
+    {"en": "I talked", "es": "hablé", "say": "ai tokt", "note_es": "Es el pasado de I talk."},
+    {"en": "We", "es": "nosotros, nosotras", "say": "ui", "note_es": "La acción no cambia: I talk, we talk."},
+    {"en": "always", "es": "siempre", "say": "OL-ueis", "note_es": "Va antes de la acción: we always talk."}
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Got y made: pasados que cambian",
+    "text_es": "Muchas acciones forman el pasado agregando -ed: watch pasa a watched, talk pasa a talked. Otras cambian completas y se aprenden como palabras nuevas: «I got up» es «me levanté» y «I made» es «preparé». No tienen regla; se van quedando de tanto oírlas y decirlas.",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "ed",
+    "title_es": "Watched se dice de un solo golpe",
+    "text_es": "La terminación -ed del pasado casi nunca suena «ed». Watched no es «uach-ed»: es «uacht», una sola sílaba que termina en t. Talked es «tokt». Esa e se escribe, pero no se dice.",
+    "words": [{"en": "watched", "say": "uacht"}, {"en": "talked", "say": "tokt"}]
+  },
+  "hunt": [
+    {"en": "watched", "es": "vi, vio, vimos (pasado de watch)", "say": "uacht"},
+    {"en": "talked", "es": "hablé, habló, hablamos", "say": "tokt"},
+    {"en": "pit stop", "es": "parada en boxes", "say": "pit stap", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "got", "options": ["got", "race", "always"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "we", "options": ["we", "race", "made"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Did you watch the race?", "es": "¿Viste la carrera?", "say": "did iu uach de reis", "answer": "p1", "keywords": ["watched", "race"]},
+    {"id": "q2", "en": "Did you get up early?", "es": "¿Te levantaste temprano?", "say": "did iu guet ap ER-li", "answer": "p2", "keywords": ["got", "up"]},
+    {"id": "q3", "en": "Who did you talk to?", "es": "¿Con quién hablaste?", "say": "ju did iu tok tu", "answer": "p4", "keywords": ["talked", "with"]}
+  ],
+  "review": [
+    {"lesson": "formula1-8", "phrase": "p1"},
+    {"lesson": "formula1-8", "phrase": "p2"},
+    {"lesson": "formula1-5", "phrase": "p1"}
+  ]
+}
