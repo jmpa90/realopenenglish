@@ -1,0 +1,76 @@
+{
+  "format": 2,
+  "id": "reading-1",
+  "topic": "reading",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Los libros y yo",
+  "goal_es": "Vas a poder decir en inglés que te gusta leer, cuál es tu libro favorito, qué lees y cuándo lees.",
+  "slots": [
+    {"id": "title", "type": "name", "ask_es": "¿Cuál es tu libro favorito?", "placeholder_es": "Escribe el título"},
+    {"id": "kind", "type": "choice", "ask_es": "¿Qué lees más?", "options": [
+      {"en": "novels", "es": "novelas", "say": "NA-vels"},
+      {"en": "short stories", "es": "cuentos", "say": "short STO-ris"},
+      {"en": "history books", "es": "libros de historia", "say": "JIS-to-ri buks"},
+      {"en": "self-help books", "es": "libros de autoayuda", "say": "SELF-jelp buks"},
+      {"en": "poetry", "es": "poesía", "say": "POU-e-tri"},
+      {"en": "comics", "es": "cómics", "say": "KA-miks"},
+      {"en": "the news", "es": "las noticias", "say": "de nus"},
+      {"en": "the Bible", "es": "la Biblia", "say": "de BAI-bol"}
+    ]},
+    {"id": "when", "type": "choice", "ask_es": "¿Cuándo lees?", "options": [
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "before bed", "es": "antes de dormir", "say": "bi-FOR bed"},
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
+      {"en": "after lunch", "es": "después de almuerzo", "say": "AF-ter lanch"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like to read.", "es": "Me gusta leer.", "say": "ai laik tu riid"},
+    {"id": "p2", "en": "My favorite book is {title}.", "es": "Mi libro favorito es {title}.", "say": "mai FEI-vrit buk is {title}"},
+    {"id": "p3", "en": "I read {kind}.", "es": "Leo {kind}.", "say": "ai riid {kind}"},
+    {"id": "p4", "en": "I read {when}.", "es": "Leo {when}.", "say": "ai riid {when}"},
+    {"id": "p5", "en": "I love books.", "es": "Me encantan los libros.", "say": "ai lav buks"}
+  ],
+  "words": [
+    {"en": "I like", "es": "me gusta", "say": "ai laik"},
+    {"en": "to read", "es": "leer", "say": "tu riid"},
+    {"en": "my favorite book", "es": "mi libro favorito", "say": "mai FEI-vrit buk", "note_es": "My favorite es «mi favorito». Book es «libro»."},
+    {"en": "is", "es": "es", "say": "is"},
+    {"en": "I read", "es": "leo", "say": "ai riid"},
+    {"en": "I love", "es": "me encanta, me encantan", "say": "ai lav"},
+    {"en": "books", "es": "libros", "say": "buks", "note_es": "Para decir más de uno se agrega una s: book, books."}
+  ],
+  "tip": {
+    "id": "i-like",
+    "title_es": "I like: primero va la persona",
+    "text_es": "En español decimos «Me gusta leer». En inglés la frase parte por la persona: «I like». No existe un «me» adelante. Para decir que te gusta hacer algo, se agrega «to» y la acción: «I like to read».",
+    "phrases": ["p1"]
+  },
+  "sound": {
+    "id": "long-i",
+    "title_es": "La i larga de read",
+    "text_es": "En español hay una sola i. En inglés hay dos: una larga y una corta. Read tiene la larga: estira la boca como en una sonrisa y alárgala, «riid». Is tiene la corta, relajada y rápida.",
+    "words": [{"en": "read", "say": "riid"}, {"en": "is", "say": "is"}]
+  },
+  "hunt": [
+    {"en": "book", "es": "libro", "say": "buk"},
+    {"en": "read", "es": "leer", "say": "riid"},
+    {"en": "chapter one", "es": "capítulo uno", "say": "CHAP-ter uan", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "book", "options": ["book", "like", "to"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "love", "options": ["love", "is", "my"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you like to read?", "es": "¿Te gusta leer?", "say": "du iu laik tu riid", "answer": "p1", "keywords": ["like", "read"]},
+    {"id": "q2", "en": "What's your favorite book?", "es": "¿Cuál es tu libro favorito?", "say": "uats ior FEI-vrit buk", "answer": "p2", "keywords": ["favorite", "book"]},
+    {"id": "q3", "en": "When do you read?", "es": "¿Cuándo lees?", "say": "uen du iu riid", "answer": "p4", "keywords": ["read"]}
+  ]
+}
