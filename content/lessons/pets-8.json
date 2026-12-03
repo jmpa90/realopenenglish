@@ -1,0 +1,81 @@
+{
+  "format": 2,
+  "id": "pets-8",
+  "topic": "pets",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "El día del veterinario",
+  "goal_es": "Vas a poder contar una visita al veterinario con tu mascota: dónde estuviste, cómo estabas tú, cómo fue y cómo está ahora.",
+  "slots": [
+    {"id": "petname", "type": "name", "ask_es": "¿Cómo se llama tu gato o tu mascota?", "placeholder_es": "Escribe su nombre", "max": 18},
+    {"id": "feel", "type": "choice", "ask_es": "¿Cómo estabas tú en el veterinario?", "options": [
+      {"en": "worried", "es": "preocupado/a", "say": "UE-rid"},
+      {"en": "nervous", "es": "nervioso/a", "say": "NER-vas"},
+      {"en": "calm", "es": "tranquilo/a", "say": "kam"},
+      {"en": "sad", "es": "triste", "say": "sad"},
+      {"en": "scared", "es": "asustado/a", "say": "skerd"}
+    ]},
+    {"id": "how", "type": "choice", "ask_es": "¿Cómo fue la visita al veterinario?", "options": [
+      {"en": "quick", "es": "rápido", "say": "kuik"},
+      {"en": "expensive", "es": "caro", "say": "ik-SPEN-siv"},
+      {"en": "easy", "es": "fácil", "say": "II-si"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "long", "es": "largo", "say": "long"}
+    ]},
+    {"id": "now", "type": "choice", "ask_es": "¿Cómo está tu mascota ahora?", "options": [
+      {"en": "fine now", "es": "está bien ahora", "say": "fain nau"},
+      {"en": "better now", "es": "está mejor ahora", "say": "BE-ter nau"},
+      {"en": "healthy", "es": "está sano/a", "say": "JEL-zi"},
+      {"en": "still sick", "es": "sigue enfermo/a", "say": "stil sik"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I was at the vet with {petname}.", "es": "Estuve en el veterinario con {petname}.", "say": "ai uas at de vet uiz {petname}"},
+    {"id": "p2", "en": "I was {feel}.", "es": "Estaba {feel}.", "say": "ai uas {feel}"},
+    {"id": "p3", "en": "It was {how}.", "es": "Fue {how}.", "say": "it uas {how}"},
+    {"id": "p4", "en": "{pron} {now}.", "es": "{pron} {now}.", "say": "{pron} {now}"},
+    {"id": "p5", "en": "I was with {petname} yesterday.", "es": "Ayer estuve con {petname}.", "say": "ai uas uiz {petname} IES-ter-dei"}
+  ],
+  "words": [
+    {"en": "I was", "es": "estuve, estaba", "say": "ai uas"},
+    {"en": "at the vet", "es": "en el veterinario", "say": "at de vet", "note_es": "Vet es la forma corta de veterinarian, y la que más se usa."},
+    {"en": "It was", "es": "fue, estuvo", "say": "it uas"},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"}
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Was: así se cuenta lo que ya pasó",
+    "text_es": "Para hablar de algo que ya pasó, am e is cambian a was: «I'm nervous» pasa a «I was nervous», «It's quick» pasa a «It was quick». En español hay varias formas (fue, estuvo, era, estaba); en inglés basta con was.",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "w",
+    "title_es": "Was suena «uas»",
+    "text_es": "La w en inglés es una u rápida, pegada a la vocal que sigue. Was se dice «uas», de un solo golpe, y with se dice «uiz». No es una v ni una «gu».",
+    "words": [{"en": "was", "say": "uas"}, {"en": "with", "say": "uiz"}]
+  },
+  "hunt": [
+    {"en": "vet", "es": "veterinario", "say": "vet"},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "poor baby", "es": "pobrecito, pobrecita", "say": "pur BEI-bi", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "was", "options": ["was", "vet", "with"]},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where were you?", "es": "¿Dónde estuviste?", "say": "uer uer iu", "answer": "p1", "keywords": ["vet", "was"]},
+    {"id": "q2", "en": "How was it?", "es": "¿Cómo fue?", "say": "jau uas it", "answer": "p3", "keywords": ["was"]},
+    {"id": "q3", "en": "How were you?", "es": "¿Cómo estabas tú?", "say": "jau uer iu", "answer": "p2", "keywords": ["was"]}
+  ],
+  "review": [
+    {"lesson": "pets-5", "phrase": "p1"},
+    {"lesson": "pets-7", "phrase": "p3"},
+    {"lesson": "pets-4", "phrase": "p1"}
+  ]
+}
