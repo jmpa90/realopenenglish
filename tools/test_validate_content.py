@@ -104,7 +104,7 @@ class ValidatorTest(unittest.TestCase):
         out = self.accepts(args=["--render", "formula1", "--prompt", "formula1-6"])
         self.assertIn("He's my dad.", out)
         self.assertIn("She's a big fan.", out)
-        self.assertIn("MIS FRASES:", out)
+        self.assertIn("MIS FRASES (con su significado):", out)
 
     # ----- format, respelling, Spanish (kept from format 1) -----
     def test_format_and_fields(self):
@@ -321,7 +321,7 @@ class ValidatorTest(unittest.TestCase):
         f = "content/handoff.json"
         self.rejects("note line", lambda d: d["templates"]["beginner"].remove("No alcanzamos: (números)"), f)
         self.rejects("lacks {week}", lambda d: d["templates"]["checkpoint"].remove("ESTA SEMANA: {week}"), f)
-        self.rejects("worst case", lambda d: d.update(max_chars=1200), f)
+        self.rejects("worst case", lambda d: d.update(max_chars=2000), f)
         self.rejects("parsed as", lambda d: d["note_tests"][0]["expect"].update(ok=[1]), f)
         self.rejects("self_report", lambda d: d["self_report"].pop("ask_hard"), f)
 
@@ -333,13 +333,14 @@ class ValidatorTest(unittest.TestCase):
         phrases = ["I like Formula 1."] * 5
         last = {"title": "La clase anterior", "ok": 4, "total": 5, "comment": "Muy bien el equipo."}
         full, cuts = v.build_handoff(h, "beginner", phrases, "Camila", "Fórmula 1, clase 2", last,
-                                     ["R one.", "R two."], "4 de 7 días con inglés.")
+                                     ["R one.", "R two."], "Tuve inglés 4 días.")
         self.assertEqual(cuts, [])
-        self.assertIn("ESTA SEMANA: 4 de 7 días con inglés.", full)
-        self.assertIn("Nota: 4 de 5 frases bien. Muy bien el equipo.", full)
+        self.assertIn("ESTA SEMANA: Tuve inglés 4 días.", full)
+        self.assertIn("algunas quedaron para repasar. Muy bien el equipo.", full)
+        self.assertNotRegex(full, r"\d de \d")
         h["max_chars"] = len(full) - 1
         text, cuts = v.build_handoff(h, "beginner", phrases, "Camila", "Fórmula 1, clase 2", last,
-                                     ["R one.", "R two."], "4 de 7 días con inglés.")
+                                     ["R one.", "R two."], "Tuve inglés 4 días.")
         self.assertEqual(cuts, ["week"])
         self.assertIn("ESTA SEMANA: sin datos", text)
         two_taps = {"title": "La clase anterior", "how": "dificil", "hard": "I like Formula 1."}

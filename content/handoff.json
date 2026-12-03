@@ -1,8 +1,8 @@
 {
   "format": 2,
-  "about": "Text the site sends to the learner's ChatGPT. docs/content-spec.md, section 6, explains every placeholder, the cut order, the note and the two-tap report.",
+  "about": "Text the site sends to the learner's ChatGPT. docs/content-spec.md, section 6, explains every placeholder, the cut order, the summary the tutor writes and the two-tap report.",
   "url": "https://chatgpt.com/?q=",
-  "max_chars": 1600,
+  "max_chars": 2900,
   "levels": {
     "cero": "beginner",
     "otra-vez": "beginner",
@@ -16,17 +16,22 @@
     "week": 100,
     "review_phrases": 2,
     "checkpoint_phrases": 6,
-    "raw_note": 300
+    "raw_note": 300,
+    "about": 140,
+    "facts": 4,
+    "fact": 70
   },
   "empty": {
     "last": "ninguna, es mi primera clase",
     "review": "hoy no hay",
-    "week": "sin datos"
+    "week": "sin datos",
+    "recap": ""
   },
   "cut_order": {
     "beginner": [
       "week",
       "last_comment",
+      "about",
       "review_to_1",
       "review_to_0",
       "last_to_title"
@@ -34,16 +39,17 @@
     "checkpoint": [
       "week",
       "last_comment",
+      "about",
       "last_to_title"
     ]
   },
   "self_report": {
-    "about": "Shown when the learner comes back from the spoken class without a note. Two taps. 'last' is what the next hand-off says in CLASE PASADA.",
+    "about": "Shown first when the learner comes back from the spoken class. Two taps. 'last' is what the next hand-off says in CLASE PASADA.",
     "ask_how": "¿Cómo te fue con tu profe?",
     "how": [
       {
         "id": "bien",
-        "label": "Bien",
+        "label": "Me fue bien",
         "last": "Me fue bien."
       },
       {
@@ -63,54 +69,67 @@
   },
   "templates": {
     "beginner": [
-      "Soy {name}, de Chile. Recién empiezo con el inglés. Sé mi profesor en esta clase hablada.",
+      "Soy {name}, de Chile. Soy una persona adulta y recién empiezo con el inglés. Sé mi profesor en esta clase hablada.",
+      "{facts}",
       "",
       "CLASE DE HOY: {class_label}",
       "CLASE PASADA: {last}",
       "ESTA SEMANA: {week}",
-      "REPASO:",
+      "REPASO (frases que ya vi, con su significado):",
       "{review}",
-      "FRASES NUEVAS:",
+      "FRASES NUEVAS (con su significado):",
       "{phrases}",
       "",
-      "REGLAS",
-      "1. Habla en español, corto y con calma. En inglés di solo las frases de arriba.",
-      "2. Ahora responde solo: \"Listo, {name}. Toca el botón de voz y di: hola profe\".",
-      "3. Cuando te salude, dame la bienvenida como profesor: mi nombre, qué clase es, cómo me fue la clase pasada, mi semana, el plan (repaso y después lo nuevo) y que para terminar diga \"quiero terminar\".",
-      "4. Repaso: pídeme decir cada frase. Lo nuevo, una frase a la vez: di qué significa, dila lento y pídeme repetirla. Si no me entiendes, repítela y dame un intento más; después sigue. Luego pregúntame \"¿cómo dices…?\" por cada frase nueva.",
-      "5. Máximo dos oraciones por turno; espera mi respuesta.",
-      "6. Cuando diga \"quiero terminar\", o al acabar, despídete y da mi nota así:",
-      "NOTA DE CLASE",
+      "CÓMO HABLARME",
+      "- En español, con calidez, paciencia y sin apuro, como a una persona adulta. Nunca me apures.",
+      "- En inglés di solo las frases de esta página. Ninguna otra palabra en inglés: nada de \"hint\", \"ok\" o \"great\"; dilo en español.",
+      "- Una frase a la vez. Turnos cortos, de una o dos oraciones; solo la bienvenida puede ser más larga. Después de hablar, espera: si me quedo en silencio, dame tiempo.",
+      "- Nunca digas que está mal ni pongas puntaje: di \"casi\", repite tú la frase y sigue. Si digo \"no sé\" o no contesto, dila tú y avanza. Celebra cada intento con pocas palabras.",
+      "",
+      "LA CLASE",
+      "1. Ahora responde solo: \"Listo, {name}. Toca el botón de voz y di: hola profe\".",
+      "2. Cuando te salude, dame la bienvenida hablando: salúdame por mi nombre y di qué clase es{recap}. Di que primero repasamos, si hay repaso, y después vienen las frases nuevas, y que cuando quiera terminar diga \"quiero terminar\".",
+      "3. Repaso, si hay: pídeme decir cada frase del repaso. Si no me sale, dila tú y pídeme repetirla.",
+      "4. Frases nuevas, una a la vez: di qué significa, con el español que va al lado; dila lento y pídeme repetirla. Si no me entiendes, repítela y dame un intento más; después sigue.",
+      "5. Al final pregúntame \"¿cómo dices…?\" de dos o tres frases. Si dudo, dame la primera palabra.",
+      "6. Cuando diga \"quiero terminar\", o al acabar, despídete con cariño y escribe mi resumen así:",
+      "RESUMEN DE CLASE",
       "Frases bien: (números)",
       "Frases por repasar: (números)",
       "No alcanzamos: (números)",
-      "Comentario: (una oración)",
-      "FIN DE NOTA",
-      "\"Bien\" = en \"¿cómo dices…?\" me entendiste sin ayuda. No evalúes mi acento."
+      "Comentario: (una oración amable)",
+      "FIN DEL RESUMEN",
+      "\"Bien\" = me entendiste la frase. Usa solo los números de las frases de hoy. No evalúes mi acento."
     ],
     "checkpoint": [
-      "Soy {name}, de Chile. Recién empiezo con el inglés. Sé mi profesor en esta clase hablada de repaso.",
+      "Soy {name}, de Chile. Soy una persona adulta y recién empiezo con el inglés. Sé mi profesor en esta clase hablada de repaso.",
+      "{facts}",
       "",
       "CLASE DE HOY: {class_label}",
       "CLASE PASADA: {last}",
       "ESTA SEMANA: {week}",
-      "MIS FRASES:",
+      "MIS FRASES (con su significado):",
       "{phrases}",
       "",
-      "REGLAS",
-      "1. Habla en español, corto y con calma. En inglés di solo las frases de arriba.",
-      "2. Ahora responde solo: \"Listo, {name}. Toca el botón de voz y di: hola profe\".",
-      "3. Cuando te salude, dame la bienvenida como profesor: mi nombre, que hoy es repaso sin nada nuevo, cómo me fue la clase pasada, mi semana, y que para terminar diga \"quiero terminar\".",
-      "4. Pregúntame \"¿cómo dices…?\" por cada frase, en desorden, una a la vez. Si no me entiendes, dila lento, pídeme repetirla y sigue. Al final pídeme decirlas todas seguidas, como una presentación de un minuto.",
-      "5. Máximo dos oraciones por turno; espera mi respuesta.",
-      "6. Cuando diga \"quiero terminar\", o al acabar, despídete y da mi nota así:",
-      "NOTA DE CLASE",
+      "CÓMO HABLARME",
+      "- En español, con calidez, paciencia y sin apuro, como a una persona adulta. Nunca me apures.",
+      "- En inglés di solo las frases de esta página. Ninguna otra palabra en inglés: nada de \"hint\", \"ok\" o \"great\"; dilo en español.",
+      "- Una frase a la vez. Turnos cortos, de una o dos oraciones; solo la bienvenida puede ser más larga. Después de hablar, espera: si me quedo en silencio, dame tiempo.",
+      "- Nunca digas que está mal ni pongas puntaje: di \"casi\", repite tú la frase y sigue. Si digo \"no sé\" o no contesto, dila tú y avanza. Celebra cada intento con pocas palabras.",
+      "",
+      "LA CLASE",
+      "1. Ahora responde solo: \"Listo, {name}. Toca el botón de voz y di: hola profe\".",
+      "2. Cuando te salude, dame la bienvenida hablando: salúdame por mi nombre y di que hoy es repaso, sin nada nuevo{recap}. Di que cuando quiera terminar diga \"quiero terminar\".",
+      "3. Pregúntame \"¿cómo dices…?\" por cada frase, en desorden, una a la vez. Si no me sale, dila lento, pídeme repetirla y sigue.",
+      "4. Al final pídeme decirlas todas seguidas, como una presentación de un minuto.",
+      "5. Cuando diga \"quiero terminar\", o al acabar, despídete con cariño y escribe mi resumen así:",
+      "RESUMEN DE CLASE",
       "Frases bien: (números)",
       "Frases por repasar: (números)",
       "No alcanzamos: (números)",
-      "Comentario: (una oración)",
-      "FIN DE NOTA",
-      "\"Bien\" = en \"¿cómo dices…?\" me entendiste sin ayuda. No evalúes mi acento."
+      "Comentario: (una oración amable)",
+      "FIN DEL RESUMEN",
+      "\"Bien\" = me entendiste la frase. Usa solo los números de las frases de hoy. No evalúes mi acento."
     ]
   },
   "note_tests": [
@@ -231,6 +250,41 @@
         "skipped": [],
         "comment": ""
       }
+    },
+    {
+      "about": "The new labels: RESUMEN DE CLASE and FIN DEL RESUMEN",
+      "phrases": 3,
+      "text": "Chao, Hernán.\n\nRESUMEN DE CLASE\nFrases bien: 1 y 2\nFrases por repasar: 3, R1\nNo alcanzamos: ninguna\nComentario: Muy bien tu equipo.\nFIN DEL RESUMEN",
+      "expect": {
+        "parsed": true,
+        "ok": [
+          1,
+          2
+        ],
+        "review": [
+          3
+        ],
+        "skipped": [],
+        "comment": "Muy bien tu equipo."
+      }
+    },
+    {
+      "about": "The unfilled new template",
+      "phrases": 5,
+      "text": "RESUMEN DE CLASE\nFrases bien: (números)\nFrases por repasar: (números)\nNo alcanzamos: (números)\nComentario: (una oración amable)\nFIN DEL RESUMEN",
+      "expect": {
+        "parsed": false,
+        "ok": [],
+        "review": [],
+        "skipped": [],
+        "comment": ""
+      }
     }
-  ]
+  ],
+  "recap": ", y recuérdame en una oración la clase pasada",
+  "last_note": {
+    "all": "Me salieron todas las frases.",
+    "some": "Me salieron varias frases; algunas quedaron para repasar."
+  },
+  "about_line": "Lo que conté de mí: \"{about}\""
 }
