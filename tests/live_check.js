@@ -2,14 +2,16 @@
    and against the published site after a deploy:
      python3 tests/local_server.py --no-google &   node tests/live_check.js http://localhost:8765
      node tests/live_check.js https://d1r7cqnu0knji5.cloudfront.net
-   The landing with the intro animation, first runs, sessions in sequence with the hand-off text and pasted
-   notes, a checkpoint, the pets gate with each of its three answers, the learner's own gender (first run, a
-   profile that was never asked, the switch under "Sobre mí"), the generic topic, the two-tap log, the moments,
-   the animal and its keepsakes (first run, an older profile, 320 px with the largest text), a version-1
-   profile and the design preview. Account mode is not covered: sign-in is off on the published site. Fails on any console
-   error or failed request, on a slash form ("cansado/a"), a "pronto"/"adelantar" or an unfilled slot on a screen,
-   and on a screen wider than the phone. Speech is a stand-in. Needs Playwright (NODE_PATH may have to point
-   at it). SHOTS=dir saves pictures. ONLY=3,5 runs only those sections. */
+   The landing with the intro animation; the real first run of two learners (four screens at most before the first
+   English phrase, what they wrote read back in one tap, the sound checked where the first phrase plays, the
+   phone's back button and a reload at several points, the spoken class explained, "seguir solo aquí", the two-tap
+   return, the animal after the class); sessions in sequence with the hand-off text and the tutor's summary, a
+   checkpoint, the pets gate with each of its three answers, the learner's own gender, the generic topic, the
+   two-tap log, the moments, the animal and its keepsakes, a version-1 profile and the design preview. Account
+   mode is not covered: sign-in is off on the published site. Fails on any console error or failed request, on a
+   slash form ("cansado/a"), a "pronto"/"adelantar", an unfilled slot or a score ("2 de 3 frases") on a screen,
+   and on a screen wider than the phone. Speech is a stand-in. Needs Playwright (NODE_PATH may have to point at
+   it). SHOTS=dir saves pictures. ONLY=3,5 runs only those sections. */
 'use strict';
 const assert = require('assert');
 const { chromium } = require('playwright');
@@ -24,63 +26,65 @@ const stubs = () => {
 };
 const errors = [];
 let shots = 0;
-const snap = async (page, name) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${String(++shots).padStart(2, '0')}-${name}.png` }); };
+const snap = async (page, name) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${String(++shots).padStart(2, '0')}-${name}.png`, fullPage: !!process.env.FULL }); };
 const view = page => page.locator('#view').innerText();
 const btn = (page, name, exact) => page.getByRole('button', { name, exact: !!exact }).first().click();
 async function clean(page, where) {
   const t = await view(page);
-  const bad = t.match(/[a-zñáéíóú]+\/[ao]s?(?![a-zñáéíóú])|\[[a-zñáéíóú]+|\bpronto\b|[Aa]delantar|undefined|\{[a-z]+\}/g);
+  const bad = t.match(/[a-zñáéíóú]+\/[ao]s?(?![a-zñáéíóú])|\[[a-zñáéíóú]+|\bpronto\b|[Aa]delantar|undefined|\{[a-z]+\}|\d+ de \d+ (frases|sin)|[Ee]ntendiste \d|te entendió \d/g);
   assert.ok(!bad || bad.every(x => x === 'y/o'), `${where}: ${bad} in «${t.slice(0, 300)}»`);
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(wide <= 0, `${where}: the screen is ${wide}px wider than the phone`);
   return t;
 }
-async function open(browser) {
-  const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'es-CL' });
+// o: {width, height, font: root font size in percent, as a phone set to large text gives}
+async function open(browser, o) {
+  o = o || {};
+  const ctx = await browser.newContext({ viewport: { width: o.width || 375, height: o.height || 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'es-CL' });
   await ctx.addInitScript(stubs);
+  if (o.font) await ctx.addInitScript(f => { const add = () => { const st = document.createElement('style'); st.textContent = `html, html.big0 { font-size: ${f}% !important; }`; document.head.appendChild(st); };
+    if (document.head) add(); else document.addEventListener('DOMContentLoaded', add); }, o.font);
   const page = await ctx.newPage();
   page.on('pageerror', e => errors.push('page error: ' + e));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   page.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
   return page;
 }
-/* o: {name, door, g, pick: [topic ids] | about: text, expectTopics: text the topics screen must show} */
+/* The first run as far as the first class, then, unless o.stay, back to the home screen with the answers the
+   first class would collect on its way (starting point, "cansado o cansada", the animal) already given, so the
+   sections below can take the classes one by one from there.
+   o: {name, door, g, animal, pick: [topic ids] | about: text, expectTopics: text the topics screen must show} */
+const DOOR_ID = { 'Parto de cero': 'cero', 'Me defiendo': 'me-defiendo' };
+const G_ID = { 'Como a ella': 'she', 'Como a él': 'he', 'Prefiero no decir': 'x' };
 async function firstRun(page, o) {
   await page.goto(BASE + '/');
-  await page.getByRole('button', { name: 'Empezar ahora' }).waitFor();
+  await page.getByRole('button', { name: 'Empezar ahora' }).first().waitFor();
   await btn(page, 'Empezar ahora');
   await page.fill('#obName', o.name); await btn(page, 'Continuar');
-  await btn(page, o.door || 'Parto de cero'); await btn(page, 'Continuar');
-  await btn(page, 'Escuchar'); await btn(page, 'Se entiende bien');
-  await btn(page, 'Así está bien');
-  await btn(page, 'Prefiero no usar el micrófono');
-  assert.ok((await view(page)).includes('¿Cómo prefieres que te hablemos?'), 'the learner is asked how to be addressed');
-  await snap(page, 'how-to-address');
-  await btn(page, o.g || 'Como a ella'); await btn(page, 'Continuar');
   if (o.about) { await page.fill('#obAbout', o.about); await btn(page, 'Continuar'); }
   else await btn(page, 'Prefiero elegir de una lista');
   if (o.expectTopics) assert.ok((await view(page)).includes(o.expectTopics), 'topics screen: ' + (await view(page)).slice(0, 200));
   await snap(page, 'topics-' + o.name);
   for (const id of o.pick || []) await page.locator(`[data-a=obToggle][data-v="${id}"]`).click();
   await clean(page, 'topics');
-  await btn(page, 'Continuar');
-  // the animal: asked once, cats first, skippable, and never a word about what it may get
-  const ask = await clean(page, 'animal');
-  has(ask, 'Elige un animal que te acompañe');
-  assert.strictEqual(await page.locator('[data-a=obAnimal]').first().getAttribute('data-v'), 'cat-orange', 'a cat comes first');
-  assert.strictEqual(await page.locator('[data-a=obAnimal]').count(), 9);
-  if (o.animal) {
-    await page.locator(`[data-a=obAnimal][data-v="${o.animal}"]`).click();
-    assert.strictEqual(await page.locator(`[data-a=obAnimal][data-v="${o.animal}"]`).getAttribute('aria-pressed'), 'true');
-    has(await page.locator(`[data-a=obAnimal][data-v="${o.animal}"]`).innerText(), '✓', 'the choice is marked with more than colour');
-    await pictures(page, 'choosing an animal');
-    await snap(page, 'animal-' + o.name);
-    await btn(page, 'Continuar');
-  } else await btn(page, 'Prefiero no elegir ahora');
-  await btn(page, 'Empezar', true);
+  await btn(page, 'Empezar mi primera clase');
+  await page.waitForSelector('#screen, [data-a=gateAns], #classCard');
+  if (o.stay) return;
+  await page.evaluate(([door, g, animal]) => {
+    const p = JSON.parse(localStorage.getItem('roe-guest-v1'));
+    p.door = door; p.gates = {}; p.avatar = { b: animal, w: {} };
+    Object.assign(p.set, { pace: door === 'cero' ? 3 : 5, try: door !== 'cero', g, snd: 1 });
+    localStorage.setItem('roe-guest-v1', JSON.stringify(p)); localStorage.removeItem('ye-lesson');
+  }, [DOOR_ID[o.door || 'Parto de cero'], G_ID[o.g || 'Como a ella'], o.animal || '']);
+  await page.goto(BASE + '/');
   await page.locator('#classCard').waitFor();
-  assert.strictEqual((await stored(page)).avatar.b, o.animal || '');
   assert.strictEqual(await page.locator('.hello .av').count(), o.animal ? 1 : 0, 'the animal is on the home screen only when one was chosen');
+}
+// The smallest thing a finger can tap on this screen is at least 44 px high (links inside a paragraph apart).
+async function targets(page, where) {
+  const small = await page.evaluate(() => [...document.querySelectorAll('#view button, #view a.btn, #view a.chip, #view summary, #nav button')]
+    .filter(e => e.offsetParent && !e.disabled && e.getAttribute('aria-hidden') !== 'true').map(e => [Math.round(e.getBoundingClientRect().height), (e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 30)]).filter(x => x[0] < 44));
+  assert.deepStrictEqual(small, [], where + ': tap targets under 44 px');
 }
 // Every picture is drawn (all its layers loaded) and carries one label; nothing about items not lived is on the screen.
 async function pictures(page, where) {
@@ -97,9 +101,9 @@ let NOT_LIVED = [];
 /* Plays the class on screen to its last screen; returns what it showed.
    o.prefer: answers to tap where a question offers one of them (the stored value of the option). */
 async function play(page, id, o) {
-  const seen = [], es = [], slots = [], talk = [], intro = [], prefer = (o && o.prefer) || [];
+  const seen = [], es = [], slots = [], talk = [], intro = [], asked = [], prefer = (o && o.prefer) || [];
   for (let guard = 0; guard < 300; guard++) {
-    await page.waitForSelector('#screen, #mine, #cpResult');
+    await page.waitForSelector('#screen, #cdone');
     if (!(await page.locator('#screen').count())) break;
     const t = await page.locator('#screen').getAttribute('data-t');
     seen.push(t);
@@ -117,6 +121,8 @@ async function play(page, id, o) {
       }
       await btn(page, 'Continuar');
     } else if (t === 'gender') await btn(page, 'Ella', true);
+    else if (t === 'confirm') { asked.push(text); await page.locator('#confirmYes').click(); }
+    else if (t === 'learnerG') { asked.push(text); await page.locator(`[data-a=learnerG][data-v=${(o && o.g) || 'she'}]`).click(); }
     else if (t === 'recall') { await page.locator('[data-a=reveal]').click(); await btn(page, 'Me acordé'); }
     else if (t === 'try') { await page.locator('[data-a=reveal]').click(); await btn(page, 'Todavía no'); }
     else if (t === 'phrase') { es.push(text); await page.locator('#said').click(); }
@@ -135,7 +141,14 @@ async function play(page, id, o) {
     else throw new Error('unknown screen ' + t);
   }
   const end = await clean(page, id + ' end');
-  return { seen, es: es.join(' | '), slots: slots.join(' | '), talk: talk.join(' | '), intro: intro.join(' | '), end };
+  return { seen, es: es.join(' | '), slots: slots.join(' | '), talk: talk.join(' | '), intro: intro.join(' | '), asked: asked.join(' | '), end };
+}
+// From the first of the last screens of a class to the steps of the spoken class, where its text can be read.
+async function toTutor(page) {
+  await page.locator('#cnext').click();
+  await page.waitForSelector('#tutorYes, #handoff');
+  if (await page.locator('#tutorYes').count()) await page.locator('#tutorYes').click();
+  await page.locator('#gptOpen').waitFor();
 }
 /* Starts the class the home screen offers and plays it. o.gate: the answer to give when the topic asks its
    question first ({id, row} : row is the interest chosen when the answer leads to the generic topic). */
@@ -176,12 +189,15 @@ const stored = page => page.evaluate(() => JSON.parse(localStorage.getItem('roe-
 const has = (text, part, why) => assert.ok(text.includes(part), `${why || 'expected'} «${part}» in: ${text.slice(0, 700)}`);
 const hasNot = (text, part, why) => assert.ok(!text.includes(part), `${why || 'not expected'} «${part}» in: ${text.slice(0, 700)}`);
 const SET = { pace: 5, slow: 0.7, norm: 1, big: 0, es: 'show', mode: 'said', try: false, first: 'alone', g: 'he' };
+// The spoken class is opened (the link is not followed) and the learner comes back with the tutor's summary.
 async function note(page, text, expect) {
   await page.$eval('#gptOpen', el => { el.addEventListener('click', e => e.preventDefault()); el.click(); });
-  await page.locator('#noteIn').waitFor();
-  await page.fill('#noteIn', text); await btn(page, 'Guardar mi nota');
+  await page.locator('#handoffWait').waitFor();
+  has(await page.locator('#handoffWait').innerText(), '¿Cómo te fue con tu profe?', 'the two taps come first');
+  await page.locator('#noteBox summary').click();
+  await page.fill('#noteIn', text); await btn(page, 'Guardar el resumen');
   const done = await page.locator('#handoffDone').innerText();
-  assert.ok(done.includes(expect) && !done.includes('0 de 0'), done);
+  assert.ok(done.includes(expect) && !/\d de \d/.test(done), done);
   return done;
 }
 
@@ -198,7 +214,7 @@ async function note(page, text, expect) {
 
   await section(1, 'the landing: the animation takes its place without moving the button, and plays', async () => {
     await page.goto(BASE + '/');
-    await page.getByRole('button', { name: 'Empezar ahora' }).waitFor();
+    await page.getByRole('button', { name: 'Empezar ahora' }).first().waitFor();
     const top0 = await page.evaluate(() => document.querySelector('[data-a=login]').getBoundingClientRect().top);
     await page.locator('.yei-pic').waitFor();
     await page.waitForTimeout(1500);
@@ -208,6 +224,10 @@ async function note(page, text, expect) {
         .map(e => parseFloat(getComputedStyle(e).fontSize) * document.querySelector('.yei-in').getBoundingClientRect().width / document.querySelector('.yei-in').offsetWidth)) }));
     assert.ok(Math.abs(land.top - top0) < 2, 'no layout jump: ' + top0 + ' -> ' + land.top);
     assert.ok(land.running > 0 && land.wide <= 0 && land.small >= 10.9, JSON.stringify(land));
+    assert.ok(top0 < 560, 'the button is on the first screen, above the animation: ' + top0);
+    const land2 = await clean(page, 'landing');
+    has(land2, 'Es gratis. No pide tarjeta ni cuenta.'); hasNot(land2, 'tu propio ChatGPT'); hasNot(land2, 'profe de IA'); hasNot(land2, 'te entendió');
+    await targets(page, 'landing');
     await snap(page, 'landing');
   });
 
@@ -215,24 +235,32 @@ async function note(page, text, expect) {
     await firstRun(page, { name: 'Camila', pick: ['formula1'], g: 'Como a ella', animal: 'cat-orange' });
     assert.ok(!(await page.locator('.intro-slot, .yei').count()), 'no animation above the lessons');
     r = await startClass(page, 'formula1-1');
-    has(r.card, 'Tu primera clase');
+    has(r.card, 'Tu primera clase'); has(r.card, 'La Fórmula 1 y yo', 'the card carries the class\'s own title');
+    await toTutor(page);
     const hand = await page.locator('#handoffText').evaluate(e => e.textContent);
-    for (const t of ['Camila', '1. I like Formula 1.', 'NOTA DE CLASE', 'ninguna, es mi primera clase']) has(hand, t);
+    for (const t of ['Camila', '1. I like Formula 1. = Me gusta la Fórmula 1.', 'RESUMEN DE CLASE', 'ninguna, es mi primera clase', 'Soy mujer: háblame en femenino.', 'Trátame de tú.',
+      'Ninguna otra palabra en inglés', 'Nunca me apures', 'si me quedo en silencio, dame tiempo', 'salúdame por mi nombre y di qué clase es', 'solo la bienvenida puede ser más larga']) has(hand, t);
+    hasNot(hand, 'recuérdame en una oración la clase pasada', 'a first class has no class to recap');
+    assert.ok(hand.length <= 2900 && !/\d de \d/.test(hand), 'the text fits the link and carries no score: ' + hand.length);
     lived();
     assert.ok(!(await page.locator('.av').count()), 'no animal on the last screen of a class before anything was lived');
     await pictures(page, 'end of class 1');
-    const done1 = await note(page, 'NOTA DE CLASE\nFrases bien: 1, 2\nFrases por repasar: 3\nNo alcanzamos: -\nComentario: Muy buen comienzo.\nFIN DE NOTA', 'te entendió 2 de 3 frases');
+    const done1 = await note(page, 'RESUMEN DE CLASE\nFrases bien: 1, 2\nFrases por repasar: 3\nNo alcanzamos: -\nComentario: Muy buen comienzo.\nFIN DEL RESUMEN', 'Estas vuelven en tu próximo repaso');
+    has(done1, 'Estas ya te salen: I like Formula 1');
     lived('Audífonos');
     has(done1, 'Audífonos'); has(done1, 'De tu primera clase con tu profe');
     await pictures(page, 'first class with the tutor'); await snap(page, 'keepsake-tutor');
     assert.strictEqual((await stored(page)).avatar.w.head, 'head-headphones', 'the animal puts it on');
     r = await startClass(page, 'formula1-2');
     assert.ok(r.card.includes('Tu clase 2') && r.seen.includes('recall'), r.card);
+    await toTutor(page);
     const hand2 = await page.locator('#handoffText').evaluate(e => e.textContent);
-    has(hand2, 'Nota: 2 de 3 frases bien.'); has(hand2, 'R1. ');
+    has(hand2, 'algunas quedaron para repasar'); has(hand2, 'R1. '); has(hand2, 'recuérdame en una oración la clase pasada');
+    assert.ok(!/\d de \d/.test(hand2), 'the last class is never sent as a count');
     hasNot(await note(page, 'NOTA DE CLASE\nFrases bien: -\nFrases por repasar: -\nNo alcanzamos: 1, 2, 3\nFIN DE NOTA', 'No alcanzaron a ver las frases'), 'Audífonos', 'only the first class with the tutor leaves a keepsake');
     r = await startClass(page, 'formula1-3');
     has(r.card, 'Tu clase 3');
+    await toTutor(page);
     hasNot(await page.locator('#handoffText').evaluate(e => e.textContent), '0 de 0');
     await page.goto(BASE + '/');
     has(await page.locator('#classCard').innerText(), 'Tu clase 4');
@@ -251,7 +279,7 @@ async function note(page, text, expect) {
   await section(3, 'pets, "Sí": the topic as it is, sessions 1 to 3, with a female cat and no forced adoption', async () => {
     await firstRun(page, { name: 'Ale', pick: ['pets'], g: 'Como a él', door: 'Me defiendo' });
     r = await startClass(page, 'pets-1', { gate: { id: 'yes' }, prefer: ['a female cat'] });
-    for (const t of ['¿Tienes mascota?', 'Sí', 'No, pero hay un animal que quiero mucho (de un familiar, de un vecino o de antes)']) has(r.gate, t, 'the gate shows');
+    for (const t of ['¿Tienes mascota?', 'Sí', 'No es mío, o ya no está conmigo, pero hay un animal que quiero mucho']) has(r.gate, t, 'the gate shows');
     has(r.slots, 'una gata'); has(r.es, 'Tengo una gata.'); has(r.es, 'I have a cat.');
     r = await startClass(page, 'pets-2');
     hasNot(r.gate + r.slots, '¿Tienes mascota?', 'the question is asked once');
@@ -322,23 +350,20 @@ async function note(page, text, expect) {
     }
   });
 
-  await section(8, 'a profile that was never asked: the card on the home screen, once', async () => {
+  await section(8, '"¿solo o sola?" is asked once, right before the first screen that needs it', async () => {
     const set = Object.assign({}, SET); delete set.g;
-    await seed(page, { v: 2, name: 'Marta', door: 'me-defiendo', topics: ['formula1'], interests: [], set, vals: {}, classes: [] });
-    has(await page.locator('#askG').innerText(), '¿Cómo prefieres que te hablemos?');
-    await snap(page, 'ask-once');
-    r = await startClass(page, 'formula1-1');
-    has(r.slots, 'solo o sola', 'until she answers, both words in full');
-    await page.goto(BASE + '/');
-    assert.ok(await page.locator('#askG').count(), 'still asked: it was not answered');
-    await page.locator('#askG [data-a=setG][data-v=she]').click();
-    assert.ok(!(await page.locator('#askG').count()), 'the card leaves when answered');
+    await seed(page, { v: 2, name: 'Marta', door: 'me-defiendo', topics: ['formula1'], interests: [], set, vals: {}, classes: [], avatar: { b: '', w: {} } });
+    assert.ok(!(await page.locator('#askG').count()), 'nothing is asked on the home screen');
+    r = await startClass(page, 'formula1-1', { g: 'she' });
+    has(r.asked, '¿Escribimos «solo» o «sola»?');
+    assert.ok(r.seen.indexOf('learnerG') > r.seen.indexOf('phrase') && r.seen.indexOf('learnerG') < r.seen.lastIndexOf('slot'), 'asked in its place, not at the start: ' + r.seen.join(' '));
+    has(r.slots, 'sola'); hasNot(r.slots, 'solo o sola');
     assert.strictEqual((await stored(page)).set.g, 'she');
-    await page.goto(BASE + '/'); await page.locator('#classCard').waitFor();
-    assert.ok(!(await page.locator('#askG').count()), 'and is not shown again');
+    await snap(page, 'ask-once');
     await tab(page, 'yo');
     assert.ok(await page.locator('#settings [data-a=setG][data-v=she].sel').count(), '"Sobre mí" shows the answer');
     r = await startClass(page, 'formula1-2');
+    assert.ok(!r.seen.includes('learnerG'), 'and is not asked again');
     await page.goto(BASE + '/');
     await tab(page, 'yo');
     await page.locator('[data-a=factEdit][data-v=who]').click();
@@ -357,7 +382,7 @@ async function note(page, text, expect) {
       if (k === 4) { has(r.es, 'Mi barrio es ruidoso.'); has(r.es, 'My neighborhood is noisy.'); has(r.talk, '¿Cómo es tu barrio?'); has(r.talk, '¿Eres una persona de mañanas?'); }
     }
     hasNot(all, 'Me gusta donde vivo'); hasNot(all, 'I like where I live');
-    assert.ok(/Entendiste \d+ de \d+ sin ver el español\./.test(r.end), r.end.slice(0, 300));
+    assert.ok(/sin ver el español/.test(r.end) && !/\d+ de \d+/.test(r.end), 'the checkpoint is told in words, never as a count: ' + r.end.slice(0, 300));
     // the checkpoint leaves a keepsake, said in one quiet line under the result
     lived('Libro');
     const kp = await page.locator('#cpResult .keepsake').innerText();
@@ -386,7 +411,9 @@ async function note(page, text, expect) {
     await firstRun(page, { name: 'Pedro', about: 'Me gusta la pesca', g: 'Como a él', expectTopics: 'Todavía no tengo clases hechas a mano sobre la pesca' });
     r = await startClass(page, 'my-interest-1');
     has(r.es, 'I like fishing.'); has(r.es, 'I love fishing very much.');
-    has(await page.locator('#handoffText').evaluate(e => e.textContent), '1. I like fishing.');
+    await toTutor(page);
+    const fish = await page.locator('#handoffText').evaluate(e => e.textContent);
+    has(fish, '1. I like fishing. = '); has(fish, 'Lo que conté de mí: "Me gusta la pesca"');
     await page.context().close(); page = await open(browser);
     await firstRun(page, { name: 'Rosa', about: 'xyzzy qwerty plugh', pick: ['cooking'], expectTopics: 'Todavía no tengo clases sobre eso' });
   });
@@ -409,7 +436,7 @@ async function note(page, text, expect) {
     assert.deepStrictEqual(p.log.map(e => [e.w, e.u]), [['song', 1]]); assert.strictEqual(p.days, 1);
     // the moments: the next two, the rest behind "Otra cosa", one tap to record
     assert.deepStrictEqual(await page.locator('#momentsCard [data-a=ms]').evaluateAll(els => els.map(e => e.dataset.v)), ['said_it', 'caught_word'], 'the next two moments');
-    await btn(page, 'Otra cosa');
+    await btn(page, 'Ver más momentos');
     assert.strictEqual(await page.locator('#momentsCard [data-a=ms]').count(), 8);
     await page.locator('#momentsCard [data-a=ms][data-v=caught_word]').click();
     lived('Disco de vinilo');
@@ -510,7 +537,8 @@ async function note(page, text, expect) {
     assert.ok(!(await page.locator('#animalCard').count()), 'asked once');
     // "Prefiero no elegir ahora" also answers it
     await page.context().close(); page = await open(browser);
-    await seed(page, { v: 2, name: 'Luis', door: 'cero', topics: ['formula1'], interests: [], set: SET, vals: {}, classes: [] });
+    await seed(page, { v: 2, name: 'Luis', door: 'cero', topics: ['formula1'], interests: [], set: SET, vals: {},
+      classes: [{ lesson: 'formula1-1', date: '2026-11-18', values: {}, t: 'Yo y mi tema', n: 3, solo: 1 }] });
     await btn(page, 'Ahora no');
     assert.ok(!(await page.locator('#animalCard, .av').count()));
     await page.goto(BASE + '/'); await page.locator('#classCard').waitFor();
@@ -529,18 +557,14 @@ async function note(page, text, expect) {
     await snap(page, 'v1');
     await btn(page, 'Continuar');
     assert.strictEqual(await page.inputValue('#obName'), 'Jorge'); await btn(page, 'Continuar');
-    assert.ok(await page.locator('[data-a=obDoor][data-v=otra-vez].sel').count(), 'the old level chose the door'); await btn(page, 'Continuar');
-    await btn(page, 'Escuchar'); await btn(page, 'Se entiende bien'); await btn(page, 'Así está bien'); await btn(page, 'Prefiero no usar el micrófono');
-    await btn(page, 'Como a él'); await btn(page, 'Continuar');
     assert.strictEqual(await page.inputValue('#obAbout'), 'Soy mecánico y me gusta el fútbol'); await btn(page, 'Continuar');
     has(await view(page), 'Tus clases van a tratar de:');
-    await btn(page, 'Continuar'); await page.locator('[data-a=obAnimal][data-v=dog-beagle]').click(); await btn(page, 'Continuar'); await btn(page, 'Empezar', true);
-    await page.locator('#classCard').waitFor();
+    await btn(page, 'Empezar mi primera clase');
+    await page.locator('#screen').waitFor();
     const p = await stored(page);
-    assert.deepStrictEqual([p.v, p.name, p.about, p.door, p.classes, p.avatar], [2, 'Jorge', 'Soy mecánico y me gusta el fútbol', 'otra-vez', [], { b: 'dog-beagle', w: {} }]);
+    assert.deepStrictEqual([p.v, p.name, p.about, p.door, p.classes], [2, 'Jorge', 'Soy mecánico y me gusta el fútbol', 'otra-vez', []]);
     assert.ok(p.topics.length > 0 && !('points' in p) && !('lessons' in p), JSON.stringify(p.topics));
-    has(await page.locator('#classCard').innerText(), 'Tu primera clase');
-    await page.goto(BASE + '/'); await page.locator('#classCard').waitFor();
+    await page.goto(BASE + '/'); await page.locator('#screen').waitFor();
     hasNot(await view(page), 'Actualizamos Ya Entendí', 'said once');
   });
 
@@ -556,6 +580,190 @@ async function note(page, text, expect) {
     await page.getByRole('link', { name: 'Mi animal y sus recuerdos' }).click();
     await page.waitForURL('**/preview/design/r/30-avatar.html');
     for (const f of ['/', '/js/app.js', '/js/player.js', '/js/logic.js', '/intro/intro.js']) hasNot(await (await page.request.get(BASE + f)).text(), 'preview', f + ' does not mention the preview');
+  });
+
+  const onSite = async where => assert.ok((await page.url()).startsWith(BASE) && await page.locator('#view').count(), where + ': the back button stays on the site');
+  const check = async where => { const t = await clean(page, where); await targets(page, where); await snap(page, where.replace(/[^a-z0-9]+/gi, '-')); return t; };
+
+  await section(16, 'Camila, 390×844: four screens to her first phrase, Luna read from her own words, back and reload, the spoken class, the animal after', async () => {
+    await page.context().close(); page = await open(browser, { width: 390, height: 844 });
+    await page.goto(BASE + '/');
+    await page.getByRole('button', { name: 'Empezar ahora' }).first().waitFor();
+    await btn(page, 'Empezar ahora');
+    let screens = 1;   // 1: the name
+    await page.fill('#obName', 'Camila'); await check('camila name'); await btn(page, 'Continuar');
+    screens++;         // 2: what she likes
+    await page.fill('#obAbout', 'me encantan los gatos, tengo una gata que se llama Luna'); await check('camila about');
+    // a reload in the middle of the first run goes on where she was, with what she wrote
+    await page.reload(); await page.locator('#obAbout').waitFor();
+    assert.strictEqual(await page.inputValue('#obAbout'), 'me encantan los gatos, tengo una gata que se llama Luna', 'her text is kept through a reload');
+    // back, first point: the first run. The screen before, her answers still there, the site still open.
+    await page.goBack(); await page.locator('#obName').waitFor(); await onSite('first run');
+    assert.strictEqual(await page.inputValue('#obName'), 'Camila');
+    await btn(page, 'Continuar');
+    assert.strictEqual(await page.inputValue('#obAbout'), 'me encantan los gatos, tengo una gata que se llama Luna');
+    await btn(page, 'Continuar');
+    screens++;         // 3: her topic and what the first class is
+    const topics = await check('camila topics');
+    has(topics, '🐱 Gatos y mascotas'); has(topics, 'Tu primera clase dura unos seis minutos'); has(topics, 'nadie te pone nota');
+    await btn(page, 'Empezar mi primera clase');
+    await page.locator('#screen[data-t=confirm]').waitFor();
+    screens++;         // 4: what she already said, to confirm in one tap
+    const conf = await check('camila confirm');
+    for (const t of ['Tu gata se llama Luna, ¿cierto?', 'Me encantan los gatos.', 'Tengo una gata.', 'Mi mascota se llama Luna.']) has(conf, t);
+    for (const t of ['¿Tienes mascota?', '¿Qué mascota tienes?', 'tu gato', '¿Cómo se llama']) hasNot(conf, t, 'what she said is not asked again');
+    await page.locator('#confirmYes').click();
+    await page.locator('#screen[data-t=phrase]').waitFor();
+    assert.strictEqual(screens, 4, 'screens between the landing and the first English phrase');
+    let first = await check('camila first phrase');
+    for (const t of ['I love cats.', 'Me encantan los gatos.', 'Así se lee:', 'La línea azul se lee como si fuera español', 'Toca el botón oscuro para escuchar tu frase.']) has(first, t);
+    assert.deepStrictEqual((await stored(page)).vals.pets, { animal: 'cats', pet: 'a female cat', petname: 'Luna' });
+    // the sound is checked here, when the first phrase plays
+    assert.ok(!(await page.locator('#sndAsk').count()));
+    await page.locator('#screen [data-a=play]').first().click();
+    has(await page.locator('#sndAsk').innerText(), '¿Se escuchó bien?');
+    await page.locator('[data-a=sndNo]').click();
+    has(await page.locator('#noSound').innerText(), 'Revisa que tu teléfono no esté en silencio');
+    assert.strictEqual((await stored(page)).set.snd, 1, 'asked once');
+    // the microphone is tried when she first chooses it; here it hears nothing, says so, and she goes on without it
+    if (await page.locator('[data-a=micOn]').count()) {
+      await page.locator('[data-a=micOn]').click();
+      await page.getByText('No alcancé a escuchar').waitFor({ timeout: 15000 });
+      await page.locator('[data-a=micOff]').click();
+      assert.ok(!(await page.locator('[data-a=micOn], [data-a=mic]').count()), 'the microphone is not offered again after "Seguir sin micrófono"');
+    }
+    await page.locator('#said').click();
+    await page.getByText('I have a cat.').first().waitFor();
+    has(await view(page), 'Tengo una gata.');
+    // back, second point: inside the class. The phrase before.
+    await page.goBack(); await page.getByText('I love cats.').first().waitFor(); await onSite('class');
+    // a reload inside the first class goes on at the same phrase
+    await page.reload(); await page.locator('#screen[data-t=phrase]').waitFor();
+    has(await view(page), 'I love cats.');
+    hasNot(await view(page), '¿Se escuchó bien?');
+    r = await play(page, 'pets-1 as Camila');
+    assert.ok(!r.seen.includes('gender') && !r.seen.includes('intro') && r.seen.filter(x => x === 'slot').length === 1, 'only the one thing she had not said is asked: ' + r.seen.join(' '));
+    has(r.es, "My pet's name is Luna."); has(r.slots, '¿Cuál te describe mejor?');
+    await check('camila class finished');
+    for (const t of ['¡Clase terminada, Camila!', 'I love cats.']) has(r.end, t);
+    for (const t of ['ChatGPT', 'Mañana', 'animal que te acompañe', 'YouTube']) hasNot(r.end, t, 'one thing at a time');
+    // the spoken class: what it is, before any button
+    await page.locator('#cnext').click();
+    const ex = await check('camila tutor explained');
+    for (const t of ['Tu clase de hoy ya está completa', 'ChatGPT es una aplicación de otra empresa, no de Ya Entendí', 'tú le hablas y te contesta con voz', 'una cuenta ahí',
+      'puede que conversar por voz gratis tenga un límite. No pudimos confirmarlo', 'Hoy prefiero seguir solo aquí']) has(ex, t);
+    assert.ok(!/pegar|portapapeles|prompt|\blink\b|copiar/i.test(ex), 'no technical words before she chooses');
+    assert.ok(!(await page.locator('#gptOpen').count()), 'no button to another app on this screen');
+    await page.locator('#tutorYes').click();
+    const steps = await check('camila tutor steps');
+    for (const t of ['Se abre otra ventana', 'crear una cuenta', 'para enviar', '«hola profe»', '«quiero terminar»', 'son dos toques', 'Hoy prefiero seguir solo aquí']) has(steps, t);
+    assert.ok(!/portapapeles|prompt|\blink\b/i.test(steps));
+    const hand = await page.locator('#handoffText').evaluate(e => e.textContent), href = await page.locator('#gptOpen').getAttribute('href');
+    for (const t of ['Soy Camila', 'Lo que conté de mí: "me encantan los gatos, tengo una gata que se llama Luna"', '2. I have a cat. = Tengo una gata.', "3. My pet's name is Luna. = Mi mascota se llama Luna.",
+      'Soy una persona adulta', 'Ninguna otra palabra en inglés', 'RESUMEN DE CLASE']) has(hand, t);
+    assert.ok(href.startsWith('https://chatgpt.com/?q=') && decodeURIComponent(href.split('?q=')[1]) === hand, 'the link carries the whole text');
+    console.log(`    hand-off of her first class: ${hand.length} characters, link ${href.length} bytes`);
+    // back, third point: the steps of the spoken class. The explanation again.
+    await page.goBack(); await page.locator('#tutorExplain').waitFor(); await onSite('spoken class');
+    await page.locator('#tutorYes').click();
+    await page.$eval('#gptOpen', el => { el.addEventListener('click', e => e.preventDefault()); el.click(); });
+    await page.locator('#handoffWait').waitFor();
+    const wait = await check('camila back from the tutor');
+    assert.ok(wait.indexOf('¿Cómo te fue con tu profe?') >= 0 && wait.indexOf('¿Cómo te fue con tu profe?') < wait.indexOf('resumen'), 'the two taps come first, the summary is the second way');
+    has(wait, 'Puedes traerlo (opcional)');
+    await page.locator('[data-a=twoHow][data-v=mas-o-menos]').click();
+    has(await view(page), '¿Cuál frase te costó más?');
+    await page.locator('[data-a=twoHard][data-v="2"]').click();
+    const done = await check('camila tutor recorded');
+    has(done, 'Te fue más o menos.'); has(done, 'La que más te costó: I have a cat. Vuelve en tu próximo repaso.');
+    assert.ok(!/\d de \d|\.\./.test(done), done);
+    // the animal comes now, as a close, and can be skipped; then the starting point; then tomorrow
+    await page.locator('#cnext').click();
+    const an = await check('camila animal');
+    has(an, '¿Quieres un animal que te acompañe?'); has(an, 'Ahora no');
+    assert.strictEqual(await page.locator('[data-a=cAnimal][data-v]').first().getAttribute('data-v'), 'cat-orange', 'a cat comes first');
+    await pictures(page, 'choosing an animal after the class');
+    await page.locator('[data-a=cAnimal][data-v=cat-calico]').click();
+    has(await check('camila starting point'), '¿Cuál es tu punto de partida?');
+    await page.locator('[data-a=cDoor][data-v=cero]').click();
+    has(await check('camila tomorrow'), '¿Mañana en qué momento?');
+    await page.locator('[data-a=when]').last().click();
+    await page.locator('#cnext').click();
+    await page.locator('#classCard').waitFor();
+    const home = await check('camila home');
+    has(home, 'Lo que hago por mi mascota', 'the next class by its own title'); hasNot(home, 'Yo y mi tema');
+    assert.strictEqual(await page.locator('.hello .av').count(), 1);
+    let p = await stored(page);
+    assert.deepStrictEqual([p.avatar.b, p.door, p.classes[0].self, p.gates.pets], ['cat-calico', 'cero', { how: 'mas-o-menos', hard: 2 }, 'yes']);
+    // another day: nothing she answered is asked again
+    await page.reload(); await page.locator('#classCard').waitFor();
+    r = await startClass(page, 'pets-2');
+    assert.ok(!r.gate && !r.seen.includes('gender') && !r.seen.includes('confirm'), r.seen.join(' '));
+    hasNot(r.slots, '¿Cómo se llama'); has(r.es, 'Luna');
+    await page.goto(BASE + '/'); await tab(page, 'yo');
+    const yo = await check('camila sobre mi');
+    has(yo, '¿Cómo se llama tu gata?'); hasNot(yo, 'tu gato o tu mascota');
+  });
+
+  await section(17, 'Hernán, 360×780 with large text: football first, the Colo read from his words, "seguir solo aquí", the back button', async () => {
+    await page.context().close(); page = await open(browser, { width: 360, height: 780, font: 149 });
+    await page.goto(BASE + '/');
+    await page.getByRole('button', { name: 'Empezar ahora' }).first().waitFor();
+    assert.ok(Math.abs(await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize)) - 23.84) < 0.5, 'the large text is on');
+    await page.locator('.yei-pic').waitFor();
+    const land = await check('hernan landing');
+    assert.ok(await page.evaluate(() => document.querySelector('[data-a=login]').getBoundingClientRect().bottom) < 780, 'the button is on his first screen');
+    await btn(page, 'Empezar ahora');
+    await page.fill('#obName', 'Hernán'); await check('hernan name'); await btn(page, 'Continuar');
+    await page.fill('#obAbout', 'me gusta el fútbol, soy del Colo, y los gatos'); await check('hernan about'); await btn(page, 'Continuar');
+    const topics = await check('hernan topics');
+    for (const t of ['⚽ Fútbol', '🐱 Gatos y mascotas', 'Empezamos con ⚽ Fútbol']) has(topics, t);
+    await btn(page, 'Empezar mi primera clase');
+    await page.locator('#screen').waitFor();
+    assert.strictEqual(await page.locator('#screen').getAttribute('data-t'), 'phrase', 'three screens, and then his first phrase');
+    has(await check('hernan first phrase'), 'I like soccer.');
+    await page.locator('#said').click();
+    const conf = await check('hernan confirm');
+    for (const t of ['¿Te entendí bien?', 'Mi equipo favorito es Colo-Colo.']) has(conf, t);
+    // back inside the class: the phrase before, on the site
+    await page.goBack(); await page.getByText('I like soccer.').first().waitFor(); await onSite('class');
+    r = await play(page, 'soccer-1 as Hernán', { g: 'he' });
+    has(r.es, 'My favorite team is Colo-Colo.'); hasNot(r.slots, '¿Cuál es tu equipo favorito?', 'his team is not asked again');
+    assert.ok(r.seen.indexOf('learnerG') > r.seen.indexOf('ext'), '«solo o sola» only when a phrase needs it: ' + r.seen.join(' '));
+    has(r.asked, '¿Escribimos «solo» o «sola»?');
+    await check('hernan class finished');
+    await page.locator('#cnext').click();
+    const ex = await check('hernan tutor explained');
+    has(ex, 'ChatGPT es una aplicación de otra empresa'); has(ex, 'Si nunca la has usado');
+    const sizes = await page.evaluate(() => ['#tutorYes', '#tutorSolo'].map(q => { const b = document.querySelector(q).getBoundingClientRect(); return [Math.round(b.width), getComputedStyle(document.querySelector(q)).fontWeight]; }));
+    assert.deepStrictEqual(sizes[0], sizes[1], 'the two answers weigh the same');
+    await page.locator('#tutorSolo').click();
+    const after = await check('hernan alone');
+    has(after, 'Perfecto. Tu clase de hoy está completa.'); has(after, '¿Quieres un animal que te acompañe?');
+    // back from there: the screen before, still on the site
+    await page.goBack(); await page.locator('#tutorExplain').waitFor(); await onSite('after the class');
+    await page.locator('#tutorSolo').click();
+    await btn(page, 'Ahora no');
+    await btn(page, 'Prefiero no decir ahora');
+    await check('hernan tomorrow');
+    await page.locator('#cnext').click();
+    await page.locator('#classCard').waitFor();
+    const home = await check('hernan home');
+    for (const t of ['ChatGPT', 'profe']) hasNot(home.split('¿Tuviste inglés hoy?')[0], t, 'nothing nags him about the tutor after he chose to go on alone');
+    const p = await stored(page);
+    assert.deepStrictEqual([p.classes[0].solo, p.vals.soccer.team, p.set.g, p.avatar, p.door], [1, 'Colo-Colo', 'he', { b: '', w: {} }, '']);
+    for (const v of ['frases', 'avance', 'yo']) { await tab(page, v); await check('hernan ' + v); }
+    // back from a tab: home, on the site
+    await page.goBack(); await page.locator('#classCard').waitFor(); await onSite('tabs');
+    // the day and its undo
+    await page.locator('[data-a=logWhat][data-v=song]').click(); await page.locator('[data-a=logHow][data-v="1"]').click();
+    has(await page.locator('#logDone').innerText(), 'una canción');
+    await btn(page, 'Deshacer lo último');
+    assert.deepStrictEqual((await stored(page)).log.map(e => e.w), ['lesson']);
+    await page.locator('#momentsCard [data-a=ms]').first().click();
+    await check('hernan moment');
+    await page.locator('#msCard [data-a=msUndo]').click();
+    assert.deepStrictEqual((await stored(page)).ms, {}, 'a moment tapped by mistake can be undone');
   });
 
   await browser.close();
