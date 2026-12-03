@@ -216,10 +216,10 @@ async function note(page, text, expect) {
   await section(1, 'the landing: the animation takes its place without moving the button, and plays', async () => {
     await page.goto(BASE + '/');
     await page.getByRole('button', { name: 'Empezar ahora' }).first().waitFor();
-    const top0 = await page.evaluate(() => document.querySelector('[data-a=login]').getBoundingClientRect().top);
+    const top0 = await page.evaluate(() => document.querySelector('[data-a=guest]').getBoundingClientRect().top);
     await page.locator('.yei-pic').waitFor();
     await page.waitForTimeout(1500);
-    const land = await page.evaluate(() => ({ top: document.querySelector('[data-a=login]').getBoundingClientRect().top,
+    const land = await page.evaluate(() => ({ top: document.querySelector('[data-a=guest]').getBoundingClientRect().top,
       running: document.getAnimations().filter(a => a.playState === 'running').length, wide: document.documentElement.scrollWidth - innerWidth,
       small: Math.min(...[...document.querySelectorAll('.yei-in *')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
         .map(e => parseFloat(getComputedStyle(e).fontSize) * document.querySelector('.yei-in').getBoundingClientRect().width / document.querySelector('.yei-in').offsetWidth)) }));
@@ -227,7 +227,7 @@ async function note(page, text, expect) {
     assert.ok(land.running > 0 && land.wide <= 0 && land.small >= 10.9, JSON.stringify(land));
     assert.ok(top0 < 560, 'the button is on the first screen, above the animation: ' + top0);
     const land2 = await clean(page, 'landing');
-    has(land2, 'Es gratis. No pide tarjeta ni cuenta.'); hasNot(land2, 'tu propio ChatGPT'); hasNot(land2, 'profe de IA'); hasNot(land2, 'te entendió');
+    has(land2, 'Es gratis. No pide tarjeta.'); hasNot(land2, 'tu propio ChatGPT'); hasNot(land2, 'profe de IA'); hasNot(land2, 'te entendió');
     await targets(page, 'landing');
     await snap(page, 'landing');
   });
@@ -239,7 +239,7 @@ async function note(page, text, expect) {
     has(r.card, 'Tu primera clase'); has(r.card, 'La Fórmula 1 y yo', 'the card carries the class\'s own title');
     await toTutor(page);
     const hand = await page.locator('#handoffText').evaluate(e => e.textContent);
-    for (const t of ['Camila', '1. I like Formula 1. = Me gusta la Fórmula 1.', 'RESUMEN DE CLASE', 'ninguna, es mi primera clase', 'Soy mujer: háblame en femenino.', 'Trátame de tú.',
+    for (const t of ['Camila', '1. I like Formula 1. = Me gusta la Fórmula 1.', 'RESUMEN DE CLASE', 'ninguna, es mi primera clase', 'Háblame en femenino.', 'Trátame de tú.',
       'Ninguna otra palabra en inglés', 'Nunca me apures', 'si me quedo en silencio, dame tiempo', 'salúdame por mi nombre y di qué clase es', 'solo la bienvenida puede ser más larga']) has(hand, t);
     hasNot(hand, 'recuérdame en una oración la clase pasada', 'a first class has no class to recap');
     assert.ok(hand.length <= 2900 && !/\d de \d/.test(hand), 'the text fits the link and carries no score: ' + hand.length);
@@ -520,10 +520,10 @@ async function note(page, text, expect) {
       classes: [{ lesson: 'formula1-1', date: '2026-11-18', values: {}, t: 'Yo y mi tema', n: 3, self: { how: 'ok' } }] });
     lived();
     assert.strictEqual(await page.locator('.av').count(), 0, 'no animal until one is chosen');
-    has(await page.locator('#animalCard').innerText(), '¿Quieres un animal que te acompañe?');
+    has(await page.locator('#animalCard').innerText(), 'un animal puede acompañarte', 'offered quietly on home, on a day after the first class');
     await clean(page, 'home with the question'); await pictures(page, 'home with the question'); await snap(page, 'animal-card');
     assert.ok((await stored(page)).avatar == null, 'looking answers nothing');
-    await btn(page, 'Elegir un animal');
+    await btn(page, 'Ver los animales');
     assert.strictEqual(await page.locator('[data-a=animalSet]').first().getAttribute('data-v'), 'cat-orange', 'a cat comes first');
     await clean(page, 'choosing'); await pictures(page, 'choosing');
     await page.locator('[data-a=animalSet][data-v=cat-tuxedo]').click();
@@ -658,17 +658,18 @@ async function note(page, text, expect) {
     // the spoken class: what it is, before any button
     await page.locator('#cnext').click();
     const ex = await check('camila tutor explained');
-    for (const t of ['Tu clase de hoy ya está completa', 'ChatGPT es una aplicación de otra empresa, no de Ya Entendí', 'tú le hablas y te contesta con voz', 'una cuenta ahí',
-      'puede que conversar por voz gratis tenga un límite. No pudimos confirmarlo', 'Hoy prefiero seguir solo aquí']) has(ex, t);
+    for (const t of ['Es opcional', 'ChatGPT, una aplicación de otra empresa que te contesta con voz', 'Sí, muéstrame cómo', 'Hoy prefiero seguir solo aquí']) has(ex, t);
     assert.ok(!/pegar|portapapeles|prompt|\blink\b|copiar/i.test(ex), 'no technical words before she chooses');
     assert.ok(!(await page.locator('#gptOpen').count()), 'no button to another app on this screen');
     await page.locator('#tutorYes').click();
     const steps = await check('camila tutor steps');
-    for (const t of ['Se abre otra ventana', 'crear una cuenta', 'para enviar', '«hola profe»', '«quiero terminar»', 'son dos toques', 'Hoy prefiero seguir solo aquí']) has(steps, t);
+    for (const t of ['Se abre otra ventana', 'crear una cuenta', 'flecha que apunta hacia arriba', 'para enviar', 'redondo', '«hola profe»', '«quiero terminar»', 'son dos toques',
+      'ChatGPT es de otra empresa, no de Ya Entendí', 'puede limitar el tiempo de voz', 'Hoy prefiero seguir solo aquí']) has(steps, t);
     assert.ok(!/portapapeles|prompt|\blink\b/i.test(steps));
     const hand = await page.locator('#handoffText').evaluate(e => e.textContent), href = await page.locator('#gptOpen').getAttribute('href');
     for (const t of ['Soy Camila', 'Lo que conté de mí: "me encantan los gatos, tengo una gata que se llama Luna"', '2. I have a cat. = Tengo una gata.', "3. My pet's name is Luna. = Mi mascota se llama Luna.",
-      'Soy una persona adulta', 'Ninguna otra palabra en inglés', 'RESUMEN DE CLASE']) has(hand, t);
+      'Soy Camila y estoy aprendiendo inglés.', 'Ninguna otra palabra en inglés', 'RESUMEN DE CLASE']) has(hand, t);
+    for (const t of ['Chile', 'Soy mujer', 'Soy hombre']) hasNot(hand, t, 'never a fact she did not give');
     assert.ok(href.startsWith('https://chatgpt.com/?q=') && decodeURIComponent(href.split('?q=')[1]) === hand, 'the link carries the whole text');
     console.log(`    hand-off of her first class: ${hand.length} characters, link ${href.length} bytes`);
     // back, third point: the steps of the spoken class. The explanation again.
@@ -685,24 +686,14 @@ async function note(page, text, expect) {
     const done = await check('camila tutor recorded');
     has(done, 'Te fue más o menos.'); has(done, 'La que más te costó: I have a cat. Vuelve en tu próximo repaso.');
     assert.ok(!/\d de \d|\.\./.test(done), done);
-    // the animal comes now, as a close, and can be skipped; then the starting point; then tomorrow
-    await page.locator('#cnext').click();
-    const an = await check('camila animal');
-    has(an, '¿Quieres un animal que te acompañe?'); has(an, 'Ahora no');
-    assert.strictEqual(await page.locator('[data-a=cAnimal][data-v]').first().getAttribute('data-v'), 'cat-orange', 'a cat comes first');
-    await pictures(page, 'choosing an animal after the class');
-    await page.locator('[data-a=cAnimal][data-v=cat-calico]').click();
-    has(await check('camila starting point'), '¿Cuál es tu punto de partida?');
-    await page.locator('[data-a=cDoor][data-v=cero]').click();
-    has(await check('camila tomorrow'), '¿Mañana en qué momento?');
-    await page.locator('[data-a=when]').last().click();
+    // after the spoken class, home: no animal, no starting point, no hour (tester round 1, decision 3)
     await page.locator('#cnext').click();
     await page.locator('#classCard').getByText('Lo que hago por mi mascota').waitFor();
     const home = await check('camila home');
     has(home, 'Lo que hago por mi mascota', 'the next class by its own title'); hasNot(home, 'Yo y mi tema');
-    assert.strictEqual(await page.locator('.hello .av').count(), 1);
+    assert.strictEqual(await page.locator('.hello .av, #animalCard').count(), 0, 'no animal offered on the day of the first class');
     let p = await stored(page);
-    assert.deepStrictEqual([p.avatar.b, p.door, p.classes[0].self, p.gates.pets], ['cat-calico', 'cero', { how: 'mas-o-menos', hard: 2 }, 'yes']);
+    assert.deepStrictEqual([p.avatar, p.door, p.classes[0].self, p.gates.pets], [null, '', { how: 'mas-o-menos', hard: 2 }, 'yes']);
     // another day: nothing she answered is asked again
     await page.reload(); await page.locator('#classCard').waitFor();
     r = await startClass(page, 'pets-2');
@@ -720,7 +711,7 @@ async function note(page, text, expect) {
     assert.ok(Math.abs(await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize)) - 23.84) < 0.5, 'the large text is on');
     await page.locator('.yei-pic').waitFor();
     const land = await check('hernan landing');
-    assert.ok(await page.evaluate(() => document.querySelector('[data-a=login]').getBoundingClientRect().bottom) < 780, 'the button is on his first screen');
+    assert.ok(await page.evaluate(() => document.querySelector('[data-a=guest]').getBoundingClientRect().bottom) < 780, 'the button is on his first screen');
     await btn(page, 'Empezar ahora');
     await page.fill('#obName', 'Hernán'); await check('hernan name'); await btn(page, 'Continuar');
     await page.fill('#obAbout', 'me gusta el fútbol, soy del Colo, y los gatos'); await check('hernan about'); await btn(page, 'Continuar');
@@ -742,24 +733,19 @@ async function note(page, text, expect) {
     await check('hernan class finished');
     await page.locator('#cnext').click();
     const ex = await check('hernan tutor explained');
-    has(ex, 'ChatGPT es una aplicación de otra empresa'); has(ex, 'Si nunca la has usado');
+    has(ex, 'una aplicación de otra empresa');
+    // large text at 360 px: "seguir solo aquí" is on the first screen, without scrolling (decision 3)
+    assert.ok(await page.evaluate(() => document.querySelector('#tutorSolo').getBoundingClientRect().bottom <= innerHeight), 'the skip is visible without scrolling');
     const sizes = await page.evaluate(() => ['#tutorYes', '#tutorSolo'].map(q => { const b = document.querySelector(q).getBoundingClientRect(); return [Math.round(b.width), getComputedStyle(document.querySelector(q)).fontWeight]; }));
     assert.deepStrictEqual(sizes[0], sizes[1], 'the two answers weigh the same');
     await page.locator('#tutorSolo').click();
-    const after = await check('hernan alone');
-    has(after, 'Perfecto. Tu clase de hoy está completa.'); has(after, '¿Quieres un animal que te acompañe?');
-    // back from there: the screen before, still on the site
-    await page.goBack(); await page.locator('#tutorExplain').waitFor(); await onSite('after the class');
-    await page.locator('#tutorSolo').click();
-    await btn(page, 'Ahora no');
-    await btn(page, 'Prefiero no decir ahora');
-    await check('hernan tomorrow');
-    await page.locator('#cnext').click();
+    // straight home: one optional thing at most after the class (decision 3)
     await page.locator('#classCard').waitFor();
     const home = await check('hernan home');
     for (const t of ['ChatGPT', 'profe']) hasNot(home.split('¿Tuviste inglés hoy?')[0], t, 'nothing nags him about the tutor after he chose to go on alone');
+    has(home, 'Perfecto. Tu clase de hoy está completa.'); hasNot(home, 'animal', 'no animal offered on the day of the first class');
     const p = await stored(page);
-    assert.deepStrictEqual([p.classes[0].solo, p.vals.soccer.team, p.set.g, p.avatar, p.door], [1, 'Colo-Colo', 'he', { b: '', w: {} }, '']);
+    assert.deepStrictEqual([p.classes[0].solo, p.vals.soccer.team, p.set.g, p.avatar, p.door], [1, 'Colo-Colo', 'he', null, '']);
     for (const v of ['frases', 'avance', 'yo']) { await tab(page, v); await check('hernan ' + v); }
     // back from a tab: home, on the site
     await page.goBack(); await page.locator('#classCard').waitFor(); await onSite('tabs');
@@ -831,7 +817,87 @@ async function note(page, text, expect) {
     } else console.log('   (the no-voice checkpoint needs section 9)');
   });
 
+  await section(19, 'tester round 1: one h1 and focus on it, English marked, only names typed into English, class 2 is class 2, moments survive a reload, the animal on a later day', async () => {
+    const a11y = async where => {
+      const x = await page.evaluate(() => ({ h1: document.querySelectorAll('#view h1').length, focus: document.activeElement && document.activeElement.tagName,
+        unlabeled: [...document.querySelectorAll('#view input, #view textarea')].filter(i => !(i.labels && i.labels.length) && !i.getAttribute('aria-label')).length }));
+      assert.deepStrictEqual(x, { h1: 1, focus: 'H1', unlabeled: 0 }, where + ': one h1, focus on it, every field labelled');
+    };
+    // the landing: guest first, Google second, nothing "en construcción"
+    await page.goto(BASE + '/');
+    await page.locator('[data-a=guest]').first().waitFor();
+    const land = await view(page);
+    has(land, 'Empezar ahora, sin cuenta'); hasNot(await page.locator('header').innerText(), 'construcción');
+    assert.strictEqual(await page.locator('#view button').first().getAttribute('data-a'), 'guest', 'the guest start is the first button');
+    await page.locator('[data-a=guest]').first().click();
+    await page.locator('#obName').waitFor(); await a11y('name');
+    await page.fill('#obName', 'Gladys'); await page.locator('#obNext').click();
+    await page.locator('#obAbout').waitFor(); await a11y('about');
+    await page.fill('#obAbout', 'me gusta el fútbol y la cocina'); await page.locator('#obNext').click();
+    await page.locator('#firstClass').waitFor(); await a11y('topics');
+    await btn(page, 'Empezar mi primera clase');
+    await page.locator('#screen').waitFor(); await a11y('first phrase');
+    assert.ok(await page.locator('#screen .en[lang=en]').count() > 0, 'English is marked as English');
+    // a free-text answer that is not a name never reaches the English phrase
+    for (let g = 0; g < 60 && !(await page.locator('#slotIn').count()); g++) {
+      const t = await page.locator('#screen').getAttribute('data-t');
+      if (t === 'slot') { await page.locator('#screen [data-a=slotPick]').first().click(); await btn(page, 'Continuar'); }
+      else if (t === 'confirm') await page.locator('#confirmYes').click();
+      else if (t === 'learnerG') await page.locator('[data-a=learnerG][data-v=x]').click();
+      else if (t === 'phrase') await page.locator('#said').click();
+      else await page.locator('#screen button.btn-primary, #screen #next').first().click();
+      await page.waitForTimeout(50);
+    }
+    await page.fill('#slotIn', 'mi abuelo, que vive lejos');
+    assert.ok(await page.locator('#next').isDisabled(), 'a sentence is not a name');
+    has(await page.locator('#nameHint').innerText(), 'Escribe solo el nombre');
+    await page.fill('#slotIn', 'Alexis Sánchez');
+    assert.ok(!(await page.locator('#next').isDisabled()), 'a name goes on');
+    await page.locator('#next').click();
+    r = await play(page, 'soccer-1 as Gladys', { g: 'she' });
+    hasNot(r.es + r.end, 'abuelo', 'no free text in English');
+    // one optional thing after the class, then home
+    await page.locator('#cnext').click();
+    await page.locator('#tutorExplain').waitFor(); await a11y('tutor offer');
+    await page.locator('#tutorSolo').click();
+    await page.locator('#classCard').waitFor(); await a11y('home');
+    // class 2 the same day: each topic button carries its class's own title, and opens class 2
+    const card = await page.locator('#classCard').innerText();
+    has(card, 'Tu clase 2');
+    const label = await page.locator('#classCard [data-a=start][data-v="soccer-2"]').innerText();
+    await page.locator('#classCard [data-a=start][data-v="soccer-2"]').click();
+    await page.locator('#screen[data-t=intro]').waitFor();
+    const intro = await view(page);
+    has(intro, 'Fútbol · clase 2'); hasNot(intro, 'Clase terminada');
+    const title = await page.locator('#view h1').innerText();
+    has(label, title, 'the home button and the class header say the same title');
+    await page.goto(BASE + '/'); await page.locator('#momentsCard').waitFor();
+    // a moment and its note survive a reload, typed without pressing "Guardar" too
+    await page.locator('#momentsCard [data-a=ms]').first().click();
+    await page.locator('#msWhere').fill('en el trabajo, a una clienta');
+    await page.reload(); await page.locator('#myMoments').waitFor();
+    has(await page.locator('#myMoments').innerText(), 'en el trabajo, a una clienta', 'the moment and its note are on home after a reload');
+    await tab(page, 'avance'); has(await view(page), 'en el trabajo, a una clienta');
+    // reminder and storage note live in "Sobre mí"
+    await tab(page, 'yo'); await a11y('sobre mi');
+    has(await page.locator('#reminder').innerText(), 'Recordatorio'); has(await page.locator('#guestNote').innerText(), 'solo en este navegador');
+    // another day, a learner whose dog died: the animal is offered quietly on home, neutral animals first
+    await page.context().close(); page = await open(browser);
+    await seed(page, { v: 2, name: 'Gladys', door: '', about: 'me gustan los perros, tuve uno que se murió', topics: ['gardening'], interests: [], set: SET, vals: {},
+      classes: [{ lesson: 'gardening-1', date: '2026-11-18', values: {}, t: 'Yo y mis plantas', n: 3, solo: 1 }] });
+    has(await page.locator('#animalCard').innerText(), 'un animal puede acompañarte');
+    await btn(page, 'Ver los animales');
+    assert.strictEqual(await page.locator('[data-a=animalSet]').first().getAttribute('data-v'), 'fox', 'no dog or cat first after a loss');
+    // the friendly page for an unknown address
+    const nf = await page.request.get(BASE + '/404.html');
+    assert.ok(nf.ok() && (await nf.text()).includes('Volver al inicio'), 'the 404 page exists');
+    {
+      const miss = await page.request.get(BASE + '/clase/999');
+      assert.ok(miss.status() === 404 && (await miss.text()).includes('Volver al inicio'), 'an unknown address shows the Spanish page: ' + miss.status());
+    }
+  });
+
   await browser.close();
   assert.deepStrictEqual(errors, [], 'console or network errors');
   console.log('\nLIVE CHECK OK: no console errors, no failed requests');
-})().catch(e => { console.error(errors.join('\n')); console.error(e); process.exit(1); });
+})().catch(async e => { console.error(errors.join('\n')); try { console.error('VIEW: ' + (await page.locator('#view').innerText()).slice(0, 600)); } catch (x) {} console.error(e); process.exit(1); });

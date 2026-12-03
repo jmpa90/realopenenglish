@@ -130,18 +130,19 @@
   let rec = null;
   function stopListening() { if (rec) { try { rec.abort(); } catch (e) {} rec = null; } }
   function listen(lang, onText, onFail) {
-    if (!SR) { onFail(); return; }
+    if (!SR) { onFail('unsupported'); return; }
     stopListening();
     sayToken++; if (synth) { try { synth.cancel(); } catch (e) {} }
     let settled = false;
     const r = rec = new SR();
     r.lang = lang; r.interimResults = false; r.maxAlternatives = 1;
-    const fail = () => { if (settled) return; settled = true; if (rec === r) rec = null; onFail(); };
+    let why = '';   // 'unsupported' when this browser or phone cannot listen here at all
+    const fail = () => { if (settled) return; settled = true; if (rec === r) rec = null; onFail(why); };
     r.onresult = e => { if (settled) return; settled = true; if (rec === r) rec = null; onText(String(e.results[0][0].transcript || '')); };
-    r.onerror = () => {};
+    r.onerror = e => { if (e && /not-allowed|service-not-allowed|audio-capture|network|language-not-supported/.test(e.error || '')) why = 'unsupported'; };
     r.onend = fail;
     setTimeout(() => { if (!settled) { try { r.stop(); } catch (e) {} setTimeout(fail, 1500); } }, 9000);
-    try { r.start(); } catch (e) { fail(); }
+    try { r.start(); } catch (e) { why = 'unsupported'; fail(); }
   }
   function copyText(text) {
     let ok = false;
@@ -167,9 +168,27 @@
     document.documentElement.className = 'big' + ((user ? user.set.big : 0) || 0);
     document.body.classList.toggle('flow', ['onb', 'lesson', 'class', 'gate'].includes(ui.view));   // less on the screen while something is being done
     window.scrollTo(0, keepScroll ? y : 0);
+    screenA11y(!keepScroll);
     if (ui.view === 'onb') obSave();
     afterRender.forEach(f => f());
     arm();
+  }
+  /* Every screen has one h1 (its question, its step or its greeting), English is marked as English, and on a new
+     screen the focus goes to that heading, so a keyboard or a screen reader starts at the top of what changed. */
+  function screenA11y(moveFocus) {
+    const v = $('view');
+    let h = v.querySelector('h1');
+    if (!h) {
+      const old = v.querySelector('h2.q') || v.querySelector('.step') || v.querySelector('h2, h3');
+      if (old) {
+        h = document.createElement('h1');
+        for (const a of old.attributes) h.setAttribute(a.name, a.value);
+        h.innerHTML = old.innerHTML;
+        old.replaceWith(h);
+      }
+    }
+    v.querySelectorAll('.en, .gapline, .piece, .build, [data-en]').forEach(e => { if (!e.lang) e.lang = 'en'; });
+    if (moveFocus && h && ui.view !== 'boot') { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} }
   }
   function go(view, extra) { stopListening(); sayToken++; if (synth) { try { synth.cancel(); } catch (e) {} } Object.assign(ui, { flash: '', noted: null }, extra || {}, { view }); render(); }
   document.addEventListener('click', e => {
@@ -228,19 +247,18 @@
       <span class="badge">Gratis · sin anuncios · hablas desde el primer día</span>
       <h1>Clases de inglés que tratan <em>de ti</em>.</h1>
       <p class="lead">Nos cuentas qué te gusta y tus clases se arman con eso: frases cortas y verdaderas sobre ti.</p>
-      <button class="btn btn-primary full" data-a="login">${ui.google ? 'Continuar con Google' : 'Empezar ahora'}</button>
-      ${ui.google ? '<p><button class="link" data-a="guest">Probar sin cuenta</button></p>' : ''}
-      <p class="small soft">${ui.loginError ? 'No pudimos iniciar tu sesión. Inténtalo de nuevo.' : ui.google ? 'Entras con tu cuenta de Google. Sin contraseñas nuevas.'
-        : 'Es gratis. No pide tarjeta ni cuenta. Tu avance se guarda en este teléfono.'}</p>
+      <button class="btn btn-primary full" data-a="guest">Empezar ahora, sin cuenta</button>
+      <p class="small soft">${ui.loginError ? 'No pudimos iniciar tu sesión. Inténtalo de nuevo.' : 'Es gratis. No pide tarjeta. Tu avance queda guardado en este teléfono o computador.'}</p>
+      ${ui.google ? '<p><button class="btn btn-ghost full" data-a="login">Continuar con Google</button></p><p class="small soft">Con una cuenta, tu avance te sigue en cualquier teléfono o computador.</p>' : ''}
       <p class="small soft" style="margin-top:1.2rem"><b>Así funciona</b>, en medio minuto:</p>
       <div class="intro-slot" id="introSlot"></div>
     </section>
     <div class="card stack">
-      <div class="feat"><div class="ico">🎯</div><div><b>Se trata de ti</b><div class="soft">Cada frase habla de ti: tu equipo, tu trabajo, tu gente.</div></div></div>
-      <div class="feat"><div class="ico">🎤</div><div><b>Hablas en cada clase</b><div class="soft">Escuchas cada frase lento y normal, y la repites en voz alta. Nadie te pone nota.</div></div></div>
-      <div class="feat"><div class="ico">🗣️</div><div><b>Si quieres, practicas conversando</b><div class="soft">Al terminar puedes repetir tus frases por voz con un profesor automático, en una aplicación de otra empresa (ChatGPT). Es opcional: aquí te explicamos cómo.</div></div></div>
+      <div class="feat"><div class="ico" aria-hidden="true">🎯</div><div><b>Se trata de ti</b><div class="soft">Cada frase habla de ti: tu equipo, tu trabajo, tu gente.</div></div></div>
+      <div class="feat"><div class="ico" aria-hidden="true">🎤</div><div><b>Hablas en cada clase</b><div class="soft">Escuchas cada frase lento y normal, y la repites en voz alta. Nadie te pone nota.</div></div></div>
+      <div class="feat"><div class="ico" aria-hidden="true">🗣️</div><div><b>Si quieres, practicas conversando</b><div class="soft">Al terminar puedes repetir tus frases por voz con un profesor automático, en una aplicación de otra empresa (ChatGPT). Es opcional: aquí te explicamos cómo.</div></div></div>
     </div>
-    <p><button class="btn btn-primary full" data-a="login">${ui.google ? 'Continuar con Google' : 'Empezar ahora'}</button></p>`;
+    <p><button class="btn btn-primary full" data-a="guest">Empezar ahora, sin cuenta</button></p>`;
   /* The intro animation (intro/intro.js and intro.css, from the video/intro branch): only on this screen, and
      fetched after the page is up, so it never delays it. Its place is kept free meanwhile; if anything fails,
      the sample phrase takes it. */
@@ -303,9 +321,10 @@
       <div class="notice">Las clases cambiaron por completo: ahora son más simples, tratan de tus temas y empiezan desde la clase 1. Por eso tu avance anterior no se pudo conservar. Guardamos tu nombre y lo que nos contaste de ti.</div>
       <p class="soft">Son dos preguntas y empiezas tu primera clase.</p>`,
     name: () => `<h2 class="q">¿Cómo te llamas?</h2><p class="soft">Así te vamos a saludar.</p>
-      <input class="field" id="obName" data-i="obName" placeholder="Tu nombre" maxlength="30" value="${esc(ob.name)}" autocomplete="given-name">`,
+      <input class="field" id="obName" data-i="obName" aria-label="Tu nombre" placeholder="Tu nombre" maxlength="30" value="${esc(ob.name)}" autocomplete="given-name">`,
     about: () => `<h2 class="q">Cuéntame qué te gusta, ${esc(ob.name.trim())}</h2><p class="soft">En español, como le contarías a un amigo: qué te gusta, a qué te dedicas, qué ves o escuchas. De aquí salen tus clases.</p>
-      <textarea class="field" id="obAbout" data-i="obAbout" maxlength="600" placeholder="Por ejemplo: Me gusta el fútbol, soy del Colo, y tengo una perra que se llama Kira.">${esc(ob.about)}</textarea>
+      <textarea class="field" id="obAbout" data-i="obAbout" aria-label="Lo que te gusta, en español" maxlength="600" placeholder="Por ejemplo: Me gusta el fútbol, soy del Colo, y tengo una perra que se llama Kira.">${esc(ob.about)}</textarea>
+      <p class="small soft">Con unas pocas palabras basta: «Continuar» se activa cuando escribes algo.</p>
       ${SR ? `<p><button class="btn btn-ghost btn-sm ${ob.dict ? 'live' : ''}" data-a="obDictate">${ob.dict ? '🎤 Escuchando…' : '🎤 Mejor lo cuento hablando'}</button></p>` : ''}
       <p><button class="link" data-a="obPick">Prefiero elegir de una lista</button></p>`,
     topics: () => {
@@ -422,8 +441,9 @@
   // What the tutor is told about the learner besides their own words: how to address them, who is "ella".
   function tutorFacts() {
     const out = [];
-    if (user.set.g === 'she') out.push('Soy mujer: háblame en femenino.');
-    if (user.set.g === 'he') out.push('Soy hombre: háblame en masculino.');
+    // Only what the learner said: their own answer to «solo» or «sola», never a guess from the name.
+    if (user.set.g === 'she') out.push('Háblame en femenino.');
+    if (user.set.g === 'he') out.push('Háblame en masculino.');
     out.push(user.set.usted ? 'Trátame de usted.' : 'Trátame de tú.');
     for (const tid of Object.keys(user.vals)) for (const key of Object.keys(user.vals[tid])) {
       const who = key.startsWith('pron:') ? user.vals[tid][key.slice(5)] : '';
@@ -462,7 +482,7 @@
     const u = forUser === null ? null : user;
     return `<span class="av ${cls || ''}" role="img" aria-label="${esc(L.avatarLabel(u, base, only))}">${L.avatarLayers(u, base, only).map(f => `<img src="${AV}${f}" alt="" width="240" height="240" decoding="async">`).join('')}</span>`;
   }
-  const animalGrid = (act, cur) => `<div class="animals">${L.ANIMALS.map(a => `<button class="animal ${cur === a.id ? 'sel' : ''}" data-a="${act}" data-v="${a.id}" aria-pressed="${cur === a.id}">
+  const animalGrid = (act, cur) => `<div class="animals">${L.animalsFor(user).map(a => `<button class="animal ${cur === a.id ? 'sel' : ''}" data-a="${act}" data-v="${a.id}" aria-pressed="${cur === a.id}">
     ${avatarPic(a.id, '', null, null)}<span>${cur === a.id ? '✓ ' : ''}${esc(a.name)}</span></button>`).join('')}</div>`;
   const evOf = (kind, value) => (kind === 'milestone' ? 'ms:' + value : kind === 'checkpoint' ? 'cp:' + value : kind === 'chatgpt_note' ? 'tutor' : '');
   // Something a keepsake remembers has just happened: the animal puts it on. Nothing is said here.
@@ -512,10 +532,12 @@
   A.animalEdit = () => go('animal', { memBack: NAV.some(n => n[0] === ui.view) ? ui.view : ui.memBack || 'yo' });
   A.animalSet = el => { setAnimal(el.dataset.v); go(ui.memBack || 'yo'); };
   A.animalHome = el => { setAnimal(el.dataset.v); render(true); };
-  function animalCard() {   // a profile from before the animals: one small question, once
-    if (user.avatar) return '';
-    return `<div class="card" id="animalCard"><h3>¿Quieres un animal que te acompañe?</h3>${ANIMAL_ASK}
-      <div class="opts2"><button class="btn btn-ghost" data-a="animalHome" data-v="">Ahora no</button><button class="btn btn-dark" data-a="animalEdit">Elegir un animal</button></div></div>`;
+  /* Offered once, quietly, on home on a day after the first class (never inside a class's last screens).
+     "Ahora no" ends it; it stays under "Sobre mí". */
+  function animalCard() {
+    if (user.avatar || !user.classes.some(c => c.date < today())) return '';
+    return `<div class="card quiet" id="animalCard"><p class="small"><b>Si quieres, un animal puede acompañarte en esta página.</b> Guarda recuerdos de lo que vas viviendo en inglés.</p>
+      <div class="opts2"><button class="btn btn-ghost btn-sm" data-a="animalHome" data-v="">Ahora no</button><button class="btn btn-ghost btn-sm" data-a="animalEdit">Ver los animales</button></div></div>`;
   }
 
   /* ---------- The spoken class with ChatGPT: always optional, explained before anything is opened ----------
@@ -527,8 +549,8 @@
   const tutorSteps = (ci, h) => `<ol class="steps">
       <li>Toca el botón naranja de abajo. Se abre <b>otra ventana</b> con ChatGPT. ${h.fits ? 'Tu clase ya va escrita en el cuadro donde se escriben los mensajes.' : 'Tu clase queda copiada en tu teléfono: mantén el dedo apretado sobre el cuadro donde se escriben los mensajes hasta que aparezca la palabra «Pegar», y tócala.'}</li>
       <li>Si ChatGPT te pide entrar o crear una cuenta, hazlo primero. Después vuelve a esta página y toca el botón otra vez.</li>
-      <li>Toca la flecha ${ICON_SEND} para <b>enviar</b> el texto. ChatGPT contesta por escrito: «Listo, ${esc(user.name)}…».</li>
-      <li>Toca el botón de <b>voz</b> ${ICON_VOICE}: es redondo y tiene unas rayitas, como ondas de sonido. Di: <b>«hola profe»</b>. Tu profe te contesta hablando, en español.</li>
+      <li>Toca la flecha que apunta hacia arriba ${ICON_SEND}, a la derecha del cuadro, para <b>enviar</b> el texto. ChatGPT contesta por escrito: «Listo, ${esc(user.name)}…».</li>
+      <li>Toca el botón de <b>voz</b> ${ICON_VOICE}, al lado del cuadro: es redondo y tiene unas rayitas, como ondas de sonido. Di: <b>«hola profe»</b>. Tu profe te contesta hablando, en español.</li>
       <li>Cuando quieras terminar, di: <b>«quiero terminar»</b>.</li>
       <li>Para volver, toca el botón de atrás de tu teléfono o abre de nuevo esta página. Aquí te preguntamos cómo te fue: son dos toques.</li></ol>
     <p class="small soft">Los botones de ChatGPT pueden verse un poco distintos en tu teléfono.</p>`;
@@ -564,7 +586,7 @@
           <details><summary>Ver los pasos otra vez</summary>${tutorSteps(ci, h)}</details>
           <details id="noteBox" ${ui.noteMsg ? 'open' : ''}><summary>¿Tu profe te escribió un resumen? Puedes traerlo (opcional)</summary>
             <p class="small soft">Al terminar, tu profe escribe un mensaje que empieza con RESUMEN DE CLASE. Para traerlo: mantén el dedo apretado sobre ese mensaje hasta que aparezca «Copiar», y tócalo. Vuelve aquí, mantén el dedo apretado en el cuadro de abajo hasta que aparezca «Pegar», y tócalo. Si no te resulta, no importa: con los botones de arriba basta.</p>
-            <textarea class="field" id="noteIn" data-i="noteIn" placeholder="Aquí va el resumen de tu profe">${esc(ui.noteDraft || '')}</textarea>
+            <textarea class="field" id="noteIn" data-i="noteIn" aria-label="El resumen de tu profe" placeholder="Aquí va el resumen de tu profe">${esc(ui.noteDraft || '')}</textarea>
             ${ui.noteMsg ? `<div class="fb soft">${ui.noteMsg}</div>` : ''}
             <p><button class="btn btn-dark full" data-a="noteSave" data-ci="${ci}">Guardar el resumen</button></p></details>
           <p><button class="link small" data-a="gptLater" data-ci="${ci}">Todavía no hago la clase con mi profe</button></p>
@@ -572,16 +594,15 @@
         ${closing && !(two && two.how) ? '<p><button class="btn btn-ghost full" data-a="cnext">Seguir: te lo cuento después</button></p>' : ''}`;
     }
     if (!user.set.gpt && ui.tstep !== 'steps') {
-      return `<div id="tutorExplain"><div class="step">Opcional</div><h2 class="q">¿Quieres practicar tus frases conversando?</h2>
-        <p class="soft">Tu clase de hoy ya está completa. Esto es un paso aparte, para quien quiera.</p>
-        <div class="card"><p><b>Qué es.</b> ChatGPT es una aplicación de otra empresa, no de Ya Entendí. Es un asistente automático: tú le hablas y te contesta con voz. Le pasamos tus frases de hoy y le pedimos que haga de profesor, en español y con calma.</p>
-          <p><b>Qué necesitas.</b> Su aplicación en tu teléfono, o su página, y una cuenta ahí (se crea con un correo o con Google). Hay una versión gratis; puede que conversar por voz gratis tenga un límite. No pudimos confirmarlo.</p>
-          <p><b>Si nunca la has usado</b>, conviene hacerlo la primera vez con alguien al lado.</p></div>
-        <div class="stack"><button class="opt" id="tutorYes" data-a="tutorYes"><span class="e">🗣️</span><span>Quiero probar: muéstrame los pasos</span></button>
-          <button class="opt" id="tutorSolo" data-a="tutorSolo" data-ci="${ci}"><span class="e">🙂</span><span>Hoy prefiero seguir solo aquí</span></button></div></div>`;
+      // Short on purpose: both answers fit on the first screen at 320 px and with large text (tester round 1).
+      return `<div id="tutorExplain"><h2 class="q">¿Practicar conversando?</h2>
+        <div class="stack" style="margin:.6rem 0"><button class="opt" id="tutorYes" data-a="tutorYes"><span>Sí, muéstrame cómo</span></button>
+          <button class="opt" id="tutorSolo" data-a="tutorSolo" data-ci="${ci}"><span>Hoy prefiero seguir solo aquí</span></button></div>
+        <p class="soft">Es opcional. Puedes repetir tus frases hablando con ChatGPT, una aplicación de otra empresa que te contesta con voz.</p></div>`;
     }
     return `<div id="handoff"><div class="step">Opcional</div><h2 class="q">Tu clase hablada, paso a paso</h2>
-      <p class="soft">Con ChatGPT, una aplicación de otra empresa. Necesitas su aplicación o su página, y una cuenta ahí.</p>
+      <p class="soft">ChatGPT es de otra empresa, no de Ya Entendí. Necesitas su aplicación o su página, y una cuenta ahí (se crea con un correo o con Google; esas pantallas pueden estar en inglés). La versión gratis puede limitar el tiempo de voz; si te pide pagar, no hace falta: tu clase ya está completa aquí.</p>
+      <p class="small soft">Si nunca lo has usado, conviene hacerlo la primera vez con alguien al lado.</p>
       <div class="card">${tutorSteps(ci, h)}
         <a class="btn btn-primary full" id="gptOpen" href="${esc(url)}" target="_blank" rel="noopener" data-a="gptOpen" data-ci="${ci}">Abrir mi clase en ChatGPT</a>
         ${h.fits ? '<details><summary>¿El cuadro de ChatGPT aparece vacío?</summary><p class="small soft">Tu clase quedó copiada en tu teléfono. Mantén el dedo apretado sobre el cuadro vacío hasta que aparezca la palabra «Pegar», y tócala.</p></details>' : ''}
@@ -656,6 +677,7 @@
   A.gateAns = el => {
     const x = ui.gate, o = gateOf(x.topic).options.find(y => y.id === el.dataset.v);
     if (!o) return;
+    if (o.id === 'gone') { user.lost = 1; save(); }
     if (o.route) { if (o.route.rows.length > 1) { x.route = o.route; return render(); } return gateRoute(o.route.rows[0].row); }
     user.gates[x.topic] = o.id; relearn(); save();
     if (x.id) A.start({ dataset: { v: x.id } }); else go('yo');
@@ -699,20 +721,30 @@
     save();
     return true;
   }
+  // A moment just recorded: its note can be written now and is kept as it is typed, so nothing is lost on a reload.
   const msCard = id => {
-    const m = L.MILESTONES.find(x => x.id === id), got = user.ms[id];
+    const m = L.MILESTONES.find(x => x.id === id), got = user.ms[id], editing = !got.w || ui.msEdit === id;
     return `<div class="card quiet" id="msCard"><p class="small soft">Anotado en tu bitácora · ${L.niceDay(got.d)}</p><p><b>${esc(m.name)}</b></p>
-      ${got.w ? `<p>${esc(got.w)}</p>` : `<p class="small">¿Dónde fue? Si quieres, cuéntalo para acordarte después.</p>
-        <input class="field" id="msWhere" maxlength="80" placeholder="Por ejemplo: en una canción en la radio">
-        <div class="row" style="margin-top:.5rem">${SR ? '<button class="btn btn-ghost btn-sm" data-a="msDictate" aria-label="Dictar">🎤</button>' : ''}<button class="btn btn-ghost btn-sm grow" data-a="msWhere" data-v="${id}">Guardar</button></div>`}
+      ${editing ? `<p class="small">¿Dónde fue? Si quieres, cuéntalo para acordarte después.</p>
+        <input class="field" id="msWhere" data-i="msWhere" data-v="${id}" aria-label="Dónde fue (opcional)" maxlength="80" placeholder="Por ejemplo: en una canción en la radio" value="${esc(got.w || '')}">
+        <div class="row" style="margin-top:.5rem">${SR ? '<button class="btn btn-ghost btn-sm" data-a="msDictate" aria-label="Dictar">🎤</button>' : ''}<button class="btn btn-ghost btn-sm grow" data-a="msWhere" data-v="${id}">Guardar</button></div>`
+        : `<p>${esc(got.w)}</p><p class="small" id="msSaved">Guardado ✓</p>`}
       <div class="keepsake">${keepsake('milestone', id, 'Tu animal guarda un recuerdo de este día:')}</div>
       <p><button class="link small" data-a="msUndo" data-v="${id}">Lo toqué sin querer: deshacer</button></p></div>`;
   };
-  A.ms = el => { recordMilestone(el.dataset.v); ui.msJust = el.dataset.v; ui.msMore = false; render(true); };
+  A.ms = el => { recordMilestone(el.dataset.v); ui.msJust = el.dataset.v; ui.msEdit = el.dataset.v; ui.msMore = false; render(true); };
   A.msMore = () => { ui.msMore = !ui.msMore; render(true); };
   A.msUndo = el => { delete user.ms[el.dataset.v]; if (ui.msJust === el.dataset.v) ui.msJust = null; save(); render(true); };
-  A.msWhere = el => { const v = L.cleanValue($('msWhere').value, 80); if (v) { user.ms[el.dataset.v].w = v; save(); } render(true); };
-  A.msDictate = () => listen('es-CL', t => { const f = $('msWhere'); if (f) f.value = t; }, () => {});
+  function msNote(id, value) {
+    const m = user.ms[id];
+    if (!m) return;
+    const v = L.cleanValue(value || '', 80);
+    if (v) m.w = v; else delete m.w;
+    save();
+  }
+  I.msWhere = el => { msNote(el.dataset.v, el.value); ui.msEdit = el.dataset.v; };
+  A.msWhere = el => { const f = $('msWhere'); if (f) msNote(el.dataset.v, f.value); ui.msEdit = null; render(true); };
+  A.msDictate = () => listen('es-CL', t => { const f = $('msWhere'); if (f) { f.value = t; msNote(f.dataset.v, t); ui.msEdit = f.dataset.v; } }, () => {});
 
   /* ---------- Home ---------- */
   const skinButton = (id, n, label, cls) => `<button class="btn ${cls || 'btn-primary'} full" data-a="start" data-v="${id}-${n}">${label || topicLabel(id)}</button>`;
@@ -728,14 +760,16 @@
     // The class's own title when there is one way to do it ("Mi mascota y yo"); the general one otherwise.
     const one = plan.skins.length === 1 ? C.lessons[plan.skins[0] + '-' + plan.n] : plan.fallback ? C.lessons[plan.fallback + '-' + plan.n] : null;
     const oneId = plan.skins.length === 1 ? plan.skins[0] + '-' + plan.n : plan.fallback ? plan.fallback + '-' + plan.n : '';
-    if (oneId && !(oneId in C.lessons)) getLesson(oneId).then(l => { if (l && ui.view === 'hoy') render(true); });
-    const title = `<h3>${first ? 'Tu primera clase' : 'Tu clase ' + plan.n}: ${esc(one ? one.title_es : L.SPINE[plan.n - 1])}</h3>`
+    for (const k of plan.skins.map(id => id + '-' + plan.n).concat(oneId || [])) if (!(k in C.lessons)) getLesson(k).then(l => { if (l && ui.view === 'hoy') render(true); });
+    // With several topics each button carries its own class's title, so the card and the class say the same.
+    const several = plan.skins.length > 1;
+    const title = `<h3>${first ? 'Tu primera clase' : 'Tu clase ' + plan.n}${several ? '' : ': ' + esc(one ? one.title_es : L.SPINE[plan.n - 1])}</h3>`
       + (user.classes.some(c => c.date === today()) ? '<p class="small soft">Ya hiciste una clase hoy. Puedes seguir ahora o dejar esta para mañana: las dos cosas están bien.</p>' : '')
       + L.ownTopics(user).filter(id => topic(id).sessions === plan.n - 1 && user.classes.some(c => L.lessonParts(c.lesson).topic === id) && (plan.skins.length || plan.fallback))
         .map(id => `<p class="small soft">${esc(topicName(id))} llega hasta la clase ${plan.n - 1} por ahora. Seguimos con ${esc(plan.skins.length ? plan.skins.map(topicName).join(' o ') : 'tu día a día')}.</p>`).join('');
     if (plan.skins.length) {
       h += `<div class="card" id="classCard">${title}${plan.skins.length > 1 ? '<p class="soft">¿Con qué tema la quieres hoy?</p>' : `<p class="soft">Unos ${user.set.pace === 3 ? 'seis' : 'diez'} minutos, hablando.</p>`}
-        <div class="stack">${plan.skins.map(id => skinButton(id, plan.n, (plan.skins.length > 1 ? '' : 'Empezar · ') + topicLabel(id))).join('')}</div></div>`;
+        <div class="stack">${plan.skins.map(id => { const l = C.lessons[id + '-' + plan.n]; return skinButton(id, plan.n, several ? topicLabel(id) + (l ? ': ' + esc(l.title_es) : '') : 'Empezar · ' + topicLabel(id)); }).join('')}</div></div>`;
     } else if (plan.fallback) {
       h += `<div class="card" id="classCard">${title}<p>${plan.why === 'ends' ? 'Tus temas llegan hasta aquí por ahora. Seguimos con tu día a día.'
         : 'La clase ' + plan.n + ' de tus temas todavía se está escribiendo. Hoy puedes hacerla con «' + esc(topic(plan.fallback).name_es) + '».'}</p>
@@ -748,7 +782,7 @@
     const again = L.otraVuelta(user, C.cat, C.index);
     if (again.length) {
       h += `<div class="card"><h3>Otra vuelta (opcional)</h3><p class="soft">La clase ${again[0].n} que ya hiciste, con otro de tus temas. Es un extra para reforzar; tu camino sigue igual.</p>
-        <div class="stack">${again.map(x => skinButton(x.topic, x.n, topicLabel(x.topic), 'btn-ghost')).join('')}</div></div>`;
+        <div class="stack">${again.map(x => skinButton(x.topic, x.n, 'Repetir la clase ' + x.n + ' con ' + topicLabel(x.topic), 'btn-ghost')).join('')}</div></div>`;
     }
     return h;
   }
@@ -812,11 +846,23 @@
   function momentsCard() {
     const open = L.MILESTONES.filter(m => !user.ms[m.id]);
     const just = ui.msJust && user.ms[ui.msJust] ? msCard(ui.msJust) : '';
-    if (!open.length) return just;
+    // What was lived stays on home: the latest moments with the learner's own words.
+    const lived = L.MILESTONES.filter(m => user.ms[m.id] && m.id !== (just ? ui.msJust : '')).sort((x, y) => (user.ms[y.id].d > user.ms[x.id].d ? 1 : -1));
+    const mine = lived.length ? `<div class="card quiet" id="myMoments"><h3>Tus momentos</h3>${lived.slice(0, 3).map(m => `<p><b>${esc(m.name)}</b><br><span class="small soft">${L.niceDay(user.ms[m.id].d)}${user.ms[m.id].w ? ' · «' + esc(user.ms[m.id].w) + '»' : ''}</span></p>`).join('')}
+      ${lived.length > 3 ? '<p><button class="link small" data-a="tab" data-v="avance">Ver todos en «Mi avance»</button></p>' : ''}</div>` : '';
+    if (!open.length) return just + mine;
     const shown = ui.msMore ? open : open.slice(0, 2);
-    return `${just}<div class="card" id="momentsCard"><h3>¿Te pasó alguna de estas?</h3><p class="small soft">Son los momentos que valen. Anótalos con un toque cuando te pasen.</p>
+    return `${just}${mine}<div class="card" id="momentsCard"><h3>¿Te pasó alguna de estas?</h3><p class="small soft">Son los momentos que valen. Anótalos con un toque cuando te pasen.</p>
       <div class="stack">${shown.map(m => `<button class="opt" data-a="ms" data-v="${m.id}"><span class="e">✨</span><span>${esc(m.name)}${m.hint ? `<small>${esc(m.hint)}</small>` : ''}</span></button>`).join('')}</div>
       ${open.length > 2 ? `<p><button class="link" data-a="msMore">${ui.msMore ? 'Ver menos' : 'Ver más momentos'}</button></p>` : ''}</div>`;
+  }
+  // The words of the last class to listen for this week: a quiet list, closed until the learner opens it.
+  function huntHome() {
+    const h = user.hunt;
+    if (!h || !Array.isArray(h.items) || !h.items.length) return '';
+    return `<details class="card" id="huntHome"><summary>Esta semana, pon atención a estas palabras</summary>
+      ${h.items.map(x => `<div class="line">${playBtn(x.en, 'both')}<div><div class="en">${esc(x.en)}</div><div class="say">${esc(x.say)}</div><div class="es">${esc(x.es)}</div></div></div>`).join('')}
+      <p class="small soft">Aparecen en canciones, videos o series en inglés.</p></details>`;
   }
   function sayCard() {
     if (!user.say || user.ms.said_it) return '';
@@ -838,7 +884,7 @@
       ${recallCard()}${classCard()}${genCard()}
       ${pending && !c.w && !c.solo && classInfo(last).phrases.length ? `<div class="card dark" id="tutorOffer"><h3>🗣️ Si quieres, practica tu clase ${L.lessonParts(c.lesson).n} conversando</h3><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional: tu clase ya está completa.</p>
         <button class="btn btn-primary full" data-a="openTutor" data-v="${last}">Ver cómo es</button></div>` : ''}
-      ${sayCard()}${user.classes.length ? animalCard() : ''}${logCard()}${momentsCard()}`;
+      ${sayCard()}${logCard()}${momentsCard()}${huntHome()}${animalCard()}`;
   };
   A.openClass = el => go('class', { ci: +el.dataset.v, fresh: false });
   A.dropLesson = () => { if (confirm('Vas a dejar la clase que tienes a medias. Lo que ya respondiste de ti queda guardado. ¿Seguir?')) { writeLocal(LKEY, null); render(true); } };
@@ -917,7 +963,7 @@
     const s = user.set, speed = SPEEDS.findIndex(x => Math.abs(x[1] - s.slow) < 0.07);
     const rows = user.interests.map(id => C.interests.rows.find(r => r.id === id)).filter(Boolean);
     return `<h2 class="q">Sobre mí</h2>
-      <div class="card"><h3>Mi nombre</h3><input class="field" id="nameEdit" maxlength="30" value="${esc(user.name)}"><p><button class="btn btn-ghost btn-sm" data-a="nameSave">Guardar</button></p></div>
+      <div class="card"><h3>Mi nombre</h3><input class="field" id="nameEdit" aria-label="Mi nombre" maxlength="30" value="${esc(user.name)}"><p><button class="btn btn-ghost btn-sm" data-a="nameSave">Guardar</button></p></div>
       <div class="card" id="animalMine"><h3>Mi animal</h3>${myAnimal() ? `<div class="row">${avatarPic(myAnimal().id, 'md')}<div class="grow"><b>${esc(myAnimal().name)}</b>
           ${L.keepsakesOf(user).length ? '<div><button class="link small" data-a="mem">Ver sus recuerdos</button></div>' : ''}</div></div>
           <p><button class="btn btn-ghost btn-sm" data-a="animalEdit">Cambiar de animal</button></p>`
@@ -926,7 +972,9 @@
         ${user.about ? `<p class="small soft">Lo que me contaste: «${esc(user.about)}»</p>` : ''}
         <p><button class="btn btn-ghost btn-sm" data-a="topicsEdit">Cambiar mis temas</button></p></div>
       <div class="card"><h3>Lo que sé de ti</h3><p class="small soft">Tus frases se arman con esto. Puedes cambiarlo cuando quieras.</p>${knownFacts() || '<p class="soft">Todavía nada. Aparece aquí cuando respondas las preguntas de tu primera clase.</p>'}</div>
-      <div class="card"><h3>Mi punto de partida</h3><p class="small soft">No es una prueba y no hay respuesta mala.</p><div class="stack">${L.DOORS.map(d => `<button class="opt ${user.door === d.id ? 'sel' : ''}" data-a="setDoor" data-v="${d.id}"><span class="e">${d.icon}</span><span>${d.label}</span></button>`).join('')}</div></div>
+      <div class="card"><h3>Mi punto de partida</h3><p class="small soft">No es una prueba y no hay respuesta mala.</p><div class="stack">${L.DOORS.map(d => `<button class="opt ${user.door === d.id ? 'sel' : ''}" data-a="setDoor" data-v="${d.id}"><span class="e" aria-hidden="true">${d.icon}</span><span>${d.label}${d.hint ? `<small>${d.hint}</small>` : ''}</span></button>`).join('')}</div></div>
+      <div class="card" id="reminder"><h3>Recordatorio</h3><p class="small soft">Si quieres, dime cuándo te viene bien mañana y te lo recuerdo aquí al entrar.</p>
+        <div class="chips">${WHEN.map(w => `<button class="chip ${remindAt() === w ? 'sel' : ''}" data-a="setWhen" data-v="${w}">${w[0].toUpperCase() + w.slice(1)}</button>`).join('')}</div></div>
       <div class="card" id="settings"><h3>Mis clases</h3>
         <p><b>Frases por clase</b></p>${pick('setPace', [[3, 'Tres (unos 6 minutos)'], [5, 'Cinco (unos 10 minutos)']], s.pace)}
         <p><b>Velocidad del audio</b></p>${pick('setSpeed', SPEEDS.map((x, i) => [i, x[0]]), speed < 0 ? 0 : speed)}
@@ -936,12 +984,15 @@
         ${user.cp[6] || s.es === 'tap' ? `<p><b>El español de cada frase</b></p>${pick('setEs', [['show', 'Siempre visible'], ['tap', 'Lo veo con un toque']], s.es)}` : ''}
         <p><b>Mis frases en español se escriben</b></p>${pick('setG', L.LEARNER_G, s.g)}
         <p><b>El profesor de ChatGPT me trata de</b></p>${pick('setUsted', [[0, 'Tú'], [1, 'Usted']], s.usted ? 1 : 0)}</div>
-      <div class="card"><h3>Mi cuenta</h3>${GUEST ? `<p class="small soft">Tu avance está guardado solo en este teléfono.</p>
+      <div class="card"><h3>Mi cuenta</h3>${GUEST ? `<p class="small soft" id="guestNote">Tu avance se guarda solo en este navegador: si borras sus datos o cambias de teléfono, se pierde. Con una cuenta, queda guardado y te sigue a cualquier teléfono o computador.</p>
         ${ui.google ? '<p><button class="btn btn-ghost full" data-a="toGoogle">Guardar mi avance con mi cuenta de Google</button></p>' : ''}
         <p><button class="link" data-a="wipe">Borrar mi perfil de este teléfono</button></p>`
         : `<p class="small soft">${esc((account && account.email) || '')}</p><p><button class="btn btn-ghost full" data-a="logout">Cerrar sesión</button></p>
         <p><button class="link" data-a="delAcct">Borrar mi cuenta y todos mis datos</button></p>`}</div>`;
   };
+  const WHEN = ['en la mañana', 'a mediodía', 'en la tarde', 'en la noche'];
+  const remindAt = () => (user.when && user.when.split('|')[0] >= today() ? user.when.split('|')[1] : '');
+  A.setWhen = el => { user.when = L.addDays(today(), 1) + '|' + el.dataset.v; save(); render(true); };
   A.nameSave = () => { const v = L.cleanValue($('nameEdit').value, 30); if (v) { user.name = v; save(); } render(true); };
   A.setDoor = el => { user.door = el.dataset.v; const d = L.doorDefaults(user.door); user.set.try = d.try; user.set.pace = d.pace; save(); render(true); };
   A.setG = el => { user.set.g = el.dataset.v; relearn(); save(); render(true); };

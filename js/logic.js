@@ -157,6 +157,12 @@
         } else if (likeSlots.has(s.id)) at = b.includes(' ') ? t.indexOf(' ' + b + ' ') : LIKES.test(t) ? t.indexOf(full) : -1;   // two words are enough on their own
         if (at >= 0 && (!best || full.length > best.len)) best = { o, len: full.length };
       }
+      // "tengo un gato" already says which animals a phrase about liking them is about: never asked again.
+      if (!best && likeSlots.has(s.id) && facts.pet && !facts.past && /^una?$/.test(facts.pet.num) && !/ (?:y|tambien) (?:un|una|dos|tres|mi|mis) /.test(t)) {
+        const kind = /^gat/.test(facts.pet.word) ? 'los gatos' : /^perr/.test(facts.pet.word) ? 'los perros' : '';
+        const o = kind && opts.find(x => normText(x.es).trim() === kind);
+        if (o) best = { o, len: 0 };
+      }
       if (best) out[s.id] = optKey(best.o);
     }
     return out;
@@ -164,6 +170,18 @@
   // The answer to a topic's gate, when the learner already said it: they have a pet.
   // An animal they only speak of in the past: 'gone', the answer that takes them to classes about the animals they like.
   const gateFromAbout = (topicId, about) => { const f = topicId === 'pets' ? aboutFacts(about) : null; return !f ? '' : f.pet ? 'yes' : f.past ? 'gone' : ''; };
+  /* The learner told us an animal of theirs died or is gone: the companion is never a cat or a dog first. */
+  const lostAnimal = (user) => !!(user && (user.lost || aboutFacts(user.about).past));
+  const NEUTRAL_FIRST = ['fox', 'penguin', 'owl'];
+  const animalsFor = user => (lostAnimal(user) ? ANIMALS.filter(a => NEUTRAL_FIRST.includes(a.id)).concat(ANIMALS.filter(a => !NEUTRAL_FIRST.includes(a.id))) : ANIMALS);
+  /* Typed text goes into an English sentence only as a proper name: a sentence, a list or "mi abuela" is not one.
+     kind: the slot's name_of. */
+  function notAName(value, kind) {
+    const v = String(value || '').trim();
+    if (!v) return false;
+    if (/[,;:.!?¿¡]/.test(v) || v.split(/\s+/).length > 4) return true;
+    return (kind === 'person' || kind === 'pet') && /^(mi|mis|tu|tus|su|sus|el|la|los|las|un|una|unos|unas)\s/i.test(v);
+  }
   // "una gata" is "ella", "un gato" is "él": the animal's sex when the learner's own word says it. '' otherwise.
   const sexOfEs = es => (/^una (gata|perra|gatita|perrita|yegua)$/i.test(es || '') ? 'she' : /^un (gato|perro)$/i.test(es || '') ? 'he' : '');
   // "tu gata" from "una gata"; '' for anything that is not one animal.
@@ -402,7 +420,7 @@
   const DOORS = [
     { id: 'cero', icon: '🌱', label: 'Parto de cero' },
     { id: 'otra-vez', icon: '🔁', label: 'He empezado varias veces y siempre quedo en lo mismo' },
-    { id: 'me-defiendo', icon: '🚶', label: 'Me defiendo' }
+    { id: 'me-defiendo', icon: '🚶', label: 'Me defiendo', hint: 'Entiendo y digo frases simples' }
   ];
   // Plan, section 8. The hints are ours and only the first four have one.
   const MILESTONES = [
@@ -433,7 +451,7 @@
   function newProfile() {
     return { v: 2, name: '', door: '', about: '', unmatched: false, topics: [], interests: [], wanted: [],
       set: doorDefaults(''), vals: {}, classes: [], ph: {}, hid: [], cp: {}, log: [], days: 0, ms: {},
-      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {}, rc: '', gen: {} };
+      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {}, rc: '', gen: {}, lost: 0 };
   }
   /* Reads whatever was stored. Returns {profile, from}: from is 'v2', or 'v1' when a version-1 profile was
      converted (name and "about" kept, lesson progress reset, set-up to be finished), or null for nothing usable. */
@@ -649,16 +667,18 @@
     if (bytes(user) <= max) return user;
     user.about = user.about.slice(0, 200);
     user.classes.slice(0, -1).forEach(c => { if (c.note) c.note.comment = ''; });
-    Object.keys(user.ms).forEach(k => { delete user.ms[k].w; });
+    if (bytes(user) <= max) return user;
+    user.log = user.log.slice(-10);
+    // The moments and their notes are the most valuable entries of all (docs/north-star.md): never trimmed.
     return user;
   }
 
   return { stripAccents, normText, fill, sentence, clip, codePoints, matchTopics, matchInterests, RESERVED, usesPerson, genderKey,
     cleanValue, genderize, feminine, forLearner, applyVariant, lessonFor, optKey, optionOf, LEARNER_G, learnerWord,
-    aboutFacts, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
+    aboutFacts, notAName, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
     phraseKeywords, sayForSpanishVoice, buildHandoff, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
     lessonParts, doneSessions, hasLesson, topicById, ownTopics, planNext, genFirst, mergeGenerated, genReport, otraVuelta, weekDays, newestMilestone,
     weekLine, addLog, phraseKey, learn, recallResult, duePhrases, recalled7, bytes, fitProfile,
-    ANIMALS, AVATAR_SLOTS, KEEPSAKES, animalById, avatarFile, livedAt, keepsakesOf, wornItems, avatarLayers, avatarLabel, cleanAvatar };
+    ANIMALS, AVATAR_SLOTS, KEEPSAKES, lostAnimal, animalsFor, animalById, avatarFile, livedAt, keepsakesOf, wornItems, avatarLayers, avatarLabel, cleanAvatar };
 });
