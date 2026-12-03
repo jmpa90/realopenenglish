@@ -26,6 +26,11 @@ jobs:
         run: python3 tools/validate_content.py
       - name: Content validator tests
         run: python3 -m unittest tools/test_validate_content.py
+      # The page's own matching, hand-off and note code against the content files and the reference algorithms.
+      - name: Page logic tests
+        run: |
+          for f in js/logic.js js/app.js js/player.js; do node --check "$f"; done
+          node tests/logic.test.js
 
   deploy:
     needs: test
@@ -51,17 +56,41 @@ jobs:
           PY
           aws lambda update-function-code --function-name "$API_FUNCTION" --zip-file fileb://api.zip --query CodeSha256 --output text
           aws lambda wait function-updated --function-name "$API_FUNCTION"
-      - name: Page
+      # The page asks content/index.json which lessons exist; the file is built here and is not in the repository.
+      - name: Lesson index
+        run: python3 tools/validate_content.py --write-index
+      # Content first and the page last, so a new page never asks for a file that is not there yet. The role can
+      # only put objects: a lesson deleted from the repository stays in the bucket but leaves the index.
+      - name: Content and page
         run: |
+          aws s3 cp --only-show-errors --recursive content/ "s3://$SITE_BUCKET/content/" --exclude '*' --include '*.json' \
+            --content-type "application/json; charset=utf-8" --cache-control "public, max-age=300"
+          aws s3 cp --only-show-errors --recursive js/ "s3://$SITE_BUCKET/js/" --exclude '*' --include '*.js' \
+            --content-type "text/javascript; charset=utf-8" --cache-control "no-cache"
           aws s3 cp --only-show-errors index.html "s3://$SITE_BUCKET/index.html" \
-            --content-type "text/html; charset=utf-8" --cache-control "public, max-age=300"
+            --content-type "text/html; charset=utf-8" --cache-control "no-cache"
           aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths '/*' --query Invalidation.Id --output text
+      # The invalidation takes a moment and the role cannot wait for it, so each address is retried for two minutes.
       - name: Smoke check
         run: |
+          check() {  # path, text the answer must contain
+            for i in $(seq 1 12); do
+              code="$(curl -s -o body.txt -w '%{http_code}' "$SITE_URL$1")"
+              if [ "$code" = 200 ] && grep -q -- "$2" body.txt; then echo "200 $SITE_URL$1"; return 0; fi
+              sleep 10
+            done
+            echo "FAILED: $code $SITE_URL$1 does not contain: $2"; return 1
+          }
           fail=0
-          for path in / /auth/providers; do
-            code="$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$path")"
-            echo "$code $SITE_URL$path"
-            [ "$code" = 200 ] || fail=1
-          done
+          check / 'js/player.js' || fail=1
+          check /js/logic.js 'buildHandoff' || fail=1
+          check /js/app.js 'handoffCard' || fail=1
+          check /js/player.js 'listenAns' || fail=1
+          check /auth/providers 'providers' || fail=1
+          check /content/index.json '"formula1"' || fail=1
+          check /content/handoff.json 'NOTA DE CLASE' || fail=1
+          check /content/lessons/formula1-1.json '"id": "formula1-1"' || fail=1
+          type="$(curl -s -o /dev/null -w '%{content_type}' "$SITE_URL/content/lessons/formula1-1.json")"
+          echo "lesson content type: $type"
+          case "$type" in application/json*) ;; *) fail=1 ;; esac
           exit $fail
