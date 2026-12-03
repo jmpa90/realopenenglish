@@ -41,7 +41,9 @@ async function clean(page, where) {
 async function open(browser, o) {
   o = o || {};
   const ctx = await browser.newContext({ viewport: { width: o.width || 375, height: o.height || 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'es-CL' });
-  // Never reaches the lesson generator (it costs money): every interest report answers "off".
+  // Never reaches the lesson generator (it costs money): the request is aborted first, and the route registered
+  // after it (which Playwright tries first) answers every interest report "off".
+  await ctx.route('**/api/interest**', r => r.abort());
   await ctx.route('**/api/interest**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"on": false}' }));
   await ctx.addInitScript(stubs);
   if (o.novoice) await ctx.addInitScript(() => { window.speechSynthesis.getVoices = () => []; });   // a phone that cannot read aloud

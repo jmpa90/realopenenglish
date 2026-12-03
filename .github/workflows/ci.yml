@@ -94,6 +94,11 @@ jobs:
             --content-type "text/css; charset=utf-8" --cache-control "no-cache"
           aws s3 cp --only-show-errors --recursive assets/ "s3://$SITE_BUCKET/assets/" --exclude '*' --include '*.svg' \
             --content-type "image/svg+xml" --cache-control "public, max-age=3600"
+          # The page's own fonts (OFL 1.1, licence texts beside them); no third-party font server.
+          aws s3 cp --only-show-errors --recursive assets/fonts/ "s3://$SITE_BUCKET/assets/fonts/" --exclude '*' --include '*.woff2' \
+            --content-type "font/woff2" --cache-control "public, max-age=86400"
+          aws s3 cp --only-show-errors --recursive assets/fonts/ "s3://$SITE_BUCKET/assets/fonts/" --exclude '*' --include '*.txt' \
+            --content-type "text/plain; charset=utf-8" --cache-control "public, max-age=86400"
           for page in index.html privacidad.html terminos.html 404.html; do
             aws s3 cp --only-show-errors "$page" "s3://$SITE_BUCKET/$page" \
               --content-type "text/html; charset=utf-8" --cache-control "no-cache"
@@ -141,6 +146,8 @@ jobs:
           check /js/logic.js 'KEEPSAKES' || fail=1
           check /assets/avatars/bases/cat-orange.svg '<svg' || fail=1
           check /assets/avatars/items/held/held-vinyl.svg '<svg' || fail=1
+          check /assets/fonts/OFL-Literata.txt 'SIL OPEN FONT LICENSE' || fail=1
+          check / 'literata-wght.woff2' || fail=1
           check /preview/design/index.html 'noindex' || fail=1
           check /preview/design/r/30-avatar.html 'noindex' || fail=1
           check /content/catalogue.json '"gate"' || fail=1
