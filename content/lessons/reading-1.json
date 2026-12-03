@@ -8,7 +8,7 @@
   "title_es": "Los libros y yo",
   "goal_es": "Vas a poder decir en inglés que te gusta leer, cuál es tu libro favorito, qué lees y cuándo lees.",
   "slots": [
-    {"id": "title", "name_of": "title", "type": "name", "ask_es": "¿Cuál es tu libro favorito?", "placeholder_es": "Escribe el título"},
+    {"id": "title", "name_of": "title", "type": "name", "optional": true, "ask_es": "¿Cuál es tu libro favorito?", "placeholder_es": "Escribe el título"},
     {"id": "kind", "type": "choice", "ask_es": "¿Qué lees más?", "options": [
       {"en": "novels", "es": "novelas", "say": "NA-vels"},
       {"en": "short stories", "es": "cuentos", "say": "short STO-ris"},
@@ -29,7 +29,7 @@
   ],
   "phrases": [
     {"id": "p1", "en": "I like to read.", "es": "Me gusta leer.", "say": "ai laik tu riid"},
-    {"id": "p2", "en": "My favorite book is {title}.", "es": "Mi libro favorito es {title}.", "say": "mai FEI-vrit buk is {title}"},
+    {"id": "p2", "en": "My favorite book is {title}.", "es": "Mi libro favorito es {title}.", "say": "mai FEI-vrit buk is {title}", "skip": {"en": "I like my books.", "es": "Me gustan mis libros.", "say": "ai laik mai buks"}},
     {"id": "p3", "en": "I read {kind}.", "es": "Leo {kind}.", "say": "ai riid {kind}"},
     {"id": "p4", "en": "I read {when}.", "es": "Leo {when}.", "say": "ai riid {when}"},
     {"id": "p5", "en": "I love books.", "es": "Me encantan los libros.", "say": "ai lav buks"}

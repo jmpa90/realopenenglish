@@ -136,6 +136,20 @@ class ValidatorTest(unittest.TestCase):
         self.rejects("opening mark", lambda d: d["dialogue"][0].update(es="Te gusta la Fórmula 1?"))
         self.rejects("same slots", phrase(1, es="Mi equipo favorito es Ferrari."))
 
+    def test_tester_round_2(self):
+        # A tip never points at Spain; a place the learner chooses may be Spain.
+        self.rejects("never points at Spain", lambda d: d["tip"].update(text_es=d["tip"]["text_es"] + " Como la z de España."))
+        self.accepts(file="content/lessons/formula1-3.json")
+        # "Mi plato favorito es las empanadas": an option after «es» is singular.
+        self.rejects("needs a singular option", lambda d: next(s for s in d["slots"] if s["id"] == "dish")["options"][1].update(es="las empanadas"),
+                     file="content/lessons/cooking-1.json")
+        # A name the learner may skip: every item with it has neutral words, held to the phrase's own rules.
+        sc = "content/lessons/soccer-1.json"
+        self.rejects("give neutral words in 'skip'", lambda d: d["phrases"][2].pop("skip"), file=sc)
+        self.rejects("skip has no slots", lambda d: d["phrases"][2]["skip"].update(en="I like {team}.", es="Me gusta {team}.", say="ai laik {team}"), file=sc)
+        self.rejects("only for an item with a slot the learner may skip", lambda d: d["phrases"][0].update(skip={"en": "I like it.", "es": "Me gusta.", "say": "ai laik it"}), file=sc)
+        self.rejects("optional is true or absent", lambda d: d["slots"][1].update(optional=False), file=sc)
+
     def test_words_and_exercises(self):
         self.rejects("is not in 'words'", phrase(0, en="I love Formula 1.", say="ai lav FOR-miu-la uan"))
         self.rejects("between 6 and 9", lambda d: d["words"].extend(

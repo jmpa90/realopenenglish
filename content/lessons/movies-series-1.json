@@ -18,7 +18,7 @@
       {"en": "soap operas", "es": "las teleseries", "say": "soup A-pe-ras"},
       {"en": "anime shows", "es": "las series de anime", "say": "A-ni-mei shous"}
     ]},
-    {"id": "title", "name_of": "title", "type": "name", "ask_es": "¿Cuál es tu serie o película favorita?", "placeholder_es": "Escribe el título"},
+    {"id": "title", "name_of": "title", "type": "name", "optional": true, "ask_es": "¿Cuál es tu serie o película favorita?", "placeholder_es": "Escribe el título"},
     {"id": "when", "type": "choice", "ask_es": "¿Cuándo ves series o películas?", "options": [
       {"en": "at night", "es": "en la noche", "say": "at nait"},
       {"en": "before bed", "es": "antes de dormir", "say": "bi-FOR bed"},
@@ -38,7 +38,7 @@
   ],
   "phrases": [
     {"id": "p1", "en": "I like {kind}.", "es": "Me gustan {kind}.", "say": "ai laik {kind}"},
-    {"id": "p2", "en": "My favorite is {title}.", "es": "Mi favorita es {title}.", "say": "mai FEI-vrit is {title}"},
+    {"id": "p2", "en": "My favorite is {title}.", "es": "Mi favorita es {title}.", "say": "mai FEI-vrit is {title}", "skip": {"en": "I like a good story.", "es": "Me gusta una buena historia.", "say": "ai laik a gud STO-ri"}},
     {"id": "p3", "en": "I watch TV {when}.", "es": "Veo televisión {when}.", "say": "ai uach ti-VII {when}"},
     {"id": "p4", "en": "I watch TV {who}.", "es": "Veo televisión {who}.", "say": "ai uach ti-VII {who}"},
     {"id": "p5", "en": "I love a good story.", "es": "Me encanta una buena historia.", "say": "ai lav a gud STO-ri"}

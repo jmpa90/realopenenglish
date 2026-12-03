@@ -18,7 +18,7 @@
       {"en": "Alpine", "es": "Alpine", "say": "al-PIIN"},
       {"en": "Audi", "es": "Audi", "say": "AU-di"}
     ]},
-    {"id": "driver", "name_of": "person", "type": "name", "ask_es": "¿Quién es tu piloto favorito?", "placeholder_es": "Escribe su nombre"},
+    {"id": "driver", "name_of": "person", "type": "name", "optional": true, "ask_es": "¿Quién es tu piloto favorito?", "placeholder_es": "Escribe su nombre"},
     {"id": "when", "type": "choice", "ask_es": "¿Cuándo ves las carreras?", "options": [
       {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
       {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
@@ -36,7 +36,7 @@
   "phrases": [
     {"id": "p1", "en": "I like Formula 1.", "es": "Me gusta la Fórmula 1.", "say": "ai laik FOR-miu-la uan"},
     {"id": "p2", "en": "My favorite team is {team}.", "es": "Mi equipo favorito es {team}.", "say": "mai FEI-vrit tiim is {team}"},
-    {"id": "p3", "en": "My favorite driver is {driver}.", "es": "Mi piloto favorito es {driver}.", "say": "mai FEI-vrit DRAI-ver is {driver}"},
+    {"id": "p3", "en": "My favorite driver is {driver}.", "es": "Mi piloto favorito es {driver}.", "say": "mai FEI-vrit DRAI-ver is {driver}", "skip": {"en": "I like the drivers.", "es": "Me gustan los pilotos.", "say": "ai laik de DRAI-vers"}},
     {"id": "p4", "en": "I watch the races {when}.", "es": "Veo las carreras {when}.", "say": "ai uach de REI-sis {when}"},
     {"id": "p5", "en": "I watch {who}.", "es": "Las veo {who}.", "say": "ai uach {who}"}
   ],

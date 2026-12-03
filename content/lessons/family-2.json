@@ -59,13 +59,13 @@
   "tip": {
     "id": "its",
     "title_es": "No se puede sacar el it's",
-    "text_es": "En español decimos «Es divertido» y listo. En inglés la frase necesita It's adelante: «It's fun». It's es la forma corta de It is y siempre se dice: «It's nice to be with my family».",
+    "text_es": "En español decimos «Es divertido» y listo. En inglés la frase necesita It's adelante: «It's fun». It's es la forma corta de It is y siempre va, sea cual sea la palabra: «It's fun», «It's nice», «It's easy».",
     "phrases": ["p3"]
   },
   "sound": {
     "id": "th-z",
     "title_es": "La th de with",
-    "text_es": "Para la th de with, pon la punta de la lengua entre los dientes y sopla suave, como la z que se dice en España. With suena «uiz». No es una s ni una t.",
+    "text_es": "Para la th de with, pon la punta de la lengua entre los dientes y sopla suave, como una s dicha con la punta de la lengua afuera. With suena «uiz». No es una s ni una t.",
     "words": [{"en": "with", "say": "uiz"}]
   },
   "hunt": [

@@ -69,7 +69,7 @@
   "sound": {
     "id": "th-z",
     "title_es": "La th de things y with",
-    "text_es": "Para esta th, pon la punta de la lengua entre los dientes y sopla suave, como la z que se dice en España. Things suena «zings» y with suena «uiz». No es una s ni una t.",
+    "text_es": "Para esta th, pon la punta de la lengua entre los dientes y sopla suave, como una s dicha con la punta de la lengua afuera. Things suena «zings» y with suena «uiz». No es una s ni una t.",
     "words": [{"en": "things", "say": "zings"}, {"en": "with", "say": "uiz"}]
   },
   "hunt": [

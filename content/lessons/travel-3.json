@@ -8,7 +8,7 @@
   "title_es": "A dónde quiero ir",
   "goal_es": "Vas a poder decir a dónde quieres ir y qué quieres ver, contar que hablas un poco de inglés y preguntarle a otra persona por sus viajes.",
   "slots": [
-    {"id": "dream", "name_of": "place", "type": "name", "ask_es": "¿A qué lugar quieres ir algún día?", "placeholder_es": "Escribe el lugar"},
+    {"id": "dream", "name_of": "place", "type": "name", "optional": true, "ask_es": "¿A qué lugar quieres ir algún día?", "placeholder_es": "Escribe el lugar"},
     {"id": "see", "type": "choice", "ask_es": "¿Qué quieres ver algún día?", "options": [
       {"en": "the snow", "es": "la nieve", "say": "de snou"},
       {"en": "the sea", "es": "el mar", "say": "de sii"},
@@ -21,7 +21,7 @@
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "I want to go to {dream}.", "es": "Quiero ir a {dream}.", "say": "ai uant tu gou tu {dream}"},
+    {"id": "p1", "en": "I want to go to {dream}.", "es": "Quiero ir a {dream}.", "say": "ai uant tu gou tu {dream}", "skip": {"en": "I want to travel.", "es": "Quiero viajar.", "say": "ai uant tu TRA-vel"}},
     {"id": "p2", "en": "I can speak a little English.", "es": "Puedo hablar un poco de inglés.", "say": "ai kan spiik a LI-tol IN-glish"},
     {"id": "p3", "en": "I want to see {see}.", "es": "Quiero ver {see}.", "say": "ai uant tu sii {see}"},
     {"id": "p4", "en": "Where do you want to go?", "es": "¿A dónde quieres ir?", "say": "uer du iu uant tu gou"},
