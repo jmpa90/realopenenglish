@@ -164,7 +164,9 @@ tests/e2e/           browser tests
 
 ### Views
 
-Spanish addresses, one page each. The visual design is the design branch's; this is only the map.
+Spanish addresses, one page each. The visual design is the design branch's; this is only the map. It covers
+the thirteen screens that branch is mocking up (landing, calibration, about you, home, the lesson's listen,
+speak and end screens, the tutor's note, the log, a milestone, progress, the avatar, the profile).
 
 | Address | View | Needs the browser's script |
 |---|---|---|
@@ -174,9 +176,10 @@ Spanish addresses, one page each. The visual design is the design branch's; this
 | `/clase/<lesson>/` | The lesson, eight steps inside one page | Yes |
 | `/mis-frases/` | The learner's own phrases, playable | Yes |
 | `/sobre-mi/` | What the site knows about the learner, editable and deletable | Yes |
-| `/avance/` | Progress and recorded moments (the north star) | Yes |
+| `/avance/` | Progress, the contact log and recorded moments (the north star) | Yes |
+| `/avatar/` | The learner's avatar and what they have unlocked | Yes |
 | `/ajustes/` | Text size, voice speed, account, delete account | Yes |
-| `/ayuda/`, `/privacidad/` | Help, privacy | No |
+| `/ayuda/`, `/privacidad/`, `/terminos/` | Help, privacy, terms. A plugin listing requires all three addresses | No |
 | `/diagnostico/` | What this phone can do; one button to send the result (section 11) | Yes |
 
 ### Speech
@@ -270,17 +273,33 @@ conventions document that reviewers enforce by hand.
 
 ## 7. Backend language and runtime
 
-Today: one Python 3.13 function of 280 lines, standard library only, with an end-to-end test against a fake
-Google. It is deployed; Google sign-in has never been switched on, so no account should exist yet.
+Today there are three pieces of Python: the account service (one Python 3.13 function of 280 lines, standard
+library only, with an end-to-end test against a fake Google; deployed, but sign-in has never been switched on,
+so no account should exist yet); the content validator with its reference algorithms (976 lines, on `main`);
+and the plugin prototype on `spike/chatgpt-plugin` (about 600 lines on the Python MCP SDK, in-memory, local
+only, following the Python examples in OpenAI's plugin documentation).
+
+The question is not which language is nicer. It is where the lesson logic lives. The phone must fill slots,
+choose the next class, schedule reviews and read and write the learner's records, with no server and no
+signal, so that logic exists in TypeScript whatever is decided. The plugin's tools (`get_next_class`,
+`save_class_note`, and so on) need the very same logic and records on the server. With a Python server it
+exists twice and is kept equal by tests; with a TypeScript server it exists once.
 
 | Choice | For | Against |
 |---|---|---|
 | **1. TypeScript for everything that ships; port the account service now** (recommended, D2) | One copy of the logic that must run on the phone and, later, in the plugin; one toolchain, one test runner, one set of review rules; record shapes shared by client and server and checked by the compiler; Node is Lambda's first-class runtime for streaming and for the new Web Functions; no accounts exist, so now is the cheapest moment there will ever be | Rewrites working, security-sensitive code for no visible benefit; Node runtimes are retired sooner than Python ones; the owner reads Python |
-| 2. Keep the Python account service; TypeScript everywhere else | No rewrite; the service stays dependency-free | Two languages in CI and in every agent's head; when the plugin arrives it needs lesson logic and data access on the server, and they would exist twice |
-| 3. Python on the server throughout, including the plugin | The content validator already holds Python reference versions of the algorithms | The same logic must still exist in TypeScript for the phone; two copies kept equal by tests for ever |
+| 2. Keep the Python account service; TypeScript everywhere else, including the plugin | No rewrite of sign-in; the service stays dependency-free | Two languages in CI and in every agent's head; session tokens are checked in two languages; the plugin prototype is rewritten anyway |
+| 3. Python on the server throughout, including the plugin | Nothing that exists is rewritten; the prototype and OpenAI's examples are Python; the owner reads it | Slot filling, next-class choice, review scheduling and record shapes exist twice, in two languages, for as long as the product lives. When they drift, the site and the tutor in ChatGPT tell a learner different things, and no compiler notices |
+
+This recommendation goes against the grain of tonight's parallel work, which is all in Python, and the owner
+should weigh it with the plugin study's findings in hand. If he chooses 3, the price is a standing rule: every
+behaviour shared by phone and server has a test vector in a neutral file, and both implementations run it in
+CI. That is workable; it is a tax on every change.
 
 How the port stays safe: the existing end-to-end tests become black-box HTTP tests that run against either
 implementation; the new one replaces the old only when both pass the same tests, before sign-in is turned on.
+The plugin prototype is in-memory and local by its own description, so it is rebuilt on real storage and
+sign-in under any of the three choices.
 The handler is written against the web-standard request and response objects, so the same code runs behind a
 function URL today and as a Web Function later. Runtime: Node 24 or 26, whichever every tool builds on cleanly
 in the foundation phase, preferring 26 for its longer support.
@@ -404,9 +423,12 @@ Neither is in the first release. The architecture keeps both doors open without 
 
 - **Plugin (an MCP server).** A second small function at `/mcp` on the same address, importing `core`, reading
   and writing the same records. The protocol's current revision is stateless and may answer in plain JSON, so
-  an ordinary Lambda function behind CloudFront is enough; streaming is not required. What is unknown belongs
-  to the plugin study on `spike/chatgpt-plugin`: sign-in between ChatGPT and the site, whether voice mode can
-  use a plugin, which ChatGPT plans can install one, and review requirements.
+  an ordinary Lambda function behind CloudFront is enough; streaming is not required. The study on
+  `spike/chatgpt-plugin` already has a prototype with five tools, and shows the expensive part: ChatGPT signs
+  the learner in through OAuth with dynamic client registration, so the site must grow an authorization
+  server in front of its Google sign-in. That is sensitive code (tier T3) and the largest single cost of the
+  plugin. Still open there: whether voice mode can use a plugin, which ChatGPT plans can install one, and the
+  review requirements.
 - **AI on the server**, if the owner ever wants it: its own function, with streaming (native on Node), its key
   in the parameter store, behind the same session. It costs money per use and sends learner text to a third
   party, so it is twice the owner's decision (methodology, section 13).
@@ -415,7 +437,14 @@ Neither is in the first release. The architecture keeps both doors open without 
 
 ## 14. What is needed from the design branch
 
-The design agent owns how it looks. To build, the following is needed as files, not pictures:
+The design agent owns how it looks. The branch already has, for a first direction: thirteen screens as HTML
+with one stylesheet, sizes in relative units with a text-size setting, self-hosted fonts with their licences,
+screenshots at seven device sizes, and contrast and screenshot tools. That is the right form. To build from
+it, what is still needed is:
+
+0. **One direction chosen by the owner**, and the others archived.
+
+Then, as files rather than pictures:
 
 1. **Tokens** as CSS custom properties: colours (with contrast pairs stated), type scale in relative units from
    an 18 px base, spacing, radii, shadows, motion durations, and the reduced-motion variants.
