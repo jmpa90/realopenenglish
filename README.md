@@ -30,3 +30,17 @@ following the steps of `infra/deploy.sh` by hand; the script itself has not been
 binary uploads (the API zip, the page) go to S3 with a presigned URL and the function is updated from S3.
 
 The owner is often on a phone: do the work, keep instructions to him minimal, and talk to him in Spanish.
+
+## How the owner wants this run
+
+- **Coordinator delegates.** The main session plans, briefs and reviews; implementation, research and long reads
+  go to subagents, with the model and effort chosen per task. Budget is not a constraint; the coordinator's
+  context is. (Owner, 3 Dec 2026.)
+- **This is a proof of concept.** Messy, non-modular code and rough edges are accepted for now.
+- **Before real development starts, stop and plan**: language and architecture, modules, the CI/CD pipeline,
+  the views, behaviour across screen sizes, typography, colours, images and other assets. Nothing of the real
+  build starts before that plan is agreed with the owner.
+- **Deploys go through CI/CD.** Blocked for now: the organisation's SCP denies the GitHub OIDC provider, and
+  cloud sessions cannot write GitHub Actions secrets. The owner has to pick between relaxing the SCP for the
+  GitHub provider or adding two repository secrets by hand.
+- **Issues**: testers file issues with the Spanish templates; the coordinator reads and resolves them.
