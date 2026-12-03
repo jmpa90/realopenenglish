@@ -1,0 +1,78 @@
+{
+  "format": 2,
+  "id": "office-3",
+  "topic": "office",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Inglés para mi trabajo",
+  "goal_es": "Vas a poder decir qué quieres hacer en inglés, ofrecer ayuda, decir cuándo no puedes trabajar y preguntarle a otra persona dónde trabaja.",
+  "slots": [
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres hacer en inglés en tu trabajo?", "options": [
+      {"en": "write emails", "es": "escribir correos", "say": "rait II-meils"},
+      {"en": "have meetings", "es": "tener reuniones", "say": "jav MII-tings"},
+      {"en": "read reports", "es": "leer informes", "say": "riid ri-PORTS"},
+      {"en": "talk to clients", "es": "hablar con clientes", "say": "tok tu KLAI-ents"},
+      {"en": "give presentations", "es": "hacer presentaciones", "say": "guiv pre-sen-TEI-shons"},
+      {"en": "work", "es": "trabajar", "say": "uerk"}
+    ]},
+    {"id": "offwhen", "type": "choice", "ask_es": "¿Cuándo no trabajas?", "options": [
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "on Saturdays", "es": "los sábados", "say": "on SA-ter-deis"},
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "on holidays", "es": "los feriados", "say": "on JA-li-deis"},
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to {goal} in English.", "es": "Quiero {goal} en inglés.", "say": "ai uant tu {goal} in IN-glish"},
+    {"id": "p2", "en": "I can help you.", "es": "Te puedo ayudar.", "say": "ai kan jelp iu"},
+    {"id": "p3", "en": "I can't work {offwhen}.", "es": "No puedo trabajar {offwhen}.", "say": "ai kant uerk {offwhen}"},
+    {"id": "p4", "en": "Where do you work?", "es": "¿Dónde trabajas?", "say": "uer du iu uerk"},
+    {"id": "p5", "en": "Can I help you?", "es": "¿Te puedo ayudar?", "say": "kan ai jelp iu"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero", "say": "ai uant tu", "note_es": "Después va la acción: I want to work."},
+    {"en": "in English", "es": "en inglés", "say": "in IN-glish"},
+    {"en": "I can", "es": "puedo", "say": "ai kan", "note_es": "Después va la acción directa, sin «to»: I can help."},
+    {"en": "help you", "es": "ayudarte", "say": "jelp iu", "note_es": "Help es «ayudar». You es «tú» y también «te»."},
+    {"en": "I can't", "es": "no puedo", "say": "ai kant", "note_es": "Forma corta de I cannot. La t del final es lo que la distingue de can."},
+    {"en": "Where do you", "es": "¿dónde…? (pregunta para ti)", "say": "uer du iu", "note_es": "Where es «dónde». Do you avisa que es una pregunta para ti."}
+  ],
+  "tip": {
+    "id": "questions-do",
+    "title_es": "Para preguntar se agrega do",
+    "text_es": "En español la pregunta y la respuesta usan casi las mismas palabras: «Trabajas en un banco» y «¿Dónde trabajas?». En inglés, para preguntarle algo a otra persona se agrega «do» antes de «you»: «Where do you work». Con can es distinto: solo cambia el orden, y «I can help you» pasa a «Can I help you».",
+    "phrases": ["p4", "p5"]
+  },
+  "sound": {
+    "id": "w",
+    "title_es": "La w de want, where y work",
+    "text_es": "La w suena como una u rápida, pegada a la vocal que sigue. Want se dice «uant», where se dice «uer» y work se dice «uerk». No es una v ni una «gu».",
+    "words": [{"en": "want", "say": "uant"}, {"en": "where", "say": "uer"}, {"en": "work", "say": "uerk"}]
+  },
+  "hunt": [
+    {"en": "help", "es": "ayuda, ayudar", "say": "jelp"},
+    {"en": "English", "es": "inglés", "say": "IN-glish"},
+    {"en": "email", "es": "correo", "say": "II-meil"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "help", "options": ["help", "where", "to"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "want", "options": ["want", "can't", "where"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p1", "keywords": ["want", "english"]},
+    {"id": "q2", "en": "Can you help me?", "es": "¿Me puedes ayudar?", "say": "kan iu jelp mi", "answer": "p2", "keywords": ["can", "help"]},
+    {"id": "q3", "en": "Can you work {offwhen}?", "es": "¿Puedes trabajar {offwhen}?", "say": "kan iu uerk {offwhen}", "answer": "p3", "keywords": ["can't", "work"]}
+  ],
+  "review": [
+    {"lesson": "office-2", "phrase": "p1"},
+    {"lesson": "office-2", "phrase": "p2"},
+    {"lesson": "office-1", "phrase": "p2"}
+  ]
+}
