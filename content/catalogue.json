@@ -1,0 +1,122 @@
+{
+  "format": 1,
+  "about": "Interest catalogue. The site matches the learner's free Spanish text against these keywords (docs/content-spec.md, section 7). Keywords are lower case without accents; a trailing * means 'a word that starts like this'.",
+  "topics": [
+    {
+      "id": "soccer", "kind": "hobby", "name_es": "Fútbol", "emoji": "⚽",
+      "keywords": ["futbol", "fulbol", "furbol", "futbolito", "futbolista*", "baby futbol", "soccer", "football", "pichanga*", "la roja", "seleccion chilena", "colo colo", "colocolo", "champions", "libertadores", "sudamericana", "mundial", "premier league", "la liga", "real madrid", "barca", "messi", "cristiano", "alexis sanchez", "partido*", "gol", "goles", "golazo*", "estadio", "cancha", "hincha*", "arquero", "pelota", "campeonato"]
+    },
+    {
+      "id": "formula1", "kind": "hobby", "name_es": "Fórmula 1", "emoji": "🏎️",
+      "keywords": ["formula 1", "formula1", "formula uno", "formula one", "fromula 1", "la formula", "f1", "f 1", "gran premio", "grand prix", "automovilismo", "monoplaza*", "pole position", "pit stop", "pits", "ferrari", "mclaren", "mc laren", "red bull", "aston martin", "verstappen", "hamilton", "leclerc", "norris", "piastri", "sainz", "fernando alonso", "checo perez", "colapinto", "senna", "schumacher", "carreras de autos", "carreras de formula"]
+    },
+    {
+      "id": "fitness", "kind": "hobby", "name_es": "Deporte y ejercicio", "emoji": "🏃",
+      "keywords": ["deporte*", "ejercicio*", "gimnasio", "gym", "gim", "entren*", "pesas", "crossfit", "correr", "corro", "trot*", "running", "maraton*", "bicicleta", "bici", "ciclis*", "pedale*", "natacion", "nadar", "nado", "piscina", "yoga", "pilates", "tenis", "padel", "basquet*", "basket*", "voleibol", "volley", "voley", "caminar", "caminata*", "trekking", "senderismo", "subir cerros", "zumba", "boxeo", "artes marciales", "karate", "surf", "skate", "ski", "esqui*", "rugby", "handball", "golf", "atletismo"]
+    },
+    {
+      "id": "cooking", "kind": "hobby", "name_es": "Cocina", "emoji": "🍳",
+      "keywords": ["cocin*", "receta*", "hornear", "horneo", "horno", "reposter*", "pasteler*", "queque*", "kuchen", "pan amasado", "asado*", "parrilla*", "comida*", "gastronom*", "empanada*", "postre*", "tortas", "masterchef"]
+    },
+    {
+      "id": "music", "kind": "hobby", "name_es": "Música y baile", "emoji": "🎵",
+      "keywords": ["music*", "cancion*", "cantar", "canto", "cantante*", "guitarra", "piano", "bateria", "violin", "banda*", "concierto*", "recital*", "rock", "pop", "reggaeton", "regueton", "cumbia", "salsa", "jazz", "metal", "rap", "trap", "k pop", "kpop", "spotify", "coro", "karaoke", "bailar", "baile*", "festival*", "lollapalooza", "vinilo*", "dj"]
+    },
+    {
+      "id": "movies-series", "kind": "hobby", "name_es": "Series y películas", "emoji": "🎬",
+      "keywords": ["serie", "series", "pelicula*", "peli", "pelis", "netflix", "cine", "anime", "teleserie*", "telenovela*", "comedia*", "dorama*", "kdrama*", "hbo", "disney plus", "prime video", "streaming", "documental*", "marvel", "star wars", "actor", "actriz", "television", "tele", "tv", "youtube"]
+    },
+    {
+      "id": "video-games", "kind": "hobby", "name_es": "Videojuegos", "emoji": "🎮",
+      "keywords": ["videojuego*", "video juego*", "juegos de video", "gamer", "gaming", "playstation", "play station", "la play", "jugar play", "juego play", "ps4", "ps5", "xbox", "nintendo", "switch", "steam", "fortnite", "minecraft", "fifa", "ea fc", "call of duty", "cod", "lol", "league of legends", "valorant", "gta", "zelda", "mario", "consola*", "pc gamer", "twitch", "esports", "roblox", "juegos online", "jugar en linea"]
+    },
+    {
+      "id": "travel", "kind": "hobby", "name_es": "Viajes", "emoji": "✈️",
+      "keywords": ["viaj*", "vacacion*", "turist*", "conocer paises", "conocer lugares", "mochil*", "avion*", "aeropuerto", "pasaje*", "playa*", "camping", "acampar", "torres del paine", "san pedro de atacama", "extranjero", "europa", "estados unidos", "eeuu", "miami", "disneyland", "disney world", "pasaporte", "crucero*", "road trip", "paseo*"]
+    },
+    {
+      "id": "reading", "kind": "hobby", "name_es": "Libros y lectura", "emoji": "📚",
+      "keywords": ["libro*", "leer", "leyendo", "lectura*", "lector*", "novela*", "cuento*", "poesia", "poema*", "literatura", "comic*", "manga", "mangas", "biblioteca", "kindle", "audiolibro*", "escribir", "escritor*", "club de lectura", "harry potter", "ciencia ficcion"]
+    },
+    {
+      "id": "pets", "kind": "hobby", "name_es": "Mascotas", "emoji": "🐶",
+      "keywords": ["mascota*", "perro*", "perrito*", "perra", "gato*", "gatito*", "gata", "cachorro*", "animal*", "veterinari*", "pajaro*", "loro*", "conejo*", "hamster", "pez", "peces", "acuario", "caballo*", "equitacion", "perrhijo*", "gatuno*", "michi*"]
+    },
+    {
+      "id": "gardening", "kind": "hobby", "name_es": "Jardín y plantas", "emoji": "🌱",
+      "keywords": ["jardin", "jardines", "jardiner*", "planta*", "huerto*", "huerta*", "flor", "flores", "rosas", "suculenta*", "cactus", "arbol*", "regar", "riego", "sembrar", "siembra", "cosecha*", "tomates", "maceta*", "macetero*", "compost*", "invernadero", "parcela", "campo", "cesped", "pasto", "podar", "poda", "bonsai", "orquidea*"]
+    },
+    {
+      "id": "cars", "kind": "hobby", "name_es": "Autos y motos", "emoji": "🚗",
+      "keywords": ["auto", "autos", "automovil*", "moto", "motos", "motocicleta*", "mecanic*", "motor*", "tuerca*", "tuning", "rally", "motogp", "moto gp", "nascar", "camioneta*", "4x4", "jeep", "toyota", "karting", "kart", "drift*", "carrocer*", "motoquer*", "fierrero*"]
+    },
+    {
+      "id": "crafts", "kind": "hobby", "name_es": "Manualidades y tejido", "emoji": "🧶",
+      "keywords": ["manualidad*", "tejer", "tejo", "tejido*", "tejiendo", "crochet", "croche", "palillos", "lana*", "bordar", "bordado*", "coser", "costura*", "maquina de coser", "pintar", "pintura*", "dibuj*", "artesani*", "ceramica", "greda", "madera*", "muebles", "origami", "scrapbook*", "macrame", "bisuteria", "joyeria", "diy", "bricolaje", "amigurumi*", "patchwork", "arte", "acuarela*"]
+    },
+    {
+      "id": "family", "kind": "life", "name_es": "Familia", "emoji": "👪",
+      "keywords": ["familia*", "hijo", "hijos", "hija", "hijas", "niet*", "espos*", "marido", "pareja", "polol*", "mama", "papa", "mis papas", "padres", "madre", "padre", "herman*", "abuel*", "guagua*", "bebe*", "sobrin*", "mis ninos", "mis ninas", "crianza", "embaraz*", "suegr*", "casad*"]
+    },
+    {
+      "id": "daily-life", "kind": "life", "name_es": "Mi día a día", "emoji": "☀️", "fallback": true,
+      "keywords": ["rutina*", "dia a dia", "mi dia", "mi casa", "en la casa", "duena de casa", "dueno de casa", "labores de casa", "quehaceres", "asesora del hogar", "nana", "aseo", "limpieza", "jubilad*", "pensionad*", "cesante", "sin trabajo", "busco trabajo", "buscando trabajo", "descansar", "descanso", "dormir", "amigos", "amigas", "ir de compras", "feria", "iglesia", "tomar once", "vecin*", "barrio", "estudi*", "universidad", "universitari*"]
+    },
+    {
+      "id": "data-science", "kind": "job", "name_es": "Ciencia de datos", "emoji": "📊",
+      "keywords": ["data science", "data sciense", "datascience", "data scientist", "data cientist", "datascientist", "cientifico de datos", "cientifica de datos", "ciencia de datos", "ciencias de datos", "analista de datos", "analisis de datos", "analitica*", "data analyst", "data analytics", "data engineer", "ingeniero de datos", "ingeniera de datos", "machine learning", "aprendizaje automatico", "inteligencia artificial", "ia", "big data", "estadistic*", "python", "phyton", "sql", "power bi", "powerbi", "tableau", "dashboard*", "modelos predictivos", "datos", "data"]
+    },
+    {
+      "id": "programming", "kind": "job", "name_es": "Programación y tecnología", "emoji": "💻",
+      "keywords": ["programador*", "programacion", "programar", "programo", "desarrollador*", "developer", "dev", "software", "informatic*", "computacion", "computador*", "en sistemas", "de sistemas", "codigo", "codear", "backend", "back end", "frontend", "front end", "full stack", "fullstack", "javascript", "java", "react", "web", "desarrollo web", "desarrollo de apps", "aplicaciones moviles", "soporte tecnico", "soporte ti", "area ti", "tecnologia*", "ciberseguridad", "devops", "cloud", "aws", "qa", "tester", "linux", "github", "hacker*", "tech"]
+    },
+    {
+      "id": "office", "kind": "job", "name_es": "Oficina y administración", "emoji": "🗂️",
+      "keywords": ["oficina*", "administra*", "secretari*", "asistente*", "recepcionista", "contab*", "contador*", "finanzas", "financier*", "banco*", "bancari*", "recursos humanos", "rrhh", "rr hh", "excel", "planilla*", "reunion*", "correo*", "email*", "mail", "informes", "gerente*", "jefe*", "jefa", "jefatura", "ejecutiv*", "analista*", "abogad*", "estudio juridico", "ingenier*", "proyectos", "project manager", "logistica", "adquisiciones", "auditor*", "marketing", "publicidad", "comunicaciones", "periodis*", "funcionari*", "municipalidad", "sector publico"]
+    },
+    {
+      "id": "sales", "kind": "job", "name_es": "Ventas y atención de público", "emoji": "🛍️",
+      "keywords": ["venta*", "vendo", "vender", "vendedor*", "atencion al cliente", "atencion de publico", "atencion a publico", "call center", "callcenter", "cajer*", "caja", "tienda*", "retail", "supermercado", "comercio", "cliente", "clientes", "promotor*", "reponedor*", "corredor de propiedades", "corredora de propiedades", "inmobiliari*", "seguros", "farmacia", "mall", "vitrina*", "mostrador"]
+    },
+    {
+      "id": "health", "kind": "job", "name_es": "Salud", "emoji": "🩺",
+      "keywords": ["salud", "enfermer*", "medic*", "doctor", "doctora", "doctores", "hospital*", "clinica*", "consultorio", "cesfam", "posta", "paramedic*", "tens", "kinesiolog*", "kine", "dentista*", "odontolog*", "matron*", "nutricionista*", "nutricion", "psicolog*", "fonoaudiolog*", "terapeuta*", "terapia ocupacional", "paciente*", "cuidador*", "cuido a", "adultos mayores", "farmaceutic*", "urgencia*", "ambulancia", "samu"]
+    },
+    {
+      "id": "teaching", "kind": "job", "name_es": "Educación", "emoji": "🍎",
+      "keywords": ["profesor*", "profe", "profes", "docente*", "docencia", "maestra", "educador*", "parvulari*", "colegio*", "liceo", "escuela*", "jardin infantil", "sala cuna", "alumno*", "alumna*", "hago clases", "dar clases", "doy clases", "clases particulares", "pedagog*", "asistente de aula", "asistente de la educacion", "inspector*", "academic*", "tutor*", "capacita*", "relator*", "psicopedagog*", "educacion diferencial", "ensen*"]
+    },
+    {
+      "id": "trades", "kind": "job", "name_es": "Construcción y oficios", "emoji": "🔧",
+      "keywords": ["construccion", "construir", "constructor*", "obra", "obras", "maestro", "maestros", "albanil*", "electricista*", "electricidad", "gasfiter*", "plomer*", "carpinter*", "soldador*", "soldadura", "soldar", "pintor*", "jornal*", "contratista*", "ceramista*", "instalador*", "mantencion", "mantenimiento", "reparacion*", "reparar", "arreglar", "arreglo*", "herramienta*", "taladro", "operario*", "operador*", "fabrica", "bodega", "bodeguero", "mineria", "minero*", "mina", "faena*", "turnos", "prevencion de riesgos", "prevencionista*", "topograf*", "arquitect*", "guardia*", "seguridad"]
+    },
+    {
+      "id": "driving", "kind": "job", "name_es": "Transporte y reparto", "emoji": "🚚",
+      "keywords": ["chofer*", "conductor*", "camion*", "uber", "didi", "cabify", "taxi*", "colectiv*", "micro", "micros", "bus", "buses", "transporte*", "transportista*", "repart*", "delivery", "rappi", "pedidosya", "pedidos ya", "uber eats", "despacho*", "flete", "fletes", "mudanza*", "furgon*", "ruta*", "licencia profesional", "grua*", "encomienda*", "courier", "mensajer*", "motoboy"]
+    },
+    {
+      "id": "hospitality", "kind": "job", "name_es": "Restaurantes, hoteles y turismo", "emoji": "🍽️",
+      "keywords": ["restaurant*", "restoran*", "garzon*", "mesero*", "mesera", "chef", "cocinero*", "cocinera", "ayudante de cocina", "barista", "bartender", "barman", "bar", "cafeteria*", "hotel*", "hostal*", "hosteria", "recepcion", "turismo", "guia turistico", "guia turistica", "guia de turismo", "tour*", "agencia de viajes", "cabanas", "airbnb", "eventos", "banqueter*", "catering", "propina*", "fuente de soda", "sangucheria", "food truck", "foodtruck", "lodge"]
+    },
+    {
+      "id": "business", "kind": "job", "name_es": "Mi negocio", "emoji": "💼",
+      "keywords": ["negocio*", "emprend*", "pyme*", "mipyme", "microempresa*", "empresari*", "mi empresa", "mi propia empresa", "trabajo independiente", "independiente", "por mi cuenta", "cuenta propia", "comerciante*", "almacen", "mi local", "local comercial", "mi tienda", "freelance*", "boleta de honorarios", "socio*", "startup*", "feriante*", "feria libre", "importador*", "exporta*", "franquicia*"]
+    }
+  ],
+  "tests": [
+    {"text": "Me gusta la Fórmula 1 y soy data scientist", "expect": ["formula1", "data-science"]},
+    {"text": "me interesa la formula uno y ser cientifico de datos", "expect": ["formula1", "data-science"]},
+    {"text": "veo F1 los domingos", "expect": ["formula1"]},
+    {"text": "Trabajo en una oficina, me gusta el fútbol y veo la Champions en la semana. Los domingos cocino para la familia", "expect": ["soccer", "office", "cooking", "family"]},
+    {"text": "Soy jubilado, me gusta el jardín y estar con mis nietos", "expect": ["daily-life", "gardening", "family"]},
+    {"text": "soy enfermera y me gusta tejer", "expect": ["health", "crafts"]},
+    {"text": "Manejo un camión", "expect": ["driving"]},
+    {"text": "Soy dueña de casa", "expect": ["daily-life"]},
+    {"text": "juego play y veo anime", "expect": ["video-games", "movies-series"]},
+    {"text": "tengo un almacén y vendo abarrotes", "expect": ["business", "sales"]},
+    {"text": "programo en python", "expect": ["programming", "data-science"]},
+    {"text": "esto es para ti y para mí", "expect": []},
+    {"text": "me gusta la astronomía", "expect": []},
+    {"text": "quiero aprender inglés para mi trabajo", "expect": []}
+  ]
+}
