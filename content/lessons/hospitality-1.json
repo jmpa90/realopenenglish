@@ -1,0 +1,90 @@
+{
+  "format": 2,
+  "id": "hospitality-1",
+  "topic": "hospitality",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi trabajo en gastronomía y turismo",
+  "goal_es": "Vas a poder decir en inglés a qué te dedicas, dónde trabajas, en qué horario y qué te gusta de tu trabajo.",
+  "slots": [
+    {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu trabajo hoy?", "options": [
+      {"en": "a server", "es": "garzón o garzona", "say": "a SER-ver"},
+      {"en": "a cook", "es": "cocinero/a", "say": "a kuk"},
+      {"en": "a chef", "es": "chef", "say": "a shef"},
+      {"en": "a barista", "es": "barista", "say": "a ba-RIS-ta"},
+      {"en": "a bartender", "es": "barman o bartender", "say": "a BAR-ten-der"},
+      {"en": "a receptionist", "es": "recepcionista", "say": "a ri-SEP-sho-nist"},
+      {"en": "a housekeeper", "es": "camarero/a de habitaciones", "say": "a JAUS-ki-per"},
+      {"en": "a tour guide", "es": "guía de turismo", "say": "a tur gaid"}
+    ]},
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
+      {"en": "at a restaurant", "es": "en un restaurante", "say": "at a RES-ta-rant"},
+      {"en": "at a cafe", "es": "en una cafetería", "say": "at a ka-FEI"},
+      {"en": "at a hotel", "es": "en un hotel", "say": "at a jou-TEL"},
+      {"en": "at a bar", "es": "en un bar", "say": "at a bar"},
+      {"en": "at a hostel", "es": "en un hostal", "say": "at a JAS-tel"},
+      {"en": "in tourism", "es": "en turismo", "say": "in TU-ri-sem"},
+      {"en": "in catering", "es": "en banquetería", "say": "in KEI-te-ring"}
+    ]},
+    {"id": "shift", "type": "choice", "ask_es": "¿En qué horario trabajas?", "options": [
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "split shifts", "es": "en turno cortado", "say": "split shifts"}
+    ]},
+    {"id": "like", "type": "choice", "ask_es": "¿Qué te gusta más?", "options": [
+      {"en": "meeting people", "es": "conocer gente", "say": "MII-ting PII-pol"},
+      {"en": "cooking", "es": "cocinar", "say": "KU-king"},
+      {"en": "making coffee", "es": "preparar café", "say": "MEI-king KO-fi"},
+      {"en": "my team", "es": "mi equipo", "say": "mai tiim"},
+      {"en": "my job", "es": "mi trabajo", "say": "mai yab"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm {role}.", "es": "Soy {role}.", "say": "aim {role}"},
+    {"id": "p2", "en": "I work {where}.", "es": "Trabajo {where}.", "say": "ai uerk {where}"},
+    {"id": "p3", "en": "I work {shift}.", "es": "Trabajo {shift}.", "say": "ai uerk {shift}"},
+    {"id": "p4", "en": "I like {like}.", "es": "Me gusta {like}.", "say": "ai laik {like}"},
+    {"id": "p5", "en": "I'm on my feet all day.", "es": "Paso todo el día de pie.", "say": "aim on mai fiit ol dei"}
+  ],
+  "words": [
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
+    {"en": "I work", "es": "trabajo", "say": "ai uerk"},
+    {"en": "I like", "es": "me gusta", "say": "ai laik"},
+    {"en": "on", "es": "en, sobre", "say": "on"},
+    {"en": "my feet", "es": "mis pies", "say": "mai fiit", "note_es": "On my feet es estar de pie. Un solo pie es foot."},
+    {"en": "all day", "es": "todo el día", "say": "ol dei"}
+  ],
+  "tip": {
+    "id": "i-like",
+    "title_es": "I like: «me gusta», pero al revés",
+    "text_es": "En español decimos «Me gusta cocinar»: lo que gusta va al final y la persona no aparece como «yo». En inglés se parte por la persona: «I like cooking», «I like my job». No lleva «me»: nunca se dice «Me like».",
+    "phrases": ["p4"]
+  },
+  "sound": {
+    "id": "long-i",
+    "title_es": "Feet lleva una i larga",
+    "text_es": "El inglés tiene una i larga y una i corta. La de feet es larga: estira la boca como al sonreír y alarga el sonido, «fiit». Si la dices corta, suena a otra palabra. Lo mismo pasa en meeting, «MII-ting».",
+    "words": [{"en": "feet", "say": "fiit"}, {"en": "meeting", "say": "MII-ting"}]
+  },
+  "hunt": [
+    {"en": "restaurant", "es": "restaurante", "say": "RES-ta-rant"},
+    {"en": "hotel", "es": "hotel", "say": "jou-TEL"},
+    {"en": "table for two", "es": "mesa para dos", "say": "TEI-bol for tu", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "feet", "options": ["feet", "like", "work"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du", "answer": "p1", "keywords": ["i'm"]},
+    {"id": "q2", "en": "Where do you work?", "es": "¿Dónde trabajas?", "say": "uer du iu uerk", "answer": "p2", "keywords": ["work"]},
+    {"id": "q3", "en": "When do you work?", "es": "¿Cuándo trabajas?", "say": "uen du iu uerk", "answer": "p3", "keywords": ["work"]}
+  ]
+}

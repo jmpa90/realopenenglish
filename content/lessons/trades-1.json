@@ -1,0 +1,95 @@
+{
+  "format": 2,
+  "id": "trades-1",
+  "topic": "trades",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi oficio",
+  "goal_es": "Vas a poder decir en inglés cuál es tu oficio, qué haces, dónde trabajas y con quién.",
+  "slots": [
+    {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu oficio?", "options": [
+      {"en": "a construction worker", "es": "maestro/a de la construcción", "say": "a kon-STRAK-shon UER-ker"},
+      {"en": "an electrician", "es": "electricista", "say": "an i-lek-TRI-shan"},
+      {"en": "a plumber", "es": "gasfíter", "say": "a PLA-mer"},
+      {"en": "a carpenter", "es": "carpintero/a", "say": "a KAR-pen-ter"},
+      {"en": "a welder", "es": "soldador/a", "say": "a UEL-der"},
+      {"en": "a painter", "es": "pintor/a", "say": "a PEIN-ter"},
+      {"en": "a handyman", "es": "maestro/a (hago de todo)", "say": "a JAN-di-man"},
+      {"en": "a miner", "es": "minero/a", "say": "a MAI-ner"}
+    ]},
+    {"id": "task", "type": "choice", "ask_es": "¿Qué haces en tu trabajo?", "options": [
+      {"en": "build houses", "es": "construyo casas", "say": "bild JAU-sis"},
+      {"en": "fix houses", "es": "arreglo casas", "say": "fiks JAU-sis"},
+      {"en": "fix pipes", "es": "arreglo cañerías", "say": "fiks paips"},
+      {"en": "do electrical work", "es": "hago trabajos eléctricos", "say": "du i-LEK-tri-kal uerk"},
+      {"en": "make furniture", "es": "hago muebles", "say": "meik FER-ni-cher"},
+      {"en": "weld metal", "es": "sueldo metal", "say": "ueld ME-tal"},
+      {"en": "paint houses", "es": "pinto casas", "say": "peint JAU-sis"},
+      {"en": "operate machines", "es": "opero máquinas", "say": "A-pe-reit ma-SHIINS"}
+    ]},
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
+      {"en": "in construction", "es": "en la construcción", "say": "in kon-STRAK-shon"},
+      {"en": "at a company", "es": "en una empresa", "say": "at a KAM-pa-ni"},
+      {"en": "on my own", "es": "por mi cuenta", "say": "on mai oun"},
+      {"en": "in people's homes", "es": "en casas particulares", "say": "in PII-pols joums"},
+      {"en": "at a mine", "es": "en una mina", "say": "at a main"},
+      {"en": "at a workshop", "es": "en un taller", "say": "at a UERK-shap"},
+      {"en": "at a factory", "es": "en una fábrica", "say": "at a FAK-to-ri"}
+    ]},
+    {"id": "who", "type": "choice", "ask_es": "¿Con quién trabajas?", "options": [
+      {"en": "with my team", "es": "con mi equipo", "say": "uiz mai tiim"},
+      {"en": "with a helper", "es": "con un ayudante", "say": "uiz a JEL-per"},
+      {"en": "with my brother", "es": "con mi hermano", "say": "uiz mai BRA-der"},
+      {"en": "with my dad", "es": "con mi papá", "say": "uiz mai dad"},
+      {"en": "with my son", "es": "con mi hijo", "say": "uiz mai san"},
+      {"en": "with a partner", "es": "con un socio", "say": "uiz a PART-ner"},
+      {"en": "alone", "es": "solo/a", "say": "a-LOUN"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm {role}.", "es": "Soy {role}.", "say": "aim {role}"},
+    {"id": "p2", "en": "I {task}.", "es": "{task}.", "say": "ai {task}"},
+    {"id": "p3", "en": "I work {where}.", "es": "Trabajo {where}.", "say": "ai uerk {where}"},
+    {"id": "p4", "en": "I work {who}.", "es": "Trabajo {who}.", "say": "ai uerk {who}"},
+    {"id": "p5", "en": "I work with my hands every day.", "es": "Trabajo con las manos todos los días.", "say": "ai uerk uiz mai jands EV-ri dei"}
+  ],
+  "words": [
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
+    {"en": "I work", "es": "trabajo", "say": "ai uerk"},
+    {"en": "with", "es": "con", "say": "uiz"},
+    {"en": "my", "es": "mi, mis", "say": "mai"},
+    {"en": "hands", "es": "manos", "say": "jands"},
+    {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+  ],
+  "tip": {
+    "id": "a-with-jobs",
+    "title_es": "El oficio lleva «a» o «an» adelante",
+    "text_es": "En español decimos «Soy carpintero», sin nada antes. En inglés, el oficio lleva «a» adelante: «I'm a carpenter», «I'm a plumber». Si la palabra empieza con sonido de vocal, se usa «an»: «I'm an electrician».",
+    "phrases": ["p1"]
+  },
+  "sound": {
+    "id": "h",
+    "title_es": "La h de hands sí suena",
+    "text_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave. Hands suena «jands», no «ands». Lo mismo pasa en houses, que suena «JAU-sis».",
+    "words": [{"en": "hands", "say": "jands"}, {"en": "houses", "say": "JAU-sis"}]
+  },
+  "hunt": [
+    {"en": "build", "es": "construir", "say": "bild"},
+    {"en": "fix", "es": "arreglar, reparar", "say": "fiks"},
+    {"en": "safety first", "es": "la seguridad primero", "say": "SEIF-ti ferst", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "hands", "options": ["hands", "every", "with"]},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du", "answer": "p1", "keywords": ["i'm"]},
+    {"id": "q2", "en": "Where do you work?", "es": "¿Dónde trabajas?", "say": "uer du iu uerk", "answer": "p3", "keywords": ["work"]},
+    {"id": "q3", "en": "Who do you work with?", "es": "¿Con quién trabajas?", "say": "ju du iu uerk uiz", "answer": "p4", "keywords": ["work"]}
+  ]
+}

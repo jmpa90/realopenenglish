@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "sales-1",
+  "topic": "sales",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi trabajo con clientes",
+  "goal_es": "Vas a poder decir en inglés que trabajas con clientes, cuál es tu cargo, dónde trabajas, qué vendes y qué te gusta.",
+  "slots": [
+    {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu trabajo hoy?", "options": [
+      {"en": "a salesperson", "es": "vendedor/a", "say": "a SEILS-per-son"},
+      {"en": "a cashier", "es": "cajero/a", "say": "a ka-SHIR"},
+      {"en": "a sales rep", "es": "ejecutivo/a de ventas", "say": "a seils rep"},
+      {"en": "a call-center agent", "es": "ejecutivo/a de call center", "say": "a kol-SEN-ter EI-yent"},
+      {"en": "a store manager", "es": "jefe/a de tienda", "say": "a stor MA-ni-yer"},
+      {"en": "a supervisor", "es": "supervisor/a", "say": "a SU-per-vai-ser"},
+      {"en": "a realtor", "es": "corredor/a de propiedades", "say": "a RIIL-ter"},
+      {"en": "a stocker", "es": "reponedor/a", "say": "a STA-ker"}
+    ]},
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
+      {"en": "at a store", "es": "en una tienda", "say": "at a stor"},
+      {"en": "at a supermarket", "es": "en un supermercado", "say": "at a SU-per-mar-ket"},
+      {"en": "at the mall", "es": "en el mall", "say": "at de mol"},
+      {"en": "at a pharmacy", "es": "en una farmacia", "say": "at a FAR-ma-si"},
+      {"en": "in customer service", "es": "en atención al cliente", "say": "in KAS-to-mer SER-vis"},
+      {"en": "at a dealership", "es": "en una automotora", "say": "at a DII-ler-ship"},
+      {"en": "at an office", "es": "en una oficina", "say": "at an O-fis"},
+      {"en": "from home", "es": "desde mi casa", "say": "from joum"}
+    ]},
+    {"id": "product", "type": "choice", "ask_es": "¿Qué vendes, o qué se vende donde trabajas?", "options": [
+      {"en": "clothes", "es": "ropa", "say": "klous"},
+      {"en": "shoes", "es": "zapatos", "say": "shus"},
+      {"en": "food", "es": "alimentos", "say": "fud"},
+      {"en": "phones", "es": "celulares", "say": "founs"},
+      {"en": "cars", "es": "autos", "say": "kars"},
+      {"en": "insurance", "es": "seguros", "say": "in-SHUR-ans"},
+      {"en": "houses", "es": "casas", "say": "JAU-sis"},
+      {"en": "everything", "es": "de todo", "say": "EV-ri-zing"}
+    ]},
+    {"id": "like", "type": "choice", "ask_es": "¿Qué te gusta más?", "options": [
+      {"en": "talking to people", "es": "conversar con la gente", "say": "TO-king tu PII-pol"},
+      {"en": "helping people", "es": "ayudar a la gente", "say": "JEL-ping PII-pol"},
+      {"en": "selling", "es": "vender", "say": "SE-ling"},
+      {"en": "my team", "es": "mi equipo", "say": "mai tiim"},
+      {"en": "my job", "es": "mi trabajo", "say": "mai yab"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I work with customers.", "es": "Trabajo con clientes.", "say": "ai uerk uiz KAS-to-mers"},
+    {"id": "p2", "en": "I'm {role}.", "es": "Soy {role}.", "say": "aim {role}"},
+    {"id": "p3", "en": "I work {where}.", "es": "Trabajo {where}.", "say": "ai uerk {where}"},
+    {"id": "p4", "en": "I sell {product}.", "es": "Vendo {product}.", "say": "ai sel {product}"},
+    {"id": "p5", "en": "I like {like}.", "es": "Me gusta {like}.", "say": "ai laik {like}"}
+  ],
+  "words": [
+    {"en": "I work", "es": "trabajo", "say": "ai uerk"},
+    {"en": "with", "es": "con", "say": "uiz"},
+    {"en": "customers", "es": "clientes", "say": "KAS-to-mers", "note_es": "Es la gente que atiendes o que te compra. Uno solo es a customer."},
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
+    {"en": "I sell", "es": "vendo", "say": "ai sel"},
+    {"en": "I like", "es": "me gusta", "say": "ai laik"}
+  ],
+  "tip": {
+    "id": "a-with-jobs",
+    "title_es": "El cargo lleva una «a» adelante",
+    "text_es": "En español decimos «Soy cajera», sin nada antes. En inglés, el trabajo de una persona lleva «a» adelante: «I'm a cashier», «I'm a salesperson». Sin esa «a» la frase suena incompleta.",
+    "phrases": ["p2"]
+  },
+  "sound": {
+    "id": "w",
+    "title_es": "Work y with empiezan con una u rápida",
+    "text_es": "La w en inglés suena como una u corta, pegada a la vocal que sigue. Work se dice «uerk» y with se dice «uiz». No es una v ni una «gu».",
+    "words": [{"en": "work", "say": "uerk"}, {"en": "with", "say": "uiz"}]
+  },
+  "hunt": [
+    {"en": "customer", "es": "cliente", "say": "KAS-to-mer"},
+    {"en": "sale", "es": "venta; en una vitrina, liquidación", "say": "seil"},
+    {"en": "customer service", "es": "atención al cliente", "say": "KAS-to-mer SER-vis"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "work", "options": ["work", "with", "customers"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "with", "options": ["with", "sell", "like"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du", "answer": "p2", "keywords": ["i'm"]},
+    {"id": "q2", "en": "Where do you work?", "es": "¿Dónde trabajas?", "say": "uer du iu uerk", "answer": "p3", "keywords": ["work"]},
+    {"id": "q3", "en": "What do you sell?", "es": "¿Qué vendes?", "say": "uat du iu sel", "answer": "p4", "keywords": ["sell"]}
+  ]
+}

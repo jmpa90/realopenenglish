@@ -1,0 +1,78 @@
+{
+  "format": 2,
+  "id": "health-3",
+  "topic": "health",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Ayudar en inglés",
+  "goal_es": "Vas a poder presentarte a una persona en inglés, ofrecerle ayuda, preguntarle cómo está y decir qué quieres lograr.",
+  "slots": [
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
+      {"en": "speak English", "es": "hablar inglés", "say": "spiik IN-glish"},
+      {"en": "help more people", "es": "ayudar a más gente", "say": "jelp mor PII-pol"},
+      {"en": "study more", "es": "estudiar más", "say": "STA-di mor"},
+      {"en": "work abroad", "es": "trabajar en el extranjero", "say": "uerk a-BROD"},
+      {"en": "learn more", "es": "aprender más", "say": "lern mor"}
+    ]},
+    {"id": "offer", "type": "choice", "ask_es": "¿Qué le ofreces más seguido a una persona?", "options": [
+      {"en": "help", "es": "ayuda", "say": "jelp"},
+      {"en": "anything", "es": "algo", "say": "E-ni-zing"},
+      {"en": "water", "es": "agua", "say": "UO-ter"},
+      {"en": "a doctor", "es": "un médico", "say": "a DAK-ter"},
+      {"en": "a chair", "es": "una silla", "say": "a cher"},
+      {"en": "a blanket", "es": "una frazada", "say": "a BLAN-ket"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Hello, I'm {name}.", "es": "Hola, soy {name}.", "say": "je-LOU aim {name}"},
+    {"id": "p2", "en": "I can help you.", "es": "Te puedo ayudar.", "say": "ai kan jelp iu"},
+    {"id": "p3", "en": "I want to {goal}.", "es": "Quiero {goal}.", "say": "ai uant tu {goal}"},
+    {"id": "p4", "en": "Do you need {offer}?", "es": "¿Necesitas {offer}?", "say": "du iu niid {offer}"},
+    {"id": "p5", "en": "Are you okay?", "es": "¿Estás bien?", "say": "ar iu ou-KEI"}
+  ],
+  "words": [
+    {"en": "Hello", "es": "hola", "say": "je-LOU"},
+    {"en": "I can", "es": "puedo", "say": "ai kan"},
+    {"en": "help you", "es": "ayudarte", "say": "jelp iu"},
+    {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},
+    {"en": "Do you", "es": "así empieza una pregunta a otra persona", "say": "du iu"},
+    {"en": "need", "es": "necesitar", "say": "niid"},
+    {"en": "Are you", "es": "¿estás…?, ¿eres…?", "say": "ar iu"},
+    {"en": "okay", "es": "bien", "say": "ou-KEI", "note_es": "También se escribe OK. Sirve para preguntar y para responder."}
+  ],
+  "tip": {
+    "id": "questions-do",
+    "title_es": "Las preguntas empiezan con Do you",
+    "text_es": "En español una pregunta se nota por el tono: «¿Necesitas ayuda?». En inglés se pone Do you al principio: «Do you need help». Do no se traduce: solo avisa que viene una pregunta.",
+    "phrases": ["p4"]
+  },
+  "sound": {
+    "id": "h",
+    "title_es": "La h de hello sí suena",
+    "text_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave. Hello suena «je-LOU» y help suena «jelp». Si no la dices, cuesta entenderte.",
+    "words": [{"en": "Hello", "say": "je-LOU"}, {"en": "help", "say": "jelp"}]
+  },
+  "hunt": [
+    {"en": "help", "es": "ayuda, ayudar", "say": "jelp"},
+    {"en": "okay", "es": "bien, de acuerdo", "say": "ou-KEI"},
+    {"en": "take a seat", "es": "toma asiento", "say": "teik a siit", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "can", "options": ["can", "hello", "to"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Can you help me?", "es": "¿Me puedes ayudar?", "say": "kan iu jelp mi", "answer": "p2", "keywords": ["can", "help"]},
+    {"id": "q2", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p3", "keywords": ["want"]},
+    {"id": "q3", "en": "What's your name?", "es": "¿Cómo te llamas?", "say": "uats ior neim", "answer": "p1", "keywords": ["i'm"]}
+  ],
+  "review": [
+    {"lesson": "health-1", "phrase": "p1"},
+    {"lesson": "health-2", "phrase": "p1"}
+  ]
+}
