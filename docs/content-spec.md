@@ -523,6 +523,15 @@ with new content. A row adds to the rows above it.
 | 10 | Preguntas del pasado | *Did you…?*, *I didn't* | | a question with *Did*; a *didn't* |
 | 11 | Lo que viene | *I'm going to*; *tomorrow, this weekend* | *We're* | 2 phrases with *going to* |
 | 12 | Checkpoint, "mi semana" | nothing | | |
+| 13–16 | Unit 3, "Conversemos de verdad" (`docs/course-plan.md`) | *Yes, I do / No, I don't*, *Do you…? Where / Who / What … do you…?*, *them*, reactions (*Me too. That's nice. Really?*), repair (*Sorry? Slowly, please.*) | *Yes, No, Me, That's, Really, Sorry* | a question the learner asks (up to three, also in the core) |
+
+From unit 3 a session belongs to a strand: 13 and 15 the topic strand (hobbies and jobs), 14 and 16 the life strand
+(`family`); `daily-life` writes both. A lesson counts only on the sessions 1 to 12 its learner walked (for a
+three-session topic, its own 1 to 3 and `daily-life` 4 to 12) and on earlier lessons of its own strand; its review
+names only those. A reaction (a phrase opening *Me, That's, Really*) is `p4` or `p5`. A question phrase may carry
+`reply`, `{en, es, say}`: the short answer the page gives in "Tu repaso" and the tutor may say in English; taught
+words plus at most two new ones. Unit-3 tips: `short-answers`, `wh-do`, `them`, `reactions`, `repair`, and also
+`questions-do`, `and-you`, `too`, `we`. No checkpoint files from unit 3: the page builds Tu repaso and Tu minuto.
 
 Rules that hold across the table:
 
