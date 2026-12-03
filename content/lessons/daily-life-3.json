@@ -23,7 +23,8 @@
       {"en": "swim", "es": "nadar", "say": "suim"},
       {"en": "drive", "es": "manejar", "say": "draiv"},
       {"en": "cook", "es": "cocinar", "say": "kuk"},
-      {"en": "draw", "es": "dibujar", "say": "dro"}
+      {"en": "draw", "es": "dibujar", "say": "dro"},
+      {"en": "play the guitar", "es": "tocar guitarra", "say": "plei de gui-TAR"}
     ]}
   ],
   "phrases": [

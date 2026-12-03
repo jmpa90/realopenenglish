@@ -20,13 +20,14 @@
       {"en": "smoke", "es": "fumo", "say": "smouk"},
       {"en": "watch TV", "es": "veo televisión", "say": "uach ti-VII"},
       {"en": "eat meat", "es": "como carne", "say": "iit miit"},
-      {"en": "drink coffee", "es": "tomo café", "say": "drink KO-fi"}
+      {"en": "drink coffee", "es": "tomo café", "say": "drink KO-fi"},
+      {"en": "run", "es": "corro", "say": "ran"}
     ]},
     {"id": "lifeq", "type": "choice", "ask_es": "¿Cómo es tu vida de todos los días?", "options": [
       {"en": "quiet", "es": "tranquila", "say": "KUAI-et"},
       {"en": "busy", "es": "agitada", "say": "BI-si"},
       {"en": "simple", "es": "sencilla", "say": "SIM-pol"},
-      {"en": "good", "es": "buena", "say": "gud"},
+      {"en": "happy", "es": "feliz", "say": "JA-pi"},
       {"en": "normal", "es": "normal", "say": "NOR-mal"}
     ]},
     {"id": "drink", "type": "choice", "ask_es": "¿Qué tomas en la mañana?", "options": [
