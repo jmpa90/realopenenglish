@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Bandana</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 152Q120 184 174 152L172 168L124 216Q120 220 116 216L68 168Z" fill="#ffc94d"/>
+<g fill="#fffaf2" stroke="none">
+<circle cx="100" cy="184" r="4"/><circle cx="120" cy="192" r="4"/><circle cx="140" cy="184" r="4"/><circle cx="120" cy="208" r="3.5"/><circle cx="84" cy="170" r="3.5"/><circle cx="156" cy="170" r="3.5"/>
+</g>
+</g>
+</svg>

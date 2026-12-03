@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Collar with bell</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M72 160Q120 188 168 160L170 170Q120 200 70 170Z" fill="#e2512f"/>
+<circle cx="120" cy="196" r="11" fill="#ffc94d"/>
+<path d="M111 196h18M120 199v4" stroke-width="3"/>
+</g>
+</svg>
