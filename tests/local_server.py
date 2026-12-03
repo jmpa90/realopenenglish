@@ -24,7 +24,7 @@ cfg = app.Config(f'http://localhost:{PORT}', 'k' * 40, 'cid' if GOOGLE else '', 
                  auth_url=f'http://localhost:{GPORT}/auth', token_url=f'http://localhost:{GPORT}/token',
                  userinfo_url=f'http://localhost:{GPORT}/userinfo')
 WHO = {'sub': 'g-1', 'given_name': 'Cata', 'email': 'c@example.com', 'email_verified': True}
-TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8'}
+TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8'}
 
 
 def index_json():
@@ -53,7 +53,7 @@ class Edge(BaseHTTPRequestHandler):
         body = None
         if rel == 'content/index.json':
             body = index_json()
-        elif rel == 'index.html' or rel.startswith(('js/', 'content/')):
+        elif rel == 'index.html' or rel.startswith(('js/', 'content/', 'intro/')):
             f = (ROOT / rel).resolve()
             if ROOT in f.parents and f.is_file():
                 body = f.read_bytes()
