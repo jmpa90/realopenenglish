@@ -50,7 +50,6 @@
     {"en": "now", "es": "ahora, ya", "say": "nau"},
     {"en": "at night", "es": "en la noche", "say": "at nait"},
     {"en": "How many", "es": "¿cuántos?, ¿cuántas?", "say": "jau ME-ni"},
-    {"en": "pets", "es": "mascotas", "say": "pets"},
     {"en": "Where", "es": "¿dónde?", "say": "uer"}
   ],
   "tip": {
@@ -79,7 +78,7 @@
     {"type": "choose_meaning", "phrase": "p2"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "How many people are in your home?", "es": "¿Cuántas personas hay en tu casa?", "say": "jau ME-ni PII-pol ar in ior joum", "answer": "p1", "keywords": ["there", "us"]},
+    {"id": "q1", "en": "How many of you are at home?", "es": "¿Cuántos son en tu casa?", "say": "jau ME-ni ov iu ar at joum", "answer": "p1", "keywords": ["there", "us"]},
     {"id": "q2", "en": "Where is {petname} at night?", "es": "¿Dónde está {petname} en la noche?", "say": "uer is {petname} at nait", "answer": "p3", "keywords": ["night"]},
     {"id": "q3", "en": "How old is {petname}?", "es": "¿Qué edad tiene {petname}?", "say": "jau ould is {petname}", "answer": "p2", "keywords": ["now"]}
   ],

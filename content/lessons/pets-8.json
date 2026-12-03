@@ -71,7 +71,7 @@
   "dialogue": [
     {"id": "q1", "en": "Where were you?", "es": "¿Dónde estuviste?", "say": "uer uer iu", "answer": "p1", "keywords": ["vet", "was"]},
     {"id": "q2", "en": "How was it?", "es": "¿Cómo fue?", "say": "jau uas it", "answer": "p3", "keywords": ["was"]},
-    {"id": "q3", "en": "How were you?", "es": "¿Cómo estabas tú?", "say": "jau uer iu", "answer": "p2", "keywords": ["was"]}
+    {"id": "q3", "en": "Were you nervous?", "es": "¿Estabas [nervioso/a]?", "say": "uer iu NER-vas", "answer": "p2", "keywords": ["was"]}
   ],
   "review": [
     {"lesson": "pets-5", "phrase": "p1"},

@@ -67,7 +67,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "Do you feed {petname} every day?", "es": "¿Le das comida a {petname} todos los días?", "say": "du iu fiid {petname} EV-ri dei", "answer": "p1", "keywords": ["feed"]},
-    {"id": "q2", "en": "What don't you do?", "es": "¿Qué no haces?", "say": "uat dount iu du", "answer": "p2", "keywords": ["don't"]},
+    {"id": "q2", "en": "What don't you do anymore?", "es": "¿Qué ya no haces?", "say": "uat dount iu du e-ni-MOR", "answer": "p2", "keywords": ["don't"]},
     {"id": "q3", "en": "How is life with {petname}?", "es": "¿Cómo es la vida con {petname}?", "say": "jau is laif uiz {petname}", "answer": "p3", "keywords": ["it's"]}
   ],
   "review": [

@@ -27,12 +27,12 @@
     ]},
     {"id": "pet", "type": "choice", "ask_es": "¿Qué mascota tienes?", "options": [
       {"en": "a cat", "es": "un gato", "say": "a kat"},
+      {"en": "a cat", "k": "a female cat", "es": "una gata", "say": "a kat"},
       {"en": "two cats", "es": "dos gatos", "say": "tu kats"},
       {"en": "three cats", "es": "tres gatos", "say": "zrii kats"},
       {"en": "a kitten", "es": "un gatito", "say": "a KI-ten"},
       {"en": "a dog", "es": "un perro", "say": "a dog"},
       {"en": "two dogs", "es": "dos perros", "say": "tu dogs"},
-      {"en": "a rabbit", "es": "un conejo", "say": "a RA-bit"},
       {"en": "a bird", "es": "un pájaro", "say": "a berd"}
     ]}
   ],
