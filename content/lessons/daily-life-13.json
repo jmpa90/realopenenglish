@@ -1,0 +1,318 @@
+{
+  "format": 2,
+  "id": "daily-life-13",
+  "topic": "daily-life",
+  "lesson": 13,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Y a ti te gusta?",
+  "goal_es": "Vas a poder responder que sí o que no, decir por qué te gusta algo, y devolverle la pregunta a otra persona.",
+  "slots": [
+    {
+      "id": "like",
+      "type": "choice",
+      "ask_es": "¿Cuál de estas cosas te gusta mucho?",
+      "options": [
+        {
+          "en": "music",
+          "es": "la música",
+          "say": "MIU-sik"
+        },
+        {
+          "en": "movies",
+          "es": "el cine",
+          "say": "MU-vis"
+        },
+        {
+          "en": "soccer",
+          "es": "el fútbol",
+          "say": "SA-ker"
+        },
+        {
+          "en": "cooking",
+          "es": "cocinar",
+          "say": "KU-king"
+        },
+        {
+          "en": "reading",
+          "es": "leer",
+          "say": "RII-ding"
+        },
+        {
+          "en": "walking",
+          "es": "caminar",
+          "say": "UO-king"
+        },
+        {
+          "en": "dancing",
+          "es": "bailar",
+          "say": "DAN-sing"
+        },
+        {
+          "en": "the beach",
+          "es": "la playa",
+          "say": "de biich"
+        }
+      ]
+    },
+    {
+      "id": "dislike",
+      "type": "choice",
+      "ask_es": "¿Qué cosa no te gusta?",
+      "options": [
+        {
+          "en": "the cold",
+          "es": "el frío",
+          "say": "de kould"
+        },
+        {
+          "en": "the heat",
+          "es": "el calor",
+          "say": "de jiit"
+        },
+        {
+          "en": "noise",
+          "es": "el ruido",
+          "say": "nois"
+        },
+        {
+          "en": "traffic",
+          "es": "el tráfico",
+          "say": "TRA-fik"
+        },
+        {
+          "en": "the rain",
+          "es": "la lluvia",
+          "say": "de rein"
+        },
+        {
+          "en": "spicy food",
+          "es": "la comida picante",
+          "say": "SPAI-si fud"
+        },
+        {
+          "en": "getting up early",
+          "es": "levantarme temprano",
+          "say": "GUE-ting ap ER-li"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "choice",
+      "ask_es": "¿Por qué te gusta?",
+      "options": [
+        {
+          "en": "relaxing",
+          "es": "relajante",
+          "say": "ri-LAK-sing"
+        },
+        {
+          "en": "fun",
+          "es": "entretenido",
+          "say": "fan"
+        },
+        {
+          "en": "interesting",
+          "es": "interesante",
+          "say": "IN-tres-ting"
+        },
+        {
+          "en": "exciting",
+          "es": "emocionante",
+          "say": "ik-SAI-ting"
+        },
+        {
+          "en": "good for me",
+          "es": "bueno para mí",
+          "say": "gud for mi"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Yes, I do. I love {like}.",
+      "es": "Sí. Me encanta {like}.",
+      "say": "ies ai du ai lav {like}"
+    },
+    {
+      "id": "p2",
+      "en": "No, I don't. I don't like {dislike}.",
+      "es": "No. No me gusta {dislike}.",
+      "say": "nou ai dount ai dount laik {dislike}"
+    },
+    {
+      "id": "p3",
+      "en": "And you? Do you like {like}?",
+      "es": "¿Y a ti? ¿Te gusta {like}?",
+      "say": "and iu du iu laik {like}",
+      "reply": {
+        "en": "Yes, I do. Me too.",
+        "es": "Sí. A mí también.",
+        "say": "ies ai du mi tu"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "I like it because it's {why}.",
+      "es": "Me gusta porque es {why}.",
+      "say": "ai laik it bi-KOS its {why}"
+    },
+    {
+      "id": "p5",
+      "en": "Me too.",
+      "es": "Yo también.",
+      "say": "mi tu"
+    }
+  ],
+  "words": [
+    {
+      "en": "Yes, I do",
+      "es": "sí",
+      "say": "ies ai du",
+      "note_es": "A una pregunta con «Do you…?» se responde con el mismo do: «Yes, I do»."
+    },
+    {
+      "en": "I love",
+      "es": "me encanta",
+      "say": "ai lav",
+      "note_es": "Es más fuerte que I like."
+    },
+    {
+      "en": "No, I don't",
+      "es": "no",
+      "say": "nou ai dount",
+      "note_es": "Para decir que no a una pregunta con Do."
+    },
+    {
+      "en": "Me too",
+      "es": "yo también",
+      "say": "mi tu",
+      "note_es": "Se dice cuando a ti te pasa lo mismo que a la otra persona."
+    }
+  ],
+  "tip": {
+    "id": "short-answers",
+    "title_es": "Para decir que sí, se repite el do",
+    "text_es": "En español la pregunta se nota en la voz. En inglés empieza con Do: «Do you like soccer?». Para responder no basta con yes: se repite el do, «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?».",
+    "phrases": [
+      "p1",
+      "p3"
+    ]
+  },
+  "sound": {
+    "id": "silent-e",
+    "title_es": "La e del final de love no suena",
+    "text_es": "Love se escribe con e al final, pero no se dice: es «lav». Lo mismo pasa con like: «laik». Termina la palabra en la consonante, sin agregar una e.",
+    "words": [
+      {
+        "en": "love",
+        "say": "lav"
+      },
+      {
+        "en": "like",
+        "say": "laik"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "Me too",
+      "es": "yo también",
+      "say": "mi tu"
+    },
+    {
+      "en": "love",
+      "es": "me encanta",
+      "say": "lav"
+    },
+    {
+      "en": "how about you",
+      "es": "¿y tú?",
+      "say": "jau a-BAUT iu",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "because",
+      "options": [
+        "because",
+        "love",
+        "too"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Do you like {like}?",
+      "es": "¿Te gusta {like}?",
+      "say": "du iu laik {like}",
+      "answer": "p1",
+      "keywords": [
+        "yes",
+        "love"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Do you like {dislike}?",
+      "es": "¿Te gusta {dislike}?",
+      "say": "du iu laik {dislike}",
+      "answer": "p2",
+      "keywords": [
+        "no",
+        "don't"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Why do you like {like}?",
+      "es": "¿Por qué te gusta {like}?",
+      "say": "uai du iu laik {like}",
+      "answer": "p4",
+      "keywords": [
+        "because"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-1",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "daily-life-4",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-5",
+      "phrase": "p1"
+    }
+  ]
+}

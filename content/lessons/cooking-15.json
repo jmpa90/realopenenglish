@@ -1,0 +1,275 @@
+{
+  "format": 2,
+  "id": "cooking-15",
+  "topic": "cooking",
+  "lesson": 15,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Dónde compras?",
+  "goal_es": "Vas a poder preguntar dónde compra otra persona las verduras, decir dónde las compras tú y cuándo vas a comprar, y pedir que te hablen más lento.",
+  "slots": [
+    {
+      "id": "shop",
+      "type": "choice",
+      "ask_es": "¿Dónde compras las verduras?",
+      "options": [
+        {
+          "en": "at the market",
+          "es": "en la feria",
+          "say": "at de MAR-ket"
+        },
+        {
+          "en": "at the supermarket",
+          "es": "en el supermercado",
+          "say": "at de SU-per-mar-ket"
+        },
+        {
+          "en": "at the store",
+          "es": "en el almacén",
+          "say": "at de stor"
+        },
+        {
+          "en": "online",
+          "es": "por internet",
+          "say": "ON-lain"
+        }
+      ]
+    },
+    {
+      "id": "shopwhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo vas a comprar?",
+      "options": [
+        {
+          "en": "every day",
+          "es": "todos los días",
+          "say": "EV-ri dei"
+        },
+        {
+          "en": "on weekends",
+          "es": "los fines de semana",
+          "say": "on UIIK-ends"
+        },
+        {
+          "en": "on Saturdays",
+          "es": "los sábados",
+          "say": "on SA-ter-deis"
+        },
+        {
+          "en": "on Sundays",
+          "es": "los domingos",
+          "say": "on SAN-deis"
+        },
+        {
+          "en": "every week",
+          "es": "todas las semanas",
+          "say": "EV-ri uiik"
+        },
+        {
+          "en": "sometimes",
+          "es": "a veces",
+          "say": "SAM-taims"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Where do you buy vegetables?",
+      "es": "¿Dónde compras las verduras?",
+      "say": "uer du iu bai VECH-ta-bols",
+      "reply": {
+        "en": "I buy them at the market.",
+        "es": "Las compro en la feria.",
+        "say": "ai bai dem at de MAR-ket"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I buy them {shop}.",
+      "es": "Las compro {shop}.",
+      "say": "ai bai dem {shop}"
+    },
+    {
+      "id": "p3",
+      "en": "Sorry? Slowly, please.",
+      "es": "¿Perdón? Más lento, por favor.",
+      "say": "SA-ri SLOU-li pliis"
+    },
+    {
+      "id": "p4",
+      "en": "I go shopping {shopwhen}.",
+      "es": "Voy a comprar {shopwhen}.",
+      "say": "ai gou SHA-ping {shopwhen}"
+    },
+    {
+      "id": "p5",
+      "en": "Really? Me too.",
+      "es": "¿En serio? Yo también.",
+      "say": "RII-li mi tu"
+    }
+  ],
+  "words": [
+    {
+      "en": "buy",
+      "es": "comprar",
+      "say": "bai"
+    },
+    {
+      "en": "vegetables",
+      "es": "verduras",
+      "say": "VECH-ta-bols",
+      "note_es": "Se dice en tres sílabas: «VECH-ta-bols»."
+    },
+    {
+      "en": "them",
+      "es": "los, las",
+      "say": "dem",
+      "note_es": "Va después de la acción: I buy them es «las compro»."
+    },
+    {
+      "en": "Sorry",
+      "es": "¿perdón?",
+      "say": "SA-ri",
+      "note_es": "Con tono de pregunta sirve para pedir que te repitan."
+    },
+    {
+      "en": "Slowly, please",
+      "es": "más lento, por favor",
+      "say": "SLOU-li pliis"
+    },
+    {
+      "en": "go shopping",
+      "es": "ir a comprar",
+      "say": "gou SHA-ping"
+    },
+    {
+      "en": "Really",
+      "es": "¿en serio?",
+      "say": "RII-li"
+    }
+  ],
+  "tip": {
+    "id": "them",
+    "title_es": "Them va después de la acción",
+    "text_es": "En español decimos «las compro»: primero las, después la acción. En inglés es al revés: «I buy them». Them sirve para los y para las, para personas y para cosas.",
+    "phrases": [
+      "p2"
+    ]
+  },
+  "sound": {
+    "id": "th-d",
+    "title_es": "La th de them y the",
+    "text_es": "Esta th se parece a la d suave de «nada»: la punta de la lengua toca apenas los dientes de arriba. Them suena «dem» y the suena «de». No es una t ni una d fuerte.",
+    "words": [
+      {
+        "en": "them",
+        "say": "dem"
+      },
+      {
+        "en": "the",
+        "say": "de"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "vegetables",
+      "es": "verduras",
+      "say": "VECH-ta-bols"
+    },
+    {
+      "en": "buy",
+      "es": "comprar",
+      "say": "bai"
+    },
+    {
+      "en": "fresh food",
+      "es": "comida fresca",
+      "say": "fresh fud",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "them",
+      "options": [
+        "them",
+        "me",
+        "buy"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where do you buy vegetables?",
+      "es": "¿Dónde compras las verduras?",
+      "say": "uer du iu bai VECH-ta-bols",
+      "answer": "p2",
+      "keywords": [
+        "buy",
+        "them"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you buy at the market?",
+      "es": "¿Qué compras en la feria?",
+      "say": "uat du iu bai at de MAR-ket",
+      "answer": "p3",
+      "keywords": [
+        "sorry",
+        "slowly"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When do you go shopping?",
+      "es": "¿Cuándo vas a comprar?",
+      "say": "uen du iu gou SHA-ping",
+      "answer": "p4",
+      "keywords": [
+        "go",
+        "shopping"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-13",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-13",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-2",
+      "phrase": "p1"
+    }
+  ]
+}
