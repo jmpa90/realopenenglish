@@ -1,0 +1,95 @@
+{
+  "format": 2,
+  "id": "reading-2",
+  "topic": "reading",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo leo yo",
+  "goal_es": "Vas a poder decir en inglés cada cuánto lees, qué no lees, cómo es tu libro favorito y dónde lees siempre.",
+  "slots": [
+    {"id": "often", "type": "choice", "ask_es": "¿Cada cuánto lees?", "options": [
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "every night", "es": "todas las noches", "say": "EV-ri nait"},
+      {"en": "almost every day", "es": "casi todos los días", "say": "OL-moust EV-ri dei"},
+      {"en": "twice a week", "es": "dos veces a la semana", "say": "tuais a uiik"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"}
+    ]},
+    {"id": "nokind", "type": "choice", "ask_es": "¿Qué no lees?", "options": [
+      {"en": "poetry", "es": "poesía", "say": "POU-e-tri"},
+      {"en": "comics", "es": "cómics", "say": "KA-miks"},
+      {"en": "horror books", "es": "libros de terror", "say": "JO-rer buks"},
+      {"en": "self-help books", "es": "libros de autoayuda", "say": "SELF-jelp buks"},
+      {"en": "romance novels", "es": "novelas románticas", "say": "rou-MANS NA-vels"},
+      {"en": "e-books", "es": "libros digitales", "say": "II-buks"},
+      {"en": "the news", "es": "las noticias", "say": "de nus"}
+    ]},
+    {"id": "feel", "type": "choice", "ask_es": "¿Cómo es tu libro favorito?", "options": [
+      {"en": "interesting", "es": "interesante", "say": "IN-tres-ting"},
+      {"en": "funny", "es": "divertido", "say": "FA-ni"},
+      {"en": "sad", "es": "triste", "say": "sad"},
+      {"en": "beautiful", "es": "hermoso", "say": "BIU-ti-ful"},
+      {"en": "long", "es": "largo", "say": "long"},
+      {"en": "short", "es": "corto", "say": "short"},
+      {"en": "easy to read", "es": "fácil de leer", "say": "II-si tu riid"}
+    ]},
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde lees siempre?", "options": [
+      {"en": "in bed", "es": "en la cama", "say": "in bed"},
+      {"en": "at home", "es": "en mi casa", "say": "at joum"},
+      {"en": "outside", "es": "al aire libre", "say": "aut-SAID"},
+      {"en": "on the bus", "es": "en el bus", "say": "on de bas"},
+      {"en": "on the subway", "es": "en el metro", "say": "on de SAB-uei"},
+      {"en": "at the library", "es": "en la biblioteca", "say": "at de LAI-bre-ri"},
+      {"en": "on my phone", "es": "en el celular", "say": "on mai foun"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I read {often}.", "es": "Leo {often}.", "say": "ai riid {often}"},
+    {"id": "p2", "en": "I don't read {nokind}.", "es": "No leo {nokind}.", "say": "ai dount riid {nokind}"},
+    {"id": "p3", "en": "It's {feel}.", "es": "Es {feel}.", "say": "its {feel}"},
+    {"id": "p4", "en": "I always read {where}.", "es": "Siempre leo {where}.", "say": "ai OL-ueis riid {where}"},
+    {"id": "p5", "en": "I'm never bored with a good book.", "es": "Nunca me aburro con un buen libro.", "say": "aim NE-ver bord uiz a gud buk"}
+  ],
+  "words": [
+    {"en": "I don't", "es": "no (hago algo)", "say": "ai dount", "note_es": "Va antes de la acción: I don't read."},
+    {"en": "it's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de it is. Aquí habla de tu libro favorito."},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "I'm never bored", "es": "nunca me aburro", "say": "aim NE-ver bord", "note_es": "I'm es «estoy», never es «nunca» y bored es «aburrido/a»."},
+    {"en": "with", "es": "con", "say": "uiz"},
+    {"en": "a good", "es": "un buen, una buena", "say": "a gud"}
+  ],
+  "tip": {
+    "id": "frequency",
+    "title_es": "Always y never tienen su lugar",
+    "text_es": "En español movemos «siempre» con libertad: «Siempre leo en la cama», «Leo siempre en la cama». En inglés always y never van justo antes de la acción: «I always read in bed». Con «I'm» van después: «I'm never bored». Y never no lleva don't: ya dice que no.",
+    "phrases": ["p4", "p5"]
+  },
+  "sound": {
+    "id": "th-z",
+    "title_es": "La th de with",
+    "text_es": "Para la th de with, pon la punta de la lengua entre los dientes y sopla suave. Se parece a la z que se oye en España en «zapato». Por eso la escribimos «uiz». No es una «t» ni una «s».",
+    "words": [{"en": "with", "say": "uiz"}]
+  },
+  "hunt": [
+    {"en": "good book", "es": "buen libro", "say": "gud buk"},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "best seller", "es": "el más vendido", "say": "best SE-ler", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "it's", "with"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "bored", "options": ["bored", "book", "always"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you read every day?", "es": "¿Lees todos los días?", "say": "du iu riid EV-ri dei", "answer": "p1", "keywords": ["read"]},
+    {"id": "q2", "en": "Is your favorite book long?", "es": "¿Tu libro favorito es largo?", "say": "is ior FEI-vrit buk long", "answer": "p3", "keywords": ["it's"]},
+    {"id": "q3", "en": "Where do you read?", "es": "¿Dónde lees?", "say": "uer du iu riid", "answer": "p4", "keywords": ["always", "read"]}
+  ],
+  "review": [
+    {"lesson": "reading-1", "phrase": "p1"},
+    {"lesson": "reading-1", "phrase": "p2"}
+  ]
+}
