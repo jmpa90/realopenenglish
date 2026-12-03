@@ -19,10 +19,10 @@
   async function start(id) {
     const note = ui.startNote || '';
     ui.startNote = '';
-    const user = U(), { topic, n } = L.lessonParts(id), set = user.set;
+    const user = U(), { topic, n } = L.lessonParts(id), set = user.set, built = L.builtOf(id);
     // A topic may ask one question before its first lesson ("¿Tienes mascota?"); the answer comes back here.
     // What the learner already wrote answers it ("tengo una gata"): the class then shows what it understood.
-    if (App.needsGate(topic)) {
+    if (!built && App.needsGate(topic)) {
       const said = !(ui.noPre || {})[topic] && L.gateFromAbout(topic, user.about);
       const opt = said ? (App.gateOf(topic).options || []).find(o => o.id === said) : null;
       // An animal they speak of in the past ("mi gato se murió") is never read back as theirs: the page says what
@@ -30,7 +30,10 @@
       if (!opt || opt.route) return App.go('gate', { gate: { topic, id, route: opt ? opt.route : null, read: !!opt } });
       user.gates[topic] = said; App.relearn();
     }
-    const lesson = await App.getLesson(id);
+    // Tu repaso and Tu minuto are built from the learner's phrases; one picked up again keeps the phrases it started with.
+    const saved0 = built ? App.readLocal(App.LKEY) : null;
+    const lesson = built ? (saved0 && saved0.id === id && saved0.bl) || await App.builtLesson(id) : await App.getLesson(id);
+    if (built) C.lessons[id] = lesson;
     if (!lesson) return App.go('hoy', { flash: 'Esa clase todavía no está lista. Va a aparecer aquí cuando lo esté.' });
     P = { id, lesson, topic, n, i: 0, known: {}, ext: null, st: {}, missed: 0, cp: { recall: 0, heard: 0 }, review: [], words0: [], items: [], qs: [], ask: [], needG: false, note, pre: {}, conf: [] };
     await App.preload(user.classes.map(c => c.lesson));
@@ -43,13 +46,17 @@
     if (lesson.kind === 'checkpoint') {
       P.items = App.uniqueRefs(lesson.review, 'phrases');
       P.qs = App.uniqueRefs(lesson.dialogue, 'dialogue');
+      // Tu repaso ends with one question the learner asks, and the page answers it (plan 3.1, day 3).
+      P.back = lesson.ask ? App.resolveRef(lesson.ask, 'phrases') : null;
+      if (P.back && !P.back.item.reply) P.back = null;
       if (!P.items.length) return App.go('hoy', { flash: 'Ese repaso usa tus frases de las clases anteriores, y todavía no tienes ninguna guardada.' });
       S.push({ t: 'intro' });
       P.items.forEach((_, k) => S.push({ t: 'recall', r: k, cp: true }));
       S.push({ t: 'listenIntro' });
-      P.items.forEach((_, k) => S.push({ t: 'listen', r: k }));
+      P.items.forEach((_, k) => { if (lesson.built !== 'repaso' || k < 4) S.push({ t: 'listen', r: k }); });   // a review hears four
       P.qs.forEach((_, k) => S.push({ t: 'talk', cq: k }));
-      S.push({ t: 'minute' });
+      if (P.back) S.push({ t: 'askBack' });
+      if (lesson.built !== 'repaso') S.push({ t: 'minute' });
     } else {
       const done = user.classes.some(c => c.lesson === id);
       // A topic that is new to the learner: its earlier words first (spec 7.3).
@@ -122,7 +129,8 @@
     App.go('lesson');
   }
   // Where the class is, kept on the phone at every step, so a reload or the back button loses nothing.
-  const stash = () => App.writeLocal(App.LKEY, { id: P.id, i: P.i, len: P.screens.length, known: P.known, ext: P.ext, cp: P.cp, ask: P.ask, needG: P.needG, pre: P.pre, conf: P.conf, gq: P.gq, ni: P.ni });
+  const stash = () => App.writeLocal(App.LKEY, { id: P.id, i: P.i, len: P.screens.length, known: P.known, ext: P.ext, cp: P.cp, ask: P.ask, needG: P.needG, pre: P.pre, conf: P.conf, gq: P.gq, ni: P.ni,
+    bl: P.lesson.built ? P.lesson : undefined });
   // A question whose answer is said in neutral words (a name the learner skipped) is not asked: «¿Quién es tu
   // artista favorito?» answered with «Me gusta mi música» would put words in their mouth.
   const skippedTalk = s => s.t === 'talk' && s.q != null && L.isSkipped(P.lesson.phrases.find(x => x.id === P.lesson.dialogue[s.q].answer), V());
@@ -352,12 +360,17 @@
         <button class="btn btn-ghost full" data-a="next">Todavía no</button></div>`;
     },
     intro: () => {
-      const l = P.lesson, cp = l.kind === 'checkpoint', mins = cp ? 'Unos diez minutos.' : U().set.pace === 3 ? 'Unos seis minutos.' : 'Unos diez minutos.';
+      const l = P.lesson, cp = l.kind === 'checkpoint', mins = l.built === 'repaso' ? 'Unos cinco minutos.' : cp ? 'Unos diez minutos.' : U().set.pace === 3 ? 'Unos seis minutos.' : 'Unos diez minutos.';
+      // The first class of a week says what the week is for, the moment it may bring, and the honest limit (plan 1).
+      const w = L.whereOf(P.id), m = w.k === 1 && w.u >= 3 && !l.built ? L.MILESTONES.find(x => x.id === L.UNIT_MOMENTS[w.u]) : null;
+      const weekStart = w.k === 1 && w.u >= 3 && !l.built ? `<div class="card warm" id="weekStart"><p><b>Empieza tu semana ${w.u}: «${esc(L.UNIT_NAMES[w.u - 1])}».</b>
+        ${L.UNIT_GOALS[w.u] ? `Vas a aprender a ${esc(L.UNIT_GOALS[w.u])}.` : ''}</p>${m ? `<p class="small">Puede pasarte: «${esc(m.name)}».</p>` : ''}
+        <p class="small soft">Entender inglés rápido viene de oír un poco cada día.</p></div>` : '';
       // A class of three phrases promises those three: the lesson's goal speaks of all five.
       const three = !cp && U().set.pace === 3 ? coreLines() : null;
       const goal = !three ? `<p>${esc(l.goal_es)}</p>` : three.length ? `<p>Hoy vas a aprender a decir en inglés:</p>${three.map(t => (typeof t === 'string' ? `<p><b>«${esc(t)}»</b></p>` : `<p>Y ${t.more === 1 ? 'una frase más' : 'dos frases más'} con lo que me cuentes.</p>`)).join('')}`
         : '<p>Hoy vas a aprender tres frases nuevas en inglés sobre este tema.</p>';
-      return `<div class="step">Tu clase de hoy</div><p class="small soft">${App.topicLabel(P.topic)} · clase ${P.n}</p><h2 class="q">${esc(l.title_es)}</h2>
+      return `<div class="step">Tu clase de hoy</div><p class="small soft">${App.classTag(P.id)}</p><h2 class="q">${esc(l.title_es)}</h2>${weekStart}
         <div class="card" style="margin-top:1rem" id="goal">${goal}<p class="small soft">${mins} Todo se dice en voz alta, y nadie te pone nota.${three ? ' Al final puedes sumar dos frases más, si quieres.' : ''}</p></div>
         ${P.note ? `<div class="notice small">${esc(P.note)}</div>` : ''}${P.why === 'ends' ? '<div class="notice small">Tu tema llega hasta aquí por ahora. Seguimos con tu día a día.</div>' : ''}${nextBtn('Empezar')}`;
     },
@@ -474,6 +487,14 @@
         ${st.help ? `<div class="card phrase"><div class="en">${esc(ans.en)}</div><div class="say">${esc(ans.say)}</div>${App.playBtn(ans.en, 'both')}</div>` : '<p class="center"><button class="link" data-a="help">Ver mi frase en inglés</button></p>'}
         ${sayArea(keywords)}`;
     },
+    askBack: () => {
+      const q = P.back, r = q.item.reply, st = P.st;
+      return `<div class="step">Pregunta tú</div><h2 class="q">Ahora pregúntame tú</h2>
+        <p class="soft">Hazme esta pregunta en inglés, en voz alta. Después te respondo.</p><div class="cue">${esc(q.es)}</div>
+        ${st.help || st.done ? `<div class="card phrase"><div class="en">${esc(q.en)}</div><div class="say">${esc(q.say)}</div>${App.playBtn(q.en, 'both')}</div>` : '<p class="center"><button class="link" data-a="help">Ver mi pregunta en inglés</button></p>'}
+        ${st.done ? `<p class="small soft" style="margin-bottom:0">Te respondo:</p><div class="card phrase" id="reply"><div class="en">${esc(r.en)}</div><div class="say">${esc(r.say)}</div>${esLine(r.es, st)}${App.playBtn(r.en, 'both')}</div>${nextBtn()}`
+        : '<div class="stack" style="margin-top:1rem"><button class="btn btn-primary full" id="said" data-a="askDone"><span>Ya te lo <span class="nw">pregunté ✓</span></span></button></div>'}`;
+    },
     ext: () => {
       const five = U().set.pace === 5 || (U().extRun || 0) >= 2;   // someone who keeps asking for them gets "Sí" first; the exit stays
       return `<div class="step">Ya tienes lo principal</div><h2 class="q">¿Seguimos con dos frases más?</h2>
@@ -496,7 +517,7 @@
         : `<div class="card phrase" style="margin-top:1rem"><div class="en">${esc(p.en)}</div><div class="es">${esc(p.es)}</div></div>
           <div class="fb ${st.ans ? 'ok' : 'soft'}">${st.ans ? '✓ Entendida sin ver el español.' : 'Va a volver en tu repaso de cada día.'}</div>${nextBtn()}`}`;
     },
-    minute: () => `<div class="step">${P.n === 12 ? 'Mi semana' : 'Yo en un minuto'}</div><h2 class="q">Ahora, todas seguidas</h2>
+    minute: () => `<div class="step">${P.lesson.built ? 'Tu minuto' : P.n === 12 ? 'Mi semana' : 'Yo en un minuto'}</div><h2 class="q">Ahora, todas seguidas</h2>
       <p class="soft">Di tus frases una tras otra, en voz alta, como si te presentaras a alguien. Sin apuro; puedes mirarlas.</p>
       <div class="card">${P.items.map(p => `<div class="line"><div><div class="en">${esc(p.en)}</div><div class="es">${esc(p.es)}</div></div></div>`).join('')}</div>${nextBtn('Listo, las dije')}`
   };
@@ -529,6 +550,7 @@
     rerender();
   };
   A.help = () => { P.st.help = true; rerender(); };
+  A.askDone = () => { P.st.done = true; App.sayEn(P.back.item.reply.en, 'normal'); rerender(); };
   A.ext = el => { P.ext = el.dataset.v === '1'; advance(1); };
   A.listenSee = () => { P.st.see = true; rerender(); };
   A.listenAns = el => {
@@ -558,7 +580,7 @@
 
   /* ---------- Finishing a class ---------- */
   function finish() {
-    const user = U(), l = P.lesson, day = App.today(), cp = l.kind === 'checkpoint';
+    const user = U(), l = P.lesson, day = App.today(), cp = l.kind === 'checkpoint', built = L.builtOf(l.id);
     let c = user.classes.find(x => x.lesson === l.id);
     const taught = cp ? Math.min(P.items.length, C.handoff.limits.checkpoint_phrases) : P.ext === true ? l.phrases.length : P.core.length;
     const values = {};
@@ -570,8 +592,9 @@
     const isNew = !c;
     if (!c) { c = { lesson: l.id, date: day, t: l.title_es, n: taught, values }; user.classes.push(c); }
     else { c.values = values; c.n = Math.max(c.n || 0, taught); }
-    const firstCp = cp && !user.cp[P.n];
-    if (cp) user.cp[P.n] = { d: user.cp[P.n] ? user.cp[P.n].d : day, heard: P.cp.heard, of: P.items.length, recall: P.cp.recall };
+    if (built) Object.assign(c, { refs: l.review, qs: l.dialogue, ask: l.ask || null });   // it reads the same later
+    const cpKey = built ? l.id : P.n, firstCp = cp && !user.cp[cpKey];
+    if (cp) user.cp[cpKey] = { d: user.cp[cpKey] ? user.cp[cpKey].d : day, heard: P.cp.heard, of: P.cp.of || P.screens.filter(x => x.t === 'listen').length, recall: P.cp.recall };
     else {
       l.phrases.slice(0, taught).forEach(p => L.learn(user, L.phraseKey(l.id, p.id), day));
       if (isNew) {
@@ -585,10 +608,12 @@
       if (user.set.pace === 3) user.extRun = P.ext === true ? (user.extRun || 0) + 1 : 0;
       // Their topics stop before this session: the owner learns where depth is missing (spec 7.3).
       const own = L.ownTopics(user);
-      if (!own.includes(P.topic)) own.filter(id => App.topic(id).sessions < P.n && !user.wanted.includes(id)).forEach(id => user.wanted.push(id));
+      // From week 3, only a topic class taken in another topic says so (the life strand is daily-life by design).
+      const short = id => (P.n <= L.SESSIONS ? App.topic(id).sessions < P.n : L.strandOf(P.n) === 'topic' && App.topic(id).kind !== 'life' && !L.hasLesson(C.index, id, P.n));
+      if (!own.includes(P.topic)) own.filter(id => short(id) && !user.wanted.includes(id)).forEach(id => user.wanted.push(id));
     }
     L.addLog(user, day, 'lesson');
-    if (firstCp) App.gained('checkpoint', P.n);   // the animal keeps something of a checkpoint; a lesson leaves nothing
+    if (firstCp && !built) App.gained('checkpoint', P.n);   // the animal keeps something of a checkpoint; a lesson leaves nothing
     App.writeLocal(App.LKEY, null);
     C.lessons[l.id] = l;
     App.save();
@@ -614,16 +639,20 @@
     const tomorrow = L.addDays(App.today(), 1), chosen = user.when.startsWith(tomorrow + '|') ? user.when.split('|')[1] : '';
     const links = App.searchLinks();
     const cpResult = () => {
-      const r = user.cp[info.n] || { heard: 0, of: 0, recall: 0 }, weak = r.of && (r.heard < r.of * 2 / 3 || r.recall < r.of * 2 / 3);
+      const r = user.cp[info.built ? c.lesson : info.n] || { heard: 0, of: 0, recall: 0 }, weak = r.of && (r.heard < r.of * 2 / 3 || r.recall < r.of * 2 / 3);
       // Otra vuelta after a weak checkpoint: a session it reviewed, in another of the learner's topics. Never a gate.
       const have = new Set(user.classes.map(x => x.lesson)), again = [];
-      for (const k of L.CHECKPOINTS[info.n] || []) for (const id of L.ownTopics(user)) if (L.hasLesson(C.index, id, k) && !have.has(id + '-' + k) && again.length < 3) again.push({ topic: id, n: k });
+      const reviewed = info.built ? L.unitSteps(info.built.u).filter(x => x.n).map(x => x.n) : L.CHECKPOINTS[info.n] || [];
+      // The end of a week names the next one (plan 3.5).
+      const nextU = info.built && info.built.b === 'minuto' ? info.built.u + 1 : info.n === L.SESSIONS ? 3 : 0;
+      const nextWeek = nextU && nextU <= L.LAST_UNIT ? `<p id="nextWeek">La próxima semana: «${esc(L.UNIT_NAMES[nextU - 1])}».</p>` : '';
+      for (const k of reviewed) for (const id of L.ownTopics(user)) if (L.hasLesson(C.index, id, k) && !have.has(id + '-' + k) && again.length < 3) again.push({ topic: id, n: k });
       return `<div class="step">${esc(l.title_es)}</div>
         <div class="card" id="cpResult"><h3>${esc(App.cpLine(r) || 'Repaso terminado.')}</h3>
-        <p>${r.of && r.recall >= r.of ? 'Y las dijiste todas de memoria.' : 'Las que no salieron de memoria o de oído vuelven en tu repaso de cada día.'}</p>
+        <p>${r.of && r.recall >= r.of ? 'Y las dijiste todas de memoria.' : 'Las que no salieron de memoria o de oído vuelven en tu repaso de cada día.'}</p>${nextWeek}
         <div class="keepsake">${App.keepsake('checkpoint', info.n, 'Tu animal guarda un recuerdo de este repaso:')}</div></div>
         ${weak && ui.fresh ? `<div class="card warm"><h3>Si quieres, otra vuelta</h3><p>Antes de seguir puedes repetir una clase anterior${again.length ? ' con otro de tus temas' : ''} para reforzar. No es obligación: tu próxima clase está disponible igual.</p>
-          ${again.length ? '<div class="stack">' + again.map(x => `<button class="btn btn-ghost full" data-a="start" data-v="${x.topic}-${x.n}"><span>Clase ${x.n} · ${App.topicLabel(x.topic)}</span></button>`).join('') + '</div>' : '<p class="small soft">Las encuentras en «Mi avance», con el botón Repetir.</p>'}</div>` : ''}
+          ${again.length ? '<div class="stack">' + again.map(x => `<button class="btn btn-ghost full" data-a="start" data-v="${x.topic}-${x.n}"><span>${x.n <= L.SESSIONS ? `Clase ${x.n} · ${App.topicLabel(x.topic)}` : App.classTag(x.topic + '-' + x.n)}</span></button>`).join('') + '</div>' : '<p class="small soft">Las encuentras en «Mi avance», con el botón Repetir.</p>'}</div>` : ''}
         ${info.n === 6 && user.set.es === 'show' && ui.fresh ? `<div class="card" id="esOffer"><h3>¿Probamos con el español escondido?</h3><p class="soft">Desde ahora puedes ver primero la frase en inglés y mirar el español solo si lo necesitas, con un toque.</p>
           <div class="opts2"><button class="btn btn-ghost" data-a="esOffer" data-v="show">No, déjalo visible</button><button class="btn btn-primary" data-a="esOffer" data-v="tap">Sí, probemos</button></div></div>` : ''}
         <div class="card"><p class="small soft"><b>Tus frases</b></p>${info.phrases.map(p => App.line(p)).join('')}</div>`;
@@ -661,7 +690,7 @@
     /* Opened from the home screen to see how the spoken class goes: only that. */
     if (ui.only === 'tutor' && latest) return `${App.tutorFlow(ci)}${back}`;
     /* Opened later from the logbook: the whole class on one page. */
-    const hello = `<p class="small soft">${App.topicLabel(info.topic)} · clase ${info.n} · ${L.niceDay(c.date)}</p>`;
+    const hello = `<p class="small soft">${App.classTag(c.lesson)} · ${L.niceDay(c.date)}</p>`;
     const tutor = !latest || !info.phrases.length ? '' : c.note || c.self || c.w ? App.tutorFlow(ci)
       : `<div class="card dark"><h3>🗣️ Si quieres, practícala conversando</h3><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional.</p><button class="btn btn-primary full" data-a="openTutor" data-v="${ci}">Ver cómo es</button></div>`;
     if (cpc) return `${hello}${cpResult()}${tutor}${rec}${back}`;
@@ -723,7 +752,7 @@
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), chunks = [];
       const r = recorder = new MediaRecorder(stream);
-      const label = 'Clase ' + L.lessonParts(U().classes[ui.ci].lesson).n;
+      const where = L.classWhere(U().classes[ui.ci].lesson), label = where[0].toUpperCase() + where.slice(1);
       r.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
       r.onstop = async () => {
         stream.getTracks().forEach(t => t.stop()); recorder = null;
