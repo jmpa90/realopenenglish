@@ -2,18 +2,25 @@
 
 Free, AI-assisted, highly personalised English learning site.
 
-Current state: static proof of concept (`index.html`). Open it in a browser; sign-in and the AI tutor are simulated, and the profile is stored in the browser only.
+Current state: proof of concept, version 2. One page in plain JavaScript with no build step, working name
+"Ya Entendí" (`docs/decisions.md`). It runs the format 2 lessons in `content/`: first run with the three doors,
+the lesson player, the ChatGPT hand-off and its note, the daily log, milestones and the learner's own progress.
 
 ## Layout
 
-- `index.html`: the page. Opened as a local file it runs as a demo; served from the site it uses real accounts.
+- `index.html`, `js/`: the page. `js/logic.js` is everything without the DOM (also run by Node in the tests),
+  `js/app.js` the screens, `js/player.js` the lesson player. `docs/page-v2-notes.md` lists the choices made where
+  the plan and the spec were open, the divergences, and what is not verified.
+- `tests/`: `node tests/logic.test.js` (in CI); `python3 tests/local_server.py` serves the page, the content and
+  the API locally with a simulated Google; `node tests/e2e.js` drives the whole learner path in Chromium.
 - `backend/app.py`: login (Google) and profile API, a single Lambda. Tests: `cd backend && python3 -m unittest test_app`.
 - `infra/site.yaml`, `infra/deploy.sh`: S3 + CloudFront + Lambda + DynamoDB, deployed with one command.
 - `docs/google-login.md`: how to turn on Google sign-in.
 - `content/`: version 2 lesson content as static files: lessons, the interest catalogue and table, the ChatGPT
   hand-off templates. `docs/content-plan.md` is the binding plan, `docs/content-spec.md` the design and
   `docs/content-authoring.md` the brief for authors. `python3 tools/validate_content.py` checks it and runs in
-  CI with its tests. The page does not read `content/` yet, and CI does not upload it yet.
+  CI with its tests. The deploy job uploads `content/` and writes `content/index.json`, which tells the page
+  which lessons exist; a lesson merged to `main` is live a few minutes later.
 
 ## Status (3 Dec 2026)
 
@@ -26,12 +33,12 @@ Next steps, in order:
 
 1. Turn on Google sign-in (`docs/google-login.md`). Redirect URI:
    `https://d1r7cqnu0knji5.cloudfront.net/auth/google/callback`.
-2. Pick the public name and domain ("Tu Inglés" is a placeholder; the repo name is not the brand). Then update
-   `/realopenenglish/public-base-url` and the redirect URI.
+2. Register the domain of the working name "Ya Entendí" (`docs/decisions.md`; the repo name is not the brand).
+   Then update `/realopenenglish/public-base-url` and the redirect URI.
 3. Later: a ChatGPT plugin so the spoken class runs inside ChatGPT without copy and paste
    (`reports/Competencia para aprender inglés.md` has the background).
 
-Deploying: every push to `main` runs the tests and then deploys the API code and the page
+Deploying: every push to `main` runs the tests and then deploys the API code, the lesson content and the page
 (`.github/workflows/ci.yml`). GitHub authenticates through OIDC as the role `realopenenglish-github-deploy`
 (stack `realopenenglish-ci`, `infra/ci.yaml`): no keys are stored anywhere, and the role can only update this
 function, write to this bucket and invalidate this distribution. Infrastructure changes (`infra/site.yaml`,
