@@ -6,7 +6,7 @@
    English phrase, what they wrote read back in one tap, the sound checked where the first phrase plays, the
    phone's back button and a reload at several points, the spoken class explained, "seguir solo aquí", the two-tap
    return, the animal after the class); sessions in sequence with the hand-off text and the tutor's summary, a
-   checkpoint, the pets gate with each of its three answers, the learner's own gender, the generic topic, the
+   checkpoint, the pets gate with each of its four answers, the learner's own gender, the generic topic, the
    two-tap log, the moments, the animal and its keepsakes, a version-1 profile and the design preview. Account
    mode is not covered: sign-in is off on the published site. Fails on any console error or failed request, on a
    slash form ("cansado/a"), a "pronto"/"adelantar", an unfilled slot or a score ("2 de 3 frases") on a screen,
@@ -42,6 +42,7 @@ async function open(browser, o) {
   o = o || {};
   const ctx = await browser.newContext({ viewport: { width: o.width || 375, height: o.height || 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'es-CL' });
   await ctx.addInitScript(stubs);
+  if (o.novoice) await ctx.addInitScript(() => { window.speechSynthesis.getVoices = () => []; });   // a phone that cannot read aloud
   if (o.font) await ctx.addInitScript(f => { const add = () => { const st = document.createElement('style'); st.textContent = `html, html.big0 { font-size: ${f}% !important; }`; document.head.appendChild(st); };
     if (document.head) add(); else document.addEventListener('DOMContentLoaded', add); }, o.font);
   const page = await ctx.newPage();
@@ -68,7 +69,7 @@ async function firstRun(page, o) {
   for (const id of o.pick || []) await page.locator(`[data-a=obToggle][data-v="${id}"]`).click();
   await clean(page, 'topics');
   await btn(page, 'Empezar mi primera clase');
-  await page.waitForSelector('#screen, [data-a=gateAns], #classCard');
+  await page.waitForSelector('#screen, [data-a=gateAns], [data-a=gateRow], #classCard');
   if (o.stay) return;
   await page.evaluate(([door, g, animal]) => {
     const p = JSON.parse(localStorage.getItem('roe-guest-v1'));
@@ -101,7 +102,7 @@ let NOT_LIVED = [];
 /* Plays the class on screen to its last screen; returns what it showed.
    o.prefer: answers to tap where a question offers one of them (the stored value of the option). */
 async function play(page, id, o) {
-  const seen = [], es = [], slots = [], talk = [], intro = [], asked = [], prefer = (o && o.prefer) || [];
+  const seen = [], es = [], slots = [], talk = [], intro = [], asked = [], heard = [], prefer = (o && o.prefer) || [];
   for (let guard = 0; guard < 300; guard++) {
     await page.waitForSelector('#screen, #cdone');
     if (!(await page.locator('#screen').count())) break;
@@ -136,12 +137,12 @@ async function play(page, id, o) {
       await page.getByText('✓ Eso es').waitFor(); await btn(page, 'Continuar');
     } else if (t === 'talk') { talk.push(text); await page.locator('#said').click(); }
     else if (t === 'ext') await btn(page, 'Sí, dos frases más');
-    else if (t === 'listen') { await btn(page, 'La entendí', true); await btn(page, 'Continuar'); }
+    else if (t === 'listen') { heard.push(text); await btn(page, 'La entendí', true); await btn(page, 'Continuar'); }
     else if (t === 'minute') await btn(page, 'Listo, las dije');
     else throw new Error('unknown screen ' + t);
   }
   const end = await clean(page, id + ' end');
-  return { seen, es: es.join(' | '), slots: slots.join(' | '), talk: talk.join(' | '), intro: intro.join(' | '), asked: asked.join(' | '), end };
+  return { seen, es: es.join(' | '), slots: slots.join(' | '), talk: talk.join(' | '), intro: intro.join(' | '), asked: asked.join(' | '), heard: heard.join(' | '), end };
 }
 // From the first of the last screens of a class to the steps of the spoken class, where its text can be read.
 async function toTutor(page) {
@@ -203,7 +204,7 @@ async function note(page, text, expect) {
 
 (async () => {
   const browser = await chromium.launch();
-  let page, r;
+  let page, r, beforeCp = null;
   const section = async (k, title, fn) => {
     if (ONLY.length && !ONLY.includes(k)) return;
     page = await open(browser);
@@ -279,7 +280,7 @@ async function note(page, text, expect) {
   await section(3, 'pets, "Sí": the topic as it is, sessions 1 to 3, with a female cat and no forced adoption', async () => {
     await firstRun(page, { name: 'Ale', pick: ['pets'], g: 'Como a él', door: 'Me defiendo' });
     r = await startClass(page, 'pets-1', { gate: { id: 'yes' }, prefer: ['a female cat'] });
-    for (const t of ['¿Tienes mascota?', 'Sí', 'No es mío, o ya no está conmigo, pero hay un animal que quiero mucho']) has(r.gate, t, 'the gate shows');
+    for (const t of ['¿Tienes mascota?', 'Sí', 'No es mío, pero hay un animal que quiero mucho', 'Tuve uno, y ya no está conmigo']) has(r.gate, t, 'the gate shows');
     has(r.slots, 'una gata'); has(r.es, 'Tengo una gata.'); has(r.es, 'I have a cat.');
     r = await startClass(page, 'pets-2');
     hasNot(r.gate + r.slots, '¿Tienes mascota?', 'the question is asked once');
@@ -295,7 +296,7 @@ async function note(page, text, expect) {
     for (let k = 1; k <= 3; k++) {
       r = await startClass(page, 'pets-' + k, k === 1 ? { gate: { id: 'loved' }, prefer: ['a female dog', "can't"] } : { prefer: ["can't", "don't want"] });
       all += r.es + ' | ' + r.talk + ' | ' + r.slots + ' | ' + r.end + ' | ';
-      if (k === 1) { has(r.intro, 'Un animal que quiero mucho'); has(r.es, 'Quiero mucho a una perra.'); has(r.es, 'I love a dog a lot.'); has(r.es, 'My favorite animal is Luna.'); }
+      if (k === 1) { has(r.intro, 'Un animal que quiero mucho'); has(r.es, 'Mi animal favorito es una perra.'); has(r.es, 'My favorite animal is a dog.'); has(r.es, 'I love Luna a lot.'); has(r.es, 'Quiero mucho a Luna.'); hasNot(r.es, 'I love a dog a lot'); }
       if (k === 2) has(r.es, 'No tengo mascota.');
       if (k === 3) { has(r.es, 'No quiero adoptar una mascota.'); has(r.es, 'No puedo tener mascotas en casa.'); }
     }
@@ -306,13 +307,17 @@ async function note(page, text, expect) {
     await firstRun(page, { name: 'Tito', pick: ['pets'], g: 'Como a él', door: 'Me defiendo' });
     r = await startClass(page, 'pets-1', { gate: { id: 'no', row: 'cats' }, plays: 'my-interest-1' });
     has(r.gate, '¿Qué animales te gustan más?'); has(r.intro, 'Entonces tus clases van a hablar de lo que te gusta: los gatos.');
-    has(r.es, 'I like cats.'); has(r.es, 'Me gusta ver gatos.');
+    has(r.es, 'I like cats.'); has(r.es, 'Me gustan los gatos.'); has(r.es, 'Me gustan mucho los gatos.'); hasNot(r.es + r.talk, 'ver gatos');
+    let cats = r.es + r.talk + r.slots;
     const p = await stored(page);
     assert.deepStrictEqual([p.topics, p.interests, p.classes.map(c => c.lesson)], [[], ['cats'], ['my-interest-1']]);
     for (const k of [2, 3]) {
       r = await startClass(page, 'my-interest-' + k);
       hasNot(r.card, 'Gatos y mascotas'); has(r.card, 'los gatos');
+      cats += r.es + r.talk + r.slots;
     }
+    for (const t of ['Veo gatos', 'see cats', 'lo haces', 'hacerlo']) hasNot(cats, t, 'someone who likes cats is never made to say they do something with them');
+    has(cats, '¿Te gustan los gatos?');
     has(r.es, 'cats');
     await page.goto(BASE + '/');
     has(await page.locator('#classCard').innerText(), 'Mi día a día', 'after the three generic classes the path goes on');
@@ -378,6 +383,8 @@ async function note(page, text, expect) {
       r = await startClass(page, 'daily-life-' + k, { prefer: ['noisy', 'retired'] });
       all += r.es + ' | ' + r.talk + ' | ';
       if (k < 6) { assert.ok(!(await page.locator('.av').count()), 'a lesson leaves no keepsake and shows no animal'); await pictures(page, 'end of daily-life-' + k); }
+      if (k === 5) beforeCp = await stored(page);
+      if (k === 6) { has(r.intro, 'Vas a oír tus frases en inglés'); has(r.heard, '¿No suena? Ver la frase escrita'); }
       if (k === 1) { has(r.es, 'Soy jubilada.'); has(r.slots, 'trabajo en una oficina'); }
       if (k === 4) { has(r.es, 'Mi barrio es ruidoso.'); has(r.es, 'My neighborhood is noisy.'); has(r.talk, '¿Cómo es tu barrio?'); has(r.talk, '¿Eres una persona de mañanas?'); }
     }
@@ -391,7 +398,7 @@ async function note(page, text, expect) {
     assert.strictEqual((await stored(page)).avatar.w.held, 'held-book');
     await page.locator('#cpResult .kp').click();
     has(await clean(page, 'the memory of the checkpoint'), 'Sus recuerdos');
-    has(await page.locator('.av.big').getAttribute('aria-label'), 'Quiltro con libro');
+    has(await page.locator('.av.big').getAttribute('aria-label'), 'Perro mestizo con libro');
     await pictures(page, 'memories after the checkpoint');
   });
 
@@ -410,7 +417,8 @@ async function note(page, text, expect) {
   await section(11, 'the generic topic from the text, and a text that matches nothing', async () => {
     await firstRun(page, { name: 'Pedro', about: 'Me gusta la pesca', g: 'Como a él', expectTopics: 'Todavía no tengo clases hechas a mano sobre la pesca' });
     r = await startClass(page, 'my-interest-1');
-    has(r.es, 'I like fishing.'); has(r.es, 'I love fishing very much.');
+    has(r.es, 'I like fishing.'); has(r.es, 'I love fishing very much.'); has(r.es, 'I watch videos about fishing.'); has(r.es, 'Veo videos sobre la pesca.');
+    for (const t of ['I go fishing', 'Voy de pesca']) hasNot(r.es + r.talk, t, 'liking fishing is not going fishing');
     await toTutor(page);
     const fish = await page.locator('#handoffText').evaluate(e => e.textContent);
     has(fish, '1. I like fishing. = '); has(fish, 'Lo que conté de mí: "Me gusta la pesca"');
@@ -422,7 +430,7 @@ async function note(page, text, expect) {
     await firstRun(page, { name: 'Carmen', pick: ['cooking'], g: 'Como a ella', animal: 'cat-orange' });
     lived();
     await pictures(page, 'home, first day');
-    has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato naranjo');
+    has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato naranja');
     // the log: what, then how much
     has(await page.locator('#logCard').innerText(), '¿Tuviste inglés hoy?');
     assert.ok(!(await page.locator('#logDone').count()));
@@ -446,7 +454,7 @@ async function note(page, text, expect) {
     await page.fill('#msWhere', 'En una canción en la radio'); await btn(page, 'Guardar', true);
     has(await page.locator('#msCard').innerText(), 'En una canción en la radio');
     await clean(page, 'home after a moment'); await pictures(page, 'home after a moment'); await snap(page, 'moment-keepsake');
-    has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato naranjo con disco de vinilo', 'the animal on the home screen has it on');
+    has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato naranja con disco de vinilo', 'the animal on the home screen has it on');
     p = await stored(page);
     assert.ok(p.ms.caught_word.d && p.ms.caught_word.w === 'En una canción en la radio');
     assert.deepStrictEqual(p.avatar, { b: 'cat-orange', w: { held: 'held-vinyl' } }, 'the profile keeps the animal and what it has on, nothing else');
@@ -457,13 +465,13 @@ async function note(page, text, expect) {
     await pictures(page, 'memories'); await snap(page, 'memories');
     await btn(page, 'Quitárselo');
     has(await view(page), 'Tu animal no lleva puesto este recuerdo.');
-    assert.strictEqual(await page.locator('.av.big').getAttribute('aria-label'), 'Gato naranjo');
+    assert.strictEqual(await page.locator('.av.big').getAttribute('aria-label'), 'Gato naranja');
     await btn(page, 'Ponérselo');
-    assert.strictEqual(await page.locator('.av.big').getAttribute('aria-label'), 'Gato naranjo con disco de vinilo');
+    assert.strictEqual(await page.locator('.av.big').getAttribute('aria-label'), 'Gato naranja con disco de vinilo');
     // after a reload everything is still there: the log, the moment, the animal with its keepsake
     await page.goto(BASE + '/'); await page.locator('#classCard').waitFor();
     has(await page.locator('#logDone').innerText(), '🎵');
-    has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato naranjo con disco de vinilo');
+    has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato naranja con disco de vinilo');
     assert.deepStrictEqual(await page.locator('#momentsCard [data-a=ms]').evaluateAll(els => els.map(e => e.dataset.v)), ['said_it', 'read_it'], 'a recorded moment is not offered again');
     await page.locator('.hello [data-a=mem]').click();
     has(await view(page), 'Sus recuerdos'); await btn(page, 'Volver');
@@ -477,13 +485,13 @@ async function note(page, text, expect) {
     await page.locator('#moments [data-a=ms][data-v=by_accident]').click();
     lived('Disco de vinilo', 'Noche estrellada');
     has(await page.locator('#msCard').innerText(), 'Noche estrellada');
-    has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato naranjo con disco de vinilo, sobre un fondo de noche estrellada');
+    has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato naranja con disco de vinilo, sobre un fondo de noche estrellada');
     await pictures(page, 'Mi avance, two moments'); await snap(page, 'avance');
     // small phone and the largest text: nothing spills, on the views with the animal
     await tab(page, 'yo');
     await page.locator('#settings [data-a=setBig][data-v="2"]').click();
     await page.setViewportSize({ width: 320, height: 640 });
-    has(await page.locator('#animalMine').innerText(), 'Gato naranjo');
+    has(await page.locator('#animalMine').innerText(), 'Gato naranja');
     await clean(page, 'Sobre mí at 320 px, largest text');
     await page.locator('#animalMine [data-a=mem]').click();
     await clean(page, 'memories at 320 px, largest text'); await snap(page, 'memories-320-big');
@@ -764,6 +772,63 @@ async function note(page, text, expect) {
     await check('hernan moment');
     await page.locator('#msCard [data-a=msUndo]').click();
     assert.deepStrictEqual((await stored(page)).ms, {}, 'a moment tapped by mistake can be undone');
+  });
+
+  await section(18, 'the last check: an animal that died, liking without doing, a three-phrase class says what it teaches, a phone with no voice', async () => {
+    // an animal spoken of in the past is never read back as one the learner has
+    await page.context().close(); page = await open(browser);
+    await firstRun(page, { name: 'Jorge', about: 'me gustan los gatos, mi gato se murió el año pasado', stay: true });
+    let t = await clean(page, 'jorge read');
+    for (const x of ['entendí que tu animal ya no está contigo. Lo siento mucho.', '¿De qué animales quieres que hablen tus clases?', 'No es así']) has(t, x);
+    for (const x of ['Tengo un gato', '¿Tienes mascota?', 'Michi']) hasNot(t, x, 'nothing says he has a cat');
+    await btn(page, 'No es así');
+    t = await clean(page, 'jorge gate');
+    for (const x of ['¿Tienes mascota?', 'No es mío, pero hay un animal que quiero mucho', 'Tuve uno, y ya no está conmigo']) has(t, x);
+    await page.locator('[data-a=gateAns][data-v=gone]').click();
+    has(await clean(page, 'jorge route'), '¿De qué animales quieres que hablen tus clases?');
+    await page.locator('[data-a=gateRow][data-v=cats]').click();
+    r = await play(page, 'my-interest-1');
+    has(r.es, 'I like cats.'); has(r.es, 'Me gustan los gatos.');
+    let p = await stored(page);
+    assert.deepStrictEqual([p.topics, p.interests, p.gates], [[], ['cats'], {}]);
+    for (const k of [2, 3]) { const x = await startClass(page, 'my-interest-' + k); r.es += x.es; r.talk += x.talk; r.slots += x.slots; r.intro += x.intro; }
+    for (const x of ['Tengo', 'I have', 'Michi', 'conozco', 'mi gato', 'my cat', 'Veo gatos', 'feliz porque']) hasNot(r.es + r.talk + r.slots, x, 'every line is true for someone whose cat died');
+    // he was never asked his starting point: three phrases, and the opening screen of class 2 promises those three
+    has(r.intro, 'Hoy vas a aprender a decir en inglés:'); has(r.intro, '«No me aburro con los gatos.»'); has(r.intro, 'Al final puedes sumar dos frases más');
+    hasNot(r.intro, 'dónde hablas de eso', 'the goal of the five-phrase class is not promised to a three-phrase learner');
+    // other past wordings go the same way; having one today does not
+    for (const [about, sees] of [['tenía un perro', 'gateRow'], ['mi gata falleció', 'gateRow'], ['tenía un perro, ahora tengo una gata que se llama Luna', 'screen']]) {
+      await page.context().close(); page = await open(browser);
+      await firstRun(page, { name: 'Ana', about, stay: true });
+      assert.ok(await page.locator(sees === 'screen' ? '#screen' : '[data-a=gateRow]').count(), about);
+      if (sees === 'gateRow') hasNot(await view(page), 'Tengo', about);
+    }
+    // an interest outside the hand-made topics: liking it is not doing it
+    await page.context().close(); page = await open(browser);
+    await firstRun(page, { name: 'Sara', about: 'la apicultura', expectTopics: 'la apicultura' });
+    let bees = '';
+    for (const k of [1, 2, 3]) { r = await startClass(page, 'my-interest-' + k); bees += r.es + ' | ' + r.talk + ' | ' + r.slots + ' | ' + r.intro + ' | '; }
+    for (const x of ['Crío abejas', 'keep bees', 'lo haces', 'hacerlo', 'criar abejas']) hasNot(bees, x, 'nobody is made to say they keep bees');
+    for (const x of ['I like beekeeping.', 'Me gusta la apicultura.', 'I think about beekeeping every', "I don't get bored with beekeeping.", 'I can talk about beekeeping']) has(bees, x);
+    // Formula 1, three phrases: class 2 does not promise the fourth phrase
+    await page.context().close(); page = await open(browser);
+    await firstRun(page, { name: 'Juan', pick: ['formula1'], g: 'Como a él' });
+    await startClass(page, 'formula1-1');
+    r = await startClass(page, 'formula1-2');
+    has(r.intro, 'Hoy vas a aprender tres frases nuevas en inglés sobre este tema.'); has(r.intro, 'Al final puedes sumar dos frases más'); hasNot(r.intro, 'dónde la ves'); hasNot(r.intro, 'Vas a poder decir');
+    // a phone that cannot read aloud: the listening part of a checkpoint is read, and "Mi avance" has no count
+    if (beforeCp) {
+      await page.context().close(); page = await open(browser, { novoice: true });
+      await seed(page, beforeCp);
+      r = await startClass(page, 'daily-life-6');
+      has(r.intro, 'no puede leer en voz alta'); hasNot(r.intro, 'Vas a oír');
+      has(r.heard, 'Lee la frase'); has(r.heard, 'Si tu teléfono no la lee en voz alta, léela tú.'); hasNot(r.heard, 'Ver la frase escrita');
+      assert.ok(/I'm|I /.test(r.heard), 'the phrase is written where it cannot be heard');
+      await page.goto(BASE + '/'); await tab(page, 'avance');
+      const prog = await page.locator('#progress').innerText();
+      has(prog, 'Ya entiendes frases tuyas sin ver el español.');
+      assert.ok(!/español: ?\d|más: ?\d|\b12\b/.test(prog), '"Mi avance" shows no count: ' + prog);
+    } else console.log('   (the no-voice checkpoint needs section 9)');
   });
 
   await browser.close();
