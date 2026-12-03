@@ -53,7 +53,7 @@
       "keywords": ["gato*", "gatito*", "gata", "gatuno*", "michi*", "mascota*", "perro*", "perrito*", "perra", "cachorro*", "animal*", "veterinari*", "pajaro*", "loro*", "conejo*", "hamster", "pez", "peces", "acuario", "caballo*", "equitacion", "perrhijo*"],
       "gate": {"ask_es": "¿Tienes mascota?", "options": [
         {"id": "yes", "es": "Sí"},
-        {"id": "loved", "es": "No, pero hay un animal que quiero mucho (de un familiar, de un vecino o de antes)", "variant": true},
+        {"id": "loved", "es": "No es mío, o ya no está conmigo, pero hay un animal que quiero mucho", "variant": true},
         {"id": "no", "es": "No", "route": {"ask_es": "¿Qué animales te gustan más?", "rows": [
           {"row": "cats", "es": "Los gatos"},
           {"row": "dogs", "es": "Los perros"},
