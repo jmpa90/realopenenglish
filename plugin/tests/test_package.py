@@ -120,6 +120,15 @@ class Package(unittest.TestCase):
         for tool in self.tools - {"get_learner_profile"}:
             self.assertIn(f"`{tool}`", body)
 
+    def test_a_server_without_the_skill_can_send_its_instructions_with_the_class(self):
+        def text(account, **kw):
+            server = build_server(demo_store(), dev_account=account, log_level="WARNING", **kw)
+            return asyncio.run(server.call_tool("get_next_class", {})).content[0].text
+        _, body = front_matter(PACKAGE / "skills/spoken-class/SKILL.md")
+        self.assertNotIn("How to run this class", text("camila"))
+        self.assertTrue(text("camila", rules_in_result=True).endswith(body))
+        self.assertNotIn("How to run this class", text("pedro", rules_in_result=True))   # no class, no rules
+
     def test_mcp_config_declares_one_remote_server_with_oauth(self):
         servers = self.mcp["mcpServers"]
         self.assertEqual(list(servers), ["classes"])
