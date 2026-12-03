@@ -8,7 +8,8 @@ The content plan (`docs/content-plan.md`) keeps its own short list of teaching d
 are not repeated here; D15 points at them.
 
 "Default after 48 h" says whether the recommended option may be applied if he does not answer. "Waits" means it
-never is: it involves money, data, the AWS account, opening access, or learners' privacy.
+never is: it involves money, data, the AWS account, opening access or learners' privacy, or it is part
+of the plan the owner asked to agree before anything is built (stack, language, pipeline).
 
 ## Ask first
 
@@ -20,6 +21,7 @@ These five unblock the foundation phase. Ready to send, in Spanish, as one batch
 2. ¿En qué lenguaje queda el servidor? (D2)
    a) Todo en TypeScript, reescribiendo ahora el servicio de cuentas (recomendado)
    b) Dejar el servicio de cuentas en Python y el resto en TypeScript
+   c) Todo el servidor en Python (lo ya escrito se queda; la lógica de las clases existe dos veces)
 3. ¿Creo una copia de pruebas del sitio en AWS (costo esperado: cero) para probar cada cambio en tu
    celular antes de publicarlo? (D4)   a) Sí (recomendado)  b) No
 4. Cuando un cambio pasa todas las pruebas, ¿se publica solo o esperas dar el visto bueno? (D5)
@@ -31,13 +33,13 @@ These five unblock the foundation phase. Ready to send, in Spanish, as one batch
 
 | # | Decision | Recommended | Needed by | Default after 48 h |
 |---|---|---|---|---|
-| D1 | Front-end stack | Astro 7 static with Svelte 5 | Phase 1 | Yes |
-| D2 | Backend language | TypeScript throughout; port the account service now | Phase 1 | Yes |
+| D1 | Front-end stack | Astro 7 static with Svelte 5 | Phase 1 | Waits (the plan) |
+| D2 | Backend language | TypeScript throughout; port the account service now | Phase 1 | Waits (the plan) |
 | D3 | Branch protection | Guard in the deploy workflow now; GitHub Pro before outsiders are invited | Phase 1; again at phase 6 | Yes for the free guard; the paid plan waits |
 | D4 | Staging and previews | Create both | Phase 1 | Waits (new infrastructure in the AWS account) |
-| D5 | How production deploys are released | Automatic after staging passes, except lines marked for the owner | Phase 1 | Yes |
+| D5 | How production deploys are released | Automatic after staging passes, except lines marked for the owner | Phase 1 | Waits (the plan) |
 | D6 | How learners sign in | Google plus personal invitation links | Phase 3 | Waits |
-| D7 | Public name and domain | Working name chosen ("Ya Entendí", `yaentendi.cl`); registering it is still open | Phase 6 (earlier is better) | Waits |
+| D7 | Public name and domain | Working name chosen ("Ya Entendí", `yaentendi.cl`); register it before sign-in goes live | Phase 3 | Waits |
 | D8 | CloudFront pricing | Stay on pay-as-you-go | Phase 6 | Yes (no change) |
 | D9 | What is measured | A short list of first-party events; no third parties | Phase 3 | Waits |
 | D10 | Data model and who sees learners' records | New table by record; the owner sees a learner's content only with that learner's yes | Phase 3 | Waits |
