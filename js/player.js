@@ -9,8 +9,14 @@
   const READ_ALOUD = true;
 
   /* ---------- Starting ---------- */
+  let starting = false;
   A.start = async el => {
-    const id = el.dataset.v, lesson = await App.getLesson(id);
+    if (starting) return;   // a second tap while the lesson file is on its way
+    starting = true;
+    try { await start(el.dataset.v); } finally { starting = false; }
+  };
+  async function start(id) {
+    const lesson = await App.getLesson(id);
     if (!lesson) return App.go('hoy', { flash: 'Esa clase todavía no está lista. Va a aparecer aquí cuando lo esté.' });
     const user = U(), { topic, n } = L.lessonParts(id), set = user.set;
     P = { id, lesson, topic, n, i: 0, known: {}, ext: null, st: {}, missed: 0, cp: { recall: 0, heard: 0 }, review: [], words0: [], items: [], qs: [], ask: [], needG: false };
@@ -73,7 +79,7 @@
     if (cur && cur.len === S.length && cur.i < S.length) { P.i = cur.i; P.known = cur.known || {}; P.ext = cur.ext == null ? null : cur.ext; P.cp = cur.cp || P.cp; }
     else if (cur) App.writeLocal(App.LKEY, null);
     App.go('lesson');
-  };
+  }
   const skip = s => (s.ext && P.ext !== true) || (s.t === 'phrase' && P.known[s.p]);
   function advance(d) {
     let i = P.i + d;

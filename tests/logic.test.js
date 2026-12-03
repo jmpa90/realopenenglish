@@ -157,7 +157,7 @@ test('the week line, the log and seven-day recall', () => {
   assert.strictEqual(YE.recalled7(u), 1);
 });
 test('a version-1 profile is converted and a full profile fits the server limit', () => {
-  const m = YE.migrate({ name: 'Juan Pablo', level: 'basico', about: 'Me gusta la Fórmula 1 y soy data scientist', xp: 40, lessons: 2, facts: [{ when: '3-12-2026', topic: 'futbol', es: 'x' }] });
+  const m = YE.migrate({ name: 'Camila', level: 'basico', about: 'Me gusta la Fórmula 1 y soy data scientist', xp: 40, lessons: 2, facts: [{ when: '3-12-2026', topic: 'futbol', es: 'x' }] });
   assert.strictEqual(m.from, 'v1'); assert.strictEqual(m.profile.door, 'otra-vez'); assert.strictEqual(m.profile.classes.length, 0);
   assert.strictEqual(m.profile.about, 'Me gusta la Fórmula 1 y soy data scientist');
   for (const bad of [null, 3, 'x', [], {}, { name: '' }, { name: 5 }]) assert.strictEqual(YE.migrate(bad).profile, null);
