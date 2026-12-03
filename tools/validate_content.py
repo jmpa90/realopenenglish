@@ -540,21 +540,25 @@ def clip(text, limit):
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
-def build_handoff(handoff, template, phrases, name, class_label, last=None, review=(), week=""):
+def build_handoff(handoff, template, phrases, name, class_label, last=None, review=(), week="", about="", facts=()):
     """Reference builder for the ChatGPT text (section 6).
 
-    phrases: the English sentences of today's class, already filled in (three or five; six for a checkpoint).
-    last: None for a first class. With a pasted note: {"title", "ok", "total", "comment"}.
+    phrases: today's sentences, filled in, each as "English = Spanish" (three or five; six for a checkpoint).
+    last: None for a first class. With a pasted summary: {"title", "ok", "total", "comment"} (never sent as a count).
           With the two-tap report: {"title", "how": id from self_report.how, "hard": English phrase or None}.
           With neither: {"title"}.
-    review: English sentences of the last class, filled in, most in need of review first.
-    week: one Spanish line about the learner's week ("3 de 7 días con inglés. ...").
+    review: sentences of the last class, as "English = Spanish", most in need of review first.
+    week: one Spanish line about the learner's week ("Tuve inglés 3 días. ...").
+    about: what the learner wrote about themselves in the first run. facts: short Spanish lines the site knows
+    (how to address them, who is "ella"); both go under the first line.
     Applies the cut order from handoff.json until the text fits max_chars. Returns (text, cuts applied).
     """
     lim, empty, selfr = handoff["limits"], handoff["empty"], handoff["self_report"]
     name = clip(name, lim["name"])
     review = list(review)[: lim["review_phrases"]]
-    state = {"comment": True, "review": len(review), "week": True, "last_title_only": False}
+    state = {"comment": True, "review": len(review), "week": True, "last_title_only": False, "about": True}
+    about = clip(about, lim["about"]).replace('"', "'")
+    facts = [clip(f, lim["fact"]) for f in list(facts)[: lim["facts"]] if str(f).strip()]
 
     def render():
         if last is None:
@@ -564,22 +568,26 @@ def build_handoff(handoff, template, phrases, name, class_label, last=None, revi
             if not state["last_title_only"]:
                 detail = ""
                 if last.get("ok") is not None and last.get("total"):  # nothing reached: the title alone
-                    last_line += f" Nota: {last['ok']} de {last['total']} frases bien."
+                    last_line += " " + handoff["last_note"]["all" if last["ok"] >= last["total"] else "some"]
                     detail = last.get("comment") or ""
                 elif last.get("how"):
                     last_line += " " + next(h["last"] for h in selfr["how"] if h["id"] == last["how"])
                     detail = selfr["last_hard"].format(phrase=last["hard"]) if last.get("hard") else ""
                 if state["comment"] and detail:
                     last_line += " " + clip(detail, lim["last_comment"])
+        about_line = [handoff["about_line"].replace("{about}", about)] if state["about"] and about else []
         parts = {
             "name": name,
+            "facts": "\n".join(about_line + facts),
+            "recap": empty["recap"] if last is None else handoff["recap"],
             "class_label": clip(class_label, lim["class_label"]),
             "last": last_line,
             "week": clip(week, lim["week"]) if state["week"] and week else empty["week"],
             "review": "\n".join(f"R{i + 1}. {s}" for i, s in enumerate(review[: state["review"]])) or empty["review"],
             "phrases": "\n".join(f"{i + 1}. {s}" for i, s in enumerate(phrases)),
         }
-        return re.sub(r"\{(\w+)\}", lambda m: parts.get(m.group(1), m.group(0)), "\n".join(handoff["templates"][template]))
+        text = re.sub(r"\{(\w+)\}", lambda m: parts.get(m.group(1), m.group(0)), "\n".join(handoff["templates"][template]))
+        return re.sub(r"\n{3,}", "\n\n", text)   # no facts: no empty paragraph
 
     cuts = []
     text = render()
@@ -596,6 +604,8 @@ def build_handoff(handoff, template, phrases, name, class_label, last=None, revi
             state["review"] = 0
         elif cut == "last_to_title":
             state["last_title_only"] = True
+        elif cut == "about":
+            state["about"] = False
         cuts.append(cut)
         text = render()
     return text, cuts
@@ -603,7 +613,8 @@ def build_handoff(handoff, template, phrases, name, class_label, last=None, revi
 
 NUMBER_WORDS = {"uno": 1, "una": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6}
 NOTE_LABELS = [("ok", "frases bien"), ("review", "frases por repasar"), ("skipped", "no alcanzamos"),
-               ("comment", "comentario"), ("end", "fin de nota")]
+               ("comment", "comentario"), ("end", "fin de nota"), ("end", "fin del resumen")]
+NOTE_STARTS = ("nota de clase", "resumen de clase")   # the tutor's summary, under its old and its new name
 
 
 def parse_note(pasted, phrases=PHRASES, raw_limit=300):
@@ -619,7 +630,7 @@ def parse_note(pasted, phrases=PHRASES, raw_limit=300):
     out = {"parsed": False, "ok": [], "review": [], "skipped": [], "comment": "", "raw": text[:raw_limit]}
     text = re.sub(r"[*_`#>]", " ", text)                      # Markdown marks become spaces: same length
     flat = "".join(strip_accents(c) or " " for c in text.lower())
-    start = flat.rfind("nota de clase")
+    start = max(flat.rfind(x) for x in NOTE_STARTS)
     if start < 0:
         return out
     out["raw"] = " ".join(text[start:].split())[:raw_limit]
@@ -652,7 +663,8 @@ def parse_note(pasted, phrases=PHRASES, raw_limit=300):
 
 def check_handoff(rep, h):
     where = "content/handoff.json"
-    for key in ("url", "max_chars", "levels", "limits", "empty", "cut_order", "templates", "self_report"):
+    for key in ("url", "max_chars", "levels", "limits", "empty", "cut_order", "templates", "self_report", "recap",
+                "last_note", "about_line"):
         if key not in h:
             rep.add(where, f"missing '{key}'")
             return False
@@ -670,8 +682,11 @@ def check_handoff(rep, h):
         for ph in ("{name}", "{class_label}", "{last}", "{week}", "{phrases}"):
             if ph not in text:
                 rep.add(where, f"template {name} lacks {ph}")
-        for marker in ("NOTA DE CLASE", "Frases bien:", "Frases por repasar:", "No alcanzamos:", "Comentario:",
-                       "FIN DE NOTA"):
+        for ph in ("{facts}", "{recap}"):
+            if ph not in text:
+                rep.add(where, f"template {name} lacks {ph}")
+        for marker in ("RESUMEN DE CLASE", "Frases bien:", "Frases por repasar:", "No alcanzamos:", "Comentario:",
+                       "FIN DEL RESUMEN"):
             if marker not in text:
                 rep.add(where, f"template {name} lacks the note line {marker!r} that the site parses")
         if name not in h["cut_order"]:
@@ -688,8 +703,8 @@ def check_handoff(rep, h):
             rep.add(f"{where}: note_tests[{i}]", f"parsed as {got}, expected {test['expect']}")
     # The checkpoint class does not depend on the lesson: check its worst case once.
     worst_last = {"title": "W" * 80, "ok": 5, "total": 5, "comment": "W" * 200}
-    text, _ = build_handoff(h, "checkpoint", ["W" * MAX_PHRASE_CHARS] * h["limits"]["checkpoint_phrases"],
-                            "W" * 30, "W" * 120, worst_last, (), "W" * 200)
+    text, _ = build_handoff(h, "checkpoint", [WORST_PAIR] * h["limits"]["checkpoint_phrases"],
+                            "W" * 30, "W" * 120, worst_last, (), "W" * 200, **WORST_EXTRA)
     if len(text) > h["max_chars"]:
         rep.add(where, f"the checkpoint hand-off is {len(text)} characters in the worst case, after every cut; "
                        f"the limit is {h['max_chars']}")
@@ -723,6 +738,30 @@ def worst_values(lesson, ctx):
             longest = max(opts, key=len, default="")
             vals[s["id"]] = max(longest, "W" * NAME_SLOT_MAX, key=len) if s.get("other") else longest
     return vals
+
+
+def worst_values_es(lesson, ctx):
+    """The longest Spanish value for every slot: the hand-off carries each phrase with its meaning."""
+    longest = lambda xs: max(xs, key=len, default="")
+    vals = {"name": "W" * 30, "pron": "ella", "poss": "su",
+            "thing": longest([str(r["thing"].get("es", "")) for r in ctx.rows]) or "W" * OPTION_ES_CHARS,
+            "do": longest([str(r["do"].get("es", "")) for r in ctx.rows]) or "W" * OPTION_ES_CHARS,
+            "doinf": longest([str(r["do"].get("es_inf", "")) for r in ctx.rows]) or "W" * OPTION_ES_CHARS}
+    for s in lesson.get("slots", []):
+        if s.get("type") == "name":
+            vals[s["id"]] = "W" * min(int(s.get("max", NAME_SLOT_MAX)), NAME_SLOT_MAX)
+        else:
+            vals[s["id"]] = longest([o.get("es", "") for o in s.get("options", [])] + (["W" * NAME_SLOT_MAX] if s.get("other") else []))
+    return vals
+
+
+WORST_PAIR = "W" * MAX_PHRASE_CHARS + " = " + "W" * 70   # a phrase of another class with its meaning
+WORST_EXTRA = dict(about="W" * 200, facts=["W" * 100] * 6)
+
+
+def pair(en, es):
+    """A phrase as the hand-off carries it: English = Spanish."""
+    return f"{en} = {es}"
 
 
 def sample_values(lesson, ctx, field="en", row=None, person="he"):
@@ -1317,9 +1356,11 @@ def check_lesson(rep, path, lesson, ctx):
     if n > 1 and (not isinstance(review, list) or not REVIEW[0] <= len(review) <= REVIEW[1]):
         rep.add(where, f"review: from session 2, a lesson revisits {REVIEW[0]} to {REVIEW[1]} earlier phrases")
     if ctx.handoff:
-        text, _ = build_handoff(ctx.handoff, "beginner", [sentence(p["en"], worst) for p in phrases.values()],
+        worst_es = worst_values_es(lesson, ctx)
+        text, _ = build_handoff(ctx.handoff, "beginner",
+                                [pair(sentence(p["en"], worst), sentence(p["es"], worst_es)) for p in phrases.values()],
                                 "W" * 30, "W" * 120, {"title": "W" * 80, "ok": 5, "total": 5, "comment": "W" * 200},
-                                ["W" * MAX_PHRASE_CHARS] * 2, "W" * 200)
+                                [WORST_PAIR] * 2, "W" * 200, **WORST_EXTRA)
         if len(text) > ctx.handoff["max_chars"]:
             rep.add(where, f"the hand-off is {len(text)} characters in the worst case, after every cut; the limit "
                            f"is {ctx.handoff['max_chars']}. Shorten the phrases or the slot options")
@@ -1470,23 +1511,27 @@ def show_prompt(lesson, ctx, by_id, quiet=False):
         return
     topic = ctx.topics.get(lesson["topic"], {})
     label = f"{topic.get('name_es', lesson['topic'])}, clase {lesson['lesson']}: {lesson['title_es']}"
-    week = "4 de 7 días con inglés. Reconocí una palabra mía en un video."
+    week = "Tuve inglés 4 días. Reconocí una palabra mía en un video."
     later = dict(last={"title": "La clase anterior", "ok": 4, "total": 5,
                        "comment": "Dijiste muy claro tu equipo favorito; practica la palabra driver."},
-                 review=["I like Formula 1.", "My favorite team is Ferrari."], week=week)
+                 review=["I like Formula 1. = Me gusta la Fórmula 1.", "My favorite team is Ferrari. = Mi equipo favorito es Ferrari."],
+                 week=week, about="Soy mecánico y me gusta la Fórmula 1", facts=["Soy mujer: háblame en femenino.", "Trátame de tú."])
     if lesson["kind"] == "checkpoint":
         phrases = []
         for r in lesson["review"][: ctx.handoff["limits"]["checkpoint_phrases"]]:
             src = by_id.get(r["lesson"])
             item = next((x for x in src["phrases"] if x["id"] == r["phrase"]), None) if src else None
-            phrases.append(sentence(item["en"], sample_values(src, ctx)) if item else "(not written yet)")
+            phrases.append(pair(sentence(item["en"], sample_values(src, ctx)), sentence(item["es"], sample_values(src, ctx, "es")))
+                           if item else "(not written yet)")
         cases = {"checkpoint": ("checkpoint", dict(last=later["last"], week=week))}
     else:
-        phrases = [sentence(p["en"], sample_values(lesson, ctx)) for p in lesson["phrases"]]
+        phrases = [pair(sentence(p["en"], sample_values(lesson, ctx)), sentence(p["es"], sample_values(lesson, ctx, "es")))
+                   for p in lesson["phrases"]]
         two_taps = dict(later, last={"title": "La clase anterior", "how": "mas-o-menos",
                                      "hard": "My favorite driver is Alex."})
         cases = {"first class": ("beginner", dict(last=None)), "later class": ("beginner", later),
                  "later class, two taps": ("beginner", two_taps)}
+        cases["first class"][1].update(about=later["about"], facts=later["facts"])
     for case, (template, extra) in cases.items():
         text, cuts = build_handoff(ctx.handoff, template, phrases, "Camila", label, **extra)
         url = ctx.handoff["url"] + urllib.parse.quote(text, safe="")
