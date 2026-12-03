@@ -1,0 +1,90 @@
+{
+  "format": 2,
+  "id": "daily-life-11",
+  "topic": "daily-life",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mis planes",
+  "goal_es": "Vas a poder contar tus planes: qué vas a hacer mañana, con quién vas a estar el fin de semana y con quién vas a hablar.",
+  "slots": [
+    {"id": "plan", "type": "choice", "ask_es": "¿Qué vas a hacer mañana?", "options": [
+      {"en": "work", "es": "trabajar", "say": "uerk"},
+      {"en": "study", "es": "estudiar", "say": "STA-di"},
+      {"en": "rest", "es": "descansar", "say": "rest"},
+      {"en": "cook", "es": "cocinar", "say": "kuk"},
+      {"en": "go shopping", "es": "ir de compras", "say": "gou SHA-ping"},
+      {"en": "clean the house", "es": "limpiar la casa", "say": "kliin de jaus"},
+      {"en": "stay home", "es": "quedarme en casa", "say": "stei joum"},
+      {"en": "go out", "es": "salir", "say": "gou aut"}
+    ]},
+    {"id": "wkwho", "type": "choice", "ask_es": "¿Con quién vas a estar este fin de semana?", "options": [
+      {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
+      {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
+      {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
+      {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
+      {"en": "alone", "es": "solo/a", "say": "a-LOUN"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"}
+    ]},
+    {"id": "person", "type": "name", "ask_es": "¿Con quién hablas todos los días?", "placeholder_es": "Escribe su nombre", "max": 20},
+    {"id": "weplan", "type": "choice", "ask_es": "¿Qué vas a hacer pronto con esa persona?", "options": [
+      {"en": "talk a lot", "es": "conversar mucho", "say": "tok a lat"},
+      {"en": "have lunch", "es": "almorzar", "say": "jav lanch"},
+      {"en": "have coffee", "es": "tomar un café", "say": "jav KO-fi"},
+      {"en": "go out", "es": "salir", "say": "gou aut"},
+      {"en": "cook", "es": "cocinar", "say": "kuk"},
+      {"en": "watch a movie", "es": "ver una película", "say": "uach a MU-vi"},
+      {"en": "take a walk", "es": "salir a caminar", "say": "teik a uok"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to {plan} tomorrow.", "es": "Mañana voy a {plan}.", "say": "aim GOU-ing tu {plan} tu-MA-rou"},
+    {"id": "p2", "en": "I'm going to be {wkwho} this weekend.", "es": "Este fin de semana voy a estar {wkwho}.", "say": "aim GOU-ing tu bi {wkwho} dis UIIK-end"},
+    {"id": "p3", "en": "I'm going to talk to {person}.", "es": "Voy a hablar con {person}.", "say": "aim GOU-ing tu tok tu {person}"},
+    {"id": "p4", "en": "We're going to {weplan}.", "es": "Vamos a {weplan}.", "say": "uir GOU-ing tu {weplan}"},
+    {"id": "p5", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou"}
+  ],
+  "words": [
+    {"en": "I'm going to", "es": "voy a (hacer algo)", "say": "aim GOU-ing tu"},
+    {"en": "tomorrow", "es": "mañana (el día siguiente)", "say": "tu-MA-rou", "note_es": "No es lo mismo que morning, la mañana del día."},
+    {"en": "be", "es": "estar, ser", "say": "bi"},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "We're", "es": "nosotros somos, estamos", "say": "uir", "note_es": "Forma corta de We are. We're going to es «vamos a»."},
+    {"en": "What are you", "es": "¿qué … (tú)?", "say": "uat ar iu"}
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "I'm going to: así se cuentan los planes",
+    "text_es": "En español decimos «voy a descansar». En inglés es casi igual, pieza por pieza: «I'm going to rest». No se puede saltar el I'm del principio ni el to antes de la acción. Si el plan es de dos o más personas, solo cambia el comienzo: «We're going to…» es «Vamos a…».",
+    "phrases": ["p1", "p2"]
+  },
+  "sound": {
+    "id": "ng",
+    "title_es": "Going termina en ng, sin una g fuerte",
+    "text_es": "En going, la g del final no se dice sola. El sonido ng sale por la nariz, como la n de «tengo» justo antes de la g. Se dice «GOU-ing» y el sonido se apaga suave: no es «GOU-in», y tampoco termina con un golpe de g.",
+    "words": [{"en": "going", "say": "GOU-ing"}]
+  },
+  "hunt": [
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "see you tomorrow", "es": "nos vemos mañana", "say": "sii iu tu-MA-rou", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "be", "options": ["be", "are", "what"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou", "answer": "p1", "keywords": ["going", "tomorrow"]},
+    {"id": "q2", "en": "What are your plans this weekend?", "es": "¿Qué planes tienes para este fin de semana?", "say": "uat ar ior plans dis UIIK-end", "answer": "p2", "keywords": ["going", "weekend"]},
+    {"id": "q3", "en": "Who are you going to talk to?", "es": "¿Con quién vas a hablar?", "say": "ju ar iu GOU-ing tu tok tu", "answer": "p3", "keywords": ["going", "talk"]}
+  ],
+  "review": [
+    {"lesson": "daily-life-10", "phrase": "p3"},
+    {"lesson": "daily-life-9", "phrase": "p4"},
+    {"lesson": "daily-life-8", "phrase": "p4"}
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "format": 2,
+  "id": "travel-2",
+  "topic": "travel",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo viajo",
+  "goal_es": "Vas a poder contar qué llevas siempre cuando viajas, qué no te gusta de viajar y cómo es tu lugar favorito.",
+  "slots": [
+    {"id": "take", "type": "choice", "ask_es": "¿Qué llevas siempre cuando viajas?", "options": [
+      {"en": "my phone", "es": "mi celular", "say": "mai foun"},
+      {"en": "my camera", "es": "mi cámara", "say": "mai KAM-ra"},
+      {"en": "a book", "es": "un libro", "say": "a buk"},
+      {"en": "a jacket", "es": "una chaqueta", "say": "a YA-ket"},
+      {"en": "a backpack", "es": "una mochila", "say": "a BAK-pak"},
+      {"en": "my pillow", "es": "mi almohada", "say": "mai PI-lou"},
+      {"en": "sunscreen", "es": "bloqueador solar", "say": "SAN-skrin"}
+    ]},
+    {"id": "dislike", "type": "choice", "ask_es": "¿Qué no te gusta de viajar?", "options": [
+      {"en": "flying", "es": "volar", "say": "FLAI-ing"},
+      {"en": "waiting", "es": "esperar", "say": "UEI-ting"},
+      {"en": "packing", "es": "hacer la maleta", "say": "PA-king"},
+      {"en": "getting up early", "es": "levantarme temprano", "say": "GUE-ting ap ER-li"},
+      {"en": "the cold", "es": "el frío", "say": "de kould"},
+      {"en": "the heat", "es": "el calor", "say": "de jiit"},
+      {"en": "traffic", "es": "el tráfico", "say": "TRA-fik"}
+    ]},
+    {"id": "placeq", "type": "choice", "ask_es": "¿Cómo es tu lugar favorito?", "options": [
+      {"en": "beautiful", "es": "hermoso", "say": "BIU-ti-ful"},
+      {"en": "quiet", "es": "tranquilo", "say": "KUAI-et"},
+      {"en": "fun", "es": "entretenido", "say": "fan"},
+      {"en": "big", "es": "grande", "say": "big"},
+      {"en": "small", "es": "pequeño", "say": "smol"},
+      {"en": "different", "es": "distinto", "say": "DI-frent"},
+      {"en": "warm", "es": "cálido", "say": "uorm"},
+      {"en": "cold", "es": "frío", "say": "kould"}
+    ]},
+    {"id": "sometimes", "type": "choice", "ask_es": "¿Cómo viajas a veces?", "options": [
+      {"en": "alone", "es": "solo/a", "say": "a-LOUN"},
+      {"en": "for work", "es": "por trabajo", "say": "for uerk"},
+      {"en": "by bus", "es": "en bus", "say": "bai bas"},
+      {"en": "abroad", "es": "al extranjero", "say": "a-BROD"},
+      {"en": "in the winter", "es": "en invierno", "say": "in de UIN-ter"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "with friends", "es": "con amigos", "say": "uiz frends"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I always take {take}.", "es": "Siempre llevo {take}.", "say": "ai OL-ueis teik {take}"},
+    {"id": "p2", "en": "I don't like {dislike}.", "es": "No me gusta {dislike}.", "say": "ai dount laik {dislike}"},
+    {"id": "p3", "en": "It's a {placeq} place.", "es": "Es un lugar {placeq}.", "say": "its a {placeq} pleis"},
+    {"id": "p4", "en": "I sometimes travel {sometimes}.", "es": "A veces viajo {sometimes}.", "say": "ai SAM-taims TRA-vel {sometimes}"},
+    {"id": "p5", "en": "I'm happy when I travel.", "es": "Soy feliz cuando viajo.", "say": "aim JA-pi uen ai TRA-vel"}
+  ],
+  "words": [
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "take", "es": "llevar", "say": "teik", "note_es": "Take es llevar algo contigo. También es tomar: take a bus."},
+    {"en": "I don't like", "es": "no me gusta", "say": "ai dount laik"},
+    {"en": "It's a", "es": "es un, es una", "say": "its a", "note_es": "It's es la forma corta de It is."},
+    {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am."},
+    {"en": "happy", "es": "feliz, contento/a", "say": "JA-pi"},
+    {"en": "when", "es": "cuando", "say": "uen"}
+  ],
+  "tip": {
+    "id": "frequency",
+    "title_es": "Always y sometimes van antes de la acción",
+    "text_es": "En español «siempre» y «a veces» se mueven con libertad: «Siempre llevo…», «Llevo siempre…». En inglés tienen un lugar fijo: después de I y antes de la acción. «I always take…», «I sometimes travel…». Nunca «I take always».",
+    "phrases": ["p1", "p4"]
+  },
+  "sound": {
+    "id": "a-ei",
+    "title_es": "La a de take y place suena «ei»",
+    "text_es": "En muchas palabras en inglés la letra a no suena «a», sino «ei»: take es «teik» y place es «pleis». La e del final no se dice: está ahí para avisar que la a cambia. No es «ta-ke» ni «pla-ce».",
+    "words": [{"en": "take", "say": "teik"}, {"en": "place", "say": "pleis"}]
+  },
+  "hunt": [
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+    {"en": "safe travels", "es": "buen viaje", "say": "seif TRA-vels", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "like", "options": ["like", "take", "place"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "happy", "options": ["happy", "always", "place"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you always take?", "es": "¿Qué llevas siempre?", "say": "uat du iu OL-ueis teik", "answer": "p1", "keywords": ["always", "take"]},
+    {"id": "q2", "en": "What don't you like?", "es": "¿Qué no te gusta?", "say": "uat dount iu laik", "answer": "p2", "keywords": ["don't", "like"]},
+    {"id": "q3", "en": "Is it a nice place?", "es": "¿Es un lugar lindo?", "say": "is it a nais pleis", "answer": "p3", "keywords": ["place"]}
+  ],
+  "review": [
+    {"lesson": "travel-1", "phrase": "p2"},
+    {"lesson": "travel-1", "phrase": "p3"}
+  ]
+}

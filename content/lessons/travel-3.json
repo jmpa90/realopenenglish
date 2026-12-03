@@ -1,0 +1,74 @@
+{
+  "format": 2,
+  "id": "travel-3",
+  "topic": "travel",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "A dónde quiero ir",
+  "goal_es": "Vas a poder decir a dónde quieres ir y qué quieres ver, contar que hablas un poco de inglés y preguntarle a otra persona por sus viajes.",
+  "slots": [
+    {"id": "dream", "type": "name", "ask_es": "¿A qué lugar quieres ir algún día?", "placeholder_es": "Escribe el lugar"},
+    {"id": "see", "type": "choice", "ask_es": "¿Qué quieres ver algún día?", "options": [
+      {"en": "the snow", "es": "la nieve", "say": "de snou"},
+      {"en": "the sea", "es": "el mar", "say": "de sii"},
+      {"en": "the desert", "es": "el desierto", "say": "de DE-sert"},
+      {"en": "the mountains", "es": "las montañas", "say": "de MAUN-tens"},
+      {"en": "a volcano", "es": "un volcán", "say": "a val-KEI-nou"},
+      {"en": "the pyramids", "es": "las pirámides", "say": "de PI-ra-mids"},
+      {"en": "the northern lights", "es": "la aurora boreal", "say": "de NOR-dern laits"},
+      {"en": "a big city", "es": "una ciudad grande", "say": "a big SI-ti"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to go to {dream}.", "es": "Quiero ir a {dream}.", "say": "ai uant tu gou tu {dream}"},
+    {"id": "p2", "en": "I can speak a little English.", "es": "Puedo hablar un poco de inglés.", "say": "ai kan spiik a LI-tol IN-glish"},
+    {"id": "p3", "en": "I want to see {see}.", "es": "Quiero ver {see}.", "say": "ai uant tu sii {see}"},
+    {"id": "p4", "en": "Where do you want to go?", "es": "¿A dónde quieres ir?", "say": "uer du iu uant tu gou"},
+    {"id": "p5", "en": "Do you like to travel?", "es": "¿Te gusta viajar?", "say": "du iu laik tu TRA-vel"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},
+    {"en": "go", "es": "ir", "say": "gou"},
+    {"en": "I can speak", "es": "puedo hablar, sé hablar", "say": "ai kan spiik"},
+    {"en": "a little English", "es": "un poco de inglés", "say": "a LI-tol IN-glish"},
+    {"en": "see", "es": "ver", "say": "sii"},
+    {"en": "Where", "es": "dónde, a dónde", "say": "uer"},
+    {"en": "do you", "es": "¿tú …?", "say": "du iu", "note_es": "Con Do you parten muchas preguntas: Do you like to travel."}
+  ],
+  "tip": {
+    "id": "want-to",
+    "title_es": "I want to + lo que quieres hacer",
+    "text_es": "En español decimos «Quiero ir», «Quiero ver». En inglés, entre want y la acción siempre va to: «I want to go», «I want to see». Sin ese to la frase queda incompleta. Con can es distinto: ahí la acción va directo, «I can speak».",
+    "phrases": ["p1", "p3"]
+  },
+  "sound": {
+    "id": "w",
+    "title_es": "Want y where empiezan con una u rápida",
+    "text_es": "La w en inglés suena como una u corta, pegada a la vocal que sigue: want es «uant» y where es «uer». No es una v ni una «gu»: los labios parten redondos, como para decir «u», y se abren de inmediato.",
+    "words": [{"en": "want", "say": "uant"}, {"en": "where", "say": "uer"}]
+  },
+  "hunt": [
+    {"en": "I want to", "es": "quiero", "say": "ai uant tu"},
+    {"en": "a little", "es": "un poco", "say": "a LI-tol"},
+    {"en": "passport please", "es": "su pasaporte, por favor", "say": "PAS-port pliis", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "speak", "options": ["speak", "where", "want"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where do you want to go?", "es": "¿A dónde quieres ir?", "say": "uer du iu uant tu gou", "answer": "p1", "keywords": ["want", "go"]},
+    {"id": "q2", "en": "Can you speak English?", "es": "¿Sabes hablar inglés?", "say": "kan iu spiik IN-glish", "answer": "p2", "keywords": ["can", "speak", "little"]},
+    {"id": "q3", "en": "What do you want to see?", "es": "¿Qué quieres ver?", "say": "uat du iu uant tu sii", "answer": "p3", "keywords": ["want", "see"]}
+  ],
+  "review": [
+    {"lesson": "travel-1", "phrase": "p2"},
+    {"lesson": "travel-2", "phrase": "p1"},
+    {"lesson": "travel-2", "phrase": "p3"}
+  ]
+}

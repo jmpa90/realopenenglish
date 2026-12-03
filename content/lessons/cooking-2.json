@@ -1,0 +1,97 @@
+{
+  "format": 2,
+  "id": "cooking-2",
+  "topic": "cooking",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que cocino",
+  "goal_es": "Vas a poder contar qué cocinas muy seguido y qué nunca cocinas, decir cómo es tu plato favorito y qué no usas en la cocina.",
+  "slots": [
+    {"id": "often", "type": "choice", "ask_es": "¿Qué cocinas muy seguido?", "options": [
+      {"en": "rice", "es": "arroz", "say": "rais"},
+      {"en": "pasta", "es": "fideos", "say": "PAS-ta"},
+      {"en": "chicken", "es": "pollo", "say": "CHI-ken"},
+      {"en": "soup", "es": "sopa", "say": "sup"},
+      {"en": "meat", "es": "carne", "say": "miit"},
+      {"en": "vegetables", "es": "verduras", "say": "VECH-ta-bols"},
+      {"en": "fish", "es": "pescado", "say": "fish"},
+      {"en": "beans", "es": "porotos", "say": "biins"}
+    ]},
+    {"id": "never", "type": "choice", "ask_es": "¿Qué no cocinas nunca?", "options": [
+      {"en": "fish", "es": "pescado", "say": "fish"},
+      {"en": "seafood", "es": "mariscos", "say": "SII-fud"},
+      {"en": "meat", "es": "carne", "say": "miit"},
+      {"en": "spicy food", "es": "comida picante", "say": "SPAI-si fud"},
+      {"en": "fried food", "es": "frituras", "say": "fraid fud"},
+      {"en": "pork", "es": "cerdo", "say": "pork"}
+    ]},
+    {"id": "dishq", "type": "choice", "ask_es": "¿Cómo es tu plato favorito?", "options": [
+      {"en": "easy", "es": "fácil", "say": "II-si"},
+      {"en": "simple", "es": "sencillo", "say": "SIM-pol"},
+      {"en": "quick", "es": "rápido", "say": "kuik"},
+      {"en": "healthy", "es": "saludable", "say": "JEL-zi"},
+      {"en": "cheap", "es": "barato", "say": "chiip"},
+      {"en": "traditional", "es": "típico", "say": "tra-DI-sho-nal"}
+    ]},
+    {"id": "nouse", "type": "choice", "ask_es": "¿Qué no usas en la cocina?", "options": [
+      {"en": "recipes", "es": "recetas", "say": "RE-si-pis"},
+      {"en": "a microwave", "es": "microondas", "say": "a MAI-krou-ueiv"},
+      {"en": "sugar", "es": "azúcar", "say": "SHU-guer"},
+      {"en": "much salt", "es": "mucha sal", "say": "mach solt"},
+      {"en": "butter", "es": "mantequilla", "say": "BA-ter"},
+      {"en": "an air fryer", "es": "freidora de aire", "say": "an er FRAI-er"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I cook {often} a lot.", "es": "Cocino {often} muy seguido.", "say": "ai kuk {often} a lat"},
+    {"id": "p2", "en": "I never cook {never}.", "es": "Nunca cocino {never}.", "say": "ai NE-ver kuk {never}"},
+    {"id": "p3", "en": "It's {dishq} and delicious.", "es": "Es {dishq} y delicioso.", "say": "its {dishq} and di-LI-shas"},
+    {"id": "p4", "en": "I sometimes try new things.", "es": "A veces pruebo cosas nuevas.", "say": "ai SAM-taims trai nu zings"},
+    {"id": "p5", "en": "I don't use {nouse}.", "es": "No uso {nouse}.", "say": "ai dount ius {nouse}"}
+  ],
+  "words": [
+    {"en": "never", "es": "nunca", "say": "NE-ver"},
+    {"en": "It's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de It is."},
+    {"en": "and", "es": "y", "say": "and"},
+    {"en": "delicious", "es": "delicioso, muy rico", "say": "di-LI-shas"},
+    {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+    {"en": "try", "es": "probar, intentar", "say": "trai"},
+    {"en": "new things", "es": "cosas nuevas", "say": "nu zings"},
+    {"en": "I don't", "es": "yo no…", "say": "ai dount", "note_es": "Va antes de la acción. Es la forma corta de I do not."}
+  ],
+  "tip": {
+    "id": "its",
+    "title_es": "It's no se puede saltar",
+    "text_es": "En español decimos «Es delicioso» y se entiende de qué hablamos. En inglés la frase necesita su it: «It's delicious». Decir solo «Is delicious» es un error muy común de quienes hablamos español. It's es la forma corta de It is, y sirve para «es» y para «está».",
+    "phrases": ["p3"]
+  },
+  "sound": {
+    "id": "sh",
+    "title_es": "La sh de delicious",
+    "text_es": "En delicious, las letras «ci» suenan como sh, el sonido que haces al pedir silencio: «di-LI-shas». Es el mismo sonido con que termina fish. No es una «ch»: el aire sale suave y seguido, sin golpe.",
+    "words": [{"en": "delicious", "say": "di-LI-shas"}, {"en": "fish", "say": "fish"}]
+  },
+  "hunt": [
+    {"en": "delicious", "es": "delicioso", "say": "di-LI-shas"},
+    {"en": "never", "es": "nunca", "say": "NE-ver"},
+    {"en": "so good", "es": "¡qué rico!", "say": "sou gud", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "never", "options": ["never", "things", "and"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "use", "options": ["use", "new", "and"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you cook a lot?", "es": "¿Qué cocinas muy seguido?", "say": "uat du iu kuk a lat", "answer": "p1", "keywords": ["cook", "lot"]},
+    {"id": "q2", "en": "What do you never cook?", "es": "¿Qué no cocinas nunca?", "say": "uat du iu NE-ver kuk", "answer": "p2", "keywords": ["never", "cook"]},
+    {"id": "q3", "en": "Is your favorite dish easy?", "es": "¿Tu plato favorito es fácil?", "say": "is ior FEI-vrit dish II-si", "answer": "p3", "keywords": ["delicious"]}
+  ],
+  "review": [
+    {"lesson": "cooking-1", "phrase": "p2"},
+    {"lesson": "cooking-1", "phrase": "p3"}
+  ]
+}
