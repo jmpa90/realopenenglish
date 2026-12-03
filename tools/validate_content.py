@@ -2,15 +2,19 @@
 """Checks the lesson content against docs/content-spec.md. Standard library only.
 
   python3 tools/validate_content.py                 validate everything under content/
-  python3 tools/validate_content.py --render        also print every lesson with its slots filled in (for reviewers)
+  python3 tools/validate_content.py --complete [TOPIC ...]   also require topics to be whole (1-3 or 1-12):
+                                                    the topics named, or every started topic if none is named
+  python3 tools/validate_content.py --render [ID]   print lessons with their slots filled in (all, or ids starting with ID)
   python3 tools/validate_content.py --prompt ID     print the ChatGPT hand-off for one lesson, with sample values
-  python3 tools/validate_content.py --match "text"  show which catalogue topics a learner's text matches
+  python3 tools/validate_content.py --match "text"  show which topics and interests a learner's text matches
   python3 tools/validate_content.py --write-index   write content/index.json (which lessons exist per topic)
   python3 tools/validate_content.py --catalogue-table   print the catalogue as a Markdown table
 
 Exits 0 when the content is valid, 1 when it is not, with one readable line per problem.
-The matcher (match_topics), the hand-off builder (build_handoff) and the note parser (parse_note) are the
-reference implementations of the algorithms in the spec; the page must behave the same.
+While a topic is being written, things that depend on a lesson that does not exist yet are listed as PENDING
+and do not fail; --complete turns them into errors.
+The matchers (match_topics, match_interests), the hand-off builder (build_handoff) and the note parser
+(parse_note) are the reference implementations of the algorithms in the spec; the page must behave the same.
 """
 import argparse
 import json
@@ -24,13 +28,14 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 
 # ---------- Limits (docs/content-spec.md, section 4.3) ----------
-FORMAT = 1
+FORMAT = 2
+SESSIONS = 12
+CHECKPOINTS = {6: (1, 2, 3, 4, 5), 12: (7, 8, 9, 10, 11)}  # checkpoint session -> the sessions it reviews
 PHRASES = 5
 CORE = 3  # p1 to p3 are a complete short lesson; p4 and p5 extend it
-MAX_WORDS_IN_PHRASE = {1: 7, 2: 8, 3: 9}
+CORE_NEW_WORDS = 5
 MIN_WORDS_IN_PHRASE = 2
 MAX_PHRASE_CHARS = 48
-NEW_WORDS = {1: (6, 9), 2: (4, 8), 3: (4, 8)}
 SLOTS = (2, 4)
 OPTIONS = (2, 8)
 OPTION_WORDS = 3
@@ -42,39 +47,79 @@ EXERCISES = (5, 6)
 DIALOGUE = 3
 QUESTION_WORDS = 7
 REVIEW = (2, 3)
+HUNT = 3
+CHECKPOINT_REVIEW = 12
+CHECKPOINT_DIALOGUE = 5
 TEXT_LIMITS = {"title_es": 40, "goal_es": 160, "ask_es": 60, "placeholder_es": 40, "note_es": 90,
                "tip.title_es": 50, "tip.text_es": 320, "sound.title_es": 50, "sound.text_es": 320,
                "word.es": 40, "phrase.es": 70}
 LEVELS = {"a0"}
-RESERVED_SLOTS = {"name"}  # filled from the profile, never declared
 
-# Grammar by lesson number (section 4.4).
-OPENERS = {
-    1: {"i", "i'm", "my"},
-    2: {"i", "i'm", "my", "it", "it's", "the"},
-    3: {"i", "i'm", "my", "it", "it's", "the", "do", "what", "what's", "where", "when", "who", "who's", "how",
-        "and", "can"},
+
+def max_words(n):
+    return 7 if n == 1 else 8 if n == 2 else 9
+
+
+def new_words(n):
+    return (6, 9) if n == 1 else (4, 8)
+
+
+# Slots the page fills without the lesson declaring them (section 4.2).
+#   name: the learner's name.  pron, poss: "él o ella", asked once per lesson that uses them.
+#   thing, do: the learner's interest, from content/interests.json; only in the generic topic.
+#   doinf: Spanish only, the infinitive of {do} ("Quiero {doinf} más").
+RESERVED = {"name", "pron", "poss", "thing", "do"}
+ES_ONLY = {"doinf": "do"}
+RESERVED_VALUES = {
+    "pron": [{"id": "he", "en": "he's", "es": "él", "say": "jis"},
+             {"id": "she", "en": "she's", "es": "ella", "say": "shis"}],
+    "poss": [{"id": "he", "en": "his", "es": "su", "say": "jis"},
+             {"id": "she", "en": "her", "es": "su", "say": "jer"}],
 }
-QUESTION_OPENERS = {"do", "what", "what's", "where", "when", "who", "who's", "how", "is", "are", "can"}
-BANNED_ALWAYS = {"doesn't", "didn't", "could", "would", "should", "will", "won't", "did", "was", "were", "had",
-                 "has", "does", "went", "he", "she", "they", "his", "her", "their", "wasn't", "weren't", "gonna",
-                 "wanna", "he's", "she's", "they're", "we're", "i'll", "i'd", "i've"}
-BANNED = {
-    1: BANNED_ALWAYS | {"don't", "not", "isn't", "aren't", "never", "can", "can't", "cannot", "but", "because"},
-    2: BANNED_ALWAYS | {"can", "can't", "cannot", "because"},
-    3: BANNED_ALWAYS,
-}
-QUESTIONS_ALLOWED_IN_PHRASES = {3}
+RESERVED_WORDS = {"he's": "pron", "she's": "pron", "his": "poss", "her": "poss"}  # may be listed in 'words'
+THIRD_PERSON_FROM = 5
+SUBJECT_VERBS = {"is", "can", "can't", "was"}  # the only words allowed right after a person's name as subject
+
+# Grammar by session (section 4.4). A word is allowed from the session given here.
+STATEMENT_OPENERS = {"i": 1, "i'm": 1, "my": 1, "hello": 1, "hi": 1, "it": 2, "it's": 2, "the": 2, "they're": 5,
+                     "there": 7, "there's": 7, "we": 9, "we're": 11}
+QUESTION_OPENERS = {"do": 1, "what": 1, "what's": 1, "where": 1, "when": 1, "who": 1, "who's": 1, "how": 1,
+                    "is": 1, "are": 1, "can": 3, "and": 3, "why": 4, "was": 8, "were": 8, "did": 10}
+HEARD_EARLY = {"did": 9}  # in a dialogue question the learner only hears, allowed one session before
+ALLOWED_FROM = {"don't": 2, "not": 2, "never": 2, "but": 2, "isn't": 2, "aren't": 2,
+                "can": 3, "can't": 3, "cannot": 3, "because": 4, "they're": 5,
+                "was": 8, "were": 8, "wasn't": 8, "weren't": 8, "we": 9, "had": 9,
+                "did": 10, "didn't": 10, "going": 11, "we're": 11}
+PAST_VERBS_FROM = 9
+THIRD_S = {"likes", "loves", "goes", "plays", "watches", "works", "lives", "wants", "makes", "eats", "sleeps",
+           "drives", "uses", "runs", "says", "knows", "needs", "cooks", "reads", "wins", "loses", "sells",
+           "teaches", "helps", "studies", "speaks", "listens", "gets", "gives", "comes", "takes", "writes",
+           "sings", "dances", "jumps", "walks", "thinks", "feels", "looks", "buys", "pays", "starts", "finishes"}
+NEVER = {"does", "doesn't", "has", "hasn't", "haven't", "he", "she", "they", "their", "would", "could", "should",
+         "will", "won't", "i'll", "i'd", "i've", "gonna", "wanna", "he's", "she's", "his", "her", "hers"} | THIRD_S
+BE_PAST = {"was", "were", "wasn't", "weren't"}
+IRREGULAR_PAST = {"went", "made", "got", "had", "saw", "ate", "bought", "took", "wrote", "drove", "ran", "came",
+                  "gave", "felt", "met", "said", "told", "found", "left", "paid", "sent", "spent", "drank", "sang",
+                  "swam", "rode", "built", "taught", "thought", "brought", "slept", "won", "lost", "broke", "knew",
+                  "heard", "kept", "sold", "sat", "stood", "woke", "wore", "flew", "grew", "drew", "threw", "forgot"}
 ED_OK = {"tired", "excited", "interested", "retired", "married", "bored", "relaxed", "worried", "scared", "red",
-         "bed", "need", "feed", "speed", "hundred", "seed", "weed", "indeed", "closed", "fried", "used"}
+         "bed", "need", "feed", "speed", "hundred", "seed", "weed", "indeed", "closed", "fried"}
+OWN_PAST_OPENERS = {"i", "it", "we", "my"}
 
 TIPS = {
     "subject-i": {1}, "adjective-first": {1}, "i-like": {1}, "a-with-jobs": {1}, "im": {1},
     "dont": {2}, "its": {2}, "frequency": {2}, "and-but": {2}, "plural-s": {2},
     "want-to": {3}, "can": {3}, "questions-do": {3}, "and-you": {3},
+    "because": {4}, "really-very": {4}, "too": {4},
+    "he-she": {5}, "be": {5}, "his-her": {5}, "theyre": {5},
+    "there-are": {7}, "numbers": {7}, "time-at-on": {7}, "how-many": {7},
+    "was": {8}, "last-yesterday": {8},
+    "past-ed": {9}, "past-irregular": {9}, "we": {9},
+    "did-question": {10}, "didnt": {10},
+    "going-to": {11}, "future-time": {11},
 }
 SOUNDS = {"h", "th-d", "th-z", "v", "sh", "j", "r", "w", "er", "long-i", "s-start", "final", "a-ei", "silent-e",
-          "o-a"}
+          "o-a", "ed", "ng"}
 EXERCISE_TYPES = {"choose_meaning", "choose_phrase", "order_words", "fill_gap"}
 
 # Spanish that would not read naturally in Chile (peninsular forms, formal usted).
@@ -82,9 +127,9 @@ ES_BANNED = ["vosotros", "vosotras", "vuestro", "vuestra", "vuestros", "vuestras
              "zumo", "patata", "aparcar", "vale", "habeis", "teneis", "sois", "podeis", "quereis", "usted",
              "futbol"]  # "futbol" catches the missing accent: accents are kept when checking this list
 
-TOP = {"format", "id", "topic", "lesson", "level", "title_es", "goal_es", "slots", "phrases", "words", "tip",
-       "sound", "exercises", "dialogue", "review"}
-REQUIRED = TOP - {"review"}
+LESSON_FIELDS = {"format", "id", "topic", "lesson", "kind", "level", "title_es", "goal_es", "slots", "phrases",
+                 "words", "tip", "sound", "hunt", "exercises", "dialogue", "review"}
+CHECKPOINT_FIELDS = {"format", "id", "topic", "lesson", "kind", "level", "title_es", "goal_es", "review", "dialogue"}
 
 SLOT_RE = re.compile(r"\{([a-z]+)\}")
 SLOT_TOKEN_RE = re.compile(r"^\{([a-z]+)\}[.,?]?$")
@@ -94,10 +139,13 @@ VOWELS = "aeiouü"
 
 class Report:
     def __init__(self):
-        self.errors = []
+        self.errors, self.pending = [], []
 
     def add(self, where, msg):
         self.errors.append(f"{where}: {msg}")
+
+    def wait(self, where, msg):
+        self.pending.append(f"{where}: {msg}")
 
 
 # ---------- Respelling ("say") ----------
@@ -161,8 +209,15 @@ def say_tokens(text):
     return out
 
 
+def lower_tokens(text):
+    return [v.lower() for k, v in en_tokens(text) if k == "word"]
+
+
 def check_say(rep, where, en, say, lexicon, seen):
     """Word-by-word alignment of an English text and its respelling, plus the lexicon."""
+    if not isinstance(en, str) or not isinstance(say, str):
+        rep.add(where, "en and say must be text")
+        return
     et, st = en_tokens(en), say_tokens(say)
     if len(et) != len(st):
         rep.add(where, f"'say' has {len(st)} words and 'en' has {len(et)}; they must match word for word "
@@ -182,8 +237,7 @@ def check_say(rep, where, en, say, lexicon, seen):
         if fixed is not None:
             allowed = fixed if isinstance(fixed, list) else [fixed]
             if sv not in allowed:
-                rep.add(where, f"'{ev}' must be respelled {' or '.join(allowed)} (content/say-lexicon.json), "
-                               f"found '{sv}'")
+                rep.add(where, f"'{ev}' must be respelled {' or '.join(allowed)} (the lexicon), found '{sv}'")
         else:
             seen.setdefault(key, {}).setdefault(sv, where)
 
@@ -211,10 +265,19 @@ def check_es(rep, where, text, limit=None):
         rep.add(where, "stray spaces")
 
 
-# ---------- Catalogue ----------
+# ---------- Catalogue and interests ----------
 def norm_text(text):
     t = strip_accents(text.lower())
     return " " + re.sub(r"[^a-z0-9]+", " ", t).strip() + " "
+
+
+def keyword_hits(t, keywords):
+    hits, first = 0, len(t)
+    for kw in keywords:
+        pos = t.find(" " + kw[:-1] if kw.endswith("*") else " " + kw + " ")
+        if pos >= 0:
+            hits, first = hits + 1, min(first, pos)
+    return hits, first
 
 
 def match_topics(text, catalogue):
@@ -222,28 +285,44 @@ def match_topics(text, catalogue):
     t = norm_text(text)
     found = []
     for topic in catalogue["topics"]:
-        hits, first = 0, len(t)
-        for kw in topic["keywords"]:
-            needle = " " + kw[:-1] if kw.endswith("*") else " " + kw + " "
-            pos = t.find(needle)
-            if pos >= 0:
-                hits += 1
-                first = min(first, pos)
+        hits, first = keyword_hits(t, topic["keywords"])
         if hits:
             found.append((-hits, first, topic["id"]))
     return [tid for _, _, tid in sorted(found)]
 
 
-def check_catalogue(rep, cat):
+def match_interests(text, interests):
+    """Reference matcher for the generic topic. Returns interest row ids, best first. Hand-made topics go first."""
+    t = norm_text(text)
+    found = []
+    for row in interests["rows"]:
+        hits, first = keyword_hits(t, row["keywords"])
+        if hits:
+            found.append((-hits, first, row["id"]))
+    return [rid for _, _, rid in sorted(found)]
+
+
+def check_keyword(rep, where, kw, owner, tid):
+    if not isinstance(kw, str) or not re.fullmatch(r"[a-z0-9]+( [a-z0-9]+)*\*?", kw):
+        rep.add(where, f"keyword {kw!r}: lower case, no accents or punctuation, optional * at the end")
+        return
+    if kw in owner:
+        rep.add(where, f"keyword {kw!r} is already in {owner[kw]}")
+    owner[kw] = tid
+    if len(kw.rstrip("*")) < 2:
+        rep.add(where, f"keyword {kw!r} is too short")
+
+
+def check_catalogue(rep, cat, owner):
     where = "content/catalogue.json"
     topics = cat.get("topics")
     if cat.get("format") != FORMAT or not isinstance(topics, list):
-        rep.add(where, "needs format 1 and a list of topics")
-        return set()
-    ids, owner = set(), {}
+        rep.add(where, f"needs format {FORMAT} and a list of topics")
+        return {}
+    ids = {}
     for i, t in enumerate(topics):
         w = f"{where}: topics[{i}]"
-        extra = set(t) - {"id", "kind", "name_es", "emoji", "keywords", "fallback"}
+        extra = set(t) - {"id", "kind", "name_es", "emoji", "sessions", "search_en", "keywords", "fallback"}
         if extra:
             rep.add(w, f"unknown fields {sorted(extra)}")
         tid = t.get("id", "")
@@ -251,30 +330,74 @@ def check_catalogue(rep, cat):
             rep.add(w, f"id {tid!r} must be lower-case words joined by hyphens")
         if tid in ids:
             rep.add(w, f"duplicate id {tid}")
-        ids.add(tid)
-        if t.get("kind") not in {"hobby", "job", "life"}:
-            rep.add(w, "kind must be hobby, job or life")
+        ids[tid] = t
+        if t.get("kind") not in {"hobby", "job", "life", "generic"}:
+            rep.add(w, "kind must be hobby, job, life or generic")
+        if t.get("sessions") not in (3, 12):
+            rep.add(w, "sessions must be 3 or 12")
         check_es(rep, f"{w}.name_es", t.get("name_es"), 40)
         if not t.get("emoji"):
             rep.add(w, "missing emoji")
+        se = t.get("search_en")
+        if not isinstance(se, list) or not 1 <= len(se) <= 3 or any(not isinstance(x, str) or not x for x in se):
+            rep.add(w, "search_en: one to three English search phrases")
         kws = t.get("keywords") or []
-        if len(kws) < 8:
+        if t.get("kind") == "generic":
+            if kws:
+                rep.add(w, "the generic topic has no keywords: content/interests.json feeds it")
+        elif len(kws) < 8:
             rep.add(w, f"{tid}: at least 8 keywords")
         for kw in kws:
-            if not re.fullmatch(r"[a-z0-9]+( [a-z0-9]+)*\*?", kw):
-                rep.add(w, f"keyword {kw!r}: lower case, no accents or punctuation, optional * at the end")
-            if kw in owner:
-                rep.add(w, f"keyword {kw!r} is already in topic {owner[kw]}")
-            owner[kw] = tid
-            if len(kw.rstrip("*")) < 2:
-                rep.add(w, f"keyword {kw!r} is too short")
+            check_keyword(rep, w, kw, owner, f"topic {tid}")
     if sum(1 for t in topics if t.get("fallback")) != 1:
         rep.add(where, "exactly one topic must have fallback: true")
+    if sum(1 for t in topics if t.get("kind") == "generic") != 1:
+        rep.add(where, "exactly one topic must have kind: generic")
     for i, test in enumerate(cat.get("tests", [])):
         got = match_topics(test["text"], cat)
         if set(got) != set(test["expect"]):
             rep.add(f"{where}: tests[{i}]", f"{test['text']!r} matched {got}, expected {test['expect']}")
     return ids
+
+
+def check_interests(rep, data, owner, lexicon, seen):
+    where = "content/interests.json"
+    rows = data.get("rows")
+    if data.get("format") != FORMAT or not isinstance(rows, list) or not rows:
+        rep.add(where, f"needs format {FORMAT} and a list of rows")
+        return
+    ids = set()
+    for i, r in enumerate(rows):
+        w = f"{where}: rows[{i}]"
+        if not isinstance(r, dict) or set(r) != {"id", "name_es", "keywords", "thing", "do"}:
+            rep.add(w, "a row has exactly id, name_es, keywords, thing and do")
+            continue
+        w = f"{where}: {r['id']}"
+        if not re.fullmatch(r"[a-z][a-z0-9]*(-[a-z0-9]+)*", str(r["id"])) or r["id"] in ids:
+            rep.add(w, "id must be unique, lower-case words joined by hyphens")
+        ids.add(r["id"])
+        check_es(rep, f"{w}.name_es", r["name_es"], 40)
+        if not isinstance(r["keywords"], list) or not r["keywords"]:
+            rep.add(w, "at least one keyword")
+        for kw in r["keywords"] or []:
+            check_keyword(rep, w, kw, owner, f"interest {r['id']}")
+        for part, fields, limit in (("thing", {"en", "es", "say"}, 3), ("do", {"en", "es", "es_inf", "say"}, 4)):
+            v = r[part]
+            if not isinstance(v, dict) or set(v) != fields:
+                rep.add(f"{w}.{part}", f"has exactly {sorted(fields)}")
+                continue
+            if not re.fullmatch(r"[A-Za-z' -]+", v["en"]) or len(v["en"].split()) > limit or len(v["en"]) > OPTION_EN_CHARS:
+                rep.add(f"{w}.{part}", f"{v['en']!r}: letters only, at most {limit} words and {OPTION_EN_CHARS} characters")
+            for tok in v["en"].lower().split():
+                if tok in NEVER or tok in ALLOWED_FROM or is_past_verb(tok):
+                    rep.add(f"{w}.{part}", f"'{tok}' cannot be used in an interest: it must fit sessions 1 to 3")
+            for f in fields - {"en", "say"}:
+                check_es(rep, f"{w}.{part}.{f}", v[f], OPTION_ES_CHARS)
+            check_say(rep, f"{w}.{part}", v["en"], v["say"], lexicon, seen)
+    for i, test in enumerate(data.get("tests", [])):
+        got = match_interests(test["text"], data)
+        if set(got) != set(test["expect"]):
+            rep.add(f"{where}: tests[{i}]", f"{test['text']!r} matched {got}, expected {test['expect']}")
 
 
 # ---------- Hand-off ----------
@@ -293,17 +416,21 @@ def clip(text, limit):
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
-def build_handoff(handoff, template, lesson, values, name, class_label, last=None, review=(), about=""):
-    """Reference builder for the ChatGPT text.
+def build_handoff(handoff, template, phrases, name, class_label, last=None, review=(), week=""):
+    """Reference builder for the ChatGPT text (section 6).
 
-    last: None for a first class, else {"title": str, "ok": int or None, "total": int, "comment": str}.
-    review: English sentences from the last class, already filled in, most in need of review first.
+    phrases: the English sentences of today's class, already filled in (three or five; six for a checkpoint).
+    last: None for a first class. With a pasted note: {"title", "ok", "total", "comment"}.
+          With the two-tap report: {"title", "how": id from self_report.how, "hard": English phrase or None}.
+          With neither: {"title"}.
+    review: English sentences of the last class, filled in, most in need of review first.
+    week: one Spanish line about the learner's week ("3 de 7 días con inglés. ...").
     Applies the cut order from handoff.json until the text fits max_chars. Returns (text, cuts applied).
     """
-    lim, empty = handoff["limits"], handoff["empty"]
+    lim, empty, selfr = handoff["limits"], handoff["empty"], handoff["self_report"]
     name = clip(name, lim["name"])
     review = list(review)[: lim["review_phrases"]]
-    state = {"comment": True, "review": len(review), "about": True, "last_title_only": False}
+    state = {"comment": True, "review": len(review), "week": True, "last_title_only": False}
 
     def render():
         if last is None:
@@ -311,20 +438,22 @@ def build_handoff(handoff, template, lesson, values, name, class_label, last=Non
         else:
             last_line = clip(last["title"], lim["last_title"]) + "."
             if not state["last_title_only"]:
+                detail = ""
                 if last.get("ok") is not None:
                     last_line += f" Nota: {last['ok']} de {last['total']} frases bien."
-                if state["comment"] and last.get("comment"):
-                    last_line += " " + clip(last["comment"], lim["last_comment"])
-        rv = review[: state["review"]]
+                    detail = last.get("comment") or ""
+                elif last.get("how"):
+                    last_line += " " + next(h["last"] for h in selfr["how"] if h["id"] == last["how"])
+                    detail = selfr["last_hard"].format(phrase=last["hard"]) if last.get("hard") else ""
+                if state["comment"] and detail:
+                    last_line += " " + clip(detail, lim["last_comment"])
         parts = {
             "name": name,
             "class_label": clip(class_label, lim["class_label"]),
             "last": last_line,
-            "review": "\n".join(f"R{i + 1}. {s}" for i, s in enumerate(rv)) or empty["review"],
-            "phrases": "\n".join(f"{i + 1}. {sentence(p['en'], values)}" for i, p in enumerate(lesson["phrases"])),
-            "questions": "\n".join(f"{'ABC'[i]}. {sentence(q['en'], values)}"
-                                   for i, q in enumerate(lesson["dialogue"])) or empty["questions"],
-            "about": clip(about, lim["about"]) if state["about"] and about else "-",
+            "week": clip(week, lim["week"]) if state["week"] and week else empty["week"],
+            "review": "\n".join(f"R{i + 1}. {s}" for i, s in enumerate(review[: state["review"]])) or empty["review"],
+            "phrases": "\n".join(f"{i + 1}. {s}" for i, s in enumerate(phrases)),
         }
         return re.sub(r"\{(\w+)\}", lambda m: parts.get(m.group(1), m.group(0)), "\n".join(handoff["templates"][template]))
 
@@ -333,14 +462,14 @@ def build_handoff(handoff, template, lesson, values, name, class_label, last=Non
     for cut in handoff["cut_order"][template]:
         if len(text) <= handoff["max_chars"]:
             break
-        if cut == "last_comment":
+        if cut == "week":
+            state["week"] = False
+        elif cut == "last_comment":
             state["comment"] = False
         elif cut == "review_to_1":
             state["review"] = min(state["review"], 1)
         elif cut == "review_to_0":
             state["review"] = 0
-        elif cut == "about":
-            state["about"] = False
         elif cut == "last_to_title":
             state["last_title_only"] = True
         cuts.append(cut)
@@ -348,26 +477,28 @@ def build_handoff(handoff, template, lesson, values, name, class_label, last=Non
     return text, cuts
 
 
-NUMBER_WORDS = {"uno": 1, "una": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5}
-NOTE_LABELS = [("ok", "frases bien"), ("review", "frases por repasar"), ("comprehension", "comprension"),
-               ("words", "palabras por repasar"), ("comment", "comentario"), ("end", "fin de nota")]
+NUMBER_WORDS = {"uno": 1, "una": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6}
+NOTE_LABELS = [("ok", "frases bien"), ("review", "frases por repasar"), ("skipped", "no alcanzamos"),
+               ("comment", "comentario"), ("end", "fin de nota")]
 
 
-def parse_note(pasted, phrases=PHRASES):
+def parse_note(pasted, phrases=PHRASES, raw_limit=300):
     """Reference parser for the note the learner pastes back (section 6.3). Never raises.
 
-    Returns {"parsed": bool, "ok": [...], "review": [...], "comprehension": str or None, "words": [...],
-    "comment": str, "raw": str}. It reads the last note in the text, with or without line breaks, and
-    tolerates Markdown, text around the note and numbers written as words. The unfilled template that travels
-    in the hand-off gives parsed: False.
+    phrases: how many phrases the class had (the numbers a note may name).
+    Returns {"parsed": bool, "ok": [...], "review": [...], "skipped": [...], "comment": str, "raw": str}.
+    It reads the last note in the text, with or without line breaks, and tolerates Markdown, text around
+    the note and numbers written as words. A phrase named on two lines counts once: understood beats review,
+    review beats not reached. The unfilled template that travels in the hand-off gives parsed: False.
     """
-    raw = unicodedata.normalize("NFC", pasted).strip()[-3000:]
-    out = {"parsed": False, "ok": [], "review": [], "comprehension": None, "words": [], "comment": "", "raw": raw}
-    text = re.sub(r"[*_`#>]", " ", raw)                       # Markdown marks become spaces: same length
+    text = unicodedata.normalize("NFC", pasted).strip()[-3000:]
+    out = {"parsed": False, "ok": [], "review": [], "skipped": [], "comment": "", "raw": text[:raw_limit]}
+    text = re.sub(r"[*_`#>]", " ", text)                      # Markdown marks become spaces: same length
     flat = "".join(strip_accents(c) or " " for c in text.lower())
     start = flat.rfind("nota de clase")
     if start < 0:
         return out
+    out["raw"] = " ".join(text[start:].split())[:raw_limit]
     marks = []
     for key, label in NOTE_LABELS:
         m = re.search(re.escape(label) + (r"\s*:" if key != "end" else ""), flat[start:])
@@ -383,54 +514,83 @@ def parse_note(pasted, phrases=PHRASES):
     for i, (_, value_from, key) in enumerate(marks):
         value_to = marks[i + 1][0] if i + 1 < len(marks) else len(flat)
         value, original = flat[value_from:value_to], " ".join(text[value_from:value_to].split())
-        if key in ("ok", "review"):
+        if key in ("ok", "review", "skipped"):
             out[key] = numbers(value)
-        elif key == "comprehension":
-            named = [w for w in ("buena", "regular", "baja") if re.search(rf"\b{w}\b", value)]
-            out[key] = named[0] if len(named) == 1 else None
-        elif key == "words" and "(" not in original:
-            words = [w.strip(" .-\"'«»") for w in re.split(r"[,;]| y ", original)]
-            out[key] = [w for w in words if w and strip_accents(w.lower()) not in ("ninguna", "nada", "no")][:8]
         elif key == "comment" and not original.startswith("("):
             out[key] = original.strip(" -")[:200]
     out["review"] = [n for n in out["review"] if n not in out["ok"]]
-    out["parsed"] = bool(out["ok"] or out["review"] or out["comprehension"])
+    out["skipped"] = [n for n in out["skipped"] if n not in out["ok"] and n not in out["review"]]
+    out["parsed"] = bool(out["ok"] or out["review"] or out["skipped"])
+    if not out["parsed"]:
+        out["comment"] = ""
     return out
 
 
 def check_handoff(rep, h):
     where = "content/handoff.json"
-    for key in ("url", "max_chars", "levels", "limits", "empty", "cut_order", "templates"):
+    for key in ("url", "max_chars", "levels", "limits", "empty", "cut_order", "templates", "self_report"):
         if key not in h:
             rep.add(where, f"missing '{key}'")
             return False
+    if h.get("format") != FORMAT:
+        rep.add(where, f"format must be {FORMAT}")
+    for needed in ("beginner", "checkpoint"):
+        if needed not in h["templates"]:
+            rep.add(where, f"missing template {needed}")
+            return False
     for level, tpl in h["levels"].items():
         if tpl not in h["templates"]:
-            rep.add(where, f"level {level} points at unknown template {tpl}")
+            rep.add(where, f"door {level} points at unknown template {tpl}")
     for name, lines in h["templates"].items():
         text = "\n".join(lines)
-        for ph in ("{name}", "{class_label}", "{last}", "{review}"):
+        for ph in ("{name}", "{class_label}", "{last}", "{week}", "{phrases}"):
             if ph not in text:
                 rep.add(where, f"template {name} lacks {ph}")
-        if "{phrases}" not in text and "{questions}" not in text:
-            rep.add(where, f"template {name} carries neither {{phrases}} nor {{questions}}")
-        for marker in ("NOTA DE CLASE", "Frases bien:", "Frases por repasar:", "Comprensión:",
-                       "Palabras por repasar:", "Comentario:", "FIN DE NOTA"):
+        for marker in ("NOTA DE CLASE", "Frases bien:", "Frases por repasar:", "No alcanzamos:", "Comentario:",
+                       "FIN DE NOTA"):
             if marker not in text:
                 rep.add(where, f"template {name} lacks the note line {marker!r} that the site parses")
         if name not in h["cut_order"]:
             rep.add(where, f"template {name} has no cut order")
+    sr = h["self_report"]
+    if not all(k in sr for k in ("ask_how", "how", "ask_hard", "hard_none", "last_hard")) \
+            or "{phrase}" not in sr.get("last_hard", ""):
+        rep.add(where, "self_report needs ask_how, how, ask_hard, hard_none and last_hard with {phrase}")
+        return False
     for i, test in enumerate(h.get("note_tests", [])):
-        got = parse_note(test["text"])
+        got = parse_note(test["text"], test.get("phrases", PHRASES), h["limits"].get("raw_note", 300))
         got.pop("raw")
         if got != test["expect"]:
             rep.add(f"{where}: note_tests[{i}]", f"parsed as {got}, expected {test['expect']}")
+    # The checkpoint class does not depend on the lesson: check its worst case once.
+    worst_last = {"title": "W" * 80, "ok": 5, "total": 5, "comment": "W" * 200}
+    text, _ = build_handoff(h, "checkpoint", ["W" * MAX_PHRASE_CHARS] * h["limits"]["checkpoint_phrases"],
+                            "W" * 30, "W" * 120, worst_last, (), "W" * 200)
+    if len(text) > h["max_chars"]:
+        rep.add(where, f"the checkpoint hand-off is {len(text)} characters in the worst case, after every cut; "
+                       f"the limit is {h['max_chars']}")
     return True
 
 
-def worst_values(lesson):
+class Context:
+    """What a lesson check needs to know besides the lesson itself."""
+
+    def __init__(self, topics, interests, lexicon, handoff):
+        self.topics, self.lexicon, self.handoff = topics, lexicon, handoff
+        rows = interests.get("rows") if isinstance(interests, dict) else None
+        self.rows = [r for r in rows or [] if isinstance(r, dict) and isinstance(r.get("thing"), dict)
+                     and isinstance(r.get("do"), dict)]
+        self.seen = {}
+        things = [str(r["thing"].get("en", "")) for r in self.rows] or ["W" * OPTION_EN_CHARS]
+        dos = [str(r["do"].get("en", "")) for r in self.rows] or ["W" * OPTION_EN_CHARS]
+        self.thing_words = max(len(x.split()) for x in things) if self.rows else 3
+        self.do_words = max(len(x.split()) for x in dos) if self.rows else 4
+        self.thing_long, self.do_long = max(things, key=len), max(dos, key=len)
+
+
+def worst_values(lesson, ctx):
     """The longest value for every slot: the case the length limits must survive."""
-    vals = {"name": "W" * 30}
+    vals = {"name": "W" * 30, "pron": "she's", "poss": "his", "thing": ctx.thing_long, "do": ctx.do_long}
     for s in lesson.get("slots", []):
         if s.get("type") == "name":
             vals[s["id"]] = "W" * min(int(s.get("max", NAME_SLOT_MAX)), NAME_SLOT_MAX)
@@ -441,31 +601,27 @@ def worst_values(lesson):
     return vals
 
 
-def sample_values(lesson, es=False, say=False):
+def sample_values(lesson, ctx, field="en", row=None, person="he"):
+    """One plausible value per slot, for --render and --prompt. field: en, es or say."""
     vals = {"name": "Camila"}
+    for key, options in RESERVED_VALUES.items():
+        vals[key] = next(o for o in options if o["id"] == person)[field]
+    row = row or (ctx.rows[0] if ctx.rows else None)
+    if row:
+        vals["thing"] = row["thing"][field]
+        vals["do"] = row["do"][field]
+        vals["doinf"] = row["do"]["es_inf"]
     for s in lesson.get("slots", []):
         if s.get("type") == "name":
-            vals[s["id"]] = "Santiago" if "ciudad" in s.get("ask_es", "").lower() else "Alex Soto"
+            vals[s["id"]] = "Santiago" if "ciudad" in s.get("ask_es", "").lower() else "Alex"
         elif s.get("options"):
-            o = s["options"][0]
-            vals[s["id"]] = o["say"] if say else o["es"] if es else o["en"]
+            vals[s["id"]] = s["options"][0][field]
     return vals
 
 
-def check_handoff_length(rep, where, lesson, handoff):
-    worst = worst_values(lesson)
-    review = ["W" * MAX_PHRASE_CHARS] * handoff["limits"]["review_phrases"]
-    last = {"title": "W" * 80, "ok": 5, "total": 5, "comment": "W" * 200}
-    for template in handoff["templates"]:
-        text, _ = build_handoff(handoff, template, lesson, worst, "W" * 30, "W" * 120, last, review, "W" * 300)
-        if len(text) > handoff["max_chars"]:
-            rep.add(where, f"the {template} hand-off is {len(text)} characters in the worst case, after every cut; "
-                           f"the limit is {handoff['max_chars']}. Shorten the phrases or the slot options")
-
-
 # ---------- Lessons ----------
-def lower_tokens(text):
-    return [v.lower() for k, v in en_tokens(text) if k == "word"]
+def is_past_verb(tok):
+    return tok in IRREGULAR_PAST or (tok.endswith("ed") and len(tok) > 3 and tok not in ED_OK)
 
 
 def proper_noun_positions(text):
@@ -478,7 +634,28 @@ def proper_noun_positions(text):
     return out
 
 
-def check_en_text(rep, where, text, lesson_no, question):
+def stems(tok):
+    """A word with and without a plural ending, so 'race' counts as a word of a lesson that says 'races'."""
+    return {tok, re.sub(r"s$", "", tok), re.sub(r"es$", "", tok)}
+
+
+def check_words_allowed(rep, where, tokens, n, heard=False):
+    for tok in tokens:
+        if heard and HEARD_EARLY.get(tok, 99) <= n:
+            continue
+        if tok in NEVER:
+            hint = "use the {pron} or {poss} slot" if tok in RESERVED_WORDS else \
+                "no third-person verb is produced in the twelve sessions" if tok in THIRD_S | {"does", "doesn't", "has"} \
+                else "outside the twelve sessions"
+            rep.add(where, f"'{tok}' is not allowed ({hint}; section 4.4)")
+        elif ALLOWED_FROM.get(tok, 1) > n:
+            rep.add(where, f"'{tok}' is allowed from session {ALLOWED_FROM[tok]}, this is session {n} (section 4.4)")
+        elif is_past_verb(tok) and n < PAST_VERBS_FROM:
+            rep.add(where, f"'{tok}' looks like a past tense; past verbs start at session {PAST_VERBS_FROM} "
+                           f"(if it is an adjective, report it so it is added to ED_OK)")
+
+
+def check_en_text(rep, where, text, n, question, heard=False):
     if not isinstance(text, str) or not text:
         rep.add(where, "missing English text")
         return
@@ -489,20 +666,11 @@ def check_en_text(rep, where, text, lesson_no, question):
     end = "?" if question else "."
     if not text.endswith(end):
         rep.add(where, f"{text!r} must end with '{end}'")
-    for tok in lower_tokens(text):
-        if tok in BANNED[lesson_no]:
-            rep.add(where, f"'{tok}' is not allowed in lesson {lesson_no} (grammar scope, section 4.4)")
-        if tok.endswith("ed") and len(tok) > 3 and tok not in ED_OK:
-            rep.add(where, f"'{tok}' looks like a past tense; lessons 1 to 3 use the present only "
-                           f"(if it is an adjective, add it to ED_OK in tools/validate_content.py)")
+    check_words_allowed(rep, where, lower_tokens(text), n, heard)
 
 
-def check_lesson(rep, path, lesson, topic_ids, lexicon, seen):
-    where = str(path.relative_to(ROOT))
-    if not isinstance(lesson, dict):
-        rep.add(where, "the file must hold one JSON object")
-        return False
-    extra, missing = set(lesson) - TOP, REQUIRED - set(lesson)
+def check_header(rep, where, path, lesson, ctx, fields):
+    extra, missing = set(lesson) - fields, fields - {"review"} - set(lesson)
     if extra:
         rep.add(where, f"unknown fields {sorted(extra)}")
     if missing:
@@ -511,27 +679,85 @@ def check_lesson(rep, path, lesson, topic_ids, lexicon, seen):
     n = lesson["lesson"]
     if lesson["format"] != FORMAT:
         rep.add(where, f"format must be {FORMAT}")
-    if n not in (1, 2, 3):
-        rep.add(where, "lesson must be 1, 2 or 3")
-        return False
-    if lesson["topic"] not in topic_ids:
+    topic = ctx.topics.get(lesson["topic"])
+    if topic is None:
         rep.add(where, f"topic {lesson['topic']!r} is not in content/catalogue.json")
+    elif n > topic.get("sessions", SESSIONS):
+        rep.add(where, f"topic {lesson['topic']} goes up to session {topic['sessions']} (catalogue 'sessions')")
     if lesson["id"] != f"{lesson['topic']}-{n}" or path.stem != lesson["id"]:
-        rep.add(where, f"id must be '<topic>-<lesson>' and equal the file name (id {lesson['id']!r})")
+        rep.add(where, f"id must be '<topic>-<session>' and equal the file name (id {lesson['id']!r})")
     if lesson["level"] not in LEVELS:
         rep.add(where, f"level must be one of {sorted(LEVELS)}")
     check_es(rep, f"{where}: title_es", lesson["title_es"], TEXT_LIMITS["title_es"])
     check_es(rep, f"{where}: goal_es", lesson["goal_es"], TEXT_LIMITS["goal_es"])
+    return True
+
+
+def check_checkpoint(rep, path, lesson, ctx):
+    where = str(path.relative_to(ROOT))
+    if not check_header(rep, where, path, lesson, ctx, CHECKPOINT_FIELDS):
+        return False
+    n, topic = lesson["lesson"], lesson["topic"]
+    span = CHECKPOINTS[n]
+    for field, size, key, ids in (("review", CHECKPOINT_REVIEW, "phrase", [f"p{k + 1}" for k in range(CORE)]),
+                                  ("dialogue", CHECKPOINT_DIALOGUE, "question", [f"q{k + 1}" for k in range(DIALOGUE)])):
+        entries = lesson.get(field)
+        if not isinstance(entries, list) or len(entries) != size:
+            rep.add(where, f"{field}: a checkpoint has exactly {size} entries")
+            continue
+        seen_refs, sessions = set(), {}
+        for i, r in enumerate(entries):
+            w = f"{where}: {field}[{i}]"
+            if not isinstance(r, dict) or set(r) != {"lesson", key}:
+                rep.add(w, f"an entry has exactly lesson and {key}")
+                continue
+            m = re.fullmatch(re.escape(topic) + r"-(\d+)", str(r["lesson"]))
+            if not m or int(m.group(1)) not in span:
+                rep.add(w, f"{r['lesson']!r}: checkpoint {n} reviews sessions {span[0]} to {span[-1]} of {topic}")
+                continue
+            if r[key] not in ids:
+                rep.add(w, f"{key} must be one of {ids}" + (" (core phrases only)" if key == "phrase" else ""))
+            if (r["lesson"], r[key]) in seen_refs:
+                rep.add(w, "the same entry appears twice")
+            seen_refs.add((r["lesson"], r[key]))
+            sessions[int(m.group(1))] = sessions.get(int(m.group(1)), 0) + 1
+        if field == "review" and any(sessions.get(s, 0) < 2 for s in span):
+            rep.add(where, f"review: at least two core phrases from each of sessions {span[0]} to {span[-1]}")
+        if field == "dialogue" and len(sessions) < 3:
+            rep.add(where, "dialogue: questions from at least three different sessions")
+    return True
+
+
+def check_lesson(rep, path, lesson, ctx):
+    where = str(path.relative_to(ROOT))
+    lexicon, seen = ctx.lexicon, ctx.seen
+    if not isinstance(lesson, dict):
+        rep.add(where, "the file must hold one JSON object")
+        return False
+    n, kind = lesson.get("lesson"), lesson.get("kind")
+    if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= SESSIONS:
+        rep.add(where, f"lesson must be a session number, 1 to {SESSIONS}")
+        return False
+    if kind not in ("lesson", "checkpoint") or (kind == "checkpoint") != (n in CHECKPOINTS):
+        rep.add(where, f"kind must be 'checkpoint' for sessions {sorted(CHECKPOINTS)} and 'lesson' for the others")
+        return False
+    if kind == "checkpoint":
+        return check_checkpoint(rep, path, lesson, ctx)
+    if not check_header(rep, where, path, lesson, ctx, LESSON_FIELDS):
+        return False
+    generic = (ctx.topics.get(lesson["topic"]) or {}).get("kind") == "generic"
 
     # Slots
     slots = {}
-    if not isinstance(lesson["slots"], list) or not SLOTS[0] <= len(lesson["slots"]) <= SLOTS[1]:
-        rep.add(where, f"slots: between {SLOTS[0]} and {SLOTS[1]} are needed")
-    for i, s in enumerate(lesson["slots"] or []):
+    low = 0 if generic else SLOTS[0]
+    if not isinstance(lesson["slots"], list) or not low <= len(lesson["slots"]) <= SLOTS[1]:
+        rep.add(where, f"slots: between {low} and {SLOTS[1]} are needed")
+    for i, s in enumerate(lesson["slots"] if isinstance(lesson["slots"], list) else []):
         w = f"{where}: slots[{i}]"
         sid = s.get("id", "")
-        if not re.fullmatch(r"[a-z]{2,12}", sid) or sid in RESERVED_SLOTS:
-            rep.add(w, f"id {sid!r}: 2 to 12 lower-case letters, and not a reserved name {sorted(RESERVED_SLOTS)}")
+        if not re.fullmatch(r"[a-z]{2,12}", sid) or sid in RESERVED or sid in ES_ONLY:
+            rep.add(w, f"id {sid!r}: 2 to 12 lower-case letters, and not a reserved name "
+                       f"{sorted(RESERVED | set(ES_ONLY))}")
         if sid in slots:
             rep.add(w, f"duplicate slot {sid}")
         slots[sid] = s
@@ -558,9 +784,7 @@ def check_lesson(rep, path, lesson, topic_ids, lexicon, seen):
                 words = o["en"].split()
                 if len(words) > OPTION_WORDS or len(o["en"]) > OPTION_EN_CHARS:
                     rep.add(ow, f"{o['en']!r}: at most {OPTION_WORDS} words and {OPTION_EN_CHARS} characters")
-                for tok in (x.lower() for x in words):
-                    if tok in BANNED[n]:
-                        rep.add(ow, f"'{tok}' is not allowed in lesson {n}")
+                check_words_allowed(rep, ow, [x.lower() for x in words], n)
                 check_es(rep, f"{ow}.es", o["es"], OPTION_ES_CHARS)
                 check_say(rep, ow, o["en"], o["say"], lexicon, seen)
                 if s.get("other") and o["en"] != o["es"]:
@@ -570,108 +794,196 @@ def check_lesson(rep, path, lesson, topic_ids, lexicon, seen):
             rep.add(w, "type must be 'choice' or 'name'")
         if extra:
             rep.add(w, f"unknown fields {sorted(extra)}")
-
     if sum(1 for s in slots.values() if s.get("type") == "name") > 1:
         rep.add(where, "at most one 'name' slot per lesson: it is the only place where the learner has to type")
 
     def slot_words(sid):
-        s = slots.get(sid)
-        if sid in RESERVED_SLOTS:
+        if sid == "thing":
+            return ctx.thing_words
+        if sid == "do":
+            return ctx.do_words
+        if sid in RESERVED:
             return 1
+        s = slots.get(sid)
         if not s:
             return 0
         longest = max((len(o.get("en", "").split()) for o in s.get("options", [])), default=0)
         return max(longest, NAME_SLOT_WORDS) if s.get("type") == "name" or s.get("other") else longest
 
+    reserved_used = set()
+
     def check_slot_use(w, item):
-        used = [SLOT_RE.findall(item.get(f, "")) for f in ("en", "es", "say")]
-        if not (sorted(used[0]) == sorted(used[1]) == sorted(used[2])):
-            rep.add(w, "en, es and say must carry the same slots")
-        for sid in used[0]:
-            if sid not in slots and sid not in RESERVED_SLOTS:
+        en, say = (SLOT_RE.findall(item.get(f) or "") for f in ("en", "say"))
+        es = [ES_ONLY.get(x, x) for x in SLOT_RE.findall(item.get("es") or "")]
+        if sorted(en) != sorted(say):
+            rep.add(w, "en and say must carry the same slots")
+        if sorted(x for x in en if x != "poss") != sorted(x for x in es if x != "poss"):
+            rep.add(w, "en and es must carry the same slots (only {poss} may be missing in Spanish, where it is 'su')")
+        if any(x in ES_ONLY for x in en + say):
+            rep.add(w, f"{sorted(ES_ONLY)} only exist in Spanish text")
+        for sid in en:
+            if sid in RESERVED:
+                reserved_used.add(sid)
+                if sid in ("pron", "poss") and n < THIRD_PERSON_FROM:
+                    rep.add(w, f"{{{sid}}} (he, she) starts at session {THIRD_PERSON_FROM}")
+                if sid in ("thing", "do") and not generic:
+                    rep.add(w, f"{{{sid}}} only exists in the generic topic")
+            elif sid not in slots:
                 rep.add(w, f"slot {{{sid}}} is not declared")
-        return used[0]
+        return en
 
     # Phrases
-    phrases, used_slots, personalised = {}, set(), 0
-    worst = worst_values(lesson)
+    phrases, used_slots, personalised, third_person, questions_at = {}, set(), 0, 0, []
+    worst = worst_values(lesson, ctx)
     if not isinstance(lesson["phrases"], list) or len(lesson["phrases"]) != PHRASES:
         rep.add(where, f"phrases: exactly {PHRASES} are needed")
-    for i, p in enumerate(lesson["phrases"] or []):
+    for i, p in enumerate(lesson["phrases"] if isinstance(lesson["phrases"], list) else []):
         w = f"{where}: phrases[{i}]"
-        if set(p) != {"id", "en", "es", "say"}:
+        if not isinstance(p, dict) or set(p) != {"id", "en", "es", "say"}:
             rep.add(w, "a phrase has exactly id, en, es and say")
             continue
         if p["id"] != f"p{i + 1}":
             rep.add(w, f"id must be p{i + 1}")
         phrases[p["id"]] = p
-        is_question = p["en"].endswith("?")
-        if is_question and n not in QUESTIONS_ALLOWED_IN_PHRASES:
-            rep.add(w, f"lesson {n} phrases are statements; the learner asks questions from lesson 3")
+        is_question = str(p["en"]).endswith("?")
+        if is_question:
+            questions_at.append(i)
         check_en_text(rep, w, p["en"], n, is_question)
         check_es(rep, f"{w}.es", p["es"], TEXT_LIMITS["phrase.es"])
         check_say(rep, w, p["en"], p["say"], lexicon, seen)
         here = check_slot_use(w, p)
         used_slots.update(here)
-        if len(here) > 1:
-            rep.add(w, "at most one slot per phrase")
+        if sum(1 for x in here if x not in RESERVED) > 1 or len(here) > 2:
+            rep.add(w, "at most one slot of the lesson per phrase (plus one reserved slot)")
         personalised += bool(here)
         toks = en_tokens(p["en"])
-        if toks:
-            first = toks[0][1].lower() if toks[0][0] == "word" else None
-            if first not in OPENERS[n]:
-                rep.add(w, f"{p['en']!r}: a lesson {n} phrase starts with one of {sorted(OPENERS[n])}")
-            words = [v.lower() for k, v in toks if k == "word"]
-            if first == "my" and not ({"is", "are"} & set(words) if n > 1 else "is" in words):
-                rep.add(w, "after 'My ...' the only verb allowed is 'is'" + (" or 'are'" if n > 1 else "")
-                        + " (no third-person verbs such as 'likes')")
-            count = sum(1 if k == "word" else slot_words(v) for k, v in toks)
-            if not MIN_WORDS_IN_PHRASE <= count <= MAX_WORDS_IN_PHRASE[n]:
-                rep.add(w, f"{count} words with its longest slot option; lesson {n} allows "
-                           f"{MIN_WORDS_IN_PHRASE} to {MAX_WORDS_IN_PHRASE[n]}")
-            if len(fill(p["en"], worst)) > MAX_PHRASE_CHARS:
-                rep.add(w, f"longer than {MAX_PHRASE_CHARS} characters with its longest slot option")
+        if not toks:
+            continue
+        words = [v.lower() for k, v in toks if k == "word"]
+        kind0, first = toks[0][0], toks[0][1].lower()
+        if "pron" in here and (kind0, first) != ("slot", "pron"):
+            rep.add(w, "{pron} (He's, She's) opens the phrase")
+        if kind0 == "slot":
+            third_person += first != "thing"
+            if first == "do" or (n < THIRD_PERSON_FROM and first != "thing"):
+                rep.add(w, f"{p['en']!r}: a phrase opens with a slot only from session {THIRD_PERSON_FROM} "
+                           f"(a person or pet the learner names, {{pron}} or {{poss}})")
+            if first not in ("pron", "poss") and (len(toks) < 2 or toks[1][0] != "word"
+                                                  or toks[1][1].lower() not in SUBJECT_VERBS):
+                rep.add(w, f"after a name as subject only {sorted(SUBJECT_VERBS)} may follow "
+                           f"(no third-person verbs such as 'likes')")
+        else:
+            table = QUESTION_OPENERS if is_question else STATEMENT_OPENERS
+            if table.get(first, 99) > n:
+                allowed = sorted(k for k, v in table.items() if v <= n)
+                rep.add(w, f"{p['en']!r}: in session {n} a {'question' if is_question else 'statement'} "
+                           f"starts with one of {allowed}")
+            third_person += first == "they're"
+            if first == "my" and not is_question:
+                verbs = {"is"} | ({"are"} if n > 1 else set()) | ({"can", "can't"} if n >= THIRD_PERSON_FROM else set()) \
+                    | ({"was", "were"} if n >= 8 else set())
+                if not verbs & set(words):
+                    rep.add(w, f"after 'My ...' the only verbs allowed in session {n} are {sorted(verbs)} "
+                               f"(no third-person verbs such as 'likes')")
+                third_person += n >= THIRD_PERSON_FROM
+        past = [t for t in words if t in BE_PAST or t == "didn't" or is_past_verb(t)]
+        if past and not is_question:
+            if kind0 != "word" or first not in OWN_PAST_OPENERS:
+                rep.add(w, f"{p['en']!r}: a past phrase is about the learner and starts with I, It, We or My "
+                           f"(own past, never a result)")
+            elif first == "my" and any(t not in BE_PAST for t in past):
+                rep.add(w, "after 'My ...' the past is only 'was' or 'were' (how it was, never a result)")
+        count = sum(1 if k == "word" else slot_words(v) for k, v in toks)
+        if not MIN_WORDS_IN_PHRASE <= count <= max_words(n):
+            rep.add(w, f"{count} words with its longest slot value; session {n} allows "
+                       f"{MIN_WORDS_IN_PHRASE} to {max_words(n)}")
+        if len(fill(p["en"], worst)) > MAX_PHRASE_CHARS:
+            rep.add(w, f"longer than {MAX_PHRASE_CHARS} characters with its longest slot value")
+
     texts = [p["en"] for p in phrases.values()]
-    asked = sum(t.endswith("?") for t in texts)
-    has = lambda *words: any(set(words) & set(lower_tokens(t)) for t in texts)
-    if n == 2 and not has("don't", "not", "never"):
-        rep.add(where, "lesson 2 teaches saying what I do not do: at least one phrase with don't, not or never")
-    if n == 2 and not has("it's", "it"):
-        rep.add(where, "lesson 2 teaches opinions: at least one phrase with It's + adjective")
-    if n == 3 and asked != 2:
-        rep.add(where, f"lesson 3 has exactly 2 questions the learner asks among its 5 phrases (found {asked})")
-    if n == 3 and not has("want", "can", "can't"):
-        rep.add(where, "lesson 3 teaches 'I want to' and 'I can': at least one phrase with want, can or can't")
-    if any(t.endswith("?") for t in texts[:CORE]):
-        rep.add(where, f"the first {CORE} phrases are the core of the lesson and must be statements")
+
+    def has(*ws):
+        return sum(bool(set(ws) & set(lower_tokens(t))) for t in texts)
+
+    asked = len(questions_at)
+    in_core = sum(1 for i in questions_at if i < CORE)
+    if asked and n < 3:
+        rep.add(where, f"session {n} phrases are statements; the learner asks questions from session 3")
+    if asked > 2:
+        rep.add(where, "at most two of the five phrases are questions")
+    if in_core > (1 if n == 10 else 0):
+        rep.add(where, "the core (p1 to p3) is made of statements"
+                + (", with at most one question in session 10" if n == 10 else ""))
+    must = {
+        2: [(has("don't", "not", "never") >= 1, "at least one phrase with don't, not or never"),
+            (has("it's", "it") >= 1, "at least one phrase with It's + adjective")],
+        3: [(asked == 2, f"exactly 2 questions the learner asks (found {asked})"),
+            (has("want", "can", "can't") >= 1, "at least one phrase with want, can or can't")],
+        4: [(has("because") >= 1, "at least one phrase with because"),
+            (has("really", "very", "too") >= 1, "at least one phrase with really, very or too")],
+        5: [(third_person >= 2, "at least two phrases about the learner's own person or pet "
+                                "({pron}, {poss}, a name, My ... is, They're)")],
+        7: [(has("there", "there's") >= 1, "at least one phrase with There are or There's"),
+            (asked >= 1, "at least one question the learner asks (When is...? How many...?)")],
+        8: [(has("was", "were") >= 2, "at least two phrases with was")],
+        9: [(4 <= len({t for x in texts for t in lower_tokens(x) if is_past_verb(t)}) <= 6,
+             "four to six different past verbs")],
+        10: [(any("did" in lower_tokens(t) and t.endswith("?") for t in texts), "at least one question with Did"),
+             (has("didn't") >= 1, "at least one phrase with didn't")],
+        11: [(has("going") >= 2, "at least two phrases with going to")],
+    }
+    for ok, what in must.get(n, []):
+        if not ok:
+            rep.add(where, f"session {n} needs {what} (section 4.4)")
     for sid in slots:
         if sid not in used_slots:
             rep.add(where, f"slot {{{sid}}} is declared but no phrase uses it")
     if personalised < 2:
         rep.add(where, "at least 2 of the 5 phrases must carry a slot (the lesson has to be about the learner)")
+    if generic and not {"thing", "do"} & reserved_used:
+        rep.add(where, "a generic lesson uses {thing} or {do}")
 
     # Words
     literal = [lower_tokens(p["en"]) for p in phrases.values()]
-    lo, hi = NEW_WORDS[n]
-    taught = set()
+    core_literal = literal[:CORE]
+    core_slots = {s for p in list(phrases.values())[:CORE] for s in SLOT_RE.findall(p["en"])}
+    lo, hi = new_words(n)
+    taught, in_core_words = set(), 0
+
+    def inside(toks, seqs):
+        return any(seq[k:k + len(toks)] == toks for seq in seqs for k in range(len(seq)))
+
     if not isinstance(lesson["words"], list) or not lo <= len(lesson["words"]) <= hi:
-        rep.add(where, f"words: lesson {n} teaches between {lo} and {hi} new words or chunks")
-    for i, wd in enumerate(lesson["words"] or []):
+        rep.add(where, f"words: session {n} teaches between {lo} and {hi} new words or chunks")
+    for i, wd in enumerate(lesson["words"] if isinstance(lesson["words"], list) else []):
         w = f"{where}: words[{i}]"
-        if not {"en", "es", "say"} <= set(wd) or set(wd) - {"en", "es", "say", "note_es"}:
+        if not isinstance(wd, dict) or not {"en", "es", "say"} <= set(wd) or set(wd) - {"en", "es", "say", "note_es"}:
             rep.add(w, "a word has en, es, say and optionally note_es")
             continue
         toks = [t.lower() for t in wd["en"].split()]
         if not 1 <= len(toks) <= 3 or SLOT_RE.search(wd["en"]):
             rep.add(w, f"{wd['en']!r}: one to three words, no slots")
-        if not any(seq[k:k + len(toks)] == toks for seq in literal for k in range(len(seq))):
-            rep.add(w, f"{wd['en']!r} does not appear in any phrase of this lesson")
-        taught.update(toks)
+        via = RESERVED_WORDS.get(toks[0]) if len(toks) == 1 else None
+        if via:
+            if via not in reserved_used:
+                rep.add(w, f"{wd['en']!r} is listed but the lesson does not use {{{via}}}")
+            in_core_words += via in core_slots
+        else:
+            if not inside(toks, literal):
+                rep.add(w, f"{wd['en']!r} does not appear in any phrase of this lesson")
+            in_core_words += inside(toks, core_literal)
+            taught.update(toks)
         check_es(rep, f"{w}.es", wd["es"], TEXT_LIMITS["word.es"])
         if "note_es" in wd:
             check_es(rep, f"{w}.note_es", wd["note_es"], TEXT_LIMITS["note_es"])
         check_say(rep, w, wd["en"], wd["say"], lexicon, seen)
+    if in_core_words > CORE_NEW_WORDS:
+        rep.add(where, f"the core (p1 to p3) carries {in_core_words} new words; the limit is {CORE_NEW_WORDS}. "
+                       f"Move a phrase to p4 or p5, or teach a chunk as one piece")
     lesson["_taught"] = taught
+    in_lesson = {t for seq in literal for t in seq}
+    in_lesson |= {t.lower() for s in slots.values() for o in s.get("options", []) for t in o.get("en", "").split()}
+    in_lesson |= {wd for wd, via in RESERVED_WORDS.items() if via in reserved_used}
 
     # Tip and sound
     tip = lesson["tip"]
@@ -680,11 +992,12 @@ def check_lesson(rep, path, lesson, topic_ids, lexicon, seen):
         rep.add(w, "a tip has exactly id, title_es, text_es and phrases")
     else:
         if n not in TIPS.get(tip["id"], set()):
-            rep.add(w, f"tip id {tip['id']!r} is not in the list for lesson {n}: "
+            rep.add(w, f"tip id {tip['id']!r} is not in the list for session {n}: "
                        f"{sorted(k for k, v in TIPS.items() if n in v)}")
         check_es(rep, f"{w}.title_es", tip["title_es"], TEXT_LIMITS["tip.title_es"])
         check_es(rep, f"{w}.text_es", tip["text_es"], TEXT_LIMITS["tip.text_es"])
-        if not 1 <= len(tip["phrases"]) <= 2 or any(p not in phrases for p in tip["phrases"]):
+        if not isinstance(tip["phrases"], list) or not 1 <= len(tip["phrases"]) <= 2 \
+                or any(p not in phrases for p in tip["phrases"]):
             rep.add(w, "phrases: one or two ids of phrases in this lesson")
     snd = lesson["sound"]
     w = f"{where}: sound"
@@ -695,27 +1008,54 @@ def check_lesson(rep, path, lesson, topic_ids, lexicon, seen):
             rep.add(w, f"sound id {snd['id']!r} is not in the list: {sorted(SOUNDS)}")
         check_es(rep, f"{w}.title_es", snd["title_es"], TEXT_LIMITS["sound.title_es"])
         check_es(rep, f"{w}.text_es", snd["text_es"], TEXT_LIMITS["sound.text_es"])
-        in_lesson = {t for seq in literal for t in seq}
-        in_lesson |= {t.lower() for s in slots.values() for o in s.get("options", []) for t in o.get("en", "").split()}
         if not isinstance(snd["words"], list) or not 1 <= len(snd["words"]) <= 3:
             rep.add(w, "words: one to three examples")
-        for j, ex in enumerate(snd["words"] or []):
-            if set(ex) != {"en", "say"}:
+        for j, ex in enumerate(snd["words"] if isinstance(snd["words"], list) else []):
+            if not isinstance(ex, dict) or set(ex) != {"en", "say"}:
                 rep.add(f"{w}.words[{j}]", "an example has exactly en and say")
                 continue
             if ex["en"].lower() not in in_lesson:
                 rep.add(f"{w}.words[{j}]", f"{ex['en']!r} is not a word of this lesson")
             check_say(rep, f"{w}.words[{j}]", ex["en"], ex["say"], lexicon, seen)
 
+    # Hunt: what to listen for this week
+    hunt = lesson["hunt"]
+    w = f"{where}: hunt"
+    if not isinstance(hunt, list) or len(hunt) != HUNT:
+        rep.add(w, f"exactly {HUNT} things to listen for")
+    else:
+        heard, own = 0, {x for t in in_lesson for x in stems(t)}
+        for j, item in enumerate(hunt):
+            hw = f"{w}[{j}]"
+            if not isinstance(item, dict) or not {"en", "es", "say"} <= set(item) \
+                    or set(item) - {"en", "es", "say", "heard"}:
+                rep.add(hw, "an item has en, es, say and optionally heard: true")
+                continue
+            if not re.fullmatch(r"[A-Za-z0-9' -]+", item["en"]) or not 1 <= len(item["en"].split()) <= 3:
+                rep.add(hw, f"{item['en']!r}: one to three words, no punctuation")
+            check_es(rep, f"{hw}.es", item["es"], TEXT_LIMITS["word.es"])
+            check_say(rep, hw, item["en"], item["say"], lexicon, seen)
+            if item.get("heard") is True:
+                heard += 1
+            elif "heard" in item:
+                rep.add(hw, "heard is either true or absent")
+            elif any(not stems(t.lower()) & own for t in item["en"].split()):
+                rep.add(hw, f"{item['en']!r} is not made of this lesson's words; mark it heard: true if it is a "
+                            f"line of real content the learner only listens for")
+        if heard > 1:
+            rep.add(w, "at most one item is heard-only; the others are the lesson's own words")
+        if len({str(i.get("en", "")).lower() for i in hunt if isinstance(i, dict)}) != len(hunt):
+            rep.add(w, "three different items")
+
     # Exercises
     exs = lesson["exercises"]
     covered, per_phrase = set(), {}
     if not isinstance(exs, list) or not EXERCISES[0] <= len(exs) <= EXERCISES[1]:
         rep.add(where, f"exercises: between {EXERCISES[0]} and {EXERCISES[1]} are needed")
-    for i, ex in enumerate(exs or []):
+    for i, ex in enumerate(exs if isinstance(exs, list) else []):
         w = f"{where}: exercises[{i}]"
-        kind, pid = ex.get("type"), ex.get("phrase")
-        if kind not in EXERCISE_TYPES:
+        kind_, pid = ex.get("type"), ex.get("phrase")
+        if kind_ not in EXERCISE_TYPES:
             rep.add(w, f"type must be one of {sorted(EXERCISE_TYPES)}")
             continue
         if pid not in phrases:
@@ -723,24 +1063,24 @@ def check_lesson(rep, path, lesson, topic_ids, lexicon, seen):
             continue
         covered.add(pid)
         per_phrase[pid] = per_phrase.get(pid, 0) + 1
-        if kind == "fill_gap":
+        if kind_ == "fill_gap":
             if set(ex) != {"type", "phrase", "gap", "options"}:
                 rep.add(w, "fill_gap has exactly type, phrase, gap and options")
                 continue
             words = lower_tokens(phrases[pid]["en"])
-            opts = [o.lower() for o in ex["options"]]
-            if ex["gap"].lower() not in words:
+            opts = [str(o).lower() for o in ex["options"]]
+            if str(ex["gap"]).lower() not in words:
                 rep.add(w, f"gap {ex['gap']!r} is not a fixed word of {phrases[pid]['en']!r}")
-            if len(opts) != 3 or len(set(opts)) != 3 or ex["gap"].lower() not in opts:
+            if len(opts) != 3 or len(set(opts)) != 3 or str(ex["gap"]).lower() not in opts:
                 rep.add(w, "options: exactly three different words, one of them the gap")
             unknown = [o for o in opts if o not in {t for seq in literal for t in seq}]
             if unknown:
                 rep.add(w, f"options {unknown} are not words of this lesson's phrases")
         elif set(ex) != {"type", "phrase"}:
-            rep.add(w, f"{kind} has exactly type and phrase")
-        if kind == "order_words" and len(en_tokens(phrases[pid]["en"])) < 3:
+            rep.add(w, f"{kind_} has exactly type and phrase")
+        if kind_ == "order_words" and len(en_tokens(phrases[pid]["en"])) < 3:
             rep.add(w, "order_words needs a phrase with at least three pieces")
-    if exs and len({ex.get("type") for ex in exs}) < 3:
+    if isinstance(exs, list) and exs and len({ex.get("type") for ex in exs}) < 3:
         rep.add(where, "exercises: use at least three different types")
     for pid, count in per_phrase.items():
         if count > 2:
@@ -754,20 +1094,22 @@ def check_lesson(rep, path, lesson, topic_ids, lexicon, seen):
     if not isinstance(dia, list) or len(dia) != DIALOGUE:
         rep.add(where, f"dialogue: exactly {DIALOGUE} questions are needed")
     answers = set()
-    for i, q in enumerate(dia or []):
+    for i, q in enumerate(dia if isinstance(dia, list) else []):
         w = f"{where}: dialogue[{i}]"
-        if set(q) != {"id", "en", "es", "say", "answer", "keywords"}:
+        if not isinstance(q, dict) or set(q) != {"id", "en", "es", "say", "answer", "keywords"}:
             rep.add(w, "a question has exactly id, en, es, say, answer and keywords")
             continue
         if q["id"] != f"q{i + 1}":
             rep.add(w, f"id must be q{i + 1}")
-        check_en_text(rep, w, q["en"], n, True)
+        check_en_text(rep, w, q["en"], n, True, heard=True)
         check_es(rep, f"{w}.es", q["es"], TEXT_LIMITS["phrase.es"])
         check_say(rep, w, q["en"], q["say"], lexicon, seen)
         check_slot_use(w, q)
         toks = en_tokens(q["en"])
-        if toks and (toks[0][0] != "word" or toks[0][1].lower() not in QUESTION_OPENERS):
-            rep.add(w, f"a question starts with one of {sorted(QUESTION_OPENERS)}")
+        heard_openers = {k: min(v, HEARD_EARLY.get(k, v)) for k, v in QUESTION_OPENERS.items()}
+        if toks and (toks[0][0] != "word" or heard_openers.get(toks[0][1].lower(), 99) > n):
+            rep.add(w, f"in session {n} a question starts with one of "
+                       f"{sorted(k for k, v in heard_openers.items() if v <= n)}")
         if sum(1 if k == "word" else slot_words(v) for k, v in toks) > QUESTION_WORDS:
             rep.add(w, f"at most {QUESTION_WORDS} words")
         if q["answer"] not in phrases:
@@ -789,19 +1131,43 @@ def check_lesson(rep, path, lesson, topic_ids, lexicon, seen):
     # Review
     review = lesson.get("review", [])
     if n == 1 and review:
-        rep.add(where, "lesson 1 has no review")
-    if n > 1 and not REVIEW[0] <= len(review) <= REVIEW[1]:
-        rep.add(where, f"review: lessons 2 and 3 revisit {REVIEW[0]} to {REVIEW[1]} earlier phrases")
+        rep.add(where, "session 1 has no review")
+    if n > 1 and (not isinstance(review, list) or not REVIEW[0] <= len(review) <= REVIEW[1]):
+        rep.add(where, f"review: from session 2, a lesson revisits {REVIEW[0]} to {REVIEW[1]} earlier phrases")
+    if ctx.handoff:
+        text, _ = build_handoff(ctx.handoff, "beginner", [sentence(p["en"], worst) for p in phrases.values()],
+                                "W" * 30, "W" * 120, {"title": "W" * 80, "ok": 5, "total": 5, "comment": "W" * 200},
+                                ["W" * MAX_PHRASE_CHARS] * 2, "W" * 200)
+        if len(text) > ctx.handoff["max_chars"]:
+            rep.add(where, f"the hand-off is {len(text)} characters in the worst case, after every cut; the limit "
+                           f"is {ctx.handoff['max_chars']}. Shorten the phrases or the slot options")
     return True
 
 
-def check_topic(rep, topic, lessons, handoff):
-    """Checks that need the other lessons of the same topic."""
+def check_topic(rep, topic, lessons, ctx, complete):
+    """Checks that need the other lessons of the same topic. lessons: session -> (lesson, where)."""
     known, slot_defs, sounds = set(), {}, {}
+    depth = (ctx.topics.get(topic) or {}).get("sessions", SESSIONS)
+    by_id = {les["id"]: les for les, _ in lessons.values()}
+    note = rep.add if complete else rep.wait
+    if complete:
+        missing = [s for s in range(1, depth + 1) if s not in lessons]
+        if missing:
+            rep.add(f"topic {topic}", f"sessions {missing} are missing; the topic goes from 1 to {depth}")
     for n in sorted(lessons):
         lesson, where = lessons[n]
-        if n > 1 and n - 1 not in lessons:
-            rep.add(where, f"lesson {n} exists but lesson {n - 1} of {topic} does not")
+        gaps = [s for s in range(1, n) if s not in lessons and s not in CHECKPOINTS]
+        if lesson["kind"] == "checkpoint":
+            for field, key, part in (("review", "phrase", "phrases"), ("dialogue", "question", "dialogue")):
+                for i, r in enumerate(lesson.get(field) or []):
+                    if not isinstance(r, dict) or not re.fullmatch(re.escape(topic) + r"-\d+", str(r.get("lesson"))):
+                        continue
+                    src = by_id.get(r["lesson"])
+                    if src is None:
+                        note(f"{where}: {field}[{i}]", f"{r['lesson']} is not written yet")
+                    elif src["kind"] == "lesson" and r.get(key) not in {x["id"] for x in src[part]}:
+                        rep.add(f"{where}: {field}[{i}]", f"{r['lesson']} has no {key} {r.get(key)!r}")
+            continue
         # Vocabulary: every fixed word of a phrase is taught here or earlier in the topic.
         taught = lesson.pop("_taught", set())
         for i, p in enumerate(lesson["phrases"]):
@@ -811,10 +1177,14 @@ def check_topic(rep, topic, lessons, handoff):
                 if k == "slot" or j in proper or tok == "i" or tok.isdigit():
                     continue
                 if tok not in taught and tok not in known:
-                    rep.add(f"{where}: phrases[{i}]", f"'{v}' is not in 'words' of this lesson or an earlier one "
-                                                     f"of the topic: every word the learner says is taught")
+                    msg = (f"'{v}' is not in 'words' of this lesson or an earlier one of the topic: "
+                           f"every word the learner says is taught")
+                    if gaps:
+                        rep.wait(f"{where}: phrases[{i}]", msg + f" (sessions {gaps} are not written yet)")
+                    else:
+                        rep.add(f"{where}: phrases[{i}]", msg)
         for i, wd in enumerate(lesson["words"]):
-            if all(t.lower() in known for t in wd.get("en", "").split()):
+            if isinstance(wd, dict) and wd.get("en") and all(t.lower() in known for t in wd["en"].split()):
                 rep.add(f"{where}: words[{i}]", f"{wd['en']!r} was already taught in an earlier lesson of {topic}; "
                                                 f"'words' lists new words only")
         known |= taught
@@ -826,67 +1196,100 @@ def check_topic(rep, topic, lessons, handoff):
             slot_defs[s.get("id")] = s
         sid = isinstance(lesson["sound"], dict) and lesson["sound"].get("id")
         if sid in sounds:
-            rep.add(where, f"sound '{sid}' was already the sound of lesson {sounds[sid]} of {topic}")
+            rep.add(where, f"sound '{sid}' was already the sound of session {sounds[sid]} of {topic}")
         sounds[sid] = n
-        for i, r in enumerate(lesson.get("review", [])):
+        for i, r in enumerate(lesson.get("review", []) or []):
             w = f"{where}: review[{i}]"
-            if set(r) != {"lesson", "phrase"}:
+            if not isinstance(r, dict) or set(r) != {"lesson", "phrase"}:
                 rep.add(w, "a review entry has exactly lesson and phrase")
                 continue
-            src = next((les for m, (les, _) in lessons.items() if les["id"] == r["lesson"] and m < n), None)
-            if src is None:
+            m = re.fullmatch(re.escape(topic) + r"-(\d+)", str(r["lesson"]))
+            if not m or not int(m.group(1)) < n or int(m.group(1)) in CHECKPOINTS:
                 rep.add(w, f"{r['lesson']!r} is not an earlier lesson of {topic}")
-            elif r["phrase"] not in {p["id"] for p in src["phrases"]}:
+            elif r["lesson"] not in by_id:
+                note(w, f"{r['lesson']} is not written yet")
+            elif r["phrase"] not in {p["id"] for p in by_id[r["lesson"]]["phrases"]}:
                 rep.add(w, f"{r['lesson']} has no phrase {r['phrase']!r}")
-        if handoff:
-            check_handoff_length(rep, where, lesson, handoff)
 
 
 # ---------- Output helpers ----------
-def render_lesson(lesson, handoff, topic_name=None):
-    print(f"\n=== {lesson['id']}: {lesson['title_es']} ===")
+def render_lesson(lesson, ctx, by_id):
+    print(f"\n=== {lesson['id']} ({lesson['kind']}): {lesson['title_es']} ===")
+    if lesson["kind"] == "checkpoint":
+        for field, key, part in (("review", "phrase", "phrases"), ("dialogue", "question", "dialogue")):
+            for r in lesson[field]:
+                src = by_id.get(r["lesson"])
+                item = next((x for x in src[part] if x["id"] == r[key]), None) if src else None
+                text = sentence(item["en"], sample_values(src, ctx)) if item else "(not written yet)"
+                print(f"  {r['lesson']} {r[key]}  {text}")
+        show_prompt(lesson, ctx, by_id, quiet=True)
+        return
     slots = {s["id"]: s for s in lesson["slots"]}
-    combos = max((len(s.get("options", [])) for s in slots.values()), default=1)
+
+    def show(p, vals_for):
+        print(f"  {p['id']}  {sentence(p['en'], vals_for('en'))}\n      {sentence(p['es'], vals_for('es'))}"
+              f"\n      {fill(p['say'], vals_for('say'))}")
+
     for p in lesson["phrases"]:
-        sid = next(iter(SLOT_RE.findall(p["en"])), None)
-        opts = slots.get(sid, {}).get("options") if sid else None
-        rows = opts if opts else [None]
-        for o in rows[:combos]:
-            def one(field, key):
-                vals = sample_values(lesson, es=key == "es", say=key == "say")
-                if o:
-                    vals[sid] = o[key]
-                return sentence(p[field], vals) if field != "say" else fill(p[field], vals)
-            print(f"  {p['id']}  {one('en', 'en')}\n      {one('es', 'es')}\n      {one('say', 'say')}")
+        used = SLOT_RE.findall(p["en"])
+        own = next((s for s in used if s in slots and slots[s].get("options")), None)
+        people = ["he", "she"] if {"pron", "poss"} & set(used) else ["he"]
+        rows = ctx.rows if {"thing", "do"} & set(used) else [None]
+        for row in rows:
+            for person in people:
+                for o in (slots[own]["options"] if own else [None]):
+                    def vals_for(field, o=o, row=row, person=person):
+                        vals = sample_values(lesson, ctx, field, row, person)
+                        if o:
+                            vals[own] = o[field]
+                        return vals
+                    show(p, vals_for)
     for q in lesson["dialogue"]:
-        print(f"  {q['id']}  {q['en']}  ->  {q['answer']}\n      {q['es']}\n      {q['say']}")
-    if handoff:
-        show_prompt(lesson, handoff, quiet=True, topic_name=topic_name)
+        print(f"  {q['id']}  {sentence(q['en'], sample_values(lesson, ctx))}  ->  {q['answer']}\n      "
+              f"{sentence(q['es'], sample_values(lesson, ctx, 'es'))}\n      "
+              f"{fill(q['say'], sample_values(lesson, ctx, 'say'))}")
+    print("  hunt: " + "; ".join(f"{h['en']} = {h['es']} [{h['say']}]" + (" (heard)" if h.get("heard") else "")
+                                 for h in lesson["hunt"]))
+    show_prompt(lesson, ctx, by_id, quiet=True)
 
 
-def show_prompt(lesson, handoff, quiet=False, topic_name=None):
-    vals = sample_values(lesson)
-    topic_name = topic_name or lesson["topic"]
-    label = f"{topic_name}, clase {lesson['lesson']}: {lesson['title_es']}"
-    cases = {
-        "first class": dict(last=None, review=[]),
-        "later class": dict(last={"title": "La clase anterior", "ok": 4, "total": 5,
-                                  "comment": "Dijiste muy claro tu equipo favorito; practica la palabra driver."},
-                            review=["I like Formula 1.", "My favorite team is Ferrari."]),
-    }
-    for case, extra in cases.items():
-        text, cuts = build_handoff(handoff, "beginner", lesson, vals, vals["name"], label, **extra)
-        url = handoff["url"] + urllib.parse.quote(text, safe="")
+def show_prompt(lesson, ctx, by_id, quiet=False):
+    if not ctx.handoff:
+        return
+    topic = ctx.topics.get(lesson["topic"], {})
+    label = f"{topic.get('name_es', lesson['topic'])}, clase {lesson['lesson']}: {lesson['title_es']}"
+    week = "4 de 7 días con inglés. Reconocí una palabra mía en un video."
+    later = dict(last={"title": "La clase anterior", "ok": 4, "total": 5,
+                       "comment": "Dijiste muy claro tu equipo favorito; practica la palabra driver."},
+                 review=["I like Formula 1.", "My favorite team is Ferrari."], week=week)
+    if lesson["kind"] == "checkpoint":
+        phrases = []
+        for r in lesson["review"][: ctx.handoff["limits"]["checkpoint_phrases"]]:
+            src = by_id.get(r["lesson"])
+            item = next((x for x in src["phrases"] if x["id"] == r["phrase"]), None) if src else None
+            phrases.append(sentence(item["en"], sample_values(src, ctx)) if item else "(not written yet)")
+        cases = {"checkpoint": ("checkpoint", dict(last=later["last"], week=week))}
+    else:
+        phrases = [sentence(p["en"], sample_values(lesson, ctx)) for p in lesson["phrases"]]
+        two_taps = dict(later, last={"title": "La clase anterior", "how": "mas-o-menos",
+                                     "hard": "My favorite driver is Alex."})
+        cases = {"first class": ("beginner", dict(last=None)), "later class": ("beginner", later),
+                 "later class, two taps": ("beginner", two_taps)}
+    for case, (template, extra) in cases.items():
+        text, cuts = build_handoff(ctx.handoff, template, phrases, "Camila", label, **extra)
+        url = ctx.handoff["url"] + urllib.parse.quote(text, safe="")
         print(f"  hand-off, {case}: {len(text)} characters, link {len(url)} bytes, cuts {cuts or 'none'}")
         if not quiet:
             print("-" * 72 + "\n" + text + "\n" + "-" * 72)
 
 
 def catalogue_table(cat):
-    print("| id | Kind | Spanish name | Keywords |\n|---|---|---|---|")
+    print("| id | Kind | Sessions | Spanish name | Search (English) | Keywords |\n|---|---|---|---|---|---|")
     for t in cat["topics"]:
         fb = " (fallback)" if t.get("fallback") else ""
-        print(f"| `{t['id']}`{fb} | {t['kind']} | {t['emoji']} {t['name_es']} | {', '.join(t['keywords'])} |")
+        kws = ", ".join(t["keywords"]) or "from `content/interests.json`"
+        print(f"| `{t['id']}`{fb} | {t['kind']} | {t['sessions']} | {t['emoji']} {t['name_es']} | "
+              f"{'; '.join(t['search_en'])} | {kws} |")
 
 
 def load(rep, path):
@@ -899,76 +1302,114 @@ def load(rep, path):
     return None
 
 
-def main():
+def load_lexicon(rep):
+    """The shared lexicon plus one optional file per batch of authors (content/lexicon/<batch>.json)."""
+    lexicon, origin = {}, {}
+    files = [CONTENT / "say-lexicon.json"] + sorted((CONTENT / "lexicon").glob("*.json"))
+    for path in files:
+        where = str(path.relative_to(ROOT))
+        data = load(rep, path)
+        if data is None:
+            continue
+        if not isinstance(data, dict) or not isinstance(data.get("words"), dict):
+            rep.add(where, 'a lexicon file holds {"format": 2, "words": {...}}')
+            continue
+        for word, value in data["words"].items():
+            forms = value if isinstance(value, list) else [value]
+            for form in forms:
+                problem = say_token_problem(form) if isinstance(form, str) else "must be text"
+                if problem:
+                    rep.add(where, f"'{word}' -> '{form}': {problem}")
+            if word != word.lower() or " " in word:
+                rep.add(where, f"'{word}' must be one lower-case word")
+            if word in lexicon and lexicon[word] != value:
+                rep.add(where, f"'{word}' is {value!r} here and {lexicon[word]!r} in {origin[word]}; "
+                               f"the shared lexicon wins, and two batches must agree")
+            lexicon.setdefault(word, value)
+            origin.setdefault(word, where)
+    return lexicon
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser(description="Validate the lesson content (docs/content-spec.md).")
-    ap.add_argument("--render", action="store_true")
+    ap.add_argument("--complete", nargs="*", metavar="TOPIC")
+    ap.add_argument("--render", nargs="?", const="", metavar="ID")
     ap.add_argument("--prompt", metavar="LESSON_ID")
     ap.add_argument("--match", metavar="TEXT")
     ap.add_argument("--write-index", action="store_true")
     ap.add_argument("--catalogue-table", action="store_true")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     rep = Report()
     cat = load(rep, CONTENT / "catalogue.json")
     handoff = load(rep, CONTENT / "handoff.json")
-    lex_file = load(rep, CONTENT / "say-lexicon.json")
-    topic_ids = check_catalogue(rep, cat) if cat else set()
+    interests = load(rep, CONTENT / "interests.json")
+    lexicon = load_lexicon(rep)
+    owner = {}
+    topics = check_catalogue(rep, cat, owner) if cat else {}
     if handoff and not check_handoff(rep, handoff):
         handoff = None
-    lexicon = (lex_file or {}).get("words", {})
-    for word, value in lexicon.items():
-        for form in value if isinstance(value, list) else [value]:
-            problem = say_token_problem(form)
-            if problem:
-                rep.add("content/say-lexicon.json", f"'{word}' -> '{form}': {problem}")
-        if word != word.lower():
-            rep.add("content/say-lexicon.json", f"'{word}' must be lower case")
+    ctx = Context(topics, interests, lexicon, handoff)
+    if isinstance(interests, dict):
+        check_interests(rep, interests, owner, lexicon, ctx.seen)
 
     if args.match is not None and cat:
-        print(match_topics(args.match, cat) or "nothing matched: the site shows the topic picker")
+        found = match_topics(args.match, cat)
+        rows = match_interests(args.match, interests) if isinstance(interests, dict) else []
+        print("topics:", found or "none")
+        print("interests (generic topic):", rows or "none")
+        if not found and not rows:
+            print("nothing matched: the site shows the topic picker")
         return 0
     if args.catalogue_table and cat:
         catalogue_table(cat)
         return 0
 
-    seen, by_topic, valid = {}, {}, []
+    by_topic, valid = {}, []
     files = sorted((CONTENT / "lessons").glob("*.json"))
     if not files:
         rep.add("content/lessons", "no lesson files found")
     for path in files:
         lesson = load(rep, path)
-        if lesson is not None and check_lesson(rep, path, lesson, topic_ids, lexicon, seen):
+        if lesson is not None and check_lesson(rep, path, lesson, ctx):
             by_topic.setdefault(lesson["topic"], {})[lesson["lesson"]] = (lesson, str(path.relative_to(ROOT)))
             valid.append(lesson)
     for topic, lessons in sorted(by_topic.items()):
-        check_topic(rep, topic, lessons, handoff)
-    for word, forms in sorted(seen.items()):
+        check_topic(rep, topic, lessons, ctx, args.complete is not None and (not args.complete or topic in args.complete))
+    for topic in args.complete or []:
+        if topic not in by_topic:
+            rep.add(f"topic {topic}", "no valid lesson of this topic was found")
+    for word, forms in sorted(ctx.seen.items()):
         if len(forms) > 1:
             detail = "; ".join(f"'{f}' in {w}" for f, w in forms.items())
             rep.add("respelling", f"'{word}' is respelled in different ways: {detail}. Pick one for all lessons")
 
+    for p in rep.pending:
+        print("PENDING " + p)
     if rep.errors:
         for e in rep.errors:
             print("ERROR " + e, file=sys.stderr)
         print(f"\n{len(rep.errors)} problem(s) in {len(files)} lesson file(s).", file=sys.stderr)
         return 1
 
-    names = {t["id"]: t["name_es"] for t in cat["topics"]}
+    by_id = {x["id"]: x for x in valid}
     if args.prompt:
-        lesson = next((x for x in valid if x["id"] == args.prompt), None)
+        lesson = by_id.get(args.prompt)
         if lesson is None:
             print(f"no lesson {args.prompt!r}", file=sys.stderr)
             return 1
-        show_prompt(lesson, handoff, topic_name=names.get(lesson["topic"]))
-    if args.render:
+        show_prompt(lesson, ctx, by_id)
+    if args.render is not None:
         for lesson in valid:
-            render_lesson(lesson, handoff, names.get(lesson["topic"]))
+            if lesson["id"].startswith(args.render):
+                render_lesson(lesson, ctx, by_id)
     if args.write_index:
         index = {"format": FORMAT, "lessons": {t: sorted(ls) for t, ls in sorted(by_topic.items())}}
         (CONTENT / "index.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
         print("wrote content/index.json")
-    topics = len(cat["topics"]) if cat else 0
-    print(f"OK: {len(files)} lesson file(s), {topics} catalogue topics, {len(lexicon)} lexicon words.")
+    waiting = f", {len(rep.pending)} pending" if rep.pending else ""
+    print(f"OK: {len(files)} lesson file(s), {len(topics)} catalogue topics, {len(ctx.rows)} interests, "
+          f"{len(lexicon)} lexicon words{waiting}.")
     return 0
 
 
