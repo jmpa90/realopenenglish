@@ -1023,7 +1023,8 @@
         <div class="stack"><button class="btn btn-primary full" data-a="genUse">Usar ${topicLabelPlain(t.id)}</button>
         <button class="btn btn-ghost full" data-a="genNo">Seguir como antes</button></div></div>`;
     }
-    const name = g.name || g.label;
+    const row = /^row:/.test(g.key || '') && C.interests ? C.interests.rows.find(r => 'row:' + r.id === g.key) : null;
+    const name = g.name || g.label || (row ? row.name_es : '');   // a row's own Spanish name until the worker names the topic
     return GEN_WAIT.includes(g.state) && name ? `<p class="small soft" id="genNote">Estamos preparando clases sobre ${esc(name)}.</p>` : '';
   }
   A.genUse = () => { const id = user.gen.topic; if (!user.topics.includes(id)) user.topics = user.topics.concat(id); user.gen.use = id; save(); render(true); };

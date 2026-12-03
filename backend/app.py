@@ -53,6 +53,7 @@ LIMIT_NEW_PER_DAY = 25          # new interests queued per day, for everyone tog
 COUNTER_TTL = 3 * 24 * 3600
 KEY_OFF = ("", "unset")
 NUDGE_AFTER = 3600
+RETRY_AFTER = 3600              # a failed request may be reported again after this long
 
 
 class Config:
@@ -307,6 +308,14 @@ def _interest_state(store, item):
     return out
 
 
+def _retryable(store, item, now):
+    """A request whose request or topic failed, at least RETRY_AFTER ago: a new report may start it again."""
+    if item.get("state") == "failed":
+        return now - int(item.get("updated", now)) > RETRY_AFTER
+    job = store.get("gen#" + item["topic"]) if item.get("topic") else None
+    return bool(job) and job.get("state") == "failed" and now - int(job.get("updated", now)) > RETRY_AFTER
+
+
 def _nudge(store, queue, item):
     """Work that stopped (the key was missing or failing, a worker timed out) is queued again, at most once an hour."""
     now = int(time.time())
@@ -336,7 +345,7 @@ def _report_interest(event, cfg, store, queue, headers, body):
     if isinstance(gid, str) and gid and store.add(f"rl#gid#{_hash(gid[:64])}#{day}", "n", 1, ttl) > LIMIT_PER_GUEST_DAY:
         return _resp(429, {"on": True, "state": "busy"})
     known = store.get("req#" + key)
-    if known:
+    if known and not _retryable(store, known, now):
         _nudge(store, queue, known)
         return _resp(200, _interest_state(store, known))
     if _month_spend(store) > MONTHLY_CAP_USD - START_MARGIN_USD:
@@ -346,6 +355,11 @@ def _report_interest(event, cfg, store, queue, headers, body):
     item = {"pk": "req#" + key, "state": "queued", "created": now, "updated": now}
     if label:
         item["label"] = label
+    if known:   # a request that failed more than an hour ago starts again (the worker restarts its topic too)
+        item.update(created=known.get("created", now), retries=int(known.get("retries", 0)) + 1)
+        store.put(item)
+        queue.enqueue({"key": key})
+        return _resp(200, _interest_state(store, item))
     if not store.put(item, only_if_absent=True):   # the same interest, reported at the same moment by someone else
         return _resp(200, _interest_state(store, store.get("req#" + key)))
     queue.enqueue({"key": key})
