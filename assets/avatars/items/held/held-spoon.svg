@@ -3,6 +3,6 @@
 <g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
 <path d="M178 234L196 150L206 152L188 236Z" fill="#d9a066"/>
 <ellipse cx="205" cy="132" rx="13" ry="20" fill="#d9a066" transform="rotate(12 205 132)"/>
-<ellipse cx="205" cy="131" rx="6" ry="12" fill="#c0844a" stroke="none" transform="rotate(12 205 132)"/>
+<ellipse cx="205" cy="131" rx="6" ry="12" fill="#c07a42" stroke="none" transform="rotate(12 205 132)"/>
 </g>
 </svg>
