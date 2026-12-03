@@ -1,0 +1,79 @@
+{
+  "format": 2,
+  "id": "business-3",
+  "topic": "business",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Con mis clientes",
+  "goal_es": "Vas a poder decir qué quieres para tu negocio y qué puedes hacer por un cliente, y preguntarle qué necesita y para cuándo.",
+  "slots": [
+    {"id": "service", "type": "choice", "ask_es": "¿Qué puedes hacer por un cliente?", "options": [
+      {"en": "deliver today", "es": "entregar hoy", "say": "di-LI-ver tu-DEI"},
+      {"en": "do it today", "es": "hacerlo hoy", "say": "du it tu-DEI"},
+      {"en": "send it", "es": "enviarlo", "say": "send it"},
+      {"en": "help you", "es": "ayudarte", "say": "jelp iu"},
+      {"en": "take cards", "es": "aceptar tarjeta", "say": "teik kards"}
+    ]},
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
+      {"en": "sell more", "es": "vender más", "say": "sel mor"},
+      {"en": "grow", "es": "crecer", "say": "grou"},
+      {"en": "open a store", "es": "abrir una tienda", "say": "OU-pen a stor"},
+      {"en": "hire people", "es": "contratar gente", "say": "JAI-er PII-pol"},
+      {"en": "sell online", "es": "vender por internet", "say": "sel ON-lain"},
+      {"en": "sell abroad", "es": "vender en el extranjero", "say": "sel a-BROD"},
+      {"en": "work less", "es": "trabajar menos", "say": "uerk les"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want more customers.", "es": "Quiero más clientes.", "say": "ai uant mor KAS-to-mers"},
+    {"id": "p2", "en": "I can {service}.", "es": "Puedo {service}.", "say": "ai kan {service}"},
+    {"id": "p3", "en": "I want to {goal}.", "es": "Quiero {goal}.", "say": "ai uant tu {goal}"},
+    {"id": "p4", "en": "What do you need?", "es": "¿Qué necesitas?", "say": "uat du iu niid"},
+    {"id": "p5", "en": "Do you want it today?", "es": "¿Lo quieres para hoy?", "say": "du iu uant it tu-DEI"}
+  ],
+  "words": [
+    {"en": "I want", "es": "quiero (una cosa)", "say": "ai uant"},
+    {"en": "more", "es": "más", "say": "mor"},
+    {"en": "I can", "es": "puedo", "say": "ai kan"},
+    {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},
+    {"en": "What do you", "es": "¿qué…? (a otra persona)", "say": "uat du iu"},
+    {"en": "need", "es": "necesitar", "say": "niid"},
+    {"en": "it", "es": "lo, la (una cosa)", "say": "it"},
+    {"en": "today", "es": "hoy", "say": "tu-DEI"}
+  ],
+  "tip": {
+    "id": "want-to",
+    "title_es": "I want y I want to",
+    "text_es": "Si quieres una cosa, se dice I want y la cosa: «I want more customers». Si quieres hacer algo, se agrega to antes de la acción: «I want to sell more». Ese «to» no se traduce, pero no puede faltar.",
+    "phrases": ["p1", "p3"]
+  },
+  "sound": {
+    "id": "w",
+    "title_es": "Want y what empiezan con una u rápida",
+    "text_es": "La w en inglés suena como una u corta, pegada a la vocal que sigue. Want se dice «uant» y what se dice «uat». No es una v ni una «gu».",
+    "words": [{"en": "want", "say": "uant"}, {"en": "what", "say": "uat"}]
+  },
+  "hunt": [
+    {"en": "need", "es": "necesitar", "say": "niid"},
+    {"en": "today", "es": "hoy", "say": "tu-DEI"},
+    {"en": "cash or card", "es": "¿efectivo o tarjeta?", "say": "kash or kard", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "more", "options": ["more", "need", "today"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want for your business?", "es": "¿Qué quieres para tu negocio?", "say": "uat du iu uant for ior BIS-nes", "answer": "p1", "keywords": ["want", "more", "customers"]},
+    {"id": "q2", "en": "Can you help me?", "es": "¿Me puedes ayudar?", "say": "kan iu jelp mi", "answer": "p2", "keywords": ["can"]},
+    {"id": "q3", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p3", "keywords": ["want"]}
+  ],
+  "review": [
+    {"lesson": "business-1", "phrase": "p1"},
+    {"lesson": "business-2", "phrase": "p1"}
+  ]
+}
