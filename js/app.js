@@ -4,8 +4,19 @@
 (() => {
   'use strict';
   const L = window.YE;
-  const GKEY = 'roe-guest-v1';   // the guest profile; version 1 used the same key, so its profiles are converted
-  const LKEY = 'ye-lesson';      // where a lesson in progress stopped, on this device only
+  /* The owner's way into a week without walking there (docs/course-plan.md, "Reading a week before it is written
+     at scale"): ?semana=3&tema=soccer opens week 3 for a sample learner, in guest mode, kept apart from any real
+     profile on this device (its own storage keys). &clase=4 starts at the fourth class of the week; &nuevo=1
+     starts the sample again. Nothing changes for learners: without the parameters the page is as before. */
+  const SAMPLE_WEEK = (() => {
+    try {
+      const q = new URLSearchParams(location.search), u = +q.get('semana'), tema = q.get('tema') || '';
+      if (!(u >= 3 && u <= L.LAST_UNIT) || !/^[a-z][a-z-]{1,30}$/.test(tema)) return null;
+      return { u, tema, clase: Math.max(1, Math.min(6, Math.floor(+q.get('clase')) || 1)), nuevo: q.has('nuevo') };
+    } catch (e) { return null; }
+  })();
+  const GKEY = SAMPLE_WEEK ? 'ye-sample-' + SAMPLE_WEEK.tema : 'roe-guest-v1';   // the guest profile; version 1 used the same key, so its profiles are converted
+  const LKEY = SAMPLE_WEEK ? 'ye-sample-lesson-' + SAMPLE_WEEK.tema : 'ye-lesson';      // where a lesson in progress stopped, on this device only
   const SKEY = 'ye-setup';       // the answers of a first run that is not finished, on this device only
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -63,6 +74,7 @@
   const relearn = () => { for (const id of Object.keys(C.raw)) C.lessons[id] = forMe(C.raw[id]); };
   async function getLesson(id) {
     if (id in C.lessons) return C.lessons[id];
+    if (L.builtOf(id)) return (C.lessons[id] = await builtLesson(id));
     const { topic, n } = L.lessonParts(id);
     let lesson = null;
     if (L.hasLesson(C.index, topic, n)) {
@@ -74,6 +86,47 @@
     return (C.lessons[id] = forMe(lesson));
   }
   const preload = ids => Promise.all([...new Set(ids)].map(getLesson));
+  // A class that can be started: a written lesson, or a class the page builds (Tu repaso, Tu minuto).
+  const exists = id => !!L.builtOf(id) || L.hasLesson(C.index, L.lessonParts(id).topic, L.lessonParts(id).n);
+  /* ---------- Tu repaso and Tu minuto (docs/course-plan.md, 3.1 and 5: E3, E4) ----------
+     Built by the page from the learner's own phrases, as a checkpoint: review lists {lesson, phrase}, dialogue
+     {lesson, question}; a review also has 'ask', one question of the week the learner asks, with its reply. What a
+     finished one used is kept in its class entry (refs, qs, ask), so it reads the same later. */
+  const BUILT_TEXT = {
+    repaso: ['Tu repaso', 'Seis frases tuyas de memoria, cuatro escuchadas sin el español, tres preguntas para responder y una para hacer tú. Nada nuevo.'],
+    minuto: ['Tu minuto', 'Tu semana en un minuto: doce frases tuyas de memoria, escucharlas sin el español, cinco preguntas y todas seguidas, como si te presentaras.']
+  };
+  const refOf = (f, part) => (part === 'dialogue' ? { lesson: f.src.id, question: f.item.id } : { lesson: f.src.id, phrase: f.item.id });
+  async function builtLesson(id, fresh) {
+    const b = L.builtOf(id), c = !fresh && user.classes.find(x => x.lesson === id);
+    await preload(user.classes.map(x => x.lesson).filter(x => !L.builtOf(x)));
+    const out = { format: 2, id, topic: '', lesson: 0, kind: 'checkpoint', level: 'a0', built: b.b, unit: b.u,
+      title_es: BUILT_TEXT[b.b][0], goal_es: BUILT_TEXT[b.b][1], review: [], dialogue: [], ask: null };
+    if (c && Array.isArray(c.refs)) return Object.assign(out, { review: c.refs, dialogue: c.qs || [], ask: c.ask || null });
+    if (b.b === 'repaso') {
+      const seen = new Set();
+      for (const key of L.repasoKeys(user, today())) {
+        const f = phraseByKey(key);
+        if (f && !seen.has(f.key) && out.review.length < 6) { seen.add(f.key); out.review.push(refOf(f, 'phrases')); }
+      }
+      out.dialogue = uniqueRefs(L.unitQuestions(user, b.u), 'dialogue').slice(0, 3).map(f => refOf(f, 'dialogue'));
+      // One question of the week the learner asks, the newest that has a reply.
+      for (const k of L.unitClasses(user, b.u).reverse()) {
+        const l = C.lessons[k.lesson], p = l && l.phrases.slice(0, k.n || 5).filter(x => x.reply && /\?$/.test(x.en)).pop();
+        if (p) { out.ask = { lesson: l.id, phrase: p.id }; break; }
+      }
+    } else {
+      out.review = uniqueRefs(L.minutoRefs(user, b.u), 'phrases').slice(0, 12).map(f => refOf(f, 'phrases'));
+      out.dialogue = uniqueRefs(L.unitQuestions(user, b.u), 'dialogue').slice(0, 5).map(f => refOf(f, 'dialogue'));
+    }
+    return out;
+  }
+  // "Fútbol · semana 3, clase 1", "Semana 3 · Tu repaso", "Fútbol · clase 2": where a class sits, for the screens.
+  function classTag(id) {
+    const w = L.whereOf(id), p = L.lessonParts(id);
+    if (w.b) return `<span>Semana ${w.u} · ${w.b === 'repaso' ? 'Tu repaso' : 'Tu minuto'}</span>`;
+    return `${topicLabel(p.topic)} · ${L.classWhere(id)}`;
+  }
   const topic = id => L.topicById(C.cat, id) || { id, name_es: id, emoji: '', sessions: 0, search_en: [] };
   const interestRow = () => (C.interests.rows.find(r => r.id === user.interests[0]) || null);
   // An emoji is decoration: a screen reader reads only the name (tester round 2).
@@ -455,14 +508,20 @@
   }
   // The phrases of a class, in the order they are numbered in the hand-off and in the tutor's note.
   function classInfo(ci) {
-    const c = user.classes[ci], lesson = C.lessons[c.lesson] || null, parts = L.lessonParts(c.lesson);
-    let phrases = [];
-    if (lesson && lesson.kind === 'checkpoint') phrases = uniqueRefs(lesson.review, 'phrases').slice(0, C.handoff.limits.checkpoint_phrases);
-    else if (lesson) {
+    const c = user.classes[ci], lesson = C.lessons[c.lesson] || null, parts = L.lessonParts(c.lesson), built = L.builtOf(c.lesson);
+    let phrases = [], answers = [];
+    if (lesson && lesson.kind === 'checkpoint') {
+      phrases = uniqueRefs(lesson.review, 'phrases').slice(0, C.handoff.limits.checkpoint_phrases);
+      const ask = lesson.ask && resolveRef(lesson.ask, 'phrases');
+      if (ask && ask.item.reply) answers = [`${ask.en} → ${ask.item.reply.en}`];
+    } else if (lesson) {
       const V = Vfor(lesson);
-      phrases = lesson.phrases.slice(0, c.n || 5).map(p => Object.assign(L.fillItem(p, V, lesson), { key: L.phraseKey(lesson.id, p.id) })).filter(p => p.ok);
+      phrases = lesson.phrases.slice(0, c.n || 5).map(p => Object.assign(L.fillItem(p, V, lesson), { key: L.phraseKey(lesson.id, p.id), reply: p.reply })).filter(p => p.ok);
+      answers = phrases.filter(p => p.reply).map(p => `${p.en} → ${p.reply.en}`);   // from unit 3: what the tutor may answer
     }
-    return { c, lesson, topic: parts.topic, n: parts.n, phrases, label: `${topicName(parts.topic)}, clase ${parts.n}: ${c.t || (lesson ? lesson.title_es : '')}` };
+    const where = L.classWhere(c.lesson), title = c.t || (lesson ? lesson.title_es : '');
+    const label = built ? where[0].toUpperCase() + where.slice(1) : `${topicName(parts.topic)}, ${where}: ${title}`;
+    return { c, lesson, topic: parts.topic, n: parts.n, built, phrases, answers, label };
   }
   // Numbers the note or the two taps marked for review, as phrases of that class.
   function markedForReview(ci) {
@@ -487,7 +546,7 @@
   }
   const pairOf = p => `${p.en} = ${p.es}`;   // a phrase as the hand-off carries it: with its meaning
   function buildFor(ci) {
-    const info = classInfo(ci), opt = { week: L.weekLine(user, today()), about: user.about, facts: tutorFacts() };
+    const info = classInfo(ci), opt = { week: L.weekLine(user, today()), about: user.about, facts: tutorFacts(), answers: info.answers };
     if (ci > 0) {
       const prev = user.classes[ci - 1], m = markedForReview(ci - 1);
       opt.last = { title: prev.t || '' };
@@ -789,12 +848,23 @@
   function classCard() {
     const cur = readLocal(LKEY), plan = L.planNext(user, C.cat, C.index), first = !user.classes.length;
     let h = '';
-    if (cur && cur.id && L.hasLesson(C.index, L.lessonParts(cur.id).topic, L.lessonParts(cur.id).n)) {
+    if (cur && cur.id && exists(cur.id)) {
       h += `<div class="card warm"><h3>Tienes una clase a medias</h3><button class="btn btn-primary full" data-a="start" data-v="${esc(cur.id)}">Continuar mi clase</button>
         <p><button class="link small" data-a="dropLesson">Dejarla y empezar otra</button></p></div>`;
       return h;
     }
-    if (plan.finished) return `<div class="card"><h3>Terminaste las doce clases</h3><p class="soft">Puedes repetir cualquiera desde «Mi avance» y seguir con tu inglés de cada día.</p></div>`;
+    // "Semana N": where the learner is, never a total or a countdown (the owner's answer of 3 Dec 2026).
+    const weekNo = plan.u && plan.u <= L.LAST_UNIT ? `<p class="small soft" id="weekNo">Semana ${plan.u}</p>` : '';
+    if (plan.finished) return plan.u > L.LAST_UNIT ? `<div class="card" id="classCard"><h3>Terminaste las doce semanas</h3><p class="soft">Puedes repetir cualquier clase desde «Mi avance» y seguir con tu inglés de cada día.</p></div>`
+      : `<div class="card" id="classCard">${weekNo}<h3>Tu próxima semana se está escribiendo</h3><p class="soft">La semana ${plan.u}, «${esc(L.UNIT_NAMES[plan.u - 1])}», va a aparecer aquí cuando esté lista. Mientras tanto, puedes repetir cualquier clase desde «Mi avance» y seguir con tu inglés de cada día.</p></div>`;
+    if (plan.b) {   // Tu repaso or Tu minuto: built from the learner's own phrases
+      const [name, what] = BUILT_TEXT[plan.b];
+      return `<div class="card" id="classCard">${weekNo}<h3>Tu clase ${plan.k}: ${name}</h3>
+        ${user.classes.some(c => c.date === today()) ? '<p class="small soft">Ya hiciste una clase hoy. Puedes seguir ahora o dejar esta para mañana: las dos cosas están bien.</p>' : ''}
+        <p class="soft">${esc(what)}</p><p class="small soft">Unos ${plan.b === 'repaso' ? 'cinco' : 'diez'} minutos, hablando.</p>
+        <button class="btn btn-primary full" data-a="start" data-v="${plan.id}"><span>${plan.b === 'repaso' ? 'Empezar mi repaso' : 'Empezar mi minuto'}</span></button></div>`;
+    }
+    const later = plan.n > L.SESSIONS;   // from week 3 the card names the class by its place in the week
     // The class's own title when there is one way to do it ("Mi mascota y yo"); the general one otherwise.
     const one = plan.skins.length === 1 ? C.lessons[plan.skins[0] + '-' + plan.n] : plan.fallback ? C.lessons[plan.fallback + '-' + plan.n] : null;
     const oneId = plan.skins.length === 1 ? plan.skins[0] + '-' + plan.n : plan.fallback ? plan.fallback + '-' + plan.n : '';
@@ -802,23 +872,25 @@
     /* One clearly primary next step (tester round 2): the next class, in the topic of the last class when it has
        one, else the first. The other topics wait under «Más opciones» (otherSkins). */
     const lastTopic = user.classes.length ? L.lessonParts(user.classes[user.classes.length - 1].lesson).topic : '';
-    const main = plan.skins.includes(lastTopic) ? lastTopic : plan.skins[0];
+    const main = plan.main || (plan.skins.includes(lastTopic) ? lastTopic : plan.skins[0]);
     const mainLesson = main ? C.lessons[main + '-' + plan.n] : one;
-    const title = `<h3>${first ? 'Tu primera clase' : 'Tu clase ' + plan.n}: ${esc(mainLesson ? mainLesson.title_es : L.SPINE[plan.n - 1])}</h3>`
+    const title = weekNo + `<h3>${first ? 'Tu primera clase' : 'Tu clase ' + (later ? plan.k : plan.n)}: ${esc(mainLesson ? mainLesson.title_es : L.SPINE[plan.n - 1] || L.UNIT_NAMES[plan.u - 1])}</h3>`
       + (user.classes.some(c => c.date === today()) ? '<p class="small soft">Ya hiciste una clase hoy. Puedes seguir ahora o dejar esta para mañana: las dos cosas están bien.</p>' : '')
       + L.ownTopics(user).filter(id => topic(id).sessions === plan.n - 1 && user.classes.some(c => L.lessonParts(c.lesson).topic === id) && (plan.skins.length || plan.fallback))
         .map(id => `<p class="small soft">${esc(topicName(id))} llega hasta la clase ${plan.n - 1} por ahora. Seguimos con ${esc(plan.skins.length ? topicName(main) : 'tu día a día')}.</p>`).join('');
     if (plan.skins.length) {
       h += `<div class="card" id="classCard">${title}<p class="soft">${topicLabel(main)} · unos ${user.set.pace === 3 ? 'seis' : 'diez'} minutos, hablando.</p>
-        ${skinButton(main, plan.n, first ? 'Empezar mi primera clase' : 'Empezar mi clase ' + plan.n)}</div>`;
+        ${skinButton(main, plan.n, first ? 'Empezar mi primera clase' : later ? 'Empezar mi clase' : 'Empezar mi clase ' + plan.n)}</div>`;
     } else if (plan.fallback) {
       h += `<div class="card" id="classCard">${title}<p>${plan.why === 'ends' ? 'Tus temas llegan hasta aquí por ahora. Seguimos con tu día a día.'
+        : plan.why === 'life' ? 'Hoy, una clase sobre tu vida de todos los días.'
+        : later ? 'La clase de hoy de tus temas todavía se está escribiendo. Hoy puedes hacerla con «' + esc(topic(plan.fallback).name_es) + '».'
         : 'La clase ' + plan.n + ' de tus temas todavía se está escribiendo. Hoy puedes hacerla con «' + esc(topic(plan.fallback).name_es) + '».'}</p>
         <p class="soft">${topicLabel(plan.fallback)} · unos ${user.set.pace === 3 ? 'seis' : 'diez'} minutos, hablando.</p>
-        ${skinButton(plan.fallback, plan.n, 'Empezar mi clase ' + plan.n)}</div>`;
+        ${skinButton(plan.fallback, plan.n, later ? 'Empezar mi clase' : 'Empezar mi clase ' + plan.n)}</div>`;
     } else {
       h += `<div class="card" id="classCard">${title}<p>Esta clase todavía se está escribiendo. Va a aparecer aquí cuando esté lista.</p>
-        ${plan.others.length ? `<p class="soft" style="margin-top:1rem">Mientras tanto, puedes hacer la clase ${plan.n} con otro tema:</p>
+        ${plan.others.length ? `<p class="soft" style="margin-top:1rem">Mientras tanto, puedes hacer ${later ? 'esta clase' : 'la clase ' + plan.n} con otro tema:</p>
           <div class="stack">${plan.others.slice(0, 6).map(id => skinButton(id, plan.n, topicLabel(id), 'btn-ghost')).join('')}</div>` : ''}</div>`;
     }
     return h;
@@ -827,15 +899,16 @@
   function otherClasses() {
     if (readLocal(LKEY)) return '';
     const plan = L.planNext(user, C.cat, C.index), lastTopic = user.classes.length ? L.lessonParts(user.classes[user.classes.length - 1].lesson).topic : '';
-    const main = plan.skins.includes(lastTopic) ? lastTopic : plan.skins[0];
+    const main = plan.main || (plan.skins.includes(lastTopic) ? lastTopic : plan.skins[0]);
     const rest = plan.skins.filter(id => id !== main);
     let h = '';
-    if (rest.length) h += `<div class="card" id="otherTopics"><h3>Tu clase ${plan.n} con otro tema</h3><div class="stack">${rest.map(id => { const l = C.lessons[id + '-' + plan.n];
+    if (rest.length) h += `<div class="card" id="otherTopics"><h3>${plan.n > L.SESSIONS ? 'Esta clase' : 'Tu clase ' + plan.n} con otro tema</h3><div class="stack">${rest.map(id => { const l = C.lessons[id + '-' + plan.n];
       return skinButton(id, plan.n, topicLabel(id) + (l ? ': ' + esc(l.title_es) : ''), 'btn-ghost'); }).join('')}</div></div>`;
     const again = L.otraVuelta(user, C.cat, C.index);
     if (again.length) {
-      h += `<div class="card" id="againCard"><h3>Otra vuelta</h3><p class="soft">La clase ${again[0].n} que ya hiciste, con otro de tus temas. Es un extra para reforzar; tu camino sigue igual.</p>
-        <div class="stack">${again.map(x => skinButton(x.topic, x.n, 'Repetir la clase ' + x.n + ' con ' + topicLabel(x.topic), 'btn-ghost')).join('')}</div></div>`;
+      const which = again[0].n > L.SESSIONS ? 'La clase' : 'La clase ' + again[0].n;
+      h += `<div class="card" id="againCard"><h3>Otra vuelta</h3><p class="soft">${which} que ya hiciste, con otro de tus temas. Es un extra para reforzar; tu camino sigue igual.</p>
+        <div class="stack">${again.map(x => skinButton(x.topic, x.n, (x.n > L.SESSIONS ? 'Repetirla' : 'Repetir la clase ' + x.n) + ' con ' + topicLabel(x.topic), 'btn-ghost')).join('')}</div></div>`;
     }
     return h;
   }
@@ -931,7 +1004,7 @@
     const a = myAnimal();
     /* One clearly primary next step, the next class; everything else waits, closed, under «Más opciones»
        (tester round 2). What the tutor's summary said about the last class stays on home, also after a reload. */
-    const tutorOffer = pending && !c.w && !c.solo && classInfo(last).phrases.length ? `<div class="card" id="tutorOffer"><h3>🗣️ Practicar tu clase ${L.lessonParts(c.lesson).n} conversando</h3><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional: tu clase ya está completa.</p>
+    const tutorOffer = pending && !c.w && !c.solo && classInfo(last).phrases.length ? `<div class="card" id="tutorOffer"><h3>🗣️ Practicar ${L.lessonParts(c.lesson).n && L.lessonParts(c.lesson).n <= L.SESSIONS ? 'tu clase ' + L.lessonParts(c.lesson).n : L.builtOf(c.lesson) ? 'tu ' + (L.builtOf(c.lesson).b === 'repaso' ? 'repaso' : 'minuto') : 'esta clase'} conversando</h3><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional: tu clase ya está completa.</p>
         <button class="btn btn-ghost full" data-a="openTutor" data-v="${last}">Ver cómo es</button></div>` : '';
     const more = `${otherClasses()}${recallCard()}${tutorOffer}${genCard()}${sayCard()}${logCard()}${momentsCard()}${huntHome()}${animalCard()}`;
     return `<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver sus recuerdos.">${avatarPic(a.id, 'md')}</button>` : ''}
@@ -953,7 +1026,7 @@
   views.frases = () => {
     const blocks = user.classes.map((c, ci) => ({ c, info: classInfo(ci) })).filter(x => x.info.lesson && x.info.lesson.kind === 'lesson' && x.info.phrases.length);
     return `<h2 class="q">Mis frases</h2><p class="soft">Todo lo que ya sabes decir de ti. Escucharlas y repetirlas cuenta como tu inglés de hoy.</p>
-      ${blocks.length ? blocks.map(b => `<div class="card"><p class="small soft">${topicLabel(b.info.topic)} · clase ${b.info.n}</p>
+      ${blocks.length ? blocks.map((b, i) => `${i === 0 || L.unitOf(blocks[i - 1].info.n) !== L.unitOf(b.info.n) ? `<p class="chapter"><b>Semana ${L.unitOf(b.info.n)}</b></p>` : ''}<div class="card"><p class="small soft">${classTag(b.c.lesson)}</p>
         ${b.info.phrases.map(p => `<div class="line"><button class="play" data-a="playMine" data-t="${esc(p.en)}" aria-label="Escuchar">🔊</button><div><div class="es">${esc(p.es)}</div><div class="en">${esc(p.en)}</div><div class="say">${esc(p.say)}</div></div></div>`).join('')}</div>`).join('')
       : '<div class="card"><p class="soft">Aquí van a aparecer tus frases después de tu primera clase.</p></div>'}`;
   };
@@ -965,7 +1038,13 @@
   /* ---------- Mi avance: moments, what the learner knows, the path, the logbook ---------- */
   views.avance = () => {
     const done = L.doneSessions(user), plan = L.planNext(user, C.cat, C.index);
-    const cps = Object.keys(user.cp).sort((a, b) => a - b);
+    // Checkpoints by session (6, 12), then the weeks' built ones ("minuto-u3"), in order.
+    const cps = Object.keys(user.cp).sort((a, b) => (L.whereOf(+a || a).u - L.whereOf(+b || b).u) || (L.whereOf(+a || a).k - L.whereOf(+b || b).k));
+    const cpName = k => (L.builtOf(k) ? `${L.builtOf(k).b === 'repaso' ? 'Tu repaso' : 'Tu minuto'} de la semana ${L.builtOf(k).u}` : `Repaso de la clase ${k}`);
+    // From week 3 the path goes on in weeks of six classes (docs/course-plan.md, 3.1).
+    const STEP_NAME = { topic: 'Una clase de tu tema', life: 'Una clase de tu vida', repaso: 'Tu repaso', minuto: 'Tu minuto' };
+    const weeks = [];
+    for (let u = 3; u <= L.LAST_UNIT && L.unitWritten(C.index, u) && (plan.finished ? plan.u > u : plan.u >= u); u++) weeks.push(u);
     const a = myAnimal();
     return `<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver sus recuerdos.">${avatarPic(a.id, 'md')}</button>` : ''}<h2 class="q">Mi avance</h2></div>
       <div class="card" id="moments"><h3>Tus momentos</h3><p class="small soft">La meta es el día en que entiendas inglés sin proponértelo. Estos son los pasos que llevan ahí.</p>
@@ -977,14 +1056,20 @@
         ${L.recalled7(user) ? '<p>Ya recuerdas frases tuyas después de una semana o más.</p>' : ''}
         ${user.hid.length ? '<p>Ya entiendes frases tuyas sin ver el español.</p>' : ''}
         ${!L.recalled7(user) && !user.hid.length ? '<p class="soft">Aquí va a aparecer lo que vayas recordando con los días. No hay notas: solo lo que ya es tuyo.</p>' : ''}
-        ${cps.map(n => `<p>Repaso de la clase ${n}: <b>${cpLine(user.cp[n])}</b></p>`).join('')}</div>
+        ${cps.map(n => `<p>${cpName(n)}: <b>${cpLine(user.cp[n])}</b></p>`).join('')}</div>
       <div class="card"><h3>Tu camino</h3>${L.SPINE.map((name, i) => {
         const n = i + 1, cs = user.classes.map((c, ci) => ({ c, ci })).filter(x => L.lessonParts(x.c.lesson).n === n);
-        return `<div class="rung ${done.has(n) ? 'got' : ''}"><div class="n">${done.has(n) ? '✓' : n}</div><div class="grow"><b>${esc(cs.length && cs[0].c.t ? cs[0].c.t : name)}</b>
+        return `${n === 1 || n === 7 ? `<p class="chapter small soft"><b>Semana ${L.unitOf(n)}</b></p>` : ''}<div class="rung ${done.has(n) ? 'got' : ''}"><div class="n">${done.has(n) ? '✓' : n}</div><div class="grow"><b>${esc(cs.length && cs[0].c.t ? cs[0].c.t : name)}</b>
           ${cs.map(x => `<div class="small soft">${topicLabel(L.lessonParts(x.c.lesson).topic)} · ${L.niceDay(x.c.date)} <button class="link small" data-a="start" data-v="${esc(x.c.lesson)}">Repetir</button></div>`).join('')}
-          ${!done.has(n) && plan.n === n ? '<div class="small"><span class="badge">tu próxima clase</span></div>' : ''}</div></div>`; }).join('')}</div>
+          ${!done.has(n) && plan.n === n ? '<div class="small"><span class="badge">tu próxima clase</span></div>' : ''}</div></div>`; }).join('')}
+        ${weeks.map(u => `<p class="chapter small soft"><b>Semana ${u}: ${esc(L.UNIT_NAMES[u - 1])}</b></p>` + L.unitSteps(u).map(st => {
+          const cs = user.classes.map((c, ci) => ({ c, ci })).filter(x => (st.b ? x.c.lesson === st.id : L.lessonParts(x.c.lesson).n === st.n));
+          const got = cs.length > 0, next = st.b ? plan.id === st.id : plan.n === st.n;
+          return `<div class="rung ${got ? 'got' : ''}"><div class="n">${got ? '✓' : st.k}</div><div class="grow"><b>${esc(cs.length && cs[0].c.t ? cs[0].c.t : STEP_NAME[st.b || L.strandOf(st.n)])}</b>
+            ${cs.map(x => `<div class="small soft">${st.b ? '' : topicLabel(L.lessonParts(x.c.lesson).topic) + ' · '}${L.niceDay(x.c.date)} <button class="link small" data-a="start" data-v="${esc(x.c.lesson)}">Repetir</button></div>`).join('')}
+            ${!got && next ? '<div class="small"><span class="badge">tu próxima clase</span></div>' : ''}</div></div>`; }).join('')).join('')}</div>
       <div class="card"><h3>Tu bitácora</h3>${user.classes.length ? user.classes.map((c, ci) => ({ c, ci })).reverse().map(({ c, ci }) => { const p = L.lessonParts(c.lesson); return `<div class="rung"><div class="grow">
-          <div class="small soft">${L.niceDay(c.date)} · ${topicLabel(p.topic)} · clase ${p.n}</div><b>${esc(c.t || '')}</b>
+          <div class="small soft">${L.niceDay(c.date)} · ${classTag(c.lesson)}</div><b>${esc(c.t || '')}</b>
           ${c.note || c.self ? ` <span class="badge ok">con profe</span><div>${esc(noteLine(c))}</div>${c.note && c.note.comment ? `<div class="soft">«${esc(c.note.comment)}»</div>` : ''}` : ''}
           <div><button class="link small" data-a="openClass" data-v="${ci}">Ver esta clase</button></div>
           <div class="keepsake">${L.CHECKPOINTS[p.n] ? keepsake('checkpoint', p.n) : user.classes.findIndex(x => x.note || x.self) === ci ? keepsake('chatgpt_note') : ''}</div></div></div>`; }).join('')
@@ -1166,6 +1251,80 @@
     relearn();
     startApp();
   }
+  /* ---------- The owner's sample week (SAMPLE_WEEK above) ----------
+     A sample learner who walked weeks 1 and 2 in the topic asked for (and family as their life topic when the topic
+     is soccer, as in the plan's worked week), with answers from the lessons' own options and a grandson, Mateo. */
+  const SAMPLES = {
+    soccer: { name: 'Hernán', g: 'he', topics: ['soccer', 'family'] }, family: { name: 'Rosa', g: 'she', topics: ['family'] },
+    cooking: { name: 'Marta', g: 'she', topics: ['cooking'] }, 'daily-life': { name: 'Luis', g: 'he', topics: ['daily-life'] }
+  };
+  const SAMPLE_PICK = ['Colo-Colo', 'with my family', 'on Sundays', 'my grandkids', 'with my grandkids', 'a grandpa', 'a grandma', 'retired', 'cazuela', 'grandson', 'at home', 'on TV', 'at the market'];
+  const SAMPLE_NAME = { person: 'Mateo', pet: 'Luna', team: 'Colo-Colo', place: 'Valparaíso', title: 'Coco', brand: 'Python' };
+  function sampleAnswers(lesson, tv) {
+    for (const sl of lesson.slots || []) {
+      if (tv[sl.id] != null) continue;
+      if (sl.type === 'name') tv[sl.id] = sl.id === 'player' ? 'Alexis' : SAMPLE_NAME[sl.name_of] || 'Mateo';
+      else { const o = SAMPLE_PICK.map(v => sl.options.find(x => L.optKey(x) === v)).find(Boolean) || sl.options[0]; tv[sl.id] = L.optKey(o); }
+    }
+    if (L.usesPerson(lesson) && !tv[L.genderKey(lesson)]) tv[L.genderKey(lesson)] = 'he';
+  }
+  async function sampleProfile(pv) {
+    const sample = SAMPLES[pv.tema] || { name: 'Ana', g: 'she', topics: [pv.tema] };
+    const p = L.newProfile();
+    Object.assign(p, { name: sample.name, door: 'cero', topics: sample.topics.filter(id => L.topicById(C.cat, id)), avatar: { b: '', w: {} } });
+    p.set = Object.assign(L.doorDefaults('cero'), { pace: 5, try: false, g: sample.g, snd: 1 });
+    user = p; C.lessons = {}; C.raw = {};
+    const ids = [], total = L.SESSIONS + 6 * (pv.u - 3) + pv.clase - 1 + (sample.topics.length > 1 ? 3 : 0);   // one class a day, the last one yesterday
+    for (let guard = 0; guard < 80; guard++) {
+      const plan = L.planNext(p, C.cat, C.index);
+      if (plan.finished || (plan.u === pv.u && plan.k >= pv.clase) || plan.u > pv.u) break;
+      const day = L.addDays(today(), guard - total), id = plan.b ? plan.id : (plan.main || plan.skins[0] || plan.fallback || plan.others[0]) + '-' + plan.n;
+      const lesson = plan.b ? await builtLesson(id, true) : await getLesson(id);
+      if (!lesson) break;
+      ids.push(id);
+      const c = { lesson: id, date: day, t: lesson.title_es, n: 5, values: {} };
+      if (lesson.kind === 'lesson') {
+        const tv = p.vals[lesson.topic] = p.vals[lesson.topic] || {};
+        sampleAnswers(lesson, tv);
+        lesson.slots.forEach(sl => { c.values[sl.id] = tv[sl.id]; });
+        // Phrases of the weeks before are due now and then; this week's are due today (Tu repaso reads them).
+        // Each phrase is due its gap after the day it was learned: older weeks every eight days, this week's daily.
+        lesson.phrases.forEach(x => { const gap = plan.u >= pv.u ? 1 : 8, due = L.addDays(day, gap); p.ph[L.phraseKey(id, x.id)] = [day, gap, due, 0]; });
+        p.hunt = { l: id, items: lesson.hunt.map(h => ({ en: h.en, es: h.es, say: h.say })) };
+      } else {
+        const items = uniqueRefs(lesson.review, 'phrases');
+        p.cp[plan.b ? id : plan.n] = { d: day, heard: items.length, of: items.length, recall: items.length };
+        if (plan.b) Object.assign(c, { refs: lesson.review, qs: lesson.dialogue, ask: lesson.ask });
+      }
+      p.classes.push(c); C.lessons[id] = lesson;
+      // A second topic in weeks 1 and 2 (the plan's learner: soccer, then family) was taken as "otra vuelta".
+      const again = !plan.b && plan.n <= 3 && sample.topics[1] && L.hasLesson(C.index, sample.topics[1], plan.n) ? sample.topics[1] + '-' + plan.n : '';
+      const al = again && await getLesson(again);
+      if (al) {
+        const tv = p.vals[al.topic] = p.vals[al.topic] || {};
+        sampleAnswers(al, tv);
+        p.classes.push({ lesson: again, date: day, t: al.title_es, n: 5, values: Object.fromEntries(al.slots.map(sl => [sl.id, tv[sl.id]])) });
+        al.phrases.forEach(x => { p.ph[L.phraseKey(again, x.id)] = [day, 8, L.addDays(day, 8), 0]; });
+        C.lessons[again] = al; guard++;
+      }
+    }
+    p.log = p.classes.slice(-5).map(c => ({ d: c.date, w: 'lesson' }));
+    p.days = p.log.length;
+    return p;
+  }
+  async function startSample() {
+    const pv = SAMPLE_WEEK, key = [pv.tema, pv.u, pv.clase].join('|'), kept = readLocal(GKEY + '-key');
+    if (pv.nuevo || kept !== key || !L.migrate(readLocal(GKEY)).profile) {
+      writeLocal(LKEY, null);
+      let p = null;
+      try { p = await sampleProfile(pv); } catch (e) { p = null; }
+      if (!p) return go('error');
+      writeLocal(GKEY, p); writeLocal(GKEY + '-key', key);
+      C.lessons = {}; C.raw = {};
+    }
+    if (pv.nuevo) { const q = new URLSearchParams(location.search); q.delete('nuevo'); history.replaceState(null, '', location.pathname + '?' + q); }
+    enter(readLocal(GKEY));
+  }
   views.boot = () => '<p class="soft">Cargando…</p>';
   views.error = () => `<div class="card"><h3>No pude cargar las clases</h3><p class="soft">Revisa tu conexión a internet y vuelve a intentarlo.</p><button class="btn btn-primary full" data-a="reload">Reintentar</button></div>`;
   A.reload = () => location.reload();
@@ -1175,8 +1334,9 @@
       return;
     }
     ui.loginError = new URLSearchParams(location.search).get('login') === 'error';
-    if (location.search) history.replaceState(null, '', location.pathname);
+    if (location.search && !SAMPLE_WEEK) history.replaceState(null, '', location.pathname);
     try { await loadContent(); } catch (e) { return go('error'); }
+    if (SAMPLE_WEEK) { GUEST = true; return startSample(); }
     const local = readLocal(GKEY), hasLocal = !!L.migrate(local).profile;
     api('/auth/providers').then(r => r.json()).then(j => { ui.google = (j.providers || []).includes('google'); if (ui.view === 'landing' || ui.view === 'yo') render(true); }).catch(() => {});
     if (document.cookie.includes('roe_logged_in=1')) {
@@ -1203,6 +1363,7 @@
   }
 
   window.YEApp = { L, C, ui, A, I, views, $, esc, readLocal, writeLocal, LKEY, today, save, render, go, getLesson, preload, topic, topicLabel, topicName,
+    exists, builtLesson, classTag, BUILT_TEXT, SAMPLE_WEEK,
     afterRender, Vfor, needsGate, sayEn, say, listen, stopListening, synth, SR, playBtn, line, resolveRef, uniqueRefs, phraseByKey, classInfo, markedForReview,
     goHome, handoffCard, tutorFlow, recordMilestone, msCard, keepsake, gained, avatarPic, animalGrid, ANIMAL_ASK, setAnimal, searchLinks, interestRow, relearn, gateOf, askOf, petOption, cpLine, copyText,
     get user() { return user; }, boot };
