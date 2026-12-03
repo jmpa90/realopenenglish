@@ -42,6 +42,41 @@ the worker does nothing and the page is exactly as before.
    the generic one for the sessions it has, and the generic one comes back after them. Home checks once a minute
    while open (15 times at most per visit).
 
+## What a generated lesson may say (the owner's rule, 3 Dec 2026)
+
+All the generator knows is that a learner named an interest. **Its lessons are about liking the topic or being
+interested in it, never about a life the learner did not describe.** "I like bees", "I love honey", "My favorite part
+is the honey", "I don't like the stings", "I want to learn about bees", "I want to see a hive", "I'm a big fan" and
+plain facts ("Bees make honey") are fine. A phrase that states or presupposes something about the learner's life
+(having, owning or keeping something, doing, making, growing, selling, using or playing it, how often, working at
+it, being a beekeeper or a beginner, where they live, their family, money or skill) is refused, even with a "not yet"
+option. It holds for jobs too ("I'm interested in nursing", not "I work in a hospital"). Three places enforce it:
+
+- *the writing prompt* (`GENERATOR_RULES` in `prompts.py`) states it above the brief, the spec and the example lessons,
+  and frames sessions 1 to 3 as liking, what it is like, and what the learner wants to see or learn. The writer no
+  longer receives the interest row's `do` ("keep bees"), only its `thing`;
+- *the reviewer* (checklist item 5) treats an assumed life as a reason to rewrite, never a nit;
+- *the validator* (`check_assumed_life` in `tools/validate_content.py`, only for topics whose id starts `gen-`) reads
+  every statement with every option of its slots and refuses "I have / own / keep / work / live / grow / make /
+  sell / use / play / eat …" (also after don't, can, can't or a frequency word), "I'm a …" unless it is a fan or a
+  lover, and "my …" unless it is "my favorite" or "my name". The check is narrower than the rule; the reviewer covers
+  the rest. The hand-made topics are not held to it: learners pick those from a list that says what they are about.
+
+## Rule versions and regenerating a topic
+
+Each job records the rules it was written under (`version`; `GEN_VERSION` in `backend/interest.py`, shared by the
+API and the worker; 1 = the first rules, 2 = the rule above). Published topics are never rewritten on their own: a
+topic written under an older version is written again only when its id is in `REGENERATE` (each one is a paid
+generation the owner approved) **and** a learner reports its interest. Then the API queues the request again with
+`regen`, and the worker restarts that topic's job from the beginning with the same interest, without the screening
+call. The old lessons stay on the site until the new set passes the validator and the reviewer and replaces them;
+if the new set is not published (failed, not approved, declined), the old topic is withdrawn and learners get the
+generic topic. A topic already written under the current version is never written again. Today `REGENERATE` holds
+only `gen-beekeeping`; to approve another, add its id and push, then report its interest once.
+
+Every published topic also gets `content/generated/<topic>/meta.json` (rules version, publish date, the estimated
+cost of the set, calls, repairs and reviews), so the cost can be checked from the site.
+
 States of a request: `queued`, `running`, `ready`, `declined`, `failed`, `failed-review`, `capped`, `withdrawn`. A request or job
 stuck for an hour is queued again the next time a learner asks about it. A request or topic that `failed` (a call
 the API rejected, a draft still invalid after the repairs) starts again from the beginning when a learner reports
@@ -104,7 +139,8 @@ email to a learner must BCC the owner.
 | Worker | `backend/generator/` (`worker.py`, `llm.py`, `prompts.py`, `checks.py`, `awsio.py`) |
 | SDK pin | `backend/generator/requirements.txt` (anthropic 2.16.0, hashes, Lambda python3.13 x86_64) |
 | Package | `tools/build_worker.py` (CI deploys it on every push) |
-| Tests | `backend/generator/test_worker.py` (Claude mocked; `fixtures/lesson_set.json` is a recorded valid answer) |
+| Tests | `backend/generator/test_worker.py` (Claude mocked; `fixtures/lesson_set.json` is a valid answer, rewritten by hand under rules version 2) |
+| Rules version | `backend/interest.py` (`GEN_VERSION`, `REGENERATE`, `stale`) |
 | Infra | `infra/site.yaml`: `GeneratorQueue` (+ dead letters), `WorkerFunction`, `WorkerEvents`, `GeneratorTopic` |
 | Page | `js/logic.js` (`mergeGenerated`, `genReport`, `genFirst`), `js/app.js` (`genCard`, `genCheck`) |
 
