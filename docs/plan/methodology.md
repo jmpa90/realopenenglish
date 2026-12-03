@@ -376,7 +376,9 @@ The owner is often on a phone. He gets short summaries and batched questions, ne
   line on what it blocks, and nothing else. Background goes in a linked document, not in the question.
 - **Through the question widget** where the session has one, so that he answers with a tap.
 - **Defaults.** If he does not answer within 48 hours, the recommended option is taken and recorded as
-  "default applied" (D17). This never applies to section 13: those wait for him however long it takes.
+  "default applied" (D17). This never applies to section 13, nor to the plan he asked to agree before anything
+  is built (stack, language, pipeline): those wait for him however long it takes. The question says which
+  kind it is.
 - **Not asked:** anything the coordinator can decide technically; anything already decided; the same question
   twice. If a decision turns out wrong, the coordinator says so and proposes the change, rather than quietly
   working around it.
@@ -386,11 +388,17 @@ The owner is often on a phone. He gets short summaries and batched questions, ne
 Example:
 
 ```
+¿Qué hacemos con la página de prueba mientras construimos la nueva?
+1. Dejarla funcionando, solo con arreglos, hasta que la nueva la reemplace (recomendado)
+2. Cambiarla por un aviso de "pronto"
+3. Seguir mejorándola en paralelo
+Bloquea: nada. Si no respondes en 48 h aplico la 1.
+
 ¿Cómo entran los alumnos que no usan Google?
 1. Enlace personal de invitación que tú les mandas (recomendado)
 2. Solo Google
 3. Código por correo
-Bloquea: la fase de cuentas. Si no respondes en 48 h aplico la 1.
+Bloquea: la fase de cuentas. Esta espera tu respuesta: no aplico nada por defecto.
 ```
 
 ## 12. Incidents
