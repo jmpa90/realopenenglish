@@ -4,7 +4,7 @@
    same 35 s length, so seek(t) is exact. Only transform and opacity are animated. Storyboard: ../storyboard-final.md */
 (function (win) {
   'use strict';
-  var D = 35, EASE = 'cubic-bezier(.2,.7,.2,1)', POP = 'cubic-bezier(.3,1.6,.5,1)';
+  var RATE = 0.6, D = 35, EASE = 'cubic-bezier(.2,.7,.2,1)', POP = 'cubic-bezier(.3,1.6,.5,1)';
 
   /* Text from the product's own files (origin/main): content/lessons/formula1-1.json (p1, p4 and p5 with
      when = "on Sundays", who = "with my family"), content/catalogue.json (name_es), content/handoff.json (note
@@ -16,9 +16,9 @@
     chips: ['Gatos y mascotas', 'Fórmula 1', 'Cocina', 'Fútbol', 'Música y baile', 'Series y películas', 'Familia'],
     button: 'Abrir mi clase en ChatGPT', hint: 'Se abre ChatGPT con tu clase ya escrita.',
     paste: 'Pega aquí el resumen de ChatGPT',
-    note: ['NOTA DE CLASE', 'Frases bien: 1, 2, 4, 5', 'Frases por repasar: 3', 'Comentario: Muy buen comienzo.']
+    note: ['RESUMEN DE CLASE', 'Frases bien: 1, 2, 4, 5', 'Frases por repasar: 3', 'Comentario: Muy buen comienzo.']
   };
-  var STEPS = ['Cuentas qué te gusta', 'Escuchas, lees y hablas', 'Sigues por voz en tu ChatGPT', 'Un poco de inglés cada día'];
+  var STEPS = ['Cuentas qué te gusta', 'Escuchas, lees y hablas', 'Si quieres, sigues por voz', 'Un poco de inglés cada día'];
   var STEP_T = [[3.5, 6.5], [6.5, 13], [13, 25.5], [25.5, 30]];
   /* t0, eyebrow, caption, time of the still shown when stepping */
   var BEATS = [
@@ -26,16 +26,16 @@
     [3.5, 'Paso 1 de 4', 'Cuentas qué te gusta, en español.', 6.3],
     [6.5, 'Paso 2 de 4', 'Escuchas la frase lento y lees cómo suena.', 9],
     [10, 'Paso 2 de 4', 'La dices en voz alta, a tu ritmo.', 12.8],
-    [13, 'Paso 3 de 4', 'Si quieres, sigues por voz en tu propio ChatGPT.', 16.3],
-    [17, 'Paso 3 de 4', 'Un profe de IA te habla en español, frase por frase.', 21.3],
-    [21.5, 'Paso 3 de 4', 'Al final te da un resumen y lo guardas aquí.', 25.3],
+    [13, 'Paso 3 de 4', 'Si quieres, sigues por voz en ChatGPT, otra aplicación.', 16.3],
+    [17, 'Paso 3 de 4', 'Un profesor automático te habla en español, sin apuro.', 21.3],
+    [21.5, 'Paso 3 de 4', 'Al volver, cuentas aquí cómo te fue.', 25.3],
     [25.5, 'Paso 4 de 4', 'Un poco de inglés cada día: eso es lo que más ayuda.', 29.7],
     [30, '', 'Y un día, sin buscarlo…', 32.3],
     [32.5, '', '¡Ya entendí!', 34.2]
   ];
   var ALT = 'Animación sin sonido: así funciona Ya Entendí. Cuentas en español qué te gusta; escuchas una frase en ' +
-    'inglés, lees cómo suena y la dices en voz alta; si quieres, sigues por voz con un profe de IA en tu propia ' +
-    'cuenta de ChatGPT y guardas su resumen; anotas un poco de inglés cada día; y un día entiendes algo sin traducirlo.';
+    'inglés, lees cómo suena y la dices en voz alta; si quieres, sigues por voz con un profesor automático en ' +
+    'ChatGPT, una aplicación de otra empresa, y cuentas aquí cómo te fue; anotas un poco de inglés cada día; y un día entiendes algo sin traducirlo.';
 
   /* ---------- drawing helpers ---------- */
   function at(x, y, w, h) { return 'left:' + x + 'px;top:' + y + 'px;' + (w ? 'width:' + w + 'px;' : '') + (h ? 'height:' + h + 'px;' : ''); }
@@ -131,15 +131,15 @@
       /* shot 6: the site card the note comes back to */
       '<div class="yei-card" data-a="s6" style="' + at(18, 74, 196, 282) + 'padding:12px"><div class="yei-k" style="margin-left:42px;line-height:26px">Tu clase 1</div>' +
         '<div style="margin-top:8px;border:2px dashed var(--yei-rule);border-radius:8px;padding:10px;font-size:12.5px;color:var(--yei-ink2);height:104px">' + C.paste + '</div>' +
-        '<div class="yei-ok" data-a="s6-ok" style="left:10px;right:10px;bottom:10px;font-size:12.5px"><span class="yei-k">Con profe</span><br>Tu profe te entendió 4 de 5 frases.</div></div>' +
+        '<div class="yei-ok" data-a="s6-ok" style="left:10px;right:10px;bottom:10px;font-size:12.5px"><span class="yei-k">Con profe</span><br>La frase 3 vuelve en tu repaso.</div></div>' +
       /* shots 4 to 6: "another app", a darker surface */
       '<div class="yei-a" data-a="pan" style="' + at(16, 0, 454, 372) + 'background:var(--yei-else)">' +
-        '<div class="yei-a" data-a="pan5" style="inset:0"><div class="yei-tag" style="left:14px;top:12px">En tu ChatGPT · por voz</div><div class="yei-tag yei-tag2" style="left:14px;top:40px">Con tu propia cuenta</div>' +
+        '<div class="yei-a" data-a="pan5" style="inset:0"><div class="yei-tag" style="left:14px;top:12px">En ChatGPT · por voz</div><div class="yei-tag yei-tag2" style="left:14px;top:40px">Con tu propia cuenta</div>' +
           '<div class="yei-a" data-a="b1" style="' + at(0, 76, 374, 40) + '"><div class="yei-av yei-a" style="right:14px;top:0;width:38px;height:38px">' + cat('', 'b') + '</div><div class="yei-bub yei-me" style="right:62px;top:2px">Hola, profe ' + bars(5, 'v1', 12) + '</div></div>' +
           '<div class="yei-a" data-a="b2" style="' + at(0, 122, 374, 80) + '"><div class="yei-voice" style="left:12px;top:8px">' + bars(4, 'v2') + '</div><div class="yei-bub" style="left:54px;top:0;width:256px"><span class="yei-who">Tu profe</span>Hola, Ale. ¿Cómo dices «me gusta la Fórmula 1»?</div></div>' +
           '<div class="yei-a" data-a="b3" style="' + at(0, 214, 374, 40) + '"><div class="yei-av yei-a" style="right:14px;top:0;width:38px;height:38px">' + cat('', 'b') + '</div><div class="yei-bub yei-me" style="right:62px;top:2px"><span class="yei-en" style="font-size:15px">' + C.en + '</span> ' + bars(5, 'v3', 12) + '</div></div>' +
           '<div class="yei-a" data-a="b4" style="' + at(0, 268, 374, 60) + '"><div class="yei-voice" style="left:12px;top:4px">' + bars(4, 'v4') + '</div><div class="yei-bub" style="left:54px;top:0;max-width:256px"><span class="yei-who">Tu profe</span>¡Muy bien! Vamos con la siguiente.</div></div></div>' +
-        '<div class="yei-a" data-a="pan6" style="inset:0"><div class="yei-tag" style="left:14px;top:86px">En tu ChatGPT</div>' +
+        '<div class="yei-a" data-a="pan6" style="inset:0"><div class="yei-tag" style="left:14px;top:86px">En ChatGPT</div>' +
           '<div class="yei-a" style="left:22px;top:114px;font-size:13px;font-weight:800;color:var(--yei-marker)">copias y pegas</div>' +
           '<svg class="yei-a" style="left:0;top:132px" width="160" height="20" fill="none" stroke="var(--yei-marker)" stroke-width="3.5" stroke-linecap="round"><path d="M150 10H8M18 3L7 10l11 7"/></svg>' +
           '<div class="yei-voice" style="left:104px;top:318px">' + bars(4, 'v6') + '</div></div></div>' +
@@ -193,7 +193,7 @@
       '<div class="yei-ctl"><button type="button" class="yei-b yei-play"></button><span class="yei-hint">Ver paso a paso</span>' +
       '<button type="button" class="yei-b yei-ico yei-re" aria-label="Ver desde el inicio">' + ico('M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5') + '</button>' +
       '<button type="button" class="yei-b yei-ico yei-prev" aria-label="Paso anterior">' + ico('M15 5l-7 7 7 7') + '</button>' +
-      '<button type="button" class="yei-b yei-ico yei-next" aria-label="Paso siguiente">' + ico('M9 5l7 7-7 7') + '</button>' +
+      '<button type="button" class="yei-b yei-next" aria-label="Paso siguiente">Siguiente ' + ico('M9 5l7 7-7 7') + '</button>' +
       '<span class="yei-pos" aria-hidden="true"></span></div><p class="yei-sr" aria-live="polite"></p></figure>';
   }
 
@@ -233,6 +233,7 @@
       if (typeof el === 'string') el = $(el);
       var a = el.animate(frames(el, base, steps), { duration: D * 1000, iterations: Infinity, fill: 'both' });
       a.pause();
+      a.playbackRate = RATE;   // slower than drawn: a slow reader gets time for each caption
       anims.push(a);
       return a;
     }
@@ -356,8 +357,11 @@
       anims.forEach(function (a) { a.currentTime = t * 1000; });
       ui();
     }
+    var lastT = 0;
     function ui() {
-      var i = beatOf(now());
+      var t = now(), i = beatOf(t);
+      if (playing && t + 1 < lastT) { lastT = 0; run(false); seek(0); return; }   // one pass, then it rests on its first frame
+      lastT = playing ? t : 0;
       playB.textContent = playing ? 'Pausar' : started || !saver ? 'Reproducir' : 'Ver cómo funciona';
       if (i !== beatNow) { beatNow = i; pos.textContent = (i + 1) + ' / 10'; }
     }

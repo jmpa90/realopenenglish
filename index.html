@@ -48,10 +48,18 @@
   .btn.full { width: 100%; }
   .btn.live { background: var(--accent); color: #fff; animation: pulse 1s infinite; }
   @keyframes pulse { 50% { opacity: .6; } }
-  .link { text-decoration: underline; color: var(--ink-soft); font-weight: 600; padding: .5rem 0; text-align: left; }
+  .link { text-decoration: underline; color: var(--ink-soft); font-weight: 600; padding: .5rem 0; text-align: left; min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .link.small { min-height: 2.75rem; }
   .stack { display: grid; gap: .7rem; }
   .row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
   .row > .grow { flex: 1; }
+  .logkinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .5rem; }
+  .logkinds .btn { justify-content: flex-start; text-align: left; min-height: 3rem; padding: .5rem .8rem; font-size: .95rem; }
+  .logkinds .e { font-size: 1.4rem; }
+  .gi { width: 1.5em; height: 1.5em; vertical-align: -.4em; }
+  .saylab { font-size: .8rem; font-weight: 700; color: var(--ink-soft); margin-top: .5rem; }
+  .card.dark .btn-ghost { color: var(--ink); }
+  .card.dark details { color: #fff; }
 
   .card { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 1.1rem; margin: 0 0 1rem; }
   .card h3 { font-size: 1.15rem; margin-bottom: .4rem; }
@@ -64,7 +72,15 @@
   .field:focus { border-color: var(--blue); box-shadow: 0 0 0 .25rem var(--blue-soft); }
   textarea.field { min-height: 7.5rem; resize: vertical; line-height: 1.5; }
 
-  .hero h1 { font-size: 2.3rem; font-weight: 900; margin: .9rem 0 .6rem; }
+  .hero h1 { font-size: 2.1rem; font-weight: 900; margin: .7rem 0 .5rem; }
+  .hero .btn { margin-top: .4rem; }
+  .logo { flex-wrap: wrap; }
+  .flow .badge.demo { display: none; }
+  .flow .top { padding: .5rem 0; }
+  .flow .logo-mark { width: 1.7rem; height: 1.7rem; font-size: .65rem; border-radius: .55rem; }
+  .flow .logo { font-size: .9rem; }
+  .nav-row .btn { min-width: 0; }
+  .week span { min-width: 0; overflow: hidden; }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero .lead { font-size: 1.1rem; color: var(--ink-soft); }
   .feat { display: flex; gap: .8rem; align-items: flex-start; }
@@ -123,8 +139,9 @@
   .gapline { font-size: 1.35rem; font-weight: 800; text-align: center; margin: .6rem 0 1rem; }
   ol.steps { margin: .6rem 0; padding-left: 1.3rem; }
   ol.steps li { margin: .45rem 0; }
-  pre.handoff { white-space: pre-wrap; word-break: break-word; font: inherit; font-size: .82rem; background: rgba(255,255,255,.08); border-radius: .7rem; padding: .7rem; margin: .5rem 0; max-height: 16rem; overflow: auto; }
-  details summary { cursor: pointer; font-weight: 700; padding: .4rem 0; }
+  pre.handoff { white-space: pre-wrap; word-break: break-word; font: inherit; font-size: .82rem; background: var(--bg); border-radius: .7rem; padding: .7rem; margin: .5rem 0; max-height: 16rem; overflow: auto; }
+  details summary { cursor: pointer; font-weight: 700; padding: .7rem 0; min-height: 2.75rem; }
+  details { border-top: 1px solid var(--line); margin-top: .6rem; }
   .rung { display: flex; gap: .7rem; align-items: flex-start; padding: .7rem 0; border-bottom: 1px solid var(--line); }
   .rung:last-child { border-bottom: 0; }
   .rung .n { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 800; flex: none; color: var(--ink-soft); }
@@ -162,7 +179,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="logo"><div class="logo-mark">YE</div> Ya Entendí <span class="badge demo">versión de prueba</span></div>
+    <div class="logo"><div class="logo-mark">YE</div> Ya Entendí <span class="badge demo">en construcción</span></div>
     <div id="topRight"></div>
   </header>
   <main id="view"><p class="soft">Cargando…</p></main>

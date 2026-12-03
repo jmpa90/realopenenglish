@@ -6,6 +6,7 @@
   const L = window.YE;
   const GKEY = 'roe-guest-v1';   // the guest profile; version 1 used the same key, so its profiles are converted
   const LKEY = 'ye-lesson';      // where a lesson in progress stopped, on this device only
+  const SKEY = 'ye-setup';       // the answers of a first run that is not finished, on this device only
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const readLocal = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
@@ -50,7 +51,7 @@
   }
   // A lesson, or null when it is not written yet or cannot be read. The page never fails on a missing lesson.
   // C.raw holds the files; C.lessons holds them written for this learner ("[cansado/a]" as "cansada").
-  const learnerG = () => (user ? user.set.g : ob ? ob.g : '');
+  const learnerG = () => (user ? user.set.g : '');
   const variantOf = lesson => (user && lesson ? (user.gates || {})[lesson.topic] : null);   // the learner's answer to the topic's gate
   const forMe = lesson => L.lessonFor(lesson, learnerG(), variantOf(lesson));
   const relearn = () => { for (const id of Object.keys(C.raw)) C.lessons[id] = forMe(C.raw[id]); };
@@ -113,7 +114,7 @@
   }
   // mode: 'both' (slow, a second and a half, normal: spec 2.5), 'slow', 'normal', 'read' (a Spanish voice reads the respelling: spec 3.4)
   function sayEn(text, mode) {
-    const s = user ? user.set : ob || L.doorDefaults('');
+    const s = user ? user.set : L.doorDefaults('');
     if (mode === 'read') return say([{ text: L.sayForSpanishVoice(text), lang: 'es', rate: 0.85 }]);
     if (mode === 'slow') return say([{ text, lang: 'en', rate: s.slow }]);
     if (mode === 'normal') return say([{ text, lang: 'en', rate: s.norm }]);
@@ -156,9 +157,12 @@
     $('nav').classList.toggle('hidden', !tabs);
     if (tabs) $('nav').innerHTML = NAV.map(([k, e, n]) => `<button data-a="tab" data-v="${k}" class="${k === ui.view ? 'on' : ''}"><span>${e}</span>${n}</button>`).join('');
     $('topRight').innerHTML = user && !GUEST ? '<span class="badge demo hidden" id="saveWarn">No se pudo guardar. Revisa tu conexión.</span>' : '';
-    document.documentElement.className = 'big' + ((user ? user.set.big : ob ? ob.big : 0) || 0);
+    document.documentElement.className = 'big' + ((user ? user.set.big : 0) || 0);
+    document.body.classList.toggle('flow', ['onb', 'lesson', 'class', 'gate'].includes(ui.view));   // less on the screen while something is being done
     window.scrollTo(0, keepScroll ? y : 0);
+    if (ui.view === 'onb') obSave();
     afterRender.forEach(f => f());
+    arm();
   }
   function go(view, extra) { stopListening(); sayToken++; if (synth) { try { synth.cancel(); } catch (e) {} } Object.assign(ui, { flash: '', noted: null }, extra || {}, { view }); render(); }
   document.addEventListener('click', e => {
@@ -174,26 +178,56 @@
   const playBtn = (text, mode, label) => `<button class="play" data-a="play" data-t="${esc(text)}" data-m="${mode || 'both'}" aria-label="Escuchar">${label || '🔊'}</button>`;
   // A phrase in the order the spec asks for: Spanish, English, respelling.
   const line = (p, mode) => `<div class="line">${playBtn(p.en, mode)}<div><div class="es">${esc(p.es)}</div><div class="en">${esc(p.en)}</div><div class="say">${esc(p.say)}</div></div></div>`;
+  const DAY2 = ['do', 'lu', 'ma', 'mi', 'ju', 'vi', 'sá'];
   const weekStrip = () => `<div class="week" aria-label="Tus días con inglés">${L.weekDays(user, today()).map(x =>
-    `<span class="${x.on ? 'on' : ''} ${x.d === today() ? 'today' : ''}">${'DLMMJVS'[L.parseDay(x.d).getDay()]}</span>`).join('')}</div>`;
+    `<span class="${x.on ? 'on' : ''} ${x.d === today() ? 'today' : ''}">${x.d === today() ? 'hoy' : DAY2[L.parseDay(x.d).getDay()]}</span>`).join('')}</div>`;
+
+  /* ---------- The phone's back button ----------
+     It never leaves the site in the middle of something: it means "the screen before". One extra history entry is
+     kept while the learner is anywhere but the first screen (the landing or "Hoy"); taking it back runs goBack and
+     the entry is put again. On the first screen there is no extra entry, so back leaves as on any site. */
+  const isRoot = () => ['landing', 'hoy', 'boot', 'error'].includes(ui.view);
+  let armed = false, ignorePop = 0;
+  function arm() {
+    if (isRoot()) { if (armed) { armed = false; ignorePop++; try { history.back(); } catch (e) { ignorePop--; } } return; }
+    if (!armed && !ignorePop) { try { history.pushState({ ye: 1 }, ''); armed = true; } catch (e) {} }
+  }
+  function goBack() {
+    const v = ui.view;
+    if (v === 'onb') return A.obBack();
+    if (v === 'lesson') return A.lessonBack();
+    if (v === 'class') return A.classBack();
+    if (v === 'gate') return ui.gate.route ? A.gateBack() : go(ui.gate.id ? 'hoy' : 'yo');
+    if (v === 'recuerdos' || v === 'animal') return go(ui.memBack || 'yo');
+    if (v === 'topics' || v === 'editslot') return go('yo');
+    if (!isRoot()) return go(user ? 'hoy' : 'landing');
+  }
+  window.addEventListener('popstate', () => {
+    if (ignorePop) { ignorePop--; arm(); return; }
+    armed = false;
+    goBack();
+    arm();
+  });
 
   /* ---------- Landing ---------- */
   views.landing = () => `
     <section class="hero">
       <span class="badge">Gratis · sin anuncios · hablas desde el primer día</span>
       <h1>Clases de inglés que tratan <em>de ti</em>.</h1>
-      <p class="lead">Cuéntanos qué te gusta y a qué te dedicas. Tus clases se arman con eso: frases cortas y verdaderas sobre ti, para decirlas en voz alta desde el primer día.</p>
-      <div class="intro-slot" id="introSlot"></div>
+      <p class="lead">Nos cuentas qué te gusta y tus clases se arman con eso: frases cortas y verdaderas sobre ti.</p>
       <button class="btn btn-primary full" data-a="login">${ui.google ? 'Continuar con Google' : 'Empezar ahora'}</button>
       ${ui.google ? '<p><button class="link" data-a="guest">Probar sin cuenta</button></p>' : ''}
       <p class="small soft">${ui.loginError ? 'No pudimos iniciar tu sesión. Inténtalo de nuevo.' : ui.google ? 'Entras con tu cuenta de Google. Sin contraseñas nuevas.'
-        : 'Por ahora tu avance se guarda solo en este teléfono o navegador. Cuando activemos las cuentas vas a poder conservarlo.'}</p>
+        : 'Es gratis. No pide tarjeta ni cuenta. Tu avance se guarda en este teléfono.'}</p>
+      <p class="small soft" style="margin-top:1.2rem"><b>Así funciona</b>, en medio minuto:</p>
+      <div class="intro-slot" id="introSlot"></div>
     </section>
     <div class="card stack">
-      <div class="feat"><div class="ico">🎯</div><div><b>Se trata de ti</b><div class="soft">Eliges tus temas y cada frase habla de ti: tu equipo, tu trabajo, tu gente.</div></div></div>
+      <div class="feat"><div class="ico">🎯</div><div><b>Se trata de ti</b><div class="soft">Cada frase habla de ti: tu equipo, tu trabajo, tu gente.</div></div></div>
       <div class="feat"><div class="ico">🎤</div><div><b>Hablas en cada clase</b><div class="soft">Escuchas cada frase lento y normal, y la repites en voz alta. Nadie te pone nota.</div></div></div>
-      <div class="feat"><div class="ico">🗣️</div><div><b>Practicas con tu profe en ChatGPT</b><div class="soft">Al terminar, tu propio ChatGPT te hace una clase hablada, en español, con tus frases.</div></div></div>
-    </div>`;
+      <div class="feat"><div class="ico">🗣️</div><div><b>Si quieres, practicas conversando</b><div class="soft">Al terminar puedes repetir tus frases por voz con un profesor automático, en una aplicación de otra empresa (ChatGPT). Es opcional: aquí te explicamos cómo.</div></div></div>
+    </div>
+    <p><button class="btn btn-primary full" data-a="login">${ui.google ? 'Continuar con Google' : 'Empezar ahora'}</button></p>`;
   /* The intro animation (intro/intro.js and intro.css, from the video/intro branch): only on this screen, and
      fetched after the page is up, so it never delays it. Its place is kept free meanwhile; if anything fails,
      the sample phrase takes it. */
@@ -219,58 +253,46 @@
     }, fallback);
   });
   A.login = () => { if (ui.google) location.href = '/auth/google/start'; else A.guest(); };
-  A.guest = () => { GUEST = true; startOnboarding(null); };
+  A.guest = () => { GUEST = true; startOnboarding(null, readLocal(SKEY)); };
 
-  /* ---------- First run: name, the doors, a short calibration, "cuéntame de ti" ---------- */
+  /* ---------- First run: the name, "cuéntame de ti", the topics; then straight into the first class ----------
+     Everything else is asked when it is first needed: the sound when the first phrase is about to play, the
+     microphone when the learner first chooses it, "cansado o cansada" before the first phrase that needs it, the
+     animal, the starting point and the hour for tomorrow when the first class is done. The answers are kept on
+     the phone as they are given (SKEY), so a reload or the back button never loses them. */
   let ob = null;
-  const obSteps = () => (ob.v1 ? ['v1'] : []).concat(['name', 'door', 'audio', 'text', 'mic', 'g', 'about', 'topics', 'animal', 'why']);
-  function startOnboarding(from) {
-    const d = L.doorDefaults('');
+  const obSteps = () => (ob.v1 ? ['v1'] : []).concat(['name', 'about', 'topics']);
+  const obSave = () => { if (ob) writeLocal(SKEY, { step: ob.step, v1: ob.v1, name: ob.name, door: ob.door, about: ob.about, topics: ob.topics, interests: ob.interests,
+    unmatched: ob.unmatched, picker: ob.picker, matchedFor: ob.matchedFor }); };
+  function startOnboarding(from, saved) {
     ob = { step: 0, v1: !!from, name: from ? from.name : (account && account.display_name) || '', door: from ? from.door : '',
-      about: from ? from.about : '', topics: [], interests: [], unmatched: false, picker: false, matchedFor: null,
-      slow: d.slow, norm: d.norm, big: 0, mode: 'said', played: false, mic: null, g: '', animal: '' };
+      about: from ? from.about : '', topics: [], interests: [], unmatched: false, picker: false, matchedFor: null };
+    if (saved && typeof saved === 'object' && typeof saved.name === 'string') {   // a first run that was left half-way
+      for (const k of ['name', 'about', 'door']) if (typeof saved[k] === 'string') ob[k] = saved[k];
+      for (const k of ['topics', 'interests']) if (Array.isArray(saved[k])) ob[k] = saved[k].filter(x => typeof x === 'string');
+      ob.v1 = ob.v1 || !!saved.v1; ob.unmatched = !!saved.unmatched; ob.picker = !!saved.picker; ob.matchedFor = typeof saved.matchedFor === 'string' ? saved.matchedFor : null;
+      ob.step = Math.max(0, Math.min(obSteps().length - 1, saved.step | 0));
+      while (ob.step > 0 && !obOkAt(ob.step - 1)) ob.step--;
+    }
     go('onb');
   }
-  const obOk = () => ({ name: ob.name.trim().length > 0, door: !!ob.door, g: !!ob.g, about: ob.about.trim().length >= 3,
-    topics: ob.topics.length + ob.interests.length > 0 })[obSteps()[ob.step]] !== false;
+  const obOkAt = i => ({ name: ob.name.trim().length > 0, about: ob.about.trim().length >= 3 || ob.picker,
+    topics: ob.topics.length + ob.interests.length > 0 })[obSteps()[i]] !== false;
+  const obOk = () => obOkAt(ob.step);
   const SAMPLE = { en: 'Hello. This is your English class.', es: 'Hola. Esta es tu clase de inglés.', say: 'je-LOU dis is ior IN-glish klas' };
   const topicChips = (sel, act) => ['hobby', 'life', 'job'].map(kind => `
     <p class="small soft" style="margin:.8rem 0 .3rem"><b>${{ hobby: 'Lo que te gusta', life: 'Tu vida', job: 'Tu trabajo' }[kind]}</b></p>
     <div class="chips">${C.cat.topics.filter(t => t.kind === kind).map(t => `<button class="chip ${sel.includes(t.id) ? 'sel' : ''}" data-a="${act}" data-v="${t.id}">${t.emoji} ${esc(t.name_es)}${hasAny(t.id) ? '' : ' <span class="tag">pronto</span>'}</button>`).join('')}</div>`).join('');
+  // The class a first run goes into: the first of the learner's topics that has its first lesson.
+  const firstTopic = () => ob.topics.find(id => L.hasLesson(C.index, id, 1)) || (ob.interests.length && L.hasLesson(C.index, 'my-interest', 1) ? 'my-interest' : '');
   const OB = {
     v1: () => `<h2 class="q">Actualizamos Ya Entendí</h2>
       <div class="notice">Las clases cambiaron por completo: ahora son más simples, tratan de tus temas y empiezan desde la clase 1. Por eso tu avance anterior no se pudo conservar. Guardamos tu nombre y lo que nos contaste de ti.</div>
-      <p class="soft">Te hacemos unas pocas preguntas para dejar todo listo. Toma un minuto.</p>`,
-    name: () => `<h2 class="q">¿Cómo te llamas?</h2><p class="soft">Así te vamos a saludar, y así te va a llamar tu profe.</p>
+      <p class="soft">Son dos preguntas y empiezas tu primera clase.</p>`,
+    name: () => `<h2 class="q">¿Cómo te llamas?</h2><p class="soft">Así te vamos a saludar.</p>
       <input class="field" id="obName" data-i="obName" placeholder="Tu nombre" maxlength="30" value="${esc(ob.name)}" autocomplete="given-name">`,
-    door: () => `<h2 class="q">¿Cuál es tu punto de partida?</h2><p class="soft">No es una prueba y no hay respuesta mala. Puedes cambiarlo cuando quieras.</p>
-      <div class="stack">${L.DOORS.map(d => `<button class="opt ${ob.door === d.id ? 'sel' : ''}" data-a="obDoor" data-v="${d.id}"><span class="e">${d.icon}</span><span>${d.label}</span></button>`).join('')}</div>`,
-    audio: () => `<h2 class="q">Probemos el sonido</h2>
-      ${synth ? `<p class="soft">Toca el botón y escucha una frase en inglés: primero lento y después normal.</p>
-      <div class="card phrase"><div class="es">${SAMPLE.es}</div><div class="en">${SAMPLE.en}</div></div>
-      <button class="btn btn-dark full" data-a="obPlay">🔊 Escuchar</button>
-      ${ob.played ? `<p style="margin-top:1rem"><b>¿Cómo se escucha?</b></p><div class="stack">
-        <button class="opt" data-a="obNext"><span class="e">👍</span><span>${ob.slower ? 'Así está mejor' : 'Se entiende bien'}</span></button>
-        <button class="opt" data-a="obSlower"><span class="e">🐢</span><span>Más lento, por favor</span></button>
-        <button class="opt" data-a="obMute"><span class="e">🔇</span><span>No escucho nada</span></button></div>
-        ${ob.mute ? '<div class="fb soft">Revisa que tu teléfono no esté en silencio y sube el volumen. Si igual no suena, puedes seguir: cada frase aparece escrita junto a cómo se pronuncia.</div>' : ''}` : ''}`
-      : '<div class="fb soft">Este navegador no puede leer en voz alta. Puedes seguir igual: cada frase aparece escrita junto a cómo se pronuncia. Para escucharlas, abre esta página en Chrome o Safari.</div>'}`,
-    text: () => `<h2 class="q">¿Cómo ves la letra?</h2><p class="soft">Así se ven las frases en tus clases.</p>
-      <div class="card phrase"><div class="es">${SAMPLE.es}</div><div class="en">${SAMPLE.en}</div><div class="say">${SAMPLE.say}</div></div>
-      <div class="stack"><button class="opt" data-a="obNext"><span class="e">👍</span><span>Así está bien</span></button>
-      ${ob.big < 2 ? '<button class="opt" data-a="obBig" data-v="1"><span class="e">🔎</span><span>Más grande</span></button>' : ''}
-      ${ob.big > 0 ? '<button class="opt" data-a="obBig" data-v="-1"><span class="e">↩️</span><span>Más pequeña</span></button>' : ''}</div>`,
-    mic: () => `<h2 class="q">Probemos el micrófono</h2>
-      ${!SR ? '<div class="fb soft">En este navegador el micrófono no está disponible para las clases. No importa: vas a decir cada frase en voz alta y tocar «Lo dije en voz alta».</div>'
-      : ob.mic === 'ok' ? `<div class="fb ok">✓ Escuché: «${esc(ob.heard)}». El micrófono funciona.</div><p class="soft">En las clases vas a poder decir tus frases y ver qué escuchó. Nunca te pone nota y nunca te detiene.</p>`
-      : `<p class="soft">Sirve para decir tus frases en las clases. Toca el botón, permite el micrófono si tu teléfono lo pregunta, y di: <b>«hola»</b>.</p>
-        <button class="btn btn-dark full ${ob.mic === 'on' ? 'live' : ''}" data-a="obMic">${ob.mic === 'on' ? '🎤 Escuchando…' : '🎤 Probar el micrófono'}</button>
-        ${ob.mic === 'fail' ? '<div class="fb soft">El micrófono no captó bien. No importa: puedes probar otra vez o seguir sin él. En las clases vas a decir cada frase en voz alta y tocar «Lo dije en voz alta».</div>' : ''}
-        <p><button class="link" data-a="obNoMic">Prefiero no usar el micrófono</button></p>`}`,
-    g: () => `<h2 class="q">¿Cómo prefieres que te hablemos?</h2><p class="soft">Es para escribir bien tus frases en español: «cansada» o «cansado». Puedes cambiarlo cuando quieras.</p>
-      <div class="stack">${L.LEARNER_G.map(([v, label]) => `<button class="opt ${ob.g === v ? 'sel' : ''}" data-a="obG" data-v="${v}"><span>${label}</span></button>`).join('')}</div>`,
-    about: () => `<h2 class="q">Cuéntame de ti</h2><p class="soft">En español, como le contarías a un amigo: a qué te dedicas, qué te gusta, qué ves o escuchas. De aquí salen los temas de tus clases.</p>
-      <textarea class="field" id="obAbout" data-i="obAbout" maxlength="600" placeholder="Por ejemplo: Trabajo en una oficina, me gusta el fútbol y los domingos cocino para la familia.">${esc(ob.about)}</textarea>
+    about: () => `<h2 class="q">Cuéntame qué te gusta, ${esc(ob.name.trim())}</h2><p class="soft">En español, como le contarías a un amigo: qué te gusta, a qué te dedicas, qué ves o escuchas. De aquí salen tus clases.</p>
+      <textarea class="field" id="obAbout" data-i="obAbout" maxlength="600" placeholder="Por ejemplo: Me gusta el fútbol, soy del Colo, y tengo una perra que se llama Kira.">${esc(ob.about)}</textarea>
       ${SR ? `<p><button class="btn btn-ghost btn-sm ${ob.dict ? 'live' : ''}" data-a="obDictate">${ob.dict ? '🎤 Escuchando…' : '🎤 Mejor lo cuento hablando'}</button></p>` : ''}
       <p><button class="link" data-a="obPick">Prefiero elegir de una lista</button></p>`,
     topics: () => {
@@ -278,26 +300,24 @@
       const chosen = ob.topics.map(id => `<button class="chip on" data-a="obDrop" data-v="${id}">${topicLabelPlain(id)}${hasAny(id) ? '' : ' <span class="tag">pronto</span>'} ✕</button>`)
         .concat(rows.map(r => `<button class="chip on" data-a="obDropRow" data-v="${r.id}">⭐ ${esc(r.name_es)}${hasAny('my-interest') ? '' : ' <span class="tag">pronto</span>'} ✕</button>`)).join('');
       const pronto = ob.topics.some(id => !hasAny(id)) || (rows.length && !hasAny('my-interest'));
+      const first = firstTopic(), several = ob.topics.length + rows.length > 1;
       return `${ob.unmatched ? '<h2 class="q">Elige tus temas</h2><p>Todavía no tengo clases sobre eso. Elige lo que más se parezca a ti:</p>'
         : chosen ? '<h2 class="q">Tus clases van a tratar de:</h2>' : '<h2 class="q">Elige tus temas</h2><p class="soft">Toca los que más se parezcan a ti. Puedes elegir varios.</p>'}
         ${chosen ? `<div class="chips">${chosen}</div><p class="small soft">Toca un tema para quitarlo.</p>` : ''}
         ${rows.map(r => `<div class="notice small">Todavía no tengo clases hechas a mano sobre ${esc(r.name_es)}. Tengo tres clases generales que hablan de eso, y después seguimos con tu día a día.</div>`).join('')}
         ${pronto ? '<div class="notice small">Los temas marcados «pronto» todavía se están escribiendo. Mientras llegan, tus clases usan otro de tus temas.</div>' : ''}
+        ${chosen ? `<div class="card warm" id="firstClass"><p><b>Tu primera clase dura unos seis minutos.</b> Todo se dice en voz alta, a tu ritmo, y nadie te pone nota.</p>
+          ${several && first ? `<p class="small soft">Empezamos con ${first === 'my-interest' ? '⭐ ' + esc(rows[0].name_es) : topicLabelPlain(first)}. Los otros temas vienen después.</p>` : ''}</div>` : ''}
         ${ob.picker ? topicChips(ob.topics, 'obToggle') : '<p><button class="btn btn-ghost btn-sm" data-a="obPicker">Elegir otros temas</button></p>'}`;
-    },
-    animal: () => `<h2 class="q">Elige un animal que te acompañe</h2>${ANIMAL_ASK}${animalGrid('obAnimal', ob.animal)}
-      <p><button class="link" data-a="obNoAnimal">Prefiero no elegir ahora</button></p>`,
-    why: () => `<h2 class="q">Una cosa importante, ${esc(ob.name.trim())}</h2>
-      <div class="card warm"><p><b>Esta página y tu profe ayudan, pero no bastan. Lo que más cambia es oír un poco de inglés cada día.</b></p>
-      <p>Por eso te vamos a pedir cinco minutos de inglés al día: una canción, un video de tu tema, un juego. Lo anotas aquí con dos toques.</p></div>
-      <p class="soft">La meta no es un certificado. Es el día en que te des cuenta de que entendiste algo en inglés sin proponértelo.</p>`
+    }
   };
   const topicLabelPlain = id => `${topic(id).emoji} ${esc(topic(id).name_es)}`;
   views.onb = () => {
+    if (!ob) return '';
     const steps = obSteps(), s = steps[ob.step], last = ob.step === steps.length - 1;
     return `<div class="dots">${steps.map((_, i) => `<i class="${i <= ob.step ? 'on' : ''}"></i>`).join('')}</div>${OB[s]()}
       <div class="nav-row"><button class="btn btn-ghost" data-a="obBack">Atrás</button>
-      <button class="btn btn-primary grow" id="obNext" data-a="obNext" ${obOk() ? '' : 'disabled'}>${last ? 'Empezar' : 'Continuar'}</button></div>`;
+      <button class="btn btn-primary grow" id="obNext" data-a="obNext" ${obOk() ? '' : 'disabled'}>${last ? 'Empezar mi primera clase' : 'Continuar'}</button></div>`;
   };
   function obMatch() {
     if (ob.matchedFor === ob.about) return;
@@ -306,47 +326,41 @@
     ob.unmatched = ob.about.trim().length > 0 && !t.length && !r.length;   // spec 7.2: kept for the owner
     ob.picker = !t.length && !r.length; ob.matchedFor = ob.about;
   }
-  I.obName = el => { ob.name = el.value; $('obNext').disabled = !obOk(); };
-  I.obAbout = el => { ob.about = el.value; $('obNext').disabled = !obOk(); };
-  A.obDoor = el => { ob.door = el.dataset.v; render(true); };
-  A.obG = el => { ob.g = el.dataset.v; render(true); };
-  A.obAnimal = el => { ob.animal = ob.animal === el.dataset.v ? '' : el.dataset.v; render(true); };
-  A.obNoAnimal = () => { ob.animal = ''; ob.step++; go('onb'); };
-  A.obBack = () => { if (ob.step === 0) { if (account || ob.v1) return; GUEST = false; ob = null; go('landing'); } else { ob.step--; go('onb'); } };
+  I.obName = el => { ob.name = el.value; $('obNext').disabled = !obOk(); obSave(); };
+  I.obAbout = el => { ob.about = el.value; $('obNext').disabled = !obOk(); obSave(); };
+  A.obBack = () => {
+    if (!ob) return;
+    if (ob.step === 0) { if (account || ob.v1) return; obSave(); GUEST = false; ob = null; go('landing'); } else { ob.step--; go('onb'); }
+  };
+  let finishing = false;
   A.obNext = () => {
-    if (!obOk()) return;
+    if (!ob || !obOk() || finishing) return;
     const steps = obSteps();
     if (ob.step === steps.length - 1) return obFinish();
     ob.step++;
     if (steps[ob.step] === 'topics') obMatch();
     go('onb');
   };
-  A.obPlay = () => { ob.played = true; sayEn(SAMPLE.en, 'both'); render(true); };
-  A.obSlower = () => { ob.slow = Math.max(0.4, +(ob.slow - 0.12).toFixed(2)); ob.norm = Math.max(0.7, +(ob.norm - 0.12).toFixed(2)); ob.slower = true; sayEn(SAMPLE.en, 'both'); render(true); };
-  A.obMute = () => { ob.mute = true; render(true); };
-  A.obBig = el => { ob.big = Math.max(0, Math.min(2, ob.big + +el.dataset.v)); render(true); };
-  A.obMic = () => {
-    ob.mic = 'on'; render(true);
-    listen('es-CL', t => { ob.mic = 'ok'; ob.heard = t; ob.mode = 'mic'; render(true); }, () => { ob.mic = 'fail'; ob.mode = 'said'; render(true); });
-  };
-  A.obNoMic = () => { stopListening(); ob.mode = 'said'; ob.mic = null; ob.step++; go('onb'); };
   A.obDictate = () => {
     ob.dict = true; render(true);
-    listen('es-CL', t => { ob.dict = false; ob.about = (ob.about.trim() ? ob.about.trim() + ' ' : '') + t; render(true); }, () => { ob.dict = false; render(true); });
+    listen('es-CL', t => { if (!ob) return; ob.dict = false; ob.about = (ob.about.trim() ? ob.about.trim() + ' ' : '') + t; render(true); }, () => { if (ob) { ob.dict = false; render(true); } });
   };
   A.obPick = () => { ob.about = ob.about.trim(); ob.step++; obMatch(); ob.unmatched = false; ob.picker = true; go('onb'); };
   A.obPicker = () => { ob.picker = true; render(true); };
   A.obDrop = el => { ob.topics = ob.topics.filter(x => x !== el.dataset.v); if (!ob.topics.length && !ob.interests.length) ob.picker = true; render(true); };
   A.obDropRow = el => { ob.interests = ob.interests.filter(x => x !== el.dataset.v); if (!ob.topics.length && !ob.interests.length) ob.picker = true; render(true); };
   A.obToggle = el => { const id = el.dataset.v; ob.topics = ob.topics.includes(id) ? ob.topics.filter(x => x !== id) : ob.topics.concat(id); render(true); };
-  function obFinish() {
-    const p = L.newProfile();
+  async function obFinish() {
+    finishing = true;
+    const p = L.newProfile(), first = firstTopic();
     p.name = L.cleanValue(ob.name, 30); p.door = ob.door; p.about = ob.about.trim().slice(0, 600); p.unmatched = ob.unmatched;
     p.topics = ob.topics.slice(); p.interests = ob.interests.slice();
-    p.set = Object.assign(L.doorDefaults(ob.door), { slow: ob.slow, norm: ob.norm, big: ob.big, mode: ob.mode, g: ob.g });
-    p.whyAt = today();
-    p.avatar = { b: ob.animal, w: {} };   // '' when skipped: asked once, changed under "Sobre mí"
-    user = p; ob = null; relearn(); save(); startApp();
+    p.set = L.doorDefaults(ob.door);
+    user = p; ob = null; writeLocal(SKEY, null); relearn(); save();
+    try {
+      if (first) { ui.firstRun = true; await A.start({ dataset: { v: first + '-1' } }); }   // straight into the first class
+      else await startApp();
+    } finally { finishing = false; }
   }
 
   /* ---------- Classes done: what was said, what the tutor said ---------- */
@@ -391,25 +405,37 @@
     const nums = c.note ? c.note.review : c.self && c.self.hard ? [c.self.hard] : [];
     return { sent, marked: nums.map(k => sent[k - 1]).filter(Boolean) };
   }
+  // What the tutor is told about the learner besides their own words: how to address them, who is "ella".
+  function tutorFacts() {
+    const out = [];
+    if (user.set.g === 'she') out.push('Soy mujer: háblame en femenino.');
+    if (user.set.g === 'he') out.push('Soy hombre: háblame en masculino.');
+    out.push(user.set.usted ? 'Trátame de usted.' : 'Trátame de tú.');
+    for (const tid of Object.keys(user.vals)) for (const key of Object.keys(user.vals[tid])) {
+      const who = key.startsWith('pron:') ? user.vals[tid][key.slice(5)] : '';
+      if (who) out.push(`Cuando hables de ${who}, di «${user.vals[tid][key] === 'she' ? 'ella' : 'él'}».`);
+    }
+    return out;
+  }
+  const pairOf = p => `${p.en} = ${p.es}`;   // a phrase as the hand-off carries it: with its meaning
   function buildFor(ci) {
-    const info = classInfo(ci), opt = { week: L.weekLine(user, today()) };
+    const info = classInfo(ci), opt = { week: L.weekLine(user, today()), about: user.about, facts: tutorFacts() };
     if (ci > 0) {
       const prev = user.classes[ci - 1], m = markedForReview(ci - 1);
       opt.last = { title: prev.t || '' };
       if (prev.note && prev.note.ok.length + prev.note.review.length > 0) {
         opt.last.ok = prev.note.ok.length; opt.last.total = prev.note.ok.length + prev.note.review.length; opt.last.comment = prev.note.comment;
       } else if (prev.self) { opt.last.how = prev.self.how; opt.last.hard = m.marked[0] ? m.marked[0].en : null; }
-      opt.review = m.marked.concat(m.sent.filter(p => !m.marked.includes(p))).map(p => p.en);
+      opt.review = m.marked.concat(m.sent.filter(p => !m.marked.includes(p))).map(pairOf);
     }
     const template = info.lesson && info.lesson.kind === 'checkpoint' ? 'checkpoint' : C.handoff.levels[user.door] || 'beginner';
-    return L.buildHandoff(C.handoff, template, info.phrases.map(p => p.en), user.name, info.label, opt);
+    return L.buildHandoff(C.handoff, template, info.phrases.map(pairOf), user.name, info.label, opt);
   }
+  // One line about a class with the tutor, for the logbook. Never a count: nobody grades the learner.
+  const HOW_YOU = { bien: 'Te fue bien.', 'mas-o-menos': 'Te fue más o menos.', dificil: 'Te costó, y es normal.' };
   function noteLine(c) {
-    if (c.note) {
-      const ok = c.note.ok.length, total = ok + c.note.review.length;
-      return total ? `Tu profe te entendió ${ok} de ${total} frases.` : 'No alcanzaron a ver las frases esta vez.';   // never "0 de 0"
-    }
-    if (c.self) { const how = C.handoff.self_report.how.find(h => h.id === c.self.how); return how ? how.last : ''; }
+    if (c.note) return c.note.review.length ? 'Algunas frases vuelven en tu próximo repaso.' : c.note.ok.length ? 'Tu profe te entendió las frases que vieron.' : 'No alcanzaron a ver las frases esta vez.';
+    if (c.self) return HOW_YOU[c.self.how] || '';
     return '';
   }
   /* ---------- The companion animal and its keepsakes (plan, section 10; docs/avatars.md) ----------
@@ -478,69 +504,108 @@
       <div class="opts2"><button class="btn btn-ghost" data-a="animalHome" data-v="">Ahora no</button><button class="btn btn-dark" data-a="animalEdit">Elegir un animal</button></div></div>`;
   }
 
-  function handoffCard(ci) {
+  /* ---------- The spoken class with ChatGPT: always optional, explained before anything is opened ----------
+     tutorFlow is the whole of it, one state at a time: what ChatGPT is and what it needs; the steps and the
+     button; after the button, "¿Cómo te fue?" in two taps (bringing the tutor's summary is the second, optional
+     way); and what was recorded. "Hoy prefiero seguir solo aquí" ends it with the class complete. */
+  const ICON_SEND = '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#17203a"/><path d="M12 17V8M8 11.5 12 7.5l4 4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_VOICE = '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#17203a"/><path d="M7.5 10.5v3M10.5 8v8M13.5 9.5v5M16.5 11v2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+  const tutorSteps = (ci, h) => `<ol class="steps">
+      <li>Toca el botón naranjo de abajo. Se abre <b>otra ventana</b> con ChatGPT. ${h.fits ? 'Tu clase ya va escrita en el cuadro donde se escriben los mensajes.' : 'Tu clase queda copiada en tu teléfono: mantén el dedo apretado sobre el cuadro donde se escriben los mensajes hasta que aparezca la palabra «Pegar», y tócala.'}</li>
+      <li>Si ChatGPT te pide entrar o crear una cuenta, hazlo primero. Después vuelve a esta página y toca el botón otra vez.</li>
+      <li>Toca la flecha ${ICON_SEND} para <b>enviar</b> el texto. ChatGPT contesta por escrito: «Listo, ${esc(user.name)}…».</li>
+      <li>Toca el botón de <b>voz</b> ${ICON_VOICE}: es redondo y tiene unas rayitas, como ondas de sonido. Di: <b>«hola profe»</b>. Tu profe te contesta hablando, en español.</li>
+      <li>Cuando quieras terminar, di: <b>«quiero terminar»</b>.</li>
+      <li>Para volver, toca el botón de atrás de tu teléfono o abre de nuevo esta página. Aquí te preguntamos cómo te fue: son dos toques.</li></ol>
+    <p class="small soft">Los botones de ChatGPT pueden verse un poco distintos en tu teléfono.</p>`;
+  const phraseList = ps => ps.map(p => `<b>${esc(p.en.replace(/[.]$/, ''))}</b>`).join(', ');
+  function handoffCard(ci) { return tutorFlow(ci); }
+  function tutorFlow(ci) {
     const c = user.classes[ci], info = classInfo(ci);
-    if (!info.phrases.length) return '';
+    if (!c || !info.phrases.length) return '';
+    const closing = ui.view === 'class' && ui.fresh;   // inside the last screens of a class: "Continuar" goes on
     if (c.note || c.self) {
       const hard = c.self && c.self.hard && info.phrases[c.self.hard - 1];
+      const at = k => c.note[k].map(n => info.phrases[n - 1]).filter(Boolean);
       return `<div class="card quiet" id="handoffDone"><h3>Tu clase con tu profe</h3>
-        <p>${c.note ? 'Guardé tu nota. ' + esc(noteLine(c)) : 'Anotado. ' + esc(noteLine(c))}</p>
-        ${c.note && c.note.comment ? `<p>«${esc(c.note.comment)}»</p>` : ''}${hard ? `<p class="small">La que más te costó: <b>${esc(hard.en)}</b>. Va a volver en tu próximo repaso.</p>` : ''}
-        ${c.note && c.note.review.length ? '<p class="small">Las frases por repasar van a volver al comienzo de tu próxima clase.</p>' : ''}
-        ${user.classes.findIndex(x => x.note || x.self) === ci ? `<div class="keepsake">${keepsake('chatgpt_note', null, 'Tu animal guarda un recuerdo de esta clase:')}</div>` : ''}</div>`;
+        ${c.note ? `<p>Guardé el resumen de tu profe.</p>
+          ${at('ok').length ? `<p>Estas ya te salen: ${phraseList(at('ok'))}.</p>` : ''}
+          ${at('review').length ? `<p>Estas vuelven en tu próximo repaso: ${phraseList(at('review'))}.</p>` : ''}
+          ${!at('ok').length && !at('review').length ? '<p>No alcanzaron a ver las frases esta vez.</p>' : ''}
+          ${c.note.comment ? `<p>«${esc(c.note.comment)}»</p>` : ''}`
+        : `<p>Anotado. ${esc(noteLine(c))}</p>${hard ? `<p class="small">La que más te costó: <b>${esc(hard.en.replace(/[.]$/, ''))}</b>. Vuelve en tu próximo repaso.</p>` : ''}`}
+        ${user.classes.findIndex(x => x.note || x.self) === ci ? `<div class="keepsake">${keepsake('chatgpt_note', null, 'Tu animal guarda un recuerdo de esta clase:')}</div>` : ''}</div>
+        ${closing ? '<p><button class="btn btn-primary full" id="cnext" data-a="cnext">Continuar</button></p>' : ''}`;
     }
-    const h = buildFor(ci), url = C.handoff.url + encodeURIComponent(h.text);
-    const first = !user.classes.some(x => x.note || x.self);
-    if (!c.w) {
-      return `<div class="card dark" id="handoff"><h3>🗣️ Practícala hablando con tu profe</h3>
-        <p class="soft">Tu profe es tu propio ChatGPT. Te habla en español, dice tus frases lento y te pide repetirlas. Es opcional: tu clase ya está completa.</p>
-        ${first && !user.set.first ? `<p><b>¿Vas a hacer esta primera clase con alguien al lado que te ayude con ChatGPT?</b></p>
-          <div class="opts2"><button class="btn btn-ghost btn-sm" data-a="firstWith" data-v="with">Sí, con alguien</button><button class="btn btn-ghost btn-sm" data-a="firstWith" data-v="alone">No, por mi cuenta</button></div>` : ''}
-        ${first && user.set.first === 'with' ? '<p class="soft">Pídele a esa persona que lea estos pasos contigo.</p>' : ''}
-        <ol class="steps"><li>Toca el botón de abajo. Se abre ChatGPT con tu clase ya escrita.</li>
-          <li>Toca la flecha para <b>enviar</b>. ChatGPT responde: «Listo, ${esc(user.name)}…».</li>
-          <li>Toca el botón de <b>voz</b> y di: <b>«hola profe»</b>.</li>
-          <li>Para terminar, di: <b>«quiero terminar»</b>. Tu profe te da tu nota: cópiala y vuelve aquí a pegarla.</li></ol>
+    const h = buildFor(ci), url = h.fits ? C.handoff.url + encodeURIComponent(h.text) : C.handoff.url.split('?')[0];
+    const solo = `<button class="btn btn-ghost full" id="tutorSolo" data-a="tutorSolo" data-ci="${ci}">Hoy prefiero seguir solo aquí</button>`;
+    if (c.w) {
+      const two = ui.two && ui.two.ci === ci ? ui.two : null, sr = C.handoff.self_report;
+      return `<div class="card" id="handoffWait"><h3>🗣️ Tu clase con tu profe</h3>
+        ${two && two.how ? `<p><b>${esc(sr.ask_hard)}</b></p><div class="stack">${info.phrases.map((p, i) => `<button class="opt" data-a="twoHard" data-v="${i + 1}">${esc(p.en)}</button>`).join('')}
+            <button class="opt" data-a="twoHard" data-v="0">${esc(sr.hard_none)}</button></div>`
+        : `<p><b>${esc(sr.ask_how)}</b></p><p class="small soft">Cuando termines de hablar con tu profe, cuéntame aquí. No es una nota: es para saber qué repasar.</p>
+          <div class="stack">${sr.how.map(x => `<button class="opt" data-a="twoHow" data-ci="${ci}" data-v="${x.id}">${esc(x.label)}</button>`).join('')}</div>
+          <p><a class="btn btn-ghost full" href="${esc(url)}" target="_blank" rel="noopener" data-a="gptOpen" data-ci="${ci}">Abrir mi clase en ChatGPT otra vez</a></p>
+          <details><summary>Ver los pasos otra vez</summary>${tutorSteps(ci, h)}</details>
+          <details id="noteBox" ${ui.noteMsg ? 'open' : ''}><summary>¿Tu profe te escribió un resumen? Puedes traerlo (opcional)</summary>
+            <p class="small soft">Al terminar, tu profe escribe un mensaje que empieza con RESUMEN DE CLASE. Para traerlo: mantén el dedo apretado sobre ese mensaje hasta que aparezca «Copiar», y tócalo. Vuelve aquí, mantén el dedo apretado en el cuadro de abajo hasta que aparezca «Pegar», y tócalo. Si no te resulta, no importa: con los botones de arriba basta.</p>
+            <textarea class="field" id="noteIn" data-i="noteIn" placeholder="Aquí va el resumen de tu profe">${esc(ui.noteDraft || '')}</textarea>
+            ${ui.noteMsg ? `<div class="fb soft">${ui.noteMsg}</div>` : ''}
+            <p><button class="btn btn-dark full" data-a="noteSave" data-ci="${ci}">Guardar el resumen</button></p></details>
+          <p><button class="link small" data-a="gptLater" data-ci="${ci}">Todavía no hago la clase con mi profe</button></p>
+          ${solo.replace('Hoy prefiero seguir solo aquí', 'Al final no la hice: sigo solo aquí')}`}</div>
+        ${closing && !(two && two.how) ? '<p><button class="btn btn-ghost full" data-a="cnext">Seguir: te lo cuento después</button></p>' : ''}`;
+    }
+    if (!user.set.gpt && ui.tstep !== 'steps') {
+      return `<div id="tutorExplain"><div class="step">Opcional</div><h2 class="q">¿Quieres practicar tus frases conversando?</h2>
+        <p class="soft">Tu clase de hoy ya está completa. Esto es un paso aparte, para quien quiera.</p>
+        <div class="card"><p><b>Qué es.</b> ChatGPT es una aplicación de otra empresa, no de Ya Entendí. Es un asistente automático: tú le hablas y te contesta con voz. Le pasamos tus frases de hoy y le pedimos que haga de profesor, en español y con calma.</p>
+          <p><b>Qué necesitas.</b> Su aplicación en tu teléfono, o su página, y una cuenta ahí (se crea con un correo o con Google). Hay una versión gratis; puede que conversar por voz gratis tenga un límite. No pudimos confirmarlo.</p>
+          <p><b>Si nunca la has usado</b>, conviene hacerlo la primera vez con alguien al lado.</p></div>
+        <div class="stack"><button class="opt" id="tutorYes" data-a="tutorYes"><span class="e">🗣️</span><span>Quiero probar: muéstrame los pasos</span></button>
+          <button class="opt" id="tutorSolo" data-a="tutorSolo" data-ci="${ci}"><span class="e">🙂</span><span>Hoy prefiero seguir solo aquí</span></button></div></div>`;
+    }
+    return `<div id="handoff"><div class="step">Opcional</div><h2 class="q">Tu clase hablada, paso a paso</h2>
+      <p class="soft">Con ChatGPT, una aplicación de otra empresa. Necesitas su aplicación o su página, y una cuenta ahí.</p>
+      <div class="card">${tutorSteps(ci, h)}
         <a class="btn btn-primary full" id="gptOpen" href="${esc(url)}" target="_blank" rel="noopener" data-a="gptOpen" data-ci="${ci}">Abrir mi clase en ChatGPT</a>
-        <p class="small soft">Necesitas la aplicación o la página de ChatGPT con tu cuenta. ¿El cuadro de texto aparece vacío? Tu clase ya quedó copiada: mantén presionado el cuadro y elige <b>Pegar</b>.</p>
-        <details><summary>Ver el texto que se envía</summary><pre class="handoff" id="handoffText">${esc(h.text)}</pre>
-        <button class="btn btn-ghost btn-sm" data-a="gptCopy" data-ci="${ci}">Copiar el texto</button></details></div>`;
-    }
-    const two = ui.two && ui.two.ci === ci ? ui.two : null, sr = C.handoff.self_report;
-    return `<div class="card" id="handoffWait"><h3>🗣️ Tu clase con tu profe</h3>
-      ${two ? (two.how ? `<p><b>${esc(sr.ask_hard)}</b></p><div class="stack">${info.phrases.map((p, i) => `<button class="opt" data-a="twoHard" data-v="${i + 1}">${esc(p.en)}</button>`).join('')}
-          <button class="opt" data-a="twoHard" data-v="0">${esc(sr.hard_none)}</button></div>`
-        : `<p><b>${esc(sr.ask_how)}</b></p><div class="stack">${sr.how.map(x => `<button class="opt" data-a="twoHow" data-v="${x.id}">${esc(x.label)}</button>`).join('')}</div>
-          <p><button class="link" data-a="twoOff">Volver a pegar la nota</button></p>`)
-      : `<p>Cuando termines, di «quiero terminar». Tu profe te va a dar tu nota. Cópiala y pégala aquí.</p>
-        <textarea class="field" id="noteIn" placeholder="Pega aquí la nota de tu profe"></textarea>
-        ${ui.noteMsg ? `<div class="fb soft">${ui.noteMsg}</div>` : ''}
-        <p><button class="btn btn-primary full" data-a="noteSave" data-ci="${ci}">Guardar mi nota</button></p>
-        <p class="small soft">¿No ves la nota escrita? Escribe en ChatGPT: <b>dame mi nota</b>.</p>
-        <p><button class="btn btn-ghost full" data-a="twoOn" data-ci="${ci}">¿No tienes la nota?</button></p>
-        <p class="small"><a href="${esc(url)}" target="_blank" rel="noopener" data-a="gptOpen" data-ci="${ci}">Abrir mi clase en ChatGPT otra vez</a></p>
-        <p><button class="link small" data-a="gptLater" data-ci="${ci}">Todavía no hago la clase con mi profe</button></p>`}</div>`;
+        ${h.fits ? '<details><summary>¿El cuadro de ChatGPT aparece vacío?</summary><p class="small soft">Tu clase quedó copiada en tu teléfono. Mantén el dedo apretado sobre el cuadro vacío hasta que aparezca la palabra «Pegar», y tócala.</p></details>' : ''}
+        <details><summary>Ver lo que le enviamos al profe</summary><pre class="handoff" id="handoffText">${esc(h.text)}</pre>
+        <button class="btn btn-ghost btn-sm" data-a="gptCopy" data-ci="${ci}">Copiar el texto</button></details></div>
+      ${solo}</div>`;
   }
-  A.firstWith = el => { user.set.first = el.dataset.v; save(); render(true); };
+  A.tutorYes = () => { ui.tstep = 'steps'; render(); };
+  A.tutorSolo = el => {   // the class is complete without the tutor; nothing more is asked about it
+    const c = user.classes[+el.dataset.ci];
+    delete c.w; c.solo = 1; ui.two = null; ui.tstep = ''; save();
+    if (ui.view === 'class' && ui.fresh) return A.cnext('Perfecto. Tu clase de hoy está completa.');
+    go('hoy', { flash: 'Perfecto. Tu clase está completa.' });
+  };
+  A.openTutor = el => go('class', { ci: +el.dataset.v, fresh: false, only: 'tutor', tstep: '' });
   A.gptOpen = el => {   // a real link, so no browser blocks it; the text is also copied for pasting
     const ci = +el.dataset.ci;
     copyText(buildFor(ci).text);
-    user.classes[ci].w = 1; save();
+    user.classes[ci].w = 1; delete user.classes[ci].solo; user.set.gpt = 1; save();
     setTimeout(() => render(true), 600);
   };
-  A.gptCopy = el => { el.textContent = copyText(buildFor(+el.dataset.ci).text) ? 'Copiado ✓' : 'No se pudo copiar: mantén presionado el texto y elige Copiar'; };
-  A.gptLater = el => { delete user.classes[+el.dataset.ci].w; ui.two = null; ui.noteMsg = ''; save(); render(true); };
+  A.gptCopy = el => { el.textContent = copyText(buildFor(+el.dataset.ci).text) ? 'Copiado ✓' : 'No se pudo copiar: mantén el dedo apretado sobre el texto y elige Copiar'; };
+  A.gptLater = el => { delete user.classes[+el.dataset.ci].w; ui.two = null; ui.noteMsg = ''; ui.tstep = 'steps'; save(); render(true); };
+  I.noteIn = el => { ui.noteDraft = el.value; };
   A.noteSave = el => {
     const ci = +el.dataset.ci, c = user.classes[ci], text = $('noteIn').value;
-    if (!text.trim()) { ui.noteMsg = 'Pega primero la nota en el cuadro de arriba.'; return render(true); }
+    ui.noteDraft = text;   // what was brought stays in the box if it cannot be read
+    if (!text.trim()) { ui.noteMsg = 'El cuadro está vacío. Si no tienes el resumen, no importa: usa los botones de arriba.'; return render(true); }
     const note = L.parseNote(text, classInfo(ci).phrases.length, C.handoff.limits.raw_note);
-    if (!note.parsed) { ui.noteMsg = 'No encontré la nota en ese texto. Busca el mensaje que empieza con NOTA DE CLASE.'; return render(true); }
+    if (!note.parsed) { ui.noteMsg = 'No encontré el resumen en ese texto. Es el mensaje que empieza con RESUMEN DE CLASE. Si no lo encuentras, usa los botones de arriba.'; return render(true); }
     c.note = { ok: note.ok, review: note.review, skipped: note.skipped, comment: note.comment, raw: note.raw };
     spokenClassRecorded(ci);
   };
-  A.twoOn = el => { ui.two = { ci: +el.dataset.ci, how: null }; render(true); };
-  A.twoOff = () => { ui.two = null; render(true); };
-  A.twoHow = el => { ui.two.how = el.dataset.v; render(true); };
+  A.twoHow = el => {
+    const ci = +el.dataset.ci;
+    if (el.dataset.v === 'bien') { user.classes[ci].self = { how: 'bien' }; return spokenClassRecorded(ci); }   // one tap is enough
+    ui.two = { ci, how: el.dataset.v }; render(true);
+  };
   A.twoHard = el => {
     const ci = ui.two.ci, hard = +el.dataset.v;
     user.classes[ci].self = hard ? { how: ui.two.how, hard } : { how: ui.two.how };
@@ -548,7 +613,7 @@
   };
   function spokenClassRecorded(ci) {
     const c = user.classes[ci];
-    delete c.w; ui.two = null; ui.noteMsg = ''; ui.noted = ci;
+    delete c.w; delete c.solo; ui.two = null; ui.noteMsg = ''; ui.noteDraft = ''; ui.noted = ci;
     // What the tutor did not understand, or the learner found hard, is due again at once.
     markedForReview(ci).marked.forEach(p => L.recallResult(user, p.key, false, today()));
     if (user.classes.findIndex(x => x.note || x.self) === ci) gained('chatgpt_note');
@@ -594,6 +659,21 @@
     go('hoy', { flash: esc(note) });
   }
 
+  // "¿Cómo se llama tu gata?": the question about the animal's name uses the word the learner chose for it.
+  function petOption(topicId) {
+    const tv = user.vals[topicId] || {};
+    for (const l of Object.values(C.lessons)) {
+      const ps = l && l.topic === topicId && l.kind === 'lesson' && l.slots.find(x => x.id === 'pet');
+      const o = ps && L.optionOf(ps, tv.pet);
+      if (o) return o;
+    }
+    return null;
+  }
+  function askOf(slot, topicId) {
+    if (slot.id === 'petname' && /tu gato o tu mascota/.test(slot.ask_es)) { const o = petOption(topicId), y = o && L.yourOf(o.es); if (y) return `¿Cómo se llama ${y}?`; }
+    return slot.ask_es;
+  }
+
   /* ---------- Milestones (plan, section 8) ---------- */
   function recordMilestone(id, where) {
     if (user.ms[id]) return false;
@@ -607,12 +687,14 @@
     const m = L.MILESTONES.find(x => x.id === id), got = user.ms[id];
     return `<div class="card quiet" id="msCard"><p class="small soft">Anotado en tu bitácora · ${L.niceDay(got.d)}</p><p><b>${esc(m.name)}</b></p>
       ${got.w ? `<p>${esc(got.w)}</p>` : `<p class="small">¿Dónde fue? Si quieres, cuéntalo para acordarte después.</p>
-        <div class="row"><input class="field grow" id="msWhere" maxlength="80" placeholder="Por ejemplo: en una canción en la radio">
-        ${SR ? '<button class="btn btn-ghost btn-sm" data-a="msDictate">🎤</button>' : ''}<button class="btn btn-ghost btn-sm" data-a="msWhere" data-v="${id}">Guardar</button></div>`}
-      <div class="keepsake">${keepsake('milestone', id, 'Tu animal guarda un recuerdo de este día:')}</div></div>`;
+        <input class="field" id="msWhere" maxlength="80" placeholder="Por ejemplo: en una canción en la radio">
+        <div class="row" style="margin-top:.5rem">${SR ? '<button class="btn btn-ghost btn-sm" data-a="msDictate" aria-label="Dictar">🎤</button>' : ''}<button class="btn btn-ghost btn-sm grow" data-a="msWhere" data-v="${id}">Guardar</button></div>`}
+      <div class="keepsake">${keepsake('milestone', id, 'Tu animal guarda un recuerdo de este día:')}</div>
+      <p><button class="link small" data-a="msUndo" data-v="${id}">Lo toqué sin querer: deshacer</button></p></div>`;
   };
   A.ms = el => { recordMilestone(el.dataset.v); ui.msJust = el.dataset.v; ui.msMore = false; render(true); };
   A.msMore = () => { ui.msMore = !ui.msMore; render(true); };
+  A.msUndo = el => { delete user.ms[el.dataset.v]; if (ui.msJust === el.dataset.v) ui.msJust = null; save(); render(true); };
   A.msWhere = el => { const v = L.cleanValue($('msWhere').value, 80); if (v) { user.ms[el.dataset.v].w = v; save(); } render(true); };
   A.msDictate = () => listen('es-CL', t => { const f = $('msWhere'); if (f) f.value = t; }, () => {});
 
@@ -627,12 +709,19 @@
       return h;
     }
     if (plan.finished) return `<div class="card"><h3>Terminaste las doce clases</h3><p class="soft">Puedes repetir cualquiera desde «Mi avance» y seguir con tu inglés de cada día.</p></div>`;
-    const title = `<h3>${first ? 'Tu primera clase' : 'Tu clase ' + plan.n}: ${esc(L.SPINE[plan.n - 1])}</h3>`;
+    // The class's own title when there is one way to do it ("Mi mascota y yo"); the general one otherwise.
+    const one = plan.skins.length === 1 ? C.lessons[plan.skins[0] + '-' + plan.n] : plan.fallback ? C.lessons[plan.fallback + '-' + plan.n] : null;
+    const oneId = plan.skins.length === 1 ? plan.skins[0] + '-' + plan.n : plan.fallback ? plan.fallback + '-' + plan.n : '';
+    if (oneId && !(oneId in C.lessons)) getLesson(oneId).then(l => { if (l && ui.view === 'hoy') render(true); });
+    const title = `<h3>${first ? 'Tu primera clase' : 'Tu clase ' + plan.n}: ${esc(one ? one.title_es : L.SPINE[plan.n - 1])}</h3>`
+      + (user.classes.some(c => c.date === today()) ? '<p class="small soft">Ya hiciste una clase hoy. Puedes seguir ahora o dejar esta para mañana: las dos cosas están bien.</p>' : '')
+      + L.ownTopics(user).filter(id => topic(id).sessions === plan.n - 1 && user.classes.some(c => L.lessonParts(c.lesson).topic === id) && (plan.skins.length || plan.fallback))
+        .map(id => `<p class="small soft">${esc(topicName(id))} llega hasta la clase ${plan.n - 1} por ahora. Seguimos con ${esc(plan.skins.length ? plan.skins.map(topicName).join(' o ') : 'tu día a día')}.</p>`).join('');
     if (plan.skins.length) {
       h += `<div class="card" id="classCard">${title}${plan.skins.length > 1 ? '<p class="soft">¿Con qué tema la quieres hoy?</p>' : `<p class="soft">Unos ${user.set.pace === 3 ? 'seis' : 'diez'} minutos, hablando.</p>`}
         <div class="stack">${plan.skins.map(id => skinButton(id, plan.n, (plan.skins.length > 1 ? '' : 'Empezar · ') + topicLabel(id))).join('')}</div></div>`;
     } else if (plan.fallback) {
-      h += `<div class="card" id="classCard">${title}<p>${plan.why === 'ends' ? 'Tu tema llega hasta aquí por ahora. Seguimos con tu día a día.'
+      h += `<div class="card" id="classCard">${title}<p>${plan.why === 'ends' ? 'Tus temas llegan hasta aquí por ahora. Seguimos con tu día a día.'
         : 'La clase ' + plan.n + ' de tus temas todavía se está escribiendo. Hoy puedes hacerla con «' + esc(topic(plan.fallback).name_es) + '».'}</p>
         ${skinButton(plan.fallback, plan.n, 'Empezar · ' + topicLabel(plan.fallback))}</div>`;
     } else {
@@ -649,6 +738,7 @@
   }
   function recallCard() {
     if (user.log.some(e => e.d === today() && e.w === 'lesson')) return '';
+    if (user.rc === today() && !(ui.rc && ui.rc.day === today() && ui.rc.i < ui.rc.items.length)) return '<div class="card quiet" id="recallCard"><b>Repaso de hoy: listo.</b> <span class="soft">Cuenta como tu inglés de hoy.</span></div>';
     if (!ui.rc || ui.rc.day !== today()) {
       const items = L.duePhrases(user, today()).map(phraseByKey).filter(Boolean).slice(0, 3);
       ui.rc = { day: today(), items, i: 0, shown: false };
@@ -668,7 +758,9 @@
     const rc = ui.rc;
     L.recallResult(user, rc.items[rc.i].key, el.dataset.v === '1', today());
     L.addLog(user, today(), 'phrases');
-    rc.i++; rc.shown = false; save(); render(true);
+    rc.i++; rc.shown = false;
+    if (rc.i >= rc.items.length) user.rc = today();   // done for today, also after a reload
+    save(); render(true);
   };
   function searchLinks() {
     const own = L.ownTopics(user), row = interestRow(), out = [];
@@ -676,23 +768,29 @@
       if (q.includes('{thing}') && !row) continue;
       out.push(q.replace('{thing}', row ? row.thing.en : ''));
     }
-    return out.slice(0, 3).map(q => `<a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}">▶ ${esc(q)}</a>`).join('');
+    // The words searched are English the learner has not been taught, so the label says what they will find.
+    return out.slice(0, 3).map(q => `<a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}">▶ Videos en inglés: «${esc(q)}»</a>`).join('');
   }
   function logCard() {
     const mine = user.log.filter(e => e.d === today());
     const whyDue = !user.whyAt || L.daysBetween(user.whyAt, today()) >= 7 || user.whyAt === today();
-    if (whyDue && user.whyAt !== today()) { user.whyAt = today(); save(); }   // said at the start and once a week
+    if (whyDue && user.whyAt !== today()) { user.whyAt = today(); save(); }   // said on the first day and once a week
     const kind = ui.logKind && L.LOG_KINDS.find(k => k.id === ui.logKind);
-    const done = mine.filter(e => e.u != null).map(e => { const k = L.LOG_KINDS.find(x => x.id === e.w); return k ? k.icon : ''; }).join(' ');
+    const taps = mine.filter(e => e.u != null), done = taps.map(e => { const k = L.LOG_KINDS.find(x => x.id === e.w); return k ? k.icon + ' ' + k.label.toLowerCase() : ''; });
+    const said = (mine.some(e => e.w === 'lesson') ? ['tu clase'] : []).concat(mine.some(e => e.w === 'phrases') ? ['tus frases'] : [], done).filter(Boolean);
     const links = searchLinks();
     return `<div class="card" id="logCard"><h3>¿Tuviste inglés hoy?</h3>
-      ${whyDue ? '<p class="small soft">Esta página y tu profe ayudan, pero no bastan. Lo que más cambia es oír un poco de inglés cada día.</p>' : '<p class="small soft">Cinco minutos bastan. Anótalo con dos toques.</p>'}
+      ${whyDue ? '<p class="small soft">Lo que más ayuda es oír un poco de inglés cada día: una canción, un video de tu tema, un juego. Cinco minutos bastan.</p>' : '<p class="small soft">Cinco minutos bastan. Anótalo con dos toques.</p>'}
       ${kind ? `<p><b>${kind.icon} ${kind.label}. ¿Cuánto entendiste?</b></p><div class="row">${L.UNDERSTOOD.map((u, i) => `<button class="btn btn-ghost grow" data-a="logHow" data-v="${i}">${u}</button>`).join('')}</div>`
-      : `<div class="row">${L.LOG_KINDS.map(k => `<button class="btn btn-ghost grow" style="font-size:1.5rem;padding:.3rem" data-a="logWhat" data-v="${k.id}" aria-label="${k.label}" title="${k.label}">${k.icon}</button>`).join('')}</div>
-        <p class="small soft">${L.LOG_KINDS.map(k => k.icon + ' ' + k.label.toLowerCase()).join(' · ')}</p>`}
-      ${mine.length ? `<div class="fb ok" id="logDone">Anotado hoy: ${mine.some(e => e.w === 'lesson') ? 'tu clase ' : ''}${mine.some(e => e.w === 'phrases') ? 'tus frases ' : ''}${done}</div>` : ''}
-      ${links ? `<p class="small soft" style="margin-top:.8rem">¿No sabes qué escuchar? Busca en YouTube:</p><div class="chips">${links}</div>` : ''}</div>`;
+      : `<div class="logkinds">${L.LOG_KINDS.map(k => `<button class="btn btn-ghost" data-a="logWhat" data-v="${k.id}"><span class="e">${k.icon}</span><span>${k.label}</span></button>`).join('')}</div>`}
+      ${said.length ? `<div class="fb ok" id="logDone">Anotado hoy: ${said.join(' · ')}${taps.length ? ' <button class="link small" data-a="logUndo">Deshacer lo último</button>' : ''}</div>` : ''}
+      ${links ? `<p class="small soft" style="margin-top:.8rem">¿No sabes qué escuchar? Estos enlaces abren YouTube:</p><div class="chips">${links}</div>` : ''}</div>`;
   }
+  A.logUndo = () => {
+    for (let i = user.log.length - 1; i >= 0; i--) if (user.log[i].d === today() && user.log[i].u != null) { user.log.splice(i, 1); break; }
+    if (!user.log.some(e => e.d === today())) user.days = Math.max(0, (user.days || 0) - 1);
+    save(); render(true);
+  };
   A.logWhat = el => { ui.logKind = el.dataset.v; render(true); };
   A.logHow = el => { L.addLog(user, today(), ui.logKind, +el.dataset.v); ui.logKind = null; save(); render(true); };
   function momentsCard() {
@@ -702,7 +800,7 @@
     const shown = ui.msMore ? open : open.slice(0, 2);
     return `${just}<div class="card" id="momentsCard"><h3>¿Te pasó alguna de estas?</h3><p class="small soft">Son los momentos que valen. Anótalos con un toque cuando te pasen.</p>
       <div class="stack">${shown.map(m => `<button class="opt" data-a="ms" data-v="${m.id}"><span class="e">✨</span><span>${esc(m.name)}${m.hint ? `<small>${esc(m.hint)}</small>` : ''}</span></button>`).join('')}</div>
-      ${open.length > 2 ? `<p><button class="link" data-a="msMore">${ui.msMore ? 'Ver menos' : 'Otra cosa'}</button></p>` : ''}</div>`;
+      ${open.length > 2 ? `<p><button class="link" data-a="msMore">${ui.msMore ? 'Ver menos' : 'Ver más momentos'}</button></p>` : ''}</div>`;
   }
   function sayCard() {
     if (!user.say || user.ms.said_it) return '';
@@ -717,19 +815,17 @@
     const when = user.when && user.when.split('|')[0] >= today() ? user.when.split('|') : null;
     const a = myAnimal();
     return `<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver sus recuerdos.">${avatarPic(a.id, 'md')}</button>` : ''}
-      <h2 class="q">${h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches'}, ${esc(user.name)}</h2></div>
+      <h2 class="q">${h < 12 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'}, ${esc(user.name)}</h2></div>
       ${ui.flash ? `<div class="notice">${ui.flash}</div>` : ''}
-      ${user.set.g ? '' : `<div class="card warm" id="askG"><h3>Una pregunta antes de seguir</h3><p><b>¿Cómo prefieres que te hablemos?</b></p>
-        <p class="small soft">Es para escribir bien tus frases en español: «cansada» o «cansado». Puedes cambiarlo en «Sobre mí».</p>${pick('setG', L.LEARNER_G, '')}</div>`}
       <p class="small soft" style="margin-bottom:.2rem">Tus días con inglés esta semana${when ? ' · Quedamos ' + (when[0] === today() ? 'hoy ' : 'mañana ') + esc(when[1]) : ''}</p>${weekStrip()}
-      ${(pending && c.w) || (c && ui.noted === last) ? handoffCard(last) : ''}
-      ${classCard()}
-      ${pending && !c.w ? `<div class="card dark"><h3>🗣️ Practica tu clase ${L.lessonParts(c.lesson).n} con tu profe</h3><p class="soft">Una clase hablada con tu propio ChatGPT, con tus frases. Es opcional.</p>
-        <button class="btn btn-primary full" data-a="openClass" data-v="${last}">Ver cómo</button></div>` : ''}
-      ${sayCard()}${recallCard()}${animalCard()}${logCard()}${momentsCard()}`;
+      ${(pending && c.w) || (c && ui.noted === last) ? tutorFlow(last) : ''}
+      ${recallCard()}${classCard()}
+      ${pending && !c.w && !c.solo && classInfo(last).phrases.length ? `<div class="card dark" id="tutorOffer"><h3>🗣️ Si quieres, practica tu clase ${L.lessonParts(c.lesson).n} conversando</h3><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional: tu clase ya está completa.</p>
+        <button class="btn btn-primary full" data-a="openTutor" data-v="${last}">Ver cómo es</button></div>` : ''}
+      ${sayCard()}${user.classes.length ? animalCard() : ''}${logCard()}${momentsCard()}`;
   };
   A.openClass = el => go('class', { ci: +el.dataset.v, fresh: false });
-  A.dropLesson = () => { writeLocal(LKEY, null); render(true); };
+  A.dropLesson = () => { if (confirm('Vas a dejar la clase que tienes a medias. Lo que ya respondiste de ti queda guardado. ¿Seguir?')) { writeLocal(LKEY, null); render(true); } };
 
   /* ---------- Mis frases ---------- */
   views.frases = () => {
@@ -741,6 +837,9 @@
   };
   A.playMine = el => { sayEn(el.dataset.t, 'both'); if (L.addLog(user, today(), 'phrases')) save(); };
 
+  // A checkpoint in words. Never a count: what was not understood by ear comes back in the daily review.
+  const cpLine = r => (!r || !r.of ? '' : r.heard >= r.of ? 'Entendiste todas tus frases sin ver el español.' : r.heard > 0 ? 'Ya entiendes varias de tus frases sin ver el español.' : 'Esta vez necesitaste ver el español, y está bien.');
+
   /* ---------- Mi avance: moments, what the learner knows, the path, the logbook ---------- */
   views.avance = () => {
     const done = L.doneSessions(user), plan = L.planNext(user, C.cat, C.index);
@@ -749,16 +848,17 @@
     return `<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver sus recuerdos.">${avatarPic(a.id, 'md')}</button>` : ''}<h2 class="q">Mi avance</h2></div>
       <div class="card" id="moments"><h3>Tus momentos</h3><p class="small soft">La meta es el día en que entiendas inglés sin proponértelo. Estos son los pasos que llevan ahí.</p>
         ${L.MILESTONES.map((m, i) => { const got = user.ms[m.id]; return `<div class="rung ${got ? 'got' : ''}"><div class="n">${got ? '✓' : i + 1}</div><div class="grow"><b>${esc(m.name)}</b>
-          ${got ? `<div class="small soft">${L.niceDay(got.d)}${got.w ? ' · ' + esc(got.w) : ''}</div><div class="keepsake">${keepsake('milestone', m.id)}</div>`
+          ${got ? `<div class="small soft">${L.niceDay(got.d)}${got.w ? ' · ' + esc(got.w) : ''} <button class="link small" data-a="msUndo" data-v="${m.id}">Quitar</button></div><div class="keepsake">${keepsake('milestone', m.id)}</div>`
           : `${m.hint ? `<div class="small soft">${esc(m.hint)}</div>` : ''}<div><button class="btn btn-ghost btn-sm" style="margin-top:.4rem" data-a="ms" data-v="${m.id}">Me pasó</button></div>`}</div></div>`; }).join('')}</div>
       ${ui.msJust && user.ms[ui.msJust] ? msCard(ui.msJust) : ''}
       <div class="card" id="progress"><h3>Lo que ya sabes</h3><p class="small soft">Tus días con inglés esta semana</p>${weekStrip()}
-        <p>Frases que recordaste después de siete días o más: <b>${L.recalled7(user)}</b></p>
-        <p>Frases que entendiste sin ver el español: <b>${user.hid.length}</b></p>
-        ${cps.map(n => `<p>Repaso de la clase ${n}: <b>Entendiste ${user.cp[n].heard} de ${user.cp[n].of} sin ver el español.</b></p>`).join('')}</div>
+        ${L.recalled7(user) ? `<p>Ya recuerdas frases tuyas después de una semana o más: <b>${L.recalled7(user)}</b>.</p>` : ''}
+        ${user.hid.length ? `<p>Ya entiendes frases sin ver el español: <b>${user.hid.length}</b>.</p>` : ''}
+        ${!L.recalled7(user) && !user.hid.length ? '<p class="soft">Aquí va a aparecer lo que vayas recordando con los días. No hay notas: solo lo que ya es tuyo.</p>' : ''}
+        ${cps.map(n => `<p>Repaso de la clase ${n}: <b>${cpLine(user.cp[n])}</b></p>`).join('')}</div>
       <div class="card"><h3>Tu camino</h3>${L.SPINE.map((name, i) => {
         const n = i + 1, cs = user.classes.map((c, ci) => ({ c, ci })).filter(x => L.lessonParts(x.c.lesson).n === n);
-        return `<div class="rung ${done.has(n) ? 'got' : ''}"><div class="n">${done.has(n) ? '✓' : n}</div><div class="grow"><b>${esc(name)}</b>
+        return `<div class="rung ${done.has(n) ? 'got' : ''}"><div class="n">${done.has(n) ? '✓' : n}</div><div class="grow"><b>${esc(cs.length && cs[0].c.t ? cs[0].c.t : name)}</b>
           ${cs.map(x => `<div class="small soft">${topicLabel(L.lessonParts(x.c.lesson).topic)} · ${L.niceDay(x.c.date)} <button class="link small" data-a="start" data-v="${esc(x.c.lesson)}">Repetir</button></div>`).join('')}
           ${!done.has(n) && plan.n === n ? '<div class="small"><span class="badge">tu próxima clase</span></div>' : ''}</div></div>`; }).join('')}</div>
       <div class="card"><h3>Tu bitácora</h3>${user.classes.length ? user.classes.map((c, ci) => ({ c, ci })).reverse().map(({ c, ci }) => { const p = L.lessonParts(c.lesson); return `<div class="rung"><div class="grow">
@@ -791,7 +891,7 @@
         const lesson = lessons.find(l => l.slots.some(s => s.id === key));
         if (!lesson) continue;
         const slot = lesson.slots.find(s => s.id === key), V = Vfor(lesson);
-        rows.push(`<div class="line"><div class="grow"><div class="es">${esc(slot.ask_es)}</div><b>${esc(V.es[key] != null ? V.es[key] : tv[key])}</b></div><button class="btn btn-ghost btn-sm" data-a="factEdit" data-t="${tid}" data-v="${key}">Cambiar</button></div>`);
+        rows.push(`<div class="line"><div class="grow"><div class="es">${esc(askOf(slot, tid))}</div><b>${esc(V.es[key] != null ? V.es[key] : tv[key])}</b></div><button class="btn btn-ghost btn-sm" data-a="factEdit" data-t="${tid}" data-v="${key}">Cambiar</button></div>`);
       }
       if (rows.length) out.push(`<p class="small soft" style="margin:.8rem 0 0"><b>${topicLabel(tid)}</b></p>${rows.join('')}`);
     }
@@ -801,7 +901,7 @@
     const s = user.set, speed = SPEEDS.findIndex(x => Math.abs(x[1] - s.slow) < 0.07);
     const rows = user.interests.map(id => C.interests.rows.find(r => r.id === id)).filter(Boolean);
     return `<h2 class="q">Sobre mí</h2>
-      <div class="card"><h3>Mi nombre</h3><div class="row"><input class="field grow" id="nameEdit" maxlength="30" value="${esc(user.name)}"><button class="btn btn-ghost btn-sm" data-a="nameSave">Guardar</button></div></div>
+      <div class="card"><h3>Mi nombre</h3><input class="field" id="nameEdit" maxlength="30" value="${esc(user.name)}"><p><button class="btn btn-ghost btn-sm" data-a="nameSave">Guardar</button></p></div>
       <div class="card" id="animalMine"><h3>Mi animal</h3>${myAnimal() ? `<div class="row">${avatarPic(myAnimal().id, 'md')}<div class="grow"><b>${esc(myAnimal().name)}</b>
           ${L.keepsakesOf(user).length ? '<div><button class="link small" data-a="mem">Ver sus recuerdos</button></div>' : ''}</div></div>
           <p><button class="btn btn-ghost btn-sm" data-a="animalEdit">Cambiar de animal</button></p>`
@@ -810,7 +910,7 @@
         ${user.about ? `<p class="small soft">Lo que me contaste: «${esc(user.about)}»</p>` : ''}
         <p><button class="btn btn-ghost btn-sm" data-a="topicsEdit">Cambiar mis temas</button></p></div>
       <div class="card"><h3>Lo que sé de ti</h3><p class="small soft">Tus frases se arman con esto. Puedes cambiarlo cuando quieras.</p>${knownFacts() || '<p class="soft">Todavía nada. Aparece aquí cuando respondas las preguntas de tu primera clase.</p>'}</div>
-      <div class="card"><h3>Mi punto de partida</h3><div class="stack">${L.DOORS.map(d => `<button class="opt ${user.door === d.id ? 'sel' : ''}" data-a="setDoor" data-v="${d.id}"><span class="e">${d.icon}</span><span>${d.label}</span></button>`).join('')}</div></div>
+      <div class="card"><h3>Mi punto de partida</h3><p class="small soft">No es una prueba y no hay respuesta mala.</p><div class="stack">${L.DOORS.map(d => `<button class="opt ${user.door === d.id ? 'sel' : ''}" data-a="setDoor" data-v="${d.id}"><span class="e">${d.icon}</span><span>${d.label}</span></button>`).join('')}</div></div>
       <div class="card" id="settings"><h3>Mis clases</h3>
         <p><b>Frases por clase</b></p>${pick('setPace', [[3, 'Tres (unos 6 minutos)'], [5, 'Cinco (unos 10 minutos)']], s.pace)}
         <p><b>Velocidad del audio</b></p>${pick('setSpeed', SPEEDS.map((x, i) => [i, x[0]]), speed < 0 ? 0 : speed)}
@@ -818,9 +918,9 @@
         <p><b>Para decir las frases</b></p>${pick('setMode', (SR ? [['mic', '🎤 Con micrófono']] : []).concat([['said', 'Toco «Lo dije en voz alta»']]), s.mode)}
         <p><b>Intentar cada frase antes de verla</b></p>${pick('setTry', [[1, 'Sí'], [0, 'No']], s.try ? 1 : 0)}
         ${user.cp[6] || s.es === 'tap' ? `<p><b>El español de cada frase</b></p>${pick('setEs', [['show', 'Siempre visible'], ['tap', 'Lo veo con un toque']], s.es)}` : ''}
-        <p><b>Cómo prefiero que me hablen</b></p>${pick('setG', L.LEARNER_G, s.g)}
-        <p><b>Mi primera clase con mi profe</b></p>${pick('firstWith', [['with', 'Con alguien al lado'], ['alone', 'Por mi cuenta']], s.first)}</div>
-      <div class="card"><h3>Mi cuenta</h3>${GUEST ? `<p class="small soft">Tu avance está guardado solo en este teléfono o navegador.</p>
+        <p><b>Mis frases en español se escriben</b></p>${pick('setG', L.LEARNER_G, s.g)}
+        <p><b>El profesor de ChatGPT me trata de</b></p>${pick('setUsted', [[0, 'Tú'], [1, 'Usted']], s.usted ? 1 : 0)}</div>
+      <div class="card"><h3>Mi cuenta</h3>${GUEST ? `<p class="small soft">Tu avance está guardado solo en este teléfono.</p>
         ${ui.google ? '<p><button class="btn btn-ghost full" data-a="toGoogle">Guardar mi avance con mi cuenta de Google</button></p>' : ''}
         <p><button class="link" data-a="wipe">Borrar mi perfil de este teléfono</button></p>`
         : `<p class="small soft">${esc((account && account.email) || '')}</p><p><button class="btn btn-ghost full" data-a="logout">Cerrar sesión</button></p>
@@ -829,6 +929,7 @@
   A.nameSave = () => { const v = L.cleanValue($('nameEdit').value, 30); if (v) { user.name = v; save(); } render(true); };
   A.setDoor = el => { user.door = el.dataset.v; const d = L.doorDefaults(user.door); user.set.try = d.try; user.set.pace = d.pace; save(); render(true); };
   A.setG = el => { user.set.g = el.dataset.v; relearn(); save(); render(true); };
+  A.setUsted = el => { user.set.usted = el.dataset.v === '1' ? 1 : 0; save(); render(true); };
   A.setPace = el => { user.set.pace = +el.dataset.v; user.extRun = 0; save(); render(true); };
   A.setSpeed = el => { const x = SPEEDS[+el.dataset.v]; user.set.slow = x[1]; user.set.norm = x[2]; save(); render(true); sayEn(SAMPLE.en, 'both'); };
   A.setBig = el => { user.set.big = +el.dataset.v; save(); render(true); };
@@ -850,13 +951,17 @@
 
   /* ---------- Boot ---------- */
   async function startApp(flash) {
-    await preload(user.classes.map(c => c.lesson));
+    const plan = L.planNext(user, C.cat, C.index);   // the next class too, for its title on the home screen
+    await preload(user.classes.map(c => c.lesson).concat(plan.n ? plan.skins.concat(plan.fallback || []).map(id => id + '-' + plan.n) : []));
+    // A first class that was interrupted (a reload, the phone's back button) goes on where it stopped.
+    const cur = readLocal(LKEY);
+    if (!user.classes.length && cur && cur.id && !ui.resumed) { ui.resumed = true; ui.firstRun = !!cur.ni; return A.start({ dataset: { v: cur.id } }); }
     go('hoy', { flash: flash || '' });
   }
   function enter(stored) {
     const m = L.migrate(stored);
-    if (!m.profile) return startOnboarding(null);
-    if (m.from === 'v1') return startOnboarding(m.profile);   // version 1: name and "about" kept, set-up to finish
+    if (!m.profile) return startOnboarding(null, readLocal(SKEY));
+    if (m.from === 'v1') return startOnboarding(m.profile, readLocal(SKEY));   // version 1: name and "about" kept, set-up to finish
     user = m.profile;
     relearn();
     startApp();
@@ -887,15 +992,18 @@
             if (user) save();
             return;
           }
-          return startOnboarding(null);
+          return startOnboarding(null, readLocal(SKEY));
         }
       } catch (e) {}
     }
     if (hasLocal) { GUEST = true; return enter(local); }
+    const setup = readLocal(SKEY);
+    if (setup && typeof setup.name === 'string' && setup.name.trim()) { GUEST = true; return startOnboarding(null, setup); }   // a first run left half-way
     go('landing');
   }
 
   window.YEApp = { L, C, ui, A, I, views, $, esc, readLocal, writeLocal, LKEY, today, save, render, go, getLesson, preload, topic, topicLabel, topicName,
     afterRender, Vfor, needsGate, sayEn, say, listen, stopListening, synth, SR, playBtn, line, resolveRef, uniqueRefs, phraseByKey, classInfo, markedForReview,
-    handoffCard, recordMilestone, msCard, keepsake, gained, avatarPic, searchLinks, interestRow, get user() { return user; }, boot };
+    handoffCard, tutorFlow, recordMilestone, msCard, keepsake, gained, avatarPic, animalGrid, ANIMAL_ASK, setAnimal, searchLinks, interestRow, relearn, gateOf, askOf, petOption, cpLine, copyText,
+    get user() { return user; }, boot };
 })();
