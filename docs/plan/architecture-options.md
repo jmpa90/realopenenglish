@@ -1,12 +1,15 @@
 # Architecture options for the real build
 
-Status: proposal for the owner, 3 Dec 2026. Versions and facts were checked today against the npm and PyPI
-registries and official documentation; each has a link. What could not be checked is listed at the end.
-Decisions that are the owner's are marked D1, D2, … and collected in `open-decisions.md`.
+Status: proposal for the owner, 3 Dec 2026, revised after the independent review (`review.md`). Versions and
+facts were checked today against the npm and PyPI registries and official documentation; each has a link.
+What could not be checked is listed at the end. Decisions that are the owner's are marked D1, D2, … and
+collected in `open-decisions.md`.
 
 Short version: four options were assessed. The recommendation is **Astro 7 building a static site, with Svelte 5
-for the interactive parts, all logic in framework-free TypeScript, on the AWS setup that already exists**
-(section 5). The strongest argument against it is in section 6.
+for the interactive parts, all lesson logic in framework-free TypeScript, on the AWS setup that already
+exists, with the small Python account service kept as it is** (sections 5 and 7). The strongest argument
+against it is in section 6. Nothing here is committed to before the phase 0 tests on real phones
+(`roadmap.md`), which could change the parts about voice and audio.
 
 ## 1. What this product actually needs
 
@@ -30,7 +33,7 @@ Two things follow before any framework is chosen, and hold for every option:
 
 - **The logic is the asset, the views are replaceable.** Slot filling, topic matching, the hand-off text, the
   note parser, review scheduling and the profile's data shapes go in one package with no dependency on the
-  browser or on any framework. Views, the API and later the plugin all import it.
+  browser or on any framework. The views import it; so would a plugin written in TypeScript (section 7).
 - **The site stays static.** No option below needs a server to render pages, and the product has no reason to
   want one: it is by invitation, personal, and not looking for search traffic.
 
@@ -47,7 +50,7 @@ Two things follow before any framework is chosen, and hold for every option:
 | TypeScript | 7.0.2 is `latest`; 6.0.3 is the last 6.x | Astro's checker, `svelte-check`, `@astrojs/svelte` and SvelteKit 3 declare support only up to TypeScript 6. **Pin 6.0.x**: installing 7 puts the checkers outside their supported range (npm warns) | registry `peerDependencies` of [@astrojs/check](https://www.npmjs.com/package/@astrojs/check), [svelte-check](https://www.npmjs.com/package/svelte-check), [@sveltejs/kit](https://www.npmjs.com/package/@sveltejs/kit) |
 | Playwright, Vitest | 1.65.2, 5.1.2 | Vitest has a browser mode with an official Svelte package | [Playwright](https://playwright.dev/docs/emulation), [Vitest browser mode](https://vitest.dev/guide/browser/) |
 | Lambda runtimes | `python3.13` (in use) supported to 30 Jun 2029; `nodejs24.x` to 30 Apr 2028; `nodejs26.x` to 30 Apr 2029 | Native response streaming is Node only; Python needs an adapter | [runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html), [streaming](https://docs.aws.amazon.com/lambda/latest/dg/configuration-response-streaming.html) |
-| Lambda Web Functions | New in October 2026: an HTTP server on Lambda, several requests per instance, native streaming | Node 24 and 26 supported; Python 3.15 in preview; "select regions", Ohio not confirmed | [announcement](https://aws.amazon.com/about-aws/whats-new/2026/10/aws-lambda-web-functions/), [runtimes](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-runtimes.html) |
+| Lambda Web Functions | New in October 2026: an HTTP server on Lambda, several requests per instance, native streaming | Node 24 and 26 supported; Python 3.15 in preview; five regions at launch, Ohio among them | [announcement](https://aws.amazon.com/about-aws/whats-new/2026/10/aws-lambda-web-functions/), [runtimes](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-runtimes.html) |
 | Speech recognition in browsers | "Limited availability". On phones: Chrome for Android (since 33, with a prefix until 139), Safari on iOS (since 14.5, with a prefix), Samsung Internet 30. Not in Firefox for Android | Some browsers send the audio to a server. The newer on-device mode and phrase hints exist only on desktop Chrome, Edge and Firefox, **not on any phone browser**, so on phones recognition should be assumed to need a connection. MDN's data and caniuse disagree about desktop Firefox and Edge; that does not matter here | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition), [MDN guide](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API), [MDN compatibility data 8.1.11, 26 Nov 2026](https://www.npmjs.com/package/@mdn/browser-compat-data), [caniuse](https://caniuse.com/speech-recognition) |
 | Speech synthesis in browsers | Widely available since 2018, on every phone browser. **Not available in Android's embedded WebView**, which is what some apps use to open links | The voices installed differ per device and load late on some browsers. A link opened inside another app may be silent | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis), same compatibility data |
 | MCP specification | Revision 2026-07-28 | Requests are stateless and self-contained; over HTTP each message is a POST to one endpoint and the reply is plain JSON or a stream. That fits a Lambda function | [specification](https://modelcontextprotocol.io/specification/latest), [transports](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports.md) |
@@ -68,7 +71,7 @@ content collection with a schema, one page per lesson and one small Svelte islan
 - A lesson file that breaks the schema (a title over 40 characters) fails the build with an error naming the
   file and the field.
 - Building under a path prefix (`/_pr/12/`) rewrites links and script addresses, so previews under a prefix
-  work.
+  would work if they are ever wanted.
 
 This confirms the toolchain fits together. It says nothing about speech, phones or the real views.
 
@@ -160,19 +163,20 @@ Either as a static export, or running on Lambda through OpenNext.
 ```
 content/             lessons, catalogue, hand-off templates, lexicon: data only (exists on main)
 design/              tokens, fonts, icons, illustrations: delivered by design/system
+content/schema/      the one definition of the lesson format (section 9)
 packages/core/       plain TypeScript, no browser, no network: lesson model, slot filling, topic matcher,
-                     hand-off builder, note parser, review scheduling, record shapes and their migrations
-packages/platform/   browser adapters behind interfaces: voice out, voice in, storage, sync, clock
+                     hand-off builder, note parser, review scheduling, record shapes
+packages/platform/   browser adapters behind interfaces: voice out, voice in, storage, sending records
 apps/site/           pages and interactive views
-packages/api/        the function behind /api: sign-in, sessions, records
-packages/mcp/        later: the plugin server, on top of core
+backend/             the Python function behind /api: sign-in, sessions, records (exists; section 7)
 infra/               CloudFormation
 tools/               content checks, merge tool, scripts
 tests/e2e/           browser tests
 ```
 
-- Imports go one way: `core` imports nothing of ours; `platform` and `api` import `core`; `site` imports
-  `core` and `platform`; nothing imports `site`. A lint rule enforces it, so a reviewer checks it in seconds.
+- Imports go one way: `core` imports nothing of ours; `platform` imports `core`; `site` imports `core` and
+  `platform`; nothing imports `site`. A lint rule enforces it, so a reviewer checks it in seconds. The server
+  shares no code with them, only the record envelope described in section 8.
 - npm workspaces, no extra monorepo tool. No file over about 400 lines; the proof of concept's single
   678-line page is what this replaces.
 - Interface text lives in one Spanish strings module per view, not scattered in markup, so a wording change
@@ -208,19 +212,30 @@ speak and end screens, the tutor's note, the log, a milestone, progress, the ava
 - English phrases are marked as English and as not to be translated, the page as Spanish. This matters three
   ways: screen readers pronounce correctly, voices are chosen correctly, and Chrome does not offer to translate
   the lesson's English into Spanish.
+- **The microphone step sends the learner's voice to the browser's maker** (Google or Apple), because no
+  phone browser recognises on the device. The site gets only the text. The learner is told before the first
+  use and "Lo dije en voz alta" is offered as an equal choice (`privacy.md`).
 - A learner who opens the site's link inside another app on Android may get a browser with no voice at all
-  (section 2). The site detects this and asks, in one sentence, to open the page in Chrome.
-- Whether the learners' phones have a usable American English voice, and how recognition copes with a Chilean
-  beginner, is unknown (content spec, section 9). The diagnostic page measures the first; only a person
-  speaking measures the second. If voices prove poor, generated audio files are the alternative (D11).
+  (section 2). The site detects this and asks, in one sentence, to open the page in Chrome. On iPhones every
+  browser is Safari underneath, so there is no such way out; there the site falls back to text.
+- Recognition was reported unavailable when a site is opened from an iPhone's home-screen icon
+  ([WebKit bug 225298](https://bugs.webkit.org/show_bug.cgi?id=225298); current status unknown). That would
+  collide with "add to home screen" as the answer to Safari's storage rule, so the phone check tests both.
+- **Voice quality may decide the product, and it is cheap to find out.** Generated audio for every fixed
+  phrase costs a few dollars at Polly's listed prices, removes missing and late voices and silent in-app
+  browsers, and can be kept for use without a connection. Typed names cannot be covered. Phase 0 plays both
+  to the learners and D11 is decided on what they say. If generated audio wins, audio files become part of
+  the build and the "say this" interface plays a file where one exists.
+- How recognition copes with a Chilean beginner is unknown; phase 0 counts it on their own phones.
 
 ### Bad connections and storage
 
 - Aim: tolerant, not offline-first. The app shell and any lesson opened once are cached by a service worker;
   the next lesson is fetched ahead. A lesson can be finished with no signal. The ChatGPT hand-off and
   recognition that depends on a server cannot.
-- What the learner does is written first to the phone (IndexedDB) and queued; it is sent when there is a
-  connection. Nothing waits on the network to be saved.
+- What the learner does is written first to the phone as a small list of items waiting to be sent, each with
+  its own id; it is sent when there is a connection and sending twice does no harm. Nothing waits on the
+  network to be saved. This is a list, not a sync engine (section 8).
 - On iPhones, storage written by scripts can be cleared after a week away (section 2). So guest mode is a
   trial, said plainly on screen, and anything worth keeping lives in an account. The session cookie is set by
   the server and is not affected by that rule.
@@ -243,12 +258,14 @@ For every view, checked automatically where possible:
 Expected under US$1 a month before a domain, at up to ten learners: CloudFront and Lambda inside their
 permanent free allowances, DynamoDB and S3 in cents. This is an estimate from published prices; the real bill
 was not read. A domain adds its yearly fee and US$0.50 a month for DNS on pay-as-you-go. Staying on CloudFront
-pay-as-you-go or moving to the free flat-rate plan is D8.
+pay-as-you-go or moving to the free flat-rate plan is a coordinator default (stay), listed in
+`open-decisions.md`.
 
 ## 5. Recommendation
 
-**Option B: Astro 7 (static), Svelte 5 islands, TypeScript 6 in strict mode, logic in `packages/core`,
-Vitest and Playwright for tests, on the existing S3, CloudFront, Lambda and DynamoDB.** (D1)
+**Option B: Astro 7 (static), Svelte 5 islands, TypeScript 6 in strict mode, lesson logic in `packages/core`,
+Vitest and Playwright for tests, on the existing S3, CloudFront, Lambda and DynamoDB, with the Python account
+service kept.** (D1; the server's language is D2, section 7)
 
 Why, in order of weight:
 
@@ -291,82 +308,104 @@ conventions document that reviewers enforce by hand.
 
 ## 7. Backend language and runtime
 
+**Position, changed after the review: keep the Python account service for the first release, and decide the
+server's language again when the plugin is decided (D2 together with D19).** The first version of this
+section recommended rewriting it in TypeScript now. The reviewer's argument was better than mine.
+
 Today there are three pieces of Python: the account service (one Python 3.13 function of 280 lines, standard
-library only, with an end-to-end test against a fake Google; deployed, but sign-in has never been switched on,
-so no account should exist yet); the content validator with its reference algorithms (976 lines, on `main`);
-and the plugin prototype on `spike/chatgpt-plugin` (about 600 lines on the Python MCP SDK, in-memory, local
-only, following the Python examples in OpenAI's plugin documentation).
+library only, with an end-to-end test against a fake Google; deployed, but sign-in has never been switched
+on); the content validator with its reference algorithms (976 lines, on `main`); and the plugin prototype on
+`spike/chatgpt-plugin` (about 600 lines on the Python MCP SDK, in-memory, local only).
 
-The question is not which language is nicer. It is where the lesson logic lives. The phone must fill slots,
-choose the next class, schedule reviews and read and write the learner's records, with no server and no
-signal, so that logic exists in TypeScript whatever is decided. The plugin's tools (`get_next_class`,
-`save_class_note`, and so on) need the very same logic and records on the server. With a Python server it
-exists twice and is kept equal by tests; with a TypeScript server it exists once.
+Why keeping it is right for now:
 
-| Choice | For | Against |
-|---|---|---|
-| **1. TypeScript for everything that ships; port the account service now** (recommended, D2) | One copy of the logic that must run on the phone and, later, in the plugin; one toolchain, one test runner, one set of review rules; record shapes shared by client and server and checked by the compiler; Node is Lambda's first-class runtime for streaming and for the new Web Functions; no accounts exist, so now is the cheapest moment there will ever be | Rewrites working, security-sensitive code for no visible benefit; Node runtimes are retired sooner than Python ones; the owner reads Python |
-| 2. Keep the Python account service; TypeScript everywhere else, including the plugin | No rewrite of sign-in; the service stays dependency-free | Two languages in CI and in every agent's head; session tokens are checked in two languages; the plugin prototype is rewritten anyway |
-| 3. Python on the server throughout, including the plugin | Nothing that exists is rewritten; the prototype and OpenAI's examples are Python; the owner reads it | Slot filling, next-class choice, review scheduling and record shapes exist twice, in two languages, for as long as the product lives. When they drift, the site and the tutor in ChatGPT tell a learner different things, and no compiler notices |
+- In the first release the server holds no lesson logic. It signs learners in and stores what the phone
+  sends. The logic that must exist on the phone (filling slots, choosing the next class, scheduling reviews)
+  does not exist on the server at all, so nothing is duplicated.
+- The duplication I argued from begins only with the plugin, and this plan itself defers the plugin.
+- Rewriting later costs about what it costs now: the session token is a plain signed token that any language
+  verifies, and the stored records are the same either way.
+- It has no dependencies to keep up to date, it is tested, and the owner can read it.
+- Not rewriting sign-in code is one less sensitive change in a phase that is being cut down.
 
-This recommendation goes against the grain of the server-side work done so far, which is all Python, and the
-owner should weigh it with the plugin study's findings in hand. If he chooses 3, the price is a standing rule: every
-behaviour shared by phone and server has a test vector in a neutral file, and both implementations run it in
-CI. That is workable; it is a tax on every change.
+What keeps this honest:
 
-How the port stays safe: the existing end-to-end tests become black-box HTTP tests that run against either
-implementation; the new one replaces the old only when both pass the same tests, before sign-in is turned on.
-The plugin prototype is in-memory and local by its own description, so it is rebuilt on real storage and
-sign-in under any of the three choices.
+- **A tripwire.** The server stays a store: it checks who is asking, the kind and size of what is sent, and
+  nothing about what a lesson means. The day a feature needs lesson logic on the server (the plugin's
+  `get_next_class`, a review schedule computed server-side), the language question is reopened **before**
+  that code is written, because from that day the logic would exist twice.
+- **The duplication that already exists is managed, not ignored.** The content spec calls the validator's
+  matcher, hand-off builder and note parser the reference that the page must match. The TypeScript versions
+  in `core` must pass the same test vectors (the catalogue and hand-off files already carry them), and both
+  run in CI.
 
-The handler is written against the web-standard request and response objects, so the same code runs behind a
-function URL today and as a Web Function later. Runtime: Node 24 or 26, whichever every tool builds on cleanly
-in the foundation phase, preferring 26 for its longer support.
+Where I still differ from the reviewer, slightly: the reviewer would have the Python service validate records
+against a JSON Schema. That means either a dependency in a service whose virtue is having none, or a
+hand-written validator. For a store, checking the envelope (kind from a fixed list, size limit, id format) is
+enough; the shapes inside belong to the phone's logic. If the plugin arrives and the server must understand
+records, that is the tripwire.
 
-The content validator (`tools/validate_content.py`, Python, 976 lines) stays as the content gate for now. The
-content spec calls its matcher, hand-off builder and note parser the reference the page must match, so the
-TypeScript versions in `core` must pass the same test vectors (the catalogue and hand-off files already carry
-them) and both run in CI. When they have agreed on every content file for a month, the checks move to
-TypeScript and the Python tool is retired. Python remains what the owner uses for analysis, outside the product.
+The case for TypeScript, for when the question returns: one copy of the logic, record shapes the compiler
+checks on both sides, and Node's native streaming on Lambda. If the plugin is built and reaches voice, I
+expect that case to win; the review's point is that it has not arrived.
 
 ## 8. Data model
 
-**Stay on DynamoDB** (D10 covers the details). It costs nothing idle, is already deployed with point-in-time
-recovery and a template that keeps the table if the stack is deleted, and needs no connection management from
-a function. Considered and set aside: a relational database (friendlier to analysis, but another service,
-migrations and connections for ten users), and one JSON file per learner in S3 (simple, but no partial
-updates).
+**Stay on DynamoDB.** It costs nothing idle, is already deployed with point-in-time recovery and a template
+that keeps the table if the stack is deleted, and needs no connection management from a function. Considered
+and set aside: a relational database (friendlier to analysis, but another service, migrations and connections
+for ten users), and one JSON file per learner in S3 (simple, but no partial updates).
 
-What changes is the shape. Today each account holds the whole profile as one JSON string of at most 32 KiB,
-overwritten on every save. That loses data when two devices save, hides history from analysis, and has a
-ceiling. Proposed:
+Today each account holds the whole profile as one JSON string of at most 32 KiB, overwritten on every save.
+That loses data when two devices save, hides history, and has a ceiling.
 
-- One table with a partition key and a sort key (the current table has only a partition key, so this is a new
-  table; the old one is kept until the owner says otherwise).
-- One item per record: `ACCT#<id>` with `META`, and `REC#<kind>#<id>` for each record. Kinds: settings, slot
-  answers, lesson progress, saved phrase with its review state, daily contact entry, recorded moment, tutor
-  note, checkpoint result. Sign-in links (`IDP#google#<subject>`) and invitations are their own items.
-- Each record carries a version, a last-changed time and a deleted flag. The phone sends changed records and
-  asks for records changed since its last visit; the newer change of a record wins. This is deliberately
-  simple: one learner, mostly one phone, records that rarely conflict.
-- Record shapes are defined once, in `core`, with a schema and a version number; older versions are upgraded
-  when read. A code rollback therefore never needs a data rollback.
-- Deleting an account deletes every item under it. Export for the owner's analysis is DynamoDB's export to S3,
-  read with Python; whose data he may read is a privacy decision, not a technical one (D10).
+The first version of this section proposed versioned records with deletion markers, newest-wins merging and a
+general queue on the phone. The review called that a sync engine for a problem that is mostly a diary, and it
+is right. Almost everything a learner produces is **something that happened**: a class finished, a phrase
+recalled, a note from the tutor, a day's contact, a moment, a checkpoint result. Those never change.
+
+- **Things that happened are append-only items**: `ACCT#<id>` and `EVT#<time>#<id>`, with a kind and a small
+  body. The phone gives each an id, so sending twice does no harm. They are never edited. Review schedules
+  and counts are worked out from them on the phone, not stored.
+- **Two small documents can change**: the profile (name, topics, the answers chosen in lessons) and the
+  settings. Each carries a version number and is written only if the number on the server is the one the
+  phone last saw; otherwise the phone reads the newer one and applies its change again.
+- **Reading** is one query: everything under the account. At this size that is a few kilobytes.
+- **Deleting** one thing the learner asks to remove deletes that item; deleting the account deletes
+  everything under it. Backups hold it for up to 35 days (`privacy.md`).
+- One new table with a partition key and a sort key (the current one has only a partition key). The old table
+  is kept until the owner says otherwise. Sign-in links and invitations are their own items.
+- The server checks the envelope only (section 7). Each body carries a format number so that newer code can
+  read older items.
+
+What was removed, and what would bring it back: per-record versions, deletion markers, "changes since my last
+visit" and a general merge. They return if a learner regularly uses two devices at once, or if an account
+grows beyond what one query should fetch. Neither is likely among ten people.
+
+Export for the owner's analysis is DynamoDB's export to S3, read with Python. Whose records he may read is a
+privacy decision (D10, `privacy.md`).
 
 ## 9. Content pipeline and validation
 
 The content design is settled elsewhere (`docs/content-spec.md` and the content plan); this is only how it
 flows.
 
+**One definition of the lesson format.** The review found the format described in three places (the Python
+validator's constants, a schema in the build, the types in `core`) while it is already moving from version 1
+to version 2. There will be one file, a JSON Schema under `content/schema/`, owned by whoever owns the content
+spec. The validator, the build and `core` all read it; none restates the shape or the limits. Rules a schema
+cannot express (which grammar is allowed in which session) stay in the validator and nowhere else.
+
 1. Authors write JSON files under `content/` on a branch (methodology, section 9).
-2. On every pull request: the validator must print `OK`; the shared logic's own tests run against the
-   content's test vectors; the build reads every lesson through a schema and fails on any mismatch.
+2. On every pull request: the validator must print `OK`; the shared logic's tests run against the content's
+   test vectors; the build checks every lesson against the one schema and fails on any mismatch.
 3. The build writes the lesson index, copies lesson files to the site with content-hashed names, and renders a
-   plain review page per lesson with sample answers filled in, available on the preview address.
+   plain review page per lesson with sample answers filled in, visible on staging.
 4. The phone loads the catalogue and index at start, one lesson file when a class starts, and keeps it for
    use without a connection.
 5. Lesson, phrase and slot identifiers never change once live.
+6. If phase 0 chooses generated audio: the build produces one audio file per phrase and option, named by a
+   hash of its text, so that unchanged text is never generated twice.
 
 ## 10. Authentication
 
@@ -382,6 +421,10 @@ flows.
 - Not recommended now: Amazon Cognito (a second system to learn and style for a flow that is already built);
   passkeys (good, but recovery is confusing for the learners in mind; revisit later); codes by e-mail (needs a
   domain and a mail service first).
+- **"Avisar un problema"** inside the site (D25): the learner writes or dictates a message; the server files
+  it as a GitHub issue with the phone's capabilities attached. She then needs no GitHub account, and no
+  access to a repository that holds papers about her. It needs one more secret on the server, a token that
+  can only create issues in this repository, which the owner creates.
 - For the plugin, ChatGPT will need to act for a learner. The plugin study's prototype expects OAuth, with
   ChatGPT registering itself as a client, so the account service would later have to act as an authorization
   server (section 13). Until then it keeps account ids stable and tokens scoped by audience, which is what
@@ -390,13 +433,14 @@ flows.
 ## 11. Analytics that respect privacy
 
 Today nothing is measured: the template turns on no access logs and the page loads no third-party script.
-Keep it that way, and add only what answers the owner's real questions (D9):
+Keep it that way, and add only what answers the owner's real questions (D9). The full inventory of where
+learners' data goes, including the voice and the hand-off, is in `privacy.md`.
 
 - **No third-party analytics, no advertising or tracking cookies, no fingerprinting.** Ever.
 - **A short, written list of first-party events** sent to the site's own API and stored with the account:
   class started and finished, step reached, voice unavailable, microphone unavailable or not understood,
   hand-off opened, note pasted, an error in the page. No free text, no audio, no address of the device.
-  Events expire after a fixed time. A guest sends none.
+  Events expire after 12 months; the function's logs after 30 days. A guest sends none.
 - **The learner's own records** (what was completed, what was recalled) are product data, not analytics.
   Whether the owner may look at one learner's records needs that learner's yes (D10).
 - The privacy page lists every event in plain Spanish. A new event is a change to that page, hence the owner's.
@@ -408,11 +452,11 @@ Keep it that way, and add only what answers the owner's real questions (D9):
 | Logic | Vitest on `core` | Slot filling, matching, hand-off, note parsing, review dates, record upgrades. Includes the content's own test vectors | Every pull request, seconds |
 | Content | The validator, plus schema checks in the build | Every lesson obeys the spec's machine-checkable rules | Every pull request |
 | Components | Vitest browser mode | An island renders and reacts, with fake voice and microphone | Every pull request |
-| API | Black-box HTTP tests with a fake Google and an in-memory store | Sign-in, sessions, records, deletion, refusal of forged requests | Every pull request |
-| Whole flows | Playwright against the built site and a local API, as a small Android phone (Chromium) and an iPhone (WebKit), Spanish locale, also offline | A guest can start, finish lesson 1, see their phrases, reopen it without signal | Every pull request |
+| API | The Python service's tests, with a fake Google and an in-memory store | Sign-in, sessions, records, deletion, refusal of forged requests | Every pull request |
+| Whole flows | Playwright against the built site and a local API, as a small Android phone (Chromium) and an iPhone (WebKit), Spanish locale; without a connection once the service worker exists | A guest can start, finish session 1, see their phrases, reopen it without signal | Every pull request |
 | Accessibility | axe through Playwright on every view; assertions for text and target sizes; 200% text | The automatic part of the floor in section 4 | Every pull request |
-| Appearance | Playwright screenshots at 360, 390, 768 and 1280 px against approved images | A change did not move things it should not | Every pull request |
-| Weight | A size and speed budget on the lesson page | The page stays light on a slow phone | Every pull request |
+| Appearance | Screenshots at 360 px attached to the pull request, and the owner's weekly look at staging. Comparison against approved images is deferred (`cicd.md`, section 6): agents would approve their own | A person saw it | Every visible change |
+| Weight | The build prints the lesson page's size. A budget is deferred | Nothing, until a slow phone complains | Every build |
 | Production | A short guest walk-through and version check | The deploy is the commit that was merged, and it works | After every deploy |
 
 What the automatic layers cannot do, said plainly:
@@ -428,13 +472,14 @@ So real devices are part of the plan, cheaply:
 
 1. **The learners' own phones are the reference devices.** Which models and browsers they are is the first
    fact to collect (D14).
-2. **A diagnostic page** on the site reports what the phone offers (voices and their languages, recognition,
-   microphone permission, storage, installed-to-home-screen) and sends it with one tap. It turns "no escucho
-   nada" into data without a technical question.
+2. **The phone check page**, built first, in phase 0, on the proof of concept: what the phone offers (voices
+   and their languages, recognition, whether it is an app's built-in browser, storage, opened from the home
+   screen), a spoken phrase, and five phrases through the microphone. Later it is what "Avisar un problema"
+   attaches, turning "no escucho nada" into data without a technical question.
 3. **A five-minute check by a person on a real phone at each roadmap gate**, from a short list: hear a phrase,
    say a phrase, finish a lesson, turn on airplane mode and reopen it, enlarge the text.
 4. **A first-lesson observation**: the owner watches each learner do lesson 1 once. No test replaces it.
-5. Optional and paid (D12): a cloud of real phones (AWS Device Farm at US$0.17 per device minute after a free
+5. Optional and paid, not planned: a cloud of real phones (AWS Device Farm at US$0.17 per device minute after a free
    trial, [pricing](https://aws.amazon.com/device-farm/pricing/), or a third-party service). It would cover
    layout on real Safari; it cannot speak or listen like a learner.
 
@@ -442,8 +487,9 @@ So real devices are part of the plan, cheaply:
 
 Neither is in the first release. The architecture keeps both doors open without building them.
 
-- **Plugin (an MCP server).** A second small function at `/mcp` on the same address, importing `core`, reading
-  and writing the same records. The protocol's current revision is stateless and may answer in plain JSON, so
+- **Plugin (an MCP server).** A second small function at `/mcp` on the same address, reading and writing the
+  same records. It needs the lesson logic on the server, which is what reopens the language question
+  (section 7). The protocol's current revision is stateless and may answer in plain JSON, so
   an ordinary Lambda function behind CloudFront is enough; streaming is not required. The study on
   `spike/chatgpt-plugin` already has a prototype with five tools, and shows the expensive part: ChatGPT signs
   the learner in through OAuth with dynamic client registration, so the site must grow an authorization
@@ -453,8 +499,8 @@ Neither is in the first release. The architecture keeps both doors open without 
 - **AI on the server**, if the owner ever wants it: its own function, with streaming (native on Node), its key
   in the parameter store, behind the same session. It costs money per use and sends learner text to a third
   party, so it is twice the owner's decision (methodology, section 13).
-- Lambda Web Functions would suit both. They are two months old and their availability in Ohio is not
-  confirmed; do not design around them yet.
+- Lambda Web Functions would suit both and are available in Ohio. They are two months old and run Node only
+  (Python in preview); nothing here depends on them.
 
 ## 14. What is needed from the design branch
 
@@ -490,8 +536,8 @@ Then, as files rather than pictures:
 - Safari's storage rule comes from WebKit's 2020 post; whether current iPhones behave the same, and whether
   speech needs a tap on every page or only the first, was not tested.
 - Whether ChatGPT plugins work in voice mode, on free plans and on phones is not in the pages read.
-- Lambda Web Functions in Ohio; the region of AWS Device Farm; whether Lambda's Node runtimes bundle the AWS
-  SDK (the build should bundle it regardless).
+- The region of AWS Device Farm. Whether recognition still fails from an iPhone's home-screen icon, and
+  whether the hand-off address still works; phase 0 tests both.
 - The live AWS account was not inspected: the cost figure is an estimate, and "no accounts exist yet" is
   inferred from the README.
 - Package versions change weekly; the ones above are from 3 Dec 2026.
