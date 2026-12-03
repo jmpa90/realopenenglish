@@ -689,7 +689,7 @@ async function note(page, text, expect) {
     has(await check('camila tomorrow'), '¿Mañana en qué momento?');
     await page.locator('[data-a=when]').last().click();
     await page.locator('#cnext').click();
-    await page.locator('#classCard').waitFor();
+    await page.locator('#classCard').getByText('Lo que hago por mi mascota').waitFor();
     const home = await check('camila home');
     has(home, 'Lo que hago por mi mascota', 'the next class by its own title'); hasNot(home, 'Yo y mi tema');
     assert.strictEqual(await page.locator('.hello .av').count(), 1);

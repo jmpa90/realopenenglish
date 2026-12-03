@@ -603,7 +603,7 @@
   // The last screens of a class: forward, and back with the phone's button.
   A.cnext = msg => {
     ui.flash = typeof msg === 'string' ? msg : ''; ui.tstep = '';
-    if (!ui.csteps || ui.cs >= ui.csteps.length - 1) return App.go('hoy');
+    if (!ui.csteps || ui.cs >= ui.csteps.length - 1) return App.goHome();
     ui.cs++; App.render();
   };
   A.classBack = () => {
