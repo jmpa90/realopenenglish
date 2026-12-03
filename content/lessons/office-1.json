@@ -1,0 +1,97 @@
+{
+  "format": 2,
+  "id": "office-1",
+  "topic": "office",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Me presento en el trabajo",
+  "goal_es": "Vas a poder presentarte en inglés: tu nombre, tu cargo, tu área, dónde trabajas y qué herramienta usas todos los días.",
+  "slots": [
+    {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu cargo? Elige el más parecido", "options": [
+      {"en": "an assistant", "es": "asistente", "say": "an a-SIS-tant"},
+      {"en": "a secretary", "es": "secretario/a", "say": "a SE-kre-te-ri"},
+      {"en": "a receptionist", "es": "recepcionista", "say": "a ri-SEP-sho-nist"},
+      {"en": "an accountant", "es": "contador/a", "say": "an a-KAUN-tant"},
+      {"en": "an analyst", "es": "analista", "say": "an A-na-list"},
+      {"en": "an engineer", "es": "ingeniero/a", "say": "an en-yi-NIR"},
+      {"en": "a lawyer", "es": "abogado/a", "say": "a LO-ier"},
+      {"en": "a manager", "es": "jefe/a o gerente", "say": "a MA-ni-yer"}
+    ]},
+    {"id": "area", "type": "choice", "ask_es": "¿En qué área trabajas?", "options": [
+      {"en": "administration", "es": "administración", "say": "ad-mi-nis-TREI-shon"},
+      {"en": "accounting", "es": "contabilidad", "say": "a-KAUN-ting"},
+      {"en": "finance", "es": "finanzas", "say": "FAI-nans"},
+      {"en": "human resources", "es": "recursos humanos", "say": "JIU-man RII-sor-sis"},
+      {"en": "marketing", "es": "marketing", "say": "MAR-ke-ting"},
+      {"en": "logistics", "es": "logística", "say": "lo-YIS-tiks"},
+      {"en": "engineering", "es": "ingeniería", "say": "en-yi-NI-ring"},
+      {"en": "law", "es": "el área legal", "say": "lo"}
+    ]},
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
+      {"en": "in an office", "es": "en una oficina", "say": "in an O-fis"},
+      {"en": "from home", "es": "desde la casa", "say": "from joum"},
+      {"en": "for a company", "es": "para una empresa", "say": "for a KAM-pa-ni"},
+      {"en": "at a bank", "es": "en un banco", "say": "at a bank"},
+      {"en": "at city hall", "es": "en la municipalidad", "say": "at SI-ti jol"},
+      {"en": "at a university", "es": "en una universidad", "say": "at a iu-ni-VER-si-ti"},
+      {"en": "at a school", "es": "en un colegio", "say": "at a skul"},
+      {"en": "at a hospital", "es": "en un hospital", "say": "at a JAS-pi-tal"}
+    ]},
+    {"id": "tool", "type": "choice", "ask_es": "¿Qué programa usas todos los días?", "other": true, "options": [
+      {"en": "Excel", "es": "Excel", "say": "ik-SEL"},
+      {"en": "Word", "es": "Word", "say": "uerd"},
+      {"en": "Outlook", "es": "Outlook", "say": "AUT-luk"},
+      {"en": "PowerPoint", "es": "PowerPoint", "say": "PAU-er-point"},
+      {"en": "Teams", "es": "Teams", "say": "tiims"},
+      {"en": "Gmail", "es": "Gmail", "say": "YII-meil"},
+      {"en": "Google Sheets", "es": "Google Sheets", "say": "GU-gol shiits"},
+      {"en": "SAP", "es": "SAP", "say": "es-ei-PI"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Hi, I'm {name}.", "es": "Hola, soy {name}.", "say": "jai aim {name}"},
+    {"id": "p2", "en": "I'm {role}.", "es": "Soy {role}.", "say": "aim {role}"},
+    {"id": "p3", "en": "I work in {area}.", "es": "Trabajo en {area}.", "say": "ai uerk in {area}"},
+    {"id": "p4", "en": "I work {where}.", "es": "Trabajo {where}.", "say": "ai uerk {where}"},
+    {"id": "p5", "en": "I use {tool} every day.", "es": "Uso {tool} todos los días.", "say": "ai ius {tool} EV-ri dei"}
+  ],
+  "words": [
+    {"en": "Hi", "es": "hola", "say": "jai"},
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
+    {"en": "I work", "es": "trabajo", "say": "ai uerk"},
+    {"en": "in", "es": "en", "say": "in"},
+    {"en": "I use", "es": "uso", "say": "ai ius"},
+    {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+  ],
+  "tip": {
+    "id": "a-with-jobs",
+    "title_es": "El cargo lleva «a» o «an» adelante",
+    "text_es": "En español decimos «Soy abogado», sin nada antes. En inglés el cargo lleva «a» adelante: «I'm a lawyer». Si la palabra empieza con sonido de vocal, se usa «an»: «I'm an accountant», «I'm an engineer». Sin esa palabra la frase suena incompleta.",
+    "phrases": ["p2"]
+  },
+  "sound": {
+    "id": "h",
+    "title_es": "La h de Hi sí suena",
+    "text_es": "En español la h es muda. En inglés se pronuncia: es un soplo de aire, como una j muy suave. Hi se dice «jai». Si no dices la h, suena igual que I, que significa «yo».",
+    "words": [{"en": "Hi", "say": "jai"}]
+  },
+  "hunt": [
+    {"en": "office", "es": "oficina", "say": "O-fis"},
+    {"en": "work", "es": "trabajo, trabajar", "say": "uerk"},
+    {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "in", "options": ["in", "use", "day"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What's your name?", "es": "¿Cómo te llamas?", "say": "uats ior neim", "answer": "p1", "keywords": ["i'm"]},
+    {"id": "q2", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du", "answer": "p2", "keywords": ["i'm"]},
+    {"id": "q3", "en": "Where do you work?", "es": "¿Dónde trabajas?", "say": "uer du iu uerk", "answer": "p4", "keywords": ["work"]}
+  ]
+}

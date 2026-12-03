@@ -1,0 +1,79 @@
+{
+  "format": 2,
+  "id": "data-science-10",
+  "topic": "data-science",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Lo terminaste?",
+  "goal_es": "Vas a poder decir lo que no alcanzaste a hacer, preguntarle a alguien si terminó el informe y qué usó, y contar qué usaste tú.",
+  "slots": [
+    {"id": "unfinished", "type": "choice", "ask_es": "¿Qué no alcanzaste a terminar esta semana?", "options": [
+      {"en": "the report", "es": "el informe", "say": "de ri-PORT"},
+      {"en": "the model", "es": "el modelo", "say": "de MA-del"},
+      {"en": "the dashboard", "es": "el dashboard", "say": "de DASH-bord"},
+      {"en": "the analysis", "es": "el análisis", "say": "de a-NA-li-sis"},
+      {"en": "the presentation", "es": "la presentación", "say": "de pre-sen-TEI-shon"},
+      {"en": "the pipeline", "es": "el pipeline", "say": "de PAIP-lain"},
+      {"en": "my code", "es": "mi código", "say": "mai koud"}
+    ]},
+    {"id": "tool", "type": "choice", "ask_es": "¿Qué herramienta usas más?", "other": true, "options": [
+      {"en": "Python", "es": "Python", "say": "PAI-zan"},
+      {"en": "SQL", "es": "SQL", "say": "es-kiu-EL"},
+      {"en": "Excel", "es": "Excel", "say": "ik-SEL"},
+      {"en": "R", "es": "R", "say": "ar"},
+      {"en": "Power BI", "es": "Power BI", "say": "PAU-er bi-AI"},
+      {"en": "Tableau", "es": "Tableau", "say": "ta-BLOU"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I didn't have time.", "es": "No tuve tiempo.", "say": "ai DI-dent jav taim"},
+    {"id": "p2", "en": "I didn't finish {unfinished}.", "es": "No terminé {unfinished}.", "say": "ai DI-dent FI-nish {unfinished}"},
+    {"id": "p3", "en": "Did you finish the report?", "es": "¿Terminaste el informe?", "say": "did iu FI-nish de ri-PORT"},
+    {"id": "p4", "en": "What did you use?", "es": "¿Qué usaste?", "say": "uat did iu ius"},
+    {"id": "p5", "en": "I used {tool}.", "es": "Usé {tool}.", "say": "ai iusd {tool}"}
+  ],
+  "words": [
+    {"en": "I didn't", "es": "yo no… (en pasado)", "say": "ai DI-dent", "note_es": "Forma corta de I did not. La acción va después, sin cambios: I didn't finish."},
+    {"en": "time", "es": "tiempo", "say": "taim"},
+    {"en": "finish", "es": "terminar", "say": "FI-nish"},
+    {"en": "Did you", "es": "¿tú…? (en pasado)", "say": "did iu", "note_es": "Con estas dos palabras empieza una pregunta en pasado."},
+    {"en": "the report", "es": "el informe", "say": "de ri-PORT"},
+    {"en": "used", "es": "usé", "say": "iusd", "note_es": "Es el pasado de use. Se dice de un golpe: «iusd»."}
+  ],
+  "tip": {
+    "id": "did-question",
+    "title_es": "Para preguntar en pasado: Did you",
+    "text_es": "La pregunta en pasado empieza con «Did you» y la acción vuelve a su forma normal: se dice «What did you use», no «What did you used». El pasado ya lo marca did. En la respuesta sí va la forma en pasado: «I used…». Con «I didn't» pasa lo mismo: «I didn't finish».",
+    "phrases": ["p4", "p5"]
+  },
+  "sound": {
+    "id": "silent-e",
+    "title_es": "La e final de time y use no suena",
+    "text_es": "En muchas palabras la e del final se escribe pero no se dice. Time no es «ti-me»: es «taim». Use es «ius». Esa e muda avisa que la vocal de antes cambia: la i de time suena «ai».",
+    "words": [{"en": "time", "say": "taim"}, {"en": "use", "say": "ius"}]
+  },
+  "hunt": [
+    {"en": "time", "es": "tiempo", "say": "taim"},
+    {"en": "finish", "es": "terminar", "say": "FI-nish"},
+    {"en": "report", "es": "informe", "say": "ri-PORT"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "finish", "options": ["finish", "time", "report"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "used", "options": ["used", "time", "report"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Did you have time?", "es": "¿Tuviste tiempo?", "say": "did iu jav taim", "answer": "p1", "keywords": ["didn't", "time"]},
+    {"id": "q2", "en": "Did you finish {unfinished}?", "es": "¿Terminaste {unfinished}?", "say": "did iu FI-nish {unfinished}", "answer": "p2", "keywords": ["didn't", "finish"]},
+    {"id": "q3", "en": "What did you use?", "es": "¿Qué usaste?", "say": "uat did iu ius", "answer": "p5", "keywords": ["used"]}
+  ],
+  "review": [
+    {"lesson": "data-science-9", "phrase": "p1"},
+    {"lesson": "data-science-9", "phrase": "p3"},
+    {"lesson": "data-science-8", "phrase": "p2"}
+  ]
+}

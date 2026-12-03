@@ -1,0 +1,84 @@
+{
+  "format": 2,
+  "id": "data-science-2",
+  "topic": "data-science",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo es mi trabajo",
+  "goal_es": "Vas a poder decir con quién trabajas, qué no te gusta, cómo es tu trabajo y qué haces siempre.",
+  "slots": [
+    {"id": "who", "type": "choice", "ask_es": "¿Con quién trabajas?", "options": [
+      {"en": "a small team", "es": "un equipo pequeño", "say": "a smol tiim"},
+      {"en": "a big team", "es": "un equipo grande", "say": "a big tiim"},
+      {"en": "engineers", "es": "ingenieros", "say": "en-yi-NIRS"},
+      {"en": "other analysts", "es": "otros analistas", "say": "A-der A-na-lists"},
+      {"en": "the business team", "es": "el área de negocio", "say": "de BIS-nes tiim"},
+      {"en": "clients", "es": "clientes", "say": "KLAI-ents"},
+      {"en": "my classmates", "es": "mis compañeros de curso", "say": "mai KLAS-meits"}
+    ]},
+    {"id": "dislike", "type": "choice", "ask_es": "¿Qué no te gusta de tu trabajo?", "options": [
+      {"en": "long meetings", "es": "las reuniones largas", "say": "long MII-tings"},
+      {"en": "messy data", "es": "los datos sucios", "say": "ME-si DEI-ta"},
+      {"en": "tight deadlines", "es": "los plazos cortos", "say": "tait DED-lains"},
+      {"en": "repetitive tasks", "es": "las tareas repetitivas", "say": "ri-PE-ti-tiv tasks"},
+      {"en": "Mondays", "es": "los lunes", "say": "MAN-deis"}
+    ]},
+    {"id": "how", "type": "choice", "ask_es": "¿Cómo es tu trabajo?", "options": [
+      {"en": "interesting", "es": "interesante", "say": "IN-tres-ting"},
+      {"en": "fun", "es": "entretenido", "say": "fan"},
+      {"en": "challenging", "es": "desafiante", "say": "CHA-len-ying"},
+      {"en": "stressful", "es": "estresante", "say": "STRES-ful"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I work with {who}.", "es": "Trabajo con {who}.", "say": "ai uerk uiz {who}"},
+    {"id": "p2", "en": "I don't like {dislike}.", "es": "No me gustan {dislike}.", "say": "ai dount laik {dislike}"},
+    {"id": "p3", "en": "My job is {how}.", "es": "Mi trabajo es {how}.", "say": "mai yab is {how}"},
+    {"id": "p4", "en": "It's hard sometimes.", "es": "A veces es difícil.", "say": "its jard SAM-taims"},
+    {"id": "p5", "en": "I always check the data.", "es": "Siempre reviso los datos.", "say": "ai OL-ueis chek de DEI-ta"}
+  ],
+  "words": [
+    {"en": "I don't like", "es": "no me gusta, no me gustan", "say": "ai dount laik", "note_es": "I like es «me gusta». Con don't en el medio pasa a «no me gusta»."},
+    {"en": "My job is", "es": "mi trabajo es", "say": "mai yab is", "note_es": "My es «mi», job es «trabajo» o «empleo», is es «es»."},
+    {"en": "It's", "es": "es, está", "say": "its", "note_es": "Forma corta de It is. En inglés no se puede omitir."},
+    {"en": "hard", "es": "difícil", "say": "jard", "note_es": "También significa «duro»."},
+    {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "check the data", "es": "revisar los datos", "say": "chek de DEI-ta", "note_es": "Check es «revisar». The es «el, la, los, las»: no cambia nunca."}
+  ],
+  "tip": {
+    "id": "dont",
+    "title_es": "Para decir que no: don't",
+    "text_es": "En español basta con poner «no» antes: «Me gusta» pasa a «No me gusta». En inglés se pone «don't» entre «I» y la acción: «I like» pasa a «I don't like». Nunca se dice «I no like». Don't es la forma corta de do not, y al hablar casi siempre se usa la corta.",
+    "phrases": ["p2"]
+  },
+  "sound": {
+    "id": "j",
+    "title_es": "La j de job suena como una «y» fuerte",
+    "text_es": "La j en inglés no es la j del español. Suena como una «y» dicha con fuerza, como cuando alguien dice «¡yo!» muy marcado. Job se dice «yab». Fíjate también en la o: aquí suena casi como una «a».",
+    "words": [{"en": "job", "say": "yab"}]
+  },
+  "hunt": [
+    {"en": "job", "es": "trabajo, empleo", "say": "yab"},
+    {"en": "meetings", "es": "reuniones", "say": "MII-tings"},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "job", "data"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "always", "options": ["always", "job", "with"]},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Who do you work with?", "es": "¿Con quién trabajas?", "say": "ju du iu uerk uiz", "answer": "p1", "keywords": ["work", "with"]},
+    {"id": "q2", "en": "What's your job like?", "es": "¿Cómo es tu trabajo?", "say": "uats ior yab laik", "answer": "p3", "keywords": ["job"]},
+    {"id": "q3", "en": "Is your job hard?", "es": "¿Tu trabajo es difícil?", "say": "is ior yab jard", "answer": "p4", "keywords": ["hard", "sometimes"]}
+  ],
+  "review": [
+    {"lesson": "data-science-1", "phrase": "p2"},
+    {"lesson": "data-science-1", "phrase": "p3"}
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "format": 2,
+  "id": "data-science-5",
+  "topic": "data-science",
+  "lesson": 5,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Con quién trabajo",
+  "goal_es": "Vas a poder hablar de la persona con la que más trabajas: quién es, cómo es y cómo es su trabajo. También vas a poder decir quiénes trabajan contigo.",
+  "slots": [
+    {"id": "mate", "type": "name", "ask_es": "¿Con quién trabajas o estudias más?", "placeholder_es": "Escribe su nombre"},
+    {"id": "rel", "type": "choice", "ask_es": "¿Quién es para ti?", "options": [
+      {"en": "boss", "es": "jefe/a", "say": "bos"},
+      {"en": "teammate", "es": "compañero/a de equipo", "say": "TIIM-meit"},
+      {"en": "coworker", "es": "colega", "say": "KOU-uer-ker"},
+      {"en": "friend", "es": "amigo/a", "say": "frend"},
+      {"en": "mentor", "es": "mentor/a", "say": "MEN-tor"},
+      {"en": "classmate", "es": "compañero/a de curso", "say": "KLAS-meit"},
+      {"en": "teacher", "es": "profesor/a", "say": "TII-cher"}
+    ]},
+    {"id": "trait", "type": "choice", "ask_es": "¿Cómo es?", "options": [
+      {"en": "smart", "es": "inteligente", "say": "smart"},
+      {"en": "nice", "es": "amable", "say": "nais"},
+      {"en": "funny", "es": "divertido/a", "say": "FA-ni"},
+      {"en": "patient", "es": "paciente", "say": "PEI-shent"},
+      {"en": "demanding", "es": "exigente", "say": "di-MAN-ding"},
+      {"en": "quiet", "es": "callado/a", "say": "KUAI-et"}
+    ]},
+    {"id": "group", "type": "choice", "ask_es": "¿Quiénes son las personas con las que trabajas?", "options": [
+      {"en": "my team", "es": "mi equipo", "say": "mai tiim"},
+      {"en": "my coworkers", "es": "mis colegas", "say": "mai KOU-uer-kers"},
+      {"en": "my classmates", "es": "mis compañeros de curso", "say": "mai KLAS-meits"},
+      {"en": "my clients", "es": "mis clientes", "say": "mai KLAI-ents"},
+      {"en": "my friends", "es": "mis amigos", "say": "mai frends"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I work with {mate}.", "es": "Trabajo con {mate}.", "say": "ai uerk uiz {mate}"},
+    {"id": "p2", "en": "{pron} my {rel}.", "es": "{pron} es mi {rel}.", "say": "{pron} mai {rel}"},
+    {"id": "p3", "en": "{pron} {trait}.", "es": "{pron} es {trait}.", "say": "{pron} {trait}"},
+    {"id": "p4", "en": "{poss} work is very good.", "es": "Su trabajo es muy bueno.", "say": "{poss} uerk is VE-ri gud"},
+    {"id": "p5", "en": "They're {group}.", "es": "Son {group}.", "say": "der {group}"}
+  ],
+  "words": [
+    {"en": "He's", "es": "él es, él está", "say": "jis", "note_es": "Es la forma corta de He is."},
+    {"en": "She's", "es": "ella es, ella está", "say": "shis", "note_es": "Es la forma corta de She is."},
+    {"en": "His", "es": "su (de él)", "say": "jis"},
+    {"en": "Her", "es": "su (de ella)", "say": "jer"},
+    {"en": "good", "es": "bueno, buena", "say": "gud"},
+    {"en": "They're", "es": "ellos son, ellas son", "say": "der", "note_es": "Forma corta de They are. Sirve para hablar de varias personas."}
+  ],
+  "tip": {
+    "id": "he-she",
+    "title_es": "He's para él, She's para ella",
+    "text_es": "En español basta con decir «Es mi colega». En inglés siempre se dice quién: «He's» si es hombre, «She's» si es mujer. La terminación 's es la forma corta de is, la misma palabra para «es» y para «está». Para varias personas se usa «They're».",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "h",
+    "title_es": "La h de He's sí suena",
+    "text_es": "En inglés la h se pronuncia: es un soplo de aire, como una j muy suave. He's suena «jis» y Her suena «jer». Si no la dices, He's se confunde con is.",
+    "words": [{"en": "He's", "say": "jis"}, {"en": "Her", "say": "jer"}]
+  },
+  "hunt": [
+    {"en": "boss", "es": "jefe, jefa", "say": "bos"},
+    {"en": "good", "es": "bueno, buena", "say": "gud"},
+    {"en": "coworker", "es": "colega, compañero de trabajo", "say": "KOU-uer-ker"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "good", "options": ["good", "with", "very"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Who do you work with?", "es": "¿Con quién trabajas?", "say": "ju du iu uerk uiz", "answer": "p1", "keywords": ["work", "with"]},
+    {"id": "q2", "en": "Who is {mate}?", "es": "¿Quién es {mate}?", "say": "ju is {mate}", "answer": "p2", "keywords": ["my"]},
+    {"id": "q3", "en": "How is {poss} work?", "es": "¿Cómo es su trabajo?", "say": "jau is {poss} uerk", "answer": "p4", "keywords": ["work", "good"]}
+  ],
+  "review": [
+    {"lesson": "data-science-4", "phrase": "p1"},
+    {"lesson": "data-science-3", "phrase": "p2"}
+  ]
+}
