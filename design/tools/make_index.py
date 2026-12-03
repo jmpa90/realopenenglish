@@ -68,7 +68,7 @@ def build():
 <h1>{NAME}: tres direcciones de diseño</h1>
 <p>Son tres maneras distintas de entender el sitio, no tres colores del mismo. Cada una tiene las mismas 13 vistas con el mismo contenido, para que se puedan comparar. Toca una imagen para verla grande, o «Abrir la maqueta» para usarla en tu celular.</p>
 <p>La comparación completa, la recomendación y lo que no está verificado están en <a href="README.md">README.md</a> (en inglés).</p>
-<nav class="jump" aria-label="Ir a">{"".join(f'<a href="#{d}">{d.upper()} · {n}</a>' for d, n, _, _ in DIRS)}<a href="#ajustes">Letra grande y contraste</a></nav>"""]
+<nav class="jump" aria-label="Ir a">{"".join(f'<a href="#{d}">{d.upper()} · {n}</a>' for d, n, _, _ in DIRS)}<a href="#r">Recomendación</a><a href="#ajustes">Letra grande y contraste</a></nav>"""]
     for d, name, idea, fonts in DIRS:
         out.append(f'<section class="dir" id="{d}"><h2>{d.upper()} · {name}</h2><p>{idea}</p><p>Letra: {fonts}. <a href="{d}/system.html">Colores, letra y componentes</a></p>')
         out.append(f'<div class="scroll"><a href="screens/overview-{d}.png"><img class="over" src="screens/overview-{d}.png" alt="Resumen de la dirección {name}: la primera pantalla de las 13 vistas en un celular"></a></div><p style="font-size:1rem;color:#454c63">Desliza la imagen hacia el lado para ver las 13 vistas.</p>')
@@ -79,6 +79,14 @@ def build():
             strip = "".join(fig(d, f"{slug}--{k}", lab, "ph" if "iphone" in k or "android" in k else "tb" if "ipad" in k else "dk") for k, lab in DEVICES)
             out.append(f'<details><summary>{label}<span>ver en 7 tamaños</span></summary><div class="inner"><a class="open" href="{d}/{slug}.html">Abrir la maqueta</a><div class="strip">{strip}</div></div></details>')
         out.append("</div></section>")
+    rviews = [("r1-speak", "Hablar: el micrófono siempre en el mismo lugar y tu voz como nota de voz"), ("r2-moments", "Momentos: los vividos con sello, los que faltan con nombre y espacio vacío"),
+              ("r3-capture", "Anotar un momento en tres toques"), ("r4-handoff", "Fin de la clase: un solo botón hacia ChatGPT")]
+    out.append('<section class="dir" id="r"><h2>Recomendación · Cuaderno con dos ideas prestadas</h2><p>Mi propuesta es construir sobre A (Cuaderno) y tomar de C los espacios vacíos con nombre para los momentos, y de B el micrófono fijo abajo, la voz como nota de voz y el botón único hacia ChatGPT. Estas cuatro vistas muestran cómo quedaría.</p>')
+    out.append('<div class="scroll"><a href="screens/overview-r.png"><img class="over" src="screens/overview-r.png" alt="Resumen de la recomendación: cuatro vistas en un celular"></a></div><div class="views">')
+    for slug, label in rviews:
+        strip = "".join(fig("r", f"{slug}--{k}", lab, "ph" if "iphone" in k or "android" in k else "tb" if "ipad" in k else "dk") for k, lab in DEVICES)
+        out.append(f'<details><summary>{label}<span>ver en 7 tamaños</span></summary><div class="inner"><a class="open" href="r/{slug}.html">Abrir la maqueta</a><div class="strip">{strip}</div></div></details>')
+    out.append("</div></section>")
     out.append('<section class="dir" id="ajustes"><h2>Letra grande, más contraste y pantallas chicas</h2><p>Las mismas maquetas con los ajustes de lectura activados. Sirven para ver cómo responde cada dirección a una persona que necesita letra grande.</p><div class="views">')
     for slug in VARIANT_VIEWS:
         strip = ""

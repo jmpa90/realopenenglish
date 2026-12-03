@@ -33,7 +33,7 @@ const VARIANT_VIEWS = ['04-home', '05-lesson-listen', '06-lesson-speak', '09-log
 const args = process.argv.slice(2);
 const flags = args.filter(a => a.startsWith('--'));
 const dirs = args.filter(a => !a.startsWith('--'));
-const DIRECTIONS = dirs.length ? dirs : ['a', 'b', 'c'].filter(d => fs.existsSync(path.join(ROOT, d, '01-landing.html')));
+const DIRECTIONS = dirs.length ? dirs : ['a', 'b', 'c', 'r'].filter(d => fs.existsSync(path.join(ROOT, d, 'styles.css')));
 const only = (flags.find(f => f.startsWith('--only=')) || '').slice(7);
 const noShots = flags.includes('--no-shots');
 const doVariants = flags.includes('--variants');
