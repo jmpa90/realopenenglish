@@ -1,0 +1,84 @@
+{
+  "format": 2,
+  "id": "formula1-3",
+  "topic": "formula1",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Quiero ir a una carrera",
+  "goal_es": "Vas a poder decir dónde quieres ver una carrera y con quién, si puedes verlas todas, y preguntarle a otra persona por su equipo y su piloto.",
+  "slots": [
+    {"id": "place", "type": "choice", "ask_es": "¿Dónde quieres ver una carrera en vivo?", "options": [
+      {"en": "Brazil", "es": "Brasil", "say": "bra-SIL"},
+      {"en": "Mexico", "es": "México", "say": "MEK-si-kou"},
+      {"en": "Miami", "es": "Miami", "say": "mai-A-mi"},
+      {"en": "Las Vegas", "es": "Las Vegas", "say": "las VEI-gas"},
+      {"en": "Monaco", "es": "Mónaco", "say": "MA-na-kou"},
+      {"en": "Italy", "es": "Italia", "say": "I-ta-li"},
+      {"en": "Spain", "es": "España", "say": "spein"},
+      {"en": "Japan", "es": "Japón", "say": "ya-PAN"}
+    ]},
+    {"id": "mate", "type": "choice", "ask_es": "¿Con quién quieres ir?", "options": [
+      {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
+      {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
+      {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
+      {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
+      {"en": "alone", "es": "solo/a", "say": "a-LOUN"}
+    ]},
+    {"id": "able", "type": "choice", "ask_es": "¿Puedes ver todas las carreras?", "options": [
+      {"en": "can", "es": "sí puedo", "say": "kan"},
+      {"en": "can't", "es": "no puedo", "say": "kant"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to see a race in {place}.", "es": "Quiero ver una carrera en {place}.", "say": "ai uant tu sii a reis in {place}"},
+    {"id": "p2", "en": "I want to go {mate}.", "es": "Quiero ir {mate}.", "say": "ai uant tu gou {mate}"},
+    {"id": "p3", "en": "I {able} watch every race.", "es": "{able} ver todas las carreras.", "say": "ai {able} uach EV-ri reis"},
+    {"id": "p4", "en": "What's your favorite team?", "es": "¿Cuál es tu equipo favorito?", "say": "uats ior FEI-vrit tiim"},
+    {"id": "p5", "en": "Who's your favorite driver?", "es": "¿Quién es tu piloto favorito?", "say": "jus ior FEI-vrit DRAI-ver"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero", "say": "ai uant tu", "note_es": "Después va la acción: I want to see, I want to go."},
+    {"en": "see a race", "es": "ver una carrera", "say": "sii a reis", "note_es": "See es ver algo en persona. Watch es mirarlo completo, casi siempre en pantalla."},
+    {"en": "in", "es": "en", "say": "in"},
+    {"en": "go", "es": "ir", "say": "gou"},
+    {"en": "every race", "es": "todas las carreras", "say": "EV-ri reis", "note_es": "Después de every la palabra va en singular: every race."},
+    {"en": "What's your", "es": "¿cuál es tu…?", "say": "uats ior", "note_es": "What's es la forma corta de What is."},
+    {"en": "Who's", "es": "¿quién es…?", "say": "jus", "note_es": "Es la forma corta de Who is."}
+  ],
+  "tip": {
+    "id": "want-to",
+    "title_es": "I want to y después la acción",
+    "text_es": "En español decimos «Quiero ver» y «Quiero ir», con las dos acciones pegadas. En inglés, entre want y la acción siempre va to: «I want to see», «I want to go». Sin ese to la frase queda incompleta. Apréndelo como un bloque: I want to.",
+    "phrases": ["p1", "p2"]
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La t del final sí se dice",
+    "text_es": "En inglés las consonantes del final se pronuncian, aunque sea suave. Want termina en t: «uant». En can't, esa t es justamente la que marca el «no»: «kant». Si no la dices, se puede entender can, que es lo contrario.",
+    "words": [{"en": "want", "say": "uant"}, {"en": "can't", "say": "kant"}]
+  },
+  "hunt": [
+    {"en": "I want", "es": "quiero", "say": "ai uant"},
+    {"en": "go", "es": "ir; también «¡vamos!»", "say": "gou"},
+    {"en": "race week", "es": "semana de carrera", "say": "reis uiik", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "go", "options": ["go", "race", "every"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you want to see a race?", "es": "¿Quieres ver una carrera?", "say": "du iu uant tu sii a reis", "answer": "p1", "keywords": ["want", "see", "race"]},
+    {"id": "q2", "en": "Who do you want to go with?", "es": "¿Con quién quieres ir?", "say": "ju du iu uant tu gou uiz", "answer": "p2", "keywords": ["want", "go"]},
+    {"id": "q3", "en": "Can you watch every race?", "es": "¿Puedes ver todas las carreras?", "say": "kan iu uach EV-ri reis", "answer": "p3", "keywords": ["watch", "every", "race"]}
+  ],
+  "review": [
+    {"lesson": "formula1-1", "phrase": "p2"},
+    {"lesson": "formula1-1", "phrase": "p3"},
+    {"lesson": "formula1-2", "phrase": "p1"}
+  ]
+}
