@@ -150,6 +150,28 @@ class ValidatorTest(unittest.TestCase):
         self.rejects("only for an item with a slot the learner may skip", lambda d: d["phrases"][0].update(skip={"en": "I like it.", "es": "Me gusta.", "say": "ai laik it"}), file=sc)
         self.rejects("optional is true or absent", lambda d: d["slots"][1].update(optional=False), file=sc)
 
+    def test_generated_topics_assume_no_life(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import validate_content as vc
+        for ok in ("I like bees.", "I love honey.", "I want to learn about bees.", "I want to have bees.",
+                   "My favorite part is the honey.", "Bees make honey.", "I'm a big fan.", "I'm a bee lover.",
+                   "It's interesting.", "I don't like the stings.", "I can say bees in English."):
+            self.assertEqual(vc.life_claims(ok), [], ok)
+        for bad in ("I have two hives.", "I keep bees.", "I always eat honey.", "I don't sell honey.", "I can open a hive.",
+                    "I'm a beekeeper.", "I'm a new beekeeper.", "I take care of my plants.", "I learn with my family.",
+                    "I work with bees.", "I live in the country.", "I x use a smoker."):
+            self.assertTrue(vc.life_claims(bad), bad)
+        # Every option of a slot is read in its phrase; questions and hand-made topics are not held to it.
+        lesson = {"topic": "gen-beekeeping", "slots": [{"id": "hives", "type": "choice", "options": [
+                      {"en": "no hives yet"}, {"en": "one hive"}]}, {"id": "who", "type": "choice", "options": [
+                      {"en": "a fan"}, {"en": "a beekeeper"}]}],
+                  "phrases": [{"en": "I {who}."}, {"en": "I'm {who}."}, {"en": "Do you have bees?"}, {"en": "I like {hives}."}]}
+        rep = vc.Report()
+        vc.check_assumed_life(rep, "gen-beekeeping-1", lesson)
+        self.assertEqual(len(rep.errors), 1, rep.errors)
+        self.assertIn("phrases[1]", rep.errors[0])
+        self.assertIn("with 'a beekeeper' says what the learner is", rep.errors[0])
+
     def test_words_and_exercises(self):
         self.rejects("is not in 'words'", phrase(0, en="I love Formula 1.", say="ai lav FOR-miu-la uan"))
         self.rejects("between 6 and 9", lambda d: d["words"].extend(

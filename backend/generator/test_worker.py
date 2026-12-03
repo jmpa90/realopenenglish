@@ -425,6 +425,21 @@ class Validator(unittest.TestCase):
         self.assertTrue(any("zzz" in e for e in errors), errors)
         self.assertTrue((checks.REPO / "content" / "lessons").is_dir())   # the scratch copy left the repository alone
 
+    def test_an_assumed_life_is_refused(self):
+        # The live gen-beekeeping of 3 Dec 2026 said "I have {hives}" with every option a number of hives.
+        entry = checks.catalogue_entry(TOPIC, FIXTURE["topic"])
+        bad = copy.deepcopy(FIXTURE["lessons"])
+        p2 = bad[0]["phrases"][1]
+        p2.update(en="I have {kind}.", es="Tengo {kind}.", say="ai jav {kind}")
+        bad[0]["words"][2].update(en="I have", es="tengo", say="ai jav")
+        errors = checks.validate(entry, bad, {})
+        self.assertTrue(any("'I have {kind}.'" in e and "never a life the learner did not describe" in e for e in errors), errors)
+        bad = copy.deepcopy(FIXTURE["lessons"])
+        bad[1]["slots"][3]["options"][0].update(en="my plants", es="mis plantas", say="mai plants")   # one option is enough
+        bad[1]["phrases"][3]["en"] = "I {often} want new plants."
+        errors = checks.validate(entry, bad, {})
+        self.assertTrue(any("with 'my plants'" in e for e in errors), errors)
+
     def test_a_bare_slash_about_the_learner_is_refused(self):
         entry = checks.catalogue_entry(TOPIC, FIXTURE["topic"])
         bad = copy.deepcopy(FIXTURE["lessons"])
@@ -444,8 +459,14 @@ class Prompt(unittest.TestCase):
         a, b = prompts.system_prefix(r), prompts.system_prefix(dict(reversed(list(r.items()))))
         self.assertEqual(a, b)
         for part in ("<authors_brief>", "### 4.4 Grammar by session", "<example_lessons>", "<shared_lexicon>",
-                     "# When to decline", "# The review checklist", "# Answer format", "[aficionado/a]", "bacán", "buy honey", "### 7.5 The generic topic"):
+                     "# When to decline", "# The review checklist", "# Answer format", "[aficionado/a]", "bacán", "### 7.5 The generic topic",
+                     "never an assumed life", "5. An assumed life", "\"I want to learn about bees.\""):
             self.assertIn(part, a)
+        rows = json.loads((checks.REPO / "content" / "interests.json").read_text(encoding="utf-8"))["rows"]
+        header = prompts.task_header({"topic": "gen-beekeeping", "interest": "la apicultura",
+                                      "row_info": next(r for r in rows if r["id"] == "beekeeping")})
+        self.assertIn("about liking beekeeping", header)
+        self.assertNotIn("keep bees", header)       # the generic topic's "do" is not handed to the writer
         self.assertGreater(len(a), 80000)
 
     def test_schemas_close_every_object(self):

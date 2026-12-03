@@ -41,9 +41,10 @@ Answer only with JSON in the schema the request gives."""
 GENERATOR_RULES = """# Rules for a generated topic (these add to the brief and the spec)
 
 - The topic is a three-session topic: sessions 1, 2 and 3 of the spine, files `<topic id>-1`, `-2`, `-3`, with \
-`"topic"` equal to the topic id you are given, `"kind": "lesson"`, `"level": "a0"`, `"format": 2`. Write it the way \
-the spec's section 5.2 rows read for similar topics: session 1 who they are in the topic and what they like, session 2 \
-what they do and do not do and what it is like, session 3 what they want and can do, and two questions they ask.
+`"topic"` equal to the topic id you are given, `"kind": "lesson"`, `"level": "a0"`, `"format": 2`. Follow the spine's grammar for sessions 1 to 3, but not the \
+section 5.2 rows about what learners do: a generated topic is about liking the topic (next rule). Session 1 what they \
+like and love about it and their favourites; session 2 what it is like and what they do not like; session 3 what \
+they want to see, learn or try, what they can say about it, and two questions they ask.
 - It is not the generic topic: never use `{thing}`, `{do}` or `{doinf}`. `{name}`, `{pron}` and `{poss}` follow the spec \
 (and `{pron}`/`{poss}` only from session 5, so not here). Declare your own slots; a slot reused in sessions 2 or 3 is \
 copied exactly from where it was first defined.
@@ -58,11 +59,25 @@ phrases for real videos about it (no names of people); `keywords` 8 to 20 Spanis
 Chile would write about it, lower case, without accents or punctuation, a trailing `*` only on a stem of at least five \
 letters ("astronom*"). Keywords must be specific to this interest: never a general word ("ver", "jugar", "hacer", \
 "trabajo", "casa", "musica"), never a word that belongs to another interest, never a person's name.
-- Nobody is made to claim something untrue: every phrase is true for anyone with this interest, or has a slot whose \
-options cover the common true answers, so that every learner finds one that is true for them. Assume no job, partner, \
-children, money, equipment or level of skill.
-- Every option fits this interest and someone who has it: nothing that would sound odd from them (a beekeeper does not \
-"buy honey"; "I can learn fast" says nothing about the interest). Prefer the things people with this interest \
+- **About liking it, never an assumed life (the owner's rule; it overrides the brief, the spec and the example \
+lessons, which were written for topics a learner picked from a list).** All we know is that the learner named this \
+interest. Every phrase the learner says is about liking it or being interested in it: what they like or love about \
+it, their favourites, what it is like, what they do not like, what they want to see, learn or try, what they can say \
+about it in English, and plain facts about the topic itself ("Bees make honey."). Never state or presuppose a fact \
+about the learner's life they did not give: that they have, own or keep anything (hives, a garden, tools, a pet), \
+that they do, practise, make, grow, sell, use or play it, how often or since when, that they work at it, are a \
+member, a beginner or a professional ("I'm a beekeeper"), where they live, or their family, friends, partner, money \
+or skill ("my hives", "with my family", "I can open a hive"). A slot does not make such a phrase acceptable, not \
+even with a "not yet" option: the phrase is still about a life we were not told. "I like bees.", "I love honey.", \
+"My favorite part is the honey.", "It's interesting.", "I don't like the stings.", "I want to learn about bees.", \
+"I want to see a hive.", "I'm a big fan." are right. The validator refuses, in a generated topic, a statement \
+that starts "I have / own / keep / work / live / grow / make / sell / use / play …" (also after don't, can, can't or \
+a frequency word), "I'm a <anything but a fan or lover>", or "my <anything but favorite or name>", with every \
+option of its slots; the rule is wider than that check.
+- Nobody is made to claim something untrue: every phrase is true for anyone who likes this, or has a slot whose \
+options cover the common true answers about liking it, so that every learner finds one that is true for them.
+- Every option fits this interest and someone who likes it: nothing that would sound odd from them ("I can learn \
+fast" says nothing about the interest). Prefer the things people with this interest \
 actually say about it.
 - Nothing about real people, brands as claims, results, prices, places that may not exist, health or safety advice, or \
 anything a learner could take as a fact. Names appear only as the learner's own choice in a slot.
@@ -93,9 +108,14 @@ English (not word for word, but the same meaning); articles, gender and number a
 who never studied English can do and enjoy; p1 is worth saying to another person.
 4. Respelling: one respelled word per English word, by the rules of spec section 3, stress in capitals, and the same \
 form as the lexicon and the respellings already in use.
-5. Phrases that could be false for the learner: anything that assumes a job, partner, children, equipment, money, \
-skill, frequency or a liking the learner may not have, without a slot that makes it true. Questions the learner hears \
-must be answerable by the phrase named in `answer`.
+5. An assumed life (the owner's rule, a reason to rewrite, never only a nit): every statement the learner says is \
+about liking the topic or being interested in it. Reject any phrase or option that states or presupposes a fact \
+about the learner's life they did not give: having, owning or keeping anything, doing, practising, making, growing, \
+selling, using or playing it, how often, working at it, being a beekeeper, member or beginner, where they live, \
+their family, friends, money or skill ("I have two hives", "I'm a new beekeeper", "I can open a hive", "with my \
+family"), even when a slot offers "not yet". "I like bees", "I want to learn about bees", "Bees make honey" are \
+fine. Also phrases that could be false for someone who likes it, without a slot that makes them true. Questions the \
+learner hears must be answerable by the phrase named in `answer`.
 6. Gender markers: about the learner only in square brackets ("[cansado/a]"); no bare "o/a" (there is no person in \
 sessions 1 to 3); no "el/la", "amigos/as", "(a)"; third parties of unknown gender reworded ("un amigo o una amiga").
 7. Facts: no claims about real people, results or brands; `hunt` lines are things a learner will hear in real content \
@@ -226,8 +246,9 @@ def task_header(job):
              f"Spanish name: {job.get('name_es', '')}", f"Kind: {job.get('kind', 'hobby')}"]
     if row:
         lines.append(f"This interest is the row `{row['id']}` of content/interests.json, which the generic topic used until now "
-                     f"(thing: {row['thing']['en']} / {row['thing']['es']}; do: {row['do']['en']} / {row['do']['es']}). "
-                     f"Learners who wrote it get this topic instead.")
+                     f"(thing: {row['thing']['en']} / {row['thing']['es']}). "
+                     f"Learners who wrote it get this topic instead. The generic topic says what learners do; this topic "
+                     f"must not: it is about liking {row['thing']['en']}.")
     return "\n".join(lines)
 
 
