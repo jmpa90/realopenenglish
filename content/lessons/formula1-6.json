@@ -10,22 +10,22 @@
   "review": [
     {"lesson": "formula1-1", "phrase": "p1"},
     {"lesson": "formula1-1", "phrase": "p2"},
-    {"lesson": "formula1-5", "phrase": "p1"},
-    {"lesson": "formula1-5", "phrase": "p2"},
-    {"lesson": "formula1-1", "phrase": "p3"},
-    {"lesson": "formula1-5", "phrase": "p3"},
     {"lesson": "formula1-2", "phrase": "p1"},
-    {"lesson": "formula1-2", "phrase": "p2"},
-    {"lesson": "formula1-3", "phrase": "p1"},
-    {"lesson": "formula1-3", "phrase": "p2"},
     {"lesson": "formula1-4", "phrase": "p1"},
+    {"lesson": "formula1-3", "phrase": "p1"},
+    {"lesson": "formula1-5", "phrase": "p1"},
+    {"lesson": "formula1-1", "phrase": "p3"},
+    {"lesson": "formula1-2", "phrase": "p2"},
+    {"lesson": "formula1-3", "phrase": "p2"},
+    {"lesson": "formula1-5", "phrase": "p2"},
+    {"lesson": "formula1-5", "phrase": "p3"},
     {"lesson": "formula1-4", "phrase": "p2"}
   ],
   "dialogue": [
     {"lesson": "formula1-1", "question": "q1"},
     {"lesson": "formula1-1", "question": "q2"},
-    {"lesson": "formula1-5", "question": "q1"},
-    {"lesson": "formula1-5", "question": "q3"},
-    {"lesson": "formula1-3", "question": "q1"}
+    {"lesson": "formula1-4", "question": "q1"},
+    {"lesson": "formula1-3", "question": "q1"},
+    {"lesson": "formula1-5", "question": "q1"}
   ]
 }
