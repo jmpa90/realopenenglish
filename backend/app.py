@@ -309,10 +309,13 @@ def _interest_state(store, item):
 
 
 def _retryable(store, item, now):
-    """A request whose request or topic failed, at least RETRY_AFTER ago: a new report may start it again."""
+    """A request whose request or topic failed, at least RETRY_AFTER ago, or whose topic the owner approved to be
+    written again under the current rules (interest.stale): a new report may start it again."""
     if item.get("state") == "failed":
         return now - int(item.get("updated", now)) > RETRY_AFTER
     job = store.get("gen#" + item["topic"]) if item.get("topic") else None
+    if interest.stale(job):
+        return True
     return bool(job) and job.get("state") == "failed" and now - int(job.get("updated", now)) > RETRY_AFTER
 
 
@@ -357,6 +360,8 @@ def _report_interest(event, cfg, store, queue, headers, body):
         item["label"] = label
     if known:   # a request that failed more than an hour ago starts again (the worker restarts its topic too)
         item.update(created=known.get("created", now), retries=int(known.get("retries", 0)) + 1)
+        if known.get("topic") and interest.stale(store.get("gen#" + known["topic"])):
+            item["regen"] = known["topic"]   # the worker writes that topic again, without screening the text
         store.put(item)
         queue.enqueue({"key": key})
         return _resp(200, _interest_state(store, item))

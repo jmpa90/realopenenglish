@@ -350,3 +350,21 @@ class GeneratorNudge(unittest.TestCase):
         # declined stays declined
         self.store.items["req#row:chess"].update(state="declined", updated=0)
         self.assertEqual(self.call("POST", "/api/interest", {"row": "chess"})[1]["state"], "declined")
+
+    def test_a_topic_the_owner_listed_is_written_again_under_the_current_rules(self):
+        self.store.put({"pk": "req#row:beekeeping", "state": "running", "topic": "gen-beekeeping", "updated": 1})
+        self.store.put({"pk": "gen#gen-beekeeping", "topic": "gen-beekeeping", "state": "ready", "updated": int(time.time())})
+        r = self.call("POST", "/api/interest", {"row": "beekeeping"})[1]
+        self.assertEqual(r["state"], "queued")
+        self.assertEqual(self.queue.sent, [{"key": "row:beekeeping"}])
+        self.assertEqual(self.store.items["req#row:beekeeping"]["regen"], "gen-beekeeping")
+        # written under the current rules: ready, nothing queued
+        self.store.items["req#row:beekeeping"].update(state="running", topic="gen-beekeeping")
+        self.store.items["req#row:beekeeping"].pop("regen")
+        self.store.items["gen#gen-beekeeping"]["version"] = app.interest.GEN_VERSION
+        self.assertEqual(self.call("POST", "/api/interest", {"row": "beekeeping"})[1]["state"], "ready")
+        # a topic that is not listed is never written again
+        self.store.put({"pk": "req#row:chess", "state": "running", "topic": "gen-chess", "updated": 1})
+        self.store.put({"pk": "gen#gen-chess", "topic": "gen-chess", "state": "ready", "updated": 1})
+        self.assertEqual(self.call("POST", "/api/interest", {"row": "chess"})[1]["state"], "ready")
+        self.assertEqual(len(self.queue.sent), 1)

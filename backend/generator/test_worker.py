@@ -394,6 +394,61 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(len(self.notifier.sent), 1)
         self.assertIn("clave", self.notifier.sent[0][0])
 
+    def stale_topic(self, **job):
+        """A topic published under the first rules, as gen-beekeeping was, and a new report of its interest."""
+        self.store.put(dict({"pk": "gen#" + TOPIC, "state": "ready", "phase": "done", "topic": TOPIC, "interest": "huerta",
+                             "name_es": "Huerta en casa", "kind": "hobby", "row": None, "key": "huerta", "cost": 1.7,
+                             "updated": 1}, **job))
+        self.store.put({"pk": "req#huerta", "state": "queued", "regen": TOPIC, "created": 1, "updated": 1})
+        self.w.handle({"Records": [{"body": json.dumps({"key": "huerta"})}]})
+
+    def test_a_listed_topic_written_under_older_rules_is_written_again(self):
+        worker.interest.REGENERATE = frozenset({TOPIC})
+        try:
+            self.make(answer(), answer("approved", lessons=[], lexicon=[]))
+            self.stale_topic()
+            self.assertEqual(self.job()["state"], "running")
+            self.drain()
+            job = self.job()
+            self.assertEqual((job["state"], job["version"], job["regen"], job["earlier_cost"]),
+                             ("ready", worker.interest.GEN_VERSION, 1, 1.7))
+            self.assertEqual([c["effort"] for c in self.claude.calls], ["high", "medium"])   # no screening call
+            self.assertTrue(self.claude.calls[0]["user"].startswith("JOB: WRITE"))
+            self.assertEqual(self.store.items["req#huerta"]["topic"], TOPIC)
+            self.assertNotIn("regen", self.store.items["req#huerta"])
+            meta, _ = self.bucket.files[f"content/generated/{TOPIC}/meta.json"]
+            self.assertEqual((meta["version"], meta["cost_usd"], meta["calls"]), (worker.interest.GEN_VERSION, 0.5, 2))
+            self.assertFalse(worker.interest.stale(job))
+            # once written under the current rules, a new report changes nothing
+            self.make()
+            self.store.items.update({"gen#" + TOPIC: job})
+            self.store.put({"pk": "req#huerta", "state": "queued", "regen": TOPIC, "created": 1, "updated": 1})
+            self.w.handle({"Records": [{"body": json.dumps({"key": "huerta"})}]})
+            self.assertEqual((self.claude.calls, self.queue.sent, self.job()["state"]), ([], [], "ready"))
+        finally:
+            worker.interest.REGENERATE = frozenset({"gen-beekeeping"})
+
+    def test_a_regenerated_topic_that_is_not_published_leaves_the_site(self):
+        worker.interest.REGENERATE = frozenset({TOPIC})
+        try:
+            self.make(answer(), answer(), answer())    # the reviewer rewrites twice: not approved
+            self.bucket.files[f"content/generated/{TOPIC}/{TOPIC}-1.json"] = ({"old": True}, 300)
+            self.stale_topic()
+            self.drain()
+            self.assertEqual(self.job()["state"], "withdrawn")
+            self.assertNotIn(f"content/generated/{TOPIC}/{TOPIC}-1.json", self.bucket.files)
+        finally:
+            worker.interest.REGENERATE = frozenset({"gen-beekeeping"})
+
+    def test_only_listed_topics_are_written_again(self):
+        self.make()
+        self.assertEqual(worker.interest.REGENERATE, frozenset({"gen-beekeeping"}))
+        self.stale_topic()      # gen-vegetable-garden is not listed
+        self.assertEqual((self.claude.calls, self.queue.sent, self.job()["state"]), ([], [], "ready"))
+        self.assertFalse(worker.interest.stale({"state": "ready", "topic": "gen-beekeeping", "version": 2}))
+        self.assertFalse(worker.interest.stale({"state": "failed", "topic": "gen-beekeeping"}))
+        self.assertTrue(worker.interest.stale({"state": "ready", "topic": "gen-beekeeping"}))
+
     def test_withdraw_takes_the_topic_off(self):
         self.make(SCREEN_OK, answer(), answer("approved", lessons=[], lexicon=[]))
         self.report("huerta")

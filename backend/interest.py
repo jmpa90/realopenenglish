@@ -10,6 +10,7 @@ docs/lesson-generator.md explains the rules.
       block list, and anything that is about learning English itself is refused. The key is that clause
       lower case, without accents, with a plural "s" dropped; the label keeps the learner's accents.
   sign(key, *parts) / verify(key, sig, *parts): HMAC-SHA256 for the owner's withdraw link.
+  stale(job): a published generated topic the owner approved to be written again under the current rules.
 """
 import hashlib
 import hmac
@@ -100,6 +101,21 @@ def request_key(text=None, row=None):
         label = " ".join(tail) if tail else " ".join(words)
         return key, label[:MAX_CHARS + 10]
     return None, "not_an_interest"
+
+
+# The rules a generated topic is written under. Each job records the version it was written with (none: 1).
+#   1: the first rules (3 Dec 2026).
+#   2: lessons are about liking the topic or being interested in it, never a life the learner did not describe.
+# A topic published under an older version is written again only when it is listed in REGENERATE (each one is a
+# paid generation the owner approved) and a learner reports its interest; until the new set is published the old
+# one stays on the site. Topics not listed keep the version they were written with.
+GEN_VERSION = 2
+REGENERATE = frozenset({"gen-beekeeping"})
+
+
+def stale(job):
+    return (isinstance(job, dict) and job.get("state") == "ready" and job.get("topic") in REGENERATE
+            and int(job.get("version", 1)) < GEN_VERSION)
 
 
 def sign(key, *parts):
