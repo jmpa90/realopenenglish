@@ -47,3 +47,10 @@ Short log of what the owner has decided, newest last. Anything not here is still
 - **Validator:** in a `{pron}` lesson a bare both-genders form is refused in every phrase and question that is not about the person (not only in sentences that open with "I"); "special-ed" is allowed as an adjective.
 - **`tests/e2e.js` was deleted;** `tests/live_check.js` is the browser test, for the local server and for the published site.
 - **Known limit, for the owner:** the middle gate answer puts an animal "de antes" together with a living one; sessions 5 and 7 of the variant speak of the animal in the present. Splitting that answer in two would fix it.
+
+## Avatars, 4 Dec 2026, decided by the integrator under the same mandate
+
+- **Items are keepsakes only:** eight moments, the two checkpoints and the first class with the tutor leave one item each; a plain lesson, a count of days or a topic leaves nothing. The prize-like items of the set (medal, trophy, crown, graduation cap, party hat, confetti) are not used. `docs/avatars.md` has the table.
+- **All nine animals are offered from the start;** the manifest's rules that held four of them back are not applied, since nothing is ever shown locked.
+- **The animal has no name and is called "tu animal",** so it is not confused with the learner's pet and needs no gendered word.
+- **The design proposal is published for the owner at `/preview/design/`,** unlinked and `noindex`, without screenshots.

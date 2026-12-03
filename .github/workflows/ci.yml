@@ -29,7 +29,7 @@ jobs:
       # The page's own matching, hand-off and note code against the content files and the reference algorithms.
       - name: Page logic tests
         run: |
-          for f in js/logic.js js/app.js js/player.js intro/intro.js; do node --check "$f"; done
+          for f in js/logic.js js/app.js js/player.js intro/intro.js tests/live_check.js; do node --check "$f"; done
           node tests/logic.test.js
 
   deploy:
@@ -71,8 +71,21 @@ jobs:
             --content-type "text/javascript; charset=utf-8" --cache-control "no-cache"
           aws s3 cp --only-show-errors intro/intro.css "s3://$SITE_BUCKET/intro/intro.css" \
             --content-type "text/css; charset=utf-8" --cache-control "no-cache"
+          aws s3 cp --only-show-errors --recursive assets/ "s3://$SITE_BUCKET/assets/" --exclude '*' --include '*.svg' \
+            --content-type "image/svg+xml" --cache-control "public, max-age=3600"
           aws s3 cp --only-show-errors index.html "s3://$SITE_BUCKET/index.html" \
             --content-type "text/html; charset=utf-8" --cache-control "no-cache"
+          # The design mock-ups for the owner, under a path nothing links to (every page carries noindex).
+          # S3 has no directory index behind CloudFront, so the index is also stored under the key "preview/design/".
+          put() {  # extension, content type
+            aws s3 cp --only-show-errors --recursive preview/ "s3://$SITE_BUCKET/preview/" --exclude '*' --include "*.$1" \
+              --content-type "$2" --cache-control "no-cache"
+          }
+          put html "text/html; charset=utf-8"; put css "text/css; charset=utf-8"; put svg "image/svg+xml"
+          put woff2 "font/woff2"; put md "text/plain; charset=utf-8"; put txt "text/plain; charset=utf-8"
+          aws s3api put-object --bucket "$SITE_BUCKET" --key "preview/design/" --body preview/design/index.html \
+            --content-type "text/html; charset=utf-8" --cache-control "no-cache" --query ETag --output text \
+            || echo "the preview is still at /preview/design/index.html"
           aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths '/*' --query Invalidation.Id --output text
       # The invalidation takes a moment and the role cannot wait for it, so each address is retried for two minutes.
       - name: Smoke check
@@ -97,6 +110,12 @@ jobs:
           check /content/index.json '"formula1"' || fail=1
           check /content/index.json '"daily-life"' || fail=1
           check /js/app.js 'gateAns' || fail=1
+          check /js/app.js 'animalGrid' || fail=1
+          check /js/logic.js 'KEEPSAKES' || fail=1
+          check /assets/avatars/bases/cat-orange.svg '<svg' || fail=1
+          check /assets/avatars/items/held/held-vinyl.svg '<svg' || fail=1
+          check /preview/design/index.html 'noindex' || fail=1
+          check /preview/design/r/30-avatar.html 'noindex' || fail=1
           check /content/catalogue.json '"gate"' || fail=1
           check /content/lessons/pets-1.json '"variants"' || fail=1
           check /content/lessons/formula1-12.json '"id": "formula1-12"' || fail=1
