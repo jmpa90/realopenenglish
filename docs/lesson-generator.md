@@ -26,8 +26,11 @@ the worker does nothing and the page is exactly as before.
      lexicon (about 34k tokens, cached for an hour). It may decline.
    - *validate*: `tools/validate_content.py` itself (packaged, not copied) runs on a scratch copy of `content/`
      with the new topic in it (`backend/generator/checks.py`). Errors go back for repair, up to 3 rounds.
-   - *review*: a separate pass (effort medium) against the reviewer checklist. Its fixes are validated and reviewed
-     again (2 reviews at most).
+   - *review*: a separate pass (effort medium) against the reviewer checklist. The reviewer either approves, with a
+     short list of nits (exact text and its replacement, applied mechanically and validated again; a nit the
+     validator refuses is dropped), or rewrites the set, which is validated and reviewed again. **A topic is published
+     only when the validator and the reviewer both pass.** Not approved after 2 rounds, it ends as `failed-review`:
+     nothing is published and the owner gets an email.
    - *publish*: lessons and lexicon go to `content/generated/<topic>/`, the topic joins
      `content/generated/catalogue.json` (a DynamoDB lease serialises writers), the job is marked ready and the
      owner gets an email.
@@ -39,7 +42,7 @@ the worker does nothing and the page is exactly as before.
    the generic one for the sessions it has, and the generic one comes back after them. Home checks once a minute
    while open (15 times at most per visit).
 
-States of a request: `queued`, `running`, `ready`, `declined`, `failed`, `capped`, `withdrawn`. A request or job
+States of a request: `queued`, `running`, `ready`, `declined`, `failed`, `failed-review`, `capped`, `withdrawn`. A request or job
 stuck for an hour is queued again the next time a learner asks about it. A request or topic that `failed` (a call
 the API rejected, a draft still invalid after the repairs) starts again from the beginning when a learner reports
 the interest an hour or more later; `declined` (not a hobby or job, or refused) stays declined. Error messages from

@@ -204,6 +204,42 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(lesson["title_es"], "Mi huerta y yo")
         self.assertIn("p1 of session 1", self.notifier.sent[0][1])
 
+    def test_approval_with_nits_applies_them_and_publishes(self):
+        nits = [{"lesson": f"{TOPIC}-1", "find": FIXTURE["lessons"][0]["title_es"], "replace": "Mi huerta y yo"},
+                {"lesson": f"{TOPIC}-2", "find": "texto que no existe", "replace": "x"}]
+        self.make(SCREEN_OK, answer(), answer("approved", lessons=[], lexicon=[], nits=nits))
+        self.report("huerta")
+        self.drain()
+        self.assertEqual(self.job()["state"], "ready")
+        lesson, _ = self.bucket.files[f"content/generated/{TOPIC}/{TOPIC}-1.json"]
+        self.assertEqual(lesson["title_es"], "Mi huerta y yo")
+        self.assertEqual(len(self.job()["nits"]), 1)
+        self.assertIn("texto que no existe", self.job()["nits_dropped"][0])
+        self.assertIn("Retoques aplicados", self.notifier.sent[0][1])
+
+    def test_a_nit_the_validator_refuses_is_dropped_and_the_approved_set_published(self):
+        en = FIXTURE["lessons"][0]["phrases"][0]["en"]
+        nits = [{"lesson": f"{TOPIC}-1", "find": en, "replace": "He likes gardens."}]
+        self.make(SCREEN_OK, answer(), answer("approved", lessons=[], lexicon=[], nits=nits))
+        self.report("huerta")
+        self.drain()
+        lesson, _ = self.bucket.files[f"content/generated/{TOPIC}/{TOPIC}-1.json"]
+        self.assertEqual(lesson["phrases"][0]["en"], en)
+        self.assertIn("refused", self.job()["nits_dropped"][0])
+
+    def test_not_approved_after_two_reviews_is_not_published_and_the_owner_is_told(self):
+        fixed = answer(issues=["still wrong"])
+        self.make(SCREEN_OK, answer(), fixed, fixed)
+        self.report("huerta")
+        self.drain()
+        self.assertEqual(self.job()["state"], "failed-review")
+        self.assertEqual(self.bucket.files, {})
+        self.assertEqual(len(self.claude.calls), 4)
+        subject, text = self.notifier.sent[0]
+        self.assertIn("no publicado", subject)
+        self.assertIn("still wrong", text)
+        self.assertTrue(self.claude.calls[3]["user"].startswith("JOB: REVIEW (round 2 of 2)"))
+
     def test_a_refusal_keeps_the_generic_topic(self):
         self.make(SCREEN_OK, llm.Refused("refusal (None)", 0.01))
         self.report("huerta")
@@ -389,6 +425,14 @@ class Validator(unittest.TestCase):
         self.assertTrue(any("zzz" in e for e in errors), errors)
         self.assertTrue((checks.REPO / "content" / "lessons").is_dir())   # the scratch copy left the repository alone
 
+    def test_a_bare_slash_about_the_learner_is_refused(self):
+        entry = checks.catalogue_entry(TOPIC, FIXTURE["topic"])
+        bad = copy.deepcopy(FIXTURE["lessons"])
+        bad[0]["goal_es"] += " Para [aficionado/a] y aficionado/a."
+        errors = checks.validate(entry, bad, {})
+        self.assertTrue(any("aficionado/a" in e and "square brackets" in e for e in errors), errors)
+        self.assertFalse(any("[aficionado/a]" in e for e in errors), errors)
+
     def test_keywords_that_collide_with_the_catalogue_are_reported(self):
         entry = dict(checks.catalogue_entry(TOPIC, FIXTURE["topic"]), keywords=["jardin"] + FIXTURE["topic"]["keywords"])
         self.assertTrue(any("jardin" in e for e in checks.validate(entry, FIXTURE["lessons"], {})))
@@ -400,7 +444,7 @@ class Prompt(unittest.TestCase):
         a, b = prompts.system_prefix(r), prompts.system_prefix(dict(reversed(list(r.items()))))
         self.assertEqual(a, b)
         for part in ("<authors_brief>", "### 4.4 Grammar by session", "<example_lessons>", "<shared_lexicon>",
-                     "# When to decline", "# The review checklist", "# Answer format", "### 7.5 The generic topic"):
+                     "# When to decline", "# The review checklist", "# Answer format", "[aficionado/a]", "bacán", "buy honey", "### 7.5 The generic topic"):
             self.assertIn(part, a)
         self.assertGreater(len(a), 80000)
 
