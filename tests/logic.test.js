@@ -163,20 +163,60 @@ test('slots: reserved slots, él o ella, o/a endings', () => {
   assert.deepStrictEqual(words.p2.map(w => w.en), ["She's"]);
   assert.deepStrictEqual(words.p5.map(w => w.en), ['Her']);
 });
+test('an animal spoken of in the past is never read as one the learner has', () => {
+  const gone = ['me gustan los gatos, mi gato se murió el año pasado', 'tenía un perro', 'mi gatita falleció', 'Mi gata se llamaba Luna', 'se murió mi perrito hace poco',
+    'ya no tengo a mi gato', 'tuve una gata muchos años', 'mi perro ya no está', 'perdí a mi perro en marzo', 'los gatos son lo mejor, el mío falleció', 'mi gato era muy lindo'];
+  for (const t of gone) {
+    assert.strictEqual(YE.gateFromAbout('pets', t), 'gone', t);
+    const f = YE.aboutFacts(t), pre = YE.prefillSlots(lesson('pets-1'), t, {});
+    assert.deepStrictEqual([f.pet, f.petname, pre.pet, pre.petname], [null, '', undefined, undefined], t);
+  }
+  // an animal they have today is still read, also next to one from before or to a person who died
+  for (const [t, es, name] of [['tenía un perro, ahora tengo una gata que se llama Luna', 'una gata', 'Luna'], ['mi perro Toby murió, ahora tengo una gata', 'una gata', ''],
+    ['mi abuelo murió y tengo un gato', 'un gato', ''], ['mi perra se llama Kira', 'una perra', 'Kira']]) {
+    const f = YE.aboutFacts(t);
+    assert.deepStrictEqual([YE.gateFromAbout('pets', t), f.pet.es, f.petname], ['yes', es, name], t);
+  }
+  // nothing about an animal of theirs: the question is asked
+  for (const t of ['me gustan los gatos. mi abuelo murió hace poco', 'nunca tuve mascota', 'no tengo un gato pero me gustan', 'me gustan los gatos aunque no tengo ninguno', 'amo a los animales'])
+    assert.strictEqual(YE.gateFromAbout('pets', t), '', t);
+  assert.strictEqual(YE.gateFromAbout('formula1', 'mi gato se murió'), '');
+});
+test('the generic topic speaks of liking and following, never of doing; Spanish and English say the same', () => {
+  const rows = interests.rows, said = [];
+  for (const k of [1, 2, 3]) {
+    const l = YE.lessonFor(lesson('my-interest-' + k), 'she');
+    assert.ok(!/\{do\}|\{doinf\}/.test(JSON.stringify(l)), 'my-interest-' + k + ' does not use {do}');
+    assert.ok(!/lo haces|hacerlo/.test(JSON.stringify(l)), 'my-interest-' + k + ' does not ask when they do it');
+    for (const id of ['cats', 'dogs', 'animals', 'beekeeping', 'fishing']) {
+      const tv = {}; for (const s of l.slots) tv[s.id] = YE.optKey(s.options[0]);
+      const V = YE.valuesFor(l, tv, { name: 'Ana', row: rows.find(r => r.id === id) });
+      for (const p of l.phrases.concat(l.dialogue)) { const f = YE.fillItem(p, V, l); assert.ok(f.ok, f.en); said.push(f.en + ' = ' + f.es); }
+    }
+  }
+  const all = said.join(' | ');
+  for (const t of ['I like cats. = Me gustan los gatos.', 'I like cats a lot. = Me gustan mucho los gatos.', 'Do you like dogs? = ¿Te gustan los perros?', 'I love animals very much. = Me encantan los animales.',
+    'I like beekeeping. = Me gusta la apicultura.', 'I watch videos about beekeeping. = Veo videos sobre la apicultura.', "I don't get bored with cats. = No me aburro con los gatos.",
+    'I think about fishing every day. = Pienso en la pesca todos los días.', 'I can talk about cats all day. = Puedo hablar sobre los gatos todo el día.']) assert.ok(all.includes(t), t + ' in ' + all.slice(0, 1500));
+  for (const t of ['gusta los', 'gusta las', 'encanta los', 'ver gatos', 'Crío abejas', 'keep bees', 'Voy de pesca', 'see cats']) assert.ok(!all.includes(t), t);
+  // the pets variant for an animal that is not the learner's: natural English
+  const loved = YE.lessonFor(lesson('pets-1'), 'she', 'loved');
+  assert.ok(!/love \{pet\} a lot/.test(JSON.stringify(loved)));
+});
 test('a topic gate: variant wordings and options that share their English', () => {
   const p1 = lesson('pets-1'), own = YE.lessonFor(p1, 'he'), loved = YE.lessonFor(p1, 'he', 'loved');
-  assert.strictEqual(own.phrases[1].en, 'I have {pet}.'); assert.strictEqual(loved.phrases[1].en, 'I love {pet} a lot.');
+  assert.strictEqual(own.phrases[1].en, 'I have {pet}.'); assert.strictEqual(loved.phrases[1].en, 'My favorite animal is {pet}.');
   assert.strictEqual(loved.phrases[0].en, own.phrases[0].en, 'a phrase the variant does not name stays');
   assert.strictEqual(loved.phrases.length, 5); assert.strictEqual(loved.dialogue.length, 3);
   assert.ok(p1.variants && p1.phrases[1].en === 'I have {pet}.', 'the file is not changed');
   assert.strictEqual(YE.lessonFor(p1, 'he', 'nothing').phrases[1].en, 'I have {pet}.', 'an unknown answer is the topic as it is');
-  for (const [l, k, es] of [[own, 'a cat', 'Tengo un gato.'], [own, 'a female cat', 'Tengo una gata.'], [loved, 'a female dog', 'Quiero mucho a una perra.']]) {
+  for (const [l, k, es] of [[own, 'a cat', 'Tengo un gato.'], [own, 'a female cat', 'Tengo una gata.'], [loved, 'a female dog', 'Mi animal favorito es una perra.']]) {
     const f = YE.fillItem(l.phrases[1], YE.valuesFor(l, { pet: k }, {}), l);
     assert.strictEqual(f.es, es); assert.ok(/ a (cat|dog)/.test(f.en) && f.ok, f.en);
   }
   const gate = cat.topics.find(t => t.id === 'pets').gate, rows = JSON.parse(fs.readFileSync(path.join(root, 'content', 'interests.json'), 'utf8')).rows;
-  assert.deepStrictEqual(gate.options.map(o => o.id), ['yes', 'loved', 'no']);
-  for (const r of gate.options[2].route.rows) assert.ok(rows.some(x => x.id === r.row), r.row);
+  assert.deepStrictEqual(gate.options.map(o => o.id), ['yes', 'loved', 'gone', 'no']);
+  for (const o of gate.options.slice(2)) for (const r of o.route.rows) assert.ok(rows.some(x => x.id === r.row), r.row);
   // nobody without a pet is made to say they have one, or that they will adopt
   for (let k = 1; k <= 11; k++) if (k !== 6) {
     const l = YE.lessonFor(lesson('pets-' + k), 'she', 'loved'), said = l.phrases.filter(p => !p.en.endsWith('?')).map(p => p.en).join(' | ');
@@ -307,7 +347,7 @@ test('the animal and its keepsakes: read from what was lived, files exist, older
   assert.strictEqual(u.avatar, null);
   assert.deepStrictEqual(YE.keepsakesOf(u), []);
   assert.deepStrictEqual(YE.avatarLayers(u, 'cat-orange'), ['items/background/bg-cream.svg', 'bases/cat-orange.svg']);
-  assert.strictEqual(YE.avatarLabel(u, 'cat-orange'), 'Gato naranjo');
+  assert.strictEqual(YE.avatarLabel(u, 'cat-orange'), 'Gato naranja');
   // a profile from before the animals: its moments, checkpoint and tutor class are already keepsakes
   u.ms.caught_word = { d: '2026-12-02', w: 'En la radio' }; u.ms.said_it = { d: '2026-12-01' }; u.ms.by_accident = { d: '2026-12-05' };
   u.cp[6] = { d: '2026-12-04', heard: 5, of: 6, recall: 4 };
@@ -320,10 +360,10 @@ test('the animal and its keepsakes: read from what was lived, files exist, older
   m.avatar = { b: 'dog-quiltro', w: {} };
   assert.deepStrictEqual(YE.wornItems(m), { background: 'bg-night', head: 'head-headphones', held: 'held-book' });
   assert.deepStrictEqual(YE.avatarLayers(m, 'dog-quiltro'), ['items/background/bg-night.svg', 'bases/dog-quiltro.svg', 'items/head/head-headphones.svg', 'items/held/held-book.svg', 'bases/dog-quiltro.paw.svg']);
-  assert.strictEqual(YE.avatarLabel(m, 'dog-quiltro'), 'Quiltro con audífonos y libro, sobre un fondo de noche estrellada');
+  assert.strictEqual(YE.avatarLabel(m, 'dog-quiltro'), 'Perro mestizo con audífonos y libro, sobre un fondo de noche estrellada');
   m.avatar.w = { held: 'held-vinyl', head: '', background: 'bg-library' };   // a choice, nothing, and an item not lived
   assert.deepStrictEqual(YE.wornItems(m), { held: 'held-vinyl' });
-  assert.strictEqual(YE.avatarLabel(m, 'dog-quiltro'), 'Quiltro con disco de vinilo');
+  assert.strictEqual(YE.avatarLabel(m, 'dog-quiltro'), 'Perro mestizo con disco de vinilo');
   assert.deepStrictEqual(YE.avatarLayers(m, 'dog-quiltro', YE.KEEPSAKES[0]), ['items/background/bg-cream.svg', 'bases/dog-quiltro.svg', 'items/held/held-hello.svg', 'bases/dog-quiltro.paw.svg']);
   // what is stored is cleaned on the way in, and survives a round trip
   const back = YE.migrate(JSON.parse(JSON.stringify(m))).profile;
