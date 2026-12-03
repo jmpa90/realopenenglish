@@ -3,8 +3,9 @@
 Free, AI-assisted, highly personalised English learning site.
 
 Current state: proof of concept, version 2. One page in plain JavaScript with no build step, working name
-"Ya Entendí" (`docs/decisions.md`). It runs the format 2 lessons in `content/`: first run with the three doors,
-the lesson player, the ChatGPT hand-off and its note, the daily log, milestones and the learner's own progress.
+"Ya Entendí" (`docs/decisions.md`). It runs the format 2 lessons in `content/`: a three-screen first run that goes
+straight into the first class, the lesson player, the optional spoken class with ChatGPT (explained first, two
+taps to come back), the daily log, milestones and the learner's own progress.
 
 ## Layout
 
@@ -24,6 +25,11 @@ the lesson player, the ChatGPT hand-off and its note, the daily log, milestones 
   which lessons exist; a lesson merged to `main` is live a few minutes later.
 
 ## Status (3 Dec 2026)
+
+Two simulated learners walked the site and their 52 findings were worked through (`docs/learner-walk-fixes.md`:
+43 fixed, 4 partly, 5 not). This is the version for the first two real learners. Not verified by anything but a
+real phone and a real ChatGPT account: the voices, the microphone, and whether ChatGPT's page and app take the
+hand-off text from the link.
 
 Live at https://d1r7cqnu0knji5.cloudfront.net (stack `realopenenglish-site`, `us-east-2`). Page, API, table and secrets are deployed and answer. Google sign-in is
 still off: the two Google parameters in SSM do not exist yet. Until then the site runs in guest mode: the main

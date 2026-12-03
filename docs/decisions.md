@@ -54,3 +54,23 @@ Short log of what the owner has decided, newest last. Anything not here is still
 - **All nine animals are offered from the start;** the manifest's rules that held four of them back are not applied, since nothing is ever shown locked.
 - **The animal has no name and is called "tu animal",** so it is not confused with the learner's pet and needs no gendered word.
 - **The design proposal is published for the owner at `/preview/design/`,** unlinked and `noindex`, without screenshots.
+
+## Learner walk, 3 Dec 2026 (night), decided by the coordinator and the fixer under the same mandate
+
+Two simulated learners walked the live site; `docs/learner-walk-fixes.md` has every item.
+
+- **First run is three screens:** name, "cuéntame qué te gusta" (or the list), the topics; then the first class starts at once. At most four screens before the first English phrase.
+- **Everything else is asked where it is first needed:** the sound when the first phrase plays; the microphone when the learner first chooses it; "¿solo o sola?" right before the first screen that needs it (the home card is gone); each "cuéntame de ti" question right before the first phrase that uses its answer; the animal, the starting point and tomorrow's hour after the first class.
+- **A learner who was not asked their starting point gets the gentlest start** (three phrases, no "inténtalo primero").
+- **What the learner wrote is read and confirmed in one tap** ("Tu gata se llama Luna, ¿cierto?"): a pet they say they have, its name, a team or other proper name among the options, what they say they like. Only plain statements; "No, quiero cambiarlo" brings the questions back. "una gata" is "ella" and "un gato" is "él" without asking.
+- **The phone's back button means "the screen before"** and never leaves the site mid-flow; first-run answers and the place in a class are kept on the phone at every step, and a reload resumes.
+- **The spoken class is explained before any button:** what ChatGPT is, that it is another company's application and needs an account there, that a free account may limit voice and we could not confirm it. "Hoy prefiero seguir solo aquí" has the same weight and ends the matter for that class.
+- **The way back from the tutor is two taps;** bringing the tutor's summary is the optional second way.
+- **Nobody grades the learner, so nothing is a count:** no "2 de 3 frases", no "Entendiste 12 de 12", on the page, in the intro animation or in what the tutor is told. The page says which phrases come back in the next review.
+- **The tutor's note is called "resumen"** ("RESUMEN DE CLASE"); the old name is still read.
+- **Hand-off text:** meanings, the learner's own words, facts, tone and the class shape; limit 2,900 characters (`docs/content-spec.md`, section 6).
+- **The class keeps the length the learner chose:** asking for the two extra phrases twice no longer switches them to five; it only offers "Sí" first.
+- **The last screens of a class show one thing at a time,** each with a way on.
+- **Pets gate, middle answer:** not split into "alive" and "from before" (it would need a third wording of twelve lessons). Its label now reads "No es mío, o ya no está conmigo, pero hay un animal que quiero mucho", which is true for both, as the variant's phrases are.
+- **"Tú" or "usted"** is a setting under "Sobre mí" for the tutor only; the page itself stays in "tú".
+- **The intro animation plays once, at 0.6 of its drawn speed,** and the landing's button is above it.
