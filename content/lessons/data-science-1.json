@@ -12,6 +12,9 @@
       {"en": "a data scientist", "es": "científico/a de datos", "say": "a DEI-ta SAI-en-tist"},
       {"en": "a data analyst", "es": "analista de datos", "say": "a DEI-ta A-na-list"},
       {"en": "a data engineer", "es": "ingeniero/a de datos", "say": "a DEI-ta en-yi-NIR"},
+      {"en": "an ML engineer", "es": "ingeniero/a de machine learning", "say": "an em-EL en-yi-NIR"},
+      {"en": "a BI analyst", "es": "analista de BI", "say": "a bi-AI A-na-list"},
+      {"en": "a statistician", "es": "estadístico/a", "say": "a sta-tis-TI-shan"},
       {"en": "a student", "es": "estudiante", "say": "a STU-dent"}
     ]},
     {"id": "tool", "type": "choice", "ask_es": "¿Qué herramienta usas más?", "other": true, "options": [
@@ -27,13 +30,16 @@
       {"en": "write code", "es": "escribo código", "say": "rait koud"},
       {"en": "clean data", "es": "limpio datos", "say": "kliin DEI-ta"},
       {"en": "build models", "es": "construyo modelos", "say": "bild MA-dels"},
+      {"en": "build dashboards", "es": "hago dashboards", "say": "bild DASH-bords"},
+      {"en": "write queries", "es": "escribo consultas", "say": "rait KUI-ris"},
       {"en": "write reports", "es": "escribo informes", "say": "rait ri-PORTS"}
     ]},
     {"id": "like", "type": "choice", "ask_es": "¿Qué te gusta más?", "options": [
       {"en": "my job", "es": "mi trabajo", "say": "mai yab"},
       {"en": "my team", "es": "mi equipo", "say": "mai tiim"},
       {"en": "statistics", "es": "la estadística", "say": "sta-TIS-tiks"},
-      {"en": "programming", "es": "la programación", "say": "PROU-gra-ming"}
+      {"en": "programming", "es": "la programación", "say": "PROU-gra-ming"},
+      {"en": "machine learning", "es": "el machine learning", "say": "ma-SHIIN LER-ning"}
     ]}
   ],
   "phrases": [
@@ -46,7 +52,7 @@
   "words": [
     {"en": "I work", "es": "trabajo", "say": "ai uerk"},
     {"en": "with", "es": "con", "say": "uiz"},
-    {"en": "data", "es": "datos", "say": "DEI-ta"},
+    {"en": "data", "es": "datos", "say": "DEI-ta", "note_es": "Se dice igual para un dato o para muchos. La primera a suena «ei»."},
     {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
     {"en": "I use", "es": "uso", "say": "ai ius"},
     {"en": "every week", "es": "todas las semanas", "say": "EV-ri uiik"},
@@ -55,7 +61,7 @@
   "tip": {
     "id": "a-with-jobs",
     "title_es": "La profesión lleva una «a» adelante",
-    "text_es": "En español decimos «Soy analista», sin nada antes. En inglés, la profesión u ocupación lleva «a» adelante: «I'm a data analyst», «I'm a student». Sin esa «a» la frase suena incompleta.",
+    "text_es": "En español decimos «Soy analista», sin nada antes. En inglés, la profesión u ocupación lleva «a» adelante: «I'm a data analyst», «I'm a student». Sin esa «a» la frase suena incompleta. Si lo que sigue empieza con sonido de vocal, se usa «an»: «an ML engineer».",
     "phrases": ["p2"]
   },
   "sound": {

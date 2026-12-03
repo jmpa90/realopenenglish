@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "data-science-12",
+  "topic": "data-science",
+  "lesson": 12,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Mi semana de trabajo",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 7 a 11 y a contar tu semana de trabajo en un minuto.",
+  "review": [
+    {"lesson": "data-science-8", "phrase": "p2"},
+    {"lesson": "data-science-8", "phrase": "p1"},
+    {"lesson": "data-science-9", "phrase": "p1"},
+    {"lesson": "data-science-9", "phrase": "p3"},
+    {"lesson": "data-science-10", "phrase": "p2"},
+    {"lesson": "data-science-11", "phrase": "p2"},
+    {"lesson": "data-science-7", "phrase": "p1"},
+    {"lesson": "data-science-7", "phrase": "p2"},
+    {"lesson": "data-science-9", "phrase": "p2"},
+    {"lesson": "data-science-10", "phrase": "p1"},
+    {"lesson": "data-science-11", "phrase": "p1"},
+    {"lesson": "data-science-11", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"lesson": "data-science-8", "question": "q1"},
+    {"lesson": "data-science-9", "question": "q1"},
+    {"lesson": "data-science-10", "question": "q2"},
+    {"lesson": "data-science-11", "question": "q1"},
+    {"lesson": "data-science-7", "question": "q2"}
+  ]
+}
