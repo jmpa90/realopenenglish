@@ -5,10 +5,10 @@
   "lesson": 5,
   "kind": "lesson",
   "level": "a0",
-  "title_es": "Con quién veo las carreras",
-  "goal_es": "Vas a poder hablar de la persona con la que ves o comentas las carreras: quién es, cómo es y cuál es su equipo.",
+  "title_es": "Con quién hablo de las carreras",
+  "goal_es": "Vas a poder hablar de la persona con la que comentas las carreras: quién es, cómo es y cuál es su equipo.",
   "slots": [
-    {"id": "buddy", "type": "name", "ask_es": "¿Con quién ves o comentas las carreras?", "placeholder_es": "Escribe su nombre"},
+    {"id": "buddy", "type": "name", "ask_es": "¿Con quién hablas de las carreras?", "placeholder_es": "Escribe su nombre", "max": 15},
     {"id": "relation", "type": "choice", "ask_es": "¿Quién es para ti?", "options": [
       {"en": "dad", "es": "papá", "say": "dad"},
       {"en": "mom", "es": "mamá", "say": "mam"},
@@ -38,17 +38,18 @@
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "I watch the races with {buddy}.", "es": "Veo las carreras con {buddy}.", "say": "ai uach de REI-sis uiz {buddy}"},
+    {"id": "p1", "en": "I talk about the races with {buddy}.", "es": "Hablo de las carreras con {buddy}.", "say": "ai tok a-BAUT de REI-sis uiz {buddy}"},
     {"id": "p2", "en": "{pron} my {relation}.", "es": "{pron} es mi {relation}.", "say": "{pron} mai {relation}"},
     {"id": "p3", "en": "{pron} a big fan.", "es": "{pron} es muy fanático/a.", "say": "{pron} a big fan"},
     {"id": "p4", "en": "{pron} {trait}.", "es": "{pron} es {trait}.", "say": "{pron} {trait}"},
     {"id": "p5", "en": "{poss} favorite team is {buddyteam}.", "es": "Su equipo favorito es {buddyteam}.", "say": "{poss} FEI-vrit tiim is {buddyteam}"}
   ],
   "words": [
+    {"en": "talk about", "es": "hablar de", "say": "tok a-BAUT", "note_es": "La l de talk no se dice: suena «tok»."},
     {"en": "with", "es": "con", "say": "uiz"},
     {"en": "He's", "es": "él es, él está", "say": "jis", "note_es": "Es la forma corta de He is."},
     {"en": "She's", "es": "ella es, ella está", "say": "shis", "note_es": "Es la forma corta de She is."},
-    {"en": "a big fan", "es": "muy fanático/a", "say": "a big fan"},
+    {"en": "a big fan", "es": "muy fanático, muy fanática", "say": "a big fan"},
     {"en": "His", "es": "su (de él)", "say": "jis"},
     {"en": "Her", "es": "su (de ella)", "say": "jer"}
   ],
@@ -65,8 +66,8 @@
     "words": [{"en": "He's", "say": "jis"}, {"en": "Her", "say": "jer"}]
   },
   "hunt": [
-    {"en": "fan", "es": "fanático, hincha", "say": "fan"},
-    {"en": "big", "es": "grande", "say": "big"},
+    {"en": "fans", "es": "fanáticos, hinchas", "say": "fans"},
+    {"en": "big fan", "es": "muy fanático", "say": "big fan"},
     {"en": "lights out", "es": "se apagan las luces: parte la carrera", "say": "laits aut", "heard": true}
   ],
   "exercises": [
@@ -78,12 +79,13 @@
     {"type": "order_words", "phrase": "p1"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "Who do you watch the races with?", "es": "¿Con quién ves las carreras?", "say": "ju du iu uach de REI-sis uiz", "answer": "p1", "keywords": ["watch", "with"]},
+    {"id": "q1", "en": "Who do you talk about races with?", "es": "¿Con quién hablas de las carreras?", "say": "ju du iu tok a-BAUT REI-sis uiz", "answer": "p1", "keywords": ["talk", "with"]},
     {"id": "q2", "en": "Who is {buddy}?", "es": "¿Quién es {buddy}?", "say": "ju is {buddy}", "answer": "p2", "keywords": ["my"]},
-    {"id": "q3", "en": "Is {buddy} a fan?", "es": "¿{buddy} es fanático/a?", "say": "is {buddy} a fan", "answer": "p3", "keywords": ["fan", "big"]}
+    {"id": "q3", "en": "Is {buddy} a fan too?", "es": "¿{buddy} también es fanático/a?", "say": "is {buddy} a fan tu", "answer": "p3", "keywords": ["fan", "big"]}
   ],
   "review": [
     {"lesson": "formula1-1", "phrase": "p2"},
-    {"lesson": "formula1-1", "phrase": "p4"}
+    {"lesson": "formula1-4", "phrase": "p1"},
+    {"lesson": "formula1-4", "phrase": "p3"}
   ]
 }
