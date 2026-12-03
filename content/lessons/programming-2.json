@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "id": "programming-2",
+  "topic": "programming",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo bueno y lo difícil de mi trabajo",
+  "goal_es": "Vas a poder decir qué no te gusta de tu trabajo, cómo es, que no es fácil y que tu código nunca es perfecto.",
+  "slots": [
+    {"id": "dislike", "type": "choice", "ask_es": "¿Qué no te gusta de tu trabajo?", "options": [
+      {"en": "meetings", "es": "las reuniones", "say": "MII-tings"},
+      {"en": "bugs", "es": "los errores", "say": "bags"},
+      {"en": "tight deadlines", "es": "los plazos cortos", "say": "tait DED-lains"},
+      {"en": "last-minute changes", "es": "los cambios de última hora", "say": "last-MI-nit CHEIN-yis"},
+      {"en": "slow computers", "es": "los computadores lentos", "say": "slou kom-PIU-ters"},
+      {"en": "Mondays", "es": "los lunes", "say": "MAN-deis"}
+    ]},
+    {"id": "how", "type": "choice", "ask_es": "¿Cómo es tu trabajo?", "options": [
+      {"en": "fun", "es": "entretenido", "say": "fan"},
+      {"en": "interesting", "es": "interesante", "say": "IN-tres-ting"},
+      {"en": "creative", "es": "creativo", "say": "kri-EI-tiv"},
+      {"en": "challenging", "es": "desafiante", "say": "CHA-len-ying"},
+      {"en": "stressful", "es": "estresante", "say": "STRES-ful"}
+    ]},
+    {"id": "tech", "type": "choice", "ask_es": "¿Con qué tecnología trabajas más?", "other": true, "options": [
+      {"en": "JavaScript", "es": "JavaScript", "say": "YA-va-skript"},
+      {"en": "Python", "es": "Python", "say": "PAI-zan"},
+      {"en": "Java", "es": "Java", "say": "YA-va"},
+      {"en": "C Sharp", "es": "C Sharp", "say": "sii sharp"},
+      {"en": "PHP", "es": "PHP", "say": "pi-eich-PI"},
+      {"en": "SQL", "es": "SQL", "say": "es-kiu-EL"},
+      {"en": "Linux", "es": "Linux", "say": "LI-naks"},
+      {"en": "AWS", "es": "AWS", "say": "ei-da-bol-iu-ES"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I don't like {dislike}.", "es": "No me gustan {dislike}.", "say": "ai dount laik {dislike}"},
+    {"id": "p2", "en": "My job is {how}.", "es": "Mi trabajo es {how}.", "say": "mai yab is {how}"},
+    {"id": "p3", "en": "It's not easy.", "es": "No es fácil.", "say": "its nat II-si"},
+    {"id": "p4", "en": "My code is never perfect.", "es": "Mi código nunca es perfecto.", "say": "mai koud is NE-ver PER-fekt"},
+    {"id": "p5", "en": "I work with {tech} every day.", "es": "Trabajo con {tech} todos los días.", "say": "ai uerk uiz {tech} EV-ri dei"}
+  ],
+  "words": [
+    {"en": "I don't like", "es": "no me gusta, no me gustan", "say": "ai dount laik", "note_es": "I like es «me gusta». Con don't en el medio pasa a «no me gusta»."},
+    {"en": "My job is", "es": "mi trabajo es", "say": "mai yab is", "note_es": "My es «mi», job es «trabajo» o «empleo», is es «es»."},
+    {"en": "It's", "es": "es, está", "say": "its", "note_es": "Forma corta de It is. En inglés no se puede omitir."},
+    {"en": "not easy", "es": "no fácil", "say": "nat II-si", "note_es": "Not es «no» y easy es «fácil»."},
+    {"en": "code", "es": "código", "say": "koud"},
+    {"en": "never", "es": "nunca", "say": "NE-ver"},
+    {"en": "perfect", "es": "perfecto", "say": "PER-fekt"}
+  ],
+  "tip": {
+    "id": "its",
+    "title_es": "It's no se puede omitir",
+    "text_es": "En español decimos «No es fácil» y no hace falta decir qué cosa. En inglés la frase necesita siempre un «It's» adelante: «It's not easy». It's es la forma corta de It is. Para negar se agrega not justo después: «It's not easy».",
+    "phrases": ["p3"]
+  },
+  "sound": {
+    "id": "o-a",
+    "title_es": "La o de job y not suena casi «a»",
+    "text_es": "En el inglés de Estados Unidos, la o de job y de not no suena como la o del español. Se abre más la boca y suena casi como una «a»: job se dice «yab» y not se dice «nat».",
+    "words": [{"en": "job", "say": "yab"}, {"en": "not", "say": "nat"}]
+  },
+  "hunt": [
+    {"en": "code", "es": "código", "say": "koud"},
+    {"en": "job", "es": "trabajo, empleo", "say": "yab"},
+    {"en": "never", "es": "nunca", "say": "NE-ver"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "job", "options": ["job", "never", "with"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "never", "options": ["never", "job", "with"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What's your job like?", "es": "¿Cómo es tu trabajo?", "say": "uats ior yab laik", "answer": "p2", "keywords": ["job"]},
+    {"id": "q2", "en": "Is it easy?", "es": "¿Es fácil?", "say": "is it II-si", "answer": "p3", "keywords": ["not", "easy"]},
+    {"id": "q3", "en": "Is your code perfect?", "es": "¿Tu código es perfecto?", "say": "is ior koud PER-fekt", "answer": "p4", "keywords": ["never", "perfect"]}
+  ],
+  "review": [
+    {"lesson": "programming-1", "phrase": "p1"},
+    {"lesson": "programming-1", "phrase": "p2"}
+  ]
+}

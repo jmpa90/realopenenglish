@@ -1,0 +1,97 @@
+{
+  "format": 2,
+  "id": "data-science-7",
+  "topic": "data-science",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Reuniones, equipo y lugar de trabajo",
+  "goal_es": "Vas a poder decir qué día y a qué hora tienes reunión, cuántas personas hay en tu equipo y dónde trabajas, y preguntar cuándo es la reunión.",
+  "slots": [
+    {"id": "meetday", "type": "choice", "ask_es": "¿Cuándo tienes tu reunión de equipo?", "options": [
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "every morning", "es": "todas las mañanas", "say": "EV-ri MOR-ning"},
+      {"en": "on Mondays", "es": "los lunes", "say": "on MAN-deis"},
+      {"en": "on Tuesdays", "es": "los martes", "say": "on TUS-deis"},
+      {"en": "on Wednesdays", "es": "los miércoles", "say": "on UENS-deis"},
+      {"en": "on Thursdays", "es": "los jueves", "say": "on ZERS-deis"},
+      {"en": "on Fridays", "es": "los viernes", "say": "on FRAI-deis"}
+    ]},
+    {"id": "teamsize", "type": "choice", "ask_es": "¿Cuántas personas hay en tu equipo, contigo?", "options": [
+      {"en": "two", "es": "dos", "say": "tu"},
+      {"en": "three", "es": "tres", "say": "zrii"},
+      {"en": "four", "es": "cuatro", "say": "for"},
+      {"en": "five", "es": "cinco", "say": "faiv"},
+      {"en": "six", "es": "seis", "say": "siks"},
+      {"en": "seven", "es": "siete", "say": "SE-ven"},
+      {"en": "about ten", "es": "unas diez", "say": "a-BAUT ten"},
+      {"en": "about twenty", "es": "unas veinte", "say": "a-BAUT TUEN-ti"}
+    ]},
+    {"id": "time", "type": "choice", "ask_es": "¿A qué hora es esa reunión? Elige la más cercana", "options": [
+      {"en": "at nine", "es": "a las nueve", "say": "at nain"},
+      {"en": "at nine thirty", "es": "a las nueve y media", "say": "at nain ZER-ti"},
+      {"en": "at ten", "es": "a las diez", "say": "at ten"},
+      {"en": "at eleven", "es": "a las once", "say": "at i-LE-ven"},
+      {"en": "at twelve", "es": "a las doce", "say": "at tuelv"},
+      {"en": "at two", "es": "a las dos", "say": "at tu"},
+      {"en": "at three", "es": "a las tres", "say": "at zrii"},
+      {"en": "at four", "es": "a las cuatro", "say": "at for"}
+    ]},
+    {"id": "place", "type": "choice", "ask_es": "¿Dónde trabajas la mayoría de los días?", "options": [
+      {"en": "at the office", "es": "en la oficina", "say": "at de O-fis"},
+      {"en": "from home", "es": "desde la casa", "say": "from joum"},
+      {"en": "at the university", "es": "en la universidad", "say": "at de iu-ni-VER-si-ti"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I have a meeting {meetday}.", "es": "Tengo reunión {meetday}.", "say": "ai jav a MII-ting {meetday}"},
+    {"id": "p2", "en": "There are {teamsize} people on my team.", "es": "En mi equipo hay {teamsize} personas.", "say": "der ar {teamsize} PII-pol on mai tiim"},
+    {"id": "p3", "en": "My meeting is {time}.", "es": "Mi reunión es {time}.", "say": "mai MII-ting is {time}"},
+    {"id": "p4", "en": "I work {place} most days.", "es": "La mayoría de los días trabajo {place}.", "say": "ai uerk {place} moust deis"},
+    {"id": "p5", "en": "When is the meeting?", "es": "¿Cuándo es la reunión?", "say": "uen is de MII-ting"}
+  ],
+  "words": [
+    {"en": "I have", "es": "tengo", "say": "ai jav"},
+    {"en": "a meeting", "es": "una reunión", "say": "a MII-ting"},
+    {"en": "There are", "es": "hay", "say": "der ar", "note_es": "Para varias personas o cosas. Para una sola se dice There's."},
+    {"en": "people", "es": "personas, gente", "say": "PII-pol"},
+    {"en": "on my team", "es": "en mi equipo", "say": "on mai tiim", "note_es": "Con team se dice on, no in."},
+    {"en": "most days", "es": "la mayoría de los días", "say": "moust deis"},
+    {"en": "When is", "es": "¿cuándo es…?", "say": "uen is"}
+  ],
+  "tip": {
+    "id": "there-are",
+    "title_es": "«Hay» se dice There are",
+    "text_es": "En español «hay» sirve para una cosa o para muchas. En inglés cambia: «There are five people» cuando son varias, y «There's one person» cuando es una sola. Después de «There are» va el número y luego la cosa.",
+    "phrases": ["p2"]
+  },
+  "sound": {
+    "id": "th-d",
+    "title_es": "La th de there y the",
+    "text_es": "La th de there y de the suena parecido a la d de «nada»: suave, con la punta de la lengua tocando apenas los dientes de arriba. There suena «der» y the suena «de». No es una t ni una d fuerte.",
+    "words": [{"en": "there", "say": "der"}, {"en": "the", "say": "de"}]
+  },
+  "hunt": [
+    {"en": "meeting", "es": "reunión", "say": "MII-ting"},
+    {"en": "people", "es": "personas, gente", "say": "PII-pol"},
+    {"en": "office", "es": "oficina", "say": "O-fis"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "people", "options": ["people", "meeting", "days"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When do you have a meeting?", "es": "¿Cuándo tienes reunión?", "say": "uen du iu jav a MII-ting", "answer": "p1", "keywords": ["have", "meeting"]},
+    {"id": "q2", "en": "What time is your meeting?", "es": "¿A qué hora es tu reunión?", "say": "uat taim is ior MII-ting", "answer": "p3", "keywords": ["meeting"]},
+    {"id": "q3", "en": "How many people are on your team?", "es": "¿Cuántas personas hay en tu equipo?", "say": "jau ME-ni PII-pol ar on ior tiim", "answer": "p2", "keywords": ["people", "team"]}
+  ],
+  "review": [
+    {"lesson": "data-science-5", "phrase": "p2"},
+    {"lesson": "data-science-4", "phrase": "p1"},
+    {"lesson": "data-science-2", "phrase": "p3"}
+  ]
+}

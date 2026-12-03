@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "data-science-8",
+  "topic": "data-science",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo estuvo mi semana",
+  "goal_es": "Vas a poder contar cómo estuvo tu semana de trabajo, cómo estuviste tú y cómo fue tu última reunión, y preguntarle a alguien por su semana.",
+  "slots": [
+    {"id": "feel", "type": "choice", "ask_es": "¿Cómo estuviste la semana pasada?", "options": [
+      {"en": "busy", "es": "ocupado/a", "say": "BI-si"},
+      {"en": "tired", "es": "cansado/a", "say": "TAI-erd"},
+      {"en": "happy", "es": "contento/a", "say": "JA-pi"},
+      {"en": "relaxed", "es": "relajado/a", "say": "ri-LAKST"},
+      {"en": "worried", "es": "preocupado/a", "say": "UER-id"},
+      {"en": "sick", "es": "enfermo/a", "say": "sik"},
+      {"en": "on vacation", "es": "de vacaciones", "say": "on vei-KEI-shon"}
+    ]},
+    {"id": "week", "type": "choice", "ask_es": "¿Cómo fue tu semana de trabajo?", "options": [
+      {"en": "busy", "es": "de mucho trabajo", "say": "BI-si"},
+      {"en": "good", "es": "buena", "say": "gud"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "long", "es": "larga", "say": "long"},
+      {"en": "quiet", "es": "tranquila", "say": "KUAI-et"},
+      {"en": "great", "es": "excelente", "say": "greit"},
+      {"en": "normal", "es": "normal", "say": "NOR-mal"}
+    ]},
+    {"id": "meet", "type": "choice", "ask_es": "¿Cómo fue tu última reunión?", "options": [
+      {"en": "long", "es": "larga", "say": "long"},
+      {"en": "short", "es": "corta", "say": "short"},
+      {"en": "good", "es": "buena", "say": "gud"},
+      {"en": "useful", "es": "útil", "say": "IUS-ful"},
+      {"en": "interesting", "es": "interesante", "say": "IN-tres-ting"},
+      {"en": "boring", "es": "aburrida", "say": "BO-ring"}
+    ]},
+    {"id": "wherey", "type": "choice", "ask_es": "¿Dónde estuviste ayer?", "options": [
+      {"en": "at the office", "es": "en la oficina", "say": "at de O-fis"},
+      {"en": "at home", "es": "en la casa", "say": "at joum"},
+      {"en": "at the university", "es": "en la universidad", "say": "at de iu-ni-VER-si-ti"},
+      {"en": "with a client", "es": "con un cliente", "say": "uiz a KLAI-ent"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I was {feel} last week.", "es": "La semana pasada estuve {feel}.", "say": "ai uas {feel} last uiik"},
+    {"id": "p2", "en": "It was a {week} week.", "es": "Fue una semana {week}.", "say": "it uas a {week} uiik"},
+    {"id": "p3", "en": "My last meeting was {meet}.", "es": "Mi última reunión fue {meet}.", "say": "mai last MII-ting uas {meet}"},
+    {"id": "p4", "en": "I was {wherey} yesterday.", "es": "Ayer estuve {wherey}.", "say": "ai uas {wherey} IES-ter-dei"},
+    {"id": "p5", "en": "How was your week?", "es": "¿Cómo estuvo tu semana?", "say": "jau uas ior uiik"}
+  ],
+  "words": [
+    {"en": "I was", "es": "estuve, estaba, fui", "say": "ai uas"},
+    {"en": "last week", "es": "la semana pasada", "say": "last uiik", "note_es": "Last es «pasado» o «último»: last week, my last meeting."},
+    {"en": "It was", "es": "fue, estuvo", "say": "it uas"},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "How was", "es": "¿cómo estuvo…?", "say": "jau uas"},
+    {"en": "your", "es": "tu, tus", "say": "ior"}
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Was: así se cuenta cómo estuvo",
+    "text_es": "Para hablar de algo que ya pasó, am e is cambian a was: «I'm busy» pasa a «I was busy», «It's a good week» pasa a «It was a good week». En español hay varias formas (fui, estuve, era, estaba); en inglés basta con was.",
+    "phrases": ["p1", "p2"]
+  },
+  "sound": {
+    "id": "w",
+    "title_es": "Was y week empiezan con una u rápida",
+    "text_es": "La w en inglés suena como una u corta, pegada a la vocal que sigue. Was se dice «uas», de un solo golpe, y week se dice «uiik». No es una v ni una «gu».",
+    "words": [{"en": "was", "say": "uas"}, {"en": "week", "say": "uiik"}]
+  },
+  "hunt": [
+    {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
+    {"en": "busy", "es": "ocupado, con mucho trabajo", "say": "BI-si"},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "was", "options": ["was", "last", "your"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "last", "options": ["last", "how", "your"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How was your week?", "es": "¿Cómo estuvo tu semana?", "say": "jau uas ior uiik", "answer": "p2", "keywords": ["was", "week"]},
+    {"id": "q2", "en": "Were you busy last week?", "es": "¿Tuviste mucho trabajo la semana pasada?", "say": "uer iu BI-si last uiik", "answer": "p1", "keywords": ["was", "last", "week"]},
+    {"id": "q3", "en": "Where were you yesterday?", "es": "¿Dónde estuviste ayer?", "say": "uer uer iu IES-ter-dei", "answer": "p4", "keywords": ["was", "yesterday"]}
+  ],
+  "review": [
+    {"lesson": "data-science-7", "phrase": "p1"},
+    {"lesson": "data-science-7", "phrase": "p2"},
+    {"lesson": "data-science-5", "phrase": "p3"}
+  ]
+}

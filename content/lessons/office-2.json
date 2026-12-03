@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "office-2",
+  "topic": "office",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi semana en la oficina",
+  "goal_es": "Vas a poder decir cuándo tienes reuniones, cuándo no trabajas, cómo es tu trabajo y cuánto trabajo hay.",
+  "slots": [
+    {"id": "meetwhen", "type": "choice", "ask_es": "¿Cuándo tienes reuniones?", "options": [
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "every week", "es": "todas las semanas", "say": "EV-ri uiik"},
+      {"en": "every morning", "es": "todas las mañanas", "say": "EV-ri MOR-ning"},
+      {"en": "on Mondays", "es": "los lunes", "say": "on MAN-deis"},
+      {"en": "on Fridays", "es": "los viernes", "say": "on FRAI-deis"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
+      {"en": "all day", "es": "todo el día", "say": "ol dei"}
+    ]},
+    {"id": "offwhen", "type": "choice", "ask_es": "¿Cuándo no trabajas?", "options": [
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "on Saturdays", "es": "los sábados", "say": "on SA-ter-deis"},
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "on holidays", "es": "los feriados", "say": "on JA-li-deis"},
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"}
+    ]},
+    {"id": "how", "type": "choice", "ask_es": "¿Cómo es tu trabajo?", "options": [
+      {"en": "interesting", "es": "interesante", "say": "IN-tres-ting"},
+      {"en": "fun", "es": "entretenido", "say": "fan"},
+      {"en": "easy", "es": "fácil", "say": "II-si"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "stressful", "es": "estresante", "say": "STRES-ful"},
+      {"en": "boring", "es": "aburrido", "say": "BO-ring"}
+    ]},
+    {"id": "freq", "type": "choice", "ask_es": "¿Cada cuánto hay mucho trabajo en tu oficina?", "options": [
+      {"en": "always", "es": "siempre", "say": "OL-ueis"},
+      {"en": "usually", "es": "casi siempre", "say": "IU-yu-a-li"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+      {"en": "never", "es": "nunca", "say": "NE-ver"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I have meetings {meetwhen}.", "es": "Tengo reuniones {meetwhen}.", "say": "ai jav MII-tings {meetwhen}"},
+    {"id": "p2", "en": "I don't work {offwhen}.", "es": "No trabajo {offwhen}.", "say": "ai dount uerk {offwhen}"},
+    {"id": "p3", "en": "My job is {how}.", "es": "Mi trabajo es {how}.", "say": "mai yab is {how}"},
+    {"id": "p4", "en": "It's {freq} busy.", "es": "{freq} hay mucho trabajo.", "say": "its {freq} BI-si"},
+    {"id": "p5", "en": "I have a lot of emails.", "es": "Tengo muchos correos.", "say": "ai jav a lat ov II-meils"}
+  ],
+  "words": [
+    {"en": "I have", "es": "tengo", "say": "ai jav"},
+    {"en": "meetings", "es": "reuniones", "say": "MII-tings"},
+    {"en": "I don't", "es": "yo no", "say": "ai dount", "note_es": "Forma corta de I do not. Va antes de la acción: I don't work."},
+    {"en": "My job is", "es": "mi trabajo es", "say": "mai yab is", "note_es": "My es «mi», job es «trabajo» o «empleo», is es «es»."},
+    {"en": "It's", "es": "es, está", "say": "its", "note_es": "Forma corta de It is. En inglés no se puede omitir."},
+    {"en": "busy", "es": "con mucho trabajo, ocupado", "say": "BI-si", "note_es": "De un lugar: hay mucho movimiento. De una persona: está ocupada."},
+    {"en": "a lot of", "es": "mucho, mucha, muchos, muchas", "say": "a lat ov"},
+    {"en": "emails", "es": "correos", "say": "II-meils"}
+  ],
+  "tip": {
+    "id": "plural-s",
+    "title_es": "Para decir varios se agrega una s",
+    "text_es": "Igual que en español, el plural lleva una s al final: meeting pasa a meetings, email pasa a emails. La diferencia es que lo demás no cambia: «a lot of» sirve igual para «mucho», «mucha», «muchos» y «muchas».",
+    "phrases": ["p1", "p5"]
+  },
+  "sound": {
+    "id": "long-i",
+    "title_es": "La i larga de meetings y emails",
+    "text_es": "En meetings y emails hay una i larga: se estira un poco, con los labios como en una sonrisa. Se dicen «MII-tings» e «II-meils». La i de is y de it, en cambio, es corta y relajada.",
+    "words": [{"en": "meetings", "say": "MII-tings"}, {"en": "emails", "say": "II-meils"}]
+  },
+  "hunt": [
+    {"en": "meetings", "es": "reuniones", "say": "MII-tings"},
+    {"en": "emails", "es": "correos", "say": "II-meils"},
+    {"en": "busy", "es": "ocupado, con mucho trabajo", "say": "BI-si"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "job", "emails"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "meetings", "options": ["meetings", "busy", "job"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When do you have meetings?", "es": "¿Cuándo tienes reuniones?", "say": "uen du iu jav MII-tings", "answer": "p1", "keywords": ["have", "meetings"]},
+    {"id": "q2", "en": "When don't you work?", "es": "¿Cuándo no trabajas?", "say": "uen dount iu uerk", "answer": "p2", "keywords": ["don't", "work"]},
+    {"id": "q3", "en": "Is your office busy?", "es": "¿Hay mucho trabajo en tu oficina?", "say": "is ior O-fis BI-si", "answer": "p4", "keywords": ["busy"]}
+  ],
+  "review": [
+    {"lesson": "office-1", "phrase": "p2"},
+    {"lesson": "office-1", "phrase": "p3"}
+  ]
+}

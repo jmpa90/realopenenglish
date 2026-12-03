@@ -1,0 +1,96 @@
+{
+  "format": 2,
+  "id": "data-science-11",
+  "topic": "data-science",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que viene en mi trabajo",
+  "goal_es": "Vas a poder decir qué vas a aprender, qué vas a terminar y cuándo vas a presentar tu trabajo, y contar tu plan para el fin de semana.",
+  "slots": [
+    {"id": "skill", "type": "choice", "ask_es": "¿Qué quieres aprender?", "other": true, "options": [
+      {"en": "Python", "es": "Python", "say": "PAI-zan"},
+      {"en": "SQL", "es": "SQL", "say": "es-kiu-EL"},
+      {"en": "R", "es": "R", "say": "ar"},
+      {"en": "Spark", "es": "Spark", "say": "spark"},
+      {"en": "machine learning", "es": "machine learning", "say": "ma-SHIIN LER-ning"},
+      {"en": "deep learning", "es": "deep learning", "say": "diip LER-ning"},
+      {"en": "Power BI", "es": "Power BI", "say": "PAU-er bi-AI"},
+      {"en": "Tableau", "es": "Tableau", "say": "ta-BLOU"}
+    ]},
+    {"id": "unfinished", "type": "choice", "ask_es": "¿Qué no alcanzaste a terminar esta semana?", "options": [
+      {"en": "the report", "es": "el informe", "say": "de ri-PORT"},
+      {"en": "the model", "es": "el modelo", "say": "de MA-del"},
+      {"en": "the dashboard", "es": "el dashboard", "say": "de DASH-bord"},
+      {"en": "the analysis", "es": "el análisis", "say": "de a-NA-li-sis"},
+      {"en": "the presentation", "es": "la presentación", "say": "de pre-sen-TEI-shon"},
+      {"en": "the pipeline", "es": "el pipeline", "say": "de PAIP-lain"},
+      {"en": "my code", "es": "mi código", "say": "mai koud"}
+    ]},
+    {"id": "when", "type": "choice", "ask_es": "¿Cuándo vas a presentar tu trabajo?", "options": [
+      {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+      {"en": "this week", "es": "esta semana", "say": "dis uiik"},
+      {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"},
+      {"en": "this month", "es": "este mes", "say": "dis manz"},
+      {"en": "next month", "es": "el próximo mes", "say": "nekst manz"},
+      {"en": "this year", "es": "este año", "say": "dis iir"}
+    ]},
+    {"id": "plan", "type": "choice", "ask_es": "¿Qué vas a hacer el fin de semana?", "options": [
+      {"en": "rest", "es": "descansar", "say": "rest"},
+      {"en": "study", "es": "estudiar", "say": "STA-di"},
+      {"en": "work", "es": "trabajar", "say": "uerk"},
+      {"en": "travel", "es": "viajar", "say": "TRA-vel"},
+      {"en": "go out", "es": "salir", "say": "gou aut"},
+      {"en": "see my family", "es": "ver a mi familia", "say": "sii mai FA-mi-li"},
+      {"en": "see my friends", "es": "ver a mis amigos", "say": "sii mai frends"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to learn {skill}.", "es": "Voy a aprender {skill}.", "say": "aim GOU-ing tu lern {skill}"},
+    {"id": "p2", "en": "I'm going to finish {unfinished} soon.", "es": "Voy a terminar {unfinished} pronto.", "say": "aim GOU-ing tu FI-nish {unfinished} sun"},
+    {"id": "p3", "en": "I'm going to present my work {when}.", "es": "Voy a presentar mi trabajo {when}.", "say": "aim GOU-ing tu pri-SENT mai uerk {when}"},
+    {"id": "p4", "en": "I'm going to {plan} this weekend.", "es": "Este fin de semana voy a {plan}.", "say": "aim GOU-ing tu {plan} dis UIIK-end"},
+    {"id": "p5", "en": "What are you going to do this weekend?", "es": "¿Qué vas a hacer este fin de semana?", "say": "uat ar iu GOU-ing tu du dis UIIK-end"}
+  ],
+  "words": [
+    {"en": "I'm going to", "es": "voy a", "say": "aim GOU-ing tu", "note_es": "Sirve para planes. Después va la acción: I'm going to learn."},
+    {"en": "soon", "es": "pronto", "say": "sun"},
+    {"en": "present", "es": "presentar", "say": "pri-SENT", "note_es": "Como acción, la fuerza va al final: «pri-SENT»."},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"}
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "I'm going to: así se dicen los planes",
+    "text_es": "Para decir lo que vas a hacer se usa «I'm going to» y después la acción: «I'm going to learn», «I'm going to finish». Funciona igual que «voy a» en español, pero en inglés no se puede omitir el «I'm». Para preguntarle a otra persona se cambia el comienzo: «What are you going to do».",
+    "phrases": ["p1", "p2"]
+  },
+  "sound": {
+    "id": "ng",
+    "title_es": "Going termina en ng, sin g fuerte",
+    "text_es": "En going la g del final no se dice por separado. El sonido sale por la nariz, como la n de «tengo» justo antes de la g. Se dice «GOU-ing», sin agregar una «g» ni una «e» al final.",
+    "words": [{"en": "going", "say": "GOU-ing"}]
+  },
+  "hunt": [
+    {"en": "going to", "es": "voy a, vas a, vamos a", "say": "GOU-ing tu"},
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "thanks for watching", "es": "gracias por ver el video", "say": "zanks for UA-ching", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "soon", "options": ["soon", "work", "weekend"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "going", "options": ["going", "soon", "present"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you going to learn?", "es": "¿Qué vas a aprender?", "say": "uat ar iu GOU-ing tu lern", "answer": "p1", "keywords": ["going", "learn"]},
+    {"id": "q2", "en": "Are you going to finish {unfinished}?", "es": "¿Vas a terminar {unfinished}?", "say": "ar iu GOU-ing tu FI-nish {unfinished}", "answer": "p2", "keywords": ["going", "finish", "soon"]},
+    {"id": "q3", "en": "When are you going to present?", "es": "¿Cuándo vas a presentar?", "say": "uen ar iu GOU-ing tu pri-SENT", "answer": "p3", "keywords": ["going", "present"]}
+  ],
+  "review": [
+    {"lesson": "data-science-10", "phrase": "p2"},
+    {"lesson": "data-science-10", "phrase": "p1"},
+    {"lesson": "data-science-9", "phrase": "p1"}
+  ]
+}
