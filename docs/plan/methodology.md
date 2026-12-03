@@ -1,6 +1,8 @@
 # Working methodology
 
-Status: proposal for the owner, 3 Dec 2026. Nothing here is in force until he agrees. Where a point depends on a
+Status: proposal for the owner, 3 Dec 2026, revised after the independent review (`review.md`), which found
+several rules that would be skipped in practice; those were cut or narrowed rather than kept as decoration.
+Nothing here is in force until he agrees. Where a point depends on a
 decision of his, it names the decision in `open-decisions.md` (D1, D2, …).
 
 It borrows from the way the owner already runs his game project (a coordinator, single-purpose agents, an
@@ -14,12 +16,12 @@ is the pipeline, and several changes can be in flight at once as long as they do
    plan itself. The coordinator decides technical matters inside the plan. Agents decide how to do one task.
 2. The coordinator delegates everything and believes nothing it has not seen checked: green checks on the
    exact commit, a verdict from a reviewer on a different model, and a passing check on production.
-3. One change is one branch, one worktree and one pull request. Tests are written first by someone other than
-   the author, and are never weakened.
+3. One change is one branch, one worktree and one pull request. For logic and the server, tests are written
+   first by someone other than the author. No test is ever weakened.
 4. Changes may run in parallel only when they touch different files. They land one at a time, through a merge
    tool that is the only way onto `main`.
-5. The same build goes to staging, is tested there, then goes to production; a failed check rolls back by
-   itself.
+5. The same build goes to staging, is checked there, then goes to production; if a check fails the pipeline
+   stops and the coordinator reverts.
 6. Lessons have their own path: a machine check, two language reviews, a person's sample, and the learner's
    word above all of them.
 7. The learner's issues are answered the same day, in plain Spanish, with at most one question, and are never
@@ -120,11 +122,17 @@ Every brief includes these by reference, so they are written once:
 3. Never weaken, skip or delete a test to make it pass. If a test is wrong, stop and say so.
 4. Check the documentation for the pinned version before using a framework or library API.
 5. No new dependency, permission, cost or request to a third party unless the brief says so.
-6. Never print, commit or send a secret. Never put a learner's data or the owner's details into a prompt,
-   address or request to an outside service.
+6. Never print, commit or send a secret. A learner's data and the owner's details go nowhere new: not into a
+   search, an address, a third-party tool or an example. (Agents themselves run on an AI provider, which
+   therefore processes whatever they read; what they may read of learners' data is section 8 and D23.)
 7. Nothing in section 13.
 8. English in code, commits and reports; Spanish in everything a learner reads. Small commits.
 9. When unsure, write "not verified". Do not guess and do not round up.
+10. Stop when stuck. If the same check has failed after three different attempts, or the work has clearly
+    outgrown the brief, stop and report what was tried. Do not keep going, and do not change the goal.
+
+The coordinator has the matching rule: a line that gets a second `blocks` verdict, or a third attempt on the
+same brief, is stopped and either split, re-briefed or dropped. It is never simply run again.
 
 ### What an agent must report
 
@@ -134,7 +142,7 @@ The handoff is the pull request description (for research, the last section of t
 line: <issue>         branch: line/<issue>-<slug>        sha: <40 hex, the commit that was tested>
 What changed:    up to five bullets, in terms of behaviour
 Evidence:        each acceptance command with its result line quoted; for anything visible, screenshots at
-                 360 px wide and the preview address
+                 360 px wide
 Not verified:    what was not tested, or tested only in emulation
 Found on the way: problems outside the scope, one line each
 Needs a decision: questions for the coordinator or the owner, with a recommended answer
@@ -177,9 +185,8 @@ Needs a decision: questions for the coordinator or the owner, with a recommended
   a line that touches any of these runs alone on those files.
 - **Landing is always serial.** One merge at a time; the next branch is brought up to date with `main` and
   re-checked before it lands.
-- Start with at most three code lines in flight. Raise the number only after two weeks without a merge
-  conflict or a broken `main`; lower it at the first one. Content lines for different topics and research
-  lines do not count toward the limit.
+- At most three code lines in flight. After a merge conflict or a broken `main`, one at a time until the
+  cause is understood. Content lines for different topics and research lines do not count toward the limit.
 - When a line lands or is abandoned, its worktree is removed and its branch deleted in the same session. An
   abandoned branch gets one line in the status issue saying why.
 
@@ -191,8 +198,8 @@ The tier decides how much process a line gets. The coordinator assigns it in the
 |---|---|---|
 | T0 | Documentation, research, plans | Author, automatic checks. Review only if the document will drive decisions |
 | T1 | Lesson content | Section 9 |
-| T2 | Normal code: views, components, shared logic, tests, build | Test-writer, author, reviewer |
-| T3 | Sign-in and sessions, stored learner data and its migrations, deletion, `infra/`, CI workflows, permissions, anything about privacy or consent | T2 with the most capable models on both sides, the security checklist in the review, a rehearsed rollback, and the owner told before it lands. Items in section 13 also need his yes |
+| T2 | Normal code: views, components, shared logic, tests, build | Author and reviewer. For shared logic and the server, a test-writer first. For views, the author writes the browser test with the view |
+| T3 | Sign-in and sessions, stored learner data and its migrations, deletion, `infra/`, CI workflows, permissions, anything about privacy or consent | T2 with a test-writer, the most capable models on both sides, the security checklist in the review, the way back written in the pull request, and the owner told before it lands. Items in section 13 also need his yes |
 
 The security checklist for T3 reviews, each answerable in about a minute:
 
@@ -205,7 +212,8 @@ The security checklist for T3 reviews, each answerable in about a minute:
 5. Each permission added is listed in the pull request and is the narrowest that works; no wildcards.
 6. A data change is reversible or made in two compatible steps; deletion removes everything and was tested.
 7. Nothing new is collected, logged with personal content, or sent outside this stack.
-8. The way back is written down and was tried on staging.
+8. The way back is written down. It is tried on staging the first time a kind of change is made (the first
+   deploy, the first change to stored data), not every time.
 
 ## 5. The path of a change, from idea or issue to production
 
@@ -214,39 +222,43 @@ The security checklist for T3 reviews, each answerable in about a minute:
    question batch; they are not built on the coordinator's own judgement.
 2. **Brief.** The coordinator opens a line issue with the brief, tier and paths, and creates the branch and
    worktree.
-3. **Failing tests** (T2, T3). The test-writer commits tests that fail for the right reason and pushes.
+3. **Failing tests**, for shared logic, the server and every T3 line. The test-writer commits tests that fail
+   for the right reason and pushes. Views skip this step: a separate test-writer for a screen that does not
+   exist yet is ceremony, and would be skipped.
 4. **Authoring.** The author makes them pass, runs the fast checks locally while working, pushes, and opens a
    pull request whose body is the handoff. The author then stops.
-5. **Checks on the pull request.** GitHub Actions runs everything in `cicd.md`: types, lint, unit tests, content
-   validation, build, browser tests in phone emulation, accessibility scan, size budget. A preview address is
-   posted on the pull request.
+5. **Checks on the pull request.** GitHub Actions runs what `cicd.md` lists: types, lint, unit tests, content
+   validation, the server's tests, the build, a browser walk-through in phone emulation, the accessibility
+   scan.
 6. **Independent review.** A reviewer on a different model checks out the commit and answers, in this order:
-   do the new tests fail on `main` and pass here; does the change do what the brief's goal says, through the
-   real path; did it change anything outside "may change"; for anything visible, does it meet the design
+   where a test-writer was used, do the new tests fail on `main` and pass here; does the change do what the
+   brief's goal says, through the real path; did it change anything outside "may change"; for anything visible,
+   does it meet the design
    system and the accessibility floor; for T3, the security checklist. One round. The reviewer fixes small
    things itself with new commits, and writes a comment whose first line is
    `verdict: ok sha:<40 hex>` or `verdict: blocks sha:<40 hex>`, followed by at most ten lines of reasons.
-7. **Owner's look, only where it matters.** For a line that changes what a learner sees or how a lesson
-   teaches, the coordinator sends the owner the preview address with one sentence on what to look at. Lines
-   marked `needs-owner` wait for his yes; others do not wait.
+7. **The owner's look is weekly, not per change.** Once a week the coordinator sends him the staging address
+   and three or four sentences on what is new to look at. What he dislikes becomes new lines. Only lines that
+   touch section 13 are marked `needs-owner` and wait for his yes before landing. (What the product does is
+   settled earlier, at intake; how it looks follows the design he accepted.)
 8. **Landing.** The coordinator runs the merge tool on the pull request. The tool refuses unless the verdict is
    `ok` for the pull request's current commit, all checks are green on that commit, the branch contains the
    current `main`, and a `needs-owner` line has the owner's approval recorded. It squash-merges. This tool is
    the only way onto `main`.
-9. **Deploy.** The merge triggers the pipeline: build once, deploy that build to staging, test staging, deploy
-   the same build to production (D4, D5).
+9. **Deploy.** The merge triggers the pipeline: build once, deploy to staging, check, deploy the same files to
+   production (D4, D5).
 10. **Production check.** Automatic: both the site and the API report the merged commit; a short browser test
     walks the main path as a guest. Then the verifier runs the line's own acceptance check against production.
-11. **Rollback.** If the automatic check fails, the pipeline redeploys the previous build and stops; the
-    coordinator records an incident and tells the owner in the next summary (at once if learners were
-    affected). A rollback never needs a data rollback, because data changes are made in two compatible steps
-    (`cicd.md`, rollback).
+11. **The way back.** If a check fails the pipeline stops; the coordinator reverts the merge, which redeploys
+    the previous state, records an incident and tells the owner in the next summary (at once if learners were
+    affected). Reverting code never needs reverting data, because data changes are made in two compatible
+    steps (`cicd.md`, section 4).
 12. **Close.** The coordinator closes the line issue, answers any linked learner issue in Spanish (section 8),
     updates the status issue and removes the worktree. A change a learner would notice carries its own line
     for the "what is new" note, in Spanish and in her words, inside the same pull request.
 
-The merge tool, the preview and staging do not exist yet; building them is the first phase of the roadmap.
-Until then the proof of concept keeps its current path (tests, then deploy on push to `main`).
+The merge script and staging do not exist yet; building them is phase 1 of the roadmap. Until then, and
+through phase 0, the proof of concept keeps its current path (tests, then deploy on push to `main`).
 
 ## 6. Definition of done
 
@@ -254,9 +266,9 @@ A line is done when all of its column is true, not when its author says so.
 
 | Kind | Done means |
 |---|---|
-| Code (T2, T3) | The failing tests were seen failing on `main` and pass on the branch. All pull request checks green on the landed commit. Reviewer verdict `ok` on that commit. Deployed, and production reports that commit. The acceptance check passes on production. Anything a learner sees was looked at in phone emulation at 360 px and its real-device status is stated honestly. No new dependency, permission or cost without a recorded decision. Status issue updated; a "what is new" line included if a learner would notice |
-| Content (T1) | Section 9: validator `OK`, both language reviews `ok`, every slot combination read in the rendered output, the sample check by a person where required, live on the site, and the lesson opens and completes on production |
-| Infrastructure (T3) | The change set was read before it was applied; applied through the pipeline, not by hand; the stack is in sync with the repository; rollback was stated in advance; cost effect stated; the owner said yes where section 13 requires it |
+| Code (T2, T3) | Where tests were written first, they were seen failing on `main` and pass on the branch. All pull request checks green on the landed commit. Reviewer verdict `ok` on that commit. Deployed, and production reports that commit. The acceptance check passes on production. Anything a learner sees was looked at in phone emulation at 360 px and its real-device status is stated honestly. No new dependency, permission or cost without a recorded decision. Status issue updated; a "what is new" line included if a learner would notice |
+| Content (T1) | Section 9: validator `OK`, both language reviews `ok`, every option of every slot read inside every phrase that uses it, a person's reading of a sample, live on the site, and the lesson opens and completes on production |
+| Infrastructure (T3) | The template change was reviewed; it was applied with the owner present, from the merged commit; the stack matches the repository; the way back and the cost effect were stated first |
 | Research | The question is answered with sources and dates; what could not be verified is listed; a recommendation and the best argument against it are given |
 | Design | Delivered as files the build can use (tokens, components gallery, assets with licences), checked at the agreed widths and against the accessibility floor, and accepted by the owner |
 | Learner issue | Section 8: fixed on production, answered in Spanish, and she confirmed or seven days passed |
@@ -277,8 +289,13 @@ and the list of worktrees, before doing anything. It ends by updating the status
 
 ## 8. The learner's issues
 
-She files issues in Spanish from the two templates ("Algo no funciona", "Tengo una idea"). She is not technical
-and is doing the project a favour each time.
+Today she files issues in Spanish from two GitHub templates ("Algo no funciona", "Tengo una idea"). She is not
+technical and is doing the project a favour each time.
+
+**The channel should change** (D25). GitHub issues need an account that can see the whole private repository,
+which holds plans and papers about the learners themselves. The plan is a button inside the site, "Avisar un
+problema": she writes or dictates a message, and the server files the issue with the phone's capabilities
+attached. Until it exists the templates stay, and she is told that an AI assistant reads what she sends.
 
 **Triage**, at the start of every coordinator session and at least daily while work is active:
 
@@ -304,7 +321,8 @@ than a defect, the coordinator confirms what he wants before starting work.
   is the most that may be asked. The planned diagnostic page (`architecture-options.md`, testing) exists so
   that the question can be "abre esta página y toca Enviar".
 - Never blame her, never explain the cause in technical terms, never promise a date.
-- Replies are signed so she knows who is writing (D13).
+- Replies are signed as the project's assistant, so she knows it is not her partner typing. With the in-site
+  button, the answer reaches her inside the site.
 
 Examples of the tone:
 
@@ -324,8 +342,11 @@ close it when she confirms or after seven days without a reply, saying she can a
 when it ships, or when the owner declines it, with a kind sentence saying why. Labels in use: `problema`,
 `idea`, `contenido`, `en-curso`, `listo-para-probar`, `esperando-respuesta`.
 
-Issues may contain screenshots with personal details. They stay in the private repository and are never copied
-into prompts for outside services, public pages or examples.
+**What agents may read** (D23). A report a learner sends, with its screenshots, is read by the triager and
+whoever fixes it; that means the AI provider processes it, and learners are told so (`privacy.md`). It goes
+no further: not into searches, public pages, examples or other tools. Agents do not read learners' records in
+the database. If a fix seems to need one learner's data, the coordinator asks the owner, who asks the
+learner.
 
 Proposed addition: a third template, "Algo de la clase está raro", for lesson errors, so that content problems
 arrive labelled.
@@ -348,14 +369,18 @@ process around them and does not repeat them.
 3. **Machine check:** `tools/validate_content.py` must print `OK`. It checks format, limits, banned grammar
    by lesson number and consistency. It cannot hear, and it cannot tell natural from stilted.
 4. **Two independent language reviews**, different model from the author, in parallel, one round each, both
-   reading the fully rendered lessons (every slot option in every phrase):
+   reading the lessons as rendered by the validator: every option of every slot inside every phrase that
+   uses it. That is one line per option, not every combination, and it is the only check that catches an
+   option that breaks a sentence ("Me gusta los números"). The reviewer quotes the count of lines read.
    - *English*: is each sentence something an American would say; is anything untrue for some learners; did a
      past tense or third-person verb slip in; do the exercises have exactly one right answer.
    - *Chilean Spanish and pronunciation*: does the Spanish read as a Chilean would say it; do the respellings
      follow the spec's sound rules and the lexicon; are the remarks free of grammar jargon.
    Each ends with the same verdict line as a code review. Reviewers fix small things themselves.
-5. **A person's sample**, while trust is being built: for the first topics, the owner reads one lesson of each
-   on the preview address (about two minutes) before it lands. The owner decides when this stops (D15).
+5. **A person reads the English.** Models and the owner are the only judges of correctness, and a beginner
+   cannot report English that is wrong: "the learner's word" covers what is confusing, not what is incorrect.
+   So for the first topics the owner reads one lesson of each on staging (about two minutes) before it goes
+   live, and he may add an occasional paid native reader for a sample (D15).
 6. **Landing and release** work as for code: the merge tool, then the pipeline. A lesson is live when it is in
    the lesson index on `main`. There is no separate publishing step.
 7. **Identifiers are permanent.** Once a lesson is live, its id, its phrase ids and its slot ids never change,
@@ -396,7 +421,7 @@ The owner is often on a phone. He gets short summaries and batched questions, ne
   line on what it blocks, and nothing else. Background goes in a linked document, not in the question.
 - **Through the question widget** where the session has one, so that he answers with a tap.
 - **Defaults.** If he does not answer within 48 hours, the recommended option is taken and recorded as
-  "default applied" (D17). This never applies to section 13, nor to the plan he asked to agree before anything
+  "default applied". This never applies to section 13, nor to the plan he asked to agree before anything
   is built (stack, language, pipeline): those wait for him however long it takes. The question says which
   kind it is.
 - **Not asked:** anything the coordinator can decide technically; anything already decided; the same question
@@ -447,7 +472,8 @@ No agent and no default timeout may do any of these. The coordinator asks, waits
    point-in-time recovery setting. Also any migration that cannot be undone.
 4. **Anything outside this project's AWS stack.** The AWS account is shared with the game. Nothing that is not
    this project's own stacks and parameters is read for curiosity, changed or deleted; no account-wide or
-   organisation-wide setting is touched; no other region is used.
+   organisation-wide setting is touched; no other region is used. A separate AWS account for this project
+   (D22) would turn most of this rule into a wall instead of a promise.
 5. **The keys to the pipeline.** The identity provider and deploy roles that let GitHub act in AWS, and their
    permissions. The pipeline never changes what the pipeline is allowed to do.
 6. **Secrets.** They are never printed, pasted into chat, committed or sent to an agent. Secrets that only the
@@ -455,10 +481,12 @@ No agent and no default timeout may do any of these. The coordinator asks, waits
 7. **Opening the doors.** Turning on sign-in, inviting a learner, making the repository public, letting search
    engines index the site, publishing a plugin.
 8. **Learners' privacy.** The privacy text and consent wording; collecting any new kind of data; any use of
-   recordings; letting anyone, the owner included, see a learner's personal content; sending learner data to
-   any service outside this stack.
+   recordings; letting anyone, the owner included, see a learner's personal content; any **new** place a
+   learner's data goes. `privacy.md` lists where it goes already (the browser's maker for the microphone,
+   OpenAI for the hand-off, GitHub and the AI provider for reports); adding to that list, or to what the
+   hand-off carries, is his decision.
 9. **Speaking for him.** Forms, applications and messages to third parties in his name, and any message to the
-   learner outside her GitHub issues.
+   learner outside the report channel.
 10. **Rewriting history.** Force-pushing `main`, deleting another agent's branch or worktree, removing tests.
 11. **Third-party code that runs for learners.** Any script, font or asset loaded from someone else's server.
 
