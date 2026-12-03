@@ -134,6 +134,8 @@ class Worker:
         if self.spend() > MONTHLY_CAP_USD - START_MARGIN_USD:
             req["state"] = "capped"
             return self.save(req)
+        if req.get("regen"):
+            return self.regenerate(req)
         cat = self.catalogue()
         row = None
         if key.startswith("row:"):
@@ -181,10 +183,7 @@ class Worker:
             return self.save(req)
         topic = "gen-" + slug
         name_es = re.sub(r"\s+", " ", str(d.get("name_es") or text)).strip()[:30]
-        job = {"pk": "gen#" + topic, "state": "running", "phase": "write", "topic": topic, "interest": text,
-               "name_es": name_es, "kind": d.get("kind") if d.get("kind") in ("hobby", "job") else "hobby",
-               "row": row["id"] if row else None, "key": key, "created": int(self.now()), "updated": int(self.now()),
-               "cost": 0.0, "attempts": 0, "repairs": 0, "reviews": 0}
+        job = self.new_job(topic, text, name_es, d.get("kind"), row["id"] if row else None, key)
         old = None if self.store.put(job, only_if_absent=True) else self.store.get("gen#" + topic)
         if old is None or (old.get("state") == "failed" and self.now() - int(old.get("updated", 0)) > RETRY_AFTER):
             if old is not None:   # a topic that failed before starts again from the beginning
@@ -193,6 +192,35 @@ class Worker:
             log.info("new topic %s for %s", topic, key)
             self.queue.send({"job": topic})
         req.update(topic=topic, state="running")
+        self.save(req)
+
+    def new_job(self, topic, text, name_es, kind, row, key):
+        return {"pk": "gen#" + topic, "state": "running", "phase": "write", "topic": topic, "interest": text,
+                "name_es": name_es, "kind": kind if kind in ("hobby", "job") else "hobby", "row": row, "key": key,
+                "version": interest.GEN_VERSION, "created": int(self.now()), "updated": int(self.now()),
+                "cost": 0.0, "attempts": 0, "repairs": 0, "reviews": 0}
+
+    def regenerate(self, req):
+        """A published topic the owner approved to be written again under the current rules (interest.stale): its
+        job starts again from the beginning with the same interest, without screening. The old lessons stay on the
+        site until the new ones are published; if the new set is not published, the old topic is withdrawn."""
+        topic = str(req["regen"])
+        old = self.store.get("gen#" + topic)
+        if interest.stale(old):
+            job = self.new_job(topic, old.get("interest", ""), old.get("name_es", ""), old.get("kind"), old.get("row"),
+                               old.get("key", req["pk"].split("#", 1)[1]))
+            job.update(regen=int(old.get("version", 1)),
+                       earlier_cost=round(float(old.get("cost", 0)) + float(old.get("earlier_cost", 0)), 6))
+            self.store.put(job)
+            log.info("regenerating %s under version %s", topic, interest.GEN_VERSION)
+            self.queue.send({"job": topic})
+        if old is None:
+            req.update(state="failed", reason="nothing to regenerate")
+        else:
+            req.update(topic=topic, state="running")
+            if old.get("interest"):
+                req.setdefault("label", old["interest"])
+        req.pop("regen", None)
         self.save(req)
 
     # ---------- 2. a topic's job ----------
@@ -223,6 +251,8 @@ class Worker:
                 job["reason"] = str(s)[:1500]
                 log.info("job %s: %s", topic, s)
                 self.save(job)
+                if job.get("regen") and job["state"] in ("failed", "failed-review", "declined"):
+                    self.withdraw(topic)   # the old set broke the current rules: the generic topic is better
                 return
             except llm.Transient as e:
                 self.charge(job, e.cost, e.usage)
@@ -399,6 +429,11 @@ class Worker:
                      added=time.strftime("%Y-%m-%d", time.gmtime(self.now())))
         if job.get("row"):
             entry["row"] = job["row"]
+        # What the set cost and under which rules it was written, for whoever checks the site (no learner data).
+        self.bucket.put_json(f"{path}meta.json", {
+            "format": 1, "topic": topic, "version": int(job.get("version", 1)), "published": entry["added"],
+            "cost_usd": round(float(job.get("cost", 0)), 4), "calls": int(job.get("calls", 0)),
+            "repairs": int(job.get("repairs", 0)), "reviews": int(job.get("reviews", 0))}, LESSON_MAX_AGE)
         self.with_catalogue(lambda ts: [t for t in ts if t["id"] != topic] + [entry])
         job.update(state="ready", phase="done", name_es=entry["name_es"], published=int(self.now()))
         self.save(job)
@@ -411,6 +446,7 @@ class Worker:
         for n in (1, 2, 3):
             self.bucket.delete(f"{self.prefix}{topic}/{topic}-{n}.json")
         self.bucket.delete(f"{self.prefix}{topic}/lexicon.json")
+        self.bucket.delete(f"{self.prefix}{topic}/meta.json")
         job = self.store.get("gen#" + topic)
         if job:
             job.update(state="withdrawn", withdrawn=int(self.now()))
