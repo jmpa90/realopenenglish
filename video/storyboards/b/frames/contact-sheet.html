@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storyboard B, contact sheet (portrait)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1720px;background:#fff;color:#17203a;font-family:Inter,system-ui,sans-serif;padding:28px 30px 30px}
+  h1{font-size:30px;font-weight:800;letter-spacing:-.01em}
+  .sub{font-size:17px;color:#55607a;margin-top:6px;line-height:1.4;max-width:1500px}
+  .tl{display:flex;margin:18px 0 22px;height:40px;border:2px solid #17203a;border-radius:10px;overflow:hidden}
+  .tl div{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;border-right:2px solid #17203a;white-space:nowrap}
+  .tl div:last-child{border-right:0}
+  .s0{background:#f1e2c8}.s1{background:#ffcfc2}.s2{background:#ffe2b8}.s3{background:#cfdcff}.s4{background:#cdebdb}.s5{background:#fff3d1}
+  .grid{display:grid;grid-template-columns:repeat(4,390px);gap:26px 33px}
+  .cell .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px;height:40px}
+  .cell .id{font-size:22px;font-weight:800;background:#17203a;color:#fff;border-radius:8px;padding:1px 10px}
+  .cell .tm{font-size:19px;font-weight:800;color:#e2512f;white-space:nowrap}
+  .cell .ti{font-size:15px;font-weight:700;color:#55607a;line-height:1.2}
+  .crop{width:390px;height:488px;overflow:hidden;border-radius:6px;outline:2px solid #17203a}
+  .crop img{display:block;margin-top:-144px}
+  .capq{margin-top:10px;font-size:19px;font-weight:800;line-height:1.25}
+  .capq small{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a6a00}
+  .note{margin-top:6px;font-size:14.5px;line-height:1.35;color:#3d465e}
+  .note b{color:#17203a}
+  .full{display:flex;gap:16px}
+  .full img{height:488px;width:auto;outline:2px solid #17203a;border-radius:6px}
+  .full .txt{font-size:13.5px;line-height:1.38;color:#3d465e}
+  .full .txt b{color:#17203a}
+  .full .txt p{margin-bottom:9px}
+</style>
+</head>
+<body>
+<h1>Storyboard B · "Tu primera clase, paso a paso" · portrait · 36 s, silent, loops</h1>
+<p class="sub">How it works in five numbered steps, following one learner (the orange cat stands in for the person). Each cell: shot id, time on screen, the frame as the video shows it (4:5 stage, 390 × 488), the Spanish caption, the motion and the transition out.</p>
+<div class="tl" id="tl"></div>
+<div class="grid" id="grid"></div>
+<script src="shots.js"></script>
+<script>
+const stepOf = id => id==='0'||id==='6' ? 0 : +id[0];
+const total = META['6'].t1;
+const f = t => t.toFixed(1).replace('.', ',');
+document.getElementById('tl').innerHTML = SHOT_ORDER.map(id => {
+  const m = META[id];
+  return `<div class="s${stepOf(id)}" style="flex:${m.t1-m.t0}">${id} · ${f(m.t1-m.t0)} s</div>`;
+}).join('');
+let h = SHOT_ORDER.map((id,i) => {
+  const m = META[id];
+  return `<div class="cell">
+    <div class="hd"><span class="id">${id}</span><span class="tm">${f(m.t0)}–${f(m.t1)} s</span><span class="ti">${m.title}</span></div>
+    <div class="crop"><img src="portrait-${String(i).padStart(2,'0')}-shot${id}.png" width="390" height="844" alt=""></div>
+    <div class="capq"><small>${m.n}</small>«${m.cap}»</div>
+    <div class="note"><b>Motion:</b> ${m.motion}</div>
+    <div class="note"><b>Out:</b> ${m.out}</div>
+  </div>`;
+}).join('');
+h += `<div class="cell">
+    <div class="hd"><span class="id">page</span><span class="ti">Where it sits on a 390 × 844 phone</span></div>
+    <div class="full"><img src="portrait-00-shot0.png" alt="">
+    <div class="txt">
+      <p><b>Grey = the real page.</b> The video is the 4:5 block between the headline and the button, so the button never leaves the first screen.</p>
+      <p><b>Step rail</b> on top: the viewer always knows it is 5 steps and where they are.</p>
+      <p><b>Caption band</b> at the bottom: always the same place, two lines at most, real text.</p>
+      <p><b>ChatGPT</b> (3a to 3d) is named in words only. Navy panel = another app, drawn in our own style. No logo, no copied interface.</p>
+      <p>Full frames: <b>frames/portrait-*.png</b>. Landscape: <b>contact-sheet-landscape.png</b>.</p>
+    </div></div>
+  </div>`;
+document.getElementById('grid').innerHTML = h;
+</script>
+</body>
+</html>

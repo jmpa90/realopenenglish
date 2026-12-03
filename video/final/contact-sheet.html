@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Final storyboard: contact sheet</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1800px; background: #F7F1E5; color: #17203A; font-family: Inter, system-ui, sans-serif; padding: 34px 40px 40px; }
+h1 { font-size: 34px; letter-spacing: -.01em; }
+h1 span { color: #A8371F; }
+.lead { font-size: 17px; color: #454C63; margin-top: 8px; max-width: 1500px; line-height: 1.45; }
+.timeline { display: flex; margin: 20px 0 8px; border: 2px solid #17203A; border-radius: 8px; overflow: hidden; height: 36px; }
+.timeline div { display: grid; place-items: center; font-size: 12.5px; font-weight: 700; border-right: 1.5px solid #17203A; }
+.timeline div:last-child { border-right: 0; }
+h2 { font-size: 22px; margin: 26px 0 12px; }
+.grid { display: grid; gap: 22px 18px; }
+.grid.p { grid-template-columns: repeat(6, 1fr); }
+.grid.l { grid-template-columns: repeat(3, 1fr); }
+.cell img { width: 100%; display: block; border: 2px solid #17203A; border-radius: 6px; background: #fff; }
+.meta { margin-top: 7px; font-size: 13px; line-height: 1.38; }
+.meta .id { display: inline-block; background: #17203A; color: #FFFDF8; font-weight: 800; border-radius: 5px; padding: 1px 7px; margin-right: 6px; }
+.meta .t { color: #A8371F; font-weight: 800; }
+.meta .cap { font-weight: 800; font-size: 14.5px; margin: 4px 0 3px; }
+.meta .mv { color: #454C63; }
+.grid.l .meta { font-size: 13px; }
+.note { font-size: 14px; color: #454C63; border: 1.5px dashed #877D66; border-radius: 8px; padding: 12px 14px; line-height: 1.45; }
+.note b { color: #17203A; }
+</style>
+</head>
+<body>
+<h1>Final storyboard · <span>“Lo tuyo, paso a paso, hasta el día en que entiendes”</span> · 35 s · 8 shots · silent · loops</h1>
+<p class="lead">Merge of the three proposals. Opening from C (your Spanish becomes your English in the first frame), spine from B (four numbered steps; the hand-off to the learner's own ChatGPT shown honestly with the real button, a separate surface and the note coming back), ending from A (the viewer catches “I like” in blurred speech, the words they learned at second 7). All English on screen is generated from <b>content/lessons/formula1-1.json</b> (p1, p4, p5); topic chips from catalogue.json; button and paste labels from index.html; note lines from handoff.json; keepsakes and the milestone from the avatar manifest.</p>
+<div class="timeline" id="tl"></div>
+<h2>Portrait (phone): 4:5 stage, 390 × 488, picture above a fixed caption band</h2>
+<div class="grid p" id="gp"></div>
+<h2>Landscape (desktop band, 16:9 export): same picture scaled, steps and caption in the left column</h2>
+<div class="grid l" id="gl"></div>
+<script src="shots.js"></script>
+<script>
+const colors = ['#F8E3DA', '#FFF1C2', '#FFF1C2', '#FFF1C2', '#D9DFF2', '#D9DFF2', '#D9DFF2', '#E2F0E7', '#F3E6CF', '#F3E6CF'];
+const total = SHOTS[SHOTS.length - 1].t1;
+document.getElementById('tl').innerHTML = SHOTS.map((s, i) => `<div style="flex:${s.t1 - s.t0};background:${colors[i]}">${s.id} · ${(s.t1 - s.t0).toFixed(1)} s</div>`).join('');
+const meta = (s, long) => `<div class="meta"><span class="id">${s.id}</span><span class="t">${s.t0.toFixed(1)}–${s.t1.toFixed(1)} s</span> · ${s.name}
+  <div class="cap">«${s.caption}»</div>${long ? `<div class="mv"><b>Moves:</b> ${s.move}<br><b>Out:</b> ${s.out}</div>` : ''}</div>`;
+document.getElementById('gp').innerHTML = SHOTS.map(s => `<div class="cell"><img src="png/p-${s.id}.png">${meta(s, true)}</div>`).join('') +
+  `<div class="cell"><img src="png/page.png" style="width:72%"><div class="meta"><span class="id">page</span> Where it sits on a 390 × 844 phone: headline, the stage, and the page's own button all on the first screen. Poster = frame 1.</div></div>
+   <div class="cell"><div class="note"><b>Loop.</b> 8b ends by flying the focused “I like” back into the class card of frame 1; TV and keepsakes fade; the result is pixel-identical to the poster. Across the loop point the moment and the promise are on screen for 6 s.<br><br><b>Tutor.</b> A voice, not a character: a ring with sound bars in the page's marker colour, on a darker surface made from the page's ink. “ChatGPT” appears only as plain words. No logo, no orb, no chat-app layout.<br><br><b>Reduced motion.</b> Frame 1 plus a “Ver paso a paso” control that steps through these ten stills.</div></div>`;
+document.getElementById('gl').innerHTML = SHOTS.map(s => `<div class="cell"><img src="png/l-${s.id}.png">${meta(s, false)}</div>`).join('');
+</script>
+</body>
+</html>
