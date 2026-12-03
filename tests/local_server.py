@@ -2,7 +2,7 @@
 
     python3 tests/local_server.py [port]        then open http://localhost:8765
 
-Serves index.html, js/, content/, assets/ and preview/ as the site bucket does (a missing file answers 403, like S3 behind
+Serves index.html, js/, content/, assets/ and preview/ as the site bucket does (a missing file answers the Spanish 404 page, like S3 behind
 CloudFront), builds content/index.json on the fly as the deploy job does, and runs backend/app.py in memory
 with a fake Google that signs everybody in as the same person. --no-google leaves sign-in off, as in production.
 """
@@ -55,12 +55,14 @@ class Edge(BaseHTTPRequestHandler):
             body = index_json()
         elif rel == 'preview/design/':   # the deploy job stores the preview's index under this key too
             body = (ROOT / 'preview/design/index.html').read_bytes()
-        elif rel == 'index.html' or rel.startswith(('js/', 'content/', 'intro/', 'assets/', 'preview/')):
+        elif rel in ('index.html', 'privacidad.html', 'terminos.html', '404.html') or rel.startswith(('js/', 'content/', 'intro/', 'assets/', 'preview/')):
             f = (ROOT / rel).resolve()
             if ROOT in f.parents and f.is_file():
                 body = f.read_bytes()
         if body is None:
-            self.send_response(403); self.send_header('content-type', 'application/xml'); self.end_headers(); self.wfile.write(b'<Error><Code>AccessDenied</Code></Error>'); return
+            # S3 answers 403 and CloudFront turns it into the Spanish page with a 404 (infra/site.yaml).
+            page = (ROOT / '404.html').read_bytes()
+            self.send_response(404); self.send_header('content-type', 'text/html; charset=utf-8'); self.end_headers(); self.wfile.write(page); return
         self.send_response(200); self.send_header('content-type', TYPES.get(Path(rel).suffix or '.html', 'application/octet-stream'))
         self.send_header('cache-control', 'no-cache'); self.send_header('content-length', str(len(body))); self.end_headers(); self.wfile.write(body)
 
