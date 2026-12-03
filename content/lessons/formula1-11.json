@@ -20,7 +20,7 @@
       {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
       {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
       {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
-      {"en": "alone", "es": "solo/a", "say": "a-LOUN"}
+      {"en": "alone", "es": "por mi cuenta", "say": "a-LOUN"}
     ]},
     {"id": "soon", "type": "choice", "ask_es": "¿Cuándo es la próxima carrera?", "options": [
       {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
@@ -73,7 +73,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "Where are you going to watch it?", "es": "¿Dónde la vas a ver?", "say": "uer ar iu GOU-ing tu uach it", "answer": "p1", "keywords": ["going", "watch", "race"]},
-    {"id": "q2", "en": "Are you going to watch it alone?", "es": "¿La vas a ver solo/a?", "say": "ar iu GOU-ing tu uach it a-LOUN", "answer": "p2", "keywords": ["going", "watch"]},
+    {"id": "q2", "en": "Are you going to watch it alone?", "es": "¿La vas a ver por tu cuenta?", "say": "ar iu GOU-ing tu uach it a-LOUN", "answer": "p2", "keywords": ["going", "watch"]},
     {"id": "q3", "en": "When is the next race?", "es": "¿Cuándo es la próxima carrera?", "say": "uen is de nekst reis", "answer": "p3", "keywords": ["next", "race"]}
   ],
   "review": [

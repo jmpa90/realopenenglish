@@ -18,7 +18,7 @@
       {"en": "on vacation", "es": "en vacaciones", "say": "on vei-KEI-shon"}
     ]},
     {"id": "who", "type": "choice", "ask_es": "¿Con quién lo haces?", "options": [
-      {"en": "alone", "es": "solo/a", "say": "a-LOUN"},
+      {"en": "alone", "es": "por mi cuenta", "say": "a-LOUN"},
       {"en": "with friends", "es": "con amigos", "say": "uiz frends"},
       {"en": "with family", "es": "con mi familia", "say": "uiz FA-mi-li"},
       {"en": "with others", "es": "con otras personas", "say": "uiz A-ders"}

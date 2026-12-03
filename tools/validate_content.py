@@ -129,6 +129,7 @@ ES_BANNED = ["vosotros", "vosotras", "vuestro", "vuestra", "vuestros", "vuestras
 
 LESSON_FIELDS = {"format", "id", "topic", "lesson", "kind", "level", "title_es", "goal_es", "slots", "phrases",
                  "words", "tip", "sound", "hunt", "exercises", "dialogue", "review"}
+OPTIONAL_FIELDS = {"review", "agree"}  # agree: the choice slot whose answer decides "o/a" endings (section 4.2)
 CHECKPOINT_FIELDS = {"format", "id", "topic", "lesson", "kind", "level", "title_es", "goal_es", "review", "dialogue"}
 
 SLOT_RE = re.compile(r"\{([a-z]+)\}")
@@ -213,6 +214,11 @@ def lower_tokens(text):
     return [v.lower() for k, v in en_tokens(text) if k == "word"]
 
 
+# "live" is two words: the verb (liv) follows its subject or helper; anywhere else it is the adverb (laiv).
+LIVE_VERB_AFTER = {"i", "we", "you", "to", "don't", "didn't", "can", "can't", "they", "always",
+                   "never", "sometimes", "really", "just", "still", "also"}
+
+
 def check_say(rep, where, en, say, lexicon, seen):
     """Word-by-word alignment of an English text and its respelling, plus the lexicon."""
     if not isinstance(en, str) or not isinstance(say, str):
@@ -223,7 +229,8 @@ def check_say(rep, where, en, say, lexicon, seen):
         rep.add(where, f"'say' has {len(st)} words and 'en' has {len(et)}; they must match word for word "
                        f"(en: {en!r}, say: {say!r})")
         return
-    for (ek, ev), (sk, sv) in zip(et, st):
+    for i, ((ek, ev), (sk, sv)) in enumerate(zip(et, st)):
+        prev = et[i - 1][1].lower() if i and et[i - 1][0] == "word" else None  # the word before this one
         if ek == "slot" or sk == "slot":
             if (ek, ev) != (sk, sv):
                 rep.add(where, f"slot placeholders are not in the same position in 'en' and 'say' ({en!r} / {say!r})")
@@ -236,6 +243,8 @@ def check_say(rep, where, en, say, lexicon, seen):
         fixed = lexicon.get(key)
         if fixed is not None:
             allowed = fixed if isinstance(fixed, list) else [fixed]
+            if key == "live":  # the verb after its subject or helper ("I live", "to live"); otherwise the adverb
+                allowed = ["liv"] if prev in LIVE_VERB_AFTER else ["laiv"]
             if sv not in allowed:
                 rep.add(where, f"'{ev}' must be respelled {' or '.join(allowed)} (the lexicon), found '{sv}'")
         else:
@@ -263,6 +272,34 @@ def check_es(rep, where, text, limit=None):
         rep.add(where, "Spanish questions and exclamations need the opening mark (¿ ¡)")
     if text != text.strip() or "  " in text:
         rep.add(where, "stray spaces")
+
+
+# Spanish written with both genders ("cansado/a", "el/la"). The learner reads it as it is, so it is refused,
+# except "o/a" where the page resolves it: a lesson about a person the learner names ({pron}, {poss}) and a
+# lesson whose 'agree' slot names the thing described.
+SLASH_RE = re.compile(r"[a-zñáéíóú]+(?:[oa]s?/[ao]s?|\(as?\)|es/as|as/es)(?![a-zñáéíóú])"
+                      r"|(?<![a-zñáéíóú])(?:el|la|un|una|los|las|él|ella)/(?:el|la|un|una|los|las|él|ella)(?![a-zñáéíóú])",
+                      re.IGNORECASE)
+RESOLVED_SLASH_RE = re.compile(r"[a-zñáéíóú]+o/a(?![a-zñáéíóú])", re.IGNORECASE)
+
+
+def slash_forms(obj, resolved=False):
+    """Every both-genders form in the texts of a JSON value; with resolved, "o/a" endings are let through."""
+    if isinstance(obj, dict):
+        return [f for v in obj.values() for f in slash_forms(v, resolved)]
+    if isinstance(obj, list):
+        return [f for v in obj for f in slash_forms(v, resolved)]
+    if not isinstance(obj, str):
+        return []
+    return [m.group(0) for m in SLASH_RE.finditer(obj) if not (resolved and RESOLVED_SLASH_RE.fullmatch(m.group(0)))]
+
+
+def check_slash(rep, where, obj, resolved=False):
+    found = sorted(set(slash_forms(obj, resolved)))
+    if found:
+        rep.add(where, f"Spanish with both genders ({', '.join(found)}): the learner would read the slash. Reword "
+                       f"without gender (\"por mi cuenta\", \"tenía nervios\", \"soy fan\")"
+                       + ("" if resolved else "; \"o/a\" is kept only in a lesson with {pron} or {poss}, or with 'agree'"))
 
 
 # ---------- Catalogue and interests ----------
@@ -394,6 +431,7 @@ def check_interests(rep, data, owner, lexicon, seen):
             for f in fields - {"en", "say"}:
                 check_es(rep, f"{w}.{part}.{f}", v[f], OPTION_ES_CHARS)
             check_say(rep, f"{w}.{part}", v["en"], v["say"], lexicon, seen)
+    check_slash(rep, where, rows)
     for i, test in enumerate(data.get("tests", [])):
         got = match_interests(test["text"], data)
         if set(got) != set(test["expect"]):
@@ -439,7 +477,7 @@ def build_handoff(handoff, template, phrases, name, class_label, last=None, revi
             last_line = clip(last["title"], lim["last_title"]) + "."
             if not state["last_title_only"]:
                 detail = ""
-                if last.get("ok") is not None:
+                if last.get("ok") is not None and last.get("total"):  # nothing reached: the title alone
                     last_line += f" Nota: {last['ok']} de {last['total']} frases bien."
                     detail = last.get("comment") or ""
                 elif last.get("how"):
@@ -670,7 +708,7 @@ def check_en_text(rep, where, text, n, question, heard=False):
 
 
 def check_header(rep, where, path, lesson, ctx, fields):
-    extra, missing = set(lesson) - fields, fields - {"review"} - set(lesson)
+    extra, missing = set(lesson) - fields - OPTIONAL_FIELDS, fields - OPTIONAL_FIELDS - set(lesson)
     if extra:
         rep.add(where, f"unknown fields {sorted(extra)}")
     if missing:
@@ -699,6 +737,9 @@ def check_checkpoint(rep, path, lesson, ctx):
         return False
     n, topic = lesson["lesson"], lesson["topic"]
     span = CHECKPOINTS[n]
+    if "agree" in lesson:
+        rep.add(where, "unknown fields ['agree']")
+    check_slash(rep, where, lesson)
     for field, size, key, ids in (("review", CHECKPOINT_REVIEW, "phrase", [f"p{k + 1}" for k in range(CORE)]),
                                   ("dialogue", CHECKPOINT_DIALOGUE, "question", [f"q{k + 1}" for k in range(DIALOGUE)])):
         entries = lesson.get(field)
@@ -747,6 +788,20 @@ def check_lesson(rep, path, lesson, ctx):
         return False
     generic = (ctx.topics.get(lesson["topic"]) or {}).get("kind") == "generic"
 
+    # Both-genders Spanish: "o/a" only where the page resolves it
+    agree = lesson.get("agree")
+    person = bool(re.search(r"\{(pron|poss)\}", json.dumps([lesson.get("phrases"), lesson.get("dialogue")])))
+    if agree is not None:
+        target = next((s for s in lesson["slots"] if isinstance(s, dict) and s.get("id") == agree), None) \
+            if isinstance(lesson["slots"], list) else None
+        if person:
+            rep.add(where, "agree: not in a lesson with {pron} or {poss}, where the person decides the endings")
+        if not target or target.get("type") != "choice" or target.get("other") or any(
+                not isinstance(o, dict) or o.get("g") not in ("m", "f") for o in target.get("options") or []):
+            rep.add(where, f"agree: {agree!r} must be a choice slot of this lesson, without 'other', whose every "
+                           f"option says its gender (\"g\": \"m\" or \"f\")")
+    check_slash(rep, where, lesson, resolved=person or agree is not None)
+
     # Slots
     slots = {}
     low = 0 if generic else SLOTS[0]
@@ -776,8 +831,8 @@ def check_lesson(rep, path, lesson, ctx):
                 rep.add(w, "two options have the same English text")
             for j, o in enumerate(opts):
                 ow = f"{w}.options[{j}]"
-                if set(o) != {"en", "es", "say"}:
-                    rep.add(ow, "an option has exactly en, es and say")
+                if set(o) - ({"g"} if sid == agree else set()) != {"en", "es", "say"}:
+                    rep.add(ow, "an option has exactly en, es and say (and g in the slot named by 'agree')")
                     continue
                 if not re.fullmatch(r"[A-Za-z0-9' -]+", o["en"]):
                     rep.add(ow, f"{o['en']!r}: no punctuation or slots inside an option")
@@ -1210,6 +1265,9 @@ def check_topic(rep, topic, lessons, ctx, complete):
                 note(w, f"{r['lesson']} is not written yet")
             elif r["phrase"] not in {p["id"] for p in by_id[r["lesson"]]["phrases"]}:
                 rep.add(w, f"{r['lesson']} has no phrase {r['phrase']!r}")
+            if r["phrase"] not in [f"p{k + 1}" for k in range(CORE)]:
+                rep.add(w, f"review names core phrases only (p1 to p{CORE}): a learner at three phrases never "
+                           f"learned {r['phrase']!r}")
 
 
 # ---------- Output helpers ----------

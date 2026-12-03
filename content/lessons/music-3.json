@@ -32,7 +32,7 @@
     {"id": "p2", "en": "I can {can}.", "es": "Sé {can}.", "say": "ai kan {can}"},
     {"id": "p3", "en": "I can't {cant}.", "es": "No sé {cant}.", "say": "ai kant {cant}"},
     {"id": "p4", "en": "What music do you like?", "es": "¿Qué música te gusta?", "say": "uat MIU-sik du iu laik"},
-    {"id": "p5", "en": "Who's your favorite artist?", "es": "¿Quién es tu artista favorito/a?", "say": "jus ior FEI-vrit AR-tist"}
+    {"id": "p5", "en": "Who's your favorite artist?", "es": "¿Qué artista te gusta más?", "say": "jus ior FEI-vrit AR-tist"}
   ],
   "words": [
     {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},

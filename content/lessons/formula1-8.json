@@ -22,11 +22,11 @@
       {"en": "boring", "es": "aburrida", "say": "BO-ring"}
     ]},
     {"id": "feel", "type": "choice", "ask_es": "¿Cómo estabas tú?", "options": [
-      {"en": "nervous", "es": "nervioso/a", "say": "NER-vas"},
+      {"en": "nervous", "es": "con nervios", "say": "NER-vas"},
       {"en": "happy", "es": "feliz", "say": "JA-pi"},
-      {"en": "excited", "es": "emocionado/a", "say": "ik-SAI-tid"},
-      {"en": "tired", "es": "cansado/a", "say": "TAI-erd"},
-      {"en": "bored", "es": "aburrido/a", "say": "bord"}
+      {"en": "excited", "es": "con mucha emoción", "say": "ik-SAI-tid"},
+      {"en": "tired", "es": "sin energía", "say": "TAI-erd"},
+      {"en": "bored", "es": "aburriéndome", "say": "bord"}
     ]},
     {"id": "best", "type": "choice", "ask_es": "¿Cuál fue tu parte favorita?", "options": [
       {"en": "the start", "es": "la largada", "say": "de start"},
