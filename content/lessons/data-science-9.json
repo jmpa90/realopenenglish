@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "data-science-9",
+  "topic": "data-science",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hice en el trabajo",
+  "goal_es": "Vas a poder contar lo que hiciste en el trabajo: qué hiciste, qué escribiste, qué arreglaste y cuántas reuniones tuvieron.",
+  "slots": [
+    {"id": "made", "type": "choice", "ask_es": "¿Qué hiciste la semana pasada?", "options": [
+      {"en": "a chart", "es": "un gráfico", "say": "a chart"},
+      {"en": "a dashboard", "es": "un dashboard", "say": "a DASH-bord"},
+      {"en": "a presentation", "es": "una presentación", "say": "a pre-sen-TEI-shon"},
+      {"en": "a table", "es": "una tabla", "say": "a TEI-bol"},
+      {"en": "a summary", "es": "un resumen", "say": "a SA-ma-ri"}
+    ]},
+    {"id": "wrote", "type": "choice", "ask_es": "¿Qué escribiste hace poco?", "options": [
+      {"en": "code", "es": "código", "say": "koud"},
+      {"en": "a query", "es": "una consulta", "say": "a KUI-ri"},
+      {"en": "a report", "es": "un informe", "say": "a ri-PORT"},
+      {"en": "an email", "es": "un correo", "say": "an II-meil"},
+      {"en": "a script", "es": "un script", "say": "a skript"},
+      {"en": "documentation", "es": "documentación", "say": "da-kiu-men-TEI-shon"}
+    ]},
+    {"id": "howmany", "type": "choice", "ask_es": "¿Cuántas reuniones tuvo tu equipo la semana pasada?", "options": [
+      {"en": "two", "es": "dos", "say": "tu"},
+      {"en": "three", "es": "tres", "say": "zrii"},
+      {"en": "four", "es": "cuatro", "say": "for"},
+      {"en": "five", "es": "cinco", "say": "faiv"},
+      {"en": "ten", "es": "diez", "say": "ten"},
+      {"en": "a lot of", "es": "muchas", "say": "a lat ov"}
+    ]},
+    {"id": "fix", "type": "choice", "ask_es": "¿Qué arreglaste hace poco?", "options": [
+      {"en": "a bug", "es": "un error", "say": "a bag"},
+      {"en": "a problem", "es": "un problema", "say": "a PRA-blem"},
+      {"en": "a query", "es": "una consulta", "say": "a KUI-ri"},
+      {"en": "my code", "es": "mi código", "say": "mai koud"},
+      {"en": "the dashboard", "es": "el dashboard", "say": "de DASH-bord"},
+      {"en": "the model", "es": "el modelo", "say": "de MA-del"},
+      {"en": "the pipeline", "es": "el pipeline", "say": "de PAIP-lain"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I made {made} last week.", "es": "La semana pasada hice {made}.", "say": "ai meid {made} last uiik"},
+    {"id": "p2", "en": "I wrote {wrote}.", "es": "Escribí {wrote}.", "say": "ai rout {wrote}"},
+    {"id": "p3", "en": "I cleaned the data.", "es": "Limpié los datos.", "say": "ai kliind de DEI-ta"},
+    {"id": "p4", "en": "We had {howmany} meetings last week.", "es": "La semana pasada tuvimos {howmany} reuniones.", "say": "ui jad {howmany} MII-tings last uiik"},
+    {"id": "p5", "en": "I fixed {fix}.", "es": "Arreglé {fix}.", "say": "ai fikst {fix}"}
+  ],
+  "words": [
+    {"en": "made", "es": "hice", "say": "meid", "note_es": "Es el pasado de make, «hacer»."},
+    {"en": "wrote", "es": "escribí", "say": "rout", "note_es": "Es el pasado de write, «escribir»."},
+    {"en": "cleaned", "es": "limpié", "say": "kliind", "note_es": "Es el pasado de clean, «limpiar»."},
+    {"en": "We had", "es": "tuvimos", "say": "ui jad", "note_es": "We es «nosotros». Had es el pasado de have, «tener»."},
+    {"en": "meetings", "es": "reuniones", "say": "MII-tings"},
+    {"en": "fixed", "es": "arreglé", "say": "fikst", "note_es": "Es el pasado de fix, «arreglar»."}
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Made, wrote, had: pasados que cambian",
+    "text_es": "Muchas acciones forman el pasado agregando -ed: clean pasa a cleaned, fix pasa a fixed. Otras cambian por completo y se aprenden como palabras nuevas: make pasa a made, write pasa a wrote, have pasa a had. Lo bueno: la forma es la misma para I y para We.",
+    "phrases": ["p1", "p2"]
+  },
+  "sound": {
+    "id": "ed",
+    "title_es": "La -ed del pasado no agrega una sílaba",
+    "text_es": "La terminación -ed casi nunca se dice «ed». Cleaned se dice «kliind», de un golpe, no «cli-ned». Fixed se dice «fikst»: la -ed suena como una t corta. Escucha el final y repítelo.",
+    "words": [{"en": "cleaned", "say": "kliind"}, {"en": "fixed", "say": "fikst"}]
+  },
+  "hunt": [
+    {"en": "made", "es": "hice, hizo, hecho", "say": "meid"},
+    {"en": "a lot of", "es": "mucho, muchos", "say": "a lat ov"},
+    {"en": "fixed", "es": "arreglé, arreglado", "say": "fikst"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "wrote", "options": ["wrote", "meetings", "data"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "fixed", "options": ["fixed", "week", "data"]},
+    {"type": "order_words", "phrase": "p4"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did you do last week?", "es": "¿Qué hiciste la semana pasada?", "say": "uat did iu du last uiik", "answer": "p1", "keywords": ["made"]},
+    {"id": "q2", "en": "Did you clean the data?", "es": "¿Limpiaste los datos?", "say": "did iu kliin de DEI-ta", "answer": "p3", "keywords": ["cleaned", "data"]},
+    {"id": "q3", "en": "Did you have a lot of meetings?", "es": "¿Tuviste muchas reuniones?", "say": "did iu jav a lat ov MII-tings", "answer": "p4", "keywords": ["had", "meetings"]}
+  ],
+  "review": [
+    {"lesson": "data-science-8", "phrase": "p2"},
+    {"lesson": "data-science-8", "phrase": "p1"},
+    {"lesson": "data-science-7", "phrase": "p1"}
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "format": 2,
+  "id": "data-science-4",
+  "topic": "data-science",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué trabajo con datos",
+  "goal_es": "Vas a poder decir por qué trabajas con datos, qué te gusta mucho, qué otra herramienta usas y qué quieres aprender de verdad.",
+  "slots": [
+    {"id": "reason", "type": "choice", "ask_es": "¿Por qué trabajas con datos?", "options": [
+      {"en": "I like it", "es": "me gusta", "say": "ai laik it"},
+      {"en": "it's interesting", "es": "es interesante", "say": "its IN-tres-ting"},
+      {"en": "it's fun", "es": "es entretenido", "say": "its fan"},
+      {"en": "it's useful", "es": "es útil", "say": "its IUS-ful"},
+      {"en": "I like numbers", "es": "me gustan los números", "say": "ai laik NAM-bers"},
+      {"en": "it's my job", "es": "es mi trabajo", "say": "its mai yab"},
+      {"en": "it's the future", "es": "es el futuro", "say": "its de FIU-cher"}
+    ]},
+    {"id": "like", "type": "choice", "ask_es": "¿Qué te gusta más?", "options": [
+      {"en": "my job", "es": "mi trabajo", "say": "mai yab"},
+      {"en": "my team", "es": "mi equipo", "say": "mai tiim"},
+      {"en": "statistics", "es": "la estadística", "say": "sta-TIS-tiks"},
+      {"en": "programming", "es": "la programación", "say": "PROU-gra-ming"},
+      {"en": "machine learning", "es": "el machine learning", "say": "ma-SHIIN LER-ning"}
+    ]},
+    {"id": "second", "type": "choice", "ask_es": "¿Qué otra herramienta usas?", "other": true, "options": [
+      {"en": "Python", "es": "Python", "say": "PAI-zan"},
+      {"en": "SQL", "es": "SQL", "say": "es-kiu-EL"},
+      {"en": "Excel", "es": "Excel", "say": "ik-SEL"},
+      {"en": "R", "es": "R", "say": "ar"},
+      {"en": "Power BI", "es": "Power BI", "say": "PAU-er bi-AI"},
+      {"en": "Tableau", "es": "Tableau", "say": "ta-BLOU"},
+      {"en": "Spark", "es": "Spark", "say": "spark"},
+      {"en": "Git", "es": "Git", "say": "guit"}
+    ]},
+    {"id": "skill", "type": "choice", "ask_es": "¿Qué quieres aprender?", "other": true, "options": [
+      {"en": "Python", "es": "Python", "say": "PAI-zan"},
+      {"en": "SQL", "es": "SQL", "say": "es-kiu-EL"},
+      {"en": "R", "es": "R", "say": "ar"},
+      {"en": "Spark", "es": "Spark", "say": "spark"},
+      {"en": "machine learning", "es": "machine learning", "say": "ma-SHIIN LER-ning"},
+      {"en": "deep learning", "es": "deep learning", "say": "diip LER-ning"},
+      {"en": "Power BI", "es": "Power BI", "say": "PAU-er bi-AI"},
+      {"en": "Tableau", "es": "Tableau", "say": "ta-BLOU"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I work with data because {reason}.", "es": "Trabajo con datos porque {reason}.", "say": "ai uerk uiz DEI-ta bi-KOS {reason}"},
+    {"id": "p2", "en": "I really like {like}.", "es": "Me gusta mucho {like}.", "say": "ai RII-li laik {like}"},
+    {"id": "p3", "en": "I use {second} too.", "es": "También uso {second}.", "say": "ai ius {second} tu"},
+    {"id": "p4", "en": "It's very useful.", "es": "Es muy útil.", "say": "its VE-ri IUS-ful"},
+    {"id": "p5", "en": "I really want to learn {skill}.", "es": "De verdad quiero aprender {skill}.", "say": "ai RII-li uant tu lern {skill}"}
+  ],
+  "words": [
+    {"en": "because", "es": "porque", "say": "bi-KOS", "note_es": "Después va una frase completa: because it's interesting."},
+    {"en": "really", "es": "de verdad, mucho", "say": "RII-li", "note_es": "Va antes de la acción: I really like, I really want."},
+    {"en": "too", "es": "también", "say": "tu", "note_es": "Con este significado va al final de la frase."},
+    {"en": "very", "es": "muy", "say": "VE-ri"},
+    {"en": "useful", "es": "útil", "say": "IUS-ful"}
+  ],
+  "tip": {
+    "id": "really-very",
+    "title_es": "Really con acciones, very con cualidades",
+    "text_es": "Para decir «mucho» o «muy» hay dos palabras. Really va antes de la acción: «I really like» es «me gusta mucho». Very va antes de la cualidad: «very useful» es «muy útil». No se dice «I very like».",
+    "phrases": ["p2", "p4"]
+  },
+  "sound": {
+    "id": "v",
+    "title_es": "La v se dice con los dientes",
+    "text_es": "En español la v y la b suenan igual. En inglés no: para la v, los dientes de arriba tocan el labio de abajo y sale un zumbido. Pruébalo con very: «VE-ri». Si la dices como b, suena a otra palabra.",
+    "words": [{"en": "very", "say": "VE-ri"}]
+  },
+  "hunt": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "useful", "es": "útil", "say": "IUS-ful"},
+    {"en": "really", "es": "de verdad, mucho", "say": "RII-li"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "really", "options": ["really", "because", "useful"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "because", "options": ["because", "very", "too"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why do you work with data?", "es": "¿Por qué trabajas con datos?", "say": "uai du iu uerk uiz DEI-ta", "answer": "p1", "keywords": ["because"]},
+    {"id": "q2", "en": "What do you really like?", "es": "¿Qué te gusta mucho?", "say": "uat du iu RII-li laik", "answer": "p2", "keywords": ["really", "like"]},
+    {"id": "q3", "en": "Do you want to learn {skill}?", "es": "¿Quieres aprender {skill}?", "say": "du iu uant tu lern {skill}", "answer": "p5", "keywords": ["really", "want", "learn"]}
+  ],
+  "review": [
+    {"lesson": "data-science-3", "phrase": "p1"},
+    {"lesson": "data-science-2", "phrase": "p3"},
+    {"lesson": "data-science-1", "phrase": "p3"}
+  ]
+}

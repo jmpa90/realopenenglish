@@ -1,0 +1,80 @@
+{
+  "format": 2,
+  "id": "data-science-3",
+  "topic": "data-science",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que quiero y lo que puedo",
+  "goal_es": "Vas a poder decir qué quieres aprender y qué puedes explicar, y preguntarle a otra persona a qué se dedica y qué herramientas usa.",
+  "slots": [
+    {"id": "skill", "type": "choice", "ask_es": "¿Qué quieres aprender?", "other": true, "options": [
+      {"en": "Python", "es": "Python", "say": "PAI-zan"},
+      {"en": "SQL", "es": "SQL", "say": "es-kiu-EL"},
+      {"en": "R", "es": "R", "say": "ar"},
+      {"en": "Spark", "es": "Spark", "say": "spark"},
+      {"en": "machine learning", "es": "machine learning", "say": "ma-SHIIN LER-ning"},
+      {"en": "deep learning", "es": "deep learning", "say": "diip LER-ning"},
+      {"en": "Power BI", "es": "Power BI", "say": "PAU-er bi-AI"},
+      {"en": "Tableau", "es": "Tableau", "say": "ta-BLOU"}
+    ]},
+    {"id": "what", "type": "choice", "ask_es": "¿Qué puedes explicar bien?", "options": [
+      {"en": "a chart", "es": "un gráfico", "say": "a chart"},
+      {"en": "a model", "es": "un modelo", "say": "a MA-del"},
+      {"en": "a dashboard", "es": "un dashboard", "say": "a DASH-bord"},
+      {"en": "my code", "es": "mi código", "say": "mai koud"},
+      {"en": "the results", "es": "los resultados", "say": "de ri-SALTS"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to learn {skill}.", "es": "Quiero aprender {skill}.", "say": "ai uant tu lern {skill}"},
+    {"id": "p2", "en": "I can explain {what}.", "es": "Puedo explicar {what}.", "say": "ai kan ik-SPLEIN {what}"},
+    {"id": "p3", "en": "I can't always explain the data.", "es": "No siempre puedo explicar los datos.", "say": "ai kant OL-ueis ik-SPLEIN de DEI-ta"},
+    {"id": "p4", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du"},
+    {"id": "p5", "en": "What tools do you use?", "es": "¿Qué herramientas usas?", "say": "uat tuls du iu ius"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero", "say": "ai uant tu", "note_es": "Después va la acción: I want to learn."},
+    {"en": "learn", "es": "aprender", "say": "lern"},
+    {"en": "I can", "es": "puedo", "say": "ai kan", "note_es": "Después va la acción directa, sin «to»: I can explain."},
+    {"en": "explain", "es": "explicar", "say": "ik-SPLEIN"},
+    {"en": "I can't", "es": "no puedo", "say": "ai kant", "note_es": "Forma corta de I cannot. La t del final es lo que la distingue de can."},
+    {"en": "What do you", "es": "¿qué…? (pregunta para ti)", "say": "uat du iu", "note_es": "What es «qué». Do you avisa que es una pregunta para ti."},
+    {"en": "tools", "es": "herramientas", "say": "tuls"}
+  ],
+  "tip": {
+    "id": "can",
+    "title_es": "I want to learn, pero I can explain",
+    "text_es": "Después de «I want» va «to» y luego la acción: «I want to learn». Después de «I can» y «I can't» la acción va directa, sin «to»: «I can explain». En español es igual en los dos casos («quiero aprender», «puedo explicar»); en inglés solo want lleva «to».",
+    "phrases": ["p1", "p2"]
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "Las consonantes del final se dicen",
+    "text_es": "En inglés las consonantes del final se pronuncian, aunque sea suave. Want termina en t: «uant». La diferencia entre can y can't es justamente esa t del final: «kan» y «kant». Si no la dices, se entiende lo contrario.",
+    "words": [{"en": "want", "say": "uant"}, {"en": "can't", "say": "kant"}]
+  },
+  "hunt": [
+    {"en": "learn", "es": "aprender", "say": "lern"},
+    {"en": "tools", "es": "herramientas", "say": "tuls"},
+    {"en": "for beginners", "es": "para principiantes", "say": "for bi-GUI-ners", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "can", "options": ["can", "learn", "tools"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "want", "options": ["want", "explain", "data"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want to learn?", "es": "¿Qué quieres aprender?", "say": "uat du iu uant tu lern", "answer": "p1", "keywords": ["want", "learn"]},
+    {"id": "q2", "en": "What can you explain?", "es": "¿Qué puedes explicar?", "say": "uat kan iu ik-SPLEIN", "answer": "p2", "keywords": ["can", "explain"]},
+    {"id": "q3", "en": "Can you always explain the data?", "es": "¿Siempre puedes explicar los datos?", "say": "kan iu OL-ueis ik-SPLEIN de DEI-ta", "answer": "p3", "keywords": ["can't", "always"]}
+  ],
+  "review": [
+    {"lesson": "data-science-2", "phrase": "p3"},
+    {"lesson": "data-science-2", "phrase": "p2"},
+    {"lesson": "data-science-1", "phrase": "p3"}
+  ]
+}
