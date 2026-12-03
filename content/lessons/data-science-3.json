@@ -29,7 +29,7 @@
   "phrases": [
     {"id": "p1", "en": "I want to learn {skill}.", "es": "Quiero aprender {skill}.", "say": "ai uant tu lern {skill}"},
     {"id": "p2", "en": "I can explain {what}.", "es": "Puedo explicar {what}.", "say": "ai kan ik-SPLEIN {what}"},
-    {"id": "p3", "en": "I can't always explain the data.", "es": "No siempre puedo explicar los datos.", "say": "ai kant OL-ueis ik-SPLEIN de DEI-ta"},
+    {"id": "p3", "en": "I can't always explain my work.", "es": "No siempre puedo explicar mi trabajo.", "say": "ai kant OL-ueis ik-SPLEIN mai uerk"},
     {"id": "p4", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du"},
     {"id": "p5", "en": "What tools do you use?", "es": "¿Qué herramientas usas?", "say": "uat tuls du iu ius"}
   ],
@@ -38,7 +38,7 @@
     {"en": "learn", "es": "aprender", "say": "lern"},
     {"en": "I can", "es": "puedo", "say": "ai kan", "note_es": "Después va la acción directa, sin «to»: I can explain."},
     {"en": "explain", "es": "explicar", "say": "ik-SPLEIN"},
-    {"en": "I can't", "es": "no puedo", "say": "ai kant", "note_es": "Forma corta de I cannot. La t del final es lo que la distingue de can."},
+    {"en": "I can't always", "es": "no siempre puedo", "say": "ai kant OL-ueis", "note_es": "I can't es «no puedo»: la t final la distingue de can. Always es «siempre»."},
     {"en": "What do you", "es": "¿qué…? (pregunta para ti)", "say": "uat du iu", "note_es": "What es «qué». Do you avisa que es una pregunta para ti."},
     {"en": "tools", "es": "herramientas", "say": "tuls"}
   ],
@@ -65,12 +65,12 @@
     {"type": "order_words", "phrase": "p3"},
     {"type": "choose_phrase", "phrase": "p4"},
     {"type": "order_words", "phrase": "p5"},
-    {"type": "fill_gap", "phrase": "p1", "gap": "want", "options": ["want", "explain", "data"]}
+    {"type": "fill_gap", "phrase": "p1", "gap": "want", "options": ["want", "explain", "work"]}
   ],
   "dialogue": [
     {"id": "q1", "en": "What do you want to learn?", "es": "¿Qué quieres aprender?", "say": "uat du iu uant tu lern", "answer": "p1", "keywords": ["want", "learn"]},
     {"id": "q2", "en": "What can you explain?", "es": "¿Qué puedes explicar?", "say": "uat kan iu ik-SPLEIN", "answer": "p2", "keywords": ["can", "explain"]},
-    {"id": "q3", "en": "Can you always explain the data?", "es": "¿Siempre puedes explicar los datos?", "say": "kan iu OL-ueis ik-SPLEIN de DEI-ta", "answer": "p3", "keywords": ["can't", "always"]}
+    {"id": "q3", "en": "Can you always explain your work?", "es": "¿Siempre puedes explicar tu trabajo?", "say": "kan iu OL-ueis ik-SPLEIN ior uerk", "answer": "p3", "keywords": ["can't", "always"]}
   ],
   "review": [
     {"lesson": "data-science-2", "phrase": "p3"},

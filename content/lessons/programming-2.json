@@ -42,7 +42,7 @@
     {"id": "p5", "en": "I work with {tech} every day.", "es": "Trabajo con {tech} todos los días.", "say": "ai uerk uiz {tech} EV-ri dei"}
   ],
   "words": [
-    {"en": "I don't", "es": "yo no", "say": "ai dount", "note_es": "Forma corta de I do not. Va antes de la acción: I don't like."},
+    {"en": "I don't like", "es": "no me gusta, no me gustan", "say": "ai dount laik", "note_es": "I like es «me gusta». Con don't en el medio pasa a «no me gusta»."},
     {"en": "My job is", "es": "mi trabajo es", "say": "mai yab is", "note_es": "My es «mi», job es «trabajo» o «empleo», is es «es»."},
     {"en": "It's", "es": "es, está", "say": "its", "note_es": "Forma corta de It is. En inglés no se puede omitir."},
     {"en": "not easy", "es": "no fácil", "say": "nat II-si", "note_es": "Not es «no» y easy es «fácil»."},
