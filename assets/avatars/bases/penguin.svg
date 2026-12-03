@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Penguin</title>
+<defs>
+<clipPath id="penguin-head">
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+</clipPath>
+<clipPath id="penguin-body">
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+</clipPath>
+</defs>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<!-- body -->
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z" fill="#3d465e" stroke="none"/>
+<g clip-path="url(#penguin-body)">
+<ellipse cx="120" cy="244" rx="46" ry="62" fill="#fffaf2" stroke="none"/>
+</g>
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+<!-- head -->
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z" fill="#3d465e" stroke="none"/>
+<g clip-path="url(#penguin-head)">
+<path d="M120 86C108 70 74 74 72 108C70 142 96 162 120 162C144 162 170 142 168 108C166 74 132 70 120 86Z" fill="#fffaf2" stroke="none"/>
+</g>
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+<!-- face -->
+<ellipse cx="96" cy="108" rx="7" ry="8.5" fill="#17203a" stroke="none"/>
+<circle cx="93.5" cy="105" r="2.4" fill="#fff" stroke="none"/>
+<ellipse cx="144" cy="108" rx="7" ry="8.5" fill="#17203a" stroke="none"/>
+<circle cx="141.5" cy="105" r="2.4" fill="#fff" stroke="none"/>
+<path d="M106 124Q120 116 134 124Q128 139 120 141Q112 139 106 124Z" fill="#ffc94d" stroke-width="3"/>
+<path d="M108 126q12 5 24 0" stroke-width="2.5"/>
+</g>
+</svg>

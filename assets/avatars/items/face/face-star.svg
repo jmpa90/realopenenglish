@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Star-shaped glasses</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M71 100L54 98M169 100L186 98"/>
+<g fill="#ffc94d" stroke-width="3" fill-rule="evenodd">
+<path d="M96 82L104 97L121 100L109 112L111 129L96 122L81 129L83 112L71 100L88 97ZM96 99a9 9 0 1 0 .01 0Z"/>
+<path d="M144 82L152 97L169 100L157 112L159 129L144 122L129 129L131 112L119 100L136 97ZM144 99a9 9 0 1 0 .01 0Z"/>
+</g>
+</g>
+</svg>

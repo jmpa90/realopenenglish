@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Book</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(8 198 180)">
+<rect x="174" y="150" width="50" height="62" rx="4" fill="#3557e0"/>
+<path d="M182 150v62" stroke-width="3"/>
+<rect x="190" y="162" width="26" height="16" rx="2" fill="#fffaf2" stroke-width="3"/>
+<path d="M195 170h16" stroke-width="2.5"/>
+</g>
+</g>
+</svg>

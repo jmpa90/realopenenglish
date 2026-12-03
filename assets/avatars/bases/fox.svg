@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Fox</title>
+<defs>
+<clipPath id="fox-head">
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+</clipPath>
+<clipPath id="fox-body">
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+</clipPath>
+</defs>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<!-- behind the head: ears, whiskers -->
+<path d="M56 102L42 26Q41 15 51 20L114 58Z" fill="#4a3340"/>
+<path d="M62 88L52 38L92 62Z" fill="#fff1dc" stroke="none"/>
+<g transform="matrix(-1 0 0 1 240 0)">
+<path d="M56 102L42 26Q41 15 51 20L114 58Z" fill="#4a3340"/>
+<path d="M62 88L52 38L92 62Z" fill="#fff1dc" stroke="none"/>
+</g>
+<!-- body -->
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z" fill="#ee7b3c" stroke="none"/>
+<g clip-path="url(#fox-body)">
+<ellipse cx="120" cy="244" rx="34" ry="46" fill="#fffaf2" stroke="none"/>
+</g>
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+<!-- head -->
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z" fill="#ee7b3c" stroke="none"/>
+<g clip-path="url(#fox-head)">
+<path d="M120 116C102 116 80 104 44 118V180H196V118C160 104 138 116 120 116Z" fill="#fffaf2" stroke="none"/>
+</g>
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+<!-- face -->
+<ellipse cx="96" cy="108" rx="7" ry="8.5" fill="#17203a" stroke="none"/>
+<circle cx="93.5" cy="105" r="2.4" fill="#fff" stroke="none"/>
+<ellipse cx="144" cy="108" rx="7" ry="8.5" fill="#17203a" stroke="none"/>
+<circle cx="141.5" cy="105" r="2.4" fill="#fff" stroke="none"/>
+<path d="M111 125Q120 121 129 125Q126 134 120 135Q114 134 111 125Z" fill="#17203a" stroke="none"/>
+<path d="M120 135v5M120 140q-6 7-13 2M120 140q6 7 13 2" stroke-width="3"/>
+</g>
+</svg>

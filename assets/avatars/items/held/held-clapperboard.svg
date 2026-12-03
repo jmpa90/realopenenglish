@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Film clapperboard</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="172" y="170" width="56" height="44" rx="3" fill="#2f3d6e"/>
+<path d="M180 186h40M180 198h24" stroke="#fffaf2" stroke-width="3"/>
+<path d="M172 158h56v12h-56z" fill="#fffaf2"/>
+<path d="M184 158h10l-6 12h-10zM204 158h10l-6 12h-10z" fill="#17203a" stroke="none"/>
+<g transform="rotate(-16 172 158)">
+<path d="M172 146h56v12h-56z" fill="#fffaf2"/>
+<path d="M184 146h10l-6 12h-10zM204 146h10l-6 12h-10z" fill="#17203a" stroke="none"/>
+</g>
+</g>
+</svg>
