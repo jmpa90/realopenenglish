@@ -1,0 +1,88 @@
+{
+  "format": 2,
+  "id": "movies-series-2",
+  "topic": "movies-series",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que veo y lo que no veo",
+  "goal_es": "Vas a poder decir en inglés si ves películas los fines de semana, qué no ves y cómo es tu serie o película favorita.",
+  "slots": [
+    {"id": "freq", "type": "choice", "ask_es": "¿Ves una película los fines de semana?", "options": [
+      {"en": "always", "es": "siempre", "say": "OL-ueis"},
+      {"en": "usually", "es": "casi siempre", "say": "IU-yu-a-li"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+      {"en": "never", "es": "nunca", "say": "NE-ver"}
+    ]},
+    {"id": "nokind", "type": "choice", "ask_es": "¿Qué no ves?", "options": [
+      {"en": "horror movies", "es": "películas de terror", "say": "JO-rer MU-vis"},
+      {"en": "romantic movies", "es": "películas románticas", "say": "rou-MAN-tik MU-vis"},
+      {"en": "soap operas", "es": "teleseries", "say": "soup A-pe-ras"},
+      {"en": "reality shows", "es": "realities", "say": "ri-A-li-ti shous"},
+      {"en": "cartoons", "es": "dibujos animados", "say": "kar-TUNS"},
+      {"en": "sports", "es": "deportes", "say": "sports"},
+      {"en": "the news", "es": "las noticias", "say": "de nus"}
+    ]},
+    {"id": "feel", "type": "choice", "ask_es": "¿Cómo es tu serie o película favorita?", "options": [
+      {"en": "funny", "es": "divertida", "say": "FA-ni"},
+      {"en": "exciting", "es": "emocionante", "say": "ik-SAI-ting"},
+      {"en": "interesting", "es": "interesante", "say": "IN-tres-ting"},
+      {"en": "romantic", "es": "romántica", "say": "rou-MAN-tik"},
+      {"en": "sad", "es": "triste", "say": "sad"},
+      {"en": "long", "es": "larga", "say": "long"},
+      {"en": "amazing", "es": "increíble", "say": "a-MEI-sing"}
+    ]},
+    {"id": "title", "type": "name", "ask_es": "¿Cuál es tu serie o película favorita?", "placeholder_es": "Escribe el título"}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I {freq} watch a movie on weekends.", "es": "{freq} veo una película los fines de semana.", "say": "ai {freq} uach a MU-vi on UIIK-ends"},
+    {"id": "p2", "en": "I don't watch {nokind}.", "es": "No veo {nokind}.", "say": "ai dount uach {nokind}"},
+    {"id": "p3", "en": "It's {feel}.", "es": "Es {feel}.", "say": "its {feel}"},
+    {"id": "p4", "en": "The story is great.", "es": "La historia es muy buena.", "say": "de STO-ri is greit"},
+    {"id": "p5", "en": "I never get tired of {title}.", "es": "Nunca me canso de {title}.", "say": "ai NE-ver guet TAI-erd ov {title}"}
+  ],
+  "words": [
+    {"en": "a movie", "es": "una película", "say": "a MU-vi"},
+    {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+    {"en": "I don't", "es": "no (hago algo)", "say": "ai dount", "note_es": "Va antes de la acción: I don't watch."},
+    {"en": "it's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de it is. Aquí habla de tu serie o película favorita."},
+    {"en": "the", "es": "el, la, los, las", "say": "de"},
+    {"en": "great", "es": "muy bueno, excelente", "say": "greit"},
+    {"en": "never", "es": "nunca", "say": "NE-ver"},
+    {"en": "get tired of", "es": "cansarse de", "say": "guet TAI-erd ov"}
+  ],
+  "tip": {
+    "id": "frequency",
+    "title_es": "Always, sometimes y never van antes de la acción",
+    "text_es": "En español podemos decir «Veo una película a veces» o «A veces veo una película». En inglés estas palabras van entre «I» y la acción: «I always watch», «I sometimes watch», «I never watch». Con never no se agrega don't: never ya dice que no.",
+    "phrases": ["p1", "p5"]
+  },
+  "sound": {
+    "id": "th-d",
+    "title_es": "La th de the",
+    "text_es": "La th de the suena parecido a la d de «nada»: suave, con la lengua tocando apenas los dientes de arriba. The se dice «de», corto y sin fuerza: the story.",
+    "words": [{"en": "the", "say": "de"}]
+  },
+  "hunt": [
+    {"en": "great", "es": "muy bueno, excelente", "say": "greit"},
+    {"en": "funny", "es": "divertido, que da risa", "say": "FA-ni"},
+    {"en": "new episode", "es": "episodio nuevo", "say": "nu E-pi-soud", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "it's", "the"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "never", "options": ["never", "movie", "great"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you watch movies on weekends?", "es": "¿Ves películas los fines de semana?", "say": "du iu uach MU-vis on UIIK-ends", "answer": "p1", "keywords": ["watch", "movie"]},
+    {"id": "q2", "en": "Is {title} funny?", "es": "¿{title} es divertida?", "say": "is {title} FA-ni", "answer": "p3", "keywords": ["it's"]},
+    {"id": "q3", "en": "What don't you watch?", "es": "¿Qué no ves?", "say": "uat dount iu uach", "answer": "p2", "keywords": ["don't", "watch"]}
+  ],
+  "review": [
+    {"lesson": "movies-series-1", "phrase": "p1"},
+    {"lesson": "movies-series-1", "phrase": "p2"}
+  ]
+}
