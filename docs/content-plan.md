@@ -302,7 +302,7 @@ topic has lessons 1–3 or 1–12. `parse_note` and `build_handoff` follow.
 | E | `movies-series-1`, `movies-series-2`, `movies-series-3` | 1, 2, 3 | Spec |
 | E | `video-games-1`, `video-games-2`, `video-games-3` | 1, 2, 3 | Spec |
 | E | `reading-1`, `reading-2`, `reading-3` | 1, 2, 3 | Spec |
-| E | `my-interest-1` | Yo y mi tema | Likes {thing}; does it ({do}) when and with whom; where. Every phrase must read right for every interest row |
+| E | `my-interest-1` | Yo y mi tema | Likes {thing}; how they follow it; how much (as written since 3 Dec: liking and following only, never `{do}`). Every phrase must read right for every interest row |
 | E | `my-interest-2` | Lo que hago | How often they {do}; what they do not do; what it is like (*relaxing, hard, fun*) |
 | E | `my-interest-3` | Conversemos | Wants to {do} more or better; can teach it; asks *Do you like {thing}? What do you like?* |
 | F | `sales-1`, `sales-2`, `sales-3` | 1, 2, 3 | Spec |

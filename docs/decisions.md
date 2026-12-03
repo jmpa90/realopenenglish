@@ -74,3 +74,15 @@ Two simulated learners walked the live site; `docs/learner-walk-fixes.md` has ev
 - **Pets gate, middle answer:** not split into "alive" and "from before" (it would need a third wording of twelve lessons). Its label now reads "No es mío, o ya no está conmigo, pero hay un animal que quiero mucho", which is true for both, as the variant's phrases are.
 - **"Tú" or "usted"** is a setting under "Sobre mí" for the tutor only; the page itself stays in "tú".
 - **The intro animation plays once, at 0.6 of its drawn speed,** and the landing's button is above it.
+
+## Final check, 3 Dec 2026, decided by the fixer under the same mandate
+
+An independent check of the live site found no blockers and six things that hurt; `docs/learner-walk-fixes.md` has each one.
+
+- **An animal that died is never read back as one the learner has.** "mi gato se murió", "tenía un perro", "mi gata se llamaba Luna", "falleció" next to an animal: the page says what it understood ("entendí que tu animal ya no está contigo. Lo siento mucho.") and offers classes about the animals they like. "No es así" brings the topic's question. An animal they have today is still read ("tenía un perro, ahora tengo una gata"), and a person who died is not taken for the animal.
+- **The pets gate has four answers** (this replaces "not split" above): "Sí"; "No es mío, pero hay un animal que quiero mucho" (the variant, now only for a living animal); "Tuve uno, y ya no está conmigo"; "No". The last two go to the generic topic with cats, dogs or all animals. A third wording of twelve lessons was not written: routing is the only way every line stays true for someone whose animal died.
+- **The generic topic speaks of liking and following only.** Its three lessons no longer use `{do}`: liking beekeeping is not keeping bees. They say what the learner likes, how they follow it (they choose: videos, reading, talking, learning), how much, how often they think about it, that it does not bore them, how long they can talk about it. `do` stays in the interest table, unused.
+- **Spanish and English say the same.** The rows `cats`, `dogs` and `animals` are "los gatos", "los perros", "los animales"; the page writes "gustan" and "encantan" before "los" or "las" ("Me gustan los gatos" for "I like cats"). The variant's "I love a cat a lot" is now "My favorite animal is a cat." and "I love {petname} a lot."
+- **A three-phrase class promises three phrases.** Its opening screen lists them in Spanish ("…" where an answer is not given yet), or says "tres frases nuevas" when they would not read well that way; the five-phrase goal is shown only to a five-phrase learner.
+- **A phone that cannot read aloud:** the listening part of a checkpoint shows the phrase in English, without the Spanish, and says so; with a voice, "¿No suena? Ver la frase escrita" does the same on request. "Mi avance" says what the learner already understands and recalls without a number.
+- **Neutral Spanish for two animal names:** "Gato naranja", "Perro mestizo"; "el botón naranja".

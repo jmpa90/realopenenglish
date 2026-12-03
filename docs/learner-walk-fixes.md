@@ -79,3 +79,38 @@ when it hears nothing, and "Seguir sin micrófono" puts things back.
   like the two drawings.
 - Whether the tutor keeps to the tone and to the phrases, and writes the summary.
 - The phone's own text size on a real Android, and the edge swipe on a real iPhone.
+
+## The final check of 3 Dec 2026 (0 blockers, 6 hurts, 17 polish)
+
+`tests/live_check.js` section 18 walks the six again; the decisions are in `docs/decisions.md`.
+
+| Item | Result | What was done |
+|---|---|---|
+| H1 A three-phrase class promises five phrases | Fixed | The opening screen of a three-phrase class lists its three phrases in Spanish, or says "tres frases nuevas"; "Al final puedes sumar dos frases más, si quieres." |
+| H2 "Mi gato se murió" read back as "Tengo un gato" | Fixed | Past and death wordings are detected; nothing is read as a pet of today. The page says "entendí que tu animal ya no está contigo. Lo siento mucho." with "No es así". |
+| H3 A bereaved owner speaks of the animal in the present | Fixed | A fourth gate answer, "Tuve uno, y ya no está conmigo", goes to the generic classes about the animals they like. The variant's label is now only "No es mío, pero hay un animal que quiero mucho". |
+| H4 Generic classes assume the learner does the hobby | Fixed | The three generic lessons speak of liking and following only; no "¿Cuándo lo haces?", no `{do}`. |
+| H5 Spanish and English say different things | Fixed | "I like cats." is "Me gustan los gatos."; "I love a cat a lot." is gone ("My favorite animal is a cat.", "I love Michi a lot."). |
+| H6 The checkpoint's listening part assumes speech, then a count | Fixed | Without a voice the phrase is written, in English only; "Mi avance" has no number. |
+| P2 Chilean words | Fixed | "Gato naranja", "Perro mestizo", "el botón naranja". |
+| P16 "Te puedo mostrar" in the cats class | Not fixed | The phrase stays in the generic lesson 3 (its sound and exercises are built on "show"). |
+
+### Left for later
+
+- P1 "Hoy prefiero seguir solo aquí" / "sigo solo aquí": "solo" reads as "only here", but a woman may read "alone". Needs a wording the owner likes.
+- P3 A long name is cut at 30 characters in the middle of a word.
+- P4 The "about" text is cut at 600 characters without a notice.
+- P5 Something already written is asked again ("aunque no tengo ninguno" still gets "¿Tienes mascota?"; "científico" still gets "¿científico o científica?").
+- P6 F1-5 can pair "ella" with "papá": the relation should be asked first.
+- P7 With two topics the home card shows the generic path title.
+- P8 A pasted tutor summary is trusted as written (an unfilled "{nombre}" is shown).
+- P9 The checkpoint hand-off sends 6 of the 12 phrases while the page says "tus frases de las clases 1 a 5".
+- P10 The microphone on "Mejor lo cuento hablando" fails without a message.
+- P11 One tap on "Probar con el micrófono" turns microphone mode on for later phrases.
+- P12 The landing animation: "medio minuto" against about 55 s, "L M M J V S D", "Frases bien: 1, 2, 4, 5", "copias y pegas".
+- P13 "Tu avance se guarda en este teléfono" on a desktop (an earlier decision chose "teléfono" as the plain word).
+- P14 A wrong address shows the storage's raw error page (needs a CloudFront error response).
+- P15 Free-text answers go into the English phrase as typed.
+- P16 "Mi plato favorito es cazuela"; the landing button on a cold load.
+- P17 The fixed bottom bar over the end of long pages, to be checked on real phones.
+- Not from the check: many interest rows still translate "I like stamps" as "Me gusta coleccionar estampillas" (an infinitive); only the three animal rows were aligned. A three-phrase class whose phrases start with an unanswered question falls back to "tres frases nuevas" (22 lessons); a `goal3_es` per lesson would say more.

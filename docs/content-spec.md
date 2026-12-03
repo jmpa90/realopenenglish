@@ -657,7 +657,7 @@ the focus of sessions 4 to 12 for the four whole topics, is the table in `docs/c
 | `driving` | Role {role}; drives {vehicle}; in {city}; shift {when} | Drives every day; does not drive at night or does; what the traffic is like | Wants a new truck or route; can take you; asks *Where do you want to go?* |
 | `hospitality` | Role {role}; works {where}; when; likes the guests | Serves food or makes coffee; does not work {when}; what a shift is like | Wants to speak with tourists; *Can I help you?*; asks *Do you want a table? What do you want to drink?* |
 | `business` | Has a business; sells or makes {product}; in {city}; works with {who} | Works every day; does not close on {day} or does; what the business is like | Wants more customers; can deliver; asks *What do you need? Do you want it today?* |
-| `my-interest` (generic) | Likes {thing}; does it ({do}) when, with whom, where | How often they {do}; what they do not do; what it is like (*relaxing, hard, fun*) | Wants to {do} more or better; can teach it; asks *Do you like {thing}? What do you like?* |
+| `my-interest` (generic) | Likes {thing}; how they follow it (*watch videos, read, talk, learn*); how much they like it | How often they think about it; it does not bore them; what it is like (*relaxing, hard, fun*) | How long they can talk about it; can show it; asks *Do you like {thing}? What do you like?* (liking and following only: `{do}` is not used, since liking a thing is not doing it) |
 
 For job topics, session 3 leans toward what the learner would ask a customer, a patient or a colleague,
 because that is where they will use it.
