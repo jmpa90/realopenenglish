@@ -45,9 +45,15 @@
     if (!r.ok) throw new Error(path + ': ' + r.status);
     return r.json();
   }
+  // content/generated/catalogue.json: topics written for a learner's interest (docs/lesson-generator.md). Optional:
+  // without it the page is the same as before.
+  const genCatalogue = () => fetch('content/generated/catalogue.json', { credentials: 'omit', cache: 'no-cache' })
+    .then(r => (r.ok ? r.json() : null)).catch(() => null);
   async function loadContent() {
-    [C.cat, C.interests, C.handoff, C.index] = await Promise.all(
-      ['catalogue', 'interests', 'handoff', 'index'].map(f => getJSON('content/' + f + '.json')));
+    let gen;
+    [C.cat, C.interests, C.handoff, C.index, gen] = await Promise.all(
+      ['catalogue', 'interests', 'handoff', 'index'].map(f => getJSON('content/' + f + '.json')).concat(genCatalogue()));
+    try { L.mergeGenerated(C.cat, C.index, gen); } catch (e) {}
   }
   // A lesson, or null when it is not written yet or cannot be read. The page never fails on a missing lesson.
   // C.raw holds the files; C.lessons holds them written for this learner ("[cansado/a]" as "cansada").
@@ -60,7 +66,8 @@
     const { topic, n } = L.lessonParts(id);
     let lesson = null;
     if (L.hasLesson(C.index, topic, n)) {
-      try { lesson = await getJSON('content/lessons/' + id + '.json'); } catch (e) { return null; }   // maybe offline: try again later
+      const t = L.topicById(C.cat, topic), dir = t && t.generated ? t.path : 'content/lessons/';
+      try { lesson = await getJSON(dir + id + '.json'); } catch (e) { return null; }   // maybe offline: try again later
       if (!lesson || lesson.format !== 2 || lesson.id !== id) lesson = null;
     }
     C.raw[id] = lesson;
@@ -288,7 +295,7 @@
   const SAMPLE = { en: 'Hello. This is your English class.', es: 'Hola. Esta es tu clase de inglés.', say: 'je-LOU dis is ior IN-glish klas' };
   const topicChips = (sel, act) => ['hobby', 'life', 'job'].map(kind => `
     <p class="small soft" style="margin:.8rem 0 .3rem"><b>${{ hobby: 'Lo que te gusta', life: 'Tu vida', job: 'Tu trabajo' }[kind]}</b></p>
-    <div class="chips">${C.cat.topics.filter(t => t.kind === kind).map(t => `<button class="chip ${sel.includes(t.id) ? 'sel' : ''}" data-a="${act}" data-v="${t.id}">${t.emoji} ${esc(t.name_es)}${hasAny(t.id) ? '' : ' <span class="tag">pronto</span>'}</button>`).join('')}</div>`).join('');
+    <div class="chips">${C.cat.topics.filter(t => t.kind === kind && (!t.generated || sel.includes(t.id))).map(t => `<button class="chip ${sel.includes(t.id) ? 'sel' : ''}" data-a="${act}" data-v="${t.id}">${t.emoji} ${esc(t.name_es)}${hasAny(t.id) ? '' : ' <span class="tag">pronto</span>'}</button>`).join('')}</div>`).join('');
   // The class a first run goes into: the first of the learner's topics that has its first lesson.
   const firstTopic = () => ob.topics.find(id => L.hasLesson(C.index, id, 1)) || (ob.interests.length && L.hasLesson(C.index, 'my-interest', 1) ? 'my-interest' : '');
   const OB = {
@@ -327,7 +334,8 @@
   };
   function obMatch() {
     if (ob.matchedFor === ob.about) return;
-    const t = L.matchTopics(ob.about, C.cat), r = L.matchInterests(ob.about, C.interests);
+    const t = L.matchTopics(ob.about, C.cat);
+    const r = L.matchInterests(ob.about, C.interests).filter(row => !t.some(id => topic(id).row === row));   // a topic written for the row wins
     ob.topics = t.slice(0, 5); ob.interests = r.slice(0, 1);
     ob.unmatched = ob.about.trim().length > 0 && !t.length && !r.length;   // spec 7.2: kept for the owner
     ob.picker = !t.length && !r.length; ob.matchedFor = ob.about;
@@ -827,7 +835,7 @@
       ${ui.flash ? `<div class="notice">${ui.flash}</div>` : ''}
       <p class="small soft" style="margin-bottom:.2rem">Tus días con inglés esta semana${when ? ' · Quedamos ' + (when[0] === today() ? 'hoy ' : 'mañana ') + esc(when[1]) : ''}</p>${weekStrip()}
       ${(pending && c.w) || (c && ui.noted === last) ? tutorFlow(last) : ''}
-      ${recallCard()}${classCard()}
+      ${recallCard()}${classCard()}${genCard()}
       ${pending && !c.w && !c.solo && classInfo(last).phrases.length ? `<div class="card dark" id="tutorOffer"><h3>🗣️ Si quieres, practica tu clase ${L.lessonParts(c.lesson).n} conversando</h3><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional: tu clase ya está completa.</p>
         <button class="btn btn-primary full" data-a="openTutor" data-v="${last}">Ver cómo es</button></div>` : ''}
       ${sayCard()}${user.classes.length ? animalCard() : ''}${logCard()}${momentsCard()}`;
@@ -957,8 +965,73 @@
   A.topicsEdit = () => go('topics');
   A.topicToggle = el => { const id = el.dataset.v; user.topics = user.topics.includes(id) ? user.topics.filter(x => x !== id) : user.topics.concat(id); save(); render(true); };
 
+  /* ---------- Topics written for an interest (docs/lesson-generator.md) ----------
+     The learner's interest is reported once; while a topic is being written home says so quietly, and when it is
+     ready home offers it for the next class. Nothing waits for the generator: when it is off, every answer is
+     {on: false} and the page is as before. */
+  const GEN_WAIT = ['queued', 'running'];
+  let genPolls = 0;
+  function guestId() {
+    let g = readLocal('ye-gid');
+    if (typeof g !== 'string' || !/^[0-9a-f]{24}$/.test(g)) {
+      g = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+      writeLocal('ye-gid', g);
+    }
+    return g;
+  }
+  function genTake(j) {
+    if (!user || !j || typeof j !== 'object') return;
+    const g = user.gen, before = JSON.stringify(g);
+    if (j.on !== true) { g.on = false; } else {
+      g.on = true; g.state = String(j.state || '');
+      for (const [k, v] of [['key', j.key], ['label', j.label], ['name', j.name_es], ['topic', j.topic]]) if (typeof v === 'string' && v) g[k] = v.slice(0, 80);
+    }
+    if (JSON.stringify(g) !== before) save();
+  }
+  async function genReport() {
+    const body = user && !user.gen.sent && user.gen.tried !== today() ? L.genReport(user) : null;
+    if (!body) return;
+    user.gen.tried = today();
+    try {
+      const r = await api('/api/interest', 'POST', Object.assign({ gid: guestId() }, body));
+      if (!r.ok) return;
+      const j = await r.json();
+      if (j.on === true) user.gen.sent = today();
+      genTake(j);
+    } catch (e) {}
+  }
+  async function genCheck() {
+    const g = user && user.gen;
+    if (!g || !g.on || !g.key) return;
+    const waiting = GEN_WAIT.includes(g.state), missing = g.state === 'ready' && g.topic && !L.topicById(C.cat, g.topic);
+    if (!waiting && !missing) return;
+    const shown = genCard();
+    try { const r = await api('/api/interest?key=' + encodeURIComponent(g.key)); if (r.ok) genTake(await r.json()); } catch (e) {}
+    if (g.state === 'ready' && g.topic && !L.topicById(C.cat, g.topic)) L.mergeGenerated(C.cat, C.index, await genCatalogue());
+    // Home is drawn again only when what it says changed and nothing is being typed.
+    const typing = document.activeElement && document.activeElement !== document.body;
+    if (ui.view === 'hoy' && !typing && genCard() !== shown) render(true);
+  }
+  setInterval(() => { if (user && ui.view === 'hoy' && !document.hidden && genPolls < 15) { genPolls++; genCheck(); } }, 60000);
+  function genCard() {
+    const g = user.gen;
+    if (!g || !g.on) return '';
+    const t = g.topic && L.topicById(C.cat, g.topic), plan = L.planNext(user, C.cat, C.index);
+    if (g.state === 'ready' && t && g.topic !== g.use && g.topic !== g.no && plan.n && plan.n <= t.sessions) {
+      return `<div class="card warm" id="genCard"><h3>Tu clase de ${esc(t.name_es)} está lista</h3>
+        <p class="soft">La escribimos a partir de lo que nos contaste. Empieza en tu próxima clase.</p>
+        <div class="stack"><button class="btn btn-primary full" data-a="genUse">Usar ${topicLabelPlain(t.id)}</button>
+        <button class="btn btn-ghost full" data-a="genNo">Seguir como antes</button></div></div>`;
+    }
+    const name = g.name || g.label;
+    return GEN_WAIT.includes(g.state) && name ? `<p class="small soft" id="genNote">Estamos preparando clases sobre ${esc(name)}.</p>` : '';
+  }
+  A.genUse = () => { const id = user.gen.topic; if (!user.topics.includes(id)) user.topics = user.topics.concat(id); user.gen.use = id; save(); render(true); };
+  A.genNo = () => { user.gen.no = user.gen.topic; save(); render(true); };
+
   /* ---------- Boot ---------- */
   async function startApp(flash) {
+    genReport().then(genCheck).catch(() => {});
     const plan = L.planNext(user, C.cat, C.index);   // the next class too, for its title on the home screen
     await preload(user.classes.map(c => c.lesson).concat(plan.n ? plan.skins.concat(plan.fallback || []).map(id => id + '-' + plan.n) : []));
     // A first class that was interrupted (a reload, the phone's back button) goes on where it stopped.

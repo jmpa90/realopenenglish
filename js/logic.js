@@ -433,7 +433,7 @@
   function newProfile() {
     return { v: 2, name: '', door: '', about: '', unmatched: false, topics: [], interests: [], wanted: [],
       set: doorDefaults(''), vals: {}, classes: [], ph: {}, hid: [], cp: {}, log: [], days: 0, ms: {},
-      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {}, rc: '' };
+      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {}, rc: '', gen: {} };
   }
   /* Reads whatever was stored. Returns {profile, from}: from is 'v2', or 'v1' when a version-1 profile was
      converted (name and "about" kept, lesson progress reset, set-up to be finished), or null for nothing usable. */
@@ -463,6 +463,36 @@
   const topicById = (cat, id) => cat.topics.find(t => t.id === id);
   const ownTopics = user => user.topics.concat(user.interests.length && !user.topics.includes('my-interest') ? ['my-interest'] : []);
 
+  /* A topic written for this learner's interest (docs/lesson-generator.md) takes the place of the generic one
+     for the sessions it has; my-interest comes back after them. */
+  const genFirst = (user, ids) => (user.gen && user.gen.use && ids.includes(user.gen.use) ? ids.filter(id => id !== 'my-interest') : ids);
+
+  /* The generated catalogue (content/generated/catalogue.json) joined to the shipped one: each topic once, never
+     over a hand-made one, its lessons in the index. Returns the ids added. Anything malformed is skipped. */
+  function mergeGenerated(cat, index, gen) {
+    const added = [];
+    if (!cat || !index || !gen || !Array.isArray(gen.topics)) return added;
+    index.lessons = index.lessons || {};
+    for (const t of gen.topics) {
+      if (!t || typeof t.id !== 'string' || !/^gen-[a-z0-9]+(-[a-z0-9]+)*$/.test(t.id) || cat.topics.some(x => x.id === t.id)) continue;
+      if (typeof t.path !== 'string' || t.path !== 'content/generated/' + t.id + '/' || !Array.isArray(t.lessons)) continue;
+      const lessons = t.lessons.filter(n => Number.isInteger(n) && n >= 1 && n <= SESSIONS);
+      if (!lessons.length || typeof t.name_es !== 'string') continue;
+      cat.topics.push(Object.assign({}, t, { kind: t.kind === 'job' ? 'job' : 'hobby', sessions: Math.max(...lessons),
+        keywords: Array.isArray(t.keywords) ? t.keywords : [], search_en: Array.isArray(t.search_en) ? t.search_en : [], generated: true }));
+      index.lessons[t.id] = lessons;
+      added.push(t.id);
+    }
+    return added;
+  }
+  /* What the page reports to the generator for this learner: the interest row they matched (their classes use the
+     generic topic), or the free text when nothing matched. null when there is nothing to report. */
+  function genReport(user) {
+    if (user.interests.length) return { row: user.interests[0] };
+    if (user.unmatched && user.about.trim()) return { text: user.about.trim().slice(0, 200) };
+    return null;
+  }
+
   /* What the home screen offers next (spec 8, "The path"). The position is the lowest session not done yet.
      It never skips: a later session is not offered while this one is open.
      skins: the learner's topics that have it. Otherwise daily-life (why: 'ends' when their topics stop before it,
@@ -473,7 +503,7 @@
     while (n <= SESSIONS && done.has(n)) n++;
     if (n > SESSIONS) return { n: null, finished: true, skins: [], others: [] };
     const sessionsOf = id => { const t = topicById(cat, id); return t ? t.sessions : 0; };
-    const skinsAt = k => own.filter(id => sessionsOf(id) >= k && hasLesson(index, id, k));
+    const skinsAt = k => genFirst(user, own.filter(id => sessionsOf(id) >= k && hasLesson(index, id, k)));
     const out = { n, finished: false, skins: skinsAt(n), fallback: null, why: null, others: [] };
     if (out.skins.length) return out;
     const fb = (cat.topics.find(t => t.fallback) || { id: 'daily-life' }).id;
@@ -487,7 +517,7 @@
     if (!user.classes.length) return [];
     const last = lessonParts(user.classes[user.classes.length - 1].lesson);
     const have = new Set(user.classes.map(c => c.lesson));
-    return ownTopics(user).filter(id => hasLesson(index, id, last.n) && !have.has(id + '-' + last.n)).map(id => ({ topic: id, n: last.n }));
+    return genFirst(user, ownTopics(user)).filter(id => hasLesson(index, id, last.n) && !have.has(id + '-' + last.n)).map(id => ({ topic: id, n: last.n }));
   }
 
   /* Days with English in the seven days that end today, and the line the hand-off carries (spec 6.2). */
@@ -628,7 +658,7 @@
     aboutFacts, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
     phraseKeywords, sayForSpanishVoice, buildHandoff, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
-    lessonParts, doneSessions, hasLesson, topicById, ownTopics, planNext, otraVuelta, weekDays, newestMilestone,
+    lessonParts, doneSessions, hasLesson, topicById, ownTopics, planNext, genFirst, mergeGenerated, genReport, otraVuelta, weekDays, newestMilestone,
     weekLine, addLog, phraseKey, learn, recallResult, duePhrases, recalled7, bytes, fitProfile,
     ANIMALS, AVATAR_SLOTS, KEEPSAKES, animalById, avatarFile, livedAt, keepsakesOf, wornItems, avatarLayers, avatarLabel, cleanAvatar };
 });

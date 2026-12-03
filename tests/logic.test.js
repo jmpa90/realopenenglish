@@ -372,4 +372,29 @@ test('the animal and its keepsakes: read from what was lived, files exist, older
     assert.deepStrictEqual(YE.migrate(Object.assign(JSON.parse(JSON.stringify(u)), { avatar: stored })).profile.avatar, want);
   assert.ok(YE.bytes(back.avatar) < 120, 'the animal takes ' + YE.bytes(back.avatar) + ' bytes of the profile');
 });
+test('a generated topic joins the catalogue, takes the generic topic\'s place, and leaves when withdrawn', () => {
+  const gcat = JSON.parse(JSON.stringify(cat)), index = { lessons: { 'my-interest': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'daily-life': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] } };
+  const fx = JSON.parse(fs.readFileSync(path.join(root, 'backend/generator/fixtures/lesson_set.json'), 'utf8')).topic;
+  const entry = Object.assign({}, fx, { id: 'gen-vegetable-garden', sessions: 3, path: 'content/generated/gen-vegetable-garden/', lessons: [1, 2, 3], generated: true, row: 'chess' });
+  const bad = [{ id: 'formula1', path: 'content/generated/formula1/', lessons: [1], name_es: 'x' }, { id: 'gen-x', path: '../../evil/', lessons: [1], name_es: 'x' },
+    { id: 'gen-y', path: 'content/generated/gen-y/', lessons: [], name_es: 'y' }, null, 'gen-z'];
+  assert.deepStrictEqual(YE.mergeGenerated(gcat, index, { topics: bad.concat(entry, entry) }), ['gen-vegetable-garden']);
+  assert.deepStrictEqual(YE.mergeGenerated(gcat, index, null), []);
+  assert.strictEqual(gcat.topics.filter(t => t.id === 'formula1').length, 1, 'a hand-made topic is never replaced');
+  assert.deepStrictEqual(index.lessons['gen-vegetable-garden'], [1, 2, 3]);
+  assert.deepStrictEqual(YE.matchTopics('me encanta la horticultura', gcat), ['gen-vegetable-garden']);
+  const u = YE.newProfile(); u.name = 'Ana'; u.interests = ['chess'];
+  assert.deepStrictEqual(YE.genReport(u), { row: 'chess' });
+  assert.deepStrictEqual(YE.planNext(u, gcat, index).skins, ['my-interest']);
+  u.topics = ['gen-vegetable-garden']; u.gen = { use: 'gen-vegetable-garden' };
+  assert.deepStrictEqual(YE.planNext(u, gcat, index).skins, ['gen-vegetable-garden']);
+  for (const n of [1, 2, 3]) u.classes.push({ lesson: 'gen-vegetable-garden-' + n, date: '2026-12-0' + n, t: 'x', n: 3, values: {} });
+  assert.deepStrictEqual([YE.planNext(u, gcat, index).skins, YE.planNext(u, gcat, index).fallback], [[], 'daily-life'], 'session 4: on as before');
+  const gone = YE.newProfile(); gone.name = 'Bo'; gone.interests = ['chess']; gone.topics = ['gen-withdrawn']; gone.gen = { use: 'gen-withdrawn' };
+  assert.deepStrictEqual(YE.planNext(gone, gcat, index).skins, ['my-interest'], 'a withdrawn topic leaves the generic one');
+  const free = YE.newProfile(); free.name = 'Cy'; free.unmatched = true; free.about = '  me gusta la cetrería  ';
+  assert.deepStrictEqual(YE.genReport(free), { text: 'me gusta la cetrería' });
+  free.unmatched = false; assert.strictEqual(YE.genReport(free), null);
+  assert.deepStrictEqual(YE.migrate(JSON.parse(JSON.stringify(u))).profile.gen, { use: 'gen-vegetable-garden' });
+});
 console.log(`\n${n} tests passed`);
