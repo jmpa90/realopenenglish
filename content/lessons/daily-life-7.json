@@ -49,9 +49,9 @@
   "words": [
     {"en": "at", "es": "a (con la hora)", "say": "at"},
     {"en": "There's", "es": "hay (una cosa)", "say": "ders", "note_es": "Para varias cosas se dice There are."},
-    {"en": "near", "es": "cerca de", "say": "nir"},
-    {"en": "home", "es": "casa, hogar", "say": "joum", "note_es": "Es el lugar donde vives, sea casa o departamento."},
+    {"en": "near my home", "es": "cerca de mi casa", "say": "nir mai joum", "note_es": "Near es «cerca de». Home es donde vives, sea casa o departamento."},
     {"en": "on Saturdays", "es": "los sábados", "say": "on SA-ter-deis"},
+    {"en": "Where", "es": "dónde", "say": "uer"},
     {"en": "the bathroom", "es": "el baño", "say": "de BAZ-rum"},
     {"en": "When", "es": "cuándo", "say": "uen"},
     {"en": "your birthday", "es": "tu cumpleaños", "say": "ior BERZ-dei"}

@@ -83,7 +83,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "Do you get up early?", "es": "¿Te levantas temprano?", "say": "du iu guet ap ER-li", "answer": "p1", "keywords": ["get", "up", "early"]},
-    {"id": "q2", "en": "What don't you do?", "es": "¿Qué cosa no haces?", "say": "uat dount iu du", "answer": "p2", "keywords": ["don't"]},
+    {"id": "q2", "en": "What's something you don't do?", "es": "¿Qué es algo que no haces?", "say": "uats SAM-zing iu dount du", "answer": "p2", "keywords": ["don't"]},
     {"id": "q3", "en": "What do you have in the morning?", "es": "¿Qué tomas en la mañana?", "say": "uat du iu jav in de MOR-ning", "answer": "p4", "keywords": ["have", "morning"]}
   ],
   "review": [

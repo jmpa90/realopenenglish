@@ -78,7 +78,7 @@
     {"type": "choose_phrase", "phrase": "p5"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "What did you do yesterday?", "es": "¿Qué hiciste ayer?", "say": "uat did iu du IES-ter-dei", "answer": "p2", "keywords": ["went"]},
+    {"id": "q1", "en": "Where did you go?", "es": "¿A dónde fuiste?", "say": "uer did iu gou", "answer": "p2", "keywords": ["went"]},
     {"id": "q2", "en": "What did you do last night?", "es": "¿Qué hiciste anoche?", "say": "uat did iu du last nait", "answer": "p3", "keywords": ["last", "night"]},
     {"id": "q3", "en": "Who did you talk to?", "es": "¿Con quién hablaste?", "say": "ju did iu tok tu", "answer": "p4", "keywords": ["talked"]}
   ],
