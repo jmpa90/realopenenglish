@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "cooking-1",
+  "topic": "cooking",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La cocina y yo",
+  "goal_es": "Vas a poder decir en inglés que te gusta cocinar, cuál es tu plato favorito, para quién cocinas, cuándo y qué ingrediente usas mucho.",
+  "slots": [
+    {"id": "dish", "type": "name", "ask_es": "¿Cuál es tu plato favorito para cocinar?", "placeholder_es": "Escribe el plato"},
+    {"id": "who", "type": "choice", "ask_es": "¿Para quién cocinas?", "options": [
+      {"en": "my family", "es": "mi familia", "say": "mai FA-mi-li"},
+      {"en": "my kids", "es": "mis hijos", "say": "mai kids"},
+      {"en": "my partner", "es": "mi pareja", "say": "mai PART-ner"},
+      {"en": "my friends", "es": "mis amigos", "say": "mai frends"},
+      {"en": "my grandkids", "es": "mis nietos", "say": "mai GRAND-kids"},
+      {"en": "myself", "es": "mí", "say": "mai-SELF"}
+    ]},
+    {"id": "when", "type": "choice", "ask_es": "¿Cuándo cocinas?", "options": [
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "at noon", "es": "al mediodía", "say": "at nun"}
+    ]},
+    {"id": "ing", "type": "choice", "ask_es": "¿Qué ingrediente usas mucho?", "options": [
+      {"en": "garlic", "es": "mucho ajo", "say": "GAR-lik"},
+      {"en": "onions", "es": "mucha cebolla", "say": "A-nions"},
+      {"en": "salt", "es": "mucha sal", "say": "solt"},
+      {"en": "olive oil", "es": "mucho aceite de oliva", "say": "A-liv oil"},
+      {"en": "lemon", "es": "mucho limón", "say": "LE-mon"},
+      {"en": "cilantro", "es": "mucho cilantro", "say": "si-LAN-trou"},
+      {"en": "pepper", "es": "mucha pimienta", "say": "PE-per"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like to cook.", "es": "Me gusta cocinar.", "say": "ai laik tu kuk"},
+    {"id": "p2", "en": "My favorite dish is {dish}.", "es": "Mi plato favorito es {dish}.", "say": "mai FEI-vrit dish is {dish}"},
+    {"id": "p3", "en": "I cook for {who}.", "es": "Cocino para {who}.", "say": "ai kuk for {who}"},
+    {"id": "p4", "en": "I cook {when}.", "es": "Cocino {when}.", "say": "ai kuk {when}"},
+    {"id": "p5", "en": "I use a lot of {ing}.", "es": "Uso {ing}.", "say": "ai ius a lat ov {ing}"}
+  ],
+  "words": [
+    {"en": "I like to", "es": "me gusta (hacer algo)", "say": "ai laik tu"},
+    {"en": "cook", "es": "cocinar", "say": "kuk"},
+    {"en": "my favorite dish", "es": "mi plato favorito", "say": "mai FEI-vrit dish", "note_es": "Dish es el plato preparado, la receta."},
+    {"en": "is", "es": "es", "say": "is"},
+    {"en": "for", "es": "para", "say": "for"},
+    {"en": "I use", "es": "uso", "say": "ai ius"},
+    {"en": "a lot of", "es": "mucho, mucha", "say": "a lat ov"}
+  ],
+  "tip": {
+    "id": "subject-i",
+    "title_es": "En inglés siempre se dice I",
+    "text_es": "En español «Cocino» ya dice quién cocina. En inglés la acción sola no basta: siempre va I adelante. «Cocino para…» es «I cook for…», nunca «Cook for…». Y esa I se escribe siempre con mayúscula, vaya donde vaya en la frase.",
+    "phrases": ["p3", "p4"]
+  },
+  "sound": {
+    "id": "silent-e",
+    "title_es": "La e del final no suena",
+    "text_es": "En muchas palabras en inglés, la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Use es «ius», y favorite es «FEI-vrit», sin «te» al final.",
+    "words": [{"en": "like", "say": "laik"}, {"en": "use", "say": "ius"}, {"en": "favorite", "say": "FEI-vrit"}]
+  },
+  "hunt": [
+    {"en": "cook", "es": "cocinar", "say": "kuk"},
+    {"en": "a lot of", "es": "mucho, mucha", "say": "a lat ov"},
+    {"en": "let's cook", "es": "vamos a cocinar", "say": "lets kuk", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "dish", "options": ["dish", "cook", "lot"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "use", "options": ["use", "dish", "for"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you like to cook?", "es": "¿Te gusta cocinar?", "say": "du iu laik tu kuk", "answer": "p1", "keywords": ["like", "cook"]},
+    {"id": "q2", "en": "What's your favorite dish?", "es": "¿Cuál es tu plato favorito?", "say": "uats ior FEI-vrit dish", "answer": "p2", "keywords": ["favorite", "dish"]},
+    {"id": "q3", "en": "Who do you cook for?", "es": "¿Para quién cocinas?", "say": "ju du iu kuk for", "answer": "p3", "keywords": ["cook", "for"]}
+  ]
+}
