@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "daily-life-2",
+  "topic": "daily-life",
+  "lesson": 2,
+  "level": "a0",
+  "title_es": "Mi tarde",
+  "phrases": [
+    {"id": "p1", "en": "I have lunch at {time}.", "es": "Almuerzo a la {time}.", "say": "ai jav lanch at {time}"},
+    {"id": "p2", "en": "I go home.", "es": "Me voy a la casa.", "say": "ai gou joum"},
+    {"id": "p3", "en": "I cook dinner.", "es": "Cocino la cena.", "say": "ai kuk DI-ner"},
+    {"id": "p4", "en": "I watch TV with {who}.", "es": "Veo tele con {who}.", "say": "ai uach ti-VI uiz {who}"},
+    {"id": "p5", "en": "I go to bed late.", "es": "Me acuesto tarde.", "say": "ai gou tu bed leit"}
+  ],
+  "words": [
+    {"en": "I have lunch", "es": "almuerzo", "say": "ai jav lanch"},
+    {"en": "home", "es": "a la casa", "say": "joum"},
+    {"en": "I cook", "es": "cocino", "say": "ai kuk"},
+    {"en": "dinner", "es": "la cena", "say": "DI-ner"},
+    {"en": "I watch TV", "es": "veo tele", "say": "ai uach ti-VI"},
+    {"en": "with", "es": "con", "say": "uiz"},
+    {"en": "to bed", "es": "a la cama", "say": "tu bed"},
+    {"en": "late", "es": "tarde", "say": "leit"}
+  ]
+}

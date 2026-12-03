@@ -1,0 +1,5 @@
+# The version OpenAI's plugin docs pin for their Python examples
+# (https://developers.openai.com/plugins/build/mcp-server.md, read 3 Dec 2026).
+# PyPI's latest is 2.3.0; the documented examples import mcp.server.fastmcp, the 1.x API.
+mcp==1.30.0
+uvicorn==0.55.0
