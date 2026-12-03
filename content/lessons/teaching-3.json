@@ -1,0 +1,81 @@
+{
+  "format": 2,
+  "id": "teaching-3",
+  "topic": "teaching",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En la sala, en inglés",
+  "goal_es": "Vas a poder decir qué quieres lograr, ofrecer una explicación de nuevo y preguntar si te entendieron y si hay dudas.",
+  "slots": [
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
+      {"en": "teach in English", "es": "enseñar en inglés", "say": "tiich in IN-glish"},
+      {"en": "speak English", "es": "hablar inglés", "say": "spiik IN-glish"},
+      {"en": "read in English", "es": "leer en inglés", "say": "riid in IN-glish"},
+      {"en": "teach abroad", "es": "enseñar en el extranjero", "say": "tiich a-BROD"},
+      {"en": "help my students", "es": "ayudar a mis alumnos", "say": "jelp mai STU-dents"},
+      {"en": "learn more", "es": "aprender más", "say": "lern mor"}
+    ]},
+    {"id": "subject", "type": "choice", "ask_es": "¿Qué enseñas?", "options": [
+      {"en": "math", "es": "matemática", "say": "maz"},
+      {"en": "Spanish", "es": "lenguaje", "say": "SPA-nish"},
+      {"en": "science", "es": "ciencias", "say": "SAI-ens"},
+      {"en": "history", "es": "historia", "say": "JIS-to-ri"},
+      {"en": "music", "es": "música", "say": "MIU-sik"},
+      {"en": "art", "es": "arte", "say": "art"},
+      {"en": "PE", "es": "educación física", "say": "pi-II"},
+      {"en": "everything", "es": "de todo", "say": "EV-ri-zing"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to {goal}.", "es": "Quiero {goal}.", "say": "ai uant tu {goal}"},
+    {"id": "p2", "en": "I can explain it again.", "es": "Lo puedo explicar de nuevo.", "say": "ai kan ik-SPLEIN it a-GUEN"},
+    {"id": "p3", "en": "I can teach you {subject}.", "es": "Te puedo enseñar {subject}.", "say": "ai kan tiich iu {subject}"},
+    {"id": "p4", "en": "Do you understand?", "es": "¿Entiendes?", "say": "du iu an-der-STAND"},
+    {"id": "p5", "en": "Do you have any questions?", "es": "¿Tienes alguna pregunta?", "say": "du iu jav E-ni KUES-chons"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},
+    {"en": "I can", "es": "puedo", "say": "ai kan"},
+    {"en": "explain it", "es": "explicarlo", "say": "ik-SPLEIN it"},
+    {"en": "again", "es": "de nuevo, otra vez", "say": "a-GUEN"},
+    {"en": "you", "es": "tú, te, a ti", "say": "iu"},
+    {"en": "Do you", "es": "así empieza una pregunta a otra persona", "say": "du iu"},
+    {"en": "understand", "es": "entender", "say": "an-der-STAND"},
+    {"en": "any questions", "es": "alguna pregunta", "say": "E-ni KUES-chons"}
+  ],
+  "tip": {
+    "id": "questions-do",
+    "title_es": "Las preguntas empiezan con Do you",
+    "text_es": "En español una pregunta se nota por el tono: «¿Entiendes?». En inglés se pone Do you al principio: «Do you understand». Do no se traduce: solo avisa que viene una pregunta. Pasa lo mismo en «Do you have any questions».",
+    "phrases": ["p4", "p5"]
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "Las consonantes del final se dicen",
+    "text_es": "En español casi ninguna palabra termina en t o en d, y por costumbre no las decimos. En inglés hay que decirlas: want termina en t y understand termina en d. Dilas cortas, sin agregar una vocal después.",
+    "words": [{"en": "want", "say": "uant"}, {"en": "understand", "say": "an-der-STAND"}]
+  },
+  "hunt": [
+    {"en": "questions", "es": "preguntas", "say": "KUES-chons"},
+    {"en": "again", "es": "de nuevo, otra vez", "say": "a-GUEN"},
+    {"en": "raise your hand", "es": "levanta la mano", "say": "reis ior jand", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "again", "options": ["again", "any", "you"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p1", "keywords": ["want"]},
+    {"id": "q2", "en": "Can you explain it again?", "es": "¿Lo puedes explicar de nuevo?", "say": "kan iu ik-SPLEIN it a-GUEN", "answer": "p2", "keywords": ["explain", "again"]},
+    {"id": "q3", "en": "Can you teach me {subject}?", "es": "¿Me puedes enseñar {subject}?", "say": "kan iu tiich mi {subject}", "answer": "p3", "keywords": ["teach"]}
+  ],
+  "review": [
+    {"lesson": "teaching-1", "phrase": "p2"},
+    {"lesson": "teaching-2", "phrase": "p3"}
+  ]
+}
