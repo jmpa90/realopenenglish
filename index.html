@@ -3,676 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tu Inglés — clases que tratan de ti</title>
+<title>Ya Entendí — clases de inglés que tratan de ti</title>
 <style>
   :root {
-    --ink: #17203a;
-    --ink-soft: #55607a;
-    --bg: #f7f4ee;
-    --card: #ffffff;
-    --line: #e7e1d6;
-    --accent: #ff6b4a;
-    --accent-dark: #e2512f;
-    --green: #1f9d6b;
-    --green-soft: #e3f5ec;
-    --blue: #3557e0;
-    --blue-soft: #e8edff;
-    --yellow: #ffc94d;
-    --radius: 20px;
-    --shadow: 0 10px 30px rgba(23, 32, 58, .08);
+    --ink: #17203a; --ink-soft: #55607a; --bg: #f7f4ee; --card: #ffffff; --line: #e7e1d6;
+    --accent: #ff6b4a; --accent-dark: #e2512f; --green: #1f9d6b; --green-soft: #e3f5ec;
+    --blue: #3557e0; --blue-soft: #e8edff; --yellow: #ffc94d; --warm: #fff8e6;
+    --radius: 1.1rem; --shadow: 0 .5rem 1.6rem rgba(23, 32, 58, .08);
   }
   * { box-sizing: border-box; }
+  html { font-size: 106.25%; -webkit-text-size-adjust: 100%; }
+  html.big1 { font-size: 121%; }
+  html.big2 { font-size: 137%; }
   html, body { margin: 0; }
   body {
     font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    background: var(--bg); color: var(--ink); line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
+    background: var(--bg); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased;
   }
   button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
-  input { font: inherit; color: inherit; }
-  h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -.02em; }
+  input, textarea { font: inherit; color: inherit; }
+  h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+  p { margin: .5rem 0; }
+  a { color: var(--blue); }
   .hidden { display: none !important; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .wrap { max-width: 36rem; margin: 0 auto; padding: 0 1rem 6.5rem; }
+  .soft { color: var(--ink-soft); }
+  .small { font-size: .88rem; }
+  .center { text-align: center; }
 
-  /* top bar */
-  .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
-  .logo-mark {
-    width: 36px; height: 36px; border-radius: 12px; background: var(--ink); color: var(--yellow);
-    display: grid; place-items: center; font-weight: 900; font-size: 15px;
-  }
-  .badge {
-    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
-    padding: 5px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue);
-  }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .8rem 0; }
+  .logo { display: flex; align-items: center; gap: .5rem; font-weight: 800; }
+  .logo-mark { width: 2.1rem; height: 2.1rem; border-radius: .7rem; background: var(--ink); color: var(--yellow); display: grid; place-items: center; font-weight: 900; font-size: .8rem; }
+  .badge { display: inline-flex; align-items: center; font-size: .72rem; font-weight: 700; padding: .25rem .6rem; border-radius: 99rem; background: var(--blue-soft); color: var(--blue); }
   .badge.demo { background: #fff3d6; color: #8a5a00; }
+  .badge.ok { background: var(--green-soft); color: #14523a; }
 
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    padding: 14px 22px; border-radius: 14px; font-weight: 700; transition: transform .12s, box-shadow .12s, background .12s;
-  }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.2rem; padding: .7rem 1.2rem; border-radius: .9rem; font-weight: 700; text-align: center; text-decoration: none; }
   .btn:active { transform: translateY(1px); }
-  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 0 var(--accent-dark); }
-  .btn-primary:hover { background: #ff7a5c; }
-  .btn-primary:disabled { background: #d9d4ca; box-shadow: 0 6px 0 #c4beb2; cursor: not-allowed; }
-  .btn-ghost { background: var(--card); border: 1.5px solid var(--line); }
-  .btn-ghost:hover { border-color: var(--ink); }
-  .btn-google { background: #fff; border: 1.5px solid var(--line); box-shadow: var(--shadow); font-size: 17px; padding: 16px 26px; }
-  .btn-google:hover { border-color: var(--ink); }
-  .btn-sm { padding: 9px 14px; border-radius: 11px; font-size: 14px; }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 .3rem 0 var(--accent-dark); }
+  .btn-primary:disabled { background: #d9d4ca; box-shadow: 0 .3rem 0 #c4beb2; cursor: not-allowed; }
+  .btn-ghost { background: var(--card); border: 1.5px solid var(--line); color: var(--ink); }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-sm { min-height: 2.6rem; padding: .4rem .9rem; border-radius: .7rem; font-size: .92rem; }
+  .btn.full { width: 100%; }
+  .btn.live { background: var(--accent); color: #fff; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .6; } }
+  .link { text-decoration: underline; color: var(--ink-soft); font-weight: 600; padding: .5rem 0; text-align: left; }
+  .stack { display: grid; gap: .7rem; }
+  .row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+  .row > .grow { flex: 1; }
 
-  /* landing */
-  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 40px 0 60px; }
-  .hero h1 { font-size: clamp(38px, 6vw, 62px); font-weight: 900; }
+  .card { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 1.1rem; margin: 0 0 1rem; }
+  .card h3 { font-size: 1.15rem; margin-bottom: .4rem; }
+  .card.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .card.dark .soft { color: #c9cfdd; }
+  .card.warm { background: var(--warm); border-color: #e9cf8b; }
+  .card.quiet { background: var(--green-soft); border-color: #bfe6d3; }
+  .notice { background: var(--blue-soft); border-radius: .9rem; padding: .8rem 1rem; margin: 0 0 1rem; }
+  .field { width: 100%; padding: .9rem 1rem; border-radius: .9rem; border: 1.5px solid var(--line); background: var(--card); font-size: 1.05rem; outline: none; }
+  .field:focus { border-color: var(--blue); box-shadow: 0 0 0 .25rem var(--blue-soft); }
+  textarea.field { min-height: 7.5rem; resize: vertical; line-height: 1.5; }
+
+  .hero h1 { font-size: 2.3rem; font-weight: 900; margin: .9rem 0 .6rem; }
   .hero h1 em { font-style: normal; color: var(--accent); }
-  .hero p.lead { font-size: 19px; color: var(--ink-soft); max-width: 46ch; margin: 18px 0 28px; }
-  .hero small { display: block; margin-top: 14px; color: var(--ink-soft); }
-  .mock {
-    background: var(--card); border-radius: 28px; padding: 22px; box-shadow: var(--shadow);
-    transform: rotate(1.5deg); border: 1.5px solid var(--line);
-  }
-  .mock .bubble { margin: 10px 0; }
-  .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 70px; }
-  .feat { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  .feat .ico { font-size: 28px; }
-  .feat h3 { font-size: 18px; margin: 10px 0 6px; }
-  .feat p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .hero .lead { font-size: 1.1rem; color: var(--ink-soft); }
+  .feat { display: flex; gap: .8rem; align-items: flex-start; }
+  .feat .ico { font-size: 1.6rem; }
 
-  /* onboarding */
-  .onb { max-width: 620px; margin: 20px auto 60px; }
-  .steps { display: flex; gap: 6px; margin-bottom: 26px; }
-  .steps i { flex: 1; height: 6px; border-radius: 99px; background: var(--line); transition: background .2s; }
-  .steps i.on { background: var(--accent); }
-  .onb h2 { font-size: 30px; font-weight: 800; }
-  .onb p.sub { color: var(--ink-soft); margin: 8px 0 24px; }
-  .field {
-    width: 100%; padding: 16px 18px; border-radius: 14px; border: 1.5px solid var(--line);
-    background: var(--card); font-size: 18px; outline: none;
-  }
-  .field:focus { border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); }
-  .opts { display: grid; gap: 12px; }
-  .opts.two { grid-template-columns: 1fr 1fr; }
-  .opt {
-    text-align: left; padding: 16px 18px; border-radius: 16px; background: var(--card);
-    border: 1.5px solid var(--line); display: flex; gap: 14px; align-items: center; transition: border-color .12s, background .12s;
-  }
-  .opt:hover { border-color: var(--ink-soft); }
+  .dots { display: flex; gap: .3rem; margin: .4rem 0 1.2rem; }
+  .dots i { flex: 1; height: .35rem; border-radius: 99rem; background: var(--line); }
+  .dots i.on { background: var(--accent); }
+  h2.q { font-size: 1.6rem; font-weight: 800; }
+  .opt { text-align: left; padding: .9rem 1rem; border-radius: 1rem; background: var(--card); border: 1.5px solid var(--line); display: flex; gap: .8rem; align-items: center; width: 100%; min-height: 3.4rem; font-weight: 700; }
+  .opt .e { font-size: 1.5rem; }
+  .opt small { display: block; font-weight: 500; color: var(--ink-soft); }
   .opt.sel { border-color: var(--blue); background: var(--blue-soft); }
-  .opt .e { font-size: 26px; }
-  .opt b { display: block; }
-  .opt span { color: var(--ink-soft); font-size: 14px; }
-  .onb-nav { display: flex; justify-content: space-between; margin-top: 28px; }
+  .opt.ok { border-color: var(--green); background: var(--green-soft); }
+  .opt.no { opacity: .45; text-decoration: line-through; }
+  .opts2 { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .chips { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+  .chip { display: inline-flex; align-items: center; gap: .35rem; padding: .5rem .8rem; border-radius: 99rem; background: var(--card); border: 1.5px solid var(--line); font-weight: 700; font-size: .95rem; min-height: 2.6rem; }
+  .chip.sel { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+  .chip.on { background: var(--green-soft); border-color: #bfe6d3; color: #14523a; }
+  .chip .tag { font-size: .7rem; font-weight: 700; color: #8a5a00; background: #fff3d6; border-radius: 99rem; padding: .05rem .4rem; }
+  .nav-row { display: flex; justify-content: space-between; gap: .6rem; margin-top: 1.4rem; }
 
-  /* app */
-  .app-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin: 8px 0 20px; }
-  .app-head h2 { font-size: 30px; font-weight: 800; }
-  .app-head p { margin: 4px 0 0; color: var(--ink-soft); }
-  .stats { display: flex; gap: 10px; }
-  .stat { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 8px 14px; font-weight: 800; }
-  .stat small { display: block; font-weight: 600; color: var(--ink-soft); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
-  .tabs { display: flex; gap: 6px; background: #ece7dc; padding: 5px; border-radius: 14px; width: fit-content; max-width: 100%; overflow-x: auto; margin-bottom: 22px; }
-  .tab { padding: 9px 16px; border-radius: 10px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
-  .tab.on { background: var(--card); color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.06); }
-  .panel { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 60px; }
+  .week { display: flex; gap: .35rem; margin: .3rem 0 1rem; }
+  .week span { flex: 1; text-align: center; padding: .35rem 0; border-radius: .7rem; background: var(--card); border: 1.5px solid var(--line); font-weight: 700; font-size: .8rem; color: var(--ink-soft); }
+  .week span.on { background: var(--green); border-color: var(--green); color: #fff; }
+  .week span.today { outline: 2px solid var(--ink); outline-offset: 1px; }
 
-  .plan { display: grid; gap: 14px; }
-  .task {
-    display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 16px;
-    border: 1.5px solid var(--line); text-align: left; width: 100%; transition: border-color .12s, transform .12s;
-  }
-  .task:hover { border-color: var(--ink); transform: translateX(3px); }
-  .task .e { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; background: var(--blue-soft); flex: none; }
-  .task b { display: block; font-size: 17px; }
-  .task span { color: var(--ink-soft); font-size: 14px; }
-  .task .chk { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; color: transparent; flex: none; font-weight: 900; }
-  .task.done .chk { background: var(--green); border-color: var(--green); color: #fff; }
-  .why { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: var(--green-soft); color: #14523a; font-size: 14px; }
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1.5px solid var(--line); display: flex; justify-content: center; padding: .3rem .3rem calc(.3rem + env(safe-area-inset-bottom)); z-index: 5; }
+  .nav button { flex: 1; max-width: 9rem; padding: .45rem .2rem; border-radius: .8rem; font-weight: 700; font-size: .8rem; color: var(--ink-soft); display: grid; gap: .1rem; justify-items: center; }
+  .nav button span { font-size: 1.3rem; }
+  .nav button.on { background: var(--blue-soft); color: var(--blue); }
 
-  /* flashcards */
-  .fc-wrap { max-width: 480px; margin: 0 auto; text-align: center; }
-  .fc {
-    min-height: 240px; border-radius: 24px; background: var(--ink); color: #fff; padding: 30px; width: 100%;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; box-shadow: var(--shadow);
-  }
-  .fc .w { font-size: 38px; font-weight: 900; letter-spacing: -.02em; }
-  .fc .t { font-size: 22px; color: var(--yellow); font-weight: 700; }
-  .fc .ex { font-size: 16px; opacity: .85; max-width: 32ch; }
-  .fc .hint { font-size: 13px; opacity: .6; margin-top: 6px; }
-  .fc-nav { display: flex; justify-content: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-  .count { color: var(--ink-soft); font-size: 14px; margin-bottom: 12px; font-weight: 700; }
-
-  /* quiz */
-  .quiz { max-width: 520px; margin: 0 auto; }
-  .quiz h3 { font-size: 24px; margin-bottom: 18px; }
-  .quiz h3 em { font-style: normal; color: var(--blue); }
-  .q-opt { width: 100%; text-align: left; padding: 15px 18px; border-radius: 14px; border: 1.5px solid var(--line); font-weight: 600; margin-bottom: 10px; }
-  .q-opt:hover:not(:disabled) { border-color: var(--ink); }
-  .q-opt.ok { background: var(--green-soft); border-color: var(--green); }
-  .q-opt.bad { background: #ffe9e4; border-color: var(--accent); }
-  .result { text-align: center; padding: 20px 0; }
-  .result .big { font-size: 56px; }
-
-  /* chat */
-  .chat { max-width: 620px; margin: 0 auto; }
-  .chat-log { display: flex; flex-direction: column; gap: 10px; min-height: 220px; margin: 14px 0; }
-  .bubble { padding: 12px 16px; border-radius: 18px; max-width: 85%; width: fit-content; }
-  .bubble.ai { background: var(--blue-soft); border-bottom-left-radius: 6px; }
-  .bubble.me { background: var(--ink); color: #fff; align-self: flex-end; margin-left: auto; border-bottom-right-radius: 6px; }
-  .bubble small { display: block; opacity: .7; font-size: 13px; margin-top: 4px; }
-  .bubble .say { font-size: 13px; font-weight: 700; color: var(--blue); margin-top: 6px; padding: 0; }
-  .sugs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-  .sug { padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); font-size: 14px; font-weight: 600; background: var(--card); }
-  .sug:hover { border-color: var(--blue); color: var(--blue); }
-  .chat-in { display: flex; gap: 10px; }
-  .chat-in .field { font-size: 16px; padding: 13px 16px; }
-
-  @media (max-width: 760px) {
-    .hero { grid-template-columns: 1fr; padding-top: 16px; }
-    .mock { transform: none; }
-    .feats { grid-template-columns: 1fr; }
-    .opts.two { grid-template-columns: 1fr; }
-    .panel { padding: 18px; }
-  }
-
-  /* v2: personal lesson */
-  textarea.field { min-height: 130px; resize: vertical; font-size: 17px; line-height: 1.5; }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
-  .chip { padding: 7px 13px; border-radius: 999px; background: var(--green-soft); color: #14523a; font-weight: 700; font-size: 14px; }
-  .chip.pick { background: var(--card); border: 1.5px solid var(--line); color: var(--ink); }
-  .chip.pick.sel { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
-  .mic { background: var(--ink); color: #fff; }
-  .mic.live { background: var(--accent); animation: pulse 1s infinite; }
-  @keyframes pulse { 50% { opacity: .65; } }
-  .lesson { max-width: 620px; margin: 0 auto; }
-  .lesson h3 { font-size: 24px; margin-bottom: 6px; }
-  .lesson p.sub { color: var(--ink-soft); margin: 0 0 20px; }
-  .lsteps { display: flex; gap: 6px; margin-bottom: 22px; }
-  .lsteps i { flex: 1; height: 6px; border-radius: 99px; background: var(--line); }
-  .lsteps i.on { background: var(--green); }
-  .frow { margin-bottom: 16px; }
-  .frow label { display: block; font-weight: 700; margin-bottom: 6px; }
-  .frow .field { font-size: 16px; padding: 12px 14px; }
-  .frow.inline { display: flex; gap: 12px; }
-  .frow.inline > div { flex: 1; }
-  select.field { appearance: auto; }
-  .sent { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 16px; margin-bottom: 10px; }
-  .sent .en { font-size: 19px; font-weight: 700; }
-  .sent .es { color: var(--ink-soft); font-size: 14px; }
-  .sent button.play { width: 40px; height: 40px; border-radius: 12px; background: var(--blue-soft); flex: none; font-size: 18px; }
-  .scaf { background: #fff8e6; border: 1.5px dashed #e9cf8b; border-radius: 14px; padding: 12px 16px; margin: 14px 0; font-weight: 700; }
-  .scaf small { display: block; font-weight: 600; color: #8a5a00; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
-  .fb { margin: 12px 0; padding: 12px 16px; border-radius: 14px; font-weight: 600; }
+  .lhead { display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; }
+  .lbar { flex: 1; height: .5rem; border-radius: 99rem; background: var(--line); overflow: hidden; }
+  .lbar i { display: block; height: 100%; background: var(--green); border-radius: 99rem; }
+  .step { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); margin-bottom: .3rem; }
+  .phrase { text-align: center; padding: 1.2rem 1rem; }
+  .phrase .es { color: var(--ink-soft); font-size: 1.05rem; }
+  .phrase .en { font-size: 1.6rem; font-weight: 800; margin: .5rem 0 .3rem; line-height: 1.25; }
+  .phrase .say { font-size: 1.1rem; color: var(--blue); font-weight: 700; letter-spacing: .01em; }
+  .cue { font-size: 1.4rem; font-weight: 800; text-align: center; padding: 1.2rem .5rem; }
+  .line { display: flex; gap: .7rem; align-items: flex-start; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  .line:last-child { border-bottom: 0; }
+  .line .en { font-weight: 800; }
+  .line .es { color: var(--ink-soft); font-size: .92rem; }
+  .line .say { color: var(--blue); font-weight: 700; font-size: .92rem; }
+  .play { width: 2.6rem; height: 2.6rem; border-radius: .8rem; background: var(--blue-soft); flex: none; font-size: 1.1rem; }
+  .fb { margin: .8rem 0; padding: .7rem 1rem; border-radius: .9rem; font-weight: 600; }
   .fb.ok { background: var(--green-soft); color: #14523a; }
   .fb.soft { background: var(--blue-soft); color: #24388f; }
-  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  .lnav { display: flex; justify-content: flex-end; margin-top: 22px; }
-  .gpt { margin-top: 20px; padding: 18px; border-radius: 16px; background: var(--ink); color: #fff; }
-  .gpt p { margin: 6px 0 14px; opacity: .85; font-size: 15px; }
-  .fact { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .fact small { color: var(--ink-soft); display: block; }
-  .gsteps { margin: 16px 0 10px; padding-left: 22px; }
-  .gsteps li { margin: 6px 0; font-size: 16px; }
-  .gpt .gnote { font-size: 13px; opacity: .75; margin: 8px 0 6px; }
-  .glink { color: #fff; text-decoration: underline; font-size: 13px; opacity: .85; padding: 0; }
-  details.back { margin-top: 16px; border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; }
-  details.back summary { font-weight: 700; cursor: pointer; }
-  details.back p { color: var(--ink-soft); font-size: 14px; margin: 10px 0; }
+  .build { min-height: 3.4rem; border: 1.5px dashed var(--line); border-radius: .9rem; padding: .6rem; display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; background: var(--card); margin-bottom: .8rem; font-weight: 800; font-size: 1.15rem; }
+  .piece { padding: .6rem .9rem; border-radius: .8rem; background: var(--card); border: 1.5px solid var(--line); font-weight: 800; font-size: 1.1rem; min-height: 2.9rem; }
+  .piece.used { visibility: hidden; }
+  .piece.hint { border-color: var(--green); background: var(--green-soft); }
+  .gapline { font-size: 1.35rem; font-weight: 800; text-align: center; margin: .6rem 0 1rem; }
+  ol.steps { margin: .6rem 0; padding-left: 1.3rem; }
+  ol.steps li { margin: .45rem 0; }
+  pre.handoff { white-space: pre-wrap; word-break: break-word; font: inherit; font-size: .82rem; background: rgba(255,255,255,.08); border-radius: .7rem; padding: .7rem; margin: .5rem 0; max-height: 16rem; overflow: auto; }
+  details summary { cursor: pointer; font-weight: 700; padding: .4rem 0; }
+  .rung { display: flex; gap: .7rem; align-items: flex-start; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  .rung:last-child { border-bottom: 0; }
+  .rung .n { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 800; flex: none; color: var(--ink-soft); }
+  .rung.got .n { background: var(--green); border-color: var(--green); color: #fff; }
+  .keepsake:empty { display: none; }
+  audio { width: 100%; margin-top: .3rem; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="logo"><div class="logo-mark">TI</div> Tu Inglés <span class="badge demo" style="margin-left:6px">versión de prueba</span></div>
+    <div class="logo"><div class="logo-mark">YE</div> Ya Entendí <span class="badge demo">versión de prueba</span></div>
     <div id="topRight"></div>
   </header>
-
-  <main id="landing">
-    <section class="hero">
-      <div>
-        <span class="badge">Gratis · sin anuncios · hablas desde el primer día</span>
-        <h1 style="margin-top:16px">Clases de inglés que tratan <em>de ti</em>.</h1>
-        <p class="lead">Cuéntanos de tu vida y de tu semana. Tu clase de hoy se arma con eso: el partido que viste, lo que cocinaste, tu trabajo. Y la practicas hablando.</p>
-        <button class="btn btn-google" id="loginBtn">
-          <svg id="gIcon" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.500 5.400 2.600 13.200l7.800 6.100C12.200 13.600 17.600 9.500 24 9.500z"/><path fill="#4285F4" d="M46.500 24.500c0-1.600-.100-3.100-.400-4.500H24v9h12.700c-.600 3-2.300 5.500-4.800 7.200l7.500 5.800c4.400-4.100 7.100-10.100 7.100-17.500z"/><path fill="#FBBC05" d="M10.400 28.700c-.5-1.500-.8-3.100-.8-4.700s.3-3.200.8-4.700l-7.800-6.100C1 16.500 0 20.100 0 24s1 7.500 2.600 10.800l7.800-6.100z"/><path fill="#34A853" d="M24 48c6.200 0 11.500-2.100 15.300-5.600l-7.500-5.800c-2.100 1.400-4.800 2.300-7.800 2.300-6.400 0-11.800-4.100-13.600-9.800l-7.800 6.100C6.500 42.600 14.600 48 24 48z"/></svg>
-          <span id="loginLabel">Continuar con Google</span>
-        </button>
-        <button id="guestBtn" class="hidden" style="display:block;margin-top:14px;text-decoration:underline;font-weight:700;color:var(--ink-soft)">Probar sin cuenta</button>
-        <small id="loginNote"></small>
-      </div>
-      <div class="mock" aria-hidden="true">
-        <span class="badge">Tu clase de hoy</span>
-        <div class="bubble ai">Who played this week?<small>¿Quién jugó esta semana?</small></div>
-        <div class="bubble me">🎤 Real Madrid played against Liverpool.</div>
-        <div class="bubble ai">Great! And what was the result?</div>
-      </div>
-    </section>
-    <section class="feats">
-      <div class="feat"><div class="ico">🎯</div><h3>Se trata de ti</h3><p>Nada de diálogos genéricos. Cada clase sale de tu vida y de lo que pasó en tu semana.</p></div>
-      <div class="feat"><div class="ico">🎤</div><h3>Hablas en cada clase</h3><p>Escuchas, repites y respondes en voz alta. Sin notas rojas ni vergüenza.</p></div>
-      <div class="feat"><div class="ico">🤖</div><h3>Sigue con tu ChatGPT</h3><p>Al terminar, continúa la conversación por voz con tu propio ChatGPT, que ya sabe de qué hablaste.</p></div>
-    </section>
-  </main>
-
-  <main id="onboarding" class="hidden">
-    <div class="onb">
-      <div class="steps" id="steps"></div>
-      <div id="onbBody"></div>
-      <div class="onb-nav">
-        <button class="btn btn-ghost" id="onbBack">Atrás</button>
-        <button class="btn btn-primary" id="onbNext">Continuar</button>
-      </div>
-    </div>
-  </main>
-
-  <main id="app" class="hidden">
-    <div class="app-head">
-      <div><h2 id="hello"></h2><p id="helloSub"></p></div>
-      <div class="stats">
-        <div class="stat"><small>Clases</small>📚 <span id="nLessons">0</span></div>
-        <div class="stat"><small>Puntos</small>⭐ <span id="xp">0</span></div>
-      </div>
-    </div>
-    <nav class="tabs" id="tabs"></nav>
-    <section class="panel" id="panel"></section>
-  </main>
+  <main id="view"><p class="soft">Cargando…</p></main>
 </div>
-
-<script>
-/* ---------- Helpers ---------- */
-const KEY = 'roe-poc-v2';
-// Opened as a local file there is no server: the page runs as a demo and keeps the profile in this browser.
-// Served from the site, the account and profile live on the server (Google sign-in, cookie session).
-// A guest uses the site without an account: the profile stays in this browser until accounts are turned on.
-const DEMO = location.protocol === 'file:';
-const GKEY = 'roe-guest-v1';
-let GUEST = false;
-let user = null, account = null;
-const readLocal = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
-if (DEMO) user = readLocal(KEY);
-const api = (path, method, body) => fetch(path, { method: method || 'GET', credentials: 'same-origin',
-  headers: body === undefined ? { 'x-roe': '1' } : { 'x-roe': '1', 'content-type': 'application/json' },
-  body: body === undefined ? undefined : JSON.stringify(body) });
-let saveTimer = null;
-const save = () => {
-  if (DEMO || GUEST) { try { localStorage.setItem(DEMO ? KEY : GKEY, JSON.stringify(user)); } catch (e) {} return; }
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(async () => {
-    let ok = false;
-    try { ok = (await api('/api/profile', 'PUT', user)).ok; } catch (e) {}
-    const b = document.getElementById('saveWarn'); if (b) b.classList.toggle('hidden', ok);
-  }, 400);
-};
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const show = id => ['landing', 'onboarding', 'app'].forEach(v => $(v).classList.toggle('hidden', v !== id));
-const beginner = () => user.level === 'cero' || user.level === 'basico';
-
-const speak = text => {
-  if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace(/(\d+)–(\d+)/g, '$1 to $2'));
-  u.lang = 'en-US'; u.rate = user && beginner() ? 0.8 : 0.95;
-  speechSynthesis.speak(u);
-};
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = null;
-function listen(lang, btn, onText, onFail) {
-  if (!SR) return onFail();
-  if (rec) { rec.abort(); rec = null; }
-  let got = false;
-  rec = new SR(); rec.lang = lang; rec.interimResults = false;
-  btn.classList.add('live'); const label = btn.textContent; btn.textContent = '🎤 Escuchando…';
-  rec.onresult = e => { got = true; onText(e.results[0][0].transcript); };
-  rec.onerror = () => {};
-  rec.onend = () => { btn.classList.remove('live'); btn.textContent = label; rec = null; if (!got) onFail(); };
-  try { rec.start(); } catch (e) { rec.onend(); }
-}
-
-/* ---------- Topics: what the learner tells us becomes the lesson ---------- */
-const WHO = [['with my family', 'con mi familia'], ['with my friends', 'con mis amigos'], ['with my partner', 'con mi pareja'], ['alone', 'solo/a']];
-const TOPICS = {
-  futbol: { e: '⚽', name: 'Fútbol', match: /f[uú]tbol|champions|partido|libertadores|gol\b|estadio/i,
-    ask: '¿Qué partido viste esta semana?',
-    fields: [
-      [{ k: 'a', label: 'Tu equipo', ph: 'Ej: Real Madrid' }, { k: 'b', label: 'Rival', ph: 'Ej: Liverpool' }],
-      [{ k: 'ga', label: 'Goles de tu equipo', num: 1 }, { k: 'gb', label: 'Goles del rival', num: 1 }],
-      [{ k: 'who', label: '¿Con quién lo viste?', opts: WHO }]],
-    build: d => {
-      const ga = +d.ga, gb = +d.gb, r = ga > gb ? ['won', 'ganó'] : ga < gb ? ['lost', 'perdió'] : null;
-      const w = WHO.find(o => o[0] === d.who);
-      return { s: [
-        [`${d.a} played against ${d.b} this week.`, `${d.a} jugó contra ${d.b} esta semana.`],
-        r ? [`${d.a} ${r[0]} ${ga}–${gb}.`, `${d.a} ${r[1]} ${ga}–${gb}.`] : [`It was a draw, ${ga}–${gb}.`, `Fue un empate, ${ga}–${gb}.`],
-        [`I watched the match ${w[0]}.`, `Vi el partido ${w[1]}.`]],
-        words: [['played', 'jugó'], ['against', 'contra'], r ? [r[0], r[1]] : ['a draw', 'un empate'], ['the match', 'el partido'], ['I watched', 'yo vi']],
-        qs: [['Who played this week?', '¿Quién jugó esta semana?', [['played'], ['against']]],
-             ['What was the result?', '¿Cuál fue el resultado?', [[r ? r[0] : 'draw']]],
-             ['Who did you watch it with?', '¿Con quién lo viste?', [['watched'], [w[0].split(' ').pop()]]]] };
-    } },
-  cocina: { e: '🍳', name: 'Cocina', match: /cocin|receta|hornear|reposter|comida/i,
-    ask: '¿Qué cocinaste esta semana?',
-    fields: [
-      [{ k: 'dish', label: '¿Qué preparaste?', ph: 'Ej: cazuela' }],
-      [{ k: 'who', label: '¿Para quién?', opts: [['my family', 'mi familia'], ['my partner', 'mi pareja'], ['my friends', 'mis amigos'], ['myself', 'mí']] }],
-      [{ k: 'how', label: '¿Cómo quedó?', opts: [['delicious', 'delicioso'], ['good', 'bueno'], ['not great', 'no muy bueno']] }]],
-    build: d => {
-      const w = TOPICS.cocina.fields[1][0].opts.find(o => o[0] === d.who), h = TOPICS.cocina.fields[2][0].opts.find(o => o[0] === d.how);
-      return { s: [
-        [`This week I cooked ${d.dish}.`, `Esta semana cociné ${d.dish}.`],
-        [`I cooked it for ${w[0]}.`, `Lo cociné para ${w[1]}.`],
-        [`It was ${h[0]}.`, `Quedó ${h[1]}.`]],
-        words: [['I cooked', 'cociné'], ['this week', 'esta semana'], ['for', 'para'], ['it was', 'quedó / estuvo'], [h[0], h[1]]],
-        qs: [['What did you cook this week?', '¿Qué cocinaste esta semana?', [['cooked']]],
-             ['Who did you cook it for?', '¿Para quién lo cocinaste?', [['for']]],
-             ['How was it?', '¿Cómo quedó?', [[h[0].split(' ').pop()]]]] };
-    } },
-  series: { e: '🎬', name: 'Series y películas', match: /serie|pel[ií]cula|netflix|cine\b|anime/i,
-    ask: '¿Qué viste esta semana?',
-    fields: [
-      [{ k: 'title', label: '¿Qué serie o película?', ph: 'Escribe el título' }],
-      [{ k: 'n', label: '¿Cuántos capítulos viste?', num: 1 }],
-      [{ k: 'liked', label: '¿Te gustó?', opts: [['loved', 'Me encantó'], ['liked', 'Me gustó'], ["didn't like", 'No me gustó']] }]],
-    build: d => {
-      const n = Math.max(1, +d.n), l = TOPICS.series.fields[2][0].opts.find(o => o[0] === d.liked);
-      return { s: [
-        [`This week I watched ${d.title}.`, `Esta semana vi ${d.title}.`],
-        [`I watched ${n} episode${n > 1 ? 's' : ''}.`, `Vi ${n} capítulo${n > 1 ? 's' : ''}.`],
-        [`I ${l[0]} it.`, `${l[1]}.`]],
-        words: [['I watched', 'yo vi'], ['this week', 'esta semana'], ['episode', 'capítulo'], [`I ${l[0]} it`, l[1].toLowerCase()]],
-        qs: [['What did you watch this week?', '¿Qué viste esta semana?', [['watched']]],
-             ['How many episodes did you watch?', '¿Cuántos capítulos viste?', [['episode', 'episodes']]],
-             ['Did you like it?', '¿Te gustó?', [['loved', 'liked', 'like']]]] };
-    } },
-  semana: { e: '📅', name: 'Mi semana', match: null,
-    ask: '¿Qué hiciste esta semana?',
-    fields: [
-      [{ k: 'act', label: 'Elige una cosa que hiciste', opts: [['visited my family', 'visité a mi familia'], ['worked a lot', 'trabajé mucho'], ['went shopping', 'fui de compras'], ['rested at home', 'descansé en casa'], ['went out with friends', 'salí con amigos'], ['exercised', 'hice ejercicio']] }],
-      [{ k: 'day', label: '¿Qué día?', opts: [['Monday', 'lunes'], ['Tuesday', 'martes'], ['Wednesday', 'miércoles'], ['Thursday', 'jueves'], ['Friday', 'viernes'], ['Saturday', 'sábado'], ['Sunday', 'domingo']] }],
-      [{ k: 'feel', label: '¿Cómo te sentiste?', opts: [['happy', 'feliz'], ['tired', 'cansado/a'], ['relaxed', 'relajado/a']] }]],
-    build: d => {
-      const f = TOPICS.semana.fields, a = f[0][0].opts.find(o => o[0] === d.act), y = f[1][0].opts.find(o => o[0] === d.day), e = f[2][0].opts.find(o => o[0] === d.feel);
-      return { s: [
-        [`This week I ${a[0]}.`, `Esta semana ${a[1]}.`],
-        [`It was on ${y[0]}.`, `Fue el ${y[1]}.`],
-        [`I felt ${e[0]}.`, `Me sentí ${e[1]}.`]],
-        words: [['this week', 'esta semana'], [a[0], a[1]], [`on ${y[0]}`, `el ${y[1]}`], ['I felt', 'me sentí'], [e[0], e[1]]],
-        qs: [['What did you do this week?', '¿Qué hiciste esta semana?', [[a[0].split(' ')[0]]]],
-             ['When was it?', '¿Cuándo fue?', [[y[0].toLowerCase()]]],
-             ['How did you feel?', '¿Cómo te sentiste?', [[e[0]]]]] };
-    } }
-};
-const detect = text => Object.keys(TOPICS).filter(k => TOPICS[k].match && TOPICS[k].match.test(text));
-const LEVELS = [
-  ['cero', '🌱', 'Desde cero', 'Sé muy poco o nada'],
-  ['basico', '🚶', 'Básico', 'Entiendo frases simples'],
-  ['intermedio', '🏃', 'Intermedio', 'Me defiendo, pero me trabo'],
-  ['avanzado', '🚀', 'Avanzado', 'Quiero pulir y sonar natural']
-];
-
-/* ---------- Onboarding ---------- */
-let draft, step;
-const STEPS = [
-  { title: '¿Cómo te llamas?', sub: 'Así te vamos a saludar.', ok: () => draft.name.trim().length > 0,
-    html: () => `<input class="field" id="nameIn" placeholder="Tu nombre" maxlength="30" value="${esc(draft.name)}" autocomplete="given-name">` },
-  { title: '¿Cuánto inglés sabes hoy?', sub: 'No hay respuesta mala. Después se ajusta según cómo te vaya.', ok: () => !!draft.level,
-    html: () => `<div class="opts">${LEVELS.map(([k, e, t, d]) => `<button class="opt ${draft.level === k ? 'sel' : ''}" data-key="${k}"><span class="e">${e}</span><div><b>${t}</b><span>${d}</span></div></button>`).join('')}</div>` },
-  { title: 'Cuéntame de ti', sub: 'En español, como le contarías a un amigo: qué haces en el día, qué te gusta, qué ves o escuchas. De aquí salen tus clases.', ok: () => draft.about.trim().length >= 5,
-    html: () => `<textarea class="field" id="aboutIn" placeholder="Ej: Trabajo en una oficina, me gusta el fútbol y veo la Champions en la semana. Los domingos cocino para la familia…">${esc(draft.about)}</textarea>
-      <div class="row" style="margin-top:12px">${SR ? '<button class="btn btn-sm mic" id="dictate">🎤 Mejor lo cuento hablando</button>' : ''}</div>
-      <div class="chips" id="found"></div>` }
-];
-function startOnboarding() { draft = { name: (account && account.display_name) || '', level: '', about: '' }; step = 0; show('onboarding'); renderStep(); }
-function renderFound() {
-  const ks = detect(draft.about);
-  $('found').innerHTML = ks.length ? `<span style="font-size:14px;color:var(--ink-soft)">Tus clases van a tratar de:</span>` + ks.map(k => `<span class="chip">${TOPICS[k].e} ${TOPICS[k].name}</span>`).join('') + `<span class="chip">📅 Tu semana</span>` : '';
-}
-function renderStep() {
-  const s = STEPS[step];
-  $('steps').innerHTML = STEPS.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('');
-  $('onbBody').innerHTML = `<h2>${s.title}</h2><p class="sub">${s.sub}</p>${s.html()}`;
-  $('onbNext').textContent = step === STEPS.length - 1 ? 'Armar mi primera clase' : 'Continuar';
-  const upd = () => $('onbNext').disabled = !s.ok(); upd();
-  const n = $('nameIn'), a = $('aboutIn');
-  if (n) { n.focus(); n.oninput = () => { draft.name = n.value; upd(); }; n.onkeydown = e => { if (e.key === 'Enter' && s.ok()) $('onbNext').click(); }; }
-  if (a) {
-    a.focus(); a.oninput = () => { draft.about = a.value; upd(); renderFound(); }; renderFound();
-    if ($('dictate')) $('dictate').onclick = () => listen('es-CL', $('dictate'), t => { a.value = (a.value ? a.value + ' ' : '') + t; a.oninput(); }, () => {});
-  }
-}
-$('onbBody').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) { draft.level = b.dataset.key; renderStep(); } });
-$('onbBack').onclick = () => { if (step === 0) show('landing'); else { step--; renderStep(); } };
-$('onbNext').onclick = () => {
-  if (step < STEPS.length - 1) { step++; renderStep(); return; }
-  user = { name: draft.name.trim(), level: draft.level, about: draft.about.trim(), xp: 0, lessons: 0, facts: [] };
-  save(); startApp();
-};
-
-/* ---------- App ---------- */
-const TABS = [['clase', 'Clase de hoy'], ['perfil', 'Lo que sé de ti']];
-let tab = 'clase', L = null;
-const myTopics = () => [...detect(user.about), 'semana'];
-function startApp() {
-  show('app');
-  $('topRight').innerHTML = `${DEMO ? '<span class="badge demo">POC · demo</span> ' : GUEST ? '' : '<span class="badge demo hidden" id="saveWarn">No se pudo guardar. Revisa tu conexión.</span> '}<button class="btn btn-ghost btn-sm" id="logout">Salir</button>`;
-  $('logout').onclick = async () => {
-    if (DEMO) { if (confirm('Esto borra tu perfil de la demo. ¿Seguir?')) { localStorage.removeItem(KEY); location.reload(); } return; }
-    if (GUEST) { if (confirm('Esto borra tu perfil y tus clases de este teléfono. ¿Seguir?')) { localStorage.removeItem(GKEY); location.href = '/'; } return; }
-    try { await api('/auth/logout', 'POST'); } catch (e) {}
-    location.href = '/';
-  };
-  const h = new Date().getHours();
-  $('hello').textContent = `${h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches'}, ${user.name} 👋`;
-  $('helloSub').textContent = 'Tu clase se arma con lo que nos cuentas. 10 minutos, hablando.';
-  go('clase');
-}
-function go(t) {
-  tab = t;
-  $('tabs').innerHTML = TABS.map(([k, n]) => `<button class="tab ${k === tab ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('');
-  $('xp').textContent = user.xp; $('nLessons').textContent = user.lessons;
-  (tab === 'clase' ? renderLesson : renderProfile)();
-}
-$('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) go(b.dataset.tab); });
-
-const STEP_NAMES = ['checkin', 'story', 'words', 'speak', 'recap'];
-const bar = () => `<div class="lsteps">${STEP_NAMES.map((s, i) => `<i class="${i <= STEP_NAMES.indexOf(L.step) ? 'on' : ''}"></i>`).join('')}</div>`;
-const sentence = ([en, es], open) => `<div class="sent"><button class="play" data-say="${esc(en)}">🔊</button><div><div class="en">${esc(en)}</div>${open ? `<div class="es">${esc(es)}</div>` : `<button class="es" data-tr="${esc(es)}" style="text-decoration:underline">ver en español</button>`}</div></div>`;
-function wire() {
-  $('panel').querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say));
-  $('panel').querySelectorAll('[data-tr]').forEach(b => b.onclick = () => { b.outerHTML = `<div class="es">${esc(b.dataset.tr)}</div>`; });
-}
-function renderLesson() {
-  if (!L) L = { topic: myTopics()[0], step: 'checkin', d: {}, qi: 0 };
-  ({ checkin: rCheckin, story: rStory, words: rWords, speak: rSpeak, recap: rRecap })[L.step]();
-  wire();
-}
-function rCheckin() {
-  const T = TOPICS[L.topic];
-  const field = f => `<div><label>${f.label}</label>${f.opts
-    ? `<select class="field" data-k="${f.k}">${f.opts.map(o => `<option value="${esc(o[0])}">${o[1]}</option>`).join('')}</select>`
-    : `<input class="field" data-k="${f.k}" ${f.num ? 'type="number" min="0" max="99" inputmode="numeric" placeholder="0"' : `placeholder="${f.ph || ''}" maxlength="40"`}>`}</div>`;
-  $('panel').innerHTML = `<div class="lesson">${bar()}
-    <h3>${T.e} ${T.ask}</h3><p class="sub">Responde en español. Con esto armo tu clase de hoy.</p>
-    <div class="chips" style="margin:0 0 20px"><span style="font-size:14px;color:var(--ink-soft)">Hoy hablemos de:</span>${myTopics().map(k => `<button class="chip pick ${k === L.topic ? 'sel' : ''}" data-topic="${k}">${TOPICS[k].e} ${TOPICS[k].name}</button>`).join('')}</div>
-    ${T.fields.map(row => `<div class="frow ${row.length > 1 ? 'inline' : ''}">${row.map(field).join('')}</div>`).join('')}
-    <div class="lnav"><button class="btn btn-primary" id="mk">Armar mi clase →</button></div></div>`;
-  $('panel').querySelectorAll('[data-topic]').forEach(b => b.onclick = () => { L = { topic: b.dataset.topic, step: 'checkin', d: {}, qi: 0 }; renderLesson(); });
-  const ins = [...$('panel').querySelectorAll('[data-k]')];
-  const ok = () => ins.every(i => i.value.trim() !== '');
-  const upd = () => $('mk').disabled = !ok(); ins.forEach(i => i.oninput = upd); upd();
-  $('mk').onclick = () => { ins.forEach(i => L.d[i.dataset.k] = i.value.trim()); L.c = T.build(L.d); L.step = 'story'; renderLesson(); };
-}
-function rStory() {
-  $('panel').innerHTML = `<div class="lesson">${bar()}
-    <h3>Tu historia, en inglés</h3><p class="sub">Esto es lo que me contaste. Escucha cada frase y repítela en voz alta.</p>
-    ${L.c.s.map(s => sentence(s, beginner())).join('')}
-    <div class="lnav"><button class="btn btn-primary" id="nx">Siguiente →</button></div></div>`;
-  $('nx').onclick = () => { L.step = 'words'; renderLesson(); };
-}
-function rWords() {
-  $('panel').innerHTML = `<div class="lesson">${bar()}
-    <h3>Las palabras de tu historia</h3><p class="sub">Tócalas para escucharlas. Dilas tú después.</p>
-    ${L.c.words.map(w => sentence(w, true)).join('')}
-    <div class="lnav"><button class="btn btn-primary" id="nx">Ahora hablas tú →</button></div></div>`;
-  $('nx').onclick = () => { L.step = 'speak'; L.qi = 0; L.fb = null; renderLesson(); };
-}
-function check(text, groups) {
-  const t = ' ' + text.toLowerCase().replace(/[^a-z0-9' ]/g, ' ') + ' ';
-  return groups.every(g => g.some(k => t.includes(k.toLowerCase())));
-}
-function rSpeak() {
-  const [q, qes, kw] = L.c.qs[L.qi], ans = L.c.s[L.qi], last = L.qi === L.c.qs.length - 1;
-  $('panel').innerHTML = `<div class="lesson">${bar()}
-    <div class="count">Pregunta ${L.qi + 1} de ${L.c.qs.length}</div>
-    <div class="bubble ai" style="font-size:19px">${esc(q)}${beginner() ? `<small>${esc(qes)}</small>` : ''}<button class="say" data-say="${esc(q)}">🔊 Escuchar la pregunta</button></div>
-    ${beginner() || L.help ? `<div class="scaf"><small>Tu respuesta</small>${esc(ans[0])}</div>` : `<p><button id="help" style="text-decoration:underline;color:var(--ink-soft)">Necesito ayuda con la respuesta</button></p>`}
-    ${L.fb ? `<div class="fb ${L.fb.ok ? 'ok' : 'soft'}">${L.fb.msg}</div>` : ''}
-    ${L.fb && L.fb.ok ? `<div class="lnav"><button class="btn btn-primary" id="nx">${last ? 'Terminar ✓' : 'Siguiente pregunta →'}</button></div>` : `
-    <div class="row">${SR ? '<button class="btn mic" id="mic">🎤 Responder hablando</button>' : ''}<button class="btn btn-ghost" id="said">Lo dije en voz alta ✓</button></div>
-    <form class="chat-in" id="typeForm" style="margin-top:12px"><input class="field" id="typeIn" placeholder="…o escríbelo en inglés" autocomplete="off"><button class="btn btn-ghost">Enviar</button></form>`}
-  </div>`;
-  if (!L.spoken) { L.spoken = true; speak(q); }
-  if ($('help')) $('help').onclick = () => { L.help = true; renderLesson(); };
-  const judge = text => {
-    L.fb = check(text, kw) ? { ok: true, msg: `✓ ¡Te entendí! Dijiste: “${esc(text)}”` }
-      : { ok: false, msg: `Escuché: “${esc(text)}”. Casi. Intenta de nuevo, o sigue adelante si lo dijiste bien.` };
-    renderLesson();
-  };
-  if ($('mic')) $('mic').onclick = () => listen('en-US', $('mic'), judge, () => { L.fb = { ok: false, msg: 'No alcancé a escucharte. Prueba otra vez, escríbelo, o marca que lo dijiste en voz alta.' }; renderLesson(); });
-  if ($('said')) $('said').onclick = () => { L.fb = { ok: true, msg: '✓ ¡Bien! Decirlo en voz alta es lo que cuenta.' }; renderLesson(); };
-  if ($('typeForm')) $('typeForm').onsubmit = e => { e.preventDefault(); if ($('typeIn').value.trim()) judge($('typeIn').value.trim()); };
-  if ($('nx')) $('nx').onclick = () => {
-    L.fb = null; L.help = false; L.spoken = false;
-    if (last) {
-      L.step = 'recap'; user.xp += 20; user.lessons++;
-      user.facts.unshift({ when: new Date().toLocaleDateString('es-CL'), topic: L.topic, es: L.c.s.map(s => s[1]).join(' ') });
-      save(); go('clase');
-    } else { L.qi++; renderLesson(); }
-  };
-}
-function gptPrompt() {
-  const lvl = LEVELS.find(l => l[0] === user.level)[2];
-  const help = beginner()
-    ? 'I am a beginner: speak slowly, use very short sentences, and after each question give me a quick hint in Spanish.'
-    : 'Speak naturally but clearly, and use Spanish only when I get stuck.';
-  const past = user.facts.filter(f => f.topic === 'chatgpt' || f.topic === 'plan').slice(0, 2).map(f => f.es).join(' ');
-  return `Hola, soy ${user.name}. Esta es mi clase de inglés de hoy.
-
-You are my friendly English tutor for a 10-minute spoken class. I am a Spanish speaker from Chile. My level: ${lvl}. ${help}
-
-About me (Spanish): ${user.about.slice(0, 300)}${past ? `\nFrom earlier classes (Spanish): ${past.slice(0, 250)}` : ''}
-
-Today I practised these sentences about my week:
-${L.c.s.map(s => '- ' + s[0]).join('\n')}
-
-Run the class in 3 short parts and tell me when each part is done:
-1. Ask me about these sentences, one question at a time.
-2. Ask 3 follow-up questions about my week, connected to my life.
-3. Let me ask you one question.
-
-When I make a mistake, say the correct sentence and ask me to repeat it. Correct only the most important mistakes. Be warm and never make me feel bad.
-
-At the end, give me in Spanish: 3 things I did well, the 3 corrections to remember, and one thing to practise next time. Start now: greet me and ask the first question.`;
-}
-function rRecap() {
-  $('panel').innerHTML = `<div class="lesson">${bar()}
-    <div style="font-size:48px">🎉</div>
-    <h3>¡Clase terminada, ${esc(user.name)}!</h3><p class="sub">Estas tres frases ya son tuyas. Van a volver a aparecer en tu próxima clase.</p>
-    ${L.c.s.map(s => sentence(s, true)).join('')}
-    <div class="gpt"><b>🗣️ Ahora conversa de esto con tu tutor en ChatGPT</b>
-      <p>Tu tutor ya va a saber quién eres y qué practicaste hoy. Hablas tú, él te escucha y te corrige.</p>
-      <button class="btn btn-primary" id="gptOpen" style="width:100%">Abrir mi clase en ChatGPT</button>
-      <ol class="gsteps">
-        <li>Se abre ChatGPT con tu clase ya escrita.</li>
-        <li>Toca la flecha para <b>enviar</b>.</li>
-        <li>Toca el botón de <b>voz</b> y conversa en inglés.</li>
-      </ol>
-      <p class="gnote" id="gptNote">¿No aparece tu clase escrita? Ya quedó copiada: mantén presionado el cuadro de texto y elige <b>Pegar</b>.</p>
-      <button class="glink" id="gptCopy">Copiar mi clase otra vez</button></div>
-    <details class="back"><summary>¿Ya conversaste? Guarda lo que te dijo tu tutor</summary>
-      <p>Al final, ChatGPT te da un resumen con tus correcciones. Cópialo y pégalo aquí para que tu próxima clase lo use.</p>
-      <textarea class="field" id="gptBack" placeholder="Pega aquí el resumen de ChatGPT"></textarea></details>
-    <div class="frow" style="margin-top:22px"><label>Antes de irte: ¿qué vas a hacer este fin de semana?</label>
-      <input class="field" id="wk" placeholder="En español. Me sirve para tu próxima clase." maxlength="120"></div>
-    <div class="lnav"><button class="btn btn-ghost" id="again">Guardar y hacer otra clase</button></div></div>`;
-  const copy = async () => { try { await navigator.clipboard.writeText(gptPrompt()); return true; } catch (e) { return false; } };
-  $('gptOpen').onclick = async () => {
-    const ok = await copy();
-    if (!ok) $('gptNote').innerHTML = '¿No aparece tu clase escrita? Vuelve a esta página y toca <b>Copiar mi clase otra vez</b>; después pégala en ChatGPT.';
-    window.open('https://chatgpt.com/?q=' + encodeURIComponent(gptPrompt()), '_blank', 'noopener');
-  };
-  $('gptCopy').onclick = async () => { $('gptCopy').textContent = await copy() ? 'Copiada ✓' : 'No se pudo copiar'; };
-  $('again').onclick = () => {
-    const when = new Date().toLocaleDateString('es-CL'), w = $('wk').value.trim(), g = $('gptBack').value.trim();
-    if (g) user.facts.unshift({ when, topic: 'chatgpt', es: 'Mi tutor me dijo: ' + g.slice(0, 600) });
-    if (w) user.facts.unshift({ when, topic: 'plan', es: 'Plan para el fin de semana: ' + w });
-    save(); L = null; go('clase');
-  };
-}
-function renderProfile() {
-  $('panel').innerHTML = `<div class="lesson">
-    <h3>Lo que sé de ti</h3><p class="sub">Tus clases salen de aquí. Puedes cambiarlo o borrarlo cuando quieras.</p>
-    <div class="frow"><label>Lo que me contaste</label><textarea class="field" id="aboutEdit">${esc(user.about)}</textarea></div>
-    <div class="chips" style="margin-bottom:22px">${myTopics().map(k => `<span class="chip">${TOPICS[k].e} ${TOPICS[k].name}</span>`).join('')}</div>
-    <label style="font-weight:700">Lo que aprendí en tus clases</label>
-    ${user.facts.length ? user.facts.map((f, i) => `<div class="fact"><small>${esc(f.when)}</small>${esc(f.es)} <button data-del="${i}" style="color:var(--accent-dark);font-size:13px;font-weight:700">borrar</button></div>`).join('') : '<p style="color:var(--ink-soft)">Todavía nada. Aparece aquí después de tu primera clase.</p>'}
-  </div>`;
-  if (!DEMO && !GUEST) {
-    $('panel').querySelector('.lesson').insertAdjacentHTML('beforeend', `<p style="margin-top:28px"><button id="delAcct" style="color:var(--accent-dark);text-decoration:underline;font-size:14px">Borrar mi cuenta y todos mis datos</button></p>`);
-    $('delAcct').onclick = async () => {
-      if (!confirm('Esto borra tu cuenta y todo lo que sé de ti. No se puede deshacer. ¿Seguir?')) return;
-      try { if ((await api('/api/me/delete', 'POST', { confirm: 'ELIMINAR' })).ok) location.href = '/'; } catch (e) {}
-    };
-  }
-  $('aboutEdit').onchange = () => { user.about = $('aboutEdit').value.trim(); save(); L = null; renderProfile(); };
-  $('panel').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { user.facts.splice(+b.dataset.del, 1); save(); renderProfile(); });
-}
-
-/* ---------- Boot ---------- */
-const GUEST_NOTE = 'Por ahora tu avance se guarda solo en este teléfono o navegador. Cuando activemos las cuentas vas a poder conservarlo.';
-const startGuest = () => { GUEST = true; startOnboarding(); };
-if (DEMO) {
-  $('loginNote').textContent = 'En esta demo el inicio de sesión es simulado: no se envía ningún dato.';
-  $('loginBtn').onclick = startOnboarding;
-  $('topRight').innerHTML = '<span class="badge demo">POC · demo</span>';
-  if (user && user.name) startApp();
-} else {
-  // Until we know Google sign-in is on, the page offers the guest path, which always works.
-  const loginError = new URLSearchParams(location.search).get('login') === 'error';
-  if (location.search) history.replaceState(null, '', '/');
-  $('gIcon').classList.add('hidden'); $('loginLabel').textContent = 'Empezar ahora';
-  $('loginBtn').onclick = startGuest; $('guestBtn').onclick = startGuest;
-  $('loginNote').textContent = GUEST_NOTE;
-  const landing = async () => {
-    let google = false;
-    try { google = ((await (await api('/auth/providers')).json()).providers || []).includes('google'); } catch (e) {}
-    if (!google) return;
-    $('gIcon').classList.remove('hidden'); $('loginLabel').textContent = 'Continuar con Google';
-    $('loginBtn').onclick = () => { location.href = '/auth/google/start'; };
-    $('guestBtn').classList.remove('hidden');
-    $('loginNote').textContent = loginError ? 'No pudimos iniciar tu sesión. Inténtalo de nuevo.' : 'Entras con tu cuenta de Google. Sin contraseñas nuevas.';
-  };
-  (async () => {
-    const local = readLocal(GKEY), hasLocal = !!(local && local.name);
-    if (document.cookie.includes('roe_logged_in=1')) {
-      try {
-        const r = await api('/api/me');
-        if (r.ok) {
-          const me = await r.json();
-          account = me.account;
-          if (me.profile && me.profile.name) { user = me.profile; startApp(); }
-          else if (hasLocal) {  // first sign-in after using the site as a guest: keep what she already did
-            user = local;
-            try { if ((await api('/api/profile', 'PUT', user)).ok) localStorage.removeItem(GKEY); } catch (e) {}
-            startApp();
-          } else startOnboarding();
-          return;
-        }
-      } catch (e) {}
-    }
-    if (hasLocal) { GUEST = true; user = local; startApp(); return; }
-    landing();
-  })();
-}
-</script>
+<nav class="nav hidden" id="nav"></nav>
+<noscript><p style="padding:1rem">Esta página necesita JavaScript para funcionar.</p></noscript>
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+<script src="js/player.js"></script>
 </body>
 </html>
