@@ -6,33 +6,29 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Lo mío y yo",
-  "goal_es": "Vas a poder decir en inglés qué te gusta, cuándo lo haces y con quién, y presentarte con tu nombre.",
+  "goal_es": "Vas a poder decir en inglés qué te gusta, cómo lo sigues y cuánto te gusta, y presentarte con tu nombre.",
   "slots": [
-    {"id": "when", "type": "choice", "ask_es": "¿Cuándo lo haces?", "options": [
-      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
-      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
-      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
-      {"en": "at night", "es": "en la noche", "say": "at nait"},
-      {"en": "after work", "es": "después del trabajo", "say": "AF-ter uerk"},
-      {"en": "in summer", "es": "en el verano", "say": "in SA-mer"},
-      {"en": "on vacation", "es": "en vacaciones", "say": "on vei-KEI-shon"}
+    {"id": "follow", "type": "choice", "ask_es": "¿Qué haces con eso que te gusta?", "options": [
+      {"en": "watch videos", "es": "veo videos", "say": "uach VI-di-ous"},
+      {"en": "read", "es": "leo", "say": "riid"},
+      {"en": "talk", "es": "hablo", "say": "tok"},
+      {"en": "learn", "es": "aprendo", "say": "lern"}
     ]},
-    {"id": "who", "type": "choice", "ask_es": "¿Con quién lo haces?", "options": [
-      {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"},
-      {"en": "with friends", "es": "con amigos", "say": "uiz frends"},
-      {"en": "with family", "es": "con mi familia", "say": "uiz FA-mi-li"},
-      {"en": "with others", "es": "con otras personas", "say": "uiz A-ders"}
+    {"id": "much", "type": "choice", "ask_es": "¿Cuánto te gusta?", "options": [
+      {"en": "a lot", "es": "mucho", "say": "a lat"},
+      {"en": "so much", "es": "tanto", "say": "sou mach"}
     ]}
   ],
   "phrases": [
     {"id": "p1", "en": "I like {thing}.", "es": "Me gusta {thing}.", "say": "ai laik {thing}"},
-    {"id": "p2", "en": "I {do} {when}.", "es": "{do} {when}.", "say": "ai {do} {when}"},
-    {"id": "p3", "en": "I {do} {who}.", "es": "{do} {who}.", "say": "ai {do} {who}"},
+    {"id": "p2", "en": "I {follow} about {thing}.", "es": "{follow} sobre {thing}.", "say": "ai {follow} a-BAUT {thing}"},
+    {"id": "p3", "en": "I like {thing} {much}.", "es": "Me gusta {much} {thing}.", "say": "ai laik {thing} {much}"},
     {"id": "p4", "en": "Hi, I'm {name}.", "es": "Hola, soy {name}.", "say": "jai aim {name}"},
     {"id": "p5", "en": "I love {thing} very much.", "es": "Me encanta {thing}.", "say": "ai lav {thing} VE-ri mach"}
   ],
   "words": [
     {"en": "I like", "es": "me gusta", "say": "ai laik"},
+    {"en": "about", "es": "sobre, de", "say": "a-BAUT"},
     {"en": "hi", "es": "hola", "say": "jai"},
     {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
     {"en": "I love", "es": "me encanta", "say": "ai lav", "note_es": "Es más fuerte que I like."},
@@ -42,7 +38,7 @@
   "tip": {
     "id": "i-like",
     "title_es": "I like: primero va la persona",
-    "text_es": "En español decimos «Me gusta» y después la cosa. En inglés la frase parte por la persona: «I like» y después lo que te gusta. No existe un «me» adelante. Lo mismo pasa cuando cuentas lo que haces: siempre partes por «I».",
+    "text_es": "En español decimos «Me gusta» y después la cosa. En inglés la frase parte por la persona: «I like» y después lo que te gusta. No existe un «me» adelante. Lo mismo pasa con todo lo que cuentas de ti: siempre partes por «I».",
     "phrases": ["p1", "p2"]
   },
   "sound": {
@@ -54,7 +50,7 @@
   "hunt": [
     {"en": "I like", "es": "me gusta", "say": "ai laik"},
     {"en": "I love", "es": "me encanta", "say": "ai lav"},
-    {"en": "weekend", "es": "fin de semana", "say": "UIIK-end"}
+    {"en": "about", "es": "sobre, de", "say": "a-BAUT"}
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
@@ -66,7 +62,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "Do you like {thing}?", "es": "¿Te gusta {thing}?", "say": "du iu laik {thing}", "answer": "p1", "keywords": ["like"]},
-    {"id": "q2", "en": "When do you do it?", "es": "¿Cuándo lo haces?", "say": "uen du iu du it", "answer": "p2", "keywords": ["i"]},
+    {"id": "q2", "en": "What do you like a lot?", "es": "¿Qué te gusta mucho?", "say": "uat du iu laik a lat", "answer": "p3", "keywords": ["like"]},
     {"id": "q3", "en": "What's your name?", "es": "¿Cómo te llamas?", "say": "uats ior neim", "answer": "p4", "keywords": ["i'm"]}
   ]
 }

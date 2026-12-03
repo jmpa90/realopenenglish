@@ -6,23 +6,15 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Cómo vivo lo mío",
-  "goal_es": "Vas a poder decir en inglés cada cuánto haces lo tuyo, cuándo no lo haces, cómo es para ti y dónde lo haces a veces.",
+  "goal_es": "Vas a poder decir en inglés cada cuánto piensas en lo tuyo, que no te aburre, cómo es para ti y dónde hablas de eso.",
   "slots": [
-    {"id": "period", "type": "choice", "ask_es": "¿Cada cuánto lo haces?", "options": [
+    {"id": "period", "type": "choice", "ask_es": "¿Cada cuánto piensas en eso?", "options": [
       {"en": "day", "es": "todos los días", "say": "dei"},
       {"en": "week", "es": "todas las semanas", "say": "uiik"},
       {"en": "weekend", "es": "todos los fines de semana", "say": "UIIK-end"},
       {"en": "month", "es": "todos los meses", "say": "manz"},
       {"en": "summer", "es": "todos los veranos", "say": "SA-mer"},
       {"en": "year", "es": "todos los años", "say": "yir"}
-    ]},
-    {"id": "dontwhen", "type": "choice", "ask_es": "¿Cuándo no lo haces?", "options": [
-      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
-      {"en": "on Mondays", "es": "los lunes", "say": "on MAN-deis"},
-      {"en": "at night", "es": "en la noche", "say": "at nait"},
-      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
-      {"en": "in winter", "es": "en invierno", "say": "in UIN-ter"},
-      {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"}
     ]},
     {"id": "feel", "type": "choice", "ask_es": "¿Cómo es para ti?", "options": [
       {"en": "fun", "es": "divertido", "say": "fan"},
@@ -33,30 +25,30 @@
       {"en": "hard", "es": "difícil", "say": "jard"},
       {"en": "good for me", "es": "bueno para mí", "say": "gud for mi"}
     ]},
-    {"id": "where", "type": "choice", "ask_es": "¿Dónde lo haces a veces?", "options": [
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde o con quién hablas de eso?", "options": [
       {"en": "at home", "es": "en mi casa", "say": "at joum"},
-      {"en": "near home", "es": "cerca de mi casa", "say": "nir joum"},
-      {"en": "outside", "es": "al aire libre", "say": "aut-SAID"},
-      {"en": "downtown", "es": "en el centro", "say": "daun-TAUN"},
-      {"en": "online", "es": "por internet", "say": "ON-lain"}
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "online", "es": "por internet", "say": "ON-lain"},
+      {"en": "with friends", "es": "con amigos", "say": "uiz frends"},
+      {"en": "with family", "es": "con mi familia", "say": "uiz FA-mi-li"}
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "I {do} every {period}.", "es": "{do} {period}.", "say": "ai {do} EV-ri {period}"},
-    {"id": "p2", "en": "I don't {do} {dontwhen}.", "es": "No {do} {dontwhen}.", "say": "ai dount {do} {dontwhen}"},
+    {"id": "p1", "en": "I think about {thing} every {period}.", "es": "Pienso en {thing} {period}.", "say": "ai zink a-BAUT {thing} EV-ri {period}"},
+    {"id": "p2", "en": "I don't get bored with {thing}.", "es": "No me aburro con {thing}.", "say": "ai dount guet bord uiz {thing}"},
     {"id": "p3", "en": "It's {feel}.", "es": "Es {feel}.", "say": "its {feel}"},
-    {"id": "p4", "en": "I sometimes {do} {where}.", "es": "A veces {do} {where}.", "say": "ai SAM-taims {do} {where}"},
+    {"id": "p4", "en": "I talk about it {where}.", "es": "Hablo de eso {where}.", "say": "ai tok a-BAUT it {where}"},
     {"id": "p5", "en": "I'm not an expert, but I love it.", "es": "No soy [experto/a], pero me encanta.", "say": "aim nat an EK-spert bat ai lav it"}
   ],
   "words": [
+    {"en": "think about", "es": "pensar en", "say": "zink a-BAUT", "note_es": "I think about es «pienso en»."},
     {"en": "every", "es": "cada, todos los", "say": "EV-ri", "note_es": "Every day es «todos los días»; every week, «todas las semanas»."},
     {"en": "I don't", "es": "no (hago algo)", "say": "ai dount", "note_es": "Va antes de la acción."},
-    {"en": "it's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de it is. Aquí habla de lo que te gusta hacer."},
-    {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
-    {"en": "I'm not", "es": "no soy, no estoy", "say": "aim nat"},
-    {"en": "an expert", "es": "un experto, una experta", "say": "an EK-spert"},
-    {"en": "but", "es": "pero", "say": "bat"},
-    {"en": "I love it", "es": "me encanta", "say": "ai lav it"}
+    {"en": "get bored with", "es": "aburrirse con", "say": "guet bord uiz"},
+    {"en": "it's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de it is. Aquí habla de eso que te gusta."},
+    {"en": "talk about it", "es": "hablar de eso", "say": "tok a-BAUT it"},
+    {"en": "not an expert", "es": "no (soy) un experto o una experta", "say": "nat an EK-spert"},
+    {"en": "but I love", "es": "pero me encanta", "say": "bat ai lav"}
   ],
   "tip": {
     "id": "dont",
@@ -71,7 +63,7 @@
     "words": [{"en": "don't", "say": "dount"}, {"en": "but", "say": "bat"}, {"en": "it's", "say": "its"}]
   },
   "hunt": [
-    {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+    {"en": "I think", "es": "pienso, creo", "say": "ai zink"},
     {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
     {"en": "I love it", "es": "me encanta", "say": "ai lav it"}
   ],
@@ -80,11 +72,11 @@
     {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "it's", "but"]},
     {"type": "choose_phrase", "phrase": "p3"},
     {"type": "order_words", "phrase": "p4"},
-    {"type": "fill_gap", "phrase": "p5", "gap": "expert", "options": ["expert", "every", "sometimes"]},
+    {"type": "fill_gap", "phrase": "p5", "gap": "expert", "options": ["expert", "every", "bored"]},
     {"type": "order_words", "phrase": "p1"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "Do you do it often?", "es": "¿Lo haces seguido?", "say": "du iu du it O-fen", "answer": "p1", "keywords": ["every"]},
+    {"id": "q1", "en": "Do you think about it often?", "es": "¿Piensas seguido en eso?", "say": "du iu zink a-BAUT it O-fen", "answer": "p1", "keywords": ["every"]},
     {"id": "q2", "en": "Is it hard?", "es": "¿Es difícil?", "say": "is it jard", "answer": "p3", "keywords": ["it's"]},
     {"id": "q3", "en": "Are you an expert?", "es": "¿Eres [experto/a]?", "say": "ar iu an EK-spert", "answer": "p5", "keywords": ["expert", "love"]}
   ],
