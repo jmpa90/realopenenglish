@@ -1,0 +1,187 @@
+<!doctype html><meta charset="utf-8"><style>
+:root{--ink:#17203a;--soft:#55607a;--bg:#f7f4ee;--line:#e7e1d6;--accent:#ff6b4a;--accent-dark:#e2512f;--green:#1f9d6b;--green-soft:#e3f5ec;--blue:#3557e0;--blue-soft:#e8edff;--yellow:#ffc94d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;background:var(--bg);font-family:Inter,system-ui,sans-serif;color:var(--ink);overflow:hidden;position:relative}
+.hdr{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.wm{font-weight:800;font-size:21px;letter-spacing:-.3px}.wm:after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:3px}
+.wm.s{font-size:15px}.wm.s:after{width:6px;height:6px}
+.tag{font-size:11px;color:var(--soft);border:1px dashed #b9bfd0;border-radius:6px;padding:2px 6px}
+.stage{width:390px;height:488px;position:relative;overflow:hidden;background:#fff;outline:2px solid var(--ink)}
+.vis{position:absolute;left:0;top:0;width:390px;height:384px;overflow:hidden;background:var(--bg)}
+.cap{position:absolute;left:0;top:384px;width:390px;height:104px;background:#fffaf2;border-top:2px solid var(--ink);padding:8px 18px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.cap b{font-size:24px;line-height:1.17;font-weight:800;letter-spacing:-.2px}
+.cap.big b{font-size:44px;color:var(--accent-dark);text-align:center}.cap.big small{text-align:center;color:var(--green);font-size:15px;font-weight:800}.land .cap.big small{text-align:left}
+.cap small{font-size:13.5px;font-weight:600;color:var(--soft)}
+/* kitchen */
+.scene{position:absolute;inset:0}
+.bubble{position:absolute;left:12px;top:12px;width:300px;height:86px;background:#fffaf2;border:3px solid var(--ink);border-radius:22px;padding:11px 14px;display:flex;flex-wrap:wrap;align-content:center;gap:7px 9px;align-items:center}
+.bubblepatch{position:absolute;left:255px;top:92px;width:26px;height:6px;background:#fffaf2}
+.sq{flex:none}
+.word{font-weight:800;font-size:19px;line-height:1;background:var(--accent);color:#fff;border-radius:9px;padding:5px 9px;white-space:nowrap}
+.word.pop{position:relative;outline:3px solid var(--yellow);outline-offset:2px}.word.pop:after{content:"";position:absolute;inset:-13px -18px;border-radius:50%;border:3px dashed var(--yellow)}
+.who{position:absolute;left:-2px;top:104px;width:290px;height:290px}.who .inner{position:absolute;inset:0}
+.th{position:absolute;background:#fffaf2;border:3px solid var(--ink);border-radius:50%}
+.th.t1{left:232px;top:212px;width:12px;height:12px}.th.t2{left:246px;top:192px;width:18px;height:18px}
+.th.t3{left:238px;top:118px;width:66px;height:66px;display:flex;align-items:center;justify-content:center}
+.q{font-size:38px;font-weight:800;color:var(--soft)}
+.hito{position:absolute;right:10px;bottom:10px;background:var(--green);color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:7px 13px;display:flex;gap:6px;align-items:center;border:2px solid var(--ink)}
+/* strip of "what English sounds like" */
+.strip{position:absolute;left:0;top:0;width:390px;height:46px;background:#eef1f8;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:8px;padding:0 12px}
+.strip .row{display:flex;gap:6px;align-items:center;overflow:hidden;white-space:nowrap}
+.strip .word{font-size:14px;padding:4px 7px;border-radius:7px}
+/* cards */
+.card{position:absolute;left:16px;right:16px;top:58px;bottom:12px;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:13px 14px;display:flex;flex-direction:column;gap:8px}
+.card.short{bottom:auto;height:104px;justify-content:center}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ctitle{font-size:22px;font-weight:800}.ctitle.sm{font-size:18px}
+.csub{font-size:15px;color:var(--soft);font-weight:600;margin-top:2px}.csub2{font-size:12px;font-weight:800;color:var(--accent-dark);letter-spacing:.6px}
+.badge{flex:none;width:64px;height:64px;position:relative;border-radius:21.67%}.badge .clip{position:absolute;inset:0;border-radius:21.67%;overflow:hidden;border:2px solid var(--ink)}
+.badge.new{box-shadow:0 0 0 4px var(--yellow)}
+.opt{height:52px;border:2px solid var(--ink);border-radius:14px;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:20px;font-weight:700;position:relative}
+.opt.on{background:var(--accent);color:#fff}
+.tap{position:absolute;right:22px;top:9px;width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 3px var(--ink)}
+.es{font-size:19px;font-weight:600;color:var(--soft);margin-top:4px}.es u{text-decoration:none;border-bottom:4px solid var(--accent)}
+.en{font-size:35px;font-weight:800;letter-spacing:-.6px;line-height:1.1}.en mark{background:var(--accent);color:#fff;border-radius:9px;padding:0 7px}
+.say{align-self:flex-start;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:19px;border-radius:10px;padding:6px 11px}
+.btns{display:flex;gap:7px;margin-top:auto}.btn{flex:1;height:46px;border:2px solid var(--ink);border-radius:13px;display:flex;align-items:center;justify-content:center;gap:5px;font-weight:700;font-size:14.5px;white-space:nowrap}
+.btn.act{background:var(--ink);color:#fff}
+.bars{display:inline-flex;align-items:center;gap:2px;height:20px}.bars i{width:3px;border-radius:2px}
+/* hand-off */
+.site{position:absolute;left:16px;right:16px;top:56px;height:46px;background:#fff;border:2px solid var(--ink);border-radius:14px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 12px}
+.go{background:var(--accent);color:#fff;font-weight:800;font-size:15px;border-radius:10px;padding:8px 12px;box-shadow:0 0 0 3px var(--yellow)}
+.arrow{position:absolute;left:255px;top:103px}
+.tutor{position:absolute;left:16px;right:16px;top:132px;bottom:10px;background:#fffaf2;border:2px solid var(--ink);border-radius:20px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.tutor.mini{top:auto;bottom:10px;height:54px;opacity:.75}
+.thead{display:flex;align-items:center;gap:8px;font-size:18px}.thead b{font-weight:800}
+.own{margin-left:auto;font-size:14px;font-weight:700;color:var(--soft);border:1.5px dashed var(--soft);border-radius:8px;padding:3px 8px}
+.bub{font-size:17px;font-weight:700;border-radius:16px;padding:9px 12px;display:flex;align-items:center;gap:8px;max-width:88%;border:2px solid var(--ink)}
+.bub.l{align-self:flex-start;background:var(--blue-soft);border-bottom-left-radius:4px}
+.bub.r{align-self:flex-end;background:#ffe3db;border-bottom-right-radius:4px;color:var(--accent-dark)}
+.saved .ok{display:flex;align-items:center;gap:6px;color:var(--green);font-weight:800;font-size:20px}
+.saved{flex:1}
+.note{position:absolute;left:92px;top:184px;width:206px;background:#fff1dc;border:2px solid var(--ink);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:3px;transform:rotate(-4deg);box-shadow:5px 6px 0 rgba(23,32,58,.18)}
+.note b{font-size:13px;letter-spacing:.8px}.note span{font-size:17px;font-weight:700}
+.uparrow{position:absolute;left:320px;top:196px}
+/* log */
+.day{display:inline-block;margin-top:4px;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;font-weight:800;font-size:15px;padding:2px 10px}
+.log{display:flex;gap:16px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(7,22px);gap:6px}
+.grid i,.leg i{width:22px;height:22px;border-radius:50%;display:block;border:2px solid var(--ink)}
+.d0{background:#fff;border-style:dashed!important;border-color:#b9bfd0!important}.d1{background:var(--accent)}.d2{background:var(--yellow)}.d3{background:var(--blue)}.d4{background:#fff;border-color:var(--line)!important}
+.leg{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:700}.leg span{display:flex;align-items:center;gap:7px}.leg i{width:16px;height:16px}
+.ms{font-size:15px;font-weight:700;border-radius:999px;padding:6px 12px;display:flex;align-items:center;gap:6px;align-self:flex-start}
+.ms.done{background:var(--green-soft);color:var(--green);border:2px solid var(--green)}.ms.todo{color:var(--soft);border:2px dashed var(--soft)}
+/* below the video: the page, then sketch notes */
+.page{height:74px;margin:10px 16px 0;border:1.5px dashed #b9bfd0;border-radius:12px;display:flex;align-items:center;gap:12px;padding:0 12px}
+.cta{background:var(--accent);color:#fff;font-weight:800;font-size:16px;border-radius:12px;padding:11px 16px;white-space:nowrap}
+.page span{font-size:11.5px;color:var(--soft);line-height:1.3}
+.notes{margin:10px 16px 0;font-size:12.5px;line-height:1.36;color:var(--ink)}
+.notes h1{font-size:14px;font-weight:800;margin-bottom:4px}.notes h1 em{font-style:normal;color:var(--accent-dark)}
+.notes p{margin-top:4px}.notes b{font-weight:800}
+/* landscape (desktop hero, tablet) */
+body.land{width:800px;height:450px}
+.land .stage{width:800px;height:450px;outline:0}
+.land .vis{zoom:1.172}
+.land .cap{left:457px;top:0;width:343px;height:450px;border-top:0;border-left:2px solid var(--ink);padding:28px 30px;gap:14px;justify-content:center}
+.land .cap b{font-size:33px;line-height:1.14}.land .cap.big b{font-size:52px;text-align:left}
+.land .cap small{font-size:16px}
+.land .cap .wm{position:absolute;left:30px;top:24px}
+.land .cap .meta{position:absolute;left:30px;bottom:18px;font-size:11.5px;color:var(--soft);font-weight:500}
+</style><body>
+<div class="hdr"><span class="wm">Ya Entendí</span><span class="tag">page header (not video)</span></div>
+<div class="stage"><div class="vis"><div class="strip"><svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="#55607a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h4l5-4v14l-5-4H2z" fill="#55607a"/><path d="M15 6q3 4 0 8M18 3q5 7 0 14"/></svg><div class="row"><svg class="sq" width="34" height="18" viewBox="0 0 34 18"><path d="M3 9 q3.5 -8.603822585010818 7 0 q3.5 -5.0527546173207245 7 0 q3.5 6.663571521483163 7 0 q3.5 -7.760265090391163 7 0" fill="none" stroke="#8790a6" stroke-width="2.6" stroke-linecap="round"/></svg><span class="word">my</span><span class="word">I like</span><svg class="sq" width="28" height="18" viewBox="0 0 28 18"><path d="M3 9 q3.5 6.714251357928967 7 0 q3.5 7.17957302237841 7 0 q3.5 5.210023868461151 7 0" fill="none" stroke="#8790a6" stroke-width="2.6" stroke-linecap="round"/></svg><svg class="sq" width="46" height="18" viewBox="0 0 46 18"><path d="M3 9 q3.5 -7.539506766730689 7 0 q3.5 4.26943651739016 7 0 q3.5 6.339478313149641 7 0 q3.5 8.037044932617361 7 0 q3.5 -6.565277315473779 7 0 q3.5 7.442507215515946 7 0" fill="none" stroke="#8790a6" stroke-width="2.6" stroke-linecap="round"/></svg><span class="word">Sundays</span><svg class="sq" width="30" height="18" viewBox="0 0 30 18"><path d="M3 9 q3.5 6.887163680459914 7 0 q3.5 8.541670805561203 7 0 q3.5 -5.676931388991387 7 0" fill="none" stroke="#8790a6" stroke-width="2.6" stroke-linecap="round"/></svg></div></div><div class="card">
+      <div class="chead"><div><div class="ctitle">Tu registro</div><div class="day">Día 24</div></div><div class="badge"><div class="clip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%" style="position:absolute;inset:0">
+<title>Cream background</title>
+<rect width="240" height="240" rx="52" fill="#f1e2c8"/>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%" style="position:absolute;inset:0">
+<title>Scruffy grey mixed-breed dog</title>
+<defs>
+<clipPath id="dog-quiltro-head">
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+</clipPath>
+<clipPath id="dog-quiltro-body">
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+</clipPath>
+</defs>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<!-- behind the head: ears, whiskers -->
+<path d="M58 98L44 52L80 36L112 58Z" fill="#737b91"/>
+<!-- body -->
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z" fill="#a4abbc" stroke="none"/>
+<g clip-path="url(#dog-quiltro-body)">
+<path d="M86 250L84 212L95 220L101 204L112 216L120 200L128 216L139 204L145 220L156 212L154 250Z" fill="#fff1dc" stroke="none"/>
+</g>
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+<!-- head -->
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z" fill="#a4abbc" stroke="none"/>
+<g clip-path="url(#dog-quiltro-head)">
+<ellipse cx="92" cy="104" rx="23" ry="26" fill="#8790a6" stroke="none" transform="rotate(-12 92 104)"/>
+</g>
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+<!-- in front of the head: floppy ears, tufts -->
+<g transform="matrix(-1 0 0 1 240 0)">
+<path d="M72 58C50 52 34 72 34 104C34 132 46 148 58 144C70 140 72 114 76 96C78 82 84 72 88 62Z" fill="#737b91"/>
+</g>
+<path d="M44 52L80 36C88 50 84 68 68 78C54 74 46 64 44 52Z" fill="#8790a6"/>
+<path d="M104 53q2-16 13-6q6-13 15 0q9-4 6 8" fill="#a4abbc"/>
+<!-- face -->
+<path d="M86 140C86 124 102 115 120 115C138 115 154 124 154 140L158 149L149 149L151 158L141 154L135 163L127 157L120 165L113 157L105 163L99 154L89 158L91 149L82 149Z" fill="#fff1dc" stroke="none"/>
+<ellipse cx="96" cy="108" rx="7" ry="8.5" fill="#17203a" stroke="none"/>
+<circle cx="93.5" cy="105" r="2.4" fill="#fff" stroke="none"/>
+<ellipse cx="144" cy="108" rx="7" ry="8.5" fill="#17203a" stroke="none"/>
+<circle cx="141.5" cy="105" r="2.4" fill="#fff" stroke="none"/>
+<path d="M112 146C111 162 129 162 128 146Z" fill="#f08a80" stroke-width="3"/>
+<path d="M120 150v6" stroke-width="2.5"/>
+<ellipse cx="120" cy="128" rx="13" ry="9" fill="#17203a" stroke="none"/>
+<path d="M120 136v7M120 143q-7 8-16 2M120 143q7 8 16 2" stroke-width="3"/>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%" style="position:absolute;inset:0">
+<title>Bandana</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 152Q120 184 174 152L172 168L124 216Q120 220 116 216L68 168Z" fill="#ffc94d"/>
+<g fill="#fffaf2" stroke="none">
+<circle cx="100" cy="184" r="4"/><circle cx="120" cy="192" r="4"/><circle cx="140" cy="184" r="4"/><circle cx="120" cy="208" r="3.5"/><circle cx="84" cy="170" r="3.5"/><circle cx="156" cy="170" r="3.5"/>
+</g>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%" style="position:absolute;inset:0">
+<title>Racing cap with chequered band</title>
+<defs>
+<pattern id="head-racing-cap-check" x="70" y="48" width="20" height="20" patternUnits="userSpaceOnUse">
+<rect width="20" height="20" fill="#fffaf2"/>
+<path d="M0 0h10v10H0zM10 10h10v10H10z" fill="#17203a"/>
+</pattern>
+</defs>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M72 72C72 24 168 24 168 72Q120 60 72 72Z" fill="#ff6b4a"/>
+<path d="M76 54Q120 38 164 54L168 72Q120 60 72 72Z" fill="url(#head-racing-cap-check)" stroke-width="3"/>
+<path d="M70 70Q120 56 170 70C174 84 148 90 120 90C92 90 66 84 70 70Z" fill="#ff6b4a"/>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%" style="position:absolute;inset:0">
+<title>Microphone</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(10 190 190)">
+<path d="M183 176H199L196 238H186Z" fill="#2f3d6e"/>
+<path d="M180 166H202V178H180Z" fill="#ff6b4a"/>
+<circle cx="191" cy="150" r="18" fill="#c5cde3"/>
+<path d="M175 146h32M177 156h28M185 133v34M197 133v34" stroke-width="2"/>
+</g>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%" style="position:absolute;inset:0">
+<title>Scruffy grey mixed-breed dog: paw holding an object</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M165 218C164 208 167 203 172 203C175 203 177 205 177.5 207C178 203 180 200 182 200C184 200 186 203 186.5 207C187 205 189 203 192 203C197 203 200 208 199 218C198 225 191 229 182 229C173 229 166 225 165 218Z" fill="#a4abbc"/>
+<path d="M177.5 207v7M186.5 207v7" stroke="#17203a" stroke-width="3"/>
+</g>
+</svg>
+</div></div></div>
+      <div class="log"><div class="grid"><i class="d1"></i><i class="d1"></i><i class="d2"></i><i class="d1"></i><i class="d0"></i><i class="d3"></i><i class="d1"></i><i class="d1"></i><i class="d2"></i><i class="d1"></i><i class="d1"></i><i class="d3"></i><i class="d0"></i><i class="d1"></i><i class="d2"></i><i class="d1"></i><i class="d1"></i><i class="d0"></i><i class="d1"></i><i class="d3"></i><i class="d1"></i><i class="d1"></i><i class="d1"></i><i class="d2"></i><i class="d4"></i><i class="d4"></i><i class="d4"></i><i class="d4"></i></div>
+        <div class="leg"><span><i class="d1"></i>clase</span><span><i class="d2"></i>canción</span><span><i class="d3"></i>video</span></div></div>
+      <div class="ms done"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7.5l3.5 3.5L12 3.5"/></svg>Una palabra en una canción</div>
+      <div class="ms todo">Entender algo sin traducir</div></div></div><div class="cap "><b>Y un poco de inglés cada día. Eso es lo que más ayuda.</b></div></div>
+<div class="page"><span class="cta">Empezar gratis</span><span>The page continues here (not video). The video is 4:5 so this button stays on the first screen.</span></div>
+<div class="notes"><h1>Shot 6 · <em>22.5–27.0 s</em> · A little English every day (time passes)</h1><p><b>Moves:</b> Day dots fill in one after another while the counter runs from "Día 1" to "Día 24"; a few stay empty. A first small milestone gets its tick. More squiggles in the strip turn into words.</p><p><b>Transition:</b> To 7a: the card drops away and the strip grows back into the kitchen speech bubble (0.5 s).</p></div>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Chequered flag</title>
+<defs>
+<pattern id="held-flag-check" x="190" y="124" width="16" height="16" patternUnits="userSpaceOnUse">
+<rect width="16" height="16" fill="#fffaf2"/>
+<path d="M0 0h8v8H0zM8 8h8v8H8z" fill="#17203a"/>
+</pattern>
+</defs>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M182 236L190 122" stroke-width="5"/>
+<path d="M190 124Q201 117 211 124T232 124V156Q221 163 211 156T190 156Z" fill="url(#held-flag-check)"/>
+</g>
+</svg>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Storyboard C: sketch frames</title>
+<!--
+  Sketch frames for storyboard C. Not final art.
+  frames.html?shot=1..8&layout=p   portrait, 390 x 844
+  frames.html?shot=1..8&layout=l   landscape, 832 x 468 (16:9)
+  The same markup serves both layouts: only the grid changes. That is also the production idea.
+  Magenta dashed chips are storyboard notes (movement). They are not on screen in the real video.
+-->
+<style>
+  :root {
+    --ink: #17203a; --ink-soft: #55607a; --bg: #f7f4ee; --card: #ffffff; --line: #e7e1d6;
+    --accent: #ff6b4a; --accent-dark: #e2512f; --green: #1f9d6b; --green-soft: #e3f5ec;
+    --blue: #3557e0; --blue-soft: #e8edff; --yellow: #ffc94d; --navy: #2f3d6e; --warm: #fffaf2;
+    --note: #b0178f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  .frame { position: relative; display: grid; background: var(--bg); overflow: hidden; }
+  .frame.p { width: 390px; height: 844px; grid-template-rows: 54px auto 1fr 132px;
+             grid-template-areas: "top" "av" "prop" "cap"; }
+  .frame.l { width: 832px; height: 468px; grid-template-columns: 290px 1fr; grid-template-rows: 44px 1fr 74px;
+             grid-template-areas: "top top" "av prop" "cap cap"; }
+
+  /* top bar: wordmark and where we are in time */
+  .top { grid-area: top; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; }
+  .wm { font-weight: 800; font-size: 15px; letter-spacing: -.01em; display: flex; align-items: center; gap: 7px; }
+  .wm i { width: 18px; height: 18px; border-radius: 6px; background: var(--ink); display: inline-block; position: relative; }
+  .wm i::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--yellow); }
+  .wm .gr { font-size: 11.5px; font-weight: 800; color: #14523a; background: var(--green-soft); border-radius: 999px; padding: 2px 8px; letter-spacing: 0; }
+  .when { font-size: 13px; font-weight: 700; color: var(--ink-soft); background: #fff; border: 1.5px solid var(--line);
+          border-radius: 999px; padding: 4px 11px; }
+
+  /* the learner: always the same place on screen */
+  .av { grid-area: av; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; padding: 6px 18px 4px; }
+  .l .av { padding: 4px 10px 8px 22px; gap: 10px; }
+  .avatar { position: relative; flex: none; width: var(--s, 186px); height: var(--s, 186px);
+            border-radius: 21.67%; overflow: hidden; box-shadow: 0 6px 18px rgba(23,32,58,.10); }
+  .p .hero .avatar { --s: 214px; }
+  .l .avatar { --s: 178px; }
+  .l .hero .avatar { --s: 214px; }
+  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .avwrap { position: relative; flex: none; }
+  .avwrap { display: flex; flex-direction: column; align-items: center; }
+  .tag { position: relative; z-index: 1; margin-top: -13px; white-space: nowrap;
+         font-size: 11px; font-weight: 700; color: #14523a; background: var(--green-soft); border: 1.5px solid #bfe6d2;
+         border-radius: 999px; padding: 2px 9px; }
+
+  .bubble { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 18px;
+            padding: 10px 14px; font-size: 18px; font-weight: 600; line-height: 1.25; max-width: 240px; }
+  .bubble::before { content: ""; position: absolute; width: 12px; height: 12px; background: #fff;
+            border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .bubble::before { top: -8px; left: 50%; transform: translateX(-50%) rotate(135deg); }
+  .bubble { text-align: center; max-width: 300px; }
+  .l .bubble { font-size: 16px; max-width: 250px; }
+  .bubble small { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; color: var(--ink-soft);
+                  text-transform: uppercase; margin-bottom: 2px; }
+
+  /* the world next to the learner */
+  .prop { grid-area: prop; display: flex; flex-direction: column; gap: 10px; padding: 8px 18px 12px; justify-content: center; min-height: 0; }
+  .l .prop { padding: 6px 24px 10px 8px; gap: 8px; }
+  .card { background: var(--card); border: 1.5px solid var(--line); border-radius: 20px; padding: 14px 16px;
+          box-shadow: 0 10px 30px rgba(23,32,58,.08); }
+  .kick { font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); }
+  .es { font-size: 15px; color: var(--ink-soft); margin-top: 6px; }
+  .en { font-size: 27px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; margin-top: 4px; }
+  .en span.hl, .enmark { background: linear-gradient(transparent 55%, var(--yellow) 55%); }
+  .l .en { font-size: 25px; }
+  .guide { font-size: 17px; font-weight: 700; color: var(--blue); margin-top: 6px; font-family: "DejaVu Sans Mono", ui-monospace, monospace; letter-spacing: -.02em; }
+  .guide b { background: var(--blue-soft); border-radius: 5px; padding: 0 3px; }
+  .guide small { font: 700 10.5px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); display: block; }
+  .chip { display: inline-block; background: var(--accent); color: #fff; border-radius: 9px; padding: 0 8px; font-weight: 800; }
+  .slot { display: inline-block; border: 2px dashed var(--accent); border-radius: 9px; padding: 0 7px; color: var(--accent-dark); background: #fff3ee; }
+  .u { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .ask { align-self: flex-start; background: var(--blue-soft); color: #22368f; border-radius: 16px 16px 16px 4px; padding: 9px 13px; font-size: 16px; font-weight: 600; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); border-radius: 999px;
+          padding: 5px 11px; font-size: 13px; font-weight: 700; background: #fff; color: var(--ink); }
+  .pill svg, .step svg { width: 18px; height: 18px; flex: none; }
+  .pills { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .pills.tight { gap: 5px; flex-wrap: nowrap; } .pills.tight .pill { padding: 4px 7px; font-size: 12px; gap: 3px; } .pills.tight svg { width: 15px; height: 15px; }
+
+  /* steps in shot 3 */
+  .step { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; }
+  .step .num { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 800; flex: none; }
+  .step.on { border-color: var(--accent); background: #fff3ee; }
+  .step.on .num { background: var(--accent); }
+  .step .lbl { font-size: 15px; font-weight: 700; min-width: 0; }
+  .step .lbl .guide { margin: 0; font-size: 13.5px; white-space: nowrap; }
+  .waves { display: inline-flex; align-items: center; gap: 3px; height: 22px; margin-left: auto; }
+  .waves i { width: 4px; border-radius: 3px; background: currentColor; display: block; }
+  .waves.slow i { width: 9px; }
+  .ok { width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 900; flex: none; }
+
+  /* tutor panel in shot 4: deliberately a different surface from the site cards */
+  .tutor { background: var(--navy); color: var(--warm); border-radius: 26px; padding: 14px 16px 16px; position: relative; }
+  .tutor .head { display: flex; align-items: center; gap: 10px; }
+  .orb { width: 44px; height: 44px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; color: #fff; flex: none; border: 2px solid #8ea3ff; }
+  .tutor .who { font-size: 16px; font-weight: 800; line-height: 1.15; }
+  .tutor .who small { display: block; font-size: 12px; font-weight: 600; color: #c5cde3; }
+  .tsay { margin-top: 10px; background: #fff; color: var(--ink); border-radius: 4px 16px 16px 16px; padding: 9px 12px; font-size: 16.5px; font-weight: 600; line-height: 1.3; }
+  .paper { align-self: flex-end; background: #fff7d6; border: 1.5px solid #e8d48a; border-radius: 6px; padding: 8px 12px; font-size: 13px;
+           line-height: 1.35; white-space: nowrap; flex: none; transform: rotate(-2deg); box-shadow: 0 6px 14px rgba(23,32,58,.12); font-family: "DejaVu Sans Mono", monospace; }
+  .paper b { display: block; font-family: Inter, sans-serif; font-size: 11px; letter-spacing: .07em; }
+
+  /* logbook in shot 5 */
+  .week { display: grid; grid-template-columns: 78px repeat(7, 1fr); align-items: center; gap: 4px; margin-top: 7px; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+  .week.hd { font-size: 11px; margin-top: 8px; }
+  .week span { text-align: center; }
+  .week span:first-child { text-align: left; }
+  .dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); margin: 0 auto; display: block; }
+  .dot.on { background: var(--accent); border-color: var(--accent); }
+  .l .dot { width: 17px; height: 17px; }
+
+  /* song in shot 6 */
+  .song { display: flex; align-items: center; gap: 7px; background: var(--ink); color: #fff; border-radius: 16px; padding: 12px 14px; }
+  .song svg { width: 22px; height: 22px; flex: none; color: var(--yellow); }
+  .bar { height: 12px; border-radius: 6px; background: #55607a; flex: 1; min-width: 14px; }
+  .heard { background: var(--yellow); color: var(--ink); font-weight: 800; font-size: 21px; border-radius: 9px; padding: 1px 9px; white-space: nowrap; }
+  .memo { display: flex; align-items: center; gap: 12px; }
+  .thumb { width: 52px; height: 52px; border-radius: 12px; background: #cdebdb; flex: none; overflow: hidden; position: relative; }
+  .thumb img { position: absolute; width: 156px; height: 156px; left: -103px; top: -100px; }
+  .memo .q { font-size: 15.5px; font-weight: 700; line-height: 1.25; }
+  .memo .d { font-size: 12px; color: var(--ink-soft); font-weight: 600; margin-top: 2px; }
+
+  /* brand in shot 7, others in shot 8 */
+  .brand { text-align: center; }
+  .brand .big { font-size: 46px; font-weight: 900; letter-spacing: -.03em; line-height: 1; }
+  .brand .big em { font-style: normal; color: var(--accent); }
+  .brand .url { margin-top: 10px; display: inline-block; font-size: 16px; font-weight: 800; background: var(--ink); color: var(--yellow); border-radius: 999px; padding: 6px 16px; }
+  .brand .free { margin-top: 8px; font-size: 15px; font-weight: 700; color: var(--ink-soft); }
+  .others { display: flex; justify-content: center; align-items: flex-end; gap: 12px; }
+  .frame .others .avatar.sm { --s: 96px; } .frame .others .avatar.md { --s: 124px; }
+  .frame.l .others .avatar.sm { --s: 70px; } .frame.l .others .avatar.md { --s: 92px; }
+  .l .others { gap: 8px; }
+  .others figure { margin: 0; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+  .others figcaption { margin-top: 5px; line-height: 1.2; }
+  .others figcaption b { color: var(--ink); display: block; font-size: 13.5px; }
+  .field { border: 2px solid var(--blue); background: #fff; border-radius: 14px; padding: 13px 16px; font-size: 19px; font-weight: 600; color: #9aa3b8; box-shadow: 0 0 0 4px var(--blue-soft); }
+  .field i { display: inline-block; width: 2px; height: 22px; background: var(--ink); vertical-align: -4px; margin-right: 3px; }
+
+  /* caption band: same place, same size, in every shot */
+  .cap { grid-area: cap; background: var(--ink); color: var(--warm); display: flex; flex-direction: column; justify-content: center;
+         align-items: center; text-align: center; padding: 16px 20px 12px; position: relative; }
+  .cap p { margin: 0; font-size: 25px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+  .l .cap p { font-size: 26px; }
+  .cap p.micro { font-size: 20px; line-height: 1.35; opacity: .5; }
+  .cap p.micro.on { opacity: 1; color: var(--yellow); }
+  .l .cap .micros { display: flex; gap: 22px; }
+  .prog { position: absolute; top: 8px; left: 20px; right: 20px; display: flex; gap: 4px; }
+  .prog i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,250,242,.22); }
+  .prog i.on { background: var(--yellow); }
+
+  /* storyboard notes: not on screen */
+  .mv { align-self: flex-start; font-size: 10.5px; font-weight: 700; color: var(--note); border: 1.5px dashed var(--note);
+        border-radius: 8px; padding: 2px 7px; background: rgba(255,255,255,.75); line-height: 1.3; }
+  .mv.c { align-self: center; }
+  .mv.r { align-self: flex-end; }
+  .ring { outline: 2px dashed var(--note); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="shots.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const shotN = +(q.get('shot') || 1), layout = q.get('layout') === 'l' ? 'l' : 'p';
+const A = 'avatars/';
+const ICON = {
+  speaker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9c1.5 1.7 1.5 4.3 0 6M19.5 6.5c3 3 3 8 0 11"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>',
+  note: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 4v10.2a3.2 3.2 0 11-2-3V4l11-2v10.2a3.2 3.2 0 11-2-3V5.4z"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>',
+  pencil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19z"/></svg>',
+};
+const waves = (hs, cls = '') => `<span class="waves ${cls}">${hs.map(h => `<i style="height:${h}px"></i>`).join('')}</span>`;
+
+// An avatar is a stack of same-size SVG layers, exactly as assets/avatars/README.md describes.
+function avatar({ base = 'cat-orange', bg = 'bg-cream', head, neck, held, size, ring }) {
+  const L = [`items/background/${bg}.svg`, `bases/${base}.svg`];
+  if (neck) L.push(`items/neck/${neck}.svg`);
+  if (head) L.push(`items/head/${head}.svg`);
+  if (held) L.push(`items/held/${held}.svg`, `bases/${base}.paw.svg`);
+  return `<div class="avatar ${ring ? 'ring' : ''} ${size || ''}">${L.map(f => `<img alt="" src="${A}${f}">`).join('')}</div>`;
+}
+const topbar = when => `<div class="top"><div class="wm"><i></i>Ya Entendí<span class="gr">gratis</span></div>${when ? `<div class="when">${when}</div>` : ''}</div>`;
+const cap = (n, html) => `<div class="cap"><div class="prog">${SHOTS.map(s => `<i class="${s.n <= n ? 'on' : ''}"></i>`).join('')}</div>${html}</div>`;
+const one = (n) => cap(n, `<p>${SHOTS[n - 1].captions[0]}</p>`);
+
+const FRAMES = {
+  1: () => `
+    ${topbar('Día 1')}
+    <div class="av">${avatar({})}
+      <div class="bubble"><small>Tú, en español</small>Me gusta <span class="u">cocinar</span>.</div></div>
+    <div class="prop">
+      <div class="card">
+        <div class="kick">Tu clase 1 · La cocina y yo</div>
+        <div class="es">Me gusta cocinar.</div>
+        <div class="en">I like <span class="hl u">cooking</span>.</div>
+        <div class="guide"><small>Se lee</small>ai laik KU-king</div>
+        <div class="pills"><span class="pill">${ICON.speaker}Lento</span><span class="pill">${ICON.speaker}Normal</span><span class="pill">${ICON.mic}Dilo</span></div>
+      </div>
+      <div class="mv c">MOVE: underline joins "cocinar" and "cooking"</div>
+    </div>
+    ${one(1)}`,
+
+  2: () => `
+    ${topbar('Día 1')}
+    <div class="av">${avatar({})}
+      <div class="bubble"><small>Tú, en español</small>La <span class="chip">cazuela</span>.</div></div>
+    <div class="prop">
+      <div class="ask">¿Cuál es tu plato favorito?</div>
+      <div class="mv">MOVE: the chip flies from the bubble into the phrase</div>
+      <div class="card">
+        <div class="kick">Tu frase</div>
+        <div class="es">Mi plato favorito es la cazuela.</div>
+        <div class="en"><span class="hl">My favorite dish is</span> <span class="slot">cazuela</span>.</div>
+        <div class="guide"><small>Se lee</small>mai FEI-vrit dish is cazuela</div>
+      </div>
+    </div>
+    ${one(2)}`,
+
+  3: () => `
+    ${topbar('Día 1')}
+    <div class="av"><div class="avwrap">${avatar({ head: 'head-chef', ring: true })}<span class="tag">Recuerdo de tu clase 1</span></div>
+      <div class="bubble"><small>Tú, en inglés</small><span class="enmark">My favorite dish is cazuela.</span></div></div>
+    <div class="prop">
+      <div class="mv">MOVE: steps light up 1, 2, 3; then the chef hat lands</div>
+      <div class="card" style="display:flex;flex-direction:column;gap:8px">
+        <div class="en" style="margin:0 0 2px;font-size:22px"><span class="hl">My favorite dish is cazuela.</span></div>
+        <div class="step"><span class="num">1</span>${ICON.speaker}<span class="lbl">Lento</span>${waves([8, 16, 22, 14, 20, 10], 'slow')}</div>
+        <div class="step"><span class="num">2</span>${ICON.eye}<span class="lbl"><div class="guide">mai <b>FEI</b>-vrit dish is cazuela</div></span></div>
+        <div class="step on"><span class="num">3</span>${ICON.mic}<span class="lbl">Tu voz</span>${waves([10, 18, 8, 22, 14, 20, 9, 16])}<span class="ok">✓</span></div>
+      </div>
+    </div>
+    ${cap(3, layout === 'l'
+      ? `<div class="micros"><p class="micro">1 · Escucha lento.</p><p class="micro">2 · Lee cómo suena.</p><p class="micro on">3 · Dilo en voz alta.</p></div>`
+      : `<p class="micro">1 · Escucha lento.</p><p class="micro">2 · Lee cómo suena.</p><p class="micro on">3 · Dilo en voz alta.</p>`)}`,
+
+  4: () => `
+    ${topbar('Día 1')}
+    <div class="av">${avatar({ head: 'head-chef' })}
+      <div class="bubble"><small>Tú, en inglés</small><span class="enmark">I like cooking.</span></div></div>
+    <div class="prop">
+      <div class="tutor">
+        <div class="head"><div class="orb">${waves([8, 18, 12, 22, 10])}</div>
+          <div class="who">Tu profe, por voz<small>fuera de la página, en tu ChatGPT</small></div></div>
+        <div class="tsay">Hola, Ale. ¿Cómo dices «me gusta cocinar»?</div>
+      </div>
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div class="mv" style="max-width:150px">MOVE: the note slides back to the site</div>
+        <div class="paper"><b>NOTA DE CLASE</b>Frases bien: 1, 2, 4, 5<br>Por repasar: 3</div>
+      </div>
+    </div>
+    ${one(4)}`,
+
+  5: () => `
+    ${topbar('Semana 3')}
+    <div class="av"><div class="avwrap">${avatar({ head: 'head-chef', neck: 'neck-bandana', bg: 'bg-kitchen', ring: true })}<span class="tag">Recuerdos: la cocina y el pañuelo</span></div></div>
+    <div class="prop">
+      <div class="card">
+        <div class="kick">Tu bitácora · días con inglés</div>
+        <div class="week hd"><span></span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        ${[['Semana 1', '1101001'], ['Semana 2', '1011101'], ['Semana 3', '1110110']].map(([w, d]) =>
+          `<div class="week"><span>${w}</span>${[...d].map(x => `<span><i class="dot ${x === '1' ? 'on' : ''}"></i></span>`).join('')}</div>`).join('')}
+        <div class="pills tight"><span class="pill">${ICON.pencil}clase</span><span class="pill">${ICON.note}canción</span><span class="pill">${ICON.play}video</span><span class="pill">${ICON.mic}profe</span></div>
+      </div>
+      <div class="mv">MOVE: dots fill week by week, with gaps left empty</div>
+    </div>
+    ${one(5)}`,
+
+  6: () => `
+    ${topbar('Semana 3')}
+    <div class="av hero"><div class="avwrap">${avatar({ head: 'head-chef', neck: 'neck-bandana', bg: 'bg-kitchen', held: 'held-vinyl', ring: true })}</div>
+      <div class="bubble">¡Eso lo entendí!</div></div>
+    <div class="prop">
+      <div class="song">${ICON.note}<span class="bar"></span><span class="bar" style="flex:.6"></span><span class="heard">favorite</span><span class="bar"></span><span class="bar" style="flex:.5"></span></div>
+      <div class="mv">MOVE: lyric scrolls; only "favorite" turns readable; record lands in the paw</div>
+      <div class="card memo"><div class="thumb"><img alt="" src="${A}items/held/held-vinyl.svg"></div>
+        <div><div class="q">«Entendí una palabra en una canción»</div><div class="d">Semana 3 · tu recuerdo</div></div></div>
+    </div>
+    ${one(6)}`,
+
+  7: () => `
+    ${topbar('')}
+    <div class="av hero">${avatar({ head: 'head-chef', neck: 'neck-bandana', bg: 'bg-kitchen', held: 'held-vinyl' })}
+      <div class="bubble">¡Ya entendí!</div></div>
+    <div class="prop">
+      <div class="mv c">MOVE: the bubble becomes the wordmark</div>
+      <div class="brand"><div class="big">Ya <em>Entendí</em></div>
+        <div class="free">Gratis · desde Chile</div>
+        <div class="url">yaentendi.cl</div></div>
+    </div>
+    ${one(7)}`,
+
+  8: () => `
+    ${topbar('')}
+    <div class="av hero"><div class="others">
+      <figure>${avatar({ base: 'dog-beagle', bg: 'bg-finish-line', head: 'head-racing-cap', held: 'held-flag', size: 'sm' })}<figcaption><b>carreras</b>su clase</figcaption></figure>
+      <figure>${avatar({ head: 'head-chef', neck: 'neck-bandana', bg: 'bg-kitchen', held: 'held-vinyl', size: 'md' })}<figcaption><b>cocina</b>tu clase</figcaption></figure>
+      <figure>${avatar({ base: 'cat-tuxedo', bg: 'bg-sky', head: 'head-headphones', held: 'held-popcorn', size: 'sm' })}<figcaption><b>series</b>su clase</figcaption></figure>
+    </div></div>
+    <div class="prop">
+      <div class="kick" style="text-align:center">Cada persona, su propia clase</div>
+      <div class="field"><i></i>Me gusta…</div>
+      <div class="mv c">LOOP: others leave, keepsakes lift off, frame = shot 1</div>
+    </div>
+    ${one(8)}`,
+};
+
+document.getElementById('root').innerHTML = `<div class="frame ${layout}" id="frame">${FRAMES[shotN]()}</div>`;
+</script>
+</body>
+</html>

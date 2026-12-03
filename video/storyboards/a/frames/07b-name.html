@@ -1,0 +1,196 @@
+<!doctype html><meta charset="utf-8"><style>
+:root{--ink:#17203a;--soft:#55607a;--bg:#f7f4ee;--line:#e7e1d6;--accent:#ff6b4a;--accent-dark:#e2512f;--green:#1f9d6b;--green-soft:#e3f5ec;--blue:#3557e0;--blue-soft:#e8edff;--yellow:#ffc94d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;background:var(--bg);font-family:Inter,system-ui,sans-serif;color:var(--ink);overflow:hidden;position:relative}
+.hdr{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.wm{font-weight:800;font-size:21px;letter-spacing:-.3px}.wm:after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:3px}
+.wm.s{font-size:15px}.wm.s:after{width:6px;height:6px}
+.tag{font-size:11px;color:var(--soft);border:1px dashed #b9bfd0;border-radius:6px;padding:2px 6px}
+.stage{width:390px;height:488px;position:relative;overflow:hidden;background:#fff;outline:2px solid var(--ink)}
+.vis{position:absolute;left:0;top:0;width:390px;height:384px;overflow:hidden;background:var(--bg)}
+.cap{position:absolute;left:0;top:384px;width:390px;height:104px;background:#fffaf2;border-top:2px solid var(--ink);padding:8px 18px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.cap b{font-size:24px;line-height:1.17;font-weight:800;letter-spacing:-.2px}
+.cap.big b{font-size:44px;color:var(--accent-dark);text-align:center}.cap.big small{text-align:center;color:var(--green);font-size:15px;font-weight:800}.land .cap.big small{text-align:left}
+.cap small{font-size:13.5px;font-weight:600;color:var(--soft)}
+/* kitchen */
+.scene{position:absolute;inset:0}
+.bubble{position:absolute;left:12px;top:12px;width:300px;height:86px;background:#fffaf2;border:3px solid var(--ink);border-radius:22px;padding:11px 14px;display:flex;flex-wrap:wrap;align-content:center;gap:7px 9px;align-items:center}
+.bubblepatch{position:absolute;left:255px;top:92px;width:26px;height:6px;background:#fffaf2}
+.sq{flex:none}
+.word{font-weight:800;font-size:19px;line-height:1;background:var(--accent);color:#fff;border-radius:9px;padding:5px 9px;white-space:nowrap}
+.word.pop{position:relative;outline:3px solid var(--yellow);outline-offset:2px}.word.pop:after{content:"";position:absolute;inset:-13px -18px;border-radius:50%;border:3px dashed var(--yellow)}
+.who{position:absolute;left:-2px;top:104px;width:290px;height:290px}.who .inner{position:absolute;inset:0}
+.th{position:absolute;background:#fffaf2;border:3px solid var(--ink);border-radius:50%}
+.th.t1{left:232px;top:212px;width:12px;height:12px}.th.t2{left:246px;top:192px;width:18px;height:18px}
+.th.t3{left:238px;top:118px;width:66px;height:66px;display:flex;align-items:center;justify-content:center}
+.q{font-size:38px;font-weight:800;color:var(--soft)}
+.hito{position:absolute;right:10px;bottom:10px;background:var(--green);color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:7px 13px;display:flex;gap:6px;align-items:center;border:2px solid var(--ink)}
+/* strip of "what English sounds like" */
+.strip{position:absolute;left:0;top:0;width:390px;height:46px;background:#eef1f8;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:8px;padding:0 12px}
+.strip .row{display:flex;gap:6px;align-items:center;overflow:hidden;white-space:nowrap}
+.strip .word{font-size:14px;padding:4px 7px;border-radius:7px}
+/* cards */
+.card{position:absolute;left:16px;right:16px;top:58px;bottom:12px;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:13px 14px;display:flex;flex-direction:column;gap:8px}
+.card.short{bottom:auto;height:104px;justify-content:center}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ctitle{font-size:22px;font-weight:800}.ctitle.sm{font-size:18px}
+.csub{font-size:15px;color:var(--soft);font-weight:600;margin-top:2px}.csub2{font-size:12px;font-weight:800;color:var(--accent-dark);letter-spacing:.6px}
+.badge{flex:none;width:64px;height:64px;position:relative;border-radius:21.67%}.badge .clip{position:absolute;inset:0;border-radius:21.67%;overflow:hidden;border:2px solid var(--ink)}
+.badge.new{box-shadow:0 0 0 4px var(--yellow)}
+.opt{height:52px;border:2px solid var(--ink);border-radius:14px;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:20px;font-weight:700;position:relative}
+.opt.on{background:var(--accent);color:#fff}
+.tap{position:absolute;right:22px;top:9px;width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 3px var(--ink)}
+.es{font-size:19px;font-weight:600;color:var(--soft);margin-top:4px}.es u{text-decoration:none;border-bottom:4px solid var(--accent)}
+.en{font-size:35px;font-weight:800;letter-spacing:-.6px;line-height:1.1}.en mark{background:var(--accent);color:#fff;border-radius:9px;padding:0 7px}
+.say{align-self:flex-start;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:19px;border-radius:10px;padding:6px 11px}
+.btns{display:flex;gap:7px;margin-top:auto}.btn{flex:1;height:46px;border:2px solid var(--ink);border-radius:13px;display:flex;align-items:center;justify-content:center;gap:5px;font-weight:700;font-size:14.5px;white-space:nowrap}
+.btn.act{background:var(--ink);color:#fff}
+.bars{display:inline-flex;align-items:center;gap:2px;height:20px}.bars i{width:3px;border-radius:2px}
+/* hand-off */
+.site{position:absolute;left:16px;right:16px;top:56px;height:46px;background:#fff;border:2px solid var(--ink);border-radius:14px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 12px}
+.go{background:var(--accent);color:#fff;font-weight:800;font-size:15px;border-radius:10px;padding:8px 12px;box-shadow:0 0 0 3px var(--yellow)}
+.arrow{position:absolute;left:255px;top:103px}
+.tutor{position:absolute;left:16px;right:16px;top:132px;bottom:10px;background:#fffaf2;border:2px solid var(--ink);border-radius:20px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.tutor.mini{top:auto;bottom:10px;height:54px;opacity:.75}
+.thead{display:flex;align-items:center;gap:8px;font-size:18px}.thead b{font-weight:800}
+.own{margin-left:auto;font-size:14px;font-weight:700;color:var(--soft);border:1.5px dashed var(--soft);border-radius:8px;padding:3px 8px}
+.bub{font-size:17px;font-weight:700;border-radius:16px;padding:9px 12px;display:flex;align-items:center;gap:8px;max-width:88%;border:2px solid var(--ink)}
+.bub.l{align-self:flex-start;background:var(--blue-soft);border-bottom-left-radius:4px}
+.bub.r{align-self:flex-end;background:#ffe3db;border-bottom-right-radius:4px;color:var(--accent-dark)}
+.saved .ok{display:flex;align-items:center;gap:6px;color:var(--green);font-weight:800;font-size:20px}
+.saved{flex:1}
+.note{position:absolute;left:92px;top:184px;width:206px;background:#fff1dc;border:2px solid var(--ink);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:3px;transform:rotate(-4deg);box-shadow:5px 6px 0 rgba(23,32,58,.18)}
+.note b{font-size:13px;letter-spacing:.8px}.note span{font-size:17px;font-weight:700}
+.uparrow{position:absolute;left:320px;top:196px}
+/* log */
+.day{display:inline-block;margin-top:4px;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;font-weight:800;font-size:15px;padding:2px 10px}
+.log{display:flex;gap:16px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(7,22px);gap:6px}
+.grid i,.leg i{width:22px;height:22px;border-radius:50%;display:block;border:2px solid var(--ink)}
+.d0{background:#fff;border-style:dashed!important;border-color:#b9bfd0!important}.d1{background:var(--accent)}.d2{background:var(--yellow)}.d3{background:var(--blue)}.d4{background:#fff;border-color:var(--line)!important}
+.leg{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:700}.leg span{display:flex;align-items:center;gap:7px}.leg i{width:16px;height:16px}
+.ms{font-size:15px;font-weight:700;border-radius:999px;padding:6px 12px;display:flex;align-items:center;gap:6px;align-self:flex-start}
+.ms.done{background:var(--green-soft);color:var(--green);border:2px solid var(--green)}.ms.todo{color:var(--soft);border:2px dashed var(--soft)}
+/* below the video: the page, then sketch notes */
+.page{height:74px;margin:10px 16px 0;border:1.5px dashed #b9bfd0;border-radius:12px;display:flex;align-items:center;gap:12px;padding:0 12px}
+.cta{background:var(--accent);color:#fff;font-weight:800;font-size:16px;border-radius:12px;padding:11px 16px;white-space:nowrap}
+.page span{font-size:11.5px;color:var(--soft);line-height:1.3}
+.notes{margin:10px 16px 0;font-size:12.5px;line-height:1.36;color:var(--ink)}
+.notes h1{font-size:14px;font-weight:800;margin-bottom:4px}.notes h1 em{font-style:normal;color:var(--accent-dark)}
+.notes p{margin-top:4px}.notes b{font-weight:800}
+/* landscape (desktop hero, tablet) */
+body.land{width:800px;height:450px}
+.land .stage{width:800px;height:450px;outline:0}
+.land .vis{zoom:1.172}
+.land .cap{left:457px;top:0;width:343px;height:450px;border-top:0;border-left:2px solid var(--ink);padding:28px 30px;gap:14px;justify-content:center}
+.land .cap b{font-size:33px;line-height:1.14}.land .cap.big b{font-size:52px;text-align:left}
+.land .cap small{font-size:16px}
+.land .cap .wm{position:absolute;left:30px;top:24px}
+.land .cap .meta{position:absolute;left:30px;bottom:18px;font-size:11.5px;color:var(--soft);font-weight:500}
+</style><body>
+<div class="hdr"><span class="wm">Ya Entendí</span><span class="tag">page header (not video)</span></div>
+<div class="stage"><div class="vis">
+<svg class="scene" viewBox="0 0 390 384" width="390" height="384">
+  <defs><pattern id="tiles" y="272" width="56" height="56" patternUnits="userSpaceOnUse">
+    <rect width="56" height="56" fill="#fffaf2"/><path d="M0 0h28v28H0zM28 28h28v28H28z" fill="#ffe2b8"/></pattern></defs>
+  <rect width="390" height="384" fill="#cdebdb"/>
+  <rect y="132" width="300" height="7" fill="#c07a42"/>
+  <path d="M14 139h6v34h-6z" fill="#c07a42"/><circle cx="17" cy="182" r="12" fill="#c07a42"/>
+  <path d="M40 139h6v30h-6zM33 167h20v26q0 6-6 6h-8q-6 0-6-6z" fill="#e8826a"/>
+  <!-- doorway to the next room, a small TV glowing inside -->
+  <rect x="306" y="96" width="84" height="176" rx="6" fill="#2b3766"/>
+  <path d="M390 150L320 196v40l70 30z" fill="#3d4a85"/>
+  <rect x="340" y="196" width="44" height="32" rx="5" fill="#fff1dc" stroke="#17203a" stroke-width="3"/>
+  <rect x="345" y="201" width="34" height="22" rx="2" fill="#ffc94d"/>
+  <path d="M352 228v8M372 228v8" stroke="#17203a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M330 204q-6 8 0 16M322 198q-10 14 0 28" fill="none" stroke="#ffc94d" stroke-width="3" stroke-linecap="round"/>
+  <rect y="272" width="390" height="112" fill="url(#tiles)"/>
+  <rect y="264" width="390" height="10" fill="#c07a42"/>
+  <!-- speech from the TV: bubble tail -->
+  <path d="M250 96L318 190 282 96Z" fill="#fffaf2" stroke="#17203a" stroke-width="3" stroke-linejoin="round"/>
+</svg>
+<div class="bubble"><svg class="sq" width="52" height="22" viewBox="0 0 52 22"><path d="M3 11 q3.5 -8.603822585010818 7 0 q3.5 -5.0527546173207245 7 0 q3.5 6.663571521483163 7 0 q3.5 -7.760265090391163 7 0 q3.5 6.714251357928967 7 0 q3.5 7.17957302237841 7 0 q3.5 5.210023868461151 7 0" fill="none" stroke="#8790a6" stroke-width="2.6" stroke-linecap="round"/></svg><svg class="sq" width="30" height="22" viewBox="0 0 30 22"><path d="M3 11 q3.5 -7.539506766730689 7 0 q3.5 4.26943651739016 7 0 q3.5 6.339478313149641 7 0" fill="none" stroke="#8790a6" stroke-width="2.6" stroke-linecap="round"/></svg><span class="word">I like</span><svg class="sq" width="66" height="22" viewBox="0 0 66 22"><path d="M3 11 q3.5 8.037044932617361 7 0 q3.5 -6.565277315473779 7 0 q3.5 7.442507215515946 7 0 q3.5 6.887163680459914 7 0 q3.5 8.541670805561203 7 0 q3.5 -5.676931388991387 7 0 q3.5 5.661257979767983 7 0 q3.5 -5.488197914552035 7 0 q3.5 -5.474367008299738 7 0" fill="none" stroke="#8790a6" stroke-width="2.6" stroke-linecap="round"/></svg><svg class="sq" width="38" height="22" viewBox="0 0 38 22"><path d="M3 11 q3.5 6.786853475396919 7 0 q3.5 8.389260017494326 7 0 q3.5 -5.367454224437221 7 0 q3.5 6.544005903203043 7 0 q3.5 -4.964749500139034 7 0" fill="none" stroke="#8790a6" stroke-width="2.6" stroke-linecap="round"/></svg><svg class="sq" width="58" height="22" viewBox="0 0 58 22"><path d="M3 11 q3.5 4.2743991977881635 7 0 q3.5 -5.720611775163846 7 0 q3.5 8.62173941061913 7 0 q3.5 4.827752014541883 7 0 q3.5 -5.417970029366189 7 0 q3.5 -6.119751464165631 7 0 q3.5 -6.6583013160425715 7 0" fill="none" stroke="#8790a6" stroke-width="2.6" stroke-linecap="round"/></svg><svg class="sq" width="26" height="22" viewBox="0 0 26 22"><path d="M3 11 q3.5 5.166152940674756 7 0 q3.5 6.289183974400714 7 0 q3.5 7.175651320803748 7 0" fill="none" stroke="#8790a6" stroke-width="2.6" stroke-linecap="round"/></svg><svg class="sq" width="48" height="22" viewBox="0 0 48 22"><path d="M3 11 q3.5 6.581217632433966 7 0 q3.5 7.444975180758618 7 0 q3.5 5.983610469374624 7 0 q3.5 5.255603873289937 7 0 q3.5 5.752939429950406 7 0 q3.5 -5.957159136402029 7 0" fill="none" stroke="#8790a6" stroke-width="2.6" stroke-linecap="round"/></svg><svg class="sq" width="62" height="22" viewBox="0 0 62 22"><path d="M3 11 q3.5 8.387788145983492 7 0 q3.5 -8.095935541715443 7 0 q3.5 -6.0340196262272165 7 0 q3.5 -4.389419945603898 7 0 q3.5 5.1000274778809525 7 0 q3.5 4.7212640883965715 7 0 q3.5 -6.964579578472572 7 0 q3.5 -8.609354603853706 7 0" fill="none" stroke="#8790a6" stroke-width="2.6" stroke-linecap="round"/></svg><svg class="sq" width="34" height="22" viewBox="0 0 34 22"><path d="M3 11 q3.5 8.452872380825166 7 0 q3.5 8.538811545138625 7 0 q3.5 5.377107897483328 7 0 q3.5 -5.241469637603252 7 0" fill="none" stroke="#8790a6" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+<div class="bubblepatch"></div>
+<div class="who"><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%" style="position:absolute;inset:0">
+<title>Scruffy grey mixed-breed dog</title>
+<defs>
+<clipPath id="dog-quiltro-head">
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+</clipPath>
+<clipPath id="dog-quiltro-body">
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+</clipPath>
+</defs>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<!-- behind the head: ears, whiskers -->
+<path d="M58 98L44 52L80 36L112 58Z" fill="#737b91"/>
+<!-- body -->
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z" fill="#a4abbc" stroke="none"/>
+<g clip-path="url(#dog-quiltro-body)">
+<path d="M86 250L84 212L95 220L101 204L112 216L120 200L128 216L139 204L145 220L156 212L154 250Z" fill="#fff1dc" stroke="none"/>
+</g>
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+<!-- head -->
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z" fill="#a4abbc" stroke="none"/>
+<g clip-path="url(#dog-quiltro-head)">
+<ellipse cx="92" cy="104" rx="23" ry="26" fill="#8790a6" stroke="none" transform="rotate(-12 92 104)"/>
+</g>
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+<!-- in front of the head: floppy ears, tufts -->
+<g transform="matrix(-1 0 0 1 240 0)">
+<path d="M72 58C50 52 34 72 34 104C34 132 46 148 58 144C70 140 72 114 76 96C78 82 84 72 88 62Z" fill="#737b91"/>
+</g>
+<path d="M44 52L80 36C88 50 84 68 68 78C54 74 46 64 44 52Z" fill="#8790a6"/>
+<path d="M104 53q2-16 13-6q6-13 15 0q9-4 6 8" fill="#a4abbc"/>
+<!-- face -->
+<path d="M86 140C86 124 102 115 120 115C138 115 154 124 154 140L158 149L149 149L151 158L141 154L135 163L127 157L120 165L113 157L105 163L99 154L89 158L91 149L82 149Z" fill="#fff1dc" stroke="none"/>
+<ellipse cx="96" cy="108" rx="7" ry="8.5" fill="#17203a" stroke="none"/>
+<circle cx="93.5" cy="105" r="2.4" fill="#fff" stroke="none"/>
+<ellipse cx="144" cy="108" rx="7" ry="8.5" fill="#17203a" stroke="none"/>
+<circle cx="141.5" cy="105" r="2.4" fill="#fff" stroke="none"/>
+<path d="M112 146C111 162 129 162 128 146Z" fill="#f08a80" stroke-width="3"/>
+<path d="M120 150v6" stroke-width="2.5"/>
+<ellipse cx="120" cy="128" rx="13" ry="9" fill="#17203a" stroke="none"/>
+<path d="M120 136v7M120 143q-7 8-16 2M120 143q7 8 16 2" stroke-width="3"/>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%" style="position:absolute;inset:0">
+<title>Bandana</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 152Q120 184 174 152L172 168L124 216Q120 220 116 216L68 168Z" fill="#ffc94d"/>
+<g fill="#fffaf2" stroke="none">
+<circle cx="100" cy="184" r="4"/><circle cx="120" cy="192" r="4"/><circle cx="140" cy="184" r="4"/><circle cx="120" cy="208" r="3.5"/><circle cx="84" cy="170" r="3.5"/><circle cx="156" cy="170" r="3.5"/>
+</g>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%" style="position:absolute;inset:0">
+<title>Light bulb switched on above the head</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 0v6M94 8l5 7M146 8l-5 7M80 30h8M160 30h-8" stroke-width="3"/>
+<path d="M120 12C104 12 95 24 95 35C95 46 104 50 107 58H133C136 50 145 46 145 35C145 24 136 12 120 12Z" fill="#ffc94d"/>
+<path d="M112 46l4-9 4 9 4-9 4 9" stroke-width="2.5"/>
+<path d="M107 58H133V72Q120 66 107 72Z" fill="#c5cde3"/>
+<path d="M107 65Q120 60 133 65" stroke-width="3"/>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%" style="position:absolute;inset:0">
+<title>Coffee mug</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M214 168h5q10 0 10 11t-10 11h-5"/>
+<path d="M172 156H214V196Q214 208 202 208H184Q172 208 172 196Z" fill="#fffaf2"/>
+<path d="M172 174H214V186H172Z" fill="#ff6b4a" stroke-width="3"/>
+<ellipse cx="193" cy="157" rx="21" ry="5" fill="#8a5536" stroke-width="3"/>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%" style="position:absolute;inset:0">
+<title>Scruffy grey mixed-breed dog: paw holding an object</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M165 218C164 208 167 203 172 203C175 203 177 205 177.5 207C178 203 180 200 182 200C184 200 186 203 186.5 207C187 205 189 203 192 203C197 203 200 208 199 218C198 225 191 229 182 229C173 229 166 225 165 218Z" fill="#a4abbc"/>
+<path d="M177.5 207v7M186.5 207v7" stroke="#17203a" stroke-width="3"/>
+</g>
+</svg>
+</div></div>
+<div class="th t1"></div><div class="th t2"></div><div class="th t3"><svg width="34" height="30" viewBox="0 0 34 30"><path d="M17 28C4 19 1 13 1 8.5A7.5 7.5 0 0 1 17 6a7.5 7.5 0 0 1 16 2.5C33 13 30 19 17 28Z" fill="#ff6b4a" stroke="#17203a" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+</div><div class="cap big"><b>¡Ya entendí!</b><small>✓ Hito guardado en tu registro</small></div></div>
+<div class="page"><span class="cta">Empezar gratis</span><span>The page continues here (not video). The video is 4:5 so this button stays on the first screen.</span></div>
+<div class="notes"><h1>Shot 7b · <em>29.5–32.0 s</em> · The thought is the name of the site</h1><p><b>Moves:</b> The bulb is the keepsake of this milestone; a small line under the caption shows it was saved in the log. In the last second the caption cross-fades to the poster caption, so the final frame is frame 1.</p><p><b>Transition:</b> Loop: the last frame equals the first. No cut is visible.</p></div>

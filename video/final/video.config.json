@@ -1,0 +1,15 @@
+{
+  "about": "Which real content the intro shows. Changing the example topic is a change here, not in the animation.",
+  "lesson": "formula1-1",
+  "phrases": ["p1", "p4", "p5"],
+  "values": { "when": "on Sundays", "who": "with my family" },
+  "chips": ["pets", "formula1", "cooking", "soccer", "music", "movies-series", "family"],
+  "pageStrings": {
+    "handoffButton": "Abrir mi clase en ChatGPT",
+    "handoffHint": "Se abre ChatGPT con tu clase ya escrita.",
+    "pasteBox": "Pega aquí el resumen de ChatGPT"
+  },
+  "noteLines": ["NOTA DE CLASE", "Frases bien:", "Frases por repasar:", "Comentario:"],
+  "milestone": "no_translation",
+  "keepsakes": { "lesson": "neck-bowtie", "note": "held-microphone", "moment": "head-idea" }
+}

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Intro video: final storyboard sketch</title>
+<!-- Sketch frames of the final storyboard. ?shot=<id>&layout=p (stage 390x488) | l (stage 800x450) | page (390x844).
+     Colours are the page's design tokens by name; the values below are direction A of design/system and are
+     swapped wholesale when the page design is chosen. Text comes from content.js (generated from real files). -->
+<style>
+:root {
+  --paper: #F7F1E5; --sheet: #FFFDF8; --ink: #17203A; --ink-2: #454C63;
+  --accent: #A8371F; --green: #17694A; --marker: #FFE28A; --rule: #D8CEB8;
+  --tint-green: #E2F0E7; --tint-accent: #F8E3DA; --focus: #2847C4;
+  --elsewhere: #24304F;  /* "another app": a darker surface from the page's own ink, not any product's colours */
+  --font-read: "Literata", Georgia, "DejaVu Serif", serif;
+  --font-ui: "Atkinson Hyperlegible Next", Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--paper); font-family: var(--font-ui); color: var(--ink); }
+.stage { position: relative; overflow: hidden; background: var(--paper); }
+.stage.p { width: 390px; height: 488px; display: grid; grid-template-rows: 372px 116px; }
+.stage.l { width: 800px; height: 450px; display: grid; grid-template-columns: 300px 500px; }
+.pic { position: relative; overflow: hidden; }
+.stage.l .pic { order: 2; }
+.pic-inner { position: absolute; left: 0; top: 0; width: 390px; height: 372px; transform-origin: 0 0; }
+.stage.l .pic-inner { transform: translate(16px, 2px) scale(1.2); }
+
+/* caption band (portrait) / column (landscape) */
+.band { background: var(--ink); color: var(--sheet); padding: 12px 18px 0; position: relative; }
+.band .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--marker); height: 15px; }
+.band .cap { font-size: 21.5px; font-weight: 800; line-height: 1.2; margin-top: 4px; text-wrap: balance; }
+.band .cap.big { font-size: 34px; color: var(--marker); margin-top: 6px; }
+.rail { position: absolute; left: 18px; right: 18px; bottom: 11px; display: flex; gap: 6px; }
+.rail i { flex: 1; height: 4px; border-radius: 2px; background: #3b4560; }
+.rail i.on { background: var(--marker); }
+.rail i.done { background: #8fb9a3; }
+.stage.l .band { padding: 22px 24px; display: flex; flex-direction: column; }
+.stage.l .brand { font-family: var(--font-read); font-weight: 700; font-size: 22px; }
+.stage.l .brand small { font-family: var(--font-ui); font-size: 12px; font-weight: 700; color: #8fb9a3; margin-left: 6px; }
+.steps { list-style: none; margin: 18px 0 0; }
+.steps li { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; color: #aeb5c8; padding: 5px 0; }
+.steps li b { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #6b7490; display: grid; place-items: center; font-size: 11px; flex: none; }
+.steps li.on { color: var(--sheet); }
+.steps li.on b { background: var(--marker); color: var(--ink); border-color: var(--marker); }
+.steps li.done b { background: #8fb9a3; border-color: #8fb9a3; color: var(--ink); }
+.stage.l .eyebrow { margin-top: auto; height: auto; line-height: 1.35; }
+.stage.l .cap { font-size: 27px; }
+.stage.l .cap.big { font-size: 44px; }
+.stage.l .rail { display: none; }
+
+/* parts */
+.card { position: absolute; background: var(--sheet); border: 2px solid var(--ink); border-radius: 10px; }
+.kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
+.en { font-family: var(--font-read); font-weight: 700; color: var(--ink); }
+.mk { background: linear-gradient(transparent 52%, var(--marker) 52%); padding: 0 2px; }
+.ul { border-bottom: 3px solid var(--accent); }
+.say { font-family: var(--font-ui); font-weight: 700; color: var(--focus); }
+.say .on { background: var(--focus); color: #fff; border-radius: 3px; padding: 0 2px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 2px solid var(--ink); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; background: var(--sheet); }
+.btn.dark { background: var(--ink); color: var(--sheet); }
+.btn.go { background: var(--accent); border-color: var(--accent); color: #fff; font-size: 15px; padding: 11px 16px; justify-content: center; }
+.chip { display: inline-block; border: 2px solid var(--ink); border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 700; margin: 0 5px 7px 0; background: var(--sheet); }
+.chip.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip.other { border-style: dashed; color: var(--ink-2); }
+.tap { position: absolute; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--ink); background: rgba(23,32,58,.12); }
+.bars { display: inline-flex; gap: 2px; align-items: center; height: 14px; }
+.bars i { width: 3px; border-radius: 2px; background: currentColor; }
+.av { position: absolute; border-radius: 22%; overflow: hidden; }
+.av img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tag { position: absolute; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 8px; }
+.bub { position: absolute; border-radius: 14px; padding: 7px 11px; font-size: 13.5px; font-weight: 600; line-height: 1.3; border: 2px solid var(--ink); }
+.bub .who { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 1px; }
+.bub.me { background: var(--marker); }
+.bub.prof { background: var(--sheet); }
+.voice { position: absolute; width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid var(--marker); display: grid; place-items: center; color: var(--marker); }
+.tick { color: var(--green); font-weight: 800; }
+.okline { position: absolute; background: var(--tint-green); border: 2px solid var(--green); border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 700; color: var(--green); }
+.note { position: absolute; background: #FFF6CF; border: 2px solid var(--ink); border-radius: 4px; padding: 8px 10px; font-size: 12px; line-height: 1.35; font-weight: 600; box-shadow: 3px 4px 0 rgba(23,32,58,.25); }
+.note b { display: block; font-size: 10.5px; letter-spacing: .08em; }
+.blur { filter: blur(3.2px); color: #8a8f9e; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="content.js"></script>
+<script src="shots.js"></script>
+<script>
+const C = window.CONTENT, q = new URLSearchParams(location.search);
+const shotId = q.get('shot') || '1', layout = q.get('layout') || 'p';
+const shot = SHOTS.find(s => s.id === shotId);
+const p1 = C.phrases[0], p4 = C.phrases[1], p5 = C.phrases[2];
+
+const bars = (n, h = 14, color) => `<span class="bars" style="${color ? 'color:' + color : ''}">${Array.from({ length: n }, (_, i) =>
+  `<i style="height:${Math.round(h * (0.35 + 0.65 * Math.abs(Math.sin(i * 1.7 + 0.6))))}px"></i>`).join('')}</span>`;
+// Avatar: the project's own layers, stacked in manifest slot order (background, base, neck, head, held, paw).
+const avatar = (x, y, size, items = [], bg = 'bg-cream') => {
+  const held = items.find(i => i.startsWith('held-'));
+  const order = ['neck-', 'head-', 'held-'];
+  const layers = [bg, 'cat-orange', ...order.flatMap(p => items.filter(i => i.startsWith(p))), ...(held ? ['cat-orange.paw'] : [])];
+  return `<div class="av" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px">${layers.map(l => `<img src="avatar/${l}.svg">`).join('')}</div>`;
+};
+const K = C.keepsakes;
+const mic = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`;
+const play = `<svg width="11" height="11" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>`;
+const sayLit = (say, lit) => say.split(/(\s+|-)/).map((w, i) => (i === lit ? `<span class="on">${w}</span>` : w)).join('');
+const enMarked = (en) => en.replace(/^I like/, '<span class="mk">I like</span>');
+const badge = (items) => avatar(14, 12, 54, items);
+
+const pics = {
+  '1': () => `
+    ${avatar(18, 18, 118)}
+    <div class="bub prof" style="left:150px;top:34px;width:222px;font-size:17px;padding:10px 13px">
+      <span class="who">Tú, en español</span><span class="ul">Me gusta</span> la ${C.topicName}.</div>
+    <svg style="position:absolute;left:0;top:0" width="390" height="372"><path d="M196 96 C 196 140, 120 140, 110 196" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="6 5"/><path d="M103 186 l7 12 l7 -12" fill="none" stroke="var(--accent)" stroke-width="3"/></svg>
+    <div class="card" style="left:18px;top:200px;width:354px;height:158px;padding:13px 16px">
+      <div class="kicker">Tu clase 1 · ${C.lessonTitle}</div>
+      <div class="en" style="font-size:30px;margin-top:6px">${enMarked(p1.en)}</div>
+      <div class="say" style="font-size:15px;margin-top:4px">Así se lee: ${p1.say}</div>
+      <div style="margin-top:12px;display:flex;gap:7px"><span class="btn">${play} Lento</span><span class="btn">${play} Normal</span><span class="btn">${mic} Dilo tú</span></div>
+    </div>`,
+  '2': () => `
+    ${badge([])}
+    <div class="card" style="left:18px;top:44px;width:354px;height:312px;padding:16px 16px 0 78px;padding-left:16px">
+      <div style="margin-left:44px"><div class="kicker">Cuéntame de ti</div><div style="font-size:20px;font-weight:800;margin-top:2px">¿Qué te gusta?</div></div>
+      <div style="margin-top:16px">${C.chips.map(c => `<span class="chip ${c.id === 'formula1' ? 'sel' : ''}">${c.name}</span>`).join('')}<span class="chip other">otra cosa…</span></div>
+      <div class="okline" style="left:14px;right:14px;bottom:14px;font-size:14px;color:var(--ink)"><span class="kicker" style="color:var(--green)">Tu clase de hoy</span><br>${C.lessonTitle}</div>
+    </div>
+    <div class="tap" style="left:136px;top:118px"></div>`,
+  '3a': () => `
+    ${badge([])}
+    <div class="card" style="left:18px;top:44px;width:354px;height:312px;padding:16px">
+      <div class="kicker" style="margin-left:44px">Frase 1 · ${C.lessonTitle}</div>
+      <div style="font-size:15px;color:var(--ink-2);margin-top:22px">${p1.es}</div>
+      <div class="en" style="font-size:31px;margin-top:2px">${p1.en}</div>
+      <div style="margin-top:12px;background:#E8ECFA;border-radius:8px;padding:8px 11px"><div class="kicker" style="color:var(--focus)">Así se lee</div><div class="say" style="font-size:21px">${sayLit(p1.say, 4)}</div></div>
+      <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:10px">
+        <span class="btn dark" style="flex:1;justify-content:center;padding:10px">${play} Lento ${bars(6, 14, '#FFE28A')}</span>
+        <span class="btn" style="flex:1;justify-content:center;padding:10px">${play} Normal</span></div>
+    </div>`,
+  '3b': () => `
+    ${badge([])}
+    <div class="card" style="left:18px;top:44px;width:354px;height:312px;padding:16px">
+      <div class="kicker" style="margin-left:44px">Frase 1 · ${C.lessonTitle}</div>
+      <div style="font-size:15px;color:var(--ink-2);margin-top:22px">${p1.es}</div>
+      <div class="en" style="font-size:31px;margin-top:2px">${p1.en}</div>
+      <div class="say" style="font-size:16px;margin-top:2px">${p1.say}</div>
+      <div style="display:flex;align-items:center;gap:16px;margin-top:16px">
+        <div style="width:74px;height:74px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 9px var(--tint-accent),0 0 0 17px #fbefe9">${mic.replace(/15/g, '30')}</div>
+        <div><div style="font-size:17px;font-weight:800">Ahora dilo tú</div>${bars(11, 18, 'var(--accent)')}</div></div>
+      <div class="okline" style="left:16px;right:16px;bottom:16px">✓ Lo dijiste en voz alta</div>
+    </div>`,
+  '4': () => `
+    ${badge([K.lesson])}
+    <div class="card" style="left:18px;top:44px;width:318px;height:312px;padding:16px">
+      <div class="kicker" style="margin-left:44px">Ya puedes decir</div>
+      <div style="margin-top:18px;display:grid;gap:7px">${C.phrases.map(p => `<div class="en" style="font-size:16px"><span class="tick">✓</span> ${p.en}</div>`).join('')}</div>
+      <div style="position:absolute;left:14px;right:14px;bottom:14px">
+        <div class="btn go" style="display:flex">${C.page.handoffButton}</div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:7px;line-height:1.35">${C.page.handoffHint}<br><b style="color:var(--ink)">Necesitas una cuenta de ChatGPT.</b></div></div>
+    </div>
+    <div class="tap" style="left:250px;top:262px"></div>
+    <div style="position:absolute;left:346px;top:44px;width:60px;height:312px;background:var(--elsewhere);border-radius:10px 0 0 10px"></div>`,
+  '5': () => `
+    <div style="position:absolute;left:0;top:0;width:16px;height:372px;background:var(--sheet);border-right:2px solid var(--ink)"></div>
+    <div style="position:absolute;left:16px;top:0;right:0;bottom:0;background:var(--elsewhere)"></div>
+    <div class="tag" style="left:30px;top:12px">En tu ChatGPT · por voz</div>
+    <div class="tag" style="left:30px;top:38px;background:transparent;color:var(--marker);border-color:var(--marker)">Con tu propia cuenta</div>
+    ${avatar(334, 76, 38, [K.lesson])}
+    <div class="bub me" style="right:62px;top:78px">Hola, profe ${bars(5, 12)}</div>
+    <div class="voice" style="left:28px;top:128px">${bars(4, 14)}</div>
+    <div class="bub prof" style="left:70px;top:120px;width:250px"><span class="who">Tu profe</span>Hola, Ale. ¿Cómo dices «${p1.es.replace(/\.$/, '').replace(/^./, c => c.toLowerCase())}»?</div>
+    ${avatar(334, 206, 38, [K.lesson])}
+    <div class="bub me" style="right:62px;top:208px"><span class="en" style="font-size:15px">${p1.en}</span> ${bars(5, 12)}</div>
+    <div class="voice" style="left:28px;top:266px">${bars(4, 14)}</div>
+    <div class="bub prof" style="left:70px;top:262px">¡Muy bien! Vamos con la siguiente.</div>`,
+  '6': () => `
+    ${badge([K.lesson, K.note])}
+    <div class="card" style="left:18px;top:74px;width:196px;height:282px;padding:12px">
+      <div class="kicker">Tu clase 1</div>
+      <div style="margin-top:8px;border:2px dashed var(--rule);border-radius:8px;padding:10px 22px 10px 10px;font-size:12px;color:var(--ink-2);height:76px">${C.page.pasteBox}</div>
+      <div class="okline" style="left:10px;right:10px;bottom:10px;font-size:12.5px"><span class="kicker" style="color:var(--green)">Con profe</span><br>Tu profe te entendió 4 de 5 frases.</div>
+    </div>
+    <div style="position:absolute;left:226px;top:74px;width:164px;height:282px;background:var(--elsewhere);border-radius:10px 0 0 10px"></div>
+    <div class="tag" style="left:240px;top:86px">En tu ChatGPT</div>
+    <div class="voice" style="left:330px;top:306px">${bars(4, 14)}</div>
+    <svg style="position:absolute;left:0;top:0" width="390" height="372"><path d="M300 150 C 270 138, 240 138, 214 146" fill="none" stroke="var(--marker)" stroke-width="3.5"/><path d="M222 138 l-10 9 l12 4" fill="none" stroke="var(--marker)" stroke-width="3.5"/></svg>
+    <div style="position:absolute;left:250px;top:106px;font-size:12px;font-weight:800;color:var(--marker)">copias y pegas</div>
+    <div class="note" style="left:118px;top:160px;width:170px;transform:rotate(-3deg)"><b>${C.noteLines[0]}</b>${C.noteLines[1]} 1, 2, 4, 5<br>${C.noteLines[2]} 3<br>${C.noteLines[3]} Muy buen comienzo.</div>`,
+  '7': () => {
+    const days = ['L', 'M', 'M', 'J', 'V', 'S', 'D'], st = ['d', 'd', '', 'd', 'now', '', ''];
+    return `
+    ${badge([K.lesson, K.note])}
+    <div class="tag" style="right:18px;top:20px">Semana 3</div>
+    <div class="card" style="left:18px;top:74px;width:354px;height:282px;padding:14px 16px">
+      <div class="kicker">Tu semana</div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px">${days.map((d, i) => `<div style="text-align:center;font-size:11px;font-weight:800;color:var(--ink-2)">${d}<div style="width:34px;height:34px;border-radius:50%;margin-top:3px;border:2px solid ${st[i] ? 'var(--green)' : 'var(--rule)'};background:${st[i] === 'd' ? 'var(--green)' : st[i] === 'now' ? 'var(--tint-green)' : 'transparent'};color:#fff;display:grid;place-items:center;font-size:15px">${st[i] === 'd' ? '✓' : ''}</div></div>`).join('')}</div>
+      <div style="font-size:15px;font-weight:800;margin-top:14px">¿Qué escuchaste hoy?</div>
+      <div style="display:flex;gap:7px;margin-top:7px">${['Canción', 'Video', 'Juego', 'Charla'].map(t => `<span class="chip ${t === 'Video' ? 'sel' : ''}" style="flex:1;text-align:center;margin:0;border-radius:8px;padding:8px 0">${t}</span>`).join('')}</div>
+      <div style="font-size:15px;font-weight:800;margin-top:12px">¿Cuánto entendiste?</div>
+      <div style="display:flex;gap:7px;margin-top:7px">${['Nada', 'Algo', 'Mucho'].map(t => `<span class="chip ${t === 'Algo' ? 'sel' : ''}" style="flex:1;text-align:center;margin:0">${t}</span>`).join('')}</div>
+    </div>
+    <div class="tap" style="left:160px;top:316px"></div>`;
+  },
+  '8a': () => scene(false),
+  '8b': () => scene(true),
+};
+function scene(done) {
+  const items = [K.lesson, K.note, ...(done ? [K.moment] : [])];
+  const before = 'so what do you think,', after = 'the way they do it every single time, right?';
+  return `
+    <div style="position:absolute;inset:0;background:linear-gradient(var(--tint-green) 0 62%, var(--paper) 62%)"></div>
+    <div class="tag" style="right:18px;top:12px">Semana 3</div>
+    <div style="position:absolute;right:20px;top:150px;width:96px;height:68px;background:var(--ink);border-radius:8px;border:3px solid var(--ink)"><div style="position:absolute;inset:5px;background:#3a4a78;border-radius:4px"></div></div>
+    <div style="position:absolute;right:56px;top:218px;width:24px;height:14px;background:var(--ink)"></div>
+    <div class="bub prof" style="left:22px;top:30px;width:300px;font-size:16px;line-height:1.6;border-radius:18px">
+      <span class="blur">${before}</span>
+      <span class="mk en" style="font-size:19px;${done ? '' : 'outline:3px solid var(--accent);outline-offset:3px;border-radius:3px'}">I like</span>
+      <span class="blur">${after}</span></div>
+    <svg style="position:absolute;left:0;top:0" width="390" height="372"><path d="M290 118 L318 150 L272 124" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/></svg>
+    ${avatar(70, 150, 170, items)}
+    ${done ? `<div class="okline" style="left:22px;right:22px;bottom:14px;text-align:center">✓ Momento guardado: «${C.milestone}»</div>` : ''}`;
+}
+
+function band() {
+  const big = shot.id === '8b';
+  const rail = [1, 2, 3, 4].map(n => `<i class="${shot.step === n ? 'on' : shot.step > n ? 'done' : ''}"></i>`).join('');
+  if (layout === 'l') {
+    const steps = STEPS.map((s, i) => `<li class="${shot.step === i + 1 ? 'on' : shot.step > i + 1 ? 'done' : ''}"><b>${shot.step > i + 1 ? '✓' : i + 1}</b>${s}</li>`).join('');
+    return `<div class="band"><div class="brand">Ya Entendí<small>gratis</small></div><ol class="steps">${steps}</ol>
+      <div class="eyebrow">${shot.eyebrow.replace(/^Ya Entendí · /, '')}</div><div class="cap ${big ? 'big' : ''}">${shot.caption}</div></div>`;
+  }
+  return `<div class="band"><div class="eyebrow">${shot.eyebrow}</div><div class="cap ${big ? 'big' : ''}">${shot.caption}</div><div class="rail">${rail}</div></div>`;
+}
+const stage = () => `<div class="stage ${layout === 'l' ? 'l' : 'p'}"><div class="pic"><div class="pic-inner">${pics[shot.id]()}</div></div>${band()}</div>`;
+
+if (layout === 'page') {
+  // Where the stage sits on a 390x844 phone: headline above, the page's own button below, all on the first screen.
+  document.getElementById('root').innerHTML = `
+  <div style="width:390px;height:844px;background:var(--paper);position:relative">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-family:var(--font-read);font-weight:700;font-size:19px">Ya Entendí<span style="font-family:var(--font-ui);font-size:13px;color:var(--ink-2)">Ya tengo cuenta</span></div>
+    <div style="padding:0 18px 14px;font-family:var(--font-read);font-size:25px;font-weight:650;line-height:1.2">Un día vas a entender algo en inglés sin haberlo intentado.</div>
+    ${stage()}
+    <div style="padding:16px 18px 0"><div class="btn go" style="display:flex;font-size:17px">Empezar ahora</div>
+    <div style="font-size:13px;color:var(--ink-2);text-align:center;margin-top:8px">Gratis. Sin tarjeta, sin contrato y sin anuncios.</div>
+    <div style="font-size:11px;color:var(--ink-2);text-align:center;margin-top:20px;border:1px dashed var(--rule);padding:6px">Header, headline and button are the page (copy from design/a/01-landing.html), not the video</div></div>
+  </div>`;
+} else {
+  document.getElementById('root').innerHTML = stage();
+}
+</script>
+</body>
+</html>

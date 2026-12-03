@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Storyboard B, sketch frames</title>
+<!--
+  Rough sketch frames for storyboard B ("Tu primera clase, paso a paso").
+  One file draws every shot:  sketch.html?shot=<id>&layout=portrait|landscape
+  portrait  = 390x844 phone viewport: faded page chrome + the 4:5 video stage (390x488)
+  landscape = 1280x720 video stage only (step list left, scene right)
+  Sketch only: boxes, labels and the project's own avatar art. Not final design.
+-->
+<style>
+  :root{
+    --bg:#f7f4ee; --card:#ffffff; --ink:#17203a; --ink-soft:#55607a; --line:#e7e1d6;
+    --accent:#ff6b4a; --accent-dark:#e2512f; --yellow:#ffc94d; --green:#1f9d6b; --green-soft:#e3f5ec;
+    --blue:#3557e0; --blue-soft:#e8edff; --night:#2b3766; --warm:#fffaf2; --yellow-soft:#fff3d1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff;font-family:Inter,"Segoe UI",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  b,strong{font-weight:800}
+
+  /* ---------- portrait page mock ---------- */
+  .page{width:390px;height:844px;background:var(--bg);position:relative;overflow:hidden}
+  .chrome{opacity:.42}
+  .topbar{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line)}
+  .brand{font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px}
+  .brand i{width:26px;height:26px;border-radius:8px;background:var(--accent);display:inline-block}
+  .topbar span.in{font-size:14px;font-weight:700;color:var(--ink-soft)}
+  .hero{height:92px;padding:14px 16px 0}
+  .hero h1{font-size:25px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+  .hero h1 em{font-style:normal;color:var(--accent-dark)}
+  .below{padding:14px 16px 0}
+  .cta{height:54px;border-radius:16px;background:var(--accent);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+  .below p{margin-top:10px;font-size:14px;color:var(--ink-soft);text-align:center}
+  .pagenote{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:11px;color:#8a92a6;letter-spacing:.02em}
+
+  /* ---------- the video stage ---------- */
+  .stage{position:relative;overflow:hidden;background:var(--bg)}
+  .portrait .stage{width:390px;height:488px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .landscape .stage{width:1280px;height:720px;display:grid;grid-template-columns:452px 1fr}
+  .stage.night{background:var(--night)}
+
+  /* step rail (portrait) */
+  .rail{height:46px;display:flex;align-items:center;gap:0;padding:0 16px}
+  .rail .dot{width:26px;height:26px;border-radius:50%;border:2px solid #c9c2b3;color:#9a927f;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;background:var(--bg);flex:none}
+  .rail .bar{height:2px;background:#d8d1c2;flex:1}
+  .rail .dot.done{background:var(--green);border-color:var(--green);color:#fff}
+  .rail .bar.done{background:var(--green)}
+  .rail .dot.now{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.18)}
+  .night .rail .dot{background:transparent;border-color:#6f7bb0;color:#aab3dd}
+  .night .rail .dot.done{background:var(--green);border-color:var(--green);color:#fff}
+  .night .rail .dot.now{background:var(--accent);border-color:var(--accent);color:#fff}
+  .night .rail .bar{background:#56619a}
+  .night .rail .bar.done{background:var(--green)}
+
+  /* scene box: drawn at 358x330, scaled up in landscape */
+  .scenewrap{position:relative}
+  .portrait .scenewrap{height:334px;padding:0 16px}
+  .scene{width:358px;height:330px;position:relative}
+  .landscape .scenewrap{display:flex;align-items:center;justify-content:center}
+  .landscape .scene{transform:scale(1.98);transform-origin:center}
+
+  /* caption band */
+  .cap{background:var(--ink);color:var(--warm)}
+  .portrait .cap{position:absolute;left:0;right:0;bottom:0;height:104px;padding:13px 16px 0}
+  .cap .n{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--yellow)}
+  .cap .t{font-size:21.5px;line-height:1.22;font-weight:800;margin-top:4px;letter-spacing:-.005em}
+
+  /* landscape left column */
+  .side{background:var(--ink);color:var(--warm);padding:34px 36px;display:flex;flex-direction:column}
+  .side .brand{font-size:22px;color:var(--warm)}
+  .side .brand i{width:32px;height:32px}
+  .side ol{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:8px}
+  .side li{display:flex;align-items:center;gap:14px;font-size:21px;font-weight:700;color:#aab3d6;padding:9px 12px;border-radius:14px}
+  .side li .k{width:34px;height:34px;border-radius:50%;border:2px solid #6f7bb0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex:none}
+  .side li.done{color:#d6dcf2}
+  .side li.done .k{background:var(--green);border-color:var(--green);color:#fff}
+  .side li.now{background:#26315a;color:#fff}
+  .side li.now .k{background:var(--accent);border-color:var(--accent);color:#fff}
+  .side .cap{margin-top:auto;background:none}
+  .side .cap .n{font-size:17px}
+  .side .cap .t{font-size:38px;line-height:1.16;margin-top:8px}
+
+  /* ---------- generic sketch parts ---------- */
+  .card{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:14px;position:absolute}
+  .lab{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft)}
+  .h{font-size:19px;font-weight:800;line-height:1.2}
+  .chip{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:19px;border:2px solid var(--ink);font-size:16px;font-weight:700;background:#fff;white-space:nowrap}
+  .chip.sel{background:var(--accent);color:#fff;border-color:var(--accent-dark)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;border:2px solid var(--ink);font-size:16.5px;font-weight:800;background:#fff}
+  .btn.pri{background:var(--accent);color:#fff;border-color:var(--accent-dark)}
+  .btn.on{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+  .tap{position:absolute;width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);background:rgba(23,32,58,.10);box-shadow:0 0 0 7px rgba(23,32,58,.08)}
+  .hint{position:absolute;font-size:11px;font-weight:700;color:#7b6fd0;border:1.5px dashed #7b6fd0;border-radius:8px;padding:3px 7px;background:rgba(255,255,255,.92);line-height:1.25}
+  .night .hint{background:rgba(43,55,102,.92);color:#cfd0ff;border-color:#cfd0ff}
+  .wave{display:inline-flex;align-items:center;gap:3px;height:22px}
+  .wave i{width:4px;border-radius:2px;background:currentColor;display:block}
+  .tick{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--green);align-items:center;justify-content:center;flex:none}
+  .av{position:relative;border-radius:21.67%;overflow:hidden;flex:none;border:2px solid var(--ink)}
+  .av img{position:absolute;inset:0;width:100%;height:100%}
+
+  /* bubbles in the tutor scene */
+  .bub{position:absolute;border-radius:18px;padding:11px 14px;font-size:17px;font-weight:700;line-height:1.25;border:2px solid var(--ink)}
+  .bub.t{background:#fff;color:var(--ink);border-bottom-left-radius:4px}
+  .bub.l{background:var(--yellow);color:var(--ink);border-bottom-right-radius:4px}
+  .bub .who{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:3px}
+  .profe{position:absolute;width:50px;height:50px;border-radius:50%;background:var(--blue);border:2px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center}
+  .tag{position:absolute;height:28px;border-radius:14px;padding:0 12px;display:flex;align-items:center;font-size:13px;font-weight:800;background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55);white-space:nowrap}
+
+  /* list (poster / end) */
+  .plist{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .plist li{display:flex;align-items:center;gap:11px;background:#fff;border:2px solid var(--ink);border-radius:14px;height:42px;padding:0 11px;font-size:16.5px;font-weight:700}
+  .plist .k{width:25px;height:25px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+  .plist li.done .k{background:var(--green)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="shots.js"></script>
+<script>
+const Q = new URLSearchParams(location.search);
+const SHOT = Q.get('shot') || '0';
+const LAYOUT = Q.get('layout') || 'portrait';
+
+const STEPS = ['Cuentas qué te gusta','Escuchas, lees y repites','Hablas con tu profe','Anotas tu inglés del día','Guardas tus momentos'];
+
+/* ---------- tiny drawing helpers ---------- */
+const wave = (hs=[8,16,22,12,18,7], c='currentColor') =>
+  `<span class="wave" style="color:${c}">${hs.map(h=>`<i style="height:${h}px"></i>`).join('')}</span>`;
+const tick = (s=22) => `<span class="tick" style="width:${s}px;height:${s}px"><svg width="${s*.6}" height="${s*.6}" viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.6L10 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+const play = (c='#17203a') => `<svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 1l12 7-12 7z" fill="${c}"/></svg>`;
+const mic = (c='#fff', s=30) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="${c}"/><path d="M5.5 11.5a6.500 6.500 0 0013 0M12 18v3"/></svg>`;
+const avatar = (size, held) => `<div class="av" style="width:${size}px;height:${size}px">
+  <img src="avatar/${held?'bg-mint':'bg-cream'}.svg" alt=""><img src="avatar/cat-orange.svg" alt="">
+  ${held?`<img src="avatar/held-vinyl.svg" alt=""><img src="avatar/cat-orange.paw.svg" alt="">`:''}</div>`;
+const ico = {
+  song:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500" fill="currentColor"/><circle cx="17.500" cy="16" r="2.500" fill="currentColor"/></svg>`,
+  video:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.500-5 2.500z" fill="currentColor"/></svg>`,
+  game:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2.500" y="7" width="19" height="11" rx="5.500"/><path d="M7 12.500h4M9 10.500v4"/><circle cx="16" cy="12.500" r="1.200" fill="currentColor"/></svg>`,
+  talk:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>`,
+};
+
+/* ---------- the shots ---------- */
+const SHOTS = {
+  '0': { step:0, n:'Gratis · En español · A tu ritmo', cap:'Así funciona, en cinco pasos.', scene: () => `
+      <div style="position:absolute;left:0;top:0;right:0;display:flex;align-items:center;gap:12px">
+        ${avatar(62)}
+        <div><div class="lab">Ya Entendí</div><div class="h" style="font-size:22px">Tu primera clase,<br>paso a paso</div></div>
+      </div>
+      <ol class="plist" style="position:absolute;left:0;right:0;top:80px">
+        ${STEPS.map((s,i)=>`<li><span class="k">${i+1}</span>${s}</li>`).join('')}
+      </ol>` },
+
+  '1': { step:1, cap:'Cuentas qué te gusta, en español.', scene: () => `
+      <div class="card" style="left:0;top:4px;width:358px;height:318px">
+        <div style="display:flex;align-items:center;gap:10px">${avatar(44)}<div><div class="lab">Cuéntame de ti</div><div class="h">Hola, Ale. ¿Qué te gusta?</div></div></div>
+        <div class="chips" style="margin-top:14px">
+          <span class="chip">Gatos</span><span class="chip sel">Fórmula 1</span><span class="chip">Cocina</span>
+          <span class="chip">Fútbol</span><span class="chip">Mi trabajo</span><span class="chip">Música</span>
+          <span class="chip">Series</span><span class="chip" style="border-style:dashed">otra cosa…</span>
+        </div>
+        <div style="position:absolute;left:14px;right:14px;bottom:14px;background:var(--green-soft);border:2px solid var(--green);border-radius:14px;padding:9px 12px">
+          <div class="lab" style="color:var(--green)">Tu clase de hoy</div>
+          <div class="h" style="font-size:18px">La Fórmula 1 y yo</div>
+        </div>
+      </div>
+      <div class="tap" style="left:184px;top:92px"></div>` },
+
+  '2a': { step:2, cap:'Escuchas la frase lento y lees cómo suena.', scene: () => `
+      <div class="card" style="left:0;top:4px;width:358px;height:318px">
+        <div class="lab">Escucha y repite · frase 1 de 3</div>
+        <div style="margin-top:10px;font-size:16px;font-weight:700;color:var(--ink-soft)">Me gusta la Fórmula 1.</div>
+        <div style="margin-top:4px;font-size:31px;font-weight:800;letter-spacing:-.01em">I like Formula 1.</div>
+        <div style="margin-top:12px;background:var(--yellow-soft);border:2px solid var(--yellow);border-radius:14px;padding:8px 12px">
+          <div class="lab" style="color:#8a6a00">Así suena</div>
+          <div style="font-size:23px;font-weight:800;color:var(--accent-dark)">ai laik FOR-miu-la uan</div>
+        </div>
+        <div style="position:absolute;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:1.25fr 1fr;gap:10px">
+          <div class="btn on">${play('#3557e0')} Lento ${wave([7,15,21,11,17,6],'#3557e0')}</div>
+          <div class="btn">${play()} Normal</div>
+        </div>
+      </div>` },
+
+  '2b': { step:2, cap:'La dices en voz alta, a tu ritmo.', scene: () => `
+      <div class="card" style="left:0;top:4px;width:358px;height:318px">
+        <div class="lab">Escucha y repite · frase 1 de 3</div>
+        <div style="margin-top:10px;font-size:16px;font-weight:700;color:var(--ink-soft)">Me gusta la Fórmula 1.</div>
+        <div style="margin-top:4px;font-size:31px;font-weight:800;letter-spacing:-.01em">I like Formula 1.</div>
+        <div style="margin-top:6px;font-size:19px;font-weight:800;color:var(--accent-dark)">ai laik FOR-miu-la uan</div>
+        <div style="position:absolute;left:14px;right:14px;top:150px;display:flex;align-items:center;gap:14px">
+          <div style="width:74px;height:74px;border-radius:50%;background:var(--accent);border:2px solid var(--accent-dark);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 9px rgba(255,107,74,.22),0 0 0 19px rgba(255,107,74,.10);margin:14px 16px 14px 20px">${mic('#fff',36)}</div>
+          <div><div class="h">Ahora dilo tú</div><div style="margin-top:4px;color:var(--accent-dark)">${wave([6,13,20,24,15,21,10,6],'#e2512f')}</div></div>
+        </div>
+        <div style="position:absolute;left:14px;right:14px;bottom:14px;background:var(--green-soft);border:2px solid var(--green);border-radius:14px;padding:9px 12px;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700">
+          ${tick(24)} <span>Escuché: <b>I like Formula 1</b></span>
+        </div>
+      </div>` },
+
+  '3a': { step:3, cap:'Si quieres, sigues la clase en tu ChatGPT.', scene: () => `
+      <div class="card" style="left:0;top:4px;width:318px;height:318px">
+        <div class="lab">Ya puedes decir</div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:9px;font-size:17px;font-weight:800">
+          <div style="display:flex;gap:9px;align-items:center">${tick()} I like Formula 1.</div>
+          <div style="display:flex;gap:9px;align-items:center">${tick()} I watch the races on Sundays.</div>
+          <div style="display:flex;gap:9px;align-items:center">${tick()} I watch with my family.</div>
+        </div>
+        <div style="margin-top:14px;font-size:14.5px;font-weight:700;color:var(--ink-soft)">¿Seguimos hablando? Tu profe te espera.</div>
+        <div class="btn pri" style="position:absolute;left:14px;right:14px;bottom:14px;height:54px">Abrir mi clase en ChatGPT</div>
+      </div>
+      <div class="tap" style="left:262px;top:284px"></div>
+      <div style="position:absolute;left:326px;top:4px;width:60px;height:318px;background:var(--night);border:2px solid var(--ink);border-right:0;border-radius:18px 0 0 18px"></div>` },
+
+  '3b': { step:3, night:true, cap:'Tu profe te saluda y te habla en español.', scene: () => `
+      <div style="position:absolute;left:-16px;top:4px;width:22px;height:318px;background:var(--bg);border-radius:0 14px 14px 0"></div>
+      <div class="tag" style="left:18px;top:6px">En tu ChatGPT · por voz</div>
+      <div class="bub l" style="right:58px;top:54px"><span class="who">Tú</span>Hola, profe ${wave([6,14,20,10,16,6],'#17203a')}</div>
+      <div style="position:absolute;right:0;top:54px">${avatar(50)}</div>
+      <div class="profe" style="left:16px;top:150px">${wave([8,18,24,14,8],'#fff')}</div>
+      <div class="bub t" style="left:76px;top:136px;width:270px"><span class="who">Tu profe</span>Hola, Ale. Hoy vemos tu clase: la Fórmula 1 y tú.</div>` },
+
+  '3c': { step:3, night:true, cap:'Te enseña las frases una por una, por voz.', scene: () => `
+      <div style="position:absolute;left:-16px;top:4px;width:22px;height:318px;background:var(--bg);border-radius:0 14px 14px 0"></div>
+      <div class="tag" style="left:18px;top:6px">En tu ChatGPT · por voz</div>
+      <div class="tag" style="right:0;top:6px;background:none;border-color:transparent;padding:0;gap:6px">Frase
+        <span style="width:22px;height:22px;border-radius:50%;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:12px">1</span>
+        <span style="width:22px;height:22px;border-radius:50%;border:1.5px solid #aab3dd;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:#aab3dd">2</span>
+        <span style="width:22px;height:22px;border-radius:50%;border:1.5px solid #aab3dd;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:#aab3dd">3</span></div>
+      <div class="profe" style="left:16px;top:66px">${wave([8,18,24,14,8],'#fff')}</div>
+      <div class="bub t" style="left:76px;top:52px;width:270px"><span class="who">Tu profe</span>Se dice: <span style="color:var(--blue)">I like Formula 1.</span> Ahora tú.</div>
+      <div class="bub l" style="right:58px;top:168px"><span class="who">Tú</span>I like Formula 1. ${wave([6,14,20,10,16,6],'#17203a')}</div>
+      <div style="position:absolute;right:0;top:168px">${avatar(50)}</div>
+      <div class="bub t" style="left:76px;top:262px;padding:8px 14px;display:flex;gap:8px;align-items:center">${tick(22)} ¡Muy bien!</div>
+      <div class="profe" style="left:16px;top:258px;width:44px;height:44px">${wave([6,14,18,10,6],'#fff')}</div>` },
+
+  '3d': { step:3, split:true, cap:'Al final te deja un resumen. Lo traes de vuelta.', scene: () => `
+      <div style="position:absolute;left:196px;top:4px;width:178px;height:318px;background:var(--night);border:2px solid var(--ink);border-right:0;border-radius:18px 0 0 18px"></div>
+      <div class="tag" style="left:236px;top:14px;font-size:12px">En tu ChatGPT</div>
+      <div class="profe" style="left:300px;top:250px">${wave([8,18,24,14,8],'#fff')}</div>
+      <div class="card" style="left:0;top:4px;width:186px;height:318px;padding:12px">
+        <div class="lab">Tu registro</div>
+        <div style="margin-top:8px;border:2px dashed #b9b1a0;border-radius:12px;height:64px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--ink-soft);text-align:center">Pega aquí<br>tu resumen</div>
+        <div style="position:absolute;left:12px;right:12px;bottom:12px;background:var(--green-soft);border:2px solid var(--green);border-radius:12px;padding:8px 10px;font-size:14.5px;font-weight:700;line-height:1.25">
+          <div class="lab" style="color:var(--green)">Clase con profe</div>Tu profe te entendió <b>2 de 3</b> frases.</div>
+      </div>
+      <div class="card" style="left:156px;top:112px;width:180px;height:118px;padding:10px 12px;background:var(--warm);transform:rotate(-3deg);box-shadow:5px 6px 0 rgba(23,32,58,.25)">
+        <div class="lab" style="color:var(--ink)">Nota de clase</div>
+        <div style="font-size:14.5px;font-weight:700;line-height:1.38;margin-top:3px">Frases bien: 1, 2<br>Por repasar: 3<br>«Muy buen comienzo.»</div>
+      </div>
+      <svg style="position:absolute;left:176px;top:56px" width="124" height="28" viewBox="0 0 124 28"><path d="M118 14H12" fill="none" stroke="#ffc94d" stroke-width="4" stroke-linecap="round"/><path d="M26 4L10 14l16 10" fill="none" stroke="#ffc94d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div style="position:absolute;left:214px;top:84px;font-size:13px;font-weight:800;color:#fff">copias y pegas</div>` },
+
+  '4': { step:4, cap:'Cada día anotas tu contacto con el inglés.', scene: () => `
+      <div class="card" style="left:0;top:4px;width:358px;height:318px">
+        <div class="lab">Tu semana</div>
+        <div style="margin-top:8px;display:flex;justify-content:space-between">
+          ${['L','M','M','J','V','S','D'].map((d,i)=>`<div style="text-align:center;font-size:12px;font-weight:800;color:var(--ink-soft)">${d}<div style="margin-top:4px;width:34px;height:34px;border-radius:50%;border:2px solid ${i<2?'var(--green)':i===3?'var(--accent)':'#c9c2b3'};background:${i<2?'var(--green)':i===3?'var(--accent)':'#fff'};display:flex;align-items:center;justify-content:center">${i<2||i===3?'<svg width="16" height="16" viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.6L10 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</div></div>`).join('')}
+        </div>
+        <div class="h" style="font-size:16.5px;margin-top:14px">¿Qué escuchaste hoy?</div>
+        <div style="margin-top:7px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px">
+          ${[['song','Canción',1],['video','Video',0],['game','Juego',0],['talk','Charla',0]].map(([k,t,s])=>`<div style="height:66px;border-radius:13px;border:2px solid ${s?'var(--accent-dark)':'var(--ink)'};background:${s?'var(--accent)':'#fff'};color:${s?'#fff':'var(--ink)'};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13.5px;font-weight:800">${ico[k]}${t}</div>`).join('')}
+        </div>
+        <div class="h" style="font-size:16.5px;margin-top:12px">¿Cuánto entendiste?</div>
+        <div style="margin-top:7px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px">
+          <span class="chip" style="justify-content:center">Nada</span><span class="chip sel" style="justify-content:center">Algo</span><span class="chip" style="justify-content:center">Mucho</span>
+        </div>
+      </div>
+      <div class="tap" style="left:196px;top:284px"></div>` },
+
+  '5': { step:5, cap:'Y guardas los momentos en que entendiste.', scene: () => `
+      <div class="card" style="left:0;top:4px;width:358px;height:318px">
+        <div class="lab">Me pasó · hoy</div>
+        <div class="h" style="margin-top:6px;font-size:20px">«Reconocí una palabra<br>en una canción»</div>
+        <div style="position:absolute;left:14px;bottom:14px">${avatar(178,true)}</div>
+        <div style="position:absolute;right:14px;bottom:14px;width:136px">
+          <div style="background:var(--yellow-soft);border:2px solid var(--yellow);border-radius:14px;padding:9px 11px">
+            <div class="lab" style="color:#8a6a00">Un recuerdo de hoy</div>
+            <div style="font-size:16.5px;font-weight:800;margin-top:2px">Tu disco de vinilo</div>
+          </div>
+          <div class="btn" style="margin-top:9px;height:44px;font-size:15px">${tick(20)} Guardado</div>
+        </div>
+      </div>` },
+
+  '6': { step:6, n:'Eso es todo', cap:'Empieza hoy. Es gratis.', scene: () => `
+      <div style="position:absolute;left:0;top:0;right:0;display:flex;align-items:center;gap:12px">
+        ${avatar(62,true)}
+        <div><div class="lab">Ya Entendí</div><div class="h" style="font-size:22px">Tu primera clase,<br>paso a paso</div></div>
+      </div>
+      <ol class="plist" style="position:absolute;left:0;right:0;top:80px">
+        ${STEPS.map((s,i)=>`<li class="done"><span class="k">${tick(25)}</span>${s}</li>`).join('')}
+      </ol>` },
+};
+
+/* ---------- frame assembly ---------- */
+const shot = SHOTS[SHOT];
+if (typeof META !== 'undefined' && META[SHOT]) { shot.cap = META[SHOT].cap; shot.n = META[SHOT].n; }   // shots.js is the source of captions
+const step = shot.step;                       // 0 = poster, 1..5 = step, 6 = end
+const stateOf = i => step===6 ? 'done' : (i<step ? 'done' : (i===step ? 'now' : ''));
+const capN = shot.n || `Paso ${step} de 5`;
+
+function rail(){
+  let h = '<div class="rail">';
+  for(let i=1;i<=5;i++){
+    const s = stateOf(i);
+    h += `<div class="dot ${s}">${s==='done' ? '<svg width="13" height="13" viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.6L10 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : i}</div>`;
+    if(i<5) h += `<div class="bar ${i<step?'done':''}"></div>`;
+  }
+  return h + '</div>';
+}
+
+function portrait(){
+  return `<div class="page portrait">
+    <div class="chrome">
+      <div class="topbar"><div class="brand"><i></i>Ya Entendí</div><span class="in">Entrar</span></div>
+      <div class="hero"><h1>Clases de inglés que tratan <em>de ti</em>.</h1></div>
+    </div>
+    <div class="stage ${shot.night?'night':''}">
+      ${rail()}
+      <div class="scenewrap"><div class="scene">${shot.scene()}</div></div>
+      <div class="cap"><div class="n">${capN}</div><div class="t">${shot.cap}</div></div>
+    </div>
+    <div class="chrome below">
+      <div class="cta">Empezar gratis</div>
+      <p>Sin tarjeta. Puedes probar sin cuenta.</p>
+    </div>
+    <div class="pagenote">gris = la página real · recuadro = el video (4:5)</div>
+  </div>`;
+}
+
+function landscape(){
+  return `<div class="landscape"><div class="stage">
+    <div class="side">
+      <div class="brand"><i></i>Ya Entendí</div>
+      <ol>${STEPS.map((s,i)=>`<li class="${stateOf(i+1)}"><span class="k">${stateOf(i+1)==='done'?'<svg width="16" height="16" viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.6L10 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>':i+1}</span>${s}</li>`).join('')}</ol>
+      <div class="cap"><div class="n">${capN}</div><div class="t">${shot.cap}</div></div>
+    </div>
+    <div class="scenewrap" style="background:${shot.night?'var(--night)':'var(--bg)'}">
+      <div class="scene ${shot.night?'night':''}">${(step===0||step===6) ? landscapeHero() : shot.scene()}</div>
+    </div>
+  </div></div>`;
+}
+/* in landscape the step list already lives in the left column, so poster and end show the avatar large */
+function landscapeHero(){
+  return `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+    ${avatar(190, step===6)}
+    <div class="h" style="font-size:24px;text-align:center">Tu primera clase,<br>paso a paso</div>
+  </div>`;
+}
+
+document.getElementById('root').innerHTML = LAYOUT==='landscape' ? landscape() : portrait();
+if (shot.night) document.querySelectorAll('.scenewrap').forEach(e=>e.classList.add('night'));
+document.title = `B · shot ${SHOT} · ${LAYOUT}`;
+</script>
+</body>
+</html>

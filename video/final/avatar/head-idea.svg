@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Light bulb switched on above the head</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 0v6M94 8l5 7M146 8l-5 7M80 30h8M160 30h-8" stroke-width="3"/>
+<path d="M120 12C104 12 95 24 95 35C95 46 104 50 107 58H133C136 50 145 46 145 35C145 24 136 12 120 12Z" fill="#ffc94d"/>
+<path d="M112 46l4-9 4 9 4-9 4 9" stroke-width="2.5"/>
+<path d="M107 58H133V72Q120 66 107 72Z" fill="#c5cde3"/>
+<path d="M107 65Q120 60 133 65" stroke-width="3"/>
+</g>
+</svg>

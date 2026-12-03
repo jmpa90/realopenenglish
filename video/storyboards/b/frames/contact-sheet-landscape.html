@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storyboard B, contact sheet (landscape)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1720px;background:#fff;color:#17203a;font-family:Inter,system-ui,sans-serif;padding:28px 30px 30px}
+  h1{font-size:30px;font-weight:800;letter-spacing:-.01em}
+  .sub{font-size:17px;color:#55607a;margin:6px 0 20px;line-height:1.4;max-width:1500px}
+  .grid{display:grid;grid-template-columns:repeat(3,540px);gap:22px 20px}
+  .cell .hd{display:flex;align-items:center;gap:10px;margin-bottom:7px;height:32px}
+  .cell .id{font-size:20px;font-weight:800;background:#17203a;color:#fff;border-radius:8px;padding:1px 10px}
+  .cell .tm{font-size:18px;font-weight:800;color:#e2512f;white-space:nowrap}
+  .cell .ti{font-size:14.5px;font-weight:700;color:#55607a}
+  .cell img{display:block;width:540px;height:auto;outline:2px solid #17203a;border-radius:6px}
+  .txt{font-size:16px;line-height:1.45;color:#3d465e;border:2px dashed #b9b1a0;border-radius:12px;padding:16px 18px;align-self:center}
+  .txt b{color:#17203a}
+</style>
+</head>
+<body>
+<h1>Storyboard B · landscape framing (16:9) · same shots, same timings</h1>
+<p class="sub">On a wide screen the step rail becomes a list in the left column, with the caption under it, and the scene is the same component drawn larger on the right. One layout rule, not a second video.</p>
+<div class="grid" id="grid"></div>
+<script src="shots.js"></script>
+<script>
+const f = t => t.toFixed(1).replace('.', ',');
+let h = SHOT_ORDER.map((id,i) => {
+  const m = META[id];
+  return `<div class="cell">
+    <div class="hd"><span class="id">${id}</span><span class="tm">${f(m.t0)}–${f(m.t1)} s</span><span class="ti">${m.title}</span></div>
+    <img src="landscape-${String(i).padStart(2,'0')}-shot${id}.png" alt="">
+  </div>`;
+}).join('');
+h += `<div class="txt"><b>What changes from portrait:</b> only the arrangement. Left column 35%: brand, the five steps (done = green tick, current = highlighted), caption at 38 px. Right 65%: the scene at about twice the portrait size. Captions and timings are identical, so one timeline drives both.</div>`;
+document.getElementById('grid').innerHTML = h;
+</script>
+</body>
+</html>
