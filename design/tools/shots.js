@@ -38,9 +38,9 @@ const noShots = flags.includes('--no-shots');
 const doVariants = flags.includes('--variants');
 
 // Runs inside the page. Returns a list of findings.
-function audit() {
+function audit(vw) {
+  // vw is the device width: with mobile emulation window.innerWidth grows to fit overflowing content.
   const out = [];
-  const vw = window.innerWidth;
   const visible = el => {
     const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
     return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && !el.closest('.vh, .skip, [hidden]');
@@ -126,7 +126,7 @@ function audit() {
       await page.evaluate(() => document.fonts.ready);
       await page.evaluate(() => { document.querySelectorAll('img[loading="lazy"]').forEach(im => im.loading = 'eager'); });
       await page.waitForLoadState('networkidle');
-      const res = await page.evaluate(audit);
+      const res = await page.evaluate(audit, page.viewportSize().width);
       errors.forEach(e => res.push({ type: 'page-error', detail: e }));
       const id = `${j.d}/${j.v}--${j.key}`;
       if (res.length) findings[id] = res;

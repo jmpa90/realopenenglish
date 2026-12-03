@@ -1,13 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
-<title>Chequered finish line</title>
+<title>Chequered finish line with a kerb</title>
 <defs>
 <clipPath id="bg-finish-line-clip"><rect width="240" height="240" rx="52"/></clipPath>
 <pattern id="bg-finish-line-check" width="80" height="80" patternUnits="userSpaceOnUse">
-<path d="M0 0h40v40H0zM40 40h40v40H40z" fill="#c5cde3"/>
+<path d="M0 0h40v40H0zM40 40h40v40H40z" fill="#9fb0e0"/>
 </pattern>
 </defs>
 <g clip-path="url(#bg-finish-line-clip)">
 <rect width="240" height="240" fill="#eef1f8"/>
-<rect width="240" height="240" fill="url(#bg-finish-line-check)"/>
+<rect width="240" height="200" fill="url(#bg-finish-line-check)"/>
+<!-- kerb -->
+<rect y="200" width="240" height="40" fill="#fffaf2"/>
+<path d="M0 200h48v40H0zM96 200h48v40H96zM192 200h48v40h-48z" fill="#ff6b4a"/>
 </g>
 </svg>

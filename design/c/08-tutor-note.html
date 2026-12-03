@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pegar la nota del tutor · Álbum · Ya Entendí</title>
+<meta name="robots" content="noindex">
+<script>
+/* Reader settings. The real build stores these in the profile; the mock-ups read them
+   from the address (?texto=grande&contraste=alto&movimiento=menos) so each state can be rendered. */
+(function(){var q=new URLSearchParams(location.search),d=document.documentElement;
+['texto','contraste','movimiento'].forEach(function(k){var v=q.get(k);if(v)d.setAttribute('data-'+k,v);});})();
+</script>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="dir-c">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="app"><nav class="rail" aria-label="Secciones"><a class="wm" href="01-landing.html" aria-label="Ya Entendí"><b>Ya entendí<svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b></a><a class="tab" href="04-home.html" aria-current="page"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Hoy</span></a><a class="tab" href="09-log.html"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.8z"/></svg><span>Álbum</span></a><a class="tab" href="11-progress.html"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/></svg><span>Avance</span></a><a class="tab" href="12-avatar.html"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg><span>Yo</span></a><a class="me" href="12-avatar.html"><span class="av " role="img" aria-label="Luna, gata calicó con gorro de chef y humita"><img src="../assets/avatars/items/background/bg-mint.svg" alt="" loading="lazy"><img src="../assets/avatars/bases/cat-calico.svg" alt="" loading="lazy"><img src="../assets/avatars/items/neck/neck-bowtie.svg" alt="" loading="lazy"><img src="../assets/avatars/items/head/head-chef.svg" alt="" loading="lazy"></span><span>Carolina y Luna</span></a></nav><main id="contenido" class="page">
+  <header class="stack"><span class="tag">Después de hablar con ChatGPT</span><h1>Pega la nota de tu tutor</h1><p>Al terminar, ChatGPT te escribió una nota corta. Cópiala allá y pégala aquí, como una lámina más.</p></header>
+  <div class="spread two">
+    <section class="col" aria-label="Pegar la nota">
+      <button type="button" class="btn primary block"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>Pegar lo que copié</button>
+      <label class="vh" for="nota">Nota de ChatGPT</label>
+      <textarea class="input" id="nota" rows="8">NOTA PARA TU INGLÉS · 3 de diciembre
+Hablamos 5 minutos sobre tu plato favorito.
+Dijiste bien: «Cazuela is a soup.» «It is from Chile.»
+Para repasar: «I am 27.» (no «I have 27 years»).
+Frase nueva tuya: «My mum makes the best cazuela.»</textarea>
+      <p class="fine">Si no aparece nada, mantén el dedo sobre el recuadro y elige «Pegar».</p>
+      <button type="button" class="btn secondary block">Guardar la nota</button>
+    </section>
+    <div class="col">
+      <section class="card mint" role="status" aria-labelledby="leido">
+        <p class="status"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>¡Pegada en tu álbum!</p>
+        <h2 id="leido">Esto anoté</h2>
+        <ul class="checks">
+          <li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Dijiste bien</b> dos frases de hoy.<small lang="en">Cazuela is a soup. · It is from Chile.</small></span></li>
+          <li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4.6h4.6"/></svg><span><b>Para repasar</b> en la próxima clase.<small><span lang="en">I am 27.</span> En inglés la edad va con «ser».</small></span></li>
+          <li><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span><b>Una frase nueva tuya.</b><small lang="en">My mum makes the best cazuela.</small></span></li>
+        </ul>
+        <a class="link" href="13-profile.html">Ver o corregir lo que anoté</a>
+      </section>
+      <section class="card yellow" aria-labelledby="regalo"><span class="tag"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-4-6-3-4 0M12 7c1.5-4 6-3 4 0"/></svg>Por tu primera nota</span>
+        <div class="unlock"><span class="av tilt-r" role="img" aria-label="Luna con audífonos y micrófono"><img src="../assets/avatars/items/background/bg-mint.svg" alt="" loading="lazy"><img src="../assets/avatars/bases/cat-calico.svg" alt="" loading="lazy"><img src="../assets/avatars/items/neck/neck-bowtie.svg" alt="" loading="lazy"><img src="../assets/avatars/items/head/head-headphones.svg" alt="" loading="lazy"><img src="../assets/avatars/items/held/held-microphone.svg" alt="" loading="lazy"><img src="../assets/avatars/bases/cat-calico.paw.svg" alt="" loading="lazy"></span><div class="stack"><h2 id="regalo" style="font-size:var(--t-h3)">Audífonos y micrófono</h2><button type="button" class="btn secondary sm">Ponérselos a Luna</button></div></div>
+      </section>
+    </div>
+  </div></main></div>
+</body>
+</html>

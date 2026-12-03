@@ -2,9 +2,9 @@
 from common import icon, avatar, write, VIEWS, NAME, NAME_FIRST, NAME_SECOND, DOMAIN
 
 D = "a"
-LUNA = ("cat-calico", ["bg-mint", "neck-bandana", "head-chef"])
-LUNA_NEW = ("cat-calico", ["bg-kitchen", "head-cap", "neck-bandana"])
-LUNA_LABEL = "Luna, gata calicó con gorro de chef y pañuelo"
+LUNA = ("cat-calico", ["bg-mint", "neck-bowtie", "head-chef"])
+LUNA_NEW = ("cat-calico", ["bg-kitchen", "head-cap", "neck-bowtie"])
+LUNA_LABEL = "Luna, gata calicó con gorro de chef y humita"
 
 
 def wordmark(href="01-landing.html", cls=""):
@@ -133,10 +133,10 @@ def landing():
     <h2 id="momentos">Momentos que vas a reconocer</h2>
     <p>No vas a recordar una nota. Vas a recordar el día en que te pasó algo como esto:</p>
     <ul class="moments-list">
-      <li>{icon("music")}<span>Reconociste una palabra en una canción.</span></li>
-      <li>{icon("sign")}<span>Entendiste un letrero, un menú o un botón sin traducir.</span></li>
-      <li>{icon("screen")}<span>Seguiste una frase en un video de algo que te gusta.</span></li>
-      <li>{icon("smile")}<span>Te reíste de un chiste en inglés.</span></li>
+      <li>{icon("music")}<span>Entendiste una palabra en una canción.</span></li>
+      <li>{icon("sign")}<span>Entendiste un letrero, un menú o un botón sin traducirlo.</span></li>
+      <li>{icon("screen")}<span>Entendiste una frase de una serie sin subtítulos.</span></li>
+      <li>{icon("smile")}<span>Te reíste con un chiste en inglés.</span></li>
     </ul>
     <p>Aquí los anotas con tus palabras cuando ocurren.</p>
   </section>
@@ -236,7 +236,7 @@ def about_you():
 
 
 def home():
-    wk = [("Lu", "on"), ("Ma", "on star"), ("Mi", "on"), ("Ju", "today"), ("Vi", ""), ("Sá", ""), ("Do", "")]
+    wk = [("Lu", "on"), ("Ma", "on star"), ("Mi", "on star"), ("Ju", "today"), ("Vi", ""), ("Sá", ""), ("Do", "")]
     kinds = [("music", "Canción", False), ("screen", "Video o serie", True), ("headphones", "Podcast o radio", False), ("game", "Juego", False), ("people", "Conversación", False)]
     return app("04-home", f"""
   <header class="page-head">
@@ -265,7 +265,7 @@ def home():
 
       <section class="sheet note" aria-labelledby="pasa">
         <p class="eyebrow">¿Te pasó algo así?</p>
-        <h2 id="pasa">Seguiste una frase en un video de algo que te gusta</h2>
+        <h2 id="pasa">Entendiste una frase de una serie sin subtítulos</h2>
         <p>Si te pasa, anótalo. Es lo más valioso de tu diario.</p>
         <div class="btn-row col"><a class="btn secondary" href="10-milestone.html">{icon("star")}Me pasó</a><a class="btn quiet" href="09-log.html">Ver todos los momentos</a></div>
       </section>
@@ -427,7 +427,7 @@ def tutor_note():
       </section>
       <section class="sheet" aria-labelledby="regalo">
         <p class="eyebrow">Por tu primera nota</p>
-        <div class="unlock">{avatar("cat-calico", ["bg-mint", "head-headphones", "neck-bandana", "held-microphone"], label="Luna con audífonos y micrófono")}<div class="stack"><h2 id="regalo">Audífonos y micrófono para Luna</h2><button type="button" class="btn secondary">Ponérselos</button></div></div>
+        <div class="unlock">{avatar("cat-calico", ["bg-mint", "head-headphones", "neck-bowtie", "held-microphone"], label="Luna con audífonos y micrófono")}<div class="stack"><h2 id="regalo">Audífonos y micrófono para Luna</h2><button type="button" class="btn secondary">Ponérselos</button></div></div>
       </section>
     </div>
   </div>""")
@@ -443,7 +443,7 @@ def mo(text, lived=None, quote=None, ic="star", big=False):
 
 
 def log():
-    wk = [("Lu", "on"), ("Ma", "on star"), ("Mi", "on"), ("Ju", "on today"), ("Vi", ""), ("Sá", ""), ("Do", "")]
+    wk = [("Lu", "on"), ("Ma", "on star"), ("Mi", "on star"), ("Ju", "on today"), ("Vi", ""), ("Sá", ""), ("Do", "")]
     return app("09-log", f"""
   <header class="page-head">
     <div><p class="date">Semana del 30 de noviembre</p><h1>Mi diario</h1></div>
@@ -452,7 +452,7 @@ def log():
     <div class="main-col">
       <section class="sheet" aria-label="Esta semana">
         {week(wk)}
-        <p><b>4 de 7 días con inglés.</b> Un momento vivido.</p>
+        <p><b>4 de 7 días con inglés.</b> Dos momentos vividos.</p>
         <a class="btn primary block" href="04-home.html">{icon("plus")}Anotar algo de hoy</a>
       </section>
       <section class="sheet" aria-labelledby="dias">
@@ -462,7 +462,8 @@ def log():
             <p class="line">{icon("notebook")}<span><b>Clase 3: tu plato favorito</b><small>Dijiste 3 frases nuevas en voz alta.</small></span></p>
             <p class="line">{icon("chat")}<span><b>5 minutos con tu ChatGPT</b><small>Trajiste la nota del tutor.</small></span></p></div></li>
           <li class="entry"><div class="when"><b>2</b><span>Mié</span></div><div class="what">
-            <p class="line">{icon("music")}<span><b>Una canción, tres veces, con la letra</b><small>{und(2)}</small></span></p></div></li>
+            <p class="line">{icon("music")}<span><b>Una canción, tres veces, con la letra</b><small>{und(2)}</small></span></p>
+            <p class="line moment">{icon("star")}<span><small>Momento vivido</small><q>Escuché <i lang="en">kitchen</i> en la canción y supe qué era.</q></span></p></div></li>
           <li class="entry"><div class="when"><b>1</b><span>Mar</span></div><div class="what">
             <p class="line moment">{icon("star")}<span><small>Momento vivido</small><q>Vi <i lang="en">chicken soup</i> en una receta y lo entendí sin traducir.</q></span></p></div></li>
           <li class="entry"><div class="when"><b>30</b><span>Lun</span></div><div class="what">
@@ -478,12 +479,11 @@ def log():
       <h2 id="mom">Momentos por reconocer</h2>
       <p class="fine">Están nombrados para que los reconozcas cuando ocurran. No tienen orden ni fecha.</p>
       <ul class="moments">
-        {mo("Entendí un letrero, un menú o un botón sin traducir", "1 de diciembre", "Vi <i lang=\"en\">chicken soup</i> en una receta…")}
-        {mo("Le dije una frase en inglés a alguien", "30 de noviembre", "A mi mamá: I love cooking.")}
-        {mo("Reconocí una palabra en una canción", ic="music")}
-        {mo("Seguí una frase en un video de algo que me gusta", ic="screen")}
-        {mo("Entendí algo que escuché de pasada", ic="ear")}
-        {mo("Me reí de un chiste en inglés", ic="smile")}
+        {mo("Entendí algo sin traducirlo", "1 de diciembre", "Vi <i lang=\"en\">chicken soup</i> en una receta…")}
+        {mo("Entendí una palabra en una canción", "2 de diciembre", "Escuché <i lang=\"en\">kitchen</i> y supe qué era.")}
+        {mo("Entendí una frase de una serie sin subtítulos", ic="screen")}
+        {mo("Me reí con un chiste en inglés", ic="smile")}
+        {mo("Hablé con alguien en inglés", ic="people")}
         {mo("Entendí inglés sin darme cuenta", ic="sparkle", big=True)}
       </ul>
     </aside>
@@ -496,7 +496,7 @@ def milestone():
     {STAMP}
     <div class="stack">
       <p class="eyebrow">Momento vivido</p>
-      <h1>Entendiste sin traducir</h1>
+      <h1>Entendiste algo sin traducirlo</h1>
     </div>
     <blockquote>«Vi <i lang="en">chicken soup</i> en una receta y lo entendí sin traducir.»</blockquote>
     <p class="meta"><span>{icon("calendar", "sm")}Martes 1 de diciembre</span><span>{icon("book", "sm")}En una receta</span><span>{icon("notebook", "sm")}Día 4 de tu cuaderno</span></p>
@@ -506,14 +506,18 @@ def milestone():
       <button type="button" class="btn secondary">Contárselo a alguien</button>
     </div>
     <section class="sheet" style="text-align:left;width:100%">
+      <p class="eyebrow">Un recuerdo de este momento</p>
+      <div class="unlock">{avatar("cat-calico", ["bg-mint", "head-idea", "neck-bowtie"], label="Luna con una ampolleta encendida sobre la cabeza")}<div class="stack"><h2>La ampolleta, para Luna</h2><p class="fine">No es un premio por estudiar. Es un recuerdo de lo que te pasó.</p><button type="button" class="btn secondary">Ponérsela</button></div></div>
+    </section>
+    <section class="sheet" style="text-align:left;width:100%">
       <p class="eyebrow">El próximo que podrías reconocer</p>
-      <p class="line">{icon("screen")}<span><b>Seguir una frase en un video de algo que te gusta.</b><small>Un video de cocina con subtítulos en español es un buen lugar para que pase.</small></span></p>
+      <p class="line">{icon("screen")}<span><b>Entender una frase de una serie sin subtítulos.</b><small>Una serie de cocina que ya viste es un buen lugar para que pase.</small></span></p>
     </section>
   </div>""", "narrow")
 
 
 def progress():
-    wk = [("Lu", "on"), ("Ma", "on star"), ("Mi", "on"), ("Ju", "on today"), ("Vi", ""), ("Sá", ""), ("Do", "")]
+    wk = [("Lu", "on"), ("Ma", "on star"), ("Mi", "on star"), ("Ju", "on today"), ("Vi", ""), ("Sá", ""), ("Do", "")]
     return app("11-progress", f"""
   <header class="stack">
     <p class="eyebrow">Día 6 de tu cuaderno</p>
@@ -523,7 +527,7 @@ def progress():
   <div class="cols">
     <div class="main-col">
       <div class="tiles">
-        <a class="tile wide top" href="09-log.html" style="text-decoration:none"><span class="num">2</span><span class="what">momentos vividos</span><span class="fine">El último: entendiste <i lang="en">chicken soup</i> en una receta, sin traducir.</span></a>
+        <a class="tile wide top" href="09-log.html" style="text-decoration:none"><span class="num">2</span><span class="what">momentos vividos</span><span class="fine">El último: escuchaste <i lang="en">kitchen</i> en una canción y supiste qué era.</span></a>
         <div class="tile"><span class="num">8</span><span class="what">frases que ya son tuyas</span><span class="fine">Las dijiste en voz alta y las recordaste días después.</span></div>
         <div class="tile"><span class="num">9 <small>de 12</small></span><span class="what">frases entendidas al oído</span>
           <div class="meter" role="img" aria-label="9 de 12"><i style="width:75%"></i></div><span class="fine">Prueba del día 1. La próxima es en la clase 6.</span></div>
@@ -564,6 +568,8 @@ def item(name, base, items, state="", rule=""):
         return f'<li><button type="button" class="item" aria-pressed="true">{av}<b>{name}</b><span class="rule">{icon("check", "sm")}Puesto</span></button></li>'
     if state == "locked":
         return f'<li><div class="item locked">{av}<b>{name}</b><span class="rule">{icon("lock", "sm")}{rule}</span></div></li>'
+    if state == "keep":
+        return f'<li><button type="button" class="item keep" aria-pressed="false">{av}<b>{name}</b><span class="rule">{icon("star", "sm")}{rule}</span></button></li>'
     if state == "next":
         return f'<li><div class="item next">{av}<b>{name}</b><span class="rule" style="color:var(--accent-dark);font-weight:700">{icon("gift", "sm")}{rule}</span></div></li>'
     return f'<li><button type="button" class="item" aria-pressed="false">{av}<b>{name}</b><span class="rule">Tuyo</span></button></li>'
@@ -585,7 +591,7 @@ def avatar_view():
       <section class="sheet note" aria-labelledby="sig">
         <p class="eyebrow">Lo próximo</p>
         <h2 id="sig">Con la clase de hoy: jockey y fondo de cocina</h2>
-        <p class="fine" style="color:var(--ink)">Las cosas de Luna llegan con lo que haces: clases, días con inglés y notas de tu tutor. No se compran.</p>
+        <p class="fine" style="color:var(--ink)">Las cosas de Luna llegan con lo que haces y con lo que vives: clases, días con inglés, notas de tu tutor y momentos. No se compran.</p>
       </section>
     </div>
     <div class="main-col">
@@ -596,6 +602,7 @@ def avatar_view():
         {item("Gorro de chef", b, ["head-chef"], "on")}
         {item("Gorro de lana", b, ["head-beanie"])}
         {item("Flor", b, ["head-flower"])}
+        {item("Ampolleta", b, ["head-idea"], "keep", "Recuerdo del 1 de diciembre")}
         {item("Jockey", b, ["head-cap"], "next", "Con la clase de hoy")}
         {item("Audífonos", b, ["head-headphones"], "locked", "Primera nota de tu tutor")}
         {item("Birrete", b, ["head-graduation"], "locked", "Repaso de la clase 5")}
@@ -691,7 +698,7 @@ def system():
     <div><p class="cap">Hablar: escuchando</p><div class="sheet speak"><button class="mic live" aria-label="Terminar">{icon("wave")}</button><p class="label">Te escucho… toca para terminar</p></div></div>
     <div><p class="cap">Hablar: se entendió</p><div class="heard"><p class="status ok">{icon("check")}Se entendió</p><p>Escuché:</p><p class="en" lang="en">It is from Chile.</p></div></div>
     <div><p class="cap">Hablar: el micrófono falló</p><div class="heard miss"><p class="status">{icon("info")}El micrófono no captó bien. Sigamos.</p><p class="fine">No es tu culpa. A la segunda vez, basta con que lo digas en voz alta.</p></div></div>
-    <div><p class="cap">Avance de la semana</p><div class="sheet">{week([("Lu", "on"), ("Ma", "on star"), ("Mi", "on"), ("Ju", "today"), ("Vi", ""), ("Sá", ""), ("Do", "")])}<p><b>3 de 7 días con inglés.</b></p></div></div>
+    <div><p class="cap">Avance de la semana</p><div class="sheet">{week([("Lu", "on"), ("Ma", "on star"), ("Mi", "on star"), ("Ju", "today"), ("Vi", ""), ("Sá", ""), ("Do", "")])}<p><b>3 de 7 días con inglés.</b></p></div></div>
     <div><p class="cap">Marco del avatar</p><div class="exlibris">{avatar(*LUNA, label=LUNA_LABEL)}<p class="cap">Este cuaderno es de <b>Carolina</b></p></div></div>
     <div><p class="cap">Entrada del diario</p><div class="sheet"><ol class="log"><li class="entry"><div class="when"><b>2</b><span>Mié</span></div><div class="what"><p class="line">{icon("music")}<span><b>Una canción, tres veces</b><small>{und(2)}</small></span></p></div></li></ol></div></div>
     <div><p class="cap">Momento vivido</p><div class="sheet" style="display:grid;justify-items:center;text-align:center">{STAMP.replace('class="stamp"', 'class="stamp" style="width:8rem;height:8rem"').replace("a-stamp-arc", "a-stamp-arc2")}<p style="font-family:var(--font-read);font-style:italic;font-size:1.25rem">«Lo entendí sin traducir.»</p></div></div>
