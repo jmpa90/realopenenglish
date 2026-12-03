@@ -44,6 +44,8 @@
   .btn-primary:disabled { background: #e7e2d8; color: #5f5a50; box-shadow: 0 .3rem 0 #cfc8bb; cursor: not-allowed; }
   .btn-ghost { background: var(--card); border: 1.5px solid var(--line); color: var(--ink); }
   .btn-dark { background: var(--ink); color: #fff; }
+  .btn-quiet { background: transparent; border: 1.5px dashed var(--line); color: var(--ink-soft); }
+  .more-row { margin-top: 1.2rem; }
   .btn-sm { min-height: 2.6rem; padding: .4rem .9rem; border-radius: .7rem; font-size: .92rem; }
   .btn.full { width: 100%; }
   .btn.live { background: var(--accent); color: #fff; animation: pulse 1s infinite; }
@@ -57,7 +59,7 @@
   .logkinds .btn { justify-content: flex-start; text-align: left; min-height: 3rem; padding: .5rem .8rem; font-size: .95rem; }
   .logkinds .e { font-size: min(1.4rem, 7vw); }
   .logkinds .btn { font-size: min(.95rem, 4.6vw); gap: .4rem; padding: .5rem .6rem; }
-  .gi { width: 1.5em; height: 1.5em; vertical-align: -.4em; }
+  .gi { width: 1.5em; height: 1.5em; vertical-align: -.4em; margin-left: .3em; }
   .saylab { font-size: .8rem; font-weight: 700; color: var(--ink-soft); margin-top: .5rem; }
   .card.dark .btn-ghost { color: var(--ink); }
   .card.dark details { color: #fff; }
@@ -123,6 +125,9 @@
   .nav button.on { background: var(--blue-soft); color: var(--blue); }
 
   .lhead { display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; }
+  /* The progress bar takes its own row when large text leaves it no room beside the buttons (tester round 2). */
+  .lcq { container-type: inline-size; }
+  @container (max-width: 16rem) { .lhead { flex-wrap: wrap; } .lhead .lbar { order: 3; flex: 1 0 100%; } .lhead [data-a=quit] { margin-left: auto; } }
   .lbar { flex: 1; height: .5rem; border-radius: 99rem; background: var(--line); overflow: hidden; }
   .lbar i { display: block; height: 100%; background: var(--green); border-radius: 99rem; }
   .step { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); margin-bottom: .3rem; }

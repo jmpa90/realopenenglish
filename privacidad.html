@@ -24,6 +24,9 @@
   a { color: var(--blue); }
   footer { margin-top: 1.5rem; text-align: center; }
   footer a { color: var(--ink-soft); }
+  /* Large text on a narrow phone: long words break inside the card, never past the screen (tester round 2). */
+  h1, h2, p, li, a { overflow-wrap: anywhere; hyphens: auto; }
+  @media (max-width: 420px) { .wrap { padding: 0 .6rem 2rem; } .card { padding: 1.1rem .9rem; } }
 </style>
 </head>
 <body>

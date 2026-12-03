@@ -76,10 +76,12 @@
   const preload = ids => Promise.all([...new Set(ids)].map(getLesson));
   const topic = id => L.topicById(C.cat, id) || { id, name_es: id, emoji: '', sessions: 0, search_en: [] };
   const interestRow = () => (C.interests.rows.find(r => r.id === user.interests[0]) || null);
+  // An emoji is decoration: a screen reader reads only the name (tester round 2).
+  const emo = e => (e ? `<span aria-hidden="true">${e}</span> ` : '');
   const topicName = id => (id === 'my-interest' ? 'Lo mío' : topic(id).name_es);
   function topicLabel(id) {
     const t = topic(id), row = id === 'my-interest' && user ? interestRow() : null;
-    return `${t.emoji} ${t.name_es}${row ? ': ' + row.name_es : ''}`;
+    return `<span>${emo(t.emoji)}${t.name_es}${row ? ': ' + row.name_es : ''}</span>`;
   }
   const hasAny = id => ((C.index.lessons || {})[id] || []).length > 0;
   const Vfor = lesson => L.valuesFor(lesson, user.vals[lesson.topic], { name: user.name, row: lesson.topic === 'my-interest' ? interestRow() : null });
@@ -159,7 +161,11 @@
   /* ---------- Rendering ---------- */
   const NAV = [['hoy', '☀️', 'Hoy'], ['frases', '💬', 'Mis frases'], ['avance', '🌱', 'Mi avance'], ['yo', '🙂', 'Sobre mí']];
   function render(keepScroll) {
-    const y = window.scrollY;
+    const y = window.scrollY, act = document.activeElement, v0 = $('view');
+    // A tap that only changes this screen keeps the keyboard where it was (tester round 2): on the same control, on
+    // «Continuar» when it has just appeared, on the control's first sibling when it left, else on the heading.
+    const was = keepScroll && act && act !== document.body && v0.contains(act) ? { a: act.dataset.a || '', v: act.dataset.v || '', id: act.id || '' } : null;
+    const nextOn = !!v0.querySelector('#next:not([disabled]), #cnext');
     $('view').innerHTML = (views[ui.view] || (() => ''))();
     const tabs = user && NAV.some(n => n[0] === ui.view);
     $('nav').classList.toggle('hidden', !tabs);
@@ -169,6 +175,7 @@
     document.body.classList.toggle('flow', ['onb', 'lesson', 'class', 'gate'].includes(ui.view));   // less on the screen while something is being done
     window.scrollTo(0, keepScroll ? y : 0);
     screenA11y(!keepScroll);
+    if (was) keepFocus(was, nextOn);
     if (ui.view === 'onb') obSave();
     afterRender.forEach(f => f());
     arm();
@@ -188,7 +195,17 @@
       }
     }
     v.querySelectorAll('.en, .gapline, .piece, .build, [data-en]').forEach(e => { if (!e.lang) e.lang = 'en'; });
+    v.querySelectorAll('button[data-a]').forEach(b => { if (TOGGLES.has(b.dataset.a)) b.setAttribute('aria-pressed', b.classList.contains('sel') ? 'true' : 'false'); });
     if (moveFocus && h && ui.view !== 'boot') { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  const TOGGLES = new Set(['obToggle', 'topicToggle', 'slotPick', 'slotOther', 'huntPick', 'setDoor', 'setWhen', 'when', 'sayPick', 'gateAns',
+    'setPace', 'setSpeed', 'setBig', 'setMode', 'setTry', 'setEs', 'setG', 'setUsted']);
+  function keepFocus(was, nextOn) {
+    const v = $('view'), on = e => e && !e.disabled && e.offsetParent !== null;
+    const same = [...v.querySelectorAll('[data-a]')].filter(e => e.dataset.a === was.a);
+    const next = $('next') || $('cnext');
+    const el = (!nextOn && on(next) && next) || (was.id && on($(was.id)) && $(was.id)) || same.find(e => (e.dataset.v || '') === was.v && on(e)) || same.find(on) || v.querySelector('h1');
+    if (el) { if (el.tagName === 'H1') el.setAttribute('tabindex', '-1'); try { el.focus({ preventScroll: true }); } catch (e) {} }
   }
   function go(view, extra) { stopListening(); sayToken++; if (synth) { try { synth.cancel(); } catch (e) {} } Object.assign(ui, { flash: '', noted: null }, extra || {}, { view }); render(); }
   document.addEventListener('click', e => {
@@ -196,6 +213,12 @@
     if (!el || el.disabled) return;
     const f = A[el.dataset.a];
     if (f) f(el, e);
+  });
+  // Enter in a one-line field does what its «Continuar» does (tester round 2).
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing || !e.target.matches || !e.target.matches('#view input.field')) return;
+    const b = e.target.id === 'obName' ? $('obNext') : e.target.id === 'slotIn' ? $('next') : null;
+    if (b && !b.disabled) { e.preventDefault(); b.click(); }
   });
   document.addEventListener('input', e => { const el = e.target.closest('[data-i]'); if (el && I[el.dataset.i]) I[el.dataset.i](el); });
   A.tab = el => go(el.dataset.v);
@@ -210,9 +233,9 @@
   const playBtn = (text, mode, label) => `<button class="play" data-a="play" data-t="${esc(text)}" data-m="${mode || 'both'}" aria-label="Escuchar">${label || '🔊'}</button>`;
   // A phrase in the order the spec asks for: Spanish, English, respelling.
   const line = (p, mode) => `<div class="line">${playBtn(p.en, mode)}<div><div class="es">${esc(p.es)}</div><div class="en">${esc(p.en)}</div><div class="say">${esc(p.say)}</div></div></div>`;
-  const DAY2 = ['do', 'lu', 'ma', 'mi', 'ju', 'vi', 'sá'];
+  const DAY2 = ['do', 'lu', 'ma', 'mi', 'ju', 'vi', 'sá'], DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   const weekStrip = () => `<div class="week" aria-label="Tus días con inglés">${L.weekDays(user, today()).map(x =>
-    `<span class="${x.on ? 'on' : ''} ${x.d === today() ? 'today' : ''}">${x.d === today() ? 'hoy' : DAY2[L.parseDay(x.d).getDay()]}</span>`).join('')}</div>`;
+    `<span class="${x.on ? 'on' : ''} ${x.d === today() ? 'today' : ''}" title="${x.d === today() ? 'hoy' : DAYS[L.parseDay(x.d).getDay()]}${x.on ? ': con inglés' : ''}">${x.d === today() ? 'hoy' : DAY2[L.parseDay(x.d).getDay()]}</span>`).join('')}</div>`;
 
   /* ---------- The phone's back button ----------
      It never leaves the site in the middle of something: it means "the screen before". One extra history entry is
@@ -294,14 +317,14 @@
   let ob = null;
   const obSteps = () => (ob.v1 ? ['v1'] : []).concat(['name', 'about', 'topics']);
   const obSave = () => { if (ob) writeLocal(SKEY, { step: ob.step, v1: ob.v1, name: ob.name, door: ob.door, about: ob.about, topics: ob.topics, interests: ob.interests,
-    unmatched: ob.unmatched, picker: ob.picker, matchedFor: ob.matchedFor }); };
+    unmatched: ob.unmatched, picker: ob.picker, matchedFor: ob.matchedFor, petPick: ob.petPick }); };
   function startOnboarding(from, saved) {
     ob = { step: 0, v1: !!from, name: from ? from.name : (account && account.display_name) || '', door: from ? from.door : '',
       about: from ? from.about : '', topics: [], interests: [], unmatched: false, picker: false, matchedFor: null };
     if (saved && typeof saved === 'object' && typeof saved.name === 'string') {   // a first run that was left half-way
       for (const k of ['name', 'about', 'door']) if (typeof saved[k] === 'string') ob[k] = saved[k];
       for (const k of ['topics', 'interests']) if (Array.isArray(saved[k])) ob[k] = saved[k].filter(x => typeof x === 'string');
-      ob.v1 = ob.v1 || !!saved.v1; ob.unmatched = !!saved.unmatched; ob.picker = !!saved.picker; ob.matchedFor = typeof saved.matchedFor === 'string' ? saved.matchedFor : null;
+      ob.v1 = ob.v1 || !!saved.v1; ob.unmatched = !!saved.unmatched; ob.picker = !!saved.picker; ob.petPick = !!saved.petPick; ob.matchedFor = typeof saved.matchedFor === 'string' ? saved.matchedFor : null;
       ob.step = Math.max(0, Math.min(obSteps().length - 1, saved.step | 0));
       while (ob.step > 0 && !obOkAt(ob.step - 1)) ob.step--;
     }
@@ -310,10 +333,14 @@
   const obOkAt = i => ({ name: ob.name.trim().length > 0, about: ob.about.trim().length >= 3 || ob.picker,
     topics: ob.topics.length + ob.interests.length > 0 })[obSteps()[i]] !== false;
   const obOk = () => obOkAt(ob.step);
+  // Why «Continuar» is off, in one line next to it (tester round 2).
+  const OB_WHY = { name: 'Para seguir, escribe tu nombre.', about: 'Para seguir, escribe algo de ti o toca «Prefiero elegir de una lista».', topics: 'Para empezar, toca al menos un tema.' };
+  const obWhy = () => (obOk() ? '' : OB_WHY[obSteps()[ob.step]] || '');
+  const showWhy = (b, why) => { if (b) b.disabled = !!why; const w = $('offWhy'); if (w) { w.textContent = why; w.hidden = !why; } };
   const SAMPLE = { en: 'Hello. This is your English class.', es: 'Hola. Esta es tu clase de inglés.', say: 'je-LOU dis is ior IN-glish klas' };
   const topicChips = (sel, act) => ['hobby', 'life', 'job'].map(kind => `
     <p class="small soft" style="margin:.8rem 0 .3rem"><b>${{ hobby: 'Lo que te gusta', life: 'Tu vida', job: 'Tu trabajo' }[kind]}</b></p>
-    <div class="chips">${C.cat.topics.filter(t => t.kind === kind && (!t.generated || sel.includes(t.id))).map(t => `<button class="chip ${sel.includes(t.id) ? 'sel' : ''}" data-a="${act}" data-v="${t.id}">${t.emoji} ${esc(t.name_es)}${hasAny(t.id) ? '' : ' <span class="tag">pronto</span>'}</button>`).join('')}</div>`).join('');
+    <div class="chips">${C.cat.topics.filter(t => t.kind === kind && (!t.generated || sel.includes(t.id))).map(t => `<button class="chip ${sel.includes(t.id) ? 'sel' : ''}" data-a="${act}" data-v="${t.id}"><span>${sel.includes(t.id) ? '<span aria-hidden="true">✓</span> ' : emo(t.emoji)}${esc(t.name_es)}${hasAny(t.id) ? '' : ' <span class="tag">pronto</span>'}</span></button>`).join('')}</div>`).join('');
   // The class a first run goes into: the first of the learner's topics that has its first lesson.
   const firstTopic = () => ob.topics.find(id => L.hasLesson(C.index, id, 1)) || (ob.interests.length && L.hasLesson(C.index, 'my-interest', 1) ? 'my-interest' : '');
   const OB = {
@@ -323,14 +350,14 @@
     name: () => `<h2 class="q">¿Cómo te llamas?</h2><p class="soft">Así te vamos a saludar.</p>
       <input class="field" id="obName" data-i="obName" aria-label="Tu nombre" placeholder="Tu nombre" maxlength="30" value="${esc(ob.name)}" autocomplete="given-name">`,
     about: () => `<h2 class="q">Cuéntame qué te gusta, ${esc(ob.name.trim())}</h2><p class="soft">En español, como le contarías a un amigo: qué te gusta, a qué te dedicas, qué ves o escuchas. De aquí salen tus clases.</p>
-      <textarea class="field" id="obAbout" data-i="obAbout" aria-label="Lo que te gusta, en español" maxlength="600" placeholder="Por ejemplo: Me gusta el fútbol, soy del Colo, y tengo una perra que se llama Kira.">${esc(ob.about)}</textarea>
+      <textarea class="field" id="obAbout" data-i="obAbout" aria-label="Lo que te gusta, en español" maxlength="600" placeholder="Por ejemplo: Me gusta el fútbol, soy del Colo y trabajo en una panadería.">${esc(ob.about)}</textarea>
       <p class="small soft">Con unas pocas palabras basta: «Continuar» se activa cuando escribes algo.</p>
       ${SR ? `<p><button class="btn btn-ghost btn-sm ${ob.dict ? 'live' : ''}" data-a="obDictate">${ob.dict ? '🎤 Escuchando…' : '🎤 Mejor lo cuento hablando'}</button></p>` : ''}
       <p><button class="link" data-a="obPick">Prefiero elegir de una lista</button></p>`,
     topics: () => {
       const rows = ob.interests.map(id => C.interests.rows.find(r => r.id === id)).filter(Boolean);
-      const chosen = ob.topics.map(id => `<button class="chip on" data-a="obDrop" data-v="${id}">${topicLabelPlain(id)}${hasAny(id) ? '' : ' <span class="tag">pronto</span>'} ✕</button>`)
-        .concat(rows.map(r => `<button class="chip on" data-a="obDropRow" data-v="${r.id}">⭐ ${esc(r.name_es)}${hasAny('my-interest') ? '' : ' <span class="tag">pronto</span>'} ✕</button>`)).join('');
+      const chosen = ob.topics.map(id => `<button class="chip on" data-a="obDrop" data-v="${id}" aria-label="Quitar ${esc(topic(id).name_es)}"><span>${topicLabelPlain(id)}${hasAny(id) ? '' : ' <span class="tag">pronto</span>'} <span aria-hidden="true">✕</span></span></button>`)
+        .concat(rows.map(r => `<button class="chip on" data-a="obDropRow" data-v="${r.id}" aria-label="Quitar ${esc(r.name_es)}"><span><span aria-hidden="true">⭐</span> ${esc(r.name_es)}${hasAny('my-interest') ? '' : ' <span class="tag">pronto</span>'} <span aria-hidden="true">✕</span></span></button>`)).join('');
       const pronto = ob.topics.some(id => !hasAny(id)) || (rows.length && !hasAny('my-interest'));
       const first = firstTopic(), several = ob.topics.length + rows.length > 1;
       return `${ob.unmatched ? '<h2 class="q">Elige tus temas</h2><p>Todavía no tengo clases sobre eso. Elige lo que más se parezca a ti:</p>'
@@ -343,24 +370,29 @@
         ${ob.picker ? topicChips(ob.topics, 'obToggle') : '<p><button class="btn btn-ghost btn-sm" data-a="obPicker">Elegir otros temas</button></p>'}`;
     }
   };
-  const topicLabelPlain = id => `${topic(id).emoji} ${esc(topic(id).name_es)}`;
+  const topicLabelPlain = id => `<span>${emo(topic(id).emoji)}${esc(topic(id).name_es)}</span>`;
   views.onb = () => {
     if (!ob) return '';
     const steps = obSteps(), s = steps[ob.step], last = ob.step === steps.length - 1;
     return `<div class="dots">${steps.map((_, i) => `<i class="${i <= ob.step ? 'on' : ''}"></i>`).join('')}</div>${OB[s]()}
       <div class="nav-row"><button class="btn btn-ghost" data-a="obBack">Atrás</button>
-      <button class="btn btn-primary grow" id="obNext" data-a="obNext" ${obOk() ? '' : 'disabled'}>${last ? 'Empezar mi primera clase' : 'Continuar'}</button></div>`;
+      <button class="btn btn-primary grow" id="obNext" data-a="obNext" ${obOk() ? '' : 'disabled'}>${last ? 'Empezar mi primera clase' : 'Continuar'}</button></div>
+      <p class="small soft why" id="offWhy" ${obWhy() ? '' : 'hidden'}>${esc(obWhy())}</p>`;
   };
   function obMatch() {
     if (ob.matchedFor === ob.about) return;
-    const t = L.matchTopics(ob.about, C.cat);
-    const r = L.matchInterests(ob.about, C.interests).filter(row => !t.some(id => topic(id).row === row));   // a topic written for the row wins
+    // A pet the learner speaks of in the past ("tuve una perra… murió") is never a topic (tester round 2).
+    // A pet the learner speaks of in the past ("tuve una perra… murió") is never a topic; liking those animals
+    // ("me gustan los gatos") leads to the generic topic about them, as the pets gate's "Tuve uno" does.
+    const gone = L.petGone({ about: ob.about, gates: {} }), all = L.matchTopics(ob.about, C.cat);
+    const t = all.filter(id => id !== 'pets' || !gone), liked = gone && all.includes('pets') ? L.likedAnimals(ob.about) : '';
+    const r = (liked ? [liked] : []).concat(L.matchInterests(ob.about, C.interests).filter(row => !t.some(id => topic(id).row === row) && row !== liked));   // a topic written for the row wins
     ob.topics = t.slice(0, 5); ob.interests = r.slice(0, 1);
     ob.unmatched = ob.about.trim().length > 0 && !t.length && !r.length;   // spec 7.2: kept for the owner
     ob.picker = !t.length && !r.length; ob.matchedFor = ob.about;
   }
-  I.obName = el => { ob.name = el.value; $('obNext').disabled = !obOk(); obSave(); };
-  I.obAbout = el => { ob.about = el.value; $('obNext').disabled = !obOk(); obSave(); };
+  I.obName = el => { ob.name = el.value; showWhy($('obNext'), obWhy()); obSave(); };
+  I.obAbout = el => { ob.about = el.value; showWhy($('obNext'), obWhy()); obSave(); };
   A.obBack = () => {
     if (!ob) return;
     if (ob.step === 0) { if (account || ob.v1) return; obSave(); GUEST = false; ob = null; go('landing'); } else { ob.step--; go('onb'); }
@@ -382,12 +414,12 @@
   A.obPicker = () => { ob.picker = true; render(true); };
   A.obDrop = el => { ob.topics = ob.topics.filter(x => x !== el.dataset.v); if (!ob.topics.length && !ob.interests.length) ob.picker = true; render(true); };
   A.obDropRow = el => { ob.interests = ob.interests.filter(x => x !== el.dataset.v); if (!ob.topics.length && !ob.interests.length) ob.picker = true; render(true); };
-  A.obToggle = el => { const id = el.dataset.v; ob.topics = ob.topics.includes(id) ? ob.topics.filter(x => x !== id) : ob.topics.concat(id); render(true); };
+  A.obToggle = el => { const id = el.dataset.v; ob.topics = ob.topics.includes(id) ? ob.topics.filter(x => x !== id) : ob.topics.concat(id); if (id === 'pets') ob.petPick = ob.topics.includes(id); render(true); };
   async function obFinish() {
     finishing = true;
     const p = L.newProfile(), first = firstTopic();
     p.name = L.cleanValue(ob.name, 30); p.door = ob.door; p.about = ob.about.trim().slice(0, 600); p.unmatched = ob.unmatched;
-    p.topics = ob.topics.slice(); p.interests = ob.interests.slice();
+    p.topics = ob.topics.slice(); p.interests = ob.interests.slice(); p.petPick = ob.petPick && p.topics.includes('pets') ? 1 : 0;
     p.set = L.doorDefaults(ob.door);
     user = p; ob = null; writeLocal(SKEY, null); relearn(); save();
     try {
@@ -444,7 +476,9 @@
     // Only what the learner said: their own answer to «solo» or «sola», never a guess from the name.
     if (user.set.g === 'she') out.push('Háblame en femenino.');
     if (user.set.g === 'he') out.push('Háblame en masculino.');
-    out.push(user.set.usted ? 'Trátame de usted.' : 'Trátame de tú.');
+    // Only what the learner chose: nothing is preselected (tester round 2).
+    if (user.set.usted === 1) out.push('Trátame de usted.');
+    if (user.set.usted === 0) out.push('Trátame de tú.');
     for (const tid of Object.keys(user.vals)) for (const key of Object.keys(user.vals[tid])) {
       const who = key.startsWith('pron:') ? user.vals[tid][key.slice(5)] : '';
       if (who) out.push(`Cuando hables de ${who}, di «${user.vals[tid][key] === 'she' ? 'ella' : 'él'}».`);
@@ -527,15 +561,19 @@
     save();
   }
   views.animal = () => `<h2 class="q">Elige un animal que te acompañe</h2>${ANIMAL_ASK}${animalGrid('animalSet', user.avatar ? user.avatar.b : '')}
+    <div class="stack" id="noAnimal" style="margin-top:1rem"><p class="small soft">Es opcional. Si prefieres no elegir:</p>
+      <button class="opt" data-a="animalNo" data-v="none">No tengo mascota</button><button class="opt" data-a="animalNo" data-v="gone">Mi mascota ya no está</button></div>
     <div class="nav-row"><button class="btn btn-ghost" data-a="tab" data-v="${ui.memBack || 'yo'}">Volver</button>
     ${myAnimal() ? '<button class="link" data-a="animalSet" data-v="">Prefiero no tener animal</button>' : ''}</div>`;
   A.animalEdit = () => go('animal', { memBack: NAV.some(n => n[0] === ui.view) ? ui.view : ui.memBack || 'yo' });
   A.animalSet = el => { setAnimal(el.dataset.v); go(ui.memBack || 'yo'); };
   A.animalHome = el => { setAnimal(el.dataset.v); render(true); };
+  // No companion; a pet that is gone is never a topic, a class or a suggestion again (tester round 2).
+  A.animalNo = el => { if (el.dataset.v === 'gone') user.lost = 1; setAnimal(''); go(ui.memBack || 'yo'); };
   /* Offered once, quietly, on home on a day after the first class (never inside a class's last screens).
      "Ahora no" ends it; it stays under "Sobre mí". */
   function animalCard() {
-    if (user.avatar || !user.classes.some(c => c.date < today())) return '';
+    if (user.avatar || L.lostAnimal(user) || !user.classes.some(c => c.date < today())) return '';
     return `<div class="card quiet" id="animalCard"><p class="small"><b>Si quieres, un animal puede acompañarte en esta página.</b> Guarda recuerdos de lo que vas viviendo en inglés.</p>
       <div class="opts2"><button class="btn btn-ghost btn-sm" data-a="animalHome" data-v="">Ahora no</button><button class="btn btn-ghost btn-sm" data-a="animalEdit">Ver los animales</button></div></div>`;
   }
@@ -548,9 +586,9 @@
   const ICON_VOICE = '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#17203a"/><path d="M7.5 10.5v3M10.5 8v8M13.5 9.5v5M16.5 11v2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
   const tutorSteps = (ci, h) => `<ol class="steps">
       <li>Toca el botón naranja de abajo. Se abre <b>otra ventana</b> con ChatGPT. ${h.fits ? 'Tu clase ya va escrita en el cuadro donde se escriben los mensajes.' : 'Tu clase queda copiada en tu teléfono: mantén el dedo apretado sobre el cuadro donde se escriben los mensajes hasta que aparezca la palabra «Pegar», y tócala.'}</li>
-      <li>Si ChatGPT te pide entrar o crear una cuenta, hazlo primero. Después vuelve a esta página y toca el botón otra vez.</li>
-      <li>Toca la flecha que apunta hacia arriba ${ICON_SEND}, a la derecha del cuadro, para <b>enviar</b> el texto. ChatGPT contesta por escrito: «Listo, ${esc(user.name)}…».</li>
-      <li>Toca el botón de <b>voz</b> ${ICON_VOICE}, al lado del cuadro: es redondo y tiene unas rayitas, como ondas de sonido. Di: <b>«hola profe»</b>. Tu profe te contesta hablando, en español.</li>
+      <li>Si ChatGPT te pide una cuenta, puedes pedirle ayuda a alguien de tu casa, o saltarte este paso. Con la cuenta lista, vuelve aquí y toca el botón otra vez.</li>
+      <li>Toca la flecha que apunta hacia arriba${ICON_SEND}, a la derecha del cuadro, para <b>enviar</b> el texto. ChatGPT contesta por escrito: «Listo, ${esc(user.name)}…».</li>
+      <li>Toca el botón de <b>voz</b>${ICON_VOICE}, al lado del cuadro: es redondo y tiene unas rayitas, como ondas de sonido. Di: <b>«hola profe»</b>. Tu profe te contesta hablando, en español.</li>
       <li>Cuando quieras terminar, di: <b>«quiero terminar»</b>.</li>
       <li>Para volver, toca el botón de atrás de tu teléfono o abre de nuevo esta página. Aquí te preguntamos cómo te fue: son dos toques.</li></ol>
     <p class="small soft">Los botones de ChatGPT pueden verse un poco distintos en tu teléfono.</p>`;
@@ -601,8 +639,8 @@
         <p class="soft">Es opcional. Puedes repetir tus frases hablando con ChatGPT, una aplicación de otra empresa que te contesta con voz.</p></div>`;
     }
     return `<div id="handoff"><div class="step">Opcional</div><h2 class="q">Tu clase hablada, paso a paso</h2>
-      <p class="soft">ChatGPT es de otra empresa, no de Ya Entendí. Necesitas su aplicación o su página, y una cuenta ahí (se crea con un correo o con Google; esas pantallas pueden estar en inglés). La versión gratis puede limitar el tiempo de voz; si te pide pagar, no hace falta: tu clase ya está completa aquí.</p>
-      <p class="small soft">Si nunca lo has usado, conviene hacerlo la primera vez con alguien al lado.</p>
+      <p class="soft">Tu clase ya está completa. Esto es un extra, en ChatGPT, una aplicación de otra empresa. Si nunca lo has usado, está bien saltarlo, o hacerlo con alguien de tu casa al lado.</p>
+      <p class="small soft">La versión gratis puede limitar el tiempo de voz; si te pide pagar, no hace falta.</p>
       <div class="card">${tutorSteps(ci, h)}
         <a class="btn btn-primary full" id="gptOpen" href="${esc(url)}" target="_blank" rel="noopener" data-a="gptOpen" data-ci="${ci}">Abrir mi clase en ChatGPT</a>
         ${h.fits ? '<details><summary>¿El cuadro de ChatGPT aparece vacío?</summary><p class="small soft">Tu clase quedó copiada en tu teléfono. Mantén el dedo apretado sobre el cuadro vacío hasta que aparezca la palabra «Pegar», y tócala.</p></details>' : ''}
@@ -747,7 +785,7 @@
   A.msDictate = () => listen('es-CL', t => { const f = $('msWhere'); if (f) { f.value = t; msNote(f.dataset.v, t); ui.msEdit = f.dataset.v; } }, () => {});
 
   /* ---------- Home ---------- */
-  const skinButton = (id, n, label, cls) => `<button class="btn ${cls || 'btn-primary'} full" data-a="start" data-v="${id}-${n}">${label || topicLabel(id)}</button>`;
+  const skinButton = (id, n, label, cls) => `<button class="btn ${cls || 'btn-primary'} full" data-a="start" data-v="${id}-${n}"><span>${label || topicLabel(id)}</span></button>`;
   function classCard() {
     const cur = readLocal(LKEY), plan = L.planNext(user, C.cat, C.index), first = !user.classes.length;
     let h = '';
@@ -761,27 +799,42 @@
     const one = plan.skins.length === 1 ? C.lessons[plan.skins[0] + '-' + plan.n] : plan.fallback ? C.lessons[plan.fallback + '-' + plan.n] : null;
     const oneId = plan.skins.length === 1 ? plan.skins[0] + '-' + plan.n : plan.fallback ? plan.fallback + '-' + plan.n : '';
     for (const k of plan.skins.map(id => id + '-' + plan.n).concat(oneId || [])) if (!(k in C.lessons)) getLesson(k).then(l => { if (l && ui.view === 'hoy') render(true); });
-    // With several topics each button carries its own class's title, so the card and the class say the same.
-    const several = plan.skins.length > 1;
-    const title = `<h3>${first ? 'Tu primera clase' : 'Tu clase ' + plan.n}${several ? '' : ': ' + esc(one ? one.title_es : L.SPINE[plan.n - 1])}</h3>`
+    /* One clearly primary next step (tester round 2): the next class, in the topic of the last class when it has
+       one, else the first. The other topics wait under «Más opciones» (otherSkins). */
+    const lastTopic = user.classes.length ? L.lessonParts(user.classes[user.classes.length - 1].lesson).topic : '';
+    const main = plan.skins.includes(lastTopic) ? lastTopic : plan.skins[0];
+    const mainLesson = main ? C.lessons[main + '-' + plan.n] : one;
+    const title = `<h3>${first ? 'Tu primera clase' : 'Tu clase ' + plan.n}: ${esc(mainLesson ? mainLesson.title_es : L.SPINE[plan.n - 1])}</h3>`
       + (user.classes.some(c => c.date === today()) ? '<p class="small soft">Ya hiciste una clase hoy. Puedes seguir ahora o dejar esta para mañana: las dos cosas están bien.</p>' : '')
       + L.ownTopics(user).filter(id => topic(id).sessions === plan.n - 1 && user.classes.some(c => L.lessonParts(c.lesson).topic === id) && (plan.skins.length || plan.fallback))
-        .map(id => `<p class="small soft">${esc(topicName(id))} llega hasta la clase ${plan.n - 1} por ahora. Seguimos con ${esc(plan.skins.length ? plan.skins.map(topicName).join(' o ') : 'tu día a día')}.</p>`).join('');
+        .map(id => `<p class="small soft">${esc(topicName(id))} llega hasta la clase ${plan.n - 1} por ahora. Seguimos con ${esc(plan.skins.length ? topicName(main) : 'tu día a día')}.</p>`).join('');
     if (plan.skins.length) {
-      h += `<div class="card" id="classCard">${title}${plan.skins.length > 1 ? '<p class="soft">¿Con qué tema la quieres hoy?</p>' : `<p class="soft">Unos ${user.set.pace === 3 ? 'seis' : 'diez'} minutos, hablando.</p>`}
-        <div class="stack">${plan.skins.map(id => { const l = C.lessons[id + '-' + plan.n]; return skinButton(id, plan.n, several ? topicLabel(id) + (l ? ': ' + esc(l.title_es) : '') : 'Empezar · ' + topicLabel(id)); }).join('')}</div></div>`;
+      h += `<div class="card" id="classCard">${title}<p class="soft">${topicLabel(main)} · unos ${user.set.pace === 3 ? 'seis' : 'diez'} minutos, hablando.</p>
+        ${skinButton(main, plan.n, first ? 'Empezar mi primera clase' : 'Empezar mi clase ' + plan.n)}</div>`;
     } else if (plan.fallback) {
       h += `<div class="card" id="classCard">${title}<p>${plan.why === 'ends' ? 'Tus temas llegan hasta aquí por ahora. Seguimos con tu día a día.'
         : 'La clase ' + plan.n + ' de tus temas todavía se está escribiendo. Hoy puedes hacerla con «' + esc(topic(plan.fallback).name_es) + '».'}</p>
-        ${skinButton(plan.fallback, plan.n, 'Empezar · ' + topicLabel(plan.fallback))}</div>`;
+        <p class="soft">${topicLabel(plan.fallback)} · unos ${user.set.pace === 3 ? 'seis' : 'diez'} minutos, hablando.</p>
+        ${skinButton(plan.fallback, plan.n, 'Empezar mi clase ' + plan.n)}</div>`;
     } else {
       h += `<div class="card" id="classCard">${title}<p>Esta clase todavía se está escribiendo. Va a aparecer aquí cuando esté lista.</p>
         ${plan.others.length ? `<p class="soft" style="margin-top:1rem">Mientras tanto, puedes hacer la clase ${plan.n} con otro tema:</p>
           <div class="stack">${plan.others.slice(0, 6).map(id => skinButton(id, plan.n, topicLabel(id), 'btn-ghost')).join('')}</div>` : ''}</div>`;
     }
+    return h;
+  }
+  // What waits under «Más opciones»: the next class with another topic, and «Otra vuelta».
+  function otherClasses() {
+    if (readLocal(LKEY)) return '';
+    const plan = L.planNext(user, C.cat, C.index), lastTopic = user.classes.length ? L.lessonParts(user.classes[user.classes.length - 1].lesson).topic : '';
+    const main = plan.skins.includes(lastTopic) ? lastTopic : plan.skins[0];
+    const rest = plan.skins.filter(id => id !== main);
+    let h = '';
+    if (rest.length) h += `<div class="card" id="otherTopics"><h3>Tu clase ${plan.n} con otro tema</h3><div class="stack">${rest.map(id => { const l = C.lessons[id + '-' + plan.n];
+      return skinButton(id, plan.n, topicLabel(id) + (l ? ': ' + esc(l.title_es) : ''), 'btn-ghost'); }).join('')}</div></div>`;
     const again = L.otraVuelta(user, C.cat, C.index);
     if (again.length) {
-      h += `<div class="card"><h3>Otra vuelta (opcional)</h3><p class="soft">La clase ${again[0].n} que ya hiciste, con otro de tus temas. Es un extra para reforzar; tu camino sigue igual.</p>
+      h += `<div class="card" id="againCard"><h3>Otra vuelta</h3><p class="soft">La clase ${again[0].n} que ya hiciste, con otro de tus temas. Es un extra para reforzar; tu camino sigue igual.</p>
         <div class="stack">${again.map(x => skinButton(x.topic, x.n, 'Repetir la clase ' + x.n + ' con ' + topicLabel(x.topic), 'btn-ghost')).join('')}</div></div>`;
     }
     return h;
@@ -876,16 +929,23 @@
     const pending = c && !c.note && !c.self;
     const when = user.when && user.when.split('|')[0] >= today() ? user.when.split('|') : null;
     const a = myAnimal();
+    /* One clearly primary next step, the next class; everything else waits, closed, under «Más opciones»
+       (tester round 2). What the tutor's summary said about the last class stays on home, also after a reload. */
+    const tutorOffer = pending && !c.w && !c.solo && classInfo(last).phrases.length ? `<div class="card" id="tutorOffer"><h3>🗣️ Practicar tu clase ${L.lessonParts(c.lesson).n} conversando</h3><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional: tu clase ya está completa.</p>
+        <button class="btn btn-ghost full" data-a="openTutor" data-v="${last}">Ver cómo es</button></div>` : '';
+    const more = `${otherClasses()}${recallCard()}${tutorOffer}${genCard()}${sayCard()}${logCard()}${momentsCard()}${huntHome()}${animalCard()}`;
     return `<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver sus recuerdos.">${avatarPic(a.id, 'md')}</button>` : ''}
       <h2 class="q">${h < 12 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'}, ${esc(user.name)}</h2></div>
       ${ui.flash ? `<div class="notice">${ui.flash}</div>` : ''}
       <p class="small soft" style="margin-bottom:.2rem">Tus días con inglés esta semana${when ? ' · Quedamos ' + (when[0] === today() ? 'hoy ' : 'mañana ') + esc(when[1]) : ''}</p>${weekStrip()}
-      ${(pending && c.w) || (c && ui.noted === last) ? tutorFlow(last) : ''}
-      ${recallCard()}${classCard()}${genCard()}
-      ${pending && !c.w && !c.solo && classInfo(last).phrases.length ? `<div class="card dark" id="tutorOffer"><h3>🗣️ Si quieres, practica tu clase ${L.lessonParts(c.lesson).n} conversando</h3><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional: tu clase ya está completa.</p>
-        <button class="btn btn-primary full" data-a="openTutor" data-v="${last}">Ver cómo es</button></div>` : ''}
-      ${sayCard()}${logCard()}${momentsCard()}${huntHome()}${animalCard()}`;
+      ${(pending && c.w) || (c && (c.note || c.self)) ? tutorFlow(last) : ''}
+      ${classCard()}
+      ${more.trim() ? `<p class="more-row"><button class="btn btn-quiet full" id="moreBtn" data-a="more" aria-expanded="${!!ui.more}" aria-controls="moreOpts">${ui.more ? 'Menos opciones' : 'Más opciones'}</button></p>
+        ${ui.more ? `<div id="moreOpts">${more}</div>` : ''}` : ''}`;
   };
+  // Open or closed stays as the learner left it in this tab; a finished class closes it again (js/player.js).
+  A.more = () => { ui.more = !ui.more; try { sessionStorage.setItem('ye-more', ui.more ? '1' : ''); } catch (e) {} render(true); };
+  try { ui.more = sessionStorage.getItem('ye-more') === '1'; } catch (e) {}
   A.openClass = el => go('class', { ci: +el.dataset.v, fresh: false });
   A.dropLesson = () => { if (confirm('Vas a dejar la clase que tienes a medias. Lo que ya respondiste de ti queda guardado. ¿Seguir?')) { writeLocal(LKEY, null); render(true); } };
 
@@ -937,7 +997,7 @@
   const pick = (act, items, cur) => `<div class="row">${items.map(([v, label]) => `<button class="chip ${String(v) === String(cur) ? 'sel' : ''}" data-a="${act}" data-v="${v}">${label}</button>`).join('')}</div>`;
   function knownFacts() {
     const out = [];
-    for (const tid of user.topics) {   // the answer to a topic's gate ("¿Tienes mascota?")
+    for (const tid of L.myTopics(user)) {   // the answer to a topic's gate ("¿Tienes mascota?")
       const g = gateOf(tid), o = g && g.options.find(x => x.id === user.gates[tid]);
       if (o) out.push(`<p class="small soft" style="margin:.8rem 0 0"><b>${topicLabel(tid)}</b></p><div class="line"><div class="grow"><div class="es">${esc(g.ask_es)}</div><b>${esc(o.es)}</b></div><button class="btn btn-ghost btn-sm" data-a="gateEdit" data-v="${tid}">Cambiar</button></div>`);
     }
@@ -953,7 +1013,7 @@
         const lesson = lessons.find(l => l.slots.some(s => s.id === key));
         if (!lesson) continue;
         const slot = lesson.slots.find(s => s.id === key), V = Vfor(lesson);
-        rows.push(`<div class="line"><div class="grow"><div class="es">${esc(askOf(slot, tid))}</div><b>${esc(V.es[key] != null ? V.es[key] : tv[key])}</b></div><button class="btn btn-ghost btn-sm" data-a="factEdit" data-t="${tid}" data-v="${key}">Cambiar</button></div>`);
+        rows.push(`<div class="line"><div class="grow"><div class="es">${esc(askOf(slot, tid))}</div><b>${esc(V.es[key] != null ? V.es[key] : tv[key] === L.SKIPPED ? 'Prefiero no decir' : tv[key])}</b></div><button class="btn btn-ghost btn-sm" data-a="factEdit" data-t="${tid}" data-v="${key}">Cambiar</button></div>`);
       }
       if (rows.length) out.push(`<p class="small soft" style="margin:.8rem 0 0"><b>${topicLabel(tid)}</b></p>${rows.join('')}`);
     }
@@ -968,7 +1028,7 @@
           ${L.keepsakesOf(user).length ? '<div><button class="link small" data-a="mem">Ver sus recuerdos</button></div>' : ''}</div></div>
           <p><button class="btn btn-ghost btn-sm" data-a="animalEdit">Cambiar de animal</button></p>`
         : `<p class="small soft">Un animal que va contigo en esta página. Es opcional.</p><p><button class="btn btn-ghost btn-sm" data-a="animalEdit">Elegir un animal</button></p>`}</div>
-      <div class="card"><h3>Mis temas</h3><div class="chips">${user.topics.map(id => `<span class="chip on">${topicLabelPlain(id)}</span>`).join('')}${rows.map(r => `<span class="chip on">⭐ ${esc(r.name_es)}</span>`).join('')}</div>
+      <div class="card"><h3>Mis temas</h3><div class="chips">${L.myTopics(user).map(id => `<span class="chip on">${topicLabelPlain(id)}</span>`).join('')}${rows.map(r => `<span class="chip on">⭐ ${esc(r.name_es)}</span>`).join('')}</div>
         ${user.about ? `<p class="small soft">Lo que me contaste: «${esc(user.about)}»</p>` : ''}
         <p><button class="btn btn-ghost btn-sm" data-a="topicsEdit">Cambiar mis temas</button></p></div>
       <div class="card"><h3>Lo que sé de ti</h3><p class="small soft">Tus frases se arman con esto. Puedes cambiarlo cuando quieras.</p>${knownFacts() || '<p class="soft">Todavía nada. Aparece aquí cuando respondas las preguntas de tu primera clase.</p>'}</div>
@@ -983,7 +1043,7 @@
         <p><b>Intentar cada frase antes de verla</b></p>${pick('setTry', [[1, 'Sí'], [0, 'No']], s.try ? 1 : 0)}
         ${user.cp[6] || s.es === 'tap' ? `<p><b>El español de cada frase</b></p>${pick('setEs', [['show', 'Siempre visible'], ['tap', 'Lo veo con un toque']], s.es)}` : ''}
         <p><b>Mis frases en español se escriben</b></p>${pick('setG', L.LEARNER_G, s.g)}
-        <p><b>El profesor de ChatGPT me trata de</b></p>${pick('setUsted', [[0, 'Tú'], [1, 'Usted']], s.usted ? 1 : 0)}</div>
+        <p><b>El profesor de ChatGPT me trata de</b></p>${pick('setUsted', [[0, 'Tú'], [1, 'Usted']], s.usted === 1 || s.usted === 0 ? s.usted : '')}</div>
       <div class="card"><h3>Mi cuenta</h3>${GUEST ? `<p class="small soft" id="guestNote">Tu avance se guarda solo en este navegador: si borras sus datos o cambias de teléfono, se pierde. Con una cuenta, queda guardado y te sigue a cualquier teléfono o computador.</p>
         ${ui.google ? '<p><button class="btn btn-ghost full" data-a="toGoogle">Guardar mi avance con mi cuenta de Google</button></p>' : ''}
         <p><button class="link" data-a="wipe">Borrar mi perfil de este teléfono</button></p>`
@@ -1012,9 +1072,15 @@
     try { if ((await api('/api/me/delete', 'POST', { confirm: 'ELIMINAR' })).ok) { writeLocal(LKEY, null); location.href = '/'; } } catch (e) {}
   };
   views.topics = () => `<h2 class="q">Mis temas</h2><p class="soft">Toca los que más se parezcan a ti. Puedes elegir varios; en cada clase eliges con cuál la haces.</p>
-    ${topicChips(user.topics, 'topicToggle')}<div class="nav-row"><span></span><button class="btn btn-primary" data-a="tab" data-v="yo" ${user.topics.length + user.interests.length ? '' : 'disabled'}>Listo</button></div>`;
+    ${topicChips(L.myTopics(user), 'topicToggle')}<div class="nav-row"><span></span><button class="btn btn-primary" data-a="tab" data-v="yo" ${L.myTopics(user).length + user.interests.length ? '' : 'disabled'}>Listo</button></div>
+    ${L.myTopics(user).length + user.interests.length ? '' : '<p class="small soft why" id="offWhy">Para seguir, toca al menos un tema.</p>'}`;
   A.topicsEdit = () => go('topics');
-  A.topicToggle = el => { const id = el.dataset.v; user.topics = user.topics.includes(id) ? user.topics.filter(x => x !== id) : user.topics.concat(id); save(); render(true); };
+  A.topicToggle = el => {
+    const id = el.dataset.v, on = !L.myTopics(user).includes(id);
+    user.topics = on ? user.topics.filter(x => x !== id).concat(id) : user.topics.filter(x => x !== id);
+    if (id === 'pets') user.petPick = on ? 1 : 0;
+    save(); render(true);
+  };
 
   /* ---------- Topics written for an interest (docs/lesson-generator.md) ----------
      The learner's interest is reported once; while a topic is being written home says so quietly, and when it is
@@ -1071,7 +1137,7 @@
     if (g.state === 'ready' && t && g.topic !== g.use && g.topic !== g.no && plan.n && plan.n <= t.sessions) {
       return `<div class="card warm" id="genCard"><h3>Tu clase de ${esc(t.name_es)} está lista</h3>
         <p class="soft">La escribimos a partir de lo que nos contaste. Empieza en tu próxima clase.</p>
-        <div class="stack"><button class="btn btn-primary full" data-a="genUse">Usar ${topicLabelPlain(t.id)}</button>
+        <div class="stack"><button class="btn btn-primary full" data-a="genUse"><span>Usar ${topicLabelPlain(t.id)}</span></button>
         <button class="btn btn-ghost full" data-a="genNo">Seguir como antes</button></div></div>`;
     }
     const row = /^row:/.test(g.key || '') && C.interests ? C.interests.rows.find(r => 'row:' + r.id === g.key) : null;
