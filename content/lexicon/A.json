@@ -1,0 +1,15 @@
+{
+  "format": 2,
+  "about": "Batch A (formula1, cars, soccer): respellings of words that other topics are likely to share. Same shape as content/say-lexicon.json, which always wins.",
+  "words": {
+    "talk": "tok", "fix": "fiks", "miss": "mis", "lose": "lus", "share": "sher", "ride": "raid",
+    "wash": "uash", "change": "cheinch", "paint": "peint", "player": "PLEI-er", "stadium": "STEI-di-am", "brand": "brand",
+    "traffic": "TRA-fik", "engine": "EN-yin", "truck": "trak", "trucks": "traks", "motorcycle": "MOU-ter-sai-kol", "motorcycles": "MOU-ter-sai-kols",
+    "bus": "bas", "computer": "kom-PIU-ter", "bar": "bar", "videos": "VI-di-ous", "tea": "tii", "snack": "snak",
+    "end": "end", "whole": "joul", "everything": "EV-ri-zing", "anymore": "e-ni-MOR", "than": "dan", "weeks": "uiiks",
+    "loud": "laud", "slow": "slou", "expensive": "ik-SPEN-siv", "comfortable": "KAMF-ter-bol", "beautiful": "BIU-ti-ful", "amazing": "a-MEI-sing",
+    "intense": "in-TENS", "close": "klous", "bored": "bord", "classic": "KLA-sik", "electric": "i-LEK-trik", "practice": "PRAK-tis",
+    "speed": "spiid", "sound": "saund", "final": "FAI-nal", "cup": "kap", "dream": "driim", "tire": "TAI-er",
+    "oil": "oil", "lap": "lap", "laps": "laps"
+  }
+}
