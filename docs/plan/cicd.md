@@ -77,9 +77,11 @@ To keep runs short and inside the plan's allowance:
 - A new push cancels the previous run of the same pull request.
 - The browser jobs run only on pull requests marked ready, not on drafts.
 
-GitHub's free plan includes a monthly Actions allowance for private repositories (stated by GitHub as 2,000
-minutes on one page and US$12 of compute on another). A ten-minute run fits about 200 times a month. If agents'
-pushes approach that, the fix is fewer redundant runs, not paying: paying is the owner's decision.
+GitHub's free plan includes US$12 of Actions compute a month for private repositories, about 2,000 minutes
+on a standard Linux runner at the listed rate
+([Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)). A ten-minute
+run fits about 200 times a month. If agents' pushes approach that, the fix is fewer redundant runs, not paying:
+paying is the owner's decision.
 
 ## 4. Preview and staging (D4)
 
@@ -161,7 +163,8 @@ Rules that keep this safe:
   manage only this project's two site stacks and resources named for this project, and able to create
   function roles only under a permissions boundary so that it cannot grant more than it has. This is the most
   powerful of the three roles; that is the reason it has one job and cannot be reached from a pull request.
-- Existing parameter values are reused on update, so the pipeline never reads the origin secret.
+- CloudFormation reuses a parameter's previous value on update when none is given, so the pipeline never
+  reads the origin secret.
 
 ## 7. What stays outside the pipeline
 
@@ -257,8 +260,9 @@ In order; each step is its own line and leaves the proof of concept deployable t
   repository on the free plan was not confirmed; the design does not depend on them. GitHub's documentation
   says required reviewers and wait timers are not available for private repositories on Free, Pro or Team
   ([deployments and environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)).
-- The price of GitHub Pro, and the exact Actions allowance.
-- The cost of CloudFront Functions and of the alarms was not looked up; both are expected to be cents.
+- The price of GitHub Pro.
+- CloudFront Functions are listed at US$0.10 per million invocations; the cost of the alarms was not looked
+  up. Both are expected to be cents.
 - That the function URL can stay protected by the shared origin header when the plugin arrives was reasoned,
   not tested. The alternative AWS offers (CloudFront signing requests to the function) requires every POST to
   carry a hash of its body, which our page can do and ChatGPT cannot
