@@ -24,6 +24,7 @@ const VARIANTS = [
   ['iphone-small--contraste-alto', devices['iPhone SE (3rd gen)'], 2, '?contraste=alto'],
   ['iphone-small--texto-200', devices['iPhone SE (3rd gen)'], 2, '?texto=200'],
   ['ipad-mini-landscape', devices['iPad Mini landscape'], 1, ''],
+  ['iphone-landscape', devices['iPhone 13 landscape'], 2, ''],
   ['reflow-320', { viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true }, 2, ''],
   ['desktop-1280-zoom-200', { viewport: { width: 640, height: 400 } }, 2, ''],
 ];

@@ -208,7 +208,7 @@ def home():
       <section aria-labelledby="pasa" class="stack">
         <h2 id="pasa">¿Te pasó?</h2>
         <div class="album" style="grid-template-columns:1fr">
-          <div class="slot big"><span class="shape">{icon("screen")}</span><b>Entendiste una frase de una serie sin subtítulos</b><span class="fine ink">Esta lámina te está esperando.</span><div class="btn-row"><a class="btn yellow sm" href="10-milestone.html">{icon("star")}Me pasó</a><a class="btn quiet" href="09-log.html">Ver mi álbum</a></div></div>
+          <div class="slot big"><span class="shape">{icon("screen")}</span><div class="txt"><b>Entendiste una frase de una serie sin subtítulos</b><span class="fine ink">Esta lámina te está esperando.</span><div class="btn-row"><a class="btn yellow sm" href="10-milestone.html">{icon("star")}Me pasó</a><a class="btn quiet" href="09-log.html">Ver mi álbum</a></div></div></div>
         </div>
       </section>
     </div>
@@ -249,15 +249,15 @@ def lesson_speak():
         <p class="gloss">Es de Chile.</p>
         <div style="display:flex;align-items:center;gap:.75rem"><button type="button" class="play sm" aria-label="Escuchar cómo suena">{icon("play")}</button><b>Escuchar cómo suena</b></div>
       </div>
-      <p class="pattern">En inglés siempre se dice quién: <s lang="en">Is from Chile</s> → <b lang="en">It is from Chile.</b></p>
     </div>
     <div class="speak">
-      <div class="heard" role="status"><p class="status ok">{icon("check")}Se entendió</p><p>Escuché:</p><p class="en" lang="en">It is from Chile.</p></div>
       <button type="button" class="mic" aria-label="Decirlo otra vez">{icon("mic")}</button>
       <p class="label">Toca para decirlo otra vez</p>
+      <div class="heard" role="status"><p class="status ok">{icon("check")}Se entendió</p><p>Escuché:</p><p class="en" lang="en">It is from Chile.</p></div>
       <button type="button" class="btn quiet">Prefiero no usar el micrófono: lo dije en voz alta</button>
     </div>
-  </div>""", f'<a class="btn primary block" href="07-lesson-end.html">Seguir {icon("arrow-right")}</a>', "speak-stage")
+  </div>
+  <p class="pattern">En inglés siempre se dice quién: <s lang="en">Is from Chile</s> → <b lang="en">It is from Chile.</b></p>""", f'<a class="btn primary block" href="07-lesson-end.html">Seguir {icon("arrow-right")}</a>', "speak-stage")
 
 
 def pl(en, es):
@@ -358,7 +358,7 @@ def log():
         {empty("Entendí una frase de una serie sin subtítulos", "screen")}
         {empty("Me reí con un chiste en inglés", "smile")}
         {empty("Hablé con alguien en inglés", "people")}
-        <li class="slot big"><span class="shape">{icon("sparkle")}</span><b>La lámina grande: entendí inglés sin darme cuenta</b><span class="fine ink">Para este día es todo lo demás.</span><div class="btn-row"><a class="btn secondary sm" href="10-milestone.html">Me pasó</a></div></li>
+        <li class="slot big"><span class="shape">{icon("sparkle")}</span><div class="txt"><b>La lámina grande: entendí inglés sin darme cuenta</b><span class="fine ink">Para este día es todo lo demás.</span><div class="btn-row"><a class="btn secondary sm" href="10-milestone.html">Me pasó</a></div></div></li>
       </ul>
     </section>
     <section class="col" aria-labelledby="sem">

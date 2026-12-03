@@ -320,19 +320,19 @@ def lesson_speak():
         <p class="gloss">Es de Chile.</p>
         <div class="phrase" style="border:0;padding:0"><button type="button" class="play sm" aria-label="Escuchar el modelo">{icon("play")}</button><span>Escuchar cómo suena</span></div>
       </div>
-      <p class="pattern">En inglés siempre se dice quién: <s lang="en">Is from Chile</s> → <b lang="en">It is from Chile.</b></p>
     </div>
     <div class="speak">
+      <button type="button" class="mic" aria-label="Decirlo otra vez">{icon("mic")}</button>
+      <p class="label">Toca para decirlo otra vez</p>
       <div class="heard" role="status">
         <p class="status ok">{icon("check")}Se entendió</p>
         <p>Escuché:</p>
         <p class="en" lang="en">It is from Chile.</p>
       </div>
-      <button type="button" class="mic" aria-label="Decirlo otra vez">{icon("mic")}</button>
-      <p class="label">Toca para decirlo otra vez</p>
       <button type="button" class="btn quiet">Prefiero no usar el micrófono: lo dije en voz alta</button>
     </div>
-  </div>""", f'<a class="btn primary block" href="07-lesson-end.html">Seguir {icon("arrow-right")}</a>')
+  </div>
+  <p class="pattern">En inglés siempre se dice quién: <s lang="en">Is from Chile</s> → <b lang="en">It is from Chile.</b></p>""", f'<a class="btn primary block" href="07-lesson-end.html">Seguir {icon("arrow-right")}</a>')
 
 
 def phrase(en, es):
@@ -527,7 +527,7 @@ def progress():
   <div class="cols">
     <div class="main-col">
       <div class="tiles">
-        <a class="tile wide top" href="09-log.html" style="text-decoration:none"><span class="num">2</span><span class="what">momentos vividos</span><span class="fine">El último: escuchaste <i lang="en">kitchen</i> en una canción y supiste qué era.</span></a>
+        <a class="tile wide lead" href="09-log.html" style="text-decoration:none"><span class="num">2</span><span class="what">momentos vividos</span><span class="fine">El último: escuchaste <i lang="en">kitchen</i> en una canción y supiste qué era.</span></a>
         <div class="tile"><span class="num">8</span><span class="what">frases que ya son tuyas</span><span class="fine">Las dijiste en voz alta y las recordaste días después.</span></div>
         <div class="tile"><span class="num">9 <small>de 12</small></span><span class="what">frases entendidas al oído</span>
           <div class="meter" role="img" aria-label="9 de 12"><i style="width:75%"></i></div><span class="fine">Prueba del día 1. La próxima es en la clase 6.</span></div>

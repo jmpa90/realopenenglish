@@ -318,7 +318,7 @@ def log():
   <span class="daysep">Sábado 28</span>
   {site('<ul class="checks">' + entry("notebook", "Clase 1: quién eres", 'Tu primera frase: <span lang="en">I\'m Carolina.</span>') + "</ul>", "card", True)}"""
     comp = f'<a class="btn primary block" href="04-home.html">{icon("plus")}Anotar algo de hoy</a>'
-    return app("09-log", "Diario", "4 de 7 días con inglés esta semana", thread, comp, week_context(WK_AFTER, "<b>4 de 7 días con inglés.</b> Dos momentos vividos."), top=diary_seg("log"))
+    return app("09-log", "Diario", "4 de 7 días con inglés", thread, comp, week_context(WK_AFTER, "<b>4 de 7 días con inglés.</b> Dos momentos vividos."), top=diary_seg("log"))
 
 
 def milestone():
