@@ -1,0 +1,7 @@
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "classes"
+      description: "Read the learner's next spoken class and save its note, contact log and recorded moments"
+      transport: "streamable_http"
+      url: "https://tu-ingles.example/mcp"

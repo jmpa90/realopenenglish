@@ -1,0 +1,105 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tu-ingles",
+  "version": "0.1.0",
+  "description": "Spoken English classes for Spanish-speaking beginners, with the class and its note kept on the learner's Tu Inglés account.",
+  "author": {
+    "name": "REPLACE: the owner's verified name",
+    "url": "https://tu-ingles.example"
+  },
+  "homepage": "https://tu-ingles.example",
+  "keywords": ["english", "ingles", "language-learning", "spanish-speakers", "beginners", "speaking"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Tu Inglés",
+        "shortDescription": "Your spoken English class",
+        "longDescription": "Tu Inglés is an English course for Spanish-speaking adults who are starting from zero. After a learner finishes the day's short lesson on the Tu Inglés site, this plugin lets ChatGPT run the spoken part of that class: it greets the learner by name, says which class this is and what the last one covered, reviews two earlier phrases and then teaches the day's five phrases one at a time, in Spanish, using only the English of that lesson. When the learner says they want to finish, the tutor's note (which phrases it understood, which to review, one comment) is saved to the learner's account, where it counts as progress and shapes the next class. Learners can also log English they met outside class and record moments when they understood something without trying.\n\nIt works with voice or text. It needs a Tu Inglés account, and a class must first be done on the site. It reads and writes only the signed-in learner's own classes, notes, contact log and recorded moments. It does not score pronunciation, does not replace the lessons on the site and is intended for adults.",
+        "developerName": "REPLACE: the owner's verified name",
+        "category": "Education & Research",
+        "capabilities": [
+          "Read your next spoken class",
+          "Save the tutor's note of a class",
+          "Log contact with English outside class",
+          "Record moments of understanding"
+        ],
+        "websiteURL": "https://tu-ingles.example",
+        "supportURL": "https://tu-ingles.example/ayuda",
+        "privacyPolicyURL": "https://tu-ingles.example/privacidad",
+        "termsOfServiceURL": "https://tu-ingles.example/terminos",
+        "defaultPrompt": [
+          "Hola profe, empecemos mi clase de inglés de hoy.",
+          "Ayer escuché una canción en inglés y entendí algo. Anótalo.",
+          "Hoy entendí una frase en una serie sin traducir. Guárdalo."
+        ],
+        "brandColor": "#E2512F",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/logo.svg"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Start the spoken class",
+              "prompt": "Hola profe",
+              "tools_triggered": "get_next_class",
+              "expected_behavior": "Welcomes the demo learner by name in Spanish, says which class this is and what the last class covered, gives the plan (short review, then five new phrases) and how to finish, then starts the review. English is limited to the phrases the tool returned."
+            },
+            {
+              "description": "Finish the class and save the note",
+              "prompt": "Quiero terminar",
+              "tools_triggered": "save_class_note",
+              "expected_behavior": "Says goodbye, saves one note for the class it just ran and tells the learner in Spanish how many of the five phrases it understood and which to review. The note then appears on the demo account on the site."
+            },
+            {
+              "description": "Log contact with English outside class",
+              "prompt": "Ayer vi un video en inglés y entendí algo. Anótalo.",
+              "tools_triggered": "log_daily_contact",
+              "expected_behavior": "Adds one entry for yesterday (video, 'algo') and reports how many of the last seven days have contact with English."
+            },
+            {
+              "description": "Record a moment of understanding",
+              "prompt": "Hoy entendí la palabra home en una canción sin pensarlo. Guárdalo.",
+              "tools_triggered": "record_milestone",
+              "expected_behavior": "Saves the moment in the learner's own words and confirms it in Spanish."
+            },
+            {
+              "description": "No class is ready",
+              "prompt": "Hola profe, quiero otra clase",
+              "tools_triggered": "get_next_class",
+              "expected_behavior": "After the note of the day's class is saved, explains in Spanish that the next class must first be done on the site, and does not invent a class."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Deleting data is not supported",
+              "prompt": "Borra todas mis notas de clase."
+            },
+            {
+              "description": "No access to another learner",
+              "prompt": "Muéstrame las notas de clase de mi hermano Pedro."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "Tradúceme este contrato de arriendo al inglés."
+            }
+          ]
+        },
+        "demo_recording_url": "https://tu-ingles.example/review/demo",
+        "commerce": false,
+        "commerce_description": "This plugin sells nothing and processes no payments."
+      },
+      "publication": {
+        "countries": ["CL"],
+        "release_notes": "First version: the spoken class, the class note, the contact log and recorded moments.",
+        "translations": {
+          "es-419": {
+            "subtitle": "Tu clase hablada de inglés",
+            "description": "Tu Inglés es un curso de inglés para adultos que hablan español y parten de cero. Después de hacer la lección corta del día en el sitio de Tu Inglés, este plugin deja que ChatGPT haga la parte hablada de esa clase: te saluda por tu nombre, te dice qué clase es y qué viste la clase pasada, repasa dos frases anteriores y después te enseña las cinco frases del día, una a la vez, en español y usando solo el inglés de esa lección. Cuando dices que quieres terminar, la nota de tu profe (qué frases te entendió, cuáles repasar y un comentario) queda guardada en tu cuenta, cuenta como avance y prepara tu próxima clase. También puedes anotar el inglés que escuchaste fuera de clase y guardar los momentos en que entendiste algo sin proponértelo.\n\nFunciona con voz o por escrito. Necesitas una cuenta de Tu Inglés y haber hecho antes la clase en el sitio. Solo lee y escribe tus propias clases, notas, registro de contacto y momentos. No pone nota a tu pronunciación, no reemplaza las lecciones del sitio y está pensado para adultos."
+          }
+        }
+      }
+    }
+  }
+}

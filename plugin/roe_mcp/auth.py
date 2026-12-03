@@ -6,8 +6,8 @@ list. Nothing issues them in production yet: the authorization server in front o
 future work (docs/plugin/findings.md, section 3). `mint_access_token` is what it would do; tests and local
 runs use it.
 """
-import importlib.util
 import time
+import types
 from pathlib import Path
 
 from mcp.server.auth.middleware.auth_context import get_access_token
@@ -18,10 +18,10 @@ from .classes import ClassError
 SCOPE = "classes"
 ACCESS_TTL = 3600
 
-_spec = importlib.util.spec_from_file_location(
-    "roe_site_backend", Path(__file__).resolve().parents[2] / "backend" / "app.py")
-site_backend = importlib.util.module_from_spec(_spec)   # the site's backend: one token scheme, not two
-_spec.loader.exec_module(site_backend)
+_path = Path(__file__).resolve().parents[2] / "backend" / "app.py"
+site_backend = types.ModuleType("roe_site_backend")   # the site's backend: one token scheme, not two
+site_backend.__file__ = str(_path)
+exec(compile(_path.read_text(encoding="utf-8"), str(_path), "exec"), site_backend.__dict__)   # writes no .pyc
 
 
 def mint_access_token(account_id, key, resource, scopes=(SCOPE,), ttl=ACCESS_TTL):
