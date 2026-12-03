@@ -1,14 +1,13 @@
 # Independent review of the three directions and the blend
 
-Reviewer: a second model that did not author the mock-ups. I opened the screenshots and checked them against
-`docs/north-star.md`, `docs/content-plan.md` and `docs/debate/two-learners.md`. Paths are relative to `design/`.
+Second model, not the author. Checked against `docs/north-star.md`, `docs/content-plan.md` and
+`docs/debate/two-learners.md`. Paths are relative to `design/`.
 
 ## Verdict
 
-The craft is high and the three directions really are different. Even so, **no direction draws the lesson the content
+Strong craft, genuinely different directions, but **no direction draws the lesson the content
 plan describes**, and all three break the plan's avatar rules. The blend is the right base, but it needs the fixes
-below before the owner chooses from pictures. If he doesn't get them, he will be choosing between visual styles of a
-lesson that will not be built.
+below before the owner chooses from pictures. Otherwise he chooses styles for a lesson that will not be built.
 
 ## 1. Against the two users, by view
 
@@ -18,26 +17,24 @@ lesson that will not be built.
   speaking without ever seeing the microphone.
 - *Him.* The home page is 3.2 screens long (`screens/a/04-home--iphone-small.png`), and "Me pasó" is on screen two.
   Unselected chips have thin tan outlines (edge `#877D66`, 3.6:1) and read as labels, not buttons.
-- *Him.* "Yo" has a second tab row ("Mi avatar / Lo que sé de ti", `screens/a/12-avatar--iphone-small.png`),
-  so the navigation has two levels.
+- *Him.* "Yo" adds a second tab row (`screens/a/12-avatar--iphone-small.png`).
 - *Her.* It is slow. The lesson end runs 3.5 screens with eight actions (`screens/a/07-lesson-end--iphone-small.png`).
   The filled red button there is "Abrir ChatGPT", which is step 2 of 3.
-- *Her.* It is the most adult and private of the three. That counts in its favour.
+- *Her.* The most adult and private of the three.
 
 **B · Conversa**
-- *Him.* The thread promises a conversation the site cannot hold. "Dime qué significa" (05) is really a quiz.
+- *Him.* The thread promises a conversation the site cannot hold; "Dime qué significa" (05) is a quiz.
 - *Him.* The note-paste field sits directly on top of the tab bar (`screens/b/08-tutor-note--iphone-small.png`, bottom),
   so a mis-tap is likely.
-- *Him.* The composer always sits in the same place but holds different buttons at each step, so he has to re-read
-  it every time.
+- *Him.* The composer stays put but changes buttons every step, so he re-reads it each time.
 - *Her.* "Hola, Carolina. Ayer dijiste esto:" with her own voice note (04) is the strongest proof in the set that
   this is not the academy.
-- *Her.* The avatar next to every bubble she sends gets in the way inside a lesson.
+- *Her.* The avatar beside every bubble clutters the lesson.
 
 **C · Álbum**
 - *Him.* It has the biggest targets. But the starburst reading "¡Ya entendí!" (`screens/c/10-milestone--iphone-small.png`),
   "23 de 56 láminas" (12) and "¡Hola, Carolina!" are what will make him close the tab.
-- *Her.* It looks like the apps she already dropped, and the count of láminas reads as a collection to complete.
+- *Her.* It looks like the apps she already dropped.
 - *Both.* The home page is dense, and "Conver-sación" is hyphenated inside a chip at default size
   (`screens/c/04-home--iphone-small.png`).
 
@@ -62,10 +59,8 @@ lesson that will not be built.
 | Hand-off | Present. The blend's single button (`screens/r/r4-handoff--iphone-small.png`) is the best version. |
 | Pasting the tutor's note | Drawn, but in the wrong format. The plan's `NOTA DE CLASE` uses phrase numbers and appears as "Tu profe te entendió 3 de 4 frases" plus "con profe". The mock note invents "Frase nueva tuya: My mum makes the best cazuela", a third-person *-s* sentence the plan forbids, which nobody authored. |
 
-Smaller points:
-- "favourite" and "mum" contradict the general-American target.
-- The README says the hand-off comes after lesson 3 and cites the debate papers. Content plan §6 now offers it from
-  session 1.
+Also: "favourite" and "mum" contradict the general-American target, and the README's "hand-off after lesson 3" predates
+content plan §6 (from session 1).
 
 ## 3. Hierarchy and legibility
 
@@ -78,10 +73,9 @@ Smaller points:
   - A breaks "suen / a" mid-word, and the microphone ends up 2.5 screens down
     (`screens/a/06-lesson-speak--iphone-small--texto-200.png`).
   - B's header wraps to three lines.
-  - A's home is 15.7 screens long (`screens/a/04-home--iphone-small--texto-200.png`).
-- **The blend was never rendered at large text.**
+- **The blend was never rendered at large text.** A's home is the longest view.
 - **The "Recomendación" banner** costs about 60 px on every `r/` screenshot. Remove it before the owner looks.
-- **Contrast** passes on paper. In practice the issue is A's faint control borders, not its text.
+- **Contrast** passes; A's faint control borders are the practical issue.
 
 ## 4. Tablet and desktop
 
@@ -89,15 +83,14 @@ Smaller points:
   - A: index, column and margin.
   - B: three panes.
   - C: a rail and spreads.
-- iPad portrait is a centred phone column in all three, which is acceptable.
+- iPad portrait is a centred phone column everywhere: acceptable.
 - B's lesson on desktop is a stretched phone with a 470 px "Seguir" (`screens/b/06-lesson-speak--desktop-1280.png`).
 - At 1280 × 800, B's home puts "Empezar la clase" below the fold.
-- No direction gives keyboard affordances: Space to record, Enter to continue.
-- No direction designs for desktop browsers without speech recognition (Firefox, Linux).
+- None has keyboard shortcuts (Space to record, Enter to continue) or a desktop state without recognition (Firefox, Linux).
 
 ## 5. Avatar and keepsakes
 
-- C matches the art exactly. A's ex libris frame makes the same art feel adult. B shrinks it to a chat badge.
+- C matches the art; A's ex libris frame makes it feel adult; B shrinks it to a badge.
 - All three break content plan §10 ("never announced; no greyed-out items, countdowns"):
   - "Lo próximo para Luna" and "Con esta clase llegan…" on home;
   - padlocked "Audífonos" in the item grid;
@@ -105,7 +98,7 @@ Smaller points:
   - the avatar inside the lesson (B's bubbles, and the blend's "Tu voz" card).
 - The mock pairs a cat in a chef's hat and bow tie with a profile that says her real cat is called Luna. Is Luna her
   pet or her avatar?
-- For him, the default outfit matters more than the style. Show him a plain dog or owl, not a crown or party hat.
+- For him the outfit matters more than the style: show a plain dog or owl, not a crown.
 
 ## 6. Missing for a build
 
@@ -114,22 +107,14 @@ None of these are drawn:
 - the first-run home: day 1, no "ayer dijiste";
 - the home for someone returning after weeks away;
 - a learner set up the way he would be (large text, Spanish always shown, self-report as default);
-- the microphone permission prompt, and what happens after it is denied;
-- unsupported recognition (Chrome on iPhone, in-app browsers from messaging apps);
-- no en-US voice on the device;
-- offline, loading and error states;
-- a paste that fails, or a paste of the wrong text;
-- an empty diary;
-- a "día sin clase" card with three recalls;
-- the "Mis frases" page;
-- checkpoint screens;
-- long Spanish slot values and long names;
+- microphone permission and denial; unsupported recognition (Chrome on iPhone, in-app browsers); no en-US voice;
+- offline, loading, error, a failed or wrong paste, an empty diary;
+- the "día sin clase" card, "Mis frases", checkpoints, long Spanish values and names;
 - a visible "your progress is private" switch, which matters to her.
 
 ## 7. The recommendation
 
-The blend is coherent. Its borrowings are interaction patterns, not styling, so A's calm survives. I support it, with
-four corrections:
+Coherent: the borrowings are interactions, not styling, so A's calm survives. I support it with four corrections:
 - Add a fifth borrowing: B's home opener, where yesterday's own recording opens the day.
 - Empty slots in the plan's order, with time hints. "No tienen orden" in `r2` contradicts the north star's ladder.
 - Capture in one tap, with words optional. `r3` makes dictation step 1 of 3.
@@ -154,10 +139,7 @@ Without these corrections it keeps A's length and A's announced keepsakes.
 
 ## Only the owner or the learners can answer
 
-- **Him:** "tú" or "usted"? Does he want an animal at all (test 4 in the content plan)? At his text size, does he find
-  the microphone without help?
+- **Him:** "tú" or "usted"? An animal at all (content plan test 4)? Does he find the microphone at his text size?
 - **Her:** shown A's home and B's home side by side, which one does she trust?
-- **Both:** which phone and browser do they use? Do they arrive through a messaging app's browser? Is the ChatGPT app
-  installed, and have they used its voice?
-- **Owner:** are moments ordered or unordered? How is "why it's free" worded? Will either learner ever use a PC, and
-  how much should desktop and Linux weigh before the phone is right?
+- **Both:** which phone and browser? Arriving through a messaging app? ChatGPT app installed, voice used?
+- **Owner:** moments ordered or not? The "why free" wording? How much should desktop and Linux weigh before the phone is right?
