@@ -223,12 +223,12 @@
 
   /* ---------- First run: name, the doors, a short calibration, "cuéntame de ti" ---------- */
   let ob = null;
-  const obSteps = () => (ob.v1 ? ['v1'] : []).concat(['name', 'door', 'audio', 'text', 'mic', 'g', 'about', 'topics', 'why']);
+  const obSteps = () => (ob.v1 ? ['v1'] : []).concat(['name', 'door', 'audio', 'text', 'mic', 'g', 'about', 'topics', 'animal', 'why']);
   function startOnboarding(from) {
     const d = L.doorDefaults('');
     ob = { step: 0, v1: !!from, name: from ? from.name : (account && account.display_name) || '', door: from ? from.door : '',
       about: from ? from.about : '', topics: [], interests: [], unmatched: false, picker: false, matchedFor: null,
-      slow: d.slow, norm: d.norm, big: 0, mode: 'said', played: false, mic: null, g: '' };
+      slow: d.slow, norm: d.norm, big: 0, mode: 'said', played: false, mic: null, g: '', animal: '' };
     go('onb');
   }
   const obOk = () => ({ name: ob.name.trim().length > 0, door: !!ob.door, g: !!ob.g, about: ob.about.trim().length >= 3,
@@ -285,6 +285,8 @@
         ${pronto ? '<div class="notice small">Los temas marcados «pronto» todavía se están escribiendo. Mientras llegan, tus clases usan otro de tus temas.</div>' : ''}
         ${ob.picker ? topicChips(ob.topics, 'obToggle') : '<p><button class="btn btn-ghost btn-sm" data-a="obPicker">Elegir otros temas</button></p>'}`;
     },
+    animal: () => `<h2 class="q">Elige un animal que te acompañe</h2>${ANIMAL_ASK}${animalGrid('obAnimal', ob.animal)}
+      <p><button class="link" data-a="obNoAnimal">Prefiero no elegir ahora</button></p>`,
     why: () => `<h2 class="q">Una cosa importante, ${esc(ob.name.trim())}</h2>
       <div class="card warm"><p><b>Esta página y tu profe ayudan, pero no bastan. Lo que más cambia es oír un poco de inglés cada día.</b></p>
       <p>Por eso te vamos a pedir cinco minutos de inglés al día: una canción, un video de tu tema, un juego. Lo anotas aquí con dos toques.</p></div>
@@ -308,6 +310,8 @@
   I.obAbout = el => { ob.about = el.value; $('obNext').disabled = !obOk(); };
   A.obDoor = el => { ob.door = el.dataset.v; render(true); };
   A.obG = el => { ob.g = el.dataset.v; render(true); };
+  A.obAnimal = el => { ob.animal = ob.animal === el.dataset.v ? '' : el.dataset.v; render(true); };
+  A.obNoAnimal = () => { ob.animal = ''; ob.step++; go('onb'); };
   A.obBack = () => { if (ob.step === 0) { if (account || ob.v1) return; GUEST = false; ob = null; go('landing'); } else { ob.step--; go('onb'); } };
   A.obNext = () => {
     if (!obOk()) return;
@@ -341,6 +345,7 @@
     p.topics = ob.topics.slice(); p.interests = ob.interests.slice();
     p.set = Object.assign(L.doorDefaults(ob.door), { slow: ob.slow, norm: ob.norm, big: ob.big, mode: ob.mode, g: ob.g });
     p.whyAt = today();
+    p.avatar = { b: ob.animal, w: {} };   // '' when skipped: asked once, changed under "Sobre mí"
     user = p; ob = null; relearn(); save(); startApp();
   }
 
@@ -407,10 +412,71 @@
     if (c.self) { const how = C.handoff.self_report.how.find(h => h.id === c.self.how); return how ? how.last : ''; }
     return '';
   }
-  /* A place for the avatar keepsakes (plan, section 10; art and manifest live on the assets/avatars branch).
-     Called when something an item marks has just happened: 'lessons' N, 'checkpoint' N, 'chatgpt_note',
-     'milestone' id, 'streak' N. Nothing is drawn tonight. */
-  function keepsake(kind, value) { return ''; }
+  /* ---------- The companion animal and its keepsakes (plan, section 10; docs/avatars.md) ----------
+     An item is a keepsake of something the learner lived, shown with what it remembers. Nothing is announced
+     before it happens, nothing is locked or counted, and no animal appears inside a lesson. */
+  const AV = 'assets/avatars/';
+  const myAnimal = () => (user && user.avatar && L.animalById(user.avatar.b)) || null;
+  // The picture: same-size layers, with one label for all of them. only: the animal with a single keepsake.
+  function avatarPic(base, cls, only, forUser) {
+    const u = forUser === null ? null : user;
+    return `<span class="av ${cls || ''}" role="img" aria-label="${esc(L.avatarLabel(u, base, only))}">${L.avatarLayers(u, base, only).map(f => `<img src="${AV}${f}" alt="" width="240" height="240" decoding="async">`).join('')}</span>`;
+  }
+  const animalGrid = (act, cur) => `<div class="animals">${L.ANIMALS.map(a => `<button class="animal ${cur === a.id ? 'sel' : ''}" data-a="${act}" data-v="${a.id}" aria-pressed="${cur === a.id}">
+    ${avatarPic(a.id, '', null, null)}<span>${cur === a.id ? '✓ ' : ''}${esc(a.name)}</span></button>`).join('')}</div>`;
+  const evOf = (kind, value) => (kind === 'milestone' ? 'ms:' + value : kind === 'checkpoint' ? 'cp:' + value : kind === 'chatgpt_note' ? 'tutor' : '');
+  // Something a keepsake remembers has just happened: the animal puts it on. Nothing is said here.
+  function gained(kind, value) {
+    const k = L.KEEPSAKES.find(x => x.ev === evOf(kind, value));
+    if (k && myAnimal()) user.avatar.w[k.slot] = k.item;
+  }
+  // The keepsake of something lived, as a quiet line the learner can tap to see the memory. '' when there is none.
+  function keepsake(kind, value, lead) {
+    const a = myAnimal(), ev = evOf(kind, value), k = a && L.KEEPSAKES.find(x => x.ev === ev);
+    if (!k || !L.livedAt(user, ev)) return '';
+    return `${lead ? `<p class="small soft kp-lead">${esc(lead)}</p>` : ''}<button class="kp" data-a="mem" data-v="${ev}">${avatarPic(a.id, 'sm', k)}<span><b>${esc(k.name)}</b><small>${esc(k.mem)}</small></span></button>`;
+  }
+  A.mem = el => go('recuerdos', { mem: el.dataset.v || '', memBack: NAV.some(n => n[0] === ui.view) ? ui.view : ui.memBack || 'hoy' });
+  A.memOpen = el => { ui.mem = ui.mem === el.dataset.v ? '' : el.dataset.v; render(true); };
+  A.memWear = el => {
+    const k = L.KEEPSAKES.find(x => x.ev === el.dataset.v);
+    if (!k || !myAnimal()) return;
+    user.avatar.w[k.slot] = L.wornItems(user)[k.slot] === k.item ? '' : k.item;
+    save(); render(true);
+  };
+  views.recuerdos = () => {
+    const a = myAnimal(), back = `<p style="margin-top:1rem"><button class="btn btn-ghost full" data-a="tab" data-v="${ui.memBack || 'hoy'}">Volver</button></p>`;
+    if (!a) return `<h2 class="q">Mi animal</h2><div class="card"><p class="soft">No tienes un animal elegido.</p><button class="btn btn-ghost full" data-a="animalEdit">Elegir un animal</button></div>${back}`;
+    const has = L.keepsakesOf(user).reverse(), worn = L.wornItems(user);
+    return `<h2 class="q">Mi animal</h2>
+      <div class="card center">${avatarPic(a.id, 'big')}<p><b>${esc(a.name)}</b></p>
+        ${has.length ? '<p class="small soft">Lo que lleva son recuerdos de cosas que ya viviste con tu inglés.</p>' : ''}</div>
+      ${has.length ? `<div class="card" id="memories"><h3>Sus recuerdos</h3><p class="small soft">Toca uno para ver de qué es.</p>
+        ${has.map(k => { const open = ui.mem === k.ev, on = worn[k.slot] === k.item; return `<div class="mem ${open ? 'open' : ''}">
+          <button class="kp" data-a="memOpen" data-v="${k.ev}" aria-expanded="${open}">${avatarPic(a.id, 'sm', k)}<span><b>${esc(k.name)}</b><small>${esc(k.mem)}</small></span></button>
+          ${open ? `<div class="mem-more"><p>Fue el ${L.niceDay(k.d)}.${k.w ? ` Anotaste: «${esc(k.w)}»` : ''}</p>
+            <p class="small soft">${on ? 'Tu animal lleva puesto este recuerdo.' : 'Tu animal no lleva puesto este recuerdo.'}</p>
+            <button class="btn btn-ghost btn-sm" data-a="memWear" data-v="${k.ev}">${on ? 'Quitárselo' : 'Ponérselo'}</button></div>` : ''}</div>`; }).join('')}</div>` : ''}
+      <p><button class="btn btn-ghost full" data-a="animalEdit">Cambiar de animal</button></p>${back}`;
+  };
+  /* Choosing the animal: once in the first run, once on the home screen for a profile from before the animals,
+     and under "Sobre mí" whenever the learner wants. Always skippable. */
+  const ANIMAL_ASK = '<p class="soft">Va contigo en esta página. Con el tiempo guarda recuerdos de lo que vas viviendo en inglés.</p>';
+  function setAnimal(id) {
+    user.avatar = { b: L.animalById(id) ? id : '', w: (user.avatar && user.avatar.w) || {} };
+    save();
+  }
+  views.animal = () => `<h2 class="q">Elige un animal que te acompañe</h2>${ANIMAL_ASK}${animalGrid('animalSet', user.avatar ? user.avatar.b : '')}
+    <div class="nav-row"><button class="btn btn-ghost" data-a="tab" data-v="${ui.memBack || 'yo'}">Volver</button>
+    ${myAnimal() ? '<button class="link" data-a="animalSet" data-v="">Prefiero no tener animal</button>' : ''}</div>`;
+  A.animalEdit = () => go('animal', { memBack: NAV.some(n => n[0] === ui.view) ? ui.view : ui.memBack || 'yo' });
+  A.animalSet = el => { setAnimal(el.dataset.v); go(ui.memBack || 'yo'); };
+  A.animalHome = el => { setAnimal(el.dataset.v); render(true); };
+  function animalCard() {   // a profile from before the animals: one small question, once
+    if (user.avatar) return '';
+    return `<div class="card" id="animalCard"><h3>¿Quieres un animal que te acompañe?</h3>${ANIMAL_ASK}
+      <div class="opts2"><button class="btn btn-ghost" data-a="animalHome" data-v="">Ahora no</button><button class="btn btn-dark" data-a="animalEdit">Elegir un animal</button></div></div>`;
+  }
 
   function handoffCard(ci) {
     const c = user.classes[ci], info = classInfo(ci);
@@ -420,7 +486,8 @@
       return `<div class="card quiet" id="handoffDone"><h3>Tu clase con tu profe</h3>
         <p>${c.note ? 'Guardé tu nota. ' + esc(noteLine(c)) : 'Anotado. ' + esc(noteLine(c))}</p>
         ${c.note && c.note.comment ? `<p>«${esc(c.note.comment)}»</p>` : ''}${hard ? `<p class="small">La que más te costó: <b>${esc(hard.en)}</b>. Va a volver en tu próximo repaso.</p>` : ''}
-        ${c.note && c.note.review.length ? '<p class="small">Las frases por repasar van a volver al comienzo de tu próxima clase.</p>' : ''}${keepsake('chatgpt_note')}</div>`;
+        ${c.note && c.note.review.length ? '<p class="small">Las frases por repasar van a volver al comienzo de tu próxima clase.</p>' : ''}
+        ${user.classes.findIndex(x => x.note || x.self) === ci ? `<div class="keepsake">${keepsake('chatgpt_note', null, 'Tu animal guarda un recuerdo de esta clase:')}</div>` : ''}</div>`;
     }
     const h = buildFor(ci), url = C.handoff.url + encodeURIComponent(h.text);
     const first = !user.classes.some(x => x.note || x.self);
@@ -484,7 +551,7 @@
     delete c.w; ui.two = null; ui.noteMsg = ''; ui.noted = ci;
     // What the tutor did not understand, or the learner found hard, is due again at once.
     markedForReview(ci).marked.forEach(p => L.recallResult(user, p.key, false, today()));
-    keepsake('chatgpt_note');
+    if (user.classes.findIndex(x => x.note || x.self) === ci) gained('chatgpt_note');
     save(); render(true);
   }
 
@@ -532,7 +599,7 @@
     if (user.ms[id]) return false;
     user.ms[id] = { d: today() };
     if (where) user.ms[id].w = L.cleanValue(where, 80);
-    keepsake('milestone', id);
+    gained('milestone', id);
     save();
     return true;
   }
@@ -542,7 +609,7 @@
       ${got.w ? `<p>${esc(got.w)}</p>` : `<p class="small">¿Dónde fue? Si quieres, cuéntalo para acordarte después.</p>
         <div class="row"><input class="field grow" id="msWhere" maxlength="80" placeholder="Por ejemplo: en una canción en la radio">
         ${SR ? '<button class="btn btn-ghost btn-sm" data-a="msDictate">🎤</button>' : ''}<button class="btn btn-ghost btn-sm" data-a="msWhere" data-v="${id}">Guardar</button></div>`}
-      <div class="keepsake">${keepsake('milestone', id)}</div></div>`;
+      <div class="keepsake">${keepsake('milestone', id, 'Tu animal guarda un recuerdo de este día:')}</div></div>`;
   };
   A.ms = el => { recordMilestone(el.dataset.v); ui.msJust = el.dataset.v; ui.msMore = false; render(true); };
   A.msMore = () => { ui.msMore = !ui.msMore; render(true); };
@@ -648,7 +715,9 @@
     const h = new Date().getHours(), last = user.classes.length - 1, c = last >= 0 ? user.classes[last] : null;
     const pending = c && !c.note && !c.self;
     const when = user.when && user.when.split('|')[0] >= today() ? user.when.split('|') : null;
-    return `<h2 class="q">${h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches'}, ${esc(user.name)}</h2>
+    const a = myAnimal();
+    return `<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver sus recuerdos.">${avatarPic(a.id, 'md')}</button>` : ''}
+      <h2 class="q">${h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches'}, ${esc(user.name)}</h2></div>
       ${ui.flash ? `<div class="notice">${ui.flash}</div>` : ''}
       ${user.set.g ? '' : `<div class="card warm" id="askG"><h3>Una pregunta antes de seguir</h3><p><b>¿Cómo prefieres que te hablemos?</b></p>
         <p class="small soft">Es para escribir bien tus frases en español: «cansada» o «cansado». Puedes cambiarlo en «Sobre mí».</p>${pick('setG', L.LEARNER_G, '')}</div>`}
@@ -657,7 +726,7 @@
       ${classCard()}
       ${pending && !c.w ? `<div class="card dark"><h3>🗣️ Practica tu clase ${L.lessonParts(c.lesson).n} con tu profe</h3><p class="soft">Una clase hablada con tu propio ChatGPT, con tus frases. Es opcional.</p>
         <button class="btn btn-primary full" data-a="openClass" data-v="${last}">Ver cómo</button></div>` : ''}
-      ${sayCard()}${recallCard()}${logCard()}${momentsCard()}`;
+      ${sayCard()}${recallCard()}${animalCard()}${logCard()}${momentsCard()}`;
   };
   A.openClass = el => go('class', { ci: +el.dataset.v, fresh: false });
   A.dropLesson = () => { writeLocal(LKEY, null); render(true); };
@@ -676,11 +745,12 @@
   views.avance = () => {
     const done = L.doneSessions(user), plan = L.planNext(user, C.cat, C.index);
     const cps = Object.keys(user.cp).sort((a, b) => a - b);
-    return `<h2 class="q">Mi avance</h2>
-      <div class="card"><h3>Tus momentos</h3><p class="small soft">La meta es el día en que entiendas inglés sin proponértelo. Estos son los pasos que llevan ahí.</p>
+    const a = myAnimal();
+    return `<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver sus recuerdos.">${avatarPic(a.id, 'md')}</button>` : ''}<h2 class="q">Mi avance</h2></div>
+      <div class="card" id="moments"><h3>Tus momentos</h3><p class="small soft">La meta es el día en que entiendas inglés sin proponértelo. Estos son los pasos que llevan ahí.</p>
         ${L.MILESTONES.map((m, i) => { const got = user.ms[m.id]; return `<div class="rung ${got ? 'got' : ''}"><div class="n">${got ? '✓' : i + 1}</div><div class="grow"><b>${esc(m.name)}</b>
           ${got ? `<div class="small soft">${L.niceDay(got.d)}${got.w ? ' · ' + esc(got.w) : ''}</div><div class="keepsake">${keepsake('milestone', m.id)}</div>`
-          : `${m.hint ? `<div class="small soft">${esc(m.hint)}</div>` : ''}<button class="btn btn-ghost btn-sm" style="margin-top:.4rem" data-a="ms" data-v="${m.id}">Me pasó</button>`}</div></div>`; }).join('')}</div>
+          : `${m.hint ? `<div class="small soft">${esc(m.hint)}</div>` : ''}<div><button class="btn btn-ghost btn-sm" style="margin-top:.4rem" data-a="ms" data-v="${m.id}">Me pasó</button></div>`}</div></div>`; }).join('')}</div>
       ${ui.msJust && user.ms[ui.msJust] ? msCard(ui.msJust) : ''}
       <div class="card" id="progress"><h3>Lo que ya sabes</h3><p class="small soft">Tus días con inglés esta semana</p>${weekStrip()}
         <p>Frases que recordaste después de siete días o más: <b>${L.recalled7(user)}</b></p>
@@ -694,7 +764,8 @@
       <div class="card"><h3>Tu bitácora</h3>${user.classes.length ? user.classes.map((c, ci) => ({ c, ci })).reverse().map(({ c, ci }) => { const p = L.lessonParts(c.lesson); return `<div class="rung"><div class="grow">
           <div class="small soft">${L.niceDay(c.date)} · ${topicLabel(p.topic)} · clase ${p.n}</div><b>${esc(c.t || '')}</b>
           ${c.note || c.self ? ` <span class="badge ok">con profe</span><div>${esc(noteLine(c))}</div>${c.note && c.note.comment ? `<div class="soft">«${esc(c.note.comment)}»</div>` : ''}` : ''}
-          <div><button class="link small" data-a="openClass" data-v="${ci}">Ver esta clase</button></div></div></div>`; }).join('')
+          <div><button class="link small" data-a="openClass" data-v="${ci}">Ver esta clase</button></div>
+          <div class="keepsake">${L.CHECKPOINTS[p.n] ? keepsake('checkpoint', p.n) : user.classes.findIndex(x => x.note || x.self) === ci ? keepsake('chatgpt_note') : ''}</div></div></div>`; }).join('')
         : '<p class="soft">Aquí queda cada clase que hagas.</p>'}</div>
       <div id="takes"></div>`;
   };
@@ -731,6 +802,10 @@
     const rows = user.interests.map(id => C.interests.rows.find(r => r.id === id)).filter(Boolean);
     return `<h2 class="q">Sobre mí</h2>
       <div class="card"><h3>Mi nombre</h3><div class="row"><input class="field grow" id="nameEdit" maxlength="30" value="${esc(user.name)}"><button class="btn btn-ghost btn-sm" data-a="nameSave">Guardar</button></div></div>
+      <div class="card" id="animalMine"><h3>Mi animal</h3>${myAnimal() ? `<div class="row">${avatarPic(myAnimal().id, 'md')}<div class="grow"><b>${esc(myAnimal().name)}</b>
+          ${L.keepsakesOf(user).length ? '<div><button class="link small" data-a="mem">Ver sus recuerdos</button></div>' : ''}</div></div>
+          <p><button class="btn btn-ghost btn-sm" data-a="animalEdit">Cambiar de animal</button></p>`
+        : `<p class="small soft">Un animal que va contigo en esta página. Es opcional.</p><p><button class="btn btn-ghost btn-sm" data-a="animalEdit">Elegir un animal</button></p>`}</div>
       <div class="card"><h3>Mis temas</h3><div class="chips">${user.topics.map(id => `<span class="chip on">${topicLabelPlain(id)}</span>`).join('')}${rows.map(r => `<span class="chip on">⭐ ${esc(r.name_es)}</span>`).join('')}</div>
         ${user.about ? `<p class="small soft">Lo que me contaste: «${esc(user.about)}»</p>` : ''}
         <p><button class="btn btn-ghost btn-sm" data-a="topicsEdit">Cambiar mis temas</button></p></div>
@@ -822,5 +897,5 @@
 
   window.YEApp = { L, C, ui, A, I, views, $, esc, readLocal, writeLocal, LKEY, today, save, render, go, getLesson, preload, topic, topicLabel, topicName,
     afterRender, Vfor, needsGate, sayEn, say, listen, stopListening, synth, SR, playBtn, line, resolveRef, uniqueRefs, phraseByKey, classInfo, markedForReview,
-    handoffCard, recordMilestone, msCard, keepsake, searchLinks, interestRow, get user() { return user; }, boot };
+    handoffCard, recordMilestone, msCard, keepsake, gained, avatarPic, searchLinks, interestRow, get user() { return user; }, boot };
 })();

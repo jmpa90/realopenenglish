@@ -130,6 +130,29 @@
   .rung .n { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 800; flex: none; color: var(--ink-soft); }
   .rung.got .n { background: var(--green); border-color: var(--green); color: #fff; }
   .keepsake:empty { display: none; }
+  /* The companion animal: same-size layers stacked, clipped to the drawing's corner radius (52 of 240). */
+  .av { position: relative; display: block; flex: none; width: 4.5rem; aspect-ratio: 1; border-radius: 21.67%; overflow: hidden; background: #f1e2c8; }
+  .av img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .av.sm { width: 3.2rem; }
+  .av.md { width: 3.6rem; }
+  .av.big { width: min(100%, 11rem); margin: 0 auto .6rem; }
+  .hello { display: flex; align-items: center; gap: .8rem; margin-bottom: .6rem; }
+  .hello h2 { min-width: 0; overflow-wrap: anywhere; }
+  .av-btn { padding: 0; border-radius: 22%; flex: none; }
+  .av-btn:focus-visible, .kp:focus-visible, .animal:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .animals { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr)); gap: .6rem; margin: .8rem 0; }
+  .animal { display: grid; justify-items: center; align-content: start; gap: .35rem; padding: .6rem .3rem; border-radius: 1rem; background: var(--card); border: 1.5px solid var(--line); font-weight: 700; font-size: .88rem; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+  .animal .av { width: min(100%, 4.6rem); }
+  .animal.sel { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 1.5px var(--blue); }
+  .kp { display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left; padding: .5rem; border-radius: .9rem; border: 1.5px solid var(--line); background: var(--card); min-height: 3.2rem; }
+  .kp b { display: block; }
+  .kp small { display: block; color: var(--ink-soft); font-size: .88rem; line-height: 1.3; }
+  .kp > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .keepsake { margin-top: .7rem; }
+  .kp-lead { margin: 0 0 .35rem; }
+  .mem { margin-top: .6rem; }
+  .mem.open .kp { border-color: var(--ink); }
+  .mem-more { padding: .2rem .6rem .4rem; border-left: 3px solid var(--line); margin: .4rem 0 0 .6rem; }
   /* The intro animation's place on the landing, kept free while it loads (height measured from the component). */
   .intro-slot { margin: 0 -1rem 1rem; min-height: calc(min(100vw, 38rem) * .845 + 12.95rem); --font-ui: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
   .intro-slot.plain { margin: 0; min-height: 0; }

@@ -393,7 +393,8 @@
     const isNew = !c;
     if (!c) { c = { lesson: l.id, date: day, t: l.title_es, n: taught, values }; user.classes.push(c); }
     else { c.values = values; c.n = Math.max(c.n || 0, taught); }
-    if (cp) user.cp[P.n] = { d: day, heard: P.cp.heard, of: P.items.length, recall: P.cp.recall };
+    const firstCp = cp && !user.cp[P.n];
+    if (cp) user.cp[P.n] = { d: user.cp[P.n] ? user.cp[P.n].d : day, heard: P.cp.heard, of: P.items.length, recall: P.cp.recall };
     else {
       l.phrases.slice(0, taught).forEach(p => L.learn(user, L.phraseKey(l.id, p.id), day));
       if (isNew) {
@@ -407,7 +408,7 @@
       if (!own.includes(P.topic)) own.filter(id => App.topic(id).sessions < P.n && !user.wanted.includes(id)).forEach(id => user.wanted.push(id));
     }
     L.addLog(user, day, 'lesson');
-    App.keepsake(cp ? 'checkpoint' : 'lessons', P.n);
+    if (firstCp) App.gained('checkpoint', P.n);   // the animal keeps something of a checkpoint; a lesson leaves nothing
     App.writeLocal(App.LKEY, null);
     C.lessons[l.id] = l;
     App.save();
@@ -431,7 +432,8 @@
       for (const k of L.CHECKPOINTS[info.n] || []) for (const id of L.ownTopics(user)) if (L.hasLesson(C.index, id, k) && !have.has(id + '-' + k) && again.length < 3) again.push({ topic: id, n: k });
       return `${hello}<div class="step">${esc(l.title_es)}</div>
         <div class="card" id="cpResult"><h3>Entendiste ${r.heard} de ${r.of} sin ver el español.</h3><p>De memoria dijiste ${r.recall} de ${r.of} frases.</p>
-        <p class="small soft">Las que faltaron vuelven en tu repaso de cada día.</p></div>
+        <p class="small soft">Las que faltaron vuelven en tu repaso de cada día.</p>
+        <div class="keepsake">${App.keepsake('checkpoint', info.n, 'Tu animal guarda un recuerdo de este repaso:')}</div></div>
         ${weak && ui.fresh ? `<div class="card warm"><h3>Si quieres, otra vuelta</h3><p>Antes de seguir puedes repetir una clase anterior${again.length ? ' con otro de tus temas' : ''} para reforzar. No es obligación: tu próxima clase está disponible igual.</p>
           ${again.length ? '<div class="stack">' + again.map(x => `<button class="btn btn-ghost full" data-a="start" data-v="${x.topic}-${x.n}">Clase ${x.n} · ${App.topicLabel(x.topic)}</button>`).join('') + '</div>' : '<p class="small soft">Las encuentras en «Mi avance», con el botón Repetir.</p>'}</div>` : ''}
         ${info.n === 6 && user.set.es === 'show' && ui.fresh ? `<div class="card" id="esOffer"><h3>¿Probamos con el español escondido?</h3><p class="soft">Desde ahora puedes ver primero la frase en inglés y mirar el español solo si lo necesitas, con un toque.</p>

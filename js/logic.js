@@ -349,7 +349,8 @@
     const p = newProfile();
     if (stored.v === 2) {
       for (const k of Object.keys(p)) if (stored[k] != null && typeof stored[k] === typeof p[k] && Array.isArray(stored[k]) === Array.isArray(p[k])) p[k] = stored[k];
-      for (const k of ['hunt', 'avatar']) if (stored[k] && typeof stored[k] === 'object') p[k] = stored[k];
+      if (stored.hunt && typeof stored.hunt === 'object') p.hunt = stored.hunt;
+      p.avatar = cleanAvatar(stored.avatar);   // null: never asked (every profile from before the animals)
       p.set = Object.assign(doorDefaults(p.door), stored.set && typeof stored.set === 'object' ? stored.set : {});
       p.name = name;
       return { profile: p, from: 'v2' };
@@ -439,6 +440,79 @@
     .sort((a, b) => (user.ph[a][2] < user.ph[b][2] ? -1 : user.ph[a][2] > user.ph[b][2] ? 1 : 0));
   const recalled7 = user => Object.keys(user.ph).filter(k => user.ph[k][3]).length;
 
+  /* ---------- The companion animal and its keepsakes (plan, section 10; docs/avatars.md) ----------
+     An item is a keepsake of something the learner lived: a moment they recorded, a checkpoint they finished, their
+     first class with the tutor. Which keepsakes exist is read from the profile, so nothing is stored for them;
+     profile.avatar is {b: animal id ('' = asked, none wanted), w: {slot: item id, or '' for nothing}}. */
+  const ANIMALS = [
+    { id: 'cat-orange', name: 'Gato naranjo' }, { id: 'cat-tuxedo', name: 'Gato de esmoquin' }, { id: 'cat-calico', name: 'Gata calicó' },
+    { id: 'cat-siamese', name: 'Gato siamés' }, { id: 'dog-beagle', name: 'Beagle' }, { id: 'dog-quiltro', name: 'Quiltro' },
+    { id: 'fox', name: 'Zorro' }, { id: 'penguin', name: 'Pingüino' }, { id: 'owl', name: 'Búho' }
+  ];
+  const AVATAR_SLOTS = ['background', 'neck', 'face', 'head', 'held'];   // drawn in this order; the paw goes over a held object
+  const KEEPSAKES = [
+    { ev: 'ms:said_it', item: 'held-hello', slot: 'held', name: 'Cartel de saludo', mem: 'Del día que le dijiste una frase tuya a alguien' },
+    { ev: 'ms:caught_word', item: 'held-vinyl', slot: 'held', name: 'Disco de vinilo', mem: 'Del día que reconociste una palabra tuya en una canción o un video' },
+    { ev: 'ms:read_it', item: 'face-reading', slot: 'face', name: 'Lentes de lectura', mem: 'Del día que entendiste un letrero o un botón sin traducir' },
+    { ev: 'ms:got_question', item: 'head-idea', slot: 'head', name: 'Ampolleta', mem: 'Del día que entendiste la pregunta sin mirar el español' },
+    { ev: 'ms:whole_sentence', item: 'held-clapperboard', slot: 'held', name: 'Claqueta', mem: 'Del día que entendiste una frase entera de tu tema' },
+    { ev: 'ms:real_exchange', item: 'held-mug', slot: 'held', name: 'Taza de café', mem: 'Del día que cruzaste unas frases en inglés con alguien' },
+    { ev: 'ms:by_accident', item: 'bg-night', slot: 'background', name: 'Noche estrellada', mem: 'Del día que entendiste algo sin querer' },
+    { ev: 'ms:laughed', item: 'face-star', slot: 'face', name: 'Lentes de estrella', mem: 'Del día que te reíste de un chiste en inglés' },
+    { ev: 'tutor', item: 'head-headphones', slot: 'head', name: 'Audífonos', mem: 'De tu primera clase con tu profe' },
+    { ev: 'cp:6', item: 'held-book', slot: 'held', name: 'Libro', mem: 'Del repaso en que contaste quién eres en un minuto' },
+    { ev: 'cp:12', item: 'bg-library', slot: 'background', name: 'Biblioteca', mem: 'Del repaso en que contaste tu semana' }
+  ];
+  const animalById = id => ANIMALS.find(a => a.id === id) || null;
+  const avatarFile = id => (animalById(id) || id.endsWith('.paw') ? 'bases/' : 'items/' + ({ bg: 'background' }[id.split('-')[0]] || id.split('-')[0]) + '/') + id + '.svg';
+  // When the thing a keepsake remembers happened, or null: {d: day, w: where the learner said it was}.
+  function livedAt(user, ev) {
+    const [kind, v] = ev.split(':');
+    if (kind === 'ms') return user.ms[v] && user.ms[v].d ? { d: user.ms[v].d, w: user.ms[v].w || '' } : null;
+    if (kind === 'cp') return user.cp[v] && user.cp[v].d ? { d: user.cp[v].d, w: '' } : null;
+    if (kind === 'tutor') { const c = user.classes.find(x => x.note || x.self); return c ? { d: c.date, w: '' } : null; }
+    return null;
+  }
+  // The keepsakes the learner has, oldest first (same day: in the order of the list above).
+  function keepsakesOf(user) {
+    const out = [];
+    KEEPSAKES.forEach((k, i) => { const at = livedAt(user, k.ev); if (at) out.push(Object.assign({ i }, k, at)); });
+    return out.sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : a.i - b.i));
+  }
+  // What the animal has on: per slot the learner's choice, or the newest keepsake of that slot when they never chose.
+  function wornItems(user) {
+    const has = keepsakesOf(user), w = (user.avatar && user.avatar.w) || {}, out = {};
+    for (const slot of AVATAR_SLOTS) {
+      const mine = has.filter(k => k.slot === slot);
+      if (typeof w[slot] === 'string') { if (mine.some(k => k.item === w[slot])) out[slot] = w[slot]; }
+      else if (mine.length) out[slot] = mine[mine.length - 1].item;
+    }
+    return out;
+  }
+  // The files of the picture, lowest first. only: draw the animal with this one item (a keepsake on its own).
+  function avatarLayers(user, base, only) {
+    const worn = only ? { [only.slot]: only.item } : user ? wornItems(user) : {};
+    const ids = [worn.background || 'bg-cream', base].concat(['neck', 'face', 'head', 'held'].map(s => worn[s]).filter(Boolean));
+    if (worn.held) ids.push(base + '.paw');
+    return ids.map(avatarFile);
+  }
+  // "Gato naranjo con audífonos y disco de vinilo": the one label of the picture.
+  function avatarLabel(user, base, only) {
+    const a = animalById(base), worn = only ? { [only.slot]: only.item } : user ? wornItems(user) : {};
+    const names = AVATAR_SLOTS.map(s => worn[s]).filter(Boolean).map(id => KEEPSAKES.find(k => k.item === id).name.toLowerCase());
+    const bg = names.length && worn.background ? names.shift() : '';
+    const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' y ' + names[names.length - 1] : names[0] || '';
+    return (a ? a.name : '') + (list ? ' con ' + list : '') + (bg ? (list ? ', ' : ' ') + 'sobre un fondo de ' + bg : '');
+  }
+  function cleanAvatar(a) {
+    if (!a || typeof a !== 'object' || Array.isArray(a)) return null;
+    const out = { b: animalById(a.b) ? a.b : '', w: {} };
+    if (a.w && typeof a.w === 'object') for (const s of AVATAR_SLOTS) {
+      if (a.w[s] === '' || KEEPSAKES.some(k => k.slot === s && k.item === a.w[s])) out.w[s] = a.w[s];
+    }
+    return out;
+  }
+
   /* The profile must fit the server's 32 KiB. Drops, in order: old raw notes, old log entries, old comments. */
   const bytes = o => new TextEncoder().encode(JSON.stringify(o)).length;
   function fitProfile(user, max) {
@@ -459,5 +533,6 @@
     phraseKeywords, sayForSpanishVoice, buildHandoff, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
     lessonParts, doneSessions, hasLesson, topicById, ownTopics, planNext, otraVuelta, weekDays, newestMilestone,
-    weekLine, addLog, phraseKey, learn, recallResult, duePhrases, recalled7, bytes, fitProfile };
+    weekLine, addLog, phraseKey, learn, recallResult, duePhrases, recalled7, bytes, fitProfile,
+    ANIMALS, AVATAR_SLOTS, KEEPSAKES, animalById, avatarFile, livedAt, keepsakesOf, wornItems, avatarLayers, avatarLabel, cleanAvatar };
 });
