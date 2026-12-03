@@ -285,6 +285,49 @@ class Pipeline(unittest.TestCase):
         kept, dropped = checks.clean_keywords(["ajedrez", "jaque mate", "ver", "futbol", "x"], owner, "chess")
         self.assertEqual((kept, dropped), (["ajedrez", "jaque mate"], ["ver", "futbol", "x"]))
 
+    def test_a_rejected_first_call_is_a_failure_and_can_start_again(self):
+        self.make(llm.Fatal("bad request 400: invalid schema", 0.0))
+        self.report("huerta")
+        self.assertEqual(self.store.items["req#huerta"]["state"], "failed")
+        self.assertIn("invalid schema", self.store.items["req#huerta"]["reason"])
+        self.make(llm.Refused("refusal", 0.0))
+        self.report("huerta")
+        self.assertEqual(self.store.items["req#huerta"]["state"], "declined")
+
+    def test_a_failed_topic_starts_again_from_the_beginning(self):
+        broken = answer()
+        del broken["lessons"][0]["hunt"]
+        self.make(SCREEN_OK, broken, broken, broken, broken, SCREEN_OK, answer(), answer("approved", lessons=[], lexicon=[]))
+        self.report("huerta")
+        self.drain()
+        self.assertEqual(self.job()["state"], "failed")
+        self.store.items["gen#" + TOPIC]["updated"] -= worker.RETRY_AFTER + 5
+        self.report("huerta")      # the API put the request back in the queue
+        self.drain()
+        self.assertEqual((self.job()["state"], self.job()["repairs"]), ("ready", 0))
+        self.assertAlmostEqual(self.job()["earlier_cost"], 1.0)   # the write and three repairs
+
+    def test_a_row_request_carries_the_rows_spanish_name(self):
+        self.make(llm.Transient("overloaded"))
+        self.report("row:chess")
+        self.assertEqual(self.store.items["req#row:chess"]["label"], "el ajedrez")
+
+    def test_the_client_follows_the_stored_key_and_workspace(self):
+        made = []
+        real = llm.Claude
+        llm.Claude = lambda api_key=None, workspace_id=None: made.append((api_key, workspace_id)) or object()
+        try:
+            self.make()
+            self.w._injected = None
+            self.w.params["anthropic-workspace-id"] = "unset"
+            first = self.w.claude()
+            self.assertIs(self.w.claude(), first)
+            self.w.params["anthropic-workspace-id"] = "wrkspc_01abc"
+            self.w.claude()
+            self.assertEqual(made, [("sk-ant-test", None), ("sk-ant-test", "wrkspc_01abc")])
+        finally:
+            llm.Claude = real
+
     def test_temporary_errors_wait_and_resume(self):
         self.make(SCREEN_OK, llm.Transient("overloaded"), answer(), answer("approved", lessons=[], lexicon=[]))
         self.report("huerta")
@@ -431,6 +474,23 @@ class SDK(unittest.TestCase):
             c, _ = self.client(error=error)
             with self.assertRaises(kind):
                 llm.Claude(client=c).call(system="S", user="U", schema={}, effort="high")
+
+    def test_the_workspace_header_is_sent_only_when_set(self):
+        self.assertEqual(llm.WORKSPACE_HEADER, "anthropic-workspace-id")
+        on = llm.Claude(api_key="sk-ant-x", workspace_id="wrkspc_01abc").client
+        off = llm.Claude(api_key="sk-ant-x").client
+        self.assertEqual(on.default_headers.get("anthropic-workspace-id"), "wrkspc_01abc")
+        self.assertNotIn("anthropic-workspace-id", off.default_headers)
+
+    def test_an_unscoped_key_is_a_key_problem_and_its_message_is_kept_whole(self):
+        import httpx2
+        req = httpx2.Request("POST", "https://api.anthropic.com/v1/messages")
+        msg = "This API key is not scoped to a workspace, so this request must include the anthropic-workspace-id header. sk-ant-usr-abc"
+        c, _ = self.client(error=anthropic.BadRequestError(msg, response=httpx2.Response(400, request=req), body=None))
+        with self.assertRaises(llm.KeyProblem) as ctx:
+            llm.Claude(client=c).call(system="S", user="U", schema={}, effort="high")
+        self.assertIn("anthropic-workspace-id header", str(ctx.exception))
+        self.assertNotIn("sk-ant-usr", str(ctx.exception))
 
     def test_a_fallback_iteration_is_priced_by_its_model(self):
         it = [types.SimpleNamespace(type="message", model="claude-opus-5-5", input_tokens=10, output_tokens=0,

@@ -5,6 +5,7 @@ server-side refusal fallback ("default"), structured output, and stop_reason che
 The large system prompt carries a cache breakpoint (1 hour), so repairs and the review read it from the cache.
 """
 import json
+import re
 from dataclasses import dataclass, field
 
 import anthropic
@@ -79,10 +80,20 @@ def cost_of(message):
     return round(total, 6), tokens
 
 
+WORKSPACE_HEADER = "anthropic-workspace-id"   # required with a key that is not scoped to a workspace
+
+
+def _clean(text, limit=1500):
+    """An error message as stored and logged: whole (up to limit), with anything shaped like a key taken out."""
+    return re.sub(r"sk-ant-[A-Za-z0-9_-]+", "[key]", str(text))[:limit]
+
+
 class Claude:
-    def __init__(self, api_key=None, client=None):
+    def __init__(self, api_key=None, client=None, workspace_id=None):
         # max_retries: the SDK retries rate limits, overloads and connection errors itself before raising.
-        self.client = client or anthropic.Anthropic(api_key=api_key, max_retries=3, timeout=840.0)
+        # A workspace id goes in the SDK's default headers, which it sends on every request.
+        headers = {WORKSPACE_HEADER: workspace_id} if workspace_id else None
+        self.client = client or anthropic.Anthropic(api_key=api_key, max_retries=3, timeout=840.0, default_headers=headers)
 
     def call(self, *, system, user, schema, effort, max_tokens=64000, cache=True, timeout=None):
         sys_block = {"type": "text", "text": system}
@@ -102,21 +113,23 @@ class Claude:
             ) as stream:
                 message = stream.get_final_message()
         except anthropic.AuthenticationError as e:
-            raise KeyProblem(f"authentication: {e.message}") from e
+            raise KeyProblem(_clean(f"authentication {e.status_code}: {e.message}")) from e
         except anthropic.PermissionDeniedError as e:
-            raise KeyProblem(f"permission: {e.message}") from e
+            raise KeyProblem(_clean(f"permission {e.status_code}: {e.message}")) from e
         except anthropic.BadRequestError as e:
-            raise Fatal(f"bad request: {e.message}") from e
+            if "workspace" in str(e.message).lower():   # a key not scoped to a workspace, sent without the header
+                raise KeyProblem(_clean(f"workspace {e.status_code}: {e.message}")) from e
+            raise Fatal(_clean(f"bad request {e.status_code}: {e.message}")) from e
         except anthropic.NotFoundError as e:
-            raise Fatal(f"not found: {e.message}") from e
+            raise Fatal(_clean(f"not found {e.status_code}: {e.message}")) from e
         except anthropic.RateLimitError as e:
-            raise Transient(f"rate limited: {e.message}") from e
+            raise Transient(_clean(f"rate limited {e.status_code}: {e.message}")) from e
         except anthropic.APIStatusError as e:   # 5xx, overloaded, and an error event in the middle of the stream
             if e.status_code and 400 <= e.status_code < 500 and e.status_code not in (408, 409, 429):
-                raise Fatal(f"api error {e.status_code}: {e.message}") from e
-            raise Transient(f"api error {e.status_code}: {e.message}") from e
+                raise Fatal(_clean(f"api error {e.status_code}: {e.message}")) from e
+            raise Transient(_clean(f"api error {e.status_code}: {e.message}")) from e
         except anthropic.APIConnectionError as e:   # includes timeouts
-            raise Transient(f"connection: {e}") from e
+            raise Transient(_clean(f"connection: {e}")) from e
 
         cost, tokens = cost_of(message)
         if message.stop_reason == "refusal":

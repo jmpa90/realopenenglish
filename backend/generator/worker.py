@@ -36,6 +36,7 @@ MAX_REVIEWS = 2             # review passes; after the second, valid fixes are p
 MAX_ATTEMPTS = 16           # phase runs of one job, whatever happened
 MIN_TIME_MS = 9 * 60 * 1000  # a Claude call is started only with this much of the Lambda's 15 minutes left
 TRANSIENT_DELAY = 180
+RETRY_AFTER = 3600            # a failed request or topic may start again after an hour, when a learner asks again
 WITHDRAW_DAYS = 90
 KEY_OFF = ("", "unset")
 EFFORT = {"screen": "low", "write": "high", "repair": "high", "review": "medium"}
@@ -54,7 +55,7 @@ class Worker:
     def __init__(self, store, bucket, queue, notifier, params, claude=None, now=time.time,
                  prefix=None, base_url=None, queue_url=None):
         self.store, self.bucket, self.queue, self.notifier, self.params = store, bucket, queue, notifier, params
-        self._claude, self.now = claude, now
+        self._injected, self._claude, self._creds, self.now = claude, None, None, now
         self.prefix = prefix or os.environ.get("GEN_PREFIX", "content/generated/")
         self.queue_url = queue_url or os.environ.get("QUEUE_URL", "")
         self._base = base_url
@@ -65,9 +66,17 @@ class Worker:
         key = (self.params.get("anthropic-api-key") or "").strip()
         return None if key in KEY_OFF else key
 
+    def workspace_id(self):
+        wid = (self.params.get("anthropic-workspace-id") or "").strip()
+        return None if wid in KEY_OFF else wid
+
     def claude(self):
-        if self._claude is None:
-            self._claude = llm.Claude(api_key=self.api_key())
+        """The client, made again when the stored key or workspace id changed (they are read with a 2-minute cache)."""
+        if self._injected is not None:
+            return self._injected
+        creds = (self.api_key(), self.workspace_id())
+        if self._claude is None or creds != self._creds:
+            self._claude, self._creds = llm.Claude(api_key=creds[0], workspace_id=creds[1]), creds
         return self._claude
 
     def base_url(self):
@@ -135,6 +144,7 @@ class Worker:
                 req.update(state="declined", reason="not a row the generator serves")
                 return self.save(req)
             text = row["name_es"]
+            req.setdefault("label", text)   # what the page says while the topic is written
         else:
             text = req.get("label") or key
         topics = [{"id": t["id"], "name_es": t["name_es"]} for t in cat["topics"]] + \
@@ -146,7 +156,7 @@ class Worker:
             self.charge(req, e.cost, e.usage)
             req["attempts"] = int(req.get("attempts", 0)) + 1
             if req["attempts"] > 5:
-                req.update(state="failed", reason=str(e)[:200])
+                req.update(state="failed", reason=str(e)[:1500])
                 return self.save(req)
             self.save(req)
             return self.queue.send({"key": key}, delay=TRANSIENT_DELAY)
@@ -154,9 +164,14 @@ class Worker:
             self.charge(req, e.cost, e.usage)
             self.save(req)
             return self.key_alert(e)
-        except llm.CallError as e:   # refused, cut, malformed: this interest is not served
+        except llm.Refused as e:     # the model would not take this interest: it is not served
             self.charge(req, e.cost, e.usage)
-            req.update(state="declined", reason=f"{e.kind}: {e}"[:200])
+            req.update(state="declined", reason=f"{e.kind}: {e}"[:1500])
+            return self.save(req)
+        except llm.CallError as e:   # cut, malformed, a request the API rejected: ours to fix, a later report retries
+            self.charge(req, e.cost, e.usage)
+            req.update(state="failed", reason=f"{e.kind}: {e}"[:1500])
+            log.info("screen %s failed: %s", key, req["reason"])
             return self.save(req)
         self.charge(req, r.cost, r.usage)
         d = r.data
@@ -170,7 +185,11 @@ class Worker:
                "name_es": name_es, "kind": d.get("kind") if d.get("kind") in ("hobby", "job") else "hobby",
                "row": row["id"] if row else None, "key": key, "created": int(self.now()), "updated": int(self.now()),
                "cost": 0.0, "attempts": 0, "repairs": 0, "reviews": 0}
-        if self.store.put(job, only_if_absent=True):
+        old = None if self.store.put(job, only_if_absent=True) else self.store.get("gen#" + topic)
+        if old is None or (old.get("state") == "failed" and self.now() - int(old.get("updated", 0)) > RETRY_AFTER):
+            if old is not None:   # a topic that failed before starts again from the beginning
+                job["earlier_cost"] = round(float(old.get("cost", 0)) + float(old.get("earlier_cost", 0)), 6)
+                self.store.put(job)
             log.info("new topic %s for %s", topic, key)
             self.queue.send({"job": topic})
         req.update(topic=topic, state="running")
@@ -201,7 +220,7 @@ class Worker:
             except Stop as s:
                 if job["state"] == "running":
                     job["state"] = str(s).split(":")[0] if str(s).split(":")[0] in ("failed", "declined") else "failed"
-                job["reason"] = str(s)[:300]
+                job["reason"] = str(s)[:1500]
                 log.info("job %s: %s", topic, s)
                 self.save(job)
                 return
@@ -381,8 +400,9 @@ class Worker:
     def key_alert(self, error):
         if self.store.acquire("alert#key", 6 * 3600):
             self.notifier.publish("Ya Entendí: la clave de Claude no funciona",
-                                  f"El generador de clases no pudo usar la clave guardada ({error.kind}). "
-                                  f"Revisa /realopenenglish/anthropic-api-key. Lo pendiente sigue en cola.")
+                                  f"El generador de clases no pudo usar la clave guardada.\n\nRespuesta de la API: {error}\n\n"
+                                  f"Revisa /realopenenglish/anthropic-api-key y, si la clave no pertenece a un espacio de trabajo "
+                                  f"(workspace), guarda su ID en /realopenenglish/anthropic-workspace-id. Lo pendiente sigue en cola.")
 
 
 def _gate_rows(topic):
