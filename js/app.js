@@ -1032,7 +1032,8 @@
 
   /* ---------- Boot ---------- */
   async function startApp(flash) {
-    genReport().then(genCheck).catch(() => {});
+    const genBefore = user.gen.state;
+    genReport().then(genCheck).then(() => { if (ui.view === 'hoy' && user.gen.state !== genBefore && !$('genCard') && !$('genNote')) render(true); }).catch(() => {});
     const plan = L.planNext(user, C.cat, C.index);   // the next class too, for its title on the home screen
     await preload(user.classes.map(c => c.lesson).concat(plan.n ? plan.skins.concat(plan.fallback || []).map(id => id + '-' + plan.n) : []));
     // A first class that was interrupted (a reload, the phone's back button) goes on where it stopped.
