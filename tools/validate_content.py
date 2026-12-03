@@ -354,7 +354,7 @@ NOTE_LABELS = [("ok", "frases bien"), ("review", "frases por repasar"), ("compre
 
 
 def parse_note(pasted, phrases=PHRASES):
-    """Reference parser for the note the learner pastes back (section 6.4). Never raises.
+    """Reference parser for the note the learner pastes back (section 6.3). Never raises.
 
     Returns {"parsed": bool, "ok": [...], "review": [...], "comprehension": str or None, "words": [...],
     "comment": str, "raw": str}. It reads the last note in the text, with or without line breaks, and
