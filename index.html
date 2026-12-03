@@ -104,7 +104,7 @@
   .opt.sel { border-color: var(--blue); background: var(--blue-soft); }
   .opt.ok { border-color: var(--green); background: var(--green-soft); }
   .opt.no { opacity: .45; text-decoration: line-through; }
-  .opts2 { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .opts2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: .6rem; }
   .chips { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
   .chip { display: inline-flex; align-items: center; gap: .35rem; padding: .5rem .8rem; border-radius: 99rem; background: var(--card); border: 1.5px solid var(--line); font-weight: 700; font-size: .95rem; min-height: 2.6rem; }
   .chip.sel { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
@@ -153,6 +153,7 @@
   details { border-top: 1px solid var(--line); margin-top: .6rem; }
   .rung { display: flex; gap: .7rem; align-items: flex-start; padding: .7rem 0; border-bottom: 1px solid var(--line); }
   .rung:last-child { border-bottom: 0; }
+  .rung > .grow { flex: 1; min-width: 0; } .badge { max-width: 100%; }
   .rung .n { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 800; flex: none; color: var(--ink-soft); }
   .rung.got .n { background: var(--green); border-color: var(--green); color: #fff; }
   .keepsake:empty { display: none; }

@@ -41,6 +41,8 @@ async function clean(page, where) {
 async function open(browser, o) {
   o = o || {};
   const ctx = await browser.newContext({ viewport: { width: o.width || 375, height: o.height || 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'es-CL' });
+  // Never reaches the lesson generator (it costs money): every interest report answers "off".
+  await ctx.route('**/api/interest**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"on": false}' }));
   await ctx.addInitScript(stubs);
   if (o.novoice) await ctx.addInitScript(() => { window.speechSynthesis.getVoices = () => []; });   // a phone that cannot read aloud
   if (o.font) await ctx.addInitScript(f => { const add = () => { const st = document.createElement('style'); st.textContent = `html, html.big0 { font-size: ${f}% !important; }`; document.head.appendChild(st); };
@@ -888,10 +890,17 @@ async function note(page, text, expect) {
     has(await page.locator('#animalCard').innerText(), 'un animal puede acompañarte');
     await btn(page, 'Ver los animales');
     assert.strictEqual(await page.locator('[data-a=animalSet]').first().getAttribute('data-v'), 'fox', 'no dog or cat first after a loss');
+    // 200% text at 320 px: no screen scrolls sideways (clean() fails on any)
+    await page.context().close(); page = await open(browser, { width: 320, height: 640, font: 200 });
+    await page.goto(BASE + '/'); await page.locator('[data-a=guest]').first().waitFor(); await clean(page, 'landing at 200%');
+    await seed(page, { v: 2, name: 'Gladys', door: '', about: '', topics: ['gardening'], interests: [], set: SET, vals: {},
+      classes: [{ lesson: 'gardening-1', date: '2026-11-18', values: {}, t: 'Yo y mis plantas', n: 3, solo: 1 }] });
+    await clean(page, 'home at 200%');
+    for (const v of ['frases', 'avance', 'yo']) { await page.evaluate(x => document.querySelector(`[data-a=tab][data-v=${x}]`).click(), v); await clean(page, v + ' at 200%'); }
     // the friendly page for an unknown address
     const nf = await page.request.get(BASE + '/404.html');
     assert.ok(nf.ok() && (await nf.text()).includes('Volver al inicio'), 'the 404 page exists');
-    {
+    if (process.env.EDGE404 !== '0') {   // EDGE404=0 while the CloudFront error response (infra/site.yaml) is not applied yet
       const miss = await page.request.get(BASE + '/clase/999');
       assert.ok(miss.status() === 404 && (await miss.text()).includes('Volver al inicio'), 'an unknown address shows the Spanish page: ' + miss.status());
     }
