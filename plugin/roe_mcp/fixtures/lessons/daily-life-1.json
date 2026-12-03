@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "daily-life-1",
+  "topic": "daily-life",
+  "lesson": 1,
+  "level": "a0",
+  "title_es": "Mi mañana",
+  "phrases": [
+    {"id": "p1", "en": "I get up at {time}.", "es": "Me levanto a las {time}.", "say": "ai guet ap at {time}"},
+    {"id": "p2", "en": "I drink coffee.", "es": "Tomo café.", "say": "ai drink KO-fi"},
+    {"id": "p3", "en": "I go to work.", "es": "Voy al trabajo.", "say": "ai gou tu uerk"},
+    {"id": "p4", "en": "I work in {place}.", "es": "Trabajo en {place}.", "say": "ai uerk in {place}"},
+    {"id": "p5", "en": "I like my job.", "es": "Me gusta mi trabajo.", "say": "ai laik mai chob"}
+  ],
+  "words": [
+    {"en": "I get up", "es": "me levanto", "say": "ai guet ap"},
+    {"en": "at", "es": "a las", "say": "at"},
+    {"en": "I drink", "es": "tomo", "say": "ai drink"},
+    {"en": "coffee", "es": "café", "say": "KO-fi"},
+    {"en": "I go", "es": "voy", "say": "ai gou"},
+    {"en": "to work", "es": "al trabajo", "say": "tu uerk"},
+    {"en": "I work in", "es": "trabajo en", "say": "ai uerk in"},
+    {"en": "I like", "es": "me gusta", "say": "ai laik"},
+    {"en": "my job", "es": "mi trabajo", "say": "mai chob"}
+  ]
+}
