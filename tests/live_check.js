@@ -1062,7 +1062,7 @@ async function note(page, text, expect) {
 
   await section(21, 'week 3 from the owner\'s link: "Semana 3", the two strands, Tu repaso asks back, Tu minuto, a real profile untouched', async () => {
     const W3 = BASE + '/?semana=3&tema=soccer';
-    await page.goto(BASE + '/');
+    await page.goto(BASE + '/privacidad.html');   // a page that never reads the profile, so nothing rewrites it meanwhile
     await page.evaluate(() => localStorage.setItem('roe-guest-v1', '{"v":2,"name":"Real"}'));
     await page.goto(W3 + '&nuevo=1'); await page.locator('#classCard').waitFor();
     let card = await page.locator('#classCard').innerText();
