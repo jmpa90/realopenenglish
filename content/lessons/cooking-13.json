@@ -1,0 +1,280 @@
+{
+  "format": 2,
+  "id": "cooking-13",
+  "topic": "cooking",
+  "lesson": 13,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Y tú cocinas?",
+  "goal_es": "Vas a poder responder que sí te gusta cocinar, decir para quién te gusta cocinar, preguntarle a otra persona si cocina y ofrecerle enseñarle tu plato.",
+  "slots": [
+    {
+      "id": "who",
+      "type": "choice",
+      "ask_es": "¿Para quién cocinas?",
+      "options": [
+        {
+          "en": "my family",
+          "es": "mi familia",
+          "say": "mai FA-mi-li"
+        },
+        {
+          "en": "my kids",
+          "es": "mis hijos",
+          "say": "mai kids"
+        },
+        {
+          "en": "my partner",
+          "es": "mi pareja",
+          "say": "mai PART-ner"
+        },
+        {
+          "en": "my friends",
+          "es": "mis amigos",
+          "say": "mai frends"
+        },
+        {
+          "en": "my grandkids",
+          "es": "mis nietos",
+          "say": "mai GRAND-kids"
+        },
+        {
+          "en": "myself",
+          "es": "mí",
+          "say": "mai-SELF"
+        }
+      ]
+    },
+    {
+      "id": "dish",
+      "type": "choice",
+      "ask_es": "¿Cuál es tu plato favorito para cocinar?",
+      "options": [
+        {
+          "en": "pasta",
+          "es": "la pasta",
+          "say": "PAS-ta"
+        },
+        {
+          "en": "empanadas",
+          "es": "la empanada",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "soup",
+          "es": "la sopa",
+          "say": "sup"
+        },
+        {
+          "en": "cazuela",
+          "es": "la cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "barbecue",
+          "es": "el asado",
+          "say": "BAR-bi-kiu"
+        },
+        {
+          "en": "chicken and rice",
+          "es": "el pollo con arroz",
+          "say": "CHI-ken and rais"
+        },
+        {
+          "en": "fish",
+          "es": "el pescado",
+          "say": "fish"
+        },
+        {
+          "en": "cake",
+          "es": "la torta",
+          "say": "keik"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Yes, I do. I love to cook.",
+      "es": "Sí. Me encanta cocinar.",
+      "say": "ies ai du ai lav tu kuk"
+    },
+    {
+      "id": "p2",
+      "en": "I like to cook for {who}.",
+      "es": "Me gusta cocinar para {who}.",
+      "say": "ai laik tu kuk for {who}"
+    },
+    {
+      "id": "p3",
+      "en": "And you? Do you cook?",
+      "es": "¿Y tú? ¿Cocinas?",
+      "say": "and iu du iu kuk",
+      "reply": {
+        "en": "Yes, I do. I love it.",
+        "es": "Sí. Me encanta.",
+        "say": "ies ai du ai lav it"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "Do you like {dish} too?",
+      "es": "¿A ti también te gusta {dish}?",
+      "say": "du iu laik {dish} tu",
+      "reply": {
+        "en": "Yes, I do.",
+        "es": "Sí, me gusta.",
+        "say": "ies ai du"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I can teach you to make {dish}.",
+      "es": "Te puedo enseñar a preparar {dish}.",
+      "say": "ai kan tiich iu tu meik {dish}"
+    }
+  ],
+  "words": [
+    {
+      "en": "Yes, I do",
+      "es": "sí",
+      "say": "ies ai du",
+      "note_es": "A una pregunta con «Do you…?» se responde con el mismo do: «Yes, I do»."
+    },
+    {
+      "en": "I love",
+      "es": "me encanta",
+      "say": "ai lav",
+      "note_es": "Es más fuerte que I like."
+    },
+    {
+      "en": "too",
+      "es": "también",
+      "say": "tu",
+      "note_es": "Va al final de la frase: «Do you like it too?»."
+    },
+    {
+      "en": "teach",
+      "es": "enseñar",
+      "say": "tiich"
+    }
+  ],
+  "tip": {
+    "id": "short-answers",
+    "title_es": "Para decir que sí, se repite el do",
+    "text_es": "En español la pregunta se nota en la voz. En inglés empieza con Do: «Do you like soccer?». Para responder no basta con yes: se repite el do, «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?».",
+    "phrases": [
+      "p1",
+      "p3"
+    ]
+  },
+  "sound": {
+    "id": "v",
+    "title_es": "La v de love",
+    "text_es": "La v de love no es una b. Apoya los dientes de arriba en el labio de abajo y deja salir el aire con voz, como una f que vibra: «lav». Escucha y repite: love.",
+    "words": [
+      {
+        "en": "love",
+        "say": "lav"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "teach",
+      "es": "enseñar",
+      "say": "tiich"
+    },
+    {
+      "en": "too",
+      "es": "también",
+      "say": "tu"
+    },
+    {
+      "en": "smells good",
+      "es": "¡qué rico huele!",
+      "say": "smels gud",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "for",
+      "options": [
+        "for",
+        "too",
+        "teach"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Do you like to cook?",
+      "es": "¿Te gusta cocinar?",
+      "say": "du iu laik tu kuk",
+      "answer": "p1",
+      "keywords": [
+        "yes",
+        "love"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Who do you like to cook for?",
+      "es": "¿Para quién te gusta cocinar?",
+      "say": "ju du iu laik tu kuk for",
+      "answer": "p2",
+      "keywords": [
+        "cook"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Can you teach me?",
+      "es": "¿Me puedes enseñar?",
+      "say": "kan iu tiich mi",
+      "answer": "p5",
+      "keywords": [
+        "teach"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-1",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-3",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-2",
+      "phrase": "p3"
+    }
+  ]
+}

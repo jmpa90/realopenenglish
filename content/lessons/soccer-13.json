@@ -1,0 +1,274 @@
+{
+  "format": 2,
+  "id": "soccer-13",
+  "topic": "soccer",
+  "lesson": 13,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Y a ti te gusta?",
+  "goal_es": "Vas a poder responder que sí te gusta el fútbol, decir de qué equipo eres hincha y con quién ves los partidos, y preguntarle lo mismo a otra persona.",
+  "slots": [
+    {
+      "id": "team",
+      "name_of": "team",
+      "type": "choice",
+      "ask_es": "¿Cuál es tu equipo favorito?",
+      "other": true,
+      "options": [
+        {
+          "en": "Colo-Colo",
+          "es": "Colo-Colo",
+          "say": "ko-lo-KO-lo"
+        },
+        {
+          "en": "Universidad de Chile",
+          "es": "Universidad de Chile",
+          "say": "u-ni-ver-si-DAD de CHI-li"
+        },
+        {
+          "en": "Chile",
+          "es": "Chile",
+          "say": "CHI-li"
+        },
+        {
+          "en": "Real Madrid",
+          "es": "Real Madrid",
+          "say": "rei-AL ma-DRID"
+        },
+        {
+          "en": "Barcelona",
+          "es": "Barcelona",
+          "say": "bar-se-LOU-na"
+        },
+        {
+          "en": "Manchester City",
+          "es": "Manchester City",
+          "say": "MAN-ches-ter SI-ti"
+        },
+        {
+          "en": "Liverpool",
+          "es": "Liverpool",
+          "say": "LI-ver-pul"
+        },
+        {
+          "en": "Inter Miami",
+          "es": "Inter Miami",
+          "say": "IN-ter mai-A-mi"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "type": "choice",
+      "ask_es": "¿Con quién los ves?",
+      "options": [
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "with my friends",
+          "es": "con mis amigos",
+          "say": "uiz mai frends"
+        },
+        {
+          "en": "with my partner",
+          "es": "con mi pareja",
+          "say": "uiz mai PART-ner"
+        },
+        {
+          "en": "with my kids",
+          "es": "con mis hijos",
+          "say": "uiz mai kids"
+        },
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Yes, I do. I love soccer.",
+      "es": "Sí. Me encanta el fútbol.",
+      "say": "ies ai du ai lav SA-ker"
+    },
+    {
+      "id": "p2",
+      "en": "I'm a fan of {team}.",
+      "es": "Soy hincha de {team}.",
+      "say": "aim a fan ov {team}"
+    },
+    {
+      "id": "p3",
+      "en": "And you? Do you like soccer?",
+      "es": "¿Y a ti? ¿Te gusta el fútbol?",
+      "say": "and iu du iu laik SA-ker",
+      "reply": {
+        "en": "Yes, I do. Me too.",
+        "es": "Sí. A mí también.",
+        "say": "ies ai du mi tu"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "I watch the games {who}.",
+      "es": "Veo los partidos {who}.",
+      "say": "ai uach de gueims {who}"
+    },
+    {
+      "id": "p5",
+      "en": "Me too.",
+      "es": "Yo también.",
+      "say": "mi tu"
+    }
+  ],
+  "words": [
+    {
+      "en": "Yes, I do",
+      "es": "sí",
+      "say": "ies ai du",
+      "note_es": "A una pregunta con «Do you…?» se responde con el mismo do: «Yes, I do»."
+    },
+    {
+      "en": "I love",
+      "es": "me encanta",
+      "say": "ai lav",
+      "note_es": "Es más fuerte que I like. También es «quiero mucho»."
+    },
+    {
+      "en": "a fan of",
+      "es": "hincha de",
+      "say": "a fan ov",
+      "note_es": "Fan se dice «fan», como en español."
+    },
+    {
+      "en": "Me too",
+      "es": "yo también",
+      "say": "mi tu",
+      "note_es": "Se dice cuando a ti te pasa lo mismo que a la otra persona."
+    }
+  ],
+  "tip": {
+    "id": "short-answers",
+    "title_es": "Para decir que sí, se repite el do",
+    "text_es": "En español la pregunta se nota en la voz. En inglés empieza con Do: «Do you like soccer?». Para responder no basta con yes: se repite el do, «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?».",
+    "phrases": [
+      "p1",
+      "p3"
+    ]
+  },
+  "sound": {
+    "id": "v",
+    "title_es": "La v de love",
+    "text_es": "La v de love no es una b. Apoya los dientes de arriba en el labio de abajo y deja salir el aire con voz, como una f que vibra: «lav». Escucha y repite: love.",
+    "words": [
+      {
+        "en": "love",
+        "say": "lav"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "fan",
+      "es": "hincha",
+      "say": "fan"
+    },
+    {
+      "en": "Me too",
+      "es": "yo también",
+      "say": "mi tu"
+    },
+    {
+      "en": "great save",
+      "es": "¡qué atajada!",
+      "say": "greit seiv",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "watch",
+      "options": [
+        "watch",
+        "love",
+        "like"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Do you like soccer?",
+      "es": "¿Te gusta el fútbol?",
+      "say": "du iu laik SA-ker",
+      "answer": "p1",
+      "keywords": [
+        "yes",
+        "love"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What team do you like?",
+      "es": "¿Qué equipo te gusta?",
+      "say": "uat tiim du iu laik",
+      "answer": "p2",
+      "keywords": [
+        "fan"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who do you watch the games with?",
+      "es": "¿Con quién ves los partidos?",
+      "say": "ju du iu uach de gueims uiz",
+      "answer": "p4",
+      "keywords": [
+        "watch",
+        "games"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-1",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "soccer-3",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-2",
+      "phrase": "p1"
+    }
+  ]
+}

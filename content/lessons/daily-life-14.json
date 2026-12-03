@@ -1,0 +1,283 @@
+{
+  "format": 2,
+  "id": "daily-life-14",
+  "topic": "daily-life",
+  "lesson": 14,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La gente de mi día",
+  "goal_es": "Vas a poder decir con quiénes hablas más, cada cuánto se ven y lo importantes que son para ti, y preguntarle a otra persona con quién habla.",
+  "slots": [
+    {
+      "id": "circle",
+      "type": "choice",
+      "ask_es": "¿Con quiénes hablas más?",
+      "options": [
+        {
+          "en": "my friends",
+          "es": "mis amigos",
+          "say": "mai frends"
+        },
+        {
+          "en": "my family",
+          "es": "mi familia",
+          "say": "mai FA-mi-li"
+        },
+        {
+          "en": "my neighbors",
+          "es": "mis vecinos",
+          "say": "mai NEI-bers"
+        },
+        {
+          "en": "my coworkers",
+          "es": "mis compañeros de trabajo",
+          "say": "mai KOU-uer-kers"
+        },
+        {
+          "en": "my classmates",
+          "es": "mis compañeros de curso",
+          "say": "mai KLAS-meits"
+        },
+        {
+          "en": "my kids",
+          "es": "mis hijos",
+          "say": "mai kids"
+        },
+        {
+          "en": "my parents",
+          "es": "mis papás",
+          "say": "mai PE-rents"
+        },
+        {
+          "en": "my grandkids",
+          "es": "mis nietos",
+          "say": "mai GRAND-kids"
+        }
+      ]
+    },
+    {
+      "id": "seewhen",
+      "type": "choice",
+      "ask_es": "¿Cada cuánto se ven?",
+      "options": [
+        {
+          "en": "every day",
+          "es": "todos los días",
+          "say": "EV-ri dei"
+        },
+        {
+          "en": "on Sundays",
+          "es": "los domingos",
+          "say": "on SAN-deis"
+        },
+        {
+          "en": "on weekends",
+          "es": "los fines de semana",
+          "say": "on UIIK-ends"
+        },
+        {
+          "en": "every week",
+          "es": "todas las semanas",
+          "say": "EV-ri uiik"
+        },
+        {
+          "en": "every month",
+          "es": "todos los meses",
+          "say": "EV-ri manz"
+        },
+        {
+          "en": "sometimes",
+          "es": "a veces",
+          "say": "SAM-taims"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I talk to {circle} a lot.",
+      "es": "Hablo mucho con {circle}.",
+      "say": "ai tok tu {circle} a lat"
+    },
+    {
+      "id": "p2",
+      "en": "I see them {seewhen}.",
+      "es": "Nos vemos {seewhen}.",
+      "say": "ai sii dem {seewhen}"
+    },
+    {
+      "id": "p3",
+      "en": "And you? Who do you talk to?",
+      "es": "¿Y tú? ¿Con quién hablas?",
+      "say": "and iu ju du iu tok tu",
+      "reply": {
+        "en": "I talk to my family.",
+        "es": "Hablo con mi familia.",
+        "say": "ai tok tu mai FA-mi-li"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "They're very important to me.",
+      "es": "Son muy importantes para mí.",
+      "say": "der VE-ri im-POR-tant tu mi"
+    },
+    {
+      "id": "p5",
+      "en": "That's nice.",
+      "es": "Qué lindo.",
+      "say": "dats nais"
+    }
+  ],
+  "words": [
+    {
+      "en": "I see",
+      "es": "veo",
+      "say": "ai sii"
+    },
+    {
+      "en": "them",
+      "es": "los, las",
+      "say": "dem",
+      "note_es": "I see them es «los veo»: them va después de la acción."
+    },
+    {
+      "en": "Who",
+      "es": "quién",
+      "say": "ju"
+    },
+    {
+      "en": "They're",
+      "es": "ellos son, ellas son",
+      "say": "der",
+      "note_es": "Es la forma corta de They are."
+    },
+    {
+      "en": "That's nice",
+      "es": "qué lindo",
+      "say": "dats nais",
+      "note_es": "That's es la forma corta de That is."
+    }
+  ],
+  "tip": {
+    "id": "them",
+    "title_es": "Them va después de la acción",
+    "text_es": "En español decimos «los veo»: primero los, después la acción. En inglés es al revés: «I see them». Them sirve para los y para las, para personas y para cosas.",
+    "phrases": [
+      "p2"
+    ]
+  },
+  "sound": {
+    "id": "r",
+    "title_es": "La r de very",
+    "text_es": "La r inglesa no vibra ni toca el paladar: la lengua se recoge hacia atrás y no toca nada. Very no es «be-ri» con r de «pero»: es «VE-ri», suave. Lo mismo en important.",
+    "words": [
+      {
+        "en": "very",
+        "say": "VE-ri"
+      },
+      {
+        "en": "important",
+        "say": "im-POR-tant"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "them",
+      "es": "los, las",
+      "say": "dem"
+    },
+    {
+      "en": "Who",
+      "es": "quién",
+      "say": "ju"
+    },
+    {
+      "en": "see you soon",
+      "es": "nos vemos pronto",
+      "say": "sii iu sun",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "them",
+      "options": [
+        "them",
+        "very",
+        "to"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Who do you talk to a lot?",
+      "es": "¿Con quién hablas más?",
+      "say": "ju du iu tok tu a lat",
+      "answer": "p1",
+      "keywords": [
+        "talk"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "When do you see them?",
+      "es": "¿Cuándo se ven?",
+      "say": "uen du iu sii dem",
+      "answer": "p2",
+      "keywords": [
+        "see",
+        "them"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who is important to you?",
+      "es": "¿Quién es importante para ti?",
+      "say": "ju is im-POR-tant tu iu",
+      "answer": "p4",
+      "keywords": [
+        "important"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-5",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-7",
+      "phrase": "p3"
+    }
+  ]
+}

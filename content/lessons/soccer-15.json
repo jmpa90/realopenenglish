@@ -1,0 +1,280 @@
+{
+  "format": 2,
+  "id": "soccer-15",
+  "topic": "soccer",
+  "lesson": 15,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Dónde y con quién?",
+  "goal_es": "Vas a poder preguntar dónde ve los partidos otra persona, decir dónde los ves tú y con quién hablas de fútbol, y pedir que te hablen más lento.",
+  "slots": [
+    {
+      "id": "where",
+      "type": "choice",
+      "ask_es": "¿Dónde ves los partidos?",
+      "options": [
+        {
+          "en": "at home",
+          "es": "en la casa",
+          "say": "at joum"
+        },
+        {
+          "en": "on TV",
+          "es": "en la tele",
+          "say": "on ti-VII"
+        },
+        {
+          "en": "on my phone",
+          "es": "en el celular",
+          "say": "on mai foun"
+        },
+        {
+          "en": "at the stadium",
+          "es": "en el estadio",
+          "say": "at de STEI-di-am"
+        },
+        {
+          "en": "on my computer",
+          "es": "en el computador",
+          "say": "on mai kom-PIU-ter"
+        },
+        {
+          "en": "at a bar",
+          "es": "en un bar",
+          "say": "at a bar"
+        }
+      ]
+    },
+    {
+      "id": "talkwho",
+      "type": "choice",
+      "ask_es": "¿Con quién hablas de fútbol?",
+      "options": [
+        {
+          "en": "with my friends",
+          "es": "con mis amigos",
+          "say": "uiz mai frends"
+        },
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "with my grandkids",
+          "es": "con mis nietos",
+          "say": "uiz mai GRAND-kids"
+        },
+        {
+          "en": "with my kids",
+          "es": "con mis hijos",
+          "say": "uiz mai kids"
+        },
+        {
+          "en": "with my partner",
+          "es": "con mi pareja",
+          "say": "uiz mai PART-ner"
+        },
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Where do you watch the games?",
+      "es": "¿Dónde ves los partidos?",
+      "say": "uer du iu uach de gueims",
+      "reply": {
+        "en": "I watch them at home.",
+        "es": "Los veo en la casa.",
+        "say": "ai uach dem at joum"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I watch them {where}.",
+      "es": "Los veo {where}.",
+      "say": "ai uach dem {where}"
+    },
+    {
+      "id": "p3",
+      "en": "Sorry? Slowly, please.",
+      "es": "¿Perdón? Más lento, por favor.",
+      "say": "SA-ri SLOU-li pliis"
+    },
+    {
+      "id": "p4",
+      "en": "I talk about soccer {talkwho}.",
+      "es": "Hablo de fútbol {talkwho}.",
+      "say": "ai tok a-BAUT SA-ker {talkwho}"
+    },
+    {
+      "id": "p5",
+      "en": "Really? That's great.",
+      "es": "¿En serio? Qué bueno.",
+      "say": "RII-li dats greit"
+    }
+  ],
+  "words": [
+    {
+      "en": "them",
+      "es": "los, las",
+      "say": "dem",
+      "note_es": "Va después de la acción: I watch them es «los veo»."
+    },
+    {
+      "en": "Sorry",
+      "es": "¿perdón?",
+      "say": "SA-ri",
+      "note_es": "Con tono de pregunta sirve para pedir que te repitan."
+    },
+    {
+      "en": "Slowly, please",
+      "es": "más lento, por favor",
+      "say": "SLOU-li pliis"
+    },
+    {
+      "en": "talk about",
+      "es": "hablar de",
+      "say": "tok a-BAUT"
+    },
+    {
+      "en": "Really",
+      "es": "¿en serio?",
+      "say": "RII-li"
+    },
+    {
+      "en": "That's great",
+      "es": "qué bueno",
+      "say": "dats greit",
+      "note_es": "That's es la forma corta de That is."
+    }
+  ],
+  "tip": {
+    "id": "wh-do",
+    "title_es": "Dónde, qué, con quién: primero esa palabra",
+    "text_es": "En español basta con «¿Dónde ves los partidos?». En inglés la palabra de la pregunta va primero y después do you: «Where do you watch the games?». Lo mismo con What y Who: «What do you…?», «Who do you…?».",
+    "phrases": [
+      "p1"
+    ]
+  },
+  "sound": {
+    "id": "th-d",
+    "title_es": "La th de them y the",
+    "text_es": "Esta th se parece a la d suave de «nada»: la punta de la lengua toca apenas los dientes de arriba. Them suena «dem» y the suena «de». No es una t ni una d fuerte.",
+    "words": [
+      {
+        "en": "them",
+        "say": "dem"
+      },
+      {
+        "en": "the",
+        "say": "de"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "Where",
+      "es": "dónde",
+      "say": "uer"
+    },
+    {
+      "en": "Really",
+      "es": "¿en serio?",
+      "say": "RII-li"
+    },
+    {
+      "en": "let's go",
+      "es": "¡vamos!",
+      "say": "lets gou",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "them",
+      "options": [
+        "them",
+        "about",
+        "soccer"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where do you watch the games?",
+      "es": "¿Dónde ves los partidos?",
+      "say": "uer du iu uach de gueims",
+      "answer": "p2",
+      "keywords": [
+        "watch",
+        "them"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Do you watch the games at night?",
+      "es": "¿Ves los partidos en la noche?",
+      "say": "du iu uach de gueims at nait",
+      "answer": "p3",
+      "keywords": [
+        "sorry",
+        "slowly"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who do you talk about soccer with?",
+      "es": "¿Con quién hablas de fútbol?",
+      "say": "ju du iu tok a-BAUT SA-ker uiz",
+      "answer": "p4",
+      "keywords": [
+        "talk",
+        "about"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-13",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "soccer-13",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-2",
+      "phrase": "p3"
+    }
+  ]
+}

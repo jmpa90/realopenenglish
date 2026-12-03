@@ -1,0 +1,286 @@
+{
+  "format": 2,
+  "id": "daily-life-16",
+  "topic": "daily-life",
+  "lesson": 16,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Te cuento de alguien",
+  "goal_es": "Vas a poder contarle a otra persona de alguien con quien hablas todos los días: qué hacen cuando se ven y cómo es. Y preguntarle quién es importante para ella.",
+  "slots": [
+    {
+      "id": "person",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 20
+    },
+    {
+      "id": "wedo",
+      "type": "choice",
+      "ask_es": "¿Qué hacen cuando se ven?",
+      "options": [
+        {
+          "en": "eat lunch",
+          "es": "almorzamos",
+          "say": "iit lanch"
+        },
+        {
+          "en": "have tea",
+          "es": "tomamos once",
+          "say": "jav tii"
+        },
+        {
+          "en": "have coffee",
+          "es": "tomamos café",
+          "say": "jav KO-fi"
+        },
+        {
+          "en": "cook",
+          "es": "cocinamos",
+          "say": "kuk"
+        },
+        {
+          "en": "watch TV",
+          "es": "vemos tele",
+          "say": "uach ti-VII"
+        },
+        {
+          "en": "go walking",
+          "es": "salimos a caminar",
+          "say": "gou UO-king"
+        },
+        {
+          "en": "play games",
+          "es": "jugamos",
+          "say": "plei gueims"
+        },
+        {
+          "en": "laugh",
+          "es": "nos reímos",
+          "say": "laf"
+        }
+      ]
+    },
+    {
+      "id": "trait",
+      "type": "choice",
+      "ask_es": "¿Cómo es?",
+      "options": [
+        {
+          "en": "funny",
+          "es": "divertido/a",
+          "say": "FA-ni"
+        },
+        {
+          "en": "nice",
+          "es": "simpático/a",
+          "say": "nais"
+        },
+        {
+          "en": "kind",
+          "es": "amable",
+          "say": "kaind"
+        },
+        {
+          "en": "quiet",
+          "es": "callado/a",
+          "say": "KUAI-et"
+        },
+        {
+          "en": "smart",
+          "es": "inteligente",
+          "say": "smart"
+        },
+        {
+          "en": "strong",
+          "es": "fuerte",
+          "say": "strong"
+        },
+        {
+          "en": "hard-working",
+          "es": "trabajador/a",
+          "say": "JARD-uer-king"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I want to tell you about {person}.",
+      "es": "Te quiero contar de {person}.",
+      "say": "ai uant tu tel iu a-BAUT {person}"
+    },
+    {
+      "id": "p2",
+      "en": "We {wedo} together.",
+      "es": "Nos juntamos y {wedo}.",
+      "say": "ui {wedo} tu-GUE-der"
+    },
+    {
+      "id": "p3",
+      "en": "{pron} very {trait}.",
+      "es": "{pron} es muy {trait}.",
+      "say": "{pron} VE-ri {trait}"
+    },
+    {
+      "id": "p4",
+      "en": "And you? Who is important to you?",
+      "es": "¿Y tú? ¿Quién es importante para ti?",
+      "say": "and iu ju is im-POR-tant tu iu",
+      "reply": {
+        "en": "My family is important to me.",
+        "es": "Mi familia es importante para mí.",
+        "say": "mai FA-mi-li is im-POR-tant tu mi"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Really? That's nice.",
+      "es": "¿En serio? Qué lindo.",
+      "say": "RII-li dats nais"
+    }
+  ],
+  "words": [
+    {
+      "en": "tell you about",
+      "es": "contarte de",
+      "say": "tel iu a-BAUT"
+    },
+    {
+      "en": "We",
+      "es": "nosotros, nosotras",
+      "say": "ui",
+      "note_es": "Con We la acción queda igual: We cook, We talk."
+    },
+    {
+      "en": "together",
+      "es": "juntos, juntas",
+      "say": "tu-GUE-der",
+      "note_es": "Va al final: We cook together."
+    },
+    {
+      "en": "Really",
+      "es": "¿en serio?",
+      "say": "RII-li"
+    }
+  ],
+  "tip": {
+    "id": "we",
+    "title_es": "Con We la acción no cambia",
+    "text_es": "En español la acción cambia: converso, conversamos; cocino, cocinamos. En inglés queda igual y solo cambia quién: «I cook», «We cook». Por eso We nunca se puede saltar.",
+    "phrases": [
+      "p2"
+    ]
+  },
+  "sound": {
+    "id": "er",
+    "title_es": "El final de together",
+    "text_es": "La última sílaba de together no es «der» con e clara ni «dor»: es una r suave, con la lengua recogida y sin vibrar: «tu-GUE-der». Escucha y repite: together.",
+    "words": [
+      {
+        "en": "together",
+        "say": "tu-GUE-der"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "together",
+      "es": "juntos, juntas",
+      "say": "tu-GUE-der"
+    },
+    {
+      "en": "tell",
+      "es": "contar",
+      "say": "tel"
+    },
+    {
+      "en": "I miss you",
+      "es": "te extraño",
+      "say": "ai mis iu",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "together",
+      "options": [
+        "together",
+        "very",
+        "about"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Who do you want to talk about?",
+      "es": "¿De quién me quieres contar?",
+      "say": "ju du iu uant tu tok a-BAUT",
+      "answer": "p1",
+      "keywords": [
+        "tell",
+        "about"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do together?",
+      "es": "¿Qué hacen cuando se ven?",
+      "say": "uat du iu du tu-GUE-der",
+      "answer": "p2",
+      "keywords": [
+        "together"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What is {person} like?",
+      "es": "¿Cómo es {person}?",
+      "say": "uat is {person} laik",
+      "answer": "p3",
+      "keywords": [
+        "very"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-14",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-5",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-11",
+      "phrase": "p3"
+    }
+  ]
+}

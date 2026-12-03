@@ -1,0 +1,337 @@
+{
+  "format": 2,
+  "id": "family-16",
+  "topic": "family",
+  "lesson": 16,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Te cuento de alguien de mi familia",
+  "goal_es": "Vas a poder contarle a otra persona de alguien de tu familia: quién es, qué hacen cuando se ven y cómo es. Y preguntarle a quién ve más.",
+  "slots": [
+    {
+      "id": "famname",
+      "type": "name",
+      "name_of": "person",
+      "ask_es": "¿Cómo se llama alguien de tu familia que ves seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Mateo",
+      "max": 20
+    },
+    {
+      "id": "famrel",
+      "type": "choice",
+      "ask_es": "¿Qué es para ti?",
+      "options": [
+        {
+          "en": "grandson",
+          "es": "nieto",
+          "say": "GRAND-san"
+        },
+        {
+          "en": "granddaughter",
+          "es": "nieta",
+          "say": "GRAND-do-ter"
+        },
+        {
+          "en": "son",
+          "es": "hijo",
+          "say": "san"
+        },
+        {
+          "en": "daughter",
+          "es": "hija",
+          "say": "DO-ter"
+        },
+        {
+          "en": "brother",
+          "es": "hermano",
+          "say": "BRA-der"
+        },
+        {
+          "en": "sister",
+          "es": "hermana",
+          "say": "SIS-ter"
+        },
+        {
+          "en": "mom",
+          "es": "mamá",
+          "say": "mam"
+        },
+        {
+          "en": "dad",
+          "es": "papá",
+          "say": "dad"
+        }
+      ]
+    },
+    {
+      "id": "wedo",
+      "type": "choice",
+      "ask_es": "¿Qué hacen cuando se ven?",
+      "options": [
+        {
+          "en": "eat lunch",
+          "es": "almorzamos",
+          "say": "iit lanch"
+        },
+        {
+          "en": "have tea",
+          "es": "tomamos once",
+          "say": "jav tii"
+        },
+        {
+          "en": "cook",
+          "es": "cocinamos",
+          "say": "kuk"
+        },
+        {
+          "en": "watch TV",
+          "es": "vemos tele",
+          "say": "uach ti-VII"
+        },
+        {
+          "en": "go walking",
+          "es": "salimos a caminar",
+          "say": "gou UO-king"
+        },
+        {
+          "en": "play games",
+          "es": "jugamos",
+          "say": "plei gueims"
+        },
+        {
+          "en": "play soccer",
+          "es": "jugamos fútbol",
+          "say": "plei SA-ker"
+        },
+        {
+          "en": "laugh",
+          "es": "nos reímos",
+          "say": "laf"
+        }
+      ]
+    },
+    {
+      "id": "famtrait",
+      "type": "choice",
+      "ask_es": "¿Cómo es esa persona?",
+      "options": [
+        {
+          "en": "funny",
+          "es": "divertido/a",
+          "say": "FA-ni"
+        },
+        {
+          "en": "sweet",
+          "es": "cariñoso/a",
+          "say": "suiit"
+        },
+        {
+          "en": "smart",
+          "es": "inteligente",
+          "say": "smart"
+        },
+        {
+          "en": "kind",
+          "es": "amable",
+          "say": "kaind"
+        },
+        {
+          "en": "calm",
+          "es": "tranquilo/a",
+          "say": "kam"
+        },
+        {
+          "en": "active",
+          "es": "activo/a",
+          "say": "AK-tiv"
+        },
+        {
+          "en": "curious",
+          "es": "curioso/a",
+          "say": "KIU-ri-as"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I want to tell you about {famname}.",
+      "es": "Te quiero contar de {famname}.",
+      "say": "ai uant tu tel iu a-BAUT {famname}"
+    },
+    {
+      "id": "p2",
+      "en": "{pron} my {famrel}.",
+      "es": "{pron} es mi {famrel}.",
+      "say": "{pron} mai {famrel}"
+    },
+    {
+      "id": "p3",
+      "en": "We {wedo} together.",
+      "es": "Nos juntamos y {wedo}.",
+      "say": "ui {wedo} tu-GUE-der"
+    },
+    {
+      "id": "p4",
+      "en": "{pron} very {famtrait}.",
+      "es": "{pron} es muy {famtrait}.",
+      "say": "{pron} VE-ri {famtrait}"
+    },
+    {
+      "id": "p5",
+      "en": "And you? Who do you see a lot?",
+      "es": "¿Y tú? ¿A quién ves más?",
+      "say": "and iu ju du iu sii a lat",
+      "reply": {
+        "en": "I see my family a lot.",
+        "es": "Veo mucho a mi familia.",
+        "say": "ai sii mai FA-mi-li a lat"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "tell you about",
+      "es": "contarte de",
+      "say": "tel iu a-BAUT"
+    },
+    {
+      "en": "We",
+      "es": "nosotros, nosotras",
+      "say": "ui",
+      "note_es": "Con We la acción queda igual: We cook, We play."
+    },
+    {
+      "en": "together",
+      "es": "juntos, juntas",
+      "say": "tu-GUE-der",
+      "note_es": "Va al final: We cook together."
+    },
+    {
+      "en": "Who",
+      "es": "quién",
+      "say": "ju"
+    },
+    {
+      "en": "a lot",
+      "es": "mucho",
+      "say": "a lat"
+    }
+  ],
+  "tip": {
+    "id": "we",
+    "title_es": "Con We la acción no cambia",
+    "text_es": "En español la acción cambia: cocino, cocinamos; juego, jugamos. En inglés queda igual y solo cambia quién: «I cook», «We cook». Por eso We nunca se puede saltar.",
+    "phrases": [
+      "p3"
+    ]
+  },
+  "sound": {
+    "id": "er",
+    "title_es": "El final de together",
+    "text_es": "La última sílaba de together no es «der» con e clara ni «dor»: es una r suave, con la lengua recogida y sin vibrar: «tu-GUE-der». Escucha y repite: together.",
+    "words": [
+      {
+        "en": "together",
+        "say": "tu-GUE-der"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "together",
+      "es": "juntos, juntas",
+      "say": "tu-GUE-der"
+    },
+    {
+      "en": "tell",
+      "es": "contar",
+      "say": "tel"
+    },
+    {
+      "en": "I love you",
+      "es": "te quiero",
+      "say": "ai lav iu",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "together",
+      "options": [
+        "together",
+        "very",
+        "about"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Who is {famname}?",
+      "es": "¿Quién es {famname}?",
+      "say": "ju is {famname}",
+      "answer": "p2",
+      "keywords": [
+        "my"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do together?",
+      "es": "¿Qué hacen cuando se ven?",
+      "say": "uat du iu du tu-GUE-der",
+      "answer": "p3",
+      "keywords": [
+        "together"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What is {famname} like?",
+      "es": "¿Cómo es {famname}?",
+      "say": "uat is {famname} laik",
+      "answer": "p4",
+      "keywords": [
+        "very"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-14",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-14",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-3",
+      "phrase": "p1"
+    }
+  ]
+}

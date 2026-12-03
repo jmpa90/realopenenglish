@@ -1,0 +1,284 @@
+{
+  "format": 2,
+  "id": "family-14",
+  "topic": "family",
+  "lesson": 14,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Los que veo seguido",
+  "goal_es": "Vas a poder decir a quiénes de tu familia ves más, cada cuánto se ven y lo importantes que son para ti, y preguntarle a otra persona si tiene hijos.",
+  "slots": [
+    {
+      "id": "kin",
+      "type": "choice",
+      "ask_es": "¿A quiénes de tu familia ves más seguido?",
+      "options": [
+        {
+          "en": "my grandkids",
+          "es": "mis nietos",
+          "say": "mai GRAND-kids"
+        },
+        {
+          "en": "my kids",
+          "es": "mis hijos",
+          "say": "mai kids"
+        },
+        {
+          "en": "my parents",
+          "es": "mis papás",
+          "say": "mai PE-rents"
+        },
+        {
+          "en": "my brothers",
+          "es": "mis hermanos",
+          "say": "mai BRA-ders"
+        },
+        {
+          "en": "my sisters",
+          "es": "mis hermanas",
+          "say": "mai SIS-ters"
+        },
+        {
+          "en": "my cousins",
+          "es": "mis primos",
+          "say": "mai KA-sins"
+        },
+        {
+          "en": "my nephews",
+          "es": "mis sobrinos",
+          "say": "mai NE-fius"
+        },
+        {
+          "en": "my nieces",
+          "es": "mis sobrinas",
+          "say": "mai NII-sis"
+        }
+      ]
+    },
+    {
+      "id": "seewhen",
+      "type": "choice",
+      "ask_es": "¿Cada cuánto se ven?",
+      "options": [
+        {
+          "en": "every day",
+          "es": "todos los días",
+          "say": "EV-ri dei"
+        },
+        {
+          "en": "on Sundays",
+          "es": "los domingos",
+          "say": "on SAN-deis"
+        },
+        {
+          "en": "on weekends",
+          "es": "los fines de semana",
+          "say": "on UIIK-ends"
+        },
+        {
+          "en": "every week",
+          "es": "todas las semanas",
+          "say": "EV-ri uiik"
+        },
+        {
+          "en": "every month",
+          "es": "todos los meses",
+          "say": "EV-ri manz"
+        },
+        {
+          "en": "sometimes",
+          "es": "a veces",
+          "say": "SAM-taims"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'm very close to {kin}.",
+      "es": "Soy muy [unido/a] con {kin}.",
+      "say": "aim VE-ri klous tu {kin}"
+    },
+    {
+      "id": "p2",
+      "en": "I see them {seewhen}.",
+      "es": "Nos vemos {seewhen}.",
+      "say": "ai sii dem {seewhen}"
+    },
+    {
+      "id": "p3",
+      "en": "And you? Do you have kids?",
+      "es": "¿Y tú? ¿Tienes hijos?",
+      "say": "and iu du iu jav kids",
+      "reply": {
+        "en": "Yes, I do.",
+        "es": "Sí, tengo.",
+        "say": "ies ai du"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "They're very important to me.",
+      "es": "Son muy importantes para mí.",
+      "say": "der VE-ri im-POR-tant tu mi"
+    },
+    {
+      "id": "p5",
+      "en": "That's nice.",
+      "es": "Qué lindo.",
+      "say": "dats nais"
+    }
+  ],
+  "words": [
+    {
+      "en": "close to",
+      "es": "[unido/a] con",
+      "say": "klous tu",
+      "note_es": "Close aquí es cercano en el cariño, no en la distancia."
+    },
+    {
+      "en": "I see",
+      "es": "veo",
+      "say": "ai sii"
+    },
+    {
+      "en": "them",
+      "es": "los, las",
+      "say": "dem",
+      "note_es": "I see them es «los veo»: them va después de la acción."
+    },
+    {
+      "en": "They're",
+      "es": "ellos son, ellas son",
+      "say": "der",
+      "note_es": "Es la forma corta de They are."
+    },
+    {
+      "en": "That's nice",
+      "es": "qué lindo",
+      "say": "dats nais",
+      "note_es": "That's es la forma corta de That is."
+    }
+  ],
+  "tip": {
+    "id": "them",
+    "title_es": "Them va después de la acción",
+    "text_es": "En español decimos «los veo»: primero los, después la acción. En inglés es al revés: «I see them». Them sirve para los y para las, para personas y para cosas.",
+    "phrases": [
+      "p2"
+    ]
+  },
+  "sound": {
+    "id": "th-d",
+    "title_es": "La th de them y They're",
+    "text_es": "Esta th se parece a la d suave de «nada»: la punta de la lengua toca apenas los dientes de arriba. Them suena «dem» y They're suena «der». No es una t ni una d fuerte.",
+    "words": [
+      {
+        "en": "them",
+        "say": "dem"
+      },
+      {
+        "en": "They're",
+        "say": "der"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "them",
+      "es": "los, las",
+      "say": "dem"
+    },
+    {
+      "en": "close",
+      "es": "[unido/a]",
+      "say": "klous"
+    },
+    {
+      "en": "big hug",
+      "es": "un abrazo grande",
+      "say": "big jag",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "them",
+      "options": [
+        "them",
+        "very",
+        "to"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Who are you close to?",
+      "es": "¿Con quién eres más [unido/a]?",
+      "say": "ju ar iu klous tu",
+      "answer": "p1",
+      "keywords": [
+        "close"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "When do you see them?",
+      "es": "¿Cuándo se ven?",
+      "say": "uen du iu sii dem",
+      "answer": "p2",
+      "keywords": [
+        "see",
+        "them"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who is important to you?",
+      "es": "¿Quién es importante para ti?",
+      "say": "ju is im-POR-tant tu iu",
+      "answer": "p4",
+      "keywords": [
+        "important"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-1",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "family-2",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-3",
+      "phrase": "p1"
+    }
+  ]
+}

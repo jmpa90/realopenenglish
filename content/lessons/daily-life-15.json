@@ -1,0 +1,284 @@
+{
+  "format": 2,
+  "id": "daily-life-15",
+  "topic": "daily-life",
+  "lesson": 15,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Qué haces los sábados?",
+  "goal_es": "Vas a poder preguntar qué hace otra persona los sábados, decir qué haces tú y a dónde te gusta ir, y pedir que te hablen más lento.",
+  "slots": [
+    {
+      "id": "sat",
+      "type": "choice",
+      "ask_es": "¿Qué haces los sábados?",
+      "options": [
+        {
+          "en": "rest",
+          "es": "descanso",
+          "say": "rest"
+        },
+        {
+          "en": "clean the house",
+          "es": "limpio la casa",
+          "say": "kliin de jaus"
+        },
+        {
+          "en": "go shopping",
+          "es": "voy de compras",
+          "say": "gou SHA-ping"
+        },
+        {
+          "en": "see my family",
+          "es": "veo a mi familia",
+          "say": "sii mai FA-mi-li"
+        },
+        {
+          "en": "see my friends",
+          "es": "veo a mis amigos",
+          "say": "sii mai frends"
+        },
+        {
+          "en": "work",
+          "es": "trabajo",
+          "say": "uerk"
+        },
+        {
+          "en": "sleep late",
+          "es": "duermo hasta tarde",
+          "say": "sliip leit"
+        },
+        {
+          "en": "play soccer",
+          "es": "juego fútbol",
+          "say": "plei SA-ker"
+        }
+      ]
+    },
+    {
+      "id": "goplace",
+      "type": "choice",
+      "ask_es": "¿A dónde te gusta ir?",
+      "options": [
+        {
+          "en": "the park",
+          "es": "al parque",
+          "say": "de park"
+        },
+        {
+          "en": "the beach",
+          "es": "a la playa",
+          "say": "de biich"
+        },
+        {
+          "en": "the market",
+          "es": "a la feria",
+          "say": "de MAR-ket"
+        },
+        {
+          "en": "the mall",
+          "es": "al mall",
+          "say": "de mol"
+        },
+        {
+          "en": "the movies",
+          "es": "al cine",
+          "say": "de MU-vis"
+        },
+        {
+          "en": "church",
+          "es": "a la iglesia",
+          "say": "cherch"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "What do you do on Saturdays?",
+      "es": "¿Qué haces tú los sábados?",
+      "say": "uat du iu du on SA-ter-deis",
+      "reply": {
+        "en": "I rest.",
+        "es": "Descanso.",
+        "say": "ai rest"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I usually {sat}.",
+      "es": "Normalmente {sat}.",
+      "say": "ai IU-yu-a-li {sat}"
+    },
+    {
+      "id": "p3",
+      "en": "Sorry? Slowly, please.",
+      "es": "¿Perdón? Más lento, por favor.",
+      "say": "SA-ri SLOU-li pliis"
+    },
+    {
+      "id": "p4",
+      "en": "I like to go to {goplace}.",
+      "es": "Me gusta ir {goplace}.",
+      "say": "ai laik tu gou tu {goplace}"
+    },
+    {
+      "id": "p5",
+      "en": "Really? That's great.",
+      "es": "¿En serio? Qué bueno.",
+      "say": "RII-li dats greit"
+    }
+  ],
+  "words": [
+    {
+      "en": "usually",
+      "es": "normalmente",
+      "say": "IU-yu-a-li",
+      "note_es": "Va antes de la acción, como always y never."
+    },
+    {
+      "en": "Sorry",
+      "es": "¿perdón?",
+      "say": "SA-ri",
+      "note_es": "Con tono de pregunta sirve para pedir que te repitan."
+    },
+    {
+      "en": "Slowly, please",
+      "es": "más lento, por favor",
+      "say": "SLOU-li pliis"
+    },
+    {
+      "en": "go to",
+      "es": "ir a",
+      "say": "gou tu"
+    },
+    {
+      "en": "Really",
+      "es": "¿en serio?",
+      "say": "RII-li"
+    },
+    {
+      "en": "That's great",
+      "es": "qué bueno",
+      "say": "dats greit",
+      "note_es": "That's es la forma corta de That is."
+    }
+  ],
+  "tip": {
+    "id": "repair",
+    "title_es": "Si no entiendes, dos palabras bastan",
+    "text_es": "Cuando no entiendes, no hace falta armar una frase larga ni pedir disculpas en español. Basta con «Sorry?», con tono de pregunta, y «Slowly, please». Es normal y la otra persona repite más lento.",
+    "phrases": [
+      "p3"
+    ]
+  },
+  "sound": {
+    "id": "o-a",
+    "title_es": "Sorry suena con a",
+    "text_es": "La o de sorry no suena como la o del español. En el inglés de Estados Unidos esa o se abre y suena casi como una a: «SA-ri». Escucha y repite: sorry.",
+    "words": [
+      {
+        "en": "Sorry",
+        "say": "SA-ri"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "Sorry",
+      "es": "¿perdón?",
+      "say": "SA-ri"
+    },
+    {
+      "en": "usually",
+      "es": "normalmente",
+      "say": "IU-yu-a-li"
+    },
+    {
+      "en": "say that again",
+      "es": "repítelo",
+      "say": "sei dat a-GUEN",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "usually",
+      "options": [
+        "usually",
+        "like",
+        "go"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you do on Saturdays?",
+      "es": "¿Qué haces los sábados?",
+      "say": "uat du iu du on SA-ter-deis",
+      "answer": "p2",
+      "keywords": [
+        "usually"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do on Sunday mornings?",
+      "es": "¿Qué haces los domingos en la mañana?",
+      "say": "uat du iu du on SAN-dei MOR-nings",
+      "answer": "p3",
+      "keywords": [
+        "sorry",
+        "slowly"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where do you like to go?",
+      "es": "¿A dónde te gusta ir?",
+      "say": "uer du iu laik tu gou",
+      "answer": "p4",
+      "keywords": [
+        "go"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-13",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-7",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "daily-life-11",
+      "phrase": "p1"
+    }
+  ]
+}
