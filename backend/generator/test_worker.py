@@ -328,6 +328,17 @@ class Pipeline(unittest.TestCase):
         finally:
             llm.Claude = real
 
+    def test_an_answer_that_does_not_parse_goes_to_repair(self):
+        self.make(SCREEN_OK, llm.Unparsed("the JSON block does not parse: Expecting ','", 0.3), answer(),
+                  answer("approved", lessons=[], lexicon=[]))
+        self.report("huerta")
+        self.drain()
+        self.assertEqual(self.job()["state"], "ready")
+        self.assertIsNone(self.claude.calls[1]["schema"])        # the lesson set is a free answer, not structured output
+        self.assertIs(self.claude.calls[0]["schema"], prompts.SCREEN)
+        self.assertTrue(self.claude.calls[2]["user"].startswith("JOB: REPAIR"))
+        self.assertIn("could not be read", self.claude.calls[2]["user"])
+
     def test_temporary_errors_wait_and_resume(self):
         self.make(SCREEN_OK, llm.Transient("overloaded"), answer(), answer("approved", lessons=[], lexicon=[]))
         self.report("huerta")
@@ -389,7 +400,7 @@ class Prompt(unittest.TestCase):
         a, b = prompts.system_prefix(r), prompts.system_prefix(dict(reversed(list(r.items()))))
         self.assertEqual(a, b)
         for part in ("<authors_brief>", "### 4.4 Grammar by session", "<example_lessons>", "<shared_lexicon>",
-                     "# When to decline", "# The review checklist", "### 7.5 The generic topic"):
+                     "# When to decline", "# The review checklist", "# Answer format", "### 7.5 The generic topic"):
             self.assertIn(part, a)
         self.assertGreater(len(a), 80000)
 
@@ -474,6 +485,19 @@ class SDK(unittest.TestCase):
             c, _ = self.client(error=error)
             with self.assertRaises(kind):
                 llm.Claude(client=c).call(system="S", user="U", schema={}, effort="high")
+
+    def test_a_free_answer_is_read_from_its_json_block(self):
+        text = 'Here it is.\n```json\n{"decision": "lessons", "lessons": []}\n```\n'
+        c, sent = self.client(self.message(text=text))
+        r = llm.Claude(client=c).call(system="S", user="U", schema=None, effort="high")
+        self.assertEqual(r.data, {"decision": "lessons", "lessons": []})
+        self.assertNotIn("format", sent["output_config"])
+        self.assertEqual(sent["output_config"]["effort"], "high")
+        self.assertEqual(llm.json_block('{"a": 1}'), {"a": 1})
+        for bad in ('```json\n{"a": 1,}\n```', "no json here", '```json\n[1]\n```'):
+            c, _ = self.client(self.message(text=bad))
+            with self.assertRaises(llm.Unparsed):
+                llm.Claude(client=c).call(system="S", user="U", schema=None, effort="high")
 
     def test_the_workspace_header_is_sent_only_when_set(self):
         self.assertEqual(llm.WORKSPACE_HEADER, "anthropic-workspace-id")

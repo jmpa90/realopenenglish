@@ -238,7 +238,7 @@ class Worker:
     def call(self, job, kind, user):
         """One call for a job; its cost is charged whatever happens. Refusals end the job, a cut answer is retried once."""
         try:
-            r = self.claude().call(system=self.system(), user=user, schema=prompts.LESSON_SET, effort=EFFORT[kind],
+            r = self.claude().call(system=self.system(), user=user, schema=None, effort=EFFORT[kind],
                                    max_tokens=64000)
         except llm.Refused as e:
             self.charge(job, e.cost, e.usage)
@@ -248,6 +248,11 @@ class Worker:
             if job.get("cut"):
                 raise Stop("failed: the answer was cut twice") from e
             job["cut"] = True
+            return None
+        except llm.Unparsed as e:   # a repair round, like a validator error
+            self.charge(job, e.cost, e.usage)
+            job["errors"] = [f"your answer could not be read: {e}. Answer with one ```json block holding the whole set"]
+            job["phase"] = "repair"
             return None
         except llm.Fatal as e:
             self.charge(job, e.cost, e.usage)
