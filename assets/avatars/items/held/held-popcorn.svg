@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Popcorn</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M168 170C162 158 176 150 183 157C185 144 201 144 205 155C213 148 226 157 220 170Z" fill="#fff1dc"/>
+<path d="M170 168H220L214 224H176Z" fill="#fffaf2"/>
+<path d="M181 168L184 224H194L193 168ZM205 168L204 224H214L220 168Z" fill="#ff6b4a" stroke-width="3"/>
+<path d="M170 168H220L214 224H176Z"/>
+</g>
+</svg>

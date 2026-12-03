@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Chef hat</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M84 50C60 48 58 18 82 16C86 0 112 -2 120 9C128 -2 154 0 158 16C182 18 180 48 156 50Z" fill="#fffaf2"/>
+<path d="M102 24v18M120 20v22M138 24v18" stroke-width="3"/>
+<path d="M82 46H158V72Q120 60 82 72Z" fill="#fffaf2"/>
+</g>
+</svg>

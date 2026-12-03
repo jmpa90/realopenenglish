@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Round glasses</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="96" cy="108" r="19" fill="#fff" fill-opacity=".14"/>
+<circle cx="144" cy="108" r="19" fill="#fff" fill-opacity=".14"/>
+<path d="M115 106q5-5 10 0M77 104L54 98M163 104L186 98"/>
+</g>
+</svg>

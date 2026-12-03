@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Trophy</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M180 146h-5q-7 0-7 9t13 13M220 146h5q7 0 7 9t-13 13"/>
+<path d="M194 178h12v26h-12z" fill="#ffc94d"/>
+<path d="M180 138H220C220 164 212 178 200 180C188 178 180 164 180 138Z" fill="#ffc94d"/>
+<path d="M182 204H218V218H182Z" fill="#e2512f"/>
+<path d="M192 148v14" stroke="#fffaf2" stroke-width="3"/>
+</g>
+</svg>

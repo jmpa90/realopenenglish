@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Football</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="202" cy="184" r="26" fill="#fffaf2"/>
+<path d="M202 172l11 8-4 13h-14l-4-13z" fill="#17203a" stroke-width="2"/>
+<path d="M202 172v-13M213 180l13-5M209 193l8 11M195 193l-8 11M191 180l-13-5" stroke-width="3"/>
+</g>
+</svg>
