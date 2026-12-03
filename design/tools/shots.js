@@ -29,6 +29,7 @@ const VARIANTS = [
   ['desktop-1280-zoom-200', { viewport: { width: 640, height: 400 } }, 2, ''],
 ];
 const VARIANT_VIEWS = ['04-home', '05-lesson-listen', '06-lesson-speak', '09-log', '12-avatar'];
+const R_KEY = ['06-home-next', '13-lesson-repeat', '14-lesson-repeat-heard', '17-lesson-practice-order', '18-lesson-talk', '20-lesson-end', '25-moments', '30-avatar', '48-state-long', '49-state-long'];
 
 const args = process.argv.slice(2);
 const flags = args.filter(a => a.startsWith('--'));
@@ -39,7 +40,7 @@ const noShots = flags.includes('--no-shots');
 const doVariants = flags.includes('--variants');
 
 // Runs inside the page. Returns a list of findings.
-function audit(vw) {
+function audit([vw, vh]) {
   // vw is the device width: with mobile emulation window.innerWidth grows to fit overflowing content.
   const out = [];
   const visible = el => {
@@ -98,6 +99,14 @@ function audit(vw) {
     const opacity = (() => { let o = 1; for (let p = el; p; p = p.parentElement) o *= parseFloat(getComputedStyle(p).opacity); return o; })();
     if (ratio < (large ? 3 : 4.5) || opacity < 0.99) out.push({ type: 'contrast', detail: `${name(el)} ${ratio.toFixed(2)}:1${opacity < 0.99 ? ' opacity ' + opacity.toFixed(2) : ''}` });
   }
+  // anything marked data-must-see is the screen's one primary action: it has to be on the first screen, uncovered
+  for (const el of document.querySelectorAll('[data-must-see]')) {
+    if (!visible(el)) continue;
+    const r = el.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const top = document.elementFromPoint(cx, cy);
+    if (r.top < 0 || r.bottom > vh + 1 || !top || !(el === top || el.contains(top))) out.push({ type: 'primary-hidden', detail: `${name(el)} at ${Math.round(r.top)}..${Math.round(r.bottom)} of ${vh}` });
+  }
   for (const img of document.images) if (img.complete && !img.naturalWidth) out.push({ type: 'image-broken', detail: img.getAttribute('src') });
   return out;
 }
@@ -110,7 +119,12 @@ function audit(vw) {
     for (const v of views) {
       if (only && v !== only) continue;
       for (const [key, desc, dsf] of DEVICES) jobs.push({ d, v, key, desc, dsf, q: '' });
-      if (doVariants && VARIANT_VIEWS.includes(v)) for (const [key, desc, dsf, q] of VARIANTS) jobs.push({ d, v, key, desc, dsf, q });
+      if (!doVariants) continue;
+      if (d === 'r') {
+        // the proposal: every view at the two reader settings, key views at every stress case
+        const all = R_KEY.some(k => v.startsWith(k));
+        for (const [key, desc, dsf, q] of VARIANTS) if (all || /letra-muy-grande|contraste-alto/.test(key)) jobs.push({ d, v, key, desc, dsf, q });
+      } else if (VARIANT_VIEWS.includes(v)) for (const [key, desc, dsf, q] of VARIANTS) jobs.push({ d, v, key, desc, dsf, q });
     }
   }
   const findings = {};
@@ -127,7 +141,7 @@ function audit(vw) {
       await page.evaluate(() => document.fonts.ready);
       await page.evaluate(() => { document.querySelectorAll('img[loading="lazy"]').forEach(im => im.loading = 'eager'); });
       await page.waitForLoadState('networkidle');
-      const res = await page.evaluate(audit, page.viewportSize().width);
+      const res = await page.evaluate(audit, [page.viewportSize().width, page.viewportSize().height]);
       errors.forEach(e => res.push({ type: 'page-error', detail: e }));
       const id = `${j.d}/${j.v}--${j.key}`;
       if (res.length) findings[id] = res;

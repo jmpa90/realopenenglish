@@ -1,1 +1,6 @@
 __pycache__/
+# Per-device screenshots are regenerated with tools/shots.js; only the overview pictures are committed.
+screens/a/
+screens/b/
+screens/c/
+screens/r/
