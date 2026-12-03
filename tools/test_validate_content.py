@@ -424,6 +424,8 @@ class ValidatorTest(unittest.TestCase):
         self.rejects("is in the other strand", lambda d: d["review"].__setitem__(0, {"lesson": "daily-life-14", "phrase": "p1"}),
                      "content/lessons/daily-life-15.json")
         self.rejects("'too' is not in 'words'", lambda d: d["words"].pop(), S13)
+        # daily-life's later lessons are met by learners of every topic: they never count on daily-life 1 to 3.
+        self.rejects("'lot' is not in 'words'", lambda d: d["words"].pop(0), "content/lessons/daily-life-14.json")
         self.rejects("'Sorry' is not in 'words'", phrase(4, en="Sorry? That's nice.", es="¿Perdón? Qué lindo.", say="SA-ri dats nais"),
                      "content/lessons/daily-life-16.json")
         self.rejects("is already a phrase of soccer-1", phrase(3, en="I watch the games {when}.", es="Veo los partidos {when}.",

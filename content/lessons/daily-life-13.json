@@ -181,6 +181,12 @@
       "note_es": "Es más fuerte que I like."
     },
     {
+      "en": "like",
+      "es": "gustar",
+      "say": "laik",
+      "note_es": "I like es «me gusta»; I don't like, «no me gusta»."
+    },
+    {
       "en": "No, I don't",
       "es": "no",
       "say": "nou ai dount",
@@ -191,6 +197,12 @@
       "es": "yo también",
       "say": "mi tu",
       "note_es": "Se dice cuando a ti te pasa lo mismo que a la otra persona."
+    },
+    {
+      "en": "it's",
+      "es": "es",
+      "say": "its",
+      "note_es": "Es la forma corta de it is."
     }
   ],
   "tip": {

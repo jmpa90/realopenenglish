@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "La gente de mi día",
-  "goal_es": "Vas a poder decir con quiénes hablas más, cada cuánto se ven y lo importantes que son para ti, y preguntarle a otra persona con quién habla.",
+  "goal_es": "Vas a poder decir con quiénes hablas más, cada cuánto los ves y lo importantes que son para ti, y preguntarle a otra persona con quién habla.",
   "slots": [
     {
       "id": "circle",
@@ -58,7 +58,7 @@
     {
       "id": "seewhen",
       "type": "choice",
-      "ask_es": "¿Cada cuánto se ven?",
+      "ask_es": "¿Cada cuánto los ves?",
       "options": [
         {
           "en": "every day",
@@ -103,7 +103,7 @@
     {
       "id": "p2",
       "en": "I see them {seewhen}.",
-      "es": "Nos vemos {seewhen}.",
+      "es": "Los veo {seewhen}.",
       "say": "ai sii dem {seewhen}"
     },
     {
@@ -132,6 +132,11 @@
   ],
   "words": [
     {
+      "en": "a lot",
+      "es": "mucho",
+      "say": "a lat"
+    },
+    {
       "en": "I see",
       "es": "veo",
       "say": "ai sii"
@@ -143,9 +148,9 @@
       "note_es": "I see them es «los veo»: them va después de la acción."
     },
     {
-      "en": "Who",
-      "es": "quién",
-      "say": "ju"
+      "en": "Who do you",
+      "es": "¿con quién…?, ¿a quién…?",
+      "say": "ju du iu"
     },
     {
       "en": "They're",
@@ -247,7 +252,7 @@
     {
       "id": "q2",
       "en": "When do you see them?",
-      "es": "¿Cuándo se ven?",
+      "es": "¿Cuándo los ves?",
       "say": "uen du iu sii dem",
       "answer": "p2",
       "keywords": [

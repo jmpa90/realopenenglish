@@ -477,17 +477,16 @@ Where it differs from the worked week (section 7), and why:
 - **`soccer-1` was not touched** (units 1–2 unchanged), so its "who" slot still has no "with my grandkids";
   `soccer-15` asks "¿Con quién hablas de fútbol?" with grandkids among the options instead.
 - **No numbers** (*two grandkids*): numbers are unit 4.
-- **"together" and Spanish gender:** "We cook together" is said in Spanish as "Nos juntamos y cocinamos", which needs
-  no "juntos/juntas".
+- **Spanish gender of a group:** the generic plural, natural in Chile for a mixed or unknown group: *I see them* is
+  "Los veo", *We cook together* is "Cocinamos juntos".
 - **Repair** (*Sorry? Slowly, please.*) is a core phrase of `soccer-15`, `cooking-15` and `daily-life-15`; the page
   asks a question that is answered with it.
 
 ### 9.4 For the owner to look at closely
 
-1. "Nos vemos los domingos" for *I see them on Sundays* (`family-14`, `daily-life-14`): natural Spanish, not word for
-   word, chosen because «los veo» / «las veo» would need the people's gender.
-2. Reactions as whole phrases (*Me too.*, *That's nice.*, *Really? That's great.*): short, true only as an answer to
+1. Reactions as whole phrases (*Me too.*, *That's nice.*, *Really? That's great.*): short, true only as an answer to
    someone else. They count as one of the five phrases.
-3. `daily-life` 13 to 16 count on the words of `daily-life` 1 to 3 (*a lot*, *please*), which learners of a
-   three-session topic did not see; the validator allows it for the fallback only.
-4. The tutor may now say English that is not on the phrase list: only the reply written next to each question.
+2. `daily-life` 13 to 16 count only on `daily-life` 4 to 12 and their own strand (the validator enforces it), so
+   they teach again where first used words a `daily-life` learner already met in 1 to 3 (*like, it's, a lot, I want
+   to, is*).
+3. The tutor may now say English that is not on the phrase list: only the reply written next to each question.
