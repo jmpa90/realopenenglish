@@ -56,7 +56,12 @@ const cases = [
   { template: 'checkpoint', phrases: five.concat(['I watch the races with Alex.']), name: 'Camila', label: 'Fórmula 1, clase 6: Yo y la Fórmula 1',
     opt: { last: { title: 'Con quién veo las carreras', ok: 5, total: 5, comment: 'Muy bien.' }, week: 'Tuve inglés 5 días.', about: 'x'.repeat(300), facts: ['a', 'b', 'c', 'd', 'e', 'f'] } },
   { template: 'checkpoint', phrases: Array(6).fill('W'.repeat(130)), name: 'W'.repeat(30), label: 'L'.repeat(80),
-    opt: { last: { title: 'T'.repeat(40), ok: 4, total: 5, comment: long }, week: long, about: long } }
+    opt: { last: { title: 'T'.repeat(40), ok: 4, total: 5, comment: long }, week: long, about: long } },
+  // From week 3: the replies the tutor may say in English, and a text so long that they are cut.
+  { template: 'beginner', phrases: five, name: 'Hernán', label: 'Fútbol, semana 3, clase 1: ¿Y a ti te gusta?',
+    opt: { answers: ['And you? Do you like soccer? → Yes, I do. Me too.'] } },
+  { template: 'checkpoint', phrases: Array(6).fill('W'.repeat(190)), name: 'W'.repeat(30), label: 'Semana 3, Tu repaso',
+    opt: { last: { title: 'T'.repeat(40), ok: 4, total: 5, comment: long }, week: long, about: long, answers: ['Q'.repeat(48) + ' → ' + 'A'.repeat(48)] } }
 ];
 const py = `
 import json, sys
@@ -66,7 +71,7 @@ h = json.load(open(${JSON.stringify(path.join(root, 'content', 'handoff.json'))}
 out = []
 for c in json.load(sys.stdin):
     o = c['opt']
-    text, cuts = v.build_handoff(h, c['template'], c['phrases'], c['name'], c['label'], last=o.get('last'), review=o.get('review', ()), week=o.get('week', ''), about=o.get('about', ''), facts=o.get('facts', ()))
+    text, cuts = v.build_handoff(h, c['template'], c['phrases'], c['name'], c['label'], last=o.get('last'), review=o.get('review', ()), week=o.get('week', ''), about=o.get('about', ''), facts=o.get('facts', ()), answers=o.get('answers', ()))
     out.append({'text': text, 'cuts': cuts})
 print(json.dumps(out))
 `;
@@ -86,6 +91,10 @@ test('the hand-off text is identical to the reference builder, cut by cut', () =
   assert.ok(ref[1].text.includes("Lo que conté de mí: \"Tengo una gata que se llama 'Luna' y me gusta la Fórmula 1\"\nHáblame en femenino.") && !first.text.includes('\n\n\n'));
   assert.ok(!first.text.includes('recuérdame en una oración la clase pasada') && ref[1].text.includes('recuérdame en una oración la clase pasada'), 'no recap of a class that did not happen');
   assert.ok(ref[5].cuts.length >= 3 && ref[7].cuts.length >= 1, 'the long cases are cut: ' + JSON.stringify([ref[5].cuts, ref[7].cuts]));
+  // Units 1 and 2 send no answers line; week 3 lets the tutor say the lesson's own replies, and nothing else.
+  for (const t of ref.slice(0, 8)) assert.ok(!t.text.includes('contéstame corto'), 'no answers line before week 3');
+  assert.ok(ref[8].text.includes('respuesta que va al lado: And you? Do you like soccer? → Yes, I do. Me too.\n- Una frase a la vez'), ref[8].text);
+  assert.ok(ref[9].cuts.includes('answers') && !ref[9].text.includes('contéstame corto'), 'the answers line is cut before the class is');
 });
 
 test('what the learner already wrote is read: the pet, its name, its sex, the team; never a guess', () => {
@@ -429,5 +438,72 @@ test('tester round 2: a pet that died is never a topic; names of several words; 
   assert.ok(!/número uno/.test(l.phrases[2].es));
   const named = YE.fillItem(l.phrases[2], YE.valuesFor(l, { player: 'Vidal' }, {}), l);
   assert.strictEqual(named.es, 'De los futbolistas, me gusta más Vidal.');
+});
+
+// ---------- The twelve weeks (docs/course-plan.md): units, strands, Tu repaso, Tu minuto ----------
+const realIndex = { lessons: {} };
+for (const f of fs.readdirSync(path.join(root, 'content', 'lessons'))) {
+  const m = /^(.+)-(\d+)\.json$/.exec(f);
+  (realIndex.lessons[m[1]] = realIndex.lessons[m[1]] || []).push(+m[2]);
+}
+const walk = (u, ids) => ids.forEach(id => u.classes.push({ lesson: id, date: '2026-12-01', t: 'x', n: 3, values: {} }));
+const doneWithUnits12 = topics => { const u = YE.newProfile(); u.name = 'Hernán'; u.topics = topics; for (let k = 1; k <= 12; k++) walk(u, [(k <= 3 && topics[0] ? topics[0] : 'daily-life') + '-' + k]); return u; };
+test('weeks: a unit\'s six classes, its strands, and how a class is named', () => {
+  assert.deepStrictEqual(YE.unitSteps(3).map(x => x.n || x.id), [13, 14, 'repaso-u3', 15, 16, 'minuto-u3']);
+  assert.deepStrictEqual(YE.unitSteps(4).map(x => x.n || x.id), [17, 18, 'repaso-u4', 19, 20, 'minuto-u4']);
+  assert.deepStrictEqual([1, 6, 7, 12, 13, 16, 17, 52].map(YE.unitOf), [1, 1, 2, 2, 3, 3, 4, 12]);
+  assert.deepStrictEqual([12, 13, 14, 15, 16, 17].map(YE.strandOf), ['', 'topic', 'life', 'topic', 'life', 'topic']);
+  assert.deepStrictEqual(['soccer-5', 'soccer-13', 'family-14', 'repaso-u3', 'daily-life-16', 'minuto-u3'].map(YE.classWhere),
+    ['clase 5', 'semana 3, clase 1', 'semana 3, clase 2', 'semana 3, Tu repaso', 'semana 3, clase 5', 'semana 3, Tu minuto']);
+  assert.deepStrictEqual(YE.lessonParts('repaso-u3'), { topic: '', n: 0 }, 'a built class has no topic and no session');
+  assert.ok(!YE.doneSessions({ classes: [{ lesson: 'minuto-u3' }] }).has(0));
+});
+test('weeks: soccer and family take their strands; daily-life fills the rest; nobody runs out', () => {
+  const u = doneWithUnits12(['soccer', 'family']);
+  const order = [];
+  for (let g = 0; g < 7; g++) {
+    const p = YE.planNext(u, cat, realIndex);
+    if (p.finished) { order.push('end ' + p.u); break; }
+    assert.strictEqual(p.u, 3);
+    const id = p.b ? p.id : (p.main || p.skins[0] || p.fallback) + '-' + p.n;
+    order.push(id); walk(u, [id]);
+  }
+  assert.deepStrictEqual(order, ['soccer-13', 'family-14', 'repaso-u3', 'soccer-15', 'family-16', 'minuto-u3', 'end 4']);
+  const c = doneWithUnits12(['cooking']);
+  assert.deepStrictEqual([YE.planNext(c, cat, realIndex).skins, YE.planNext(c, cat, realIndex).n], [['cooking'], 13]);
+  walk(c, ['cooking-13']);
+  let p = YE.planNext(c, cat, realIndex);
+  assert.deepStrictEqual([p.n, p.strand, p.skins, p.fallback, p.why], [14, 'life', [], 'daily-life', 'life'], 'no family: the life strand is daily-life');
+  const f = doneWithUnits12(['family']);
+  p = YE.planNext(f, cat, realIndex);
+  assert.deepStrictEqual([p.n, p.skins, p.fallback, p.why], [13, [], 'daily-life', 'life'], 'family has no topic strand: daily-life, never "being written"');
+  walk(f, ['daily-life-13']);
+  assert.deepStrictEqual(YE.planNext(f, cat, realIndex).skins, ['family']);
+  const music = doneWithUnits12(['music']);
+  p = YE.planNext(music, cat, realIndex);
+  assert.deepStrictEqual([p.fallback, p.why], ['daily-life', 'unwritten'], 'music has no week 3 yet: daily-life, said honestly');
+  // The main topic of the topic strand is the one of the latest class among those that have it.
+  const two = doneWithUnits12(['soccer', 'cooking']);
+  walk(two, ['cooking-13', 'daily-life-14', 'repaso-u3']);
+  assert.deepStrictEqual([YE.planNext(two, cat, realIndex).n, YE.planNext(two, cat, realIndex).main], [15, 'cooking']);
+  // Without any written lesson of week 3, the path ends at week 2 as before.
+  const old = { lessons: { formula1: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] } }, f1 = YE.newProfile(); f1.topics = ['formula1'];
+  for (let k = 1; k <= 12; k++) walk(f1, ['formula1-' + k]);
+  assert.deepStrictEqual([YE.planNext(f1, cat, old).finished, YE.planNext(f1, cat, old).u], [true, 3]);
+  assert.strictEqual(YE.planNext(f1, cat, realIndex).fallback, 'daily-life', 'Formula 1 goes on in daily-life');
+});
+test('weeks: Tu repaso mixes due phrases of this week and older ones; Tu minuto takes the week in order', () => {
+  const u = doneWithUnits12(['soccer', 'family']);
+  walk(u, ['soccer-13', 'family-14']);
+  for (const c of u.classes) for (const p of ['p1', 'p2', 'p3']) YE.learn(u, YE.phraseKey(c.lesson, p), c.lesson.endsWith('-13') || c.lesson.endsWith('-14') ? '2026-12-02' : '2026-11-01');
+  const keys = YE.repasoKeys(u, '2026-12-03');
+  assert.strictEqual(keys.length, Object.keys(u.ph).length);
+  assert.ok(/-1[34]\./.test(keys[1]) && !/-1[34]\./.test(keys[0]), 'old and new take turns: ' + keys.slice(0, 4));
+  assert.deepStrictEqual(YE.unitQuestions(u, 3).slice(0, 3), [{ lesson: 'soccer-13', question: 'q1' }, { lesson: 'family-14', question: 'q1' }, { lesson: 'soccer-13', question: 'q2' }]);
+  walk(u, ['repaso-u3', 'soccer-15', 'family-16']);
+  const refs = YE.minutoRefs(u, 3);
+  assert.deepStrictEqual(refs.slice(0, 4).map(r => r.lesson + '.' + r.phrase), ['soccer-13.p1', 'soccer-13.p2', 'soccer-13.p3', 'family-14.p1']);
+  assert.ok(refs.length >= 12 && refs.slice(12).every(r => r.phrase === 'p1'), 'then older classes, one phrase each');
+  assert.ok(!refs.some(r => r.lesson === 'repaso-u3' || /-(6|12)$/.test(r.lesson)), 'never a built class or a checkpoint');
 });
 console.log(`\n${n} tests passed`);
