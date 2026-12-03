@@ -1,0 +1,88 @@
+{
+  "format": 2,
+  "id": "daily-life-1",
+  "topic": "daily-life",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Me presento",
+  "goal_es": "Vas a poder presentarte en inglés: tu nombre, de dónde eres, algo que te gusta, a qué te dedicas y tu día favorito.",
+  "slots": [
+    {"id": "city", "type": "name", "ask_es": "¿De qué ciudad o pueblo eres?", "placeholder_es": "Escribe tu ciudad o pueblo"},
+    {"id": "like", "type": "choice", "ask_es": "¿Cuál de estas cosas te gusta mucho?", "options": [
+      {"en": "music", "es": "la música", "say": "MIU-sik"},
+      {"en": "movies", "es": "el cine", "say": "MU-vis"},
+      {"en": "soccer", "es": "el fútbol", "say": "SA-ker"},
+      {"en": "cooking", "es": "cocinar", "say": "KU-king"},
+      {"en": "reading", "es": "leer", "say": "RII-ding"},
+      {"en": "walking", "es": "caminar", "say": "UO-king"},
+      {"en": "dancing", "es": "bailar", "say": "DAN-sing"},
+      {"en": "the beach", "es": "la playa", "say": "de biich"}
+    ]},
+    {"id": "role", "type": "choice", "ask_es": "¿Cuál te describe mejor hoy?", "options": [
+      {"en": "a student", "es": "soy estudiante", "say": "a STU-dent"},
+      {"en": "retired", "es": "soy jubilado/a", "say": "ri-TAI-erd"},
+      {"en": "a homemaker", "es": "soy dueño/a de casa", "say": "a JOUM-mei-ker"},
+      {"en": "a housekeeper", "es": "soy asesor/a del hogar", "say": "a JAUS-ki-per"},
+      {"en": "an employee", "es": "soy empleado/a", "say": "an em-PLOI-i"},
+      {"en": "my own boss", "es": "soy independiente", "say": "mai oun bos"},
+      {"en": "looking for work", "es": "estoy buscando trabajo", "say": "LU-king for uerk"}
+    ]},
+    {"id": "favday", "type": "choice", "ask_es": "¿Cuál es tu día favorito de la semana?", "options": [
+      {"en": "Monday", "es": "el lunes", "say": "MAN-dei"},
+      {"en": "Tuesday", "es": "el martes", "say": "TUS-dei"},
+      {"en": "Wednesday", "es": "el miércoles", "say": "UENS-dei"},
+      {"en": "Thursday", "es": "el jueves", "say": "ZERS-dei"},
+      {"en": "Friday", "es": "el viernes", "say": "FRAI-dei"},
+      {"en": "Saturday", "es": "el sábado", "say": "SA-ter-dei"},
+      {"en": "Sunday", "es": "el domingo", "say": "SAN-dei"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Hello, I'm {name}.", "es": "Hola, soy {name}.", "say": "je-LOU aim {name}"},
+    {"id": "p2", "en": "I'm from {city}.", "es": "Soy de {city}.", "say": "aim from {city}"},
+    {"id": "p3", "en": "I like {like} a lot.", "es": "Me gusta mucho {like}.", "say": "ai laik {like} a lat"},
+    {"id": "p4", "en": "I'm {role}.", "es": "{role}.", "say": "aim {role}"},
+    {"id": "p5", "en": "My favorite day is {favday}.", "es": "Mi día favorito es {favday}.", "say": "mai FEI-vrit dei is {favday}"}
+  ],
+  "words": [
+    {"en": "Hello", "es": "hola", "say": "je-LOU", "note_es": "Sirve a cualquier hora del día. Hi es lo mismo, más informal."},
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
+    {"en": "from", "es": "de (un lugar)", "say": "from"},
+    {"en": "I like", "es": "me gusta", "say": "ai laik"},
+    {"en": "a lot", "es": "mucho", "say": "a lat", "note_es": "Va al final de la frase: I like music a lot."},
+    {"en": "my favorite", "es": "mi favorito, mi favorita", "say": "mai FEI-vrit"},
+    {"en": "day", "es": "día", "say": "dei"},
+    {"en": "is", "es": "es", "say": "is"}
+  ],
+  "tip": {
+    "id": "im",
+    "title_es": "I'm sirve para «soy» y para «estoy»",
+    "text_es": "En español elegimos entre «soy» y «estoy». En inglés las dos son I'm: «Hello, I'm…» es «Hola, soy…» y «I'm from…» es «Soy de…». Y hay algo que no se puede saltar: en español basta con «Soy de Santiago», pero en inglés siempre va I'm adelante.",
+    "phrases": ["p1", "p2"]
+  },
+  "sound": {
+    "id": "h",
+    "title_es": "La h de Hello sí suena",
+    "text_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave. Hello no es «elou»: es «je-LOU». Pon la mano frente a la boca al decirlo: tienes que sentir el aire.",
+    "words": [{"en": "Hello", "say": "je-LOU"}]
+  },
+  "hunt": [
+    {"en": "hello", "es": "hola", "say": "je-LOU"},
+    {"en": "I'm from", "es": "soy de", "say": "aim from"},
+    {"en": "I like", "es": "me gusta", "say": "ai laik"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "from", "options": ["from", "lot", "day"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "favorite", "options": ["favorite", "from", "hello"]},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What's your name?", "es": "¿Cómo te llamas?", "say": "uats ior neim", "answer": "p1", "keywords": ["hello", "i'm"]},
+    {"id": "q2", "en": "Where are you from?", "es": "¿De dónde eres?", "say": "uer ar iu from", "answer": "p2", "keywords": ["from"]},
+    {"id": "q3", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du", "answer": "p4", "keywords": ["i'm"]}
+  ]
+}

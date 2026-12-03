@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "id": "daily-life-2",
+  "topic": "daily-life",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi día",
+  "goal_es": "Vas a poder contar cómo es tu día: si te levantas temprano, qué no haces, qué tomas en la mañana y cómo es tu vida. Y decir que no entiendes.",
+  "slots": [
+    {"id": "freq", "type": "choice", "ask_es": "¿Te levantas temprano?", "options": [
+      {"en": "always", "es": "siempre", "say": "OL-ueis"},
+      {"en": "usually", "es": "casi siempre", "say": "IU-yu-a-li"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+      {"en": "never", "es": "nunca", "say": "NE-ver"}
+    ]},
+    {"id": "dont", "type": "choice", "ask_es": "¿Cuál de estas cosas no haces?", "options": [
+      {"en": "drive", "es": "manejo", "say": "draiv"},
+      {"en": "cook", "es": "cocino", "say": "kuk"},
+      {"en": "smoke", "es": "fumo", "say": "smouk"},
+      {"en": "watch TV", "es": "veo televisión", "say": "uach ti-VII"},
+      {"en": "eat meat", "es": "como carne", "say": "iit miit"},
+      {"en": "drink coffee", "es": "tomo café", "say": "drink KO-fi"}
+    ]},
+    {"id": "lifeq", "type": "choice", "ask_es": "¿Cómo es tu vida de todos los días?", "options": [
+      {"en": "quiet", "es": "tranquila", "say": "KUAI-et"},
+      {"en": "busy", "es": "agitada", "say": "BI-si"},
+      {"en": "simple", "es": "sencilla", "say": "SIM-pol"},
+      {"en": "good", "es": "buena", "say": "gud"},
+      {"en": "normal", "es": "normal", "say": "NOR-mal"}
+    ]},
+    {"id": "drink", "type": "choice", "ask_es": "¿Qué tomas en la mañana?", "options": [
+      {"en": "coffee", "es": "café", "say": "KO-fi"},
+      {"en": "tea", "es": "té", "say": "tii"},
+      {"en": "milk", "es": "leche", "say": "milk"},
+      {"en": "juice", "es": "jugo", "say": "yus"},
+      {"en": "yerba mate", "es": "mate", "say": "IER-ba MA-tei"},
+      {"en": "water", "es": "agua", "say": "UO-ter"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I {freq} get up early.", "es": "{freq} me levanto temprano.", "say": "ai {freq} guet ap ER-li"},
+    {"id": "p2", "en": "I don't {dont}.", "es": "No {dont}.", "say": "ai dount {dont}"},
+    {"id": "p3", "en": "It's a {lifeq} life.", "es": "Es una vida {lifeq}.", "say": "its a {lifeq} laif"},
+    {"id": "p4", "en": "I have {drink} in the morning.", "es": "En la mañana tomo {drink}.", "say": "ai jav {drink} in de MOR-ning"},
+    {"id": "p5", "en": "I don't understand.", "es": "No entiendo.", "say": "ai dount an-der-STAND"}
+  ],
+  "words": [
+    {"en": "I get up", "es": "me levanto", "say": "ai guet ap"},
+    {"en": "early", "es": "temprano", "say": "ER-li"},
+    {"en": "I don't", "es": "yo no…", "say": "ai dount", "note_es": "Va antes de la acción. Es la forma corta de I do not."},
+    {"en": "It's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de It is."},
+    {"en": "life", "es": "vida", "say": "laif"},
+    {"en": "I have", "es": "tomo, como; también «tengo»", "say": "ai jav", "note_es": "Con comidas y bebidas, have es tomar o comer."},
+    {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+    {"en": "understand", "es": "entender", "say": "an-der-STAND"}
+  ],
+  "tip": {
+    "id": "dont",
+    "title_es": "Para decir que no: don't antes de la acción",
+    "text_es": "En español basta con poner «no» adelante: «No entiendo». En inglés, entre I y la acción va don't: «I don't understand», «I don't drive». Nunca se dice «I no understand». Si mañana no entiendes algo en inglés, ya sabes qué decir.",
+    "phrases": ["p2", "p5"]
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "Las letras del final también se dicen",
+    "text_es": "En español casi ninguna palabra termina en t, p o d, y por eso tendemos a no decirlas. En inglés se dicen, cortitas: don't termina en t («dount»), up termina en p («ap») y understand termina en d. Sin su t final, don't deja de entenderse.",
+    "words": [{"en": "don't", "say": "dount"}, {"en": "up", "say": "ap"}, {"en": "understand", "say": "an-der-STAND"}]
+  },
+  "hunt": [
+    {"en": "morning", "es": "mañana", "say": "MOR-ning"},
+    {"en": "I don't understand", "es": "no entiendo", "say": "ai dount an-der-STAND"},
+    {"en": "I don't know", "es": "no sé", "say": "ai dount nou", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "have", "life"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "understand", "options": ["understand", "early", "morning"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you get up early?", "es": "¿Te levantas temprano?", "say": "du iu guet ap ER-li", "answer": "p1", "keywords": ["get", "up", "early"]},
+    {"id": "q2", "en": "What don't you do?", "es": "¿Qué cosa no haces?", "say": "uat dount iu du", "answer": "p2", "keywords": ["don't"]},
+    {"id": "q3", "en": "What do you have in the morning?", "es": "¿Qué tomas en la mañana?", "say": "uat du iu jav in de MOR-ning", "answer": "p4", "keywords": ["have", "morning"]}
+  ],
+  "review": [
+    {"lesson": "daily-life-1", "phrase": "p1"},
+    {"lesson": "daily-life-1", "phrase": "p2"},
+    {"lesson": "daily-life-1", "phrase": "p3"}
+  ]
+}
