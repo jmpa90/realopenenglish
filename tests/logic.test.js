@@ -42,20 +42,21 @@ const cases = [
   { template: 'beginner', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 1: La Fórmula 1 y yo', opt: {} },
   { template: 'beginner', phrases: five.slice(0, 3), name: 'José Miguel', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
     opt: { last: { title: 'La Fórmula 1 y yo', ok: 3, total: 4, comment: 'Dijiste muy claro tu equipo favorito.' },
-      review: ['My favorite driver is Alex.', 'I like Formula 1.', 'A third one.'], week: '4 de 7 días con inglés. Reconocí una palabra mía en una canción o un video.' } },
+      review: ['My favorite driver is Alex.', 'I like Formula 1.', 'A third one.'], week: 'Tuve inglés 4 días. Reconocí una palabra mía en una canción o un video.',
+      about: 'Tengo una gata que se llama "Luna" y me gusta la Fórmula 1', facts: ['Soy mujer: háblame en femenino.', 'Trátame de tú.', 'Cuando hables de Luna, di «ella».'] } },
   { template: 'beginner', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
-    opt: { last: { title: 'La Fórmula 1 y yo', how: 'mas-o-menos', hard: 'My favorite driver is Alex.' }, review: ['My favorite driver is Alex.'], week: '1 de 7 días con inglés.' } },
+    opt: { last: { title: 'La Fórmula 1 y yo', how: 'mas-o-menos', hard: 'My favorite driver is Alex.' }, review: ['My favorite driver is Alex.'], week: 'Tuve inglés 1 día.' } },
   { template: 'beginner', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
     opt: { last: { title: 'La Fórmula 1 y yo', how: 'bien', hard: null } } },
   { template: 'beginner', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
     opt: { last: { title: 'La Fórmula 1 y yo' }, review: ['I like Formula 1.'] } },
   // Everything long, so the cuts are applied in order until the text fits.
-  { template: 'beginner', phrases: five.map(() => 'W'.repeat(48)), name: 'W'.repeat(40), label: 'L'.repeat(90),
-    opt: { last: { title: 'T'.repeat(50), ok: 4, total: 5, comment: long }, review: ['R'.repeat(48), 'S'.repeat(48)], week: long } },
+  { template: 'beginner', phrases: five.map(() => 'W'.repeat(120)), name: 'W'.repeat(40), label: 'L'.repeat(90),
+    opt: { last: { title: 'T'.repeat(50), ok: 4, total: 5, comment: long }, review: ['R'.repeat(120), 'S'.repeat(120)], week: long, about: long + long, facts: ['F'.repeat(90)] } },
   { template: 'checkpoint', phrases: five.concat(['I watch the races with Alex.']), name: 'Camila', label: 'Fórmula 1, clase 6: Yo y la Fórmula 1',
-    opt: { last: { title: 'Con quién veo las carreras', ok: 5, total: 5, comment: 'Muy bien.' }, week: '5 de 7 días con inglés.' } },
-  { template: 'checkpoint', phrases: Array(6).fill('W'.repeat(48)), name: 'W'.repeat(30), label: 'L'.repeat(80),
-    opt: { last: { title: 'T'.repeat(40), ok: 4, total: 5, comment: long }, week: long } }
+    opt: { last: { title: 'Con quién veo las carreras', ok: 5, total: 5, comment: 'Muy bien.' }, week: 'Tuve inglés 5 días.', about: 'x'.repeat(300), facts: ['a', 'b', 'c', 'd', 'e', 'f'] } },
+  { template: 'checkpoint', phrases: Array(6).fill('W'.repeat(130)), name: 'W'.repeat(30), label: 'L'.repeat(80),
+    opt: { last: { title: 'T'.repeat(40), ok: 4, total: 5, comment: long }, week: long, about: long } }
 ];
 const py = `
 import json, sys
@@ -65,7 +66,7 @@ h = json.load(open(${JSON.stringify(path.join(root, 'content', 'handoff.json'))}
 out = []
 for c in json.load(sys.stdin):
     o = c['opt']
-    text, cuts = v.build_handoff(h, c['template'], c['phrases'], c['name'], c['label'], last=o.get('last'), review=o.get('review', ()), week=o.get('week', ''))
+    text, cuts = v.build_handoff(h, c['template'], c['phrases'], c['name'], c['label'], last=o.get('last'), review=o.get('review', ()), week=o.get('week', ''), about=o.get('about', ''), facts=o.get('facts', ()))
     out.append({'text': text, 'cuts': cuts})
 print(json.dumps(out))
 `;
@@ -78,10 +79,29 @@ test('the hand-off text is identical to the reference builder, cut by cut', () =
     assert.ok(got.chars <= handoff.max_chars, 'case ' + i + ' fits');
   });
   const first = YE.buildHandoff(handoff, 'beginner', five, 'Camila', cases[0].label, {});
-  assert.ok(first.text.includes('CLASE PASADA: ninguna, es mi primera clase') && first.text.includes('REPASO:\nhoy no hay'));
+  assert.ok(first.text.includes('CLASE PASADA: ninguna, es mi primera clase') && first.text.includes('con su significado):\nhoy no hay'));
+  assert.ok(!/\d+ de \d+/.test(ref[1].text) && ref[1].text.includes('algunas quedaron para repasar') && ref[6].text.includes('Me salieron todas las frases.'), 'the last class is never sent as a count');
+  assert.ok(ref[1].text.includes("Lo que conté de mí: \"Tengo una gata que se llama 'Luna' y me gusta la Fórmula 1\"\nSoy mujer: háblame en femenino.") && !first.text.includes('\n\n\n'));
+  assert.ok(!first.text.includes('recuérdame en una oración la clase pasada') && ref[1].text.includes('recuérdame en una oración la clase pasada'), 'no recap of a class that did not happen');
   assert.ok(ref[5].cuts.length >= 3 && ref[7].cuts.length >= 1, 'the long cases are cut: ' + JSON.stringify([ref[5].cuts, ref[7].cuts]));
 });
 
+test('what the learner already wrote is read: the pet, its name, its sex, the team; never a guess', () => {
+  const lesson = n => JSON.parse(fs.readFileSync(path.join(root, 'content', 'lessons', n + '.json'), 'utf8'));
+  const camila = 'me encantan los gatos, tengo una gata que se llama Luna', hernan = 'me gusta el fútbol, soy del Colo, y los gatos';
+  assert.deepStrictEqual(YE.prefillSlots(lesson('pets-1'), camila, {}), { animal: 'cats', pet: 'a female cat', petname: 'Luna' });
+  assert.strictEqual(YE.gateFromAbout('pets', camila), 'yes');
+  assert.deepStrictEqual(YE.prefillSlots(lesson('pets-1'), camila, { pet: 'a dog' }), { animal: 'cats', petname: 'Luna' }, 'a saved answer is never replaced');
+  assert.deepStrictEqual(YE.prefillSlots(lesson('soccer-1'), hernan, {}), { team: 'Colo-Colo' });
+  assert.deepStrictEqual(YE.prefillSlots(lesson('pets-1'), hernan, {}), { animal: 'cats' });
+  assert.strictEqual(YE.gateFromAbout('pets', hernan), '', 'liking cats is not having one: the question is asked');
+  assert.deepStrictEqual(YE.prefillSlots(lesson('soccer-1'), 'trabajo en la noche y los domingos cocino, me gusta el fútbol', {}), {}, 'a time of day said about something else fills nothing');
+  assert.deepStrictEqual(YE.prefillSlots(lesson('pets-1'), 'Tengo dos perros y mi gata Mimi duerme conmigo', {}), { pet: 'two dogs' }, 'two animals: no name is guessed');
+  assert.deepStrictEqual([YE.sexOfEs('una gata'), YE.sexOfEs('un perro'), YE.sexOfEs('un gatito'), YE.sexOfEs('dos gatos')], ['she', 'he', '', '']);
+  assert.deepStrictEqual([YE.yourOf('una gata'), YE.yourOf('dos gatos')], ['tu gata', '']);
+  assert.deepStrictEqual(YE.learnerWord(lesson('soccer-1')), ['solo', 'sola']);
+  assert.strictEqual(YE.doorDefaults('').pace, 3, 'a learner who was not asked gets the gentlest start');
+});
 test('slots: reserved slots, él o ella, o/a endings', () => {
   const f5 = lesson('formula1-5');
   const she = YE.valuesFor(f5, { buddy: 'Ana', 'pron:buddy': 'she', relation: 'friend', trait: 'funny', buddyteam: 'Audi' }, { name: 'Camila' });
@@ -228,7 +248,7 @@ test('the week line, the log and seven-day recall', () => {
   YE.addLog(u, '2026-12-03', 'lesson'); YE.addLog(u, '2026-12-03', 'lesson'); YE.addLog(u, '2026-12-08', 'song', 1); YE.addLog(u, '2026-12-10', 'song', 2);
   assert.strictEqual(u.log.length, 3); assert.strictEqual(u.days, 3);
   u.ms.caught_word = { d: '2026-12-08' }; u.ms.said_it = { d: '2026-12-08' };
-  assert.strictEqual(YE.weekLine(u, '2026-12-10'), '2 de 7 días con inglés. Reconocí una palabra mía en una canción o un video.');
+  assert.strictEqual(YE.weekLine(u, '2026-12-10'), 'Tuve inglés 2 días. Reconocí una palabra mía en una canción o un video.');
   YE.learn(u, 'formula1-1.p1', '2026-12-03');
   assert.deepStrictEqual(YE.duePhrases(u, '2026-12-03'), []);
   assert.deepStrictEqual(YE.duePhrases(u, '2026-12-04'), ['formula1-1.p1']);
