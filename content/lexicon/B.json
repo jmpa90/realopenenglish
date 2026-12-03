@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "words": {
+    "abroad": "a-BROD", "accountant": "a-KAUN-tant", "accounting": "a-KAUN-ting", "administration": "ad-mi-nis-TREI-shon", "ai": "ei-AI", "all": "ol",
+    "analysis": "a-NA-li-sis", "analyst": "A-na-list", "analysts": "A-na-lists", "apis": "ei-pi-AIS", "app": "ap", "apps": "aps",
+    "assistant": "a-SIS-tant", "aws": "ei-da-bol-iu-ES", "bank": "bank", "beginners": "bi-GUI-ners", "bi": "bi-AI", "bug": "bag",
+    "bugs": "bags", "build": "bild", "business": "BIS-nes", "c": "sii", "challenging": "CHA-len-ying", "changes": "CHEIN-yis",
+    "check": "chek", "classmate": "KLAS-meit", "classmates": "KLAS-meits", "clean": "kliin", "client": "KLAI-ent", "clients": "KLAI-ents",
+    "company": "KAM-pa-ni", "computers": "kom-PIU-ters", "coworker": "KOU-uer-ker", "coworkers": "KOU-uer-kers", "creative": "kri-EI-tiv", "dashboard": "DASH-bord",
+    "dashboards": "DASH-bords", "days": "deis", "deadlines": "DED-lains", "deep": "diip", "demanding": "di-MAN-ding", "developer": "di-VE-lo-per",
+    "devops": "DEV-aps", "documentation": "da-kiu-men-TEI-shon", "email": "II-meil", "emails": "II-meils", "engineer": "en-yi-NIR", "engineering": "en-yi-NI-ring",
+    "engineers": "en-yi-NIRS", "excel": "ik-SEL", "explain": "ik-SPLEIN", "finance": "FAI-nans", "finish": "FI-nish", "fix": "fiks",
+    "freelance": "FRII-lans", "future": "FIU-cher", "git": "guit", "gmail": "YII-meil", "google": "GU-gol", "hall": "jol",
+    "holidays": "JA-li-deis", "hospital": "JAS-pi-tal", "human": "JIU-man", "java": "YA-va", "javascript": "YA-va-skript", "kotlin": "KAT-lin",
+    "last-minute": "last-MI-nit", "law": "lo", "lawyer": "LO-ier", "learning": "LER-ning", "linux": "LI-naks", "logistics": "lo-YIS-tiks",
+    "machine": "ma-SHIIN", "manage": "MA-nich", "manager": "MA-ni-yer", "marketing": "MAR-ke-ting", "meetings": "MII-tings", "mentor": "MEN-tor",
+    "messy": "ME-si", "ml": "em-EL", "model": "MA-del", "models": "MA-dels", "most": "moust", "myself": "mai-SELF",
+    "normal": "NOR-mal", "numbers": "NAM-bers", "other": "A-der", "outlook": "AUT-luk", "patient": "PEI-shent", "perfect": "PER-fekt",
+    "php": "pi-eich-PI", "pipeline": "PAIP-lain", "power": "PAU-er", "powerpoint": "PAU-er-point", "present": "pri-SENT", "presentation": "pre-sen-TEI-shon",
+    "presentations": "pre-sen-TEI-shons", "programmer": "PROU-gra-mer", "programming": "PROU-gra-ming", "python": "PAI-zan", "qa": "kiu-EI", "queries": "KUI-ris",
+    "query": "KUI-ri", "r": "ar", "react": "ri-AKT", "receptionist": "ri-SEP-sho-nist", "relaxed": "ri-LAKST", "repetitive": "ri-PE-ti-tiv",
+    "report": "ri-PORT", "reports": "ri-PORTS", "resources": "RII-sor-sis", "rest": "rest", "results": "ri-SALTS", "rust": "rast",
+    "sap": "es-ei-PI", "scientist": "SAI-en-tist", "script": "skript", "secretary": "SE-kre-te-ri", "servers": "SER-vers", "sharp": "sharp",
+    "sheets": "shiits", "slow": "slou", "smart": "smart", "software": "SOFT-uer", "spark": "spark", "sql": "es-kiu-EL",
+    "startup": "START-ap", "statistician": "sta-tis-TI-shan", "statistics": "sta-TIS-tiks", "stressful": "STRES-ful", "summary": "SA-ma-ri", "support": "sa-PORT",
+    "table": "TEI-bol", "tableau": "ta-BLOU", "talk": "tok", "tasks": "tasks", "teammate": "TIIM-meit", "teams": "tiims",
+    "technician": "tek-NI-shan", "technology": "tek-NA-lo-yi", "test": "test", "tight": "tait", "travel": "TRA-vel", "typescript": "TAIP-skript",
+    "university": "iu-ni-VER-si-ti", "used": "iusd", "useful": "IUS-ful", "vacation": "vei-KEI-shon", "watching": "UA-ching", "web": "ueb",
+    "websites": "UEB-saits", "word": "uerd", "worried": "UER-id"
+  }
+}

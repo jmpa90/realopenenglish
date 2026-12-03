@@ -28,7 +28,7 @@
     {"id": "how", "type": "choice", "ask_es": "¿Cómo es tu trabajo?", "options": [
       {"en": "interesting", "es": "interesante", "say": "IN-tres-ting"},
       {"en": "fun", "es": "entretenido", "say": "fan"},
-      {"en": "quiet", "es": "tranquilo", "say": "KUAI-et"},
+      {"en": "easy", "es": "fácil", "say": "II-si"},
       {"en": "hard", "es": "difícil", "say": "jard"},
       {"en": "stressful", "es": "estresante", "say": "STRES-ful"},
       {"en": "boring", "es": "aburrido", "say": "BO-ring"}
