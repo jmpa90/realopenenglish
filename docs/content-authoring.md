@@ -227,6 +227,10 @@ topic with all twelve.
 
 ## 11. What the validator cannot see
 
+(It does see a both-genders form about the wrong person: in a lesson with `{pron}` or `{poss}`, a bare
+"nervioso/a" is refused in any phrase or question whose English does not carry `{pron}`, `{poss}` or the name
+slot, and in the options such a sentence shows. About the learner, write "[nervioso/a]".)
+
 It checks format, limits, the session each word is allowed from, respelling shape and consistency. It cannot
 tell whether the English is natural, the Spanish is right, a respelling matches the real sound, an irregular
 past or third-person verb it does not know slipped in, whether a named person is a public figure, or whether

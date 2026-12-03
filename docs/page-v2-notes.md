@@ -11,9 +11,12 @@ verified. The rule for an open detail was: the simplest behaviour that serves a 
   the note, the path, the profile) and runs in Node too: `node tests/logic.test.js` checks it against the tests
   inside the content files and, for the hand-off text, against `build_handoff` in `tools/validate_content.py`,
   character by character. CI runs it.
-- `tests/local_server.py` stands in for CloudFront, Lambda and Google. `tests/e2e.js` drives the whole learner
-  path in Chromium at phone size (first run, sessions 1, 5, 6 and 8, hand-off, note, log, milestone, reload,
-  version-1 profile, account mode). It is not run in CI.
+- `tests/local_server.py` stands in for CloudFront, Lambda and Google. `tests/live_check.js <address>` walks the
+  learner's path in Chromium at phone size (375×812) against it, and against the published site after a deploy:
+  first runs, sessions in sequence, a checkpoint, hand-off and notes, a class resumed after a reload, the pets
+  gate, the learner's gender. It is not run in CI. Not covered since `tests/e2e.js` was deleted: the two-tap
+  log, milestones, a version-1 profile and account mode in a browser (the logic of the last two is in
+  `tests/logic.test.js` and `backend/test_app.py`).
 - Content is fetched from `content/` as static JSON. The deploy job writes `content/index.json`; a lesson that
   is not in the index is "pronto". A lesson file that fails to load never breaks the page.
 - Opening `index.html` as a local file no longer works (lessons are fetched): use the local server.
@@ -169,3 +172,11 @@ phrase. See `docs/decisions.md` and `docs/integration-notes.md`.
   works through "Lo dije en voz alta". The copy to the clipboard and the recording were tested in Chromium only.
 - **Google sign-in in production** is still off; account mode was tested against the local stand-in.
 - **A 60-year-old using it.** No learner has seen any screen.
+
+**Review pass (3 Dec, night):** a topic may ask one question before its first lesson (`gate` in the catalogue,
+spec 4.6). `pets` asks "¿Tienes mascota?": "Sí" is the topic as written; "No, pero hay un animal que quiero
+mucho…" gives the variant wording of each pets lesson; "No" asks which animals the learner likes and moves them
+to the generic topic with that interest (the pets topic leaves their list). The answer is under "Sobre mí",
+"Lo que sé de ti", with "Cambiar". "Prefiero no decir" writes forms side by side together ("profesor
+universitario o profesora universitaria"). Not built: the gate does not tell an animal "de antes" from a living
+one, so sessions 5 and 7 of the variant still speak of that animal in the present (session 8 offers "ya no está").

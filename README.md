@@ -12,7 +12,8 @@ the lesson player, the ChatGPT hand-off and its note, the daily log, milestones 
   `js/app.js` the screens, `js/player.js` the lesson player. `docs/page-v2-notes.md` lists the choices made where
   the plan and the spec were open, the divergences, and what is not verified.
 - `tests/`: `node tests/logic.test.js` (in CI); `python3 tests/local_server.py` serves the page, the content and
-  the API locally with a simulated Google; `node tests/e2e.js` drives the whole learner path in Chromium.
+  the API locally with a simulated Google; `node tests/live_check.js <address>` walks the learner's path in Chromium at phone size, against that
+  server or the published site.
 - `backend/app.py`: login (Google) and profile API, a single Lambda. Tests: `cd backend && python3 -m unittest test_app`.
 - `infra/site.yaml`, `infra/deploy.sh`: S3 + CloudFront + Lambda + DynamoDB, deployed with one command.
 - `docs/google-login.md`: how to turn on Google sign-in.

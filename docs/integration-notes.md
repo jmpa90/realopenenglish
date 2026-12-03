@@ -14,15 +14,20 @@ Done on 3 Dec 2026 for batches A to F (all 26 topics, 114 lessons). For the next
 4. **Gendered forms.** Authors write "cansado/a". About the learner it becomes "[cansado/a]"; about the named
    person or pet of a `{pron}` lesson it stays bare; about a chosen thing add `agree` and `"g"` on that slot's
    options (see `cars-2`); a third party the page does not know is reworded. In a `{pron}` lesson check each
-   bare form by hand: the validator only catches sentences that open with *I*. Do not reword for taste.
+   bare form is refused in any phrase or question that does not carry `{pron}`, `{poss}` or the name slot,
+   and in the options it shows (statements and questions alike). Do not reword for taste.
 5. `test_pending_then_complete` builds its unfinished topics by deleting files from a copy; it does not depend
    on any topic being unfinished.
 6. A new site folder must be added to the deploy step and the smoke check in `.github/workflows/ci.yml`, and to
    `tests/local_server.py`. `intro/` is copied from `origin/video/intro:video/intro/`; three font sizes in
    `intro.css` were raised to 11.5 px here, so reapply that if the files are copied again. The text inside the
    animation is a copy (`C` in `intro.js`).
-7. Push `main`, wait for CI, then check live at 375×812 (`tests/live_check.js <url>`): landing with the
-   animation, a first run, sessions in sequence, the generic topic, the hand-off text and a pasted note.
-
-Open after this pass: `tests/e2e.js` still describes the page before the batches (four Formula 1 lessons,
-"adelantar") and fails; `tests/live_check.js` replaces it for now.
+7. Before pushing, run the browser test against the local server (`python3 tests/local_server.py --no-google`,
+   then `node tests/live_check.js http://localhost:8765`); push `main`, wait for CI, and run it again against
+   the published address. It is the only browser test (`tests/e2e.js` described the page before the batches
+   and was deleted): landing, first runs, sessions in sequence, a checkpoint, the pets gate with its three
+   answers, the learner's gender (first run, a profile never asked, "Sobre mí"), the generic topic, the
+   hand-off text and pasted notes.
+8. A topic with a `gate` (spec 4.6): a change to a lesson of that topic is also a change to its variant.
+   `python3 tools/validate_content.py` reports a variant's problems as `[variant <id>]`. `docs/review-applied.md`
+   says what the review pass of 3 Dec changed and what it left.
