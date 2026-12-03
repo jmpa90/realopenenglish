@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "id": "formula1-1",
+  "topic": "formula1",
+  "lesson": 1,
+  "level": "a0",
+  "title_es": "La Fórmula 1 y yo",
+  "goal_es": "Vas a poder decir en inglés que te gusta la Fórmula 1, cuál es tu equipo, quién es tu piloto y cuándo ves las carreras.",
+  "slots": [
+    {
+      "id": "team",
+      "type": "choice",
+      "ask_es": "¿Cuál es tu equipo favorito?",
+      "other": true,
+      "options": [
+        {"en": "Ferrari", "es": "Ferrari", "say": "fe-RA-ri"},
+        {"en": "McLaren", "es": "McLaren", "say": "ma-KLA-ren"},
+        {"en": "Mercedes", "es": "Mercedes", "say": "mer-SEI-dis"},
+        {"en": "Red Bull", "es": "Red Bull", "say": "red bul"},
+        {"en": "Williams", "es": "Williams", "say": "UIL-iams"},
+        {"en": "Aston Martin", "es": "Aston Martin", "say": "AS-ton MAR-tin"},
+        {"en": "Alpine", "es": "Alpine", "say": "al-PIIN"},
+        {"en": "Haas", "es": "Haas", "say": "jas"}
+      ]
+    },
+    {
+      "id": "driver",
+      "type": "name",
+      "ask_es": "¿Quién es tu piloto favorito?",
+      "placeholder_es": "Escribe su nombre"
+    },
+    {
+      "id": "when",
+      "type": "choice",
+      "ask_es": "¿Cuándo ves las carreras?",
+      "options": [
+        {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+        {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+        {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+        {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}
+      ]
+    },
+    {
+      "id": "who",
+      "type": "choice",
+      "ask_es": "¿Con quién las ves?",
+      "options": [
+        {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
+        {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
+        {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
+        {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
+        {"en": "alone", "es": "solo/a", "say": "a-LOUN"}
+      ]
+    }
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like Formula 1.", "es": "Me gusta la Fórmula 1.", "say": "ai laik FOR-miu-la uan"},
+    {"id": "p2", "en": "My favorite team is {team}.", "es": "Mi equipo favorito es {team}.", "say": "mai FEI-vrit tiim is {team}"},
+    {"id": "p3", "en": "My favorite driver is {driver}.", "es": "Mi piloto favorito es {driver}.", "say": "mai FEI-vrit DRAI-ver is {driver}"},
+    {"id": "p4", "en": "I watch the races {when}.", "es": "Veo las carreras {when}.", "say": "ai uach de REI-sis {when}"},
+    {"id": "p5", "en": "I watch {who}.", "es": "Las veo {who}.", "say": "ai uach {who}"}
+  ],
+  "words": [
+    {"en": "I like", "es": "me gusta", "say": "ai laik"},
+    {"en": "my", "es": "mi", "say": "mai"},
+    {"en": "favorite", "es": "favorito, favorita", "say": "FEI-vrit"},
+    {"en": "team", "es": "equipo", "say": "tiim"},
+    {"en": "is", "es": "es", "say": "is"},
+    {"en": "driver", "es": "piloto", "say": "DRAI-ver", "note_es": "En la Fórmula 1 se dice driver. Pilot se usa para los aviones."},
+    {"en": "I watch", "es": "veo", "say": "ai uach", "note_es": "Watch es ver algo que pasa en una pantalla o en vivo: carreras, partidos, series."},
+    {"en": "the races", "es": "las carreras", "say": "de REI-sis"}
+  ],
+  "tip": {
+    "id": "adjective-first",
+    "title_es": "Primero favorite, después team",
+    "text_es": "En español decimos «equipo favorito». En inglés el orden es al revés: primero cómo es y después la cosa. Por eso se dice «favorite team» y «favorite driver», siempre en ese orden.",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "silent-e",
+    "title_es": "La e del final no suena",
+    "text_es": "En muchas palabras en inglés, la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Favorite no termina en «te»: es «FEI-vrit».",
+    "words": [
+      {"en": "like", "say": "laik"},
+      {"en": "favorite", "say": "FEI-vrit"}
+    ]
+  },
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "favorite", "options": ["favorite", "watch", "races"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "watch", "options": ["watch", "driver", "favorite"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you like Formula 1?", "es": "¿Te gusta la Fórmula 1?", "say": "du iu laik FOR-miu-la uan", "answer": "p1", "keywords": ["like"]},
+    {"id": "q2", "en": "What's your favorite team?", "es": "¿Cuál es tu equipo favorito?", "say": "uats ior FEI-vrit tiim", "answer": "p2", "keywords": ["favorite", "team"]},
+    {"id": "q3", "en": "When do you watch the races?", "es": "¿Cuándo ves las carreras?", "say": "uen du iu uach de REI-sis", "answer": "p4", "keywords": ["watch", "races"]}
+  ]
+}
