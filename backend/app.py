@@ -11,18 +11,30 @@ Routes (all behind CloudFront, same origin as the page):
   GET  /api/me                  {"account": {...}, "profile": {...} | null} or 401
   PUT  /api/profile             stores the learner's profile (JSON object, 32 KiB at most), 204
   POST /api/me/delete           body {"confirm": "ELIMINAR"}; deletes the account, 204
+
+The lesson generator (docs/lesson-generator.md), off while /realopenenglish/anthropic-api-key is missing or "unset":
+  POST /api/interest            body {"row": id} or {"text": "..."}, optional "gid"; reports an interest with no
+                                topic. {"on": false} when off; otherwise {"on": true, "state", "key", ...}
+  GET  /api/interest?key=...    the state of a reported interest: queued, running, ready (with topic), declined,
+                                failed, capped, withdrawn, rejected, unknown
+  GET  /api/admin/withdraw      the owner's signed link from the notification email: a page with one button
+  POST /api/admin/withdraw      takes a generated topic off the site (signed; no x-roe header: the signature is
+                                the proof)
 """
 import base64
 import hashlib
 import hmac
 import json
 import os
+import re
 import secrets
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+
+import interest
 
 SESSION_COOKIE = "roe_session"   # HttpOnly, signed session
 HINT_COOKIE = "roe_logged_in"    # readable by the page: only says a session exists
@@ -32,17 +44,27 @@ FLOW_TTL = 600
 PROFILE_MAX = 32 * 1024
 SSM_PREFIX = os.environ.get("SSM_PREFIX", "/realopenenglish")
 CONFIG_TTL = 300
+# Lesson generator: what the API enforces before anything is queued (the worker enforces the spend cap too).
+MONTHLY_CAP_USD = 20.0
+START_MARGIN_USD = 2.0          # a new topic starts only while the month has at least this much left under the cap
+LIMIT_PER_IP_HOUR = 6
+LIMIT_PER_GUEST_DAY = 4
+LIMIT_NEW_PER_DAY = 25          # new interests queued per day, for everyone together
+COUNTER_TTL = 3 * 24 * 3600
+KEY_OFF = ("", "unset")
+NUDGE_AFTER = 3600
 
 
 class Config:
     def __init__(self, base_url, session_key, client_id="", client_secret="", origin_secret="",
                  auth_url="https://accounts.google.com/o/oauth2/v2/auth",
                  token_url="https://oauth2.googleapis.com/token",
-                 userinfo_url="https://openidconnect.googleapis.com/v1/userinfo"):
+                 userinfo_url="https://openidconnect.googleapis.com/v1/userinfo", generator_on=False):
         self.base_url = base_url.rstrip("/")
         self.session_key = session_key if isinstance(session_key, bytes) else session_key.encode()
         self.client_id, self.client_secret, self.origin_secret = client_id, client_secret, origin_secret
         self.auth_url, self.token_url, self.userinfo_url = auth_url, token_url, userinfo_url
+        self.generator_on = generator_on   # only whether a key is stored; the key itself is never kept here
 
     @property
     def google_enabled(self):
@@ -62,11 +84,12 @@ def load_config():
     if _cached[1] is not None and time.time() - _cached[0] < CONFIG_TTL:
         return _cached[1]
     import boto3
-    names = ["public-base-url", "session-key", "google-client-id", "google-client-secret"]
+    names = ["public-base-url", "session-key", "google-client-id", "google-client-secret", "anthropic-api-key"]
     got = boto3.client("ssm").get_parameters(Names=[f"{SSM_PREFIX}/{n}" for n in names], WithDecryption=True)
     p = {x["Name"].rsplit("/", 1)[1]: x["Value"] for x in got["Parameters"]}
     cfg = Config(p["public-base-url"], p["session-key"], p.get("google-client-id", ""),
-                 p.get("google-client-secret", ""), os.environ.get("ORIGIN_SECRET", ""))
+                 p.get("google-client-secret", ""), os.environ.get("ORIGIN_SECRET", ""),
+                 generator_on=p.pop("anthropic-api-key", "").strip() not in KEY_OFF)
     _cached = (time.time(), cfg)
     return cfg
 
@@ -95,6 +118,27 @@ class DynamoStore:
 
     def delete(self, pk):
         self.table.delete_item(Key={"pk": pk})
+
+    def add(self, pk, field, amount=1, ttl=None):
+        """Atomically adds to a number and returns the new value (a counter for rate limits)."""
+        expr, values = "ADD #f :n", {":n": amount}
+        if ttl:
+            expr += " SET #t = if_not_exists(#t, :t)"
+            values[":t"] = ttl
+        got = self.table.update_item(Key={"pk": pk}, UpdateExpression=expr, ExpressionAttributeValues=values,
+                                     ExpressionAttributeNames={"#f": field, **({"#t": "ttl"} if ttl else {})},
+                                     ReturnValues="UPDATED_NEW")
+        return got["Attributes"][field]
+
+
+class SqsQueue:
+    """Where the API leaves work for the generator worker (backend/generator/worker.py)."""
+    def __init__(self, url):
+        self.url = url
+
+    def enqueue(self, message):
+        import boto3
+        boto3.client("sqs").send_message(QueueUrl=self.url, MessageBody=json.dumps(message))
 
 
 def _http(url, form=None, bearer=None):
@@ -225,19 +269,152 @@ def _callback(event, cfg, store, http):
                      [_cookie(cfg, FLOW_COOKIE, "", 0, path="/auth")])
 
 
+# ---------- lesson generator ----------
+def _hash(text):
+    return hashlib.sha256(str(text).encode()).hexdigest()[:20]
+
+
+def _client_ip(headers, event):
+    """The viewer's address: CloudFront puts it first in x-forwarded-for."""
+    xff = headers.get("x-forwarded-for", "")
+    return xff.split(",")[0].strip() or event.get("requestContext", {}).get("http", {}).get("sourceIp", "")
+
+
+def _month_spend(store):
+    item = store.get("spend#" + time.strftime("%Y-%m", time.gmtime()))
+    return float(item.get("usd", 0)) if item else 0.0
+
+
+STATES = ("queued", "running", "ready", "declined", "failed", "capped", "withdrawn")
+
+
+def _interest_state(store, item):
+    """A request's state as the page sees it. Once the worker has linked it to a topic, the topic's state wins."""
+    out = {"on": True, "state": item.get("state", "queued"), "key": item["pk"].split("#", 1)[1]}
+    if item.get("label"):
+        out["label"] = item["label"]
+    topic = item.get("topic")
+    if topic:
+        job = store.get("gen#" + topic) or {}
+        out["topic"] = topic
+        out["state"] = job.get("state", out["state"])
+        if job.get("name_es"):
+            out["name_es"] = job["name_es"]
+    if out["state"] not in STATES:
+        out["state"] = "running"
+    if out["state"] != "ready":
+        out.pop("topic", None)
+    return out
+
+
+def _nudge(store, queue, item):
+    """Work that stopped (the key was missing or failing, a worker timed out) is queued again, at most once an hour."""
+    now = int(time.time())
+    if item.get("state") == "queued" and now - int(item.get("updated", now)) > NUDGE_AFTER:
+        store.put(dict(item, updated=now))
+        queue.enqueue({"key": item["pk"].split("#", 1)[1]})
+    elif item.get("topic"):
+        job = store.get("gen#" + item["topic"])
+        if job and job.get("state") == "running" and now - int(job.get("updated", now)) > NUDGE_AFTER:
+            store.put(dict(job, updated=now))
+            queue.enqueue({"job": item["topic"]})
+
+
+def _report_interest(event, cfg, store, queue, headers, body):
+    if not cfg.generator_on:
+        return _resp(200, {"on": False})
+    if not isinstance(body, dict):
+        return _resp(400, {"error": "invalid_body"})
+    key, label = interest.request_key(text=body.get("text") if "row" not in body else None, row=body.get("row"))
+    if key is None:
+        return _resp(200, {"on": True, "state": "rejected"})
+    now, gm = int(time.time()), time.gmtime()
+    hour, day, ttl = time.strftime("%Y%m%d%H", gm), time.strftime("%Y%m%d", gm), int(time.time()) + COUNTER_TTL
+    if store.add(f"rl#ip#{_hash(_client_ip(headers, event))}#{hour}", "n", 1, ttl) > LIMIT_PER_IP_HOUR:
+        return _resp(429, {"on": True, "state": "busy"})
+    gid = body.get("gid")
+    if isinstance(gid, str) and gid and store.add(f"rl#gid#{_hash(gid[:64])}#{day}", "n", 1, ttl) > LIMIT_PER_GUEST_DAY:
+        return _resp(429, {"on": True, "state": "busy"})
+    known = store.get("req#" + key)
+    if known:
+        _nudge(store, queue, known)
+        return _resp(200, _interest_state(store, known))
+    if _month_spend(store) > MONTHLY_CAP_USD - START_MARGIN_USD:
+        return _resp(200, {"on": True, "state": "capped"})
+    if store.add(f"rl#new#{day}", "n", 1, ttl) > LIMIT_NEW_PER_DAY:
+        return _resp(200, {"on": True, "state": "capped"})
+    item = {"pk": "req#" + key, "state": "queued", "created": now, "updated": now}
+    if label:
+        item["label"] = label
+    if not store.put(item, only_if_absent=True):   # the same interest, reported at the same moment by someone else
+        return _resp(200, _interest_state(store, store.get("req#" + key)))
+    queue.enqueue({"key": key})
+    return _resp(200, _interest_state(store, item))
+
+
+def _interest_status(event, cfg, store, queue):
+    if not cfg.generator_on:
+        return _resp(200, {"on": False})
+    key = (event.get("queryStringParameters") or {}).get("key", "")
+    item = store.get("req#" + key) if isinstance(key, str) and 0 < len(key) <= 60 else None
+    if item:
+        _nudge(store, queue, item)
+    return _resp(200, _interest_state(store, item) if item else {"on": True, "state": "unknown"})
+
+
+def _page(status, title, body):
+    html = ('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + _esc(title) + '</title>'
+            '<style>body{font:18px system-ui,sans-serif;margin:2rem auto;max-width:30rem;padding:0 1rem}'
+            'button{font:inherit;padding:.8rem 1.2rem;border-radius:.6rem;border:0;background:#b3261e;color:#fff}</style>'
+            '</head><body><h1>' + _esc(title) + '</h1>' + body + '</body></html>')
+    return {"statusCode": status, "headers": {"cache-control": "no-store", "content-type": "text/html; charset=utf-8",
+                                              "referrer-policy": "no-referrer", "x-frame-options": "DENY"}, "body": html}
+
+
+def _esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def _withdraw(event, cfg, queue, method):
+    if method == "GET":
+        fields = event.get("queryStringParameters") or {}
+    else:
+        raw = event.get("body") or ""
+        if event.get("isBase64Encoded"):
+            raw = base64.b64decode(raw).decode("utf-8", "replace")
+        fields = dict(urllib.parse.parse_qsl(raw))
+    topic, exp, sig = str(fields.get("topic", "")), str(fields.get("exp", "")), str(fields.get("sig", ""))
+    ok = (re.fullmatch(r"gen-[a-z0-9]+(-[a-z0-9]+)*", topic) and exp.isdigit() and int(exp) > time.time()
+          and interest.verify(cfg.session_key, sig, "withdraw", topic, exp))
+    if not ok:
+        return _page(403, "Enlace no válido", "<p>El enlace venció o no es correcto. Usa el comando del correo.</p>")
+    if method == "GET":   # a mail scanner that opens the link only sees this page; the button does the work
+        hidden = "".join(f'<input type="hidden" name="{k}" value="{_esc(v)}">' for k, v in
+                         (("topic", topic), ("exp", exp), ("sig", sig)))
+        return _page(200, "Retirar un tema generado",
+                     f"<p>El tema <b>{_esc(topic)}</b> sale del sitio. Quien lo tenía sigue con su clase general.</p>"
+                     f'<form method="post">{hidden}<button type="submit">Retirar este tema</button></form>')
+    queue.enqueue({"action": "withdraw", "topic": topic})
+    return _page(200, "Listo", f"<p>El tema <b>{_esc(topic)}</b> sale del sitio en menos de un minuto.</p>")
+
+
 def _account(event, cfg, store):
     s = verify(_cookies_of(event).get(SESSION_COOKIE, ""), cfg.session_key, "web")
     return store.get(f"acct#{s['sub']}") if s else None
 
 
-def handler(event, context=None, store=None, cfg=None, http=_http):
+def handler(event, context=None, store=None, cfg=None, http=_http, queue=None):
     cfg = cfg or load_config()
     store = store or DynamoStore(os.environ["TABLE"])
+    queue = queue or SqsQueue(os.environ.get("QUEUE_URL", ""))
     headers = {k.lower(): v for k, v in (event.get("headers") or {}).items()}
     if cfg.origin_secret and not hmac.compare_digest(headers.get("x-origin-verify", ""), cfg.origin_secret):
         return _resp(403, {"error": "forbidden"})
     method = event.get("requestContext", {}).get("http", {}).get("method", "GET")
     path = event.get("rawPath", "/")
+    if path == "/api/admin/withdraw" and method in ("GET", "POST"):
+        return _withdraw(event, cfg, queue, method)   # signed by the worker; no x-roe header from an email link
     # State-changing requests must come from the page itself: a custom header cannot be sent cross-site without CORS.
     if method not in ("GET", "HEAD") and headers.get("x-roe") != "1":
         return _resp(403, {"error": "forbidden"})
@@ -251,6 +428,15 @@ def handler(event, context=None, store=None, cfg=None, http=_http):
         return _callback(event, cfg, store, http)
     if (method, path) == ("POST", "/auth/logout"):
         return _resp(204, cookies=clear)
+
+    if (method, path) == ("GET", "/api/interest"):
+        return _interest_status(event, cfg, store, queue)
+    if (method, path) == ("POST", "/api/interest"):
+        try:
+            _, body = _body_json(event)
+        except ValueError:
+            return _resp(400, {"error": "invalid_json"})
+        return _report_interest(event, cfg, store, queue, headers, body)
 
     if path in ("/api/me", "/api/profile", "/api/me/delete"):
         acct = _account(event, cfg, store)

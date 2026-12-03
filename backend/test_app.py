@@ -27,6 +27,13 @@ class FakeStore:
     def delete(self, pk):
         self.items.pop(pk, None)
 
+    def add(self, pk, field, amount=1, ttl=None):
+        item = self.items.setdefault(pk, {"pk": pk})
+        item[field] = item.get(field, 0) + amount
+        if ttl:
+            item.setdefault("ttl", ttl)
+        return item[field]
+
 
 class FakeGoogle(BaseHTTPRequestHandler):
     challenge = None                      # set by the test from the authorize redirect
@@ -199,3 +206,129 @@ class Flow(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FakeQueue:
+    def __init__(self):
+        self.sent = []
+
+    def enqueue(self, message):
+        self.sent.append(message)
+
+
+class Generator(unittest.TestCase):
+    """The routes of the lesson generator (docs/lesson-generator.md). The worker has its own tests."""
+    def setUp(self):
+        self.cfg = app.Config("https://site.test", "k" * 32, "", "", "edge", generator_on=True)
+        self.store, self.queue = FakeStore(), FakeQueue()
+
+    def call(self, method, path, body=None, query=None, ip="1.2.3.4", roe=True, raw=None):
+        h = {"x-origin-verify": "edge", "x-forwarded-for": f"{ip}, 10.0.0.1"}
+        if roe:
+            h["x-roe"] = "1"
+        ev = {"rawPath": path, "requestContext": {"http": {"method": method}}, "headers": h, "queryStringParameters": query}
+        if body is not None:
+            ev["body"] = json.dumps(body)
+        if raw is not None:
+            ev["body"] = raw
+        r = app.handler(ev, store=self.store, cfg=self.cfg, queue=self.queue)
+        return r["statusCode"], (json.loads(r["body"]) if r["headers"].get("content-type", "").startswith("application/json") else r["body"])
+
+    def test_off_without_a_key_stores_and_sends_nothing(self):
+        self.cfg.generator_on = False
+        self.assertEqual(self.call("POST", "/api/interest", {"row": "chess"}), (200, {"on": False}))
+        self.assertEqual(self.call("GET", "/api/interest", query={"key": "row:chess"}), (200, {"on": False}))
+        self.assertEqual((self.store.items, self.queue.sent), ({}, []))
+
+    def test_unset_and_missing_key_mean_off(self):
+        class SSM:
+            def __init__(self, value): self.value = value
+            def get_parameters(self, Names, WithDecryption):
+                p = [{"Name": "/realopenenglish/public-base-url", "Value": "https://x"}, {"Name": "/realopenenglish/session-key", "Value": "k" * 32}]
+                if self.value is not None:
+                    p.append({"Name": "/realopenenglish/anthropic-api-key", "Value": self.value})
+                return {"Parameters": p}
+        import sys, types
+        for value, on in ((None, False), ("unset", False), (" unset\n", False), ("", False), ("sk-ant-test", True)):
+            fake = types.SimpleNamespace(client=lambda name, v=value: SSM(v))
+            sys.modules["boto3"], app._cached = fake, (0.0, None)
+            try:
+                self.assertEqual(app.load_config().generator_on, on, value)
+                self.assertFalse(hasattr(app.load_config(), "anthropic_api_key"))
+            finally:
+                del sys.modules["boto3"]
+                app._cached = (0.0, None)
+
+    def test_a_row_is_queued_once_and_deduplicated(self):
+        code, body = self.call("POST", "/api/interest", {"row": "chess", "gid": "g1"})
+        self.assertEqual((code, body["state"], body["key"]), (200, "queued", "row:chess"))
+        code, again = self.call("POST", "/api/interest", {"row": "chess", "gid": "g2"}, ip="5.6.7.8")
+        self.assertEqual(again["state"], "queued")
+        self.assertEqual(self.queue.sent, [{"key": "row:chess"}])
+        self.assertEqual(self.call("GET", "/api/interest", query={"key": "row:chess"})[1]["state"], "queued")
+
+    def test_free_text_becomes_a_short_key_and_bad_text_is_rejected(self):
+        body = self.call("POST", "/api/interest", {"text": "Me gusta mucho la astronomía, y mi gata"})[1]
+        self.assertEqual((body["key"], body["label"]), ("astronomia", "astronomía"))
+        for text in ("quiero aprender inglés para mi trabajo", "me gusta el porno", "juego al golf los domingos con mi papá", "", 7):
+            self.assertEqual(self.call("POST", "/api/interest", {"text": text})[1], {"on": True, "state": "rejected"}, text)
+        self.assertEqual(self.call("POST", "/api/interest", {"row": "../x"})[1]["state"], "rejected")
+        self.assertEqual(self.queue.sent, [{"key": "astronomia"}])
+
+    def test_ready_topic_and_name_come_from_the_job(self):
+        self.call("POST", "/api/interest", {"row": "chess"})
+        self.store.put({"pk": "req#row:chess", "state": "running", "topic": "gen-chess", "created": 1})
+        self.store.put({"pk": "gen#gen-chess", "state": "running", "name_es": "Ajedrez"})
+        self.assertNotIn("topic", self.call("GET", "/api/interest", query={"key": "row:chess"})[1])
+        self.store.items["gen#gen-chess"]["state"] = "ready"
+        body = self.call("GET", "/api/interest", query={"key": "row:chess"})[1]
+        self.assertEqual((body["state"], body["topic"], body["name_es"]), ("ready", "gen-chess", "Ajedrez"))
+
+    def test_rate_limits_per_ip_and_per_guest(self):
+        for i in range(app.LIMIT_PER_IP_HOUR):
+            self.assertEqual(self.call("POST", "/api/interest", {"row": f"r{i}"})[0], 200)
+        self.assertEqual(self.call("POST", "/api/interest", {"row": "rx"})[0], 429)
+        for i in range(app.LIMIT_PER_GUEST_DAY):
+            self.assertEqual(self.call("POST", "/api/interest", {"row": f"g{i}", "gid": "same"}, ip=f"9.9.9.{i}")[0], 200)
+        self.assertEqual(self.call("POST", "/api/interest", {"row": "gx", "gid": "same"}, ip="8.8.8.8")[0], 429)
+
+    def test_spend_cap_stops_new_work(self):
+        import time as t
+        self.store.put({"pk": "spend#" + t.strftime("%Y-%m", t.gmtime()), "usd": app.MONTHLY_CAP_USD - 1})
+        self.assertEqual(self.call("POST", "/api/interest", {"row": "chess"})[1], {"on": True, "state": "capped"})
+        self.assertEqual(self.queue.sent, [])
+
+    def test_report_needs_the_page_header(self):
+        self.assertEqual(self.call("POST", "/api/interest", {"row": "chess"}, roe=False)[0], 403)
+
+    def test_withdraw_link_shows_a_button_and_the_post_queues_the_withdrawal(self):
+        exp = str(int(time.time()) + 3600)
+        sig = app.interest.sign(self.cfg.session_key, "withdraw", "gen-chess", exp)
+        code, page = self.call("GET", "/api/admin/withdraw", query={"topic": "gen-chess", "exp": exp, "sig": sig}, roe=False)
+        self.assertEqual(code, 200)
+        self.assertIn('<form method="post">', page)
+        self.assertEqual(self.queue.sent, [])     # opening the link changes nothing
+        form = urllib.parse.urlencode({"topic": "gen-chess", "exp": exp, "sig": sig})
+        self.assertEqual(self.call("POST", "/api/admin/withdraw", raw=form, roe=False)[0], 200)
+        self.assertEqual(self.queue.sent, [{"action": "withdraw", "topic": "gen-chess"}])
+        for bad in ({"topic": "gen-other", "exp": exp, "sig": sig}, {"topic": "gen-chess", "exp": "1", "sig": sig},
+                    {"topic": "gen-chess", "exp": exp, "sig": "0" * 64}, {"topic": "formula1", "exp": exp, "sig": sig}):
+            self.assertEqual(self.call("POST", "/api/admin/withdraw", raw=urllib.parse.urlencode(bad), roe=False)[0], 403)
+        self.assertEqual(len(self.queue.sent), 1)
+
+
+class GeneratorNudge(unittest.TestCase):
+    setUp, call = Generator.setUp, Generator.call
+
+    def test_stalled_work_is_queued_again_after_an_hour(self):
+        self.call("POST", "/api/interest", {"row": "chess"})
+        self.store.items["req#row:chess"]["updated"] = int(time.time()) - app.NUDGE_AFTER - 5
+        self.call("GET", "/api/interest", query={"key": "row:chess"})
+        self.call("GET", "/api/interest", query={"key": "row:chess"})
+        self.assertEqual(self.queue.sent, [{"key": "row:chess"}, {"key": "row:chess"}])   # the report, then one nudge
+        self.store.items["req#row:chess"].update(state="running", topic="gen-chess")
+        self.store.put({"pk": "gen#gen-chess", "state": "running", "updated": int(time.time()) - app.NUDGE_AFTER - 5})
+        self.call("GET", "/api/interest", query={"key": "row:chess"})
+        self.call("GET", "/api/interest", query={"key": "row:chess"})
+        self.assertEqual(self.queue.sent[-1], {"job": "gen-chess"})
+        self.assertEqual(len(self.queue.sent), 3)
