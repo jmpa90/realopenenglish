@@ -1,0 +1,79 @@
+{
+  "format": 2,
+  "id": "driving-3",
+  "topic": "driving",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Con un pasajero o un cliente",
+  "goal_es": "Vas a poder ofrecer llevar a alguien o llevar algo, decir qué quieres lograr, preguntar adónde va la persona y si es aquí.",
+  "slots": [
+    {"id": "take", "type": "choice", "ask_es": "¿Qué le puedes ofrecer a un pasajero o a un cliente?", "options": [
+      {"en": "you there", "es": "llevarte allá", "say": "iu der"},
+      {"en": "you home", "es": "llevarte a tu casa", "say": "iu joum"},
+      {"en": "you downtown", "es": "llevarte al centro", "say": "iu daun-TAUN"},
+      {"en": "it there", "es": "llevarlo allá", "say": "it der"},
+      {"en": "it today", "es": "llevarlo hoy", "say": "it tu-DEI"}
+    ]},
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
+      {"en": "buy a truck", "es": "comprar un camión", "say": "bai a trak"},
+      {"en": "buy a car", "es": "comprar un auto", "say": "bai a kar"},
+      {"en": "buy a motorcycle", "es": "comprar una moto", "say": "bai a MOU-ter-sai-kol"},
+      {"en": "make more money", "es": "ganar más", "say": "meik mor MA-ni"},
+      {"en": "work for myself", "es": "trabajar por mi cuenta", "say": "uerk for mai-SELF"},
+      {"en": "work less", "es": "trabajar menos", "say": "uerk les"},
+      {"en": "learn English", "es": "aprender inglés", "say": "lern IN-glish"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I can take {take}.", "es": "Puedo {take}.", "say": "ai kan teik {take}"},
+    {"id": "p2", "en": "I want to {goal}.", "es": "Quiero {goal}.", "say": "ai uant tu {goal}"},
+    {"id": "p3", "en": "I know the way.", "es": "Conozco el camino.", "say": "ai nou de uei"},
+    {"id": "p4", "en": "Where do you want to go?", "es": "¿Adónde quieres ir?", "say": "uer du iu uant tu gou"},
+    {"id": "p5", "en": "Is it here?", "es": "¿Es aquí?", "say": "is it jir"}
+  ],
+  "words": [
+    {"en": "I can", "es": "puedo", "say": "ai kan"},
+    {"en": "take", "es": "llevar", "say": "teik", "note_es": "Take es llevar a una persona o una cosa a un lugar."},
+    {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},
+    {"en": "I know", "es": "sé, conozco", "say": "ai nou"},
+    {"en": "the way", "es": "el camino", "say": "de uei"},
+    {"en": "Where do you", "es": "¿adónde…? (a otra persona)", "say": "uer du iu"},
+    {"en": "go", "es": "ir", "say": "gou"},
+    {"en": "Is it here", "es": "¿es aquí?", "say": "is it jir"}
+  ],
+  "tip": {
+    "id": "want-to",
+    "title_es": "I want to + la acción",
+    "text_es": "Para decir que quieres hacer algo, se dice I want to y después la acción: «I want to work less». Ese «to» no se traduce, pero no puede faltar. En la pregunta pasa lo mismo: «Where do you want to go», ¿adónde quieres ir?",
+    "phrases": ["p2", "p4"]
+  },
+  "sound": {
+    "id": "w",
+    "title_es": "Want, way y where empiezan con una u rápida",
+    "text_es": "La w en inglés suena como una u corta, pegada a la vocal que sigue. Want se dice «uant», way se dice «uei» y where se dice «uer». No es una v ni una «gu».",
+    "words": [{"en": "want", "say": "uant"}, {"en": "way", "say": "uei"}, {"en": "where", "say": "uer"}]
+  },
+  "hunt": [
+    {"en": "go", "es": "ir", "say": "gou"},
+    {"en": "here", "es": "aquí", "say": "jir"},
+    {"en": "keep the change", "es": "quédate con el vuelto", "say": "kiip de cheinch", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "way", "options": ["way", "go", "here"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Can you help me?", "es": "¿Me puedes ayudar?", "say": "kan iu jelp mi", "answer": "p1", "keywords": ["can", "take"]},
+    {"id": "q2", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p2", "keywords": ["want"]},
+    {"id": "q3", "en": "Do you know the way?", "es": "¿Conoces el camino?", "say": "du iu nou de uei", "answer": "p3", "keywords": ["know", "way"]}
+  ],
+  "review": [
+    {"lesson": "driving-1", "phrase": "p1"},
+    {"lesson": "driving-2", "phrase": "p1"}
+  ]
+}

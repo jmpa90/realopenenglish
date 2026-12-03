@@ -1,0 +1,84 @@
+{
+  "format": 2,
+  "id": "driving-1",
+  "topic": "driving",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi trabajo en la calle",
+  "goal_es": "Vas a poder decir en inglés a qué te dedicas, en qué andas, dónde y cuándo trabajas, y que pasas mucho tiempo en la calle.",
+  "slots": [
+    {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu trabajo hoy?", "options": [
+      {"en": "a driver", "es": "conductor/a", "say": "a DRAI-ver"},
+      {"en": "a truck driver", "es": "camionero/a", "say": "a trak DRAI-ver"},
+      {"en": "a bus driver", "es": "conductor/a de bus", "say": "a bas DRAI-ver"},
+      {"en": "a taxi driver", "es": "taxista", "say": "a TAK-si DRAI-ver"},
+      {"en": "a rideshare driver", "es": "conductor/a de aplicación", "say": "a RAID-sher DRAI-ver"},
+      {"en": "a delivery driver", "es": "repartidor/a", "say": "a di-LI-ve-ri DRAI-ver"},
+      {"en": "a courier", "es": "mensajero/a", "say": "a KU-ri-er"}
+    ]},
+    {"id": "vehicle", "type": "choice", "ask_es": "¿En qué andas en tu trabajo?", "options": [
+      {"en": "drive a truck", "es": "manejo un camión", "say": "draiv a trak"},
+      {"en": "drive a bus", "es": "manejo un bus", "say": "draiv a bas"},
+      {"en": "drive a taxi", "es": "manejo un taxi", "say": "draiv a TAK-si"},
+      {"en": "drive a car", "es": "manejo un auto", "say": "draiv a kar"},
+      {"en": "drive a van", "es": "manejo un furgón", "say": "draiv a van"},
+      {"en": "drive a pickup", "es": "manejo una camioneta", "say": "draiv a PIK-ap"},
+      {"en": "ride a motorcycle", "es": "ando en moto", "say": "raid a MOU-ter-sai-kol"},
+      {"en": "ride a bike", "es": "ando en bicicleta", "say": "raid a baik"}
+    ]},
+    {"id": "city", "type": "name", "ask_es": "¿En qué ciudad o zona trabajas?", "placeholder_es": "Escribe la ciudad o la zona"},
+    {"id": "shift", "type": "choice", "ask_es": "¿En qué horario trabajas?", "options": [
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "all day", "es": "todo el día", "say": "ol dei"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm {role}.", "es": "Soy {role}.", "say": "aim {role}"},
+    {"id": "p2", "en": "I {vehicle} for work.", "es": "En mi trabajo, {vehicle}.", "say": "ai {vehicle} for uerk"},
+    {"id": "p3", "en": "I work in {city}.", "es": "Trabajo en {city}.", "say": "ai uerk in {city}"},
+    {"id": "p4", "en": "I work {shift}.", "es": "Trabajo {shift}.", "say": "ai uerk {shift}"},
+    {"id": "p5", "en": "I'm on the road a lot.", "es": "Paso mucho tiempo en la calle.", "say": "aim on de roud a lat"}
+  ],
+  "words": [
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
+    {"en": "for work", "es": "por trabajo, en mi trabajo", "say": "for uerk"},
+    {"en": "I work", "es": "trabajo", "say": "ai uerk"},
+    {"en": "in", "es": "en", "say": "in"},
+    {"en": "on the road", "es": "en la calle, en el camino", "say": "on de roud", "note_es": "Road es calle, camino o carretera. On the road es andar de un lado a otro."},
+    {"en": "a lot", "es": "mucho", "say": "a lat"}
+  ],
+  "tip": {
+    "id": "im",
+    "title_es": "I'm sirve para «soy» y para «estoy»",
+    "text_es": "En español tenemos dos palabras: «soy conductor» y «estoy en la calle». En inglés las dos se dicen igual, con I'm: «I'm a driver», «I'm on the road». I'm es la forma corta de I am.",
+    "phrases": ["p1", "p5"]
+  },
+  "sound": {
+    "id": "r",
+    "title_es": "La r de road no vibra",
+    "text_es": "La r del inglés no es la nuestra. La lengua se echa un poco hacia atrás y no toca nada: no golpea ni vibra. Al principio de una palabra tampoco es la «rr» de «ruta». Prueba con road, «roud», y con driver.",
+    "words": [{"en": "road", "say": "roud"}, {"en": "driver", "say": "DRAI-ver"}]
+  },
+  "hunt": [
+    {"en": "driver", "es": "conductor, conductora", "say": "DRAI-ver"},
+    {"en": "road", "es": "calle, camino, carretera", "say": "roud"},
+    {"en": "turn left", "es": "dobla a la izquierda", "say": "tern left", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "in", "options": ["in", "road", "lot"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "road", "options": ["road", "work", "in"]},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du", "answer": "p1", "keywords": ["i'm"]},
+    {"id": "q2", "en": "Where do you work?", "es": "¿Dónde trabajas?", "say": "uer du iu uerk", "answer": "p3", "keywords": ["work", "in"]},
+    {"id": "q3", "en": "When do you work?", "es": "¿Cuándo trabajas?", "say": "uen du iu uerk", "answer": "p4", "keywords": ["work"]}
+  ]
+}
