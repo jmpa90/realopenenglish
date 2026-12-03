@@ -188,7 +188,7 @@
     if (st.ok) return `<div class="fb ok">✓ Escuché: «${esc(st.heard)}»</div>${nextBtn()}`;
     const micMain = mic && (st.misses || 0) < 2;
     P.keywords = keywords;
-    return `${st.nosup ? '<div class="fb soft" id="noMic">Aquí no se puede usar el micrófono. Di la frase en voz alta y toca «Lo dije en voz alta».</div>' : ''}${st.misses ? `<div class="fb soft">${st.heard ? 'Escuché: «' + esc(st.heard) + '». ' : 'No alcancé a escuchar. '}No importa: el micrófono a veces no capta bien. Puedes probar otra vez o seguir.</div>` : ''}
+    return `${st.nosup ? '<div class="fb soft" id="noMic">Aquí no se puede usar el micrófono. Di la frase en voz alta y toca «Lo dije en voz alta».</div>' : ''}${st.misses ? `<div class="fb soft">${st.heard ? 'Escuché: «' + esc(st.heard) + '». ' : 'No alcancé a escuchar. '}No importa: el micrófono a veces no capta bien. Puedes probar otra vez o tocar «Lo dije en voz alta».</div>` : ''}
       ${st.listening && !set.micOk ? '<p class="small soft">Si tu teléfono pregunta si permites el micrófono, di que sí. Después di la frase.</p>' : ''}
       <div class="stack" style="margin-top:1rem">
       ${mic ? `<button class="btn ${micMain ? 'btn-primary' : 'btn-ghost'} full ${st.listening ? 'live' : ''}" data-a="mic">${st.listening ? '🎤 Escuchando…' : '🎤 Decirla al micrófono'}</button>` : ''}
