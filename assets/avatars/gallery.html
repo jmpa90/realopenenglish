@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatares — galería</title>
+<style>
+  :root {
+    --ink: #17203a; --ink-soft: #55607a; --bg: #f7f4ee; --card: #ffffff; --line: #e7e1d6;
+    --accent: #ff6b4a; --blue: #3557e0; --blue-soft: #e8edff; --green: #1f9d6b; --yellow: #ffc94d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); line-height: 1.45;
+    font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px 60px; }
+  header { padding: 22px 0 6px; }
+  h1 { font-size: 28px; font-weight: 900; letter-spacing: -.02em; margin: 0; }
+  h2 { font-size: 21px; font-weight: 800; letter-spacing: -.02em; margin: 34px 0 4px; }
+  h3 { font-size: 15px; font-weight: 800; margin: 0 0 8px; }
+  p.sub { color: var(--ink-soft); margin: 2px 0 14px; font-size: 15px; }
+  .card { background: var(--card); border: 1.5px solid var(--line); border-radius: 20px; padding: 16px; }
+
+  /* An avatar is a square stack of same-size layers, clipped to the canvas corner radius (52 / 240). */
+  .av { position: relative; aspect-ratio: 1; border-radius: 21.67%; overflow: hidden; background: var(--line); }
+  .av img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  /* builder */
+  .builder { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 22px; align-items: start; }
+  .stage { position: sticky; top: 12px; text-align: center; }
+  .stage .av { width: 100%; max-width: 240px; margin: 0 auto; box-shadow: 0 10px 30px rgba(23, 32, 58, .10); }
+  .stage b { display: block; margin-top: 10px; font-size: 18px; }
+  .stage small { color: var(--ink-soft); display: block; min-height: 2.9em; }
+  .stage .mini { display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 8px; }
+  .stage .mini .av { width: 48px; margin: 0; box-shadow: none; }
+  .stage .mini span { font-size: 12px; color: var(--ink-soft); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 2px 10px; }
+  .pick { flex: none; width: 76px; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.2; }
+  .pick .av { width: 64px; margin: 0 auto 4px; outline: 3px solid transparent; outline-offset: 2px; }
+  .pick.sel .av { outline-color: var(--blue); }
+  .tabs { display: flex; gap: 6px; background: #ece7dc; padding: 5px; border-radius: 14px; width: fit-content; max-width: 100%; overflow-x: auto; margin: 6px 0 12px; }
+  .tab { padding: 8px 13px; border-radius: 10px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; font-size: 14px; }
+  .tab.on { background: var(--card); color: var(--ink); box-shadow: 0 2px 6px rgba(0, 0, 0, .06); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; }
+  .grid .pick { width: auto; }
+  .grid .pick .av { width: 100%; max-width: 88px; }
+  .rule { display: inline-block; white-space: nowrap; margin-top: 3px; padding: 1px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 700; background: var(--blue-soft); color: var(--blue); }
+  .rule.free { background: #e3f5ec; color: #14523a; }
+  .rule.streak { background: #fff3d6; color: #8a5a00; }
+  .rule.topic, .rule.chatgpt_note { background: #ffe9e4; color: #b23a1c; }
+  .pick.locked .av { opacity: .45; }
+  .sim { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 13px; font-weight: 700; margin: 14px 0 0; color: var(--ink-soft); }
+  .sim label { display: flex; align-items: center; gap: 6px; }
+  .sim input[type=range] { width: 110px; accent-color: var(--accent); }
+  .sim output { color: var(--ink); min-width: 1.6em; }
+
+  /* unlock path */
+  .path { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+  .step { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: center; }
+  .step > b { font-size: 13px; }
+  .step .things { display: flex; flex-wrap: wrap; gap: 8px; }
+  .thing { width: 60px; text-align: center; font-size: 10.5px; font-weight: 700; line-height: 1.15; color: var(--ink-soft); }
+  .thing .av { width: 48px; margin: 0 auto 3px; }
+
+  /* outfits per animal */
+  .animal { margin-bottom: 14px; }
+  .looks { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .look { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.2; }
+  .look .av { margin-bottom: 4px; }
+  .small { display: flex; flex-wrap: wrap; gap: 8px; }
+  .small .av { width: 48px; }
+  .small.dark { background: var(--ink); }
+
+  @media (max-width: 720px) {
+    .builder { grid-template-columns: minmax(0, 1fr); }
+    .stage { position: static; }
+    .stage .av { max-width: 200px; }
+    .looks { grid-template-columns: repeat(3, 1fr); }
+    .path { grid-template-columns: 1fr; }
+    .step { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Avatares</h1>
+    <p class="sub" id="counts">Cargando…</p>
+  </header>
+
+  <section class="card builder">
+    <div class="stage">
+      <div class="av" id="stage"></div>
+      <b id="stageName"></b>
+      <small id="stageItems"></small>
+      <div class="mini"><div class="av" id="stage48"></div><span>así se ve a 48 px</span></div>
+    </div>
+    <div>
+      <h3>Animal</h3>
+      <div class="row" id="bases"></div>
+      <h3>Accesorios</h3>
+      <div class="tabs" id="tabs"></div>
+      <div class="grid" id="items"></div>
+      <div class="sim">
+        <label>Clases <input type="range" id="simLessons" min="0" max="30" value="30"><output id="outLessons"></output></label>
+        <label>Racha <input type="range" id="simStreak" min="0" max="30" value="30"><output id="outStreak"></output></label>
+        <label><input type="checkbox" id="simExtras" checked> ChatGPT y temas</label>
+        <span id="simCount"></span>
+      </div>
+    </div>
+  </section>
+
+  <h2>Qué se gana y cuándo</h2>
+  <p class="sub">Cada cosa a 48 px, puesta sobre el animal elegido arriba.</p>
+  <section class="card path" id="path"></section>
+
+  <h2>Todos los animales</h2>
+  <p class="sub">Cada animal solo y con cinco conjuntos distintos.</p>
+  <div id="animals"></div>
+
+  <h2>Tamaño pequeño</h2>
+  <p class="sub">Todos a 48 px, como se verían junto al nombre.</p>
+  <section class="card small" id="small"></section>
+</div>
+
+<script>
+// Proof-of-concept gallery. Everything it knows comes from manifest.json.
+let M, byId = {};
+const state = { base: null, items: {}, tab: 'head' }; // items: slot -> item id
+const $ = id => document.getElementById(id);
+
+// The layers of one avatar, bottom to top. This is all the main page needs to compose one.
+function layers(baseId, itemIds) {
+  const base = byId[baseId];
+  const out = [{ file: base.file, order: base.order }];
+  let held = false;
+  for (const id of itemIds) {
+    const it = byId[id];
+    if (!it) continue;
+    out.push({ file: it.file, order: it.order });
+    if (it.slot === 'held') held = true;
+  }
+  if (held) out.push({ file: base.paw_file, order: M.paw_order });
+  return out.sort((a, b) => a.order - b.order);
+}
+
+function avatar(el, baseId, itemIds) {
+  el.innerHTML = layers(baseId, itemIds).map(l => `<img src="${l.file}" alt="">`).join('');
+  return el;
+}
+function avatarHtml(baseId, itemIds) {
+  return `<div class="av">${layers(baseId, itemIds).map(l => `<img src="${l.file}" alt="">`).join('')}</div>`;
+}
+
+function ruleText(u) {
+  switch (u.type) {
+    case 'free': return 'Gratis';
+    case 'lessons': return u.count === 1 ? '1 clase' : `${u.count} clases`;
+    case 'checkpoint': return `Control ${u.lesson}`;
+    case 'streak': return `Racha ${u.days} d`;
+    case 'chatgpt_note': return 'ChatGPT';
+    case 'topic': return `${M.topics[u.topic]} · clase ${u.lessons}`;
+  }
+  return '?';
+}
+function unlocked(u) {
+  const lessons = +$('simLessons').value, streak = +$('simStreak').value, extras = $('simExtras').checked;
+  switch (u.type) {
+    case 'free': return true;
+    case 'lessons': return lessons >= u.count;
+    case 'checkpoint': return lessons >= u.lesson;
+    case 'streak': return streak >= u.days;
+    default: return extras;
+  }
+}
+const badge = u => `<span class="rule ${u.type}">${ruleText(u)}</span>`;
+const current = () => Object.values(state.items).filter(Boolean);
+
+function render() {
+  avatar($('stage'), state.base, current());
+  avatar($('stage48'), state.base, current());
+  $('stageName').textContent = byId[state.base].name;
+  $('stageItems').textContent = current().map(id => byId[id].name).join(' · ');
+
+  $('bases').innerHTML = M.bases.map(b =>
+    `<button class="pick ${b.id === state.base ? 'sel' : ''} ${unlocked(b.unlock) ? '' : 'locked'}" data-base="${b.id}">
+       ${avatarHtml(b.id, [state.items.background])}${b.name}<br>${badge(b.unlock)}</button>`).join('');
+
+  $('tabs').innerHTML = M.slots.filter(s => s.id !== 'base').map(s =>
+    `<button class="tab ${s.id === state.tab ? 'on' : ''}" data-tab="${s.id}">${s.name}</button>`).join('');
+
+  $('items').innerHTML = M.items.filter(i => i.slot === state.tab).map(i => {
+    const preview = i.slot === 'background' ? [i.id] : [state.items.background, i.id];
+    return `<button class="pick ${state.items[i.slot] === i.id ? 'sel' : ''} ${unlocked(i.unlock) ? '' : 'locked'}" data-item="${i.id}">
+       ${avatarHtml(state.base, preview)}${i.name}<br>${badge(i.unlock)}</button>`;
+  }).join('');
+
+  $('outLessons').textContent = $('simLessons').value;
+  $('outStreak').textContent = $('simStreak').value;
+  const all = [...M.bases, ...M.items];
+  $('simCount').textContent = `Disponibles: ${all.filter(x => unlocked(x.unlock)).length} de ${all.length}`;
+  renderPath();
+}
+
+function renderPath() {
+  const all = [...M.bases, ...M.items], groups = new Map();
+  const key = u => u.type === 'free' ? [0, 'Gratis al empezar']
+    : u.type === 'lessons' ? [u.count, u.count === 1 ? 'Clase 1' : `Clase ${u.count}`]
+    : u.type === 'checkpoint' ? [u.lesson + .5, `Control ${u.lesson}`]
+    : u.type === 'chatgpt_note' ? [100, 'Primera nota de ChatGPT']
+    : u.type === 'streak' ? [200 + u.days, `Racha de ${u.days} días`]
+    : [300 + Object.keys(M.topics).indexOf(u.topic), `Tema: ${M.topics[u.topic]}`];
+  for (const x of all) {
+    const [k, label] = key(x.unlock);
+    if (!groups.has(k)) groups.set(k, { label, list: [] });
+    groups.get(k).list.push(x);
+  }
+  $('path').innerHTML = [...groups.entries()].sort((a, b) => a[0] - b[0]).map(([, g]) =>
+    `<div class="step"><b>${g.label}</b><div class="things">${g.list.map(x => {
+      const html = x.slot === 'base' ? avatarHtml(x.id, [M.defaults.background])
+        : avatarHtml(state.base, x.slot === 'background' ? [x.id] : [M.defaults.background, x.id]);
+      return `<div class="thing">${html}${x.name}</div>`;
+    }).join('')}</div></div>`).join('');
+}
+
+function renderStatic() {
+  const n = M.outfits.length;
+  $('animals').innerHTML = M.bases.map((b, i) => {
+    const looks = [{ name: 'Sin nada', items: [M.defaults.background] }];
+    for (let k = 0; k < 5; k++) looks.push(M.outfits[(i * 2 + k) % n]);
+    return `<section class="card animal"><h3>${b.name} ${badge(b.unlock)}</h3><div class="looks">${
+      looks.map(o => `<div class="look">${avatarHtml(b.id, o.items)}${o.name}</div>`).join('')}</div></section>`;
+  }).join('');
+  $('small').innerHTML = M.bases.map((b, i) =>
+    [[M.defaults.background], M.outfits[(i * 2) % n].items, M.outfits[(i * 2 + 3) % n].items]
+      .map(items => avatarHtml(b.id, items)).join('')).join('');
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-base],[data-tab],[data-item]');
+  if (!b) return;
+  if (b.dataset.base) state.base = b.dataset.base;
+  if (b.dataset.tab) state.tab = b.dataset.tab;
+  if (b.dataset.item) {
+    const it = byId[b.dataset.item];
+    const required = M.slots.find(s => s.id === it.slot).required;
+    state.items[it.slot] = state.items[it.slot] === it.id && !required ? null : it.id;
+  }
+  render();
+});
+['simLessons', 'simStreak', 'simExtras'].forEach(id => $(id).addEventListener('input', render));
+
+fetch('manifest.json').then(r => r.json()).then(m => {
+  M = m;
+  [...M.bases, ...M.items].forEach(x => byId[x.id] = x);
+  state.base = M.defaults.base;
+  state.items = { background: M.defaults.background };
+  for (const id of M.outfits[0].items) state.items[byId[id].slot] = id;
+  const per = s => M.items.filter(i => i.slot === s).length;
+  $('counts').textContent = `${M.bases.length} animales y ${M.items.length} accesorios: ` +
+    M.slots.filter(s => s.id !== 'base').map(s => `${per(s.id)} ${s.name.toLowerCase()}`).join(', ') + '.';
+  render();
+  renderStatic();
+}).catch(err => {
+  $('counts').textContent = 'No se pudo cargar manifest.json. Abre esta página desde un servidor local (python3 -m http.server).';
+  console.error(err);
+});
+</script>
+</body>
+</html>
