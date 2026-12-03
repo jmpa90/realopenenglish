@@ -1,27 +1,70 @@
 #!/usr/bin/env bash
-# Deploys the static site: creates or updates the stack, uploads index.html, invalidates the cache.
+# Deploys the site: stack (S3 + CloudFront + Lambda + DynamoDB), API code, page, cache invalidation, smoke checks.
 #   infra/deploy.sh
-# Credentials: the standard AWS variables or profile. If ROE_AWS_ACCESS_KEY_ID and
-# ROE_AWS_SECRET_ACCESS_KEY are set, they are used instead. Nothing secret is printed.
+# Credentials: the standard AWS variables or profile. If ROE_AWS_ACCESS_KEY_ID and ROE_AWS_SECRET_ACCESS_KEY are set,
+# they are used instead. Secrets are generated into SSM Parameter Store and never printed.
+#
+# Google sign-in stays off until these two parameters exist (see docs/google-login.md):
+#   /realopenenglish/google-client-id       (String)
+#   /realopenenglish/google-client-secret   (SecureString)
 set -euo pipefail
-export AWS_PAGER=""
+export AWS_PAGER="" MSYS_NO_PATHCONV=1
 export AWS_DEFAULT_REGION="${AWS_DEFAULT_REGION:-us-east-2}"
 if [[ -n "${ROE_AWS_ACCESS_KEY_ID:-}" ]]; then
   export AWS_ACCESS_KEY_ID="$ROE_AWS_ACCESS_KEY_ID" AWS_SECRET_ACCESS_KEY="$ROE_AWS_SECRET_ACCESS_KEY"
   unset AWS_SESSION_TOKEN AWS_PROFILE
 fi
 STACK="${ROE_STACK:-realopenenglish-site}"
+SSM=/realopenenglish
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PY="$(command -v python3 || command -v python)"
+log() { printf '[deploy] %s\n' "$*"; }
 
 aws sts get-caller-identity --query Account --output text >/dev/null || { echo "No valid AWS credentials." >&2; exit 1; }
-aws cloudformation deploy --stack-name "$STACK" --template-file "$ROOT/infra/site.yaml" \
-  --no-fail-on-empty-changeset --tags project=realopenenglish
-out() { aws cloudformation describe-stacks --stack-name "$STACK" --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text; }
-BUCKET="$(out Bucket)"; DIST="$(out DistributionId)"; URL="$(out Url)"
 
+have() { aws ssm get-parameter --name "$SSM/$1" --query Parameter.Name --output text >/dev/null 2>&1; }
+secret() { # secret <name>: creates a random SecureString once; never prints it
+  have "$1" || aws ssm put-parameter --name "$SSM/$1" --type SecureString --tags Key=project,Value=realopenenglish \
+    --value "$("$PY" -c 'import secrets; print(secrets.token_urlsafe(48))')" >/dev/null
+}
+secret session-key
+secret origin-secret
+
+log "stack $STACK"
+aws cloudformation deploy --stack-name "$STACK" --template-file "$ROOT/infra/site.yaml" \
+  --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset --tags project=realopenenglish \
+  --parameter-overrides "OriginSecret=$(aws ssm get-parameter --name "$SSM/origin-secret" --with-decryption \
+    --query Parameter.Value --output text)" >/dev/null
+out() { aws cloudformation describe-stacks --stack-name "$STACK" --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text; }
+BUCKET="$(out Bucket)"; DIST="$(out DistributionId)"; FN="$(out Function)"; CF_URL="$(out Url)"
+
+# The public URL decides the OAuth redirect URI. It starts as the CloudFront address; change the parameter when a
+# domain is attached.
+have public-base-url || aws ssm put-parameter --name "$SSM/public-base-url" --type String --value "$CF_URL" >/dev/null
+URL="$(aws ssm get-parameter --name "$SSM/public-base-url" --query Parameter.Value --output text)"
+
+log "API code"
+ZIP="$(mktemp -d)/api.zip"
+"$PY" - "$ROOT/backend/app.py" "$ZIP" <<'PYEOF'
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[2], "w", zipfile.ZIP_DEFLATED) as z:
+    z.write(sys.argv[1], "app.py")
+    z.writestr("index.py", "from app import handler\n")
+PYEOF
+aws lambda update-function-code --function-name "$FN" --zip-file "fileb://$ZIP" >/dev/null
+aws lambda wait function-updated --function-name "$FN"
+
+log "page"
 aws s3 cp --only-show-errors "$ROOT/index.html" "s3://$BUCKET/index.html" \
   --content-type "text/html; charset=utf-8" --cache-control "public, max-age=300"
 aws cloudfront create-invalidation --distribution-id "$DIST" --paths '/*' --query Invalidation.Id --output text >/dev/null
-code="$(curl -s -o /dev/null -w '%{http_code}' "$URL/")"
-echo "$code $URL"
-[[ "$code" == 200 ]]
+
+fail=0
+for path in / /auth/providers; do
+  code="$(curl -s -o /dev/null -w '%{http_code}' "$URL$path")"
+  printf '  %s  %s\n' "$code" "$URL$path"
+  [[ "$code" == 200 ]] || fail=1
+done
+log "Google sign-in: $(curl -s "$URL/auth/providers")"
+log "OAuth redirect URI to register in Google: $URL/auth/google/callback"
+[[ $fail == 0 ]]
