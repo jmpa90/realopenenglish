@@ -51,6 +51,8 @@
   .rule.free { background: #e3f5ec; color: #14523a; }
   .rule.streak { background: #fff3d6; color: #8a5a00; }
   .rule.topic, .rule.chatgpt_note { background: #ffe9e4; color: #b23a1c; }
+  .rule.milestone { background: var(--ink); color: var(--yellow); }
+  .rule.topic { white-space: normal; border-radius: 9px; }
   .pick.locked .av { opacity: .45; }
   .sim { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 13px; font-weight: 700; margin: 14px 0 0; color: var(--ink-soft); }
   .sim label { display: flex; align-items: center; gap: 6px; }
@@ -59,7 +61,7 @@
 
   /* unlock path */
   .path { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
-  .step { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: center; }
+  .step { display: grid; grid-template-columns: 124px 1fr; gap: 10px; align-items: center; }
   .step > b { font-size: 13px; }
   .step .things { display: flex; flex-wrap: wrap; gap: 8px; }
   .thing { width: 60px; text-align: center; font-size: 10.5px; font-weight: 700; line-height: 1.15; color: var(--ink-soft); }
@@ -74,6 +76,13 @@
   .small .av { width: 48px; }
   .small.dark { background: var(--ink); }
 
+  /* very wide screens: two animals per row, three unlock columns */
+  @media (min-width: 1500px) {
+    .wrap { max-width: 1640px; }
+    .path { grid-template-columns: repeat(3, 1fr); }
+    #animals { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .animal { margin-bottom: 0; }
+  }
   @media (max-width: 720px) {
     .builder { grid-template-columns: minmax(0, 1fr); }
     .stage { position: static; }
@@ -107,7 +116,7 @@
       <div class="sim">
         <label>Clases <input type="range" id="simLessons" min="0" max="30" value="30"><output id="outLessons"></output></label>
         <label>Racha <input type="range" id="simStreak" min="0" max="30" value="30"><output id="outStreak"></output></label>
-        <label><input type="checkbox" id="simExtras" checked> ChatGPT y temas</label>
+        <label><input type="checkbox" id="simExtras" checked> ChatGPT, temas y momentos</label>
         <span id="simCount"></span>
       </div>
     </div>
@@ -163,6 +172,7 @@ function ruleText(u) {
     case 'streak': return `Racha ${u.days} d`;
     case 'chatgpt_note': return 'ChatGPT';
     case 'topic': return `${M.topics[u.topic]} · clase ${u.lessons}`;
+    case 'milestone': return 'Momento vivido';
   }
   return '?';
 }
@@ -212,7 +222,8 @@ function renderPath() {
     : u.type === 'checkpoint' ? [u.lesson + .5, `Control ${u.lesson}`]
     : u.type === 'chatgpt_note' ? [100, 'Primera nota de ChatGPT']
     : u.type === 'streak' ? [200 + u.days, `Racha de ${u.days} días`]
-    : [300 + Object.keys(M.topics).indexOf(u.topic), `Tema: ${M.topics[u.topic]}`];
+    : u.type === 'topic' ? [300 + Object.keys(M.topics).indexOf(u.topic), `Tema: ${M.topics[u.topic]}`]
+    : [400 + Object.keys(M.milestones).indexOf(u.milestone), `Momento: ${M.milestones[u.milestone]}`];
   for (const x of all) {
     const [k, label] = key(x.unlock);
     if (!groups.has(k)) groups.set(k, { label, list: [] });
