@@ -312,7 +312,33 @@ answer stays valid.
 
 When a lesson uses `{pron}` or `{poss}`, the page asks once "¿Él o ella?" right after the slot that names the
 person. In the Spanish of that lesson, the page then resolves endings written "o/a" to the answer
-("divertido/a" becomes "divertida"). *He's, She's, His, Her* are never written as fixed words in a lesson: the
+("divertido/a" becomes "divertida", "jefe/a" becomes "jefa", "profesor/a" becomes "profesora"), in slot
+options, phrases and dialogue questions only, so every such ending in that lesson must describe the named
+person or pet, never the learner.
+
+A lesson without a person may name a choice slot in the optional field `agree` (`"agree": "ride"`): each
+option of that slot then carries `"g": "m"` or `"g": "f"`, the gender of its Spanish noun, and the page
+resolves the lesson's "o/a" endings to the option the learner chose ("mi moto": "Es rápida."). Use it for
+adjectives that describe a thing the learner picked.
+
+**Both-genders Spanish.** The learner never reads a slash. Every form written "x/a" says whom it is about:
+
+- **The learner: square brackets.** "Estaba [cansado/a].", "Soy [científico/a] de datos.", "[profesor/a]
+  [universitario/a]". Allowed in any Spanish text of a lesson. The page asks once, in the first run, "¿Cómo
+  prefieres que te hablemos?" ("Como a ella", "Como a él", "Prefiero no decir"; kept in the profile as `set.g`,
+  changed under "Sobre mí", and asked once of a profile that has no answer) and writes the form when it
+  loads the lesson: "cansada", "cansado", or both words in full, "cansado o cansada".
+- **Someone or something else: bare,** resolved from that referent as above (`{pron}`/`{poss}`, or `agree`),
+  and only in slot options, phrases and dialogue questions. Never from the learner's answer.
+- **Nobody the page knows** ("mi jefe/a" with no slot): reword ("un amigo o una amiga") or give it a slot.
+
+The feminine is made from the masculine: final "o" or "e" becomes "a" (jefe, jefa), "ón" becomes "ona",
+"és" becomes "esa", any other ending adds "a" (profesor, profesora). A word that does not follow this is
+written out. The validator refuses a bare form where nothing resolves it, any other slash form ("el/la",
+"amigos/as", "(a)"), and, in a lesson with a person, a bare form in a sentence that opens with *I* (it would
+take the person's gender). Text limits count a bracketed form without its brackets.
+
+*He's, She's, His, Her* are never written as fixed words in a lesson: the
 validator rejects them. They may be listed in `words` when the lesson uses the slot. The filled sentence is
 capitalised by the page, so the stored values are lower case.
 
@@ -431,7 +457,8 @@ pasó?" and these three as chips.
 For `fill_gap`, `gap` is a fixed word of the phrase, and `options` holds exactly three different words from
 this lesson's phrases, one of them the gap. A wrong option must not produce a sentence that also fits the
 Spanish shown. 5 or 6 exercises, at least three different types, every phrase practised at least once and at
-most twice. When the page stops at the core, it uses the exercises of `p1` to `p3`.
+most twice. When the page stops at the core, it uses the exercises of `p1` to `p3` and the questions that a
+core phrase answers.
 
 **Dialogue question**: `{id, en, es, say, answer, keywords}`.
 
@@ -448,6 +475,8 @@ question.
 **Review entry**: `{lesson, phrase}`, naming a phrase of an earlier lesson of the same topic, for example
 `{"lesson": "formula1-1", "phrase": "p2"}`. The page shows it filled with the learner's saved answers. If the
 learner did that session in another topic, the page uses their own phrases from that session instead.
+In a lesson, `review` names core phrases only (`p1` to `p3`): a learner at three phrases never learned the
+other two. The page also leaves out any phrase the learner was not taught.
 
 **Checkpoint.** `review` holds exactly twelve entries `{lesson, phrase}`: core phrases (`p1` to `p3`) of the
 five sessions before it (1 to 5 for session 6, 7 to 11 for session 12), at least two from each session. The
@@ -522,7 +551,7 @@ named person is a public figure: those are the reviewer's.
   would say it; short is fine (*I use Python.*). No slang, no idioms, no exclamation marks.
 - **Spanish:** neutral Latin American that reads naturally in Chile, with no slang and no idioms. "Tú", never
   "usted" or "vosotros". "Auto", "computador", "celular", "fútbol", "en la mañana". Prefer wording without
-  gender; where a word has one, write "científico/a".
+  gender; where a word about the learner has one, write "[científico/a]" (section 4.2, "Both-genders Spanish").
 - **Vocabulary:** at most about a third of a lesson's new words are nouns of the topic (*team*, *driver*). The
   rest are words useful in any topic (*I like*, *my favorite*, *every week*), so a learner who changes topic
   keeps what they learned.
@@ -914,7 +943,7 @@ microphone test) and behaviour, never by age:
 
 | Setting | Values | Content it uses |
 |---|---|---|
-| Pace | three phrases (the core, with its exercises, `q1` and `q2`) or five | the core rule |
+| Pace | three phrases (the core, with its exercises and the questions a core phrase answers: `q1`, `q2`, and `q3` when its answer is `p1` to `p3`) or five | the core rule |
 | Audio rate | slow and normal rates | none |
 | Text size | | none |
 | Spanish | visible, or tap to show (offered after checkpoint 1) | `es` is always in the file |

@@ -65,7 +65,14 @@ trying; your lesson gives them words they will meet again.
 10. **Natural American English** (*favorite, soccer, movie*). Say each phrase aloud: would a person say it?
     Short is good. Contractions are the taught form (*I'm, don't, didn't*).
 11. **Spanish that reads naturally in Chile, with no slang:** "tú", "auto", "computador", "celular", "fútbol",
-    "en la mañana". No "usted", no Spain-only words. Prefer wording without gender; otherwise "cansado/a".
+    "en la mañana". No "usted", no Spain-only words.
+    Prefer wording without gender. Where a word has one, **say whom it is about**, because the learner
+    never reads a slash: about the learner, square brackets, "Estaba [cansado/a]", "Soy [enfermero/a]"
+    (the page writes "cansada", "cansado" or "cansado o cansada" from the learner's own answer); about the
+    person or pet of a lesson with `{pron}` or `{poss}`, bare, "divertido/a", in a slot option, a phrase or
+    a question; about a thing the learner chose, bare, with `agree` (spec 4.2). Anyone else ("mi jefe/a")
+    is reworded, "un amigo o una amiga", or gets a slot. The validator refuses the rest, and "el/la",
+    "amigos/as", "(a)".
 12. **Respelling by the rules of spec section 3,** one respelled word per English word, capitals on the
     stressed syllable. Use the lexicon's form when the word is there.
 13. **No facts about real people or real results.** Real names appear only as the learner's own choice.
@@ -114,8 +121,10 @@ A row adds to the rows above it.
 - `hunt`: three `{en, es, say}`.
 - `exercises`: 5 or 6, at least three types, every phrase practised once or twice.
 - `dialogue`: `q1` to `q3`, each answered by a different statement of the lesson; `q1` and `q2` by core
-  phrases.
-- `review`: from session 2, two or three `{lesson, phrase}` from earlier sessions of the topic.
+  phrases. A question is asked in the part that teaches its answer, so `q3` reaches a three-phrase learner
+  only when a core phrase answers it.
+- `review`: from session 2, two or three `{lesson, phrase}` from earlier sessions of the topic, core
+  phrases only (`p1` to `p3`).
 - **A checkpoint** (sessions 6 and 12) has no slots, phrases, words, tip, sound, hunt or exercises: only
   `title_es`, `goal_es`, twelve `review` entries (core phrases, at least two from each of the five sessions
   before it, the six best first) and five `dialogue` entries `{lesson, question}` from at least three of
@@ -139,7 +148,9 @@ own file, `content/lexicon/<batch letter>.json`:
 The validator then holds your lessons to it. You never need this file to make a lesson valid; it only fixes
 your own choices. The shared lexicon always wins. If your form and another batch's differ, the validator
 reports it when the batches are merged, and the reviewer decides. If you think the shared lexicon is wrong,
-say so in your report.
+say so in your report. Two special cases: *live* is `liv` after its subject or helper (*I live*, *to live*)
+and `laiv` elsewhere (*see it live*); an abbreviation in capitals (*IT*) may have its own entry, apart from
+the lower-case word.
 
 ## 8. How to work
 

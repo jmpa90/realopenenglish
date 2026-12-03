@@ -148,6 +148,13 @@ reserved.
    doors use one template. By design in `handoff.json`, but that learner may find it odd.
 9. `ESTA SEMANA` and the week strip need a definition of "week"; see the choice above.
 
+**Resolved in the integration pass (3 Dec, night):** 2 (the learner is asked once how to be addressed;
+"[x/a]" marks the learner, a bare form the named person or the `agree` thing), 3 (`review` is core-only in the
+validator; the page still skips what was not taught), 4 (a question goes with the part that teaches its
+answer), 5 (title alone in both builders; the page says "No alcanzaron a ver las frases esta vez."). "Adelantar"
+in section 2 is gone: the position never skips. The landing shows the intro animation in place of the sample
+phrase. See `docs/decisions.md` and `docs/integration-notes.md`.
+
 ## 5. Not verified
 
 - **Real speech synthesis**: which voices a phone has, whether slow and normal sound right, the pause, and
