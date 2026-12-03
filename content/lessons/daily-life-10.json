@@ -12,7 +12,7 @@
       {"en": "well", "es": "bien", "say": "uel"},
       {"en": "very well", "es": "muy bien", "say": "VE-ri uel"},
       {"en": "badly", "es": "mal", "say": "BAD-li"},
-      {"en": "a little", "es": "poco", "say": "a LI-tol"},
+      {"en": "very little", "es": "muy poco", "say": "VE-ri LI-tol"},
       {"en": "a lot", "es": "mucho", "say": "a lat"}
     ]},
     {"id": "didnt", "type": "choice", "ask_es": "¿Cuál de estas cosas no hiciste ayer?", "options": [
@@ -65,7 +65,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "Did you sleep well?", "es": "¿Dormiste bien?", "say": "did iu sliip uel", "answer": "p2", "keywords": ["slept"]},
-    {"id": "q2", "en": "What didn't you do yesterday?", "es": "¿Qué no hiciste ayer?", "say": "uat DI-dent iu du IES-ter-dei", "answer": "p3", "keywords": ["didn't", "yesterday"]},
+    {"id": "q2", "en": "Did you do a lot yesterday?", "es": "¿Hiciste mucho ayer?", "say": "did iu du a lat IES-ter-dei", "answer": "p3", "keywords": ["didn't", "yesterday"]},
     {"id": "q3", "en": "Did you understand?", "es": "¿Entendiste?", "say": "did iu an-der-STAND", "answer": "p5", "keywords": ["didn't", "understand"]}
   ],
   "review": [

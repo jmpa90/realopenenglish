@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Mis razones",
-  "goal_es": "Vas a poder dar tus razones: por qué quieres aprender inglés y por qué te gusta donde vives. Y preguntar cómo se dice una palabra en inglés.",
+  "goal_es": "Vas a poder dar tus razones: por qué quieres aprender inglés y cómo es tu barrio. Y preguntar cómo se dice una palabra en inglés.",
   "slots": [
     {"id": "engq", "type": "choice", "ask_es": "Para ti, aprender inglés es…", "options": [
       {"en": "useful", "es": "útil", "say": "IUS-ful"},
@@ -14,13 +14,13 @@
       {"en": "fun", "es": "entretenido", "say": "fan"},
       {"en": "the future", "es": "el futuro", "say": "de FIU-cher"}
     ]},
-    {"id": "placeq", "type": "choice", "ask_es": "¿Qué es lo mejor del lugar donde vives?", "options": [
-      {"en": "quiet", "es": "es tranquilo", "say": "KUAI-et"},
-      {"en": "safe", "es": "es seguro", "say": "seif"},
-      {"en": "pretty", "es": "es bonito", "say": "PRI-ti"},
-      {"en": "small", "es": "es pequeño", "say": "smol"},
-      {"en": "central", "es": "es central", "say": "SEN-tral"},
-      {"en": "my home", "es": "es mi hogar", "say": "mai joum"}
+    {"id": "placeq", "type": "choice", "ask_es": "¿Cómo es tu barrio?", "options": [
+      {"en": "quiet", "es": "tranquilo", "say": "KUAI-et"},
+      {"en": "safe", "es": "seguro", "say": "seif"},
+      {"en": "pretty", "es": "bonito", "say": "PRI-ti"},
+      {"en": "small", "es": "pequeño", "say": "smol"},
+      {"en": "central", "es": "central", "say": "SEN-tral"},
+      {"en": "noisy", "es": "ruidoso", "say": "NOI-si"}
     ]},
     {"id": "am", "type": "choice", "ask_es": "¿Cómo estás tú en la mañana?", "options": [
       {"en": "busy", "es": "[ocupado/a]", "say": "BI-si"},
@@ -33,14 +33,14 @@
   ],
   "phrases": [
     {"id": "p1", "en": "I want to learn English because it's {engq}.", "es": "Quiero aprender inglés porque es {engq}.", "say": "ai uant tu lern IN-glish bi-KOS its {engq}"},
-    {"id": "p2", "en": "I like where I live because it's {placeq}.", "es": "Me gusta donde vivo porque {placeq}.", "say": "ai laik uer ai liv bi-KOS its {placeq}"},
+    {"id": "p2", "en": "My neighborhood is {placeq}.", "es": "Mi barrio es {placeq}.", "say": "mai NEI-ber-jud is {placeq}"},
     {"id": "p3", "en": "I'm very {am} in the morning.", "es": "En la mañana estoy muy {am}.", "say": "aim VE-ri {am} in de MOR-ning"},
     {"id": "p4", "en": "How do you say {word} in English?", "es": "¿Cómo se dice {word} en inglés?", "say": "jau du iu sei {word} in IN-glish"},
     {"id": "p5", "en": "And you?", "es": "¿Y tú?", "say": "and iu"}
   ],
   "words": [
     {"en": "because", "es": "porque", "say": "bi-KOS"},
-    {"en": "where I live", "es": "donde vivo", "say": "uer ai liv"},
+    {"en": "neighborhood", "es": "barrio", "say": "NEI-ber-jud"},
     {"en": "very", "es": "muy", "say": "VE-ri"},
     {"en": "How", "es": "cómo", "say": "jau", "note_es": "Con «How do you say… in English» preguntas cómo se dice algo."},
     {"en": "And you", "es": "¿y tú?", "say": "and iu", "note_es": "Devuelve cualquier pregunta sin tener que repetirla."}
@@ -49,13 +49,13 @@
     "id": "because",
     "title_es": "Because: después va la razón completa",
     "text_es": "Because es «porque» y se usa igual: une lo que dices con tu razón. Pero la razón tiene que ser una frase completa, con su it's: «because it's…». En español decimos «porque es útil», sin nada antes de «es». En inglés, «because is useful» queda incompleto: falta it's.",
-    "phrases": ["p1", "p2"]
+    "phrases": ["p1"]
   },
   "sound": {
     "id": "v",
     "title_es": "La v se dice con los dientes",
-    "text_es": "En español la v y la b suenan igual. En inglés no: para la v, los dientes de arriba tocan el labio de abajo y sale un zumbido suave. Very no es «beri» y live no es «lib». Pruébalo lento: very, live.",
-    "words": [{"en": "very", "say": "VE-ri"}, {"en": "live", "say": "liv"}]
+    "text_es": "En español la v y la b suenan igual. En inglés no: para la v, los dientes de arriba tocan el labio de abajo y sale un zumbido suave. Very no es «beri»: es «VE-ri». Pruébalo lento: very.",
+    "words": [{"en": "very", "say": "VE-ri"}]
   },
   "hunt": [
     {"en": "because", "es": "porque", "say": "bi-KOS"},
@@ -64,7 +64,7 @@
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
-    {"type": "fill_gap", "phrase": "p2", "gap": "because", "options": ["because", "very", "how"]},
+    {"type": "fill_gap", "phrase": "p1", "gap": "because", "options": ["because", "very", "how"]},
     {"type": "order_words", "phrase": "p3"},
     {"type": "fill_gap", "phrase": "p4", "gap": "say", "options": ["say", "very", "because"]},
     {"type": "choose_phrase", "phrase": "p5"},
@@ -72,8 +72,8 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "Why do you want to learn English?", "es": "¿Por qué quieres aprender inglés?", "say": "uai du iu uant tu lern IN-glish", "answer": "p1", "keywords": ["because"]},
-    {"id": "q2", "en": "Do you like where you live?", "es": "¿Te gusta donde vives?", "say": "du iu laik uer iu liv", "answer": "p2", "keywords": ["like", "live", "because"]},
-    {"id": "q3", "en": "How are you in the morning?", "es": "¿Cómo estás en la mañana?", "say": "jau ar iu in de MOR-ning", "answer": "p3", "keywords": ["very", "morning"]}
+    {"id": "q2", "en": "What's your neighborhood like?", "es": "¿Cómo es tu barrio?", "say": "uats ior NEI-ber-jud laik", "answer": "p2", "keywords": ["neighborhood"]},
+    {"id": "q3", "en": "Are you a morning person?", "es": "¿Eres una persona de mañanas?", "say": "ar iu a MOR-ning PER-son", "answer": "p3", "keywords": ["very", "morning"]}
   ],
   "review": [
     {"lesson": "daily-life-3", "phrase": "p1"},

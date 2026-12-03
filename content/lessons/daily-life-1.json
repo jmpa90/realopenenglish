@@ -24,7 +24,7 @@
       {"en": "retired", "es": "soy [jubilado/a]", "say": "ri-TAI-erd"},
       {"en": "a homemaker", "es": "soy [dueño/a] de casa", "say": "a JOUM-mei-ker"},
       {"en": "a housekeeper", "es": "soy [asesor/a] del hogar", "say": "a JAUS-ki-per"},
-      {"en": "an employee", "es": "soy [empleado/a]", "say": "an em-PLOI-i"},
+      {"en": "an office worker", "es": "trabajo en una oficina", "say": "an O-fis UER-ker"},
       {"en": "my own boss", "es": "soy independiente", "say": "mai oun bos"},
       {"en": "looking for work", "es": "estoy buscando trabajo", "say": "LU-king for uerk"}
     ]},
