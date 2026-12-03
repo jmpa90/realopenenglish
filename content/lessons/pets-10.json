@@ -66,7 +66,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "Did you feed {petname}?", "es": "¿Le diste comida a {petname}?", "say": "did iu fiid {petname}", "answer": "p2", "keywords": ["fed"]},
-    {"id": "q2", "en": "What didn't you do yesterday?", "es": "¿Qué no hiciste ayer?", "say": "uat DI-dent iu du IES-ter-dei", "answer": "p3", "keywords": ["didn't"]},
+    {"id": "q2", "en": "Did you do a lot yesterday?", "es": "¿Hiciste mucho ayer?", "say": "did iu du a lat IES-ter-dei", "answer": "p3", "keywords": ["didn't"]},
     {"id": "q3", "en": "Did you go to the vet?", "es": "¿Fuiste al veterinario?", "say": "did iu gou tu de vet", "answer": "p5", "keywords": ["didn't", "vet"]}
   ],
   "review": [

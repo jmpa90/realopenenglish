@@ -35,7 +35,7 @@
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "I played with {petname} yesterday.", "es": "Ayer jugué con {petname}.", "say": "ai pleid uiz {petname} IES-ter-dei"},
+    {"id": "p1", "en": "I played with {petname}.", "es": "Jugué con {petname}.", "say": "ai pleid uiz {petname}"},
     {"id": "p2", "en": "I bought {bought}.", "es": "Compré {bought}.", "say": "ai bot {bought}"},
     {"id": "p3", "en": "I took a photo of {petname}.", "es": "Le tomé una foto a {petname}.", "say": "ai tuk a FOU-tou ov {petname}"},
     {"id": "p4", "en": "I cleaned {cleaned}.", "es": "Limpié {cleaned}.", "say": "ai kliind {cleaned}"},
@@ -75,7 +75,7 @@
     {"type": "choose_meaning", "phrase": "p5"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "What did you do yesterday?", "es": "¿Qué hiciste ayer?", "say": "uat did iu du IES-ter-dei", "answer": "p1", "keywords": ["played"]},
+    {"id": "q1", "en": "What did you do with {petname}?", "es": "¿Qué hiciste con {petname}?", "say": "uat did iu du uiz {petname}", "answer": "p1", "keywords": ["played"]},
     {"id": "q2", "en": "What did you buy?", "es": "¿Qué compraste?", "say": "uat did iu bai", "answer": "p2", "keywords": ["bought"]},
     {"id": "q3", "en": "Did you take a photo?", "es": "¿Tomaste una foto?", "say": "did iu teik a FOU-tou", "answer": "p3", "keywords": ["took", "photo"]}
   ],

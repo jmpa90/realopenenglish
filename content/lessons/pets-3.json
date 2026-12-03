@@ -6,25 +6,11 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "¿Tienes mascota?",
-  "goal_es": "Vas a poder decir qué animal quieres adoptar, qué puedes y qué no puedes tener en casa, y preguntarle a otra persona por su mascota.",
+  "goal_es": "Vas a poder decir si quieres adoptar otra mascota, qué puedes y qué no puedes tener en casa, y preguntarle a otra persona por su mascota.",
   "slots": [
-    {"id": "next", "type": "choice", "ask_es": "¿Qué animal te gustaría adoptar?", "options": [
-      {"en": "another cat", "es": "otro gato", "say": "a-NA-der kat"},
-      {"en": "a kitten", "es": "un gatito", "say": "a KI-ten"},
-      {"en": "a dog", "es": "un perro", "say": "a dog"},
-      {"en": "a puppy", "es": "un cachorro", "say": "a PA-pi"},
-      {"en": "a rabbit", "es": "un conejo", "say": "a RA-bit"},
-      {"en": "a bird", "es": "un pájaro", "say": "a berd"}
-    ]},
-    {"id": "pet", "type": "choice", "ask_es": "¿Qué mascota tienes?", "options": [
-      {"en": "a cat", "es": "un gato", "say": "a kat"},
-      {"en": "two cats", "es": "dos gatos", "say": "tu kats"},
-      {"en": "three cats", "es": "tres gatos", "say": "zrii kats"},
-      {"en": "a kitten", "es": "un gatito", "say": "a KI-ten"},
-      {"en": "a dog", "es": "un perro", "say": "a dog"},
-      {"en": "two dogs", "es": "dos perros", "say": "tu dogs"},
-      {"en": "a rabbit", "es": "un conejo", "say": "a RA-bit"},
-      {"en": "a bird", "es": "un pájaro", "say": "a berd"}
+    {"id": "want", "type": "choice", "ask_es": "¿Quieres otra mascota?", "options": [
+      {"en": "want", "es": "quiero", "say": "uant"},
+      {"en": "don't want", "es": "no quiero", "say": "dount uant"}
     ]},
     {"id": "limit", "type": "choice", "ask_es": "¿Qué no puedes tener en tu casa?", "options": [
       {"en": "another cat", "es": "otro gato", "say": "a-NA-der kat"},
@@ -35,17 +21,17 @@
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "I want to adopt {next}.", "es": "Quiero adoptar {next}.", "say": "ai uant tu a-DAPT {next}"},
-    {"id": "p2", "en": "I can have {pet} at home.", "es": "Puedo tener {pet} en casa.", "say": "ai kan jav {pet} at joum"},
+    {"id": "p1", "en": "I {want} to adopt another pet.", "es": "{want} adoptar otra mascota.", "say": "ai {want} tu a-DAPT a-NA-der pet"},
+    {"id": "p2", "en": "I can have pets at home.", "es": "Puedo tener mascotas en casa.", "say": "ai kan jav pets at joum"},
     {"id": "p3", "en": "I can't have {limit} at home.", "es": "No puedo tener {limit} en casa.", "say": "ai kant jav {limit} at joum"},
     {"id": "p4", "en": "Do you have a pet?", "es": "¿Tienes mascota?", "say": "du iu jav a pet"},
     {"id": "p5", "en": "What's your pet's name?", "es": "¿Cómo se llama tu mascota?", "say": "uats ior pets neim"}
   ],
   "words": [
-    {"en": "I want to", "es": "quiero", "say": "ai uant tu", "note_es": "Después va la acción: I want to adopt, I want to play."},
-    {"en": "adopt", "es": "adoptar", "say": "a-DAPT"},
+    {"en": "to adopt", "es": "adoptar", "say": "tu a-DAPT", "note_es": "Después de want va to y la acción: I want to adopt."},
+    {"en": "another pet", "es": "otra mascota", "say": "a-NA-der pet", "note_es": "Another es «otro» u «otra»."},
     {"en": "I can", "es": "puedo", "say": "ai kan"},
-    {"en": "at home", "es": "en casa", "say": "at joum"},
+    {"en": "pets at home", "es": "mascotas en casa", "say": "pets at joum", "note_es": "At home es «en casa»."},
     {"en": "I can't", "es": "no puedo", "say": "ai kant"},
     {"en": "Do you", "es": "¿tú…?", "say": "du iu", "note_es": "Así empieza una pregunta. Do you have es «tienes»."},
     {"en": "a pet", "es": "una mascota", "say": "a pet"},
@@ -77,7 +63,7 @@
     {"type": "fill_gap", "phrase": "p1", "gap": "adopt", "options": ["adopt", "home", "your"]}
   ],
   "dialogue": [
-    {"id": "q1", "en": "Do you want another pet?", "es": "¿Quieres otra mascota?", "say": "du iu uant a-NA-der pet", "answer": "p1", "keywords": ["want", "adopt"]},
+    {"id": "q1", "en": "Do you want another pet?", "es": "¿Quieres otra mascota?", "say": "du iu uant a-NA-der pet", "answer": "p1", "keywords": ["adopt"]},
     {"id": "q2", "en": "Can you have pets at home?", "es": "¿Puedes tener mascotas en casa?", "say": "kan iu jav pets at joum", "answer": "p2", "keywords": ["can", "home"]},
     {"id": "q3", "en": "What can't you have at home?", "es": "¿Qué no puedes tener en casa?", "say": "uat kant iu jav at joum", "answer": "p3", "keywords": ["can't"]}
   ],

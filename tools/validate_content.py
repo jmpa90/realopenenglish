@@ -135,7 +135,12 @@ ES_BANNED = ["vosotros", "vosotras", "vuestro", "vuestra", "vuestros", "vuestras
 
 LESSON_FIELDS = {"format", "id", "topic", "lesson", "kind", "level", "title_es", "goal_es", "slots", "phrases",
                  "words", "tip", "sound", "hunt", "exercises", "dialogue", "review"}
-OPTIONAL_FIELDS = {"review", "agree"}  # agree: the choice slot whose answer decides "o/a" endings (section 4.2)
+# agree: the choice slot whose answer decides "o/a" endings (section 4.2).
+# variants: other wordings of this lesson, by the id of an answer to the topic's gate (section 4.6).
+OPTIONAL_FIELDS = {"review", "agree", "variants"}
+VARIANT_FIELDS = {"title_es", "goal_es", "slots", "phrases", "words", "tip", "sound", "hunt", "exercises", "dialogue",
+                  "review", "agree"}
+VARIANT_BY_ID = {"phrases", "dialogue"}  # a variant replaces these item by item (by id); any other field whole
 CHECKPOINT_FIELDS = {"format", "id", "topic", "lesson", "kind", "level", "title_es", "goal_es", "review", "dialogue"}
 
 SLOT_RE = re.compile(r"\{([a-z]+)\}")
@@ -368,6 +373,67 @@ def check_keyword(rep, where, kw, owner, tid):
         rep.add(where, f"keyword {kw!r} is too short")
 
 
+def check_gate(rep, w, gate):
+    """A question the page asks before the first lesson of a topic (section 4.6). Each answer keeps the topic as
+    it is, selects a variant wording of its lessons ("variant": true), or sends the learner to the generic topic
+    with one of the interest rows it names ("route")."""
+    if not isinstance(gate, dict) or set(gate) != {"ask_es", "options"} or not isinstance(gate["options"], list) \
+            or not 2 <= len(gate["options"]) <= 4:
+        rep.add(w, "a gate has exactly ask_es and two to four options")
+        return
+    check_es(rep, f"{w}.ask_es", gate["ask_es"], TEXT_LIMITS["ask_es"])
+    ids = set()
+    for j, o in enumerate(gate["options"]):
+        ow = f"{w}.options[{j}]"
+        if not isinstance(o, dict) or not {"id", "es"} <= set(o) or set(o) - {"id", "es", "variant", "route"} \
+                or ("variant" in o and "route" in o):
+            rep.add(ow, "an answer has id and es, and optionally variant: true or a route")
+            continue
+        if not re.fullmatch(r"[a-z]{2,12}", str(o["id"])) or o["id"] in ids:
+            rep.add(ow, "id: 2 to 12 lower-case letters, unique in the gate")
+        ids.add(o["id"])
+        check_es(rep, f"{ow}.es", o["es"], 90)
+        if "variant" in o and o["variant"] is not True:
+            rep.add(ow, "variant is either true or absent")
+        route = o.get("route")
+        if route is not None:
+            rows = route.get("rows") if isinstance(route, dict) else None
+            if not isinstance(route, dict) or set(route) != {"ask_es", "rows"} or not isinstance(rows, list) \
+                    or not 1 <= len(rows) <= 4 or any(not isinstance(r, dict) or set(r) != {"row", "es"} for r in rows):
+                rep.add(ow, "a route has ask_es and one to four rows, each with row (an interest id) and es")
+                continue
+            check_es(rep, f"{ow}.route.ask_es", route["ask_es"], TEXT_LIMITS["ask_es"])
+            for r in rows:
+                check_es(rep, f"{ow}.route.rows", r["es"], OPTION_ES_CHARS)
+    if not any(o.get("variant") or o.get("route") for o in gate["options"] if isinstance(o, dict)):
+        rep.add(w, "a gate needs an answer that changes something (variant or route)")
+
+
+def gate_variants(topic):
+    """Ids of the gate answers of a catalogue topic that select a variant wording."""
+    gate = (topic or {}).get("gate")
+    return [o["id"] for o in (gate.get("options") or []) if isinstance(o, dict) and o.get("variant") is True] \
+        if isinstance(gate, dict) else []
+
+
+def gate_rows(topic):
+    gate = (topic or {}).get("gate")
+    return [r.get("row") for o in (gate.get("options") or []) if isinstance(o, dict) and isinstance(o.get("route"), dict)
+            for r in o["route"].get("rows") or [] if isinstance(r, dict)] if isinstance(gate, dict) else []
+
+
+def apply_variant(lesson, vid):
+    """The lesson as the learner who gave the gate answer 'vid' gets it. The page does the same (lessonFor)."""
+    out = {k: v for k, v in lesson.items() if k not in ("variants", "_taught")}
+    for key, value in ((lesson.get("variants") or {}).get(vid) or {}).items():
+        if key in VARIANT_BY_ID and isinstance(value, list) and isinstance(out.get(key), list):
+            by_id = {x.get("id"): x for x in value if isinstance(x, dict)}
+            out[key] = [by_id.get(x.get("id"), x) if isinstance(x, dict) else x for x in out[key]]
+        else:
+            out[key] = value
+    return json.loads(json.dumps(out))
+
+
 def check_catalogue(rep, cat, owner):
     where = "content/catalogue.json"
     topics = cat.get("topics")
@@ -377,7 +443,7 @@ def check_catalogue(rep, cat, owner):
     ids = {}
     for i, t in enumerate(topics):
         w = f"{where}: topics[{i}]"
-        extra = set(t) - {"id", "kind", "name_es", "emoji", "sessions", "search_en", "keywords", "fallback"}
+        extra = set(t) - {"id", "kind", "name_es", "emoji", "sessions", "search_en", "keywords", "fallback", "gate"}
         if extra:
             rep.add(w, f"unknown fields {sorted(extra)}")
         tid = t.get("id", "")
@@ -404,6 +470,8 @@ def check_catalogue(rep, cat, owner):
             rep.add(w, f"{tid}: at least 8 keywords")
         for kw in kws:
             check_keyword(rep, w, kw, owner, f"topic {tid}")
+        if "gate" in t:
+            check_gate(rep, f"{w}.gate", t["gate"])
     if sum(1 for t in topics if t.get("fallback")) != 1:
         rep.add(where, "exactly one topic must have fallback: true")
     if sum(1 for t in topics if t.get("kind") == "generic") != 1:
@@ -821,20 +889,37 @@ def check_lesson(rep, path, lesson, ctx):
                            f"option says its gender (\"g\": \"m\" or \"f\")")
     shown = {k: lesson.get(k) for k in ("slots", "phrases", "dialogue")}  # where the page resolves a bare "o/a"
     check_slash(rep, where, shown, resolved=person or agree is not None)
-    check_slash(rep, where, {k: v for k, v in lesson.items() if k not in shown})
+    check_slash(rep, where, {k: v for k, v in lesson.items() if k not in shown and k != "variants"})
+    variants = lesson.get("variants")
+    if variants is not None:  # each variant is checked as a whole lesson by check_variants
+        known = gate_variants(ctx.topics.get(lesson["topic"]))
+        if not isinstance(variants, dict) or not variants or any(
+                v not in known or not isinstance(body, dict) or not body or set(body) - VARIANT_FIELDS
+                or any(not isinstance(body.get(k, []), list) or any(not isinstance(x, dict) or "id" not in x for x in body.get(k, []))
+                       for k in VARIANT_BY_ID)
+                for v, body in variants.items()):
+            rep.add(where, f"variants: one object per gate answer of the topic that has 'variant: true' {known}, "
+                           f"with fields from {sorted(VARIANT_FIELDS)}; phrases and dialogue list whole items with their id")
     if person and isinstance(lesson.get("phrases"), list) and isinstance(lesson.get("slots"), list):
-        # A sentence that opens with "I" and names nobody is about the learner: a bare form there, or in the
-        # options it shows, would be written with the gender of the person or pet.
-        for p in lesson["phrases"]:
+        # The page writes a bare form with the gender of the person or pet. That is only right in a sentence
+        # about them: one whose English carries {pron}, {poss} or the slot that names them. In any other phrase
+        # or question of the lesson, and in the options of a slot such a sentence shows, a bare form would give
+        # the learner ("I was ...", "Were you ...?") the gender of someone else.
+        names = [s.get("id") for s in lesson["slots"] if isinstance(s, dict) and s.get("type") == "name"]
+        about_person = re.compile(r"\{(?:pron|poss" + "".join("|" + re.escape(str(x)) for x in names) + r")\}")
+        choice = [s for s in lesson["slots"] if isinstance(s, dict) and s.get("type") == "choice"]
+        items = [x for x in lesson["phrases"] if isinstance(x, dict)]
+        items += [x for x in lesson.get("dialogue") or [] if isinstance(x, dict)] if isinstance(lesson.get("dialogue"), list) else []
+        for p in items:
             en, es = str(p.get("en", "")), str(p.get("es", ""))
-            if not re.match(r"I\b|I'm\b", en) or re.search(r"\{(pron|poss)\}", en):
+            if about_person.search(en):
                 continue
-            own = [s for s in lesson["slots"] if isinstance(s, dict) and f"{{{s.get('id')}}}" in es and s.get("type") == "choice"]
+            own = [s for s in choice if f"{{{s.get('id')}}}" in es]
             bare = slash_forms(es, learner=True) + slash_forms([o.get("es") for s in own for o in s.get("options") or []
                                                                if isinstance(o, dict)], learner=True)
             if bare:
-                rep.add(where, f"{p.get('id')} ({en!r}) is about the learner, but {sorted(set(bare))} would follow the "
-                               f"person or pet of this lesson: write \"[x/a]\"")
+                rep.add(where, f"{p.get('id')} ({en!r}) is not about the person or pet of this lesson, but "
+                               f"{sorted(set(bare))} would follow their gender: about the learner write \"[x/a]\"")
 
     # Slots
     slots = {}
@@ -861,12 +946,20 @@ def check_lesson(rep, path, lesson, ctx):
             opts = s.get("options") or []
             if not OPTIONS[0] <= len(opts) <= OPTIONS[1]:
                 rep.add(w, f"between {OPTIONS[0]} and {OPTIONS[1]} options are needed")
-            if len({o.get("en") for o in opts}) != len(opts):
-                rep.add(w, "two options have the same English text")
+            # The learner's answer is stored as the option's English text, or as its key "k" where two options
+            # share the English ("a cat": "un gato", "una gata").
+            if len({o.get("k", o.get("en")) for o in opts}) != len(opts):
+                rep.add(w, "two options have the same English text: give one of them a key (\"k\")")
+            ens = [o.get("en") for o in opts]
+            for o in opts:
+                if "k" in o and (not re.fullmatch(r"[a-z]+( [a-z]+)*", str(o["k"])) or len(o["k"]) > OPTION_EN_CHARS
+                                 or ens.count(o.get("en")) < 2 or o["k"] in ens):
+                    rep.add(w, f"option key {o['k']!r}: lower-case words, not an option's English text, and only "
+                               f"where another option has the same English")
             for j, o in enumerate(opts):
                 ow = f"{w}.options[{j}]"
-                if set(o) - ({"g"} if sid == agree else set()) != {"en", "es", "say"}:
-                    rep.add(ow, "an option has exactly en, es and say (and g in the slot named by 'agree')")
+                if set(o) - ({"g"} if sid == agree else set()) - {"k"} != {"en", "es", "say"}:
+                    rep.add(ow, "an option has exactly en, es and say (g in the slot named by 'agree'; k for a key)")
                     continue
                 if not re.fullmatch(r"[A-Za-z0-9' -]+", o["en"]):
                     rep.add(ow, f"{o['en']!r}: no punctuation or slots inside an option")
@@ -1304,6 +1397,33 @@ def check_topic(rep, topic, lessons, ctx, complete):
                            f"learned {r['phrase']!r}")
 
 
+class VariantReport:
+    """Collects the problems of a lesson as one gate answer gets it, marked with that answer."""
+    def __init__(self, rep, vid):
+        self.rep, self.vid = rep, vid
+
+    def add(self, where, msg):
+        self.rep.add(f"[variant {self.vid}] {where}", msg)
+
+    def wait(self, where, msg):
+        self.rep.wait(f"[variant {self.vid}] {where}", msg)
+
+
+def check_variants(rep, topic, lessons, ctx):
+    """Every variant wording is a whole lesson and a whole topic for the learner who gets it: the lessons of the
+    topic are rebuilt as that learner reads them and go through the same checks. lessons: session -> (lesson, where)."""
+    for vid in gate_variants(ctx.topics.get(topic)):
+        if not any(vid in (lesson.get("variants") or {}) for lesson, _ in lessons.values()):
+            continue
+        vrep, built = VariantReport(rep, vid), {}
+        for n, (lesson, where) in lessons.items():
+            copy = apply_variant(lesson, vid)
+            copy.pop("_taught", None)
+            if check_lesson(vrep, ROOT / where, copy, ctx):
+                built[n] = (copy, where)
+        check_topic(vrep, topic, built, ctx, False)
+
+
 # ---------- Output helpers ----------
 def render_lesson(lesson, ctx, by_id):
     print(f"\n=== {lesson['id']} ({lesson['kind']}): {lesson['title_es']} ===")
@@ -1468,6 +1588,13 @@ def main(argv=None):
             valid.append(lesson)
     for topic, lessons in sorted(by_topic.items()):
         check_topic(rep, topic, lessons, ctx, args.complete is not None and (not args.complete or topic in args.complete))
+        check_variants(rep, topic, lessons, ctx)
+    if isinstance(interests, dict) and cat:
+        row_ids = {r.get("id") for r in interests.get("rows") or [] if isinstance(r, dict)}
+        for t in cat.get("topics") or []:
+            for row in gate_rows(t):
+                if row not in row_ids:
+                    rep.add("content/catalogue.json", f"gate of {t.get('id')}: {row!r} is not a row of content/interests.json")
     for topic in args.complete or []:
         if topic not in by_topic:
             rep.add(f"topic {topic}", "no valid lesson of this topic was found")
