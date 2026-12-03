@@ -174,7 +174,13 @@
   document.addEventListener('input', e => { const el = e.target.closest('[data-i]'); if (el && I[el.dataset.i]) I[el.dataset.i](el); });
   A.tab = el => go(el.dataset.v);
   A.play = el => sayEn(el.dataset.t, el.dataset.m || 'both');
-  A.home = () => go('hoy');
+  // Home, with the next class already read, so its card shows the class's own title at once.
+  async function goHome(extra) {
+    const plan = L.planNext(user, C.cat, C.index);
+    try { await Promise.race([preload(plan.n ? plan.skins.concat(plan.fallback || []).map(id => id + '-' + plan.n) : []), new Promise(ok => setTimeout(ok, 2500))]); } catch (e) {}
+    go('hoy', extra);
+  }
+  A.home = () => goHome();
   const playBtn = (text, mode, label) => `<button class="play" data-a="play" data-t="${esc(text)}" data-m="${mode || 'both'}" aria-label="Escuchar">${label || '🔊'}</button>`;
   // A phrase in the order the spec asks for: Spanish, English, respelling.
   const line = (p, mode) => `<div class="line">${playBtn(p.en, mode)}<div><div class="es">${esc(p.es)}</div><div class="en">${esc(p.en)}</div><div class="say">${esc(p.say)}</div></div></div>`;
@@ -1004,6 +1010,6 @@
 
   window.YEApp = { L, C, ui, A, I, views, $, esc, readLocal, writeLocal, LKEY, today, save, render, go, getLesson, preload, topic, topicLabel, topicName,
     afterRender, Vfor, needsGate, sayEn, say, listen, stopListening, synth, SR, playBtn, line, resolveRef, uniqueRefs, phraseByKey, classInfo, markedForReview,
-    handoffCard, tutorFlow, recordMilestone, msCard, keepsake, gained, avatarPic, animalGrid, ANIMAL_ASK, setAnimal, searchLinks, interestRow, relearn, gateOf, askOf, petOption, cpLine, copyText,
+    goHome, handoffCard, tutorFlow, recordMilestone, msCard, keepsake, gained, avatarPic, animalGrid, ANIMAL_ASK, setAnimal, searchLinks, interestRow, relearn, gateOf, askOf, petOption, cpLine, copyText,
     get user() { return user; }, boot };
 })();
