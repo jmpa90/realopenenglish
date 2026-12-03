@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "video-games-1",
+  "topic": "video-games",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Los videojuegos y yo",
+  "goal_es": "Vas a poder decir en inglés que juegas videojuegos, cuál es tu juego favorito, en qué juegas, cuándo y con quién.",
+  "slots": [
+    {"id": "game", "type": "name", "ask_es": "¿Cuál es tu juego favorito?", "placeholder_es": "Escribe el nombre del juego", "max": 21},
+    {"id": "platform", "type": "choice", "ask_es": "¿En qué juegas más?", "options": [
+      {"en": "PlayStation", "es": "PlayStation", "say": "PLEI-stei-shon"},
+      {"en": "Xbox", "es": "Xbox", "say": "EKS-baks"},
+      {"en": "Nintendo Switch", "es": "Nintendo Switch", "say": "nin-TEN-dou suich"},
+      {"en": "my computer", "es": "mi computador", "say": "mai kom-PIU-ter"},
+      {"en": "my phone", "es": "mi celular", "say": "mai foun"},
+      {"en": "my tablet", "es": "mi tablet", "say": "mai TA-blet"}
+    ]},
+    {"id": "when", "type": "choice", "ask_es": "¿Cuándo juegas?", "options": [
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "late at night", "es": "tarde en la noche", "say": "leit at nait"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "after work", "es": "después del trabajo", "say": "AF-ter uerk"},
+      {"en": "after class", "es": "después de clases", "say": "AF-ter klas"}
+    ]},
+    {"id": "who", "type": "choice", "ask_es": "¿Con quién te gusta jugar?", "options": [
+      {"en": "alone", "es": "solo/a", "say": "a-LOUN"},
+      {"en": "online", "es": "en línea", "say": "ON-lain"},
+      {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
+      {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
+      {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
+      {"en": "with my grandkids", "es": "con mis nietos", "say": "uiz mai GRAND-kids"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I play video games.", "es": "Juego videojuegos.", "say": "ai plei VI-di-ou gueims"},
+    {"id": "p2", "en": "My favorite game is {game}.", "es": "Mi juego favorito es {game}.", "say": "mai FEI-vrit gueim is {game}"},
+    {"id": "p3", "en": "I play on {platform}.", "es": "Juego en {platform}.", "say": "ai plei on {platform}"},
+    {"id": "p4", "en": "I play {when}.", "es": "Juego {when}.", "say": "ai plei {when}"},
+    {"id": "p5", "en": "I like to play {who}.", "es": "Me gusta jugar {who}.", "say": "ai laik tu plei {who}"}
+  ],
+  "words": [
+    {"en": "I play", "es": "juego", "say": "ai plei"},
+    {"en": "video games", "es": "videojuegos", "say": "VI-di-ou gueims"},
+    {"en": "my favorite game", "es": "mi juego favorito", "say": "mai FEI-vrit gueim", "note_es": "My favorite es «mi favorito». Game es «juego»."},
+    {"en": "is", "es": "es", "say": "is"},
+    {"en": "on", "es": "en (una consola, un aparato)", "say": "on"},
+    {"en": "I like to", "es": "me gusta (hacer algo)", "say": "ai laik tu"}
+  ],
+  "tip": {
+    "id": "adjective-first",
+    "title_es": "Primero favorite, después game",
+    "text_es": "En español decimos «juego favorito». En inglés el orden es al revés: primero cómo es y después la cosa. Por eso se dice «favorite game». Pasa lo mismo con «video games»: primero video, después games.",
+    "phrases": ["p2", "p1"]
+  },
+  "sound": {
+    "id": "a-ei",
+    "title_es": "La a que suena «ei»",
+    "text_es": "En muchas palabras en inglés la letra a no suena «a»: suena «ei». Play es «plei» y game es «gueim». Si dices «plai» o «ga-me», no se entiende.",
+    "words": [{"en": "play", "say": "plei"}, {"en": "game", "say": "gueim"}]
+  },
+  "hunt": [
+    {"en": "play", "es": "jugar", "say": "plei"},
+    {"en": "video games", "es": "videojuegos", "say": "VI-di-ou gueims"},
+    {"en": "game over", "es": "fin del juego", "say": "gueim OU-ver", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "favorite", "options": ["favorite", "play", "video"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "like", "options": ["like", "game", "is"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you play video games?", "es": "¿Juegas videojuegos?", "say": "du iu plei VI-di-ou gueims", "answer": "p1", "keywords": ["play"]},
+    {"id": "q2", "en": "What's your favorite game?", "es": "¿Cuál es tu juego favorito?", "say": "uats ior FEI-vrit gueim", "answer": "p2", "keywords": ["favorite", "game"]},
+    {"id": "q3", "en": "When do you play?", "es": "¿Cuándo juegas?", "say": "uen du iu plei", "answer": "p4", "keywords": ["play"]}
+  ]
+}
