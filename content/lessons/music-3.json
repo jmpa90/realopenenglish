@@ -1,0 +1,81 @@
+{
+  "format": 2,
+  "id": "music-3",
+  "topic": "music",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Hablemos de música",
+  "goal_es": "Vas a poder decir en inglés a quién quieres ver en vivo, qué sabes hacer y qué no, y preguntarle a otra persona por su música.",
+  "slots": [
+    {"id": "artist", "type": "name", "ask_es": "¿Quién es tu artista o banda favorita?", "placeholder_es": "Escribe el nombre"},
+    {"id": "can", "type": "choice", "ask_es": "¿Qué sabes hacer?", "options": [
+      {"en": "sing", "es": "cantar", "say": "sing"},
+      {"en": "dance", "es": "bailar", "say": "dans"},
+      {"en": "sing a little", "es": "cantar un poco", "say": "sing a LI-tol"},
+      {"en": "dance a little", "es": "bailar un poco", "say": "dans a LI-tol"},
+      {"en": "play the guitar", "es": "tocar guitarra", "say": "plei de gui-TAR"},
+      {"en": "play the piano", "es": "tocar piano", "say": "plei de pi-A-nou"},
+      {"en": "whistle", "es": "silbar", "say": "UI-sol"}
+    ]},
+    {"id": "cant", "type": "choice", "ask_es": "¿Qué no sabes hacer?", "options": [
+      {"en": "sing", "es": "cantar", "say": "sing"},
+      {"en": "dance", "es": "bailar", "say": "dans"},
+      {"en": "play the guitar", "es": "tocar guitarra", "say": "plei de gui-TAR"},
+      {"en": "play the piano", "es": "tocar piano", "say": "plei de pi-A-nou"},
+      {"en": "read music", "es": "leer partituras", "say": "riid MIU-sik"},
+      {"en": "whistle", "es": "silbar", "say": "UI-sol"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to see {artist}.", "es": "Quiero ver a {artist} en vivo.", "say": "ai uant tu sii {artist}"},
+    {"id": "p2", "en": "I can {can}.", "es": "Sé {can}.", "say": "ai kan {can}"},
+    {"id": "p3", "en": "I can't {cant}.", "es": "No sé {cant}.", "say": "ai kant {cant}"},
+    {"id": "p4", "en": "What music do you like?", "es": "¿Qué música te gusta?", "say": "uat MIU-sik du iu laik"},
+    {"id": "p5", "en": "Who's your favorite artist?", "es": "¿Quién es tu artista favorito/a?", "say": "jus ior FEI-vrit AR-tist"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},
+    {"en": "see", "es": "ver", "say": "sii", "note_es": "Ver a un artista es verlo en vivo, en un concierto."},
+    {"en": "I can", "es": "sé, puedo (hacer algo)", "say": "ai kan", "note_es": "Sirve para «sé» y para «puedo»: I can sing es «sé cantar»."},
+    {"en": "I can't", "es": "no sé, no puedo (hacer algo)", "say": "ai kant"},
+    {"en": "what", "es": "qué", "say": "uat"},
+    {"en": "do you", "es": "¿tú…? (para preguntar)", "say": "du iu", "note_es": "Do no se traduce: avisa que viene una pregunta."},
+    {"en": "who's your", "es": "¿quién es tu…?", "say": "jus ior"}
+  ],
+  "tip": {
+    "id": "want-to",
+    "title_es": "I want to + la acción",
+    "text_es": "«Quiero ver» se dice «I want to see». Entre «want» y la acción siempre va «to»: en español no existe esa palabra, pero en inglés no se puede saltar. No se dice «I want see». Sirve con cualquier acción: I want to sing, I want to dance.",
+    "phrases": ["p1"]
+  },
+  "sound": {
+    "id": "w",
+    "title_es": "La w es una «u» rápida",
+    "text_es": "La w en inglés suena como una «u» corta que se une a la vocal que sigue. Want es «uant» y what es «uat». No es una «b» ni una «gu».",
+    "words": [{"en": "want", "say": "uant"}, {"en": "what", "say": "uat"}]
+  },
+  "hunt": [
+    {"en": "sing", "es": "cantar", "say": "sing"},
+    {"en": "dance", "es": "bailar", "say": "dans"},
+    {"en": "on tour", "es": "de gira", "say": "on tur", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "can", "options": ["can", "want", "see"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "see", "options": ["see", "music", "what"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Who do you want to see?", "es": "¿A quién quieres ver en vivo?", "say": "ju du iu uant tu sii", "answer": "p1", "keywords": ["want", "see"]},
+    {"id": "q2", "en": "Can you sing or dance?", "es": "¿Sabes cantar o bailar?", "say": "kan iu sing or dans", "answer": "p2", "keywords": ["can"]},
+    {"id": "q3", "en": "What can't you do?", "es": "¿Qué no sabes hacer?", "say": "uat kant iu du", "answer": "p3", "keywords": ["can't"]}
+  ],
+  "review": [
+    {"lesson": "music-1", "phrase": "p2"},
+    {"lesson": "music-2", "phrase": "p1"},
+    {"lesson": "music-2", "phrase": "p3"}
+  ]
+}
