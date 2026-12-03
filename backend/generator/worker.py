@@ -1,0 +1,402 @@
+"""The lesson generator's worker: an SQS-triggered Lambda. docs/lesson-generator.md has the whole design.
+
+Messages (JSON bodies on the queue):
+  {"key": "<request key>"}                  screen a reported interest and start (or join) its topic's job
+  {"job": "<topic id>"}                     run the next steps of a topic's job
+  {"action": "withdraw", "topic": "<id>"}   take a generated topic off the site (the owner's link or command)
+
+A job is one DynamoDB item, gen#<topic>, that moves through phases: write -> validate -> (repair -> validate)* ->
+review -> (validate -> review)? -> publish. Each phase saves the item, so a job resumes where it stopped: when
+time runs short the worker sends itself the job again; a temporary API error waits a few minutes. Nothing runs
+while /realopenenglish/anthropic-api-key is missing or "unset", and nothing starts past the monthly spend cap.
+"""
+import json
+import logging
+import os
+import re
+import time
+import urllib.parse
+
+import checks
+import interest
+import llm
+import prompts
+from paths import REPO
+
+log = logging.getLogger("generator")
+log.setLevel(logging.INFO)
+
+MONTHLY_CAP_USD = 20.0      # the owner's cap: estimated from each response's usage, per calendar month (UTC)
+START_MARGIN_USD = 2.0      # a new topic starts only while the month has this much left under the cap
+CALL_RESERVE_USD = 1.5      # the most one call can cost (64k output tokens at US$ 20/M, plus input): no call starts
+                            # unless it fits under the cap, so the month never goes past it
+TOPIC_BUDGET_USD = 8.0      # one topic never costs more than this; past it the job fails
+MAX_REPAIRS = 3             # validator rounds fed back to the writer, per draft
+MAX_REVIEWS = 2             # review passes; after the second, valid fixes are published as they are
+MAX_ATTEMPTS = 16           # phase runs of one job, whatever happened
+MIN_TIME_MS = 9 * 60 * 1000  # a Claude call is started only with this much of the Lambda's 15 minutes left
+TRANSIENT_DELAY = 180
+WITHDRAW_DAYS = 90
+KEY_OFF = ("", "unset")
+EFFORT = {"screen": "low", "write": "high", "repair": "high", "review": "medium"}
+LESSON_MAX_AGE, CATALOGUE_MAX_AGE = 300, 60
+
+
+def month(now):
+    return time.strftime("%Y-%m", time.gmtime(now))
+
+
+class Stop(Exception):
+    """The job left the running state; the message says why."""
+
+
+class Worker:
+    def __init__(self, store, bucket, queue, notifier, params, claude=None, now=time.time,
+                 prefix=None, base_url=None, queue_url=None):
+        self.store, self.bucket, self.queue, self.notifier, self.params = store, bucket, queue, notifier, params
+        self._claude, self.now = claude, now
+        self.prefix = prefix or os.environ.get("GEN_PREFIX", "content/generated/")
+        self.queue_url = queue_url or os.environ.get("QUEUE_URL", "")
+        self._base = base_url
+        self._system = None
+
+    # ---------- small helpers ----------
+    def api_key(self):
+        key = (self.params.get("anthropic-api-key") or "").strip()
+        return None if key in KEY_OFF else key
+
+    def claude(self):
+        if self._claude is None:
+            self._claude = llm.Claude(api_key=self.api_key())
+        return self._claude
+
+    def base_url(self):
+        return (self._base or self.params.get("public-base-url") or "").rstrip("/")
+
+    def spend(self):
+        item = self.store.get("spend#" + month(self.now()))
+        return float(item.get("usd", 0)) if item else 0.0
+
+    def charge(self, item, cost, tokens):
+        """Adds a call's cost to the month and to the job or request it served."""
+        if cost:
+            self.store.add("spend#" + month(self.now()), "usd", cost)
+        item["cost"] = round(float(item.get("cost", 0)) + cost, 6)
+        t = item.setdefault("tokens", {})
+        for k, v in (tokens or {}).items():
+            t[k] = int(t.get(k, 0)) + int(v)
+        item["calls"] = int(item.get("calls", 0)) + 1
+
+    def save(self, item):
+        item["updated"] = int(self.now())
+        self.store.put(item)
+
+    def system(self):
+        if self._system is None:
+            self._system = prompts.system_prefix(checks.respellings())
+        return self._system
+
+    def generated(self):
+        item = self.store.get("gencat")
+        return json.loads(item["topics"]) if item and item.get("topics") else []
+
+    def catalogue(self):
+        return json.loads((REPO / "content" / "catalogue.json").read_text(encoding="utf-8"))
+
+    # ---------- entry point ----------
+    def handle(self, event, context=None):
+        messages = [json.loads(r["body"]) for r in event.get("Records", [])] if "Records" in event else [event]
+        for msg in messages:
+            if msg.get("action") == "withdraw":
+                self.withdraw(str(msg.get("topic", "")))
+            elif "key" in msg:
+                self.screen(str(msg["key"]))
+            elif "job" in msg:
+                self.run_job(str(msg["job"]), context)
+
+    # ---------- 1. screen a reported interest ----------
+    def screen(self, key):
+        req = self.store.get("req#" + key)
+        if not req or req.get("state") != "queued":
+            return
+        if not self.api_key():
+            log.info("generator off: %s stays queued", key)
+            return
+        if self.spend() > MONTHLY_CAP_USD - START_MARGIN_USD:
+            req["state"] = "capped"
+            return self.save(req)
+        cat = self.catalogue()
+        row = None
+        if key.startswith("row:"):
+            rows = json.loads((REPO / "content" / "interests.json").read_text(encoding="utf-8"))["rows"]
+            row = next((r for r in rows if r["id"] == key[4:]), None)
+            gate_rows = {x for t in cat["topics"] for x in _gate_rows(t)}
+            if row is None or row["id"] in gate_rows:
+                req.update(state="declined", reason="not a row the generator serves")
+                return self.save(req)
+            text = row["name_es"]
+        else:
+            text = req.get("label") or key
+        topics = [{"id": t["id"], "name_es": t["name_es"]} for t in cat["topics"]] + \
+                 [{"id": t["id"], "name_es": t["name_es"]} for t in self.generated()]
+        try:
+            r = self.claude().call(system=prompts.SCREEN_SYSTEM, user=prompts.screen_user(text, topics),
+                                   schema=prompts.SCREEN, effort=EFFORT["screen"], max_tokens=8000, cache=False)
+        except llm.Transient as e:
+            self.charge(req, e.cost, e.usage)
+            req["attempts"] = int(req.get("attempts", 0)) + 1
+            if req["attempts"] > 5:
+                req.update(state="failed", reason=str(e)[:200])
+                return self.save(req)
+            self.save(req)
+            return self.queue.send({"key": key}, delay=TRANSIENT_DELAY)
+        except llm.KeyProblem as e:
+            self.charge(req, e.cost, e.usage)
+            self.save(req)
+            return self.key_alert(e)
+        except llm.CallError as e:   # refused, cut, malformed: this interest is not served
+            self.charge(req, e.cost, e.usage)
+            req.update(state="declined", reason=f"{e.kind}: {e}"[:200])
+            return self.save(req)
+        self.charge(req, r.cost, r.usage)
+        d = r.data
+        slug = str(d.get("slug", "")).strip().lower()
+        if not d.get("ok") or not prompts.slug_ok(slug):
+            req.update(state="declined", reason=str(d.get("reason", "not ok"))[:200])
+            return self.save(req)
+        topic = "gen-" + slug
+        name_es = re.sub(r"\s+", " ", str(d.get("name_es") or text)).strip()[:30]
+        job = {"pk": "gen#" + topic, "state": "running", "phase": "write", "topic": topic, "interest": text,
+               "name_es": name_es, "kind": d.get("kind") if d.get("kind") in ("hobby", "job") else "hobby",
+               "row": row["id"] if row else None, "key": key, "created": int(self.now()), "updated": int(self.now()),
+               "cost": 0.0, "attempts": 0, "repairs": 0, "reviews": 0}
+        if self.store.put(job, only_if_absent=True):
+            log.info("new topic %s for %s", topic, key)
+            self.queue.send({"job": topic})
+        req.update(topic=topic, state="running")
+        self.save(req)
+
+    # ---------- 2. a topic's job ----------
+    def run_job(self, topic, context=None):
+        for _ in range(20):
+            job = self.store.get("gen#" + topic)
+            if not job or job.get("state") != "running":
+                return
+            if not self.api_key():
+                log.info("generator off: %s waits", topic)
+                return
+            if context is not None and context.get_remaining_time_in_millis() < MIN_TIME_MS:
+                return self.queue.send({"job": topic})
+            job["attempts"] = int(job.get("attempts", 0)) + 1
+            try:
+                if job["attempts"] > MAX_ATTEMPTS:
+                    raise Stop("failed: too many attempts")
+                if self.spend() > MONTHLY_CAP_USD - CALL_RESERVE_USD:
+                    job["state"] = "capped"
+                    raise Stop("capped: the month's spend reached the cap")
+                if float(job.get("cost", 0)) >= TOPIC_BUDGET_USD:
+                    raise Stop("failed: the topic's budget is spent")
+                self.step(job)
+                self.save(job)
+            except Stop as s:
+                if job["state"] == "running":
+                    job["state"] = str(s).split(":")[0] if str(s).split(":")[0] in ("failed", "declined") else "failed"
+                job["reason"] = str(s)[:300]
+                log.info("job %s: %s", topic, s)
+                self.save(job)
+                return
+            except llm.Transient as e:
+                self.charge(job, e.cost, e.usage)
+                self.save(job)
+                log.info("job %s: %s; again in %ss", topic, e, TRANSIENT_DELAY)
+                return self.queue.send({"job": topic}, delay=TRANSIENT_DELAY)
+            except llm.KeyProblem as e:
+                self.charge(job, e.cost, e.usage)
+                job["attempts"] -= 1      # not the job's fault: it resumes when the key works
+                self.save(job)
+                return self.key_alert(e)
+
+    def call(self, job, kind, user):
+        """One call for a job; its cost is charged whatever happens. Refusals end the job, a cut answer is retried once."""
+        try:
+            r = self.claude().call(system=self.system(), user=user, schema=prompts.LESSON_SET, effort=EFFORT[kind],
+                                   max_tokens=64000)
+        except llm.Refused as e:
+            self.charge(job, e.cost, e.usage)
+            raise Stop("declined: the model refused") from e
+        except llm.Truncated as e:
+            self.charge(job, e.cost, e.usage)
+            if job.get("cut"):
+                raise Stop("failed: the answer was cut twice") from e
+            job["cut"] = True
+            return None
+        except llm.Fatal as e:
+            self.charge(job, e.cost, e.usage)
+            raise Stop(f"failed: {e}") from e
+        self.charge(job, r.cost, r.usage)
+        log.info("job %s: %s cost %.4f tokens %s", job["topic"], kind, r.cost, r.usage)
+        return r.data
+
+    def take(self, job, data):
+        """Keeps a lesson set from an answer. False when the answer has no usable set (the next repair says so)."""
+        if data.get("decision") == "declined":
+            raise Stop("declined: " + str(data.get("reason_es", ""))[:200])
+        lessons = sorted([x for x in data.get("lessons") or [] if isinstance(x, dict)], key=lambda x: x.get("lesson", 0))
+        if data.get("decision") != "lessons" or len(lessons) != 3 or not isinstance(data.get("topic"), dict):
+            job["errors"] = ["the answer must be decision \"lessons\" with the topic entry and exactly three lessons"]
+            return False
+        topic = job["topic"]
+        for n, lesson in enumerate(lessons, 1):   # the ids we gave, whatever came back
+            lesson["topic"], lesson["id"] = topic, f"{topic}-{n}"
+        entry = dict(data["topic"])
+        owner = checks.existing_keywords(self.generated())
+        entry["keywords"], dropped = checks.clean_keywords(list(entry.get("keywords") or []) + [], owner, job.get("row"))
+        lexicon = {}
+        for x in data.get("lexicon") or []:
+            if isinstance(x, dict) and isinstance(x.get("word"), str) and isinstance(x.get("say"), str):
+                lexicon[x["word"].strip()] = x["say"].strip()
+        job["draft"] = json.dumps({"topic": entry, "lessons": lessons, "lexicon": lexicon}, ensure_ascii=False)
+        job["dropped"] = dropped
+        if data.get("issues"):
+            job["issues"] = [str(i)[:300] for i in data["issues"]][:40]
+        return True
+
+    def draft(self, job):
+        return json.loads(job["draft"])
+
+    def step(self, job):
+        phase = job.get("phase", "write")
+        if phase == "write":
+            data = self.call(job, "write", prompts.write_user(job))
+            if data is not None:
+                job["phase"] = "validate" if self.take(job, data) else "repair"
+        elif phase == "repair":
+            job["repairs"] = int(job.get("repairs", 0)) + 1
+            if job["repairs"] > MAX_REPAIRS:
+                raise Stop("failed: still invalid after %d repairs: %s" % (MAX_REPAIRS, "; ".join(job.get("errors", []))[:200]))
+            draft = self.draft(job) if job.get("draft") else {}
+            data = self.call(job, "repair", prompts.repair_user(job, draft, job.get("errors") or []))
+            if data is not None:
+                job["phase"] = "validate" if self.take(job, data) else "repair"
+        elif phase == "validate":
+            d = self.draft(job)
+            entry = checks.catalogue_entry(job["topic"], d["topic"])
+            errors = checks.validate(entry, d["lessons"], d["lexicon"], self.generated(), job.get("row"))
+            if errors and job.get("dropped"):
+                errors += [f"keyword {k!r} was left out: it is too general, malformed, or another topic's or interest's"
+                           for k in job["dropped"]]
+            if not errors:
+                job["errors"] = []
+                job["phase"] = "publish" if job.get("approved") or int(job.get("reviews", 0)) >= MAX_REVIEWS else "review"
+            else:
+                job["errors"] = errors[:120]
+                job["phase"] = "repair"
+        elif phase == "review":
+            data = self.call(job, "review", prompts.review_user(job, self.draft(job)))
+            if data is None:
+                return
+            job["reviews"] = int(job.get("reviews", 0)) + 1
+            if data.get("decision") == "approved":
+                job["approved"], job["phase"] = True, "publish"
+            elif self.take(job, data):     # the reviewer's fixes: validated again, with a fresh repair budget
+                job["approved"], job["repairs"], job["phase"] = False, 0, "validate"
+            else:
+                raise Stop("failed: the review answered neither approval nor a lesson set")
+        elif phase == "publish":
+            self.publish(job)
+        else:
+            raise Stop(f"failed: unknown phase {phase}")
+
+    # ---------- 3. publishing and withdrawing ----------
+    def with_catalogue(self, change):
+        """Runs change(list of generated topics) -> new list under a lease, then writes the table and the public file."""
+        for _ in range(20):
+            if self.store.acquire("lock#gencat", 60):
+                break
+            time.sleep(1.5)
+        else:
+            raise llm.Transient("the generated catalogue is busy")
+        try:
+            topics = change(self.generated())
+            self.store.put({"pk": "gencat", "topics": json.dumps(topics, ensure_ascii=False), "updated": int(self.now())})
+            self.bucket.put_json(self.prefix + "catalogue.json", {"format": 2, "topics": topics}, CATALOGUE_MAX_AGE)
+        finally:
+            self.store.release("lock#gencat")
+
+    def publish(self, job):
+        topic, d = job["topic"], self.draft(job)
+        path = f"{self.prefix}{topic}/"
+        for lesson in d["lessons"]:
+            self.bucket.put_json(f"{path}{lesson['id']}.json", lesson, LESSON_MAX_AGE)
+        if d["lexicon"]:
+            self.bucket.put_json(f"{path}lexicon.json", {"format": 2, "words": d["lexicon"]}, LESSON_MAX_AGE)
+        entry = dict(checks.catalogue_entry(topic, d["topic"]), generated=True, path=path, lessons=[1, 2, 3],
+                     added=time.strftime("%Y-%m-%d", time.gmtime(self.now())))
+        if job.get("row"):
+            entry["row"] = job["row"]
+        self.with_catalogue(lambda ts: [t for t in ts if t["id"] != topic] + [entry])
+        job.update(state="ready", phase="done", name_es=entry["name_es"], published=int(self.now()))
+        self.save(job)
+        self.notify_ready(job, entry)
+
+    def withdraw(self, topic):
+        if not re.fullmatch(r"gen-[a-z0-9]+(-[a-z0-9]+)*", topic):
+            return
+        self.with_catalogue(lambda ts: [t for t in ts if t["id"] != topic])
+        for n in (1, 2, 3):
+            self.bucket.delete(f"{self.prefix}{topic}/{topic}-{n}.json")
+        self.bucket.delete(f"{self.prefix}{topic}/lexicon.json")
+        job = self.store.get("gen#" + topic)
+        if job:
+            job.update(state="withdrawn", withdrawn=int(self.now()))
+            self.save(job)
+        log.info("withdrew %s", topic)
+        self.notifier.publish(f"Ya Entendí: tema retirado ({topic})", f"El tema {topic} ya no está en el sitio.")
+
+    # ---------- 4. the owner ----------
+    def withdraw_link(self, topic):
+        exp = str(int(self.now()) + WITHDRAW_DAYS * 86400)
+        sig = interest.sign(self.params.get("session-key"), "withdraw", topic, exp)
+        return f"{self.base_url()}/api/admin/withdraw?" + urllib.parse.urlencode({"topic": topic, "exp": exp, "sig": sig})
+
+    def notify_ready(self, job, entry):
+        topic = job["topic"]
+        files = "\n".join(f"  {self.base_url()}/{entry['path']}{topic}-{n}.json" for n in (1, 2, 3))
+        t = job.get("tokens") or {}
+        text = (f"Se publicó un tema nuevo, escrito por Claude y revisado por el validador y por una segunda pasada.\n\n"
+                f"Tema: {entry['emoji']} {entry['name_es']} ({topic})\n"
+                f"Interés que lo pidió: «{job['interest']}»\n"
+                f"Costo estimado de este tema: US$ {float(job.get('cost', 0)):.2f} "
+                f"({int(job.get('calls', 0))} llamadas; tokens: entrada {t.get('input', 0)}, caché escrita {t.get('cache_write', 0)}, "
+                f"caché leída {t.get('cache_read', 0)}, salida {t.get('output', 0)})\n"
+                f"Gastado este mes: US$ {self.spend():.2f} de {MONTHLY_CAP_USD:.0f}\n"
+                f"Rondas: {int(job.get('repairs', 0))} reparaciones tras la última revisión, {int(job.get('reviews', 0))} revisiones\n"
+                + (f"Cambios de la revisión:\n" + "\n".join(f"  - {i}" for i in job.get("issues", [])) + "\n" if job.get("issues") else "")
+                + f"\nLas tres clases:\n{files}\n\n"
+                f"Para retirarlo (vale {WITHDRAW_DAYS} días; abre una página con un botón):\n  {self.withdraw_link(topic)}\n\n"
+                f"O con un comando:\n  aws sqs send-message --region us-east-2 --queue-url {self.queue_url} "
+                f"--message-body '{{\"action\":\"withdraw\",\"topic\":\"{topic}\"}}'\n")
+        self.notifier.publish(f"Ya Entendí: clases nuevas sobre {entry['name_es']}", text)
+
+    def key_alert(self, error):
+        if self.store.acquire("alert#key", 6 * 3600):
+            self.notifier.publish("Ya Entendí: la clave de Claude no funciona",
+                                  f"El generador de clases no pudo usar la clave guardada ({error.kind}). "
+                                  f"Revisa /realopenenglish/anthropic-api-key. Lo pendiente sigue en cola.")
+
+
+def _gate_rows(topic):
+    gate = topic.get("gate") or {}
+    return [r["row"] for o in gate.get("options", []) if isinstance(o.get("route"), dict) for r in o["route"].get("rows", [])]
+
+
+_worker = None
+
+
+def handler(event, context=None):
+    global _worker
+    if _worker is None:
+        import awsio
+        _worker = Worker(**awsio.from_env())
+    _worker.handle(event, context)
+    return {"ok": True}
