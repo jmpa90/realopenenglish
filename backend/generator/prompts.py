@@ -59,11 +59,19 @@ Chile would write about it, lower case, without accents or punctuation, a traili
 letters ("astronom*"). Keywords must be specific to this interest: never a general word ("ver", "jugar", "hacer", \
 "trabajo", "casa", "musica"), never a word that belongs to another interest, never a person's name.
 - Nobody is made to claim something untrue: every phrase is true for anyone with this interest, or has a slot whose \
-options cover the common true answers. Assume no job, partner, children, money, equipment or level of skill.
+options cover the common true answers, so that every learner finds one that is true for them. Assume no job, partner, \
+children, money, equipment or level of skill.
+- Every option fits this interest and someone who has it: nothing that would sound odd from them (a beekeeper does not \
+"buy honey"; "I can learn fast" says nothing about the interest). Prefer the things people with this interest \
+actually say about it.
 - Nothing about real people, brands as claims, results, prices, places that may not exist, health or safety advice, or \
 anything a learner could take as a fact. Names appear only as the learner's own choice in a slot.
-- Spanish: neutral, natural, the way a person in Chile would say it without slang; "tú". Gender only per the bracket \
-rule ("[cansado/a]" for the learner).
+- Spanish: natural, the way a person in Chile would say it; common Chilean words are fine ("lindo", "harto"), \
+slang is not ("bacán", "cachai", "pololo"); "tú".
+- Gender: every Spanish word about the learner that changes with gender is written with the learner marker in square \
+brackets, exactly "[aficionado/a]", "[apicultor/a]", "[tranquilo/a]"; the page writes it from the learner's own \
+answer. Never a bare slash ("aficionado/a"), never "(a)", "o/a" or "el/la"; about anyone else, reword it ("un amigo o \
+una amiga"). The validator refuses anything else.
 
 # When to decline
 
@@ -97,9 +105,17 @@ kind. Tips explain by contrast with Spanish in everyday words and quote phrases 
 9. The topic entry: the Spanish name is natural; keywords are specific to this interest and would not catch learners \
 who meant something else.
 
-If everything passes, answer decision "approved", with `lessons` and `lexicon` empty. If anything must change, answer \
-decision "lessons" with the whole corrected set (all three lessons, the topic entry and the lexicon additions) and list \
-each change in `issues`, one line each. Change only what the checklist requires."""
+Two ways to answer:
+- **Approve** (decision "approved", `lessons` and `lexicon` empty) when the set is good to publish, possibly after small \
+wording fixes. Give each such fix in `nits`: the lesson id, an exact piece of text from that lesson (`find`, as it \
+appears in one of its strings), and its replacement (`replace`). They are applied mechanically, as they are; a nit \
+whose `find` is not found is dropped. Use nits for words and short phrases, never to restructure a lesson. List \
+nothing you do not want changed.
+- **Rewrite** (decision "lessons", the whole corrected set: all three lessons, the topic entry and the lexicon \
+additions, each change listed in `issues`, one line each) only when something is wrong enough that nits cannot fix it. \
+Change only what the checklist requires.
+There are at most two review rounds. A set that the second round still rewrites is not published, so in the second \
+round approve whenever nits are enough."""
 
 
 def system_prefix(respellings):
@@ -164,10 +180,11 @@ LESSON_SET = _obj({
     "decision": {"type": "string", "enum": ["lessons", "declined", "approved"]},
     "reason_es": S,
     "issues": STRS,
+    "nits": {"type": "array", "items": _obj({"lesson": S, "find": S, "replace": S})},
     "topic": TOPIC,
     "lessons": {"type": "array", "items": LESSON},
     "lexicon": {"type": "array", "items": _obj({"word": S, "say": S})},
-}, optional=("topic",))
+}, optional=("topic", "nits"))
 SCREEN = _obj({
     "ok": {"type": "boolean"}, "reason": S,
     "slug": S, "name_es": S, "kind": {"type": "string", "enum": ["hobby", "job"]},
@@ -228,8 +245,11 @@ def repair_user(job, draft, errors):
 
 
 def review_user(job, draft):
-    return (f"JOB: REVIEW\n{task_header(job)}\n\nThe draft below passes the validator. Review it against the "
-            f"review checklist, item by item, with every slot option.\n\n<draft>\n"
+    rnd = int(job.get("reviews", 0)) + 1
+    return (f"JOB: REVIEW (round {rnd} of 2)\n{task_header(job)}\n\nThe draft below passes the validator. Review it "
+            f"against the review checklist, item by item, with every slot option."
+            f"{' This is the last round: approve with nits unless a rewrite is unavoidable.' if rnd >= 2 else ''}"
+            f"\n\n<draft>\n"
             f"{json.dumps(draft, ensure_ascii=False)}\n</draft>")
 
 

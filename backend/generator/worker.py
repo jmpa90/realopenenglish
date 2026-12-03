@@ -32,7 +32,7 @@ CALL_RESERVE_USD = 1.5      # the most one call can cost (64k output tokens at U
                             # unless it fits under the cap, so the month never goes past it
 TOPIC_BUDGET_USD = 8.0      # one topic never costs more than this; past it the job fails
 MAX_REPAIRS = 3             # validator rounds fed back to the writer, per draft
-MAX_REVIEWS = 2             # review passes; after the second, valid fixes are published as they are
+MAX_REVIEWS = 2             # review rounds; a set the reviewer has not approved after the second is not published
 MAX_ATTEMPTS = 16           # phase runs of one job, whatever happened
 MIN_TIME_MS = 9 * 60 * 1000  # a Claude call is started only with this much of the Lambda's 15 minutes left
 TRANSIENT_DELAY = 180
@@ -219,7 +219,7 @@ class Worker:
                 self.save(job)
             except Stop as s:
                 if job["state"] == "running":
-                    job["state"] = str(s).split(":")[0] if str(s).split(":")[0] in ("failed", "declined") else "failed"
+                    job["state"] = str(s).split(":")[0] if str(s).split(":")[0] in ("failed", "declined", "failed-review") else "failed"
                 job["reason"] = str(s)[:1500]
                 log.info("job %s: %s", topic, s)
                 self.save(job)
@@ -288,6 +288,40 @@ class Worker:
     def draft(self, job):
         return json.loads(job["draft"])
 
+    def apply_nits(self, job, nits):
+        """The reviewer's small fixes, applied as given (exact text in the named lesson's strings). The result must
+        still pass the validator; otherwise the approved draft is kept as it was and the nits are reported dropped."""
+        d = self.draft(job)
+        by_id = {l.get("id"): l for l in d["lessons"]}
+        applied, dropped = [], []
+        def sub(v, find, new):
+            if isinstance(v, str):
+                return v.replace(find, new)
+            if isinstance(v, list):
+                return [sub(x, find, new) for x in v]
+            if isinstance(v, dict):
+                return {k: sub(x, find, new) for k, x in v.items()}
+            return v
+        for n in nits:
+            lesson, find, new = by_id.get(n.get("lesson")), str(n.get("find", "")), str(n.get("replace", ""))
+            line = f"{n.get('lesson')}: «{find}» -> «{new}»"[:300]
+            if lesson is None or not find or find not in json.dumps(lesson, ensure_ascii=False):
+                dropped.append(line)
+                continue
+            fixed = sub(lesson, find, new)
+            if fixed == lesson:
+                dropped.append(line)
+                continue
+            lesson.clear(); lesson.update(fixed); applied.append(line)
+        if applied:
+            entry = checks.catalogue_entry(job["topic"], d["topic"])
+            errors = checks.validate(entry, d["lessons"], d["lexicon"], self.generated(), job.get("row"))
+            if errors:
+                dropped, applied = dropped + [a + " (the validator refused the result)" for a in applied], []
+            else:
+                job["draft"] = json.dumps(d, ensure_ascii=False)
+        job["nits"], job["nits_dropped"] = applied, dropped
+
     def step(self, job):
         phase = job.get("phase", "write")
         if phase == "write":
@@ -311,7 +345,7 @@ class Worker:
                            for k in job["dropped"]]
             if not errors:
                 job["errors"] = []
-                job["phase"] = "publish" if job.get("approved") or int(job.get("reviews", 0)) >= MAX_REVIEWS else "review"
+                job["phase"] = "publish" if job.get("approved") else "review"
             else:
                 job["errors"] = errors[:120]
                 job["phase"] = "repair"
@@ -320,9 +354,16 @@ class Worker:
             if data is None:
                 return
             job["reviews"] = int(job.get("reviews", 0)) + 1
+            if data.get("issues"):
+                job["issues"] = [str(i)[:300] for i in data["issues"]][:40]
             if data.get("decision") == "approved":
+                self.apply_nits(job, data.get("nits") or [])
                 job["approved"], job["phase"] = True, "publish"
-            elif self.take(job, data):     # the reviewer's fixes: validated again, with a fresh repair budget
+            elif job["reviews"] >= MAX_REVIEWS:   # the owner's rule: published only when the reviewer approves
+                job["state"] = "failed-review"
+                self.notify_failed_review(job)
+                raise Stop("failed-review: not approved after %d review rounds" % MAX_REVIEWS)
+            elif self.take(job, data):     # the reviewer's rewrite: validated again, with a fresh repair budget
                 job["approved"], job["repairs"], job["phase"] = False, 0, "validate"
             else:
                 raise Stop("failed: the review answered neither approval nor a lesson set")
@@ -387,7 +428,7 @@ class Worker:
         topic = job["topic"]
         files = "\n".join(f"  {self.base_url()}/{entry['path']}{topic}-{n}.json" for n in (1, 2, 3))
         t = job.get("tokens") or {}
-        text = (f"Se publicó un tema nuevo, escrito por Claude y revisado por el validador y por una segunda pasada.\n\n"
+        text = (f"Se publicó un tema nuevo, escrito por Claude, aprobado por el validador y por el revisor.\n\n"
                 f"Tema: {entry['emoji']} {entry['name_es']} ({topic})\n"
                 f"Interés que lo pidió: «{job['interest']}»\n"
                 f"Costo estimado de este tema: US$ {float(job.get('cost', 0)):.2f} "
@@ -396,11 +437,25 @@ class Worker:
                 f"Gastado este mes: US$ {self.spend():.2f} de {MONTHLY_CAP_USD:.0f}\n"
                 f"Rondas: {int(job.get('repairs', 0))} reparaciones tras la última revisión, {int(job.get('reviews', 0))} revisiones\n"
                 + (f"Cambios de la revisión:\n" + "\n".join(f"  - {i}" for i in job.get("issues", [])) + "\n" if job.get("issues") else "")
+                + (f"Retoques aplicados al aprobar:\n" + "\n".join(f"  - {i}" for i in job.get("nits", [])) + "\n" if job.get("nits") else "")
+                + (f"Retoques descartados:\n" + "\n".join(f"  - {i}" for i in job.get("nits_dropped", [])) + "\n" if job.get("nits_dropped") else "")
                 + f"\nLas tres clases:\n{files}\n\n"
                 f"Para retirarlo (vale {WITHDRAW_DAYS} días; abre una página con un botón):\n  {self.withdraw_link(topic)}\n\n"
                 f"O con un comando:\n  aws sqs send-message --region us-east-2 --queue-url {self.queue_url} "
                 f"--message-body '{{\"action\":\"withdraw\",\"topic\":\"{topic}\"}}'\n")
         self.notifier.publish(f"Ya Entendí: clases nuevas sobre {entry['name_es']}", text)
+
+    def notify_failed_review(self, job):
+        t = job.get("tokens") or {}
+        text = (f"Un tema generado NO se publicó: el revisor no lo aprobó en {MAX_REVIEWS} rondas.\n\n"
+                f"Tema: {job.get('name_es', '')} ({job['topic']})\n"
+                f"Interés que lo pidió: «{job.get('interest', '')}»\n"
+                f"Costo estimado: US$ {float(job.get('cost', 0)):.2f} ({int(job.get('calls', 0))} llamadas; salida {t.get('output', 0)} tokens)\n"
+                f"Gastado este mes: US$ {self.spend():.2f} de {MONTHLY_CAP_USD:.0f}\n"
+                + (f"Lo que pidió cambiar en la última ronda:\n" + "\n".join(f"  - {i}" for i in job.get("issues", [])) + "\n" if job.get("issues") else "")
+                + "\nQuien tenía ese interés sigue con su clase general. El borrador queda guardado en la tabla (gen#"
+                + job["topic"] + ").\n")
+        self.notifier.publish(f"Ya Entendí: tema no publicado ({job.get('name_es') or job['topic']})", text)
 
     def key_alert(self, error):
         if self.store.acquire("alert#key", 6 * 3600):

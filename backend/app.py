@@ -286,7 +286,7 @@ def _month_spend(store):
     return float(item.get("usd", 0)) if item else 0.0
 
 
-STATES = ("queued", "running", "ready", "declined", "failed", "capped", "withdrawn")
+STATES = ("queued", "running", "ready", "declined", "failed", "failed-review", "capped", "withdrawn")
 
 
 def _interest_state(store, item):
