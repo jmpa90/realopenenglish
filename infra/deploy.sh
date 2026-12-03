@@ -45,10 +45,11 @@ URL="$(aws ssm get-parameter --name "$SSM/public-base-url" --query Parameter.Val
 
 log "API code"
 ZIP="$(mktemp -d)/api.zip"
-"$PY" - "$ROOT/backend/app.py" "$ZIP" <<'PYEOF'
+"$PY" - "$ROOT/backend" "$ZIP" <<'PYEOF'
 import sys, zipfile
 with zipfile.ZipFile(sys.argv[2], "w", zipfile.ZIP_DEFLATED) as z:
-    z.write(sys.argv[1], "app.py")
+    for name in ("app.py", "interest.py"):
+        z.write(f"{sys.argv[1]}/{name}", name)
     z.writestr("index.py", "from app import handler\n")
 PYEOF
 aws lambda update-function-code --function-name "$FN" --zip-file "fileb://$ZIP" >/dev/null

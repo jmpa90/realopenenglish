@@ -52,6 +52,7 @@ jobs:
           import zipfile
           with zipfile.ZipFile("api.zip", "w", zipfile.ZIP_DEFLATED) as z:
               z.write("backend/app.py", "app.py")
+              z.write("backend/interest.py", "interest.py")
               z.writestr("index.py", "from app import handler\n")
           PY
           aws lambda update-function-code --function-name "$API_FUNCTION" --zip-file fileb://api.zip --query CodeSha256 --output text
