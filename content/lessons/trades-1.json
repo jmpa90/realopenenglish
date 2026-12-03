@@ -13,9 +13,9 @@
       {"en": "an electrician", "es": "electricista", "say": "an i-lek-TRI-shan"},
       {"en": "a plumber", "es": "gasfíter", "say": "a PLA-mer"},
       {"en": "a carpenter", "es": "[carpintero/a]", "say": "a KAR-pen-ter"},
-      {"en": "a welder", "es": "[soldador/a]", "say": "a UEL-der"},
+      {"en": "a mechanic", "es": "[mecánico/a]", "say": "a me-KA-nik"},
       {"en": "a painter", "es": "[pintor/a]", "say": "a PEIN-ter"},
-      {"en": "a handyman", "es": "[maestro/a] (hago de todo)", "say": "a JAN-di-man"},
+      {"en": "a handyman", "es": "[maestro/a]", "say": "a JAN-di-man"},
       {"en": "a miner", "es": "[minero/a]", "say": "a MAI-ner"}
     ]},
     {"id": "task", "type": "choice", "ask_es": "¿Qué haces en tu trabajo?", "options": [

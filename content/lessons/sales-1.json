@@ -16,7 +16,7 @@
       {"en": "a store manager", "es": "[jefe/a] de tienda", "say": "a stor MA-ni-yer"},
       {"en": "a supervisor", "es": "[supervisor/a]", "say": "a SU-per-vai-ser"},
       {"en": "a realtor", "es": "[corredor/a] de propiedades", "say": "a RIIL-ter"},
-      {"en": "a stocker", "es": "[reponedor/a]", "say": "a STA-ker"}
+      {"en": "a market vendor", "es": "feriante", "say": "a MAR-ket VEN-der"}
     ]},
     {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
       {"en": "at a store", "es": "en una tienda", "say": "at a stor"},
@@ -34,7 +34,7 @@
       {"en": "food", "es": "alimentos", "say": "fud"},
       {"en": "phones", "es": "celulares", "say": "founs"},
       {"en": "cars", "es": "autos", "say": "kars"},
-      {"en": "insurance", "es": "seguros", "say": "in-SHUR-ans"},
+      {"en": "medicine", "es": "remedios", "say": "ME-di-sin"},
       {"en": "houses", "es": "casas", "say": "JAU-sis"},
       {"en": "everything", "es": "de todo", "say": "EV-ri-zing"}
     ]},

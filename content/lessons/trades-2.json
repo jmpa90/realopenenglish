@@ -11,7 +11,7 @@
     {"id": "tool", "type": "choice", "ask_es": "¿Qué herramienta usas más?", "options": [
       {"en": "a drill", "es": "un taladro", "say": "a dril"},
       {"en": "a hammer", "es": "un martillo", "say": "a JA-mer"},
-      {"en": "a handsaw", "es": "un serrucho", "say": "a JAND-so"},
+      {"en": "a screwdriver", "es": "un destornillador", "say": "a SKRU-drai-ver"},
       {"en": "pliers", "es": "alicates", "say": "PLAI-ers"},
       {"en": "a wrench", "es": "una llave de tuercas", "say": "a rench"},
       {"en": "a brush", "es": "una brocha", "say": "a brash"},

@@ -106,7 +106,7 @@ ED_OK = {"tired", "excited", "interested", "retired", "married", "bored", "relax
          "bed", "need", "feed", "speed", "hundred", "seed", "weed", "indeed", "closed", "fried",
          # adjectives the authors needed (reported with batches B to F)
          "stressed", "crowded", "self-employed", "surprised", "confused", "exhausted", "experienced",
-         "talented", "complicated"}
+         "talented", "complicated", "special-ed"}
 # A past form that is also a noun ("a saw") is the noun right after one of these.
 NOUN_AFTER = {"a", "an", "the", "my", "your", "our", "this", "that"}
 PAST_NOUNS = {"saw", "left"}

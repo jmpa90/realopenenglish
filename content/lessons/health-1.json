@@ -10,7 +10,7 @@
   "slots": [
     {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu profesión u oficio?", "options": [
       {"en": "a nurse", "es": "[enfermero/a]", "say": "a ners"},
-      {"en": "a nursing assistant", "es": "[técnico/a] en enfermería (TENS)", "say": "a NER-sing a-SIS-tant"},
+      {"en": "a nursing assistant", "es": "TENS", "say": "a NER-sing a-SIS-tant"},
       {"en": "a doctor", "es": "[médico/a]", "say": "a DAK-ter"},
       {"en": "a dentist", "es": "dentista", "say": "a DEN-tist"},
       {"en": "a physical therapist", "es": "[kinesiólogo/a]", "say": "a FI-si-kal ZE-ra-pist"},
@@ -21,7 +21,7 @@
     {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
       {"en": "at a hospital", "es": "en un hospital", "say": "at a JAS-pi-tal"},
       {"en": "at a clinic", "es": "en una clínica", "say": "at a KLI-nik"},
-      {"en": "in primary care", "es": "en atención primaria (CESFAM)", "say": "in PRAI-me-ri ker"},
+      {"en": "in primary care", "es": "en atención primaria", "say": "in PRAI-me-ri ker"},
       {"en": "in elder care", "es": "en cuidado de adultos mayores", "say": "in EL-der ker"},
       {"en": "in private practice", "es": "en una consulta particular", "say": "in PRAI-vet PRAK-tis"},
       {"en": "in home care", "es": "en atención a domicilio", "say": "in joum ker"}

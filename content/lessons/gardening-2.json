@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Cómo cuido mis plantas",
-  "goal_es": "Vas a poder decir que cuidas tus plantas todos los días, qué no cultivas, cómo es para ti y cómo están tus plantas.",
+  "goal_es": "Vas a poder decir que cuidas tus plantas, qué no cultivas, cómo es para ti y cómo están tus plantas.",
   "slots": [
     {"id": "nogrow", "type": "choice", "ask_es": "¿Qué NO cultivas?", "options": [
       {"en": "roses", "es": "rosas", "say": "ROU-sis"},
@@ -37,7 +37,7 @@
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "I take care of my plants every day.", "es": "Cuido mis plantas todos los días.", "say": "ai teik ker ov mai plants EV-ri dei"},
+    {"id": "p1", "en": "I take care of my plants.", "es": "Cuido mis plantas.", "say": "ai teik ker ov mai plants"},
     {"id": "p2", "en": "I don't grow {nogrow}.", "es": "No cultivo {nogrow}.", "say": "ai dount grou {nogrow}"},
     {"id": "p3", "en": "It's {gfeel}.", "es": "Es {gfeel}.", "say": "its {gfeel}"},
     {"id": "p4", "en": "My plants are {plantsare}.", "es": "Mis plantas están {plantsare}.", "say": "mai plants ar {plantsare}"},
@@ -45,7 +45,6 @@
   ],
   "words": [
     {"en": "take care of", "es": "cuidar", "say": "teik ker ov", "note_es": "Se aprende como un bloque: I take care of my plants."},
-    {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
     {"en": "I don't", "es": "yo no", "say": "ai dount", "note_es": "Va antes de la acción: I don't grow."},
     {"en": "It's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de It is."},
     {"en": "are", "es": "son, están", "say": "ar", "note_es": "Para varias cosas: My plants are…"},
@@ -61,11 +60,11 @@
     "id": "a-ei",
     "title_es": "La a de take suena «ei»",
     "text_es": "En muchas palabras la letra a se dice «ei»: take es «teik» y day es «dei». No es la a abierta del español. Y la e final de take no suena.",
-    "words": [{"en": "take", "say": "teik"}, {"en": "day", "say": "dei"}]
+    "words": [{"en": "take", "say": "teik"}]
   },
   "hunt": [
     {"en": "take care", "es": "cuidar", "say": "teik ker"},
-    {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+    {"en": "my plants", "es": "mis plantas", "say": "mai plants"},
     {"en": "green thumb", "es": "buena mano para las plantas", "say": "griin zam", "heard": true}
   ],
   "exercises": [
@@ -77,7 +76,7 @@
     {"type": "fill_gap", "phrase": "p1", "gap": "care", "options": ["care", "talk", "grow"]}
   ],
   "dialogue": [
-    {"id": "q1", "en": "What do you do every day?", "es": "¿Qué haces todos los días?", "say": "uat du iu du EV-ri dei", "answer": "p1", "keywords": ["care", "plants"]},
+    {"id": "q1", "en": "What do you take care of?", "es": "¿Qué cuidas?", "say": "uat du iu teik ker ov", "answer": "p1", "keywords": ["care", "plants"]},
     {"id": "q2", "en": "What don't you grow?", "es": "¿Qué no cultivas?", "say": "uat dount iu grou", "answer": "p2", "keywords": ["don't", "grow"]},
     {"id": "q3", "en": "Do you talk to your plants?", "es": "¿Les hablas a tus plantas?", "say": "du iu tok tu ior plants", "answer": "p5", "keywords": ["talk"]}
   ],

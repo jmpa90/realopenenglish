@@ -23,7 +23,7 @@
       {"en": "blankets", "es": "mantas", "say": "BLAN-kets"},
       {"en": "clothes", "es": "ropa", "say": "klous"},
       {"en": "toys", "es": "juguetes", "say": "tois"},
-      {"en": "paintings", "es": "cuadros", "say": "PEIN-tings"},
+      {"en": "cards", "es": "tarjetas", "say": "kards"},
       {"en": "jewelry", "es": "joyas", "say": "YU-el-ri"},
       {"en": "furniture", "es": "muebles", "say": "FER-ni-cher"},
       {"en": "gifts", "es": "regalos", "say": "guifts"}
@@ -39,7 +39,7 @@
     {"id": "craftwhen", "type": "choice", "ask_es": "¿Cuándo trabajas con tus manos?", "options": [
       {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
       {"en": "at night", "es": "en la noche", "say": "at nait"},
-      {"en": "after lunch", "es": "después de almuerzo", "say": "AF-ter lanch"},
+      {"en": "after lunch", "es": "después del almuerzo", "say": "AF-ter lanch"},
       {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
       {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}
     ]}

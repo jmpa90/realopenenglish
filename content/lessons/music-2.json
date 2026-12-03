@@ -40,13 +40,13 @@
     {"id": "p2", "en": "I don't listen to music {dontwhen}.", "es": "No escucho música {dontwhen}.", "say": "ai dount LI-sen tu MIU-sik {dontwhen}"},
     {"id": "p3", "en": "It's {feel} music.", "es": "Es música {feel}.", "say": "its {feel} MIU-sik"},
     {"id": "p4", "en": "I always listen to {artist}.", "es": "Siempre escucho a {artist}.", "say": "ai OL-ueis LI-sen tu {artist}"},
-    {"id": "p5", "en": "I listen to music and I'm happy.", "es": "Escucho música y soy feliz.", "say": "ai LI-sen tu MIU-sik and aim JA-pi"}
+    {"id": "p5", "en": "I'm happy when I listen to music.", "es": "Estoy feliz cuando escucho música.", "say": "aim JA-pi uen ai LI-sen tu MIU-sik"}
   ],
   "words": [
     {"en": "I don't", "es": "no (hago algo)", "say": "ai dount", "note_es": "Va antes de la acción: I don't listen, I don't sing."},
     {"en": "it's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de it is."},
     {"en": "always", "es": "siempre", "say": "OL-ueis"},
-    {"en": "and", "es": "y", "say": "and"},
+    {"en": "when", "es": "cuando", "say": "uen"},
     {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am."},
     {"en": "happy", "es": "feliz, alegre", "say": "JA-pi"}
   ],
@@ -69,7 +69,7 @@
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
-    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "it's", "and"]},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "it's", "when"]},
     {"type": "choose_phrase", "phrase": "p3"},
     {"type": "order_words", "phrase": "p4"},
     {"type": "fill_gap", "phrase": "p5", "gap": "happy", "options": ["happy", "music", "always"]},

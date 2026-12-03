@@ -15,7 +15,7 @@
       {"en": "an accountant", "es": "[contador/a]", "say": "an a-KAUN-tant"},
       {"en": "an analyst", "es": "analista", "say": "an A-na-list"},
       {"en": "an engineer", "es": "[ingeniero/a]", "say": "an en-yi-NIR"},
-      {"en": "a lawyer", "es": "[abogado/a]", "say": "a LO-ier"},
+      {"en": "an office clerk", "es": "[administrativo/a]", "say": "an O-fis klerk"},
       {"en": "a manager", "es": "[jefe/a] o gerente", "say": "a MA-ni-yer"}
     ]},
     {"id": "area", "type": "choice", "ask_es": "¿En qué área trabajas?", "options": [

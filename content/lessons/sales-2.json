@@ -43,7 +43,7 @@
   "phrases": [
     {"id": "p1", "en": "I help customers all day.", "es": "Atiendo clientes todo el día.", "say": "ai jelp KAS-to-mers ol dei"},
     {"id": "p2", "en": "I don't work {off}.", "es": "No trabajo {off}.", "say": "ai dount uerk {off}"},
-    {"id": "p3", "en": "It's a {feel} job.", "es": "Es un trabajo {feel}.", "say": "its a {feel} yab"},
+    {"id": "p3", "en": "It's a {feel} job.", "es": "Mi trabajo es {feel}.", "say": "its a {feel} yab"},
     {"id": "p4", "en": "It's always busy {busy}.", "es": "Siempre hay mucho trabajo {busy}.", "say": "its OL-ueis BI-si {busy}"},
     {"id": "p5", "en": "I sometimes work {extra}.", "es": "A veces trabajo {extra}.", "say": "ai SAM-taims uerk {extra}"}
   ],

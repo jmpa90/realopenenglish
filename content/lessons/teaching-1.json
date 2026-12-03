@@ -15,7 +15,8 @@
       {"en": "a professor", "es": "[profesor/a] [universitario/a]", "say": "a pro-FE-ser"},
       {"en": "a tutor", "es": "[profesor/a] particular", "say": "a TU-ter"},
       {"en": "a trainer", "es": "[relator/a] o [capacitador/a]", "say": "a TREI-ner"},
-      {"en": "a principal", "es": "[director/a] de colegio", "say": "a PRIN-si-pal"}
+      {"en": "a principal", "es": "[director/a] de colegio", "say": "a PRIN-si-pal"},
+      {"en": "a special-ed teacher", "es": "[educador/a] diferencial", "say": "a SPE-shal-ed TII-cher"}
     ]},
     {"id": "subject", "type": "choice", "ask_es": "¿Qué enseñas?", "options": [
       {"en": "math", "es": "matemática", "say": "maz"},
