@@ -869,7 +869,7 @@ of its own: `content/interests.json` feeds it. Each row has:
 | `name_es` | The interest with its article, for "Todavía no tengo clases hechas a mano sobre la pesca." |
 | `keywords` | As in the catalogue |
 | `thing` | `{en, es, say}`: the interest as a noun, at most 3 words. It must read right in *I like {thing}.* and, in Spanish, in "Me gusta {thing}.": a singular noun with its article, or an infinitive |
-| `do` | `{en, es, es_inf, say}`: the interest as an action, at most 4 words. It must read right in *I {do} on weekends.* and *I want to {do} more.* `es` is the "yo" form ("juego ajedrez"), `es_inf` the infinitive |
+| `do` | `{en, es, es_inf, say}`: the interest as an action, at most 4 words. It must read right in *I {do} on weekends.* and *I want to {do} more often.* (never a bare "more": "drink tea more" is the wrong order) `es` is the "yo" form ("juego ajedrez"), `es_inf` the infinitive |
 
 An interest uses only words that fit sessions 1 to 3. Every phrase of the generic lessons must read right for
 every row: `--render my-interest` prints each phrase once per row, and whoever writes those lessons reads all

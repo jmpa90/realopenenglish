@@ -35,6 +35,7 @@
     {"en": "I want to", "es": "quiero", "say": "ai uant tu", "note_es": "Después va la acción: I want to visit, I want to travel."},
     {"en": "visit", "es": "visitar", "say": "VI-sit"},
     {"en": "I can", "es": "puedo", "say": "ai kan", "note_es": "Después de can la acción va directa, sin to: I can cook."},
+    {"en": "for", "es": "para, por", "say": "for"},
     {"en": "Do you", "es": "¿tú…?", "say": "du iu", "note_es": "Así empieza una pregunta. Do you have es «tienes»."},
     {"en": "kids", "es": "hijos, niños", "say": "kids"},
     {"en": "And you", "es": "¿y tú?", "say": "and iu", "note_es": "Sirve para devolver cualquier pregunta."}

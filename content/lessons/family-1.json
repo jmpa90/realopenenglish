@@ -29,8 +29,8 @@
       {"en": "a dad", "es": "papá", "say": "a dad"},
       {"en": "a grandma", "es": "abuela", "say": "a GRAN-ma"},
       {"en": "a grandpa", "es": "abuelo", "say": "a GRAN-pa"},
-      {"en": "a daughter", "es": "hija", "say": "a DO-ter"},
-      {"en": "a son", "es": "hijo", "say": "a san"},
+      {"en": "an aunt", "es": "tía", "say": "an ant"},
+      {"en": "an uncle", "es": "tío", "say": "an AN-kol"},
       {"en": "a sister", "es": "hermana", "say": "a SIS-ter"},
       {"en": "a brother", "es": "hermano", "say": "a BRA-der"}
     ]},

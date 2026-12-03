@@ -84,7 +84,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "When do you have meetings?", "es": "¿Cuándo tienes reuniones?", "say": "uen du iu jav MII-tings", "answer": "p1", "keywords": ["have", "meetings"]},
-    {"id": "q2", "en": "When don't you work?", "es": "¿Cuándo no trabajas?", "say": "uen dount iu uerk", "answer": "p2", "keywords": ["don't", "work"]},
+    {"id": "q2", "en": "Do you work on weekends?", "es": "¿Trabajas los fines de semana?", "say": "du iu uerk on UIIK-ends", "answer": "p2", "keywords": ["don't", "work"]},
     {"id": "q3", "en": "Is your office busy?", "es": "¿Hay mucho trabajo en tu oficina?", "say": "is ior O-fis BI-si", "answer": "p4", "keywords": ["busy"]}
   ],
   "review": [

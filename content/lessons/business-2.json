@@ -20,7 +20,7 @@
       {"en": "new", "es": "nuevo", "say": "nu"},
       {"en": "family", "es": "familiar", "say": "FA-mi-li"},
       {"en": "growing", "es": "en crecimiento", "say": "GROU-ing"},
-      {"en": "good", "es": "bueno", "say": "gud"},
+      {"en": "local", "es": "de barrio", "say": "LOU-kal"},
       {"en": "big", "es": "grande", "say": "big"}
     ]},
     {"id": "trait", "type": "choice", "ask_es": "¿Cómo son tus clientes?", "options": [
@@ -74,7 +74,7 @@
     {"type": "order_words", "phrase": "p1"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "Who is your boss?", "es": "¿Quién es tu jefe?", "say": "ju is ior bos", "answer": "p1", "keywords": ["boss"]},
+    {"id": "q1", "en": "Do you have a boss?", "es": "¿Tienes jefe?", "say": "du iu jav a bos", "answer": "p1", "keywords": ["boss"]},
     {"id": "q2", "en": "Do you work every day?", "es": "¿Trabajas todos los días?", "say": "du iu uerk EV-ri dei", "answer": "p2", "keywords": ["work"]},
     {"id": "q3", "en": "Is it a big business?", "es": "¿Es un negocio grande?", "say": "is it a big BIS-nes", "answer": "p3", "keywords": ["business"]}
   ],

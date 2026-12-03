@@ -21,7 +21,8 @@
       {"en": "change a tire", "es": "cambiar una rueda", "say": "cheinch a TAI-er"},
       {"en": "change the oil", "es": "cambiar el aceite", "say": "cheinch de oil"},
       {"en": "fix an engine", "es": "arreglar un motor", "say": "fiks an EN-yin"},
-      {"en": "ride a motorcycle", "es": "andar en moto", "say": "raid a MOU-ter-sai-kol"}
+      {"en": "ride a motorcycle", "es": "andar en moto", "say": "raid a MOU-ter-sai-kol"},
+      {"en": "wash a car", "es": "lavar un auto", "say": "uash a kar"}
     ]},
     {"id": "hard", "type": "choice", "ask_es": "¿Y qué no sabes hacer?", "options": [
       {"en": "fix an engine", "es": "arreglar un motor", "say": "fiks an EN-yin"},

@@ -39,7 +39,7 @@
   "phrases": [
     {"id": "p1", "en": "The traffic is {traffic}.", "es": "El tráfico es {traffic}.", "say": "de TRA-fik is {traffic}"},
     {"id": "p2", "en": "I don't work {off}.", "es": "No trabajo {off}.", "say": "ai dount uerk {off}"},
-    {"id": "p3", "en": "It's a {feel} job.", "es": "Es un trabajo {feel}.", "say": "its a {feel} yab"},
+    {"id": "p3", "en": "It's a {feel} job.", "es": "Mi trabajo es {feel}.", "say": "its a {feel} yab"},
     {"id": "p4", "en": "I {freq} listen to music on the road.", "es": "{freq} escucho música en el camino.", "say": "ai {freq} LI-sen tu MIU-sik on de roud"},
     {"id": "p5", "en": "I'm always careful on the road.", "es": "Siempre tengo cuidado en el camino.", "say": "aim OL-ueis KER-ful on de roud"}
   ],

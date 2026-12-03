@@ -29,15 +29,15 @@
     {"id": "p2", "en": "I {do} {when}.", "es": "{do} {when}.", "say": "ai {do} {when}"},
     {"id": "p3", "en": "I {do} {who}.", "es": "{do} {who}.", "say": "ai {do} {who}"},
     {"id": "p4", "en": "Hi, I'm {name}.", "es": "Hola, soy {name}.", "say": "jai aim {name}"},
-    {"id": "p5", "en": "My favorite thing is {thing}.", "es": "Lo que más me gusta es {thing}.", "say": "mai FEI-vrit zing is {thing}"}
+    {"id": "p5", "en": "I love {thing} very much.", "es": "Me encanta {thing}.", "say": "ai lav {thing} VE-ri mach"}
   ],
   "words": [
     {"en": "I like", "es": "me gusta", "say": "ai laik"},
     {"en": "hi", "es": "hola", "say": "jai"},
     {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
-    {"en": "my favorite", "es": "mi favorito, mi favorita", "say": "mai FEI-vrit"},
-    {"en": "thing", "es": "cosa", "say": "zing", "note_es": "My favorite thing es «mi cosa favorita», «lo que más me gusta»."},
-    {"en": "is", "es": "es", "say": "is"}
+    {"en": "I love", "es": "me encanta", "say": "ai lav", "note_es": "Es más fuerte que I like."},
+    {"en": "very", "es": "muy", "say": "VE-ri"},
+    {"en": "much", "es": "mucho", "say": "mach", "note_es": "Very much es «muchísimo» y va al final de la frase."}
   ],
   "tip": {
     "id": "i-like",
@@ -48,20 +48,20 @@
   "sound": {
     "id": "silent-e",
     "title_es": "La e del final no suena",
-    "text_es": "En muchas palabras en inglés, la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Favorite no termina en «te»: es «FEI-vrit».",
-    "words": [{"en": "like", "say": "laik"}, {"en": "favorite", "say": "FEI-vrit"}]
+    "text_es": "En muchas palabras en inglés, la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Love no termina en «ve»: es «lav».",
+    "words": [{"en": "like", "say": "laik"}, {"en": "love", "say": "lav"}]
   },
   "hunt": [
     {"en": "I like", "es": "me gusta", "say": "ai laik"},
-    {"en": "my favorite", "es": "mi favorito, mi favorita", "say": "mai FEI-vrit"},
+    {"en": "I love", "es": "me encanta", "say": "ai lav"},
     {"en": "weekend", "es": "fin de semana", "say": "UIIK-end"}
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
     {"type": "order_words", "phrase": "p2"},
     {"type": "choose_phrase", "phrase": "p3"},
-    {"type": "fill_gap", "phrase": "p4", "gap": "I'm", "options": ["I'm", "like", "is"]},
-    {"type": "fill_gap", "phrase": "p5", "gap": "favorite", "options": ["favorite", "like", "hi"]},
+    {"type": "fill_gap", "phrase": "p4", "gap": "I'm", "options": ["I'm", "like", "love"]},
+    {"type": "fill_gap", "phrase": "p5", "gap": "love", "options": ["love", "hi", "I'm"]},
     {"type": "order_words", "phrase": "p5"}
   ],
   "dialogue": [
