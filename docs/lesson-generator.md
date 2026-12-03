@@ -19,8 +19,10 @@ the worker does nothing and the page is exactly as before.
 3. **The worker** (`backend/generator/worker.py`, a Lambda fed by the queue, at most 2 at a time):
    - *screen*: a short, cheap call (effort low, no cache) decides whether the text is a hobby or a job and gives the
      topic id (`gen-<slug>`) and Spanish name. Two texts with one slug share one job.
-   - *write*: Claude Opus 5.5 (adaptive thinking, effort high, structured output, streaming) writes the three
-     sessions. Its system prompt is the authors' brief, the spec and plan excerpts, six example lessons and the
+   - *write*: Claude Opus 5.5 (adaptive thinking, effort high, streaming) writes the three sessions as one
+     ```json block, described by a JSON Schema at the end of the system prompt. It is not sent as structured output:
+     compiled, that schema is too large for the API ("The compiled grammar is too large"). An answer that does not
+     parse is a repair round like a validator error; only the short screening call uses structured output. Its system prompt is the authors' brief, the spec and plan excerpts, six example lessons and the
      lexicon (about 34k tokens, cached for an hour). It may decline.
    - *validate*: `tools/validate_content.py` itself (packaged, not copied) runs on a scratch copy of `content/`
      with the new topic in it (`backend/generator/checks.py`). Errors go back for repair, up to 3 rounds.

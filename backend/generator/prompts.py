@@ -122,6 +122,7 @@ def system_prefix(respellings):
         "<respellings_already_in_use>\n" + in_use + "\n</respellings_already_in_use>",
         GENERATOR_RULES,
         REVIEW_CHECKLIST,
+        ANSWER_FORMAT + "\n" + json.dumps(LESSON_SET, ensure_ascii=False, indent=1) + "\n```",
     ]
     return "\n\n".join(parts)
 
@@ -189,6 +190,15 @@ If it is the same as one of the existing topics listed in the request, ok is fal
 def screen_user(text, topics):
     listed = ", ".join(f"{t['id']} ({t['name_es']})" for t in topics)
     return f"Existing topics: {listed}\n\nThe learner's interest: «{text}»"
+
+
+# The lesson set is not sent as a structured-output schema: compiled, it is too large for the API ("The compiled
+# grammar is too large"). The model writes one JSON block; worker.py parses it and an answer that does not parse
+# goes back through the repair loop, like a validator error. The validator stays the real gate.
+ANSWER_FORMAT = ("# Answer format\n"
+                 "Answer with exactly one JSON object inside one ```json fenced block, and nothing after the block. "
+                 "It follows this JSON Schema (every listed field, no others; lessons in the format of the example "
+                 "lessons above):\n```json")
 
 
 def task_header(job):

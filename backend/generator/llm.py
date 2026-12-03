@@ -42,6 +42,10 @@ class KeyProblem(CallError):
     kind = "key"          # the stored key is wrong, revoked or lacks permission
 
 
+class Unparsed(CallError):
+    kind = "unparsed"     # a free-form answer whose JSON block does not parse: the repair loop gets the reason
+
+
 class Fatal(CallError):
     kind = "fatal"        # a request we built wrongly; trying again will not help
 
@@ -88,6 +92,22 @@ def _clean(text, limit=1500):
     return re.sub(r"sk-ant-[A-Za-z0-9_-]+", "[key]", str(text))[:limit]
 
 
+_FENCE = re.compile(r"```(?:json)?[ \t]*\n(.*?)\n```", re.S)
+
+
+def json_block(text, cost=0.0, tokens=None):
+    """The JSON object of a free answer: its last ```json block, else the text from the first { to the last }."""
+    blocks = _FENCE.findall(text)
+    body = blocks[-1] if blocks else text[text.find("{"):text.rfind("}") + 1]
+    try:
+        data = json.loads(body)
+    except ValueError as e:
+        raise Unparsed(f"the JSON block does not parse: {e}", cost, tokens) from e
+    if not isinstance(data, dict):
+        raise Unparsed("the JSON block is not an object", cost, tokens)
+    return data
+
+
 class Claude:
     def __init__(self, api_key=None, client=None, workspace_id=None):
         # max_retries: the SDK retries rate limits, overloads and connection errors itself before raising.
@@ -96,6 +116,7 @@ class Claude:
         self.client = client or anthropic.Anthropic(api_key=api_key, max_retries=3, timeout=840.0, default_headers=headers)
 
     def call(self, *, system, user, schema, effort, max_tokens=64000, cache=True, timeout=None):
+        """schema: a JSON Schema for structured output, or None for a free answer holding one ```json block."""
         sys_block = {"type": "text", "text": system}
         if cache:
             sys_block["cache_control"] = {"type": "ephemeral", "ttl": "1h"}
@@ -107,7 +128,7 @@ class Claude:
                 system=[sys_block],
                 messages=[{"role": "user", "content": user}],
                 thinking={"type": "adaptive"},
-                output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
+                output_config={"effort": effort, **({"format": {"type": "json_schema", "schema": schema}} if schema else {})},
                 betas=[FALLBACK_BETA],
                 fallbacks="default",
             ) as stream:
@@ -140,8 +161,11 @@ class Claude:
         text = next((b.text for b in message.content if b.type == "text"), None)
         if text is None:
             raise Fatal(f"no text in the answer (stop_reason {message.stop_reason})", cost, tokens)
-        try:
-            data = json.loads(text)
-        except ValueError as e:
-            raise Fatal("the answer is not JSON", cost, tokens) from e
+        if schema is None:
+            data = json_block(text, cost, tokens)
+        else:
+            try:
+                data = json.loads(text)
+            except ValueError as e:
+                raise Fatal("the answer is not JSON", cost, tokens) from e
         return Result(data, cost, tokens, str(getattr(message, "model", MODEL)))
