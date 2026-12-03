@@ -93,20 +93,39 @@
   const PET_WORDS = 'gat[oa]s?|gatit[oa]s?|perr[oa]s?|perrit[oa]s?|cachorr[oa]s?|conej[oa]s?|pajar(?:o|ito)s?|loros?|hamsters?|caballos?|yeguas?|mascotas?';
   const NOT_A_NAME = new Set(['mi', 'el', 'la', 'un', 'una', 'y', 'se', 'como', 'igual', 'asi', 'que', 'de', 'tu', 'su', 'los', 'las']);
   function aboutFacts(about) {
-    const raw = String(about || ''), t = normText(raw), out = { pet: null, petname: '' };
-    let m = new RegExp(' (?:tengo|tenemos|adopte|vivo con|cuido) (?:a )?(un|una|dos|tres|mi|mis) (' + PET_WORDS + ') ').exec(t)
-      || new RegExp(' (mi|mis) (' + PET_WORDS + ') ').exec(t);
+    const raw = String(about || ''), t = normText(raw), out = { pet: null, petname: '', past: false };
+    const tp = notPeople(t);
+    out.past = PET_PAST.some(re => re.test(tp));
+    // "tengo un gato" says it of today, unless a "no" comes right before it; "mi gato" alone does when nothing speaks of the past.
+    let m = new RegExp(' (?:tengo|tenemos|adopte|vivo con|cuido) (?:a )?(un|una|dos|tres|mi|mis) (' + PET_WORDS + ') ').exec(t);
+    const has = !!m && !/ (?:no|nunca|tampoco)(?: (?:lo|la|los|las))? $/.test(t.slice(0, m.index + 1));
+    if (!has) m = out.past ? null : new RegExp(' (mi|mis) (' + PET_WORDS + ') ').exec(t.replace(/ (?:no|nunca|tampoco) (?:tengo|tenemos) (?:a )?(?:mi|mis) /g, ' '));
     if (m) {
       const word = m[2], fem = /as?$/.test(word) && !/mascotas?$/.test(word);
       const num = m[1] === 'mi' ? (fem ? 'una' : 'un') : m[1] === 'mis' ? '' : m[1];
       out.pet = { word, num, es: num ? num + ' ' + word : '' };
       const n = /\bse\s+llaman?\s+([A-Za-zÑñÁÉÍÓÚáéíóúü]+)/.exec(raw)
-        || new RegExp('\\bmi\\s+(?:' + PET_WORDS.replace(/a\(\?:o\|ito\)/, '[aá](?:o|ito)') + ')\\s+([A-ZÑÁÉÍÓÚ][A-Za-zÑñÁÉÍÓÚáéíóúü]+)', 'i').exec(raw);
+        || !out.past && new RegExp('\\bmi\\s+(?:' + PET_WORDS.replace(/a\(\?:o\|ito\)/, '[aá](?:o|ito)') + ')\\s+([A-ZÑÁÉÍÓÚ][A-Za-zÑñÁÉÍÓÚáéíóúü]+)', 'i').exec(raw);
       const name = n && !NOT_A_NAME.has(stripAccents(n[1].toLowerCase())) && (n[0].startsWith('mi') ? /^[A-ZÑÁÉÍÓÚ]/.test(n[1]) : true) ? n[1] : '';
       if (name && (num === 'un' || num === 'una')) out.petname = name.slice(0, 1).toUpperCase() + name.slice(1);   // one animal, one name
     }
     return out;
   }
+  /* An animal the learner speaks of in the past ("mi gato se murió", "tenía un perro", "mi gata se llamaba Luna").
+     It is never read back as one they have: they are asked, gently, and nothing they say is about having it today. */
+  const GONE = '(?:se )?(?:me |nos )?(?:murio|murieron|fallecio|fallecieron|partio|partieron)|se (?:me |nos )?(?:fue|fueron|perdio|perdieron|escapo|escaparon)|ya no (?:esta|estan|vive|viven|lo tengo|la tengo|los tengo|las tengo)';
+  const PEOPLE = 'abuel[oa]s?|mama|papa|madre|padre|espos[oa]|marido|senora|herman[oa]s?|hij[oa]s?|ti[oa]s?|suegr[oa]s?|novi[oa]|pareja|amig[oa]s?|vecin[oa]s?';
+  const PET_PAST = [
+    new RegExp(' (?:' + PET_WORDS + ')(?: [a-z0-9]+){0,3}? (?:' + GONE + ') '),
+    new RegExp(' (?:' + PET_WORDS + ')(?: [a-z0-9]+)? (?:era|eran|se llamaba|se llamaban) '),
+    new RegExp(' (?<! (?:no|nunca|jamas) )(?:tenia|teniamos|tuve|tuvimos|perdi|perdimos|extrano|extranamos|echo de menos) (?:a )?(?:mucho a )?(?:un|una|dos|tres|mi|mis|el|la|los|las|nuestro|nuestra|varios|varias|muchos|muchas)? ?(?:' + PET_WORDS + ') '),
+    new RegExp(' (?:murio|murieron|fallecio|fallecieron) (?:[a-z0-9]+ ){0,4}?(?:' + PET_WORDS + ') '),
+    new RegExp(' ya no tengo(?: (?:a|un|una|mi|mis|ni|mas))* (?:' + PET_WORDS + ') '),
+    new RegExp(' (?:' + PET_WORDS + ') (?:[a-z0-9]+ ){0,8}?(?:murio|murieron|fallecio|fallecieron|ya no esta conmigo|ya no estan conmigo|ya no esta con nosotros) ')
+  ];
+  // A person who died is not the animal: "mi abuelo murió y me gustan los gatos" says nothing of a pet.
+  const notPeople = t => t.replace(new RegExp(' (?:' + PEOPLE + ')(?: [a-z0-9]+){0,2}? (?:' + GONE + ') ', 'g'), ' . ')
+    .replace(new RegExp(' (?:murio|murieron|fallecio|fallecieron) (?:mi|mis|el|la|un|una|nuestro|nuestra) (?:' + PEOPLE + ') ', 'g'), ' . ');
   const LIKES = / (?:me gusta|me gustan|me encanta|me encantan|amo|adoro|soy fan|fanatic[oa]) /;
   const TEAM_ALIASES = { 'colo-colo': ['colo colo', 'colocolo', 'del colo', 'el colo', 'albo', 'albos', 'cacique'], 'universidad de chile': ['de la u', 'la u', 'los azules', 'bulla'],
     chile: ['la roja', 'la seleccion'], barcelona: ['barca', 'barsa'], 'manchester city': ['el city'] };
@@ -143,7 +162,8 @@
     return out;
   }
   // The answer to a topic's gate, when the learner already said it: they have a pet.
-  const gateFromAbout = (topicId, about) => (topicId === 'pets' && aboutFacts(about).pet ? 'yes' : '');
+  // An animal they only speak of in the past: 'gone', the answer that takes them to classes about the animals they like.
+  const gateFromAbout = (topicId, about) => { const f = topicId === 'pets' ? aboutFacts(about) : null; return !f ? '' : f.pet ? 'yes' : f.past ? 'gone' : ''; };
   // "una gata" is "ella", "un gato" is "él": the animal's sex when the learner's own word says it. '' otherwise.
   const sexOfEs = es => (/^una (gata|perra|gatita|perrita|yegua)$/i.test(es || '') ? 'she' : /^un (gato|perro)$/i.test(es || '') ? 'he' : '');
   // "tu gata" from "una gata"; '' for anything that is not one animal.
@@ -185,6 +205,7 @@
     const en = sentence(item.en, V.en);
     let es = sentence(item.es, V.es);
     if (V.g && lesson && (usesPerson(lesson) || lesson.agree)) es = genderize(es, V.g);
+    es = es.replace(/\b(gusta|encanta)((?: (?:mucho|muchísimo|tanto|un poco))?) (?=(?:los|las) )/gi, '$1n$2 ');   // "Me gustan los gatos"
     const say = fill(item.say, V.say);
     return { id: item.id, en, es, say, ok: !/\{[a-z]+\}/.test(en + es + say) };
   }
@@ -519,8 +540,8 @@
      first class with the tutor. Which keepsakes exist is read from the profile, so nothing is stored for them;
      profile.avatar is {b: animal id ('' = asked, none wanted), w: {slot: item id, or '' for nothing}}. */
   const ANIMALS = [
-    { id: 'cat-orange', name: 'Gato naranjo' }, { id: 'cat-tuxedo', name: 'Gato de esmoquin' }, { id: 'cat-calico', name: 'Gata calicó' },
-    { id: 'cat-siamese', name: 'Gato siamés' }, { id: 'dog-beagle', name: 'Beagle' }, { id: 'dog-quiltro', name: 'Quiltro' },
+    { id: 'cat-orange', name: 'Gato naranja' }, { id: 'cat-tuxedo', name: 'Gato de esmoquin' }, { id: 'cat-calico', name: 'Gata calicó' },
+    { id: 'cat-siamese', name: 'Gato siamés' }, { id: 'dog-beagle', name: 'Beagle' }, { id: 'dog-quiltro', name: 'Perro mestizo' },
     { id: 'fox', name: 'Zorro' }, { id: 'penguin', name: 'Pingüino' }, { id: 'owl', name: 'Búho' }
   ];
   const AVATAR_SLOTS = ['background', 'neck', 'face', 'head', 'held'];   // drawn in this order; the paw goes over a held object
@@ -570,7 +591,7 @@
     if (worn.held) ids.push(base + '.paw');
     return ids.map(avatarFile);
   }
-  // "Gato naranjo con audífonos y disco de vinilo": the one label of the picture.
+  // "Gato naranja con audífonos y disco de vinilo": the one label of the picture.
   function avatarLabel(user, base, only) {
     const a = animalById(base), worn = only ? { [only.slot]: only.item } : user ? wornItems(user) : {};
     const names = AVATAR_SLOTS.map(s => worn[s]).filter(Boolean).map(id => KEEPSAKES.find(k => k.item === id).name.toLowerCase());

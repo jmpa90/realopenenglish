@@ -24,7 +24,10 @@
     // What the learner already wrote answers it ("tengo una gata"): the class then shows what it understood.
     if (App.needsGate(topic)) {
       const said = !(ui.noPre || {})[topic] && L.gateFromAbout(topic, user.about);
-      if (!said) return App.go('gate', { gate: { topic, id, route: null } });
+      const opt = said ? (App.gateOf(topic).options || []).find(o => o.id === said) : null;
+      // An animal they speak of in the past ("mi gato se murió") is never read back as theirs: the page says what
+      // it understood and offers classes about the animals they like; "No es así" brings the topic's question.
+      if (!opt || opt.route) return App.go('gate', { gate: { topic, id, route: opt ? opt.route : null, read: !!opt } });
       user.gates[topic] = said; App.relearn();
     }
     const lesson = await App.getLesson(id);
@@ -141,6 +144,15 @@
   /* ---------- Shared pieces ---------- */
   const V = () => App.Vfor(P.lesson);
   const phrase = id => { const p = P.lesson.phrases.find(x => x.id === id); return L.fillItem(p, V(), P.lesson); };
+  /* The Spanish of the three phrases of a short class, for its opening screen; an answer not given yet is "…".
+     Empty when a line would not read well that way (a word still written for both genders, or mostly blanks). */
+  function coreLines() {
+    const lines = P.lesson.phrases.slice(0, 3).map(p => L.fillItem(p, V(), P.lesson).es.replace(/\{[a-z]+\}/g, '…').replace(/…(?: …)+/g, '…').replace(/…\./g, '…'));
+    const ok = t => !/[\/\[\]{}]/.test(t) && !/^…/.test(t) && t.replace(/…/g, ' ').split(/\s+/).filter(w => /[a-zñáéíóúü]/i.test(w)).length >= 1;
+    return lines.every(ok) ? lines : [];
+  }
+  // The phone has no voice to read with: what would be heard is written instead (the learner can also ask to see it).
+  const noVoice = () => { let v = []; try { v = (App.synth && App.synth.getVoices()) || []; } catch (e) {} return !App.synth || !v.length; };
   const nextBtn = (label, off) => `<p style="margin-top:1rem"><button class="btn btn-primary full" id="next" data-a="next" ${off ? 'disabled' : ''}>${label || 'Continuar'}</button></p>`;
   const NO_SOUND = '<div class="fb soft" id="noSound">Revisa que tu teléfono no esté en silencio y sube el volumen. Si igual no suena, puedes seguir: cada frase está escrita, y la línea azul dice cómo se lee.</div>';
   /* The sound is checked where the first phrase plays, not before: after the first tap on a listen button the
@@ -301,8 +313,12 @@
     },
     intro: () => {
       const l = P.lesson, cp = l.kind === 'checkpoint', mins = cp ? 'Unos diez minutos.' : U().set.pace === 3 ? 'Unos seis minutos.' : 'Unos diez minutos.';
+      // A class of three phrases promises those three: the lesson's goal speaks of all five.
+      const three = !cp && U().set.pace === 3 ? coreLines() : null;
+      const goal = !three ? `<p>${esc(l.goal_es)}</p>` : three.length ? `<p>Hoy vas a aprender a decir en inglés:</p>${three.map(t => `<p><b>«${esc(t)}»</b></p>`).join('')}`
+        : '<p>Hoy vas a aprender tres frases nuevas en inglés sobre este tema.</p>';
       return `<div class="step">Tu clase de hoy</div><p class="small soft">${App.topicLabel(P.topic)} · clase ${P.n}</p><h2 class="q">${esc(l.title_es)}</h2>
-        <div class="card" style="margin-top:1rem"><p>${esc(l.goal_es)}</p><p class="small soft">${mins} Todo se dice en voz alta, y nadie te pone nota.</p></div>
+        <div class="card" style="margin-top:1rem" id="goal">${goal}<p class="small soft">${mins} Todo se dice en voz alta, y nadie te pone nota.${three ? ' Al final puedes sumar dos frases más, si quieres.' : ''}</p></div>
         ${P.note ? `<div class="notice small">${esc(P.note)}</div>` : ''}${P.why === 'ends' ? '<div class="notice small">Tu tema llega hasta aquí por ahora. Seguimos con tu día a día.</div>' : ''}${nextBtn('Empezar')}`;
     },
     words0: () => `<div class="step">Antes de empezar</div><h2 class="q">Palabras de este tema</h2>
@@ -414,14 +430,16 @@
         <button class="btn ${five ? 'btn-ghost' : 'btn-primary'} full" data-a="ext" data-v="0">Terminar aquí</button></div>`;
     },
     listenIntro: () => `<div class="step">Escucha</div><h2 class="q">Ahora, sin el español</h2>
-      <p>Vas a oír tus frases en inglés, una por una, sin verlas escritas. Después de cada una me dices si la entendiste.</p>
+      ${noVoice() ? '<p id="noVoice">Parece que tu teléfono no puede leer en voz alta ahora, así que vas a ver tus frases en inglés, una por una, sin el español. Después de cada una me dices si la entendiste.</p>'
+      : '<p>Vas a oír tus frases en inglés, una por una, sin verlas escritas. Después de cada una me dices si la entendiste.</p>'}
       <p class="soft">No es una prueba: sirve para que tú veas cuánto entiendes ya de oído.</p>${nextBtn('Empezar')}`,
     listen: s => {
-      const p = P.items[s.r], st = P.st, [k, of] = count('listen', s);
+      const p = P.items[s.r], st = P.st, [k, of] = count('listen', s), written = noVoice() || st.see;
       if (st.auto === undefined) st.auto = p.en;
-      return `${head('Escucha', k, of)}<p class="soft">Escucha la frase. ¿La entendiste?</p>
-        ${App.synth ? `<div class="row"><button class="btn btn-dark grow" data-a="play" data-t="${esc(p.en)}" data-m="normal">🔊 Otra vez</button><button class="btn btn-ghost grow" data-a="play" data-t="${esc(p.en)}" data-m="slow">🐢 Más lento</button></div>`
-        : `<div class="card phrase"><div class="en">${esc(p.en)}</div><div class="small soft">Este navegador no puede leer en voz alta: léela tú.</div></div>`}
+      return `${head('Escucha', k, of)}<p class="soft">${noVoice() ? 'Lee la frase. ¿La entendiste?' : 'Escucha la frase. ¿La entendiste?'}</p>
+        ${App.synth ? `<div class="row"><button class="btn btn-dark grow" data-a="play" data-t="${esc(p.en)}" data-m="normal">🔊 Otra vez</button><button class="btn btn-ghost grow" data-a="play" data-t="${esc(p.en)}" data-m="slow">🐢 Más lento</button></div>` : ''}
+        ${st.ans != null ? '' : written ? `<div class="card phrase" id="listenText"><div class="en">${esc(p.en)}</div><div class="small soft">${noVoice() ? 'Si tu teléfono no la lee en voz alta, léela tú.' : 'Aquí está escrita, sin el español.'}</div></div>`
+        : '<p><button class="link small" data-a="listenSee">¿No suena? Ver la frase escrita</button></p>'}
         ${st.ans == null ? `<div class="opts2" style="margin-top:1.2rem"><button class="btn btn-ghost" data-a="listenAns" data-v="0">No la entendí</button><button class="btn btn-primary" data-a="listenAns" data-v="1">La entendí</button></div>`
         : `<div class="card phrase" style="margin-top:1rem"><div class="en">${esc(p.en)}</div><div class="es">${esc(p.es)}</div></div>
           <div class="fb ${st.ans ? 'ok' : 'soft'}">${st.ans ? '✓ Entendida sin ver el español.' : 'Va a volver en tu repaso de cada día.'}</div>${nextBtn()}`}`;
@@ -460,6 +478,7 @@
   };
   A.help = () => { P.st.help = true; rerender(); };
   A.ext = el => { P.ext = el.dataset.v === '1'; advance(1); };
+  A.listenSee = () => { P.st.see = true; rerender(); };
   A.listenAns = el => {
     const s = P.screens[P.i], p = P.items[s.r], user = U();
     P.st.ans = el.dataset.v === '1';
