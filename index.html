@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Open English — inglés hecho para ti</title>
+<style>
+  :root {
+    --ink: #17203a;
+    --ink-soft: #55607a;
+    --bg: #f7f4ee;
+    --card: #ffffff;
+    --line: #e7e1d6;
+    --accent: #ff6b4a;
+    --accent-dark: #e2512f;
+    --green: #1f9d6b;
+    --green-soft: #e3f5ec;
+    --blue: #3557e0;
+    --blue-soft: #e8edff;
+    --yellow: #ffc94d;
+    --radius: 20px;
+    --shadow: 0 10px 30px rgba(23, 32, 58, .08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  input { font: inherit; color: inherit; }
+  h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -.02em; }
+  .hidden { display: none !important; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+  .logo-mark {
+    width: 36px; height: 36px; border-radius: 12px; background: var(--ink); color: var(--yellow);
+    display: grid; place-items: center; font-weight: 900; font-size: 15px;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+    padding: 5px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue);
+  }
+  .badge.demo { background: #fff3d6; color: #8a5a00; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px 22px; border-radius: 14px; font-weight: 700; transition: transform .12s, box-shadow .12s, background .12s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 0 var(--accent-dark); }
+  .btn-primary:hover { background: #ff7a5c; }
+  .btn-primary:disabled { background: #d9d4ca; box-shadow: 0 6px 0 #c4beb2; cursor: not-allowed; }
+  .btn-ghost { background: var(--card); border: 1.5px solid var(--line); }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn-google { background: #fff; border: 1.5px solid var(--line); box-shadow: var(--shadow); font-size: 17px; padding: 16px 26px; }
+  .btn-google:hover { border-color: var(--ink); }
+  .btn-sm { padding: 9px 14px; border-radius: 11px; font-size: 14px; }
+
+  /* landing */
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 40px 0 60px; }
+  .hero h1 { font-size: clamp(38px, 6vw, 62px); font-weight: 900; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.lead { font-size: 19px; color: var(--ink-soft); max-width: 46ch; margin: 18px 0 28px; }
+  .hero small { display: block; margin-top: 14px; color: var(--ink-soft); }
+  .mock {
+    background: var(--card); border-radius: 28px; padding: 22px; box-shadow: var(--shadow);
+    transform: rotate(1.5deg); border: 1.5px solid var(--line);
+  }
+  .mock .bubble { margin: 10px 0; }
+  .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 70px; }
+  .feat { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .feat .ico { font-size: 28px; }
+  .feat h3 { font-size: 18px; margin: 10px 0 6px; }
+  .feat p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+  /* onboarding */
+  .onb { max-width: 620px; margin: 20px auto 60px; }
+  .steps { display: flex; gap: 6px; margin-bottom: 26px; }
+  .steps i { flex: 1; height: 6px; border-radius: 99px; background: var(--line); transition: background .2s; }
+  .steps i.on { background: var(--accent); }
+  .onb h2 { font-size: 30px; font-weight: 800; }
+  .onb p.sub { color: var(--ink-soft); margin: 8px 0 24px; }
+  .field {
+    width: 100%; padding: 16px 18px; border-radius: 14px; border: 1.5px solid var(--line);
+    background: var(--card); font-size: 18px; outline: none;
+  }
+  .field:focus { border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); }
+  .opts { display: grid; gap: 12px; }
+  .opts.two { grid-template-columns: 1fr 1fr; }
+  .opt {
+    text-align: left; padding: 16px 18px; border-radius: 16px; background: var(--card);
+    border: 1.5px solid var(--line); display: flex; gap: 14px; align-items: center; transition: border-color .12s, background .12s;
+  }
+  .opt:hover { border-color: var(--ink-soft); }
+  .opt.sel { border-color: var(--blue); background: var(--blue-soft); }
+  .opt .e { font-size: 26px; }
+  .opt b { display: block; }
+  .opt span { color: var(--ink-soft); font-size: 14px; }
+  .onb-nav { display: flex; justify-content: space-between; margin-top: 28px; }
+
+  /* app */
+  .app-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin: 8px 0 20px; }
+  .app-head h2 { font-size: 30px; font-weight: 800; }
+  .app-head p { margin: 4px 0 0; color: var(--ink-soft); }
+  .stats { display: flex; gap: 10px; }
+  .stat { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 8px 14px; font-weight: 800; }
+  .stat small { display: block; font-weight: 600; color: var(--ink-soft); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  .tabs { display: flex; gap: 6px; background: #ece7dc; padding: 5px; border-radius: 14px; width: fit-content; max-width: 100%; overflow-x: auto; margin-bottom: 22px; }
+  .tab { padding: 9px 16px; border-radius: 10px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+  .tab.on { background: var(--card); color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+  .panel { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 60px; }
+
+  .plan { display: grid; gap: 14px; }
+  .task {
+    display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 16px;
+    border: 1.5px solid var(--line); text-align: left; width: 100%; transition: border-color .12s, transform .12s;
+  }
+  .task:hover { border-color: var(--ink); transform: translateX(3px); }
+  .task .e { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; background: var(--blue-soft); flex: none; }
+  .task b { display: block; font-size: 17px; }
+  .task span { color: var(--ink-soft); font-size: 14px; }
+  .task .chk { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; color: transparent; flex: none; font-weight: 900; }
+  .task.done .chk { background: var(--green); border-color: var(--green); color: #fff; }
+  .why { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: var(--green-soft); color: #14523a; font-size: 14px; }
+
+  /* flashcards */
+  .fc-wrap { max-width: 480px; margin: 0 auto; text-align: center; }
+  .fc {
+    min-height: 240px; border-radius: 24px; background: var(--ink); color: #fff; padding: 30px; width: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; box-shadow: var(--shadow);
+  }
+  .fc .w { font-size: 38px; font-weight: 900; letter-spacing: -.02em; }
+  .fc .t { font-size: 22px; color: var(--yellow); font-weight: 700; }
+  .fc .ex { font-size: 16px; opacity: .85; max-width: 32ch; }
+  .fc .hint { font-size: 13px; opacity: .6; margin-top: 6px; }
+  .fc-nav { display: flex; justify-content: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .count { color: var(--ink-soft); font-size: 14px; margin-bottom: 12px; font-weight: 700; }
+
+  /* quiz */
+  .quiz { max-width: 520px; margin: 0 auto; }
+  .quiz h3 { font-size: 24px; margin-bottom: 18px; }
+  .quiz h3 em { font-style: normal; color: var(--blue); }
+  .q-opt { width: 100%; text-align: left; padding: 15px 18px; border-radius: 14px; border: 1.5px solid var(--line); font-weight: 600; margin-bottom: 10px; }
+  .q-opt:hover:not(:disabled) { border-color: var(--ink); }
+  .q-opt.ok { background: var(--green-soft); border-color: var(--green); }
+  .q-opt.bad { background: #ffe9e4; border-color: var(--accent); }
+  .result { text-align: center; padding: 20px 0; }
+  .result .big { font-size: 56px; }
+
+  /* chat */
+  .chat { max-width: 620px; margin: 0 auto; }
+  .chat-log { display: flex; flex-direction: column; gap: 10px; min-height: 220px; margin: 14px 0; }
+  .bubble { padding: 12px 16px; border-radius: 18px; max-width: 85%; width: fit-content; }
+  .bubble.ai { background: var(--blue-soft); border-bottom-left-radius: 6px; }
+  .bubble.me { background: var(--ink); color: #fff; align-self: flex-end; margin-left: auto; border-bottom-right-radius: 6px; }
+  .bubble small { display: block; opacity: .7; font-size: 13px; margin-top: 4px; }
+  .bubble .say { font-size: 13px; font-weight: 700; color: var(--blue); margin-top: 6px; padding: 0; }
+  .sugs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .sug { padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); font-size: 14px; font-weight: 600; background: var(--card); }
+  .sug:hover { border-color: var(--blue); color: var(--blue); }
+  .chat-in { display: flex; gap: 10px; }
+  .chat-in .field { font-size: 16px; padding: 13px 16px; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-top: 16px; }
+    .mock { transform: none; }
+    .feats { grid-template-columns: 1fr; }
+    .opts.two { grid-template-columns: 1fr; }
+    .panel { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><div class="logo-mark">RO</div> Real Open English</div>
+    <div id="topRight"><span class="badge demo">POC · demo</span></div>
+  </header>
+
+  <!-- LANDING -->
+  <main id="landing">
+    <section class="hero">
+      <div>
+        <span class="badge">Gratis · sin anuncios · con IA</span>
+        <h1 style="margin-top:16px">Inglés hecho <em>para ti</em>, no para todos.</h1>
+        <p class="lead">Cuéntanos qué te gusta y para qué quieres aprender. Cada clase, cada palabra y cada conversación se arma en torno a tu vida.</p>
+        <button class="btn btn-google" id="loginBtn">
+          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.6 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.500-4.800 7.200l7.500 5.800c4.400-4.100 7.100-10.100 7.100-17.500z"/><path fill="#FBBC05" d="M10.400 28.700c-.500-1.500-.800-3.100-.800-4.700s.300-3.200.800-4.700l-7.800-6.100C1 16.500 0 20.100 0 24s1 7.500 2.600 10.800l7.800-6.100z"/><path fill="#34A853" d="M24 48c6.200 0 11.500-2.100 15.300-5.600l-7.500-5.800c-2.100 1.400-4.800 2.300-7.800 2.300-6.400 0-11.800-4.100-13.600-9.800l-7.800 6.100C6.500 42.600 14.600 48 24 48z"/></svg>
+          Continuar con Google
+        </button>
+        <small>En esta demo el inicio de sesión es simulado: no se envía ningún dato.</small>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <span class="badge">Tu tutor</span>
+        <div class="bubble ai">Hi! Yesterday you told me you love cooking. What did you make for dinner?<small>¿Qué preparaste para cenar?</small></div>
+        <div class="bubble me">I make pasta with tomato.</div>
+        <div class="bubble ai">Yum! Small fix: "I <b>made</b> pasta" — it's in the past. 👏</div>
+      </div>
+    </section>
+    <section class="feats">
+      <div class="feat"><div class="ico">🎯</div><h3>Extremadamente personal</h3><p>Tu nivel, tus metas y tus intereses deciden qué aprendes hoy.</p></div>
+      <div class="feat"><div class="ico">🤖</div><h3>Tutor con IA</h3><p>Conversa, equivócate tranquilo y recibe correcciones amables al instante.</p></div>
+      <div class="feat"><div class="ico">⏱️</div><h3>A tu ritmo</h3><p>Sesiones cortas, sin horarios ni clases grupales que no te sirven.</p></div>
+    </section>
+  </main>
+
+  <!-- ONBOARDING -->
+  <main id="onboarding" class="hidden">
+    <div class="onb">
+      <div class="steps" id="steps"></div>
+      <div id="onbBody"></div>
+      <div class="onb-nav">
+        <button class="btn btn-ghost" id="onbBack">Atrás</button>
+        <button class="btn btn-primary" id="onbNext">Continuar</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- APP -->
+  <main id="app" class="hidden">
+    <div class="app-head">
+      <div><h2 id="hello"></h2><p id="helloSub"></p></div>
+      <div class="stats">
+        <div class="stat"><small>Racha</small>🔥 <span id="streak">1</span></div>
+        <div class="stat"><small>Puntos</small>⭐ <span id="xp">0</span></div>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+    <section class="panel" id="panel"></section>
+  </main>
+</div>
+
+<script>
+/* ---------- Content (in the real product this is generated by AI per learner) ---------- */
+const TOPICS = {
+  cocina:  { e: '🍳', name: 'Cocina', words: [
+    ['recipe', 'receta', 'This recipe is from my grandmother.', 'Esta receta es de mi abuela.'],
+    ['to chop', 'picar', 'Chop the onion very small.', 'Pica la cebolla bien chica.'],
+    ['oven', 'horno', 'Put the bread in the oven.', 'Pon el pan en el horno.'],
+    ['spoon', 'cuchara', 'I need a big spoon.', 'Necesito una cuchara grande.'],
+    ['to boil', 'hervir', 'Boil the water first.', 'Hierve el agua primero.'],
+    ['tasty', 'sabroso', 'This soup is really tasty!', '¡Esta sopa está muy sabrosa!']]},
+  viajes:  { e: '✈️', name: 'Viajes', words: [
+    ['luggage', 'equipaje', 'My luggage is very heavy.', 'Mi equipaje está muy pesado.'],
+    ['delay', 'retraso', 'The flight has a two-hour delay.', 'El vuelo tiene un retraso de dos horas.'],
+    ['to book', 'reservar', 'I want to book a room.', 'Quiero reservar una habitación.'],
+    ['customs', 'aduana', 'We have to go through customs.', 'Tenemos que pasar por la aduana.'],
+    ['boarding pass', 'tarjeta de embarque', 'Can I see your boarding pass?', '¿Puedo ver su tarjeta de embarque?'],
+    ['one-way ticket', 'pasaje de ida', 'I bought a one-way ticket.', 'Compré un pasaje de ida.']]},
+  musica:  { e: '🎸', name: 'Música', words: [
+    ['lyrics', 'letra (de canción)', 'I love the lyrics of this song.', 'Me encanta la letra de esta canción.'],
+    ['chorus', 'coro', 'Everybody sings the chorus.', 'Todos cantan el coro.'],
+    ['to hum', 'tararear', 'She hums while she works.', 'Ella tararea mientras trabaja.'],
+    ['tune', 'melodía', 'That tune is stuck in my head.', 'Esa melodía se me quedó pegada.'],
+    ['band', 'banda', 'My favorite band is on tour.', 'Mi banda favorita está de gira.'],
+    ['to play', 'tocar (un instrumento)', 'He plays the guitar.', 'Él toca la guitarra.']]},
+  futbol:  { e: '⚽', name: 'Fútbol', words: [
+    ['goalkeeper', 'arquero', 'The goalkeeper saved the penalty.', 'El arquero atajó el penal.'],
+    ['to score', 'anotar', 'He scored two goals.', 'Anotó dos goles.'],
+    ['draw', 'empate', 'The match ended in a draw.', 'El partido terminó en empate.'],
+    ['referee', 'árbitro', 'The referee showed a red card.', 'El árbitro mostró tarjeta roja.'],
+    ['extra time', 'alargue', 'They won in extra time.', 'Ganaron en el alargue.'],
+    ['teammate', 'compañero de equipo', 'He passed the ball to his teammate.', 'Le pasó la pelota a su compañero.']]},
+  series:  { e: '🎬', name: 'Series y películas', words: [
+    ['episode', 'capítulo', 'I watched three episodes last night.', 'Vi tres capítulos anoche.'],
+    ['plot', 'trama', 'The plot is hard to follow.', 'La trama es difícil de seguir.'],
+    ['character', 'personaje', 'She is my favorite character.', 'Ella es mi personaje favorito.'],
+    ['season', 'temporada', 'The new season starts in May.', 'La nueva temporada empieza en mayo.'],
+    ['ending', 'final', 'I did not like the ending.', 'No me gustó el final.'],
+    ['subtitles', 'subtítulos', 'I watch it with subtitles.', 'La veo con subtítulos.']]},
+  trabajo: { e: '💼', name: 'Trabajo', words: [
+    ['meeting', 'reunión', 'We have a meeting at ten.', 'Tenemos una reunión a las diez.'],
+    ['deadline', 'plazo', 'The deadline is on Friday.', 'El plazo es el viernes.'],
+    ['to schedule', 'agendar', 'Let\'s schedule a call.', 'Agendemos una llamada.'],
+    ['coworker', 'colega', 'My coworker helped me a lot.', 'Mi colega me ayudó mucho.'],
+    ['salary', 'sueldo', 'They offered a good salary.', 'Ofrecieron un buen sueldo.'],
+    ['to hire', 'contratar', 'They want to hire two people.', 'Quieren contratar a dos personas.']]},
+  familia: { e: '👨‍👩‍👧', name: 'Familia', words: [
+    ['father-in-law', 'suegro', 'My father-in-law tells great stories.', 'Mi suegro cuenta muy buenas historias.'],
+    ['grandchildren', 'nietos', 'She has four grandchildren.', 'Ella tiene cuatro nietos.'],
+    ['relative', 'pariente', 'A relative is visiting us.', 'Un pariente nos está visitando.'],
+    ['to get along', 'llevarse bien', 'We get along very well.', 'Nos llevamos muy bien.'],
+    ['to raise', 'criar', 'They raised three kids.', 'Criaron a tres hijos.'],
+    ['household', 'hogar', 'It is a big household.', 'Es un hogar grande.']]}
+};
+const LEVELS = [
+  ['cero', '🌱', 'Desde cero', 'Sé muy poco o nada'],
+  ['basico', '🚶', 'Básico', 'Entiendo frases simples'],
+  ['intermedio', '🏃', 'Intermedio', 'Me defiendo, pero me trabo'],
+  ['avanzado', '🚀', 'Avanzado', 'Quiero pulir y sonar natural']
+];
+const GOALS = {
+  viajar:    ['🧳', 'Viajar', 'Aeropuertos, hoteles, restaurantes'],
+  trabajo:   ['💼', 'Trabajo', 'Reuniones, correos, entrevistas'],
+  conversar: ['💬', 'Conversar', 'Hablar con gente sin miedo'],
+  disfrutar: ['🎧', 'Entender lo que me gusta', 'Series, música y juegos en inglés']
+};
+const SCENES = {
+  viajar: { title: 'En el aeropuerto', lines: [
+    ['Good morning! Where are you flying today?', 'Buenos días, ¿a dónde vuela hoy?', ['I am flying to New York.', 'To London, please.']],
+    ['Great. Do you have any luggage to check in?', '¿Tiene equipaje para despachar?', ['Yes, one suitcase.', 'No, only a backpack.']],
+    ['Perfect. Would you like a window or an aisle seat?', '¿Prefiere ventana o pasillo?', ['A window seat, please.', 'Aisle, please.']],
+    ['Here is your boarding pass. Have a nice flight!', 'Aquí está su tarjeta de embarque. ¡Buen vuelo!', ['Thank you very much!', 'Thanks, have a nice day!']]]},
+  trabajo: { title: 'Tu primera reunión', lines: [
+    ['Hi! Welcome to the team. Can you introduce yourself?', '¡Bienvenido al equipo! ¿Te puedes presentar?', ['Hi, my name is … and I work in …', 'Hello everyone, I am …']],
+    ['Nice to meet you. What are you working on this week?', '¿En qué estás trabajando esta semana?', ['I am working on a new project.', 'I am preparing a report.']],
+    ['Sounds good. When is the deadline?', '¿Cuándo es el plazo?', ['The deadline is on Friday.', 'It is next week.']],
+    ['Great. Let\'s schedule a call for tomorrow.', 'Agendemos una llamada para mañana.', ['Sure, what time works for you?', 'Perfect, see you tomorrow.']]]},
+  conversar: { title: 'Conociendo a alguien', lines: [
+    ['Hey! I don\'t think we have met. What\'s your name?', 'Creo que no nos conocemos. ¿Cómo te llamas?', ['Hi! My name is …', 'Nice to meet you, I am …']],
+    ['Nice to meet you! Where are you from?', '¿De dónde eres?', ['I am from Chile.', 'I live in Santiago.']],
+    ['Cool! What do you like to do in your free time?', '¿Qué te gusta hacer en tu tiempo libre?', ['I like cooking and music.', 'I love watching series.']],
+    ['Me too! We should hang out some time.', '¡A mí también! Deberíamos juntarnos algún día.', ['That sounds great!', 'Sure, I would love to.']]]},
+  disfrutar: { title: 'Hablemos de tu serie favorita', lines: [
+    ['So, what are you watching these days?', '¿Qué estás viendo estos días?', ['I am watching a new series.', 'I am watching a movie saga.']],
+    ['Nice! Who is your favorite character?', '¿Cuál es tu personaje favorito?', ['My favorite character is …', 'I like the main character.']],
+    ['Why do you like that character?', '¿Por qué te gusta ese personaje?', ['Because he is funny.', 'Because she is very brave.']],
+    ['No spoilers, but the ending is amazing!', 'Sin spoilers, ¡pero el final es increíble!', ['I can\'t wait to see it!', 'Don\'t tell me anything!']]]}
+};
+
+/* ---------- State ---------- */
+const KEY = 'roe-poc-v1';
+let user = null;
+try { user = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(user)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const show = id => ['landing', 'onboarding', 'app'].forEach(v => $(v).classList.toggle('hidden', v !== id));
+const speak = text => {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = (user && (user.level === 'cero' || user.level === 'basico')) ? 0.8 : 0.95;
+  speechSynthesis.speak(u);
+};
+const beginner = () => user.level === 'cero' || user.level === 'basico';
+const topicKey = () => user.interests[new Date().getDate() % user.interests.length];
+
+/* ---------- Onboarding ---------- */
+let draft, step;
+const STEPS = [
+  { title: '¿Cómo te llamas?', sub: 'Así te va a saludar tu tutor.', ok: () => draft.name.trim().length > 0,
+    html: () => `<input class="field" id="nameIn" placeholder="Tu nombre" maxlength="30" value="${esc(draft.name)}" autocomplete="given-name">` },
+  { title: '¿Cuánto inglés sabes hoy?', sub: 'No hay respuesta mala. Después lo ajustamos según cómo te vaya.', ok: () => !!draft.level,
+    html: () => `<div class="opts">${LEVELS.map(([k, e, t, d]) => opt('level', k, e, t, d, draft.level === k)).join('')}</div>` },
+  { title: '¿Para qué quieres aprender?', sub: 'Tu meta define las conversaciones que vas a practicar.', ok: () => !!draft.goal,
+    html: () => `<div class="opts two">${Object.entries(GOALS).map(([k, [e, t, d]]) => opt('goal', k, e, t, d, draft.goal === k)).join('')}</div>` },
+  { title: '¿Qué te gusta?', sub: 'Elige todo lo que quieras. Tu vocabulario sale de aquí.', ok: () => draft.interests.length > 0,
+    html: () => `<div class="opts two">${Object.entries(TOPICS).map(([k, t]) => opt('interest', k, t.e, t.name, '', draft.interests.includes(k))).join('')}</div>` }
+];
+function opt(kind, key, e, title, desc, sel) {
+  return `<button class="opt ${sel ? 'sel' : ''}" data-kind="${kind}" data-key="${key}"><span class="e">${e}</span><div><b>${title}</b>${desc ? `<span>${desc}</span>` : ''}</div></button>`;
+}
+function startOnboarding() {
+  draft = { name: '', level: '', goal: '', interests: [] }; step = 0;
+  show('onboarding'); renderStep();
+}
+function renderStep() {
+  const s = STEPS[step];
+  $('steps').innerHTML = STEPS.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('');
+  $('onbBody').innerHTML = `<h2>${s.title}</h2><p class="sub">${s.sub}</p>${s.html()}`;
+  $('onbNext').textContent = step === STEPS.length - 1 ? 'Crear mi plan' : 'Continuar';
+  $('onbNext').disabled = !s.ok();
+  const n = $('nameIn');
+  if (n) { n.focus(); n.oninput = () => { draft.name = n.value; $('onbNext').disabled = !s.ok(); }; n.onkeydown = e => { if (e.key === 'Enter' && s.ok()) $('onbNext').click(); }; }
+}
+$('onbBody').addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b) return;
+  const { kind, key } = b.dataset;
+  if (kind === 'interest') draft.interests = draft.interests.includes(key) ? draft.interests.filter(k => k !== key) : [...draft.interests, key];
+  else draft[kind] = key;
+  renderStep();
+});
+$('onbBack').onclick = () => { if (step === 0) show('landing'); else { step--; renderStep(); } };
+$('onbNext').onclick = () => {
+  if (step < STEPS.length - 1) { step++; renderStep(); return; }
+  user = { ...draft, name: draft.name.trim(), xp: 0, streak: 1, done: {} };
+  save(); startApp();
+};
+
+/* ---------- App ---------- */
+const TABS = [['hoy', 'Hoy'], ['vocab', 'Vocabulario'], ['quiz', 'Práctica'], ['tutor', 'Tutor IA']];
+let tab = 'hoy';
+function startApp() {
+  show('app');
+  $('topRight').innerHTML = `<span class="badge demo">POC · demo</span> <button class="btn btn-ghost btn-sm" id="logout">Salir</button>`;
+  $('logout').onclick = () => { if (confirm('Esto borra tu perfil de la demo. ¿Seguir?')) { localStorage.removeItem(KEY); location.reload(); } };
+  const h = new Date().getHours();
+  $('hello').textContent = `${h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches'}, ${user.name} 👋`;
+  go('hoy');
+}
+function go(t) {
+  tab = t;
+  $('tabs').innerHTML = TABS.map(([k, n]) => `<button class="tab ${k === tab ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('');
+  $('xp').textContent = user.xp; $('streak').textContent = user.streak;
+  const topic = TOPICS[topicKey()];
+  $('helloSub').textContent = `Hoy: ${topic.name.toLowerCase()} ${topic.e} · meta: ${GOALS[user.goal][1].toLowerCase()}`;
+  ({ hoy: renderToday, vocab: renderVocab, quiz: renderQuiz, tutor: renderTutor })[tab]();
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) go(b.dataset.tab); });
+function finish(task, pts) {
+  if (!user.done[task]) { user.done[task] = true; user.xp += pts; save(); }
+  $('xp').textContent = user.xp;
+}
+
+function renderToday() {
+  const topic = TOPICS[topicKey()], scene = SCENES[user.goal];
+  const tasks = [
+    ['vocab', topic.e, `6 palabras de ${topic.name.toLowerCase()}`, 'Escúchalas y voltea cada tarjeta · 3 min'],
+    ['quiz', '🧠', 'Ponte a prueba', 'Preguntas rápidas con lo de hoy · 2 min'],
+    ['tutor', '💬', scene.title, 'Conversación guiada con tu tutor · 5 min']
+  ];
+  const n = tasks.filter(t => user.done[t[0]]).length;
+  $('panel').innerHTML = `
+    <h3 style="font-size:22px;margin-bottom:4px">Tu plan de hoy</h3>
+    <p style="color:var(--ink-soft);margin:0 0 18px">${n === 3 ? '¡Listo por hoy! Vuelve mañana para mantener la racha 🔥' : `${n} de 3 completadas`}</p>
+    <div class="plan">${tasks.map(([k, e, t, d]) => `
+      <button class="task ${user.done[k] ? 'done' : ''}" data-go="${k}"><span class="e">${e}</span><div><b>${t}</b><span>${d}</span></div><span class="chk">✓</span></button>`).join('')}
+    </div>
+    <div class="why">✨ <b>¿Por qué esto?</b> Elegiste ${user.interests.map(k => TOPICS[k].name.toLowerCase()).join(', ')} y tu meta es ${GOALS[user.goal][1].toLowerCase()}. ${beginner() ? 'Como estás partiendo, todo viene con traducción y audio más lento.' : 'Con tu nivel, las traducciones quedan ocultas hasta que las pidas.'}</div>`;
+  $('panel').querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+}
+
+let fcI = 0, fcFlip = false;
+function renderVocab() {
+  const words = TOPICS[topicKey()].words, [en, es, ex, exEs] = words[fcI];
+  $('panel').innerHTML = `<div class="fc-wrap">
+    <div class="count">Tarjeta ${fcI + 1} de ${words.length}</div>
+    <button class="fc" id="fc">
+      <div class="w">${en}</div>
+      ${fcFlip ? `<div class="t">${es}</div><div class="ex">“${ex}”${beginner() ? `<br><span style="opacity:.7">${exEs}</span>` : ''}</div>` : '<div class="hint">Toca para ver el significado</div>'}
+    </button>
+    <div class="fc-nav">
+      <button class="btn btn-ghost btn-sm" id="fcPrev">← Anterior</button>
+      <button class="btn btn-ghost btn-sm" id="fcSay">🔊 Escuchar</button>
+      <button class="btn btn-primary btn-sm" id="fcNext">${fcI === words.length - 1 ? 'Terminar ✓' : 'Siguiente →'}</button>
+    </div></div>`;
+  $('fc').onclick = () => { fcFlip = !fcFlip; renderVocab(); };
+  $('fcSay').onclick = () => speak(fcFlip ? `${en}. ${ex}` : en);
+  $('fcPrev').onclick = () => { fcI = Math.max(0, fcI - 1); fcFlip = false; renderVocab(); };
+  $('fcNext').onclick = () => {
+    if (fcI === words.length - 1) { finish('vocab', 10); fcI = 0; fcFlip = false; go('hoy'); }
+    else { fcI++; fcFlip = false; renderVocab(); }
+  };
+}
+
+let quiz = null;
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(p => p[1]);
+function renderQuiz() {
+  if (!quiz) {
+    const words = TOPICS[topicKey()].words;
+    quiz = { i: 0, score: 0, qs: shuffle(words).slice(0, 5).map(w => ({
+      en: w[0], ok: w[1], opts: shuffle([w[1], ...shuffle(words.filter(x => x !== w)).slice(0, 3).map(x => x[1])]) })) };
+  }
+  if (quiz.i >= quiz.qs.length) {
+    const s = quiz.score, t = quiz.qs.length;
+    finish('quiz', s * 4);
+    $('panel').innerHTML = `<div class="result"><div class="big">${s === t ? '🏆' : s >= 3 ? '👏' : '💪'}</div>
+      <h3 style="font-size:26px;margin:8px 0">${s} de ${t} correctas</h3>
+      <p style="color:var(--ink-soft)">${s === t ? '¡Perfecto! Mañana subimos la dificultad.' : 'Las que fallaste van a volver a aparecer en tus próximas sesiones.'}</p>
+      <button class="btn btn-ghost" id="again">Repetir</button> <button class="btn btn-primary" id="back">Volver al plan</button></div>`;
+    $('again').onclick = () => { quiz = null; renderQuiz(); };
+    $('back').onclick = () => { quiz = null; go('hoy'); };
+    return;
+  }
+  const q = quiz.qs[quiz.i];
+  $('panel').innerHTML = `<div class="quiz"><div class="count">Pregunta ${quiz.i + 1} de ${quiz.qs.length}</div>
+    <h3>¿Qué significa <em>${q.en}</em>? <button class="btn btn-ghost btn-sm" id="qSay">🔊</button></h3>
+    ${q.opts.map(o => `<button class="q-opt">${o}</button>`).join('')}</div>`;
+  $('qSay').onclick = () => speak(q.en);
+  $('panel').querySelectorAll('.q-opt').forEach(b => b.onclick = () => {
+    const right = b.textContent === q.ok;
+    if (right) quiz.score++;
+    $('panel').querySelectorAll('.q-opt').forEach(x => { x.disabled = true; if (x.textContent === q.ok) x.classList.add('ok'); });
+    if (!right) b.classList.add('bad');
+    setTimeout(() => { quiz.i++; renderQuiz(); }, 1000);
+  });
+}
+
+let chat = null;
+function renderTutor() {
+  const scene = SCENES[user.goal];
+  if (!chat) chat = { i: 0, log: [] };
+  const done = chat.i >= scene.lines.length;
+  const bubbles = [];
+  scene.lines.slice(0, chat.i + 1).forEach(([en, es], i) => {
+    bubbles.push(`<div class="bubble ai">${esc(en)}${beginner() ? `<small>${esc(es)}</small>` : ''}<button class="say" data-say="${esc(en)}">🔊 Escuchar</button></div>`);
+    if (chat.log[i]) bubbles.push(`<div class="bubble me">${esc(chat.log[i])}</div>`);
+  });
+  if (done) bubbles.push(`<div class="bubble ai">Great job, ${esc(user.name)}! 🎉<small>Terminaste la conversación de hoy.</small></div>`);
+  $('panel').innerHTML = `<div class="chat">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h3 style="font-size:22px">${scene.title}</h3><span class="badge demo">Guion de demo · la IA real viene después</span>
+    </div>
+    <div class="chat-log">${bubbles.join('')}</div>
+    ${done ? '<button class="btn btn-primary" id="chatBack">Volver al plan</button> <button class="btn btn-ghost" id="chatAgain">Repetir</button>' : `
+    <div class="sugs">${scene.lines[chat.i][2].map(s => `<button class="sug">${esc(s)}</button>`).join('')}</div>
+    <form class="chat-in" id="chatForm"><input class="field" id="chatIn" placeholder="Escribe en inglés…" autocomplete="off"><button class="btn btn-primary">Enviar</button></form>`}
+  </div>`;
+  $('panel').querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say));
+  if (done) {
+    finish('tutor', 15);
+    $('chatBack').onclick = () => { chat = null; go('hoy'); };
+    $('chatAgain').onclick = () => { chat = null; renderTutor(); };
+    return;
+  }
+  const send = text => { text = text.trim(); if (!text) return; chat.log[chat.i] = text; chat.i++; renderTutor(); };
+  $('panel').querySelectorAll('.sug').forEach(b => b.onclick = () => { $('chatIn').value = b.textContent; $('chatIn').focus(); });
+  $('chatForm').onsubmit = e => { e.preventDefault(); send($('chatIn').value); };
+}
+
+/* ---------- Boot ---------- */
+$('loginBtn').onclick = startOnboarding;
+if (user && user.name) startApp();
+</script>
+</body>
+</html>
