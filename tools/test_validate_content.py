@@ -220,11 +220,39 @@ class ValidatorTest(unittest.TestCase):
         self.accepts(lambda d: d["tip"].update(text_es=d["tip"]["text_es"] + " Estoy [cansado/a]."))
         self.rejects("Spanish with both genders ([, ])", phrase(0, es="Me gusta [la] Fórmula 1."))
         p8 = "content/lessons/pets-8.json"  # the learner's feeling must not follow the pet's gender
-        self.rejects("is about the learner", lambda d: d["slots"][1]["options"][0].update(es="preocupado/a"), p8)
+        self.rejects("is not about the person or pet", lambda d: d["slots"][1]["options"][0].update(es="preocupado/a"), p8)
+        # the same in a question to the learner, and in any phrase that does not carry the person
+        self.rejects("q3 ('Were you nervous?') is not about the person or pet",
+                     lambda d: d["dialogue"][2].update(es="¿Estabas nervioso/a?"), p8)
+        self.rejects("p3 ('It was {how}.') is not about the person or pet",
+                     lambda d: d["slots"][2]["options"][0].update(es="rápido/a"), p8)
+        self.accepts(lambda d: d["dialogue"][2].update(es="¿Estabas [nervioso/a]?"), p8)
         c2 = "content/lessons/cars-2.json"
         self.rejects("Spanish with both genders", lambda d: d.pop("agree"), c2)
         self.rejects("agree: 'ride' must be a choice slot", lambda d: d["slots"][0]["options"][0].pop("g"), c2)
         self.rejects("agree: 'nothing' must be a choice slot", lambda d: d.update(agree="nothing"), c2)
+
+    # ----- a topic's gate, the variant wordings it selects, and options that share their English -----
+    def test_gate_variants_and_option_keys(self):
+        cat, p1, p2 = "content/catalogue.json", "content/lessons/pets-1.json", "content/lessons/pets-2.json"
+        pets = lambda d: next(t for t in d["topics"] if t["id"] == "pets")
+        self.rejects("is not a row of content/interests.json", lambda d: pets(d)["gate"]["options"][2]["route"]["rows"][0].update(row="unicorns"), cat)
+        self.rejects("a gate has exactly ask_es and two to four options", lambda d: pets(d)["gate"].update(options=[]), cat)
+        self.rejects("a gate needs an answer that changes something", lambda d: pets(d)["gate"].update(options=[{"id": "yes", "es": "Sí"}, {"id": "no", "es": "No"}]), cat)
+        self.rejects("variants: one object per gate answer", lambda d: d["variants"].update(other=d["variants"]["loved"]), p1)
+        self.rejects("variants: one object per gate answer", lambda d: d["variants"]["loved"].update(format=3), p1)
+        # a variant is a whole lesson for its learner: the same rules, and the same words taught in order
+        self.rejects("[variant loved] content/lessons/pets-1.json: phrases[1]", lambda d: d["variants"]["loved"]["phrases"][0].update(
+            en="I don't have {pet}.", say="ai dount jav {pet}"), p1)
+        self.rejects("[variant loved] content/lessons/pets-2.json: phrases[3]: 'forget' is not in 'words'",
+                     lambda d: d["variants"]["loved"]["words"].pop(3), p2)
+        self.rejects("[variant loved] content/lessons/pets-2.json: slot {petname} differs",
+                     lambda d: d["variants"]["loved"]["slots"][0].update(ask_es="¿Cómo se llama?"), p2)
+        self.accepts(lambda d: d.pop("variants"), "content/lessons/pets-12.json")  # a lesson may have no variant
+        # two options with the same English need a key, and a key is only for that
+        self.rejects("two options have the same English text", lambda d: d["slots"][1]["options"][1].pop("k"), p1)
+        self.rejects("option key 'a cat'", lambda d: d["slots"][1]["options"][1].update(k="a cat"), p1)
+        self.rejects("option key 'big dog'", lambda d: d["slots"][1]["options"][5].update(k="big dog"), p1)
 
     def test_review_is_core_only(self):
         self.rejects("review names core phrases only", lambda d: d["review"][0].update(phrase="p4"), F8)
