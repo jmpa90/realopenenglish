@@ -82,7 +82,72 @@
   // The stored answer of a choice slot: the option's English text, or its key where two options share the English.
   const optKey = o => o.k || o.en;
   const optionOf = (slot, v) => (slot.options || []).find(o => optKey(o) === v);
-  const LEARNER_G = [['she', 'Como a ella'], ['he', 'Como a él'], ['x', 'Prefiero no decir']];
+  const LEARNER_G = [['he', 'En masculino: «cansado»'], ['she', 'En femenino: «cansada»'], ['x', 'Prefiero no decir']];
+  // The first word of a lesson that is written differently for a man and a woman: ['solo', 'sola'], or null.
+  const learnerWord = lesson => { const m = /\[([a-zñáéíóú]+)\/a\]/i.exec(JSON.stringify(lesson || '')); return m ? [m[1], feminine(m[1])] : null; };
+
+  /* ---------- What the learner already said (the free text of the first run) ----------
+     Nothing here is certain, so the page shows what it understood and asks once ("Tu gata se llama Luna, ¿cierto?")
+     in place of the questions. Only plain statements are read: an animal the learner says they have, its name,
+     a proper name among a slot's options (a team), and what they say they like. */
+  const PET_WORDS = 'gat[oa]s?|gatit[oa]s?|perr[oa]s?|perrit[oa]s?|cachorr[oa]s?|conej[oa]s?|pajar(?:o|ito)s?|loros?|hamsters?|caballos?|yeguas?|mascotas?';
+  const NOT_A_NAME = new Set(['mi', 'el', 'la', 'un', 'una', 'y', 'se', 'como', 'igual', 'asi', 'que', 'de', 'tu', 'su', 'los', 'las']);
+  function aboutFacts(about) {
+    const raw = String(about || ''), t = normText(raw), out = { pet: null, petname: '' };
+    let m = new RegExp(' (?:tengo|tenemos|adopte|vivo con|cuido) (?:a )?(un|una|dos|tres|mi|mis) (' + PET_WORDS + ') ').exec(t)
+      || new RegExp(' (mi|mis) (' + PET_WORDS + ') ').exec(t);
+    if (m) {
+      const word = m[2], fem = /as?$/.test(word) && !/mascotas?$/.test(word);
+      const num = m[1] === 'mi' ? (fem ? 'una' : 'un') : m[1] === 'mis' ? '' : m[1];
+      out.pet = { word, num, es: num ? num + ' ' + word : '' };
+      const n = /\bse\s+llaman?\s+([A-Za-zÑñÁÉÍÓÚáéíóúü]+)/.exec(raw)
+        || new RegExp('\\bmi\\s+(?:' + PET_WORDS.replace(/a\(\?:o\|ito\)/, '[aá](?:o|ito)') + ')\\s+([A-ZÑÁÉÍÓÚ][A-Za-zÑñÁÉÍÓÚáéíóúü]+)', 'i').exec(raw);
+      const name = n && !NOT_A_NAME.has(stripAccents(n[1].toLowerCase())) && (n[0].startsWith('mi') ? /^[A-ZÑÁÉÍÓÚ]/.test(n[1]) : true) ? n[1] : '';
+      if (name && (num === 'un' || num === 'una')) out.petname = name.slice(0, 1).toUpperCase() + name.slice(1);   // one animal, one name
+    }
+    return out;
+  }
+  const LIKES = / (?:me gusta|me gustan|me encanta|me encantan|amo|adoro|soy fan|fanatic[oa]) /;
+  const TEAM_ALIASES = { 'colo-colo': ['colo colo', 'colocolo', 'del colo', 'el colo', 'albo', 'albos', 'cacique'], 'universidad de chile': ['de la u', 'la u', 'los azules', 'bulla'],
+    chile: ['la roja', 'la seleccion'], barcelona: ['barca', 'barsa'], 'manchester city': ['el city'] };
+  const bare = es => normText(es).trim().replace(/^(los|las|el|la|un|una|mi|mis) /, '');
+  /* Answers the learner already gave in their own words, for the slots of this lesson that have no answer yet:
+     {slot id: the value to store}. */
+  function prefillSlots(lesson, about, known) {
+    const t = normText(about || ''), facts = aboutFacts(about), out = {};
+    if (!t.trim() || !lesson) return out;
+    known = known || {};
+    const likeSlots = new Set();   // slots of a phrase that says what the learner likes
+    for (const p of lesson.phrases || []) if (/^(me gustan?|me encantan?|amo|adoro) /i.test(p.es)) slotsIn(p.es).forEach(k => likeSlots.add(k));
+    for (const s of lesson.slots || []) {
+      if (known[s.id] != null && known[s.id] !== '') continue;
+      if (s.type === 'name') { if (s.id === 'petname' && facts.petname) out[s.id] = facts.petname; continue; }
+      const opts = s.options || [];
+      if (s.id === 'pet') {
+        const o = facts.pet && facts.pet.es && opts.find(x => normText(x.es).trim() === facts.pet.es);
+        if (o) out[s.id] = optKey(o);
+        continue;
+      }
+      let best = null;
+      for (const o of opts) {
+        const proper = /^[A-ZÑÁÉÍÓÚ]/.test(o.es), full = normText(o.es), b = bare(o.es);
+        let at = -1;
+        if (proper) {
+          at = t.indexOf(full);
+          for (const a of TEAM_ALIASES[o.es.toLowerCase()] || []) if (at < 0) at = t.indexOf(' ' + a + ' ');
+        } else if (likeSlots.has(s.id)) at = b.includes(' ') ? t.indexOf(' ' + b + ' ') : LIKES.test(t) ? t.indexOf(full) : -1;   // two words are enough on their own
+        if (at >= 0 && (!best || full.length > best.len)) best = { o, len: full.length };
+      }
+      if (best) out[s.id] = optKey(best.o);
+    }
+    return out;
+  }
+  // The answer to a topic's gate, when the learner already said it: they have a pet.
+  const gateFromAbout = (topicId, about) => (topicId === 'pets' && aboutFacts(about).pet ? 'yes' : '');
+  // "una gata" is "ella", "un gato" is "él": the animal's sex when the learner's own word says it. '' otherwise.
+  const sexOfEs = es => (/^una (gata|perra|gatita|perrita|yegua)$/i.test(es || '') ? 'she' : /^un (gato|perro)$/i.test(es || '') ? 'he' : '');
+  // "tu gata" from "una gata"; '' for anything that is not one animal.
+  const yourOf = es => { const m = /^(un|una) (.+)$/i.exec(es || ''); return m ? 'tu ' + m[2] : ''; };
 
   /* The values of every slot a lesson can use, in the three renderings. tv: the learner's saved answers for the
      topic (slot id -> the option's English text, or the name given). ctx: {name, row} with the interest row. */
@@ -205,7 +270,9 @@
     const lim = handoff.limits, empty = handoff.empty, selfr = handoff.self_report;
     name = clip(name, lim.name);
     const review = (opt.review || []).slice(0, lim.review_phrases);
-    const state = { comment: true, review: review.length, week: true, lastTitleOnly: false };
+    const state = { comment: true, review: review.length, week: true, lastTitleOnly: false, about: true };
+    const about = clip(opt.about || '', lim.about).replace(/"/g, "'");
+    const facts = (opt.facts || []).slice(0, lim.facts).filter(f => String(f).trim()).map(f => clip(f, lim.fact));
     const render = () => {
       let lastLine;
       if (!last) lastLine = empty.last;
@@ -214,7 +281,7 @@
         if (!state.lastTitleOnly) {
           let detail = '';
           if (last.ok != null && last.total) {   // nothing reached: the title alone
-            lastLine += ` Nota: ${last.ok} de ${last.total} frases bien.`;
+            lastLine += ' ' + handoff.last_note[last.ok >= last.total ? 'all' : 'some'];   // never a count
             detail = last.comment || '';
           } else if (last.how) {
             const how = selfr.how.find(h => h.id === last.how);
@@ -224,15 +291,19 @@
           if (state.comment && detail) lastLine += ' ' + clip(detail, lim.last_comment);
         }
       }
+      const aboutLine = state.about && about ? [handoff.about_line.replace('{about}', about)] : [];
       const parts = {
         name,
+        facts: aboutLine.concat(facts).join('\n'),
+        recap: last ? handoff.recap : empty.recap,
         class_label: clip(classLabel, lim.class_label),
         last: lastLine,
         week: state.week && week ? clip(week, lim.week) : empty.week,
         review: review.slice(0, state.review).map((s, i) => `R${i + 1}. ${s}`).join('\n') || empty.review,
         phrases: phrases.map((s, i) => `${i + 1}. ${s}`).join('\n')
       };
-      return handoff.templates[template].join('\n').replace(/\{(\w+)\}/g, (m, k) => (parts[k] != null ? parts[k] : m));
+      return handoff.templates[template].join('\n').replace(/\{(\w+)\}/g, (m, k) => (parts[k] != null ? parts[k] : m))
+        .replace(/\n{3,}/g, '\n\n');   // no facts: no empty paragraph
     };
     const cuts = [];
     let text = render();
@@ -243,6 +314,7 @@
       else if (cut === 'review_to_1') state.review = Math.min(state.review, 1);
       else if (cut === 'review_to_0') state.review = 0;
       else if (cut === 'last_to_title') state.lastTitleOnly = true;
+      else if (cut === 'about') state.about = false;
       cuts.push(cut);
       text = render();
     }
@@ -252,7 +324,8 @@
   /* ---------- The tutor's note (spec 6.3) ---------- */
   const NUMBER_WORDS = { uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6 };
   const NOTE_LABELS = [['ok', 'frases bien'], ['review', 'frases por repasar'], ['skipped', 'no alcanzamos'],
-    ['comment', 'comentario'], ['end', 'fin de nota']];
+    ['comment', 'comentario'], ['end', 'fin de nota'], ['end', 'fin del resumen']];
+  const NOTE_STARTS = ['nota de clase', 'resumen de clase'];   // the tutor's summary, under its old and its new name
   function parseNote(pasted, phrases, rawLimit) {
     phrases = phrases || 5; rawLimit = rawLimit || 300;
     let text = String(pasted == null ? '' : pasted).normalize('NFC').trim().slice(-3000);
@@ -263,7 +336,7 @@
       const c = stripAccents(text[i].toLowerCase());
       flat += c.length === 1 ? c : ' ';
     }
-    const start = flat.lastIndexOf('nota de clase');
+    const start = Math.max(...NOTE_STARTS.map(x => flat.lastIndexOf(x)));
     if (start < 0) return out;
     const squash = s => s.split(/\s+/).filter(Boolean).join(' ');
     out.raw = squash(text.slice(start)).slice(0, rawLimit);
@@ -323,7 +396,7 @@
   ];
   const LOG_KINDS = [
     { id: 'song', icon: '🎵', label: 'Una canción' }, { id: 'video', icon: '📺', label: 'Un video o una serie' },
-    { id: 'audio', icon: '🎧', label: 'Un audio o podcast' }, { id: 'game', icon: '🎮', label: 'Un juego' },
+    { id: 'audio', icon: '🎧', label: 'Un audio o la radio' }, { id: 'game', icon: '🎮', label: 'Un juego' },
     { id: 'talk', icon: '💬', label: 'Una conversación' }
   ];
   const UNDERSTOOD = ['Nada', 'Algo', 'Mucho'];
@@ -333,12 +406,13 @@
   const SESSIONS = 12;
 
   // g: how the learner wants to be addressed ('she', 'he', 'x' for "Prefiero no decir"; '' until asked).
-  const doorDefaults = door => ({ pace: door === 'cero' ? 3 : 5, slow: 0.7, norm: 1, big: 0, es: 'show', mode: 'said',
+  // An empty door is a learner who has not been asked yet: they get the gentlest start, the same as 'cero'.
+  const doorDefaults = door => ({ pace: door === 'cero' || !door ? 3 : 5, slow: 0.7, norm: 1, big: 0, es: 'show', mode: 'said',
     try: door !== 'cero' && !!door, first: '', g: '' });
   function newProfile() {
     return { v: 2, name: '', door: '', about: '', unmatched: false, topics: [], interests: [], wanted: [],
       set: doorDefaults(''), vals: {}, classes: [], ph: {}, hid: [], cp: {}, log: [], days: 0, ms: {},
-      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {} };
+      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {}, rc: '' };
   }
   /* Reads whatever was stored. Returns {profile, from}: from is 'v2', or 'v1' when a version-1 profile was
      converted (name and "about" kept, lesson progress reset, set-up to be finished), or null for nothing usable. */
@@ -412,7 +486,7 @@
   function weekLine(user, today) {
     const n = weekDays(user, today).filter(x => x.on).length, m = newestMilestone(user);
     if (!n && !m) return '';
-    return `${n} de 7 días con inglés.` + (m ? ` ${m.name}.` : '');
+    return (n ? `Tuve inglés ${n === 1 ? '1 día' : n + ' días'}.` : '') + (m ? `${n ? ' ' : ''}${m.name}.` : '');
   }
   // One entry per day for what logs itself (a lesson, "Mis frases"); the two-tap log keeps every entry.
   function addLog(user, today, what, understood) {
@@ -529,7 +603,8 @@
   }
 
   return { stripAccents, normText, fill, sentence, clip, codePoints, matchTopics, matchInterests, RESERVED, usesPerson, genderKey,
-    cleanValue, genderize, feminine, forLearner, applyVariant, lessonFor, optKey, optionOf, LEARNER_G, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
+    cleanValue, genderize, feminine, forLearner, applyVariant, lessonFor, optKey, optionOf, LEARNER_G, learnerWord,
+    aboutFacts, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
     phraseKeywords, sayForSpanishVoice, buildHandoff, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
     lessonParts, doneSessions, hasLesson, topicById, ownTopics, planNext, otraVuelta, weekDays, newestMilestone,
