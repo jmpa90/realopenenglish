@@ -1,0 +1,87 @@
+"""Local stand-in for CloudFront + Lambda + Google, to drive the real page and the real handler in a browser.
+
+    python3 tests/local_server.py [port]        then open http://localhost:8765
+
+Serves index.html, js/ and content/ as the site bucket does (a missing file answers 403, like S3 behind
+CloudFront), builds content/index.json on the fly as the deploy job does, and runs backend/app.py in memory
+with a fake Google that signs everybody in as the same person. --no-google leaves sign-in off, as in production.
+"""
+import json, mimetypes, sys, threading, urllib.parse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'backend'))
+import app
+from test_app import FakeStore
+
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+PORT = int(args[0]) if args else 8765
+GPORT = PORT + 1
+GOOGLE = '--no-google' not in sys.argv
+store = FakeStore()
+cfg = app.Config(f'http://localhost:{PORT}', 'k' * 40, 'cid' if GOOGLE else '', 'shh' if GOOGLE else '', 'edge',
+                 auth_url=f'http://localhost:{GPORT}/auth', token_url=f'http://localhost:{GPORT}/token',
+                 userinfo_url=f'http://localhost:{GPORT}/userinfo')
+WHO = {'sub': 'g-1', 'given_name': 'Cata', 'email': 'c@example.com', 'email_verified': True}
+TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8'}
+
+
+def index_json():
+    lessons = {}
+    for p in sorted((ROOT / 'content' / 'lessons').glob('*.json')):
+        topic, _, n = p.stem.rpartition('-')
+        lessons.setdefault(topic, []).append(int(n))
+    return json.dumps({'format': 2, 'lessons': {t: sorted(ns) for t, ns in lessons.items()}}).encode()
+
+
+class Google(BaseHTTPRequestHandler):
+    def do_GET(self):
+        u = urllib.parse.urlsplit(self.path); q = dict(urllib.parse.parse_qsl(u.query))
+        if u.path == '/auth':
+            self.send_response(302); self.send_header('location', q['redirect_uri'] + '?' + urllib.parse.urlencode({'code': 'c-' + WHO['sub'], 'state': q['state']})); self.end_headers(); return
+        self.send_response(200); self.send_header('content-type', 'application/json'); self.end_headers(); self.wfile.write(json.dumps(WHO).encode())
+    def do_POST(self):
+        self.rfile.read(int(self.headers['content-length']))
+        self.send_response(200); self.send_header('content-type', 'application/json'); self.end_headers(); self.wfile.write(b'{"access_token":"at"}')
+    def log_message(self, *a): pass
+
+
+class Edge(BaseHTTPRequestHandler):
+    def _static(self, path):
+        rel = 'index.html' if path == '/' else path.lstrip('/')
+        body = None
+        if rel == 'content/index.json':
+            body = index_json()
+        elif rel == 'index.html' or rel.startswith(('js/', 'content/')):
+            f = (ROOT / rel).resolve()
+            if ROOT in f.parents and f.is_file():
+                body = f.read_bytes()
+        if body is None:
+            self.send_response(403); self.send_header('content-type', 'application/xml'); self.end_headers(); self.wfile.write(b'<Error><Code>AccessDenied</Code></Error>'); return
+        self.send_response(200); self.send_header('content-type', TYPES.get(Path(rel).suffix, 'application/octet-stream'))
+        self.send_header('cache-control', 'no-cache'); self.send_header('content-length', str(len(body))); self.end_headers(); self.wfile.write(body)
+
+    def _go(self):
+        u = urllib.parse.urlsplit(self.path)
+        if not (u.path.startswith('/auth/') or u.path.startswith('/api/')):
+            return self._static(u.path)
+        n = int(self.headers.get('content-length') or 0)
+        h = {k: v for k, v in self.headers.items()}; h['x-origin-verify'] = 'edge'
+        ev = {'rawPath': u.path, 'requestContext': {'http': {'method': self.command}}, 'headers': h,
+              'queryStringParameters': dict(urllib.parse.parse_qsl(u.query)) or None,
+              'cookies': [c.strip() for c in self.headers.get('cookie', '').split(';') if c.strip()],
+              'body': self.rfile.read(n).decode() if n else None}
+        r = app.handler(ev, store=store, cfg=cfg)
+        self.send_response(r['statusCode'])
+        for k, v in r['headers'].items(): self.send_header(k, v)
+        for c in r.get('cookies', []): self.send_header('set-cookie', c)
+        body = (r.get('body') or '').encode(); self.send_header('content-length', str(len(body))); self.end_headers(); self.wfile.write(body)
+    do_GET = do_POST = do_PUT = _go
+    def log_message(self, *a): pass
+
+
+if __name__ == '__main__':
+    threading.Thread(target=ThreadingHTTPServer(('127.0.0.1', GPORT), Google).serve_forever, daemon=True).start()
+    print(f'http://localhost:{PORT}  (Google sign-in {"on, simulated" if GOOGLE else "off"})', flush=True)
+    ThreadingHTTPServer(('127.0.0.1', PORT), Edge).serve_forever()
