@@ -322,7 +322,9 @@
     const lim = handoff.limits, empty = handoff.empty, selfr = handoff.self_report;
     name = clip(name, lim.name);
     const review = (opt.review || []).slice(0, lim.review_phrases);
-    const state = { comment: true, review: review.length, week: true, lastTitleOnly: false, about: true };
+    const state = { comment: true, review: review.length, week: true, lastTitleOnly: false, about: true, answers: true };
+    // From unit 3: "question → reply" for the questions the learner asks today; the tutor may say those replies.
+    const answers = (opt.answers || []).slice(0, lim.answers || 3);
     const about = clip(opt.about || '', lim.about).replace(/"/g, "'");
     const facts = (opt.facts || []).slice(0, lim.facts).filter(f => String(f).trim()).map(f => clip(f, lim.fact));
     const render = () => {
@@ -352,7 +354,8 @@
         last: lastLine,
         week: state.week && week ? clip(week, lim.week) : empty.week,
         review: review.slice(0, state.review).map((s, i) => `R${i + 1}. ${s}`).join('\n') || empty.review,
-        phrases: phrases.map((s, i) => `${i + 1}. ${s}`).join('\n')
+        phrases: phrases.map((s, i) => `${i + 1}. ${s}`).join('\n'),
+        answers: answers.length && state.answers ? (handoff.answers_line || '{answers}').replace('{answers}', answers.join('; ')) : ''
       };
       return handoff.templates[template].join('\n').replace(/\{(\w+)\}/g, (m, k) => (parts[k] != null ? parts[k] : m))
         .replace(/\n{3,}/g, '\n\n');   // no facts: no empty paragraph
@@ -367,6 +370,7 @@
       else if (cut === 'review_to_0') state.review = 0;
       else if (cut === 'last_to_title') state.lastTitleOnly = true;
       else if (cut === 'about') state.about = false;
+      else if (cut === 'answers') state.answers = false;
       cuts.push(cut);
       text = render();
     }
@@ -457,6 +461,42 @@
   const CHECKPOINTS = { 6: [1, 2, 3, 4, 5], 12: [7, 8, 9, 10, 11] };
   const SESSIONS = 12;
 
+  /* ---------- Units: the twelve weeks (docs/course-plan.md) ----------
+     Units 1 and 2 are sessions 1 to 12. From unit 3 a unit has six classes: a lesson in the learner's interest (the
+     topic strand), one about their life (the life strand), "Tu repaso" (built by the page), topic, life, and
+     "Tu minuto" (the unit's checkpoint, built by the page). The learner sees "Semana N", never a total. */
+  const UNIT_FROM = 13, LAST_UNIT = 12;
+  const UNIT_NAMES = ['Yo en un minuto', 'Mi semana', 'Conversemos de verdad', 'Números y horas', 'Mi gente hace cosas', 'Mi día',
+    'Ahora mismo', 'Pedir y conseguir', 'Lo que pasó', 'Cómo me siento y qué pienso', 'Planes', 'Mi historia'];
+  // What a learner can say at the end of each unit from 3 on, said when the unit starts (plan, sections 1 and 3.5).
+  const UNIT_GOALS = { 3: 'preguntar de vuelta y pedir que te hablen más lento' };
+  const UNIT_MOMENTS = { 3: 'real_exchange' };
+  const unitOf = n => (n <= 6 ? 1 : n <= SESSIONS ? 2 : 3 + Math.floor((n - UNIT_FROM) / 4));
+  const strandOf = n => (n < UNIT_FROM ? '' : (n - UNIT_FROM) % 2 === 0 ? 'topic' : 'life');
+  const builtId = (b, u) => b + '-u' + u;
+  const builtOf = id => { const m = /^(repaso|minuto)-u(\d+)$/.exec(String(id)); return m ? { b: m[1], u: +m[2] } : null; };
+  // The classes of a unit in order: {n} for a lesson, {b, id} for a built class; k is its place in the week (1 to 6).
+  function unitSteps(u) {
+    if (u <= 2) return Array.from({ length: 6 }, (_, i) => ({ n: (u - 1) * 6 + i + 1, u, k: i + 1 }));
+    const s = UNIT_FROM + 4 * (u - 3);
+    return [{ n: s }, { n: s + 1 }, { b: 'repaso' }, { n: s + 2 }, { n: s + 3 }, { b: 'minuto' }]
+      .map((x, i) => Object.assign(x, { u, k: i + 1 }, x.b ? { id: builtId(x.b, u) } : {}));
+  }
+  // Where a class sits in the weeks: {u, k, n} for a lesson id or a session number, {u, k, b} for a built class.
+  function whereOf(id) {
+    const b = builtOf(id);
+    if (b) return { u: b.u, k: b.b === 'repaso' ? 3 : 6, b: b.b };
+    const n = typeof id === 'number' ? id : lessonParts(id).n, u = unitOf(n), st = unitSteps(u).find(x => x.n === n);
+    return { u, k: st ? st.k : 0, n };
+  }
+  // How the page and the tutor name a class: "clase 5" in units 1 and 2, "semana 3, clase 4", "semana 3, Tu repaso".
+  function classWhere(id) {
+    const w = whereOf(id);
+    return w.b ? `semana ${w.u}, ${w.b === 'repaso' ? 'Tu repaso' : 'Tu minuto'}` : w.n <= SESSIONS ? `clase ${w.n}` : `semana ${w.u}, clase ${w.k}`;
+  }
+  // A unit is on the path when any topic has one of its lessons; units 1 and 2 always are.
+  const unitWritten = (index, u) => u <= 2 || unitSteps(u).some(x => x.n && Object.values((index && index.lessons) || {}).some(ls => ls.includes(x.n)));
+
   // g: how the learner wants to be addressed ('she', 'he', 'x' for "Prefiero no decir"; '' until asked).
   // An empty door is a learner who has not been asked yet: they get the gentlest start, the same as 'cero'.
   const doorDefaults = door => ({ pace: door === 'cero' || !door ? 3 : 5, slow: 0.7, norm: 1, big: 0, es: 'show', mode: 'said',
@@ -488,8 +528,9 @@
     return { profile: p, from: 'v1' };
   }
 
-  const lessonParts = id => { const i = String(id).lastIndexOf('-'); return { topic: id.slice(0, i), n: +id.slice(i + 1) }; };
-  const doneSessions = user => new Set(user.classes.map(c => lessonParts(c.lesson).n));
+  // A built class ("repaso-u3") has no topic and no session number.
+  const lessonParts = id => { if (builtOf(id)) return { topic: '', n: 0 }; const i = String(id).lastIndexOf('-'); return { topic: id.slice(0, i), n: +id.slice(i + 1) }; };
+  const doneSessions = user => new Set(user.classes.map(c => lessonParts(c.lesson).n).filter(n => n > 0));
   const hasLesson = (index, topic, n) => !!(index && index.lessons && (index.lessons[topic] || []).includes(n));
   const topicById = (cat, id) => cat.topics.find(t => t.id === id);
   /* A pet the learner says died or is no longer theirs never becomes a topic, a class or an offer (tester round 2):
@@ -539,16 +580,32 @@
      skins: the learner's topics that have it. Otherwise daily-life (why: 'ends' when their topics stop before it,
      'unwritten' when the file is not there yet). Otherwise others: any topic that has this same session. */
   function planNext(user, cat, index) {
-    const done = doneSessions(user), own = ownTopics(user);
-    let n = 1;
-    while (n <= SESSIONS && done.has(n)) n++;
-    if (n > SESSIONS) return { n: null, finished: true, skins: [], others: [] };
+    const done = doneSessions(user), own = ownTopics(user), had = new Set(user.classes.map(c => c.lesson));
+    let step = null, u = 1;
+    for (; u <= LAST_UNIT && !step; u++) {
+      if (!unitWritten(index, u)) return { n: null, finished: true, u, skins: [], others: [] };   // u: the week still being written
+      step = unitSteps(u).find(x => (x.b ? !had.has(x.id) : !done.has(x.n))) || null;
+    }
+    if (!step) return { n: null, finished: true, u: LAST_UNIT + 1, skins: [], others: [] };
+    // Tu repaso and Tu minuto: the page builds them from the learner's own phrases.
+    if (step.b) return { n: null, finished: false, u: step.u, k: step.k, b: step.b, id: step.id, skins: [], fallback: null, why: null, others: [] };
+    const n = step.n;
     const sessionsOf = id => { const t = topicById(cat, id); return t ? t.sessions : 0; };
-    const skinsAt = k => genFirst(user, own.filter(id => sessionsOf(id) >= k && hasLesson(index, id, k)));
-    const out = { n, finished: false, skins: skinsAt(n), fallback: null, why: null, others: [] };
-    if (out.skins.length) return out;
     const fb = (cat.topics.find(t => t.fallback) || { id: 'daily-life' }).id;
-    out.why = own.length && own.every(id => sessionsOf(id) < n) ? 'ends' : 'unwritten';
+    const isLife = id => { const t = topicById(cat, id); return !!t && t.kind === 'life' && !t.fallback; };
+    /* From unit 3 each session belongs to a strand (plan 3.2): topic sessions in the learner's interests, life
+       sessions in family when they have it; daily-life otherwise. */
+    const strand = strandOf(n);
+    const fits = id => !strand || (strand === 'life' ? isLife(id) || id === fb : !isLife(id));
+    const skinsAt = k => genFirst(user, own.filter(id => (k > SESSIONS || sessionsOf(id) >= k) && fits(id) && hasLesson(index, id, k)));
+    const out = { n, u: step.u, k: step.k, strand, finished: false, skins: skinsAt(n), fallback: null, why: null, others: [] };
+    if (strand && out.skins.length) {   // the topic of their latest class among these (tester round 2 #4)
+      const last = user.classes.slice().reverse().find(c => out.skins.includes(lessonParts(c.lesson).topic));
+      out.main = last ? lessonParts(last.lesson).topic : out.skins[0];
+    }
+    if (out.skins.length) return out;
+    out.why = strand ? (strand === 'life' || !own.some(id => !isLife(id) && id !== fb) ? 'life' : 'unwritten')
+      : own.length && own.every(id => sessionsOf(id) < n) ? 'ends' : 'unwritten';
     if (hasLesson(index, fb, n)) { out.fallback = fb; return out; }
     out.others = cat.topics.filter(t => !own.includes(t.id) && t.kind !== 'generic' && hasLesson(index, t.id, n)).map(t => t.id);
     return out;
@@ -601,6 +658,38 @@
       if (daysBetween(e[0], today) >= 7) e[3] = 1;
       e[1] = Math.min(e[1] * 2, 64); e[2] = addDays(today, e[1]);   // a hit doubles its gap
     } else { e[1] = 1; e[2] = today; }                              // a miss returns next time
+  }
+  /* Tu repaso (plan 3.1, day 3): the learner's own phrases, the due ones first (earliest due day first), then the
+     newest learned. Keys "lesson.p1"; the page keeps the first six it can show. Due ones of the last seven days and
+     older due ones take turns. */
+  function repasoKeys(user, today) {
+    // Due phrases of this week and older ones take turns, so the review mixes the new with the old.
+    const due0 = duePhrases(user, today), recent = due0.filter(k => daysBetween(user.ph[k][0], today) <= 7), old = due0.filter(k => !recent.includes(k));
+    const due = [];
+    for (let i = 0; i < Math.max(recent.length, old.length); i++) { if (old[i]) due.push(old[i]); if (recent[i]) due.push(recent[i]); }
+    const rest = Object.keys(user.ph).filter(k => !due.includes(k));
+    rest.sort((a, b) => (user.ph[a][0] < user.ph[b][0] ? 1 : user.ph[a][0] > user.ph[b][0] ? -1 : 0));
+    return due.concat(rest);
+  }
+  // The learner's lesson classes of a unit, in the order of the week.
+  const unitClasses = (user, u) => user.classes.filter(c => { const n = lessonParts(c.lesson).n; return n >= 1 && unitOf(n) === u && !CHECKPOINTS[n]; })
+    .sort((a, b) => lessonParts(a.lesson).n - lessonParts(b.lesson).n);
+  /* Tu minuto (plan 3.1, day 6): the core phrases of the week's classes in order, then older ones, newest first,
+     one per class. The page keeps the first twelve it can show. */
+  function minutoRefs(user, u) {
+    const refs = [], core = c => ['p1', 'p2', 'p3'].slice(0, Math.min(3, c.n || 3));
+    for (const c of unitClasses(user, u)) for (const p of core(c)) refs.push({ lesson: c.lesson, phrase: p });
+    for (const c of user.classes.slice().reverse()) {
+      const n = lessonParts(c.lesson).n;
+      if (n >= 1 && unitOf(n) < u && !CHECKPOINTS[n]) refs.push({ lesson: c.lesson, phrase: 'p1' });
+    }
+    return refs;
+  }
+  // The questions the week's classes asked, first q1 of each, then q2, then q3.
+  function unitQuestions(user, u) {
+    const cs = unitClasses(user, u), out = [];
+    for (const q of ['q1', 'q2', 'q3']) for (const c of cs) out.push({ lesson: c.lesson, question: q });
+    return out;
   }
   const duePhrases = (user, today) => Object.keys(user.ph).filter(k => user.ph[k][2] <= today)
     .sort((a, b) => (user.ph[a][2] < user.ph[b][2] ? -1 : user.ph[a][2] > user.ph[b][2] ? 1 : 0));
@@ -701,6 +790,8 @@
     aboutFacts, notAName, SKIPPED, isSkipped, effective, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
     phraseKeywords, sayForSpanishVoice, buildHandoff, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
+    UNIT_FROM, LAST_UNIT, UNIT_NAMES, UNIT_GOALS, UNIT_MOMENTS, unitOf, strandOf, builtId, builtOf, unitSteps, whereOf, classWhere, unitWritten,
+    repasoKeys, unitClasses, minutoRefs, unitQuestions,
     lessonParts, doneSessions, hasLesson, topicById, ownTopics, myTopics, petGone, likedAnimals, planNext, genFirst, mergeGenerated, genReport, otraVuelta, weekDays, newestMilestone,
     weekLine, addLog, phraseKey, learn, recallResult, duePhrases, recalled7, bytes, fitProfile,
     ANIMALS, AVATAR_SLOTS, KEEPSAKES, lostAnimal, animalsFor, animalById, avatarFile, livedAt, keepsakesOf, wornItems, avatarLayers, avatarLabel, cleanAvatar };
