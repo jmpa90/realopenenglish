@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "id": "cars-1",
+  "topic": "cars",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Los autos, las motos y yo",
+  "goal_es": "Vas a poder decir en inglés qué te gusta, cuál es tu marca favorita, si tienes auto o moto y qué haces los fines de semana.",
+  "slots": [
+    {"id": "kind", "type": "choice", "ask_es": "¿Qué te gusta más?", "options": [
+      {"en": "cars", "es": "los autos", "say": "kars"},
+      {"en": "motorcycles", "es": "las motos", "say": "MOU-ter-sai-kols"},
+      {"en": "classic cars", "es": "los autos clásicos", "say": "KLA-sik kars"},
+      {"en": "sports cars", "es": "los autos deportivos", "say": "sports kars"},
+      {"en": "trucks", "es": "las camionetas", "say": "traks"},
+      {"en": "race cars", "es": "los autos de carrera", "say": "reis kars"}
+    ]},
+    {"id": "brand", "type": "choice", "ask_es": "¿Cuál es tu marca favorita?", "other": true, "options": [
+      {"en": "Toyota", "es": "Toyota", "say": "toi-OU-ta"},
+      {"en": "Ford", "es": "Ford", "say": "ford"},
+      {"en": "Chevrolet", "es": "Chevrolet", "say": "she-vro-LEI"},
+      {"en": "BMW", "es": "BMW", "say": "bi-em-DA-bol-iu"},
+      {"en": "Porsche", "es": "Porsche", "say": "POR-sha"},
+      {"en": "Subaru", "es": "Subaru", "say": "SU-ba-ru"},
+      {"en": "Honda", "es": "Honda", "say": "JAN-da"},
+      {"en": "Yamaha", "es": "Yamaha", "say": "IA-ma-ja"}
+    ]},
+    {"id": "own", "type": "choice", "ask_es": "¿Tienes auto o moto?", "options": [
+      {"en": "have a car", "es": "tengo un auto", "say": "jav a kar"},
+      {"en": "have a motorcycle", "es": "tengo una moto", "say": "jav a MOU-ter-sai-kol"},
+      {"en": "have a truck", "es": "tengo una camioneta", "say": "jav a trak"},
+      {"en": "share a car", "es": "comparto un auto", "say": "sher a kar"},
+      {"en": "want a car", "es": "quiero un auto", "say": "uant a kar"},
+      {"en": "want a motorcycle", "es": "quiero una moto", "say": "uant a MOU-ter-sai-kol"}
+    ]},
+    {"id": "hobby", "type": "choice", "ask_es": "¿Qué haces los fines de semana?", "options": [
+      {"en": "drive", "es": "manejo", "say": "draiv"},
+      {"en": "ride my motorcycle", "es": "ando en moto", "say": "raid mai MOU-ter-sai-kol"},
+      {"en": "wash my car", "es": "lavo mi auto", "say": "uash mai kar"},
+      {"en": "work on cars", "es": "arreglo autos", "say": "uerk on kars"},
+      {"en": "watch car videos", "es": "veo videos de autos", "say": "uach kar VI-di-ous"},
+      {"en": "watch races", "es": "veo carreras", "say": "uach REI-sis"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like {kind}.", "es": "Me gustan {kind}.", "say": "ai laik {kind}"},
+    {"id": "p2", "en": "My favorite brand is {brand}.", "es": "Mi marca favorita es {brand}.", "say": "mai FEI-vrit brand is {brand}"},
+    {"id": "p3", "en": "I {own}.", "es": "{own}.", "say": "ai {own}"},
+    {"id": "p4", "en": "I {hobby} on weekends.", "es": "{hobby} los fines de semana.", "say": "ai {hobby} on UIIK-ends"},
+    {"id": "p5", "en": "I'm a fan of {brand}.", "es": "Soy fanático/a de {brand}.", "say": "aim a fan ov {brand}"}
+  ],
+  "words": [
+    {"en": "I like", "es": "me gusta, me gustan", "say": "ai laik"},
+    {"en": "my favorite", "es": "mi favorito, mi favorita", "say": "mai FEI-vrit", "note_es": "Se aprende como un bloque: my favorite brand, my favorite car."},
+    {"en": "brand", "es": "marca", "say": "brand"},
+    {"en": "is", "es": "es", "say": "is"},
+    {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
+    {"en": "a fan", "es": "fanático, fanática", "say": "a fan"},
+    {"en": "of", "es": "de", "say": "ov", "note_es": "Termina con sonido de v suave, no de f."}
+  ],
+  "tip": {
+    "id": "i-like",
+    "title_es": "I like: primero la persona",
+    "text_es": "En español decimos «Me gustan los autos»: la frase parte por lo que gusta. En inglés el orden es otro: primero la persona, I; después like, y al final lo que te gusta: «I like cars». No lleva «me» ni «the», y es igual para una cosa o para varias.",
+    "phrases": ["p1"]
+  },
+  "sound": {
+    "id": "silent-e",
+    "title_es": "La e del final no suena",
+    "text_es": "En muchas palabras en inglés la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Have no es «ja-ve»: es «jav». Y favorite termina en t: «FEI-vrit».",
+    "words": [{"en": "like", "say": "laik"}, {"en": "have", "say": "jav"}, {"en": "favorite", "say": "FEI-vrit"}]
+  },
+  "hunt": [
+    {"en": "cars", "es": "autos", "say": "kars"},
+    {"en": "brand", "es": "marca", "say": "brand"},
+    {"en": "test drive", "es": "prueba de manejo", "say": "test draiv", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "favorite", "options": ["favorite", "weekends", "fan"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "fan", "options": ["fan", "brand", "like"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you like cars?", "es": "¿Te gustan los autos?", "say": "du iu laik kars", "answer": "p1", "keywords": ["like"]},
+    {"id": "q2", "en": "What's your favorite brand?", "es": "¿Cuál es tu marca favorita?", "say": "uats ior FEI-vrit brand", "answer": "p2", "keywords": ["favorite", "brand"]},
+    {"id": "q3", "en": "What do you do on weekends?", "es": "¿Qué haces los fines de semana?", "say": "uat du iu du on UIIK-ends", "answer": "p4", "keywords": ["weekends"]}
+  ]
+}

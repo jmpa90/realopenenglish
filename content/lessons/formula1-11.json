@@ -1,0 +1,84 @@
+{
+  "format": 2,
+  "id": "formula1-11",
+  "topic": "formula1",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La próxima carrera",
+  "goal_es": "Vas a poder decir cuándo es la próxima carrera, dónde y con quién la vas a ver, y que un día vas a ir a una carrera.",
+  "slots": [
+    {"id": "spot", "type": "choice", "ask_es": "¿Dónde ves la carrera normalmente?", "options": [
+      {"en": "at home", "es": "en casa", "say": "at joum"},
+      {"en": "on my phone", "es": "en el celular", "say": "on mai foun"},
+      {"en": "on my computer", "es": "en el computador", "say": "on mai kom-PIU-ter"},
+      {"en": "at a bar", "es": "en un bar", "say": "at a bar"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"}
+    ]},
+    {"id": "who", "type": "choice", "ask_es": "¿Con quién las ves?", "options": [
+      {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
+      {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
+      {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
+      {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
+      {"en": "alone", "es": "solo/a", "say": "a-LOUN"}
+    ]},
+    {"id": "soon", "type": "choice", "ask_es": "¿Cuándo es la próxima carrera?", "options": [
+      {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+      {"en": "this Sunday", "es": "este domingo", "say": "dis SAN-dei"},
+      {"en": "next weekend", "es": "el próximo fin de semana", "say": "nekst UIIK-end"},
+      {"en": "in two weeks", "es": "en dos semanas", "say": "in tu uiiks"},
+      {"en": "this month", "es": "este mes", "say": "dis manz"},
+      {"en": "next month", "es": "el próximo mes", "say": "nekst manz"},
+      {"en": "next year", "es": "el próximo año", "say": "nekst iir"}
+    ]},
+    {"id": "buddy", "type": "name", "ask_es": "¿Con quién hablas de las carreras?", "placeholder_es": "Escribe su nombre", "max": 15}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to watch the race {spot}.", "es": "Voy a ver la carrera {spot}.", "say": "aim GOU-ing tu uach de reis {spot}"},
+    {"id": "p2", "en": "I'm going to watch it {who}.", "es": "La voy a ver {who}.", "say": "aim GOU-ing tu uach it {who}"},
+    {"id": "p3", "en": "The next race is {soon}.", "es": "La próxima carrera es {soon}.", "say": "de nekst reis is {soon}"},
+    {"id": "p4", "en": "I'm going to go to a race one day.", "es": "Un día voy a ir a una carrera.", "say": "aim GOU-ing tu gou tu a reis uan dei"},
+    {"id": "p5", "en": "I'm going to talk about it with {buddy}.", "es": "Voy a hablar de la carrera con {buddy}.", "say": "aim GOU-ing tu tok a-BAUT it uiz {buddy}"}
+  ],
+  "words": [
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am."},
+    {"en": "going to", "es": "ir a (hacer algo)", "say": "GOU-ing tu", "note_es": "Con I'm adelante: I'm going to watch es «voy a ver»."},
+    {"en": "next", "es": "próximo, próxima", "say": "nekst"},
+    {"en": "one day", "es": "un día, algún día", "say": "uan dei"}
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "I'm going to: lo que vas a hacer",
+    "text_es": "Para hablar de planes, en español decimos «Voy a ver». En inglés es «I'm going to watch»: primero I'm, después going to y al final la acción en su forma simple. No puede faltar el I'm: «I going to watch» queda incompleto. Todo junto suena «aim GOU-ing tu».",
+    "phrases": ["p1", "p2"]
+  },
+  "sound": {
+    "id": "ng",
+    "title_es": "Going termina en ng, sin g fuerte",
+    "text_es": "En going la g del final no se dice aparte. No es «goin-g» ni «goin-ga». La lengua sube atrás, el aire sale por la nariz y ahí termina, como la n de «tengo» justo antes de la g: «GOU-ing».",
+    "words": [{"en": "going", "say": "GOU-ing"}]
+  },
+  "hunt": [
+    {"en": "going to", "es": "voy a, va a, vamos a…", "say": "GOU-ing tu"},
+    {"en": "race day", "es": "día de carrera", "say": "reis dei"},
+    {"en": "next", "es": "próximo, siguiente", "say": "nekst"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "next", "options": ["next", "going", "day"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "talk", "options": ["talk", "race", "next"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where are you going to watch it?", "es": "¿Dónde la vas a ver?", "say": "uer ar iu GOU-ing tu uach it", "answer": "p1", "keywords": ["going", "watch", "race"]},
+    {"id": "q2", "en": "Are you going to watch it alone?", "es": "¿La vas a ver solo/a?", "say": "ar iu GOU-ing tu uach it a-LOUN", "answer": "p2", "keywords": ["going", "watch"]},
+    {"id": "q3", "en": "When is the next race?", "es": "¿Cuándo es la próxima carrera?", "say": "uen is de nekst reis", "answer": "p3", "keywords": ["next", "race"]}
+  ],
+  "review": [
+    {"lesson": "formula1-7", "phrase": "p1"},
+    {"lesson": "formula1-9", "phrase": "p1"},
+    {"lesson": "formula1-3", "phrase": "p1"}
+  ]
+}

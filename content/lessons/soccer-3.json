@@ -1,0 +1,77 @@
+{
+  "format": 2,
+  "id": "soccer-3",
+  "topic": "soccer",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Hablemos de fútbol",
+  "goal_es": "Vas a poder decir a qué equipo quieres ver jugar y si sabes jugar, y preguntarle a otra persona si le gusta el fútbol y cuál es su equipo.",
+  "slots": [
+    {"id": "team", "type": "choice", "ask_es": "¿Cuál es tu equipo favorito?", "other": true, "options": [
+      {"en": "Colo-Colo", "es": "Colo-Colo", "say": "ko-lo-KO-lo"},
+      {"en": "Universidad de Chile", "es": "Universidad de Chile", "say": "u-ni-ver-si-DAD de CHI-li"},
+      {"en": "Chile", "es": "Chile", "say": "CHI-li"},
+      {"en": "Real Madrid", "es": "Real Madrid", "say": "rei-AL ma-DRID"},
+      {"en": "Barcelona", "es": "Barcelona", "say": "bar-se-LOU-na"},
+      {"en": "Manchester City", "es": "Manchester City", "say": "MAN-ches-ter SI-ti"},
+      {"en": "Liverpool", "es": "Liverpool", "say": "LI-ver-pul"},
+      {"en": "Inter Miami", "es": "Inter Miami", "say": "IN-ter mai-A-mi"}
+    ]},
+    {"id": "able", "type": "choice", "ask_es": "¿Sabes jugar fútbol?", "options": [
+      {"en": "can", "es": "sé", "say": "kan"},
+      {"en": "can't", "es": "no sé", "say": "kant"}
+    ]},
+    {"id": "player", "type": "name", "ask_es": "¿Qué futbolista te gusta más?", "placeholder_es": "Escribe su nombre"}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to see {team} play.", "es": "Quiero ver jugar a {team}.", "say": "ai uant tu sii {team} plei"},
+    {"id": "p2", "en": "I {able} play soccer.", "es": "{able} jugar fútbol.", "say": "ai {able} plei SA-ker"},
+    {"id": "p3", "en": "I can't play like {player}.", "es": "No puedo jugar como {player}.", "say": "ai kant plei laik {player}"},
+    {"id": "p4", "en": "Do you like soccer?", "es": "¿Te gusta el fútbol?", "say": "du iu laik SA-ker"},
+    {"id": "p5", "en": "What's your favorite team?", "es": "¿Cuál es tu equipo favorito?", "say": "uats ior FEI-vrit tiim"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero", "say": "ai uant tu", "note_es": "Después va la acción: I want to see."},
+    {"en": "see", "es": "ver", "say": "sii", "note_es": "See es ver algo en persona. Watch es mirarlo completo, casi siempre en pantalla."},
+    {"en": "play", "es": "jugar", "say": "plei", "note_es": "En play like, la palabra like significa «como», no «me gusta»."},
+    {"en": "I can't", "es": "no puedo, no sé", "say": "ai kant"},
+    {"en": "Do you", "es": "así empieza una pregunta para ti", "say": "du iu"},
+    {"en": "What's your", "es": "¿cuál es tu…?", "say": "uats ior", "note_es": "What's es la forma corta de What is."}
+  ],
+  "tip": {
+    "id": "can",
+    "title_es": "I can y I can't, directo a la acción",
+    "text_es": "Para decir lo que sabes o puedes hacer se usa I can, y para lo que no, I can't, seguidos de la acción: «I can play», «I can't play». No llevan to. Compara con querer, que sí lo lleva: «I want to see». En español a veces es «sé» y a veces «puedo»; en inglés siempre es can.",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La t de can't marca la diferencia",
+    "text_es": "Can y can't se parecen mucho, y la diferencia está al final: can't termina en t, «kant». En inglés las consonantes del final se dicen, aunque sea suave. Lo mismo pasa con want: «uant». Si no dices esa t, se entiende lo contrario.",
+    "words": [{"en": "can't", "say": "kant"}, {"en": "want", "say": "uant"}]
+  },
+  "hunt": [
+    {"en": "play", "es": "jugar", "say": "plei"},
+    {"en": "team", "es": "equipo", "say": "tiim"},
+    {"en": "match day", "es": "día de partido", "say": "mach dei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "see", "options": ["see", "soccer", "team"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What team do you want to see?", "es": "¿A qué equipo quieres ver?", "say": "uat tiim du iu uant tu sii", "answer": "p1", "keywords": ["want", "see", "play"]},
+    {"id": "q2", "en": "Can you play soccer?", "es": "¿Sabes jugar fútbol?", "say": "kan iu plei SA-ker", "answer": "p2", "keywords": ["play", "soccer"]},
+    {"id": "q3", "en": "Can you play like {player}?", "es": "¿Puedes jugar como {player}?", "say": "kan iu plei laik {player}", "answer": "p3", "keywords": ["can't", "play"]}
+  ],
+  "review": [
+    {"lesson": "soccer-2", "phrase": "p1"},
+    {"lesson": "soccer-1", "phrase": "p2"},
+    {"lesson": "soccer-1", "phrase": "p3"}
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "id": "formula1-7",
+  "topic": "formula1",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuándo veo la carrera",
+  "goal_es": "Vas a poder decir cuándo hay carrera, qué día y a qué hora la ves, cuántas carreras ves al año, y preguntar cuándo es la carrera.",
+  "slots": [
+    {"id": "soon", "type": "choice", "ask_es": "¿Cuándo es la próxima carrera?", "options": [
+      {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+      {"en": "this Sunday", "es": "este domingo", "say": "dis SAN-dei"},
+      {"en": "next weekend", "es": "el próximo fin de semana", "say": "nekst UIIK-end"},
+      {"en": "in two weeks", "es": "en dos semanas", "say": "in tu uiiks"},
+      {"en": "this month", "es": "este mes", "say": "dis manz"},
+      {"en": "next month", "es": "el próximo mes", "say": "nekst manz"},
+      {"en": "next year", "es": "el próximo año", "say": "nekst iir"}
+    ]},
+    {"id": "day", "type": "choice", "ask_es": "¿Qué día ves la carrera?", "options": [
+      {"en": "Sundays", "es": "los domingos", "say": "SAN-deis"},
+      {"en": "Saturdays", "es": "los sábados", "say": "SA-ter-deis"},
+      {"en": "Mondays", "es": "los lunes", "say": "MAN-deis"}
+    ]},
+    {"id": "hour", "type": "choice", "ask_es": "¿A qué hora la ves normalmente?", "options": [
+      {"en": "7", "es": "7", "say": "SE-ven"},
+      {"en": "8", "es": "8", "say": "eit"},
+      {"en": "9", "es": "9", "say": "nain"},
+      {"en": "10", "es": "10", "say": "ten"},
+      {"en": "11", "es": "11", "say": "i-LE-ven"},
+      {"en": "12", "es": "12", "say": "tuelv"}
+    ]},
+    {"id": "count", "type": "choice", "ask_es": "¿Cuántas carreras ves al año, más o menos?", "options": [
+      {"en": "5", "es": "5", "say": "faiv"},
+      {"en": "10", "es": "10", "say": "ten"},
+      {"en": "15", "es": "15", "say": "fif-TIIN"},
+      {"en": "20", "es": "20", "say": "TUEN-ti"},
+      {"en": "more than 20", "es": "más de 20", "say": "mor dan TUEN-ti"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "There's a race {soon}.", "es": "Hay una carrera {soon}.", "say": "ders a reis {soon}"},
+    {"id": "p2", "en": "I watch the race on {day}.", "es": "Veo la carrera {day}.", "say": "ai uach de reis on {day}"},
+    {"id": "p3", "en": "I usually watch at {hour}.", "es": "Normalmente la veo a las {hour}.", "say": "ai IU-yu-a-li uach at {hour}"},
+    {"id": "p4", "en": "I watch {count} races a year.", "es": "Veo {count} carreras al año.", "say": "ai uach {count} REI-sis a iir"},
+    {"id": "p5", "en": "When is the race?", "es": "¿Cuándo es la carrera?", "say": "uen is de reis"}
+  ],
+  "words": [
+    {"en": "There's", "es": "hay", "say": "ders", "note_es": "Es la forma corta de There is. Se usa cuando hay una sola cosa."},
+    {"en": "on", "es": "va antes del día: on Sundays", "say": "on"},
+    {"en": "usually", "es": "normalmente, casi siempre", "say": "IU-yu-a-li", "note_es": "Va antes de la acción: I usually watch."},
+    {"en": "at", "es": "a (va antes de la hora)", "say": "at"},
+    {"en": "a year", "es": "al año", "say": "a iir"},
+    {"en": "When", "es": "cuándo", "say": "uen"}
+  ],
+  "tip": {
+    "id": "time-at-on",
+    "title_es": "On con el día, at con la hora",
+    "text_es": "En español decimos «los domingos» y «a las 9». En inglés cada uno lleva su palabra: on antes del día y at antes de la hora. «I watch the race on Sundays», «I usually watch at 9». Si dices las dos cosas, primero va el día y después la hora: «on Sundays at 9».",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "th-d",
+    "title_es": "La th de There's, the y this",
+    "text_es": "La th de There's, the y this se parece a la d de «nada»: suave, con la punta de la lengua apenas entre los dientes. There's se dice «ders» y this se dice «dis». No es una t, ni una d fuerte como la de «dos».",
+    "words": [{"en": "There's", "say": "ders"}, {"en": "the", "say": "de"}, {"en": "this", "say": "dis"}]
+  },
+  "hunt": [
+    {"en": "race weekend", "es": "fin de semana de carrera", "say": "reis UIIK-end"},
+    {"en": "next race", "es": "la próxima carrera", "say": "nekst reis"},
+    {"en": "Sunday", "es": "domingo", "say": "SAN-dei"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "on", "options": ["on", "when", "year"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "when", "options": ["when", "there's", "usually"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Is there a race this weekend?", "es": "¿Hay carrera este fin de semana?", "say": "is der a reis dis UIIK-end", "answer": "p1", "keywords": ["there's", "race"]},
+    {"id": "q2", "en": "When do you watch the race?", "es": "¿Cuándo ves la carrera?", "say": "uen du iu uach de reis", "answer": "p2", "keywords": ["watch", "on"]},
+    {"id": "q3", "en": "How many races do you watch?", "es": "¿Cuántas carreras ves?", "say": "jau ME-ni REI-sis du iu uach", "answer": "p4", "keywords": ["races", "year"]}
+  ],
+  "review": [
+    {"lesson": "formula1-5", "phrase": "p1"},
+    {"lesson": "formula1-2", "phrase": "p1"},
+    {"lesson": "formula1-3", "phrase": "p1"}
+  ]
+}

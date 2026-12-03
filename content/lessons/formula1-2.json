@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "id": "formula1-2",
+  "topic": "formula1",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que veo y lo que no",
+  "goal_es": "Vas a poder decir cada cuánto ves la carrera, qué no ves, cómo es una carrera para ti y dónde la ves.",
+  "slots": [
+    {"id": "often", "type": "choice", "ask_es": "¿Cada cuánto ves la carrera?", "options": [
+      {"en": "always", "es": "siempre", "say": "OL-ueis"},
+      {"en": "usually", "es": "casi siempre", "say": "IU-yu-a-li"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}
+    ]},
+    {"id": "skip", "type": "choice", "ask_es": "¿Qué es lo que casi nunca ves?", "options": [
+      {"en": "practice", "es": "las prácticas libres", "say": "PRAK-tis"},
+      {"en": "qualifying", "es": "la clasificación", "say": "KUA-li-fai-ing"},
+      {"en": "the sprint", "es": "el sprint", "say": "de sprint"},
+      {"en": "the interviews", "es": "las entrevistas", "say": "de IN-ter-vius"},
+      {"en": "the podium", "es": "el podio", "say": "de POU-di-am"},
+      {"en": "Formula 2", "es": "la Fórmula 2", "say": "FOR-miu-la tu"}
+    ]},
+    {"id": "quality", "type": "choice", "ask_es": "¿Cómo es una carrera para ti?", "options": [
+      {"en": "exciting", "es": "emocionante", "say": "ik-SAI-ting"},
+      {"en": "fun", "es": "entretenida", "say": "fan"},
+      {"en": "fast", "es": "rápida", "say": "fast"},
+      {"en": "intense", "es": "intensa", "say": "in-TENS"},
+      {"en": "amazing", "es": "increíble", "say": "a-MEI-sing"}
+    ]},
+    {"id": "spot", "type": "choice", "ask_es": "¿Dónde ves la carrera normalmente?", "options": [
+      {"en": "at home", "es": "en casa", "say": "at joum"},
+      {"en": "on my phone", "es": "en el celular", "say": "on mai foun"},
+      {"en": "on my computer", "es": "en el computador", "say": "on mai kom-PIU-ter"},
+      {"en": "at a bar", "es": "en un bar", "say": "at a bar"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I {often} watch the race.", "es": "{often} veo la carrera.", "say": "ai {often} uach de reis"},
+    {"id": "p2", "en": "I don't watch {skip}.", "es": "No veo {skip}.", "say": "ai dount uach {skip}"},
+    {"id": "p3", "en": "It's {quality}.", "es": "Es {quality}.", "say": "its {quality}"},
+    {"id": "p4", "en": "I watch the race {spot}.", "es": "Veo la carrera {spot}.", "say": "ai uach de reis {spot}"},
+    {"id": "p5", "en": "I watch the race, but not {skip}.", "es": "Veo la carrera, pero no {skip}.", "say": "ai uach de reis bat nat {skip}"}
+  ],
+  "words": [
+    {"en": "the race", "es": "la carrera", "say": "de reis", "note_es": "The race es una sola: la de este fin de semana. The races son varias."},
+    {"en": "I don't", "es": "yo no…", "say": "ai dount", "note_es": "Es la forma corta de I do not. Va antes de la acción."},
+    {"en": "It's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de It is. Se usa para hablar de una cosa."},
+    {"en": "but", "es": "pero", "say": "bat"},
+    {"en": "not", "es": "no", "say": "nat", "note_es": "But not es «pero no»: the race, but not the podium."}
+  ],
+  "tip": {
+    "id": "dont",
+    "title_es": "Para decir que no: don't",
+    "text_es": "En español basta con poner «no»: «No veo las entrevistas». En inglés no se dice «I no watch». Antes de la acción va don't: «I don't watch the interviews». El resto de la frase queda igual que cuando dices que sí: «I watch», «I don't watch».",
+    "phrases": ["p2"]
+  },
+  "sound": {
+    "id": "r",
+    "title_es": "La r de race no vibra",
+    "text_es": "La r del inglés es suave. La lengua se va un poco hacia atrás, sin tocar nada y sin vibrar, y los labios se redondean. Race no parte con la r fuerte de «rápido»: escucha el audio lento y repite, «reis».",
+    "words": [{"en": "race", "say": "reis"}]
+  },
+  "hunt": [
+    {"en": "qualifying", "es": "la clasificación", "say": "KUA-li-fai-ing"},
+    {"en": "practice", "es": "las prácticas libres", "say": "PRAK-tis"},
+    {"en": "box box", "es": "a boxes: llaman al piloto a los pits", "say": "baks baks", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "race", "but"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "but", "options": ["but", "watch", "race"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you always watch the race?", "es": "¿Siempre ves la carrera?", "say": "du iu OL-ueis uach de reis", "answer": "p1", "keywords": ["watch", "race"]},
+    {"id": "q2", "en": "Is it boring?", "es": "¿Es aburrida?", "say": "is it BO-ring", "answer": "p3", "keywords": ["it's"]},
+    {"id": "q3", "en": "Where do you watch the race?", "es": "¿Dónde ves la carrera?", "say": "uer du iu uach de reis", "answer": "p4", "keywords": ["watch", "race"]}
+  ],
+  "review": [
+    {"lesson": "formula1-1", "phrase": "p2"},
+    {"lesson": "formula1-1", "phrase": "p4"}
+  ]
+}
