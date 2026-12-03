@@ -1,28 +1,112 @@
-# Design: three directions for the real build
+# Design: the proposal, and the three directions it came from
 
 Prepared on 3 Dec 2026 on branch `design/system`. Nothing here is wired to the product: `index.html`, `backend/`,
 `infra/` and the content are untouched. The working name in every mock-up is **Ya Entendí** (`yaentendi.cl`), the
 owner's option 1 for now; it lives in one place, `tools/common.py` (`NAME_FIRST`, `NAME_SECOND`, `DOMAIN`).
 
+There are two layers. **`r/` is the proposal**: one complete design, 40 views, redrawn after an independent
+review (`review.md`) to follow `docs/content-plan.md`, with the real text of `content/lessons/formula1-1.json`.
+**`a/`, `b/` and `c/` are the three original directions**, left exactly as first drawn so they can be compared;
+their lesson predates the content plan and is wrong in the ways the review lists.
+
 ## How to look at it
 
 | What | Where |
 |---|---|
-| One picture per direction (13 phone screens side by side) | `screens/overview-a.png`, `overview-b.png`, `overview-c.png` |
-| Review page with every mock-up and every screenshot, made for a phone | `index.html` (Spanish) |
-| The mock-ups themselves, plain HTML and CSS, no build step | `a/`, `b/`, `c/`: thirteen views each, plus `system.html` |
-| Palette, type, spacing, components and tone of voice of each direction | `a/system.html`, `b/system.html`, `c/system.html` |
-| The recommendation drawn as four views (A plus two borrowings) | `r/`, `screens/overview-r.png` |
-| Screenshots, 7 devices per view, plus the reader-settings renders | `screens/<a\|b\|c>/<view>--<device>.png` |
+| The proposal: the lesson, step by step, on a phone | `screens/overview-r-lesson.png` |
+| The proposal: all 40 views on a phone | `screens/overview-r.png` |
+| The proposal at "Letra muy grande" and "Más contraste"; on tablet and desktop | `screens/overview-r-settings.png`, `screens/overview-r-wide.png` |
+| One picture per original direction (13 phone screens) | `screens/overview-a.png`, `overview-b.png`, `overview-c.png` |
+| Review page that links every mock-up, made for a phone | `index.html` (Spanish) |
+| The mock-ups themselves, plain HTML and CSS, no build step | `r/` (40 views), `a/`, `b/`, `c/` (13 views each, plus `system.html`) |
+| The independent review, and my answer to each finding | `review.md`, and "Response to review" below |
 
-![A · Cuaderno](screens/overview-a.png)
-![B · Conversa](screens/overview-b.png)
-![C · Álbum](screens/overview-c.png)
+![The proposal: the lesson](screens/overview-r-lesson.png)
+![The proposal: every view](screens/overview-r.png)
+![The proposal: reader settings](screens/overview-r-settings.png)
+![The proposal: tablet and desktop](screens/overview-r-wide.png)
 
 To open the mock-ups locally: `cd design && python3 -m http.server 8000`, then `http://localhost:8000/`. They
 also open straight from the file system.
 
-## The three directions
+**The per-device screenshots are not in the repository.** They were 45 MB. Only the seven overview pictures
+are committed (about 4 MB); `node design/tools/shots.js --variants` writes the rest to `screens/` in about a
+minute. The first version's screenshots remain in the branch history; squash on merge to leave them behind.
+
+## The proposal (`r/`)
+
+Direction A as the base, because its whole form is a record of what the learner said and lived, plus
+interactions from the other two. Borrowed from B: the microphone docked in one fixed place, the learner's take
+kept as a voice note, yesterday's own recording opening the day, one button for the spoken class. Borrowed from
+C: the named empty slot for a moment that has not happened yet. It reuses A's stylesheet and adds about 180
+lines of its own (`r/styles.css`).
+
+### The lesson, as the content plan describes it
+
+Every English sentence, Spanish sentence and respelling in the lesson views is copied from `formula1-1.json`,
+filled with one learner's answers (Ferrari, Leclerc, on Sundays, with my family). Nothing was written for the
+mock-up.
+
+| Step (spec 2.3) | View | What it shows |
+|---|---|---|
+| Tu clase de hoy | `10-lesson-intro` | `title_es`, `goal_es`, "tres frases, unos seis minutos" |
+| Cuéntame de ti | `11-lesson-slots`, `12-lesson-slot-name` | One question per screen in Spanish, answered by tapping; the one typed name, with dictation |
+| Escucha y repite | `13-lesson-repeat`, `14-lesson-repeat-heard` | Spanish, then English, then "Así se lee" (the respelling); one button that plays slow and then normal, two that replay either; the words of the phrase; saying it aloud |
+| Fíjate | `15-lesson-notice` | The lesson's `tip` and `sound`, word for word |
+| Practica | `16-lesson-practice-gap`, `17-lesson-practice-order` | `fill_gap` on p2 with the file's three options; `order_words` on p2 |
+| Conversa | `18-lesson-talk` | The page asks `q2` aloud; the learner sees only the Spanish cue, with their phrase one tap away |
+| ¿Otra? | `19-lesson-more` | The core of three is a complete lesson; two more are offered, never assumed |
+| Ya puedes decir | `20-lesson-end` | The three phrases, one to say to someone today (moment 1), the word hunt "Esta semana, escucha: race, team, driver", "¿Mañana en qué momento?", one primary: "Listo por hoy" |
+| Recuerda (session 2) | `21-lesson-recall` | Spanish cue, say it, reveal, "Me acordé" or "Todavía no" |
+| Next home | `06-home-next` | Yesterday's own recording, then "¿Te pasó?" with one chip per hunt word; the first yes records milestone 2 |
+
+Recognition never grades: the take shows "Escuché: …" and a tick when it was understood; a miss is worded as
+the microphone's (`46-state-self-report`); "Lo dije en voz alta" is in the dock from the first second, and the
+lesson never waits for the microphone.
+
+### The dock has one primary action
+
+Before a take exists, the microphone is the only filled control; "Lo dije en voz alta" is an outlined button
+beside it, off the home-indicator edge. After a take, "Seguir" is the filled control and the microphone becomes
+an outline. Because the dock is the last thing on the screen, the microphone is on the first screen at every
+text size: the audit checks it (and every other screen's one primary) on the 375 x 667 phone at "Letra muy
+grande", at a 200% text size, at 320 px and in landscape. On the app pages the same rule is kept by docking the
+screen's primary button above the tabs below 1024 px.
+
+### The other rules of the plan
+
+- **Spoken class** (plan 6): offered from session 1, never required, secondary on the last screen; its own page
+  (`22-handoff`) lists the moves with the exact words to say ("hola profe", "quiero terminar", "dame mi nota").
+- **The note** (`23-tutor-note`): the plan's format, `Frases bien / Frases por repasar / No alcanzamos /
+  Comentario`. It is shown as "Tu profe te entendió 2 de 3 frases" plus the comment, and as "con profe" on that
+  class's diary entry. No English sentence appears in it. Without a note: two taps. A paste that cannot be read
+  has its own state (`50-state-paste-failed`).
+- **Avatar** (plan 10): the animal is chosen at the start (`04-animal`) or not at all (`47-state-no-avatar`).
+  Items are keepsakes of things already lived, each labelled with what it remembers (`30-avatar`). Nothing is
+  announced in advance, nothing is locked or grey, nothing is counted, and no avatar appears inside a lesson.
+  The animal has no name of its own, so it cannot be confused with the learner's pet.
+- **Moments** (plan 8): the eight, in the ladder's order, numbered, with a hint on the first four only
+  (`25-moments`). "Me pasó" offers the next two and "otra cosa"; one tap saves the date (`26-moment-capture`),
+  and dictating where it happened is offered afterwards and can be skipped (`27-moment-saved`).
+- **Progress** (plan 9): moments, the learner's phrases, an honest "not counted yet" for seven-day recall, the
+  week strip with no count and no streak, the recording that stays on the phone, and a sharing switch that is
+  off (`28-progress`, `31-profile`).
+- **Settings** (plan 4): the seven, plus contrast and motion, in `31-profile`.
+
+### States drawn
+
+Loading, error, offline, microphone permission about to be asked, permission denied, a browser that cannot
+recognise speech, two misses in a row, no avatar chosen, long strings in a lesson and on the home page, a note
+that cannot be read, the first-run home and the home of someone returning after weeks (`40` to `50`, `05`,
+`07`).
+
+### Tablet and desktop
+
+From 1024 px the lesson is two real columns (the phrase and its audio; the words, the take, the answer), the
+dock is right-aligned at reading width with keyboard hints (Space to speak, Enter to continue), and the app has
+the index at the side with a margin column. iPad portrait stays a centred reading column on purpose.
+
+## The three original directions
 
 They are three different ideas of what the site *is*, so they differ in structure, navigation and interaction,
 not only in colour. All three show the same learner, the same lesson and the same copy, so they can be compared.
@@ -219,7 +303,7 @@ ink; white is used only on ink.
 Sigamos." · "¡Lámina nueva! Esto vale más que cualquier número." · "La parte honesta: esta página y ChatGPT
 ayudan, pero no alcanzan solos."
 
-## Views (thirteen per direction)
+## Views of the original directions (thirteen each)
 
 `01-landing`, `02-calibration`, `03-about-you`, `04-home`, `05-lesson-listen`, `06-lesson-speak`,
 `07-lesson-end` (with the ChatGPT hand-off), `08-tutor-note`, `09-log` (daily log and milestones),
@@ -228,7 +312,10 @@ ayudan, pero no alcanzan solos."
 The mock learner is Carolina, 27, from Valparaíso, who likes cooking, on day 6 with two lessons done. The mock
 data had to pick values the product has not decided; these are illustrations, not decisions:
 
-- The hand-off appears after lesson 3. The debate papers say lesson 5 or 6, earlier for a returning learner.
+- The hand-off appears after lesson 3 in `a/`, `b/` and `c/`. That predates content plan section 6, which offers
+  it from session 1; the proposal follows the plan.
+- Their English ("favourite", "mum", "makes") is British and partly outside what the plan allows. The proposal
+  uses the lesson file's text instead.
 - Unlock rules follow `assets/avatars/manifest.json` at commit `67f2e64`, including the new lived-moment items.
   Streak rules are worded "7 días con inglés" because the habits paper rejects broken streaks; the manifest
   still says consecutive days. Somebody has to settle that.
@@ -305,10 +392,8 @@ There is no "senior mode": the defaults are the accommodation, as `docs/debate/t
 2. From B, the **fixed place for the microphone** (docked at the bottom during a speaking step), the learner's
    recording shown as a **voice note** they can replay, and the **single "copiar y abrir ChatGPT" button**.
 
-Four views of this blend are drawn in `r/` (speaking step, moments, recording a moment in three taps, lesson
-end with one hand-off button). They reuse A's stylesheet and add about sixty lines.
-
-![Recommendation](screens/overview-r.png)
+This blend is now drawn in full in `r/` (see "The proposal" above). After the review it takes one more thing
+from B: yesterday's own recording opens the day.
 
 Reasons, in order of weight:
 
@@ -325,25 +410,69 @@ C is the direction to choose instead if the first sessions with both users show 
 them back; it is the most appealing at a glance and the owner should expect to like its pictures most. B is the
 direction with the best single interactions and the highest build risk; I would not take it whole.
 
+## Response to review
+
+`review.md` is an independent review by a different model. It supports building on A with interactions from B
+and C, and lists corrections. The three original directions were left untouched, as asked, so findings about
+them are answered in the proposal, not in `a/`, `b/` or `c/`.
+
+| Finding | Answer |
+|---|---|
+| No direction draws the lesson the content plan describes (slots, "Escucha y repite", respelling, recall, core of three and "¿Otra?", word hunt, "¿Te pasó?") | **Fixed.** Views `10` to `21` and `06`, with the lesson file's own text. |
+| The tutor note is in the wrong format and invents a sentence with a third-person *-s* | **Fixed.** `23-tutor-note` uses the plan's four lines and shows "Tu profe te entendió 2 de 3 frases", the comment and "con profe". No English in it. |
+| "favourite" and "mum" contradict the American target; hand-off timing in the README predates plan 6 | **Fixed** in the proposal (lesson text) and in this README. The originals keep their wording and say so. |
+| Avatar: announced items, padlocked items, "23 de 56 láminas", avatar inside the lesson | **Fixed.** Keepsakes only, labelled with what they remember; no announcements, locks or counts; the voice note in the lesson has no avatar. |
+| Is Luna her pet or her avatar? Show a plain dog, not a crown | **Fixed.** The animal has no name; the mock learner has a plain quiltro. |
+| Microphone below the fold at "Letra muy grande" on an iPhone SE; "Seguir" docked instead | **Fixed.** The microphone is in the dock, and the audit fails any screen whose primary is not on the first screen at that size. |
+| Two equal primaries in the blend's dock; opt-out link on the home-indicator edge | **Fixed.** One filled control at a time; the opt-out is an outlined button inside the dock. |
+| A's home is 3.2 screens and "Me pasó" is on screen two | **Partly.** The primary is docked, so it is always on screen one; first-run home is 1.5 screens. The next-day home is still about 2.7 screens long, because the plan puts the recording, the hunt chips, the contact log and the week strip there. |
+| Thin tan chip outlines read as labels | **Fixed.** Controls in the proposal have a 2 px outline at 8:1 and a 2 px ledge. |
+| "Yo" adds a second tab row | **Fixed.** "Yo" is one page; the animal opens from a row at its top. |
+| Lesson end runs 3.5 screens with eight actions; the filled button is step 2 of 3 | **Fixed in hierarchy, not in length.** One primary ("Listo por hoy"); the spoken class is one secondary button that opens its own page. It is still about three screens: phrases, the sentence for today, the hunt, tomorrow's moment. |
+| Add B's home opener with yesterday's own recording | **Done**, with the line "guardada solo en este celular"; it appears only if the learner chose to record. |
+| Empty slots in the plan's order; "no tienen orden" contradicts the ladder | **Fixed.** Eight numbered rungs, hints on the first four. |
+| Capture in one tap, words optional | **Fixed.** `26`, `27`. |
+| The blend was never rendered at large text; remove the banner | **Fixed.** Every view at "Letra muy grande" and "Más contraste"; ten key views also at 200%, 320 px, landscape and desktop zoom. Banner removed. |
+| Missing: animal choice, no avatar, first-run and returning home, his setup, microphone permission and denial, unsupported recognition, offline, loading, error, failed paste, long strings, "Mis frases", privacy switch | **Drawn**, see "States drawn". His setup is the same views with "Letra muy grande" and self-report as the main button (`46`, `overview-r-settings.png`). |
+| B's lesson on desktop is a stretched phone; no keyboard shortcuts | **Answered in the proposal:** two-column lesson from 1024 px, right-aligned dock, Space and Enter hints. B itself is unchanged. |
+| C's stepper collapses at 200%; A breaks "suen / a"; B's header wraps; "Conver-sación" in C | **Not changed**: those are the frozen originals. The proposal's stepper carries its step name in words and passes the 200% render. |
+
+**Where I keep my position**
+
+- **No "día sin clase" card, checkpoints or "otra vuelta" yet.** The review lists them as missing. They need
+  lessons 2 to 6 to exist; drawing them now would mean inventing English. The returning-user home shows the
+  recall-first pattern they would use.
+- **The week strip has no "4 de 7".** My first version showed the count; the plan's ruling is a strip and no
+  streak, and I read that as no number.
+- **No audio button on "Así se lee".** Spec 3.4 offers a Spanish voice reading the respelling and calls it
+  untested by ear. The respelling is shown as text only until someone has listened to it on two phones.
+- **iPad portrait stays a centred reading column.** The review accepts it; a two-pane layout at 810 px would
+  squeeze the phrase card.
+- **Time hints on the first four moments are my wording.** The plan says they carry a hint and does not give
+  it. They are placeholders for whoever owns the moments.
+- **Which moment gives which keepsake is my guess** where the manifest (five ids) and the plan (eight) differ:
+  `caught_word` the vinyl record, `read_it` the light bulb. The plan says a moment without art still records.
+
 ## Weakest parts, and what I am unsure of
 
-- **A may be too quiet.** It has little delight in the first minute. The borrowings are meant to fix that, and
-  `r/` shows four views of the blend, but the other nine views were not redrawn and nobody has used it.
-- **Whether a 60-year-old man enjoys or resents the avatar** is unknown, in every direction. A keeps it at the
-  edge; C bets on it.
-- **B's chat form promises a conversation the site does not have.** The learner cannot type a question and get
-  an answer here; the tutor lives in their ChatGPT. A user may expect otherwise.
-- **C's lesson end and home are dense.** They pass every automated check and still look busy.
-- **Recording a moment is drawn once only**, in the recommended blend (`r/r3-capture.html`: say it in your own
-  words, where, when). Directions B and C show the "Me pasó" button and the saved moment, not the taps between.
-- **States are thin.** Loading, offline, empty first day, errors, the microphone permission prompt and denial,
-  and a returning learner after weeks away are not mocked. The four speaking states are on `system.html` only.
+- **The proposal is long in two places**: the next-day home and the lesson end, as said above. Their primary is
+  always visible, but an older user will scroll past things he does not need.
+- **At "Letra muy grande" on the smallest phone the bars are heavy.** Dock and tabs take about 40% of the
+  screen on the home page. The content scrolls behind them; nothing is hidden, but it is cramped.
+- **"Escucha y repite" shows a lot at once**: three versions of the phrase, three audio buttons, the word
+  list, and the dock. It follows the spec; whether a beginner reads the respelling or the English first is
+  unknown.
+- **`order_words` is drawn mid-way only**, with no finished or wrong state. No exercise shows a wrong answer.
+- **The respelling of the hunt word *race* ("reis") is derived** from "REI-sis" in the lesson; the lexicon has
+  no entry for the singular.
+- **Whether a 60-year-old man enjoys or resents the animal** is still unknown (plan test 4). The proposal keeps
+  it at the edge and works without one.
+- **"tú" or "usted"** is still open.
 - **No dark theme.** Only the high-contrast variant exists.
-- **Colour-blind simulation was not run.** The designs do not rely on colour, but nobody looked through a filter.
-- **No screen reader was used.** Roles and labels in the mock-ups are indicative.
-- **Phone landscape is the tightest case** for all three (sticky bars on a 390 px tall screen); it renders
-  without overflow but leaves little room. See the `iphone-landscape` renders.
-- **Desktop at 1920 px** is correct but not designed with care: the app is a centred 1440 px block.
+- **Colour-blind simulation was not run. No screen reader was used.** Roles and labels are indicative.
+- **Desktop at 1920 px** is a centred 1440 px block, correct and not designed with care.
+- In the originals: B's chat form promises a conversation the site does not have, and C's home and lesson end
+  are dense. Both are reasons they are not the base.
 
 ## What was verified, and what was not
 
@@ -351,12 +480,16 @@ direction with the best single interactions and the highest build risk; I would 
 iPhone SE 3rd gen (375 x 667), iPhone 16 Pro Max (440 x 763 visible), Galaxy A55 (480 x 1040), iPad 7th gen
 portrait (810 x 1080) and landscape (1080 x 810), and desktop at 1280 x 800 and 1920 x 1080. For five key views
 it also renders: Letra muy grande, Más contraste, a 200% text size, a 320 px wide screen, desktop at 200% zoom,
-iPad mini landscape (1024 px, exactly on a breakpoint) and a phone in landscape. That is 294 + 105 renders,
-plus 28 for the four recommended views.
+iPad mini landscape (1024 px, exactly on a breakpoint) and a phone in landscape: 294 + 105 renders for the
+three originals. The proposal gets every one of its 40 views on the seven devices and at "Letra muy grande"
+and "Más contraste", and ten key views at every stress case: 410 renders.
 
 Each render is audited in the page (results in `screens/audit.json`): content wider than the device, any element
 past the screen edge, any control under 48 x 48 px, any text under 16 px, any text whose contrast against its
-computed background is under AA, broken images and script errors. The last run reports **no findings**. The
+computed background is under AA, broken images and script errors. Since the review it also checks that each
+screen's one primary action (marked `data-must-see`) is on the first screen and not covered. The last run
+reports **no findings** on 809 renders. On the proposal that check first failed 27 times (home, the "¿Otra?"
+screen and five states at large text) and led to docking the primary button. The
 first runs did: a field pushing the page 61 px wide, a 43 px target, a link at 3.75:1 on mint, grids that would
 not shrink, week rows and audio controls that broke at 200% text. I also looked at contact sheets of the phone,
 tablet and desktop renders and moved the microphone above the fold on the small iPhone, fixed a tablet-landscape
@@ -438,14 +571,13 @@ needs a sticker that holds up at 80 px.
 ## Regenerating
 
 ```
-python3 design/tools/build.py          # writes a/, b/, c/ and r/ from the dir_*.py templates
-node design/tools/shots.js --variants  # renders and audits everything; add a b c or --only=04-home to narrow
-python3 design/tools/compress.py       # 256-colour PNGs, about a third of the size
-node design/tools/overview.js <dir>    # the three overview pictures
-python3 design/tools/make_index.py     # the review page
+python3 design/tools/build.py               # writes a/, b/, c/ and r/ from the dir_*.py templates
+node design/tools/shots.js --variants       # renders and audits everything; add a b c r or --only=<view> to narrow
+node design/tools/overview.js <dir> [set …] # overview pictures: a b c r r-lesson r-wide r-settings
+python3 design/tools/make_index.py          # the review page
 python3 design/tools/contrast.py       # contrast tables; fails on any pair under its minimum
 ```
 
-The generator exists only so the `<head>` and navigation are not typed thirty-nine times; the output is static
-and is what should be reviewed. The screenshots are about 45 MB; they can be dropped from the branch once a
-direction is chosen, since one command brings them back.
+The generator exists only so the `<head>` and navigation are not typed eighty times; the output is static and
+is what should be reviewed. `screens/a`, `b`, `c` and `r` are ignored by git; `screens/audit.json` and the
+overview pictures are kept.

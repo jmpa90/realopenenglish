@@ -1,0 +1,162 @@
+[
+ [
+  "01-landing",
+  "Portada"
+ ],
+ [
+  "03-about-you",
+  "Cuéntame de ti"
+ ],
+ [
+  "04-animal",
+  "Elegir un animal"
+ ],
+ [
+  "02-calibration",
+  "Tres ajustes"
+ ],
+ [
+  "05-home-first",
+  "Hoy: el primer día"
+ ],
+ [
+  "10-lesson-intro",
+  "Clase: tu clase de hoy"
+ ],
+ [
+  "11-lesson-slots",
+  "Clase: cuéntame de ti"
+ ],
+ [
+  "12-lesson-slot-name",
+  "Clase: el único nombre que se escribe"
+ ],
+ [
+  "13-lesson-repeat",
+  "Clase: escucha y repite"
+ ],
+ [
+  "14-lesson-repeat-heard",
+  "Clase: después de decirla"
+ ],
+ [
+  "15-lesson-notice",
+  "Clase: fíjate"
+ ],
+ [
+  "16-lesson-practice-gap",
+  "Clase: completa"
+ ],
+ [
+  "17-lesson-practice-order",
+  "Clase: ordena"
+ ],
+ [
+  "18-lesson-talk",
+  "Clase: conversa"
+ ],
+ [
+  "19-lesson-more",
+  "Clase: ¿otra?"
+ ],
+ [
+  "20-lesson-end",
+  "Clase: ya puedes decir"
+ ],
+ [
+  "22-handoff",
+  "Clase hablada con tu profe"
+ ],
+ [
+  "23-tutor-note",
+  "La nota de tu profe"
+ ],
+ [
+  "06-home-next",
+  "Hoy: el día siguiente"
+ ],
+ [
+  "21-lesson-recall",
+  "Clase 2: recuerda"
+ ],
+ [
+  "26-moment-capture",
+  "Me pasó: un toque"
+ ],
+ [
+  "27-moment-saved",
+  "Momento guardado"
+ ],
+ [
+  "25-moments",
+  "Los ocho momentos"
+ ],
+ [
+  "24-log",
+  "Mi diario"
+ ],
+ [
+  "28-progress",
+  "Mi avance"
+ ],
+ [
+  "29-phrases",
+  "Mis frases"
+ ],
+ [
+  "30-avatar",
+  "Mi animal y sus recuerdos"
+ ],
+ [
+  "31-profile",
+  "Yo"
+ ],
+ [
+  "07-home-return",
+  "Hoy: volver después de semanas"
+ ],
+ [
+  "40-state-loading",
+  "Estado: cargando"
+ ],
+ [
+  "41-state-error",
+  "Estado: error"
+ ],
+ [
+  "42-state-offline",
+  "Estado: sin conexión"
+ ],
+ [
+  "43-state-mic-ask",
+  "Estado: permiso del micrófono"
+ ],
+ [
+  "44-state-mic-denied",
+  "Estado: micrófono bloqueado"
+ ],
+ [
+  "45-state-no-recognition",
+  "Estado: navegador que no escucha"
+ ],
+ [
+  "46-state-self-report",
+  "Estado: el micrófono falló dos veces"
+ ],
+ [
+  "47-state-no-avatar",
+  "Estado: sin animal elegido"
+ ],
+ [
+  "48-state-long-strings",
+  "Estado: textos largos en la clase"
+ ],
+ [
+  "49-state-long-home",
+  "Estado: textos largos en Hoy"
+ ],
+ [
+  "50-state-paste-failed",
+  "Estado: la nota no se pudo leer"
+ ]
+]
