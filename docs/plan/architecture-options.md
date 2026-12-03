@@ -43,7 +43,7 @@ Two things follow before any framework is chosen, and hold for every option:
 | Next.js / React | 16.5.0 / 19.3.1 | 16.0 on 22 Oct 2025 | [npm](https://www.npmjs.com/package/next), [static exports](https://nextjs.org/docs/app/guides/static-exports) |
 | Lit | 3.3.3 (14 May 2026) | Slow-moving | [npm](https://www.npmjs.com/package/lit) |
 | Vite | 8.4.1 | Used by Astro 7 and SvelteKit 3 | [npm](https://www.npmjs.com/package/vite) |
-| TypeScript | 7.0.2 is `latest`; 6.0.3 is the last 6.x | Astro's checker, `svelte-check`, `@astrojs/svelte` and SvelteKit 3 declare support only up to TypeScript 6. **Pin 6.0.x**; installing the newest of everything fails | registry `peerDependencies` of [@astrojs/check](https://www.npmjs.com/package/@astrojs/check), [svelte-check](https://www.npmjs.com/package/svelte-check), [@sveltejs/kit](https://www.npmjs.com/package/@sveltejs/kit) |
+| TypeScript | 7.0.2 is `latest`; 6.0.3 is the last 6.x | Astro's checker, `svelte-check`, `@astrojs/svelte` and SvelteKit 3 declare support only up to TypeScript 6. **Pin 6.0.x**: installing 7 puts the checkers outside their supported range (npm warns) | registry `peerDependencies` of [@astrojs/check](https://www.npmjs.com/package/@astrojs/check), [svelte-check](https://www.npmjs.com/package/svelte-check), [@sveltejs/kit](https://www.npmjs.com/package/@sveltejs/kit) |
 | Playwright, Vitest | 1.65.2, 5.1.2 | Vitest has a browser mode with an official Svelte package | [Playwright](https://playwright.dev/docs/emulation), [Vitest browser mode](https://vitest.dev/guide/browser/) |
 | Lambda runtimes | `python3.13` (in use) supported to 30 Jun 2029; `nodejs24.x` to 30 Apr 2028; `nodejs26.x` to 30 Apr 2029 | Native response streaming is Node only; Python needs an adapter | [runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html), [streaming](https://docs.aws.amazon.com/lambda/latest/dg/configuration-response-streaming.html) |
 | Lambda Web Functions | New in October 2026: an HTTP server on Lambda, several requests per instance, native streaming | Node 24 and 26 supported; Python 3.15 in preview; "select regions", Ohio not confirmed | [announcement](https://aws.amazon.com/about-aws/whats-new/2026/10/aws-lambda-web-functions/), [runtimes](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-runtimes.html) |
@@ -56,6 +56,20 @@ Two things follow before any framework is chosen, and hold for every option:
 | CloudFront | Pay-as-you-go includes 1 TB and 10 million requests a month free. A separate "Free" flat-rate plan (US$0) exists with 1 million requests, 100 GB, at most 5 cache behaviours, no access logs, no custom response-header policies, and at most 3 such plans per account | The stack is on pay-as-you-go today | [flat-rate plans](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/flat-rate-pricing-plan.html), [FAQ](https://aws.amazon.com/cloudfront/faqs/) |
 | DynamoDB on demand | US$0.625 per million writes, US$0.125 per million reads; 25 GB stored free | At this scale, cents | [pricing](https://aws.amazon.com/dynamodb/pricing/) |
 | Chilean data law | Ley 21.719 now enters into force on 15 Oct 2027 (Ley 21.855, published 23 Nov 2026) | Design for it now; the voice is treated as sensitive data | [Garrigues](https://www.garrigues.com/es_ES/noticia/chile-aplaza-octubre-2027-entrada-vigencia-nueva-ley-proteccion-datos-personales-modifica), [Cuatrecasas](https://www.cuatrecasas.com/es/latam/propiedad-intelectual/art/ley-posterga-proteccion-datos-personales) |
+
+One thing was run, as a throwaway in a scratch directory and then deleted: Astro 7.4.14, Svelte 5.60.0,
+`@astrojs/svelte` 9.1.6 and TypeScript 6.0.3 on Node 22.23.5, reading the two real lesson files through a
+content collection with a schema, one page per lesson and one small Svelte island. Results:
+
+- The versions install together and the type check passes. A full build took under two seconds.
+- A page without an island contains no script at all. A page with one loads about 14 kB of compressed
+  JavaScript, of which 12.7 kB is Svelte's runtime, shared by every island.
+- A lesson file that breaks the schema (a title over 40 characters) fails the build with an error naming the
+  file and the field.
+- Building under a path prefix (`/_pr/12/`) rewrites links and script addresses, so previews under a prefix
+  work.
+
+This confirms the toolchain fits together. It says nothing about speech, phones or the real views.
 
 ## 3. The four options
 
@@ -464,7 +478,8 @@ Then, as files rather than pictures:
 
 ## 15. Not verified
 
-- Nothing was run: no option was prototyped, and no page was opened on a phone.
+- Only the throwaway build in section 2 was run. Options A, C and D were not built, no real view exists, and
+  no page was opened on a phone.
 - The learners' phones and browsers are unknown; every statement about speech on their devices is a guess.
 - Safari's storage rule comes from WebKit's 2020 post; whether current iPhones behave the same, and whether
   speech needs a tap on every page or only the first, was not tested.
