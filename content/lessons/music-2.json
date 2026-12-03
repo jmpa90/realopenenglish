@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "id": "music-2",
+  "topic": "music",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Dónde y cuándo escucho música",
+  "goal_es": "Vas a poder decir en inglés dónde escuchas música, cuándo no escuchas, cómo es tu música y a quién escuchas siempre.",
+  "slots": [
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde escuchas música?", "options": [
+      {"en": "at home", "es": "en mi casa", "say": "at joum"},
+      {"en": "in the car", "es": "en el auto", "say": "in de kar"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "on the bus", "es": "en el bus", "say": "on de bas"},
+      {"en": "on the subway", "es": "en el metro", "say": "on de SAB-uei"},
+      {"en": "at the gym", "es": "en el gimnasio", "say": "at de yim"}
+    ]},
+    {"id": "dontwhen", "type": "choice", "ask_es": "¿Cuándo no escuchas música?", "options": [
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "when I study", "es": "cuando estudio", "say": "uen ai STA-di"},
+      {"en": "when I read", "es": "cuando leo", "say": "uen ai riid"},
+      {"en": "when I drive", "es": "cuando manejo", "say": "uen ai draiv"}
+    ]},
+    {"id": "feel", "type": "choice", "ask_es": "¿Cómo es la música que escuchas?", "options": [
+      {"en": "happy", "es": "alegre", "say": "JA-pi"},
+      {"en": "calm", "es": "tranquila", "say": "kam"},
+      {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"},
+      {"en": "romantic", "es": "romántica", "say": "rou-MAN-tik"},
+      {"en": "sad", "es": "triste", "say": "sad"},
+      {"en": "loud", "es": "fuerte", "say": "laud"},
+      {"en": "dance", "es": "bailable", "say": "dans"}
+    ]},
+    {"id": "artist", "type": "name", "ask_es": "¿Quién es tu artista o banda favorita?", "placeholder_es": "Escribe el nombre"}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I listen to music {where}.", "es": "Escucho música {where}.", "say": "ai LI-sen tu MIU-sik {where}"},
+    {"id": "p2", "en": "I don't listen to music {dontwhen}.", "es": "No escucho música {dontwhen}.", "say": "ai dount LI-sen tu MIU-sik {dontwhen}"},
+    {"id": "p3", "en": "It's {feel} music.", "es": "Es música {feel}.", "say": "its {feel} MIU-sik"},
+    {"id": "p4", "en": "I always listen to {artist}.", "es": "Siempre escucho a {artist}.", "say": "ai OL-ueis LI-sen tu {artist}"},
+    {"id": "p5", "en": "I listen to music and I'm happy.", "es": "Escucho música y soy feliz.", "say": "ai LI-sen tu MIU-sik and aim JA-pi"}
+  ],
+  "words": [
+    {"en": "I don't", "es": "no (hago algo)", "say": "ai dount", "note_es": "Va antes de la acción: I don't listen, I don't sing."},
+    {"en": "it's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de it is."},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "and", "es": "y", "say": "and"},
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am."},
+    {"en": "happy", "es": "feliz, alegre", "say": "JA-pi"}
+  ],
+  "tip": {
+    "id": "dont",
+    "title_es": "Para decir que no: don't",
+    "text_es": "En español basta con poner «no» adelante: «No escucho música». En inglés se usa «don't» antes de la acción: «I don't listen to music at work». No se dice «I no listen». Don't es la forma corta de do not.",
+    "phrases": ["p2"]
+  },
+  "sound": {
+    "id": "h",
+    "title_es": "La h sí suena",
+    "text_es": "En español la h es muda. En inglés se dice, como una «j» muy suave, solo con aire: happy es «JA-pi» y home es «joum». No raspes la garganta: es apenas un soplo.",
+    "words": [{"en": "happy", "say": "JA-pi"}, {"en": "home", "say": "joum"}]
+  },
+  "hunt": [
+    {"en": "happy", "es": "feliz, alegre", "say": "JA-pi"},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "turn it up", "es": "súbele el volumen", "say": "tern it ap", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "it's", "and"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "happy", "options": ["happy", "music", "always"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where do you listen to music?", "es": "¿Dónde escuchas música?", "say": "uer du iu LI-sen tu MIU-sik", "answer": "p1", "keywords": ["listen", "music"]},
+    {"id": "q2", "en": "Is it happy music?", "es": "¿Es música alegre?", "say": "is it JA-pi MIU-sik", "answer": "p3", "keywords": ["music"]},
+    {"id": "q3", "en": "Who do you always listen to?", "es": "¿A quién escuchas siempre?", "say": "ju du iu OL-ueis LI-sen tu", "answer": "p4", "keywords": ["always", "listen"]}
+  ],
+  "review": [
+    {"lesson": "music-1", "phrase": "p1"},
+    {"lesson": "music-1", "phrase": "p2"}
+  ]
+}
