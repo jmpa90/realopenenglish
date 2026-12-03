@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Real Open English — inglés hecho para ti</title>
+<title>Tu Inglés — clases que tratan de ti</title>
 <style>
   :root {
     --ink: #17203a;
@@ -173,43 +173,78 @@
     .opts.two { grid-template-columns: 1fr; }
     .panel { padding: 18px; }
   }
+
+  /* v2: personal lesson */
+  textarea.field { min-height: 130px; resize: vertical; font-size: 17px; line-height: 1.5; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+  .chip { padding: 7px 13px; border-radius: 999px; background: var(--green-soft); color: #14523a; font-weight: 700; font-size: 14px; }
+  .chip.pick { background: var(--card); border: 1.5px solid var(--line); color: var(--ink); }
+  .chip.pick.sel { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+  .mic { background: var(--ink); color: #fff; }
+  .mic.live { background: var(--accent); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .65; } }
+  .lesson { max-width: 620px; margin: 0 auto; }
+  .lesson h3 { font-size: 24px; margin-bottom: 6px; }
+  .lesson p.sub { color: var(--ink-soft); margin: 0 0 20px; }
+  .lsteps { display: flex; gap: 6px; margin-bottom: 22px; }
+  .lsteps i { flex: 1; height: 6px; border-radius: 99px; background: var(--line); }
+  .lsteps i.on { background: var(--green); }
+  .frow { margin-bottom: 16px; }
+  .frow label { display: block; font-weight: 700; margin-bottom: 6px; }
+  .frow .field { font-size: 16px; padding: 12px 14px; }
+  .frow.inline { display: flex; gap: 12px; }
+  .frow.inline > div { flex: 1; }
+  select.field { appearance: auto; }
+  .sent { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 16px; margin-bottom: 10px; }
+  .sent .en { font-size: 19px; font-weight: 700; }
+  .sent .es { color: var(--ink-soft); font-size: 14px; }
+  .sent button.play { width: 40px; height: 40px; border-radius: 12px; background: var(--blue-soft); flex: none; font-size: 18px; }
+  .scaf { background: #fff8e6; border: 1.5px dashed #e9cf8b; border-radius: 14px; padding: 12px 16px; margin: 14px 0; font-weight: 700; }
+  .scaf small { display: block; font-weight: 600; color: #8a5a00; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .fb { margin: 12px 0; padding: 12px 16px; border-radius: 14px; font-weight: 600; }
+  .fb.ok { background: var(--green-soft); color: #14523a; }
+  .fb.soft { background: var(--blue-soft); color: #24388f; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .lnav { display: flex; justify-content: flex-end; margin-top: 22px; }
+  .gpt { margin-top: 20px; padding: 18px; border-radius: 16px; background: var(--ink); color: #fff; }
+  .gpt p { margin: 6px 0 14px; opacity: .85; font-size: 15px; }
+  .fact { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .fact small { color: var(--ink-soft); display: block; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="logo"><div class="logo-mark">RO</div> Real Open English</div>
+    <div class="logo"><div class="logo-mark">TI</div> Tu Inglés <span class="badge demo" style="margin-left:6px">nombre provisorio</span></div>
     <div id="topRight"><span class="badge demo">POC · demo</span></div>
   </header>
 
-  <!-- LANDING -->
   <main id="landing">
     <section class="hero">
       <div>
-        <span class="badge">Gratis · sin anuncios · con IA</span>
-        <h1 style="margin-top:16px">Inglés hecho <em>para ti</em>, no para todos.</h1>
-        <p class="lead">Cuéntanos qué te gusta y para qué quieres aprender. Cada clase, cada palabra y cada conversación se arma en torno a tu vida.</p>
+        <span class="badge">Gratis · sin anuncios · hablas desde el primer día</span>
+        <h1 style="margin-top:16px">Clases de inglés que tratan <em>de ti</em>.</h1>
+        <p class="lead">Cuéntanos de tu vida y de tu semana. Tu clase de hoy se arma con eso: el partido que viste, lo que cocinaste, tu trabajo. Y la practicas hablando.</p>
         <button class="btn btn-google" id="loginBtn">
-          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.2 13.6 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.500-4.800 7.200l7.500 5.800c4.400-4.100 7.100-10.100 7.100-17.500z"/><path fill="#FBBC05" d="M10.400 28.700c-.500-1.500-.800-3.100-.800-4.700s.300-3.200.800-4.700l-7.800-6.100C1 16.500 0 20.100 0 24s1 7.500 2.600 10.800l7.800-6.100z"/><path fill="#34A853" d="M24 48c6.200 0 11.500-2.100 15.300-5.600l-7.500-5.800c-2.100 1.400-4.800 2.300-7.800 2.300-6.400 0-11.800-4.100-13.600-9.800l-7.800 6.100C6.500 42.600 14.600 48 24 48z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.500 5.400 2.600 13.200l7.800 6.100C12.200 13.600 17.600 9.500 24 9.500z"/><path fill="#4285F4" d="M46.500 24.500c0-1.600-.100-3.100-.400-4.500H24v9h12.700c-.600 3-2.300 5.500-4.800 7.200l7.500 5.800c4.400-4.100 7.100-10.100 7.100-17.500z"/><path fill="#FBBC05" d="M10.400 28.700c-.5-1.500-.8-3.100-.8-4.700s.3-3.200.8-4.700l-7.800-6.100C1 16.500 0 20.100 0 24s1 7.500 2.600 10.800l7.800-6.100z"/><path fill="#34A853" d="M24 48c6.200 0 11.500-2.100 15.300-5.600l-7.500-5.800c-2.100 1.400-4.800 2.300-7.800 2.300-6.400 0-11.800-4.100-13.600-9.800l-7.800 6.100C6.500 42.600 14.600 48 24 48z"/></svg>
           Continuar con Google
         </button>
         <small>En esta demo el inicio de sesión es simulado: no se envía ningún dato.</small>
       </div>
       <div class="mock" aria-hidden="true">
-        <span class="badge">Tu tutor</span>
-        <div class="bubble ai">Hi! Yesterday you told me you love cooking. What did you make for dinner?<small>¿Qué preparaste para cenar?</small></div>
-        <div class="bubble me">I make pasta with tomato.</div>
-        <div class="bubble ai">Yum! Small fix: "I <b>made</b> pasta" — it's in the past. 👏</div>
+        <span class="badge">Tu clase de hoy</span>
+        <div class="bubble ai">Who played this week?<small>¿Quién jugó esta semana?</small></div>
+        <div class="bubble me">🎤 Real Madrid played against Liverpool.</div>
+        <div class="bubble ai">Great! And what was the result?</div>
       </div>
     </section>
     <section class="feats">
-      <div class="feat"><div class="ico">🎯</div><h3>Extremadamente personal</h3><p>Tu nivel, tus metas y tus intereses deciden qué aprendes hoy.</p></div>
-      <div class="feat"><div class="ico">🤖</div><h3>Tutor con IA</h3><p>Conversa, equivócate tranquilo y recibe correcciones amables al instante.</p></div>
-      <div class="feat"><div class="ico">⏱️</div><h3>A tu ritmo</h3><p>Sesiones cortas, sin horarios ni clases grupales que no te sirven.</p></div>
+      <div class="feat"><div class="ico">🎯</div><h3>Se trata de ti</h3><p>Nada de diálogos genéricos. Cada clase sale de tu vida y de lo que pasó en tu semana.</p></div>
+      <div class="feat"><div class="ico">🎤</div><h3>Hablas en cada clase</h3><p>Escuchas, repites y respondes en voz alta. Sin notas rojas ni vergüenza.</p></div>
+      <div class="feat"><div class="ico">🤖</div><h3>Sigue con tu ChatGPT</h3><p>Al terminar, continúa la conversación por voz con tu propio ChatGPT, que ya sabe de qué hablaste.</p></div>
     </section>
   </main>
 
-  <!-- ONBOARDING -->
   <main id="onboarding" class="hidden">
     <div class="onb">
       <div class="steps" id="steps"></div>
@@ -221,12 +256,11 @@
     </div>
   </main>
 
-  <!-- APP -->
   <main id="app" class="hidden">
     <div class="app-head">
       <div><h2 id="hello"></h2><p id="helloSub"></p></div>
       <div class="stats">
-        <div class="stat"><small>Racha</small>🔥 <span id="streak">1</span></div>
+        <div class="stat"><small>Clases</small>📚 <span id="nLessons">0</span></div>
         <div class="stat"><small>Puntos</small>⭐ <span id="xp">0</span></div>
       </div>
     </div>
@@ -236,282 +270,286 @@
 </div>
 
 <script>
-/* ---------- Content (in the real product this is generated by AI per learner) ---------- */
-const TOPICS = {
-  cocina:  { e: '🍳', name: 'Cocina', words: [
-    ['recipe', 'receta', 'This recipe is from my grandmother.', 'Esta receta es de mi abuela.'],
-    ['to chop', 'picar', 'Chop the onion very small.', 'Pica la cebolla bien chica.'],
-    ['oven', 'horno', 'Put the bread in the oven.', 'Pon el pan en el horno.'],
-    ['spoon', 'cuchara', 'I need a big spoon.', 'Necesito una cuchara grande.'],
-    ['to boil', 'hervir', 'Boil the water first.', 'Hierve el agua primero.'],
-    ['tasty', 'sabroso', 'This soup is really tasty!', '¡Esta sopa está muy sabrosa!']]},
-  viajes:  { e: '✈️', name: 'Viajes', words: [
-    ['luggage', 'equipaje', 'My luggage is very heavy.', 'Mi equipaje está muy pesado.'],
-    ['delay', 'retraso', 'The flight has a two-hour delay.', 'El vuelo tiene un retraso de dos horas.'],
-    ['to book', 'reservar', 'I want to book a room.', 'Quiero reservar una habitación.'],
-    ['customs', 'aduana', 'We have to go through customs.', 'Tenemos que pasar por la aduana.'],
-    ['boarding pass', 'tarjeta de embarque', 'Can I see your boarding pass?', '¿Puedo ver su tarjeta de embarque?'],
-    ['one-way ticket', 'pasaje de ida', 'I bought a one-way ticket.', 'Compré un pasaje de ida.']]},
-  musica:  { e: '🎸', name: 'Música', words: [
-    ['lyrics', 'letra (de canción)', 'I love the lyrics of this song.', 'Me encanta la letra de esta canción.'],
-    ['chorus', 'coro', 'Everybody sings the chorus.', 'Todos cantan el coro.'],
-    ['to hum', 'tararear', 'She hums while she works.', 'Ella tararea mientras trabaja.'],
-    ['tune', 'melodía', 'That tune is stuck in my head.', 'Esa melodía se me quedó pegada.'],
-    ['band', 'banda', 'My favorite band is on tour.', 'Mi banda favorita está de gira.'],
-    ['to play', 'tocar (un instrumento)', 'He plays the guitar.', 'Él toca la guitarra.']]},
-  futbol:  { e: '⚽', name: 'Fútbol', words: [
-    ['goalkeeper', 'arquero', 'The goalkeeper saved the penalty.', 'El arquero atajó el penal.'],
-    ['to score', 'anotar', 'He scored two goals.', 'Anotó dos goles.'],
-    ['draw', 'empate', 'The match ended in a draw.', 'El partido terminó en empate.'],
-    ['referee', 'árbitro', 'The referee showed a red card.', 'El árbitro mostró tarjeta roja.'],
-    ['extra time', 'alargue', 'They won in extra time.', 'Ganaron en el alargue.'],
-    ['teammate', 'compañero de equipo', 'He passed the ball to his teammate.', 'Le pasó la pelota a su compañero.']]},
-  series:  { e: '🎬', name: 'Series y películas', words: [
-    ['episode', 'capítulo', 'I watched three episodes last night.', 'Vi tres capítulos anoche.'],
-    ['plot', 'trama', 'The plot is hard to follow.', 'La trama es difícil de seguir.'],
-    ['character', 'personaje', 'She is my favorite character.', 'Ella es mi personaje favorito.'],
-    ['season', 'temporada', 'The new season starts in May.', 'La nueva temporada empieza en mayo.'],
-    ['ending', 'final', 'I did not like the ending.', 'No me gustó el final.'],
-    ['subtitles', 'subtítulos', 'I watch it with subtitles.', 'La veo con subtítulos.']]},
-  trabajo: { e: '💼', name: 'Trabajo', words: [
-    ['meeting', 'reunión', 'We have a meeting at ten.', 'Tenemos una reunión a las diez.'],
-    ['deadline', 'plazo', 'The deadline is on Friday.', 'El plazo es el viernes.'],
-    ['to schedule', 'agendar', 'Let\'s schedule a call.', 'Agendemos una llamada.'],
-    ['coworker', 'colega', 'My coworker helped me a lot.', 'Mi colega me ayudó mucho.'],
-    ['salary', 'sueldo', 'They offered a good salary.', 'Ofrecieron un buen sueldo.'],
-    ['to hire', 'contratar', 'They want to hire two people.', 'Quieren contratar a dos personas.']]},
-  familia: { e: '👨‍👩‍👧', name: 'Familia', words: [
-    ['father-in-law', 'suegro', 'My father-in-law tells great stories.', 'Mi suegro cuenta muy buenas historias.'],
-    ['grandchildren', 'nietos', 'She has four grandchildren.', 'Ella tiene cuatro nietos.'],
-    ['relative', 'pariente', 'A relative is visiting us.', 'Un pariente nos está visitando.'],
-    ['to get along', 'llevarse bien', 'We get along very well.', 'Nos llevamos muy bien.'],
-    ['to raise', 'criar', 'They raised three kids.', 'Criaron a tres hijos.'],
-    ['household', 'hogar', 'It is a big household.', 'Es un hogar grande.']]}
-};
-const LEVELS = [
-  ['cero', '🌱', 'Desde cero', 'Sé muy poco o nada'],
-  ['basico', '🚶', 'Básico', 'Entiendo frases simples'],
-  ['intermedio', '🏃', 'Intermedio', 'Me defiendo, pero me trabo'],
-  ['avanzado', '🚀', 'Avanzado', 'Quiero pulir y sonar natural']
-];
-const GOALS = {
-  viajar:    ['🧳', 'Viajar', 'Aeropuertos, hoteles, restaurantes'],
-  trabajo:   ['💼', 'Trabajo', 'Reuniones, correos, entrevistas'],
-  conversar: ['💬', 'Conversar', 'Hablar con gente sin miedo'],
-  disfrutar: ['🎧', 'Entender lo que me gusta', 'Series, música y juegos en inglés']
-};
-const SCENES = {
-  viajar: { title: 'En el aeropuerto', lines: [
-    ['Good morning! Where are you flying today?', 'Buenos días, ¿a dónde vuela hoy?', ['I am flying to New York.', 'To London, please.']],
-    ['Great. Do you have any luggage to check in?', '¿Tiene equipaje para despachar?', ['Yes, one suitcase.', 'No, only a backpack.']],
-    ['Perfect. Would you like a window or an aisle seat?', '¿Prefiere ventana o pasillo?', ['A window seat, please.', 'Aisle, please.']],
-    ['Here is your boarding pass. Have a nice flight!', 'Aquí está su tarjeta de embarque. ¡Buen vuelo!', ['Thank you very much!', 'Thanks, have a nice day!']]]},
-  trabajo: { title: 'Tu primera reunión', lines: [
-    ['Hi! Welcome to the team. Can you introduce yourself?', '¡Bienvenido al equipo! ¿Te puedes presentar?', ['Hi, my name is … and I work in …', 'Hello everyone, I am …']],
-    ['Nice to meet you. What are you working on this week?', '¿En qué estás trabajando esta semana?', ['I am working on a new project.', 'I am preparing a report.']],
-    ['Sounds good. When is the deadline?', '¿Cuándo es el plazo?', ['The deadline is on Friday.', 'It is next week.']],
-    ['Great. Let\'s schedule a call for tomorrow.', 'Agendemos una llamada para mañana.', ['Sure, what time works for you?', 'Perfect, see you tomorrow.']]]},
-  conversar: { title: 'Conociendo a alguien', lines: [
-    ['Hey! I don\'t think we have met. What\'s your name?', 'Creo que no nos conocemos. ¿Cómo te llamas?', ['Hi! My name is …', 'Nice to meet you, I am …']],
-    ['Nice to meet you! Where are you from?', '¿De dónde eres?', ['I am from Chile.', 'I live in Santiago.']],
-    ['Cool! What do you like to do in your free time?', '¿Qué te gusta hacer en tu tiempo libre?', ['I like cooking and music.', 'I love watching series.']],
-    ['Me too! We should hang out some time.', '¡A mí también! Deberíamos juntarnos algún día.', ['That sounds great!', 'Sure, I would love to.']]]},
-  disfrutar: { title: 'Hablemos de tu serie favorita', lines: [
-    ['So, what are you watching these days?', '¿Qué estás viendo estos días?', ['I am watching a new series.', 'I am watching a movie saga.']],
-    ['Nice! Who is your favorite character?', '¿Cuál es tu personaje favorito?', ['My favorite character is …', 'I like the main character.']],
-    ['Why do you like that character?', '¿Por qué te gusta ese personaje?', ['Because he is funny.', 'Because she is very brave.']],
-    ['No spoilers, but the ending is amazing!', 'Sin spoilers, ¡pero el final es increíble!', ['I can\'t wait to see it!', 'Don\'t tell me anything!']]]}
-};
-
-/* ---------- State ---------- */
-const KEY = 'roe-poc-v1';
+/* ---------- Helpers ---------- */
+const KEY = 'roe-poc-v2';
 let user = null;
 try { user = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(user)); } catch (e) {} };
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const show = id => ['landing', 'onboarding', 'app'].forEach(v => $(v).classList.toggle('hidden', v !== id));
+const beginner = () => user.level === 'cero' || user.level === 'basico';
+
 const speak = text => {
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US'; u.rate = (user && (user.level === 'cero' || user.level === 'basico')) ? 0.8 : 0.95;
+  const u = new SpeechSynthesisUtterance(text.replace(/(\d+)–(\d+)/g, '$1 to $2'));
+  u.lang = 'en-US'; u.rate = user && beginner() ? 0.8 : 0.95;
   speechSynthesis.speak(u);
 };
-const beginner = () => user.level === 'cero' || user.level === 'basico';
-const topicKey = () => user.interests[new Date().getDate() % user.interests.length];
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+function listen(lang, btn, onText, onFail) {
+  if (!SR) return onFail();
+  if (rec) { rec.abort(); rec = null; }
+  let got = false;
+  rec = new SR(); rec.lang = lang; rec.interimResults = false;
+  btn.classList.add('live'); const label = btn.textContent; btn.textContent = '🎤 Escuchando…';
+  rec.onresult = e => { got = true; onText(e.results[0][0].transcript); };
+  rec.onerror = () => {};
+  rec.onend = () => { btn.classList.remove('live'); btn.textContent = label; rec = null; if (!got) onFail(); };
+  try { rec.start(); } catch (e) { rec.onend(); }
+}
+
+/* ---------- Topics: what the learner tells us becomes the lesson ---------- */
+const WHO = [['with my family', 'con mi familia'], ['with my friends', 'con mis amigos'], ['with my partner', 'con mi pareja'], ['alone', 'solo/a']];
+const TOPICS = {
+  futbol: { e: '⚽', name: 'Fútbol', match: /f[uú]tbol|champions|partido|libertadores|gol\b|estadio/i,
+    ask: '¿Qué partido viste esta semana?',
+    fields: [
+      [{ k: 'a', label: 'Tu equipo', ph: 'Ej: Real Madrid' }, { k: 'b', label: 'Rival', ph: 'Ej: Liverpool' }],
+      [{ k: 'ga', label: 'Goles de tu equipo', num: 1 }, { k: 'gb', label: 'Goles del rival', num: 1 }],
+      [{ k: 'who', label: '¿Con quién lo viste?', opts: WHO }]],
+    build: d => {
+      const ga = +d.ga, gb = +d.gb, r = ga > gb ? ['won', 'ganó'] : ga < gb ? ['lost', 'perdió'] : null;
+      const w = WHO.find(o => o[0] === d.who);
+      return { s: [
+        [`${d.a} played against ${d.b} this week.`, `${d.a} jugó contra ${d.b} esta semana.`],
+        r ? [`${d.a} ${r[0]} ${ga}–${gb}.`, `${d.a} ${r[1]} ${ga}–${gb}.`] : [`It was a draw, ${ga}–${gb}.`, `Fue un empate, ${ga}–${gb}.`],
+        [`I watched the match ${w[0]}.`, `Vi el partido ${w[1]}.`]],
+        words: [['played', 'jugó'], ['against', 'contra'], r ? [r[0], r[1]] : ['a draw', 'un empate'], ['the match', 'el partido'], ['I watched', 'yo vi']],
+        qs: [['Who played this week?', '¿Quién jugó esta semana?', [['played'], ['against']]],
+             ['What was the result?', '¿Cuál fue el resultado?', [[r ? r[0] : 'draw']]],
+             ['Who did you watch it with?', '¿Con quién lo viste?', [['watched'], [w[0].split(' ').pop()]]]] };
+    } },
+  cocina: { e: '🍳', name: 'Cocina', match: /cocin|receta|hornear|reposter|comida/i,
+    ask: '¿Qué cocinaste esta semana?',
+    fields: [
+      [{ k: 'dish', label: '¿Qué preparaste?', ph: 'Ej: cazuela' }],
+      [{ k: 'who', label: '¿Para quién?', opts: [['my family', 'mi familia'], ['my partner', 'mi pareja'], ['my friends', 'mis amigos'], ['myself', 'mí']] }],
+      [{ k: 'how', label: '¿Cómo quedó?', opts: [['delicious', 'delicioso'], ['good', 'bueno'], ['not great', 'no muy bueno']] }]],
+    build: d => {
+      const w = TOPICS.cocina.fields[1][0].opts.find(o => o[0] === d.who), h = TOPICS.cocina.fields[2][0].opts.find(o => o[0] === d.how);
+      return { s: [
+        [`This week I cooked ${d.dish}.`, `Esta semana cociné ${d.dish}.`],
+        [`I cooked it for ${w[0]}.`, `Lo cociné para ${w[1]}.`],
+        [`It was ${h[0]}.`, `Quedó ${h[1]}.`]],
+        words: [['I cooked', 'cociné'], ['this week', 'esta semana'], ['for', 'para'], ['it was', 'quedó / estuvo'], [h[0], h[1]]],
+        qs: [['What did you cook this week?', '¿Qué cocinaste esta semana?', [['cooked']]],
+             ['Who did you cook it for?', '¿Para quién lo cocinaste?', [['for']]],
+             ['How was it?', '¿Cómo quedó?', [[h[0].split(' ').pop()]]]] };
+    } },
+  series: { e: '🎬', name: 'Series y películas', match: /serie|pel[ií]cula|netflix|cine\b|anime/i,
+    ask: '¿Qué viste esta semana?',
+    fields: [
+      [{ k: 'title', label: '¿Qué serie o película?', ph: 'Escribe el título' }],
+      [{ k: 'n', label: '¿Cuántos capítulos viste?', num: 1 }],
+      [{ k: 'liked', label: '¿Te gustó?', opts: [['loved', 'Me encantó'], ['liked', 'Me gustó'], ["didn't like", 'No me gustó']] }]],
+    build: d => {
+      const n = Math.max(1, +d.n), l = TOPICS.series.fields[2][0].opts.find(o => o[0] === d.liked);
+      return { s: [
+        [`This week I watched ${d.title}.`, `Esta semana vi ${d.title}.`],
+        [`I watched ${n} episode${n > 1 ? 's' : ''}.`, `Vi ${n} capítulo${n > 1 ? 's' : ''}.`],
+        [`I ${l[0]} it.`, `${l[1]}.`]],
+        words: [['I watched', 'yo vi'], ['this week', 'esta semana'], ['episode', 'capítulo'], [`I ${l[0]} it`, l[1].toLowerCase()]],
+        qs: [['What did you watch this week?', '¿Qué viste esta semana?', [['watched']]],
+             ['How many episodes did you watch?', '¿Cuántos capítulos viste?', [['episode', 'episodes']]],
+             ['Did you like it?', '¿Te gustó?', [['loved', 'liked', 'like']]]] };
+    } },
+  semana: { e: '📅', name: 'Mi semana', match: null,
+    ask: '¿Qué hiciste esta semana?',
+    fields: [
+      [{ k: 'act', label: 'Elige una cosa que hiciste', opts: [['visited my family', 'visité a mi familia'], ['worked a lot', 'trabajé mucho'], ['went shopping', 'fui de compras'], ['rested at home', 'descansé en casa'], ['went out with friends', 'salí con amigos'], ['exercised', 'hice ejercicio']] }],
+      [{ k: 'day', label: '¿Qué día?', opts: [['Monday', 'lunes'], ['Tuesday', 'martes'], ['Wednesday', 'miércoles'], ['Thursday', 'jueves'], ['Friday', 'viernes'], ['Saturday', 'sábado'], ['Sunday', 'domingo']] }],
+      [{ k: 'feel', label: '¿Cómo te sentiste?', opts: [['happy', 'feliz'], ['tired', 'cansado/a'], ['relaxed', 'relajado/a']] }]],
+    build: d => {
+      const f = TOPICS.semana.fields, a = f[0][0].opts.find(o => o[0] === d.act), y = f[1][0].opts.find(o => o[0] === d.day), e = f[2][0].opts.find(o => o[0] === d.feel);
+      return { s: [
+        [`This week I ${a[0]}.`, `Esta semana ${a[1]}.`],
+        [`It was on ${y[0]}.`, `Fue el ${y[1]}.`],
+        [`I felt ${e[0]}.`, `Me sentí ${e[1]}.`]],
+        words: [['this week', 'esta semana'], [a[0], a[1]], [`on ${y[0]}`, `el ${y[1]}`], ['I felt', 'me sentí'], [e[0], e[1]]],
+        qs: [['What did you do this week?', '¿Qué hiciste esta semana?', [[a[0].split(' ')[0]]]],
+             ['When was it?', '¿Cuándo fue?', [[y[0].toLowerCase()]]],
+             ['How did you feel?', '¿Cómo te sentiste?', [[e[0]]]]] };
+    } }
+};
+const detect = text => Object.keys(TOPICS).filter(k => TOPICS[k].match && TOPICS[k].match.test(text));
+const LEVELS = [
+  ['cero', '🌱', 'Desde cero', 'Sé muy poco o nada'],
+  ['basico', '🚶', 'Básico', 'Entiendo frases simples'],
+  ['intermedio', '🏃', 'Intermedio', 'Me defiendo, pero me trabo'],
+  ['avanzado', '🚀', 'Avanzado', 'Quiero pulir y sonar natural']
+];
 
 /* ---------- Onboarding ---------- */
 let draft, step;
 const STEPS = [
-  { title: '¿Cómo te llamas?', sub: 'Así te va a saludar tu tutor.', ok: () => draft.name.trim().length > 0,
+  { title: '¿Cómo te llamas?', sub: 'Así te vamos a saludar.', ok: () => draft.name.trim().length > 0,
     html: () => `<input class="field" id="nameIn" placeholder="Tu nombre" maxlength="30" value="${esc(draft.name)}" autocomplete="given-name">` },
-  { title: '¿Cuánto inglés sabes hoy?', sub: 'No hay respuesta mala. Después lo ajustamos según cómo te vaya.', ok: () => !!draft.level,
-    html: () => `<div class="opts">${LEVELS.map(([k, e, t, d]) => opt('level', k, e, t, d, draft.level === k)).join('')}</div>` },
-  { title: '¿Para qué quieres aprender?', sub: 'Tu meta define las conversaciones que vas a practicar.', ok: () => !!draft.goal,
-    html: () => `<div class="opts two">${Object.entries(GOALS).map(([k, [e, t, d]]) => opt('goal', k, e, t, d, draft.goal === k)).join('')}</div>` },
-  { title: '¿Qué te gusta?', sub: 'Elige todo lo que quieras. Tu vocabulario sale de aquí.', ok: () => draft.interests.length > 0,
-    html: () => `<div class="opts two">${Object.entries(TOPICS).map(([k, t]) => opt('interest', k, t.e, t.name, '', draft.interests.includes(k))).join('')}</div>` }
+  { title: '¿Cuánto inglés sabes hoy?', sub: 'No hay respuesta mala. Después se ajusta según cómo te vaya.', ok: () => !!draft.level,
+    html: () => `<div class="opts">${LEVELS.map(([k, e, t, d]) => `<button class="opt ${draft.level === k ? 'sel' : ''}" data-key="${k}"><span class="e">${e}</span><div><b>${t}</b><span>${d}</span></div></button>`).join('')}</div>` },
+  { title: 'Cuéntame de ti', sub: 'En español, como le contarías a un amigo: qué haces en el día, qué te gusta, qué ves o escuchas. De aquí salen tus clases.', ok: () => draft.about.trim().length >= 5,
+    html: () => `<textarea class="field" id="aboutIn" placeholder="Ej: Trabajo en una oficina, me gusta el fútbol y veo la Champions en la semana. Los domingos cocino para la familia…">${esc(draft.about)}</textarea>
+      <div class="row" style="margin-top:12px">${SR ? '<button class="btn btn-sm mic" id="dictate">🎤 Mejor lo cuento hablando</button>' : ''}</div>
+      <div class="chips" id="found"></div>` }
 ];
-function opt(kind, key, e, title, desc, sel) {
-  return `<button class="opt ${sel ? 'sel' : ''}" data-kind="${kind}" data-key="${key}"><span class="e">${e}</span><div><b>${title}</b>${desc ? `<span>${desc}</span>` : ''}</div></button>`;
-}
-function startOnboarding() {
-  draft = { name: '', level: '', goal: '', interests: [] }; step = 0;
-  show('onboarding'); renderStep();
+function startOnboarding() { draft = { name: '', level: '', about: '' }; step = 0; show('onboarding'); renderStep(); }
+function renderFound() {
+  const ks = detect(draft.about);
+  $('found').innerHTML = ks.length ? `<span style="font-size:14px;color:var(--ink-soft)">Tus clases van a tratar de:</span>` + ks.map(k => `<span class="chip">${TOPICS[k].e} ${TOPICS[k].name}</span>`).join('') + `<span class="chip">📅 Tu semana</span>` : '';
 }
 function renderStep() {
   const s = STEPS[step];
   $('steps').innerHTML = STEPS.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('');
   $('onbBody').innerHTML = `<h2>${s.title}</h2><p class="sub">${s.sub}</p>${s.html()}`;
-  $('onbNext').textContent = step === STEPS.length - 1 ? 'Crear mi plan' : 'Continuar';
-  $('onbNext').disabled = !s.ok();
-  const n = $('nameIn');
-  if (n) { n.focus(); n.oninput = () => { draft.name = n.value; $('onbNext').disabled = !s.ok(); }; n.onkeydown = e => { if (e.key === 'Enter' && s.ok()) $('onbNext').click(); }; }
+  $('onbNext').textContent = step === STEPS.length - 1 ? 'Armar mi primera clase' : 'Continuar';
+  const upd = () => $('onbNext').disabled = !s.ok(); upd();
+  const n = $('nameIn'), a = $('aboutIn');
+  if (n) { n.focus(); n.oninput = () => { draft.name = n.value; upd(); }; n.onkeydown = e => { if (e.key === 'Enter' && s.ok()) $('onbNext').click(); }; }
+  if (a) {
+    a.focus(); a.oninput = () => { draft.about = a.value; upd(); renderFound(); }; renderFound();
+    if ($('dictate')) $('dictate').onclick = () => listen('es-CL', $('dictate'), t => { a.value = (a.value ? a.value + ' ' : '') + t; a.oninput(); }, () => {});
+  }
 }
-$('onbBody').addEventListener('click', e => {
-  const b = e.target.closest('.opt'); if (!b) return;
-  const { kind, key } = b.dataset;
-  if (kind === 'interest') draft.interests = draft.interests.includes(key) ? draft.interests.filter(k => k !== key) : [...draft.interests, key];
-  else draft[kind] = key;
-  renderStep();
-});
+$('onbBody').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) { draft.level = b.dataset.key; renderStep(); } });
 $('onbBack').onclick = () => { if (step === 0) show('landing'); else { step--; renderStep(); } };
 $('onbNext').onclick = () => {
   if (step < STEPS.length - 1) { step++; renderStep(); return; }
-  user = { ...draft, name: draft.name.trim(), xp: 0, streak: 1, done: {} };
+  user = { name: draft.name.trim(), level: draft.level, about: draft.about.trim(), xp: 0, lessons: 0, facts: [] };
   save(); startApp();
 };
 
 /* ---------- App ---------- */
-const TABS = [['hoy', 'Hoy'], ['vocab', 'Vocabulario'], ['quiz', 'Práctica'], ['tutor', 'Tutor IA']];
-let tab = 'hoy';
+const TABS = [['clase', 'Clase de hoy'], ['perfil', 'Lo que sé de ti']];
+let tab = 'clase', L = null;
+const myTopics = () => [...detect(user.about), 'semana'];
 function startApp() {
   show('app');
   $('topRight').innerHTML = `<span class="badge demo">POC · demo</span> <button class="btn btn-ghost btn-sm" id="logout">Salir</button>`;
   $('logout').onclick = () => { if (confirm('Esto borra tu perfil de la demo. ¿Seguir?')) { localStorage.removeItem(KEY); location.reload(); } };
   const h = new Date().getHours();
   $('hello').textContent = `${h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches'}, ${user.name} 👋`;
-  go('hoy');
+  $('helloSub').textContent = 'Tu clase se arma con lo que nos cuentas. 10 minutos, hablando.';
+  go('clase');
 }
 function go(t) {
   tab = t;
   $('tabs').innerHTML = TABS.map(([k, n]) => `<button class="tab ${k === tab ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('');
-  $('xp').textContent = user.xp; $('streak').textContent = user.streak;
-  const topic = TOPICS[topicKey()];
-  $('helloSub').textContent = `Hoy: ${topic.name.toLowerCase()} ${topic.e} · meta: ${GOALS[user.goal][1].toLowerCase()}`;
-  ({ hoy: renderToday, vocab: renderVocab, quiz: renderQuiz, tutor: renderTutor })[tab]();
+  $('xp').textContent = user.xp; $('nLessons').textContent = user.lessons;
+  (tab === 'clase' ? renderLesson : renderProfile)();
 }
 $('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) go(b.dataset.tab); });
-function finish(task, pts) {
-  if (!user.done[task]) { user.done[task] = true; user.xp += pts; save(); }
-  $('xp').textContent = user.xp;
-}
 
-function renderToday() {
-  const topic = TOPICS[topicKey()], scene = SCENES[user.goal];
-  const tasks = [
-    ['vocab', topic.e, `6 palabras de ${topic.name.toLowerCase()}`, 'Escúchalas y voltea cada tarjeta · 3 min'],
-    ['quiz', '🧠', 'Ponte a prueba', 'Preguntas rápidas con lo de hoy · 2 min'],
-    ['tutor', '💬', scene.title, 'Conversación guiada con tu tutor · 5 min']
-  ];
-  const n = tasks.filter(t => user.done[t[0]]).length;
-  $('panel').innerHTML = `
-    <h3 style="font-size:22px;margin-bottom:4px">Tu plan de hoy</h3>
-    <p style="color:var(--ink-soft);margin:0 0 18px">${n === 3 ? '¡Listo por hoy! Vuelve mañana para mantener la racha 🔥' : `${n} de 3 completadas`}</p>
-    <div class="plan">${tasks.map(([k, e, t, d]) => `
-      <button class="task ${user.done[k] ? 'done' : ''}" data-go="${k}"><span class="e">${e}</span><div><b>${t}</b><span>${d}</span></div><span class="chk">✓</span></button>`).join('')}
-    </div>
-    <div class="why">✨ <b>¿Por qué esto?</b> Elegiste ${user.interests.map(k => TOPICS[k].name.toLowerCase()).join(', ')} y tu meta es ${GOALS[user.goal][1].toLowerCase()}. ${beginner() ? 'Como estás partiendo, todo viene con traducción y audio más lento.' : 'Con tu nivel, las traducciones quedan ocultas hasta que las pidas.'}</div>`;
-  $('panel').querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+const STEP_NAMES = ['checkin', 'story', 'words', 'speak', 'recap'];
+const bar = () => `<div class="lsteps">${STEP_NAMES.map((s, i) => `<i class="${i <= STEP_NAMES.indexOf(L.step) ? 'on' : ''}"></i>`).join('')}</div>`;
+const sentence = ([en, es], open) => `<div class="sent"><button class="play" data-say="${esc(en)}">🔊</button><div><div class="en">${esc(en)}</div>${open ? `<div class="es">${esc(es)}</div>` : `<button class="es" data-tr="${esc(es)}" style="text-decoration:underline">ver en español</button>`}</div></div>`;
+function wire() {
+  $('panel').querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say));
+  $('panel').querySelectorAll('[data-tr]').forEach(b => b.onclick = () => { b.outerHTML = `<div class="es">${esc(b.dataset.tr)}</div>`; });
 }
-
-let fcI = 0, fcFlip = false;
-function renderVocab() {
-  const words = TOPICS[topicKey()].words, [en, es, ex, exEs] = words[fcI];
-  $('panel').innerHTML = `<div class="fc-wrap">
-    <div class="count">Tarjeta ${fcI + 1} de ${words.length}</div>
-    <button class="fc" id="fc">
-      <div class="w">${en}</div>
-      ${fcFlip ? `<div class="t">${es}</div><div class="ex">“${ex}”${beginner() ? `<br><span style="opacity:.7">${exEs}</span>` : ''}</div>` : '<div class="hint">Toca para ver el significado</div>'}
-    </button>
-    <div class="fc-nav">
-      <button class="btn btn-ghost btn-sm" id="fcPrev">← Anterior</button>
-      <button class="btn btn-ghost btn-sm" id="fcSay">🔊 Escuchar</button>
-      <button class="btn btn-primary btn-sm" id="fcNext">${fcI === words.length - 1 ? 'Terminar ✓' : 'Siguiente →'}</button>
-    </div></div>`;
-  $('fc').onclick = () => { fcFlip = !fcFlip; renderVocab(); };
-  $('fcSay').onclick = () => speak(fcFlip ? `${en}. ${ex}` : en);
-  $('fcPrev').onclick = () => { fcI = Math.max(0, fcI - 1); fcFlip = false; renderVocab(); };
-  $('fcNext').onclick = () => {
-    if (fcI === words.length - 1) { finish('vocab', 10); fcI = 0; fcFlip = false; go('hoy'); }
-    else { fcI++; fcFlip = false; renderVocab(); }
+function renderLesson() {
+  if (!L) L = { topic: myTopics()[0], step: 'checkin', d: {}, qi: 0 };
+  ({ checkin: rCheckin, story: rStory, words: rWords, speak: rSpeak, recap: rRecap })[L.step]();
+  wire();
+}
+function rCheckin() {
+  const T = TOPICS[L.topic];
+  const field = f => `<div><label>${f.label}</label>${f.opts
+    ? `<select class="field" data-k="${f.k}">${f.opts.map(o => `<option value="${esc(o[0])}">${o[1]}</option>`).join('')}</select>`
+    : `<input class="field" data-k="${f.k}" ${f.num ? 'type="number" min="0" max="99" inputmode="numeric" placeholder="0"' : `placeholder="${f.ph || ''}" maxlength="40"`}>`}</div>`;
+  $('panel').innerHTML = `<div class="lesson">${bar()}
+    <h3>${T.e} ${T.ask}</h3><p class="sub">Responde en español. Con esto armo tu clase de hoy.</p>
+    <div class="chips" style="margin:0 0 20px"><span style="font-size:14px;color:var(--ink-soft)">Hoy hablemos de:</span>${myTopics().map(k => `<button class="chip pick ${k === L.topic ? 'sel' : ''}" data-topic="${k}">${TOPICS[k].e} ${TOPICS[k].name}</button>`).join('')}</div>
+    ${T.fields.map(row => `<div class="frow ${row.length > 1 ? 'inline' : ''}">${row.map(field).join('')}</div>`).join('')}
+    <div class="lnav"><button class="btn btn-primary" id="mk">Armar mi clase →</button></div></div>`;
+  $('panel').querySelectorAll('[data-topic]').forEach(b => b.onclick = () => { L = { topic: b.dataset.topic, step: 'checkin', d: {}, qi: 0 }; renderLesson(); });
+  const ins = [...$('panel').querySelectorAll('[data-k]')];
+  const ok = () => ins.every(i => i.value.trim() !== '');
+  const upd = () => $('mk').disabled = !ok(); ins.forEach(i => i.oninput = upd); upd();
+  $('mk').onclick = () => { ins.forEach(i => L.d[i.dataset.k] = i.value.trim()); L.c = T.build(L.d); L.step = 'story'; renderLesson(); };
+}
+function rStory() {
+  $('panel').innerHTML = `<div class="lesson">${bar()}
+    <h3>Tu historia, en inglés</h3><p class="sub">Esto es lo que me contaste. Escucha cada frase y repítela en voz alta.</p>
+    ${L.c.s.map(s => sentence(s, beginner())).join('')}
+    <div class="lnav"><button class="btn btn-primary" id="nx">Siguiente →</button></div></div>`;
+  $('nx').onclick = () => { L.step = 'words'; renderLesson(); };
+}
+function rWords() {
+  $('panel').innerHTML = `<div class="lesson">${bar()}
+    <h3>Las palabras de tu historia</h3><p class="sub">Tócalas para escucharlas. Dilas tú después.</p>
+    ${L.c.words.map(w => sentence(w, true)).join('')}
+    <div class="lnav"><button class="btn btn-primary" id="nx">Ahora hablas tú →</button></div></div>`;
+  $('nx').onclick = () => { L.step = 'speak'; L.qi = 0; L.fb = null; renderLesson(); };
+}
+function check(text, groups) {
+  const t = ' ' + text.toLowerCase().replace(/[^a-z0-9' ]/g, ' ') + ' ';
+  return groups.every(g => g.some(k => t.includes(k.toLowerCase())));
+}
+function rSpeak() {
+  const [q, qes, kw] = L.c.qs[L.qi], ans = L.c.s[L.qi], last = L.qi === L.c.qs.length - 1;
+  $('panel').innerHTML = `<div class="lesson">${bar()}
+    <div class="count">Pregunta ${L.qi + 1} de ${L.c.qs.length}</div>
+    <div class="bubble ai" style="font-size:19px">${esc(q)}${beginner() ? `<small>${esc(qes)}</small>` : ''}<button class="say" data-say="${esc(q)}">🔊 Escuchar la pregunta</button></div>
+    ${beginner() || L.help ? `<div class="scaf"><small>Tu respuesta</small>${esc(ans[0])}</div>` : `<p><button id="help" style="text-decoration:underline;color:var(--ink-soft)">Necesito ayuda con la respuesta</button></p>`}
+    ${L.fb ? `<div class="fb ${L.fb.ok ? 'ok' : 'soft'}">${L.fb.msg}</div>` : ''}
+    ${L.fb && L.fb.ok ? `<div class="lnav"><button class="btn btn-primary" id="nx">${last ? 'Terminar ✓' : 'Siguiente pregunta →'}</button></div>` : `
+    <div class="row">${SR ? '<button class="btn mic" id="mic">🎤 Responder hablando</button>' : ''}<button class="btn btn-ghost" id="said">Lo dije en voz alta ✓</button></div>
+    <form class="chat-in" id="typeForm" style="margin-top:12px"><input class="field" id="typeIn" placeholder="…o escríbelo en inglés" autocomplete="off"><button class="btn btn-ghost">Enviar</button></form>`}
+  </div>`;
+  if (!L.spoken) { L.spoken = true; speak(q); }
+  if ($('help')) $('help').onclick = () => { L.help = true; renderLesson(); };
+  const judge = text => {
+    L.fb = check(text, kw) ? { ok: true, msg: `✓ ¡Te entendí! Dijiste: “${esc(text)}”` }
+      : { ok: false, msg: `Escuché: “${esc(text)}”. Casi. Intenta de nuevo, o sigue adelante si lo dijiste bien.` };
+    renderLesson();
+  };
+  if ($('mic')) $('mic').onclick = () => listen('en-US', $('mic'), judge, () => { L.fb = { ok: false, msg: 'No alcancé a escucharte. Prueba otra vez, escríbelo, o marca que lo dijiste en voz alta.' }; renderLesson(); });
+  if ($('said')) $('said').onclick = () => { L.fb = { ok: true, msg: '✓ ¡Bien! Decirlo en voz alta es lo que cuenta.' }; renderLesson(); };
+  if ($('typeForm')) $('typeForm').onsubmit = e => { e.preventDefault(); if ($('typeIn').value.trim()) judge($('typeIn').value.trim()); };
+  if ($('nx')) $('nx').onclick = () => {
+    L.fb = null; L.help = false; L.spoken = false;
+    if (last) {
+      L.step = 'recap'; user.xp += 20; user.lessons++;
+      user.facts.unshift({ when: new Date().toLocaleDateString('es-CL'), topic: L.topic, es: L.c.s.map(s => s[1]).join(' ') });
+      save(); go('clase');
+    } else { L.qi++; renderLesson(); }
   };
 }
-
-let quiz = null;
-const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(p => p[1]);
-function renderQuiz() {
-  if (!quiz) {
-    const words = TOPICS[topicKey()].words;
-    quiz = { i: 0, score: 0, qs: shuffle(words).slice(0, 5).map(w => ({
-      en: w[0], ok: w[1], opts: shuffle([w[1], ...shuffle(words.filter(x => x !== w)).slice(0, 3).map(x => x[1])]) })) };
-  }
-  if (quiz.i >= quiz.qs.length) {
-    const s = quiz.score, t = quiz.qs.length;
-    finish('quiz', s * 4);
-    $('panel').innerHTML = `<div class="result"><div class="big">${s === t ? '🏆' : s >= 3 ? '👏' : '💪'}</div>
-      <h3 style="font-size:26px;margin:8px 0">${s} de ${t} correctas</h3>
-      <p style="color:var(--ink-soft)">${s === t ? '¡Perfecto! Mañana subimos la dificultad.' : 'Las que fallaste van a volver a aparecer en tus próximas sesiones.'}</p>
-      <button class="btn btn-ghost" id="again">Repetir</button> <button class="btn btn-primary" id="back">Volver al plan</button></div>`;
-    $('again').onclick = () => { quiz = null; renderQuiz(); };
-    $('back').onclick = () => { quiz = null; go('hoy'); };
-    return;
-  }
-  const q = quiz.qs[quiz.i];
-  $('panel').innerHTML = `<div class="quiz"><div class="count">Pregunta ${quiz.i + 1} de ${quiz.qs.length}</div>
-    <h3>¿Qué significa <em>${q.en}</em>? <button class="btn btn-ghost btn-sm" id="qSay">🔊</button></h3>
-    ${q.opts.map(o => `<button class="q-opt">${o}</button>`).join('')}</div>`;
-  $('qSay').onclick = () => speak(q.en);
-  $('panel').querySelectorAll('.q-opt').forEach(b => b.onclick = () => {
-    const right = b.textContent === q.ok;
-    if (right) quiz.score++;
-    $('panel').querySelectorAll('.q-opt').forEach(x => { x.disabled = true; if (x.textContent === q.ok) x.classList.add('ok'); });
-    if (!right) b.classList.add('bad');
-    setTimeout(() => { quiz.i++; renderQuiz(); }, 1000);
-  });
+function gptPrompt() {
+  const lvl = LEVELS.find(l => l[0] === user.level)[2];
+  return `You are my friendly English tutor. My name is ${user.name}. I am a Spanish speaker from Chile and my English level is "${lvl}".\n\nAbout me (in Spanish): ${user.about}\n\nToday I practised these sentences about my week:\n${L.c.s.map(s => '- ' + s[0]).join('\n')}\n\nHave a short conversation with me about this. Ask one question at a time, use simple English for my level, correct my mistakes gently, and explain in Spanish when I get stuck.`;
 }
-
-let chat = null;
-function renderTutor() {
-  const scene = SCENES[user.goal];
-  if (!chat) chat = { i: 0, log: [] };
-  const done = chat.i >= scene.lines.length;
-  const bubbles = [];
-  scene.lines.slice(0, chat.i + 1).forEach(([en, es], i) => {
-    bubbles.push(`<div class="bubble ai">${esc(en)}${beginner() ? `<small>${esc(es)}</small>` : ''}<button class="say" data-say="${esc(en)}">🔊 Escuchar</button></div>`);
-    if (chat.log[i]) bubbles.push(`<div class="bubble me">${esc(chat.log[i])}</div>`);
-  });
-  if (done) bubbles.push(`<div class="bubble ai">Great job, ${esc(user.name)}! 🎉<small>Terminaste la conversación de hoy.</small></div>`);
-  $('panel').innerHTML = `<div class="chat">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      <h3 style="font-size:22px">${scene.title}</h3><span class="badge demo">Guion de demo · la IA real viene después</span>
-    </div>
-    <div class="chat-log">${bubbles.join('')}</div>
-    ${done ? '<button class="btn btn-primary" id="chatBack">Volver al plan</button> <button class="btn btn-ghost" id="chatAgain">Repetir</button>' : `
-    <div class="sugs">${scene.lines[chat.i][2].map(s => `<button class="sug">${esc(s)}</button>`).join('')}</div>
-    <form class="chat-in" id="chatForm"><input class="field" id="chatIn" placeholder="Escribe en inglés…" autocomplete="off"><button class="btn btn-primary">Enviar</button></form>`}
+function rRecap() {
+  $('panel').innerHTML = `<div class="lesson">${bar()}
+    <div style="font-size:48px">🎉</div>
+    <h3>¡Clase terminada, ${esc(user.name)}!</h3><p class="sub">Estas tres frases ya son tuyas. Van a volver a aparecer en tu próxima clase.</p>
+    ${L.c.s.map(s => sentence(s, true)).join('')}
+    <div class="gpt"><b>🤖 Sigue conversando con tu ChatGPT</b>
+      <p>Abre ChatGPT con tu clase de hoy ya cargada y practica por voz. Usa tu propia cuenta.</p>
+      <div class="row"><button class="btn btn-primary btn-sm" id="gptOpen">Abrir en ChatGPT</button><button class="btn btn-sm" style="border:1.5px solid rgba(255,255,255,.3)" id="gptCopy">Copiar mi clase</button></div></div>
+    <div class="frow" style="margin-top:22px"><label>Antes de irte: ¿qué vas a hacer este fin de semana?</label>
+      <input class="field" id="wk" placeholder="En español. Me sirve para tu próxima clase." maxlength="120"></div>
+    <div class="lnav"><button class="btn btn-ghost" id="again">Hacer otra clase</button></div></div>`;
+  $('gptOpen').onclick = () => window.open('https://chatgpt.com/?q=' + encodeURIComponent(gptPrompt()), '_blank', 'noopener');
+  $('gptCopy').onclick = async () => { try { await navigator.clipboard.writeText(gptPrompt()); $('gptCopy').textContent = 'Copiado ✓'; } catch (e) { $('gptCopy').textContent = 'No se pudo copiar'; } };
+  $('again').onclick = () => {
+    const w = $('wk').value.trim();
+    if (w) { user.facts.unshift({ when: new Date().toLocaleDateString('es-CL'), topic: 'plan', es: 'Plan para el fin de semana: ' + w }); save(); }
+    L = null; go('clase');
+  };
+}
+function renderProfile() {
+  $('panel').innerHTML = `<div class="lesson">
+    <h3>Lo que sé de ti</h3><p class="sub">Tus clases salen de aquí. Puedes cambiarlo o borrarlo cuando quieras.</p>
+    <div class="frow"><label>Lo que me contaste</label><textarea class="field" id="aboutEdit">${esc(user.about)}</textarea></div>
+    <div class="chips" style="margin-bottom:22px">${myTopics().map(k => `<span class="chip">${TOPICS[k].e} ${TOPICS[k].name}</span>`).join('')}</div>
+    <label style="font-weight:700">Lo que aprendí en tus clases</label>
+    ${user.facts.length ? user.facts.map((f, i) => `<div class="fact"><small>${esc(f.when)}</small>${esc(f.es)} <button data-del="${i}" style="color:var(--accent-dark);font-size:13px;font-weight:700">borrar</button></div>`).join('') : '<p style="color:var(--ink-soft)">Todavía nada. Aparece aquí después de tu primera clase.</p>'}
   </div>`;
-  $('panel').querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say));
-  if (done) {
-    finish('tutor', 15);
-    $('chatBack').onclick = () => { chat = null; go('hoy'); };
-    $('chatAgain').onclick = () => { chat = null; renderTutor(); };
-    return;
-  }
-  const send = text => { text = text.trim(); if (!text) return; chat.log[chat.i] = text; chat.i++; renderTutor(); };
-  $('panel').querySelectorAll('.sug').forEach(b => b.onclick = () => { $('chatIn').value = b.textContent; $('chatIn').focus(); });
-  $('chatForm').onsubmit = e => { e.preventDefault(); send($('chatIn').value); };
+  $('aboutEdit').onchange = () => { user.about = $('aboutEdit').value.trim(); save(); L = null; renderProfile(); };
+  $('panel').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { user.facts.splice(+b.dataset.del, 1); save(); renderProfile(); });
 }
 
 /* ---------- Boot ---------- */
