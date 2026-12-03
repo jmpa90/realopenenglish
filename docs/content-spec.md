@@ -179,7 +179,7 @@ Write the sound, never the English spelling.
 | ar, or, ear, air | car, for, here, where | `ar`, `or`, `ir`, `er` | `kar`, `for`, `jir`, `uer` |
 | weak vowel (schwa) | about, seven, family | the Spanish vowel of the letter it is spelled with | `a-BAUT`, `SE-ven`, `FA-mi-li`. Spelled u or ou: `a` (`FEI-mas`) |
 | h | have, home | `j` | `jav`. Never written `h` |
-| y of *yes*, and the y sound in *use, music* | yes, use | `i` before the vowel | `ies`, `ius`, `MIU-sik` |
+| y of *yes*, and the y sound in *use, music* | yes, use | `i` before the vowel | `ies`, `ius`, `MIU-sik`. One exception: *year* is `yir`, because `iir` is read "ir", which is *ear* |
 | j of *job*, g of *engineer*; s of *usually* | job, usually | `y` + vowel | `yab`, `en-yi-NIR`, `IU-yu-a-li` |
 | the same j sound at the end of a syllable | page, language | `ch` | `peich` |
 | sh | she, English | `sh` | `shi`, `IN-glish` |
@@ -304,7 +304,7 @@ answer stays valid.
 | Slot | English | Spanish | Respelling | Where |
 |---|---|---|---|---|
 | `{name}` | the learner's name | the same | the same | anywhere |
-| `{pron}` | `He's` / `She's` | `Él` / `Ella` (the author writes the verb: `{pron} es mi papá.`) | `jis` / `shis` | from session 5; always the first word of the phrase |
+| `{pron}` | `He's` / `She's` | `Él` / `Ella` (the author writes the verb: `{pron} es mi papá.`) | `jiis` / `shiis` | from session 5; always the first word of the phrase |
 | `{poss}` | `His` / `Her` | not used: Spanish says `Su` for both, written as a fixed word | `jis` / `jer` | from session 5 |
 | `{thing}` | the interest as a noun (*fishing*) | `thing.es` (*la pesca*) | `thing.say` | generic topic only |
 | `{do}` | the interest as an action (*go fishing*) | `do.es`, the "yo" form (*voy de pesca*) | `do.say` | generic topic only |

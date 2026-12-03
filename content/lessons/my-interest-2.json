@@ -14,7 +14,7 @@
       {"en": "weekend", "es": "todos los fines de semana", "say": "UIIK-end"},
       {"en": "month", "es": "todos los meses", "say": "manz"},
       {"en": "summer", "es": "todos los veranos", "say": "SA-mer"},
-      {"en": "year", "es": "todos los años", "say": "iir"}
+      {"en": "year", "es": "todos los años", "say": "yir"}
     ]},
     {"id": "dontwhen", "type": "choice", "ask_es": "¿Cuándo no lo haces?", "options": [
       {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},

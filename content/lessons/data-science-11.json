@@ -33,7 +33,7 @@
       {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"},
       {"en": "this month", "es": "este mes", "say": "dis manz"},
       {"en": "next month", "es": "el próximo mes", "say": "nekst manz"},
-      {"en": "this year", "es": "este año", "say": "dis iir"}
+      {"en": "this year", "es": "este año", "say": "dis yir"}
     ]},
     {"id": "plan", "type": "choice", "ask_es": "¿Qué vas a hacer el fin de semana?", "options": [
       {"en": "rest", "es": "descansar", "say": "rest"},

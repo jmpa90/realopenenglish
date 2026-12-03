@@ -43,7 +43,7 @@
 
   /* ---------- Slots (spec 4.2) ---------- */
   const RESERVED = {
-    pron: { he: { en: "he's", es: 'él', say: 'jis' }, she: { en: "she's", es: 'ella', say: 'shis' } },
+    pron: { he: { en: "he's", es: 'él', say: 'jiis' }, she: { en: "she's", es: 'ella', say: 'shiis' } },
     poss: { he: { en: 'his', es: 'su', say: 'jis' }, she: { en: 'her', es: 'su', say: 'jer' } }
   };
   const RESERVED_WORDS = { "he's": 'he', "she's": 'she', his: 'he', her: 'she' };

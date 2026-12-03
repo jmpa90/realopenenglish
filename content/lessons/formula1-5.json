@@ -47,8 +47,8 @@
   "words": [
     {"en": "talk about", "es": "hablar de", "say": "tok a-BAUT", "note_es": "La l de talk no se dice: suena «tok»."},
     {"en": "with", "es": "con", "say": "uiz"},
-    {"en": "He's", "es": "él es, él está", "say": "jis", "note_es": "Es la forma corta de He is."},
-    {"en": "She's", "es": "ella es, ella está", "say": "shis", "note_es": "Es la forma corta de She is."},
+    {"en": "He's", "es": "él es, él está", "say": "jiis", "note_es": "Es la forma corta de He is."},
+    {"en": "She's", "es": "ella es, ella está", "say": "shiis", "note_es": "Es la forma corta de She is."},
     {"en": "a big fan", "es": "muy fanático, muy fanática", "say": "a big fan"},
     {"en": "His", "es": "su (de él)", "say": "jis"},
     {"en": "Her", "es": "su (de ella)", "say": "jer"}
@@ -62,8 +62,8 @@
   "sound": {
     "id": "h",
     "title_es": "La h de He's sí suena",
-    "text_es": "En inglés la h se dice: es un soplo de aire, como una j muy suave. He's suena «jis» y Her suena «jer». Si no la dices, He's se confunde con is.",
-    "words": [{"en": "He's", "say": "jis"}, {"en": "Her", "say": "jer"}]
+    "text_es": "En inglés la h se dice: es un soplo de aire, como una j muy suave. He's suena «jiis» y Her suena «jer». Si no la dices, He's se confunde con is.",
+    "words": [{"en": "He's", "say": "jiis"}, {"en": "Her", "say": "jer"}]
   },
   "hunt": [
     {"en": "fans", "es": "fanáticos, hinchas", "say": "fans"},

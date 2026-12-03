@@ -15,7 +15,7 @@
       {"en": "in two weeks", "es": "en dos semanas", "say": "in tu uiiks"},
       {"en": "this month", "es": "este mes", "say": "dis manz"},
       {"en": "next month", "es": "el próximo mes", "say": "nekst manz"},
-      {"en": "next year", "es": "el próximo año", "say": "nekst iir"}
+      {"en": "next year", "es": "el próximo año", "say": "nekst yir"}
     ]},
     {"id": "day", "type": "choice", "ask_es": "¿Qué día ves la carrera?", "options": [
       {"en": "Sundays", "es": "los domingos", "say": "SAN-deis"},
@@ -42,7 +42,7 @@
     {"id": "p1", "en": "There's a race {soon}.", "es": "Hay una carrera {soon}.", "say": "ders a reis {soon}"},
     {"id": "p2", "en": "I watch the race on {day}.", "es": "Veo la carrera {day}.", "say": "ai uach de reis on {day}"},
     {"id": "p3", "en": "I usually watch at {hour}.", "es": "Normalmente la veo a las {hour}.", "say": "ai IU-yu-a-li uach at {hour}"},
-    {"id": "p4", "en": "I watch {count} races a year.", "es": "Veo {count} carreras al año.", "say": "ai uach {count} REI-sis a iir"},
+    {"id": "p4", "en": "I watch {count} races a year.", "es": "Veo {count} carreras al año.", "say": "ai uach {count} REI-sis a yir"},
     {"id": "p5", "en": "When is the race?", "es": "¿Cuándo es la carrera?", "say": "uen is de reis"}
   ],
   "words": [
@@ -50,7 +50,7 @@
     {"en": "on", "es": "va antes del día: on Sundays", "say": "on"},
     {"en": "usually", "es": "normalmente, casi siempre", "say": "IU-yu-a-li", "note_es": "Va antes de la acción: I usually watch."},
     {"en": "at", "es": "a (va antes de la hora)", "say": "at"},
-    {"en": "a year", "es": "al año", "say": "a iir"},
+    {"en": "a year", "es": "al año", "say": "a yir"},
     {"en": "When", "es": "cuándo", "say": "uen"}
   ],
   "tip": {
