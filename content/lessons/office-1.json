@@ -29,9 +29,9 @@
       {"en": "law", "es": "el área legal", "say": "lo"}
     ]},
     {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
-      {"en": "at an office", "es": "en una oficina", "say": "at an O-fis"},
+      {"en": "in an office", "es": "en una oficina", "say": "in an O-fis"},
       {"en": "from home", "es": "desde la casa", "say": "from joum"},
-      {"en": "at a company", "es": "en una empresa", "say": "at a KAM-pa-ni"},
+      {"en": "for a company", "es": "para una empresa", "say": "for a KAM-pa-ni"},
       {"en": "at a bank", "es": "en un banco", "say": "at a bank"},
       {"en": "at city hall", "es": "en la municipalidad", "say": "at SI-ti jol"},
       {"en": "at a university", "es": "en una universidad", "say": "at a iu-ni-VER-si-ti"},

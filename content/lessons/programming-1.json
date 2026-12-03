@@ -40,8 +40,8 @@
     ]},
     {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
       {"en": "from home", "es": "desde la casa", "say": "from joum"},
-      {"en": "at an office", "es": "en una oficina", "say": "at an O-fis"},
-      {"en": "at a company", "es": "en una empresa", "say": "at a KAM-pa-ni"},
+      {"en": "in an office", "es": "en una oficina", "say": "in an O-fis"},
+      {"en": "for a company", "es": "para una empresa", "say": "for a KAM-pa-ni"},
       {"en": "at a startup", "es": "en una startup", "say": "at a START-ap"},
       {"en": "at a bank", "es": "en un banco", "say": "at a bank"},
       {"en": "at a university", "es": "en una universidad", "say": "at a iu-ni-VER-si-ti"},

@@ -5,7 +5,7 @@
   "lesson": 3,
   "kind": "lesson",
   "level": "a0",
-  "title_es": "Lo que quiero y lo que puedo arreglar",
+  "title_es": "Lo que quiero y lo que puedo hacer",
   "goal_es": "Vas a poder decir qué quieres aprender, que lo puedes arreglar y cómo quieres trabajar, y preguntarle a otra persona qué usa.",
   "slots": [
     {"id": "newtech", "type": "choice", "ask_es": "¿Qué quieres aprender?", "other": true, "options": [
