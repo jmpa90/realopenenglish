@@ -1,12 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
-<title>Kitchen tiles</title>
+<title>Kitchen wall with hanging utensils and a tiled counter</title>
 <defs>
 <clipPath id="bg-kitchen-clip"><rect width="240" height="240" rx="52"/></clipPath>
+<pattern id="bg-kitchen-tiles" y="152" width="60" height="60" patternUnits="userSpaceOnUse">
+<rect width="60" height="60" fill="#fffaf2"/>
+<path d="M0 0h30v30H0zM30 30h30v30H30z" fill="#ffe2b8"/>
+</pattern>
 </defs>
 <g clip-path="url(#bg-kitchen-clip)">
-<rect width="240" height="240" fill="#fffaf2"/>
-<path d="M0 40h240M0 80h240M0 120h240M0 160h240M0 200h240M40 0v240M80 0v240M120 0v240M160 0v240M200 0v240" stroke="#f1e2c8" stroke-width="4"/>
-<path d="M42 42h36v36H42zM162 2h36v36h-36zM202 122h36v36h-36zM2 162h36v36H2z" fill="#ffe2b8"/>
-<path d="M2 82h36v36H2zM202 42h36v36h-36zM42 202h36v36H42zM162 162h36v36h-36z" fill="#cdebdb"/>
+<rect width="240" height="240" fill="#cdebdb"/>
+<!-- rail with a ladle and a spatula on the left, a pan and a whisk on the right -->
+<rect y="24" width="240" height="6" fill="#c07a42"/>
+<path d="M16 30h5v40h-5z" fill="#c07a42"/>
+<circle cx="18.5" cy="78" r="11" fill="#c07a42"/>
+<path d="M38 30h5v34h-5zM32 62h17v26q0 5-5 5h-7q-5 0-5-5z" fill="#e8826a"/>
+<path d="M200 30h5v30h-5z" fill="#737b91"/>
+<circle cx="202.5" cy="76" r="18" fill="#737b91"/>
+<path d="M224 30h5v32h-5z" fill="#c07a42"/>
+<ellipse cx="226.5" cy="76" rx="8" ry="16" fill="#f0cf7a"/>
+<!-- counter and tiles -->
+<rect y="152" width="240" height="88" fill="url(#bg-kitchen-tiles)"/>
+<rect y="146" width="240" height="8" fill="#c07a42"/>
 </g>
 </svg>
