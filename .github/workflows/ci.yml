@@ -96,6 +96,9 @@ jobs:
           check /auth/providers 'providers' || fail=1
           check /content/index.json '"formula1"' || fail=1
           check /content/index.json '"daily-life"' || fail=1
+          check /js/app.js 'gateAns' || fail=1
+          check /content/catalogue.json '"gate"' || fail=1
+          check /content/lessons/pets-1.json '"variants"' || fail=1
           check /content/lessons/formula1-12.json '"id": "formula1-12"' || fail=1
           check /content/handoff.json 'NOTA DE CLASE' || fail=1
           check /content/lessons/formula1-1.json '"id": "formula1-1"' || fail=1

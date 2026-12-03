@@ -30,3 +30,20 @@ Short log of what the owner has decided, newest last. Anything not here is still
 - **Interest table:** the ten rows that broke a phrase and seven stiff ones were fixed; rows no longer carry "my"/"mi" (they read wrong in a question); the seven drink rows were left, as the report advises.
 - **Intro animation:** it takes the place of the sample phrase card on the landing, full width of the phone, fetched after the page is up; if it fails the sample card returns. Its three smallest text sizes went from 10.5–11 px to 11.5 px.
 - **CI runs the validator with `--complete`** for every topic: all 26 are written.
+
+## Review pass, 3 Dec 2026 (night), decided by the fixer under the same mandate
+
+- **Reviewers' lists:** every "must" and "should" of the three reviews was applied or was already resolved; `docs/review-applied.md` has the counts and each item.
+- **A slash form the integrator had already bracketed stays as the author wrote it** ("[solo/a]", "[ocupado/a]"); the reviewers' gender-free rewordings ("sin compañía", "con mucho trabajo") were not applied on top.
+- **D1/G1, gendered role nouns:** the learner-gender answer resolves them; every such option is in brackets, and "Prefiero no decir" writes both words, keeping forms side by side together ("profesor universitario o profesora universitaria").
+- **Lexicon:** *He's* is `jiis`, *She's* `shiis` (*His* stays `jis`); *year* is `yir`, the one exception to "y is written i".
+- **Pets asks "¿Tienes mascota?" before its first lesson** (owner's decision). "Sí": the topic as written. "No, pero hay un animal que quiero mucho (de un familiar, de un vecino o de antes)": a variant wording of every pets lesson, with nothing about owning, feeding daily, the vet or adopting. "No": the learner chooses cats, dogs or all animals and goes to the generic topic with that interest; pets leaves their topics.
+- **Gate and variants are format, not page code:** `gate` on the catalogue topic, `variants` in the lesson, and the validator checks each variant as a whole lesson and topic (spec 4.6).
+- **Two options may share their English** ("a cat": "un gato", "una gata") when one carries a key `k`, which is what the profile stores.
+- **Nobody is made to claim a wish or a liking:** "I {want} to adopt another pet" (want / don't want), "I'm going to play with {petname}" in place of adopting one day, "My neighborhood is {placeq}" (with "noisy") in place of "I like where I live because…".
+- **Three interest rows were added for the pets gate:** `cats`, `dogs`, `animals` ("I like cats", "I see cats on weekends").
+- **The seven drink rows:** no lesson uses a bare "more" (the option is "more often"), so the word order problem cannot appear; the frame in the spec and in `interests.json` now says "more often". `beer` and `cheese` say "drink craft beer" and "eat cheese": most people who like them do not make them. The other five were read in every frame and left.
+- **Where a reviewer's text broke a validator limit, the wording was adapted and the limit kept:** `formula1-4` q2 "What do you really like about it?", `pets-7` q1 "How many of you are at home?", `pets-11` p4 without "tomorrow", `my-interest-1` p5 "I love {thing} very much.", `formula1-2` hunt gloss, "a special-ed teacher".
+- **Validator:** in a `{pron}` lesson a bare both-genders form is refused in every phrase and question that is not about the person (not only in sentences that open with "I"); "special-ed" is allowed as an adjective.
+- **`tests/e2e.js` was deleted;** `tests/live_check.js` is the browser test, for the local server and for the published site.
+- **Known limit, for the owner:** the middle gate answer puts an animal "de antes" together with a living one; sessions 5 and 7 of the variant speak of the animal in the present. Splitting that answer in two would fix it.

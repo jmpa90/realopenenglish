@@ -560,7 +560,39 @@ named person is a public figure: those are the reviewer's.
 - **Nothing presumptuous:** do not assume a job, a partner, children or retirement. Offer them as options.
   `daily-life` in particular assumes nothing, because every learner of a three-session topic continues there.
 - **Cats first in `pets`.** Option lists start with cats, and every phrase sounds right for a person with one
-  cat.
+  cat. The topic asks first whether the learner has a pet (section 4.6): nobody says "I have a cat" untruly.
+- **Nobody is made to claim a wish or a liking.** "I want to adopt…", "I like where I live…" need an answer
+  that makes them true for everyone ("I {want} to adopt…": want / don't want), or other wording.
+
+### 4.6 A topic's gate, variants, and options that share their English
+
+Some topics are only true for some learners (`pets` assumes a pet). The topic's catalogue entry may carry a
+`gate`: one question the page asks before the learner's first lesson of that topic, with two to four answers.
+
+```json
+"gate": {"ask_es": "¿Tienes mascota?", "options": [
+  {"id": "yes", "es": "Sí"},
+  {"id": "loved", "es": "No, pero hay un animal que quiero mucho (…)", "variant": true},
+  {"id": "no", "es": "No", "route": {"ask_es": "¿Qué animales te gustan más?",
+     "rows": [{"row": "cats", "es": "Los gatos"}, {"row": "animals", "es": "Todos los animales"}]}}]}
+```
+
+- An answer with neither field keeps the topic as written.
+- **`variant: true`:** the learner gets the *variant* of each lesson of the topic. A lesson (or checkpoint)
+  writes it under `"variants": {"<answer id>": {…}}`, with any of `title_es`, `goal_es`, `slots`, `phrases`,
+  `words`, `tip`, `sound`, `hunt`, `exercises`, `dialogue`, `review`, `agree`. `phrases` and `dialogue` list
+  whole items and replace the lesson's items with the same `id`; every other field replaces the lesson's whole.
+  A lesson without a variant is used as it is. The validator rebuilds every lesson of the topic as that learner
+  gets it and runs all the rules on the result (limits, grammar by session, every word taught in order, one
+  definition per slot), reporting with the prefix `[variant <id>]`. The answer is kept in the profile
+  (`gates`), shown under "Sobre mí", and can be changed there.
+- **`route`:** the learner leaves the topic and gets the generic topic with the interest row they choose
+  (`rows`, ids of `content/interests.json`; one row asks nothing). Nothing is stored for the topic.
+- A learner who already did a class of the topic is not asked: they are the topic as written.
+
+**Options that share their English.** The learner's answer to a choice slot is stored as the option's English
+text. Where two options have the same English ("a cat": "un gato", "una gata"), one of them carries a key,
+`"k": "a female cat"` (lower-case words, not shown), and that is what is stored.
 
 ## 5. The spine and the topics
 
