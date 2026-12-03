@@ -262,4 +262,54 @@ test('a version-1 profile is converted and a full profile fits the server limit'
   assert.ok(YE.bytes(u) <= 32768, 'after trimming it fits: ' + YE.bytes(u));
   assert.strictEqual(u.classes.length, 24); assert.ok(u.classes[23].note.raw);
 });
+test('the animal and its keepsakes: read from what was lived, files exist, older profiles migrate, the profile stays small', () => {
+  const avatars = path.join(root, 'assets', 'avatars');
+  // every animal and every keepsake has its file; the ids agree with the moments and the checkpoints
+  for (const a of YE.ANIMALS) for (const id of [a.id, a.id + '.paw']) assert.ok(fs.existsSync(path.join(avatars, YE.avatarFile(id))), id);
+  assert.strictEqual(YE.ANIMALS[0].id, 'cat-orange', 'a cat comes first');
+  for (const k of YE.KEEPSAKES) {
+    assert.ok(fs.existsSync(path.join(avatars, YE.avatarFile(k.item))), k.item);
+    assert.ok(YE.AVATAR_SLOTS.includes(k.slot) && YE.avatarFile(k.item).startsWith('items/' + k.slot + '/'), k.item + ' is in its slot');
+    assert.ok(/^(De|Del) /.test(k.mem) && !/[.!]$/.test(k.mem), k.mem);
+  }
+  assert.ok(fs.existsSync(path.join(avatars, YE.avatarFile('bg-cream'))));
+  assert.deepStrictEqual(YE.KEEPSAKES.filter(k => k.ev.startsWith('ms:')).map(k => k.ev.slice(3)), YE.MILESTONES.map(m => m.id), 'one keepsake per moment');
+  assert.deepStrictEqual(YE.KEEPSAKES.filter(k => k.ev.startsWith('cp:')).map(k => k.ev.slice(3)), Object.keys(YE.CHECKPOINTS), 'one per checkpoint');
+  assert.strictEqual(new Set(YE.KEEPSAKES.map(k => k.item)).size, YE.KEEPSAKES.length);
+  // no file of the folder is unused: the site stays light
+  const used = new Set(YE.ANIMALS.flatMap(a => [a.id, a.id + '.paw']).concat(YE.KEEPSAKES.map(k => k.item), 'bg-cream').map(YE.avatarFile));
+  const onDisk = fs.readdirSync(avatars, { recursive: true }).map(f => String(f).replace(/\\/g, '/')).filter(f => f.endsWith('.svg'));
+  assert.deepStrictEqual(onDisk.filter(f => !used.has(f)), []);
+  assert.ok(onDisk.reduce((sum, f) => sum + fs.statSync(path.join(avatars, f)).size, 0) < 80000, 'under 80 kB of pictures');
+
+  // nothing lived, nothing kept
+  const u = YE.newProfile(); u.name = 'Ana';
+  assert.strictEqual(u.avatar, null);
+  assert.deepStrictEqual(YE.keepsakesOf(u), []);
+  assert.deepStrictEqual(YE.avatarLayers(u, 'cat-orange'), ['items/background/bg-cream.svg', 'bases/cat-orange.svg']);
+  assert.strictEqual(YE.avatarLabel(u, 'cat-orange'), 'Gato naranjo');
+  // a profile from before the animals: its moments, checkpoint and tutor class are already keepsakes
+  u.ms.caught_word = { d: '2026-12-02', w: 'En la radio' }; u.ms.said_it = { d: '2026-12-01' }; u.ms.by_accident = { d: '2026-12-05' };
+  u.cp[6] = { d: '2026-12-04', heard: 5, of: 6, recall: 4 };
+  u.classes.push({ lesson: 'formula1-1', date: '2026-11-30', t: 'x', n: 3, values: {} }, { lesson: 'formula1-2', date: '2026-12-01', t: 'x', n: 3, values: {}, self: { how: 'ok' } });
+  const m = YE.migrate(JSON.parse(JSON.stringify(u))).profile;
+  assert.strictEqual(m.avatar, null, 'not asked yet');
+  assert.deepStrictEqual(YE.keepsakesOf(m).map(k => [k.ev, k.d]), [['ms:said_it', '2026-12-01'], ['tutor', '2026-12-01'], ['ms:caught_word', '2026-12-02'], ['cp:6', '2026-12-04'], ['ms:by_accident', '2026-12-05']]);
+  assert.strictEqual(YE.keepsakesOf(m).find(k => k.ev === 'ms:caught_word').w, 'En la radio');
+  // it wears the newest of each slot until the learner chooses
+  m.avatar = { b: 'dog-quiltro', w: {} };
+  assert.deepStrictEqual(YE.wornItems(m), { background: 'bg-night', head: 'head-headphones', held: 'held-book' });
+  assert.deepStrictEqual(YE.avatarLayers(m, 'dog-quiltro'), ['items/background/bg-night.svg', 'bases/dog-quiltro.svg', 'items/head/head-headphones.svg', 'items/held/held-book.svg', 'bases/dog-quiltro.paw.svg']);
+  assert.strictEqual(YE.avatarLabel(m, 'dog-quiltro'), 'Quiltro con audífonos y libro, sobre un fondo de noche estrellada');
+  m.avatar.w = { held: 'held-vinyl', head: '', background: 'bg-library' };   // a choice, nothing, and an item not lived
+  assert.deepStrictEqual(YE.wornItems(m), { held: 'held-vinyl' });
+  assert.strictEqual(YE.avatarLabel(m, 'dog-quiltro'), 'Quiltro con disco de vinilo');
+  assert.deepStrictEqual(YE.avatarLayers(m, 'dog-quiltro', YE.KEEPSAKES[0]), ['items/background/bg-cream.svg', 'bases/dog-quiltro.svg', 'items/held/held-hello.svg', 'bases/dog-quiltro.paw.svg']);
+  // what is stored is cleaned on the way in, and survives a round trip
+  const back = YE.migrate(JSON.parse(JSON.stringify(m))).profile;
+  assert.deepStrictEqual(back.avatar, { b: 'dog-quiltro', w: { held: 'held-vinyl', head: '', background: 'bg-library' } });
+  for (const [stored, want] of [[{ b: 'dragon', w: { held: 'held-trophy', hat: 'x' }, extra: 'y'.repeat(999) }, { b: '', w: {} }], [{ b: '' }, { b: '', w: {} }], ['cat', null], [[1], null], [undefined, null]])
+    assert.deepStrictEqual(YE.migrate(Object.assign(JSON.parse(JSON.stringify(u)), { avatar: stored })).profile.avatar, want);
+  assert.ok(YE.bytes(back.avatar) < 120, 'the animal takes ' + YE.bytes(back.avatar) + ' bytes of the profile');
+});
 console.log(`\n${n} tests passed`);

@@ -4,7 +4,9 @@
      node tests/live_check.js https://d1r7cqnu0knji5.cloudfront.net
    The landing with the intro animation, first runs, sessions in sequence with the hand-off text and pasted
    notes, a checkpoint, the pets gate with each of its three answers, the learner's own gender (first run, a
-   profile that was never asked, the switch under "Sobre mí"), and the generic topic. Fails on any console
+   profile that was never asked, the switch under "Sobre mí"), the generic topic, the two-tap log, the moments,
+   the animal and its keepsakes (first run, an older profile, 320 px with the largest text), a version-1
+   profile and the design preview. Account mode is not covered: sign-in is off on the published site. Fails on any console
    error or failed request, on a slash form ("cansado/a"), a "pronto"/"adelantar" or an unfilled slot on a screen,
    and on a screen wider than the phone. Speech is a stand-in. Needs Playwright (NODE_PATH may have to point
    at it). SHOTS=dir saves pictures. ONLY=3,5 runs only those sections. */
@@ -61,9 +63,36 @@ async function firstRun(page, o) {
   await snap(page, 'topics-' + o.name);
   for (const id of o.pick || []) await page.locator(`[data-a=obToggle][data-v="${id}"]`).click();
   await clean(page, 'topics');
-  await btn(page, 'Continuar'); await btn(page, 'Empezar', true);
+  await btn(page, 'Continuar');
+  // the animal: asked once, cats first, skippable, and never a word about what it may get
+  const ask = await clean(page, 'animal');
+  has(ask, 'Elige un animal que te acompañe');
+  assert.strictEqual(await page.locator('[data-a=obAnimal]').first().getAttribute('data-v'), 'cat-orange', 'a cat comes first');
+  assert.strictEqual(await page.locator('[data-a=obAnimal]').count(), 9);
+  if (o.animal) {
+    await page.locator(`[data-a=obAnimal][data-v="${o.animal}"]`).click();
+    assert.strictEqual(await page.locator(`[data-a=obAnimal][data-v="${o.animal}"]`).getAttribute('aria-pressed'), 'true');
+    has(await page.locator(`[data-a=obAnimal][data-v="${o.animal}"]`).innerText(), '✓', 'the choice is marked with more than colour');
+    await snap(page, 'animal-' + o.name);
+    await btn(page, 'Continuar');
+  } else await btn(page, 'Prefiero no elegir ahora');
+  await btn(page, 'Empezar', true);
   await page.locator('#classCard').waitFor();
+  assert.strictEqual((await stored(page)).avatar.b, o.animal || '');
+  assert.strictEqual(await page.locator('.hello .av').count(), o.animal ? 1 : 0, 'the animal is on the home screen only when one was chosen');
 }
+// Every picture is drawn (all its layers loaded) and carries one label; nothing about items not lived is on the screen.
+async function pictures(page, where) {
+  await page.waitForFunction(() => [...document.querySelectorAll('.av img')].every(i => i.complete), null, { timeout: 10000 });
+  const bad = await page.evaluate(() => [...document.querySelectorAll('.av')].filter(a => !a.getAttribute('aria-label') || a.getAttribute('role') !== 'img'
+    || [...a.querySelectorAll('img')].some(i => !i.complete || !i.naturalWidth || i.getAttribute('alt') !== '')).length);
+  assert.strictEqual(bad, 0, where + ': a picture without its label or with a layer that did not load');
+  const t = await view(page);
+  for (const w of ['desbloque', 'bloquead', 'premio', 'gana ', 'ganar', 'ganaste', 'faltan', 'te falta', 'racha', 'puntos', 'colección', ' de 11', 'próximo recuerdo'])
+    hasNot(t.toLowerCase(), w, where + ': keepsakes are never prizes, counted or announced');
+  for (const k of NOT_LIVED) hasNot(t, k, where + ': an item is never shown before it is lived');
+}
+let NOT_LIVED = [];
 /* Plays the class on screen to its last screen; returns what it showed.
    o.prefer: answers to tap where a question offers one of them (the stored value of the option). */
 async function play(page, id, o) {
@@ -140,6 +169,8 @@ const tab = async (page, v) => {   // the tabs are only on the main screens
   if (!(await page.locator(`#nav:not(.hidden) [data-a=tab][data-v=${v}]`).count())) { await page.goto(BASE + '/'); await page.locator('#classCard').waitFor(); }
   await page.locator(`[data-a=tab][data-v=${v}]`).click();
 };
+const ITEMS = ['Cartel de saludo', 'Disco de vinilo', 'Lentes de lectura', 'Ampolleta', 'Claqueta', 'Taza de café', 'Noche estrellada', 'Lentes de estrella', 'Audífonos', 'Libro', 'Biblioteca'];
+const lived = (...names) => { NOT_LIVED = ITEMS.filter(n => !names.includes(n)); };
 const stored = page => page.evaluate(() => JSON.parse(localStorage.getItem('roe-guest-v1')));
 const has = (text, part, why) => assert.ok(text.includes(part), `${why || 'expected'} «${part}» in: ${text.slice(0, 700)}`);
 const hasNot = (text, part, why) => assert.ok(!text.includes(part), `${why || 'not expected'} «${part}» in: ${text.slice(0, 700)}`);
@@ -180,18 +211,25 @@ async function note(page, text, expect) {
   });
 
   await section(2, 'a first run, Fórmula 1 sessions 1 to 3 with the hand-off and notes', async () => {
-    await firstRun(page, { name: 'Camila', pick: ['formula1'], g: 'Como a ella' });
+    await firstRun(page, { name: 'Camila', pick: ['formula1'], g: 'Como a ella', animal: 'cat-orange' });
     assert.ok(!(await page.locator('.intro-slot, .yei').count()), 'no animation above the lessons');
     r = await startClass(page, 'formula1-1');
     has(r.card, 'Tu primera clase');
     const hand = await page.locator('#handoffText').evaluate(e => e.textContent);
     for (const t of ['Camila', '1. I like Formula 1.', 'NOTA DE CLASE', 'ninguna, es mi primera clase']) has(hand, t);
-    await note(page, 'NOTA DE CLASE\nFrases bien: 1, 2\nFrases por repasar: 3\nNo alcanzamos: -\nComentario: Muy buen comienzo.\nFIN DE NOTA', 'te entendió 2 de 3 frases');
+    lived();
+    assert.ok(!(await page.locator('.av').count()), 'no animal on the last screen of a class before anything was lived');
+    await pictures(page, 'end of class 1');
+    const done1 = await note(page, 'NOTA DE CLASE\nFrases bien: 1, 2\nFrases por repasar: 3\nNo alcanzamos: -\nComentario: Muy buen comienzo.\nFIN DE NOTA', 'te entendió 2 de 3 frases');
+    lived('Audífonos');
+    has(done1, 'Audífonos'); has(done1, 'De tu primera clase con tu profe');
+    await pictures(page, 'first class with the tutor'); await snap(page, 'keepsake-tutor');
+    assert.strictEqual((await stored(page)).avatar.w.head, 'head-headphones', 'the animal puts it on');
     r = await startClass(page, 'formula1-2');
     assert.ok(r.card.includes('Tu clase 2') && r.seen.includes('recall'), r.card);
     const hand2 = await page.locator('#handoffText').evaluate(e => e.textContent);
     has(hand2, 'Nota: 2 de 3 frases bien.'); has(hand2, 'R1. ');
-    await note(page, 'NOTA DE CLASE\nFrases bien: -\nFrases por repasar: -\nNo alcanzamos: 1, 2, 3\nFIN DE NOTA', 'No alcanzaron a ver las frases');
+    hasNot(await note(page, 'NOTA DE CLASE\nFrases bien: -\nFrases por repasar: -\nNo alcanzamos: 1, 2, 3\nFIN DE NOTA', 'No alcanzaron a ver las frases'), 'Audífonos', 'only the first class with the tutor leaves a keepsake');
     r = await startClass(page, 'formula1-3');
     has(r.card, 'Tu clase 3');
     hasNot(await page.locator('#handoffText').evaluate(e => e.textContent), '0 de 0');
@@ -307,16 +345,28 @@ async function note(page, text, expect) {
   });
 
   await section(9, 'daily-life 1 to 6: nobody says they like where they live, and the checkpoint counts', async () => {
-    await firstRun(page, { name: 'Elena', pick: ['daily-life'], g: 'Como a ella', door: 'Me defiendo' });
+    await firstRun(page, { name: 'Elena', pick: ['daily-life'], g: 'Como a ella', door: 'Me defiendo', animal: 'dog-quiltro' });
+    lived();
     let all = '';
     for (let k = 1; k <= 6; k++) {
       r = await startClass(page, 'daily-life-' + k, { prefer: ['noisy', 'retired'] });
       all += r.es + ' | ' + r.talk + ' | ';
+      if (k < 6) { assert.ok(!(await page.locator('.av').count()), 'a lesson leaves no keepsake and shows no animal'); await pictures(page, 'end of daily-life-' + k); }
       if (k === 1) { has(r.es, 'Soy jubilada.'); has(r.slots, 'trabajo en una oficina'); }
       if (k === 4) { has(r.es, 'Mi barrio es ruidoso.'); has(r.es, 'My neighborhood is noisy.'); has(r.talk, '¿Cómo es tu barrio?'); has(r.talk, '¿Eres una persona de mañanas?'); }
     }
     hasNot(all, 'Me gusta donde vivo'); hasNot(all, 'I like where I live');
     assert.ok(/Entendiste \d+ de \d+ sin ver el español\./.test(r.end), r.end.slice(0, 300));
+    // the checkpoint leaves a keepsake, said in one quiet line under the result
+    lived('Libro');
+    const kp = await page.locator('#cpResult .keepsake').innerText();
+    has(kp, 'Libro'); has(kp, 'Del repaso en que contaste quién eres en un minuto');
+    await pictures(page, 'checkpoint 6'); await snap(page, 'keepsake-checkpoint');
+    assert.strictEqual((await stored(page)).avatar.w.held, 'held-book');
+    await page.locator('#cpResult .kp').click();
+    has(await clean(page, 'the memory of the checkpoint'), 'Sus recuerdos');
+    has(await page.locator('.av.big').getAttribute('aria-label'), 'Quiltro con libro');
+    await pictures(page, 'memories after the checkpoint');
   });
 
   await section(10, 'one reviewed lesson of trades, health, family and music', async () => {
@@ -338,6 +388,173 @@ async function note(page, text, expect) {
     has(await page.locator('#handoffText').evaluate(e => e.textContent), '1. I like fishing.');
     await page.context().close(); page = await open(browser);
     await firstRun(page, { name: 'Rosa', about: 'xyzzy qwerty plugh', pick: ['cooking'], expectTopics: 'Todavía no tengo clases sobre eso' });
+  });
+
+  await section(12, 'the day: the two-tap log, a moment in one tap, its keepsake and its memory, kept after a reload', async () => {
+    await firstRun(page, { name: 'Carmen', pick: ['cooking'], g: 'Como a ella', animal: 'cat-orange' });
+    lived();
+    await pictures(page, 'home, first day');
+    has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato naranjo');
+    // the log: what, then how much
+    has(await page.locator('#logCard').innerText(), '¿Tuviste inglés hoy?');
+    assert.ok(!(await page.locator('#logDone').count()));
+    assert.strictEqual(await page.locator('.week span.on').count(), 0);
+    await page.locator('[data-a=logWhat][data-v=song]').click();
+    has(await page.locator('#logCard').innerText(), '¿Cuánto entendiste?');
+    await page.locator('[data-a=logHow][data-v="1"]').click();
+    has(await page.locator('#logDone').innerText(), '🎵');
+    assert.strictEqual(await page.locator('.week span.on').count(), 1, 'today is marked in the week');
+    let p = await stored(page);
+    assert.deepStrictEqual(p.log.map(e => [e.w, e.u]), [['song', 1]]); assert.strictEqual(p.days, 1);
+    // the moments: the next two, the rest behind "Otra cosa", one tap to record
+    assert.deepStrictEqual(await page.locator('#momentsCard [data-a=ms]').evaluateAll(els => els.map(e => e.dataset.v)), ['said_it', 'caught_word'], 'the next two moments');
+    await btn(page, 'Otra cosa');
+    assert.strictEqual(await page.locator('#momentsCard [data-a=ms]').count(), 8);
+    await page.locator('#momentsCard [data-a=ms][data-v=caught_word]').click();
+    lived('Disco de vinilo');
+    let card = await page.locator('#msCard').innerText();
+    has(card, 'Anotado en tu bitácora'); has(card, 'Reconocí una palabra mía en una canción o un video');
+    has(card, 'Tu animal guarda un recuerdo de este día'); has(card, 'Disco de vinilo'); has(card, 'Del día que reconociste una palabra tuya en una canción o un video');
+    await page.fill('#msWhere', 'En una canción en la radio'); await btn(page, 'Guardar', true);
+    has(await page.locator('#msCard').innerText(), 'En una canción en la radio');
+    await clean(page, 'home after a moment'); await pictures(page, 'home after a moment'); await snap(page, 'moment-keepsake');
+    has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato naranjo con disco de vinilo', 'the animal on the home screen has it on');
+    p = await stored(page);
+    assert.ok(p.ms.caught_word.d && p.ms.caught_word.w === 'En una canción en la radio');
+    assert.deepStrictEqual(p.avatar, { b: 'cat-orange', w: { held: 'held-vinyl' } }, 'the profile keeps the animal and what it has on, nothing else');
+    // tap the keepsake: the memory
+    await page.locator('#msCard .kp').click();
+    let mem = await clean(page, 'memories');
+    has(mem, 'Sus recuerdos'); has(mem, 'Disco de vinilo'); has(mem, 'Anotaste: «En una canción en la radio»'); has(mem, 'Tu animal lleva puesto este recuerdo.');
+    await pictures(page, 'memories'); await snap(page, 'memories');
+    await btn(page, 'Quitárselo');
+    has(await view(page), 'Tu animal no lleva puesto este recuerdo.');
+    assert.strictEqual(await page.locator('.av.big').getAttribute('aria-label'), 'Gato naranjo');
+    await btn(page, 'Ponérselo');
+    assert.strictEqual(await page.locator('.av.big').getAttribute('aria-label'), 'Gato naranjo con disco de vinilo');
+    // after a reload everything is still there: the log, the moment, the animal with its keepsake
+    await page.goto(BASE + '/'); await page.locator('#classCard').waitFor();
+    has(await page.locator('#logDone').innerText(), '🎵');
+    has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato naranjo con disco de vinilo');
+    assert.deepStrictEqual(await page.locator('#momentsCard [data-a=ms]').evaluateAll(els => els.map(e => e.dataset.v)), ['said_it', 'read_it'], 'a recorded moment is not offered again');
+    await page.locator('.hello [data-a=mem]').click();
+    has(await view(page), 'Sus recuerdos'); await btn(page, 'Volver');
+    // "Mi avance": the moment with its date, its place and its keepsake; a second moment from there
+    await tab(page, 'avance');
+    let av = await clean(page, 'Mi avance');
+    has(av, 'En una canción en la radio'); has(av, 'Disco de vinilo');
+    assert.strictEqual(await page.locator('#moments .rung.got').count(), 1);
+    assert.strictEqual(await page.locator('.hello .av').count(), 1, 'the animal is on the moments view');
+    await pictures(page, 'Mi avance');
+    await page.locator('#moments [data-a=ms][data-v=by_accident]').click();
+    lived('Disco de vinilo', 'Noche estrellada');
+    has(await page.locator('#msCard').innerText(), 'Noche estrellada');
+    has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato naranjo con disco de vinilo, sobre un fondo de noche estrellada');
+    await pictures(page, 'Mi avance, two moments'); await snap(page, 'avance');
+    // small phone and the largest text: nothing spills, on the views with the animal
+    await tab(page, 'yo');
+    await page.locator('#settings [data-a=setBig][data-v="2"]').click();
+    await page.setViewportSize({ width: 320, height: 640 });
+    has(await page.locator('#animalMine').innerText(), 'Gato naranjo');
+    await clean(page, 'Sobre mí at 320 px, largest text');
+    await page.locator('#animalMine [data-a=mem]').click();
+    await clean(page, 'memories at 320 px, largest text'); await snap(page, 'memories-320-big');
+    await btn(page, 'Cambiar de animal');
+    await clean(page, 'choosing at 320 px, largest text'); await snap(page, 'animals-320-big');
+    await page.locator('[data-a=animalSet][data-v=owl]').click();
+    has(await page.locator('#animalMine').innerText(), 'Búho');
+    await tab(page, 'hoy');
+    await clean(page, 'home at 320 px, largest text');
+    has(await page.locator('.hello .av').getAttribute('aria-label'), 'Búho con disco de vinilo', 'another animal keeps the same keepsakes');
+    await tab(page, 'avance'); await clean(page, 'Mi avance at 320 px, largest text');
+    // "Prefiero no tener animal": the animal leaves every screen, the moments stay
+    await tab(page, 'yo'); await page.locator('#animalMine [data-a=animalEdit]').click();
+    await btn(page, 'Prefiero no tener animal');
+    assert.strictEqual(await page.locator('.av').count(), 0);
+    await tab(page, 'avance');
+    assert.strictEqual(await page.locator('.av, .kp').count(), 0, 'no animal, no keepsake lines');
+    assert.strictEqual(await page.locator('#moments .rung.got').count(), 2);
+    await tab(page, 'hoy');
+    assert.ok(!(await page.locator('#animalCard').count()), 'and the question is not asked again');
+  });
+
+  await section(13, 'a profile from before the animals: asked once on the home screen, and what was lived is already kept', async () => {
+    await seed(page, { v: 2, name: 'Marta', door: 'me-defiendo', topics: ['formula1'], interests: [], set: SET, vals: {},
+      ms: { read_it: { d: '2026-11-20', w: 'En el metro' }, laughed: { d: '2026-11-28' } }, cp: {},
+      classes: [{ lesson: 'formula1-1', date: '2026-11-18', values: {}, t: 'Yo y mi tema', n: 3, self: { how: 'ok' } }] });
+    lived();
+    assert.strictEqual(await page.locator('.av').count(), 0, 'no animal until one is chosen');
+    has(await page.locator('#animalCard').innerText(), '¿Quieres un animal que te acompañe?');
+    await clean(page, 'home with the question'); await pictures(page, 'home with the question'); await snap(page, 'animal-card');
+    assert.ok((await stored(page)).avatar == null, 'looking answers nothing');
+    await btn(page, 'Elegir un animal');
+    assert.strictEqual(await page.locator('[data-a=animalSet]').first().getAttribute('data-v'), 'cat-orange', 'a cat comes first');
+    await clean(page, 'choosing'); await pictures(page, 'choosing');
+    await page.locator('[data-a=animalSet][data-v=cat-tuxedo]').click();
+    await page.locator('#classCard').waitFor();
+    lived('Lentes de lectura', 'Lentes de estrella', 'Audífonos');
+    assert.ok(!(await page.locator('#animalCard').count()), 'the card leaves when answered');
+    has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato de esmoquin con lentes de estrella y audífonos', 'it has on the newest keepsake of each kind');
+    assert.deepStrictEqual((await stored(page)).avatar, { b: 'cat-tuxedo', w: {} });
+    await page.locator('.hello [data-a=mem]').click();
+    const mem = await clean(page, 'memories of an older profile');
+    for (const t of ['Lentes de estrella', 'Lentes de lectura', 'Audífonos', 'De tu primera clase con tu profe']) has(mem, t);
+    await pictures(page, 'memories of an older profile');
+    await page.locator('[data-a=memOpen][data-v="ms:read_it"]').click();
+    has(await view(page), 'Fue el 20 nov. Anotaste: «En el metro»'); has(await view(page), 'Tu animal no lleva puesto este recuerdo.');
+    await btn(page, 'Ponérselo');
+    has(await page.locator('.av.big').getAttribute('aria-label'), 'con lentes de lectura y audífonos');
+    await page.goto(BASE + '/'); await page.locator('#classCard').waitFor();
+    has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato de esmoquin con lentes de lectura y audífonos', 'kept after a reload');
+    assert.ok(!(await page.locator('#animalCard').count()), 'asked once');
+    // "Prefiero no elegir ahora" also answers it
+    await page.context().close(); page = await open(browser);
+    await seed(page, { v: 2, name: 'Luis', door: 'cero', topics: ['formula1'], interests: [], set: SET, vals: {}, classes: [] });
+    await btn(page, 'Ahora no');
+    assert.ok(!(await page.locator('#animalCard, .av').count()));
+    await page.goto(BASE + '/'); await page.locator('#classCard').waitFor();
+    assert.ok(!(await page.locator('#animalCard, .av').count()), 'not asked again');
+    await tab(page, 'yo');
+    has(await page.locator('#animalMine').innerText(), 'Elegir un animal');
+  });
+
+  await section(14, 'a version-1 profile: name and "about" kept, told plainly, set up again', async () => {
+    await page.goto(BASE + '/');
+    await page.evaluate(() => { localStorage.clear(); localStorage.setItem('roe-guest-v1', JSON.stringify({ name: 'Jorge', level: 'basico', about: 'Soy mecánico y me gusta el fútbol', lessons: [1, 2, 3], points: 120, facts: [] })); });
+    await page.goto(BASE + '/');
+    await page.getByText('Actualizamos Ya Entendí').waitFor();
+    const v1 = await clean(page, 'version 1');
+    has(v1, 'tu avance anterior no se pudo conservar'); has(v1, 'Guardamos tu nombre y lo que nos contaste de ti');
+    await snap(page, 'v1');
+    await btn(page, 'Continuar');
+    assert.strictEqual(await page.inputValue('#obName'), 'Jorge'); await btn(page, 'Continuar');
+    assert.ok(await page.locator('[data-a=obDoor][data-v=otra-vez].sel').count(), 'the old level chose the door'); await btn(page, 'Continuar');
+    await btn(page, 'Escuchar'); await btn(page, 'Se entiende bien'); await btn(page, 'Así está bien'); await btn(page, 'Prefiero no usar el micrófono');
+    await btn(page, 'Como a él'); await btn(page, 'Continuar');
+    assert.strictEqual(await page.inputValue('#obAbout'), 'Soy mecánico y me gusta el fútbol'); await btn(page, 'Continuar');
+    has(await view(page), 'Tus clases van a tratar de:');
+    await btn(page, 'Continuar'); await page.locator('[data-a=obAnimal][data-v=dog-beagle]').click(); await btn(page, 'Continuar'); await btn(page, 'Empezar', true);
+    await page.locator('#classCard').waitFor();
+    const p = await stored(page);
+    assert.deepStrictEqual([p.v, p.name, p.about, p.door, p.classes, p.avatar], [2, 'Jorge', 'Soy mecánico y me gusta el fútbol', 'otra-vez', [], { b: 'dog-beagle', w: {} }]);
+    assert.ok(p.topics.length > 0 && !('points' in p) && !('lessons' in p), JSON.stringify(p.topics));
+    has(await page.locator('#classCard').innerText(), 'Tu primera clase');
+    await page.goto(BASE + '/'); await page.locator('#classCard').waitFor();
+    hasNot(await view(page), 'Actualizamos Ya Entendí', 'said once');
+  });
+
+  await section(15, 'the design preview: reachable, not indexed, and nothing on the page links to it', async () => {
+    for (const path of ['/preview/design/', '/preview/design/index.html', '/preview/design/r/30-avatar.html', '/preview/design/r/13-lesson-repeat.html']) {
+      await page.goto(BASE + path);
+      assert.strictEqual(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex', path);
+      // the mock-ups load their pictures lazily, so each file is asked for
+      for (const src of await page.evaluate(() => [...new Set([...document.images].map(i => i.src))])) assert.strictEqual((await page.request.get(src)).status(), 200, src);
+      assert.ok(await page.evaluate(() => document.fonts.ready.then(() => document.documentElement.scrollWidth <= innerWidth)), path + ' fits the phone');
+    }
+    await page.goto(BASE + '/preview/design/');
+    await page.getByRole('link', { name: 'Mi animal y sus recuerdos' }).click();
+    await page.waitForURL('**/preview/design/r/30-avatar.html');
+    for (const f of ['/', '/js/app.js', '/js/player.js', '/js/logic.js', '/intro/intro.js']) hasNot(await (await page.request.get(BASE + f)).text(), 'preview', f + ' does not mention the preview');
   });
 
   await browser.close();
