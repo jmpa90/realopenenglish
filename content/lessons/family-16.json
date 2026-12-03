@@ -169,7 +169,7 @@
     {
       "id": "p3",
       "en": "We {wedo} together.",
-      "es": "Nos juntamos y {wedo}.",
+      "es": "{wedo} juntos.",
       "say": "ui {wedo} tu-GUE-der"
     },
     {
@@ -302,7 +302,7 @@
     {
       "id": "q2",
       "en": "What do you do together?",
-      "es": "¿Qué hacen cuando se ven?",
+      "es": "¿Qué hacen juntos?",
       "say": "uat du iu du tu-GUE-der",
       "answer": "p3",
       "keywords": [

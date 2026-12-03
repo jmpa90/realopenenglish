@@ -527,7 +527,8 @@ with new content. A row adds to the rows above it.
 
 From unit 3 a session belongs to a strand: 13 and 15 the topic strand (hobbies and jobs), 14 and 16 the life strand
 (`family`); `daily-life` writes both. A lesson counts only on the sessions 1 to 12 its learner walked (for a
-three-session topic, its own 1 to 3 and `daily-life` 4 to 12) and on earlier lessons of its own strand; its review
+three-session topic, its own 1 to 3 and `daily-life` 4 to 12; for `daily-life` itself, only 4 to 12, since
+every learner meets it) and on earlier lessons of its own strand; its review
 names only those. A reaction (a phrase opening *Me, That's, Really*) is `p4` or `p5`. A question phrase may carry
 `reply`, `{en, es, say}`: the short answer the page gives in "Tu repaso" and the tutor may say in English; taught
 words plus at most two new ones. Unit-3 tips: `short-answers`, `wh-do`, `them`, `reactions`, `repair`, and also

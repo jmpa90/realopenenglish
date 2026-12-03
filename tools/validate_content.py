@@ -1599,6 +1599,10 @@ def check_topic(rep, topic, lessons, ctx, complete):
             gaps = [s for s in range(1, depth + 1) if s not in lessons and s not in CHECKPOINTS] \
                 + [s for s in range(UNIT_FROM, n) if strand_of(s) == strand and writes(s) and s not in lessons]
             have = known | strand_known[strand]
+            if entry.get("fallback"):
+                # The fallback's later lessons are met by learners of every topic, who walked only daily-life 4 to 12
+                # (a three-session topic) before them: they may not count on daily-life 1 to 3.
+                have = (ctx.walked or set()) | strand_known[strand]
             if depth < SESSIONS and not entry.get("fallback"):
                 have = have | (ctx.walked or set())
                 if ctx.walked is None:

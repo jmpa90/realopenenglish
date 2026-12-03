@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Los que veo seguido",
-  "goal_es": "Vas a poder decir a quiénes de tu familia ves más, cada cuánto se ven y lo importantes que son para ti, y preguntarle a otra persona si tiene hijos.",
+  "goal_es": "Vas a poder decir a quiénes de tu familia ves más, cada cuánto los ves y lo importantes que son para ti, y preguntarle a otra persona si tiene hijos.",
   "slots": [
     {
       "id": "kin",
@@ -58,7 +58,7 @@
     {
       "id": "seewhen",
       "type": "choice",
-      "ask_es": "¿Cada cuánto se ven?",
+      "ask_es": "¿Cada cuánto los ves?",
       "options": [
         {
           "en": "every day",
@@ -103,7 +103,7 @@
     {
       "id": "p2",
       "en": "I see them {seewhen}.",
-      "es": "Nos vemos {seewhen}.",
+      "es": "Los veo {seewhen}.",
       "say": "ai sii dem {seewhen}"
     },
     {
@@ -248,7 +248,7 @@
     {
       "id": "q2",
       "en": "When do you see them?",
-      "es": "¿Cuándo se ven?",
+      "es": "¿Cuándo los ves?",
       "say": "uen du iu sii dem",
       "answer": "p2",
       "keywords": [
