@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "id": "trades-3",
+  "topic": "trades",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Hablar con un cliente",
+  "goal_es": "Vas a poder decirle a un cliente qué puedes arreglar y cuándo puedes empezar, preguntarle qué necesita y decir qué quieres.",
+  "slots": [
+    {"id": "repair", "type": "choice", "ask_es": "¿Qué arreglas más seguido?", "options": [
+      {"en": "a leak", "es": "una filtración", "say": "a liik"},
+      {"en": "the lights", "es": "las luces", "say": "de laits"},
+      {"en": "your roof", "es": "tu techo", "say": "ior ruf"},
+      {"en": "your door", "es": "tu puerta", "say": "ior dor"},
+      {"en": "a wall", "es": "una pared", "say": "a uol"},
+      {"en": "your bathroom", "es": "tu baño", "say": "ior BAZ-rum"},
+      {"en": "furniture", "es": "muebles", "say": "FER-ni-cher"},
+      {"en": "almost anything", "es": "casi cualquier cosa", "say": "OL-moust E-ni-zing"}
+    ]},
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
+      {"en": "get more work", "es": "conseguir más trabajo", "say": "guet mor uerk"},
+      {"en": "start a business", "es": "empezar un negocio", "say": "start a BIS-nes"},
+      {"en": "buy a truck", "es": "comprar una camioneta", "say": "bai a trak"},
+      {"en": "work abroad", "es": "trabajar en el extranjero", "say": "uerk a-BROD"},
+      {"en": "learn English", "es": "aprender inglés", "say": "lern IN-glish"}
+    ]},
+    {"id": "start", "type": "choice", "ask_es": "¿Cuándo puedes empezar un trabajo nuevo?", "options": [
+      {"en": "today", "es": "hoy", "say": "tu-DEI"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"},
+      {"en": "this week", "es": "esta semana", "say": "dis uiik"},
+      {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"},
+      {"en": "now", "es": "ahora", "say": "nau"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I can fix {repair}.", "es": "Puedo arreglar {repair}.", "say": "ai kan fiks {repair}"},
+    {"id": "p2", "en": "I want to {goal}.", "es": "Quiero {goal}.", "say": "ai uant tu {goal}"},
+    {"id": "p3", "en": "I can start {start}.", "es": "Puedo empezar {start}.", "say": "ai kan start {start}"},
+    {"id": "p4", "en": "What do you need?", "es": "¿Qué necesitas?", "say": "uat du iu niid"},
+    {"id": "p5", "en": "Where is the problem?", "es": "¿Dónde está el problema?", "say": "uer is de PRA-blem"}
+  ],
+  "words": [
+    {"en": "I can", "es": "puedo", "say": "ai kan"},
+    {"en": "fix", "es": "arreglar, reparar", "say": "fiks"},
+    {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},
+    {"en": "start", "es": "empezar", "say": "start"},
+    {"en": "What do you", "es": "¿qué…? (a otra persona)", "say": "uat du iu"},
+    {"en": "need", "es": "necesitar", "say": "niid"},
+    {"en": "Where is", "es": "¿dónde está…?", "say": "uer is"},
+    {"en": "the problem", "es": "el problema", "say": "de PRA-blem"}
+  ],
+  "tip": {
+    "id": "can",
+    "title_es": "I can + la acción, sin «to»",
+    "text_es": "Para decir que puedes hacer algo, pon can antes de la acción: «I can fix the lights», «I can start today». No lleva «to» y no cambia nunca. En español decimos «puedo arreglar»; en inglés es can y la acción, tal cual.",
+    "phrases": ["p1", "p3"]
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "El final de fix y de start se dice",
+    "text_es": "Fix termina en «ks»: «fiks». Start termina en t. En español casi ninguna palabra termina así, y por costumbre no decimos esos sonidos. En inglés hay que decirlos, cortos y sin agregar una vocal después.",
+    "words": [{"en": "fix", "say": "fiks"}, {"en": "start", "say": "start"}, {"en": "want", "say": "uant"}]
+  },
+  "hunt": [
+    {"en": "fix", "es": "arreglar, reparar", "say": "fiks"},
+    {"en": "need", "es": "necesitar", "say": "niid"},
+    {"en": "no problem", "es": "no hay problema", "say": "nou PRA-blem", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "fix", "options": ["fix", "what", "where"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Can you fix it?", "es": "¿Lo puedes arreglar?", "say": "kan iu fiks it", "answer": "p1", "keywords": ["can", "fix"]},
+    {"id": "q2", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p2", "keywords": ["want"]},
+    {"id": "q3", "en": "When can you start?", "es": "¿Cuándo puedes empezar?", "say": "uen kan iu start", "answer": "p3", "keywords": ["start"]}
+  ],
+  "review": [
+    {"lesson": "trades-1", "phrase": "p1"},
+    {"lesson": "trades-2", "phrase": "p1"}
+  ]
+}
