@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ya Entendí: demo de la animación de inicio</title>
+<link rel="stylesheet" href="intro.css">
+<style>
+  /* Stand-in for the landing page: only enough to show where the animation sits. */
+  :root { --paper: #F7F1E5; --sheet: #FFFDF8; --ink: #17203A; --marker: #FFE28A; --elsewhere: #24304F; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header, main { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
+  header { display: flex; justify-content: space-between; align-items: center; padding-top: .8rem; padding-bottom: .4rem; font-weight: 700; }
+  header b { font-family: Georgia, serif; font-size: 1.2rem; }
+  h1 { font-family: Georgia, serif; font-size: clamp(1.45rem, 5vw, 2.4rem); line-height: 1.2; margin: .4rem 0 .8rem; }
+  .cta { display: block; width: 100%; margin: 1rem 0 .5rem; padding: .9rem; border: 0; border-radius: 999px; background: #A8371F; color: #fff; font: inherit; font-size: 1.1rem; font-weight: 700; }
+  .small { text-align: center; font-size: .85rem; margin: 0 0 3rem; }
+  .filler { height: 120vh; border-top: 1px dashed #D8CEB8; padding-top: 1rem; font-size: .85rem; }
+</style>
+</head>
+<body>
+<header><b>Ya Entendí</b><span>Ya tengo cuenta</span></header>
+<main>
+  <h1>Un día vas a entender algo en inglés sin haberlo intentado.</h1>
+  <div id="intro"></div>
+  <script src="intro.js"></script>
+  <script>
+    // Debug hooks for this demo only: ?t=12 (seconds), ?beat=3 (0 to 9), ?autoplay=0
+    var q = new URLSearchParams(location.search);
+    var intro = YaEntendiIntro.mount(document.getElementById('intro'), { autoplay: q.get('autoplay') !== '0' });
+    if (q.has('t')) intro.seek(parseFloat(q.get('t')));
+    if (q.has('beat')) intro.beat(parseInt(q.get('beat'), 10));
+  </script>
+  <button class="cta" type="button">Empezar ahora</button>
+  <p class="small">Gratis. Sin tarjeta, sin contrato y sin anuncios.</p>
+  <p class="filler">Texto de relleno: al bajar, la animación se pausa sola; al volver, sigue.</p>
+</main>
+</body>
+</html>
