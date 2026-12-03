@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "id": "pets-7",
+  "topic": "pets",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuántos somos en casa",
+  "goal_es": "Vas a poder decir cuántos son en casa, qué edad tiene tu mascota y dónde está en la noche, y preguntar por las mascotas de otra persona.",
+  "slots": [
+    {"id": "count", "type": "choice", "ask_es": "Contando a tu mascota, ¿cuántos son en casa?", "options": [
+      {"en": "two", "es": "dos", "say": "tu"},
+      {"en": "three", "es": "tres", "say": "zrii"},
+      {"en": "four", "es": "cuatro", "say": "for"},
+      {"en": "five", "es": "cinco", "say": "faiv"},
+      {"en": "six", "es": "seis", "say": "siks"},
+      {"en": "seven", "es": "siete", "say": "SE-ven"},
+      {"en": "eight", "es": "ocho", "say": "eit"}
+    ]},
+    {"id": "age", "type": "choice", "ask_es": "¿Qué edad tiene tu mascota?", "options": [
+      {"en": "almost one", "es": "casi un año", "say": "OL-moust uan"},
+      {"en": "one", "es": "un año", "say": "uan"},
+      {"en": "two", "es": "dos años", "say": "tu"},
+      {"en": "three", "es": "tres años", "say": "zrii"},
+      {"en": "four", "es": "cuatro años", "say": "for"},
+      {"en": "about five", "es": "unos cinco años", "say": "a-BAUT faiv"},
+      {"en": "about ten", "es": "unos diez años", "say": "a-BAUT ten"},
+      {"en": "about fifteen", "es": "unos quince años", "say": "a-BAUT fif-TIIN"}
+    ]},
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde está tu mascota en la noche?", "options": [
+      {"en": "on my bed", "es": "en mi cama", "say": "on mai bed"},
+      {"en": "in my room", "es": "en mi dormitorio", "say": "in mai rum"},
+      {"en": "on the couch", "es": "en el sofá", "say": "on de kauch"},
+      {"en": "in the kitchen", "es": "en la cocina", "say": "in de KI-chen"},
+      {"en": "in the yard", "es": "en el patio", "say": "in de iard"},
+      {"en": "outside", "es": "afuera", "say": "aut-SAID"}
+    ]},
+    {"id": "petname", "type": "name", "ask_es": "¿Cómo se llama tu gato o tu mascota?", "placeholder_es": "Escribe su nombre", "max": 18}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "There are {count} of us at home.", "es": "En casa somos {count}.", "say": "der ar {count} ov as at joum"},
+    {"id": "p2", "en": "{pron} {age} now.", "es": "{pron} ya tiene {age}.", "say": "{pron} {age} nau"},
+    {"id": "p3", "en": "{pron} {where} at night.", "es": "{pron} está {where} en la noche.", "say": "{pron} {where} at nait"},
+    {"id": "p4", "en": "How many pets do you have?", "es": "¿Cuántas mascotas tienes?", "say": "jau ME-ni pets du iu jav"},
+    {"id": "p5", "en": "Where is {petname}?", "es": "¿Dónde está {petname}?", "say": "uer is {petname}"}
+  ],
+  "words": [
+    {"en": "There are", "es": "hay", "say": "der ar", "note_es": "Para una sola cosa se dice There's."},
+    {"en": "of us", "es": "de nosotros", "say": "ov as", "note_es": "Three of us es «nosotros tres»; aquí, «somos tres»."},
+    {"en": "now", "es": "ahora, ya", "say": "nau"},
+    {"en": "at night", "es": "en la noche", "say": "at nait"},
+    {"en": "How many", "es": "¿cuántos?, ¿cuántas?", "say": "jau ME-ni"},
+    {"en": "pets", "es": "mascotas", "say": "pets"},
+    {"en": "Where", "es": "¿dónde?", "say": "uer"}
+  ],
+  "tip": {
+    "id": "numbers",
+    "title_es": "La edad se dice sin «años»",
+    "text_es": "En español decimos «Tiene dos años». En inglés la edad va con el mismo 's de siempre y basta el número: «She's two», «He's about ten». No se usa have para la edad y no hace falta decir «años».",
+    "phrases": ["p2"]
+  },
+  "sound": {
+    "id": "th-d",
+    "title_es": "La th de There",
+    "text_es": "La th de there y de the se parece a la d suave de «nada»: la punta de la lengua toca apenas los dientes de arriba y no golpea. There suena «der» y the suena «de».",
+    "words": [{"en": "There", "say": "der"}, {"en": "the", "say": "de"}]
+  },
+  "hunt": [
+    {"en": "at night", "es": "en la noche", "say": "at nait"},
+    {"en": "how many", "es": "cuántos", "say": "jau ME-ni"},
+    {"en": "indoor cat", "es": "gato que vive dentro de la casa", "say": "IN-dor kat", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "night", "options": ["night", "many", "where"]},
+    {"type": "order_words", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How many people are in your home?", "es": "¿Cuántas personas hay en tu casa?", "say": "jau ME-ni PII-pol ar in ior joum", "answer": "p1", "keywords": ["there", "us"]},
+    {"id": "q2", "en": "Where is {petname} at night?", "es": "¿Dónde está {petname} en la noche?", "say": "uer is {petname} at nait", "answer": "p3", "keywords": ["night"]},
+    {"id": "q3", "en": "How old is {petname}?", "es": "¿Qué edad tiene {petname}?", "say": "jau ould is {petname}", "answer": "p2", "keywords": ["now"]}
+  ],
+  "review": [
+    {"lesson": "pets-5", "phrase": "p1"},
+    {"lesson": "pets-5", "phrase": "p3"},
+    {"lesson": "pets-2", "phrase": "p1"}
+  ]
+}

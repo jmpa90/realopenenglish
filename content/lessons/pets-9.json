@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "id": "pets-9",
+  "topic": "pets",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hice por mi mascota",
+  "goal_es": "Vas a poder contar lo que hiciste con tu mascota y para ella: jugar, comprar, tomar una foto, limpiar y lo que hicieron juntos.",
+  "slots": [
+    {"id": "petname", "type": "name", "ask_es": "¿Cómo se llama tu gato o tu mascota?", "placeholder_es": "Escribe su nombre", "max": 18},
+    {"id": "bought", "type": "choice", "ask_es": "¿Qué le compras a tu mascota?", "options": [
+      {"en": "cat food", "es": "comida para gatos", "say": "kat fud"},
+      {"en": "cat litter", "es": "arena para gatos", "say": "kat LI-ter"},
+      {"en": "a toy", "es": "un juguete", "say": "a toi"},
+      {"en": "treats", "es": "premios", "say": "triits"},
+      {"en": "a bed", "es": "una cama", "say": "a bed"},
+      {"en": "dog food", "es": "comida para perros", "say": "dog fud"}
+    ]},
+    {"id": "cleaned", "type": "choice", "ask_es": "¿Qué limpiaste esta semana?", "options": [
+      {"en": "the litter box", "es": "la caja de arena", "say": "de LI-ter baks"},
+      {"en": "the house", "es": "la casa", "say": "de jaus"},
+      {"en": "my room", "es": "mi dormitorio", "say": "mai rum"},
+      {"en": "the kitchen", "es": "la cocina", "say": "de KI-chen"},
+      {"en": "the yard", "es": "el patio", "say": "de iard"},
+      {"en": "the cage", "es": "la jaula", "say": "de keich"}
+    ]},
+    {"id": "together", "type": "choice", "ask_es": "¿Qué hicieron ayer tu mascota y tú?", "options": [
+      {"en": "watched TV", "es": "vimos televisión", "say": "uacht ti-VII"},
+      {"en": "took a nap", "es": "dormimos siesta", "say": "tuk a nap"},
+      {"en": "played a lot", "es": "jugamos mucho", "say": "pleid a lat"},
+      {"en": "stayed home", "es": "nos quedamos en casa", "say": "steid joum"},
+      {"en": "went outside", "es": "salimos", "say": "uent aut-SAID"},
+      {"en": "walked a lot", "es": "caminamos mucho", "say": "uokt a lat"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I played with {petname} yesterday.", "es": "Ayer jugué con {petname}.", "say": "ai pleid uiz {petname} IES-ter-dei"},
+    {"id": "p2", "en": "I bought {bought}.", "es": "Compré {bought}.", "say": "ai bot {bought}"},
+    {"id": "p3", "en": "I took a photo of {petname}.", "es": "Le tomé una foto a {petname}.", "say": "ai tuk a FOU-tou ov {petname}"},
+    {"id": "p4", "en": "I cleaned {cleaned}.", "es": "Limpié {cleaned}.", "say": "ai kliind {cleaned}"},
+    {"id": "p5", "en": "We {together} yesterday.", "es": "Ayer {together}.", "say": "ui {together} IES-ter-dei"}
+  ],
+  "words": [
+    {"en": "I played", "es": "jugué", "say": "ai pleid", "note_es": "Es el pasado de play."},
+    {"en": "I bought", "es": "compré", "say": "ai bot", "note_es": "Es el pasado de buy. La gh no se dice."},
+    {"en": "I took", "es": "tomé", "say": "ai tuk", "note_es": "Es el pasado de take."},
+    {"en": "a photo of", "es": "una foto de", "say": "a FOU-tou ov"},
+    {"en": "I cleaned", "es": "limpié", "say": "ai kliind", "note_es": "Es el pasado de clean."},
+    {"en": "We", "es": "nosotros", "say": "ui", "note_es": "Aquí son tu mascota y tú."}
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Bought y took se aprenden enteras",
+    "text_es": "Muchas acciones forman el pasado con -ed: play pasa a played y clean pasa a cleaned. Otras cambian por completo y se aprenden como palabras nuevas: buy pasa a bought y take pasa a took. Con I y con We la forma es la misma.",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "ed",
+    "title_es": "La e de -ed no se dice",
+    "text_es": "Played no es «ple-yed»: es «pleid», una sola sílaba. Cleaned es «kliind». La e de -ed casi nunca suena; solo se agrega una d corta al final de la palabra.",
+    "words": [{"en": "played", "say": "pleid"}, {"en": "cleaned", "say": "kliind"}]
+  },
+  "hunt": [
+    {"en": "photo", "es": "foto", "say": "FOU-tou"},
+    {"en": "cat food", "es": "comida para gatos", "say": "kat fud"},
+    {"en": "so cute", "es": "¡qué tierno!", "say": "sou kiut", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "bought", "options": ["bought", "photo", "we"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "took", "options": ["took", "we", "yesterday"]},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did you do yesterday?", "es": "¿Qué hiciste ayer?", "say": "uat did iu du IES-ter-dei", "answer": "p1", "keywords": ["played"]},
+    {"id": "q2", "en": "What did you buy?", "es": "¿Qué compraste?", "say": "uat did iu bai", "answer": "p2", "keywords": ["bought"]},
+    {"id": "q3", "en": "Did you take a photo?", "es": "¿Tomaste una foto?", "say": "did iu teik a FOU-tou", "answer": "p3", "keywords": ["took", "photo"]}
+  ],
+  "review": [
+    {"lesson": "pets-8", "phrase": "p1"},
+    {"lesson": "pets-8", "phrase": "p3"},
+    {"lesson": "pets-1", "phrase": "p4"}
+  ]
+}
