@@ -5,6 +5,9 @@ Parameters:
   Function:
     Type: String
     Default: realopenenglish-site-ApiFunction-1toYJWZy06Gr
+  WorkerFunction:
+    Type: String
+    Default: realopenenglish-site-WorkerFunction-EqPEM14o8S2c
   Bucket:
     Type: String
     Default: realopenenglish-site-sitebucket-yxehsqeyum7n
@@ -43,7 +46,9 @@ Resources:
             Statement:
               - Effect: Allow
                 Action: [lambda:UpdateFunctionCode, lambda:GetFunctionConfiguration]
-                Resource: !Sub 'arn:${AWS::Partition}:lambda:us-east-2:${AWS::AccountId}:function:${Function}'
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:lambda:us-east-2:${AWS::AccountId}:function:${Function}'
+                  - !Sub 'arn:${AWS::Partition}:lambda:us-east-2:${AWS::AccountId}:function:${WorkerFunction}'
               - Effect: Allow
                 Action: s3:PutObject
                 Resource: !Sub 'arn:${AWS::Partition}:s3:::${Bucket}/*'
