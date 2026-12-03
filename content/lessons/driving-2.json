@@ -1,0 +1,90 @@
+{
+  "format": 2,
+  "id": "driving-2",
+  "topic": "driving",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "El tráfico y mi día",
+  "goal_es": "Vas a poder decir cómo es el tráfico, cuándo no trabajas, cómo es tu trabajo y qué haces en el camino.",
+  "slots": [
+    {"id": "traffic", "type": "choice", "ask_es": "¿Cómo es el tráfico donde trabajas?", "options": [
+      {"en": "bad", "es": "malo", "say": "bad"},
+      {"en": "terrible", "es": "terrible", "say": "TE-ri-bol"},
+      {"en": "slow", "es": "lento", "say": "slou"},
+      {"en": "heavy", "es": "pesado", "say": "JE-vi"},
+      {"en": "fine", "es": "normal", "say": "fain"}
+    ]},
+    {"id": "off", "type": "choice", "ask_es": "¿Cuándo no trabajas?", "options": [
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "on holidays", "es": "los feriados", "say": "on JA-li-deis"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+    ]},
+    {"id": "feel", "type": "choice", "ask_es": "¿Cómo es tu trabajo?", "options": [
+      {"en": "good", "es": "bueno", "say": "gud"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "tiring", "es": "cansador", "say": "TAI-ring"},
+      {"en": "stressful", "es": "estresante", "say": "STRES-ful"},
+      {"en": "lonely", "es": "solitario", "say": "LOUN-li"},
+      {"en": "fun", "es": "entretenido", "say": "fan"}
+    ]},
+    {"id": "freq", "type": "choice", "ask_es": "¿Escuchas música mientras trabajas?", "options": [
+      {"en": "always", "es": "siempre", "say": "OL-ueis"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+      {"en": "never", "es": "nunca", "say": "NE-ver"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "The traffic is {traffic}.", "es": "El tráfico es {traffic}.", "say": "de TRA-fik is {traffic}"},
+    {"id": "p2", "en": "I don't work {off}.", "es": "No trabajo {off}.", "say": "ai dount uerk {off}"},
+    {"id": "p3", "en": "It's a {feel} job.", "es": "Es un trabajo {feel}.", "say": "its a {feel} yab"},
+    {"id": "p4", "en": "I {freq} listen to music on the road.", "es": "{freq} escucho música en el camino.", "say": "ai {freq} LI-sen tu MIU-sik on de roud"},
+    {"id": "p5", "en": "I'm always careful on the road.", "es": "Siempre tengo cuidado en el camino.", "say": "aim OL-ueis KER-ful on de roud"}
+  ],
+  "words": [
+    {"en": "The traffic", "es": "el tráfico", "say": "de TRA-fik"},
+    {"en": "is", "es": "es, está", "say": "is"},
+    {"en": "I don't", "es": "yo no", "say": "ai dount", "note_es": "Es la forma corta de I do not. Va antes de la acción."},
+    {"en": "It's a", "es": "es un, es una", "say": "its a"},
+    {"en": "job", "es": "trabajo, empleo", "say": "yab", "note_es": "Job es el empleo que tienes. Work es trabajar."},
+    {"en": "listen to music", "es": "escuchar música", "say": "LI-sen tu MIU-sik", "note_es": "Con listen siempre va to: listen to music, listen to the radio."},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "careful", "es": "cuidadoso, con cuidado", "say": "KER-ful"}
+  ],
+  "tip": {
+    "id": "frequency",
+    "title_es": "Always, sometimes y never tienen su lugar",
+    "text_es": "En español «siempre» y «nunca» se mueven con libertad por la frase. En inglés van antes de la acción: «I always listen to music», «I never listen to music». Con I'm van justo después: «I'm always careful on the road».",
+    "phrases": ["p4", "p5"]
+  },
+  "sound": {
+    "id": "th-d",
+    "title_es": "The suena casi como «de»",
+    "text_es": "El sonido con que empieza the se parece mucho a la d suave de «nada» o «lado»: la punta de la lengua toca apenas los dientes de arriba. Por eso the suena «de», no «te» ni «ze». Prueba: the traffic, the road.",
+    "words": [{"en": "the", "say": "de"}]
+  },
+  "hunt": [
+    {"en": "traffic", "es": "tráfico, tránsito", "say": "TRA-fik"},
+    {"en": "careful", "es": "con cuidado", "say": "KER-ful"},
+    {"en": "rush hour", "es": "hora punta", "say": "rash AU-er", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "job", "is"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "careful", "options": ["careful", "traffic", "music"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How is the traffic?", "es": "¿Cómo está el tráfico?", "say": "jau is de TRA-fik", "answer": "p1", "keywords": ["traffic"]},
+    {"id": "q2", "en": "Do you work every day?", "es": "¿Trabajas todos los días?", "say": "du iu uerk EV-ri dei", "answer": "p2", "keywords": ["don't", "work"]},
+    {"id": "q3", "en": "Is it a good job?", "es": "¿Es un buen trabajo?", "say": "is it a gud yab", "answer": "p3", "keywords": ["job"]}
+  ],
+  "review": [
+    {"lesson": "driving-1", "phrase": "p1"},
+    {"lesson": "driving-1", "phrase": "p2"}
+  ]
+}

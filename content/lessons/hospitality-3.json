@@ -1,0 +1,80 @@
+{
+  "format": 2,
+  "id": "hospitality-3",
+  "topic": "hospitality",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Atender a un turista",
+  "goal_es": "Vas a poder ofrecer ayuda en inglés, decir que hablas un poco, preguntar qué quiere la persona y decir qué quieres lograr.",
+  "slots": [
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
+      {"en": "speak with tourists", "es": "hablar con turistas", "say": "spiik uiz TU-rists"},
+      {"en": "work abroad", "es": "trabajar en el extranjero", "say": "uerk a-BROD"},
+      {"en": "work on cruises", "es": "trabajar en cruceros", "say": "uerk on KRU-sis"},
+      {"en": "earn more tips", "es": "ganar más propinas", "say": "ern mor tips"},
+      {"en": "open a restaurant", "es": "abrir un restaurante", "say": "OU-pen a RES-ta-rant"},
+      {"en": "be a chef", "es": "ser chef", "say": "bi a shef"}
+    ]},
+    {"id": "offer", "type": "choice", "ask_es": "¿Qué ofreces más seguido?", "options": [
+      {"en": "a table", "es": "una mesa", "say": "a TEI-bol"},
+      {"en": "the menu", "es": "la carta", "say": "de ME-niu"},
+      {"en": "something to drink", "es": "algo para tomar", "say": "SAM-zing tu drink"},
+      {"en": "coffee", "es": "café", "say": "KO-fi"},
+      {"en": "water", "es": "agua", "say": "UO-ter"},
+      {"en": "the check", "es": "la cuenta", "say": "de chek"},
+      {"en": "a room", "es": "una habitación", "say": "a rum"},
+      {"en": "a tour", "es": "un tour", "say": "a tur"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I can help you.", "es": "Te puedo ayudar.", "say": "ai kan jelp iu"},
+    {"id": "p2", "en": "I want to {goal}.", "es": "Quiero {goal}.", "say": "ai uant tu {goal}"},
+    {"id": "p3", "en": "I speak a little English.", "es": "Hablo un poco de inglés.", "say": "ai spiik a LI-tol IN-glish"},
+    {"id": "p4", "en": "Can I help you?", "es": "¿Te puedo ayudar?", "say": "kan ai jelp iu"},
+    {"id": "p5", "en": "Do you want {offer}?", "es": "¿Quieres {offer}?", "say": "du iu uant {offer}"}
+  ],
+  "words": [
+    {"en": "I can", "es": "puedo", "say": "ai kan"},
+    {"en": "help you", "es": "ayudarte", "say": "jelp iu"},
+    {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},
+    {"en": "I speak", "es": "hablo", "say": "ai spiik"},
+    {"en": "a little English", "es": "un poco de inglés", "say": "a LI-tol IN-glish"},
+    {"en": "Can I", "es": "¿puedo…?", "say": "kan ai"},
+    {"en": "Do you", "es": "así empieza una pregunta a otra persona", "say": "du iu"}
+  ],
+  "tip": {
+    "id": "can",
+    "title_es": "I can + la acción, sin «to»",
+    "text_es": "Para decir que puedes hacer algo, pon can antes de la acción: «I can help you». No lleva «to» y no cambia nunca. Para preguntar se da vuelta y queda «Can I»: así empieza «¿Te puedo ayudar?».",
+    "phrases": ["p1", "p4"]
+  },
+  "sound": {
+    "id": "sh",
+    "title_es": "El sonido de pedir silencio",
+    "text_es": "English termina con el sonido que hacemos para pedir silencio: «shhh». En español no se escribe, pero lo conoces. No es «ch»: se dice «IN-glish», con el aire saliendo suave y largo.",
+    "words": [{"en": "English", "say": "IN-glish"}]
+  },
+  "hunt": [
+    {"en": "help", "es": "ayuda, ayudar", "say": "jelp"},
+    {"en": "drink", "es": "tomar, beber; una bebida", "say": "drink"},
+    {"en": "to go", "es": "para llevar", "say": "tu gou", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "speak", "options": ["speak", "can", "you"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Can you help me?", "es": "¿Me puedes ayudar?", "say": "kan iu jelp mi", "answer": "p1", "keywords": ["can", "help"]},
+    {"id": "q2", "en": "Do you speak English?", "es": "¿Hablas inglés?", "say": "du iu spiik IN-glish", "answer": "p3", "keywords": ["speak", "little", "english"]},
+    {"id": "q3", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p2", "keywords": ["want"]}
+  ],
+  "review": [
+    {"lesson": "hospitality-1", "phrase": "p1"},
+    {"lesson": "hospitality-2", "phrase": "p1"}
+  ]
+}

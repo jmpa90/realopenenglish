@@ -1,0 +1,89 @@
+{
+  "format": 2,
+  "id": "health-1",
+  "topic": "health",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi trabajo en salud",
+  "goal_es": "Vas a poder decir en inglés cuál es tu profesión, dónde trabajas, en qué turno y qué te gusta de lo que haces.",
+  "slots": [
+    {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu profesión u oficio?", "options": [
+      {"en": "a nurse", "es": "enfermero/a", "say": "a ners"},
+      {"en": "a nursing assistant", "es": "técnico/a en enfermería (TENS)", "say": "a NER-sing a-SIS-tant"},
+      {"en": "a doctor", "es": "médico/a", "say": "a DAK-ter"},
+      {"en": "a dentist", "es": "dentista", "say": "a DEN-tist"},
+      {"en": "a physical therapist", "es": "kinesiólogo/a", "say": "a FI-si-kal ZE-ra-pist"},
+      {"en": "a midwife", "es": "matrón o matrona", "say": "a MID-uaif"},
+      {"en": "a psychologist", "es": "psicólogo/a", "say": "a sai-KA-lo-yist"},
+      {"en": "a caregiver", "es": "cuidador/a", "say": "a KER-gui-ver"}
+    ]},
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
+      {"en": "at a hospital", "es": "en un hospital", "say": "at a JAS-pi-tal"},
+      {"en": "at a clinic", "es": "en una clínica", "say": "at a KLI-nik"},
+      {"en": "in primary care", "es": "en atención primaria (CESFAM)", "say": "in PRAI-me-ri ker"},
+      {"en": "in elder care", "es": "en cuidado de adultos mayores", "say": "in EL-der ker"},
+      {"en": "in private practice", "es": "en una consulta particular", "say": "in PRAI-vet PRAK-tis"},
+      {"en": "in home care", "es": "en atención a domicilio", "say": "in joum ker"}
+    ]},
+    {"id": "shift", "type": "choice", "ask_es": "¿En qué horario trabajas?", "options": [
+      {"en": "days", "es": "de día", "say": "deis"},
+      {"en": "nights", "es": "de noche", "say": "naits"},
+      {"en": "rotating shifts", "es": "en turnos rotativos", "say": "ROU-tei-ting shifts"},
+      {"en": "weekdays", "es": "de lunes a viernes", "say": "UIIK-deis"},
+      {"en": "weekends", "es": "los fines de semana", "say": "UIIK-ends"},
+      {"en": "part time", "es": "media jornada", "say": "part taim"}
+    ]},
+    {"id": "like", "type": "choice", "ask_es": "¿Qué te gusta más?", "options": [
+      {"en": "helping people", "es": "ayudar a la gente", "say": "JEL-ping PII-pol"},
+      {"en": "my job", "es": "mi trabajo", "say": "mai yab"},
+      {"en": "my team", "es": "mi equipo", "say": "mai tiim"},
+      {"en": "working with kids", "es": "trabajar con niños", "say": "UER-king uiz kids"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm {role}.", "es": "Soy {role}.", "say": "aim {role}"},
+    {"id": "p2", "en": "I work {where}.", "es": "Trabajo {where}.", "say": "ai uerk {where}"},
+    {"id": "p3", "en": "I work with patients every day.", "es": "Trabajo con pacientes todos los días.", "say": "ai uerk uiz PEI-shents EV-ri dei"},
+    {"id": "p4", "en": "I work {shift}.", "es": "Trabajo {shift}.", "say": "ai uerk {shift}"},
+    {"id": "p5", "en": "I like {like}.", "es": "Me gusta {like}.", "say": "ai laik {like}"}
+  ],
+  "words": [
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
+    {"en": "I work", "es": "trabajo", "say": "ai uerk"},
+    {"en": "with", "es": "con", "say": "uiz"},
+    {"en": "patients", "es": "pacientes", "say": "PEI-shents", "note_es": "Se escribe casi igual que en español, pero suena muy distinto."},
+    {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+    {"en": "I like", "es": "me gusta", "say": "ai laik"}
+  ],
+  "tip": {
+    "id": "a-with-jobs",
+    "title_es": "La profesión lleva una «a» adelante",
+    "text_es": "En español decimos «Soy enfermera», sin nada antes. En inglés, la profesión lleva «a» adelante: «I'm a nurse», «I'm a doctor». Sin esa «a» la frase suena incompleta.",
+    "phrases": ["p1"]
+  },
+  "sound": {
+    "id": "sh",
+    "title_es": "El sonido de pedir silencio",
+    "text_es": "Patients no se lee como en español. La «ti» del medio suena como cuando pides silencio: «shhh». Por eso se dice «PEI-shents». Es el mismo sonido con que empieza shifts, que significa turnos.",
+    "words": [{"en": "patients", "say": "PEI-shents"}, {"en": "shifts", "say": "shifts"}]
+  },
+  "hunt": [
+    {"en": "patient", "es": "paciente", "say": "PEI-shent"},
+    {"en": "nurse", "es": "enfermero, enfermera", "say": "ners"},
+    {"en": "emergency room", "es": "sala de urgencias", "say": "i-MER-yen-si rum", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "with", "options": ["with", "like", "every"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du", "answer": "p1", "keywords": ["i'm"]},
+    {"id": "q2", "en": "Where do you work?", "es": "¿Dónde trabajas?", "say": "uer du iu uerk", "answer": "p2", "keywords": ["work"]},
+    {"id": "q3", "en": "Do you work nights?", "es": "¿Trabajas de noche?", "say": "du iu uerk naits", "answer": "p4", "keywords": ["work"]}
+  ]
+}

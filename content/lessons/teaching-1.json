@@ -1,0 +1,92 @@
+{
+  "format": 2,
+  "id": "teaching-1",
+  "topic": "teaching",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi trabajo en educación",
+  "goal_es": "Vas a poder decir en inglés a qué te dedicas, qué enseñas, dónde trabajas y con quién.",
+  "slots": [
+    {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu trabajo hoy?", "options": [
+      {"en": "a teacher", "es": "profesor/a", "say": "a TII-cher"},
+      {"en": "a preschool teacher", "es": "educador/a de párvulos", "say": "a PRII-skul TII-cher"},
+      {"en": "a teaching assistant", "es": "asistente de aula", "say": "a TII-ching a-SIS-tant"},
+      {"en": "a professor", "es": "profesor/a universitario/a", "say": "a pro-FE-ser"},
+      {"en": "a tutor", "es": "profesor/a particular", "say": "a TU-ter"},
+      {"en": "a trainer", "es": "relator/a o capacitador/a", "say": "a TREI-ner"},
+      {"en": "a principal", "es": "director/a de colegio", "say": "a PRIN-si-pal"}
+    ]},
+    {"id": "subject", "type": "choice", "ask_es": "¿Qué enseñas?", "options": [
+      {"en": "math", "es": "matemática", "say": "maz"},
+      {"en": "Spanish", "es": "lenguaje", "say": "SPA-nish"},
+      {"en": "science", "es": "ciencias", "say": "SAI-ens"},
+      {"en": "history", "es": "historia", "say": "JIS-to-ri"},
+      {"en": "music", "es": "música", "say": "MIU-sik"},
+      {"en": "art", "es": "arte", "say": "art"},
+      {"en": "PE", "es": "educación física", "say": "pi-II"},
+      {"en": "everything", "es": "de todo", "say": "EV-ri-zing"}
+    ]},
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
+      {"en": "at a school", "es": "en un colegio o liceo", "say": "at a skul"},
+      {"en": "at a preschool", "es": "en un jardín infantil", "say": "at a PRII-skul"},
+      {"en": "at a university", "es": "en una universidad", "say": "at a iu-ni-VER-si-ti"},
+      {"en": "at a college", "es": "en un instituto", "say": "at a KA-lech"},
+      {"en": "at a company", "es": "en una empresa", "say": "at a KAM-pa-ni"},
+      {"en": "from home", "es": "desde mi casa", "say": "from joum"},
+      {"en": "online", "es": "por internet", "say": "ON-lain"}
+    ]},
+    {"id": "who", "type": "choice", "ask_es": "¿A quién le enseñas?", "options": [
+      {"en": "little kids", "es": "niños pequeños", "say": "LI-tol kids"},
+      {"en": "kids", "es": "niños", "say": "kids"},
+      {"en": "teenagers", "es": "adolescentes", "say": "TIIN-ei-yers"},
+      {"en": "adults", "es": "adultos", "say": "a-DALTS"},
+      {"en": "college students", "es": "universitarios", "say": "KA-lech STU-dents"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm {role}.", "es": "Soy {role}.", "say": "aim {role}"},
+    {"id": "p2", "en": "I teach {subject}.", "es": "Enseño {subject}.", "say": "ai tiich {subject}"},
+    {"id": "p3", "en": "I work {where}.", "es": "Trabajo {where}.", "say": "ai uerk {where}"},
+    {"id": "p4", "en": "I work with {who}.", "es": "Trabajo con {who}.", "say": "ai uerk uiz {who}"},
+    {"id": "p5", "en": "I teach in Spanish.", "es": "Enseño en español.", "say": "ai tiich in SPA-nish"}
+  ],
+  "words": [
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
+    {"en": "I teach", "es": "enseño, hago clases", "say": "ai tiich"},
+    {"en": "I work", "es": "trabajo", "say": "ai uerk"},
+    {"en": "with", "es": "con", "say": "uiz"},
+    {"en": "in", "es": "en", "say": "in"},
+    {"en": "Spanish", "es": "español", "say": "SPA-nish", "note_es": "Es el idioma. La asignatura de lenguaje también se llama Spanish."}
+  ],
+  "tip": {
+    "id": "subject-i",
+    "title_es": "En inglés siempre se dice I",
+    "text_es": "En español decimos «Enseño matemática» y ya se entiende quién. En inglés hay que decir siempre quién hace la acción: «I teach math», «I work at a school». Sin I la frase queda incompleta. I se escribe siempre con mayúscula.",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "long-i",
+    "title_es": "Teach lleva una i larga",
+    "text_es": "El inglés tiene una i larga y una i corta. La de teach es larga: estira la boca como al sonreír y alarga el sonido, «tiich». La de in es corta y relajada: «in». Compara las dos: teach, in.",
+    "words": [{"en": "teach", "say": "tiich"}, {"en": "in", "say": "in"}]
+  },
+  "hunt": [
+    {"en": "teacher", "es": "profesor, profesora", "say": "TII-cher"},
+    {"en": "students", "es": "alumnos, estudiantes", "say": "STU-dents"},
+    {"en": "open your books", "es": "abran sus libros", "say": "OU-pen ior buks", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "teach", "options": ["teach", "with", "in"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "in", "options": ["in", "with", "work"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du", "answer": "p1", "keywords": ["i'm"]},
+    {"id": "q2", "en": "What do you teach?", "es": "¿Qué enseñas?", "say": "uat du iu tiich", "answer": "p2", "keywords": ["teach"]},
+    {"id": "q3", "en": "Where do you work?", "es": "¿Dónde trabajas?", "say": "uer du iu uerk", "answer": "p3", "keywords": ["work"]}
+  ]
+}

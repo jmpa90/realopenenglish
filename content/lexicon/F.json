@@ -1,0 +1,30 @@
+{
+  "format": 2,
+  "about": "Respellings chosen by batch F (job topics) for words other topics may share. The shared lexicon wins.",
+  "words": {
+    "customers": "KAS-to-mers", "customer": "KAS-to-mer", "service": "SER-vis", "services": "SER-vi-sis", "business": "BIS-nes", "own": "oun",
+    "myself": "mai-SELF", "mine": "main", "all": "ol", "here": "jir", "days": "deis", "nights": "naits",
+    "shifts": "shifts", "shift": "shift", "weekdays": "UIIK-deis", "holidays": "JA-li-deis", "december": "di-SEM-ber", "february": "FE-bru-e-ri",
+    "summer": "SA-mer", "clothes": "klous", "shoes": "shus", "phones": "founs", "houses": "JAU-sis", "everything": "EV-ri-zing",
+    "anything": "E-ni-zing", "something": "SAM-zing", "else": "els", "almost": "OL-moust", "abroad": "a-BROD", "tourists": "TU-rists",
+    "tourism": "TU-ri-sem", "online": "ON-lain", "less": "les", "tiring": "TAI-ring", "stressful": "STRES-ful", "careful": "KER-ful",
+    "without": "uiz-AUT", "rewarding": "ri-UOR-ding", "steady": "STE-di", "honest": "A-nest", "dangerous": "DEIN-ye-ras", "dirty": "DER-ti",
+    "lonely": "LOUN-li", "terrible": "TE-ri-bol", "slow": "slou", "heavy": "JE-vi", "fine": "fain", "bad": "bad",
+    "calm": "kam", "friendly": "FREND-li", "loyal": "LOI-al", "demanding": "di-MAN-ding", "curious": "KIU-ri-as", "smart": "smart",
+    "loud": "laud", "okay": "ou-KEI", "explain": "ik-SPLEIN", "any": "E-ni", "classes": "KLA-sis", "class": "klas",
+    "students": "STU-dents", "math": "maz", "science": "SAI-ens", "history": "JIS-to-ri", "art": "art", "adults": "a-DALTS",
+    "teenagers": "TIIN-ei-yers", "college": "KA-lech", "university": "iu-ni-VER-si-ti", "company": "KAM-pa-ni", "hospital": "JAS-pi-tal", "clinic": "KLI-nik",
+    "doctor": "DAK-ter", "nurse": "ners", "patients": "PEI-shents", "patient": "PEI-shent", "restaurant": "RES-ta-rant", "hotel": "jou-TEL",
+    "cafe": "ka-FEI", "bar": "bar", "menu": "ME-niu", "table": "TEI-bol", "check": "chek", "room": "rum",
+    "rooms": "rums", "tour": "tur", "tours": "turs", "tips": "tips", "drinks": "drinks", "orders": "OR-ders",
+    "truck": "trak", "bus": "bas", "taxi": "TAK-si", "van": "van", "motorcycle": "MOU-ter-sai-kol", "road": "roud",
+    "traffic": "TRA-fik", "way": "uei", "downtown": "daun-TAUN", "take": "teik", "deliver": "di-LI-ver", "delivery": "di-LI-ve-ri",
+    "send": "send", "fix": "fiks", "build": "bild", "paint": "peint", "open": "OU-pen", "hire": "JAI-er",
+    "grow": "grou", "earn": "ern", "serve": "serv", "welcome": "UEL-kam", "ride": "raid", "hands": "jands",
+    "feet": "fiit", "mall": "mol", "supermarket": "SU-per-mar-ket", "pharmacy": "FAR-ma-si", "manager": "MA-ni-yer", "agent": "EI-yent",
+    "sale": "seil", "selling": "SE-ling", "helping": "JEL-ping", "talking": "TO-king", "working": "UER-king", "making": "MEI-king",
+    "people's": "PII-pols", "homes": "joums", "care": "ker", "practice": "PRAK-tis", "private": "PRAI-vet", "primary": "PRAI-me-ri",
+    "elder": "EL-der", "double": "DA-bol", "overtime": "OU-ver-taim", "rain": "rein", "lunchtime": "LANCH-taim", "information": "in-for-MEI-shon",
+    "size": "sais", "bag": "bag", "receipt": "ri-SIIT", "another": "a-NA-der", "be": "bi", "safety": "SEIF-ti"
+  }
+}

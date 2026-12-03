@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "id": "trades-2",
+  "topic": "trades",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mis herramientas y mi trabajo",
+  "goal_es": "Vas a poder decir qué herramienta usas, cuándo no trabajas, cómo es tu trabajo y cómo te cuidas.",
+  "slots": [
+    {"id": "tool", "type": "choice", "ask_es": "¿Qué herramienta usas más?", "options": [
+      {"en": "a drill", "es": "un taladro", "say": "a dril"},
+      {"en": "a hammer", "es": "un martillo", "say": "a JA-mer"},
+      {"en": "a handsaw", "es": "un serrucho", "say": "a JAND-so"},
+      {"en": "pliers", "es": "alicates", "say": "PLAI-ers"},
+      {"en": "a wrench", "es": "una llave de tuercas", "say": "a rench"},
+      {"en": "a brush", "es": "una brocha", "say": "a brash"},
+      {"en": "a welding machine", "es": "una soldadora", "say": "a UEL-ding ma-SHIIN"},
+      {"en": "a tape measure", "es": "una huincha de medir", "say": "a teip ME-yer"}
+    ]},
+    {"id": "off", "type": "choice", "ask_es": "¿Cuándo no trabajas?", "options": [
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "in the rain", "es": "con lluvia", "say": "in de rein"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+    ]},
+    {"id": "feel", "type": "choice", "ask_es": "¿Cómo es tu trabajo?", "options": [
+      {"en": "hard", "es": "pesado", "say": "jard"},
+      {"en": "steady", "es": "estable", "say": "STE-di"},
+      {"en": "dangerous", "es": "peligroso", "say": "DEIN-ye-ras"},
+      {"en": "dirty", "es": "sucio", "say": "DER-ti"},
+      {"en": "honest", "es": "honrado", "say": "A-nest"}
+    ]},
+    {"id": "gear", "type": "choice", "ask_es": "¿Qué usas siempre para cuidarte?", "options": [
+      {"en": "gloves", "es": "guantes", "say": "glavs"},
+      {"en": "a hard hat", "es": "casco", "say": "a jard jat"},
+      {"en": "safety glasses", "es": "lentes de seguridad", "say": "SEIF-ti GLA-sis"},
+      {"en": "safety boots", "es": "zapatos de seguridad", "say": "SEIF-ti buts"},
+      {"en": "a mask", "es": "mascarilla", "say": "a mask"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I use {tool} every day.", "es": "Uso {tool} todos los días.", "say": "ai ius {tool} EV-ri dei"},
+    {"id": "p2", "en": "I don't work {off}.", "es": "No trabajo {off}.", "say": "ai dount uerk {off}"},
+    {"id": "p3", "en": "It's {feel} work.", "es": "Es un trabajo {feel}.", "say": "its {feel} uerk"},
+    {"id": "p4", "en": "I'm always careful.", "es": "Siempre tengo cuidado.", "say": "aim OL-ueis KER-ful"},
+    {"id": "p5", "en": "I never work without {gear}.", "es": "Nunca trabajo sin {gear}.", "say": "ai NE-ver uerk uiz-AUT {gear}"}
+  ],
+  "words": [
+    {"en": "I use", "es": "uso", "say": "ai ius"},
+    {"en": "I don't", "es": "yo no", "say": "ai dount", "note_es": "Es la forma corta de I do not. Va antes de la acción."},
+    {"en": "It's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de It is. En inglés no se puede omitir."},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "careful", "es": "cuidadoso, con cuidado", "say": "KER-ful"},
+    {"en": "never", "es": "nunca", "say": "NE-ver"},
+    {"en": "without", "es": "sin", "say": "uiz-AUT", "note_es": "Es with, «con», más out: lo contrario de with."}
+  ],
+  "tip": {
+    "id": "frequency",
+    "title_es": "Always y never tienen su lugar",
+    "text_es": "En español «siempre» y «nunca» se mueven con libertad por la frase. En inglés tienen un lugar fijo: antes de la acción, como en «I never work without gloves». Con I'm van justo después: «I'm always careful».",
+    "phrases": ["p5", "p4"]
+  },
+  "sound": {
+    "id": "er",
+    "title_es": "Work no suena «uork»",
+    "text_es": "La «or» de work no suena como se escribe. Suena parecido a «er», con la boca casi cerrada y la lengua quieta: «uerk». No es «uork» ni «uirk». Escúchala lento y repite: work.",
+    "words": [{"en": "work", "say": "uerk"}]
+  },
+  "hunt": [
+    {"en": "work", "es": "trabajo, trabajar", "say": "uerk"},
+    {"en": "careful", "es": "con cuidado", "say": "KER-ful"},
+    {"en": "watch out", "es": "¡cuidado!", "say": "uach aut", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "every", "careful"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "without", "options": ["without", "always", "use"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you use every day?", "es": "¿Qué usas todos los días?", "say": "uat du iu ius EV-ri dei", "answer": "p1", "keywords": ["use"]},
+    {"id": "q2", "en": "Do you work every day?", "es": "¿Trabajas todos los días?", "say": "du iu uerk EV-ri dei", "answer": "p2", "keywords": ["don't", "work"]},
+    {"id": "q3", "en": "Is it hard work?", "es": "¿Es un trabajo pesado?", "say": "is it jard uerk", "answer": "p3", "keywords": ["work"]}
+  ],
+  "review": [
+    {"lesson": "trades-1", "phrase": "p1"},
+    {"lesson": "trades-1", "phrase": "p2"}
+  ]
+}

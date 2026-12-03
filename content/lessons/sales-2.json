@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "sales-2",
+  "topic": "sales",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Un día en mi trabajo",
+  "goal_es": "Vas a poder contar qué haces todo el día, cuándo no trabajas, cómo es tu trabajo y cuándo hay más movimiento.",
+  "slots": [
+    {"id": "off", "type": "choice", "ask_es": "¿Cuándo no trabajas?", "options": [
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "on Mondays", "es": "los lunes", "say": "on MAN-deis"},
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "on holidays", "es": "los feriados", "say": "on JA-li-deis"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+    ]},
+    {"id": "feel", "type": "choice", "ask_es": "¿Cómo es tu trabajo?", "options": [
+      {"en": "good", "es": "bueno", "say": "gud"},
+      {"en": "fun", "es": "entretenido", "say": "fan"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "tiring", "es": "cansador", "say": "TAI-ring"},
+      {"en": "busy", "es": "movido", "say": "BI-si"},
+      {"en": "stressful", "es": "estresante", "say": "STRES-ful"},
+      {"en": "quiet", "es": "tranquilo", "say": "KUAI-et"}
+    ]},
+    {"id": "busy", "type": "choice", "ask_es": "¿Cuándo hay más trabajo?", "options": [
+      {"en": "on Saturdays", "es": "los sábados", "say": "on SA-ter-deis"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "on Mondays", "es": "los lunes", "say": "on MAN-deis"},
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
+      {"en": "in December", "es": "en diciembre", "say": "in di-SEM-ber"}
+    ]},
+    {"id": "extra", "type": "choice", "ask_es": "¿Qué te toca hacer a veces?", "options": [
+      {"en": "late", "es": "hasta tarde", "say": "leit"},
+      {"en": "overtime", "es": "horas extra", "say": "OU-ver-taim"},
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "on holidays", "es": "los feriados", "say": "on JA-li-deis"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I help customers all day.", "es": "Atiendo clientes todo el día.", "say": "ai jelp KAS-to-mers ol dei"},
+    {"id": "p2", "en": "I don't work {off}.", "es": "No trabajo {off}.", "say": "ai dount uerk {off}"},
+    {"id": "p3", "en": "It's a {feel} job.", "es": "Es un trabajo {feel}.", "say": "its a {feel} yab"},
+    {"id": "p4", "en": "It's always busy {busy}.", "es": "Siempre hay mucho trabajo {busy}.", "say": "its OL-ueis BI-si {busy}"},
+    {"id": "p5", "en": "I sometimes work {extra}.", "es": "A veces trabajo {extra}.", "say": "ai SAM-taims uerk {extra}"}
+  ],
+  "words": [
+    {"en": "I help", "es": "ayudo, atiendo", "say": "ai jelp", "note_es": "Help es ayudar. Con clientes es lo mismo que atender."},
+    {"en": "all day", "es": "todo el día", "say": "ol dei"},
+    {"en": "I don't", "es": "yo no", "say": "ai dount", "note_es": "Es la forma corta de I do not. Va antes de la acción."},
+    {"en": "It's a", "es": "es un, es una", "say": "its a"},
+    {"en": "job", "es": "trabajo, empleo", "say": "yab", "note_es": "Job es el empleo que tienes. Work es trabajar."},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "busy", "es": "con mucho trabajo, ocupado", "say": "BI-si", "note_es": "Sirve para un lugar lleno de gente y para una persona ocupada."},
+    {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}
+  ],
+  "tip": {
+    "id": "dont",
+    "title_es": "Para decir que no: don't",
+    "text_es": "En español basta con «no»: «No trabajo los domingos». En inglés se pone don't antes de la acción: «I don't work on Sundays». Nunca se dice «I no work». Don't es la forma corta de do not.",
+    "phrases": ["p2"]
+  },
+  "sound": {
+    "id": "h",
+    "title_es": "La h de help sí suena",
+    "text_es": "En inglés la h se dice: es un soplo de aire, como una j muy suave. Help suena «jelp», no «elp». Pon la mano frente a la boca: tienes que sentir el aire.",
+    "words": [{"en": "help", "say": "jelp"}]
+  },
+  "hunt": [
+    {"en": "help", "es": "ayuda, ayudar", "say": "jelp"},
+    {"en": "busy", "es": "con mucho trabajo, ocupado", "say": "BI-si"},
+    {"en": "job", "es": "trabajo, empleo", "say": "yab"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "job", "day"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "sometimes", "options": ["sometimes", "job", "busy"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do all day?", "es": "¿Qué haces todo el día?", "say": "uat du iu du ol dei", "answer": "p1", "keywords": ["help", "customers"]},
+    {"id": "q2", "en": "Do you work every day?", "es": "¿Trabajas todos los días?", "say": "du iu uerk EV-ri dei", "answer": "p2", "keywords": ["don't", "work"]},
+    {"id": "q3", "en": "Is it a good job?", "es": "¿Es un buen trabajo?", "say": "is it a gud yab", "answer": "p3", "keywords": ["job"]}
+  ],
+  "review": [
+    {"lesson": "sales-1", "phrase": "p1"},
+    {"lesson": "sales-1", "phrase": "p2"}
+  ]
+}
