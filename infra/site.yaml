@@ -264,6 +264,13 @@ Resources:
             # AWS managed policies "CachingDisabled" and "AllViewerExceptHostHeader"
             CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
             OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+        # A path that is not in the bucket answers 403 through the origin access control: a short Spanish page
+        # with the right status instead of the storage's XML. Only 403, so the API's own 404 answers stay JSON.
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 404
+            ResponsePagePath: /404.html
+            ErrorCachingMinTTL: 60
 
   SiteBucketPolicy:
     Type: AWS::S3::BucketPolicy
