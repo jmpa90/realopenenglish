@@ -96,7 +96,7 @@ async function playClass(page, o) {
     if (t === 'hunt') {
       if (o.hunt) { await page.locator('#screen .opt').first().click(); await click(page, 'Sí, la escuché'); await page.locator('#msCard').waitFor(); info.huntCard = await text(page, '#msCard'); await click(page, 'Continuar'); }
       else await click(page, 'Todavía no');
-    } else if (t === 'intro') { info.intro = body; await snap(page, 'intro'); await click(page, 'Empezar'); }
+    } else if (t === 'intro') { info.intro = body; await snap(page, 'intro'); await click(page, 'Empezar', true); }
     else if (t === 'words0') { info.words0 = body; await click(page, 'Continuar'); }
     else if (t === 'slot') {
       const q = await text(page, '#screen h2');
@@ -191,7 +191,7 @@ async function playClass(page, o) {
       }
       await page.locator('#said').click();
     } else if (t === 'ext') { info.extOffered = true; await snap(page, 'ext'); await click(page, o.ext === false ? 'Terminar aquí' : 'Sí, dos frases más'); }
-    else if (t === 'listenIntro') await click(page, 'Empezar');
+    else if (t === 'listenIntro') await click(page, 'Empezar', true);
     else if (t === 'listen') {
       info.listens = (info.listens || 0) + 1;
       assert.ok(!(await page.locator('#screen .es').count()), 'the Spanish is hidden while listening');
@@ -210,7 +210,7 @@ const profile = page => page.evaluate(() => JSON.parse(localStorage.getItem('roe
 async function ownerPath(browser, limits) {
   log('\n== The owner: first run, session 1, the hand-off, the note, the log, a milestone, reload ==');
   const page = await newPage(browser, { now: '2026-12-03' });
-  await firstRun(page, { name: 'Juan Pablo', door: 'He empezado varias veces', about: OWNER, slower: true, bigger: true });
+  await firstRun(page, { name: 'Camila', door: 'He empezado varias veces', about: OWNER, slower: true, bigger: true });
   await page.getByText('Tus clases van a tratar de:').waitFor();
   const chips = await page.locator('.chip.on').allInnerTexts();
   log('topics found:', chips.join(' | '));
@@ -254,9 +254,9 @@ async function ownerPath(browser, limits) {
   const h1 = await handoffText(page);
   log('\n--- hand-off, first class: ' + Array.from(h1).length + ' characters ---\n' + h1 + '\n---');
   assert.ok(Array.from(h1).length <= limits.max_chars);
-  for (const t of ['Soy Juan Pablo, de Chile.', 'CLASE DE HOY: Fórmula 1, clase 1: La Fórmula 1 y yo', 'CLASE PASADA: ninguna, es mi primera clase', 'ESTA SEMANA: 1 de 7 días con inglés.', 'REPASO:\nhoy no hay',
+  for (const t of ['Soy Camila, de Chile.', 'CLASE DE HOY: Fórmula 1, clase 1: La Fórmula 1 y yo', 'CLASE PASADA: ninguna, es mi primera clase', 'ESTA SEMANA: 1 de 7 días con inglés.', 'REPASO:\nhoy no hay',
     'FRASES NUEVAS:\n1. I like Formula 1.\n2. My favorite team is Colo Racing.\n3. My favorite driver is Franco Colapinto.\n4. I watch the races on Sundays.\n5. I watch with my family.\n',
-    '"Listo, Juan Pablo. Toca el botón de voz y di: hola profe"', 'NOTA DE CLASE\nFrases bien: (números)', 'No evalúes mi acento.']) assert.ok(h1.includes(t), 'hand-off has: ' + t);
+    '"Listo, Camila. Toca el botón de voz y di: hola profe"', 'NOTA DE CLASE\nFrases bien: (números)', 'No evalúes mi acento.']) assert.ok(h1.includes(t), 'hand-off has: ' + t);
   assert.ok(!h1.includes('Do you like'), 'the dialogue questions are not sent');
   const href = await page.locator('#gptOpen').getAttribute('href');
   assert.ok(href.startsWith('https://chatgpt.com/?q='), href.slice(0, 40)); assert.strictEqual(decodeURIComponent(href.slice('https://chatgpt.com/?q='.length)), h1);
@@ -264,7 +264,7 @@ async function ownerPath(browser, limits) {
   // The button opens ChatGPT in a new tab with the text in the address, and copies it.
   await page.context().route('https://chatgpt.com/**', r => r.fulfill({ status: 200, contentType: 'text/html', body: '<title>stand-in</title>' }));
   const [popup] = await Promise.all([page.waitForEvent('popup'), page.locator('#gptOpen').click()]);
-  assert.ok(popup.url().startsWith('https://chatgpt.com/?q=Soy%20Juan%20Pablo'), popup.url().slice(0, 60));
+  assert.ok(popup.url().startsWith('https://chatgpt.com/?q=Soy%20Camila'), popup.url().slice(0, 60));
   await popup.close(); await page.bringToFront();
   assert.strictEqual(await page.evaluate(() => navigator.clipboard.readText()), h1, 'the text was copied');
   await page.locator('#handoffWait').waitFor();
@@ -276,7 +276,7 @@ async function ownerPath(browser, limits) {
   assert.ok(await has(page, 'No encontré la nota en ese texto. Busca el mensaje que empieza con NOTA DE CLASE.'));
   await page.fill('#noteIn', h1); await click(page, 'Guardar mi nota');
   assert.ok(await has(page, 'No encontré la nota en ese texto.'), 'the template pasted by mistake is not a note');
-  await page.fill('#noteIn', '¡Muy bien, Juan Pablo! Nos vemos.\n\n**NOTA DE CLASE**\n- **Frases bien:** 1, 2 y 4\n- **Frases por repasar:** tres\n- **No alcanzamos:** 5\n- **Comentario:** Dijiste muy claro tu equipo favorito.\n**FIN DE NOTA**\n\n¿Seguimos otro día?');
+  await page.fill('#noteIn', '¡Muy bien, Camila! Nos vemos.\n\n**NOTA DE CLASE**\n- **Frases bien:** 1, 2 y 4\n- **Frases por repasar:** tres\n- **No alcanzamos:** 5\n- **Comentario:** Dijiste muy claro tu equipo favorito.\n**FIN DE NOTA**\n\n¿Seguimos otro día?');
   await click(page, 'Guardar mi nota');
   await page.locator('#handoffDone').waitFor();
   const done = await text(page, '#handoffDone');
@@ -467,7 +467,8 @@ async function others(browser) {
   await firstRun(page, { name: 'Ana', door: 'Me defiendo', about: 'veo F1 los domingos', mic: false });
   await click(page, 'Continuar'); await click(page, 'Empezar', true);
   await page.locator('[data-a=start][data-v=formula1-1]').click();
-  await click(page, 'Empezar'); await page.locator('#screen .opt').first().click(); await click(page, 'Continuar');
+  await page.locator('#screen').waitFor();
+  await click(page, 'Empezar', true); await page.locator('#screen .opt').first().click(); await click(page, 'Continuar');
   await page.fill('#slotIn', 'Alex'); await click(page, 'Continuar');
   await page.reload();
   await click(page, 'Continuar mi clase');
@@ -475,20 +476,20 @@ async function others(browser) {
   await page.context().close();
 
   log('\n== A version-1 profile ==');
-  page = await newPage(browser, { seed: { name: 'Juan Pablo', level: 'basico', about: OWNER, xp: 40, lessons: 2, facts: [{ when: '03-12-2026', topic: 'futbol', es: 'Real Madrid jugó contra Liverpool esta semana.' }] } });
+  page = await newPage(browser, { seed: { name: 'Camila', level: 'basico', about: OWNER, xp: 40, lessons: 2, facts: [{ when: '03-12-2026', topic: 'futbol', es: 'Real Madrid jugó contra Liverpool esta semana.' }] } });
   await page.goto(BASE + '/');
   await page.getByText('Actualizamos Ya Entendí').waitFor();
   assert.ok(await has(page, 'tu avance anterior no se pudo conservar'));
   await snap(page, 'v1');
   await click(page, 'Continuar');
-  assert.strictEqual(await page.inputValue('#obName'), 'Juan Pablo'); await click(page, 'Continuar');
+  assert.strictEqual(await page.inputValue('#obName'), 'Camila'); await click(page, 'Continuar');
   assert.ok(await page.locator('.opt.sel', { hasText: 'He empezado varias veces' }).count(), 'basic became door 2'); await click(page, 'Continuar');
   await click(page, 'Continuar'); await click(page, 'Así está bien'); await click(page, 'Prefiero no usar el micrófono');
   assert.strictEqual(await page.inputValue('#obAbout'), OWNER); await click(page, 'Continuar');
   assert.strictEqual(await page.locator('.chip.on').count(), 2); await click(page, 'Continuar'); await click(page, 'Empezar', true);
   await page.locator('#classCard').waitFor();
   p = await profile(page);
-  assert.deepStrictEqual([p.v, p.name, p.door, p.topics, p.classes.length, p.xp], [2, 'Juan Pablo', 'otra-vez', ['formula1', 'data-science'], 0, undefined]);
+  assert.deepStrictEqual([p.v, p.name, p.door, p.topics, p.classes.length, p.xp], [2, 'Camila', 'otra-vez', ['formula1', 'data-science'], 0, undefined]);
   assert.deepStrictEqual(page.errors, []);
   await page.context().close();
 }
@@ -533,7 +534,9 @@ async function accounts(browser) {
   const lesson = await fetch(BASE + '/content/lessons/formula1-1.json');
   assert.ok(lesson.ok && /json/.test(lesson.headers.get('content-type')), 'a lesson file is served as JSON');
   log('lesson file served: ' + lesson.status + ' ' + lesson.headers.get('content-type') + ' ' + (lesson.headers.get('cache-control') || ''));
-  const browser = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
+  const local = /\/\/(localhost|127\.0\.0\.1)/.test(BASE);
+  const browser = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'],
+    proxy: !local && process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined });
   try {
     await ownerPath(browser, limits);
     await others(browser);
