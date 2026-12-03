@@ -55,6 +55,14 @@ PYEOF
 aws lambda update-function-code --function-name "$FN" --zip-file "fileb://$ZIP" >/dev/null
 aws lambda wait function-updated --function-name "$FN"
 
+log "lesson generator worker (off until /realopenenglish/anthropic-api-key holds a key; docs/lesson-generator.md)"
+have anthropic-api-key || aws ssm put-parameter --name "$SSM/anthropic-api-key" --type SecureString --value unset \
+  --tags Key=project,Value=realopenenglish >/dev/null
+WZIP="$(mktemp -d)/worker.zip"
+"$PY" "$ROOT/tools/build_worker.py" "$WZIP" >/dev/null
+aws lambda update-function-code --function-name "$(out WorkerFunction)" --zip-file "fileb://$WZIP" >/dev/null
+aws lambda wait function-updated --function-name "$(out WorkerFunction)"
+
 log "page"
 aws s3 cp --only-show-errors "$ROOT/index.html" "s3://$BUCKET/index.html" \
   --content-type "text/html; charset=utf-8" --cache-control "public, max-age=300"

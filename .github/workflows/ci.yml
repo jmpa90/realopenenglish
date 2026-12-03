@@ -12,6 +12,7 @@ env:
   API_FUNCTION: realopenenglish-site-ApiFunction-1toYJWZy06Gr
   DISTRIBUTION_ID: E3NLA4606VQIAY
   SITE_URL: https://d1r7cqnu0knji5.cloudfront.net
+  WORKER_FUNCTION: realopenenglish-site-WorkerFunction-EqPEM14o8S2c
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -20,6 +21,18 @@ jobs:
       - name: Backend tests
         working-directory: backend
         run: python3 -m unittest -v test_app
+      # The lesson generator with Claude mocked. The SDK tests need the pinned SDK, built for the Lambda's Python
+      # (3.13), so they run with the runner's 3.13 when it has one; the pipeline tests run either way.
+      - name: Lesson generator tests
+        run: |
+          PY="$(ls -d /opt/hostedtoolcache/Python/3.13*/x64/bin/python3 2>/dev/null | tail -1)"
+          if [ -n "$PY" ]; then
+            "$PY" -m pip install --quiet --target "$RUNNER_TEMP/sdk" --platform manylinux2014_x86_64 --python-version 3.13 \
+              --implementation cp --only-binary=:all: --no-deps --require-hashes -r backend/generator/requirements.txt
+            PYTHONPATH="$RUNNER_TEMP/sdk" "$PY" -m unittest discover -v -s backend/generator -p 'test_*.py'
+          else
+            python3 -m unittest discover -v -s backend/generator -p 'test_*.py'
+          fi
       # A broken lesson, catalogue, lexicon or hand-off fails the build. Every topic of the catalogue is written,
       # so nothing may be pending and no session may be missing (--complete with no topic means all of them).
       - name: Lesson content
@@ -57,14 +70,21 @@ jobs:
           PY
           aws lambda update-function-code --function-name "$API_FUNCTION" --zip-file fileb://api.zip --query CodeSha256 --output text
           aws lambda wait function-updated --function-name "$API_FUNCTION"
+      # The lesson generator's worker: its modules, the pinned SDK and the content it validates against.
+      - name: Worker code
+        run: |
+          python3 tools/build_worker.py worker.zip
+          aws lambda update-function-code --function-name "$WORKER_FUNCTION" --zip-file fileb://worker.zip --query CodeSha256 --output text
+          aws lambda wait function-updated --function-name "$WORKER_FUNCTION"
       # The page asks content/index.json which lessons exist; the file is built here and is not in the repository.
       - name: Lesson index
         run: python3 tools/validate_content.py --write-index
       # Content first and the page last, so a new page never asks for a file that is not there yet. The role can
       # only put objects: a lesson deleted from the repository stays in the bucket but leaves the index.
+      # content/generated/ belongs to the worker: the repository's empty catalogue there is for the local server only.
       - name: Content and page
         run: |
-          aws s3 cp --only-show-errors --recursive content/ "s3://$SITE_BUCKET/content/" --exclude '*' --include '*.json' \
+          aws s3 cp --only-show-errors --recursive content/ "s3://$SITE_BUCKET/content/" --exclude '*' --include '*.json' --exclude 'generated/*' \
             --content-type "application/json; charset=utf-8" --cache-control "public, max-age=300"
           aws s3 cp --only-show-errors --recursive js/ "s3://$SITE_BUCKET/js/" --exclude '*' --include '*.js' \
             --content-type "text/javascript; charset=utf-8" --cache-control "no-cache"
@@ -118,6 +138,8 @@ jobs:
           check /preview/design/index.html 'noindex' || fail=1
           check /preview/design/r/30-avatar.html 'noindex' || fail=1
           check /content/catalogue.json '"gate"' || fail=1
+          check /content/generated/catalogue.json '"topics"' || fail=1
+          check /js/app.js 'genCard' || fail=1
           check /content/lessons/pets-1.json '"variants"' || fail=1
           check /content/lessons/formula1-12.json '"id": "formula1-12"' || fail=1
           check /content/handoff.json 'NOTA DE CLASE' || fail=1

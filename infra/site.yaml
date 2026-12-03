@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: English-learning site. Private S3 bucket and a Lambda API (login, profiles) behind one CloudFront distribution.
+Description: English-learning site. Private S3 bucket and a Lambda API (login, profiles) behind one CloudFront distribution, and the lesson generator (a queue and a worker Lambda), off until an API key is stored.
 
 Parameters:
   OriginSecret:
@@ -25,6 +25,10 @@ Resources:
         PointInTimeRecoveryEnabled: true
       SSESpecification:
         SSEEnabled: true
+      # Rate-limit counters and generator requests carry a "ttl" (epoch seconds) and expire on their own.
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
 
   ApiRole:
     Type: AWS::IAM::Role
@@ -44,11 +48,14 @@ Resources:
             Version: '2012-10-17'
             Statement:
               - Effect: Allow
-                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:DeleteItem]
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:DeleteItem, dynamodb:UpdateItem]
                 Resource: !GetAtt Table.Arn
               - Effect: Allow
                 Action: ssm:GetParameters
                 Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/*'
+              - Effect: Allow
+                Action: sqs:SendMessage
+                Resource: !GetAtt GeneratorQueue.Arn
 
   ApiFunction:
     Type: AWS::Lambda::Function
@@ -63,6 +70,7 @@ Resources:
           TABLE: !Ref Table
           SSM_PREFIX: /realopenenglish
           ORIGIN_SECRET: !Ref OriginSecret
+          QUEUE_URL: !Ref GeneratorQueue
       Code:
         # Placeholder: infra/deploy.sh uploads the real code (backend/app.py) right after the stack is ready.
         ZipFile: |
@@ -90,6 +98,101 @@ Resources:
       Action: lambda:InvokeFunction
       Principal: '*'
       InvokedViaFunctionUrl: true
+
+  # The lesson generator (docs/lesson-generator.md). The API queues a reported interest; the worker asks Claude for a
+  # topic, validates and reviews it and publishes it under content/generated/. It does nothing while the parameter
+  # /realopenenglish/anthropic-api-key is missing or "unset". The account allows only 10 concurrent Lambdas, so the
+  # worker's concurrency is capped by the event source mapping (2), not by reserved concurrency.
+  GeneratorDeadLetters:
+    Type: AWS::SQS::Queue
+    Properties:
+      MessageRetentionPeriod: 1209600
+      SqsManagedSseEnabled: true
+
+  GeneratorQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 960
+      MessageRetentionPeriod: 345600
+      SqsManagedSseEnabled: true
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt GeneratorDeadLetters.Arn
+        maxReceiveCount: 3
+
+  GeneratorTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: realopenenglish-generated
+      DisplayName: Ya Entendi
+
+  WorkerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub 'arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole'
+      Policies:
+        - PolicyName: worker
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:UpdateItem, dynamodb:DeleteItem]
+                Resource: !GetAtt Table.Arn
+              - Effect: Allow
+                Action: [s3:PutObject, s3:DeleteObject]
+                Resource: !Sub '${SiteBucket.Arn}/content/generated/*'
+              - Effect: Allow
+                Action: [sqs:ReceiveMessage, sqs:DeleteMessage, sqs:GetQueueAttributes, sqs:ChangeMessageVisibility, sqs:SendMessage]
+                Resource: !GetAtt GeneratorQueue.Arn
+              - Effect: Allow
+                Action: sns:Publish
+                Resource: !Ref GeneratorTopic
+              - Effect: Allow
+                Action: ssm:GetParameters
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/anthropic-api-key'
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/session-key'
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/public-base-url'
+
+  WorkerFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.13
+      Architectures: [x86_64]
+      Handler: worker.handler
+      Role: !GetAtt WorkerRole.Arn
+      Timeout: 900
+      MemorySize: 1024
+      Environment:
+        Variables:
+          TABLE: !Ref Table
+          BUCKET: !Ref SiteBucket
+          QUEUE_URL: !Ref GeneratorQueue
+          NOTIFY_TOPIC: !Ref GeneratorTopic
+          SSM_PREFIX: /realopenenglish
+          GEN_PREFIX: content/generated/
+          ROE_REPO: /var/task/repo
+      Code:
+        # Placeholder: CI uploads the real package (tools/build_worker.py). Until then a message waits and retries.
+        ZipFile: |
+          def handler(event, context):
+              raise RuntimeError("the worker code is not deployed yet")
+
+  WorkerEvents:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      EventSourceArn: !GetAtt GeneratorQueue.Arn
+      FunctionName: !Ref WorkerFunction
+      BatchSize: 1
+      ScalingConfig:
+        MaximumConcurrency: 2
 
   SiteBucket:
     Type: AWS::S3::Bucket
@@ -187,3 +290,9 @@ Outputs:
     Value: !Ref Distribution
   Url:
     Value: !Sub 'https://${Distribution.DomainName}'
+  WorkerFunction:
+    Value: !Ref WorkerFunction
+  GeneratorQueueUrl:
+    Value: !Ref GeneratorQueue
+  GeneratorTopicArn:
+    Value: !Ref GeneratorTopic
