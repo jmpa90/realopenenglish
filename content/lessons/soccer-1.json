@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "soccer-1",
+  "topic": "soccer",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "El fútbol y yo",
+  "goal_es": "Vas a poder decir en inglés que te gusta el fútbol, cuál es tu equipo, quién es tu futbolista favorito y cuándo ves los partidos.",
+  "slots": [
+    {"id": "team", "type": "choice", "ask_es": "¿Cuál es tu equipo favorito?", "other": true, "options": [
+      {"en": "Colo-Colo", "es": "Colo-Colo", "say": "ko-lo-KO-lo"},
+      {"en": "Universidad de Chile", "es": "Universidad de Chile", "say": "u-ni-ver-si-DAD de CHI-li"},
+      {"en": "Chile", "es": "Chile", "say": "CHI-li"},
+      {"en": "Real Madrid", "es": "Real Madrid", "say": "rei-AL ma-DRID"},
+      {"en": "Barcelona", "es": "Barcelona", "say": "bar-se-LOU-na"},
+      {"en": "Manchester City", "es": "Manchester City", "say": "MAN-ches-ter SI-ti"},
+      {"en": "Liverpool", "es": "Liverpool", "say": "LI-ver-pul"},
+      {"en": "Inter Miami", "es": "Inter Miami", "say": "IN-ter mai-A-mi"}
+    ]},
+    {"id": "player", "type": "name", "ask_es": "¿Qué futbolista te gusta más?", "placeholder_es": "Escribe su nombre"},
+    {"id": "when", "type": "choice", "ask_es": "¿Cuándo ves los partidos?", "options": [
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "every week", "es": "todas las semanas", "say": "EV-ri uiik"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}
+    ]},
+    {"id": "who", "type": "choice", "ask_es": "¿Con quién los ves?", "options": [
+      {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
+      {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
+      {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
+      {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
+      {"en": "alone", "es": "solo/a", "say": "a-LOUN"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like soccer.", "es": "Me gusta el fútbol.", "say": "ai laik SA-ker"},
+    {"id": "p2", "en": "My favorite team is {team}.", "es": "Mi equipo favorito es {team}.", "say": "mai FEI-vrit tiim is {team}"},
+    {"id": "p3", "en": "My favorite player is {player}.", "es": "Mi futbolista favorito/a es {player}.", "say": "mai FEI-vrit PLEI-er is {player}"},
+    {"id": "p4", "en": "I watch the games {when}.", "es": "Veo los partidos {when}.", "say": "ai uach de gueims {when}"},
+    {"id": "p5", "en": "I watch {who}.", "es": "Los veo {who}.", "say": "ai uach {who}"}
+  ],
+  "words": [
+    {"en": "I like", "es": "me gusta", "say": "ai laik"},
+    {"en": "soccer", "es": "fútbol", "say": "SA-ker", "note_es": "Así se dice en Estados Unidos. En Inglaterra dicen football."},
+    {"en": "my favorite team", "es": "mi equipo favorito", "say": "mai FEI-vrit tiim", "note_es": "My favorite sirve igual con otras cosas: my favorite player."},
+    {"en": "is", "es": "es", "say": "is"},
+    {"en": "player", "es": "jugador, jugadora", "say": "PLEI-er"},
+    {"en": "I watch", "es": "veo", "say": "ai uach", "note_es": "Watch es ver algo que pasa en una pantalla o en vivo: partidos, series."},
+    {"en": "the games", "es": "los partidos", "say": "de gueims"}
+  ],
+  "tip": {
+    "id": "subject-i",
+    "title_es": "En inglés siempre se dice I",
+    "text_es": "En español decimos «Veo los partidos» y se entiende que soy yo. En inglés la frase tiene que decir quién: «I watch the games». Sin el I queda incompleta. Y ese I se escribe siempre con mayúscula, aunque vaya en medio de la frase.",
+    "phrases": ["p4", "p5"]
+  },
+  "sound": {
+    "id": "o-a",
+    "title_es": "Soccer suena con a",
+    "text_es": "La o de soccer no suena como la o del español. En el inglés de Estados Unidos esa o corta se abre y suena casi como una a: «SA-ker». Escúchala lento y repite: soccer.",
+    "words": [{"en": "soccer", "say": "SA-ker"}]
+  },
+  "hunt": [
+    {"en": "game", "es": "partido", "say": "gueim"},
+    {"en": "player", "es": "jugador, jugadora", "say": "PLEI-er"},
+    {"en": "what a goal", "es": "qué golazo", "say": "uat a goul", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "favorite", "options": ["favorite", "watch", "games"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "watch", "options": ["watch", "player", "favorite"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you like soccer?", "es": "¿Te gusta el fútbol?", "say": "du iu laik SA-ker", "answer": "p1", "keywords": ["like", "soccer"]},
+    {"id": "q2", "en": "What's your favorite team?", "es": "¿Cuál es tu equipo favorito?", "say": "uats ior FEI-vrit tiim", "answer": "p2", "keywords": ["favorite", "team"]},
+    {"id": "q3", "en": "Who do you watch the games with?", "es": "¿Con quién ves los partidos?", "say": "ju du iu uach de gueims uiz", "answer": "p5", "keywords": ["watch"]}
+  ]
+}
