@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "id": "family-2",
+  "topic": "family",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hago con mi familia",
+  "goal_es": "Vas a poder decir cuándo comes con tu familia, qué no hacen juntos, cómo es estar con ella y cómo es tu familia.",
+  "slots": [
+    {"id": "famwhen", "type": "choice", "ask_es": "¿Cuándo comes con tu familia?", "options": [
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}
+    ]},
+    {"id": "nodo", "type": "choice", "ask_es": "¿Qué NO haces con tu familia?", "options": [
+      {"en": "travel a lot", "es": "viajo mucho", "say": "TRA-vel a lat"},
+      {"en": "go out much", "es": "salgo mucho", "say": "gou aut mach"},
+      {"en": "watch TV", "es": "veo televisión", "say": "uach ti-VII"},
+      {"en": "cook", "es": "cocino", "say": "kuk"},
+      {"en": "play games", "es": "juego", "say": "plei gueims"},
+      {"en": "talk about work", "es": "hablo de trabajo", "say": "tok a-BAUT uerk"}
+    ]},
+    {"id": "feel", "type": "choice", "ask_es": "¿Cómo es estar con tu familia?", "options": [
+      {"en": "fun", "es": "divertido", "say": "fan"},
+      {"en": "nice", "es": "agradable", "say": "nais"},
+      {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"},
+      {"en": "great", "es": "genial", "say": "greit"},
+      {"en": "easy", "es": "fácil", "say": "II-si"}
+    ]},
+    {"id": "famis", "type": "choice", "ask_es": "¿Cómo es tu familia?", "options": [
+      {"en": "loud", "es": "ruidosa", "say": "laud"},
+      {"en": "quiet", "es": "tranquila", "say": "KUAI-et"},
+      {"en": "funny", "es": "divertida", "say": "FA-ni"},
+      {"en": "close", "es": "unida", "say": "klous"},
+      {"en": "big", "es": "grande", "say": "big"},
+      {"en": "small", "es": "pequeña", "say": "smol"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I eat with my family {famwhen}.", "es": "Como con mi familia {famwhen}.", "say": "ai iit uiz mai FA-mi-li {famwhen}"},
+    {"id": "p2", "en": "I don't {nodo} with my family.", "es": "No {nodo} con mi familia.", "say": "ai dount {nodo} uiz mai FA-mi-li"},
+    {"id": "p3", "en": "It's {feel} to be with my family.", "es": "Estar con mi familia es {feel}.", "say": "its {feel} tu bi uiz mai FA-mi-li"},
+    {"id": "p4", "en": "My family is {famis}.", "es": "Mi familia es {famis}.", "say": "mai FA-mi-li is {famis}"},
+    {"id": "p5", "en": "I always have time for my family.", "es": "Siempre tengo tiempo para mi familia.", "say": "ai OL-ueis jav taim for mai FA-mi-li"}
+  ],
+  "words": [
+    {"en": "I eat", "es": "como", "say": "ai iit"},
+    {"en": "with", "es": "con", "say": "uiz"},
+    {"en": "I don't", "es": "yo no", "say": "ai dount", "note_es": "Va antes de la acción: I don't cook."},
+    {"en": "It's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de It is."},
+    {"en": "to be", "es": "ser, estar", "say": "tu bi"},
+    {"en": "is", "es": "es", "say": "is"},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "time for", "es": "tiempo para", "say": "taim for"}
+  ],
+  "tip": {
+    "id": "its",
+    "title_es": "It's no se puede sacar",
+    "text_es": "En español decimos «Es divertido» y listo. En inglés la frase necesita It's adelante: «It's fun». It's es la forma corta de It is y siempre se dice: «It's nice to be with my family».",
+    "phrases": ["p3"]
+  },
+  "sound": {
+    "id": "th-z",
+    "title_es": "La th de with",
+    "text_es": "Para la th de with, pon la punta de la lengua entre los dientes y sopla suave, como la z que se dice en España. With suena «uiz». No es una s ni una t.",
+    "words": [{"en": "with", "say": "uiz"}]
+  },
+  "hunt": [
+    {"en": "eat", "es": "comer", "say": "iit"},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "family time", "es": "tiempo en familia", "say": "FA-mi-li taim"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "eat", "time"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "always", "options": ["always", "family", "with"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When do you eat with your family?", "es": "¿Cuándo comes con tu familia?", "say": "uen du iu iit uiz ior FA-mi-li", "answer": "p1", "keywords": ["eat"]},
+    {"id": "q2", "en": "What don't you do together?", "es": "¿Qué no hacen juntos?", "say": "uat dount iu du tu-GUE-der", "answer": "p2", "keywords": ["don't"]},
+    {"id": "q3", "en": "What is your family like?", "es": "¿Cómo es tu familia?", "say": "uat is ior FA-mi-li laik", "answer": "p4", "keywords": ["family"]}
+  ],
+  "review": [
+    {"lesson": "family-1", "phrase": "p1"},
+    {"lesson": "family-1", "phrase": "p2"}
+  ]
+}
