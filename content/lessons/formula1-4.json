@@ -1,0 +1,89 @@
+{
+  "format": 2,
+  "id": "formula1-4",
+  "topic": "formula1",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué me gusta la Fórmula 1",
+  "goal_es": "Vas a poder decir por qué te gusta la Fórmula 1, qué es lo que más te gusta, qué otro equipo o piloto te gusta, y preguntar por qué.",
+  "slots": [
+    {"id": "quality", "type": "choice", "ask_es": "¿Cómo es una carrera para ti?", "options": [
+      {"en": "exciting", "es": "emocionante", "say": "ik-SAI-ting"},
+      {"en": "fun", "es": "entretenida", "say": "fan"},
+      {"en": "fast", "es": "rápida", "say": "fast"},
+      {"en": "intense", "es": "intensa", "say": "in-TENS"},
+      {"en": "amazing", "es": "increíble", "say": "a-MEI-sing"}
+    ]},
+    {"id": "part", "type": "choice", "ask_es": "¿Qué es lo que más te gusta?", "options": [
+      {"en": "the start", "es": "la largada", "say": "de start"},
+      {"en": "the last lap", "es": "la última vuelta", "say": "de last lap"},
+      {"en": "the speed", "es": "la velocidad", "say": "de spiid"},
+      {"en": "the strategy", "es": "la estrategia", "say": "de STRA-te-yi"},
+      {"en": "the sound", "es": "el sonido", "say": "de saund"},
+      {"en": "the technology", "es": "la tecnología", "say": "de tek-NA-lo-yi"}
+    ]},
+    {"id": "second", "type": "choice", "ask_es": "¿Qué otro equipo o piloto te gusta?", "other": true, "options": [
+      {"en": "Ferrari", "es": "Ferrari", "say": "fe-RA-ri"},
+      {"en": "McLaren", "es": "McLaren", "say": "ma-KLA-ren"},
+      {"en": "Mercedes", "es": "Mercedes", "say": "mer-SEI-dis"},
+      {"en": "Red Bull", "es": "Red Bull", "say": "red bul"},
+      {"en": "Williams", "es": "Williams", "say": "UIL-iams"},
+      {"en": "Aston Martin", "es": "Aston Martin", "say": "AS-ton MAR-tin"},
+      {"en": "Alpine", "es": "Alpine", "say": "al-PIIN"},
+      {"en": "Haas", "es": "Haas", "say": "jas"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like Formula 1 because it's {quality}.", "es": "Me gusta la Fórmula 1 porque es {quality}.", "say": "ai laik FOR-miu-la uan bi-KOS its {quality}"},
+    {"id": "p2", "en": "I really like {part}.", "es": "Me gusta mucho {part}.", "say": "ai RII-li laik {part}"},
+    {"id": "p3", "en": "I like {second} too.", "es": "También me gusta {second}.", "say": "ai laik {second} tu"},
+    {"id": "p4", "en": "The cars are very fast.", "es": "Los autos son muy rápidos.", "say": "de kars ar VE-ri fast"},
+    {"id": "p5", "en": "Why do you like Formula 1?", "es": "¿Por qué te gusta la Fórmula 1?", "say": "uai du iu laik FOR-miu-la uan"}
+  ],
+  "words": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad, mucho", "say": "RII-li", "note_es": "I really like es «me gusta mucho». Va antes de like."},
+    {"en": "too", "es": "también", "say": "tu", "note_es": "Va al final de la frase."},
+    {"en": "cars", "es": "autos", "say": "kars"},
+    {"en": "are", "es": "son, están", "say": "ar", "note_es": "Es como is, pero para varias cosas: the cars are."},
+    {"en": "very", "es": "muy", "say": "VE-ri"},
+    {"en": "fast", "es": "rápido, rápida", "say": "fast", "note_es": "No cambia: a fast car, fast cars."},
+    {"en": "Why do you", "es": "¿por qué…?", "say": "uai du iu", "note_es": "Do you no se traduce: avisa que la pregunta es para ti."}
+  ],
+  "tip": {
+    "id": "because",
+    "title_es": "Because y después la razón completa",
+    "text_es": "Because es «porque». En español decimos «porque es rápida» y no hace falta más. En inglés la razón es una frase completa, y no puede faltar el it's: «because it's fast», «because it's exciting». Decir «because is fast» es el error más común.",
+    "phrases": ["p1"]
+  },
+  "sound": {
+    "id": "v",
+    "title_es": "La v se dice con los dientes",
+    "text_es": "En español la v y la b suenan igual. En inglés no. Para la v, los dientes de arriba tocan el labio de abajo y sale aire, como una f con voz. Pruébalo con very: «VE-ri». Si juntas los dos labios, suena b y parece otra palabra.",
+    "words": [{"en": "very", "say": "VE-ri"}]
+  },
+  "hunt": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad, mucho", "say": "RII-li"},
+    {"en": "fastest lap", "es": "la vuelta más rápida", "say": "FAS-test lap", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "because", "options": ["because", "too", "very"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "too", "options": ["too", "very", "because"]},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why do you like Formula 1?", "es": "¿Por qué te gusta la Fórmula 1?", "say": "uai du iu laik FOR-miu-la uan", "answer": "p1", "keywords": ["because", "like"]},
+    {"id": "q2", "en": "What do you really like?", "es": "¿Qué es lo que más te gusta?", "say": "uat du iu RII-li laik", "answer": "p2", "keywords": ["really", "like"]},
+    {"id": "q3", "en": "Are the cars fast?", "es": "¿Los autos son rápidos?", "say": "ar de kars fast", "answer": "p4", "keywords": ["cars", "very", "fast"]}
+  ],
+  "review": [
+    {"lesson": "formula1-2", "phrase": "p3"},
+    {"lesson": "formula1-3", "phrase": "p1"},
+    {"lesson": "formula1-1", "phrase": "p2"}
+  ]
+}
