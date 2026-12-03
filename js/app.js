@@ -517,7 +517,7 @@
   const ICON_SEND = '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#17203a"/><path d="M12 17V8M8 11.5 12 7.5l4 4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ICON_VOICE = '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#17203a"/><path d="M7.5 10.5v3M10.5 8v8M13.5 9.5v5M16.5 11v2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
   const tutorSteps = (ci, h) => `<ol class="steps">
-      <li>Toca el botón naranjo de abajo. Se abre <b>otra ventana</b> con ChatGPT. ${h.fits ? 'Tu clase ya va escrita en el cuadro donde se escriben los mensajes.' : 'Tu clase queda copiada en tu teléfono: mantén el dedo apretado sobre el cuadro donde se escriben los mensajes hasta que aparezca la palabra «Pegar», y tócala.'}</li>
+      <li>Toca el botón naranja de abajo. Se abre <b>otra ventana</b> con ChatGPT. ${h.fits ? 'Tu clase ya va escrita en el cuadro donde se escriben los mensajes.' : 'Tu clase queda copiada en tu teléfono: mantén el dedo apretado sobre el cuadro donde se escriben los mensajes hasta que aparezca la palabra «Pegar», y tócala.'}</li>
       <li>Si ChatGPT te pide entrar o crear una cuenta, hazlo primero. Después vuelve a esta página y toca el botón otra vez.</li>
       <li>Toca la flecha ${ICON_SEND} para <b>enviar</b> el texto. ChatGPT contesta por escrito: «Listo, ${esc(user.name)}…».</li>
       <li>Toca el botón de <b>voz</b> ${ICON_VOICE}: es redondo y tiene unas rayitas, como ondas de sonido. Di: <b>«hola profe»</b>. Tu profe te contesta hablando, en español.</li>
@@ -633,16 +633,18 @@
   const needsGate = id => !!gateOf(id) && !user.gates[id] && !user.classes.some(c => L.lessonParts(c.lesson).topic === id);
   views.gate = () => {
     const x = ui.gate, g = gateOf(x.topic);
-    if (x.route) return `<div class="step">Cuéntame de ti</div><h2 class="q">${esc(x.route.ask_es)}</h2>
+    // x.read: the page understood it from the learner's own words (an animal that is no longer with them), so it says so first.
+    if (x.route) return `<div class="step">${x.read ? 'Lo que me contaste' : 'Cuéntame de ti'}</div>
+      ${x.read ? '<p id="gateRead">Por lo que escribiste, entendí que tu animal ya no está contigo. Lo siento mucho.</p><p class="soft">Tus clases pueden hablar de los animales que te gustan, sin decir que hoy tienes uno.</p>' : ''}<h2 class="q">${esc(x.route.ask_es)}</h2>
       <div class="stack">${x.route.rows.map(r => `<button class="opt" data-a="gateRow" data-v="${esc(r.row)}"><span>${esc(r.es)}</span></button>`).join('')}</div>
-      <div class="nav-row"><button class="btn btn-ghost" data-a="gateBack">Atrás</button><span></span></div>`;
+      <div class="nav-row"><button class="btn btn-ghost" data-a="gateBack">${x.read ? 'No es así' : 'Atrás'}</button><span></span></div>`;
     return `<div class="step">Cuéntame de ti</div><p class="small soft">${topicLabel(x.topic)}</p><h2 class="q">${esc(g.ask_es)}</h2>
       <p class="soft">Es para que cada frase de tus clases sea verdad para ti.</p>
       <div class="stack">${g.options.map(o => `<button class="opt ${user.gates[x.topic] === o.id ? 'sel' : ''}" data-a="gateAns" data-v="${o.id}"><span>${esc(o.es)}</span></button>`).join('')}</div>
       <div class="nav-row"><button class="btn btn-ghost" data-a="tab" data-v="${x.id ? 'hoy' : 'yo'}">Volver</button><span></span></div>`;
   };
   A.gateEdit = el => go('gate', { gate: { topic: el.dataset.v, id: null, route: null } });
-  A.gateBack = () => { ui.gate.route = null; render(); };
+  A.gateBack = () => { ui.gate.route = null; ui.gate.read = false; render(); };
   A.gateAns = el => {
     const x = ui.gate, o = gateOf(x.topic).options.find(y => y.id === el.dataset.v);
     if (!o) return;
@@ -858,8 +860,8 @@
           : `${m.hint ? `<div class="small soft">${esc(m.hint)}</div>` : ''}<div><button class="btn btn-ghost btn-sm" style="margin-top:.4rem" data-a="ms" data-v="${m.id}">Me pasó</button></div>`}</div></div>`; }).join('')}</div>
       ${ui.msJust && user.ms[ui.msJust] ? msCard(ui.msJust) : ''}
       <div class="card" id="progress"><h3>Lo que ya sabes</h3><p class="small soft">Tus días con inglés esta semana</p>${weekStrip()}
-        ${L.recalled7(user) ? `<p>Ya recuerdas frases tuyas después de una semana o más: <b>${L.recalled7(user)}</b>.</p>` : ''}
-        ${user.hid.length ? `<p>Ya entiendes frases sin ver el español: <b>${user.hid.length}</b>.</p>` : ''}
+        ${L.recalled7(user) ? '<p>Ya recuerdas frases tuyas después de una semana o más.</p>' : ''}
+        ${user.hid.length ? '<p>Ya entiendes frases tuyas sin ver el español.</p>' : ''}
         ${!L.recalled7(user) && !user.hid.length ? '<p class="soft">Aquí va a aparecer lo que vayas recordando con los días. No hay notas: solo lo que ya es tuyo.</p>' : ''}
         ${cps.map(n => `<p>Repaso de la clase ${n}: <b>${cpLine(user.cp[n])}</b></p>`).join('')}</div>
       <div class="card"><h3>Tu camino</h3>${L.SPINE.map((name, i) => {
