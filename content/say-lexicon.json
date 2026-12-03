@@ -11,7 +11,7 @@
     "because": "bi-KOS", "with": "uiz", "in": "in", "on": "on", "at": "at", "to": "tu",
     "for": "for", "from": "from", "of": "ov", "about": "a-BAUT", "yes": "ies", "no": "nou",
     "like": "laik", "love": "lav", "watch": "uach", "play": "plei", "use": "ius", "work": "uerk",
-    "have": "jav", "live": "liv", "go": "gou", "want": "uant", "need": "niid", "make": "meik",
+    "have": "jav", "live": ["liv", "laiv"], "go": "gou", "want": "uant", "need": "niid", "make": "meik",
     "cook": "kuk", "read": ["riid", "red"], "listen": "LI-sen", "study": "STA-di", "speak": "spiik", "learn": "lern",
     "know": "nou", "see": "sii", "eat": "iit", "drink": "drink", "drive": "draiv", "help": "jelp",
     "write": "rait", "buy": "bai", "sell": "sel", "teach": "tiich", "walk": "uok", "run": "ran",

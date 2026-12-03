@@ -48,7 +48,7 @@
     {"id": "p2", "en": "My favorite brand is {brand}.", "es": "Mi marca favorita es {brand}.", "say": "mai FEI-vrit brand is {brand}"},
     {"id": "p3", "en": "I {own}.", "es": "{own}.", "say": "ai {own}"},
     {"id": "p4", "en": "I {hobby} on weekends.", "es": "{hobby} los fines de semana.", "say": "ai {hobby} on UIIK-ends"},
-    {"id": "p5", "en": "I'm a fan of {brand}.", "es": "Soy fanático/a de {brand}.", "say": "aim a fan ov {brand}"}
+    {"id": "p5", "en": "I'm a fan of {brand}.", "es": "Soy fan de {brand}.", "say": "aim a fan ov {brand}"}
   ],
   "words": [
     {"en": "I like", "es": "me gusta, me gustan", "say": "ai laik"},

@@ -38,7 +38,7 @@
   ],
   "phrases": [
     {"id": "p1", "en": "I like {genre}.", "es": "Me gusta {genre}.", "say": "ai laik {genre}"},
-    {"id": "p2", "en": "My favorite artist is {artist}.", "es": "Mi artista favorito/a es {artist}.", "say": "mai FEI-vrit AR-tist is {artist}"},
+    {"id": "p2", "en": "My favorite artist is {artist}.", "es": "Mi artista número uno es {artist}.", "say": "mai FEI-vrit AR-tist is {artist}"},
     {"id": "p3", "en": "I {doit}.", "es": "{doit}.", "say": "ai {doit}"},
     {"id": "p4", "en": "I listen to music {when}.", "es": "Escucho música {when}.", "say": "ai LI-sen tu MIU-sik {when}"},
     {"id": "p5", "en": "I love music.", "es": "Me encanta la música.", "say": "ai lav MIU-sik"}
@@ -79,7 +79,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "What music do you like?", "es": "¿Qué música te gusta?", "say": "uat MIU-sik du iu laik", "answer": "p1", "keywords": ["like"]},
-    {"id": "q2", "en": "Who's your favorite artist?", "es": "¿Quién es tu artista favorito/a?", "say": "jus ior FEI-vrit AR-tist", "answer": "p2", "keywords": ["favorite", "artist"]},
+    {"id": "q2", "en": "Who's your favorite artist?", "es": "¿Qué artista te gusta más?", "say": "jus ior FEI-vrit AR-tist", "answer": "p2", "keywords": ["favorite", "artist"]},
     {"id": "q3", "en": "When do you listen to music?", "es": "¿Cuándo escuchas música?", "say": "uen du iu LI-sen tu MIU-sik", "answer": "p4", "keywords": ["listen", "music"]}
   ]
 }

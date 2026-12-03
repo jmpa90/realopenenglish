@@ -28,7 +28,7 @@
       {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
     ]},
     {"id": "who", "type": "choice", "ask_es": "¿Con quién ves televisión?", "options": [
-      {"en": "alone", "es": "solo/a", "say": "a-LOUN"},
+      {"en": "alone", "es": "por mi cuenta", "say": "a-LOUN"},
       {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
       {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
       {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},

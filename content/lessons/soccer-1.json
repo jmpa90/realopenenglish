@@ -31,13 +31,13 @@
       {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
       {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
       {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
-      {"en": "alone", "es": "solo/a", "say": "a-LOUN"}
+      {"en": "alone", "es": "por mi cuenta", "say": "a-LOUN"}
     ]}
   ],
   "phrases": [
     {"id": "p1", "en": "I like soccer.", "es": "Me gusta el fútbol.", "say": "ai laik SA-ker"},
     {"id": "p2", "en": "My favorite team is {team}.", "es": "Mi equipo favorito es {team}.", "say": "mai FEI-vrit tiim is {team}"},
-    {"id": "p3", "en": "My favorite player is {player}.", "es": "Mi futbolista favorito/a es {player}.", "say": "mai FEI-vrit PLEI-er is {player}"},
+    {"id": "p3", "en": "My favorite player is {player}.", "es": "Mi futbolista número uno es {player}.", "say": "mai FEI-vrit PLEI-er is {player}"},
     {"id": "p4", "en": "I watch the games {when}.", "es": "Veo los partidos {when}.", "say": "ai uach de gueims {when}"},
     {"id": "p5", "en": "I watch {who}.", "es": "Los veo {who}.", "say": "ai uach {who}"}
   ],

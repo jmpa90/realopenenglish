@@ -8,11 +8,11 @@
   "title_es": "Mi trabajo con datos",
   "goal_es": "Vas a poder decir en inglés a qué te dedicas, qué herramienta usas, qué haces cada semana y qué te gusta.",
   "slots": [
-    {"id": "role", "type": "choice", "ask_es": "¿Cuál te describe mejor hoy?", "options": [
-      {"en": "a data scientist", "es": "científico/a de datos", "say": "a DEI-ta SAI-en-tist"},
-      {"en": "a data analyst", "es": "analista de datos", "say": "a DEI-ta A-na-list"},
-      {"en": "a data engineer", "es": "ingeniero/a de datos", "say": "a DEI-ta en-yi-NIR"},
-      {"en": "a student", "es": "estudiante", "say": "a STU-dent"}
+    {"id": "role", "type": "choice", "ask_es": "¿A qué te dedicas hoy?", "options": [
+      {"en": "a data scientist", "es": "a la ciencia de datos", "say": "a DEI-ta SAI-en-tist"},
+      {"en": "a data analyst", "es": "al análisis de datos", "say": "a DEI-ta A-na-list"},
+      {"en": "a data engineer", "es": "a la ingeniería de datos", "say": "a DEI-ta en-yi-NIR"},
+      {"en": "a student", "es": "a estudiar", "say": "a STU-dent"}
     ]},
     {"id": "tool", "type": "choice", "ask_es": "¿Qué herramienta usas más?", "other": true, "options": [
       {"en": "Python", "es": "Python", "say": "PAI-zan"},
@@ -38,7 +38,7 @@
   ],
   "phrases": [
     {"id": "p1", "en": "I work with data.", "es": "Trabajo con datos.", "say": "ai uerk uiz DEI-ta"},
-    {"id": "p2", "en": "I'm {role}.", "es": "Soy {role}.", "say": "aim {role}"},
+    {"id": "p2", "en": "I'm {role}.", "es": "Me dedico {role}.", "say": "aim {role}"},
     {"id": "p3", "en": "I use {tool}.", "es": "Uso {tool}.", "say": "ai ius {tool}"},
     {"id": "p4", "en": "I {task} every week.", "es": "{task} todas las semanas.", "say": "ai {task} EV-ri uiik"},
     {"id": "p5", "en": "I like {like}.", "es": "Me gusta {like}.", "say": "ai laik {like}"}
