@@ -69,7 +69,8 @@
         ids.forEach(p => S.push({ t: 'phrase', p, ext }));
         if (!ext) { S.push({ t: 'tip' }); S.push({ t: 'sound' }); }
         lesson.exercises.forEach((e, k) => { if (ids.includes(e.phrase)) S.push({ t: 'ex', e: k, ext }); });
-        lesson.dialogue.forEach((q, k) => { if (ext ? k >= 2 : !P.coreFirst || k < 2) S.push({ t: 'talk', q: k, ext }); });
+        // A question is asked in the part that teaches its answer: q3 is in the core when a core phrase answers it.
+        lesson.dialogue.forEach((q, k) => { if (ids.includes(q.answer)) S.push({ t: 'talk', q: k, ext }); });
       };
       cycle(P.core, false);
       if (P.coreFirst) { S.push({ t: 'ext' }); cycle(all.slice(3), true); }

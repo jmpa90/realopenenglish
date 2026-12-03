@@ -94,10 +94,17 @@ test('slots: reserved slots, él o ella, o/a endings', () => {
   assert.strictEqual(YE.fillItem(f5.phrases[3], he, f5).es, 'Él es nervioso.');
   assert.strictEqual(YE.fillItem(f5.phrases[4], he, f5).en, 'His favorite team is Colo Team.');
   assert.strictEqual(YE.fillItem(f5.phrases[1], YE.valuesFor(f5, { buddy: 'Ana' }, {}), f5).ok, false, 'no answer yet: not usable');
-  assert.strictEqual(YE.fillItem(f1.phrases[4], YE.valuesFor(f1, { who: 'alone' }, {}), f1).es, 'Las veo solo/a.', 'no person in this lesson: left as written');
+  assert.strictEqual(YE.fillItem(f1.phrases[4], YE.valuesFor(f1, { who: 'alone' }, {}), f1).es, 'Las veo por mi cuenta.');
   const f8 = lesson('formula1-8'), v8 = YE.valuesFor(f8, { buddy: 'Ana', 'pron:buddy': 'she', feel: 'nervous' }, {});
-  assert.strictEqual(YE.fillItem(f8.phrases[2], v8, f8).es, 'Estaba nervioso/a.', 'a lesson about the learner keeps o/a, whoever was named before');
-  assert.strictEqual(v8.g, null);
+  assert.strictEqual(YE.fillItem(f8.phrases[2], v8, f8).es, 'Estaba con nervios.', 'about the learner: worded without gender');
+  assert.strictEqual(v8.g, null, 'a person named in an earlier lesson decides nothing here');
+  assert.strictEqual(YE.fillItem({ id: 'p9', en: 'I was tired.', es: 'Estaba cansado/a.', say: 'x' }, v8, f8).es, 'Estaba cansado/a.');
+  // 'agree': the thing the learner chose decides the endings
+  const c2 = lesson('cars-2');
+  const moto = YE.valuesFor(c2, { ride: 'my motorcycle', quality: 'fast', flaw: 'loud' }, {});
+  assert.strictEqual(YE.fillItem(c2.phrases[1], moto, c2).es, 'Es rápida.');
+  assert.strictEqual(YE.fillItem(c2.phrases[4], moto, c2).es, 'Es ruidosa, pero me encanta.');
+  assert.strictEqual(YE.fillItem(c2.phrases[1], YE.valuesFor(c2, { ride: 'my car', quality: 'new' }, {}), c2).es, 'Es nuevo.');
   const words = YE.wordsByPhrase(f5, 'she');
   assert.deepStrictEqual(words.p2.map(w => w.en), ["She's"]);
   assert.deepStrictEqual(words.p5.map(w => w.en), ['Her']);
@@ -118,16 +125,16 @@ test('recognition never needs more than one keyword', () => {
 });
 
 const index = { lessons: { formula1: [1, 5, 6, 8], 'data-science': [1] } };
-test('the path: skins, fallbacks and going ahead while a lesson is unwritten', () => {
+test('the path: skins, fallbacks and one position that never skips', () => {
   const u = YE.newProfile(); u.name = 'Ana'; u.topics = ['formula1', 'data-science'];
   assert.deepStrictEqual(YE.planNext(u, cat, index).skins, ['formula1', 'data-science']);
   u.classes.push({ lesson: 'formula1-1', date: '2026-12-03', values: {} });
   let p = YE.planNext(u, cat, index);
   assert.strictEqual(p.n, 2); assert.deepStrictEqual(p.skins, []); assert.strictEqual(p.fallback, null);
-  assert.deepStrictEqual(p.ahead, { n: 5, skins: ['formula1'] });
+  assert.strictEqual(p.ahead, undefined, 'a later session is never offered while this one is open');
   assert.deepStrictEqual(YE.otraVuelta(u, cat, index), [{ topic: 'data-science', n: 1 }]);
   u.classes.push({ lesson: 'formula1-5', date: '2026-12-03', values: {} });
-  assert.strictEqual(YE.planNext(u, cat, index).ahead.n, 6);
+  assert.strictEqual(YE.planNext(u, cat, index).n, 2, 'the position stays on the missing session');
   const withDaily = { lessons: Object.assign({ 'daily-life': [2, 4] }, index.lessons) };
   p = YE.planNext(u, cat, withDaily);
   assert.strictEqual(p.fallback, 'daily-life'); assert.strictEqual(p.why, 'unwritten');
@@ -138,6 +145,24 @@ test('the path: skins, fallbacks and going ahead while a lesson is unwritten', (
   const none = YE.newProfile(); none.topics = ['health'];
   p = YE.planNext(none, cat, index);
   assert.deepStrictEqual(p.others, ['formula1', 'data-science']);
+});
+test('whole topics: every session in order, and a short topic says where it ends', () => {
+  const whole = { lessons: { formula1: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], music: [1, 2, 3] } };
+  const u = YE.newProfile(); u.topics = ['formula1'];
+  for (let k = 1; k <= 12; k++) {
+    const p = YE.planNext(u, cat, whole);
+    assert.strictEqual(p.n, k); assert.deepStrictEqual(p.skins, ['formula1']); assert.deepStrictEqual(p.others, []);
+    u.classes.push({ lesson: 'formula1-' + k, date: '2026-12-03', values: {} });
+  }
+  assert.strictEqual(YE.planNext(u, cat, whole).finished, true);
+  const m = YE.newProfile(); m.topics = ['music'];
+  m.classes = [1, 2, 3].map(k => ({ lesson: 'music-' + k, date: '2026-12-03', values: {} }));
+  const p = YE.planNext(m, cat, whole);
+  assert.deepStrictEqual([p.n, p.why, p.fallback, p.others], [4, 'ends', null, ['formula1']]);
+});
+test('a note where nothing was reached never reads "0 de 0"', () => {
+  const t = YE.buildHandoff(handoff, 'beginner', five, 'Camila', 'Fórmula 1, clase 2', { last: { title: 'Yo y mi tema', ok: 0, total: 0, comment: 'x' } }).text;
+  assert.ok(t.includes('CLASE PASADA: Yo y mi tema.\n') && !t.includes('0 de 0'), t);
 });
 test('the week line, the log and seven-day recall', () => {
   const u = YE.newProfile();

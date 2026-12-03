@@ -65,6 +65,10 @@
     if ((g === 'he' || g === 'she') && usesPerson(lesson)) {   // only a lesson about that person resolves "o/a"
       V.g = g;
       for (const k of Object.keys(RESERVED)) put(k, RESERVED[k][g].en, RESERVED[k][g].es, RESERVED[k][g].say);
+    } else if (lesson.agree) {   // "o/a" follows the thing the learner chose ("mi moto": "rápida")
+      const s = (lesson.slots || []).find(x => x.id === lesson.agree);
+      const o = s && (s.options || []).find(x => x.en === tv[s.id]);
+      if (o && o.g) V.g = o.g === 'f' ? 'she' : 'he';
     }
     if (ctx && ctx.row) {
       put('thing', ctx.row.thing.en, ctx.row.thing.es, ctx.row.thing.say);
@@ -85,7 +89,7 @@
   function fillItem(item, V, lesson) {
     const en = sentence(item.en, V.en);
     let es = sentence(item.es, V.es);
-    if (V.g && lesson && usesPerson(lesson)) es = genderize(es, V.g);
+    if (V.g && lesson && (usesPerson(lesson) || lesson.agree)) es = genderize(es, V.g);
     const say = fill(item.say, V.say);
     return { id: item.id, en, es, say, ok: !/\{[a-z]+\}/.test(en + es + say) };
   }
@@ -179,7 +183,7 @@
         lastLine = clip(last.title, lim.last_title) + '.';
         if (!state.lastTitleOnly) {
           let detail = '';
-          if (last.ok != null) {
+          if (last.ok != null && last.total) {   // nothing reached: the title alone
             lastLine += ` Nota: ${last.ok} de ${last.total} frases bien.`;
             detail = last.comment || '';
           } else if (last.how) {
@@ -333,27 +337,22 @@
   const ownTopics = user => user.topics.concat(user.interests.length && !user.topics.includes('my-interest') ? ['my-interest'] : []);
 
   /* What the home screen offers next (spec 8, "The path"). The position is the lowest session not done yet.
+     It never skips: a later session is not offered while this one is open.
      skins: the learner's topics that have it. Otherwise daily-life (why: 'ends' when their topics stop before it,
-     'unwritten' when the file is not there yet). Otherwise others (any topic that has it) and ahead (the next
-     later session that can be done now, offered as an extra while the missing one is written). */
+     'unwritten' when the file is not there yet). Otherwise others: any topic that has this same session. */
   function planNext(user, cat, index) {
     const done = doneSessions(user), own = ownTopics(user);
     let n = 1;
     while (n <= SESSIONS && done.has(n)) n++;
-    if (n > SESSIONS) return { n: null, finished: true, skins: [], others: [], ahead: null };
+    if (n > SESSIONS) return { n: null, finished: true, skins: [], others: [] };
     const sessionsOf = id => { const t = topicById(cat, id); return t ? t.sessions : 0; };
     const skinsAt = k => own.filter(id => sessionsOf(id) >= k && hasLesson(index, id, k));
-    const out = { n, finished: false, skins: skinsAt(n), fallback: null, why: null, others: [], ahead: null };
+    const out = { n, finished: false, skins: skinsAt(n), fallback: null, why: null, others: [] };
     if (out.skins.length) return out;
     const fb = (cat.topics.find(t => t.fallback) || { id: 'daily-life' }).id;
     out.why = own.length && own.every(id => sessionsOf(id) < n) ? 'ends' : 'unwritten';
     if (hasLesson(index, fb, n)) { out.fallback = fb; return out; }
     out.others = cat.topics.filter(t => !own.includes(t.id) && t.kind !== 'generic' && hasLesson(index, t.id, n)).map(t => t.id);
-    for (let k = n + 1; k <= SESSIONS; k++) {
-      if (done.has(k)) continue;
-      const skins = skinsAt(k).concat(!skinsAt(k).length && hasLesson(index, fb, k) ? [fb] : []);
-      if (skins.length) { out.ahead = { n: k, skins }; break; }
-    }
     return out;
   }
   /* "Otra vuelta": the session just done, in another of the learner's topics. An extra, never the way forward. */
