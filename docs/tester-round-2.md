@@ -77,5 +77,25 @@ Counts: 36 items. Fixed and verified live: 27 (#14 partly). Test only, not a bug
   CloudFront 404 response still waits for the stack update).
 - **New finding for the owner:** the live generated topic `gen-beekeeping-1` assumes the learner keeps bees
   ("I have {hives}", every option a number of hives). The generator's prompt or validator should refuse an
-  assumed life (authoring rule 14). Not touched here.
+  assumed life (authoring rule 14). Done after the round, below.
+
+## After the round: generated lessons assume no life (3 Dec 2026)
+
+The owner's decision: a generated lesson is about liking the topic or being interested in it, never a life the
+learner did not describe. `fa6461a` puts it in the writing prompt and the reviewer's checklist and adds a validator
+rule for `gen-` topics (a statement opening "I have / keep / work / live / grow / make / sell / use …", "I'm a …"
+other than a fan or lover, or "my …" other than "my favorite" or "my name", with every slot option); `bc98657`
+records the rules version of each job and writes a listed topic again on its next report (only `gen-beekeeping`
+is listed); `docs/lesson-generator.md` explains both. One real report from the live site (`POST /api/interest`,
+row beekeeping, 15:53 UTC) wrote `gen-beekeeping` again under version 2: published at 16:01 after 3 calls (write,
+one repair, review approved), **estimated cost US$ 1.53** (`content/generated/gen-beekeeping/meta.json`). No other
+topic was generated.
+
+The new class 1, "Me gusta la apicultura": "I like beekeeping.", "My favorite part is {part}." (the honey, the
+queen bee, the hive, the wax, the teamwork, the buzzing, nature), "I like {likes}." (flowers, beehives,
+honeycombs, beeswax candles, bumblebees), "I'm a big fan.", "I love bees." Class 2 says what it is like, what the
+learner does not like (stings, wasps …), "The honey is {taste}." and "It's never boring."; class 3 what they want
+to do (see a hive, learn about bees, try fresh honey, take a class …), "I can talk about bees in English.", "I can
+say {beeword} in English." and two questions. Nothing says the learner keeps bees. Read on the live site;
+`tests/live_check.js` sections 1 to 20 pass live afterwards.
 - The page's own voice still says "tú" everywhere (D5).
