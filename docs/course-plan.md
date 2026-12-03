@@ -1,8 +1,26 @@
 # Course plan: twelve weeks of daily classes
 
-Status: **plan for the owner, nothing built.** Written 3 Dec 2026 at the owner's request, after testers showed that a
-steady learner finishes today's content in one to two weeks. It extends `docs/content-plan.md` (the twelve-session
-spine) and obeys `docs/north-star.md`; where they differ, the owner decides (section 8).
+Status: **week 3 built and written, for the owner to read before anything is written at scale** (section 9). Written
+3 Dec 2026 at the owner's request, after testers showed that a steady learner finishes today's content in one to two
+weeks. It extends `docs/content-plan.md` (the twelve-session spine) and obeys `docs/north-star.md`; where they differ,
+the owner decides (section 8).
+
+## Decisions (3 Dec 2026)
+
+The owner answered section 8.2; the coordinator took the plan's default for the rest.
+
+| # | Question | Decision | By |
+|---|---|---|---|
+| 1 | Rhythm | Six classes a week, one day off (the rest card). "Week" is a label, never a calendar | owner |
+| 2 | Grammar after unit 2 | Third person *-s* from unit 5, only about people the learner named; questions in the core from unit 3; *I'd like* and *I'll* as chunks at 8 and 11 | coordinator (default) |
+| 3 | Who pays for hand-written lessons | Written by authoring agents in work sessions: no API spend | coordinator |
+| 4 | Depth first | `soccer`, `family`, `cooking` | owner |
+| 5 | Generated topics past session 3 | The generator writes only the topic strand of interest topics, one unit ahead, at most US$ 2 a unit. Not built or triggered yet | coordinator (default) |
+| 6 | The cap | US$ 20 a month stays | coordinator (default) |
+| 7 | "Semana N" on home | Yes, with no total ("Semana 3", never "3 de 12") | owner |
+| 8 | The tutor in "Pregunta tú" | May say short listed English answers: only the replies written in the lesson | coordinator (default) |
+| 9 | Relatives in the life strand | A relative who died is handled exactly like a pet that died: never assumed alive, never a "what does X do now" lesson | coordinator (default) |
+| 10 | What the owner reads before bulk writing | Week 3 on the page (section 9), before anything else is written at scale | owner |
 
 Read with: `docs/content-spec.md` (format, grammar table), `docs/content-authoring.md` (rules and quality bar),
 `docs/lesson-generator.md` (paid generation), the tester rounds (what hurt real learners).
@@ -412,3 +430,64 @@ The standing rule: **written content stays at least two units ahead of the furth
    alive)? *Default: yes.*
 10. **What the owner reads before bulk writing:** *Default: this plan and the rendered unit 3 of `daily-life`,
     `family` and `soccer`; after that one lesson per unit of his choice.*
+
+## 9. Week 3 as built (3 Dec 2026)
+
+### 9.1 Reading week 3 on the page
+
+Each link opens week 3 for a sample learner who already walked weeks 1 and 2, in guest mode, on any phone or computer.
+The sample lives in its own storage on that device, so a real profile there is untouched, and without the link the
+page is exactly as before (nothing changes for learners). Every class can be played to its end, the spoken class
+included.
+
+| Topic | Link | The sample learner | Week 3 |
+|---|---|---|---|
+| Football | <https://d1r7cqnu0knji5.cloudfront.net/?semana=3&tema=soccer> | Hernán, soccer and family | `soccer-13`, `family-14`, Tu repaso, `soccer-15`, `family-16`, Tu minuto |
+| Family | <https://d1r7cqnu0knji5.cloudfront.net/?semana=3&tema=family> | Rosa, family only | `daily-life-13`, `family-14`, Tu repaso, `daily-life-15`, `family-16`, Tu minuto |
+| Cooking | <https://d1r7cqnu0knji5.cloudfront.net/?semana=3&tema=cooking> | Marta, cooking only | `cooking-13`, `daily-life-14`, Tu repaso, `cooking-15`, `daily-life-16`, Tu minuto |
+
+`&clase=4` starts at the fourth class of the week (the ones before it done with sample answers); `&nuevo=1` starts
+the sample again. `tema=daily-life` shows the four `daily-life` lessons in a row. The sample answers come from the
+lessons' own options (Colo-Colo, grandkids, cazuela; a grandson called Mateo).
+
+### 9.2 What was built (section 5)
+
+| # | Built | Where |
+|---|---|---|
+| E1 | The path goes on in weeks: units 1–2 as before, then six classes a week (topic, life, Tu repaso, topic, life, Tu minuto). Topic sessions in the learner's interest (the topic of their latest class first), life sessions in `family` when they have it, else `daily-life`. "Semana N" on home, no total; "Mis frases" and "Mi avance" in weeks; the first class of a week says what the week is for, the moment it may bring and that understanding comes from daily contact; the end of a week names the next one. A week nobody has written yet says it is being written | `js/logic.js` (`planNext`, `unitSteps`, `classWhere`), `js/app.js`, `js/player.js` |
+| E3 | Tu repaso: six of the learner's own phrases, due ones first (this week's and older ones in turns), four heard with the Spanish hidden, three questions of the week, and one question the learner asks, answered by the page with the lesson's reply | `builtLesson` in `js/app.js`, `repasoKeys` in `js/logic.js` |
+| E4 | Tu minuto: the week's core phrases in order (then older ones), the listening check, five questions of the week, the one-minute talk | `minutoRefs`, `unitQuestions` |
+| E5 | Validator rows for unit 3 (sessions 13–16): its openers (*Yes, No, Me, That's, Really, Sorry*), *them* from 13, up to three questions also in the core, at least one, reactions only as `p4`/`p5`, the unit's tips; strands (a life topic writes only life sessions, a hobby only topic ones, the fallback both); each strand counts only on sessions 1–12 the learner walked and on its own earlier lessons; no sentence repeated from an earlier session; a unit started is complete in the topic's strand, and the fallback has the whole unit | `tools/validate_content.py` |
+| E6 (part) | "Pregunta tú" inside Tu repaso; a question phrase may carry `reply`, the short listed answer | lesson field `reply` |
+| E9 | The hand-off names the week ("Fútbol, semana 3, clase 1: …") and lets the tutor say the lesson's replies in English, and nothing else | `content/handoff.json` (`answers_line`, cut `answers`) |
+
+Not built: the review scheduler's six-a-day cap and sleeping phrases (E2: "Recuerda" still uses the lesson's own
+review), the listening step (E7), the generator per unit (E8), coming back after two weeks (E10).
+
+### 9.3 What was written
+
+Ten lessons: `soccer-13`, `soccer-15`, `cooking-13`, `cooking-15` (topic strand), `family-14`, `family-16` (life
+strand) and the four of `daily-life` (13 to 16), which every other learner meets. Units 1 and 2 are unchanged.
+
+Where it differs from the worked week (section 7), and why:
+
+- **No lesson assumes grandchildren.** `family-14` asks "¿A quiénes de tu familia ves más seguido?" (grandkids, kids,
+  parents, brothers, sisters, cousins, nephews, nieces) and `family-16` names "alguien de tu familia que ves
+  seguido". Asking for someone the learner sees is also what keeps a relative who died out of every phrase (decision 9).
+- **`soccer-1` was not touched** (units 1–2 unchanged), so its "who" slot still has no "with my grandkids";
+  `soccer-15` asks "¿Con quién hablas de fútbol?" with grandkids among the options instead.
+- **No numbers** (*two grandkids*): numbers are unit 4.
+- **"together" and Spanish gender:** "We cook together" is said in Spanish as "Nos juntamos y cocinamos", which needs
+  no "juntos/juntas".
+- **Repair** (*Sorry? Slowly, please.*) is a core phrase of `soccer-15`, `cooking-15` and `daily-life-15`; the page
+  asks a question that is answered with it.
+
+### 9.4 For the owner to look at closely
+
+1. "Nos vemos los domingos" for *I see them on Sundays* (`family-14`, `daily-life-14`): natural Spanish, not word for
+   word, chosen because «los veo» / «las veo» would need the people's gender.
+2. Reactions as whole phrases (*Me too.*, *That's nice.*, *Really? That's great.*): short, true only as an answer to
+   someone else. They count as one of the five phrases.
+3. `daily-life` 13 to 16 count on the words of `daily-life` 1 to 3 (*a lot*, *please*), which learners of a
+   three-session topic did not see; the validator allows it for the fallback only.
+4. The tutor may now say English that is not on the phrase list: only the reply written next to each question.

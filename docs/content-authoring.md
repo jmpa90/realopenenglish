@@ -100,6 +100,10 @@ A row adds to the rows above it.
 | 11 | Lo que viene | *I'm going to*; *tomorrow, this weekend* | + *We're* | 2 phrases with *going to* |
 | 12 | Checkpoint | nothing | | |
 
+- **From week 3** (sessions 13 to 16, `docs/course-plan.md` and spec 4.4): each session is in a strand (13, 15
+  the learner's interest; 14, 16 their life; `daily-life` writes both), counts only on sessions 1 to 12 and on
+  its own strand, may have up to three questions (also in the core), puts reactions (*Me too.*) in `p4`/`p5`, and
+  may give a question a `reply`. Nothing presupposes a person is alive: ask for someone the learner *sees*.
 - **Questions the learner asks** (phrases ending in `?`): none before session 3; at most two, in `p4` and
   `p5`; session 10 may have one in the core. Openers: *Do, What, What's, Where, When, Who, How, Is, Are*; from
   3 *Can, And*; from 4 *Why*; from 8 *Was, Were*; from 10 *Did*.
