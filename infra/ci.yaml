@@ -1,0 +1,55 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Lets GitHub Actions of jmpa90/realopenenglish (main branch) deploy the site through OIDC, without stored keys.
+
+Parameters:
+  Function:
+    Type: String
+    Default: realopenenglish-site-ApiFunction-1toYJWZy06Gr
+  Bucket:
+    Type: String
+    Default: realopenenglish-site-sitebucket-yxehsqeyum7n
+  DistributionId:
+    Type: String
+    Default: E3NLA4606VQIAY
+
+Resources:
+  GitHubOidc:
+    Type: AWS::IAM::OIDCProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: realopenenglish-github-deploy
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Ref GitHubOidc
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: repo:jmpa90/realopenenglish:ref:refs/heads/main
+      Policies:
+        - PolicyName: deploy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [lambda:UpdateFunctionCode, lambda:GetFunctionConfiguration]
+                Resource: !Sub 'arn:${AWS::Partition}:lambda:us-east-2:${AWS::AccountId}:function:${Function}'
+              - Effect: Allow
+                Action: s3:PutObject
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${Bucket}/*'
+              - Effect: Allow
+                Action: cloudfront:CreateInvalidation
+                Resource: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${DistributionId}'
+
+Outputs:
+  RoleArn:
+    Value: !GetAtt DeployRole.Arn

@@ -25,9 +25,12 @@ Next steps, in order:
 3. Later: a ChatGPT plugin so the spoken class runs inside ChatGPT without copy and paste
    (`reports/Competencia para aprender inglés.md` has the background).
 
-Deploying: the first deploy was done through the AWS connector (AWS sign-in from claude.ai, valid 12 hours),
-following the steps of `infra/deploy.sh` by hand; the script itself has not been run. Through the connector,
-binary uploads (the API zip, the page) go to S3 with a presigned URL and the function is updated from S3.
+Deploying: every push to `main` runs the tests and then deploys the API code and the page
+(`.github/workflows/ci.yml`). GitHub authenticates through OIDC as the role `realopenenglish-github-deploy`
+(stack `realopenenglish-ci`, `infra/ci.yaml`): no keys are stored anywhere, and the role can only update this
+function, write to this bucket and invalidate this distribution. Infrastructure changes (`infra/site.yaml`,
+`infra/ci.yaml`) are not applied by CI; they go through the AWS connector (AWS sign-in from claude.ai, valid
+12 hours), where binary uploads go to S3 with a presigned URL.
 
 The owner is often on a phone: do the work, keep instructions to him minimal, and talk to him in Spanish.
 
@@ -40,7 +43,5 @@ The owner is often on a phone: do the work, keep instructions to him minimal, an
 - **Before real development starts, stop and plan**: language and architecture, modules, the CI/CD pipeline,
   the views, behaviour across screen sizes, typography, colours, images and other assets. Nothing of the real
   build starts before that plan is agreed with the owner.
-- **Deploys go through CI/CD.** Blocked for now: the organisation's SCP denies the GitHub OIDC provider, and
-  cloud sessions cannot write GitHub Actions secrets. The owner has to pick between relaxing the SCP for the
-  GitHub provider or adding two repository secrets by hand.
+- **Deploys go through CI/CD.** Done with GitHub OIDC.
 - **Issues**: testers file issues with the Spanish templates; the coordinator reads and resolves them.

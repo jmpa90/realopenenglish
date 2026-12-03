@@ -5,6 +5,13 @@ on:
   pull_request:
 permissions:
   contents: read
+env:
+  AWS_REGION: us-east-2
+  DEPLOY_ROLE: arn:aws:iam::<account-id>:role/realopenenglish-github-deploy
+  SITE_BUCKET: realopenenglish-site-sitebucket-yxehsqeyum7n
+  API_FUNCTION: realopenenglish-site-ApiFunction-1toYJWZy06Gr
+  DISTRIBUTION_ID: E3NLA4606VQIAY
+  SITE_URL: https://d1r7cqnu0knji5.cloudfront.net
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -13,3 +20,42 @@ jobs:
       - name: Backend tests
         working-directory: backend
         run: python3 -m unittest -v test_app
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: deploy
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ env.DEPLOY_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: API code
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          with zipfile.ZipFile("api.zip", "w", zipfile.ZIP_DEFLATED) as z:
+              z.write("backend/app.py", "app.py")
+              z.writestr("index.py", "from app import handler\n")
+          PY
+          aws lambda update-function-code --function-name "$API_FUNCTION" --zip-file fileb://api.zip --query CodeSha256 --output text
+          aws lambda wait function-updated --function-name "$API_FUNCTION"
+      - name: Page
+        run: |
+          aws s3 cp --only-show-errors index.html "s3://$SITE_BUCKET/index.html" \
+            --content-type "text/html; charset=utf-8" --cache-control "public, max-age=300"
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths '/*' --query Invalidation.Id --output text
+      - name: Smoke check
+        run: |
+          fail=0
+          for path in / /auth/providers; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$path")"
+            echo "$code $SITE_URL$path"
+            [ "$code" = 200 ] || fail=1
+          done
+          exit $fail
