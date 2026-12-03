@@ -27,7 +27,7 @@
       {"en": "at work", "es": "en el trabajo", "say": "at uerk"}
     ]},
     {"id": "person", "type": "name", "ask_es": "¿Con quién hablas todos los días?", "placeholder_es": "Escribe su nombre", "max": 20},
-    {"id": "weplan", "type": "choice", "ask_es": "¿Qué van a hacer juntos pronto?", "options": [
+    {"id": "weplan", "type": "choice", "ask_es": "¿Qué vas a hacer pronto con esa persona?", "options": [
       {"en": "talk a lot", "es": "conversar mucho", "say": "tok a lat"},
       {"en": "have lunch", "es": "almorzar", "say": "jav lanch"},
       {"en": "have coffee", "es": "tomar un café", "say": "jav KO-fi"},
