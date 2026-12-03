@@ -1,0 +1,1020 @@
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "topic": {
+  "name_es": "Huerta en casa",
+  "emoji": "🥕",
+  "kind": "hobby",
+  "search_en": [
+   "vegetable garden tour"
+  ],
+  "keywords": [
+   "horticultura",
+   "hortaliza*",
+   "verduras caseras",
+   "lechuga*",
+   "zapallo*",
+   "almacigo*",
+   "semilla*",
+   "abono*",
+   "cultivar verduras"
+  ]
+ },
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-vegetable-garden-1",
+   "topic": "gen-vegetable-garden",
+   "lesson": 1,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "Mis plantas y yo",
+   "goal_es": "Vas a poder decir en inglés que te encantan las plantas, qué tienes, qué cultivas, cuándo riegas y cuál es tu estación favorita.",
+   "slots": [
+    {
+     "id": "garden",
+     "type": "choice",
+     "ask_es": "¿Qué tienes?",
+     "options": [
+      {
+       "en": "a garden",
+       "es": "un jardín",
+       "say": "a GAR-den"
+      },
+      {
+       "en": "a small garden",
+       "es": "un jardín pequeño",
+       "say": "a smol GAR-den"
+      },
+      {
+       "en": "a vegetable garden",
+       "es": "una huerta",
+       "say": "a VECH-ta-bol GAR-den"
+      },
+      {
+       "en": "plants at home",
+       "es": "plantas en casa",
+       "say": "plants at joum"
+      },
+      {
+       "en": "indoor plants",
+       "es": "plantas de interior",
+       "say": "IN-dor plants"
+      },
+      {
+       "en": "a greenhouse",
+       "es": "un invernadero",
+       "say": "a GRIIN-jaus"
+      }
+     ]
+    },
+    {
+     "id": "grow",
+     "type": "choice",
+     "ask_es": "¿Qué cultivas?",
+     "options": [
+      {
+       "en": "flowers",
+       "es": "flores",
+       "say": "FLAU-ers"
+      },
+      {
+       "en": "roses",
+       "es": "rosas",
+       "say": "ROU-sis"
+      },
+      {
+       "en": "tomatoes",
+       "es": "tomates",
+       "say": "to-MEI-tous"
+      },
+      {
+       "en": "herbs",
+       "es": "hierbas",
+       "say": "erbs"
+      },
+      {
+       "en": "vegetables",
+       "es": "verduras",
+       "say": "VECH-ta-bols"
+      },
+      {
+       "en": "succulents",
+       "es": "suculentas",
+       "say": "SA-kiu-lents"
+      },
+      {
+       "en": "orchids",
+       "es": "orquídeas",
+       "say": "OR-kids"
+      },
+      {
+       "en": "fruit trees",
+       "es": "árboles frutales",
+       "say": "frut triis"
+      }
+     ]
+    },
+    {
+     "id": "waterwhen",
+     "type": "choice",
+     "ask_es": "¿Cuándo riegas tus plantas?",
+     "options": [
+      {
+       "en": "every day",
+       "es": "todos los días",
+       "say": "EV-ri dei"
+      },
+      {
+       "en": "in the morning",
+       "es": "en la mañana",
+       "say": "in de MOR-ning"
+      },
+      {
+       "en": "at night",
+       "es": "en la noche",
+       "say": "at nait"
+      },
+      {
+       "en": "on weekends",
+       "es": "los fines de semana",
+       "say": "on UIIK-ends"
+      },
+      {
+       "en": "on Sundays",
+       "es": "los domingos",
+       "say": "on SAN-deis"
+      },
+      {
+       "en": "twice a week",
+       "es": "dos veces por semana",
+       "say": "tuais a uiik"
+      }
+     ]
+    },
+    {
+     "id": "season",
+     "type": "choice",
+     "ask_es": "¿Cuál es tu estación favorita?",
+     "options": [
+      {
+       "en": "spring",
+       "es": "la primavera",
+       "say": "spring"
+      },
+      {
+       "en": "summer",
+       "es": "el verano",
+       "say": "SA-mer"
+      },
+      {
+       "en": "fall",
+       "es": "el otoño",
+       "say": "fol"
+      },
+      {
+       "en": "winter",
+       "es": "el invierno",
+       "say": "UIN-ter"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "I love plants.",
+     "es": "Me encantan las plantas.",
+     "say": "ai lav plants"
+    },
+    {
+     "id": "p2",
+     "en": "I have {garden}.",
+     "es": "Tengo {garden}.",
+     "say": "ai jav {garden}"
+    },
+    {
+     "id": "p3",
+     "en": "I grow {grow}.",
+     "es": "Cultivo {grow}.",
+     "say": "ai grou {grow}"
+    },
+    {
+     "id": "p4",
+     "en": "I water my plants {waterwhen}.",
+     "es": "Riego mis plantas {waterwhen}.",
+     "say": "ai UO-ter mai plants {waterwhen}"
+    },
+    {
+     "id": "p5",
+     "en": "My favorite season is {season}.",
+     "es": "Mi estación favorita es {season}.",
+     "say": "mai FEI-vrit SII-son is {season}"
+    }
+   ],
+   "words": [
+    {
+     "en": "I love",
+     "es": "me encanta, amo",
+     "say": "ai lav"
+    },
+    {
+     "en": "plants",
+     "es": "plantas",
+     "say": "plants"
+    },
+    {
+     "en": "I have",
+     "es": "tengo",
+     "say": "ai jav"
+    },
+    {
+     "en": "I grow",
+     "es": "cultivo",
+     "say": "ai grou",
+     "note_es": "Grow es cultivar, y también crecer."
+    },
+    {
+     "en": "I water",
+     "es": "riego",
+     "say": "ai UO-ter",
+     "note_es": "Water es agua, y también regar."
+    },
+    {
+     "en": "my favorite",
+     "es": "mi favorito, mi favorita",
+     "say": "mai FEI-vrit"
+    },
+    {
+     "en": "season",
+     "es": "estación del año",
+     "say": "SII-son"
+    },
+    {
+     "en": "is",
+     "es": "es",
+     "say": "is"
+    }
+   ],
+   "tip": {
+    "id": "adjective-first",
+    "title_es": "Primero favorite, después season",
+    "text_es": "En español decimos «estación favorita». En inglés el orden es al revés: primero cómo es y después la cosa. Por eso se dice «favorite season», y también «small garden» para «jardín pequeño».",
+    "phrases": [
+     "p5"
+    ]
+   },
+   "sound": {
+    "id": "r",
+    "title_es": "La r de grow no vibra",
+    "text_es": "La r inglesa no golpea ni vibra como la nuestra. La lengua se echa un poco atrás y no toca nada. Prueba con grow: «grou», con la r suave y redonda.",
+    "words": [
+     {
+      "en": "grow",
+      "say": "grou"
+     }
+    ]
+   },
+   "hunt": [
+    {
+     "en": "plants",
+     "es": "plantas",
+     "say": "plants"
+    },
+    {
+     "en": "grow",
+     "es": "cultivar, crecer",
+     "say": "grou"
+    },
+    {
+     "en": "garden",
+     "es": "jardín",
+     "say": "GAR-den"
+    }
+   ],
+   "exercises": [
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p3",
+     "gap": "grow",
+     "options": [
+      "grow",
+      "season",
+      "plants"
+     ]
+    },
+    {
+     "type": "order_words",
+     "phrase": "p4"
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p2"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p5"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p1",
+     "gap": "love",
+     "options": [
+      "love",
+      "my",
+      "is"
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "Do you like plants?",
+     "es": "¿Te gustan las plantas?",
+     "say": "du iu laik plants",
+     "answer": "p1",
+     "keywords": [
+      "love",
+      "plants"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "What do you grow?",
+     "es": "¿Qué cultivas?",
+     "say": "uat du iu grou",
+     "answer": "p3",
+     "keywords": [
+      "grow"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "When do you water your plants?",
+     "es": "¿Cuándo riegas tus plantas?",
+     "say": "uen du iu UO-ter ior plants",
+     "answer": "p4",
+     "keywords": [
+      "water"
+     ]
+    }
+   ]
+  },
+  {
+   "format": 2,
+   "id": "gen-vegetable-garden-2",
+   "topic": "gen-vegetable-garden",
+   "lesson": 2,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "Cómo cuido mis plantas",
+   "goal_es": "Vas a poder decir que cuidas tus plantas, qué no cultivas, cómo es para ti y cómo están tus plantas.",
+   "slots": [
+    {
+     "id": "nogrow",
+     "type": "choice",
+     "ask_es": "¿Qué NO cultivas?",
+     "options": [
+      {
+       "en": "roses",
+       "es": "rosas",
+       "say": "ROU-sis"
+      },
+      {
+       "en": "orchids",
+       "es": "orquídeas",
+       "say": "OR-kids"
+      },
+      {
+       "en": "tomatoes",
+       "es": "tomates",
+       "say": "to-MEI-tous"
+      },
+      {
+       "en": "vegetables",
+       "es": "verduras",
+       "say": "VECH-ta-bols"
+      },
+      {
+       "en": "herbs",
+       "es": "hierbas",
+       "say": "erbs"
+      },
+      {
+       "en": "fruit trees",
+       "es": "árboles frutales",
+       "say": "frut triis"
+      }
+     ]
+    },
+    {
+     "id": "gfeel",
+     "type": "choice",
+     "ask_es": "¿Cómo es para ti cuidar plantas?",
+     "options": [
+      {
+       "en": "relaxing",
+       "es": "relajante",
+       "say": "ri-LAK-sing"
+      },
+      {
+       "en": "fun",
+       "es": "divertido",
+       "say": "fan"
+      },
+      {
+       "en": "easy",
+       "es": "fácil",
+       "say": "II-si"
+      },
+      {
+       "en": "slow",
+       "es": "lento",
+       "say": "slou"
+      },
+      {
+       "en": "hard",
+       "es": "difícil",
+       "say": "jard"
+      }
+     ]
+    },
+    {
+     "id": "plantsare",
+     "type": "choice",
+     "ask_es": "¿Cómo están tus plantas hoy?",
+     "options": [
+      {
+       "en": "beautiful",
+       "es": "lindas",
+       "say": "BIU-ti-ful"
+      },
+      {
+       "en": "big",
+       "es": "grandes",
+       "say": "big"
+      },
+      {
+       "en": "green",
+       "es": "verdes",
+       "say": "griin"
+      },
+      {
+       "en": "healthy",
+       "es": "sanas",
+       "say": "JEL-zi"
+      },
+      {
+       "en": "happy",
+       "es": "felices",
+       "say": "JA-pi"
+      }
+     ]
+    },
+    {
+     "id": "often",
+     "type": "choice",
+     "ask_es": "¿Les hablas a tus plantas?",
+     "options": [
+      {
+       "en": "always",
+       "es": "siempre",
+       "say": "OL-ueis"
+      },
+      {
+       "en": "sometimes",
+       "es": "a veces",
+       "say": "SAM-taims"
+      },
+      {
+       "en": "never",
+       "es": "nunca",
+       "say": "NE-ver"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "I take care of my plants.",
+     "es": "Cuido mis plantas.",
+     "say": "ai teik ker ov mai plants"
+    },
+    {
+     "id": "p2",
+     "en": "I don't grow {nogrow}.",
+     "es": "No cultivo {nogrow}.",
+     "say": "ai dount grou {nogrow}"
+    },
+    {
+     "id": "p3",
+     "en": "It's {gfeel}.",
+     "es": "Es {gfeel}.",
+     "say": "its {gfeel}"
+    },
+    {
+     "id": "p4",
+     "en": "My plants are {plantsare}.",
+     "es": "Mis plantas están {plantsare}.",
+     "say": "mai plants ar {plantsare}"
+    },
+    {
+     "id": "p5",
+     "en": "I {often} talk to my plants.",
+     "es": "{often} les hablo a mis plantas.",
+     "say": "ai {often} tok tu mai plants"
+    }
+   ],
+   "words": [
+    {
+     "en": "take care of",
+     "es": "cuidar",
+     "say": "teik ker ov",
+     "note_es": "Se aprende como un bloque: I take care of my plants."
+    },
+    {
+     "en": "I don't",
+     "es": "yo no",
+     "say": "ai dount",
+     "note_es": "Va antes de la acción: I don't grow."
+    },
+    {
+     "en": "It's",
+     "es": "es, está",
+     "say": "its",
+     "note_es": "Es la forma corta de It is."
+    },
+    {
+     "en": "are",
+     "es": "son, están",
+     "say": "ar",
+     "note_es": "Para varias cosas: My plants are…"
+    },
+    {
+     "en": "talk to",
+     "es": "hablarle a",
+     "say": "tok tu",
+     "note_es": "La l de talk no se dice."
+    }
+   ],
+   "tip": {
+    "id": "plural-s",
+    "title_es": "Plants lleva s; beautiful no",
+    "text_es": "Para hablar de varias cosas, en inglés se agrega una s a la cosa: plant pasa a plants. Pero la palabra que dice cómo son no cambia: «My plants are beautiful», nunca «beautifuls». En español cambian las dos: «plantas lindas».",
+    "phrases": [
+     "p4"
+    ]
+   },
+   "sound": {
+    "id": "a-ei",
+    "title_es": "La a de take suena «ei»",
+    "text_es": "En muchas palabras la letra a se dice «ei»: take es «teik» y day es «dei». No es la a abierta del español. Y la e final de take no suena.",
+    "words": [
+     {
+      "en": "take",
+      "say": "teik"
+     }
+    ]
+   },
+   "hunt": [
+    {
+     "en": "take care",
+     "es": "cuidar",
+     "say": "teik ker"
+    },
+    {
+     "en": "my plants",
+     "es": "mis plantas",
+     "say": "mai plants"
+    },
+    {
+     "en": "green thumb",
+     "es": "buena mano para las plantas",
+     "say": "griin zam",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p2",
+     "gap": "don't",
+     "options": [
+      "don't",
+      "are",
+      "care"
+     ]
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p3"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p4"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p5"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p1",
+     "gap": "care",
+     "options": [
+      "care",
+      "talk",
+      "grow"
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "What do you take care of?",
+     "es": "¿Qué cuidas?",
+     "say": "uat du iu teik ker ov",
+     "answer": "p1",
+     "keywords": [
+      "care",
+      "plants"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "What don't you grow?",
+     "es": "¿Qué no cultivas?",
+     "say": "uat dount iu grou",
+     "answer": "p2",
+     "keywords": [
+      "don't",
+      "grow"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "Do you talk to your plants?",
+     "es": "¿Les hablas a tus plantas?",
+     "say": "du iu tok tu ior plants",
+     "answer": "p5",
+     "keywords": [
+      "talk"
+     ]
+    }
+   ],
+   "review": [
+    {
+     "lesson": "gen-vegetable-garden-1",
+     "phrase": "p1"
+    },
+    {
+     "lesson": "gen-vegetable-garden-1",
+     "phrase": "p3"
+    }
+   ]
+  },
+  {
+   "format": 2,
+   "id": "gen-vegetable-garden-3",
+   "topic": "gen-vegetable-garden",
+   "lesson": 3,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "Lo que quiero plantar",
+   "goal_es": "Vas a poder decir qué quieres plantar, qué puedes y qué no puedes cultivar, y preguntarle a otra persona por sus plantas.",
+   "slots": [
+    {
+     "id": "wantplant",
+     "type": "choice",
+     "ask_es": "¿Qué quieres plantar?",
+     "options": [
+      {
+       "en": "a tree",
+       "es": "un árbol",
+       "say": "a trii"
+      },
+      {
+       "en": "a lemon tree",
+       "es": "un limonero",
+       "say": "a LE-mon trii"
+      },
+      {
+       "en": "roses",
+       "es": "rosas",
+       "say": "ROU-sis"
+      },
+      {
+       "en": "tomatoes",
+       "es": "tomates",
+       "say": "to-MEI-tous"
+      },
+      {
+       "en": "more flowers",
+       "es": "más flores",
+       "say": "mor FLAU-ers"
+      },
+      {
+       "en": "herbs",
+       "es": "hierbas",
+       "say": "erbs"
+      }
+     ]
+    },
+    {
+     "id": "grow",
+     "type": "choice",
+     "ask_es": "¿Qué cultivas?",
+     "options": [
+      {
+       "en": "flowers",
+       "es": "flores",
+       "say": "FLAU-ers"
+      },
+      {
+       "en": "roses",
+       "es": "rosas",
+       "say": "ROU-sis"
+      },
+      {
+       "en": "tomatoes",
+       "es": "tomates",
+       "say": "to-MEI-tous"
+      },
+      {
+       "en": "herbs",
+       "es": "hierbas",
+       "say": "erbs"
+      },
+      {
+       "en": "vegetables",
+       "es": "verduras",
+       "say": "VECH-ta-bols"
+      },
+      {
+       "en": "succulents",
+       "es": "suculentas",
+       "say": "SA-kiu-lents"
+      },
+      {
+       "en": "orchids",
+       "es": "orquídeas",
+       "say": "OR-kids"
+      },
+      {
+       "en": "fruit trees",
+       "es": "árboles frutales",
+       "say": "frut triis"
+      }
+     ]
+    },
+    {
+     "id": "cantgrow",
+     "type": "choice",
+     "ask_es": "¿Qué no logras cultivar?",
+     "options": [
+      {
+       "en": "orchids",
+       "es": "orquídeas",
+       "say": "OR-kids"
+      },
+      {
+       "en": "roses",
+       "es": "rosas",
+       "say": "ROU-sis"
+      },
+      {
+       "en": "tomatoes",
+       "es": "tomates",
+       "say": "to-MEI-tous"
+      },
+      {
+       "en": "vegetables",
+       "es": "verduras",
+       "say": "VECH-ta-bols"
+      },
+      {
+       "en": "fruit trees",
+       "es": "árboles frutales",
+       "say": "frut triis"
+      },
+      {
+       "en": "big plants",
+       "es": "plantas grandes",
+       "say": "big plants"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "I want to plant {wantplant}.",
+     "es": "Quiero plantar {wantplant}.",
+     "say": "ai uant tu plant {wantplant}"
+    },
+    {
+     "id": "p2",
+     "en": "I can grow {grow} at home.",
+     "es": "Puedo cultivar {grow} en casa.",
+     "say": "ai kan grou {grow} at joum"
+    },
+    {
+     "id": "p3",
+     "en": "I can't grow {cantgrow}.",
+     "es": "No puedo cultivar {cantgrow}.",
+     "say": "ai kant grou {cantgrow}"
+    },
+    {
+     "id": "p4",
+     "en": "Do you like plants?",
+     "es": "¿Te gustan las plantas?",
+     "say": "du iu laik plants"
+    },
+    {
+     "id": "p5",
+     "en": "What do you grow?",
+     "es": "¿Qué cultivas?",
+     "say": "uat du iu grou"
+    }
+   ],
+   "words": [
+    {
+     "en": "I want to",
+     "es": "quiero",
+     "say": "ai uant tu",
+     "note_es": "Después va la acción: I want to plant."
+    },
+    {
+     "en": "plant",
+     "es": "plantar",
+     "say": "plant",
+     "note_es": "Plant es la planta, y también plantar."
+    },
+    {
+     "en": "I can",
+     "es": "puedo",
+     "say": "ai kan"
+    },
+    {
+     "en": "at home",
+     "es": "en casa",
+     "say": "at joum"
+    },
+    {
+     "en": "I can't",
+     "es": "no puedo",
+     "say": "ai kant"
+    },
+    {
+     "en": "Do you like",
+     "es": "¿te gusta…?, ¿te gustan…?",
+     "say": "du iu laik"
+    },
+    {
+     "en": "What",
+     "es": "¿qué?",
+     "say": "uat"
+    }
+   ],
+   "tip": {
+    "id": "can",
+    "title_es": "Can y can't van sin to",
+    "text_es": "«Puedo cultivar» es «I can grow» y «No puedo cultivar» es «I can't grow». Después de can o can't la acción va directa: nunca «I can to grow». Con want es distinto y sí lleva to: «I want to plant».",
+    "phrases": [
+     "p2",
+     "p3"
+    ]
+   },
+   "sound": {
+    "id": "w",
+    "title_es": "La w de want y What",
+    "text_es": "La w en inglés es una u rápida, pegada a la vocal que sigue. Want se dice «uant» y What se dice «uat», de un solo golpe. No es una v ni una «gu».",
+    "words": [
+     {
+      "en": "want",
+      "say": "uant"
+     },
+     {
+      "en": "What",
+      "say": "uat"
+     }
+    ]
+   },
+   "hunt": [
+    {
+     "en": "plant",
+     "es": "planta, plantar",
+     "say": "plant"
+    },
+    {
+     "en": "at home",
+     "es": "en casa",
+     "say": "at joum"
+    },
+    {
+     "en": "full sun",
+     "es": "a pleno sol",
+     "say": "ful san",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p2",
+     "gap": "can",
+     "options": [
+      "can",
+      "like",
+      "plants"
+     ]
+    },
+    {
+     "type": "order_words",
+     "phrase": "p3"
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p4"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p5"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p1",
+     "gap": "plant",
+     "options": [
+      "plant",
+      "home",
+      "what"
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "What do you want to plant?",
+     "es": "¿Qué quieres plantar?",
+     "say": "uat du iu uant tu plant",
+     "answer": "p1",
+     "keywords": [
+      "want",
+      "plant"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "What can you grow?",
+     "es": "¿Qué puedes cultivar?",
+     "say": "uat kan iu grou",
+     "answer": "p2",
+     "keywords": [
+      "can",
+      "grow"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "What can't you grow?",
+     "es": "¿Qué no puedes cultivar?",
+     "say": "uat kant iu grou",
+     "answer": "p3",
+     "keywords": [
+      "can't"
+     ]
+    }
+   ],
+   "review": [
+    {
+     "lesson": "gen-vegetable-garden-1",
+     "phrase": "p3"
+    },
+    {
+     "lesson": "gen-vegetable-garden-2",
+     "phrase": "p1"
+    },
+    {
+     "lesson": "gen-vegetable-garden-2",
+     "phrase": "p2"
+    }
+   ]
+  }
+ ],
+ "lexicon": []
+}

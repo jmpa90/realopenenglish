@@ -1,0 +1,446 @@
+"""Tests of the lesson generator with Claude mocked. Run from the repository root:
+    python3 -m unittest discover -s backend/generator -p 'test_*.py'
+The SDK-level tests need the anthropic package (CI installs the pinned one); without it they are skipped.
+fixtures/lesson_set.json is a recorded answer: a valid lesson set (sessions 1 to 3 of gardening, re-filed under a
+generated topic id), so the real validator passes it.
+"""
+import copy
+import json
+import os
+import sys
+import time
+import types
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent)]
+
+try:
+    import anthropic  # noqa: F401
+    HAVE_SDK = True
+except ImportError:      # the worker imports llm, which imports anthropic: give it a stand-in for the pipeline tests
+    HAVE_SDK = False
+    sys.modules["anthropic"] = types.ModuleType("anthropic")
+
+import checks   # noqa: E402
+import llm      # noqa: E402
+import prompts  # noqa: E402
+import worker   # noqa: E402
+
+FIXTURE = json.loads((HERE / "fixtures" / "lesson_set.json").read_text(encoding="utf-8"))
+TOPIC = "gen-vegetable-garden"
+SCREEN_OK = {"ok": True, "reason": "", "slug": "vegetable-garden", "name_es": "Huerta en casa", "kind": "hobby"}
+
+
+class Store:
+    def __init__(self):
+        self.items = {}
+
+    def get(self, pk):
+        return copy.deepcopy(self.items.get(pk))
+
+    def put(self, item, only_if_absent=False):
+        if only_if_absent and item["pk"] in self.items:
+            return False
+        self.items[item["pk"]] = copy.deepcopy(item)
+        return True
+
+    def add(self, pk, field, amount):
+        item = self.items.setdefault(pk, {"pk": pk})
+        item[field] = item.get(field, 0) + amount
+        return item[field]
+
+    def acquire(self, pk, seconds):
+        return self.put({"pk": pk, "until": time.time() + seconds}, only_if_absent=True)
+
+    def release(self, pk):
+        self.items.pop(pk, None)
+
+
+class Bucket:
+    def __init__(self):
+        self.files = {}
+
+    def put_json(self, key, obj, max_age):
+        self.files[key] = (json.loads(json.dumps(obj)), max_age)
+
+    def delete(self, key):
+        self.files.pop(key, None)
+
+
+class Queue:
+    def __init__(self):
+        self.sent = []
+
+    def send(self, message, delay=0):
+        self.sent.append((message, delay))
+
+
+class Notifier:
+    def __init__(self):
+        self.sent = []
+
+    def publish(self, subject, text):
+        self.sent.append((subject, text))
+
+
+class Params(dict):
+    def get(self, name, default=""):
+        return dict.get(self, name, default)
+
+
+class ScriptedClaude:
+    """Answers each call with the next item of the script: a dict (the JSON answer) or an exception."""
+    def __init__(self, *script):
+        self.script, self.calls = list(script), []
+
+    def call(self, *, system, user, schema, effort, max_tokens=64000, cache=True, timeout=None):
+        self.calls.append({"system": system, "user": user, "schema": schema, "effort": effort, "cache": cache})
+        item = self.script.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return llm.Result(copy.deepcopy(item), 0.25, {"input": 100, "output": 1000, "cache_write": 0, "cache_read": 40000})
+
+
+def answer(decision="lessons", **changes):
+    a = copy.deepcopy(FIXTURE)
+    a["decision"] = decision
+    a.update(changes)
+    return a
+
+
+class Pipeline(unittest.TestCase):
+    def make(self, *script, key="sk-ant-test", spend=None):
+        self.store, self.bucket, self.queue, self.notifier = Store(), Bucket(), Queue(), Notifier()
+        self.claude = ScriptedClaude(*script)
+        params = Params({"session-key": "s" * 40, "public-base-url": "https://site.test"})
+        if key is not None:
+            params["anthropic-api-key"] = key
+        self.w = worker.Worker(self.store, self.bucket, self.queue, self.notifier, params, claude=self.claude,
+                               queue_url="https://sqs.test/q")
+        self.w._system = "SYSTEM PROMPT"   # the real one is tested on its own below
+        if spend is not None:
+            self.store.items["spend#" + worker.month(time.time())] = {"pk": "x", "usd": spend}
+        return self.w
+
+    def report(self, key, label=None):
+        item = {"pk": "req#" + key, "state": "queued", "created": 1, "updated": 1}
+        if label:
+            item["label"] = label
+        self.store.put(item)
+        self.w.handle({"Records": [{"body": json.dumps({"key": key})}]})
+
+    def drain(self):
+        while self.queue.sent:
+            msg, _ = self.queue.sent.pop(0)
+            self.w.handle({"Records": [{"body": json.dumps(msg)}]})
+
+    def job(self):
+        return self.store.items.get("gen#" + TOPIC)
+
+    def test_happy_path_publishes_and_tells_the_owner(self):
+        self.make(SCREEN_OK, answer(), answer("approved", lessons=[], lexicon=[]))
+        self.report("huerta", "huerta")
+        self.drain()
+        self.assertEqual(self.job()["state"], "ready")
+        self.assertEqual([c["effort"] for c in self.claude.calls], ["low", "high", "medium"])
+        self.assertFalse(self.claude.calls[0]["cache"])
+        self.assertIn("«huerta»", self.claude.calls[0]["user"])          # only the interest text goes to Claude
+        self.assertIn(f"Topic id: {TOPIC}", self.claude.calls[1]["user"])
+        files = self.bucket.files
+        for n in (1, 2, 3):
+            lesson, age = files[f"content/generated/{TOPIC}/{TOPIC}-{n}.json"]
+            self.assertEqual((lesson["id"], lesson["topic"], age), (f"{TOPIC}-{n}", TOPIC, worker.LESSON_MAX_AGE))
+        cat, age = files["content/generated/catalogue.json"]
+        entry = cat["topics"][0]
+        self.assertEqual((entry["id"], entry["lessons"], entry["path"], entry["sessions"], age),
+                         (TOPIC, [1, 2, 3], f"content/generated/{TOPIC}/", 3, worker.CATALOGUE_MAX_AGE))
+        self.assertEqual(json.loads(self.store.items["gencat"]["topics"])[0]["id"], TOPIC)
+        self.assertEqual(self.store.items["req#huerta"]["topic"], TOPIC)
+        subject, text = self.notifier.sent[0]
+        self.assertIn("Huerta en casa", subject)
+        self.assertIn("https://site.test/api/admin/withdraw?topic=gen-vegetable-garden", text)
+        self.assertIn('"action":"withdraw"', text)
+        self.assertIn("US$ 0.75", text)            # three calls at 0.25
+        self.assertAlmostEqual(self.store.items["spend#" + worker.month(time.time())]["usd"], 0.75)
+        self.assertNotIn("sk-ant-test", text)
+
+    def test_validator_errors_go_back_for_repair(self):
+        broken = answer()
+        del broken["lessons"][1]["hunt"]
+        broken["lessons"][2]["phrases"][0]["say"] = "Hello"
+        self.make(SCREEN_OK, broken, answer(), answer("approved", lessons=[], lexicon=[]))
+        self.report("huerta")
+        self.drain()
+        self.assertEqual(self.job()["state"], "ready")
+        repair = self.claude.calls[2]
+        self.assertEqual(repair["effort"], "high")
+        self.assertTrue(repair["user"].startswith("JOB: REPAIR"))
+        self.assertIn("gen-vegetable-garden-2.json", repair["user"])
+        self.assertIn("hunt", repair["user"])
+        self.assertEqual(self.job()["repairs"], 1)
+
+    def test_three_failed_repairs_end_the_job_without_publishing(self):
+        broken = answer()
+        del broken["lessons"][0]["hunt"]
+        self.make(SCREEN_OK, broken, broken, broken, broken)
+        self.report("huerta")
+        self.drain()
+        self.assertEqual(self.job()["state"], "failed")
+        self.assertEqual(len(self.claude.calls), 1 + 1 + worker.MAX_REPAIRS)
+        self.assertEqual(self.bucket.files, {})
+        self.assertEqual(self.notifier.sent, [])
+
+    def test_reviewer_fixes_are_validated_reviewed_again_and_published(self):
+        fixed = answer(issues=["p1 of session 1 reads better as ..."])
+        fixed["lessons"][0]["title_es"] = "Mi huerta y yo"
+        self.make(SCREEN_OK, answer(), fixed, answer("approved", lessons=[], lexicon=[]))
+        self.report("huerta")
+        self.drain()
+        self.assertEqual([c["effort"] for c in self.claude.calls], ["low", "high", "medium", "medium"])
+        self.assertTrue(self.claude.calls[3]["user"].startswith("JOB: REVIEW"))
+        lesson, _ = self.bucket.files[f"content/generated/{TOPIC}/{TOPIC}-1.json"]
+        self.assertEqual(lesson["title_es"], "Mi huerta y yo")
+        self.assertIn("p1 of session 1", self.notifier.sent[0][1])
+
+    def test_a_refusal_keeps_the_generic_topic(self):
+        self.make(SCREEN_OK, llm.Refused("refusal (None)", 0.01))
+        self.report("huerta")
+        self.drain()
+        self.assertEqual(self.job()["state"], "declined")
+        self.assertEqual((self.bucket.files, self.notifier.sent), ({}, []))
+        self.assertAlmostEqual(self.job()["cost"], 0.01)   # a refused call is billed and counted
+        self.assertAlmostEqual(self.store.items["spend#" + worker.month(time.time())]["usd"], 0.26)
+
+    def test_the_writer_may_decline(self):
+        self.make(SCREEN_OK, answer("declined", reason_es="No es un pasatiempo.", lessons=[], lexicon=[]))
+        self.report("huerta")
+        self.drain()
+        self.assertEqual(self.job()["state"], "declined")
+        self.assertIn("No es un pasatiempo", self.job()["reason"])
+
+    def test_a_cut_answer_is_retried_once_then_fails(self):
+        self.make(SCREEN_OK, llm.Truncated("max", 0.5), answer(), answer("approved", lessons=[], lexicon=[]))
+        self.report("huerta")
+        self.drain()
+        self.assertEqual(self.job()["state"], "ready")
+        self.make(SCREEN_OK, llm.Truncated("max", 0.5), llm.Truncated("max", 0.5))
+        self.report("huerta")
+        self.drain()
+        self.assertEqual(self.job()["state"], "failed")
+        self.assertEqual(self.bucket.files, {})
+
+    def test_spend_cap_stops_new_and_running_work(self):
+        self.make(spend=worker.MONTHLY_CAP_USD - 1)
+        self.report("huerta")
+        self.assertEqual(self.store.items["req#huerta"]["state"], "capped")
+        self.assertEqual(self.claude.calls, [])
+        self.make(SCREEN_OK, answer())
+        self.report("huerta")
+        self.store.items["spend#" + worker.month(time.time())] = {"pk": "s", "usd": worker.MONTHLY_CAP_USD}
+        self.drain()
+        self.assertEqual(self.job()["state"], "capped")
+        self.assertEqual(len(self.claude.calls), 1)       # the screen only
+        self.assertEqual(self.bucket.files, {})
+
+    def test_the_same_interest_from_two_texts_is_written_once(self):
+        self.make(SCREEN_OK, SCREEN_OK, answer(), answer("approved", lessons=[], lexicon=[]))
+        self.report("huerta")
+        self.report("huerto casero")
+        self.drain()
+        self.assertEqual(len(self.claude.calls), 4)          # two screens, one write, one review
+        self.assertEqual(self.store.items["req#huerto casero"]["topic"], TOPIC)
+        self.assertEqual(self.job()["state"], "ready")
+
+    def test_without_a_key_nothing_runs(self):
+        for key in (None, "unset", "  unset  ", ""):
+            self.make(SCREEN_OK, key=key)
+            self.report("huerta")
+            self.drain()
+            self.assertEqual((self.claude.calls, self.store.items["req#huerta"]["state"]), ([], "queued"), key)
+            self.store.put({"pk": "gen#" + TOPIC, "state": "running", "phase": "write", "topic": TOPIC})
+            self.w.run_job(TOPIC)
+            self.assertEqual(self.claude.calls, [])
+
+    def test_an_interest_that_is_not_one_is_declined_at_screening(self):
+        self.make({"ok": False, "reason": "a person's name", "slug": "", "name_es": "", "kind": "hobby"})
+        self.report("juan perez")
+        self.assertEqual(self.store.items["req#juan perez"]["state"], "declined")
+        self.assertNotIn("gen#", " ".join(self.store.items))
+        self.make({"ok": True, "reason": "", "slug": "Robert'); drop", "name_es": "x", "kind": "hobby"})
+        self.report("raro")
+        self.assertEqual(self.store.items["req#raro"]["state"], "declined")
+        self.make()
+        self.report("row:cats")       # a row the pets gate routes to: the generic topic is deliberate there
+        self.assertEqual((self.store.items["req#row:cats"]["state"], self.claude.calls), ("declined", []))
+
+    def test_a_row_sends_its_spanish_name_and_takes_the_rows_keywords(self):
+        self.make({**SCREEN_OK, "slug": "chess", "name_es": "Ajedrez"})
+        self.report("row:chess")
+        self.assertIn("«el ajedrez»", self.claude.calls[0]["user"])
+        job = self.store.items["gen#gen-chess"]
+        self.assertEqual(job["row"], "chess")
+        owner = checks.existing_keywords()
+        kept, dropped = checks.clean_keywords(["ajedrez", "jaque mate", "ver", "futbol", "x"], owner, "chess")
+        self.assertEqual((kept, dropped), (["ajedrez", "jaque mate"], ["ver", "futbol", "x"]))
+
+    def test_temporary_errors_wait_and_resume(self):
+        self.make(SCREEN_OK, llm.Transient("overloaded"), answer(), answer("approved", lessons=[], lexicon=[]))
+        self.report("huerta")
+        msg, _ = self.queue.sent.pop(0)
+        self.w.handle({"Records": [{"body": json.dumps(msg)}]})
+        self.assertEqual(self.queue.sent, [({"job": TOPIC}, worker.TRANSIENT_DELAY)])
+        self.drain()
+        self.assertEqual(self.job()["state"], "ready")
+
+    def test_a_bad_key_alerts_the_owner_once_and_the_job_waits(self):
+        self.make(SCREEN_OK, llm.KeyProblem("authentication"), llm.KeyProblem("authentication"))
+        self.report("huerta")
+        self.drain()
+        self.store.items["gen#" + TOPIC]["phase"] = "write"
+        self.w.run_job(TOPIC)
+        self.assertEqual(self.job()["state"], "running")
+        self.assertEqual(len(self.notifier.sent), 1)
+        self.assertIn("clave", self.notifier.sent[0][0])
+
+    def test_withdraw_takes_the_topic_off(self):
+        self.make(SCREEN_OK, answer(), answer("approved", lessons=[], lexicon=[]))
+        self.report("huerta")
+        self.drain()
+        self.w.handle({"Records": [{"body": json.dumps({"action": "withdraw", "topic": TOPIC})}]})
+        self.assertEqual(list(self.bucket.files), ["content/generated/catalogue.json"])
+        self.assertEqual(self.bucket.files["content/generated/catalogue.json"][0]["topics"], [])
+        self.assertEqual(self.job()["state"], "withdrawn")
+        self.w.handle({"action": "withdraw", "topic": "formula1"})   # only generated topics, never a hand-made one
+        self.assertEqual(self.job()["state"], "withdrawn")
+
+    def test_the_withdraw_link_verifies_in_the_api(self):
+        sys.path.insert(0, str(HERE.parent))
+        import app
+        self.make()
+        link = self.w.withdraw_link(TOPIC)
+        q = dict(p.split("=", 1) for p in link.split("?", 1)[1].split("&"))
+        self.assertTrue(app.interest.verify(b"s" * 40, q["sig"], "withdraw", q["topic"], q["exp"]))
+
+
+class Validator(unittest.TestCase):
+    def test_the_fixture_is_valid_and_a_broken_one_is_not(self):
+        entry = checks.catalogue_entry(TOPIC, FIXTURE["topic"])
+        self.assertEqual(checks.validate(entry, FIXTURE["lessons"], {}), [])
+        bad = copy.deepcopy(FIXTURE["lessons"])
+        bad[0]["phrases"][0]["en"] = "He likes gardens."
+        errors = checks.validate(entry, bad, {"zzz": "Bad"})
+        self.assertTrue(any("gen-vegetable-garden-1" in e for e in errors), errors)
+        self.assertTrue(any("zzz" in e for e in errors), errors)
+        self.assertTrue((checks.REPO / "content" / "lessons").is_dir())   # the scratch copy left the repository alone
+
+    def test_keywords_that_collide_with_the_catalogue_are_reported(self):
+        entry = dict(checks.catalogue_entry(TOPIC, FIXTURE["topic"]), keywords=["jardin"] + FIXTURE["topic"]["keywords"])
+        self.assertTrue(any("jardin" in e for e in checks.validate(entry, FIXTURE["lessons"], {})))
+
+
+class Prompt(unittest.TestCase):
+    def test_the_system_prompt_is_stable_and_carries_the_rules(self):
+        r = checks.respellings()
+        a, b = prompts.system_prefix(r), prompts.system_prefix(dict(reversed(list(r.items()))))
+        self.assertEqual(a, b)
+        for part in ("<authors_brief>", "### 4.4 Grammar by session", "<example_lessons>", "<shared_lexicon>",
+                     "# When to decline", "# The review checklist", "### 7.5 The generic topic"):
+            self.assertIn(part, a)
+        self.assertGreater(len(a), 80000)
+
+    def test_schemas_close_every_object(self):
+        def walk(s):
+            if isinstance(s, dict):
+                if s.get("type") == "object":
+                    self.assertIs(s.get("additionalProperties"), False)
+                    self.assertTrue(set(s["required"]) <= set(s["properties"]))
+                for v in s.values():
+                    walk(v)
+            elif isinstance(s, list):
+                for v in s:
+                    walk(v)
+        walk(prompts.LESSON_SET)
+        walk(prompts.SCREEN)
+
+
+@unittest.skipUnless(HAVE_SDK, "the anthropic package is not installed")
+class SDK(unittest.TestCase):
+    """llm.Claude against a stand-in for the SDK client: the request it builds and how it reads the answer."""
+    def client(self, message=None, error=None):
+        sent = {}
+
+        class Stream:
+            def __enter__(self):
+                if error:
+                    raise error
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def get_final_message(self):
+                return message
+
+        class Messages:
+            def stream(self, **kw):
+                sent.update(kw)
+                return Stream()
+
+        c = types.SimpleNamespace(beta=types.SimpleNamespace(messages=Messages()))
+        c.with_options = lambda **kw: c
+        return c, sent
+
+    @staticmethod
+    def message(stop="end_turn", text='{"ok": true}', model="claude-opus-5-5", iterations=None):
+        usage = types.SimpleNamespace(input_tokens=1000, output_tokens=2000, cache_read_input_tokens=50000,
+                                      cache_creation_input_tokens=0, cache_creation=None, iterations=iterations)
+        return types.SimpleNamespace(stop_reason=stop, stop_details=types.SimpleNamespace(category="cyber") if stop == "refusal" else None,
+                                     content=[types.SimpleNamespace(type="thinking", thinking=""), types.SimpleNamespace(type="text", text=text)],
+                                     usage=usage, model=model)
+
+    def test_request_shape(self):
+        c, sent = self.client(self.message())
+        r = llm.Claude(client=c).call(system="S", user="U", schema={"type": "object"}, effort="high")
+        self.assertEqual(r.data, {"ok": True})
+        self.assertEqual(sent["model"], "claude-opus-5-5")
+        self.assertEqual(sent["thinking"], {"type": "adaptive"})
+        self.assertEqual(sent["output_config"]["effort"], "high")
+        self.assertEqual(sent["output_config"]["format"]["type"], "json_schema")
+        self.assertEqual((sent["fallbacks"], sent["betas"]), ("default", [llm.FALLBACK_BETA]))
+        self.assertEqual(sent["system"][0]["cache_control"], {"type": "ephemeral", "ttl": "1h"})
+        self.assertAlmostEqual(r.cost, (1000 * 4 + 2000 * 20 + 50000 * 0.2) / 1e6)
+
+    def test_refusal_and_max_tokens_are_never_used_as_content(self):
+        for stop, exc in (("refusal", llm.Refused), ("max_tokens", llm.Truncated)):
+            c, _ = self.client(self.message(stop=stop, text='{"partial'))
+            with self.assertRaises(exc) as ctx:
+                llm.Claude(client=c).call(system="S", user="U", schema={}, effort="high")
+            self.assertGreater(ctx.exception.cost, 0)
+
+    def test_errors_are_typed(self):
+        import httpx2
+        req = httpx2.Request("POST", "https://api.anthropic.com/v1/messages")
+        cases = ((anthropic.AuthenticationError("bad key", response=httpx2.Response(401, request=req), body=None), llm.KeyProblem),
+                 (anthropic.RateLimitError("slow", response=httpx2.Response(429, request=req), body=None), llm.Transient),
+                 (anthropic.InternalServerError("oops", response=httpx2.Response(500, request=req), body=None), llm.Transient),
+                 (anthropic.BadRequestError("schema", response=httpx2.Response(400, request=req), body=None), llm.Fatal),
+                 (anthropic.APIConnectionError(request=req), llm.Transient))
+        for error, kind in cases:
+            c, _ = self.client(error=error)
+            with self.assertRaises(kind):
+                llm.Claude(client=c).call(system="S", user="U", schema={}, effort="high")
+
+    def test_a_fallback_iteration_is_priced_by_its_model(self):
+        it = [types.SimpleNamespace(type="message", model="claude-opus-5-5", input_tokens=10, output_tokens=0,
+                                    cache_read_input_tokens=0, cache_creation_input_tokens=0, cache_creation=None),
+              types.SimpleNamespace(type="fallback_message", model="claude-opus-4-8", input_tokens=1000, output_tokens=1000,
+                                    cache_read_input_tokens=0, cache_creation_input_tokens=0, cache_creation=None)]
+        cost, tokens = llm.cost_of(self.message(iterations=it))
+        self.assertAlmostEqual(cost, (10 * 4 + 1000 * 5 + 1000 * 25) / 1e6)
+        self.assertEqual(tokens["input"], 1010)
+
+
+if __name__ == "__main__":
+    unittest.main()
