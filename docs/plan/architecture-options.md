@@ -50,7 +50,7 @@ Two things follow before any framework is chosen, and hold for every option:
 | Speech recognition in browsers | "Limited availability": partial in Chrome, Safari, Chrome for Android, Safari on iOS and Samsung Internet; absent in Firefox | Some browsers send the audio to a server. An on-device mode with language packs and phrase hints now exists; support per phone is unknown | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition), [MDN guide](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API), [caniuse](https://caniuse.com/speech-recognition) |
 | Speech synthesis in browsers | Widely available since 2018 | The voices installed differ per device and load late on some browsers | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis) |
 | MCP specification | Revision 2026-07-28 | Requests are stateless and self-contained; over HTTP each message is a POST to one endpoint and the reply is plain JSON or a stream. That fits a Lambda function | [specification](https://modelcontextprotocol.io/specification/latest), [transports](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports.md) |
-| MCP SDKs | TypeScript 1.32.2, Python `mcp` 2.3.0 | Both official | [npm](https://www.npmjs.com/package/@modelcontextprotocol/sdk), [PyPI](https://pypi.org/project/mcp/) |
+| MCP SDKs | TypeScript 1.32.2, Python `mcp` 2.3.0 | Both official. The plugin study notes that OpenAI's Python examples pin the older 1.30.0 | [npm](https://www.npmjs.com/package/@modelcontextprotocol/sdk), [PyPI](https://pypi.org/project/mcp/) |
 | ChatGPT plugins | Custom GPTs retire 11 Dec 2026; plugins bundle skills and MCP servers | A public HTTPS endpoint with streamable HTTP is required for submission. Whether plugins work in voice mode and on free plans was **not** found in the documentation | [connect](https://developers.openai.com/plugins/deploy/connect-chatgpt), [help](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt), [retirement](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq) |
 | Safari's storage rule | Storage written by scripts (localStorage, IndexedDB, service worker registrations and caches) is deleted "after seven days of Safari use without user interaction on the site"; sites added to the home screen have their own counter | This threatens guest mode and any recording kept on the phone. The post is from March 2020; current behaviour was not re-tested | [WebKit, 24 Mar 2020](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/) |
 | CloudFront | Pay-as-you-go includes 1 TB and 10 million requests a month free. A separate "Free" flat-rate plan (US$0) exists with 1 million requests, 100 GB, at most 5 cache behaviours, no access logs, no custom response-header policies, and at most 3 such plans per account | The stack is on pay-as-you-go today | [flat-rate plans](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/flat-rate-pricing-plan.html), [FAQ](https://aws.amazon.com/cloudfront/faqs/) |
@@ -61,6 +61,7 @@ Two things follow before any framework is chosen, and hold for every option:
 
 All four deploy as static files to the existing bucket and distribution, call the same small API, use the same
 shared logic package and the same content files. They differ in how views are written and what the build does.
+The speech APIs are the browser's in every case, behind our own interface, so no option is better at them.
 
 ### A. No framework: static pages, TypeScript modules, web components
 
@@ -129,13 +130,13 @@ Either as a static export, or running on Lambda through OpenNext.
 | Phone first (weight, start-up) | Best | Very good: static pages carry no script | Good | Weakest |
 | Spanish interface, two languages per screen | By hand | Good | Good | Good |
 | Bulk static lessons, validated at build | Write the pipeline | Built in (collections), plus our validator | Write a small loader | Possible, awkward when exported |
-| Speech APIs | Same in all four: they are browser APIs behind our own interface | | | |
+| Speech APIs | Same | Same | Same; keeps audio state across views | Same |
 | Tolerating a bad connection | Service worker by hand | Service worker through the Vite PWA plugin | Service worker built in | Third-party plugin |
 | Accessibility for older users | No help from tools | Real page loads; compiler warnings | Compiler warnings; built-in focus and announcements | Lint plugins; client-side routing to manage |
 | Cost on the existing AWS setup | Zero change | Zero change | Zero change | Zero change exported; more resources with OpenNext |
 | Maintainable by agents | Stable, but no conventions | Strong conventions and isolation; frequent majors | One convention; boundary pitfalls; new major | Most familiar; heaviest; version-specific idioms |
 | Testability | Good, all hand-wired | Good: logic in plain tests, islands in browser tests | Good | Good |
-| Plugin and server-side AI later | Independent of the choice: a separate function on the shared logic | | | Tempting to put it inside Next.js, which this AWS setup would not thank us for |
+| Plugin and server-side AI later | Independent: a separate function on the shared logic | Independent | Independent | Tempting to put inside Next.js, which this AWS setup would make costly |
 
 ## 4. What is the same whichever option is chosen
 
@@ -291,8 +292,8 @@ exists twice and is kept equal by tests; with a TypeScript server it exists once
 | 2. Keep the Python account service; TypeScript everywhere else, including the plugin | No rewrite of sign-in; the service stays dependency-free | Two languages in CI and in every agent's head; session tokens are checked in two languages; the plugin prototype is rewritten anyway |
 | 3. Python on the server throughout, including the plugin | Nothing that exists is rewritten; the prototype and OpenAI's examples are Python; the owner reads it | Slot filling, next-class choice, review scheduling and record shapes exist twice, in two languages, for as long as the product lives. When they drift, the site and the tutor in ChatGPT tell a learner different things, and no compiler notices |
 
-This recommendation goes against the grain of tonight's parallel work, which is all in Python, and the owner
-should weigh it with the plugin study's findings in hand. If he chooses 3, the price is a standing rule: every
+This recommendation goes against the grain of the server-side work done so far, which is all Python, and the
+owner should weigh it with the plugin study's findings in hand. If he chooses 3, the price is a standing rule: every
 behaviour shared by phone and server has a test vector in a neutral file, and both implementations run it in
 CI. That is workable; it is a tax on every change.
 
@@ -300,6 +301,7 @@ How the port stays safe: the existing end-to-end tests become black-box HTTP tes
 implementation; the new one replaces the old only when both pass the same tests, before sign-in is turned on.
 The plugin prototype is in-memory and local by its own description, so it is rebuilt on real storage and
 sign-in under any of the three choices.
+
 The handler is written against the web-standard request and response objects, so the same code runs behind a
 function URL today and as a Web Function later. Runtime: Node 24 or 26, whichever every tool builds on cleanly
 in the foundation phase, preferring 26 for its longer support.
@@ -314,8 +316,7 @@ TypeScript and the Python tool is retired. Python remains what the owner uses fo
 
 **Stay on DynamoDB** (D10 covers the details). It costs nothing idle, is already deployed with point-in-time
 recovery and a template that keeps the table if the stack is deleted, and needs no connection management from
-a function.
-Considered and set aside: a relational database (friendlier to analysis, but another service, migrations and
+a function. Considered and set aside: a relational database (friendlier to analysis, but another service, migrations and
 connections for ten users), and one JSON file per learner in S3 (simple, but no partial updates).
 
 What changes is the shape. Today each account holds the whole profile as one JSON string of at most 32 KiB,
@@ -472,6 +473,4 @@ Then, as files rather than pictures:
   SDK (the build should bundle it regardless).
 - The live AWS account was not inspected: the cost figure is an estimate, and "no accounts exist yet" is
   inferred from the README.
-- GitHub's allowance for Actions on the free plan is stated two ways on GitHub's own pages (2,000 minutes, or
-  US$12 of compute a month); either is far above this project's needs.
 - Package versions change weekly; the ones above are from 3 Dec 2026.

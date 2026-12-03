@@ -38,7 +38,7 @@ The coordinator's context is the scarce resource; money is not. So:
 1. **Delegate by default.** The coordinator delegates anything that needs reading more than about five files or
    200 lines, writing any code or lesson, running anything that takes over a minute, or reading a log.
 2. **What the coordinator does itself:** read handoffs, verdict lines and check results; write briefs; land
-   reviewed work with the merge tool; write the owner's summaries and question batches; keep the status notes.
+   reviewed work with the merge tool; write the owner's summaries and question batches; keep the status issue.
 3. **One task per agent, one agent per task.** An agent that finds a second problem reports it; it does not fix it.
 4. **Research before building when a fact is in doubt.** A researcher answers it first, with links. Authors do
    not look up library behaviour from memory: frameworks here have had major releases within the last year.
@@ -91,6 +91,21 @@ Report:      handoff in the pull request body (format below), under 200 words
 
 Claims in a brief are premises. The agent re-checks any it depends on and says so when one is false.
 
+### Standing rules for every agent
+
+Every brief includes these by reference, so they are written once:
+
+1. Work only in your own worktree and branch. Never push to `main`. Never force-push after a review verdict.
+2. Change only what "may change" lists. Anything else you think needs changing goes in the handoff.
+3. Never weaken, skip or delete a test to make it pass. If a test is wrong, stop and say so.
+4. Check the documentation for the pinned version before using a framework or library API.
+5. No new dependency, permission, cost or request to a third party unless the brief says so.
+6. Never print, commit or send a secret. Never put a learner's data or the owner's details into a prompt,
+   address or request to an outside service.
+7. Nothing in section 13.
+8. English in code, commits and reports; Spanish in everything a learner reads. Small commits.
+9. When unsure, write "not verified". Do not guess and do not round up.
+
 ### What an agent must report
 
 The handoff is the pull request description (for research, the last section of the document):
@@ -135,8 +150,8 @@ Needs a decision: questions for the coordinator or the owner, with a recommended
   branch protection for this private repository (checked today; see D3).
 - Push early: a branch that exists only on one machine does not exist. Push at least at every handoff.
 - **Parallel work is allowed when the paths do not overlap.** Each brief declares "may change". The coordinator
-  keeps the list of active lines and their paths in the status notes and does not start a line whose paths
-  overlap an active one.
+  keeps the list of active lines and their paths in the status issue (section 7) and does not start a line
+  whose paths overlap an active one.
 - **Shared files have one writer at a time.** Dependency manifests and lockfiles, CI workflows, `infra/`, the
   design tokens, the public interface of the shared logic package, the content spec and the content validator:
   a line that touches any of these runs alone on those files.
@@ -146,7 +161,7 @@ Needs a decision: questions for the coordinator or the owner, with a recommended
   conflict or a broken `main`; lower it at the first one. Content lines for different topics and research
   lines do not count toward the limit.
 - When a line lands or is abandoned, its worktree is removed and its branch deleted in the same session. An
-  abandoned branch gets one line in the status notes saying why.
+  abandoned branch gets one line in the status issue saying why.
 
 ## 4. Risk tiers
 
@@ -158,6 +173,19 @@ The tier decides how much process a line gets. The coordinator assigns it in the
 | T1 | Lesson content | Section 9 |
 | T2 | Normal code: views, components, shared logic, tests, build | Test-writer, author, reviewer |
 | T3 | Sign-in and sessions, stored learner data and its migrations, deletion, `infra/`, CI workflows, permissions, anything about privacy or consent | T2 with the most capable models on both sides, the security checklist in the review, a rehearsed rollback, and the owner told before it lands. Items in section 13 also need his yes |
+
+The security checklist for T3 reviews, each answerable in about a minute:
+
+1. Every route that reads or writes a learner's data takes the account from the session, never from the request.
+2. Requests that change anything are refused when they come from another site; session cookies cannot be read
+   by scripts and travel only over HTTPS.
+3. Input is limited in size and checked against the record's schema. No text from a user or a lesson is ever
+   placed in a page as markup.
+4. Secrets come from the parameter store. None appears in code, logs, error messages or what the browser gets.
+5. Each permission added is listed in the pull request and is the narrowest that works; no wildcards.
+6. A data change is reversible or made in two compatible steps; deletion removes everything and was tested.
+7. Nothing new is collected, logged with personal content, or sent outside this stack.
+8. The way back is written down and was tried on staging.
 
 ## 5. The path of a change, from idea or issue to production
 
@@ -194,7 +222,8 @@ The tier decides how much process a line gets. The coordinator assigns it in the
     affected). A rollback never needs a data rollback, because data changes are made in two compatible steps
     (`cicd.md`, rollback).
 12. **Close.** The coordinator closes the line issue, answers any linked learner issue in Spanish (section 8),
-    updates the status notes, adds a line to the changelog if a learner would notice, and removes the worktree.
+    updates the status issue and removes the worktree. A change a learner would notice carries its own line
+    for the "what is new" note, in Spanish and in her words, inside the same pull request.
 
 The merge tool, the preview and staging do not exist yet; building them is the first phase of the roadmap.
 Until then the proof of concept keeps its current path (tests, then deploy on push to `main`).
@@ -205,7 +234,7 @@ A line is done when all of its column is true, not when its author says so.
 
 | Kind | Done means |
 |---|---|
-| Code (T2, T3) | The failing tests were seen failing on `main` and pass on the branch. All pull request checks green on the landed commit. Reviewer verdict `ok` on that commit. Deployed, and production reports that commit. The acceptance check passes on production. Anything a learner sees was looked at in phone emulation at 360 px and its real-device status is stated honestly. No new dependency, permission or cost without a recorded decision. Status notes and changelog updated |
+| Code (T2, T3) | The failing tests were seen failing on `main` and pass on the branch. All pull request checks green on the landed commit. Reviewer verdict `ok` on that commit. Deployed, and production reports that commit. The acceptance check passes on production. Anything a learner sees was looked at in phone emulation at 360 px and its real-device status is stated honestly. No new dependency, permission or cost without a recorded decision. Status issue updated; a "what is new" line included if a learner would notice |
 | Content (T1) | Section 9: validator `OK`, both language reviews `ok`, every slot combination read in the rendered output, the sample check by a person where required, live on the site, and the lesson opens and completes on production |
 | Infrastructure (T3) | The change set was read before it was applied; applied through the pipeline, not by hand; the stack is in sync with the repository; rollback was stated in advance; cost effect stated; the owner said yes where section 13 requires it |
 | Research | The question is answered with sources and dates; what could not be verified is listed; a recommendation and the best argument against it are given |
@@ -214,15 +243,17 @@ A line is done when all of its column is true, not when its author says so.
 
 ## 7. Status notes and continuity
 
-Coordinator sessions end and new ones start without memory. Two places carry the state, and no others:
+Coordinator sessions end and new ones start without memory. Three places carry the state, and no others:
 
-- **GitHub**: issues are the backlog, pull requests are the work in flight.
-- **`README.md`, sections "Status" and "How the owner wants this run"**: what is live, what is in flight with
-  the paths each line may change, what is blocked on the owner, and the owner's standing instructions, each
-  dated and attributed.
+- **One pinned GitHub issue, "Status"**, for what changes daily: the lines in flight with the paths each may
+  change, what is blocked on the owner, what the next session should do first. The coordinator edits it
+  directly; it needs no commit, and the owner can read it on his phone.
+- **GitHub issues and pull requests**: the backlog and the work in flight.
+- **`README.md`** for what changes rarely: what is live, how the repository is laid out, and the owner's
+  standing instructions, each dated and attributed. It changes through a normal line, like any file on `main`.
 
-A new coordinator session starts by reading the README, the open pull requests and issues, and the list of
-worktrees, before doing anything. It ends by updating the README status.
+A new coordinator session starts by reading the status issue, the README, the open pull requests and issues,
+and the list of worktrees, before doing anything. It ends by updating the status issue.
 
 ## 8. The learner's issues
 
@@ -240,7 +271,9 @@ and is doing the project a favour each time.
 | Question | She is asking how something works | Answered directly; if the site should have made it obvious, also an annoyance |
 
 Problems are fixed without waiting for the owner, unless the fix would change what the product does or touches
-section 13. This follows the README ("the coordinator reads and resolves them").
+section 13. This follows the README ("the coordinator reads and resolves them"). What the owner himself notices
+while trying the site is logged as an issue the same way; when it is a matter of taste or direction rather
+than a defect, the coordinator confirms what he wants before starting work.
 
 **Answering**, always in Spanish, in plain words, informal "tú", short:
 
