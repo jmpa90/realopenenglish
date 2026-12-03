@@ -1,0 +1,86 @@
+{
+  "format": 2,
+  "id": "movies-series-1",
+  "topic": "movies-series",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Las series, las películas y yo",
+  "goal_es": "Vas a poder decir en inglés qué te gusta ver, cuál es tu serie o película favorita, cuándo ves televisión y con quién.",
+  "slots": [
+    {"id": "kind", "type": "choice", "ask_es": "¿Qué te gusta ver?", "options": [
+      {"en": "comedies", "es": "las comedias", "say": "KA-me-dis"},
+      {"en": "action movies", "es": "las películas de acción", "say": "AK-shon MU-vis"},
+      {"en": "horror movies", "es": "las películas de terror", "say": "JO-rer MU-vis"},
+      {"en": "romantic movies", "es": "las películas románticas", "say": "rou-MAN-tik MU-vis"},
+      {"en": "documentaries", "es": "los documentales", "say": "da-kiu-MEN-ta-ris"},
+      {"en": "crime shows", "es": "las series policiales", "say": "kraim shous"},
+      {"en": "soap operas", "es": "las teleseries", "say": "soup A-pe-ras"},
+      {"en": "anime shows", "es": "las series de anime", "say": "A-ni-mei shous"}
+    ]},
+    {"id": "title", "type": "name", "ask_es": "¿Cuál es tu serie o película favorita?", "placeholder_es": "Escribe el título"},
+    {"id": "when", "type": "choice", "ask_es": "¿Cuándo ves series o películas?", "options": [
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "before bed", "es": "antes de dormir", "say": "bi-FOR bed"},
+      {"en": "after work", "es": "después del trabajo", "say": "AF-ter uerk"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+    ]},
+    {"id": "who", "type": "choice", "ask_es": "¿Con quién ves televisión?", "options": [
+      {"en": "alone", "es": "solo/a", "say": "a-LOUN"},
+      {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
+      {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
+      {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
+      {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
+      {"en": "with my cat", "es": "con mi gato", "say": "uiz mai kat"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like {kind}.", "es": "Me gustan {kind}.", "say": "ai laik {kind}"},
+    {"id": "p2", "en": "My favorite is {title}.", "es": "Mi favorita es {title}.", "say": "mai FEI-vrit is {title}"},
+    {"id": "p3", "en": "I watch TV {when}.", "es": "Veo televisión {when}.", "say": "ai uach ti-VII {when}"},
+    {"id": "p4", "en": "I watch TV {who}.", "es": "Veo televisión {who}.", "say": "ai uach ti-VII {who}"},
+    {"id": "p5", "en": "I love a good story.", "es": "Me encanta una buena historia.", "say": "ai lav a gud STO-ri"}
+  ],
+  "words": [
+    {"en": "I like", "es": "me gusta, me gustan", "say": "ai laik"},
+    {"en": "my favorite", "es": "mi favorito, mi favorita", "say": "mai FEI-vrit"},
+    {"en": "is", "es": "es", "say": "is"},
+    {"en": "I watch", "es": "veo", "say": "ai uach", "note_es": "Watch es ver algo que pasa en una pantalla: series, películas, videos."},
+    {"en": "TV", "es": "televisión, tele", "say": "ti-VII", "note_es": "Watch TV también se dice cuando ves series en el celular o el computador."},
+    {"en": "I love", "es": "me encanta", "say": "ai lav"},
+    {"en": "a good", "es": "un buen, una buena", "say": "a gud"},
+    {"en": "story", "es": "historia", "say": "STO-ri"}
+  ],
+  "tip": {
+    "id": "subject-i",
+    "title_es": "En inglés siempre se dice I",
+    "text_es": "En español decimos «Veo televisión» y ya se sabe quién. En inglés hay que decir siempre «I»: «I watch TV». Sin «I» la frase queda incompleta. Y otra cosa: «I» se escribe siempre con mayúscula, aunque vaya en medio de la frase.",
+    "phrases": ["p3", "p4"]
+  },
+  "sound": {
+    "id": "w",
+    "title_es": "La w es una «u» rápida",
+    "text_es": "La w en inglés suena como una «u» corta que se une a la vocal que sigue. Watch es «uach». No es una «b» ni una «gu».",
+    "words": [{"en": "watch", "say": "uach"}]
+  },
+  "hunt": [
+    {"en": "movie", "es": "película", "say": "MU-vi"},
+    {"en": "story", "es": "historia", "say": "STO-ri"},
+    {"en": "coming soon", "es": "próximamente", "say": "KA-ming sun", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "favorite", "options": ["favorite", "watch", "story"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "story", "options": ["story", "like", "my"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you like to watch?", "es": "¿Qué te gusta ver?", "say": "uat du iu laik tu uach", "answer": "p1", "keywords": ["like"]},
+    {"id": "q2", "en": "What's your favorite movie or show?", "es": "¿Cuál es tu película o serie favorita?", "say": "uats ior FEI-vrit MU-vi or shou", "answer": "p2", "keywords": ["favorite"]},
+    {"id": "q3", "en": "Who do you watch TV with?", "es": "¿Con quién ves televisión?", "say": "ju du iu uach ti-VII uiz", "answer": "p4", "keywords": ["watch"]}
+  ]
+}
