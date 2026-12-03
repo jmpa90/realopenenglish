@@ -1,0 +1,80 @@
+{
+  "format": 2,
+  "id": "travel-1",
+  "topic": "travel",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Viajar y yo",
+  "goal_es": "Vas a poder decir en inglés que te gusta viajar, cuál es tu lugar favorito, con quién y cómo viajas, y qué paisaje te encanta.",
+  "slots": [
+    {"id": "place", "type": "name", "ask_es": "¿Cuál es tu lugar favorito para viajar?", "placeholder_es": "Escribe el lugar"},
+    {"id": "who", "type": "choice", "ask_es": "¿Con quién viajas?", "options": [
+      {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
+      {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
+      {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
+      {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
+      {"en": "alone", "es": "solo/a", "say": "a-LOUN"}
+    ]},
+    {"id": "how", "type": "choice", "ask_es": "¿Cómo viajas casi siempre?", "options": [
+      {"en": "by car", "es": "en auto", "say": "bai kar"},
+      {"en": "by bus", "es": "en bus", "say": "bai bas"},
+      {"en": "by plane", "es": "en avión", "say": "bai plein"},
+      {"en": "by train", "es": "en tren", "say": "bai trein"}
+    ]},
+    {"id": "scene", "type": "choice", "ask_es": "¿Qué paisaje te encanta?", "options": [
+      {"en": "the beach", "es": "la playa", "say": "de biich"},
+      {"en": "the mountains", "es": "la montaña", "say": "de MAUN-tens"},
+      {"en": "the countryside", "es": "el campo", "say": "de KAN-tri-said"},
+      {"en": "the south", "es": "el sur", "say": "de sauz"},
+      {"en": "the desert", "es": "el desierto", "say": "de DE-sert"},
+      {"en": "the snow", "es": "la nieve", "say": "de snou"},
+      {"en": "the city", "es": "la ciudad", "say": "de SI-ti"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like to travel.", "es": "Me gusta viajar.", "say": "ai laik tu TRA-vel"},
+    {"id": "p2", "en": "My favorite place is {place}.", "es": "Mi lugar favorito es {place}.", "say": "mai FEI-vrit pleis is {place}"},
+    {"id": "p3", "en": "I travel {who}.", "es": "Viajo {who}.", "say": "ai TRA-vel {who}"},
+    {"id": "p4", "en": "I travel {how}.", "es": "Viajo {how}.", "say": "ai TRA-vel {how}"},
+    {"id": "p5", "en": "I love {scene}.", "es": "Me encanta {scene}.", "say": "ai lav {scene}"}
+  ],
+  "words": [
+    {"en": "I like to", "es": "me gusta (hacer algo)", "say": "ai laik tu"},
+    {"en": "travel", "es": "viajar", "say": "TRA-vel"},
+    {"en": "my favorite", "es": "mi favorito, mi favorita", "say": "mai FEI-vrit"},
+    {"en": "place", "es": "lugar", "say": "pleis"},
+    {"en": "is", "es": "es", "say": "is"},
+    {"en": "I love", "es": "me encanta", "say": "ai lav", "note_es": "Es más fuerte que I like."}
+  ],
+  "tip": {
+    "id": "i-like",
+    "title_es": "I like es «me gusta», pero al revés",
+    "text_es": "En español decimos «Me gusta viajar»: no hay un «yo». En inglés la persona va primero, con I, y el «me» no existe: «I like to travel». Cuando lo que te gusta es una acción, antes de la acción va to. Con love es igual: «I love…» es «Me encanta…».",
+    "phrases": ["p1", "p5"]
+  },
+  "sound": {
+    "id": "v",
+    "title_es": "La v de travel se dice con los dientes",
+    "text_es": "En español la v y la b suenan igual. En inglés no: para la v, los dientes de arriba tocan el labio de abajo y sale un zumbido suave. Travel no es «trabel» y love no es «lab». Pruébalo lento: travel, favorite, love.",
+    "words": [{"en": "travel", "say": "TRA-vel"}, {"en": "favorite", "say": "FEI-vrit"}, {"en": "love", "say": "lav"}]
+  },
+  "hunt": [
+    {"en": "travel", "es": "viajar", "say": "TRA-vel"},
+    {"en": "place", "es": "lugar", "say": "pleis"},
+    {"en": "boarding pass", "es": "tarjeta de embarque", "say": "BOR-ding pas", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "place", "options": ["place", "travel", "love"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you like to travel?", "es": "¿Te gusta viajar?", "say": "du iu laik tu TRA-vel", "answer": "p1", "keywords": ["like", "travel"]},
+    {"id": "q2", "en": "What's your favorite place?", "es": "¿Cuál es tu lugar favorito?", "say": "uats ior FEI-vrit pleis", "answer": "p2", "keywords": ["favorite", "place"]},
+    {"id": "q3", "en": "Who do you travel with?", "es": "¿Con quién viajas?", "say": "ju du iu TRA-vel uiz", "answer": "p3", "keywords": ["travel"]}
+  ]
+}
