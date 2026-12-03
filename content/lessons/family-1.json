@@ -22,7 +22,7 @@
       {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
       {"en": "with my parents", "es": "con mis papás", "say": "uiz mai PE-rents"},
       {"en": "with my mom", "es": "con mi mamá", "say": "uiz mai mam"},
-      {"en": "alone", "es": "solo/a", "say": "a-LOUN"}
+      {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"}
     ]},
     {"id": "role", "type": "choice", "ask_es": "¿Qué eres tú en tu familia? Elige una.", "options": [
       {"en": "a mom", "es": "mamá", "say": "a mam"},

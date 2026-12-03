@@ -10,13 +10,13 @@
   "slots": [
     {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu cargo? Elige el más parecido", "options": [
       {"en": "an assistant", "es": "asistente", "say": "an a-SIS-tant"},
-      {"en": "a secretary", "es": "secretario/a", "say": "a SE-kre-te-ri"},
+      {"en": "a secretary", "es": "[secretario/a]", "say": "a SE-kre-te-ri"},
       {"en": "a receptionist", "es": "recepcionista", "say": "a ri-SEP-sho-nist"},
-      {"en": "an accountant", "es": "contador/a", "say": "an a-KAUN-tant"},
+      {"en": "an accountant", "es": "[contador/a]", "say": "an a-KAUN-tant"},
       {"en": "an analyst", "es": "analista", "say": "an A-na-list"},
-      {"en": "an engineer", "es": "ingeniero/a", "say": "an en-yi-NIR"},
-      {"en": "a lawyer", "es": "abogado/a", "say": "a LO-ier"},
-      {"en": "a manager", "es": "jefe/a o gerente", "say": "a MA-ni-yer"}
+      {"en": "an engineer", "es": "[ingeniero/a]", "say": "an en-yi-NIR"},
+      {"en": "a lawyer", "es": "[abogado/a]", "say": "a LO-ier"},
+      {"en": "a manager", "es": "[jefe/a] o gerente", "say": "a MA-ni-yer"}
     ]},
     {"id": "area", "type": "choice", "ask_es": "¿En qué área trabajas?", "options": [
       {"en": "administration", "es": "administración", "say": "ad-mi-nis-TREI-shon"},

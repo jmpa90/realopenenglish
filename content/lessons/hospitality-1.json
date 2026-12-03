@@ -9,13 +9,13 @@
   "goal_es": "Vas a poder decir en inglés a qué te dedicas, dónde trabajas, en qué horario y qué te gusta de tu trabajo.",
   "slots": [
     {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu trabajo hoy?", "options": [
-      {"en": "a server", "es": "garzón o garzona", "say": "a SER-ver"},
-      {"en": "a cook", "es": "cocinero/a", "say": "a kuk"},
+      {"en": "a server", "es": "[garzón/a]", "say": "a SER-ver"},
+      {"en": "a cook", "es": "[cocinero/a]", "say": "a kuk"},
       {"en": "a chef", "es": "chef", "say": "a shef"},
       {"en": "a barista", "es": "barista", "say": "a ba-RIS-ta"},
       {"en": "a bartender", "es": "barman o bartender", "say": "a BAR-ten-der"},
       {"en": "a receptionist", "es": "recepcionista", "say": "a ri-SEP-sho-nist"},
-      {"en": "a housekeeper", "es": "camarero/a de habitaciones", "say": "a JAUS-ki-per"},
+      {"en": "a housekeeper", "es": "[camarero/a] de habitaciones", "say": "a JAUS-ki-per"},
       {"en": "a tour guide", "es": "guía de turismo", "say": "a tur gaid"}
     ]},
     {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [

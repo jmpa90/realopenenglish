@@ -22,7 +22,7 @@
       {"en": "at night", "es": "en la noche", "say": "at nait"},
       {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
       {"en": "in winter", "es": "en invierno", "say": "in UIN-ter"},
-      {"en": "alone", "es": "por mi cuenta", "say": "a-LOUN"}
+      {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"}
     ]},
     {"id": "feel", "type": "choice", "ask_es": "¿Cómo es para ti?", "options": [
       {"en": "fun", "es": "divertido", "say": "fan"},
@@ -46,7 +46,7 @@
     {"id": "p2", "en": "I don't {do} {dontwhen}.", "es": "No {do} {dontwhen}.", "say": "ai dount {do} {dontwhen}"},
     {"id": "p3", "en": "It's {feel}.", "es": "Es {feel}.", "say": "its {feel}"},
     {"id": "p4", "en": "I sometimes {do} {where}.", "es": "A veces {do} {where}.", "say": "ai SAM-taims {do} {where}"},
-    {"id": "p5", "en": "I'm not an expert, but I love it.", "es": "No soy especialista, pero me encanta.", "say": "aim nat an EK-spert bat ai lav it"}
+    {"id": "p5", "en": "I'm not an expert, but I love it.", "es": "No soy [experto/a], pero me encanta.", "say": "aim nat an EK-spert bat ai lav it"}
   ],
   "words": [
     {"en": "every", "es": "cada, todos los", "say": "EV-ri", "note_es": "Every day es «todos los días»; every week, «todas las semanas»."},
@@ -54,7 +54,7 @@
     {"en": "it's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de it is. Aquí habla de lo que te gusta hacer."},
     {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
     {"en": "I'm not", "es": "no soy, no estoy", "say": "aim nat"},
-    {"en": "an expert", "es": "especialista, alguien que sabe mucho", "say": "an EK-spert"},
+    {"en": "an expert", "es": "un experto, una experta", "say": "an EK-spert"},
     {"en": "but", "es": "pero", "say": "bat"},
     {"en": "I love it", "es": "me encanta", "say": "ai lav it"}
   ],
@@ -86,7 +86,7 @@
   "dialogue": [
     {"id": "q1", "en": "Do you do it often?", "es": "¿Lo haces seguido?", "say": "du iu du it O-fen", "answer": "p1", "keywords": ["every"]},
     {"id": "q2", "en": "Is it hard?", "es": "¿Es difícil?", "say": "is it jard", "answer": "p3", "keywords": ["it's"]},
-    {"id": "q3", "en": "Are you an expert?", "es": "¿Eres especialista?", "say": "ar iu an EK-spert", "answer": "p5", "keywords": ["expert", "love"]}
+    {"id": "q3", "en": "Are you an expert?", "es": "¿Eres [experto/a]?", "say": "ar iu an EK-spert", "answer": "p5", "keywords": ["expert", "love"]}
   ],
   "review": [
     {"lesson": "my-interest-1", "phrase": "p1"},

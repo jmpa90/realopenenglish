@@ -20,11 +20,11 @@
     ]},
     {"id": "city", "type": "name", "ask_es": "¿En qué ciudad o comuna está tu negocio?", "placeholder_es": "Escribe la ciudad o la comuna"},
     {"id": "who", "type": "choice", "ask_es": "¿Con quién trabajas?", "options": [
-      {"en": "alone", "es": "solo/a", "say": "a-LOUN"},
+      {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"},
       {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
       {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
       {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
-      {"en": "with a friend", "es": "con un amigo/a", "say": "uiz a frend"},
+      {"en": "with a friend", "es": "con un amigo o una amiga", "say": "uiz a frend"},
       {"en": "with my team", "es": "con mi equipo", "say": "uiz mai tiim"}
     ]}
   ],

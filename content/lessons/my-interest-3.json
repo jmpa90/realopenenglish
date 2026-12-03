@@ -21,7 +21,7 @@
       {"en": "at night", "es": "en la noche", "say": "at nait"},
       {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
       {"en": "in winter", "es": "en invierno", "say": "in UIN-ter"},
-      {"en": "alone", "es": "por mi cuenta", "say": "a-LOUN"}
+      {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"}
     ]}
   ],
   "phrases": [

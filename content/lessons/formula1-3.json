@@ -23,7 +23,7 @@
       {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
       {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
       {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
-      {"en": "alone", "es": "por mi cuenta", "say": "a-LOUN"}
+      {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"}
     ]},
     {"id": "able", "type": "choice", "ask_es": "¿Puedes ver todas las carreras?", "options": [
       {"en": "can", "es": "sí puedo", "say": "kan"},

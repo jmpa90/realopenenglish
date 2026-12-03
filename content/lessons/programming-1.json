@@ -9,13 +9,13 @@
   "goal_es": "Vas a poder decir en inglés a qué te dedicas, con qué tecnología trabajas, qué haces todos los días y dónde trabajas.",
   "slots": [
     {"id": "role", "type": "choice", "ask_es": "¿Cuál te describe mejor hoy?", "options": [
-      {"en": "a developer", "es": "desarrollador/a", "say": "a di-VE-lo-per"},
-      {"en": "a programmer", "es": "programador/a", "say": "a PROU-gra-mer"},
-      {"en": "a software engineer", "es": "ingeniero/a de software", "say": "a SOFT-uer en-yi-NIR"},
-      {"en": "a web developer", "es": "desarrollador/a web", "say": "a ueb di-VE-lo-per"},
-      {"en": "a QA engineer", "es": "ingeniero/a de QA", "say": "a kiu-EI en-yi-NIR"},
-      {"en": "a DevOps engineer", "es": "ingeniero/a DevOps", "say": "a DEV-aps en-yi-NIR"},
-      {"en": "a support technician", "es": "técnico/a de soporte", "say": "a sa-PORT tek-NI-shan"},
+      {"en": "a developer", "es": "[desarrollador/a]", "say": "a di-VE-lo-per"},
+      {"en": "a programmer", "es": "[programador/a]", "say": "a PROU-gra-mer"},
+      {"en": "a software engineer", "es": "[ingeniero/a] de software", "say": "a SOFT-uer en-yi-NIR"},
+      {"en": "a web developer", "es": "[desarrollador/a] web", "say": "a ueb di-VE-lo-per"},
+      {"en": "a QA engineer", "es": "[ingeniero/a] de QA", "say": "a kiu-EI en-yi-NIR"},
+      {"en": "a DevOps engineer", "es": "[ingeniero/a] DevOps", "say": "a DEV-aps en-yi-NIR"},
+      {"en": "a support technician", "es": "[técnico/a] de soporte", "say": "a sa-PORT tek-NI-shan"},
       {"en": "a student", "es": "estudiante", "say": "a STU-dent"}
     ]},
     {"id": "tech", "type": "choice", "ask_es": "¿Con qué tecnología trabajas más?", "other": true, "options": [

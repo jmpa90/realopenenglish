@@ -15,7 +15,7 @@
       {"en": "it's useful", "es": "es útil", "say": "its IUS-ful"},
       {"en": "I like numbers", "es": "me gustan los números", "say": "ai laik NAM-bers"},
       {"en": "it's my job", "es": "es mi trabajo", "say": "its mai yab"},
-      {"en": "I'm curious", "es": "soy curioso/a", "say": "aim KIU-ri-as"}
+      {"en": "I'm curious", "es": "soy [curioso/a]", "say": "aim KIU-ri-as"}
     ]},
     {"id": "like", "type": "choice", "ask_es": "¿Qué te gusta más?", "options": [
       {"en": "my job", "es": "mi trabajo", "say": "mai yab"},

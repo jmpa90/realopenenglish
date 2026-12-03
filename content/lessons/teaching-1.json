@@ -9,13 +9,13 @@
   "goal_es": "Vas a poder decir en inglés a qué te dedicas, qué enseñas, dónde trabajas y con quién.",
   "slots": [
     {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu trabajo hoy?", "options": [
-      {"en": "a teacher", "es": "profesor/a", "say": "a TII-cher"},
-      {"en": "a preschool teacher", "es": "educador/a de párvulos", "say": "a PRII-skul TII-cher"},
+      {"en": "a teacher", "es": "[profesor/a]", "say": "a TII-cher"},
+      {"en": "a preschool teacher", "es": "[educador/a] de párvulos", "say": "a PRII-skul TII-cher"},
       {"en": "a teaching assistant", "es": "asistente de aula", "say": "a TII-ching a-SIS-tant"},
-      {"en": "a professor", "es": "profesor/a universitario/a", "say": "a pro-FE-ser"},
-      {"en": "a tutor", "es": "profesor/a particular", "say": "a TU-ter"},
-      {"en": "a trainer", "es": "relator/a o capacitador/a", "say": "a TREI-ner"},
-      {"en": "a principal", "es": "director/a de colegio", "say": "a PRIN-si-pal"}
+      {"en": "a professor", "es": "[profesor/a] [universitario/a]", "say": "a pro-FE-ser"},
+      {"en": "a tutor", "es": "[profesor/a] particular", "say": "a TU-ter"},
+      {"en": "a trainer", "es": "[relator/a] o [capacitador/a]", "say": "a TREI-ner"},
+      {"en": "a principal", "es": "[director/a] de colegio", "say": "a PRIN-si-pal"}
     ]},
     {"id": "subject", "type": "choice", "ask_es": "¿Qué enseñas?", "options": [
       {"en": "math", "es": "matemática", "say": "maz"},

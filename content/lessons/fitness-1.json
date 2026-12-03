@@ -27,7 +27,7 @@
       {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
     ]},
     {"id": "who", "type": "choice", "ask_es": "¿Con quién haces ejercicio?", "options": [
-      {"en": "alone", "es": "por mi cuenta", "say": "a-LOUN"},
+      {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"},
       {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
       {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
       {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},

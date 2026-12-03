@@ -10,11 +10,11 @@
   "slots": [
     {"id": "petname", "type": "name", "ask_es": "¿Cómo se llama tu gato o tu mascota?", "placeholder_es": "Escribe su nombre", "max": 18},
     {"id": "feel", "type": "choice", "ask_es": "¿Cómo estabas tú en el veterinario?", "options": [
-      {"en": "worried", "es": "preocupado/a", "say": "UE-rid"},
-      {"en": "nervous", "es": "nervioso/a", "say": "NER-vas"},
-      {"en": "calm", "es": "tranquilo/a", "say": "kam"},
+      {"en": "worried", "es": "[preocupado/a]", "say": "UER-id"},
+      {"en": "nervous", "es": "[nervioso/a]", "say": "NER-vas"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
       {"en": "sad", "es": "triste", "say": "sad"},
-      {"en": "scared", "es": "asustado/a", "say": "skerd"}
+      {"en": "scared", "es": "[asustado/a]", "say": "skerd"}
     ]},
     {"id": "how", "type": "choice", "ask_es": "¿Cómo fue la visita al veterinario?", "options": [
       {"en": "quick", "es": "rápido", "say": "kuik"},

@@ -9,14 +9,14 @@
   "goal_es": "Vas a poder decir en inglés cuál es tu profesión, dónde trabajas, en qué turno y qué te gusta de lo que haces.",
   "slots": [
     {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu profesión u oficio?", "options": [
-      {"en": "a nurse", "es": "enfermero/a", "say": "a ners"},
-      {"en": "a nursing assistant", "es": "técnico/a en enfermería (TENS)", "say": "a NER-sing a-SIS-tant"},
-      {"en": "a doctor", "es": "médico/a", "say": "a DAK-ter"},
+      {"en": "a nurse", "es": "[enfermero/a]", "say": "a ners"},
+      {"en": "a nursing assistant", "es": "[técnico/a] en enfermería (TENS)", "say": "a NER-sing a-SIS-tant"},
+      {"en": "a doctor", "es": "[médico/a]", "say": "a DAK-ter"},
       {"en": "a dentist", "es": "dentista", "say": "a DEN-tist"},
-      {"en": "a physical therapist", "es": "kinesiólogo/a", "say": "a FI-si-kal ZE-ra-pist"},
-      {"en": "a midwife", "es": "matrón o matrona", "say": "a MID-uaif"},
-      {"en": "a psychologist", "es": "psicólogo/a", "say": "a sai-KA-lo-yist"},
-      {"en": "a caregiver", "es": "cuidador/a", "say": "a KER-gui-ver"}
+      {"en": "a physical therapist", "es": "[kinesiólogo/a]", "say": "a FI-si-kal ZE-ra-pist"},
+      {"en": "a midwife", "es": "[matrón/a]", "say": "a MID-uaif"},
+      {"en": "a psychologist", "es": "[psicólogo/a]", "say": "a sai-KA-lo-yist"},
+      {"en": "a caregiver", "es": "[cuidador/a]", "say": "a KER-gui-ver"}
     ]},
     {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
       {"en": "at a hospital", "es": "en un hospital", "say": "at a JAS-pi-tal"},

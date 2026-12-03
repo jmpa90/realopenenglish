@@ -66,7 +66,7 @@
   "hunt": [
     {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
     {"en": "important", "es": "importante", "say": "im-POR-tant"},
-    {"en": "my best friend", "es": "mi mejor amigo/a", "say": "mai best frend", "heard": true}
+    {"en": "my best friend", "es": "mi mejor amigo o amiga", "say": "mai best frend", "heard": true}
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},

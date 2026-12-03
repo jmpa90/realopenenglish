@@ -11,7 +11,7 @@
     {"id": "petname", "type": "name", "ask_es": "¿Cómo se llama tu gato o tu mascota?", "placeholder_es": "Escribe su nombre", "max": 18},
     {"id": "dont", "type": "choice", "ask_es": "¿Qué NO haces desde que tienes mascota?", "options": [
       {"en": "sleep late", "es": "duermo hasta tarde", "say": "sliip leit"},
-      {"en": "sleep alone", "es": "duermo solo/a", "say": "sliip a-LOUN"},
+      {"en": "sleep alone", "es": "duermo [solo/a]", "say": "sliip a-LOUN"},
       {"en": "travel a lot", "es": "viajo mucho", "say": "TRA-vel a lat"},
       {"en": "go out much", "es": "salgo mucho", "say": "gou aut mach"},
       {"en": "get bored", "es": "me aburro", "say": "guet bord"}
@@ -29,7 +29,7 @@
     {"id": "p2", "en": "I don't {dont}.", "es": "No {dont}.", "say": "ai dount {dont}"},
     {"id": "p3", "en": "It's {life}.", "es": "Es {life}.", "say": "its {life}"},
     {"id": "p4", "en": "I always talk to {petname}.", "es": "Siempre le hablo a {petname}.", "say": "ai OL-ueis tok tu {petname}"},
-    {"id": "p5", "en": "I'm never alone.", "es": "Nunca estoy solo/a.", "say": "aim NE-ver a-LOUN"}
+    {"id": "p5", "en": "I'm never alone.", "es": "Nunca estoy [solo/a].", "say": "aim NE-ver a-LOUN"}
   ],
   "words": [
     {"en": "I feed", "es": "le doy comida", "say": "ai fiid", "note_es": "Feed es dar de comer a alguien: a una mascota, a un bebé."},
@@ -38,7 +38,7 @@
     {"en": "always", "es": "siempre", "say": "OL-ueis"},
     {"en": "talk to", "es": "hablarle a", "say": "tok tu", "note_es": "La l de talk no se dice."},
     {"en": "never", "es": "nunca", "say": "NE-ver"},
-    {"en": "alone", "es": "solo/a", "say": "a-LOUN"}
+    {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"}
   ],
   "tip": {
     "id": "dont",
