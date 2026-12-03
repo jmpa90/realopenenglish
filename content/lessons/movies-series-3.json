@@ -1,0 +1,81 @@
+{
+  "format": 2,
+  "id": "movies-series-3",
+  "topic": "movies-series",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Ver en inglés",
+  "goal_es": "Vas a poder decir en inglés qué quieres ver en inglés, cuánto entiendes hoy, y preguntarle a otra persona qué le gusta ver.",
+  "slots": [
+    {"id": "wantwatch", "type": "choice", "ask_es": "¿Qué quieres ver en inglés?", "options": [
+      {"en": "movies", "es": "películas", "say": "MU-vis"},
+      {"en": "TV shows", "es": "series", "say": "ti-VII shous"},
+      {"en": "videos", "es": "videos", "say": "VI-di-ous"},
+      {"en": "documentaries", "es": "documentales", "say": "da-kiu-MEN-ta-ris"},
+      {"en": "the news", "es": "las noticias", "say": "de nus"},
+      {"en": "my favorite show", "es": "mi serie favorita", "say": "mai FEI-vrit shou"}
+    ]},
+    {"id": "kind", "type": "choice", "ask_es": "¿Qué te gusta ver?", "options": [
+      {"en": "comedies", "es": "las comedias", "say": "KA-me-dis"},
+      {"en": "action movies", "es": "las películas de acción", "say": "AK-shon MU-vis"},
+      {"en": "horror movies", "es": "las películas de terror", "say": "JO-rer MU-vis"},
+      {"en": "romantic movies", "es": "las películas románticas", "say": "rou-MAN-tik MU-vis"},
+      {"en": "documentaries", "es": "los documentales", "say": "da-kiu-MEN-ta-ris"},
+      {"en": "crime shows", "es": "las series policiales", "say": "kraim shous"},
+      {"en": "soap operas", "es": "las teleseries", "say": "soup A-pe-ras"},
+      {"en": "anime shows", "es": "las series de anime", "say": "A-ni-mei shous"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to watch {wantwatch} in English.", "es": "Quiero ver {wantwatch} en inglés.", "say": "ai uant tu uach {wantwatch} in IN-glish"},
+    {"id": "p2", "en": "I can understand a little.", "es": "Puedo entender un poco.", "say": "ai kan an-der-STAND a LI-tol"},
+    {"id": "p3", "en": "I can't understand a movie in English.", "es": "No puedo entender una película en inglés.", "say": "ai kant an-der-STAND a MU-vi in IN-glish"},
+    {"id": "p4", "en": "Do you like {kind}?", "es": "¿Te gustan {kind}?", "say": "du iu laik {kind}"},
+    {"id": "p5", "en": "What's your favorite movie?", "es": "¿Cuál es tu película favorita?", "say": "uats ior FEI-vrit MU-vi"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},
+    {"en": "in English", "es": "en inglés", "say": "in IN-glish"},
+    {"en": "I can", "es": "puedo (hacer algo)", "say": "ai kan"},
+    {"en": "understand a little", "es": "entender un poco", "say": "an-der-STAND a LI-tol", "note_es": "Understand es «entender». A little es «un poco»."},
+    {"en": "I can't", "es": "no puedo (hacer algo)", "say": "ai kant"},
+    {"en": "do you", "es": "¿tú…? (para preguntar)", "say": "du iu", "note_es": "Do no se traduce: avisa que viene una pregunta."},
+    {"en": "what's your", "es": "¿cuál es tu…?", "say": "uats ior"}
+  ],
+  "tip": {
+    "id": "can",
+    "title_es": "I can va pegado a la acción",
+    "text_es": "Después de «I can» y de «I can't» viene la acción directamente, sin «to»: «I can understand», «I can't understand». En cambio «I want» sí lleva «to»: «I want to watch». Can no cambia nunca: es igual para «puedo», «puedes» y «podemos».",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "sh",
+    "title_es": "La sh de English",
+    "text_es": "La sh es el sonido que hacemos para pedir silencio: «shhh». No es la «ch» de «chao»: el aire sale suave y largo. English termina con ese sonido: «IN-glish».",
+    "words": [{"en": "English", "say": "IN-glish"}]
+  },
+  "hunt": [
+    {"en": "English", "es": "inglés", "say": "IN-glish"},
+    {"en": "understand", "es": "entender", "say": "an-der-STAND"},
+    {"en": "previously on", "es": "anteriormente en…", "say": "PRII-vi-as-li on", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "understand", "options": ["understand", "English", "movie"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "favorite", "options": ["favorite", "little", "want"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want to watch?", "es": "¿Qué quieres ver?", "say": "uat du iu uant tu uach", "answer": "p1", "keywords": ["want", "watch"]},
+    {"id": "q2", "en": "Can you understand English?", "es": "¿Puedes entender inglés?", "say": "kan iu an-der-STAND IN-glish", "answer": "p2", "keywords": ["understand", "little"]},
+    {"id": "q3", "en": "Can you understand a movie in English?", "es": "¿Puedes entender una película en inglés?", "say": "kan iu an-der-STAND a MU-vi in IN-glish", "answer": "p3", "keywords": ["can't"]}
+  ],
+  "review": [
+    {"lesson": "movies-series-1", "phrase": "p3"},
+    {"lesson": "movies-series-2", "phrase": "p2"},
+    {"lesson": "movies-series-2", "phrase": "p5"}
+  ]
+}

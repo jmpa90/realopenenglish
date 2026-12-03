@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "fitness-2",
+  "topic": "fitness",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cada cuánto hago ejercicio",
+  "goal_es": "Vas a poder decir en inglés cada cuánto haces ejercicio, qué no haces, cómo es para ti y cuándo nunca lo haces.",
+  "slots": [
+    {"id": "often", "type": "choice", "ask_es": "¿Cada cuánto haces ejercicio?", "options": [
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "almost every day", "es": "casi todos los días", "say": "OL-moust EV-ri dei"},
+      {"en": "every other day", "es": "día por medio", "say": "EV-ri A-der dei"},
+      {"en": "twice a week", "es": "dos veces a la semana", "say": "tuais a uiik"},
+      {"en": "once a week", "es": "una vez a la semana", "say": "uans a uiik"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"}
+    ]},
+    {"id": "dont", "type": "choice", "ask_es": "¿Qué cosa no haces?", "options": [
+      {"en": "run", "es": "corro", "say": "ran"},
+      {"en": "swim", "es": "nado", "say": "suim"},
+      {"en": "dance", "es": "bailo", "say": "dans"},
+      {"en": "lift weights", "es": "levanto pesas", "say": "lift ueits"},
+      {"en": "do yoga", "es": "hago yoga", "say": "du IOU-ga"},
+      {"en": "play soccer", "es": "juego fútbol", "say": "plei SA-ker"},
+      {"en": "ride a bike", "es": "ando en bicicleta", "say": "raid a baik"}
+    ]},
+    {"id": "feel", "type": "choice", "ask_es": "¿Cómo es para ti hacer ejercicio?", "options": [
+      {"en": "fun", "es": "divertido", "say": "fan"},
+      {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "tiring", "es": "cansador", "say": "TAI-ring"},
+      {"en": "good for me", "es": "bueno para mí", "say": "gud for mi"}
+    ]},
+    {"id": "never", "type": "choice", "ask_es": "¿Cuándo nunca haces ejercicio?", "options": [
+      {"en": "on Mondays", "es": "los lunes", "say": "on MAN-deis"},
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "at home", "es": "en mi casa", "say": "at joum"},
+      {"en": "alone", "es": "solo/a", "say": "a-LOUN"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I exercise {often}.", "es": "Hago ejercicio {often}.", "say": "ai EK-ser-sais {often}"},
+    {"id": "p2", "en": "I don't {dont}.", "es": "No {dont}.", "say": "ai dount {dont}"},
+    {"id": "p3", "en": "It's {feel}.", "es": "Es {feel}.", "say": "its {feel}"},
+    {"id": "p4", "en": "It's hard sometimes, but I like it.", "es": "A veces es difícil, pero me gusta.", "say": "its jard SAM-taims bat ai laik it"},
+    {"id": "p5", "en": "I never exercise {never}.", "es": "Nunca hago ejercicio {never}.", "say": "ai NE-ver EK-ser-sais {never}"}
+  ],
+  "words": [
+    {"en": "I don't", "es": "no (hago algo)", "say": "ai dount", "note_es": "Va antes de la acción: I don't run, I don't swim."},
+    {"en": "it's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de it is."},
+    {"en": "hard", "es": "difícil", "say": "jard"},
+    {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+    {"en": "but", "es": "pero", "say": "bat"},
+    {"en": "I like it", "es": "me gusta", "say": "ai laik it", "note_es": "It es «eso» de lo que estás hablando; en español no se dice."},
+    {"en": "never", "es": "nunca", "say": "NE-ver"}
+  ],
+  "tip": {
+    "id": "its",
+    "title_es": "It's no se puede omitir",
+    "text_es": "En español decimos «Es difícil» y la frase está completa. En inglés la frase no puede partir por «is»: siempre lleva «It» adelante. Por eso se dice «It's hard», «It's fun», «It's relaxing». Ese «It» no se traduce, pero siempre va.",
+    "phrases": ["p3", "p4"]
+  },
+  "sound": {
+    "id": "h",
+    "title_es": "La h sí suena",
+    "text_es": "En español la h es muda. En inglés se dice, como una «j» muy suave, solo con aire: hard es «jard» y home es «joum». No raspes la garganta: es apenas un soplo.",
+    "words": [{"en": "hard", "say": "jard"}, {"en": "home", "say": "joum"}]
+  },
+  "hunt": [
+    {"en": "hard", "es": "difícil", "say": "jard"},
+    {"en": "never", "es": "nunca", "say": "NE-ver"},
+    {"en": "one more", "es": "una más", "say": "uan mor", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "it's", "but"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "never", "options": ["never", "hard", "it"]},
+    {"type": "choose_meaning", "phrase": "p4"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you exercise every day?", "es": "¿Haces ejercicio todos los días?", "say": "du iu EK-ser-sais EV-ri dei", "answer": "p1", "keywords": ["exercise"]},
+    {"id": "q2", "en": "Is it hard?", "es": "¿Es difícil?", "say": "is it jard", "answer": "p3", "keywords": ["it's"]},
+    {"id": "q3", "en": "Do you like it?", "es": "¿Te gusta?", "say": "du iu laik it", "answer": "p4", "keywords": ["like", "hard"]}
+  ],
+  "review": [
+    {"lesson": "fitness-1", "phrase": "p1"},
+    {"lesson": "fitness-1", "phrase": "p2"}
+  ]
+}

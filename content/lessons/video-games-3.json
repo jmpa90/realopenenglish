@@ -1,0 +1,72 @@
+{
+  "format": 2,
+  "id": "video-games-3",
+  "topic": "video-games",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Juegas conmigo?",
+  "goal_es": "Vas a poder decir en inglés que quieres jugar en inglés, qué puedes hacer y qué no, e invitar a otra persona a jugar contigo.",
+  "slots": [
+    {"id": "game", "type": "name", "ask_es": "¿Cuál es tu juego favorito?", "placeholder_es": "Escribe el nombre del juego", "max": 21},
+    {"id": "can", "type": "choice", "ask_es": "¿Qué puedes hacer?", "options": [
+      {"en": "play for hours", "es": "jugar por horas", "say": "plei for AU-ers"},
+      {"en": "play all night", "es": "jugar toda la noche", "say": "plei ol nait"},
+      {"en": "play with you", "es": "jugar contigo", "say": "plei uiz iu"},
+      {"en": "teach you", "es": "enseñarte", "say": "tiich iu"},
+      {"en": "finish a game", "es": "terminar un juego", "say": "FI-nish a gueim"},
+      {"en": "win online", "es": "ganar en línea", "say": "uin ON-lain"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to play {game} in English.", "es": "Quiero jugar {game} en inglés.", "say": "ai uant tu plei {game} in IN-glish"},
+    {"id": "p2", "en": "I can {can}.", "es": "Puedo {can}.", "say": "ai kan {can}"},
+    {"id": "p3", "en": "I can't win every time.", "es": "No puedo ganar siempre.", "say": "ai kant uin EV-ri taim"},
+    {"id": "p4", "en": "Do you play video games?", "es": "¿Juegas videojuegos?", "say": "du iu plei VI-di-ou gueims"},
+    {"id": "p5", "en": "Do you want to play with me?", "es": "¿Quieres jugar conmigo?", "say": "du iu uant tu plei uiz mi"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},
+    {"en": "in English", "es": "en inglés", "say": "in IN-glish"},
+    {"en": "I can", "es": "puedo (hacer algo)", "say": "ai kan"},
+    {"en": "I can't", "es": "no puedo (hacer algo)", "say": "ai kant"},
+    {"en": "win every time", "es": "ganar siempre", "say": "uin EV-ri taim", "note_es": "Win es «ganar». Every time es «cada vez», «siempre»."},
+    {"en": "do you", "es": "¿tú…? (para preguntar)", "say": "du iu", "note_es": "Do no se traduce: avisa que viene una pregunta."},
+    {"en": "with me", "es": "conmigo", "say": "uiz mi"}
+  ],
+  "tip": {
+    "id": "questions-do",
+    "title_es": "La pregunta empieza con Do you",
+    "text_es": "En español la pregunta se nota por el tono: «¿Juegas videojuegos?». En inglés se pone «Do you» al principio: «Do you play…», «Do you want to play…». Ese «do» no se traduce: solo avisa que viene una pregunta.",
+    "phrases": ["p4", "p5"]
+  },
+  "sound": {
+    "id": "w",
+    "title_es": "La w es una «u» rápida",
+    "text_es": "La w en inglés suena como una «u» corta que se une a la vocal que sigue. Want es «uant», win es «uin» y with es «uiz». No es una «b» ni una «gu».",
+    "words": [{"en": "want", "say": "uant"}, {"en": "win", "say": "uin"}, {"en": "with", "say": "uiz"}]
+  },
+  "hunt": [
+    {"en": "you win", "es": "ganaste", "say": "iu uin"},
+    {"en": "English", "es": "inglés", "say": "IN-glish"},
+    {"en": "press start", "es": "presiona para empezar", "say": "pres start", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "can", "options": ["can", "want", "win"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "win", "options": ["win", "with", "English"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you want to play in English?", "es": "¿Quieres jugar en inglés?", "say": "du iu uant tu plei in IN-glish", "answer": "p1", "keywords": ["want", "english"]},
+    {"id": "q2", "en": "What can you do?", "es": "¿Qué puedes hacer?", "say": "uat kan iu du", "answer": "p2", "keywords": ["can"]},
+    {"id": "q3", "en": "Can you win every time?", "es": "¿Puedes ganar siempre?", "say": "kan iu uin EV-ri taim", "answer": "p3", "keywords": ["can't", "win"]}
+  ],
+  "review": [
+    {"lesson": "video-games-1", "phrase": "p3"},
+    {"lesson": "video-games-2", "phrase": "p1"},
+    {"lesson": "video-games-2", "phrase": "p3"}
+  ]
+}

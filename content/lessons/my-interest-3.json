@@ -1,0 +1,77 @@
+{
+  "format": 2,
+  "id": "my-interest-3",
+  "topic": "my-interest",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Conversemos de lo mío",
+  "goal_es": "Vas a poder decir en inglés qué quieres hacer más, ofrecer mostrarlo, decir cuándo no puedes y preguntarle a otra persona qué le gusta.",
+  "slots": [
+    {"id": "wish", "type": "choice", "ask_es": "¿Cómo quieres hacerlo?", "options": [
+      {"en": "more often", "es": "más seguido", "say": "mor O-fen"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "every week", "es": "todas las semanas", "say": "EV-ri uiik"},
+      {"en": "all day", "es": "todo el día", "say": "ol dei"},
+      {"en": "with friends", "es": "con amigos", "say": "uiz frends"}
+    ]},
+    {"id": "cantwhen", "type": "choice", "ask_es": "¿Cuándo no puedes hacerlo?", "options": [
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "today", "es": "hoy", "say": "tu-DEI"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "in winter", "es": "en invierno", "say": "in UIN-ter"},
+      {"en": "alone", "es": "solo/a", "say": "a-LOUN"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to {do} {wish}.", "es": "Quiero {doinf} {wish}.", "say": "ai uant tu {do} {wish}"},
+    {"id": "p2", "en": "I can show you.", "es": "Te puedo mostrar.", "say": "ai kan shou iu"},
+    {"id": "p3", "en": "I can't {do} {cantwhen}.", "es": "No puedo {doinf} {cantwhen}.", "say": "ai kant {do} {cantwhen}"},
+    {"id": "p4", "en": "Do you like {thing}?", "es": "¿Te gusta {thing}?", "say": "du iu laik {thing}"},
+    {"id": "p5", "en": "What do you like?", "es": "¿Qué te gusta a ti?", "say": "uat du iu laik"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},
+    {"en": "I can", "es": "puedo (hacer algo)", "say": "ai kan"},
+    {"en": "show you", "es": "mostrarte", "say": "shou iu"},
+    {"en": "I can't", "es": "no puedo (hacer algo)", "say": "ai kant"},
+    {"en": "do you", "es": "¿tú…? (para preguntar)", "say": "du iu", "note_es": "Do no se traduce: avisa que viene una pregunta."},
+    {"en": "what", "es": "qué", "say": "uat"}
+  ],
+  "tip": {
+    "id": "can",
+    "title_es": "I can va pegado a la acción",
+    "text_es": "Después de «I can» y de «I can't» viene la acción directamente, sin «to»: «I can show you». En cambio «I want» sí lleva «to»: «I want to» y después la acción. Can no cambia nunca: es igual para «puedo», «puedes» y «podemos».",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "sh",
+    "title_es": "La sh de show",
+    "text_es": "La sh es el sonido que hacemos para pedir silencio: «shhh». No es la «ch» de «chao»: el aire sale suave y largo. Show empieza con ese sonido: «shou».",
+    "words": [{"en": "show", "say": "shou"}]
+  },
+  "hunt": [
+    {"en": "I want to", "es": "quiero", "say": "ai uant tu"},
+    {"en": "I can't", "es": "no puedo", "say": "ai kant"},
+    {"en": "show me", "es": "muéstrame", "say": "shou mi", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "show", "options": ["show", "what", "to"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "want", "options": ["want", "can", "show"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p1", "keywords": ["want"]},
+    {"id": "q2", "en": "Can you show me?", "es": "¿Me puedes mostrar?", "say": "kan iu shou mi", "answer": "p2", "keywords": ["can", "show"]},
+    {"id": "q3", "en": "When can't you do it?", "es": "¿Cuándo no puedes hacerlo?", "say": "uen kant iu du it", "answer": "p3", "keywords": ["can't"]}
+  ],
+  "review": [
+    {"lesson": "my-interest-1", "phrase": "p1"},
+    {"lesson": "my-interest-2", "phrase": "p1"},
+    {"lesson": "my-interest-2", "phrase": "p3"}
+  ]
+}

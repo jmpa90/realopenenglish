@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "id": "music-1",
+  "topic": "music",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La música y yo",
+  "goal_es": "Vas a poder decir en inglés qué música te gusta, quién es tu artista favorito, si cantas, bailas o tocas algo y cuándo escuchas música.",
+  "slots": [
+    {"id": "genre", "type": "choice", "ask_es": "¿Qué música te gusta más?", "options": [
+      {"en": "rock", "es": "el rock", "say": "rak"},
+      {"en": "pop", "es": "el pop", "say": "pap"},
+      {"en": "reggaeton", "es": "el reguetón", "say": "re-guei-TOUN"},
+      {"en": "cumbia", "es": "la cumbia", "say": "KUM-bi-a"},
+      {"en": "Latin music", "es": "la música latina", "say": "LA-tin MIU-sik"},
+      {"en": "romantic music", "es": "la música romántica", "say": "rou-MAN-tik MIU-sik"},
+      {"en": "classical music", "es": "la música clásica", "say": "KLA-si-kal MIU-sik"},
+      {"en": "folk music", "es": "la música folclórica", "say": "fouk MIU-sik"}
+    ]},
+    {"id": "artist", "type": "name", "ask_es": "¿Quién es tu artista o banda favorita?", "placeholder_es": "Escribe el nombre"},
+    {"id": "doit", "type": "choice", "ask_es": "¿Qué haces tú con la música?", "options": [
+      {"en": "sing", "es": "canto", "say": "sing"},
+      {"en": "dance", "es": "bailo", "say": "dans"},
+      {"en": "play the guitar", "es": "toco guitarra", "say": "plei de gui-TAR"},
+      {"en": "play the piano", "es": "toco piano", "say": "plei de pi-A-nou"},
+      {"en": "play the drums", "es": "toco batería", "say": "plei de drams"},
+      {"en": "just listen", "es": "solo escucho", "say": "yast LI-sen"}
+    ]},
+    {"id": "when", "type": "choice", "ask_es": "¿Cuándo escuchas música?", "options": [
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "all day", "es": "todo el día", "say": "ol dei"},
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like {genre}.", "es": "Me gusta {genre}.", "say": "ai laik {genre}"},
+    {"id": "p2", "en": "My favorite artist is {artist}.", "es": "Mi artista favorito/a es {artist}.", "say": "mai FEI-vrit AR-tist is {artist}"},
+    {"id": "p3", "en": "I {doit}.", "es": "{doit}.", "say": "ai {doit}"},
+    {"id": "p4", "en": "I listen to music {when}.", "es": "Escucho música {when}.", "say": "ai LI-sen tu MIU-sik {when}"},
+    {"id": "p5", "en": "I love music.", "es": "Me encanta la música.", "say": "ai lav MIU-sik"}
+  ],
+  "words": [
+    {"en": "I like", "es": "me gusta", "say": "ai laik"},
+    {"en": "my favorite", "es": "mi favorito, mi favorita", "say": "mai FEI-vrit"},
+    {"en": "artist", "es": "artista", "say": "AR-tist", "note_es": "Sirve para un cantante, una cantante o una banda."},
+    {"en": "is", "es": "es", "say": "is"},
+    {"en": "I listen to", "es": "escucho", "say": "ai LI-sen tu", "note_es": "Siempre lleva to antes de lo que escuchas. La t de listen no suena."},
+    {"en": "music", "es": "música", "say": "MIU-sik"},
+    {"en": "I love", "es": "me encanta", "say": "ai lav"}
+  ],
+  "tip": {
+    "id": "adjective-first",
+    "title_es": "Primero favorite, después artist",
+    "text_es": "En español decimos «artista favorito». En inglés el orden es al revés: primero cómo es y después la cosa o la persona. Por eso se dice «favorite artist», y también «romantic music» o «classical music».",
+    "phrases": ["p2"]
+  },
+  "sound": {
+    "id": "v",
+    "title_es": "La v no es una b",
+    "text_es": "En español la v y la b suenan igual. En inglés no: para la v, los dientes de arriba tocan el labio de abajo y sale aire. Pruébalo con favorite y con love.",
+    "words": [{"en": "favorite", "say": "FEI-vrit"}, {"en": "love", "say": "lav"}]
+  },
+  "hunt": [
+    {"en": "music", "es": "música", "say": "MIU-sik"},
+    {"en": "artist", "es": "artista", "say": "AR-tist"},
+    {"en": "listen", "es": "escucha, escuchar", "say": "LI-sen"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "favorite", "options": ["favorite", "listen", "music"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "love", "options": ["love", "artist", "my"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What music do you like?", "es": "¿Qué música te gusta?", "say": "uat MIU-sik du iu laik", "answer": "p1", "keywords": ["like"]},
+    {"id": "q2", "en": "Who's your favorite artist?", "es": "¿Quién es tu artista favorito/a?", "say": "jus ior FEI-vrit AR-tist", "answer": "p2", "keywords": ["favorite", "artist"]},
+    {"id": "q3", "en": "When do you listen to music?", "es": "¿Cuándo escuchas música?", "say": "uen du iu LI-sen tu MIU-sik", "answer": "p4", "keywords": ["listen", "music"]}
+  ]
+}

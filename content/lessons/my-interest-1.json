@@ -1,0 +1,72 @@
+{
+  "format": 2,
+  "id": "my-interest-1",
+  "topic": "my-interest",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo mío y yo",
+  "goal_es": "Vas a poder decir en inglés qué te gusta, cuándo lo haces y con quién, y presentarte con tu nombre.",
+  "slots": [
+    {"id": "when", "type": "choice", "ask_es": "¿Cuándo lo haces?", "options": [
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "after work", "es": "después del trabajo", "say": "AF-ter uerk"},
+      {"en": "in summer", "es": "en el verano", "say": "in SA-mer"},
+      {"en": "on vacation", "es": "en vacaciones", "say": "on vei-KEI-shon"}
+    ]},
+    {"id": "who", "type": "choice", "ask_es": "¿Con quién lo haces?", "options": [
+      {"en": "alone", "es": "solo/a", "say": "a-LOUN"},
+      {"en": "with friends", "es": "con amigos", "say": "uiz frends"},
+      {"en": "with family", "es": "con mi familia", "say": "uiz FA-mi-li"},
+      {"en": "with others", "es": "con otras personas", "say": "uiz A-ders"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like {thing}.", "es": "Me gusta {thing}.", "say": "ai laik {thing}"},
+    {"id": "p2", "en": "I {do} {when}.", "es": "{do} {when}.", "say": "ai {do} {when}"},
+    {"id": "p3", "en": "I {do} {who}.", "es": "{do} {who}.", "say": "ai {do} {who}"},
+    {"id": "p4", "en": "Hi, I'm {name}.", "es": "Hola, soy {name}.", "say": "jai aim {name}"},
+    {"id": "p5", "en": "My favorite thing is {thing}.", "es": "Lo que más me gusta es {thing}.", "say": "mai FEI-vrit zing is {thing}"}
+  ],
+  "words": [
+    {"en": "I like", "es": "me gusta", "say": "ai laik"},
+    {"en": "hi", "es": "hola", "say": "jai"},
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
+    {"en": "my favorite", "es": "mi favorito, mi favorita", "say": "mai FEI-vrit"},
+    {"en": "thing", "es": "cosa", "say": "zing", "note_es": "My favorite thing es «mi cosa favorita», «lo que más me gusta»."},
+    {"en": "is", "es": "es", "say": "is"}
+  ],
+  "tip": {
+    "id": "i-like",
+    "title_es": "I like: primero va la persona",
+    "text_es": "En español decimos «Me gusta» y después la cosa. En inglés la frase parte por la persona: «I like» y después lo que te gusta. No existe un «me» adelante. Lo mismo pasa cuando cuentas lo que haces: siempre partes por «I».",
+    "phrases": ["p1", "p2"]
+  },
+  "sound": {
+    "id": "silent-e",
+    "title_es": "La e del final no suena",
+    "text_es": "En muchas palabras en inglés, la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Favorite no termina en «te»: es «FEI-vrit».",
+    "words": [{"en": "like", "say": "laik"}, {"en": "favorite", "say": "FEI-vrit"}]
+  },
+  "hunt": [
+    {"en": "I like", "es": "me gusta", "say": "ai laik"},
+    {"en": "my favorite", "es": "mi favorito, mi favorita", "say": "mai FEI-vrit"},
+    {"en": "weekend", "es": "fin de semana", "say": "UIIK-end"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "I'm", "options": ["I'm", "like", "is"]},
+    {"type": "fill_gap", "phrase": "p5", "gap": "favorite", "options": ["favorite", "like", "hi"]},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you like {thing}?", "es": "¿Te gusta {thing}?", "say": "du iu laik {thing}", "answer": "p1", "keywords": ["like"]},
+    {"id": "q2", "en": "When do you do it?", "es": "¿Cuándo lo haces?", "say": "uen du iu du it", "answer": "p2", "keywords": ["i"]},
+    {"id": "q3", "en": "What's your name?", "es": "¿Cómo te llamas?", "say": "uats ior neim", "answer": "p4", "keywords": ["i'm"]}
+  ]
+}
