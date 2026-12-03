@@ -1,0 +1,89 @@
+{
+  "format": 2,
+  "id": "gardening-3",
+  "topic": "gardening",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que quiero plantar",
+  "goal_es": "Vas a poder decir qué quieres plantar, qué puedes y qué no puedes cultivar, y preguntarle a otra persona por sus plantas.",
+  "slots": [
+    {"id": "wantplant", "type": "choice", "ask_es": "¿Qué quieres plantar?", "options": [
+      {"en": "a tree", "es": "un árbol", "say": "a trii"},
+      {"en": "a lemon tree", "es": "un limonero", "say": "a LE-mon trii"},
+      {"en": "roses", "es": "rosas", "say": "ROU-sis"},
+      {"en": "tomatoes", "es": "tomates", "say": "to-MEI-tous"},
+      {"en": "more flowers", "es": "más flores", "say": "mor FLAU-ers"},
+      {"en": "herbs", "es": "hierbas", "say": "erbs"}
+    ]},
+    {"id": "grow", "type": "choice", "ask_es": "¿Qué cultivas?", "options": [
+      {"en": "flowers", "es": "flores", "say": "FLAU-ers"},
+      {"en": "roses", "es": "rosas", "say": "ROU-sis"},
+      {"en": "tomatoes", "es": "tomates", "say": "to-MEI-tous"},
+      {"en": "herbs", "es": "hierbas", "say": "erbs"},
+      {"en": "vegetables", "es": "verduras", "say": "VECH-ta-bols"},
+      {"en": "succulents", "es": "suculentas", "say": "SA-kiu-lents"},
+      {"en": "orchids", "es": "orquídeas", "say": "OR-kids"},
+      {"en": "fruit trees", "es": "árboles frutales", "say": "frut triis"}
+    ]},
+    {"id": "cantgrow", "type": "choice", "ask_es": "¿Qué no logras cultivar?", "options": [
+      {"en": "orchids", "es": "orquídeas", "say": "OR-kids"},
+      {"en": "roses", "es": "rosas", "say": "ROU-sis"},
+      {"en": "tomatoes", "es": "tomates", "say": "to-MEI-tous"},
+      {"en": "vegetables", "es": "verduras", "say": "VECH-ta-bols"},
+      {"en": "fruit trees", "es": "árboles frutales", "say": "frut triis"},
+      {"en": "big plants", "es": "plantas grandes", "say": "big plants"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to plant {wantplant}.", "es": "Quiero plantar {wantplant}.", "say": "ai uant tu plant {wantplant}"},
+    {"id": "p2", "en": "I can grow {grow} at home.", "es": "Puedo cultivar {grow} en casa.", "say": "ai kan grou {grow} at joum"},
+    {"id": "p3", "en": "I can't grow {cantgrow}.", "es": "No puedo cultivar {cantgrow}.", "say": "ai kant grou {cantgrow}"},
+    {"id": "p4", "en": "Do you like plants?", "es": "¿Te gustan las plantas?", "say": "du iu laik plants"},
+    {"id": "p5", "en": "What do you grow?", "es": "¿Qué cultivas?", "say": "uat du iu grou"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero", "say": "ai uant tu", "note_es": "Después va la acción: I want to plant."},
+    {"en": "plant", "es": "plantar", "say": "plant", "note_es": "Plant es la planta, y también plantar."},
+    {"en": "I can", "es": "puedo", "say": "ai kan"},
+    {"en": "at home", "es": "en casa", "say": "at joum"},
+    {"en": "I can't", "es": "no puedo", "say": "ai kant"},
+    {"en": "Do you like", "es": "¿te gusta…?, ¿te gustan…?", "say": "du iu laik"},
+    {"en": "What", "es": "¿qué?", "say": "uat"}
+  ],
+  "tip": {
+    "id": "can",
+    "title_es": "Can y can't van sin to",
+    "text_es": "«Puedo cultivar» es «I can grow» y «No puedo cultivar» es «I can't grow». Después de can o can't la acción va directa: nunca «I can to grow». Con want es distinto y sí lleva to: «I want to plant».",
+    "phrases": ["p2", "p3"]
+  },
+  "sound": {
+    "id": "w",
+    "title_es": "La w de want y What",
+    "text_es": "La w en inglés es una u rápida, pegada a la vocal que sigue. Want se dice «uant» y What se dice «uat», de un solo golpe. No es una v ni una «gu».",
+    "words": [{"en": "want", "say": "uant"}, {"en": "What", "say": "uat"}]
+  },
+  "hunt": [
+    {"en": "plant", "es": "planta, plantar", "say": "plant"},
+    {"en": "at home", "es": "en casa", "say": "at joum"},
+    {"en": "full sun", "es": "a pleno sol", "say": "ful san", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "can", "options": ["can", "like", "plants"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "plant", "options": ["plant", "home", "what"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want to plant?", "es": "¿Qué quieres plantar?", "say": "uat du iu uant tu plant", "answer": "p1", "keywords": ["want", "plant"]},
+    {"id": "q2", "en": "What can you grow?", "es": "¿Qué puedes cultivar?", "say": "uat kan iu grou", "answer": "p2", "keywords": ["can", "grow"]},
+    {"id": "q3", "en": "What can't you grow?", "es": "¿Qué no puedes cultivar?", "say": "uat kant iu grou", "answer": "p3", "keywords": ["can't"]}
+  ],
+  "review": [
+    {"lesson": "gardening-1", "phrase": "p3"},
+    {"lesson": "gardening-2", "phrase": "p1"},
+    {"lesson": "gardening-2", "phrase": "p4"}
+  ]
+}
