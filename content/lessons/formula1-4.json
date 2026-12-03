@@ -31,7 +31,7 @@
       {"en": "Williams", "es": "Williams", "say": "UIL-iams"},
       {"en": "Aston Martin", "es": "Aston Martin", "say": "AS-ton MAR-tin"},
       {"en": "Alpine", "es": "Alpine", "say": "al-PIIN"},
-      {"en": "Haas", "es": "Haas", "say": "jas"}
+      {"en": "Audi", "es": "Audi", "say": "AU-di"}
     ]}
   ],
   "phrases": [
@@ -78,11 +78,11 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "Why do you like Formula 1?", "es": "¿Por qué te gusta la Fórmula 1?", "say": "uai du iu laik FOR-miu-la uan", "answer": "p1", "keywords": ["because", "like"]},
-    {"id": "q2", "en": "What do you really like?", "es": "¿Qué es lo que más te gusta?", "say": "uat du iu RII-li laik", "answer": "p2", "keywords": ["really", "like"]},
+    {"id": "q2", "en": "What do you really like about it?", "es": "¿Qué te gusta mucho de la Fórmula 1?", "say": "uat du iu RII-li laik a-BAUT it", "answer": "p2", "keywords": ["really", "like"]},
     {"id": "q3", "en": "Are the cars fast?", "es": "¿Los autos son rápidos?", "say": "ar de kars fast", "answer": "p4", "keywords": ["cars", "very", "fast"]}
   ],
   "review": [
-    {"lesson": "formula1-2", "phrase": "p3"},
+    {"lesson": "formula1-2", "phrase": "p2"},
     {"lesson": "formula1-3", "phrase": "p1"},
     {"lesson": "formula1-1", "phrase": "p2"}
   ]

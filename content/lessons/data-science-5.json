@@ -77,7 +77,7 @@
   "dialogue": [
     {"id": "q1", "en": "Who do you work with?", "es": "¿Con quién trabajas?", "say": "ju du iu uerk uiz", "answer": "p1", "keywords": ["work", "with"]},
     {"id": "q2", "en": "Who is {mate}?", "es": "¿Quién es {mate}?", "say": "ju is {mate}", "answer": "p2", "keywords": ["my"]},
-    {"id": "q3", "en": "How is {poss} work?", "es": "¿Cómo es su trabajo?", "say": "jau is {poss} uerk", "answer": "p4", "keywords": ["work", "good"]}
+    {"id": "q3", "en": "Is {poss} work good?", "es": "¿Su trabajo es bueno?", "say": "is {poss} uerk gud", "answer": "p4", "keywords": ["work", "good"]}
   ],
   "review": [
     {"lesson": "data-science-4", "phrase": "p1"},

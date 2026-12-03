@@ -38,8 +38,8 @@
   ],
   "phrases": [
     {"id": "p1", "en": "I {often} watch the race.", "es": "{often} veo la carrera.", "say": "ai {often} uach de reis"},
-    {"id": "p2", "en": "I don't watch {skip}.", "es": "No veo {skip}.", "say": "ai dount uach {skip}"},
-    {"id": "p3", "en": "It's {quality}.", "es": "Es {quality}.", "say": "its {quality}"},
+    {"id": "p2", "en": "It's {quality}.", "es": "Es {quality}.", "say": "its {quality}"},
+    {"id": "p3", "en": "I don't watch {skip}.", "es": "No veo {skip}.", "say": "ai dount uach {skip}"},
     {"id": "p4", "en": "I watch the race {spot}.", "es": "Veo la carrera {spot}.", "say": "ai uach de reis {spot}"},
     {"id": "p5", "en": "I watch the race, but not {skip}.", "es": "Veo la carrera, pero no {skip}.", "say": "ai uach de reis bat nat {skip}"}
   ],
@@ -54,7 +54,7 @@
     "id": "dont",
     "title_es": "Para decir que no: don't",
     "text_es": "En español basta con poner «no»: «No veo las entrevistas». En inglés no se dice «I no watch». Antes de la acción va don't: «I don't watch the interviews». El resto de la frase queda igual que cuando dices que sí: «I watch», «I don't watch».",
-    "phrases": ["p2"]
+    "phrases": ["p3"]
   },
   "sound": {
     "id": "r",
@@ -65,19 +65,19 @@
   "hunt": [
     {"en": "qualifying", "es": "la clasificación", "say": "KUA-li-fai-ing"},
     {"en": "practice", "es": "las prácticas libres", "say": "PRAK-tis"},
-    {"en": "box box", "es": "a boxes: llaman al piloto a los pits", "say": "baks baks", "heard": true}
+    {"en": "box box", "es": "¡a boxes!: el piloto debe entrar a pits", "say": "baks baks", "heard": true}
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
-    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "race", "but"]},
+    {"type": "fill_gap", "phrase": "p3", "gap": "don't", "options": ["don't", "race", "but"]},
     {"type": "order_words", "phrase": "p4"},
-    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p2"},
     {"type": "fill_gap", "phrase": "p5", "gap": "but", "options": ["but", "watch", "race"]},
     {"type": "order_words", "phrase": "p1"}
   ],
   "dialogue": [
     {"id": "q1", "en": "Do you always watch the race?", "es": "¿Siempre ves la carrera?", "say": "du iu OL-ueis uach de reis", "answer": "p1", "keywords": ["watch", "race"]},
-    {"id": "q2", "en": "Is it boring?", "es": "¿Es aburrida?", "say": "is it BO-ring", "answer": "p3", "keywords": ["it's"]},
+    {"id": "q2", "en": "Is it boring?", "es": "¿Es aburrida?", "say": "is it BO-ring", "answer": "p2", "keywords": ["it's"]},
     {"id": "q3", "en": "Where do you watch the race?", "es": "¿Dónde ves la carrera?", "say": "uer du iu uach de reis", "answer": "p4", "keywords": ["watch", "race"]}
   ],
   "review": [
