@@ -13,16 +13,21 @@ Current state: static proof of concept (`index.html`). Open it in a browser; sig
 
 ## Status (3 Dec 2026)
 
-Nothing is deployed yet. Next steps, in order:
+Live at https://d1r7cqnu0knji5.cloudfront.net (stack `realopenenglish-site`, account of the game, `us-east-2`,
+separate from every game resource). Page, API, table and secrets are deployed and answer. Google sign-in is
+still off: the two Google parameters in SSM do not exist yet.
 
-1. Deploy to the owner's AWS account (the one that hosts the game; region `us-east-2`), as a separate stack that
-   touches no game resource. `infra/deploy.sh` does it with the AWS CLI; with the AWS connector instead, apply
-   `infra/site.yaml` and then follow the same steps the script lists (secrets in SSM, API code, page, checks).
-   The first real deploy is untested and may need fixes.
-2. Turn on Google sign-in (`docs/google-login.md`).
-3. Pick the public name and domain ("Tu Inglés" is a placeholder; the repo name is not the brand).
-4. Later: a ChatGPT plugin so the spoken class runs inside ChatGPT without copy and paste
+Next steps, in order:
+
+1. Turn on Google sign-in (`docs/google-login.md`). Redirect URI:
+   `https://d1r7cqnu0knji5.cloudfront.net/auth/google/callback`.
+2. Pick the public name and domain ("Tu Inglés" is a placeholder; the repo name is not the brand). Then update
+   `/realopenenglish/public-base-url` and the redirect URI.
+3. Later: a ChatGPT plugin so the spoken class runs inside ChatGPT without copy and paste
    (`reports/Competencia para aprender inglés.md` has the background).
 
-The owner is non-technical-user-facing and often on a phone: do the work, keep instructions to him minimal, and
-talk to him in Spanish.
+Deploying: the first deploy was done through the AWS connector (AWS sign-in from claude.ai, valid 12 hours),
+following the steps of `infra/deploy.sh` by hand; the script itself has not been run. Through the connector,
+binary uploads (the API zip, the page) go to S3 with a presigned URL and the function is updated from S3.
+
+The owner is often on a phone: do the work, keep instructions to him minimal, and talk to him in Spanish.
