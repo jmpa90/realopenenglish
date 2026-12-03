@@ -367,7 +367,10 @@
     return L.buildHandoff(C.handoff, template, info.phrases.map(p => p.en), user.name, info.label, opt);
   }
   function noteLine(c) {
-    if (c.note) { const ok = c.note.ok.length, total = ok + c.note.review.length; return `Tu profe te entendió ${ok} de ${total} frases.`; }
+    if (c.note) {
+      const ok = c.note.ok.length, total = ok + c.note.review.length;
+      return total ? `Tu profe te entendió ${ok} de ${total} frases.` : 'No alcanzaron a ver las frases esta vez.';   // never "0 de 0"
+    }
     if (c.self) { const how = C.handoff.self_report.how.find(h => h.id === c.self.how); return how ? how.last : ''; }
     return '';
   }
@@ -382,7 +385,7 @@
     if (c.note || c.self) {
       const hard = c.self && c.self.hard && info.phrases[c.self.hard - 1];
       return `<div class="card quiet" id="handoffDone"><h3>Tu clase con tu profe</h3>
-        <p>${c.note ? 'Guardé tu nota: tu profe te entendió ' + c.note.ok.length + ' de ' + (c.note.ok.length + c.note.review.length) + ' frases.' : 'Anotado. ' + esc(noteLine(c))}</p>
+        <p>${c.note ? 'Guardé tu nota. ' + esc(noteLine(c)) : 'Anotado. ' + esc(noteLine(c))}</p>
         ${c.note && c.note.comment ? `<p>«${esc(c.note.comment)}»</p>` : ''}${hard ? `<p class="small">La que más te costó: <b>${esc(hard.en)}</b>. Va a volver en tu próximo repaso.</p>` : ''}
         ${c.note && c.note.review.length ? '<p class="small">Las frases por repasar van a volver al comienzo de tu próxima clase.</p>' : ''}${keepsake('chatgpt_note')}</div>`;
     }
@@ -495,9 +498,7 @@
         ${skinButton(plan.fallback, plan.n, 'Empezar · ' + topicLabel(plan.fallback))}</div>`;
     } else {
       h += `<div class="card" id="classCard">${title}<p>Esta clase todavía se está escribiendo. Va a aparecer aquí cuando esté lista.</p>
-        ${plan.ahead ? `<p><b>Mientras tanto, puedes adelantar la clase ${plan.ahead.n}: ${esc(L.SPINE[plan.ahead.n - 1])}.</b></p>
-          <div class="stack">${plan.ahead.skins.map(id => skinButton(id, plan.ahead.n, 'Adelantar · ' + topicLabel(id))).join('')}</div>` : ''}
-        ${plan.others.length ? `<p class="soft" style="margin-top:1rem">${plan.ahead ? 'O' : 'Mientras tanto,'} puedes hacer la clase ${plan.n} con otro tema:</p>
+        ${plan.others.length ? `<p class="soft" style="margin-top:1rem">Mientras tanto, puedes hacer la clase ${plan.n} con otro tema:</p>
           <div class="stack">${plan.others.slice(0, 6).map(id => skinButton(id, plan.n, topicLabel(id), 'btn-ghost')).join('')}</div>` : ''}</div>`;
     }
     const again = L.otraVuelta(user, C.cat, C.index);
