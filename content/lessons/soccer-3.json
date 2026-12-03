@@ -18,7 +18,7 @@
       {"en": "Liverpool", "es": "Liverpool", "say": "LI-ver-pul"},
       {"en": "Inter Miami", "es": "Inter Miami", "say": "IN-ter mai-A-mi"}
     ]},
-    {"id": "able", "type": "choice", "ask_es": "¿Sabes jugar fútbol?", "options": [
+    {"id": "able", "type": "choice", "ask_es": "Elige el comienzo: «… jugar fútbol»", "options": [
       {"en": "can", "es": "sé", "say": "kan"},
       {"en": "can't", "es": "no sé", "say": "kant"}
     ]},
