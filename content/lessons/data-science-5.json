@@ -37,8 +37,8 @@
   "phrases": [
     {"id": "p1", "en": "I work with {mate}.", "es": "Trabajo con {mate}.", "say": "ai uerk uiz {mate}"},
     {"id": "p2", "en": "{pron} my {rel}.", "es": "{pron} es mi {rel}.", "say": "{pron} mai {rel}"},
-    {"id": "p3", "en": "{pron} very {trait}.", "es": "{pron} es muy {trait}.", "say": "{pron} VE-ri {trait}"},
-    {"id": "p4", "en": "{poss} work is great.", "es": "Su trabajo es excelente.", "say": "{poss} uerk is greit"},
+    {"id": "p3", "en": "{pron} {trait}.", "es": "{pron} es {trait}.", "say": "{pron} {trait}"},
+    {"id": "p4", "en": "{poss} work is very good.", "es": "Su trabajo es muy bueno.", "say": "{poss} uerk is VE-ri gud"},
     {"id": "p5", "en": "They're {group}.", "es": "Son {group}.", "say": "der {group}"}
   ],
   "words": [
@@ -46,7 +46,7 @@
     {"en": "She's", "es": "ella es, ella está", "say": "shis", "note_es": "Es la forma corta de She is."},
     {"en": "His", "es": "su (de él)", "say": "jis"},
     {"en": "Her", "es": "su (de ella)", "say": "jer"},
-    {"en": "great", "es": "excelente, muy bueno", "say": "greit"},
+    {"en": "good", "es": "bueno, buena", "say": "gud"},
     {"en": "They're", "es": "ellos son, ellas son", "say": "der", "note_es": "Forma corta de They are. Sirve para hablar de varias personas."}
   ],
   "tip": {
@@ -63,21 +63,21 @@
   },
   "hunt": [
     {"en": "boss", "es": "jefe, jefa", "say": "bos"},
-    {"en": "great", "es": "excelente, muy bueno", "say": "greit"},
+    {"en": "good", "es": "bueno, buena", "say": "gud"},
     {"en": "coworker", "es": "colega, compañero de trabajo", "say": "KOU-uer-ker"}
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
     {"type": "choose_phrase", "phrase": "p2"},
-    {"type": "fill_gap", "phrase": "p3", "gap": "very", "options": ["very", "work", "with"]},
+    {"type": "choose_meaning", "phrase": "p3"},
     {"type": "order_words", "phrase": "p4"},
-    {"type": "choose_meaning", "phrase": "p5"},
-    {"type": "fill_gap", "phrase": "p4", "gap": "great", "options": ["great", "with", "very"]}
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "good", "options": ["good", "with", "very"]}
   ],
   "dialogue": [
     {"id": "q1", "en": "Who do you work with?", "es": "¿Con quién trabajas?", "say": "ju du iu uerk uiz", "answer": "p1", "keywords": ["work", "with"]},
     {"id": "q2", "en": "Who is {mate}?", "es": "¿Quién es {mate}?", "say": "ju is {mate}", "answer": "p2", "keywords": ["my"]},
-    {"id": "q3", "en": "What's {mate} like?", "es": "¿Cómo es {mate}?", "say": "uats {mate} laik", "answer": "p3", "keywords": ["very"]}
+    {"id": "q3", "en": "How is {poss} work?", "es": "¿Cómo es su trabajo?", "say": "jau is {poss} uerk", "answer": "p4", "keywords": ["work", "good"]}
   ],
   "review": [
     {"lesson": "data-science-4", "phrase": "p1"},

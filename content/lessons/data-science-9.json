@@ -51,7 +51,7 @@
   "words": [
     {"en": "made", "es": "hice", "say": "meid", "note_es": "Es el pasado de make, «hacer»."},
     {"en": "wrote", "es": "escribí", "say": "rout", "note_es": "Es el pasado de write, «escribir»."},
-    {"en": "cleaned", "es": "limpié", "say": "kliind", "note_es": "Es el pasado de clean, «limpiar»."},
+    {"en": "cleaned the data", "es": "limpié los datos", "say": "kliind de DEI-ta", "note_es": "Cleaned es el pasado de clean, «limpiar»."},
     {"en": "We had", "es": "tuvimos", "say": "ui jad", "note_es": "We es «nosotros». Had es el pasado de have, «tener»."},
     {"en": "meetings", "es": "reuniones", "say": "MII-tings"},
     {"en": "fixed", "es": "arreglé", "say": "fikst", "note_es": "Es el pasado de fix, «arreglar»."}

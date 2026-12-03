@@ -46,7 +46,7 @@
   "phrases": [
     {"id": "p1", "en": "I have a meeting {meetday}.", "es": "Tengo reunión {meetday}.", "say": "ai jav a MII-ting {meetday}"},
     {"id": "p2", "en": "There are {teamsize} people on my team.", "es": "En mi equipo hay {teamsize} personas.", "say": "der ar {teamsize} PII-pol on mai tiim"},
-    {"id": "p3", "en": "It's {time}.", "es": "Es {time}.", "say": "its {time}"},
+    {"id": "p3", "en": "My meeting is {time}.", "es": "Mi reunión es {time}.", "say": "mai MII-ting is {time}"},
     {"id": "p4", "en": "I work {place} most days.", "es": "La mayoría de los días trabajo {place}.", "say": "ai uerk {place} moust deis"},
     {"id": "p5", "en": "When is the meeting?", "es": "¿Cuándo es la reunión?", "say": "uen is de MII-ting"}
   ],
@@ -85,9 +85,9 @@
     {"type": "order_words", "phrase": "p2"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "When is your meeting?", "es": "¿Cuándo es tu reunión?", "say": "uen is ior MII-ting", "answer": "p1", "keywords": ["have", "meeting"]},
-    {"id": "q2", "en": "How many people are on your team?", "es": "¿Cuántas personas hay en tu equipo?", "say": "jau ME-ni PII-pol ar on ior tiim", "answer": "p2", "keywords": ["people", "team"]},
-    {"id": "q3", "en": "Where do you work?", "es": "¿Dónde trabajas?", "say": "uer du iu uerk", "answer": "p4", "keywords": ["work", "days"]}
+    {"id": "q1", "en": "When do you have a meeting?", "es": "¿Cuándo tienes reunión?", "say": "uen du iu jav a MII-ting", "answer": "p1", "keywords": ["have", "meeting"]},
+    {"id": "q2", "en": "What time is your meeting?", "es": "¿A qué hora es tu reunión?", "say": "uat taim is ior MII-ting", "answer": "p3", "keywords": ["meeting"]},
+    {"id": "q3", "en": "How many people are on your team?", "es": "¿Cuántas personas hay en tu equipo?", "say": "jau ME-ni PII-pol ar on ior tiim", "answer": "p2", "keywords": ["people", "team"]}
   ],
   "review": [
     {"lesson": "data-science-5", "phrase": "p2"},
