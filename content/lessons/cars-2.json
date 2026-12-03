@@ -1,0 +1,90 @@
+{
+  "format": 2,
+  "id": "cars-2",
+  "topic": "cars",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo es mi auto o mi moto",
+  "goal_es": "Vas a poder decir qué auto o moto te encanta, cómo es, si le haces arreglos, y que no te gusta el tráfico.",
+  "slots": [
+    {"id": "ride", "type": "choice", "ask_es": "¿De qué auto o moto quieres hablar?", "options": [
+      {"en": "my car", "es": "mi auto", "say": "mai kar"},
+      {"en": "my motorcycle", "es": "mi moto", "say": "mai MOU-ter-sai-kol"},
+      {"en": "my truck", "es": "mi camioneta", "say": "mai trak"},
+      {"en": "the family car", "es": "el auto de la familia", "say": "de FA-mi-li kar"},
+      {"en": "my work truck", "es": "la camioneta del trabajo", "say": "mai uerk trak"},
+      {"en": "my dream car", "es": "el auto de mis sueños", "say": "mai driim kar"}
+    ]},
+    {"id": "quality", "type": "choice", "ask_es": "¿Cómo es ese auto o esa moto?", "options": [
+      {"en": "fast", "es": "rápido/a", "say": "fast"},
+      {"en": "new", "es": "nuevo/a", "say": "nu"},
+      {"en": "old", "es": "viejo/a", "say": "ould"},
+      {"en": "big", "es": "grande", "say": "big"},
+      {"en": "small", "es": "pequeño/a", "say": "smol"},
+      {"en": "comfortable", "es": "cómodo/a", "say": "KAMF-ter-bol"}
+    ]},
+    {"id": "often", "type": "choice", "ask_es": "¿Le haces arreglos tú?", "options": [
+      {"en": "always", "es": "siempre", "say": "OL-ueis"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+      {"en": "never", "es": "nunca", "say": "NE-ver"}
+    ]},
+    {"id": "flaw", "type": "choice", "ask_es": "¿Qué es lo malo que tiene?", "options": [
+      {"en": "old", "es": "viejo/a", "say": "ould"},
+      {"en": "small", "es": "pequeño/a", "say": "smol"},
+      {"en": "slow", "es": "lento/a", "say": "slou"},
+      {"en": "loud", "es": "ruidoso/a", "say": "laud"},
+      {"en": "expensive", "es": "caro/a", "say": "ik-SPEN-siv"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I love {ride}.", "es": "Me encanta {ride}.", "say": "ai lav {ride}"},
+    {"id": "p2", "en": "It's {quality}.", "es": "Es {quality}.", "say": "its {quality}"},
+    {"id": "p3", "en": "I {often} fix it.", "es": "{often} le hago arreglos.", "say": "ai {often} fiks it"},
+    {"id": "p4", "en": "I don't like traffic.", "es": "No me gusta el tráfico.", "say": "ai dount laik TRA-fik"},
+    {"id": "p5", "en": "It's {flaw}, but I love it.", "es": "Es {flaw}, pero me encanta.", "say": "its {flaw} bat ai lav it"}
+  ],
+  "words": [
+    {"en": "I love", "es": "me encanta", "say": "ai lav", "note_es": "Es más fuerte que I like."},
+    {"en": "It's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de It is. Se usa para hablar de una cosa."},
+    {"en": "fix", "es": "arreglar", "say": "fiks"},
+    {"en": "it", "es": "lo, la (una cosa)", "say": "it", "note_es": "Va después de la acción: I fix it, I love it."},
+    {"en": "I don't", "es": "yo no…", "say": "ai dount", "note_es": "Es la forma corta de I do not. Va antes de la acción."},
+    {"en": "traffic", "es": "tráfico", "say": "TRA-fik"},
+    {"en": "but", "es": "pero", "say": "bat"}
+  ],
+  "tip": {
+    "id": "its",
+    "title_es": "It's no se puede omitir",
+    "text_es": "En español decimos «Es rápido» y listo. En inglés la frase tiene que decir de qué hablas: para una cosa se usa It, casi siempre pegado a is: It's. «It's fast», «It's old». Decir solo «Is fast» es un error muy común y suena incompleto.",
+    "phrases": ["p2", "p5"]
+  },
+  "sound": {
+    "id": "v",
+    "title_es": "La v de love",
+    "text_es": "En español la v y la b suenan igual. En inglés la v se dice con los dientes de arriba tocando el labio de abajo, dejando salir el aire, como una f con voz. Love termina con ese sonido: «lav». No cierres los dos labios como en una b.",
+    "words": [{"en": "love", "say": "lav"}, {"en": "expensive", "say": "ik-SPEN-siv"}]
+  },
+  "hunt": [
+    {"en": "fast", "es": "rápido", "say": "fast"},
+    {"en": "I love it", "es": "me encanta", "say": "ai lav it"},
+    {"en": "brand new", "es": "nuevo, recién comprado", "say": "brand nu", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "fix", "options": ["fix", "traffic", "but"]},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "don't", "options": ["don't", "it's", "but"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you love?", "es": "¿Qué te encanta?", "say": "uat du iu lav", "answer": "p1", "keywords": ["love"]},
+    {"id": "q2", "en": "Is it fast?", "es": "¿Es rápido?", "say": "is it fast", "answer": "p2", "keywords": ["it's"]},
+    {"id": "q3", "en": "Do you fix it?", "es": "¿Le haces arreglos?", "say": "du iu fiks it", "answer": "p3", "keywords": ["fix"]}
+  ],
+  "review": [
+    {"lesson": "cars-1", "phrase": "p1"},
+    {"lesson": "cars-1", "phrase": "p2"}
+  ]
+}
