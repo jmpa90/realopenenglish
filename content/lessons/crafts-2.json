@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "crafts-2",
+  "topic": "crafts",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Siempre tengo un proyecto",
+  "goal_es": "Vas a poder decir que siempre tienes un proyecto, qué no haces, cómo es para ti y que no es perfecto, pero te encanta.",
+  "slots": [
+    {"id": "nomake", "type": "choice", "ask_es": "¿Qué NO haces?", "options": [
+      {"en": "clothes", "es": "ropa", "say": "klous"},
+      {"en": "toys", "es": "juguetes", "say": "tois"},
+      {"en": "jewelry", "es": "joyas", "say": "YU-el-ri"},
+      {"en": "furniture", "es": "muebles", "say": "FER-ni-cher"},
+      {"en": "paintings", "es": "cuadros", "say": "PEIN-tings"},
+      {"en": "blankets", "es": "mantas", "say": "BLAN-kets"}
+    ]},
+    {"id": "cfeel", "type": "choice", "ask_es": "¿Cómo es para ti hacer cosas a mano?", "options": [
+      {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"},
+      {"en": "fun", "es": "divertido", "say": "fan"},
+      {"en": "easy", "es": "fácil", "say": "II-si"},
+      {"en": "slow", "es": "lento", "say": "slou"},
+      {"en": "hard", "es": "difícil", "say": "jard"}
+    ]},
+    {"id": "often", "type": "choice", "ask_es": "¿Tienes tiempo para hacer cosas?", "options": [
+      {"en": "always", "es": "siempre", "say": "OL-ueis"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+      {"en": "never", "es": "nunca", "say": "NE-ver"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I always have a project.", "es": "Siempre tengo un proyecto.", "say": "ai OL-ueis jav a PRA-yekt"},
+    {"id": "p2", "en": "I don't make {nomake}.", "es": "No hago {nomake}.", "say": "ai dount meik {nomake}"},
+    {"id": "p3", "en": "It's {cfeel}.", "es": "Es {cfeel}.", "say": "its {cfeel}"},
+    {"id": "p4", "en": "I {often} have time to make things.", "es": "{often} tengo tiempo para hacer cosas.", "say": "ai {often} jav taim tu meik zings"},
+    {"id": "p5", "en": "It's not perfect, but I love it.", "es": "No es perfecto, pero me encanta.", "say": "its nat PER-fekt bat ai lav it"}
+  ],
+  "words": [
+    {"en": "I always have", "es": "siempre tengo", "say": "ai OL-ueis jav", "note_es": "Always va entre I y la acción."},
+    {"en": "a project", "es": "un proyecto", "say": "a PRA-yekt"},
+    {"en": "I don't", "es": "yo no", "say": "ai dount", "note_es": "Va antes de la acción: I don't make."},
+    {"en": "It's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de It is."},
+    {"en": "time", "es": "tiempo", "say": "taim"},
+    {"en": "not perfect", "es": "no perfecto", "say": "nat PER-fekt"},
+    {"en": "but", "es": "pero", "say": "bat"},
+    {"en": "I love it", "es": "me encanta", "say": "ai lav it"}
+  ],
+  "tip": {
+    "id": "frequency",
+    "title_es": "Always va antes de la acción",
+    "text_es": "Always (siempre), sometimes (a veces) y never (nunca) van entre I y la acción: «I always have a project», «I never have time». En español «siempre» puede ir en varios lugares; en inglés su lugar es ese.",
+    "phrases": ["p1", "p4"]
+  },
+  "sound": {
+    "id": "silent-e",
+    "title_es": "La e final de make no suena",
+    "text_es": "Make, time y have terminan en una e que se escribe pero no se dice. Make es «meik», no «ma-ke». Time es «taim», no «ti-me». Termina la palabra en la consonante y corta ahí.",
+    "words": [{"en": "make", "say": "meik"}, {"en": "time", "say": "taim"}, {"en": "have", "say": "jav"}]
+  },
+  "hunt": [
+    {"en": "project", "es": "proyecto", "say": "PRA-yekt"},
+    {"en": "time", "es": "tiempo", "say": "taim"},
+    {"en": "DIY", "es": "hazlo tú mismo", "say": "di-ai-UAI", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "project", "time"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "but", "options": ["but", "not", "time"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you have a project now?", "es": "¿Tienes un proyecto ahora?", "say": "du iu jav a PRA-yekt nau", "answer": "p1", "keywords": ["project"]},
+    {"id": "q2", "en": "What don't you make?", "es": "¿Qué no haces?", "say": "uat dount iu meik", "answer": "p2", "keywords": ["don't", "make"]},
+    {"id": "q3", "en": "Is it perfect?", "es": "¿Es perfecto?", "say": "is it PER-fekt", "answer": "p5", "keywords": ["perfect", "love"]}
+  ],
+  "review": [
+    {"lesson": "crafts-1", "phrase": "p1"},
+    {"lesson": "crafts-1", "phrase": "p3"}
+  ]
+}

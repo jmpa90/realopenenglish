@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "id": "crafts-1",
+  "topic": "crafts",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hago con mis manos",
+  "goal_es": "Vas a poder decir en inglés que te gusta hacer cosas, qué técnica usas, qué haces, para quién y cuándo.",
+  "slots": [
+    {"id": "craft", "type": "choice", "ask_es": "¿Qué haces con tus manos?", "options": [
+      {"en": "knit", "es": "tejo", "say": "nit"},
+      {"en": "crochet", "es": "tejo a crochet", "say": "krou-SHEI"},
+      {"en": "sew", "es": "coso", "say": "sou"},
+      {"en": "embroider", "es": "bordo", "say": "im-BROI-der"},
+      {"en": "paint", "es": "pinto", "say": "peint"},
+      {"en": "draw", "es": "dibujo", "say": "dro"},
+      {"en": "make pottery", "es": "hago cerámica", "say": "meik PA-te-ri"},
+      {"en": "work with wood", "es": "trabajo con madera", "say": "uerk uiz uud"}
+    ]},
+    {"id": "make", "type": "choice", "ask_es": "¿Qué haces más?", "options": [
+      {"en": "scarves", "es": "bufandas", "say": "skarvs"},
+      {"en": "blankets", "es": "mantas", "say": "BLAN-kets"},
+      {"en": "clothes", "es": "ropa", "say": "klous"},
+      {"en": "toys", "es": "juguetes", "say": "tois"},
+      {"en": "paintings", "es": "cuadros", "say": "PEIN-tings"},
+      {"en": "jewelry", "es": "joyas", "say": "YU-el-ri"},
+      {"en": "furniture", "es": "muebles", "say": "FER-ni-cher"},
+      {"en": "gifts", "es": "regalos", "say": "guifts"}
+    ]},
+    {"id": "forwho", "type": "choice", "ask_es": "¿Para quién haces cosas?", "options": [
+      {"en": "my family", "es": "mi familia", "say": "mai FA-mi-li"},
+      {"en": "my friends", "es": "mis amigos", "say": "mai frends"},
+      {"en": "my kids", "es": "mis hijos", "say": "mai kids"},
+      {"en": "my grandkids", "es": "mis nietos", "say": "mai GRAN-kids"},
+      {"en": "myself", "es": "mí", "say": "mai-SELF"},
+      {"en": "my home", "es": "mi casa", "say": "mai joum"}
+    ]},
+    {"id": "craftwhen", "type": "choice", "ask_es": "¿Cuándo trabajas con tus manos?", "options": [
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "after lunch", "es": "después de almuerzo", "say": "AF-ter lanch"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like to make things.", "es": "Me gusta hacer cosas.", "say": "ai laik tu meik zings"},
+    {"id": "p2", "en": "I {craft}.", "es": "{craft}.", "say": "ai {craft}"},
+    {"id": "p3", "en": "I make {make}.", "es": "Hago {make}.", "say": "ai meik {make}"},
+    {"id": "p4", "en": "I make things for {forwho}.", "es": "Hago cosas para {forwho}.", "say": "ai meik zings for {forwho}"},
+    {"id": "p5", "en": "I work with my hands {craftwhen}.", "es": "Trabajo con las manos {craftwhen}.", "say": "ai uerk uiz mai jands {craftwhen}"}
+  ],
+  "words": [
+    {"en": "I like to", "es": "me gusta", "say": "ai laik tu", "note_es": "Después va la acción: I like to make, I like to paint."},
+    {"en": "make", "es": "hacer, crear", "say": "meik", "note_es": "Make es hacer algo que antes no existía: una bufanda, un cuadro."},
+    {"en": "things", "es": "cosas", "say": "zings"},
+    {"en": "for", "es": "para", "say": "for"},
+    {"en": "I work", "es": "trabajo", "say": "ai uerk"},
+    {"en": "with", "es": "con", "say": "uiz"},
+    {"en": "my hands", "es": "mis manos", "say": "mai jands"}
+  ],
+  "tip": {
+    "id": "i-like",
+    "title_es": "I like: la persona va primero",
+    "text_es": "En español decimos «Me gusta hacer cosas»: lo que gusta va al centro. En inglés es más directo: primero la persona, I, y después like: «I like to make things». No hay «me»: nunca se dice «Me like».",
+    "phrases": ["p1"]
+  },
+  "sound": {
+    "id": "th-z",
+    "title_es": "La th de things y with",
+    "text_es": "Para esta th, pon la punta de la lengua entre los dientes y sopla suave, como la z que se dice en España. Things suena «zings» y with suena «uiz». No es una s ni una t.",
+    "words": [{"en": "things", "say": "zings"}, {"en": "with", "say": "uiz"}]
+  },
+  "hunt": [
+    {"en": "make", "es": "hacer, crear", "say": "meik"},
+    {"en": "things", "es": "cosas", "say": "zings"},
+    {"en": "handmade", "es": "hecho a mano", "say": "jand-MEID", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "make", "options": ["make", "hands", "for"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "like", "options": ["like", "hands", "for"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you like to make things?", "es": "¿Te gusta hacer cosas?", "say": "du iu laik tu meik zings", "answer": "p1", "keywords": ["like", "make"]},
+    {"id": "q2", "en": "What do you make?", "es": "¿Qué haces?", "say": "uat du iu meik", "answer": "p3", "keywords": ["make"]},
+    {"id": "q3", "en": "Who do you make things for?", "es": "¿Para quién haces cosas?", "say": "ju du iu meik zings for", "answer": "p4", "keywords": ["make", "for"]}
+  ]
+}

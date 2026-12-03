@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "pets-5",
+  "topic": "pets",
+  "lesson": 5,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Así es mi mascota",
+  "goal_es": "Vas a poder presentar a tu mascota por su nombre: qué es para ti, cómo es, cuál es su lugar favorito y si está feliz en casa.",
+  "slots": [
+    {"id": "petname", "type": "name", "ask_es": "¿Cómo se llama tu gato o tu mascota?", "placeholder_es": "Escribe su nombre", "max": 18},
+    {"id": "trait", "type": "choice", "ask_es": "¿Cómo es tu mascota?", "options": [
+      {"en": "funny", "es": "divertido/a", "say": "FA-ni"},
+      {"en": "sweet", "es": "cariñoso/a", "say": "suiit"},
+      {"en": "smart", "es": "inteligente", "say": "smart"},
+      {"en": "quiet", "es": "tranquilo/a", "say": "KUAI-et"},
+      {"en": "lazy", "es": "flojo/a", "say": "LEI-si"},
+      {"en": "shy", "es": "tímido/a", "say": "shai"},
+      {"en": "naughty", "es": "travieso/a", "say": "NO-ti"},
+      {"en": "cute", "es": "tierno/a", "say": "kiut"}
+    ]},
+    {"id": "spot", "type": "choice", "ask_es": "¿Cuál es su lugar favorito?", "options": [
+      {"en": "my bed", "es": "mi cama", "say": "mai bed"},
+      {"en": "the couch", "es": "el sofá", "say": "de kauch"},
+      {"en": "the window", "es": "la ventana", "say": "de UIN-dou"},
+      {"en": "a box", "es": "una caja", "say": "a baks"},
+      {"en": "the kitchen", "es": "la cocina", "say": "de KI-chen"},
+      {"en": "the yard", "es": "el patio", "say": "de iard"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{petname} is part of my family.", "es": "{petname} es parte de mi familia.", "say": "{petname} is part ov mai FA-mi-li"},
+    {"id": "p2", "en": "{pron} {trait}.", "es": "{pron} es {trait}.", "say": "{pron} {trait}"},
+    {"id": "p3", "en": "{petname} can sleep all day.", "es": "{petname} puede dormir todo el día.", "say": "{petname} kan sliip ol dei"},
+    {"id": "p4", "en": "{poss} favorite place is {spot}.", "es": "Su lugar favorito es {spot}.", "say": "{poss} FEI-vrit pleis is {spot}"},
+    {"id": "p5", "en": "{pron} happy at home.", "es": "{pron} está feliz en casa.", "say": "{pron} JA-pi at joum"}
+  ],
+  "words": [
+    {"en": "part of", "es": "parte de", "say": "part ov"},
+    {"en": "family", "es": "familia", "say": "FA-mi-li"},
+    {"en": "He's", "es": "él es, él está", "say": "jis", "note_es": "Forma corta de He is. Se usa si tu mascota es macho."},
+    {"en": "She's", "es": "ella es, ella está", "say": "shis", "note_es": "Forma corta de She is. Se usa si tu mascota es hembra."},
+    {"en": "sleep all day", "es": "dormir todo el día", "say": "sliip ol dei", "note_es": "Después de can la acción va igual que con I: can sleep."},
+    {"en": "His", "es": "su (de él)", "say": "jis"},
+    {"en": "Her", "es": "su (de ella)", "say": "jer"},
+    {"en": "favorite place", "es": "lugar favorito", "say": "FEI-vrit pleis", "note_es": "Primero favorite y después place, al revés que en español."}
+  ],
+  "tip": {
+    "id": "he-she",
+    "title_es": "He's para él, She's para ella",
+    "text_es": "En español decimos «Es divertida» y no hace falta más. En inglés siempre se dice quién: He's si tu mascota es macho, She's si es hembra. La terminación 's es la forma corta de is, que sirve para «es» y para «está»: «She's funny», «She's happy at home».",
+    "phrases": ["p2", "p5"]
+  },
+  "sound": {
+    "id": "sh",
+    "title_es": "La sh de She's",
+    "text_es": "Es el sonido con que se pide silencio: «shhh». She's suena «shis». No es la ch de «chao»: la lengua no golpea, el aire sale suave y largo.",
+    "words": [{"en": "She's", "say": "shis"}]
+  },
+  "hunt": [
+    {"en": "family", "es": "familia", "say": "FA-mi-li"},
+    {"en": "cute", "es": "tierno, lindo", "say": "kiut"},
+    {"en": "good boy", "es": "¡muy bien!, dicho a una mascota", "say": "gud boi", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "can", "options": ["can", "part", "place"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Who is {petname}?", "es": "¿Quién es {petname}?", "say": "ju is {petname}", "answer": "p1", "keywords": ["family", "part"]},
+    {"id": "q2", "en": "What can {petname} do?", "es": "¿Qué puede hacer {petname}?", "say": "uat kan {petname} du", "answer": "p3", "keywords": ["can"]},
+    {"id": "q3", "en": "Is {petname} happy?", "es": "¿{petname} está feliz?", "say": "is {petname} JA-pi", "answer": "p5", "keywords": ["happy", "home"]}
+  ],
+  "review": [
+    {"lesson": "pets-1", "phrase": "p3"},
+    {"lesson": "pets-4", "phrase": "p1"}
+  ]
+}

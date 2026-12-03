@@ -1,0 +1,76 @@
+{
+  "format": 2,
+  "id": "pets-10",
+  "topic": "pets",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Le diste comida al gato?",
+  "goal_es": "Vas a poder preguntar y responder sobre lo que ya pasó: si alguien le dio comida a tu mascota, si la vio, y lo que tú no hiciste.",
+  "slots": [
+    {"id": "petname", "type": "name", "ask_es": "¿Cómo se llama tu gato o tu mascota?", "placeholder_es": "Escribe su nombre", "max": 18},
+    {"id": "didnt", "type": "choice", "ask_es": "¿Qué NO hiciste ayer?", "options": [
+      {"en": "go out", "es": "salí", "say": "gou aut"},
+      {"en": "cook", "es": "cociné", "say": "kuk"},
+      {"en": "clean the house", "es": "limpié la casa", "say": "kliin de jaus"},
+      {"en": "buy food", "es": "compré comida", "say": "bai fud"},
+      {"en": "take photos", "es": "tomé fotos", "say": "teik FOU-tous"},
+      {"en": "watch TV", "es": "vi televisión", "say": "uach ti-VII"}
+    ]},
+    {"id": "novet", "type": "choice", "ask_es": "¿Cuándo NO fuiste al veterinario?", "options": [
+      {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+      {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
+      {"en": "last month", "es": "el mes pasado", "say": "last manz"},
+      {"en": "this year", "es": "este año", "say": "dis iir"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Did you feed {petname}?", "es": "¿Le diste comida a {petname}?", "say": "did iu fiid {petname}"},
+    {"id": "p2", "en": "I fed {petname} this morning.", "es": "Le di comida a {petname} hoy en la mañana.", "say": "ai fed {petname} dis MOR-ning"},
+    {"id": "p3", "en": "I didn't {didnt} yesterday.", "es": "Ayer no {didnt}.", "say": "ai DI-dent {didnt} IES-ter-dei"},
+    {"id": "p4", "en": "Did you see {petname}?", "es": "¿Viste a {petname}?", "say": "did iu sii {petname}"},
+    {"id": "p5", "en": "I didn't go to the vet {novet}.", "es": "No fui al veterinario {novet}.", "say": "ai DI-dent gou tu de vet {novet}"}
+  ],
+  "words": [
+    {"en": "Did you", "es": "¿tú…?, en pasado", "say": "did iu", "note_es": "Así empieza una pregunta sobre algo que ya pasó."},
+    {"en": "I fed", "es": "le di comida", "say": "ai fed", "note_es": "Es el pasado de feed."},
+    {"en": "this morning", "es": "hoy en la mañana", "say": "dis MOR-ning"},
+    {"en": "I didn't", "es": "yo no…, en pasado", "say": "ai DI-dent", "note_es": "Es don't en pasado. Después va la acción en su forma simple."},
+    {"en": "see", "es": "ver", "say": "sii"},
+    {"en": "go to", "es": "ir a", "say": "gou tu"}
+  ],
+  "tip": {
+    "id": "did-question",
+    "title_es": "Did you: preguntar por lo que ya pasó",
+    "text_es": "Para preguntar por algo que ya pasó, la pregunta empieza con Did you y la acción vuelve a su forma simple: «Did you feed», nunca «Did you fed». Did ya dice que es pasado. Al responder sí se usa el pasado: «I fed».",
+    "phrases": ["p1", "p2"]
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La d y la t del final se dicen",
+    "text_es": "En español casi no terminamos palabras en d o en t, y tendemos a no decirlas. En inglés hay que decirlas, cortas y claras: did y fed terminan en d, didn't termina en t.",
+    "words": [{"en": "did", "say": "did"}, {"en": "fed", "say": "fed"}, {"en": "didn't", "say": "DI-dent"}]
+  },
+  "hunt": [
+    {"en": "this morning", "es": "hoy en la mañana", "say": "dis MOR-ning"},
+    {"en": "see", "es": "ver", "say": "sii"},
+    {"en": "dinner time", "es": "la hora de la comida", "say": "DI-ner taim", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "fed", "options": ["fed", "did", "vet"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "didn't", "options": ["didn't", "morning", "see"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Did you feed {petname}?", "es": "¿Le diste comida a {petname}?", "say": "did iu fiid {petname}", "answer": "p2", "keywords": ["fed"]},
+    {"id": "q2", "en": "What didn't you do yesterday?", "es": "¿Qué no hiciste ayer?", "say": "uat DI-dent iu du IES-ter-dei", "answer": "p3", "keywords": ["didn't"]},
+    {"id": "q3", "en": "Did you go to the vet?", "es": "¿Fuiste al veterinario?", "say": "did iu gou tu de vet", "answer": "p5", "keywords": ["didn't", "vet"]}
+  ],
+  "review": [
+    {"lesson": "pets-9", "phrase": "p2"},
+    {"lesson": "pets-9", "phrase": "p3"}
+  ]
+}

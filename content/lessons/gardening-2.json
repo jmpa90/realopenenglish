@@ -1,0 +1,88 @@
+{
+  "format": 2,
+  "id": "gardening-2",
+  "topic": "gardening",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo cuido mis plantas",
+  "goal_es": "Vas a poder decir que cuidas tus plantas todos los días, qué no cultivas, cómo es para ti y cómo están tus plantas.",
+  "slots": [
+    {"id": "nogrow", "type": "choice", "ask_es": "¿Qué NO cultivas?", "options": [
+      {"en": "roses", "es": "rosas", "say": "ROU-sis"},
+      {"en": "orchids", "es": "orquídeas", "say": "OR-kids"},
+      {"en": "tomatoes", "es": "tomates", "say": "to-MEI-tous"},
+      {"en": "vegetables", "es": "verduras", "say": "VECH-ta-bols"},
+      {"en": "herbs", "es": "hierbas", "say": "erbs"},
+      {"en": "fruit trees", "es": "árboles frutales", "say": "frut triis"}
+    ]},
+    {"id": "gfeel", "type": "choice", "ask_es": "¿Cómo es para ti cuidar plantas?", "options": [
+      {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"},
+      {"en": "fun", "es": "divertido", "say": "fan"},
+      {"en": "easy", "es": "fácil", "say": "II-si"},
+      {"en": "slow", "es": "lento", "say": "slou"},
+      {"en": "hard", "es": "difícil", "say": "jard"}
+    ]},
+    {"id": "plantsare", "type": "choice", "ask_es": "¿Cómo están tus plantas hoy?", "options": [
+      {"en": "beautiful", "es": "lindas", "say": "BIU-ti-ful"},
+      {"en": "big", "es": "grandes", "say": "big"},
+      {"en": "green", "es": "verdes", "say": "griin"},
+      {"en": "healthy", "es": "sanas", "say": "JEL-zi"},
+      {"en": "happy", "es": "felices", "say": "JA-pi"}
+    ]},
+    {"id": "often", "type": "choice", "ask_es": "¿Les hablas a tus plantas?", "options": [
+      {"en": "always", "es": "siempre", "say": "OL-ueis"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+      {"en": "never", "es": "nunca", "say": "NE-ver"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I take care of my plants every day.", "es": "Cuido mis plantas todos los días.", "say": "ai teik ker ov mai plants EV-ri dei"},
+    {"id": "p2", "en": "I don't grow {nogrow}.", "es": "No cultivo {nogrow}.", "say": "ai dount grou {nogrow}"},
+    {"id": "p3", "en": "It's {gfeel}.", "es": "Es {gfeel}.", "say": "its {gfeel}"},
+    {"id": "p4", "en": "My plants are {plantsare}.", "es": "Mis plantas están {plantsare}.", "say": "mai plants ar {plantsare}"},
+    {"id": "p5", "en": "I {often} talk to my plants.", "es": "{often} les hablo a mis plantas.", "say": "ai {often} tok tu mai plants"}
+  ],
+  "words": [
+    {"en": "take care of", "es": "cuidar", "say": "teik ker ov", "note_es": "Se aprende como un bloque: I take care of my plants."},
+    {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+    {"en": "I don't", "es": "yo no", "say": "ai dount", "note_es": "Va antes de la acción: I don't grow."},
+    {"en": "It's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de It is."},
+    {"en": "are", "es": "son, están", "say": "ar", "note_es": "Para varias cosas: My plants are…"},
+    {"en": "talk to", "es": "hablarle a", "say": "tok tu", "note_es": "La l de talk no se dice."}
+  ],
+  "tip": {
+    "id": "plural-s",
+    "title_es": "Plants lleva s; beautiful no",
+    "text_es": "Para hablar de varias cosas, en inglés se agrega una s a la cosa: plant pasa a plants. Pero la palabra que dice cómo son no cambia: «My plants are beautiful», nunca «beautifuls». En español cambian las dos: «plantas lindas».",
+    "phrases": ["p4"]
+  },
+  "sound": {
+    "id": "a-ei",
+    "title_es": "La a de take suena «ei»",
+    "text_es": "En muchas palabras la letra a se dice «ei»: take es «teik» y day es «dei». No es la a abierta del español. Y la e final de take no suena.",
+    "words": [{"en": "take", "say": "teik"}, {"en": "day", "say": "dei"}]
+  },
+  "hunt": [
+    {"en": "take care", "es": "cuidar", "say": "teik ker"},
+    {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+    {"en": "green thumb", "es": "buena mano para las plantas", "say": "griin zam", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "are", "care"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "care", "options": ["care", "talk", "grow"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do every day?", "es": "¿Qué haces todos los días?", "say": "uat du iu du EV-ri dei", "answer": "p1", "keywords": ["care", "plants"]},
+    {"id": "q2", "en": "What don't you grow?", "es": "¿Qué no cultivas?", "say": "uat dount iu grou", "answer": "p2", "keywords": ["don't", "grow"]},
+    {"id": "q3", "en": "Do you talk to your plants?", "es": "¿Les hablas a tus plantas?", "say": "du iu tok tu ior plants", "answer": "p5", "keywords": ["talk"]}
+  ],
+  "review": [
+    {"lesson": "gardening-1", "phrase": "p1"},
+    {"lesson": "gardening-1", "phrase": "p3"}
+  ]
+}

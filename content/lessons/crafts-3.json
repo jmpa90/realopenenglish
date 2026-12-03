@@ -1,0 +1,81 @@
+{
+  "format": 2,
+  "id": "crafts-3",
+  "topic": "crafts",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Te puedo enseñar",
+  "goal_es": "Vas a poder decir qué quieres hacer, que puedes enseñarle a alguien y qué no sabes hacer todavía, y preguntarle a otra persona.",
+  "slots": [
+    {"id": "wantmake", "type": "choice", "ask_es": "¿Qué quieres hacer con tus manos?", "options": [
+      {"en": "a sweater", "es": "un suéter", "say": "a SUE-ter"},
+      {"en": "a blanket", "es": "una manta", "say": "a BLAN-ket"},
+      {"en": "a dress", "es": "un vestido", "say": "a dres"},
+      {"en": "a bag", "es": "un bolso", "say": "a bag"},
+      {"en": "a table", "es": "una mesa", "say": "a TEI-bol"},
+      {"en": "a big painting", "es": "un cuadro grande", "say": "a big PEIN-ting"},
+      {"en": "a gift", "es": "un regalo", "say": "a guift"}
+    ]},
+    {"id": "cantdo", "type": "choice", "ask_es": "¿Qué no sabes hacer todavía?", "options": [
+      {"en": "knit", "es": "tejer", "say": "nit"},
+      {"en": "crochet", "es": "tejer a crochet", "say": "krou-SHEI"},
+      {"en": "sew", "es": "coser", "say": "sou"},
+      {"en": "embroider", "es": "bordar", "say": "im-BROI-der"},
+      {"en": "paint", "es": "pintar", "say": "peint"},
+      {"en": "draw", "es": "dibujar", "say": "dro"},
+      {"en": "make pottery", "es": "hacer cerámica", "say": "meik PA-te-ri"},
+      {"en": "work with wood", "es": "trabajar con madera", "say": "uerk uiz uud"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to make {wantmake}.", "es": "Quiero hacer {wantmake}.", "say": "ai uant tu meik {wantmake}"},
+    {"id": "p2", "en": "I can teach you.", "es": "Te puedo enseñar.", "say": "ai kan tiich iu"},
+    {"id": "p3", "en": "I can't {cantdo}.", "es": "No sé {cantdo}.", "say": "ai kant {cantdo}"},
+    {"id": "p4", "en": "Do you make things?", "es": "¿Haces cosas a mano?", "say": "du iu meik zings"},
+    {"id": "p5", "en": "What do you make?", "es": "¿Qué cosas haces?", "say": "uat du iu meik"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero", "say": "ai uant tu", "note_es": "Después va la acción: I want to make."},
+    {"en": "I can", "es": "puedo, sé", "say": "ai kan", "note_es": "Después de can la acción va directa, sin to."},
+    {"en": "teach you", "es": "enseñarte", "say": "tiich iu"},
+    {"en": "I can't", "es": "no puedo, no sé", "say": "ai kant"},
+    {"en": "Do you", "es": "¿tú…?", "say": "du iu", "note_es": "Así empieza una pregunta."},
+    {"en": "What", "es": "¿qué?", "say": "uat"}
+  ],
+  "tip": {
+    "id": "questions-do",
+    "title_es": "Do you: así empieza la pregunta",
+    "text_es": "En español la pregunta se nota solo por el tono: «¿Haces cosas?». En inglés hay que poner Do you adelante: «Do you make things». Con What pasa lo mismo: primero What y después do you: «What do you make».",
+    "phrases": ["p4", "p5"]
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La t del final se dice",
+    "text_es": "En inglés las consonantes del final se dicen. La t de can't es lo único que la distingue de can: «kan» es puedo y «kant» es no puedo. Dila corta y clara. Lo mismo en want: «uant».",
+    "words": [{"en": "can't", "say": "kant"}, {"en": "want", "say": "uant"}]
+  },
+  "hunt": [
+    {"en": "teach", "es": "enseñar", "say": "tiich"},
+    {"en": "make things", "es": "hacer cosas", "say": "meik zings"},
+    {"en": "step by step", "es": "paso a paso", "say": "step bai step", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "teach", "options": ["teach", "things", "what"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want to make?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu meik", "answer": "p1", "keywords": ["want", "make"]},
+    {"id": "q2", "en": "Can you teach me?", "es": "¿Me puedes enseñar?", "say": "kan iu tiich mi", "answer": "p2", "keywords": ["can", "teach"]},
+    {"id": "q3", "en": "What can't you do?", "es": "¿Qué no sabes hacer?", "say": "uat kant iu du", "answer": "p3", "keywords": ["can't"]}
+  ],
+  "review": [
+    {"lesson": "crafts-1", "phrase": "p1"},
+    {"lesson": "crafts-2", "phrase": "p1"},
+    {"lesson": "crafts-2", "phrase": "p5"}
+  ]
+}

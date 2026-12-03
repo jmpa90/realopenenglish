@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "pets-11",
+  "topic": "pets",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que viene con mi mascota",
+  "goal_es": "Vas a poder contar tus planes: qué vas a comprar, cuándo vas a ir al veterinario y qué van a hacer el fin de semana.",
+  "slots": [
+    {"id": "bought", "type": "choice", "ask_es": "¿Qué le compras a tu mascota?", "options": [
+      {"en": "cat food", "es": "comida para gatos", "say": "kat fud"},
+      {"en": "cat litter", "es": "arena para gatos", "say": "kat LI-ter"},
+      {"en": "a toy", "es": "un juguete", "say": "a toi"},
+      {"en": "treats", "es": "premios", "say": "triits"},
+      {"en": "a bed", "es": "una cama", "say": "a bed"},
+      {"en": "dog food", "es": "comida para perros", "say": "dog fud"}
+    ]},
+    {"id": "nextvet", "type": "choice", "ask_es": "¿Cuándo vas a ir al veterinario?", "options": [
+      {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+      {"en": "this week", "es": "esta semana", "say": "dis uiik"},
+      {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"},
+      {"en": "next month", "es": "el próximo mes", "say": "nekst manz"},
+      {"en": "this year", "es": "este año", "say": "dis iir"}
+    ]},
+    {"id": "weekend", "type": "choice", "ask_es": "¿Qué van a hacer tu mascota y tú?", "options": [
+      {"en": "stay home", "es": "quedarnos en casa", "say": "stei joum"},
+      {"en": "play a lot", "es": "jugar mucho", "say": "plei a lat"},
+      {"en": "take a nap", "es": "dormir siesta", "say": "teik a nap"},
+      {"en": "watch TV", "es": "ver televisión", "say": "uach ti-VII"},
+      {"en": "go outside", "es": "salir", "say": "gou aut-SAID"},
+      {"en": "walk a lot", "es": "caminar mucho", "say": "uok a lat"}
+    ]},
+    {"id": "next", "type": "choice", "ask_es": "¿Qué animal te gustaría adoptar?", "options": [
+      {"en": "another cat", "es": "otro gato", "say": "a-NA-der kat"},
+      {"en": "a kitten", "es": "un gatito", "say": "a KI-ten"},
+      {"en": "a dog", "es": "un perro", "say": "a dog"},
+      {"en": "a puppy", "es": "un cachorro", "say": "a PA-pi"},
+      {"en": "a rabbit", "es": "un conejo", "say": "a RA-bit"},
+      {"en": "a bird", "es": "un pájaro", "say": "a berd"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to buy {bought}.", "es": "Voy a comprar {bought}.", "say": "aim GOU-ing tu bai {bought}"},
+    {"id": "p2", "en": "I'm going to see the vet {nextvet}.", "es": "Voy a ir al veterinario {nextvet}.", "say": "aim GOU-ing tu sii de vet {nextvet}"},
+    {"id": "p3", "en": "We're going to {weekend} this weekend.", "es": "Este fin de semana vamos a {weekend}.", "say": "uir GOU-ing tu {weekend} dis UIIK-end"},
+    {"id": "p4", "en": "I'm going to adopt {next} one day.", "es": "Algún día voy a adoptar {next}.", "say": "aim GOU-ing tu a-DAPT {next} uan dei"},
+    {"id": "p5", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou"}
+  ],
+  "words": [
+    {"en": "I'm going to", "es": "voy a", "say": "aim GOU-ing tu", "note_es": "Después va la acción: I'm going to buy."},
+    {"en": "buy", "es": "comprar", "say": "bai", "note_es": "Su pasado ya lo conoces: bought."},
+    {"en": "We're", "es": "nosotros somos, estamos", "say": "uir", "note_es": "Forma corta de We are. We're going to es «vamos a»."},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "one day", "es": "algún día", "say": "uan dei"},
+    {"en": "What", "es": "¿qué?", "say": "uat"},
+    {"en": "tomorrow", "es": "mañana (el día siguiente)", "say": "tu-MA-rou", "note_es": "La mañana del día es morning; el día de mañana es tomorrow."}
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "I'm going to: lo que vas a hacer",
+    "text_es": "«Voy a comprar» es «I'm going to buy». La fórmula es I'm going to y después la acción, sin cambiarla: «I'm going to see», «I'm going to adopt». Para nosotros es We're going to. Sirve para planes, igual que «voy a» en español.",
+    "phrases": ["p1", "p3"]
+  },
+  "sound": {
+    "id": "ng",
+    "title_es": "La ng de going",
+    "text_es": "Going termina en un sonido que sale por la nariz: «GOU-ing». La g no se dice aparte: no es «goin-g». La lengua se queda atrás, como en la n de «tengo», y ahí se corta.",
+    "words": [{"en": "going", "say": "GOU-ing"}]
+  },
+  "hunt": [
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "adopt don't shop", "es": "adopta, no compres", "say": "a-DAPT dount shap", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "see", "options": ["see", "weekend", "one"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "going", "options": ["going", "tomorrow", "day"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you going to buy?", "es": "¿Qué vas a comprar?", "say": "uat ar iu GOU-ing tu bai", "answer": "p1", "keywords": ["going", "buy"]},
+    {"id": "q2", "en": "When are you going to the vet?", "es": "¿Cuándo vas a ir al veterinario?", "say": "uen ar iu GOU-ing tu de vet", "answer": "p2", "keywords": ["going", "vet"]},
+    {"id": "q3", "en": "What are your plans this weekend?", "es": "¿Qué planes tienes este fin de semana?", "say": "uat ar ior plans dis UIIK-end", "answer": "p3", "keywords": ["going", "weekend"]}
+  ],
+  "review": [
+    {"lesson": "pets-10", "phrase": "p2"},
+    {"lesson": "pets-9", "phrase": "p2"},
+    {"lesson": "pets-3", "phrase": "p1"}
+  ]
+}
