@@ -1,0 +1,19 @@
+{
+  "format": 2,
+  "about": "Respellings chosen by batch E (fitness, music, movies-series, video-games, reading, my-interest) for words other topics are likely to share. The shared lexicon wins.",
+  "words": {
+    "exercise": "EK-ser-sais", "feel": "fiil", "better": "BE-ter", "swim": "suim", "dance": "dans", "sing": "sing",
+    "show": "shou", "shows": "shous", "story": "STO-ri", "stories": "STO-ris", "win": "uin", "online": "ON-lain",
+    "after": "AF-ter", "before": "bi-FOR", "almost": "OL-moust", "once": "uans", "twice": "tuais", "other": "A-der",
+    "only": "OUN-li", "back": "bak", "often": "O-fen", "summer": "SA-mer", "winter": "UIN-ter", "outside": "aut-SAID",
+    "downtown": "daun-TAUN", "near": "nir", "expert": "EK-spert", "video": "VI-di-ou", "videos": "VI-di-ous",
+    "computer": "kom-PIU-ter", "tablet": "TA-blet", "bus": "bas", "subway": "SAB-uei", "library": "LAI-bre-ri",
+    "bed": "bed", "relaxing": "ri-LAK-sing", "tiring": "TAI-ring", "sad": "sad", "calm": "kam", "loud": "laud",
+    "beautiful": "BIU-ti-ful", "amazing": "a-MEI-sing", "romantic": "rou-MAN-tik", "guitar": "gui-TAR",
+    "piano": "pi-A-nou", "artist": "AR-tist", "hours": "AU-ers", "word": "uerd", "words": "uerds", "news": "nus",
+    "vacation": "vei-KEI-shon", "just": "yast", "all": "ol", "class": "klas", "group": "grup", "bored": "bord",
+    "touch": "tach", "lose": "lus", "weight": "ueit", "energy": "E-ner-yi", "yoga": "IOU-ga", "tennis": "TE-nis",
+    "ride": "raid", "hiking": "JAI-king", "walking": "UO-king", "pool": "pul", "court": "kort", "ski": "skii",
+    "kilometers": "ki-LA-me-ters", "marathon": "MA-ra-zan", "stronger": "STRON-guer"
+  }
+}

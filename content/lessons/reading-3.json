@@ -1,0 +1,80 @@
+{
+  "format": 2,
+  "id": "reading-3",
+  "topic": "reading",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Leer en inglés",
+  "goal_es": "Vas a poder decir en inglés qué quieres leer en inglés, qué puedes leer hoy, y preguntarle a otra persona por sus libros.",
+  "slots": [
+    {"id": "goalread", "type": "choice", "ask_es": "¿Qué quieres leer en inglés?", "options": [
+      {"en": "a book", "es": "un libro", "say": "a buk"},
+      {"en": "a novel", "es": "una novela", "say": "a NA-vel"},
+      {"en": "short stories", "es": "cuentos", "say": "short STO-ris"},
+      {"en": "comics", "es": "cómics", "say": "KA-miks"},
+      {"en": "the news", "es": "las noticias", "say": "de nus"},
+      {"en": "song lyrics", "es": "letras de canciones", "say": "song LI-riks"},
+      {"en": "recipes", "es": "recetas", "say": "RE-si-pis"}
+    ]},
+    {"id": "canread", "type": "choice", "ask_es": "¿Qué puedes leer hoy en inglés?", "options": [
+      {"en": "a little", "es": "un poco", "say": "a LI-tol"},
+      {"en": "easy words", "es": "palabras fáciles", "say": "II-si uerds"},
+      {"en": "short messages", "es": "mensajes cortos", "say": "short ME-si-yis"},
+      {"en": "signs", "es": "letreros", "say": "sains"},
+      {"en": "song titles", "es": "títulos de canciones", "say": "song TAI-tols"},
+      {"en": "the menu", "es": "el menú", "say": "de ME-niu"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to read {goalread} in English.", "es": "Quiero leer {goalread} en inglés.", "say": "ai uant tu riid {goalread} in IN-glish"},
+    {"id": "p2", "en": "I can read {canread} in English.", "es": "Puedo leer {canread} en inglés.", "say": "ai kan riid {canread} in IN-glish"},
+    {"id": "p3", "en": "I can't read fast in English.", "es": "No puedo leer rápido en inglés.", "say": "ai kant riid fast in IN-glish"},
+    {"id": "p4", "en": "Do you like to read?", "es": "¿Te gusta leer?", "say": "du iu laik tu riid"},
+    {"id": "p5", "en": "What's your favorite book?", "es": "¿Cuál es tu libro favorito?", "say": "uats ior FEI-vrit buk"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},
+    {"en": "in English", "es": "en inglés", "say": "in IN-glish"},
+    {"en": "I can", "es": "puedo (hacer algo)", "say": "ai kan"},
+    {"en": "I can't", "es": "no puedo (hacer algo)", "say": "ai kant"},
+    {"en": "fast", "es": "rápido", "say": "fast"},
+    {"en": "do you", "es": "¿tú…? (para preguntar)", "say": "du iu", "note_es": "Do no se traduce: avisa que viene una pregunta."},
+    {"en": "what's your", "es": "¿cuál es tu…?", "say": "uats ior"}
+  ],
+  "tip": {
+    "id": "want-to",
+    "title_es": "I want to + la acción",
+    "text_es": "«Quiero leer» se dice «I want to read». Entre «want» y la acción siempre va «to»: en español no existe esa palabra, pero en inglés no se puede saltar. No se dice «I want read». En cambio, después de «I can» no va: «I can read».",
+    "phrases": ["p1", "p2"]
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La t del final se dice",
+    "text_es": "En español casi ninguna palabra termina en t, y tendemos a comérnosla. En inglés hay que decirla, aunque sea cortita: want, fast, can't. En can't es clave: sin la t suena como can, y se entiende lo contrario.",
+    "words": [{"en": "want", "say": "uant"}, {"en": "fast", "say": "fast"}, {"en": "can't", "say": "kant"}]
+  },
+  "hunt": [
+    {"en": "fast", "es": "rápido", "say": "fast"},
+    {"en": "in English", "es": "en inglés", "say": "in IN-glish"},
+    {"en": "the end", "es": "fin", "say": "de end", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "can", "options": ["can", "want", "fast"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "fast", "options": ["fast", "book", "like"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want to read?", "es": "¿Qué quieres leer?", "say": "uat du iu uant tu riid", "answer": "p1", "keywords": ["want", "read"]},
+    {"id": "q2", "en": "Can you read in English?", "es": "¿Puedes leer en inglés?", "say": "kan iu riid in IN-glish", "answer": "p2", "keywords": ["can", "read"]},
+    {"id": "q3", "en": "Can you read fast in English?", "es": "¿Puedes leer rápido en inglés?", "say": "kan iu riid fast in IN-glish", "answer": "p3", "keywords": ["can't", "fast"]}
+  ],
+  "review": [
+    {"lesson": "reading-1", "phrase": "p3"},
+    {"lesson": "reading-2", "phrase": "p1"},
+    {"lesson": "reading-2", "phrase": "p4"}
+  ]
+}

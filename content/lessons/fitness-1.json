@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "id": "fitness-1",
+  "topic": "fitness",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "El ejercicio y yo",
+  "goal_es": "Vas a poder decir en inglés qué ejercicio o deporte te gusta hacer, cuándo lo haces, con quién y cuál es tu lugar favorito.",
+  "slots": [
+    {"id": "activity", "type": "choice", "ask_es": "¿Qué ejercicio o deporte te gusta hacer?", "options": [
+      {"en": "work out", "es": "entrenar", "say": "uerk aut"},
+      {"en": "go running", "es": "salir a correr", "say": "gou RA-ning"},
+      {"en": "go walking", "es": "salir a caminar", "say": "gou UO-king"},
+      {"en": "ride my bike", "es": "andar en bicicleta", "say": "raid mai baik"},
+      {"en": "go swimming", "es": "ir a nadar", "say": "gou SUI-ming"},
+      {"en": "do yoga", "es": "hacer yoga", "say": "du IOU-ga"},
+      {"en": "play tennis", "es": "jugar tenis", "say": "plei TE-nis"},
+      {"en": "go hiking", "es": "hacer trekking", "say": "gou JAI-king"}
+    ]},
+    {"id": "when", "type": "choice", "ask_es": "¿Cuándo haces ejercicio?", "options": [
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "after work", "es": "después del trabajo", "say": "AF-ter uerk"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+    ]},
+    {"id": "who", "type": "choice", "ask_es": "¿Con quién haces ejercicio?", "options": [
+      {"en": "alone", "es": "solo/a", "say": "a-LOUN"},
+      {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
+      {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
+      {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
+      {"en": "with a group", "es": "con un grupo", "say": "uiz a grup"},
+      {"en": "with my dog", "es": "con mi perro", "say": "uiz mai dog"}
+    ]},
+    {"id": "where", "type": "choice", "ask_es": "¿Cuál es tu lugar favorito para hacer ejercicio?", "options": [
+      {"en": "the gym", "es": "el gimnasio", "say": "de yim"},
+      {"en": "the park", "es": "el parque", "say": "de park"},
+      {"en": "the pool", "es": "la piscina", "say": "de pul"},
+      {"en": "the beach", "es": "la playa", "say": "de biich"},
+      {"en": "the court", "es": "la cancha", "say": "de kort"},
+      {"en": "home", "es": "mi casa", "say": "joum"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like to {activity}.", "es": "Me gusta {activity}.", "say": "ai laik tu {activity}"},
+    {"id": "p2", "en": "I exercise {when}.", "es": "Hago ejercicio {when}.", "say": "ai EK-ser-sais {when}"},
+    {"id": "p3", "en": "I exercise {who}.", "es": "Hago ejercicio {who}.", "say": "ai EK-ser-sais {who}"},
+    {"id": "p4", "en": "My favorite place is {where}.", "es": "Mi lugar favorito es {where}.", "say": "mai FEI-vrit pleis is {where}"},
+    {"id": "p5", "en": "I exercise to feel good.", "es": "Hago ejercicio para sentirme bien.", "say": "ai EK-ser-sais tu fiil gud"}
+  ],
+  "words": [
+    {"en": "I like to", "es": "me gusta (hacer algo)", "say": "ai laik tu", "note_es": "Después va la acción: I like to go running, I like to do yoga."},
+    {"en": "I exercise", "es": "hago ejercicio", "say": "ai EK-ser-sais", "note_es": "Sirve para cualquier deporte o actividad física."},
+    {"en": "my favorite", "es": "mi favorito, mi favorita", "say": "mai FEI-vrit"},
+    {"en": "place", "es": "lugar", "say": "pleis"},
+    {"en": "is", "es": "es", "say": "is"},
+    {"en": "to feel good", "es": "para sentirme bien", "say": "tu fiil gud"}
+  ],
+  "tip": {
+    "id": "i-like",
+    "title_es": "I like: primero va la persona",
+    "text_es": "En español decimos «Me gusta salir a correr». En inglés la frase parte por la persona: «I like». No existe un «me» adelante. Para decir que te gusta hacer algo, se agrega «to» y la acción: «I like to go running», «I like to do yoga».",
+    "phrases": ["p1"]
+  },
+  "sound": {
+    "id": "silent-e",
+    "title_es": "La e del final no suena",
+    "text_es": "En muchas palabras en inglés, la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Place no es «pla-ce»: es «pleis». Exercise termina en «sais», sin e al final.",
+    "words": [{"en": "like", "say": "laik"}, {"en": "place", "say": "pleis"}, {"en": "exercise", "say": "EK-ser-sais"}]
+  },
+  "hunt": [
+    {"en": "exercise", "es": "ejercicio, hacer ejercicio", "say": "EK-ser-sais"},
+    {"en": "gym", "es": "gimnasio", "say": "yim"},
+    {"en": "work out", "es": "entrenar", "say": "uerk aut"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "exercise", "options": ["exercise", "place", "favorite"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "good", "options": ["good", "my", "is"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you like to do?", "es": "¿Qué te gusta hacer?", "say": "uat du iu laik tu du", "answer": "p1", "keywords": ["like"]},
+    {"id": "q2", "en": "When do you exercise?", "es": "¿Cuándo haces ejercicio?", "say": "uen du iu EK-ser-sais", "answer": "p2", "keywords": ["exercise"]},
+    {"id": "q3", "en": "What's your favorite place?", "es": "¿Cuál es tu lugar favorito?", "say": "uats ior FEI-vrit pleis", "answer": "p4", "keywords": ["favorite", "place"]}
+  ]
+}
