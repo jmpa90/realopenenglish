@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "formula1-12",
+  "topic": "formula1",
+  "lesson": 12,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Mi fin de semana de carrera",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 7 a 11 y a contar tu fin de semana de carrera en un minuto.",
+  "review": [
+    {"lesson": "formula1-9", "phrase": "p1"},
+    {"lesson": "formula1-8", "phrase": "p2"},
+    {"lesson": "formula1-10", "phrase": "p1"},
+    {"lesson": "formula1-11", "phrase": "p1"},
+    {"lesson": "formula1-7", "phrase": "p1"},
+    {"lesson": "formula1-8", "phrase": "p1"},
+    {"lesson": "formula1-7", "phrase": "p2"},
+    {"lesson": "formula1-9", "phrase": "p2"},
+    {"lesson": "formula1-10", "phrase": "p2"},
+    {"lesson": "formula1-10", "phrase": "p3"},
+    {"lesson": "formula1-11", "phrase": "p3"},
+    {"lesson": "formula1-8", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"lesson": "formula1-8", "question": "q1"},
+    {"lesson": "formula1-9", "question": "q1"},
+    {"lesson": "formula1-7", "question": "q1"},
+    {"lesson": "formula1-11", "question": "q1"},
+    {"lesson": "formula1-10", "question": "q2"}
+  ]
+}
