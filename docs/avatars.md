@@ -57,7 +57,7 @@ are the same object.
 animal is on the screen. The page does not fetch the manifest; ids, Spanish names and lines are in
 `js/logic.js` (`ANIMALS`, `KEEPSAKES`). The deploy job uploads `assets/**/*.svg`.
 
-A picture is a stack of same-size `<img alt="">` layers with one label for the whole ("Gato naranjo con disco de
+A picture is a stack of same-size `<img alt="">` layers with one label for the whole ("Gato naranja con disco de
 vinilo, sobre un fondo de noche estrellada"). A chosen animal is marked with a tick and `aria-pressed`, a worn
 keepsake with a sentence, so nothing depends on colour.
 
