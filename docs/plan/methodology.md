@@ -314,11 +314,14 @@ arrive labelled.
 
 Lessons are written ahead of time as files, because no AI runs on the site. Their quality is the product, a
 compiler cannot judge them, and a wrong sentence taught as right is worse than a crash. They get their own path.
-The design is in `docs/content-spec.md` and the author's brief in `docs/content-authoring.md` (both on `main`);
-this section only sets the process around them.
+The design is in `docs/content-spec.md` and the author's brief in `docs/content-authoring.md` (both on `main`).
+`docs/content-plan.md`, which settles the debate papers (a twelve-session spine, 114 lessons in six authors'
+batches), was in the main checkout but not yet committed when this was written. This section only sets the
+process around them and does not repeat them.
 
-1. **Unit of work:** one topic, its lessons together, on its own branch (`line/<issue>-content-<topic>`).
-   Content lines for different topics run in parallel freely: they touch different files.
+1. **Unit of work:** whole topics. An author owns every lesson of the topics in its batch, so no file has two
+   authors, on its own branch (`line/<issue>-content-<batch>`). Content lines for different topics run in
+   parallel freely: they touch different files.
 2. **Authoring:** a content author on the most capable model, working only from the spec, the brief, the two
    example lessons and the pronunciation lexicon. It may not edit the catalogue, the validator, the hand-off
    templates or the page; if one of them blocks it, it reports.
@@ -342,20 +345,24 @@ this section only sets the process around them.
    every lesson; a change to them is a T2 line, runs alone, and re-validates all content.
 9. **Reality outranks review.** A learner's report that something is odd beats any reviewer's `ok`. Such a
    report becomes a content fix the same day and, if it reveals a pattern, a proposed change to the spec.
-10. **Pedagogy is the owner's.** Agents may argue it (as in `docs/debate/`), but numbers such as phrases per
-    lesson, when the past tense arrives or how many lessons a topic has are decided by the owner, preferably
-    after watching a real learner, and recorded as decisions.
+10. **Pedagogy is the owner's.** Agents may argue it and one may write up the outcome (as `docs/debate/` and
+    the content plan do), but what a lesson teaches, in what order and at what size stands only until the
+    owner or a real learner says otherwise. The content plan lists the eight assumptions that only a real
+    test can settle and the decisions it leaves to him; those tests come before more lessons are written on
+    the same assumptions.
 
 ## 10. How decisions are recorded
 
-- One file per decision: `docs/decisions/NNNN-short-name.md`, numbered in order, never edited after the fact
-  except to add "superseded by NNNN".
-- Content, at most a screen: date; who decided (the owner, or the coordinator for technical matters);
-  the question; the decision; the options that lost and why; what it affects; what would reopen it.
-- The owner's decisions are recorded in his words where possible. The coordinator records its own technical
-  decisions only when they bind later work (a library choice, a naming scheme, a data format).
-- `docs/plan/open-decisions.md` lists what is still open. When one is answered it moves to `docs/decisions/`
-  and is removed from the open list in the same line of work.
+- **One log, `docs/decisions.md`**, newest last: the date, who decided, the decision in a sentence or two, in
+  the owner's words where possible, and what it replaces. This file was started tonight in the main checkout
+  with the working name; this plan adopts it rather than adding a second place.
+- An entry is never rewritten. A change of mind is a new entry that names the one it replaces.
+- A decision that needs more than a few lines (the options that lost and why, what would reopen it) gets a
+  page under `docs/decisions/`, linked from its line in the log. Most will not need one.
+- The coordinator records its own technical decisions in the same log, marked as its own, only when they bind
+  later work (a library choice, a naming scheme, a data format).
+- `docs/plan/open-decisions.md` lists what is still open. When one is answered, its entry goes into the log
+  and it leaves the open list, in the same line of work.
 - Standing instructions about how the owner wants the project run stay in the README, dated and attributed,
   as today.
 

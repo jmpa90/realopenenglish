@@ -34,17 +34,18 @@ phase 2 (D18).
 **Purpose:** stop exploring, decide, and freeze what the build will stand on.
 
 Work:
-- Finish the explorations in flight: the design system (`design/system`), the name (`docs/naming`), the plugin
-  study (`spike/chatgpt-plugin`), the avatars (`assets/avatars`), the content spec and the debate papers.
-- Reconcile the three debate papers with the content spec where they disagree (lessons per topic, three or
-  five phrases, typing, when the hand-off appears). The spec lists the differences; the owner settles them.
+- Finish the explorations in flight: the design system (`design/system`), the name (`docs/naming`; a working
+  name, "Ya Entendí", was chosen tonight), the plugin study (`spike/chatgpt-plugin`), the avatars
+  (`assets/avatars`), and the lessons being written from the content plan.
+- The content plan (`docs/content-plan.md`) settles the debate papers. The owner accepts or amends it and
+  answers the four decisions it leaves to him (its section 15).
 - Learn which phones and browsers the two learners use, and whether each has the ChatGPT app.
 - Put the first batch of decisions to the owner.
 
 Exit criteria:
-1. The owner has answered the gate decisions below, and each answer is recorded in `docs/decisions/`.
+1. The owner has answered the gate decisions below, and each answer is in the decisions log.
 2. The design system is delivered in the form `architecture-options.md` section 14 asks for, and accepted.
-3. The content spec is accepted as the basis for writing lessons, with its open pedagogy points either
+3. The content plan and spec are accepted as the basis for the lessons, with the plan's open points either
    decided or explicitly parked.
 4. The learners' phones and browsers are written down.
 5. `docs/plan/` is on `main`, amended by the decisions.
@@ -99,13 +100,15 @@ Exit criteria:
 2. No open issue of the class "blocks learning".
 3. All pull-request checks are green, including the run without a connection.
 4. The five-minute real-phone check passes on both phones.
-5. A person has done the ChatGPT hand-off once with a real account, settling what the content spec lists as
-   unverified: the link's length limit, the tutor's first reply, voice mode, the note's format.
+5. The content plan's eight real tests (its section 14) have been run with the owner and the learners: the
+   tutor's obedience and patience in ChatGPT's voice, the note coming back, recognition on their phones, the
+   respellings read cold, the link's length, the avatars, and the past tense after a week. Each takes him
+   under 20 minutes, and each has a stated consequence if it fails.
 6. The new site replaces the proof of concept at the root address (cutover), and the previous version can be
    restored by a rollback.
 
-Owner's decisions at this gate: the cutover itself; the pedagogy numbers the spec marks "unsure", now that he
-has watched two real learners (**D15**); whether the lesson is good enough to write many more.
+Owner's decisions at this gate: the cutover itself; what the real tests and two watched learners change in
+the content plan (**D15**); whether the lesson is good enough to keep writing on the same assumptions.
 
 Risk to watch: on iPhones a guest's progress can vanish after a week away (`architecture-options.md`, section
 2). Until phase 3 lands, testers should know this, and nothing important should depend on it.
@@ -128,28 +131,34 @@ Exit criteria:
 6. The owner has opened an export of his own records in a notebook.
 
 Owner's decisions at this gate: switching sign-in on and inviting the first learner (methodology, section 13);
-**D16** the privacy text, adults only, and whether to consult a lawyer before any recording leaves a phone.
+**D7** registering the domain, best done before sign-in goes live so that the sign-in address does not change
+under real accounts; **D16** the privacy text, adults only, and whether to consult a lawyer before any
+recording leaves a phone.
 
 ## Phase 4. Lessons at breadth
 
-**Purpose:** enough good lessons that "it is about me" is true for the people invited. Starts as soon as the
-content spec is accepted in phase 0, and runs beside everything else: content lines touch only content files.
+**Purpose:** enough good lessons that "it is about me" is true for the people invited. It runs beside
+everything else: content lines touch only content files.
 
-Order of writing:
-1. The two learners' own topics, all three lessons each.
-2. `daily-life`, the fallback that fits everyone.
-3. Then by evidence: what learners typed that matched no topic, before anyone's guess.
+The first round is already being written: the content plan assigns 114 lessons to six authors tonight. Written
+is not reviewed, and reviewed is not proven. So this phase is mostly about what happens to those files:
+
+1. The four twelve-session topics are reviewed first (the plan's own order), then the learners' other topics,
+   then the rest. A topic that has not passed review shows as "pronto" and cannot be started.
+2. Both language reviews of the methodology's section 9 for every lesson that goes live.
+3. The owner's sample reading for the first topics.
+4. New topics afterwards by evidence: what learners typed that matched nothing, before anyone's guess.
 
 Exit criteria:
-1. The topics agreed for the first release (**D20**; suggested: the learners' topics, `daily-life`, and five
-   more) are complete: every lesson passed the validator and both language reviews.
+1. The topics agreed for the first release (**D20**) are live: every lesson in them passed the validator and
+   both language reviews. Everything else is marked "pronto".
 2. The owner's sample reading was done for each of the first topics, and he has said when it can stop.
-3. Both learners finished all three lessons of their own topic; what was odd was fixed.
+3. Both learners reached the first checkpoint (session 6) of their own topic; what was odd was fixed.
 4. No open content issue.
 5. The "Algo de la clase está raro" issue template exists and has been used at least once.
 
-Owner's decisions at this gate: **D15** how much human reading continues; whether to go beyond three lessons
-per topic, and in what order.
+Owner's decisions at this gate: **D15** how much human reading continues; which topics get twelve sessions
+next.
 
 ## Phase 5. Habit and progress
 
@@ -175,7 +184,7 @@ their own recording); how milestones tie to the avatars; whether to start the pl
 
 **Purpose:** safe to invite people beyond the first two.
 
-Work (about 10 lines): the public name and address in place everywhere (**D7**); install-to-home-screen with
+Work (about 10 lines): the final public name and address in place everywhere (**D7**); install-to-home-screen with
 proper icons; a manual accessibility pass with a screen reader and enlarged text; the lesson page measured on
 the slowest phone among the testers; alarms and a cost alert (**D21**); branch protection (**D3**); the invitation
 flow; a help page; a "what is new" note in Spanish.
@@ -200,7 +209,7 @@ Kept out on purpose, each with the reason and what would bring it in:
 | The ChatGPT plugin | The documentation does not yet show it reaching voice mode or free plans; the study is still running | The study's verdict, then D19 |
 | AI on the site's server | Costs per use and sends learner text to a third party | The owner |
 | Recordings stored on the server; automatic pronunciation scores | Legal questions about the voice as sensitive data; scores too noisy to show honestly (habits paper) | A lawyer's answer and D16 |
-| Lessons 4 to 12 of each topic | Three per topic prove the format first | Phase 4's gate |
+| Twelve sessions for every topic | The content plan gives twelve to four topics and three to the rest | What learners ask for |
 | A second interface language, dark mode | No user needs them yet | A real request |
 | Native apps | The browser does everything needed | A limit that only an app removes |
 
