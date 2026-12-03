@@ -73,6 +73,7 @@ async function firstRun(page, o) {
     await page.locator(`[data-a=obAnimal][data-v="${o.animal}"]`).click();
     assert.strictEqual(await page.locator(`[data-a=obAnimal][data-v="${o.animal}"]`).getAttribute('aria-pressed'), 'true');
     has(await page.locator(`[data-a=obAnimal][data-v="${o.animal}"]`).innerText(), '✓', 'the choice is marked with more than colour');
+    await pictures(page, 'choosing an animal');
     await snap(page, 'animal-' + o.name);
     await btn(page, 'Continuar');
   } else await btn(page, 'Prefiero no elegir ahora');
