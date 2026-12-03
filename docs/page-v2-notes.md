@@ -14,8 +14,8 @@ verified. The rule for an open detail was: the simplest behaviour that serves an
 - `tests/local_server.py` stands in for CloudFront, Lambda and Google. `tests/live_check.js <address>` walks the
   learner's path in Chromium at phone size (375×812) against it, and against the published site after a deploy:
   first runs, sessions in sequence, a checkpoint, hand-off and notes, a class resumed after a reload, the pets
-  gate, the learner's gender. It is not run in CI. Not covered since `tests/e2e.js` was deleted: the two-tap
-  log, milestones, a version-1 profile and account mode in a browser (the logic of the last two is in
+  gate, the learner's gender. It is not run in CI. It also covers the two-tap log, the moments, the animal and its
+  keepsakes, a version-1 profile and the design preview. Not covered: account mode in a browser (its logic is in
   `tests/logic.test.js` and `backend/test_app.py`).
 - Content is fetched from `content/` as static JSON. The deploy job writes `content/index.json`; a lesson that
   is not in the index is "pronto". A lesson file that fails to load never breaks the page.
@@ -114,16 +114,17 @@ verified. The rule for an open detail was: the simplest behaviour that serves an
 - "Salir" for a guest used to erase the profile from the top bar. It is now "Borrar mi perfil de este teléfono"
   under "Sobre mí".
 
-**Avatars** are not on the page. `keepsake(kind, value)` in `js/app.js` is called where an item would appear
-(a lesson, a checkpoint, the first spoken class recorded, a milestone) and returns nothing; `profile.avatar` is
-reserved.
+**Avatars** (4 Dec): the learner chooses an animal once (first run, or a card on the home screen for an older
+profile); it is shown small on the home screen and on "Mi avance", never in a lesson. A recorded moment, a
+finished checkpoint and the first class with the tutor each leave one keepsake with a line saying what it
+remembers. The mapping, the storage and the rules are in `docs/avatars.md`.
 
 ## 3. Not built
 
 - The learner's switch to share progress with the owner, and any owner view (plan, section 9). In guest mode
   the text of an unmatched learner and the topics they wanted (`unmatched`, `wanted`) stay in their browser,
   so the owner cannot read them yet (spec 7.2, 7.3).
-- Avatars (above). Reminders or notifications.
+- Reminders or notifications.
 - Deleting content from the bucket: the deploy role can only write, so a lesson removed from the repository
   stays in the bucket but leaves the index, and the page no longer offers it.
 
