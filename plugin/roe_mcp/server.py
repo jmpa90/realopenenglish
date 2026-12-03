@@ -6,6 +6,9 @@ Run from plugin/ (Python 3.11+, `pip install -r requirements.txt`):
   python -m roe_mcp.server --token camila  prints a token for the demo learner "camila" and exits
   python -m roe_mcp.server --no-auth camila   serves without auth as that learner (MCP Inspector, quick looks)
 
+Environment: ROE_MCP_PORT (3000), ROE_MCP_KEY, ROE_MCP_RESOURCE_URL, ROE_MCP_ISSUER_URL, and
+ROE_MCP_RULES_IN_RESULT=1 to send the skill's instructions with the class (a trial without the packaged skill).
+
 Tool metadata follows https://developers.openai.com/plugins/build/mcp-server.md and
 https://developers.openai.com/plugins/build/auth.md as read on 3 Dec 2026: every tool has a title, a
 "Use this when" description, explicit readOnlyHint/destructiveHint/openWorldHint, an output schema and a
@@ -14,6 +17,7 @@ per-tool `securitySchemes` entry.
 import argparse
 import json
 import os
+from pathlib import Path
 from typing import Annotated, Literal
 
 from mcp.server.auth.settings import AuthSettings
@@ -26,6 +30,7 @@ from .auth import SCOPE, SiteTokenVerifier, account_id, mint_access_token
 from .lessons import Lessons
 from .store import MemoryStore, seed_account
 
+SKILL = Path(__file__).resolve().parents[1] / "package" / "skills" / "spoken-class" / "SKILL.md"
 DEV_KEY = "dev-only-key-for-the-in-memory-demo"   # not a secret: it signs tokens for demo data on loopback
 INSTRUCTIONS = (
     "Tools for one learner's spoken English class. Before teaching, call get_next_class and teach only what "
@@ -123,9 +128,16 @@ def _result(data, text):
 
 
 def build_server(store, lessons=None, *, key=DEV_KEY, resource_url="http://127.0.0.1:3000/mcp",
-                 issuer_url="http://127.0.0.1:3000", dev_account=None, host="127.0.0.1", port=3000, log_level="INFO"):
-    """`issuer_url` is the site's future authorization server. `dev_account` turns auth off for one learner."""
+                 issuer_url="http://127.0.0.1:3000", dev_account=None, host="127.0.0.1", port=3000, log_level="INFO",
+                 rules_in_result=False):
+    """`issuer_url` is the site's future authorization server. `dev_account` turns auth off for one learner.
+
+    `rules_in_result` is for a trial where the server is connected as a bare custom MCP server, which carries no
+    skill: get_next_class then appends the spoken-class skill's instructions to its text.
+    """
     lessons = lessons or Lessons()
+    rules = "\n\nHow to run this class:\n" + SKILL.read_text(encoding="utf-8").split("---\n", 2)[2] \
+        if rules_in_result else ""
     auth = {} if dev_account else {
         "token_verifier": SiteTokenVerifier(key, resource_url),
         "auth": AuthSettings(issuer_url=issuer_url, resource_server_url=resource_url, required_scopes=[SCOPE],
@@ -148,7 +160,7 @@ def build_server(store, lessons=None, *, key=DEV_KEY, resource_url="http://127.0
         text = (f"Class ready for {c['learner_name']}: {c['class_label_es']}. Review {len(c['review'])} "
                 f"phrases, then teach {len(c['phrases'])} new ones." if c["status"] == "ready"
                 else f"No class is ready. Tell the learner, in Spanish: {c['message_es']}")
-        return _result(c, text)
+        return _result(c, text + (rules if c["status"] == "ready" else ""))
 
     @server.tool(
         title="Save the class note",
@@ -253,7 +265,8 @@ def main():
         return
     build_server(demo_store(), key=key, resource_url=resource,
                  issuer_url=os.environ.get("ROE_MCP_ISSUER_URL", f"http://127.0.0.1:{port}"),
-                 dev_account=args.no_auth, port=port).run(transport="streamable-http")
+                 dev_account=args.no_auth, port=port,
+                 rules_in_result=os.environ.get("ROE_MCP_RULES_IN_RESULT") == "1").run(transport="streamable-http")
 
 
 if __name__ == "__main__":
