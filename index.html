@@ -210,6 +210,13 @@
   .gpt p { margin: 6px 0 14px; opacity: .85; font-size: 15px; }
   .fact { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .fact small { color: var(--ink-soft); display: block; }
+  .gsteps { margin: 16px 0 10px; padding-left: 22px; }
+  .gsteps li { margin: 6px 0; font-size: 16px; }
+  .gpt .gnote { font-size: 13px; opacity: .75; margin: 8px 0 6px; }
+  .glink { color: #fff; text-decoration: underline; font-size: 13px; opacity: .85; padding: 0; }
+  details.back { margin-top: 16px; border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  details.back summary { font-weight: 700; cursor: pointer; }
+  details.back p { color: var(--ink-soft); font-size: 14px; margin: 10px 0; }
 </style>
 </head>
 <body>
@@ -519,25 +526,61 @@ function rSpeak() {
 }
 function gptPrompt() {
   const lvl = LEVELS.find(l => l[0] === user.level)[2];
-  return `You are my friendly English tutor. My name is ${user.name}. I am a Spanish speaker from Chile and my English level is "${lvl}".\n\nAbout me (in Spanish): ${user.about}\n\nToday I practised these sentences about my week:\n${L.c.s.map(s => '- ' + s[0]).join('\n')}\n\nHave a short conversation with me about this. Ask one question at a time, use simple English for my level, correct my mistakes gently, and explain in Spanish when I get stuck.`;
+  const help = beginner()
+    ? 'I am a beginner: speak slowly, use very short sentences, and after each question give me a quick hint in Spanish.'
+    : 'Speak naturally but clearly, and use Spanish only when I get stuck.';
+  const past = user.facts.filter(f => f.topic === 'chatgpt' || f.topic === 'plan').slice(0, 2).map(f => f.es).join(' ');
+  return `Hola, soy ${user.name}. Esta es mi clase de inglés de hoy.
+
+You are my friendly English tutor for a 10-minute spoken class. I am a Spanish speaker from Chile. My level: ${lvl}. ${help}
+
+About me (Spanish): ${user.about.slice(0, 300)}${past ? `\nFrom earlier classes (Spanish): ${past.slice(0, 250)}` : ''}
+
+Today I practised these sentences about my week:
+${L.c.s.map(s => '- ' + s[0]).join('\n')}
+
+Run the class in 3 short parts and tell me when each part is done:
+1. Ask me about these sentences, one question at a time.
+2. Ask 3 follow-up questions about my week, connected to my life.
+3. Let me ask you one question.
+
+When I make a mistake, say the correct sentence and ask me to repeat it. Correct only the most important mistakes. Be warm and never make me feel bad.
+
+At the end, give me in Spanish: 3 things I did well, the 3 corrections to remember, and one thing to practise next time. Start now: greet me and ask the first question.`;
 }
 function rRecap() {
   $('panel').innerHTML = `<div class="lesson">${bar()}
     <div style="font-size:48px">🎉</div>
     <h3>¡Clase terminada, ${esc(user.name)}!</h3><p class="sub">Estas tres frases ya son tuyas. Van a volver a aparecer en tu próxima clase.</p>
     ${L.c.s.map(s => sentence(s, true)).join('')}
-    <div class="gpt"><b>🤖 Sigue conversando con tu ChatGPT</b>
-      <p>Abre ChatGPT con tu clase de hoy ya cargada y practica por voz. Usa tu propia cuenta.</p>
-      <div class="row"><button class="btn btn-primary btn-sm" id="gptOpen">Abrir en ChatGPT</button><button class="btn btn-sm" style="border:1.5px solid rgba(255,255,255,.3)" id="gptCopy">Copiar mi clase</button></div></div>
+    <div class="gpt"><b>🗣️ Ahora conversa de esto con tu tutor en ChatGPT</b>
+      <p>Tu tutor ya va a saber quién eres y qué practicaste hoy. Hablas tú, él te escucha y te corrige.</p>
+      <button class="btn btn-primary" id="gptOpen" style="width:100%">Abrir mi clase en ChatGPT</button>
+      <ol class="gsteps">
+        <li>Se abre ChatGPT con tu clase ya escrita.</li>
+        <li>Toca la flecha para <b>enviar</b>.</li>
+        <li>Toca el botón de <b>voz</b> y conversa en inglés.</li>
+      </ol>
+      <p class="gnote" id="gptNote">¿No aparece tu clase escrita? Ya quedó copiada: mantén presionado el cuadro de texto y elige <b>Pegar</b>.</p>
+      <button class="glink" id="gptCopy">Copiar mi clase otra vez</button></div>
+    <details class="back"><summary>¿Ya conversaste? Guarda lo que te dijo tu tutor</summary>
+      <p>Al final, ChatGPT te da un resumen con tus correcciones. Cópialo y pégalo aquí para que tu próxima clase lo use.</p>
+      <textarea class="field" id="gptBack" placeholder="Pega aquí el resumen de ChatGPT"></textarea></details>
     <div class="frow" style="margin-top:22px"><label>Antes de irte: ¿qué vas a hacer este fin de semana?</label>
       <input class="field" id="wk" placeholder="En español. Me sirve para tu próxima clase." maxlength="120"></div>
-    <div class="lnav"><button class="btn btn-ghost" id="again">Hacer otra clase</button></div></div>`;
-  $('gptOpen').onclick = () => window.open('https://chatgpt.com/?q=' + encodeURIComponent(gptPrompt()), '_blank', 'noopener');
-  $('gptCopy').onclick = async () => { try { await navigator.clipboard.writeText(gptPrompt()); $('gptCopy').textContent = 'Copiado ✓'; } catch (e) { $('gptCopy').textContent = 'No se pudo copiar'; } };
+    <div class="lnav"><button class="btn btn-ghost" id="again">Guardar y hacer otra clase</button></div></div>`;
+  const copy = async () => { try { await navigator.clipboard.writeText(gptPrompt()); return true; } catch (e) { return false; } };
+  $('gptOpen').onclick = async () => {
+    const ok = await copy();
+    if (!ok) $('gptNote').innerHTML = '¿No aparece tu clase escrita? Vuelve a esta página y toca <b>Copiar mi clase otra vez</b>; después pégala en ChatGPT.';
+    window.open('https://chatgpt.com/?q=' + encodeURIComponent(gptPrompt()), '_blank', 'noopener');
+  };
+  $('gptCopy').onclick = async () => { $('gptCopy').textContent = await copy() ? 'Copiada ✓' : 'No se pudo copiar'; };
   $('again').onclick = () => {
-    const w = $('wk').value.trim();
-    if (w) { user.facts.unshift({ when: new Date().toLocaleDateString('es-CL'), topic: 'plan', es: 'Plan para el fin de semana: ' + w }); save(); }
-    L = null; go('clase');
+    const when = new Date().toLocaleDateString('es-CL'), w = $('wk').value.trim(), g = $('gptBack').value.trim();
+    if (g) user.facts.unshift({ when, topic: 'chatgpt', es: 'Mi tutor me dijo: ' + g.slice(0, 600) });
+    if (w) user.facts.unshift({ when, topic: 'plan', es: 'Plan para el fin de semana: ' + w });
+    save(); L = null; go('clase');
   };
 }
 function renderProfile() {
