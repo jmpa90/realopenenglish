@@ -1,0 +1,96 @@
+{
+  "format": 2,
+  "id": "programming-1",
+  "topic": "programming",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi trabajo en tecnología",
+  "goal_es": "Vas a poder decir en inglés a qué te dedicas, con qué tecnología trabajas, qué haces todos los días y dónde trabajas.",
+  "slots": [
+    {"id": "role", "type": "choice", "ask_es": "¿Cuál te describe mejor hoy?", "options": [
+      {"en": "a developer", "es": "desarrollador/a", "say": "a di-VE-lo-per"},
+      {"en": "a programmer", "es": "programador/a", "say": "a PROU-gra-mer"},
+      {"en": "a software engineer", "es": "ingeniero/a de software", "say": "a SOFT-uer en-yi-NIR"},
+      {"en": "a web developer", "es": "desarrollador/a web", "say": "a ueb di-VE-lo-per"},
+      {"en": "a QA engineer", "es": "ingeniero/a de QA", "say": "a kiu-EI en-yi-NIR"},
+      {"en": "a DevOps engineer", "es": "ingeniero/a DevOps", "say": "a DEV-aps en-yi-NIR"},
+      {"en": "a support technician", "es": "técnico/a de soporte", "say": "a sa-PORT tek-NI-shan"},
+      {"en": "a student", "es": "estudiante", "say": "a STU-dent"}
+    ]},
+    {"id": "tech", "type": "choice", "ask_es": "¿Con qué tecnología trabajas más?", "other": true, "options": [
+      {"en": "JavaScript", "es": "JavaScript", "say": "YA-va-skript"},
+      {"en": "Python", "es": "Python", "say": "PAI-zan"},
+      {"en": "Java", "es": "Java", "say": "YA-va"},
+      {"en": "C Sharp", "es": "C Sharp", "say": "sii sharp"},
+      {"en": "PHP", "es": "PHP", "say": "pi-eich-PI"},
+      {"en": "SQL", "es": "SQL", "say": "es-kiu-EL"},
+      {"en": "Linux", "es": "Linux", "say": "LI-naks"},
+      {"en": "AWS", "es": "AWS", "say": "ei-da-bol-iu-ES"}
+    ]},
+    {"id": "task", "type": "choice", "ask_es": "¿Qué haces todos los días?", "options": [
+      {"en": "write code", "es": "escribo código", "say": "rait koud"},
+      {"en": "build websites", "es": "desarrollo sitios web", "say": "bild UEB-saits"},
+      {"en": "build apps", "es": "desarrollo aplicaciones", "say": "bild aps"},
+      {"en": "build APIs", "es": "desarrollo APIs", "say": "bild ei-pi-AIS"},
+      {"en": "test software", "es": "pruebo software", "say": "test SOFT-uer"},
+      {"en": "fix bugs", "es": "arreglo errores", "say": "fiks bags"},
+      {"en": "fix computers", "es": "arreglo computadores", "say": "fiks kom-PIU-ters"},
+      {"en": "manage servers", "es": "administro servidores", "say": "MA-nich SER-vers"}
+    ]},
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
+      {"en": "from home", "es": "desde la casa", "say": "from joum"},
+      {"en": "at an office", "es": "en una oficina", "say": "at an O-fis"},
+      {"en": "at a company", "es": "en una empresa", "say": "at a KAM-pa-ni"},
+      {"en": "at a startup", "es": "en una startup", "say": "at a START-ap"},
+      {"en": "at a bank", "es": "en un banco", "say": "at a bank"},
+      {"en": "at a university", "es": "en una universidad", "say": "at a iu-ni-VER-si-ti"},
+      {"en": "freelance", "es": "de forma independiente", "say": "FRII-lans"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm {role}.", "es": "Soy {role}.", "say": "aim {role}"},
+    {"id": "p2", "en": "I work with {tech}.", "es": "Trabajo con {tech}.", "say": "ai uerk uiz {tech}"},
+    {"id": "p3", "en": "I {task} every day.", "es": "{task} todos los días.", "say": "ai {task} EV-ri dei"},
+    {"id": "p4", "en": "I work {where}.", "es": "Trabajo {where}.", "say": "ai uerk {where}"},
+    {"id": "p5", "en": "I like technology.", "es": "Me gusta la tecnología.", "say": "ai laik tek-NA-lo-yi"}
+  ],
+  "words": [
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
+    {"en": "I work", "es": "trabajo", "say": "ai uerk"},
+    {"en": "with", "es": "con", "say": "uiz"},
+    {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+    {"en": "I like", "es": "me gusta", "say": "ai laik"},
+    {"en": "technology", "es": "la tecnología", "say": "tek-NA-lo-yi", "note_es": "La fuerza va en «NA». La ch suena como k."}
+  ],
+  "tip": {
+    "id": "subject-i",
+    "title_es": "En inglés siempre se dice I",
+    "text_es": "En español decimos «Trabajo» y ya se entiende quién. En inglés hay que decir siempre quién hace la acción: «I work», nunca solo «work». Por eso todas tus frases de hoy empiezan con I. Se escribe siempre con mayúscula y se dice «ai».",
+    "phrases": ["p2", "p4"]
+  },
+  "sound": {
+    "id": "th-z",
+    "title_es": "La th de with",
+    "text_es": "Para la th de with, la punta de la lengua se asoma entre los dientes y sale aire, como la z que se pronuncia en España. With se dice «uiz». Si te cuesta, una s suave también se entiende.",
+    "words": [{"en": "with", "say": "uiz"}]
+  },
+  "hunt": [
+    {"en": "code", "es": "código", "say": "koud"},
+    {"en": "app", "es": "aplicación", "say": "ap"},
+    {"en": "bug", "es": "error en un programa", "say": "bag"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "with", "options": ["with", "like", "every"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "like", "options": ["like", "with", "day"]},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du", "answer": "p1", "keywords": ["i'm"]},
+    {"id": "q2", "en": "What do you work with?", "es": "¿Con qué trabajas?", "say": "uat du iu uerk uiz", "answer": "p2", "keywords": ["work", "with"]},
+    {"id": "q3", "en": "Where do you work?", "es": "¿Dónde trabajas?", "say": "uer du iu uerk", "answer": "p4", "keywords": ["work"]}
+  ]
+}

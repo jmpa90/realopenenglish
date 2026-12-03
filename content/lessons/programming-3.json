@@ -1,0 +1,80 @@
+{
+  "format": 2,
+  "id": "programming-3",
+  "topic": "programming",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que quiero y lo que puedo arreglar",
+  "goal_es": "Vas a poder decir qué quieres aprender, que lo puedes arreglar y cómo quieres trabajar, y preguntarle a otra persona qué usa.",
+  "slots": [
+    {"id": "newtech", "type": "choice", "ask_es": "¿Qué quieres aprender?", "other": true, "options": [
+      {"en": "Python", "es": "Python", "say": "PAI-zan"},
+      {"en": "JavaScript", "es": "JavaScript", "say": "YA-va-skript"},
+      {"en": "TypeScript", "es": "TypeScript", "say": "TAIP-skript"},
+      {"en": "React", "es": "React", "say": "ri-AKT"},
+      {"en": "Go", "es": "Go", "say": "gou"},
+      {"en": "Rust", "es": "Rust", "say": "rast"},
+      {"en": "Kotlin", "es": "Kotlin", "say": "KAT-lin"},
+      {"en": "AWS", "es": "AWS", "say": "ei-da-bol-iu-ES"}
+    ]},
+    {"id": "dream", "type": "choice", "ask_es": "¿Cómo o dónde quieres trabajar?", "options": [
+      {"en": "in English", "es": "en inglés", "say": "in IN-glish"},
+      {"en": "from home", "es": "desde la casa", "say": "from joum"},
+      {"en": "abroad", "es": "en el extranjero", "say": "a-BROD"},
+      {"en": "at a startup", "es": "en una startup", "say": "at a START-ap"},
+      {"en": "for myself", "es": "por mi cuenta", "say": "for mai-SELF"},
+      {"en": "with AI", "es": "con inteligencia artificial", "say": "uiz ei-AI"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to learn {newtech}.", "es": "Quiero aprender {newtech}.", "say": "ai uant tu lern {newtech}"},
+    {"id": "p2", "en": "I can fix it.", "es": "Lo puedo arreglar.", "say": "ai kan fiks it"},
+    {"id": "p3", "en": "I want to work {dream}.", "es": "Quiero trabajar {dream}.", "say": "ai uant tu uerk {dream}"},
+    {"id": "p4", "en": "What do you use?", "es": "¿Qué usas?", "say": "uat du iu ius"},
+    {"id": "p5", "en": "Can you fix it?", "es": "¿Lo puedes arreglar?", "say": "kan iu fiks it"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero", "say": "ai uant tu", "note_es": "Después va la acción: I want to learn."},
+    {"en": "learn", "es": "aprender", "say": "lern"},
+    {"en": "I can", "es": "puedo", "say": "ai kan", "note_es": "Después va la acción directa, sin «to»: I can fix it."},
+    {"en": "fix it", "es": "arreglarlo", "say": "fiks it", "note_es": "Fix es «arreglar». It es «lo» o «la»: la cosa de la que se habla."},
+    {"en": "What do you", "es": "¿qué…? (pregunta para ti)", "say": "uat du iu", "note_es": "What es «qué». Do you avisa que es una pregunta para ti."},
+    {"en": "use", "es": "usar", "say": "ius"}
+  ],
+  "tip": {
+    "id": "want-to",
+    "title_es": "Después de I want va to",
+    "text_es": "«Quiero aprender» se dice «I want to learn»: entre want y la acción siempre va «to». Lo mismo en «I want to work». En cambio, después de «I can» la acción va directa, sin «to»: «I can fix it».",
+    "phrases": ["p1", "p3"]
+  },
+  "sound": {
+    "id": "er",
+    "title_es": "Learn y work suenan con «er»",
+    "text_es": "La «ear» de learn y la «or» de work suenan igual: parecido a «er», con la boca casi cerrada. Learn se dice «lern» y work se dice «uerk». No es «lirn» ni «uork».",
+    "words": [{"en": "learn", "say": "lern"}, {"en": "work", "say": "uerk"}]
+  },
+  "hunt": [
+    {"en": "learn", "es": "aprender", "say": "lern"},
+    {"en": "fix", "es": "arreglar", "say": "fiks"},
+    {"en": "for beginners", "es": "para principiantes", "say": "for bi-GUI-ners", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "fix", "options": ["fix", "what", "to"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "want", "options": ["want", "fix", "use"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want to learn?", "es": "¿Qué quieres aprender?", "say": "uat du iu uant tu lern", "answer": "p1", "keywords": ["want", "learn"]},
+    {"id": "q2", "en": "Can you fix it?", "es": "¿Lo puedes arreglar?", "say": "kan iu fiks it", "answer": "p2", "keywords": ["can", "fix"]},
+    {"id": "q3", "en": "Where do you want to work?", "es": "¿Dónde quieres trabajar?", "say": "uer du iu uant tu uerk", "answer": "p3", "keywords": ["want", "work"]}
+  ],
+  "review": [
+    {"lesson": "programming-2", "phrase": "p2"},
+    {"lesson": "programming-2", "phrase": "p4"},
+    {"lesson": "programming-1", "phrase": "p2"}
+  ]
+}
