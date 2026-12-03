@@ -1,0 +1,96 @@
+{
+  "format": 2,
+  "id": "hospitality-2",
+  "topic": "hospitality",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hago en mi turno",
+  "goal_es": "Vas a poder decir qué haces todo el día, cuándo no trabajas, cuándo hay más trabajo y cómo son los clientes.",
+  "slots": [
+    {"id": "task", "type": "choice", "ask_es": "¿Qué haces más en tu trabajo?", "options": [
+      {"en": "serve food", "es": "sirvo comida", "say": "serv fud"},
+      {"en": "take orders", "es": "tomo pedidos", "say": "teik OR-ders"},
+      {"en": "cook", "es": "cocino", "say": "kuk"},
+      {"en": "make coffee", "es": "preparo café", "say": "meik KO-fi"},
+      {"en": "make drinks", "es": "preparo tragos", "say": "meik drinks"},
+      {"en": "clean rooms", "es": "limpio habitaciones", "say": "kliin rums"},
+      {"en": "welcome guests", "es": "recibo a los huéspedes", "say": "UEL-kam guests"},
+      {"en": "give tours", "es": "hago tours", "say": "guiv turs"}
+    ]},
+    {"id": "off", "type": "choice", "ask_es": "¿Cuándo no trabajas?", "options": [
+      {"en": "on Mondays", "es": "los lunes", "say": "on MAN-deis"},
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "on holidays", "es": "los feriados", "say": "on JA-li-deis"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+    ]},
+    {"id": "busy", "type": "choice", "ask_es": "¿Cuándo hay más trabajo?", "options": [
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "on Fridays", "es": "los viernes", "say": "on FRAI-deis"},
+      {"en": "on Saturdays", "es": "los sábados", "say": "on SA-ter-deis"},
+      {"en": "at lunchtime", "es": "a la hora de almuerzo", "say": "at LANCH-taim"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "in the summer", "es": "en el verano", "say": "in de SA-mer"}
+    ]},
+    {"id": "trait", "type": "choice", "ask_es": "¿Cómo son los clientes?", "options": [
+      {"en": "nice", "es": "amables", "say": "nais"},
+      {"en": "friendly", "es": "simpáticos", "say": "FREND-li"},
+      {"en": "funny", "es": "divertidos", "say": "FA-ni"},
+      {"en": "demanding", "es": "exigentes", "say": "di-MAN-ding"},
+      {"en": "great", "es": "muy buenos", "say": "greit"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I {task} all day.", "es": "{task} todo el día.", "say": "ai {task} ol dei"},
+    {"id": "p2", "en": "I don't work {off}.", "es": "No trabajo {off}.", "say": "ai dount uerk {off}"},
+    {"id": "p3", "en": "It's always busy {busy}.", "es": "Siempre hay mucho trabajo {busy}.", "say": "its OL-ueis BI-si {busy}"},
+    {"id": "p4", "en": "The customers are {trait}.", "es": "Los clientes son {trait}.", "say": "de KAS-to-mers ar {trait}"},
+    {"id": "p5", "en": "I always say hello and thank you.", "es": "Siempre digo hola y gracias.", "say": "ai OL-ueis sei je-LOU and zank iu"}
+  ],
+  "words": [
+    {"en": "I don't", "es": "yo no", "say": "ai dount", "note_es": "Es la forma corta de I do not. Va antes de la acción."},
+    {"en": "It's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de It is. En inglés no se puede omitir."},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "busy", "es": "con mucho trabajo, ocupado", "say": "BI-si", "note_es": "Sirve para un lugar lleno de gente y para una persona ocupada."},
+    {"en": "The customers", "es": "los clientes", "say": "de KAS-to-mers", "note_es": "En un hotel también se dice guests, los huéspedes."},
+    {"en": "are", "es": "son, están", "say": "ar"},
+    {"en": "say hello", "es": "saludar, decir hola", "say": "sei je-LOU"},
+    {"en": "and thank you", "es": "y gracias", "say": "and zank iu"}
+  ],
+  "tip": {
+    "id": "its",
+    "title_es": "It's no se puede omitir",
+    "text_es": "En español decimos «Siempre hay mucho trabajo los sábados» o «Está lleno», sin nada antes. En inglés la frase no puede partir sin It's: «It's always busy on Saturdays». It's es la forma corta de It is.",
+    "phrases": ["p3"]
+  },
+  "sound": {
+    "id": "th-z",
+    "title_es": "La th de thank you",
+    "text_es": "Para decir thank, pon la punta de la lengua entre los dientes y sopla, como la z que se oye en España. No es una t: se dice «zank iu», no «tank iu». Si al principio te cuesta, una s suave también se entiende.",
+    "words": [{"en": "thank", "say": "zank"}]
+  },
+  "hunt": [
+    {"en": "busy", "es": "con mucho trabajo, ocupado", "say": "BI-si"},
+    {"en": "thank you", "es": "gracias", "say": "zank iu"},
+    {"en": "customers", "es": "clientes", "say": "KAS-to-mers"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "busy", "hello"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "say", "options": ["say", "are", "busy"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do all day?", "es": "¿Qué haces todo el día?", "say": "uat du iu du ol dei", "answer": "p1", "keywords": ["all", "day"]},
+    {"id": "q2", "en": "Do you work every day?", "es": "¿Trabajas todos los días?", "say": "du iu uerk EV-ri dei", "answer": "p2", "keywords": ["don't", "work"]},
+    {"id": "q3", "en": "Are the customers nice?", "es": "¿Los clientes son amables?", "say": "ar de KAS-to-mers nais", "answer": "p4", "keywords": ["customers"]}
+  ],
+  "review": [
+    {"lesson": "hospitality-1", "phrase": "p1"},
+    {"lesson": "hospitality-1", "phrase": "p2"}
+  ]
+}
