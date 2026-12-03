@@ -333,8 +333,9 @@ TypeScript and the Python tool is retired. Python remains what the owner uses fo
 
 **Stay on DynamoDB** (D10 covers the details). It costs nothing idle, is already deployed with point-in-time
 recovery and a template that keeps the table if the stack is deleted, and needs no connection management from
-a function. Considered and set aside: a relational database (friendlier to analysis, but another service, migrations and
-connections for ten users), and one JSON file per learner in S3 (simple, but no partial updates).
+a function. Considered and set aside: a relational database (friendlier to analysis, but another service,
+migrations and connections for ten users), and one JSON file per learner in S3 (simple, but no partial
+updates).
 
 What changes is the shape. Today each account holds the whole profile as one JSON string of at most 32 KiB,
 overwritten on every save. That loses data when two devices save, hides history from analysis, and has a
@@ -355,7 +356,8 @@ ceiling. Proposed:
 
 ## 9. Content pipeline and validation
 
-The content design is settled elsewhere (`docs/content-spec.md`); this is only how it flows.
+The content design is settled elsewhere (`docs/content-spec.md` and the content plan); this is only how it
+flows.
 
 1. Authors write JSON files under `content/` on a branch (methodology, section 9).
 2. On every pull request: the validator must print `OK`; the shared logic's own tests run against the
@@ -380,9 +382,10 @@ The content design is settled elsewhere (`docs/content-spec.md`); this is only h
 - Not recommended now: Amazon Cognito (a second system to learn and style for a flow that is already built);
   passkeys (good, but recovery is confusing for the learners in mind; revisit later); codes by e-mail (needs a
   domain and a mail service first).
-- For the plugin, ChatGPT will need to act for a learner. How (OAuth with the site as the authority, or a
-  pairing code) depends on the plugin study; the account service keeps account ids stable and tokens scoped by
-  audience so that either can be added.
+- For the plugin, ChatGPT will need to act for a learner. The plugin study's prototype expects OAuth, with
+  ChatGPT registering itself as a client, so the account service would later have to act as an authorization
+  server (section 13). Until then it keeps account ids stable and tokens scoped by audience, which is what
+  that step needs.
 
 ## 11. Analytics that respect privacy
 
@@ -393,7 +396,7 @@ Keep it that way, and add only what answers the owner's real questions (D9):
 - **A short, written list of first-party events** sent to the site's own API and stored with the account:
   class started and finished, step reached, voice unavailable, microphone unavailable or not understood,
   hand-off opened, note pasted, an error in the page. No free text, no audio, no address of the device.
-  Events expire after a fixed time.
+  Events expire after a fixed time. A guest sends none.
 - **The learner's own records** (what was completed, what was recalled) are product data, not analytics.
   Whether the owner may look at one learner's records needs that learner's yes (D10).
 - The privacy page lists every event in plain Spanish. A new event is a change to that page, hence the owner's.
