@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estado: navegador que no escucha · Ya Entendí</title>
+<meta name="robots" content="noindex">
+<script>
+/* Reader settings. The real build stores these in the profile; the mock-ups read them
+   from the address (?texto=grande&contraste=alto&movimiento=menos) so each state can be rendered. */
+(function(){var q=new URLSearchParams(location.search),d=document.documentElement;
+['texto','contraste','movimiento'].forEach(function(k){var v=q.get(k);if(v)d.setAttribute('data-'+k,v);});})();
+</script>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="dir-a dir-r">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="lesson">
+<header class="lesson-top"><a class="exit" href="06-home-next.html"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Salir</span></a><div class="stepper"><span>Escucha y repite · frase 2 de 3</span><div class="segs" role="img" aria-label="Paso 3 de 7"><i class="done"></i><i class="done"></i><i class="now"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div></header>
+<main id="contenido" class="lesson-page wide">
+  <div class="lesson-cols">
+    <div>
+      <p class="sheet note status"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.5v.5"/></svg><span>Este navegador no puede escucharte. Di la frase en voz alta y sigue: la clase es la misma. Si abriste este enlace desde una aplicación de mensajes, ábrelo en el navegador de tu celular.</span></p>
+      <div class="sheet"><div class="triple"><p class="es"><span class="label-sm">En español</span>Mi equipo favorito es Ferrari.</p><p class="en" lang="en">My favorite team is Ferrari.</p><p class="say"><span class="label-sm">Así se lee</span>mai FEI-vrit tiim is fe-RA-ri</p></div></div>
+      <div class="listen">
+  <button type="button" class="listen-main"><svg class="ic lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span><b>Escuchar</b><small>Primero lento, después normal</small></span></button>
+  <div class="again"><button type="button" class="toggle"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4.6h4.6"/></svg>Solo lento</button><button type="button" class="toggle"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4.6h4.6"/></svg>Solo normal</button></div>
+</div>
+      
+    </div>
+    <div>
+      <section class="sheet" aria-labelledby="pal"><h2 id="pal" style="font-size:var(--t-h3)">Palabras de esta frase</h2><ul class="words"><li><span><b lang="en">my</b><small>mai</small></span><span>mi</span></li><li><span><b lang="en">favorite</b><small>FEI-vrit</small></span><span>favorito, favorita</span></li><li><span><b lang="en">team</b><small>tiim</small></span><span>equipo</span></li><li><span><b lang="en">is</b><small>is</small></span><span>es</span></li></ul></section>
+    </div>
+  </div></main>
+<footer class="dock"><div class="dock-in say-dock"><button type="button" class="mic ghost" aria-label="Probar el micrófono"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><a class="btn primary grow" data-must-see href="15-lesson-notice.html"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lo dije en voz alta</a></div></footer></div>
+</body>
+</html>

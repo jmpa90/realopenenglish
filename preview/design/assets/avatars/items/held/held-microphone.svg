@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Microphone</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(10 190 190)">
+<path d="M183 176H199L196 238H186Z" fill="#2f3d6e"/>
+<path d="M180 166H202V178H180Z" fill="#ff6b4a"/>
+<circle cx="191" cy="150" r="18" fill="#c5cde3"/>
+<path d="M175 146h32M177 156h28M185 133v34M197 133v34" stroke-width="2"/>
+</g>
+</g>
+</svg>
