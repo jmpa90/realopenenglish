@@ -27,7 +27,7 @@
       {"en": "a snack", "es": "algo para picar", "say": "a snak"},
       {"en": "dinner", "es": "la cena", "say": "DI-ner"}
     ]},
-    {"id": "buddy", "type": "name", "ask_es": "¿Con quién hablas de las carreras?", "placeholder_es": "Escribe su nombre", "max": 15}
+    {"id": "buddy", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien hablas de las carreras?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15}
   ],
   "phrases": [
     {"id": "p1", "en": "I watched the race {where}.", "es": "Vi la carrera {where}.", "say": "ai uacht de reis {where}"},

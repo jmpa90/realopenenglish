@@ -50,7 +50,7 @@
   "sound": {
     "id": "h",
     "title_es": "La h de hello sí suena",
-    "text_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave. Hello suena «je-LOU» y help suena «jelp». Si no la dices, cuesta entenderte.",
+    "text_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave, sin raspar. Hello suena «je-LOU» y help suena «jelp». Si no la dices, cuesta entenderte.",
     "words": [{"en": "Hello", "say": "je-LOU"}, {"en": "help", "say": "jelp"}]
   },
   "hunt": [

@@ -18,7 +18,7 @@
       {"en": "a support technician", "es": "[técnico/a] de soporte", "say": "a sa-PORT tek-NI-shan"},
       {"en": "a student", "es": "estudiante", "say": "a STU-dent"}
     ]},
-    {"id": "tech", "type": "choice", "ask_es": "¿Con qué tecnología trabajas más?", "other": true, "options": [
+    {"id": "tech", "name_of": "brand", "type": "choice", "ask_es": "¿Con qué tecnología trabajas más?", "other": true, "options": [
       {"en": "JavaScript", "es": "JavaScript", "say": "YA-va-skript"},
       {"en": "Python", "es": "Python", "say": "PAI-zan"},
       {"en": "Java", "es": "Java", "say": "YA-va"},

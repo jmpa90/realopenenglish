@@ -8,7 +8,7 @@
   "title_es": "La Fórmula 1 y yo",
   "goal_es": "Vas a poder decir en inglés que te gusta la Fórmula 1, cuál es tu equipo, quién es tu piloto y cuándo ves las carreras.",
   "slots": [
-    {"id": "team", "type": "choice", "ask_es": "¿Cuál es tu equipo favorito?", "other": true, "options": [
+    {"id": "team", "name_of": "team", "type": "choice", "ask_es": "¿Cuál es tu equipo favorito?", "other": true, "options": [
       {"en": "Ferrari", "es": "Ferrari", "say": "fe-RA-ri"},
       {"en": "McLaren", "es": "McLaren", "say": "ma-KLA-ren"},
       {"en": "Mercedes", "es": "Mercedes", "say": "mer-SEI-dis"},
@@ -18,7 +18,7 @@
       {"en": "Alpine", "es": "Alpine", "say": "al-PIIN"},
       {"en": "Audi", "es": "Audi", "say": "AU-di"}
     ]},
-    {"id": "driver", "type": "name", "ask_es": "¿Quién es tu piloto favorito?", "placeholder_es": "Escribe su nombre"},
+    {"id": "driver", "name_of": "person", "type": "name", "ask_es": "¿Quién es tu piloto favorito?", "placeholder_es": "Escribe su nombre"},
     {"id": "when", "type": "choice", "ask_es": "¿Cuándo ves las carreras?", "options": [
       {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
       {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
@@ -45,7 +45,7 @@
     {"en": "my favorite", "es": "mi favorito, mi favorita", "say": "mai FEI-vrit", "note_es": "Se aprende como un bloque: my favorite team, my favorite driver."},
     {"en": "team", "es": "equipo", "say": "tiim"},
     {"en": "is", "es": "es", "say": "is"},
-    {"en": "driver", "es": "piloto", "say": "DRAI-ver", "note_es": "En la Fórmula 1 se dice driver. Pilot se usa para los aviones."},
+    {"en": "driver", "es": "piloto", "say": "DRAI-ver", "note_es": "En la Fórmula 1 se dice sobre todo driver. Pilot se oye, pero es más para aviones."},
     {"en": "I watch", "es": "veo", "say": "ai uach", "note_es": "Watch es ver algo que pasa en una pantalla o en vivo: carreras, partidos, series."},
     {"en": "the races", "es": "las carreras", "say": "de REI-sis"}
   ],

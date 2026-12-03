@@ -17,7 +17,7 @@
       {"en": "the pipeline", "es": "el pipeline", "say": "de PAIP-lain"},
       {"en": "my code", "es": "mi código", "say": "mai koud"}
     ]},
-    {"id": "tool", "type": "choice", "ask_es": "¿Qué herramienta usas más?", "other": true, "options": [
+    {"id": "tool", "name_of": "brand", "type": "choice", "ask_es": "¿Qué herramienta usas más?", "other": true, "options": [
       {"en": "Python", "es": "Python", "say": "PAI-zan"},
       {"en": "SQL", "es": "SQL", "say": "es-kiu-EL"},
       {"en": "Excel", "es": "Excel", "say": "ik-SEL"},

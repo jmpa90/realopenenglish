@@ -8,7 +8,7 @@
   "title_es": "Alguien importante para mí",
   "goal_es": "Vas a poder hablar de una persona cercana: con quién hablas todos los días, quién es para ti, cómo es y de dónde es.",
   "slots": [
-    {"id": "person", "type": "name", "ask_es": "¿Con quién hablas todos los días?", "placeholder_es": "Escribe su nombre", "max": 20},
+    {"id": "person", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 20},
     {"id": "relation", "type": "choice", "ask_es": "¿Quién es para ti?", "options": [
       {"en": "friend", "es": "amigo/a", "say": "frend"},
       {"en": "partner", "es": "pareja", "say": "PART-ner"},

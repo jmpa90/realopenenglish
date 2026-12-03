@@ -112,6 +112,11 @@ A row adds to the rows above it.
 
 - `slots`: 2 to 4 questions in Spanish. `choice` with 2 to 8 options `{en, es, say}` (at most 3 English
   words), or `name` for a proper name (at most one per lesson). `other: true` only on lists of proper names.
+  **Free text goes into an English phrase only as a proper name.** A `name` slot and an `other: true` slot carry
+  `name_of`: `person`, `pet`, `team`, `place`, `title` (a book, series, game or band) or `brand` (a make, a
+  program, a language). A person's or a pet's name is asked as a name ("¿Cómo se llama…?"), never "¿Con quién…?"
+  or "¿A quién…?", which invite "mi abuela" or a sentence. Anything that is not a name (a dish, a relative, a
+  word) is a `choice`. The validator refuses the rest.
   A slot reused from an earlier session of the topic is copied exactly.
 - `phrases`: `p1` to `p5`, each `{id, en, es, say}`, at most one slot of the lesson plus one reserved slot
   (`{name}`, `{pron}`, `{poss}`; in `my-interest` also `{thing}`, `{do}` and, in Spanish only, `{doinf}`).

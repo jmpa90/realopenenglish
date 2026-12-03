@@ -36,7 +36,7 @@
       {"en": "rested", "es": "descansé", "say": "RES-tid"},
       {"en": "watched a movie", "es": "vi una película", "say": "uacht a MU-vi"}
     ]},
-    {"id": "person", "type": "name", "ask_es": "¿Con quién hablas todos los días?", "placeholder_es": "Escribe su nombre", "max": 20}
+    {"id": "person", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 20}
   ],
   "phrases": [
     {"id": "p1", "en": "I got up and had {drink}.", "es": "Me levanté y tomé {drink}.", "say": "ai gat ap and jad {drink}"},

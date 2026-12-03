@@ -56,7 +56,7 @@
   ],
   "tip": {
     "id": "its",
-    "title_es": "It's no se puede omitir",
+    "title_es": "No se puede omitir el it's",
     "text_es": "En español decimos «Es un trabajo importante» y no hace falta nada antes. En inglés la frase no puede partir sin It's: «It's an important job». It's es la forma corta de It is y equivale a «es» o «está».",
     "phrases": ["p1"]
   },

@@ -8,7 +8,7 @@
   "title_es": "Los libros y yo",
   "goal_es": "Vas a poder decir en inglés que te gusta leer, cuál es tu libro favorito, qué lees y cuándo lees.",
   "slots": [
-    {"id": "title", "type": "name", "ask_es": "¿Cuál es tu libro favorito?", "placeholder_es": "Escribe el título"},
+    {"id": "title", "name_of": "title", "type": "name", "ask_es": "¿Cuál es tu libro favorito?", "placeholder_es": "Escribe el título"},
     {"id": "kind", "type": "choice", "ask_es": "¿Qué lees más?", "options": [
       {"en": "novels", "es": "novelas", "say": "NA-vels"},
       {"en": "short stories", "es": "cuentos", "say": "short STO-ris"},

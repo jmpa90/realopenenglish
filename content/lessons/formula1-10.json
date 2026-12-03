@@ -9,7 +9,7 @@
   "goal_es": "Vas a poder preguntar si alguien vio la carrera y si le gustó, y decir qué no viste y qué fue lo que más te gustó.",
   "slots": [
     {"id": "skip", "type": "choice", "ask_es": "¿Qué es lo que casi nunca ves?", "options": [
-      {"en": "practice", "es": "las prácticas libres", "say": "PRAK-tis"},
+      {"en": "free practice", "es": "las prácticas libres", "say": "fri PRAK-tis"},
       {"en": "qualifying", "es": "la clasificación", "say": "KUA-li-fai-ing"},
       {"en": "the sprint", "es": "el sprint", "say": "de sprint"},
       {"en": "the interviews", "es": "las entrevistas", "say": "de IN-ter-vius"},

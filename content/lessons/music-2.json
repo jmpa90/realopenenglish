@@ -33,7 +33,7 @@
       {"en": "loud", "es": "fuerte", "say": "laud"},
       {"en": "dance", "es": "bailable", "say": "dans"}
     ]},
-    {"id": "artist", "type": "name", "ask_es": "¿Quién es tu artista o banda favorita?", "placeholder_es": "Escribe el nombre"}
+    {"id": "artist", "name_of": "person", "type": "name", "ask_es": "¿Quién es tu artista o banda favorita?", "placeholder_es": "Escribe el nombre"}
   ],
   "phrases": [
     {"id": "p1", "en": "I listen to music {where}.", "es": "Escucho música {where}.", "say": "ai LI-sen tu MIU-sik {where}"},

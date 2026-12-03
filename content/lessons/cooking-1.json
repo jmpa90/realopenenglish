@@ -8,7 +8,7 @@
   "title_es": "La cocina y yo",
   "goal_es": "Vas a poder decir en inglés que te gusta cocinar, cuál es tu plato favorito, para quién cocinas, cuándo y qué ingrediente usas mucho.",
   "slots": [
-    {"id": "dish", "type": "name", "ask_es": "¿Cuál es tu plato favorito para cocinar?", "placeholder_es": "Escribe el plato"},
+    {"id": "dish", "type": "choice", "ask_es": "¿Cuál es tu plato favorito para cocinar?", "options": [{"en": "pasta", "es": "la pasta", "say": "PAS-ta"}, {"en": "empanadas", "es": "las empanadas", "say": "em-pa-NA-das"}, {"en": "soup", "es": "la sopa", "say": "sup"}, {"en": "cazuela", "es": "la cazuela", "say": "ka-SUEI-la"}, {"en": "barbecue", "es": "el asado", "say": "BAR-bi-kiu"}, {"en": "chicken and rice", "es": "el pollo con arroz", "say": "CHI-ken and rais"}, {"en": "fish", "es": "el pescado", "say": "fish"}, {"en": "cake", "es": "la torta", "say": "keik"}]},
     {"id": "who", "type": "choice", "ask_es": "¿Para quién cocinas?", "options": [
       {"en": "my family", "es": "mi familia", "say": "mai FA-mi-li"},
       {"en": "my kids", "es": "mis hijos", "say": "mai kids"},

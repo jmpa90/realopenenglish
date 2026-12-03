@@ -32,7 +32,7 @@
       {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"},
       {"en": "addictive", "es": "adictivo", "say": "a-DIK-tiv"}
     ]},
-    {"id": "game", "type": "name", "ask_es": "¿Cuál es tu juego favorito?", "placeholder_es": "Escribe el nombre del juego", "max": 21}
+    {"id": "game", "name_of": "title", "type": "name", "ask_es": "¿Cuál es tu juego favorito?", "placeholder_es": "Escribe el nombre del juego", "max": 21}
   ],
   "phrases": [
     {"id": "p1", "en": "I play {often}.", "es": "Juego {often}.", "say": "ai plei {often}"},

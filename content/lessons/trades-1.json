@@ -9,7 +9,7 @@
   "goal_es": "Vas a poder decir en inglés cuál es tu oficio, qué haces, dónde trabajas y con quién.",
   "slots": [
     {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu oficio?", "options": [
-      {"en": "a construction worker", "es": "[maestro/a] de la construcción", "say": "a kon-STRAK-shon UER-ker"},
+      {"en": "a construction worker", "es": "[trabajador/a] de la construcción", "say": "a kon-STRAK-shon UER-ker"},
       {"en": "an electrician", "es": "electricista", "say": "an i-lek-TRI-shan"},
       {"en": "a plumber", "es": "gasfíter", "say": "a PLA-mer"},
       {"en": "a carpenter", "es": "[carpintero/a]", "say": "a KAR-pen-ter"},
@@ -71,8 +71,8 @@
   "sound": {
     "id": "h",
     "title_es": "La h de hands sí suena",
-    "text_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave. Hands suena «jands», no «ands». Lo mismo pasa en houses, que suena «JAU-sis».",
-    "words": [{"en": "hands", "say": "jands"}, {"en": "houses", "say": "JAU-sis"}]
+    "text_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave, sin raspar. Hands suena «jands», no «ands».",
+    "words": [{"en": "hands", "say": "jands"}]
   },
   "hunt": [
     {"en": "build", "es": "construir", "say": "bild"},

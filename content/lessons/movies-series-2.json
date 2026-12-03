@@ -32,7 +32,7 @@
       {"en": "long", "es": "larga", "say": "long"},
       {"en": "amazing", "es": "increíble", "say": "a-MEI-sing"}
     ]},
-    {"id": "title", "type": "name", "ask_es": "¿Cuál es tu serie o película favorita?", "placeholder_es": "Escribe el título"}
+    {"id": "title", "name_of": "title", "type": "name", "ask_es": "¿Cuál es tu serie o película favorita?", "placeholder_es": "Escribe el título"}
   ],
   "phrases": [
     {"id": "p1", "en": "I {freq} watch a movie on weekends.", "es": "{freq} veo una película los fines de semana.", "say": "ai {freq} uach a MU-vi on UIIK-ends"},

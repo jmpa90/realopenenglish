@@ -8,7 +8,7 @@
   "title_es": "Viajar y yo",
   "goal_es": "Vas a poder decir en inglés que te gusta viajar, cuál es tu lugar favorito, con quién y cómo viajas, y qué paisaje te encanta.",
   "slots": [
-    {"id": "place", "type": "name", "ask_es": "¿Cuál es tu lugar favorito para viajar?", "placeholder_es": "Escribe el lugar"},
+    {"id": "place", "name_of": "place", "type": "name", "ask_es": "¿Cuál es tu lugar favorito para viajar?", "placeholder_es": "Escribe el lugar"},
     {"id": "who", "type": "choice", "ask_es": "¿Con quién viajas?", "options": [
       {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
       {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},

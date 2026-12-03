@@ -8,7 +8,7 @@
   "title_es": "Lo que viene en mi trabajo",
   "goal_es": "Vas a poder decir qué vas a aprender, qué vas a terminar y cuándo vas a presentar tu trabajo, y contar tu plan para el fin de semana.",
   "slots": [
-    {"id": "skill", "type": "choice", "ask_es": "¿Qué quieres aprender?", "other": true, "options": [
+    {"id": "skill", "name_of": "brand", "type": "choice", "ask_es": "¿Qué quieres aprender?", "other": true, "options": [
       {"en": "Python", "es": "Python", "say": "PAI-zan"},
       {"en": "SQL", "es": "SQL", "say": "es-kiu-EL"},
       {"en": "R", "es": "R", "say": "ar"},

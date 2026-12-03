@@ -38,7 +38,7 @@
       {"en": "at a school", "es": "en un colegio", "say": "at a skul"},
       {"en": "at a hospital", "es": "en un hospital", "say": "at a JAS-pi-tal"}
     ]},
-    {"id": "tool", "type": "choice", "ask_es": "¿Qué programa usas todos los días?", "other": true, "options": [
+    {"id": "tool", "name_of": "brand", "type": "choice", "ask_es": "¿Qué programa usas todos los días?", "other": true, "options": [
       {"en": "Excel", "es": "Excel", "say": "ik-SEL"},
       {"en": "Word", "es": "Word", "say": "uerd"},
       {"en": "Outlook", "es": "Outlook", "say": "AUT-luk"},
@@ -73,7 +73,7 @@
   "sound": {
     "id": "h",
     "title_es": "La h de Hi sí suena",
-    "text_es": "En español la h es muda. En inglés se pronuncia: es un soplo de aire, como una j muy suave. Hi se dice «jai». Si no dices la h, suena igual que I, que significa «yo».",
+    "text_es": "En español la h es muda. En inglés se pronuncia: es un soplo de aire, como una j muy suave, sin raspar. Hi se dice «jai». Si no dices la h, suena igual que I, que significa «yo».",
     "words": [{"en": "Hi", "say": "jai"}]
   },
   "hunt": [

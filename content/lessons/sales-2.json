@@ -66,7 +66,7 @@
   "sound": {
     "id": "h",
     "title_es": "La h de help sí suena",
-    "text_es": "En inglés la h se dice: es un soplo de aire, como una j muy suave. Help suena «jelp», no «elp». Pon la mano frente a la boca: tienes que sentir el aire.",
+    "text_es": "En inglés la h se dice: es un soplo de aire, como una j muy suave, sin raspar. Help suena «jelp», no «elp». Pon la mano frente a la boca: tienes que sentir el aire.",
     "words": [{"en": "help", "say": "jelp"}]
   },
   "hunt": [

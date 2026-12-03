@@ -46,7 +46,7 @@
   "sound": {
     "id": "h",
     "title_es": "La h sí suena: have, home",
-    "text_es": "En inglés la h no es muda. Es un soplo de aire, parecido a una j muy suave: have suena «jav» y home suena «joum». Si no la dices, la palabra no se entiende.",
+    "text_es": "En inglés la h no es muda. Es un soplo de aire, parecido a una j muy suave, sin raspar: have suena «jav» y home suena «joum». Si no la dices, la palabra no se entiende.",
     "words": [{"en": "have", "say": "jav"}, {"en": "home", "say": "joum"}]
   },
   "hunt": [

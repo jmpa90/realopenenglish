@@ -8,7 +8,7 @@
   "title_es": "¿Juegas conmigo?",
   "goal_es": "Vas a poder decir en inglés que quieres jugar en inglés, qué puedes hacer y qué no, e invitar a otra persona a jugar contigo.",
   "slots": [
-    {"id": "game", "type": "name", "ask_es": "¿Cuál es tu juego favorito?", "placeholder_es": "Escribe el nombre del juego", "max": 21},
+    {"id": "game", "name_of": "title", "type": "name", "ask_es": "¿Cuál es tu juego favorito?", "placeholder_es": "Escribe el nombre del juego", "max": 21},
     {"id": "can", "type": "choice", "ask_es": "¿Qué puedes hacer?", "options": [
       {"en": "play for hours", "es": "jugar por horas", "say": "plei for AU-ers"},
       {"en": "play all night", "es": "jugar toda la noche", "say": "plei ol nait"},

@@ -8,7 +8,7 @@
   "title_es": "Quiero ver a mi familia",
   "goal_es": "Vas a poder decir a quién quieres visitar, qué puedes hacer por tu familia y qué quieres hacer con ella, y preguntarle a otra persona.",
   "slots": [
-    {"id": "relname", "type": "name", "ask_es": "¿A quién de tu familia ves poco?", "placeholder_es": "Escribe su nombre"},
+    {"id": "relname", "type": "choice", "ask_es": "¿A quién de tu familia ves poco?", "options": [{"en": "my grandkids", "es": "mis nietos", "say": "mai GRAND-kids"}, {"en": "my kids", "es": "mis hijos", "say": "mai kids"}, {"en": "my mom", "es": "mi mamá", "say": "mai mam"}, {"en": "my dad", "es": "mi papá", "say": "mai dad"}, {"en": "my sister", "es": "mi hermana", "say": "mai SIS-ter"}, {"en": "my brother", "es": "mi hermano", "say": "mai BRA-der"}, {"en": "my parents", "es": "mis papás", "say": "mai PE-rents"}, {"en": "my cousins", "es": "mis primos", "say": "mai KA-sins"}]},
     {"id": "cando", "type": "choice", "ask_es": "¿Qué puedes hacer tú por tu familia?", "options": [
       {"en": "cook", "es": "cocinar", "say": "kuk"},
       {"en": "make lunch", "es": "hacer el almuerzo", "say": "meik lanch"},

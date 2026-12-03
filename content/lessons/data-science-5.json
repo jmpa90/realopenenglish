@@ -8,7 +8,7 @@
   "title_es": "Con quién trabajo",
   "goal_es": "Vas a poder hablar de la persona con la que más trabajas: quién es, cómo es y cómo es su trabajo. También vas a poder decir quiénes trabajan contigo.",
   "slots": [
-    {"id": "mate", "type": "name", "ask_es": "¿Con quién trabajas o estudias más?", "placeholder_es": "Escribe su nombre"},
+    {"id": "mate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien trabajas o estudias?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa"},
     {"id": "rel", "type": "choice", "ask_es": "¿Quién es para ti?", "options": [
       {"en": "boss", "es": "jefe/a", "say": "bos"},
       {"en": "teammate", "es": "compañero/a de equipo", "say": "TIIM-meit"},
@@ -58,7 +58,7 @@
   "sound": {
     "id": "h",
     "title_es": "La h de He's sí suena",
-    "text_es": "En inglés la h se pronuncia: es un soplo de aire, como una j muy suave. He's suena «jiis» y Her suena «jer». Si no la dices, He's se confunde con is.",
+    "text_es": "En inglés la h se pronuncia: es un soplo de aire, como una j muy suave, sin raspar. He's suena «jiis» y Her suena «jer». Si no la dices, He's se confunde con is.",
     "words": [{"en": "He's", "say": "jiis"}, {"en": "Her", "say": "jer"}]
   },
   "hunt": [

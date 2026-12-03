@@ -18,7 +18,7 @@
       {"en": "offer services", "es": "ofrezco servicios", "say": "O-fer SER-vi-sis"},
       {"en": "fix things", "es": "hago reparaciones", "say": "fiks zings"}
     ]},
-    {"id": "city", "type": "name", "ask_es": "¿En qué ciudad o comuna está tu negocio?", "placeholder_es": "Escribe la ciudad o la comuna"},
+    {"id": "city", "name_of": "place", "type": "name", "ask_es": "¿En qué ciudad o comuna está tu negocio?", "placeholder_es": "Escribe la ciudad o la comuna"},
     {"id": "who", "type": "choice", "ask_es": "¿Con quién trabajas?", "options": [
       {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"},
       {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
@@ -53,7 +53,7 @@
   "sound": {
     "id": "h",
     "title_es": "La h de have sí suena",
-    "text_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave. Have suena «jav», no «av». Pon la mano frente a la boca: tienes que sentir el aire.",
+    "text_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave, sin raspar. Have suena «jav», no «av». Pon la mano frente a la boca: tienes que sentir el aire.",
     "words": [{"en": "have", "say": "jav"}]
   },
   "hunt": [

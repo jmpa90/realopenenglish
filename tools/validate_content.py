@@ -69,6 +69,8 @@ def new_words(n):
 #   thing, do: the learner's interest, from content/interests.json; only in the generic topic.
 #   doinf: Spanish only, the infinitive of {do} ("Quiero {doinf} más").
 RESERVED = {"name", "pron", "poss", "thing", "do"}
+# The proper names a learner may type into a slot that goes inside an English sentence (spec 4.2, "Slot").
+NAME_KINDS = {"person", "pet", "team", "place", "title", "brand"}
 ES_ONLY = {"doinf": "do"}
 RESERVED_VALUES = {
     "pron": [{"id": "he", "en": "he's", "es": "él", "say": "jiis"},
@@ -975,13 +977,25 @@ def check_lesson(rep, path, lesson, ctx):
             rep.add(w, f"duplicate slot {sid}")
         slots[sid] = s
         check_es(rep, f"{w}.ask_es", s.get("ask_es"), TEXT_LIMITS["ask_es"])
+        # Free text goes into an English sentence only as a proper name (tester round 1, coordinator's rule): a
+        # typed slot says what kind of name it takes, and one about a person or a pet asks for the name itself,
+        # never "¿Con quién…?" or "¿A quién…?", which invite "mi abuela" or a whole sentence.
+        if s.get("type") == "name" or s.get("other"):
+            if s.get("name_of") not in NAME_KINDS:
+                rep.add(w, f"a slot the learner types into (type 'name' or 'other: true') must say which proper name "
+                           f"it takes: name_of one of {sorted(NAME_KINDS)}; anything else is a choice")
+            elif s.get("type") == "name" and s["name_of"] in ("person", "pet") and not re.search(r"\b(llama|nombre)\b", s.get("ask_es", "")) \
+                    and not re.match(r"¿(Quién|Qué futbolista)", s.get("ask_es", "")):
+                rep.add(w, "a slot for a person's or a pet's name asks for the name (\"¿Cómo se llama…?\")")
+        elif "name_of" in s:
+            rep.add(w, "name_of is only for a slot the learner types into")
         if s.get("type") == "name":
-            extra = set(s) - {"id", "type", "ask_es", "placeholder_es", "max"}
+            extra = set(s) - {"id", "type", "ask_es", "placeholder_es", "max", "name_of"}
             check_es(rep, f"{w}.placeholder_es", s.get("placeholder_es"), TEXT_LIMITS["placeholder_es"])
             if not 2 <= int(s.get("max", NAME_SLOT_MAX)) <= NAME_SLOT_MAX:
                 rep.add(w, f"max must be between 2 and {NAME_SLOT_MAX}")
         elif s.get("type") == "choice":
-            extra = set(s) - {"id", "type", "ask_es", "options", "other"}
+            extra = set(s) - {"id", "type", "ask_es", "options", "other", "name_of"}
             opts = s.get("options") or []
             if not OPTIONS[0] <= len(opts) <= OPTIONS[1]:
                 rep.add(w, f"between {OPTIONS[0]} and {OPTIONS[1]} options are needed")
@@ -1515,7 +1529,7 @@ def show_prompt(lesson, ctx, by_id, quiet=False):
     later = dict(last={"title": "La clase anterior", "ok": 4, "total": 5,
                        "comment": "Dijiste muy claro tu equipo favorito; practica la palabra driver."},
                  review=["I like Formula 1. = Me gusta la Fórmula 1.", "My favorite team is Ferrari. = Mi equipo favorito es Ferrari."],
-                 week=week, about="Soy mecánico y me gusta la Fórmula 1", facts=["Soy mujer: háblame en femenino.", "Trátame de tú."])
+                 week=week, about="Soy mecánico y me gusta la Fórmula 1", facts=["Háblame en femenino.", "Trátame de tú."])
     if lesson["kind"] == "checkpoint":
         phrases = []
         for r in lesson["review"][: ctx.handoff["limits"]["checkpoint_phrases"]]:
