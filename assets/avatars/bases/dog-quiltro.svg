@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Scruffy grey mixed-breed dog</title>
+<defs>
+<clipPath id="dog-quiltro-head">
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+</clipPath>
+<clipPath id="dog-quiltro-body">
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+</clipPath>
+</defs>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<!-- behind the head: ears, whiskers -->
+<path d="M56 100L51 36Q50 27 58 31L110 58Z" fill="#737b91"/>
+<path d="M63 86L60 46L90 62Z" fill="#5d6478" stroke="none"/>
+<!-- body -->
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z" fill="#a4abbc" stroke="none"/>
+<g clip-path="url(#dog-quiltro-body)">
+<ellipse cx="120" cy="244" rx="34" ry="46" fill="#fff1dc" stroke="none"/>
+</g>
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+<!-- head -->
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z" fill="#a4abbc" stroke="none"/>
+<g clip-path="url(#dog-quiltro-head)">
+<path d="M150 40H200V112C176 116 156 96 150 40Z" fill="#737b91" stroke="none"/>
+</g>
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+<!-- in front of the head: floppy ears, tufts -->
+<g transform="matrix(-1 0 0 1 240 0)">
+<path d="M72 58C50 52 34 72 34 104C34 132 46 148 58 144C70 140 72 114 76 96C78 82 84 72 88 62Z" fill="#737b91"/>
+</g>
+<path d="M104 53q2-16 13-6q6-13 15 0q9-4 6 8" fill="#a4abbc"/>
+<!-- face -->
+<ellipse cx="120" cy="141" rx="31" ry="24" fill="#fff1dc" stroke="none"/>
+<ellipse cx="96" cy="108" rx="7" ry="8.5" fill="#17203a" stroke="none"/>
+<circle cx="93.5" cy="105" r="2.4" fill="#fff" stroke="none"/>
+<ellipse cx="144" cy="108" rx="7" ry="8.5" fill="#17203a" stroke="none"/>
+<circle cx="141.5" cy="105" r="2.4" fill="#fff" stroke="none"/>
+<ellipse cx="120" cy="128" rx="10.5" ry="7.5" fill="#17203a" stroke="none"/>
+<path d="M120 135v8M120 143q-7 8-15 2M120 143q7 8 15 2" stroke-width="3"/>
+</g>
+</svg>

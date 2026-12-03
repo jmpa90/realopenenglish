@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Beagle</title>
+<defs>
+<clipPath id="dog-beagle-head">
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+</clipPath>
+<clipPath id="dog-beagle-body">
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+</clipPath>
+</defs>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<!-- body -->
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z" fill="#fff1dc" stroke="none"/>
+<g clip-path="url(#dog-beagle-body)">
+<path d="M30 250V170H86C76 200 74 226 78 250Z" fill="#c07a42" stroke="none"/>
+<path d="M210 250V170H154C164 200 166 226 162 250Z" fill="#c07a42" stroke="none"/>
+</g>
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+<!-- head -->
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z" fill="#fff1dc" stroke="none"/>
+<g clip-path="url(#dog-beagle-head)">
+<path d="M40 40H112C112 84 108 118 92 138C72 142 52 134 40 120Z" fill="#c07a42" stroke="none"/>
+<g transform="matrix(-1 0 0 1 240 0)">
+<path d="M40 40H112C112 84 108 118 92 138C72 142 52 134 40 120Z" fill="#c07a42" stroke="none"/>
+</g>
+</g>
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+<!-- in front of the head: floppy ears, tufts -->
+<path d="M72 58C50 52 34 72 34 104C34 132 46 148 58 144C70 140 72 114 76 96C78 82 84 72 88 62Z" fill="#8a5536"/>
+<g transform="matrix(-1 0 0 1 240 0)">
+<path d="M72 58C50 52 34 72 34 104C34 132 46 148 58 144C70 140 72 114 76 96C78 82 84 72 88 62Z" fill="#8a5536"/>
+</g>
+<!-- face -->
+<ellipse cx="120" cy="141" rx="31" ry="24" fill="#fff1dc" stroke="none"/>
+<ellipse cx="96" cy="108" rx="7" ry="8.5" fill="#17203a" stroke="none"/>
+<circle cx="93.5" cy="105" r="2.4" fill="#fff" stroke="none"/>
+<ellipse cx="144" cy="108" rx="7" ry="8.5" fill="#17203a" stroke="none"/>
+<circle cx="141.5" cy="105" r="2.4" fill="#fff" stroke="none"/>
+<ellipse cx="120" cy="128" rx="10.5" ry="7.5" fill="#17203a" stroke="none"/>
+<path d="M120 135v8M120 143q-7 8-15 2M120 143q7 8 15 2" stroke-width="3"/>
+</g>
+</svg>
