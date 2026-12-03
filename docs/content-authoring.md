@@ -118,6 +118,10 @@ A row adds to the rows above it.
   or "¿A quién…?", which invite "mi abuela" or a sentence. Anything that is not a name (a dish, a relative, a
   word) is a `choice`. The validator refuses the rest.
   A slot reused from an earlier session of the topic is copied exactly.
+  A `name` slot about a favourite or a place (a player, an artist, a title, a city) carries `"optional": true`:
+  the learner may tap «Prefiero saltar esta». Every phrase or question that uses it then carries `"skip":
+  {en, es, say}`, neutral words held to the same rules, with no slot; a question answered by a skipped phrase is
+  not asked. Never put words in the learner's mouth: «número uno» for "favorite" is a claim they did not make.
 - `phrases`: `p1` to `p5`, each `{id, en, es, say}`, at most one slot of the lesson plus one reserved slot
   (`{name}`, `{pron}`, `{poss}`; in `my-interest` also `{thing}`, `{do}` and, in Spanish only, `{doinf}`).
   With `{pron}`, the Spanish is `{pron} es …` or `{pron} está …`; with `{poss}`, the Spanish says "Su".
@@ -221,6 +225,8 @@ topic with all twelve.
 | Grammar from a later session | *because* in session 2, *was* in session 5 | wait for its session |
 | Too much new in the core | six new words in `p1` to `p3` | move a phrase to `p4`, or teach a chunk |
 | British words or spelling | *favourite, football, film* | *favorite, soccer, movie* |
+| A sound compared with Spain | «como la z de España» | describe it: «como una s dicha con la punta de la lengua afuera» |
+| «es» before a plural option | «Mi plato favorito es las empanadas» | a singular option, or reword |
 | Spain-only Spanish, or slang | "coche", "ordenador", "vale", "bacán" | "auto", "computador", "ya", "muy bueno" |
 | Teaching a word twice | *I watch* in `words` of sessions 1 and 2 | list it once, reuse it freely |
 | A distractor that also works | *I ___ Formula 1*: like / watch | words of another kind: like / my / team |

@@ -33,13 +33,13 @@
       {"en": "loud", "es": "fuerte", "say": "laud"},
       {"en": "dance", "es": "bailable", "say": "dans"}
     ]},
-    {"id": "artist", "name_of": "person", "type": "name", "ask_es": "¿Quién es tu artista o banda favorita?", "placeholder_es": "Escribe el nombre"}
+    {"id": "artist", "name_of": "person", "type": "name", "optional": true, "ask_es": "¿Quién es tu artista o banda favorita?", "placeholder_es": "Escribe el nombre"}
   ],
   "phrases": [
     {"id": "p1", "en": "I listen to music {where}.", "es": "Escucho música {where}.", "say": "ai LI-sen tu MIU-sik {where}"},
     {"id": "p2", "en": "I don't listen to music {dontwhen}.", "es": "No escucho música {dontwhen}.", "say": "ai dount LI-sen tu MIU-sik {dontwhen}"},
     {"id": "p3", "en": "It's {feel} music.", "es": "Es música {feel}.", "say": "its {feel} MIU-sik"},
-    {"id": "p4", "en": "I always listen to {artist}.", "es": "Siempre escucho a {artist}.", "say": "ai OL-ueis LI-sen tu {artist}"},
+    {"id": "p4", "en": "I always listen to {artist}.", "es": "Siempre escucho a {artist}.", "say": "ai OL-ueis LI-sen tu {artist}", "skip": {"en": "I always listen to music.", "es": "Siempre escucho música.", "say": "ai OL-ueis LI-sen tu MIU-sik"}},
     {"id": "p5", "en": "I'm happy when I listen to music.", "es": "Estoy feliz cuando escucho música.", "say": "aim JA-pi uen ai LI-sen tu MIU-sik"}
   ],
   "words": [

@@ -18,7 +18,7 @@
       {"en": "offer services", "es": "ofrezco servicios", "say": "O-fer SER-vi-sis"},
       {"en": "fix things", "es": "hago reparaciones", "say": "fiks zings"}
     ]},
-    {"id": "city", "name_of": "place", "type": "name", "ask_es": "¿En qué ciudad o comuna está tu negocio?", "placeholder_es": "Escribe la ciudad o la comuna"},
+    {"id": "city", "name_of": "place", "type": "name", "optional": true, "ask_es": "¿En qué ciudad o comuna está tu negocio?", "placeholder_es": "Escribe la ciudad o la comuna"},
     {"id": "who", "type": "choice", "ask_es": "¿Con quién trabajas?", "options": [
       {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"},
       {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
@@ -31,7 +31,7 @@
   "phrases": [
     {"id": "p1", "en": "I have my own business.", "es": "Tengo mi propio negocio.", "say": "ai jav mai oun BIS-nes"},
     {"id": "p2", "en": "I {does}.", "es": "{does}.", "say": "ai {does}"},
-    {"id": "p3", "en": "My business is in {city}.", "es": "Mi negocio está en {city}.", "say": "mai BIS-nes is in {city}"},
+    {"id": "p3", "en": "My business is in {city}.", "es": "Mi negocio está en {city}.", "say": "mai BIS-nes is in {city}", "skip": {"en": "I work in my business.", "es": "Trabajo en mi negocio.", "say": "ai uerk in mai BIS-nes"}},
     {"id": "p4", "en": "I work {who}.", "es": "Trabajo {who}.", "say": "ai uerk {who}"},
     {"id": "p5", "en": "I work for myself.", "es": "Trabajo por mi cuenta.", "say": "ai uerk for mai-SELF"}
   ],

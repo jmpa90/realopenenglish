@@ -50,7 +50,7 @@
   "sound": {
     "id": "silent-e",
     "title_es": "La e final de time y use no suena",
-    "text_es": "En muchas palabras la e del final se escribe pero no se dice. Time no es «ti-me»: es «taim». Use es «ius». Esa e muda avisa que la vocal de antes cambia: la i de time suena «ai».",
+    "text_es": "En muchas palabras la e del final se escribe pero no se dice. Time no es «ti-me»: es «taim», y use se dice «ius». Esa e muda avisa que la vocal de antes cambia: la i de time suena «ai».",
     "words": [{"en": "time", "say": "taim"}, {"en": "use", "say": "ius"}]
   },
   "hunt": [

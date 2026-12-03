@@ -8,7 +8,7 @@
   "title_es": "Viajar y yo",
   "goal_es": "Vas a poder decir en inglés que te gusta viajar, cuál es tu lugar favorito, con quién y cómo viajas, y qué paisaje te encanta.",
   "slots": [
-    {"id": "place", "name_of": "place", "type": "name", "ask_es": "¿Cuál es tu lugar favorito para viajar?", "placeholder_es": "Escribe el lugar"},
+    {"id": "place", "name_of": "place", "type": "name", "optional": true, "ask_es": "¿Cuál es tu lugar favorito para viajar?", "placeholder_es": "Escribe el lugar"},
     {"id": "who", "type": "choice", "ask_es": "¿Con quién viajas?", "options": [
       {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
       {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
@@ -34,7 +34,7 @@
   ],
   "phrases": [
     {"id": "p1", "en": "I like to travel.", "es": "Me gusta viajar.", "say": "ai laik tu TRA-vel"},
-    {"id": "p2", "en": "My favorite place is {place}.", "es": "Mi lugar favorito es {place}.", "say": "mai FEI-vrit pleis is {place}"},
+    {"id": "p2", "en": "My favorite place is {place}.", "es": "Mi lugar favorito es {place}.", "say": "mai FEI-vrit pleis is {place}", "skip": {"en": "I love to travel.", "es": "Me encanta viajar.", "say": "ai lav tu TRA-vel"}},
     {"id": "p3", "en": "I travel {who}.", "es": "Viajo {who}.", "say": "ai TRA-vel {who}"},
     {"id": "p4", "en": "I travel {how}.", "es": "Viajo {how}.", "say": "ai TRA-vel {how}"},
     {"id": "p5", "en": "I love {scene}.", "es": "Me encanta {scene}.", "say": "ai lav {scene}"}

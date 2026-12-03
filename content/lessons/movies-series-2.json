@@ -32,14 +32,14 @@
       {"en": "long", "es": "larga", "say": "long"},
       {"en": "amazing", "es": "increíble", "say": "a-MEI-sing"}
     ]},
-    {"id": "title", "name_of": "title", "type": "name", "ask_es": "¿Cuál es tu serie o película favorita?", "placeholder_es": "Escribe el título"}
+    {"id": "title", "name_of": "title", "type": "name", "optional": true, "ask_es": "¿Cuál es tu serie o película favorita?", "placeholder_es": "Escribe el título"}
   ],
   "phrases": [
     {"id": "p1", "en": "I {freq} watch a movie on weekends.", "es": "{freq} veo una película los fines de semana.", "say": "ai {freq} uach a MU-vi on UIIK-ends"},
     {"id": "p2", "en": "I don't watch {nokind}.", "es": "No veo {nokind}.", "say": "ai dount uach {nokind}"},
     {"id": "p3", "en": "It's {feel}.", "es": "Es {feel}.", "say": "its {feel}"},
     {"id": "p4", "en": "The story is great.", "es": "La historia es muy buena.", "say": "de STO-ri is greit"},
-    {"id": "p5", "en": "I never get tired of {title}.", "es": "Nunca me canso de {title}.", "say": "ai NE-ver guet TAI-erd ov {title}"}
+    {"id": "p5", "en": "I never get tired of {title}.", "es": "Nunca me canso de {title}.", "say": "ai NE-ver guet TAI-erd ov {title}", "skip": {"en": "I never get tired of movies.", "es": "Nunca me canso de las películas.", "say": "ai NE-ver guet TAI-erd ov MU-vis"}}
   ],
   "words": [
     {"en": "a movie", "es": "una película", "say": "a MU-vi"},
@@ -78,7 +78,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "Do you watch movies on weekends?", "es": "¿Ves películas los fines de semana?", "say": "du iu uach MU-vis on UIIK-ends", "answer": "p1", "keywords": ["watch", "movie"]},
-    {"id": "q2", "en": "Is {title} funny?", "es": "¿{title} es divertida?", "say": "is {title} FA-ni", "answer": "p3", "keywords": ["it's"]},
+    {"id": "q2", "en": "Is {title} funny?", "es": "¿{title} es divertida?", "say": "is {title} FA-ni", "answer": "p3", "keywords": ["it's"], "skip": {"en": "Is your favorite movie funny?", "es": "¿Tu película favorita es divertida?", "say": "is ior FEI-vrit MU-vi FA-ni"}},
     {"id": "q3", "en": "What don't you watch?", "es": "¿Qué no ves?", "say": "uat dount iu uach", "answer": "p2", "keywords": ["don't", "watch"]}
   ],
   "review": [

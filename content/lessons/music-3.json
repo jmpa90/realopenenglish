@@ -8,7 +8,7 @@
   "title_es": "Hablemos de música",
   "goal_es": "Vas a poder decir en inglés a quién quieres ver en vivo, qué sabes hacer y qué no, y preguntarle a otra persona por su música.",
   "slots": [
-    {"id": "artist", "name_of": "person", "type": "name", "ask_es": "¿Quién es tu artista o banda favorita?", "placeholder_es": "Escribe el nombre"},
+    {"id": "artist", "name_of": "person", "type": "name", "optional": true, "ask_es": "¿Quién es tu artista o banda favorita?", "placeholder_es": "Escribe el nombre"},
     {"id": "can", "type": "choice", "ask_es": "¿Qué sabes hacer?", "options": [
       {"en": "sing", "es": "cantar", "say": "sing"},
       {"en": "dance", "es": "bailar", "say": "dans"},
@@ -28,7 +28,7 @@
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "I want to see {artist}.", "es": "Quiero ver a {artist} en vivo.", "say": "ai uant tu sii {artist}"},
+    {"id": "p1", "en": "I want to see {artist}.", "es": "Quiero ver a {artist} en vivo.", "say": "ai uant tu sii {artist}", "skip": {"en": "I want to listen to music.", "es": "Quiero escuchar música.", "say": "ai uant tu LI-sen tu MIU-sik"}},
     {"id": "p2", "en": "I can {can}.", "es": "Sé {can}.", "say": "ai kan {can}"},
     {"id": "p3", "en": "I can't {cant}.", "es": "No sé {cant}.", "say": "ai kant {cant}"},
     {"id": "p4", "en": "What music do you like?", "es": "¿Qué música te gusta?", "say": "uat MIU-sik du iu laik"},

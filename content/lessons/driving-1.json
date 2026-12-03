@@ -27,7 +27,7 @@
       {"en": "ride a motorcycle", "es": "ando en moto", "say": "raid a MOU-ter-sai-kol"},
       {"en": "ride a bike", "es": "ando en bicicleta", "say": "raid a baik"}
     ]},
-    {"id": "city", "name_of": "place", "type": "name", "ask_es": "¿En qué ciudad o zona trabajas?", "placeholder_es": "Escribe la ciudad o la zona"},
+    {"id": "city", "name_of": "place", "type": "name", "optional": true, "ask_es": "¿En qué ciudad o zona trabajas?", "placeholder_es": "Escribe la ciudad o la zona"},
     {"id": "shift", "type": "choice", "ask_es": "¿En qué horario trabajas?", "options": [
       {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
       {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
@@ -39,7 +39,7 @@
   "phrases": [
     {"id": "p1", "en": "I'm {role}.", "es": "Soy {role}.", "say": "aim {role}"},
     {"id": "p2", "en": "I {vehicle} for work.", "es": "En mi trabajo, {vehicle}.", "say": "ai {vehicle} for uerk"},
-    {"id": "p3", "en": "I work in {city}.", "es": "Trabajo en {city}.", "say": "ai uerk in {city}"},
+    {"id": "p3", "en": "I work in {city}.", "es": "Trabajo en {city}.", "say": "ai uerk in {city}", "skip": {"en": "I work on the road.", "es": "Trabajo en la calle.", "say": "ai uerk on de roud"}},
     {"id": "p4", "en": "I work {shift}.", "es": "Trabajo {shift}.", "say": "ai uerk {shift}"},
     {"id": "p5", "en": "I'm on the road a lot.", "es": "Paso mucho tiempo en la calle.", "say": "aim on de roud a lat"}
   ],

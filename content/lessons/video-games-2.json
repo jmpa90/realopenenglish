@@ -32,13 +32,13 @@
       {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"},
       {"en": "addictive", "es": "adictivo", "say": "a-DIK-tiv"}
     ]},
-    {"id": "game", "name_of": "title", "type": "name", "ask_es": "¿Cuál es tu juego favorito?", "placeholder_es": "Escribe el nombre del juego", "max": 21}
+    {"id": "game", "name_of": "title", "type": "name", "optional": true, "ask_es": "¿Cuál es tu juego favorito?", "placeholder_es": "Escribe el nombre del juego", "max": 21}
   ],
   "phrases": [
     {"id": "p1", "en": "I play {often}.", "es": "Juego {often}.", "say": "ai plei {often}"},
     {"id": "p2", "en": "I don't play {nogame}.", "es": "No juego {nogame}.", "say": "ai dount plei {nogame}"},
     {"id": "p3", "en": "It's {feel}.", "es": "Es {feel}.", "say": "its {feel}"},
-    {"id": "p4", "en": "I always go back to {game}.", "es": "Siempre vuelvo a {game}.", "say": "ai OL-ueis gou bak tu {game}"},
+    {"id": "p4", "en": "I always go back to {game}.", "es": "Siempre vuelvo a {game}.", "say": "ai OL-ueis gou bak tu {game}", "skip": {"en": "I always go back to my games.", "es": "Siempre vuelvo a mis juegos.", "say": "ai OL-ueis gou bak tu mai gueims"}},
     {"id": "p5", "en": "It's only a game, but I love it.", "es": "Es solo un juego, pero me encanta.", "say": "its OUN-li a gueim bat ai lav it"}
   ],
   "words": [
@@ -78,7 +78,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "Do you play every day?", "es": "¿Juegas todos los días?", "say": "du iu plei EV-ri dei", "answer": "p1", "keywords": ["play"]},
-    {"id": "q2", "en": "Is {game} hard?", "es": "¿{game} es difícil?", "say": "is {game} jard", "answer": "p3", "keywords": ["it's"]},
+    {"id": "q2", "en": "Is {game} hard?", "es": "¿{game} es difícil?", "say": "is {game} jard", "answer": "p3", "keywords": ["it's"], "skip": {"en": "Is your favorite game hard?", "es": "¿Tu juego favorito es difícil?", "say": "is ior FEI-vrit gueim jard"}},
     {"id": "q3", "en": "What don't you play?", "es": "¿Qué no juegas?", "say": "uat dount iu plei", "answer": "p2", "keywords": ["don't", "play"]}
   ],
   "review": [

@@ -8,7 +8,7 @@
   "title_es": "La cocina y yo",
   "goal_es": "Vas a poder decir en inglés que te gusta cocinar, cuál es tu plato favorito, para quién cocinas, cuándo y qué ingrediente usas mucho.",
   "slots": [
-    {"id": "dish", "type": "choice", "ask_es": "¿Cuál es tu plato favorito para cocinar?", "options": [{"en": "pasta", "es": "la pasta", "say": "PAS-ta"}, {"en": "empanadas", "es": "las empanadas", "say": "em-pa-NA-das"}, {"en": "soup", "es": "la sopa", "say": "sup"}, {"en": "cazuela", "es": "la cazuela", "say": "ka-SUEI-la"}, {"en": "barbecue", "es": "el asado", "say": "BAR-bi-kiu"}, {"en": "chicken and rice", "es": "el pollo con arroz", "say": "CHI-ken and rais"}, {"en": "fish", "es": "el pescado", "say": "fish"}, {"en": "cake", "es": "la torta", "say": "keik"}]},
+    {"id": "dish", "type": "choice", "ask_es": "¿Cuál es tu plato favorito para cocinar?", "options": [{"en": "pasta", "es": "la pasta", "say": "PAS-ta"}, {"en": "empanadas", "es": "la empanada", "say": "em-pa-NA-das"}, {"en": "soup", "es": "la sopa", "say": "sup"}, {"en": "cazuela", "es": "la cazuela", "say": "ka-SUEI-la"}, {"en": "barbecue", "es": "el asado", "say": "BAR-bi-kiu"}, {"en": "chicken and rice", "es": "el pollo con arroz", "say": "CHI-ken and rais"}, {"en": "fish", "es": "el pescado", "say": "fish"}, {"en": "cake", "es": "la torta", "say": "keik"}]},
     {"id": "who", "type": "choice", "ask_es": "¿Para quién cocinas?", "options": [
       {"en": "my family", "es": "mi familia", "say": "mai FA-mi-li"},
       {"en": "my kids", "es": "mis hijos", "say": "mai kids"},
@@ -44,7 +44,7 @@
   "words": [
     {"en": "I like to", "es": "me gusta (hacer algo)", "say": "ai laik tu"},
     {"en": "cook", "es": "cocinar", "say": "kuk"},
-    {"en": "my favorite dish", "es": "mi plato favorito", "say": "mai FEI-vrit dish", "note_es": "Dish es el plato preparado, la receta."},
+    {"en": "my favorite dish", "es": "mi plato favorito", "say": "mai FEI-vrit dish", "note_es": "Dish es el plato de comida, lo que se cocina y se sirve."},
     {"en": "is", "es": "es", "say": "is"},
     {"en": "for", "es": "para", "say": "for"},
     {"en": "I use", "es": "uso", "say": "ai ius"},
@@ -59,7 +59,7 @@
   "sound": {
     "id": "silent-e",
     "title_es": "La e del final no suena",
-    "text_es": "En muchas palabras en inglés, la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Use es «ius», y favorite es «FEI-vrit», sin «te» al final.",
+    "text_es": "En muchas palabras en inglés, la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Favorite no termina en «te»: es «FEI-vrit». Y use se dice «ius».",
     "words": [{"en": "like", "say": "laik"}, {"en": "use", "say": "ius"}, {"en": "favorite", "say": "FEI-vrit"}]
   },
   "hunt": [

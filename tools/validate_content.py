@@ -133,7 +133,7 @@ EXERCISE_TYPES = {"choose_meaning", "choose_phrase", "order_words", "fill_gap"}
 # Spanish that would not read naturally in Chile (peninsular forms, formal usted).
 ES_BANNED = ["vosotros", "vosotras", "vuestro", "vuestra", "vuestros", "vuestras", "ordenador", "coche", "movil",
              "zumo", "patata", "aparcar", "vale", "habeis", "teneis", "sois", "podeis", "quereis", "usted",
-             "futbol"]  # "futbol" catches the missing accent: accents are kept when checking this list
+             "futbol", "espana"]  # "futbol" catches the missing accent: accents are kept when checking this list
 
 LESSON_FIELDS = {"format", "id", "topic", "lesson", "kind", "level", "title_es", "goal_es", "slots", "phrases",
                  "words", "tip", "sound", "hunt", "exercises", "dialogue", "review"}
@@ -278,9 +278,13 @@ def check_es(rep, where, text, limit=None):
         rep.add(where, f"{len(shown)} characters, the limit is {limit}")
     low = text.lower()
     for bad in ES_BANNED:
+        if bad == "espana" and ".options[" in where:
+            continue  # a place the learner may choose ("I want to see the race in Spain") is their own answer
         hay = low if bad == "futbol" else strip_accents(low)
         if re.search(rf"(?<![a-zñáéíóú]){bad}(?![a-zñáéíóú])", hay):
-            hint = "write fútbol with its accent" if bad == "futbol" else "not natural in Chile, or the wrong register"
+            hint = "write fútbol with its accent" if bad == "futbol" else \
+                "a tip for a Chilean learner never points at Spain: compare with Chilean Spanish, or describe the sound" \
+                if bad == "espana" else "not natural in Chile, or the wrong register"
             rep.add(where, f"Spanish word '{bad}': {hint}")
     plain = re.sub(r"«[^«»]*»", "", text)  # a quoted English question has no opening mark
     if plain.count("?") != plain.count("¿") or plain.count("!") != plain.count("¡"):
@@ -990,7 +994,11 @@ def check_lesson(rep, path, lesson, ctx):
         elif "name_of" in s:
             rep.add(w, "name_of is only for a slot the learner types into")
         if s.get("type") == "name":
-            extra = set(s) - {"id", "type", "ask_es", "placeholder_es", "max", "name_of"}
+            extra = set(s) - {"id", "type", "ask_es", "placeholder_es", "max", "name_of", "optional"}
+            # optional: the learner may tap «Prefiero saltar esta» (tester round 2); every item with the slot then
+            # carries neutral words in 'skip'.
+            if "optional" in s and s["optional"] is not True:
+                rep.add(w, "optional is true or absent")
             check_es(rep, f"{w}.placeholder_es", s.get("placeholder_es"), TEXT_LIMITS["placeholder_es"])
             if not 2 <= int(s.get("max", NAME_SLOT_MAX)) <= NAME_SLOT_MAX:
                 rep.add(w, f"max must be between 2 and {NAME_SLOT_MAX}")
@@ -1067,6 +1075,31 @@ def check_lesson(rep, path, lesson, ctx):
                 rep.add(w, f"slot {{{sid}}} is not declared")
         return en
 
+    # A name the learner may skip (slot "optional"): every phrase or question with it has neutral words in "skip",
+    # held to the rules of the phrase itself, with no slot of the lesson (tester round 2).
+    optional = {sid for sid, s in slots.items() if s.get("optional") is True}
+
+    def check_skip(w, item, question):
+        uses = set(SLOT_RE.findall(f"{item.get('en', '')} {item.get('es', '')}"))
+        sk = item.get("skip")
+        if uses & optional and sk is None:
+            rep.add(w, f"uses {sorted(uses & optional)}, which the learner may skip: give neutral words in 'skip'")
+            return
+        if sk is None:
+            return
+        if not uses & optional:
+            rep.add(w, "'skip' is only for an item with a slot the learner may skip (optional)")
+        if not isinstance(sk, dict) or set(sk) != {"en", "es", "say"}:
+            rep.add(w, "skip has exactly en, es and say")
+            return
+        if SLOT_RE.findall(f"{sk['en']} {sk['es']} {sk['say']}"):
+            rep.add(w, "skip has no slots")
+        if str(sk["en"]).endswith("?") != question:
+            rep.add(w, "skip is a question exactly when the item is one")
+        check_en_text(rep, f"{w}.skip", sk["en"], n, question, heard=question)
+        check_es(rep, f"{w}.skip.es", sk["es"], TEXT_LIMITS["phrase.es"])
+        check_say(rep, f"{w}.skip", sk["en"], sk["say"], lexicon, seen)
+
     # Phrases
     phrases, used_slots, personalised, third_person, questions_at = {}, set(), 0, 0, []
     worst = worst_values(lesson, ctx)
@@ -1074,9 +1107,10 @@ def check_lesson(rep, path, lesson, ctx):
         rep.add(where, f"phrases: exactly {PHRASES} are needed")
     for i, p in enumerate(lesson["phrases"] if isinstance(lesson["phrases"], list) else []):
         w = f"{where}: phrases[{i}]"
-        if not isinstance(p, dict) or set(p) != {"id", "en", "es", "say"}:
-            rep.add(w, "a phrase has exactly id, en, es and say")
+        if not isinstance(p, dict) or set(p) - {"skip"} != {"id", "en", "es", "say"}:
+            rep.add(w, "a phrase has exactly id, en, es and say (and skip, with an optional slot)")
             continue
+        check_skip(w, p, False)
         if p["id"] != f"p{i + 1}":
             rep.add(w, f"id must be p{i + 1}")
         phrases[p["id"]] = p
@@ -1088,6 +1122,13 @@ def check_lesson(rep, path, lesson, ctx):
         check_say(rep, w, p["en"], p["say"], lexicon, seen)
         here = check_slot_use(w, p)
         used_slots.update(here)
+        # "Mi plato favorito es {dish}" with "las empanadas" is wrong Spanish (tester round 2): an option after
+        # "es" is singular.
+        for m in re.finditer(r"\b(?:es|está|era|fue) \{([a-z]+)\}", p["es"]):
+            plural = [o["es"] for o in (slots.get(m.group(1)) or {}).get("options", [])
+                      if isinstance(o, dict) and re.match(r"(?:los|las|unos|unas|mis) ", str(o.get("es", "")))]
+            if plural:
+                rep.add(w, f"«{p['es']}» with {plural}: «es» needs a singular option (or reword the phrase)")
         if sum(1 for x in here if x not in RESERVED) > 1 or len(here) > 2:
             rep.add(w, "at most one slot of the lesson per phrase (plus one reserved slot)")
         personalised += bool(here)
@@ -1331,9 +1372,10 @@ def check_lesson(rep, path, lesson, ctx):
     answers = set()
     for i, q in enumerate(dia if isinstance(dia, list) else []):
         w = f"{where}: dialogue[{i}]"
-        if not isinstance(q, dict) or set(q) != {"id", "en", "es", "say", "answer", "keywords"}:
-            rep.add(w, "a question has exactly id, en, es, say, answer and keywords")
+        if not isinstance(q, dict) or set(q) - {"skip"} != {"id", "en", "es", "say", "answer", "keywords"}:
+            rep.add(w, "a question has exactly id, en, es, say, answer and keywords (and skip, with an optional slot)")
             continue
+        check_skip(w, q, True)
         if q["id"] != f"q{i + 1}":
             rep.add(w, f"id must be q{i + 1}")
         check_en_text(rep, w, q["en"], n, True, heard=True)

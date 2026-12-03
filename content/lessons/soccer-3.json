@@ -22,12 +22,12 @@
       {"en": "can", "es": "sé", "say": "kan"},
       {"en": "can't", "es": "no sé", "say": "kant"}
     ]},
-    {"id": "player", "name_of": "person", "type": "name", "ask_es": "¿Qué futbolista te gusta más?", "placeholder_es": "Escribe su nombre"}
+    {"id": "player", "name_of": "person", "type": "name", "optional": true, "ask_es": "¿Qué futbolista te gusta más?", "placeholder_es": "Escribe su nombre"}
   ],
   "phrases": [
     {"id": "p1", "en": "I want to see {team} play.", "es": "Quiero ver jugar a {team}.", "say": "ai uant tu sii {team} plei"},
     {"id": "p2", "en": "I {able} play soccer.", "es": "{able} jugar fútbol.", "say": "ai {able} plei SA-ker"},
-    {"id": "p3", "en": "I can't play like {player}.", "es": "No puedo jugar como {player}.", "say": "ai kant plei laik {player}"},
+    {"id": "p3", "en": "I can't play like {player}.", "es": "No puedo jugar como {player}.", "say": "ai kant plei laik {player}", "skip": {"en": "I want to see the games.", "es": "Quiero ver los partidos.", "say": "ai uant tu sii de gueims"}},
     {"id": "p4", "en": "Do you like soccer?", "es": "¿Te gusta el fútbol?", "say": "du iu laik SA-ker"},
     {"id": "p5", "en": "What's your favorite team?", "es": "¿Cuál es tu equipo favorito?", "say": "uats ior FEI-vrit tiim"}
   ],
@@ -67,7 +67,7 @@
   "dialogue": [
     {"id": "q1", "en": "What team do you want to see?", "es": "¿A qué equipo quieres ver?", "say": "uat tiim du iu uant tu sii", "answer": "p1", "keywords": ["want", "see", "play"]},
     {"id": "q2", "en": "Can you play soccer?", "es": "¿Sabes jugar fútbol?", "say": "kan iu plei SA-ker", "answer": "p2", "keywords": ["play", "soccer"]},
-    {"id": "q3", "en": "Can you play like {player}?", "es": "¿Puedes jugar como {player}?", "say": "kan iu plei laik {player}", "answer": "p3", "keywords": ["can't", "play"]}
+    {"id": "q3", "en": "Can you play like {player}?", "es": "¿Puedes jugar como {player}?", "say": "kan iu plei laik {player}", "answer": "p3", "keywords": ["can't", "play"], "skip": {"en": "Do you want to see the games?", "es": "¿Quieres ver los partidos?", "say": "du iu uant tu sii de gueims"}}
   ],
   "review": [
     {"lesson": "soccer-2", "phrase": "p1"},

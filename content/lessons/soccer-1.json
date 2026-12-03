@@ -18,7 +18,7 @@
       {"en": "Liverpool", "es": "Liverpool", "say": "LI-ver-pul"},
       {"en": "Inter Miami", "es": "Inter Miami", "say": "IN-ter mai-A-mi"}
     ]},
-    {"id": "player", "name_of": "person", "type": "name", "ask_es": "¿Qué futbolista te gusta más?", "placeholder_es": "Escribe su nombre"},
+    {"id": "player", "name_of": "person", "type": "name", "optional": true, "ask_es": "¿Qué futbolista te gusta más?", "placeholder_es": "Escribe su nombre"},
     {"id": "when", "type": "choice", "ask_es": "¿Cuándo ves los partidos?", "options": [
       {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
       {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
@@ -37,7 +37,7 @@
   "phrases": [
     {"id": "p1", "en": "I like soccer.", "es": "Me gusta el fútbol.", "say": "ai laik SA-ker"},
     {"id": "p2", "en": "My favorite team is {team}.", "es": "Mi equipo favorito es {team}.", "say": "mai FEI-vrit tiim is {team}"},
-    {"id": "p3", "en": "My favorite player is {player}.", "es": "Mi futbolista número uno es {player}.", "say": "mai FEI-vrit PLEI-er is {player}"},
+    {"id": "p3", "en": "My favorite player is {player}.", "es": "De los futbolistas, me gusta más {player}.", "say": "mai FEI-vrit PLEI-er is {player}", "skip": {"en": "I like the players.", "es": "Me gustan los futbolistas.", "say": "ai laik de PLEI-ers"}},
     {"id": "p4", "en": "I watch the games {when}.", "es": "Veo los partidos {when}.", "say": "ai uach de gueims {when}"},
     {"id": "p5", "en": "I watch {who}.", "es": "Los veo {who}.", "say": "ai uach {who}"}
   ],

@@ -8,7 +8,7 @@
   "title_es": "Me presento",
   "goal_es": "Vas a poder presentarte en inglés: tu nombre, de dónde eres, algo que te gusta, a qué te dedicas y tu día favorito.",
   "slots": [
-    {"id": "city", "name_of": "place", "type": "name", "ask_es": "¿De qué ciudad o pueblo eres?", "placeholder_es": "Escribe tu ciudad o pueblo"},
+    {"id": "city", "name_of": "place", "type": "name", "optional": true, "ask_es": "¿De qué ciudad o pueblo eres?", "placeholder_es": "Escribe tu ciudad o pueblo"},
     {"id": "like", "type": "choice", "ask_es": "¿Cuál de estas cosas te gusta mucho?", "options": [
       {"en": "music", "es": "la música", "say": "MIU-sik"},
       {"en": "movies", "es": "el cine", "say": "MU-vis"},
@@ -40,7 +40,7 @@
   ],
   "phrases": [
     {"id": "p1", "en": "Hello, I'm {name}.", "es": "Hola, soy {name}.", "say": "je-LOU aim {name}"},
-    {"id": "p2", "en": "I'm from {city}.", "es": "Soy de {city}.", "say": "aim from {city}"},
+    {"id": "p2", "en": "I'm from {city}.", "es": "Soy de {city}.", "say": "aim from {city}", "skip": {"en": "Hello, nice to meet you.", "es": "Hola, mucho gusto.", "say": "je-LOU nais tu miit iu"}},
     {"id": "p3", "en": "I like {like} a lot.", "es": "Me gusta mucho {like}.", "say": "ai laik {like} a lat"},
     {"id": "p4", "en": "I'm {role}.", "es": "{role}.", "say": "aim {role}"},
     {"id": "p5", "en": "My favorite day is {favday}.", "es": "Mi día favorito es {favday}.", "say": "mai FEI-vrit dei is {favday}"}
