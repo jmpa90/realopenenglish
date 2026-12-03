@@ -29,7 +29,32 @@ CONTENT = ROOT / "content"
 
 # ---------- Limits (docs/content-spec.md, section 4.3) ----------
 FORMAT = 2
-SESSIONS = 12
+SESSIONS = 12  # units 1 and 2: the twelve sessions of the spine (docs/content-plan.md)
+# Units 3 to 12 (docs/course-plan.md): four authored lessons each, sessions 13 to 52, two in the learner's interest
+# (the topic strand) and two in their life (the life strand); the page builds the unit's review and checkpoint.
+UNIT_FROM = 13
+WRITTEN_UNTIL = 16  # the last session with a grammar row: unit 3. A later unit waits for its row (section 4.4)
+
+
+def unit_of(n):
+    return 1 if n <= 6 else 2 if n <= SESSIONS else 3 + (n - UNIT_FROM) // 4
+
+
+def strand_of(n):
+    """'topic' or 'life' for a session of unit 3 or later (topic, life, topic, life); None before."""
+    return None if n < UNIT_FROM else "topic" if (n - UNIT_FROM) % 2 == 0 else "life"
+
+
+def class_where(n):
+    """How the learner and the tutor name a class: "clase 5" in units 1 and 2, "semana 3, clase 4" later (the unit's
+    classes are topic, life, Tu repaso, topic, life, Tu minuto)."""
+    return f"clase {n}" if n <= SESSIONS else f"semana {unit_of(n)}, clase {(1, 2, 4, 5)[(n - UNIT_FROM) % 4]}"
+
+
+def unit_sessions(u):
+    return list(range(UNIT_FROM + 4 * (u - 3), UNIT_FROM + 4 * (u - 2)))
+
+
 CHECKPOINTS = {6: (1, 2, 3, 4, 5), 12: (7, 8, 9, 10, 11)}  # checkpoint session -> the sessions it reviews
 PHRASES = 5
 CORE = 3  # p1 to p3 are a complete short lesson; p4 and p5 extend it
@@ -84,14 +109,21 @@ SUBJECT_VERBS = {"is", "can", "can't", "was"}  # the only words allowed right af
 
 # Grammar by session (section 4.4). A word is allowed from the session given here.
 STATEMENT_OPENERS = {"i": 1, "i'm": 1, "my": 1, "hello": 1, "hi": 1, "it": 2, "it's": 2, "the": 2, "they're": 5,
-                     "there": 7, "there's": 7, "we": 9, "we're": 11}
+                     "there": 7, "there's": 7, "we": 9, "we're": 11,
+                     # unit 3: short answers (Yes, I do. No, I don't.), reactions and repair
+                     "yes": 13, "no": 13, "me": 13, "that's": 13, "really": 13, "sorry": 13}
 QUESTION_OPENERS = {"do": 1, "what": 1, "what's": 1, "where": 1, "when": 1, "who": 1, "who's": 1, "how": 1,
-                    "is": 1, "are": 1, "can": 3, "and": 3, "why": 4, "was": 8, "were": 8, "did": 10}
+                    "is": 1, "are": 1, "can": 3, "and": 3, "why": 4, "was": 8, "were": 8, "did": 10,
+                    "really": 13, "sorry": 13}
+# A reaction is true as an answer to someone else (Me too. That's nice. Really? That's great.): only p4 or p5, from
+# unit 3 (docs/course-plan.md, 2.1).
+REACTION_OPENERS = {"me", "that's", "really"}
+QUESTIONS_FROM_UNIT_3 = 3  # from unit 3 asking back is the function: up to three questions, also in the core
 HEARD_EARLY = {"did": 9}  # in a dialogue question the learner only hears, allowed one session before
 ALLOWED_FROM = {"don't": 2, "not": 2, "never": 2, "but": 2, "isn't": 2, "aren't": 2,
                 "can": 3, "can't": 3, "cannot": 3, "because": 4, "they're": 5,
                 "was": 8, "were": 8, "wasn't": 8, "weren't": 8, "we": 9, "had": 9,
-                "did": 10, "didn't": 10, "going": 11, "we're": 11}
+                "did": 10, "didn't": 10, "going": 11, "we're": 11, "them": 13, "neither": 13, "that's": 13}
 PAST_VERBS_FROM = 9
 THIRD_S = {"likes", "loves", "goes", "plays", "watches", "works", "lives", "wants", "makes", "eats", "sleeps",
            "drives", "uses", "runs", "says", "knows", "needs", "cooks", "reads", "wins", "loses", "sells",
@@ -126,6 +158,11 @@ TIPS = {
     "did-question": {10}, "didnt": {10},
     "going-to": {11}, "future-time": {11},
 }
+UNIT_3 = set(range(UNIT_FROM, WRITTEN_UNTIL + 1))
+for _tip in ("questions-do", "and-you", "too", "we"):
+    TIPS[_tip] = TIPS[_tip] | UNIT_3
+# Unit 3, "Conversemos de verdad": answering with do, asking with where / who / what, them, reacting, repairing.
+TIPS.update({"short-answers": UNIT_3, "wh-do": UNIT_3, "them": UNIT_3, "reactions": UNIT_3, "repair": UNIT_3})
 SOUNDS = {"h", "th-d", "th-z", "v", "sh", "j", "r", "w", "er", "long-i", "s-start", "final", "a-ei", "silent-e",
           "o-a", "ed", "ng"}
 EXERCISE_TYPES = {"choose_meaning", "choose_phrase", "order_words", "fill_gap"}
@@ -546,7 +583,8 @@ def clip(text, limit):
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
-def build_handoff(handoff, template, phrases, name, class_label, last=None, review=(), week="", about="", facts=()):
+def build_handoff(handoff, template, phrases, name, class_label, last=None, review=(), week="", about="", facts=(),
+                  answers=()):
     """Reference builder for the ChatGPT text (section 6).
 
     phrases: today's sentences, filled in, each as "English = Spanish" (three or five; six for a checkpoint).
@@ -557,14 +595,18 @@ def build_handoff(handoff, template, phrases, name, class_label, last=None, revi
     week: one Spanish line about the learner's week ("Tuve inglés 3 días. ...").
     about: what the learner wrote about themselves in the first run. facts: short Spanish lines the site knows
     (how to address them, who is "ella"); both go under the first line.
+    answers: from unit 3, "question → reply" for the questions the learner asks today: the tutor may say those
+    replies in English (handoff.json answers_line; the owner's answer of 3 Dec 2026).
     Applies the cut order from handoff.json until the text fits max_chars. Returns (text, cuts applied).
     """
     lim, empty, selfr = handoff["limits"], handoff["empty"], handoff["self_report"]
     name = clip(name, lim["name"])
     review = list(review)[: lim["review_phrases"]]
-    state = {"comment": True, "review": len(review), "week": True, "last_title_only": False, "about": True}
+    state = {"comment": True, "review": len(review), "week": True, "last_title_only": False, "about": True,
+             "answers": True}
     about = clip(about, lim["about"]).replace('"', "'")
     facts = [clip(f, lim["fact"]) for f in list(facts)[: lim["facts"]] if str(f).strip()]
+    answers = list(answers)[: lim.get("answers", 3)]
 
     def render():
         if last is None:
@@ -591,6 +633,8 @@ def build_handoff(handoff, template, phrases, name, class_label, last=None, revi
             "week": clip(week, lim["week"]) if state["week"] and week else empty["week"],
             "review": "\n".join(f"R{i + 1}. {s}" for i, s in enumerate(review[: state["review"]])) or empty["review"],
             "phrases": "\n".join(f"{i + 1}. {s}" for i, s in enumerate(phrases)),
+            "answers": handoff.get("answers_line", "{answers}").replace("{answers}", "; ".join(answers))
+            if answers and state["answers"] else "",
         }
         text = re.sub(r"\{(\w+)\}", lambda m: parts.get(m.group(1), m.group(0)), "\n".join(handoff["templates"][template]))
         return re.sub(r"\n{3,}", "\n\n", text)   # no facts: no empty paragraph
@@ -612,6 +656,8 @@ def build_handoff(handoff, template, phrases, name, class_label, last=None, revi
             state["last_title_only"] = True
         elif cut == "about":
             state["about"] = False
+        elif cut == "answers":
+            state["answers"] = False
         cuts.append(cut)
         text = render()
     return text, cuts
@@ -710,7 +756,8 @@ def check_handoff(rep, h):
     # The checkpoint class does not depend on the lesson: check its worst case once.
     worst_last = {"title": "W" * 80, "ok": 5, "total": 5, "comment": "W" * 200}
     text, _ = build_handoff(h, "checkpoint", [WORST_PAIR] * h["limits"]["checkpoint_phrases"],
-                            "W" * 30, "W" * 120, worst_last, (), "W" * 200, **WORST_EXTRA)
+                            "W" * 30, "W" * 120, worst_last, (), "W" * 200, **WORST_EXTRA,
+                            answers=["W" * MAX_PHRASE_CHARS + " → " + "W" * MAX_PHRASE_CHARS])
     if len(text) > h["max_chars"]:
         rep.add(where, f"the checkpoint hand-off is {len(text)} characters in the worst case, after every cut; "
                        f"the limit is {h['max_chars']}")
@@ -731,6 +778,7 @@ class Context:
         self.thing_words = max(len(x.split()) for x in things) if self.rows else 3
         self.do_words = max(len(x.split()) for x in dos) if self.rows else 4
         self.thing_long, self.do_long = max(things, key=len), max(dos, key=len)
+        self.walked = None  # the words of daily-life sessions 4 to 12, set once the lessons are read
 
 
 def worst_values(lesson, ctx):
@@ -763,6 +811,12 @@ def worst_values_es(lesson, ctx):
 
 WORST_PAIR = "W" * MAX_PHRASE_CHARS + " = " + "W" * 70   # a phrase of another class with its meaning
 WORST_EXTRA = dict(about="W" * 200, facts=["W" * 100] * 6)
+
+
+def lesson_answers(lesson, values=None):
+    """The replies the tutor may say in English, as "question → reply" (handoff.json answers_line)."""
+    return [f"{sentence(p['en'], values or {})} → {p['reply']['en']}" for p in lesson.get("phrases") or []
+            if isinstance(p, dict) and isinstance(p.get("reply"), dict) and isinstance(p.get("en"), str)]
 
 
 def pair(en, es):
@@ -852,8 +906,14 @@ def check_header(rep, where, path, lesson, ctx, fields):
     topic = ctx.topics.get(lesson["topic"])
     if topic is None:
         rep.add(where, f"topic {lesson['topic']!r} is not in content/catalogue.json")
-    elif n > topic.get("sessions", SESSIONS):
+    elif n <= SESSIONS and n > topic.get("sessions", SESSIONS):
         rep.add(where, f"topic {lesson['topic']} goes up to session {topic['sessions']} (catalogue 'sessions')")
+    elif n > SESSIONS and topic.get("kind") == "generic":
+        rep.add(where, "the generic topic stops at session 3; generated topics continue it (docs/course-plan.md, 4.2)")
+    elif n > SESSIONS and not topic.get("fallback") and (topic.get("kind") == "life") != (strand_of(n) == "life"):
+        rep.add(where, f"session {n} is a {strand_of(n)}-strand class: a life topic writes only the life strand "
+                       f"(sessions 14, 16, ...), a hobby or job only the topic strand (13, 15, ...); the fallback "
+                       f"topic writes both (docs/course-plan.md, 3.2)")
     if lesson["id"] != f"{lesson['topic']}-{n}" or path.stem != lesson["id"]:
         rep.add(where, f"id must be '<topic>-<session>' and equal the file name (id {lesson['id']!r})")
     if lesson["level"] not in LEVELS:
@@ -971,8 +1031,9 @@ def check_lesson(rep, path, lesson, ctx):
         rep.add(where, "the file must hold one JSON object")
         return False
     n, kind = lesson.get("lesson"), lesson.get("kind")
-    if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= SESSIONS:
-        rep.add(where, f"lesson must be a session number, 1 to {SESSIONS}")
+    if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= WRITTEN_UNTIL:
+        rep.add(where, f"lesson must be a session number, 1 to {WRITTEN_UNTIL} (later units wait for their grammar "
+                       f"rows, docs/course-plan.md 4.3)")
         return False
     if kind not in ("lesson", "checkpoint") or (kind == "checkpoint") != (n in CHECKPOINTS):
         rep.add(where, f"kind must be 'checkpoint' for sessions {sorted(CHECKPOINTS)} and 'lesson' for the others")
@@ -1170,10 +1231,25 @@ def check_lesson(rep, path, lesson, ctx):
         rep.add(where, f"phrases: exactly {PHRASES} are needed")
     for i, p in enumerate(lesson["phrases"] if isinstance(lesson["phrases"], list) else []):
         w = f"{where}: phrases[{i}]"
-        if not isinstance(p, dict) or set(p) - {"skip"} != {"id", "en", "es", "say"}:
-            rep.add(w, "a phrase has exactly id, en, es and say (and skip, with an optional slot)")
+        if not isinstance(p, dict) or set(p) - {"skip", "reply"} != {"id", "en", "es", "say"}:
+            rep.add(w, "a phrase has exactly id, en, es and say (and skip, with an optional slot; reply, on a question "
+                       "from unit 3)")
             continue
         check_skip(w, p, False)
+        if "reply" in p:
+            # What the other person answers when the learner asks this question: the page says it in "Tu repaso" and
+            # the tutor may say it in the spoken class (the owner's answer of 3 Dec 2026). A short listed line.
+            r = p["reply"]
+            if n < UNIT_FROM or not str(p["en"]).endswith("?"):
+                rep.add(w, "reply is only for a question the learner asks, from unit 3 (session 13)")
+            if not isinstance(r, dict) or set(r) != {"en", "es", "say"} or SLOT_RE.search(json.dumps(r)):
+                rep.add(w, "reply has exactly en, es and say, and no slots")
+            else:
+                check_en_text(rep, f"{w}.reply", r["en"], n, False, heard=True)
+                check_es(rep, f"{w}.reply.es", r["es"], TEXT_LIMITS["phrase.es"])
+                check_say(rep, f"{w}.reply", r["en"], r["say"], lexicon, seen)
+                if len(lower_tokens(r["en"])) > QUESTION_WORDS:
+                    rep.add(w, f"reply: at most {QUESTION_WORDS} words")
         if p["id"] != f"p{i + 1}":
             rep.add(w, f"id must be p{i + 1}")
         phrases[p["id"]] = p
@@ -1213,6 +1289,9 @@ def check_lesson(rep, path, lesson, ctx):
                            f"(no third-person verbs such as 'likes')")
         else:
             table = QUESTION_OPENERS if is_question else STATEMENT_OPENERS
+            if first in REACTION_OPENERS and not is_question and i < CORE:
+                rep.add(w, f"{p['en']!r} is a reaction: it is true as an answer to someone else, so it is p4 or p5 "
+                           f"(docs/course-plan.md, 2.1)")
             if table.get(first, 99) > n:
                 allowed = sorted(k for k, v in table.items() if v <= n)
                 rep.add(w, f"{p['en']!r}: in session {n} a {'question' if is_question else 'statement'} "
@@ -1248,9 +1327,9 @@ def check_lesson(rep, path, lesson, ctx):
     in_core = sum(1 for i in questions_at if i < CORE)
     if asked and n < 3:
         rep.add(where, f"session {n} phrases are statements; the learner asks questions from session 3")
-    if asked > 2:
-        rep.add(where, "at most two of the five phrases are questions")
-    if in_core > (1 if n == 10 else 0):
+    if asked > (QUESTIONS_FROM_UNIT_3 if n >= UNIT_FROM else 2):
+        rep.add(where, f"at most {QUESTIONS_FROM_UNIT_3 if n >= UNIT_FROM else 'two'} of the five phrases are questions")
+    if n < UNIT_FROM and in_core > (1 if n == 10 else 0):
         rep.add(where, "the core (p1 to p3) is made of statements"
                 + (", with at most one question in session 10" if n == 10 else ""))
     must = {
@@ -1271,6 +1350,8 @@ def check_lesson(rep, path, lesson, ctx):
              (has("didn't") >= 1, "at least one phrase with didn't")],
         11: [(has("going") >= 2, "at least two phrases with going to")],
     }
+    for k in UNIT_3:  # unit 3, "Conversemos de verdad": asking back is the function
+        must[k] = [(asked >= 1, "at least one question the learner asks (asking back is the function of unit 3)")]
     for ok, what in must.get(n, []):
         if not ok:
             rep.add(where, f"session {n} needs {what} (section 4.4)")
@@ -1299,7 +1380,7 @@ def check_lesson(rep, path, lesson, ctx):
         if not isinstance(wd, dict) or not {"en", "es", "say"} <= set(wd) or set(wd) - {"en", "es", "say", "note_es"}:
             rep.add(w, "a word has en, es, say and optionally note_es")
             continue
-        toks = [t.lower() for t in wd["en"].split()]
+        toks = [t.lower().strip(".,?") for t in wd["en"].split()]  # "Yes, I do" is taught with its comma
         if not 1 <= len(toks) <= 3 or SLOT_RE.search(wd["en"]):
             rep.add(w, f"{wd['en']!r}: one to three words, no slots")
         via = RESERVED_WORDS.get(toks[0]) if len(toks) == 1 else None
@@ -1479,7 +1560,7 @@ def check_lesson(rep, path, lesson, ctx):
         text, _ = build_handoff(ctx.handoff, "beginner",
                                 [pair(sentence(p["en"], worst), sentence(p["es"], worst_es)) for p in phrases.values()],
                                 "W" * 30, "W" * 120, {"title": "W" * 80, "ok": 5, "total": 5, "comment": "W" * 200},
-                                [WORST_PAIR] * 2, "W" * 200, **WORST_EXTRA)
+                                [WORST_PAIR] * 2, "W" * 200, **WORST_EXTRA, answers=lesson_answers(lesson, worst))
         if len(text) > ctx.handoff["max_chars"]:
             rep.add(where, f"the hand-off is {len(text)} characters in the worst case, after every cut; the limit "
                            f"is {ctx.handoff['max_chars']}. Shorten the phrases or the slot options")
@@ -1491,16 +1572,37 @@ def check_lesson(rep, path, lesson, ctx):
 def check_topic(rep, topic, lessons, ctx, complete):
     """Checks that need the other lessons of the same topic. lessons: session -> (lesson, where)."""
     known, slot_defs, sounds = set(), {}, {}
-    depth = (ctx.topics.get(topic) or {}).get("sessions", SESSIONS)
+    entry = ctx.topics.get(topic) or {}
+    depth = entry.get("sessions", SESSIONS)
     by_id = {les["id"]: les for les, _ in lessons.values()}
     note = rep.add if complete else rep.wait
+    writes = lambda k: bool(entry.get("fallback")) or (strand_of(k) == "life") == (entry.get("kind") == "life")
     if complete:
         missing = [s for s in range(1, depth + 1) if s not in lessons]
         if missing:
             rep.add(f"topic {topic}", f"sessions {missing} are missing; the topic goes from 1 to {depth}")
+        # A unit is written whole for the topic's strand (the fallback writes both strands).
+        for u in sorted({unit_of(k) for k in lessons if k >= UNIT_FROM}):
+            gone = [k for k in unit_sessions(u) if k <= WRITTEN_UNTIL and writes(k) and k not in lessons]
+            if gone:
+                rep.add(f"topic {topic}", f"unit {u} is started but sessions {gone} are missing")
+    # From unit 3 each strand stands on its own: a learner meets the topic strand in one topic and the life strand
+    # in another, so a lesson may count only on the sessions 1 to 12 they walked and on earlier lessons of its own
+    # strand. A three-session topic's learners walked sessions 4 to 12 in daily-life (ctx.walked).
+    strand_known, phrases_seen = {"topic": set(), "life": set()}, {}
     for n in sorted(lessons):
         lesson, where = lessons[n]
-        gaps = [s for s in range(1, n) if s not in lessons and s not in CHECKPOINTS]
+        strand = strand_of(n)
+        if strand is None:
+            gaps, have = [s for s in range(1, n) if s not in lessons and s not in CHECKPOINTS], known
+        else:
+            gaps = [s for s in range(1, depth + 1) if s not in lessons and s not in CHECKPOINTS] \
+                + [s for s in range(UNIT_FROM, n) if strand_of(s) == strand and writes(s) and s not in lessons]
+            have = known | strand_known[strand]
+            if depth < SESSIONS and not entry.get("fallback"):
+                have = have | (ctx.walked or set())
+                if ctx.walked is None:
+                    gaps.append("daily-life 4 to 12")
         if lesson["kind"] == "checkpoint":
             for field, key, part in (("review", "phrase", "phrases"), ("dialogue", "question", "dialogue")):
                 for i, r in enumerate(lesson.get(field) or []):
@@ -1520,7 +1622,7 @@ def check_topic(rep, topic, lessons, ctx, complete):
                 tok = v.lower()
                 if k == "slot" or j in proper or tok == "i" or tok.isdigit():
                     continue
-                if tok not in taught and tok not in known:
+                if tok not in taught and tok not in have:
                     msg = (f"'{v}' is not in 'words' of this lesson or an earlier one of the topic: "
                            f"every word the learner says is taught")
                     if gaps:
@@ -1528,10 +1630,29 @@ def check_topic(rep, topic, lessons, ctx, complete):
                     else:
                         rep.add(f"{where}: phrases[{i}]", msg)
         for i, wd in enumerate(lesson["words"]):
-            if isinstance(wd, dict) and wd.get("en") and all(t.lower() in known for t in wd["en"].split()):
+            if isinstance(wd, dict) and wd.get("en") and all(t.lower().strip(".,?") in have for t in wd["en"].split()):
                 rep.add(f"{where}: words[{i}]", f"{wd['en']!r} was already taught in an earlier lesson of {topic}; "
                                                 f"'words' lists new words only")
-        known |= taught
+        if strand is None:
+            known |= taught
+        else:
+            strand_known[strand] |= taught
+            options = {t.lower() for sl in lesson["slots"] for o in sl.get("options", []) for t in str(o.get("en", "")).split()}
+            for i, p in enumerate(lesson["phrases"]):
+                # The other person's answer is heard, not said: the words of the lesson, plus at most two new ones.
+                if isinstance(p.get("reply"), dict):
+                    new = sorted({t for t in lower_tokens(str(p["reply"].get("en", "")))
+                                  if t not in taught | have | options and t != "i"})
+                    if len(new) > 2:
+                        rep.add(f"{where}: phrases[{i}].reply", f"{new} are not words of the learner: a reply uses "
+                                                                f"taught words and at most two new ones")
+                # A spiral re-uses words, not sentences (docs/course-plan.md, 4.3).
+                same = phrases_seen.get(str(p.get("en", "")).lower())
+                if same:
+                    rep.add(f"{where}: phrases[{i}]", f"{p['en']!r} is already a phrase of {same}: a later unit "
+                                                      f"re-uses words, not whole sentences")
+        for p in lesson["phrases"]:
+            phrases_seen.setdefault(str(p.get("en", "")).lower(), lesson["id"])
         for s in lesson["slots"]:
             prev = slot_defs.get(s.get("id"))
             if prev is not None and prev != s:
@@ -1550,6 +1671,8 @@ def check_topic(rep, topic, lessons, ctx, complete):
             m = re.fullmatch(re.escape(topic) + r"-(\d+)", str(r["lesson"]))
             if not m or not int(m.group(1)) < n or int(m.group(1)) in CHECKPOINTS:
                 rep.add(w, f"{r['lesson']!r} is not an earlier lesson of {topic}")
+            elif strand and strand_of(int(m.group(1))) not in (None, strand):
+                rep.add(w, f"{r['lesson']!r} is in the other strand: the learner may have taken it in another topic")
             elif r["lesson"] not in by_id:
                 note(w, f"{r['lesson']} is not written yet")
             elif r["phrase"] not in {p["id"] for p in by_id[r["lesson"]]["phrases"]}:
@@ -1631,7 +1754,7 @@ def show_prompt(lesson, ctx, by_id, quiet=False):
     if not ctx.handoff:
         return
     topic = ctx.topics.get(lesson["topic"], {})
-    label = f"{topic.get('name_es', lesson['topic'])}, clase {lesson['lesson']}: {lesson['title_es']}"
+    label = f"{topic.get('name_es', lesson['topic'])}, {class_where(lesson['lesson'])}: {lesson['title_es']}"
     week = "Tuve inglés 4 días. Reconocí una palabra mía en un video."
     later = dict(last={"title": "La clase anterior", "ok": 4, "total": 5,
                        "comment": "Dijiste muy claro tu equipo favorito; practica la palabra driver."},
@@ -1653,6 +1776,8 @@ def show_prompt(lesson, ctx, by_id, quiet=False):
         cases = {"first class": ("beginner", dict(last=None)), "later class": ("beginner", later),
                  "later class, two taps": ("beginner", two_taps)}
         cases["first class"][1].update(about=later["about"], facts=later["facts"])
+        for _, extra in cases.values():
+            extra["answers"] = lesson_answers(lesson, sample_values(lesson, ctx))
     for case, (template, extra) in cases.items():
         text, cuts = build_handoff(ctx.handoff, template, phrases, "Camila", label, **extra)
         url = ctx.handoff["url"] + urllib.parse.quote(text, safe="")
@@ -1752,9 +1877,18 @@ def main(argv=None):
         if lesson is not None and check_lesson(rep, path, lesson, ctx):
             by_topic.setdefault(lesson["topic"], {})[lesson["lesson"]] = (lesson, str(path.relative_to(ROOT)))
             valid.append(lesson)
+    fallback = next((t for t, e in topics.items() if e.get("fallback")), "daily-life")
+    walked = [les.get("_taught", set()) for k, (les, _) in by_topic.get(fallback, {}).items() if 4 <= k <= SESSIONS]
+    ctx.walked = set().union(*walked) if walked else None
     for topic, lessons in sorted(by_topic.items()):
         check_topic(rep, topic, lessons, ctx, args.complete is not None and (not args.complete or topic in args.complete))
         check_variants(rep, topic, lessons, ctx)
+    if args.complete is not None:  # nobody runs out: the fallback has every session of every unit a topic started
+        started = {unit_of(k) for ls in by_topic.values() for k in ls if k >= UNIT_FROM}
+        gone = [k for u in sorted(started) for k in unit_sessions(u) if k <= WRITTEN_UNTIL and k not in by_topic.get(fallback, {})]
+        if gone:
+            rep.add(f"topic {fallback}", f"sessions {gone} are missing: the fallback has every class of a unit that "
+                                         f"any topic has started")
     if isinstance(interests, dict) and cat:
         row_ids = {r.get("id") for r in interests.get("rows") or [] if isinstance(r, dict)}
         for t in cat.get("topics") or []:

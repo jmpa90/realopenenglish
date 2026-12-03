@@ -397,5 +397,48 @@ class ValidatorTest(unittest.TestCase):
         self.assertIn("CLASE PASADA: ninguna, es mi primera clase", first)
 
 
+    # ----- week 3 (docs/course-plan.md): strands, asking back, reactions, replies -----
+    def test_unit_3(self):
+        S13, S15, F14 = "content/lessons/soccer-13.json", "content/lessons/soccer-15.json", "content/lessons/family-14.json"
+        # Questions from unit 3 may sit in the core (soccer-15 opens with one), up to three; at least one is needed.
+        self.assertTrue(json.loads((ROOT / S15).read_text(encoding="utf-8"))["phrases"][0]["en"].endswith("?"))
+        self.rejects("at most 3 of the five phrases are questions", lambda d: [d["phrases"][i].update(
+            en="Do you like soccer?", es="¿Te gusta el fútbol?", say="du iu laik SA-ker") for i in (0, 3, 4)], S13)
+        self.rejects("at least one question the learner asks", lambda d: d["phrases"][2].update(
+            en="I like soccer.", es="Me gusta el fútbol.", say="ai laik SA-ker") or d["phrases"][2].pop("reply"), S13)
+        # A reaction is true as an answer to someone else: p4 or p5 only; and nothing of unit 3 before it.
+        self.rejects("is a reaction", phrase(0, en="Me too.", es="Yo también.", say="mi tu"), S13)
+        self.rejects("a statement starts with", phrase(2, en="Me too.", es="Yo también.", say="mi tu"), "content/lessons/soccer-3.json")
+        self.rejects("'them' is allowed from session 13", phrase(1, en="I {able} play them.", es="{able} jugarlos.", say="ai {able} plei dem"),
+                     "content/lessons/soccer-3.json")
+        # A reply is a short listed answer on a question, from unit 3, with taught words and at most two new ones.
+        self.rejects("reply is only for a question", lambda d: d["phrases"][0].update(reply=d["phrases"][2]["reply"]), S13)
+        self.rejects("reply has exactly en, es and say", lambda d: d["phrases"][2]["reply"].update(en="Yes, I do, {team}."), S13)
+        self.rejects("are not words of the learner", lambda d: d["phrases"][2]["reply"].update(
+            en="Absolutely, I adore football matches.", es="Claro, adoro los partidos.", say="AB-so-lut-li ai a-DOR FUT-bol MA-chis"), S13)
+        # Strands: a life topic writes only life sessions, a hobby only topic sessions; later units wait for their rows.
+        self.rejects("is a life-strand class", lambda d: d.update(topic="soccer", id="soccer-14"), F14)
+        self.rejects("lesson must be a session number, 1 to 16", lambda d: d.update(id="soccer-17", lesson=17), S13)
+        # Each strand stands alone: no review from the other strand, no word only the other strand taught, no
+        # sentence said again word for word.
+        self.rejects("is in the other strand", lambda d: d["review"].__setitem__(0, {"lesson": "daily-life-14", "phrase": "p1"}),
+                     "content/lessons/daily-life-15.json")
+        self.rejects("'too' is not in 'words'", lambda d: d["words"].pop(), S13)
+        self.rejects("'Sorry' is not in 'words'", phrase(4, en="Sorry? That's nice.", es="¿Perdón? Qué lindo.", say="SA-ri dats nais"),
+                     "content/lessons/daily-life-16.json")
+        self.rejects("is already a phrase of soccer-1", phrase(3, en="I watch the games {when}.", es="Veo los partidos {when}.",
+                                                               say="ai uach de gueims {when}"), S13)
+        # Whole units: started means every class of the topic's strand; the fallback has all four.
+        self.rejects("unit 3 is started but sessions [15] are missing", args=["--complete"], remove=["soccer-15.json"])
+        self.rejects("sessions [14] are missing: the fallback", args=["--complete"], remove=["daily-life-14.json"])
+        out = self.accepts(remove=["soccer-15.json"])
+        self.assertNotIn("PENDING", out.replace("PENDING content/lessons/soccer", ""))
+        # The hand-off names the week and carries the replies the tutor may say.
+        out = self.accepts(args=["--prompt", "soccer-13"])
+        self.assertIn("CLASE DE HOY: Fútbol, semana 3, clase 1: ¿Y a ti te gusta?", out)
+        self.assertIn("respuesta que va al lado: And you? Do you like soccer? → Yes, I do. Me too.", out)
+        self.assertNotIn("respuesta que va al lado", self.accepts(args=["--prompt", "soccer-3"]))
+
+
 if __name__ == "__main__":
     unittest.main()

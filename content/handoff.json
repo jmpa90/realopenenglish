@@ -19,7 +19,8 @@
     "raw_note": 300,
     "about": 140,
     "facts": 4,
-    "fact": 70
+    "fact": 70,
+    "answers": 3
   },
   "empty": {
     "last": "ninguna, es mi primera clase",
@@ -32,6 +33,7 @@
       "week",
       "last_comment",
       "about",
+      "answers",
       "review_to_1",
       "review_to_0",
       "last_to_title"
@@ -40,6 +42,7 @@
       "week",
       "last_comment",
       "about",
+      "answers",
       "last_to_title"
     ]
   },
@@ -82,7 +85,7 @@
       "",
       "CÓMO HABLARME",
       "- En español, con calidez, paciencia y sin apuro, como a una persona adulta. Nunca me apures.",
-      "- En inglés di solo las frases de esta página. Ninguna otra palabra en inglés: nada de \"hint\", \"ok\" o \"great\"; dilo en español.",
+      "- En inglés di solo las frases de esta página. Ninguna otra palabra en inglés: nada de \"hint\", \"ok\" o \"great\"; dilo en español.{answers}",
       "- Una frase a la vez. Turnos cortos, de una o dos oraciones; solo la bienvenida puede ser más larga. Después de hablar, espera: si me quedo en silencio, dame tiempo.",
       "- Nunca digas que está mal ni pongas puntaje: di \"casi\", repite tú la frase y sigue. Si digo \"no sé\" o no contesto, dila tú y avanza. Celebra cada intento con pocas palabras.",
       "",
@@ -113,7 +116,7 @@
       "",
       "CÓMO HABLARME",
       "- En español, con calidez, paciencia y sin apuro, como a una persona adulta. Nunca me apures.",
-      "- En inglés di solo las frases de esta página. Ninguna otra palabra en inglés: nada de \"hint\", \"ok\" o \"great\"; dilo en español.",
+      "- En inglés di solo las frases de esta página. Ninguna otra palabra en inglés: nada de \"hint\", \"ok\" o \"great\"; dilo en español.{answers}",
       "- Una frase a la vez. Turnos cortos, de una o dos oraciones; solo la bienvenida puede ser más larga. Después de hablar, espera: si me quedo en silencio, dame tiempo.",
       "- Nunca digas que está mal ni pongas puntaje: di \"casi\", repite tú la frase y sigue. Si digo \"no sé\" o no contesto, dila tú y avanza. Celebra cada intento con pocas palabras.",
       "",
@@ -286,5 +289,6 @@
     "all": "Me salieron todas las frases.",
     "some": "Me salieron varias frases; algunas quedaron para repasar."
   },
-  "about_line": "Lo que conté de mí: \"{about}\""
+  "about_line": "Lo que conté de mí: \"{about}\"",
+  "answers_line": "\n- Si yo te hago una de estas preguntas, contéstame corto, en inglés, solo con la respuesta que va al lado: {answers}"
 }
