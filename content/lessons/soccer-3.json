@@ -8,7 +8,7 @@
   "title_es": "Hablemos de fútbol",
   "goal_es": "Vas a poder decir a qué equipo quieres ver jugar y si sabes jugar, y preguntarle a otra persona si le gusta el fútbol y cuál es su equipo.",
   "slots": [
-    {"id": "team", "type": "choice", "ask_es": "¿Cuál es tu equipo favorito?", "other": true, "options": [
+    {"id": "team", "name_of": "team", "type": "choice", "ask_es": "¿Cuál es tu equipo favorito?", "other": true, "options": [
       {"en": "Colo-Colo", "es": "Colo-Colo", "say": "ko-lo-KO-lo"},
       {"en": "Universidad de Chile", "es": "Universidad de Chile", "say": "u-ni-ver-si-DAD de CHI-li"},
       {"en": "Chile", "es": "Chile", "say": "CHI-li"},
@@ -22,7 +22,7 @@
       {"en": "can", "es": "sé", "say": "kan"},
       {"en": "can't", "es": "no sé", "say": "kant"}
     ]},
-    {"id": "player", "type": "name", "ask_es": "¿Qué futbolista te gusta más?", "placeholder_es": "Escribe su nombre"}
+    {"id": "player", "name_of": "person", "type": "name", "ask_es": "¿Qué futbolista te gusta más?", "placeholder_es": "Escribe su nombre"}
   ],
   "phrases": [
     {"id": "p1", "en": "I want to see {team} play.", "es": "Quiero ver jugar a {team}.", "say": "ai uant tu sii {team} plei"},

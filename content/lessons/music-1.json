@@ -18,7 +18,7 @@
       {"en": "classical music", "es": "la música clásica", "say": "KLA-si-kal MIU-sik"},
       {"en": "folk music", "es": "la música folclórica", "say": "fouk MIU-sik"}
     ]},
-    {"id": "artist", "type": "name", "ask_es": "¿Quién es tu artista o banda favorita?", "placeholder_es": "Escribe el nombre"},
+    {"id": "artist", "name_of": "person", "type": "name", "ask_es": "¿Quién es tu artista o banda favorita?", "placeholder_es": "Escribe el nombre"},
     {"id": "doit", "type": "choice", "ask_es": "¿Qué haces tú con la música?", "options": [
       {"en": "sing", "es": "canto", "say": "sing"},
       {"en": "dance", "es": "bailo", "say": "dans"},

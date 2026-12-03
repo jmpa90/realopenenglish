@@ -28,17 +28,17 @@
       {"en": "happy", "es": "[contento/a]", "say": "JA-pi"},
       {"en": "quiet", "es": "[callado/a]", "say": "KUAI-et"},
       {"en": "slow", "es": "[lento/a]", "say": "slou"}
-    ]},
-    {"id": "word", "type": "name", "ask_es": "¿Qué palabra te gustaría saber decir en inglés?", "placeholder_es": "Una palabra en español", "max": 16}
+    ]}
   ],
   "phrases": [
     {"id": "p1", "en": "I want to learn English because it's {engq}.", "es": "Quiero aprender inglés porque es {engq}.", "say": "ai uant tu lern IN-glish bi-KOS its {engq}"},
     {"id": "p2", "en": "My neighborhood is {placeq}.", "es": "Mi barrio es {placeq}.", "say": "mai NEI-ber-jud is {placeq}"},
     {"id": "p3", "en": "I'm very {am} in the morning.", "es": "En la mañana estoy muy {am}.", "say": "aim VE-ri {am} in de MOR-ning"},
-    {"id": "p4", "en": "How do you say {word} in English?", "es": "¿Cómo se dice {word} en inglés?", "say": "jau du iu sei {word} in IN-glish"},
+    {"id": "p4", "en": "How do you say this in English?", "es": "¿Cómo se dice esto en inglés?", "say": "jau du iu sei dis in IN-glish"},
     {"id": "p5", "en": "And you?", "es": "¿Y tú?", "say": "and iu"}
   ],
   "words": [
+    {"en": "this", "es": "esto, este", "say": "dis", "note_es": "Muestras algo con el dedo y preguntas cómo se dice en inglés."},
     {"en": "because", "es": "porque", "say": "bi-KOS"},
     {"en": "neighborhood", "es": "barrio", "say": "NEI-ber-jud"},
     {"en": "very", "es": "muy", "say": "VE-ri"},

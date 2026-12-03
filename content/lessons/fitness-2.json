@@ -59,7 +59,7 @@
   ],
   "tip": {
     "id": "its",
-    "title_es": "It's no se puede omitir",
+    "title_es": "No se puede omitir el it's",
     "text_es": "En español decimos «Es difícil» y la frase está completa. En inglés la frase no puede partir por «is»: siempre lleva «It» adelante. Por eso se dice «It's hard», «It's fun», «It's relaxing». Ese «It» no se traduce, pero siempre va.",
     "phrases": ["p3", "p4"]
   },

@@ -14,7 +14,7 @@
       {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}
     ]},
     {"id": "skip", "type": "choice", "ask_es": "¿Qué es lo que casi nunca ves?", "options": [
-      {"en": "practice", "es": "las prácticas libres", "say": "PRAK-tis"},
+      {"en": "free practice", "es": "las prácticas libres", "say": "fri PRAK-tis"},
       {"en": "qualifying", "es": "la clasificación", "say": "KUA-li-fai-ing"},
       {"en": "the sprint", "es": "el sprint", "say": "de sprint"},
       {"en": "the interviews", "es": "las entrevistas", "say": "de IN-ter-vius"},
@@ -64,7 +64,7 @@
   },
   "hunt": [
     {"en": "qualifying", "es": "la clasificación", "say": "KUA-li-fai-ing"},
-    {"en": "practice", "es": "las prácticas libres", "say": "PRAK-tis"},
+    {"en": "free practice", "es": "las prácticas libres", "say": "fri PRAK-tis"},
     {"en": "box box", "es": "¡a boxes!: el piloto debe entrar a pits", "say": "baks baks", "heard": true}
   ],
   "exercises": [

@@ -55,7 +55,7 @@
   ],
   "tip": {
     "id": "its",
-    "title_es": "It's no se puede omitir",
+    "title_es": "No se puede omitir el it's",
     "text_es": "En español decimos «Es rápido» y listo. En inglés la frase tiene que decir de qué hablas: para una cosa se usa It, casi siempre pegado a is: It's. «It's fast», «It's old». Decir solo «Is fast» es un error muy común y suena incompleto.",
     "phrases": ["p2", "p5"]
   },

@@ -8,7 +8,7 @@
   "title_es": "A dónde quiero ir",
   "goal_es": "Vas a poder decir a dónde quieres ir y qué quieres ver, contar que hablas un poco de inglés y preguntarle a otra persona por sus viajes.",
   "slots": [
-    {"id": "dream", "type": "name", "ask_es": "¿A qué lugar quieres ir algún día?", "placeholder_es": "Escribe el lugar"},
+    {"id": "dream", "name_of": "place", "type": "name", "ask_es": "¿A qué lugar quieres ir algún día?", "placeholder_es": "Escribe el lugar"},
     {"id": "see", "type": "choice", "ask_es": "¿Qué quieres ver algún día?", "options": [
       {"en": "the snow", "es": "la nieve", "say": "de snou"},
       {"en": "the sea", "es": "el mar", "say": "de sii"},

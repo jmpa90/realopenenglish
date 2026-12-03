@@ -26,7 +26,7 @@
       {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"},
       {"en": "at work", "es": "en el trabajo", "say": "at uerk"}
     ]},
-    {"id": "person", "type": "name", "ask_es": "¿Con quién hablas todos los días?", "placeholder_es": "Escribe su nombre", "max": 20},
+    {"id": "person", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 20},
     {"id": "weplan", "type": "choice", "ask_es": "¿Qué vas a hacer pronto con esa persona?", "options": [
       {"en": "talk a lot", "es": "conversar mucho", "say": "tok a lat"},
       {"en": "have lunch", "es": "almorzar", "say": "jav lanch"},
@@ -48,7 +48,6 @@
     {"en": "I'm going to", "es": "voy a (hacer algo)", "say": "aim GOU-ing tu"},
     {"en": "tomorrow", "es": "mañana (el día siguiente)", "say": "tu-MA-rou", "note_es": "No es lo mismo que morning, la mañana del día."},
     {"en": "be", "es": "estar, ser", "say": "bi"},
-    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
     {"en": "We're", "es": "nosotros somos, estamos", "say": "uir", "note_es": "Forma corta de We are. We're going to es «vamos a»."},
     {"en": "What are you", "es": "¿qué … (tú)?", "say": "uat ar iu"}
   ],

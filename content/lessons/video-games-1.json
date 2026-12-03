@@ -8,7 +8,7 @@
   "title_es": "Los videojuegos y yo",
   "goal_es": "Vas a poder decir en inglés que juegas videojuegos, cuál es tu juego favorito, en qué juegas, cuándo y con quién.",
   "slots": [
-    {"id": "game", "type": "name", "ask_es": "¿Cuál es tu juego favorito?", "placeholder_es": "Escribe el nombre del juego", "max": 21},
+    {"id": "game", "name_of": "title", "type": "name", "ask_es": "¿Cuál es tu juego favorito?", "placeholder_es": "Escribe el nombre del juego", "max": 21},
     {"id": "platform", "type": "choice", "ask_es": "¿En qué juegas más?", "options": [
       {"en": "PlayStation", "es": "PlayStation", "say": "PLEI-stei-shon"},
       {"en": "Xbox", "es": "Xbox", "say": "EKS-baks"},

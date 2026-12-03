@@ -31,7 +31,7 @@
       {"en": "next month", "es": "el próximo mes", "say": "nekst manz"},
       {"en": "next year", "es": "el próximo año", "say": "nekst yir"}
     ]},
-    {"id": "buddy", "type": "name", "ask_es": "¿Con quién hablas de las carreras?", "placeholder_es": "Escribe su nombre", "max": 15}
+    {"id": "buddy", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien hablas de las carreras?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15}
   ],
   "phrases": [
     {"id": "p1", "en": "I'm going to watch the race {spot}.", "es": "Voy a ver la carrera {spot}.", "say": "aim GOU-ing tu uach de reis {spot}"},

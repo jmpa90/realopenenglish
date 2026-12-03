@@ -17,7 +17,7 @@
       {"en": "a statistician", "es": "[estadístico/a]", "say": "a sta-tis-TI-shan"},
       {"en": "a student", "es": "estudiante", "say": "a STU-dent"}
     ]},
-    {"id": "tool", "type": "choice", "ask_es": "¿Qué herramienta usas más?", "other": true, "options": [
+    {"id": "tool", "name_of": "brand", "type": "choice", "ask_es": "¿Qué herramienta usas más?", "other": true, "options": [
       {"en": "Python", "es": "Python", "say": "PAI-zan"},
       {"en": "SQL", "es": "SQL", "say": "es-kiu-EL"},
       {"en": "Excel", "es": "Excel", "say": "ik-SEL"},

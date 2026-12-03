@@ -8,7 +8,7 @@
   "title_es": "Me presento",
   "goal_es": "Vas a poder presentarte en inglés: tu nombre, de dónde eres, algo que te gusta, a qué te dedicas y tu día favorito.",
   "slots": [
-    {"id": "city", "type": "name", "ask_es": "¿De qué ciudad o pueblo eres?", "placeholder_es": "Escribe tu ciudad o pueblo"},
+    {"id": "city", "name_of": "place", "type": "name", "ask_es": "¿De qué ciudad o pueblo eres?", "placeholder_es": "Escribe tu ciudad o pueblo"},
     {"id": "like", "type": "choice", "ask_es": "¿Cuál de estas cosas te gusta mucho?", "options": [
       {"en": "music", "es": "la música", "say": "MIU-sik"},
       {"en": "movies", "es": "el cine", "say": "MU-vis"},
@@ -64,7 +64,7 @@
   "sound": {
     "id": "h",
     "title_es": "La h de Hello sí suena",
-    "text_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave. Hello no es «elou»: es «je-LOU». Pon la mano frente a la boca al decirlo: tienes que sentir el aire.",
+    "text_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave, sin raspar. Hello no es «elou»: es «je-LOU». Pon la mano frente a la boca al decirlo: tienes que sentir el aire.",
     "words": [{"en": "Hello", "say": "je-LOU"}]
   },
   "hunt": [

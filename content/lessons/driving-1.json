@@ -27,7 +27,7 @@
       {"en": "ride a motorcycle", "es": "ando en moto", "say": "raid a MOU-ter-sai-kol"},
       {"en": "ride a bike", "es": "ando en bicicleta", "say": "raid a baik"}
     ]},
-    {"id": "city", "type": "name", "ask_es": "¿En qué ciudad o zona trabajas?", "placeholder_es": "Escribe la ciudad o la zona"},
+    {"id": "city", "name_of": "place", "type": "name", "ask_es": "¿En qué ciudad o zona trabajas?", "placeholder_es": "Escribe la ciudad o la zona"},
     {"id": "shift", "type": "choice", "ask_es": "¿En qué horario trabajas?", "options": [
       {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
       {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},

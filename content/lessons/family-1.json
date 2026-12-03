@@ -34,7 +34,7 @@
       {"en": "a sister", "es": "hermana", "say": "a SIS-ter"},
       {"en": "a brother", "es": "hermano", "say": "a BRA-der"}
     ]},
-    {"id": "relname", "type": "name", "ask_es": "¿A quién de tu familia ves poco?", "placeholder_es": "Escribe su nombre"}
+    {"id": "relname", "type": "choice", "ask_es": "¿A quién de tu familia ves poco?", "options": [{"en": "my grandkids", "es": "mis nietos", "say": "mai GRAND-kids"}, {"en": "my kids", "es": "mis hijos", "say": "mai kids"}, {"en": "my mom", "es": "mi mamá", "say": "mai mam"}, {"en": "my dad", "es": "mi papá", "say": "mai dad"}, {"en": "my sister", "es": "mi hermana", "say": "mai SIS-ter"}, {"en": "my brother", "es": "mi hermano", "say": "mai BRA-der"}, {"en": "my parents", "es": "mis papás", "say": "mai PE-rents"}, {"en": "my cousins", "es": "mis primos", "say": "mai KA-sins"}]}
   ],
   "phrases": [
     {"id": "p1", "en": "I have {have}.", "es": "Tengo {have}.", "say": "ai jav {have}"},

@@ -286,6 +286,7 @@ content fields: `review` and `dialogue` (4.2). It has no slots: it uses the lear
 | `ask_es` | The question, in Spanish, at most 60 characters |
 | `options` | 2 to 8 options, each `{en, es, say}`. `en` has at most 3 words and 24 characters, no punctuation; `es` at most 32 characters |
 | `other` | Optional, `true`: the learner may give a proper name instead. Only allowed when every option has `en` equal to `es` (a list of proper names) |
+| `name_of` | Required with `other`: the kind of proper name typed (`person`, `pet`, `team`, `place`, `title`, `brand`) |
 
 **Slot**, type `name`: a proper name (a person, a pet, a team, a place, a brand), typed or dictated.
 
@@ -294,6 +295,7 @@ content fields: `review` and `dialogue` (4.2). It has no slots: it uses the lear
 | `id`, `type`, `ask_es` | As above, with `type: "name"` |
 | `placeholder_es` | Hint inside the box, at most 40 characters. Do not name a real person in it |
 | `max` | Optional. Longest text accepted, 2 to 24 characters; 24 if absent |
+| `name_of` | Required: `person`, `pet`, `team`, `place`, `title` or `brand`. For a person or a pet, `ask_es` asks for the name ("¿Cómo se llama…?"). Free text never goes into an English phrase unless it is a proper name; anything else is a `choice` (tester round 1) |
 
 A given value is shown and spoken as given; its respelling is the value itself. At most one `name` slot per
 lesson. A slot id used in two lessons of a topic must have the identical definition in both, so the learner's
@@ -716,7 +718,7 @@ All three doors (`cero`, `otra-vez`, `me-defiendo`) use the same template. Sourc
 `templates.beginner` in `content/handoff.json`.
 
 ```
-Soy {name}, de Chile. Recién empiezo con el inglés. Sé mi profesor en esta clase hablada.
+Soy {name} y estoy aprendiendo inglés. Sé mi profesor en esta clase hablada.
 
 CLASE DE HOY: {class_label}
 CLASE PASADA: {last}
@@ -758,7 +760,7 @@ FIN DE NOTA
 | `{class_label}` | `<topic name>, clase <session>: <title_es>`, for example `Fórmula 1, clase 5: Con quién veo las carreras` | 80 |
 | `{last}` | First class ever: `ninguna, es mi primera clase`. Otherwise the last class's title, then how it went (below) | title 40, detail 100 |
 | `{week}` | One Spanish line built by the site: days with English this week and the newest milestone, for example `4 de 7 días con inglés. Reconocí una palabra mía en un video.` None: `sin datos` | 100 |
-| `{review}` | Up to two English phrases of the last class, filled in, numbered `R1.` and `R2.`: first those marked for review (by the note or by "¿Cuál te costó?"), then the others in order. None: `hoy no hay` | 2 phrases |
+| `{review}` | Up to two English phrases of the last class, filled in, numbered `R1.` and `R2.`: first those marked for review (by the note or by "¿Cuál te costó?"), then the others in order. None: `todavía no hay` | 2 phrases |
 | `{phrases}` | Today's phrases, filled in, numbered from `1.`: three or five, by the learner's pace | 48 each |
 
 How the last class went, in `{last}`:
@@ -862,7 +864,7 @@ it does not fit, the site cuts in this order and stops as soon as it fits (`cut_
 1. The week line (`ESTA SEMANA: sin datos`).
 2. The comment of the last note, or the phrase named in the two taps.
 3. The second review phrase.
-4. The remaining review phrase (`REPASO: hoy no hay`).
+4. The remaining review phrase (`REPASO: todavía no hay`).
 5. How the last class went, leaving only its title.
 
 Never cut: the rules, today's phrases, the note format. The validator fills every lesson with its longest

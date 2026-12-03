@@ -18,7 +18,7 @@
       {"en": "soap operas", "es": "las teleseries", "say": "soup A-pe-ras"},
       {"en": "anime shows", "es": "las series de anime", "say": "A-ni-mei shous"}
     ]},
-    {"id": "title", "type": "name", "ask_es": "¿Cuál es tu serie o película favorita?", "placeholder_es": "Escribe el título"},
+    {"id": "title", "name_of": "title", "type": "name", "ask_es": "¿Cuál es tu serie o película favorita?", "placeholder_es": "Escribe el título"},
     {"id": "when", "type": "choice", "ask_es": "¿Cuándo ves series o películas?", "options": [
       {"en": "at night", "es": "en la noche", "say": "at nait"},
       {"en": "before bed", "es": "antes de dormir", "say": "bi-FOR bed"},

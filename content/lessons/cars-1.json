@@ -16,7 +16,7 @@
       {"en": "trucks", "es": "las camionetas", "say": "traks"},
       {"en": "race cars", "es": "los autos de carrera", "say": "reis kars"}
     ]},
-    {"id": "brand", "type": "choice", "ask_es": "¿Cuál es tu marca favorita?", "other": true, "options": [
+    {"id": "brand", "name_of": "brand", "type": "choice", "ask_es": "¿Cuál es tu marca favorita?", "other": true, "options": [
       {"en": "Toyota", "es": "Toyota", "say": "toi-OU-ta"},
       {"en": "Ford", "es": "Ford", "say": "ford"},
       {"en": "Chevrolet", "es": "Chevrolet", "say": "she-vro-LEI"},

@@ -23,7 +23,7 @@
       {"en": "challenging", "es": "desafiante", "say": "CHA-len-ying"},
       {"en": "stressful", "es": "estresante", "say": "STRES-ful"}
     ]},
-    {"id": "tech", "type": "choice", "ask_es": "¿Con qué tecnología trabajas más?", "other": true, "options": [
+    {"id": "tech", "name_of": "brand", "type": "choice", "ask_es": "¿Con qué tecnología trabajas más?", "other": true, "options": [
       {"en": "JavaScript", "es": "JavaScript", "say": "YA-va-skript"},
       {"en": "Python", "es": "Python", "say": "PAI-zan"},
       {"en": "Java", "es": "Java", "say": "YA-va"},
@@ -52,7 +52,7 @@
   ],
   "tip": {
     "id": "its",
-    "title_es": "It's no se puede omitir",
+    "title_es": "No se puede omitir el it's",
     "text_es": "En español decimos «No es fácil» y no hace falta decir qué cosa. En inglés la frase necesita siempre un «It's» adelante: «It's not easy». It's es la forma corta de It is. Para negar se agrega not justo después: «It's not easy».",
     "phrases": ["p3"]
   },

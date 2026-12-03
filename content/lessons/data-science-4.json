@@ -24,7 +24,7 @@
       {"en": "programming", "es": "la programación", "say": "PROU-gra-ming"},
       {"en": "machine learning", "es": "el machine learning", "say": "ma-SHIIN LER-ning"}
     ]},
-    {"id": "second", "type": "choice", "ask_es": "¿Qué otra herramienta usas?", "other": true, "options": [
+    {"id": "second", "name_of": "brand", "type": "choice", "ask_es": "¿Qué otra herramienta usas?", "other": true, "options": [
       {"en": "Python", "es": "Python", "say": "PAI-zan"},
       {"en": "SQL", "es": "SQL", "say": "es-kiu-EL"},
       {"en": "Excel", "es": "Excel", "say": "ik-SEL"},
@@ -34,7 +34,7 @@
       {"en": "Spark", "es": "Spark", "say": "spark"},
       {"en": "Git", "es": "Git", "say": "guit"}
     ]},
-    {"id": "skill", "type": "choice", "ask_es": "¿Qué quieres aprender?", "other": true, "options": [
+    {"id": "skill", "name_of": "brand", "type": "choice", "ask_es": "¿Qué quieres aprender?", "other": true, "options": [
       {"en": "Python", "es": "Python", "say": "PAI-zan"},
       {"en": "SQL", "es": "SQL", "say": "es-kiu-EL"},
       {"en": "R", "es": "R", "say": "ar"},

@@ -154,10 +154,12 @@ INT = {"type": "integer"}
 STRS = {"type": "array", "items": S}
 TRIPLE = _obj({"en": S, "es": S, "say": S})
 OPTION = _obj({"en": S, "es": S, "say": S, "k": S}, optional=("k",))
+NAME_OF = {"type": "string", "enum": ["person", "pet", "team", "place", "title", "brand"]}
 SLOT_CHOICE = _obj({"id": S, "type": {"type": "string", "enum": ["choice"]}, "ask_es": S,
-                    "options": {"type": "array", "items": OPTION}, "other": {"type": "boolean"}}, optional=("other",))
-SLOT_NAME = _obj({"id": S, "type": {"type": "string", "enum": ["name"]}, "ask_es": S, "placeholder_es": S, "max": INT},
-                 optional=("max",))
+                    "options": {"type": "array", "items": OPTION}, "other": {"type": "boolean"}, "name_of": NAME_OF},
+                   optional=("other", "name_of"))
+SLOT_NAME = _obj({"id": S, "type": {"type": "string", "enum": ["name"]}, "ask_es": S, "placeholder_es": S, "max": INT,
+                  "name_of": NAME_OF}, optional=("max",))
 EXERCISE_PLAIN = _obj({"type": {"type": "string", "enum": ["choose_meaning", "choose_phrase", "order_words"]}, "phrase": S})
 EXERCISE_GAP = _obj({"type": {"type": "string", "enum": ["fill_gap"]}, "phrase": S, "gap": S, "options": STRS})
 LESSON = _obj({

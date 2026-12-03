@@ -114,6 +114,16 @@ class ValidatorTest(unittest.TestCase):
         self.rejects("not in content/catalogue.json", lambda d: d.update(topic="astronomy"))
         self.rejects("kind must be", lambda d: d.update(kind="checkpoint"))
 
+    def test_free_text_only_as_a_proper_name(self):
+        # Tester round 1: "I want to visit Mis nietos, que viven le." Typed text goes into English only as a name.
+        def slot(sid):
+            return lambda d: next(s for s in d["slots"] if s["id"] == sid)
+        self.rejects("must say which proper name", lambda d: slot("driver")(d).pop("name_of"))
+        self.rejects("must say which proper name", lambda d: slot("team")(d).pop("name_of"))
+        self.rejects("must say which proper name", lambda d: slot("driver")(d).update(name_of="dish"))
+        self.rejects("asks for the name", lambda d: slot("buddy")(d).update(ask_es="¿Con quién hablas de las carreras?"), file=F5)
+        self.rejects("name_of is only for", lambda d: next(s for s in d["slots"] if s["type"] == "choice" and not s.get("other")).update(name_of="person"))
+
     def test_respelling(self):
         self.rejects("word for word", phrase(0, say="ai laik FOR-miu-la"))
         self.rejects("must be respelled laik", phrase(0, say="ai lak FOR-miu-la uan"))

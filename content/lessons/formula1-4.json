@@ -23,7 +23,7 @@
       {"en": "the sound", "es": "el sonido", "say": "de saund"},
       {"en": "the technology", "es": "la tecnología", "say": "de tek-NA-lo-yi"}
     ]},
-    {"id": "second", "type": "choice", "ask_es": "¿Qué otro equipo o piloto te gusta?", "other": true, "options": [
+    {"id": "second", "name_of": "team", "type": "choice", "ask_es": "¿Qué otro equipo o piloto te gusta?", "other": true, "options": [
       {"en": "Ferrari", "es": "Ferrari", "say": "fe-RA-ri"},
       {"en": "McLaren", "es": "McLaren", "say": "ma-KLA-ren"},
       {"en": "Mercedes", "es": "Mercedes", "say": "mer-SEI-dis"},

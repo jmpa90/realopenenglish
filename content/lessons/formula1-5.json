@@ -8,7 +8,7 @@
   "title_es": "Con quién hablo de las carreras",
   "goal_es": "Vas a poder hablar de la persona con la que comentas las carreras: quién es, cómo es y cuál es su equipo.",
   "slots": [
-    {"id": "buddy", "type": "name", "ask_es": "¿Con quién hablas de las carreras?", "placeholder_es": "Escribe su nombre", "max": 15},
+    {"id": "buddy", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien hablas de las carreras?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
     {"id": "relation", "type": "choice", "ask_es": "¿Quién es para ti?", "options": [
       {"en": "dad", "es": "papá", "say": "dad"},
       {"en": "mom", "es": "mamá", "say": "mam"},
@@ -26,7 +26,7 @@
       {"en": "loud", "es": "ruidoso/a", "say": "laud"},
       {"en": "happy", "es": "alegre", "say": "JA-pi"}
     ]},
-    {"id": "buddyteam", "type": "choice", "ask_es": "¿Cuál es su equipo favorito?", "other": true, "options": [
+    {"id": "buddyteam", "name_of": "team", "type": "choice", "ask_es": "¿Cuál es su equipo favorito?", "other": true, "options": [
       {"en": "Ferrari", "es": "Ferrari", "say": "fe-RA-ri"},
       {"en": "McLaren", "es": "McLaren", "say": "ma-KLA-ren"},
       {"en": "Mercedes", "es": "Mercedes", "say": "mer-SEI-dis"},
@@ -62,7 +62,7 @@
   "sound": {
     "id": "h",
     "title_es": "La h de He's sí suena",
-    "text_es": "En inglés la h se dice: es un soplo de aire, como una j muy suave. He's suena «jiis» y Her suena «jer». Si no la dices, He's se confunde con is.",
+    "text_es": "En inglés la h se dice: es un soplo de aire, como una j muy suave, sin raspar. He's suena «jiis» y Her suena «jer». Si no la dices, He's se confunde con is.",
     "words": [{"en": "He's", "say": "jiis"}, {"en": "Her", "say": "jer"}]
   },
   "hunt": [
