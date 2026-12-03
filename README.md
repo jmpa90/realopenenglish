@@ -15,7 +15,9 @@ Current state: static proof of concept (`index.html`). Open it in a browser; sig
 
 Live at https://d1r7cqnu0knji5.cloudfront.net (stack `realopenenglish-site`, account of the game, `us-east-2`,
 separate from every game resource). Page, API, table and secrets are deployed and answer. Google sign-in is
-still off: the two Google parameters in SSM do not exist yet.
+still off: the two Google parameters in SSM do not exist yet. Until then the site runs in guest mode: the main
+button starts without an account and the profile stays in that browser (`localStorage`); the first Google
+sign-in moves a guest profile to the account.
 
 Next steps, in order:
 
