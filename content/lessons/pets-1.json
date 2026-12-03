@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "pets-1",
+  "topic": "pets",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi mascota y yo",
+  "goal_es": "Vas a poder decir en inglés qué animales te encantan, qué mascota tienes, cómo se llama y que juegas con ella todos los días.",
+  "slots": [
+    {"id": "animal", "type": "choice", "ask_es": "¿Qué animales te encantan?", "options": [
+      {"en": "cats", "es": "los gatos", "say": "kats"},
+      {"en": "dogs", "es": "los perros", "say": "dogs"},
+      {"en": "animals", "es": "los animales", "say": "A-ni-mals"},
+      {"en": "birds", "es": "los pájaros", "say": "berds"},
+      {"en": "rabbits", "es": "los conejos", "say": "RA-bits"},
+      {"en": "horses", "es": "los caballos", "say": "JOR-sis"}
+    ]},
+    {"id": "pet", "type": "choice", "ask_es": "¿Qué mascota tienes?", "options": [
+      {"en": "a cat", "es": "un gato", "say": "a kat"},
+      {"en": "two cats", "es": "dos gatos", "say": "tu kats"},
+      {"en": "three cats", "es": "tres gatos", "say": "zrii kats"},
+      {"en": "a kitten", "es": "un gatito", "say": "a KI-ten"},
+      {"en": "a dog", "es": "un perro", "say": "a dog"},
+      {"en": "two dogs", "es": "dos perros", "say": "tu dogs"},
+      {"en": "a rabbit", "es": "un conejo", "say": "a RA-bit"},
+      {"en": "a bird", "es": "un pájaro", "say": "a berd"}
+    ]},
+    {"id": "petname", "type": "name", "ask_es": "¿Cómo se llama tu gato o tu mascota?", "placeholder_es": "Escribe su nombre", "max": 18},
+    {"id": "fan", "type": "choice", "ask_es": "¿Cuál te describe mejor?", "options": [
+      {"en": "a cat person", "es": "amante de los gatos", "say": "a kat PER-son"},
+      {"en": "a dog person", "es": "amante de los perros", "say": "a dog PER-son"},
+      {"en": "an animal lover", "es": "amante de los animales", "say": "an A-ni-mal LA-ver"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I love {animal}.", "es": "Me encantan {animal}.", "say": "ai lav {animal}"},
+    {"id": "p2", "en": "I have {pet}.", "es": "Tengo {pet}.", "say": "ai jav {pet}"},
+    {"id": "p3", "en": "My pet's name is {petname}.", "es": "Mi mascota se llama {petname}.", "say": "mai pets neim is {petname}"},
+    {"id": "p4", "en": "I play with {petname} every day.", "es": "Juego con {petname} todos los días.", "say": "ai plei uiz {petname} EV-ri dei"},
+    {"id": "p5", "en": "I'm {fan}.", "es": "Soy {fan}.", "say": "aim {fan}"}
+  ],
+  "words": [
+    {"en": "I love", "es": "me encanta, amo", "say": "ai lav", "note_es": "Sirve para todo lo que te encanta: animales, personas, comidas."},
+    {"en": "I have", "es": "tengo", "say": "ai jav"},
+    {"en": "my pet's name", "es": "el nombre de mi mascota", "say": "mai pets neim", "note_es": "Pet es mascota. Pet's name es «el nombre de la mascota»."},
+    {"en": "is", "es": "es", "say": "is"},
+    {"en": "I play", "es": "juego", "say": "ai plei"},
+    {"en": "with", "es": "con", "say": "uiz"},
+    {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."}
+  ],
+  "tip": {
+    "id": "subject-i",
+    "title_es": "En inglés siempre se dice I",
+    "text_es": "En español decimos «Tengo» o «Juego» y ya se entiende quién. En inglés hay que decirlo siempre: «Tengo» es «I have» y «Juego» es «I play». La palabra I (yo) va adelante y se escribe siempre con mayúscula.",
+    "phrases": ["p2", "p4"]
+  },
+  "sound": {
+    "id": "v",
+    "title_es": "La v de love y have",
+    "text_es": "En inglés la v no suena como la b. Apoya los dientes de arriba en el labio de abajo y deja salir el aire con voz, como una f que vibra. Escucha y repite: love, have.",
+    "words": [{"en": "love", "say": "lav"}, {"en": "have", "say": "jav"}]
+  },
+  "hunt": [
+    {"en": "cat", "es": "gato", "say": "kat"},
+    {"en": "love", "es": "amar, encantar", "say": "lav"},
+    {"en": "kitty", "es": "gatito, dicho con cariño", "say": "KI-ti", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "have", "options": ["have", "with", "name"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "love", "options": ["love", "day", "is"]},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you like {animal}?", "es": "¿Te gustan {animal}?", "say": "du iu laik {animal}", "answer": "p1", "keywords": ["love"]},
+    {"id": "q2", "en": "Do you have a pet?", "es": "¿Tienes mascota?", "say": "du iu jav a pet", "answer": "p2", "keywords": ["have"]},
+    {"id": "q3", "en": "What's your pet's name?", "es": "¿Cómo se llama tu mascota?", "say": "uats ior pets neim", "answer": "p3", "keywords": ["name"]}
+  ]
+}

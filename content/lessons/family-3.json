@@ -1,0 +1,77 @@
+{
+  "format": 2,
+  "id": "family-3",
+  "topic": "family",
+  "lesson": 3,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Quiero ver a mi familia",
+  "goal_es": "Vas a poder decir a quién quieres visitar, qué puedes hacer por tu familia y qué quieres hacer con ella, y preguntarle a otra persona.",
+  "slots": [
+    {"id": "relname", "type": "name", "ask_es": "¿A quién de tu familia ves poco?", "placeholder_es": "Escribe su nombre"},
+    {"id": "cando", "type": "choice", "ask_es": "¿Qué puedes hacer tú por tu familia?", "options": [
+      {"en": "cook", "es": "cocinar", "say": "kuk"},
+      {"en": "make lunch", "es": "hacer el almuerzo", "say": "meik lanch"},
+      {"en": "make breakfast", "es": "hacer el desayuno", "say": "meik BREK-fast"},
+      {"en": "bake a cake", "es": "hacer una torta", "say": "beik a keik"},
+      {"en": "fix things", "es": "arreglar cosas", "say": "fiks zings"}
+    ]},
+    {"id": "wish", "type": "choice", "ask_es": "¿Qué quieres hacer con tu familia?", "options": [
+      {"en": "travel", "es": "viajar", "say": "TRA-vel"},
+      {"en": "spend more time", "es": "pasar más tiempo", "say": "spend mor taim"},
+      {"en": "eat out", "es": "salir a comer", "say": "iit aut"},
+      {"en": "go camping", "es": "ir a acampar", "say": "gou KAM-ping"},
+      {"en": "celebrate", "es": "celebrar", "say": "SE-le-breit"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to visit {relname}.", "es": "Quiero visitar a {relname}.", "say": "ai uant tu VI-sit {relname}"},
+    {"id": "p2", "en": "I can {cando} for my family.", "es": "Puedo {cando} para mi familia.", "say": "ai kan {cando} for mai FA-mi-li"},
+    {"id": "p3", "en": "I want to {wish} with my family.", "es": "Quiero {wish} con mi familia.", "say": "ai uant tu {wish} uiz mai FA-mi-li"},
+    {"id": "p4", "en": "Do you have kids?", "es": "¿Tienes hijos?", "say": "du iu jav kids"},
+    {"id": "p5", "en": "And you?", "es": "¿Y tú?", "say": "and iu"}
+  ],
+  "words": [
+    {"en": "I want to", "es": "quiero", "say": "ai uant tu", "note_es": "Después va la acción: I want to visit, I want to travel."},
+    {"en": "visit", "es": "visitar", "say": "VI-sit"},
+    {"en": "I can", "es": "puedo", "say": "ai kan", "note_es": "Después de can la acción va directa, sin to: I can cook."},
+    {"en": "Do you", "es": "¿tú…?", "say": "du iu", "note_es": "Así empieza una pregunta. Do you have es «tienes»."},
+    {"en": "kids", "es": "hijos, niños", "say": "kids"},
+    {"en": "And you", "es": "¿y tú?", "say": "and iu", "note_es": "Sirve para devolver cualquier pregunta."}
+  ],
+  "tip": {
+    "id": "want-to",
+    "title_es": "I want to + la acción",
+    "text_es": "«Quiero visitar» es «I want to visit». Entre want y la acción siempre va to: «I want to travel», «I want to visit». En español no hay nada entre «quiero» y «visitar»; en inglés ese to no se puede sacar.",
+    "phrases": ["p1", "p3"]
+  },
+  "sound": {
+    "id": "w",
+    "title_es": "La w de want",
+    "text_es": "La w en inglés es una u rápida, pegada a la vocal que sigue. Want se dice «uant», de un solo golpe, y with se dice «uiz». No es una v ni una «gu».",
+    "words": [{"en": "want", "say": "uant"}, {"en": "with", "say": "uiz"}]
+  },
+  "hunt": [
+    {"en": "visit", "es": "visitar", "say": "VI-sit"},
+    {"en": "kids", "es": "hijos, niños", "say": "kids"},
+    {"en": "family dinner", "es": "cena en familia", "say": "FA-mi-li DI-ner", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "can", "options": ["can", "kids", "visit"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Who do you want to visit?", "es": "¿A quién quieres visitar?", "say": "ju du iu uant tu VI-sit", "answer": "p1", "keywords": ["visit"]},
+    {"id": "q2", "en": "What can you do for your family?", "es": "¿Qué puedes hacer por tu familia?", "say": "uat kan iu du for ior FA-mi-li", "answer": "p2", "keywords": ["can"]},
+    {"id": "q3", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p3", "keywords": ["want"]}
+  ],
+  "review": [
+    {"lesson": "family-1", "phrase": "p5"},
+    {"lesson": "family-2", "phrase": "p1"},
+    {"lesson": "family-1", "phrase": "p3"}
+  ]
+}

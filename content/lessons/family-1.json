@@ -1,0 +1,84 @@
+{
+  "format": 2,
+  "id": "family-1",
+  "topic": "family",
+  "lesson": 1,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi familia y yo",
+  "goal_es": "Vas a poder decir en inglés cómo es tu familia, con quién vives, qué eres tú en ella y a quién extrañas.",
+  "slots": [
+    {"id": "have", "type": "choice", "ask_es": "¿Cómo es tu familia?", "options": [
+      {"en": "a big family", "es": "una familia grande", "say": "a big FA-mi-li"},
+      {"en": "a small family", "es": "una familia pequeña", "say": "a smol FA-mi-li"},
+      {"en": "a close family", "es": "una familia unida", "say": "a klous FA-mi-li"},
+      {"en": "a beautiful family", "es": "una familia linda", "say": "a BIU-ti-ful FA-mi-li"}
+    ]},
+    {"id": "who", "type": "choice", "ask_es": "¿Con quién vives?", "options": [
+      {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
+      {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
+      {"en": "with my husband", "es": "con mi esposo", "say": "uiz mai JAS-band"},
+      {"en": "with my wife", "es": "con mi esposa", "say": "uiz mai uaif"},
+      {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
+      {"en": "with my parents", "es": "con mis papás", "say": "uiz mai PE-rents"},
+      {"en": "with my mom", "es": "con mi mamá", "say": "uiz mai mam"},
+      {"en": "alone", "es": "solo/a", "say": "a-LOUN"}
+    ]},
+    {"id": "role", "type": "choice", "ask_es": "¿Qué eres tú en tu familia? Elige una.", "options": [
+      {"en": "a mom", "es": "mamá", "say": "a mam"},
+      {"en": "a dad", "es": "papá", "say": "a dad"},
+      {"en": "a grandma", "es": "abuela", "say": "a GRAN-ma"},
+      {"en": "a grandpa", "es": "abuelo", "say": "a GRAN-pa"},
+      {"en": "a daughter", "es": "hija", "say": "a DO-ter"},
+      {"en": "a son", "es": "hijo", "say": "a san"},
+      {"en": "a sister", "es": "hermana", "say": "a SIS-ter"},
+      {"en": "a brother", "es": "hermano", "say": "a BRA-der"}
+    ]},
+    {"id": "relname", "type": "name", "ask_es": "¿A quién de tu familia ves poco?", "placeholder_es": "Escribe su nombre"}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I have {have}.", "es": "Tengo {have}.", "say": "ai jav {have}"},
+    {"id": "p2", "en": "I live {who}.", "es": "Vivo {who}.", "say": "ai liv {who}"},
+    {"id": "p3", "en": "I love my family.", "es": "Quiero mucho a mi familia.", "say": "ai lav mai FA-mi-li"},
+    {"id": "p4", "en": "I'm {role}.", "es": "Soy {role}.", "say": "aim {role}"},
+    {"id": "p5", "en": "I miss {relname}.", "es": "Extraño a {relname}.", "say": "ai mis {relname}"}
+  ],
+  "words": [
+    {"en": "I have", "es": "tengo", "say": "ai jav"},
+    {"en": "I live", "es": "vivo", "say": "ai liv"},
+    {"en": "I love", "es": "quiero, amo", "say": "ai lav", "note_es": "Sirve para las personas que quieres y para lo que te encanta."},
+    {"en": "my family", "es": "mi familia", "say": "mai FA-mi-li"},
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
+    {"en": "I miss", "es": "extraño, echo de menos", "say": "ai mis"}
+  ],
+  "tip": {
+    "id": "im",
+    "title_es": "I'm sirve para «soy» y para «estoy»",
+    "text_es": "I'm es la forma corta de I am, y sirve para «soy» y para «estoy». «Soy mamá» es «I'm a mom». Fíjate en la a: en inglés se dice «a mom», «a son», «a sister», aunque en español no pongamos nada antes.",
+    "phrases": ["p4"]
+  },
+  "sound": {
+    "id": "v",
+    "title_es": "La v de live, love y have",
+    "text_es": "En inglés la v no suena como la b. Apoya los dientes de arriba en el labio de abajo y deja salir el aire con voz, como una f que vibra. Escucha y repite: live, love, have.",
+    "words": [{"en": "live", "say": "liv"}, {"en": "love", "say": "lav"}, {"en": "have", "say": "jav"}]
+  },
+  "hunt": [
+    {"en": "family", "es": "familia", "say": "FA-mi-li"},
+    {"en": "mom", "es": "mamá", "say": "mam"},
+    {"en": "dad", "es": "papá", "say": "dad"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "live", "options": ["live", "family", "my"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "love", "options": ["love", "family", "i'm"]},
+    {"type": "choose_meaning", "phrase": "p4"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you have a big family?", "es": "¿Tienes una familia grande?", "say": "du iu jav a big FA-mi-li", "answer": "p1", "keywords": ["have"]},
+    {"id": "q2", "en": "Who do you live with?", "es": "¿Con quién vives?", "say": "ju du iu liv uiz", "answer": "p2", "keywords": ["live"]},
+    {"id": "q3", "en": "Who do you miss?", "es": "¿A quién extrañas?", "say": "ju du iu mis", "answer": "p5", "keywords": ["miss"]}
+  ]
+}

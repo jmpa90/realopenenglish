@@ -1,0 +1,30 @@
+{
+  "format": 2,
+  "about": "Batch C respellings (pets, family, gardening, crafts). Same shape as content/say-lexicon.json, which wins.",
+  "words": {
+    "adopt": "a-DAPT", "after": "AF-ter", "all": "ol", "almost": "OL-moust", "animal": "A-ni-mal", "animals": "A-ni-mals",
+    "another": "a-NA-der", "baby": "BEI-bi", "bag": "bag", "bake": "beik", "be": "bi", "beautiful": "BIU-ti-ful",
+    "bed": "bed", "better": "BE-ter", "bird": "berd", "birds": "berds", "blanket": "BLAN-ket", "blankets": "BLAN-kets",
+    "bored": "bord", "box": "baks", "boy": "boi", "by": "bai", "cage": "keich", "cake": "keik",
+    "calm": "kam", "camping": "KAM-ping", "care": "ker", "celebrate": "SE-le-breit", "clean": "kliin", "close": "klous",
+    "clothes": "klous", "couch": "kauch", "crochet": "krou-SHEI", "cute": "kiut", "diy": "di-ai-UAI", "draw": "dro",
+    "dress": "dres", "embroider": "im-BROI-der", "expensive": "ik-SPEN-siv", "fall": "fol", "fed": "fed", "feed": "fiid",
+    "fine": "fain", "fix": "fiks", "flowers": "FLAU-ers", "forever": "fo-RE-ver", "fruit": "frut", "full": "ful",
+    "furniture": "FER-ni-cher", "garden": "GAR-den", "gift": "guift", "gifts": "guifts", "grandkids": "GRAN-kids", "grandma": "GRAN-ma",
+    "grandpa": "GRAN-pa", "green": "griin", "greenhouse": "GRIIN-jaus", "grow": "grou", "handmade": "jand-MEID", "hands": "jands",
+    "healthy": "JEL-zi", "herbs": "erbs", "horse": "jors", "horses": "JOR-sis", "indoor": "IN-dor", "jewelry": "YU-el-ri",
+    "kitchen": "KI-chen", "kitten": "KI-ten", "kitty": "KI-ti", "knit": "nit", "lazy": "LEI-si", "lemon": "LE-mon",
+    "litter": "LI-ter", "loud": "laud", "lover": "LA-ver", "miss": "mis", "myself": "mai-SELF", "nap": "nap",
+    "naughty": "NO-ti", "orchids": "OR-kids", "other": "A-der", "outside": "aut-SAID", "paint": "peint", "paintings": "PEIN-tings",
+    "parents": "PE-rents", "perfect": "PER-fekt", "person": "PER-son", "pet's": "pets", "plans": "plans", "plant": "plant",
+    "plants": "plants", "poor": "pur", "pottery": "PA-te-ri", "project": "PRA-yekt", "puppy": "PA-pi", "quick": "kuik",
+    "rabbit": "RA-bit", "rabbits": "RA-bits", "relaxing": "ri-LAK-sing", "room": "rum", "roses": "ROU-sis", "sad": "sad",
+    "scarves": "skarvs", "season": "SII-son", "sew": "sou", "shop": "shap", "shy": "shai", "slow": "slou",
+    "smart": "smart", "spend": "spend", "spring": "spring", "stay": "stei", "step": "step", "still": "stil",
+    "succulents": "SA-kiu-lents", "summer": "SA-mer", "sun": "san", "sweater": "SUE-ter", "sweet": "suiit", "table": "TEI-bol",
+    "take": "teik", "talk": "tok", "thumb": "zam", "together": "tu-GUE-der", "tomatoes": "to-MEI-tous", "toy": "toi",
+    "toys": "tois", "travel": "TRA-vel", "treats": "triits", "tree": "trii", "trees": "triis", "twice": "tuais",
+    "us": "as", "vegetable": "VECH-ta-bol", "vegetables": "VECH-ta-bols", "vet": "vet", "visit": "VI-sit", "window": "UIN-dou",
+    "winter": "UIN-ter", "wood": "uud", "worried": "UE-rid", "yard": "iard"
+  }
+}
