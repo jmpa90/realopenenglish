@@ -70,7 +70,7 @@
       const V0 = App.Vfor(lesson);
       // Saved answers are reused (spec 2.4): only what is still unknown is asked. A class picked up again
       // keeps the questions it started with, so its screens stay the same.
-      P.ask = cur && cur.ask ? cur.ask : lesson.slots.map((s, k) => k).filter(k => V0.en[lesson.slots[k].id] == null);
+      P.ask = cur && cur.ask ? cur.ask : lesson.slots.map((s, k) => k).filter(k => V0.en[lesson.slots[k].id] == null && !V0.skip[lesson.slots[k].id]);
       // "una gata" already says "ella": the animal's sex is not asked when the learner's own word gives it.
       if (person && !tv[gk] && gk === 'pron:petname') { const o = App.petOption(topic), sex = o && L.sexOfEs(o.es); if (sex) { tv[gk] = sex; App.save(); } }
       P.needG = cur && cur.ask ? !!cur.needG : person && !tv[gk];
@@ -123,7 +123,10 @@
   }
   // Where the class is, kept on the phone at every step, so a reload or the back button loses nothing.
   const stash = () => App.writeLocal(App.LKEY, { id: P.id, i: P.i, len: P.screens.length, known: P.known, ext: P.ext, cp: P.cp, ask: P.ask, needG: P.needG, pre: P.pre, conf: P.conf, gq: P.gq, ni: P.ni });
-  const skip = s => (s.ext && P.ext !== true) || (s.t === 'phrase' && P.known[s.p]) || (s.t === 'slot' && P.conf.includes(s.s))
+  // A question whose answer is said in neutral words (a name the learner skipped) is not asked: «¿Quién es tu
+  // artista favorito?» answered with «Me gusta mi música» would put words in their mouth.
+  const skippedTalk = s => s.t === 'talk' && s.q != null && L.isSkipped(P.lesson.phrases.find(x => x.id === P.lesson.dialogue[s.q].answer), V());
+  const skip = s => (s.ext && P.ext !== true) || (s.t === 'gender' && Object.keys(V().skip).length > 0) || skippedTalk(s) || (s.t === 'phrase' && P.known[s.p]) || (s.t === 'slot' && P.conf.includes(s.s))
     || (s.t === 'confirm' && P.noConf) || (s.t === 'learnerG' && !!U().set.g && s !== P.screens[P.i]);
   function advance(d) {
     let i = P.i + d;
@@ -178,7 +181,7 @@
   const audioRow = (text, sayText) => `<button class="btn btn-dark full" data-a="play" data-t="${esc(text)}" data-m="both">🔊 Escuchar: lento y después normal</button>
     <div class="row" style="margin-top:.6rem"><button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(text)}" data-m="slow">🐢 Lento</button>
     <button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(text)}" data-m="normal">▶ Normal</button>
-    ${READ_ALOUD && sayText && App.synth ? `<button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(sayText)}" data-m="read" aria-label="Escuchar cómo se lee, con voz en español">🔊 Así se lee</button>` : ''}</div>${soundCheck()}`;
+    ${READ_ALOUD && sayText && App.synth ? `<button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(sayText)}" data-m="read" aria-label="Escuchar cómo se lee, con voz en español" style="flex:1 0 auto"><span class="nw"><span aria-hidden="true">🔊</span> Así se lee</span></button>` : ''}</div>${soundCheck()}`;
   const esLine = (es, st) => (U().set.es === 'tap' && !st.es ? '<button class="link" data-a="showEs">Ver en español</button>' : `<div class="es">${esc(es)}</div>`);
   A.showEs = () => { P.st.es = true; rerender(); };
   /* Saying it aloud. Recognition, where there is one, shows what it heard and never grades or blocks:
@@ -192,7 +195,7 @@
       ${st.listening && !set.micOk ? '<p class="small soft">Si tu teléfono pregunta si permites el micrófono, di que sí. Después di la frase.</p>' : ''}
       <div class="stack" style="margin-top:1rem">
       ${mic ? `<button class="btn ${micMain ? 'btn-primary' : 'btn-ghost'} full ${st.listening ? 'live' : ''}" data-a="mic">${st.listening ? '🎤 Escuchando…' : '🎤 Decirla al micrófono'}</button>` : ''}
-      <button class="btn ${micMain ? 'btn-ghost' : 'btn-primary'} full" id="said" data-a="next">Lo dije en voz <span class="nw">alta ✓</span></button></div>
+      <button class="btn ${micMain ? 'btn-ghost' : 'btn-primary'} full" id="said" data-a="next"><span>Lo dije en voz <span class="nw">alta ✓</span></span></button></div>
       ${mic ? '<p><button class="link small" data-a="micOff">Seguir sin micrófono</button></p>' : App.SR && !set.nomic ? '<p><button class="link small" data-a="micOn">Probar con el micrófono</button></p>' : ''}`;
   }
   // The microphone is tried the moment the learner chooses it: no test before the class.
@@ -224,11 +227,13 @@
       st.val = cur == null ? '' : cur;
       st.other = slot.type === 'choice' && !!cur && !L.optionOf(slot, cur);
     }
-    const input = (ph, max) => `<div class="row"><input class="field grow" id="slotIn" data-i="slotIn" aria-label="${esc(ph)}" maxlength="${max}" placeholder="${esc(ph)}" value="${esc(st.other || slot.type === 'name' ? st.val : '')}" autocomplete="off">
-      ${App.SR ? `<button class="btn btn-ghost btn-sm ${st.dict ? 'live' : ''}" data-a="slotDictate" aria-label="Dictar">🎤</button>` : ''}</div>`;
+    const input = (ph, max) => `<div class="row"><input class="field grow" id="slotIn" data-i="slotIn" aria-label="${esc(ph)}" maxlength="${max}" placeholder="${esc(ph)}" value="${esc(st.other || slot.type === 'name' ? (st.val === L.SKIPPED ? '' : st.val) : '')}" autocomplete="off">
+      ${App.SR ? `<button class="btn btn-ghost btn-sm ${st.dict ? 'live' : ''}" data-a="slotDictate" aria-label="Dictar con el micrófono"><span aria-hidden="true">🎤</span></button>` : ''}</div>`;
     const ask = App.askOf(slot, P && ui.view === 'lesson' ? P.topic : ui.edit.topic);
+    // A question about a favourite or a place can always be skipped (tester round 2): the class then says neutral words.
     if (slot.type === 'name') return `<h2 class="q">${esc(ask)}</h2>${input(slot.placeholder_es || 'Escribe el nombre', slot.max || 24)}
-      <p class="small soft" id="nameHint">${nameHint(slot, st.val)}</p>`;
+      <p class="small soft" id="nameHint">${nameHint(slot, st.val)}</p>
+      ${slot.optional ? '<p><button class="btn btn-ghost full" id="slotSkip" data-a="slotSkip">Prefiero saltar esta</button></p>' : ''}`;
     return `<h2 class="q">${esc(ask)}</h2><div class="stack">
       ${slot.options.map(o => `<button class="opt ${!st.other && st.val === L.optKey(o) ? 'sel' : ''}" data-a="slotPick" data-v="${esc(L.optKey(o))}">${esc(g ? L.genderize(o.es, g) : o.es)}</button>`).join('')}
       ${slot.other ? `<button class="opt ${st.other ? 'sel' : ''}" data-a="slotOther">Otro</button>${st.other ? input('Escribe el nombre', 24) : ''}` : ''}</div>`;
@@ -237,13 +242,29 @@
   const NAME_EG = { person: 'Rosa', pet: 'Luna', team: 'Colo-Colo', place: 'Valparaíso', title: 'el título tal como se llama', brand: 'Python' };
   function nameHint(slot, val) {
     if (L.notAName(val, slot.name_of)) return `<b>Escribe solo el nombre</b>, sin «mi» ni frases. Por ejemplo: ${esc(NAME_EG[slot.name_of] || 'Rosa')}.`;
-    return `Escribe solo el nombre${App.SR ? '; también puedes dictarlo con el micrófono' : ''}. Va tal cual en tu frase en inglés.`;
+    return `Escribe solo el nombre, de una o varias palabras${App.SR ? '; también puedes dictarlo con el micrófono' : ''}. Va tal cual en tu frase en inglés.`;
   }
   const curSlot = () => (P && ui.view === 'lesson' ? P.lesson.slots[P.screens[P.i].s] : ui.edit && ui.edit.slot);
+  // Why «Continuar» cannot be tapped yet, in one line next to it (tester round 2); '' when it can.
+  const slotWhy = (slot, st) => {
+    const v = st.val === L.SKIPPED ? '' : st.val || '';
+    if (!slot) return '';
+    if ((slot.type === 'name' || st.other) && v && L.notAName(v, slot.name_of)) return 'Para seguir, escribe solo el nombre.';
+    if (L.cleanValue(v)) return '';
+    return slot.type === 'name' || st.other ? `Para seguir, escribe el nombre${slot.optional ? ' o toca «Prefiero saltar esta»' : ''}.` : 'Para seguir, toca una respuesta.';
+  };
+  const whyLine = why => `<p class="small soft why" id="offWhy" ${why ? '' : 'hidden'}>${esc(why)}</p>`;
   const slotOk = () => {
-    const st = slotState(), slot = curSlot(), v = st.val || '', bad = !!slot && (slot.type === 'name' || st.other) && L.notAName(v, slot.name_of);
-    const b = $('next'); if (b) b.disabled = !L.cleanValue(v) || bad;
+    const st = slotState(), slot = curSlot(), v = st.val || '', why = slotWhy(slot, st);
+    const b = $('next'); if (b) b.disabled = !!why;
+    const w = $('offWhy'); if (w) { w.textContent = why; w.hidden = !why; }
     const h = $('nameHint'); if (h && slot && slot.type === 'name') h.innerHTML = nameHint(slot, v);
+  };
+  A.slotSkip = () => {
+    const user = U(), edit = !(P && ui.view === 'lesson'), slot = curSlot(), tid = edit ? ui.edit.topic : P.topic;
+    (user.vals[tid] = user.vals[tid] || {})[slot.id] = L.SKIPPED;
+    App.save();
+    if (edit) App.go('yo'); else advance(1);
   };
   A.slotPick = el => { const st = slotState(); st.val = el.dataset.v; st.other = false; rerender(); };
   A.slotOther = () => { const st = slotState(); st.other = true; st.val = ''; rerender(); const f = $('slotIn'); if (f) f.focus(); };
@@ -253,7 +274,7 @@
     App.listen('es-CL', t => { st.dict = false; st.val = L.cleanValue(t.replace(/[.]$/, ''), 24); rerender(); }, () => { st.dict = false; rerender(); });
   };
   function saveSlot(topicId, slot, st) {
-    const user = U(), v = L.cleanValue(st.val, slot.max || 24);
+    const user = U(), v = L.cleanValue(st.val === L.SKIPPED ? '' : st.val, slot.max || 24);
     if (!v || ((slot.type === 'name' || st.other) && L.notAName(v, slot.name_of))) return false;
     (user.vals[topicId] = user.vals[topicId] || {})[slot.id] = v;
     App.save();
@@ -289,7 +310,7 @@
   views.editslot = () => {
     const e = ui.edit, tv = U().vals[e.topic] || {};
     return `<div class="step">Lo que sé de ti</div>${slotForm(e.slot, tv[e.slot.id], App.Vfor(e.lesson).g)}
-      <div class="nav-row"><button class="btn btn-ghost" data-a="tab" data-v="yo">Cancelar</button><button class="btn btn-primary grow" id="next" data-a="factSave" ${L.cleanValue(e.val || '') ? '' : 'disabled'}>Guardar</button></div>`;
+      <div class="nav-row"><button class="btn btn-ghost" data-a="tab" data-v="yo">Cancelar</button><button class="btn btn-primary grow" id="next" data-a="factSave" ${slotWhy(e.slot, e) ? 'disabled' : ''}>Guardar</button></div>${whyLine(slotWhy(e.slot, e))}`;
   };
   A.factSave = () => { if (saveSlot(ui.edit.topic, ui.edit.slot, ui.edit)) App.go('yo'); };
 
@@ -327,7 +348,7 @@
       return `<div class="step">¿Te pasó?</div><h2 class="q">¿Escuchaste alguna?</h2>
         <p class="soft">La clase pasada te pedí poner atención a estas palabras en inglés real: en una canción, un video, una serie. Toca las que escuchaste.</p>
         <div class="stack">${user.hunt.items.map((h, k) => `<button class="opt ${st.sel.includes(k) ? 'sel' : ''}" data-a="huntPick" data-v="${k}"><span><b>${esc(h.en)}</b><small>${esc(h.es)}</small></span></button>`).join('')}</div>
-        <div class="stack" style="margin-top:1rem"><button class="btn btn-primary full" data-a="huntYes" ${st.sel.length ? '' : 'disabled'}>Sí, la escuché</button>
+        <div class="stack" style="margin-top:1rem"><button class="btn btn-primary full" data-a="huntYes" ${st.sel.length ? '' : 'disabled'}>Sí, la escuché</button>${whyLine(st.sel.length ? '' : 'Para tocar «Sí, la escuché», primero toca las palabras que escuchaste.')}
         <button class="btn btn-ghost full" data-a="next">Todavía no</button></div>`;
     },
     intro: () => {
@@ -341,12 +362,13 @@
         ${P.note ? `<div class="notice small">${esc(P.note)}</div>` : ''}${P.why === 'ends' ? '<div class="notice small">Tu tema llega hasta aquí por ahora. Seguimos con tu día a día.</div>' : ''}${nextBtn('Empezar')}`;
     },
     words0: () => `<div class="step">Antes de empezar</div><h2 class="q">Palabras de este tema</h2>
-      <p class="soft">Este tema es nuevo para ti. Estas son sus palabras de las clases anteriores: tócalas para escucharlas.</p>
+      <p class="soft">Empiezas este tema en la clase ${P.n}. Estas son las palabras de sus clases anteriores: tócalas para escucharlas.</p>
       <div class="card">${P.words0.map(w => `<div class="line">${App.playBtn(w.en, 'both')}<div><div class="en">${esc(w.en)}</div><div class="say">${esc(w.say)}</div><div class="es">${esc(w.es)}</div></div></div>`).join('')}</div>${nextBtn()}`,
     slot: s => {
       const slot = P.lesson.slots[s.s], tv = U().vals[P.topic] || {};
-      return `<div class="step">Cuéntame de ti</div>${slotForm(slot, tv[slot.id], V().g)}
-        <p style="margin-top:1rem"><button class="btn btn-primary full" id="next" data-a="slotSave" ${L.cleanValue(P.st.val || '') ? '' : 'disabled'}>Continuar</button></p>`;
+      const form = slotForm(slot, tv[slot.id], V().g), why = slotWhy(slot, P.st);
+      return `<div class="step">Cuéntame de ti</div>${form}
+        <p style="margin-top:1rem"><button class="btn btn-primary full" id="next" data-a="slotSave" ${why ? 'disabled' : ''}>Continuar</button></p>${whyLine(why)}`;
     },
     gender: () => {
       const name = (P.lesson.slots.find(x => x.type === 'name') || {}).id, who = name && (U().vals[P.topic] || {})[name];
@@ -381,7 +403,7 @@
       const set = U().set;
       if (P.st.jn === undefined) { P.st.jn = !set.sj && /j/.test(sayOwn); P.st.zn = !set.sz && /z/.test(sayOwn); if (P.st.jn) set.sj = 1; if (P.st.zn) set.sz = 1; if (P.st.jn || P.st.zn) App.save(); }
       const notes = (P.st.jn ? '<p class="small soft" id="jHelp">La «j» de la línea azul es suave: como un soplo, sin raspar.</p>' : '')
-        + (P.st.zn ? '<p class="small soft" id="zHelp">La «z» de la línea azul es la lengua entre los dientes, con aire, como la z de España.</p>' : '');
+        + (P.st.zn ? '<p class="small soft" id="zHelp">La «z» de la línea azul es la lengua entre los dientes, con aire, como una s con la punta de la lengua afuera.</p>' : '');
       return `${head('Escucha y repite', k, of)}
         <div class="card phrase">${esLine(p.es, P.st)}<div class="en">${esc(p.en)}</div><div class="saylab">Así se lee:</div><div class="say">${esc(p.say)}</div>
         ${firstEver ? '<p class="small soft" id="sayHelp">La línea azul se lee como si fuera español. La parte en MAYÚSCULAS suena más fuerte.</p>' : ''}${notes}</div>
@@ -411,6 +433,11 @@
         return `${head('Practica', k, of)}<p class="soft">¿Qué significa?</p><div class="card phrase"><div class="en">${esc(p.en)}</div>${App.playBtn(p.en, 'normal')}</div>${opts(st.opts)}${done}`;
       }
       if (e.type === 'choose_phrase') {
+        if (!st.opts) st.opts = shuffle([{ text: p.en, right: true }].concat(pool().map(x => ({ text: x.en }))));
+        return `${head('Practica', k, of)}<p class="soft">¿Cómo se dice en inglés?</p><div class="cue">${esc(p.es)}</div>${opts(st.opts, true)}${done}`;
+      }
+      // A phrase said in its neutral words may not have the missing word: it is practised as «¿Cómo se dice?».
+      if (e.type === 'fill_gap' && !L.gapSentence(item, e.gap, vals).includes('_____')) {
         if (!st.opts) st.opts = shuffle([{ text: p.en, right: true }].concat(pool().map(x => ({ text: x.en }))));
         return `${head('Practica', k, of)}<p class="soft">¿Cómo se dice en inglés?</p><div class="cue">${esc(p.es)}</div>${opts(st.opts, true)}${done}`;
       }
@@ -450,7 +477,7 @@
     ext: () => {
       const five = U().set.pace === 5 || (U().extRun || 0) >= 2;   // someone who keeps asking for them gets "Sí" first; the exit stays
       return `<div class="step">Ya tienes lo principal</div><h2 class="q">¿Seguimos con dos frases más?</h2>
-        <p class="soft">Lo que hiciste ya es una clase completa. Hay dos frases más sobre lo mismo: son unos cuatro minutos.</p>
+        <p class="soft">Tus tres frases de hoy ya están. Si quieres, hay dos más sobre lo mismo, unos cuatro minutos; si no, terminas aquí.</p>
         <div class="stack"><button class="btn ${five ? 'btn-primary' : 'btn-ghost'} full" data-a="ext" data-v="1">Sí, dos frases más</button>
         <button class="btn ${five ? 'btn-ghost' : 'btn-primary'} full" data-a="ext" data-v="0">Terminar aquí</button></div>`;
     },
@@ -514,8 +541,8 @@
 
   views.lesson = () => {
     const s = P.screens[P.i], html = SCREEN[s.t](s), pct = Math.round(100 * P.i / P.screens.length);
-    return `<div class="lhead"><button class="btn btn-ghost btn-sm" data-a="back" ${P.i ? '' : 'disabled'} aria-label="Atrás">‹</button>
-      <div class="lbar"><i style="width:${pct}%"></i></div><button class="btn btn-ghost btn-sm" data-a="quit">Salir</button></div><div id="screen" data-t="${s.t}">${html}</div>`;
+    return `<div class="lcq"><div class="lhead"><button class="btn btn-ghost btn-sm" data-a="back" ${P.i ? '' : 'disabled'} aria-label="Atrás">‹</button>
+      <div class="lbar" role="progressbar" aria-label="Avance de la clase" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><button class="btn btn-ghost btn-sm" data-a="quit">Salir</button></div></div><div id="screen" data-t="${s.t}">${html}</div>`;
   };
   // A question, or a phrase to recognise, is said once when its screen arrives.
   App.afterRender.push(() => {
@@ -567,6 +594,7 @@
     App.save();
     const ci = user.classes.indexOf(c);
     P = null;
+    ui.more = false; try { sessionStorage.removeItem('ye-more'); } catch (e) {}   // home after a class: one next step
     // The last screens of a class: the phrases, then at most one optional thing (the spoken class), then home.
     // The animal is offered on home on a later day; the starting point and the reminder live in "Sobre mí".
     const steps = ['done'];
@@ -595,7 +623,7 @@
         <p>${r.of && r.recall >= r.of ? 'Y las dijiste todas de memoria.' : 'Las que no salieron de memoria o de oído vuelven en tu repaso de cada día.'}</p>
         <div class="keepsake">${App.keepsake('checkpoint', info.n, 'Tu animal guarda un recuerdo de este repaso:')}</div></div>
         ${weak && ui.fresh ? `<div class="card warm"><h3>Si quieres, otra vuelta</h3><p>Antes de seguir puedes repetir una clase anterior${again.length ? ' con otro de tus temas' : ''} para reforzar. No es obligación: tu próxima clase está disponible igual.</p>
-          ${again.length ? '<div class="stack">' + again.map(x => `<button class="btn btn-ghost full" data-a="start" data-v="${x.topic}-${x.n}">Clase ${x.n} · ${App.topicLabel(x.topic)}</button>`).join('') + '</div>' : '<p class="small soft">Las encuentras en «Mi avance», con el botón Repetir.</p>'}</div>` : ''}
+          ${again.length ? '<div class="stack">' + again.map(x => `<button class="btn btn-ghost full" data-a="start" data-v="${x.topic}-${x.n}"><span>Clase ${x.n} · ${App.topicLabel(x.topic)}</span></button>`).join('') + '</div>' : '<p class="small soft">Las encuentras en «Mi avance», con el botón Repetir.</p>'}</div>` : ''}
         ${info.n === 6 && user.set.es === 'show' && ui.fresh ? `<div class="card" id="esOffer"><h3>¿Probamos con el español escondido?</h3><p class="soft">Desde ahora puedes ver primero la frase en inglés y mirar el español solo si lo necesitas, con un toque.</p>
           <div class="opts2"><button class="btn btn-ghost" data-a="esOffer" data-v="show">No, déjalo visible</button><button class="btn btn-primary" data-a="esOffer" data-v="tap">Sí, probemos</button></div></div>` : ''}
         <div class="card"><p class="small soft"><b>Tus frases</b></p>${info.phrases.map(p => App.line(p)).join('')}</div>`;
