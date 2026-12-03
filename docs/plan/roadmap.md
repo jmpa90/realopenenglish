@@ -100,10 +100,11 @@ Exit criteria:
 2. No open issue of the class "blocks learning".
 3. All pull-request checks are green, including the run without a connection.
 4. The five-minute real-phone check passes on both phones.
-5. The content plan's eight real tests (its section 14) have been run with the owner and the learners: the
-   tutor's obedience and patience in ChatGPT's voice, the note coming back, recognition on their phones, the
-   respellings read cold, the link's length, the avatars, and the past tense after a week. Each takes him
-   under 20 minutes, and each has a stated consequence if it fails.
+5. The first seven of the content plan's real tests (its section 14) have been run with the owner and the
+   learners: the tutor's obedience and patience in ChatGPT's voice, the note coming back, recognition on their
+   phones, the respellings read cold, the link's length, the avatars. Each takes him under 20 minutes and has
+   a stated consequence if it fails. The eighth (the past tense, a week after session 8) waits until a
+   learner gets there, in phase 4.
 6. The new site replaces the proof of concept at the root address (cutover), and the previous version can be
    restored by a rollback.
 
