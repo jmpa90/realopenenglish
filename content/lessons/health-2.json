@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "id": "health-2",
+  "topic": "health",
+  "lesson": 2,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo es mi trabajo",
+  "goal_es": "Vas a poder decir que tu trabajo es importante, cuándo no trabajas, cómo estás siempre y cómo es lo que haces.",
+  "slots": [
+    {"id": "off", "type": "choice", "ask_es": "¿Cuándo no trabajas?", "options": [
+      {"en": "nights", "es": "de noche", "say": "naits"},
+      {"en": "weekends", "es": "los fines de semana", "say": "UIIK-ends"},
+      {"en": "Sundays", "es": "los domingos", "say": "SAN-deis"},
+      {"en": "holidays", "es": "los feriados", "say": "JA-li-deis"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+    ]},
+    {"id": "state", "type": "choice", "ask_es": "¿Cómo estás siempre en tu trabajo?", "options": [
+      {"en": "busy", "es": "ocupado/a", "say": "BI-si"},
+      {"en": "tired", "es": "cansado/a", "say": "TAI-erd"},
+      {"en": "on my feet", "es": "de pie", "say": "on mai fiit"},
+      {"en": "in a hurry", "es": "apurado/a", "say": "in a JE-ri"},
+      {"en": "calm", "es": "tranquilo/a", "say": "kam"}
+    ]},
+    {"id": "feel", "type": "choice", "ask_es": "¿Cómo es tu trabajo?", "options": [
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "tiring", "es": "cansador", "say": "TAI-ring"},
+      {"en": "stressful", "es": "estresante", "say": "STRES-ful"},
+      {"en": "rewarding", "es": "gratificante", "say": "ri-UOR-ding"},
+      {"en": "fun", "es": "entretenido", "say": "fan"}
+    ]},
+    {"id": "extra", "type": "choice", "ask_es": "¿Qué te toca hacer a veces?", "options": [
+      {"en": "nights", "es": "de noche", "say": "naits"},
+      {"en": "weekends", "es": "los fines de semana", "say": "UIIK-ends"},
+      {"en": "holidays", "es": "los feriados", "say": "JA-li-deis"},
+      {"en": "late", "es": "hasta tarde", "say": "leit"},
+      {"en": "double shifts", "es": "turnos dobles", "say": "DA-bol shifts"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "It's an important job.", "es": "Es un trabajo importante.", "say": "its an im-POR-tant yab"},
+    {"id": "p2", "en": "I don't work {off}.", "es": "No trabajo {off}.", "say": "ai dount uerk {off}"},
+    {"id": "p3", "en": "I'm always {state}.", "es": "Siempre estoy {state}.", "say": "aim OL-ueis {state}"},
+    {"id": "p4", "en": "My job is {feel}.", "es": "Mi trabajo es {feel}.", "say": "mai yab is {feel}"},
+    {"id": "p5", "en": "I sometimes work {extra}.", "es": "A veces trabajo {extra}.", "say": "ai SAM-taims uerk {extra}"}
+  ],
+  "words": [
+    {"en": "It's an", "es": "es un, es una", "say": "its an", "note_es": "It's es la forma corta de It is. «A» pasa a «an» antes de un sonido de vocal."},
+    {"en": "important", "es": "importante", "say": "im-POR-tant"},
+    {"en": "job", "es": "trabajo, empleo", "say": "yab", "note_es": "Job es el empleo que tienes. Work es trabajar."},
+    {"en": "I don't", "es": "yo no", "say": "ai dount", "note_es": "Es la forma corta de I do not. Va antes de la acción."},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "My", "es": "mi, mis", "say": "mai"},
+    {"en": "is", "es": "es, está", "say": "is"},
+    {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}
+  ],
+  "tip": {
+    "id": "its",
+    "title_es": "It's no se puede omitir",
+    "text_es": "En español decimos «Es un trabajo importante» y no hace falta nada antes. En inglés la frase no puede partir sin It's: «It's an important job». It's es la forma corta de It is y equivale a «es» o «está».",
+    "phrases": ["p1"]
+  },
+  "sound": {
+    "id": "j",
+    "title_es": "La j de job no es la jota",
+    "text_es": "La j en inglés no suena como la jota del español. Se parece a una «y» dicha con fuerza, como en «yo» cuando se dice con énfasis. Job se dice «yab», con la boca bien abierta en la vocal.",
+    "words": [{"en": "job", "say": "yab"}]
+  },
+  "hunt": [
+    {"en": "important", "es": "importante", "say": "im-POR-tant"},
+    {"en": "job", "es": "trabajo, empleo", "say": "yab"},
+    {"en": "night shift", "es": "turno de noche", "say": "nait shift"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "job", "my"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "sometimes", "options": ["sometimes", "important", "job"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Is your job important?", "es": "¿Tu trabajo es importante?", "say": "is ior yab im-POR-tant", "answer": "p1", "keywords": ["important", "job"]},
+    {"id": "q2", "en": "Do you work every day?", "es": "¿Trabajas todos los días?", "say": "du iu uerk EV-ri dei", "answer": "p2", "keywords": ["don't", "work"]},
+    {"id": "q3", "en": "Is your job hard?", "es": "¿Tu trabajo es difícil?", "say": "is ior yab jard", "answer": "p4", "keywords": ["job"]}
+  ],
+  "review": [
+    {"lesson": "health-1", "phrase": "p1"},
+    {"lesson": "health-1", "phrase": "p2"}
+  ]
+}
