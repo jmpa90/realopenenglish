@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
 <title>Siamese cat: paw holding an object</title>
 <g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<ellipse cx="182" cy="214" rx="17" ry="14" fill="#7a5646"/>
-<path d="M177 202v8M187 202v8" stroke-width="3"/>
+<path d="M165 218C164 208 167 203 172 203C175 203 177 205 177.5 207C178 203 180 200 182 200C184 200 186 203 186.5 207C187 205 189 203 192 203C197 203 200 208 199 218C198 225 191 229 182 229C173 229 166 225 165 218Z" fill="#7a5646"/>
+<path d="M177.5 207v7M186.5 207v7" stroke="#f6e7cf" stroke-width="3"/>
 </g>
 </svg>

@@ -108,7 +108,7 @@ ANIMALS["cat-siamese"] = ("Siamese cat", cat(
     coat="#f6e7cf", light="#f6e7cf", inner="#a87453", iris="#6fa8e8", nose="#4a3340",
     ear_l="#7a5646", ear_r="#7a5646", muzzle=False, chest=False,
     head_marks='<path d="M120 90C110 104 96 112 92 130C90 152 106 172 120 172C134 172 150 152 148 130C144 112 130 104 120 90Z" fill="#7a5646" stroke="none"/>'))
-ANIMALS["cat-siamese"][1]["paw"] = "#7a5646"
+ANIMALS["cat-siamese"][1].update(paw="#7a5646", toes="#f6e7cf")
 
 # ---- dogs -------------------------------------------------------------------------------------
 ANIMALS["dog-beagle"] = ("Beagle", dict(
@@ -119,12 +119,23 @@ ANIMALS["dog-beagle"] = ("Beagle", dict(
     face=dog_face("#fff1dc"),
     front=mirror(f'<path d="{EAR_FLOPPY}" fill="#8a5536"/>'), paw="#fff1dc"))
 
+# The mixed-breed dog must not read as a cat: no upright triangle ears (one ear folds over at the tip, the
+# other hangs), a long shaggy muzzle with a beard, a large nose, a tongue and a shaggy chest.
+QUILTRO_BEARD = ("M86 140C86 124 102 115 120 115C138 115 154 124 154 140L158 149L149 149L151 158L141 154L135 163"
+                 "L127 157L120 165L113 157L105 163L99 154L89 158L91 149L82 149Z")
 ANIMALS["dog-quiltro"] = ("Scruffy grey mixed-breed dog", dict(
-    back=f'<path d="{EAR_POINTED}" fill="#737b91"/><path d="{EAR_POINTED_INNER}" fill="#a4abbc" stroke="none"/>',
-    coat="#a4abbc", body_marks=CHEST.format(c="#fff1dc"),
+    back='<path d="M58 98L44 52L80 36L112 58Z" fill="#737b91"/>',
+    coat="#a4abbc",
+    body_marks='<path d="M86 250L84 212L95 220L101 204L112 216L120 200L128 216L139 204L145 220L156 212L154 250Z" fill="#fff1dc" stroke="none"/>',
     head_marks='<ellipse cx="92" cy="104" rx="23" ry="26" fill="#8790a6" stroke="none" transform="rotate(-12 92 104)"/>',
-    face=dog_face("#fff1dc"),
+    face=f'<path d="{QUILTRO_BEARD}" fill="#fff1dc" stroke="none"/>'
+    + eyes_dot()
+    + '<path d="M112 146C111 162 129 162 128 146Z" fill="#f08a80" stroke-width="3"/>'
+    + '<path d="M120 150v6" stroke-width="2.5"/>'
+    + f'<ellipse cx="120" cy="128" rx="13" ry="9" fill="{INK}" stroke="none"/>'
+    + '<path d="M120 136v7M120 143q-7 8-16 2M120 143q7 8 16 2" stroke-width="3"/>',
     front=f'<g transform="matrix(-1 0 0 1 240 0)"><path d="{EAR_FLOPPY}" fill="#737b91"/></g>'
+          '<path d="M44 52L80 36C88 50 84 68 68 78C54 74 46 64 44 52Z" fill="#8790a6"/>'
           '<path d="M104 53q2-16 13-6q6-13 15 0q9-4 6 8" fill="#a4abbc"/>',
     paw="#a4abbc"))
 
@@ -136,7 +147,7 @@ ANIMALS["fox"] = ("Fox", dict(
     face=eyes_dot()
     + f'<path d="M111 125Q120 121 129 125Q126 134 120 135Q114 134 111 125Z" fill="{INK}" stroke="none"/>'
     + '<path d="M120 135v5M120 140q-6 7-13 2M120 140q6 7 13 2" stroke-width="3"/>',
-    front="", paw="#4a3340"))
+    front="", paw="#4a3340", toes="#fff1dc"))
 
 ANIMALS["penguin"] = ("Penguin", dict(
     back="", coat="#3d465e",
@@ -145,7 +156,7 @@ ANIMALS["penguin"] = ("Penguin", dict(
     face=eyes_dot()
     + '<path d="M106 124Q120 116 134 124Q128 139 120 141Q112 139 106 124Z" fill="#ffc94d" stroke-width="3"/>'
     + '<path d="M108 126q12 5 24 0" stroke-width="2.5"/>',
-    front="", paw="#3d465e"))
+    front="", paw="#3d465e", toes="#a4abbc", flipper=True))
 
 ANIMALS["owl"] = ("Owl", dict(
     back=mirror(f'<path d="{EAR_TUFT}" fill="#7d5239"/>'),
@@ -156,7 +167,7 @@ ANIMALS["owl"] = ("Owl", dict(
                '<path d="M84 60L120 96L156 60Z" fill="#7d5239" stroke="none"/>',
     face=eyes_iris("#ffc94d", pupil_rx=6)
     + '<path d="M111 121H129Q127 136 120 140Q113 136 111 121Z" fill="#f3a556" stroke-width="3"/>',
-    front="", paw="#7d5239"))
+    front="", paw="#7d5239", toes="#f6e7cf"))
 
 
 def render(key, title, a):
@@ -184,13 +195,24 @@ def render(key, title, a):
     return "\n".join(parts).replace("><", ">\n<") + "\n"
 
 
+# The paw is a mitten with three toes, so its outline reads as a paw even when the coat is dark. Dark paws
+# draw the lines between the toes in a light colour ("toes"); the penguin has a flipper instead.
+PAW = ("M165 218C164 208 167 203 172 203C175 203 177 205 177.500 207C178 203 180 200 182 200C184 200 186 203 186.500 207"
+       "C187 205 189 203 192 203C197 203 200 208 199 218C198 225 191 229 182 229C173 229 166 225 165 218Z").replace(".500", ".5")
+FLIPPER = "M163 226C160 210 170 199 186 198C196 197 201 203 199 211C196 222 186 230 172 231C167 231 164 230 163 226Z"
+
+
 def render_paw(key, title, a):
+    if a.get("flipper"):
+        shape = (f'<path d="{FLIPPER}" fill="{a["paw"]}"/>\n'
+                 f'<path d="M170 225C172 213 181 205 193 204C196 212 188 223 175 227Z" fill="{a["toes"]}" stroke="none"/>\n')
+    else:
+        shape = (f'<path d="{PAW}" fill="{a["paw"]}"/>\n'
+                 f'<path d="M177.5 207v7M186.5 207v7" stroke="{a.get("toes", INK)}" stroke-width="3"/>\n')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">\n'
             f"<title>{title}: paw holding an object</title>\n"
             f'<g fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">\n'
-            f'<ellipse cx="182" cy="214" rx="17" ry="14" fill="{a["paw"]}"/>\n'
-            f'<path d="M177 202v8M187 202v8" stroke-width="3"/>\n'
-            f"</g>\n</svg>\n")
+            + shape + "</g>\n</svg>\n")
 
 
 if __name__ == "__main__":
