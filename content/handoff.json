@@ -1,48 +1,65 @@
 {
-  "format": 1,
-  "about": "Text the site sends to the learner's ChatGPT. docs/content-spec.md, section 6, explains every placeholder, the cut order and the note format.",
+  "format": 2,
+  "about": "Text the site sends to the learner's ChatGPT. docs/content-spec.md, section 6, explains every placeholder, the cut order, the note and the two-tap report.",
   "url": "https://chatgpt.com/?q=",
-  "max_chars": 1500,
+  "max_chars": 1600,
   "levels": {
     "cero": "beginner",
-    "basico": "beginner",
-    "intermedio": "intermediate",
-    "avanzado": "advanced"
+    "otra-vez": "beginner",
+    "me-defiendo": "beginner"
   },
   "limits": {
     "name": 30,
     "class_label": 80,
     "last_title": 40,
     "last_comment": 100,
-    "about": 160,
-    "review_phrases": 2
+    "week": 100,
+    "review_phrases": 2,
+    "checkpoint_phrases": 6,
+    "raw_note": 300
   },
   "empty": {
     "last": "ninguna, es mi primera clase",
     "review": "hoy no hay",
-    "questions": "hoy no hay"
+    "week": "sin datos"
   },
   "cut_order": {
     "beginner": [
+      "week",
       "last_comment",
       "review_to_1",
       "review_to_0",
       "last_to_title"
     ],
-    "intermediate": [
+    "checkpoint": [
+      "week",
       "last_comment",
-      "review_to_1",
-      "about",
-      "review_to_0",
-      "last_to_title"
-    ],
-    "advanced": [
-      "last_comment",
-      "review_to_1",
-      "about",
-      "review_to_0",
       "last_to_title"
     ]
+  },
+  "self_report": {
+    "about": "Shown when the learner comes back from the spoken class without a note. Two taps. 'last' is what the next hand-off says in CLASE PASADA.",
+    "ask_how": "¿Cómo te fue con tu profe?",
+    "how": [
+      {
+        "id": "bien",
+        "label": "Bien",
+        "last": "Me fue bien."
+      },
+      {
+        "id": "mas-o-menos",
+        "label": "Más o menos",
+        "last": "Me fue más o menos."
+      },
+      {
+        "id": "dificil",
+        "label": "Me costó",
+        "last": "Me costó bastante."
+      }
+    ],
+    "ask_hard": "¿Cuál frase te costó más?",
+    "hard_none": "Ninguna",
+    "last_hard": "La que más me costó: {phrase}"
   },
   "templates": {
     "beginner": [
@@ -50,108 +67,57 @@
       "",
       "CLASE DE HOY: {class_label}",
       "CLASE PASADA: {last}",
+      "ESTA SEMANA: {week}",
       "REPASO:",
       "{review}",
       "FRASES NUEVAS:",
       "{phrases}",
       "",
       "REGLAS",
-      "1. Habla siempre en español, corto y con calma. En inglés di solo las frases de arriba, nada más.",
+      "1. Habla en español, corto y con calma. En inglés di solo las frases de arriba.",
       "2. Ahora responde solo: \"Listo, {name}. Toca el botón de voz y di: hola profe\".",
-      "3. Cuando te salude, dame la bienvenida como profesor: mi nombre, qué clase es, qué vimos la clase pasada, el plan (repaso corto y después lo nuevo) y que para terminar diga \"quiero terminar\".",
-      "4. Repaso: pídeme decir cada frase. Lo nuevo, una frase a la vez: di qué significa, dila lento y pídeme repetirla. Si no me entiendes, repítela y dame un intento más; después sigue con ánimo. Luego pregúntame en español cómo digo cada una.",
-      "5. Dos oraciones por turno como máximo; espera mi respuesta.",
+      "3. Cuando te salude, dame la bienvenida como profesor: mi nombre, qué clase es, cómo me fue la clase pasada, mi semana, el plan (repaso y después lo nuevo) y que para terminar diga \"quiero terminar\".",
+      "4. Repaso: pídeme decir cada frase. Lo nuevo, una frase a la vez: di qué significa, dila lento y pídeme repetirla. Si no me entiendes, repítela y dame un intento más; después sigue. Luego pregúntame \"¿cómo dices…?\" por cada frase nueva.",
+      "5. Máximo dos oraciones por turno; espera mi respuesta.",
       "6. Cuando diga \"quiero terminar\", o al acabar, despídete y da mi nota así:",
       "NOTA DE CLASE",
       "Frases bien: (números)",
       "Frases por repasar: (números)",
-      "Comprensión: buena, regular o baja",
-      "Palabras por repasar: (lista)",
+      "No alcanzamos: (números)",
       "Comentario: (una oración)",
       "FIN DE NOTA",
-      "\"Bien\" = me entendiste sin ayuda. No evalúes mi acento."
+      "\"Bien\" = en \"¿cómo dices…?\" me entendiste sin ayuda. No evalúes mi acento."
     ],
-    "intermediate": [
-      "Soy {name}, de Chile. Mi inglés es intermedio. Be my English teacher in this spoken class.",
+    "checkpoint": [
+      "Soy {name}, de Chile. Recién empiezo con el inglés. Sé mi profesor en esta clase hablada de repaso.",
       "",
-      "TODAY: {class_label}",
-      "LAST CLASS: {last}",
-      "ABOUT ME (Spanish): {about}",
-      "REVIEW:",
-      "{review}",
-      "QUESTIONS:",
-      "{questions}",
+      "CLASE DE HOY: {class_label}",
+      "CLASE PASADA: {last}",
+      "ESTA SEMANA: {week}",
+      "MIS FRASES:",
+      "{phrases}",
       "",
-      "RULES",
-      "1. Speak clear, simple English. Use Spanish only if I ask or I am lost, then return to English.",
-      "2. Now reply only: \"Listo, {name}. Toca el botón de voz y di: hello teacher\".",
-      "3. When I greet you, welcome me like a teacher: my name, which class this is, what we did last class, the plan (short review, then today) and that I say \"quiero terminar\" to finish.",
-      "4. Have me say the review sentences. Then ask the questions one at a time, then four new ones about the topic and my life. If I make an important mistake, say it correctly and ask me to repeat; one correction per answer.",
-      "5. Two sentences per turn at most. Wait when I pause.",
-      "6. When I say \"quiero terminar\", or at the end, say goodbye and give my note like this, in Spanish:",
+      "REGLAS",
+      "1. Habla en español, corto y con calma. En inglés di solo las frases de arriba.",
+      "2. Ahora responde solo: \"Listo, {name}. Toca el botón de voz y di: hola profe\".",
+      "3. Cuando te salude, dame la bienvenida como profesor: mi nombre, que hoy es repaso sin nada nuevo, cómo me fue la clase pasada, mi semana, y que para terminar diga \"quiero terminar\".",
+      "4. Pregúntame \"¿cómo dices…?\" por cada frase, en desorden, una a la vez. Si no me entiendes, dila lento, pídeme repetirla y sigue. Al final pídeme decirlas todas seguidas, como una presentación de un minuto.",
+      "5. Máximo dos oraciones por turno; espera mi respuesta.",
+      "6. Cuando diga \"quiero terminar\", o al acabar, despídete y da mi nota así:",
       "NOTA DE CLASE",
       "Frases bien: (números)",
       "Frases por repasar: (números)",
-      "Comprensión: buena, regular o baja",
-      "Palabras por repasar: (lista)",
+      "No alcanzamos: (números)",
       "Comentario: (una oración)",
       "FIN DE NOTA",
-      "\"Bien\" = you understood me without help. Do not grade my accent."
-    ],
-    "advanced": [
-      "I'm {name}, from Chile. My English is advanced and I want to sound natural. Be my coach in this spoken class.",
-      "",
-      "TODAY: {class_label}",
-      "LAST CLASS: {last}",
-      "ABOUT ME (Spanish): {about}",
-      "REVIEW:",
-      "{review}",
-      "STARTING POINTS:",
-      "{questions}",
-      "",
-      "RULES",
-      "1. English only, natural speed and vocabulary.",
-      "2. Now reply only: \"Ready, {name}. Tap the voice button and say: hello coach\".",
-      "3. When I greet you, welcome me: my name, which class this is, what we did last class, the plan (short review, then today) and that I say \"I want to finish\" to end.",
-      "4. Start from the questions, then go deeper: ask for reasons, examples and opinions, and disagree sometimes. Let small slips go; when something sounds unnatural, give the natural version in one line and move on.",
-      "5. Keep your turns short so I do most of the talking.",
-      "6. When I say \"I want to finish\", or at the end, say goodbye and give my note like this, in Spanish:",
-      "NOTA DE CLASE",
-      "Frases bien: (números)",
-      "Frases por repasar: (números)",
-      "Comprensión: buena, regular o baja",
-      "Palabras por repasar: (lista)",
-      "Comentario: (una oración)",
-      "FIN DE NOTA",
-      "\"Bien\" = it sounded natural and correct. Do not grade my accent."
+      "\"Bien\" = en \"¿cómo dices…?\" me entendiste sin ayuda. No evalúes mi acento."
     ]
   },
   "note_tests": [
     {
       "about": "Markdown list, text before and after",
-      "text": "¡Muy bien! Nos vemos.\n\n**NOTA DE CLASE**\n- **Frases bien:** 1, 2 y 4\n- **Frases por repasar:** 3, 5\n- **Comprensión:** buena\n- **Palabras por repasar:** driver, watch\n- **Comentario:** Dijiste muy claro tu equipo favorito.\n**FIN DE NOTA**\n\n¿Seguimos otro día?",
-      "expect": {
-        "parsed": true,
-        "ok": [
-          1,
-          2,
-          4
-        ],
-        "review": [
-          3,
-          5
-        ],
-        "comprehension": "buena",
-        "words": [
-          "driver",
-          "watch"
-        ],
-        "comment": "Dijiste muy claro tu equipo favorito."
-      }
-    },
-    {
-      "about": "Voice transcript: one paragraph, numbers as words, no accents",
-      "text": "Chao Camila. Nota de clase. Frases bien: uno, dos y cuatro. Frases por repasar: tres. Comprension: regular. Palabras por repasar: ninguna. Comentario: Vas muy bien. Fin de nota.",
+      "phrases": 5,
+      "text": "¡Muy bien! Nos vemos.\n\n**NOTA DE CLASE**\n- **Frases bien:** 1, 2 y 4\n- **Frases por repasar:** 3\n- **No alcanzamos:** 5\n- **Comentario:** Dijiste muy claro tu equipo favorito.\n**FIN DE NOTA**\n\n¿Seguimos otro día?",
       "expect": {
         "parsed": true,
         "ok": [
@@ -162,26 +128,48 @@
         "review": [
           3
         ],
-        "comprehension": "regular",
-        "words": [],
+        "skipped": [
+          5
+        ],
+        "comment": "Dijiste muy claro tu equipo favorito."
+      }
+    },
+    {
+      "about": "Voice transcript: one paragraph, numbers as words, no accents",
+      "phrases": 5,
+      "text": "Chao Camila. Nota de clase. Frases bien: uno, dos y cuatro. Frases por repasar: tres. No alcanzamos: cinco. Comentario: Vas muy bien. Fin de nota.",
+      "expect": {
+        "parsed": true,
+        "ok": [
+          1,
+          2,
+          4
+        ],
+        "review": [
+          3
+        ],
+        "skipped": [
+          5
+        ],
         "comment": "Vas muy bien."
       }
     },
     {
       "about": "The learner pasted the unfilled template from the hand-off",
-      "text": "NOTA DE CLASE\nFrases bien: (números)\nFrases por repasar: (números)\nComprensión: buena, regular o baja\nPalabras por repasar: (lista)\nComentario: (una oración)\nFIN DE NOTA",
+      "phrases": 5,
+      "text": "NOTA DE CLASE\nFrases bien: (números)\nFrases por repasar: (números)\nNo alcanzamos: (números)\nComentario: (una oración)\nFIN DE NOTA",
       "expect": {
         "parsed": false,
         "ok": [],
         "review": [],
-        "comprehension": null,
-        "words": [],
+        "skipped": [],
         "comment": ""
       }
     },
     {
       "about": "Whole chat pasted: the template first, the real note last",
-      "text": "da mi nota así:\nNOTA DE CLASE\nFrases bien: (números)\nFrases por repasar: (números)\nComprensión: buena, regular o baja\nPalabras por repasar: (lista)\nComentario: (una oración)\nFIN DE NOTA\n\nListo, Camila.\n\nNOTA DE CLASE\nFrases bien: 1, 2, 3, 4, 5\nFrases por repasar:\nComprensión: buena\nPalabras por repasar:\nComentario: Excelente clase.\nFIN DE NOTA",
+      "phrases": 5,
+      "text": "da mi nota así:\nNOTA DE CLASE\nFrases bien: (números)\nFrases por repasar: (números)\nNo alcanzamos: (números)\nComentario: (una oración)\nFIN DE NOTA\n\nListo, Camila.\n\nNOTA DE CLASE\nFrases bien: 1, 2, 3, 4, 5\nFrases por repasar: ninguna\nNo alcanzamos: ninguna\nComentario: Excelente clase.\nFIN DE NOTA",
       "expect": {
         "parsed": true,
         "ok": [
@@ -192,14 +180,14 @@
           5
         ],
         "review": [],
-        "comprehension": "buena",
-        "words": [],
+        "skipped": [],
         "comment": "Excelente clase."
       }
     },
     {
-      "about": "A phrase listed twice counts as understood",
-      "text": "NOTA DE CLASE\nFrases bien: 1, 2\nFrases por repasar: 2, 3\nComprensión: baja\nFIN DE NOTA",
+      "about": "A phrase on two lines counts once, the better line wins",
+      "phrases": 5,
+      "text": "NOTA DE CLASE\nFrases bien: 1, 2\nFrases por repasar: 2, 3\nNo alcanzamos: 3, 4\nFIN DE NOTA",
       "expect": {
         "parsed": true,
         "ok": [
@@ -209,20 +197,38 @@
         "review": [
           3
         ],
-        "comprehension": "baja",
-        "words": [],
+        "skipped": [
+          4
+        ],
         "comment": ""
       }
     },
     {
+      "about": "A short class of three phrases: numbers above three are ignored",
+      "phrases": 3,
+      "text": "NOTA DE CLASE\nFrases bien: 1, 3\nFrases por repasar: 2, 5\nNo alcanzamos:\nComentario: Bien.\nFIN DE NOTA",
+      "expect": {
+        "parsed": true,
+        "ok": [
+          1,
+          3
+        ],
+        "review": [
+          2
+        ],
+        "skipped": [],
+        "comment": "Bien."
+      }
+    },
+    {
       "about": "No note at all",
+      "phrases": 5,
       "text": "Me fue bien, gracias.",
       "expect": {
         "parsed": false,
         "ok": [],
         "review": [],
-        "comprehension": null,
-        "words": [],
+        "skipped": [],
         "comment": ""
       }
     }
