@@ -20,16 +20,16 @@ jobs:
       - name: Backend tests
         working-directory: backend
         run: python3 -m unittest -v test_app
-      # A broken lesson, catalogue, lexicon or hand-off fails the build. While topics are being written,
-      # things that wait for an unwritten lesson are listed as PENDING and pass; add --complete when all are in.
+      # A broken lesson, catalogue, lexicon or hand-off fails the build. Every topic of the catalogue is written,
+      # so nothing may be pending and no session may be missing (--complete with no topic means all of them).
       - name: Lesson content
-        run: python3 tools/validate_content.py
+        run: python3 tools/validate_content.py --complete
       - name: Content validator tests
         run: python3 -m unittest tools/test_validate_content.py
       # The page's own matching, hand-off and note code against the content files and the reference algorithms.
       - name: Page logic tests
         run: |
-          for f in js/logic.js js/app.js js/player.js; do node --check "$f"; done
+          for f in js/logic.js js/app.js js/player.js intro/intro.js; do node --check "$f"; done
           node tests/logic.test.js
 
   deploy:
@@ -67,6 +67,10 @@ jobs:
             --content-type "application/json; charset=utf-8" --cache-control "public, max-age=300"
           aws s3 cp --only-show-errors --recursive js/ "s3://$SITE_BUCKET/js/" --exclude '*' --include '*.js' \
             --content-type "text/javascript; charset=utf-8" --cache-control "no-cache"
+          aws s3 cp --only-show-errors intro/intro.js "s3://$SITE_BUCKET/intro/intro.js" \
+            --content-type "text/javascript; charset=utf-8" --cache-control "no-cache"
+          aws s3 cp --only-show-errors intro/intro.css "s3://$SITE_BUCKET/intro/intro.css" \
+            --content-type "text/css; charset=utf-8" --cache-control "no-cache"
           aws s3 cp --only-show-errors index.html "s3://$SITE_BUCKET/index.html" \
             --content-type "text/html; charset=utf-8" --cache-control "no-cache"
           aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths '/*' --query Invalidation.Id --output text
@@ -86,8 +90,13 @@ jobs:
           check /js/logic.js 'buildHandoff' || fail=1
           check /js/app.js 'handoffCard' || fail=1
           check /js/player.js 'listenAns' || fail=1
+          check /js/app.js 'introSlot' || fail=1
+          check /intro/intro.js 'YaEntendiIntro' || fail=1
+          check /intro/intro.css 'yei-pic' || fail=1
           check /auth/providers 'providers' || fail=1
           check /content/index.json '"formula1"' || fail=1
+          check /content/index.json '"daily-life"' || fail=1
+          check /content/lessons/formula1-12.json '"id": "formula1-12"' || fail=1
           check /content/handoff.json 'NOTA DE CLASE' || fail=1
           check /content/lessons/formula1-1.json '"id": "formula1-1"' || fail=1
           type="$(curl -s -o /dev/null -w '%{content_type}' "$SITE_URL/content/lessons/formula1-1.json")"
