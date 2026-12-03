@@ -1,8 +1,8 @@
 # Independent review of the plan
 
-Reviewer: a different model from the plan's author, 3 Dec 2026. I read all of `docs/plan/`, the README, and from
-the main checkout `north-star.md`, `decisions.md`, `content-plan.md`, `index.html`, `backend/app.py`, `infra/`
-and `ci.yml`. I checked the facts against the npm and PyPI registries and the official pages linked below.
+Reviewer: a different model from the author, 3 Dec 2026. I read the plan, the README, the main checkout's
+north star, decisions and content plan, and the proof of concept. I checked facts against the registries and
+the official pages linked below.
 
 **Verdict: sound in direction, oversized in phase 1.** The facts are accurate and honestly hedged, and the stack
 is defensible. But the pipeline, the process and the data model carry a larger project's ceremony into a
@@ -32,8 +32,7 @@ the product: voice, recognition and ChatGPT on the learners' phones.
   only settings and the profile can conflict.
 - *Change:* append-only items, plus one conditional write on a version number for the mutable documents.
 
-**What the simplest version loses:** previews per pull request and one-click rollback. Both are cheap to add
-later.
+**What the simplest version loses:** previews per pull request and one-click rollback, both cheap later.
 
 ## 2. Factual accuracy
 
@@ -56,8 +55,7 @@ later.
   Custom GPTs retire on 11 Dec 2026
   ([FAQ](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)). MCP 2026-07-28
   uses stateless HTTP POST
-  ([transports](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports.md)). The speech
-  claims match MDN's compatibility data 8.1.11.
+  ([transports](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports.md)). The speech claims match MDN's data 8.1.11.
 
 **Corrections (low):**
 - "Ohio not confirmed" is stale: the
@@ -75,8 +73,7 @@ later.
 - The duplication the plan fears starts only with the plugin, and D19 defers the plugin indefinitely.
 - Porting later costs no more than now. The session token is a hand-rolled HS256 JWT that TypeScript verifies
   unchanged, and the data model is rewritten in either language.
-- `app.py` uses only the standard library: there is no npm supply chain and no major upgrades.
-- The owner, the only human reader, reads Python.
+- `app.py` uses only the standard library, and the owner, its only human reader, reads Python.
 - The real phase 1 duplication, the Python validator against TypeScript `core`, is not touched by this
   choice.
 
@@ -90,7 +87,7 @@ Revisit together with D19. *Severity:* medium. The recommendation rests on a fut
   ([MDN](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API)), and no
   phone browser offers on-device mode. So D16's "recordings stay on the phone" is false for the microphone
   step, and the voice is sensitive data under the new law.
-- *Change:* the privacy text names the processor, and D16 moves before phase 2.
+- *Change:* name the processor in the privacy text; settle D16 before phase 2.
 
 **R2 (high). The hand-off sends name, facts and week to OpenAI in a URL.**
 - *Evidence:* section 13.8 forbids this without the owner. `chatgpt.com/?q=` is also undocumented and has been
@@ -105,8 +102,7 @@ Revisit together with D19. *Severity:* medium. The recommendation rests on a fut
 **R4 (medium). iOS.**
 - *Evidence:* every iOS browser is WebKit, so "open in Chrome" helps only on Android. WebKit tracked
   recognition as unavailable in home-screen web apps ([bug 225298](https://bugs.webkit.org/show_bug.cgi?id=225298);
-  current status unknown). That collides with phase 6's install-to-home-screen, the plan's own answer to
-  Safari's seven-day purge.
+  status unknown), which collides with phase 6's home-screen install, the plan's answer to Safari's purge.
 - *Change:* add both to the diagnostic page and to the device check.
 
 **R5 (medium). Voice quality decides the product.**
@@ -121,21 +117,16 @@ format is already at version 2.
 **R7 (medium). Missing: a separate AWS account.** An Organization exists, and a member account is free. It
 removes most of section 13.4.
 
-**R8 (low). No log retention is set.** CloudWatch keeps logs forever by default. Set 30 days.
+**R8 (low). No log retention is set.** Set 30 days.
 
 ## 5. Process rules
 
-**Will hold:**
-- a worktree per line;
-- a verdict bound to the commit's sha;
-- never weakening a test;
-- a merge script as the only way to `main`;
-- parallel work on separate paths only;
-- one-line incidents.
+**Will hold:** worktrees per line, a verdict bound to the sha, never weakening a test, the merge script as the
+only way to `main`, parallel work on separate paths, one-line incidents.
 
 **Will be skipped:**
 - A separate test-writer and the red-on-main check for view work. *Fix:* keep them for `core` and the API.
-- Reading every slot combination of 114 lessons.
+- Reading every slot combination.
 - The two-week counter on the parallel limit.
 - A rehearsed rollback for every T3 line.
 - The owner's look at each visible change: in phase 2 almost every line would wait for him. *Fix:* a weekly
@@ -147,11 +138,11 @@ removes most of section 13.4.
   topic, or an occasional paid native reviewer (his call).
 - **The partner's channel.** GitHub issues need an account that sees the whole repository. *Fix:* an in-site
   "Avisar un problema" button that files the issue on the server with the diagnostic data attached.
-- **A stop rule for agent loops**, and an Actions budget alarm.
+- **A stop rule for agent loops.**
 
 ## 6. Open decisions
 
-- **Not really the owner's:** D8, D13 and D17 can be the coordinator's defaults, and D14 is a fact.
+- **Not really the owner's:** D8, D13, D17 (coordinator defaults); D14 is a fact.
 - **Mis-ordered:** D16 must come before phase 2, D2 should follow D19, and D11 belongs in phase 0.
 - **Missing:** a separate AWS account; whether the AI provider may see learner data; the contents of the
   hand-off; retention of events and logs; the learner's reporting channel.
@@ -180,5 +171,4 @@ removes most of section 13.4.
 - whether the seven-day purge and bug 225298 still hold on current iOS;
 - whether speech plays only after a tap on the same page;
 - the methodology's model lineup;
-- whether `?q=` works today;
-- whether the game's account still gets Polly's free tier.
+- whether `?q=` works today.
