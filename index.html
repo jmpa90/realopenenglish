@@ -130,6 +130,9 @@
   .rung .n { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 800; flex: none; color: var(--ink-soft); }
   .rung.got .n { background: var(--green); border-color: var(--green); color: #fff; }
   .keepsake:empty { display: none; }
+  /* The intro animation's place on the landing, kept free while it loads (height measured from the component). */
+  .intro-slot { margin: 0 -1rem 1rem; min-height: calc(min(100vw, 38rem) * .845 + 12.95rem); --font-ui: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  .intro-slot.plain { margin: 0; min-height: 0; }
   audio { width: 100%; margin-top: .3rem; }
 </style>
 </head>
