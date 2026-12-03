@@ -18,6 +18,9 @@ taps to come back), the daily log, milestones and the learner's own progress.
 - `backend/app.py`: login (Google) and profile API, a single Lambda. Tests: `cd backend && python3 -m unittest test_app`.
 - `infra/site.yaml`, `infra/deploy.sh`: S3 + CloudFront + Lambda + DynamoDB, deployed with one command.
 - `docs/google-login.md`: how to turn on Google sign-in.
+- `backend/generator/`, `docs/lesson-generator.md`: the lesson generator, which writes sessions 1–3 of a topic for an
+  interest that has none (Claude, validated and reviewed, published under `content/generated/`). Off until the owner
+  stores an API key; the doc says how to turn it on and off and what it costs.
 - `content/`: version 2 lesson content as static files: lessons, the interest catalogue and table, the ChatGPT
   hand-off templates. `docs/content-plan.md` is the binding plan, `docs/content-spec.md` the design and
   `docs/content-authoring.md` the brief for authors. `python3 tools/validate_content.py` checks it and runs in
