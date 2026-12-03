@@ -27,5 +27,11 @@
     {"lesson": "pets-10", "question": "q1"},
     {"lesson": "pets-11", "question": "q1"},
     {"lesson": "pets-7", "question": "q2"}
-  ]
+  ],
+  "variants": {
+    "loved": {
+      "title_es": "Mi semana y ese animal",
+      "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 7 a 11 y a contar tu semana en un minuto."
+    }
+  }
 }

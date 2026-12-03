@@ -160,7 +160,10 @@
     {"id": "horror", "name_es": "las historias de terror", "keywords": ["terror", "historias de terror", "creepypasta*"], "thing": {"en": "horror stories", "es": "leer historias de terror", "say": "JO-rer STO-ris"}, "do": {"en": "read horror stories", "es": "leo historias de terror", "es_inf": "leer historias de terror", "say": "riid JO-rer STO-ris"}},
     {"id": "riddles", "name_es": "las adivinanzas", "keywords": ["adivinanza*", "acertijos"], "thing": {"en": "riddles", "es": "resolver acertijos", "say": "RI-dols"}, "do": {"en": "solve riddles", "es": "resuelvo acertijos", "es_inf": "resolver acertijos", "say": "solv RI-dols"}},
     {"id": "whittling", "name_es": "el tallado en madera", "keywords": ["tallado en madera", "tallar madera"], "thing": {"en": "wood carving", "es": "el tallado en madera", "say": "uud KAR-ving"}, "do": {"en": "carve wood", "es": "tallo madera", "es_inf": "tallar madera", "say": "karv uud"}},
-    {"id": "ice-skating", "name_es": "el patinaje en hielo", "keywords": ["patinaje en hielo", "patinar en hielo"], "thing": {"en": "ice skating", "es": "el patinaje en hielo", "say": "ais SKEI-ting"}, "do": {"en": "go ice skating", "es": "patino en hielo", "es_inf": "patinar en hielo", "say": "gou ais SKEI-ting"}}
+    {"id": "ice-skating", "name_es": "el patinaje en hielo", "keywords": ["patinaje en hielo", "patinar en hielo"], "thing": {"en": "ice skating", "es": "el patinaje en hielo", "say": "ais SKEI-ting"}, "do": {"en": "go ice skating", "es": "patino en hielo", "es_inf": "patinar en hielo", "say": "gou ais SKEI-ting"}},
+    {"id": "cats", "name_es": "los gatos", "keywords": ["felino*"], "thing": {"en": "cats", "es": "ver gatos", "say": "kats"}, "do": {"en": "see cats", "es": "veo gatos", "es_inf": "ver gatos", "say": "sii kats"}},
+    {"id": "dogs", "name_es": "los perros", "keywords": ["canino*"], "thing": {"en": "dogs", "es": "ver perros", "say": "dogs"}, "do": {"en": "see dogs", "es": "veo perros", "es_inf": "ver perros", "say": "sii dogs"}},
+    {"id": "animals", "name_es": "los animales", "keywords": ["fauna", "zoologico*"], "thing": {"en": "animals", "es": "ver animales", "say": "A-ni-mals"}, "do": {"en": "see animals", "es": "veo animales", "es_inf": "ver animales", "say": "sii A-ni-mals"}}
   ],
   "tests": [
     {"text": "me gusta la pesca y el ajedrez", "expect": ["fishing", "chess"]},

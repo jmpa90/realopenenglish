@@ -56,15 +56,32 @@
      A form in square brackets, "[cansado/a]", is about the learner. The learner never reads a slash. */
   const feminine = w => (/[oe]$/i.test(w) ? w.slice(0, -1) + 'a' : /ón$/i.test(w) ? w.slice(0, -2) + 'ona' : /és$/i.test(w) ? w.slice(0, -2) + 'esa' : w + 'a');
   const genderize = (es, g) => String(es).replace(/(?<!\[)([a-zñáéíóú]+)\/a(?![a-zñáéíóú\]])/gi, (m, w) => (g === 'she' ? feminine(w) : w));
-  // g: 'she', 'he', or anything else ("Prefiero no decir", or not asked yet), which writes both words in full.
-  const forLearner = (text, g) => String(text).replace(/\[([a-zñáéíóú]+)\/a\]/gi,
-    (m, w) => (g === 'he' ? w : g === 'she' ? feminine(w) : w + ' o ' + feminine(w)));
-  // A copy of a lesson with every "[x/a]" written for this learner, in all its texts.
-  function lessonFor(lesson, g) {
+  // g: 'she', 'he', or anything else ("Prefiero no decir", or not asked yet), which writes both words in full:
+  // "cansado o cansada"; forms side by side stay together, "profesor universitario o profesora universitaria".
+  const forLearner = (text, g) => String(text).replace(/\[[a-zñáéíóú]+\/a\](?: \[[a-zñáéíóú]+\/a\])*/gi, run => {
+    const words = run.split(' ').map(x => x.slice(1, -3)), he = words.join(' '), she = words.map(feminine).join(' ');
+    return g === 'he' ? he : g === 'she' ? she : he + ' o ' + she;
+  });
+  /* A lesson as one gate answer gets it (spec 4.6; apply_variant in the validator): 'phrases' and 'dialogue' are
+     replaced item by item, by id; any other field of the variant replaces the lesson's. */
+  function applyVariant(lesson, vid) {
+    const out = Object.assign({}, lesson), body = (lesson.variants || {})[vid];
+    delete out.variants;
+    for (const k of Object.keys(body || {})) {
+      if ((k === 'phrases' || k === 'dialogue') && Array.isArray(out[k])) out[k] = out[k].map(x => body[k].find(y => y.id === x.id) || x);
+      else out[k] = body[k];
+    }
+    return out;
+  }
+  // A copy of a lesson for this learner: their variant of it, and every "[x/a]" written out, in all its texts.
+  function lessonFor(lesson, g, vid) {
     const walk = v => (typeof v === 'string' ? forLearner(v, g) : Array.isArray(v) ? v.map(walk)
       : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v);
-    return lesson ? walk(lesson) : lesson;
+    return lesson ? walk(applyVariant(lesson, vid)) : lesson;
   }
+  // The stored answer of a choice slot: the option's English text, or its key where two options share the English.
+  const optKey = o => o.k || o.en;
+  const optionOf = (slot, v) => (slot.options || []).find(o => optKey(o) === v);
   const LEARNER_G = [['she', 'Como a ella'], ['he', 'Como a él'], ['x', 'Prefiero no decir']];
 
   /* The values of every slot a lesson can use, in the three renderings. tv: the learner's saved answers for the
@@ -80,7 +97,7 @@
       for (const k of Object.keys(RESERVED)) put(k, RESERVED[k][g].en, RESERVED[k][g].es, RESERVED[k][g].say);
     } else if (lesson.agree) {   // "o/a" follows the thing the learner chose ("mi moto": "rápida")
       const s = (lesson.slots || []).find(x => x.id === lesson.agree);
-      const o = s && (s.options || []).find(x => x.en === tv[s.id]);
+      const o = s && optionOf(s, tv[s.id]);
       if (o && o.g) V.g = o.g === 'f' ? 'she' : 'he';
     }
     if (ctx && ctx.row) {
@@ -92,7 +109,7 @@
       const v = tv[s.id];
       if (v == null || v === '') continue;
       if (s.type === 'choice') {
-        const o = s.options.find(x => x.en === v);
+        const o = optionOf(s, v);
         if (o) put(s.id, o.en, V.g ? genderize(o.es, V.g) : o.es, o.say);
         else if (s.other) put(s.id, v, v, v);
       } else put(s.id, v, v, v);
@@ -321,7 +338,7 @@
   function newProfile() {
     return { v: 2, name: '', door: '', about: '', unmatched: false, topics: [], interests: [], wanted: [],
       set: doorDefaults(''), vals: {}, classes: [], ph: {}, hid: [], cp: {}, log: [], days: 0, ms: {},
-      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null };
+      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {} };
   }
   /* Reads whatever was stored. Returns {profile, from}: from is 'v2', or 'v1' when a version-1 profile was
      converted (name and "about" kept, lesson progress reset, set-up to be finished), or null for nothing usable. */
@@ -438,7 +455,7 @@
   }
 
   return { stripAccents, normText, fill, sentence, clip, codePoints, matchTopics, matchInterests, RESERVED, usesPerson, genderKey,
-    cleanValue, genderize, feminine, forLearner, lessonFor, LEARNER_G, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
+    cleanValue, genderize, feminine, forLearner, applyVariant, lessonFor, optKey, optionOf, LEARNER_G, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
     phraseKeywords, sayForSpanishVoice, buildHandoff, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
     lessonParts, doneSessions, hasLesson, topicById, ownTopics, planNext, otraVuelta, weekDays, newestMilestone,

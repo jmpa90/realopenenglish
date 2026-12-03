@@ -84,12 +84,12 @@ test('the hand-off text is identical to the reference builder, cut by cut', () =
 
 test('slots: reserved slots, él o ella, o/a endings', () => {
   const f5 = lesson('formula1-5');
-  const she = YE.valuesFor(f5, { buddy: 'Ana', 'pron:buddy': 'she', relation: 'friend', trait: 'funny', buddyteam: 'Haas' }, { name: 'Camila' });
+  const she = YE.valuesFor(f5, { buddy: 'Ana', 'pron:buddy': 'she', relation: 'friend', trait: 'funny', buddyteam: 'Audi' }, { name: 'Camila' });
   const p = id => YE.fillItem(f5.phrases.find(x => x.id === id), she, f5);
   assert.deepStrictEqual([p('p2').en, p('p2').es, p('p2').say], ["She's my friend.", 'Ella es mi amiga.', 'shiis mai frend']);
   assert.strictEqual(p('p3').es, 'Ella es muy fanática.');
   assert.strictEqual(p('p4').es, 'Ella es divertida.');
-  assert.deepStrictEqual([p('p5').en, p('p5').say], ['Her favorite team is Haas.', 'jer FEI-vrit tiim is jas']);
+  assert.deepStrictEqual([p('p5').en, p('p5').say], ['Her favorite team is Audi.', 'jer FEI-vrit tiim is AU-di']);
   const he = YE.valuesFor(f5, { buddy: 'Pedro', 'pron:buddy': 'he', relation: 'dad', trait: 'nervous', buddyteam: 'Colo Team' }, { name: 'Camila' });
   assert.strictEqual(YE.fillItem(f5.phrases[3], he, f5).es, 'Él es nervioso.');
   assert.strictEqual(YE.fillItem(f5.phrases[4], he, f5).en, 'His favorite team is Colo Team.');
@@ -113,11 +113,25 @@ test('slots: reserved slots, él o ella, o/a endings', () => {
   if (nameSlot) tv8[nameSlot.id] = 'Luna';
   const V8 = YE.valuesFor(man, tv8, {});
   assert.strictEqual(V8.es.feel, 'preocupado'); assert.strictEqual(V8.es.now, 'está sana');
-  // no lesson leaves a slash for any learner
+  // "Prefiero no decir": both words in full, and forms side by side stay together
+  assert.strictEqual(YE.forLearner('Soy [profesor/a] [universitario/a].', 'x'), 'Soy profesor universitario o profesora universitaria.');
+  const d1 = lesson('data-science-1'), roles = g => YE.lessonFor(d1, g).slots.find(s => s.id === 'role').options.map(o => o.es);
+  assert.strictEqual(roles('x')[0], 'científico o científica de datos'); assert.strictEqual(roles('she')[0], 'científica de datos'); assert.strictEqual(roles('he')[0], 'científico de datos');
+  // no lesson leaves a slash for any learner, in any wording of it (the variants of a topic's gate too)
   for (const f of fs.readdirSync(path.join(root, 'content', 'lessons'))) for (const g of ['she', 'he', 'x', '']) {
-    const l = YE.lessonFor(lesson(f.replace('.json', '')), g), person = YE.usesPerson(l) || l.agree;
-    const left = JSON.stringify(person ? Object.assign({}, l, { slots: 0, phrases: 0, dialogue: 0 }) : l).match(/[a-zñáéíóú]+\/[ao]\b|[\[\]]{2}|\[[a-zñ]/gi);
-    assert.ok(!left || left.every(x => x === 'y/o'), f + ' ' + g + ': ' + left);
+    const raw = lesson(f.replace('.json', ''));
+    for (const vid of [null].concat(Object.keys(raw.variants || {}))) {
+      const l = YE.lessonFor(raw, g, vid), person = YE.usesPerson(l) || l.agree;
+      assert.strictEqual(l.variants, undefined);
+      const left = JSON.stringify(person ? Object.assign({}, l, { slots: 0, phrases: 0, dialogue: 0 }) : l).match(/[a-zñáéíóú]+\/[ao]\b|[\[\]]{2}|\[[a-zñ]/gi);
+      assert.ok(!left || left.every(x => x === 'y/o'), f + ' ' + g + ' ' + vid + ': ' + left);
+      // a slot answer of every option fills every phrase that uses it, and a person's forms are resolved
+      if (l.kind === 'lesson') for (const s of l.slots) for (const o of s.options || []) {
+        const tv = { [s.id]: YE.optKey(o), [YE.genderKey(l)]: 'she' }, Vx = YE.valuesFor(l, tv, {});
+        assert.strictEqual(Vx.en[s.id], o.en, f + ' ' + s.id);
+        if (person && !l.agree) assert.ok(!/\/a\b/.test(Vx.es[s.id]), f + ' ' + s.id + ': ' + Vx.es[s.id]);
+      }
+    }
   }
   // 'agree': the thing the learner chose decides the endings
   const c2 = lesson('cars-2');
@@ -128,6 +142,30 @@ test('slots: reserved slots, él o ella, o/a endings', () => {
   const words = YE.wordsByPhrase(f5, 'she');
   assert.deepStrictEqual(words.p2.map(w => w.en), ["She's"]);
   assert.deepStrictEqual(words.p5.map(w => w.en), ['Her']);
+});
+test('a topic gate: variant wordings and options that share their English', () => {
+  const p1 = lesson('pets-1'), own = YE.lessonFor(p1, 'he'), loved = YE.lessonFor(p1, 'he', 'loved');
+  assert.strictEqual(own.phrases[1].en, 'I have {pet}.'); assert.strictEqual(loved.phrases[1].en, 'I love {pet} a lot.');
+  assert.strictEqual(loved.phrases[0].en, own.phrases[0].en, 'a phrase the variant does not name stays');
+  assert.strictEqual(loved.phrases.length, 5); assert.strictEqual(loved.dialogue.length, 3);
+  assert.ok(p1.variants && p1.phrases[1].en === 'I have {pet}.', 'the file is not changed');
+  assert.strictEqual(YE.lessonFor(p1, 'he', 'nothing').phrases[1].en, 'I have {pet}.', 'an unknown answer is the topic as it is');
+  for (const [l, k, es] of [[own, 'a cat', 'Tengo un gato.'], [own, 'a female cat', 'Tengo una gata.'], [loved, 'a female dog', 'Quiero mucho a una perra.']]) {
+    const f = YE.fillItem(l.phrases[1], YE.valuesFor(l, { pet: k }, {}), l);
+    assert.strictEqual(f.es, es); assert.ok(/ a (cat|dog)/.test(f.en) && f.ok, f.en);
+  }
+  const gate = cat.topics.find(t => t.id === 'pets').gate, rows = JSON.parse(fs.readFileSync(path.join(root, 'content', 'interests.json'), 'utf8')).rows;
+  assert.deepStrictEqual(gate.options.map(o => o.id), ['yes', 'loved', 'no']);
+  for (const r of gate.options[2].route.rows) assert.ok(rows.some(x => x.id === r.row), r.row);
+  // nobody without a pet is made to say they have one, or that they will adopt
+  for (let k = 1; k <= 11; k++) if (k !== 6) {
+    const l = YE.lessonFor(lesson('pets-' + k), 'she', 'loved'), said = l.phrases.filter(p => !p.en.endsWith('?')).map(p => p.en).join(' | ');
+    assert.ok(!/I have \{pet|my pet|my cat|because I have|at the vet with|I feed|I fed \{petname\} this/i.test(said), 'pets-' + k + ': ' + said);
+    for (const p of l.phrases) if (/adopt/.test(p.en)) assert.ok(/\{want\}/.test(p.en), 'adopting is a choice: ' + p.en);
+  }
+  for (const k of [3, 11]) for (const p of lesson('pets-' + k).phrases) if (/adopt/.test(p.en)) assert.ok(/\{want\}/.test(p.en), p.en);
+  const d4 = lesson('daily-life-4');
+  assert.ok(!/I like where I live/.test(JSON.stringify(d4.phrases)) && d4.slots.find(s => s.id === 'placeq').options.some(o => o.en === 'noisy'));
 });
 test('exercise pieces and gaps', () => {
   assert.deepStrictEqual(YE.orderPieces(f1.phrases[1], V), ['My', 'favorite', 'team', 'is', 'Aston Martin']);

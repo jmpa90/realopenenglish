@@ -51,7 +51,9 @@
   // A lesson, or null when it is not written yet or cannot be read. The page never fails on a missing lesson.
   // C.raw holds the files; C.lessons holds them written for this learner ("[cansado/a]" as "cansada").
   const learnerG = () => (user ? user.set.g : ob ? ob.g : '');
-  const relearn = () => { for (const id of Object.keys(C.raw)) C.lessons[id] = L.lessonFor(C.raw[id], learnerG()); };
+  const variantOf = lesson => (user && lesson ? (user.gates || {})[lesson.topic] : null);   // the learner's answer to the topic's gate
+  const forMe = lesson => L.lessonFor(lesson, learnerG(), variantOf(lesson));
+  const relearn = () => { for (const id of Object.keys(C.raw)) C.lessons[id] = forMe(C.raw[id]); };
   async function getLesson(id) {
     if (id in C.lessons) return C.lessons[id];
     const { topic, n } = L.lessonParts(id);
@@ -61,7 +63,7 @@
       if (!lesson || lesson.format !== 2 || lesson.id !== id) lesson = null;
     }
     C.raw[id] = lesson;
-    return (C.lessons[id] = L.lessonFor(lesson, learnerG()));
+    return (C.lessons[id] = forMe(lesson));
   }
   const preload = ids => Promise.all([...new Set(ids)].map(getLesson));
   const topic = id => L.topicById(C.cat, id) || { id, name_es: id, emoji: '', sessions: 0, search_en: [] };
@@ -486,6 +488,45 @@
     save(); render(true);
   }
 
+  /* ---------- A topic's gate (spec 4.6): one question before its first lesson ---------- */
+  /* An answer keeps the topic as it is, selects a variant wording of its lessons (kept in user.gates), or sends
+     the learner to the generic topic with an interest row they choose, in place of this topic. */
+  const gateOf = id => topic(id).gate || null;
+  const needsGate = id => !!gateOf(id) && !user.gates[id] && !user.classes.some(c => L.lessonParts(c.lesson).topic === id);
+  views.gate = () => {
+    const x = ui.gate, g = gateOf(x.topic);
+    if (x.route) return `<div class="step">Cuéntame de ti</div><h2 class="q">${esc(x.route.ask_es)}</h2>
+      <div class="stack">${x.route.rows.map(r => `<button class="opt" data-a="gateRow" data-v="${esc(r.row)}"><span>${esc(r.es)}</span></button>`).join('')}</div>
+      <div class="nav-row"><button class="btn btn-ghost" data-a="gateBack">Atrás</button><span></span></div>`;
+    return `<div class="step">Cuéntame de ti</div><p class="small soft">${topicLabel(x.topic)}</p><h2 class="q">${esc(g.ask_es)}</h2>
+      <p class="soft">Es para que cada frase de tus clases sea verdad para ti.</p>
+      <div class="stack">${g.options.map(o => `<button class="opt ${user.gates[x.topic] === o.id ? 'sel' : ''}" data-a="gateAns" data-v="${o.id}"><span>${esc(o.es)}</span></button>`).join('')}</div>
+      <div class="nav-row"><button class="btn btn-ghost" data-a="tab" data-v="${x.id ? 'hoy' : 'yo'}">Volver</button><span></span></div>`;
+  };
+  A.gateEdit = el => go('gate', { gate: { topic: el.dataset.v, id: null, route: null } });
+  A.gateBack = () => { ui.gate.route = null; render(); };
+  A.gateAns = el => {
+    const x = ui.gate, o = gateOf(x.topic).options.find(y => y.id === el.dataset.v);
+    if (!o) return;
+    if (o.route) { if (o.route.rows.length > 1) { x.route = o.route; return render(); } return gateRoute(o.route.rows[0].row); }
+    user.gates[x.topic] = o.id; relearn(); save();
+    if (x.id) A.start({ dataset: { v: x.id } }); else go('yo');
+  };
+  A.gateRow = el => gateRoute(el.dataset.v);
+  function gateRoute(rowId) {
+    const x = ui.gate, n = x.id ? L.lessonParts(x.id).n : 0, row = C.interests.rows.find(r => r.id === rowId);
+    if (!row) return;
+    user.topics = user.topics.filter(t => t !== x.topic);
+    delete user.gates[x.topic];
+    // The chosen row leads, unless the learner already did generic classes with another interest.
+    const rest = user.interests.filter(r => r !== rowId), did = user.classes.some(c => L.lessonParts(c.lesson).topic === 'my-interest');
+    user.interests = did && rest.length ? rest.concat(rowId) : [rowId].concat(rest);
+    save();
+    const note = `Entonces tus clases van a hablar de lo que te gusta: ${row.name_es}. Así cada frase es verdad para ti.`;
+    if (n && L.hasLesson(C.index, 'my-interest', n)) { ui.startNote = note; return A.start({ dataset: { v: 'my-interest-' + n } }); }
+    go('hoy', { flash: esc(note) });
+  }
+
   /* ---------- Milestones (plan, section 8) ---------- */
   function recordMilestone(id, where) {
     if (user.ms[id]) return false;
@@ -663,6 +704,10 @@
   const pick = (act, items, cur) => `<div class="row">${items.map(([v, label]) => `<button class="chip ${String(v) === String(cur) ? 'sel' : ''}" data-a="${act}" data-v="${v}">${label}</button>`).join('')}</div>`;
   function knownFacts() {
     const out = [];
+    for (const tid of user.topics) {   // the answer to a topic's gate ("¿Tienes mascota?")
+      const g = gateOf(tid), o = g && g.options.find(x => x.id === user.gates[tid]);
+      if (o) out.push(`<p class="small soft" style="margin:.8rem 0 0"><b>${topicLabel(tid)}</b></p><div class="line"><div class="grow"><div class="es">${esc(g.ask_es)}</div><b>${esc(o.es)}</b></div><button class="btn btn-ghost btn-sm" data-a="gateEdit" data-v="${tid}">Cambiar</button></div>`);
+    }
     for (const tid of Object.keys(user.vals)) {
       const tv = user.vals[tid], lessons = Object.values(C.lessons).filter(l => l && l.topic === tid && l.kind === 'lesson');
       const rows = [];
@@ -776,6 +821,6 @@
   }
 
   window.YEApp = { L, C, ui, A, I, views, $, esc, readLocal, writeLocal, LKEY, today, save, render, go, getLesson, preload, topic, topicLabel, topicName,
-    afterRender, Vfor, sayEn, say, listen, stopListening, synth, SR, playBtn, line, resolveRef, uniqueRefs, phraseByKey, classInfo, markedForReview,
+    afterRender, Vfor, needsGate, sayEn, say, listen, stopListening, synth, SR, playBtn, line, resolveRef, uniqueRefs, phraseByKey, classInfo, markedForReview,
     handoffCard, recordMilestone, msCard, keepsake, searchLinks, interestRow, get user() { return user; }, boot };
 })();

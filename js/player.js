@@ -16,10 +16,14 @@
     try { await start(el.dataset.v); } finally { starting = false; }
   };
   async function start(id) {
+    const note = ui.startNote || '';
+    ui.startNote = '';
+    // A topic may ask one question before its first lesson ("¿Tienes mascota?"); the answer comes back here.
+    if (App.needsGate(L.lessonParts(id).topic)) return App.go('gate', { gate: { topic: L.lessonParts(id).topic, id, route: null } });
     const lesson = await App.getLesson(id);
     if (!lesson) return App.go('hoy', { flash: 'Esa clase todavía no está lista. Va a aparecer aquí cuando lo esté.' });
     const user = U(), { topic, n } = L.lessonParts(id), set = user.set;
-    P = { id, lesson, topic, n, i: 0, known: {}, ext: null, st: {}, missed: 0, cp: { recall: 0, heard: 0 }, review: [], words0: [], items: [], qs: [], ask: [], needG: false };
+    P = { id, lesson, topic, n, i: 0, known: {}, ext: null, st: {}, missed: 0, cp: { recall: 0, heard: 0 }, review: [], words0: [], items: [], qs: [], ask: [], needG: false, note };
     await App.preload(user.classes.map(c => c.lesson));
     const plan = L.planNext(user, C.cat, C.index);
     if (plan.n === n && plan.fallback === topic) P.why = plan.why;
@@ -139,14 +143,14 @@
     const st = slotState();
     if (st.val === undefined) {
       st.val = cur == null ? '' : cur;
-      st.other = slot.type === 'choice' && !!cur && !slot.options.some(o => o.en === cur);
+      st.other = slot.type === 'choice' && !!cur && !L.optionOf(slot, cur);
     }
     const input = (ph, max) => `<div class="row"><input class="field grow" id="slotIn" data-i="slotIn" maxlength="${max}" placeholder="${esc(ph)}" value="${esc(st.other || slot.type === 'name' ? st.val : '')}" autocomplete="off">
       ${App.SR ? `<button class="btn btn-ghost btn-sm ${st.dict ? 'live' : ''}" data-a="slotDictate" aria-label="Dictar">🎤</button>` : ''}</div>`;
     if (slot.type === 'name') return `<h2 class="q">${esc(slot.ask_es)}</h2>${input(slot.placeholder_es || 'Escribe el nombre', slot.max || 24)}
       <p class="small soft">Es lo único que se escribe${App.SR ? '; también puedes dictarlo con el micrófono' : ''}.</p>`;
     return `<h2 class="q">${esc(slot.ask_es)}</h2><div class="stack">
-      ${slot.options.map(o => `<button class="opt ${!st.other && st.val === o.en ? 'sel' : ''}" data-a="slotPick" data-v="${esc(o.en)}">${esc(g ? L.genderize(o.es, g) : o.es)}</button>`).join('')}
+      ${slot.options.map(o => `<button class="opt ${!st.other && st.val === L.optKey(o) ? 'sel' : ''}" data-a="slotPick" data-v="${esc(L.optKey(o))}">${esc(g ? L.genderize(o.es, g) : o.es)}</button>`).join('')}
       ${slot.other ? `<button class="opt ${st.other ? 'sel' : ''}" data-a="slotOther">Otro</button>${st.other ? input('Escribe el nombre', 24) : ''}` : ''}</div>`;
   }
   const slotOk = () => { const b = $('next'); if (b) b.disabled = !L.cleanValue(slotState().val || ''); };
@@ -196,7 +200,7 @@
       const l = P.lesson, cp = l.kind === 'checkpoint', mins = cp ? 'Unos diez minutos.' : U().set.pace === 3 ? 'Unos seis minutos.' : 'Unos diez minutos.';
       return `<div class="step">Tu clase de hoy</div><p class="small soft">${App.topicLabel(P.topic)} · clase ${P.n}</p><h2 class="q">${esc(l.title_es)}</h2>
         <div class="card" style="margin-top:1rem"><p>${esc(l.goal_es)}</p><p class="small soft">${mins} Todo se dice en voz alta, y nadie te pone nota.</p></div>
-        ${P.why === 'ends' ? '<div class="notice small">Tu tema llega hasta aquí por ahora. Seguimos con tu día a día.</div>' : ''}${nextBtn('Empezar')}`;
+        ${P.note ? `<div class="notice small">${esc(P.note)}</div>` : ''}${P.why === 'ends' ? '<div class="notice small">Tu tema llega hasta aquí por ahora. Seguimos con tu día a día.</div>' : ''}${nextBtn('Empezar')}`;
     },
     words0: () => `<div class="step">Antes de empezar</div><h2 class="q">Palabras de este tema</h2>
       <p class="soft">Este tema es nuevo para ti. Estas son sus palabras de las clases anteriores: tócalas para escucharlas.</p>
