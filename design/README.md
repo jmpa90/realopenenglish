@@ -12,6 +12,7 @@ owner's option 1 for now; it lives in one place, `tools/common.py` (`NAME_FIRST`
 | Review page with every mock-up and every screenshot, made for a phone | `index.html` (Spanish) |
 | The mock-ups themselves, plain HTML and CSS, no build step | `a/`, `b/`, `c/`: thirteen views each, plus `system.html` |
 | Palette, type, spacing, components and tone of voice of each direction | `a/system.html`, `b/system.html`, `c/system.html` |
+| The recommendation drawn as four views (A plus two borrowings) | `r/`, `screens/overview-r.png` |
 | Screenshots, 7 devices per view, plus the reader-settings renders | `screens/<a\|b\|c>/<view>--<device>.png` |
 
 ![A · Cuaderno](screens/overview-a.png)
@@ -304,6 +305,11 @@ There is no "senior mode": the defaults are the accommodation, as `docs/debate/t
 2. From B, the **fixed place for the microphone** (docked at the bottom during a speaking step), the learner's
    recording shown as a **voice note** they can replay, and the **single "copiar y abrir ChatGPT" button**.
 
+Four views of this blend are drawn in `r/` (speaking step, moments, recording a moment in three taps, lesson
+end with one hand-off button). They reuse A's stylesheet and add about sixty lines.
+
+![Recommendation](screens/overview-r.png)
+
 Reasons, in order of weight:
 
 - The north star is a remembered moment in the learner's own words. A is the only direction whose whole form is
@@ -321,15 +327,15 @@ direction with the best single interactions and the highest build risk; I would 
 
 ## Weakest parts, and what I am unsure of
 
-- **A may be too quiet.** It has little delight in the first minute. The borrowings above are meant to fix that;
-  I have not drawn the merged version.
+- **A may be too quiet.** It has little delight in the first minute. The borrowings are meant to fix that, and
+  `r/` shows four views of the blend, but the other nine views were not redrawn and nobody has used it.
 - **Whether a 60-year-old man enjoys or resents the avatar** is unknown, in every direction. A keeps it at the
   edge; C bets on it.
 - **B's chat form promises a conversation the site does not have.** The learner cannot type a question and get
   an answer here; the tutor lives in their ChatGPT. A user may expect otherwise.
 - **C's lesson end and home are dense.** They pass every automated check and still look busy.
-- **The milestone capture flow is not drawn.** The mock-ups show the "Me pasó" button and the saved moment; the
-  two or three taps in between (which moment, dictate a sentence, save) are described, not designed.
+- **Recording a moment is drawn once only**, in the recommended blend (`r/r3-capture.html`: say it in your own
+  words, where, when). Directions B and C show the "Me pasó" button and the saved moment, not the taps between.
 - **States are thin.** Loading, offline, empty first day, errors, the microphone permission prompt and denial,
   and a returning learner after weeks away are not mocked. The four speaking states are on `system.html` only.
 - **No dark theme.** Only the high-contrast variant exists.
@@ -345,7 +351,8 @@ direction with the best single interactions and the highest build risk; I would 
 iPhone SE 3rd gen (375 x 667), iPhone 16 Pro Max (440 x 763 visible), Galaxy A55 (480 x 1040), iPad 7th gen
 portrait (810 x 1080) and landscape (1080 x 810), and desktop at 1280 x 800 and 1920 x 1080. For five key views
 it also renders: Letra muy grande, Más contraste, a 200% text size, a 320 px wide screen, desktop at 200% zoom,
-iPad mini landscape (1024 px, exactly on a breakpoint) and a phone in landscape. That is 294 + 105 renders.
+iPad mini landscape (1024 px, exactly on a breakpoint) and a phone in landscape. That is 294 + 105 renders,
+plus 28 for the four recommended views.
 
 Each render is audited in the page (results in `screens/audit.json`): content wider than the device, any element
 past the screen edge, any control under 48 x 48 px, any text under 16 px, any text whose contrast against its
@@ -431,7 +438,7 @@ needs a sticker that holds up at 80 px.
 ## Regenerating
 
 ```
-python3 design/tools/build.py          # writes a/, b/, c/ from the three dir_*.py templates
+python3 design/tools/build.py          # writes a/, b/, c/ and r/ from the dir_*.py templates
 node design/tools/shots.js --variants  # renders and audits everything; add a b c or --only=04-home to narrow
 python3 design/tools/compress.py       # 256-colour PNGs, about a third of the size
 node design/tools/overview.js <dir>    # the three overview pictures

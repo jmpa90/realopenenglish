@@ -2,7 +2,7 @@
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import importlib
-for name in ("dir_a", "dir_b", "dir_c"):
+for name in ("dir_a", "dir_b", "dir_c", "dir_r"):
     try:
         mod = importlib.import_module(name)
     except ModuleNotFoundError as e:

@@ -1,0 +1,56 @@
+/* Recommended blend: direction A (Cuaderno) plus two borrowings.
+   From C: named empty slots for the moments still to come. From B: the microphone docked in a fixed place,
+   the learner's own recording as a voice note, and one button for the ChatGPT hand-off.
+   Everything else is A's stylesheet, unchanged. */
+@import url("../a/styles.css");
+
+.banner { background: var(--ink); color: #fff; font-size: var(--t-min); font-weight: 700; padding: var(--s2) var(--gutter); text-align: center; }
+
+/* microphone in the dock: always in the same place */
+.dock-in.talk { flex-direction: row; align-items: center; gap: var(--s4); }
+.dock-in.talk .btn { flex: 1; }
+.dock-in.talk .mic { width: 4.5rem; height: 4.5rem; box-shadow: none; flex: none; }
+.dock-in.talk .mic .ic { width: 2rem; height: 2rem; }
+.dock .under { max-width: 40rem; margin: var(--s2) auto 0; text-align: center; }
+
+/* the learner's own recording, kept as a voice note */
+.mine { background: var(--marker); border: 2px solid var(--ink); border-radius: var(--r3); padding: var(--s4); }
+.mine > * + * { margin-top: var(--s3); }
+.mine .row { display: flex; align-items: center; gap: var(--s3); }
+.mine .who { display: flex; align-items: center; gap: var(--s3); font-weight: 700; }
+.mine .who .av { width: 2.75rem; }
+.wave { flex: 1; min-width: 0; overflow: hidden; display: flex; align-items: center; gap: 3px; height: 2.25rem; }
+.wave i { flex: 1; max-width: 5px; min-width: 3px; border-radius: 3px; background: var(--ink); }
+.mine .heardline { border-top: var(--line) dashed var(--ink); padding-top: var(--s3); }
+.mine .heardline .en { font-size: 1.375rem; }
+
+/* moments: lived ones are stamped, the rest are named empty slots */
+.slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: var(--s3); }
+.mslot { display: grid; justify-items: center; align-content: start; gap: var(--s2); text-align: center; padding: var(--s4) var(--s3); border: 2px dashed var(--edge); border-radius: var(--r2); min-height: 13rem; }
+.mslot .ring { width: 5.5rem; height: 5.5rem; border-radius: 50%; border: 2px dashed var(--edge); display: grid; place-items: center; color: var(--ink-2); }
+.mslot .ring .ic { width: 2rem; height: 2rem; }
+.mslot b { line-height: 1.25; font-size: var(--t-min); }
+.mslot .btn { margin-top: auto; min-height: var(--tap); padding-inline: var(--s4); }
+.mslot.lived { border: 2px solid var(--ink); background: var(--sheet); box-shadow: 0 1px 0 var(--rule); }
+.mslot.lived .ring { border: 3px double var(--accent); color: var(--accent); transform: rotate(-8deg); font-family: var(--font-read); font-weight: 700; line-height: 1; display: grid; align-content: center; }
+.mslot.lived .ring span { font-size: 1.5rem; } .mslot.lived .ring small { font-size: 1rem; letter-spacing: .04em; font-family: var(--font-ui); }
+.mslot.lived q { font-family: var(--font-read); font-style: italic; font-size: var(--t-min); line-height: 1.35; }
+.mslot.big { grid-column: 1 / -1; min-height: 0; border-color: var(--accent); background: var(--tint-accent); display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; text-align: left; gap: var(--s3) var(--s4); }
+.mslot.big .txt { flex: 1 1 11rem; min-width: 0; display: grid; gap: var(--s2); justify-items: start; }
+.mslot.big b { font-family: var(--font-read); font-size: var(--t-h3); }
+
+/* capture: three taps */
+.capture-step { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: var(--s3); align-items: start; }
+.capture-step > .n { width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-family: var(--font-read); font-weight: 700; }
+.capture-step > div > * + * { margin-top: var(--s3); }
+.dictated { font-family: var(--font-read); font-style: italic; font-size: var(--t-lead); border-left: 4px solid var(--accent); padding-left: var(--s4); }
+.say { display: flex; align-items: center; gap: var(--s4); }
+.say .mic { width: 4.5rem; height: 4.5rem; box-shadow: none; flex: none; }
+.say .mic .ic { width: 2rem; height: 2rem; }
+
+@media (min-width: 37.5em) {
+  .dock-in.talk { flex-direction: row; justify-content: flex-end; }
+  .dock-in.talk .btn { flex: 0 1 16rem; }
+}
+
+@media (min-width: 64em) { .dir-r .index { height: calc(100vh - 2.75rem); height: calc(100dvh - 2.75rem); } }
