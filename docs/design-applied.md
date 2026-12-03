@@ -47,8 +47,11 @@ the fixed behaviour stays.
   icon: an emoji does not turn white.
 - **Focus** still moves to each new screen's heading; toggles keep `aria-pressed`; the free-text skip, the pet rules
   and the hand-off text are untouched (they are behaviour, not style).
-- **Accent colour** is the design's `#A8371F`. One hand-off step says "el botón naranja"; the button is the only
-  accent button on that screen.
+- **Accent colour** is the design's `#A8371F`, a brick red. The hand-off step that said "el botón naranja" now names
+  the button by its label («Abrir mi clase en ChatGPT»); no learner-facing text names the accent colour. (The
+  orange cat is the drawing's colour, not the design's.)
+- **Generic topic, beekeeping row**: its activity said "keep bees" / "crío abejas", an assumed life; it now says
+  "read about bees" / "leo sobre las abejas" (`content/interests.json`). No generation was triggered.
 
 ## Left out
 
