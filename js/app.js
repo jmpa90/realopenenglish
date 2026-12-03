@@ -13,7 +13,7 @@
   const today = () => window.YE_NOW || L.dayStr(new Date());   // YE_NOW: a fixed day, for tests
 
   let user = null, account = null, GUEST = false, moveLocal = false;
-  const C = { cat: null, interests: null, handoff: null, index: null, lessons: {} };
+  const C = { cat: null, interests: null, handoff: null, index: null, lessons: {}, raw: {} };
   const ui = { view: 'boot', google: false };
   const A = {}, I = {}, views = {}, afterRender = [];
 
@@ -49,6 +49,9 @@
       ['catalogue', 'interests', 'handoff', 'index'].map(f => getJSON('content/' + f + '.json')));
   }
   // A lesson, or null when it is not written yet or cannot be read. The page never fails on a missing lesson.
+  // C.raw holds the files; C.lessons holds them written for this learner ("[cansado/a]" as "cansada").
+  const learnerG = () => (user ? user.set.g : ob ? ob.g : '');
+  const relearn = () => { for (const id of Object.keys(C.raw)) C.lessons[id] = L.lessonFor(C.raw[id], learnerG()); };
   async function getLesson(id) {
     if (id in C.lessons) return C.lessons[id];
     const { topic, n } = L.lessonParts(id);
@@ -57,7 +60,8 @@
       try { lesson = await getJSON('content/lessons/' + id + '.json'); } catch (e) { return null; }   // maybe offline: try again later
       if (!lesson || lesson.format !== 2 || lesson.id !== id) lesson = null;
     }
-    return (C.lessons[id] = lesson);
+    C.raw[id] = lesson;
+    return (C.lessons[id] = L.lessonFor(lesson, learnerG()));
   }
   const preload = ids => Promise.all([...new Set(ids)].map(getLesson));
   const topic = id => L.topicById(C.cat, id) || { id, name_es: id, emoji: '', sessions: 0, search_en: [] };
@@ -177,7 +181,7 @@
       <span class="badge">Gratis · sin anuncios · hablas desde el primer día</span>
       <h1>Clases de inglés que tratan <em>de ti</em>.</h1>
       <p class="lead">Cuéntanos qué te gusta y a qué te dedicas. Tus clases se arman con eso: frases cortas y verdaderas sobre ti, para decirlas en voz alta desde el primer día.</p>
-      <div class="card phrase" aria-hidden="true"><div class="es">Mi equipo favorito es Ferrari.</div><div class="en">My favorite team is Ferrari.</div><div class="say">mai FEI-vrit tiim is fe-RA-ri</div></div>
+      <div class="intro-slot" id="introSlot"></div>
       <button class="btn btn-primary full" data-a="login">${ui.google ? 'Continuar con Google' : 'Empezar ahora'}</button>
       ${ui.google ? '<p><button class="link" data-a="guest">Probar sin cuenta</button></p>' : ''}
       <p class="small soft">${ui.loginError ? 'No pudimos iniciar tu sesión. Inténtalo de nuevo.' : ui.google ? 'Entras con tu cuenta de Google. Sin contraseñas nuevas.'
@@ -188,20 +192,44 @@
       <div class="feat"><div class="ico">🎤</div><div><b>Hablas en cada clase</b><div class="soft">Escuchas cada frase lento y normal, y la repites en voz alta. Nadie te pone nota.</div></div></div>
       <div class="feat"><div class="ico">🗣️</div><div><b>Practicas con tu profe en ChatGPT</b><div class="soft">Al terminar, tu propio ChatGPT te hace una clase hablada, en español, con tus frases.</div></div></div>
     </div>`;
+  /* The intro animation (intro/intro.js and intro.css, from the video/intro branch): only on this screen, and
+     fetched after the page is up, so it never delays it. Its place is kept free meanwhile; if anything fails,
+     the sample phrase takes it. */
+  const INTRO_FALLBACK = '<div class="card phrase" aria-hidden="true"><div class="es">Mi equipo favorito es Ferrari.</div><div class="en">My favorite team is Ferrari.</div><div class="say">mai FEI-vrit tiim is fe-RA-ri</div></div>';
+  let introFiles = null, intro = null;
+  const loadIntro = () => introFiles || (introFiles = new Promise((ok, no) => {
+    const css = document.createElement('link'), js = document.createElement('script');
+    let n = 0;
+    css.rel = 'stylesheet'; css.href = 'intro/intro.css'; js.src = 'intro/intro.js'; js.async = true;
+    css.onload = js.onload = () => { if (++n === 2) ok(); };
+    css.onerror = js.onerror = no;
+    document.head.append(css, js);
+    setTimeout(no, 15000);
+  }));
+  afterRender.push(() => {
+    if (intro) { try { intro.destroy(); } catch (e) {} intro = null; }
+    if (!$('introSlot')) return;
+    const fallback = () => { const s = $('introSlot'); if (s && !intro) { s.classList.add('plain'); s.innerHTML = INTRO_FALLBACK; } };
+    loadIntro().then(() => {
+      const s = $('introSlot');
+      if (!s || intro) return;
+      try { intro = window.YaEntendiIntro.mount(s); } catch (e) { intro = null; fallback(); }
+    }, fallback);
+  });
   A.login = () => { if (ui.google) location.href = '/auth/google/start'; else A.guest(); };
   A.guest = () => { GUEST = true; startOnboarding(null); };
 
   /* ---------- First run: name, the doors, a short calibration, "cuéntame de ti" ---------- */
   let ob = null;
-  const obSteps = () => (ob.v1 ? ['v1'] : []).concat(['name', 'door', 'audio', 'text', 'mic', 'about', 'topics', 'why']);
+  const obSteps = () => (ob.v1 ? ['v1'] : []).concat(['name', 'door', 'audio', 'text', 'mic', 'g', 'about', 'topics', 'why']);
   function startOnboarding(from) {
     const d = L.doorDefaults('');
     ob = { step: 0, v1: !!from, name: from ? from.name : (account && account.display_name) || '', door: from ? from.door : '',
       about: from ? from.about : '', topics: [], interests: [], unmatched: false, picker: false, matchedFor: null,
-      slow: d.slow, norm: d.norm, big: 0, mode: 'said', played: false, mic: null };
+      slow: d.slow, norm: d.norm, big: 0, mode: 'said', played: false, mic: null, g: '' };
     go('onb');
   }
-  const obOk = () => ({ name: ob.name.trim().length > 0, door: !!ob.door, about: ob.about.trim().length >= 3,
+  const obOk = () => ({ name: ob.name.trim().length > 0, door: !!ob.door, g: !!ob.g, about: ob.about.trim().length >= 3,
     topics: ob.topics.length + ob.interests.length > 0 })[obSteps()[ob.step]] !== false;
   const SAMPLE = { en: 'Hello. This is your English class.', es: 'Hola. Esta es tu clase de inglés.', say: 'je-LOU dis is ior IN-glish klas' };
   const topicChips = (sel, act) => ['hobby', 'life', 'job'].map(kind => `
@@ -237,6 +265,8 @@
         <button class="btn btn-dark full ${ob.mic === 'on' ? 'live' : ''}" data-a="obMic">${ob.mic === 'on' ? '🎤 Escuchando…' : '🎤 Probar el micrófono'}</button>
         ${ob.mic === 'fail' ? '<div class="fb soft">El micrófono no captó bien. No importa: puedes probar otra vez o seguir sin él. En las clases vas a decir cada frase en voz alta y tocar «Lo dije en voz alta».</div>' : ''}
         <p><button class="link" data-a="obNoMic">Prefiero no usar el micrófono</button></p>`}`,
+    g: () => `<h2 class="q">¿Cómo prefieres que te hablemos?</h2><p class="soft">Es para escribir bien tus frases en español: «cansada» o «cansado». Puedes cambiarlo cuando quieras.</p>
+      <div class="stack">${L.LEARNER_G.map(([v, label]) => `<button class="opt ${ob.g === v ? 'sel' : ''}" data-a="obG" data-v="${v}"><span>${label}</span></button>`).join('')}</div>`,
     about: () => `<h2 class="q">Cuéntame de ti</h2><p class="soft">En español, como le contarías a un amigo: a qué te dedicas, qué te gusta, qué ves o escuchas. De aquí salen los temas de tus clases.</p>
       <textarea class="field" id="obAbout" data-i="obAbout" maxlength="600" placeholder="Por ejemplo: Trabajo en una oficina, me gusta el fútbol y los domingos cocino para la familia.">${esc(ob.about)}</textarea>
       ${SR ? `<p><button class="btn btn-ghost btn-sm ${ob.dict ? 'live' : ''}" data-a="obDictate">${ob.dict ? '🎤 Escuchando…' : '🎤 Mejor lo cuento hablando'}</button></p>` : ''}
@@ -275,6 +305,7 @@
   I.obName = el => { ob.name = el.value; $('obNext').disabled = !obOk(); };
   I.obAbout = el => { ob.about = el.value; $('obNext').disabled = !obOk(); };
   A.obDoor = el => { ob.door = el.dataset.v; render(true); };
+  A.obG = el => { ob.g = el.dataset.v; render(true); };
   A.obBack = () => { if (ob.step === 0) { if (account || ob.v1) return; GUEST = false; ob = null; go('landing'); } else { ob.step--; go('onb'); } };
   A.obNext = () => {
     if (!obOk()) return;
@@ -306,9 +337,9 @@
     const p = L.newProfile();
     p.name = L.cleanValue(ob.name, 30); p.door = ob.door; p.about = ob.about.trim().slice(0, 600); p.unmatched = ob.unmatched;
     p.topics = ob.topics.slice(); p.interests = ob.interests.slice();
-    p.set = Object.assign(L.doorDefaults(ob.door), { slow: ob.slow, norm: ob.norm, big: ob.big, mode: ob.mode });
+    p.set = Object.assign(L.doorDefaults(ob.door), { slow: ob.slow, norm: ob.norm, big: ob.big, mode: ob.mode, g: ob.g });
     p.whyAt = today();
-    user = p; ob = null; save(); startApp();
+    user = p; ob = null; relearn(); save(); startApp();
   }
 
   /* ---------- Classes done: what was said, what the tutor said ---------- */
@@ -578,6 +609,8 @@
     const when = user.when && user.when.split('|')[0] >= today() ? user.when.split('|') : null;
     return `<h2 class="q">${h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches'}, ${esc(user.name)}</h2>
       ${ui.flash ? `<div class="notice">${ui.flash}</div>` : ''}
+      ${user.set.g ? '' : `<div class="card warm" id="askG"><h3>Una pregunta antes de seguir</h3><p><b>¿Cómo prefieres que te hablemos?</b></p>
+        <p class="small soft">Es para escribir bien tus frases en español: «cansada» o «cansado». Puedes cambiarlo en «Sobre mí».</p>${pick('setG', L.LEARNER_G, '')}</div>`}
       <p class="small soft" style="margin-bottom:.2rem">Tus días con inglés esta semana${when ? ' · Quedamos ' + (when[0] === today() ? 'hoy ' : 'mañana ') + esc(when[1]) : ''}</p>${weekStrip()}
       ${(pending && c.w) || (c && ui.noted === last) ? handoffCard(last) : ''}
       ${classCard()}
@@ -665,6 +698,7 @@
         <p><b>Para decir las frases</b></p>${pick('setMode', (SR ? [['mic', '🎤 Con micrófono']] : []).concat([['said', 'Toco «Lo dije en voz alta»']]), s.mode)}
         <p><b>Intentar cada frase antes de verla</b></p>${pick('setTry', [[1, 'Sí'], [0, 'No']], s.try ? 1 : 0)}
         ${user.cp[6] || s.es === 'tap' ? `<p><b>El español de cada frase</b></p>${pick('setEs', [['show', 'Siempre visible'], ['tap', 'Lo veo con un toque']], s.es)}` : ''}
+        <p><b>Cómo prefiero que me hablen</b></p>${pick('setG', L.LEARNER_G, s.g)}
         <p><b>Mi primera clase con mi profe</b></p>${pick('firstWith', [['with', 'Con alguien al lado'], ['alone', 'Por mi cuenta']], s.first)}</div>
       <div class="card"><h3>Mi cuenta</h3>${GUEST ? `<p class="small soft">Tu avance está guardado solo en este teléfono o navegador.</p>
         ${ui.google ? '<p><button class="btn btn-ghost full" data-a="toGoogle">Guardar mi avance con mi cuenta de Google</button></p>' : ''}
@@ -674,6 +708,7 @@
   };
   A.nameSave = () => { const v = L.cleanValue($('nameEdit').value, 30); if (v) { user.name = v; save(); } render(true); };
   A.setDoor = el => { user.door = el.dataset.v; const d = L.doorDefaults(user.door); user.set.try = d.try; user.set.pace = d.pace; save(); render(true); };
+  A.setG = el => { user.set.g = el.dataset.v; relearn(); save(); render(true); };
   A.setPace = el => { user.set.pace = +el.dataset.v; user.extRun = 0; save(); render(true); };
   A.setSpeed = el => { const x = SPEEDS[+el.dataset.v]; user.set.slow = x[1]; user.set.norm = x[2]; save(); render(true); sayEn(SAMPLE.en, 'both'); };
   A.setBig = el => { user.set.big = +el.dataset.v; save(); render(true); };
@@ -703,6 +738,7 @@
     if (!m.profile) return startOnboarding(null);
     if (m.from === 'v1') return startOnboarding(m.profile);   // version 1: name and "about" kept, set-up to finish
     user = m.profile;
+    relearn();
     startApp();
   }
   views.boot = () => '<p class="soft">Cargando…</p>';
