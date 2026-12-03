@@ -47,7 +47,7 @@ how the content is written. "Unsure" marks the ones a test with a real beginner 
    understood each phrase, never the accent.
 10. **He and she come through two reserved slots** (`{pron}`, `{poss}`), never as fixed words, so a phrase is
     never wrong for the person the learner named. This goes beyond the plan, which reserves only `pron`.
-11. **The hand-off limit is 1,600 characters, not 1,500.** The plan added the week line and kept the last
+11. **The hand-off limit was 1,600 characters, not 1,500 (2,900 since 3 Dec 2026, see section 6).** The plan added the week line and kept the last
     class, its note and two review phrases. A normal later class is about 1,500 characters with all of them,
     so at 1,500 the week would be cut almost every time. The encoded link is about 2,400 bytes. If the test in
     section 9 shows a problem, lower `max_chars` in `content/handoff.json`; the cut order does the rest.
@@ -665,6 +665,29 @@ because that is where they will use it.
 ## 6. The spoken class with ChatGPT
 
 Offered from session 1 to everyone, never required: the site lesson is complete without it.
+
+> **Changed on 3 Dec 2026 after the learner walk (`docs/learner-walk-fixes.md`).** `content/handoff.json` is the
+> source of truth; where the text below differs, the file wins. What changed:
+> - Each phrase travels with its meaning (`1. I have a cat. = Tengo una gata.`), today's and the review's.
+> - Under the first line: what the learner wrote about themselves (`about`, 140 characters) and up to four facts
+>   the site knows (`facts`: "Soy mujer: háblame en femenino.", "Trátame de tú.", "Cuando hables de Luna, di
+>   «ella».").
+> - A block "CÓMO HABLARME" (warm, patient, adult, Spanish, never rushed, one phrase at a time, waits through
+>   silence, no English outside the list, never "está mal", no score) and a block "LA CLASE" (greet by name,
+>   which class, a one-sentence recap only when there was a class before, review then new, "quiero terminar",
+>   the summary). The welcome is the one turn that may be longer than two sentences.
+> - The recall quiz is two or three phrases with the first word as help, not every phrase.
+> - The note is called "RESUMEN DE CLASE … FIN DEL RESUMEN"; the parser also reads the old name. Review phrases
+>   (R1, R2) are not reported in it: the template says to use only today's numbers.
+> - Nothing is sent or shown as a count: the last class reads "Me salieron todas las frases." or "Me salieron
+>   varias frases; algunas quedaron para repasar."; the week reads "Tuve inglés 4 días."
+> - `max_chars` is 2,900 (worst case after every cut: about 2,770). A first class is about 2,250 characters, a
+>   later one about 2,560; the encoded link is 3.5 to 4.0 kB. chatgpt.com answered 200 to a 15 kB link; whether
+>   its page and its app fill the box with a text this long is not verified. If the text ever does not fit, the
+>   page opens ChatGPT without it and tells the learner how to paste the copy. New cut: `about`.
+> - On the page the two taps come first ("¿Cómo te fue con tu profe?"; "Me fue bien" is one tap) and bringing the
+>   summary is the optional second way. Before any button, a screen says what ChatGPT is, what it needs and that
+>   the free voice limit could not be confirmed, with "Hoy prefiero seguir solo aquí" at the same weight.
 
 ### 6.1 What is possible
 
