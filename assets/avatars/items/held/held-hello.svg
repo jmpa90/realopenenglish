@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Sign with a speech bubble saying HI</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M181 236L186 168" stroke-width="5"/>
+<path d="M166 122H228Q236 122 236 130V160Q236 168 228 168H196L186 180L187 168H166Q158 168 158 160V130Q158 122 166 122Z" fill="#fffaf2"/>
+<path d="M172 134v22M172 145h14M186 134v22M200 134v22M214 134v13" stroke="#ff6b4a" stroke-width="5"/>
+<path d="M214 155v1" stroke="#ff6b4a" stroke-width="5"/>
+</g>
+</svg>

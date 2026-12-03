@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Coral reading glasses</title>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M73 104L54 98M167 104L186 98M117 104h6"/>
+<g fill="#ff6b4a" stroke-width="3">
+<path fill-rule="evenodd" d="M82 88h26q9 0 9 9v20q0 9-9 9H82q-9 0-9-9V97q0-9 9-9zM83 94q-4 0-4 4v18q0 4 4 4h24q4 0 4-4V98q0-4-4-4z"/>
+<path fill-rule="evenodd" d="M132 88h26q9 0 9 9v20q0 9-9 9h-26q-9 0-9-9V97q0-9 9-9zM133 94q-4 0-4 4v18q0 4 4 4h24q4 0 4-4V98q0-4-4-4z"/>
+</g>
+</g>
+</svg>
