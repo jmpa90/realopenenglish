@@ -38,7 +38,10 @@ the worker does nothing and the page is exactly as before.
    while open (15 times at most per visit).
 
 States of a request: `queued`, `running`, `ready`, `declined`, `failed`, `capped`, `withdrawn`. A request or job
-stuck for an hour is queued again the next time a learner asks about it.
+stuck for an hour is queued again the next time a learner asks about it. A request or topic that `failed` (a call
+the API rejected, a draft still invalid after the repairs) starts again from the beginning when a learner reports
+the interest an hour or more later; `declined` (not a hobby or job, or refused) stays declined. Error messages from
+the API are stored whole (up to 1500 characters, with anything shaped like a key removed).
 
 ## Spend
 
@@ -63,6 +66,10 @@ stuck for an hour is queued again the next time a learner asks about it.
    Parameter Store). Open `/realopenenglish/anthropic-api-key` → *Edit*. In *Value* paste the key (leave the type
    *SecureString*) → *Save changes*.
 3. It is on within 5 minutes. Nothing else to deploy.
+4. Only if the key is not scoped to a workspace (the API then answers 400 asking for the `anthropic-workspace-id`
+   header, and the owner gets an email saying so): copy the workspace ID (`wrkspc_…`, Claude Console → Settings →
+   Workspaces) into the String parameter `/realopenenglish/anthropic-workspace-id`. The worker sends it as the
+   `anthropic-workspace-id` header through the SDK's default headers; `unset` or no parameter sends nothing.
 
 **Off:** the same parameter → *Edit* → value `unset` → *Save changes*. Within 5 minutes nothing new starts; topics
 already published stay. Deleting the parameter also turns it off. A rejected or revoked key sends the owner one

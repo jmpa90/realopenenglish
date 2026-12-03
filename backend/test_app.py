@@ -332,3 +332,21 @@ class GeneratorNudge(unittest.TestCase):
         self.call("GET", "/api/interest", query={"key": "row:chess"})
         self.assertEqual(self.queue.sent[-1], {"job": "gen-chess"})
         self.assertEqual(len(self.queue.sent), 3)
+
+    def test_a_failed_request_can_be_reported_again_after_an_hour(self):
+        self.call("POST", "/api/interest", {"row": "chess"})
+        self.store.items["req#row:chess"].update(state="failed", updated=int(time.time()) - 60)
+        self.assertEqual(self.call("POST", "/api/interest", {"row": "chess"})[1]["state"], "failed")   # too soon
+        self.store.items["req#row:chess"]["updated"] = int(time.time()) - app.RETRY_AFTER - 5
+        self.assertEqual(self.call("POST", "/api/interest", {"row": "chess"})[1]["state"], "queued")
+        self.assertEqual(self.queue.sent, [{"key": "row:chess"}, {"key": "row:chess"}])
+        self.assertEqual(self.store.items["req#row:chess"]["retries"], 1)
+        # a topic that failed: the request linked to it starts again too
+        self.store.items["req#row:chess"].update(state="running", topic="gen-chess")
+        self.store.put({"pk": "gen#gen-chess", "state": "failed", "updated": int(time.time()) - app.RETRY_AFTER - 5})
+        r = self.call("POST", "/api/interest", {"row": "chess"})[1]
+        self.assertEqual((r["state"], "topic" in self.store.items["req#row:chess"]), ("queued", False))
+        self.assertEqual(len(self.queue.sent), 3)
+        # declined stays declined
+        self.store.items["req#row:chess"].update(state="declined", updated=0)
+        self.assertEqual(self.call("POST", "/api/interest", {"row": "chess"})[1]["state"], "declined")
