@@ -38,11 +38,11 @@ def generic_lesson():
             {"id": "p1", "en": "I like {thing}.", "es": "Me gusta {thing}.", "say": "ai laik {thing}"},
             {"id": "p2", "en": "I {do} {when}.", "es": "{do} {when}.", "say": "ai {do} {when}"},
             {"id": "p3", "en": "I {do} {who}.", "es": "{do} {who}.", "say": "ai {do} {who}"},
-            {"id": "p4", "en": "I'm a big fan.", "es": "Soy muy fanático/a.", "say": "aim a big fan"},
+            {"id": "p4", "en": "I'm a big fan.", "es": "Soy muy fan.", "say": "aim a big fan"},
             {"id": "p5", "en": "I like my free time.", "es": "Me gusta mi tiempo libre.", "say": "ai laik mai fri taim"}],
         "words": [
             {"en": "I like", "es": "me gusta", "say": "ai laik"}, {"en": "I'm", "es": "soy", "say": "aim"},
-            {"en": "a big fan", "es": "muy fanático/a", "say": "a big fan"}, {"en": "my", "es": "mi", "say": "mai"},
+            {"en": "a big fan", "es": "muy fan", "say": "a big fan"}, {"en": "my", "es": "mi", "say": "mai"},
             {"en": "free", "es": "libre", "say": "fri"}, {"en": "time", "es": "tiempo", "say": "taim"}],
         "tip": {"id": "i-like", "title_es": "I like", "text_es": "I like es «me gusta».", "phrases": ["p1"]},
         "sound": {"id": "silent-e", "title_es": "La e final", "text_es": "La e de like no suena.",
@@ -57,7 +57,7 @@ def generic_lesson():
              "answer": "p1", "keywords": ["like"]},
             {"id": "q2", "en": "When do you {do}?", "es": "¿Cuándo {do}?", "say": "uen du iu {do}",
              "answer": "p2", "keywords": ["i"]},
-            {"id": "q3", "en": "Are you a fan?", "es": "¿Eres fanático/a?", "say": "ar iu a fan",
+            {"id": "q3", "en": "Are you a fan?", "es": "¿Eres fan?", "say": "ar iu a fan",
              "answer": "p4", "keywords": ["fan"]}],
     }
 
@@ -65,12 +65,15 @@ def generic_lesson():
 class ValidatorTest(unittest.TestCase):
     maxDiff = None
 
-    def run_copy(self, mutate=None, file=F1, args=(), write=None):
+    def run_copy(self, mutate=None, file=F1, args=(), write=None, remove=()):
         """Copies content/ and tools/ to a temporary folder, applies one change and runs the validator there."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             shutil.copytree(ROOT / "content", tmp / "content")
             shutil.copytree(ROOT / "tools", tmp / "tools", ignore=shutil.ignore_patterns("__pycache__"))
+            for pattern in remove:
+                for gone in (tmp / "content/lessons").glob(pattern):
+                    gone.unlink()
             if mutate:
                 path = tmp / file
                 data = json.loads(path.read_text(encoding="utf-8"))
@@ -189,16 +192,61 @@ class ValidatorTest(unittest.TestCase):
 
     # ----- topics being written, and whole topics -----
     def test_pending_then_complete(self):
-        out = self.accepts()
-        self.assertIn("PENDING content/lessons/formula1-6.json: review[6]: formula1-2 is not written yet", out)
-        self.rejects("sessions [2, 3, 4, 7, 9, 10, 11, 12] are missing", args=["--complete"])
-        self.rejects("topic formula1: sessions", args=["--complete", "formula1"])
-        self.rejects("topic data-science: sessions [2, 3", args=["--complete", "data-science"])
-        self.rejects("no valid lesson of this topic", args=["--complete", "pets"])
+        # Every topic is whole now, so the unfinished topics are made here: Formula 1 with sessions 1, 5, 6 and 8,
+        # data-science with session 1 only, and pets with nothing.
+        gone = [f"formula1-{k}.json" for k in (2, 3, 4, 7, 9, 10, 11, 12)] + ["data-science-[2-9].json",
+                                                                             "data-science-1[0-2].json", "pets-*.json"]
+        out = self.accepts(remove=gone)
+        self.assertRegex(out, r"PENDING content/lessons/formula1-6\.json: review\[\d+\]: formula1-[234] is not written yet")
+        self.rejects("sessions [2, 3, 4, 7, 9, 10, 11, 12] are missing", args=["--complete"], remove=gone)
+        self.rejects("topic formula1: sessions", args=["--complete", "formula1"], remove=gone)
+        self.rejects("topic data-science: sessions [2, 3", args=["--complete", "data-science"], remove=gone)
+        self.rejects("no valid lesson of this topic", args=["--complete", "pets"], remove=gone)
+        self.accepts(args=["--complete"])  # the real content: nothing pending, no session missing
         self.rejects("goes up to session 3", lambda d: d.update(topic="soccer", id="soccer-5"), F5)
         self.rejects("differs from the same slot", lambda d: d["slots"][3].update(ask_es="¿Con quién?"), F8)
         self.rejects("has no phrase", lambda d: d["review"][0].update(phrase="p9"), F8)
         self.rejects("already the sound", lambda d: d["sound"].update(id="silent-e"), F5)
+
+    # ----- rules added when the batches were merged -----
+    def test_both_genders_spanish(self):
+        self.rejects("Spanish with both genders (solo/a)", lambda d: d["slots"][3]["options"][0].update(es="solo/a"))
+        self.rejects("Spanish with both genders (profesor/a)", phrase(0, es="Soy profesor/a."))
+        self.rejects("Spanish with both genders (El/la)", lambda d: d["tip"].update(text_es=d["tip"]["text_es"] + " El/la fan."))
+        self.rejects("Spanish with both genders (amigo/a)", lambda d: d["hunt"][0].update(es="amigo/a"), F5)  # not resolved there
+        self.accepts(lambda d: d["slots"][1]["options"][0].update(es="jefe/a"), F5)  # about the person the learner names
+        # about the learner: in square brackets, anywhere; the page writes it from the learner's own answer
+        self.accepts(phrase(0, es="Me gusta la Fórmula 1 y soy [profesor/a]."))
+        self.accepts(lambda d: d["tip"].update(text_es=d["tip"]["text_es"] + " Estoy [cansado/a]."))
+        self.rejects("Spanish with both genders ([, ])", phrase(0, es="Me gusta [la] Fórmula 1."))
+        p8 = "content/lessons/pets-8.json"  # the learner's feeling must not follow the pet's gender
+        self.rejects("is about the learner", lambda d: d["slots"][1]["options"][0].update(es="preocupado/a"), p8)
+        c2 = "content/lessons/cars-2.json"
+        self.rejects("Spanish with both genders", lambda d: d.pop("agree"), c2)
+        self.rejects("agree: 'ride' must be a choice slot", lambda d: d["slots"][0]["options"][0].pop("g"), c2)
+        self.rejects("agree: 'nothing' must be a choice slot", lambda d: d.update(agree="nothing"), c2)
+
+    def test_review_is_core_only(self):
+        self.rejects("review names core phrases only", lambda d: d["review"][0].update(phrase="p4"), F8)
+
+    def test_small_allowances(self):
+        fam = "content/lessons/family-1.json"  # teaches "I live" and has "live" alone in its sound
+
+        def verb_as_adverb(d):
+            for p in d["phrases"]:
+                p["say"] = p["say"].replace("ai liv ", "ai laiv ")
+        self.rejects("'live' must be respelled liv", verb_as_adverb, fam)
+        self.accepts(lambda d: [w.update(say="laiv") for w in d["sound"]["words"] if w["en"] == "live"], fam)
+        self.accepts(lambda d: d["tip"].update(text_es=d["tip"]["text_es"] + " Se pregunta «Do you like it?»."))
+        self.rejects("opening mark", lambda d: d["tip"].update(text_es=d["tip"]["text_es"] + " Se pregunta así?"))
+
+    def test_note_with_nothing_reached(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import validate_content as v
+        h = json.loads((ROOT / "content/handoff.json").read_text(encoding="utf-8"))
+        text, _ = v.build_handoff(h, "beginner", ["I like tea."], "Ana", "x", {"title": "Yo y mi tema", "ok": 0, "total": 0})
+        self.assertIn("CLASE PASADA: Yo y mi tema.\n", text)
+        self.assertNotIn("0 de 0", text)
 
     # ----- the generic topic and the interest table -----
     def test_generic_topic(self):

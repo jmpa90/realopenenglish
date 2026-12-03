@@ -9,14 +9,14 @@
   "goal_es": "Vas a poder decir en inglés que trabajas con clientes, cuál es tu cargo, dónde trabajas, qué vendes y qué te gusta.",
   "slots": [
     {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu trabajo hoy?", "options": [
-      {"en": "a salesperson", "es": "vendedor/a", "say": "a SEILS-per-son"},
-      {"en": "a cashier", "es": "cajero/a", "say": "a ka-SHIR"},
-      {"en": "a sales rep", "es": "ejecutivo/a de ventas", "say": "a seils rep"},
-      {"en": "a call-center agent", "es": "ejecutivo/a de call center", "say": "a kol-SEN-ter EI-yent"},
-      {"en": "a store manager", "es": "jefe/a de tienda", "say": "a stor MA-ni-yer"},
-      {"en": "a supervisor", "es": "supervisor/a", "say": "a SU-per-vai-ser"},
-      {"en": "a realtor", "es": "corredor/a de propiedades", "say": "a RIIL-ter"},
-      {"en": "a stocker", "es": "reponedor/a", "say": "a STA-ker"}
+      {"en": "a salesperson", "es": "[vendedor/a]", "say": "a SEILS-per-son"},
+      {"en": "a cashier", "es": "[cajero/a]", "say": "a ka-SHIR"},
+      {"en": "a sales rep", "es": "[ejecutivo/a] de ventas", "say": "a seils rep"},
+      {"en": "a call-center agent", "es": "[ejecutivo/a] de call center", "say": "a kol-SEN-ter EI-yent"},
+      {"en": "a store manager", "es": "[jefe/a] de tienda", "say": "a stor MA-ni-yer"},
+      {"en": "a supervisor", "es": "[supervisor/a]", "say": "a SU-per-vai-ser"},
+      {"en": "a realtor", "es": "[corredor/a] de propiedades", "say": "a RIIL-ter"},
+      {"en": "a stocker", "es": "[reponedor/a]", "say": "a STA-ker"}
     ]},
     {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
       {"en": "at a store", "es": "en una tienda", "say": "at a stor"},

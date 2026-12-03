@@ -9,13 +9,13 @@
   "goal_es": "Vas a poder decir en inglés a qué te dedicas, en qué andas, dónde y cuándo trabajas, y que pasas mucho tiempo en la calle.",
   "slots": [
     {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu trabajo hoy?", "options": [
-      {"en": "a driver", "es": "conductor/a", "say": "a DRAI-ver"},
-      {"en": "a truck driver", "es": "camionero/a", "say": "a trak DRAI-ver"},
-      {"en": "a bus driver", "es": "conductor/a de bus", "say": "a bas DRAI-ver"},
+      {"en": "a driver", "es": "[conductor/a]", "say": "a DRAI-ver"},
+      {"en": "a truck driver", "es": "[camionero/a]", "say": "a trak DRAI-ver"},
+      {"en": "a bus driver", "es": "[conductor/a] de bus", "say": "a bas DRAI-ver"},
       {"en": "a taxi driver", "es": "taxista", "say": "a TAK-si DRAI-ver"},
-      {"en": "a rideshare driver", "es": "conductor/a de aplicación", "say": "a RAID-sher DRAI-ver"},
-      {"en": "a delivery driver", "es": "repartidor/a", "say": "a di-LI-ve-ri DRAI-ver"},
-      {"en": "a courier", "es": "mensajero/a", "say": "a KU-ri-er"}
+      {"en": "a rideshare driver", "es": "[conductor/a] de aplicación", "say": "a RAID-sher DRAI-ver"},
+      {"en": "a delivery driver", "es": "[repartidor/a]", "say": "a di-LI-ve-ri DRAI-ver"},
+      {"en": "a courier", "es": "[mensajero/a]", "say": "a KU-ri-er"}
     ]},
     {"id": "vehicle", "type": "choice", "ask_es": "¿En qué andas en tu trabajo?", "options": [
       {"en": "drive a truck", "es": "manejo un camión", "say": "draiv a trak"},

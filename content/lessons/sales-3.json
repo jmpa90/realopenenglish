@@ -13,7 +13,7 @@
       {"en": "make more money", "es": "ganar más", "say": "meik mor MA-ni"},
       {"en": "learn English", "es": "aprender inglés", "say": "lern IN-glish"},
       {"en": "help tourists", "es": "atender turistas", "say": "jelp TU-rists"},
-      {"en": "be a manager", "es": "ser jefe/a", "say": "bi a MA-ni-yer"},
+      {"en": "be a manager", "es": "ser [jefe/a]", "say": "bi a MA-ni-yer"},
       {"en": "open a store", "es": "abrir una tienda", "say": "OU-pen a stor"}
     ]},
     {"id": "offer", "type": "choice", "ask_es": "¿Qué le ofreces más seguido a un cliente?", "options": [

@@ -41,10 +41,10 @@
     {"id": "p2", "en": "I really love {animal}.", "es": "De verdad me encantan {animal}.", "say": "ai RII-li lav {animal}"},
     {"id": "p3", "en": "I like {other} too.", "es": "También me gustan {other}.", "say": "ai laik {other} tu"},
     {"id": "p4", "en": "I really like to play with {petname}.", "es": "Me gusta mucho jugar con {petname}.", "say": "ai RII-li laik tu plei uiz {petname}"},
-    {"id": "p5", "en": "I'm never alone because I have {pet}.", "es": "Nunca estoy solo/a porque tengo {pet}.", "say": "aim NE-ver a-LOUN bi-KOS ai jav {pet}"}
+    {"id": "p5", "en": "I'm never alone because I have {pet}.", "es": "Nunca estoy [solo/a] porque tengo {pet}.", "say": "aim NE-ver a-LOUN bi-KOS ai jav {pet}"}
   ],
   "words": [
-    {"en": "happy", "es": "feliz, contento/a", "say": "JA-pi"},
+    {"en": "happy", "es": "feliz, [contento/a]", "say": "JA-pi"},
     {"en": "because", "es": "porque", "say": "bi-KOS"},
     {"en": "really", "es": "de verdad, mucho", "say": "RII-li", "note_es": "Va antes de la acción: I really love, I really like."},
     {"en": "I like", "es": "me gusta", "say": "ai laik", "note_es": "Like es gustar. Love es más fuerte: encantar, amar."},
@@ -81,7 +81,7 @@
     {"id": "q3", "en": "Do you like other animals too?", "es": "¿También te gustan otros animales?", "say": "du iu laik A-der A-ni-mals tu", "answer": "p3", "keywords": ["like", "too"]}
   ],
   "review": [
-    {"lesson": "pets-2", "phrase": "p5"},
+    {"lesson": "pets-2", "phrase": "p1"},
     {"lesson": "pets-1", "phrase": "p1"},
     {"lesson": "pets-3", "phrase": "p1"}
   ]

@@ -9,14 +9,14 @@
   "goal_es": "Vas a poder decir en inglés cuál es tu oficio, qué haces, dónde trabajas y con quién.",
   "slots": [
     {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu oficio?", "options": [
-      {"en": "a construction worker", "es": "maestro/a de la construcción", "say": "a kon-STRAK-shon UER-ker"},
+      {"en": "a construction worker", "es": "[maestro/a] de la construcción", "say": "a kon-STRAK-shon UER-ker"},
       {"en": "an electrician", "es": "electricista", "say": "an i-lek-TRI-shan"},
       {"en": "a plumber", "es": "gasfíter", "say": "a PLA-mer"},
-      {"en": "a carpenter", "es": "carpintero/a", "say": "a KAR-pen-ter"},
-      {"en": "a welder", "es": "soldador/a", "say": "a UEL-der"},
-      {"en": "a painter", "es": "pintor/a", "say": "a PEIN-ter"},
-      {"en": "a handyman", "es": "maestro/a (hago de todo)", "say": "a JAN-di-man"},
-      {"en": "a miner", "es": "minero/a", "say": "a MAI-ner"}
+      {"en": "a carpenter", "es": "[carpintero/a]", "say": "a KAR-pen-ter"},
+      {"en": "a welder", "es": "[soldador/a]", "say": "a UEL-der"},
+      {"en": "a painter", "es": "[pintor/a]", "say": "a PEIN-ter"},
+      {"en": "a handyman", "es": "[maestro/a] (hago de todo)", "say": "a JAN-di-man"},
+      {"en": "a miner", "es": "[minero/a]", "say": "a MAI-ner"}
     ]},
     {"id": "task", "type": "choice", "ask_es": "¿Qué haces en tu trabajo?", "options": [
       {"en": "build houses", "es": "construyo casas", "say": "bild JAU-sis"},
@@ -44,7 +44,7 @@
       {"en": "with my dad", "es": "con mi papá", "say": "uiz mai dad"},
       {"en": "with my son", "es": "con mi hijo", "say": "uiz mai san"},
       {"en": "with a partner", "es": "con un socio", "say": "uiz a PART-ner"},
-      {"en": "alone", "es": "solo/a", "say": "a-LOUN"}
+      {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"}
     ]}
   ],
   "phrases": [

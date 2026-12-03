@@ -37,7 +37,7 @@
       {"en": "cold", "es": "frío", "say": "kould"}
     ]},
     {"id": "sometimes", "type": "choice", "ask_es": "¿Cómo viajas a veces?", "options": [
-      {"en": "alone", "es": "solo/a", "say": "a-LOUN"},
+      {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"},
       {"en": "for work", "es": "por trabajo", "say": "for uerk"},
       {"en": "by bus", "es": "en bus", "say": "bai bas"},
       {"en": "abroad", "es": "al extranjero", "say": "a-BROD"},
@@ -60,7 +60,7 @@
     {"en": "It's a", "es": "es un, es una", "say": "its a", "note_es": "It's es la forma corta de It is."},
     {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
     {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am."},
-    {"en": "happy", "es": "feliz, contento/a", "say": "JA-pi"},
+    {"en": "happy", "es": "feliz, [contento/a]", "say": "JA-pi"},
     {"en": "when", "es": "cuando", "say": "uen"}
   ],
   "tip": {

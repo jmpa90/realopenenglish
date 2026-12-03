@@ -103,7 +103,13 @@ IRREGULAR_PAST = {"went", "made", "got", "had", "saw", "ate", "bought", "took", 
                   "swam", "rode", "built", "taught", "thought", "brought", "slept", "won", "lost", "broke", "knew",
                   "heard", "kept", "sold", "sat", "stood", "woke", "wore", "flew", "grew", "drew", "threw", "forgot"}
 ED_OK = {"tired", "excited", "interested", "retired", "married", "bored", "relaxed", "worried", "scared", "red",
-         "bed", "need", "feed", "speed", "hundred", "seed", "weed", "indeed", "closed", "fried"}
+         "bed", "need", "feed", "speed", "hundred", "seed", "weed", "indeed", "closed", "fried",
+         # adjectives the authors needed (reported with batches B to F)
+         "stressed", "crowded", "self-employed", "surprised", "confused", "exhausted", "experienced",
+         "talented", "complicated"}
+# A past form that is also a noun ("a saw") is the noun right after one of these.
+NOUN_AFTER = {"a", "an", "the", "my", "your", "our", "this", "that"}
+PAST_NOUNS = {"saw", "left"}
 OWN_PAST_OPENERS = {"i", "it", "we", "my"}
 
 TIPS = {
@@ -240,11 +246,11 @@ def check_say(rep, where, en, say, lexicon, seen):
             rep.add(where, f"respelling '{sv}' (for '{ev}'): {problem}")
             continue
         key = ev.lower()
-        fixed = lexicon.get(key)
+        fixed = lexicon.get(ev if ev.isupper() and ev in lexicon else key)  # "IT" is not "it"
         if fixed is not None:
             allowed = fixed if isinstance(fixed, list) else [fixed]
             if key == "live":  # the verb after its subject or helper ("I live", "to live"); otherwise the adverb
-                allowed = ["liv"] if prev in LIVE_VERB_AFTER else ["laiv"]
+                allowed = ["liv"] if prev in LIVE_VERB_AFTER else ["liv", "laiv"] if len(et) == 1 else ["laiv"]
             if sv not in allowed:
                 rep.add(where, f"'{ev}' must be respelled {' or '.join(allowed)} (the lexicon), found '{sv}'")
         else:
@@ -260,46 +266,58 @@ def check_es(rep, where, text, limit=None):
     if not isinstance(text, str) or not text.strip():
         rep.add(where, "missing Spanish text")
         return
-    if limit and len(text) > limit:
-        rep.add(where, f"{len(text)} characters, the limit is {limit}")
+    shown = re.sub(r"\[([^\[\]/]+/a)\]", r"\1", text)  # the marks of a "[cansado/a]" are not shown
+    if limit and len(shown) > limit:
+        rep.add(where, f"{len(shown)} characters, the limit is {limit}")
     low = text.lower()
     for bad in ES_BANNED:
         hay = low if bad == "futbol" else strip_accents(low)
         if re.search(rf"(?<![a-zñáéíóú]){bad}(?![a-zñáéíóú])", hay):
             hint = "write fútbol with its accent" if bad == "futbol" else "not natural in Chile, or the wrong register"
             rep.add(where, f"Spanish word '{bad}': {hint}")
-    if text.count("?") != text.count("¿") or text.count("!") != text.count("¡"):
+    plain = re.sub(r"«[^«»]*»", "", text)  # a quoted English question has no opening mark
+    if plain.count("?") != plain.count("¿") or plain.count("!") != plain.count("¡"):
         rep.add(where, "Spanish questions and exclamations need the opening mark (¿ ¡)")
     if text != text.strip() or "  " in text:
         rep.add(where, "stray spaces")
 
 
-# Spanish written with both genders ("cansado/a", "el/la"). The learner reads it as it is, so it is refused,
-# except "o/a" where the page resolves it: a lesson about a person the learner names ({pron}, {poss}) and a
-# lesson whose 'agree' slot names the thing described.
-SLASH_RE = re.compile(r"[a-zñáéíóú]+(?:[oa]s?/[ao]s?|\(as?\)|es/as|as/es)(?![a-zñáéíóú])"
-                      r"|(?<![a-zñáéíóú])(?:el|la|un|una|los|las|él|ella)/(?:el|la|un|una|los|las|él|ella)(?![a-zñáéíóú])",
-                      re.IGNORECASE)
-RESOLVED_SLASH_RE = re.compile(r"[a-zñáéíóú]+o/a(?![a-zñáéíóú])", re.IGNORECASE)
+# Spanish written with both genders (section 4.2). The learner never reads a slash, so every such form says whom
+# it is about: "[cansado/a]" in square brackets is the learner (the page writes it from their own answer);
+# a bare "divertido/a" is the person or pet of a lesson with {pron} or {poss}, or the thing chosen in the slot the
+# lesson names in 'agree', and only in slot options, phrases and dialogue questions. Anything else is refused.
+LETTER = "a-zñáéíóú"
+LEARNER_FORM_RE = re.compile(rf"\[[{LETTER}]+/a\]", re.IGNORECASE)
+SLASH_RE = re.compile(rf"[{LETTER}]+(?:/(?:a|o|as|os|es)|\(as?\))(?![{LETTER}])"
+                      rf"|(?<![{LETTER}])(?:el|la|un|una|los|las|él|ella)/(?:el|la|un|una|los|las|él|ella)(?![{LETTER}])"
+                      rf"|[\[\]]", re.IGNORECASE)
+SLASH_OK = {"y/o"}
+RESOLVED_SLASH_RE = re.compile(rf"[{LETTER}]+/a", re.IGNORECASE)  # what the page's genderize() resolves
 
 
-def slash_forms(obj, resolved=False):
-    """Every both-genders form in the texts of a JSON value; with resolved, "o/a" endings are let through."""
+def slash_forms(obj, resolved=False, learner=True):
+    """Every both-genders form the page would not resolve, in the texts of a JSON value.
+
+    learner: "[x/a]" is let through. resolved: bare "x/a" is let through too (a person or 'agree' decides it)."""
     if isinstance(obj, dict):
-        return [f for v in obj.values() for f in slash_forms(v, resolved)]
+        return [f for v in obj.values() for f in slash_forms(v, resolved, learner)]
     if isinstance(obj, list):
-        return [f for v in obj for f in slash_forms(v, resolved)]
+        return [f for v in obj for f in slash_forms(v, resolved, learner)]
     if not isinstance(obj, str):
         return []
-    return [m.group(0) for m in SLASH_RE.finditer(obj) if not (resolved and RESOLVED_SLASH_RE.fullmatch(m.group(0)))]
+    if learner:
+        obj = LEARNER_FORM_RE.sub("", obj)
+    return [m.group(0) for m in SLASH_RE.finditer(obj) if m.group(0).lower() not in SLASH_OK
+            and not (resolved and RESOLVED_SLASH_RE.fullmatch(m.group(0)))]
 
 
-def check_slash(rep, where, obj, resolved=False):
-    found = sorted(set(slash_forms(obj, resolved)))
+def check_slash(rep, where, obj, resolved=False, learner=True):
+    found = sorted(set(slash_forms(obj, resolved, learner)))
     if found:
-        rep.add(where, f"Spanish with both genders ({', '.join(found)}): the learner would read the slash. Reword "
-                       f"without gender (\"por mi cuenta\", \"tenía nervios\", \"soy fan\")"
-                       + ("" if resolved else "; \"o/a\" is kept only in a lesson with {pron} or {poss}, or with 'agree'"))
+        rep.add(where, f"Spanish with both genders ({', '.join(found)}) that the page cannot resolve. About the learner, "
+                       f"write it in square brackets: \"[cansado/a]\". About someone else, the lesson needs "
+                       f"{{pron}} or {{poss}} (or 'agree' for a thing) and the form goes in a slot option, a phrase or "
+                       f"a question; otherwise reword it (\"un amigo o una amiga\")")
 
 
 # ---------- Catalogue and interests ----------
@@ -431,7 +449,7 @@ def check_interests(rep, data, owner, lexicon, seen):
             for f in fields - {"en", "say"}:
                 check_es(rep, f"{w}.{part}.{f}", v[f], OPTION_ES_CHARS)
             check_say(rep, f"{w}.{part}", v["en"], v["say"], lexicon, seen)
-    check_slash(rep, where, rows)
+    check_slash(rep, where, rows, learner=False)  # the interest table is not written per learner
     for i, test in enumerate(data.get("tests", [])):
         got = match_interests(test["text"], data)
         if set(got) != set(test["expect"]):
@@ -678,7 +696,7 @@ def stems(tok):
 
 
 def check_words_allowed(rep, where, tokens, n, heard=False):
-    for tok in tokens:
+    for i, tok in enumerate(tokens):
         if heard and HEARD_EARLY.get(tok, 99) <= n:
             continue
         if tok in NEVER:
@@ -688,7 +706,8 @@ def check_words_allowed(rep, where, tokens, n, heard=False):
             rep.add(where, f"'{tok}' is not allowed ({hint}; section 4.4)")
         elif ALLOWED_FROM.get(tok, 1) > n:
             rep.add(where, f"'{tok}' is allowed from session {ALLOWED_FROM[tok]}, this is session {n} (section 4.4)")
-        elif is_past_verb(tok) and n < PAST_VERBS_FROM:
+        elif is_past_verb(tok) and n < PAST_VERBS_FROM and not (
+                tok in PAST_NOUNS and i and tokens[i - 1] in NOUN_AFTER):
             rep.add(where, f"'{tok}' looks like a past tense; past verbs start at session {PAST_VERBS_FROM} "
                            f"(if it is an adjective, report it so it is added to ED_OK)")
 
@@ -800,7 +819,22 @@ def check_lesson(rep, path, lesson, ctx):
                 not isinstance(o, dict) or o.get("g") not in ("m", "f") for o in target.get("options") or []):
             rep.add(where, f"agree: {agree!r} must be a choice slot of this lesson, without 'other', whose every "
                            f"option says its gender (\"g\": \"m\" or \"f\")")
-    check_slash(rep, where, lesson, resolved=person or agree is not None)
+    shown = {k: lesson.get(k) for k in ("slots", "phrases", "dialogue")}  # where the page resolves a bare "o/a"
+    check_slash(rep, where, shown, resolved=person or agree is not None)
+    check_slash(rep, where, {k: v for k, v in lesson.items() if k not in shown})
+    if person and isinstance(lesson.get("phrases"), list) and isinstance(lesson.get("slots"), list):
+        # A sentence that opens with "I" and names nobody is about the learner: a bare form there, or in the
+        # options it shows, would be written with the gender of the person or pet.
+        for p in lesson["phrases"]:
+            en, es = str(p.get("en", "")), str(p.get("es", ""))
+            if not re.match(r"I\b|I'm\b", en) or re.search(r"\{(pron|poss)\}", en):
+                continue
+            own = [s for s in lesson["slots"] if isinstance(s, dict) and f"{{{s.get('id')}}}" in es and s.get("type") == "choice"]
+            bare = slash_forms(es, learner=True) + slash_forms([o.get("es") for s in own for o in s.get("options") or []
+                                                               if isinstance(o, dict)], learner=True)
+            if bare:
+                rep.add(where, f"{p.get('id')} ({en!r}) is about the learner, but {sorted(set(bare))} would follow the "
+                               f"person or pet of this lesson: write \"[x/a]\"")
 
     # Slots
     slots = {}
@@ -1378,8 +1412,8 @@ def load_lexicon(rep):
                 problem = say_token_problem(form) if isinstance(form, str) else "must be text"
                 if problem:
                     rep.add(where, f"'{word}' -> '{form}': {problem}")
-            if word != word.lower() or " " in word:
-                rep.add(where, f"'{word}' must be one lower-case word")
+            if (word != word.lower() and not word.isupper()) or " " in word:
+                rep.add(where, f"'{word}' must be one lower-case word (or all capitals, for an abbreviation like IT)")
             if word in lexicon and lexicon[word] != value:
                 rep.add(where, f"'{word}' is {value!r} here and {lexicon[word]!r} in {origin[word]}; "
                                f"the shared lexicon wins, and two batches must agree")

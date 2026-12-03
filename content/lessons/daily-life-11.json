@@ -23,7 +23,7 @@
       {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
       {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
       {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
-      {"en": "alone", "es": "solo/a", "say": "a-LOUN"},
+      {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"},
       {"en": "at work", "es": "en el trabajo", "say": "at uerk"}
     ]},
     {"id": "person", "type": "name", "ask_es": "¿Con quién hablas todos los días?", "placeholder_es": "Escribe su nombre", "max": 20},
@@ -84,7 +84,7 @@
   ],
   "review": [
     {"lesson": "daily-life-10", "phrase": "p3"},
-    {"lesson": "daily-life-9", "phrase": "p4"},
-    {"lesson": "daily-life-8", "phrase": "p4"}
+    {"lesson": "daily-life-9", "phrase": "p1"},
+    {"lesson": "daily-life-8", "phrase": "p1"}
   ]
 }

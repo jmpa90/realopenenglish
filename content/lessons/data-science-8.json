@@ -9,12 +9,12 @@
   "goal_es": "Vas a poder contar cómo estuvo tu semana de trabajo, cómo estuviste tú y cómo fue tu última reunión, y preguntarle a alguien por su semana.",
   "slots": [
     {"id": "feel", "type": "choice", "ask_es": "¿Cómo estuviste la semana pasada?", "options": [
-      {"en": "busy", "es": "ocupado/a", "say": "BI-si"},
-      {"en": "tired", "es": "cansado/a", "say": "TAI-erd"},
-      {"en": "happy", "es": "contento/a", "say": "JA-pi"},
-      {"en": "relaxed", "es": "relajado/a", "say": "ri-LAKST"},
-      {"en": "worried", "es": "preocupado/a", "say": "UER-id"},
-      {"en": "sick", "es": "enfermo/a", "say": "sik"},
+      {"en": "busy", "es": "[ocupado/a]", "say": "BI-si"},
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"},
+      {"en": "happy", "es": "[contento/a]", "say": "JA-pi"},
+      {"en": "relaxed", "es": "[relajado/a]", "say": "ri-LAKST"},
+      {"en": "worried", "es": "[preocupado/a]", "say": "UER-id"},
+      {"en": "sick", "es": "[enfermo/a]", "say": "sik"},
       {"en": "on vacation", "es": "de vacaciones", "say": "on vei-KEI-shon"}
     ]},
     {"id": "week", "type": "choice", "ask_es": "¿Cómo fue tu semana de trabajo?", "options": [

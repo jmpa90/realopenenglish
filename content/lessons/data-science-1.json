@@ -9,12 +9,12 @@
   "goal_es": "Vas a poder decir en inglés a qué te dedicas, qué herramienta usas, qué haces cada semana y qué te gusta.",
   "slots": [
     {"id": "role", "type": "choice", "ask_es": "¿Cuál te describe mejor hoy?", "options": [
-      {"en": "a data scientist", "es": "científico/a de datos", "say": "a DEI-ta SAI-en-tist"},
+      {"en": "a data scientist", "es": "[científico/a] de datos", "say": "a DEI-ta SAI-en-tist"},
       {"en": "a data analyst", "es": "analista de datos", "say": "a DEI-ta A-na-list"},
-      {"en": "a data engineer", "es": "ingeniero/a de datos", "say": "a DEI-ta en-yi-NIR"},
-      {"en": "an ML engineer", "es": "ingeniero/a de machine learning", "say": "an em-EL en-yi-NIR"},
+      {"en": "a data engineer", "es": "[ingeniero/a] de datos", "say": "a DEI-ta en-yi-NIR"},
+      {"en": "an ML engineer", "es": "[ingeniero/a] de machine learning", "say": "an em-EL en-yi-NIR"},
       {"en": "a BI analyst", "es": "analista de BI", "say": "a bi-AI A-na-list"},
-      {"en": "a statistician", "es": "estadístico/a", "say": "a sta-tis-TI-shan"},
+      {"en": "a statistician", "es": "[estadístico/a]", "say": "a sta-tis-TI-shan"},
       {"en": "a student", "es": "estudiante", "say": "a STU-dent"}
     ]},
     {"id": "tool", "type": "choice", "ask_es": "¿Qué herramienta usas más?", "other": true, "options": [

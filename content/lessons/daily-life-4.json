@@ -23,11 +23,11 @@
       {"en": "my home", "es": "es mi hogar", "say": "mai joum"}
     ]},
     {"id": "am", "type": "choice", "ask_es": "¿Cómo estás tú en la mañana?", "options": [
-      {"en": "busy", "es": "ocupado/a", "say": "BI-si"},
-      {"en": "tired", "es": "cansado/a", "say": "TAI-erd"},
-      {"en": "happy", "es": "contento/a", "say": "JA-pi"},
-      {"en": "quiet", "es": "callado/a", "say": "KUAI-et"},
-      {"en": "slow", "es": "lento/a", "say": "slou"}
+      {"en": "busy", "es": "[ocupado/a]", "say": "BI-si"},
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"},
+      {"en": "happy", "es": "[contento/a]", "say": "JA-pi"},
+      {"en": "quiet", "es": "[callado/a]", "say": "KUAI-et"},
+      {"en": "slow", "es": "[lento/a]", "say": "slou"}
     ]},
     {"id": "word", "type": "name", "ask_es": "¿Qué palabra te gustaría saber decir en inglés?", "placeholder_es": "Una palabra en español", "max": 16}
   ],

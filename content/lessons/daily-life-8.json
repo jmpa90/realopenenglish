@@ -25,12 +25,12 @@
       {"en": "normal", "es": "normal", "say": "NOR-mal"}
     ]},
     {"id": "feel", "type": "choice", "ask_es": "¿Cómo estabas tú?", "options": [
-      {"en": "tired", "es": "cansado/a", "say": "TAI-erd"},
-      {"en": "happy", "es": "contento/a", "say": "JA-pi"},
-      {"en": "relaxed", "es": "relajado/a", "say": "ri-LAKST"},
-      {"en": "bored", "es": "aburrido/a", "say": "bord"},
-      {"en": "sick", "es": "enfermo/a", "say": "sik"},
-      {"en": "worried", "es": "preocupado/a", "say": "UER-id"}
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"},
+      {"en": "happy", "es": "[contento/a]", "say": "JA-pi"},
+      {"en": "relaxed", "es": "[relajado/a]", "say": "ri-LAKST"},
+      {"en": "bored", "es": "[aburrido/a]", "say": "bord"},
+      {"en": "sick", "es": "[enfermo/a]", "say": "sik"},
+      {"en": "worried", "es": "[preocupado/a]", "say": "UER-id"}
     ]},
     {"id": "wkq", "type": "choice", "ask_es": "¿Cómo estuvo tu último fin de semana?", "options": [
       {"en": "great", "es": "muy bueno", "say": "greit"},

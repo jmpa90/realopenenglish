@@ -70,7 +70,7 @@
     {"id": "q3", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p3", "keywords": ["want"]}
   ],
   "review": [
-    {"lesson": "family-1", "phrase": "p5"},
+    {"lesson": "family-1", "phrase": "p1"},
     {"lesson": "family-2", "phrase": "p1"},
     {"lesson": "family-1", "phrase": "p3"}
   ]

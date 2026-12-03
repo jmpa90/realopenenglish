@@ -54,7 +54,7 @@
     {"en": "I don't", "es": "no (hago algo)", "say": "ai dount", "note_es": "Va antes de la acción: I don't read."},
     {"en": "it's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de it is. Aquí habla de tu libro favorito."},
     {"en": "always", "es": "siempre", "say": "OL-ueis"},
-    {"en": "I'm never bored", "es": "nunca me aburro", "say": "aim NE-ver bord", "note_es": "I'm es «estoy», never es «nunca» y bored viene de «aburrirse»."},
+    {"en": "I'm never bored", "es": "nunca me aburro", "say": "aim NE-ver bord", "note_es": "I'm es «estoy», never es «nunca» y bored es «[aburrido/a]»."},
     {"en": "with", "es": "con", "say": "uiz"},
     {"en": "a good", "es": "un buen, una buena", "say": "a gud"}
   ],

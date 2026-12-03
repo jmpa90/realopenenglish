@@ -16,11 +16,11 @@
       {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
     ]},
     {"id": "state", "type": "choice", "ask_es": "¿Cómo estás siempre en tu trabajo?", "options": [
-      {"en": "busy", "es": "ocupado/a", "say": "BI-si"},
-      {"en": "tired", "es": "cansado/a", "say": "TAI-erd"},
+      {"en": "busy", "es": "[ocupado/a]", "say": "BI-si"},
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"},
       {"en": "on my feet", "es": "de pie", "say": "on mai fiit"},
-      {"en": "in a hurry", "es": "apurado/a", "say": "in a JE-ri"},
-      {"en": "calm", "es": "tranquilo/a", "say": "kam"}
+      {"en": "in a hurry", "es": "[apurado/a]", "say": "in a JE-ri"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"}
     ]},
     {"id": "feel", "type": "choice", "ask_es": "¿Cómo es tu trabajo?", "options": [
       {"en": "hard", "es": "difícil", "say": "jard"},
