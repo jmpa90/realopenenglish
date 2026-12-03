@@ -68,3 +68,7 @@ after the answer, end of class, tutor offer, hand-off, home, "Más opciones", "S
 404, privacy, terms) at iPhone 13, Pixel 7, iPad, 1366×768 and 320 px with 200 % text: every text at least 4.5:1
 (3:1 large), every control's border or fill at least 3:1 against its surface, a 3 px focus ring on the first control
 reached with Tab, no horizontal overflow. `tests/live_check.js` passes locally and live.
+
+Landing transfer size (iPhone 13 and 1366×768, cache off, live): **110.3 KiB before, 165.7 KiB after**; the
+difference is the three font files (54 KiB). Live check after the deploy of `17d396a`, with `EDGE404=1`: sections 1
+to 20 pass, no console error and no failed request.
