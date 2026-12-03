@@ -1,8 +1,11 @@
 # Open decisions for the owner
 
 Status: 3 Dec 2026. Every decision that is the owner's, with options, a recommended default, and what waits on
-it. The recommended option is listed first. When one is answered it moves to `docs/decisions/` and leaves this
-list (methodology, section 10).
+it. The recommended option is listed first. When one is answered it goes into the decisions log
+(`docs/decisions.md`) and leaves this list (methodology, section 10).
+
+The content plan (`docs/content-plan.md`) keeps its own short list of teaching decisions and real tests. They
+are not repeated here; D15 points at them.
 
 "Default after 48 h" says whether the recommended option may be applied if he does not answer. "Waits" means it
 never is: it involves money, data, the shared AWS account, opening access, or learners' privacy.
@@ -34,7 +37,7 @@ These five unblock the foundation phase. Ready to send, in Spanish, as one batch
 | D4 | Staging and previews | Create both | Phase 1 | Waits (new infrastructure in the shared account) |
 | D5 | How production deploys are released | Automatic after staging passes, except lines marked for the owner | Phase 1 | Yes |
 | D6 | How learners sign in | Google plus personal invitation links | Phase 3 | Waits |
-| D7 | Public name and domain | From `docs/naming`; decide before phase 6 | Phase 6 (earlier is better) | Waits |
+| D7 | Public name and domain | Working name chosen ("Ya Entendí", `yaentendi.cl`); registering it is still open | Phase 6 (earlier is better) | Waits |
 | D8 | CloudFront pricing | Stay on pay-as-you-go | Phase 6 | Yes (no change) |
 | D9 | What is measured | A short list of first-party events; no third parties | Phase 3 | Waits |
 | D10 | Data model and who sees learners' records | New table by record; the owner sees a learner's content only with that learner's yes | Phase 3 | Waits |
@@ -42,12 +45,12 @@ These five unblock the foundation phase. Ready to send, in Spanish, as one batch
 | D12 | Paying for device testing | No; use the learners' phones and the diagnostic page | End of phase 1 | Yes (no spend) |
 | D13 | Voice of replies to the learner's issues | Signed as the project's assistant; close after seven quiet days | Phase 0 | Yes |
 | D14 | Which phones and browsers must work | The learners' own, once known | Phase 0 | A fact to supply |
-| D15 | Human reading of lessons and open pedagogy points | Owner reads one lesson per topic for the first topics | Phase 4; pedagogy at phase 2's gate | Yes for the reading; pedagogy waits |
+| D15 | Human reading of lessons; the content plan's open points | Owner reads one lesson per topic for the first topics; accept the plan's defaults | Phase 4; the plan's tests in phase 2 | Yes |
 | D16 | Privacy and legal position | Adults only; plain privacy page; no recordings off the phone; lawyer before that changes | Phase 3 | Waits |
 | D17 | Delay before a default applies | 48 hours | Phase 0 | Yes |
 | D18 | The proof of concept during the build | Keep it live, fixes only, until cutover at the end of phase 2 | Phase 0 | Yes |
 | D19 | When to start the ChatGPT plugin | After its study reports and after phase 2 | Phase 5's gate | Waits |
-| D20 | Scope and audience of the first release | Family and friends by invitation; about eight topics | Phase 4 | Waits |
+| D20 | Scope and audience of the first release | Family and friends by invitation; only reviewed topics live | Phase 4 | Waits |
 | D21 | Alarms and cost alert | E-mail alarms and an alert at US$5 a month | Phase 6 | Waits (needs his address) |
 
 ## The decisions
@@ -110,11 +113,15 @@ These five unblock the foundation phase. Ready to send, in Spanish, as one batch
   outcome for the older learner.
 
 ### D7. Public name and domain
-- **Options:** from the naming work on `docs/naming`. "Tu Inglés" is a placeholder.
-- **Recommended:** decide before phase 6; earlier saves rework, because the name appears in the Google
-  consent screen, the sign-in redirect address, the installed app's name and icon, and the privacy page.
-- **Blocks:** phase 6; the Google client's final settings.
-- **Cost:** a yearly domain fee, plus about US$0.50 a month for DNS on pay-as-you-go.
+- **Status:** partly decided on 3 Dec 2026: working name "Ya Entendí" with `yaentendi.cl`, not final, nothing
+  registered (`docs/decisions.md`).
+- **Still open:** whether and when to register the domain, where, and when the name becomes final.
+- **Recommended:** register before sign-in is switched on (phase 3), not at phase 6: the name appears in the
+  Google consent screen, the sign-in redirect address, the installed app's name and icon, the privacy page
+  and the plugin's listing, and each is rework if it changes later.
+- **Blocks:** the Google client's final settings; phase 6.
+- **Cost:** the yearly fee for a `.cl` domain (not looked up), plus about US$0.50 a month for DNS on
+  pay-as-you-go.
 
 ### D8. CloudFront pricing
 - **Options:** (a) stay on pay-as-you-go (free allowance of 1 TB and 10 million requests a month); (b) move
@@ -139,8 +146,8 @@ These five unblock the foundation phase. Ready to send, in Spanish, as one batch
 - **Options, visibility:** (a) the owner sees technical events for everyone, and a learner's own content
   (phrases, notes, moments) only if that learner has switched sharing on; (b) the owner sees everything;
   (c) the owner sees nothing personal.
-- **Recommended:** (a) and (a). Records can be analysed and merged across devices; and the learners paper's
-  point stands: her progress is hers unless she shares it.
+- **Recommended:** (a) and (a). Records can be analysed and merged across devices. The content plan already
+  takes the same line on visibility: sharing is the learner's switch, off by default.
 - **Blocks:** phase 3. Creating a table is new infrastructure; removing the old one is deletion.
 
 ### D11. Where the English voice comes from
@@ -176,9 +183,11 @@ These five unblock the foundation phase. Ready to send, in Spanish, as one batch
 - **Options, reading:** (a) the owner reads one lesson per topic on the preview for the first topics, then
   says when to stop; (b) he reads everything; (c) agents only.
 - **Recommended:** (a).
-- **Pedagogy:** the content spec marks several numbers "unsure" (five phrases, three lessons per topic,
-  typing a name, when the hand-off appears) and the debate papers disagree on some. Recommended: decide them
-  at phase 2's gate, after watching both learners do lesson 1, not before.
+- **Teaching:** the content plan settles the debate papers and leaves four decisions to the owner (which
+  topics get twelve sessions, whether he asks the learners to share progress, whether a recording may ever
+  leave the phone, what to do if ChatGPT's voice disobeys) and eight assumptions that only a real test can
+  settle. Recommended: accept the plan's defaults now, run its tests in phase 2, and revisit after watching
+  both learners.
 - **Blocks:** phase 4's rhythm; nothing in phase 1.
 
 ### D16. Privacy and legal position
@@ -209,9 +218,10 @@ These five unblock the foundation phase. Ready to send, in Spanish, as one batch
 
 ### D20. Scope and audience of the first release
 - **Options, audience:** (a) family and friends by invitation; (b) open to anyone with the address.
-- **Options, content:** (a) the learners' topics, `daily-life` and about five more, three lessons each;
-  (b) all 25 topics; (c) only the learners' topics.
-- **Recommended:** (a) and (a).
+- **Options, content:** (a) only topics whose lessons passed both language reviews are live, starting with
+  the four twelve-session topics and the learners' own; the rest show as "pronto"; (b) everything written is
+  live; (c) only the learners' topics.
+- **Recommended:** (a) and (a). 114 lessons are being written tonight; written is not reviewed.
 - **Blocks:** phase 4's exit; phase 6.
 
 ### D21. Alarms and cost alert

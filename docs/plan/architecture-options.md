@@ -10,13 +10,14 @@ for the interactive parts, all logic in framework-free TypeScript, on the AWS se
 
 ## 1. What this product actually needs
 
-Taken from the README, `docs/north-star.md`, `docs/content-spec.md` and the three debate papers.
+Taken from the README, `docs/north-star.md`, `docs/content-spec.md`, the three debate papers and the content
+plan that settles them (`docs/content-plan.md`, in the main checkout tonight, not yet committed).
 
 | Need | What it means for the architecture |
 |---|---|
 | Phone first, one learner about 60 | Small pages that work on a mid-range phone and a poor connection; one action per screen; the browser's back button must do the obvious thing |
 | Spanish interface, English only in the phrases | One interface language, but two languages on every lesson screen, each marked so that screen readers, the browser's voices and Chrome's translate offer treat them correctly |
-| Lessons written ahead of time, in bulk | Content is data: today 2 lesson files, planned 25 topics of 3 lessons, possibly 12 per topic. It must be validated at build time and loaded on demand, never bundled into one page |
+| Lessons written ahead of time, in bulk | Content is data: 2 lesson files on `main` today; the content plan sets 114 for the first round (twelve sessions for four topics, three for 21 more and a generic one) plus a table of interests. It must be validated at build time and loaded on demand, never bundled into one page |
 | Speaking and listening | The browser's speech synthesis and recognition, which differ by phone and browser and can be absent. They must sit behind an interface with a fallback, and never block a lesson |
 | Tolerates a bad connection | A lesson that was opened once can be finished without signal, and nothing the learner did is lost |
 | No AI on the site | The lesson is personalised in the browser from fixed options. The logic for that must run on the phone |
