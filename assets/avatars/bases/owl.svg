@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Owl</title>
+<defs>
+<clipPath id="owl-head">
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+</clipPath>
+<clipPath id="owl-body">
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+</clipPath>
+</defs>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<!-- behind the head: ears, whiskers -->
+<path d="M62 92L50 44Q50 36 58 40L102 60Z" fill="#7d5239"/>
+<g transform="matrix(-1 0 0 1 240 0)">
+<path d="M62 92L50 44Q50 36 58 40L102 60Z" fill="#7d5239"/>
+</g>
+<!-- body -->
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z" fill="#a87453" stroke="none"/>
+<g clip-path="url(#owl-body)">
+<ellipse cx="120" cy="244" rx="40" ry="56" fill="#f6e7cf" stroke="none"/>
+<path d="M104 206q5 6 10 0M126 206q5 6 10 0M115 222q5 6 10 0M96 224q4 5 8 0M136 224q4 5 8 0" stroke="#a87453" stroke-width="3"/>
+</g>
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+<!-- head -->
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z" fill="#a87453" stroke="none"/>
+<g clip-path="url(#owl-head)">
+<circle cx="94" cy="110" r="31" fill="#f6e7cf" stroke="none"/>
+<circle cx="146" cy="110" r="31" fill="#f6e7cf" stroke="none"/>
+<path d="M84 60L120 96L156 60Z" fill="#7d5239" stroke="none"/>
+</g>
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+<!-- face -->
+<ellipse cx="96" cy="108" rx="10" ry="11" fill="#ffc94d" stroke-width="3"/>
+<ellipse cx="96" cy="108" rx="6" ry="8" fill="#17203a" stroke="none"/>
+<circle cx="93" cy="104" r="2" fill="#fff" stroke="none"/>
+<ellipse cx="144" cy="108" rx="10" ry="11" fill="#ffc94d" stroke-width="3"/>
+<ellipse cx="144" cy="108" rx="6" ry="8" fill="#17203a" stroke="none"/>
+<circle cx="141" cy="104" r="2" fill="#fff" stroke="none"/>
+<path d="M111 121H129Q127 136 120 140Q113 136 111 121Z" fill="#f3a556" stroke-width="3"/>
+</g>
+</svg>

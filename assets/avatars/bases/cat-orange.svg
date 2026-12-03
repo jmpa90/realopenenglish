@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<title>Orange tabby cat</title>
+<defs>
+<clipPath id="cat-orange-head">
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+</clipPath>
+<clipPath id="cat-orange-body">
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+</clipPath>
+</defs>
+<g fill="none" stroke="#17203a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<!-- behind the head: ears, whiskers -->
+<path d="M62 126L37 120M62 137L39 141" stroke-width="3"/>
+<g transform="matrix(-1 0 0 1 240 0)">
+<path d="M62 126L37 120M62 137L39 141" stroke-width="3"/>
+</g>
+<path d="M56 100L51 36Q50 27 58 31L110 58Z" fill="#f3a556"/>
+<path d="M63 86L60 46L90 62Z" fill="#f7b7a8" stroke="none"/>
+<g transform="matrix(-1 0 0 1 240 0)">
+<path d="M56 100L51 36Q50 27 58 31L110 58Z" fill="#f3a556"/>
+<path d="M63 86L60 46L90 62Z" fill="#f7b7a8" stroke="none"/>
+</g>
+<!-- body -->
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z" fill="#f3a556" stroke="none"/>
+<g clip-path="url(#cat-orange-body)">
+<ellipse cx="120" cy="244" rx="34" ry="46" fill="#fff1dc" stroke="none"/>
+<path d="M52 214l15 4M49 232l15 3" stroke="#d87f35" stroke-width="7"/>
+<g transform="matrix(-1 0 0 1 240 0)">
+<path d="M52 214l15 4M49 232l15 3" stroke="#d87f35" stroke-width="7"/>
+</g>
+</g>
+<path d="M46 244C48 196 78 150 120 150C162 150 192 196 194 244Z"/>
+<!-- head -->
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z" fill="#f3a556" stroke="none"/>
+<g clip-path="url(#cat-orange-head)">
+<path d="M120 48v22M103 52l3 17M137 52l-3 17" stroke="#d87f35" stroke-width="7"/>
+<path d="M50 106l17 3M51 123l16-1" stroke="#d87f35" stroke-width="7"/>
+<g transform="matrix(-1 0 0 1 240 0)">
+<path d="M50 106l17 3M51 123l16-1" stroke="#d87f35" stroke-width="7"/>
+</g>
+</g>
+<path d="M120 50C160 50 188 76 188 110C188 146 158 168 120 168C82 168 52 146 52 110C52 76 80 50 120 50Z"/>
+<!-- face -->
+<ellipse cx="120" cy="137" rx="25" ry="17" fill="#fff1dc" stroke="none"/>
+<ellipse cx="96" cy="108" rx="10" ry="11" fill="#8fca7a" stroke-width="3"/>
+<ellipse cx="96" cy="108" rx="4" ry="8" fill="#17203a" stroke="none"/>
+<circle cx="93" cy="104" r="2" fill="#fff" stroke="none"/>
+<ellipse cx="144" cy="108" rx="10" ry="11" fill="#8fca7a" stroke-width="3"/>
+<ellipse cx="144" cy="108" rx="4" ry="8" fill="#17203a" stroke="none"/>
+<circle cx="141" cy="104" r="2" fill="#fff" stroke="none"/>
+<path d="M113 124Q120 121 127 124Q125 131 120 132Q115 131 113 124Z" fill="#f08a80" stroke-width="3"/>
+<path d="M120 132v5M120 137q-6 7-13 2M120 137q6 7 13 2" stroke-width="3"/>
+</g>
+</svg>
