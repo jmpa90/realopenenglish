@@ -1,0 +1,315 @@
+{
+  "format": 2,
+  "id": "family-50",
+  "topic": "family",
+  "lesson": 50,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi familia de antes",
+  "goal_es": "Vas a poder contar dónde vivías de niño o niña, quién era tu ejemplo y cómo es tu vida ahora. Y preguntarle a otra persona dónde vivía.",
+  "slots": [
+    {
+      "id": "younglived",
+      "type": "choice",
+      "ask_es": "Cuando eras chico o chica, ¿dónde vivían?",
+      "options": [
+        {
+          "en": "the city",
+          "es": "la ciudad",
+          "say": "de SI-ti"
+        },
+        {
+          "en": "the country",
+          "es": "el campo",
+          "say": "de KAN-tri"
+        },
+        {
+          "en": "the south",
+          "es": "el sur",
+          "say": "de sauz"
+        },
+        {
+          "en": "the north",
+          "es": "el norte",
+          "say": "de norz"
+        },
+        {
+          "en": "the coast",
+          "es": "la costa",
+          "say": "de koust"
+        },
+        {
+          "en": "a town",
+          "es": "un pueblo",
+          "say": "a taun"
+        },
+        {
+          "en": "another country",
+          "es": "otro país",
+          "say": "a-NA-der KAN-tri"
+        }
+      ]
+    },
+    {
+      "id": "youngrel",
+      "type": "choice",
+      "ask_es": "De niño o niña, ¿quién era tu ejemplo?",
+      "options": [
+        {
+          "en": "mom",
+          "es": "mamá",
+          "say": "mam"
+        },
+        {
+          "en": "dad",
+          "es": "papá",
+          "say": "dad"
+        },
+        {
+          "en": "grandma",
+          "es": "abuela",
+          "say": "GRAN-ma"
+        },
+        {
+          "en": "grandpa",
+          "es": "abuelo",
+          "say": "GRAN-pa"
+        },
+        {
+          "en": "aunt",
+          "es": "tía",
+          "say": "ant"
+        },
+        {
+          "en": "uncle",
+          "es": "tío",
+          "say": "AN-kol"
+        },
+        {
+          "en": "big sister",
+          "es": "hermana mayor",
+          "say": "big SIS-ter"
+        },
+        {
+          "en": "big brother",
+          "es": "hermano mayor",
+          "say": "big BRA-der"
+        }
+      ]
+    },
+    {
+      "id": "nowfam",
+      "type": "choice",
+      "ask_es": "¿Y ahora? Elige lo que más se parece a tu vida.",
+      "options": [
+        {
+          "en": "have grandkids",
+          "es": "tengo nietos",
+          "say": "jav GRAND-kids"
+        },
+        {
+          "en": "have kids",
+          "es": "tengo hijos",
+          "say": "jav kids"
+        },
+        {
+          "en": "have a partner",
+          "es": "tengo pareja",
+          "say": "jav a PART-ner"
+        },
+        {
+          "en": "work a lot",
+          "es": "trabajo mucho",
+          "say": "uerk a lat"
+        },
+        {
+          "en": "rest more",
+          "es": "descanso más",
+          "say": "rest mor"
+        },
+        {
+          "en": "love my life",
+          "es": "amo mi vida",
+          "say": "lav mai laif"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "When I was young, we lived in {younglived}.",
+      "es": "Cuando era [chico/a], vivíamos en {younglived}.",
+      "say": "uen ai uas iang ui livd in {younglived}"
+    },
+    {
+      "id": "p2",
+      "en": "My {youngrel} was my hero.",
+      "es": "Mi {youngrel} era mi ejemplo.",
+      "say": "mai {youngrel} uas mai JI-rou"
+    },
+    {
+      "id": "p3",
+      "en": "Now I {nowfam}.",
+      "es": "Ahora {nowfam}.",
+      "say": "nau ai {nowfam}"
+    },
+    {
+      "id": "p4",
+      "en": "Where did you live when you were young?",
+      "es": "¿Dónde vivías cuando eras [chico/a]?",
+      "say": "uer did iu liv uen iu uer iang",
+      "reply": {
+        "en": "In the south.",
+        "es": "En el sur.",
+        "say": "in de sauz"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "It was a different life.",
+      "es": "Era otra vida.",
+      "say": "it uas a DI-frent laif"
+    }
+  ],
+  "words": [
+    {
+      "en": "young",
+      "es": "[chico/a], joven",
+      "say": "iang",
+      "note_es": "When I was young abre una historia: «cuando era [chico/a]»."
+    },
+    {
+      "en": "lived",
+      "es": "vivíamos, vivía",
+      "say": "livd",
+      "note_es": "Es el pasado de live."
+    },
+    {
+      "en": "hero",
+      "es": "ejemplo, héroe",
+      "say": "JI-rou"
+    },
+    {
+      "en": "different",
+      "es": "distinto",
+      "say": "DI-frent"
+    },
+    {
+      "en": "life",
+      "es": "vida",
+      "say": "laif"
+    }
+  ],
+  "tip": {
+    "id": "when-i-was",
+    "title_es": "Para contar tu historia",
+    "scene_es": "Cuentas dónde vivías de niño o niña.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "When I was"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«When I was young» abre la historia, como «cuando era [chico/a]». Después va lo que pasaba: «we lived»."
+  },
+  "hunt": [
+    {
+      "en": "When I was",
+      "es": "cuando era",
+      "say": "uen ai uas"
+    },
+    {
+      "en": "lived",
+      "es": "vivíamos",
+      "say": "livd"
+    },
+    {
+      "en": "back then",
+      "es": "en ese tiempo",
+      "say": "bak den",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "different",
+      "options": [
+        "different",
+        "young",
+        "lived"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where did you live before?",
+      "es": "¿Dónde vivías antes?",
+      "say": "uer did iu liv bi-FOR",
+      "answer": "p1",
+      "keywords": [
+        "lived"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Who was your hero?",
+      "es": "¿Quién era tu ejemplo?",
+      "say": "ju uas ior JI-rou",
+      "answer": "p2",
+      "keywords": [
+        "hero"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "And now?",
+      "es": "¿Y ahora?",
+      "say": "and nau",
+      "answer": "p3",
+      "keywords": [
+        "now"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-38",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-44",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-5",
+      "phrase": "p2"
+    }
+  ]
+}
