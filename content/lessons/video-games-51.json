@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "video-games-51",
+  "topic": "video-games",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia con los juegos",
+  "goal_es": "Vas a poder contar cuál fue tu primer juego, hace cuántos años, de qué te acuerdas y qué quieres lograr con tu inglés.",
+  "slots": [
+    {"id": "firstgame", "type": "choice", "ask_es": "¿Cuál fue tu primer juego?", "options": [{"en": "a card game", "es": "un juego de cartas", "say": "a kard gueim"}, {"en": "a soccer game", "es": "un juego de fútbol", "say": "a SA-ker gueim"}, {"en": "a racing game", "es": "un juego de carreras", "say": "a REI-sing gueim"}, {"en": "an arcade game", "es": "un juego de arcade", "say": "an ar-KEID gueim"}, {"en": "a phone game", "es": "un juego de celular", "say": "a foun gueim"}, {"en": "a computer game", "es": "un juego de computador", "say": "a kom-PIU-ter gueim"}, {"en": "a board game", "es": "un juego de mesa", "say": "a bord gueim"}]},
+    {"id": "yearsago", "type": "choice", "ask_es": "¿Hace cuántos años fue eso, más o menos?", "options": [{"en": "two", "es": "dos", "say": "tu"}, {"en": "five", "es": "cinco", "say": "faiv"}, {"en": "ten", "es": "diez", "say": "ten"}, {"en": "twenty", "es": "veinte", "say": "TUEN-ti"}, {"en": "thirty", "es": "treinta", "say": "ZER-ti"}, {"en": "forty", "es": "cuarenta", "say": "FOR-ti"}, {"en": "fifty", "es": "cincuenta", "say": "FIF-ti"}, {"en": "sixty", "es": "sesenta", "say": "SIKS-ti"}]},
+    {"id": "rem", "type": "choice", "ask_es": "¿De qué te acuerdas de ese juego?", "options": [{"en": "the music", "es": "Me acuerdo de la música", "say": "de MIU-sik"}, {"en": "the colors", "es": "Me acuerdo de los colores", "say": "de KA-lers"}, {"en": "my friends", "es": "Me acuerdo de mis amigos", "say": "mai frends"}, {"en": "very little", "es": "Me acuerdo muy poco", "say": "VE-ri LI-tol"}, {"en": "nothing", "es": "No me acuerdo de nada", "say": "NA-zing"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "My first game was {firstgame}.", "es": "Mi primer juego fue {firstgame}.", "say": "mai ferst gueim uas {firstgame}"},
+    {"id": "p2", "en": "It was {yearsago} years ago.", "es": "Fue hace {yearsago} años.", "say": "it uas {yearsago} yirs a-GOU"},
+    {"id": "p3", "en": "I remember {rem}.", "es": "{rem}.", "say": "ai ri-MEM-ber {rem}"},
+    {"id": "p4", "en": "And you? What was your first game?", "es": "¿Y tú? ¿Cuál fue tu primer juego?", "say": "and iu uat uas ior ferst gueim", "reply": {"en": "A card game, I think.", "es": "Un juego de cartas, creo.", "say": "a kard gueim ai zink"}},
+    {"id": "p5", "en": "Today, I want to understand everything.", "es": "Hoy quiero entender todo lo que juego.", "say": "tu-DEI ai uant tu an-der-STAND EV-ri-zing"}
+  ],
+  "words": [
+    {"en": "years", "es": "años", "say": "yirs"},
+    {"en": "remember", "es": "acordarse, recordar", "say": "ri-MEM-ber"},
+    {"en": "Today", "es": "hoy", "say": "tu-DEI"},
+    {"en": "everything", "es": "todo", "say": "EV-ri-zing"}
+  ],
+  "tip": {"id": "years-ago", "title_es": "Hace veinte años: twenty years ago", "scene_es": "Cuentas hace cuánto fue tu primer juego.", "phrases": ["p2"], "focus": ["ago"], "show": {"kind": "place"}, "text_es": "«Hace veinte años» es «twenty years ago»: primero cuánto tiempo, al final «ago»."},
+  "hunt": [
+    {"en": "first", "es": "primero, primera", "say": "ferst"},
+    {"en": "years ago", "es": "hace años", "say": "yirs a-GOU"},
+    {"en": "the end", "es": "fin", "say": "de end", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "remember", "options": ["remember", "years", "first"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What was your first game?", "es": "¿Cuál fue tu primer juego?", "say": "uat uas ior ferst gueim", "answer": "p1", "keywords": ["first"]},
+    {"id": "q2", "en": "When was it?", "es": "¿Cuándo fue?", "say": "uen uas it", "answer": "p2", "keywords": ["ago"]},
+    {"id": "q3", "en": "What do you remember?", "es": "¿De qué te acuerdas?", "say": "uat du iu ri-MEM-ber", "answer": "p3", "keywords": ["remember"]}
+  ],
+  "listen": {"title_es": "Dos amigos recuerdan", "gloss": [{"en": "kid", "es": "niño, niña", "say": "kid"}], "lines": [{"who": "a", "en": "What was your first game?", "es": "¿Cuál fue tu primer juego?", "say": "uat uas ior ferst gueim"}, {"who": "b", "en": "A card game. I was a kid.", "es": "Un juego de cartas. Era niño.", "say": "a kard gueim ai uas a kid"}, {"who": "a", "en": "Do you play it now?", "es": "¿Lo juegas ahora?", "say": "du iu plei it nau"}, {"who": "b", "en": "Yes, on my phone.", "es": "Sí, en el celular.", "say": "ies on mai foun"}], "about_es": ["De su primer juego", "De su primer trabajo", "De un viaje"]},
+  "review": [
+    {"lesson": "video-games-49", "phrase": "p1"},
+    {"lesson": "video-games-49", "phrase": "p3"},
+    {"lesson": "video-games-4", "phrase": "p1"}
+  ]
+}

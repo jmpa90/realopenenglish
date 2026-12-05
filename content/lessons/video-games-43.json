@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "video-games-43",
+  "topic": "video-games",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Qué te parece este juego?",
+  "goal_es": "Vas a poder preguntar qué le parece un juego a alguien, dar tu opinión de los juegos nuevos, decir cómo te sentiste y no estar de acuerdo.",
+  "slots": [
+    {"id": "newop", "type": "choice", "ask_es": "¿Qué piensas de los juegos nuevos?", "options": [{"en": "too expensive", "es": "demasiado caros", "say": "tu ik-SPEN-siv"}, {"en": "too hard", "es": "demasiado difíciles", "say": "tu jard"}, {"en": "too long", "es": "demasiado largos", "say": "tu long"}, {"en": "very good", "es": "muy buenos", "say": "VE-ri gud"}, {"en": "beautiful", "es": "muy lindos", "say": "BIU-ti-ful"}]},
+    {"id": "endmood", "type": "choice", "ask_es": "¿Cómo te sentiste después de tu último juego?", "options": [{"en": "happy", "es": "feliz", "say": "JA-pi"}, {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}, {"en": "calm", "es": "[tranquilo/a]", "say": "kam"}, {"en": "nervous", "es": "[nervioso/a]", "say": "NER-vas"}, {"en": "great", "es": "muy bien", "say": "greit"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What do you think of this game?", "es": "¿Qué te parece este juego?", "say": "uat du iu zink ov dis gueim", "reply": {"en": "I think it's great.", "es": "Creo que es muy bueno.", "say": "ai zink its greit"}},
+    {"id": "p2", "en": "I think new games are {newop}.", "es": "Creo que los juegos nuevos son {newop}.", "say": "ai zink nu gueims ar {newop}"},
+    {"id": "p3", "en": "I felt {endmood} after my last game.", "es": "Después de mi último juego me sentí {endmood}.", "say": "ai felt {endmood} AF-ter mai last gueim"},
+    {"id": "p4", "en": "Really? I don't think so. It's only a game.", "es": "¿En serio? Yo creo que no. Es solo un juego.", "say": "RII-li ai dount zink sou its OUN-li a gueim"},
+    {"id": "p5", "en": "Maybe I'm going to play again tonight.", "es": "A lo mejor juego de nuevo esta noche.", "say": "MEI-bi aim GOU-ing tu plei a-GUEN tu-NAIT"}
+  ],
+  "words": [
+    {"en": "this", "es": "este, esta", "say": "dis"},
+    {"en": "felt", "es": "me sentí", "say": "felt", "note_es": "Es el pasado de feel."},
+    {"en": "Maybe", "es": "a lo mejor, quizás", "say": "MEI-bi"},
+    {"en": "again", "es": "de nuevo, otra vez", "say": "a-GUEN"},
+    {"en": "tonight", "es": "esta noche", "say": "tu-NAIT"}
+  ],
+  "tip": {"id": "dont-think-so", "title_es": "Para no estar de acuerdo: I don't think so", "scene_es": "Alguien dice que los juegos son una pérdida de tiempo.", "phrases": ["p4"], "focus": ["I don't think so"], "show": {"kind": "place"}, "text_es": "Para decir «yo creo que no» se usa la frase entera: «I don't think so»."},
+  "hunt": [
+    {"en": "felt", "es": "me sentí", "say": "felt"},
+    {"en": "Maybe", "es": "a lo mejor, quizás", "say": "MEI-bi"},
+    {"en": "not bad", "es": "nada mal", "say": "nat bad", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "felt", "options": ["felt", "think", "last"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you think of new games?", "es": "¿Qué piensas de los juegos nuevos?", "say": "uat du iu zink ov nu gueims", "answer": "p2", "keywords": ["think"]},
+    {"id": "q2", "en": "How did you feel after your game?", "es": "¿Cómo te sentiste después de jugar?", "say": "jau did iu fiil AF-ter ior gueim", "answer": "p3", "keywords": ["felt"]},
+    {"id": "q3", "en": "Are you going to play tonight?", "es": "¿Vas a jugar esta noche?", "say": "ar iu GOU-ing tu plei tu-NAIT", "answer": "p5", "keywords": ["maybe"]}
+  ],
+  "listen": {"title_es": "Dos personas miran un juego", "gloss": [{"en": "tired", "es": "cansado, cansada", "say": "TAI-erd"}], "lines": [{"who": "a", "en": "What do you think of this game?", "es": "¿Qué te parece este juego?", "say": "uat du iu zink ov dis gueim"}, {"who": "b", "en": "I think it's too hard.", "es": "Creo que es demasiado difícil.", "say": "ai zink its tu jard"}, {"who": "a", "en": "Really? I think it's fun.", "es": "¿En serio? Yo creo que es entretenido.", "say": "RII-li ai zink its fan"}, {"who": "b", "en": "Maybe I'm tired.", "es": "A lo mejor estoy cansado.", "say": "MEI-bi aim TAI-erd"}], "about_es": ["De un juego", "De un viaje", "De la comida"]},
+  "review": [
+    {"lesson": "video-games-41", "phrase": "p2"},
+    {"lesson": "video-games-37", "phrase": "p3"},
+    {"lesson": "video-games-39", "phrase": "p2"}
+  ]
+}

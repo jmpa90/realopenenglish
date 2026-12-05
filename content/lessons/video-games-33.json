@@ -1,0 +1,51 @@
+{
+  "format": 2,
+  "id": "video-games-33",
+  "topic": "video-games",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En la tienda",
+  "goal_es": "Vas a poder pedir algo en una tienda, preguntar dónde están las cosas, decir que quieres pagar con tarjeta, preguntar el precio y dar las gracias.",
+  "slots": [
+    {"id": "buy", "type": "choice", "ask_es": "¿Qué te gustaría comprar?", "options": [{"en": "this game", "es": "este juego", "say": "dis gueim"}, {"en": "a gift card", "es": "una tarjeta de regalo", "say": "a guift kard"}, {"en": "a controller", "es": "un control", "say": "a kon-TROU-ler"}, {"en": "a charger", "es": "un cargador", "say": "a CHAR-yer"}, {"en": "headphones", "es": "unos audífonos", "say": "JED-founs"}, {"en": "a phone case", "es": "una carcasa", "say": "a foun keis"}]},
+    {"id": "aisle", "type": "choice", "ask_es": "¿Qué buscas en la tienda?", "options": [{"en": "the games", "es": "los juegos", "say": "de gueims"}, {"en": "the controllers", "es": "los controles", "say": "de kon-TROU-lers"}, {"en": "the phones", "es": "los celulares", "say": "de founs"}, {"en": "the chargers", "es": "los cargadores", "say": "de CHAR-yers"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'd like {buy}, please.", "es": "Quisiera {buy}, por favor.", "say": "aid laik {buy} pliis"},
+    {"id": "p2", "en": "Excuse me, where are {aisle}?", "es": "Perdón, ¿dónde están {aisle}?", "say": "ik-SKIUS mi uer ar {aisle}", "reply": {"en": "Over there.", "es": "Por allá.", "say": "OU-ver der"}},
+    {"id": "p3", "en": "I'd like to pay with a card.", "es": "Quisiera pagar con tarjeta.", "say": "aid laik tu pei uiz a kard"},
+    {"id": "p4", "en": "How much is it?", "es": "¿Cuánto cuesta?", "say": "jau mach is it", "reply": {"en": "Fifteen thousand pesos.", "es": "Quince mil pesos.", "say": "fif-TIIN ZAU-sand PEI-sous"}},
+    {"id": "p5", "en": "Thank you very much.", "es": "Muchas gracias.", "say": "zank iu VE-ri mach"}
+  ],
+  "words": [
+    {"en": "I'd like", "es": "quisiera", "say": "aid laik", "note_es": "Es la forma amable de pedir algo."},
+    {"en": "Excuse me", "es": "perdón, disculpa", "say": "ik-SKIUS mi", "note_es": "Sirve para llamar la atención de alguien."},
+    {"en": "a card", "es": "una tarjeta", "say": "a kard"},
+    {"en": "Thank you", "es": "gracias", "say": "zank iu"}
+  ],
+  "tip": {"id": "id-like", "title_es": "Para pedir: I'd like", "scene_es": "Estás en una tienda y quieres pedir algo.", "phrases": ["p1"], "focus": ["I'd like"], "show": {"kind": "missing", "options": ["I'd like", "I like"]}, "text_es": "«I like» es «me gusta». Para pedir algo se dice «I'd like»: quisiera."},
+  "hunt": [
+    {"en": "Excuse me", "es": "perdón, disculpa", "say": "ik-SKIUS mi"},
+    {"en": "Thank you", "es": "gracias", "say": "zank iu"},
+    {"en": "on sale", "es": "en oferta", "say": "on seil", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "like", "options": ["like", "pay", "much"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Can I help you?", "es": "¿Te puedo ayudar?", "say": "kan ai jelp iu", "answer": "p1", "keywords": ["like", "please"]},
+    {"id": "q2", "en": "How do you want to pay?", "es": "¿Cómo quieres pagar?", "say": "jau du iu uant tu pei", "answer": "p3", "keywords": ["card"]},
+    {"id": "q3", "en": "Is that all?", "es": "¿Eso es todo?", "say": "is dat ol", "answer": "p5", "keywords": ["thank"]}
+  ],
+  "review": [
+    {"lesson": "video-games-19", "phrase": "p2"},
+    {"lesson": "video-games-29", "phrase": "p1"},
+    {"lesson": "video-games-25", "phrase": "p2"}
+  ]
+}

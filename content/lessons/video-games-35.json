@@ -1,0 +1,52 @@
+{
+  "format": 2,
+  "id": "video-games-35",
+  "topic": "video-games",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Puedo jugar contigo?",
+  "goal_es": "Vas a poder pedirle a alguien que te deje jugar, decir qué te gustaría jugar y pedir una partida más y que te muestren cómo se juega.",
+  "slots": [
+    {"id": "show", "type": "choice", "ask_es": "¿Qué quieres que te muestren?", "options": [{"en": "the game", "es": "el juego", "say": "de gueim"}, {"en": "the buttons", "es": "los botones", "say": "de BA-tons"}, {"en": "the rules", "es": "las reglas", "say": "de ruls"}, {"en": "the menu", "es": "el menú", "say": "de ME-niu"}]},
+    {"id": "wantgame", "type": "choice", "ask_es": "¿Qué te gustaría jugar hoy?", "options": [{"en": "a card game", "es": "un juego de cartas", "say": "a kard gueim"}, {"en": "a racing game", "es": "un juego de carreras", "say": "a REI-sing gueim"}, {"en": "a soccer game", "es": "un juego de fútbol", "say": "a SA-ker gueim"}, {"en": "something easy", "es": "algo fácil", "say": "SAM-zing II-si"}, {"en": "a new game", "es": "un juego nuevo", "say": "a nu gueim"}, {"en": "an old game", "es": "un juego antiguo", "say": "an ould gueim"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Can I play with you?", "es": "¿Puedo jugar contigo?", "say": "kan ai plei uiz iu", "reply": {"en": "Yes, of course.", "es": "Sí, claro.", "say": "ies ov kors"}},
+    {"id": "p2", "en": "I'd like to play {wantgame}.", "es": "Me gustaría jugar {wantgame}.", "say": "aid laik tu plei {wantgame}"},
+    {"id": "p3", "en": "Just one more game, please.", "es": "Solo una partida más, por favor.", "say": "yast uan mor gueim pliis"},
+    {"id": "p4", "en": "Can you show me {show}, please?", "es": "¿Me puedes mostrar {show}, por favor?", "say": "kan iu shou mi {show} pliis", "reply": {"en": "Sure. It's easy.", "es": "Claro. Es fácil.", "say": "shur its II-si"}},
+    {"id": "p5", "en": "Thanks. It's really fun.", "es": "Gracias. Es muy entretenido.", "say": "zanks its RII-li fan"}
+  ],
+  "words": [
+    {"en": "show me", "es": "mostrarme", "say": "shou mi"},
+    {"en": "Just", "es": "solo", "say": "yast"},
+    {"en": "one more", "es": "uno más, una más", "say": "uan mor"},
+    {"en": "Thanks", "es": "gracias", "say": "zanks", "note_es": "Es la forma corta de Thank you."}
+  ],
+  "tip": {"id": "can-you", "title_es": "Para pedirle algo a alguien: Can you", "scene_es": "Alguien juega y tú quieres aprender.", "phrases": ["p4"], "focus": ["Can you"], "show": {"kind": "missing", "options": ["Can you", "Do you"]}, "text_es": "Para pedirle algo a alguien, la pregunta empieza con «Can you»: ¿puedes…?"},
+  "hunt": [
+    {"en": "show me", "es": "muéstrame", "say": "shou mi"},
+    {"en": "one more", "es": "uno más, una más", "say": "uan mor"},
+    {"en": "play again", "es": "jugar de nuevo", "say": "plei a-GUEN", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "more", "options": ["more", "show", "with"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "show", "options": ["show", "just", "more"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want to play?", "es": "¿Qué quieres jugar?", "say": "uat du iu uant tu plei", "answer": "p2", "keywords": ["like", "play"]},
+    {"id": "q2", "en": "Do you want to stop now?", "es": "¿Quieres parar ahora?", "say": "du iu uant tu stap nau", "answer": "p3", "keywords": ["more"]},
+    {"id": "q3", "en": "Is it fun?", "es": "¿Es entretenido?", "say": "is it fan", "answer": "p5", "keywords": ["fun"]}
+  ],
+  "listen": {"title_es": "Dos personas en el sillón", "gloss": [{"en": "something", "es": "algo", "say": "SAM-zing"}, {"en": "easy", "es": "fácil", "say": "II-si"}], "lines": [{"who": "a", "en": "Can I play with you?", "es": "¿Puedo jugar contigo?", "say": "kan ai plei uiz iu"}, {"who": "b", "en": "Yes. Do you want a new game?", "es": "Sí. ¿Quieres un juego nuevo?", "say": "ies du iu uant a nu gueim"}, {"who": "a", "en": "Something easy, please.", "es": "Algo fácil, por favor.", "say": "SAM-zing II-si pliis"}, {"who": "b", "en": "I can show you.", "es": "Yo te muestro.", "say": "ai kan shou iu"}], "about_es": ["De jugar juntos", "De un viaje al sur", "Del precio del pan"]},
+  "review": [
+    {"lesson": "video-games-33", "phrase": "p1"},
+    {"lesson": "video-games-29", "phrase": "p1"},
+    {"lesson": "video-games-27", "phrase": "p1"}
+  ]
+}

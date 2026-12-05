@@ -1,0 +1,54 @@
+{
+  "format": 2,
+  "id": "video-games-39",
+  "topic": "video-games",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "El juego que me recomendaron",
+  "goal_es": "Vas a poder contar que esa persona te habló de un juego, dónde lo conseguiste, si te gustó y qué te había dicho del juego.",
+  "slots": [
+    {"id": "gmate", "name_of": "person", "type": "name", "max": 15, "ask_es": "¿Cómo se llama alguien con quien juegas o hablas de juegos?", "placeholder_es": "Solo su nombre, por ejemplo: Nico"},
+    {"id": "platform", "type": "choice", "ask_es": "¿En qué juegas más?", "options": [{"en": "PlayStation", "es": "PlayStation", "say": "PLEI-stei-shon"}, {"en": "Xbox", "es": "Xbox", "say": "EKS-baks"}, {"en": "Nintendo Switch", "es": "Nintendo Switch", "say": "nin-TEN-dou suich"}, {"en": "my computer", "es": "mi computador", "say": "mai kom-PIU-ter"}, {"en": "my phone", "es": "mi celular", "say": "mai foun"}, {"en": "my tablet", "es": "mi tablet", "say": "mai TA-blet"}]},
+    {"id": "likedit", "type": "choice", "ask_es": "¿Te gustó ese juego?", "options": [{"en": "loved it", "es": "me encantó", "say": "lavd it"}, {"en": "liked it", "es": "me gustó", "say": "laikt it"}, {"en": "didn't like it", "es": "no me gustó", "say": "DI-dent laik it"}]},
+    {"id": "said", "type": "choice", "ask_es": "¿Qué te dijo esa persona del juego?", "options": [{"en": "easy", "es": "fácil", "say": "II-si"}, {"en": "hard", "es": "difícil", "say": "jard"}, {"en": "fun", "es": "entretenido", "say": "fan"}, {"en": "great", "es": "muy bueno", "say": "greit"}, {"en": "long", "es": "largo", "say": "long"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{gmate} told me about a game.", "es": "{gmate} me habló de un juego.", "say": "{gmate} tould mi a-BAUT a gueim"},
+    {"id": "p2", "en": "Then I got it on {platform}.", "es": "Después lo conseguí en {platform}.", "say": "den ai gat it on {platform}"},
+    {"id": "p3", "en": "I tried it and I {likedit}.", "es": "Lo probé y {likedit}.", "say": "ai traid it and ai {likedit}"},
+    {"id": "p4", "en": "What did you play last night?", "es": "¿Qué jugaste anoche?", "say": "uat did iu plei last nait", "reply": {"en": "A card game. It was fun.", "es": "Un juego de cartas. Estuvo entretenido.", "say": "a kard gueim it uas fan"}},
+    {"id": "p5", "en": "{he} said it was {said}.", "es": "Dijo que era {said}.", "say": "{he} sed it uas {said}"}
+  ],
+  "words": [
+    {"en": "told me about", "es": "me habló de", "say": "tould mi a-BAUT"},
+    {"en": "got", "es": "conseguí", "say": "gat", "note_es": "Es el pasado de get. Cambia entera."},
+    {"en": "tried", "es": "probé", "say": "traid"},
+    {"en": "said", "es": "dijo", "say": "sed"}
+  ],
+  "tip": {"id": "people-past", "title_es": "En el pasado no hay s para otra persona", "scene_es": "Cuentas quién te habló de un juego.", "phrases": ["p1"], "focus": ["told"], "show": {"kind": "missing", "options": ["told", "tells"]}, "text_es": "En el pasado no hay s para otra persona: «I told», «Ana told». Igual para todos."},
+  "hunt": [
+    {"en": "told me", "es": "me dijo, me contó", "say": "tould mi"},
+    {"en": "tried", "es": "probé, probaste, probó", "say": "traid"},
+    {"en": "new release", "es": "estreno", "say": "nu ri-LIIS", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "got", "options": ["got", "told", "said"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Who told you about the game?", "es": "¿Quién te habló del juego?", "say": "ju tould iu a-BAUT de gueim", "answer": "p1", "keywords": ["told"]},
+    {"id": "q2", "en": "Where did you get it?", "es": "¿Dónde lo conseguiste?", "say": "uer did iu guet it", "answer": "p2", "keywords": ["got"]},
+    {"id": "q3", "en": "Did you like the game?", "es": "¿Te gustó el juego?", "say": "did iu laik de gueim", "answer": "p3", "keywords": ["tried"]}
+  ],
+  "listen": {"title_es": "Dos amigos se encuentran", "gloss": [{"en": "hard", "es": "difícil", "say": "jard"}], "lines": [{"who": "a", "en": "Did you play last night?", "es": "¿Jugaste anoche?", "say": "did iu plei last nait"}, {"who": "b", "en": "Yes, I tried a new game.", "es": "Sí, probé un juego nuevo.", "say": "ies ai traid a nu gueim"}, {"who": "a", "en": "Was it good?", "es": "¿Estuvo bueno?", "say": "uas it gud"}, {"who": "b", "en": "It was hard, but I liked it.", "es": "Era difícil, pero me gustó.", "say": "it uas jard bat ai laikt it"}], "about_es": ["De un juego nuevo", "De una película", "De la comida"]},
+  "review": [
+    {"lesson": "video-games-37", "phrase": "p1"},
+    {"lesson": "video-games-21", "phrase": "p1"},
+    {"lesson": "video-games-29", "phrase": "p1"}
+  ]
+}

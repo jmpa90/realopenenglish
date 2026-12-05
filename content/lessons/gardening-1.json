@@ -14,8 +14,6 @@
       {"en": "a vegetable garden", "es": "una huerta", "say": "a VECH-ta-bol GAR-den"},
       {"en": "plants at home", "es": "plantas en casa", "say": "plants at joum"},
       {"en": "indoor plants", "es": "plantas de interior", "say": "IN-dor plants"},
-      {"en": "a balcony garden", "es": "un jardín en el balcón", "say": "a BAL-ko-ni GAR-den"},
-      {"en": "a few pots", "es": "unos maceteros", "say": "a fiu pats"},
       {"en": "a greenhouse", "es": "un invernadero", "say": "a GRIIN-jaus"}
     ]},
     {"id": "grow", "type": "choice", "ask_es": "¿Qué cultivas?", "options": [

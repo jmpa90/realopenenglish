@@ -1,0 +1,55 @@
+{
+  "format": 2,
+  "id": "video-games-7",
+  "topic": "video-games",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuándo y cuánto juego",
+  "goal_es": "Vas a poder decir a qué hora juegas, cuánto rato, que hay muchos juegos gratis y preguntar cuántas horas juega otra persona.",
+  "slots": [
+    {"id": "hour", "type": "choice", "ask_es": "¿A qué hora juegas, normalmente?", "options": [{"en": "three", "es": "tres", "say": "zrii"}, {"en": "five", "es": "cinco", "say": "faiv"}, {"en": "seven", "es": "siete", "say": "SE-ven"}, {"en": "nine", "es": "nueve", "say": "nain"}, {"en": "ten", "es": "diez", "say": "ten"}, {"en": "eleven", "es": "once", "say": "i-LE-ven"}]},
+    {"id": "long", "type": "choice", "ask_es": "¿Cuánto rato juegas cada vez, más o menos?", "options": [{"en": "ten minutes", "es": "diez minutos", "say": "ten MI-nits"}, {"en": "twenty minutes", "es": "veinte minutos", "say": "TUEN-ti MI-nits"}, {"en": "thirty minutes", "es": "treinta minutos", "say": "ZER-ti MI-nits"}, {"en": "one hour", "es": "una hora", "say": "uan AU-er"}, {"en": "two hours", "es": "dos horas", "say": "tu AU-ers"}, {"en": "three hours", "es": "tres horas", "say": "zrii AU-ers"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I play at {hour}.", "es": "Juego a las {hour}.", "say": "ai plei at {hour}"},
+    {"id": "p2", "en": "I play for {long}.", "es": "Juego {long} cada vez.", "say": "ai plei for {long}"},
+    {"id": "p3", "en": "There are a lot of free games.", "es": "Hay muchos juegos gratis.", "say": "der ar a lat ov fri gueims"},
+    {"id": "p4", "en": "There's a new game every week.", "es": "Hay un juego nuevo todas las semanas.", "say": "ders a nu gueim EV-ri uiik"},
+    {"id": "p5", "en": "How many hours do you play?", "es": "¿Cuántas horas juegas tú?", "say": "jau ME-ni AU-ers du iu plei"}
+  ],
+  "words": [
+    {"en": "at", "es": "a (va antes de la hora)", "say": "at"},
+    {"en": "There are", "es": "hay", "say": "der ar", "note_es": "Se usa para varias cosas: there are a lot of games."},
+    {"en": "a lot of", "es": "mucho, mucha, muchos, muchas", "say": "a lat ov"},
+    {"en": "free", "es": "gratis", "say": "fri"},
+    {"en": "There's", "es": "hay", "say": "ders", "note_es": "Es la forma corta de There is. Se usa para una sola cosa."},
+    {"en": "new", "es": "nuevo, nueva", "say": "nu", "note_es": "Va antes de la cosa: a new game."},
+    {"en": "every week", "es": "todas las semanas", "say": "EV-ri uiik"},
+    {"en": "How many", "es": "cuántos, cuántas", "say": "jau ME-ni"}
+  ],
+  "tip": {"id": "there-are", "title_es": "There's para una cosa, There are para varias", "scene_es": "Cuentas que hay muchos juegos gratis.", "phrases": ["p3", "p4"], "focus": ["There are", "There's"], "show": {"kind": "missing", "options": ["There are", "There's"]}, "text_es": "Para una cosa, «There's»; para varias, «There are». Las dos son «hay»."},
+  "hunt": [
+    {"en": "free", "es": "gratis", "say": "fri"},
+    {"en": "a lot of", "es": "mucho, mucha, muchos, muchas", "say": "a lat ov"},
+    {"en": "coming soon", "es": "muy pronto", "say": "KA-ming sun", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "at", "options": ["at", "are", "new"]},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "new", "options": ["new", "many", "hours"]},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What time do you play?", "es": "¿A qué hora juegas?", "say": "uat taim du iu plei", "answer": "p1", "keywords": ["at"]},
+    {"id": "q2", "en": "How long do you play?", "es": "¿Cuánto rato juegas?", "say": "jau long du iu plei", "answer": "p2", "keywords": ["for"]},
+    {"id": "q3", "en": "Are there a lot of free games?", "es": "¿Hay muchos juegos gratis?", "say": "ar der a lat ov fri gueims", "answer": "p3", "keywords": ["there", "free"]}
+  ],
+  "review": [
+    {"lesson": "video-games-5", "phrase": "p1"},
+    {"lesson": "video-games-4", "phrase": "p1"},
+    {"lesson": "video-games-2", "phrase": "p1"}
+  ]
+}

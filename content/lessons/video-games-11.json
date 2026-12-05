@@ -1,0 +1,55 @@
+{
+  "format": 2,
+  "id": "video-games-11",
+  "topic": "video-games",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que voy a jugar",
+  "goal_es": "Vas a poder decir cuándo vas a jugar de nuevo, qué vas a probar, qué vas a hacer mañana y preguntar qué va a jugar otra persona.",
+  "slots": [
+    {"id": "nextwhen", "type": "choice", "ask_es": "¿Cuándo vas a jugar de nuevo?", "options": [{"en": "tonight", "es": "esta noche", "say": "tu-NAIT"}, {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"}, {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"}, {"en": "on Saturday", "es": "el sábado", "say": "on SA-ter-dei"}, {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"}]},
+    {"id": "nexttry", "type": "choice", "ask_es": "¿Qué vas a probar?", "options": [{"en": "a new game", "es": "un juego nuevo", "say": "a nu gueim"}, {"en": "a different game", "es": "un juego distinto", "say": "a DI-frent gueim"}, {"en": "an old game", "es": "un juego antiguo", "say": "an ould gueim"}, {"en": "a card game", "es": "un juego de cartas", "say": "a kard gueim"}, {"en": "a hard game", "es": "un juego difícil", "say": "a jard gueim"}]},
+    {"id": "tplan", "type": "choice", "ask_es": "¿Qué vas a hacer mañana?", "options": [{"en": "work", "es": "trabajar", "say": "uerk"}, {"en": "study", "es": "estudiar", "say": "STA-di"}, {"en": "rest", "es": "descansar", "say": "rest"}, {"en": "go out", "es": "salir", "say": "gou aut"}, {"en": "clean the house", "es": "hacer aseo", "say": "kliin de jaus"}, {"en": "see my family", "es": "ver a mi familia", "say": "sii mai FA-mi-li"}]},
+    {"id": "wplan", "type": "choice", "ask_es": "Con alguien que también juega, ¿qué van a hacer?", "options": [{"en": "play together", "es": "jugar juntos", "say": "plei tu-GUE-der"}, {"en": "play online", "es": "jugar en línea", "say": "plei ON-lain"}, {"en": "talk about games", "es": "hablar de juegos", "say": "tok a-BAUT gueims"}, {"en": "have a coffee", "es": "tomarnos un café", "say": "jav a KO-fi"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to play {nextwhen}.", "es": "Voy a jugar {nextwhen}.", "say": "aim GOU-ing tu plei {nextwhen}"},
+    {"id": "p2", "en": "I'm going to try {nexttry}.", "es": "Voy a probar {nexttry}.", "say": "aim GOU-ing tu trai {nexttry}"},
+    {"id": "p3", "en": "I'm going to {tplan} tomorrow.", "es": "Mañana voy a {tplan}.", "say": "aim GOU-ing tu {tplan} tu-MA-rou"},
+    {"id": "p4", "en": "We're going to {wplan}.", "es": "Vamos a {wplan}.", "say": "uir GOU-ing tu {wplan}"},
+    {"id": "p5", "en": "What are you going to play?", "es": "¿Qué vas a jugar tú?", "say": "uat ar iu GOU-ing tu plei"}
+  ],
+  "words": [
+    {"en": "I'm", "es": "yo soy, yo estoy", "say": "aim", "note_es": "Es la forma corta de I am."},
+    {"en": "going to", "es": "voy a (hacer algo)", "say": "GOU-ing tu", "note_es": "Con I'm adelante: I'm going to play."},
+    {"en": "try", "es": "probar, intentar", "say": "trai"},
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "We're", "es": "nosotros somos, nosotros estamos", "say": "uir", "note_es": "Es la forma corta de We are."},
+    {"en": "What", "es": "qué", "say": "uat"}
+  ],
+  "tip": {"id": "going-to", "title_es": "Voy a: I'm going to", "scene_es": "Cuentas cuándo vas a jugar de nuevo.", "phrases": ["p1", "p2"], "focus": ["I'm going to"], "show": {"kind": "match", "chunks": [{"es": "Voy a", "en": "I'm going to"}, {"es": "jugar", "en": "play"}, {"es": "{nextwhen}", "en": "{nextwhen}"}]}, "text_es": "«Voy a» es «I'm going to», pieza por pieza. Después va la acción."},
+  "hunt": [
+    {"en": "going to", "es": "voy a, vas a, va a", "say": "GOU-ing tu"},
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "next level", "es": "siguiente nivel", "say": "nekst LE-vel", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "try", "options": ["try", "tomorrow", "what"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "going", "options": ["going", "try", "play"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When are you going to play?", "es": "¿Cuándo vas a jugar?", "say": "uen ar iu GOU-ing tu plei", "answer": "p1", "keywords": ["going", "play"]},
+    {"id": "q2", "en": "What are you going to try?", "es": "¿Qué vas a probar?", "say": "uat ar iu GOU-ing tu trai", "answer": "p2", "keywords": ["going", "try"]},
+    {"id": "q3", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou", "answer": "p3", "keywords": ["going", "tomorrow"]}
+  ],
+  "review": [
+    {"lesson": "video-games-7", "phrase": "p1"},
+    {"lesson": "video-games-9", "phrase": "p1"},
+    {"lesson": "video-games-3", "phrase": "p1"}
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "format": 2,
+  "id": "video-games-8",
+  "topic": "video-games",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "El último juego que jugué",
+  "goal_es": "Vas a poder contar cómo fue el último juego que jugaste, cómo estabas al final, qué te gustó más y preguntar cómo estuvo.",
+  "slots": [
+    {"id": "how", "type": "choice", "ask_es": "¿Cómo fue el último juego que jugaste?", "options": [{"en": "great", "es": "muy bueno", "say": "greit"}, {"en": "good", "es": "bueno", "say": "gud"}, {"en": "fun", "es": "entretenido", "say": "fan"}, {"en": "hard", "es": "difícil", "say": "jard"}, {"en": "fast", "es": "rápido", "say": "fast"}, {"en": "long", "es": "largo", "say": "long"}, {"en": "short", "es": "corto", "say": "short"}]},
+    {"id": "gfeel", "type": "choice", "ask_es": "¿Cómo quedaste al final?", "options": [{"en": "happy", "es": "feliz", "say": "JA-pi"}, {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}, {"en": "calm", "es": "[tranquilo/a]", "say": "kam"}, {"en": "bored", "es": "[aburrido/a]", "say": "bord"}, {"en": "nervous", "es": "[nervioso/a]", "say": "NER-vas"}]},
+    {"id": "best", "type": "choice", "ask_es": "¿Qué te gustó más de ese juego?", "options": [{"en": "the beginning", "es": "el principio", "say": "de bi-GUI-ning"}, {"en": "the end", "es": "el final", "say": "de end"}, {"en": "the music", "es": "la música", "say": "de MIU-sik"}, {"en": "the story", "es": "la historia", "say": "de STO-ri"}, {"en": "the last level", "es": "el último nivel", "say": "de last LE-vel"}]},
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde estabas anoche?", "options": [{"en": "at home", "es": "en la casa", "say": "at joum"}, {"en": "at work", "es": "en el trabajo", "say": "at uerk"}, {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"}, {"en": "with friends", "es": "con amigos", "say": "uiz frends"}, {"en": "out", "es": "fuera de la casa", "say": "aut"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "It was a {how} game.", "es": "Fue un juego {how}.", "say": "it uas a {how} gueim"},
+    {"id": "p2", "en": "I was {gfeel} at the end.", "es": "Al final estaba {gfeel}.", "say": "ai uas {gfeel} at de end"},
+    {"id": "p3", "en": "My favorite part was {best}.", "es": "Lo que más me gustó fue {best}.", "say": "mai FEI-vrit part uas {best}"},
+    {"id": "p4", "en": "I was {where} last night.", "es": "Anoche estaba {where}.", "say": "ai uas {where} last nait"},
+    {"id": "p5", "en": "How was the game?", "es": "¿Cómo estuvo el juego?", "say": "jau uas de gueim"}
+  ],
+  "words": [
+    {"en": "It was", "es": "fue, estuvo, era", "say": "it uas"},
+    {"en": "I was", "es": "estaba, estuve, era", "say": "ai uas"},
+    {"en": "at the end", "es": "al final", "say": "at de end"},
+    {"en": "part", "es": "parte", "say": "part"},
+    {"en": "last night", "es": "anoche", "say": "last nait"}
+  ],
+  "tip": {"id": "was", "title_es": "Is cambia a was", "scene_es": "Cuentas cómo fue el último juego que jugaste.", "phrases": ["p1", "p2"], "focus": ["was"], "show": {"kind": "missing", "options": ["was", "is"]}, "text_es": "Para contar lo que ya pasó, «is» cambia a «was».", "why_es": "«It's a good game» es ahora. «It was a good game» es algo que ya pasó. Con I pasa lo mismo: «I'm happy» es ahora, «I was happy» es antes."},
+  "hunt": [
+    {"en": "It was", "es": "fue, estuvo, era", "say": "it uas"},
+    {"en": "last night", "es": "anoche", "say": "last nait"},
+    {"en": "good game", "es": "buen juego", "say": "gud gueim", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "was", "options": ["was", "at", "end"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "How", "options": ["How", "game", "the"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How was the game?", "es": "¿Cómo estuvo el juego?", "say": "jau uas de gueim", "answer": "p1", "keywords": ["was"]},
+    {"id": "q2", "en": "What was your favorite part?", "es": "¿Qué fue lo que más te gustó?", "say": "uat uas ior FEI-vrit part", "answer": "p3", "keywords": ["favorite", "part"]},
+    {"id": "q3", "en": "Where were you last night?", "es": "¿Dónde estabas anoche?", "say": "uer uer iu last nait", "answer": "p4", "keywords": ["was", "night"]}
+  ],
+  "review": [
+    {"lesson": "video-games-7", "phrase": "p1"},
+    {"lesson": "video-games-5", "phrase": "p1"},
+    {"lesson": "video-games-4", "phrase": "p2"}
+  ]
+}

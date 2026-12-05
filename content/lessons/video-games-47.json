@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "video-games-47",
+  "topic": "video-games",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Te enseño a jugar",
+  "goal_es": "Vas a poder decir qué juegos crees que son mejores, cómo es más entretenido jugar, proponer jugar de nuevo, invitar y ofrecerte a enseñar.",
+  "slots": [
+    {"id": "pref", "type": "choice", "ask_es": "¿Qué juegos crees que son mejores?", "options": [{"en": "old games", "es": "los juegos antiguos", "say": "ould gueims"}, {"en": "new games", "es": "los juegos nuevos", "say": "nu gueims"}, {"en": "short games", "es": "los juegos cortos", "say": "short gueims"}, {"en": "card games", "es": "los juegos de cartas", "say": "kard gueims"}, {"en": "online games", "es": "los juegos en línea", "say": "ON-lain gueims"}, {"en": "free games", "es": "los juegos gratis", "say": "fri gueims"}]},
+    {"id": "funwith", "type": "choice", "ask_es": "¿Cómo es más entretenido jugar?", "options": [{"en": "with friends", "es": "con amigos", "say": "uiz frends"}, {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"}, {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"}, {"en": "online", "es": "en línea", "say": "ON-lain"}, {"en": "at home", "es": "en la casa", "say": "at joum"}]},
+    {"id": "gowhen", "type": "choice", "ask_es": "¿Cuándo te gustaría jugar de nuevo?", "options": [{"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"}, {"en": "on Friday", "es": "el viernes", "say": "on FRAI-dei"}, {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"}, {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"}, {"en": "one day", "es": "algún día", "say": "uan dei"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I think {pref} are better.", "es": "Creo que {pref} son mejores.", "say": "ai zink {pref} ar BE-ter"},
+    {"id": "p2", "en": "It's more fun {funwith}.", "es": "Es más entretenido {funwith}.", "say": "its mor fan {funwith}"},
+    {"id": "p3", "en": "Let's play again {gowhen}.", "es": "Juguemos de nuevo {gowhen}.", "say": "lets plei a-GUEN {gowhen}"},
+    {"id": "p4", "en": "Do you want to come?", "es": "¿Quieres venir?", "say": "du iu uant tu kam", "reply": {"en": "Yes, I'd like that.", "es": "Sí, me gustaría.", "say": "ies aid laik dat"}},
+    {"id": "p5", "en": "I'll teach you. It's easier than you think.", "es": "Yo te enseño. Es más fácil de lo que crees.", "say": "ail tiich iu its II-si-er dan iu zink"}
+  ],
+  "words": [
+    {"en": "come", "es": "venir", "say": "kam"},
+    {"en": "I'll teach", "es": "yo enseño", "say": "ail tiich", "note_es": "I'll teach you es «yo te enseño»."},
+    {"en": "easier", "es": "más fácil", "say": "II-si-er"},
+    {"en": "than", "es": "que (para comparar)", "say": "dan"}
+  ],
+  "tip": {"id": "comparing", "title_es": "Mejor es better, no more good", "scene_es": "Comparas los juegos antiguos con los nuevos.", "phrases": ["p1"], "focus": ["better"], "show": {"kind": "missing", "options": ["better", "more good"]}, "text_es": "«Good» es bueno. Para decir mejor no se dice «more good»: se dice «better»."},
+  "hunt": [
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "more", "es": "más", "say": "mor"},
+    {"en": "best game ever", "es": "el mejor juego de todos", "say": "best gueim E-ver", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "more", "options": ["more", "better", "again"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What games are better?", "es": "¿Qué juegos son mejores?", "say": "uat gueims ar BE-ter", "answer": "p1", "keywords": ["think", "better"]},
+    {"id": "q2", "en": "Is it more fun online?", "es": "¿Es más entretenido en línea?", "say": "is it mor fan ON-lain", "answer": "p2", "keywords": ["more", "fun"]},
+    {"id": "q3", "en": "When do you want to play again?", "es": "¿Cuándo quieres jugar de nuevo?", "say": "uen du iu uant tu plei a-GUEN", "answer": "p3", "keywords": ["let's", "again"]}
+  ],
+  "listen": {"title_es": "Dos amigos hacen planes", "gloss": [{"en": "Saturday", "es": "sábado", "say": "SA-ter-dei"}, {"en": "pizza", "es": "pizza", "say": "PIIT-sa"}], "lines": [{"who": "a", "en": "Let's play on Saturday.", "es": "Juguemos el sábado.", "say": "lets plei on SA-ter-dei"}, {"who": "b", "en": "OK. What time?", "es": "Ya. ¿A qué hora?", "say": "ou-KEI uat taim"}, {"who": "a", "en": "At five. I'll bring pizza.", "es": "A las cinco. Yo llevo pizza.", "say": "at faiv ail bring PIIT-sa"}, {"who": "b", "en": "Great. I'll bring my games.", "es": "Qué bueno. Yo llevo mis juegos.", "say": "greit ail bring mai gueims"}], "about_es": ["De juntarse a jugar", "De un viaje a la playa", "De un examen"]},
+  "review": [
+    {"lesson": "video-games-45", "phrase": "p2"},
+    {"lesson": "video-games-45", "phrase": "p3"},
+    {"lesson": "video-games-19", "phrase": "p2"}
+  ]
+}

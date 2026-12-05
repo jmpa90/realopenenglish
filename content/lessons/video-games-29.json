@@ -1,0 +1,52 @@
+{
+  "format": 2,
+  "id": "video-games-29",
+  "topic": "video-games",
+  "lesson": 29,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Estoy jugando",
+  "goal_es": "Vas a poder decir qué estás jugando ahora mismo, dónde estás, cómo te va y pedirle a alguien que te espere cinco minutos.",
+  "slots": [
+    {"id": "pnow", "type": "choice", "ask_es": "¿Qué juegas casi siempre?", "options": [{"en": "a card game", "es": "un juego de cartas", "say": "a kard gueim"}, {"en": "a puzzle game", "es": "un juego de puzzle", "say": "a PA-sol gueim"}, {"en": "a soccer game", "es": "un juego de fútbol", "say": "a SA-ker gueim"}, {"en": "a racing game", "es": "un juego de carreras", "say": "a REI-sing gueim"}, {"en": "an adventure game", "es": "un juego de aventuras", "say": "an ad-VEN-cher gueim"}, {"en": "an online game", "es": "un juego en línea", "say": "an ON-lain gueim"}]},
+    {"id": "nowplace", "type": "choice", "ask_es": "¿Dónde juegas casi siempre?", "options": [{"en": "at home", "es": "en la casa", "say": "at joum"}, {"en": "in bed", "es": "en la cama", "say": "in bed"}, {"en": "on the couch", "es": "en el sillón", "say": "on de kauch"}, {"en": "in my room", "es": "en mi pieza", "say": "in mai rum"}, {"en": "on the bus", "es": "en la micro", "say": "on de bas"}]},
+    {"id": "gstate", "type": "choice", "ask_es": "¿Cómo te va en el juego ahora?", "options": [{"en": "winning", "es": "ganando", "say": "UI-ning"}, {"en": "losing", "es": "perdiendo", "say": "LU-sing"}, {"en": "learning", "es": "aprendiendo", "say": "LER-ning"}, {"en": "having fun", "es": "pasándolo bien", "say": "JA-ving fan"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm playing {pnow} right now.", "es": "Ahora mismo estoy jugando {pnow}.", "say": "aim PLEI-ing {pnow} rait nau"},
+    {"id": "p2", "en": "I'm {nowplace}.", "es": "Estoy {nowplace}.", "say": "aim {nowplace}"},
+    {"id": "p3", "en": "I'm {gstate}.", "es": "Estoy {gstate}.", "say": "aim {gstate}"},
+    {"id": "p4", "en": "What are you playing?", "es": "¿Qué estás jugando?", "say": "uat ar iu PLEI-ing", "reply": {"en": "A soccer game. It's fun.", "es": "Un juego de fútbol. Es entretenido.", "say": "a SA-ker gueim its fan"}},
+    {"id": "p5", "en": "Can you wait five minutes?", "es": "¿Puedes esperar cinco minutos?", "say": "kan iu ueit faiv MI-nits", "reply": {"en": "Yes, of course.", "es": "Sí, claro.", "say": "ies ov kors"}}
+  ],
+  "words": [
+    {"en": "playing", "es": "jugando", "say": "PLEI-ing"},
+    {"en": "right now", "es": "ahora mismo", "say": "rait nau"},
+    {"en": "wait", "es": "esperar", "say": "ueit"},
+    {"en": "five minutes", "es": "cinco minutos", "say": "faiv MI-nits"}
+  ],
+  "tip": {"id": "ing-now", "title_es": "Lo que haces ahora termina en ing", "scene_es": "Te llaman justo cuando estás jugando.", "phrases": ["p1"], "focus": ["playing"], "show": {"kind": "missing", "options": ["playing", "play"]}, "text_es": "«I play» es lo que haces siempre. «I'm playing» es lo que haces ahora."},
+  "hunt": [
+    {"en": "right now", "es": "ahora mismo", "say": "rait nau"},
+    {"en": "playing", "es": "jugando", "say": "PLEI-ing"},
+    {"en": "now loading", "es": "cargando ahora", "say": "nau LOU-ding", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "wait", "options": ["wait", "playing", "right"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you doing right now?", "es": "¿Qué estás haciendo ahora mismo?", "say": "uat ar iu DU-ing rait nau", "answer": "p1", "keywords": ["playing"]},
+    {"id": "q2", "en": "Where are you?", "es": "¿Dónde estás?", "say": "uer ar iu", "answer": "p2", "keywords": ["i'm"]},
+    {"id": "q3", "en": "Are you winning?", "es": "¿Vas ganando?", "say": "ar iu UI-ning", "answer": "p3", "keywords": ["i'm"]}
+  ],
+  "review": [
+    {"lesson": "video-games-25", "phrase": "p1"},
+    {"lesson": "video-games-27", "phrase": "p1"},
+    {"lesson": "video-games-21", "phrase": "p2"}
+  ]
+}
