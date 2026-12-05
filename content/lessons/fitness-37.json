@@ -30,7 +30,7 @@
       {"en": "a walk", "es": "salí a caminar", "say": "a uok"},
       {"en": "a long walk", "es": "di una caminata larga", "say": "a long uok"},
       {"en": "the bus", "es": "tomé la micro", "say": "de bas"},
-      {"en": "my bike", "es": "saqué la bicicleta", "say": "mai baik"},
+      {"en": "a bike ride", "es": "anduve en bicicleta", "say": "a baik raid"},
       {"en": "a shower", "es": "me duché", "say": "a SHAU-er"},
       {"en": "a nap", "es": "dormí siesta", "say": "a nap"},
       {"en": "photos", "es": "saqué fotos", "say": "FOU-tous"}
@@ -76,7 +76,7 @@
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
     {"type": "order_words", "phrase": "p2"},
-    {"type": "fill_gap", "phrase": "p3", "gap": "took", "options": ["took", "saw", "had"]},
+    {"type": "fill_gap", "phrase": "p3", "gap": "took", "options": ["took", "saw", "first"]},
     {"type": "order_words", "phrase": "p4"},
     {"type": "choose_phrase", "phrase": "p5"}
   ],

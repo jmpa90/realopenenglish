@@ -82,7 +82,7 @@
     {"type": "fill_gap", "phrase": "p5", "gap": "ago", "options": ["ago", "young", "then"]}
   ],
   "dialogue": [
-    {"id": "q1", "en": "What did you do back then?", "es": "¿Qué hacías en ese tiempo?", "say": "uat did iu du bak den", "answer": "p1", "keywords": ["young"]},
+    {"id": "q1", "en": "What did you do years ago?", "es": "¿Qué hacías hace años?", "say": "uat did iu du yirs a-GOU", "answer": "p1", "keywords": ["young"]},
     {"id": "q2", "en": "How were you back then?", "es": "¿Cómo eras en ese tiempo?", "say": "jau uer iu bak den", "answer": "p2", "keywords": ["was"]},
     {"id": "q3", "en": "And now?", "es": "¿Y ahora?", "say": "and nau", "answer": "p3", "keywords": ["now"]}
   ],

@@ -29,7 +29,7 @@
     {"id": "slept", "type": "choice", "ask_es": "¿Cómo dormiste anoche?", "options": [
       {"en": "very well", "es": "muy bien", "say": "VE-ri uel"},
       {"en": "well", "es": "bien", "say": "uel"},
-      {"en": "a little", "es": "poco", "say": "a LI-tol"},
+      {"en": "very little", "es": "muy poco", "say": "VE-ri LI-tol"},
       {"en": "badly", "es": "mal", "say": "BAD-li"},
       {"en": "eight hours", "es": "ocho horas", "say": "eit AU-ers"},
       {"en": "six hours", "es": "seis horas", "say": "siks AU-ers"}

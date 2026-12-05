@@ -67,7 +67,7 @@
   "hunt": [
     {"en": "active", "es": "activo, activa", "say": "AK-tiv"},
     {"en": "fun", "es": "divertido, divertida", "say": "fan"},
-    {"en": "she can run", "es": "ella puede correr", "say": "shi kan ran", "heard": true}
+    {"en": "well done", "es": "bien hecho", "say": "uel dan", "heard": true}
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},

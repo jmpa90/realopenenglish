@@ -30,7 +30,7 @@
       {"en": "get up early", "es": "levantarme temprano", "say": "guet ap ER-li"},
       {"en": "try yoga", "es": "probar yoga", "say": "trai IOU-ga"},
       {"en": "go swimming", "es": "ir a nadar", "say": "gou SUI-ming"},
-      {"en": "call a friend", "es": "llamar a alguien", "say": "kol a frend"},
+      {"en": "call a friend", "es": "llamar a un amigo o una amiga", "say": "kol a frend"},
       {"en": "rest", "es": "descansar", "say": "rest"}
     ]}
   ],
@@ -38,19 +38,20 @@
     {"id": "p1", "en": "I think exercise is {opin}.", "es": "Creo que el ejercicio es {opin}.", "say": "ai zink EK-ser-sais is {opin}"},
     {"id": "p2", "en": "I feel better when I {better}.", "es": "Me siento mejor cuando {better}.", "say": "ai fiil BE-ter uen ai {better}"},
     {"id": "p3", "en": "Maybe I can {maybe} tomorrow.", "es": "A lo mejor mañana puedo {maybe}.", "say": "MEI-bi ai kan {maybe} tu-MA-rou"},
-    {"id": "p4", "en": "Do you think walking is exercise?", "es": "¿Crees que caminar es ejercicio?", "say": "du iu zink UO-king is EK-ser-sais", "reply": {"en": "Yes, I think so.", "es": "Sí, creo que sí.", "say": "ies ai zink sou"}},
+    {"id": "p4", "en": "Do you think walking is boring?", "es": "¿Crees que caminar es aburrido?", "say": "du iu zink UO-king is BO-ring", "reply": {"en": "Yes, I think so.", "es": "Sí, creo que sí.", "say": "ies ai zink sou"}},
     {"id": "p5", "en": "Really? I don't think so.", "es": "¿En serio? Yo creo que no.", "say": "RII-li ai dount zink sou"}
   ],
   "words": [
     {"en": "better", "es": "mejor", "say": "BE-ter"},
     {"en": "when", "es": "cuando", "say": "uen"},
     {"en": "Maybe", "es": "a lo mejor, puede ser", "say": "MEI-bi"},
-    {"en": "walking", "es": "caminar, caminando", "say": "UO-king"}
+    {"en": "walking", "es": "caminar, caminando", "say": "UO-king"},
+    {"en": "boring", "es": "aburrido, aburrida", "say": "BO-ring"}
   ],
   "tip": {
     "id": "dont-think-so",
     "title_es": "«Creo que no» es I don't think so",
-    "scene_es": "Alguien dice algo y tú no estás de acuerdo.",
+    "scene_es": "Alguien dice que caminar es aburrido y tú no estás de acuerdo.",
     "phrases": ["p5"],
     "focus": ["don't"],
     "show": {"kind": "missing", "options": ["don't", "not"]},

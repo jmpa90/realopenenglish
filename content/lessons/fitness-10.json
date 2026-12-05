@@ -23,7 +23,7 @@
       {"en": "running", "es": "correr", "say": "RA-ning"},
       {"en": "swimming", "es": "nadar", "say": "SUI-ming"},
       {"en": "soccer", "es": "el fútbol", "say": "SA-ker"},
-      {"en": "the cold water", "es": "el agua fría", "say": "de kould UO-ter"},
+      {"en": "cold water", "es": "el agua fría", "say": "kould UO-ter"},
       {"en": "getting up early", "es": "levantarme temprano", "say": "GUE-ting ap ER-li"},
       {"en": "losing", "es": "perder", "say": "LU-sing"}
     ]},

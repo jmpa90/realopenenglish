@@ -6,16 +6,17 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Cómo me siento después",
-  "goal_es": "Vas a poder decir cómo te sientes después de caminar, cuál crees que es el mejor ejercicio, qué haces con el cansancio y si te duele algo.",
+  "goal_es": "Vas a poder decir cómo te sientes después de hacer ejercicio, cuál crees que es el mejor ejercicio, qué haces con el cansancio y si te duele algo.",
   "slots": [
-    {"id": "feelwalk", "type": "choice", "ask_es": "¿Cómo te sientes después de caminar un rato?", "options": [
+    {"id": "feelwalk", "type": "choice", "ask_es": "¿Cómo te sientes después de hacer ejercicio?", "options": [
       {"en": "great", "es": "muy bien", "say": "greit"},
       {"en": "good", "es": "bien", "say": "gud"},
       {"en": "happy", "es": "feliz", "say": "JA-pi"},
       {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
       {"en": "relaxed", "es": "[relajado/a]", "say": "ri-LAKST"},
       {"en": "full of energy", "es": "con mucha energía", "say": "ful ov E-ner-yi"},
-      {"en": "better", "es": "mejor", "say": "BE-ter"}
+      {"en": "better", "es": "mejor", "say": "BE-ter"},
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}
     ]},
     {"id": "bestex", "type": "choice", "ask_es": "¿Cuál crees que es el mejor ejercicio?", "options": [
       {"en": "walking", "es": "caminar", "say": "UO-king"},
@@ -43,7 +44,7 @@
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "I feel {feelwalk} after a walk.", "es": "Me siento {feelwalk} después de caminar.", "say": "ai fiil {feelwalk} AF-ter a uok"},
+    {"id": "p1", "en": "I feel {feelwalk} after I exercise.", "es": "Me siento {feelwalk} después de hacer ejercicio.", "say": "ai fiil {feelwalk} AF-ter ai EK-ser-sais"},
     {"id": "p2", "en": "I think {bestex} is the best exercise.", "es": "Creo que {bestex} es el mejor ejercicio.", "say": "ai zink {bestex} is de best EK-ser-sais"},
     {"id": "p3", "en": "I'm tired, so I'm going to {tiredso}.", "es": "Estoy [cansado/a], así que voy a {tiredso}.", "say": "aim TAI-erd sou aim GOU-ing tu {tiredso}"},
     {"id": "p4", "en": "How do you feel today?", "es": "¿Cómo te sientes hoy?", "say": "jau du iu fiil tu-DEI", "reply": {"en": "I feel great, thanks.", "es": "Me siento muy bien, gracias.", "say": "ai fiil greit zanks"}},
@@ -78,7 +79,7 @@
     {"type": "choose_meaning", "phrase": "p5"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "How do you feel after a walk?", "es": "¿Cómo te sientes después de caminar?", "say": "jau du iu fiil AF-ter a uok", "answer": "p1", "keywords": ["feel"]},
+    {"id": "q1", "en": "How do you feel after you exercise?", "es": "¿Cómo te sientes después de hacer ejercicio?", "say": "jau du iu fiil AF-ter iu EK-ser-sais", "answer": "p1", "keywords": ["feel"]},
     {"id": "q2", "en": "What exercise do you think is best?", "es": "¿Cuál crees que es el mejor ejercicio?", "say": "uat EK-ser-sais du iu zink is best", "answer": "p2", "keywords": ["think", "best"]},
     {"id": "q3", "en": "Are you tired today?", "es": "¿Estás [cansado/a] hoy?", "say": "ar iu TAI-erd tu-DEI", "answer": "p3", "keywords": ["tired", "so"]}
   ],
