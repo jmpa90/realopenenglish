@@ -1,0 +1,92 @@
+{
+  "format": 2,
+  "id": "travel-35",
+  "topic": "travel",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En el aeropuerto o el terminal",
+  "goal_es": "Vas a poder preguntar dónde está tu puerta, decir a dónde vas, pedir un asiento y pedir que te hablen más lento.",
+  "slots": [
+    {"id": "gate", "type": "choice", "ask_es": "Practiquemos con una puerta de embarque. ¿Qué número eliges?", "options": [
+      {"en": "three", "es": "tres", "say": "zrii"},
+      {"en": "five", "es": "cinco", "say": "faiv"},
+      {"en": "seven", "es": "siete", "say": "SE-ven"},
+      {"en": "nine", "es": "nueve", "say": "nain"},
+      {"en": "twelve", "es": "doce", "say": "tuelv"},
+      {"en": "fifteen", "es": "quince", "say": "fif-TIIN"},
+      {"en": "twenty", "es": "veinte", "say": "TUEN-ti"}
+    ]},
+    {"id": "dest", "name_of": "place", "type": "choice", "other": true, "ask_es": "¿A qué ciudad te gustaría ir en bus?", "options": [
+      {"en": "La Serena", "es": "La Serena", "say": "la se-RE-na"},
+      {"en": "Valdivia", "es": "Valdivia", "say": "bal-DI-bia"},
+      {"en": "Puerto Montt", "es": "Puerto Montt", "say": "PUER-to mont"},
+      {"en": "Santiago", "es": "Santiago", "say": "san-TIA-go"},
+      {"en": "Arica", "es": "Arica", "say": "a-RI-ka"},
+      {"en": "Iquique", "es": "Iquique", "say": "i-KI-ke"},
+      {"en": "Temuco", "es": "Temuco", "say": "te-MU-ko"},
+      {"en": "Antofagasta", "es": "Antofagasta", "say": "an-to-fa-GAS-ta"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Excuse me, where is gate {gate}?", "es": "Disculpa, ¿dónde está la puerta {gate}?", "say": "ik-SKIUS mi uer is gueit {gate}",
+     "reply": {"en": "It's over there.", "es": "Es por allá.", "say": "its OU-ver der"}},
+    {"id": "p2", "en": "I'm going to {dest}.", "es": "Voy a {dest}.", "say": "aim GOU-ing tu {dest}"},
+    {"id": "p3", "en": "I'd like a window seat, please.", "es": "Quisiera un asiento de ventana, por favor.", "say": "aid laik a UIN-dou siit pliis"},
+    {"id": "p4", "en": "Can you speak slowly, please?", "es": "¿Puedes hablar más lento, por favor?", "say": "kan iu spiik SLOU-li pliis",
+     "reply": {"en": "Of course.", "es": "Claro que sí.", "say": "ov kors"}},
+    {"id": "p5", "en": "Thanks. I can see it now.", "es": "Gracias. Ya la veo.", "say": "zanks ai kan sii it nau"}
+  ],
+  "words": [
+    {"en": "Excuse me", "es": "disculpa, perdón", "say": "ik-SKIUS mi"},
+    {"en": "gate", "es": "puerta (de embarque)", "say": "gueit"},
+    {"en": "window seat", "es": "asiento de ventana", "say": "UIN-dou siit"},
+    {"en": "slowly", "es": "lento, despacio", "say": "SLOU-li"},
+    {"en": "Thanks", "es": "gracias", "say": "zanks"}
+  ],
+  "tip": {
+    "id": "can-you",
+    "title_es": "Para pedir un favor: Can you",
+    "scene_es": "No entiendes lo que te dicen en el aeropuerto.",
+    "phrases": ["p4"],
+    "focus": ["Can you"],
+    "show": {"kind": "place"},
+    "text_es": "Para pedirle algo a alguien, la pregunta parte con «Can you». Con «please» al final suena amable."
+  },
+  "listen": {
+    "title_es": "Alguien pregunta algo en la calle",
+    "lines": [
+      {"who": "a", "en": "Excuse me. Where is the bus station?", "es": "Disculpa, ¿dónde está el terminal de buses?", "say": "ik-SKIUS mi uer is de bas STEI-shon"},
+      {"who": "b", "en": "It's near here. On the left.", "es": "Está cerca. A la izquierda.", "say": "its nir jir on de left"},
+      {"who": "a", "en": "Thank you very much.", "es": "Muchas gracias.", "say": "zank iu VE-ri mach"},
+      {"who": "b", "en": "You're welcome.", "es": "De nada.", "say": "iur UEL-kam"}
+    ],
+    "gloss": [
+      {"en": "left", "es": "izquierda", "say": "left"},
+      {"en": "You're welcome", "es": "de nada", "say": "iur UEL-kam"}
+    ],
+    "about_es": ["De cómo llegar al terminal de buses", "Del precio de un hotel", "De la comida de un viaje"]
+  },
+  "hunt": [
+    {"en": "Excuse me", "es": "disculpa, perdón", "say": "ik-SKIUS mi"},
+    {"en": "gate", "es": "puerta (de embarque)", "say": "gueit"},
+    {"en": "last call", "es": "última llamada", "say": "last kol", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "choose_meaning", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "slowly", "options": ["slowly", "gate", "thanks"]},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where are you going?", "es": "¿A dónde vas?", "say": "uer ar iu GOU-ing", "answer": "p2", "keywords": ["going"]},
+    {"id": "q2", "en": "Do you want a window seat?", "es": "¿Quieres asiento de ventana?", "say": "du iu uant a UIN-dou siit", "answer": "p3", "keywords": ["window"]},
+    {"id": "q3", "en": "Can you see the gate?", "es": "¿Ves la puerta?", "say": "kan iu sii de gueit", "answer": "p5", "keywords": ["see"]}
+  ],
+  "review": [
+    {"lesson": "travel-33", "phrase": "p1"},
+    {"lesson": "travel-19", "phrase": "p2"},
+    {"lesson": "travel-31", "phrase": "p2"}
+  ]
+}
