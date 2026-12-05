@@ -1,0 +1,54 @@
+{
+  "format": 2,
+  "id": "cars-35",
+  "topic": "cars",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En el taxi",
+  "goal_es": "Vas a poder decir a dónde vas, preguntar dónde tomar un taxi, pedir que paren, preguntar cómo puedes pagar y dar las gracias.",
+  "slots": [
+    {"id": "dest", "type": "choice", "ask_es": "¿A dónde vas?", "options": [{"en": "the airport", "es": "al aeropuerto", "say": "de ER-port"}, {"en": "the hotel", "es": "al hotel", "say": "de jou-TEL"}, {"en": "the bus station", "es": "al terminal de buses", "say": "de bas STEI-shon"}, {"en": "the hospital", "es": "al hospital", "say": "de JAS-pi-tal"}, {"en": "the stadium", "es": "al estadio", "say": "de STEI-di-am"}, {"en": "this address", "es": "a esta dirección", "say": "dis A-dres"}]},
+    {"id": "pay", "type": "choice", "ask_es": "¿Cómo quieres pagar?", "options": [{"en": "by card", "es": "con tarjeta", "say": "bai kard"}, {"en": "in cash", "es": "en efectivo", "say": "in kash"}, {"en": "in dollars", "es": "en dólares", "say": "in DA-lers"}, {"en": "with my phone", "es": "con el celular", "say": "uiz mai foun"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'd like to go to {dest}, please.", "es": "Quisiera ir {dest}, por favor.", "say": "aid laik tu gou tu {dest} pliis"},
+    {"id": "p2", "en": "Excuse me, where can I get a taxi?", "es": "Perdón, ¿dónde puedo tomar un taxi?", "say": "ik-SKIUS mi uer kan ai guet a TAK-si", "reply": {"en": "Right here.", "es": "Aquí mismo.", "say": "rait jir"}},
+    {"id": "p3", "en": "I'd like to stop here, please.", "es": "Quisiera parar aquí, por favor.", "say": "aid laik tu stap jir pliis"},
+    {"id": "p4", "en": "Can I pay {pay}?", "es": "¿Puedo pagar {pay}?", "say": "kan ai pei {pay}", "reply": {"en": "Yes, of course.", "es": "Sí, claro.", "say": "ies ov kors"}},
+    {"id": "p5", "en": "Thank you. I love your car.", "es": "Gracias. Me encanta tu auto.", "say": "zank iu ai lav ior kar"}
+  ],
+  "words": [
+    {"en": "go", "es": "ir", "say": "gou"},
+    {"en": "where", "es": "dónde", "say": "uer"},
+    {"en": "taxi", "es": "taxi", "say": "TAK-si"},
+    {"en": "stop", "es": "parar", "say": "stap"},
+    {"en": "here", "es": "aquí", "say": "jir"},
+    {"en": "pay", "es": "pagar", "say": "pei"}
+  ],
+  "tip": {"id": "excuse-me", "title_es": "Primero, Excuse me", "scene_es": "Estás en la calle y necesitas un taxi.", "phrases": ["p2"], "focus": ["Excuse me"], "show": {"kind": "place"}, "text_es": "Antes de preguntarle algo a alguien que no conoces, primero va «Excuse me»."},
+  "listen": {"title_es": "Un pasajero y un taxista", "gloss": [{"en": "sure", "es": "claro", "say": "shur"}, {"en": "yes", "es": "sí", "say": "ies"}], "lines": [{"who": "a", "en": "Excuse me, can I stop here?", "es": "Perdón, ¿puedo parar aquí?", "say": "ik-SKIUS mi kan ai stap jir"}, {"who": "b", "en": "Here? Sure.", "es": "¿Aquí? Claro.", "say": "jir shur"}, {"who": "a", "en": "Thank you. Can I pay by card?", "es": "Gracias. ¿Puedo pagar con tarjeta?", "say": "zank iu kan ai pei bai kard"}, {"who": "b", "en": "Yes, you can.", "es": "Sí, se puede.", "say": "ies iu kan"}], "about_es": ["De pagar un taxi", "De comprar un auto", "De una carrera"]},
+  "hunt": [
+    {"en": "where", "es": "dónde", "say": "uer"},
+    {"en": "stop", "es": "parar", "say": "stap"},
+    {"en": "keep the change", "es": "quédate con el vuelto", "say": "kiip de cheinch", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "go", "options": ["go", "stop", "pay"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where do you want to go?", "es": "¿A dónde quieres ir?", "say": "uer du iu uant tu gou", "answer": "p1", "keywords": ["like", "go"]},
+    {"id": "q2", "en": "Do you want to stop here?", "es": "¿Quieres parar aquí?", "say": "du iu uant tu stap jir", "answer": "p3", "keywords": ["stop", "here"]},
+    {"id": "q3", "en": "Do you like my car?", "es": "¿Te gusta mi auto?", "say": "du iu laik mai kar", "answer": "p5", "keywords": ["love"]}
+  ],
+  "review": [
+    {"lesson": "cars-33", "phrase": "p2"},
+    {"lesson": "cars-33", "phrase": "p3"},
+    {"lesson": "cars-31", "phrase": "p1"}
+  ]
+}
