@@ -1,0 +1,291 @@
+{
+  "format": 2,
+  "id": "cooking-31",
+  "topic": "cooking",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una llamada desde la cocina",
+  "goal_es": "Vas a poder contar qué estás haciendo justo ahora, avisar que tu plato ya casi está y preguntar si la otra persona está en la casa.",
+  "slots": [
+    {
+      "id": "nowact",
+      "type": "choice",
+      "ask_es": "¿Qué estás haciendo ahora mismo?",
+      "options": [
+        {
+          "en": "cooking",
+          "es": "cocinando",
+          "say": "KU-king"
+        },
+        {
+          "en": "washing the dishes",
+          "es": "lavando la loza",
+          "say": "UA-shing de DI-shis"
+        },
+        {
+          "en": "eating",
+          "es": "comiendo",
+          "say": "II-ting"
+        },
+        {
+          "en": "having lunch",
+          "es": "almorzando",
+          "say": "JA-ving lanch"
+        },
+        {
+          "en": "having tea",
+          "es": "tomando once",
+          "say": "JA-ving tii"
+        },
+        {
+          "en": "making bread",
+          "es": "haciendo pan",
+          "say": "MEI-king bred"
+        }
+      ]
+    },
+    {
+      "id": "oven",
+      "type": "choice",
+      "ask_es": "¿Qué está por quedar listo?",
+      "options": [
+        {
+          "en": "cake",
+          "es": "la torta",
+          "say": "keik"
+        },
+        {
+          "en": "bread",
+          "es": "el pan",
+          "say": "bred"
+        },
+        {
+          "en": "cazuela",
+          "es": "la cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "soup",
+          "es": "la sopa",
+          "say": "sup"
+        },
+        {
+          "en": "rice",
+          "es": "el arroz",
+          "say": "rais"
+        },
+        {
+          "en": "pasta",
+          "es": "la pasta",
+          "say": "PAS-ta"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Right now, I'm {nowact}.",
+      "es": "Ahora mismo estoy {nowact}.",
+      "say": "rait nau aim {nowact}"
+    },
+    {
+      "id": "p2",
+      "en": "The {oven} is almost ready.",
+      "es": "Ya casi está {oven}.",
+      "say": "de {oven} is OL-moust RE-di"
+    },
+    {
+      "id": "p3",
+      "en": "Are you at home?",
+      "es": "¿Estás en la casa?",
+      "say": "ar iu at joum",
+      "reply": {
+        "en": "Yes, I'm at home.",
+        "es": "Sí, estoy en la casa.",
+        "say": "ies aim at joum"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "Sorry, I'm cooking. Can I call you later?",
+      "es": "Perdón, estoy cocinando. ¿Te llamo más rato?",
+      "say": "SA-ri aim KU-king kan ai kol iu LEI-ter",
+      "reply": {
+        "en": "Sure, bye.",
+        "es": "Ya, chao.",
+        "say": "shur bai"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I'm at home, in the kitchen.",
+      "es": "Estoy en la casa, en la cocina.",
+      "say": "aim at joum in de KI-chen"
+    }
+  ],
+  "words": [
+    {
+      "en": "Right now",
+      "es": "ahora mismo",
+      "say": "rait nau"
+    },
+    {
+      "en": "almost",
+      "es": "casi",
+      "say": "OL-moust"
+    },
+    {
+      "en": "home",
+      "es": "casa, hogar",
+      "say": "joum"
+    },
+    {
+      "en": "cooking",
+      "es": "cocinando",
+      "say": "KU-king"
+    }
+  ],
+  "tip": {
+    "id": "at-home",
+    "title_es": "En la casa: at home",
+    "scene_es": "Llamas a alguien y quieres saber si está en la casa.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "at"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "at",
+        "in"
+      ]
+    },
+    "text_es": "«En la casa» se dice «at home», sin «the».",
+    "why_es": "En español decimos «en la casa». En inglés es «at home»: con at y sin the. «I'm at home» es «estoy en la casa»."
+  },
+  "listen": {
+    "title_es": "Dos personas hablan por teléfono",
+    "lines": [
+      {
+        "who": "a",
+        "en": "What are you doing?",
+        "es": "¿Qué estás haciendo?",
+        "say": "uat ar iu DU-ing"
+      },
+      {
+        "who": "b",
+        "en": "I'm cooking. And you?",
+        "es": "Estoy cocinando. ¿Y tú?",
+        "say": "aim KU-king and iu"
+      },
+      {
+        "who": "a",
+        "en": "I'm at home. I'm having tea.",
+        "es": "Estoy en la casa. Estoy tomando once.",
+        "say": "aim at joum aim JA-ving tii"
+      }
+    ],
+    "about_es": [
+      "De lo que están haciendo",
+      "De un viaje",
+      "Del trabajo"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "right now",
+      "es": "ahora mismo",
+      "say": "rait nau"
+    },
+    {
+      "en": "at home",
+      "es": "en la casa",
+      "say": "at joum"
+    },
+    {
+      "en": "it's almost ready",
+      "es": "ya casi está",
+      "say": "its OL-moust RE-di",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "almost",
+      "options": [
+        "almost",
+        "home",
+        "now"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What are you doing right now?",
+      "es": "¿Qué estás haciendo ahora mismo?",
+      "say": "uat ar iu DU-ing rait nau",
+      "answer": "p1",
+      "keywords": [
+        "now"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Is it ready?",
+      "es": "¿Está listo?",
+      "say": "is it RE-di",
+      "answer": "p2",
+      "keywords": [
+        "almost",
+        "ready"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where are you?",
+      "es": "¿Dónde estás?",
+      "say": "uer ar iu",
+      "answer": "p5",
+      "keywords": [
+        "home"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-29",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-29",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "cooking-25",
+      "phrase": "p3"
+    }
+  ]
+}
