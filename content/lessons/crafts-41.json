@@ -57,14 +57,14 @@
     {"en": "hours", "es": "horas", "say": "AU-ers"}
   ],
   "tip": {
-    "id": "i-think",
-    "title_es": "Creo que: I think",
-    "scene_es": "Te preguntan qué piensas de las cosas hechas a mano.",
-    "phrases": ["p2"],
-    "focus": ["I think"],
-    "show": {"kind": "match", "chunks": [{"es": "Creo que", "en": "I think"}, {"es": "las cosas hechas a mano", "en": "handmade things"}, {"es": "son {handmadeis}", "en": "are {handmadeis}."}]},
-    "text_es": "«Creo que» es «I think». Después va la frase completa, sin «que».",
-    "why_es": "Para dar tu opinión: I think y la frase. «I think handmade things are special». En español decimos «creo que»; en inglés el «que» casi siempre se salta."
+    "id": "i-feel",
+    "title_es": "Me siento: I feel",
+    "scene_es": "Te preguntan cómo te sientes cuando haces cosas a mano.",
+    "phrases": ["p1"],
+    "focus": ["I feel"],
+    "show": {"kind": "missing", "options": ["I feel", "Me feel"]},
+    "text_es": "«Me siento» es «I feel». En inglés no lleva «me»: la frase parte por «I».",
+    "why_es": "En español decimos «me siento libre». En inglés es I feel y cómo te sientes, sin nada en medio: «I feel free», «I feel happy». Con «creo que» pasa algo parecido: «I think handmade things are special», sin «que»."
   },
   "hunt": [
     {"en": "handmade", "es": "hecho a mano", "say": "jand-MEID"},
@@ -79,7 +79,7 @@
     {"type": "choose_meaning", "phrase": "p5"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "How do you feel when you work?", "es": "¿Cómo te sientes cuando haces cosas?", "say": "jau du iu fiil uen iu uerk", "answer": "p1", "keywords": ["feel"]},
+    {"id": "q1", "en": "How do you feel when making things?", "es": "¿Cómo te sientes cuando haces cosas?", "say": "jau du iu fiil uen MEI-king zings", "answer": "p1", "keywords": ["feel"]},
     {"id": "q2", "en": "What do you think of handmade things?", "es": "¿Qué piensas de lo hecho a mano?", "say": "uat du iu zink ov jand-MEID zings", "answer": "p2", "keywords": ["think"]},
     {"id": "q3", "en": "When do you want to make things?", "es": "¿Cuándo te dan ganas de hacer cosas?", "say": "uen du iu uant tu meik zings", "answer": "p3", "keywords": ["when"]}
   ],

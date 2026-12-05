@@ -10,7 +10,7 @@
   "slots": [
     {"id": "lets", "type": "choice", "ask_es": "¿Qué te gustaría proponerle a alguien?", "options": [
       {"en": "make something", "es": "Hagamos algo", "say": "meik SAM-zing"},
-      {"en": "visit the fair", "es": "Vamos a la feria", "say": "VI-sit de fer"},
+      {"en": "visit the fair", "es": "Vamos a la feria de artesanía", "say": "VI-sit de fer"},
       {"en": "take a class", "es": "Tomemos un taller", "say": "teik a klas"},
       {"en": "paint something", "es": "Pintemos algo", "say": "peint SAM-zing"},
       {"en": "buy materials", "es": "Compremos materiales", "say": "bai ma-TI-ri-als"},

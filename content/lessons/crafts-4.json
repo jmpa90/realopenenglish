@@ -23,7 +23,7 @@
       {"en": "hard", "es": "difícil", "say": "jard"},
       {"en": "slow", "es": "lento", "say": "slou"},
       {"en": "long", "es": "largo", "say": "long"},
-      {"en": "new", "es": "nuevo", "say": "nu"},
+      {"en": "colorful", "es": "colorido", "say": "KA-ler-ful"},
       {"en": "special", "es": "especial", "say": "SPE-shal"}
     ]}
   ],
@@ -50,7 +50,7 @@
     "focus": ["it's"],
     "show": {"kind": "missing", "options": ["it's", "is"]},
     "text_es": "Después de «because» va una frase completa: «it's», no solo «is».",
-    "why_es": "Because es «porque». En español decimos «porque es relajante» y no hace falta más. En inglés la razón es una frase completa y no puede faltar el it's: «because it's relaxing», «because it's fun». Decir «because is» es el error más común."
+    "why_es": "Because es «porque». En español decimos «porque es relajante» y no hace falta más. En inglés la razón es una frase completa y no puede faltar el it's: «because it's relaxing», «because it's fun». Si se te escapa «because is relaxing», te entienden igual."
   },
   "hunt": [
     {"en": "because", "es": "porque", "say": "bi-KOS"},

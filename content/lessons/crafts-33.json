@@ -18,7 +18,7 @@
       {"en": "some paper", "es": "papel", "say": "sam PEI-per"},
       {"en": "some nails", "es": "clavos", "say": "sam neils"}
     ]},
-    {"id": "color", "type": "choice", "ask_es": "¿En qué color lo pedirías?", "options": [
+    {"id": "color", "type": "choice", "ask_es": "¿Y en qué color?", "options": [
       {"en": "red", "es": "rojo", "say": "red"},
       {"en": "blue", "es": "azul", "say": "blu"},
       {"en": "green", "es": "verde", "say": "griin"},
@@ -40,7 +40,7 @@
   ],
   "phrases": [
     {"id": "p1", "en": "I'd like {buy}, please.", "es": "Quería {buy}, por favor.", "say": "aid laik {buy} pliis"},
-    {"id": "p2", "en": "I'd like it in {color}.", "es": "Lo quería en {color}.", "say": "aid laik it in {color}"},
+    {"id": "p2", "en": "In {color}, please.", "es": "En {color}, por favor.", "say": "in {color} pliis"},
     {"id": "p3", "en": "How much is it?", "es": "¿Cuánto es?", "say": "jau mach is it",
      "reply": {"en": "It's five thousand.", "es": "Son cinco mil.", "say": "its faiv ZAU-sand"}},
     {"id": "p4", "en": "Excuse me, where is the {wherex}?", "es": "Perdón, ¿dónde está {wherex}?", "say": "ik-SKIUS mi uer is de {wherex}",
@@ -77,7 +77,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "Can I help you?", "es": "¿Te puedo ayudar?", "say": "kan ai jelp iu", "answer": "p1", "keywords": ["like", "please"]},
-    {"id": "q2", "en": "What color do you want?", "es": "¿En qué color lo quieres?", "say": "uat KA-ler du iu uant", "answer": "p2", "keywords": ["like", "in"]},
+    {"id": "q2", "en": "What color do you want?", "es": "¿Qué color quieres?", "say": "uat KA-ler du iu uant", "answer": "p2", "keywords": ["in", "please"]},
     {"id": "q3", "en": "Is that all?", "es": "¿Eso es todo?", "say": "is dat ol", "answer": "p5", "keywords": ["all", "thank"]}
   ],
   "review": [

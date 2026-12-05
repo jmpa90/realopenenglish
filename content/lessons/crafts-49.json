@@ -25,7 +25,8 @@
       {"en": "knitting", "es": "tejer", "say": "NI-ting"},
       {"en": "working with wood", "es": "trabajar con madera", "say": "UER-king uiz uud"},
       {"en": "fixing things", "es": "arreglar cosas", "say": "FIK-sing zings"},
-      {"en": "learning", "es": "aprender", "say": "LER-ning"}
+      {"en": "learning", "es": "aprender", "say": "LER-ning"},
+      {"en": "cooking", "es": "cocinar", "say": "KU-king"}
     ]},
     {"id": "nowc", "type": "choice", "ask_es": "¿Y ahora qué haces?", "options": [
       {"en": "more things", "es": "más cosas", "say": "mor zings"},
@@ -73,7 +74,7 @@
     {"type": "fill_gap", "phrase": "p5", "gap": "still", "options": ["still", "young", "ago"]}
   ],
   "dialogue": [
-    {"id": "q1", "en": "What did you do back then?", "es": "¿Qué hacías en esos años?", "say": "uat did iu du bak den", "answer": "p1", "keywords": ["young"]},
+    {"id": "q1", "en": "What did you do years ago?", "es": "¿Qué hacías hace años?", "say": "uat did iu du yirs a-GOU", "answer": "p1", "keywords": ["young"]},
     {"id": "q2", "en": "What did you love?", "es": "¿Qué te encantaba?", "say": "uat did iu lav", "answer": "p2", "keywords": ["loved"]},
     {"id": "q3", "en": "What do you make now?", "es": "¿Qué haces ahora?", "say": "uat du iu meik nau", "answer": "p3", "keywords": ["now"]}
   ],

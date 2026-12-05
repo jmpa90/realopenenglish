@@ -55,14 +55,14 @@
     {"en": "fast", "es": "rápido", "say": "fast"}
   ],
   "tip": {
-    "id": "third-s",
-    "title_es": "Otra persona: la acción lleva s",
-    "scene_es": "Cuentas cómo trabaja esa persona que también hace cosas a mano.",
-    "phrases": ["p2"],
-    "focus": ["works"],
-    "show": {"kind": "missing", "options": ["works", "work"]},
-    "text_es": "Para ti: «I work». Para otra persona: «works», con una s al final.",
-    "why_es": "En inglés la acción casi no cambia, salvo en un caso: cuando hablas de otra persona, se le agrega una s. I work, pero she works; I make, pero he makes. Esa s es la que avisa que hablas de otra persona."
+    "id": "doesnt",
+    "title_es": "Para otra persona, doesn't",
+    "scene_es": "Cuentas qué no le gusta hacer a esa persona que también hace cosas a mano.",
+    "phrases": ["p3"],
+    "focus": ["doesn't"],
+    "show": {"kind": "missing", "options": ["doesn't", "don't"]},
+    "text_es": "Para ti: «I don't like». Para otra persona: «doesn't like».",
+    "why_es": "Para decir que no, tú usas don't: «I don't like to iron». Cuando hablas de otra persona, don't cambia a doesn't: «He doesn't like to iron». Como doesn't ya lleva la s, like queda sin s."
   },
   "sound": {
     "id": "final",
@@ -73,7 +73,7 @@
   "hunt": [
     {"en": "makes", "es": "hace", "say": "meiks"},
     {"en": "works", "es": "trabaja", "say": "uerks"},
-    {"en": "she made this", "es": "ella hizo esto", "say": "shi meid dis", "heard": true}
+    {"en": "practice makes perfect", "es": "la práctica hace al maestro", "say": "PRAK-tis meiks PER-fekt", "heard": true}
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},

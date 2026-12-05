@@ -5,7 +5,7 @@
   "lesson": 39,
   "kind": "lesson",
   "level": "a0",
-  "title_es": "La última vez que nos vimos",
+  "title_es": "Un buen rato con alguien",
   "goal_es": "Vas a poder contar cuándo viste a esa persona que también hace cosas, de qué te contó y qué hicieron, y preguntarle a alguien qué hizo la semana pasada.",
   "slots": [
     {"id": "cfriend", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien que también hace cosas a mano?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
@@ -16,7 +16,8 @@
       {"en": "last weekend", "es": "el fin de semana pasado", "say": "last UIIK-end"},
       {"en": "on Sunday", "es": "el domingo", "say": "on SAN-dei"},
       {"en": "two days ago", "es": "hace dos días", "say": "tu deis a-GOU"},
-      {"en": "last month", "es": "el mes pasado", "say": "last manz"}
+      {"en": "last month", "es": "el mes pasado", "say": "last manz"},
+      {"en": "last year", "es": "el año pasado", "say": "last yir"}
     ]},
     {"id": "toldabout", "type": "choice", "ask_es": "Esa vez, ¿de qué te contó?", "options": [
       {"en": "a new project", "es": "un proyecto nuevo", "say": "a nu PRA-yekt"},
@@ -53,14 +54,14 @@
     {"en": "together", "es": "juntos, juntas", "say": "tu-GUE-der"}
   ],
   "tip": {
-    "id": "people-past",
-    "title_es": "En el pasado no hay s",
+    "id": "past-irregular",
+    "title_es": "Contó se dice told",
     "scene_es": "Cuentas de qué te habló esa persona la última vez.",
     "phrases": ["p2"],
     "focus": ["told"],
-    "show": {"kind": "missing", "options": ["told", "tells"]},
-    "text_es": "En el pasado la acción es igual para todos: «told», sin s.",
-    "why_es": "En el presente, otra persona lleva s: she tells, he makes. En el pasado no: I told, she told, we told. Por eso el pasado es más fácil: una sola forma para todos."
+    "show": {"kind": "missing", "options": ["told", "tell"]},
+    "text_es": "En pasado «tell» no agrega -ed: cambia a «told». Con «see» pasa igual: «saw».",
+    "why_es": "Muchas acciones forman el pasado con -ed: talked, worked, laughed. Otras cambian por completo y se aprenden así, como palabras: tell, told; see, saw; have, had. Son de las más usadas."
   },
   "hunt": [
     {"en": "saw", "es": "vi", "say": "so"},
@@ -75,7 +76,7 @@
     {"type": "choose_phrase", "phrase": "p5"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "When did you see {cfriend}?", "es": "¿Cuándo viste a {cfriend}?", "say": "uen did iu sii {cfriend}", "answer": "p1", "keywords": ["saw"]},
+    {"id": "q1", "en": "When did you last see {cfriend}?", "es": "¿Cuándo viste a {cfriend} por última vez?", "say": "uen did iu last sii {cfriend}", "answer": "p1", "keywords": ["saw"]},
     {"id": "q2", "en": "What did {cfriend} tell you?", "es": "¿Qué te contó {cfriend}?", "say": "uat did {cfriend} tel iu", "answer": "p2", "keywords": ["told", "about"]},
     {"id": "q3", "en": "Did you have fun?", "es": "¿Lo pasaron bien?", "say": "did iu jav fan", "answer": "p4", "keywords": ["fun"]}
   ],

@@ -5,10 +5,10 @@
   "lesson": 43,
   "kind": "lesson",
   "level": "a0",
-  "title_es": "Lo que pienso de mi trabajo",
-  "goal_es": "Vas a poder decir qué piensas de tu trabajo, qué haces cuando te cansas, cómo te sientes al terminar y preguntarle a alguien su opinión.",
+  "title_es": "Qué pienso de lo que hago",
+  "goal_es": "Vas a poder decir qué piensas de lo que haces a mano, qué haces cuando te cansas, cómo te sientes al terminar y preguntarle a alguien su opinión.",
   "slots": [
-    {"id": "mywork", "type": "choice", "ask_es": "¿Qué piensas de tu trabajo?", "options": [
+    {"id": "mywork", "type": "choice", "ask_es": "¿Qué piensas de lo que haces a mano?", "options": [
       {"en": "good", "es": "es bueno", "say": "gud"},
       {"en": "very good", "es": "es muy bueno", "say": "VE-ri gud"},
       {"en": "OK", "es": "está bien", "say": "ou-KEI"},
