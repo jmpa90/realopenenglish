@@ -1,0 +1,383 @@
+{
+  "format": 2,
+  "id": "daily-life-24",
+  "topic": "daily-life",
+  "lesson": 24,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que le gusta y lo que no",
+  "goal_es": "Vas a poder contar qué le gusta y qué no le gusta a esa persona, y de qué hablan siempre. Y preguntarle a alguien qué le gusta.",
+  "slots": [
+    {
+      "id": "person",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 20
+    },
+    {
+      "id": "plike",
+      "type": "choice",
+      "ask_es": "¿Qué le gusta?",
+      "options": [
+        {
+          "en": "music",
+          "es": "la música",
+          "say": "MIU-sik"
+        },
+        {
+          "en": "soccer",
+          "es": "el fútbol",
+          "say": "SA-ker"
+        },
+        {
+          "en": "good food",
+          "es": "la buena comida",
+          "say": "gud fud"
+        },
+        {
+          "en": "dancing",
+          "es": "bailar",
+          "say": "DAN-sing"
+        },
+        {
+          "en": "cooking",
+          "es": "cocinar",
+          "say": "KU-king"
+        },
+        {
+          "en": "reading",
+          "es": "leer",
+          "say": "RII-ding"
+        },
+        {
+          "en": "the beach",
+          "es": "la playa",
+          "say": "de biich"
+        },
+        {
+          "en": "TV",
+          "es": "la tele",
+          "say": "ti-VII"
+        }
+      ]
+    },
+    {
+      "id": "pdis",
+      "type": "choice",
+      "ask_es": "¿Qué no le gusta?",
+      "options": [
+        {
+          "en": "the cold",
+          "es": "el frío",
+          "say": "de kould"
+        },
+        {
+          "en": "the heat",
+          "es": "el calor",
+          "say": "de jiit"
+        },
+        {
+          "en": "noise",
+          "es": "el ruido",
+          "say": "nois"
+        },
+        {
+          "en": "traffic",
+          "es": "el tráfico",
+          "say": "TRA-fik"
+        },
+        {
+          "en": "the rain",
+          "es": "la lluvia",
+          "say": "de rein"
+        },
+        {
+          "en": "spicy food",
+          "es": "la comida picante",
+          "say": "SPAI-si fud"
+        },
+        {
+          "en": "getting up early",
+          "es": "levantarse temprano",
+          "say": "GUE-ting ap ER-li"
+        },
+        {
+          "en": "soccer",
+          "es": "el fútbol",
+          "say": "SA-ker"
+        }
+      ]
+    },
+    {
+      "id": "ptalk",
+      "type": "choice",
+      "ask_es": "¿De qué hablan siempre?",
+      "options": [
+        {
+          "en": "everything",
+          "es": "todo",
+          "say": "EV-ri-zing"
+        },
+        {
+          "en": "the family",
+          "es": "la familia",
+          "say": "de FA-mi-li"
+        },
+        {
+          "en": "work",
+          "es": "trabajo",
+          "say": "uerk"
+        },
+        {
+          "en": "our day",
+          "es": "nuestro día",
+          "say": "AU-er dei"
+        },
+        {
+          "en": "food",
+          "es": "comida",
+          "say": "fud"
+        },
+        {
+          "en": "the news",
+          "es": "las noticias",
+          "say": "de nus"
+        },
+        {
+          "en": "the kids",
+          "es": "los niños",
+          "say": "de kids"
+        },
+        {
+          "en": "health",
+          "es": "la salud",
+          "say": "jelz"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{person} likes {plike}.",
+      "es": "A {person} le gusta {plike}.",
+      "say": "{person} laiks {plike}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} doesn't like {pdis}.",
+      "es": "No le gusta {pdis}.",
+      "say": "{he} DA-sent laik {pdis}"
+    },
+    {
+      "id": "p3",
+      "en": "{he} knows me very well.",
+      "es": "Me conoce muy bien.",
+      "say": "{he} nous mi VE-ri uel"
+    },
+    {
+      "id": "p4",
+      "en": "And you? What do you like to do?",
+      "es": "¿Y a ti? ¿Qué te gusta hacer?",
+      "say": "and iu uat du iu laik tu du",
+      "reply": {
+        "en": "I like to see my friends.",
+        "es": "Me gusta ver a mis amigos.",
+        "say": "ai laik tu sii mai frends"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "We always talk about {ptalk}.",
+      "es": "Siempre hablamos de {ptalk}.",
+      "say": "ui OL-ueis tok a-BAUT {ptalk}"
+    }
+  ],
+  "words": [
+    {
+      "en": "likes",
+      "es": "le gusta",
+      "say": "laiks"
+    },
+    {
+      "en": "doesn't like",
+      "es": "no le gusta",
+      "say": "DA-sent laik"
+    },
+    {
+      "en": "knows",
+      "es": "conoce, sabe",
+      "say": "nous"
+    },
+    {
+      "en": "always",
+      "es": "siempre",
+      "say": "OL-ueis"
+    }
+  ],
+  "tip": {
+    "id": "he-she",
+    "title_es": "Siempre se dice quién: He o She",
+    "scene_es": "Cuentas qué no le gusta a esa persona.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "{he}"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "He",
+        "She"
+      ]
+    },
+    "text_es": "En español basta «No le gusta». En inglés siempre va adelante «He» para él o «She» para ella.",
+    "why_es": "En español la frase puede empezar directo con la acción: «No le gusta el frío», «Me conoce muy bien». En inglés nunca: primero se dice quién, He si es hombre y She si es mujer, y después la acción."
+  },
+  "listen": {
+    "title_es": "Dos personas hablan de su gente",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Who do you talk to every day?",
+        "es": "¿Con quién hablas todos los días?",
+        "say": "ju du iu tok tu EV-ri dei"
+      },
+      {
+        "who": "b",
+        "en": "My sister. We talk at night.",
+        "es": "Con mi hermana. Hablamos en la noche.",
+        "say": "mai SIS-ter ui tok at nait"
+      },
+      {
+        "who": "a",
+        "en": "That's nice. I talk to my dad.",
+        "es": "Qué lindo. Yo hablo con mi papá.",
+        "say": "dats nais ai tok tu mai dad"
+      }
+    ],
+    "about_es": [
+      "De con quién hablan todos los días",
+      "De lo que van a comer hoy",
+      "De a qué hora se levantan"
+    ],
+    "gloss": [
+      {
+        "en": "sister",
+        "es": "hermana",
+        "say": "SIS-ter"
+      },
+      {
+        "en": "dad",
+        "es": "papá",
+        "say": "dad"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "knows",
+      "es": "conoce, sabe",
+      "say": "nous"
+    },
+    {
+      "en": "always",
+      "es": "siempre",
+      "say": "OL-ueis"
+    },
+    {
+      "en": "you know",
+      "es": "tú sabes",
+      "say": "iu nou",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "knows",
+      "options": [
+        "knows",
+        "likes",
+        "talk"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "always",
+      "options": [
+        "always",
+        "very",
+        "well"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What does {person} like?",
+      "es": "¿Qué le gusta a {person}?",
+      "say": "uat das {person} laik",
+      "answer": "p1",
+      "keywords": [
+        "likes"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Does {he} like {pdis}?",
+      "es": "¿Le gusta {pdis}?",
+      "say": "das {he} laik {pdis}",
+      "answer": "p2",
+      "keywords": [
+        "doesn't"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What do you talk about?",
+      "es": "¿De qué hablan?",
+      "say": "uat du iu tok a-BAUT",
+      "answer": "p5",
+      "keywords": [
+        "talk",
+        "about"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-22",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-22",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-16",
+      "phrase": "p2"
+    }
+  ]
+}

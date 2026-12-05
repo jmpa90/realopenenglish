@@ -1,0 +1,329 @@
+{
+  "format": 2,
+  "id": "daily-life-22",
+  "topic": "daily-life",
+  "lesson": 22,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Te cuento más de alguien",
+  "goal_es": "Vas a poder contar qué tiene y dónde vive la persona con la que hablas todos los días, y cuándo conversan más.",
+  "slots": [
+    {
+      "id": "person",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 20
+    },
+    {
+      "id": "phas",
+      "type": "choice",
+      "ask_es": "¿Qué tiene esa persona?",
+      "options": [
+        {
+          "en": "a dog",
+          "es": "un perro",
+          "say": "a dog"
+        },
+        {
+          "en": "a cat",
+          "es": "un gato",
+          "say": "a kat"
+        },
+        {
+          "en": "a car",
+          "es": "un auto",
+          "say": "a kar"
+        },
+        {
+          "en": "a bike",
+          "es": "una bicicleta",
+          "say": "a baik"
+        },
+        {
+          "en": "a garden",
+          "es": "un jardín",
+          "say": "a GAR-den"
+        },
+        {
+          "en": "a big family",
+          "es": "una familia grande",
+          "say": "a big FA-mi-li"
+        },
+        {
+          "en": "a good job",
+          "es": "un buen trabajo",
+          "say": "a gud yab"
+        },
+        {
+          "en": "many friends",
+          "es": "muchos amigos",
+          "say": "ME-ni frends"
+        }
+      ]
+    },
+    {
+      "id": "plives",
+      "type": "choice",
+      "ask_es": "¿Dónde vive?",
+      "options": [
+        {
+          "en": "with me",
+          "es": "conmigo",
+          "say": "uiz mi"
+        },
+        {
+          "en": "near my home",
+          "es": "cerca de mi casa",
+          "say": "nir mai joum"
+        },
+        {
+          "en": "in my neighborhood",
+          "es": "en mi barrio",
+          "say": "in mai NEI-ber-jud"
+        },
+        {
+          "en": "in my city",
+          "es": "en mi ciudad",
+          "say": "in mai SI-ti"
+        },
+        {
+          "en": "in another city",
+          "es": "en otra ciudad",
+          "say": "in a-NA-der SI-ti"
+        },
+        {
+          "en": "far away",
+          "es": "lejos",
+          "say": "far a-UEI"
+        },
+        {
+          "en": "in another country",
+          "es": "en otro país",
+          "say": "in a-NA-der KAN-tri"
+        }
+      ]
+    },
+    {
+      "id": "ptime",
+      "type": "choice",
+      "ask_es": "¿Cuándo conversan más?",
+      "options": [
+        {
+          "en": "in the morning",
+          "es": "en la mañana",
+          "say": "in de MOR-ning"
+        },
+        {
+          "en": "at lunch",
+          "es": "a la hora de almuerzo",
+          "say": "at lanch"
+        },
+        {
+          "en": "in the afternoon",
+          "es": "en la tarde",
+          "say": "in de af-ter-NUN"
+        },
+        {
+          "en": "at night",
+          "es": "en la noche",
+          "say": "at nait"
+        },
+        {
+          "en": "all day",
+          "es": "todo el día",
+          "say": "ol dei"
+        },
+        {
+          "en": "on the phone",
+          "es": "por teléfono",
+          "say": "on de foun"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{person} has {phas}.",
+      "es": "{person} tiene {phas}.",
+      "say": "{person} jas {phas}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} lives {plives}.",
+      "es": "Vive {plives}.",
+      "say": "{he} livs {plives}"
+    },
+    {
+      "id": "p3",
+      "en": "I talk to {person} a lot.",
+      "es": "Hablo mucho con {person}.",
+      "say": "ai tok tu {person} a lat"
+    },
+    {
+      "id": "p4",
+      "en": "Who do you talk to every day?",
+      "es": "¿Con quién hablas tú todos los días?",
+      "say": "ju du iu tok tu EV-ri dei",
+      "reply": {
+        "en": "I talk to my sister.",
+        "es": "Hablo con mi hermana.",
+        "say": "ai tok tu mai SIS-ter"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "We usually talk {ptime}.",
+      "es": "Normalmente conversamos {ptime}.",
+      "say": "ui IU-yu-a-li tok {ptime}"
+    }
+  ],
+  "words": [
+    {
+      "en": "He",
+      "es": "él",
+      "say": "ji",
+      "note_es": "Para ella se dice She."
+    },
+    {
+      "en": "has",
+      "es": "tiene",
+      "say": "jas"
+    },
+    {
+      "en": "lives",
+      "es": "vive",
+      "say": "livs"
+    },
+    {
+      "en": "usually",
+      "es": "normalmente",
+      "say": "IU-yu-a-li"
+    }
+  ],
+  "tip": {
+    "id": "has",
+    "title_es": "Para otra persona, has",
+    "scene_es": "Cuentas qué tiene esa persona.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "has"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "has",
+        "have"
+      ]
+    },
+    "text_es": "Si hablas de ti, es «I have». Si hablas de otra persona, cambia a «has».",
+    "why_es": "Tú dices «I have a dog». Cuando hablas de él o de ella, have cambia a has: «She has a dog». Es la misma acción, «tener»: solo cambia la forma, como «tengo» y «tiene»."
+  },
+  "hunt": [
+    {
+      "en": "has",
+      "es": "tiene",
+      "say": "jas"
+    },
+    {
+      "en": "lives",
+      "es": "vive",
+      "say": "livs"
+    },
+    {
+      "en": "far away",
+      "es": "lejos",
+      "say": "far a-UEI",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "lives",
+      "options": [
+        "lives",
+        "has",
+        "talk"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "has",
+      "options": [
+        "has",
+        "lives",
+        "talk"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What does {person} have?",
+      "es": "¿Qué tiene {person}?",
+      "say": "uat das {person} jav",
+      "answer": "p1",
+      "keywords": [
+        "has"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Where does {person} live?",
+      "es": "¿Dónde vive {person}?",
+      "say": "uer das {person} liv",
+      "answer": "p2",
+      "keywords": [
+        "lives"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When do you talk?",
+      "es": "¿Cuándo conversan?",
+      "say": "uen du iu tok",
+      "answer": "p5",
+      "keywords": [
+        "usually",
+        "talk"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-16",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-18",
+      "phrase": "p1"
+    }
+  ]
+}

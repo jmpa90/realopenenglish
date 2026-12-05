@@ -1,0 +1,352 @@
+{
+  "format": 2,
+  "id": "daily-life-21",
+  "topic": "daily-life",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien que veo seguido",
+  "goal_es": "Vas a poder contar dónde vive y qué le gusta a una persona que ves seguido, y dónde o cuándo se ven.",
+  "slots": [
+    {
+      "id": "buddy",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien que ves seguido y te cae bien?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Luis",
+      "max": 20
+    },
+    {
+      "id": "blives",
+      "type": "choice",
+      "ask_es": "¿Dónde vive?",
+      "options": [
+        {
+          "en": "near my home",
+          "es": "cerca de mi casa",
+          "say": "nir mai joum"
+        },
+        {
+          "en": "on my street",
+          "es": "en mi calle",
+          "say": "on mai striit"
+        },
+        {
+          "en": "in my neighborhood",
+          "es": "en mi barrio",
+          "say": "in mai NEI-ber-jud"
+        },
+        {
+          "en": "in my building",
+          "es": "en mi edificio",
+          "say": "in mai BIL-ding"
+        },
+        {
+          "en": "downtown",
+          "es": "en el centro",
+          "say": "daun-TAUN"
+        },
+        {
+          "en": "far away",
+          "es": "lejos",
+          "say": "far a-UEI"
+        }
+      ]
+    },
+    {
+      "id": "blike",
+      "type": "choice",
+      "ask_es": "¿Qué le gusta?",
+      "options": [
+        {
+          "en": "music",
+          "es": "la música",
+          "say": "MIU-sik"
+        },
+        {
+          "en": "soccer",
+          "es": "el fútbol",
+          "say": "SA-ker"
+        },
+        {
+          "en": "good food",
+          "es": "la buena comida",
+          "say": "gud fud"
+        },
+        {
+          "en": "dancing",
+          "es": "bailar",
+          "say": "DAN-sing"
+        },
+        {
+          "en": "cooking",
+          "es": "cocinar",
+          "say": "KU-king"
+        },
+        {
+          "en": "reading",
+          "es": "leer",
+          "say": "RII-ding"
+        },
+        {
+          "en": "the beach",
+          "es": "la playa",
+          "say": "de biich"
+        },
+        {
+          "en": "TV",
+          "es": "la tele",
+          "say": "ti-VII"
+        }
+      ]
+    },
+    {
+      "id": "bwhen",
+      "type": "choice",
+      "ask_es": "¿Dónde o cuándo se ven?",
+      "options": [
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        },
+        {
+          "en": "at school",
+          "es": "en clases",
+          "say": "at skul"
+        },
+        {
+          "en": "at church",
+          "es": "en la iglesia",
+          "say": "at cherch"
+        },
+        {
+          "en": "at the store",
+          "es": "en el almacén",
+          "say": "at de stor"
+        },
+        {
+          "en": "at the park",
+          "es": "en el parque",
+          "say": "at de park"
+        },
+        {
+          "en": "at the gym",
+          "es": "en el gimnasio",
+          "say": "at de yim"
+        },
+        {
+          "en": "on weekends",
+          "es": "los fines de semana",
+          "say": "on UIIK-ends"
+        },
+        {
+          "en": "on Sundays",
+          "es": "los domingos",
+          "say": "on SAN-deis"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{buddy} lives {blives}.",
+      "es": "{buddy} vive {blives}.",
+      "say": "{buddy} livs {blives}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} likes {blike}.",
+      "es": "Le gusta {blike}.",
+      "say": "{he} laiks {blike}"
+    },
+    {
+      "id": "p3",
+      "en": "I usually see {buddy} {bwhen}.",
+      "es": "Normalmente veo a {buddy} {bwhen}.",
+      "say": "ai IU-yu-a-li sii {buddy} {bwhen}"
+    },
+    {
+      "id": "p4",
+      "en": "And you? What do you like?",
+      "es": "¿Y a ti? ¿Qué te gusta?",
+      "say": "and iu uat du iu laik",
+      "reply": {
+        "en": "I like music.",
+        "es": "Me gusta la música.",
+        "say": "ai laik MIU-sik"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I really like {buddy}.",
+      "es": "{buddy} me cae muy bien.",
+      "say": "ai RII-li laik {buddy}"
+    }
+  ],
+  "words": [
+    {
+      "en": "He",
+      "es": "él",
+      "say": "ji",
+      "note_es": "Para ella se dice She."
+    },
+    {
+      "en": "lives",
+      "es": "vive",
+      "say": "livs"
+    },
+    {
+      "en": "likes",
+      "es": "le gusta",
+      "say": "laiks"
+    },
+    {
+      "en": "see",
+      "es": "ver",
+      "say": "sii"
+    }
+  ],
+  "tip": {
+    "id": "third-s",
+    "title_es": "Cuando hablas de otra persona, una s",
+    "scene_es": "Cuentas qué le gusta a esa persona.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "likes"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "likes",
+        "like"
+      ]
+    },
+    "text_es": "Si hablas de ti, es «I like». Si hablas de otra persona, es «likes», con una s al final.",
+    "why_es": "En español la acción cambia con cada persona: me gusta, le gusta; vivo, vive. En inglés casi no cambia: solo cuando hablas de él o de ella se agrega una s al final: «I like», pero «He likes»; «I live», pero «She lives»."
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La s del final se oye",
+    "text_es": "La s del final de likes se dice, cortita. Sin ella, parece que hablas de ti.",
+    "words": [
+      {
+        "en": "likes",
+        "say": "laiks",
+        "mark": "like<s>",
+        "mark_say": "laik<s>"
+      },
+      {
+        "en": "lives",
+        "say": "livs",
+        "mark": "live<s>",
+        "mark_say": "liv<s>"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "lives",
+      "es": "vive",
+      "say": "livs"
+    },
+    {
+      "en": "likes",
+      "es": "le gusta",
+      "say": "laiks"
+    },
+    {
+      "en": "she loves it",
+      "es": "le encanta",
+      "say": "shi lavs it",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "likes",
+      "options": [
+        "likes",
+        "lives",
+        "see"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "lives",
+      "options": [
+        "lives",
+        "likes",
+        "like"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where does {buddy} live?",
+      "es": "¿Dónde vive {buddy}?",
+      "say": "uer das {buddy} liv",
+      "answer": "p1",
+      "keywords": [
+        "lives"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What does {buddy} like?",
+      "es": "¿Qué le gusta a {buddy}?",
+      "say": "uat das {buddy} laik",
+      "answer": "p2",
+      "keywords": [
+        "likes"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where do you see {buddy}?",
+      "es": "¿Dónde ves a {buddy}?",
+      "say": "uer du iu sii {buddy}",
+      "answer": "p3",
+      "keywords": [
+        "see"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-13",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-19",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-5",
+      "phrase": "p1"
+    }
+  ]
+}
