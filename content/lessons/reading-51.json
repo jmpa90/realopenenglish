@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "reading-51",
+  "topic": "reading",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia con los libros",
+  "goal_es": "Vas a poder contar tu historia con los libros: dónde leíste tu primer libro, cuándo fue, qué te sigue encantando leer y lo que estás aprendiendo hoy.",
+  "slots": [
+    {"id": "firstbook", "type": "choice", "ask_es": "¿Dónde leíste tu primer libro?", "options": [{"en": "at school", "es": "en el colegio", "say": "at skul"}, {"en": "at home", "es": "en la casa", "say": "at joum"}, {"en": "at the library", "es": "en la biblioteca", "say": "at de LAI-bre-ri"}, {"en": "with my mom", "es": "con mi mamá", "say": "uiz mai mam"}, {"en": "with my dad", "es": "con mi papá", "say": "uiz mai dad"}, {"en": "by myself", "es": "por mi cuenta", "say": "bai mai-SELF"}]},
+    {"id": "yearsago", "type": "choice", "ask_es": "¿Hace cuántos años fue eso, más o menos?", "options": [{"en": "five", "es": "cinco", "say": "faiv"}, {"en": "ten", "es": "diez", "say": "ten"}, {"en": "twenty", "es": "veinte", "say": "TUEN-ti"}, {"en": "thirty", "es": "treinta", "say": "ZER-ti"}, {"en": "forty", "es": "cuarenta", "say": "FOR-ti"}, {"en": "fifty", "es": "cincuenta", "say": "FIF-ti"}, {"en": "sixty", "es": "sesenta", "say": "SIKS-ti"}, {"en": "seventy", "es": "setenta", "say": "SE-ven-ti"}]},
+    {"id": "kind", "type": "choice", "ask_es": "¿Qué lees más?", "options": [{"en": "novels", "es": "novelas", "say": "NA-vels"}, {"en": "short stories", "es": "cuentos", "say": "short STO-ris"}, {"en": "history books", "es": "libros de historia", "say": "JIS-to-ri buks"}, {"en": "self-help books", "es": "libros de autoayuda", "say": "SELF-jelp buks"}, {"en": "poetry", "es": "poesía", "say": "POU-e-tri"}, {"en": "comics", "es": "cómics", "say": "KA-miks"}, {"en": "the news", "es": "las noticias", "say": "de nus"}, {"en": "the Bible", "es": "la Biblia", "say": "de BAI-bol"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I read my first book {firstbook}.", "es": "Leí mi primer libro {firstbook}.", "say": "ai red mai ferst buk {firstbook}"},
+    {"id": "p2", "en": "It was about {yearsago} years ago.", "es": "Fue hace unos {yearsago} años.", "say": "it uas a-BAUT {yearsago} yirs a-GOU"},
+    {"id": "p3", "en": "I still love to read {kind}.", "es": "Todavía me encanta leer {kind}.", "say": "ai stil lav tu riid {kind}"},
+    {"id": "p4", "en": "And you? Do you remember your first book?", "es": "¿Y tú? ¿Te acuerdas de tu primer libro?", "say": "and iu du iu ri-MEM-ber ior ferst buk", "reply": {"en": "Yes. A book of short stories.", "es": "Sí. Un libro de cuentos.", "say": "ies a buk ov short STO-ris"}},
+    {"id": "p5", "en": "Today, I'm learning to read in a new language.", "es": "Hoy estoy aprendiendo a leer en un idioma nuevo.", "say": "tu-DEI aim LER-ning tu riid in a nu LAN-güich"}
+  ],
+  "words": [
+    {"en": "years", "es": "años", "say": "yirs"},
+    {"en": "remember", "es": "acordarse de, recordar", "say": "ri-MEM-ber"},
+    {"en": "learning", "es": "aprendiendo", "say": "LER-ning"},
+    {"en": "language", "es": "idioma", "say": "LAN-güich"}
+  ],
+  "tip": {"id": "years-ago", "title_es": "Hace años: years ago", "scene_es": "Cuentas cuándo leíste tu primer libro.", "phrases": ["p2"], "focus": ["ago"], "show": {"kind": "place"}, "text_es": "«Hace veinte años» es «twenty years ago»: primero cuánto tiempo, al final «ago»."},
+  "hunt": [
+    {"en": "years", "es": "años", "say": "yirs"},
+    {"en": "remember", "es": "acordarse de, recordar", "say": "ri-MEM-ber"},
+    {"en": "true story", "es": "historia real", "say": "tru STO-ri", "heard": true}
+  ],
+  "listen": {"title_es": "Dos personas recuerdan", "lines": [{"who": "a", "en": "Do you remember your first book?", "es": "¿Te acuerdas de tu primer libro?", "say": "du iu ri-MEM-ber ior ferst buk"}, {"who": "b", "en": "Yes. A book of short stories.", "es": "Sí. Un libro de cuentos.", "say": "ies a buk ov short STO-ris"}, {"who": "a", "en": "Did you read it at school?", "es": "¿Lo leíste en el colegio?", "say": "did iu riid it at skul"}, {"who": "b", "en": "No. At home, with my mom.", "es": "No. En la casa, con mi mamá.", "say": "nou at joum uiz mai mam"}], "about_es": ["De su primer libro", "De su primer trabajo", "De un viaje"]},
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "ago", "options": ["ago", "still", "first"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "learning", "options": ["learning", "years", "still"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where did you read your first book?", "es": "¿Dónde leíste tu primer libro?", "say": "uer did iu riid ior ferst buk", "answer": "p1", "keywords": ["first", "book"]},
+    {"id": "q2", "en": "Was it a long time ago?", "es": "¿Fue hace mucho tiempo?", "say": "uas it a long taim a-GOU", "answer": "p2", "keywords": ["ago"]},
+    {"id": "q3", "en": "What do you love to read now?", "es": "¿Qué te encanta leer ahora?", "say": "uat du iu lav tu riid nau", "answer": "p3", "keywords": ["love"]}
+  ],
+  "review": [
+    {"lesson": "reading-49", "phrase": "p1"},
+    {"lesson": "reading-49", "phrase": "p2"},
+    {"lesson": "reading-11", "phrase": "p1"}
+  ]
+}
