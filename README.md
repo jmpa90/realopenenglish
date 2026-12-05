@@ -10,7 +10,7 @@ taps to come back), the daily log, milestones and the learner's own progress.
 ## Layout
 
 - `index.html`, `js/`: the page. `js/logic.js` is everything without the DOM (also run by Node in the tests),
-  `js/app.js` the screens, `js/player.js` the lesson player. `docs/page-v2-notes.md` lists the choices made where
+  `js/app/` the screens (one file per screen or feature, `docs/architecture.md`), `js/player.js` the lesson player. `docs/page-v2-notes.md` lists the choices made where
   the plan and the spec were open, the divergences, and what is not verified.
 - `tests/`: `node tests/logic.test.js` (in CI); `python3 tests/local_server.py` serves the page, the content and
   the API locally with a simulated Google; `node tests/live_check.js <address>` walks the learner's path in Chromium at phone size, against that

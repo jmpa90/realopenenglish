@@ -1,0 +1,92 @@
+/* "Sobre mí": name, door, topics, "Lo que sé de ti", settings, account.
+   Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope. */
+'use strict';
+/* ---------- Sobre mí: name, door, topics, "Lo que sé de ti", settings, account ---------- */
+const SPEEDS = [['Normal', 0.7, 1], ['Lento', 0.58, 0.88], ['Muy lento', 0.46, 0.76]];
+const pick = (act, items, cur) => `<div class="row">${items.map(([v, label]) => `<button class="chip ${String(v) === String(cur) ? 'sel' : ''}" data-a="${act}" data-v="${v}">${label}</button>`).join('')}</div>`;
+function knownFacts() {
+  const out = [];
+  for (const tid of L.myTopics(user)) {   // the answer to a topic's gate ("¿Tienes mascota?")
+    const g = gateOf(tid), o = g && g.options.find(x => x.id === user.gates[tid]);
+    if (o) out.push(`<p class="small soft" style="margin:.8rem 0 0"><b>${topicLabel(tid)}</b></p><div class="line"><div class="grow"><div class="es">${esc(g.ask_es)}</div><b>${esc(o.es)}</b></div><button class="btn btn-ghost btn-sm" data-a="gateEdit" data-v="${tid}">Cambiar</button></div>`);
+  }
+  for (const tid of Object.keys(user.vals)) {
+    const tv = user.vals[tid], lessons = Object.values(C.lessons).filter(l => l && l.topic === tid && l.kind === 'lesson');
+    const rows = [];
+    for (const key of Object.keys(tv)) {
+      if (key.startsWith('pron')) {
+        const who = key.includes(':') ? tv[key.split(':')[1]] : '';
+        rows.push(`<div class="line"><div class="grow"><div class="es">¿Él o ella?${who ? ' (' + esc(who) + ')' : ''}</div><b>${tv[key] === 'she' ? 'Ella' : 'Él'}</b></div><button class="btn btn-ghost btn-sm" data-a="factGender" data-t="${tid}" data-v="${esc(key)}">Cambiar</button></div>`);
+        continue;
+      }
+      const lesson = lessons.find(l => l.slots.some(s => s.id === key));
+      if (!lesson) continue;
+      const slot = lesson.slots.find(s => s.id === key), V = Vfor(lesson);
+      rows.push(`<div class="line"><div class="grow"><div class="es">${esc(askOf(slot, tid))}</div><b>${esc(V.es[key] != null ? V.es[key] : tv[key] === L.SKIPPED ? 'Prefiero no decir' : tv[key])}</b></div><button class="btn btn-ghost btn-sm" data-a="factEdit" data-t="${tid}" data-v="${key}">Cambiar</button></div>`);
+    }
+    if (rows.length) out.push(`<p class="small soft" style="margin:.8rem 0 0"><b>${topicLabel(tid)}</b></p>${rows.join('')}`);
+  }
+  return out.join('');
+}
+views.yo = () => {
+  const s = user.set, speed = SPEEDS.findIndex(x => Math.abs(x[1] - s.slow) < 0.07);
+  const rows = user.interests.map(id => C.interests.rows.find(r => r.id === id)).filter(Boolean);
+  return `<h2 class="q">Sobre mí</h2>
+      <div class="card"><h3>Mi nombre</h3><input class="field" id="nameEdit" aria-label="Mi nombre" maxlength="30" value="${esc(user.name)}"><p><button class="btn btn-ghost btn-sm" data-a="nameSave">Guardar</button></p></div>
+      <div class="card" id="animalMine"><h3>Mi animal</h3>${myAnimal() ? `<div class="row">${avatarPic(myAnimal().id, 'md')}<div class="grow"><b>${esc(myAnimal().name)}</b>
+          ${L.keepsakesOf(user).length ? '<div><button class="link small" data-a="mem">Ver sus recuerdos</button></div>' : ''}</div></div>
+          <p><button class="btn btn-ghost btn-sm" data-a="animalEdit">Cambiar de animal</button></p>`
+      : `<p class="small soft">Un animal que va contigo en esta página. Es opcional.</p><p><button class="btn btn-ghost btn-sm" data-a="animalEdit">Elegir un animal</button></p>`}</div>
+      <div class="card"><h3>Mis temas</h3><div class="chips">${L.myTopics(user).map(id => `<span class="chip on">${topicLabelPlain(id)}</span>`).join('')}${rows.map(r => `<span class="chip on">⭐ ${esc(r.name_es)}</span>`).join('')}</div>
+        ${user.about ? `<p class="small soft">Lo que me contaste: «${esc(user.about)}»</p>` : ''}
+        <p><button class="btn btn-ghost btn-sm" data-a="topicsEdit">Cambiar mis temas</button></p></div>
+      <div class="card"><h3>Lo que sé de ti</h3><p class="small soft">Tus frases se arman con esto. Puedes cambiarlo cuando quieras.</p>${knownFacts() || '<p class="soft">Todavía nada. Aparece aquí cuando respondas las preguntas de tu primera clase.</p>'}</div>
+      <div class="card"><h3>Mi punto de partida</h3><p class="small soft">No es una prueba y no hay respuesta mala.</p><div class="stack">${L.DOORS.map(d => `<button class="opt ${user.door === d.id ? 'sel' : ''}" data-a="setDoor" data-v="${d.id}"><span class="e" aria-hidden="true">${d.icon}</span><span>${d.label}${d.hint ? `<small>${d.hint}</small>` : ''}</span></button>`).join('')}</div></div>
+      <div class="card" id="reminder"><h3>Recordatorio</h3><p class="small soft">Si quieres, dime cuándo te viene bien mañana y te lo recuerdo aquí al entrar.</p>
+        <div class="chips">${WHEN.map(w => `<button class="chip ${remindAt() === w ? 'sel' : ''}" data-a="setWhen" data-v="${w}">${w[0].toUpperCase() + w.slice(1)}</button>`).join('')}</div></div>
+      <div class="card" id="settings"><h3>Mis clases</h3>
+        <p><b>Frases por clase</b></p>${pick('setPace', [[3, 'Tres (unos 6 minutos)'], [5, 'Cinco (unos 10 minutos)']], s.pace)}
+        <p><b>Velocidad del audio</b></p>${pick('setSpeed', SPEEDS.map((x, i) => [i, x[0]]), speed < 0 ? 0 : speed)}
+        <p><b>Tamaño de la letra</b></p>${pick('setBig', [[0, 'Normal'], [1, 'Grande'], [2, 'Muy grande']], s.big)}
+        <p><b>Para decir las frases</b></p>${pick('setMode', (SR ? [['mic', '🎤 Con micrófono']] : []).concat([['said', 'Toco «Lo dije en voz alta»']]), s.mode)}
+        <p><b>Intentar cada frase antes de verla</b></p>${pick('setTry', [[1, 'Sí'], [0, 'No']], s.try ? 1 : 0)}
+        ${user.cp[6] || s.es === 'tap' ? `<p><b>El español de cada frase</b></p>${pick('setEs', [['show', 'Siempre visible'], ['tap', 'Lo veo con un toque']], s.es)}` : ''}
+        <p><b>Mis frases en español se escriben</b></p>${pick('setG', L.LEARNER_G, s.g)}
+        <p><b>El profesor de ChatGPT me trata de</b></p>${pick('setUsted', [[0, 'Tú'], [1, 'Usted']], s.usted === 1 || s.usted === 0 ? s.usted : '')}</div>
+      <div class="card"><h3>Mi cuenta</h3>${GUEST ? `<p class="small soft" id="guestNote">Tu avance se guarda solo en este navegador: si borras sus datos o cambias de teléfono, se pierde. Con una cuenta, queda guardado y te sigue a cualquier teléfono o computador.</p>
+        ${ui.google ? '<p><button class="btn btn-ghost full" data-a="toGoogle">Guardar mi avance con mi cuenta de Google</button></p>' : ''}
+        <p><button class="link" data-a="wipe">Borrar mi perfil de este teléfono</button></p>`
+      : `<p class="small soft">${esc((account && account.email) || '')}</p><p><button class="btn btn-ghost full" data-a="logout">Cerrar sesión</button></p>
+        <p><button class="link" data-a="delAcct">Borrar mi cuenta y todos mis datos</button></p>`}</div>`;
+};
+const WHEN = ['en la mañana', 'a mediodía', 'en la tarde', 'en la noche'];
+const remindAt = () => (user.when && user.when.split('|')[0] >= today() ? user.when.split('|')[1] : '');
+A.setWhen = el => { user.when = L.addDays(today(), 1) + '|' + el.dataset.v; save(); render(true); };
+A.nameSave = () => { const v = L.cleanValue($('nameEdit').value, 30); if (v) { user.name = v; save(); } render(true); };
+A.setDoor = el => { user.door = el.dataset.v; const d = L.doorDefaults(user.door); user.set.try = d.try; user.set.pace = d.pace; save(); render(true); };
+A.setG = el => { user.set.g = el.dataset.v; relearn(); save(); render(true); };
+A.setUsted = el => { user.set.usted = el.dataset.v === '1' ? 1 : 0; save(); render(true); };
+A.setPace = el => { user.set.pace = +el.dataset.v; user.extRun = 0; save(); render(true); };
+A.setSpeed = el => { const x = SPEEDS[+el.dataset.v]; user.set.slow = x[1]; user.set.norm = x[2]; save(); render(true); sayEn(SAMPLE.en, 'both'); };
+A.setBig = el => { user.set.big = +el.dataset.v; save(); render(true); };
+A.setMode = el => { user.set.mode = el.dataset.v; save(); render(true); };
+A.setTry = el => { user.set.try = el.dataset.v === '1'; save(); render(true); };
+A.setEs = el => { user.set.es = el.dataset.v; save(); render(true); };
+A.factGender = el => { const tv = user.vals[el.dataset.t]; tv[el.dataset.v] = tv[el.dataset.v] === 'she' ? 'he' : 'she'; save(); render(true); };
+A.toGoogle = () => { location.href = '/auth/google/start'; };
+A.wipe = () => { if (confirm('Esto borra tu perfil y tus clases de este teléfono. No se puede deshacer. ¿Seguir?')) { writeLocal(GKEY, null); writeLocal(LKEY, null); location.href = '/'; } };
+A.logout = async () => { try { await api('/auth/logout', 'POST'); } catch (e) {} writeLocal(LKEY, null); location.href = '/'; };
+A.delAcct = async () => {
+  if (!confirm('Esto borra tu cuenta y todo lo que sé de ti. No se puede deshacer. ¿Seguir?')) return;
+  try { if ((await api('/api/me/delete', 'POST', { confirm: 'ELIMINAR' })).ok) { writeLocal(LKEY, null); location.href = '/'; } } catch (e) {}
+};
+views.topics = () => `<h2 class="q">Mis temas</h2><p class="soft">Toca los que más se parezcan a ti. Puedes elegir varios; en cada clase eliges con cuál la haces.</p>
+    ${topicChips(L.myTopics(user), 'topicToggle')}<div class="nav-row"><span></span><button class="btn btn-primary" data-a="tab" data-v="yo" ${L.myTopics(user).length + user.interests.length ? '' : 'disabled'}>Listo</button></div>
+    ${L.myTopics(user).length + user.interests.length ? '' : '<p class="small soft why" id="offWhy">Para seguir, toca al menos un tema.</p>'}`;
+A.topicsEdit = () => go('topics');
+A.topicToggle = el => {
+  const id = el.dataset.v, on = !L.myTopics(user).includes(id);
+  user.topics = on ? user.topics.filter(x => x !== id).concat(id) : user.topics.filter(x => x !== id);
+  if (id === 'pets') user.petPick = on ? 1 : 0;
+  save(); render(true);
+};

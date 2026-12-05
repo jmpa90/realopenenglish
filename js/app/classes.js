@@ -1,0 +1,87 @@
+/* Classes done: references to earlier phrases, what was said, what the tutor said (review and checkpoints read them).
+   Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope. */
+'use strict';
+/* ---------- Classes done: what was said, what the tutor said ---------- */
+// A reference {lesson, phrase} or {lesson, question}, as the learner has it: from the class they did for that
+// session, whatever its topic (spec 4.2, "Review entry"). null when they have nothing for it.
+function resolveRef(ref, part) {
+  const want = L.lessonParts(ref.lesson);
+  const c = user.classes.find(x => x.lesson === ref.lesson) || user.classes.find(x => L.lessonParts(x.lesson).n === want.n);
+  const src = c && C.lessons[c.lesson];
+  if (!src || src.kind !== 'lesson') return null;
+  const id = part === 'dialogue' ? ref.question : ref.phrase;
+  const item = (src[part] || []).find(x => x.id === id);
+  if (!item) return null;
+  const answer = part === 'dialogue' ? src.phrases.find(p => p.id === item.answer) : item;
+  if (!answer || +answer.id.slice(1) > (c.n || 5)) return null;   // only phrases the learner was taught
+  const V = Vfor(src), f = L.fillItem(item, V, src);
+  if (!f.ok) return null;
+  f.key = L.phraseKey(src.id, answer.id); f.src = src; f.item = item;
+  if (part === 'dialogue') { f.answer = L.fillItem(answer, V, src); f.keywords = (item.keywords || []).concat(L.phraseKeywords(answer, V)); if (!f.answer.ok) return null; }
+  return f;
+}
+const phraseByKey = key => { const i = key.lastIndexOf('.'); return resolveRef({ lesson: key.slice(0, i), phrase: key.slice(i + 1) }, 'phrases'); };
+function uniqueRefs(refs, part) {
+  const seen = new Set(), out = [];
+  for (const r of refs) { const f = resolveRef(r, part); if (f && !seen.has(f.key + f.id)) { seen.add(f.key + f.id); out.push(f); } }
+  return out;
+}
+// The phrases of a class, in the order they are numbered in the hand-off and in the tutor's note.
+function classInfo(ci) {
+  const c = user.classes[ci], lesson = C.lessons[c.lesson] || null, parts = L.lessonParts(c.lesson), built = L.builtOf(c.lesson);
+  let phrases = [], answers = [];
+  if (lesson && lesson.kind === 'checkpoint') {
+    phrases = uniqueRefs(lesson.review, 'phrases').slice(0, C.handoff.limits.checkpoint_phrases);
+    const ask = lesson.ask && resolveRef(lesson.ask, 'phrases');
+    if (ask && ask.item.reply) answers = [`${ask.en} → ${ask.item.reply.en}`];
+  } else if (lesson) {
+    const V = Vfor(lesson);
+    phrases = lesson.phrases.slice(0, c.n || 5).map(p => Object.assign(L.fillItem(p, V, lesson), { key: L.phraseKey(lesson.id, p.id), reply: p.reply })).filter(p => p.ok);
+    answers = phrases.filter(p => p.reply).map(p => `${p.en} → ${p.reply.en}`);   // from unit 3: what the tutor may answer
+  }
+  const where = L.classWhere(c.lesson), title = c.t || (lesson ? lesson.title_es : '');
+  const label = built ? where[0].toUpperCase() + where.slice(1) : `${topicName(parts.topic)}, ${where}: ${title}`;
+  return { c, lesson, topic: parts.topic, n: parts.n, built, phrases, answers, label };
+}
+// Numbers the note or the two taps marked for review, as phrases of that class.
+function markedForReview(ci) {
+  const c = user.classes[ci], sent = classInfo(ci).phrases;
+  const nums = c.note ? c.note.review : c.self && c.self.hard ? [c.self.hard] : [];
+  return { sent, marked: nums.map(k => sent[k - 1]).filter(Boolean) };
+}
+// What the tutor is told about the learner besides their own words: how to address them, who is "ella".
+function tutorFacts() {
+  const out = [];
+  // Only what the learner said: their own answer to «solo» or «sola», never a guess from the name.
+  if (user.set.g === 'she') out.push('Háblame en femenino.');
+  if (user.set.g === 'he') out.push('Háblame en masculino.');
+  // Only what the learner chose: nothing is preselected (tester round 2).
+  if (user.set.usted === 1) out.push('Trátame de usted.');
+  if (user.set.usted === 0) out.push('Trátame de tú.');
+  for (const tid of Object.keys(user.vals)) for (const key of Object.keys(user.vals[tid])) {
+    const who = key.startsWith('pron:') ? user.vals[tid][key.slice(5)] : '';
+    if (who) out.push(`Cuando hables de ${who}, di «${user.vals[tid][key] === 'she' ? 'ella' : 'él'}».`);
+  }
+  return out;
+}
+const pairOf = p => `${p.en} = ${p.es}`;   // a phrase as the hand-off carries it: with its meaning
+function buildFor(ci) {
+  const info = classInfo(ci), opt = { week: L.weekLine(user, today()), about: user.about, facts: tutorFacts(), answers: info.answers };
+  if (ci > 0) {
+    const prev = user.classes[ci - 1], m = markedForReview(ci - 1);
+    opt.last = { title: prev.t || '' };
+    if (prev.note && prev.note.ok.length + prev.note.review.length > 0) {
+      opt.last.ok = prev.note.ok.length; opt.last.total = prev.note.ok.length + prev.note.review.length; opt.last.comment = prev.note.comment;
+    } else if (prev.self) { opt.last.how = prev.self.how; opt.last.hard = m.marked[0] ? m.marked[0].en : null; }
+    opt.review = m.marked.concat(m.sent.filter(p => !m.marked.includes(p))).map(pairOf);
+  }
+  const template = info.lesson && info.lesson.kind === 'checkpoint' ? 'checkpoint' : C.handoff.levels[user.door] || 'beginner';
+  return L.buildHandoff(C.handoff, template, info.phrases.map(pairOf), user.name, info.label, opt);
+}
+// One line about a class with the tutor, for the logbook. Never a count: nobody grades the learner.
+const HOW_YOU = { bien: 'Te fue bien.', 'mas-o-menos': 'Te fue más o menos.', dificil: 'Te costó, y es normal.' };
+function noteLine(c) {
+  if (c.note) return c.note.review.length ? 'Algunas frases vuelven en tu próximo repaso.' : c.note.ok.length ? 'Tu profe te entendió las frases que vieron.' : 'No alcanzaron a ver las frases esta vez.';
+  if (c.self) return HOW_YOU[c.self.how] || '';
+  return '';
+}

@@ -142,7 +142,7 @@ email to a learner must BCC the owner.
 | Tests | `backend/generator/test_worker.py` (Claude mocked; `fixtures/lesson_set.json` is a valid answer, rewritten by hand under rules version 2) |
 | Rules version | `backend/interest.py` (`GEN_VERSION`, `REGENERATE`, `stale`) |
 | Infra | `infra/site.yaml`: `GeneratorQueue` (+ dead letters), `WorkerFunction`, `WorkerEvents`, `GeneratorTopic` |
-| Page | `js/logic.js` (`mergeGenerated`, `genReport`, `genFirst`), `js/app.js` (`genCard`, `genCheck`) |
+| Page | `js/logic.js` (`mergeGenerated`, `genReport`, `genFirst`), `js/app/generated.js` (`genCard`, `genCheck`) |
 
 What only a real key can verify: that the prompts give lessons that pass the validator without many repairs, the
 real token counts and cost, refusals and fallbacks as the API sends them, and the end-to-end path from a learner's

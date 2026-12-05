@@ -603,7 +603,14 @@ async function note(page, text, expect) {
     await page.goto(BASE + '/preview/design/');
     await page.getByRole('link', { name: 'Mi animal y sus recuerdos' }).click();
     await page.waitForURL('**/preview/design/r/30-avatar.html');
-    for (const f of ['/', '/js/app.js', '/js/player.js', '/js/logic.js', '/intro/intro.js']) hasNot(await (await page.request.get(BASE + f)).text(), 'preview', f + ' does not mention the preview');
+    // Every script the page loads (js/logic.js, the files of js/app/, js/player.js), read from the page itself.
+    const scripts = [...(await (await page.request.get(BASE + '/')).text()).matchAll(/<script src="([^"]+)"/g)].map(m => '/' + m[1]);
+    assert.ok(scripts.includes('/js/app/boot.js') && scripts.includes('/js/player.js'), 'the page loads its scripts: ' + scripts);
+    for (const f of ['/', ...scripts, '/intro/intro.js']) {
+      const res = await page.request.get(BASE + f);
+      assert.strictEqual(res.status(), 200, f);
+      hasNot(await res.text(), 'preview', f + ' does not mention the preview');
+    }
   });
 
   const onSite = async where => assert.ok((await page.url()).startsWith(BASE) && await page.locator('#view').count(), where + ': the back button stays on the site');
