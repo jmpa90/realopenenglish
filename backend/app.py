@@ -24,6 +24,9 @@ The lesson generator (docs/lesson-generator.md), off while /realopenenglish/anth
 Email (docs/email.md, backend/mail/api.py), off while /realopenenglish/mail-from is missing or "unset":
   GET|PUT /api/mail, PUT /api/mail/digest       the signed-in learner's choices and the weekly email's material
   /api/mail/confirm, /api/mail/unsubscribe, /api/mail/prefs   the signed links of the emails (no x-roe header)
+The daily reminder by Web Push (backend/push.py, docs/pwa.md), off until PUSH_TABLE and the VAPID key exist:
+  GET  /api/push/key, POST /api/push/subscribe, POST /api/push/unsubscribe
+  and {"task": "reminders"}, invoked directly by the EventBridge schedule every fifteen minutes (never by URL).
 """
 import base64
 import hashlib
@@ -42,6 +45,7 @@ import interest
 import mail.api
 import mail.prefs
 from mail.config import MailConfig
+import push
 
 SESSION_COOKIE = "roe_session"   # HttpOnly, signed session
 HINT_COOKIE = "roe_logged_in"    # readable by the page: only says a session exists
@@ -67,7 +71,8 @@ class Config:
     def __init__(self, base_url, session_key, client_id="", client_secret="", origin_secret="",
                  auth_url="https://accounts.google.com/o/oauth2/v2/auth",
                  token_url="https://oauth2.googleapis.com/token",
-                 userinfo_url="https://openidconnect.googleapis.com/v1/userinfo", generator_on=False, mail=None):
+                 userinfo_url="https://openidconnect.googleapis.com/v1/userinfo", generator_on=False, mail=None,
+                 vapid_key="", vapid_subject=""):
         self.base_url = base_url.rstrip("/")
         self.session_key = session_key if isinstance(session_key, bytes) else session_key.encode()
         self.client_id, self.client_secret, self.origin_secret = client_id, client_secret, origin_secret
@@ -76,6 +81,8 @@ class Config:
         m = mail or {}
         self.mail = MailConfig(self.base_url, self.session_key, m.get("mail-from", ""), m.get("owner-email", ""),
                                m.get("mail-reply-to", ""))
+        self.vapid_key = vapid_key          # the daily reminder's signing key (backend/push.py); "" while not set up
+        self.vapid_subject = vapid_subject or self.base_url
 
     @property
     def google_enabled(self):
@@ -96,12 +103,13 @@ def load_config():
         return _cached[1]
     import boto3
     names = ["public-base-url", "session-key", "google-client-id", "google-client-secret", "anthropic-api-key",
-             "mail-from", "owner-email", "mail-reply-to"]
+             "mail-from", "owner-email", "mail-reply-to", "vapid-private-key", "vapid-subject"]
     got = boto3.client("ssm").get_parameters(Names=[f"{SSM_PREFIX}/{n}" for n in names], WithDecryption=True)
     p = {x["Name"].rsplit("/", 1)[1]: x["Value"] for x in got["Parameters"]}
     cfg = Config(p["public-base-url"], p["session-key"], p.get("google-client-id", ""),
                  p.get("google-client-secret", ""), os.environ.get("ORIGIN_SECRET", ""),
-                 generator_on=p.pop("anthropic-api-key", "").strip() not in KEY_OFF, mail=p)
+                 generator_on=p.pop("anthropic-api-key", "").strip() not in KEY_OFF, mail=p,
+                 vapid_key=p.get("vapid-private-key", ""), vapid_subject=p.get("vapid-subject", ""))
     _cached = (time.time(), cfg)
     return cfg
 
@@ -457,8 +465,27 @@ def _account(event, cfg, store):
     return store.get(f"acct#{s['sub']}") if s else None
 
 
-def handler(event, context=None, store=None, cfg=None, http=_http, queue=None, mailer=None):
+def _when(text):
+    """The moment of a scheduled run: the event's own time (EventBridge sends it), else now."""
+    import datetime as dt
+    try:
+        return dt.datetime.fromisoformat(str(text).replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+    except ValueError:
+        return dt.datetime.now(dt.timezone.utc)
+
+
+def _push_store():
+    name = os.environ.get("PUSH_TABLE", "")
+    return push.DynamoPushStore(name) if name else None
+
+
+def handler(event, context=None, store=None, cfg=None, http=_http, queue=None, mailer=None, push_store=None):
     cfg = cfg or load_config()
+    # The reminders' schedule invokes the function directly; a request through the function URL always has a
+    # requestContext, so no one on the internet can start a run.
+    if "requestContext" not in event and event.get("task") == "reminders":
+        when = _when(event.get("time"))
+        return push.run(push_store or _push_store(), cfg, when)
     store = store or DynamoStore(os.environ["TABLE"])
     queue = queue or SqsQueue(os.environ.get("QUEUE_URL", ""))
     headers = {k.lower(): v for k, v in (event.get("headers") or {}).items()}
@@ -484,6 +511,18 @@ def handler(event, context=None, store=None, cfg=None, http=_http, queue=None, m
         return _callback(event, cfg, store, http)
     if (method, path) == ("POST", "/auth/logout"):
         return _resp(204, cookies=clear)
+
+    if path.startswith("/api/push/"):
+        body = None
+        if method == "POST":
+            try:
+                _, body = _body_json(event)
+            except ValueError:
+                return _resp(400, {"error": "invalid_json"})
+        got = push.handle(method, path, body, cfg, push_store or _push_store(),
+                          lambda k: store.add(k, "n", 1, int(time.time()) + COUNTER_TTL),
+                          _hash(_client_ip(headers, event)))
+        return _resp(got[0], got[1])
 
     if (method, path) == ("GET", "/api/interest"):
         return _interest_status(event, cfg, store, queue)
