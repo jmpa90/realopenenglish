@@ -256,6 +256,9 @@ test('recognition never needs more than one keyword', () => {
 });
 
 const index = { lessons: { formula1: [1, 5, 6, 8], 'data-science': [1] } };
+// The catalogue with soccer and music as topics of three sessions, so these tests hold however far they are written.
+const short = JSON.parse(JSON.stringify(cat));
+short.topics.filter(t => t.id === 'soccer' || t.id === 'music').forEach(t => { t.sessions = 3; });
 test('the path: skins, fallbacks and one position that never skips', () => {
   const u = YE.newProfile(); u.name = 'Ana'; u.topics = ['formula1', 'data-science'];
   assert.deepStrictEqual(YE.planNext(u, cat, index).skins, ['formula1', 'data-science']);
@@ -271,7 +274,7 @@ test('the path: skins, fallbacks and one position that never skips', () => {
   assert.strictEqual(p.fallback, 'daily-life'); assert.strictEqual(p.why, 'unwritten');
   const s = YE.newProfile(); s.topics = ['soccer'];
   s.classes = [1, 2, 3].map(k => ({ lesson: 'soccer-' + k, date: '2026-12-03', values: {} }));
-  p = YE.planNext(s, cat, withDaily);
+  p = YE.planNext(s, short, withDaily);
   assert.strictEqual(p.n, 4); assert.strictEqual(p.fallback, 'daily-life'); assert.strictEqual(p.why, 'ends');
   const none = YE.newProfile(); none.topics = ['health'];
   p = YE.planNext(none, cat, index);
@@ -288,7 +291,7 @@ test('whole topics: every session in order, and a short topic says where it ends
   assert.strictEqual(YE.planNext(u, cat, whole).finished, true);
   const m = YE.newProfile(); m.topics = ['music'];
   m.classes = [1, 2, 3].map(k => ({ lesson: 'music-' + k, date: '2026-12-03', values: {} }));
-  const p = YE.planNext(m, cat, whole);
+  const p = YE.planNext(m, short, whole);
   assert.deepStrictEqual([p.n, p.why, p.fallback, p.others], [4, 'ends', null, ['formula1']]);
 });
 test('a note where nothing was reached never reads "0 de 0"', () => {
@@ -519,6 +522,11 @@ for (const f of fs.readdirSync(path.join(root, 'content', 'lessons'))) {
   const m = /^(.+)-(\d+)\.json$/.exec(f);
   (realIndex.lessons[m[1]] = realIndex.lessons[m[1]] || []).push(+m[2]);
 }
+/* The lessons published up to week 3 (the real index cut at session 16), with music and Formula 1 as topics that
+   have no week 3, so these tests hold however far the writers have gone. */
+const upTo = (index, last) => ({ lessons: Object.fromEntries(Object.entries(index.lessons).map(([k, ns]) => [k, ns.filter(n => n <= last)])) });
+const week3 = upTo(realIndex, 16);
+week3.lessons.music = [1, 2, 3]; week3.lessons.formula1 = Array.from({ length: 12 }, (_, k) => k + 1);
 const walk = (u, ids) => ids.forEach(id => u.classes.push({ lesson: id, date: '2026-12-01', t: 'x', n: 3, values: {} }));
 const doneWithUnits12 = topics => { const u = YE.newProfile(); u.name = 'Hernán'; u.topics = topics; for (let k = 1; k <= 12; k++) walk(u, [(k <= 3 && topics[0] ? topics[0] : 'daily-life') + '-' + k]); return u; };
 test('weeks: a unit\'s six classes, its strands, and how a class is named', () => {
@@ -532,10 +540,7 @@ test('weeks: a unit\'s six classes, its strands, and how a class is named', () =
   assert.ok(!YE.doneSessions({ classes: [{ lesson: 'minuto-u3' }] }).has(0));
 });
 test('weeks: soccer and family take their strands; daily-life fills the rest; nobody runs out', () => {
-  // The lessons published up to week 3 (the real index cut at session 16), so the walk does not depend on how far
-  // the later weeks are written; then the real index, which goes on from week 4 or says the week is being written.
-  const upTo = (index, last) => ({ lessons: Object.fromEntries(Object.entries(index.lessons).map(([k, ns]) => [k, ns.filter(n => n <= last)])) });
-  const week3 = upTo(realIndex, 16);
+  // the walk reads week3 (below); the real index goes on from week 4 or says the week is being written
   const u = doneWithUnits12(['soccer', 'family']);
   const order = [];
   for (let g = 0; g < 7; g++) {
@@ -552,27 +557,27 @@ test('weeks: soccer and family take their strands; daily-life fills the rest; no
     assert.ok(on.main === 'soccer' || on.skins.includes('soccer') || on.fallback === 'daily-life', 'nobody runs out: ' + JSON.stringify(on));
   } else assert.deepStrictEqual([on.finished, on.u], [true, 4]);
   const c = doneWithUnits12(['cooking']);
-  assert.deepStrictEqual([YE.planNext(c, cat, realIndex).skins, YE.planNext(c, cat, realIndex).n], [['cooking'], 13]);
+  assert.deepStrictEqual([YE.planNext(c, cat, week3).skins, YE.planNext(c, cat, week3).n], [['cooking'], 13]);
   walk(c, ['cooking-13']);
-  let p = YE.planNext(c, cat, realIndex);
+  let p = YE.planNext(c, cat, week3);
   assert.deepStrictEqual([p.n, p.strand, p.skins, p.fallback, p.why], [14, 'life', [], 'daily-life', 'life'], 'no family: the life strand is daily-life');
   const f = doneWithUnits12(['family']);
-  p = YE.planNext(f, cat, realIndex);
+  p = YE.planNext(f, cat, week3);
   assert.deepStrictEqual([p.n, p.skins, p.fallback, p.why], [13, [], 'daily-life', 'life'], 'family has no topic strand: daily-life, never "being written"');
   walk(f, ['daily-life-13']);
-  assert.deepStrictEqual(YE.planNext(f, cat, realIndex).skins, ['family']);
+  assert.deepStrictEqual(YE.planNext(f, cat, week3).skins, ['family']);
   const music = doneWithUnits12(['music']);
-  p = YE.planNext(music, cat, realIndex);
+  p = YE.planNext(music, cat, week3);
   assert.deepStrictEqual([p.fallback, p.why], ['daily-life', 'unwritten'], 'music has no week 3 yet: daily-life, said honestly');
   // The main topic of the topic strand is the one of the latest class among those that have it.
   const two = doneWithUnits12(['soccer', 'cooking']);
   walk(two, ['cooking-13', 'daily-life-14', 'repaso-u3']);
-  assert.deepStrictEqual([YE.planNext(two, cat, realIndex).n, YE.planNext(two, cat, realIndex).main], [15, 'cooking']);
+  assert.deepStrictEqual([YE.planNext(two, cat, week3).n, YE.planNext(two, cat, week3).main], [15, 'cooking']);
   // Without any written lesson of week 3, the path ends at week 2 as before.
   const old = { lessons: { formula1: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] } }, f1 = YE.newProfile(); f1.topics = ['formula1'];
   for (let k = 1; k <= 12; k++) walk(f1, ['formula1-' + k]);
   assert.deepStrictEqual([YE.planNext(f1, cat, old).finished, YE.planNext(f1, cat, old).u], [true, 3]);
-  assert.strictEqual(YE.planNext(f1, cat, realIndex).fallback, 'daily-life', 'Formula 1 goes on in daily-life');
+  assert.strictEqual(YE.planNext(f1, cat, week3).fallback, 'daily-life', 'Formula 1 goes on in daily-life');
 });
 test('weeks: Tu repaso mixes due phrases of this week and older ones; Tu minuto takes the week in order', () => {
   const u = doneWithUnits12(['soccer', 'family']);
