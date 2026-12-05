@@ -1,0 +1,98 @@
+{
+  "format": 2,
+  "id": "music-39",
+  "topic": "music",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La última vez que nos vimos",
+  "goal_es": "Vas a poder contar cuándo viste a la persona con la que escuchas música, qué puso o tocó, qué hicieron juntos y que lo pasaron bien.",
+  "slots": [
+    {"id": "mfriend", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien escuchas música?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
+    {"id": "sawwhen", "type": "choice", "ask_es": "¿Cuándo viste a esa persona la última vez?", "options": [
+      {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+      {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
+      {"en": "last weekend", "es": "el fin de semana pasado", "say": "last UIIK-end"},
+      {"en": "on Sunday", "es": "el domingo", "say": "on SAN-dei"},
+      {"en": "two days ago", "es": "hace dos días", "say": "tu deis a-GOU"},
+      {"en": "last month", "es": "el mes pasado", "say": "last manz"},
+      {"en": "long ago", "es": "hace mucho", "say": "long a-GOU"}
+    ]},
+    {"id": "played", "type": "choice", "ask_es": "Esa vez, ¿qué música puso o tocó?", "options": [
+      {"en": "old songs", "es": "puso canciones antiguas", "say": "ould songs"},
+      {"en": "cumbia", "es": "puso cumbia", "say": "KUM-bi-a"},
+      {"en": "boleros", "es": "puso boleros", "say": "bo-LE-ros"},
+      {"en": "rock", "es": "puso rock", "say": "rak"},
+      {"en": "the radio", "es": "puso la radio", "say": "de REI-di-ou"},
+      {"en": "the guitar", "es": "tocó guitarra", "say": "de gui-TAR"},
+      {"en": "my favorite song", "es": "puso mi canción favorita", "say": "mai FEI-vrit song"}
+    ]},
+    {"id": "wedid", "type": "choice", "ask_es": "¿Qué hicieron juntos?", "options": [
+      {"en": "talked", "es": "conversamos", "say": "tokt"},
+      {"en": "sang", "es": "cantamos", "say": "sang"},
+      {"en": "danced", "es": "bailamos", "say": "danst"},
+      {"en": "laughed", "es": "nos reímos", "say": "laft"},
+      {"en": "listened to music", "es": "escuchamos música", "say": "LI-send tu MIU-sik"},
+      {"en": "had lunch", "es": "almorzamos", "say": "jad lanch"},
+      {"en": "cooked", "es": "cocinamos", "say": "kukt"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I saw {mfriend} {sawwhen}.", "es": "Vi a {mfriend} {sawwhen}.", "say": "ai so {mfriend} {sawwhen}"},
+    {"id": "p2", "en": "{he} played {played}.", "es": "{played}.", "say": "{he} pleid {played}"},
+    {"id": "p3", "en": "We {wedid} together.", "es": "{wedid} juntos.", "say": "ui {wedid} tu-GUE-der"},
+    {"id": "p4", "en": "We had a great time.", "es": "Lo pasamos muy bien.", "say": "ui jad a greit taim"},
+    {"id": "p5", "en": "Who did you see last weekend?", "es": "¿A quién viste tú el fin de semana pasado?", "say": "ju did iu sii last UIIK-end",
+     "reply": {"en": "My best friend.", "es": "A mi mejor amiga.", "say": "mai best frend"}}
+  ],
+  "words": [
+    {"en": "saw", "es": "vi", "say": "so", "note_es": "Es el pasado de see."},
+    {"en": "played", "es": "puso (música), tocó", "say": "pleid"},
+    {"en": "together", "es": "juntos, juntas", "say": "tu-GUE-der"},
+    {"en": "great", "es": "muy bueno, buenísimo", "say": "greit"},
+    {"en": "had", "es": "tuve, pasamos (pasado de have)", "say": "jad", "note_es": "We had a great time es «lo pasamos muy bien»."}
+  ],
+  "tip": {
+    "id": "people-past",
+    "title_es": "El pasado de tu persona: played",
+    "scene_es": "Cuentas qué música puso esa persona cuando se vieron.",
+    "phrases": ["p2"],
+    "focus": ["played"],
+    "show": {"kind": "missing", "options": ["played", "plays"]},
+    "text_es": "Hoy: «she plays». Lo que ya pasó: «she played», sin la s y con -ed.",
+    "why_es": "Para otra persona, hoy la acción lleva s: plays. En pasado no hay s para nadie: I played, she played, we played. Basta con el -ed del final."
+  },
+  "hunt": [
+    {"en": "together", "es": "juntos", "say": "tu-GUE-der"},
+    {"en": "great time", "es": "muy bien (pasarlo)", "say": "greit taim"},
+    {"en": "long time", "es": "tanto tiempo", "say": "long taim", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "played", "options": ["played", "saw", "together"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When did you see {mfriend}?", "es": "¿Cuándo viste a {mfriend}?", "say": "uen did iu sii {mfriend}", "answer": "p1", "keywords": ["saw"]},
+    {"id": "q2", "en": "What did {mfriend} play?", "es": "¿Qué puso {mfriend}?", "say": "uat did {mfriend} plei", "answer": "p2", "keywords": ["played"]},
+    {"id": "q3", "en": "Did you have a good time?", "es": "¿Lo pasaron bien?", "say": "did iu jav a gud taim", "answer": "p4", "keywords": ["had", "great"]}
+  ],
+  "review": [
+    {"lesson": "music-37", "phrase": "p1"},
+    {"lesson": "music-21", "phrase": "p1"},
+    {"lesson": "music-23", "phrase": "p2"}
+  ],
+  "listen": {
+    "title_es": "Dos amigos conversan",
+    "lines": [
+      {"who": "a", "en": "What did you do last weekend?", "es": "¿Qué hiciste el fin de semana pasado?", "say": "uat did iu du last UIIK-end"},
+      {"who": "b", "en": "I went to a concert with my sister.", "es": "Fui a un concierto con mi hermana.", "say": "ai uent tu a KAN-sert uiz mai SIS-ter"},
+      {"who": "a", "en": "Really? How was it?", "es": "¿En serio? ¿Cómo estuvo?", "say": "RII-li jau uas it"},
+      {"who": "b", "en": "It was great. We sang a lot.", "es": "Estuvo buenísimo. Cantamos harto.", "say": "it uas greit ui sang a lat"}
+    ],
+    "gloss": [{"en": "sister", "es": "hermana", "say": "SIS-ter"}],
+    "about_es": ["De un concierto", "De un partido de fútbol", "De una comida"]
+  }
+}
