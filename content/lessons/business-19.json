@@ -1,0 +1,88 @@
+{
+  "format": 2,
+  "id": "business-19",
+  "topic": "business",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Para qué día?",
+  "goal_es": "Vas a poder preguntar para qué día necesitan algo, decir cuándo va a estar listo y en qué mes quieres empezar algo nuevo.",
+  "slots": [
+    {"id": "day", "type": "choice", "ask_es": "Practiquemos con un día de la semana. ¿Cuál eliges?", "options": [
+      {"en": "Monday", "es": "lunes", "say": "MAN-dei"},
+      {"en": "Tuesday", "es": "martes", "say": "TUS-dei"},
+      {"en": "Wednesday", "es": "miércoles", "say": "UENS-dei"},
+      {"en": "Thursday", "es": "jueves", "say": "ZERS-dei"},
+      {"en": "Friday", "es": "viernes", "say": "FRAI-dei"},
+      {"en": "Saturday", "es": "sábado", "say": "SA-ter-dei"},
+      {"en": "Sunday", "es": "domingo", "say": "SAN-dei"}
+    ]},
+    {"id": "month", "type": "choice", "ask_es": "¿En qué mes quieres empezar algo nuevo?", "options": [
+      {"en": "January", "es": "enero", "say": "YA-niu-e-ri"},
+      {"en": "March", "es": "marzo", "say": "march"},
+      {"en": "April", "es": "abril", "say": "EI-pril"},
+      {"en": "June", "es": "junio", "say": "yun"},
+      {"en": "August", "es": "agosto", "say": "O-gast"},
+      {"en": "September", "es": "septiembre", "say": "sep-TEM-ber"},
+      {"en": "October", "es": "octubre", "say": "ak-TOU-ber"},
+      {"en": "December", "es": "diciembre", "say": "di-SEM-ber"}
+    ]},
+    {"id": "calltime", "type": "choice", "ask_es": "¿A qué hora puedes llamar a un cliente?", "options": [
+      {"en": "nine", "es": "nueve", "say": "nain"},
+      {"en": "ten", "es": "diez", "say": "ten"},
+      {"en": "eleven", "es": "once", "say": "i-LE-ven"},
+      {"en": "twelve", "es": "doce", "say": "tuelv"},
+      {"en": "three", "es": "tres", "say": "zrii"},
+      {"en": "four", "es": "cuatro", "say": "for"},
+      {"en": "five", "es": "cinco", "say": "faiv"},
+      {"en": "six", "es": "seis", "say": "siks"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What day do you need it?", "es": "¿Para qué día lo necesitas?", "say": "uat dei du iu niid it", "reply": {"en": "On Friday, please.", "es": "Para el viernes, por favor.", "say": "on FRAI-dei pliis"}},
+    {"id": "p2", "en": "It's going to be ready on {day}.", "es": "Va a estar listo el {day}.", "say": "its GOU-ing tu bi RE-di on {day}"},
+    {"id": "p3", "en": "I want to start something new in {month}.", "es": "Quiero empezar algo nuevo en {month}.", "say": "ai uant tu start SAM-zing nu in {month}"},
+    {"id": "p4", "en": "I can call you at {calltime}.", "es": "Te puedo llamar a las {calltime}.", "say": "ai kan kol iu at {calltime}"},
+    {"id": "p5", "en": "Is {day} OK for you?", "es": "¿Te sirve el {day}?", "say": "is {day} ou-KEI for iu", "reply": {"en": "Yes, that's great.", "es": "Sí, perfecto.", "say": "ies dats greit"}}
+  ],
+  "words": [
+    {"en": "ready", "es": "listo, lista", "say": "RE-di"},
+    {"en": "something", "es": "algo", "say": "SAM-zing"},
+    {"en": "new", "es": "nuevo, nueva", "say": "nu"},
+    {"en": "call you", "es": "llamarte", "say": "kol iu"},
+    {"en": "OK", "es": "bien, de acuerdo", "say": "ou-KEI"}
+  ],
+  "tip": {
+    "id": "days-on",
+    "title_es": "El viernes: on Friday",
+    "scene_es": "Un cliente te pregunta cuándo va a estar listo su pedido.",
+    "phrases": ["p2"],
+    "focus": ["on"],
+    "show": {"kind": "missing", "options": ["on", "at", "in"]},
+    "text_es": "Antes del día va «on»: «on Friday». Antes del mes va «in»: «in March».",
+    "why_es": "En español decimos «el viernes» y «en marzo». En inglés el día lleva on y el mes lleva in: «on Friday», «in March». La hora lleva at: «at ten». Los días y los meses se escriben con mayúscula."
+  },
+  "hunt": [
+    {"en": "ready", "es": "listo, lista", "say": "RE-di"},
+    {"en": "new", "es": "nuevo, nueva", "say": "nu"},
+    {"en": "brand new", "es": "nuevo, sin uso", "say": "brand nu", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "ready", "options": ["ready", "new", "call"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When is it going to be ready?", "es": "¿Cuándo va a estar listo?", "say": "uen is it GOU-ing tu bi RE-di", "answer": "p2", "keywords": ["ready", "on"]},
+    {"id": "q2", "en": "When do you want to start?", "es": "¿Cuándo quieres empezar?", "say": "uen du iu uant tu start", "answer": "p3", "keywords": ["start", "in"]},
+    {"id": "q3", "en": "What time can you call me?", "es": "¿A qué hora me puedes llamar?", "say": "uat taim kan iu kol mi", "answer": "p4", "keywords": ["call", "at"]}
+  ],
+  "review": [
+    {"lesson": "business-17", "phrase": "p2"},
+    {"lesson": "business-11", "phrase": "p1"},
+    {"lesson": "business-7", "phrase": "p3"}
+  ]
+}
