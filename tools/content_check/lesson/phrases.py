@@ -5,12 +5,21 @@ from ..context import worst_values
 from ..english import check_en_text, is_past_verb
 from ..handoff import fill
 from ..limits import (
-    BE_PAST, CORE, MAX_PHRASE_CHARS, MIN_WORDS_IN_PHRASE, MY_VERBS, OWN_PAST_OPENERS, PAST_LEADS, PERSON_PAST_FROM,
-    PHRASES, QUESTION_OPENERS, QUESTION_WORDS, REACTION_OPENERS, RESERVED, SLOT_RE, STATEMENT_OPENERS,
-    SUBJECT_ADVERBS, SUBJECT_VERBS, TEXT_LIMITS, THIRD_PERSON_FROM, THIRD_S_FROM, UNIT_FROM, max_words)
+    BE_PAST, CORE, MAX_PHRASE_CHARS, MIN_WORDS_IN_PHRASE, MY_VERBS, NOUN_AFTER, OWN_PAST_OPENERS, PAST_LEADS,
+    PAST_NOUNS, PERSON_PAST_FROM, PHRASES, QUESTION_OPENERS, QUESTION_WORDS, REACTION_OPENERS, RESERVED, SLOT_RE,
+    STATEMENT_OPENERS, SUBJECT_ADVERBS, SUBJECT_VERBS, TEXT_LIMITS, THIRD_PERSON_FROM, THIRD_S_FROM, UNIT_FROM,
+    max_words)
 from ..registry import lesson_rule
 from ..say import check_say, en_tokens, lower_tokens
 from ..spanish import check_es
+
+
+def past_forms(words):
+    """The words of a phrase (lower case, in order) that put it in the past: was, were, didn't and past verbs. A past
+    form that is also a noun is the noun right after a determiner, as check_words_allowed reads it: "It's on the
+    left." is a direction, "I left at six." is the past."""
+    return [t for i, t in enumerate(words) if t in BE_PAST or t == "didn't" or (
+        is_past_verb(t) and not (t in PAST_NOUNS and i and words[i - 1] in NOUN_AFTER))]
 
 
 def subject_verb_ok(st, toks, n):
@@ -122,7 +131,7 @@ def rule_phrases(st):
                     rep.add(w, f"after 'My ...' the only verbs allowed in session {n} are {sorted(verbs)} "
                                f"(no third-person verbs such as 'likes')")
                 third_person += n >= THIRD_PERSON_FROM
-        past = [t for t in words if t in BE_PAST or t == "didn't" or is_past_verb(t)]
+        past = past_forms(words)
         if past and not is_question:
             # From unit 9 the subject may come after a lead (First, I went. When I was young, I...), and may be the
             # person or pet the learner named (Mateo came to my house): still never a team, never a result.
