@@ -27,11 +27,6 @@
           "say": "zrii"
         },
         {
-          "en": "six",
-          "es": "seis años",
-          "say": "siks"
-        },
-        {
           "en": "ten",
           "es": "diez años",
           "say": "ten"
@@ -45,6 +40,11 @@
           "en": "twenty",
           "es": "veinte años",
           "say": "TUEN-ti"
+        },
+        {
+          "en": "thirty",
+          "es": "treinta años",
+          "say": "ZER-ti"
         },
         {
           "en": "forty",

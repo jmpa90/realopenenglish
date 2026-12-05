@@ -84,9 +84,9 @@
           "say": "fain"
         },
         {
-          "en": "not very well",
-          "es": "no muy bien",
-          "say": "nat VE-ri uel"
+          "en": "a little tired",
+          "es": "un poco cansado/a",
+          "say": "a LI-tol TAI-erd"
         },
         {
           "en": "a little sad",
@@ -97,6 +97,43 @@
           "en": "happy",
           "es": "feliz",
           "say": "JA-pi"
+        }
+      ]
+    },
+    {
+      "id": "need",
+      "type": "choice",
+      "ask_es": "¿Qué crees que necesita esa persona?",
+      "options": [
+        {
+          "en": "to rest",
+          "es": "descansar",
+          "say": "tu rest"
+        },
+        {
+          "en": "a hug",
+          "es": "un abrazo",
+          "say": "a jag"
+        },
+        {
+          "en": "a vacation",
+          "es": "vacaciones",
+          "say": "a vei-KEI-shon"
+        },
+        {
+          "en": "to eat more",
+          "es": "comer más",
+          "say": "tu iit mor"
+        },
+        {
+          "en": "to go out",
+          "es": "salir",
+          "say": "tu gou aut"
+        },
+        {
+          "en": "a doctor",
+          "es": "ir al doctor",
+          "say": "a DAK-ter"
         }
       ]
     }
@@ -116,9 +153,9 @@
     },
     {
       "id": "p3",
-      "en": "I think {he} needs to rest.",
-      "es": "Creo que necesita descansar.",
-      "say": "ai zink {he} niids tu rest"
+      "en": "Maybe {he} needs {need}.",
+      "es": "A lo mejor necesita {need}.",
+      "say": "MEI-bi {he} niids {need}"
     },
     {
       "id": "p4",
@@ -151,14 +188,14 @@
       "say": "fiils"
     },
     {
-      "en": "needs to",
+      "en": "needs",
       "es": "necesita",
-      "say": "niids tu"
+      "say": "niids"
     },
     {
-      "en": "rest",
-      "es": "descansar",
-      "say": "rest"
+      "en": "Maybe",
+      "es": "a lo mejor",
+      "say": "MEI-bi"
     }
   ],
   "tip": {
@@ -240,9 +277,9 @@
       "say": "jerts"
     },
     {
-      "en": "rest",
-      "es": "descansar",
-      "say": "rest"
+      "en": "needs",
+      "es": "necesita",
+      "say": "niids"
     },
     {
       "en": "get well soon",

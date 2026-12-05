@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Nos vemos el domingo",
-  "goal_es": "Vas a poder ponerte de acuerdo con tu familia: qué día y a qué hora se ven, y cuánto cuesta el bus para llegar.",
+  "goal_es": "Vas a poder ponerte de acuerdo con tu familia: qué día y a qué hora se ven. Y decir cuánto cuesta el bus en tu ciudad.",
   "slots": [
     {
       "id": "visitday",
@@ -100,7 +100,7 @@
     {
       "id": "busprice",
       "type": "choice",
-      "ask_es": "¿Cuánto te cuesta el bus, o la micro, para llegar?",
+      "ask_es": "¿Cuánto cuesta el bus, o la micro, en tu ciudad?",
       "options": [
         {
           "en": "seven hundred",

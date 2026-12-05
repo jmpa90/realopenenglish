@@ -236,7 +236,7 @@
       {
         "who": "a",
         "en": "Where did you live when you were young?",
-        "es": "¿Dónde vivías cuando eras [chico/a]?",
+        "es": "¿Dónde vivías cuando eras chico o chica?",
         "say": "uer did iu liv uen iu uer iang"
       },
       {
@@ -349,9 +349,9 @@
     },
     {
       "id": "q3",
-      "en": "And you, what are you now?",
-      "es": "¿Y tú? ¿Qué eres ahora?",
-      "say": "and iu uat ar iu nau",
+      "en": "What are you in your family now?",
+      "es": "¿Y qué eres ahora en tu familia?",
+      "say": "uat ar iu in ior FA-mi-li nau",
       "answer": "p3",
       "keywords": [
         "now"

@@ -23,42 +23,42 @@
       "options": [
         {
           "en": "the beach",
-          "es": "la playa",
+          "es": "a la playa",
           "say": "de biich"
         },
         {
           "en": "the park",
-          "es": "el parque",
+          "es": "al parque",
           "say": "de park"
         },
         {
           "en": "a restaurant",
-          "es": "un restaurante",
+          "es": "a un restaurante",
           "say": "a RES-ta-rant"
         },
         {
           "en": "the market",
-          "es": "la feria",
+          "es": "a la feria",
           "say": "de MAR-ket"
         },
         {
           "en": "the country",
-          "es": "el campo",
+          "es": "al campo",
           "say": "de KAN-tri"
         },
         {
           "en": "church",
-          "es": "misa",
+          "es": "a misa",
           "say": "cherch"
         },
         {
           "en": "the mall",
-          "es": "el mall",
+          "es": "al mall",
           "say": "de mol"
         },
         {
           "en": "the movies",
-          "es": "el cine",
+          "es": "al cine",
           "say": "de MU-vis"
         }
       ]
@@ -90,7 +90,7 @@
         },
         {
           "en": "dinner",
-          "es": "comimos algo",
+          "es": "cenamos",
           "say": "DI-ner"
         },
         {
@@ -110,7 +110,7 @@
     {
       "id": "p1",
       "en": "We all went to {wewent}.",
-      "es": "Fuimos todos a {wewent}.",
+      "es": "Fuimos todos {wewent}.",
       "say": "ui ol uent tu {wewent}"
     },
     {
@@ -162,7 +162,7 @@
     },
     {
       "en": "took",
-      "es": "sacamos, tomamos; llevé",
+      "es": "sacó, tomó; llevó",
       "say": "tuk",
       "note_es": "Es el pasado de take. Take photos es «sacar fotos»."
     },
@@ -224,7 +224,7 @@
   "hunt": [
     {
       "en": "took",
-      "es": "sacamos",
+      "es": "sacó, tomó",
       "say": "tuk"
     },
     {
@@ -296,7 +296,7 @@
     {
       "id": "q3",
       "en": "What did you have after that?",
-      "es": "¿Qué tomaron después?",
+      "es": "¿Qué comieron o tomaron después?",
       "say": "uat did iu jav AF-ter dat",
       "answer": "p3",
       "keywords": [
