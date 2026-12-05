@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from content_check import limits, registry  # noqa: E402
 from content_check.lesson.listen import listen_needed  # noqa: E402
+from content_check.lesson.phrases import past_forms  # noqa: E402
 
 EX17, EX21 = "daily-life-17", "daily-life-21"
 
@@ -102,6 +103,15 @@ class UnitRows(unittest.TestCase):
         self.assertTrue(any("chunk" in w for w in failed(33, "I'd love a coffee, please.", "Can I have it?")))
         # a third-person verb about a team is not about the learner's person
         self.assertTrue(failed(21, "{team} plays on Sundays.", "{team} wins a lot."))
+
+    def test_left_after_a_determiner_is_a_direction_not_the_past(self):
+        # "It's on the left." (driving-35) gives directions; "I left at six." is the past of leave
+        self.assertEqual(past_forms(["it's", "near", "here", "on", "the", "left"]), [])
+        self.assertEqual(past_forms(["it's", "on", "your", "left"]), [])
+        self.assertEqual(past_forms(["i", "left", "at", "six"]), ["left"])
+        self.assertEqual(past_forms(["the", "bus", "left", "early"]), ["left"])
+        self.assertEqual(past_forms(["it", "was", "on", "the", "left"]), ["was"])
+        self.assertEqual(past_forms(["i", "didn't", "see", "it"]), ["didn't"])
 
 
 class Examples(unittest.TestCase):
@@ -192,6 +202,13 @@ class Examples(unittest.TestCase):
         self.rejects("three different short answers", lambda d: d["listen"]["about_es"].pop())
         self.rejects("3 to 5 are needed", lambda d: d["listen"]["lines"].pop())
         self.rejects("no slots", lambda d: d["listen"]["lines"][0].update(en="Do you like {plike}?", say="du iu laik {plike}"))
+
+    def test_a_direction_is_not_a_past_phrase(self):
+        r = self.run_with(lambda d: d["phrases"][4].update(en="It's on the left.", es="Está a la izquierda.",
+                                                           say="its on de left"))
+        self.assertNotIn("a past phrase", r.stderr)
+        self.rejects("a past phrase is about the learner", lambda d: d["phrases"][4].update(
+            en="The bus left at six.", es="El bus salió a las seis.", say="de bas left at siks"))
 
     def test_a_strand_teaches_few_new_words_and_stands_on_old_ones(self):
         self.assertEqual(limits.STRAND_NEW_WORDS, 12)
