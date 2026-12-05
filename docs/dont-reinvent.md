@@ -34,6 +34,11 @@ without the owner, and a private repository (so "free for open source" programme
 - Action 3, 5 Dec 2026: axe-core 4.14.1 on every screen of the walk, in all six jobs; serious and critical
   violations fail. First run: one finding on 42 screens (the "Así se lee" button's spoken name did not contain
   its visible words, WCAG 2.5.3), fixed in `js/player.js`.
+- Action 4, 5 Dec 2026: `tools/content_check/pronounce.py` checks every respelling against a vendored subset of
+  CMUdict (131 kB, licence beside it), as warnings. First run: 1,321 respellings checked, 47 words not in the
+  dictionary (names), 26 flagged. Three were errors and are fixed (*hard-working* stressed on the wrong word,
+  *barista* and *graffiti* without the long `ii`); 23 are right and are kept in the accepted list with the reason
+  (names and brands, Spanish words, pronunciations CMUdict does not list).
 
 Decisions the other way, just as useful: **do not adopt FSRS now** (2.1), **do not adopt a CSS framework** (6),
 **do not adopt LibreLingo or Oppia** (4), **do not use Piper's best-sounding English voices** (their datasets are

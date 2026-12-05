@@ -17,7 +17,7 @@ from . import units  # noqa: F401  (registers the units)
 limits.apply_units()  # before any module that reads WRITTEN_UNTIL is imported
 
 MODULES = ["limits", "report", "say", "spanish", "catalogue", "handoff", "context", "english", "checkpoint",
-           "generated", "lesson", "topic", "output", "cli"]
+           "generated", "lesson", "topic", "output", "pronounce", "cli"]
 API = {}
 for _name in MODULES:
     for _k, _v in vars(importlib.import_module(f"{__name__}.{_name}")).items():

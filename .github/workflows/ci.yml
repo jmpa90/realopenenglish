@@ -38,7 +38,7 @@ jobs:
       - name: Lesson content
         run: python3 tools/validate_content.py --complete
       - name: Content validator tests
-        run: python3 -m unittest tools/test_validate_content.py
+        run: python3 -m unittest tools/test_validate_content.py tools/test_content_data.py
       # The page's own matching, hand-off and note code against the content files and the reference algorithms.
       - name: Page logic tests
         run: |
