@@ -25,7 +25,10 @@ the worker does nothing and the page is exactly as before.
      parse is a repair round like a validator error; only the short screening call uses structured output. Its system prompt is the authors' brief, the spec and plan excerpts, six example lessons and the
      lexicon (about 34k tokens, cached for an hour). It may decline.
    - *validate*: `tools/validate_content.py` itself (packaged, not copied) runs on a scratch copy of `content/`
-     with the new topic in it (`backend/generator/checks.py`). Errors go back for repair, up to 3 rounds.
+     with the new topic in it (`backend/generator/checks.py`). Errors go back for repair, up to 3 rounds. The validator's warnings about the
+     topic (a respelling CMUdict disagrees with, a new word above its unit's level) go along in a repair the errors
+     caused and never cause a round of their own; a set is published with the warnings that remain, and the owner's
+     email lists them. The package carries a subset of CMUdict, so a word outside it is not compared.
    - *review*: a separate pass (effort medium) against the reviewer checklist. The reviewer either approves, with a
      short list of nits (exact text and its replacement, applied mechanically and validated again; a nit the
      validator refuses is dropped), or rewrites the set, which is validated and reviewed again. **A topic is published

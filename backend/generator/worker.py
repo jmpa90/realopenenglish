@@ -345,11 +345,11 @@ class Worker:
             lesson.clear(); lesson.update(fixed); applied.append(line)
         if applied:
             entry = checks.catalogue_entry(job["topic"], d["topic"])
-            errors = checks.validate(entry, d["lessons"], d["lexicon"], self.generated(), job.get("row"))
+            errors, warnings = checks.validate_all(entry, d["lessons"], d["lexicon"], self.generated(), job.get("row"))
             if errors:
                 dropped, applied = dropped + [a + " (the validator refused the result)" for a in applied], []
             else:
-                job["draft"] = json.dumps(d, ensure_ascii=False)
+                job["draft"], job["warnings"] = json.dumps(d, ensure_ascii=False), warnings[:40]
         job["nits"], job["nits_dropped"] = applied, dropped
 
     def step(self, job):
@@ -363,13 +363,16 @@ class Worker:
             if job["repairs"] > MAX_REPAIRS:
                 raise Stop("failed: still invalid after %d repairs: %s" % (MAX_REPAIRS, "; ".join(job.get("errors", []))[:200]))
             draft = self.draft(job) if job.get("draft") else {}
-            data = self.call(job, "repair", prompts.repair_user(job, draft, job.get("errors") or []))
+            data = self.call(job, "repair", prompts.repair_user(job, draft, job.get("errors") or [], job.get("warnings") or []))
             if data is not None:
                 job["phase"] = "validate" if self.take(job, data) else "repair"
         elif phase == "validate":
             d = self.draft(job)
             entry = checks.catalogue_entry(job["topic"], d["topic"])
-            errors = checks.validate(entry, d["lessons"], d["lexicon"], self.generated(), job.get("row"))
+            # Warnings (respellings against CMUdict, word level) never send a set to repair on their own: they go
+            # along when errors do, and what is left of them is published and listed in the owner's email.
+            errors, warnings = checks.validate_all(entry, d["lessons"], d["lexicon"], self.generated(), job.get("row"))
+            job["warnings"] = warnings[:40]
             if errors and job.get("dropped"):
                 errors += [f"keyword {k!r} was left out: it is too general, malformed, or another topic's or interest's"
                            for k in job["dropped"]]
@@ -475,6 +478,8 @@ class Worker:
                 + (f"Cambios de la revisión:\n" + "\n".join(f"  - {i}" for i in job.get("issues", [])) + "\n" if job.get("issues") else "")
                 + (f"Retoques aplicados al aprobar:\n" + "\n".join(f"  - {i}" for i in job.get("nits", [])) + "\n" if job.get("nits") else "")
                 + (f"Retoques descartados:\n" + "\n".join(f"  - {i}" for i in job.get("nits_dropped", [])) + "\n" if job.get("nits_dropped") else "")
+                + (f"Avisos del validador que quedaron (no impiden publicar; son preguntas sobre cómo se lee una palabra "
+                   f"o sobre su nivel):\n" + "\n".join(f"  - {i}" for i in job.get("warnings", [])) + "\n" if job.get("warnings") else "")
                 + f"\nLas tres clases:\n{files}\n\n"
                 f"Para retirarlo (vale {WITHDRAW_DAYS} días; abre una página con un botón):\n  {self.withdraw_link(topic)}\n\n"
                 f"O con un comando:\n  aws sqs send-message --region us-east-2 --queue-url {self.queue_url} "

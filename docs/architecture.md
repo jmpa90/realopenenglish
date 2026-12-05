@@ -68,8 +68,9 @@ the worker packs the data files with their licences, about 160 kB; without a fil
 
 Its tests: `tools/test_validate_content.py` and, for the rules that read data, `tools/test_content_data.py`. The lesson generator (`backend/generator/checks.py`) runs it on a
 scratch copy, and `tools/build_worker.py` packs the package and its data into the worker (`PackedWorker` in
-`tools/test_content_data.py` unpacks it and runs both data rules from the copy). The worker reads the validator's
-errors only: a warning about a generated lesson is printed and not sent back for repair.
+`tools/test_content_data.py` unpacks it and runs both data rules from the copy). A warning about a
+generated topic rides on a repair round its errors caused, never one of its own, and what remains is published
+and listed in the owner's email (`checks.validate_all`, `docs/lesson-generator.md`).
 
 ## Tests
 

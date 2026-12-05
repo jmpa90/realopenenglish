@@ -181,6 +181,37 @@ class Pipeline(unittest.TestCase):
         self.assertIn("hunt", repair["user"])
         self.assertEqual(self.job()["repairs"], 1)
 
+    def test_warnings_ride_on_a_repair_the_errors_caused(self):
+        broken = answer(lexicon=[{"word": "lettuce", "say": "le-TUS"}])
+        del broken["lessons"][1]["hunt"]
+        self.make(SCREEN_OK, broken, answer(), answer("approved", lessons=[], lexicon=[]))
+        self.report("huerta")
+        self.drain()
+        repair = self.claude.calls[2]["user"]
+        self.assertTrue(repair.startswith("JOB: REPAIR"))
+        self.assertIn("hunt", repair)
+        self.assertIn("They are warnings, not problems", repair)
+        self.assertIn("lexicon: respelling 'le-TUS' for 'lettuce': stress is written on 'TUS'", repair)
+        self.assertIn("gen-vegetable-garden-1.json: words[6]: 'season' is B1 in the CEFR-J Wordlist", repair)
+        self.assertNotIn("formula1", repair.split("<draft>")[0])     # the repository's own warnings are not the writer's
+        self.assertEqual((self.job()["state"], self.job()["repairs"]), ("ready", 1))
+
+    def test_warnings_alone_cause_no_repair_and_are_published_and_told_to_the_owner(self):
+        kept = answer(lexicon=[{"word": "lettuce", "say": "le-TUS"}])
+        self.make(SCREEN_OK, kept, answer("approved", lessons=[], lexicon=[]))
+        self.report("huerta")
+        self.drain()
+        self.assertEqual(len(self.claude.calls), 3)                   # screening, writing, review: no repair round
+        self.assertFalse(any(c["user"].startswith("JOB: REPAIR") for c in self.claude.calls))
+        self.assertEqual((self.job()["state"], int(self.job().get("repairs", 0))), ("ready", 0))
+        self.assertIn(f"content/generated/{TOPIC}/{TOPIC}-1.json", self.bucket.files)
+        self.assertEqual(self.bucket.files[f"content/generated/{TOPIC}/lexicon.json"][0]["words"], {"lettuce": "le-TUS"})
+        text = self.notifier.sent[0][1]
+        self.assertIn("Avisos del validador que quedaron (no impiden publicar", text)
+        self.assertIn("  - lexicon: respelling 'le-TUS' for 'lettuce'", text)
+        self.assertIn("words[6]: 'season' is B1", text)
+        self.assertEqual(len(self.job()["warnings"]), 2)
+
     def test_three_failed_repairs_end_the_job_without_publishing(self):
         broken = answer()
         del broken["lessons"][0]["hunt"]
@@ -479,6 +510,17 @@ class Validator(unittest.TestCase):
         self.assertTrue(any("gen-vegetable-garden-1" in e for e in errors), errors)
         self.assertTrue(any("zzz" in e for e in errors), errors)
         self.assertTrue((checks.REPO / "content" / "lessons").is_dir())   # the scratch copy left the repository alone
+
+    def test_warnings_are_only_those_of_the_topic(self):
+        entry = checks.catalogue_entry(TOPIC, FIXTURE["topic"])
+        errors, warnings = checks.validate_all(entry, FIXTURE["lessons"], {})
+        self.assertEqual(errors, [])
+        self.assertEqual(len(warnings), 1, warnings)                  # the repository's own lessons have more
+        self.assertIn(f"content/lessons/{TOPIC}-1.json: words[6]: 'season' is B1", warnings[0])
+        errors, warnings = checks.validate_all(entry, FIXTURE["lessons"], {"lettuce": "le-TUS", "tomato": "ta-MEI-tou"})
+        self.assertEqual(errors, [])
+        self.assertIn("lexicon: respelling 'le-TUS' for 'lettuce': stress", [w for w in warnings if "respelling" in w][0])
+        self.assertEqual(len(warnings), 2, warnings)                  # a respelling the dictionary agrees with says nothing
 
     def test_an_assumed_life_is_refused(self):
         # The live gen-beekeeping of 3 Dec 2026 said "I have {hives}" with every option a number of hives.
