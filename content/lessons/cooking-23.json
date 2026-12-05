@@ -1,0 +1,310 @@
+{
+  "format": 2,
+  "id": "cooking-23",
+  "topic": "cooking",
+  "lesson": 23,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Un día en la mesa de alguien",
+  "goal_es": "Vas a poder contar a qué hora almuerza la persona con la que comes, qué toma, qué no come mucho y dónde vive.",
+  "slots": [
+    {
+      "id": "mate",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien comes seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 15
+    },
+    {
+      "id": "mtime",
+      "type": "choice",
+      "ask_es": "¿A qué hora almuerza?",
+      "options": [
+        {
+          "en": "twelve",
+          "es": "las doce",
+          "say": "tuelv"
+        },
+        {
+          "en": "twelve thirty",
+          "es": "las doce y media",
+          "say": "tuelv ZER-ti"
+        },
+        {
+          "en": "one",
+          "es": "la una",
+          "say": "uan"
+        },
+        {
+          "en": "one thirty",
+          "es": "la una y media",
+          "say": "uan ZER-ti"
+        },
+        {
+          "en": "two",
+          "es": "las dos",
+          "say": "tu"
+        },
+        {
+          "en": "two thirty",
+          "es": "las dos y media",
+          "say": "tu ZER-ti"
+        },
+        {
+          "en": "three",
+          "es": "las tres",
+          "say": "zrii"
+        }
+      ]
+    },
+    {
+      "id": "mdrink",
+      "type": "choice",
+      "ask_es": "¿Qué toma con el almuerzo?",
+      "options": [
+        {
+          "en": "water",
+          "es": "agua",
+          "say": "UO-ter"
+        },
+        {
+          "en": "tea",
+          "es": "té",
+          "say": "tii"
+        },
+        {
+          "en": "coffee",
+          "es": "café",
+          "say": "KO-fi"
+        },
+        {
+          "en": "juice",
+          "es": "jugo",
+          "say": "yus"
+        },
+        {
+          "en": "wine",
+          "es": "vino",
+          "say": "uain"
+        },
+        {
+          "en": "soda",
+          "es": "bebida",
+          "say": "SOU-da"
+        }
+      ]
+    },
+    {
+      "id": "mnoeat",
+      "type": "choice",
+      "ask_es": "¿Qué no come mucho?",
+      "options": [
+        {
+          "en": "meat",
+          "es": "mucha carne",
+          "say": "miit"
+        },
+        {
+          "en": "bread",
+          "es": "mucho pan",
+          "say": "bred"
+        },
+        {
+          "en": "sugar",
+          "es": "mucha azúcar",
+          "say": "SHU-guer"
+        },
+        {
+          "en": "rice",
+          "es": "mucho arroz",
+          "say": "rais"
+        },
+        {
+          "en": "fish",
+          "es": "mucho pescado",
+          "say": "fish"
+        },
+        {
+          "en": "salt",
+          "es": "mucha sal",
+          "say": "solt"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{mate} has lunch at {mtime}.",
+      "es": "{mate} almuerza a {mtime}.",
+      "say": "{mate} jas lanch at {mtime}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} drinks {mdrink} with lunch.",
+      "es": "Con el almuerzo toma {mdrink}.",
+      "say": "{he} drinks {mdrink} uiz lanch"
+    },
+    {
+      "id": "p3",
+      "en": "{he} doesn't eat much {mnoeat}.",
+      "es": "No come {mnoeat}.",
+      "say": "{he} DA-sent iit mach {mnoeat}"
+    },
+    {
+      "id": "p4",
+      "en": "Do you eat with your family?",
+      "es": "¿Comes con tu familia?",
+      "say": "du iu iit uiz ior FA-mi-li",
+      "reply": {
+        "en": "Yes, on Sundays.",
+        "es": "Sí, los domingos.",
+        "say": "ies on SAN-deis"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "We have lunch together a lot.",
+      "es": "Almorzamos juntos muy seguido.",
+      "say": "ui jav lanch tu-GUE-der a lat"
+    }
+  ],
+  "words": [
+    {
+      "en": "has",
+      "es": "tiene, toma (otra persona)",
+      "say": "jas",
+      "note_es": "Has lunch es «almuerza»."
+    },
+    {
+      "en": "drinks",
+      "es": "toma (otra persona)",
+      "say": "drinks"
+    },
+    {
+      "en": "family",
+      "es": "familia",
+      "say": "FA-mi-li"
+    },
+    {
+      "en": "We",
+      "es": "nosotros, nosotras",
+      "say": "ui"
+    },
+    {
+      "en": "together",
+      "es": "juntos",
+      "say": "tu-GUE-der"
+    }
+  ],
+  "tip": {
+    "id": "has",
+    "title_es": "Have para ti, has para otra persona",
+    "scene_es": "Cuentas a qué hora almuerza esa persona.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "has"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "has",
+        "have"
+      ]
+    },
+    "text_es": "Tú: «I have lunch». Otra persona: «has lunch».",
+    "why_es": "Have es la única acción que cambia más que una s: con otra persona pasa a has. «I have lunch at one», pero «Rosa has lunch at two»."
+  },
+  "hunt": [
+    {
+      "en": "has lunch",
+      "es": "almuerza",
+      "say": "jas lanch"
+    },
+    {
+      "en": "drinks",
+      "es": "toma",
+      "say": "drinks"
+    },
+    {
+      "en": "lunch is ready",
+      "es": "el almuerzo está listo",
+      "say": "lanch is RE-di",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "drinks",
+      "options": [
+        "drinks",
+        "has",
+        "together"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When does {mate} have lunch?",
+      "es": "¿A qué hora almuerza {mate}?",
+      "say": "uen das {mate} jav lanch",
+      "answer": "p1",
+      "keywords": [
+        "has",
+        "lunch"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What does {mate} drink?",
+      "es": "¿Qué toma {mate}?",
+      "say": "uat das {mate} drink",
+      "answer": "p2",
+      "keywords": [
+        "drinks"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you have lunch with {mate}?",
+      "es": "¿Almuerzas con {mate}?",
+      "say": "du iu jav lanch uiz {mate}",
+      "answer": "p5",
+      "keywords": [
+        "together"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-21",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-17",
+      "phrase": "p2"
+    }
+  ]
+}

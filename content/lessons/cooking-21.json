@@ -1,0 +1,330 @@
+{
+  "format": 2,
+  "id": "cooking-21",
+  "topic": "cooking",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que le gusta comer",
+  "goal_es": "Vas a poder contar cómo cocina la persona con la que comes seguido, qué le gusta, qué no le gusta y cuánto come.",
+  "slots": [
+    {
+      "id": "mate",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien comes seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 15
+    },
+    {
+      "id": "mwell",
+      "type": "choice",
+      "ask_es": "¿Cómo o cuándo cocina?",
+      "options": [
+        {
+          "en": "very well",
+          "es": "muy bien",
+          "say": "VE-ri uel"
+        },
+        {
+          "en": "a little",
+          "es": "un poco",
+          "say": "a LI-tol"
+        },
+        {
+          "en": "every day",
+          "es": "todos los días",
+          "say": "EV-ri dei"
+        },
+        {
+          "en": "on Sundays",
+          "es": "los domingos",
+          "say": "on SAN-deis"
+        },
+        {
+          "en": "sometimes",
+          "es": "a veces",
+          "say": "SAM-taims"
+        }
+      ]
+    },
+    {
+      "id": "mlike",
+      "type": "choice",
+      "ask_es": "¿Qué le gusta comer?",
+      "options": [
+        {
+          "en": "pasta",
+          "es": "la pasta",
+          "say": "PAS-ta"
+        },
+        {
+          "en": "sweet things",
+          "es": "lo dulce",
+          "say": "suiit zings"
+        },
+        {
+          "en": "spicy food",
+          "es": "la comida picante",
+          "say": "SPAI-si fud"
+        },
+        {
+          "en": "meat",
+          "es": "la carne",
+          "say": "miit"
+        },
+        {
+          "en": "fish",
+          "es": "el pescado",
+          "say": "fish"
+        },
+        {
+          "en": "salad",
+          "es": "la ensalada",
+          "say": "SA-lad"
+        },
+        {
+          "en": "bread",
+          "es": "el pan",
+          "say": "bred"
+        },
+        {
+          "en": "soup",
+          "es": "la sopa",
+          "say": "sup"
+        }
+      ]
+    },
+    {
+      "id": "mdis",
+      "type": "choice",
+      "ask_es": "¿Qué no le gusta?",
+      "options": [
+        {
+          "en": "onion",
+          "es": "la cebolla",
+          "say": "A-nion"
+        },
+        {
+          "en": "fish",
+          "es": "el pescado",
+          "say": "fish"
+        },
+        {
+          "en": "garlic",
+          "es": "el ajo",
+          "say": "GAR-lik"
+        },
+        {
+          "en": "spicy food",
+          "es": "la comida picante",
+          "say": "SPAI-si fud"
+        },
+        {
+          "en": "cilantro",
+          "es": "el cilantro",
+          "say": "si-LAN-trou"
+        },
+        {
+          "en": "liver",
+          "es": "el hígado",
+          "say": "LI-ver"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{mate} cooks {mwell}.",
+      "es": "{mate} cocina {mwell}.",
+      "say": "{mate} kuks {mwell}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} likes {mlike} a lot.",
+      "es": "Le gusta mucho {mlike}.",
+      "say": "{he} laiks {mlike} a lat"
+    },
+    {
+      "id": "p3",
+      "en": "{he} doesn't like {mdis}.",
+      "es": "No le gusta {mdis}.",
+      "say": "{he} DA-sent laik {mdis}"
+    },
+    {
+      "id": "p4",
+      "en": "Who do you eat with?",
+      "es": "¿Con quién comes tú?",
+      "say": "ju du iu iit uiz",
+      "reply": {
+        "en": "With my sister.",
+        "es": "Con mi hermana.",
+        "say": "uiz mai SIS-ter"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I love to eat with {mate}.",
+      "es": "Me encanta comer con {mate}.",
+      "say": "ai lav tu iit uiz {mate}"
+    }
+  ],
+  "words": [
+    {
+      "en": "He",
+      "es": "él",
+      "say": "ji",
+      "note_es": "She es «ella». La página pone el que corresponde."
+    },
+    {
+      "en": "cooks",
+      "es": "cocina (otra persona)",
+      "say": "kuks"
+    },
+    {
+      "en": "likes",
+      "es": "le gusta",
+      "say": "laiks"
+    },
+    {
+      "en": "doesn't",
+      "es": "no (de otra persona)",
+      "say": "DA-sent"
+    },
+    {
+      "en": "Who",
+      "es": "quién",
+      "say": "ju"
+    }
+  ],
+  "tip": {
+    "id": "third-s",
+    "title_es": "Otra persona: una s al final",
+    "scene_es": "Cuentas cómo cocina esa persona.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "cooks"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "cooks",
+        "cook"
+      ]
+    },
+    "text_es": "Para ti: «I cook». Para otra persona: «cooks», con una s al final.",
+    "why_es": "En español la acción cambia con la persona: «me gusta», «le gusta»; «cocino», «cocina». En inglés cambia poco: solo se agrega una s cuando hablas de otra persona. I cook, pero ella cooks."
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La s del final se oye",
+    "text_es": "La s final de «cooks» se dice. Sin ella, parece que hablas de ti.",
+    "words": [
+      {
+        "en": "cooks",
+        "say": "kuks",
+        "mark": "s",
+        "mark_say": "s"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "likes",
+      "es": "le gusta",
+      "say": "laiks"
+    },
+    {
+      "en": "cooks",
+      "es": "cocina",
+      "say": "kuks"
+    },
+    {
+      "en": "loves to cook",
+      "es": "le encanta cocinar",
+      "say": "lavs tu kuk",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "likes",
+      "options": [
+        "likes",
+        "cooks",
+        "love"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Does {mate} cook?",
+      "es": "¿{mate} cocina?",
+      "say": "das {mate} kuk",
+      "answer": "p1",
+      "keywords": [
+        "cooks"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What does {mate} like?",
+      "es": "¿Qué le gusta a {mate}?",
+      "say": "uat das {mate} laik",
+      "answer": "p2",
+      "keywords": [
+        "likes"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you eat with {mate}?",
+      "es": "¿Comes con {mate}?",
+      "say": "du iu iit uiz {mate}",
+      "answer": "p5",
+      "keywords": [
+        "love"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-17",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "cooking-19",
+      "phrase": "p1"
+    }
+  ]
+}
