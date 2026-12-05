@@ -194,9 +194,9 @@
     if (set.snd) return `<p><button class="link small" data-a="sndHelp">¿No suena?</button></p>${st.mute ? NO_SOUND : ''}`;
     if (!st.played) return '<p class="small soft center" id="sndHint">Toca el botón amarillo para escuchar tu frase.</p>';
     return `<div class="card warm" id="sndAsk"><p><b>¿Se escuchó bien?</b></p><div class="stack">
-      <button class="opt" data-a="sndOk"><span class="e">👍</span><span>${st.slower ? 'Así está mejor' : 'Sí, se entiende'}</span></button>
-      <button class="opt" data-a="sndSlow"><span class="e">🐢</span><span>Más lento, por favor</span></button>
-      <button class="opt" data-a="sndNo"><span class="e">🔇</span><span>No escucho nada</span></button></div></div>`;
+      <button class="opt" data-a="sndOk"><span class="e">${App.icon('thumbs-up')}</span><span>${st.slower ? 'Así está mejor' : 'Sí, se entiende'}</span></button>
+      <button class="opt" data-a="sndSlow"><span class="e">${App.icon('snail')}</span><span>Más lento, por favor</span></button>
+      <button class="opt" data-a="sndNo"><span class="e">${App.icon('volume-x')}</span><span>No escucho nada</span></button></div></div>`;
   }
   const play0 = A.play;
   A.play = el => { play0(el); if (P && ui.view === 'lesson' && !U().set.snd && !P.st.played) { P.st.played = true; rerender(); } };
@@ -709,7 +709,7 @@
       if (step === 'animal') return said + App.animalOffer();
       if (step === 'door') return `${said}<div id="cdoor"><div class="step">Para tus próximas clases</div><h2 class="q">¿Cuál es tu punto de partida?</h2>
         <p class="soft">No es una prueba y no hay respuesta mala. Sirve para ajustar el ritmo; puedes cambiarlo cuando quieras en «Sobre mí».</p>
-        <div class="stack">${L.DOORS.map(d => `<button class="opt" data-a="cDoor" data-v="${d.id}"><span class="e">${d.icon}</span><span>${d.label}</span></button>`).join('')}</div>
+        <div class="stack">${L.DOORS.map(d => `<button class="opt" data-a="cDoor" data-v="${d.id}"><span class="e">${App.icon(d.icon)}</span><span>${d.label}</span></button>`).join('')}</div>
         <p><button class="link" data-a="cnext">Prefiero no decir ahora</button></p></div>`;
       return `${said}<div id="cnextStep"><div class="step">Hasta mañana</div><h2 class="q">Lo que más ayuda es un poco cada día</h2>
         ${whenCard()}${sayCard()}${huntCard()}${onward('Listo, volver al inicio')}</div>`;
@@ -719,7 +719,7 @@
     /* Opened later from the logbook: the whole class on one page. */
     const hello = `<p class="small soft">${App.classTag(c.lesson)} · ${L.niceDay(c.date)}</p>`;
     const tutor = !latest || !info.phrases.length ? '' : c.note || c.self || c.w ? App.tutorFlow(ci)
-      : `<div class="card dark"><h3>🗣️ Si quieres, practícala conversando</h3><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional.</p><button class="btn btn-primary full" data-a="openTutor" data-v="${ci}">Ver cómo es</button></div>`;
+      : `<div class="card dark"><h3>${App.icon('messages-square')} Si quieres, practícala conversando</h3><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional.</p><button class="btn btn-primary full" data-a="openTutor" data-v="${ci}">Ver cómo es</button></div>`;
     if (cpc) return `${hello}${cpResult()}${tutor}${rec}${back}`;
     return `${hello}<div class="step">Ya puedes decir</div>
       <div class="card" id="mine">${info.phrases.map(p => App.line(p)).join('')}</div>
@@ -769,7 +769,7 @@
     box.innerHTML = `<div class="card" id="recCard"><h3>Grábate, si quieres</h3>
       <p class="small soft">Di estas tres frases y guarda la grabación. Queda solo en este teléfono: nadie más la escucha y nadie le pone nota. En unas semanas vas a poder oír la diferencia.</p>
       ${three.map(p => `<div class="line"><div><div class="en">${esc(p.en)}</div><div class="say">${esc(p.say)}</div></div></div>`).join('')}
-      <p><button class="btn ${recorder ? 'btn-primary live' : 'btn-dark'} full" data-a="rec">${recorder ? '⏹ Detener y guardar' : '⏺ Grabar'}</button></p>
+      <p><button class="btn ${recorder ? 'btn-primary live' : 'btn-dark'} full" data-a="rec">${recorder ? App.icon('square') + 'Detener y guardar' : App.icon('circle') + 'Grabar'}</button></p>
       ${ui.recMsg ? `<div class="fb soft">${ui.recMsg}</div>` : ''}${list}</div>`;
   }
   A.rec = async () => {
