@@ -1,0 +1,328 @@
+{
+  "format": 2,
+  "id": "soccer-37",
+  "topic": "soccer",
+  "lesson": 37,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hice el día del partido",
+  "goal_es": "Vas a poder contar en orden un día de partido: qué hiciste primero, con quién viste el partido, qué hiciste después y cuándo fue.",
+  "slots": [
+    {
+      "id": "gamewas",
+      "type": "choice",
+      "ask_es": "¿Cómo fue el último partido que viste?",
+      "options": [
+        {
+          "en": "great",
+          "es": "muy bueno",
+          "say": "greit"
+        },
+        {
+          "en": "good",
+          "es": "bueno",
+          "say": "gud"
+        },
+        {
+          "en": "bad",
+          "es": "malo",
+          "say": "bad"
+        },
+        {
+          "en": "boring",
+          "es": "aburrido",
+          "say": "BO-ring"
+        },
+        {
+          "en": "hard",
+          "es": "difícil",
+          "say": "jard"
+        },
+        {
+          "en": "close",
+          "es": "reñido",
+          "say": "klous"
+        },
+        {
+          "en": "fun",
+          "es": "entretenido",
+          "say": "fan"
+        }
+      ]
+    },
+    {
+      "id": "beforegame",
+      "type": "choice",
+      "ask_es": "¿Qué hiciste antes del partido?",
+      "options": [
+        {
+          "en": "had lunch",
+          "es": "almorcé",
+          "say": "jad lanch"
+        },
+        {
+          "en": "had a coffee",
+          "es": "me tomé un café",
+          "say": "jad a KO-fi"
+        },
+        {
+          "en": "took a nap",
+          "es": "dormí siesta",
+          "say": "tuk a nap"
+        },
+        {
+          "en": "went out",
+          "es": "salí",
+          "say": "uent aut"
+        },
+        {
+          "en": "cooked",
+          "es": "cociné",
+          "say": "kukt"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "type": "choice",
+      "ask_es": "¿Con quién los ves?",
+      "options": [
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "with my friends",
+          "es": "con mis amigos",
+          "say": "uiz mai frends"
+        },
+        {
+          "en": "with my partner",
+          "es": "con mi pareja",
+          "say": "uiz mai PART-ner"
+        },
+        {
+          "en": "with my kids",
+          "es": "con mis hijos",
+          "say": "uiz mai kids"
+        },
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        }
+      ]
+    },
+    {
+      "id": "agowhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo fue ese partido?",
+      "options": [
+        {
+          "en": "two days",
+          "es": "dos días",
+          "say": "tu deis"
+        },
+        {
+          "en": "three days",
+          "es": "tres días",
+          "say": "zrii deis"
+        },
+        {
+          "en": "a week",
+          "es": "una semana",
+          "say": "a uiik"
+        },
+        {
+          "en": "a month",
+          "es": "un mes",
+          "say": "a manz"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I saw a {gamewas} game.",
+      "es": "Vi un partido {gamewas}.",
+      "say": "ai so a {gamewas} gueim"
+    },
+    {
+      "id": "p2",
+      "en": "First, I {beforegame}.",
+      "es": "Primero, {beforegame}.",
+      "say": "ferst ai {beforegame}"
+    },
+    {
+      "id": "p3",
+      "en": "After that, I watched the game {who}.",
+      "es": "Después de eso, vi el partido {who}.",
+      "say": "AF-ter dat ai uacht de gueim {who}"
+    },
+    {
+      "id": "p4",
+      "en": "Did you see the game last night?",
+      "es": "¿Viste el partido anoche?",
+      "say": "did iu sii de gueim last nait",
+      "reply": {
+        "en": "Yes. It was amazing.",
+        "es": "Sí. Fue increíble.",
+        "say": "ies it uas a-MEI-sing"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "It was {agowhen} ago.",
+      "es": "Fue hace {agowhen}.",
+      "say": "it uas {agowhen} a-GOU"
+    }
+  ],
+  "words": [
+    {
+      "en": "saw",
+      "es": "vi",
+      "say": "so",
+      "note_es": "Es el pasado de see. No lleva ed."
+    },
+    {
+      "en": "last night",
+      "es": "anoche",
+      "say": "last nait"
+    },
+    {
+      "en": "ago",
+      "es": "hace (tiempo)",
+      "say": "a-GOU",
+      "note_es": "Va al final: two days ago, hace dos días."
+    },
+    {
+      "en": "After that",
+      "es": "después de eso",
+      "say": "AF-ter dat"
+    }
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Algunas acciones cambian en el pasado",
+    "scene_es": "Cuentas qué partido viste.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "saw"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "saw",
+        "see"
+      ]
+    },
+    "text_es": "«See» es veo. En el pasado no lleva «ed»: cambia a «saw», vi.",
+    "why_es": "Muchas acciones forman el pasado con ed: watch, watched. Otras cambian entera: see es saw, go es went, have es had. Son pocas y se aprenden de a una, en tus propias frases."
+  },
+  "hunt": [
+    {
+      "en": "saw",
+      "es": "vi",
+      "say": "so"
+    },
+    {
+      "en": "ago",
+      "es": "hace (tiempo)",
+      "say": "a-GOU"
+    },
+    {
+      "en": "last minute",
+      "es": "último minuto",
+      "say": "last MI-nit",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "that",
+      "options": [
+        "that",
+        "ago",
+        "saw"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "saw",
+      "options": [
+        "saw",
+        "see",
+        "ago"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How was the last game you saw?",
+      "es": "¿Cómo fue el último partido que viste?",
+      "say": "jau uas de last gueim iu so",
+      "answer": "p1",
+      "keywords": [
+        "saw"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you do first?",
+      "es": "¿Qué hiciste primero?",
+      "say": "uat did iu du ferst",
+      "answer": "p2",
+      "keywords": [
+        "first"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When was it?",
+      "es": "¿Cuándo fue?",
+      "say": "uen uas it",
+      "answer": "p5",
+      "keywords": [
+        "ago"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-25",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "soccer-29",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-33",
+      "phrase": "p1"
+    }
+  ]
+}
