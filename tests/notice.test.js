@@ -82,6 +82,19 @@ test('a place: the phrase without the word, three places to tap, and the right o
   const where = model('soccer-15', 0);
   assert.deepStrictEqual([where.rest[0], where.spots, where.right], ['do', [0, 1, 2], 0]);
 });
+test('a place: a piece that is the first sentence of the phrase keeps its full stop', () => {
+  // a lesson made here, so that the case stays tested whatever the content says
+  const own = { id: 'x-43', topic: 'x', lesson: 43, kind: 'lesson', slots: [],
+    phrases: [{ id: 'p1', en: "I don't think so. It was a bit slow.", es: 'Creo que no. Era un poco lento.', say: 'ai dount zink sou it uas a bit slou' }],
+    tip: { id: 't', title_es: 'Creo que no', text_es: 'Primero «creo que no», después por qué.', phrases: ['p1'], focus: ["I don't think so"], show: { kind: 'place' } } };
+  const L = YE.lessonFor(own, 'she'), V = YE.valuesFor(L, {}, { name: 'Camila', row: interests.rows[0] }), m = N.tip(L.tip, L, V, YE, null);
+  assert.deepStrictEqual([m.kind, m.piece, m.rest, m.end, m.spots[m.right]], ['place', "I don't think so.", ['It', 'was', 'a', 'bit', 'slow'], '.', 0]);
+  assert.ok(N.tipHtml(m, {}, h).includes('¿Dónde va <b class="npiece">I don&#39;t think so.</b>?'));
+  // and after a mark of the word before it: «Really?» keeps its question mark, the piece its full stop
+  own.phrases[0].en = "Really? I don't think so. It's only a game.";
+  const L2 = YE.lessonFor(own, 'she'), m2 = N.tip(L2.tip, L2, YE.valuesFor(L2, {}, { name: 'Camila', row: interests.rows[0] }), YE, null);
+  assert.deepStrictEqual([m2.piece, m2.rest, m2.spots[m2.right]], ["I don't think so.", ['Really?', "It's", 'only', 'a', 'game'], 1]);
+});
 test('a match: piece by piece over its Spanish, the focus marked in its piece', () => {
   const m = model('daily-life-11', 0);
   assert.strictEqual(m.kind, 'match');
