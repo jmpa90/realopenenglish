@@ -1,0 +1,90 @@
+{
+  "format": 2,
+  "id": "sales-19",
+  "topic": "sales",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Días, meses y descuentos",
+  "goal_es": "Vas a poder decir qué días atienden, en qué mes hay más movimiento, cuánto descuento tiene algo y preguntar qué día le acomoda a alguien.",
+  "slots": [
+    {"id": "opendays", "type": "choice", "ask_es": "¿Qué días atienden en tu trabajo?", "options": [
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "Monday to Friday", "es": "de lunes a viernes", "say": "MAN-dei tu FRAI-dei"},
+      {"en": "Monday to Saturday", "es": "de lunes a sábado", "say": "MAN-dei tu SA-ter-dei"},
+      {"en": "Tuesday to Sunday", "es": "de martes a domingo", "say": "TUS-dei tu SAN-dei"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"}
+    ]},
+    {"id": "month", "type": "choice", "ask_es": "¿En qué mes hay más movimiento en tu trabajo?", "options": [
+      {"en": "December", "es": "diciembre", "say": "di-SEM-ber"},
+      {"en": "March", "es": "marzo", "say": "march"},
+      {"en": "May", "es": "mayo", "say": "mei"},
+      {"en": "September", "es": "septiembre", "say": "sep-TEM-ber"},
+      {"en": "February", "es": "febrero", "say": "FE-bru-e-ri"},
+      {"en": "July", "es": "julio", "say": "yu-LAI"}
+    ]},
+    {"id": "disc", "type": "choice", "ask_es": "¿Qué descuento has visto en una oferta?", "options": [
+      {"en": "ten", "es": "diez", "say": "ten"},
+      {"en": "twenty", "es": "veinte", "say": "TUEN-ti"},
+      {"en": "thirty", "es": "treinta", "say": "ZER-ti"},
+      {"en": "forty", "es": "cuarenta", "say": "FOR-ti"},
+      {"en": "fifty", "es": "cincuenta", "say": "FIF-ti"},
+      {"en": "seventy", "es": "setenta", "say": "SE-ven-ti"}
+    ]},
+    {"id": "dayoff", "type": "choice", "ask_es": "¿Qué día tienes libre esta semana?", "options": [
+      {"en": "Monday", "es": "el lunes", "say": "MAN-dei"},
+      {"en": "Tuesday", "es": "el martes", "say": "TUS-dei"},
+      {"en": "Wednesday", "es": "el miércoles", "say": "UENS-dei"},
+      {"en": "Thursday", "es": "el jueves", "say": "ZERS-dei"},
+      {"en": "Friday", "es": "el viernes", "say": "FRAI-dei"},
+      {"en": "Saturday", "es": "el sábado", "say": "SA-ter-dei"},
+      {"en": "Sunday", "es": "el domingo", "say": "SAN-dei"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "We're open {opendays}.", "es": "Atendemos {opendays}.", "say": "uir OU-pen {opendays}"},
+    {"id": "p2", "en": "It's very busy in {month}.", "es": "Hay mucho movimiento en {month}.", "say": "its VE-ri BI-si in {month}"},
+    {"id": "p3", "en": "What day is good for you?", "es": "¿Qué día te acomoda?", "say": "uat dei is gud for iu", "reply": {"en": "On Friday.", "es": "El viernes.", "say": "on FRAI-dei"}},
+    {"id": "p4", "en": "Today it's {disc} percent off.", "es": "Hoy tiene un {disc} por ciento de descuento.", "say": "tu-DEI its {disc} per-SENT of"},
+    {"id": "p5", "en": "My day off is {dayoff}.", "es": "Mi día libre es {dayoff}.", "say": "mai dei of is {dayoff}"}
+  ],
+  "words": [
+    {"en": "in", "es": "en (antes de un mes)", "say": "in"},
+    {"en": "good", "es": "bueno, buena", "say": "gud"},
+    {"en": "for", "es": "para", "say": "for"},
+    {"en": "Today", "es": "hoy", "say": "tu-DEI"},
+    {"en": "percent off", "es": "por ciento de descuento", "say": "per-SENT of"}
+  ],
+  "tip": {
+    "id": "months-in",
+    "title_es": "In con el mes, on con el día",
+    "scene_es": "Cuentas en qué mes hay más movimiento.",
+    "phrases": ["p2"],
+    "focus": ["in"],
+    "show": {"kind": "missing", "options": ["in", "on"]},
+    "text_es": "Con el mes va «in»: «in December». Con el día va «on»: «on Friday».",
+    "why_es": "En español decimos «en diciembre» y «el viernes». En inglés el mes lleva in y el día lleva on: «It's very busy in December», «We're open on Sunday»."
+  },
+  "hunt": [
+    {"en": "today", "es": "hoy", "say": "tu-DEI"},
+    {"en": "percent off", "es": "por ciento de descuento", "say": "per-SENT of"},
+    {"en": "half price", "es": "a mitad de precio", "say": "jaf prais", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "in", "options": ["in", "for", "off"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When are you open?", "es": "¿Qué días atienden?", "say": "uen ar iu OU-pen", "answer": "p1", "keywords": ["open"]},
+    {"id": "q2", "en": "When is it busy?", "es": "¿Cuándo hay más movimiento?", "say": "uen is it BI-si", "answer": "p2", "keywords": ["busy"]},
+    {"id": "q3", "en": "Is it on sale today?", "es": "¿Está en oferta hoy?", "say": "is it on seil tu-DEI", "answer": "p4", "keywords": ["percent"]}
+  ],
+  "review": [
+    {"lesson": "sales-17", "phrase": "p1"},
+    {"lesson": "sales-17", "phrase": "p2"}
+  ]
+}

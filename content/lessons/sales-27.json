@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "sales-27",
+  "topic": "sales",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi semana con clientes",
+  "goal_es": "Vas a poder contar qué haces en la mañana y después del trabajo, con quién hablas todos los días y preguntar cada cuánto trabaja alguien.",
+  "slots": [
+    {"id": "amtask", "type": "choice", "ask_es": "¿Qué haces en la mañana?", "options": [
+      {"en": "help customers", "es": "atiendo clientes", "say": "jelp KAS-to-mers"},
+      {"en": "open the store", "es": "abro la tienda", "say": "OU-pen de stor"},
+      {"en": "answer messages", "es": "respondo mensajes", "say": "AN-ser ME-si-yis"},
+      {"en": "make calls", "es": "hago llamadas", "say": "meik kols"},
+      {"en": "set up", "es": "armo el puesto", "say": "set ap"},
+      {"en": "go to work", "es": "me voy al trabajo", "say": "gou tu uerk"},
+      {"en": "sleep", "es": "duermo", "say": "sliip"}
+    ]},
+    {"id": "afterw", "type": "choice", "ask_es": "¿Qué haces después del trabajo, normalmente?", "options": [
+      {"en": "rest", "es": "descanso", "say": "rest"},
+      {"en": "go home", "es": "me voy a la casa", "say": "gou joum"},
+      {"en": "cook", "es": "cocino", "say": "kuk"},
+      {"en": "see my family", "es": "veo a mi familia", "say": "sii mai FA-mi-li"},
+      {"en": "go out", "es": "salgo", "say": "gou aut"},
+      {"en": "study", "es": "estudio", "say": "STA-di"},
+      {"en": "sleep", "es": "duermo", "say": "sliip"}
+    ]},
+    {"id": "talkd", "type": "choice", "ask_es": "¿Con quién hablas todos los días en el trabajo?", "options": [
+      {"en": "many people", "es": "con mucha gente", "say": "ME-ni PII-pol"},
+      {"en": "my customers", "es": "con mis clientes", "say": "mai KAS-to-mers"},
+      {"en": "my coworkers", "es": "con mis compañeros", "say": "mai KOU-uer-kers"},
+      {"en": "my neighbors", "es": "con mis vecinos", "say": "mai NEI-bers"},
+      {"en": "tourists", "es": "con turistas", "say": "TU-rists"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "In the morning, I {amtask}.", "es": "En la mañana {amtask}.", "say": "in de MOR-ning ai {amtask}"},
+    {"id": "p2", "en": "After work, I usually {afterw}.", "es": "Después del trabajo normalmente {afterw}.", "say": "AF-ter uerk ai IU-yu-a-li {afterw}"},
+    {"id": "p3", "en": "Every day, I talk to {talkd}.", "es": "Todos los días hablo {talkd}.", "say": "EV-ri dei ai tok tu {talkd}"},
+    {"id": "p4", "en": "How often do you work on weekends?", "es": "¿Cada cuánto trabajas los fines de semana?", "say": "jau O-fen du iu uerk on UIIK-ends", "reply": {"en": "Every weekend.", "es": "Todos los fines de semana.", "say": "EV-ri UIIK-end"}},
+    {"id": "p5", "en": "I always say hello to my customers.", "es": "Siempre saludo a mis clientes.", "say": "ai OL-ueis sei je-LOU tu mai KAS-to-mers"}
+  ],
+  "words": [
+    {"en": "In the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+    {"en": "Every", "es": "cada, todos los", "say": "EV-ri"},
+    {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
+    {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+    {"en": "say hello", "es": "saludar", "say": "sei je-LOU"}
+  ],
+  "tip": {
+    "id": "in-the-morning",
+    "title_es": "En la mañana: in the morning",
+    "scene_es": "Cuentas qué haces en la mañana.",
+    "phrases": ["p1"],
+    "focus": ["In"],
+    "show": {"kind": "missing", "options": ["In", "On"]},
+    "text_es": "«En la mañana» es «in the morning», con «the». La noche es distinta: «at night».",
+    "why_es": "Las partes del día llevan in the: «in the morning», «in the afternoon». La noche es la excepción: «at night». Los días llevan on: «on weekends»."
+  },
+  "hunt": [
+    {"en": "morning", "es": "mañana", "say": "MOR-ning"},
+    {"en": "say hello", "es": "saludar", "say": "sei je-LOU"},
+    {"en": "good afternoon", "es": "buenas tardes", "say": "gud af-ter-NUN", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "talk", "options": ["talk", "say", "work"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do in the morning?", "es": "¿Qué haces en la mañana?", "say": "uat du iu du in de MOR-ning", "answer": "p1", "keywords": ["morning"]},
+    {"id": "q2", "en": "What do you do after work?", "es": "¿Qué haces después del trabajo?", "say": "uat du iu du AF-ter uerk", "answer": "p2", "keywords": ["after"]},
+    {"id": "q3", "en": "Who do you talk to every day?", "es": "¿Con quién hablas todos los días?", "say": "ju du iu tok tu EV-ri dei", "answer": "p3", "keywords": ["talk"]}
+  ],
+  "review": [
+    {"lesson": "sales-25", "phrase": "p1"},
+    {"lesson": "sales-8", "phrase": "p3"}
+  ]
+}

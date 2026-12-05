@@ -1,0 +1,89 @@
+{
+  "format": 2,
+  "id": "sales-21",
+  "topic": "sales",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien que veo en el trabajo",
+  "goal_es": "Vas a poder contar cuándo viene esa persona que ves seguido en tu trabajo, qué le gusta y qué no le gusta.",
+  "slots": [
+    {"id": "mate", "type": "name", "name_of": "person", "ask_es": "¿Cómo se llama alguien que ves seguido en tu trabajo?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
+    {"id": "comes", "type": "choice", "ask_es": "¿Cuándo viene esa persona a tu trabajo?", "options": [
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "every week", "es": "todas las semanas", "say": "EV-ri uiik"},
+      {"en": "on Saturdays", "es": "los sábados", "say": "on SA-ter-deis"},
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
+      {"en": "very early", "es": "muy temprano", "say": "VE-ri ER-li"}
+    ]},
+    {"id": "mlike", "type": "choice", "ask_es": "¿Qué le gusta?", "options": [
+      {"en": "coffee", "es": "el café", "say": "KO-fi"},
+      {"en": "soccer", "es": "el fútbol", "say": "SA-ker"},
+      {"en": "music", "es": "la música", "say": "MIU-sik"},
+      {"en": "talking", "es": "conversar", "say": "TO-king"},
+      {"en": "sweet things", "es": "lo dulce", "say": "suiit zings"},
+      {"en": "a good deal", "es": "una buena oferta", "say": "a gud diil"}
+    ]},
+    {"id": "mdis", "type": "choice", "ask_es": "¿Qué no le gusta?", "options": [
+      {"en": "waiting", "es": "esperar", "say": "UEI-ting"},
+      {"en": "the cold", "es": "el frío", "say": "de kould"},
+      {"en": "the heat", "es": "el calor", "say": "de jiit"},
+      {"en": "the rain", "es": "la lluvia", "say": "de rein"},
+      {"en": "the noise", "es": "el ruido", "say": "de nois"},
+      {"en": "getting up early", "es": "madrugar", "say": "GUE-ting ap ER-li"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{mate} comes {comes}.", "es": "{mate} viene {comes}.", "say": "{mate} kams {comes}"},
+    {"id": "p2", "en": "{he} likes {mlike}.", "es": "Le gusta {mlike}.", "say": "{he} laiks {mlike}"},
+    {"id": "p3", "en": "{he} doesn't like {mdis}.", "es": "No le gusta {mdis}.", "say": "{he} DA-sent laik {mdis}"},
+    {"id": "p4", "en": "Who do you work with?", "es": "¿Con quién trabajas tú?", "say": "ju du iu uerk uiz", "reply": {"en": "With my sister.", "es": "Con mi hermana.", "say": "uiz mai SIS-ter"}},
+    {"id": "p5", "en": "I see {mate} a lot.", "es": "Veo a {mate} muy seguido.", "say": "ai sii {mate} a lat"}
+  ],
+  "words": [
+    {"en": "comes", "es": "viene (otra persona)", "say": "kams"},
+    {"en": "He", "es": "él", "say": "ji"},
+    {"en": "likes", "es": "le gusta", "say": "laiks"},
+    {"en": "doesn't", "es": "no (de otra persona)", "say": "DA-sent"},
+    {"en": "Who", "es": "quién", "say": "ju"},
+    {"en": "a lot", "es": "mucho, muy seguido", "say": "a lat"}
+  ],
+  "tip": {
+    "id": "third-s",
+    "title_es": "Cuando hablas de otra persona, una s",
+    "scene_es": "Cuentas cuándo viene esa persona.",
+    "phrases": ["p1"],
+    "focus": ["comes"],
+    "show": {"kind": "missing", "options": ["comes", "come"]},
+    "text_es": "Yo: «I come». Otra persona: «comes», con s al final.",
+    "why_es": "Cuando la acción es tuya va sola: «I come», «I like». Cuando es de otra persona suma una s: «Rosa comes», «She likes». Para decir que no, esa s se va a doesn't: «She doesn't like»."
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La s del final se oye",
+    "text_es": "La s final de likes se pronuncia. Sin ella, parece que hablas de ti.",
+    "words": [{"en": "likes", "say": "laiks", "mark": "s", "mark_say": "s"}]
+  },
+  "hunt": [
+    {"en": "comes", "es": "viene", "say": "kams"},
+    {"en": "likes", "es": "le gusta", "say": "laiks"},
+    {"en": "my best customer", "es": "mi mejor cliente", "say": "mai best KAS-to-mer", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "likes", "options": ["likes", "like", "comes"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When does {mate} come?", "es": "¿Cuándo viene {mate}?", "say": "uen das {mate} kam", "answer": "p1", "keywords": ["comes"]},
+    {"id": "q2", "en": "What does {mate} like?", "es": "¿Qué le gusta a {mate}?", "say": "uat das {mate} laik", "answer": "p2", "keywords": ["likes"]},
+    {"id": "q3", "en": "Do you see {mate} a lot?", "es": "¿Ves seguido a {mate}?", "say": "du iu sii {mate} a lat", "answer": "p5", "keywords": ["lot"]}
+  ],
+  "review": [
+    {"lesson": "sales-5", "phrase": "p1"},
+    {"lesson": "sales-17", "phrase": "p1"}
+  ]
+}
