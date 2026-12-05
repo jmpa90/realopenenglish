@@ -9,7 +9,7 @@ dieciocho and cueca, fondas, boleros, the *wurlitzer*, «hago aseo», «la micro
 `docs/course-plan.md` 2.1 row by row. Weeks 1 to 4 carry no sound, no note on how a word sounds and no "say it right"
 framing; the two sounds are `final` (21) and `th-z` (41). Every reply is short and true-sounding.
 
-Counts: **37 found, 35 fixed, 3 for the owner** (two left open and one fix to confirm; plus 2 notes for the
+Counts: **38 found, 36 fixed, 3 for the owner** (two left open and one fix to confirm; plus a note for the
 coordinator).
 
 ## Found and fixed
@@ -51,6 +51,7 @@ coordinator).
 | 33 | `music-43` `listen` | title «Dos personas en una fiesta», the same as 35 | «Dos personas escuchan una canción» |
 | 34 | 14 places in `music-10` to `-51` | *bolero(s)* respelled `bo-LE-ro(s)`, against spec 3.3 (the *o* of *go* is `ou`) and against *tangos* `TAN-gous`, *piano* `pi-A-nou` in the same topic | `bo-LE-rou`, `bo-LE-rous` |
 | 35 | `music-5`, `music-49` | *singer* respelled `SIN-guer` (a hard g, as in *finger*) | `SING-er`, as the lexicon's *singing* `SING-ing` |
+| 36 | `music-7` q1 | *How much music do you listen to?* glossed «¿Cuánta música escuchas al día?» | «¿Cuánta música escuchas?» |
 
 ## Looked at and kept
 
@@ -64,9 +65,11 @@ coordinator).
 - **`music-49` p5** *I sang at school many years ago.* is a fixed claim, true for anyone who went to school in Chile
   (the anthem on Mondays).
 - **Tips outside the core** (37 on p4, 49 on p5): a three-phrase learner gets no «Fíjate» in those two classes. It
-  is allowed and 51 other lessons of the course do it; the points (*After that*, *ago*) belong to those phrases.
+  is allowed and about fifty other lessons of the course do it; the points (*After that*, *ago*) belong to those phrases.
 - **`music-25` q2** *What do you hear in the morning?* uses *hear* before 31 teaches it: the seven-word limit leaves
   no room for *listen to*, the Spanish is shown, and *the birds* is among the answers.
+- **`music-10` q1** *What did you listen to?* is glossed «¿Qué escuchabas de [niño/a]?»: the limit leaves no room for
+  *as a kid*, and without it the question would lose its time.
 - **«en el bus»** (the `where` slot of 2, 13 and 15) beside «la micro» (37): both are said in Chile.
 - **Respellings kept:** *cueca* `KUE-ka` (also in `interests.json`), *fonda*, *Nueva Ola*: Spanish words said as in
   Spanish.
@@ -86,8 +89,8 @@ coordinator).
 
 ## For the coordinator
 
-- `node tests/notice.test.js` fails on main at `reading-43` (a `place` tip on a phrase of two sentences), before it
-  reaches the topics after it. Not a music file; the music lessons pass the same checks when run alone.
 - *Chilean* is respelled `chi-LE-an` in `music-47`, `cooking-43` and `hospitality-41`. The usual American form is
   `CHI-li-an`, and the other one would be `chi-LEI-an` by spec 3.3; changing it means the three files at once.
   *free* is `fri` in 38 places of the course, where spec 3.3 would write `frii` (as *three* `zrii`).
+- Checked on main after the push: `validate_content.py --complete` and `--complete music`, `tools/test_units.py`,
+  `tests/logic.test.js` and `tests/notice.test.js` pass with these lessons.

@@ -66,7 +66,7 @@
     {"type": "fill_gap", "phrase": "p3", "gap": "on", "options": ["on", "a", "the"]}
   ],
   "dialogue": [
-    {"id": "q1", "en": "How much music do you listen to?", "es": "¿Cuánta música escuchas al día?", "say": "jau mach MIU-sik du iu LI-sen tu", "answer": "p1", "keywords": ["day", "listen"]},
+    {"id": "q1", "en": "How much music do you listen to?", "es": "¿Cuánta música escuchas?", "say": "jau mach MIU-sik du iu LI-sen tu", "answer": "p1", "keywords": ["day", "listen"]},
     {"id": "q2", "en": "Is there a song you love?", "es": "¿Hay una canción que te encante?", "say": "is der a song iu lav", "answer": "p2", "keywords": ["there's", "song"]},
     {"id": "q3", "en": "When do you listen to more music?", "es": "¿Cuándo escuchas más música?", "say": "uen du iu LI-sen tu mor MIU-sik", "answer": "p3", "keywords": ["on"]}
   ],
