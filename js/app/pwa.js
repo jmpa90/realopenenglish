@@ -90,7 +90,7 @@ function pwaOfflineBar() {
   if (!bar) {
     bar = document.createElement('div');
     bar.id = 'offlineBar'; bar.className = 'offline-bar'; bar.setAttribute('role', 'status');
-    document.querySelector('.wrap').insertBefore(bar, document.querySelector('.wrap > .top'));
+    $('view').before(bar);   // under the header: from 768 px the tabs sit fixed in the top bar
   }
   const more = user && !['offline', 'lesson', 'onb'].includes(ui.view) ? ' <button class="link small" data-a="offlineWhat">Qué puedo hacer</button>' : '';
   bar.innerHTML = `<span>Estás sin conexión. ${user ? 'Lo que hagas se guarda en este teléfono.' : 'Lo que ya está guardado sigue funcionando.'}</span>${more}`;
