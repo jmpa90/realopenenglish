@@ -1,0 +1,89 @@
+{
+  "format": 2,
+  "id": "travel-29",
+  "topic": "travel",
+  "lesson": 29,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Ahora mismo",
+  "goal_es": "Vas a poder decir qué estás haciendo ahora, dónde estás, para qué aprendes inglés y qué estás esperando, y preguntar qué está haciendo alguien.",
+  "slots": [
+    {"id": "nowdo", "type": "choice", "ask_es": "¿Qué estás haciendo ahora mismo, además de esta clase?", "options": [
+      {"en": "resting", "es": "descansando", "say": "RES-ting"},
+      {"en": "looking at photos", "es": "mirando fotos", "say": "LU-king at FOU-tous"},
+      {"en": "planning a trip", "es": "planeando un viaje", "say": "PLA-ning a trip"},
+      {"en": "packing my bag", "es": "haciendo la maleta", "say": "PA-king mai bag"},
+      {"en": "watching a video", "es": "viendo un video", "say": "UA-ching a VI-di-ou"},
+      {"en": "cooking", "es": "cocinando", "say": "KU-king"},
+      {"en": "having a coffee", "es": "tomándome un café", "say": "JA-ving a KO-fi"}
+    ]},
+    {"id": "nowat", "type": "choice", "ask_es": "¿Dónde estás?", "options": [
+      {"en": "home", "es": "en la casa", "say": "joum"},
+      {"en": "work", "es": "en el trabajo", "say": "uerk"},
+      {"en": "the bus station", "es": "en el terminal de buses", "say": "de bas STEI-shon"},
+      {"en": "the airport", "es": "en el aeropuerto", "say": "de ER-port"},
+      {"en": "a hotel", "es": "en un hotel", "say": "a jou-TEL"},
+      {"en": "a coffee shop", "es": "en una cafetería", "say": "a KO-fi shap"}
+    ]},
+    {"id": "forwhy", "type": "choice", "ask_es": "¿Para qué aprendes inglés?", "options": [
+      {"en": "for a trip", "es": "para un viaje", "say": "for a trip"},
+      {"en": "for my work", "es": "por mi trabajo", "say": "for mai uerk"},
+      {"en": "for my family", "es": "por mi familia", "say": "for mai FA-mi-li"},
+      {"en": "for me", "es": "para mí", "say": "for mi"},
+      {"en": "for fun", "es": "porque me gusta", "say": "for fan"}
+    ]},
+    {"id": "waitfor", "type": "choice", "ask_es": "Cuando viajas, ¿qué te toca esperar más?", "options": [
+      {"en": "the bus", "es": "el bus", "say": "de bas"},
+      {"en": "the train", "es": "el tren", "say": "de trein"},
+      {"en": "my flight", "es": "mi vuelo", "say": "mai flait"},
+      {"en": "the subway", "es": "el metro", "say": "de SAB-uei"},
+      {"en": "a taxi", "es": "un taxi", "say": "a TAK-si"},
+      {"en": "my turn", "es": "mi turno", "say": "mai tern"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Right now, I'm {nowdo}.", "es": "Ahora mismo estoy {nowdo}.", "say": "rait nau aim {nowdo}"},
+    {"id": "p2", "en": "I'm at {nowat}.", "es": "Estoy {nowat}.", "say": "aim at {nowat}"},
+    {"id": "p3", "en": "I'm learning English {forwhy}.", "es": "Estoy aprendiendo inglés {forwhy}.", "say": "aim LER-ning IN-glish {forwhy}"},
+    {"id": "p4", "en": "What are you doing?", "es": "¿Qué estás haciendo?", "say": "uat ar iu DU-ing",
+     "reply": {"en": "I'm packing.", "es": "Estoy haciendo la maleta.", "say": "aim PA-king"}},
+    {"id": "p5", "en": "I'm waiting for {waitfor}.", "es": "Estoy esperando {waitfor}.", "say": "aim UEI-ting for {waitfor}"}
+  ],
+  "words": [
+    {"en": "Right now", "es": "ahora mismo", "say": "rait nau"},
+    {"en": "learning", "es": "aprendiendo", "say": "LER-ning"},
+    {"en": "doing", "es": "haciendo", "say": "DU-ing"},
+    {"en": "waiting for", "es": "esperando", "say": "UEI-ting for", "note_es": "Después de waiting va for: waiting for the bus."}
+  ],
+  "tip": {
+    "id": "ing-now",
+    "title_es": "Lo que haces ahora termina en -ing",
+    "scene_es": "Alguien te pregunta qué estás haciendo con el inglés.",
+    "phrases": ["p3", "p5"],
+    "focus": ["learning"],
+    "show": {"kind": "missing", "options": ["learning", "learn"]},
+    "text_es": "Para lo que pasa ahora: «I'm» y la acción con -ing. «Estoy aprendiendo» es «I'm learning»."
+  },
+  "hunt": [
+    {"en": "Right now", "es": "ahora mismo", "say": "rait nau"},
+    {"en": "waiting for", "es": "esperando", "say": "UEI-ting for"},
+    {"en": "now boarding", "es": "embarque ahora", "say": "nau BOR-ding", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "learning", "options": ["learning", "doing", "waiting"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you doing right now?", "es": "¿Qué estás haciendo ahora mismo?", "say": "uat ar iu DU-ing rait nau", "answer": "p1", "keywords": ["now"]},
+    {"id": "q2", "en": "Where are you?", "es": "¿Dónde estás?", "say": "uer ar iu", "answer": "p2", "keywords": ["at"]},
+    {"id": "q3", "en": "Why are you learning English?", "es": "¿Por qué estás aprendiendo inglés?", "say": "uai ar iu LER-ning IN-glish", "answer": "p3", "keywords": ["learning"]}
+  ],
+  "review": [
+    {"lesson": "travel-25", "phrase": "p1"},
+    {"lesson": "travel-27", "phrase": "p1"},
+    {"lesson": "travel-3", "phrase": "p2"}
+  ]
+}
