@@ -1,0 +1,289 @@
+{
+  "format": 2,
+  "id": "soccer-35",
+  "topic": "soccer",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En el bar, con el partido",
+  "goal_es": "Vas a poder pedir que pongan el partido, pedir algo para tomar, pedir la cuenta y preguntar cómo pagar.",
+  "slots": [
+    {
+      "id": "drink",
+      "type": "choice",
+      "ask_es": "¿Qué pides para tomar en un bar?",
+      "options": [
+        {
+          "en": "a beer",
+          "es": "una cerveza",
+          "say": "a bir"
+        },
+        {
+          "en": "a coffee",
+          "es": "un café",
+          "say": "a KO-fi"
+        },
+        {
+          "en": "a juice",
+          "es": "un jugo",
+          "say": "a yus"
+        },
+        {
+          "en": "a soda",
+          "es": "una bebida",
+          "say": "a SOU-da"
+        },
+        {
+          "en": "a water",
+          "es": "un agua",
+          "say": "a UO-ter"
+        }
+      ]
+    },
+    {
+      "id": "payby",
+      "type": "choice",
+      "ask_es": "¿Cómo pagas?",
+      "options": [
+        {
+          "en": "by card",
+          "es": "con tarjeta",
+          "say": "bai kard"
+        },
+        {
+          "en": "in cash",
+          "es": "en efectivo",
+          "say": "in kash"
+        },
+        {
+          "en": "with my phone",
+          "es": "con el celular",
+          "say": "uiz mai foun"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Can you put on the game, please?",
+      "es": "¿Puedes poner el partido, por favor?",
+      "say": "kan iu put on de gueim pliis",
+      "reply": {
+        "en": "Yes, of course.",
+        "es": "Sí, claro.",
+        "say": "ies ov kors"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I'd like {drink}, please.",
+      "es": "Quisiera {drink}, por favor.",
+      "say": "aid laik {drink} pliis"
+    },
+    {
+      "id": "p3",
+      "en": "The check, please.",
+      "es": "La cuenta, por favor.",
+      "say": "de chek pliis"
+    },
+    {
+      "id": "p4",
+      "en": "Can I pay {payby}?",
+      "es": "¿Puedo pagar {payby}?",
+      "say": "kan ai pei {payby}",
+      "reply": {
+        "en": "Yes, of course.",
+        "es": "Sí, claro.",
+        "say": "ies ov kors"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Thanks. See you next week.",
+      "es": "Gracias. Nos vemos la próxima semana.",
+      "say": "zanks sii iu nekst uiik"
+    }
+  ],
+  "words": [
+    {
+      "en": "put on",
+      "es": "poner (en la tele)",
+      "say": "put on"
+    },
+    {
+      "en": "the check",
+      "es": "la cuenta",
+      "say": "de chek"
+    },
+    {
+      "en": "pay",
+      "es": "pagar",
+      "say": "pei"
+    },
+    {
+      "en": "Thanks",
+      "es": "gracias",
+      "say": "zanks"
+    }
+  ],
+  "tip": {
+    "id": "can-you",
+    "title_es": "Para pedir un favor: Can you",
+    "scene_es": "En el bar no está el partido y quieres que lo pongan.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "Can you"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Can you",
+        "Do you"
+      ]
+    },
+    "text_es": "Para pedirle algo a alguien, la pregunta empieza con «Can you»: ¿puedes…?",
+    "why_es": "«Can you put on the game?» es «¿Puedes poner el partido?». Con «please» al final queda amable. Para pedir permiso se cambia a «Can I»: «Can I pay by card?»."
+  },
+  "hunt": [
+    {
+      "en": "put on",
+      "es": "poner",
+      "say": "put on"
+    },
+    {
+      "en": "the check",
+      "es": "la cuenta",
+      "say": "de chek"
+    },
+    {
+      "en": "anything else",
+      "es": "algo más",
+      "say": "E-ni-zing els",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "pay",
+      "options": [
+        "pay",
+        "put",
+        "check"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What can I get you?",
+      "es": "¿Qué te traigo?",
+      "say": "uat kan ai guet iu",
+      "answer": "p2",
+      "keywords": [
+        "like",
+        "please"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Do you want anything else?",
+      "es": "¿Quieres algo más?",
+      "say": "du iu uant E-ni-zing els",
+      "answer": "p3",
+      "keywords": [
+        "check"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Are you coming back?",
+      "es": "¿Vas a volver?",
+      "say": "ar iu KA-ming bak",
+      "answer": "p5",
+      "keywords": [
+        "see",
+        "next"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-33",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "soccer-33",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-31",
+      "phrase": "p2"
+    }
+  ],
+  "listen": {
+    "title_es": "Alguien pide algo en un bar",
+    "gloss": [
+      {
+        "en": "Here",
+        "es": "aquí",
+        "say": "jir"
+      }
+    ],
+    "lines": [
+      {
+        "who": "a",
+        "en": "Excuse me. Is the game on?",
+        "es": "Perdón. ¿Están dando el partido?",
+        "say": "ik-SKIUS mi is de gueim on"
+      },
+      {
+        "who": "b",
+        "en": "Yes. It's on TV now.",
+        "es": "Sí. Está en la tele ahora.",
+        "say": "ies its on ti-VII nau"
+      },
+      {
+        "who": "a",
+        "en": "Great. A beer, please.",
+        "es": "Muy bien. Una cerveza, por favor.",
+        "say": "greit a bir pliis"
+      },
+      {
+        "who": "b",
+        "en": "Here it is.",
+        "es": "Aquí está.",
+        "say": "jir it is"
+      }
+    ],
+    "about_es": [
+      "Del partido y una cerveza",
+      "Del precio de un auto",
+      "De un viaje al sur"
+    ]
+  }
+}
