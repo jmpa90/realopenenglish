@@ -157,9 +157,9 @@
       "es": "¿A qué hora es la carrera?",
       "say": "uat taim is de reis",
       "reply": {
-        "en": "At nine in the morning.",
-        "es": "A las nueve de la mañana.",
-        "say": "at nain in de MOR-ning"
+        "en": "At nine.",
+        "es": "A las nueve.",
+        "say": "at nain"
       }
     },
     {
