@@ -198,16 +198,16 @@ class PackedWorker(unittest.TestCase):
             for f in ("cmudict-subset.txt.gz", "LICENSE-cmudict.txt", "cefrj-wordlist.tsv", "TERMS-cefrj.txt"):
                 self.assertIn(data + f, names)      # the data never travels without its licence or terms
             # The package grows with the course (hundreds of lessons), so the bound is per part, not one total: the
-            # validator, its data, the lexicon and the documents stay under 450 KB, and a lesson compresses to under
-            # 4 KB (2.5 KB on average; a pretty-printed file, one value per line, is caught here). At a full catalogue
-            # (every topic to session 52) that is a few MB, far below Lambda's 50 MB zipped limit.
+            # validator, its data, the lexicon and the documents pack to under 450 KB, and a lesson to under 4 KB
+            # (2.5 KB on average; a pretty-printed file, one value per line, is caught here), plus its zip headers.
+            # At a full catalogue (every topic to session 52) that is a few MB, far below Lambda's 50 MB zipped limit.
             lessons = [i for i in z.infolist() if i.filename.startswith("repo/content/lessons/")]
-            fixed = size - sum(i.compress_size for i in lessons)
+            fixed = sum(i.compress_size for i in z.infolist() if i not in lessons)
             self.assertLess(fixed, 450_000, "the repo/ part of the worker without the lessons stays small")
             big = [(i.filename, i.compress_size) for i in lessons if i.compress_size > 4_000]
             self.assertEqual(big, [], "a lesson file packs to under 4 KB")
             self.assertLess(sum(i.compress_size for i in lessons), 2_500 * len(lessons), "lessons pack to 2.5 KB on average")
-            self.assertLess(size, 450_000 + 2_500 * len(lessons))
+            self.assertLess(size, 500_000 + 2_700 * len(lessons), "headers and all")
             # as the worker loads it (backend/generator/checks.py with ROE_REPO), from the unpacked package only
             code = ("import sys, json; sys.path.insert(0, %r); import checks; vc = checks.validator(); "
                     "from content_check import pronounce; from content_check.lesson import level; "
