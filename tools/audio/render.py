@@ -276,12 +276,24 @@ def voiced(x):
     return (loud[-1] - loud[0]) / SR if len(loud) else 0.0
 
 
-def slow_take(k, text, voice, normal_len):
+def stretch(ffmpeg, x, factor):
+    """The audio slowed to `factor` of its speed (0.5 to 1) at the same pitch, by ffmpeg's atempo."""
+    pcm = (np.clip(np.asarray(x, dtype=np.float32), -1, 1) * 32767).astype('<i2').tobytes()
+    r = subprocess.run([ffmpeg, '-hide_banner', '-nostats', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', 'pipe:0', '-af', f'atempo={factor:.4f}',
+                        '-f', 's16le', '-ar', str(SR), '-ac', '1', 'pipe:1'], input=pcm, capture_output=True)
+    if r.returncode or len(r.stdout) < len(pcm) * 0.9:
+        raise RuntimeError('atempo: ' + r.stderr.decode()[-300:])
+    return np.frombuffer(r.stdout, '<i2').astype(np.float32) / 32767
+
+
+def slow_take(k, ffmpeg, text, voice, normal_len):
     """The slow file: pins 'slow' speed with pauses between word groups. While it is under 'min_ratio' times the
     normal file's length, the steps of 'ladder' are tried in order, [speed, pauses before every word, silences
     longer by]: longer pauses come before a lower speed, because the model slurs under 0.6 (a Whisper check heard
-    "c-cuck" for "cook" at 0.55). Returns (audio, timings, word starts in seconds or None, speed, ratio): the first
-    step that reaches the ratio, else the longest."""
+    "c-cuck" for "cook" at 0.55). What is still short after the ladder (a single word, "a plumber": the model
+    hardly slows a short word, and there is nowhere to pause) is stretched at the same pitch to 'stretch_to' times
+    the normal length, never below 'stretch_floor' of its speed. Returns (audio, timings, word starts in seconds or
+    None, speed, ratio, stretched)."""
     cfg, best, synth = PINS['slow'], None, {}
     for speed, dense, scale in cfg['ladder']:
         if speed not in synth:
@@ -293,8 +305,17 @@ def slow_take(k, text, voice, normal_len):
         if best is None or r > best[4]:
             best = (y, tm, starts, speed, r)
         if r >= cfg['min_ratio']:
-            return best
-    return best
+            return best + (False,)
+    y, tm, starts, speed, r = best
+    if not r:
+        return best + (False,)
+    factor = max(cfg['stretch_floor'], r / cfg['stretch_to'])
+    if starts is None:
+        cs = word_starts(text, tm, 0.0)
+        starts = [c / 100 for c in cs] if cs else None
+    y = stretch(ffmpeg, y, factor)
+    starts = [t / factor for t in starts] if starts else None
+    return y, tm, starts, speed, voiced(y) / normal_len, True
 
 
 def encode(ffmpeg, pcm, path, codec):
@@ -331,16 +352,19 @@ def main():
             a_n, sr, tm_n = k.create_timed(text, voice=voice, speed=PINS['normal_speed'], lang=PINS['lang'])
             assert sr == SR
             a_n = clean_onset(a_n, tm_n)
-            a_s, tm_s, starts_s, speed_s, ratio = slow_take(k, text, voice, voiced(a_n))
-            ratios.append(ratio); speeds[str(speed_s)] = speeds.get(str(speed_s), 0) + 1
+            a_s, tm_s, starts_s, speed_s, ratio, stretched = slow_take(k, ffmpeg, text, voice, voiced(a_n))
+            ratios.append(ratio)
+            key = str(speed_s) + ('+stretched' if stretched else '')
+            speeds[key] = speeds.get(key, 0) + 1
             both = []
             for tag, audio, tm, starts in (('s', a_s, tm_s, starts_s), ('n', a_n, tm_n, None)):
                 y, shift = normalise(audio)
                 if len(y) < SR * 0.15:
                     raise RuntimeError('no sound')
                 raw = (np.clip(y, -1, 1) * 32767).astype('<i2').tobytes()
-                pcm, how = loudnorm(ffmpeg, raw)
-                for attempt in range(3):
+                off, again = 0.0, ''
+                for attempt in range(5):
+                    pcm, how = loudnorm(ffmpeg, raw, off)
                     tps = []
                     for codec in PINS['formats']:
                         p = out / 'f' / f'{s["id"]}-{tag}.{codec}'
@@ -349,8 +373,11 @@ def main():
                     over = max(tp for _, tp in tps) - PINS['loudness']['ceiling']
                     if over <= 0:
                         break
-                    pcm, how = loudnorm(ffmpeg, raw, -(over + 0.1) * (attempt + 1))   # the encoder pushed a peak over: a little lower
-                    how += '+again'
+                    off -= over + 0.1   # the encoder pushed a peak over: the whole file a little lower, and again
+                    again = '+again'
+                else:
+                    raise RuntimeError(f'true peak {over + PINS["loudness"]["ceiling"]:.2f} dBTP after five tries')
+                how += again
                 lufs[how] = lufs.get(how, 0) + 1
                 lufs['i'].append(tps[-1][0]); lufs['tp'].append(max(tp for _, tp in tps))
                 size += sum((out / 'f' / f'{s["id"]}-{tag}.{codec}').stat().st_size for codec in PINS['formats'])
