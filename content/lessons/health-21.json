@@ -1,0 +1,311 @@
+{
+  "format": 2,
+  "id": "health-21",
+  "topic": "health",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien de mi trabajo",
+  "goal_es": "Vas a poder contar cuándo trabaja una persona de tu trabajo, qué le gusta y qué no le gusta.",
+  "slots": [
+    {
+      "id": "mate",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien trabajas?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 15
+    },
+    {
+      "id": "mshift",
+      "type": "choice",
+      "ask_es": "¿Cuándo trabaja esa persona?",
+      "options": [
+        {
+          "en": "days",
+          "es": "de día",
+          "say": "deis"
+        },
+        {
+          "en": "nights",
+          "es": "de noche",
+          "say": "naits"
+        },
+        {
+          "en": "rotating shifts",
+          "es": "en turnos rotativos",
+          "say": "ROU-tei-ting shifts"
+        },
+        {
+          "en": "weekends",
+          "es": "los fines de semana",
+          "say": "UIIK-ends"
+        },
+        {
+          "en": "weekdays",
+          "es": "de lunes a viernes",
+          "say": "UIIK-deis"
+        },
+        {
+          "en": "part time",
+          "es": "media jornada",
+          "say": "part taim"
+        }
+      ]
+    },
+    {
+      "id": "mlike",
+      "type": "choice",
+      "ask_es": "¿Qué le gusta?",
+      "options": [
+        {
+          "en": "coffee",
+          "es": "el café",
+          "say": "KO-fi"
+        },
+        {
+          "en": "music",
+          "es": "la música",
+          "say": "MIU-sik"
+        },
+        {
+          "en": "soccer",
+          "es": "el fútbol",
+          "say": "SA-ker"
+        },
+        {
+          "en": "dancing",
+          "es": "bailar",
+          "say": "DAN-sing"
+        },
+        {
+          "en": "sweet things",
+          "es": "lo dulce",
+          "say": "suiit zings"
+        },
+        {
+          "en": "walking",
+          "es": "caminar",
+          "say": "UO-king"
+        }
+      ]
+    },
+    {
+      "id": "mdis",
+      "type": "choice",
+      "ask_es": "¿Qué no le gusta?",
+      "options": [
+        {
+          "en": "the night shift",
+          "es": "el turno de noche",
+          "say": "de nait shift"
+        },
+        {
+          "en": "the noise",
+          "es": "el ruido",
+          "say": "de nois"
+        },
+        {
+          "en": "the cold",
+          "es": "el frío",
+          "say": "de kould"
+        },
+        {
+          "en": "waiting",
+          "es": "esperar",
+          "say": "UEI-ting"
+        },
+        {
+          "en": "being late",
+          "es": "llegar tarde",
+          "say": "BII-ing leit"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{mate} works {mshift}.",
+      "es": "{mate} trabaja {mshift}.",
+      "say": "{mate} uerks {mshift}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} likes {mlike}.",
+      "es": "Le gusta {mlike}.",
+      "say": "{he} laiks {mlike}"
+    },
+    {
+      "id": "p3",
+      "en": "{he} doesn't like {mdis}.",
+      "es": "No le gusta {mdis}.",
+      "say": "{he} DA-sent laik {mdis}"
+    },
+    {
+      "id": "p4",
+      "en": "Who do you work with?",
+      "es": "¿Con quién trabajas tú?",
+      "say": "ju du iu uerk uiz",
+      "reply": {
+        "en": "With a great team.",
+        "es": "Con un equipo excelente.",
+        "say": "uiz a greit tiim"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I like to work with {mate}.",
+      "es": "Me gusta trabajar con {mate}.",
+      "say": "ai laik tu uerk uiz {mate}"
+    }
+  ],
+  "words": [
+    {
+      "en": "He",
+      "es": "él",
+      "say": "ji"
+    },
+    {
+      "en": "works",
+      "es": "trabaja (otra persona)",
+      "say": "uerks"
+    },
+    {
+      "en": "likes",
+      "es": "le gusta",
+      "say": "laiks"
+    },
+    {
+      "en": "doesn't",
+      "es": "no (de otra persona)",
+      "say": "DA-sent"
+    },
+    {
+      "en": "Who",
+      "es": "quién",
+      "say": "ju"
+    }
+  ],
+  "tip": {
+    "id": "third-s",
+    "title_es": "Cuando hablas de otra persona, una s",
+    "scene_es": "Cuentas cuándo trabaja esa persona.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "works"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "works",
+        "work"
+      ]
+    },
+    "text_es": "Yo: «I work». Otra persona: «works», con s al final.",
+    "why_es": "En español cambia el final: trabajo, trabaja. En inglés la acción de otra persona suma una s: «I work», «Rosa works»; «I like», «She likes». Para decir que no, doesn't: «He doesn't like the cold»."
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La s del final se oye",
+    "text_es": "La s final de works se pronuncia. Sin ella, parece que hablas de ti.",
+    "words": [
+      {
+        "en": "works",
+        "say": "uerks",
+        "mark": "s",
+        "mark_say": "s"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "works",
+      "es": "trabaja",
+      "say": "uerks"
+    },
+    {
+      "en": "likes",
+      "es": "le gusta",
+      "say": "laiks"
+    },
+    {
+      "en": "loves her job",
+      "es": "le encanta su trabajo",
+      "say": "lavs jer yab",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "likes",
+      "options": [
+        "likes",
+        "like",
+        "works"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When does {mate} work?",
+      "es": "¿Cuándo trabaja {mate}?",
+      "say": "uen das {mate} uerk",
+      "answer": "p1",
+      "keywords": [
+        "works"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What does {mate} like?",
+      "es": "¿Qué le gusta a {mate}?",
+      "say": "uat das {mate} laik",
+      "answer": "p2",
+      "keywords": [
+        "likes"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you like working with {mate}?",
+      "es": "¿Te gusta trabajar con {mate}?",
+      "say": "du iu laik UER-king uiz {mate}",
+      "answer": "p5",
+      "keywords": [
+        "like"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "health-17",
+      "phrase": "p2"
+    }
+  ]
+}
