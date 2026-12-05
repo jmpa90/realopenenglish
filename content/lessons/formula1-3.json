@@ -40,7 +40,7 @@
   ],
   "words": [
     {"en": "I want to", "es": "quiero", "say": "ai uant tu", "note_es": "Después va la acción: I want to see, I want to go."},
-    {"en": "see a race", "es": "ver una carrera", "say": "sii a reis", "note_es": "See es ver algo en persona. Watch es mirarlo completo, casi siempre en pantalla."},
+    {"en": "see a race", "es": "ver una carrera", "say": "sii a reis", "note_es": "See es ver algo o ir a verlo. Watch es mirarlo con atención, de principio a fin."},
     {"en": "in", "es": "en", "say": "in"},
     {"en": "go", "es": "ir", "say": "gou"},
     {"en": "every race", "es": "todas las carreras", "say": "EV-ri reis", "note_es": "Después de every la palabra va en singular: every race."},

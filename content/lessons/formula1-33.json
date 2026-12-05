@@ -268,9 +268,9 @@
   "dialogue": [
     {
       "id": "q1",
-      "en": "What can I get you?",
-      "es": "¿Qué te doy?",
-      "say": "uat kan ai guet iu",
+      "en": "Can I help you?",
+      "es": "¿Te ayudo en algo?",
+      "say": "kan ai jelp iu",
       "answer": "p1",
       "keywords": [
         "like",

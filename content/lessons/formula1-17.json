@@ -202,7 +202,7 @@
       "en": "number",
       "es": "número",
       "say": "NAM-ber",
-      "note_es": "En la Fórmula 1 cada auto lleva su número: car number forty-four."
+      "note_es": "En la Fórmula 1 cada auto lleva su número. Se dice car number y después el número."
     },
     {
       "en": "How many",
@@ -249,9 +249,9 @@
       "say": "NAM-ber"
     },
     {
-      "en": "lights out",
-      "es": "se apagan las luces: la largada",
-      "say": "laits aut",
+      "en": "local time",
+      "es": "hora local: la del lugar de la carrera",
+      "say": "LOU-kal taim",
       "heard": true
     }
   ],

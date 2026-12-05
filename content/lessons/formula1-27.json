@@ -34,9 +34,9 @@
           "say": "on UIIK-ends"
         },
         {
-          "en": "almost never",
-          "es": "casi nunca",
-          "say": "OL-moust NE-ver"
+          "en": "very little",
+          "es": "muy poco",
+          "say": "VE-ri LI-tol"
         }
       ]
     },
@@ -194,8 +194,9 @@
   "tip": {
     "id": "usually",
     "title_es": "Usually va antes de la acción",
-    "scene_es": "Cuentas dónde ves la carrera casi siempre.",
+    "scene_es": "Cuentas qué haces los sábados de carrera.",
     "phrases": [
+      "p2",
       "p4"
     ],
     "focus": [
@@ -219,9 +220,9 @@
       "say": "nus"
     },
     {
-      "en": "race weekend",
-      "es": "fin de semana de carrera",
-      "say": "reis UIIK-end",
+      "en": "pole position",
+      "es": "la pole: el primer puesto de la largada",
+      "say": "poul po-SI-shon",
       "heard": true
     }
   ],
@@ -244,7 +245,7 @@
       "gap": "usually",
       "options": [
         "usually",
-        "often",
+        "read",
         "news"
       ]
     },

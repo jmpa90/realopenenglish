@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Después de la carrera",
-  "goal_es": "Vas a poder preguntar si alguien vio la última vuelta, contar dónde la viste, qué hizo tu amigo o amiga de las carreras y cuánto rato hablaron.",
+  "goal_es": "Vas a poder preguntar por la última vuelta, contar dónde la viste, qué hizo después la persona con quien comentas las carreras y cuánto rato hablaron.",
   "slots": [
     {
       "id": "buddy",
@@ -171,7 +171,7 @@
   "tip": {
     "id": "people-past",
     "title_es": "Tu gente en el pasado: la misma forma",
-    "scene_es": "Cuentas qué hizo tu amigo o amiga después de la carrera.",
+    "scene_es": "Cuentas cuánto rato hablaron de la carrera.",
     "phrases": [
       "p4"
     ],
@@ -200,9 +200,9 @@
       "say": "kold"
     },
     {
-      "en": "what a race",
-      "es": "¡qué carrera!",
-      "say": "uat a reis",
+      "en": "checkered flag",
+      "es": "bandera a cuadros: el final",
+      "say": "CHE-kerd flag",
       "heard": true
     }
   ],
