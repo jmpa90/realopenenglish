@@ -14,7 +14,7 @@
     {"id": "sleeptime", "type": "choice", "ask_es": "¿Cuándo duerme más, normalmente?", "options": [{"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"}, {"en": "all morning", "es": "toda la mañana", "say": "ol MOR-ning"}, {"en": "after lunch", "es": "después de almuerzo", "say": "AF-ter lanch"}, {"en": "at night", "es": "en la noche", "say": "at nait"}, {"en": "all day", "es": "todo el día", "say": "ol dei"}]}
   ],
   "phrases": [
-    {"id": "p1", "en": "First, I feed {petname}. Then I eat.", "es": "Primero le doy comida a {petname}. Después tomo desayuno.", "say": "ferst ai fiid {petname} den ai iit"},
+    {"id": "p1", "en": "First, I feed {petname}. Then I eat.", "es": "Primero le doy comida a {petname}. Después como yo.", "say": "ferst ai fiid {petname} den ai iit"},
     {"id": "p2", "en": "I usually play with my pet {playtime}.", "es": "Normalmente juego con mi mascota {playtime}.", "say": "ai IU-yu-a-li plei uiz mai pet {playtime}"},
     {"id": "p3", "en": "Once a week, I {weekly}.", "es": "Una vez a la semana, {weekly}.", "say": "uans a uiik ai {weekly}"},
     {"id": "p4", "en": "When do you feed your pet?", "es": "¿Cuándo le das comida a tu mascota?", "say": "uen du iu fiid ior pet", "reply": {"en": "In the morning and at night.", "es": "En la mañana y en la noche.", "say": "in de MOR-ning and at nait"}},
@@ -53,6 +53,7 @@
     "loved": {
       "title_es": "Mi día y los animales",
       "goal_es": "Vas a poder contar qué haces primero en la mañana, dónde ves gatos, qué haces una vez a la semana y en la tarde.",
+      "tip": {"id": "usually", "title_es": "Usually va antes de la acción", "scene_es": "Cuentas cómo es un día normal para ti.", "phrases": ["p2"], "focus": ["usually"], "show": {"kind": "place"}, "text_es": "«Usually» es «normalmente». Va justo antes de la acción: I usually see."},
       "slots": [
         {"id": "thenwhat", "type": "choice", "ask_es": "Después de tomar desayuno, ¿qué haces?", "options": [{"en": "go to work", "es": "me voy a trabajar", "say": "gou tu uerk"}, {"en": "take a walk", "es": "salgo a caminar", "say": "teik a uok"}, {"en": "watch TV", "es": "veo tele", "say": "uach ti-VII"}, {"en": "clean the house", "es": "limpio la casa", "say": "kliin de jaus"}, {"en": "feed the birds", "es": "les doy comida a los pájaros", "say": "fiid de berds"}, {"en": "feed the cats", "es": "les doy comida a los gatos", "say": "fiid de kats"}]},
         {"id": "seecats", "type": "choice", "ask_es": "¿Dónde ves gatos?", "options": [{"en": "on my street", "es": "en mi calle", "say": "on mai striit"}, {"en": "in the park", "es": "en el parque", "say": "in de park"}, {"en": "on TV", "es": "en la tele", "say": "on ti-VII"}, {"en": "online", "es": "en internet", "say": "ON-lain"}, {"en": "everywhere", "es": "en todas partes", "say": "EV-ri-uer"}]},

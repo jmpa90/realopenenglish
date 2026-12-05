@@ -84,17 +84,35 @@
   "variants": {
     "loved": {
       "title_es": "Lo que viene",
-      "goal_es": "Vas a poder contar tus planes: qué vas a comprar, cuándo vas a ver animales, qué van a hacer el fin de semana y en quién vas a pensar.",
+      "goal_es": "Vas a poder contar tus planes: qué vas a comprar, cuándo vas a ver animales, qué vas a hacer el fin de semana y en quién vas a pensar.",
       "slots": [
         {"id": "bought", "type": "choice", "ask_es": "¿Qué compras casi todas las semanas?", "options": [{"en": "food", "es": "comida", "say": "fud"}, {"en": "bread", "es": "pan", "say": "bred"}, {"en": "fruit", "es": "fruta", "say": "frut"}, {"en": "cat food", "es": "comida para gatos", "say": "kat fud"}, {"en": "treats", "es": "premios", "say": "triits"}, {"en": "a toy", "es": "un juguete", "say": "a toi"}]},
         {"id": "nextvet", "type": "choice", "ask_es": "¿Cuándo vas a ver animales?", "options": [{"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"}, {"en": "this week", "es": "esta semana", "say": "dis uiik"}, {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"}, {"en": "next month", "es": "el próximo mes", "say": "nekst manz"}, {"en": "this year", "es": "este año", "say": "dis yir"}]},
-        {"id": "weekend", "type": "choice", "ask_es": "¿Qué van a hacer tú y tu gente este fin de semana?", "options": [{"en": "stay home", "es": "quedarnos en casa", "say": "stei joum"}, {"en": "play a lot", "es": "jugar mucho", "say": "plei a lat"}, {"en": "take a nap", "es": "dormir siesta", "say": "teik a nap"}, {"en": "watch TV", "es": "ver televisión", "say": "uach ti-VII"}, {"en": "go outside", "es": "salir", "say": "gou aut-SAID"}, {"en": "walk a lot", "es": "caminar mucho", "say": "uok a lat"}]},
+        {"id": "weekend", "type": "choice", "ask_es": "¿Qué vas a hacer este fin de semana?", "options": [{"en": "stay home", "es": "quedarme en casa", "say": "stei joum"}, {"en": "rest", "es": "descansar", "say": "rest"}, {"en": "take a nap", "es": "dormir siesta", "say": "teik a nap"}, {"en": "watch TV", "es": "ver televisión", "say": "uach ti-VII"}, {"en": "go out", "es": "salir", "say": "gou aut"}, {"en": "walk a lot", "es": "caminar mucho", "say": "uok a lat"}, {"en": "see my family", "es": "ver a mi familia", "say": "sii mai FA-mi-li"}]},
         {"id": "petname", "name_of": "pet", "type": "name", "ask_es": "¿Cómo se llama ese animal que quieres tanto?", "placeholder_es": "Escribe su nombre", "max": 18}
       ],
       "phrases": [
         {"id": "p2", "en": "I'm going to see animals {nextvet}.", "es": "Voy a ver animales {nextvet}.", "say": "aim GOU-ing tu sii A-ni-mals {nextvet}"},
+        {"id": "p3", "en": "I'm going to {weekend} this weekend.", "es": "Este fin de semana voy a {weekend}.", "say": "aim GOU-ing tu {weekend} dis UIIK-end"},
         {"id": "p4", "en": "I'm going to think of {petname}.", "es": "Voy a pensar en {petname}.", "say": "aim GOU-ing tu zink ov {petname}"}
       ],
+      "words": [
+        {"en": "I'm going to", "es": "voy a", "say": "aim GOU-ing tu", "note_es": "Después va la acción: I'm going to buy."},
+        {"en": "buy", "es": "comprar", "say": "bai", "note_es": "Su pasado ya lo conoces: bought."},
+        {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+        {"en": "What", "es": "¿qué?", "say": "uat"},
+        {"en": "tomorrow", "es": "mañana (el día siguiente)", "say": "tu-MA-rou", "note_es": "La mañana del día es morning; el día de mañana es tomorrow."}
+      ],
+      "tip": {
+        "id": "going-to",
+        "title_es": "I'm going to: lo que vas a hacer",
+        "scene_es": "Cuentas qué vas a comprar esta semana.",
+        "phrases": ["p1", "p3"],
+        "focus": ["I'm going to", "going to"],
+        "show": {"kind": "match", "chunks": [{"es": "Voy a", "en": "I'm going to"}, {"es": "comprar", "en": "buy"}, {"es": "{bought}", "en": "{bought}"}]},
+        "text_es": "«Voy a» es «I'm going to», pieza por pieza. Después va la acción.",
+        "why_es": "«Voy a comprar» es «I'm going to buy». La fórmula es I'm going to y después la acción, sin cambiarla: «I'm going to see», «I'm going to think». Sirve para planes, igual que «voy a» en español."
+      },
       "exercises": [
         {"type": "choose_meaning", "phrase": "p1"},
         {"type": "fill_gap", "phrase": "p2", "gap": "see", "options": ["see", "weekend", "think"]},

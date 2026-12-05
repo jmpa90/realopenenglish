@@ -29,7 +29,7 @@
     ]},
     {"id": "where", "type": "choice", "ask_es": "¿Dónde está tu mascota en la noche?", "options": [
       {"en": "on my bed", "es": "en mi cama", "say": "on mai bed"},
-      {"en": "in my room", "es": "en mi dormitorio", "say": "in mai rum"},
+      {"en": "in my room", "es": "en mi pieza", "say": "in mai rum"},
       {"en": "on the couch", "es": "en el sofá", "say": "on de kauch"},
       {"en": "in the kitchen", "es": "en la cocina", "say": "in de KI-chen"},
       {"en": "in the yard", "es": "en el patio", "say": "in de iard"},
@@ -87,26 +87,39 @@
   ],
   "variants": {
     "loved": {
-      "title_es": "En mi casa y en la suya",
-      "goal_es": "Vas a poder decir que en tu casa no hay mascotas, qué edad tiene ese animal y dónde está en la noche, y preguntar por las mascotas de otra persona.",
+      "title_es": "En mi casa y cerca de mi casa",
+      "goal_es": "Vas a poder decir si hay mascotas en tu casa, qué animales hay cerca, qué haces en la noche, y preguntar por las mascotas de otra persona.",
       "slots": [
-        {"id": "age", "type": "choice", "ask_es": "¿Qué edad tiene ese animal?", "options": [{"en": "almost one", "es": "casi un año", "say": "OL-moust uan"}, {"en": "one", "es": "un año", "say": "uan"}, {"en": "two", "es": "dos años", "say": "tu"}, {"en": "three", "es": "tres años", "say": "zrii"}, {"en": "four", "es": "cuatro años", "say": "for"}, {"en": "about five", "es": "unos cinco años", "say": "a-BAUT faiv"}, {"en": "about ten", "es": "unos diez años", "say": "a-BAUT ten"}, {"en": "about fifteen", "es": "unos quince años", "say": "a-BAUT fif-TIIN"}]},
-        {"id": "where", "type": "choice", "ask_es": "¿Dónde está ese animal en la noche?", "options": [{"en": "at home", "es": "en su casa", "say": "at joum"}, {"en": "on a bed", "es": "en una cama", "say": "on a bed"}, {"en": "on the couch", "es": "en el sofá", "say": "on de kauch"}, {"en": "in the kitchen", "es": "en la cocina", "say": "in de KI-chen"}, {"en": "in the yard", "es": "en el patio", "say": "in de iard"}, {"en": "outside", "es": "afuera", "say": "aut-SAID"}]},
-        {"id": "petname", "name_of": "pet", "type": "name", "ask_es": "¿Cómo se llama ese animal que quieres tanto?", "placeholder_es": "Escribe su nombre", "max": 18}
+        {"id": "homepets", "type": "choice", "ask_es": "¿Hay animales en tu casa, aunque no sean tuyos?", "options": [{"en": "are no pets", "es": "no hay mascotas", "say": "ar nou pets"}, {"en": "is a cat", "es": "hay un gato", "say": "is a kat"}, {"en": "is a dog", "es": "hay un perro", "say": "is a dog"}, {"en": "is a bird", "es": "hay un pájaro", "say": "is a berd"}, {"en": "are two cats", "es": "hay dos gatos", "say": "ar tu kats"}, {"en": "are two dogs", "es": "hay dos perros", "say": "ar tu dogs"}, {"en": "are many pets", "es": "hay muchas mascotas", "say": "ar ME-ni pets"}]},
+        {"id": "near", "type": "choice", "ask_es": "¿Qué animales hay cerca de tu casa?", "options": [{"en": "many cats", "es": "hay muchos gatos", "say": "ME-ni kats"}, {"en": "many dogs", "es": "hay muchos perros", "say": "ME-ni dogs"}, {"en": "many birds", "es": "hay muchos pájaros", "say": "ME-ni berds"}, {"en": "a few cats", "es": "hay algunos gatos", "say": "a fiu kats"}, {"en": "no animals", "es": "no hay animales", "say": "nou A-ni-mals"}]},
+        {"id": "nightdo", "type": "choice", "ask_es": "¿Qué haces en la noche?", "options": [{"en": "watch TV", "es": "veo tele", "say": "uach ti-VII"}, {"en": "read", "es": "leo", "say": "riid"}, {"en": "watch cat videos", "es": "veo videos de gatos", "say": "uach kat VI-di-ous"}, {"en": "rest", "es": "descanso", "say": "rest"}]}
       ],
       "phrases": [
-        {"id": "p1", "en": "There are no pets at home.", "es": "En mi casa no hay mascotas.", "say": "der ar nou pets at joum"}
+        {"id": "p1", "en": "There {homepets} at home.", "es": "En mi casa {homepets}.", "say": "der {homepets} at joum"},
+        {"id": "p2", "en": "There are {near} near my home.", "es": "Cerca de mi casa {near}.", "say": "der ar {near} nir mai joum"},
+        {"id": "p3", "en": "I {nightdo} at night.", "es": "En la noche {nightdo}.", "say": "ai {nightdo} at nait"},
+        {"id": "p5", "en": "Where is your pet at night?", "es": "¿Dónde está tu mascota en la noche?", "say": "uer is ior pet at nait"}
       ],
       "words": [
-        {"en": "There are", "es": "hay", "say": "der ar"},
-        {"en": "no", "es": "ningún, ninguna", "say": "nou", "note_es": "There are no pets es «no hay mascotas»."},
-        {"en": "now", "es": "ahora, ya", "say": "nau"},
+        {"en": "There are", "es": "hay", "say": "der ar", "note_es": "Para uno solo se dice There is."},
+        {"en": "near", "es": "cerca de", "say": "nir"},
         {"en": "at night", "es": "en la noche", "say": "at nait"},
         {"en": "How many", "es": "¿cuántos?, ¿cuántas?", "say": "jau ME-ni"},
         {"en": "Where", "es": "¿dónde?", "say": "uer"}
       ],
+      "tip": {
+        "id": "there-are",
+        "title_es": "«Hay» se dice There are",
+        "scene_es": "Cuentas qué animales hay cerca de tu casa.",
+        "phrases": ["p2"],
+        "focus": ["There are"],
+        "show": {"kind": "missing", "options": ["There are", "It's"]},
+        "text_es": "«Hay» es «There are» cuando son varios. Para uno solo es «There is»."
+      },
       "dialogue": [
-        {"id": "q1", "en": "Are there pets in your home?", "es": "¿Hay mascotas en tu casa?", "say": "ar der pets in ior joum", "answer": "p1", "keywords": ["there", "no"]}
+        {"id": "q1", "en": "Are there pets in your home?", "es": "¿Hay mascotas en tu casa?", "say": "ar der pets in ior joum", "answer": "p1", "keywords": ["there"]},
+        {"id": "q2", "en": "Are there animals near your home?", "es": "¿Hay animales cerca de tu casa?", "say": "ar der A-ni-mals nir ior joum", "answer": "p2", "keywords": ["there", "near"]},
+        {"id": "q3", "en": "What do you do at night?", "es": "¿Qué haces en la noche?", "say": "uat du iu du at nait", "answer": "p3", "keywords": ["night"]}
       ]
     }
   }

@@ -57,7 +57,7 @@
         {"id": "giftfor", "type": "choice", "ask_es": "¿Para quién es?", "options": [{"en": "a friend", "es": "un amigo o una amiga", "say": "a frend"}, {"en": "my neighbor", "es": "mi vecino o vecina", "say": "mai NEI-ber"}, {"en": "my family", "es": "mi familia", "say": "mai FA-mi-li"}, {"en": "my grandkids", "es": "mis nietos", "say": "mai GRAND-kids"}, {"en": "the street cats", "es": "los gatos de la calle", "say": "de striit kats"}]}
       ],
       "phrases": [
-        {"id": "p3", "en": "How much is it?", "es": "¿Cuánto es?", "say": "jau mach is it", "reply": {"en": "It's cheap.", "es": "Es barato.", "say": "its chiip"}},
+        {"id": "p3", "en": "How much is it?", "es": "¿Cuánto es?", "say": "jau mach is it", "reply": {"en": "A thousand pesos.", "es": "Mil pesos.", "say": "a ZAU-sand PEI-sous"}},
         {"id": "p5", "en": "Thank you. It's for {giftfor}.", "es": "Gracias. Es para {giftfor}.", "say": "zank iu its for {giftfor}"}
       ]
     }

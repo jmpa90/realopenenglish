@@ -11,14 +11,14 @@
     {"id": "petname", "name_of": "pet", "type": "name", "ask_es": "¿Cómo se llama tu gato o tu mascota?", "placeholder_es": "Escribe su nombre", "max": 18},
     {"id": "catsare", "type": "choice", "ask_es": "¿Qué crees de los gatos?", "options": [{"en": "very smart", "es": "muy inteligentes", "say": "VE-ri smart"}, {"en": "the best", "es": "los mejores", "say": "de best"}, {"en": "very clean", "es": "muy limpios", "say": "VE-ri kliin"}, {"en": "so funny", "es": "muy divertidos", "say": "sou FA-ni"}, {"en": "a little crazy", "es": "un poco locos", "say": "a LI-tol KREI-si"}, {"en": "beautiful", "es": "lindos", "say": "BIU-ti-ful"}]},
     {"id": "petfeels", "type": "choice", "ask_es": "¿Cómo se siente tu mascota ahora?", "options": [{"en": "great", "es": "muy bien", "say": "greit"}, {"en": "fine", "es": "bien", "say": "fain"}, {"en": "happy", "es": "feliz", "say": "JA-pi"}, {"en": "sleepy", "es": "con sueño", "say": "SLII-pi"}, {"en": "a little sick", "es": "un poco mal", "say": "a LI-tol sik"}]},
-    {"id": "need", "type": "choice", "ask_es": "¿Qué crees que necesita tu mascota?", "options": [{"en": "a new toy", "es": "un juguete nuevo", "say": "a nu toi"}, {"en": "a friend", "es": "un amigo o una amiga", "say": "a frend"}, {"en": "more space", "es": "más espacio", "say": "mor speis"}, {"en": "a bath", "es": "un baño", "say": "a baz"}, {"en": "more time", "es": "más tiempo", "say": "mor taim"}, {"en": "nothing", "es": "nada", "say": "NA-zing"}]}
+    {"id": "need", "type": "choice", "ask_es": "¿Qué crees que necesita tu mascota?", "options": [{"en": "a new toy", "es": "necesita un juguete nuevo", "say": "a nu toi"}, {"en": "a friend", "es": "necesita un amigo o una amiga", "say": "a frend"}, {"en": "more space", "es": "necesita más espacio", "say": "mor speis"}, {"en": "a bath", "es": "necesita un baño", "say": "a baz"}, {"en": "more time", "es": "necesita más tiempo", "say": "mor taim"}, {"en": "nothing", "es": "no necesita nada", "say": "NA-zing"}]}
   ],
   "phrases": [
     {"id": "p1", "en": "I think cats are {catsare}.", "es": "Creo que los gatos son {catsare}.", "say": "ai zink kats ar {catsare}"},
     {"id": "p2", "en": "I don't think so. {petname} is sweet.", "es": "No creo. {petname} es un amor.", "say": "ai dount zink sou {petname} is suiit"},
     {"id": "p3", "en": "{petname} feels {petfeels} now.", "es": "Ahora {petname} se siente {petfeels}.", "say": "{petname} fiils {petfeels} nau"},
     {"id": "p4", "en": "What do you think of dogs?", "es": "¿Qué piensas de los perros?", "say": "uat du iu zink ov dogs", "reply": {"en": "I think they're great.", "es": "Creo que son geniales.", "say": "ai zink der greit"}},
-    {"id": "p5", "en": "I think {petname} needs {need}.", "es": "Creo que {petname} necesita {need}.", "say": "ai zink {petname} niids {need}"}
+    {"id": "p5", "en": "I think {petname} needs {need}.", "es": "Creo que {petname} {need}.", "say": "ai zink {petname} niids {need}"}
   ],
   "words": [
     {"en": "sweet", "es": "cariñoso, cariñosa", "say": "suiit"},
@@ -29,7 +29,7 @@
   "tip": {"id": "dont-think-so", "title_es": "I don't think so: no creo", "scene_es": "Alguien dice que los gatos son malas mascotas.", "phrases": ["p2"], "focus": ["don't"], "show": {"kind": "missing", "options": ["don't", "not"]}, "text_es": "Para no estar de acuerdo con cariño: «I don't think so». Es «no creo»."},
   "listen": {"title_es": "Dos personas hablan de gatos y perros", "lines": [{"who": "a", "en": "Do you like cats?", "es": "¿Te gustan los gatos?", "say": "du iu laik kats"}, {"who": "b", "en": "I think cats are great.", "es": "Creo que los gatos son geniales.", "say": "ai zink kats ar greit"}, {"who": "a", "en": "I don't think so.", "es": "Yo no creo.", "say": "ai dount zink sou"}, {"who": "b", "en": "Really? What do you like?", "es": "¿En serio? ¿Qué te gusta a ti?", "say": "RII-li uat du iu laik"}, {"who": "a", "en": "I love dogs.", "es": "Me encantan los perros.", "say": "ai lav dogs"}], "about_es": ["De gatos y perros", "Del fútbol", "Del clima"]},
   "hunt": [
-    {"en": "think so", "es": "creo eso", "say": "zink sou"},
+    {"en": "think so", "es": "creo que sí", "say": "zink sou"},
     {"en": "needs", "es": "necesita", "say": "niids"},
     {"en": "so sweet", "es": "¡qué cariñoso!", "say": "sou suiit", "heard": true}
   ],
@@ -62,7 +62,7 @@
         {"id": "p1", "en": "I think animals are {animalsare}.", "es": "Creo que los animales son {animalsare}.", "say": "ai zink A-ni-mals ar {animalsare}"},
         {"id": "p2", "en": "I don't think so. They're so sweet.", "es": "No creo. Son tan cariñosos.", "say": "ai dount zink sou der sou suiit"},
         {"id": "p3", "en": "I feel {lfeel} today.", "es": "Hoy me siento {lfeel}.", "say": "ai fiil {lfeel} tu-DEI"},
-        {"id": "p5", "en": "{petname} is the best in the world.", "es": "{petname} es lo mejor del mundo.", "say": "{petname} is de best in de uerld"}
+        {"id": "p5", "en": "I met {petname}, the best in the world.", "es": "Conocí a {petname}, lo mejor del mundo.", "say": "ai met {petname} de best in de uerld"}
       ],
       "words": [
         {"en": "They're", "es": "ellos son, ellas son", "say": "der"},
@@ -72,7 +72,7 @@
       ],
       "tip": {"id": "dont-think-so", "title_es": "I don't think so: no creo", "scene_es": "Alguien dice que los gatos son malas mascotas.", "phrases": ["p2"], "focus": ["don't"], "show": {"kind": "missing", "options": ["don't", "not"]}, "text_es": "Para no estar de acuerdo con cariño: «I don't think so». Es «no creo»."},
       "hunt": [
-        {"en": "think so", "es": "creo eso", "say": "zink sou"},
+        {"en": "think so", "es": "creo que sí", "say": "zink sou"},
         {"en": "the best", "es": "lo mejor", "say": "de best"},
         {"en": "so sweet", "es": "¡qué cariñoso!", "say": "sou suiit", "heard": true}
       ],
