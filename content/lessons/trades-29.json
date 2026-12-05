@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "trades-29",
+  "topic": "trades",
+  "lesson": 29,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Ahora mismo",
+  "goal_es": "Vas a poder contar qué estás haciendo ahora mismo, en qué trabajas estos días y dónde estás, y ofrecer llamar más rato cuando te llaman.",
+  "slots": [
+    {"id": "nowdoing", "type": "choice", "ask_es": "¿Qué estás haciendo ahora mismo?", "options": [
+      {"en": "working", "es": "trabajando", "say": "UER-king"},
+      {"en": "resting", "es": "descansando", "say": "RES-ting"},
+      {"en": "studying", "es": "estudiando", "say": "STA-di-ing"},
+      {"en": "having lunch", "es": "almorzando", "say": "JA-ving lanch"},
+      {"en": "going to work", "es": "yendo al trabajo", "say": "GOU-ing tu uerk"},
+      {"en": "going home", "es": "volviendo a la casa", "say": "GOU-ing joum"}
+    ]},
+    {"id": "proj", "type": "choice", "ask_es": "Estos días, ¿en qué estás trabajando?", "options": [
+      {"en": "a house", "es": "una casa", "say": "a jaus"},
+      {"en": "a bathroom", "es": "un baño", "say": "a BAZ-rum"},
+      {"en": "a roof", "es": "un techo", "say": "a ruf"},
+      {"en": "a kitchen", "es": "una cocina", "say": "a KI-chen"},
+      {"en": "a car", "es": "un auto", "say": "a kar"},
+      {"en": "a truck", "es": "un camión", "say": "a trak"},
+      {"en": "a machine", "es": "una máquina", "say": "a ma-SHIIN"},
+      {"en": "a big job", "es": "un trabajo grande", "say": "a big yab"}
+    ]},
+    {"id": "wherenow", "type": "choice", "ask_es": "¿Dónde estás ahora?", "options": [
+      {"en": "at home", "es": "en la casa", "say": "at joum"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "on a job", "es": "en un trabajo", "say": "on a yab"},
+      {"en": "on the bus", "es": "en la micro", "say": "on de bas"},
+      {"en": "at the workshop", "es": "en el taller", "say": "at de UERK-shap"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What are you doing?", "es": "¿Qué estás haciendo?", "say": "uat ar iu DU-ing", "reply": {"en": "I'm at work.", "es": "Estoy en el trabajo.", "say": "aim at uerk"}},
+    {"id": "p2", "en": "Right now, I'm {nowdoing}.", "es": "Ahora mismo estoy {nowdoing}.", "say": "rait nau aim {nowdoing}"},
+    {"id": "p3", "en": "I'm working on {proj}.", "es": "Estoy trabajando en {proj}.", "say": "aim UER-king on {proj}"},
+    {"id": "p4", "en": "I'm {wherenow} now.", "es": "Ahora estoy {wherenow}.", "say": "aim {wherenow} nau"},
+    {"id": "p5", "en": "Sorry, I'm busy. Can I call you later?", "es": "Perdón, estoy [ocupado/a]. ¿Te llamo más rato?", "say": "SA-ri aim BI-si kan ai kol iu LEI-ter", "reply": {"en": "OK, bye.", "es": "Ya, chao.", "say": "ou-KEI bai"}}
+  ],
+  "words": [
+    {"en": "doing", "es": "haciendo", "say": "DU-ing"},
+    {"en": "Right now", "es": "ahora mismo", "say": "rait nau"},
+    {"en": "working on", "es": "trabajando en", "say": "UER-king on"},
+    {"en": "busy", "es": "con mucho trabajo, ocupado", "say": "BI-si"},
+    {"en": "call", "es": "llamar", "say": "kol"},
+    {"en": "later", "es": "más rato, más tarde", "say": "LEI-ter"}
+  ],
+  "tip": {
+    "id": "im-ing",
+    "title_es": "«Estoy trabajando» es I'm working",
+    "scene_es": "Cuentas en qué estás trabajando estos días.",
+    "phrases": ["p3"],
+    "focus": ["I'm"],
+    "show": {"kind": "match", "chunks": [{"es": "Estoy", "en": "I'm"}, {"es": "trabajando en", "en": "working on"}, {"es": "{proj}", "en": "{proj}"}]},
+    "text_es": "«Estoy trabajando en» es «I'm working on», pieza por pieza. La acción termina en -ing.",
+    "why_es": "Para lo que pasa ahora, el inglés usa I'm y la acción con -ing, igual que nuestro «estoy» con -ando o -iendo: «I'm working», «estoy trabajando»; «I'm working on a roof», «estoy trabajando en un techo»."
+  },
+  "hunt": [
+    {"en": "now", "es": "ahora", "say": "nau"},
+    {"en": "later", "es": "más rato", "say": "LEI-ter"},
+    {"en": "work in progress", "es": "trabajo en curso", "say": "uerk in PRA-gres", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "working", "options": ["working", "doing", "call"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you doing right now?", "es": "¿Qué estás haciendo ahora mismo?", "say": "uat ar iu DU-ing rait nau", "answer": "p2", "keywords": ["now"]},
+    {"id": "q2", "en": "What are you working on?", "es": "¿En qué estás trabajando?", "say": "uat ar iu UER-king on", "answer": "p3", "keywords": ["working"]},
+    {"id": "q3", "en": "Where are you?", "es": "¿Dónde estás?", "say": "uer ar iu", "answer": "p4", "keywords": ["now"]}
+  ],
+  "review": [
+    {"lesson": "trades-25", "phrase": "p2"},
+    {"lesson": "trades-11", "phrase": "p1"}
+  ]
+}
