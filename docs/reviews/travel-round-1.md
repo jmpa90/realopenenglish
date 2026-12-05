@@ -10,9 +10,9 @@ The topic was in good shape. The writer's line holds everywhere: a trip is any t
 and the airport are practice, pain is optional. Units follow `docs/course-plan.md` row by row; `listen` is in 35, 39,
 43, 47 and 51; sessions 1 to 19 carry no sound notice, no note on how a word is said and no "say it right" wording.
 
-## Fixed (37)
+## Fixed (40)
 
-### Assumed about the learner (11)
+### Assumed about the learner (12)
 
 | Lesson | Found | Now |
 |---|---|---|
@@ -24,6 +24,7 @@ and the airport are practice, pain is optional. Units follow `docs/course-plan.m
 | travel-15 p2 | *I like to travel {how}* was filled with the answer to «¿Cómo viajas casi siempre?» (asked in session 1, not asked again): a liking nobody stated; the bus is not always a choice | its own slot `likehow`, «¿Cómo te gusta más viajar?» |
 | travel-15 tip | Scene «las fotos de tus viajes» | «tus fotos» (the tip changed too, below) |
 | travel-25 `night` | *eat out* was the first option | *rest* first; eating out and dancing last |
+| travel-2, travel-4 `dislike` | *flying* was the first thing a learner might not like about travelling | *waiting* first, *flying* last (both copies) |
 | travel-37 `tookhow` | Core phrase *First, I took {the bus, a plane, the train, a taxi, the subway, a boat}*: nothing for the car, the way most outings are made | *the car*, «me fui en auto» |
 | travel-37 `sawwhat`, `agowhen` | *Then I saw…* had nothing for a city or a visit abroad; nothing nearer than two weeks ago | *new places*; *a week* |
 | travel-41 `afterlong` | «¿Cómo quedas después de un viaje largo?» offered no pain, four pains or hunger; not the common answer | *I'm tired*, «quedo [cansado/a]», right after *nothing hurts* |
@@ -44,7 +45,7 @@ life-strand class had said one or two days before, in `daily-life` and in `famil
 | travel-47 `vs` | «¿Cómo prefieres viajar?» asked again what travel-15 asks, and did not match the phrase | «Para viajar, ¿qué es mejor para ti?» for *{vs} is better for me* |
 | travel-47 q2 | *How do you like to travel?* (q1 of travel-15) | *What is better for you?* |
 
-### English (7)
+### English (9)
 
 | Lesson | Found | Now |
 |---|---|---|
@@ -52,6 +53,8 @@ life-strand class had said one or two days before, in `daily-life` and in `famil
 | travel-47 `listen` | *I'll take my car* | *I'll bring my car* |
 | travel-45 p5 | *See you there* was nowhere explained (the validator refuses a chunk made of taught words) | note on *OK*: «See you there: nos vemos allá.» |
 | travel-29 `forwhy` | *for my work* | *for work* |
+| travel-21 word *He* | A learner whose person is a woman reads *She likes…*, and the only word taught was *He* | note «She es «ella». La página pone el que corresponde.», the course's own wording |
+| travel-47 p5 | *I'll learn more English for it.*: "it" means nothing once the phrase stands alone in «Mis frases» | *…for that trip.*, «para ese viaje», the goal's own words |
 | travel-23 q3 | *Does {tripmate} have a passport?* answered by *She has a tent* | *What does {tripmate} have?* |
 | travel-9 exercise | `fill_gap` *I ___ by car*: the wrong option *went* also makes a right sentence | *traveled / ate / again* |
 | travel-41 exercise | `fill_gap` *I ___ Chile is very beautiful*: *feel* also fits | *think / far / always* |
@@ -120,6 +123,6 @@ life-strand class had said one or two days before, in `daily-life` and in `famil
 4. The repeated class is probably not travel's alone: `daily-life` and `family` 14, 22, 38 and 42 shared their tip, and
    22 and 38 their sentence and question, with travel's lessons of the same week. Other topics were written the same
    way, one strand at a time. Worth one pass per topic, reading the week as the learner walks it.
-5. On main at `2475905`, outside travel: `node tests/notice.test.js` fails on `reading-43` and `video-games-43` (a
-   `place` tip on a two-sentence phrase loses its full stop), and `node tests/logic.test.js` reads
-   `backend/generator/fixtures/lesson_set.json`, which is no longer there. Travel passes both when run on its own.
+5. On main at `4345154`, outside travel: `node tests/notice.test.js` stops at `reading-43`, and `video-games-43` fails
+   the same way (a `place` tip on a two-sentence phrase loses the full stop between them). The test reads the lessons
+   in name order, so no topic after "r" is checked until those two are fixed; travel passes when run on its own.

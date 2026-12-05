@@ -44,7 +44,7 @@
     {"id": "p5", "en": "We want to travel together.", "es": "Queremos viajar juntos.", "say": "ui uant tu TRA-vel tu-GUE-der"}
   ],
   "words": [
-    {"en": "He", "es": "él", "say": "ji"},
+    {"en": "He", "es": "él", "say": "ji", "note_es": "She es «ella». La página pone el que corresponde."},
     {"en": "loves", "es": "le encanta", "say": "lavs"},
     {"en": "likes", "es": "le gusta", "say": "laiks"},
     {"en": "doesn't like", "es": "no le gusta", "say": "DA-sent laik"},
