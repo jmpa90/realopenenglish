@@ -9,7 +9,7 @@
   "goal_es": "Vas a poder decir a dónde vas, preguntar dónde tomar un taxi, pedir que paren, preguntar cómo puedes pagar y dar las gracias.",
   "slots": [
     {"id": "dest", "type": "choice", "ask_es": "¿A dónde vas?", "options": [{"en": "the airport", "es": "al aeropuerto", "say": "de ER-port"}, {"en": "the hotel", "es": "al hotel", "say": "de jou-TEL"}, {"en": "the bus station", "es": "al terminal de buses", "say": "de bas STEI-shon"}, {"en": "the hospital", "es": "al hospital", "say": "de JAS-pi-tal"}, {"en": "the stadium", "es": "al estadio", "say": "de STEI-di-am"}, {"en": "this address", "es": "a esta dirección", "say": "dis A-dres"}]},
-    {"id": "pay", "type": "choice", "ask_es": "¿Cómo quieres pagar?", "options": [{"en": "by card", "es": "con tarjeta", "say": "bai kard"}, {"en": "in cash", "es": "en efectivo", "say": "in kash"}, {"en": "in dollars", "es": "en dólares", "say": "in DA-lers"}, {"en": "with my phone", "es": "con el celular", "say": "uiz mai foun"}]}
+    {"id": "pay", "type": "choice", "ask_es": "¿Cómo quieres pagar?", "options": [{"en": "by card", "es": "con tarjeta", "say": "bai kard"}, {"en": "in cash", "es": "en efectivo", "say": "in kash"}, {"en": "in dollars", "es": "en dólares", "say": "in DA-lars"}, {"en": "with my phone", "es": "con el celular", "say": "uiz mai foun"}]}
   ],
   "phrases": [
     {"id": "p1", "en": "I'd like to go to {dest}, please.", "es": "Quisiera ir {dest}, por favor.", "say": "aid laik tu gou tu {dest} pliis"},
