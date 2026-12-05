@@ -36,7 +36,13 @@ const AUDIO_NOTES = {
   tap: 'Toca el botón de escuchar para oírla.',
   es: 'Tu teléfono no tiene una voz en inglés: puede sonar con acento. Puedes seguir igual.'
 };
-const audio = { now: null, note: '', noteT: 0, live: null };
+const audio = { now: null, note: '', noteT: 0, live: null, cancelAt: 0 };
+/* Stops the phone's voice, only when it is speaking, and remembers when: a phrase spoken right after a cancel is
+   swallowed on Chrome for Android and Samsung Internet (a tap on "Lento" while the long button spoke; a phrase
+   said by itself on arriving at a screen), so the next one waits a moment (speakPart). */
+function cancelSpeech() {
+  try { if (synth && (synth.speaking || synth.pending)) { synth.cancel(); audio.cancelAt = Date.now(); } } catch (e) {}
+}
 function audioPaint() {
   const n = audio.now;
   document.querySelectorAll('[data-a="play"], [data-a="playMine"]').forEach(b => {
@@ -60,7 +66,7 @@ function audioNote(kind) {
 }
 function stopSaying() {
   sayToken++; audio.now = null;
-  if (synth) { try { synth.cancel(); } catch (e) {} }
+  cancelSpeech();
   audioPaint();
 }
 afterRender.push(audioPaint);
@@ -68,7 +74,7 @@ let sayToken = 0;
 /* One part through the phone's own voice. cb.start when sound began, cb.end when it finished, cb.fail(kind) when it
    could not: no synthesis, an error, or nothing at all after four seconds (in-app browsers on Android accept the
    call and stay silent). */
-function speakPart(p, cb, cancelled) {
+function speakPart(p, cb) {
   if (!synth) return cb.fail('none');
   const u = new SpeechSynthesisUtterance(p.text);
   const v = p.lang === 'es' ? voiceFor(['es-cl', 'es-mx', 'es-us', 'es-419', 'es']) : voiceFor(['en-us', 'en']);
@@ -89,14 +95,13 @@ function speakPart(p, cb, cancelled) {
   };
   audio.live = u;   // kept: Chrome drops the events of an utterance nobody holds
   const go = () => { if (over) return; try { if (synth.paused) synth.resume(); synth.speak(u); } catch (e) { finish('fail'); } };
-  // A cancel right before speak swallows the new phrase on Chrome for Android and Samsung Internet: wait a moment.
-  if (cancelled) setTimeout(go, 150); else go();
+  const wait = 150 - (Date.now() - audio.cancelAt);
+  if (wait > 0) setTimeout(go, wait); else go();
 }
 // parts: [{text, lang: 'en' | 'es', rate, pause}] said one after another. key: {text, mode} of the button that asked.
 function say(parts, key) {
   const token = ++sayToken;
-  let cancelled = false;
-  try { if (synth && (synth.speaking || synth.pending)) { synth.cancel(); cancelled = true; } } catch (e) {}
+  cancelSpeech();
   audio.now = key || null;
   audioNote('');
   let i = 0;
@@ -111,12 +116,11 @@ function say(parts, key) {
       note: kind => { if (mine()) audioNote(kind); },
       end: () => { if (mine()) setTimeout(next, i < parts.length ? p.pause || 0 : 0); },
       fail: kind => { if (mine()) { audioNote(kind); done(); } }
-    }, cancelled);
-    cancelled = false;
+    });
   };
   next();
 }
-const playPart = (p, cb, cancelled) => speakPart(p, cb, cancelled);
+const playPart = (p, cb) => speakPart(p, cb);
 // Whether this phrase can be heard here at all (else a listening step shows it written).
 const canSay = () => !!synth && voiceList().length > 0;
 // mode: 'both' (slow, a second and a half, normal: spec 2.5), 'slow', 'normal', 'read' (a Spanish voice reads the respelling: spec 3.4)
