@@ -20,13 +20,15 @@ const EXTRA = ['Hello. This is your English class.'];   // SAMPLE of js/app/setu
 
 const out = new Map(), groups = {}, skipped = { typed: 0, tooMany: [] };
 let group = '_shared';   // the index file a text is listed in: its lesson's, or the shared one
-const add = text => {
+// voice 'b': the second person of a conversation ("Escucha a alguien"), rendered with another voice.
+const add = (text, voice) => {
   text = String(text).replace(/\s+/g, ' ').trim();
   if (!text || /[{}\[\]_]/.test(text) || text.length > 300 || !/[A-Za-z0-9]/.test(text)) return;
   text = text.slice(0, 1).toUpperCase() + text.slice(1);
-  const id = audioKey(text);
-  if (out.has(id) && out.get(id) !== text) throw new Error(`two texts share the key ${id}: «${out.get(id)}» and «${text}»`);
-  out.set(id, text);
+  voice = voice === 'b' ? 'b' : 'a';
+  const id = audioKey(text, voice), was = out.get(id);
+  if (was && (was.text !== text || was.voice !== voice)) throw new Error(`two texts share the key ${id}: «${was.text}» and «${text}»`);
+  out.set(id, { text, voice });
   (groups[group] = groups[group] || new Set()).add(id);
 };
 // Every string under a key "en", anywhere in a JSON value.
@@ -48,14 +50,17 @@ function lesson(raw, rows) {
       const s = slots.find(x => x.id === id);
       return s && s.type === 'choice' ? [...new Set(s.options.map(o => o.en))] : null;
     };
-    for (const tpl of templates(les, new Set())) {
+    const expand = (tpl, voice) => {
       const ids = [...new Set(L.slotsIn(tpl))], lists = ids.map(values);
-      if (lists.some(x => !x)) { skipped.typed++; continue; }
+      if (lists.some(x => !x)) { skipped.typed++; return; }
       const n = lists.reduce((a, x) => a * x.length, 1);
-      if (n > MAX_PER_TEMPLATE) { skipped.tooMany.push(`${les.id}: ${tpl} (${n})`); continue; }
-      const walk = (k, V) => { if (k === ids.length) return add(L.fill(tpl, V)); for (const x of lists[k]) walk(k + 1, Object.assign({}, V, { [ids[k]]: x })); };
+      if (n > MAX_PER_TEMPLATE) { skipped.tooMany.push(`${les.id}: ${tpl} (${n})`); return; }
+      const walk = (k, V) => { if (k === ids.length) return add(L.fill(tpl, V), voice); for (const x of lists[k]) walk(k + 1, Object.assign({}, V, { [ids[k]]: x })); };
       walk(0, {});
-    }
+    };
+    for (const tpl of templates(les, new Set())) expand(tpl, 'a');
+    // The lines the second person says in "Escucha a alguien" are also rendered in voice b (js/app/hear.js).
+    for (const x of ((les.listen || {}).lines || [])) if (x && x.who === 'b' && typeof x.en === 'string') expand(x.en, 'b');
   }
 }
 const readJSON = f => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -65,7 +70,7 @@ async function main() {
   const rows = interests.rows || [];
   for (const t of templates(interests, new Set())) add(t);
   for (const t of templates(readJSON(path.join(ROOT, 'content', 'catalogue.json')), new Set())) add(t);
-  EXTRA.forEach(add);
+  EXTRA.forEach(t => add(t));
   const dir = path.join(ROOT, 'content', 'lessons');
   for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.json')).sort()) lesson(readJSON(path.join(dir, f)), rows);
   let generated = 0;
@@ -81,7 +86,7 @@ async function main() {
       }
     } catch (e) { process.stderr.write(`generated topics not read: ${e.message}\n`); }
   }
-  const sentences = [...out].map(([id, text]) => ({ id, text })).sort((a, b) => (a.id < b.id ? -1 : 1));
+  const sentences = [...out].map(([id, v]) => (v.voice === 'b' ? { id, text: v.text, voice: 'b' } : { id, text: v.text })).sort((a, b) => (a.id < b.id ? -1 : 1));
   process.stderr.write(`${sentences.length} sentences; ${skipped.typed} templates with a typed name left to the phone's voice; ${generated} generated lessons read\n`);
   if (skipped.tooMany.length) { process.stderr.write('too many combinations:\n' + [...new Set(skipped.tooMany)].join('\n') + '\n'); process.exit(1); }
   process.stdout.write(JSON.stringify({ count: sentences.length, sentences, groups: Object.fromEntries(Object.entries(groups).map(([k, v]) => [k, [...v].sort()])) }) + '\n');

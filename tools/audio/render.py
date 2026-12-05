@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Renders the page's English sentences to audio files with Kokoro-82M (voice af_heart), slow and normal.
+"""Renders the page's English sentences to audio files with Kokoro-82M (voice af_heart; am_michael for the
+second person of a conversation, sentences with "voice": "b"), slow and normal.
 
     python3 tools/audio/render.py --sentences todo.json --out out/ --model-dir model/ [--shard K --of N]
 
@@ -111,7 +112,7 @@ def main():
         try:
             both = []
             for tag, speed in SPEEDS:
-                audio, sr, tm = k.create_timed(s['text'], voice=PINS['voice'], speed=speed, lang=PINS['lang'])
+                audio, sr, tm = k.create_timed(s['text'], voice=PINS['voice_b'] if s.get('voice') == 'b' else PINS['voice'], speed=speed, lang=PINS['lang'])
                 assert sr == SR
                 y, shift = normalise(audio)
                 if len(y) < SR * 0.15:

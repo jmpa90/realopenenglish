@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The two ends of the audio pipeline (.github/workflows/audio.yml); the middle is tools/audio/render.py.
 
-    plan.py plan    --sentences all.json --site URL --out work/      what is not rendered yet
+    plan.py plan    --sentences all.json --site URL --out work/ --run-key K [--adopt URL ...]    what is not rendered yet
     plan.py publish --sentences all.json --site URL --out work/ --parts URL [URL ...]
 
 "Rendered" is read from the site itself: audio/<version>/manifest.json lists the index files, one per lesson
@@ -10,9 +10,10 @@ an index has its four files. So the cache is the text's own hash: a sentence is 
 changed sentences cost anything. The CI role can only put objects, which is why nothing is listed or read from
 the bucket directly.
 
-plan writes work/todo.json ({"sentences": [...]}) and prints "todo=N" and "shards=[0, 1, ...]" for the workflow.
-publish reads what the render jobs reported (--parts: the address of each job's timings file), and writes to
-work/site/ only the index files that changed, plus the manifest: that folder is uploaded as it is.
+plan writes work/todo.json ({"sentences": [...]}) and work/pending.json (the part files publish must read: this
+run's, and those of earlier runs that were never published), and prints "todo=N" and "shards=[0, 1, ...]".
+publish reads what the render jobs reported (--parts: the address of each part file), and writes to work/site/
+only the index files that changed, the manifest, and an empty pending.json: that folder is uploaded as it is.
 """
 import argparse, json, math, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -62,16 +63,29 @@ def main():
     ap.add_argument('cmd', choices=['plan', 'publish'])
     ap.add_argument('--sentences', required=True); ap.add_argument('--site', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--parts', nargs='*', default=[]); ap.add_argument('--all', action='store_true', help='plan: render everything again')
+    ap.add_argument('--run-key', default='', help='plan: the name of this run\'s part files')
+    ap.add_argument('--adopt', nargs='*', default=[], help='plan: part files of an earlier run whose publish did not happen')
     a = ap.parse_args()
     site = a.site.rstrip('/')
     doc = json.loads(Path(a.sentences).read_text())
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     have, old_idx = rendered(site)
     if a.cmd == 'plan':
+        # Files rendered by a run whose last job never ran (cancelled, refused, failed) are in the bucket with their
+        # part file: pending.json lists those part files until a publish has indexed them, so nothing is rendered twice.
+        base = f'{site}/audio/{VER}/'
+        old_pending = get(base + 'pending.json') or []
+        carried, indexed = [], set(have)
+        for url in dict.fromkeys([u for u in old_pending if isinstance(u, str)] + a.adopt):
+            part = get(url, tries=2)
+            if part and isinstance(part.get('timings'), dict) and any(k not in indexed for k in part['timings']):
+                have.update(part['timings']); carried.append(url)   # a part already in the indexes is done with
         todo = [s for s in doc['sentences'] if a.all or s['id'] not in have]
         (out / 'todo.json').write_text(json.dumps({'sentences': todo}, ensure_ascii=False))
         shards = min(MAX_SHARDS, math.ceil(len(todo) / PER_SHARD))
-        print(f'{len(doc["sentences"])} sentences, {len(have)} already rendered, {len(todo)} to render in {shards} jobs', file=sys.stderr)
+        mine = [f'{base}parts/{a.run_key}-{k}.json' for k in range(shards)]
+        (out / 'pending.json').write_text(json.dumps(carried + mine))
+        print(f'{len(doc["sentences"])} sentences, {len(have)} already rendered ({len(carried)} part files of earlier runs adopted), {len(todo)} to render in {shards} jobs', file=sys.stderr)
         print(f'todo={len(todo)}'); print(f'shards={json.dumps(list(range(shards)))}')
         return
     stats = {'sentences': 0, 'failed': 0, 'render_s': 0.0, 'audio_s': 0.0, 'bytes': 0, 'no_timings': 0, 'jobs': 0, 'jobs_missing': 0}
@@ -96,9 +110,10 @@ def main():
         if old_idx.get(name) != idx:
             changed += 1
             (site_dir / 'idx' / f'{name}.json').write_text(json.dumps(idx, separators=(',', ':')))
-    manifest = {'version': VER, 'voice': PINS['voice'], 'model': PINS['model_card'], 'formats': PINS['formats'], 'speeds': PINS['speeds'],
+    manifest = {'version': VER, 'voice': PINS['voice'], 'voice_b': PINS['voice_b'], 'model': PINS['model_card'], 'formats': PINS['formats'], 'speeds': PINS['speeds'],
                 'idx': names, 'sentences': len(total)}
     old = get(f'{site}/audio/{VER}/manifest.json') or {}
+    (site_dir / 'pending.json').write_text('[]')   # uploaded last, once the indexes and the manifest are there
     if changed or {k: old.get(k) for k in manifest} != manifest:
         (site_dir / 'manifest.json').write_text(json.dumps(manifest, separators=(',', ':')))
         changed += 1

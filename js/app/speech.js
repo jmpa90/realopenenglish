@@ -28,6 +28,14 @@ function voiceFor(prefixes) {
   }
   return null;
 }
+/* The second person of a conversation (voice 'b', js/app/hear.js) gets another English voice when the phone has one,
+   a man's by name if it can tell; with only one voice, the same one a little lower, so two people still sound two. */
+const MALE = /\b(daniel|alex|aaron|arthur|david|mark|guy|tom|fred|rishi|gordon|reed|evan|nathan|oliver|james|eric|ryan|christopher|andrew|brian|male)\b/i;
+function voiceForB(a) {
+  const en = voiceList().filter(x => /^en/i.test(String(x.lang).replace('_', '-')) && !NOVELTY.test(x.name || '') && x !== a && (!a || x.name !== a.name));
+  const us = x => /^en-us/i.test(String(x.lang).replace('_', '-'));
+  return en.find(x => MALE.test(x.name || '') && us(x)) || en.find(x => MALE.test(x.name || '')) || en.find(us) || en[0] || null;
+}
 /* ---------- What the learner sees of the sound: the button that is playing, and one line when it cannot ---------- */
 const AUDIO_NOTES = {
   none: 'Este navegador no puede leer en voz alta. Lee la línea azul: así suena. Puedes seguir.',
@@ -77,7 +85,8 @@ let sayToken = 0;
 function speakPart(p, cb) {
   if (!synth) return cb.fail('none');
   const u = new SpeechSynthesisUtterance(p.text);
-  const v = p.lang === 'es' ? voiceFor(['es-cl', 'es-mx', 'es-us', 'es-419', 'es']) : voiceFor(['en-us', 'en']);
+  let v = p.lang === 'es' ? voiceFor(['es-cl', 'es-mx', 'es-us', 'es-419', 'es']) : voiceFor(['en-us', 'en']);
+  if (p.voice === 'b' && p.lang !== 'es') { const b = voiceForB(v); if (b) v = b; else u.pitch = 0.75; }
   if (v) u.voice = v;
   u.lang = v ? v.lang : p.lang === 'es' ? 'es-MX' : 'en-US';
   u.rate = p.rate || 1;
