@@ -1,0 +1,321 @@
+{
+  "format": 2,
+  "id": "health-19",
+  "topic": "health",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Edades, meses y precios",
+  "goal_es": "Vas a poder preguntar la edad, decir qué edad tienen tus pacientes, en qué mes quieres vacaciones, cuánto cuesta un café y qué haces en tu día libre.",
+  "slots": [
+    {
+      "id": "patage",
+      "type": "choice",
+      "ask_es": "¿Qué edad tienen tus pacientes, la mayoría?",
+      "options": [
+        {
+          "en": "kids",
+          "es": "niños",
+          "say": "kids"
+        },
+        {
+          "en": "young people",
+          "es": "jóvenes",
+          "say": "iang PII-pol"
+        },
+        {
+          "en": "adults",
+          "es": "adultos",
+          "say": "a-DALTS"
+        },
+        {
+          "en": "over sixty",
+          "es": "mayores de sesenta",
+          "say": "OU-ver SIKS-ti"
+        },
+        {
+          "en": "over eighty",
+          "es": "mayores de ochenta",
+          "say": "OU-ver EI-ti"
+        },
+        {
+          "en": "of all ages",
+          "es": "de todas las edades",
+          "say": "ov ol EI-yes"
+        }
+      ]
+    },
+    {
+      "id": "month",
+      "type": "choice",
+      "ask_es": "¿En qué mes quieres tomar vacaciones?",
+      "options": [
+        {
+          "en": "January",
+          "es": "enero",
+          "say": "YA-niu-e-ri"
+        },
+        {
+          "en": "February",
+          "es": "febrero",
+          "say": "FE-bru-e-ri"
+        },
+        {
+          "en": "March",
+          "es": "marzo",
+          "say": "march"
+        },
+        {
+          "en": "April",
+          "es": "abril",
+          "say": "EI-pril"
+        },
+        {
+          "en": "July",
+          "es": "julio",
+          "say": "yu-LAI"
+        },
+        {
+          "en": "September",
+          "es": "septiembre",
+          "say": "sep-TEM-ber"
+        },
+        {
+          "en": "October",
+          "es": "octubre",
+          "say": "ak-TOU-ber"
+        },
+        {
+          "en": "December",
+          "es": "diciembre",
+          "say": "di-SEM-ber"
+        }
+      ]
+    },
+    {
+      "id": "offdo",
+      "type": "choice",
+      "ask_es": "¿Qué haces en tu día libre?",
+      "options": [
+        {
+          "en": "rest",
+          "es": "descanso",
+          "say": "rest"
+        },
+        {
+          "en": "sleep a lot",
+          "es": "duermo harto",
+          "say": "sliip a lat"
+        },
+        {
+          "en": "see my family",
+          "es": "veo a mi familia",
+          "say": "sii mai FA-mi-li"
+        },
+        {
+          "en": "go out",
+          "es": "salgo",
+          "say": "gou aut"
+        },
+        {
+          "en": "clean the house",
+          "es": "hago aseo",
+          "say": "kliin de jaus"
+        },
+        {
+          "en": "cook",
+          "es": "cocino",
+          "say": "kuk"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "How old are you?",
+      "es": "¿Cuántos años tienes?",
+      "say": "jau ould ar iu",
+      "reply": {
+        "en": "I'm seventy.",
+        "es": "Tengo setenta.",
+        "say": "aim SE-ven-ti"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "My patients are {patage}.",
+      "es": "Mis pacientes son {patage}.",
+      "say": "mai PEI-shents ar {patage}"
+    },
+    {
+      "id": "p3",
+      "en": "I want to take my vacation in {month}.",
+      "es": "Quiero tomar mis vacaciones en {month}.",
+      "say": "ai uant tu teik mai vei-KEI-shon in {month}"
+    },
+    {
+      "id": "p4",
+      "en": "How much is a coffee here?",
+      "es": "¿Cuánto cuesta un café aquí?",
+      "say": "jau mach is a KO-fi jir",
+      "reply": {
+        "en": "A thousand pesos.",
+        "es": "Mil pesos.",
+        "say": "a ZAU-sand PEI-sous"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "On my day off, I {offdo}.",
+      "es": "En mi día libre {offdo}.",
+      "say": "on mai dei of ai {offdo}"
+    }
+  ],
+  "words": [
+    {
+      "en": "old",
+      "es": "viejo; en How old, la edad",
+      "say": "ould"
+    },
+    {
+      "en": "take",
+      "es": "tomar",
+      "say": "teik"
+    },
+    {
+      "en": "vacation",
+      "es": "vacaciones",
+      "say": "vei-KEI-shon"
+    },
+    {
+      "en": "How much",
+      "es": "cuánto (precio)",
+      "say": "jau mach"
+    },
+    {
+      "en": "coffee",
+      "es": "café",
+      "say": "KO-fi"
+    },
+    {
+      "en": "here",
+      "es": "aquí, acá",
+      "say": "jir"
+    },
+    {
+      "en": "On",
+      "es": "el, en (antes de un día)",
+      "say": "on"
+    }
+  ],
+  "tip": {
+    "id": "months-in",
+    "title_es": "In con el mes, on con el día",
+    "scene_es": "Cuentas cuándo quieres tus vacaciones.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "in"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "in",
+        "on"
+      ]
+    },
+    "text_es": "Con el mes va «in»: «in March». Con el día va «on»: «on Monday».",
+    "why_es": "En español decimos «en marzo» y «el lunes». En inglés el mes lleva in, «in March», y el día lleva on, «on my day off», «on Monday»."
+  },
+  "hunt": [
+    {
+      "en": "vacation",
+      "es": "vacaciones",
+      "say": "vei-KEI-shon"
+    },
+    {
+      "en": "coffee",
+      "es": "café",
+      "say": "KO-fi"
+    },
+    {
+      "en": "date of birth",
+      "es": "fecha de nacimiento",
+      "say": "deit ov berz",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "in",
+      "options": [
+        "in",
+        "on",
+        "take"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How old are your patients?",
+      "es": "¿Qué edad tienen tus pacientes?",
+      "say": "jau ould ar ior PEI-shents",
+      "answer": "p2",
+      "keywords": [
+        "patients"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "When is your vacation?",
+      "es": "¿Cuándo son tus vacaciones?",
+      "say": "uen is ior vei-KEI-shon",
+      "answer": "p3",
+      "keywords": [
+        "vacation"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you rest on your day off?",
+      "es": "¿Descansas en tu día libre?",
+      "say": "du iu rest on ior dei of",
+      "answer": "p5",
+      "keywords": [
+        "day",
+        "off"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-17",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "health-8",
+      "phrase": "p1"
+    }
+  ]
+}

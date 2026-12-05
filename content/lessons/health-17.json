@@ -1,0 +1,305 @@
+{
+  "format": 2,
+  "id": "health-17",
+  "topic": "health",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Horarios y turnos",
+  "goal_es": "Vas a poder decir a qué hora sales, de cuántas horas es tu turno y qué día tienes libre, y preguntarle a otra persona su horario.",
+  "slots": [
+    {
+      "id": "fin",
+      "type": "choice",
+      "ask_es": "¿A qué hora sales del trabajo? Elige la más cercana",
+      "options": [
+        {
+          "en": "three",
+          "es": "las tres",
+          "say": "zrii"
+        },
+        {
+          "en": "four",
+          "es": "las cuatro",
+          "say": "for"
+        },
+        {
+          "en": "five",
+          "es": "las cinco",
+          "say": "faiv"
+        },
+        {
+          "en": "six",
+          "es": "las seis",
+          "say": "siks"
+        },
+        {
+          "en": "seven",
+          "es": "las siete",
+          "say": "SE-ven"
+        },
+        {
+          "en": "eight",
+          "es": "las ocho",
+          "say": "eit"
+        },
+        {
+          "en": "nine",
+          "es": "las nueve",
+          "say": "nain"
+        }
+      ]
+    },
+    {
+      "id": "nhours",
+      "type": "choice",
+      "ask_es": "¿De cuántas horas es tu turno?",
+      "options": [
+        {
+          "en": "four",
+          "es": "cuatro",
+          "say": "for"
+        },
+        {
+          "en": "six",
+          "es": "seis",
+          "say": "siks"
+        },
+        {
+          "en": "eight",
+          "es": "ocho",
+          "say": "eit"
+        },
+        {
+          "en": "nine",
+          "es": "nueve",
+          "say": "nain"
+        },
+        {
+          "en": "ten",
+          "es": "diez",
+          "say": "ten"
+        },
+        {
+          "en": "twelve",
+          "es": "doce",
+          "say": "tuelv"
+        }
+      ]
+    },
+    {
+      "id": "dayoff",
+      "type": "choice",
+      "ask_es": "¿Qué día tienes libre esta semana?",
+      "options": [
+        {
+          "en": "Monday",
+          "es": "el lunes",
+          "say": "MAN-dei"
+        },
+        {
+          "en": "Tuesday",
+          "es": "el martes",
+          "say": "TUS-dei"
+        },
+        {
+          "en": "Wednesday",
+          "es": "el miércoles",
+          "say": "UENS-dei"
+        },
+        {
+          "en": "Thursday",
+          "es": "el jueves",
+          "say": "ZERS-dei"
+        },
+        {
+          "en": "Friday",
+          "es": "el viernes",
+          "say": "FRAI-dei"
+        },
+        {
+          "en": "Saturday",
+          "es": "el sábado",
+          "say": "SA-ter-dei"
+        },
+        {
+          "en": "Sunday",
+          "es": "el domingo",
+          "say": "SAN-dei"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "What time do you start?",
+      "es": "¿A qué hora entras a trabajar?",
+      "say": "uat taim du iu start",
+      "reply": {
+        "en": "At seven thirty.",
+        "es": "A las siete y media.",
+        "say": "at SE-ven ZER-ti"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I finish at {fin}.",
+      "es": "Salgo del trabajo a {fin}.",
+      "say": "ai FI-nish at {fin}"
+    },
+    {
+      "id": "p3",
+      "en": "My shift is {nhours} hours long.",
+      "es": "Mi turno es de {nhours} horas.",
+      "say": "mai shift is {nhours} AU-ers long"
+    },
+    {
+      "id": "p4",
+      "en": "My day off this week is {dayoff}.",
+      "es": "Esta semana mi día libre es {dayoff}.",
+      "say": "mai dei of dis uiik is {dayoff}"
+    },
+    {
+      "id": "p5",
+      "en": "How many hours do you work a week?",
+      "es": "¿Cuántas horas trabajas a la semana?",
+      "say": "jau ME-ni AU-ers du iu uerk a uiik",
+      "reply": {
+        "en": "About forty.",
+        "es": "Unas cuarenta.",
+        "say": "a-BAUT FOR-ti"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "finish",
+      "es": "terminar, salir (del trabajo)",
+      "say": "FI-nish"
+    },
+    {
+      "en": "hours",
+      "es": "horas",
+      "say": "AU-ers"
+    },
+    {
+      "en": "long",
+      "es": "largo, larga (de tiempo)",
+      "say": "long"
+    },
+    {
+      "en": "day off",
+      "es": "día libre",
+      "say": "dei of"
+    }
+  ],
+  "tip": {
+    "id": "what-time",
+    "title_es": "La hora se pregunta con What time",
+    "scene_es": "Quieres saber a qué hora entra a trabajar otra persona.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "time"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "time",
+        "many"
+      ]
+    },
+    "text_es": "Para preguntar la hora: «What time». Después viene «do you».",
+    "why_es": "En español decimos «¿A qué hora…?». En inglés es What time, al principio: «What time do you start?». Para preguntar cuántas horas, en cambio, es How many: «How many hours do you work?»."
+  },
+  "hunt": [
+    {
+      "en": "hours",
+      "es": "horas",
+      "say": "AU-ers"
+    },
+    {
+      "en": "day off",
+      "es": "día libre",
+      "say": "dei of"
+    },
+    {
+      "en": "night shift",
+      "es": "turno de noche",
+      "say": "nait shift",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "finish",
+      "options": [
+        "finish",
+        "start",
+        "hours"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What time do you finish?",
+      "es": "¿A qué hora sales del trabajo?",
+      "say": "uat taim du iu FI-nish",
+      "answer": "p2",
+      "keywords": [
+        "finish"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How long is your shift?",
+      "es": "¿De cuántas horas es tu turno?",
+      "say": "jau long is ior shift",
+      "answer": "p3",
+      "keywords": [
+        "hours"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When is your day off?",
+      "es": "¿Cuándo es tu día libre?",
+      "say": "uen is ior dei of",
+      "answer": "p4",
+      "keywords": [
+        "off"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-7",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "health-11",
+      "phrase": "p1"
+    }
+  ]
+}
