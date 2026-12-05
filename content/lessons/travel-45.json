@@ -1,0 +1,88 @@
+{
+  "format": 2,
+  "id": "travel-45",
+  "topic": "travel",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Vamos de paseo?",
+  "goal_es": "Vas a poder invitar a alguien a un paseo, proponer cuándo ir, ofrecer llevar algo y decir cómo es mejor ir.",
+  "slots": [
+    {"id": "daytrip", "type": "choice", "ask_es": "¿A dónde te gustaría ir de paseo por el día?", "options": [
+      {"en": "to the beach", "es": "a la playa", "say": "tu de biich"},
+      {"en": "to the lake", "es": "al lago", "say": "tu de leik"},
+      {"en": "to the countryside", "es": "al campo", "say": "tu de KAN-tri-said"},
+      {"en": "downtown", "es": "al centro", "say": "daun-TAUN"},
+      {"en": "for a walk", "es": "a caminar", "say": "for a uok"},
+      {"en": "to the river", "es": "al río", "say": "tu de RI-ver"}
+    ]},
+    {"id": "letswhen", "type": "choice", "ask_es": "¿Cuándo te gustaría ir?", "options": [
+      {"en": "on Saturday", "es": "el sábado", "say": "on SA-ter-dei"},
+      {"en": "on Sunday", "es": "el domingo", "say": "on SAN-dei"},
+      {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+      {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"},
+      {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+      {"en": "in the summer", "es": "en el verano", "say": "in de SA-mer"}
+    ]},
+    {"id": "bring", "type": "choice", "ask_es": "¿Qué ofrecerías llevar?", "options": [
+      {"en": "the food", "es": "la comida", "say": "de fud"},
+      {"en": "the drinks", "es": "las bebidas", "say": "de drinks"},
+      {"en": "the sandwiches", "es": "los sándwiches", "say": "de SAND-ui-chiz"},
+      {"en": "the car", "es": "el auto", "say": "de kar"},
+      {"en": "my camera", "es": "mi cámara", "say": "mai KAM-ra"},
+      {"en": "a blanket", "es": "una manta", "say": "a BLAN-ket"}
+    ]},
+    {"id": "gobetter", "type": "choice", "ask_es": "¿Cómo es mejor ir?", "options": [
+      {"en": "early", "es": "temprano", "say": "ER-li"},
+      {"en": "by bus", "es": "en bus", "say": "bai bas"},
+      {"en": "by car", "es": "en auto", "say": "bai kar"},
+      {"en": "on a weekday", "es": "un día de semana", "say": "on a UIIK-dei"},
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Do you want to go {daytrip}?", "es": "¿Quieres ir {daytrip}?", "say": "du iu uant tu gou {daytrip}",
+     "reply": {"en": "Sure. I'd like that.", "es": "Claro, me encantaría.", "say": "shur aid laik dat"}},
+    {"id": "p2", "en": "Let's go {letswhen}.", "es": "Vamos {letswhen}.", "say": "lets gou {letswhen}"},
+    {"id": "p3", "en": "I'll take {bring}.", "es": "Yo llevo {bring}.", "say": "ail teik {bring}"},
+    {"id": "p4", "en": "It's better to go {gobetter}.", "es": "Es mejor ir {gobetter}.", "say": "its BE-ter tu gou {gobetter}"},
+    {"id": "p5", "en": "OK. See you there.", "es": "Ya. Nos vemos allá.", "say": "ou-KEI sii iu der"}
+  ],
+  "words": [
+    {"en": "Let's", "es": "vamos a…, hagamos…", "say": "lets", "note_es": "Para proponer algo juntos: Let's go, vamos."},
+    {"en": "I'll", "es": "yo… (lo ofrezco)", "say": "ail", "note_es": "Para ofrecerte: I'll take the food, yo llevo la comida."},
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "OK", "es": "ya, bueno", "say": "ou-KEI"}
+  ],
+  "tip": {
+    "id": "lets",
+    "title_es": "Vamos: Let's",
+    "scene_es": "Invitas a alguien a un paseo y propones el día.",
+    "phrases": ["p2"],
+    "focus": ["Let's"],
+    "show": {"kind": "place"},
+    "text_es": "Para proponer algo que hacen juntos, «Let's» va al comienzo y después la acción: «Let's go»."
+  },
+  "hunt": [
+    {"en": "Let's", "es": "vamos a…", "say": "lets"},
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "day trip", "es": "paseo de un día", "say": "dei trip", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "better", "options": ["better", "OK", "Let's"]},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When do you want to go?", "es": "¿Cuándo quieres ir?", "say": "uen du iu uant tu gou", "answer": "p2", "keywords": ["let's"]},
+    {"id": "q2", "en": "What can you take?", "es": "¿Qué puedes llevar?", "say": "uat kan iu teik", "answer": "p3", "keywords": ["take"]},
+    {"id": "q3", "en": "Is it better by bus?", "es": "¿Es mejor en bus?", "say": "is it BE-ter bai bas", "answer": "p4", "keywords": ["better"]}
+  ],
+  "review": [
+    {"lesson": "travel-43", "phrase": "p2"},
+    {"lesson": "travel-11", "phrase": "p2"},
+    {"lesson": "travel-33", "phrase": "p1"}
+  ]
+}
