@@ -1,0 +1,333 @@
+{
+  "format": 2,
+  "id": "cooking-39",
+  "topic": "cooking",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Un almuerzo con alguien",
+  "goal_es": "Vas a poder contar un almuerzo con la persona con la que comes seguido: cuándo fue, qué llevó, cómo estuvo y qué hicieron después.",
+  "slots": [
+    {
+      "id": "mate",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien comes seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 15
+    },
+    {
+      "id": "lwhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo almorzaron juntos la última vez?",
+      "options": [
+        {
+          "en": "yesterday",
+          "es": "ayer",
+          "say": "IES-ter-dei"
+        },
+        {
+          "en": "last week",
+          "es": "la semana pasada",
+          "say": "last uiik"
+        },
+        {
+          "en": "on Sunday",
+          "es": "el domingo",
+          "say": "on SAN-dei"
+        },
+        {
+          "en": "last weekend",
+          "es": "el fin de semana pasado",
+          "say": "last UIIK-end"
+        },
+        {
+          "en": "two days ago",
+          "es": "hace dos días",
+          "say": "tu deis a-GOU"
+        },
+        {
+          "en": "last month",
+          "es": "el mes pasado",
+          "say": "last manz"
+        }
+      ]
+    },
+    {
+      "id": "mbrought",
+      "type": "choice",
+      "ask_es": "¿Qué llevó?",
+      "options": [
+        {
+          "en": "dessert",
+          "es": "el postre",
+          "say": "di-SERT"
+        },
+        {
+          "en": "bread",
+          "es": "el pan",
+          "say": "bred"
+        },
+        {
+          "en": "wine",
+          "es": "vino",
+          "say": "uain"
+        },
+        {
+          "en": "a cake",
+          "es": "una torta",
+          "say": "a keik"
+        },
+        {
+          "en": "a salad",
+          "es": "una ensalada",
+          "say": "a SA-lad"
+        },
+        {
+          "en": "drinks",
+          "es": "bebidas",
+          "say": "drinks"
+        }
+      ]
+    },
+    {
+      "id": "taste",
+      "type": "choice",
+      "ask_es": "¿Cómo estuvo el almuerzo?",
+      "options": [
+        {
+          "en": "delicious",
+          "es": "delicioso",
+          "say": "di-LI-shas"
+        },
+        {
+          "en": "very good",
+          "es": "muy bueno",
+          "say": "VE-ri gud"
+        },
+        {
+          "en": "too salty",
+          "es": "muy salado",
+          "say": "tu SOL-ti"
+        },
+        {
+          "en": "a little cold",
+          "es": "un poco frío",
+          "say": "a LI-tol kould"
+        },
+        {
+          "en": "perfect",
+          "es": "perfecto",
+          "say": "PER-fekt"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I had lunch with {mate} {lwhen}.",
+      "es": "Almorcé con {mate} {lwhen}.",
+      "say": "ai jad lanch uiz {mate} {lwhen}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} brought {mbrought}.",
+      "es": "Llevó {mbrought}.",
+      "say": "{he} brot {mbrought}"
+    },
+    {
+      "id": "p3",
+      "en": "It was {taste}.",
+      "es": "Estuvo {taste}.",
+      "say": "it uas {taste}"
+    },
+    {
+      "id": "p4",
+      "en": "Then we talked and laughed a lot.",
+      "es": "Después conversamos y nos reímos harto.",
+      "say": "den ui tokt and laft a lat"
+    },
+    {
+      "id": "p5",
+      "en": "Did you have a good weekend?",
+      "es": "¿Lo pasaste bien el fin de semana?",
+      "say": "did iu jav a gud UIIK-end",
+      "reply": {
+        "en": "Yes, it was great.",
+        "es": "Sí, estuvo muy bueno.",
+        "say": "ies it uas greit"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "had",
+      "es": "tuve, comí (pasado de have)",
+      "say": "jad",
+      "note_es": "Had lunch es «almorcé»."
+    },
+    {
+      "en": "brought",
+      "es": "llevó, trajo",
+      "say": "brot"
+    },
+    {
+      "en": "talked",
+      "es": "conversamos, hablamos",
+      "say": "tokt"
+    },
+    {
+      "en": "laughed",
+      "es": "nos reímos",
+      "say": "laft"
+    }
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Have en pasado: had",
+    "scene_es": "Cuentas con quién almorzaste.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "had"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "had",
+        "have"
+      ]
+    },
+    "text_es": "En pasado, «have» cambia a «had»: «I had lunch» es «almorcé».",
+    "why_es": "Have lunch es almorzar; had lunch es almorcé. Had no cambia con la persona: «I had lunch», «Rosa had lunch». Lo mismo pasa con brought: sirve para ti y para cualquier otra persona."
+  },
+  "listen": {
+    "title_es": "Dos amigos conversan el lunes",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Did you have a good weekend?",
+        "es": "¿Lo pasaste bien el fin de semana?",
+        "say": "did iu jav a gud UIIK-end"
+      },
+      {
+        "who": "b",
+        "en": "Yes. I made a cake.",
+        "es": "Sí. Hice una torta.",
+        "say": "ies ai meid a keik"
+      },
+      {
+        "who": "a",
+        "en": "Really? Was it good?",
+        "es": "¿En serio? ¿Estaba buena?",
+        "say": "RII-li uas it gud"
+      },
+      {
+        "who": "b",
+        "en": "Yes, it was delicious.",
+        "es": "Sí, estaba deliciosa.",
+        "say": "ies it uas di-LI-shas"
+      }
+    ],
+    "about_es": [
+      "De lo que preparó el fin de semana",
+      "De su trabajo",
+      "De un viaje"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "brought",
+      "es": "llevó, trajo",
+      "say": "brot"
+    },
+    {
+      "en": "talked",
+      "es": "conversamos",
+      "say": "tokt"
+    },
+    {
+      "en": "great time",
+      "es": "lo pasamos bien",
+      "say": "greit taim",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "brought",
+      "options": [
+        "brought",
+        "talked",
+        "had"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Who did you have lunch with?",
+      "es": "¿Con quién almorzaste?",
+      "say": "ju did iu jav lanch uiz",
+      "answer": "p1",
+      "keywords": [
+        "had",
+        "lunch"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did {mate} bring?",
+      "es": "¿Qué llevó {mate}?",
+      "say": "uat did {mate} bring",
+      "answer": "p2",
+      "keywords": [
+        "brought"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What did you do after lunch?",
+      "es": "¿Qué hicieron después de almorzar?",
+      "say": "uat did iu du AF-ter lanch",
+      "answer": "p4",
+      "keywords": [
+        "talked"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-37",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-21",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-23",
+      "phrase": "p1"
+    }
+  ]
+}
