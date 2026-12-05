@@ -194,17 +194,17 @@ class UnitJobs:
         return True
 
     def validate_unit(self, job):
-        """The validator on the whole topic with this unit in it. Lines about the lessons published before are left
-        out: they are on the site already and this job cannot change them (they are logged)."""
+        """The validator on the whole topic with this unit in it. Only the unit's own lines count (its two lessons,
+        its lexicon additions, its completeness): the lessons published before are on the site already and this job
+        cannot change them, nor the shared content (logged, and listed in the owner's email)."""
         d = json.loads(job["draft"])
         earlier, entry, lexicon = self.published(job)
         mine = {int(x["lesson"]) for x in d["lessons"]}
         lessons = [earlier[k] for k in sorted(earlier) if k not in mine] + d["lessons"]
         cat_entry = checks.catalogue_entry(job["topic"], entry)
         errors, warnings = checks.validate_all(cat_entry, lessons, dict(lexicon, **d["lexicon"]), self.generated(), job.get("row"))
-        theirs = [e for e in errors if any(e.startswith(f"content/lessons/{job['topic']}-{k}.json") for k in earlier if k not in mine)]
-        if theirs:
-            log.info("job %s: the published lessons have %d lines today: %s", job["pk"], len(theirs), " | ".join(theirs[:5]))
+        errors = self.own_errors(job, errors, sessions_of(job["unit"]), entry=False, words=set(d["lexicon"]))
+
         # Warnings about what is published (an earlier lesson, a respelling of the topic's lexicon) are not this
         # unit's to answer: its forms are binding.
         def own(w):
@@ -212,7 +212,7 @@ class UnitJobs:
                 return False
             m = re.search(r"for '([^']+)'", w) if w.startswith("lexicon") else None
             return not (m and m.group(1) in lexicon and m.group(1) not in d["lexicon"])
-        return [e for e in errors if e not in theirs], [w for w in warnings if own(w)]
+        return errors, [w for w in warnings if own(w)]
 
     def publish_unit(self, job):
         topic, unit, d = job["topic"], job["unit"], json.loads(job["draft"])
@@ -245,4 +245,6 @@ class UnitJobs:
                         f"{t.get('output', 0)} tokens). Gastado este mes: US$ {self.spend():.2f}.\n"
                         + (f"Avisos del validador que quedaron:\n" + "\n".join(f"  - {w}" for w in job.get("warnings", [])) + "\n"
                            if job.get("warnings") else "")
+                        + (self.FOREIGN_NOTE + "\n" + "\n".join(f"  - {w}" for w in job.get("foreign", [])) + "\n"
+                           if job.get("foreign") else "")
                         + "".join(f"  {self.base_url()}/{path}{x['id']}.json\n" for x in d["lessons"]))

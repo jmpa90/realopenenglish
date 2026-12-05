@@ -426,8 +426,8 @@ def repair_user(job, draft, errors, warnings=(), dropped=(), fixed=()):
             key, line = m.group(1), m.group(2)
         elif e.startswith(f"content/lexicon/{topic}.json: "):
             key, line = "your lexicon additions", e.split(": ", 1)[1]
-        elif e.startswith(("content/catalogue.json", "keyword ")):
-            key, line = "the topic entry", e
+        elif e.startswith(("content/catalogue.json", "keyword ", "content/interests.json")):
+            key, line = "the topic entry", e   # its fields, or a keyword of it that an interest row has
         elif e.startswith("respelling: "):
             key, line = "respellings across lessons", e.split(": ", 1)[1]
         elif e.startswith(f"topic {topic}: "):

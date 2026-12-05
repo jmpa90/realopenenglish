@@ -107,7 +107,8 @@ class Replay(unittest.TestCase):
         cls.unit_system = prompts.unit_system_prefix(checks.respellings())
 
     def worker_for(self, case):
-        self.client = Recorded(case)
+        spec = json.loads((case / "case.json").read_text(encoding="utf-8"))
+        self.client = Recorded(CASES / spec["answers"] if "answers" in spec else case)   # another case's answers
         params = Params({"anthropic-api-key": "sk-ant-test", "session-key": "s" * 40, "public-base-url": "https://site.test"})
         self.w = worker.Worker(self.store, self.bucket, self.queue, self.notifier, params,
                                claude=llm.Claude(client=self.client), queue_url="https://sqs.test/q")
@@ -129,6 +130,8 @@ class Replay(unittest.TestCase):
             key = None
         else:
             self.store, self.bucket, self.queue, self.notifier = Store(), Bucket(), Queue(), Notifier()
+            if "published" in spec:   # generated topics on the site before this request, as the live catalogue had
+                self.store.put({"pk": "gencat", "topics": json.dumps(spec["published"], ensure_ascii=False)})
             self.worker_for(case)
             req = dict(spec["request"], pk="req#" + spec["request"]["key"], state="queued", created=1, updated=1)
             key = req.pop("key")
@@ -173,6 +176,28 @@ class Replay(unittest.TestCase):
         self.assertEqual((len(job["nits"]), job["nits_dropped"]), (1, []))
         lesson = self.bucket.files["content/generated/gen-digital-marketing/gen-digital-marketing-2.json"][0]
         self.assertIn("los anuncios que aparecen solos", json.dumps(lesson, ensure_ascii=False))
+
+    def test_marketing_publishes_beside_a_topic_that_replaced_a_row(self):
+        # The live failure of 5 Dec 2026 («marketing digital», and before it «noticias», «moda», «ciencia»): the
+        # published gen-beekeeping has the keywords of the interest row it replaced, and every validator round
+        # failed on "keyword 'apicultura' is already in topic gen-beekeeping", a line no answer could fix. The row
+        # counts as replaced now: the same answers publish in five calls, with nothing to repair.
+        job, users = self.run_case("marketing-live")
+        self.assertEqual(job.get("foreign"), [])
+        self.assertFalse(any("apicultura" in u for u in users))
+
+    def test_lines_about_files_the_job_did_not_write_never_fail_it(self):
+        # The same catalogue with an entry that does not name its row: the two lines come back exactly as the live
+        # runs had them. They are not this job's: logged, kept and emailed to the owner, never sent to the model.
+        job, users = self.run_case("marketing-live-norow")
+        lines = ["content/interests.json: beekeeping: keyword 'apicultura' is already in topic gen-beekeeping",
+                 "content/interests.json: beekeeping: keyword 'colmena*' is already in topic gen-beekeeping"]
+        self.assertEqual(job["foreign"], lines)
+        self.assertFalse(any("apicultura" in u for u in users))
+        self.assertEqual(job.get("errors"), [])
+        subject, text = self.notifier.sent[-1]
+        self.assertIn("clases nuevas sobre", subject)
+        self.assertIn(worker.FOREIGN_NOTE + "\n  - " + lines[0], text)
 
     def test_yoga_publishes_with_the_reviewers_nits(self):
         job, users = self.run_case("yoga")
@@ -321,7 +346,8 @@ class Stale(unittest.TestCase):
     def test_every_case_has_its_expectations(self):
         for case in sorted(p for p in CASES.iterdir() if p.is_dir()):
             spec = json.loads((case / "case.json").read_text(encoding="utf-8"))
-            self.assertEqual(len(spec["expect"]["efforts"]), len(list(case.glob("[0-9][0-9]-*.txt"))), case.name)
+            answers = CASES / spec["answers"] if "answers" in spec else case
+            self.assertEqual(len(spec["expect"]["efforts"]), len(list(answers.glob("[0-9][0-9]-*.txt"))), case.name)
 
 
 if __name__ == "__main__":

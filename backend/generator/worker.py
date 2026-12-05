@@ -47,6 +47,8 @@ WITHDRAW_DAYS = 90
 KEY_OFF = ("", "unset")
 EFFORT = {"screen": "low", "write": "high", "repair": "high", "review": "medium"}
 LESSON_MAX_AGE, CATALOGUE_MAX_AGE = 300, 60
+FOREIGN_NOTE = ("Errores del validador en archivos que este trabajo no escribió (no impidieron publicar; no son de este "
+                "tema y hay que corregirlos aparte):")
 
 
 def month(now):
@@ -60,6 +62,7 @@ class Stop(Exception):
 class Worker(units.UnitJobs):
     RETRY_AFTER = RETRY_AFTER
     LESSON_MAX_AGE = LESSON_MAX_AGE
+    FOREIGN_NOTE = FOREIGN_NOTE
     Stop = Stop
 
     def __init__(self, store, bucket, queue, notifier, params, claude=None, now=time.time,
@@ -446,11 +449,22 @@ class Worker(units.UnitJobs):
             else:
                 entry = checks.catalogue_entry(job["topic"], d["topic"])
                 errors, warnings = checks.validate_all(entry, d["lessons"], d["lexicon"], self.generated(), job.get("row"))
+                errors = self.own_errors(job, errors)
             if errors:
                 dropped, applied = dropped + [a + " (the validator refused the result)" for a in applied], []
             else:
                 job["draft"], job["warnings"] = json.dumps(d, ensure_ascii=False), warnings[:40]
         job["nits"], job["nits_dropped"] = applied, dropped
+
+    def own_errors(self, job, errors, sessions=(1, 2, 3), entry=True, words=None):
+        """The validator's lines this job must answer (checks.split_errors). The others, about files the job did not
+        write, are logged and kept for the owner's email; they never send a draft to repair or fail a job."""
+        own, foreign = checks.split_errors(errors, job["topic"], sessions, entry, words)
+        if foreign:
+            log.info("job %s: %d validator lines about files this job does not write, not its to answer: %s",
+                     job["pk"], len(foreign), " | ".join(foreign[:8]))
+        job["foreign"] = foreign[:40]
+        return own
 
     def taken(self, job):
         """The keywords near this interest that other topics and interests already have (prompts.near_keywords)."""
@@ -477,6 +491,7 @@ class Worker(units.UnitJobs):
             # Warnings (respellings against CMUdict, word level) never send a set to repair on their own: they go
             # along when errors do, and what is left of them is published and listed in the owner's email.
             errors, warnings = checks.validate_all(entry, d["lessons"], d["lexicon"], self.generated(), job.get("row"))
+            errors = self.own_errors(job, errors)   # only what this job writes: its lessons, lexicon and entry
             job["warnings"] = warnings[:40]
             job["rounds"] = int(job.get("rounds", 0)) + 1
             log.info("job %s: validator round %d: %d errors, %d warnings%s", job["topic"], job["rounds"], len(errors),
@@ -635,6 +650,7 @@ class Worker(units.UnitJobs):
                 + (f"Retoques descartados:\n" + "\n".join(f"  - {i}" for i in job.get("nits_dropped", [])) + "\n" if job.get("nits_dropped") else "")
                 + (f"Avisos del validador que quedaron (no impiden publicar; son preguntas sobre cómo se lee una palabra "
                    f"o sobre su nivel):\n" + "\n".join(f"  - {i}" for i in job.get("warnings", [])) + "\n" if job.get("warnings") else "")
+                + (FOREIGN_NOTE + "\n" + "\n".join(f"  - {i}" for i in job.get("foreign", [])) + "\n" if job.get("foreign") else "")
                 + f"\nLas tres clases:\n{files}\n\n"
                 f"Para retirarlo (vale {WITHDRAW_DAYS} días; abre una página con un botón):\n  {self.withdraw_link(topic)}\n\n"
                 f"O con un comando:\n  aws sqs send-message --region us-east-2 --queue-url {self.queue_url} "
