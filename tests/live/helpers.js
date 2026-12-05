@@ -92,10 +92,13 @@ let shots = 0;
 const snap = async (page, name) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${String(++shots).padStart(2, '0')}-${name}.png`, fullPage: !!process.env.FULL }); };
 const view = page => page.locator('#view').innerText();
 const btn = (page, name, exact) => page.getByRole('button', { name, exact: !!exact }).first().click();
+/* A screen fails on a slash form, an unfilled slot, a score, "adelantar", or the «pronto» tag of a topic not written
+   yet (js/app/setup.js) and its notice; "pronto" as Spanish in a lesson ("nos vemos pronto") is content. */
 async function clean(page, where) {
   const t = await view(page);
-  const bad = t.match(/[a-zñáéíóú]+\/[ao]s?(?![a-zñáéíóú])|\[[a-zñáéíóú]+|\bpronto\b|[Aa]delantar|undefined|\{[a-z]+\}|\d+ de \d+ (frases|sin)|[Ee]ntendiste \d|te entendió \d/g);
+  const bad = t.match(/[a-zñáéíóú]+\/[ao]s?(?![a-zñáéíóú])|\[[a-zñáéíóú]+|marcados «pronto»|[Aa]delantar|undefined|\{[a-z]+\}|\d+ de \d+ (frases|sin)|[Ee]ntendiste \d|te entendió \d/g);
   assert.ok(!bad || bad.every(x => x === 'y/o'), `${where}: ${bad} in «${t.slice(0, 300)}»`);
+  assert.strictEqual(await page.locator('.tag', { hasText: /^\s*pronto\s*$/i }).count(), 0, `${where}: a topic tagged «pronto»`);
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(wide <= 0, `${where}: the screen is ${wide}px wider than the phone`);
   await a11y(page, where);

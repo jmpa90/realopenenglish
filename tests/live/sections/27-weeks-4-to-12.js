@@ -1,4 +1,4 @@
-/* Live check, section 26 (run by tests/live_check.js): what weeks 4 to 12 add to the page, played with the two
+/* Live check, section 27 (run by tests/live_check.js): what weeks 4 to 12 add to the page, played with the two
    example lessons of docs/examples/ (served in place of daily-life-17 and daily-life-21, so the section does not
    wait for those weeks to be written, and reads the same after they are). */
 'use strict';
@@ -29,7 +29,7 @@ const change = (page, fn) => page.evaluate(([key, src]) => {
 }, [SKEY, fn.toString()]);
 
 module.exports = {
-  k: 26,
+  k: 27,
   title: 'weeks 4 to 12: the owner\'s link to a week, due phrases in "Recuerda", "Pregúntame tú", no sound before week 5, He / She, "Escucha a alguien", coming back after a gap',
   async run(T) {
     const page = await withExamples(T.browser);
