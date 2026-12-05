@@ -1,0 +1,80 @@
+{
+  "format": 2,
+  "id": "programming-27",
+  "topic": "programming",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi semana",
+  "goal_es": "Vas a poder decir cada cuánto aprendes algo nuevo, qué haces una vez a la semana y qué haces siempre o a veces, y preguntar cada cuánto alguien tiene reuniones.",
+  "slots": [
+    {"id": "per", "type": "choice", "ask_es": "¿Cada cuánto aprendes algo nuevo?", "options": [
+      {"en": "day", "es": "día", "say": "dei"},
+      {"en": "week", "es": "semana", "say": "uiik"},
+      {"en": "month", "es": "mes", "say": "manz"}
+    ]},
+    {"id": "weekly", "type": "choice", "ask_es": "¿Qué haces una vez a la semana?", "options": [
+      {"en": "review code", "es": "reviso código", "say": "ri-VIU koud"},
+      {"en": "study English", "es": "estudio inglés", "say": "STA-di IN-glish"},
+      {"en": "watch tutorials", "es": "veo tutoriales", "say": "uach tu-TO-ri-als"},
+      {"en": "meet my team", "es": "me junto con mi equipo", "say": "miit mai tiim"},
+      {"en": "clean my desk", "es": "ordeno mi escritorio", "say": "kliin mai desk"},
+      {"en": "call a friend", "es": "llamo a un amigo o una amiga", "say": "kol a frend"},
+      {"en": "go out", "es": "salgo", "say": "gou aut"}
+    ]},
+    {"id": "some", "type": "choice", "ask_es": "¿Qué te pasa a veces?", "options": [
+      {"en": "work late", "es": "trabajo hasta tarde", "say": "uerk leit"},
+      {"en": "code at night", "es": "programo de noche", "say": "koud at nait"},
+      {"en": "work on weekends", "es": "trabajo el fin de semana", "say": "uerk on UIIK-ends"},
+      {"en": "study at night", "es": "estudio de noche", "say": "STA-di at nait"},
+      {"en": "forget to eat", "es": "se me olvida comer", "say": "for-GUET tu iit"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I learn something new every {per}.", "es": "Aprendo algo nuevo cada {per}.", "say": "ai lern SAM-zing nu EV-ri {per}"},
+    {"id": "p2", "en": "Once a week, I {weekly}.", "es": "Una vez a la semana {weekly}.", "say": "uans a uiik ai {weekly}"},
+    {"id": "p3", "en": "I always test my code.", "es": "Siempre pruebo mi código.", "say": "ai OL-ueis test mai koud"},
+    {"id": "p4", "en": "Sometimes I {some}.", "es": "A veces {some}.", "say": "SAM-taims ai {some}"},
+    {"id": "p5", "en": "How often do you have meetings?", "es": "¿Cada cuánto tienes reuniones?", "say": "jau O-fen du iu jav MII-tings", "reply": {"en": "Twice a week.", "es": "Dos veces a la semana.", "say": "tuais a uiik"}}
+  ],
+  "words": [
+    {"en": "something new", "es": "algo nuevo", "say": "SAM-zing nu"},
+    {"en": "Once", "es": "una vez", "say": "uans", "note_es": "Once a week es «una vez a la semana»."},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "Sometimes", "es": "a veces", "say": "SAM-taims"},
+    {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
+    {"en": "meetings", "es": "reuniones", "say": "MII-tings"}
+  ],
+  "tip": {
+    "id": "once-a-week",
+    "title_es": "Una vez a la semana: once a week",
+    "scene_es": "Te preguntan qué haces todas las semanas.",
+    "phrases": ["p2"],
+    "focus": ["Once"],
+    "show": {"kind": "missing", "options": ["Once", "One"]},
+    "text_es": "«Una vez» se dice «once». «Dos veces» se dice «twice».",
+    "why_es": "Para decir cada cuánto haces algo: once a week, una vez a la semana; twice a week, dos veces a la semana. Desde tres se cuenta normal: three times a week."
+  },
+  "hunt": [
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+    {"en": "every two weeks", "es": "cada dos semanas", "say": "EV-ri tu uiiks", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "always", "options": ["always", "once", "often"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you learn something new every week?", "es": "¿Aprendes algo nuevo todas las semanas?", "say": "du iu lern SAM-zing nu EV-ri uiik", "answer": "p1", "keywords": ["learn", "new"]},
+    {"id": "q2", "en": "What do you do once a week?", "es": "¿Qué haces una vez a la semana?", "say": "uat du iu du uans a uiik", "answer": "p2", "keywords": ["once"]},
+    {"id": "q3", "en": "Do you test your code?", "es": "¿Pruebas tu código?", "say": "du iu test ior koud", "answer": "p3", "keywords": ["always", "test"]}
+  ],
+  "review": [
+    {"lesson": "programming-25", "phrase": "p3"},
+    {"lesson": "programming-7", "phrase": "p1"}
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "programming-49",
+  "topic": "programming",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo empecé",
+  "goal_es": "Vas a poder contar hace cuánto empezaste a programar, qué te gustaba de [chico/a], cuál fue tu primer lenguaje y qué haces ahora.",
+  "slots": [
+    {"id": "sago", "type": "choice", "ask_es": "¿Hace cuánto empezaste a programar?", "options": [
+      {"en": "this year", "es": "este año", "say": "dis yir"},
+      {"en": "last year", "es": "el año pasado", "say": "last yir"},
+      {"en": "two years ago", "es": "hace dos años", "say": "tu yirs a-GOU"},
+      {"en": "five years ago", "es": "hace cinco años", "say": "faiv yirs a-GOU"},
+      {"en": "ten years ago", "es": "hace diez años", "say": "ten yirs a-GOU"},
+      {"en": "twenty years ago", "es": "hace veinte años", "say": "TUEN-ti yirs a-GOU"},
+      {"en": "thirty years ago", "es": "hace treinta años", "say": "ZER-ti yirs a-GOU"}
+    ]},
+    {"id": "liked", "type": "choice", "ask_es": "¿Qué te gustaba cuando eras [chico/a]?", "options": [
+      {"en": "computers", "es": "la computación", "say": "kom-PIU-ters"},
+      {"en": "video games", "es": "jugar videojuegos", "say": "VI-di-ou gueims"},
+      {"en": "math", "es": "la matemática", "say": "maz"},
+      {"en": "drawing", "es": "dibujar", "say": "DRO-ing"},
+      {"en": "music", "es": "la música", "say": "MIU-sik"},
+      {"en": "soccer", "es": "el fútbol", "say": "SA-ker"},
+      {"en": "reading", "es": "leer", "say": "RII-ding"},
+      {"en": "building things", "es": "armar cosas", "say": "BIL-ding zings"}
+    ]},
+    {"id": "firstlang", "name_of": "brand", "type": "choice", "ask_es": "¿Cuál fue tu primer lenguaje de programación?", "other": true, "options": [
+      {"en": "Python", "es": "Python", "say": "PAI-zan"},
+      {"en": "JavaScript", "es": "JavaScript", "say": "YA-va-skript"},
+      {"en": "Java", "es": "Java", "say": "YA-va"},
+      {"en": "C", "es": "C", "say": "sii"},
+      {"en": "PHP", "es": "PHP", "say": "pi-eich-PI"},
+      {"en": "Basic", "es": "Basic", "say": "BEI-sik"},
+      {"en": "Pascal", "es": "Pascal", "say": "pas-KAL"},
+      {"en": "Scratch", "es": "Scratch", "say": "skrach"}
+    ]},
+    {"id": "nowi", "type": "choice", "ask_es": "¿Qué haces hoy?", "options": [
+      {"en": "work in tech", "es": "trabajo en tecnología", "say": "uerk in tek"},
+      {"en": "study programming", "es": "estudio programación", "say": "STA-di PROU-gra-ming"},
+      {"en": "code every day", "es": "programo todos los días", "say": "koud EV-ri dei"},
+      {"en": "teach others", "es": "les enseño a otros", "say": "tiich A-ders"},
+      {"en": "learn every day", "es": "aprendo todos los días", "say": "lern EV-ri dei"},
+      {"en": "build my projects", "es": "armo mis proyectos", "say": "bild mai PRA-yekts"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I started to code {sago}.", "es": "Empecé a programar {sago}.", "say": "ai STAR-tid tu koud {sago}"},
+    {"id": "p2", "en": "When I was a kid, I liked {liked}.", "es": "Cuando era [chico/a], me gustaba {liked}.", "say": "uen ai uas a kid ai laikt {liked}"},
+    {"id": "p3", "en": "My first language was {firstlang}.", "es": "Mi primer lenguaje fue {firstlang}.", "say": "mai ferst LAN-güich uas {firstlang}"},
+    {"id": "p4", "en": "How did you start?", "es": "¿Cómo empezaste?", "say": "jau did iu start", "reply": {"en": "With a free course.", "es": "Con un curso gratis.", "say": "uiz a fri kors"}},
+    {"id": "p5", "en": "Now I {nowi}.", "es": "Ahora {nowi}.", "say": "nau ai {nowi}"}
+  ],
+  "words": [
+    {"en": "started", "es": "empecé", "say": "STAR-tid"},
+    {"en": "a kid", "es": "[niño/a], [chico/a]", "say": "a kid", "note_es": "When I was a kid: cuando era [chico/a]."},
+    {"en": "liked", "es": "me gustaba, me gustó", "say": "laikt"},
+    {"en": "language", "es": "lenguaje; idioma", "say": "LAN-güich"}
+  ],
+  "tip": {
+    "id": "when-i-was",
+    "title_es": "Para hablar de antes: When I was",
+    "scene_es": "Alguien te pregunta cómo llegaste a la programación.",
+    "phrases": ["p2"],
+    "focus": ["was"],
+    "show": {"kind": "missing", "options": ["was", "am"]},
+    "text_es": "Para hablar de antes: «When I was a kid». «Was» es el pasado de «am».",
+    "why_es": "Una historia parte en el pasado: «When I was a kid, I liked computers». When I was abre el recuerdo y después viene lo que hacías o lo que te gustaba, también en pasado: liked."
+  },
+  "hunt": [
+    {"en": "started", "es": "empecé, empezó", "say": "STAR-tid"},
+    {"en": "language", "es": "lenguaje; idioma", "say": "LAN-güich"},
+    {"en": "old school", "es": "a la antigua", "say": "ould skul", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "language", "options": ["language", "kid", "code"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When did you start to code?", "es": "¿Cuándo empezaste a programar?", "say": "uen did iu start tu koud", "answer": "p1", "keywords": ["started"]},
+    {"id": "q2", "en": "Did you like computers?", "es": "¿Te gustaban los computadores?", "say": "did iu laik kom-PIU-ters", "answer": "p2", "keywords": ["liked"]},
+    {"id": "q3", "en": "What do you do now?", "es": "¿Qué haces ahora?", "say": "uat du iu du nau", "answer": "p5", "keywords": ["now"]}
+  ],
+  "review": [
+    {"lesson": "programming-9", "phrase": "p1"},
+    {"lesson": "programming-47", "phrase": "p1"}
+  ]
+}

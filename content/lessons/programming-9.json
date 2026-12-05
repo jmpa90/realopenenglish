@@ -1,0 +1,95 @@
+{
+  "format": 2,
+  "id": "programming-9",
+  "topic": "programming",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hice ayer",
+  "goal_es": "Vas a poder contar en qué trabajaste ayer, qué arreglaste, qué escribiste y qué probaste, como en una reunión diaria de equipo.",
+  "slots": [
+    {"id": "proj", "type": "choice", "ask_es": "¿En qué estás trabajando o estudiando estos días?", "options": [
+      {"en": "a new feature", "es": "una función nueva", "say": "a nu FII-cher"},
+      {"en": "a bug", "es": "un error", "say": "a bag"},
+      {"en": "the website", "es": "el sitio web", "say": "de UEB-sait"},
+      {"en": "the app", "es": "la aplicación", "say": "de ap"},
+      {"en": "my project", "es": "mi proyecto", "say": "mai PRA-yekt"},
+      {"en": "an exercise", "es": "un ejercicio", "say": "an EK-ser-sais"},
+      {"en": "the API", "es": "la API", "say": "de ei-pi-AI"},
+      {"en": "the database", "es": "la base de datos", "say": "de DEI-ta-beis"}
+    ]},
+    {"id": "fix", "type": "choice", "ask_es": "¿Qué arreglaste la última vez?", "options": [
+      {"en": "a bug", "es": "un error", "say": "a bag"},
+      {"en": "two bugs", "es": "dos errores", "say": "tu bags"},
+      {"en": "my code", "es": "mi código", "say": "mai koud"},
+      {"en": "a test", "es": "una prueba", "say": "a test"},
+      {"en": "a problem", "es": "un problema", "say": "a PRA-blem"},
+      {"en": "a typo", "es": "un error de tipeo", "say": "a TAI-pou"}
+    ]},
+    {"id": "wrote", "type": "choice", "ask_es": "¿Qué escribiste?", "options": [
+      {"en": "code", "es": "código", "say": "koud"},
+      {"en": "a function", "es": "una función", "say": "a FANK-shon"},
+      {"en": "a test", "es": "una prueba", "say": "a test"},
+      {"en": "a script", "es": "un script", "say": "a skript"},
+      {"en": "an email", "es": "un correo", "say": "an II-meil"},
+      {"en": "the docs", "es": "la documentación", "say": "de daks"},
+      {"en": "my notes", "es": "mis apuntes", "say": "mai nouts"}
+    ]},
+    {"id": "wehad", "type": "choice", "ask_es": "¿Qué tuviste con otras personas esta semana?", "options": [
+      {"en": "a meeting", "es": "una reunión", "say": "a MII-ting"},
+      {"en": "a call", "es": "una llamada", "say": "a kol"},
+      {"en": "a class", "es": "una clase", "say": "a klas"},
+      {"en": "a code review", "es": "una revisión de código", "say": "a koud ri-VIU"},
+      {"en": "a stand-up", "es": "una reunión diaria", "say": "a STAND-ap"},
+      {"en": "a demo", "es": "una demo", "say": "a DE-mou"},
+      {"en": "a chat", "es": "una conversación", "say": "a chat"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I worked on {proj} yesterday.", "es": "Ayer trabajé en {proj}.", "say": "ai uerkt on {proj} IES-ter-dei"},
+    {"id": "p2", "en": "I fixed {fix}.", "es": "Arreglé {fix}.", "say": "ai fikst {fix}"},
+    {"id": "p3", "en": "I wrote {wrote}.", "es": "Escribí {wrote}.", "say": "ai rout {wrote}"},
+    {"id": "p4", "en": "We had {wehad}.", "es": "Tuvimos {wehad}.", "say": "ui jad {wehad}"},
+    {"id": "p5", "en": "I tested my code.", "es": "Probé mi código.", "say": "ai TES-tid mai koud"}
+  ],
+  "words": [
+    {"en": "worked on", "es": "trabajé en", "say": "uerkt on", "note_es": "Work on es dedicarle tiempo a algo."},
+    {"en": "fixed", "es": "arreglé", "say": "fikst"},
+    {"en": "wrote", "es": "escribí", "say": "rout", "note_es": "Es el pasado de write. Cambia entera."},
+    {"en": "We had", "es": "tuvimos", "say": "ui jad", "note_es": "We es «nosotros». Had es el pasado de have."},
+    {"en": "tested", "es": "probé", "say": "TES-tid"}
+  ],
+  "tip": {
+    "id": "past-ed",
+    "title_es": "Lo que ya hiciste termina en ed",
+    "scene_es": "En la reunión del equipo cuentas qué hiciste ayer.",
+    "phrases": ["p1", "p2"],
+    "focus": ["worked", "fixed"],
+    "show": {"kind": "missing", "options": ["worked", "work"]},
+    "text_es": "Hoy: «I work». Ayer: «I worked», con «ed» al final.",
+    "why_es": "Muchas acciones pasan al pasado sumando ed: work, worked; fix, fixed; test, tested. Otras cambian enteras y se aprenden como palabras: write pasa a wrote, have pasa a had."
+  },
+  "hunt": [
+    {"en": "fixed", "es": "arreglé, arreglado", "say": "fikst"},
+    {"en": "worked on", "es": "trabajé en", "say": "uerkt on"},
+    {"en": "any blockers", "es": "¿algo que te frene?", "say": "E-ni BLA-kers", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "fixed", "options": ["fixed", "wrote", "had"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did you do yesterday?", "es": "¿Qué hiciste ayer?", "say": "uat did iu du IES-ter-dei", "answer": "p1", "keywords": ["worked"]},
+    {"id": "q2", "en": "Did you fix it?", "es": "¿Lo arreglaste?", "say": "did iu fiks it", "answer": "p2", "keywords": ["fixed"]},
+    {"id": "q3", "en": "Did you test your code?", "es": "¿Probaste tu código?", "say": "did iu test ior koud", "answer": "p5", "keywords": ["tested"]}
+  ],
+  "review": [
+    {"lesson": "programming-8", "phrase": "p1"},
+    {"lesson": "programming-7", "phrase": "p1"},
+    {"lesson": "programming-3", "phrase": "p2"}
+  ]
+}

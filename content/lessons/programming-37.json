@@ -1,0 +1,75 @@
+{
+  "format": 2,
+  "id": "programming-37",
+  "topic": "programming",
+  "lesson": 37,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La historia de un error",
+  "goal_es": "Vas a poder contar en orden cómo arreglaste un error: qué encontraste, qué hiciste primero, qué viste y cuánto te demoraste.",
+  "slots": [
+    {"id": "found", "type": "choice", "ask_es": "¿Qué encontraste en tu código la última vez?", "options": [
+      {"en": "a bug", "es": "un error", "say": "a bag"},
+      {"en": "two bugs", "es": "dos errores", "say": "tu bags"},
+      {"en": "a typo", "es": "un error de tipeo", "say": "a TAI-pou"},
+      {"en": "an old comment", "es": "un comentario viejo", "say": "an ould KA-ment"},
+      {"en": "a mess", "es": "un desorden", "say": "a mes"},
+      {"en": "an old bug", "es": "un error antiguo", "say": "an ould bag"}
+    ]},
+    {"id": "took", "type": "choice", "ask_es": "¿Cuánto te demoraste en arreglar tu último error?", "options": [
+      {"en": "five minutes", "es": "cinco minutos", "say": "faiv MI-nits"},
+      {"en": "ten minutes", "es": "diez minutos", "say": "ten MI-nits"},
+      {"en": "an hour", "es": "una hora", "say": "an AU-er"},
+      {"en": "two hours", "es": "dos horas", "say": "tu AU-ers"},
+      {"en": "a day", "es": "un día", "say": "a dei"},
+      {"en": "two days", "es": "dos días", "say": "tu deis"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I found {found} in my code.", "es": "Encontré {found} en mi código.", "say": "ai faund {found} in mai koud"},
+    {"id": "p2", "en": "First, I ran my code.", "es": "Primero corrí mi código.", "say": "ferst ai ran mai koud"},
+    {"id": "p3", "en": "Then I saw the error.", "es": "Después vi el error.", "say": "den ai so de E-ror"},
+    {"id": "p4", "en": "After that, I fixed it in {took}.", "es": "Después de eso lo arreglé en {took}.", "say": "AF-ter dat ai fikst it in {took}"},
+    {"id": "p5", "en": "How long did it take?", "es": "¿Cuánto te demoraste?", "say": "jau long did it teik", "reply": {"en": "About two hours.", "es": "Unas dos horas.", "say": "a-BAUT tu AU-ers"}}
+  ],
+  "words": [
+    {"en": "found", "es": "encontré", "say": "faund", "note_es": "Es el pasado de find."},
+    {"en": "ran", "es": "corrí, ejecuté", "say": "ran", "note_es": "Es el pasado de run."},
+    {"en": "saw", "es": "vi", "say": "so", "note_es": "Es el pasado de see."},
+    {"en": "error", "es": "error", "say": "E-ror"},
+    {"en": "After that", "es": "después de eso", "say": "AF-ter dat"},
+    {"en": "How long", "es": "cuánto tiempo", "say": "jau long"}
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Algunas acciones cambian enteras",
+    "scene_es": "Cuentas cómo arreglaste un error.",
+    "phrases": ["p2", "p3"],
+    "focus": ["ran", "saw"],
+    "show": {"kind": "missing", "options": ["ran", "run"]},
+    "text_es": "Algunas acciones no llevan «ed» en pasado: cambian enteras. «Run» pasa a «ran».",
+    "why_es": "Fix pasa a fixed, con ed. Pero otras cambian enteras y se aprenden como palabras nuevas: run, ran; see, saw; find, found. No hay regla: se van juntando de a poco."
+  },
+  "hunt": [
+    {"en": "found", "es": "encontré, encontrado", "say": "faund"},
+    {"en": "saw", "es": "vi", "say": "so"},
+    {"en": "root cause", "es": "la causa de fondo", "say": "rut kos", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "saw", "options": ["saw", "long", "code"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did you find?", "es": "¿Qué encontraste?", "say": "uat did iu faind", "answer": "p1", "keywords": ["found"]},
+    {"id": "q2", "en": "What did you do first?", "es": "¿Qué hiciste primero?", "say": "uat did iu du ferst", "answer": "p2", "keywords": ["first", "ran"]},
+    {"id": "q3", "en": "How long did it take?", "es": "¿Cuánto te demoraste?", "say": "jau long did it teik", "answer": "p4", "keywords": ["fixed"]}
+  ],
+  "review": [
+    {"lesson": "programming-9", "phrase": "p2"},
+    {"lesson": "programming-35", "phrase": "p3"}
+  ]
+}

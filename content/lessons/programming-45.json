@@ -1,0 +1,76 @@
+{
+  "format": 2,
+  "id": "programming-45",
+  "topic": "programming",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Hagámoslo",
+  "goal_es": "Vas a poder proponer ver algo en conjunto, ofrecerte a hacer algo, invitar a alguien y quedar en hablar después.",
+  "slots": [
+    {"id": "offer", "type": "choice", "ask_es": "¿Qué te ofreces a hacer más seguido?", "options": [
+      {"en": "fix it", "es": "lo arreglo", "say": "fiks it"},
+      {"en": "test it", "es": "lo pruebo", "say": "test it"},
+      {"en": "do it", "es": "lo hago", "say": "du it"},
+      {"en": "review your code", "es": "reviso tu código", "say": "ri-VIU ior koud"},
+      {"en": "write the tests", "es": "escribo las pruebas", "say": "rait de tests"},
+      {"en": "ask the team", "es": "le pregunto al equipo", "say": "ask de tiim"}
+    ]},
+    {"id": "inv", "type": "choice", "ask_es": "¿A qué invitas a alguien del equipo o del curso?", "options": [
+      {"en": "work together", "es": "trabajar en conjunto", "say": "uerk tu-GUE-der"},
+      {"en": "study together", "es": "estudiar en conjunto", "say": "STA-di tu-GUE-der"},
+      {"en": "take a break", "es": "tomar un descanso", "say": "teik a breik"},
+      {"en": "have a coffee", "es": "tomar un café", "say": "jav a KO-fi"},
+      {"en": "have lunch", "es": "almorzar", "say": "jav lanch"},
+      {"en": "have a call", "es": "hacer una llamada", "say": "jav a kol"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Let's look at it together.", "es": "Veámoslo en conjunto.", "say": "lets luk at it tu-GUE-der"},
+    {"id": "p2", "en": "I'll {offer}.", "es": "Yo {offer}.", "say": "ail {offer}"},
+    {"id": "p3", "en": "Do you want to {inv}?", "es": "¿Quieres {inv}?", "say": "du iu uant tu {inv}", "reply": {"en": "Sure. Let's do it.", "es": "Claro. Hagámoslo.", "say": "shur lets du it"}},
+    {"id": "p4", "en": "Sure. I'll send you the link.", "es": "Claro. Te mando el enlace.", "say": "shur ail send iu de link"},
+    {"id": "p5", "en": "Let's talk after the meeting.", "es": "Hablemos después de la reunión.", "say": "lets tok AF-ter de MII-ting"}
+  ],
+  "words": [
+    {"en": "Let's", "es": "hagamos… (propone hacer algo)", "say": "lets"},
+    {"en": "look", "es": "mirar", "say": "luk"},
+    {"en": "together", "es": "en conjunto, juntos", "say": "tu-GUE-der"},
+    {"en": "I'll", "es": "yo lo hago (ofrecerse)", "say": "ail", "note_es": "Sirve para ofrecerte a hacer algo en el momento."},
+    {"en": "send", "es": "mandar", "say": "send"},
+    {"en": "the link", "es": "el enlace", "say": "de link"},
+    {"en": "talk", "es": "hablar", "say": "tok"}
+  ],
+  "tip": {
+    "id": "lets",
+    "title_es": "Para proponer, Let's",
+    "scene_es": "Alguien te muestra un error que no entiende.",
+    "phrases": ["p1"],
+    "focus": ["Let's"],
+    "show": {"kind": "missing", "options": ["Let's", "I'm"]},
+    "text_es": "Para proponer hacer algo con otra persona: «Let's» y la acción.",
+    "why_es": "«Let's look at it» es «veámoslo». Let's siempre incluye a la otra persona: es una invitación, no una orden. Después va la acción directa: look, talk, try."
+  },
+  "hunt": [
+    {"en": "together", "es": "en conjunto, juntos", "say": "tu-GUE-der"},
+    {"en": "link", "es": "enlace", "say": "link"},
+    {"en": "pair programming", "es": "programar de a dos", "say": "per PROU-gra-ming", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "send", "options": ["send", "talk", "look"]},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Can we look at my code?", "es": "¿Podemos ver mi código?", "say": "kan ui luk at mai koud", "answer": "p1", "keywords": ["together"]},
+    {"id": "q2", "en": "Who can fix it?", "es": "¿Quién lo puede arreglar?", "say": "ju kan fiks it", "answer": "p2", "keywords": ["i'll"]},
+    {"id": "q3", "en": "Can you send me the link?", "es": "¿Me puedes mandar el enlace?", "say": "kan iu send mi de link", "answer": "p4", "keywords": ["send", "link"]}
+  ],
+  "review": [
+    {"lesson": "programming-43", "phrase": "p3"},
+    {"lesson": "programming-33", "phrase": "p2"}
+  ]
+}

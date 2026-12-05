@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "programming-43",
+  "topic": "programming",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que pienso",
+  "goal_es": "Vas a poder dar tu opinión en una revisión, decir que no estás de acuerdo o que no estás [seguro/a], y proponer algo.",
+  "slots": [
+    {"id": "op", "type": "choice", "ask_es": "En una revisión de código, ¿qué dices más?", "options": [
+      {"en": "a good idea", "es": "es una buena idea", "say": "a gud ai-DII-a"},
+      {"en": "very clean", "es": "está muy limpio", "say": "VE-ri kliin"},
+      {"en": "very good", "es": "está muy bueno", "say": "VE-ri gud"},
+      {"en": "almost ready", "es": "está casi listo", "say": "OL-moust RE-di"},
+      {"en": "too long", "es": "es demasiado largo", "say": "tu long"},
+      {"en": "too slow", "es": "es demasiado lento", "say": "tu slou"}
+    ]},
+    {"id": "maybe", "type": "choice", "ask_es": "Cuando algo no funciona, ¿qué propones?", "options": [
+      {"en": "test it again", "es": "probarlo de nuevo", "say": "test it a-GUEN"},
+      {"en": "ask the team", "es": "preguntarle al equipo", "say": "ask de tiim"},
+      {"en": "try another way", "es": "probar de otra forma", "say": "trai a-NA-der uei"},
+      {"en": "start again", "es": "empezar de nuevo", "say": "start a-GUEN"},
+      {"en": "take a break", "es": "tomar un descanso", "say": "teik a breik"},
+      {"en": "read the docs", "es": "leer la documentación", "say": "riid de daks"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I think it's {op}.", "es": "Creo que {op}.", "say": "ai zink its {op}"},
+    {"id": "p2", "en": "I don't think so. It's not ready.", "es": "Creo que no. No está listo.", "say": "ai dount zink sou its nat RE-di"},
+    {"id": "p3", "en": "Maybe we can {maybe}.", "es": "Quizás podemos {maybe}.", "say": "MEI-bi ui kan {maybe}"},
+    {"id": "p4", "en": "Do you think it's a good idea?", "es": "¿Crees que es una buena idea?", "say": "du iu zink its a gud ai-DII-a", "reply": {"en": "Yes, I think so.", "es": "Sí, creo que sí.", "say": "ies ai zink sou"}},
+    {"id": "p5", "en": "I'm not sure about that.", "es": "No estoy [seguro/a] de eso.", "say": "aim nat shur a-BAUT dat"}
+  ],
+  "words": [
+    {"en": "ready", "es": "listo, lista", "say": "RE-di"},
+    {"en": "Maybe", "es": "quizás, a lo mejor", "say": "MEI-bi"},
+    {"en": "idea", "es": "idea", "say": "ai-DII-a"},
+    {"en": "sure", "es": "[seguro/a]", "say": "shur", "note_es": "Sola, como respuesta, es «claro»."}
+  ],
+  "tip": {
+    "id": "dont-think-so",
+    "title_es": "«Creo que no»: I don't think so",
+    "scene_es": "En una revisión alguien dice que el código ya está listo, y tú no lo ves así.",
+    "phrases": ["p2"],
+    "focus": ["so"],
+    "show": {"kind": "missing", "options": ["so", "no"]},
+    "text_es": "«Creo que no» se dice «I don't think so». El «no» ya va adelante, en «don't».",
+    "why_es": "En español el no va al final: «Creo que no». En inglés va adelante, dentro de don't, y la frase cierra con so: «I don't think so». Para decir que sí: «I think so»."
+  },
+  "listen": {
+    "title_es": "Dos personas opinan de un código",
+    "lines": [
+      {"who": "a", "en": "What do you think about my code?", "es": "¿Qué opinas de mi código?", "say": "uat du iu zink a-BAUT mai koud"},
+      {"who": "b", "en": "I think it's very good.", "es": "Creo que está muy bueno.", "say": "ai zink its VE-ri gud"},
+      {"who": "a", "en": "Really? I think it's too long.", "es": "¿En serio? Yo creo que es demasiado largo.", "say": "RII-li ai zink its tu long"},
+      {"who": "b", "en": "I don't think so. It's ready.", "es": "Creo que no. Está listo.", "say": "ai dount zink sou its RE-di"}
+    ],
+    "about_es": ["De si un código está bueno", "De una videollamada", "De las vacaciones"]
+  },
+  "hunt": [
+    {"en": "maybe", "es": "quizás", "say": "MEI-bi"},
+    {"en": "ready", "es": "listo", "say": "RE-di"},
+    {"en": "makes sense", "es": "tiene sentido", "say": "meiks sens", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "Maybe", "options": ["Maybe", "sure", "ready"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you think?", "es": "¿Qué opinas?", "say": "uat du iu zink", "answer": "p1", "keywords": ["think"]},
+    {"id": "q2", "en": "Is it ready?", "es": "¿Está listo?", "say": "is it RE-di", "answer": "p2", "keywords": ["don't", "think"]},
+    {"id": "q3", "en": "What can we do?", "es": "¿Qué podemos hacer?", "say": "uat kan ui du", "answer": "p3", "keywords": ["maybe"]}
+  ],
+  "review": [
+    {"lesson": "programming-41", "phrase": "p2"},
+    {"lesson": "programming-35", "phrase": "p2"}
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "format": 2,
+  "id": "programming-19",
+  "topic": "programming",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuántos años y cuánto cuesta",
+  "goal_es": "Vas a poder decir cuántos años tienen tu computador y tu celular y cuánto cuesta tu internet, y preguntar la edad y el precio de algo.",
+  "slots": [
+    {"id": "cage", "type": "choice", "ask_es": "¿Cuántos años tiene el computador que usas?", "options": [
+      {"en": "new", "es": "es nuevo", "say": "nu"},
+      {"en": "one year old", "es": "tiene un año", "say": "uan yir ould"},
+      {"en": "two years old", "es": "tiene dos años", "say": "tu yirs ould"},
+      {"en": "three years old", "es": "tiene tres años", "say": "zrii yirs ould"},
+      {"en": "five years old", "es": "tiene cinco años", "say": "faiv yirs ould"},
+      {"en": "eight years old", "es": "tiene ocho años", "say": "eit yirs ould"},
+      {"en": "ten years old", "es": "tiene diez años", "say": "ten yirs ould"}
+    ]},
+    {"id": "page", "type": "choice", "ask_es": "¿Y cuántos años tiene tu celular?", "options": [
+      {"en": "new", "es": "es nuevo", "say": "nu"},
+      {"en": "one year old", "es": "tiene un año", "say": "uan yir ould"},
+      {"en": "two years old", "es": "tiene dos años", "say": "tu yirs ould"},
+      {"en": "three years old", "es": "tiene tres años", "say": "zrii yirs ould"},
+      {"en": "four years old", "es": "tiene cuatro años", "say": "for yirs ould"},
+      {"en": "five years old", "es": "tiene cinco años", "say": "faiv yirs ould"},
+      {"en": "very old", "es": "es muy viejo", "say": "VE-ri ould"}
+    ]},
+    {"id": "price", "type": "choice", "ask_es": "¿Cuánto cuesta al mes el internet que usas?", "options": [
+      {"en": "ten thousand", "es": "diez mil", "say": "ten ZAU-sand"},
+      {"en": "fifteen thousand", "es": "quince mil", "say": "fif-TIIN ZAU-sand"},
+      {"en": "twenty thousand", "es": "veinte mil", "say": "TUEN-ti ZAU-sand"},
+      {"en": "thirty thousand", "es": "treinta mil", "say": "ZER-ti ZAU-sand"},
+      {"en": "forty thousand", "es": "cuarenta mil", "say": "FOR-ti ZAU-sand"},
+      {"en": "fifty thousand", "es": "cincuenta mil", "say": "FIF-ti ZAU-sand"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "How old is your computer?", "es": "¿Cuántos años tiene tu computador?", "say": "jau ould is ior kom-PIU-ter", "reply": {"en": "It's three years old.", "es": "Tiene tres años.", "say": "its zrii yirs ould"}},
+    {"id": "p2", "en": "My computer is {cage}.", "es": "Mi computador {cage}.", "say": "mai kom-PIU-ter is {cage}"},
+    {"id": "p3", "en": "My internet is {price} pesos a month.", "es": "Mi internet cuesta {price} pesos al mes.", "say": "mai IN-ter-net is {price} PEI-sous a manz"},
+    {"id": "p4", "en": "How much is it a month?", "es": "¿Cuánto cuesta al mes?", "say": "jau mach is it a manz", "reply": {"en": "It's ten dollars a month.", "es": "Son diez dólares al mes.", "say": "its ten DA-lars a manz"}},
+    {"id": "p5", "en": "My phone is {page}.", "es": "Mi celular {page}.", "say": "mai foun is {page}"}
+  ],
+  "words": [
+    {"en": "How old", "es": "cuántos años (tiene)", "say": "jau ould"},
+    {"en": "computer", "es": "computador", "say": "kom-PIU-ter"},
+    {"en": "internet", "es": "internet", "say": "IN-ter-net"},
+    {"en": "pesos", "es": "pesos", "say": "PEI-sous"},
+    {"en": "a month", "es": "al mes", "say": "a manz"},
+    {"en": "How much", "es": "cuánto (cuesta)", "say": "jau mach"},
+    {"en": "phone", "es": "celular, teléfono", "say": "foun"}
+  ],
+  "tip": {
+    "id": "age-is",
+    "title_es": "Los años se dicen con is",
+    "scene_es": "Alguien mira tu computador y te pregunta cuántos años tiene.",
+    "phrases": ["p2"],
+    "focus": ["is"],
+    "show": {"kind": "missing", "options": ["is", "have"]},
+    "text_es": "En español el computador «tiene» tres años. En inglés «is»: «is three years old».",
+    "why_es": "En español la edad se tiene. En inglés se es: «My computer is three years old», «My phone is two years old». Sirve igual para personas y para cosas."
+  },
+  "hunt": [
+    {"en": "computer", "es": "computador", "say": "kom-PIU-ter"},
+    {"en": "a month", "es": "al mes", "say": "a manz"},
+    {"en": "free trial", "es": "prueba gratis", "say": "fri TRAI-al", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "pesos", "options": ["pesos", "month", "computer"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How old is your computer?", "es": "¿Cuántos años tiene tu computador?", "say": "jau ould is ior kom-PIU-ter", "answer": "p2", "keywords": ["computer"]},
+    {"id": "q2", "en": "How much is your internet?", "es": "¿Cuánto cuesta tu internet?", "say": "jau mach is ior IN-ter-net", "answer": "p3", "keywords": ["pesos", "month"]},
+    {"id": "q3", "en": "How old is your phone?", "es": "¿Cuántos años tiene tu celular?", "say": "jau ould is ior foun", "answer": "p5", "keywords": ["phone"]}
+  ],
+  "review": [
+    {"lesson": "programming-17", "phrase": "p2"},
+    {"lesson": "programming-8", "phrase": "p3"}
+  ]
+}

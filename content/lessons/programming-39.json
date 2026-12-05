@@ -1,0 +1,95 @@
+{
+  "format": 2,
+  "id": "programming-39",
+  "topic": "programming",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que me mandó y me contó",
+  "goal_es": "Vas a poder contar qué te mandó y de qué te habló esa persona que programa, cuándo hablaron, y preguntar si alguien vio tu mensaje.",
+  "slots": [
+    {"id": "mate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien que conoces que también programa?", "placeholder_es": "Solo su nombre, por ejemplo: Dani", "max": 15},
+    {"id": "msent", "type": "choice", "ask_es": "¿Qué te mandó esa persona la última vez?", "options": [
+      {"en": "a link", "es": "un enlace", "say": "a link"},
+      {"en": "a video", "es": "un video", "say": "a VI-di-ou"},
+      {"en": "a message", "es": "un mensaje", "say": "a ME-sich"},
+      {"en": "an email", "es": "un correo", "say": "an II-meil"},
+      {"en": "a tutorial", "es": "un tutorial", "say": "a tu-TO-ri-al"},
+      {"en": "a meme", "es": "un meme", "say": "a miim"},
+      {"en": "a photo", "es": "una foto", "say": "a FOU-tou"}
+    ]},
+    {"id": "mtold", "type": "choice", "ask_es": "¿De qué te habló?", "options": [
+      {"en": "a new tool", "es": "una herramienta nueva", "say": "a nu tul"},
+      {"en": "a course", "es": "un curso", "say": "a kors"},
+      {"en": "a job", "es": "un trabajo", "say": "a yab"},
+      {"en": "a book", "es": "un libro", "say": "a buk"},
+      {"en": "a bug", "es": "un error", "say": "a bag"},
+      {"en": "a game", "es": "un juego", "say": "a gueim"},
+      {"en": "a trip", "es": "un viaje", "say": "a trip"}
+    ]},
+    {"id": "mwhen", "type": "choice", "ask_es": "¿Cuándo hablaste con esa persona?", "options": [
+      {"en": "today", "es": "hoy", "say": "tu-DEI"},
+      {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+      {"en": "two days ago", "es": "hace dos días", "say": "tu deis a-GOU"},
+      {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
+      {"en": "a month ago", "es": "hace un mes", "say": "a manz a-GOU"},
+      {"en": "last year", "es": "el año pasado", "say": "last yir"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{mate} sent me {msent}.", "es": "{mate} me mandó {msent}.", "say": "{mate} sent mi {msent}"},
+    {"id": "p2", "en": "{he} told me about {mtold}.", "es": "Me habló de {mtold}.", "say": "{he} tould mi a-BAUT {mtold}"},
+    {"id": "p3", "en": "I talked to {mate} {mwhen}.", "es": "Hablé con {mate} {mwhen}.", "say": "ai tokt tu {mate} {mwhen}"},
+    {"id": "p4", "en": "Did you see my message?", "es": "¿Viste mi mensaje?", "say": "did iu sii mai ME-sich", "reply": {"en": "Yes, I did. Sorry, I forgot.", "es": "Sí. Perdón, se me olvidó.", "say": "ies ai did SA-ri ai for-GAT"}},
+    {"id": "p5", "en": "I said thank you.", "es": "Le di las gracias.", "say": "ai sed zank iu"}
+  ],
+  "words": [
+    {"en": "sent", "es": "mandó, mandé", "say": "sent", "note_es": "Es el pasado de send."},
+    {"en": "told", "es": "contó, dijo", "say": "tould", "note_es": "Es el pasado de tell."},
+    {"en": "talked", "es": "hablé", "say": "tokt"},
+    {"en": "message", "es": "mensaje", "say": "ME-sich"},
+    {"en": "said", "es": "dije, dijo", "say": "sed", "note_es": "Es el pasado de say."}
+  ],
+  "tip": {
+    "id": "people-past",
+    "title_es": "En pasado no hay s",
+    "scene_es": "Cuentas qué te mandó esa persona.",
+    "phrases": ["p1"],
+    "focus": ["sent"],
+    "show": {"kind": "missing", "options": ["sent", "send"]},
+    "text_es": "En pasado la acción es igual para todos: «I sent», «Dani sent». Sin s al final.",
+    "why_es": "En presente la acción de otra persona lleva s: «Dani sends». En pasado no: la misma palabra sirve para ti y para los demás. «I sent a link», «Dani sent a link»."
+  },
+  "listen": {
+    "title_es": "Dos personas hablan de un mensaje",
+    "lines": [
+      {"who": "a", "en": "Did you see my message?", "es": "¿Viste mi mensaje?", "say": "did iu sii mai ME-sich"},
+      {"who": "b", "en": "Yes, I did. I saw it yesterday.", "es": "Sí. Lo vi ayer.", "say": "ies ai did ai so it IES-ter-dei"},
+      {"who": "a", "en": "I sent you a link too.", "es": "También te mandé un enlace.", "say": "ai sent iu a link tu"},
+      {"who": "b", "en": "Sorry. I didn't see the link.", "es": "Perdón. No vi el enlace.", "say": "SA-ri ai DI-dent sii de link"}
+    ],
+    "about_es": ["De un mensaje y un enlace", "De una reunión", "De un computador nuevo"]
+  },
+  "hunt": [
+    {"en": "sent", "es": "mandó, mandé", "say": "sent"},
+    {"en": "message", "es": "mensaje", "say": "ME-sich"},
+    {"en": "long story short", "es": "en resumen", "say": "long STO-ri short", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "message", "options": ["message", "thank", "about"]},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "sent", "options": ["sent", "told", "said"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did {mate} send you?", "es": "¿Qué te mandó {mate}?", "say": "uat did {mate} send iu", "answer": "p1", "keywords": ["sent"]},
+    {"id": "q2", "en": "What did {mate} tell you?", "es": "¿Qué te contó {mate}?", "say": "uat did {mate} tel iu", "answer": "p2", "keywords": ["told"]},
+    {"id": "q3", "en": "When did you talk to {mate}?", "es": "¿Cuándo hablaste con {mate}?", "say": "uen did iu tok tu {mate}", "answer": "p3", "keywords": ["talked"]}
+  ],
+  "review": [
+    {"lesson": "programming-37", "phrase": "p1"},
+    {"lesson": "programming-21", "phrase": "p1"}
+  ]
+}

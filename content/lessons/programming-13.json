@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "id": "programming-13",
+  "topic": "programming",
+  "lesson": 13,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Y tú?",
+  "goal_es": "Vas a poder responder que sí o que no cuando te preguntan si programas, devolver la pregunta y reaccionar a lo que te cuentan.",
+  "slots": [
+    {"id": "tech", "name_of": "brand", "type": "choice", "ask_es": "¿Con qué tecnología trabajas más?", "other": true, "options": [
+      {"en": "JavaScript", "es": "JavaScript", "say": "YA-va-skript"},
+      {"en": "Python", "es": "Python", "say": "PAI-zan"},
+      {"en": "Java", "es": "Java", "say": "YA-va"},
+      {"en": "C Sharp", "es": "C Sharp", "say": "sii sharp"},
+      {"en": "PHP", "es": "PHP", "say": "pi-eich-PI"},
+      {"en": "SQL", "es": "SQL", "say": "es-kiu-EL"},
+      {"en": "Linux", "es": "Linux", "say": "LI-naks"},
+      {"en": "AWS", "es": "AWS", "say": "ei-da-bol-iu-ES"}
+    ]},
+    {"id": "nocode", "type": "choice", "ask_es": "¿Cuándo no programas?", "options": [
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "on vacation", "es": "en vacaciones", "say": "on vei-KEI-shon"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+    ]},
+    {"id": "newtech", "name_of": "brand", "type": "choice", "ask_es": "¿Qué quieres aprender?", "other": true, "options": [
+      {"en": "Python", "es": "Python", "say": "PAI-zan"},
+      {"en": "JavaScript", "es": "JavaScript", "say": "YA-va-skript"},
+      {"en": "TypeScript", "es": "TypeScript", "say": "TAIP-skript"},
+      {"en": "React", "es": "React", "say": "ri-AKT"},
+      {"en": "Go", "es": "Go", "say": "gou"},
+      {"en": "Rust", "es": "Rust", "say": "rast"},
+      {"en": "Kotlin", "es": "Kotlin", "say": "KAT-lin"},
+      {"en": "AWS", "es": "AWS", "say": "ei-da-bol-iu-ES"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Yes, I do. I use {tech}.", "es": "Sí. Uso {tech}.", "say": "ies ai du ai ius {tech}"},
+    {"id": "p2", "en": "And you? Do you code too?", "es": "¿Y tú? ¿También programas?", "say": "and iu du iu koud tu", "reply": {"en": "No, I don't. I'm a designer.", "es": "No. Soy diseñadora.", "say": "nou ai dount aim a di-SAI-ner"}},
+    {"id": "p3", "en": "No, I don't. I don't code {nocode}.", "es": "No. No programo {nocode}.", "say": "nou ai dount ai dount koud {nocode}"},
+    {"id": "p4", "en": "Really? Me too.", "es": "¿En serio? Yo también.", "say": "RII-li mi tu"},
+    {"id": "p5", "en": "I don't know {newtech}.", "es": "No conozco {newtech}.", "say": "ai dount nou {newtech}"}
+  ],
+  "words": [
+    {"en": "Yes, I do", "es": "sí", "say": "ies ai du", "note_es": "Se repite el do de la pregunta. No basta con yes."},
+    {"en": "No", "es": "no", "say": "nou"},
+    {"en": "And you", "es": "¿y tú?", "say": "and iu"},
+    {"en": "too", "es": "también", "say": "tu", "note_es": "Va al final de la frase."},
+    {"en": "Me too", "es": "yo también", "say": "mi tu"},
+    {"en": "know", "es": "conocer, saber", "say": "nou"}
+  ],
+  "tip": {
+    "id": "short-answers",
+    "title_es": "Para decir que sí, se repite el do",
+    "scene_es": "Te preguntan si programas.",
+    "phrases": ["p1"],
+    "focus": ["do"],
+    "show": {"kind": "missing", "options": ["do", "use"]},
+    "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».",
+    "why_es": "En inglés la pregunta empieza con Do: «Do you code?». Para responder se repite el do: «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?»."
+  },
+  "hunt": [
+    {"en": "too", "es": "también", "say": "tu"},
+    {"en": "know", "es": "conocer, saber", "say": "nou"},
+    {"en": "how about you", "es": "¿y tú?", "say": "jau a-BAUT iu", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "know", "options": ["know", "code", "use"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you code?", "es": "¿Programas?", "say": "du iu koud", "answer": "p1", "keywords": ["yes"]},
+    {"id": "q2", "en": "Do you code {nocode}?", "es": "¿Programas {nocode}?", "say": "du iu koud {nocode}", "answer": "p3", "keywords": ["don't"]},
+    {"id": "q3", "en": "Do you know {newtech}?", "es": "¿Conoces {newtech}?", "say": "du iu nou {newtech}", "answer": "p5", "keywords": ["know"]}
+  ],
+  "review": [
+    {"lesson": "programming-3", "phrase": "p1"},
+    {"lesson": "programming-11", "phrase": "p3"}
+  ]
+}

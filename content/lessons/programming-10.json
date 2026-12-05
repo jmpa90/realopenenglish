@@ -1,0 +1,78 @@
+{
+  "format": 2,
+  "id": "programming-10",
+  "topic": "programming",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Lo probaste?",
+  "goal_es": "Vas a poder decir qué no terminaste, que no tuviste tiempo y qué no entendiste, y preguntarle a otra persona si lo probó y qué hizo ayer.",
+  "slots": [
+    {"id": "unf", "type": "choice", "ask_es": "¿Qué no alcanzaste a terminar?", "options": [
+      {"en": "my task", "es": "lo que me tocaba", "say": "mai task"},
+      {"en": "the feature", "es": "la función", "say": "de FII-cher"},
+      {"en": "my code", "es": "mi código", "say": "mai koud"},
+      {"en": "the tests", "es": "las pruebas", "say": "de tests"},
+      {"en": "the exercise", "es": "el ejercicio", "say": "de EK-ser-sais"},
+      {"en": "my homework", "es": "mi tarea", "say": "mai JOUM-uerk"},
+      {"en": "the course", "es": "el curso", "say": "de kors"},
+      {"en": "the report", "es": "el informe", "say": "de ri-PORT"}
+    ]},
+    {"id": "notund", "type": "choice", "ask_es": "¿Qué no entendiste la última vez?", "options": [
+      {"en": "the error", "es": "el error", "say": "de E-ror"},
+      {"en": "the task", "es": "la tarea", "say": "de task"},
+      {"en": "the question", "es": "la pregunta", "say": "de KUES-chon"},
+      {"en": "the code", "es": "el código", "say": "de koud"},
+      {"en": "the docs", "es": "la documentación", "say": "de daks"},
+      {"en": "the meeting", "es": "la reunión", "say": "de MII-ting"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I didn't finish {unf}.", "es": "No terminé {unf}.", "say": "ai DI-dent FI-nish {unf}"},
+    {"id": "p2", "en": "Did you test it?", "es": "¿Lo probaste?", "say": "did iu test it"},
+    {"id": "p3", "en": "I didn't have time.", "es": "No tuve tiempo.", "say": "ai DI-dent jav taim"},
+    {"id": "p4", "en": "I didn't understand {notund}.", "es": "No entendí {notund}.", "say": "ai DI-dent an-der-STAND {notund}"},
+    {"id": "p5", "en": "What did you do yesterday?", "es": "¿Qué hiciste ayer?", "say": "uat did iu du IES-ter-dei"}
+  ],
+  "words": [
+    {"en": "I didn't", "es": "no (en pasado)", "say": "ai DI-dent", "note_es": "Después va la acción sin cambios: I didn’t finish."},
+    {"en": "finish", "es": "terminar", "say": "FI-nish"},
+    {"en": "Did you", "es": "¿…? (pregunta en pasado, para ti)", "say": "did iu"},
+    {"en": "test", "es": "probar", "say": "test"},
+    {"en": "time", "es": "tiempo", "say": "taim"},
+    {"en": "understand", "es": "entender", "say": "an-der-STAND"}
+  ],
+  "tip": {
+    "id": "did-question",
+    "title_es": "La pregunta en pasado empieza con Did",
+    "scene_es": "Revisas el código de otra persona.",
+    "phrases": ["p2"],
+    "focus": ["Did"],
+    "show": {"kind": "missing", "options": ["Did", "Do"]},
+    "text_es": "Para preguntar por algo que ya pasó, la pregunta empieza con «Did». La acción no cambia: «test».",
+    "why_es": "Con Do you se pregunta por lo de siempre. Con Did you se pregunta por lo que ya pasó. Did lleva el pasado, así que la acción queda en su forma simple: test, no tested."
+  },
+  "hunt": [
+    {"en": "finish", "es": "terminar", "say": "FI-nish"},
+    {"en": "understand", "es": "entender", "say": "an-der-STAND"},
+    {"en": "almost done", "es": "casi listo", "say": "OL-moust dan", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "time", "options": ["time", "test", "finish"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "finish", "options": ["finish", "understand", "have"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Did you finish?", "es": "¿Terminaste?", "say": "did iu FI-nish", "answer": "p1", "keywords": ["didn't", "finish"]},
+    {"id": "q2", "en": "Why didn't you finish?", "es": "¿Por qué no terminaste?", "say": "uai DI-dent iu FI-nish", "answer": "p3", "keywords": ["time"]},
+    {"id": "q3", "en": "Did you understand?", "es": "¿Entendiste?", "say": "did iu an-der-STAND", "answer": "p4", "keywords": ["understand"]}
+  ],
+  "review": [
+    {"lesson": "programming-9", "phrase": "p1"},
+    {"lesson": "programming-9", "phrase": "p2"},
+    {"lesson": "programming-8", "phrase": "p1"}
+  ]
+}
