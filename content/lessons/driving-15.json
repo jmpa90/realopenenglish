@@ -1,0 +1,73 @@
+{
+  "format": 2,
+  "id": "driving-15",
+  "topic": "driving",
+  "lesson": 15,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuando no entiendo",
+  "goal_es": "Vas a poder pedir que te hablen más lento, decir que no entiendes y qué idioma hablas, contar de dónde eres y preguntarle lo mismo a un pasajero.",
+  "slots": [
+    {"id": "lang", "type": "choice", "ask_es": "¿Qué idioma hablas?", "options": [
+      {"en": "Spanish", "es": "español", "say": "SPA-nish"},
+      {"en": "a little English", "es": "un poco de inglés", "say": "a LI-tol IN-glish"},
+      {"en": "only Spanish", "es": "solo español", "say": "OUN-li SPA-nish"}
+    ]},
+    {"id": "origin", "name_of": "place", "type": "choice", "ask_es": "¿De qué país eres?", "other": true, "options": [
+      {"en": "Chile", "es": "Chile", "say": "CHI-li"},
+      {"en": "Venezuela", "es": "Venezuela", "say": "ve-ne-SUEI-la"},
+      {"en": "Colombia", "es": "Colombia", "say": "ko-LAM-bi-a"},
+      {"en": "Argentina", "es": "Argentina", "say": "ar-yen-TII-na"},
+      {"en": "Bolivia", "es": "Bolivia", "say": "bo-LI-vi-a"},
+      {"en": "Ecuador", "es": "Ecuador", "say": "E-kua-dor"},
+      {"en": "Cuba", "es": "Cuba", "say": "KIU-ba"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Sorry? Slowly, please.", "es": "¿Perdón? Más lento, por favor.", "say": "SA-ri SLOU-li pliis"},
+    {"id": "p2", "en": "I don't understand. I speak {lang}.", "es": "No entiendo. Hablo {lang}.", "say": "ai dount an-der-STAND ai spiik {lang}"},
+    {"id": "p3", "en": "I'm from {origin}.", "es": "Soy de {origin}.", "say": "aim from {origin}"},
+    {"id": "p4", "en": "Where are you from?", "es": "¿De dónde eres?", "say": "uer ar iu from", "reply": {"en": "I'm from Canada.", "es": "Soy de Canadá.", "say": "aim from KA-na-da"}},
+    {"id": "p5", "en": "What's your name?", "es": "¿Cómo te llamas?", "say": "uats ior neim", "reply": {"en": "I'm Tom.", "es": "Soy Tom.", "say": "aim tam"}}
+  ],
+  "words": [
+    {"en": "Sorry", "es": "¿perdón?, ¿cómo?", "say": "SA-ri", "note_es": "Dicho con tono de pregunta, pide que repitan."},
+    {"en": "Slowly, please", "es": "más lento, por favor", "say": "SLOU-li pliis"},
+    {"en": "understand", "es": "entender", "say": "an-der-STAND"},
+    {"en": "I speak", "es": "hablo", "say": "ai spiik"},
+    {"en": "What's", "es": "qué es, cuál es", "say": "uats", "note_es": "Es la forma corta de What is."},
+    {"en": "name", "es": "nombre", "say": "neim"}
+  ],
+  "tip": {
+    "id": "repair",
+    "title_es": "Si no entiendes, dos palabras bastan",
+    "scene_es": "Un turista te habla en inglés muy rápido.",
+    "phrases": ["p1"],
+    "focus": ["Sorry", "Slowly"],
+    "show": {"kind": "match", "chunks": [{"es": "¿Perdón?", "en": "Sorry?"}, {"es": "Más lento,", "en": "Slowly,"}, {"es": "por favor.", "en": "please."}]},
+    "text_es": "No hace falta una frase larga. Con dos palabras la otra persona repite más lento.",
+    "why_es": "Cuando no entiendes, no hace falta armar una frase larga ni pedir disculpas. Basta con «Sorry?», con tono de pregunta, y «Slowly, please». Es normal y la otra persona repite más lento."
+  },
+  "hunt": [
+    {"en": "name", "es": "nombre", "say": "neim"},
+    {"en": "slowly", "es": "más lento", "say": "SLOU-li"},
+    {"en": "say that again", "es": "repite eso", "say": "sei dat a-GUEN", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "from", "options": ["from", "name", "speak"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you speak English?", "es": "¿Hablas inglés?", "say": "du iu spiik IN-glish", "answer": "p2", "keywords": ["speak"]},
+    {"id": "q2", "en": "Where are you from?", "es": "¿De dónde eres?", "say": "uer ar iu from", "answer": "p3", "keywords": ["from"]},
+    {"id": "q3", "en": "Is the airport far from here?", "es": "¿El aeropuerto queda lejos de aquí?", "say": "is de ER-port far from jir", "answer": "p1", "keywords": ["slowly"]}
+  ],
+  "review": [
+    {"lesson": "driving-2", "phrase": "p1"},
+    {"lesson": "driving-3", "phrase": "p3"}
+  ]
+}

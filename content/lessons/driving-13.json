@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "driving-13",
+  "topic": "driving",
+  "lesson": 13,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Y tú?",
+  "goal_es": "Vas a poder responder que sí o que no cuando te preguntan por tu trabajo, devolver la pregunta y reaccionar a lo que te cuentan.",
+  "slots": [
+    {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu trabajo hoy?", "options": [
+      {"en": "a driver", "es": "[conductor/a]", "say": "a DRAI-ver"},
+      {"en": "a truck driver", "es": "[camionero/a]", "say": "a trak DRAI-ver"},
+      {"en": "a bus driver", "es": "[conductor/a] de bus", "say": "a bas DRAI-ver"},
+      {"en": "a taxi driver", "es": "taxista", "say": "a TAK-si DRAI-ver"},
+      {"en": "a rideshare driver", "es": "[conductor/a] de aplicación", "say": "a RAID-sher DRAI-ver"},
+      {"en": "a delivery driver", "es": "[repartidor/a]", "say": "a di-LI-ve-ri DRAI-ver"},
+      {"en": "a courier", "es": "[mensajero/a]", "say": "a KU-ri-er"}
+    ]},
+    {"id": "off", "type": "choice", "ask_es": "¿Cuándo no trabajas?", "options": [
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "on holidays", "es": "los feriados", "say": "on JA-li-deis"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+    ]},
+    {"id": "people", "type": "choice", "ask_es": "¿Con quién hablas más en tu trabajo?", "options": [
+      {"en": "passengers", "es": "pasajeros", "say": "PA-sen-yers"},
+      {"en": "customers", "es": "clientes", "say": "KAS-to-mers"},
+      {"en": "tourists", "es": "turistas", "say": "TU-rists"},
+      {"en": "other drivers", "es": "otros conductores", "say": "A-der DRAI-vers"},
+      {"en": "my coworkers", "es": "mis compañeros", "say": "mai KOU-uer-kers"},
+      {"en": "my boss", "es": "mi jefatura", "say": "mai bos"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Yes, I do. I'm {role}.", "es": "Sí. Soy {role}.", "say": "ies ai du aim {role}"},
+    {"id": "p2", "en": "And you? What do you do?", "es": "¿Y tú? ¿A qué te dedicas?", "say": "and iu uat du iu du", "reply": {"en": "I'm a teacher.", "es": "Soy profesora.", "say": "aim a TII-cher"}},
+    {"id": "p3", "en": "I talk to {people} every day.", "es": "Todos los días hablo con {people}.", "say": "ai tok tu {people} EV-ri dei"},
+    {"id": "p4", "en": "No, I don't. I don't work {off}.", "es": "No. No trabajo {off}.", "say": "nou ai dount ai dount uerk {off}"},
+    {"id": "p5", "en": "Really? That's nice.", "es": "¿En serio? Qué bueno.", "say": "RII-li dats nais"}
+  ],
+  "words": [
+    {"en": "Yes, I do", "es": "sí", "say": "ies ai du", "note_es": "Se repite el do de la pregunta. No basta con yes."},
+    {"en": "No", "es": "no", "say": "nou"},
+    {"en": "talk to", "es": "hablar con", "say": "tok tu"},
+    {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+    {"en": "That's nice", "es": "qué bueno, qué lindo", "say": "dats nais"}
+  ],
+  "tip": {
+    "id": "short-answers",
+    "title_es": "Para decir que sí, se repite el do",
+    "scene_es": "Un pasajero te pregunta si trabajas en la calle.",
+    "phrases": ["p1"],
+    "focus": ["do"],
+    "show": {"kind": "missing", "options": ["do", "work"]},
+    "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».",
+    "why_es": "En inglés la pregunta empieza con Do: «Do you work on the road?». Para responder no basta con yes: se repite el do, «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?»."
+  },
+  "hunt": [
+    {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+    {"en": "talk", "es": "hablar", "say": "tok"},
+    {"en": "how about you", "es": "¿y tú?", "say": "jau a-BAUT iu", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "talk", "options": ["talk", "work", "do"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you work on the road?", "es": "¿Trabajas en la calle?", "say": "du iu uerk on de roud", "answer": "p1", "keywords": ["yes"]},
+    {"id": "q2", "en": "Who do you talk to every day?", "es": "¿Con quién hablas todos los días?", "say": "ju du iu tok tu EV-ri dei", "answer": "p3", "keywords": ["talk"]},
+    {"id": "q3", "en": "Do you work {off}?", "es": "¿Trabajas {off}?", "say": "du iu uerk {off}", "answer": "p4", "keywords": ["don't"]}
+  ],
+  "review": [
+    {"lesson": "driving-1", "phrase": "p1"},
+    {"lesson": "driving-3", "phrase": "p1"}
+  ]
+}
