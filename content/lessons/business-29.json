@@ -1,0 +1,76 @@
+{
+  "format": 2,
+  "id": "business-29",
+  "topic": "business",
+  "lesson": 29,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Ahora mismo estoy trabajando",
+  "goal_es": "Vas a poder decir qué estás haciendo ahora, avisar que no puedes hablar y preguntar si puedes llamar más tarde.",
+  "slots": [
+    {"id": "doingnow", "type": "choice", "ask_es": "¿Qué estás haciendo ahora en tu negocio o tu idea?", "options": [
+      {"en": "talking to customers", "es": "atendiendo clientes", "say": "TO-king tu KAS-to-mers"},
+      {"en": "making food", "es": "preparando comida", "say": "MEI-king fud"},
+      {"en": "packing orders", "es": "armando pedidos", "say": "PA-king OR-ders"},
+      {"en": "answering messages", "es": "respondiendo mensajes", "say": "AN-se-ring ME-si-yis"},
+      {"en": "doing the numbers", "es": "sacando las cuentas", "say": "DU-ing de NAM-bers"},
+      {"en": "planning my week", "es": "planificando mi semana", "say": "PLA-ning mai uiik"},
+      {"en": "waiting for customers", "es": "esperando clientes", "say": "UEI-ting for KAS-to-mers"},
+      {"en": "studying", "es": "estudiando", "say": "STA-di-ing"}
+    ]},
+    {"id": "calllater", "type": "choice", "ask_es": "¿Cuándo puedes llamar de vuelta?", "options": [
+      {"en": "later", "es": "más tarde", "say": "LEI-ter"},
+      {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+      {"en": "this afternoon", "es": "esta tarde", "say": "dis af-ter-NUN"},
+      {"en": "tonight", "es": "esta noche", "say": "tu-NAIT"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm working right now.", "es": "Estoy trabajando ahora mismo.", "say": "aim UER-king rait nau"},
+    {"id": "p2", "en": "I'm {doingnow}.", "es": "Estoy {doingnow}.", "say": "aim {doingnow}"},
+    {"id": "p3", "en": "Sorry, I can't talk now.", "es": "Perdón, ahora no puedo hablar.", "say": "SA-ri ai kant tok nau"},
+    {"id": "p4", "en": "What are you doing?", "es": "¿Qué estás haciendo?", "say": "uat ar iu DU-ing", "reply": {"en": "I'm working on my website.", "es": "Estoy trabajando en mi página web.", "say": "aim UER-king on mai UEB-sait"}},
+    {"id": "p5", "en": "Can I call you {calllater}?", "es": "¿Te puedo llamar {calllater}?", "say": "kan ai kol iu {calllater}", "reply": {"en": "Sure. Call me at five.", "es": "Claro. Llámame a las cinco.", "say": "shur kol mi at faiv"}}
+  ],
+  "words": [
+    {"en": "working", "es": "trabajando", "say": "UER-king"},
+    {"en": "right now", "es": "ahora mismo", "say": "rait nau"},
+    {"en": "I can't", "es": "no puedo", "say": "ai kant"},
+    {"en": "now", "es": "ahora", "say": "nau"},
+    {"en": "doing", "es": "haciendo", "say": "DU-ing"}
+  ],
+  "tip": {
+    "id": "im-ing",
+    "title_es": "Lo que haces ahora: I'm y la acción con ing",
+    "scene_es": "Te llaman mientras trabajas.",
+    "phrases": ["p1"],
+    "focus": ["working"],
+    "show": {"kind": "missing", "options": ["working", "work"]},
+    "text_es": "«I work» es lo de siempre. Para lo que haces ahora: «I'm working», con «ing».",
+    "why_es": "En español decimos «estoy trabajando». En inglés es igual de fácil: I'm y la acción terminada en ing: «I'm working», «I'm studying». «I work» sin ing es lo que haces siempre, no lo de este momento."
+  },
+  "hunt": [
+    {"en": "right now", "es": "ahora mismo", "say": "rait nau"},
+    {"en": "working", "es": "trabajando", "say": "UER-king"},
+    {"en": "now hiring", "es": "se busca personal", "say": "nau JAI-ring", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "working", "options": ["working", "doing", "now"]},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Are you working right now?", "es": "¿Estás trabajando ahora?", "say": "ar iu UER-king rait nau", "answer": "p1", "keywords": ["working"]},
+    {"id": "q2", "en": "What are you doing right now?", "es": "¿Qué estás haciendo ahora?", "say": "uat ar iu DU-ing rait nau", "answer": "p2", "keywords": ["i'm"]},
+    {"id": "q3", "en": "Can you talk now?", "es": "¿Puedes hablar ahora?", "say": "kan iu tok nau", "answer": "p3", "keywords": ["can't"]}
+  ],
+  "review": [
+    {"lesson": "business-25", "phrase": "p2"},
+    {"lesson": "business-27", "phrase": "p2"},
+    {"lesson": "business-13", "phrase": "p2"}
+  ]
+}

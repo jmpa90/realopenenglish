@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "id": "business-25",
+  "topic": "business",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Un día normal de trabajo",
+  "goal_es": "Vas a poder contar un día normal: a qué hora empiezas, qué haces primero, qué haces después y qué haces en la tarde.",
+  "slots": [
+    {"id": "start", "type": "choice", "ask_es": "¿A qué hora empiezas a trabajar?", "options": [
+      {"en": "six", "es": "seis", "say": "siks"},
+      {"en": "seven", "es": "siete", "say": "SE-ven"},
+      {"en": "eight", "es": "ocho", "say": "eit"},
+      {"en": "nine", "es": "nueve", "say": "nain"},
+      {"en": "ten", "es": "diez", "say": "ten"},
+      {"en": "eleven", "es": "once", "say": "i-LE-ven"},
+      {"en": "twelve", "es": "doce", "say": "tuelv"}
+    ]},
+    {"id": "thendo", "type": "choice", "ask_es": "¿Qué haces después de revisar tus mensajes?", "options": [
+      {"en": "have breakfast", "es": "tomo desayuno", "say": "jav BREK-fast"},
+      {"en": "start to work", "es": "empiezo a trabajar", "say": "start tu uerk"},
+      {"en": "go to work", "es": "me voy a trabajar", "say": "gou tu uerk"},
+      {"en": "open the store", "es": "abro el local", "say": "OU-pen de stor"},
+      {"en": "answer customers", "es": "respondo a los clientes", "say": "AN-ser KAS-to-mers"},
+      {"en": "plan my day", "es": "planifico mi día", "say": "plan mai dei"},
+      {"en": "post online", "es": "publico en redes", "say": "poust ON-lain"}
+    ]},
+    {"id": "aftdo", "type": "choice", "ask_es": "¿Qué haces en la tarde?", "options": [
+      {"en": "work more", "es": "sigo trabajando", "say": "uerk mor"},
+      {"en": "make deliveries", "es": "hago entregas", "say": "meik di-LI-ve-ris"},
+      {"en": "buy supplies", "es": "compro materiales", "say": "bai sa-PLAIS"},
+      {"en": "call customers", "es": "llamo a clientes", "say": "kol KAS-to-mers"},
+      {"en": "do the numbers", "es": "saco las cuentas", "say": "du de NAM-bers"},
+      {"en": "study", "es": "estudio", "say": "STA-di"},
+      {"en": "rest a little", "es": "descanso un poco", "say": "rest a LI-tol"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I usually start at {start}.", "es": "Normalmente empiezo a las {start}.", "say": "ai IU-yu-a-li start at {start}"},
+    {"id": "p2", "en": "First, I check my messages.", "es": "Primero, reviso mis mensajes.", "say": "ferst ai chek mai ME-si-yis"},
+    {"id": "p3", "en": "Then I {thendo}.", "es": "Después {thendo}.", "say": "den ai {thendo}"},
+    {"id": "p4", "en": "In the afternoon, I {aftdo}.", "es": "En la tarde, {aftdo}.", "say": "in de af-ter-NUN ai {aftdo}"},
+    {"id": "p5", "en": "What time do you start?", "es": "¿A qué hora empiezas tú?", "say": "uat taim du iu start", "reply": {"en": "At eight, every day.", "es": "A las ocho, todos los días.", "say": "at eit EV-ri dei"}}
+  ],
+  "words": [
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+    {"en": "First", "es": "primero", "say": "ferst"},
+    {"en": "check", "es": "revisar", "say": "chek"},
+    {"en": "messages", "es": "mensajes", "say": "ME-si-yis"},
+    {"en": "Then", "es": "después, luego", "say": "den"},
+    {"en": "the afternoon", "es": "la tarde", "say": "de af-ter-NUN"}
+  ],
+  "tip": {
+    "id": "first-then",
+    "title_es": "First, Then: el orden de tu día",
+    "scene_es": "Alguien te pregunta cómo empieza tu día.",
+    "phrases": ["p2", "p3"],
+    "focus": ["First", "Then"],
+    "show": {"kind": "missing", "options": ["First", "Then"]},
+    "text_es": "«First» abre lo primero que haces. «Then» abre lo que viene después.",
+    "why_es": "Para contar un día en orden, se parte con First y se sigue con Then: «First, I check my messages. Then I start to work». Son «primero» y «después», y van al comienzo, igual que en español."
+  },
+  "hunt": [
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+    {"en": "First", "es": "primero", "say": "ferst"},
+    {"en": "business hours", "es": "horario de atención", "say": "BIS-nes AU-ers", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "usually", "options": ["usually", "first", "then"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What time do you usually start?", "es": "¿A qué hora empiezas normalmente?", "say": "uat taim du iu IU-yu-a-li start", "answer": "p1", "keywords": ["usually", "at"]},
+    {"id": "q2", "en": "What do you do first?", "es": "¿Qué haces primero?", "say": "uat du iu du ferst", "answer": "p2", "keywords": ["first", "check"]},
+    {"id": "q3", "en": "What do you do then?", "es": "¿Qué haces después?", "say": "uat du iu du den", "answer": "p3", "keywords": ["then"]}
+  ],
+  "review": [
+    {"lesson": "business-7", "phrase": "p1"},
+    {"lesson": "business-17", "phrase": "p3"},
+    {"lesson": "business-19", "phrase": "p3"}
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "id": "business-27",
+  "topic": "business",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi semana",
+  "goal_es": "Vas a poder contar qué haces una vez a la semana, qué haces todos los días y cuándo descansas, y preguntar cada cuánto descansa otra persona.",
+  "slots": [
+    {"id": "weekly", "type": "choice", "ask_es": "¿Qué haces una vez a la semana?", "options": [
+      {"en": "do the numbers", "es": "saco las cuentas", "say": "du de NAM-bers"},
+      {"en": "buy supplies", "es": "compro materiales", "say": "bai sa-PLAIS"},
+      {"en": "post photos", "es": "subo fotos", "say": "poust FOU-tous"},
+      {"en": "clean up", "es": "ordeno todo", "say": "kliin ap"},
+      {"en": "make a plan", "es": "hago un plan", "say": "meik a plan"},
+      {"en": "sell at fairs", "es": "vendo en ferias", "say": "sel at fers"},
+      {"en": "study", "es": "estudio", "say": "STA-di"}
+    ]},
+    {"id": "sometimes", "type": "choice", "ask_es": "¿Cuándo trabajas a veces?", "options": [
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "on holidays", "es": "los feriados", "say": "on JA-li-deis"},
+      {"en": "all day", "es": "todo el día", "say": "ol dei"},
+      {"en": "from home", "es": "desde la casa", "say": "from joum"},
+      {"en": "very early", "es": "muy temprano", "say": "VE-ri ER-li"}
+    ]},
+    {"id": "restwhen", "type": "choice", "ask_es": "¿Cuándo descansas normalmente?", "options": [
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "on Mondays", "es": "los lunes", "say": "on MAN-deis"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "when I can", "es": "cuando puedo", "say": "uen ai kan"},
+      {"en": "very little", "es": "muy poco", "say": "VE-ri LI-tol"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I {weekly} once a week.", "es": "{weekly} una vez a la semana.", "say": "ai {weekly} uans a uiik"},
+    {"id": "p2", "en": "Every day, I learn something new.", "es": "Todos los días aprendo algo nuevo.", "say": "EV-ri dei ai lern SAM-zing nu"},
+    {"id": "p3", "en": "Sometimes I work {sometimes}.", "es": "A veces trabajo {sometimes}.", "say": "SAM-taims ai uerk {sometimes}"},
+    {"id": "p4", "en": "How often do you rest?", "es": "¿Cada cuánto descansas?", "say": "jau O-fen du iu rest", "reply": {"en": "Once a week, on Sundays.", "es": "Una vez a la semana, los domingos.", "say": "uans a uiik on SAN-deis"}},
+    {"id": "p5", "en": "I usually rest {restwhen}.", "es": "Normalmente descanso {restwhen}.", "say": "ai IU-yu-a-li rest {restwhen}"}
+  ],
+  "words": [
+    {"en": "once a week", "es": "una vez a la semana", "say": "uans a uiik", "note_es": "Aquí «once» no es el número 11 ni la once: es «una vez»."},
+    {"en": "Every day", "es": "todos los días", "say": "EV-ri dei"},
+    {"en": "learn", "es": "aprender", "say": "lern"},
+    {"en": "Sometimes", "es": "a veces", "say": "SAM-taims"},
+    {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
+    {"en": "rest", "es": "descansar", "say": "rest"}
+  ],
+  "tip": {
+    "id": "once-a-week",
+    "title_es": "Una vez a la semana: once a week",
+    "scene_es": "Cuentas qué haces todas las semanas.",
+    "phrases": ["p1"],
+    "focus": ["once a week"],
+    "show": {"kind": "place"},
+    "text_es": "«Once a week» va al final de la frase. Dos veces es «twice a week».",
+    "why_es": "En español podemos decir «una vez a la semana» al comienzo o al final. En inglés lo normal es al final: «I study once a week». Once es una vez, twice es dos veces, y después se cuenta: three times a week."
+  },
+  "hunt": [
+    {"en": "once a week", "es": "una vez a la semana", "say": "uans a uiik"},
+    {"en": "Every day", "es": "todos los días", "say": "EV-ri dei"},
+    {"en": "open every day", "es": "abierto todos los días", "say": "OU-pen EV-ri dei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "learn", "options": ["learn", "rest", "week"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do once a week?", "es": "¿Qué haces una vez a la semana?", "say": "uat du iu du uans a uiik", "answer": "p1", "keywords": ["once", "week"]},
+    {"id": "q2", "en": "Do you learn something every day?", "es": "¿Aprendes algo todos los días?", "say": "du iu lern SAM-zing EV-ri dei", "answer": "p2", "keywords": ["every", "learn"]},
+    {"id": "q3", "en": "Do you work on holidays?", "es": "¿Trabajas los feriados?", "say": "du iu uerk on JA-li-deis", "answer": "p3", "keywords": ["sometimes"]}
+  ],
+  "review": [
+    {"lesson": "business-25", "phrase": "p1"},
+    {"lesson": "business-25", "phrase": "p2"},
+    {"lesson": "business-9", "phrase": "p1"}
+  ]
+}

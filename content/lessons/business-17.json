@@ -1,0 +1,84 @@
+{
+  "format": 2,
+  "id": "business-17",
+  "topic": "business",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Cuánto cuesta?",
+  "goal_es": "Vas a poder preguntar y decir un precio en pesos, decir cómo se puede pagar y qué día puedes llevar un pedido.",
+  "slots": [
+    {"id": "price", "type": "choice", "ask_es": "Piensa en algo que vendes o quieres vender. ¿Cuánto cuesta?", "options": [
+      {"en": "two thousand", "es": "dos mil", "say": "tu ZAU-sand"},
+      {"en": "five thousand", "es": "cinco mil", "say": "faiv ZAU-sand"},
+      {"en": "eight thousand", "es": "ocho mil", "say": "eit ZAU-sand"},
+      {"en": "ten thousand", "es": "diez mil", "say": "ten ZAU-sand"},
+      {"en": "fifteen thousand", "es": "quince mil", "say": "fif-TIIN ZAU-sand"},
+      {"en": "twenty thousand", "es": "veinte mil", "say": "TUEN-ti ZAU-sand"},
+      {"en": "fifty thousand", "es": "cincuenta mil", "say": "FIF-ti ZAU-sand"},
+      {"en": "a hundred thousand", "es": "cien mil", "say": "a JAN-dred ZAU-sand"}
+    ]},
+    {"id": "payhow", "type": "choice", "ask_es": "¿Cómo te pueden pagar, o cómo te gustaría?", "options": [
+      {"en": "cash", "es": "efectivo", "say": "kash"},
+      {"en": "cards", "es": "tarjeta", "say": "kards"},
+      {"en": "cash and cards", "es": "efectivo y tarjeta", "say": "kash and kards"},
+      {"en": "bank transfers", "es": "transferencias", "say": "bank TRANS-fers"}
+    ]},
+    {"id": "day", "type": "choice", "ask_es": "Practiquemos con un día de la semana. ¿Cuál eliges?", "options": [
+      {"en": "Monday", "es": "lunes", "say": "MAN-dei"},
+      {"en": "Tuesday", "es": "martes", "say": "TUS-dei"},
+      {"en": "Wednesday", "es": "miércoles", "say": "UENS-dei"},
+      {"en": "Thursday", "es": "jueves", "say": "ZERS-dei"},
+      {"en": "Friday", "es": "viernes", "say": "FRAI-dei"},
+      {"en": "Saturday", "es": "sábado", "say": "SA-ter-dei"},
+      {"en": "Sunday", "es": "domingo", "say": "SAN-dei"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "How much is it?", "es": "¿Cuánto cuesta?", "say": "jau mach is it", "reply": {"en": "It's five thousand pesos.", "es": "Cuesta cinco mil pesos.", "say": "its faiv ZAU-sand PEI-sous"}},
+    {"id": "p2", "en": "It's {price} pesos.", "es": "Cuesta {price} pesos.", "say": "its {price} PEI-sous"},
+    {"id": "p3", "en": "I take {payhow}.", "es": "Acepto {payhow}.", "say": "ai teik {payhow}"},
+    {"id": "p4", "en": "I can bring it on {day}.", "es": "Te lo puedo llevar el {day}.", "say": "ai kan bring it on {day}"},
+    {"id": "p5", "en": "What time do you close?", "es": "¿A qué hora cierras?", "say": "uat taim du iu klous", "reply": {"en": "At eight.", "es": "A las ocho.", "say": "at eit"}}
+  ],
+  "words": [
+    {"en": "How much", "es": "cuánto", "say": "jau mach"},
+    {"en": "pesos", "es": "pesos", "say": "PEI-sous"},
+    {"en": "I take", "es": "acepto, recibo", "say": "ai teik"},
+    {"en": "bring", "es": "llevar, traer", "say": "bring"},
+    {"en": "close", "es": "cerrar", "say": "klous"}
+  ],
+  "tip": {
+    "id": "how-much",
+    "title_es": "How much pregunta el precio",
+    "scene_es": "Ves algo que te gusta y quieres saber el precio.",
+    "phrases": ["p1"],
+    "focus": ["How much"],
+    "show": {"kind": "match", "chunks": [{"es": "cuánto", "en": "How much"}, {"es": "cuesta", "en": "is it?"}]},
+    "text_es": "«How much» pregunta el precio. La respuesta empieza con «It's» y termina con «pesos».",
+    "why_es": "En español preguntamos «¿Cuánto cuesta?» o «¿Cuánto es?». En inglés es siempre «How much is it?». Para responder: «It's five thousand pesos». Mil es thousand, y no cambia: two thousand, ten thousand."
+  },
+  "hunt": [
+    {"en": "How much", "es": "cuánto", "say": "jau mach"},
+    {"en": "pesos", "es": "pesos", "say": "PEI-sous"},
+    {"en": "cash or card", "es": "¿efectivo o tarjeta?", "say": "kash or kard", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "choose_meaning", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "pesos", "options": ["pesos", "take", "close"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How much is that?", "es": "¿Cuánto cuesta eso?", "say": "jau mach is dat", "answer": "p2", "keywords": ["pesos"]},
+    {"id": "q2", "en": "How can I pay?", "es": "¿Cómo puedo pagar?", "say": "jau kan ai pei", "answer": "p3", "keywords": ["take"]},
+    {"id": "q3", "en": "When can you bring it?", "es": "¿Cuándo me lo puedes traer?", "say": "uen kan iu bring it", "answer": "p4", "keywords": ["bring", "on"]}
+  ],
+  "review": [
+    {"lesson": "business-3", "phrase": "p2"},
+    {"lesson": "business-7", "phrase": "p1"},
+    {"lesson": "business-10", "phrase": "p3"}
+  ]
+}
