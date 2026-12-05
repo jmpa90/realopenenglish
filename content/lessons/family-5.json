@@ -1,0 +1,330 @@
+{
+  "format": 2,
+  "id": "family-5",
+  "topic": "family",
+  "lesson": 5,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien de mi familia",
+  "goal_es": "Vas a poder presentar a alguien de tu familia que ves seguido: lo importante que es para ti, qué es en tu vida, dónde queda su casa y qué sabe hacer.",
+  "slots": [
+    {
+      "id": "famname",
+      "type": "name",
+      "name_of": "person",
+      "ask_es": "¿Cómo se llama alguien de tu familia que ves seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Mateo",
+      "max": 20
+    },
+    {
+      "id": "famheart",
+      "type": "choice",
+      "ask_es": "¿Qué es esa persona en tu vida?",
+      "options": [
+        {
+          "en": "my best friend",
+          "es": "mi mejor amigo/a",
+          "say": "mai best frend"
+        },
+        {
+          "en": "my joy",
+          "es": "mi alegría",
+          "say": "mai yoi"
+        },
+        {
+          "en": "my rock",
+          "es": "mi gran apoyo",
+          "say": "mai rak"
+        },
+        {
+          "en": "my baby",
+          "es": "mi bebé",
+          "say": "mai BEI-bi"
+        },
+        {
+          "en": "my everything",
+          "es": "todo para mí",
+          "say": "mai EV-ri-zing"
+        },
+        {
+          "en": "my hero",
+          "es": "mi ejemplo",
+          "say": "mai JI-rou"
+        }
+      ]
+    },
+    {
+      "id": "famfar",
+      "type": "choice",
+      "ask_es": "¿Dónde queda su casa?",
+      "options": [
+        {
+          "en": "near my house",
+          "es": "cerca de mi casa",
+          "say": "nir mai jaus"
+        },
+        {
+          "en": "in my neighborhood",
+          "es": "en mi barrio",
+          "say": "in mai NEI-ber-jud"
+        },
+        {
+          "en": "in my city",
+          "es": "en mi ciudad",
+          "say": "in mai SI-ti"
+        },
+        {
+          "en": "in another city",
+          "es": "en otra ciudad",
+          "say": "in a-NA-der SI-ti"
+        },
+        {
+          "en": "far away",
+          "es": "lejos",
+          "say": "far a-UEI"
+        },
+        {
+          "en": "my house too",
+          "es": "aquí, conmigo",
+          "say": "mai jaus tu"
+        }
+      ]
+    },
+    {
+      "id": "famgood",
+      "type": "choice",
+      "ask_es": "¿Para qué es muy bueno o muy buena?",
+      "options": [
+        {
+          "en": "cooking",
+          "es": "cocinar",
+          "say": "KU-king"
+        },
+        {
+          "en": "singing",
+          "es": "cantar",
+          "say": "SING-ing"
+        },
+        {
+          "en": "dancing",
+          "es": "bailar",
+          "say": "DAN-sing"
+        },
+        {
+          "en": "drawing",
+          "es": "dibujar",
+          "say": "DRO-ing"
+        },
+        {
+          "en": "fixing things",
+          "es": "arreglar cosas",
+          "say": "FIK-sing zings"
+        },
+        {
+          "en": "telling jokes",
+          "es": "contar chistes",
+          "say": "TE-ling youks"
+        },
+        {
+          "en": "soccer",
+          "es": "el fútbol",
+          "say": "SA-ker"
+        },
+        {
+          "en": "listening",
+          "es": "escuchar",
+          "say": "LI-se-ning"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{famname} is very important to me.",
+      "es": "{famname} es muy importante para mí.",
+      "say": "{famname} is VE-ri im-POR-tant tu mi"
+    },
+    {
+      "id": "p2",
+      "en": "{pron} {famheart}.",
+      "es": "{pron} es {famheart}.",
+      "say": "{pron} {famheart}"
+    },
+    {
+      "id": "p3",
+      "en": "{poss} house is {famfar}.",
+      "es": "Su casa queda {famfar}.",
+      "say": "{poss} jaus is {famfar}"
+    },
+    {
+      "id": "p4",
+      "en": "{pron} good at {famgood}.",
+      "es": "{pron} es bueno/a para {famgood}.",
+      "say": "{pron} gud at {famgood}"
+    },
+    {
+      "id": "p5",
+      "en": "I love to be with {famname}.",
+      "es": "Me encanta estar con {famname}.",
+      "say": "ai lav tu bi uiz {famname}"
+    }
+  ],
+  "words": [
+    {
+      "en": "He's",
+      "es": "él es, él está",
+      "say": "jiis",
+      "note_es": "Forma corta de He is. Se usa para un hombre o un niño."
+    },
+    {
+      "en": "She's",
+      "es": "ella es, ella está",
+      "say": "shiis",
+      "note_es": "Forma corta de She is. Se usa para una mujer o una niña."
+    },
+    {
+      "en": "His",
+      "es": "su (de él)",
+      "say": "jis"
+    },
+    {
+      "en": "Her",
+      "es": "su (de ella)",
+      "say": "jer"
+    },
+    {
+      "en": "house",
+      "es": "casa",
+      "say": "jaus"
+    },
+    {
+      "en": "good at",
+      "es": "bueno, buena para",
+      "say": "gud at",
+      "note_es": "Después va lo que hace bien: good at cooking."
+    }
+  ],
+  "tip": {
+    "id": "he-she",
+    "title_es": "He's para él, She's para ella",
+    "scene_es": "Cuentas qué es esa persona en tu vida.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "{pron}"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "He's",
+        "She's"
+      ]
+    },
+    "text_es": "En inglés siempre se dice quién. Es «He's» para él y «She's» para ella.",
+    "why_es": "En español decimos «Es mi mejor amiga» y no hace falta más. En inglés siempre se dice quién: He's si es hombre, She's si es mujer. La terminación 's es la forma corta de is. Para «su» pasa lo mismo: His es de él y Her es de ella."
+  },
+  "hunt": [
+    {
+      "en": "house",
+      "es": "casa",
+      "say": "jaus"
+    },
+    {
+      "en": "important",
+      "es": "importante",
+      "say": "im-POR-tant"
+    },
+    {
+      "en": "my best friend",
+      "es": "mi mejor amigo o amiga",
+      "say": "mai best frend",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "good",
+      "options": [
+        "good",
+        "house",
+        "very"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "important",
+      "options": [
+        "important",
+        "house",
+        "love"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Is {famname} important to you?",
+      "es": "¿{famname} es importante para ti?",
+      "say": "is {famname} im-POR-tant tu iu",
+      "answer": "p1",
+      "keywords": [
+        "important"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Where is {poss} house?",
+      "es": "¿Dónde queda su casa?",
+      "say": "uer is {poss} jaus",
+      "answer": "p3",
+      "keywords": [
+        "house"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What is {famname} good at?",
+      "es": "¿Para qué es bueno/a {famname}?",
+      "say": "uat is {famname} gud at",
+      "answer": "p4",
+      "keywords": [
+        "good"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-4",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-1",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-4",
+      "phrase": "p1"
+    }
+  ]
+}

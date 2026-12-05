@@ -1,0 +1,306 @@
+{
+  "format": 2,
+  "id": "family-4",
+  "topic": "family",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué quiero a mi familia",
+  "goal_es": "Vas a poder decir cuánto extrañas a alguien, lo importante que es tu familia y por qué te gusta estar con ella. Y preguntar a otra persona si vive con la suya.",
+  "slots": [
+    {
+      "id": "relname",
+      "type": "choice",
+      "ask_es": "¿A quién de tu familia ves poco?",
+      "options": [
+        {
+          "en": "my grandkids",
+          "es": "mis nietos",
+          "say": "mai GRAND-kids"
+        },
+        {
+          "en": "my kids",
+          "es": "mis hijos",
+          "say": "mai kids"
+        },
+        {
+          "en": "my mom",
+          "es": "mi mamá",
+          "say": "mai mam"
+        },
+        {
+          "en": "my dad",
+          "es": "mi papá",
+          "say": "mai dad"
+        },
+        {
+          "en": "my sister",
+          "es": "mi hermana",
+          "say": "mai SIS-ter"
+        },
+        {
+          "en": "my brother",
+          "es": "mi hermano",
+          "say": "mai BRA-der"
+        },
+        {
+          "en": "my parents",
+          "es": "mis papás",
+          "say": "mai PE-rents"
+        },
+        {
+          "en": "my cousins",
+          "es": "mis primos",
+          "say": "mai KA-sins"
+        }
+      ]
+    },
+    {
+      "id": "feel",
+      "type": "choice",
+      "ask_es": "¿Cómo es estar con tu familia?",
+      "options": [
+        {
+          "en": "fun",
+          "es": "divertido",
+          "say": "fan"
+        },
+        {
+          "en": "nice",
+          "es": "agradable",
+          "say": "nais"
+        },
+        {
+          "en": "relaxing",
+          "es": "relajante",
+          "say": "ri-LAK-sing"
+        },
+        {
+          "en": "great",
+          "es": "genial",
+          "say": "greit"
+        },
+        {
+          "en": "easy",
+          "es": "fácil",
+          "say": "II-si"
+        }
+      ]
+    },
+    {
+      "id": "have",
+      "type": "choice",
+      "ask_es": "¿Cómo es tu familia?",
+      "options": [
+        {
+          "en": "a big family",
+          "es": "una familia grande",
+          "say": "a big FA-mi-li"
+        },
+        {
+          "en": "a small family",
+          "es": "una familia pequeña",
+          "say": "a smol FA-mi-li"
+        },
+        {
+          "en": "a close family",
+          "es": "una familia unida",
+          "say": "a klous FA-mi-li"
+        },
+        {
+          "en": "a beautiful family",
+          "es": "una familia linda",
+          "say": "a BIU-ti-ful FA-mi-li"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I really miss {relname}.",
+      "es": "Extraño mucho a {relname}.",
+      "say": "ai RII-li mis {relname}"
+    },
+    {
+      "id": "p2",
+      "en": "My family is very important to me.",
+      "es": "Mi familia es muy importante para mí.",
+      "say": "mai FA-mi-li is VE-ri im-POR-tant tu mi"
+    },
+    {
+      "id": "p3",
+      "en": "I love family time because it's {feel}.",
+      "es": "Me encanta el tiempo en familia porque es {feel}.",
+      "say": "ai lav FA-mi-li taim bi-KOS its {feel}"
+    },
+    {
+      "id": "p4",
+      "en": "Do you live with your family?",
+      "es": "¿Vives con tu familia?",
+      "say": "du iu liv uiz ior FA-mi-li"
+    },
+    {
+      "id": "p5",
+      "en": "I'm happy because I have {have}.",
+      "es": "Soy feliz porque tengo {have}.",
+      "say": "aim JA-pi bi-KOS ai jav {have}"
+    }
+  ],
+  "words": [
+    {
+      "en": "really",
+      "es": "de verdad, mucho",
+      "say": "RII-li",
+      "note_es": "Va antes de la acción: I really miss."
+    },
+    {
+      "en": "very",
+      "es": "muy",
+      "say": "VE-ri"
+    },
+    {
+      "en": "important",
+      "es": "importante",
+      "say": "im-POR-tant"
+    },
+    {
+      "en": "me",
+      "es": "mí, me",
+      "say": "mi"
+    },
+    {
+      "en": "because",
+      "es": "porque",
+      "say": "bi-KOS"
+    },
+    {
+      "en": "your",
+      "es": "tu, tus",
+      "say": "ior"
+    },
+    {
+      "en": "happy",
+      "es": "feliz",
+      "say": "JA-pi"
+    }
+  ],
+  "tip": {
+    "id": "because",
+    "title_es": "Because es «porque»",
+    "scene_es": "Cuentas por qué te gusta el tiempo en familia.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "because"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«because» va justo antes de la razón, igual que «porque».",
+    "why_es": "Para dar una razón, en inglés se usa because, y va en el mismo lugar que «porque» en español: primero lo que te gusta, después because y la razón. «I love family time because it's fun»."
+  },
+  "hunt": [
+    {
+      "en": "because",
+      "es": "porque",
+      "say": "bi-KOS"
+    },
+    {
+      "en": "really",
+      "es": "de verdad, mucho",
+      "say": "RII-li"
+    },
+    {
+      "en": "family first",
+      "es": "la familia primero",
+      "say": "FA-mi-li ferst",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "because",
+      "options": [
+        "because",
+        "very",
+        "your"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "really",
+      "options": [
+        "really",
+        "because",
+        "me"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Do you miss your family?",
+      "es": "¿Extrañas a tu familia?",
+      "say": "du iu mis ior FA-mi-li",
+      "answer": "p1",
+      "keywords": [
+        "miss"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Is your family important to you?",
+      "es": "¿Tu familia es importante para ti?",
+      "say": "is ior FA-mi-li im-POR-tant tu iu",
+      "answer": "p2",
+      "keywords": [
+        "important"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Why do you love family time?",
+      "es": "¿Por qué te encanta el tiempo en familia?",
+      "say": "uai du iu lav FA-mi-li taim",
+      "answer": "p3",
+      "keywords": [
+        "because"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-1",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "family-2",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-3",
+      "phrase": "p1"
+    }
+  ]
+}

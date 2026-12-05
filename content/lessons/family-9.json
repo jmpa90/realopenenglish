@@ -1,0 +1,346 @@
+{
+  "format": 2,
+  "id": "family-9",
+  "topic": "family",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hicimos juntos",
+  "goal_es": "Vas a poder contar la última vez que te juntaste con tu familia: dónde estuvieron, qué comieron, de qué conversaron y cómo lo pasaste.",
+  "slots": [
+    {
+      "id": "famplace",
+      "type": "choice",
+      "ask_es": "¿Dónde se juntaron la última vez?",
+      "options": [
+        {
+          "en": "my house",
+          "es": "mi casa",
+          "say": "mai jaus"
+        },
+        {
+          "en": "my mom's house",
+          "es": "la casa de mi mamá",
+          "say": "mai mams jaus"
+        },
+        {
+          "en": "my son's house",
+          "es": "la casa de mi hijo",
+          "say": "mai sans jaus"
+        },
+        {
+          "en": "my daughter's house",
+          "es": "la casa de mi hija",
+          "say": "mai DO-ters jaus"
+        },
+        {
+          "en": "my sister's house",
+          "es": "la casa de mi hermana",
+          "say": "mai SIS-ters jaus"
+        },
+        {
+          "en": "my brother's house",
+          "es": "la casa de mi hermano",
+          "say": "mai BRA-ders jaus"
+        },
+        {
+          "en": "a restaurant",
+          "es": "un restaurante",
+          "say": "a RES-ta-rant"
+        },
+        {
+          "en": "the park",
+          "es": "el parque",
+          "say": "de park"
+        }
+      ]
+    },
+    {
+      "id": "famfood",
+      "type": "choice",
+      "ask_es": "¿Qué comieron?",
+      "options": [
+        {
+          "en": "meat",
+          "es": "carne",
+          "say": "miit"
+        },
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "chicken",
+          "es": "pollo",
+          "say": "CHI-ken"
+        },
+        {
+          "en": "pasta",
+          "es": "tallarines",
+          "say": "PAS-ta"
+        },
+        {
+          "en": "pizza",
+          "es": "pizza",
+          "say": "PIIT-sa"
+        },
+        {
+          "en": "cake",
+          "es": "torta",
+          "say": "keik"
+        },
+        {
+          "en": "sandwiches",
+          "es": "sándwiches",
+          "say": "SAND-ui-chiz"
+        },
+        {
+          "en": "fish",
+          "es": "pescado",
+          "say": "fish"
+        }
+      ]
+    },
+    {
+      "id": "famtopic",
+      "type": "choice",
+      "ask_es": "¿De qué conversaron?",
+      "options": [
+        {
+          "en": "the family",
+          "es": "la familia",
+          "say": "de FA-mi-li"
+        },
+        {
+          "en": "the kids",
+          "es": "los niños",
+          "say": "de kids"
+        },
+        {
+          "en": "work",
+          "es": "trabajo",
+          "say": "uerk"
+        },
+        {
+          "en": "soccer",
+          "es": "fútbol",
+          "say": "SA-ker"
+        },
+        {
+          "en": "old times",
+          "es": "los viejos tiempos",
+          "say": "ould taims"
+        },
+        {
+          "en": "food",
+          "es": "comida",
+          "say": "fud"
+        },
+        {
+          "en": "health",
+          "es": "la salud",
+          "say": "jelz"
+        },
+        {
+          "en": "life",
+          "es": "la vida",
+          "say": "laif"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "We were at {famplace}.",
+      "es": "Estuvimos en {famplace}.",
+      "say": "ui uer at {famplace}"
+    },
+    {
+      "id": "p2",
+      "en": "We ate {famfood}.",
+      "es": "Comimos {famfood}.",
+      "say": "ui eit {famfood}"
+    },
+    {
+      "id": "p3",
+      "en": "I had a great time.",
+      "es": "Lo pasé muy bien.",
+      "say": "ai jad a greit taim"
+    },
+    {
+      "id": "p4",
+      "en": "We talked about {famtopic}.",
+      "es": "Conversamos de {famtopic}.",
+      "say": "ui tokt a-BAUT {famtopic}"
+    },
+    {
+      "id": "p5",
+      "en": "I loved it.",
+      "es": "Me encantó.",
+      "say": "ai lavd it"
+    }
+  ],
+  "words": [
+    {
+      "en": "We",
+      "es": "nosotros, nosotras",
+      "say": "ui",
+      "note_es": "Con We la acción queda igual que con I: We ate, I ate."
+    },
+    {
+      "en": "ate",
+      "es": "comimos, comí",
+      "say": "eit",
+      "note_es": "Es el pasado de eat."
+    },
+    {
+      "en": "I had",
+      "es": "tuve; también «comí, tomé»",
+      "say": "ai jad",
+      "note_es": "Es el pasado de I have."
+    },
+    {
+      "en": "a great time",
+      "es": "un muy buen rato",
+      "say": "a greit taim",
+      "note_es": "I had a great time es «lo pasé muy bien»."
+    },
+    {
+      "en": "talked about",
+      "es": "conversamos de, hablamos de",
+      "say": "tokt a-BAUT"
+    },
+    {
+      "en": "loved it",
+      "es": "me encantó",
+      "say": "lavd it",
+      "note_es": "Es el pasado de love."
+    }
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Algunas acciones cambian enteras en pasado",
+    "scene_es": "Cuentas qué comieron ese día.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "ate"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "ate",
+        "eat"
+      ]
+    },
+    "text_es": "En pasado, «eat» cambia entera a «ate». Se aprende como una palabra nueva.",
+    "why_es": "Para contar lo que ya pasó, muchas acciones en inglés cambian por completo: eat pasa a ate y have pasa a had. Otras solo agregan -ed: talk pasa a talked, love pasa a loved. Lo bueno es que no cambian según la persona: We ate, I ate."
+  },
+  "hunt": [
+    {
+      "en": "a great time",
+      "es": "un muy buen rato",
+      "say": "a greit taim"
+    },
+    {
+      "en": "ate",
+      "es": "comimos, comí",
+      "say": "eit"
+    },
+    {
+      "en": "family dinner",
+      "es": "cena en familia",
+      "say": "FA-mi-li DI-ner",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "ate",
+      "options": [
+        "ate",
+        "had",
+        "time"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "had",
+      "options": [
+        "had",
+        "ate",
+        "talked"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where were you?",
+      "es": "¿Dónde estuvieron?",
+      "say": "uer uer iu",
+      "answer": "p1",
+      "keywords": [
+        "were",
+        "at"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you eat?",
+      "es": "¿Qué comieron?",
+      "say": "uat did iu iit",
+      "answer": "p2",
+      "keywords": [
+        "ate"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What did you talk about?",
+      "es": "¿De qué conversaron?",
+      "say": "uat did iu tok a-BAUT",
+      "answer": "p4",
+      "keywords": [
+        "talked",
+        "about"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-8",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-8",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-7",
+      "phrase": "p2"
+    }
+  ]
+}
