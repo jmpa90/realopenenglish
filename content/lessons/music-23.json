@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "music-23",
+  "topic": "music",
+  "lesson": 23,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que tiene y lo que sabe",
+  "goal_es": "Vas a poder contar qué tiene la persona con la que escuchas música, cuándo pone música, qué canciones se sabe y que a los dos les encanta la música.",
+  "slots": [
+    {"id": "mfriend", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien escuchas música?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
+    {"id": "mhas", "type": "choice", "ask_es": "¿Qué tiene esa persona?", "options": [
+      {"en": "a great voice", "es": "muy buena voz", "say": "a greit vois"},
+      {"en": "a nice voice", "es": "una voz bonita", "say": "a nais vois"},
+      {"en": "a guitar", "es": "una guitarra", "say": "a gui-TAR"},
+      {"en": "a piano", "es": "un piano", "say": "a pi-A-nou"},
+      {"en": "many records", "es": "muchos discos", "say": "ME-ni RE-kords"},
+      {"en": "an old radio", "es": "una radio antigua", "say": "an ould REI-di-ou"}
+    ]},
+    {"id": "mplay", "type": "choice", "ask_es": "¿Cuándo o dónde pone música?", "options": [
+      {"en": "all day", "es": "todo el día", "say": "ol dei"},
+      {"en": "in the car", "es": "en el auto", "say": "in de kar"},
+      {"en": "at parties", "es": "en las fiestas", "say": "at PAR-tis"},
+      {"en": "in the kitchen", "es": "en la cocina", "say": "in de KI-chen"},
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "very loud", "es": "muy fuerte", "say": "VE-ri laud"}
+    ]},
+    {"id": "mknows", "type": "choice", "ask_es": "¿Qué canciones se sabe?", "options": [
+      {"en": "many songs", "es": "muchas canciones", "say": "ME-ni songs"},
+      {"en": "all the songs", "es": "todas las canciones", "say": "ol de songs"},
+      {"en": "old songs", "es": "canciones antiguas", "say": "ould songs"},
+      {"en": "love songs", "es": "canciones románticas", "say": "lav songs"},
+      {"en": "all the words", "es": "todas las letras", "say": "ol de uerds"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{mfriend} has {mhas}.", "es": "{mfriend} tiene {mhas}.", "say": "{mfriend} jas {mhas}"},
+    {"id": "p2", "en": "{he} plays music {mplay}.", "es": "Pone música {mplay}.", "say": "{he} pleis MIU-sik {mplay}"},
+    {"id": "p3", "en": "{he} knows {mknows}.", "es": "Se sabe {mknows}.", "say": "{he} nous {mknows}"},
+    {"id": "p4", "en": "Who do you listen to music with?", "es": "¿Con quién escuchas música tú?", "say": "ju du iu LI-sen tu MIU-sik uiz",
+     "reply": {"en": "With my sister.", "es": "Con mi hermana.", "say": "uiz mai SIS-ter"}},
+    {"id": "p5", "en": "We both love music.", "es": "A los dos nos encanta la música.", "say": "ui bouz lav MIU-sik"}
+  ],
+  "words": [
+    {"en": "has", "es": "tiene (otra persona)", "say": "jas"},
+    {"en": "plays", "es": "pone (música), toca", "say": "pleis", "note_es": "Plays music es «pone música». Plays the guitar es «toca guitarra»."},
+    {"en": "knows", "es": "sabe, se sabe (otra persona)", "say": "nous"},
+    {"en": "Who", "es": "quién", "say": "ju"},
+    {"en": "We", "es": "nosotros, nosotras", "say": "ui"},
+    {"en": "both", "es": "los dos, las dos", "say": "bouz"}
+  ],
+  "tip": {
+    "id": "has",
+    "title_es": "Have cambia a has",
+    "scene_es": "Cuentas qué tiene la persona con la que escuchas música.",
+    "phrases": ["p1"],
+    "focus": ["has"],
+    "show": {"kind": "missing", "options": ["has", "have"]},
+    "text_es": "Tú: «I have». Otra persona: «has».",
+    "why_es": "Have es «tener». Para otra persona no se agrega solo una s: cambia a has. «I have a radio», pero «Rosa has a radio». Es como sings y listens, pero con una forma propia."
+  },
+  "hunt": [
+    {"en": "has", "es": "tiene", "say": "jas"},
+    {"en": "knows", "es": "sabe", "say": "nous"},
+    {"en": "great voice", "es": "muy buena voz", "say": "greit vois", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "plays", "options": ["plays", "has", "we"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Does {mfriend} have a good voice?", "es": "¿{mfriend} tiene buena voz?", "say": "das {mfriend} jav a gud vois", "answer": "p1", "keywords": ["has"]},
+    {"id": "q2", "en": "When does {mfriend} play music?", "es": "¿Cuándo pone música {mfriend}?", "say": "uen das {mfriend} plei MIU-sik", "answer": "p2", "keywords": ["plays", "music"]},
+    {"id": "q3", "en": "Does {mfriend} know many songs?", "es": "¿{mfriend} se sabe muchas canciones?", "say": "das {mfriend} nou ME-ni songs", "answer": "p3", "keywords": ["knows"]}
+  ],
+  "review": [
+    {"lesson": "music-21", "phrase": "p1"},
+    {"lesson": "music-17", "phrase": "p3"}
+  ]
+}

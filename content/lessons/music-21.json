@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "id": "music-21",
+  "topic": "music",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La música de alguien",
+  "goal_es": "Vas a poder contar qué escucha siempre la persona con la que escuchas música, cómo canta y qué no le gusta, y preguntar si a alguien le gusta bailar.",
+  "slots": [
+    {"id": "mfriend", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien escuchas música?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
+    {"id": "mlisten", "type": "choice", "ask_es": "¿Qué escucha siempre esa persona?", "options": [
+      {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
+      {"en": "rock", "es": "rock", "say": "rak"},
+      {"en": "cumbia", "es": "cumbia", "say": "KUM-bi-a"},
+      {"en": "boleros", "es": "boleros", "say": "bo-LE-ros"},
+      {"en": "pop", "es": "pop", "say": "pap"},
+      {"en": "reggaeton", "es": "reguetón", "say": "re-guei-TOUN"},
+      {"en": "love songs", "es": "canciones románticas", "say": "lav songs"},
+      {"en": "folk music", "es": "música folclórica", "say": "fouk MIU-sik"}
+    ]},
+    {"id": "msings", "type": "choice", "ask_es": "¿Cómo o dónde canta?", "options": [
+      {"en": "very well", "es": "muy bien", "say": "VE-ri uel"},
+      {"en": "very badly", "es": "muy mal", "say": "VE-ri BAD-li"},
+      {"en": "a little", "es": "un poco", "say": "a LI-tol"},
+      {"en": "all the time", "es": "todo el rato", "say": "ol de taim"},
+      {"en": "in the car", "es": "en el auto", "say": "in de kar"},
+      {"en": "in the shower", "es": "en la ducha", "say": "in de SHAU-er"},
+      {"en": "very loud", "es": "muy fuerte", "say": "VE-ri laud"}
+    ]},
+    {"id": "mnolike", "type": "choice", "ask_es": "¿Qué música no le gusta?", "options": [
+      {"en": "reggaeton", "es": "el reguetón", "say": "re-guei-TOUN"},
+      {"en": "rock", "es": "el rock", "say": "rak"},
+      {"en": "jazz", "es": "el jazz", "say": "yas"},
+      {"en": "rap", "es": "el rap", "say": "rap"},
+      {"en": "cumbia", "es": "la cumbia", "say": "KUM-bi-a"},
+      {"en": "classical music", "es": "la música clásica", "say": "KLA-si-kal MIU-sik"},
+      {"en": "loud music", "es": "la música fuerte", "say": "laud MIU-sik"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{mfriend} always listens to {mlisten}.", "es": "{mfriend} siempre escucha {mlisten}.", "say": "{mfriend} OL-ueis LI-sens tu {mlisten}"},
+    {"id": "p2", "en": "{he} sings {msings}.", "es": "Canta {msings}.", "say": "{he} sings {msings}"},
+    {"id": "p3", "en": "{he} doesn't like {mnolike}.", "es": "No le gusta {mnolike}.", "say": "{he} DA-sent laik {mnolike}"},
+    {"id": "p4", "en": "Do you like to dance?", "es": "¿Te gusta bailar?", "say": "du iu laik tu dans",
+     "reply": {"en": "Yes, a lot.", "es": "Sí, mucho.", "say": "ies a lat"}},
+    {"id": "p5", "en": "I love to listen to music with {mfriend}.", "es": "Me encanta escuchar música con {mfriend}.", "say": "ai lav tu LI-sen tu MIU-sik uiz {mfriend}"}
+  ],
+  "words": [
+    {"en": "He", "es": "él", "say": "ji", "note_es": "She es «ella». La página pone el que corresponde."},
+    {"en": "listens", "es": "escucha (otra persona)", "say": "LI-sens"},
+    {"en": "sings", "es": "canta (otra persona)", "say": "sings"},
+    {"en": "doesn't", "es": "no (de otra persona)", "say": "DA-sent", "note_es": "Doesn't like es «no le gusta»."}
+  ],
+  "tip": {
+    "id": "third-s",
+    "title_es": "Otra persona: la acción lleva s",
+    "scene_es": "Cuentas cómo canta la persona con la que escuchas música.",
+    "phrases": ["p2"],
+    "focus": ["sings"],
+    "show": {"kind": "missing", "options": ["sings", "sing"]},
+    "text_es": "Para ti: «I sing». Para otra persona: «sings», con una s al final.",
+    "why_es": "En inglés la acción casi no cambia, salvo en un caso: cuando hablas de otra persona, se le agrega una s. I sing, pero she sings; I listen, pero he listens. Esa s es la que avisa que hablas de otra persona."
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La s del final se oye",
+    "text_es": "La s final de sings se pronuncia. Sin ella, parece que hablas de ti.",
+    "words": [{"en": "sings", "say": "sings", "mark": "s", "mark_say": "s"}]
+  },
+  "hunt": [
+    {"en": "sings", "es": "canta", "say": "sings"},
+    {"en": "listens", "es": "escucha", "say": "LI-sens"},
+    {"en": "she loves it", "es": "a ella le encanta", "say": "shi lavs it", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "sings", "options": ["sings", "always", "like"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What does {mfriend} listen to?", "es": "¿Qué escucha {mfriend}?", "say": "uat das {mfriend} LI-sen tu", "answer": "p1", "keywords": ["always", "listens"]},
+    {"id": "q2", "en": "Does {mfriend} sing?", "es": "¿{mfriend} canta?", "say": "das {mfriend} sing", "answer": "p2", "keywords": ["sings"]},
+    {"id": "q3", "en": "Who do you listen to music with?", "es": "¿Con quién escuchas música?", "say": "ju du iu LI-sen tu MIU-sik uiz", "answer": "p5", "keywords": ["love", "listen"]}
+  ],
+  "review": [
+    {"lesson": "music-5", "phrase": "p1"},
+    {"lesson": "music-17", "phrase": "p2"},
+    {"lesson": "music-19", "phrase": "p1"}
+  ]
+}
