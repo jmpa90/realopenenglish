@@ -1,0 +1,84 @@
+{
+  "format": 2,
+  "id": "music-19",
+  "topic": "music",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La música del año",
+  "goal_es": "Vas a poder contar qué música te encantaba a los quince, qué haces con el Festival de Viña en febrero y con la música el dieciocho, y preguntar por la cueca.",
+  "slots": [
+    {"id": "teenmus", "type": "choice", "ask_es": "¿Qué música te encantaba a los quince años?", "options": [
+      {"en": "rock", "es": "el rock", "say": "rak"},
+      {"en": "pop", "es": "el pop", "say": "pap"},
+      {"en": "cumbia", "es": "la cumbia", "say": "KUM-bi-a"},
+      {"en": "romantic music", "es": "la música romántica", "say": "rou-MAN-tik MIU-sik"},
+      {"en": "disco music", "es": "la música disco", "say": "DIS-kou MIU-sik"},
+      {"en": "folk music", "es": "la música folclórica", "say": "fouk MIU-sik"},
+      {"en": "reggaeton", "es": "el reguetón", "say": "re-guei-TOUN"},
+      {"en": "rap", "es": "el rap", "say": "rap"}
+    ]},
+    {"id": "feb", "type": "choice", "ask_es": "¿Qué haces con el Festival de Viña?", "options": [
+      {"en": "always watch", "es": "siempre veo", "say": "OL-ueis uach"},
+      {"en": "sometimes watch", "es": "a veces veo", "say": "SAM-taims uach"},
+      {"en": "love", "es": "me encanta", "say": "lav"},
+      {"en": "don't watch", "es": "no veo", "say": "dount uach"}
+    ]},
+    {"id": "dieciocho", "type": "choice", "ask_es": "¿Qué haces con la música para el dieciocho?", "options": [
+      {"en": "dance cueca", "es": "bailo cueca", "say": "dans KUE-ka"},
+      {"en": "dance a little", "es": "bailo un poco", "say": "dans a LI-tol"},
+      {"en": "sing", "es": "canto", "say": "sing"},
+      {"en": "just listen", "es": "solo escucho", "say": "yast LI-sen"},
+      {"en": "don't dance", "es": "no bailo", "say": "dount dans"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I loved {teenmus} at fifteen.", "es": "A los quince me encantaba {teenmus}.", "say": "ai lavd {teenmus} at fif-TIIN"},
+    {"id": "p2", "en": "In February, I {feb} the festival.", "es": "En febrero {feb} el Festival de Viña.", "say": "in FE-bru-e-ri ai {feb} de FES-ti-val"},
+    {"id": "p3", "en": "On September eighteenth, I {dieciocho}.", "es": "Para el dieciocho {dieciocho}.", "say": "on sep-TEM-ber ei-TIINZ ai {dieciocho}"},
+    {"id": "p4", "en": "What music did you love at fifteen?", "es": "¿Qué música te encantaba a los quince?", "say": "uat MIU-sik did iu lav at fif-TIIN",
+     "reply": {"en": "Romantic music.", "es": "La música romántica.", "say": "rou-MAN-tik MIU-sik"}},
+    {"id": "p5", "en": "Do you like cueca?", "es": "¿Te gusta la cueca?", "say": "du iu laik KUE-ka",
+     "reply": {"en": "Yes, I love it.", "es": "Sí, me encanta.", "say": "ies ai lav it"}}
+  ],
+  "words": [
+    {"en": "fifteen", "es": "quince", "say": "fif-TIIN", "note_es": "At fifteen es «a los quince años»."},
+    {"en": "loved", "es": "me encantaba, me encantó", "say": "lavd", "note_es": "Es el pasado de love."},
+    {"en": "February", "es": "febrero", "say": "FE-bru-e-ri"},
+    {"en": "festival", "es": "festival", "say": "FES-ti-val"},
+    {"en": "eighteenth", "es": "dieciocho (la fecha)", "say": "ei-TIINZ", "note_es": "September eighteenth es el 18 de septiembre."},
+    {"en": "cueca", "es": "cueca", "say": "KUE-ka"}
+  ],
+  "tip": {
+    "id": "months-in",
+    "title_es": "In con el mes, on con el día exacto",
+    "scene_es": "Cuentas qué haces en febrero y para el dieciocho.",
+    "phrases": ["p2", "p3"],
+    "focus": ["In"],
+    "show": {"kind": "missing", "options": ["In", "On"]},
+    "text_es": "Con el mes va «in»: «In February». Con un día exacto va «on»: «On September eighteenth».",
+    "why_es": "En español decimos «en febrero» y «el dieciocho». En inglés el mes lleva in, «in February», y la fecha exacta lleva on, «on September eighteenth». Los meses se escriben con mayúscula."
+  },
+  "hunt": [
+    {"en": "February", "es": "febrero", "say": "FE-bru-e-ri"},
+    {"en": "festival", "es": "festival", "say": "FES-ti-val"},
+    {"en": "happy birthday", "es": "feliz cumpleaños", "say": "JA-pi BERZ-dei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "February", "options": ["February", "fifteen", "cueca"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What music did you love at fifteen?", "es": "¿Qué música te encantaba a los quince?", "say": "uat MIU-sik did iu lav at fif-TIIN", "answer": "p1", "keywords": ["loved", "fifteen"]},
+    {"id": "q2", "en": "Do you watch the festival?", "es": "¿Ves el Festival de Viña?", "say": "du iu uach de FES-ti-val", "answer": "p2", "keywords": ["february", "festival"]},
+    {"id": "q3", "en": "Do you dance on September eighteenth?", "es": "¿Bailas para el dieciocho?", "say": "du iu dans on sep-TEM-ber ei-TIINZ", "answer": "p3", "keywords": ["september", "eighteenth"]}
+  ],
+  "review": [
+    {"lesson": "music-17", "phrase": "p2"},
+    {"lesson": "music-10", "phrase": "p1"},
+    {"lesson": "music-7", "phrase": "p2"}
+  ]
+}
