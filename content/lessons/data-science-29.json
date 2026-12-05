@@ -1,0 +1,284 @@
+{
+  "format": 2,
+  "id": "data-science-29",
+  "topic": "data-science",
+  "lesson": 29,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Ahora mismo",
+  "goal_es": "Vas a poder decir qué estás haciendo ahora y en qué estás trabajando, avisar que estás en una reunión y preguntar si puedes llamar más tarde.",
+  "slots": [
+    {
+      "id": "nowdoing",
+      "type": "choice",
+      "ask_es": "¿Qué estás haciendo ahora mismo?",
+      "options": [
+        {
+          "en": "working",
+          "es": "trabajando",
+          "say": "UER-king"
+        },
+        {
+          "en": "studying",
+          "es": "estudiando",
+          "say": "STA-di-ing"
+        },
+        {
+          "en": "writing code",
+          "es": "escribiendo código",
+          "say": "RAI-ting koud"
+        },
+        {
+          "en": "cleaning data",
+          "es": "limpiando datos",
+          "say": "KLII-ning DEI-ta"
+        },
+        {
+          "en": "making a chart",
+          "es": "haciendo un gráfico",
+          "say": "MEI-king a chart"
+        },
+        {
+          "en": "having lunch",
+          "es": "almorzando",
+          "say": "JA-ving lanch"
+        },
+        {
+          "en": "resting",
+          "es": "descansando",
+          "say": "RES-ting"
+        }
+      ]
+    },
+    {
+      "id": "wo",
+      "type": "choice",
+      "ask_es": "¿En qué estás trabajando estos días?",
+      "options": [
+        {
+          "en": "a report",
+          "es": "un informe",
+          "say": "a ri-PORT"
+        },
+        {
+          "en": "a dashboard",
+          "es": "un dashboard",
+          "say": "a DASH-bord"
+        },
+        {
+          "en": "a model",
+          "es": "un modelo",
+          "say": "a MA-del"
+        },
+        {
+          "en": "a presentation",
+          "es": "una presentación",
+          "say": "a pre-sen-TEI-shon"
+        },
+        {
+          "en": "an analysis",
+          "es": "un análisis",
+          "say": "an a-NA-li-sis"
+        },
+        {
+          "en": "my thesis",
+          "es": "mi tesis",
+          "say": "mai ZII-sis"
+        },
+        {
+          "en": "a new project",
+          "es": "un proyecto nuevo",
+          "say": "a nu PRA-yekt"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "What are you doing?",
+      "es": "¿Qué estás haciendo?",
+      "say": "uat ar iu DU-ing",
+      "reply": {
+        "en": "I'm writing a report.",
+        "es": "Estoy escribiendo un informe.",
+        "say": "aim RAI-ting a ri-PORT"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "Right now, I'm {nowdoing}.",
+      "es": "Ahora mismo estoy {nowdoing}.",
+      "say": "rait nau aim {nowdoing}"
+    },
+    {
+      "id": "p3",
+      "en": "I'm working on {wo}.",
+      "es": "Estoy trabajando en {wo}.",
+      "say": "aim UER-king on {wo}"
+    },
+    {
+      "id": "p4",
+      "en": "Sorry, I'm in a meeting right now.",
+      "es": "Perdón, ahora estoy en una reunión.",
+      "say": "SA-ri aim in a MII-ting rait nau"
+    },
+    {
+      "id": "p5",
+      "en": "Can I call you later?",
+      "es": "¿Te puedo llamar más rato?",
+      "say": "kan ai kol iu LEI-ter",
+      "reply": {
+        "en": "Sure. No problem.",
+        "es": "Claro. No hay problema.",
+        "say": "shur nou PRA-blem"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "doing",
+      "es": "haciendo",
+      "say": "DU-ing"
+    },
+    {
+      "en": "Right now",
+      "es": "ahora mismo",
+      "say": "rait nau"
+    },
+    {
+      "en": "working",
+      "es": "trabajando",
+      "say": "UER-king",
+      "note_es": "«I'm working on…» es «estoy trabajando en…»."
+    },
+    {
+      "en": "call",
+      "es": "llamar",
+      "say": "kol"
+    },
+    {
+      "en": "later",
+      "es": "más tarde, más rato",
+      "say": "LEI-ter"
+    }
+  ],
+  "tip": {
+    "id": "im-ing",
+    "title_es": "Estoy trabajando: I'm working",
+    "scene_es": "Alguien te pregunta en qué estás trabajando.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "I'm"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "Estoy",
+          "en": "I'm"
+        },
+        {
+          "es": "trabajando en",
+          "en": "working on"
+        },
+        {
+          "es": "{wo}",
+          "en": "{wo}"
+        }
+      ]
+    },
+    "text_es": "«Estoy trabajando en» es «I'm working on», pieza por pieza. La acción termina en -ing.",
+    "why_es": "Para lo que pasa ahora o en estos días se usa «I'm» y la acción con -ing: «I'm working», «I'm writing code». «I work» es lo de siempre, tu rutina; «I'm working» es lo de ahora."
+  },
+  "hunt": [
+    {
+      "en": "working on",
+      "es": "trabajando en",
+      "say": "UER-king on"
+    },
+    {
+      "en": "right now",
+      "es": "ahora mismo",
+      "say": "rait nau"
+    },
+    {
+      "en": "work in progress",
+      "es": "trabajo en curso",
+      "say": "uerk in PRA-gres",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "working",
+      "options": [
+        "working",
+        "doing",
+        "later"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What are you doing right now?",
+      "es": "¿Qué estás haciendo ahora mismo?",
+      "say": "uat ar iu DU-ing rait nau",
+      "answer": "p2",
+      "keywords": [
+        "now"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What are you working on?",
+      "es": "¿En qué estás trabajando?",
+      "say": "uat ar iu UER-king on",
+      "answer": "p3",
+      "keywords": [
+        "working"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Can you talk now?",
+      "es": "¿Puedes hablar ahora?",
+      "say": "kan iu tok nau",
+      "answer": "p4",
+      "keywords": [
+        "meeting"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-25",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "data-science-11",
+      "phrase": "p1"
+    }
+  ]
+}
