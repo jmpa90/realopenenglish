@@ -1,0 +1,363 @@
+{
+  "format": 2,
+  "id": "data-science-43",
+  "topic": "data-science",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Explicar resultados",
+  "goal_es": "Vas a poder mostrar un resultado, decir cómo va un número este mes y qué piensas de los resultados, y pedir la opinión de otra persona.",
+  "slots": [
+    {
+      "id": "show",
+      "type": "choice",
+      "ask_es": "¿Qué muestras cuando compartes tu pantalla?",
+      "options": [
+        {
+          "en": "a chart",
+          "es": "un gráfico",
+          "say": "a chart"
+        },
+        {
+          "en": "the dashboard",
+          "es": "el dashboard",
+          "say": "de DASH-bord"
+        },
+        {
+          "en": "the results",
+          "es": "los resultados",
+          "say": "de ri-SALTS"
+        },
+        {
+          "en": "my code",
+          "es": "mi código",
+          "say": "mai koud"
+        },
+        {
+          "en": "a table",
+          "es": "una tabla",
+          "say": "a TEI-bol"
+        },
+        {
+          "en": "the report",
+          "es": "el informe",
+          "say": "de ri-PORT"
+        }
+      ]
+    },
+    {
+      "id": "updown",
+      "type": "choice",
+      "ask_es": "Piensa en un número que sigues. ¿Cómo va este mes?",
+      "options": [
+        {
+          "en": "up",
+          "es": "subió",
+          "say": "ap"
+        },
+        {
+          "en": "down",
+          "es": "bajó",
+          "say": "daun"
+        },
+        {
+          "en": "the same",
+          "es": "está igual",
+          "say": "de seim"
+        },
+        {
+          "en": "up a little",
+          "es": "subió un poco",
+          "say": "ap a LI-tol"
+        },
+        {
+          "en": "down a little",
+          "es": "bajó un poco",
+          "say": "daun a LI-tol"
+        },
+        {
+          "en": "very good",
+          "es": "está muy bien",
+          "say": "VE-ri gud"
+        }
+      ]
+    },
+    {
+      "id": "res",
+      "type": "choice",
+      "ask_es": "¿Cómo son los resultados de tu último trabajo?",
+      "options": [
+        {
+          "en": "good",
+          "es": "buenos",
+          "say": "gud"
+        },
+        {
+          "en": "very good",
+          "es": "muy buenos",
+          "say": "VE-ri gud"
+        },
+        {
+          "en": "clear",
+          "es": "claros",
+          "say": "klir"
+        },
+        {
+          "en": "interesting",
+          "es": "interesantes",
+          "say": "IN-tres-ting"
+        },
+        {
+          "en": "strange",
+          "es": "raros",
+          "say": "streinch"
+        },
+        {
+          "en": "not very clear",
+          "es": "poco claros",
+          "say": "nat VE-ri klir"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Here you can see {show}.",
+      "es": "Aquí puedes ver {show}.",
+      "say": "jir iu kan sii {show}"
+    },
+    {
+      "id": "p2",
+      "en": "The number is {updown} this month.",
+      "es": "Este mes el número {updown}.",
+      "say": "de NAM-ber is {updown} dis manz"
+    },
+    {
+      "id": "p3",
+      "en": "I think the results are {res}.",
+      "es": "Creo que los resultados son {res}.",
+      "say": "ai zink de ri-SALTS ar {res}"
+    },
+    {
+      "id": "p4",
+      "en": "What do you think?",
+      "es": "¿Qué piensas tú?",
+      "say": "uat du iu zink",
+      "reply": {
+        "en": "I think it's very clear.",
+        "es": "Creo que está muy claro.",
+        "say": "ai zink its VE-ri klir"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Maybe we need more data.",
+      "es": "Quizás necesitamos más datos.",
+      "say": "MEI-bi ui niid mor DEI-ta"
+    }
+  ],
+  "words": [
+    {
+      "en": "Here",
+      "es": "aquí",
+      "say": "jir"
+    },
+    {
+      "en": "number",
+      "es": "número",
+      "say": "NAM-ber"
+    },
+    {
+      "en": "month",
+      "es": "mes",
+      "say": "manz"
+    },
+    {
+      "en": "results",
+      "es": "resultados",
+      "say": "ri-SALTS"
+    },
+    {
+      "en": "Maybe",
+      "es": "quizás, a lo mejor",
+      "say": "MEI-bi"
+    },
+    {
+      "en": "need",
+      "es": "necesitar",
+      "say": "niid"
+    },
+    {
+      "en": "more",
+      "es": "más",
+      "say": "mor"
+    }
+  ],
+  "tip": {
+    "id": "i-think",
+    "title_es": "Creo que: I think",
+    "scene_es": "Explicas los resultados de tu trabajo.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "I think"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "Creo que",
+          "en": "I think"
+        },
+        {
+          "es": "los resultados",
+          "en": "the results"
+        },
+        {
+          "es": "son {res}",
+          "en": "are {res}"
+        }
+      ]
+    },
+    "text_es": "«Creo que» es «I think». En inglés no hace falta el «que».",
+    "why_es": "Con «I think» lo que dices pasa a ser tu opinión, no un hecho: «I think the results are good». Es la forma más simple de explicar un resultado sin sonar tajante. El «que» se puede decir («I think that…»), pero casi nadie lo dice."
+  },
+  "listen": {
+    "title_es": "Dos colegas miran un gráfico",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Here you can see the results.",
+        "es": "Aquí puedes ver los resultados.",
+        "say": "jir iu kan sii de ri-SALTS"
+      },
+      {
+        "who": "b",
+        "en": "I think the number is very good.",
+        "es": "Creo que el número está muy bien.",
+        "say": "ai zink de NAM-ber is VE-ri gud"
+      },
+      {
+        "who": "a",
+        "en": "Yes, it's up this month.",
+        "es": "Sí, subió este mes.",
+        "say": "ies its ap dis manz"
+      },
+      {
+        "who": "b",
+        "en": "Why is it up?",
+        "es": "¿Por qué subió?",
+        "say": "uai is it ap"
+      },
+      {
+        "who": "a",
+        "en": "Maybe because we have more data.",
+        "es": "Quizás porque tenemos más datos.",
+        "say": "MEI-bi bi-KOS ui jav mor DEI-ta"
+      }
+    ],
+    "about_es": [
+      "De los resultados de un trabajo",
+      "De un viaje",
+      "De una receta"
+    ],
+    "gloss": [
+      {
+        "en": "why",
+        "es": "por qué",
+        "say": "uai"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "results",
+      "es": "resultados",
+      "say": "ri-SALTS"
+    },
+    {
+      "en": "number",
+      "es": "número",
+      "say": "NAM-ber"
+    },
+    {
+      "en": "trending up",
+      "es": "va subiendo",
+      "say": "TREN-ding ap",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "results",
+      "options": [
+        "results",
+        "number",
+        "month"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What can I see here?",
+      "es": "¿Qué puedo ver aquí?",
+      "say": "uat kan ai sii jir",
+      "answer": "p1",
+      "keywords": [
+        "see"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How is the number this month?",
+      "es": "¿Cómo va el número este mes?",
+      "say": "jau is de NAM-ber dis manz",
+      "answer": "p2",
+      "keywords": [
+        "number"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Why is the number strange?",
+      "es": "¿Por qué el número es raro?",
+      "say": "uai is de NAM-ber streinch",
+      "answer": "p5",
+      "keywords": [
+        "maybe",
+        "data"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-41",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "data-science-41",
+      "phrase": "p1"
+    }
+  ]
+}

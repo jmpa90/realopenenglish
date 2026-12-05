@@ -1,0 +1,285 @@
+{
+  "format": 2,
+  "id": "data-science-41",
+  "topic": "data-science",
+  "lesson": 41,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo me siento en el trabajo",
+  "goal_es": "Vas a poder decir cómo te sientes antes de presentar, qué piensas de tu trabajo y qué haces para aprender, y reaccionar si no estás de acuerdo.",
+  "slots": [
+    {
+      "id": "feelw",
+      "type": "choice",
+      "ask_es": "¿Cómo te sientes antes de presentar?",
+      "options": [
+        {
+          "en": "nervous",
+          "es": "[nervioso/a]",
+          "say": "NER-vas"
+        },
+        {
+          "en": "a little nervous",
+          "es": "un poco [nervioso/a]",
+          "say": "a LI-tol NER-vas"
+        },
+        {
+          "en": "calm",
+          "es": "[tranquilo/a]",
+          "say": "kam"
+        },
+        {
+          "en": "fine",
+          "es": "bien",
+          "say": "fain"
+        },
+        {
+          "en": "ready",
+          "es": "[listo/a]",
+          "say": "RE-di"
+        },
+        {
+          "en": "excited",
+          "es": "[entusiasmado/a]",
+          "say": "ik-SAI-tid"
+        },
+        {
+          "en": "happy",
+          "es": "[contento/a]",
+          "say": "JA-pi"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "type": "choice",
+      "ask_es": "¿Cómo es tu trabajo?",
+      "options": [
+        {
+          "en": "interesting",
+          "es": "interesante",
+          "say": "IN-tres-ting"
+        },
+        {
+          "en": "fun",
+          "es": "entretenido",
+          "say": "fan"
+        },
+        {
+          "en": "challenging",
+          "es": "desafiante",
+          "say": "CHA-len-ying"
+        },
+        {
+          "en": "stressful",
+          "es": "estresante",
+          "say": "STRES-ful"
+        }
+      ]
+    },
+    {
+      "id": "solearn",
+      "type": "choice",
+      "ask_es": "¿Qué haces para aprender más?",
+      "options": [
+        {
+          "en": "study every week",
+          "es": "estudio todas las semanas",
+          "say": "STA-di EV-ri uiik"
+        },
+        {
+          "en": "ask a lot",
+          "es": "pregunto mucho",
+          "say": "ask a lat"
+        },
+        {
+          "en": "read a lot",
+          "es": "leo mucho",
+          "say": "riid a lat"
+        },
+        {
+          "en": "watch videos",
+          "es": "veo videos",
+          "say": "uach VI-di-ous"
+        },
+        {
+          "en": "take courses",
+          "es": "hago cursos",
+          "say": "teik KOR-sis"
+        },
+        {
+          "en": "practice every day",
+          "es": "practico todos los días",
+          "say": "PRAK-tis EV-ri dei"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I feel {feelw} before I present.",
+      "es": "Me siento {feelw} antes de presentar.",
+      "say": "ai fiil {feelw} bi-FOR ai pri-SENT"
+    },
+    {
+      "id": "p2",
+      "en": "I think my work is {how}.",
+      "es": "Creo que mi trabajo es {how}.",
+      "say": "ai zink mai uerk is {how}"
+    },
+    {
+      "id": "p3",
+      "en": "I want to learn, so I {solearn}.",
+      "es": "Quiero aprender, así que {solearn}.",
+      "say": "ai uant tu lern sou ai {solearn}"
+    },
+    {
+      "id": "p4",
+      "en": "How do you feel about your work?",
+      "es": "¿Cómo te sientes con tu trabajo?",
+      "say": "jau du iu fiil a-BAUT ior uerk",
+      "reply": {
+        "en": "Good. I like it.",
+        "es": "Bien. Me gusta.",
+        "say": "gud ai laik it"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Really? I don't think so.",
+      "es": "¿En serio? Yo creo que no.",
+      "say": "RII-li ai dount zink sou"
+    }
+  ],
+  "words": [
+    {
+      "en": "I feel",
+      "es": "me siento",
+      "say": "ai fiil"
+    },
+    {
+      "en": "before",
+      "es": "antes de",
+      "say": "bi-FOR"
+    },
+    {
+      "en": "I think",
+      "es": "creo que",
+      "say": "ai zink"
+    },
+    {
+      "en": "so",
+      "es": "así que",
+      "say": "sou"
+    }
+  ],
+  "tip": {
+    "id": "so",
+    "title_es": "So: así que",
+    "scene_es": "Cuentas qué haces para aprender más.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "so"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "so",
+        "because"
+      ]
+    },
+    "text_es": "«So» es «así que»: después viene lo que haces. «Because» es «porque».",
+    "why_es": "Las dos unen una razón con lo que pasa, en orden contrario. «I want to learn, so I study»: primero la razón, después lo que haces. «I study because I want to learn»: primero lo que haces, después la razón."
+  },
+  "hunt": [
+    {
+      "en": "I think",
+      "es": "creo que",
+      "say": "ai zink"
+    },
+    {
+      "en": "so",
+      "es": "así que",
+      "say": "sou"
+    },
+    {
+      "en": "no worries",
+      "es": "no te preocupes",
+      "say": "nou UER-is",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "think",
+      "options": [
+        "think",
+        "before",
+        "so"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How do you feel before you present?",
+      "es": "¿Cómo te sientes antes de presentar?",
+      "say": "jau du iu fiil bi-FOR iu pri-SENT",
+      "answer": "p1",
+      "keywords": [
+        "feel"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you think of your work?",
+      "es": "¿Qué piensas de tu trabajo?",
+      "say": "uat du iu zink ov ior uerk",
+      "answer": "p2",
+      "keywords": [
+        "think"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is English very hard?",
+      "es": "¿El inglés es muy difícil?",
+      "say": "is IN-glish VE-ri jard",
+      "answer": "p5",
+      "keywords": [
+        "think"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-39",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "data-science-4",
+      "phrase": "p1"
+    }
+  ]
+}
