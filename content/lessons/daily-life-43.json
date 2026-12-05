@@ -1,0 +1,291 @@
+{
+  "format": 2,
+  "id": "daily-life-43",
+  "topic": "daily-life",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que opino",
+  "goal_es": "Vas a poder decir qué piensas de tu barrio y del inglés, decir «a lo mejor, no estoy seguro» y preguntarle a alguien qué opina.",
+  "slots": [
+    {
+      "id": "nbq",
+      "type": "choice",
+      "ask_es": "¿Qué piensas de tu barrio?",
+      "options": [
+        {
+          "en": "very nice",
+          "es": "muy lindo",
+          "say": "VE-ri nais"
+        },
+        {
+          "en": "quiet",
+          "es": "tranquilo",
+          "say": "KUAI-et"
+        },
+        {
+          "en": "noisy",
+          "es": "ruidoso",
+          "say": "NOI-si"
+        },
+        {
+          "en": "safe",
+          "es": "seguro",
+          "say": "seif"
+        },
+        {
+          "en": "expensive",
+          "es": "caro",
+          "say": "ik-SPEN-siv"
+        },
+        {
+          "en": "a good place",
+          "es": "un buen lugar",
+          "say": "a gud pleis"
+        }
+      ]
+    },
+    {
+      "id": "engthink",
+      "type": "choice",
+      "ask_es": "¿Qué piensas del inglés?",
+      "options": [
+        {
+          "en": "easy",
+          "es": "fácil",
+          "say": "II-si"
+        },
+        {
+          "en": "hard",
+          "es": "difícil",
+          "say": "jard"
+        },
+        {
+          "en": "important",
+          "es": "importante",
+          "say": "im-POR-tant"
+        },
+        {
+          "en": "useful",
+          "es": "útil",
+          "say": "IUS-ful"
+        },
+        {
+          "en": "new",
+          "es": "nuevo",
+          "say": "nu"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I think my neighborhood is {nbq}.",
+      "es": "Creo que mi barrio es {nbq}.",
+      "say": "ai zink mai NEI-ber-jud is {nbq}"
+    },
+    {
+      "id": "p2",
+      "en": "I think English is {engthink} for me.",
+      "es": "Creo que el inglés es {engthink} para mí.",
+      "say": "ai zink IN-glish is {engthink} for mi"
+    },
+    {
+      "id": "p3",
+      "en": "What do you think about it?",
+      "es": "¿Qué piensas tú?",
+      "say": "uat du iu zink a-BAUT it",
+      "reply": {
+        "en": "I think it's great.",
+        "es": "Creo que está muy bien.",
+        "say": "ai zink its greit"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "Maybe. I'm not sure.",
+      "es": "A lo mejor. No estoy [seguro/a].",
+      "say": "MEI-bi aim nat shur"
+    },
+    {
+      "id": "p5",
+      "en": "I think it's a good idea.",
+      "es": "Creo que es una buena idea.",
+      "say": "ai zink its a gud ai-DII-a"
+    }
+  ],
+  "words": [
+    {
+      "en": "for me",
+      "es": "para mí",
+      "say": "for mi"
+    },
+    {
+      "en": "Maybe",
+      "es": "a lo mejor, quizás",
+      "say": "MEI-bi"
+    },
+    {
+      "en": "not sure",
+      "es": "no estoy seguro, segura",
+      "say": "nat shur"
+    },
+    {
+      "en": "idea",
+      "es": "idea",
+      "say": "ai-DII-a"
+    }
+  ],
+  "tip": {
+    "id": "dont-think-so",
+    "title_es": "Cuando no estás seguro",
+    "scene_es": "Alguien te pregunta algo y no sabes qué decir.",
+    "phrases": [
+      "p4"
+    ],
+    "focus": [
+      "Maybe"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Maybe",
+        "Yes"
+      ]
+    },
+    "text_es": "«Maybe» es «a lo mejor». Con «I'm not sure» dices que no estás seguro.",
+    "why_es": "No siempre hay que responder sí o no. «Maybe» (a lo mejor) y «I'm not sure» (no estoy seguro) te dan tiempo para pensar."
+  },
+  "listen": {
+    "title_es": "Dos personas hablan del inglés",
+    "lines": [
+      {
+        "who": "a",
+        "en": "What do you think about English?",
+        "es": "¿Qué piensas del inglés?",
+        "say": "uat du iu zink a-BAUT IN-glish"
+      },
+      {
+        "who": "b",
+        "en": "I think it's hard. But I like it.",
+        "es": "Creo que es difícil. Pero me gusta.",
+        "say": "ai zink its jard bat ai laik it"
+      },
+      {
+        "who": "a",
+        "en": "Me too. It's useful.",
+        "es": "Yo también. Es útil.",
+        "say": "mi tu its IUS-ful"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "But",
+        "es": "pero",
+        "say": "bat"
+      }
+    ],
+    "about_es": [
+      "De lo que piensan del inglés",
+      "De lo que compraron ayer",
+      "De a qué hora almuerzan"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "Maybe",
+      "es": "a lo mejor",
+      "say": "MEI-bi"
+    },
+    {
+      "en": "idea",
+      "es": "idea",
+      "say": "ai-DII-a"
+    },
+    {
+      "en": "I agree",
+      "es": "estoy de acuerdo",
+      "say": "ai a-GRII",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "think",
+      "options": [
+        "think",
+        "idea",
+        "sure"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you think of your neighborhood?",
+      "es": "¿Qué piensas de tu barrio?",
+      "say": "uat du iu zink ov ior NEI-ber-jud",
+      "answer": "p1",
+      "keywords": [
+        "neighborhood"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Is English hard for you?",
+      "es": "¿El inglés es difícil para ti?",
+      "say": "is IN-glish jard for iu",
+      "answer": "p2",
+      "keywords": [
+        "english"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is it a good idea?",
+      "es": "¿Es una buena idea?",
+      "say": "is it a gud ai-DII-a",
+      "answer": "p5",
+      "keywords": [
+        "idea"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-41",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-4",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-39",
+      "phrase": "p1"
+    }
+  ]
+}

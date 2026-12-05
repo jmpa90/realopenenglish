@@ -1,0 +1,361 @@
+{
+  "format": 2,
+  "id": "daily-life-44",
+  "topic": "daily-life",
+  "lesson": 44,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo me siento en la casa",
+  "goal_es": "Vas a poder decir cómo te sientes en la casa, qué te duele un poco y qué vas a hacer por eso, y preguntarle a alguien cómo se siente.",
+  "slots": [
+    {
+      "id": "person",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 20
+    },
+    {
+      "id": "feelhome",
+      "type": "choice",
+      "ask_es": "¿Cómo te sientes en la casa?",
+      "options": [
+        {
+          "en": "happy",
+          "es": "[contento/a]",
+          "say": "JA-pi"
+        },
+        {
+          "en": "calm",
+          "es": "[tranquilo/a]",
+          "say": "kam"
+        },
+        {
+          "en": "good",
+          "es": "bien",
+          "say": "gud"
+        },
+        {
+          "en": "safe",
+          "es": "[seguro/a]",
+          "say": "seif"
+        },
+        {
+          "en": "a little alone",
+          "es": "un poco [solo/a]",
+          "say": "a LI-tol a-LOUN"
+        },
+        {
+          "en": "tired",
+          "es": "[cansado/a]",
+          "say": "TAI-erd"
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "type": "choice",
+      "ask_es": "Cuando te duele algo, ¿qué es muchas veces?",
+      "options": [
+        {
+          "en": "back",
+          "es": "la espalda",
+          "say": "bak"
+        },
+        {
+          "en": "head",
+          "es": "la cabeza",
+          "say": "jed"
+        },
+        {
+          "en": "knee",
+          "es": "la rodilla",
+          "say": "nii"
+        },
+        {
+          "en": "neck",
+          "es": "el cuello",
+          "say": "nek"
+        },
+        {
+          "en": "stomach",
+          "es": "el estómago",
+          "say": "STA-mak"
+        },
+        {
+          "en": "shoulder",
+          "es": "el hombro",
+          "say": "SHOUL-der"
+        },
+        {
+          "en": "leg",
+          "es": "la pierna",
+          "say": "leg"
+        },
+        {
+          "en": "hand",
+          "es": "la mano",
+          "say": "jand"
+        }
+      ]
+    },
+    {
+      "id": "sodo",
+      "type": "choice",
+      "ask_es": "¿Qué vas a hacer hoy para sentirte bien?",
+      "options": [
+        {
+          "en": "rest",
+          "es": "descansar",
+          "say": "rest"
+        },
+        {
+          "en": "see a doctor",
+          "es": "ir al doctor",
+          "say": "sii a DAK-ter"
+        },
+        {
+          "en": "take a walk",
+          "es": "salir a caminar",
+          "say": "teik a uok"
+        },
+        {
+          "en": "drink some tea",
+          "es": "tomar un té",
+          "say": "drink sam tii"
+        },
+        {
+          "en": "sleep a lot",
+          "es": "dormir harto",
+          "say": "sliip a lat"
+        },
+        {
+          "en": "call my family",
+          "es": "llamar a mi familia",
+          "say": "kol mai FA-mi-li"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I feel {feelhome} at home.",
+      "es": "En la casa me siento {feelhome}.",
+      "say": "ai fiil {feelhome} at joum"
+    },
+    {
+      "id": "p2",
+      "en": "My {body} hurts a little.",
+      "es": "Me duele un poco {body}.",
+      "say": "mai {body} jerts a LI-tol"
+    },
+    {
+      "id": "p3",
+      "en": "How are you feeling today?",
+      "es": "¿Cómo te sientes hoy?",
+      "say": "jau ar iu FII-ling tu-DEI",
+      "reply": {
+        "en": "I'm good, thanks.",
+        "es": "Bien, gracias.",
+        "say": "aim gud zanks"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "So I'm going to {sodo} today.",
+      "es": "Así que hoy voy a {sodo}.",
+      "say": "sou aim GOU-ing tu {sodo} tu-DEI"
+    },
+    {
+      "id": "p5",
+      "en": "{person} always helps me.",
+      "es": "{person} siempre me ayuda.",
+      "say": "{person} OL-ueis jelps mi"
+    }
+  ],
+  "words": [
+    {
+      "en": "hurts",
+      "es": "duele",
+      "say": "jerts"
+    },
+    {
+      "en": "a little",
+      "es": "un poco",
+      "say": "a LI-tol"
+    },
+    {
+      "en": "feeling",
+      "es": "sintiendo",
+      "say": "FII-ling"
+    },
+    {
+      "en": "So",
+      "es": "así que",
+      "say": "sou"
+    }
+  ],
+  "tip": {
+    "id": "hurts",
+    "title_es": "Me duele: My … hurts",
+    "scene_es": "Le cuentas a alguien que te duele algo.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "hurts"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "{body}",
+          "en": "My {body}"
+        },
+        {
+          "es": "me duele",
+          "en": "hurts"
+        },
+        {
+          "es": "un poco",
+          "en": "a little."
+        }
+      ]
+    },
+    "text_es": "En inglés primero va lo que duele, con «My»: «My back hurts».",
+    "why_es": "En español decimos «me duele la espalda». En inglés se dice «mi espalda duele»: «My back hurts». Con «My» y no con «the»."
+  },
+  "listen": {
+    "title_es": "Dos personas hablan de cómo se sienten",
+    "lines": [
+      {
+        "who": "a",
+        "en": "How are you feeling today?",
+        "es": "¿Cómo te sientes hoy?",
+        "say": "jau ar iu FII-ling tu-DEI"
+      },
+      {
+        "who": "b",
+        "en": "My head hurts a little.",
+        "es": "Me duele un poco la cabeza.",
+        "say": "mai jed jerts a LI-tol"
+      },
+      {
+        "who": "a",
+        "en": "So rest at home today.",
+        "es": "Entonces descansa en la casa hoy.",
+        "say": "sou rest at joum tu-DEI"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "rest",
+        "es": "descansar",
+        "say": "rest"
+      }
+    ],
+    "about_es": [
+      "De cómo se siente una persona",
+      "De lo que van a comprar",
+      "De su barrio"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "hurts",
+      "es": "duele",
+      "say": "jerts"
+    },
+    {
+      "en": "a little",
+      "es": "un poco",
+      "say": "a LI-tol"
+    },
+    {
+      "en": "get well soon",
+      "es": "que te mejores",
+      "say": "guet uel sun",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "hurts",
+      "options": [
+        "hurts",
+        "little",
+        "feeling"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How do you feel at home?",
+      "es": "¿Cómo te sientes en la casa?",
+      "say": "jau du iu fiil at joum",
+      "answer": "p1",
+      "keywords": [
+        "feel"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Are you OK?",
+      "es": "¿Estás bien?",
+      "say": "ar iu ou-KEI",
+      "answer": "p2",
+      "keywords": [
+        "hurts"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Does {person} help you?",
+      "es": "¿{person} te ayuda?",
+      "say": "das {person} jelp iu",
+      "answer": "p5",
+      "keywords": [
+        "helps"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-42",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-40",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-38",
+      "phrase": "p2"
+    }
+  ]
+}
