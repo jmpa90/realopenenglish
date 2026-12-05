@@ -1,0 +1,341 @@
+{
+  "format": 2,
+  "id": "daily-life-37",
+  "topic": "daily-life",
+  "lesson": 37,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi día de ayer",
+  "goal_es": "Vas a poder contar tu día de ayer en orden: a qué hora te levantaste, qué hiciste primero, después y al final. Y preguntarle a alguien qué hizo anoche.",
+  "slots": [
+    {
+      "id": "gotup",
+      "type": "choice",
+      "ask_es": "Ayer, ¿a qué hora te levantaste?",
+      "options": [
+        {
+          "en": "early",
+          "es": "temprano",
+          "say": "ER-li"
+        },
+        {
+          "en": "late",
+          "es": "tarde",
+          "say": "leit"
+        },
+        {
+          "en": "at six",
+          "es": "a las seis",
+          "say": "at siks"
+        },
+        {
+          "en": "at seven",
+          "es": "a las siete",
+          "say": "at SE-ven"
+        },
+        {
+          "en": "at eight",
+          "es": "a las ocho",
+          "say": "at eit"
+        },
+        {
+          "en": "at nine",
+          "es": "a las nueve",
+          "say": "at nain"
+        }
+      ]
+    },
+    {
+      "id": "made",
+      "type": "choice",
+      "ask_es": "¿Qué fue lo primero que hiciste?",
+      "options": [
+        {
+          "en": "coffee",
+          "es": "café",
+          "say": "KO-fi"
+        },
+        {
+          "en": "tea",
+          "es": "té",
+          "say": "tii"
+        },
+        {
+          "en": "breakfast",
+          "es": "el desayuno",
+          "say": "BREK-fast"
+        },
+        {
+          "en": "my bed",
+          "es": "la cama",
+          "say": "mai bed"
+        },
+        {
+          "en": "lunch",
+          "es": "el almuerzo",
+          "say": "lanch"
+        }
+      ]
+    },
+    {
+      "id": "took",
+      "type": "choice",
+      "ask_es": "¿Y después?",
+      "options": [
+        {
+          "en": "the bus",
+          "es": "tomé la micro",
+          "say": "de bas"
+        },
+        {
+          "en": "the metro",
+          "es": "tomé el metro",
+          "say": "de ME-trou"
+        },
+        {
+          "en": "a taxi",
+          "es": "tomé un taxi",
+          "say": "a TAK-si"
+        },
+        {
+          "en": "a shower",
+          "es": "me duché",
+          "say": "a SHAU-er"
+        },
+        {
+          "en": "a nap",
+          "es": "dormí siesta",
+          "say": "a nap"
+        },
+        {
+          "en": "a walk",
+          "es": "salí a caminar",
+          "say": "a uok"
+        }
+      ]
+    },
+    {
+      "id": "saw",
+      "type": "choice",
+      "ask_es": "¿A quién o qué viste después?",
+      "options": [
+        {
+          "en": "my family",
+          "es": "a mi familia",
+          "say": "mai FA-mi-li"
+        },
+        {
+          "en": "my friends",
+          "es": "a mis amigos",
+          "say": "mai frends"
+        },
+        {
+          "en": "my neighbors",
+          "es": "a mis vecinos",
+          "say": "mai NEI-bers"
+        },
+        {
+          "en": "the doctor",
+          "es": "al doctor",
+          "say": "de DAK-ter"
+        },
+        {
+          "en": "a movie",
+          "es": "una película",
+          "say": "a MU-vi"
+        },
+        {
+          "en": "the news",
+          "es": "las noticias",
+          "say": "de nus"
+        },
+        {
+          "en": "my grandkids",
+          "es": "a mis nietos",
+          "say": "mai GRAND-kids"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Yesterday I got up {gotup}.",
+      "es": "Ayer me levanté {gotup}.",
+      "say": "IES-ter-dei ai gat ap {gotup}"
+    },
+    {
+      "id": "p2",
+      "en": "First I made {made}.",
+      "es": "Primero hice {made}.",
+      "say": "ferst ai meid {made}"
+    },
+    {
+      "id": "p3",
+      "en": "Then I took {took}.",
+      "es": "Después {took}.",
+      "say": "den ai tuk {took}"
+    },
+    {
+      "id": "p4",
+      "en": "After that I saw {saw}.",
+      "es": "Después de eso vi {saw}.",
+      "say": "AF-ter dat ai so {saw}"
+    },
+    {
+      "id": "p5",
+      "en": "What did you do last night?",
+      "es": "¿Qué hiciste anoche?",
+      "say": "uat did iu du last nait",
+      "reply": {
+        "en": "I watched a movie.",
+        "es": "Vi una película.",
+        "say": "ai uacht a MU-vi"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "made",
+      "es": "hice",
+      "say": "meid"
+    },
+    {
+      "en": "took",
+      "es": "tomé",
+      "say": "tuk"
+    },
+    {
+      "en": "After that",
+      "es": "después de eso",
+      "say": "AF-ter dat"
+    },
+    {
+      "en": "saw",
+      "es": "vi",
+      "say": "so"
+    }
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Ayer: took, no take",
+    "scene_es": "Cuentas cómo fue tu día de ayer.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "took"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "took",
+        "take"
+      ]
+    },
+    "text_es": "Hoy es «I take» y ayer, «I took». Algunas acciones cambian entera en el pasado.",
+    "why_es": "Muchas acciones solo suman «-ed» en el pasado: «watch», «watched». Otras cambian de forma: «take», «took»; «make», «made»; «see», «saw». Se aprenden de a una, como en español «voy» y «fui»."
+  },
+  "hunt": [
+    {
+      "en": "took",
+      "es": "tomé",
+      "say": "tuk"
+    },
+    {
+      "en": "saw",
+      "es": "vi",
+      "say": "so"
+    },
+    {
+      "en": "the other day",
+      "es": "el otro día",
+      "say": "de A-der dei",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "made",
+      "options": [
+        "made",
+        "took",
+        "saw"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "Then",
+      "options": [
+        "Then",
+        "Yesterday",
+        "What"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When did you get up yesterday?",
+      "es": "¿A qué hora te levantaste ayer?",
+      "say": "uen did iu guet ap IES-ter-dei",
+      "answer": "p1",
+      "keywords": [
+        "yesterday"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you do first?",
+      "es": "¿Qué hiciste primero?",
+      "say": "uat did iu du ferst",
+      "answer": "p2",
+      "keywords": [
+        "first"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who did you see?",
+      "es": "¿A quién viste?",
+      "say": "ju did iu sii",
+      "answer": "p4",
+      "keywords": [
+        "saw"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-25",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-27",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-35",
+      "phrase": "p1"
+    }
+  ]
+}

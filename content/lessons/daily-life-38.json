@@ -1,0 +1,301 @@
+{
+  "format": 2,
+  "id": "daily-life-38",
+  "topic": "daily-life",
+  "lesson": 38,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La última vez que nos vimos",
+  "goal_es": "Vas a poder contar cuándo viste a esa persona, qué hicieron juntos y qué te regaló. Y preguntarle a alguien cómo estuvo su fin de semana.",
+  "slots": [
+    {
+      "id": "person",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 20
+    },
+    {
+      "id": "sawwhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo viste a esa persona por última vez?",
+      "options": [
+        {
+          "en": "yesterday",
+          "es": "ayer",
+          "say": "IES-ter-dei"
+        },
+        {
+          "en": "last week",
+          "es": "la semana pasada",
+          "say": "last uiik"
+        },
+        {
+          "en": "last weekend",
+          "es": "el fin de semana pasado",
+          "say": "last UIIK-end"
+        },
+        {
+          "en": "two days ago",
+          "es": "hace dos días",
+          "say": "tu deis a-GOU"
+        },
+        {
+          "en": "a month ago",
+          "es": "hace un mes",
+          "say": "a manz a-GOU"
+        },
+        {
+          "en": "last year",
+          "es": "el año pasado",
+          "say": "last yir"
+        }
+      ]
+    },
+    {
+      "id": "wehad",
+      "type": "choice",
+      "ask_es": "¿Qué hicieron juntos?",
+      "options": [
+        {
+          "en": "lunch",
+          "es": "almorzamos",
+          "say": "lanch"
+        },
+        {
+          "en": "tea",
+          "es": "tomamos once",
+          "say": "tii"
+        },
+        {
+          "en": "coffee",
+          "es": "tomamos café",
+          "say": "KO-fi"
+        },
+        {
+          "en": "dinner",
+          "es": "cenamos",
+          "say": "DI-ner"
+        }
+      ]
+    },
+    {
+      "id": "gave",
+      "type": "choice",
+      "ask_es": "Alguna vez, ¿qué te dio esa persona?",
+      "options": [
+        {
+          "en": "a hug",
+          "es": "un abrazo",
+          "say": "a jag"
+        },
+        {
+          "en": "a gift",
+          "es": "un regalo",
+          "say": "a guift"
+        },
+        {
+          "en": "some food",
+          "es": "comida",
+          "say": "sam fud"
+        },
+        {
+          "en": "a cake",
+          "es": "una torta",
+          "say": "a keik"
+        },
+        {
+          "en": "good advice",
+          "es": "un buen consejo",
+          "say": "gud ad-VAIS"
+        },
+        {
+          "en": "a book",
+          "es": "un libro",
+          "say": "a buk"
+        },
+        {
+          "en": "flowers",
+          "es": "flores",
+          "say": "FLAU-ers"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I saw {person} {sawwhen}.",
+      "es": "Vi a {person} {sawwhen}.",
+      "say": "ai so {person} {sawwhen}"
+    },
+    {
+      "id": "p2",
+      "en": "We had {wehad} together.",
+      "es": "{wehad} juntos.",
+      "say": "ui jad {wehad} tu-GUE-der"
+    },
+    {
+      "id": "p3",
+      "en": "{he} gave me {gave}.",
+      "es": "Me dio {gave}.",
+      "say": "{he} gueiv mi {gave}"
+    },
+    {
+      "id": "p4",
+      "en": "Did you have a good weekend?",
+      "es": "¿Tuviste un buen fin de semana?",
+      "say": "did iu jav a gud UIIK-end",
+      "reply": {
+        "en": "Yes, it was great.",
+        "es": "Sí, estuvo muy bueno.",
+        "say": "ies it uas greit"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "We had a great time.",
+      "es": "Lo pasamos muy bien.",
+      "say": "ui jad a greit taim"
+    }
+  ],
+  "words": [
+    {
+      "en": "saw",
+      "es": "vi",
+      "say": "so"
+    },
+    {
+      "en": "gave",
+      "es": "dio",
+      "say": "gueiv"
+    },
+    {
+      "en": "good",
+      "es": "bueno",
+      "say": "gud"
+    },
+    {
+      "en": "great",
+      "es": "muy bueno",
+      "say": "greit"
+    }
+  ],
+  "tip": {
+    "id": "people-past",
+    "title_es": "En pasado, sin s",
+    "scene_es": "Cuentas qué te dio esa persona.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "gave"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "gave",
+        "gives"
+      ]
+    },
+    "text_es": "Para lo que esa persona hizo, «gave», sin s. En pasado la s no va.",
+    "why_es": "Hoy: «She gives me flowers», con s. Ayer: «She gave me flowers». En pasado la forma es la misma para ti y para otra persona: «I gave», «He gave»."
+  },
+  "hunt": [
+    {
+      "en": "saw",
+      "es": "vi",
+      "say": "so"
+    },
+    {
+      "en": "gave",
+      "es": "dio",
+      "say": "gueiv"
+    },
+    {
+      "en": "miss you",
+      "es": "te echo de menos",
+      "say": "mis iu",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "gave",
+      "options": [
+        "gave",
+        "saw",
+        "good"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When did you see {person}?",
+      "es": "¿Cuándo viste a {person}?",
+      "say": "uen did iu sii {person}",
+      "answer": "p1",
+      "keywords": [
+        "saw"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you do together?",
+      "es": "¿Qué hicieron juntos?",
+      "say": "uat did iu du tu-GUE-der",
+      "answer": "p2",
+      "keywords": [
+        "together"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What did {person} give you?",
+      "es": "¿Qué te dio {person}?",
+      "say": "uat did {person} guiv iu",
+      "answer": "p3",
+      "keywords": [
+        "gave"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-36",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-28",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-32",
+      "phrase": "p1"
+    }
+  ]
+}
