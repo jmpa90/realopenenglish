@@ -10,7 +10,8 @@ Node in `tests/logic.test.js`), `js/review.js` (the review of the learner's own 
 size of the profile, `window.YER`, `tests/review.test.js`), `js/own.js` (where a learner's own words go: it adds its
 functions to `window.YE`, and Node `require`s it in place of `js/logic.js`), `js/audiokey.js` (the name of a phrase's
 audio file, shared with `tools/audio/`), `js/pwa-logic.js` (the installable app without the DOM, `window.YEPWA`,
-`tests/pwa.test.js`), the 24 files of `js/app/` (the screens), and `js/player.js` (the lesson
+`tests/pwa.test.js`), `js/metrics.js` (the anonymous usage beacon, `window.YEM`,
+`tests/metrics.test.js`, `docs/metrics.md`), the 24 files of `js/app/` (the screens), and `js/player.js` (the lesson
 player). `intro/` is fetched by the landing only. CI uploads `js/` recursively with `no-cache`, as before. `sw.js` (the service worker) and `manifest.webmanifest` sit at the root,
 the icons in `assets/icons/` (`docs/pwa.md`).
 
@@ -38,6 +39,12 @@ use any); `boot.js` is last and publishes `window.YEApp` for `js/player.js`.
 A new screen is a new file of `js/app/` plus one `<script>` line in `index.html` before `boot.js` (and its name in
 `window.YEApp` if the player needs it). A new top-level folder (not under `js/`, `content/`, `assets/`) also needs
 the upload step of `.github/workflows/ci.yml` and the allow-list of `tests/local_server.py`.
+
+## Backend modules
+
+`backend/app.py` routes; `interest.py` (shared with the worker), `metrics.py` (the beacon `/api/e` and the daily
+counters) and `dashboard.py` (the owner's page `/api/admin/metrics`) are small modules beside it; CI and
+`infra/deploy.sh` zip each one by name. Usage metrics: `docs/metrics.md`.
 
 ## Content
 
