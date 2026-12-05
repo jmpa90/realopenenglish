@@ -26,6 +26,7 @@
     ]},
     {"id": "afterlong", "type": "choice", "ask_es": "¿Cómo quedas después de un viaje largo?", "options": [
       {"en": "nothing hurts", "es": "no me duele nada", "say": "NA-zing jerts"},
+      {"en": "I'm tired", "es": "quedo [cansado/a]", "say": "aim TAI-erd"},
       {"en": "my back hurts", "es": "me duele la espalda", "say": "mai bak jerts"},
       {"en": "my legs hurt", "es": "me duelen las piernas", "say": "mai legs jert"},
       {"en": "my feet hurt", "es": "me duelen los pies", "say": "mai fiit jert"},
@@ -58,14 +59,14 @@
     {"en": "So", "es": "así que, por eso", "say": "sou"}
   ],
   "tip": {
-    "id": "i-think",
-    "title_es": "Creo que: I think",
-    "scene_es": "Alguien te pregunta qué lugar te parece lindo.",
-    "phrases": ["p2"],
-    "focus": ["I think"],
-    "show": {"kind": "place"},
-    "text_es": "«I think» va al comienzo y después tu opinión. El «que» de «creo que» no se dice.",
-    "why_es": "En español decimos «Creo que el sur es muy hermoso». En inglés no hace falta nada entre I think y la opinión: «I think the south is very beautiful». Se puede poner that, pero casi nadie lo dice."
+    "id": "i-feel",
+    "title_es": "Me siento: I feel",
+    "scene_es": "Alguien te pregunta cómo te sientes cuando viajas.",
+    "phrases": ["p1"],
+    "focus": ["I feel"],
+    "show": {"kind": "missing", "options": ["I feel", "Me feel"]},
+    "text_es": "«Me siento» es «I feel». En inglés no lleva «me»: la frase parte por «I».",
+    "why_es": "En español decimos «me siento libre». En inglés es I feel y cómo te sientes, sin nada en medio: «I feel free», «I feel happy». Con «creo que» pasa algo parecido: «I think» y la opinión, sin «que»."
   },
   "hunt": [
     {"en": "I feel", "es": "me siento", "say": "ai fiil"},
@@ -74,7 +75,7 @@
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
-    {"type": "fill_gap", "phrase": "p2", "gap": "think", "options": ["think", "feel", "far"]},
+    {"type": "fill_gap", "phrase": "p2", "gap": "think", "options": ["think", "far", "always"]},
     {"type": "order_words", "phrase": "p3"},
     {"type": "choose_phrase", "phrase": "p4"},
     {"type": "order_words", "phrase": "p5"}

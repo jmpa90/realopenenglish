@@ -6,10 +6,10 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "El viaje que sueño",
-  "goal_es": "Vas a poder contar a dónde vas a ir algún día, cómo prefieres viajar, invitar a alguien y decir qué vas a hacer para ese viaje.",
+  "goal_es": "Vas a poder contar a dónde vas a ir algún día, qué es mejor para ti para viajar, invitar a alguien y decir qué vas a hacer para ese viaje.",
   "slots": [
     {"id": "dream", "name_of": "place", "type": "name", "optional": true, "ask_es": "¿A qué lugar quieres ir algún día?", "placeholder_es": "Escribe el lugar"},
-    {"id": "vs", "type": "choice", "ask_es": "¿Cómo prefieres viajar?", "options": [
+    {"id": "vs", "type": "choice", "ask_es": "Para viajar, ¿qué es mejor para ti?", "options": [
       {"en": "The bus", "es": "el bus", "say": "de bas"},
       {"en": "The train", "es": "el tren", "say": "de trein"},
       {"en": "The plane", "es": "el avión", "say": "de plein"},
@@ -34,7 +34,7 @@
   "tip": {
     "id": "comparing",
     "title_es": "Mejor se dice better",
-    "scene_es": "Cuentas cómo prefieres viajar.",
+    "scene_es": "Cuentas qué es mejor para ti para viajar.",
     "phrases": ["p2"],
     "focus": ["better"],
     "show": {"kind": "missing", "options": ["better", "more good"]},
@@ -45,7 +45,7 @@
     "lines": [
       {"who": "a", "en": "Let's go out on Sunday.", "es": "Salgamos el domingo.", "say": "lets gou aut on SAN-dei"},
       {"who": "b", "en": "OK. Do you want to take the bus?", "es": "Ya. ¿Quieres tomar el bus?", "say": "ou-KEI du iu uant tu teik de bas"},
-      {"who": "a", "en": "The car is better. I'll take my car.", "es": "Es mejor el auto. Yo llevo mi auto.", "say": "de kar is BE-ter ail teik mai kar"},
+      {"who": "a", "en": "The car is better. I'll bring my car.", "es": "Es mejor el auto. Yo llevo mi auto.", "say": "de kar is BE-ter ail bring mai kar"},
       {"who": "b", "en": "OK. See you on Sunday.", "es": "Ya. Nos vemos el domingo.", "say": "ou-KEI sii iu on SAN-dei"}
     ],
     "gloss": [
@@ -67,7 +67,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "Where do you want to go?", "es": "¿A dónde quieres ir?", "say": "uer du iu uant tu gou", "answer": "p1", "keywords": ["go"]},
-    {"id": "q2", "en": "How do you like to travel?", "es": "¿Cómo te gusta viajar?", "say": "jau du iu laik tu TRA-vel", "answer": "p2", "keywords": ["better"]},
+    {"id": "q2", "en": "What is better for you?", "es": "¿Qué es mejor para ti?", "say": "uat is BE-ter for iu", "answer": "p2", "keywords": ["better"]},
     {"id": "q3", "en": "What do you want to see?", "es": "¿Qué quieres conocer?", "say": "uat du iu uant tu sii", "answer": "p3", "keywords": ["more", "places"]}
   ],
   "review": [

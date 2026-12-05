@@ -9,9 +9,9 @@
   "goal_es": "Vas a poder preguntar cómo viaja otra persona, decir cómo te gusta viajar y dónde guardas tus fotos, y pedir que te hablen más lento.",
   "slots": [
     {
-      "id": "how",
+      "id": "likehow",
       "type": "choice",
-      "ask_es": "¿Cómo viajas casi siempre?",
+      "ask_es": "¿Cómo te gusta más viajar?",
       "options": [
         {
           "en": "by car",
@@ -53,7 +53,7 @@
         {
           "en": "in an album",
           "es": "en un álbum",
-          "say": "in an AL-bum"
+          "say": "in an AL-bam"
         },
         {
           "en": "in a box",
@@ -77,9 +77,9 @@
     },
     {
       "id": "p2",
-      "en": "I like to travel {how}.",
-      "es": "Me gusta viajar {how}.",
-      "say": "ai laik tu TRA-vel {how}"
+      "en": "I like to travel {likehow}.",
+      "es": "Me gusta viajar {likehow}.",
+      "say": "ai laik tu TRA-vel {likehow}"
     },
     {
       "id": "p3",
@@ -134,20 +134,20 @@
     }
   ],
   "tip": {
-    "id": "them",
-    "title_es": "Them va después de la acción",
-    "scene_es": "Cuentas dónde guardas las fotos de tus viajes.",
+    "id": "wh-do",
+    "title_es": "Cómo, dónde, qué: primero esa palabra",
+    "scene_es": "Quieres saber cómo viaja la otra persona.",
     "phrases": [
-      "p3"
+      "p1"
     ],
     "focus": [
-      "them"
+      "How"
     ],
     "show": {
       "kind": "place"
     },
-    "text_es": "En español «las» va antes de la acción. En inglés «them» va después.",
-    "why_es": "En español decimos «las guardo»: primero las, después la acción. En inglés es al revés: «I keep them». Them sirve para los y para las, para personas y para cosas."
+    "text_es": "La palabra de la pregunta va primero. Después viene «do you».",
+    "why_es": "En español basta con «¿Cómo viajas?». En inglés la palabra de la pregunta va primero y después do you: «How do you travel?». Lo mismo con Where y What: «Where do you…?», «What do you…?»."
   },
   "hunt": [
     {

@@ -5,8 +5,8 @@
   "lesson": 23,
   "kind": "lesson",
   "level": "a0",
-  "title_es": "Dónde vive y qué tiene",
-  "goal_es": "Vas a poder contar dónde vive la persona con quien viajas o quieres viajar, qué idiomas habla y qué tiene para viajar, y preguntar por el pasaporte.",
+  "title_es": "Cuánto viaja y qué tiene",
+  "goal_es": "Vas a poder contar cuánto viaja la persona con quien viajas o quieres viajar, qué idiomas habla y qué tiene para viajar, y preguntar por el pasaporte.",
   "slots": [
     {
       "id": "tripmate",
@@ -17,39 +17,34 @@
       "max": 15
     },
     {
-      "id": "tmlives",
+      "id": "tmtravels",
       "type": "choice",
-      "ask_es": "¿Dónde vive esa persona?",
+      "ask_es": "¿Cuánto viaja esa persona?",
       "options": [
         {
-          "en": "near me",
-          "es": "cerca de mí",
-          "say": "nir mi"
+          "en": "a lot",
+          "es": "mucho",
+          "say": "a lat"
         },
         {
-          "en": "with me",
-          "es": "conmigo",
-          "say": "uiz mi"
+          "en": "a little",
+          "es": "un poco",
+          "say": "a LI-tol"
         },
         {
-          "en": "in my city",
-          "es": "en mi ciudad",
-          "say": "in mai SI-ti"
+          "en": "very little",
+          "es": "muy poco",
+          "say": "VE-ri LI-tol"
         },
         {
-          "en": "in another city",
-          "es": "en otra ciudad",
-          "say": "in a-NA-der SI-ti"
+          "en": "every summer",
+          "es": "todos los veranos",
+          "say": "EV-ri SA-mer"
         },
         {
-          "en": "far away",
-          "es": "lejos",
-          "say": "far a-UEI"
-        },
-        {
-          "en": "in another country",
-          "es": "en otro país",
-          "say": "in a-NA-der KAN-tri"
+          "en": "every year",
+          "es": "todos los años",
+          "say": "EV-ri yir"
         }
       ]
     },
@@ -121,9 +116,9 @@
   "phrases": [
     {
       "id": "p1",
-      "en": "{tripmate} lives {tmlives}.",
-      "es": "{tripmate} vive {tmlives}.",
-      "say": "{tripmate} livs {tmlives}"
+      "en": "{tripmate} travels {tmtravels}.",
+      "es": "{tripmate} viaja {tmtravels}.",
+      "say": "{tripmate} TRA-vels {tmtravels}"
     },
     {
       "id": "p2",
@@ -157,9 +152,9 @@
   ],
   "words": [
     {
-      "en": "lives",
-      "es": "vive",
-      "say": "livs"
+      "en": "travels",
+      "es": "viaja",
+      "say": "TRA-vels"
     },
     {
       "en": "has",
@@ -178,29 +173,30 @@
     }
   ],
   "tip": {
-    "id": "has",
-    "title_es": "Tiene se dice has",
-    "scene_es": "Cuentas qué tiene esa persona para viajar.",
+    "id": "third-s",
+    "title_es": "Viaja: travels, con s",
+    "scene_es": "Cuentas cuánto viaja esa persona.",
     "phrases": [
-      "p3"
+      "p1"
     ],
     "focus": [
-      "has"
+      "travels"
     ],
     "show": {
       "kind": "missing",
       "options": [
-        "has",
-        "have"
+        "travels",
+        "travel"
       ]
     },
-    "text_es": "Yo digo «I have», pero de otra persona digo «has». Las dos son «tener»."
+    "text_es": "Yo: «I travel». Otra persona: «travels», con s al final.",
+    "why_es": "Cuando hablas de una sola persona que no eres tú, la acción lleva una s: «she travels», «he likes». Con have la palabra cambia: «she has». Después de can no va s: «she can speak»."
   },
   "hunt": [
     {
-      "en": "lives",
-      "es": "vive",
-      "say": "livs"
+      "en": "travels",
+      "es": "viaja",
+      "say": "TRA-vels"
     },
     {
       "en": "passport",
@@ -229,7 +225,7 @@
       "gap": "has",
       "options": [
         "has",
-        "lives",
+        "travels",
         "one"
       ]
     },
@@ -245,12 +241,12 @@
   "dialogue": [
     {
       "id": "q1",
-      "en": "Where does {tripmate} live?",
-      "es": "¿Dónde vive {tripmate}?",
-      "say": "uer das {tripmate} liv",
+      "en": "Does {tripmate} travel a lot?",
+      "es": "¿{tripmate} viaja mucho?",
+      "say": "das {tripmate} TRA-vel a lat",
       "answer": "p1",
       "keywords": [
-        "lives"
+        "travels"
       ]
     },
     {
@@ -265,9 +261,9 @@
     },
     {
       "id": "q3",
-      "en": "Does {tripmate} have a passport?",
-      "es": "¿{tripmate} tiene pasaporte?",
-      "say": "das {tripmate} jav a PAS-port",
+      "en": "What does {tripmate} have?",
+      "es": "¿Qué tiene {tripmate}?",
+      "say": "uat das {tripmate} jav",
       "answer": "p3",
       "keywords": [
         "has"

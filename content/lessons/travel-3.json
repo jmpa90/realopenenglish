@@ -39,7 +39,7 @@
   "tip": {
     "id": "want-to",
     "title_es": "I want to + lo que quieres hacer",
-    "scene_es": "Cuentas adónde quieres ir.",
+    "scene_es": "Cuentas a dónde quieres ir.",
     "phrases": ["p1", "p3"],
     "focus": ["to"],
     "show": {"kind": "missing", "options": ["to", "nada"]},

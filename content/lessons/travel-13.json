@@ -175,8 +175,8 @@
         "like"
       ]
     },
-    "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».",
-    "why_es": "En español la pregunta se nota en la voz. En inglés empieza con Do: «Do you like to travel?». Para responder no basta con yes: se repite el do, «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?»."
+    "text_es": "Al «Yes» se le suma el «do» de la pregunta: «Yes, I do». Si dices solo «Yes», te entienden igual.",
+    "why_es": "En español la pregunta se nota en la voz. En inglés empieza con Do: «Do you like to travel?». Para responder que sí, al yes se le suma ese do: «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?»."
   },
   "hunt": [
     {

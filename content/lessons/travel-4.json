@@ -18,7 +18,7 @@
     {"id": "tripbest", "type": "choice", "ask_es": "¿Qué disfrutas más de un viaje?", "options": [
       {"en": "the food", "es": "la comida", "say": "de fud"},
       {"en": "meeting people", "es": "conocer gente", "say": "MII-ting PII-pol"},
-      {"en": "the views", "es": "los paisajes", "say": "de viuz"},
+      {"en": "the views", "es": "los paisajes", "say": "de vius"},
       {"en": "new places", "es": "los lugares nuevos", "say": "nu PLEI-sis"},
       {"en": "taking photos", "es": "sacar fotos", "say": "TEI-king FOU-tous"},
       {"en": "the road", "es": "el camino", "say": "de roud"}

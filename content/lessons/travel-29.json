@@ -27,7 +27,7 @@
     ]},
     {"id": "forwhy", "type": "choice", "ask_es": "¿Para qué aprendes inglés?", "options": [
       {"en": "for a trip", "es": "para un viaje", "say": "for a trip"},
-      {"en": "for my work", "es": "por mi trabajo", "say": "for mai uerk"},
+      {"en": "for work", "es": "por mi trabajo", "say": "for uerk"},
       {"en": "for my family", "es": "por mi familia", "say": "for mai FA-mi-li"},
       {"en": "for me", "es": "para mí", "say": "for mi"},
       {"en": "for fun", "es": "porque me gusta", "say": "for fan"}
@@ -67,7 +67,7 @@
   "hunt": [
     {"en": "Right now", "es": "ahora mismo", "say": "rait nau"},
     {"en": "waiting for", "es": "esperando", "say": "UEI-ting for"},
-    {"en": "now boarding", "es": "embarque ahora", "say": "nau BOR-ding", "heard": true}
+    {"en": "now boarding", "es": "embarcando ahora", "say": "nau BOR-ding", "heard": true}
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},

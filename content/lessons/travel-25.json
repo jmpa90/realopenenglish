@@ -120,19 +120,9 @@
       "ask_es": "¿Y en la noche?",
       "options": [
         {
-          "en": "eat out",
-          "es": "como afuera",
-          "say": "iit aut"
-        },
-        {
           "en": "rest",
           "es": "descanso",
           "say": "rest"
-        },
-        {
-          "en": "go out",
-          "es": "salgo",
-          "say": "gou aut"
         },
         {
           "en": "watch TV",
@@ -143,6 +133,16 @@
           "en": "read a book",
           "es": "leo un libro",
           "say": "riid a buk"
+        },
+        {
+          "en": "go out",
+          "es": "salgo",
+          "say": "gou aut"
+        },
+        {
+          "en": "eat out",
+          "es": "como afuera",
+          "say": "iit aut"
         },
         {
           "en": "go dancing",
