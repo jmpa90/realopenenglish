@@ -1,0 +1,75 @@
+{
+  "format": 2,
+  "id": "music-29",
+  "topic": "music",
+  "lesson": 29,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Estoy escuchando música",
+  "goal_es": "Vas a poder preguntar qué está haciendo alguien, decir qué estás escuchando y haciendo ahora, y que te encanta la canción que suena.",
+  "slots": [
+    {"id": "nowlisten", "type": "choice", "ask_es": "Imagina que ahora escuchas algo. ¿Qué es?", "options": [
+      {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
+      {"en": "my favorite songs", "es": "mis canciones favoritas", "say": "mai FEI-vrit songs"},
+      {"en": "cumbia", "es": "cumbia", "say": "KUM-bi-a"},
+      {"en": "boleros", "es": "boleros", "say": "bo-LE-ros"},
+      {"en": "an old song", "es": "una canción antigua", "say": "an ould song"},
+      {"en": "rock", "es": "rock", "say": "rak"},
+      {"en": "the news", "es": "las noticias", "say": "de nus"}
+    ]},
+    {"id": "nowact", "type": "choice", "ask_es": "¿Qué haces mientras escuchas?", "options": [
+      {"en": "cooking", "es": "cocinando", "say": "KU-king"},
+      {"en": "cleaning", "es": "haciendo aseo", "say": "KLII-ning"},
+      {"en": "singing", "es": "cantando", "say": "SING-ing"},
+      {"en": "dancing", "es": "bailando", "say": "DAN-sing"},
+      {"en": "resting", "es": "descansando", "say": "RES-ting"},
+      {"en": "working", "es": "trabajando", "say": "UER-king"},
+      {"en": "driving", "es": "manejando", "say": "DRAI-ving"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What are you doing?", "es": "¿Qué estás haciendo?", "say": "uat ar iu DU-ing",
+     "reply": {"en": "I'm listening to the radio.", "es": "Estoy escuchando la radio.", "say": "aim LI-se-ning tu de REI-di-ou"}},
+    {"id": "p2", "en": "I'm listening to {nowlisten}.", "es": "Estoy escuchando {nowlisten}.", "say": "aim LI-se-ning tu {nowlisten}"},
+    {"id": "p3", "en": "Now I'm {nowact}.", "es": "Ahora estoy {nowact}.", "say": "nau aim {nowact}"},
+    {"id": "p4", "en": "I love this song.", "es": "Me encanta esta canción.", "say": "ai lav dis song"},
+    {"id": "p5", "en": "I'm at home, listening to music.", "es": "Estoy en la casa, escuchando música.", "say": "aim at joum LI-se-ning tu MIU-sik"}
+  ],
+  "words": [
+    {"en": "doing", "es": "haciendo", "say": "DU-ing"},
+    {"en": "listening", "es": "escuchando", "say": "LI-se-ning", "note_es": "Lleva to, igual que listen: I'm listening to the radio."},
+    {"en": "Now", "es": "ahora", "say": "nau"},
+    {"en": "home", "es": "casa, hogar", "say": "joum", "note_es": "At home es «en la casa», sin the."}
+  ],
+  "tip": {
+    "id": "im-ing",
+    "title_es": "Estoy escuchando: I'm listening",
+    "scene_es": "Alguien te llama y te pregunta qué estás haciendo.",
+    "phrases": ["p2"],
+    "focus": ["I'm"],
+    "show": {"kind": "match", "chunks": [{"es": "Estoy", "en": "I'm"}, {"es": "escuchando", "en": "listening to"}, {"es": "{nowlisten}", "en": "{nowlisten}"}]},
+    "text_es": "«Estoy escuchando» es «I'm listening», pieza por pieza. La acción termina en -ing.",
+    "why_es": "Para lo que pasa justo ahora: I'm y la acción con -ing. «Estoy cantando» es «I'm singing»; «estoy bailando» es «I'm dancing». Sin I'm no se entiende quién lo hace."
+  },
+  "hunt": [
+    {"en": "listening", "es": "escuchando", "say": "LI-se-ning"},
+    {"en": "now", "es": "ahora", "say": "nau"},
+    {"en": "you're listening to", "es": "estás escuchando", "say": "iur LI-se-ning tu", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "song", "options": ["song", "home", "now"]},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you listening to?", "es": "¿Qué estás escuchando?", "say": "uat ar iu LI-se-ning tu", "answer": "p2", "keywords": ["listening"]},
+    {"id": "q2", "en": "What are you doing now?", "es": "¿Qué estás haciendo ahora?", "say": "uat ar iu DU-ing nau", "answer": "p3", "keywords": ["now"]},
+    {"id": "q3", "en": "Do you like this song?", "es": "¿Te gusta esta canción?", "say": "du iu laik dis song", "answer": "p4", "keywords": ["love", "song"]}
+  ],
+  "review": [
+    {"lesson": "music-25", "phrase": "p1"},
+    {"lesson": "music-27", "phrase": "p3"}
+  ]
+}
