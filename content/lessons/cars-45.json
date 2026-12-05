@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "cars-45",
+  "topic": "cars",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Vamos a ver autos?",
+  "goal_es": "Vas a poder invitar a alguien a una exposición de autos, proponer el día y la hora, y ofrecer lo que puedes poner tú.",
+  "slots": [
+    {"id": "meetday", "type": "choice", "ask_es": "¿Qué día podrían ir?", "options": [{"en": "Friday", "es": "el viernes", "say": "FRAI-dei"}, {"en": "Saturday", "es": "el sábado", "say": "SA-ter-dei"}, {"en": "Sunday", "es": "el domingo", "say": "SAN-dei"}, {"en": "Monday", "es": "el lunes", "say": "MAN-dei"}]},
+    {"id": "offer", "type": "choice", "ask_es": "¿Con qué puedes ayudar tú?", "options": [{"en": "drive", "es": "manejo", "say": "draiv"}, {"en": "buy the tickets", "es": "compro las entradas", "say": "bai de TI-kets"}, {"en": "bring coffee", "es": "llevo café", "say": "bring KO-fi"}, {"en": "pay for gas", "es": "pago la bencina", "say": "pei for gas"}, {"en": "bring my camera", "es": "llevo mi cámara", "say": "bring mai KAM-ra"}]},
+    {"id": "meettime", "type": "choice", "ask_es": "¿A qué hora se juntan?", "options": [{"en": "nine", "es": "las nueve", "say": "nain"}, {"en": "ten", "es": "las diez", "say": "ten"}, {"en": "eleven", "es": "las once", "say": "i-LE-ven"}, {"en": "three", "es": "las tres", "say": "zrii"}, {"en": "four", "es": "las cuatro", "say": "for"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Do you want to go to a car show?", "es": "¿Quieres ir a una exposición de autos?", "say": "du iu uant tu gou tu a kar shou", "reply": {"en": "Sure. I'd like that.", "es": "Claro. Me gustaría.", "say": "shur aid laik dat"}},
+    {"id": "p2", "en": "Let's go on {meetday}.", "es": "Vamos {meetday}.", "say": "lets gou on {meetday}"},
+    {"id": "p3", "en": "I'll {offer} this time.", "es": "Esta vez yo {offer}.", "say": "ail {offer} dis taim"},
+    {"id": "p4", "en": "Let's meet at {meettime}.", "es": "Juntémonos a {meettime}.", "say": "lets miit at {meettime}"},
+    {"id": "p5", "en": "Sure. See you there.", "es": "Claro. Nos vemos allá.", "say": "shur sii iu der"}
+  ],
+  "words": [
+    {"en": "car show", "es": "exposición de autos", "say": "kar shou"},
+    {"en": "Let's", "es": "hagamos (algo juntos)", "say": "lets", "note_es": "Después va la acción: let's go, vamos."},
+    {"en": "I'll", "es": "yo (me ofrezco a hacer algo)", "say": "ail", "note_es": "Para ofrecerte: I'll drive, yo manejo."},
+    {"en": "meet", "es": "juntarse, encontrarse", "say": "miit"},
+    {"en": "Sure", "es": "claro", "say": "shur"}
+  ],
+  "tip": {"id": "lets", "title_es": "Para proponer: Let's", "scene_es": "Invitas a alguien a una exposición de autos.", "phrases": ["p2"], "focus": ["Let's"], "show": {"kind": "place"}, "text_es": "Para proponer algo juntos, la frase empieza con «Let's»: «Let's go», vamos."},
+  "hunt": [
+    {"en": "Let's", "es": "hagamos, vamos", "say": "lets"},
+    {"en": "car show", "es": "exposición de autos", "say": "kar shou"},
+    {"en": "road trip", "es": "viaje por carretera", "say": "roud trip", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "Let's", "options": ["Let's", "Sure", "meet"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When do you want to go?", "es": "¿Cuándo quieres ir?", "say": "uen du iu uant tu gou", "answer": "p2", "keywords": ["let's", "go"]},
+    {"id": "q2", "en": "Can you help?", "es": "¿Puedes ayudar?", "say": "kan iu jelp", "answer": "p3", "keywords": ["i'll"]},
+    {"id": "q3", "en": "What time do you want to meet?", "es": "¿A qué hora quieres que nos juntemos?", "say": "uat taim du iu uant tu miit", "answer": "p4", "keywords": ["meet", "at"]}
+  ],
+  "review": [
+    {"lesson": "cars-43", "phrase": "p2"},
+    {"lesson": "cars-11", "phrase": "p1"},
+    {"lesson": "cars-41", "phrase": "p2"}
+  ]
+}

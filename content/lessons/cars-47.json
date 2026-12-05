@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "cars-47",
+  "topic": "cars",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Auto o moto?",
+  "goal_es": "Vas a poder comparar: decir qué te parece mejor, cómo es más entretenido andar y en qué se diferencian un auto y una moto.",
+  "slots": [
+    {"id": "better", "type": "choice", "ask_es": "¿Qué crees que es mejor?", "options": [{"en": "old cars", "es": "los autos antiguos", "say": "ould kars"}, {"en": "new cars", "es": "los autos nuevos", "say": "nu kars"}, {"en": "motorcycles", "es": "las motos", "say": "MOU-ter-sai-kols"}, {"en": "small cars", "es": "los autos chicos", "say": "smol kars"}, {"en": "big trucks", "es": "las camionetas grandes", "say": "big traks"}, {"en": "electric cars", "es": "los autos eléctricos", "say": "i-LEK-trik kars"}]},
+    {"id": "funwhere", "type": "choice", "ask_es": "¿Cómo es más entretenido andar?", "options": [{"en": "on a motorcycle", "es": "en moto", "say": "on a MOU-ter-sai-kol"}, {"en": "in a convertible", "es": "en un convertible", "say": "in a kon-VER-ti-bol"}, {"en": "with friends", "es": "con amigos", "say": "uiz frends"}, {"en": "on the highway", "es": "en la carretera", "say": "on de JAI-uei"}, {"en": "at night", "es": "de noche", "say": "at nait"}]},
+    {"id": "comp", "type": "choice", "ask_es": "Un auto, comparado con una moto, ¿cómo es?", "options": [{"en": "safer", "es": "más seguro", "say": "SEI-fer"}, {"en": "more comfortable", "es": "más cómodo", "say": "mor KAMF-ter-bol"}, {"en": "more expensive", "es": "más caro", "say": "mor ik-SPEN-siv"}, {"en": "slower", "es": "más lento", "say": "SLOU-er"}, {"en": "better", "es": "mejor", "say": "BE-ter"}, {"en": "more boring", "es": "más aburrido", "say": "mor BO-ring"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I think {better} are better.", "es": "Creo que {better} son mejores.", "say": "ai zink {better} ar BE-ter"},
+    {"id": "p2", "en": "It's more fun {funwhere}.", "es": "Es más entretenido {funwhere}.", "say": "its mor fan {funwhere}"},
+    {"id": "p3", "en": "A car is {comp} than a motorcycle.", "es": "Un auto es {comp} que una moto.", "say": "a kar is {comp} dan a MOU-ter-sai-kol"},
+    {"id": "p4", "en": "What's better, a car or a motorcycle?", "es": "¿Qué es mejor, un auto o una moto?", "say": "uats BE-ter a kar or a MOU-ter-sai-kol", "reply": {"en": "A motorcycle. It's more fun.", "es": "Una moto. Es más entretenida.", "say": "a MOU-ter-sai-kol its mor fan"}},
+    {"id": "p5", "en": "OK. Let's talk about it tomorrow.", "es": "Ya. Hablemos de eso mañana.", "say": "ou-KEI lets tok a-BAUT it tu-MA-rou"}
+  ],
+  "words": [
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "than", "es": "que (para comparar)", "say": "dan"},
+    {"en": "or", "es": "o", "say": "or"},
+    {"en": "OK", "es": "ya, está bien", "say": "ou-KEI"}
+  ],
+  "tip": {"id": "more-than", "title_es": "Para comparar: than", "scene_es": "Comparas un auto con una moto.", "phrases": ["p3"], "focus": ["than"], "show": {"kind": "place"}, "text_es": "Para comparar, «than» va después de la cualidad: «safer than», más seguro que."},
+  "listen": {"title_es": "Dos amigos comparan", "lines": [{"who": "a", "en": "What's better, a car or a motorcycle?", "es": "¿Qué es mejor, un auto o una moto?", "say": "uats BE-ter a kar or a MOU-ter-sai-kol"}, {"who": "b", "en": "A car. It's safer.", "es": "Un auto. Es más seguro.", "say": "a kar its SEI-fer"}, {"who": "a", "en": "But a motorcycle is more fun.", "es": "Pero una moto es más entretenida.", "say": "bat a MOU-ter-sai-kol is mor fan"}, {"who": "b", "en": "OK. Let's talk about it tomorrow.", "es": "Ya. Hablemos de eso mañana.", "say": "ou-KEI lets tok a-BAUT it tu-MA-rou"}], "about_es": ["De autos y motos", "De un cumpleaños", "Del precio del pan"]},
+  "hunt": [
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "than", "es": "que (para comparar)", "say": "dan"},
+    {"en": "bigger is better", "es": "mientras más grande, mejor", "say": "BI-guer is BE-ter", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "than", "options": ["than", "or", "more"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What cars are better?", "es": "¿Qué autos son mejores?", "say": "uat kars ar BE-ter", "answer": "p1", "keywords": ["think", "better"]},
+    {"id": "q2", "en": "How is it more fun?", "es": "¿Cómo es más entretenido?", "say": "jau is it mor fan", "answer": "p2", "keywords": ["more", "fun"]},
+    {"id": "q3", "en": "Is a car better than a motorcycle?", "es": "¿Un auto es mejor que una moto?", "say": "is a kar BE-ter dan a MOU-ter-sai-kol", "answer": "p3", "keywords": ["than"]}
+  ],
+  "review": [
+    {"lesson": "cars-45", "phrase": "p2"},
+    {"lesson": "cars-45", "phrase": "p3"},
+    {"lesson": "cars-43", "phrase": "p2"}
+  ]
+}
