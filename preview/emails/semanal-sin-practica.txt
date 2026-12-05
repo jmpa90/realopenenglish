@@ -1,0 +1,25 @@
+Catalina, esto ya lo dices en inglés
+
+Esta semana no alcanzaste a practicar, y no pasa nada. Tus frases siguen aquí, esperándote.
+
+Son frases tuyas, de tus clases. Escúchalas una vez y repítelas en voz alta:
+
+* I like bees a lot.
+  Me gustan mucho las abejas.
+  Se lee: ai laik bis a lat
+  Escuchar: /audio/k1/f/0b3kq9z1x7m-n.mp3
+
+* My favorite part is the honey.
+  Mi parte favorita es la miel.
+  Se lee: mai FEI-vrit part is de JA-ni
+  Escuchar: /audio/k1/f/1c8ve2r0d4t-n.mp3
+
+Para hoy: escuchar y repetir una de tus frases ya cuenta como tu inglés del día. Son dos minutos.
+
+Seguir con mi clase: /
+
+--
+Te llega porque pediste el ánimo semanal de Ya Entendí (Sobre mí → Correos).
+Dejar de recibir el ánimo semanal: /api/mail/unsubscribe?a=muestra&l=weekly&s=3d96a8597289993212a2c614bd2ec7e1de6af441
+Elegir qué correos recibo: /api/mail/prefs?a=muestra&s=f4592fcf9cbf87ae70bf795a4e84b347af377685
+Privacidad: /privacidad.html

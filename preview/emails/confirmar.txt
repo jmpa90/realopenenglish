@@ -1,0 +1,18 @@
+Confirma tu correo
+
+Hola, Catalina: pediste recibir estos correos de Ya Entendí en catalina@example.cl:
+
+- Ánimo semanal: Los lunes, tus frases de la semana para escucharlas otra vez.
+- Tus clases propias: Un aviso cuando estén listas las clases de un tema que pediste.
+- Boletín mensual: Una vez al mes: tres frases, un cuento corto y novedades del sitio.
+
+Para empezar, confirma que este correo es tuyo:
+/api/mail/confirm?a=muestra&n=muestra-nonce&e=1797206400&s=8f70d198a200080ae4b385a45fc120b61e746591
+
+Si no fuiste tú, no hagas nada: sin tu confirmación no te enviamos nada más. El enlace vale 7 días.
+
+--
+Te llega porque alguien pidió correos de Ya Entendí con esta dirección, en «Sobre mí».
+No quiero ningún correo: /api/mail/unsubscribe?a=muestra&l=all&s=95f01ff7af97afae7c39562becc5f04277864421
+Elegir qué correos recibo: /api/mail/prefs?a=muestra&s=f4592fcf9cbf87ae70bf795a4e84b347af377685
+Privacidad: /privacidad.html
