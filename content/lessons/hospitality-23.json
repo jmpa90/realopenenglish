@@ -1,0 +1,81 @@
+{
+  "format": 2,
+  "id": "hospitality-23",
+  "topic": "hospitality",
+  "lesson": 23,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Más de esa persona",
+  "goal_es": "Vas a poder contar qué tiene esa persona, en qué te ayuda y cuándo no trabaja, y preguntar si trabaja de noche.",
+  "slots": [
+    {"id": "mate", "type": "name", "ask_es": "¿Cómo se llama alguien que atiende muy bien?", "name_of": "person", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
+    {"id": "mhas", "type": "choice", "ask_es": "¿Qué tiene esa persona?", "options": [
+      {"en": "a good memory", "es": "buena memoria", "say": "a gud ME-mo-ri"},
+      {"en": "great ideas", "es": "muy buenas ideas", "say": "greit ai-DII-as"},
+      {"en": "a big smile", "es": "una gran sonrisa", "say": "a big smail"},
+      {"en": "many friends", "es": "muchos amigos", "say": "ME-ni frends"},
+      {"en": "two jobs", "es": "dos trabajos", "say": "tu yabs"},
+      {"en": "a new job", "es": "un trabajo nuevo", "say": "a nu yab"}
+    ]},
+    {"id": "mhelp", "type": "choice", "ask_es": "¿En qué te ayuda?", "options": [
+      {"en": "my English", "es": "mi inglés", "say": "mai IN-glish"},
+      {"en": "my work", "es": "mi trabajo", "say": "mai uerk"},
+      {"en": "new words", "es": "palabras nuevas", "say": "nu uerds"},
+      {"en": "my problems", "es": "mis problemas", "say": "mai PRA-blems"},
+      {"en": "everything", "es": "todo", "say": "EV-ri-zing"}
+    ]},
+    {"id": "mday", "type": "choice", "ask_es": "¿Cuándo no trabaja esa persona?", "options": [
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "on Mondays", "es": "los lunes", "say": "on MAN-deis"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "in the winter", "es": "en el invierno", "say": "in de UIN-ter"},
+      {"en": "now", "es": "ahora", "say": "nau"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{mate} has {mhas}.", "es": "{mate} tiene {mhas}.", "say": "{mate} jas {mhas}"},
+    {"id": "p2", "en": "{he} helps me with {mhelp}.", "es": "Me ayuda con {mhelp}.", "say": "{he} jelps mi uiz {mhelp}"},
+    {"id": "p3", "en": "{he} doesn't work {mday}.", "es": "No trabaja {mday}.", "say": "{he} DA-sent uerk {mday}"},
+    {"id": "p4", "en": "Does {mate} work at night?", "es": "¿{mate} trabaja de noche?", "say": "das {mate} uerk at nait", "reply": {"en": "No, only in the morning.", "es": "No, solo en la mañana.", "say": "nou OUN-li in de MOR-ning"}},
+    {"id": "p5", "en": "We talk a lot.", "es": "Hablamos mucho.", "say": "ui tok a lat"}
+  ],
+  "words": [
+    {"en": "has", "es": "tiene (otra persona)", "say": "jas"},
+    {"en": "helps me", "es": "me ayuda", "say": "jelps mi"},
+    {"en": "Does", "es": "inicia una pregunta sobre otra persona", "say": "das"},
+    {"en": "talk", "es": "hablar, conversar", "say": "tok"}
+  ],
+  "tip": {
+    "id": "has",
+    "title_es": "Otra persona: has",
+    "scene_es": "Cuentas qué tiene esa persona.",
+    "phrases": ["p1"],
+    "focus": ["has"],
+    "show": {"kind": "missing", "options": ["has", "have"]},
+    "text_es": "Yo: «I have». Otra persona: «has».",
+    "why_es": "Have es la única acción que no suma una s sino que cambia: «I have a good memory», pero «Rosa has a good memory»."
+  },
+  "hunt": [
+    {"en": "has", "es": "tiene", "say": "jas"},
+    {"en": "helps", "es": "ayuda", "say": "jelps"},
+    {"en": "on a break", "es": "en su descanso", "say": "on a breik", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "doesn't", "options": ["doesn't", "has", "talk"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "has", "options": ["has", "helps", "work"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What does {mate} have?", "es": "¿Qué tiene {mate}?", "say": "uat das {mate} jav", "answer": "p1", "keywords": ["has"]},
+    {"id": "q2", "en": "Does {mate} help you?", "es": "¿{mate} te ayuda?", "say": "das {mate} jelp iu", "answer": "p2", "keywords": ["helps"]},
+    {"id": "q3", "en": "Do you talk a lot?", "es": "¿Hablan mucho?", "say": "du iu tok a lat", "answer": "p5", "keywords": ["talk"]}
+  ],
+  "review": [
+    {"lesson": "hospitality-21", "phrase": "p1"},
+    {"lesson": "hospitality-5", "phrase": "p2"}
+  ]
+}
