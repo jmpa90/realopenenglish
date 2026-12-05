@@ -1,0 +1,210 @@
+/* The live check's shared helpers (tests/live_check.js runs the sections of tests/live/sections/): the browser
+   context of a phone, the first run, playing a class, the screen checks and the console-error collector. */
+'use strict';
+const assert = require('assert');
+const { chromium } = require('playwright');
+const BASE = (process.argv[2] || 'http://localhost:8765').replace(/\/$/, '');
+const SHOTS = process.env.SHOTS || '';
+const ONLY = (process.env.ONLY || '').split(',').filter(Boolean).map(Number);
+const stubs = () => {
+  window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+  Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
+    getVoices: () => [{ lang: 'en-US', name: 'en' }, { lang: 'es-MX', name: 'es' }], cancel() {},
+    speak(u) { setTimeout(() => u.onend && u.onend(), 5); } } });
+};
+const errors = [];
+let shots = 0;
+const snap = async (page, name) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${String(++shots).padStart(2, '0')}-${name}.png`, fullPage: !!process.env.FULL }); };
+const view = page => page.locator('#view').innerText();
+const btn = (page, name, exact) => page.getByRole('button', { name, exact: !!exact }).first().click();
+async function clean(page, where) {
+  const t = await view(page);
+  const bad = t.match(/[a-zñáéíóú]+\/[ao]s?(?![a-zñáéíóú])|\[[a-zñáéíóú]+|\bpronto\b|[Aa]delantar|undefined|\{[a-z]+\}|\d+ de \d+ (frases|sin)|[Ee]ntendiste \d|te entendió \d/g);
+  assert.ok(!bad || bad.every(x => x === 'y/o'), `${where}: ${bad} in «${t.slice(0, 300)}»`);
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  assert.ok(wide <= 0, `${where}: the screen is ${wide}px wider than the phone`);
+  return t;
+}
+// o: {width, height, font: root font size in percent, as a phone set to large text gives}
+async function open(browser, o) {
+  o = o || {};
+  const ctx = await browser.newContext({ viewport: { width: o.width || 375, height: o.height || 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'es-CL' });
+  // Never reaches the lesson generator (it costs money): the request is aborted first, and the route registered
+  // after it (which Playwright tries first) answers every interest report "off".
+  await ctx.route('**/api/interest**', r => r.abort());
+  await ctx.route('**/api/interest**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"on": false}' }));
+  await ctx.addInitScript(stubs);
+  if (o.novoice) await ctx.addInitScript(() => { window.speechSynthesis.getVoices = () => []; });   // a phone that cannot read aloud
+  if (o.font) await ctx.addInitScript(f => { const add = () => { const st = document.createElement('style'); st.textContent = `html, html.big0 { font-size: ${f}% !important; }`; document.head.appendChild(st); };
+    if (document.head) add(); else document.addEventListener('DOMContentLoaded', add); }, o.font);
+  const page = await ctx.newPage();
+  page.on('pageerror', e => errors.push('page error: ' + e));
+  page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+  page.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
+  return page;
+}
+/* The first run as far as the first class, then, unless o.stay, back to the home screen with the answers the
+   first class would collect on its way (starting point, "cansado o cansada", the animal) already given, so the
+   sections below can take the classes one by one from there.
+   o: {name, door, g, animal, pick: [topic ids] | about: text, expectTopics: text the topics screen must show} */
+const DOOR_ID = { 'Parto de cero': 'cero', 'Me defiendo': 'me-defiendo' };
+const G_ID = { 'Como a ella': 'she', 'Como a él': 'he', 'Prefiero no decir': 'x' };
+async function firstRun(page, o) {
+  await page.goto(BASE + '/');
+  await page.getByRole('button', { name: 'Empezar ahora' }).first().waitFor();
+  await btn(page, 'Empezar ahora');
+  await page.fill('#obName', o.name); await btn(page, 'Continuar');
+  if (o.about) { await page.fill('#obAbout', o.about); await btn(page, 'Continuar'); }
+  else await btn(page, 'Prefiero elegir de una lista');
+  if (o.expectTopics) assert.ok((await view(page)).includes(o.expectTopics), 'topics screen: ' + (await view(page)).slice(0, 200));
+  await snap(page, 'topics-' + o.name);
+  for (const id of o.pick || []) await page.locator(`[data-a=obToggle][data-v="${id}"]`).click();
+  await clean(page, 'topics');
+  await btn(page, 'Empezar mi primera clase');
+  await page.waitForSelector('#screen, [data-a=gateAns], [data-a=gateRow], #classCard');
+  if (o.stay) return;
+  await page.evaluate(([door, g, animal]) => {
+    const p = JSON.parse(localStorage.getItem('roe-guest-v1'));
+    p.door = door; p.gates = {}; p.avatar = { b: animal, w: {} };
+    Object.assign(p.set, { pace: door === 'cero' ? 3 : 5, try: door !== 'cero', g, snd: 1 });
+    localStorage.setItem('roe-guest-v1', JSON.stringify(p)); localStorage.removeItem('ye-lesson');
+  }, [DOOR_ID[o.door || 'Parto de cero'], G_ID[o.g || 'Como a ella'], o.animal || '']);
+  await page.goto(BASE + '/');
+  await page.locator('#classCard').waitFor();
+  assert.strictEqual(await page.locator('.hello .av').count(), o.animal ? 1 : 0, 'the animal is on the home screen only when one was chosen');
+}
+// The smallest thing a finger can tap on this screen is at least 44 px high (links inside a paragraph apart).
+async function targets(page, where) {
+  const small = await page.evaluate(() => [...document.querySelectorAll('#view button, #view a.btn, #view a.chip, #view summary, #nav button')]
+    .filter(e => e.offsetParent && !e.disabled && e.getAttribute('aria-hidden') !== 'true').map(e => [Math.round(e.getBoundingClientRect().height), (e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 30)]).filter(x => x[0] < 44));
+  assert.deepStrictEqual(small, [], where + ': tap targets under 44 px');
+}
+// Every picture is drawn (all its layers loaded) and carries one label; nothing about items not lived is on the screen.
+async function pictures(page, where) {
+  await page.waitForFunction(() => [...document.querySelectorAll('.av img')].every(i => i.complete), null, { timeout: 10000 });
+  const bad = await page.evaluate(() => [...document.querySelectorAll('.av')].filter(a => !a.getAttribute('aria-label') || a.getAttribute('role') !== 'img'
+    || [...a.querySelectorAll('img')].some(i => !i.complete || !i.naturalWidth || i.getAttribute('alt') !== '')).length);
+  assert.strictEqual(bad, 0, where + ': a picture without its label or with a layer that did not load');
+  const t = await view(page);
+  for (const w of ['desbloque', 'bloquead', 'premio', 'gana ', 'ganar', 'ganaste', 'faltan', 'te falta', 'racha', 'puntos', 'colección', ' de 11', 'próximo recuerdo'])
+    hasNot(t.toLowerCase(), w, where + ': keepsakes are never prizes, counted or announced');
+  for (const k of NOT_LIVED) hasNot(t, k, where + ': an item is never shown before it is lived');
+}
+let NOT_LIVED = [];
+/* Plays the class on screen to its last screen; returns what it showed.
+   o.prefer: answers to tap where a question offers one of them (the stored value of the option). */
+async function play(page, id, o) {
+  const seen = [], es = [], slots = [], talk = [], intro = [], asked = [], heard = [], prefer = (o && o.prefer) || [];
+  for (let guard = 0; guard < 300; guard++) {
+    await page.waitForSelector('#screen, #cdone');
+    if (!(await page.locator('#screen').count())) break;
+    const t = await page.locator('#screen').getAttribute('data-t');
+    seen.push(t);
+    const text = await clean(page, id + ' ' + t);
+    if (t === 'hunt') await btn(page, 'Todavía no');
+    else if (t === 'intro' || t === 'listenIntro') { intro.push(text); await btn(page, 'Empezar', true); }
+    else if (t === 'words0' || t === 'tip' || t === 'sound') await btn(page, 'Continuar');
+    else if (t === 'slot') {
+      slots.push(text);
+      if (await page.locator('#slotIn').count()) await page.fill('#slotIn', 'Luna');
+      else {
+        const values = await page.locator('#screen [data-a=slotPick]').evaluateAll(els => els.map(e => e.dataset.v));
+        const want = prefer.find(v => values.includes(v));
+        await page.locator('#screen [data-a=slotPick]').nth(want ? values.indexOf(want) : 0).click();
+      }
+      await btn(page, 'Continuar');
+    } else if (t === 'gender') await btn(page, 'Ella', true);
+    else if (t === 'confirm') { asked.push(text); await page.locator('#confirmYes').click(); }
+    else if (t === 'learnerG') { asked.push(text); await page.locator(`[data-a=learnerG][data-v=${(o && o.g) || 'she'}]`).click(); }
+    else if (t === 'recall') { await page.locator('[data-a=reveal]').click(); await btn(page, 'Me acordé'); }
+    else if (t === 'try') { await page.locator('[data-a=reveal]').click(); await btn(page, 'Todavía no'); }
+    else if (t === 'phrase') { es.push(text); await page.locator('#said').click(); }
+    else if (t === 'ex') {
+      if (await page.locator('#build').count()) {
+        for (let k = 0; k < 40 && !(await page.getByText('✓ Eso es').count()); k++) {
+          const pieces = page.locator('.piece:not(.used)'), n = await pieces.count();
+          for (let j = 0, done = false; j < n && !done; j++) { const b = await page.locator('#build span').count(); await pieces.nth(j).click(); done = (await page.locator('#build span').count()) > b; }
+        }
+      } else for (let k = 0; k < 3 && !(await page.getByText('✓ Eso es').count()); k++) await page.locator('#screen .opt:not([disabled])').first().click();
+      await page.getByText('✓ Eso es').waitFor(); await btn(page, 'Continuar');
+    } else if (t === 'talk') { talk.push(text); await page.locator('#said').click(); }
+    else if (t === 'ext') await btn(page, 'Sí, dos frases más');
+    else if (t === 'listen') { heard.push(text); await btn(page, 'La entendí', true); await btn(page, 'Continuar'); }
+    else if (t === 'minute') await btn(page, 'Listo, las dije');
+    else if (t === 'askBack') { asked.push(text); await page.locator('#said').click(); asked.push(await page.locator('#reply').innerText()); await btn(page, 'Continuar'); }
+    else throw new Error('unknown screen ' + t);
+  }
+  const end = await clean(page, id + ' end');
+  return { seen, es: es.join(' | '), slots: slots.join(' | '), talk: talk.join(' | '), intro: intro.join(' | '), asked: asked.join(' | '), heard: heard.join(' | '), end };
+}
+// From the first of the last screens of a class to the steps of the spoken class, where its text can be read.
+async function toTutor(page) {
+  await page.locator('#cnext').click();
+  await page.waitForSelector('#tutorYes, #handoff');
+  if (await page.locator('#tutorYes').count()) await page.locator('#tutorYes').click();
+  await page.locator('#gptOpen').waitFor();
+}
+/* Starts the class the home screen offers and plays it. o.gate: the answer to give when the topic asks its
+   question first ({id, row} : row is the interest chosen when the answer leads to the generic topic). */
+async function startClass(page, id, o) {
+  o = o || {};
+  await page.goto(BASE + '/');
+  const card = await page.locator('#classCard').innerText();
+  await clean(page, 'home before ' + id);
+  if (!(await page.locator(`#classCard [data-a=start][data-v="${id}"]`).count())) await more(page);   // another of the learner's topics
+  await page.locator(`#view [data-a=start][data-v="${id}"]`).first().click();
+  await page.waitForSelector('#screen, [data-a=gateAns]');
+  let gate = '';
+  if (await page.locator('[data-a=gateAns]').count()) {
+    assert.ok(o.gate, id + ' asks a question first and the test has no answer for it');
+    gate = await clean(page, 'gate of ' + id);
+    await snap(page, 'gate-' + id);
+    await page.locator(`[data-a=gateAns][data-v="${o.gate.id}"]`).click();
+    if (o.gate.row) { gate += ' | ' + await clean(page, 'gate route of ' + id); await snap(page, 'gate-route-' + id); await page.locator(`[data-a=gateRow][data-v="${o.gate.row}"]`).click(); }
+  } else assert.ok(!o.gate, id + ' did not ask its question');
+  const r = await play(page, o.plays || id, o);
+  r.card = card; r.gate = gate;
+  await snap(page, 'done-' + (o.plays || id));
+  return r;
+}
+// Home shows one next step; the rest waits under «Más opciones» (tester round 2). Opens it when it is closed.
+async function more(page) {
+  await page.locator('#moreBtn').waitFor();
+  if ((await page.locator('#moreBtn').getAttribute('aria-expanded')) !== 'true') await page.locator('#moreBtn').click();
+  await page.locator('#moreOpts').waitFor();
+}
+// A learner who already has a profile on this phone.
+async function seed(page, profile) {
+  await page.goto(BASE + '/');
+  await page.evaluate(p => { localStorage.clear(); localStorage.setItem('roe-guest-v1', JSON.stringify(p)); }, profile);
+  await page.goto(BASE + '/');
+  await page.locator('#classCard').waitFor();
+}
+const tab = async (page, v) => {   // the tabs are only on the main screens
+  if (!(await page.locator(`#nav:not(.hidden) [data-a=tab][data-v=${v}]`).count())) { await page.goto(BASE + '/'); await page.locator('#classCard').waitFor(); }
+  await page.locator(`[data-a=tab][data-v=${v}]`).click();
+};
+const ITEMS = ['Cartel de saludo', 'Disco de vinilo', 'Lentes de lectura', 'Ampolleta', 'Claqueta', 'Taza de café', 'Noche estrellada', 'Lentes de estrella', 'Audífonos', 'Libro', 'Biblioteca'];
+const lived = (...names) => { NOT_LIVED = ITEMS.filter(n => !names.includes(n)); };
+const stored = page => page.evaluate(() => JSON.parse(localStorage.getItem('roe-guest-v1')));
+const has = (text, part, why) => assert.ok(text.includes(part), `${why || 'expected'} «${part}» in: ${text.slice(0, 700)}`);
+const hasNot = (text, part, why) => assert.ok(!text.includes(part), `${why || 'not expected'} «${part}» in: ${text.slice(0, 700)}`);
+const SET = { pace: 5, slow: 0.7, norm: 1, big: 0, es: 'show', mode: 'said', try: false, first: 'alone', g: 'he' };
+// The spoken class is opened (the link is not followed) and the learner comes back with the tutor's summary.
+async function note(page, text, expect) {
+  await page.$eval('#gptOpen', el => { el.addEventListener('click', e => e.preventDefault()); el.click(); });
+  await page.locator('#handoffWait').waitFor();
+  has(await page.locator('#handoffWait').innerText(), '¿Cómo te fue con tu profe?', 'the two taps come first');
+  await page.locator('#noteBox summary').click();
+  await page.fill('#noteIn', text); await btn(page, 'Guardar el resumen');
+  const done = await page.locator('#handoffDone').innerText();
+  assert.ok(done.includes(expect) && !/\d de \d/.test(done), done);
+  return done;
+}
+// onSite and check for the page a section is on now (the section may open a new one).
+const pageChecks = current => ({
+  onSite: async where => assert.ok((await current().url()).startsWith(BASE) && await current().locator('#view').count(), where + ': the back button stays on the site'),
+  check: async where => { const page = current(); const t = await clean(page, where); await targets(page, where); await snap(page, where.replace(/[^a-z0-9]+/gi, '-')); return t; }
+});
+
+module.exports = { assert, BASE, btn, chromium, clean, DOOR_ID, errors, firstRun, G_ID, has, hasNot, ITEMS, lived, more, note, ONLY, open, pictures, play, seed, SET, SHOTS, snap, startClass, stored, stubs, tab, targets, toTutor, view, pageChecks };
