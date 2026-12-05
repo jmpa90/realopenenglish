@@ -29,7 +29,7 @@
     {"id": "p2", "en": "I don't understand. I speak {lang}.", "es": "No entiendo. Hablo {lang}.", "say": "ai dount an-der-STAND ai spiik {lang}"},
     {"id": "p3", "en": "My name is {name}.", "es": "Me llamo {name}.", "say": "mai neim is {name}"},
     {"id": "p4", "en": "What's your name?", "es": "¿Cómo te llamas?", "say": "uats ior neim", "reply": {"en": "I'm Tom Smith.", "es": "Soy Tom Smith.", "say": "aim tam smiz"}},
-    {"id": "p5", "en": "Really? I work {where}.", "es": "¿En serio? Yo trabajo {where}.", "say": "RII-li ai uerk {where}"}
+    {"id": "p5", "en": "I work {where}.", "es": "Trabajo {where}.", "say": "ai uerk {where}"}
   ],
   "words": [
     {"en": "Sorry", "es": "¿perdón?, ¿cómo?", "say": "SA-ri"},

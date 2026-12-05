@@ -77,7 +77,7 @@
   "dialogue": [
     {"id": "q1", "en": "What did {mate} send you?", "es": "¿Qué te mandó {mate}?", "say": "uat did {mate} send iu", "answer": "p1", "keywords": ["sent"]},
     {"id": "q2", "en": "What did {mate} give you?", "es": "¿Qué te dio {mate}?", "say": "uat did {mate} guiv iu", "answer": "p2", "keywords": ["gave"]},
-    {"id": "q3", "en": "When did you speak?", "es": "¿Cuándo hablaron?", "say": "uen did iu spiik", "answer": "p3", "keywords": ["spoke", "ago"]}
+    {"id": "q3", "en": "When did you speak to {mate}?", "es": "¿Cuándo hablaste con {mate}?", "say": "uen did iu spiik tu {mate}", "answer": "p3", "keywords": ["spoke", "ago"]}
   ],
   "review": [
     {"lesson": "office-37", "phrase": "p3"},

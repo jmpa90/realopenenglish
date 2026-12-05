@@ -5,10 +5,10 @@
   "lesson": 3,
   "kind": "lesson",
   "level": "a0",
-  "title_es": "Inglés para mi trabajo",
+  "title_es": "Inglés para el trabajo",
   "goal_es": "Vas a poder decir qué quieres hacer en inglés, ofrecer ayuda, decir cuándo no puedes trabajar y preguntarle a otra persona dónde trabaja.",
   "slots": [
-    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres hacer en inglés en tu trabajo?", "options": [
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres poder hacer en inglés?", "options": [
       {"en": "write emails", "es": "escribir correos", "say": "rait II-meils"},
       {"en": "have meetings", "es": "tener reuniones", "say": "jav MII-tings"},
       {"en": "read reports", "es": "leer informes", "say": "riid ri-PORTS"},
@@ -16,19 +16,20 @@
       {"en": "give presentations", "es": "hacer presentaciones", "say": "guiv pre-sen-TEI-shons"},
       {"en": "work", "es": "trabajar", "say": "uerk"}
     ]},
-    {"id": "offwhen", "type": "choice", "ask_es": "¿Cuándo no trabajas?", "options": [
+    {"id": "cantwhen", "type": "choice", "ask_es": "¿Cuándo no puedes trabajar?", "options": [
       {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
       {"en": "on Saturdays", "es": "los sábados", "say": "on SA-ter-deis"},
       {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
       {"en": "on holidays", "es": "los feriados", "say": "on JA-li-deis"},
       {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
       {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"}
     ]}
   ],
   "phrases": [
     {"id": "p1", "en": "I want to {goal} in English.", "es": "Quiero {goal} en inglés.", "say": "ai uant tu {goal} in IN-glish"},
     {"id": "p2", "en": "I can help you.", "es": "Te puedo ayudar.", "say": "ai kan jelp iu"},
-    {"id": "p3", "en": "I can't work {offwhen}.", "es": "No puedo trabajar {offwhen}.", "say": "ai kant uerk {offwhen}"},
+    {"id": "p3", "en": "I can't work {cantwhen}.", "es": "No puedo trabajar {cantwhen}.", "say": "ai kant uerk {cantwhen}"},
     {"id": "p4", "en": "Where do you work?", "es": "¿Dónde trabajas?", "say": "uer du iu uerk"},
     {"id": "p5", "en": "Can I help you?", "es": "¿Te puedo ayudar?", "say": "kan ai jelp iu"}
   ],
@@ -66,7 +67,7 @@
   "dialogue": [
     {"id": "q1", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p1", "keywords": ["want", "english"]},
     {"id": "q2", "en": "Can you help me?", "es": "¿Me puedes ayudar?", "say": "kan iu jelp mi", "answer": "p2", "keywords": ["can", "help"]},
-    {"id": "q3", "en": "Can you work {offwhen}?", "es": "¿Puedes trabajar {offwhen}?", "say": "kan iu uerk {offwhen}", "answer": "p3", "keywords": ["can't", "work"]}
+    {"id": "q3", "en": "Can you work {cantwhen}?", "es": "¿Puedes trabajar {cantwhen}?", "say": "kan iu uerk {cantwhen}", "answer": "p3", "keywords": ["can't", "work"]}
   ],
   "review": [
     {"lesson": "office-2", "phrase": "p1"},

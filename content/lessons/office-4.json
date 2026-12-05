@@ -49,7 +49,7 @@
     {"en": "speak", "es": "hablar", "say": "spiik"},
     {"en": "because", "es": "porque", "say": "bi-KOS"},
     {"en": "really", "es": "de verdad, mucho", "say": "RII-li"},
-    {"en": "like", "es": "gustar", "say": "laik"},
+    {"en": "My job is", "es": "mi trabajo es", "say": "mai yab is", "note_es": "Job es «trabajo» o «empleo»."},
     {"en": "very", "es": "muy", "say": "VE-ri"},
     {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
     {"en": "Why", "es": "por qué", "say": "uai"}

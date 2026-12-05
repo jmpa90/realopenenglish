@@ -8,7 +8,7 @@
   "title_es": "¿Y tú?",
   "goal_es": "Vas a poder responder que sí o que no con una frase corta, contar con quién trabajas y devolver la pregunta: «And you?».",
   "slots": [
-    {"id": "area", "type": "choice", "ask_es": "¿En qué área trabajas?", "options": [
+    {"id": "area", "type": "choice", "ask_es": "¿Cuál es tu área, de trabajo o de estudio?", "options": [
       {"en": "administration", "es": "administración", "say": "ad-mi-nis-TREI-shon"},
       {"en": "accounting", "es": "contabilidad", "say": "a-KAUN-ting"},
       {"en": "finance", "es": "finanzas", "say": "FAI-nans"},
@@ -16,7 +16,7 @@
       {"en": "marketing", "es": "marketing", "say": "MAR-ke-ting"},
       {"en": "logistics", "es": "logística", "say": "lo-YIS-tiks"},
       {"en": "engineering", "es": "ingeniería", "say": "en-yi-NI-ring"},
-      {"en": "law", "es": "el área legal", "say": "lo"}
+      {"en": "law", "es": "lo legal", "say": "lo"}
     ]},
     {"id": "wwith", "type": "choice", "ask_es": "¿Con quién trabajas más?", "options": [
       {"en": "clients", "es": "clientes", "say": "KLAI-ents"},
@@ -27,19 +27,21 @@
       {"en": "visitors", "es": "visitantes", "say": "VI-si-ters"}
     ]},
     {"id": "offwhen", "type": "choice", "ask_es": "¿Cuándo no trabajas?", "options": [
-      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
-      {"en": "on Saturdays", "es": "los sábados", "say": "on SA-ter-deis"},
-      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
-      {"en": "on holidays", "es": "los feriados", "say": "on JA-li-deis"},
-      {"en": "at night", "es": "de noche", "say": "at nait"},
-      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"}
+      {"en": "on weekends", "es": "no trabajo los fines de semana", "say": "on UIIK-ends"},
+      {"en": "on Saturdays", "es": "no trabajo los sábados", "say": "on SA-ter-deis"},
+      {"en": "on Sundays", "es": "no trabajo los domingos", "say": "on SAN-deis"},
+      {"en": "on holidays", "es": "no trabajo los feriados", "say": "on JA-li-deis"},
+      {"en": "at night", "es": "no trabajo de noche", "say": "at nait"},
+      {"en": "in the afternoon", "es": "no trabajo en la tarde", "say": "in de af-ter-NUN"},
+      {"en": "right now", "es": "por ahora no trabajo", "say": "rait nau"},
+      {"en": "anymore", "es": "ya no trabajo", "say": "e-ni-MOR"}
     ]}
   ],
   "phrases": [
     {"id": "p1", "en": "Yes, I do. I work in {area}.", "es": "Sí. Trabajo en {area}.", "say": "ies ai du ai uerk in {area}"},
     {"id": "p2", "en": "And you? What do you do?", "es": "¿Y tú? ¿A qué te dedicas?", "say": "and iu uat du iu du", "reply": {"en": "I work in sales.", "es": "Trabajo en ventas.", "say": "ai uerk in seils"}},
     {"id": "p3", "en": "I work with {wwith}. I help them.", "es": "Trabajo con {wwith}. Los ayudo.", "say": "ai uerk uiz {wwith} ai jelp dem"},
-    {"id": "p4", "en": "No, I don't. I don't work {offwhen}.", "es": "No. No trabajo {offwhen}.", "say": "nou ai dount ai dount uerk {offwhen}"},
+    {"id": "p4", "en": "No, I don't. I don't work {offwhen}.", "es": "No, {offwhen}.", "say": "nou ai dount ai dount uerk {offwhen}"},
     {"id": "p5", "en": "Really? Me too.", "es": "¿En serio? Yo también.", "say": "RII-li mi tu"}
   ],
   "words": [
@@ -75,7 +77,7 @@
   "dialogue": [
     {"id": "q1", "en": "Do you work here?", "es": "¿Trabajas aquí?", "say": "du iu uerk jir", "answer": "p1", "keywords": ["yes"]},
     {"id": "q2", "en": "Do you work with people?", "es": "¿Trabajas con gente?", "say": "du iu uerk uiz PII-pol", "answer": "p3", "keywords": ["with", "them"]},
-    {"id": "q3", "en": "Do you work on Sundays?", "es": "¿Trabajas los domingos?", "say": "du iu uerk on SAN-deis", "answer": "p4", "keywords": ["don't"]}
+    {"id": "q3", "en": "Do you work all week?", "es": "¿Trabajas toda la semana?", "say": "du iu uerk ol uiik", "answer": "p4", "keywords": ["don't"]}
   ],
   "review": [
     {"lesson": "office-1", "phrase": "p2"},

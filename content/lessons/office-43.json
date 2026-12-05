@@ -36,7 +36,7 @@
     {"en": "we need", "es": "necesitamos", "say": "ui niid"},
     {"en": "more", "es": "más", "say": "mor"},
     {"en": "Maybe", "es": "a lo mejor", "say": "MEI-bi"},
-    {"en": "not sure", "es": "sin seguridad, con dudas", "say": "nat shur"}
+    {"en": "not sure", "es": "no seguro, no segura", "say": "nat shur"}
   ],
   "tip": {
     "id": "dont-think-so",

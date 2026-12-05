@@ -32,7 +32,7 @@
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "Let's have a meeting {letsm}.", "es": "Tengamos una reunión {letsm}.", "say": "lets jav a MII-ting {letsm}"},
+    {"id": "p1", "en": "Let's have a meeting {letsm}.", "es": "Hagamos una reunión {letsm}.", "say": "lets jav a MII-ting {letsm}"},
     {"id": "p2", "en": "I'll send you {illsend}.", "es": "Yo te mando {illsend}.", "say": "ail send iu {illsend}"},
     {"id": "p3", "en": "I think {bday} is better.", "es": "Creo que el {bday} es mejor.", "say": "ai zink {bday} is BE-ter"},
     {"id": "p4", "en": "Do you want to talk now or later?", "es": "¿Quieres hablar ahora o más tarde?", "say": "du iu uant tu tok nau or LEI-ter", "reply": {"en": "Later, please. I'm busy.", "es": "Más tarde, por favor. Estoy con mucho trabajo.", "say": "LEI-ter pliis aim BI-si"}},

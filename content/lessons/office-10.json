@@ -15,7 +15,7 @@
       {"en": "this morning", "es": "hoy en la mañana", "say": "dis MOR-ning"},
       {"en": "last week", "es": "la semana pasada", "say": "last uiik"}
     ]},
-    {"id": "didsend", "type": "choice", "ask_es": "¿Qué te piden mandar?", "options": [
+    {"id": "didsend", "type": "choice", "ask_es": "¿Qué esperas que te manden?", "options": [
       {"en": "the report", "es": "el informe", "say": "de ri-PORT"},
       {"en": "the file", "es": "el archivo", "say": "de fail"},
       {"en": "the email", "es": "el correo", "say": "de II-meil"},
