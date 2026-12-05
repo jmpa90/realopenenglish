@@ -29,7 +29,9 @@ direction A "Cuaderno" (3 Dec 2026; the previous version of this file is in git)
 - **Phone, tablet, computer.** Phone: the tabs at the bottom. From 768 px the tabs move into a white bar at the top
   beside the wordmark (with the text set to "Grande" or "Muy grande", from 1024 px, so they always fit). From
   1024 px the text is one step larger and the screens use the width: the landing in two columns with the three
-  reasons in a row; "Hoy" with the next class at the left and the week at the right; a phrase of a class with its
+  reasons in a row; "Hoy" with the next class at the left and, at the right, the week and "Lo que ya dices" (the
+  three newest phrases of the learner's own classes, each with its listen button; added 5 Dec 2026; a phone does
+  not show it and keeps one next step and "Más opciones"); a phrase of a class with its
   new words at the right; the end of a class with the neighbour at the left and "Ya puedes decir" at the right;
   "Sobre mí" in two columns of cards.
 - **Legal pages and 404**: the same type, colours, wordmark and card.
@@ -47,8 +49,6 @@ questions; the intro animation on the landing (it takes the page's new colours t
 
 ## Left out
 
-- The preview's "Lo que ya dices" beside the next class on wide screens: the home screen has no such block, and
-  round 2 asked for less on it.
 - Dark mode (no design for it yet).
 - The remaining emoji inside sentences and option labels (🎤 in two secondary buttons, 🗣️ in two headings, the
   starting-point options): they are part of labels the tests and the content read.

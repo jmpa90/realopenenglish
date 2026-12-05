@@ -164,6 +164,21 @@ function sayCard() {
   return `<div class="card warm" id="sayCard"><h3>Dile esta frase a alguien hoy</h3>${line(p)}
       <button class="btn btn-ghost full" data-a="ms" data-v="said_it">Ya se la dije a alguien</button></div>`;
 }
+/* "Lo que ya dices" (preview D): the learner's own newest phrases with their sound, beside the next class on a
+   computer. A phone keeps one next step and «Más opciones»: there the block is not shown (index.html, 1024 px). */
+function saidBlock() {
+  const out = [];
+  for (let ci = user.classes.length - 1; ci >= 0 && out.length < 3; ci--) {
+    const id = user.classes[ci].lesson;
+    if (L.builtOf(id)) continue;
+    if (!(id in C.lessons)) { getLesson(id).then(l => { if (l && ui.view === 'hoy') render(true); }); continue; }
+    const info = classInfo(ci);
+    if (info.lesson && info.lesson.kind === 'lesson') for (const p of info.phrases) if (out.length < 3 && !out.some(x => x.en === p.en)) out.push(p);
+  }
+  return out.length ? `<section class="said-home" id="saidBlock" aria-labelledby="saidH"><h3 id="saidH">Lo que ya dices</h3>
+      ${out.map(p => `<div class="line"><button class="play" data-a="playMine" data-t="${esc(p.en)}" aria-label="Escuchar: ${esc(p.en)}">${icon('volume-2')}</button><div><div class="es">${esc(p.es)}</div><div class="en" lang="en">${esc(p.en)}</div><div class="say">${esc(p.say)}</div></div></div>`).join('')}
+      <p><button class="link small" data-a="tab" data-v="frases">Ver todas mis frases</button></p></section>` : '';
+}
 views.hoy = () => {
   const h = new Date().getHours(), last = user.classes.length - 1, c = last >= 0 ? user.classes[last] : null;
   const pending = c && !c.note && !c.self;
@@ -178,7 +193,7 @@ views.hoy = () => {
   return `<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver sus recuerdos.">${avatarPic(a.id, 'md')}</button>` : ''}
       <h2 class="q">${h < 12 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'}, ${esc(user.name)}</h2></div>
       ${ui.flash ? `<div class="notice">${ui.flash}</div>` : ''}
-      <div class="days"><p class="small soft">Tus días con inglés esta semana${when ? ' · Quedamos ' + (when[0] === today() ? 'hoy ' : 'mañana ') + esc(when[1]) : ''}</p>${weekStrip()}</div>
+      <div class="side"><div class="days"><p class="small soft">Tus días con inglés esta semana${when ? ' · Quedamos ' + (when[0] === today() ? 'hoy ' : 'mañana ') + esc(when[1]) : ''}</p>${weekStrip()}</div>${saidBlock()}</div>
       ${(pending && c.w) || (c && (c.note || c.self)) ? tutorFlow(last) : ''}
       ${gen.kind === 'new' ? gen.html : ''}${classCard()}${gen.kind === 'new' ? '' : gen.html}${own}
       ${more.trim() ? `<p class="more-row"><button class="btn btn-quiet full" id="moreBtn" data-a="more" aria-expanded="${!!ui.more}" aria-controls="moreOpts">${ui.more ? 'Menos opciones' : 'Más opciones'}</button></p>
