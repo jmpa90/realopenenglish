@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Lo que siento y lo que creo",
-  "goal_es": "Vas a poder decir cómo te sientes los días de partido, qué crees que va a pasar, qué piensas del árbitro y qué te duele después.",
+  "goal_es": "Vas a poder decir cómo te sientes los días de partido, qué crees que va a pasar, qué piensas del árbitro y si te duele algo después.",
   "slots": [
     {
       "id": "gamefeel",
@@ -114,22 +114,27 @@
     {
       "id": "hurtpart",
       "type": "choice",
-      "ask_es": "¿Qué te duele después de un partido?",
+      "ask_es": "¿Te duele algo después de un partido?",
       "options": [
         {
-          "en": "throat",
-          "es": "la garganta",
-          "say": "zrout"
+          "en": "nothing hurts",
+          "es": "no me duele nada",
+          "say": "NA-zing jerts"
         },
         {
-          "en": "head",
-          "es": "la cabeza",
-          "say": "jed"
+          "en": "my throat hurts",
+          "es": "me duele la garganta",
+          "say": "mai zrout jerts"
         },
         {
-          "en": "back",
-          "es": "la espalda",
-          "say": "bak"
+          "en": "my head hurts",
+          "es": "me duele la cabeza",
+          "say": "mai jed jerts"
+        },
+        {
+          "en": "my back hurts",
+          "es": "me duele la espalda",
+          "say": "mai bak jerts"
         }
       ]
     }
@@ -166,9 +171,9 @@
     },
     {
       "id": "p5",
-      "en": "After the game, my {hurtpart} hurts.",
-      "es": "Después del partido, me duele {hurtpart}.",
-      "say": "AF-ter de gueim mai {hurtpart} jerts"
+      "en": "After the game, {hurtpart}.",
+      "es": "Después del partido, {hurtpart}.",
+      "say": "AF-ter de gueim {hurtpart}"
     }
   ],
   "words": [
@@ -189,10 +194,10 @@
       "say": "re-fe-RIIS"
     },
     {
-      "en": "hurts",
-      "es": "duele",
-      "say": "jerts",
-      "note_es": "My back hurts: me duele la espalda."
+      "en": "Do you think",
+      "es": "¿crees que…?",
+      "say": "du iu zink",
+      "note_es": "Para preguntar la opinión de otra persona."
     }
   ],
   "tip": {
@@ -241,7 +246,7 @@
       "options": [
         "think",
         "feel",
-        "hurts"
+        "game"
       ]
     },
     {
