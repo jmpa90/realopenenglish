@@ -1,0 +1,80 @@
+{
+  "format": 2,
+  "id": "travel-23",
+  "topic": "travel",
+  "lesson": 23,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Dónde vive y qué tiene",
+  "goal_es": "Vas a poder contar dónde vive la persona con quien viajas o quieres viajar, qué idiomas habla y qué tiene para viajar, y preguntar por el pasaporte.",
+  "slots": [
+    {"id": "tripmate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien viajas o quieres viajar?", "placeholder_es": "Solo su nombre, por ejemplo: Carmen", "max": 15},
+    {"id": "tmlives", "type": "choice", "ask_es": "¿Dónde vive esa persona?", "options": [
+      {"en": "near me", "es": "cerca de mí", "say": "nir mi"},
+      {"en": "with me", "es": "conmigo", "say": "uiz mi"},
+      {"en": "in my city", "es": "en mi ciudad", "say": "in mai SI-ti"},
+      {"en": "in another city", "es": "en otra ciudad", "say": "in a-NA-der SI-ti"},
+      {"en": "far away", "es": "lejos", "say": "far a-UEI"},
+      {"en": "in another country", "es": "en otro país", "say": "in a-NA-der KAN-tri"}
+    ]},
+    {"id": "tmspeaks", "type": "choice", "ask_es": "¿Qué idiomas habla?", "options": [
+      {"en": "only Spanish", "es": "solo español", "say": "OUN-li SPA-nish"},
+      {"en": "a little English", "es": "un poco de inglés", "say": "a LI-tol IN-glish"},
+      {"en": "English very well", "es": "inglés muy bien", "say": "IN-glish VE-ri uel"},
+      {"en": "two languages", "es": "dos idiomas", "say": "tu LAN-güi-yis"}
+    ]},
+    {"id": "tmhas", "type": "choice", "ask_es": "¿Qué tiene esa persona para viajar?", "options": [
+      {"en": "a car", "es": "auto", "say": "a kar"},
+      {"en": "a passport", "es": "pasaporte", "say": "a PAS-port"},
+      {"en": "a camera", "es": "una cámara", "say": "a KAM-ra"},
+      {"en": "a big bag", "es": "un bolso grande", "say": "a big bag"},
+      {"en": "a tent", "es": "una carpa", "say": "a tent"},
+      {"en": "free time", "es": "tiempo libre", "say": "fri taim"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{tripmate} lives {tmlives}.", "es": "{tripmate} vive {tmlives}.", "say": "{tripmate} livs {tmlives}"},
+    {"id": "p2", "en": "{he} can speak {tmspeaks}.", "es": "Habla {tmspeaks}.", "say": "{he} kan spiik {tmspeaks}"},
+    {"id": "p3", "en": "{he} has {tmhas}.", "es": "Tiene {tmhas}.", "say": "{he} jas {tmhas}"},
+    {"id": "p4", "en": "Do you have a passport?", "es": "¿Tienes pasaporte?", "say": "du iu jav a PAS-port",
+     "reply": {"en": "Yes, I do.", "es": "Sí, tengo.", "say": "ies ai du"}},
+    {"id": "p5", "en": "We can go together one day.", "es": "Algún día podemos ir juntos.", "say": "ui kan gou tu-GUE-der uan dei"}
+  ],
+  "words": [
+    {"en": "lives", "es": "vive", "say": "livs"},
+    {"en": "has", "es": "tiene", "say": "jas"},
+    {"en": "passport", "es": "pasaporte", "say": "PAS-port"},
+    {"en": "one day", "es": "algún día", "say": "uan dei"}
+  ],
+  "tip": {
+    "id": "has",
+    "title_es": "Tiene se dice has",
+    "scene_es": "Cuentas qué tiene esa persona para viajar.",
+    "phrases": ["p3"],
+    "focus": ["has"],
+    "show": {"kind": "missing", "options": ["has", "have"]},
+    "text_es": "Yo digo «I have», pero de otra persona digo «has». Las dos son «tener»."
+  },
+  "hunt": [
+    {"en": "lives", "es": "vive", "say": "livs"},
+    {"en": "passport", "es": "pasaporte", "say": "PAS-port"},
+    {"en": "hand luggage", "es": "equipaje de mano", "say": "jand LA-guich", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "has", "options": ["has", "lives", "one"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where does {tripmate} live?", "es": "¿Dónde vive {tripmate}?", "say": "uer das {tripmate} liv", "answer": "p1", "keywords": ["lives"]},
+    {"id": "q2", "en": "Does {tripmate} speak English?", "es": "¿{tripmate} habla inglés?", "say": "das {tripmate} spiik IN-glish", "answer": "p2", "keywords": ["speak"]},
+    {"id": "q3", "en": "Does {tripmate} have a passport?", "es": "¿{tripmate} tiene pasaporte?", "say": "das {tripmate} jav a PAS-port", "answer": "p3", "keywords": ["has"]}
+  ],
+  "review": [
+    {"lesson": "travel-21", "phrase": "p1"},
+    {"lesson": "travel-5", "phrase": "p2"},
+    {"lesson": "travel-19", "phrase": "p1"}
+  ]
+}
