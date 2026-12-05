@@ -1,0 +1,339 @@
+{
+  "format": 2,
+  "id": "travel-37",
+  "topic": "travel",
+  "lesson": 37,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi último viaje, en orden",
+  "goal_es": "Vas a poder contar en orden tu último viaje o paseo: cuándo fue, cómo llegaste, qué viste y cómo volviste.",
+  "slots": [
+    {
+      "id": "agowhen",
+      "type": "choice",
+      "ask_es": "¿Hace cuánto fue tu último viaje o paseo?",
+      "options": [
+        {
+          "en": "two weeks",
+          "es": "dos semanas",
+          "say": "tu uiiks"
+        },
+        {
+          "en": "a month",
+          "es": "un mes",
+          "say": "a manz"
+        },
+        {
+          "en": "six months",
+          "es": "seis meses",
+          "say": "siks manzs"
+        },
+        {
+          "en": "a year",
+          "es": "un año",
+          "say": "a yir"
+        },
+        {
+          "en": "two years",
+          "es": "dos años",
+          "say": "tu yirs"
+        },
+        {
+          "en": "many years",
+          "es": "muchos años",
+          "say": "ME-ni yirs"
+        }
+      ]
+    },
+    {
+      "id": "tookhow",
+      "type": "choice",
+      "ask_es": "¿Cómo te fuiste?",
+      "options": [
+        {
+          "en": "the bus",
+          "es": "tomé el bus",
+          "say": "de bas"
+        },
+        {
+          "en": "a plane",
+          "es": "tomé un avión",
+          "say": "a plein"
+        },
+        {
+          "en": "the train",
+          "es": "tomé el tren",
+          "say": "de trein"
+        },
+        {
+          "en": "a taxi",
+          "es": "tomé un taxi",
+          "say": "a TAK-si"
+        },
+        {
+          "en": "the subway",
+          "es": "tomé el metro",
+          "say": "de SAB-uei"
+        },
+        {
+          "en": "a boat",
+          "es": "tomé un barco",
+          "say": "a bout"
+        }
+      ]
+    },
+    {
+      "id": "sawwhat",
+      "type": "choice",
+      "ask_es": "¿Qué viste allá?",
+      "options": [
+        {
+          "en": "the sea",
+          "es": "el mar",
+          "say": "de sii"
+        },
+        {
+          "en": "the mountains",
+          "es": "las montañas",
+          "say": "de MAUN-tens"
+        },
+        {
+          "en": "a volcano",
+          "es": "un volcán",
+          "say": "a val-KEI-nou"
+        },
+        {
+          "en": "the snow",
+          "es": "la nieve",
+          "say": "de snou"
+        },
+        {
+          "en": "a lake",
+          "es": "un lago",
+          "say": "a leik"
+        },
+        {
+          "en": "my family",
+          "es": "a mi familia",
+          "say": "mai FA-mi-li"
+        },
+        {
+          "en": "old friends",
+          "es": "a amigos de siempre",
+          "say": "ould frends"
+        }
+      ]
+    },
+    {
+      "id": "cametired",
+      "type": "choice",
+      "ask_es": "¿Cómo volviste a la casa?",
+      "options": [
+        {
+          "en": "tired",
+          "es": "[cansado/a]",
+          "say": "TAI-erd"
+        },
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "very happy",
+          "es": "muy feliz",
+          "say": "VE-ri JA-pi"
+        },
+        {
+          "en": "relaxed",
+          "es": "[relajado/a]",
+          "say": "ri-LAKST"
+        },
+        {
+          "en": "late",
+          "es": "tarde",
+          "say": "leit"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "My last trip was {agowhen} ago.",
+      "es": "Mi último viaje fue hace {agowhen}.",
+      "say": "mai last trip uas {agowhen} a-GOU"
+    },
+    {
+      "id": "p2",
+      "en": "First, I took {tookhow}.",
+      "es": "Primero, {tookhow}.",
+      "say": "ferst ai tuk {tookhow}"
+    },
+    {
+      "id": "p3",
+      "en": "Then I saw {sawwhat}.",
+      "es": "Después vi {sawwhat}.",
+      "say": "den ai so {sawwhat}"
+    },
+    {
+      "id": "p4",
+      "en": "What did you see there?",
+      "es": "¿Qué viste allá?",
+      "say": "uat did iu sii der",
+      "reply": {
+        "en": "I saw the sea.",
+        "es": "Vi el mar.",
+        "say": "ai so de sii"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "After that, I came home {cametired}.",
+      "es": "Después de eso, volví a la casa {cametired}.",
+      "say": "AF-ter dat ai keim joum {cametired}"
+    }
+  ],
+  "words": [
+    {
+      "en": "ago",
+      "es": "hace (tiempo)",
+      "say": "a-GOU",
+      "note_es": "Va al final: two years ago, hace dos años."
+    },
+    {
+      "en": "took",
+      "es": "tomé",
+      "say": "tuk",
+      "note_es": "Es el pasado de take."
+    },
+    {
+      "en": "saw",
+      "es": "vi",
+      "say": "so",
+      "note_es": "Es el pasado de see."
+    },
+    {
+      "en": "After that",
+      "es": "después de eso",
+      "say": "AF-ter dat"
+    },
+    {
+      "en": "came",
+      "es": "volví, llegué",
+      "say": "keim",
+      "note_es": "Es el pasado de come. Came home: volví a la casa."
+    }
+  ],
+  "tip": {
+    "id": "ago",
+    "title_es": "Hace un año: a year ago",
+    "scene_es": "Alguien te pregunta cuándo fue tu último viaje.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "ago"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Hace» va al comienzo en español. En inglés «ago» va al final: «a year ago»."
+  },
+  "hunt": [
+    {
+      "en": "ago",
+      "es": "hace (tiempo)",
+      "say": "a-GOU"
+    },
+    {
+      "en": "saw",
+      "es": "vi",
+      "say": "so"
+    },
+    {
+      "en": "jet lag",
+      "es": "desfase horario",
+      "say": "yet lag",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "took",
+      "options": [
+        "took",
+        "saw",
+        "ago"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When was your last trip?",
+      "es": "¿Cuándo fue tu último viaje?",
+      "say": "uen uas ior last trip",
+      "answer": "p1",
+      "keywords": [
+        "ago"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How did you get there?",
+      "es": "¿Cómo llegaste?",
+      "say": "jau did iu guet der",
+      "answer": "p2",
+      "keywords": [
+        "took"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What did you see?",
+      "es": "¿Qué viste?",
+      "say": "uat did iu sii",
+      "answer": "p3",
+      "keywords": [
+        "saw"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "travel-25",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "travel-8",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "travel-33",
+      "phrase": "p1"
+    }
+  ]
+}
