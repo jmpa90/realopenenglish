@@ -1,0 +1,55 @@
+{
+  "format": 2,
+  "id": "cars-39",
+  "topic": "cars",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que me contó",
+  "goal_es": "Vas a poder contar de qué te habló la persona con la que conversas de autos, qué dijo, cuánto rato hablaron y preguntar qué vio alguien ayer.",
+  "slots": [
+    {"id": "buddy", "name_of": "person", "type": "name", "max": 15, "ask_es": "¿Cómo se llama alguien con quien hablas de autos o motos?", "placeholder_es": "Solo su nombre, por ejemplo: Luis"},
+    {"id": "toldabout", "type": "choice", "ask_es": "¿De qué te habló esa persona hace poco?", "options": [{"en": "a car", "es": "un auto", "say": "a kar"}, {"en": "a race", "es": "una carrera", "say": "a reis"}, {"en": "a video", "es": "un video", "say": "a VI-di-ou"}, {"en": "a car show", "es": "una exposición de autos", "say": "a kar shou"}, {"en": "a new motorcycle", "es": "una moto nueva", "say": "a nu MOU-ter-sai-kol"}, {"en": "a mechanic", "es": "un mecánico", "say": "a me-KA-nik"}]},
+    {"id": "saidq", "type": "choice", "ask_es": "¿Qué dijo de eso?", "options": [{"en": "amazing", "es": "increíble", "say": "a-MEI-sing"}, {"en": "great", "es": "excelente", "say": "greit"}, {"en": "interesting", "es": "interesante", "say": "IN-tres-ting"}, {"en": "different", "es": "diferente", "say": "DI-frent"}]},
+    {"id": "talked", "type": "choice", "ask_es": "¿Cuánto rato conversaron?", "options": [{"en": "ten minutes", "es": "diez minutos", "say": "ten MI-nits"}, {"en": "an hour", "es": "una hora", "say": "an AU-er"}, {"en": "two hours", "es": "dos horas", "say": "tu AU-ers"}, {"en": "a long time", "es": "mucho rato", "say": "a long taim"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{buddy} told me about {toldabout}.", "es": "{buddy} me habló de {toldabout}.", "say": "{buddy} tould mi a-BAUT {toldabout}"},
+    {"id": "p2", "en": "{he} said it was {saidq}.", "es": "Dijo que era {saidq}.", "say": "{he} sed it uas {saidq}"},
+    {"id": "p3", "en": "Then we talked for {talked}.", "es": "Después conversamos {talked}.", "say": "den ui tokt for {talked}"},
+    {"id": "p4", "en": "What did you see yesterday?", "es": "¿Qué viste ayer?", "say": "uat did iu sii IES-ter-dei", "reply": {"en": "A race. It was great.", "es": "Una carrera. Estuvo muy buena.", "say": "a reis it uas greit"}},
+    {"id": "p5", "en": "And it was fun.", "es": "Y fue entretenido.", "say": "and it uas fan"}
+  ],
+  "words": [
+    {"en": "told me about", "es": "me habló de", "say": "tould mi a-BAUT", "note_es": "Es el pasado de tell."},
+    {"en": "said", "es": "dijo, dije", "say": "sed", "note_es": "Es el pasado de say."},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "And", "es": "y", "say": "and"},
+    {"en": "fun", "es": "entretenido, entretenida", "say": "fan"}
+  ],
+  "tip": {"id": "people-past", "title_es": "Tu gente en el pasado: la misma forma", "scene_es": "Cuentas de qué te habló esa persona.", "phrases": ["p1"], "focus": ["told"], "show": {"kind": "missing", "options": ["told", "tells"]}, "text_es": "En el pasado no hay s para otra persona: «I told», «Luis told». Igual para todos."},
+  "listen": {"title_es": "Dos amigos se encuentran", "gloss": [{"en": "home", "es": "casa", "say": "joum"}], "lines": [{"who": "a", "en": "Did you see the race yesterday?", "es": "¿Viste la carrera ayer?", "say": "did iu sii de reis IES-ter-dei"}, {"who": "b", "en": "I saw it at home.", "es": "La vi en la casa.", "say": "ai so it at joum"}, {"who": "a", "en": "Was it fun?", "es": "¿Estuvo entretenida?", "say": "uas it fan"}, {"who": "b", "en": "It was great. I liked it a lot.", "es": "Estuvo muy buena. Me gustó mucho.", "say": "it uas greit ai laikt it a lat"}], "about_es": ["De una carrera", "De un viaje", "De la comida"]},
+  "hunt": [
+    {"en": "told me", "es": "me contó, me dijo", "say": "tould mi"},
+    {"en": "said", "es": "dijo, dije", "say": "sed"},
+    {"en": "long story short", "es": "en resumen", "say": "long STO-ri short", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "said", "options": ["said", "told", "fun"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did {buddy} tell you?", "es": "¿Qué te contó {buddy}?", "say": "uat did {buddy} tel iu", "answer": "p1", "keywords": ["told"]},
+    {"id": "q2", "en": "What did {buddy} say?", "es": "¿Qué dijo {buddy}?", "say": "uat did {buddy} sei", "answer": "p2", "keywords": ["said"]},
+    {"id": "q3", "en": "Did you talk a lot?", "es": "¿Conversaron mucho?", "say": "did iu tok a lat", "answer": "p3", "keywords": ["talked"]}
+  ],
+  "review": [
+    {"lesson": "cars-37", "phrase": "p1"},
+    {"lesson": "cars-21", "phrase": "p1"},
+    {"lesson": "cars-9", "phrase": "p3"}
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": 2,
+  "id": "cars-37",
+  "topic": "cars",
+  "lesson": 37,
+  "kind": "lesson",
+  "agree": "spotted",
+  "level": "a0",
+  "title_es": "Vi un auto increíble",
+  "goal_es": "Vas a poder contar que viste un auto o una moto que te encantó, qué hiciste en ese momento, qué hiciste después y hace cuánto fue.",
+  "slots": [
+    {"id": "spotted", "type": "choice", "ask_es": "Piensa en un auto o moto que te llamó la atención. ¿Qué era?", "options": [{"en": "car", "es": "un auto", "say": "kar", "g": "m"}, {"en": "motorcycle", "es": "una moto", "say": "MOU-ter-sai-kol", "g": "f"}, {"en": "truck", "es": "una camioneta", "say": "trak", "g": "f"}, {"en": "classic car", "es": "un auto clásico", "say": "KLA-sik kar", "g": "m"}, {"en": "sports car", "es": "un auto deportivo", "say": "sports kar", "g": "m"}]},
+    {"id": "took", "type": "choice", "ask_es": "¿Qué hiciste cuando lo viste?", "options": [{"en": "a photo", "es": "Saqué una foto", "say": "a FOU-tou"}, {"en": "two photos", "es": "Saqué dos fotos", "say": "tu FOU-tous"}, {"en": "a video", "es": "Grabé un video", "say": "a VI-di-ou"}, {"en": "a good look", "es": "Lo miré bien", "say": "a gud luk"}]},
+    {"id": "after", "type": "choice", "ask_es": "¿Y qué hiciste después?", "options": [{"en": "went home", "es": "me fui a la casa", "say": "uent joum"}, {"en": "went to work", "es": "me fui al trabajo", "say": "uent tu uerk"}, {"en": "told my family", "es": "le conté a mi familia", "say": "tould mai FA-mi-li"}, {"en": "kept walking", "es": "seguí caminando", "say": "kept UO-king"}, {"en": "looked it up", "es": "lo busqué en internet", "say": "lukt it ap"}]},
+    {"id": "agowhen", "type": "choice", "ask_es": "¿Hace cuánto fue?", "options": [{"en": "two days", "es": "dos días", "say": "tu deis"}, {"en": "a week", "es": "una semana", "say": "a uiik"}, {"en": "a month", "es": "un mes", "say": "a manz"}, {"en": "a year", "es": "un año", "say": "a yir"}, {"en": "many years", "es": "muchos años", "say": "ME-ni yirs"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I saw a beautiful {spotted}.", "es": "Vi {spotted} muy lindo/a.", "say": "ai so a BIU-ti-ful {spotted}"},
+    {"id": "p2", "en": "I took {took}.", "es": "{took}.", "say": "ai tuk {took}"},
+    {"id": "p3", "en": "After that, I {after}.", "es": "Después de eso, {after}.", "say": "AF-ter dat ai {after}"},
+    {"id": "p4", "en": "Did you see that car?", "es": "¿Viste ese auto?", "say": "did iu sii dat kar", "reply": {"en": "Yes, I saw it.", "es": "Sí, lo vi.", "say": "ies ai so it"}},
+    {"id": "p5", "en": "It was {agowhen} ago.", "es": "Fue hace {agowhen}.", "say": "it uas {agowhen} a-GOU"}
+  ],
+  "words": [
+    {"en": "saw", "es": "vi", "say": "so", "note_es": "Es el pasado de see."},
+    {"en": "took", "es": "saqué, tomé", "say": "tuk", "note_es": "Es el pasado de take."},
+    {"en": "After that", "es": "después de eso", "say": "AF-ter dat"},
+    {"en": "that", "es": "ese, esa, eso", "say": "dat"},
+    {"en": "ago", "es": "hace (tanto tiempo)", "say": "a-GOU", "note_es": "Va al final: a week ago, hace una semana."}
+  ],
+  "tip": {"id": "past-irregular", "title_es": "Algunas acciones cambian en el pasado", "scene_es": "Cuentas que viste un auto que te encantó.", "phrases": ["p1"], "focus": ["saw"], "show": {"kind": "missing", "options": ["saw", "see"]}, "text_es": "«See» es ver. En el pasado no lleva «ed»: cambia a «saw», vi."},
+  "hunt": [
+    {"en": "saw", "es": "vi, vio, vimos", "say": "so"},
+    {"en": "ago", "es": "hace (tanto tiempo)", "say": "a-GOU"},
+    {"en": "head turner", "es": "algo que llama la atención", "say": "jed TER-ner", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "took", "options": ["took", "ago", "that"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "ago", "options": ["ago", "that", "saw"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did you see?", "es": "¿Qué viste?", "say": "uat did iu sii", "answer": "p1", "keywords": ["saw"]},
+    {"id": "q2", "en": "Did you take a photo?", "es": "¿Sacaste una foto?", "say": "did iu teik a FOU-tou", "answer": "p2", "keywords": ["took"]},
+    {"id": "q3", "en": "When was it?", "es": "¿Cuándo fue?", "say": "uen uas it", "answer": "p5", "keywords": ["ago"]}
+  ],
+  "review": [
+    {"lesson": "cars-8", "phrase": "p1"},
+    {"lesson": "cars-35", "phrase": "p1"},
+    {"lesson": "cars-9", "phrase": "p1"}
+  ]
+}
