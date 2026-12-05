@@ -319,7 +319,21 @@
     }).join(' ');
   }
 
-  /* ---------- The ChatGPT hand-off (spec 6.2, 6.5) ---------- */
+  /* ---------- The ChatGPT hand-off: a conversation, by stage (docs/chatgpt-class.md) ---------- */
+  // Which conversation a class gets: by its week, one stage further for the doors in stages.ahead.
+  function handoffStage(handoff, unit, door) {
+    const st = handoff.stages, u = Math.min(Math.max(unit || 1, 1), st.by_unit.length);
+    return st.order[Math.min(st.order.indexOf(st.by_unit[u - 1]) + (st.ahead[door] || 0), st.order.length - 1)];
+  }
+  // The role-play of the week; a checkpoint has its own.
+  const handoffScene = (handoff, unit, checkpoint) => (checkpoint ? handoff.scenes.minuto : handoff.scenes[String(unit)]) || handoff.empty.scene;
+  // A template is a list of parts; a line "{>part}" inside a part brings another part in.
+  function handoffLines(handoff, template) {
+    const out = [];
+    const add = part => handoff.parts[part].forEach(l => { const m = /^\{>(\w+)\}$/.exec(l); if (m) add(m[1]); else out.push(l); });
+    handoff.templates[template].forEach(add);
+    return out;
+  }
   function buildHandoff(handoff, template, phrases, name, classLabel, opt) {
     opt = opt || {};
     const last = opt.last || null, week = opt.week || '';
@@ -331,6 +345,7 @@
     const answers = (opt.answers || []).slice(0, lim.answers || 3);
     const about = clip(opt.about || '', lim.about).replace(/"/g, "'");
     const facts = (opt.facts || []).slice(0, lim.facts).filter(f => String(f).trim()).map(f => clip(f, lim.fact));
+    const lines = handoffLines(handoff, template).join('\n');
     const render = () => {
       let lastLine;
       if (!last) lastLine = empty.last;
@@ -340,13 +355,14 @@
           let detail = '';
           if (last.ok != null && last.total) {   // nothing reached: the title alone
             lastLine += ' ' + handoff.last_note[last.ok >= last.total ? 'all' : 'some'];   // never a count
-            detail = last.comment || '';
+            // What the tutor wrote down last time, as the tutor's words: the thread of the next conversation.
+            detail = last.comment ? handoff.last_comment.replace('{comment}', clip(last.comment, lim.last_comment).replace(/"/g, "'")) : '';
           } else if (last.how) {
             const how = selfr.how.find(h => h.id === last.how);
             if (how) lastLine += ' ' + how.last;
-            detail = last.hard ? selfr.last_hard.replace('{phrase}', last.hard) : '';
+            detail = last.hard ? clip(selfr.last_hard.replace('{phrase}', last.hard), lim.last_comment) : '';
           }
-          if (state.comment && detail) lastLine += ' ' + clip(detail, lim.last_comment);
+          if (state.comment && detail) lastLine += ' ' + detail;
         }
       }
       const aboutLine = state.about && about ? [handoff.about_line.replace('{about}', about)] : [];
@@ -359,9 +375,11 @@
         week: state.week && week ? clip(week, lim.week) : empty.week,
         review: review.slice(0, state.review).map((s, i) => `R${i + 1}. ${s}`).join('\n') || empty.review,
         phrases: phrases.map((s, i) => `${i + 1}. ${s}`).join('\n'),
-        answers: answers.length && state.answers ? (handoff.answers_line || '{answers}').replace('{answers}', answers.join('; ')) : ''
+        answers: answers.length && state.answers ? handoff.answers_line.replace('{answers}', answers.join('; ')) : '',
+        minutes: handoff.stages.minutes[template],
+        scene: clip(opt.scene || empty.scene, lim.scene)
       };
-      return handoff.templates[template].join('\n').replace(/\{(\w+)\}/g, (m, k) => (parts[k] != null ? parts[k] : m))
+      return lines.replace(/\{(\w+)\}/g, (m, k) => (parts[k] != null ? parts[k] : m))
         .replace(/\n{3,}/g, '\n\n');   // no facts: no empty paragraph
     };
     const cuts = [];
@@ -789,7 +807,7 @@
   return { stripAccents, normText, fill, sentence, clip, codePoints, matchTopics, matchInterests, RESERVED, usesPerson, genderKey,
     cleanValue, genderize, feminine, forLearner, applyVariant, lessonFor, optKey, optionOf, LEARNER_G, learnerWord,
     aboutFacts, notAName, SKIPPED, isSkipped, effective, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
-    phraseKeywords, sayForSpanishVoice, buildHandoff, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
+    phraseKeywords, sayForSpanishVoice, buildHandoff, handoffStage, handoffScene, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
     UNIT_FROM, LAST_UNIT, UNIT_NAMES, UNIT_GOALS, UNIT_MOMENTS, unitOf, soundShown, strandOf, builtId, builtOf, BUILT_NAMES, unitSteps, whereOf, classWhere, unitWritten,
     repasoKeys, unitClasses, minutoRefs, unitQuestions,

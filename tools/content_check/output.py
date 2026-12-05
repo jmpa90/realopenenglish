@@ -1,8 +1,8 @@
 """Output helpers: --render, --prompt and --catalogue-table."""
 import urllib.parse
 from .context import lesson_answers, pair, sample_values
-from .handoff import build_handoff, fill, sentence
-from .limits import SLOT_RE, class_where
+from .handoff import build_handoff, fill, scene_for, sentence, stage_for
+from .limits import SLOT_RE, class_where, unit_of
 
 
 # ---------- Output helpers ----------
@@ -56,6 +56,8 @@ def show_prompt(lesson, ctx, by_id, quiet=False):
                        "comment": "Dijiste muy claro tu equipo favorito; practica la palabra driver."},
                  review=["I like Formula 1. = Me gusta la Fórmula 1.", "My favorite team is Ferrari. = Mi equipo favorito es Ferrari."],
                  week=week, about="Soy mecánico y me gusta la Fórmula 1", facts=["Háblame en femenino.", "Trátame de tú."])
+    unit = unit_of(lesson["lesson"])
+    stage, scene = stage_for(ctx.handoff, unit), scene_for(ctx.handoff, unit, lesson["kind"] == "checkpoint")
     if lesson["kind"] == "checkpoint":
         phrases = []
         for r in lesson["review"][: ctx.handoff["limits"]["checkpoint_phrases"]]:
@@ -63,21 +65,21 @@ def show_prompt(lesson, ctx, by_id, quiet=False):
             item = next((x for x in src["phrases"] if x["id"] == r["phrase"]), None) if src else None
             phrases.append(pair(sentence(item["en"], sample_values(src, ctx)), sentence(item["es"], sample_values(src, ctx, "es")))
                            if item else "(not written yet)")
-        cases = {"checkpoint": ("checkpoint", dict(last=later["last"], week=week))}
+        cases = {"checkpoint": (stage, dict(last=later["last"], week=week))}
     else:
         phrases = [pair(sentence(p["en"], sample_values(lesson, ctx)), sentence(p["es"], sample_values(lesson, ctx, "es")))
                    for p in lesson["phrases"]]
         two_taps = dict(later, last={"title": "La clase anterior", "how": "mas-o-menos",
                                      "hard": "My favorite driver is Alex."})
-        cases = {"first class": ("beginner", dict(last=None)), "later class": ("beginner", later),
-                 "later class, two taps": ("beginner", two_taps)}
+        cases = {"first class": (stage, dict(last=None)), "later class": (stage, later),
+                 "later class, two taps": (stage, two_taps)}
         cases["first class"][1].update(about=later["about"], facts=later["facts"])
         for _, extra in cases.values():
             extra["answers"] = lesson_answers(lesson, sample_values(lesson, ctx))
     for case, (template, extra) in cases.items():
-        text, cuts = build_handoff(ctx.handoff, template, phrases, "Camila", label, **extra)
+        text, cuts = build_handoff(ctx.handoff, template, phrases, "Camila", label, scene=scene, **extra)
         url = ctx.handoff["url"] + urllib.parse.quote(text, safe="")
-        print(f"  hand-off, {case}: {len(text)} characters, link {len(url)} bytes, cuts {cuts or 'none'}")
+        print(f"  hand-off ({template}), {case}: {len(text)} characters, link {len(url)} bytes, cuts {cuts or 'none'}")
         if not quiet:
             print("-" * 72 + "\n" + text + "\n" + "-" * 72)
 

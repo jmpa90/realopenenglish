@@ -1,7 +1,7 @@
 """The review entries, and the hand-off of the lesson in its worst case."""
 from ..context import lesson_answers, pair, worst_values_es
-from ..handoff import WORST_EXTRA, WORST_PAIR, build_handoff, sentence
-from ..limits import REVIEW
+from ..handoff import WORST_EXTRA, WORST_PAIR, build_handoff, sentence, worst_stages
+from ..limits import REVIEW, unit_of
 from ..registry import lesson_rule
 
 
@@ -17,10 +17,13 @@ def rule_review(st):
         rep.add(where, f"review: from session 2, a lesson revisits {REVIEW[0]} to {REVIEW[1]} earlier phrases")
     if ctx.handoff:
         worst_es = worst_values_es(lesson, ctx)
-        text, _ = build_handoff(ctx.handoff, "beginner",
-                                [pair(sentence(p["en"], worst), sentence(p["es"], worst_es)) for p in phrases.values()],
-                                "W" * 30, "W" * 120, {"title": "W" * 80, "ok": 5, "total": 5, "comment": "W" * 200},
-                                [WORST_PAIR] * 2, "W" * 200, **WORST_EXTRA, answers=lesson_answers(lesson, worst))
-        if len(text) > ctx.handoff["max_chars"]:
-            rep.add(where, f"the hand-off is {len(text)} characters in the worst case, after every cut; the limit "
-                           f"is {ctx.handoff['max_chars']}. Shorten the phrases or the slot options")
+        h = ctx.handoff
+        for stage in worst_stages(h, unit_of(n)):   # every conversation this class can be sent in
+            text, _ = build_handoff(h, stage,
+                                    [pair(sentence(p["en"], worst), sentence(p["es"], worst_es)) for p in phrases.values()],
+                                    "W" * 30, "W" * 120, {"title": "W" * 80, "ok": 5, "total": 5, "comment": "W" * 200},
+                                    [WORST_PAIR] * 2, "W" * 200, **WORST_EXTRA, answers=lesson_answers(lesson, worst),
+                                    scene="W" * h["limits"]["scene"])
+            if len(text) > h["max_chars"]:
+                rep.add(where, f"the hand-off ({stage}) is {len(text)} characters in the worst case, after every cut; "
+                               f"the limit is {h['max_chars']}. Shorten the phrases or the slot options")

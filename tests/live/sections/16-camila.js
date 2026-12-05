@@ -73,18 +73,20 @@ module.exports = {
     // the spoken class: what it is, before any button
     await page.locator('#cnext').click();
     const ex = await check('camila tutor explained');
-    for (const t of ['Es opcional', 'ChatGPT, una aplicación de otra empresa que te contesta con voz', 'Sí, muéstrame cómo', 'Hoy prefiero seguir solo aquí']) has(ex, t);
+    for (const t of ['Es opcional', 'ChatGPT, una aplicación de otra empresa que te contesta con voz', 'Sí, muéstrame cómo', 'Hoy prefiero seguir solo aquí',
+      'No es otra clase: son unos 10 minutos de conversación', 'Conversan en español sobre lo tuyo']) has(ex, t);   // what she will do and how long, said honestly
     assert.ok(!/pegar|portapapeles|prompt|\blink\b|copiar/i.test(ex), 'no technical words before she chooses');
     assert.ok(!(await page.locator('#gptOpen').count()), 'no button to another app on this screen');
     await page.locator('#tutorYes').click();
     const steps = await check('camila tutor steps');
     for (const t of ['Se abre otra ventana', 'alguien de tu casa', 'saltarte este paso', 'flecha que apunta hacia arriba, a la derecha', 'para enviar', 'redondo', '«hola profe»', '«quiero terminar»', 'son dos toques',
-      'Tu clase ya está completa', 'una aplicación de otra empresa', 'está bien saltarlo', 'puede limitar el tiempo de voz', 'Hoy prefiero seguir solo aquí']) has(steps, t);
+      'Tu clase ya está completa', 'una aplicación de otra empresa', 'está bien saltarlo', 'puede limitar el tiempo de voz', 'Hoy prefiero seguir solo aquí',
+      'Unos 10 minutos.', 'Si te pierdes, di: «en español»']) has(steps, t);
     for (const t of ['pantallas pueden estar en inglés', 'se crea con un correo', ' ,']) hasNot(steps, t, 'no English sign-up pushed on a learner with no English (tester round 2)');
     assert.ok(!/portapapeles|prompt|\blink\b/i.test(steps));
     const hand = await page.locator('#handoffText').evaluate(e => e.textContent), href = await page.locator('#gptOpen').getAttribute('href');
     for (const t of ['Soy Camila', 'Lo que conté de mí: "me encantan los gatos, tengo una gata que se llama Luna"', '2. I have a cat. = Tengo una gata.', "3. My pet's name is Luna. = Mi mascota se llama Luna.",
-      'Soy Camila y estoy aprendiendo inglés.', 'Ninguna otra palabra en inglés', 'RESUMEN DE CLASE']) has(hand, t);
+      'Soy Camila y estoy aprendiendo inglés.', 'Ninguna otra palabra en inglés', 'No inventes ni supongas nada de mi vida', 'RESUMEN DE CLASE']) has(hand, t);
     for (const t of ['Chile', 'Soy mujer', 'Soy hombre']) hasNot(hand, t, 'never a fact she did not give');
     assert.ok(href.startsWith('https://chatgpt.com/?q=') && decodeURIComponent(href.split('?q=')[1]) === hand, 'the link carries the whole text');
     console.log(`    hand-off of her first class: ${hand.length} characters, link ${href.length} bytes`);

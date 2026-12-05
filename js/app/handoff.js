@@ -1,4 +1,4 @@
-/* The spoken class with ChatGPT (the hand-off): explained first, two taps to come back, the tutor's note.
+/* The conversation with ChatGPT (the hand-off; docs/chatgpt-class.md): explained first, two taps to come back, the tutor's note.
    Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope. */
 'use strict';
 /* ---------- The spoken class with ChatGPT: always optional, explained before anything is opened ----------
@@ -11,8 +11,8 @@ const tutorSteps = (ci, h) => `<ol class="steps">
       <li>Toca el botón «Abrir mi clase en ChatGPT», abajo. Se abre <b>otra ventana</b> con ChatGPT. ${h.fits ? 'Tu clase ya va escrita en el cuadro donde se escriben los mensajes.' : 'Tu clase queda copiada en tu teléfono: mantén el dedo apretado sobre el cuadro donde se escriben los mensajes hasta que aparezca la palabra «Pegar», y tócala.'}</li>
       <li>Si ChatGPT te pide una cuenta, puedes pedirle ayuda a alguien de tu casa, o saltarte este paso. Con la cuenta lista, vuelve aquí y toca el botón otra vez.</li>
       <li>Toca la flecha que apunta hacia arriba${ICON_SEND}, a la derecha del cuadro, para <b>enviar</b> el texto. ChatGPT contesta por escrito: «Listo, ${esc(user.name)}…».</li>
-      <li>Toca el botón de <b>voz</b>${ICON_VOICE}, al lado del cuadro: es redondo y tiene unas rayitas, como ondas de sonido. Di: <b>«hola profe»</b>. Tu profe te contesta hablando, en español.</li>
-      <li>Cuando quieras terminar, di: <b>«quiero terminar»</b>.</li>
+      <li>Toca el botón de <b>voz</b>${ICON_VOICE}, al lado del cuadro: es redondo y tiene unas rayitas, como ondas de sonido. Di: <b>«hola profe»</b>. Tu profe te contesta hablando${stageOf(ci).stage === 'historia' ? '' : ', en español'}, y conversan.</li>
+      <li>Si te pierdes, di: <b>«en español»</b>. Cuando quieras terminar, di: <b>«quiero terminar»</b>.</li>
       <li>Para volver, toca el botón de atrás de tu teléfono o abre de nuevo esta página. Aquí te preguntamos cómo te fue: son dos toques.</li></ol>
     <p class="small soft">Los botones de ChatGPT pueden verse un poco distintos en tu teléfono.</p>`;
 const phraseList = ps => ps.map(p => `<b>${esc(p.en.replace(/[.]$/, ''))}</b>`).join(', ');
@@ -29,7 +29,7 @@ function tutorFlow(ci) {
           ${at('ok').length ? `<p>Estas ya te salen: ${phraseList(at('ok'))}.</p>` : ''}
           ${at('review').length ? `<p>Estas vuelven en tu próximo repaso: ${phraseList(at('review'))}.</p>` : ''}
           ${!at('ok').length && !at('review').length ? '<p>No alcanzaron a ver las frases esta vez.</p>' : ''}
-          ${c.note.comment ? `<p>«${esc(c.note.comment)}»</p>` : ''}`
+          ${c.note.comment ? `<p>Tu profe anotó: «${esc(c.note.comment)}» Se lo recuerdo la próxima vez que conversen.</p>` : ''}`
       : `<p>Anotado. ${esc(noteLine(c))}</p>${hard ? `<p class="small">La que más te costó: <b>${esc(hard.en.replace(/[.]$/, ''))}</b>. Vuelve en tu próximo repaso.</p>` : ''}`}
         ${user.classes.findIndex(x => x.note || x.self) === ci ? `<div class="keepsake">${keepsake('chatgpt_note', null, 'Tu animal guarda un recuerdo de esta clase:')}</div>` : ''}</div>
         ${closing ? '<p><button class="btn btn-primary full" id="cnext" data-a="cnext">Continuar</button></p>' : ''}`;
@@ -46,7 +46,7 @@ function tutorFlow(ci) {
           <p><a class="btn btn-ghost full" href="${esc(url)}" target="_blank" rel="noopener" data-a="gptOpen" data-ci="${ci}">Abrir mi clase en ChatGPT otra vez</a></p>
           <details><summary>Ver los pasos otra vez</summary>${tutorSteps(ci, h)}</details>
           <details id="noteBox" ${ui.noteMsg ? 'open' : ''}><summary>¿Tu profe te escribió un resumen? Puedes traerlo (opcional)</summary>
-            <p class="small soft">Al terminar, tu profe escribe un mensaje que empieza con RESUMEN DE CLASE. Para traerlo: mantén el dedo apretado sobre ese mensaje hasta que aparezca «Copiar», y tócalo. Vuelve aquí, mantén el dedo apretado en el cuadro de abajo hasta que aparezca «Pegar», y tócalo. Si no te resulta, no importa: con los botones de arriba basta.</p>
+            <p class="small soft">Si lo traes, la próxima vez tu profe sabe de qué conversaron y sigue desde ahí. Al terminar, tu profe escribe un mensaje que empieza con RESUMEN DE CLASE. Para traerlo: mantén el dedo apretado sobre ese mensaje hasta que aparezca «Copiar», y tócalo. Vuelve aquí, mantén el dedo apretado en el cuadro de abajo hasta que aparezca «Pegar», y tócalo. Si no te resulta, no importa: con los botones de arriba basta.</p>
             <textarea class="field" id="noteIn" data-i="noteIn" aria-label="El resumen de tu profe" placeholder="Aquí va el resumen de tu profe">${esc(ui.noteDraft || '')}</textarea>
             ${ui.noteMsg ? `<div class="fb soft">${ui.noteMsg}</div>` : ''}
             <p><button class="btn btn-dark full" data-a="noteSave" data-ci="${ci}">Guardar el resumen</button></p></details>
@@ -56,12 +56,16 @@ function tutorFlow(ci) {
   }
   if (!user.set.gpt && ui.tstep !== 'steps') {
     // Short on purpose: both answers fit on the first screen at 320 px and with large text (tester round 1).
-    return `<div id="tutorExplain"><h2 class="q">¿Practicar conversando?</h2>
+    const st = stageOf(ci);
+    return `<div id="tutorExplain"><h2 class="q">¿Conversar un rato con tu profe?</h2>
         <div class="stack" style="margin:.6rem 0"><button class="opt" id="tutorYes" data-a="tutorYes"><span>Sí, muéstrame cómo</span></button>
           <button class="opt" id="tutorSolo" data-a="tutorSolo" data-ci="${ci}"><span>Hoy prefiero seguir solo aquí</span></button></div>
-        <p class="soft">Es opcional. Puedes repetir tus frases hablando con ChatGPT, una aplicación de otra empresa que te contesta con voz.</p></div>`;
+        <p class="soft">Es opcional. No es otra clase: son unos ${st.minutes} minutos de conversación con ChatGPT, una aplicación de otra empresa que te contesta con voz.</p>
+        <p class="soft" id="tutorSell">${esc(st.sell)}</p></div>`;
   }
-  return `<div id="handoff"><div class="step">Opcional</div><h2 class="q">Tu clase hablada, paso a paso</h2>
+  const st = stageOf(ci);
+  return `<div id="handoff"><div class="step">Opcional</div><h2 class="q">Tu conversación con tu profe, paso a paso</h2>
+      <p id="handoffSell"><b>Unos ${st.minutes} minutos.</b> ${esc(st.sell)}</p>
       <p class="soft">Tu clase ya está completa. Esto es un extra, en ChatGPT, una aplicación de otra empresa. Si nunca lo has usado, está bien saltarlo, o hacerlo con alguien de tu casa al lado.</p>
       <p class="small soft">La versión gratis puede limitar el tiempo de voz; si te pide pagar, no hace falta.</p>
       <div class="card">${tutorSteps(ci, h)}

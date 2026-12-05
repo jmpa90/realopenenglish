@@ -706,6 +706,11 @@ because that is where they will use it.
 
 Offered from session 1 to everyone, never required: the site lesson is complete without it.
 
+> **Changed on 5 Dec 2026: it is a conversation, not a second class.** `docs/chatgpt-class.md` replaces 6.2, 6.4
+> and 6.5 below: the text is built from parts, by stage (`primeras`, `conversemos`, `situaciones`, `historia`,
+> chosen by week and door), with a role-play for each week; `max_chars` is 4,600. Section 6.1 and the summary and
+> two taps of 6.3 still hold; in the summary, "Frases bien" now means said in the conversation and understood.
+
 > **Changed on 3 Dec 2026 after the learner walk (`docs/learner-walk-fixes.md`).** `content/handoff.json` is the
 > source of truth; where the text below differs, the file wins. What changed:
 > - Each phrase travels with its meaning (`1. I have a cat. = Tengo una gata.`), today's and the review's.
