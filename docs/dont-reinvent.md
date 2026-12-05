@@ -31,6 +31,9 @@ without the owner, and a private repository (so "free for open source" programme
   server all 21 sections pass in the three engines; it found no bug in `js/`, only two assumptions of the walk
   itself (a screen 664 px high does not show the animation without scrolling; WebKit's console line for a fetch
   cut off by leaving the page).
+- Action 3, 5 Dec 2026: axe-core 4.14.1 on every screen of the walk, in all six jobs; serious and critical
+  violations fail. First run: one finding on 42 screens (the "Así se lee" button's spoken name did not contain
+  its visible words, WCAG 2.5.3), fixed in `js/player.js`.
 
 Decisions the other way, just as useful: **do not adopt FSRS now** (2.1), **do not adopt a CSS framework** (6),
 **do not adopt LibreLingo or Oppia** (4), **do not use Piper's best-sounding English voices** (their datasets are

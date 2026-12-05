@@ -36,6 +36,56 @@ const stubs = () => {
     speak(u) { setTimeout(() => u.onend && u.onend(), 5); } } });
 };
 const errors = [];
+/* Accessibility: axe-core (test-only, pinned in tests/package.json, MPL-2.0; never served) runs on every screen the
+   walk checks, once per different screen (same elements and classes at the same width, whatever the words). A
+   violation axe calls serious or critical fails the walk at its end, listed with the screen it was found on.
+   AXE=0 turns it off. */
+let AXE = '';
+if (process.env.AXE !== '0') {
+  try { AXE = require('fs').readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'); }
+  catch (e) { throw new Error('axe-core is not installed: run "npm ci" in tests/ (or AXE=0 to walk without the accessibility rules)'); }
+}
+const a11yFound = [], a11ySeen = new Set(), a11yKeys = new Set();
+async function a11y(page, where) {
+  if (!AXE) return;
+  const sig = await page.evaluate(() => {
+    const parts = [innerWidth, document.documentElement.className, document.body.className];
+    for (const e of document.body.querySelectorAll('*')) if (e.tagName !== 'SCRIPT' && e.tagName !== 'STYLE') parts.push(e.tagName + '.' + (e.getAttribute('class') || '') + (e.hidden ? '!' : ''));
+    return parts.join('|');
+  });
+  if (a11ySeen.has(sig)) return;
+  a11ySeen.add(sig);
+  if (!(await page.evaluate(() => !!window.axe))) await page.evaluate(AXE);
+  // Movement that is still running (a card fading in) would be read as a colour between two colours.
+  await page.evaluate(() => Promise.all(document.getAnimations().filter(a => !(a.effect && a.effect.getComputedTiming().iterations === Infinity) && a.playState === 'running').map(a => a.finished.catch(() => {}))).then(() => 0)).catch(() => {});
+  /* axe cannot measure text whose background is painted by the element's own ::before or ::after when that
+     pseudo-element is small beside the element (the dark tile behind "hoy"): it compares with the page behind and
+     reports a failure. For those nodes only, the contrast is measured here against the pseudo-element's colour
+     and the node is dropped when it reaches 4.5:1. */
+  const found = await page.evaluate(() => {
+    const rgb = c => (c.match(/[\d.]+/g) || []).map(Number);
+    const lum = c => { const [r, g, b] = rgb(c).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const onOwnTile = sel => {
+      const e = document.querySelector(sel);
+      if (!e) return false;
+      return ['::before', '::after'].some(ps => {
+        const st = getComputedStyle(e, ps), c = rgb(st.backgroundColor);
+        return st.content !== 'none' && st.position === 'absolute' && c.length >= 3 && (c.length < 4 || c[3] === 1) && ratio(getComputedStyle(e).color, st.backgroundColor) >= 4.5;
+      });
+    };
+    return window.axe.run(document, { resultTypes: ['violations'] }).then(r => r.violations
+      .filter(v => v.impact === 'serious' || v.impact === 'critical')
+      .map(v => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.filter(n => !(v.id === 'color-contrast' && n.target.length === 1 && onOwnTile(n.target[0])))
+        .map(n => ({ target: n.target.join(' '), html: n.html.slice(0, 160), why: (n.any.concat(n.all, n.none)[0] || {}).message || '' })) })));
+  });
+  for (const v of found) for (const n of v.nodes) {
+    const key = v.id + ' ' + n.target.replace(/\[[^\]]*\]/g, '[]').replace(/:nth-child\(\d+\)/g, '');   // one line per kind of element
+    if (a11yKeys.has(key)) continue;
+    a11yKeys.add(key);
+    a11yFound.push(`${v.impact} ${v.id} (${v.help}) on «${where}»: ${n.target} ${n.html} :: ${n.why}`);
+  }
+}
 let shots = 0;
 const snap = async (page, name) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${String(++shots).padStart(2, '0')}-${name}.png`, fullPage: !!process.env.FULL }); };
 const view = page => page.locator('#view').innerText();
@@ -46,6 +96,7 @@ async function clean(page, where) {
   assert.ok(!bad || bad.every(x => x === 'y/o'), `${where}: ${bad} in «${t.slice(0, 300)}»`);
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(wide <= 0, `${where}: the screen is ${wide}px wider than the phone`);
+  await a11y(page, where);
   return t;
 }
 // o: {width, height, font: root font size in percent, as a phone set to large text gives}
@@ -236,4 +287,4 @@ const pageChecks = current => ({
   check: async where => { const page = current(); const t = await clean(page, where); await targets(page, where); await snap(page, where.replace(/[^a-z0-9]+/gi, '-')); return t; }
 });
 
-module.exports = { assert, BASE, btn, clean, DEVICE, DOOR_ID, ENGINE, engine, errors, firstRun, G_ID, has, hasNot, ITEMS, lived, more, note, ONLY, open, pictures, play, seed, SET, SHOTS, snap, startClass, stored, stubs, tab, targets, toTutor, view, pageChecks };
+module.exports = { a11y, a11yFound, a11ySeen, assert, BASE, btn, clean, DEVICE, DOOR_ID, ENGINE, engine, errors, firstRun, G_ID, has, hasNot, ITEMS, lived, more, note, ONLY, open, pictures, play, seed, SET, SHOTS, snap, startClass, stored, stubs, tab, targets, toTutor, view, pageChecks };

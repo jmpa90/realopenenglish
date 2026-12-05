@@ -10,8 +10,9 @@
    two-tap log, the moments, the animal and its keepsakes, a version-1 profile and the design preview. Account
    mode is not covered: sign-in is off on the published site. Fails on any console error or failed request, on a
    slash form ("cansado/a"), a "pronto"/"adelantar", an unfilled slot or a score ("2 de 3 frases") on a screen,
-   and on a screen wider than the phone. Speech is a stand-in. Needs Playwright (NODE_PATH may have to point at
-   it). ENGINE=chromium|webkit|firefox and DEVICE=phone|iphone|pixel|ipad|desktop choose the browser and the
+   and on a screen wider than the phone. Speech is a stand-in. axe-core checks every different screen and
+   a serious or critical violation fails the walk (AXE=0 turns it off). Needs Playwright and axe-core: "npm ci"
+   in tests/ (or NODE_PATH pointing at them). ENGINE=chromium|webkit|firefox and DEVICE=phone|iphone|pixel|ipad|desktop choose the browser and the
    device it stands for (CI runs six pairs, see .github/workflows/ci.yml). SHOTS=dir saves pictures. ONLY=3,5 runs only those sections. EDGE404=0 skips the CloudFront 404 check.
    This file is the runner: the helpers are tests/live/helpers.js and each section is one file of
    tests/live/sections/ (NN-name.js, exporting {k, title, run}), run in the order of k. A new section is a new file. */
@@ -19,7 +20,7 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
-const { DEVICE, ENGINE, engine, errors, ONLY, open } = require('./live/helpers');
+const { a11yFound, a11ySeen, DEVICE, ENGINE, engine, errors, ONLY, open } = require('./live/helpers');
 
 const DIR = path.join(__dirname, 'live', 'sections');
 const SECTIONS = fs.readdirSync(DIR).filter(f => f.endsWith('.js')).map(f => require(path.join(DIR, f))).sort((a, b) => a.k - b.k);
@@ -49,5 +50,8 @@ const T = { browser: null, page: null, beforeCp: null };
   await T.browser.close();
   assert.deepStrictEqual(failed, [], 'sections that failed');
   assert.deepStrictEqual(errors, [], 'console or network errors');
-  console.log('\nLIVE CHECK OK: no console errors, no failed requests');
+  console.log(`axe-core: ${a11ySeen.size} different screens checked`);
+  if (a11yFound.length) console.error(a11yFound.join('\n'));
+  assert.strictEqual(a11yFound.length, 0, 'serious or critical accessibility violations (axe-core)');
+  console.log('\nLIVE CHECK OK: no console errors, no failed requests, no serious accessibility violation');
 })().catch(e => { console.error(errors.join('\n')); console.error(e); process.exit(1); });

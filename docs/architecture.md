@@ -71,6 +71,15 @@ A failing section no longer stops the walk: the run lists every section that fai
 WebKit is Safari's engine and not iOS Safari, Firefox has no phone emulation, and speech is a stand-in in every
 engine. One message is let through, in WebKit only: its console error for a fetch cut off by leaving the page.
 
+**Accessibility rules run in the same walk:** [axe-core](https://github.com/dequelabs/axe-core) 4.14.1 (MPL-2.0,
+pinned in `tests/package.json`, installed by `npm ci` in `tests/` and in CI only, never served or copied into the
+repository) is run by `clean()` of `tests/live/helpers.js` on every screen the walk checks, once per different
+screen (about 270 in a run), plus the privacy, terms and 404 pages (section 22). A violation axe rates serious or
+critical fails the walk, listed with its screen; moderate and minor ones are not reported. A new screen is covered
+as soon as a section calls `clean()` or `check()` on it; a page outside the app calls `a11y(page, where)`. One
+correction to axe: text on a tile painted by its own `::before`/`::after` ("hoy" in the week) is measured
+against that tile's colour, which axe cannot see.
+
 ## Who owns what
 
 | Agent | Owns (edits freely) | Never edits |

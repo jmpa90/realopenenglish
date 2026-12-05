@@ -15,7 +15,7 @@ taps to come back), the daily log, milestones and the learner's own progress.
   `js/app/` the screens (one file per screen or feature, `docs/architecture.md`), `js/player.js` the lesson player. `docs/page-v2-notes.md` lists the choices made where
   the plan and the spec were open, the divergences, and what is not verified.
 - `tests/`: `node tests/logic.test.js` (in CI); `python3 tests/local_server.py` serves the page, the content and
-  the API locally with a simulated Google; `node tests/live_check.js <address>` walks the learner's path in Chromium at phone size (CI: Chromium, WebKit and Firefox as phones, a tablet and a desktop, `docs/architecture.md`), against that
+  the API locally with a simulated Google; `node tests/live_check.js <address>` walks the learner's path in Chromium at phone size (CI: Chromium, WebKit and Firefox as phones, a tablet and a desktop, with axe-core's accessibility rules on every screen, `docs/architecture.md`; `npm ci` in `tests/` installs both), against that
   server or the published site (one file per section in `tests/live/sections/`).
 - `backend/app.py`: login (Google) and profile API, a single Lambda. Tests: `cd backend && python3 -m unittest test_app`.
 - `infra/site.yaml`, `infra/deploy.sh`: S3 + CloudFront + Lambda + DynamoDB, deployed with one command.
