@@ -1,0 +1,245 @@
+{
+  "format": 2,
+  "id": "travel-15",
+  "topic": "travel",
+  "lesson": 15,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Cómo viajas tú?",
+  "goal_es": "Vas a poder preguntar cómo viaja otra persona, decir cómo te gusta viajar y dónde guardas tus fotos, y pedir que te hablen más lento.",
+  "slots": [
+    {
+      "id": "how",
+      "type": "choice",
+      "ask_es": "¿Cómo viajas casi siempre?",
+      "options": [
+        {
+          "en": "by car",
+          "es": "en auto",
+          "say": "bai kar"
+        },
+        {
+          "en": "by bus",
+          "es": "en bus",
+          "say": "bai bas"
+        },
+        {
+          "en": "by plane",
+          "es": "en avión",
+          "say": "bai plein"
+        },
+        {
+          "en": "by train",
+          "es": "en tren",
+          "say": "bai trein"
+        }
+      ]
+    },
+    {
+      "id": "keep",
+      "type": "choice",
+      "ask_es": "¿Dónde guardas tus fotos?",
+      "options": [
+        {
+          "en": "on my phone",
+          "es": "en el celular",
+          "say": "on mai foun"
+        },
+        {
+          "en": "on my computer",
+          "es": "en el computador",
+          "say": "on mai kom-PIU-ter"
+        },
+        {
+          "en": "in an album",
+          "es": "en un álbum",
+          "say": "in an AL-bum"
+        },
+        {
+          "en": "in a box",
+          "es": "en una caja",
+          "say": "in a baks"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "How do you travel?",
+      "es": "¿Cómo viajas?",
+      "say": "jau du iu TRA-vel",
+      "reply": {
+        "en": "By bus. I like it.",
+        "es": "En bus. Me gusta.",
+        "say": "bai bas ai laik it"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I like to travel {how}.",
+      "es": "Me gusta viajar {how}.",
+      "say": "ai laik tu TRA-vel {how}"
+    },
+    {
+      "id": "p3",
+      "en": "I take photos. I keep them {keep}.",
+      "es": "Saco fotos. Las guardo {keep}.",
+      "say": "ai teik FOU-tous ai kiip dem {keep}"
+    },
+    {
+      "id": "p4",
+      "en": "Sorry? Slowly, please.",
+      "es": "¿Perdón? Más lento, por favor.",
+      "say": "SA-ri SLOU-li pliis"
+    },
+    {
+      "id": "p5",
+      "en": "Do you take photos too?",
+      "es": "¿Tú también sacas fotos?",
+      "say": "du iu teik FOU-tous tu",
+      "reply": {
+        "en": "Yes, I do. A lot.",
+        "es": "Sí. Muchas.",
+        "say": "ies ai du a lat"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "them",
+      "es": "los, las",
+      "say": "dem"
+    },
+    {
+      "en": "keep",
+      "es": "guardar",
+      "say": "kiip"
+    },
+    {
+      "en": "take photos",
+      "es": "sacar fotos",
+      "say": "teik FOU-tous"
+    },
+    {
+      "en": "Sorry",
+      "es": "¿perdón?",
+      "say": "SA-ri",
+      "note_es": "Con tono de pregunta, pide que te lo repitan."
+    },
+    {
+      "en": "Slowly, please",
+      "es": "más lento, por favor",
+      "say": "SLOU-li pliis"
+    }
+  ],
+  "tip": {
+    "id": "them",
+    "title_es": "Them va después de la acción",
+    "scene_es": "Cuentas dónde guardas las fotos de tus viajes.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "them"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "En español «las» va antes de la acción. En inglés «them» va después.",
+    "why_es": "En español decimos «las guardo»: primero las, después la acción. En inglés es al revés: «I keep them». Them sirve para los y para las, para personas y para cosas."
+  },
+  "hunt": [
+    {
+      "en": "them",
+      "es": "los, las",
+      "say": "dem"
+    },
+    {
+      "en": "slowly",
+      "es": "lento, despacio",
+      "say": "SLOU-li"
+    },
+    {
+      "en": "say cheese",
+      "es": "digan «whisky»",
+      "say": "sei chiis",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "them",
+      "options": [
+        "them",
+        "too",
+        "please"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How do you like to travel?",
+      "es": "¿Cómo te gusta viajar?",
+      "say": "jau du iu laik tu TRA-vel",
+      "answer": "p2",
+      "keywords": [
+        "travel"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Where do you keep your photos?",
+      "es": "¿Dónde guardas tus fotos?",
+      "say": "uer du iu kiip ior FOU-tous",
+      "answer": "p3",
+      "keywords": [
+        "them"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you understand me?",
+      "es": "¿Me entiendes?",
+      "say": "du iu an-der-STAND mi",
+      "answer": "p4",
+      "keywords": [
+        "sorry",
+        "slowly"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "travel-13",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "travel-13",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "travel-2",
+      "phrase": "p1"
+    }
+  ]
+}

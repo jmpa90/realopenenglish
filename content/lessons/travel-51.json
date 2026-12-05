@@ -49,7 +49,6 @@
     {"en": "big", "es": "grande", "say": "big"},
     {"en": "remember", "es": "acordarse, recordar", "say": "ri-MEM-ber"},
     {"en": "new", "es": "nuevo, nueva", "say": "nu"},
-    {"en": "and", "es": "y", "say": "and"},
     {"en": "people", "es": "gente, personas", "say": "PII-pol"}
   ],
   "tip": {

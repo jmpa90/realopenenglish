@@ -1,0 +1,274 @@
+{
+  "format": 2,
+  "id": "travel-13",
+  "topic": "travel",
+  "lesson": 13,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Y a ti te gusta viajar?",
+  "goal_es": "Vas a poder responder que sí te gusta viajar, decir qué quieres ver algún día, devolver la pregunta y reaccionar a lo que te cuentan.",
+  "slots": [
+    {
+      "id": "see",
+      "type": "choice",
+      "ask_es": "¿Qué quieres ver algún día?",
+      "options": [
+        {
+          "en": "the snow",
+          "es": "la nieve",
+          "say": "de snou"
+        },
+        {
+          "en": "the sea",
+          "es": "el mar",
+          "say": "de sii"
+        },
+        {
+          "en": "the desert",
+          "es": "el desierto",
+          "say": "de DE-sert"
+        },
+        {
+          "en": "the mountains",
+          "es": "las montañas",
+          "say": "de MAUN-tens"
+        },
+        {
+          "en": "a volcano",
+          "es": "un volcán",
+          "say": "a val-KEI-nou"
+        },
+        {
+          "en": "the pyramids",
+          "es": "las pirámides",
+          "say": "de PI-ra-mids"
+        },
+        {
+          "en": "the northern lights",
+          "es": "la aurora boreal",
+          "say": "de NOR-dern laits"
+        },
+        {
+          "en": "a big city",
+          "es": "una ciudad grande",
+          "say": "a big SI-ti"
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "type": "choice",
+      "ask_es": "¿Qué paisaje te encanta?",
+      "options": [
+        {
+          "en": "the beach",
+          "es": "la playa",
+          "say": "de biich"
+        },
+        {
+          "en": "the mountains",
+          "es": "la montaña",
+          "say": "de MAUN-tens"
+        },
+        {
+          "en": "the countryside",
+          "es": "el campo",
+          "say": "de KAN-tri-said"
+        },
+        {
+          "en": "the south",
+          "es": "el sur",
+          "say": "de sauz"
+        },
+        {
+          "en": "the desert",
+          "es": "el desierto",
+          "say": "de DE-sert"
+        },
+        {
+          "en": "the snow",
+          "es": "la nieve",
+          "say": "de snou"
+        },
+        {
+          "en": "the city",
+          "es": "la ciudad",
+          "say": "de SI-ti"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Yes, I do. I like to travel a lot.",
+      "es": "Sí. Me gusta mucho viajar.",
+      "say": "ies ai du ai laik tu TRA-vel a lat"
+    },
+    {
+      "id": "p2",
+      "en": "I really want to see {see}.",
+      "es": "Tengo muchas ganas de ver {see}.",
+      "say": "ai RII-li uant tu sii {see}"
+    },
+    {
+      "id": "p3",
+      "en": "And you? Do you like to travel?",
+      "es": "¿Y a ti? ¿Te gusta viajar?",
+      "say": "and iu du iu laik tu TRA-vel",
+      "reply": {
+        "en": "Yes, I do. I love it.",
+        "es": "Sí. Me encanta.",
+        "say": "ies ai du ai lav it"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "Really? Me too.",
+      "es": "¿En serio? A mí también.",
+      "say": "RII-li mi tu"
+    },
+    {
+      "id": "p5",
+      "en": "I really love {scene}.",
+      "es": "Me encanta {scene}, de verdad.",
+      "say": "ai RII-li lav {scene}"
+    }
+  ],
+  "words": [
+    {
+      "en": "Yes, I do",
+      "es": "sí",
+      "say": "ies ai du",
+      "note_es": "Para decir que sí a una pregunta con Do."
+    },
+    {
+      "en": "And you",
+      "es": "¿y tú?, ¿y a ti?",
+      "say": "and iu"
+    },
+    {
+      "en": "Me too",
+      "es": "yo también, a mí también",
+      "say": "mi tu"
+    },
+    {
+      "en": "a lot",
+      "es": "mucho",
+      "say": "a lat"
+    }
+  ],
+  "tip": {
+    "id": "short-answers",
+    "title_es": "Para decir que sí, se repite el do",
+    "scene_es": "Te preguntan si te gusta viajar.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "do"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "do",
+        "like"
+      ]
+    },
+    "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».",
+    "why_es": "En español la pregunta se nota en la voz. En inglés empieza con Do: «Do you like to travel?». Para responder no basta con yes: se repite el do, «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?»."
+  },
+  "hunt": [
+    {
+      "en": "Me too",
+      "es": "yo también",
+      "say": "mi tu"
+    },
+    {
+      "en": "really",
+      "es": "en serio",
+      "say": "RII-li"
+    },
+    {
+      "en": "what about you",
+      "es": "¿y tú?",
+      "say": "uat a-BAUT iu",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "too",
+      "options": [
+        "too",
+        "really",
+        "you"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Do you like to travel?",
+      "es": "¿Te gusta viajar?",
+      "say": "du iu laik tu TRA-vel",
+      "answer": "p1",
+      "keywords": [
+        "yes",
+        "do"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you want to see?",
+      "es": "¿Qué quieres ver?",
+      "say": "uat du iu uant tu sii",
+      "answer": "p2",
+      "keywords": [
+        "see"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What place do you love?",
+      "es": "¿Qué lugar te encanta?",
+      "say": "uat pleis du iu lav",
+      "answer": "p5",
+      "keywords": [
+        "love"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "travel-1",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "travel-1",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "travel-3",
+      "phrase": "p1"
+    }
+  ]
+}

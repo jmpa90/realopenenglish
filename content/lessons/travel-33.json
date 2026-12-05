@@ -35,7 +35,6 @@
   "words": [
     {"en": "I'd like", "es": "quisiera", "say": "aid laik", "note_es": "Es más amable que I want."},
     {"en": "room", "es": "habitación, pieza", "say": "rum"},
-    {"en": "please", "es": "por favor", "say": "pliis"},
     {"en": "name", "es": "nombre", "say": "neim"},
     {"en": "breakfast", "es": "desayuno", "say": "BREK-fast"},
     {"en": "Thank you", "es": "gracias", "say": "zank iu"}
