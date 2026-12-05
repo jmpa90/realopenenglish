@@ -83,6 +83,11 @@
           "say": "uiz mai kids"
         },
         {
+          "en": "with my grandkids",
+          "es": "con mis nietos",
+          "say": "uiz mai GRAND-kids"
+        },
+        {
           "en": "alone",
           "es": "[solo/a]",
           "say": "a-LOUN"
@@ -144,7 +149,7 @@
       "en": "a fan of",
       "es": "hincha de",
       "say": "a fan ov",
-      "note_es": "Fan se dice «fan», como en español."
+      "note_es": "Fan es «hincha». Después va of y el equipo: a fan of Colo-Colo."
     },
     {
       "en": "And you?",

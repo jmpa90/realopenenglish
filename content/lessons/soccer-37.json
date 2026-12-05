@@ -5,7 +5,7 @@
   "lesson": 37,
   "kind": "lesson",
   "level": "a0",
-  "title_es": "Lo que hice el día del partido",
+  "title_es": "Mi día de partido, en orden",
   "goal_es": "Vas a poder contar en orden un día de partido: qué hiciste primero, con quién viste el partido, qué hiciste después y cuándo fue.",
   "slots": [
     {
@@ -108,6 +108,11 @@
           "say": "uiz mai kids"
         },
         {
+          "en": "with my grandkids",
+          "es": "con mis nietos",
+          "say": "uiz mai GRAND-kids"
+        },
+        {
           "en": "alone",
           "es": "[solo/a]",
           "say": "a-LOUN"
@@ -157,9 +162,9 @@
     },
     {
       "id": "p3",
-      "en": "After that, I watched the game {who}.",
-      "es": "Después de eso, vi el partido {who}.",
-      "say": "AF-ter dat ai uacht de gueim {who}"
+      "en": "After that, I watched it {who}.",
+      "es": "Después de eso, lo vi {who}.",
+      "say": "AF-ter dat ai uacht it {who}"
     },
     {
       "id": "p4",

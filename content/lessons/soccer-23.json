@@ -102,7 +102,7 @@
     {
       "id": "p1",
       "en": "{buddy} talks about soccer {talkoften}.",
-      "es": "{buddy} habla de fútbol {talkoften}.",
+      "es": "{buddy} habla {talkoften} de fútbol.",
       "say": "{buddy} toks a-BAUT SA-ker {talkoften}"
     },
     {

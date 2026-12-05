@@ -93,6 +93,11 @@
           "say": "uiz mai kids"
         },
         {
+          "en": "with my grandkids",
+          "es": "con mis nietos",
+          "say": "uiz mai GRAND-kids"
+        },
+        {
           "en": "alone",
           "es": "[solo/a]",
           "say": "a-LOUN"
@@ -116,7 +121,7 @@
         },
         {
           "en": "have dinner",
-          "es": "como algo",
+          "es": "ceno",
           "say": "jav DI-ner"
         },
         {
