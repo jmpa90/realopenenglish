@@ -43,6 +43,7 @@ jobs:
       todo: ${{ steps.plan.outputs.todo }}
       shards: ${{ steps.plan.outputs.shards }}
       version: ${{ steps.plan.outputs.version }}
+      stale: ${{ steps.plan.outputs.stale }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: What is not rendered yet
@@ -50,21 +51,32 @@ jobs:
         env:
           ADOPT_INPUT: ${{ inputs.adopt }}
         run: |
+          V="$(python3 -c "import json; print(json.load(open('tools/audio/pins.json'))['version'])")"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          # A run of an older commit whose audio version main has already moved on from: the run of a newer commit
+          # renders main's version, so this one does nothing (it would hold the runners for nothing).
+          git fetch --quiet --depth=1 origin main
+          MAIN_V="$(git show FETCH_HEAD:tools/audio/pins.json | python3 -c "import json, sys; print(json.load(sys.stdin)['version'])")"
+          if [ "$MAIN_V" != "$V" ]; then
+            echo "main is at audio version $MAIN_V and this commit at $V: nothing to render here"
+            { echo 'todo=0'; echo 'shards=[]'; echo 'stale=1'; } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           node tools/audio/sentences.js --site "$SITE_URL" > all.json
           adopt() {  # RUNKEY:JOBS -> the addresses of that run's part files
             [ -n "$1" ] && python3 -c "import sys; k, n = sys.argv[1].split(':'); print(' '.join('$SITE_URL/audio/%s/parts/%s-%d.json' % (sys.argv[2], k, i) for i in range(int(n))))" "$1" "$V"
           }
-          V="$(python3 -c "import json; print(json.load(open('tools/audio/pins.json'))['version'])")"
           python3 tools/audio/plan.py plan --sentences all.json --site "$SITE_URL" --out work --run-key "$RUN_KEY" \
             --adopt $(adopt "$ADOPT_INPUT") ${{ inputs.all && '--all' || '' }} >> "$GITHUB_OUTPUT"
-          echo "version=$(python3 -c "import json; print(json.load(open('tools/audio/pins.json'))['version'])")" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        if: steps.plan.outputs.stale != '1'
         with:
           role-to-assume: ${{ env.DEPLOY_ROLE }}
           aws-region: ${{ env.AWS_REGION }}
       # The render jobs and the last job read the same lists, through the site (the role cannot read the bucket).
       - name: Hand the lists to the other jobs
+        if: steps.plan.outputs.stale != '1'
         run: |
           V="${{ steps.plan.outputs.version }}"
           aws s3 cp --only-show-errors all.json "s3://$SITE_BUCKET/audio/$V/parts/$RUN_KEY-all.json" --content-type application/json --cache-control no-cache
@@ -84,7 +96,8 @@ jobs:
       contents: read
     strategy:
       fail-fast: false
-      max-parallel: 20
+      # 12 of the 20 jobs the plan runs at once: CI's 8 (test, six walks, deploy) always find a runner.
+      max-parallel: 12
       matrix:
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     name: render ${{ matrix.shard }}
@@ -134,7 +147,7 @@ jobs:
 
   publish:
     needs: [plan, render]
-    if: always() && needs.plan.result == 'success'
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.stale != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
