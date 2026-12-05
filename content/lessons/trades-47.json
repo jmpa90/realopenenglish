@@ -1,0 +1,88 @@
+{
+  "format": 2,
+  "id": "trades-47",
+  "topic": "trades",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Planes con un cliente",
+  "goal_es": "Vas a poder proponerle a un cliente cuándo empezar, comparar algo nuevo con lo de antes, quedar en un lugar y prometer el precio.",
+  "slots": [
+    {"id": "cmpb", "type": "choice", "ask_es": "Compras o pruebas algo nuevo. Comparado con antes, ¿cómo es?", "options": [
+      {"en": "better", "es": "mejor", "say": "BE-ter"},
+      {"en": "cheaper", "es": "más barato", "say": "CHII-per"},
+      {"en": "faster", "es": "más rápido", "say": "FAS-ter"},
+      {"en": "safer", "es": "más seguro", "say": "SEI-fer"},
+      {"en": "stronger", "es": "más firme", "say": "STRON-guer"},
+      {"en": "bigger", "es": "más grande", "say": "BI-guer"},
+      {"en": "smaller", "es": "más chico", "say": "SMO-ler"}
+    ]},
+    {"id": "meetat", "type": "choice", "ask_es": "¿Dónde te juntas con un cliente o con alguien del trabajo?", "options": [
+      {"en": "the house", "es": "la casa", "say": "de jaus"},
+      {"en": "the workshop", "es": "el taller", "say": "de UERK-shap"},
+      {"en": "the hardware store", "es": "la ferretería", "say": "de JARD-uer stor"},
+      {"en": "the bus stop", "es": "el paradero", "say": "de bas stap"},
+      {"en": "the entrance", "es": "la entrada", "say": "de EN-trans"},
+      {"en": "the job site", "es": "la obra", "say": "de yab sait"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Do you want to start on Monday?", "es": "¿Quieres empezar el lunes?", "say": "du iu uant tu start on MAN-dei", "reply": {"en": "Yes, Monday is good.", "es": "Sí, el lunes está bien.", "say": "ies MAN-dei is gud"}},
+    {"id": "p2", "en": "It's {cmpb} than before.", "es": "Es {cmpb} que antes.", "say": "its {cmpb} dan bi-FOR"},
+    {"id": "p3", "en": "Let's meet at {meetat}.", "es": "Juntémonos en {meetat}.", "say": "lets miit at {meetat}"},
+    {"id": "p4", "en": "I'll send you the price tomorrow.", "es": "Te mando el precio mañana.", "say": "ail send iu de prais tu-MA-rou"},
+    {"id": "p5", "en": "What's better for you, Monday or Friday?", "es": "¿Qué te acomoda más, el lunes o el viernes?", "say": "uats BE-ter for iu MAN-dei or FRAI-dei", "reply": {"en": "Friday, I think.", "es": "El viernes, creo.", "say": "FRAI-dei ai zink"}}
+  ],
+  "words": [
+    {"en": "than", "es": "que (al comparar)", "say": "dan"},
+    {"en": "before", "es": "antes", "say": "bi-FOR"},
+    {"en": "meet", "es": "juntarse", "say": "miit"},
+    {"en": "send", "es": "mandar", "say": "send"},
+    {"en": "price", "es": "precio", "say": "prais"},
+    {"en": "or", "es": "o", "say": "or"}
+  ],
+  "tip": {
+    "id": "more-than",
+    "title_es": "Al comparar, «que» es than",
+    "scene_es": "Le cuentas a alguien cómo es algo nuevo comparado con antes.",
+    "phrases": ["p2"],
+    "focus": ["than"],
+    "show": {"kind": "missing", "options": ["than", "that"]},
+    "text_es": "Al comparar, «que» es «than»: «better than before».",
+    "why_es": "Para comparar, muchas palabras suman -er: cheap, cheaper; fast, faster; safe, safer. Good cambia a better. Después va than, que es nuestro «que»: «It's safer than before», «es más seguro que antes»."
+  },
+  "hunt": [
+    {"en": "than", "es": "que", "say": "dan"},
+    {"en": "price", "es": "precio", "say": "prais"},
+    {"en": "see you there", "es": "nos vemos allá", "say": "sii iu der", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "than", "options": ["than", "or", "before"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "listen": {
+    "title_es": "Dos personas planean un trabajo",
+    "lines": [
+      {"who": "a", "en": "Do you want to start on Monday?", "es": "¿Quieres empezar el lunes?", "say": "du iu uant tu start on MAN-dei"},
+      {"who": "b", "en": "Sure. In the morning?", "es": "Ya. ¿En la mañana?", "say": "shur in de MOR-ning"},
+      {"who": "a", "en": "Yes. I'll send you the price.", "es": "Sí. Te mando el precio.", "say": "ies ail send iu de prais"},
+      {"who": "b", "en": "OK. I'll see you on Monday.", "es": "Ya. Nos vemos el lunes.", "say": "ou-KEI ail sii iu on MAN-dei"}
+    ],
+    "about_es": ["Acuerdan cuándo empezar un trabajo", "Hablan de una comida", "Compran en la farmacia"],
+    "gloss": [
+      {"en": "Sure", "es": "claro, ya", "say": "shur"}
+    ]
+  },
+  "dialogue": [
+    {"id": "q1", "en": "Is the new one good?", "es": "¿El nuevo es bueno?", "say": "is de nu uan gud", "answer": "p2", "keywords": ["than"]},
+    {"id": "q2", "en": "Where do we meet?", "es": "¿Dónde nos juntamos?", "say": "uer du ui miit", "answer": "p3", "keywords": ["meet"]},
+    {"id": "q3", "en": "How much is the job?", "es": "¿Cuánto cuesta el trabajo?", "say": "jau mach is de yab", "answer": "p4", "keywords": ["price"]}
+  ],
+  "review": [
+    {"lesson": "trades-45", "phrase": "p1"},
+    {"lesson": "trades-43", "phrase": "p1"}
+  ]
+}
