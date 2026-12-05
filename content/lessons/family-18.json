@@ -1,0 +1,346 @@
+{
+  "format": 2,
+  "id": "family-18",
+  "topic": "family",
+  "lesson": 18,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Cuántos años tiene?",
+  "goal_es": "Vas a poder decir la edad de alguien de tu familia y qué día lo ves, y preguntarle a otra persona cuántos hermanos tiene.",
+  "slots": [
+    {
+      "id": "famname",
+      "type": "name",
+      "name_of": "person",
+      "ask_es": "¿Cómo se llama alguien de tu familia que ves seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Mateo",
+      "max": 20
+    },
+    {
+      "id": "famage",
+      "type": "choice",
+      "ask_es": "¿Cuántos años tiene, más o menos?",
+      "options": [
+        {
+          "en": "three",
+          "es": "tres años",
+          "say": "zrii"
+        },
+        {
+          "en": "six",
+          "es": "seis años",
+          "say": "siks"
+        },
+        {
+          "en": "ten",
+          "es": "diez años",
+          "say": "ten"
+        },
+        {
+          "en": "fifteen",
+          "es": "quince años",
+          "say": "fif-TIIN"
+        },
+        {
+          "en": "twenty",
+          "es": "veinte años",
+          "say": "TUEN-ti"
+        },
+        {
+          "en": "forty",
+          "es": "cuarenta años",
+          "say": "FOR-ti"
+        },
+        {
+          "en": "sixty",
+          "es": "sesenta años",
+          "say": "SIKS-ti"
+        },
+        {
+          "en": "eighty",
+          "es": "ochenta años",
+          "say": "EI-ti"
+        }
+      ]
+    },
+    {
+      "id": "famday",
+      "type": "choice",
+      "ask_es": "¿Qué día se ven, casi siempre?",
+      "options": [
+        {
+          "en": "Mondays",
+          "es": "los lunes",
+          "say": "MAN-deis"
+        },
+        {
+          "en": "Tuesdays",
+          "es": "los martes",
+          "say": "TUS-deis"
+        },
+        {
+          "en": "Wednesdays",
+          "es": "los miércoles",
+          "say": "UENS-deis"
+        },
+        {
+          "en": "Thursdays",
+          "es": "los jueves",
+          "say": "ZERS-deis"
+        },
+        {
+          "en": "Fridays",
+          "es": "los viernes",
+          "say": "FRAI-deis"
+        },
+        {
+          "en": "Saturdays",
+          "es": "los sábados",
+          "say": "SA-ter-deis"
+        },
+        {
+          "en": "Sundays",
+          "es": "los domingos",
+          "say": "SAN-deis"
+        },
+        {
+          "en": "weekends",
+          "es": "los fines de semana",
+          "say": "UIIK-ends"
+        }
+      ]
+    },
+    {
+      "id": "famtime",
+      "type": "choice",
+      "ask_es": "Cuando se juntan, ¿a qué hora comen?",
+      "options": [
+        {
+          "en": "one",
+          "es": "la una",
+          "say": "uan"
+        },
+        {
+          "en": "one thirty",
+          "es": "la una y media",
+          "say": "uan ZER-ti"
+        },
+        {
+          "en": "two",
+          "es": "las dos",
+          "say": "tu"
+        },
+        {
+          "en": "five",
+          "es": "las cinco",
+          "say": "faiv"
+        },
+        {
+          "en": "six",
+          "es": "las seis",
+          "say": "siks"
+        },
+        {
+          "en": "eight",
+          "es": "las ocho",
+          "say": "eit"
+        },
+        {
+          "en": "nine",
+          "es": "las nueve",
+          "say": "nain"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I love this photo of {famname}.",
+      "es": "Me encanta esta foto de {famname}.",
+      "say": "ai lav dis FOU-tou ov {famname}"
+    },
+    {
+      "id": "p2",
+      "en": "{pron} {famage}.",
+      "es": "{pron} tiene {famage}.",
+      "say": "{pron} {famage}"
+    },
+    {
+      "id": "p3",
+      "en": "I see my family on {famday}.",
+      "es": "Veo a mi familia {famday}.",
+      "say": "ai sii mai FA-mi-li on {famday}"
+    },
+    {
+      "id": "p4",
+      "en": "How many brothers and sisters do you have?",
+      "es": "¿Cuántos hermanos tienes?",
+      "say": "jau ME-ni BRA-ders and SIS-ters du iu jav",
+      "reply": {
+        "en": "Two. A brother and a sister.",
+        "es": "Dos. Un hermano y una hermana.",
+        "say": "tu a BRA-der and a SIS-ter"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "We eat together at {famtime}.",
+      "es": "Comemos juntos a {famtime}.",
+      "say": "ui iit tu-GUE-der at {famtime}"
+    }
+  ],
+  "words": [
+    {
+      "en": "photo",
+      "es": "foto",
+      "say": "FOU-tou"
+    },
+    {
+      "en": "of",
+      "es": "de",
+      "say": "ov"
+    },
+    {
+      "en": "on",
+      "es": "el, los (con un día)",
+      "say": "on",
+      "note_es": "On Sundays es «los domingos»."
+    },
+    {
+      "en": "brothers and sisters",
+      "es": "hermanos",
+      "say": "BRA-ders and SIS-ters",
+      "note_es": "En inglés se nombran los dos: hermanos y hermanas."
+    }
+  ],
+  "tip": {
+    "id": "age-is",
+    "title_es": "La edad va con «is»",
+    "scene_es": "Muestras una foto y cuentas cuántos años tiene esa persona.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "{pron}"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "{pron} tiene",
+          "en": "{pron}"
+        },
+        {
+          "es": "{famage}",
+          "en": "{famage}."
+        }
+      ]
+    },
+    "text_es": "En español la edad se «tiene»; en inglés se «es»: «He's» o «She's». Y «años» no hace falta.",
+    "why_es": "She's eighty es, palabra por palabra, «ella es ochenta». Por eso no va «have». Puedes agregar «years old» al final, pero en una conversación casi nadie lo dice."
+  },
+  "hunt": [
+    {
+      "en": "photo",
+      "es": "foto",
+      "say": "FOU-tou"
+    },
+    {
+      "en": "brothers and sisters",
+      "es": "hermanos",
+      "say": "BRA-ders and SIS-ters"
+    },
+    {
+      "en": "how old is",
+      "es": "cuántos años tiene",
+      "say": "jau ould is",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "on",
+      "options": [
+        "on",
+        "at",
+        "of"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "at",
+      "options": [
+        "at",
+        "on",
+        "and"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Is this a photo of {famname}?",
+      "es": "¿Esta es una foto de {famname}?",
+      "say": "is dis a FOU-tou ov {famname}",
+      "answer": "p1",
+      "keywords": [
+        "photo"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "When do you see your family?",
+      "es": "¿Cuándo ves a tu familia?",
+      "say": "uen du iu sii ior FA-mi-li",
+      "answer": "p3",
+      "keywords": [
+        "see",
+        "on"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What time do you eat?",
+      "es": "¿A qué hora comen?",
+      "say": "uat taim du iu iit",
+      "answer": "p5",
+      "keywords": [
+        "at"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-7",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-16",
+      "phrase": "p1"
+    }
+  ]
+}

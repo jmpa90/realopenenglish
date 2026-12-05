@@ -1,0 +1,324 @@
+{
+  "format": 2,
+  "id": "family-20",
+  "topic": "family",
+  "lesson": 20,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Nos vemos el domingo",
+  "goal_es": "Vas a poder ponerte de acuerdo con tu familia: qué día y a qué hora se ven, y cuánto cuesta el bus para llegar.",
+  "slots": [
+    {
+      "id": "visitday",
+      "type": "choice",
+      "ask_es": "¿Qué día vas a ver a tu familia?",
+      "options": [
+        {
+          "en": "Monday",
+          "es": "lunes",
+          "say": "MAN-dei"
+        },
+        {
+          "en": "Tuesday",
+          "es": "martes",
+          "say": "TUS-dei"
+        },
+        {
+          "en": "Wednesday",
+          "es": "miércoles",
+          "say": "UENS-dei"
+        },
+        {
+          "en": "Thursday",
+          "es": "jueves",
+          "say": "ZERS-dei"
+        },
+        {
+          "en": "Friday",
+          "es": "viernes",
+          "say": "FRAI-dei"
+        },
+        {
+          "en": "Saturday",
+          "es": "sábado",
+          "say": "SA-ter-dei"
+        },
+        {
+          "en": "Sunday",
+          "es": "domingo",
+          "say": "SAN-dei"
+        }
+      ]
+    },
+    {
+      "id": "visittime",
+      "type": "choice",
+      "ask_es": "¿A qué hora puedes llegar?",
+      "options": [
+        {
+          "en": "ten",
+          "es": "las diez",
+          "say": "ten"
+        },
+        {
+          "en": "eleven",
+          "es": "las once",
+          "say": "i-LE-ven"
+        },
+        {
+          "en": "twelve",
+          "es": "las doce",
+          "say": "tuelv"
+        },
+        {
+          "en": "one",
+          "es": "la una",
+          "say": "uan"
+        },
+        {
+          "en": "two",
+          "es": "las dos",
+          "say": "tu"
+        },
+        {
+          "en": "three",
+          "es": "las tres",
+          "say": "zrii"
+        },
+        {
+          "en": "four",
+          "es": "las cuatro",
+          "say": "for"
+        },
+        {
+          "en": "five",
+          "es": "las cinco",
+          "say": "faiv"
+        }
+      ]
+    },
+    {
+      "id": "busprice",
+      "type": "choice",
+      "ask_es": "¿Cuánto te cuesta el bus, o la micro, para llegar?",
+      "options": [
+        {
+          "en": "seven hundred",
+          "es": "setecientos",
+          "say": "SE-ven JAN-dred"
+        },
+        {
+          "en": "eight hundred",
+          "es": "ochocientos",
+          "say": "eit JAN-dred"
+        },
+        {
+          "en": "one thousand",
+          "es": "mil",
+          "say": "uan ZAU-sand"
+        },
+        {
+          "en": "two thousand",
+          "es": "dos mil",
+          "say": "tu ZAU-sand"
+        },
+        {
+          "en": "five thousand",
+          "es": "cinco mil",
+          "say": "faiv ZAU-sand"
+        },
+        {
+          "en": "ten thousand",
+          "es": "diez mil",
+          "say": "ten ZAU-sand"
+        },
+        {
+          "en": "twenty thousand",
+          "es": "veinte mil",
+          "say": "TUEN-ti ZAU-sand"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'm going to visit my family on {visitday}.",
+      "es": "Voy a visitar a mi familia el {visitday}.",
+      "say": "aim GOU-ing tu VI-sit mai FA-mi-li on {visitday}"
+    },
+    {
+      "id": "p2",
+      "en": "What time is good for you?",
+      "es": "¿A qué hora te acomoda?",
+      "say": "uat taim is gud for iu",
+      "reply": {
+        "en": "At four.",
+        "es": "A las cuatro.",
+        "say": "at for"
+      }
+    },
+    {
+      "id": "p3",
+      "en": "I can get there at {visittime}.",
+      "es": "Puedo llegar a {visittime}.",
+      "say": "ai kan guet der at {visittime}"
+    },
+    {
+      "id": "p4",
+      "en": "The bus is {busprice} pesos.",
+      "es": "El bus cuesta {busprice} pesos.",
+      "say": "de bas is {busprice} PEI-sous"
+    },
+    {
+      "id": "p5",
+      "en": "Is {visitday} good for you?",
+      "es": "¿Te acomoda el {visitday}?",
+      "say": "is {visitday} gud for iu",
+      "reply": {
+        "en": "Yes. That's good.",
+        "es": "Sí. Me parece bien.",
+        "say": "ies dats gud"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "get there",
+      "es": "llegar",
+      "say": "guet der",
+      "note_es": "I can get there at two: «puedo llegar a las dos»."
+    },
+    {
+      "en": "The",
+      "es": "el, la, los, las",
+      "say": "de"
+    },
+    {
+      "en": "bus",
+      "es": "bus, micro",
+      "say": "bas"
+    },
+    {
+      "en": "pesos",
+      "es": "pesos",
+      "say": "PEI-sous"
+    }
+  ],
+  "tip": {
+    "id": "time-at-on",
+    "title_es": "La hora con «at», el día con «on»",
+    "scene_es": "Le dices a alguien de tu familia a qué hora llegas.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "at"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "at",
+        "on",
+        "in"
+      ]
+    },
+    "text_es": "Antes de la hora va «at»: at two. Antes del día va «on»: on Sunday."
+  },
+  "hunt": [
+    {
+      "en": "get there",
+      "es": "llegar",
+      "say": "guet der"
+    },
+    {
+      "en": "pesos",
+      "es": "pesos",
+      "say": "PEI-sous"
+    },
+    {
+      "en": "see you soon",
+      "es": "nos vemos pronto",
+      "say": "sii iu sun",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "at",
+      "options": [
+        "at",
+        "on",
+        "is"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When are you going to see them?",
+      "es": "¿Cuándo los vas a ver?",
+      "say": "uen ar iu GOU-ing tu sii dem",
+      "answer": "p1",
+      "keywords": [
+        "on"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What time can you get there?",
+      "es": "¿A qué hora puedes llegar?",
+      "say": "uat taim kan iu guet der",
+      "answer": "p3",
+      "keywords": [
+        "at"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How much is the bus?",
+      "es": "¿Cuánto cuesta el bus?",
+      "say": "jau mach is de bas",
+      "answer": "p4",
+      "keywords": [
+        "pesos"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-11",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-18",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "family-3",
+      "phrase": "p1"
+    }
+  ]
+}
