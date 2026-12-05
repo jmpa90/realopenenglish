@@ -74,7 +74,7 @@ def buckets(days, by):
     return [(f"sem. {_label(_d(ds[0]))}" + (" (incompleta)" if len(ds) < 7 else ""), ds) for _, ds in out]
 
 
-def model(data, today, days=30, by="day", spend_usd=0.0, cap_usd=20.0, ready=True, demo=False):
+def model(data, today, days=30, by="day", spend_usd=0.0, cap_usd=50.0, ready=True, demo=False):
     days = days if days in RANGES else 30
     by = by if by in ("day", "week") else "day"
     span = window(today, days)

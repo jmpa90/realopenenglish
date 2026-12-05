@@ -335,7 +335,7 @@ class Generator(unittest.TestCase):
         self.call("POST", "/api/interest", {"row": "chess", "near": "office"})
         self.assertNotIn("near", self.store.items["req#row:chess"])
         self.assertEqual(self.call("POST", "/api/interest", {"text": "me gusta el porno", "near": "office"})[1], {"on": True, "state": "rejected"})
-        self.store.items["spend#" + time.strftime("%Y-%m", time.gmtime())] = {"pk": "x", "usd": 19.0}
+        self.store.items["spend#" + time.strftime("%Y-%m", time.gmtime())] = {"pk": "x", "usd": app.MONTHLY_CAP_USD - 1}
         self.assertEqual(self.call("POST", "/api/interest", {"text": "psicología", "near": "health"})[1], {"on": True, "state": "capped"})
 
     def test_free_text_becomes_a_short_key_and_bad_text_is_rejected(self):

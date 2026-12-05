@@ -63,7 +63,7 @@ SSM_PREFIX = os.environ.get("SSM_PREFIX", "/realopenenglish")
 CONFIG_TTL = 300
 SSM_BATCH = 10   # the most names one SSM GetParameters call accepts (more is a ValidationException)
 # Lesson generator: what the API enforces before anything is queued (the worker enforces the spend cap too).
-MONTHLY_CAP_USD = 20.0
+MONTHLY_CAP_USD = 50.0          # the owner's cap, as in generator/worker.py (US$ 50 since 5 Dec 2026)
 START_MARGIN_USD = 2.0          # a new topic starts only while the month has at least this much left under the cap
 LIMIT_PER_IP_HOUR = 6
 LIMIT_PER_GUEST_DAY = 4

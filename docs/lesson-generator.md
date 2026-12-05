@@ -315,7 +315,8 @@ the API are stored whole (up to 1500 characters, with anything shaped like a key
 
 - The worker estimates the cost of every response from its `usage` (per iteration, when the server-side fallback
   served part of it) and adds it to `spend#YYYY-MM` in DynamoDB.
-- **The month's cap is US$ 20** (`MONTHLY_CAP_USD`). No new interest starts with less than US$ 2 left, and no call
+- **The month's cap is US$ 50** (`MONTHLY_CAP_USD`, in the worker and the API; the owner raised it from US$ 20 on
+  5 Dec 2026). No new interest starts with less than US$ 2 left, and no call
   starts unless its worst case (US$ 1.5) fits under the cap. At the cap jobs stop as `capped` and learners keep the
   generic topic. The count restarts on the 1st (UTC).
 - One topic may cost at most US$ 8 (`TOPIC_BUDGET_USD`); one week past session 3, at most US$ 2 with its tries
@@ -328,13 +329,14 @@ the API are stored whole (up to 1500 characters, with anything shaped like a key
   0.11; a repair or a partial rewrite ≈ US$ 0.15–0.40. **A set that passes at once: 5 calls, about US$ 1.0; with one
   repair or a second review: 6 calls, about US$ 1.1–1.4; US$ 3.5 in a bad case** (three repairs and a rewrite).
   Writing per session costs about US$ 0.2 more than one call for the whole set and keeps every answer far from the
-  64k cap. 14 to 20 topics a month under the cap. The owner's email shows the real figure for each topic.
+  64k cap. About 35 to 50 new topics a month under the cap, fewer as weeks past session 3 are written (about US$
+  0.85 to 1.05 a week). The owner's email shows the real figure for each topic.
 
 ## Turning it on and off (the owner, from a phone)
 
 **On:**
 1. Open console.anthropic.com and sign in. Go to *Settings → API keys → Create key*, name it `ya-entendi`, and copy
-   it. (Also worth setting: *Settings → Limits*, a monthly spend limit of US$ 20 as a second guard.)
+   it. (Also worth setting: *Settings → Limits*, a monthly spend limit of US$ 50 as a second guard.)
 2. Open the AWS console, region **US East (Ohio) us-east-2**. Search **Parameter Store** (Systems Manager →
    Parameter Store). Open `/realopenenglish/anthropic-api-key` → *Edit*. In *Value* paste the key (leave the type
    *SecureString*) → *Save changes*.
