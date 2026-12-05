@@ -1,0 +1,295 @@
+{
+  "format": 2,
+  "id": "health-35",
+  "topic": "health",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En la farmacia",
+  "goal_es": "Vas a poder preguntar si tienen algo en la farmacia, preguntar el precio, pedir lo que quieres, decir cómo pagas y despedirte.",
+  "slots": [
+    {
+      "id": "phitem",
+      "type": "choice",
+      "ask_es": "¿Qué compras en la farmacia?",
+      "options": [
+        {
+          "en": "sunscreen",
+          "es": "bloqueador",
+          "say": "SAN-skrin"
+        },
+        {
+          "en": "tissues",
+          "es": "pañuelos desechables",
+          "say": "TI-shus"
+        },
+        {
+          "en": "hand cream",
+          "es": "crema de manos",
+          "say": "jand kriim"
+        },
+        {
+          "en": "toothpaste",
+          "es": "pasta de dientes",
+          "say": "TUZ-peist"
+        },
+        {
+          "en": "shampoo",
+          "es": "champú",
+          "say": "sham-PU"
+        },
+        {
+          "en": "water",
+          "es": "agua",
+          "say": "UO-ter"
+        }
+      ]
+    },
+    {
+      "id": "pay",
+      "type": "choice",
+      "ask_es": "¿Cómo pagas normalmente?",
+      "options": [
+        {
+          "en": "by card",
+          "es": "con tarjeta",
+          "say": "bai kard"
+        },
+        {
+          "en": "in cash",
+          "es": "en efectivo",
+          "say": "in kash"
+        },
+        {
+          "en": "by phone",
+          "es": "con el celular",
+          "say": "bai foun"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Excuse me, do you have {phitem}?",
+      "es": "Disculpa, ¿tienes {phitem}?",
+      "say": "ik-SKIUS mi du iu jav {phitem}",
+      "reply": {
+        "en": "Yes, it's over there.",
+        "es": "Sí, está por allá.",
+        "say": "ies its OU-ver der"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I'd like the small one, please.",
+      "es": "Quería el chico, por favor.",
+      "say": "aid laik de smol uan pliis"
+    },
+    {
+      "id": "p3",
+      "en": "I'd like to pay {pay}.",
+      "es": "Quiero pagar {pay}.",
+      "say": "aid laik tu pei {pay}"
+    },
+    {
+      "id": "p4",
+      "en": "How much is it?",
+      "es": "¿Cuánto cuesta?",
+      "say": "jau mach is it",
+      "reply": {
+        "en": "It's two thousand.",
+        "es": "Son dos mil.",
+        "say": "its tu ZAU-sand"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Thank you very much. Bye.",
+      "es": "Muchas gracias. Chao.",
+      "say": "zank iu VE-ri mach bai"
+    }
+  ],
+  "words": [
+    {
+      "en": "small",
+      "es": "chico, chica",
+      "say": "smol"
+    },
+    {
+      "en": "one",
+      "es": "uno; the small one es «el chico»",
+      "say": "uan"
+    },
+    {
+      "en": "pay",
+      "es": "pagar",
+      "say": "pei"
+    },
+    {
+      "en": "Bye",
+      "es": "chao",
+      "say": "bai"
+    }
+  ],
+  "tip": {
+    "id": "how-much",
+    "title_es": "El precio se pregunta con How much",
+    "scene_es": "Quieres saber cuánto cuesta algo en la farmacia.",
+    "phrases": [
+      "p4"
+    ],
+    "focus": [
+      "How much"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "How much",
+        "How many"
+      ]
+    },
+    "text_es": "El precio se pregunta con «How much is it?». «How many» es para contar.",
+    "why_es": "How much es «cuánto» cuando se habla de plata: «How much is it?», «¿cuánto cuesta?». How many es para contar cosas o personas: «How many patients?»."
+  },
+  "listen": {
+    "title_es": "Dos personas en una farmacia",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Excuse me. Do you have sunscreen?",
+        "es": "Disculpa. ¿Tienes bloqueador?",
+        "say": "ik-SKIUS mi du iu jav SAN-skrin"
+      },
+      {
+        "who": "b",
+        "en": "Yes, I do. It's here.",
+        "es": "Sí. Está aquí.",
+        "say": "ies ai du its jir"
+      },
+      {
+        "who": "a",
+        "en": "How much is it?",
+        "es": "¿Cuánto cuesta?",
+        "say": "jau mach is it"
+      },
+      {
+        "who": "b",
+        "en": "It's two thousand.",
+        "es": "Son dos mil.",
+        "say": "its tu ZAU-sand"
+      },
+      {
+        "who": "a",
+        "en": "Thank you very much.",
+        "es": "Muchas gracias.",
+        "say": "zank iu VE-ri mach"
+      }
+    ],
+    "about_es": [
+      "Compran algo en la farmacia",
+      "Hablan de un paciente",
+      "Piden un café"
+    ],
+    "gloss": [
+      {
+        "en": "two",
+        "es": "dos",
+        "say": "tu"
+      },
+      {
+        "en": "thousand",
+        "es": "mil",
+        "say": "ZAU-sand"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "pay",
+      "es": "pagar",
+      "say": "pei"
+    },
+    {
+      "en": "small",
+      "es": "chico, chica",
+      "say": "smol"
+    },
+    {
+      "en": "cash or card",
+      "es": "¿efectivo o tarjeta?",
+      "say": "kash or kard",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "small",
+      "options": [
+        "small",
+        "much",
+        "pay"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Do you want the big one?",
+      "es": "¿Quieres el grande?",
+      "say": "du iu uant de big uan",
+      "answer": "p2",
+      "keywords": [
+        "small"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How do you want to pay?",
+      "es": "¿Cómo quieres pagar?",
+      "say": "jau du iu uant tu pei",
+      "answer": "p3",
+      "keywords": [
+        "pay"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is that all?",
+      "es": "¿Eso es todo?",
+      "say": "is dat ol",
+      "answer": "p5",
+      "keywords": [
+        "thank"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-33",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "health-17",
+      "phrase": "p2"
+    }
+  ]
+}
