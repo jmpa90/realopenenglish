@@ -1,9 +1,9 @@
-/* Live check, section 28 (run by tests/live_check.js): the public pages of tools/site/build.js. */
+/* Live check, section 29 (run by tests/live_check.js): the public pages of tools/site/build.js. */
 'use strict';
 const { a11y, assert, BASE, btn, clean, snap, view } = require('../helpers');
 
 module.exports = {
-  k: 28,
+  k: 29,
   title: 'the public pages (topics, blog, sitemap): they fit the screen, pass the accessibility rules, play a phrase, and a topic\'s button starts the first run with that topic',
   async run(T) {
     const page = T.page;
