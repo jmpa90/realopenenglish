@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "id": "driving-25",
+  "topic": "driving",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi día, en orden",
+  "goal_es": "Vas a poder contar a qué hora te levantas, qué haces primero, dónde almuerzas y qué haces una vez a la semana.",
+  "slots": [
+    {"id": "wake", "type": "choice", "ask_es": "¿A qué hora te levantas los días de trabajo?", "options": [
+      {"en": "four", "es": "las cuatro", "say": "for"},
+      {"en": "five", "es": "las cinco", "say": "faiv"},
+      {"en": "six", "es": "las seis", "say": "siks"},
+      {"en": "seven", "es": "las siete", "say": "SE-ven"},
+      {"en": "eight", "es": "las ocho", "say": "eit"},
+      {"en": "ten", "es": "las diez", "say": "ten"},
+      {"en": "noon", "es": "mediodía", "say": "nun"}
+    ]},
+    {"id": "first", "type": "choice", "ask_es": "¿Qué haces primero, antes de salir a trabajar?", "options": [
+      {"en": "have coffee", "es": "tomo café", "say": "jav KO-fi"},
+      {"en": "have breakfast", "es": "tomo desayuno", "say": "jav BREK-fast"},
+      {"en": "take a shower", "es": "me ducho", "say": "teik a SHAU-er"},
+      {"en": "check my phone", "es": "reviso el celular", "say": "chek mai foun"},
+      {"en": "check the route", "es": "reviso la ruta", "say": "chek de rut"},
+      {"en": "get gas", "es": "echo bencina", "say": "guet gas"}
+    ]},
+    {"id": "lunch", "type": "choice", "ask_es": "¿Dónde almuerzas los días de trabajo?", "options": [
+      {"en": "at home", "es": "en la casa", "say": "at joum"},
+      {"en": "on the road", "es": "en la calle", "say": "on de roud"},
+      {"en": "in my car", "es": "en el auto", "say": "in mai kar"},
+      {"en": "in my truck", "es": "en el camión", "say": "in mai trak"},
+      {"en": "at a restaurant", "es": "en un restaurante", "say": "at a RES-ta-rant"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "very late", "es": "muy tarde", "say": "VE-ri leit"}
+    ]},
+    {"id": "weekly", "type": "choice", "ask_es": "¿Qué haces una vez a la semana?", "options": [
+      {"en": "get gas", "es": "echo bencina", "say": "guet gas"},
+      {"en": "wash my car", "es": "lavo el auto", "say": "uash mai kar"},
+      {"en": "wash the truck", "es": "lavo el camión", "say": "uash de trak"},
+      {"en": "rest all day", "es": "descanso todo el día", "say": "rest ol dei"},
+      {"en": "see my family", "es": "veo a mi familia", "say": "sii mai FA-mi-li"},
+      {"en": "check the tires", "es": "reviso los neumáticos", "say": "chek de TAI-ers"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I usually get up at {wake}.", "es": "Normalmente me levanto a {wake}.", "say": "ai IU-yu-a-li guet ap at {wake}"},
+    {"id": "p2", "en": "First, I {first}. Then I start work.", "es": "Primero {first}. Después empiezo a trabajar.", "say": "ferst ai {first} den ai start uerk"},
+    {"id": "p3", "en": "I usually have lunch {lunch}.", "es": "Normalmente almuerzo {lunch}.", "say": "ai IU-yu-a-li jav lanch {lunch}"},
+    {"id": "p4", "en": "What time do you start?", "es": "¿A qué hora empiezas?", "say": "uat taim du iu start", "reply": {"en": "At six. I work at night.", "es": "A las seis. Trabajo de noche.", "say": "at siks ai uerk at nait"}},
+    {"id": "p5", "en": "Once a week, I {weekly}.", "es": "Una vez a la semana {weekly}.", "say": "uans a uiik ai {weekly}"}
+  ],
+  "words": [
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+    {"en": "get up", "es": "levantarse", "say": "guet ap"},
+    {"en": "First", "es": "primero", "say": "ferst"},
+    {"en": "Then", "es": "después, luego", "say": "den"},
+    {"en": "have lunch", "es": "almorzar", "say": "jav lanch"},
+    {"en": "Once", "es": "una vez", "say": "uans", "note_es": "Once a week es «una vez a la semana». Aquí «once» no es el número 11."}
+  ],
+  "tip": {
+    "id": "usually",
+    "title_es": "Usually va antes de la acción",
+    "scene_es": "Cuentas a qué hora te levantas.",
+    "phrases": ["p1"],
+    "focus": ["usually"],
+    "show": {"kind": "place"},
+    "text_es": "«Usually» va entre «I» y la acción: «I usually get up». Igual que «always» y «sometimes».",
+    "why_es": "Usually es «normalmente». En español puede ir al principio, «Normalmente me levanto…». En inglés va entre I y la acción: «I usually get up at six», «I usually have lunch at home»."
+  },
+  "hunt": [
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+    {"en": "have lunch", "es": "almorzar", "say": "jav lanch"},
+    {"en": "first stop", "es": "primera parada", "say": "ferst stap", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "lunch", "options": ["lunch", "week", "work"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "usually", "options": ["usually", "once", "then"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What time do you get up?", "es": "¿A qué hora te levantas?", "say": "uat taim du iu guet ap", "answer": "p1", "keywords": ["get", "up"]},
+    {"id": "q2", "en": "What do you do first?", "es": "¿Qué haces primero?", "say": "uat du iu du ferst", "answer": "p2", "keywords": ["first"]},
+    {"id": "q3", "en": "Where do you have lunch?", "es": "¿Dónde almuerzas?", "say": "uer du iu jav lanch", "answer": "p3", "keywords": ["lunch"]}
+  ],
+  "review": [
+    {"lesson": "driving-7", "phrase": "p2"},
+    {"lesson": "driving-17", "phrase": "p2"}
+  ]
+}
