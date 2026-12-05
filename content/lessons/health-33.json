@@ -1,0 +1,271 @@
+{
+  "format": 2,
+  "id": "health-33",
+  "topic": "health",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Pedir en el trabajo",
+  "goal_es": "Vas a poder pedir ayuda y cosas en el trabajo, dar las gracias, preguntar dónde está un lugar y pedir un café.",
+  "slots": [
+    {
+      "id": "gimme",
+      "type": "choice",
+      "ask_es": "¿Qué pides seguido en el trabajo?",
+      "options": [
+        {
+          "en": "help",
+          "es": "ayuda",
+          "say": "jelp"
+        },
+        {
+          "en": "some gloves",
+          "es": "unos guantes",
+          "say": "sam glavs"
+        },
+        {
+          "en": "a pen",
+          "es": "un lápiz",
+          "say": "a pen"
+        },
+        {
+          "en": "the chart",
+          "es": "la ficha",
+          "say": "de chart"
+        },
+        {
+          "en": "a minute",
+          "es": "un minuto",
+          "say": "a MI-nit"
+        },
+        {
+          "en": "a chair",
+          "es": "una silla",
+          "say": "a cher"
+        }
+      ]
+    },
+    {
+      "id": "whereis",
+      "type": "choice",
+      "ask_es": "¿Por qué lugar te preguntan seguido?",
+      "options": [
+        {
+          "en": "the bathroom",
+          "es": "el baño",
+          "say": "de BAZ-rum"
+        },
+        {
+          "en": "the elevator",
+          "es": "el ascensor",
+          "say": "de E-le-vei-ter"
+        },
+        {
+          "en": "the pharmacy",
+          "es": "la farmacia",
+          "say": "de FAR-ma-si"
+        },
+        {
+          "en": "the exit",
+          "es": "la salida",
+          "say": "de EK-sit"
+        },
+        {
+          "en": "the emergency room",
+          "es": "la urgencia",
+          "say": "de i-MER-yen-si rum"
+        },
+        {
+          "en": "the cafeteria",
+          "es": "la cafetería",
+          "say": "de ka-fe-TI-ri-a"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Can you help me, please?",
+      "es": "¿Me puedes ayudar, por favor?",
+      "say": "kan iu jelp mi pliis",
+      "reply": {
+        "en": "Sure, no problem.",
+        "es": "Claro, no hay problema.",
+        "say": "shur nou PRA-blem"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I need {gimme}, please.",
+      "es": "Necesito {gimme}, por favor.",
+      "say": "ai niid {gimme} pliis"
+    },
+    {
+      "id": "p3",
+      "en": "Thank you. You're very kind.",
+      "es": "Gracias. Eres muy amable.",
+      "say": "zank iu iur VE-ri kaind"
+    },
+    {
+      "id": "p4",
+      "en": "Excuse me, where is {whereis}?",
+      "es": "Perdón, ¿dónde está {whereis}?",
+      "say": "ik-SKIUS mi uer is {whereis}",
+      "reply": {
+        "en": "It's on the left.",
+        "es": "Está a la izquierda.",
+        "say": "its on de left"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I'd like a coffee, please.",
+      "es": "Quería un café, por favor.",
+      "say": "aid laik a KO-fi pliis"
+    }
+  ],
+  "words": [
+    {
+      "en": "Thank you",
+      "es": "gracias",
+      "say": "zank iu"
+    },
+    {
+      "en": "You're",
+      "es": "eres, estás",
+      "say": "iur",
+      "note_es": "Es la forma corta de You are."
+    },
+    {
+      "en": "kind",
+      "es": "amable",
+      "say": "kaind"
+    },
+    {
+      "en": "Excuse me",
+      "es": "perdón, disculpa",
+      "say": "ik-SKIUS mi",
+      "note_es": "Se dice para llamar la atención de alguien antes de preguntar."
+    },
+    {
+      "en": "where",
+      "es": "dónde",
+      "say": "uer"
+    },
+    {
+      "en": "I'd like",
+      "es": "quería, quisiera",
+      "say": "aid laik",
+      "note_es": "Es la forma amable de pedir. I like es «me gusta»."
+    }
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Para pedir, I'd like",
+    "scene_es": "Pides un café en la cafetería.",
+    "phrases": [
+      "p5"
+    ],
+    "focus": [
+      "I'd like"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'd like",
+        "I like"
+      ]
+    },
+    "text_es": "Para pedir algo: «I'd like». «I like» es «me gusta».",
+    "why_es": "«I like coffee» es «me gusta el café». Para pedir uno se dice I'd like, como nuestro «quería» o «quisiera»: «I'd like a coffee, please». Es amable y sirve en cualquier lugar."
+  },
+  "hunt": [
+    {
+      "en": "please",
+      "es": "por favor",
+      "say": "pliis"
+    },
+    {
+      "en": "thank you",
+      "es": "gracias",
+      "say": "zank iu"
+    },
+    {
+      "en": "here you are",
+      "es": "aquí tienes",
+      "say": "jir iu ar",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "I'd",
+      "options": [
+        "I'd",
+        "kind",
+        "need"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Can I help you?",
+      "es": "¿Te puedo ayudar?",
+      "say": "kan ai jelp iu",
+      "answer": "p2",
+      "keywords": [
+        "need"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Is that OK?",
+      "es": "¿Está bien así?",
+      "say": "is dat ou-KEI",
+      "answer": "p3",
+      "keywords": [
+        "thank"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you want something to drink?",
+      "es": "¿Quieres algo para tomar?",
+      "say": "du iu uant SAM-zing tu drink",
+      "answer": "p5",
+      "keywords": [
+        "coffee"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-29",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "health-15",
+      "phrase": "p1"
+    }
+  ]
+}
