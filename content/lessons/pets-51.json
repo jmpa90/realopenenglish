@@ -1,0 +1,423 @@
+{
+  "format": 2,
+  "id": "pets-51",
+  "topic": "pets",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia con mi mascota",
+  "goal_es": "Vas a poder contar cómo eras antes de tu mascota, cómo cambió tu vida y lo que es cada día con ella.",
+  "slots": [
+    {
+      "id": "petname",
+      "name_of": "pet",
+      "type": "name",
+      "ask_es": "¿Cómo se llama tu gato o tu mascota?",
+      "placeholder_es": "Escribe su nombre",
+      "max": 18
+    },
+    {
+      "id": "before",
+      "type": "choice",
+      "ask_es": "Antes de esa mascota, ¿cómo eras?",
+      "options": [
+        {
+          "en": "a dog person",
+          "es": "era amante de los perros",
+          "say": "a dog PER-son"
+        },
+        {
+          "en": "alone",
+          "es": "estaba [solo/a]",
+          "say": "a-LOUN"
+        },
+        {
+          "en": "more serious",
+          "es": "era más [serio/a]",
+          "say": "mor SI-ri-as"
+        },
+        {
+          "en": "very busy",
+          "es": "estaba muy [ocupado/a]",
+          "say": "VE-ri BI-si"
+        },
+        {
+          "en": "the same",
+          "es": "era igual",
+          "say": "de seim"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I was {before} before {petname}.",
+      "es": "Antes de {petname}, {before}.",
+      "say": "ai uas {before} bi-FOR {petname}"
+    },
+    {
+      "id": "p2",
+      "en": "Now I can't live without {petname}.",
+      "es": "Ahora no puedo vivir sin {petname}.",
+      "say": "nau ai kant liv uiz-AUT {petname}"
+    },
+    {
+      "id": "p3",
+      "en": "{petname} changed my life.",
+      "es": "{petname} me cambió la vida.",
+      "say": "{petname} cheincht mai laif"
+    },
+    {
+      "id": "p4",
+      "en": "When did you get your pet?",
+      "es": "¿Cuándo llegó tu mascota?",
+      "say": "uen did iu guet ior pet",
+      "reply": {
+        "en": "Two years ago.",
+        "es": "Hace dos años.",
+        "say": "tu yirs a-GOU"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Every day with {petname} is a gift.",
+      "es": "Cada día con {petname} es un regalo.",
+      "say": "EV-ri dei uiz {petname} is a guift"
+    }
+  ],
+  "words": [
+    {
+      "en": "before",
+      "es": "antes de",
+      "say": "bi-FOR",
+      "note_es": "Va antes de lo que pasó primero: before Luna, «antes de Luna»."
+    },
+    {
+      "en": "live",
+      "es": "vivir",
+      "say": "liv"
+    },
+    {
+      "en": "without",
+      "es": "sin",
+      "say": "uiz-AUT"
+    },
+    {
+      "en": "changed",
+      "es": "cambió",
+      "say": "cheincht"
+    }
+  ],
+  "tip": {
+    "id": "now-i",
+    "title_es": "Now: la historia llega a hoy",
+    "scene_es": "Cuentas cómo era tu vida antes y cómo es ahora.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "Now"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Now» trae la historia al presente: antes eras de una forma; «Now I…», ahora eres de otra."
+  },
+  "listen": {
+    "title_es": "Dos personas hablan de una mascota",
+    "gloss": [
+      {
+        "en": "long",
+        "es": "largo",
+        "say": "long"
+      },
+      {
+        "en": "but",
+        "es": "pero",
+        "say": "bat"
+      }
+    ],
+    "lines": [
+      {
+        "who": "a",
+        "en": "When did you get your pet?",
+        "es": "¿Cuándo llegó tu mascota?",
+        "say": "uen did iu guet ior pet"
+      },
+      {
+        "who": "b",
+        "en": "A long time ago.",
+        "es": "Hace mucho tiempo.",
+        "say": "a long taim a-GOU"
+      },
+      {
+        "who": "a",
+        "en": "How old is your pet now?",
+        "es": "¿Cuántos años tiene ahora?",
+        "say": "jau ould is ior pet nau"
+      },
+      {
+        "who": "b",
+        "en": "Old, but so sweet.",
+        "es": "Viejito, pero muy cariñoso.",
+        "say": "ould bat sou suiit"
+      }
+    ],
+    "about_es": [
+      "De una mascota de muchos años",
+      "De una casa nueva",
+      "De un viaje en micro"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "before",
+      "es": "antes",
+      "say": "bi-FOR"
+    },
+    {
+      "en": "changed",
+      "es": "cambió",
+      "say": "cheincht"
+    },
+    {
+      "en": "my best friend",
+      "es": "mi mejor amigo",
+      "say": "mai best frend",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "changed",
+      "options": [
+        "changed",
+        "before",
+        "without"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How were you before {petname}?",
+      "es": "¿Cómo eras antes de {petname}?",
+      "say": "jau uer iu bi-FOR {petname}",
+      "answer": "p1",
+      "keywords": [
+        "before"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Can you live without {petname}?",
+      "es": "¿Puedes vivir sin {petname}?",
+      "say": "kan iu liv uiz-AUT {petname}",
+      "answer": "p2",
+      "keywords": [
+        "without"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What did {petname} change?",
+      "es": "¿Qué cambió {petname}?",
+      "say": "uat did {petname} cheinch",
+      "answer": "p3",
+      "keywords": [
+        "changed"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "pets-49",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "pets-45",
+      "phrase": "p2"
+    }
+  ],
+  "variants": {
+    "loved": {
+      "title_es": "Mi historia con ese animal",
+      "goal_es": "Vas a poder contar cómo eras antes de conocer a ese animal, cómo cambió tu vida y lo feliz que estás de haberlo conocido.",
+      "slots": [
+        {
+          "id": "petname",
+          "name_of": "pet",
+          "type": "name",
+          "ask_es": "¿Cómo se llama ese animal que quieres tanto?",
+          "placeholder_es": "Escribe su nombre",
+          "max": 18
+        },
+        {
+          "id": "before",
+          "type": "choice",
+          "ask_es": "Antes de conocer a ese animal, ¿cómo eras?",
+          "options": [
+            {
+              "en": "a dog person",
+              "es": "era amante de los perros",
+              "say": "a dog PER-son"
+            },
+            {
+              "en": "alone",
+              "es": "estaba [solo/a]",
+              "say": "a-LOUN"
+            },
+            {
+              "en": "more serious",
+              "es": "era más [serio/a]",
+              "say": "mor SI-ri-as"
+            },
+            {
+              "en": "very busy",
+              "es": "estaba muy [ocupado/a]",
+              "say": "VE-ri BI-si"
+            },
+            {
+              "en": "the same",
+              "es": "era igual",
+              "say": "de seim"
+            }
+          ]
+        },
+        {
+          "id": "animal",
+          "type": "choice",
+          "ask_es": "¿Qué animales te encantan?",
+          "options": [
+            {
+              "en": "cats",
+              "es": "los gatos",
+              "say": "kats"
+            },
+            {
+              "en": "dogs",
+              "es": "los perros",
+              "say": "dogs"
+            },
+            {
+              "en": "animals",
+              "es": "los animales",
+              "say": "A-ni-mals"
+            },
+            {
+              "en": "birds",
+              "es": "los pájaros",
+              "say": "berds"
+            },
+            {
+              "en": "rabbits",
+              "es": "los conejos",
+              "say": "RA-bits"
+            },
+            {
+              "en": "horses",
+              "es": "los caballos",
+              "say": "JOR-sis"
+            }
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "p2",
+          "en": "Now I love {animal} more than ever.",
+          "es": "Ahora me encantan {animal} más que nunca.",
+          "say": "nau ai lav {animal} mor dan E-ver"
+        },
+        {
+          "id": "p5",
+          "en": "I met {petname}, and I'm so happy.",
+          "es": "Conocí a {petname}, y estoy tan feliz.",
+          "say": "ai met {petname} and aim sou JA-pi"
+        }
+      ],
+      "words": [
+        {
+          "en": "before",
+          "es": "antes de",
+          "say": "bi-FOR",
+          "note_es": "Va antes de lo que pasó primero: before Luna, «antes de Luna»."
+        },
+        {
+          "en": "ever",
+          "es": "nunca (en más que nunca)",
+          "say": "E-ver"
+        },
+        {
+          "en": "changed",
+          "es": "cambió",
+          "say": "cheincht"
+        },
+        {
+          "en": "my life",
+          "es": "mi vida",
+          "say": "mai laif"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choose_meaning",
+          "phrase": "p1"
+        },
+        {
+          "type": "order_words",
+          "phrase": "p2"
+        },
+        {
+          "type": "fill_gap",
+          "phrase": "p3",
+          "gap": "changed",
+          "options": [
+            "changed",
+            "before",
+            "ever"
+          ]
+        },
+        {
+          "type": "choose_phrase",
+          "phrase": "p4"
+        },
+        {
+          "type": "order_words",
+          "phrase": "p5"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "q2",
+          "en": "Do you love {animal} more now?",
+          "es": "¿Ahora te encantan más {animal}?",
+          "say": "du iu lav {animal} mor nau",
+          "answer": "p2",
+          "keywords": [
+            "more"
+          ]
+        }
+      ]
+    }
+  }
+}
