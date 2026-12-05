@@ -1,0 +1,154 @@
+# Two learners, outside the lesson (5 Dec 2026)
+
+The owner's decision: experience first, content work stopped, and the only users soon are two real people. This is
+their walk through everything outside a lesson (landing, first run, home, «Sobre mí», the install card, the
+reminder, the conversation with ChatGPT, the generator's notes, empty and error states), what each of them would
+hit, what was fixed, and what is left. In-lesson findings are at the end, for the lesson-player agent. No real
+names or relationships here: two neutral personas.
+
+## The two learners
+
+| | Learner A | Learner B |
+|---|---|---|
+| Who | woman, 30s, a little English | man, 68, zero English |
+| Phone | iPhone, opens the link from WhatsApp | iPhone, opens the link from WhatsApp |
+| Will type | marketing digital, música clásica, gatos, certificación de AWS, análisis de datos, SQL, Python, cocinar, oficina, viajar, series | «guerra» / «historia de la guerra», «conspiraciones», «el ruso que escribe ciencia ficción» (Isaac Asimov) |
+| Real feedback before | stuck on the speak step; could not tell slow from normal; the audio was quiet; typed «marketing digital» and nothing happened | none yet |
+
+## How the journeys were run
+
+Playwright WebKit (Safari's engine) as an iPhone 13, with WhatsApp's in-app user agent and once with Safari's, on
+the live site: landing, first run typing their real interests in their own words (no accents, no commas), class 1,
+home, the next day, class 2, and on to the end of week 1 (Tu minuto, the animal offer, home in week 2, «Sobre mí»
+with the reminder). Every context aborted `/api/interest` before anything else, so the generator was never reached;
+the generator's other answers (being written, refused) were seen with answers written in the script. Every screen
+was saved as a picture and judged as that person (pictures in the session scratchpad, not committed).
+
+## Where each interest goes now
+
+What the first run does with each text typed alone (`js/own.js`: `placeText`, `finds`, `findRows`, `strays`,
+`genWants`; asserted in `tests/logic.test.js`, "the two learners").
+
+| Typed | Goes to | The topics screen says | Asked of the generator |
+|---|---|---|---|
+| marketing digital (also «marketin digital») | 🗂️ Oficina y administración | «Marketing digital» → lo vemos en 🗂️ Oficina y administración. Si podemos, además te preparamos clases propias y te avisamos. | «Marketing digital», near office |
+| me gusta la música clásica | 🎵 Música y baile | «Música clásica» → lo vemos en 🎵 Música y baile. (her classes offer and prefill "classical music") | nothing |
+| mis gatos | 🐱 Gatos y mascotas | «Gatos» → … | nothing |
+| certificación de AWS | 💻 Programación y tecnología | «AWS» → … | nothing |
+| análisis de datos, SQL, Python | 📊 Ciencia de datos | «Análisis de datos» → … | nothing |
+| cocinar / oficina / viajar / series | Cocina / Oficina / Viajes / Series y películas | one line each | nothing |
+| guerra, la guerra, guerras | ⭐ la historia, three general classes | «Guerra» → lo vemos en ⭐ la historia, con tres clases generales. Si podemos, además te preparamos clases propias… | the row `history` |
+| historia de la guerra | the same | «Historia de la guerra» → … | the row `history`; home names it «Historia de la guerra» |
+| la segunda guerra mundial | the same (no longer ⚽ Fútbol for «mundial») | «Segunda guerra mundial» → … | the row `history` |
+| conspiraciones, teorías conspirativas | nothing matches: he chooses a topic to start | Todavía no tengo clases sobre «Conspiraciones». Lo anotamos y, si podemos, te las preparamos. | «Conspiraciones» |
+| el ruso que escribe ciencia ficción | 📚 Libros y lectura (no longer also the row of science) | «Ciencia ficción» → lo vemos en 📚 Libros y lectura. | nothing |
+| Asimov, Isaac Asimov | 📚 Libros y lectura | «Asimov» → … | nothing |
+
+Their whole sentences:
+
+- **A**, "Trabajo en marketing digital, me gusta la música clásica y mis gatos. Estoy estudiando para la
+  certificación de AWS, análisis de datos, SQL y Python. Me gusta cocinar, viajar y ver series": eight topics
+  (data, music, office, pets, programming, cooking, travel, series), one line each in her words, «Marketing
+  digital» asked for. Before: five topics, cooking, travel and series dropped without a word, «Estudiando» → ☀️ Mi
+  día a día, «Musica» for «música clásica».
+- **B**, "me gusta la historia de la guerra, las conspiraciones y el ruso que escribe ciencia ficción" (also
+  without the comma): 📚 Libros y lectura and ⭐ la historia; three lines in his words; the row of history asked for
+  first, then «Conspiraciones» on a later day, one request at a time. Before: «Conspiraciones» vanished, the line
+  said «Historia», and a separate notice repeated it.
+- **If a request is refused**, the note on home says so, names the topics he goes on with, and has «Elegir otro
+  tema», which opens «Mis temas» right there (before: "en «Sobre mí → Mis temas»", a way he would not find).
+
+## B's journey, screen by screen
+
+| Screen | What he would hit | Now |
+|---|---|---|
+| Landing in WhatsApp | A second big button, «Continuar con Google»: Google refuses to sign in inside an app's browser, so it ends on Google's error page, in English. The illustration covered "sobre ti" (Safari let the picture grow over the text, 21–33 px). | No Google button inside WhatsApp, Instagram or Facebook (nor «Guardar mi avance con mi cuenta de Google» in «Sobre mí», nor the promise of an account there). The picture is cut to its intended height in every engine. |
+| «Cuéntame qué te gusta» | "«Continuar» se activa cuando escribes algo": words about the screen, not about him. | "Con unas pocas palabras basta. Si te gustan varias cosas, sepáralas con comas." |
+| Topics | «Conspiraciones» gone; «Historia» instead of his words; a lower-case chip "⭐ la historia"; a second notice saying the same; the start button two screens down. | One line per thing he wrote, in his words; "⭐ La historia" on the chip; one notice fewer; «Atrás» and «Empezar mi primera clase» stay at the bottom of the screen, as the way on does in a lesson. |
+| End of class 1 | "¿Conversar un rato con tu profe?" before anything says who the "profe" is. | "¿Quieres conversar un rato, por voz, con un profesor automático?" (the explanation, "Es opcional… ChatGPT, una aplicación de otra empresa", is unchanged under it). |
+| Home, day 1 | Inside WhatsApp: "Instálala… Para instalarla, abre esta página en Safari… Copiar el enlace": a task he cannot do. In Safari: a picture, four steps and a paragraph on the first day. A note "falló la conexión" when a request did not get through. | No install card inside WhatsApp; in Safari it comes on the second day with a class, worded as "Te queda un ícono en la pantalla, como el de WhatsApp". Notes in plain words: "Todavía no pudimos pedir tus clases de «Historia de la guerra». Lo intentamos de nuevo otro día, sin que hagas nada." Nothing says "falló". |
+| «Sobre mí» → aviso | "(iOS 16.4 o más nuevo)"; inside WhatsApp, "abre esta página en Safari". | No version numbers; inside WhatsApp nothing about the aviso (nothing can be set up there). |
+| End of week 1 | Tu minuto, then the animal offer («Ahora no» is one tap), then home "Semana 2". | Unchanged: it reads well. |
+
+## A's journey
+
+| Screen | What she would hit | Now |
+|---|---|---|
+| Topics | Eleven interests typed, five topics kept: cooking, travel and series vanished; «Estudiando» → ☀️ Mi día a día; «Musica» for «música clásica». Her old report: «marketing digital» and nothing happened. | Eight topics; a line for each in her words; «Marketing digital» says where it goes and that it is asked for; «estudiando» is no topic (`estudiante*` is). A typo, «marketin digital», still lands. The screen is over two screens tall, and «Empezar mi primera clase» stays at its bottom. |
+| First class | Starts with 📊 Ciencia de datos (the most keywords). | Unchanged. |
+| Home, notes, install card, «Sobre mí» | As for B. | As for B. |
+
+## What was fixed (each with a test)
+
+1. Words that matched nothing in a sentence are said, kept and asked for (`strays`; `tests/logic.test.js`, walk §49).
+2. Longer words win between topics and rows: «ciencia ficción» is reading, «segunda guerra mundial» is history
+   (`placeText`, and `finds` leaves out the hits a row covers; logic test).
+3. The learner's own words for an interest row («Historia de la guerra»), on the topics screen, in «Mis temas» and
+   in home's note (`findRows`, `genWants`; logic test, §49).
+4. Keywords: «guerra», «guerras», «guerra mundial», «primera guerra» → history; «asimov», «sci fi» → reading;
+   «musica clasica» → music; «marketin» → office (broad); «guerra de las galaxias» → series; `estudi*` → `estudiante*`;
+   the wine row no longer takes the city of Viña del Mar (`vina*` → `vinas`, `una vina`, `la vina`, `vinedo*`).
+5. Up to eight topics from the first run (it was five).
+6. The topics screen: one line per thing written, no duplicate notice, a capitalised chip, a short card; the first
+   run's way on stays at the bottom of the screen, however long the step (§11, §18, §49).
+7. «Continuar con Google» and the Google line of «Sobre mí» hidden inside app browsers (§28).
+8. The landing picture no longer covers the text in Safari (`index.html`, measured in WebKit and Chromium).
+9. The install card: from the second day with a class, never inside WhatsApp, plainer words (`tests/pwa.test.js`, §28).
+10. The generator's notes: plain words, his own words, «Elegir otro tema» on a refusal (§25, §49).
+11. The ChatGPT offer's question says what it is.
+12. The reminder's line without version numbers, and nothing inside WhatsApp.
+
+## Remaining (not fixed here)
+
+- **Science fiction in the reading lessons.** «ciencia ficción» lands in 📚 Libros y lectura, but its "¿Qué lees
+  más?" slot has eight options (the most allowed) and none is "science fiction"; B would pick "history books" or
+  "novels". A content change (one option replaced in `reading-1`, `-4`, `-13`), stopped by the owner's decision.
+- **WhatsApp's own browser on an iPhone.** If WhatsApp opens links inside the app, whether it keeps the progress
+  from one day to the next cannot be checked from here; Safari does. The first-day messages below say to open the
+  same link again; if B loses his progress, the fix is to open it once in Safari and add the icon.
+- **The ChatGPT offer after every class.** It is a whole screen after each class; after two «Hoy prefiero seguir
+  solo aquí» in a row it could come only from home. The class end is the lesson player's (below).
+- **«Sobre mí» is about eight screens long** for a guest: settings a learner of 68 will not need. A shorter page
+  needs the owner's design.
+- **A generic topic for conspiracies.** «conspiraciones» has no topic and no row: B starts with his other topics,
+  and only the generator can serve it. A row would need the owner (the generic lessons would say "I like conspiracy
+  theories.").
+
+## For the lesson-player agent (in-lesson findings)
+
+Seen on the live site before `b14dc97`, the lesson player's own round for these two learners, which landed while
+this walk ran. What that commit already answers is marked; the rest is open.
+
+- **The speak step (A's "stuck").** The phrase screen had three listen buttons (the yellow «Escuchar: lento y
+  después normal», then «Lento» and «Normal»), the respelling with a line about it, the new words, and «Ya la dije»,
+  which was reached after scrolling. *Answered by `b14dc97`: one way on per step, in a bar that stays on the screen.*
+- **Inside WhatsApp, every first phrase said "Para usar el micrófono, abre esta página en Safari… Copiar el
+  enlace"**, the same dead end the install card had. *Answered: nothing about a microphone or another browser there.*
+- **Slow and normal (A could not tell them apart).** One button played both in a row. *Answered: «Lento» and
+  «Normal», and the one that plays lights up.* Speeds and volume are the audio agent's.
+- **A pronunciation note in week 1** (the «z» of the blue line on A's first phrase), against decision 11.
+  *Answered: no note on a letter in weeks 1 to 4.*
+- **Open: "Mi libro favorito es {title}"** takes any name; B will type an author ("Asimov") and the phrase then
+  says "My favorite book is Asimov." A hint like "el título, por ejemplo: Fundación" would help.
+- **Open: the conversation with ChatGPT is offered at the end of every class** (`js/player-end.js`, the `tutor`
+  step): after two «Hoy prefiero seguir solo aquí» in a row it could come only from home.
+
+## First-day WhatsApp messages
+
+Sent by whoever invites them, with the link on its own line after the text. No app, no ChatGPT, no install.
+
+**For A**
+
+> ¡Hola! Te mando Ya Entendí: clases cortas de inglés armadas con lo que te gusta.
+> Escribe tu nombre y lo que te gusta (marketing, música, tus gatos, datos…), separado con comas.
+> Cada clase dura unos 6 minutos: sube el volumen, escucha la frase y dila en voz alta; después toca «Ya la dije».
+> «Lento» y «Normal» son la misma frase a dos velocidades.
+> Mañana abre este mismo link y sigues donde quedaste. 😊
+
+**For B**
+
+> ¡Hola! Te mando unas clases de inglés para empezar desde cero, con lo que a ti te gusta.
+> Toca el link, escribe tu nombre y cuéntale lo que te gusta, como me lo contarías a mí.
+> Cada clase dura unos 6 minutos: escuchas una frase, la dices en voz alta y tocas el botón azul.
+> Nadie te pone nota, y lo que diga «opcional» lo puedes saltar.
+> Mañana toca este mismo link y sigues donde quedaste. 😊

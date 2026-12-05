@@ -6,7 +6,7 @@
    did not mean («estudiando» is not her day). The lesson generator is never reached: open() aborts /api/interest
    first, and the answers below are written here. */
 'use strict';
-const { assert, BASE, btn, clean, has, hasNot, open, stored, targets } = require('../helpers');
+const { assert, BASE, btn, clean, forwardInView, has, hasNot, open, stored, targets } = require('../helpers');
 
 const WA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_6_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/2.24.17.78';
 const B_SAYS = 'me gusta la historia de la guerra, las conspiraciones y el ruso que escribe ciencia ficción';
@@ -50,6 +50,7 @@ module.exports = {
     hasNot(t, 'la ciencia', 'science fiction is not the row of science'); hasNot(t, 'hechas a mano', 'said once, in the line');
     assert.strictEqual(await page.locator('#obFinds p').count(), 3, 'one line for each thing he wrote');
     await targets(page, 'topics of B');
+    await forwardInView(page, '#obNext', 'topics of B: the way on stays on the screen');
     await btn(page, 'Empezar mi primera clase');
     await page.waitForSelector('#screen, [data-a=gateAns]');
     let p = await stored(page);
@@ -86,6 +87,7 @@ module.exports = {
     assert.strictEqual(await page.locator('[data-a=obDrop]').count(), 8, 'eight topics, none dropped without a word');
     for (const s of ['«Música clásica» → lo vemos en', '«Marketing digital» → lo vemos en', '«AWS» → lo vemos en', '«Cocinar» → lo vemos en', '«Viajar» → lo vemos en', '«Series» → lo vemos en']) has(t, s);
     hasNot(t, 'Estudiando'); hasNot(t, 'Mi día a día');
+    await forwardInView(page, '#obNext', 'topics of A, more than two screens tall: the way on stays on the screen');
     await btn(page, 'Empezar mi primera clase');
     await page.waitForSelector('#screen, [data-a=gateAns]');
     p = await stored(page);

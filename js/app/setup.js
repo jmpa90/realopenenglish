@@ -87,10 +87,12 @@ const topicLabelPlain = id => `<span>${emo(topic(id).emoji)}${esc(topic(id).name
 views.onb = () => {
   if (!ob) return '';
   const steps = obSteps(), s = steps[ob.step], last = ob.step === steps.length - 1;
+  // The way on stays at the bottom of the screen however long the step is, as in a lesson (the topics of a learner
+  // who wrote eleven interests are more than two screens tall).
   return `<div class="dots">${steps.map((_, i) => `<i class="${i <= ob.step ? 'on' : ''}"></i>`).join('')}</div>${OB[s]()}
-      <div class="nav-row"><button class="btn btn-ghost" data-a="obBack">Atrás</button>
+      <div class="fwd"><div class="nav-row"><button class="btn btn-ghost" data-a="obBack">Atrás</button>
       <button class="btn btn-primary grow" id="obNext" data-a="obNext" ${obOk() ? '' : 'disabled'}>${last ? 'Empezar mi primera clase' : 'Continuar'}</button></div>
-      <p class="small soft why" id="offWhy" ${obWhy() ? '' : 'hidden'}>${esc(obWhy())}</p>`;
+      <p class="small soft why" id="offWhy" ${obWhy() ? '' : 'hidden'}>${esc(obWhy())}</p></div>`;
 };
 // Up to eight topics: everything the learner wrote that has a topic stays theirs (the two learners, 5 Dec 2026).
 const OB_TOPICS = 8;
