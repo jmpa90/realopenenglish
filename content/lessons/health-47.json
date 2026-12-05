@@ -1,0 +1,299 @@
+{
+  "format": 2,
+  "id": "health-47",
+  "topic": "health",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Planes con colegas",
+  "goal_es": "Vas a poder invitar a alguien a tomar un café, decir qué es mejor para ti, quedar en un lugar y escuchar a dos colegas hacer planes.",
+  "slots": [
+    {
+      "id": "wbetter",
+      "type": "choice",
+      "ask_es": "¿Cómo te acomoda más trabajar?",
+      "options": [
+        {
+          "en": "days",
+          "es": "de día",
+          "say": "deis"
+        },
+        {
+          "en": "nights",
+          "es": "de noche",
+          "say": "naits"
+        },
+        {
+          "en": "weekdays",
+          "es": "de lunes a viernes",
+          "say": "UIIK-deis"
+        },
+        {
+          "en": "part time",
+          "es": "media jornada",
+          "say": "part taim"
+        },
+        {
+          "en": "in a team",
+          "es": "en equipo",
+          "say": "in a tiim"
+        },
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        }
+      ]
+    },
+    {
+      "id": "meetat",
+      "type": "choice",
+      "ask_es": "¿Dónde te juntarías con alguien del trabajo?",
+      "options": [
+        {
+          "en": "the coffee shop",
+          "es": "el café",
+          "say": "de KO-fi shap"
+        },
+        {
+          "en": "the entrance",
+          "es": "la entrada",
+          "say": "de EN-trans"
+        },
+        {
+          "en": "the bus stop",
+          "es": "el paradero",
+          "say": "de bas stap"
+        },
+        {
+          "en": "the metro station",
+          "es": "la estación de metro",
+          "say": "de ME-trou STEI-shon"
+        },
+        {
+          "en": "the park",
+          "es": "el parque",
+          "say": "de park"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Do you want to get a coffee later?",
+      "es": "¿Quieres ir a tomar un café más rato?",
+      "say": "du iu uant tu guet a KO-fi LEI-ter",
+      "reply": {
+        "en": "Yes, I'd like that.",
+        "es": "Sí, me encantaría.",
+        "say": "ies aid laik dat"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "It's better for me to work {wbetter}.",
+      "es": "Para mí es mejor trabajar {wbetter}.",
+      "say": "its BE-ter for mi tu uerk {wbetter}"
+    },
+    {
+      "id": "p3",
+      "en": "Let's meet at {meetat}.",
+      "es": "Juntémonos en {meetat}.",
+      "say": "lets miit at {meetat}"
+    },
+    {
+      "id": "p4",
+      "en": "I'll text you tomorrow.",
+      "es": "Te escribo mañana.",
+      "say": "ail tekst iu tu-MA-rou"
+    },
+    {
+      "id": "p5",
+      "en": "What's better for you, days or nights?",
+      "es": "¿Qué es mejor para ti, el día o la noche?",
+      "say": "uats BE-ter for iu deis or naits",
+      "reply": {
+        "en": "Days, I think.",
+        "es": "El día, creo.",
+        "say": "deis ai zink"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "meet",
+      "es": "juntarse",
+      "say": "miit"
+    },
+    {
+      "en": "or",
+      "es": "o",
+      "say": "or"
+    },
+    {
+      "en": "nights",
+      "es": "noches",
+      "say": "naits"
+    },
+    {
+      "en": "text",
+      "es": "escribir (un mensaje)",
+      "say": "tekst"
+    }
+  ],
+  "tip": {
+    "id": "comparing",
+    "title_es": "Mejor es better",
+    "scene_es": "Cuentas cómo te acomoda más trabajar.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "better"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "better",
+        "good"
+      ]
+    },
+    "text_es": "Para comparar, «good» cambia a «better»: «mejor».",
+    "why_es": "Good es «bueno». Para decir que algo es mejor, no se dice more good: cambia a better. «It's better for me to work days», «para mí es mejor trabajar de día»."
+  },
+  "listen": {
+    "title_es": "Dos colegas hacen planes",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Do you want to have lunch?",
+        "es": "¿Quieres almorzar?",
+        "say": "du iu uant tu jav lanch"
+      },
+      {
+        "who": "b",
+        "en": "Sure. Let's go at one.",
+        "es": "Ya. Vamos a la una.",
+        "say": "shur lets gou at uan"
+      },
+      {
+        "who": "a",
+        "en": "OK. I'll bring coffee.",
+        "es": "Ya. Yo llevo café.",
+        "say": "ou-KEI ail bring KO-fi"
+      },
+      {
+        "who": "b",
+        "en": "Thank you very much.",
+        "es": "Muchas gracias.",
+        "say": "zank iu VE-ri mach"
+      }
+    ],
+    "about_es": [
+      "Planean almorzar juntos",
+      "Hablan de un paciente",
+      "Compran en la farmacia"
+    ],
+    "gloss": [
+      {
+        "en": "Sure",
+        "es": "claro, ya",
+        "say": "shur"
+      },
+      {
+        "en": "bring",
+        "es": "llevar, traer",
+        "say": "bring"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "meet",
+      "es": "juntarse",
+      "say": "miit"
+    },
+    {
+      "en": "or",
+      "es": "o",
+      "say": "or"
+    },
+    {
+      "en": "see you there",
+      "es": "nos vemos allá",
+      "say": "sii iu der",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "meet",
+      "options": [
+        "meet",
+        "text",
+        "work"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When do you like to work?",
+      "es": "¿Cuándo te gusta trabajar?",
+      "say": "uen du iu laik tu uerk",
+      "answer": "p2",
+      "keywords": [
+        "better"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Where do we meet?",
+      "es": "¿Dónde nos juntamos?",
+      "say": "uer du ui miit",
+      "answer": "p3",
+      "keywords": [
+        "meet"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Can you send me a message?",
+      "es": "¿Me puedes mandar un mensaje?",
+      "say": "kan iu send mi a ME-sich",
+      "answer": "p4",
+      "keywords": [
+        "text"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-45",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "health-43",
+      "phrase": "p2"
+    }
+  ]
+}
