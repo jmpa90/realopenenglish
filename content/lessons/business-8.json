@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "business-8",
+  "topic": "business",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo estuvo mi día",
+  "goal_es": "Vas a poder contar cómo estuviste ayer, cómo fue tu día y cómo estuvo la semana pasada, y preguntarle lo mismo a otra persona.",
+  "slots": [
+    {"id": "howwas", "type": "choice", "ask_es": "¿Cómo estuviste ayer?", "options": [
+      {"en": "very busy", "es": "muy [ocupado/a]", "say": "VE-ri BI-si"},
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"},
+      {"en": "happy", "es": "feliz", "say": "JA-pi"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "at home", "es": "en la casa", "say": "at joum"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"}
+    ]},
+    {"id": "daykind", "type": "choice", "ask_es": "¿Cómo estuvo tu día de ayer?", "options": [
+      {"en": "good", "es": "bueno", "say": "gud"},
+      {"en": "great", "es": "muy bueno", "say": "greit"},
+      {"en": "long", "es": "largo", "say": "long"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "quiet", "es": "tranquilo", "say": "KUAI-et"},
+      {"en": "slow", "es": "lento", "say": "slou"}
+    ]},
+    {"id": "weekwas", "type": "choice", "ask_es": "¿Cómo estuvo la semana pasada?", "options": [
+      {"en": "good", "es": "buena", "say": "gud"},
+      {"en": "great", "es": "muy buena", "say": "greit"},
+      {"en": "slow", "es": "lenta", "say": "slou"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "busy", "es": "movida", "say": "BI-si"},
+      {"en": "quiet", "es": "tranquila", "say": "KUAI-et"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I was {howwas} yesterday.", "es": "Ayer estuve {howwas}.", "say": "ai uas {howwas} IES-ter-dei"},
+    {"id": "p2", "en": "It was a {daykind} day.", "es": "Mi día estuvo {daykind}.", "say": "it uas a {daykind} dei"},
+    {"id": "p3", "en": "It was {weekwas} last week.", "es": "La semana pasada estuvo {weekwas}.", "say": "it uas {weekwas} last uiik"},
+    {"id": "p4", "en": "Was it a good day?", "es": "¿Fue un buen día?", "say": "uas it a gud dei"},
+    {"id": "p5", "en": "How was your week?", "es": "¿Cómo estuvo tu semana?", "say": "jau uas ior uiik"}
+  ],
+  "words": [
+    {"en": "I was", "es": "estuve, estaba, fui", "say": "ai uas"},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "It was", "es": "fue, estuvo", "say": "it uas"},
+    {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
+    {"en": "your", "es": "tu, tus", "say": "ior"}
+  ],
+  "tip": {
+    "id": "last-yesterday",
+    "title_es": "Yesterday va al final",
+    "scene_es": "Alguien te pregunta cómo estuviste ayer.",
+    "phrases": ["p1", "p3"],
+    "focus": ["yesterday", "last week"],
+    "show": {"kind": "place"},
+    "text_es": "En español «ayer» suele ir primero. En inglés «yesterday» y «last week» van al final.",
+    "why_es": "«Ayer estuve muy ocupado» es «I was very busy yesterday». Lo mismo con last week: «It was slow last week». Primero lo que pasó, después cuándo."
+  },
+  "hunt": [
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
+    {"en": "a busy day", "es": "un día movido", "say": "a BI-si dei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "was", "options": ["was", "your", "day"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How were you yesterday?", "es": "¿Cómo estuviste ayer?", "say": "jau uer iu IES-ter-dei", "answer": "p1", "keywords": ["was", "yesterday"]},
+    {"id": "q2", "en": "How was your day?", "es": "¿Cómo estuvo tu día?", "say": "jau uas ior dei", "answer": "p2", "keywords": ["was", "day"]},
+    {"id": "q3", "en": "How was last week?", "es": "¿Cómo estuvo la semana pasada?", "say": "jau uas last uiik", "answer": "p3", "keywords": ["was", "last", "week"]}
+  ],
+  "review": [
+    {"lesson": "business-7", "phrase": "p1"},
+    {"lesson": "business-4", "phrase": "p3"},
+    {"lesson": "business-7", "phrase": "p2"}
+  ]
+}
