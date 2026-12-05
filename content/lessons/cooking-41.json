@@ -152,9 +152,9 @@
     },
     {
       "id": "p5",
-      "en": "I don't think so. It's very good.",
-      "es": "No creo. Está muy bueno.",
-      "say": "ai dount zink sou its VE-ri gud"
+      "en": "Really? I don't think so. It's very good.",
+      "es": "¿En serio? No creo. Está muy bueno.",
+      "say": "RII-li ai dount zink sou its VE-ri gud"
     }
   ],
   "words": [
@@ -283,9 +283,9 @@
     },
     {
       "id": "q3",
-      "en": "What are you going to make?",
-      "es": "¿Qué vas a preparar?",
-      "say": "uat ar iu GOU-ing tu meik",
+      "en": "What are you making?",
+      "es": "¿Qué estás preparando?",
+      "say": "uat ar iu MEI-king",
       "answer": "p3",
       "keywords": [
         "tired",

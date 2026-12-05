@@ -47,6 +47,11 @@
           "en": "fifty",
           "es": "cincuenta",
           "say": "FIF-ti"
+        },
+        {
+          "en": "sixty",
+          "es": "sesenta",
+          "say": "SIKS-ti"
         }
       ]
     },

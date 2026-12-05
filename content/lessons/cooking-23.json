@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Un día en la mesa de alguien",
-  "goal_es": "Vas a poder contar a qué hora almuerza la persona con la que comes, qué toma, qué no come mucho y dónde vive.",
+  "goal_es": "Vas a poder contar a qué hora almuerza la persona con la que comes, qué toma y qué no come mucho, y decir que comen juntos seguido.",
   "slots": [
     {
       "id": "mate",
@@ -165,9 +165,9 @@
     },
     {
       "id": "p5",
-      "en": "We have lunch together a lot.",
-      "es": "Almorzamos juntos muy seguido.",
-      "say": "ui jav lanch tu-GUE-der a lat"
+      "en": "We eat together a lot.",
+      "es": "Comemos juntos muy seguido.",
+      "say": "ui iit tu-GUE-der a lat"
     }
   ],
   "words": [
@@ -194,7 +194,7 @@
     },
     {
       "en": "together",
-      "es": "juntos",
+      "es": "juntos, juntas",
       "say": "tu-GUE-der"
     }
   ],
