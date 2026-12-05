@@ -39,7 +39,7 @@
       "keywords": ["videojuego*", "video juego*", "juegos de video", "gamer", "gaming", "playstation", "play station", "la play", "jugar play", "juego play", "ps4", "ps5", "xbox", "nintendo", "switch", "steam", "fortnite", "minecraft", "fifa", "ea fc", "call of duty", "cod", "lol", "league of legends", "valorant", "gta", "zelda", "mario", "consola*", "pc gamer", "twitch", "esports", "roblox", "juegos online", "jugar en linea"]
     },
     {
-      "id": "travel", "kind": "hobby", "name_es": "Viajes", "emoji": "✈️", "sessions": 3,
+      "id": "travel", "kind": "hobby", "name_es": "Viajes", "emoji": "✈️", "sessions": 12,
       "search_en": ["travel vlog", "walking tour"],
       "keywords": ["viaj*", "vacacion*", "turist*", "conocer paises", "conocer lugares", "mochil*", "avion*", "aeropuerto", "pasaje*", "playa*", "camping", "acampar", "torres del paine", "san pedro de atacama", "extranjero", "europa", "estados unidos", "eeuu", "miami", "disneyland", "disney world", "pasaporte", "crucero*", "road trip", "paseo*"]
     },
