@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Lo que le gusta y lo que no",
-  "goal_es": "Vas a poder contar qué le gusta y qué no le gusta a esa persona, y de qué hablan siempre. Y preguntarle a alguien qué le gusta.",
+  "goal_es": "Vas a poder contar qué le gusta y qué no le gusta a esa persona, y que te hace reír. Y preguntarle a alguien qué le gusta.",
   "slots": [
     {
       "id": "person",
@@ -22,44 +22,44 @@
       "ask_es": "¿Qué le gusta?",
       "options": [
         {
-          "en": "music",
-          "es": "la música",
-          "say": "MIU-sik"
+          "en": "old movies",
+          "es": "las películas antiguas",
+          "say": "ould MU-vis"
         },
         {
-          "en": "soccer",
-          "es": "el fútbol",
-          "say": "SA-ker"
+          "en": "board games",
+          "es": "los juegos de mesa",
+          "say": "bord gueims"
         },
         {
-          "en": "good food",
-          "es": "la buena comida",
-          "say": "gud fud"
+          "en": "coffee",
+          "es": "el café",
+          "say": "KO-fi"
         },
         {
-          "en": "dancing",
-          "es": "bailar",
-          "say": "DAN-sing"
+          "en": "animals",
+          "es": "los animales",
+          "say": "A-ni-mals"
         },
         {
-          "en": "cooking",
-          "es": "cocinar",
-          "say": "KU-king"
+          "en": "the mountains",
+          "es": "la cordillera",
+          "say": "de MAUN-tens"
         },
         {
-          "en": "reading",
-          "es": "leer",
-          "say": "RII-ding"
+          "en": "long walks",
+          "es": "las caminatas largas",
+          "say": "long uoks"
         },
         {
-          "en": "the beach",
-          "es": "la playa",
-          "say": "de biich"
+          "en": "gardening",
+          "es": "el jardín",
+          "say": "GAR-de-ning"
         },
         {
-          "en": "TV",
-          "es": "la tele",
-          "say": "ti-VII"
+          "en": "the radio",
+          "es": "la radio",
+          "say": "de REI-di-ou"
         }
       ]
     },
@@ -69,91 +69,44 @@
       "ask_es": "¿Qué no le gusta?",
       "options": [
         {
-          "en": "the cold",
-          "es": "el frío",
-          "say": "de kould"
+          "en": "loud music",
+          "es": "la música fuerte",
+          "say": "laud MIU-sik"
         },
         {
-          "en": "the heat",
-          "es": "el calor",
-          "say": "de jiit"
+          "en": "shopping",
+          "es": "ir de compras",
+          "say": "SHA-ping"
         },
         {
-          "en": "noise",
-          "es": "el ruido",
-          "say": "nois"
+          "en": "Mondays",
+          "es": "los lunes",
+          "say": "MAN-deis"
         },
         {
-          "en": "traffic",
-          "es": "el tráfico",
-          "say": "TRA-fik"
+          "en": "big parties",
+          "es": "las fiestas grandes",
+          "say": "big PAR-tis"
         },
         {
-          "en": "the rain",
-          "es": "la lluvia",
-          "say": "de rein"
+          "en": "the dentist",
+          "es": "el dentista",
+          "say": "de DEN-tist"
         },
         {
-          "en": "spicy food",
-          "es": "la comida picante",
-          "say": "SPAI-si fud"
+          "en": "cleaning",
+          "es": "hacer el aseo",
+          "say": "KLII-ning"
         },
         {
-          "en": "getting up early",
-          "es": "levantarse temprano",
-          "say": "GUE-ting ap ER-li"
+          "en": "the bus",
+          "es": "la micro",
+          "say": "de bas"
         },
         {
-          "en": "soccer",
-          "es": "el fútbol",
-          "say": "SA-ker"
-        }
-      ]
-    },
-    {
-      "id": "ptalk",
-      "type": "choice",
-      "ask_es": "¿De qué hablan siempre?",
-      "options": [
-        {
-          "en": "everything",
-          "es": "todo",
-          "say": "EV-ri-zing"
-        },
-        {
-          "en": "the family",
-          "es": "la familia",
-          "say": "de FA-mi-li"
-        },
-        {
-          "en": "work",
-          "es": "trabajo",
-          "say": "uerk"
-        },
-        {
-          "en": "our day",
-          "es": "nuestro día",
-          "say": "AU-er dei"
-        },
-        {
-          "en": "food",
-          "es": "comida",
-          "say": "fud"
-        },
-        {
-          "en": "the news",
-          "es": "las noticias",
-          "say": "de nus"
-        },
-        {
-          "en": "the kids",
-          "es": "los niños",
-          "say": "de kids"
-        },
-        {
-          "en": "health",
-          "es": "la salud",
-          "say": "jelz"
+          "en": "cold coffee",
+          "es": "el café frío",
+          "say": "kould KO-fi"
         }
       ]
     }
@@ -190,9 +143,9 @@
     },
     {
       "id": "p5",
-      "en": "We always talk about {ptalk}.",
-      "es": "Siempre hablamos de {ptalk}.",
-      "say": "ui OL-ueis tok a-BAUT {ptalk}"
+      "en": "{he} makes me laugh a lot.",
+      "es": "Me hace reír mucho.",
+      "say": "{he} meiks mi laf a lat"
     }
   ],
   "words": [
@@ -212,9 +165,9 @@
       "say": "nous"
     },
     {
-      "en": "always",
-      "es": "siempre",
-      "say": "OL-ueis"
+      "en": "makes me laugh",
+      "es": "me hace reír",
+      "say": "meiks mi laf"
     }
   ],
   "tip": {
@@ -284,9 +237,9 @@
       "say": "nous"
     },
     {
-      "en": "always",
-      "es": "siempre",
-      "say": "OL-ueis"
+      "en": "laugh",
+      "es": "reír",
+      "say": "laf"
     },
     {
       "en": "you know",
@@ -311,7 +264,7 @@
       "options": [
         "knows",
         "likes",
-        "talk"
+        "makes"
       ]
     },
     {
@@ -325,11 +278,11 @@
     {
       "type": "fill_gap",
       "phrase": "p5",
-      "gap": "always",
+      "gap": "laugh",
       "options": [
-        "always",
-        "very",
-        "well"
+        "laugh",
+        "likes",
+        "knows"
       ]
     }
   ],
@@ -356,13 +309,12 @@
     },
     {
       "id": "q3",
-      "en": "What do you talk about?",
-      "es": "¿De qué hablan?",
-      "say": "uat du iu tok a-BAUT",
+      "en": "Does {he} make you laugh?",
+      "es": "¿Te hace reír?",
+      "say": "das {he} meik iu laf",
       "answer": "p5",
       "keywords": [
-        "talk",
-        "about"
+        "laugh"
       ]
     }
   ],
