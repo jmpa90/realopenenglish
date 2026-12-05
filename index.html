@@ -169,7 +169,7 @@
   /* ---------- the week: a box a day, ticked when it had English ---------- */
   .days { margin: 0 0 1.25rem; }
   .days > p { margin: 0 0 .6rem; font-weight: 600; }
-  .week { display: flex; gap: .2rem; margin: 0; }
+  .week { display: flex; gap: .2rem; margin: 0; padding-bottom: .15rem; }
   .week span { flex: 1; min-width: 0; display: grid; justify-items: center; gap: .25rem; text-align: center; font-weight: 500; font-size: min(.95rem, 4vw); line-height: 1.5; color: var(--ink-2); }
   .week span::before { content: ""; width: min(2.1rem, 100%); aspect-ratio: 1; border: 2px solid var(--edge); border-radius: .8rem; background: var(--sheet); }
   .week span.on::before { border-color: var(--ink); background: var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f2d5c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 62% no-repeat; }
@@ -333,7 +333,7 @@
     .hero > p:has(+ .intro-slot) { grid-row: 1; align-self: end; margin: 0 0 .5rem; }
     .hero > .intro-slot { grid-row: 2 / span 8; margin: 0; min-height: calc(26rem * .845 + 12.95rem); }
     .wrap:has(.hero) .card.stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
-    .wrap:has(.hero) .feat { grid-template-columns: minmax(0, 1fr); }
+    .wrap:has(.hero) .feat { grid-template-columns: minmax(0, 1fr); align-content: start; }
     .wrap:has(.hero) .feat .ico { width: 3.75rem; }
     .wrap:has(.hero) #view > p:last-child { max-width: 26rem; margin-inline: auto; }
     /* home: the next class at the left, the week at the right */
