@@ -1,0 +1,270 @@
+{
+  "format": 2,
+  "id": "formula1-45",
+  "topic": "formula1",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Vemos la carrera juntos?",
+  "goal_es": "Vas a poder invitar a alguien a ver la carrera, proponer dónde, ofrecerte a preparar algo y decir dónde es mejor verla.",
+  "slots": [
+    {
+      "id": "meetplace",
+      "type": "choice",
+      "ask_es": "¿Dónde quieres ver la próxima carrera?",
+      "options": [
+        {
+          "en": "my house",
+          "es": "mi casa",
+          "say": "mai jaus"
+        },
+        {
+          "en": "your house",
+          "es": "tu casa",
+          "say": "ior jaus"
+        },
+        {
+          "en": "a bar",
+          "es": "un bar",
+          "say": "a bar"
+        }
+      ]
+    },
+    {
+      "id": "make",
+      "type": "choice",
+      "ask_es": "¿Qué te ofreces a preparar?",
+      "options": [
+        {
+          "en": "breakfast",
+          "es": "el desayuno",
+          "say": "BREK-fast"
+        },
+        {
+          "en": "the coffee",
+          "es": "el café",
+          "say": "de KO-fi"
+        },
+        {
+          "en": "lunch",
+          "es": "el almuerzo",
+          "say": "lanch"
+        },
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "sandwiches",
+          "es": "sándwiches",
+          "say": "SAND-ui-chiz"
+        }
+      ]
+    },
+    {
+      "id": "betterwhere",
+      "type": "choice",
+      "ask_es": "¿Dónde es mejor ver una carrera?",
+      "options": [
+        {
+          "en": "with friends",
+          "es": "con amigos",
+          "say": "uiz frends"
+        },
+        {
+          "en": "at home",
+          "es": "en la casa",
+          "say": "at joum"
+        },
+        {
+          "en": "on TV",
+          "es": "en la tele",
+          "say": "on ti-VII"
+        },
+        {
+          "en": "at the track",
+          "es": "en el autódromo",
+          "say": "at de trak"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Do you want to watch the race with me?",
+      "es": "¿Quieres ver la carrera conmigo?",
+      "say": "du iu uant tu uach de reis uiz mi",
+      "reply": {
+        "en": "Sure. At ten.",
+        "es": "Claro. A las diez.",
+        "say": "shur at ten"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "Let's watch it at {meetplace}.",
+      "es": "Veámosla en {meetplace}.",
+      "say": "lets uach it at {meetplace}"
+    },
+    {
+      "id": "p3",
+      "en": "I'll make {make}.",
+      "es": "Yo hago {make}.",
+      "say": "ail meik {make}"
+    },
+    {
+      "id": "p4",
+      "en": "It's better {betterwhere}.",
+      "es": "Es mejor {betterwhere}.",
+      "say": "its BE-ter {betterwhere}"
+    },
+    {
+      "id": "p5",
+      "en": "OK, see you on Sunday.",
+      "es": "Ya, nos vemos el domingo.",
+      "say": "ou-KEI sii iu on SAN-dei"
+    }
+  ],
+  "words": [
+    {
+      "en": "Let's",
+      "es": "vamos a…",
+      "say": "lets"
+    },
+    {
+      "en": "make",
+      "es": "hacer, preparar",
+      "say": "meik"
+    },
+    {
+      "en": "I'll",
+      "es": "yo (me ofrezco)",
+      "say": "ail",
+      "note_es": "Para ofrecerte en el momento: I'll make the coffee, yo hago el café."
+    },
+    {
+      "en": "better",
+      "es": "mejor",
+      "say": "BE-ter"
+    },
+    {
+      "en": "OK",
+      "es": "ya",
+      "say": "ou-KEI"
+    }
+  ],
+  "tip": {
+    "id": "lets",
+    "title_es": "Para proponer: Let's",
+    "scene_es": "Invitas a alguien a ver la carrera juntos.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "Let's"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "Para proponer algo juntos, la frase empieza con «Let's»: «Let's watch it», veámosla.",
+    "why_es": "«Let's» es una invitación: tú y la otra persona. «Let's watch it at my house» es «Veámosla en mi casa». Después de «Let's» va la acción sola, sin «to»."
+  },
+  "hunt": [
+    {
+      "en": "Let's",
+      "es": "vamos a…",
+      "say": "lets"
+    },
+    {
+      "en": "better",
+      "es": "mejor",
+      "say": "BE-ter"
+    },
+    {
+      "en": "let's go",
+      "es": "¡vamos!",
+      "say": "lets gou",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "make",
+      "options": [
+        "make",
+        "better",
+        "see"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where do you want to watch it?",
+      "es": "¿Dónde quieres verla?",
+      "say": "uer du iu uant tu uach it",
+      "answer": "p2",
+      "keywords": [
+        "let's"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What can you make?",
+      "es": "¿Qué puedes preparar?",
+      "say": "uat kan iu meik",
+      "answer": "p3",
+      "keywords": [
+        "make"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where is it better?",
+      "es": "¿Dónde es mejor?",
+      "say": "uer is it BE-ter",
+      "answer": "p4",
+      "keywords": [
+        "better"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-43",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "formula1-41",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "formula1-29",
+      "phrase": "p1"
+    }
+  ]
+}

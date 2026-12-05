@@ -1,0 +1,350 @@
+{
+  "format": 2,
+  "id": "formula1-51",
+  "topic": "formula1",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia con la Fórmula 1",
+  "goal_es": "Vas a poder contar hace cuánto empezaste a ver la Fórmula 1, cuál fue tu primer equipo, cuánto te gusta ahora y qué es para ti.",
+  "slots": [
+    {
+      "id": "startago",
+      "type": "choice",
+      "ask_es": "¿Hace cuánto empezaste a ver la Fórmula 1?",
+      "options": [
+        {
+          "en": "a year",
+          "es": "un año",
+          "say": "a yir"
+        },
+        {
+          "en": "five years",
+          "es": "cinco años",
+          "say": "faiv yirs"
+        },
+        {
+          "en": "ten years",
+          "es": "diez años",
+          "say": "ten yirs"
+        },
+        {
+          "en": "twenty years",
+          "es": "veinte años",
+          "say": "TUEN-ti yirs"
+        },
+        {
+          "en": "thirty years",
+          "es": "treinta años",
+          "say": "ZER-ti yirs"
+        },
+        {
+          "en": "forty years",
+          "es": "cuarenta años",
+          "say": "FOR-ti yirs"
+        },
+        {
+          "en": "fifty years",
+          "es": "cincuenta años",
+          "say": "FIF-ti yirs"
+        },
+        {
+          "en": "sixty years",
+          "es": "sesenta años",
+          "say": "SIKS-ti yirs"
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "name_of": "team",
+      "type": "choice",
+      "ask_es": "¿Cuál es tu equipo favorito?",
+      "other": true,
+      "options": [
+        {
+          "en": "Ferrari",
+          "es": "Ferrari",
+          "say": "fe-RA-ri"
+        },
+        {
+          "en": "McLaren",
+          "es": "McLaren",
+          "say": "ma-KLA-ren"
+        },
+        {
+          "en": "Mercedes",
+          "es": "Mercedes",
+          "say": "mer-SEI-dis"
+        },
+        {
+          "en": "Red Bull",
+          "es": "Red Bull",
+          "say": "red bul"
+        },
+        {
+          "en": "Williams",
+          "es": "Williams",
+          "say": "UIL-iams"
+        },
+        {
+          "en": "Aston Martin",
+          "es": "Aston Martin",
+          "say": "AS-ton MAR-tin"
+        },
+        {
+          "en": "Alpine",
+          "es": "Alpine",
+          "say": "al-PIIN"
+        },
+        {
+          "en": "Audi",
+          "es": "Audi",
+          "say": "AU-di"
+        }
+      ]
+    },
+    {
+      "id": "nowlike",
+      "type": "choice",
+      "ask_es": "Y ahora, ¿cuánto la disfrutas?",
+      "options": [
+        {
+          "en": "more than before",
+          "es": "más que antes",
+          "say": "mor dan bi-FOR"
+        },
+        {
+          "en": "a lot",
+          "es": "mucho",
+          "say": "a lat"
+        },
+        {
+          "en": "very much",
+          "es": "muchísimo",
+          "say": "VE-ri mach"
+        },
+        {
+          "en": "less than before",
+          "es": "menos que antes",
+          "say": "les dan bi-FOR"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I started to follow Formula 1 {startago} ago.",
+      "es": "Empecé a seguir la Fórmula 1 hace {startago}.",
+      "say": "ai STAR-tid tu FA-lou FOR-miu-la uan {startago} a-GOU"
+    },
+    {
+      "id": "p2",
+      "en": "My first team was {team}.",
+      "es": "Mi primer equipo fue {team}.",
+      "say": "mai ferst tiim uas {team}"
+    },
+    {
+      "id": "p3",
+      "en": "Now I enjoy it {nowlike}.",
+      "es": "Ahora la disfruto {nowlike}.",
+      "say": "nau ai en-YOI it {nowlike}"
+    },
+    {
+      "id": "p4",
+      "en": "What about you? How did you start?",
+      "es": "¿Y tú? ¿Cómo empezaste?",
+      "say": "uat a-BAUT iu jau did iu start",
+      "reply": {
+        "en": "With my friends, at a bar.",
+        "es": "Con mis amigos, en un bar.",
+        "say": "uiz mai frends at a bar"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "It's a big part of my life.",
+      "es": "Es una parte importante de mi vida.",
+      "say": "its a big part ov mai laif"
+    }
+  ],
+  "words": [
+    {
+      "en": "started",
+      "es": "empecé",
+      "say": "STAR-tid"
+    },
+    {
+      "en": "follow",
+      "es": "seguir",
+      "say": "FA-lou"
+    },
+    {
+      "en": "enjoy",
+      "es": "disfrutar",
+      "say": "en-YOI"
+    },
+    {
+      "en": "life",
+      "es": "vida",
+      "say": "laif"
+    }
+  ],
+  "tip": {
+    "id": "now-i",
+    "title_es": "Antes y ahora: Now",
+    "scene_es": "Cuentas qué es la Fórmula 1 para ti hoy.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "Now"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Now» al comienzo trae la historia al presente: ahora.",
+    "why_es": "Una historia corta tiene un antes y un ahora. Antes, en pasado: «My first team was Ferrari». Ahora, con «Now» y el presente: «Now I enjoy it more than before»."
+  },
+  "hunt": [
+    {
+      "en": "started",
+      "es": "empecé",
+      "say": "STAR-tid"
+    },
+    {
+      "en": "life",
+      "es": "vida",
+      "say": "laif"
+    },
+    {
+      "en": "a great story",
+      "es": "una gran historia",
+      "say": "a greit STO-ri",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "Now",
+      "options": [
+        "Now",
+        "life",
+        "follow"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When did you start to watch it?",
+      "es": "¿Cuándo empezaste a verla?",
+      "say": "uen did iu start tu uach it",
+      "answer": "p1",
+      "keywords": [
+        "started",
+        "ago"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What was your first team?",
+      "es": "¿Cuál fue tu primer equipo?",
+      "say": "uat uas ior ferst tiim",
+      "answer": "p2",
+      "keywords": [
+        "first",
+        "team"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What is Formula 1 for you?",
+      "es": "¿Qué es la Fórmula 1 para ti?",
+      "say": "uat is FOR-miu-la uan for iu",
+      "answer": "p5",
+      "keywords": [
+        "part",
+        "life"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-49",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "formula1-49",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "formula1-1",
+      "phrase": "p2"
+    }
+  ],
+  "listen": {
+    "title_es": "Dos personas se cuentan su historia",
+    "gloss": [
+      {
+        "en": "grandpa",
+        "es": "abuelo",
+        "say": "GRAN-pa"
+      }
+    ],
+    "lines": [
+      {
+        "who": "a",
+        "en": "When did you start to watch it?",
+        "es": "¿Cuándo empezaste a verla?",
+        "say": "uen did iu start tu uach it"
+      },
+      {
+        "who": "b",
+        "en": "Years ago, when I was young.",
+        "es": "Hace años, cuando era joven.",
+        "say": "yirs a-GOU uen ai uas iang"
+      },
+      {
+        "who": "a",
+        "en": "Who did you watch it with?",
+        "es": "¿Con quién la veías?",
+        "say": "ju did iu uach it uiz"
+      },
+      {
+        "who": "b",
+        "en": "With my grandpa.",
+        "es": "Con mi abuelo.",
+        "say": "uiz mai GRAN-pa"
+      }
+    ],
+    "about_es": [
+      "De cómo empezó a ver la Fórmula 1",
+      "De su trabajo",
+      "De un viaje"
+    ]
+  }
+}
