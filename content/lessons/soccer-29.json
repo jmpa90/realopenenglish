@@ -1,0 +1,242 @@
+{
+  "format": 2,
+  "id": "soccer-29",
+  "topic": "soccer",
+  "lesson": 29,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Estoy viendo el partido",
+  "goal_es": "Vas a poder decir que estás viendo el partido ahora, dónde estás y cómo está jugando tu equipo.",
+  "slots": [
+    {
+      "id": "nowplace",
+      "type": "choice",
+      "ask_es": "¿Dónde ves el partido hoy?",
+      "options": [
+        {
+          "en": "at home",
+          "es": "en la casa",
+          "say": "at joum"
+        },
+        {
+          "en": "at the stadium",
+          "es": "en el estadio",
+          "say": "at de STEI-di-am"
+        },
+        {
+          "en": "at a bar",
+          "es": "en un bar",
+          "say": "at a bar"
+        },
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        },
+        {
+          "en": "on the bus",
+          "es": "en la micro",
+          "say": "on de bas"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "type": "choice",
+      "ask_es": "¿Cómo está jugando tu equipo?",
+      "options": [
+        {
+          "en": "well",
+          "es": "bien",
+          "say": "uel"
+        },
+        {
+          "en": "badly",
+          "es": "mal",
+          "say": "BAD-li"
+        },
+        {
+          "en": "OK",
+          "es": "más o menos",
+          "say": "ou-KEI"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'm watching the game right now.",
+      "es": "Estoy viendo el partido ahora mismo.",
+      "say": "aim UA-ching de gueim rait nau"
+    },
+    {
+      "id": "p2",
+      "en": "I'm {nowplace}.",
+      "es": "Estoy {nowplace}.",
+      "say": "aim {nowplace}"
+    },
+    {
+      "id": "p3",
+      "en": "My team is playing {how}.",
+      "es": "Mi equipo está jugando {how}.",
+      "say": "mai tiim is PLEI-ing {how}"
+    },
+    {
+      "id": "p4",
+      "en": "What are you doing?",
+      "es": "¿Qué estás haciendo?",
+      "say": "uat ar iu DU-ing",
+      "reply": {
+        "en": "I'm cooking.",
+        "es": "Estoy cocinando.",
+        "say": "aim KU-king"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Sorry, I can't talk now.",
+      "es": "Perdón, no puedo hablar ahora.",
+      "say": "SA-ri ai kant tok nau"
+    }
+  ],
+  "words": [
+    {
+      "en": "I'm watching",
+      "es": "estoy viendo",
+      "say": "aim UA-ching",
+      "note_es": "Con «ing» es algo que pasa ahora mismo."
+    },
+    {
+      "en": "right now",
+      "es": "ahora mismo",
+      "say": "rait nau"
+    },
+    {
+      "en": "playing",
+      "es": "jugando",
+      "say": "PLEI-ing"
+    },
+    {
+      "en": "doing",
+      "es": "haciendo",
+      "say": "DU-ing"
+    }
+  ],
+  "tip": {
+    "id": "ing-now",
+    "title_es": "Lo que pasa ahora termina en ing",
+    "scene_es": "Te llaman justo durante el partido.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "watching"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "watching",
+        "watch"
+      ]
+    },
+    "text_es": "«I watch» es lo que haces siempre. «I'm watching» es lo que haces ahora.",
+    "why_es": "«I watch the games» dice que ves partidos en general. Para decir que lo estás viendo en este momento se usa «I'm» y la acción con «ing»: «I'm watching the game right now». Igual que «estoy viendo»."
+  },
+  "hunt": [
+    {
+      "en": "right now",
+      "es": "ahora mismo",
+      "say": "rait nau"
+    },
+    {
+      "en": "playing",
+      "es": "jugando",
+      "say": "PLEI-ing"
+    },
+    {
+      "en": "they're playing well",
+      "es": "están jugando bien",
+      "say": "der PLEI-ing uel",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "playing",
+      "options": [
+        "playing",
+        "watching",
+        "doing"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What are you doing right now?",
+      "es": "¿Qué estás haciendo ahora mismo?",
+      "say": "uat ar iu DU-ing rait nau",
+      "answer": "p1",
+      "keywords": [
+        "watching"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Where are you?",
+      "es": "¿Dónde estás?",
+      "say": "uer ar iu",
+      "answer": "p2",
+      "keywords": [
+        "i'm"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How is your team playing?",
+      "es": "¿Cómo está jugando tu equipo?",
+      "say": "jau is ior tiim PLEI-ing",
+      "answer": "p3",
+      "keywords": [
+        "playing"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-25",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "soccer-27",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-21",
+      "phrase": "p2"
+    }
+  ]
+}
