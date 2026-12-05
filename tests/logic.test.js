@@ -92,7 +92,7 @@ test('the hand-off text is identical to the reference builder, cut by cut', () =
   for (const t of [first.text, ref[1].text]) assert.ok(!/Chile|Soy (hombre|mujer)|persona adulta y/.test(t), t.slice(0, 200));
   assert.ok(!/\d+ de \d+/.test(ref[1].text) && ref[1].text.includes('algunas quedaron para repasar') && ref[6].text.includes('Me salieron todas las frases.'), 'the last class is never sent as a count');
   assert.ok(ref[1].text.includes("Lo que conté de mí: \"Tengo una gata que se llama 'Luna' y me gusta la Fórmula 1\"\nHáblame en femenino.") && !first.text.includes('\n\n\n'));
-  assert.ok(!first.text.includes('recuérdame en una oración la clase pasada') && ref[1].text.includes('salúdame por mi nombre, recuérdame en una oración la clase pasada, y dime el plan'), 'no recap of a class that did not happen');
+  assert.ok(!first.text.includes('recuérdame en una oración') && ref[1].text.includes('salúdame por mi nombre, recuérdame en una oración algo bueno de la clase pasada, y dime el plan'), 'no recap of a class that did not happen');
   // What the tutor wrote down comes back as the tutor's words, so the next conversation picks up the thread.
   assert.ok(ref[1].text.includes("algunas quedaron para repasar. Mi profe anotó: \"Me contaste que ves las carreras con tu 'compadre'.\"\n"), ref[1].text.slice(0, 600));
   assert.ok(ref[2].text.includes('Me fue más o menos. La que más me costó: My favorite driver is Alex.\n'));

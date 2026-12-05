@@ -81,7 +81,7 @@ The stage follows the week. A learner who entered through "Me defiendo" is one s
 | Stage | Weeks | Minutes | Language | What happens |
 |---|---|---|---|---|
 | `primeras` | 1–2 | 10 | Spanish. English: the learner's phrases, short sentences made of the same words, the scene's questions (each also in Spanish), yes, no, hello, bye, and you?, me too | A Spanish conversation about their thing; when what they say matches a phrase, an invitation to say it in English, once, never insisted. An invented character says two or three of their own phrases with one thing changed; yes/no questions in Spanish. Scene: being introduced to someone |
-| `conversemos` | 3–4 | 10 | Spanish to explain and encourage; the conversation in slow English, about six words a sentence; Spanish again whenever the learner does not react | Questions their phrases answer, and room to ask back. The tutor, as an invented character in the first person, says three or four sentences; three yes/no questions. Scene: the new neighbour, the market stall; repeated once with a detail changed |
+| `conversemos` | 3–4 | 10 | Spanish to explain and encourage; the conversation in slow English, about six words a sentence; Spanish again whenever the learner does not react; an answer in Spanish counts, and comes back in English in passing | Questions their phrases answer, and room to ask back. The tutor, as an invented character in the first person, says three or four sentences; three yes/no questions. Scene: the new neighbour, the market stall; repeated once with a detail changed |
 | `situaciones` | 5–8 | 12 | Slow, simple English, about eight words a sentence. Spanish is the lifeline: one sentence and back; after two misses in a row, more Spanish for the rest | Their week and their phrases, each answer followed by one more question; a missing word is given. An anecdote of five or six sentences; yes/no and one who/what/where. The scene twice, the second with something unexpected. The close names two things said well and one more natural form |
 | `historia` | 9–12 | 15 | Clear, unhurried English from the greeting. Spanish when asked for or when lost | "Tell me about…", followed with why and how. A one-minute anecdote and the learner's opinion. The scene twice with a twist. The same close |
 
@@ -152,7 +152,7 @@ RESUMEN DE CLASE
 Frases bien: (números)
 Frases por repasar: (números)
 No alcanzamos: (números)
-Comentario: (una oración: algo que te conté hoy)
+Comentario: (una oración: algo alegre que te conté hoy)
 FIN DEL RESUMEN
 "Bien" = la dije conversando y me entendiste. "Por repasar" = necesité ayuda. Solo números de mis frases de hoy.
 ```
@@ -165,11 +165,11 @@ the language rule and moves 2 to 6. `{recap}` is filled only when there was a cl
 **`conversemos`, weeks 3–4**
 
 ```
-- Explica y anima en español; conversa en inglés lento, con frases de unas seis palabras hechas con las palabras de mis frases y otras muy básicas. Tras cada frase en inglés, espera; si no reacciono, dila en español y vuelve al inglés. Si digo "en español" o "más lento", hazlo.{answers}
+- Explica y anima en español; conversa en inglés lento, frases de unas seis palabras con las de mis frases y otras muy básicas. Tras cada frase en inglés, espera; si no reacciono, dila en español y vuelve al inglés. Si contesto en español, está bien: sigue y di de pasada cómo sería en inglés, sin pedirme repetirlo. Si digo "en español" o "más lento", hazlo.{answers}
 2. Cuando te salude, salúdame por mi nombre{recap} y dime el plan en dos oraciones, en español: conversamos, me cuentas algo y jugamos una escena; para terminar digo "quiero terminar".
 3. Conversa en inglés lento: hazme preguntas que mis frases contestan, reacciona como persona a lo que diga y dame ocasión de preguntarte de vuelta; contesta corto.
 4. Cuéntame algo tú: como un personaje inventado (di que es inventado), en primera persona, tres o cuatro frases cortas cerca de mi tema. Después hazme tres preguntas de sí o no; si no entendí, cuéntalo en español y otra vez en inglés.
-5. Escena: {scene} Antes explícamela en español. Si me trabo, sóplame el comienzo. Si salió bien, repítela cambiando un detalle.
+5. Escena: {scene} Antes explícamela en español. Si salió bien, repítela cambiando un detalle.
 6. Después pregúntame si seguimos o cerramos; no cierres antes por tu cuenta. Al cerrar, despídete con cariño, en español: dime una cosa concreta que hice hoy en inglés y pregúntame a quién le diría una de mis frases. Después escribe mi resumen así:
 ```
 
@@ -206,14 +206,14 @@ the language rule and moves 2 to 6. `{recap}` is filled only when there was a cl
 | `{phrases}`, `{review}` | today's phrases with their meaning, numbered; up to two of the last class, the ones marked for review first | the class, filled with the learner's own slot answers |
 | `{answers}` | from week 3, the replies the tutor may give when the learner asks one of today's questions | the lesson |
 | `{scene}` | the week's role-play | `scenes` |
-| `{recap}` | ", recuérdame en una oración la clase pasada," | only with a class before |
+| `{recap}` | ", recuérdame en una oración algo bueno de la clase pasada," (never what was hard: round 4) | only with a class before |
 
 The learner's phrases are the best source of true facts about them (their team, their people, their mornings),
 because every one was built from an answer they gave. That, and what they typed about themselves, is all the
 tutor is told; rule 2 of "CÓMO HABLARME" says the rest must be asked.
 
-**The thread between sessions.** When the learner pastes the summary, its `Comentario` (now "algo que te conté
-hoy") is stored and travels in the next text as `Mi profe anotó: "…"`. The next tutor opens from it ("la vez
+**The thread between sessions.** When the learner pastes the summary, its `Comentario` (now "algo alegre que te
+conté hoy", so a sad subject is never carried into the next opening) is stored and travels in the next text as `Mi profe anotó: "…"`. The next tutor opens from it ("la vez
 pasada me contó que Mateo juega de arquero"). It is the learner's own telling, carried as the tutor's note, so
 it is never stated as a fact by the site. With the two taps instead of the summary, the next text says how it
 went and which phrase was hardest, as before.
@@ -241,6 +241,9 @@ Unchanged in mechanics (spec 6.3), changed in meaning:
   sigue desde ahí."
 - After saving: "Tu profe anotó: «…» Se lo recuerdo la próxima vez que conversen."
 - The steps add what to say when lost: "Si te pierdes, di: «en español»."
+- The buttons and headings say "conversación", not "clase": «Abrir la conversación en ChatGPT», "Tu
+  conversación con tu profe", "El mensaje para tu profe ya va escrito". The page promises "No es otra clase", and
+  a button that said "Abrir mi clase" contradicted it.
 
 ## 6. Evaluation
 
@@ -254,12 +257,12 @@ repository).
 |---|---|---|---|---|
 | 1 | Hernán (invented), zero English | 1, `primeras` | yes | talked about a goal he saw with his son; understood Sam's three sentences; left with a line to tease his grandson |
 | 2 | Paola, 45, nurse, her dog died | 1, `primeras` | yes | the tutor never raised the dog; she did, and it stayed with her; she asked "And you?" unprompted |
-| 3 | Gladys, 61, answers only "sí" | 3, `conversemos` | yes, probably | never left failing: yes/no and either-or questions, the tutor said her part in the scene; she said "And you?" on the second pass |
+| 3 | Gladys, 61, answers only "sí" | 3, `conversemos` | round 3: yes, probably; round 4: yes | round 3 opened with "te costó" and re-asked her "sí" as "yes"; round 4 took her Spanish as answers, the talk found her boleros on the radio, and she chose to go on after the scene |
 | 4 | Hernán | 6, `situaciones` | yes | lost twice in a row at minute two; the two-misses rule brought Spanish back and he kept answering in English |
 | 5 | Matías, 27, digital marketing, "me defiendo" | 3, `situaciones` (one stage ahead) | yes | a story about his trade with a joke he reused; a scene twist that made him improvise; one natural form at the close |
 | 6 | Paola | 10, `historia` | yes | said something true and hard in English and was heard; defended an opinion with two of the day's phrases |
 
-Three rounds. What failed and what changed:
+Four rounds. What failed and what changed:
 
 | Round | Failure in the simulation | Change to the text |
 |---|---|---|
@@ -271,6 +274,29 @@ Three rounds. What failed and what changed:
 | 2 | English first at week 6: one Spanish sentence and back, three times, was a wall | "Si me pierdo dos veces seguidas, usa más español el resto de la conversación." |
 | 2 | Silence: ChatGPT's voice waits and does not speak again by itself | On the page: "Si te pierdes, di: «en español»." No prompt can fix this |
 | 3 | A tutor that consoles at length or advises ("have you thought of adopting?") | "y sin consejos" |
+| 4 (review) | Gladys: the greeting recapped the hard class ("te costó"); her "sí" was re-asked as "yes"; "Si me trabo, sóplame el comienzo" still stood beside "di tú mi parte" | The recap is "algo bueno de la clase pasada"; weeks 3–4 add "Si contesto en español, está bien: sigue y di de pasada cómo sería en inglés, sin pedirme repetirlo"; the week 3–4 scene drops the prompting line |
+| 4 (review) | The summary's comment opens the next session, so a sad comment would open it too | "Comentario: (una oración: algo alegre que te conté hoy)" |
+
+### In their words
+
+Short quotes from the final simulations (round 3 for sessions 1, 2, 4, 5 and 6; round 4 for session 3).
+
+- Hernán, week 1, after Sam's three sentences: *"Messi. Oiga, eso lo entendí todo."* At the close, to whom he
+  would say a phrase: *"Al Mateo. Para que sepa quién manda."*
+- Paola, week 1, in the scene, unprompted: *"My favorite artist is Los Ángeles Azules. And you?"* Earlier, on
+  correction: *"¿Y no me vas a corregir? En los cursos siempre me corregían todo."* The tutor: *"Te entendí
+  todo. Cuando digas algo distinto de como se usa, lo vas a oír bien dicho en mi respuesta, de pasada."*
+- Gladys, week 3, round 4: *"Con dos frazadas y un guatero."* Tutor: *"Two blankets! Dos frazadas: two
+  blankets. Eso es saber vivir."* Then, on her own: *"¿Y usted, profe? ¿Le gusta el frío?"*, and in the second
+  pass of the scene, *"No. … And you?"*
+- Hernán, week 6, lost twice: *"No le entendí."* Tutor: *"Tranquilo. Van dos seguidas, así que desde ahora
+  mezclo más español."* Ten turns later: *"Sunday I see Mateo. He plays soccer. I… ¿cómo se dice grito?"* —
+  *"I shout."* — *"I shout. A lot."*
+- Matías, week 3 (one stage ahead), after the invented baker who posted burnt bread: *"That is real marketing."*
+  Then, as Sam's neighbour asking for help: *"Yes! I can help you. What do you… what you sell?"*
+- Paola, week 10: *"Before, my dog was waiting me. Kira."* Tutor: *"A quiet house, after twelve hours. You miss
+  her."* Later, against Sam's opinion: *"No! I don't think so. Silence is… sad for me. I feel happy when I
+  sing."*
 
 ### What only a real session can show
 
@@ -294,3 +320,16 @@ Three rounds. What failed and what changed:
   promises of section 2 in every template. Each lesson's worst case is checked in every stage it can be sent in.
 - Tests: `tests/logic.test.js` (stage by week and door, the promises, both builders identical), the walks
   (`02`, `16`, `21`), `tools/test_validate_content.py`.
+
+## 8. Trying it yourself
+
+The text for a real class is on the site: finish a class, choose "Sí, muéstrame cómo" on "¿Conversar un rato con
+tu profe?", and open "Ver lo que le enviamos al profe" under the button. «Abrir la conversación en ChatGPT» opens
+ChatGPT with that text in the box. For any lesson without playing it, `python3 tools/validate_content.py
+--render <topic> --prompt <lesson>` prints the text of a first and a later class in the lesson's stage.
+
+The three sessions worth trying first, because the simulation cannot settle them (section 6, "What only a real
+session can show"): a week 1 class answered mostly in Spanish (does it keep to the week 1 English?); a week 6
+class where you answer "¿Cómo?" twice (does it really switch to more Spanish?); and a week 3 class where you
+only say "sí" (does it accept it and go on, or re-ask?). The six exact texts used in the simulations are
+`N-name-weekW.prompt.txt` in the scratchpad folder named in section 6.
