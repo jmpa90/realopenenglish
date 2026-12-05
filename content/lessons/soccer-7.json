@@ -1,0 +1,296 @@
+{
+  "format": 2,
+  "id": "soccer-7",
+  "topic": "soccer",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuándo hay partido",
+  "goal_es": "Vas a poder decir cuándo hay partido, a qué hora es y cuántos ves a la semana, y preguntar cuándo y dónde es.",
+  "slots": [
+    {
+      "id": "soon",
+      "type": "choice",
+      "ask_es": "¿Cuándo es el próximo partido que quieres ver?",
+      "options": [
+        {
+          "en": "today",
+          "es": "hoy",
+          "say": "tu-DEI"
+        },
+        {
+          "en": "tonight",
+          "es": "esta noche",
+          "say": "tu-NAIT"
+        },
+        {
+          "en": "tomorrow",
+          "es": "mañana",
+          "say": "tu-MA-rou"
+        },
+        {
+          "en": "this weekend",
+          "es": "este fin de semana",
+          "say": "dis UIIK-end"
+        },
+        {
+          "en": "this Sunday",
+          "es": "este domingo",
+          "say": "dis SAN-dei"
+        },
+        {
+          "en": "next week",
+          "es": "la próxima semana",
+          "say": "nekst uiik"
+        }
+      ]
+    },
+    {
+      "id": "hour",
+      "type": "choice",
+      "ask_es": "¿A qué hora es?",
+      "options": [
+        {
+          "en": "3",
+          "es": "3",
+          "say": "zrii"
+        },
+        {
+          "en": "4",
+          "es": "4",
+          "say": "for"
+        },
+        {
+          "en": "6",
+          "es": "6",
+          "say": "siks"
+        },
+        {
+          "en": "8",
+          "es": "8",
+          "say": "eit"
+        },
+        {
+          "en": "9",
+          "es": "9",
+          "say": "nain"
+        },
+        {
+          "en": "12",
+          "es": "12",
+          "say": "tuelv"
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "type": "choice",
+      "ask_es": "¿Cuántos partidos ves a la semana, más o menos?",
+      "options": [
+        {
+          "en": "one game",
+          "es": "un partido",
+          "say": "uan gueim"
+        },
+        {
+          "en": "two games",
+          "es": "dos partidos",
+          "say": "tu gueims"
+        },
+        {
+          "en": "three games",
+          "es": "tres partidos",
+          "say": "zrii gueims"
+        },
+        {
+          "en": "four games",
+          "es": "cuatro partidos",
+          "say": "for gueims"
+        },
+        {
+          "en": "many games",
+          "es": "muchos partidos",
+          "say": "ME-ni gueims"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "There's a game {soon}.",
+      "es": "Hay partido {soon}.",
+      "say": "ders a gueim {soon}"
+    },
+    {
+      "id": "p2",
+      "en": "The game is at {hour}.",
+      "es": "El partido es a las {hour}.",
+      "say": "de gueim is at {hour}"
+    },
+    {
+      "id": "p3",
+      "en": "I watch {count} a week.",
+      "es": "Veo {count} a la semana.",
+      "say": "ai uach {count} a uiik"
+    },
+    {
+      "id": "p4",
+      "en": "When is the game?",
+      "es": "¿Cuándo es el partido?",
+      "say": "uen is de gueim"
+    },
+    {
+      "id": "p5",
+      "en": "Where is the game?",
+      "es": "¿Dónde es el partido?",
+      "say": "uer is de gueim"
+    }
+  ],
+  "words": [
+    {
+      "en": "There's",
+      "es": "hay",
+      "say": "ders",
+      "note_es": "Es la forma corta de There is. Se usa cuando hay una sola cosa."
+    },
+    {
+      "en": "at",
+      "es": "a (va antes de la hora)",
+      "say": "at"
+    },
+    {
+      "en": "a week",
+      "es": "a la semana",
+      "say": "a uiik"
+    },
+    {
+      "en": "When",
+      "es": "cuándo",
+      "say": "uen"
+    },
+    {
+      "en": "Where",
+      "es": "dónde",
+      "say": "uer"
+    }
+  ],
+  "tip": {
+    "id": "there-are",
+    "title_es": "Hay se dice There's",
+    "scene_es": "Avisas que hay partido.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "There's"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "There's",
+        "It's"
+      ]
+    },
+    "text_es": "«Hay» se dice «There's». Va al comienzo de la frase.",
+    "why_es": "En español decimos «Hay partido hoy». En inglés se empieza con There's y después va la cosa, con «a»: «There's a game today». There's es la forma corta de There is y sirve cuando hay una sola cosa."
+  },
+  "hunt": [
+    {
+      "en": "tonight",
+      "es": "esta noche",
+      "say": "tu-NAIT"
+    },
+    {
+      "en": "When",
+      "es": "cuándo",
+      "say": "uen"
+    },
+    {
+      "en": "half time",
+      "es": "el entretiempo",
+      "say": "jaf taim",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "at",
+      "options": [
+        "at",
+        "when",
+        "where"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Is there a game today?",
+      "es": "¿Hay partido hoy?",
+      "say": "is der a gueim tu-DEI",
+      "answer": "p1",
+      "keywords": [
+        "there's",
+        "game"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What time is the game?",
+      "es": "¿A qué hora es el partido?",
+      "say": "uat taim is de gueim",
+      "answer": "p2",
+      "keywords": [
+        "at"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How many games do you watch?",
+      "es": "¿Cuántos partidos ves?",
+      "say": "jau ME-ni gueims du iu uach",
+      "answer": "p3",
+      "keywords": [
+        "watch",
+        "week"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-4",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-2",
+      "phrase": "p1"
+    }
+  ]
+}

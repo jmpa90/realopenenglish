@@ -1,0 +1,292 @@
+{
+  "format": 2,
+  "id": "soccer-11",
+  "topic": "soccer",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "El próximo partido",
+  "goal_es": "Vas a poder decir cuándo y con quién vas a ver el próximo partido y cómo va a ser, y preguntar si lo va a ver.",
+  "slots": [
+    {
+      "id": "nextwhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo es el próximo partido que vas a ver?",
+      "options": [
+        {
+          "en": "tomorrow",
+          "es": "mañana",
+          "say": "tu-MA-rou"
+        },
+        {
+          "en": "tonight",
+          "es": "esta noche",
+          "say": "tu-NAIT"
+        },
+        {
+          "en": "this weekend",
+          "es": "este fin de semana",
+          "say": "dis UIIK-end"
+        },
+        {
+          "en": "on Saturday",
+          "es": "el sábado",
+          "say": "on SA-ter-dei"
+        },
+        {
+          "en": "on Sunday",
+          "es": "el domingo",
+          "say": "on SAN-dei"
+        },
+        {
+          "en": "next week",
+          "es": "la próxima semana",
+          "say": "nekst uiik"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "type": "choice",
+      "ask_es": "¿Con quién los ves?",
+      "options": [
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "with my friends",
+          "es": "con mis amigos",
+          "say": "uiz mai frends"
+        },
+        {
+          "en": "with my partner",
+          "es": "con mi pareja",
+          "say": "uiz mai PART-ner"
+        },
+        {
+          "en": "with my kids",
+          "es": "con mis hijos",
+          "say": "uiz mai kids"
+        },
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        }
+      ]
+    },
+    {
+      "id": "nextgame",
+      "type": "choice",
+      "ask_es": "¿Cómo crees que va a ser?",
+      "options": [
+        {
+          "en": "great",
+          "es": "muy bueno",
+          "say": "greit"
+        },
+        {
+          "en": "good",
+          "es": "bueno",
+          "say": "gud"
+        },
+        {
+          "en": "hard",
+          "es": "difícil",
+          "say": "jard"
+        },
+        {
+          "en": "close",
+          "es": "reñido",
+          "say": "klous"
+        },
+        {
+          "en": "long",
+          "es": "largo",
+          "say": "long"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'm going to watch the game {nextwhen}.",
+      "es": "Voy a ver el partido {nextwhen}.",
+      "say": "aim GOU-ing tu uach de gueim {nextwhen}"
+    },
+    {
+      "id": "p2",
+      "en": "I'm going to watch it {who}.",
+      "es": "Lo voy a ver {who}.",
+      "say": "aim GOU-ing tu uach it {who}"
+    },
+    {
+      "id": "p3",
+      "en": "It's going to be a {nextgame} game.",
+      "es": "Va a ser un partido {nextgame}.",
+      "say": "its GOU-ing tu bi a {nextgame} gueim"
+    },
+    {
+      "id": "p4",
+      "en": "We're going to win.",
+      "es": "Vamos a ganar.",
+      "say": "uir GOU-ing tu uin"
+    },
+    {
+      "id": "p5",
+      "en": "Are you going to watch the game?",
+      "es": "¿Vas a ver el partido?",
+      "say": "ar iu GOU-ing tu uach de gueim"
+    }
+  ],
+  "words": [
+    {
+      "en": "I'm going to",
+      "es": "voy a",
+      "say": "aim GOU-ing tu",
+      "note_es": "Después va la acción: I'm going to watch."
+    },
+    {
+      "en": "be",
+      "es": "ser, estar",
+      "say": "bi"
+    },
+    {
+      "en": "We're",
+      "es": "nosotros somos, nosotros estamos",
+      "say": "uir",
+      "note_es": "Es la forma corta de We are. We're going to es «vamos a»."
+    },
+    {
+      "en": "win",
+      "es": "ganar",
+      "say": "uin"
+    },
+    {
+      "en": "Are you",
+      "es": "¿tú vas a…?, ¿tú estás…?",
+      "say": "ar iu"
+    }
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "Voy a: I'm going to",
+    "scene_es": "Cuentas cuándo vas a ver el próximo partido.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "going to"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "going to",
+        "go to"
+      ]
+    },
+    "text_es": "«Voy a» es «I'm going to». Después va la acción: «watch».",
+    "why_es": "Para decir lo que vas a hacer se usa I'm going to y después la acción: «I'm going to watch the game». No se puede saltar el I'm del principio ni el to antes de la acción. Si son varios, solo cambia el comienzo: «We're going to win»."
+  },
+  "hunt": [
+    {
+      "en": "going to",
+      "es": "voy a, vamos a",
+      "say": "GOU-ing tu"
+    },
+    {
+      "en": "win",
+      "es": "ganar",
+      "say": "uin"
+    },
+    {
+      "en": "here we go",
+      "es": "¡ahí vamos!",
+      "say": "jir ui gou",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "going",
+      "options": [
+        "going",
+        "win",
+        "be"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When are you going to watch?",
+      "es": "¿Cuándo lo vas a ver?",
+      "say": "uen ar iu GOU-ing tu uach",
+      "answer": "p1",
+      "keywords": [
+        "going",
+        "watch"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Are you going to watch it alone?",
+      "es": "¿Lo vas a ver [solo/a]?",
+      "say": "ar iu GOU-ing tu uach it a-LOUN",
+      "answer": "p2",
+      "keywords": [
+        "going",
+        "watch"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Are we going to win?",
+      "es": "¿Vamos a ganar?",
+      "say": "ar ui GOU-ing tu uin",
+      "answer": "p4",
+      "keywords": [
+        "win"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-9",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-8",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-10",
+      "phrase": "p3"
+    }
+  ]
+}

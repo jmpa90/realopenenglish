@@ -3,7 +3,7 @@
   "about": "Interest catalogue. The site matches the learner's free Spanish text against these keywords (docs/content-spec.md, section 7). Keywords are lower case without accents; a trailing * means 'a word that starts like this'. 'sessions' is how far the topic goes on the spine (3 or 12). 'search_en' builds search links for daily contact. The generic topic has no keywords: content/interests.json feeds it. 'broad' lists the keywords of a topic that name a field of their own, which the topic only shelters: a learner who writes one gets the topic at once and a topic of their own is asked for (docs/lesson-generator.md, 'Where an interest goes').",
   "topics": [
     {
-      "id": "soccer", "kind": "hobby", "name_es": "Fútbol", "emoji": "⚽", "sessions": 3,
+      "id": "soccer", "kind": "hobby", "name_es": "Fútbol", "emoji": "⚽", "sessions": 12,
       "search_en": ["soccer highlights", "soccer goals"],
       "keywords": ["futbol", "fulbol", "furbol", "futbolito", "futbolista*", "baby futbol", "soccer", "football", "pichanga*", "la roja", "seleccion chilena", "colo colo", "colocolo", "champions", "libertadores", "sudamericana", "mundial", "premier league", "la liga", "real madrid", "barca", "messi", "cristiano", "alexis sanchez", "partido*", "gol", "goles", "golazo*", "estadio", "cancha", "hincha*", "arquero", "pelota", "campeonato"]
     },

@@ -1,0 +1,343 @@
+{
+  "format": 2,
+  "id": "soccer-4",
+  "topic": "soccer",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué me gusta el fútbol",
+  "goal_es": "Vas a poder decir por qué te gusta el fútbol, qué disfrutas más de un partido y cómo estás los días de partido, y preguntar por qué.",
+  "slots": [
+    {
+      "id": "quality",
+      "type": "choice",
+      "ask_es": "¿Cómo es el fútbol para ti?",
+      "options": [
+        {
+          "en": "exciting",
+          "es": "emocionante",
+          "say": "ik-SAI-ting"
+        },
+        {
+          "en": "fun",
+          "es": "entretenido",
+          "say": "fan"
+        },
+        {
+          "en": "beautiful",
+          "es": "hermoso",
+          "say": "BIU-ti-ful"
+        },
+        {
+          "en": "fast",
+          "es": "rápido",
+          "say": "fast"
+        },
+        {
+          "en": "intense",
+          "es": "intenso",
+          "say": "in-TENS"
+        }
+      ]
+    },
+    {
+      "id": "part",
+      "type": "choice",
+      "ask_es": "¿Qué disfrutas más de un partido?",
+      "options": [
+        {
+          "en": "the goals",
+          "es": "los goles",
+          "say": "de gouls"
+        },
+        {
+          "en": "the passes",
+          "es": "los pases",
+          "say": "de PA-sis"
+        },
+        {
+          "en": "the saves",
+          "es": "las atajadas",
+          "say": "de seivs"
+        },
+        {
+          "en": "the atmosphere",
+          "es": "el ambiente",
+          "say": "de AT-mos-fir"
+        },
+        {
+          "en": "the last minutes",
+          "es": "los últimos minutos",
+          "say": "de last MI-nits"
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "type": "choice",
+      "ask_es": "¿Qué otro equipo o selección te gusta?",
+      "options": [
+        {
+          "en": "Chile",
+          "es": "Chile",
+          "say": "CHI-li"
+        },
+        {
+          "en": "Colo-Colo",
+          "es": "Colo-Colo",
+          "say": "ko-lo-KO-lo"
+        },
+        {
+          "en": "Universidad de Chile",
+          "es": "Universidad de Chile",
+          "say": "u-ni-ver-si-DAD de CHI-li"
+        },
+        {
+          "en": "Real Madrid",
+          "es": "Real Madrid",
+          "say": "rei-AL ma-DRID"
+        },
+        {
+          "en": "Barcelona",
+          "es": "Barcelona",
+          "say": "bar-se-LOU-na"
+        },
+        {
+          "en": "Liverpool",
+          "es": "Liverpool",
+          "say": "LI-ver-pul"
+        },
+        {
+          "en": "Argentina",
+          "es": "Argentina",
+          "say": "ar-yen-TII-na"
+        },
+        {
+          "en": "Boca Juniors",
+          "es": "Boca Juniors",
+          "say": "BOU-ka YU-niors"
+        }
+      ],
+      "name_of": "team",
+      "other": true
+    },
+    {
+      "id": "feel",
+      "type": "choice",
+      "ask_es": "¿Cómo estás los días de partido?",
+      "options": [
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "nervous",
+          "es": "[nervioso/a]",
+          "say": "NER-vas"
+        },
+        {
+          "en": "excited",
+          "es": "[emocionado/a]",
+          "say": "ik-SAI-tid"
+        },
+        {
+          "en": "calm",
+          "es": "[tranquilo/a]",
+          "say": "kam"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I like soccer because it's {quality}.",
+      "es": "Me gusta el fútbol porque es {quality}.",
+      "say": "ai laik SA-ker bi-KOS its {quality}"
+    },
+    {
+      "id": "p2",
+      "en": "I like {part} very much.",
+      "es": "Disfruto mucho {part}.",
+      "say": "ai laik {part} VE-ri mach"
+    },
+    {
+      "id": "p3",
+      "en": "I like {second} too.",
+      "es": "También me gusta {second}.",
+      "say": "ai laik {second} tu"
+    },
+    {
+      "id": "p4",
+      "en": "I'm very {feel} on game days.",
+      "es": "Los días de partido estoy muy {feel}.",
+      "say": "aim VE-ri {feel} on gueim deis"
+    },
+    {
+      "id": "p5",
+      "en": "Why do you like soccer?",
+      "es": "¿Por qué te gusta el fútbol?",
+      "say": "uai du iu laik SA-ker"
+    }
+  ],
+  "words": [
+    {
+      "en": "because",
+      "es": "porque",
+      "say": "bi-KOS"
+    },
+    {
+      "en": "very much",
+      "es": "mucho",
+      "say": "VE-ri mach",
+      "note_es": "Va al final: I like the goals very much."
+    },
+    {
+      "en": "too",
+      "es": "también",
+      "say": "tu",
+      "note_es": "Va al final de la frase."
+    },
+    {
+      "en": "I'm",
+      "es": "yo soy, yo estoy",
+      "say": "aim",
+      "note_es": "Es la forma corta de I am."
+    },
+    {
+      "en": "on game days",
+      "es": "los días de partido",
+      "say": "on gueim deis"
+    },
+    {
+      "en": "Why",
+      "es": "por qué",
+      "say": "uai"
+    }
+  ],
+  "tip": {
+    "id": "because",
+    "title_es": "Because y después la razón completa",
+    "scene_es": "Te preguntan por qué te gusta el fútbol.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "it's"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "it's",
+        "is"
+      ]
+    },
+    "text_es": "Después de «because» va una frase completa: «it's», no solo «is».",
+    "why_es": "Because es «porque». En español decimos «porque es rápido» y no hace falta más. En inglés la razón es una frase completa y no puede faltar el it's: «because it's fast», «because it's fun». Decir «because is fun» es el error más común."
+  },
+  "hunt": [
+    {
+      "en": "because",
+      "es": "porque",
+      "say": "bi-KOS"
+    },
+    {
+      "en": "very much",
+      "es": "mucho",
+      "say": "VE-ri mach"
+    },
+    {
+      "en": "what a game",
+      "es": "¡qué partidazo!",
+      "say": "uat a gueim",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "because",
+      "options": [
+        "because",
+        "very",
+        "too"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "very",
+      "options": [
+        "very",
+        "because",
+        "why"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Why do you like soccer?",
+      "es": "¿Por qué te gusta el fútbol?",
+      "say": "uai du iu laik SA-ker",
+      "answer": "p1",
+      "keywords": [
+        "because"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you like in a game?",
+      "es": "¿Qué te gusta de un partido?",
+      "say": "uat du iu laik in a gueim",
+      "answer": "p2",
+      "keywords": [
+        "like",
+        "much"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Are you nervous on game days?",
+      "es": "¿Te pones [nervioso/a] los días de partido?",
+      "say": "ar iu NER-vas on gueim deis",
+      "answer": "p4",
+      "keywords": [
+        "game",
+        "days"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-1",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-2",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-3",
+      "phrase": "p1"
+    }
+  ]
+}

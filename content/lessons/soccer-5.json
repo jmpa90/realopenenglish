@@ -1,0 +1,332 @@
+{
+  "format": 2,
+  "id": "soccer-5",
+  "topic": "soccer",
+  "lesson": 5,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Con quién veo los partidos",
+  "goal_es": "Vas a poder hablar de la persona con la que ves los partidos: quién es, cómo es y cuál es su equipo.",
+  "slots": [
+    {
+      "id": "buddy",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien ves partidos?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Pedro",
+      "max": 15
+    },
+    {
+      "id": "relation",
+      "type": "choice",
+      "ask_es": "¿Quién es para ti?",
+      "options": [
+        {
+          "en": "friend",
+          "es": "amigo/a",
+          "say": "frend"
+        },
+        {
+          "en": "dad",
+          "es": "papá",
+          "say": "dad"
+        },
+        {
+          "en": "brother",
+          "es": "hermano",
+          "say": "BRA-der"
+        },
+        {
+          "en": "sister",
+          "es": "hermana",
+          "say": "SIS-ter"
+        },
+        {
+          "en": "son",
+          "es": "hijo",
+          "say": "san"
+        },
+        {
+          "en": "daughter",
+          "es": "hija",
+          "say": "DO-ter"
+        },
+        {
+          "en": "partner",
+          "es": "pareja",
+          "say": "PART-ner"
+        },
+        {
+          "en": "grandkid",
+          "es": "nieto/a",
+          "say": "GRAND-kid"
+        }
+      ]
+    },
+    {
+      "id": "buddyteam",
+      "type": "choice",
+      "ask_es": "¿Cuál es su equipo favorito?",
+      "options": [
+        {
+          "en": "Colo-Colo",
+          "es": "Colo-Colo",
+          "say": "ko-lo-KO-lo"
+        },
+        {
+          "en": "Universidad de Chile",
+          "es": "Universidad de Chile",
+          "say": "u-ni-ver-si-DAD de CHI-li"
+        },
+        {
+          "en": "Chile",
+          "es": "Chile",
+          "say": "CHI-li"
+        },
+        {
+          "en": "Real Madrid",
+          "es": "Real Madrid",
+          "say": "rei-AL ma-DRID"
+        },
+        {
+          "en": "Barcelona",
+          "es": "Barcelona",
+          "say": "bar-se-LOU-na"
+        },
+        {
+          "en": "Manchester City",
+          "es": "Manchester City",
+          "say": "MAN-ches-ter SI-ti"
+        },
+        {
+          "en": "Liverpool",
+          "es": "Liverpool",
+          "say": "LI-ver-pul"
+        },
+        {
+          "en": "Inter Miami",
+          "es": "Inter Miami",
+          "say": "IN-ter mai-A-mi"
+        }
+      ],
+      "name_of": "team",
+      "other": true
+    },
+    {
+      "id": "trait",
+      "type": "choice",
+      "ask_es": "¿Cómo es cuando ve un partido?",
+      "options": [
+        {
+          "en": "funny",
+          "es": "divertido/a",
+          "say": "FA-ni"
+        },
+        {
+          "en": "quiet",
+          "es": "callado/a",
+          "say": "KUAI-et"
+        },
+        {
+          "en": "nervous",
+          "es": "nervioso/a",
+          "say": "NER-vas"
+        },
+        {
+          "en": "loud",
+          "es": "ruidoso/a",
+          "say": "laud"
+        },
+        {
+          "en": "calm",
+          "es": "tranquilo/a",
+          "say": "kam"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I watch the games with {buddy}.",
+      "es": "Veo los partidos con {buddy}.",
+      "say": "ai uach de gueims uiz {buddy}"
+    },
+    {
+      "id": "p2",
+      "en": "{pron} my {relation}.",
+      "es": "{pron} es mi {relation}.",
+      "say": "{pron} mai {relation}"
+    },
+    {
+      "id": "p3",
+      "en": "{poss} favorite team is {buddyteam}.",
+      "es": "Su equipo favorito es {buddyteam}.",
+      "say": "{poss} FEI-vrit tiim is {buddyteam}"
+    },
+    {
+      "id": "p4",
+      "en": "{pron} very {trait}.",
+      "es": "{pron} es muy {trait}.",
+      "say": "{pron} VE-ri {trait}"
+    },
+    {
+      "id": "p5",
+      "en": "I want to see a game with {buddy}.",
+      "es": "Quiero ir a ver un partido con {buddy}.",
+      "say": "ai uant tu sii a gueim uiz {buddy}"
+    }
+  ],
+  "words": [
+    {
+      "en": "with",
+      "es": "con",
+      "say": "uiz"
+    },
+    {
+      "en": "He's",
+      "es": "él es, él está",
+      "say": "jiis",
+      "note_es": "Es la forma corta de He is."
+    },
+    {
+      "en": "She's",
+      "es": "ella es, ella está",
+      "say": "shiis",
+      "note_es": "Es la forma corta de She is."
+    },
+    {
+      "en": "His",
+      "es": "su (de él)",
+      "say": "jis"
+    },
+    {
+      "en": "Her",
+      "es": "su (de ella)",
+      "say": "jer"
+    },
+    {
+      "en": "a",
+      "es": "un, una",
+      "say": "a"
+    }
+  ],
+  "tip": {
+    "id": "he-she",
+    "title_es": "He's para él, She's para ella",
+    "scene_es": "Cuentas quién es la persona con la que ves los partidos.",
+    "phrases": [
+      "p2",
+      "p4"
+    ],
+    "focus": [
+      "{pron}"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "He's",
+        "She's"
+      ]
+    },
+    "text_es": "En inglés siempre se dice quién. Es «He's» para él y «She's» para ella.",
+    "why_es": "En español basta con decir «Es mi hermano». En inglés siempre se dice quién: «He's my brother» si es hombre, «She's my sister» si es mujer. La terminación 's es la forma corta de is, la misma palabra para «es» y para «está»."
+  },
+  "hunt": [
+    {
+      "en": "with",
+      "es": "con",
+      "say": "uiz"
+    },
+    {
+      "en": "favorite team",
+      "es": "equipo favorito",
+      "say": "FEI-vrit tiim"
+    },
+    {
+      "en": "come on",
+      "es": "¡vamos!",
+      "say": "kam on",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "with",
+      "options": [
+        "with",
+        "very",
+        "team"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Who do you watch the games with?",
+      "es": "¿Con quién ves los partidos?",
+      "say": "ju du iu uach de gueims uiz",
+      "answer": "p1",
+      "keywords": [
+        "with"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Who is {buddy}?",
+      "es": "¿Quién es {buddy}?",
+      "say": "ju is {buddy}",
+      "answer": "p2",
+      "keywords": [
+        "my"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What do you want to see?",
+      "es": "¿Qué quieres ir a ver?",
+      "say": "uat du iu uant tu sii",
+      "answer": "p5",
+      "keywords": [
+        "want",
+        "see"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-1",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "soccer-4",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-2",
+      "phrase": "p1"
+    }
+  ]
+}

@@ -147,6 +147,12 @@
       "note_es": "Fan se dice «fan», como en español."
     },
     {
+      "en": "And you?",
+      "es": "¿y tú?",
+      "say": "and iu",
+      "note_es": "Sirve para devolver la pregunta."
+    },
+    {
       "en": "Me too",
       "es": "yo también",
       "say": "mi tu",

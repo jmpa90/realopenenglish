@@ -1,0 +1,246 @@
+{
+  "format": 2,
+  "id": "soccer-10",
+  "topic": "soccer",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Viste el partido?",
+  "goal_es": "Vas a poder preguntarle a otra persona si vio el partido y si le gustó, y contar qué te gustó y qué no.",
+  "slots": [
+    {
+      "id": "lastwhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo fue?",
+      "options": [
+        {
+          "en": "yesterday",
+          "es": "ayer",
+          "say": "IES-ter-dei"
+        },
+        {
+          "en": "last night",
+          "es": "anoche",
+          "say": "last nait"
+        },
+        {
+          "en": "last week",
+          "es": "la semana pasada",
+          "say": "last uiik"
+        },
+        {
+          "en": "last weekend",
+          "es": "el fin de semana pasado",
+          "say": "last UIIK-end"
+        },
+        {
+          "en": "on Sunday",
+          "es": "el domingo",
+          "say": "on SAN-dei"
+        }
+      ]
+    },
+    {
+      "id": "disliked",
+      "type": "choice",
+      "ask_es": "¿Qué no te gustó?",
+      "options": [
+        {
+          "en": "the referee",
+          "es": "el árbitro",
+          "say": "de re-fe-RII"
+        },
+        {
+          "en": "the result",
+          "es": "el resultado",
+          "say": "de ri-SALT"
+        },
+        {
+          "en": "the first half",
+          "es": "el primer tiempo",
+          "say": "de ferst jaf"
+        },
+        {
+          "en": "the second half",
+          "es": "el segundo tiempo",
+          "say": "de SE-kond jaf"
+        },
+        {
+          "en": "the ending",
+          "es": "el final",
+          "say": "de EN-ding"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Did you watch the game?",
+      "es": "¿Viste el partido?",
+      "say": "did iu uach de gueim"
+    },
+    {
+      "id": "p2",
+      "en": "I watched it {lastwhen}.",
+      "es": "Lo vi {lastwhen}.",
+      "say": "ai uacht it {lastwhen}"
+    },
+    {
+      "id": "p3",
+      "en": "I liked it, but not {disliked}.",
+      "es": "Me gustó, pero no {disliked}.",
+      "say": "ai laikt it bat nat {disliked}"
+    },
+    {
+      "id": "p4",
+      "en": "Did you like the game?",
+      "es": "¿Te gustó el partido?",
+      "say": "did iu laik de gueim"
+    },
+    {
+      "id": "p5",
+      "en": "I didn't want to miss it.",
+      "es": "No me lo quería perder.",
+      "say": "ai DI-dent uant tu mis it"
+    }
+  ],
+  "words": [
+    {
+      "en": "Did you",
+      "es": "así empieza una pregunta sobre el pasado",
+      "say": "did iu",
+      "note_es": "Did no se traduce: avisa que preguntas por algo que ya pasó."
+    },
+    {
+      "en": "liked",
+      "es": "me gustó",
+      "say": "laikt",
+      "note_es": "Es el pasado de like."
+    },
+    {
+      "en": "but not",
+      "es": "pero no",
+      "say": "bat nat"
+    },
+    {
+      "en": "I didn't",
+      "es": "yo no… (algo que ya pasó)",
+      "say": "ai DI-dent",
+      "note_es": "Es el pasado de I don't. Después la acción va normal: want."
+    }
+  ],
+  "tip": {
+    "id": "did-question",
+    "title_es": "La pregunta del pasado empieza con Did",
+    "scene_es": "Le preguntas a alguien por el partido de ayer.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "Did"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "Para preguntar por algo que ya pasó, la pregunta empieza con «Did». La acción queda igual: «watch».",
+    "why_es": "Para preguntar por el presente se empieza con Do: «Do you watch the games?». Para el pasado, Do cambia a Did y la acción no cambia: «Did you watch the game?». No se dice «Did you watched»: el pasado ya lo marca Did."
+  },
+  "hunt": [
+    {
+      "en": "I didn't",
+      "es": "yo no (algo que ya pasó)",
+      "say": "ai DI-dent"
+    },
+    {
+      "en": "the referee",
+      "es": "el árbitro",
+      "say": "de re-fe-RII"
+    },
+    {
+      "en": "clean sheet",
+      "es": "arco en cero",
+      "say": "kliin shiit",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "but",
+      "options": [
+        "but",
+        "did",
+        "miss"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Did you watch the game?",
+      "es": "¿Viste el partido?",
+      "say": "did iu uach de gueim",
+      "answer": "p2",
+      "keywords": [
+        "watched"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Did you like the game?",
+      "es": "¿Te gustó el partido?",
+      "say": "did iu laik de gueim",
+      "answer": "p3",
+      "keywords": [
+        "liked"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Why did you watch it?",
+      "es": "¿Por qué lo viste?",
+      "say": "uai did iu uach it",
+      "answer": "p5",
+      "keywords": [
+        "didn't",
+        "miss"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-9",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-8",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-7",
+      "phrase": "p1"
+    }
+  ]
+}
