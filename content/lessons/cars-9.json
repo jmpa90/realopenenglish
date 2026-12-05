@@ -1,0 +1,54 @@
+{
+  "format": 2,
+  "id": "cars-9",
+  "topic": "cars",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que vi de autos",
+  "goal_es": "Vas a poder contar qué viste hace poco sobre autos o motos, que aprendiste mucho, con quién lo comentaste y por qué te gustó.",
+  "slots": [
+    {"id": "watched", "type": "choice", "ask_es": "¿Qué viste hace poco sobre autos o motos?", "options": [{"en": "a race", "es": "una carrera", "say": "a reis"}, {"en": "a car video", "es": "un video de autos", "say": "a kar VI-di-ou"}, {"en": "a car review", "es": "una reseña de un auto", "say": "a kar ri-VIU"}, {"en": "a car movie", "es": "una película de autos", "say": "a kar MU-vi"}, {"en": "a motorcycle video", "es": "un video de motos", "say": "a MOU-ter-sai-kol VI-di-ou"}]},
+    {"id": "buddy", "name_of": "person", "type": "name", "max": 15, "ask_es": "¿Cómo se llama alguien con quien hablas de autos o motos?", "placeholder_es": "Solo su nombre, por ejemplo: Luis"},
+    {"id": "vq", "type": "choice", "ask_es": "¿Cómo era eso que viste?", "options": [{"en": "interesting", "es": "interesante", "say": "IN-tres-ting"}, {"en": "exciting", "es": "emocionante", "say": "ik-SAI-ting"}, {"en": "different", "es": "diferente", "say": "DI-frent"}, {"en": "short", "es": "breve", "say": "short"}, {"en": "great", "es": "excelente", "say": "greit"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I watched {watched}.", "es": "Vi {watched}.", "say": "ai uacht {watched}"},
+    {"id": "p2", "en": "I learned a lot.", "es": "Aprendí mucho.", "say": "ai lernd a lat"},
+    {"id": "p3", "en": "I talked about it with {buddy}.", "es": "Lo comenté con {buddy}.", "say": "ai tokt a-BAUT it uiz {buddy}"},
+    {"id": "p4", "en": "I liked it because it was {vq}.", "es": "Me gustó porque era {vq}.", "say": "ai laikt it bi-KOS it uas {vq}"},
+    {"id": "p5", "en": "We always talk about cars.", "es": "Siempre hablamos de autos.", "say": "ui OL-ueis tok a-BAUT kars"}
+  ],
+  "words": [
+    {"en": "I watched", "es": "vi", "say": "ai uacht", "note_es": "Es el pasado de I watch: «veo» algo en una pantalla."},
+    {"en": "I learned", "es": "aprendí", "say": "ai lernd"},
+    {"en": "I talked", "es": "hablé", "say": "ai tokt", "note_es": "Es el pasado de I talk."},
+    {"en": "I liked", "es": "me gustó", "say": "ai laikt", "note_es": "Es el pasado de I like."},
+    {"en": "We", "es": "nosotros, nosotras", "say": "ui", "note_es": "La acción no cambia: I talk, we talk."},
+    {"en": "always", "es": "siempre", "say": "OL-ueis", "note_es": "Va antes de la acción: we always talk."}
+  ],
+  "tip": {"id": "past-ed", "title_es": "El pasado termina en ed", "scene_es": "Cuentas qué viste hace poco.", "phrases": ["p1", "p2"], "focus": ["watched", "learned"], "show": {"kind": "missing", "options": ["watched", "watch"]}, "text_es": "«I watch» es «veo». Para contar lo que ya pasó se agrega «ed»: «I watched», vi.", "why_es": "Muchas acciones forman el pasado igual: se les agrega ed. Watch, watched; learn, learned; talk, talked; like, liked. Es la misma forma para todas las personas."},
+  "hunt": [
+    {"en": "watched", "es": "vi, vio, vimos (pasado de watch)", "say": "uacht"},
+    {"en": "learned", "es": "aprendí, aprendió (pasado de learn)", "say": "lernd"},
+    {"en": "start your engines", "es": "enciendan sus motores", "say": "start ior EN-yins", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "learned", "options": ["learned", "talked", "always"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "We", "options": ["We", "I", "It"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did you watch?", "es": "¿Qué viste?", "say": "uat did iu uach", "answer": "p1", "keywords": ["watched"]},
+    {"id": "q2", "en": "Did you learn a lot?", "es": "¿Aprendiste mucho?", "say": "did iu lern a lat", "answer": "p2", "keywords": ["learned", "lot"]},
+    {"id": "q3", "en": "Who did you talk to?", "es": "¿Con quién hablaste?", "say": "ju did iu tok tu", "answer": "p3", "keywords": ["talked", "with"]}
+  ],
+  "review": [
+    {"lesson": "cars-8", "phrase": "p1"},
+    {"lesson": "cars-8", "phrase": "p3"},
+    {"lesson": "cars-5", "phrase": "p1"}
+  ]
+}

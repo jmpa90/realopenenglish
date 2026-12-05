@@ -75,7 +75,7 @@
       "keywords": ["jardin", "jardines", "jardiner*", "planta*", "huerto*", "huerta*", "flor", "flores", "rosas", "suculenta*", "cactus", "arbol*", "regar", "riego", "sembrar", "siembra", "cosecha*", "tomates", "maceta*", "macetero*", "compost*", "invernadero", "parcela", "campo", "cesped", "pasto", "podar", "poda", "bonsai", "orquidea*"]
     },
     {
-      "id": "cars", "kind": "hobby", "name_es": "Autos y motos", "emoji": "🚗", "sessions": 3,
+      "id": "cars", "kind": "hobby", "name_es": "Autos y motos", "emoji": "🚗", "sessions": 12,
       "search_en": ["car review", "car restoration"],
       "keywords": ["auto", "autos", "automovil*", "moto", "motos", "motocicleta*", "mecanic*", "motor*", "tuerca*", "tuning", "rally", "motogp", "moto gp", "nascar", "camioneta*", "4x4", "jeep", "toyota", "karting", "kart", "drift*", "carrocer*", "motoquer*", "fierrero*"],
       "broad": ["mecanic*"]

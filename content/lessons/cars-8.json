@@ -1,0 +1,54 @@
+{
+  "format": 2,
+  "id": "cars-8",
+  "topic": "cars",
+  "lesson": 8,
+  "kind": "lesson",
+  "agree": "spotted",
+  "level": "a0",
+  "title_es": "Un auto que me llamó la atención",
+  "goal_es": "Vas a poder contar cómo era un auto o una moto que te llamó la atención, de qué color era, dónde estabas y cuándo fue.",
+  "slots": [
+    {"id": "spotted", "type": "choice", "ask_es": "Piensa en un auto o moto que te llamó la atención. ¿Qué era?", "options": [{"en": "car", "es": "un auto", "say": "kar", "g": "m"}, {"en": "motorcycle", "es": "una moto", "say": "MOU-ter-sai-kol", "g": "f"}, {"en": "truck", "es": "una camioneta", "say": "trak", "g": "f"}, {"en": "classic car", "es": "un auto clásico", "say": "KLA-sik kar", "g": "m"}, {"en": "sports car", "es": "un auto deportivo", "say": "sports kar", "g": "m"}]},
+    {"id": "color", "type": "choice", "ask_es": "¿De qué color era?", "options": [{"en": "red", "es": "rojo/a", "say": "red"}, {"en": "black", "es": "negro/a", "say": "blak"}, {"en": "white", "es": "blanco/a", "say": "uait"}, {"en": "blue", "es": "azul", "say": "blu"}, {"en": "gray", "es": "gris", "say": "grei"}, {"en": "green", "es": "verde", "say": "griin"}, {"en": "yellow", "es": "amarillo/a", "say": "IE-lou"}, {"en": "silver", "es": "plateado/a", "say": "SIL-ver"}]},
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde estabas cuando lo viste?", "options": [{"en": "on the street", "es": "en la calle", "say": "on de striit"}, {"en": "at home", "es": "en la casa", "say": "at joum"}, {"en": "at work", "es": "en el trabajo", "say": "at uerk"}, {"en": "at a race", "es": "en una carrera", "say": "at a reis"}, {"en": "on the highway", "es": "en la carretera", "say": "on de JAI-uei"}]},
+    {"id": "seenwhen", "type": "choice", "ask_es": "¿Cuándo fue?", "options": [{"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"}, {"en": "last week", "es": "la semana pasada", "say": "last uiik"}, {"en": "last month", "es": "el mes pasado", "say": "last manz"}, {"en": "last year", "es": "el año pasado", "say": "last yir"}, {"en": "years ago", "es": "hace años", "say": "yirs a-GOU"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "It was a beautiful {spotted}.", "es": "Era {spotted} muy lindo/a.", "say": "it uas a BIU-ti-ful {spotted}"},
+    {"id": "p2", "en": "It was {color}.", "es": "Era {color}.", "say": "it uas {color}"},
+    {"id": "p3", "en": "I was {where}.", "es": "Yo estaba {where}.", "say": "ai uas {where}"},
+    {"id": "p4", "en": "It was {seenwhen}.", "es": "Fue {seenwhen}.", "say": "it uas {seenwhen}"},
+    {"id": "p5", "en": "Was it expensive?", "es": "¿Era caro/a?", "say": "uas it ik-SPEN-siv"}
+  ],
+  "words": [
+    {"en": "It was", "es": "era, fue, estuvo", "say": "it uas"},
+    {"en": "beautiful", "es": "lindo, linda, hermoso, hermosa", "say": "BIU-ti-ful"},
+    {"en": "I was", "es": "estaba, estuve", "say": "ai uas"},
+    {"en": "Was", "es": "¿era…?, ¿estuvo…?", "say": "uas", "note_es": "En una pregunta, Was va primero."}
+  ],
+  "tip": {"id": "was", "title_es": "Was: así se cuenta cómo era", "scene_es": "Cuentas cómo era ese auto o esa moto.", "phrases": ["p1", "p3"], "focus": ["was"], "show": {"kind": "missing", "options": ["was", "is"]}, "text_es": "Para contar lo que ya pasó, «is» cambia a «was».", "why_es": "«It's a beautiful car» es ahora. «It was a beautiful car» es algo que ya pasó. Con I pasa lo mismo: «I'm at home» es ahora, «I was at home» fue antes."},
+  "hunt": [
+    {"en": "It was", "es": "era, fue, estuvo", "say": "it uas"},
+    {"en": "beautiful", "es": "lindo, hermoso", "say": "BIU-ti-ful"},
+    {"en": "what a beauty", "es": "qué belleza", "say": "uat a BIU-ti", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "was", "options": ["was", "beautiful", "it"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What was it?", "es": "¿Qué era?", "say": "uat uas it", "answer": "p1", "keywords": ["beautiful"]},
+    {"id": "q2", "en": "What color was it?", "es": "¿De qué color era?", "say": "uat KA-ler uas it", "answer": "p2", "keywords": ["was"]},
+    {"id": "q3", "en": "Where were you?", "es": "¿Dónde estabas?", "say": "uer uer iu", "answer": "p3", "keywords": ["was"]}
+  ],
+  "review": [
+    {"lesson": "cars-7", "phrase": "p1"},
+    {"lesson": "cars-5", "phrase": "p1"},
+    {"lesson": "cars-4", "phrase": "p2"}
+  ]
+}
