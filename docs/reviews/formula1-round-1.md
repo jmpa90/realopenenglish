@@ -48,6 +48,18 @@ Chilean, third person is only about the person named in `formula1-5`, and nothin
 - **Weeks 1 to 4** (sessions 1 to 19) carry no sound notice, no note on how a word is said and no "say it right"
   framing. There is no `sound` in the whole topic (owner list, 4).
 
+## The writer's notes, judged
+
+- **Words above the level** (`race`, `races`, `lap`, recorded in the two lexicon files): the reasons hold; a Formula 1
+  fan says them in every class.
+- **Chilean words** (note 5): agreed, all of them. «el safety car» and «el sprint» in English, as broadcasts say them.
+- **21 p5 *We love the races.*** (note 7): kept; 5 already says the person is *a big fan*.
+- **39 p3, no "nothing" option** (note 8): kept; *went to bed* and *was very happy* are true of almost anyone.
+- **41 p5 *I feel {…} after a long race*** in place of a *My … hurts* line (note 9), and **51 p3 with *less than
+  before*** (note 10): agreed; nobody claims a pain, and who cares less now has an answer.
+- **The same named person in 21, 23, 31 and 39** (note 11): the plan's design, as in `family`.
+- Notes 1 (no unit 3), 2 (grandkids), 4 (facts that date) and 6 (the hours of 17) are answered in the lists here.
+
 ## Left as they are (7)
 
 1. **17, the hours and the car numbers.** The eight hours do not cover every race (no five, no twelve) and the eight
