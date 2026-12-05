@@ -18,8 +18,9 @@ taps to come back), the daily log, milestones and the learner's own progress.
   the API locally with a simulated Google; `node tests/live_check.js <address>` walks the learner's path in Chromium at phone size (CI: Chromium, WebKit and Firefox as phones, a tablet and a desktop, with axe-core's accessibility rules on every screen, `docs/architecture.md`; `npm ci` in `tests/` installs both), against that
   server or the published site (one file per section in `tests/live/sections/`).
 - `tools/validate_content.py`, `tools/content_check/`: the content validator. It reads third-party data kept in
-  `tools/content_check/data/` (CMUdict, Copyright (C) 1993-2015 Carnegie Mellon University, BSD-style; licence and
-  sources there).
+  `tools/content_check/data/` (CMUdict, Copyright (C) 1993-2015 Carnegie Mellon University, BSD-style; and The
+  CEFR-J Wordlist Version 1.5, compiled by Yukio Tono, Tokyo University of Foreign Studies, retrieved from
+  http://www.cefr-j.org/download.html; licences, terms and sources there).
 - `backend/app.py`: login (Google) and profile API, a single Lambda. Tests: `cd backend && python3 -m unittest test_app`.
 - `infra/site.yaml`, `infra/deploy.sh`: S3 + CloudFront + Lambda + DynamoDB, deployed with one command.
 - `docs/google-login.md`: how to turn on Google sign-in.

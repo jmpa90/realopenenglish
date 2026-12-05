@@ -48,10 +48,10 @@ algorithms), `context`, `checkpoint`, `generated`, `topic`, `output`, `cli`, and
 - `units/unitNN.py`: one per unit of the course, `registry.unit(...)` for its grammar rows and `@needs` for what
   its sessions must contain. Adding unit N is adding `unitNN.py`; `WRITTEN_UNTIL` follows.
 - `lesson/<family>.py`: one per rule family of a lesson file (`gender`, `slots`, `phrases`, `sessions`, `words`,
-  `tip_sound`, `hunt`, `exercises`, `dialogue`, `review`, `generated_topic`), each a `@lesson_rule(order)`
+  `tip_sound`, `hunt`, `exercises`, `dialogue`, `review`, `generated_topic`, `level`), each a `@lesson_rule(order)`
   function on the shared `LessonState` (`lesson/state.py`), run in order by `check_lesson`.
 
-**Rules that warn** (`Report.warn`, printed as `WARNING`, never a failure) read vendored data in
+**Rules that read vendored data** (most only warn: `Report.warn`, printed as `WARNING`, never a failure) use
 `tools/content_check/data/` (sources, pinned commits and licences in its `README.md`; `build.py` rebuilds it;
 the worker does not pack it and the rules are then silent):
 
@@ -59,6 +59,12 @@ the worker does not pack it and the rules are then silent):
   [CMUdict](https://github.com/cmusphinx/cmudict) (BSD-style, Carnegie Mellon University; 131 kB): the stressed
   syllable, the class of each vowel by the table of spec 3.3, the number of syllables. A respelling kept against
   the dictionary is a pair in its `ACCEPTED` list, with the reason.
+- `lesson/level.py` (a `@lesson_rule`): each new word of a lesson (`words`) against the
+  [CEFR-J Wordlist](https://github.com/openlanguageprofiles/olp-en-cefrj) 1.5 (compiled by Yukio Tono, Tokyo
+  University of Foreign Studies; free to use with citation; 78 kB as word and level). Ceiling: A2 in units 1 to 8,
+  B1 in units 9 to 12 (one level above the plan's target). Above it: a warning in units 1 to 3, an **error from
+  unit 4**, unless the author's `content/lexicon/` file records the word under `above_level` with a reason. Words
+  not in the list are counted, not judged. `forms.py` maps a regular form to its headword.
 
 Its tests: `tools/test_validate_content.py` and, for the rules that read data, `tools/test_content_data.py`. The lesson generator (`backend/generator/checks.py`) runs it on a
 scratch copy, and `tools/build_worker.py` packs the package into the worker.

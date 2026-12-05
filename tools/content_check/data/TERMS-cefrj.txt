@@ -1,0 +1,17 @@
+The CEFR-J Wordlist
+
+Citation:
+  The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies.
+  Retrieved from http://www.cefr-j.org/download.html on 1/20/2020 by Open Language Profiles
+  (https://github.com/openlanguageprofiles/olp-en-cefrj), and from that repository, commit
+  d4e45b75b38f27b30dfc5c44d8c571aec7e7092f, on 5 December 2026.
+
+Terms of use, as stated by Open Language Profiles in the README of that repository:
+  "CEFR-J vocabulary and grammar profile datasets can be used for research and commercial purposes with no
+  charge, provided that you cite the dataset properly. The copyright belongs to Tono Laboratory at TUFS (Tokyo
+  University of Foreign Studies). Neither CEFR-J nor Open Language Profiles is responsible or liable for any
+  inaccuracies in the dataset or any damage resulting from using the dataset."
+
+What is kept here: cefrj-wordlist.tsv, the headwords of cefrj-vocabulary-profile-1.5.csv with one level each
+(A1 to B2): the lowest level of the word across its parts of speech, one line per spelling. The other columns
+are not kept. The Octanove C1/C2 profile of the same repository (CC BY-SA 4.0) is not used.

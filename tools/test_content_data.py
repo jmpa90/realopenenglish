@@ -1,10 +1,14 @@
 """Tests for the validator's rules that read vendored data (tools/content_check/data/): the respellings against
-CMUdict (pronounce.py). These rules warn; none of them fails a run.
+CMUdict (pronounce.py, warnings) and the level of new words against the CEFR-J Wordlist (lesson/level.py, warnings
+in units 1 to 3, errors from unit 4).
 
 Run: python3 -m unittest tools/test_content_data.py   (from the repository root)
 """
 import io
+import json
+import shutil
 import sys
+import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -12,7 +16,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from content_check import pronounce  # noqa: E402
+from content_check import paths  # noqa: E402
 from content_check.cli import main  # noqa: E402
+from content_check.lesson import level  # noqa: E402
 from content_check.report import Report  # noqa: E402
 
 
@@ -92,6 +98,85 @@ class Respellings(unittest.TestCase):
         with redirect_stdout(out):
             self.assertEqual(main([]), 0)
         self.assertRegex(out.getvalue(), r"respellings: \d{4} checked against CMUdict, \d+ flagged, \d+ not in it")
+
+
+class State:
+    """What rule_level reads of a lesson's state."""
+    def __init__(self, n, words):
+        self.rep, self.n, self.where, self.lesson = Report(), n, f"content/lessons/x-{n}.json", {"words": [{"en": w} for w in words]}
+        self.ctx = type("Ctx", (), {})()
+
+
+class WordLevel(unittest.TestCase):
+    def test_the_list_is_there_with_its_citation(self):
+        known = level.levels()
+        self.assertGreater(len(known), 6500)
+        self.assertEqual((known["cat"], known["adopt"], known["data"]), ("A1", "B1", "B2"))
+        readme = (ROOT / "tools/content_check/data/README.md").read_text(encoding="utf-8")
+        self.assertIn("The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies", readme)
+
+    def test_level_of_a_word_as_written(self):
+        for word, want in (("cat", "A1"), ("Cats", "A1"), ("I'm", "A1"), ("don't", "A1"), ("studies", "A1"),
+                           ("making", "A1"), ("running", "A1"), ("adopted", "B1"), ("cat-dog", "A1"), ("hard-working", "B1"),
+                           ("do.", "A1"), ("ferrari", None), ("beekeeper", None)):
+            self.assertEqual(level.level_of(word), want, word)
+
+    def test_ceiling_follows_the_course_plan(self):
+        self.assertEqual([level.ceiling(u) for u in (1, 3, 4, 8, 9, 12)], ["A2", "A2", "A2", "A2", "B1", "B1"])
+
+    def test_warning_until_unit_3_error_from_unit_4(self):
+        for n, unit in ((1, 1), (12, 2), (16, 3)):
+            st = State(n, ["favorite team", "adopt"])
+            level.rule_level(st)
+            self.assertEqual(st.rep.errors, [], n)
+            self.assertEqual(len(st.rep.warnings), 1, n)
+            self.assertIn(f"x-{n}.json: words[1]: 'adopt' is B1 in the CEFR-J Wordlist and unit {unit} teaches new words up to A2", st.rep.warnings[0])
+        st = State(17, ["favorite team", "adopt", "data"])
+        level.rule_level(st)
+        self.assertEqual(st.rep.warnings, [])
+        self.assertEqual(len(st.rep.errors), 2)
+        self.assertIn("words[1]: 'adopt' is B1", st.rep.errors[0])
+        self.assertIn('"above_level"', st.rep.errors[0])
+        self.assertEqual(st.ctx.level_stats, {"checked": 4, "unknown": 0, "flagged": 2, "allowed": 0})
+
+    def test_unit_9_takes_b1_and_no_unit_takes_b2(self):
+        st = State(37, ["adopt", "data"])
+        level.rule_level(st)
+        self.assertEqual(len(st.rep.errors), 1)
+        self.assertIn("'data' is B2", st.rep.errors[0])
+
+    def test_names_and_the_words_of_the_spine_are_not_judged(self):
+        st = State(17, ["Ferrari", "beekeeper", "sometimes", "he's"])
+        level.rule_level(st)
+        self.assertEqual((st.rep.errors, st.rep.warnings), ([], []))
+        self.assertEqual(st.ctx.level_stats["unknown"], 2)
+
+    def test_a_recorded_reason_allows_a_word(self):
+        tmp = Path(tempfile.mkdtemp())
+        root, content = paths.ROOT, paths.CONTENT
+        try:
+            (tmp / "content/lexicon").mkdir(parents=True)
+            (tmp / "content/lexicon/u04-pets.json").write_text(json.dumps(
+                {"format": 2, "words": {}, "above_level": {"vet": "the animal's doctor: the topic's own word", "Data": "no"}}), encoding="utf-8")
+            paths.ROOT, paths.CONTENT = tmp, tmp / "content"
+            st = State(17, ["the vet", "adopt"])
+            level.rule_level(st)
+            self.assertEqual(len(st.rep.errors), 1)
+            self.assertIn("'adopt'", st.rep.errors[0])
+            self.assertEqual(st.ctx.level_stats["allowed"], 1)
+            rep = Report()
+            level.check_allowances(rep)       # a reason is a few words
+            self.assertEqual(len(rep.errors), 1)
+            self.assertIn("content/lexicon/u04-pets.json: above_level: 'data' must be one lower-case word with its reason", rep.errors[0])
+        finally:
+            paths.ROOT, paths.CONTENT = root, content
+            shutil.rmtree(tmp)
+
+    def test_the_real_content_says_how_many_it_checked(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(main([]), 0)
+        self.assertRegex(out.getvalue(), r"new words: \d{3,} with a CEFR-J level, \d+ above their unit's, \d+ allowed with a reason, \d+ not in the list")
 
 
 if __name__ == "__main__":

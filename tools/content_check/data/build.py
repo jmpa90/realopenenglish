@@ -6,6 +6,9 @@
                           headword of the CEFR-J Wordlist with its regular forms (plays, played, playing...).
                           One line per word: word<TAB>pronunciation|pronunciation, phones separated by spaces.
 
+  cefrj-wordlist.tsv      The CEFR-J Wordlist 1.5 as word<TAB>level (A1 to B2), the lowest level of the word across
+                          its parts of speech and spellings.
+
 Run it again when a lesson uses a word the check reports as unknown and the word is ordinary English. The
 licences are in this folder (README.md); the full files are never committed.
 """
@@ -21,6 +24,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent
+sys.path.insert(0, str(HERE.parent.parent))
+from content_check.forms import lemmas  # noqa: E402
 CMUDICT = ("https://raw.githubusercontent.com/cmusphinx/cmudict/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
            "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22")
 CEFRJ = ("https://raw.githubusercontent.com/openlanguageprofiles/olp-en-cefrj/d4e45b75b38f27b30dfc5c44d8c571aec7e7092f/"
@@ -48,22 +53,6 @@ def cefrj_rows(text):
     return rows
 
 
-def lemmas(word):
-    """The words a regular form may come from: "studies" -> study, "making" -> make, "running" -> run."""
-    out = {word}
-    for suffix in ("'s", "n't", "s", "es", "ed", "d", "ing", "er", "est", "ly", "ies", "ied", "ier", "iest"):
-        if word.endswith(suffix) and len(word) > len(suffix) + 1:
-            stem = word[: -len(suffix)]
-            out.add(stem)
-            if suffix.startswith("i"):
-                out.add(stem + "y")
-            if suffix in ("ed", "ing", "er", "est", "es"):
-                out.add(stem + "e")
-                if len(stem) > 2 and stem[-1] == stem[-2]:
-                    out.add(stem[:-1])
-    return out
-
-
 def content_words():
     words = set()
     for path in [ROOT / "content" / "say-lexicon.json", *sorted((ROOT / "content" / "lexicon").glob("*.json"))]:
@@ -84,13 +73,26 @@ def content_words():
     return {w.replace("’", "'") for w in words}
 
 
+LEVELS = ["A1", "A2", "B1", "B2"]
+
+
 def main(cache=None):
-    base = {w for w, _, _ in cefrj_rows(fetch(CEFRJ, cache))} | content_words()
+    rows = cefrj_rows(fetch(CEFRJ, cache))
+    # The level of a word is its lowest level across parts of speech and spellings: the rule asks "is some use of
+    # this word taught by this level", and the lessons carry no part of speech.
+    level = {}
+    for w, _, lv in rows:
+        if lv in LEVELS and (w not in level or LEVELS.index(lv) < LEVELS.index(level[w])):
+            level[w] = lv
+    out = HERE / "cefrj-wordlist.tsv"
+    out.write_text("".join(f"{w}\t{lv}\n" for w, lv in sorted(level.items())), encoding="utf-8")
+    print(f"{out.name}: {len(level)} words, {out.stat().st_size} bytes")
+    base = set(level) | content_words()
     entries = {}
     for line in fetch(CMUDICT, cache).splitlines():
         parts = line.split(" #")[0].split()
         word = parts[0].split("(")[0]
-        if lemmas(word) & base:
+        if base.intersection(lemmas(word)):
             entries.setdefault(word, []).append(" ".join(parts[1:]))
     body = "".join(f"{w}\t{'|'.join(v)}\n" for w, v in sorted(entries.items())).encode("utf-8")
     out = HERE / "cmudict-subset.txt.gz"
