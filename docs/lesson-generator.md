@@ -259,3 +259,12 @@ email to a learner must BCC the owner.
 What only a real key can verify: that the prompts give lessons that pass the validator without many repairs, the
 real token counts and cost, refusals and fallbacks as the API sends them, and the end-to-end path from a learner's
 report to the email.
+
+**The one live run (5 Dec 2026, «marketing digital», site at 79e6b83).** A fresh iPhone 13 (WebKit) context typed
+"marketing digital" on the published site. The topics screen said «Marketing digital» → lo vemos en 🗂️ Oficina y
+administración; one `POST /api/interest` (`{"text": "Marketing digital", "near": "office"}`) was answered `queued`;
+home showed "Estamos preparando tus clases de «Marketing digital»…" next to the office class. The screening passed
+(the status carries `name_es: "Marketing digital"`), but the job ended `failed` within 40 minutes and nothing was
+published; home then says "Algo falló…" with the office topic. The reason and the cost are on `gen#…` in DynamoDB and
+in the worker's logs (not read: no AWS access from that session); the cost is at most `TOPIC_BUDGET_USD` (8). The
+request starts again when a learner reports it more than an hour later (`RETRY_AFTER`), which costs again.
