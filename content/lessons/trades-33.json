@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "trades-33",
+  "topic": "trades",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Pedir en el trabajo",
+  "goal_es": "Vas a poder pedir que te pasen una herramienta, decir qué necesitas, dar las gracias, preguntar dónde está un lugar y avisar de un peligro.",
+  "slots": [
+    {"id": "passme", "type": "choice", "ask_es": "¿Qué herramienta pides que te pasen?", "options": [
+      {"en": "the hammer", "es": "el martillo", "say": "de JA-mer"},
+      {"en": "the drill", "es": "el taladro", "say": "de dril"},
+      {"en": "the pliers", "es": "el alicate", "say": "de PLAI-ers"},
+      {"en": "the tape measure", "es": "la huincha", "say": "de teip ME-yer"},
+      {"en": "the wrench", "es": "la llave de tuercas", "say": "de rench"},
+      {"en": "the gloves", "es": "los guantes", "say": "de glavs"}
+    ]},
+    {"id": "gimme", "type": "choice", "ask_es": "¿Qué pides seguido en el trabajo?", "options": [
+      {"en": "help", "es": "ayuda", "say": "jelp"},
+      {"en": "a ladder", "es": "una escalera", "say": "a LA-der"},
+      {"en": "the keys", "es": "las llaves", "say": "de kiis"},
+      {"en": "a minute", "es": "un minuto", "say": "a MI-nit"},
+      {"en": "more time", "es": "más tiempo", "say": "mor taim"},
+      {"en": "some water", "es": "un poco de agua", "say": "sam UO-ter"}
+    ]},
+    {"id": "whereis", "type": "choice", "ask_es": "¿Por qué lugar preguntas cuando llegas a un trabajo?", "options": [
+      {"en": "the bathroom", "es": "el baño", "say": "de BAZ-rum"},
+      {"en": "the exit", "es": "la salida", "say": "de EK-sit"},
+      {"en": "the office", "es": "la oficina", "say": "de O-fis"},
+      {"en": "the warehouse", "es": "la bodega", "say": "de UER-jaus"},
+      {"en": "the parking lot", "es": "el estacionamiento", "say": "de PAR-king lat"},
+      {"en": "the water valve", "es": "la llave de paso", "say": "de UO-ter valv"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Can you pass me {passme}, please?", "es": "¿Me pasas {passme}, por favor?", "say": "kan iu pas mi {passme} pliis", "reply": {"en": "Here you are.", "es": "Aquí tienes.", "say": "jir iu ar"}},
+    {"id": "p2", "en": "I need {gimme}, please.", "es": "Necesito {gimme}, por favor.", "say": "ai niid {gimme} pliis"},
+    {"id": "p3", "en": "Thank you. You're very kind.", "es": "Gracias. Eres muy amable.", "say": "zank iu iur VE-ri kaind"},
+    {"id": "p4", "en": "Excuse me, where is {whereis}?", "es": "Perdón, ¿dónde está {whereis}?", "say": "ik-SKIUS mi uer is {whereis}", "reply": {"en": "It's on the left.", "es": "Está a la izquierda.", "say": "its on de left"}},
+    {"id": "p5", "en": "Please be careful. It's dangerous.", "es": "Ten cuidado, por favor. Es peligroso.", "say": "pliis bi KER-ful its DEIN-ye-ras"}
+  ],
+  "words": [
+    {"en": "pass", "es": "pasar", "say": "pas"},
+    {"en": "Excuse me", "es": "perdón, disculpa", "say": "ik-SKIUS mi", "note_es": "Se dice para llamar la atención de alguien antes de preguntar."},
+    {"en": "Thank you", "es": "gracias", "say": "zank iu"},
+    {"en": "You're", "es": "eres, estás", "say": "iur", "note_es": "Es la forma corta de You are."},
+    {"en": "kind", "es": "amable", "say": "kaind"},
+    {"en": "dangerous", "es": "peligroso", "say": "DEIN-ye-ras"}
+  ],
+  "tip": {
+    "id": "can-you",
+    "title_es": "Para pedir un favor, Can you",
+    "scene_es": "Necesitas que alguien te pase una herramienta.",
+    "phrases": ["p1"],
+    "focus": ["Can you"],
+    "show": {"kind": "missing", "options": ["Can you", "You can"]},
+    "text_es": "Para pedir un favor, la pregunta empieza con «Can you». Al final, «please».",
+    "why_es": "«You can pass me the hammer» es «puedes pasarme el martillo». Para pedirlo, can va primero: «Can you pass me the hammer, please?». Con please al final suena amable."
+  },
+  "hunt": [
+    {"en": "please", "es": "por favor", "say": "pliis"},
+    {"en": "thank you", "es": "gracias", "say": "zank iu"},
+    {"en": "here you are", "es": "aquí tienes", "say": "jir iu ar", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "kind", "options": ["kind", "need", "pass"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Can I help you?", "es": "¿Te puedo ayudar?", "say": "kan ai jelp iu", "answer": "p2", "keywords": ["need"]},
+    {"id": "q2", "en": "Is that OK?", "es": "¿Está bien así?", "say": "is dat ou-KEI", "answer": "p3", "keywords": ["thank"]},
+    {"id": "q3", "en": "Can I come in?", "es": "¿Puedo pasar?", "say": "kan ai kam in", "answer": "p5", "keywords": ["careful"]}
+  ],
+  "review": [
+    {"lesson": "trades-29", "phrase": "p2"},
+    {"lesson": "trades-15", "phrase": "p1"}
+  ]
+}
