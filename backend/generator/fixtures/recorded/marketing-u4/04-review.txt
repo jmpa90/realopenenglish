@@ -1,0 +1,16 @@
+```json
+{
+ "decision": "approved",
+ "reason_es": "",
+ "issues": [],
+ "lexicon": [],
+ "lessons": [],
+ "nits": [
+  {
+   "lesson": "gen-digital-marketing-19",
+   "find": "Mi mes favorito para los anuncios es {month}.",
+   "replace": "Mi mes favorito para ver anuncios es {month}."
+  }
+ ]
+}
+```

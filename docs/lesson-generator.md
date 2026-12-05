@@ -167,8 +167,10 @@ so a catalogue change that moves one fails CI until this table is updated with i
   `failed-review`, written but not good enough to publish, and `withdrawn`, taken back to be corrected). `failed`:
   "Tus clases de «…» todavía no quedaron listas."; a request that did not get through (no connection, 429): "Todavía
   no pudimos pedir tus clases de «…»."; `capped`: said; each "Lo intentamos de nuevo otro día, sin que hagas nada.",
-  and the page asks again by itself on a later day, at most once a day. Nothing says "falló" (5 Dec 2026: an older
-  learner reads it as something he broke).
+  and the page asks again by itself on a later day, at most once a day, also after *Entendido*
+  (`L.genAsk`): read, it is asked again quietly (home says nothing while it is written, nor if it fails again; a
+  published topic is still announced with its card), twice at most, and the next interest waits meanwhile. Nothing
+  says "falló" (5 Dec 2026: an older learner reads it as something he broke).
 - **The generator is off** (`{"on": false}`): nothing is promised; the learner's words and their topic are still shown.
 - **A learner from before 5 Dec 2026** (`ownV` 0 in the profile): the first time they come back, their own words are
   read again from what they wrote in the first run, for the topics they still have. A broad match among them is
@@ -287,8 +289,10 @@ a time, one week ahead of its furthest learner, at most US$ 2 a week.** The life
   about US$ 9–11, spread over ten weeks of one learner's progress; weeks of several topics asked within the same hour
   share the cached prompt.
 
-Recorded run: `history-u3` (week 3 of the history topic: two writes, a repair of session 13 only, a review with one
-nit), and `test_units.py` (which week starts, retries, the budget, a withdrawn topic).
+Recorded runs: `history-u3` (week 3 of the history topic: two writes, a repair of session 13 only, a review with one
+nit); `marketing-u3` and `marketing-u4` (weeks 3 and 4 of the topic the live run published, beside the live
+catalogue's two foreign lines: three and four calls, about US$ 0.83 and 1.06; week 4 with its replies and numbers);
+and `test_units.py` (which week starts, retries, the budget, a withdrawn topic).
 
 ## Rule versions and regenerating a topic
 

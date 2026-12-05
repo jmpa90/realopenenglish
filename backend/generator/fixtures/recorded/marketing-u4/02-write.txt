@@ -1,0 +1,274 @@
+```json
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-digital-marketing-19",
+   "topic": "gen-digital-marketing",
+   "lesson": 19,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "Meses, días y precios",
+   "goal_es": "Vas a poder preguntar cuánto cuesta un curso, decir tu mes favorito para ver anuncios y preguntarle a otra persona su día favorito para ver videos.",
+   "slots": [
+    {
+     "id": "month",
+     "type": "choice",
+     "ask_es": "¿Cuál es tu mes favorito para ver anuncios?",
+     "options": [
+      {
+       "en": "December",
+       "es": "diciembre",
+       "say": "di-SEM-ber"
+      },
+      {
+       "en": "February",
+       "es": "febrero",
+       "say": "FE-bru-e-ri"
+      },
+      {
+       "en": "March",
+       "es": "marzo",
+       "say": "march"
+      },
+      {
+       "en": "September",
+       "es": "septiembre",
+       "say": "sep-TEM-ber"
+      }
+     ]
+    },
+    {
+     "id": "learn",
+     "type": "choice",
+     "ask_es": "¿Sobre qué quieres aprender?",
+     "options": [
+      {
+       "en": "social media",
+       "es": "redes sociales",
+       "say": "SOU-shal MII-di-a"
+      },
+      {
+       "en": "online ads",
+       "es": "anuncios en internet",
+       "say": "ON-lain ads"
+      },
+      {
+       "en": "SEO",
+       "es": "SEO",
+       "say": "es-i-OU"
+      },
+      {
+       "en": "email marketing",
+       "es": "email marketing",
+       "say": "II-meil MAR-ke-ting"
+      },
+      {
+       "en": "video",
+       "es": "video",
+       "say": "VI-di-ou"
+      },
+      {
+       "en": "design",
+       "es": "diseño",
+       "say": "di-SAIN"
+      },
+      {
+       "en": "data",
+       "es": "datos",
+       "say": "DEI-ta"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "How much is the course?",
+     "es": "¿Cuánto cuesta el curso?",
+     "say": "jau mach is de kors",
+     "reply": {
+      "en": "It's free.",
+      "es": "Es gratis.",
+      "say": "its frii"
+     }
+    },
+    {
+     "id": "p2",
+     "en": "My favorite month for ads is {month}.",
+     "es": "Mi mes favorito para los anuncios es {month}.",
+     "say": "mai FEI-vrit manz for ads is {month}"
+    },
+    {
+     "id": "p3",
+     "en": "Today I want to talk about {learn}.",
+     "es": "Hoy quiero hablar de {learn}.",
+     "say": "tu-DEI ai uant tu tok a-BAUT {learn}"
+    },
+    {
+     "id": "p4",
+     "en": "What's your favorite day for videos?",
+     "es": "¿Cuál es tu día favorito para ver videos?",
+     "say": "uats ior FEI-vrit dei for VI-di-ous",
+     "reply": {
+      "en": "On Sunday.",
+      "es": "El domingo.",
+      "say": "on SAN-dei"
+     }
+    },
+    {
+     "id": "p5",
+     "en": "Yes, I do. I love the {month} ads.",
+     "es": "Sí. Me encantan los anuncios de {month}.",
+     "say": "ies ai du ai lav de {month} ads"
+    }
+   ],
+   "words": [
+    {
+     "en": "How much",
+     "es": "cuánto",
+     "say": "jau mach"
+    },
+    {
+     "en": "course",
+     "es": "curso",
+     "say": "kors"
+    },
+    {
+     "en": "month",
+     "es": "mes",
+     "say": "manz"
+    },
+    {
+     "en": "Today",
+     "es": "hoy",
+     "say": "tu-DEI"
+    }
+   ],
+   "tip": {
+    "id": "months-in",
+    "title_es": "El mes va con in",
+    "scene_es": "Te preguntan cuándo te gustan más los anuncios.",
+    "phrases": [
+     "p2"
+    ],
+    "focus": [
+     "month"
+    ],
+    "show": {
+     "kind": "missing",
+     "options": [
+      "month",
+      "day",
+      "today"
+     ]
+    },
+    "text_es": "«Month» es mes, y con el mes va «in»: «in December». Con el día va «on»: «on Sunday».",
+    "why_es": "Son tres palabras para tres tamaños de tiempo. La hora lleva at, «at night». El día lleva on, «on Sunday». El mes lleva in, «in December»."
+   },
+   "hunt": [
+    {
+     "en": "How much",
+     "es": "cuánto",
+     "say": "jau mach"
+    },
+    {
+     "en": "month",
+     "es": "mes",
+     "say": "manz"
+    },
+    {
+     "en": "Black Friday",
+     "es": "Black Friday",
+     "say": "blak FRAI-dei",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "order_words",
+     "phrase": "p1"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p2",
+     "gap": "month",
+     "options": [
+      "month",
+      "day",
+      "ads"
+     ]
+    },
+    {
+     "type": "choose_meaning",
+     "phrase": "p3"
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p4"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p5"
+    },
+    {
+     "type": "choose_meaning",
+     "phrase": "p2"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "What's your favorite month for ads?",
+     "es": "¿Cuál es tu mes favorito para los anuncios?",
+     "say": "uats ior FEI-vrit manz for ads",
+     "answer": "p2",
+     "keywords": [
+      "month"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "What do you want to do today?",
+     "es": "¿Qué quieres hacer hoy?",
+     "say": "uat du iu uant tu du tu-DEI",
+     "answer": "p3",
+     "keywords": [
+      "today",
+      "talk"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "Do you like the ads in December?",
+     "es": "¿Te gustan los anuncios de diciembre?",
+     "say": "du iu laik de ads in di-SEM-ber",
+     "answer": "p5",
+     "keywords": [
+      "love",
+      "ads"
+     ]
+    }
+   ],
+   "review": [
+    {
+     "lesson": "gen-digital-marketing-17",
+     "phrase": "p2"
+    },
+    {
+     "lesson": "gen-digital-marketing-13",
+     "phrase": "p1"
+    },
+    {
+     "lesson": "gen-digital-marketing-3",
+     "phrase": "p1"
+    }
+   ]
+  }
+ ],
+ "lexicon": []
+}
+```

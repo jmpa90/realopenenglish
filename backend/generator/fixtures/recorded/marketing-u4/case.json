@@ -1,0 +1,23 @@
+{
+ "after": "marketing-u3",
+ "unit": {
+  "topic": "gen-digital-marketing",
+  "unit": 4
+ },
+ "topic": "gen-digital-marketing#u4",
+ "expect": {
+  "state": "ready",
+  "efforts": [
+   "high",
+   "high",
+   "high",
+   "medium"
+  ],
+  "repairs": 1,
+  "reviews": 1,
+  "rounds": 2,
+  "max_usd": 1.3,
+  "lexicon": []
+ },
+ "note": "Week 4 («Números y horas»): every question with its reply (the first write forgot one, a repair of that lesson only), two phrases with a number, a time, a day or a month in each, a reviewer's nit."
+}
