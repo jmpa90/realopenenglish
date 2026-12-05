@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "id": "trades-35",
+  "topic": "trades",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En la ferretería",
+  "goal_es": "Vas a poder preguntar si tienen algo en la ferretería, pedir cuántos quieres, decir cómo pagas, preguntar el precio y pedir la boleta.",
+  "slots": [
+    {"id": "hwitem", "type": "choice", "ask_es": "¿Qué compras en la ferretería?", "options": [
+      {"en": "screws", "es": "tornillos", "say": "skrus"},
+      {"en": "nails", "es": "clavos", "say": "neils"},
+      {"en": "paint", "es": "pintura", "say": "peint"},
+      {"en": "glue", "es": "pegamento", "say": "glu"},
+      {"en": "sandpaper", "es": "lija", "say": "SAND-pei-per"},
+      {"en": "light bulbs", "es": "ampolletas", "say": "lait balbs"},
+      {"en": "electrical tape", "es": "huincha aisladora", "say": "i-LEK-tri-kal teip"}
+    ]},
+    {"id": "qty", "type": "choice", "ask_es": "¿Cuántos llevas? Elige un número", "options": [
+      {"en": "one", "es": "uno", "say": "uan"},
+      {"en": "two", "es": "dos", "say": "tu"},
+      {"en": "three", "es": "tres", "say": "zrii"},
+      {"en": "four", "es": "cuatro", "say": "for"},
+      {"en": "five", "es": "cinco", "say": "faiv"},
+      {"en": "ten", "es": "diez", "say": "ten"}
+    ]},
+    {"id": "pay", "type": "choice", "ask_es": "¿Cómo pagas normalmente?", "options": [
+      {"en": "by card", "es": "con tarjeta", "say": "bai kard"},
+      {"en": "in cash", "es": "en efectivo", "say": "in kash"},
+      {"en": "by phone", "es": "con el celular", "say": "bai foun"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Excuse me, do you have {hwitem}?", "es": "Disculpa, ¿tienes {hwitem}?", "say": "ik-SKIUS mi du iu jav {hwitem}", "reply": {"en": "Yes, over there.", "es": "Sí, por allá.", "say": "ies OU-ver der"}},
+    {"id": "p2", "en": "I'd like {qty}, please.", "es": "Quería {qty}, por favor.", "say": "aid laik {qty} pliis"},
+    {"id": "p3", "en": "I'd like to pay {pay}.", "es": "Quiero pagar {pay}.", "say": "aid laik tu pei {pay}"},
+    {"id": "p4", "en": "How much is this one?", "es": "¿Cuánto cuesta este?", "say": "jau mach is dis uan", "reply": {"en": "It's eight thousand.", "es": "Son ocho mil.", "say": "its eit ZAU-sand"}},
+    {"id": "p5", "en": "I need a receipt, please.", "es": "Necesito la boleta, por favor.", "say": "ai niid a ri-SIIT pliis"}
+  ],
+  "words": [
+    {"en": "I'd like", "es": "quería, quisiera", "say": "aid laik", "note_es": "Es la forma amable de pedir. I like es «me gusta»."},
+    {"en": "pay", "es": "pagar", "say": "pei"},
+    {"en": "one", "es": "uno; this one es «este»", "say": "uan"},
+    {"en": "receipt", "es": "boleta", "say": "ri-SIIT"}
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Para pedir, I'd like",
+    "scene_es": "Pides lo que necesitas en la ferretería.",
+    "phrases": ["p2"],
+    "focus": ["I'd like"],
+    "show": {"kind": "missing", "options": ["I'd like", "I like"]},
+    "text_es": "Para pedir algo: «I'd like». «I like» es «me gusta».",
+    "why_es": "«I like coffee» es «me gusta el café». Para pedir algo se dice I'd like, como nuestro «quería» o «quisiera»: «I'd like two, please». Es amable y sirve en cualquier tienda."
+  },
+  "hunt": [
+    {"en": "pay", "es": "pagar", "say": "pei"},
+    {"en": "receipt", "es": "boleta", "say": "ri-SIIT"},
+    {"en": "cash or card", "es": "¿efectivo o tarjeta?", "say": "kash or kard", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "like", "options": ["like", "pay", "need"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "listen": {
+    "title_es": "Dos personas en una ferretería",
+    "lines": [
+      {"who": "a", "en": "Excuse me. Do you have nails?", "es": "Disculpa. ¿Tienes clavos?", "say": "ik-SKIUS mi du iu jav neils"},
+      {"who": "b", "en": "Yes, I do. Over there.", "es": "Sí. Por allá.", "say": "ies ai du OU-ver der"},
+      {"who": "a", "en": "How much is it?", "es": "¿Cuánto cuesta?", "say": "jau mach is it"},
+      {"who": "b", "en": "It's two thousand.", "es": "Son dos mil.", "say": "its tu ZAU-sand"},
+      {"who": "a", "en": "Thank you very much.", "es": "Muchas gracias.", "say": "zank iu VE-ri mach"}
+    ],
+    "about_es": ["Compran algo en la ferretería", "Hablan de un partido de fútbol", "Piden un café"],
+    "gloss": [
+      {"en": "over there", "es": "por allá", "say": "OU-ver der"},
+      {"en": "thousand", "es": "mil", "say": "ZAU-sand"}
+    ]
+  },
+  "dialogue": [
+    {"id": "q1", "en": "How many do you want?", "es": "¿Cuántos quieres?", "say": "jau ME-ni du iu uant", "answer": "p2", "keywords": ["like"]},
+    {"id": "q2", "en": "How do you want to pay?", "es": "¿Cómo quieres pagar?", "say": "jau du iu uant tu pei", "answer": "p3", "keywords": ["pay"]},
+    {"id": "q3", "en": "Is that all?", "es": "¿Eso es todo?", "say": "is dat ol", "answer": "p5", "keywords": ["receipt"]}
+  ],
+  "review": [
+    {"lesson": "trades-33", "phrase": "p3"},
+    {"lesson": "trades-17", "phrase": "p2"}
+  ]
+}
