@@ -140,6 +140,17 @@ class ValidatorTest(unittest.TestCase):
         self.rejects("asks for the name", lambda d: slot("buddy")(d).update(ask_es="¿Con quién hablas de las carreras?"), file=F5)
         self.rejects("name_of is only for", lambda d: next(s for s in d["slots"] if s["type"] == "choice" and not s.get("other")).update(name_of="person"))
 
+    def test_spanish_accents_only_in_names(self):
+        # A Chilean place keeps its accents (Valparaíso, Pucón); an English word may not carry one, nor punctuation.
+        def option(slot, **kw):
+            return lambda d: d["slots"][slot]["options"][-1].update(kw)
+        bad = "no punctuation or slots inside an option"
+        for en, say in (("Pucón", "pu-KON"), ("Viña del Mar", "BI-nia del mar"), ("Valparaíso", "bal-pa-ra-I-so")):
+            self.assertNotIn(bad, self.run_copy(option(0, en=en, es=en, say=say)).stderr, en)
+        self.rejects(bad, option(3, en="sólo", es="solo", say="SOU-lou"))   # lower case and not kept as Spanish
+        self.rejects(bad, option(0, en="Pucón!", es="Pucón!", say="pu-KON"))
+        self.rejects("only letters and hyphens", option(0, en="Pucón", es="Pucón", say="pu-KÓN"))   # say: no accents
+
     def test_respelling(self):
         self.rejects("word for word", phrase(0, say="ai laik FOR-miu-la"))
         self.rejects("must be respelled laik", phrase(0, say="ai lak FOR-miu-la uan"))

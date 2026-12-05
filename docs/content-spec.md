@@ -284,7 +284,7 @@ content fields: `review` and `dialogue` (4.2). It has no slots: it uses the lear
 | `id` | 2 to 12 lower-case letters. Used in phrases as `{id}`. Not a reserved name (below) |
 | `type` | `choice` |
 | `ask_es` | The question, in Spanish, at most 60 characters |
-| `options` | 2 to 8 options, each `{en, es, say}`. `en` has at most 3 words and 24 characters, no punctuation; `es` at most 32 characters |
+| `options` | 2 to 8 options, each `{en, es, say}`. `en` has at most 3 words and 24 characters, no punctuation, and Spanish accents only in a proper name (Valparaíso, Pucón) or a Spanish word kept as it is (en = es); `es` at most 32 characters |
 | `other` | Optional, `true`: the learner may give a proper name instead. Only allowed when every option has `en` equal to `es` (a list of proper names) |
 | `name_of` | Required with `other`: the kind of proper name typed (`person`, `pet`, `team`, `place`, `title`, `brand`) |
 

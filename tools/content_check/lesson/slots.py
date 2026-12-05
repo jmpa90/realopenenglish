@@ -9,6 +9,21 @@ from ..say import check_say
 from ..spanish import check_es
 
 
+ACCENTED = "áéíóúüñÁÉÍÓÚÜÑ"
+
+
+def spanish_name(option):
+    """An option whose English may keep Spanish accents: a place or a name said in Spanish (Valparaíso, Pucón,
+    Concepción), where every word with an accent is capitalized, or a Spanish word kept as it is (en == es). Only
+    letters, spaces, hyphens and apostrophes; the respelling ("say") still has no accents, and the page's matching
+    reads accented text as plain (js/logic.js strips accents when comparing)."""
+    en = str(option.get("en", ""))
+    if not re.fullmatch(rf"[A-Za-z0-9{ACCENTED}' -]+", en):
+        return False
+    words = [w for w in re.split(r"[ -]", en) if any(c in ACCENTED for c in w)]
+    return all(w[:1].isupper() for w in words) or en == option.get("es")
+
+
 @lesson_rule(20)
 def rule_slots(st):
     rep, where, lesson, n = st.rep, st.where, st.lesson, st.n
@@ -69,8 +84,9 @@ def rule_slots(st):
                 if set(o) - ({"g"} if sid == agree else set()) - {"k"} != {"en", "es", "say"}:
                     rep.add(ow, "an option has exactly en, es and say (g in the slot named by 'agree'; k for a key)")
                     continue
-                if not re.fullmatch(r"[A-Za-z0-9' -]+", o["en"]):
-                    rep.add(ow, f"{o['en']!r}: no punctuation or slots inside an option")
+                if not re.fullmatch(r"[A-Za-z0-9' -]+", o["en"]) and not spanish_name(o):
+                    rep.add(ow, f"{o['en']!r}: no punctuation or slots inside an option (Spanish accents only in a "
+                                f"proper name, or in a Spanish word kept as it is, en and es identical)")
                 words = o["en"].split()
                 if len(words) > OPTION_WORDS or len(o["en"]) > OPTION_EN_CHARS:
                     rep.add(ow, f"{o['en']!r}: at most {OPTION_WORDS} words and {OPTION_EN_CHARS} characters")
