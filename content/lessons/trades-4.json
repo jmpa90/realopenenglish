@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "trades-4",
+  "topic": "trades",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué hago este trabajo",
+  "goal_es": "Vas a poder decir por qué trabajas con las manos, qué te gusta mucho de tu trabajo y preguntarle a otra persona por qué le gusta el suyo.",
+  "slots": [
+    {"id": "why", "type": "choice", "ask_es": "¿Por qué trabajas en tu oficio?", "options": [
+      {"en": "I like it", "es": "me gusta", "say": "ai laik it"},
+      {"en": "it's steady work", "es": "es un trabajo estable", "say": "its STE-di uerk"},
+      {"en": "it's good money", "es": "se gana bien", "say": "its gud MA-ni"},
+      {"en": "it's honest work", "es": "es un trabajo honrado", "say": "its A-nest uerk"},
+      {"en": "I love it", "es": "me encanta", "say": "ai lav it"}
+    ]},
+    {"id": "like", "type": "choice", "ask_es": "¿Qué te gusta más de tu trabajo?", "options": [
+      {"en": "fixing things", "es": "arreglar cosas", "say": "FIK-sing zings"},
+      {"en": "building things", "es": "construir cosas", "say": "BIL-ding zings"},
+      {"en": "working outside", "es": "trabajar al aire libre", "say": "UER-king aut-SAID"},
+      {"en": "working alone", "es": "trabajar [solo/a]", "say": "UER-king a-LOUN"},
+      {"en": "my team", "es": "mi equipo", "say": "mai tiim"},
+      {"en": "learning new things", "es": "aprender cosas nuevas", "say": "LER-ning nu zings"}
+    ]},
+    {"id": "mood", "type": "choice", "ask_es": "¿Cómo estás en el trabajo, la mayoría de los días?", "options": [
+      {"en": "happy", "es": "[contento/a]", "say": "JA-pi"},
+      {"en": "busy", "es": "[ocupado/a]", "say": "BI-si"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I work with my hands because {why}.", "es": "Trabajo con las manos porque {why}.", "say": "ai uerk uiz mai jands bi-KOS {why}"},
+    {"id": "p2", "en": "I really like {like}.", "es": "Me gusta mucho {like}.", "say": "ai RII-li laik {like}"},
+    {"id": "p3", "en": "It's very important work.", "es": "Es un trabajo muy importante.", "say": "its VE-ri im-POR-tant uerk"},
+    {"id": "p4", "en": "I'm really {mood} at work.", "es": "En el trabajo estoy muy {mood}.", "say": "aim RII-li {mood} at uerk"},
+    {"id": "p5", "en": "Why do you like your work?", "es": "¿Por qué te gusta tu trabajo?", "say": "uai du iu laik ior uerk"}
+  ],
+  "words": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad, mucho", "say": "RII-li"},
+    {"en": "like", "es": "gustar", "say": "laik", "note_es": "I like es «me gusta»."},
+    {"en": "very", "es": "muy", "say": "VE-ri"},
+    {"en": "important", "es": "importante", "say": "im-POR-tant"},
+    {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+    {"en": "Why", "es": "por qué", "say": "uai"},
+    {"en": "your", "es": "tu, tus", "say": "ior"}
+  ],
+  "tip": {
+    "id": "really-very",
+    "title_es": "Really antes de la acción, very antes de cómo es",
+    "scene_es": "Cuentas qué te gusta de tu trabajo.",
+    "phrases": ["p2", "p3"],
+    "focus": ["really", "very"],
+    "show": {"kind": "place"},
+    "text_es": "«Really» va antes de la acción: «I really like». «Very» va antes de cómo es algo: «very important».",
+    "why_es": "En español decimos «me gusta mucho» y «muy importante». En inglés really va antes de la acción, «I really like my team», y very va antes de cómo es algo, «very important». Really también es «de verdad»."
+  },
+  "hunt": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "important", "es": "importante", "say": "im-POR-tant"},
+    {"en": "nice work", "es": "buen trabajo", "say": "nais uerk", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "really", "options": ["really", "very", "because"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why do you work with your hands?", "es": "¿Por qué trabajas con las manos?", "say": "uai du iu uerk uiz ior jands", "answer": "p1", "keywords": ["because"]},
+    {"id": "q2", "en": "Do you like your work?", "es": "¿Te gusta tu trabajo?", "say": "du iu laik ior uerk", "answer": "p2", "keywords": ["really", "like"]},
+    {"id": "q3", "en": "Is it important work?", "es": "¿Es un trabajo importante?", "say": "is it im-POR-tant uerk", "answer": "p3", "keywords": ["important"]}
+  ],
+  "review": [
+    {"lesson": "trades-1", "phrase": "p1"},
+    {"lesson": "trades-2", "phrase": "p1"},
+    {"lesson": "trades-3", "phrase": "p1"}
+  ]
+}
