@@ -45,31 +45,38 @@ const exists = id => !!L.builtOf(id) || L.hasLesson(C.index, L.lessonParts(id).t
    Built by the page from the learner's own phrases, as a checkpoint: review lists {lesson, phrase}, dialogue
    {lesson, question}; a review also has 'ask', one question of the week the learner asks, with its reply. What a
    finished one used is kept in its class entry (refs, qs, ask), so it reads the same later. */
+const R = window.YER;   // js/review.js: the review of the learner's own phrases over twelve weeks
 const BUILT_TEXT = {
+  vuelta: ['De vuelta', 'Qué bueno verte. Empezamos con frases que ya son tuyas: seis de memoria, cuatro escuchadas y tres preguntas. Nada nuevo; después sigues donde quedaste.'],
   repaso: ['Tu repaso', 'Seis frases tuyas de memoria, cuatro escuchadas sin el español, tres preguntas para responder y una para hacer tú. Nada nuevo.'],
   minuto: ['Tu minuto', 'Tu semana en un minuto: doce frases tuyas de memoria, escucharlas sin el español, cinco preguntas y todas seguidas, como si te presentaras.']
 };
 const refOf = (f, part) => (part === 'dialogue' ? { lesson: f.src.id, question: f.item.id } : { lesson: f.src.id, phrase: f.item.id });
 async function builtLesson(id, fresh) {
-  const b = L.builtOf(id), c = !fresh && user.classes.find(x => x.lesson === id);
+  // "De vuelta" is built afresh each time a learner comes back; the others read the same later.
+  const b = L.builtOf(id), c = !fresh && b.b !== 'vuelta' && user.classes.find(x => x.lesson === id);
   await preload(user.classes.map(x => x.lesson).filter(x => !L.builtOf(x)));
-  const out = { format: 2, id, topic: '', lesson: 0, kind: 'checkpoint', level: 'a0', built: b.b, unit: b.u,
+  // "De vuelta" (after two weeks away) is played as a review: the phrases they knew best, and nothing new.
+  const out = { format: 2, id, topic: '', lesson: 0, kind: 'checkpoint', level: 'a0', built: b.b === 'vuelta' ? 'repaso' : b.b, back: b.b === 'vuelta', unit: b.u,
     title_es: BUILT_TEXT[b.b][0], goal_es: BUILT_TEXT[b.b][1], review: [], dialogue: [], ask: null };
   if (c && Array.isArray(c.refs)) return Object.assign(out, { review: c.refs, dialogue: c.qs || [], ask: c.ask || null });
-  if (b.b === 'repaso') {
+  const later = b.u >= R.FROM_UNIT;   // weeks 1 to 3 keep the review they were built with
+  if (b.b !== 'minuto') {
     const seen = new Set();
-    for (const key of L.repasoKeys(user, today())) {
+    for (const key of b.b === 'vuelta' ? R.vueltaKeys(user) : later ? R.repasoKeys(user, today(), b.u) : L.repasoKeys(user, today())) {
       const f = phraseByKey(key);
       if (f && !seen.has(f.key) && out.review.length < 6) { seen.add(f.key); out.review.push(refOf(f, 'phrases')); }
     }
-    out.dialogue = uniqueRefs(L.unitQuestions(user, b.u), 'dialogue').slice(0, 3).map(f => refOf(f, 'dialogue'));
+    let qu = b.u;
+    while (b.b === 'vuelta' && qu > 1 && !L.unitClasses(user, qu).length) qu--;   // back at the start of a week: the questions of the one before
+    out.dialogue = uniqueRefs(L.unitQuestions(user, qu), 'dialogue').slice(0, 3).map(f => refOf(f, 'dialogue'));
     // One question of the week the learner asks, the newest that has a reply.
-    for (const k of L.unitClasses(user, b.u).reverse()) {
+    for (const k of b.b === 'vuelta' ? [] : L.unitClasses(user, b.u).reverse()) {
       const l = C.lessons[k.lesson], p = l && l.phrases.slice(0, k.n || 5).filter(x => x.reply && /\?$/.test(x.en)).pop();
       if (p) { out.ask = { lesson: l.id, phrase: p.id }; break; }
     }
   } else {
-    out.review = uniqueRefs(L.minutoRefs(user, b.u), 'phrases').slice(0, 12).map(f => refOf(f, 'phrases'));
+    out.review = uniqueRefs(later ? R.minutoRefs(user, b.u) : L.minutoRefs(user, b.u), 'phrases').slice(0, 12).map(f => refOf(f, 'phrases'));
     out.dialogue = uniqueRefs(L.unitQuestions(user, b.u), 'dialogue').slice(0, 5).map(f => refOf(f, 'dialogue'));
   }
   return out;
@@ -77,7 +84,7 @@ async function builtLesson(id, fresh) {
 // "Fútbol · semana 3, clase 1", "Semana 3 · Tu repaso", "Fútbol · clase 2": where a class sits, for the screens.
 function classTag(id) {
   const w = L.whereOf(id), p = L.lessonParts(id);
-  if (w.b) return `<span>Semana ${w.u} · ${w.b === 'repaso' ? 'Tu repaso' : 'Tu minuto'}</span>`;
+  if (w.b) return `<span>Semana ${w.u} · ${L.BUILT_NAMES[w.b]}</span>`;
   return `${topicLabel(p.topic)} · ${L.classWhere(id)}`;
 }
 const topic = id => L.topicById(C.cat, id) || { id, name_es: id, emoji: '', sessions: 0, search_en: [] };

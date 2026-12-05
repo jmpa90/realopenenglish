@@ -19,7 +19,7 @@ views.avance = () => {
   const done = L.doneSessions(user), plan = L.planNext(user, C.cat, C.index);
   // Checkpoints by session (6, 12), then the weeks' built ones ("minuto-u3"), in order.
   const cps = Object.keys(user.cp).sort((a, b) => (L.whereOf(+a || a).u - L.whereOf(+b || b).u) || (L.whereOf(+a || a).k - L.whereOf(+b || b).k));
-  const cpName = k => (L.builtOf(k) ? `${L.builtOf(k).b === 'repaso' ? 'Tu repaso' : 'Tu minuto'} de la semana ${L.builtOf(k).u}` : `Repaso de la clase ${k}`);
+  const cpName = k => (L.builtOf(k) ? `${L.BUILT_NAMES[L.builtOf(k).b]} de la semana ${L.builtOf(k).u}` : `Repaso de la clase ${k}`);
   // From week 3 the path goes on in weeks of six classes (docs/course-plan.md, 3.1).
   const STEP_NAME = { topic: 'Una clase de tu tema', life: 'Una clase de tu vida', repaso: 'Tu repaso', minuto: 'Tu minuto' };
   const weeks = [];

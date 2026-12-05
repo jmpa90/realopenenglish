@@ -460,7 +460,7 @@ lessons' own options (Colo-Colo, grandkids, cazuela; a grandson called Mateo).
 | E4 | Tu minuto: the week's core phrases in order (then older ones), the listening check, five questions of the week, the one-minute talk | `minutoRefs`, `unitQuestions` |
 | E5 | Validator rows for unit 3 (sessions 13–16): its openers (*Yes, No, Me, That's, Really, Sorry*), *them* from 13, up to three questions also in the core, at least one, reactions only as `p4`/`p5`, the unit's tips; strands (a life topic writes only life sessions, a hobby only topic ones, the fallback both); each strand counts only on sessions 1–12 the learner walked and on its own earlier lessons; no sentence repeated from an earlier session; a unit started is complete in the topic's strand, and the fallback has the whole unit | `tools/validate_content.py` |
 | E6 (part) | "Pregunta tú" inside Tu repaso; a question phrase may carry `reply`, the short listed answer | lesson field `reply` |
-| E9 | The hand-off names the week ("Fútbol, semana 3, clase 1: …") and lets the tutor say the lesson's replies in English, and nothing else | `content/handoff.json` (`answers_line`, cut `answers`) |
+| E9 | The hand-off's class line names the week (only the label passed to it; the prompt itself is `content/handoff.json`) ("Fútbol, semana 3, clase 1: …") and lets the tutor say the lesson's replies in English, and nothing else | `content/handoff.json` (`answers_line`, cut `answers`) |
 
 Not built: the review scheduler's six-a-day cap and sleeping phrases (E2: "Recuerda" still uses the lesson's own
 review), the listening step (E7), the generator per unit (E8), coming back after two weeks (E10).
@@ -795,3 +795,42 @@ They were `note_es` of a word (one was the last line of a tip). The rest of each
 
 - `docs/content-spec.md` 4.2 and `docs/content-authoring.md` (sections 5, 6 and 10) still describe `sound` as a part of every lesson; `backend/generator/prompts.py` still asks the generator for one.
 - The worked week of section 7 was written with a sound in each class; day 1's is now out of the text.
+
+## 11. Weeks 4 to 12 as built (5 Dec 2026)
+
+### 11.1 Reading a week on the page
+
+The link of section 9.1 works for every week: `?semana=N&tema=X`, N from 3 to 12, opens week N for the sample learner
+of that topic who walked every week before it (`&clase=4` and `&nuevo=1` as before). A week shows once its lessons
+are published; until then the card says it is being written.
+
+| Week | Football | Family | Cooking | Day to day |
+|---|---|---|---|---|
+| 4 | <https://d1r7cqnu0knji5.cloudfront.net/?semana=4&tema=soccer> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=4&tema=family> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=4&tema=cooking> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=4&tema=daily-life> |
+| 5 | <https://d1r7cqnu0knji5.cloudfront.net/?semana=5&tema=soccer> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=5&tema=family> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=5&tema=cooking> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=5&tema=daily-life> |
+| 6 | <https://d1r7cqnu0knji5.cloudfront.net/?semana=6&tema=soccer> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=6&tema=family> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=6&tema=cooking> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=6&tema=daily-life> |
+| 7 | <https://d1r7cqnu0knji5.cloudfront.net/?semana=7&tema=soccer> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=7&tema=family> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=7&tema=cooking> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=7&tema=daily-life> |
+| 8 | <https://d1r7cqnu0knji5.cloudfront.net/?semana=8&tema=soccer> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=8&tema=family> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=8&tema=cooking> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=8&tema=daily-life> |
+| 9 | <https://d1r7cqnu0knji5.cloudfront.net/?semana=9&tema=soccer> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=9&tema=family> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=9&tema=cooking> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=9&tema=daily-life> |
+| 10 | <https://d1r7cqnu0knji5.cloudfront.net/?semana=10&tema=soccer> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=10&tema=family> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=10&tema=cooking> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=10&tema=daily-life> |
+| 11 | <https://d1r7cqnu0knji5.cloudfront.net/?semana=11&tema=soccer> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=11&tema=family> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=11&tema=cooking> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=11&tema=daily-life> |
+| 12 | <https://d1r7cqnu0knji5.cloudfront.net/?semana=12&tema=soccer> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=12&tema=family> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=12&tema=cooking> | <https://d1r7cqnu0knji5.cloudfront.net/?semana=12&tema=daily-life> |
+
+### 11.2 What was built (section 5)
+
+| # | Built | Where |
+|---|---|---|
+| E1 | The path already ran through twelve weeks; every week from 4 to 12 now says what it is for and names its moment when it starts | `UNIT_GOALS`, `UNIT_MOMENTS` in `js/logic.js` |
+| E2 | **The review scheduler, ours** (the decision and its reasons: `docs/dont-reinvent.md` 2.1). A hit doubles the gap, a miss returns it to a day, as before; on top: at most six phrases come back in a day whatever is due; a phrase with a gap of 32 days or more sleeps until week 12; "Recuerda" takes up to three due phrases from any topic (the lesson's list fills in); a phrase missed twice in a row comes first in Tu minuto, heard with its Spanish in sight; week 12's Tu minuto wakes the phrases that slept. From week 4; weeks 1 to 3 are as they were | `js/review.js`, `tests/review.test.js` |
+| E2 | **Profile size:** a twelve-week learner (260 phrases, 72 classes, every moment with a note, long notes from the tutor) fits 30 kB: after the old steps, the copies of old answers, what old built classes reviewed and the oldest notes go; never a phrase, a class or a moment | `fit` in `js/review.js` |
+| E5 | Validator rows for units 4 to 12, `{he}`, replies, `listen`, pronunciation by level | `tools/content_check/units/`, `docs/content-authoring.md` 14 |
+| E6 | **"Pregúntame tú" in every lesson from week 4:** the learner asks the lesson's question aloud and the page answers with its `reply` | `js/player.js` (`askBack`) |
+| E7 | **"Escucha a alguien":** the lesson's `listen`, two people in the learner's words with the Spanish hidden, glossed words first if any, then one tap «¿De qué hablaron?»; any tap shows the lines with their Spanish. Both voices are the phone's one English voice for now; each part carries whose line it is (`voice: 'a'|'b'`), for the speech code to give each its own voice | `js/app/hear.js` |
+| E9 | The hand-off's class line names the week ("Mi día a día, semana 4 «Números y horas», clase 1: …") when it has room. Only the label passed to the hand-off; the prompt itself is `content/handoff.json` | `js/app/classes.js` |
+| E10 | **Back after two weeks or more (from week 4):** home offers "De vuelta" first, six phrases the learner knew best, four heard, three questions, nothing new and not a word about the days away; "Prefiero seguir con mi clase" is one tap; then the class they were at. Nothing piled up meanwhile (the six a day). Also while the next week is being written. Weeks 1 to 3 have none, as they were (one constant, `FROM_UNIT`) | `comeback`, `vueltaKeys` in `js/review.js`, `js/app/home.js` |
+| — | **Pronunciation by level** (decision 11): no sound notice before week 5 whatever the file carries; `{he}` on the page (He / She from the answer to "¿él o ella?") | `soundShown`, `RESERVED.he` in `js/logic.js` |
+
+The browser walk plays all of it with the two example lessons (`tests/live/sections/26-weeks-4-to-12.js`).
+
+Not built: the generator per unit (E8); two different voices in "Escucha a alguien" (the speech code's part);
+the "otra vuelta" offer after a weak Tu minuto beyond what week 3 already does.

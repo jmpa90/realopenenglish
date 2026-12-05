@@ -6,9 +6,10 @@ except `js/logic.js` and `js/player.js` (under 800; see the end).
 ## The page (no build step)
 
 `index.html` loads, in this order: `js/logic.js` (everything without the DOM, `window.YE`, also `require`d by
-Node in `tests/logic.test.js`), `js/own.js` (where a learner's own words go: it adds its functions to `window.YE`, and
-Node `require`s it in place of `js/logic.js`), `js/audiokey.js` (the name of a phrase's audio file, shared with
-`tools/audio/`), the 20 files of `js/app/` (the screens), and `js/player.js` (the lesson
+Node in `tests/logic.test.js`), `js/review.js` (the review of the learner's own phrases over twelve weeks and the
+size of the profile, `window.YER`, `tests/review.test.js`), `js/own.js` (where a learner's own words go: it adds its
+functions to `window.YE`, and Node `require`s it in place of `js/logic.js`), `js/audiokey.js` (the name of a phrase's
+audio file, shared with `tools/audio/`), the 21 files of `js/app/` (the screens), and `js/player.js` (the lesson
 player). `intro/` is fetched by the landing only. CI uploads `js/` recursively with `no-cache`, as before.
 
 The files of `js/app/` are **classic scripts that share one scope**: a top-level `const`, `let` or `function`
@@ -29,6 +30,7 @@ use any); `boot.js` is last and publishes `window.YEApp` for `js/player.js`.
 | `classes.js` | classes done, references, what the tutor said | `boot.js` | entering, boot, `window.YEApp` |
 | `animal.js` | the animal and its keepsakes | `handoff.js` | the spoken class with ChatGPT |
 | `notice.js` | "Fíjate": a tip and a sound shown in the learner's phrase (plain data and markup; `tests/notice.test.js`) | `audio.js` | the lesson audio as files (Kokoro, `tools/audio/README.md`), fetched ahead; the words that light up while a phrase plays |
+| `hear.js` | "Escucha a alguien": two voices, then one tap (`window.YEHear`, shown by the player) | | |
 
 A new screen is a new file of `js/app/` plus one `<script>` line in `index.html` before `boot.js` (and its name in
 `window.YEApp` if the player needs it). A new top-level folder (not under `js/`, `content/`, `assets/`) also needs
@@ -77,7 +79,8 @@ and listed in the owner's email (`checks.validate_all`, `docs/lesson-generator.m
 
 ## Tests
 
-`node tests/logic.test.js` (logic against the Python reference); `python3 -m unittest
+`node tests/logic.test.js` (logic against the Python reference); `node tests/review.test.js` (the scheduler, coming
+back after a gap, a twelve-week profile under 30 kB); `python3 -m unittest
 tools/test_validate_content.py`; `backend/test_app.py`, `backend/generator/test_*.py`; the browser walk
 `node tests/live_check.js <address>`: a runner over `tests/live/helpers.js` and one file per section in
 `tests/live/sections/NN-name.js` (`{k, title, run}`); a new section is a new file.

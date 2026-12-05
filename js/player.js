@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const App = window.YEApp, { L, C, ui, A, I, views, $, esc } = App;
-  const U = () => App.user;
+  const U = () => App.user, YER = window.YER;   // js/review.js
   let P = null;   // the class being played
   // "Así se lee": a Spanish voice reads the respelling (spec 3.4). Untested by ear; set to false to remove the button.
   const READ_ALOUD = true;
@@ -68,7 +68,15 @@
       // Recuerda: first what the tutor or the learner marked in the last class, then the lesson's own review.
       const marked = user.classes.length && !done ? App.markedForReview(user.classes.length - 1).marked.slice(0, 2) : [];
       const seenKeys = new Set(marked.map(p => p.key));
-      P.review = marked.concat(App.uniqueRefs(lesson.review || [], 'phrases').filter(p => !seenKeys.has(p.key))).slice(0, 4);
+      // From week 4 the learner's own due phrases come next, from any topic, within the six of a day (js/review.js);
+      // the lesson's list fills in when little is due.
+      // A class picked up again keeps the ones it started with (P.rv), as a recall answered moves the queue.
+      const later = n >= L.unitSteps(YER.FROM_UNIT)[0].n;
+      P.rv = cur && cur.rv ? cur.rv : later && !done ? YER.recuerdaKeys(user, App.today(), L.unitOf(n), [...seenKeys]) : [];
+      const dueNow = P.rv.map(App.phraseByKey).filter(Boolean);
+      dueNow.forEach(p => seenKeys.add(p.key));
+      const own = App.uniqueRefs(lesson.review || [], 'phrases').filter(p => !seenKeys.has(p.key));
+      P.review = later ? marked.concat(dueNow, own.slice(0, Math.max(0, 2 - dueNow.length))).slice(0, 4) : marked.concat(own).slice(0, 4);
       // "¿Escuchaste alguna?" is for another day: minutes after the class that asked, nobody has heard anything yet.
       if (user.hunt && user.classes.length && !done && user.classes[user.classes.length - 1].date !== App.today()) S.push({ t: 'hunt' });
       if (!P.ni) S.push({ t: 'intro' });
@@ -101,7 +109,7 @@
           S.push({ t: 'slot', s: k, ext });
           if (!genderDone && lesson.slots[k].type === 'name') { S.push({ t: 'gender', ext }); genderDone = true; }
         }
-        if (!genderDone && /\{(pron|poss)\}/.test(item.en + item.es)) { S.push({ t: 'gender', ext }); genderDone = true; }
+        if (!genderDone && /\{(pron|poss|he)\}/.test(item.en + item.es)) { S.push({ t: 'gender', ext }); genderDone = true; }
         askG(rawOf(part, item.id), ext);
       };
       const ph = pid => lesson.phrases.find(x => x.id === pid);
@@ -119,6 +127,11 @@
         lesson.exercises.forEach((e, k) => { if (ids.includes(e.phrase)) S.push({ t: 'ex', e: k, ext }); });
         // A question is asked in the part that teaches its answer: q3 is in the core when a core phrase answers it.
         lesson.dialogue.forEach((q, k) => { if (ids.includes(q.answer)) { need(q, 'dialogue', ext); S.push({ t: 'talk', q: k, ext }); } });
+        // From week 4, "Pregúntame tú": the learner asks a question of this part and the page answers with its reply.
+        const asks = later ? ids.map(ph).find(p => p.reply && /\?$/.test(p.en)) : null;
+        if (asks) { need(asks, 'phrases', ext); S.push({ t: 'askBack', p: asks.id, ext }); }
+        // "Escucha a alguien": two other people talk, in the learner's words, with the Spanish hidden (from week 5).
+        if (!ext && lesson.listen && L.unitOf(n) >= 5) S.push({ t: 'hear' });
       };
       cycle(P.core, false);
       if (P.coreFirst) { S.push({ t: 'ext' }); cycle(all.slice(3), true); }
@@ -133,7 +146,7 @@
   }
   // Where the class is, kept on the phone at every step, so a reload or the back button loses nothing.
   const stash = () => App.writeLocal(App.LKEY, { id: P.id, i: P.i, len: P.screens.length, known: P.known, ext: P.ext, cp: P.cp, ask: P.ask, needG: P.needG, pre: P.pre, conf: P.conf, gq: P.gq, ni: P.ni,
-    bl: P.lesson.built ? P.lesson : undefined });
+    bl: P.lesson.built ? P.lesson : undefined, rv: P.rv && P.rv.length ? P.rv : undefined });
   // A question whose answer is said in neutral words (a name the learner skipped) is not asked: «¿Quién es tu
   // artista favorito?» answered with «Me gusta mi música» would put words in their mouth.
   const skippedTalk = s => s.t === 'talk' && s.q != null && L.isSkipped(P.lesson.phrases.find(x => x.id === P.lesson.dialogue[s.q].answer), V());
@@ -490,8 +503,9 @@
         ${st.help ? `<div class="card phrase"><div class="en">${esc(ans.en)}</div><div class="say">${esc(ans.say)}</div>${App.playBtn(ans.en, 'both')}</div>` : '<p class="center"><button class="link" data-a="help">Ver mi frase en inglés</button></p>'}
         ${sayArea(keywords)}`;
     },
-    askBack: () => {
-      const q = P.back, r = q.item.reply, st = P.st;
+    hear: () => window.YEHear.html(P.lesson.listen, P.st, { noVoice: noVoice(), canPlay: !!App.synth || !noVoice(), play: App.playBtn, next: nextBtn }),
+    askBack: s => {
+      const q = askOf(s), r = q.item.reply, st = P.st;
       return `<div class="step">Pregunta tú</div><h2 class="q">Ahora pregúntame tú</h2>
         <p class="soft">Hazme esta pregunta en inglés, en voz alta, como te salga. Después te respondo.</p><div class="cue">${esc(q.es)}</div>
         ${st.help || st.done ? `<div class="card phrase"><div class="en">${esc(q.en)}</div><div class="say">${esc(q.say)}</div>${App.playBtn(q.en, 'both')}</div>` : '<p class="center"><button class="link" data-a="help">Ver mi pregunta en inglés</button></p>'}
@@ -514,6 +528,7 @@
       if (st.auto === undefined) st.auto = p.en;
       return `${head('Escucha', k, of)}<p class="soft">${nv ? 'Lee la frase. ¿La entendiste?' : 'Escucha la frase. ¿La entendiste?'}</p>
         ${App.synth || !nv ? `<div class="row"><button class="btn btn-dark grow" data-a="play" data-t="${esc(p.en)}" data-m="normal">${App.icon('volume-2')}Otra vez</button><button class="btn btn-ghost grow" data-a="play" data-t="${esc(p.en)}" data-m="slow">${App.icon('hourglass')}Más lento</button></div>` : ''}
+        ${st.ans == null && P.lesson.built === 'minuto' && P.lesson.unit >= YER.FROM_UNIT && YER.missedTwice(U(), p.key) ? `<div class="cue" id="listenEs" style="padding:.4rem">${esc(p.es)}</div>` : ''}
         ${st.ans != null ? '' : written ? `<div class="card phrase" id="listenText"><div class="en">${esc(p.en)}</div><div class="small soft">${nv ? 'Si tu teléfono no la lee en voz alta, léela tú.' : 'Aquí está escrita, sin el español.'}</div></div>`
         : '<p><button class="link small" data-a="listenSee">¿No suena? Ver la frase escrita</button></p>'}
         ${st.ans == null ? `<div class="opts2" style="margin-top:1.2rem"><button class="btn btn-ghost" data-a="listenAns" data-v="0">No la entendí</button><button class="btn btn-primary" data-a="listenAns" data-v="1">La entendí</button></div>`
@@ -534,7 +549,7 @@
   A.reveal = () => { const s = P.screens[P.i]; P.st.shown = true; App.sayEn((s.t === 'try' ? phrase(s.p) : s.cp ? P.items[s.r] : P.review[s.r]).en, 'normal'); rerender(); };
   A.recallAns = el => {
     const s = P.screens[P.i], p = s.cp ? P.items[s.r] : P.review[s.r], hit = el.dataset.v === '1';
-    L.recallResult(U(), p.key, hit, App.today());
+    YER.recall(U(), p.key, hit, App.today());
     if (s.cp && hit) P.cp.recall++;
     App.save(); advance(1);
   };
@@ -555,14 +570,19 @@
     rerender();
   };
   A.help = () => { P.st.help = true; rerender(); };
-  A.askDone = () => { P.st.done = true; App.sayEn(P.back.item.reply.en, 'normal'); rerender(); };
+  // The question the learner asks: the one of Tu repaso (P.back), or a phrase of this lesson that has a reply.
+  const askOf = s => (s && s.p ? Object.assign(phrase(s.p), { item: P.lesson.phrases.find(x => x.id === s.p) }) : P.back);
+  A.askDone = () => { P.st.done = true; App.sayEn(askOf(P.screens[P.i]).item.reply.en, 'normal'); rerender(); };
+  A.hearPlay = el => { const set = U().set; const v = el.dataset.v === 'slow' ? 'slow' : 'normal'; App.say(window.YEHear.parts(P.lesson.listen, v === 'slow' ? set.slow : set.norm, v), { text: P.lesson.listen.title_es, mode: v }); };
+  A.hearSee = () => { P.st.see = true; rerender(); };
+  A.hearPick = el => { P.st.pick = +el.dataset.v; rerender(); };
   A.ext = el => { P.ext = el.dataset.v === '1'; advance(1); };
   A.listenSee = () => { P.st.see = true; rerender(); };
   A.listenAns = el => {
     const s = P.screens[P.i], p = P.items[s.r], user = U();
     P.st.ans = el.dataset.v === '1';
     if (P.st.ans) { P.cp.heard++; if (!user.hid.includes(p.key)) user.hid.push(p.key); }
-    else L.recallResult(user, p.key, false, App.today());
+    else YER.recall(user, p.key, false, App.today());
     App.save(); rerender();
   };
 
@@ -658,7 +678,7 @@
         <div class="card" id="cpResult"><h3>${esc(App.cpLine(r) || 'Repaso terminado.')}</h3>
         <p>${r.of && r.recall >= r.of ? 'Y las dijiste todas de memoria.' : 'Las que no salieron de memoria o de oído vuelven en tu repaso de cada día.'}</p>${nextWeek}
         <div class="keepsake">${App.keepsake('checkpoint', info.n, 'Tu animal guarda un recuerdo de este repaso:')}</div></div>
-        ${weak && ui.fresh ? `<div class="card warm"><h3>Si quieres, otra vuelta</h3><p>Antes de seguir puedes repetir una clase anterior${again.length ? ' con otro de tus temas' : ''} para reforzar. No es obligación: tu próxima clase está disponible igual.</p>
+        ${weak && ui.fresh && !(info.built && info.built.b === 'vuelta') ? `<div class="card warm"><h3>Si quieres, otra vuelta</h3><p>Antes de seguir puedes repetir una clase anterior${again.length ? ' con otro de tus temas' : ''} para reforzar. No es obligación: tu próxima clase está disponible igual.</p>
           ${again.length ? '<div class="stack">' + again.map(x => `<button class="btn btn-ghost full" data-a="start" data-v="${x.topic}-${x.n}"><span>${x.n <= L.SESSIONS ? `Clase ${x.n} · ${App.topicLabel(x.topic)}` : App.classTag(x.topic + '-' + x.n)}</span></button>`).join('') + '</div>' : '<p class="small soft">Las encuentras en «Mi avance», con el botón Repetir.</p>'}</div>` : ''}
         ${info.n === 6 && user.set.es === 'show' && ui.fresh ? `<div class="card" id="esOffer"><h3>¿Probamos con el español escondido?</h3><p class="soft">Desde ahora puedes ver primero la frase en inglés y mirar el español solo si lo necesitas, con un toque.</p>
           <div class="opts2"><button class="btn btn-ghost" data-a="esOffer" data-v="show">No, déjalo visible</button><button class="btn btn-primary" data-a="esOffer" data-v="tap">Sí, probemos</button></div></div>` : ''}

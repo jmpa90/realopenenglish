@@ -39,7 +39,8 @@ module.exports = {
     has(mn.end, 'La próxima semana: «Números y horas».');
     await page.goto(W3); await page.locator('#classCard').waitFor();
     card = await page.locator('#classCard').innerText();
-    has(card, 'Semana 4'); has(card, 'se está escribiendo');
+    has(card, 'Semana 4');   // the next week: being written, or its first class once its lessons are published
+    assert.ok(card.includes('se está escribiendo') || card.includes('Tu clase 1'), card);
     await tab(page, 'avance');
     const av = await clean(page, 'avance');
     has(av, 'Semana 3: Conversemos de verdad'); has(av, 'Tu minuto de la semana 3');
