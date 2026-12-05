@@ -213,6 +213,9 @@ async function serviceWorkerChecks(T) {
   await page.locator('#classCard').waitFor();
   await page.locator('#offlineBar').waitFor();
   has(await page.locator('#offlineBar').innerText(), 'Estás sin conexión');
+  // Nothing covers it, on any screen width (the tabs sit in the top bar from 768 px).
+  assert.ok(await page.evaluate(() => { const b = document.querySelector('#offlineBar [data-a=offlineWhat]'), r = b.getBoundingClientRect();
+    return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === b; }), 'the offline line is not covered');
   await clean(page, 'home, offline');
   await page.getByRole('button', { name: 'Qué puedo hacer' }).click();
   await page.locator('#offlineView').waitFor();
