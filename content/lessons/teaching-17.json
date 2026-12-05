@@ -11,7 +11,7 @@
     {"id": "clen", "type": "choice", "ask_es": "¿Cuánto duran las clases que das o tomas?", "options": [
       {"en": "thirty", "es": "treinta", "say": "ZER-ti"},
       {"en": "forty", "es": "cuarenta", "say": "FOR-ti"},
-      {"en": "forty-five", "es": "cuarenta y cinco", "say": "FOR-ti-faiv"},
+      {"en": "forty-five", "es": "cuarenta y cinco", "say": "for-ti-FAIV"},
       {"en": "sixty", "es": "sesenta", "say": "SIKS-ti"},
       {"en": "ninety", "es": "noventa", "say": "NAIN-ti"}
     ]},
