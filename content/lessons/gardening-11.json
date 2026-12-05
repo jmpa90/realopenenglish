@@ -71,9 +71,9 @@
           "say": "tu-MA-rou"
         },
         {
-          "en": "this weekend",
-          "es": "este fin de semana",
-          "say": "dis UIIK-end"
+          "en": "on Saturday",
+          "es": "el sábado",
+          "say": "on SA-ter-dei"
         },
         {
           "en": "on Sunday",
@@ -286,9 +286,9 @@
     },
     {
       "id": "q3",
-      "en": "How is tomorrow going to be?",
-      "es": "¿Cómo va a estar mañana?",
-      "say": "jau is tu-MA-rou GOU-ing tu bi",
+      "en": "What's the weather like tomorrow?",
+      "es": "¿Cómo va a estar el tiempo mañana?",
+      "say": "uats de UE-der laik tu-MA-rou",
       "answer": "p3",
       "keywords": [
         "going",

@@ -276,9 +276,9 @@
   "dialogue": [
     {
       "id": "q1",
-      "en": "When do you plant a lot?",
-      "es": "¿Cuándo plantas harto?",
-      "say": "uen du iu plant a lat",
+      "en": "When do you plant the most?",
+      "es": "¿Cuándo plantas más?",
+      "say": "uen du iu plant de moust",
       "answer": "p1",
       "keywords": [
         "plant",

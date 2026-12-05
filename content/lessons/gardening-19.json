@@ -259,9 +259,9 @@
       "say": "san"
     },
     {
-      "en": "full sun",
-      "es": "a pleno sol",
-      "say": "ful san",
+      "en": "part shade",
+      "es": "media sombra",
+      "say": "part sheid",
       "heard": true
     }
   ],

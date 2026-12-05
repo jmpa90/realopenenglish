@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Mi año con las plantas",
-  "goal_es": "Vas a poder contar qué haces cada primavera y en otoño, cuándo nunca riegas, y preguntarle a otra persona qué hace en invierno.",
+  "goal_es": "Vas a poder contar qué haces cada primavera y en otoño, cuándo no riegas nunca, y preguntarle a otra persona qué hace en invierno.",
   "slots": [
     {
       "id": "springdo",
@@ -90,7 +90,7 @@
     {
       "id": "neverwhen",
       "type": "choice",
-      "ask_es": "¿Cuándo nunca riegas?",
+      "ask_es": "¿Cuándo no riegas nunca?",
       "options": [
         {
           "en": "at noon",
@@ -266,9 +266,9 @@
     },
     {
       "id": "q3",
-      "en": "When do you never water?",
-      "es": "¿Cuándo nunca riegas?",
-      "say": "uen du iu NE-ver UO-ter",
+      "en": "When don't you water?",
+      "es": "¿Cuándo no riegas nunca?",
+      "say": "uen dount iu UO-ter",
       "answer": "p3",
       "keywords": [
         "never",

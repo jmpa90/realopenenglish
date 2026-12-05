@@ -151,9 +151,9 @@
     },
     {
       "id": "p4",
-      "en": "When did you start with plants?",
+      "en": "When did you start gardening?",
       "es": "¿Cuándo empezaste tú con las plantas?",
-      "say": "uen did iu start uiz plants",
+      "say": "uen did iu start GAR-de-ning",
       "reply": {
         "en": "Ten years ago.",
         "es": "Hace diez años.",
@@ -220,9 +220,9 @@
       },
       {
         "who": "b",
-        "en": "Now, yes. I started with one cactus.",
+        "en": "Now I do. I started with one cactus.",
         "es": "Ahora sí. Empecé con un cactus.",
-        "say": "nau ies ai STAR-tid uiz uan KAK-tas"
+        "say": "nau ai du ai STAR-tid uiz uan KAK-tas"
       },
       {
         "who": "a",
@@ -324,9 +324,9 @@
     },
     {
       "id": "q3",
-      "en": "What are plants for you today?",
-      "es": "¿Qué son las plantas para ti hoy?",
-      "say": "uat ar plants for iu tu-DEI",
+      "en": "What do plants mean to you today?",
+      "es": "¿Qué significan las plantas para ti hoy?",
+      "say": "uat du plants miin tu iu tu-DEI",
       "answer": "p3",
       "keywords": [
         "part",

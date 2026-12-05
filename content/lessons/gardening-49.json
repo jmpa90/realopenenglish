@@ -149,9 +149,9 @@
     },
     {
       "id": "p2",
-      "en": "I started with plants {agohow} ago.",
+      "en": "I started gardening {agohow} ago.",
       "es": "Empecé con las plantas hace {agohow}.",
-      "say": "ai STAR-tid uiz plants {agohow} a-GOU"
+      "say": "ai STAR-tid GAR-de-ning {agohow} a-GOU"
     },
     {
       "id": "p3",
