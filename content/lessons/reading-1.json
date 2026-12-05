@@ -53,13 +53,6 @@
     "text_es": "En inglés la frase parte por la persona: «I like». El «me» del español no se usa.",
     "why_es": "En español decimos «Me gusta leer». En inglés la frase parte por la persona: «I like». No existe un «me» adelante. Para decir que te gusta hacer algo, se agrega «to» y la acción: «I like to read»."
   },
-  "sound": {
-    "id": "long-i",
-    "title_es": "La i larga de read",
-    "text_es": "La i larga se estira, con la boca como en una sonrisa. La i corta es rápida.",
-    "words": [{"en": "read", "say": "riid", "mark": "ea", "mark_say": "ii"}, {"en": "is", "say": "is", "mark": "i", "mark_say": "i"}],
-    "why_es": "En español hay una sola i. En inglés hay dos: una larga y una corta. Read tiene la larga: estira la boca como en una sonrisa y alárgala, «riid». Is tiene la corta, relajada y rápida."
-  },
   "hunt": [
     {"en": "book", "es": "libro", "say": "buk"},
     {"en": "read", "es": "leer", "say": "riid"},

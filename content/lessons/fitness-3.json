@@ -64,13 +64,6 @@
     "text_es": "Después de «can» la acción va directo, sin «to».",
     "why_es": "Después de «I can» y de «I can't» viene la acción directamente, sin «to»: «I can swim», «I can't run fast». En cambio «I want» sí lleva «to»: «I want to feel better». Y fíjate: en español decimos «sé nadar», pero en inglés es «I can swim»."
   },
-  "sound": {
-    "id": "w",
-    "title_es": "La w es una «u» rápida",
-    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
-    "words": [{"en": "want", "say": "uant", "mark": "w", "mark_say": "u"}, {"en": "swim", "say": "suim", "mark": "w", "mark_say": "u"}],
-    "why_es": "La w en inglés suena como una «u» corta que se une a la vocal que sigue. Want es «uant» y swim es «suim». No es una «b» ni una «gu»."
-  },
   "hunt": [
     {"en": "sport", "es": "deporte", "say": "sport"},
     {"en": "swim", "es": "nadar", "say": "suim"},

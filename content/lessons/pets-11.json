@@ -58,13 +58,6 @@
     "text_es": "«Voy a» es «I'm going to», pieza por pieza. Después va la acción.",
     "why_es": "«Voy a comprar» es «I'm going to buy». La fórmula es I'm going to y después la acción, sin cambiarla: «I'm going to see», «I'm going to play». Para nosotros es We're going to. Sirve para planes, igual que «voy a» en español."
   },
-  "sound": {
-    "id": "ng",
-    "title_es": "La ng de going",
-    "text_es": "La g del final no se dice sola. El sonido sale por la nariz, como la n de «tengo».",
-    "words": [{"en": "going", "say": "GOU-ing", "mark": "ng", "mark_say": "ng"}],
-    "why_es": "Going termina en un sonido que sale por la nariz: «GOU-ing». La g no se dice aparte: no es «goin-g». La lengua se queda atrás, como en la n de «tengo», y ahí se corta."
-  },
   "hunt": [
     {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
     {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},

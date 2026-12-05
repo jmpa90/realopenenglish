@@ -67,13 +67,6 @@
     "text_es": "En español basta «no». En inglés va «don't» antes de la acción.",
     "why_es": "En español basta con «no»: «No trabajo los domingos». En inglés se pone don't antes de la acción: «I don't work on Sundays». Nunca se dice «I no work». Don't es la forma corta de do not."
   },
-  "sound": {
-    "id": "h",
-    "title_es": "La h de help sí suena",
-    "text_es": "En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave.",
-    "words": [{"en": "help", "say": "jelp", "mark": "h", "mark_say": "j"}],
-    "why_es": "En inglés la h se dice: es un soplo de aire, como una j muy suave, sin raspar. Help suena «jelp», no «elp». Pon la mano frente a la boca: tienes que sentir el aire."
-  },
   "hunt": [
     {"en": "help", "es": "ayuda, ayudar", "say": "jelp"},
     {"en": "busy", "es": "con mucho trabajo, ocupado", "say": "BI-si"},

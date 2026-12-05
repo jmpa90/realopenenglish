@@ -163,13 +163,6 @@
     "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».",
     "why_es": "En español la pregunta se nota en la voz. En inglés empieza con Do: «Do you like soccer?». Para responder no basta con yes: se repite el do, «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?»."
   },
-  "sound": {
-    "id": "v",
-    "title_es": "La v de love",
-    "text_es": "La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b».",
-    "words": [{"en": "love", "say": "lav", "mark": "v", "mark_say": "v"}],
-    "why_es": "La v de love no es una b. Apoya los dientes de arriba en el labio de abajo y deja salir el aire con voz, como una f que vibra: «lav». Escucha y repite: love."
-  },
   "hunt": [
     {
       "en": "fan",

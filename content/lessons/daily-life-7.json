@@ -66,13 +66,6 @@
     "text_es": "La hora lleva «at». El día lleva «on».",
     "why_es": "En español decimos «a las siete» y «los sábados». En inglés la hora lleva at: «at seven». El día lleva on: «on Saturdays», con una s al final cuando es todos los sábados. Y los días se escriben siempre con mayúscula."
   },
-  "sound": {
-    "id": "th-d",
-    "title_es": "La th de There's y de the",
-    "text_es": "Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes.",
-    "words": [{"en": "There's", "say": "ders", "mark": "Th", "mark_say": "d"}, {"en": "the", "say": "de", "mark": "th", "mark_say": "d"}],
-    "why_es": "Esta th se parece a la d suave de «nada»: la punta de la lengua toca apenas los dientes de arriba. There's suena «ders» y the suena «de». No es una t, ni una d fuerte como la de «dos»."
-  },
   "hunt": [
     {"en": "near", "es": "cerca", "say": "nir"},
     {"en": "Saturday", "es": "sábado", "say": "SA-ter-dei"},

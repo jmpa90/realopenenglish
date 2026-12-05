@@ -60,13 +60,6 @@
     "text_es": "En español basta «no». En inglés va «don't» antes de la acción.",
     "why_es": "En español basta con poner «no» adelante: «No escucho música». En inglés se usa «don't» antes de la acción: «I don't listen to music at work». No se dice «I no listen». Don't es la forma corta de do not."
   },
-  "sound": {
-    "id": "h",
-    "title_es": "La h sí suena",
-    "text_es": "En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave.",
-    "words": [{"en": "happy", "say": "JA-pi", "mark": "h", "mark_say": "J"}, {"en": "home", "say": "joum", "mark": "h", "mark_say": "j"}],
-    "why_es": "En español la h es muda. En inglés se dice, como una «j» muy suave, solo con aire: happy es «JA-pi» y home es «joum». No raspes la garganta: es apenas un soplo."
-  },
   "hunt": [
     {"en": "happy", "es": "feliz, alegre", "say": "JA-pi"},
     {"en": "always", "es": "siempre", "say": "OL-ueis"},

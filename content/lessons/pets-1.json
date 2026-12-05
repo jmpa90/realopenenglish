@@ -60,13 +60,6 @@
     "text_es": "«Tengo» ya dice quién. En inglés la acción sola no basta: siempre va «I» adelante.",
     "why_es": "En español decimos «Tengo» o «Juego» y ya se entiende quién. En inglés hay que decirlo siempre: «Tengo» es «I have» y «Juego» es «I play». La palabra I (yo) va adelante y se escribe siempre con mayúscula."
   },
-  "sound": {
-    "id": "v",
-    "title_es": "La v de love y have",
-    "text_es": "La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b».",
-    "words": [{"en": "love", "say": "lav", "mark": "v", "mark_say": "v"}, {"en": "have", "say": "jav", "mark": "v", "mark_say": "v"}],
-    "why_es": "En inglés la v no suena como la b. Apoya los dientes de arriba en el labio de abajo y deja salir el aire con voz, como una f que vibra. Escucha y repite: love, have."
-  },
   "hunt": [
     {"en": "cat", "es": "gato", "say": "kat"},
     {"en": "love", "es": "amar, encantar", "say": "lav"},
@@ -119,13 +112,6 @@
         "show": {"kind": "missing", "options": ["I", "My"]},
         "text_es": "«Quiero» ya dice quién. En inglés la acción sola no basta: siempre va «I» adelante.",
         "why_es": "En español decimos «Quiero» o «Pienso» y ya se entiende quién. En inglés hay que decirlo siempre: «Quiero» es «I love» y «Pienso» es «I think». La palabra I (yo) va adelante y se escribe siempre con mayúscula."
-      },
-      "sound": {
-        "id": "v",
-        "title_es": "La v de love y favorite",
-        "text_es": "La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b».",
-        "words": [{"en": "love", "say": "lav", "mark": "v", "mark_say": "v"}, {"en": "favorite", "say": "FEI-vrit", "mark": "v", "mark_say": "v"}],
-        "why_es": "En inglés la v no suena como la b. Apoya los dientes de arriba en el labio de abajo y deja salir el aire con voz, como una f que vibra. Escucha y repite: love, favorite."
       },
       "exercises": [
         {"type": "choose_meaning", "phrase": "p1"},

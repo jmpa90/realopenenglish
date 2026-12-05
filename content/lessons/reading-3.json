@@ -52,13 +52,6 @@
     "text_es": "En español las dos acciones van pegadas. En inglés, entre «want» y la acción va «to».",
     "why_es": "«Quiero leer» se dice «I want to read». Entre «want» y la acción siempre va «to»: en español no existe esa palabra, pero en inglés no se puede saltar. No se dice «I want read». En cambio, después de «I can» no va: «I can read»."
   },
-  "sound": {
-    "id": "final",
-    "title_es": "La t del final se dice",
-    "text_es": "En inglés las letras del final se dicen, cortitas y claras.",
-    "words": [{"en": "want", "say": "uant", "mark": "wan<t>", "mark_say": "uan<t>"}, {"en": "fast", "say": "fast", "mark": "fas<t>", "mark_say": "fas<t>"}, {"en": "can't", "say": "kant", "mark": "can'<t>", "mark_say": "kan<t>"}],
-    "why_es": "En español casi ninguna palabra termina en t, y tendemos a comérnosla. En inglés hay que decirla, aunque sea cortita: want, fast, can't. En can't es clave: sin la t suena como can, y se entiende lo contrario."
-  },
   "hunt": [
     {"en": "fast", "es": "rápido", "say": "fast"},
     {"en": "in English", "es": "en inglés", "say": "in IN-glish"},

@@ -51,13 +51,6 @@
     "text_es": "En español la pregunta se nota en la voz. En inglés empieza con «Do».",
     "why_es": "En español una pregunta se nota por el tono: «¿Necesitas ayuda?». En inglés se pone Do you al principio: «Do you need help». Do no se traduce: solo avisa que viene una pregunta."
   },
-  "sound": {
-    "id": "h",
-    "title_es": "La h de hello sí suena",
-    "text_es": "En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave.",
-    "words": [{"en": "Hello", "say": "je-LOU", "mark": "H", "mark_say": "j"}, {"en": "help", "say": "jelp", "mark": "h", "mark_say": "j"}],
-    "why_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave, sin raspar. Hello suena «je-LOU» y help suena «jelp». Si no la dices, cuesta entenderte."
-  },
   "hunt": [
     {"en": "help", "es": "ayuda, ayudar", "say": "jelp"},
     {"en": "okay", "es": "bien, de acuerdo", "say": "ou-KEI"},

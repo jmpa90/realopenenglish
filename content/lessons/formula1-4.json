@@ -59,14 +59,7 @@
     "focus": ["it's"],
     "show": {"kind": "missing", "options": ["it's", "is"]},
     "text_es": "Después de «because» va una frase completa: «it's», no solo «is».",
-    "why_es": "Because es «porque». En español decimos «porque es rápida» y no hace falta más. En inglés la razón es una frase completa, y no puede faltar el it's: «because it's fast», «because it's exciting». Decir «because is fast» es el error más común."
-  },
-  "sound": {
-    "id": "v",
-    "title_es": "La v se dice con los dientes",
-    "text_es": "La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b».",
-    "words": [{"en": "very", "say": "VE-ri", "mark": "v", "mark_say": "V"}],
-    "why_es": "En español la v y la b suenan igual. En inglés no. Para la v, los dientes de arriba tocan el labio de abajo y sale aire, como una f con voz. Pruébalo con very: «VE-ri». Si juntas los dos labios, suena b y parece otra palabra."
+    "why_es": "Because es «porque». En español decimos «porque es rápida» y no hace falta más. En inglés la razón es una frase completa, y no puede faltar el it's: «because it's fast», «because it's exciting». Si se te escapa «because is fast», te entienden igual."
   },
   "hunt": [
     {"en": "because", "es": "porque", "say": "bi-KOS"},

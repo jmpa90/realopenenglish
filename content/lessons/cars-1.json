@@ -58,7 +58,7 @@
     {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
     {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
     {"en": "a fan", "es": "fanático, fanática", "say": "a fan"},
-    {"en": "of", "es": "de", "say": "ov", "note_es": "Termina con sonido de v suave, no de f."}
+    {"en": "of", "es": "de", "say": "ov"}
   ],
   "tip": {
     "id": "i-like",
@@ -69,13 +69,6 @@
     "show": {"kind": "missing", "options": ["I", "Me"]},
     "text_es": "En inglés la frase parte por la persona: «I like». El «me» del español no se usa.",
     "why_es": "En español decimos «Me gustan los autos»: la frase parte por lo que gusta. En inglés el orden es otro: primero la persona, I; después like, y al final lo que te gusta: «I like cars». No lleva «me» ni «the», y es igual para una cosa o para varias."
-  },
-  "sound": {
-    "id": "silent-e",
-    "title_es": "La e del final no suena",
-    "text_es": "La e del final se escribe pero no se dice. La palabra termina en la consonante.",
-    "words": [{"en": "like", "say": "laik", "mark": "lik<e>"}, {"en": "have", "say": "jav", "mark": "hav<e>"}, {"en": "favorite", "say": "FEI-vrit", "mark": "favorit<e>"}],
-    "why_es": "En muchas palabras en inglés la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Have no es «ja-ve»: es «jav». Y favorite termina en t: «FEI-vrit»."
   },
   "hunt": [
     {"en": "cars", "es": "autos", "say": "kars"},

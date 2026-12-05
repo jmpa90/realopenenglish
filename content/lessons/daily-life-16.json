@@ -187,13 +187,6 @@
     "text_es": "Con «We» la acción queda igual que con «I». Solo cambia quién.",
     "why_es": "En español la acción cambia: converso, conversamos; cocino, cocinamos. En inglés queda igual y solo cambia quién: «I cook», «We cook». Por eso We nunca se puede saltar."
   },
-  "sound": {
-    "id": "er",
-    "title_es": "El final de together",
-    "text_es": "El final suena «er» suave, con la lengua recogida y sin vibrar.",
-    "words": [{"en": "together", "say": "tu-GUE-der", "mark": "togeth<er>", "mark_say": "tu-GUE-d<er>"}],
-    "why_es": "La última sílaba de together no es «der» con e clara ni «dor»: es una r suave, con la lengua recogida y sin vibrar: «tu-GUE-der». Escucha y repite: together."
-  },
   "hunt": [
     {
       "en": "together",

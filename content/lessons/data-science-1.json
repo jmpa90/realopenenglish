@@ -52,7 +52,7 @@
   "words": [
     {"en": "I work", "es": "trabajo", "say": "ai uerk"},
     {"en": "with", "es": "con", "say": "uiz"},
-    {"en": "data", "es": "datos", "say": "DEI-ta", "note_es": "Se dice igual para un dato o para muchos. La primera a suena «ei»."},
+    {"en": "data", "es": "datos", "say": "DEI-ta", "note_es": "Se dice igual para un dato o para muchos."},
     {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
     {"en": "I use", "es": "uso", "say": "ai ius"},
     {"en": "every week", "es": "todas las semanas", "say": "EV-ri uiik"},
@@ -67,13 +67,6 @@
     "show": {"kind": "missing", "options": ["a", "an"]},
     "text_es": "En inglés tu ocupación lleva «a» adelante. Antes de un sonido de vocal es «an».",
     "why_es": "En español decimos «Soy analista», sin nada antes. En inglés, la profesión u ocupación lleva «a» adelante: «I'm a data analyst», «I'm a student». Sin esa «a» la frase suena incompleta. Si lo que sigue empieza con sonido de vocal, se usa «an»: «an ML engineer»."
-  },
-  "sound": {
-    "id": "er",
-    "title_es": "Work no suena «uork»",
-    "text_es": "Estas letras suenan parecido a «er», con la boca casi cerrada.",
-    "words": [{"en": "work", "say": "uerk", "mark": "or", "mark_say": "er"}],
-    "why_es": "La «or» de work no suena como se escribe. Suena parecido a «er», con la boca casi cerrada: «uerk». Escúchala lento y repite: I work."
   },
   "hunt": [
     {"en": "data", "es": "datos", "say": "DEI-ta"},

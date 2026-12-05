@@ -62,13 +62,6 @@
     "text_es": "En pasado, «get» cambia entera a «got». Se aprende como una palabra nueva.",
     "why_es": "Para contar lo que ya hiciste, muchas acciones en inglés cambian por completo y se aprenden como palabras nuevas: get up pasa a got up, have pasa a had y go pasa a went. Lo bueno es que no cambian según la persona, como en español: aprendes una sola forma y te sirve siempre."
   },
-  "sound": {
-    "id": "ed",
-    "title_es": "La -ed del pasado casi no suena",
-    "text_es": "La e de -ed no se dice. Solo se agrega una «t» o una «d» corta al final.",
-    "words": [{"en": "talked", "say": "tokt", "mark": "ed", "mark_say": "tok<t>"}, {"en": "watched", "say": "uacht", "mark": "ed", "mark_say": "uach<t>"}, {"en": "cooked", "say": "kukt", "mark": "ed", "mark_say": "kuk<t>"}],
-    "why_es": "Talked se escribe con -ed, pero esa e no se dice: es «tokt», de una sola sílaba. Lo mismo pasa con watched («uacht») y cooked («kukt»). No digas «tok-ed»: solo agrega una t cortita al final."
-  },
   "hunt": [
     {"en": "last night", "es": "anoche", "say": "last nait"},
     {"en": "I went", "es": "fui", "say": "ai uent"},

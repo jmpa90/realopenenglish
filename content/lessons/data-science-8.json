@@ -66,13 +66,6 @@
     "text_es": "Para contar lo que ya pasó, «is» y «am» cambian a «was».",
     "why_es": "Para hablar de algo que ya pasó, am e is cambian a was: «I'm busy» pasa a «I was busy», «It's a good week» pasa a «It was a good week». En español hay varias formas (fui, estuve, era, estaba); en inglés basta con was."
   },
-  "sound": {
-    "id": "w",
-    "title_es": "Was y week empiezan con una u rápida",
-    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
-    "words": [{"en": "was", "say": "uas", "mark": "w", "mark_say": "u"}, {"en": "week", "say": "uiik", "mark": "w", "mark_say": "u"}],
-    "why_es": "La w en inglés suena como una u corta, pegada a la vocal que sigue. Was se dice «uas», de un solo golpe, y week se dice «uiik». No es una v ni una «gu»."
-  },
   "hunt": [
     {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
     {"en": "busy", "es": "ocupado, con mucho trabajo", "say": "BI-si"},

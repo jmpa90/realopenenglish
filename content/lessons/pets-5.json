@@ -55,13 +55,6 @@
     "text_es": "En inglés siempre se dice quién. Es «He's» para él y «She's» para ella.",
     "why_es": "En español decimos «Es divertida» y no hace falta más. En inglés siempre se dice quién: He's si tu mascota es macho, She's si es hembra. La terminación 's es la forma corta de is, que sirve para «es» y para «está»: «She's funny», «She's happy at home»."
   },
-  "sound": {
-    "id": "sh",
-    "title_es": "La sh de She's",
-    "text_es": "Es el sonido de pedir silencio: «shhh». No es la «ch» de «chao».",
-    "words": [{"en": "She's", "say": "shiis", "mark": "Sh", "mark_say": "sh"}],
-    "why_es": "Es el sonido con que se pide silencio: «shhh». She's suena «shiis». No es la ch de «chao»: la lengua no golpea, el aire sale suave y largo."
-  },
   "hunt": [
     {"en": "family", "es": "familia", "say": "FA-mi-li"},
     {"en": "cute", "es": "tierno, lindo", "say": "kiut"},

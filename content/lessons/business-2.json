@@ -58,13 +58,6 @@
     "text_es": "«But» es «pero» y va igual que en español: entre las dos ideas.",
     "why_es": "But es «pero»: une dos ideas cuando la segunda le da otro sentido a la primera. «It's a lot of work, but it's mine» es «Es mucho trabajo, pero es mío». Fíjate que después de but se repite it's: en inglés no se puede omitir."
   },
-  "sound": {
-    "id": "o-a",
-    "title_es": "La o de lot suena casi como una a",
-    "text_es": "Esta o se dice con la boca bien abierta. Suena casi como una «a».",
-    "words": [{"en": "lot", "say": "lat", "mark": "o", "mark_say": "a"}],
-    "why_es": "En inglés americano, la o de lot no suena como nuestra o. Se abre bien la boca y sale casi una a: «lat». Por eso «a lot» se dice «a lat». Pasa lo mismo en otras palabras cortas, como job y not."
-  },
   "hunt": [
     {"en": "boss", "es": "jefe, jefa", "say": "bos"},
     {"en": "customers", "es": "clientes", "say": "KAS-to-mers"},

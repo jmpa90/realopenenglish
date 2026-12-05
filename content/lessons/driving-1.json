@@ -61,13 +61,6 @@
     "text_es": "«I'm» sirve para «soy» y también para «estoy». En inglés es una sola palabra.",
     "why_es": "En español tenemos dos palabras: «soy conductor» y «estoy en la calle». En inglés las dos se dicen igual, con I'm: «I'm a driver», «I'm on the road». I'm es la forma corta de I am."
   },
-  "sound": {
-    "id": "r",
-    "title_es": "La r de road no vibra",
-    "text_es": "La r del inglés no vibra. La lengua se va hacia atrás y no toca nada.",
-    "words": [{"en": "road", "say": "roud", "mark": "r", "mark_say": "r"}, {"en": "driver", "say": "DRAI-ver", "mark": "r", "mark_say": "R"}],
-    "why_es": "La r del inglés no es la nuestra. La lengua se echa un poco hacia atrás y no toca nada: no golpea ni vibra. Al principio de una palabra tampoco es la «rr» de «ruta». Prueba con road, «roud», y con driver."
-  },
   "hunt": [
     {"en": "driver", "es": "conductor, conductora", "say": "DRAI-ver"},
     {"en": "road", "es": "calle, camino, carretera", "say": "roud"},

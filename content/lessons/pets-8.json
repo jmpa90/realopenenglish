@@ -53,13 +53,6 @@
     "text_es": "Para contar lo que ya pasó, «is» y «am» cambian a «was».",
     "why_es": "Para hablar de algo que ya pasó, am e is cambian a was: «I'm nervous» pasa a «I was nervous», «It's quick» pasa a «It was quick». En español hay varias formas (fue, estuvo, era, estaba); en inglés basta con was."
   },
-  "sound": {
-    "id": "w",
-    "title_es": "Was suena «uas»",
-    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
-    "words": [{"en": "was", "say": "uas", "mark": "w", "mark_say": "u"}, {"en": "with", "say": "uiz", "mark": "w", "mark_say": "u"}],
-    "why_es": "La w en inglés es una u rápida, pegada a la vocal que sigue. Was se dice «uas», de un solo golpe, y with se dice «uiz». No es una v ni una «gu»."
-  },
   "hunt": [
     {"en": "vet", "es": "veterinario", "say": "vet"},
     {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},

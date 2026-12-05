@@ -74,13 +74,6 @@
     "text_es": "En inglés tu ocupación lleva «a» adelante. Antes de un sonido de vocal es «an».",
     "why_es": "En español decimos «Soy abogado», sin nada antes. En inglés el cargo lleva «a» adelante: «I'm a lawyer». Si la palabra empieza con sonido de vocal, se usa «an»: «I'm an accountant», «I'm an engineer». Sin esa palabra la frase suena incompleta."
   },
-  "sound": {
-    "id": "h",
-    "title_es": "La h de Hi sí suena",
-    "text_es": "En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave.",
-    "words": [{"en": "Hi", "say": "jai", "mark": "H", "mark_say": "j"}],
-    "why_es": "En español la h es muda. En inglés se pronuncia: es un soplo de aire, como una j muy suave, sin raspar. Hi se dice «jai». Si no dices la h, suena igual que I, que significa «yo»."
-  },
   "hunt": [
     {"en": "office", "es": "oficina", "say": "O-fis"},
     {"en": "work", "es": "trabajo, trabajar", "say": "uerk"},

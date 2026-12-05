@@ -61,13 +61,6 @@
     "text_es": "«Voy a» es «I'm going to», pieza por pieza. Después va la acción.",
     "why_es": "En español decimos «voy a descansar». En inglés es casi igual, pieza por pieza: «I'm going to rest». No se puede saltar el I'm del principio ni el to antes de la acción. Si el plan es de dos o más personas, solo cambia el comienzo: «We're going to…» es «Vamos a…»."
   },
-  "sound": {
-    "id": "ng",
-    "title_es": "Going termina en ng, sin una g fuerte",
-    "text_es": "La g del final no se dice sola. El sonido sale por la nariz, como la n de «tengo».",
-    "words": [{"en": "going", "say": "GOU-ing", "mark": "ng", "mark_say": "ng"}],
-    "why_es": "En going, la g del final no se dice sola. El sonido ng sale por la nariz, como la n de «tengo» justo antes de la g. Se dice «GOU-ing» y el sonido se apaga suave: no es «GOU-in», y tampoco termina con un golpe de g."
-  },
   "hunt": [
     {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
     {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},

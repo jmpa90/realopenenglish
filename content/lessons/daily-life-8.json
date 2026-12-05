@@ -65,13 +65,6 @@
     "text_es": "Para contar lo que ya pasó, «is» y «am» cambian a «was».",
     "why_es": "Para hablar de algo que ya pasó, I'm e It's cambian a was: «I'm at home» pasa a «I was at home», «It's a long day» pasa a «It was a long day». En español hay que elegir entre fue, estuvo, era y estaba. En inglés basta con was."
   },
-  "sound": {
-    "id": "w",
-    "title_es": "Was suena «uas»",
-    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
-    "words": [{"en": "was", "say": "uas", "mark": "w", "mark_say": "u"}, {"en": "weekend", "say": "UIIK-end", "mark": "w", "mark_say": "U"}],
-    "why_es": "La w en inglés es una u rápida, pegada a la vocal que sigue. Was se dice «uas», de un solo golpe, y weekend empieza igual: «UIIK-end». No es una v ni una «gu»."
-  },
   "hunt": [
     {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
     {"en": "weekend", "es": "fin de semana", "say": "UIIK-end"},

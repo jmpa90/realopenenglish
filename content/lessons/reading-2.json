@@ -68,13 +68,6 @@
     "text_es": "«Always», «sometimes» y «never» van entre «I» y la acción.",
     "why_es": "En español movemos «siempre» con libertad: «Siempre leo en la cama», «Leo siempre en la cama». En inglés always y never van justo antes de la acción: «I always read in bed». Con «I'm» van después: «I'm never bored». Y never no lleva don't: ya dice que no."
   },
-  "sound": {
-    "id": "th-z",
-    "title_es": "La th de with",
-    "text_es": "Para esta th, la punta de la lengua va entre los dientes y sale aire.",
-    "words": [{"en": "with", "say": "uiz", "mark": "th", "mark_say": "z"}],
-    "why_es": "Para la th de with, pon la punta de la lengua entre los dientes y sopla suave. Es como una s dicha con la punta de la lengua afuera, y por eso la escribimos «uiz». No es una «t» ni una «s»."
-  },
   "hunt": [
     {"en": "good book", "es": "buen libro", "say": "gud buk"},
     {"en": "always", "es": "siempre", "say": "OL-ueis"},

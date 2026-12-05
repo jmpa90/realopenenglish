@@ -44,13 +44,6 @@
     "text_es": "Después de «can» la acción va directo, sin «to».",
     "why_es": "Después de «I can» y de «I can't» viene la acción directamente, sin «to»: «I can show you», «I can talk». Can no cambia nunca: es igual para «puedo», «puedes» y «podemos»."
   },
-  "sound": {
-    "id": "sh",
-    "title_es": "La sh de show",
-    "text_es": "Es el sonido de pedir silencio: «shhh». No es la «ch» de «chao».",
-    "words": [{"en": "show", "say": "shou", "mark": "sh", "mark_say": "sh"}],
-    "why_es": "La sh es el sonido que hacemos para pedir silencio: «shhh». No es la «ch» de «chao»: el aire sale suave y largo. Show empieza con ese sonido: «shou»."
-  },
   "hunt": [
     {"en": "I can", "es": "puedo", "say": "ai kan"},
     {"en": "I can't", "es": "no puedo", "say": "ai kant"},

@@ -48,13 +48,6 @@
     "text_es": "Para preguntar por lo que ya pasó, la pregunta empieza con «Did».",
     "why_es": "Para preguntar por algo que ya pasó, la pregunta parte con Did you. Y como Did ya avisa que es pasado, la acción vuelve a su forma simple: se dice «I slept well», pero se pregunta «Did you sleep well». Con didn't pasa lo mismo: «I didn't understand»."
   },
-  "sound": {
-    "id": "s-start",
-    "title_es": "Sleep empieza con s, sin «e» adelante",
-    "text_es": "La palabra parte directo con la «s», sin una «e» adelante.",
-    "words": [{"en": "sleep", "say": "sliip", "mark": "s", "mark_say": "s"}, {"en": "slept", "say": "slept", "mark": "s", "mark_say": "s"}],
-    "why_es": "En español ninguna palabra empieza con s seguida de otra consonante, y por eso se nos escapa una e: «esliip». En inglés se parte directo con la s, como un silbido corto: «sliip», «slept». Alarga la s un momento y después di el resto."
-  },
   "hunt": [
     {"en": "sleep well", "es": "que duermas bien", "say": "sliip uel"},
     {"en": "I didn't", "es": "yo no… (en pasado)", "say": "ai DI-dent"},

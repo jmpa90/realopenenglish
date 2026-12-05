@@ -45,7 +45,7 @@
     {"id": "p5", "en": "{poss} favorite team is {buddyteam}.", "es": "Su equipo favorito es {buddyteam}.", "say": "{poss} FEI-vrit tiim is {buddyteam}"}
   ],
   "words": [
-    {"en": "talk about", "es": "hablar de", "say": "tok a-BAUT", "note_es": "La l de talk no se dice: suena «tok»."},
+    {"en": "talk about", "es": "hablar de", "say": "tok a-BAUT"},
     {"en": "with", "es": "con", "say": "uiz"},
     {"en": "He's", "es": "él es, él está", "say": "jiis", "note_es": "Es la forma corta de He is."},
     {"en": "She's", "es": "ella es, ella está", "say": "shiis", "note_es": "Es la forma corta de She is."},
@@ -62,13 +62,6 @@
     "show": {"kind": "missing", "options": ["He's", "She's"]},
     "text_es": "En inglés siempre se dice quién. Es «He's» para él y «She's» para ella.",
     "why_es": "En español basta con decir «Es mi papá». En inglés siempre se dice quién: «He's my dad» si es hombre, «She's my mom» si es mujer. La terminación 's es la forma corta de is, la misma palabra para «es» y para «está»."
-  },
-  "sound": {
-    "id": "h",
-    "title_es": "La h de He's sí suena",
-    "text_es": "En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave.",
-    "words": [{"en": "He's", "say": "jiis", "mark": "H", "mark_say": "j"}, {"en": "Her", "say": "jer", "mark": "H", "mark_say": "j"}],
-    "why_es": "En inglés la h se dice: es un soplo de aire, como una j muy suave, sin raspar. He's suena «jiis» y Her suena «jer». Si no la dices, He's se confunde con is."
   },
   "hunt": [
     {"en": "fans", "es": "fanáticos, hinchas", "say": "fans"},
