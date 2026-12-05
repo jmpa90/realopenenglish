@@ -140,63 +140,21 @@ def word_starts(text, timings, shift):
 CLINGS = set('a an the to of in on at for with from by about into my your his her its our their this that these those and or but'.split())
 
 
-def pause_plan(words, cfg, dense=False, scale=1.0):
-    """Where the slow file pauses: {index of a word: seconds of silence before it}. After a comma or a stop,
-    cfg['punct']; in a short phrase (cfg['short'] words or fewer) before every word, cfg['short_gap']; in a longer
-    one after every cfg['every'] words, cfg['group'] (dense: before every word). Never right after a word of CLINGS
-    (the cut moves on). scale lengthens every silence."""
-    gaps, run, short = {}, 0, len(words) <= cfg['short']
+def pause_plan(words, cfg, dense=False):
+    """Before which words the slow file pauses (indexes): after a comma or a stop; in a short phrase
+    (cfg['short'] words or fewer) before every word; in a longer one after every cfg['every'] words (dense: before
+    every word). Never right after a word of CLINGS (the pause moves on to the next word)."""
+    at, run, short = set(), 0, len(words) <= cfg['short']
     for i in range(1, len(words)):
         prev = words[i - 1]
         run += 1
         if prev[-1] in ',.?!;:':
-            gaps[i], run = cfg['punct'] * scale, 0
+            at.add(i); run = 0
         elif prev.lower().strip('"\'“”‘’') in CLINGS:
             continue
-        elif short:
-            gaps[i], run = cfg['short_gap'] * scale, 0
-        elif dense or run >= cfg['every']:
-            gaps[i], run = cfg['group'] * scale, 0
-    return gaps
-
-
-def with_pauses(text, audio, tm, cfg, dense=False, scale=1.0):
-    """The slow file with short silences between word groups (pause_plan). Each cut is put at the quietest 10 ms
-    around the start the model gives the word, with 6 ms fades, so it does not click. Returns (audio, word
-    starts in seconds in that audio), or (audio, None) when the words and the model's timings do not line up (then
-    the file has no pauses)."""
-    starts = word_starts(text, tm, 0.0)
-    if not starts or not cfg:
-        return audio, None
-    words, x = text.split(), np.asarray(audio, np.float32)
-    starts = [t / 100 for t in starts]
-    win, step, fade = int(0.01 * SR), int(0.002 * SR), int(0.006 * SR)
-    out, last, added = [], 0, 0.0
-    new = list(starts)
-    for i, gap in sorted(pause_plan(words, cfg, dense, scale).items()):
-        at = int(starts[i] * SR)
-        # within 30 ms before and 15 ms after the word's predicted start: further back the cut would take the end of
-        # the word before with it ("I — [ɪ]love")
-        lo, hi = max(last + fade * 2, at - int(0.03 * SR)), min(len(x) - win, at + int(0.015 * SR))
-        if hi <= lo:
-            continue
-        e = [float(np.sum(x[j:j + win] ** 2)) for j in range(lo, hi, step)]
-        cut = lo + int(np.argmin(e)) * step + win // 2
-        seg = x[last:cut].copy()
-        if out:
-            seg[:fade] *= np.linspace(0, 1, fade, dtype=np.float32)
-        seg[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)
-        out += [seg, np.zeros(int(gap * SR), np.float32)]
-        added += gap
-        for j in range(i, len(new)):
-            new[j] = starts[j] + added
-        last = cut
-    if not out:
-        return audio, new
-    seg = x[last:].copy()
-    seg[:fade] *= np.linspace(0, 1, fade, dtype=np.float32)
-    out.append(seg)
-    return np.concatenate(out), new
+        elif short or dense or run >= cfg['every']:
+            at.add(i); run = 0
+    return at
 
 
 def _json_tail(err):
@@ -286,36 +244,93 @@ def stretch(ffmpeg, x, factor):
     return np.frombuffer(r.stdout, '<i2').astype(np.float32) / 32767
 
 
+def slow_text(text, cfg, dense=False):
+    """The text the model reads for the slow file: a comma where pause_plan wants a pause, so the model makes the
+    pause itself. Inserting silence into the model's audio cut through sounds (the model's phoneme times run up to
+    0.2 s behind the sound, so a cut before "fencing" left its "f" before the silence)."""
+    words = text.split()
+    plan = pause_plan(words, cfg, dense)
+    return ' '.join(w + (',' if i + 1 in plan and w[-1] not in ',.?!;:' else '') for i, w in enumerate(words))
+
+
+def lengthen_pauses(x, starts, need, cap):
+    """Adds up to `need` seconds of silence inside the silences the model already made between words (a run of
+    at least 30 ms 40 dB under the loudest 10 ms, between the first and the last sound, ending in the 0.3 s before
+    a word's start), each pause at most `cap` seconds long: there is no sound there to cut. Returns (audio, starts)."""
+    x = np.asarray(x, dtype=np.float32)
+    if need <= 0 or not starts or len(starts) < 2:
+        return x, starts
+    hop = int(0.01 * SR)
+    env = np.array([float(np.sqrt(np.mean(x[i:i + hop] ** 2))) for i in range(0, len(x) - hop + 1, hop)])
+    if not len(env) or env.max() <= 0:
+        return x, starts
+    db = 20 * np.log10(np.maximum(env, 1e-9) / env.max())
+    loud = np.flatnonzero(db > -40)
+    if len(loud) < 2:
+        return x, starts
+    runs, i = [], int(loud[0])
+    while i < loud[-1]:
+        if db[i] <= -40:
+            j = i
+            while j < loud[-1] and db[j] <= -40:
+                j += 1
+            if j - i >= 3:
+                runs.append((i * hop, j * hop))
+            i = j
+        else:
+            i += 1
+    # a pause belongs to the word it precedes
+    picked = []
+    for w in starts[1:]:
+        at = int(w * SR)
+        near = [r for r in runs if at - int(0.3 * SR) <= r[1] <= at + int(0.05 * SR) and r not in picked]
+        if near:
+            picked.append(max(near, key=lambda r: r[1] - r[0]))
+    room = [(r, max(0.0, cap - (r[1] - r[0]) / SR)) for r in picked]
+    total = sum(v for _, v in room)
+    if total <= 0:
+        return x, starts
+    share = min(1.0, need / total)
+    out, last, new = [], 0, list(starts)
+    for (a0, a1), v in sorted(room):
+        add = v * share
+        mid = (a0 + a1) // 2
+        out += [x[last:mid], np.zeros(int(add * SR), np.float32)]
+        last = mid
+        new = [t + add if t * SR >= mid else t for t in new]
+    out.append(x[last:])
+    return np.concatenate(out), new
+
+
 def slow_take(k, ffmpeg, text, voice, normal_len):
-    """The slow file: pins 'slow' speed with pauses between word groups. While it is under 'min_ratio' times the
-    normal file's length, the steps of 'ladder' are tried in order, [speed, pauses before every word, silences
-    longer by]: longer pauses come before a lower speed, because the model slurs under 0.6 (a Whisper check heard
-    "c-cuck" for "cook" at 0.55). What is still short after the ladder (a single word, "a plumber": the model
-    hardly slows a short word, and there is nowhere to pause) is stretched at the same pitch to 'stretch_to' times
-    the normal length, never below 'stretch_floor' of its speed. Returns (audio, timings, word starts in seconds or
-    None, speed, ratio, stretched)."""
-    cfg, best, synth = PINS['slow'], None, {}
-    for speed, dense, scale in cfg['ladder']:
-        if speed not in synth:
-            a, sr, tm = k.create_timed(text, voice=voice, speed=speed, lang=PINS['lang'])
-            synth[speed] = (clean_onset(a, tm), tm)
-        a, tm = synth[speed]
-        y, starts = with_pauses(text, a, tm, cfg, dense, scale)
-        r = voiced(y) / normal_len if normal_len else 0.0
+    """The slow file: the text with commas between word groups (slow_text), read at pins 'slow' speed. While it is
+    under 'min_ratio' times the normal file's length, the steps of 'ladder' are tried, [speed, a comma before every
+    word]; at each step the model's own pauses may grow to 'pause_cap' seconds (lengthen_pauses). The model slurs
+    under 0.6 (a Whisper check heard "c-cuck" for "cook" at 0.55). What is still short (a single word, "a plumber":
+    the model hardly slows a short word, and there is nowhere to pause) is stretched at the same pitch to
+    'stretch_to' times the normal length, never below 'stretch_floor' of its speed. Returns (audio, timings, word
+    starts in seconds or None, speed, ratio, stretched)."""
+    cfg, best = PINS['slow'], None
+    for speed, dense in cfg['ladder']:
+        said = slow_text(text, cfg, dense)
+        a, sr, tm = k.create_timed(said, voice=voice, speed=speed, lang=PINS['lang'])
+        a = clean_onset(a, tm)
+        cs = word_starts(said, tm, 0.0)
+        starts = [c / 100 for c in cs] if cs else None
+        if normal_len and voiced(a) / normal_len < cfg['min_ratio']:
+            a, starts = lengthen_pauses(a, starts, cfg['stretch_to'] * normal_len - voiced(a), cfg['pause_cap'])
+        r = voiced(a) / normal_len if normal_len else 0.0
         if best is None or r > best[4]:
-            best = (y, tm, starts, speed, r)
+            best = (a, tm, starts, speed, r)
         if r >= cfg['min_ratio']:
             return best + (False,)
-    y, tm, starts, speed, r = best
+    a, tm, starts, speed, r = best
     if not r:
         return best + (False,)
     factor = max(cfg['stretch_floor'], r / cfg['stretch_to'])
-    if starts is None:
-        cs = word_starts(text, tm, 0.0)
-        starts = [c / 100 for c in cs] if cs else None
-    y = stretch(ffmpeg, y, factor)
+    a = stretch(ffmpeg, a, factor)
     starts = [t / factor for t in starts] if starts else None
-    return y, tm, starts, speed, voiced(y) / normal_len, True
+    return a, tm, starts, speed, voiced(a) / normal_len, True
 
 
 def encode(ffmpeg, pcm, path, codec):
