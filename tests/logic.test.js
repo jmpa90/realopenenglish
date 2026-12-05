@@ -532,16 +532,25 @@ test('weeks: a unit\'s six classes, its strands, and how a class is named', () =
   assert.ok(!YE.doneSessions({ classes: [{ lesson: 'minuto-u3' }] }).has(0));
 });
 test('weeks: soccer and family take their strands; daily-life fills the rest; nobody runs out', () => {
+  // The lessons published up to week 3 (the real index cut at session 16), so the walk does not depend on how far
+  // the later weeks are written; then the real index, which goes on from week 4 or says the week is being written.
+  const upTo = (index, last) => ({ lessons: Object.fromEntries(Object.entries(index.lessons).map(([k, ns]) => [k, ns.filter(n => n <= last)])) });
+  const week3 = upTo(realIndex, 16);
   const u = doneWithUnits12(['soccer', 'family']);
   const order = [];
   for (let g = 0; g < 7; g++) {
-    const p = YE.planNext(u, cat, realIndex);
+    const p = YE.planNext(u, cat, week3);
     if (p.finished) { order.push('end ' + p.u); break; }
     assert.strictEqual(p.u, 3);
     const id = p.b ? p.id : (p.main || p.skins[0] || p.fallback) + '-' + p.n;
     order.push(id); walk(u, [id]);
   }
   assert.deepStrictEqual(order, ['soccer-13', 'family-14', 'repaso-u3', 'soccer-15', 'family-16', 'minuto-u3', 'end 4']);
+  const on = YE.planNext(u, cat, realIndex);
+  if (YE.unitWritten(realIndex, 4)) {
+    assert.deepStrictEqual([on.finished, on.u, on.n], [false, 4, 17], 'week 4 published: it comes next');
+    assert.ok(on.main === 'soccer' || on.skins.includes('soccer') || on.fallback === 'daily-life', 'nobody runs out: ' + JSON.stringify(on));
+  } else assert.deepStrictEqual([on.finished, on.u], [true, 4]);
   const c = doneWithUnits12(['cooking']);
   assert.deepStrictEqual([YE.planNext(c, cat, realIndex).skins, YE.planNext(c, cat, realIndex).n], [['cooking'], 13]);
   walk(c, ['cooking-13']);
