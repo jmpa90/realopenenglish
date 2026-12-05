@@ -1,0 +1,54 @@
+{
+  "format": 2,
+  "id": "reading-11",
+  "topic": "reading",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que voy a leer",
+  "goal_es": "Vas a poder decir qué vas a leer este fin de semana, qué vas a hacer mañana, cómo va a ser tu próximo libro y preguntar qué va a leer otra persona.",
+  "slots": [
+    {"id": "nextread", "type": "choice", "ask_es": "¿Qué vas a leer este fin de semana?", "options": [{"en": "a little", "es": "un poco", "say": "a LI-tol"}, {"en": "my book", "es": "mi libro", "say": "mai buk"}, {"en": "a new book", "es": "un libro nuevo", "say": "a nu buk"}, {"en": "a story", "es": "un cuento", "say": "a STO-ri"}, {"en": "the news", "es": "las noticias", "say": "de nus"}, {"en": "the Bible", "es": "la Biblia", "say": "de BAI-bol"}]},
+    {"id": "tplan", "type": "choice", "ask_es": "¿Qué vas a hacer mañana?", "options": [{"en": "read", "es": "leer", "say": "riid"}, {"en": "rest", "es": "descansar", "say": "rest"}, {"en": "work", "es": "trabajar", "say": "uerk"}, {"en": "go out", "es": "salir", "say": "gou aut"}, {"en": "study English", "es": "estudiar inglés", "say": "STA-di IN-glish"}, {"en": "buy a book", "es": "comprar un libro", "say": "bai a buk"}]},
+    {"id": "nextkind", "type": "choice", "ask_es": "¿Cómo va a ser el próximo libro que leas?", "options": [{"en": "a novel", "es": "una novela", "say": "a NA-vel"}, {"en": "a history book", "es": "un libro de historia", "say": "a JIS-to-ri buk"}, {"en": "a comic", "es": "un cómic", "say": "a KA-mik"}, {"en": "a short one", "es": "uno corto", "say": "a short uan"}, {"en": "a surprise", "es": "una sorpresa", "say": "a ser-PRAIS"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to read {nextread} this weekend.", "es": "Este fin de semana voy a leer {nextread}.", "say": "aim GOU-ing tu riid {nextread} dis UIIK-end"},
+    {"id": "p2", "en": "I'm going to {tplan} tomorrow.", "es": "Mañana voy a {tplan}.", "say": "aim GOU-ing tu {tplan} tu-MA-rou"},
+    {"id": "p3", "en": "My next book is {nextkind}.", "es": "Mi próximo libro es {nextkind}.", "say": "mai nekst buk is {nextkind}"},
+    {"id": "p4", "en": "I'm going to read in English one day.", "es": "Algún día voy a leer en inglés.", "say": "aim GOU-ing tu riid in IN-glish uan dei"},
+    {"id": "p5", "en": "What are you going to read?", "es": "¿Qué vas a leer?", "say": "uat ar iu GOU-ing tu riid"}
+  ],
+  "words": [
+    {"en": "going to", "es": "ir a (hacer algo)", "say": "GOU-ing tu", "note_es": "Con I'm adelante: I'm going to read es «voy a leer»."},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "tomorrow", "es": "mañana (el día de mañana)", "say": "tu-MA-rou"},
+    {"en": "next", "es": "próximo, próxima", "say": "nekst"},
+    {"en": "one day", "es": "algún día", "say": "uan dei"},
+    {"en": "What are you", "es": "¿qué vas a…?, ¿qué estás…?", "say": "uat ar iu"}
+  ],
+  "tip": {"id": "going-to", "title_es": "I'm going to: lo que vas a hacer", "scene_es": "Cuentas qué vas a leer este fin de semana.", "phrases": ["p1", "p2"], "focus": ["I'm going to"], "show": {"kind": "match", "chunks": [{"es": "Voy a", "en": "I'm going to"}, {"es": "leer", "en": "read"}, {"es": "{nextread}", "en": "{nextread}"}, {"es": "este fin de semana", "en": "this weekend"}]}, "text_es": "«Voy a» es «I'm going to», pieza por pieza. Después va la acción."},
+  "hunt": [
+    {"en": "going to", "es": "voy a, va a, vamos a…", "say": "GOU-ing tu"},
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "coming soon", "es": "muy pronto", "say": "KA-ming sun", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "tomorrow", "options": ["tomorrow", "weekend", "next"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "going", "options": ["going", "next", "one"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you reading this weekend?", "es": "¿Qué vas a leer este fin de semana?", "say": "uat ar iu RII-ding dis UIIK-end", "answer": "p1", "keywords": ["going", "read"]},
+    {"id": "q2", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou", "answer": "p2", "keywords": ["going", "tomorrow"]},
+    {"id": "q3", "en": "What's your next book?", "es": "¿Cuál es tu próximo libro?", "say": "uats ior nekst buk", "answer": "p3", "keywords": ["next", "book"]}
+  ],
+  "review": [
+    {"lesson": "reading-7", "phrase": "p1"},
+    {"lesson": "reading-9", "phrase": "p1"},
+    {"lesson": "reading-3", "phrase": "p1"}
+  ]
+}

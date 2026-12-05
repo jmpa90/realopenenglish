@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "reading-12",
+  "topic": "reading",
+  "lesson": 12,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Mi semana de lectura",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 7 a 11 y a contar tu semana de lectura en un minuto.",
+  "review": [
+    {"lesson": "reading-9", "phrase": "p1"},
+    {"lesson": "reading-8", "phrase": "p1"},
+    {"lesson": "reading-10", "phrase": "p2"},
+    {"lesson": "reading-11", "phrase": "p1"},
+    {"lesson": "reading-7", "phrase": "p1"},
+    {"lesson": "reading-8", "phrase": "p2"},
+    {"lesson": "reading-7", "phrase": "p2"},
+    {"lesson": "reading-9", "phrase": "p2"},
+    {"lesson": "reading-10", "phrase": "p1"},
+    {"lesson": "reading-10", "phrase": "p3"},
+    {"lesson": "reading-11", "phrase": "p3"},
+    {"lesson": "reading-8", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"lesson": "reading-8", "question": "q1"},
+    {"lesson": "reading-9", "question": "q1"},
+    {"lesson": "reading-7", "question": "q1"},
+    {"lesson": "reading-11", "question": "q1"},
+    {"lesson": "reading-10", "question": "q2"}
+  ]
+}

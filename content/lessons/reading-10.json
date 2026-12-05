@@ -1,0 +1,52 @@
+{
+  "format": 2,
+  "id": "reading-10",
+  "topic": "reading",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Leíste el libro?",
+  "goal_es": "Vas a poder preguntar si alguien leyó un libro y si le gustó, y decir qué no leíste ayer, qué te gustó mucho y qué no entendiste.",
+  "slots": [
+    {"id": "noread", "type": "choice", "ask_es": "¿Qué no leíste ayer?", "options": [{"en": "much", "es": "mucho", "say": "mach"}, {"en": "anything", "es": "nada", "say": "E-ni-zing"}, {"en": "the news", "es": "las noticias", "say": "de nus"}, {"en": "my book", "es": "mi libro", "say": "mai buk"}, {"en": "my email", "es": "mi correo", "say": "mai II-meil"}]},
+    {"id": "best", "type": "choice", "ask_es": "¿Qué te gustó más de esa historia?", "options": [{"en": "the end", "es": "el final", "say": "de end"}, {"en": "the beginning", "es": "el comienzo", "say": "de bi-GUI-ning"}, {"en": "the first chapter", "es": "el primer capítulo", "say": "de ferst CHAP-ter"}, {"en": "the last page", "es": "la última página", "say": "de last peich"}, {"en": "the main character", "es": "el personaje principal", "say": "de mein KA-rak-ter"}]},
+    {"id": "notund", "type": "choice", "ask_es": "La última vez que leíste algo en inglés, ¿qué no entendiste?", "options": [{"en": "everything", "es": "todo", "say": "EV-ri-zing"}, {"en": "much", "es": "mucho", "say": "mach"}, {"en": "many words", "es": "muchas palabras", "say": "ME-ni uerds"}, {"en": "the long words", "es": "las palabras largas", "say": "de long uerds"}, {"en": "the jokes", "es": "los chistes", "say": "de youks"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Did you read the book?", "es": "¿Leíste el libro?", "say": "did iu riid de buk"},
+    {"id": "p2", "en": "I didn't read {noread} yesterday.", "es": "Ayer no leí {noread}.", "say": "ai DI-dent riid {noread} IES-ter-dei"},
+    {"id": "p3", "en": "I liked {best} a lot.", "es": "Me gustó mucho {best}.", "say": "ai laikt {best} a lat"},
+    {"id": "p4", "en": "Did you like it?", "es": "¿Te gustó?", "say": "did iu laik it"},
+    {"id": "p5", "en": "I didn't understand {notund}.", "es": "No entendí {notund}.", "say": "ai DI-dent an-der-STAND {notund}"}
+  ],
+  "words": [
+    {"en": "Did you", "es": "así empieza una pregunta en pasado", "say": "did iu"},
+    {"en": "I didn't", "es": "yo no… (en pasado)", "say": "ai DI-dent", "note_es": "Es la forma corta de I did not."},
+    {"en": "I liked", "es": "me gustó", "say": "ai laikt", "note_es": "Pasado de I like. «Me gustó», a secas, es I liked it."},
+    {"en": "understand", "es": "entender", "say": "an-der-STAND"}
+  ],
+  "tip": {"id": "did-question", "title_es": "Did you: así se pregunta en pasado", "scene_es": "Le preguntas a alguien por un libro.", "phrases": ["p1", "p4"], "focus": ["Did"], "show": {"kind": "missing", "options": ["Did", "Do"]}, "text_es": "Para preguntar por lo que ya pasó, la pregunta empieza con «Did».", "why_es": "«Do you read…?» pregunta por lo que haces siempre. «Did you read…?» pregunta por lo que ya pasó. Después de Did, la acción vuelve a su forma simple: like, no liked."},
+  "hunt": [
+    {"en": "Did you", "es": "¿tú…? (en pasado)", "say": "did iu"},
+    {"en": "didn't", "es": "no (en pasado)", "say": "DI-dent"},
+    {"en": "no spoilers", "es": "sin contar el final", "say": "nou SPOI-lers", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "didn't", "options": ["didn't", "did", "liked"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "understand", "options": ["understand", "read", "like"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Did you read much yesterday?", "es": "¿Leíste mucho ayer?", "say": "did iu riid mach IES-ter-dei", "answer": "p2", "keywords": ["didn't", "read"]},
+    {"id": "q2", "en": "What did you like?", "es": "¿Qué te gustó?", "say": "uat did iu laik", "answer": "p3", "keywords": ["liked", "lot"]},
+    {"id": "q3", "en": "Did you understand everything?", "es": "¿Entendiste todo?", "say": "did iu an-der-STAND EV-ri-zing", "answer": "p5", "keywords": ["didn't", "understand"]}
+  ],
+  "review": [
+    {"lesson": "reading-9", "phrase": "p1"},
+    {"lesson": "reading-9", "phrase": "p2"},
+    {"lesson": "reading-8", "phrase": "p1"}
+  ]
+}

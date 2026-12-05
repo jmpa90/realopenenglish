@@ -1,0 +1,54 @@
+{
+  "format": 2,
+  "id": "reading-4",
+  "topic": "reading",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué me gusta leer",
+  "goal_es": "Vas a poder decir por qué te gusta leer, qué te gusta mucho leer, cómo te sientes con un buen libro y preguntar por qué.",
+  "slots": [
+    {"id": "why", "type": "choice", "ask_es": "¿Por qué te gusta leer?", "options": [{"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"}, {"en": "fun", "es": "entretenido", "say": "fan"}, {"en": "interesting", "es": "interesante", "say": "IN-tres-ting"}, {"en": "exciting", "es": "emocionante", "say": "ik-SAI-ting"}]},
+    {"id": "kind", "type": "choice", "ask_es": "¿Qué lees más?", "options": [{"en": "novels", "es": "novelas", "say": "NA-vels"}, {"en": "short stories", "es": "cuentos", "say": "short STO-ris"}, {"en": "history books", "es": "libros de historia", "say": "JIS-to-ri buks"}, {"en": "self-help books", "es": "libros de autoayuda", "say": "SELF-jelp buks"}, {"en": "poetry", "es": "poesía", "say": "POU-e-tri"}, {"en": "comics", "es": "cómics", "say": "KA-miks"}, {"en": "the news", "es": "las noticias", "say": "de nus"}, {"en": "the Bible", "es": "la Biblia", "say": "de BAI-bol"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like to read because it's {why}.", "es": "Me gusta leer porque es {why}.", "say": "ai laik tu riid bi-KOS its {why}"},
+    {"id": "p2", "en": "I really like to read {kind}.", "es": "Me gusta mucho leer {kind}.", "say": "ai RII-li laik tu riid {kind}"},
+    {"id": "p3", "en": "I'm very happy with a good book.", "es": "Soy muy feliz con un buen libro.", "say": "aim VE-ri JA-pi uiz a gud buk"},
+    {"id": "p4", "en": "I love a good story too.", "es": "También me encanta una buena historia.", "say": "ai lav a gud STO-ri tu"},
+    {"id": "p5", "en": "Why do you like to read?", "es": "¿Por qué te gusta leer?", "say": "uai du iu laik tu riid"}
+  ],
+  "words": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad, mucho", "say": "RII-li", "note_es": "I really like es «me gusta mucho». Va antes de like."},
+    {"en": "very", "es": "muy", "say": "VE-ri"},
+    {"en": "happy", "es": "feliz", "say": "JA-pi"},
+    {"en": "story", "es": "historia, cuento", "say": "STO-ri"},
+    {"en": "too", "es": "también", "say": "tu", "note_es": "Va al final de la frase."},
+    {"en": "Why do you", "es": "¿por qué…?", "say": "uai du iu", "note_es": "Do you no se traduce: avisa que la pregunta es para ti."}
+  ],
+  "tip": {"id": "because", "title_es": "Because y después la razón completa", "scene_es": "Te preguntan por qué te gusta leer.", "phrases": ["p1"], "focus": ["it's"], "show": {"kind": "missing", "options": ["it's", "is"]}, "text_es": "Después de «because» va una frase completa: «it's», no solo «is».", "why_es": "Because es «porque». En español decimos «porque es relajante» y basta. En inglés la razón es una frase completa y no puede faltar el it's: «because it's fun»."},
+  "hunt": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "story", "es": "historia, cuento", "say": "STO-ri"},
+    {"en": "happy ending", "es": "final feliz", "say": "JA-pi EN-ding", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "because", "options": ["because", "really", "very"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "too", "options": ["too", "very", "really"]},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why do you read?", "es": "¿Por qué lees?", "say": "uai du iu riid", "answer": "p1", "keywords": ["because"]},
+    {"id": "q2", "en": "What do you really like to read?", "es": "¿Qué te gusta mucho leer?", "say": "uat du iu RII-li laik tu riid", "answer": "p2", "keywords": ["really", "like"]},
+    {"id": "q3", "en": "Are you happy with a good book?", "es": "¿Eres feliz con un buen libro?", "say": "ar iu JA-pi uiz a gud buk", "answer": "p3", "keywords": ["very", "happy"]}
+  ],
+  "review": [
+    {"lesson": "reading-1", "phrase": "p1"},
+    {"lesson": "reading-2", "phrase": "p3"},
+    {"lesson": "reading-3", "phrase": "p1"}
+  ]
+}
