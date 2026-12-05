@@ -183,7 +183,13 @@ async function play(page, id, o) {
     const text = await clean(page, id + ' ' + t);
     if (t === 'hunt') await btn(page, 'Todavía no');
     else if (t === 'intro' || t === 'listenIntro') { intro.push(text); await btn(page, 'Empezar', true); }
-    else if (t === 'words0' || t === 'tip' || t === 'sound') await btn(page, 'Continuar');
+    else if (t === 'words0') await btn(page, 'Continuar');
+    else if (t === 'tip' || t === 'sound') {   // "Fíjate": a tip may ask for one tap first (o.onTip, o.onSound: what a section checks there)
+      const hook = o && (t === 'tip' ? o.onTip : o.onSound);
+      if (hook) await hook(page);
+      if (await page.locator('#screen [data-a=tipPick]').count()) await page.locator('#screen [data-a=tipPick]').first().click();
+      await btn(page, 'Continuar');
+    }
     else if (t === 'slot') {
       slots.push(text);
       if (await page.locator('#slotIn').count()) await page.fill('#slotIn', 'Luna');
