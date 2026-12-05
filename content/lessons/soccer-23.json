@@ -1,0 +1,278 @@
+{
+  "format": 2,
+  "id": "soccer-23",
+  "topic": "soccer",
+  "lesson": 23,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hace en el fútbol",
+  "goal_es": "Vas a poder contar cuánto habla de fútbol la persona con la que ves los partidos, si tiene camiseta del equipo y dónde vive.",
+  "slots": [
+    {
+      "id": "buddy",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien ves partidos?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Pedro",
+      "max": 15
+    },
+    {
+      "id": "talkoften",
+      "type": "choice",
+      "ask_es": "¿Cuánto habla de fútbol?",
+      "options": [
+        {
+          "en": "all day",
+          "es": "todo el día",
+          "say": "ol dei"
+        },
+        {
+          "en": "every day",
+          "es": "todos los días",
+          "say": "EV-ri dei"
+        },
+        {
+          "en": "a lot",
+          "es": "mucho",
+          "say": "a lat"
+        },
+        {
+          "en": "sometimes",
+          "es": "a veces",
+          "say": "SAM-taims"
+        }
+      ]
+    },
+    {
+      "id": "bshirts",
+      "type": "choice",
+      "ask_es": "¿Tiene camiseta de su equipo?",
+      "options": [
+        {
+          "en": "a team shirt",
+          "es": "Tiene una camiseta del equipo",
+          "say": "a tiim shert"
+        },
+        {
+          "en": "two team shirts",
+          "es": "Tiene dos camisetas del equipo",
+          "say": "tu tiim sherts"
+        },
+        {
+          "en": "many team shirts",
+          "es": "Tiene muchas camisetas",
+          "say": "ME-ni tiim sherts"
+        },
+        {
+          "en": "no team shirt",
+          "es": "No tiene camiseta del equipo",
+          "say": "nou tiim shert"
+        }
+      ]
+    },
+    {
+      "id": "blives",
+      "type": "choice",
+      "ask_es": "¿Dónde vive?",
+      "options": [
+        {
+          "en": "near me",
+          "es": "cerca de mí",
+          "say": "nir mi"
+        },
+        {
+          "en": "with me",
+          "es": "conmigo",
+          "say": "uiz mi"
+        },
+        {
+          "en": "in my city",
+          "es": "en mi ciudad",
+          "say": "in mai SI-ti"
+        },
+        {
+          "en": "far away",
+          "es": "lejos",
+          "say": "far a-UEI"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{buddy} talks about soccer {talkoften}.",
+      "es": "{buddy} habla de fútbol {talkoften}.",
+      "say": "{buddy} toks a-BAUT SA-ker {talkoften}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} has {bshirts}.",
+      "es": "{bshirts}.",
+      "say": "{he} jas {bshirts}"
+    },
+    {
+      "id": "p3",
+      "en": "{he} lives {blives}.",
+      "es": "Vive {blives}.",
+      "say": "{he} livs {blives}"
+    },
+    {
+      "id": "p4",
+      "en": "Who's your favorite player?",
+      "es": "¿Cuál es tu jugador favorito?",
+      "say": "jus ior FEI-vrit PLEI-er",
+      "reply": {
+        "en": "I like them all.",
+        "es": "Me gustan todos.",
+        "say": "ai laik dem ol"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "We don't like to lose.",
+      "es": "No nos gusta perder.",
+      "say": "ui dount laik tu lus"
+    }
+  ],
+  "words": [
+    {
+      "en": "talks about",
+      "es": "habla de",
+      "say": "toks a-BAUT",
+      "note_es": "Yo: I talk. Otra persona: talks."
+    },
+    {
+      "en": "has",
+      "es": "tiene",
+      "say": "jas",
+      "note_es": "Yo: I have. Otra persona: has."
+    },
+    {
+      "en": "lives",
+      "es": "vive",
+      "say": "livs"
+    },
+    {
+      "en": "Who's",
+      "es": "quién es",
+      "say": "jus"
+    }
+  ],
+  "tip": {
+    "id": "he-she",
+    "title_es": "He para él, She para ella",
+    "scene_es": "Cuentas dónde vive esa persona.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "{he}"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "He",
+        "She"
+      ]
+    },
+    "text_es": "En inglés la frase dice quién: «He» si es él, «She» si es ella.",
+    "why_es": "En español basta con «Vive cerca de mí». En inglés la frase necesita a alguien adelante: «He lives near me» o «She lives near me». La página pone He o She según lo que contestaste."
+  },
+  "hunt": [
+    {
+      "en": "talks about",
+      "es": "habla de",
+      "say": "toks a-BAUT"
+    },
+    {
+      "en": "lives",
+      "es": "vive",
+      "say": "livs"
+    },
+    {
+      "en": "great goal",
+      "es": "golazo",
+      "say": "greit goul",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "lives",
+      "options": [
+        "lives",
+        "has",
+        "talks"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Does {buddy} talk about soccer?",
+      "es": "¿{buddy} habla de fútbol?",
+      "say": "das {buddy} tok a-BAUT SA-ker",
+      "answer": "p1",
+      "keywords": [
+        "talks"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Does {buddy} have a team shirt?",
+      "es": "¿{buddy} tiene camiseta del equipo?",
+      "say": "das {buddy} jav a tiim shert",
+      "answer": "p2",
+      "keywords": [
+        "has"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where does {buddy} live?",
+      "es": "¿Dónde vive {buddy}?",
+      "say": "uer das {buddy} liv",
+      "answer": "p3",
+      "keywords": [
+        "lives"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-21",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-5",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "soccer-15",
+      "phrase": "p1"
+    }
+  ]
+}
