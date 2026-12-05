@@ -15,7 +15,7 @@ async function pushProfile() {
 }
 function save() {
   if (!user) return;
-  L.fitProfile(user);
+  window.YER.fit(user);   // js/review.js: L.fitProfile, then what twelve weeks add
   if (GUEST) { writeLocal(GKEY, user); return; }
   clearTimeout(saveTimer);
   saveTimer = setTimeout(pushProfile, 400);
