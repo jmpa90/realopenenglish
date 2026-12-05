@@ -64,7 +64,8 @@ module.exports = {
       await toTutor(page);
       const hand = await page.locator('#handoffText').evaluate(e => e.textContent);
       has(hand, 'CLASE DE HOY: Mi día a día, semana 4 «Números y horas», clase 1: ¿A qué hora?'); has(hand, 'What time do you get up? → At six thirty.');
-      assert.ok(hand.length <= 2900, 'the text fits the link: ' + hand.length);
+      has(hand, 'conversa en inglés lento'); has(hand, 'Escena: estamos en una feria');   // week 4: its stage and its scene (docs/chatgpt-class.md)
+      assert.ok(hand.length <= 4600, 'the text fits the link (max_chars of content/handoff.json): ' + hand.length);
       // the day's six: what was recalled in the class counts
       const rd = await page.evaluate(k => JSON.parse(localStorage.getItem(k)).rd, SKEY);
       assert.ok(Array.isArray(rd) && rd[1] === recalls, 'the phrases that came back today are counted: ' + JSON.stringify(rd));
