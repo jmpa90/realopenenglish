@@ -29,6 +29,10 @@ secret() { # secret <name>: creates a random SecureString once; never prints it
 }
 secret session-key
 secret origin-secret
+# The daily reminder's VAPID signing key (docs/pwa.md): a P-256 private scalar, base64url, made once and never printed.
+# Never replaced on a later run: a new key would silence every phone that turned the reminder on.
+have vapid-private-key || aws ssm put-parameter --name "$SSM/vapid-private-key" --type SecureString --tags Key=project,Value=realopenenglish \
+  --value "$("$PY" -c 'import base64, secrets; n = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551; print(base64.urlsafe_b64encode((secrets.randbelow(n - 1) + 1).to_bytes(32, "big")).rstrip(b"=").decode())')" >/dev/null
 
 log "stack $STACK"
 aws cloudformation deploy --stack-name "$STACK" --template-file "$ROOT/infra/site.yaml" \
@@ -50,7 +54,7 @@ import sys, zipfile
 sys.path.insert(0, sys.argv[3])
 from build_mail import write_mail
 with zipfile.ZipFile(sys.argv[2], "w", zipfile.ZIP_DEFLATED) as z:
-    for name in ("app.py", "interest.py"):
+    for name in ("app.py", "interest.py", "push.py"):
         z.write(f"{sys.argv[1]}/{name}", name)
     write_mail(z)
     z.writestr("index.py", "from app import handler\n")

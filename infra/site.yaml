@@ -70,6 +70,54 @@ Resources:
                 Resource:
                   - !Sub ['arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/${Name}', {Name: !If [HasMailDomain, !Ref MailDomain, no-domain-yet.invalid]}]
                   - !Sub 'arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:configuration-set/${MailConfigurationSet}'
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:DeleteItem, dynamodb:Query]
+                Resource: !GetAtt PushTable.Arn
+
+  # The daily reminder (backend/push.py, docs/pwa.md): one item per phone that asked for it (its push address, the
+  # time it chose and its time zone), under the quarter hour it is due. Nothing else about the learner.
+  PushTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+      SSESpecification:
+        SSEEnabled: true
+
+  # Every fifteen minutes the API function sends the reminders of that quarter hour. It is invoked directly, never
+  # through its URL, with the schedule's own time; it does nothing until /realopenenglish/vapid-private-key exists.
+  ReminderSchedule:
+    Type: AWS::Events::Rule
+    Properties:
+      Description: Ya Entendi daily reminders (Web Push), every quarter hour
+      ScheduleExpression: cron(0/15 * * * ? *)
+      State: ENABLED
+      Targets:
+        - Id: api
+          Arn: !GetAtt ApiFunction.Arn
+          InputTransformer:
+            InputPathsMap:
+              time: $.time
+            InputTemplate: '{"task": "reminders", "time": <time>}'
+
+  ReminderPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ApiFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt ReminderSchedule.Arn
 
   ApiFunction:
     Type: AWS::Lambda::Function
@@ -85,6 +133,7 @@ Resources:
           SSM_PREFIX: /realopenenglish
           ORIGIN_SECRET: !Ref OriginSecret
           QUEUE_URL: !Ref GeneratorQueue
+          PUSH_TABLE: !Ref PushTable
       Code:
         # Placeholder: infra/deploy.sh uploads the real code (backend/app.py) right after the stack is ready.
         ZipFile: |
@@ -610,4 +659,5 @@ Outputs:
   MailDkim3:
     Condition: HasMailDomain
     Value: !Sub '${MailIdentity.DkimDNSTokenName3} CNAME ${MailIdentity.DkimDNSTokenValue3}'
-
+  PushTable:
+    Value: !Ref PushTable
