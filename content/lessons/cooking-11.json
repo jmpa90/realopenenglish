@@ -1,0 +1,302 @@
+{
+  "format": 2,
+  "id": "cooking-11",
+  "topic": "cooking",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que voy a cocinar",
+  "goal_es": "Vas a poder decir qué vas a preparar este fin de semana y para quién, y preguntarle a otra persona qué va a cocinar mañana.",
+  "slots": [
+    {
+      "id": "plan",
+      "type": "choice",
+      "ask_es": "¿Qué vas a cocinar este fin de semana?",
+      "options": [
+        {
+          "en": "soup",
+          "es": "sopa",
+          "say": "sup"
+        },
+        {
+          "en": "pasta",
+          "es": "fideos",
+          "say": "PAS-ta"
+        },
+        {
+          "en": "chicken",
+          "es": "pollo",
+          "say": "CHI-ken"
+        },
+        {
+          "en": "cazuela",
+          "es": "cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "a cake",
+          "es": "una torta",
+          "say": "a keik"
+        },
+        {
+          "en": "fish",
+          "es": "pescado",
+          "say": "fish"
+        },
+        {
+          "en": "something new",
+          "es": "algo nuevo",
+          "say": "SAM-zing nu"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "type": "choice",
+      "ask_es": "¿Para quién cocinas?",
+      "options": [
+        {
+          "en": "my family",
+          "es": "mi familia",
+          "say": "mai FA-mi-li"
+        },
+        {
+          "en": "my kids",
+          "es": "mis hijos",
+          "say": "mai kids"
+        },
+        {
+          "en": "my partner",
+          "es": "mi pareja",
+          "say": "mai PART-ner"
+        },
+        {
+          "en": "my friends",
+          "es": "mis amigos",
+          "say": "mai frends"
+        },
+        {
+          "en": "my grandkids",
+          "es": "mis nietos",
+          "say": "mai GRAND-kids"
+        },
+        {
+          "en": "myself",
+          "es": "mí",
+          "say": "mai-SELF"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'm going to make {plan} this weekend.",
+      "es": "Este fin de semana voy a preparar {plan}.",
+      "say": "aim GOU-ing tu meik {plan} dis UIIK-end"
+    },
+    {
+      "id": "p2",
+      "en": "I'm going to cook for {who}.",
+      "es": "Voy a cocinar para {who}.",
+      "say": "aim GOU-ing tu kuk for {who}"
+    },
+    {
+      "id": "p3",
+      "en": "I'm going to try a new recipe.",
+      "es": "Voy a probar una receta nueva.",
+      "say": "aim GOU-ing tu trai a nu RE-si-pi"
+    },
+    {
+      "id": "p4",
+      "en": "What are you going to cook tomorrow?",
+      "es": "¿Qué vas a cocinar mañana?",
+      "say": "uat ar iu GOU-ing tu kuk tu-MA-rou"
+    },
+    {
+      "id": "p5",
+      "en": "It's going to be delicious.",
+      "es": "Va a quedar delicioso.",
+      "say": "its GOU-ing tu bi di-LI-shas"
+    }
+  ],
+  "words": [
+    {
+      "en": "I'm",
+      "es": "soy, estoy",
+      "say": "aim",
+      "note_es": "Es la forma corta de I am."
+    },
+    {
+      "en": "going to",
+      "es": "ir a (hacer algo)",
+      "say": "GOU-ing tu",
+      "note_es": "Con I'm adelante: I'm going to cook es «voy a cocinar»."
+    },
+    {
+      "en": "this weekend",
+      "es": "este fin de semana",
+      "say": "dis UIIK-end"
+    },
+    {
+      "en": "recipe",
+      "es": "receta",
+      "say": "RE-si-pi"
+    },
+    {
+      "en": "What are you",
+      "es": "¿qué vas…?",
+      "say": "uat ar iu"
+    },
+    {
+      "en": "tomorrow",
+      "es": "mañana",
+      "say": "tu-MA-rou"
+    },
+    {
+      "en": "be",
+      "es": "ser, estar, quedar",
+      "say": "bi"
+    }
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "I'm going to: lo que vas a hacer",
+    "scene_es": "Cuentas para quién vas a cocinar.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "I'm going to"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "Voy a",
+          "en": "I'm going to"
+        },
+        {
+          "es": "cocinar",
+          "en": "cook"
+        },
+        {
+          "es": "para {who}",
+          "en": "for {who}"
+        }
+      ]
+    },
+    "text_es": "«Voy a» es «I'm going to», pieza por pieza. Después va la acción.",
+    "why_es": "Para hablar de planes, en español decimos «Voy a cocinar». En inglés es «I'm going to cook»: primero I'm, después going to y al final la acción en su forma simple. No puede faltar el I'm: «I going to cook» queda incompleto."
+  },
+  "hunt": [
+    {
+      "en": "going to",
+      "es": "voy a, va a, vamos a…",
+      "say": "GOU-ing tu"
+    },
+    {
+      "en": "recipe",
+      "es": "receta",
+      "say": "RE-si-pi"
+    },
+    {
+      "en": "tomorrow",
+      "es": "mañana",
+      "say": "tu-MA-rou"
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "cook",
+      "options": [
+        "cook",
+        "recipe",
+        "tomorrow"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "recipe",
+      "options": [
+        "recipe",
+        "weekend",
+        "tomorrow"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What are you going to make?",
+      "es": "¿Qué vas a preparar?",
+      "say": "uat ar iu GOU-ing tu meik",
+      "answer": "p1",
+      "keywords": [
+        "going",
+        "make"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Who are you going to cook for?",
+      "es": "¿Para quién vas a cocinar?",
+      "say": "ju ar iu GOU-ing tu kuk for",
+      "answer": "p2",
+      "keywords": [
+        "going",
+        "cook"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Are you going to try something new?",
+      "es": "¿Vas a probar algo nuevo?",
+      "say": "ar iu GOU-ing tu trai SAM-zing nu",
+      "answer": "p3",
+      "keywords": [
+        "try",
+        "new",
+        "recipe"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-9",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-7",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-3",
+      "phrase": "p1"
+    }
+  ]
+}

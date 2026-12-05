@@ -1,0 +1,321 @@
+{
+  "format": 2,
+  "id": "cooking-5",
+  "topic": "cooking",
+  "lesson": 5,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Con quién como",
+  "goal_es": "Vas a poder hablar de una persona con la que comes seguido: quién es, cómo es con la comida y cuál es su plato favorito.",
+  "slots": [
+    {
+      "id": "mate",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien comes seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 15
+    },
+    {
+      "id": "rel",
+      "type": "choice",
+      "ask_es": "¿Quién es para ti?",
+      "options": [
+        {
+          "en": "partner",
+          "es": "pareja",
+          "say": "PART-ner"
+        },
+        {
+          "en": "friend",
+          "es": "amigo/a",
+          "say": "frend"
+        },
+        {
+          "en": "mom",
+          "es": "mamá",
+          "say": "mam"
+        },
+        {
+          "en": "dad",
+          "es": "papá",
+          "say": "dad"
+        },
+        {
+          "en": "son",
+          "es": "hijo",
+          "say": "san"
+        },
+        {
+          "en": "daughter",
+          "es": "hija",
+          "say": "DO-ter"
+        },
+        {
+          "en": "brother",
+          "es": "hermano",
+          "say": "BRA-der"
+        },
+        {
+          "en": "sister",
+          "es": "hermana",
+          "say": "SIS-ter"
+        }
+      ]
+    },
+    {
+      "id": "mis",
+      "type": "choice",
+      "ask_es": "¿Cómo es con la comida?",
+      "options": [
+        {
+          "en": "a good cook",
+          "es": "bueno/a para cocinar",
+          "say": "a gud kuk"
+        },
+        {
+          "en": "a great cook",
+          "es": "excelente para cocinar",
+          "say": "a greit kuk"
+        },
+        {
+          "en": "a big eater",
+          "es": "bueno/a para comer",
+          "say": "a big II-ter"
+        },
+        {
+          "en": "a picky eater",
+          "es": "mañoso/a para comer",
+          "say": "a PI-ki II-ter"
+        }
+      ]
+    },
+    {
+      "id": "mdish",
+      "type": "choice",
+      "ask_es": "¿Cuál es su plato favorito?",
+      "options": [
+        {
+          "en": "pasta",
+          "es": "la pasta",
+          "say": "PAS-ta"
+        },
+        {
+          "en": "empanadas",
+          "es": "la empanada",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "soup",
+          "es": "la sopa",
+          "say": "sup"
+        },
+        {
+          "en": "cazuela",
+          "es": "la cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "barbecue",
+          "es": "el asado",
+          "say": "BAR-bi-kiu"
+        },
+        {
+          "en": "chicken and rice",
+          "es": "el pollo con arroz",
+          "say": "CHI-ken and rais"
+        },
+        {
+          "en": "fish",
+          "es": "el pescado",
+          "say": "fish"
+        },
+        {
+          "en": "cake",
+          "es": "la torta",
+          "say": "keik"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I eat with {mate} a lot.",
+      "es": "Como muy seguido con {mate}.",
+      "say": "ai iit uiz {mate} a lat"
+    },
+    {
+      "id": "p2",
+      "en": "{pron} my {rel}.",
+      "es": "{pron} es mi {rel}.",
+      "say": "{pron} mai {rel}"
+    },
+    {
+      "id": "p3",
+      "en": "{pron} {mis}.",
+      "es": "{pron} es {mis}.",
+      "say": "{pron} {mis}"
+    },
+    {
+      "id": "p4",
+      "en": "{poss} favorite dish is {mdish}.",
+      "es": "Su plato favorito es {mdish}.",
+      "say": "{poss} FEI-vrit dish is {mdish}"
+    },
+    {
+      "id": "p5",
+      "en": "I like to eat with {mate}.",
+      "es": "Me gusta comer con {mate}.",
+      "say": "ai laik tu iit uiz {mate}"
+    }
+  ],
+  "words": [
+    {
+      "en": "with",
+      "es": "con",
+      "say": "uiz"
+    },
+    {
+      "en": "He's",
+      "es": "él es, él está",
+      "say": "jiis",
+      "note_es": "Es la forma corta de He is."
+    },
+    {
+      "en": "She's",
+      "es": "ella es, ella está",
+      "say": "shiis",
+      "note_es": "Es la forma corta de She is."
+    },
+    {
+      "en": "His",
+      "es": "su (de él)",
+      "say": "jis"
+    },
+    {
+      "en": "Her",
+      "es": "su (de ella)",
+      "say": "jer"
+    }
+  ],
+  "tip": {
+    "id": "he-she",
+    "title_es": "He's para él, She's para ella",
+    "scene_es": "Cuentas quién es la persona con la que comes.",
+    "phrases": [
+      "p2",
+      "p3"
+    ],
+    "focus": [
+      "{pron}"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "He's",
+        "She's"
+      ]
+    },
+    "text_es": "En inglés siempre se dice quién. Es «He's» para él y «She's» para ella.",
+    "why_es": "En español basta con decir «Es mi mamá». En inglés siempre se dice quién: «He's my dad» si es hombre, «She's my mom» si es mujer. La terminación 's es la forma corta de is, la misma palabra para «es» y para «está»."
+  },
+  "hunt": [
+    {
+      "en": "with",
+      "es": "con",
+      "say": "uiz"
+    },
+    {
+      "en": "good cook",
+      "es": "que cocina bien",
+      "say": "gud kuk"
+    },
+    {
+      "en": "family dinner",
+      "es": "cena en familia",
+      "say": "FA-mi-li DI-ner",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "with",
+      "options": [
+        "with",
+        "favorite",
+        "dish"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Who do you eat with?",
+      "es": "¿Con quién comes?",
+      "say": "ju du iu iit uiz",
+      "answer": "p1",
+      "keywords": [
+        "eat",
+        "with"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Who is {mate}?",
+      "es": "¿Quién es {mate}?",
+      "say": "ju is {mate}",
+      "answer": "p2",
+      "keywords": [
+        "my"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What's {poss} favorite dish?",
+      "es": "¿Cuál es su plato favorito?",
+      "say": "uats {poss} FEI-vrit dish",
+      "answer": "p4",
+      "keywords": [
+        "favorite",
+        "dish"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-1",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "cooking-4",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-2",
+      "phrase": "p1"
+    }
+  ]
+}

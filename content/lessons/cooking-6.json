@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "cooking-6",
+  "topic": "cooking",
+  "lesson": 6,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Yo y la cocina",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 1 a 5 y a presentarte en un minuto.",
+  "review": [
+    {
+      "lesson": "cooking-1",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-1",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-4",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-3",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-2",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-1",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "cooking-2",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-3",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-4",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-5",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-2",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "lesson": "cooking-1",
+      "question": "q1"
+    },
+    {
+      "lesson": "cooking-1",
+      "question": "q2"
+    },
+    {
+      "lesson": "cooking-4",
+      "question": "q1"
+    },
+    {
+      "lesson": "cooking-3",
+      "question": "q2"
+    },
+    {
+      "lesson": "cooking-5",
+      "question": "q1"
+    }
+  ]
+}

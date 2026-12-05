@@ -1,0 +1,330 @@
+{
+  "format": 2,
+  "id": "cooking-9",
+  "topic": "cooking",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que cociné",
+  "goal_es": "Vas a poder contar qué preparaste la última vez, dónde fuiste a comprar, para quién cocinaste, si te gustó y qué hiciste después de almorzar.",
+  "slots": [
+    {
+      "id": "lastmade",
+      "type": "choice",
+      "ask_es": "¿Qué fue lo último que cocinaste?",
+      "options": [
+        {
+          "en": "soup",
+          "es": "sopa",
+          "say": "sup"
+        },
+        {
+          "en": "rice",
+          "es": "arroz",
+          "say": "rais"
+        },
+        {
+          "en": "pasta",
+          "es": "fideos",
+          "say": "PAS-ta"
+        },
+        {
+          "en": "chicken",
+          "es": "pollo",
+          "say": "CHI-ken"
+        },
+        {
+          "en": "cazuela",
+          "es": "cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "beans",
+          "es": "porotos",
+          "say": "biins"
+        },
+        {
+          "en": "a cake",
+          "es": "una torta",
+          "say": "a keik"
+        }
+      ]
+    },
+    {
+      "id": "went",
+      "type": "choice",
+      "ask_es": "¿Dónde fuiste a comprar la última vez?",
+      "options": [
+        {
+          "en": "to the market",
+          "es": "a la feria",
+          "say": "tu de MAR-ket"
+        },
+        {
+          "en": "to the supermarket",
+          "es": "al supermercado",
+          "say": "tu de SU-per-mar-ket"
+        },
+        {
+          "en": "to the store",
+          "es": "al almacén",
+          "say": "tu de stor"
+        },
+        {
+          "en": "to the bakery",
+          "es": "a la panadería",
+          "say": "tu de BEI-ke-ri"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "type": "choice",
+      "ask_es": "¿Para quién cocinas?",
+      "options": [
+        {
+          "en": "my family",
+          "es": "mi familia",
+          "say": "mai FA-mi-li"
+        },
+        {
+          "en": "my kids",
+          "es": "mis hijos",
+          "say": "mai kids"
+        },
+        {
+          "en": "my partner",
+          "es": "mi pareja",
+          "say": "mai PART-ner"
+        },
+        {
+          "en": "my friends",
+          "es": "mis amigos",
+          "say": "mai frends"
+        },
+        {
+          "en": "my grandkids",
+          "es": "mis nietos",
+          "say": "mai GRAND-kids"
+        },
+        {
+          "en": "myself",
+          "es": "mí",
+          "say": "mai-SELF"
+        }
+      ]
+    },
+    {
+      "id": "afterl",
+      "type": "choice",
+      "ask_es": "¿Qué hiciste después de almorzar?",
+      "options": [
+        {
+          "en": "washed the dishes",
+          "es": "lavé la loza",
+          "say": "uasht de DI-shis"
+        },
+        {
+          "en": "rested",
+          "es": "descansé",
+          "say": "RES-tid"
+        },
+        {
+          "en": "went out",
+          "es": "salí",
+          "say": "uent aut"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I made {lastmade} last time.",
+      "es": "La última vez preparé {lastmade}.",
+      "say": "ai meid {lastmade} last taim"
+    },
+    {
+      "id": "p2",
+      "en": "I went {went}.",
+      "es": "Fui {went}.",
+      "say": "ai uent {went}"
+    },
+    {
+      "id": "p3",
+      "en": "I cooked for {who}.",
+      "es": "Cociné para {who}.",
+      "say": "ai kukt for {who}"
+    },
+    {
+      "id": "p4",
+      "en": "I liked it a lot.",
+      "es": "Me gustó mucho.",
+      "say": "ai laikt it a lat"
+    },
+    {
+      "id": "p5",
+      "en": "I {afterl} after lunch.",
+      "es": "Después de almorzar {afterl}.",
+      "say": "ai {afterl} AF-ter lanch"
+    }
+  ],
+  "words": [
+    {
+      "en": "I made",
+      "es": "preparé, hice",
+      "say": "ai meid"
+    },
+    {
+      "en": "last time",
+      "es": "la última vez",
+      "say": "last taim"
+    },
+    {
+      "en": "I went",
+      "es": "fui",
+      "say": "ai uent"
+    },
+    {
+      "en": "I cooked",
+      "es": "cociné",
+      "say": "ai kukt",
+      "note_es": "Es el pasado de I cook."
+    },
+    {
+      "en": "I liked it",
+      "es": "me gustó",
+      "say": "ai laikt it"
+    }
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Made y went: pasados que cambian",
+    "scene_es": "Cuentas qué preparaste la última vez.",
+    "phrases": [
+      "p1",
+      "p2"
+    ],
+    "focus": [
+      "made",
+      "went"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "made",
+        "make"
+      ]
+    },
+    "text_es": "En pasado, «make» cambia entera a «made». Se aprende como una palabra nueva.",
+    "why_es": "Muchas acciones forman el pasado agregando -ed: cook pasa a cooked, like pasa a liked. Otras cambian completas y se aprenden como palabras nuevas: «I made» es «preparé» y «I went» es «fui». No tienen regla; se van quedando de tanto oírlas y decirlas."
+  },
+  "hunt": [
+    {
+      "en": "made",
+      "es": "preparé, hice, hizo",
+      "say": "meid"
+    },
+    {
+      "en": "cooked",
+      "es": "cociné, cocinó",
+      "say": "kukt"
+    },
+    {
+      "en": "from scratch",
+      "es": "desde cero, todo casero",
+      "say": "from skrach",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "went",
+      "options": [
+        "went",
+        "last",
+        "time"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "made",
+      "options": [
+        "made",
+        "after",
+        "last"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What did you make last time?",
+      "es": "¿Qué preparaste la última vez?",
+      "say": "uat did iu meik last taim",
+      "answer": "p1",
+      "keywords": [
+        "made"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Where did you go shopping?",
+      "es": "¿Dónde fuiste a comprar?",
+      "say": "uer did iu gou SHA-ping",
+      "answer": "p2",
+      "keywords": [
+        "went"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who did you cook for?",
+      "es": "¿Para quién cocinaste?",
+      "say": "ju did iu kuk for",
+      "answer": "p3",
+      "keywords": [
+        "cooked",
+        "for"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-8",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-8",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-7",
+      "phrase": "p1"
+    }
+  ]
+}

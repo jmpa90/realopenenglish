@@ -1,0 +1,317 @@
+{
+  "format": 2,
+  "id": "cooking-10",
+  "topic": "cooking",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Te gustó la comida?",
+  "goal_es": "Vas a poder preguntar si a alguien le gustó la comida y dónde aprendió a cocinar, y contar dónde aprendiste tú y qué te faltó.",
+  "slots": [
+    {
+      "id": "nohave",
+      "type": "choice",
+      "ask_es": "¿Qué te faltó la última vez que cocinaste?",
+      "options": [
+        {
+          "en": "salt",
+          "es": "sal",
+          "say": "solt"
+        },
+        {
+          "en": "onions",
+          "es": "cebolla",
+          "say": "A-nions"
+        },
+        {
+          "en": "eggs",
+          "es": "huevos",
+          "say": "egs"
+        },
+        {
+          "en": "bread",
+          "es": "pan",
+          "say": "bred"
+        },
+        {
+          "en": "milk",
+          "es": "leche",
+          "say": "milk"
+        },
+        {
+          "en": "oil",
+          "es": "aceite",
+          "say": "oil"
+        },
+        {
+          "en": "garlic",
+          "es": "ajo",
+          "say": "GAR-lik"
+        },
+        {
+          "en": "time",
+          "es": "tiempo",
+          "say": "taim"
+        }
+      ]
+    },
+    {
+      "id": "lw",
+      "type": "choice",
+      "ask_es": "¿Dónde o con quién aprendiste a cocinar?",
+      "options": [
+        {
+          "en": "with my mom",
+          "es": "con mi mamá",
+          "say": "uiz mai mam"
+        },
+        {
+          "en": "with my dad",
+          "es": "con mi papá",
+          "say": "uiz mai dad"
+        },
+        {
+          "en": "with my grandma",
+          "es": "con mi abuela",
+          "say": "uiz mai GRAN-ma"
+        },
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        },
+        {
+          "en": "online",
+          "es": "por internet",
+          "say": "ON-lain"
+        },
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        },
+        {
+          "en": "at school",
+          "es": "en el colegio",
+          "say": "at skul"
+        }
+      ]
+    },
+    {
+      "id": "nolike",
+      "type": "choice",
+      "ask_es": "¿Qué no comías cuando eras [niño/a]?",
+      "options": [
+        {
+          "en": "vegetables",
+          "es": "verduras",
+          "say": "VECH-ta-bols"
+        },
+        {
+          "en": "fish",
+          "es": "pescado",
+          "say": "fish"
+        },
+        {
+          "en": "soup",
+          "es": "sopa",
+          "say": "sup"
+        },
+        {
+          "en": "beans",
+          "es": "porotos",
+          "say": "biins"
+        },
+        {
+          "en": "onions",
+          "es": "cebolla",
+          "say": "A-nions"
+        },
+        {
+          "en": "salad",
+          "es": "ensalada",
+          "say": "SA-lad"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Did you like the food?",
+      "es": "¿Te gustó la comida?",
+      "say": "did iu laik de fud"
+    },
+    {
+      "id": "p2",
+      "en": "I didn't have {nohave}.",
+      "es": "No tenía {nohave}.",
+      "say": "ai DI-dent jav {nohave}"
+    },
+    {
+      "id": "p3",
+      "en": "I learned to cook {lw}.",
+      "es": "Aprendí a cocinar {lw}.",
+      "say": "ai lernd tu kuk {lw}"
+    },
+    {
+      "id": "p4",
+      "en": "Where did you learn to cook?",
+      "es": "¿Dónde aprendiste a cocinar?",
+      "say": "uer did iu lern tu kuk"
+    },
+    {
+      "id": "p5",
+      "en": "I didn't eat {nolike} as a kid.",
+      "es": "De [niño/a] no comía {nolike}.",
+      "say": "ai DI-dent iit {nolike} as a kid"
+    }
+  ],
+  "words": [
+    {
+      "en": "Did you",
+      "es": "así empieza una pregunta en pasado",
+      "say": "did iu"
+    },
+    {
+      "en": "I didn't",
+      "es": "yo no… (en pasado)",
+      "say": "ai DI-dent",
+      "note_es": "Es la forma corta de I did not."
+    },
+    {
+      "en": "I learned",
+      "es": "aprendí",
+      "say": "ai lernd",
+      "note_es": "Es el pasado de I learn."
+    },
+    {
+      "en": "Where",
+      "es": "dónde",
+      "say": "uer"
+    },
+    {
+      "en": "as a kid",
+      "es": "de niño, de niña",
+      "say": "as a kid"
+    }
+  ],
+  "tip": {
+    "id": "did-question",
+    "title_es": "Did you: así se pregunta en pasado",
+    "scene_es": "Le preguntas a alguien por la comida que preparaste.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "Did"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Did",
+        "Do"
+      ]
+    },
+    "text_es": "Para preguntar por lo que ya pasó, la pregunta empieza con «Did».",
+    "why_es": "Para preguntar por algo que ya pasó, la pregunta empieza con Did you. Did ya marca el pasado, así que la acción vuelve a su forma simple: se dice «I liked the food», pero se pregunta «Did you like the food». Con didn't pasa lo mismo: «I didn't have», nunca «I didn't had»."
+  },
+  "hunt": [
+    {
+      "en": "didn't",
+      "es": "no (en pasado)",
+      "say": "DI-dent"
+    },
+    {
+      "en": "learned",
+      "es": "aprendí, aprendió",
+      "say": "lernd"
+    },
+    {
+      "en": "as a kid",
+      "es": "de niño, de niña",
+      "say": "as a kid"
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "didn't",
+      "options": [
+        "didn't",
+        "learned",
+        "where"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Did you have everything?",
+      "es": "¿Tenías de todo?",
+      "say": "did iu jav EV-ri-zing",
+      "answer": "p2",
+      "keywords": [
+        "didn't",
+        "have"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Where did you learn to cook?",
+      "es": "¿Dónde aprendiste a cocinar?",
+      "say": "uer did iu lern tu kuk",
+      "answer": "p3",
+      "keywords": [
+        "learned",
+        "cook"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Did you eat everything as a kid?",
+      "es": "¿De [niño/a] comías de todo?",
+      "say": "did iu iit EV-ri-zing as a kid",
+      "answer": "p5",
+      "keywords": [
+        "didn't",
+        "eat"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-9",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-9",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "cooking-8",
+      "phrase": "p2"
+    }
+  ]
+}

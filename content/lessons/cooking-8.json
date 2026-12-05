@@ -1,0 +1,328 @@
+{
+  "format": 2,
+  "id": "cooking-8",
+  "topic": "cooking",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo estuvo el almuerzo",
+  "goal_es": "Vas a poder contar cuánto rato estuviste ayer en la cocina, cómo estuvo tu almuerzo, cómo quedaste y dónde estuviste la semana pasada.",
+  "slots": [
+    {
+      "id": "wtime",
+      "type": "choice",
+      "ask_es": "¿Cuánto rato estuviste ayer en la cocina?",
+      "options": [
+        {
+          "en": "for ten minutes",
+          "es": "diez minutos",
+          "say": "for ten MI-nits"
+        },
+        {
+          "en": "for one hour",
+          "es": "una hora",
+          "say": "for uan AU-er"
+        },
+        {
+          "en": "for two hours",
+          "es": "dos horas",
+          "say": "for tu AU-ers"
+        },
+        {
+          "en": "all morning",
+          "es": "toda la mañana",
+          "say": "ol MOR-ning"
+        },
+        {
+          "en": "all day",
+          "es": "todo el día",
+          "say": "ol dei"
+        }
+      ]
+    },
+    {
+      "id": "lunchq",
+      "type": "choice",
+      "ask_es": "¿Cómo estuvo tu almuerzo de ayer?",
+      "options": [
+        {
+          "en": "delicious",
+          "es": "delicioso",
+          "say": "di-LI-shas"
+        },
+        {
+          "en": "very good",
+          "es": "muy bueno",
+          "say": "VE-ri gud"
+        },
+        {
+          "en": "simple",
+          "es": "sencillo",
+          "say": "SIM-pol"
+        },
+        {
+          "en": "light",
+          "es": "liviano",
+          "say": "lait"
+        },
+        {
+          "en": "big",
+          "es": "contundente",
+          "say": "big"
+        },
+        {
+          "en": "quick",
+          "es": "rápido",
+          "say": "kuik"
+        }
+      ]
+    },
+    {
+      "id": "feel",
+      "type": "choice",
+      "ask_es": "¿Cómo quedaste después de almorzar?",
+      "options": [
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "full",
+          "es": "[satisfecho/a]",
+          "say": "ful"
+        },
+        {
+          "en": "tired",
+          "es": "[cansado/a]",
+          "say": "TAI-erd"
+        },
+        {
+          "en": "sleepy",
+          "es": "con sueño",
+          "say": "SLII-pi"
+        }
+      ]
+    },
+    {
+      "id": "wasat",
+      "type": "choice",
+      "ask_es": "¿Dónde estuviste la semana pasada?",
+      "options": [
+        {
+          "en": "at the market",
+          "es": "en la feria",
+          "say": "at de MAR-ket"
+        },
+        {
+          "en": "at the supermarket",
+          "es": "en el supermercado",
+          "say": "at de SU-per-mar-ket"
+        },
+        {
+          "en": "at a restaurant",
+          "es": "en un restaurante",
+          "say": "at a RES-ta-rant"
+        },
+        {
+          "en": "at a barbecue",
+          "es": "en un asado",
+          "say": "at a BAR-bi-kiu"
+        },
+        {
+          "en": "at a party",
+          "es": "en una fiesta",
+          "say": "at a PAR-ti"
+        },
+        {
+          "en": "at home",
+          "es": "en la casa",
+          "say": "at joum"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I was in the kitchen {wtime} yesterday.",
+      "es": "Ayer estuve {wtime} en la cocina.",
+      "say": "ai uas in de KI-chen {wtime} IES-ter-dei"
+    },
+    {
+      "id": "p2",
+      "en": "My lunch was {lunchq}.",
+      "es": "Mi almuerzo estuvo {lunchq}.",
+      "say": "mai lanch uas {lunchq}"
+    },
+    {
+      "id": "p3",
+      "en": "I was {feel} after lunch.",
+      "es": "Después de almorzar estaba {feel}.",
+      "say": "ai uas {feel} AF-ter lanch"
+    },
+    {
+      "id": "p4",
+      "en": "How was your lunch?",
+      "es": "¿Cómo estuvo tu almuerzo?",
+      "say": "jau uas ior lanch"
+    },
+    {
+      "id": "p5",
+      "en": "I was {wasat} last week.",
+      "es": "La semana pasada estuve {wasat}.",
+      "say": "ai uas {wasat} last uiik"
+    }
+  ],
+  "words": [
+    {
+      "en": "I was",
+      "es": "estaba, estuve",
+      "say": "ai uas"
+    },
+    {
+      "en": "in the kitchen",
+      "es": "en la cocina",
+      "say": "in de KI-chen"
+    },
+    {
+      "en": "yesterday",
+      "es": "ayer",
+      "say": "IES-ter-dei"
+    },
+    {
+      "en": "after",
+      "es": "después de",
+      "say": "AF-ter"
+    },
+    {
+      "en": "How",
+      "es": "cómo",
+      "say": "jau"
+    },
+    {
+      "en": "last week",
+      "es": "la semana pasada",
+      "say": "last uiik"
+    }
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Was: así se cuenta cómo estuvo",
+    "scene_es": "Cuentas cómo estuvo tu almuerzo de ayer.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "was"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "was",
+        "is"
+      ]
+    },
+    "text_es": "Para contar lo que ya pasó, «is» y «am» cambian a «was».",
+    "why_es": "Para hablar de algo que ya pasó, is cambia a was: «My lunch is good» pasa a «My lunch was good». Para hablar de ti también es was: «I was in the kitchen». En español hay varias formas (fue, estuvo, era, estaba); en inglés basta con was."
+  },
+  "hunt": [
+    {
+      "en": "kitchen",
+      "es": "cocina",
+      "say": "KI-chen"
+    },
+    {
+      "en": "yesterday",
+      "es": "ayer",
+      "say": "IES-ter-dei"
+    },
+    {
+      "en": "it was delicious",
+      "es": "estaba delicioso",
+      "say": "it uas di-LI-shas",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "was",
+      "options": [
+        "was",
+        "after",
+        "how"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Were you in the kitchen yesterday?",
+      "es": "¿Ayer estuviste en la cocina?",
+      "say": "uer iu in de KI-chen IES-ter-dei",
+      "answer": "p1",
+      "keywords": [
+        "was",
+        "kitchen"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How was your lunch?",
+      "es": "¿Cómo estuvo tu almuerzo?",
+      "say": "jau uas ior lanch",
+      "answer": "p2",
+      "keywords": [
+        "was"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where were you last week?",
+      "es": "¿Dónde estuviste la semana pasada?",
+      "say": "uer uer iu last uiik",
+      "answer": "p5",
+      "keywords": [
+        "was",
+        "last",
+        "week"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-7",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "cooking-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-4",
+      "phrase": "p3"
+    }
+  ]
+}

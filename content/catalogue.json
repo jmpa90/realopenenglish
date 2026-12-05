@@ -19,7 +19,7 @@
       "broad": ["bicicleta", "bici", "ciclis*", "pedale*", "natacion", "nadar", "nado", "piscina", "yoga", "pilates", "tenis", "padel", "basquet*", "basket*", "voleibol", "volley", "voley", "trekking", "senderismo", "subir cerros", "zumba", "boxeo", "artes marciales", "karate", "surf", "skate", "ski", "esqui*", "rugby", "handball", "golf", "atletismo"]
     },
     {
-      "id": "cooking", "kind": "hobby", "name_es": "Cocina", "emoji": "🍳", "sessions": 3,
+      "id": "cooking", "kind": "hobby", "name_es": "Cocina", "emoji": "🍳", "sessions": 12,
       "search_en": ["easy recipes", "cooking at home"],
       "keywords": ["cocin*", "receta*", "hornear", "horneo", "horno", "reposter*", "pasteler*", "queque*", "kuchen", "pan amasado", "asado*", "parrilla*", "comida*", "gastronom*", "empanada*", "postre*", "tortas", "masterchef"]
     },
