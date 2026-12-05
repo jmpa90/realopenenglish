@@ -140,8 +140,7 @@ test('every lesson shows its point: the picture its tip names, its focus marked,
       if (m.kind === 'missing') assert.strictEqual((m.before + m.answer + m.after), m.en, where);
       if (m.kind === 'place') { const k = m.spots[m.right], back = m.rest.slice(0, k).concat(m.piece, m.rest.slice(k)).join(' ') + m.end; assert.strictEqual(back.toLowerCase(), m.en.toLowerCase(), where); }
       if (m.kind === 'match') assert.strictEqual(m.cols.map(c => c.en).filter(Boolean).join(' ').replace(/[.,?!]/g, '').toLowerCase(), m.en.replace(/[.,?!]/g, '').toLowerCase(), where);
-      const snd = N.soundHtml(L.sound, h);
-      assert.ok(marks(snd).length >= L.sound.words.length, where + ': each word of the sound has its letters marked');
+      if (L.sound) assert.ok(marks(N.soundHtml(L.sound, h)).length >= L.sound.words.length, where + ': each word of the sound has its letters marked');
       kinds[m.kind] = (kinds[m.kind] || 0) + 1; seen++;
     }
   }

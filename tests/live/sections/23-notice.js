@@ -41,13 +41,10 @@ module.exports = {
         await p.locator('#screen details.nwhy summary').click();
         has(await p.locator('#screen details.nwhy').innerText(), 'sonido de vocal');
       },
-      onSound: async p => {
-        saw++;
-        assert.deepStrictEqual([await marks(p, '.nword .nen'), await marks(p, '.nword .nsay')], [['or'], ['er']], 'work, uerk');
-        has(await p.locator('#screen .nsay').first().innerText(), 'Se lee:');
-        await short(p, 'the sound of work'); await snap(p, 'notice-sound');
+      // pronunciation is not a goal in weeks 1 to 4 (the owner's decision of 5 Dec 2026): no sound notice there
+      onSound: async () => { assert.fail('a sound notice in week 1');
       } });
-    assert.strictEqual(saw, 2, 'the tip and the sound were on the way');
+    assert.strictEqual(saw, 1, 'the tip was on the way, and no sound notice');
     // 2. a place: «favorite» goes before the thing
     await page.context().close(); page = T.page = await open(browser);
     await firstRun(page, { name: 'Beto', pick: ['formula1'], door: 'Me defiendo', g: 'Como a él' });
@@ -74,6 +71,6 @@ module.exports = {
       assert.deepStrictEqual(await marks(p, '.ncols'), ["I'm"]);
       await short(p, "I'm"); await snap(p, 'notice-match');
     } });
-    assert.strictEqual(saw, 4);
+    assert.strictEqual(saw, 3);
   }
 };
