@@ -28,7 +28,7 @@ that width. The beginner's situations the brief asked for are all there, as line
   works alone still has one.
 - What the learner carries is a slot every time: *a tourist, two tourists, a family, many passengers, many packages,
   food orders, a big load* (9, 31).
-- driving-15 asks the learner's country (*I'm from {Chile / Venezuela / Colombia / Argentina / Bolivia / Ecuador / Cuba}*,
+- driving-15 asks the learner's country (*I'm from {Chile / Venezuela / Perú / Colombia / Haití / Bolivia / Argentina / Ecuador}*,
   or a typed one): many drivers in Chile are from elsewhere, and it is the answer to the tourist's first question.
 
 ## Choices the owner should know

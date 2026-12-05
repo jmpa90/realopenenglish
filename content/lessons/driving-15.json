@@ -16,11 +16,12 @@
     {"id": "origin", "name_of": "place", "type": "choice", "ask_es": "¿De qué país eres?", "other": true, "options": [
       {"en": "Chile", "es": "Chile", "say": "CHI-li"},
       {"en": "Venezuela", "es": "Venezuela", "say": "ve-ne-SUEI-la"},
+      {"en": "Perú", "es": "Perú", "say": "pe-RU"},
       {"en": "Colombia", "es": "Colombia", "say": "ko-LAM-bi-a"},
-      {"en": "Argentina", "es": "Argentina", "say": "ar-yen-TII-na"},
+      {"en": "Haití", "es": "Haití", "say": "JEI-ti"},
       {"en": "Bolivia", "es": "Bolivia", "say": "bo-LI-vi-a"},
-      {"en": "Ecuador", "es": "Ecuador", "say": "E-kua-dor"},
-      {"en": "Cuba", "es": "Cuba", "say": "KIU-ba"}
+      {"en": "Argentina", "es": "Argentina", "say": "ar-yen-TII-na"},
+      {"en": "Ecuador", "es": "Ecuador", "say": "E-kua-dor"}
     ]}
   ],
   "phrases": [
