@@ -29,7 +29,7 @@
       {"en": "friendly", "es": "amable", "say": "FREND-li"},
       {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
       {"en": "polite", "es": "[atento/a]", "say": "po-LAIT"},
-      {"en": "careful", "es": "[cuidadoso/a]", "say": "KER-ful"},
+      {"en": "honest", "es": "[honesto/a]", "say": "A-nest"},
       {"en": "cheerful", "es": "alegre", "say": "CHIR-ful"}
     ]}
   ],
@@ -42,7 +42,6 @@
   ],
   "words": [
     {"en": "because", "es": "porque", "say": "bi-KOS"},
-    {"en": "this work", "es": "este trabajo, este rubro", "say": "dis uerk"},
     {"en": "really", "es": "de verdad, mucho", "say": "RII-li"},
     {"en": "very important", "es": "muy importante", "say": "VE-ri im-POR-tant"},
     {"en": "to be kind", "es": "ser amable", "say": "tu bi kaind"},

@@ -5,67 +5,74 @@
   "lesson": 1,
   "kind": "lesson",
   "level": "a0",
-  "title_es": "Mi trabajo en gastronomía y turismo",
-  "goal_es": "Vas a poder decir en inglés a qué te dedicas, dónde trabajas, en qué horario y qué te gusta de tu trabajo.",
+  "title_es": "Me presento: gastronomía y turismo",
+  "goal_es": "Vas a poder presentarte en inglés: qué te describe hoy, qué haces, que te gusta este rubro, tu lugar favorito y cómo pasas el día.",
   "slots": [
-    {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu trabajo hoy?", "options": [
+    {"id": "role", "type": "choice", "ask_es": "¿Qué te describe mejor hoy?", "options": [
       {"en": "a server", "es": "[garzón/a]", "say": "a SER-ver"},
       {"en": "a cook", "es": "[cocinero/a]", "say": "a kuk"},
       {"en": "a kitchen helper", "es": "ayudante de cocina", "say": "a KI-chen JEL-per"},
-      {"en": "a barista", "es": "barista", "say": "a ba-RIIS-ta"},
-      {"en": "a bartender", "es": "barman o bartender", "say": "a BAR-ten-der"},
       {"en": "a receptionist", "es": "recepcionista", "say": "a ri-SEP-sho-nist"},
       {"en": "a housekeeper", "es": "[camarero/a] de habitaciones", "say": "a JAUS-ki-per"},
-      {"en": "a tour guide", "es": "guía de turismo", "say": "a tur gaid"}
+      {"en": "a tour guide", "es": "guía de turismo", "say": "a tur gaid"},
+      {"en": "a student", "es": "estudiante", "say": "a STU-dent"},
+      {"en": "retired", "es": "[jubilado/a]", "say": "ri-TAI-erd"}
     ]},
-    {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
-      {"en": "at a restaurant", "es": "en un restaurante", "say": "at a RES-ta-rant"},
-      {"en": "at a cafe", "es": "en una cafetería", "say": "at a ka-FEI"},
-      {"en": "at a hotel", "es": "en un hotel", "say": "at a jou-TEL"},
-      {"en": "at a bar", "es": "en un bar", "say": "at a bar"},
-      {"en": "at a hostel", "es": "en un hostal", "say": "at a JAS-tel"},
-      {"en": "in tourism", "es": "en turismo", "say": "in TU-ri-sem"},
-      {"en": "in catering", "es": "en banquetería", "say": "in KEI-te-ring"}
+    {"id": "doing", "type": "choice", "ask_es": "¿Y qué haces en estos días?", "options": [
+      {"en": "work in restaurants", "es": "Trabajo en restaurantes", "say": "uerk in RES-ta-rants"},
+      {"en": "work in hotels", "es": "Trabajo en hoteles", "say": "uerk in jou-TELS"},
+      {"en": "work in tourism", "es": "Trabajo en turismo", "say": "uerk in TU-ri-sem"},
+      {"en": "work in catering", "es": "Trabajo en banquetería", "say": "uerk in KEI-te-ring"},
+      {"en": "sell food", "es": "Vendo comida", "say": "sel fud"},
+      {"en": "rent out cabins", "es": "Arriendo cabañas", "say": "rent aut KA-bins"},
+      {"en": "study tourism", "es": "Estudio turismo", "say": "STA-di TU-ri-sem"},
+      {"en": "study English", "es": "Estudio inglés", "say": "STA-di IN-glish"}
     ]},
-    {"id": "shift", "type": "choice", "ask_es": "¿En qué horario trabajas?", "options": [
-      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
-      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
-      {"en": "at night", "es": "de noche", "say": "at nait"},
-      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
-      {"en": "split shifts", "es": "en turno cortado", "say": "split shifts"}
+    {"id": "place", "type": "choice", "ask_es": "¿Cuál es tu lugar favorito?", "options": [
+      {"en": "the beach", "es": "la playa", "say": "de biich"},
+      {"en": "the lake", "es": "el lago", "say": "de leik"},
+      {"en": "the south", "es": "el sur", "say": "de sauz"},
+      {"en": "the north", "es": "el norte", "say": "de norz"},
+      {"en": "the mountains", "es": "la cordillera", "say": "de MAUN-tens"},
+      {"en": "the countryside", "es": "el campo", "say": "de KAN-tri-said"},
+      {"en": "my city", "es": "mi ciudad", "say": "mai SI-ti"},
+      {"en": "my home", "es": "mi casa", "say": "mai joum"}
     ]},
-    {"id": "like", "type": "choice", "ask_es": "¿Qué te gusta más?", "options": [
-      {"en": "meeting people", "es": "conocer gente", "say": "MII-ting PII-pol"},
-      {"en": "cooking", "es": "cocinar", "say": "KU-king"},
-      {"en": "making coffee", "es": "preparar café", "say": "MEI-king KO-fi"},
-      {"en": "my team", "es": "mi equipo", "say": "mai tiim"},
-      {"en": "my job", "es": "mi trabajo", "say": "mai yab"}
+    {"id": "allday", "type": "choice", "ask_es": "¿Cómo pasas casi todo el día?", "options": [
+      {"en": "on my feet", "es": "de pie", "say": "on mai fiit"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "in the kitchen", "es": "en la cocina", "say": "in de KI-chen"},
+      {"en": "with people", "es": "con gente", "say": "uiz PII-pol"},
+      {"en": "at home", "es": "en la casa", "say": "at joum"},
+      {"en": "busy", "es": "[ocupado/a]", "say": "BI-si"},
+      {"en": "out", "es": "afuera", "say": "aut"}
     ]}
   ],
   "phrases": [
     {"id": "p1", "en": "I'm {role}.", "es": "Soy {role}.", "say": "aim {role}"},
-    {"id": "p2", "en": "I work {where}.", "es": "Trabajo {where}.", "say": "ai uerk {where}"},
-    {"id": "p3", "en": "I work {shift}.", "es": "Trabajo {shift}.", "say": "ai uerk {shift}"},
-    {"id": "p4", "en": "I like {like}.", "es": "Me gusta {like}.", "say": "ai laik {like}"},
-    {"id": "p5", "en": "I'm on my feet all day.", "es": "Paso todo el día de pie.", "say": "aim on mai fiit ol dei"}
+    {"id": "p2", "en": "I {doing}.", "es": "{doing}.", "say": "ai {doing}"},
+    {"id": "p3", "en": "I like this work.", "es": "Me gusta este rubro.", "say": "ai laik dis uerk"},
+    {"id": "p4", "en": "My favorite place is {place}.", "es": "Mi lugar favorito es {place}.", "say": "mai FEI-vrit pleis is {place}"},
+    {"id": "p5", "en": "I'm {allday} all day.", "es": "Paso todo el día {allday}.", "say": "aim {allday} ol dei"}
   ],
   "words": [
     {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
-    {"en": "I work", "es": "trabajo", "say": "ai uerk"},
     {"en": "I like", "es": "me gusta", "say": "ai laik"},
-    {"en": "on", "es": "en, sobre", "say": "on"},
-    {"en": "my feet", "es": "mis pies", "say": "mai fiit", "note_es": "On my feet es estar de pie. Un solo pie es foot."},
+    {"en": "this work", "es": "este trabajo, este rubro", "say": "dis uerk", "note_es": "Sirve para hablar del rubro, trabajes en él hoy, lo estudies o ya no trabajes."},
+    {"en": "My favorite", "es": "mi favorito, mi favorita", "say": "mai FEI-vrit"},
+    {"en": "place", "es": "lugar", "say": "pleis"},
+    {"en": "is", "es": "es, está", "say": "is"},
     {"en": "all day", "es": "todo el día", "say": "ol dei"}
   ],
   "tip": {
     "id": "i-like",
     "title_es": "I like: «me gusta», pero al revés",
-    "scene_es": "Cuentas qué te gusta de tu trabajo.",
-    "phrases": ["p4"],
+    "scene_es": "Cuentas que te gusta este rubro.",
+    "phrases": ["p3"],
     "focus": ["I"],
     "show": {"kind": "missing", "options": ["I", "Me"]},
     "text_es": "En inglés la frase parte por la persona: «I like». El «me» del español no se usa.",
-    "why_es": "En español decimos «Me gusta cocinar»: lo que gusta va al final y la persona no aparece como «yo». En inglés se parte por la persona: «I like cooking», «I like my job». No lleva «me»: nunca se dice «Me like»."
+    "why_es": "En español decimos «Me gusta este rubro»: lo que gusta va al final y la persona no aparece como «yo». En inglés se parte por la persona: «I like this work». No lleva «me»: nunca se dice «Me like»."
   },
   "hunt": [
     {"en": "restaurant", "es": "restaurante", "say": "RES-ta-rant"},
@@ -76,13 +83,13 @@
     {"type": "choose_meaning", "phrase": "p1"},
     {"type": "choose_phrase", "phrase": "p2"},
     {"type": "order_words", "phrase": "p3"},
-    {"type": "fill_gap", "phrase": "p5", "gap": "feet", "options": ["feet", "like", "work"]},
-    {"type": "choose_meaning", "phrase": "p4"},
-    {"type": "order_words", "phrase": "p5"}
+    {"type": "fill_gap", "phrase": "p4", "gap": "place", "options": ["place", "work", "day"]},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
   ],
   "dialogue": [
     {"id": "q1", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du", "answer": "p1", "keywords": ["i'm"]},
-    {"id": "q2", "en": "Where do you work?", "es": "¿Dónde trabajas?", "say": "uer du iu uerk", "answer": "p2", "keywords": ["work"]},
-    {"id": "q3", "en": "When do you work?", "es": "¿Cuándo trabajas?", "say": "uen du iu uerk", "answer": "p3", "keywords": ["work"]}
+    {"id": "q2", "en": "Do you work?", "es": "¿Trabajas?", "say": "du iu uerk", "answer": "p2", "keywords": ["i"]},
+    {"id": "q3", "en": "Do you like this work?", "es": "¿Te gusta este rubro?", "say": "du iu laik dis uerk", "answer": "p3", "keywords": ["like", "work"]}
   ]
 }

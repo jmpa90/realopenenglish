@@ -17,12 +17,12 @@
       {"en": "calm", "es": "[tranquilo/a]", "say": "kam"}
     ]},
     {"id": "thenstory", "type": "choice", "ask_es": "¿Y qué hiciste después, de a poco?", "options": [
-      {"en": "took a course", "es": "hice un curso", "say": "tuk a kors"},
+      {"en": "took courses", "es": "hice cursos", "say": "tuk KOR-sis"},
       {"en": "practiced every day", "es": "practiqué todos los días", "say": "PRAK-tist EV-ri dei"},
-      {"en": "helped a tourist", "es": "ayudé a un turista", "say": "jelpt a TU-rist"},
-      {"en": "got a job", "es": "conseguí trabajo", "say": "gat a yab"},
+      {"en": "helped tourists", "es": "ayudé a turistas", "say": "jelpt TU-rists"},
+      {"en": "lost my fear", "es": "perdí el miedo", "say": "lost mai fir"},
       {"en": "learned more", "es": "aprendí más", "say": "lernd mor"},
-      {"en": "started this class", "es": "empecé estas clases", "say": "STAR-tid dis klas"}
+      {"en": "spoke more", "es": "hablé más", "say": "spouk mor"}
     ]},
     {"id": "todayi", "type": "choice", "ask_es": "¿Y hoy?", "options": [
       {"en": "speak a little", "es": "hablo un poco", "say": "spiik a LI-tol"},
@@ -34,6 +34,7 @@
     ]},
     {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
       {"en": "speak with tourists", "es": "hablar con turistas", "say": "spiik uiz TU-rists"},
+      {"en": "find a job", "es": "encontrar trabajo", "say": "faind a yab"},
       {"en": "work abroad", "es": "trabajar en el extranjero", "say": "uerk a-BROD"},
       {"en": "work on cruises", "es": "trabajar en cruceros", "say": "uerk on KRU-sis"},
       {"en": "earn more tips", "es": "ganar más propinas", "say": "ern mor tips"},

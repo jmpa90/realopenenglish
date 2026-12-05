@@ -70,7 +70,7 @@
     {"type": "order_words", "phrase": "p5"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "Who taught you this work?", "es": "¿Quién te enseñó este trabajo?", "say": "ju tot iu dis uerk", "answer": "p1", "keywords": ["taught"]},
+    {"id": "q1", "en": "What did {mate} teach you?", "es": "¿Qué te enseñó {mate}?", "say": "uat did {mate} tiich iu", "answer": "p1", "keywords": ["taught"]},
     {"id": "q2", "en": "What did {mate} give you?", "es": "¿Qué te dio {mate}?", "say": "uat did {mate} guiv iu", "answer": "p2", "keywords": ["gave"]},
     {"id": "q3", "en": "When did you talk?", "es": "¿Cuándo hablaron?", "say": "uen did iu tok", "answer": "p3", "keywords": ["ago"]}
   ],

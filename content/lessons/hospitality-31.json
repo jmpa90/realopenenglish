@@ -37,7 +37,7 @@
     {"id": "p1", "en": "Sorry, I'm {busynow} now.", "es": "Perdón, ahora estoy {busynow}.", "say": "SA-ri aim {busynow} nau"},
     {"id": "p2", "en": "I'm waiting for {wait}.", "es": "Estoy esperando {wait}.", "say": "aim UEI-ting for {wait}"},
     {"id": "p3", "en": "Is everything OK?", "es": "¿Está todo bien?", "say": "is EV-ri-zing ou-KEI", "reply": {"en": "Yes, everything is great.", "es": "Sí, todo está excelente.", "say": "ies EV-ri-zing is greit"}},
-    {"id": "p4", "en": "Are you ready to go?", "es": "¿Estás [listo/a] para irnos?", "say": "ar iu RE-di tu gou", "reply": {"en": "One moment, please.", "es": "Un momento, por favor.", "say": "uan MOU-ment pliis"}},
+    {"id": "p4", "en": "Are you ready to go?", "es": "¿Estás listo o lista para irnos?", "say": "ar iu RE-di tu gou", "reply": {"en": "One moment, please.", "es": "Un momento, por favor.", "say": "uan MOU-ment pliis"}},
     {"id": "p5", "en": "Now it's {nowis} here.", "es": "Ahora, aquí {nowis}.", "say": "nau its {nowis} jir"}
   ],
   "words": [
