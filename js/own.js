@@ -104,7 +104,12 @@
   const NOT_INTEREST = new Set(('hola buenas buenos gracias saludos chao bueno ok okay nombre llamo soy estoy tengo tenia tuve vivo vivi '
     + 'trabajo trabaje estudio estudie quiero queria quisiera necesito busco aprendo hablo uso hago hice voy fui era juego veo leo escucho '
     + 'salgo puedo podria esto eso esa ese algo nada cosa cosas gente persona personas ingles senor senora marido esposa esposo '
-    + 'amigo amiga vecino vecina jefe jefa ano anos edad').split(' '));
+    + 'amigo amiga vecino vecina jefe jefa ano anos edad '
+    // a word of a pair that is not a thing ("en blanco y negro", "tranquilo y feliz", "más o menos")
+    + 'blanco blanca negro negra rojo roja azul verde amarillo gris feliz tranquilo tranquila contento contenta solo sola '
+    + 'cansado cansada bueno buena malo mala nuevo nueva viejo vieja grande chico chica mejor peor bien mal menos '
+    // a verb that says nothing yet ("me gusta estar tranquilo")
+    + 'estar ser hacer tener ir salir pasar quedarme quedarse').split(' '));
   const LIKE_VERB = new Set('gusta gustan gustaba gustaban gustaria encanta encantan encantaba interesa interesan apasiona apasionan fascina fascinan'.split(' '));
   const LEAD = new Set('me tambien ademas y e mucho muchisimo harto bastante amo adoro disfruto el la los las'.split(' '));
   const FAN = new Set(['fan', 'fanatico', 'fanatica']);
@@ -115,15 +120,17 @@
      three at most: said where they were typed, kept, and asked for as a topic of their own, as «Mis temas» does
      with words that match nothing. A list item is cut at commas, "y", "o", "también" and at an article that does not
      follow a preposition ("la guerra las conspiraciones" is two; "la historia de la guerra" is one). It counts when
-     it opens with an article or a liking ("me gusta…", "soy fan de…"), or when its sentence is a bare list of short
-     items ("guerra y conspiraciones"); never when it opens with a greeting, a possessive or a verb of the learner's
-     life ("hola", "mi señora", "vivo en Viña"). Its words: up to four, as written, until an empty word
+     it opens with an article or a liking ("me gusta…", "soy fan de…"), or when what matched nothing in its sentence
+     is short items ("guerra y conspiraciones", "historia de la guerra, conspiraciones y el ruso que escribe…");
+     never when it opens with a greeting, a possessive, a verb of the learner's life or a word of a pair that is not
+     a thing ("hola", "mi señora", "vivo en Viña", "en blanco y negro"). Its words: up to four, as written, until an empty word
      ("conspiraciones que veo" is «Conspiraciones»). */
   function strays(text, catalogue, interests) {
     const out = [];
     for (const sentence of String(text).split(/[.;!?¡¿\n]+/)) {
       const items = sentence.split(/[,:()]|\s+(?:y|e|o|u|ni|pero|aunque|tambi[eé]n|adem[aá]s)\s+/i).map(s => s.trim()).filter(Boolean);
-      const bare = items.every(s => textWords(s).length <= 4);
+      // a bare list: what matched nothing in it is short ("historia de la guerra, conspiraciones y el ruso que…")
+      const bare = items.every(s => textWords(s).length <= 4 || matchTopics(s, catalogue).length || matchInterests(s, interests).length);
       for (const item of items) {
         const all = textWords(item), parts = [];
         all.forEach((x, j) => { if (!parts.length || (ARTICLE.has(x.f) && j > 0 && !PREP.has(all[j - 1].f))) parts.push([]); parts[parts.length - 1].push(x); });

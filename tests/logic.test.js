@@ -622,7 +622,8 @@ test('the two learners: every interest in their own words has a place, and what 
   assert.deepStrictEqual(r.asked, [{ text: 'Marketing digital', near: 'office' }]);
   // B's sentence, with and without commas: reading for the science fiction (not the row of science), the general
   // classes of history for the war in his words, and the conspiracies said and asked for after it.
-  for (const text of ['Me gusta la historia de la guerra, las conspiraciones y el ruso que escribe ciencia ficción', 'me gusta la guerra las conspiraciones y el ruso que escribe ciencia ficcion']) {
+  for (const text of ['Me gusta la historia de la guerra, las conspiraciones y el ruso que escribe ciencia ficción', 'me gusta la guerra las conspiraciones y el ruso que escribe ciencia ficcion',
+    'historia de la guerra, conspiraciones y el ruso que escribe ciencia ficción']) {
     r = firstRunOf(text);
     assert.deepStrictEqual([r.topics, r.rows], [['reading'], ['history']], text);
     assert.deepStrictEqual(r.lines.filter(l => !l[0]), [['', 'Conspiraciones', 1]], text);
@@ -630,7 +631,8 @@ test('the two learners: every interest in their own words has a place, and what 
     assert.strictEqual(YE.genWants(r.u)[0].w, r.lines.find(l => l[0] === 'row:history')[1], 'the request for the row carries his words');
   }
   // What is not an interest is never asked for: a greeting, a place, a person, the colours of a film, a sentence.
-  for (const text of ['Hola, soy Raúl, tengo 68 años y vivo en Viña', 'me gustan las películas en blanco y negro', 'mi señora y mis nietos',
+  for (const text of ['Hola, soy Raúl, tengo 68 años y vivo en Viña', 'me gustan las películas en blanco y negro', 'mi señora y mis nietos', 'vivo solo y tranquilo',
+    'me gusta estar tranquilo y feliz', 'leo más o menos',
     'esto es para ti y para mí', 'quiero aprender inglés para mi trabajo', 'me llamo Rosa y me gusta leer', 'Me gusta el fútbol, soy del Colo y trabajo en una panadería.']) {
     assert.deepStrictEqual(YE.strays(text, cat, interests), [], text);
   }

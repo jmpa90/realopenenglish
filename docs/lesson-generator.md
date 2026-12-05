@@ -96,9 +96,10 @@ keyword is the topic itself (`oficina*`, `enfermer*`, `gasfiter*`, `futbol`).
   used to vanish. `strays` in `js/own.js` cuts the text into list items (commas, "y", "o", "también", and an article
   that does not follow a preposition, so "la guerra las conspiraciones" is two items and "la historia de la guerra"
   one). An item that matches no topic and no row is kept as `{t: '', w, b: 1}` (three at most) when it opens with
-  an article or a liking ("me gusta…", "soy fan de…") or its sentence is a bare list of short items ("guerra y
-  conspiraciones"), and never when it opens with a greeting, a possessive or a verb of the learner's life ("hola",
-  "mi señora", "vivo en Viña"). It is said on the topics screen, kept, and asked for in turn, as «Mis temas» does
+  an article or a liking ("me gusta…", "soy fan de…") or what matched nothing in its sentence is short items ("guerra
+  y conspiraciones", "historia de la guerra, conspiraciones y el ruso que escribe ciencia ficción"), and never when it
+  opens with a greeting, a possessive, a verb of the learner's life or a word of a pair that is not a thing ("hola",
+  "mi señora", "vivo en Viña", "en blanco y negro"). It is said on the topics screen, kept, and asked for in turn, as «Mis temas» does
   with words that match nothing; when the whole text matched nothing, its items are asked for instead of the text.
 - **Longer words win** (`placeText`): words that a longer keyword of the rows or the topics covers count for that
   one only, so «ciencia ficción» is the reading topic and not also the row of science, and «la segunda guerra
