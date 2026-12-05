@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "id": "music-47",
+  "topic": "music",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Qué es mejor?",
+  "goal_es": "Vas a poder decir qué crees que es mejor, qué te gusta más que la tele, invitar a alguien a un concierto y decirle que con esa persona es más entretenido.",
+  "slots": [
+    {"id": "betterthing", "type": "choice", "ask_es": "¿Qué crees que es mejor?", "options": [
+      {"en": "live music", "es": "la música en vivo", "say": "laiv MIU-sik"},
+      {"en": "old music", "es": "la música antigua", "say": "ould MIU-sik"},
+      {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
+      {"en": "a small concert", "es": "un concierto chico", "say": "a smol KAN-sert"},
+      {"en": "dancing", "es": "bailar", "say": "DAN-sing"},
+      {"en": "Chilean music", "es": "la música chilena", "say": "chi-LE-an MIU-sik"}
+    ]},
+    {"id": "likemore", "type": "choice", "ask_es": "¿Qué te gusta más que la tele?", "options": [
+      {"en": "music", "es": "la música", "say": "MIU-sik"},
+      {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
+      {"en": "concerts", "es": "los conciertos", "say": "KAN-serts"},
+      {"en": "dancing", "es": "bailar", "say": "DAN-sing"},
+      {"en": "singing", "es": "cantar", "say": "SING-ing"},
+      {"en": "reading", "es": "leer", "say": "RII-ding"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I think {betterthing} is better.", "es": "Creo que {betterthing} es mejor.", "say": "ai zink {betterthing} is BE-ter"},
+    {"id": "p2", "en": "I like {likemore} more than TV.", "es": "Me gusta más {likemore} que la tele.", "say": "ai laik {likemore} mor dan ti-VII"},
+    {"id": "p3", "en": "I'll call you tomorrow.", "es": "Te llamo mañana.", "say": "ail kol iu tu-MA-rou"},
+    {"id": "p4", "en": "Do you want to come to the concert?", "es": "¿Quieres venir al concierto?", "say": "du iu uant tu kam tu de KAN-sert",
+     "reply": {"en": "Great, thank you.", "es": "Buenísimo, gracias.", "say": "greit zank iu"}},
+    {"id": "p5", "en": "It's more fun with you.", "es": "Contigo es más entretenido.", "say": "its mor fan uiz iu"}
+  ],
+  "words": [
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "than", "es": "que (para comparar)", "say": "dan"},
+    {"en": "TV", "es": "la tele", "say": "ti-VII"},
+    {"en": "call", "es": "llamar", "say": "kol"}
+  ],
+  "tip": {
+    "id": "more-than",
+    "title_es": "«Más… que» es more… than",
+    "scene_es": "Le cuentas a alguien qué te gusta más que la tele.",
+    "phrases": ["p2"],
+    "focus": ["than"],
+    "show": {"kind": "missing", "options": ["than", "that", "then"]},
+    "text_es": "«Más… que» es «more… than». «Than» es el «que» de comparar.",
+    "why_es": "Para comparar: more y después than. «I like music more than TV» es «me gusta más la música que la tele». Than se parece a then y a that, pero solo than sirve para comparar."
+  },
+  "hunt": [
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "more than", "es": "más que", "say": "mor dan"},
+    {"en": "live music", "es": "música en vivo", "say": "laiv MIU-sik", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "than", "options": ["than", "call", "better"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you think is better?", "es": "¿Qué crees que es mejor?", "say": "uat du iu zink is BE-ter", "answer": "p1", "keywords": ["think", "better"]},
+    {"id": "q2", "en": "Do you like TV?", "es": "¿Te gusta la tele?", "say": "du iu laik ti-VII", "answer": "p2", "keywords": ["more", "than"]},
+    {"id": "q3", "en": "When are you going to call me?", "es": "¿Cuándo me vas a llamar?", "say": "uen ar iu GOU-ing tu kol mi", "answer": "p3", "keywords": ["call", "tomorrow"]}
+  ],
+  "review": [
+    {"lesson": "music-45", "phrase": "p1"},
+    {"lesson": "music-45", "phrase": "p3"},
+    {"lesson": "music-41", "phrase": "p2"}
+  ],
+  "listen": {
+    "title_es": "Dos amigos hacen planes",
+    "lines": [
+      {"who": "a", "en": "Do you want to go dancing?", "es": "¿Quieres ir a bailar?", "say": "du iu uant tu gou DAN-sing"},
+      {"who": "b", "en": "Sure. When?", "es": "Ya. ¿Cuándo?", "say": "shur uen"},
+      {"who": "a", "en": "On Saturday night.", "es": "El sábado en la noche.", "say": "on SA-ter-dei nait"},
+      {"who": "b", "en": "Great. I'll be there.", "es": "Buenísimo. Ahí voy a estar.", "say": "greit ail bi der"}
+    ],
+    "gloss": [{"en": "there", "es": "ahí, allá", "say": "der"}, {"en": "Saturday", "es": "sábado", "say": "SA-ter-dei"}],
+    "about_es": ["De salir a bailar", "De un partido", "Del trabajo"]
+  }
+}

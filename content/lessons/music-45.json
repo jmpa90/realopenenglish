@@ -1,0 +1,75 @@
+{
+  "format": 2,
+  "id": "music-45",
+  "topic": "music",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Vamos a bailar?",
+  "goal_es": "Vas a poder invitar a alguien a salir con música este fin de semana, ofrecerte a hacer algo y decir que va a ser una gran noche.",
+  "slots": [
+    {"id": "letsgo", "type": "choice", "ask_es": "¿Adónde te gustaría ir con alguien?", "options": [
+      {"en": "dancing", "es": "a bailar", "say": "DAN-sing"},
+      {"en": "to a concert", "es": "a un concierto", "say": "tu a KAN-sert"},
+      {"en": "to karaoke", "es": "al karaoke", "say": "tu ke-ri-OU-ki"},
+      {"en": "to a fonda", "es": "a una fonda", "say": "tu a FON-da"},
+      {"en": "to a party", "es": "a una fiesta", "say": "tu a PAR-ti"},
+      {"en": "to a festival", "es": "a un festival", "say": "tu a FES-ti-val"}
+    ]},
+    {"id": "offer", "type": "choice", "ask_es": "¿Qué te ofreces a hacer?", "options": [
+      {"en": "buy the tickets", "es": "compro las entradas", "say": "bai de TI-kets"},
+      {"en": "drive", "es": "manejo", "say": "draiv"},
+      {"en": "pay", "es": "pago", "say": "pei"},
+      {"en": "bring the music", "es": "llevo la música", "say": "bring de MIU-sik"},
+      {"en": "call the others", "es": "llamo a los demás", "say": "kol de A-ders"},
+      {"en": "pick you up", "es": "te paso a buscar", "say": "pik iu ap"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Let's go {letsgo} this weekend.", "es": "Vamos {letsgo} este fin de semana.", "say": "lets gou {letsgo} dis UIIK-end"},
+    {"id": "p2", "en": "Do you want to come with me?", "es": "¿Quieres venir conmigo?", "say": "du iu uant tu kam uiz mi",
+     "reply": {"en": "Yes, I'd like that.", "es": "Sí, me encantaría.", "say": "ies aid laik dat"}},
+    {"id": "p3", "en": "I'll {offer}.", "es": "Yo {offer}.", "say": "ail {offer}"},
+    {"id": "p4", "en": "It's going to be a great night.", "es": "Va a ser una gran noche.", "say": "its GOU-ing tu bi a greit nait"},
+    {"id": "p5", "en": "Do you want to dance?", "es": "¿Quieres bailar?", "say": "du iu uant tu dans",
+     "reply": {"en": "Sure, let's dance.", "es": "Ya, bailemos.", "say": "shur lets dans"}}
+  ],
+  "words": [
+    {"en": "Let's", "es": "vamos, hagamos", "say": "lets", "note_es": "Let's go es «vamos». Let's dance es «bailemos»."},
+    {"en": "go", "es": "ir", "say": "gou"},
+    {"en": "come", "es": "venir", "say": "kam"},
+    {"en": "I'll", "es": "yo (lo hago)", "say": "ail", "note_es": "Para ofrecerte: I'll drive es «yo manejo»."}
+  ],
+  "tip": {
+    "id": "lets",
+    "title_es": "«Vamos» es Let's",
+    "scene_es": "Invitas a alguien a salir el fin de semana.",
+    "phrases": ["p1"],
+    "focus": ["Let's"],
+    "show": {"kind": "missing", "options": ["Let's", "I"]},
+    "text_es": "Para invitar: «Let's» y la acción. «Let's go» es «vamos».",
+    "why_es": "Let's sirve para proponer algo que hacen juntos: «Let's go dancing» es «vamos a bailar», «Let's dance» es «bailemos». Después de Let's va la acción, sin to."
+  },
+  "hunt": [
+    {"en": "let's go", "es": "vamos", "say": "lets gou"},
+    {"en": "come", "es": "venir", "say": "kam"},
+    {"en": "let's dance", "es": "bailemos", "say": "lets dans", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "night", "options": ["night", "come", "go"]},
+    {"type": "choose_phrase", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p1", "keywords": ["let's", "go"]},
+    {"id": "q2", "en": "Who's going to drive?", "es": "¿Quién va a manejar?", "say": "jus GOU-ing tu draiv", "answer": "p3", "keywords": ["i'll"]},
+    {"id": "q3", "en": "How is it going to be?", "es": "¿Cómo va a estar?", "say": "jau is it GOU-ing tu bi", "answer": "p4", "keywords": ["great", "night"]}
+  ],
+  "review": [
+    {"lesson": "music-41", "phrase": "p1"},
+    {"lesson": "music-37", "phrase": "p1"},
+    {"lesson": "music-33", "phrase": "p1"}
+  ]
+}
