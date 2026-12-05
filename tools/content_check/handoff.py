@@ -3,6 +3,8 @@ content/handoff.json."""
 import re
 import unicodedata
 from .limits import FORMAT, MAX_PHRASE_CHARS, PHRASES, SLOT_RE
+
+UNITS = 12   # the twelve weeks of docs/course-plan.md
 from .spanish import strip_accents
 
 
@@ -22,20 +24,50 @@ def clip(text, limit):
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
-def build_handoff(handoff, template, phrases, name, class_label, last=None, review=(), week="", about="", facts=(),
-                  answers=()):
-    """Reference builder for the ChatGPT text (section 6).
+def stage_for(handoff, unit, door=""):
+    """Which conversation a class gets: by its week, one stage further for the doors in stages.ahead."""
+    st = handoff["stages"]
+    u = min(max(unit or 1, 1), len(st["by_unit"]))
+    return st["order"][min(st["order"].index(st["by_unit"][u - 1]) + st["ahead"].get(door, 0), len(st["order"]) - 1)]
 
+
+def scene_for(handoff, unit, checkpoint=False):
+    """The role-play of the week; a checkpoint has its own."""
+    return (handoff["scenes"]["minuto"] if checkpoint else handoff["scenes"].get(str(unit))) or handoff["empty"]["scene"]
+
+
+def template_lines(handoff, template):
+    """A template is a list of parts; a line "{>part}" inside a part brings another part in."""
+    out = []
+
+    def add(part):
+        for line in handoff["parts"][part]:
+            m = re.fullmatch(r"\{>(\w+)\}", line)
+            if m:
+                add(m.group(1))
+            else:
+                out.append(line)
+    for part in handoff["templates"][template]:
+        add(part)
+    return out
+
+
+def build_handoff(handoff, template, phrases, name, class_label, last=None, review=(), week="", about="", facts=(),
+                  answers=(), scene=""):
+    """Reference builder for the ChatGPT text (docs/chatgpt-class.md).
+
+    template: a stage of handoff.json (stage_for gives it from the week and the learner's door).
     phrases: today's sentences, filled in, each as "English = Spanish" (three or five; six for a checkpoint).
-    last: None for a first class. With a pasted summary: {"title", "ok", "total", "comment"} (never sent as a count).
-          With the two-tap report: {"title", "how": id from self_report.how, "hard": English phrase or None}.
-          With neither: {"title"}.
+    last: None for a first class. With a pasted summary: {"title", "ok", "total", "comment"} (never sent as a count;
+          the comment travels as the tutor's own words). With the two-tap report: {"title", "how": id from
+          self_report.how, "hard": English phrase or None}. With neither: {"title"}.
     review: sentences of the last class, as "English = Spanish", most in need of review first.
     week: one Spanish line about the learner's week ("Tuve inglés 3 días. ...").
     about: what the learner wrote about themselves in the first run. facts: short Spanish lines the site knows
     (how to address them, who is "ella"); both go under the first line.
     answers: from unit 3, "question → reply" for the questions the learner asks today: the tutor may say those
     replies in English (handoff.json answers_line; the owner's answer of 3 Dec 2026).
+    scene: the role-play of the week (scene_for).
     Applies the cut order from handoff.json until the text fits max_chars. Returns (text, cuts applied).
     """
     lim, empty, selfr = handoff["limits"], handoff["empty"], handoff["self_report"]
@@ -46,6 +78,7 @@ def build_handoff(handoff, template, phrases, name, class_label, last=None, revi
     about = clip(about, lim["about"]).replace('"', "'")
     facts = [clip(f, lim["fact"]) for f in list(facts)[: lim["facts"]] if str(f).strip()]
     answers = list(answers)[: lim.get("answers", 3)]
+    lines = "\n".join(template_lines(handoff, template))
 
     def render():
         if last is None:
@@ -56,12 +89,14 @@ def build_handoff(handoff, template, phrases, name, class_label, last=None, revi
                 detail = ""
                 if last.get("ok") is not None and last.get("total"):  # nothing reached: the title alone
                     last_line += " " + handoff["last_note"]["all" if last["ok"] >= last["total"] else "some"]
-                    detail = last.get("comment") or ""
+                    if last.get("comment"):
+                        detail = handoff["last_comment"].replace(
+                            "{comment}", clip(last["comment"], lim["last_comment"]).replace('"', "'"))
                 elif last.get("how"):
                     last_line += " " + next(h["last"] for h in selfr["how"] if h["id"] == last["how"])
-                    detail = selfr["last_hard"].format(phrase=last["hard"]) if last.get("hard") else ""
+                    detail = clip(selfr["last_hard"].format(phrase=last["hard"]), lim["last_comment"]) if last.get("hard") else ""
                 if state["comment"] and detail:
-                    last_line += " " + clip(detail, lim["last_comment"])
+                    last_line += " " + detail
         about_line = [handoff["about_line"].replace("{about}", about)] if state["about"] and about else []
         parts = {
             "name": name,
@@ -72,10 +107,12 @@ def build_handoff(handoff, template, phrases, name, class_label, last=None, revi
             "week": clip(week, lim["week"]) if state["week"] and week else empty["week"],
             "review": "\n".join(f"R{i + 1}. {s}" for i, s in enumerate(review[: state["review"]])) or empty["review"],
             "phrases": "\n".join(f"{i + 1}. {s}" for i, s in enumerate(phrases)),
-            "answers": handoff.get("answers_line", "{answers}").replace("{answers}", "; ".join(answers))
+            "answers": handoff["answers_line"].replace("{answers}", "; ".join(answers))
             if answers and state["answers"] else "",
+            "minutes": handoff["stages"]["minutes"][template],
+            "scene": clip(scene or empty["scene"], lim["scene"]),
         }
-        text = re.sub(r"\{(\w+)\}", lambda m: parts.get(m.group(1), m.group(0)), "\n".join(handoff["templates"][template]))
+        text = re.sub(r"\{(\w+)\}", lambda m: parts.get(m.group(1), m.group(0)), lines)
         return re.sub(r"\n{3,}", "\n\n", text)   # no facts: no empty paragraph
 
     cuts = []
@@ -154,32 +191,48 @@ def parse_note(pasted, phrases=PHRASES, raw_limit=300):
 
 def check_handoff(rep, h):
     where = "content/handoff.json"
-    for key in ("url", "max_chars", "levels", "limits", "empty", "cut_order", "templates", "self_report", "recap",
-                "last_note", "about_line"):
+    for key in ("url", "max_chars", "stages", "scenes", "limits", "empty", "cut_order", "parts", "templates",
+                "self_report", "recap", "last_note", "last_comment", "about_line", "answers_line"):
         if key not in h:
             rep.add(where, f"missing '{key}'")
             return False
     if h.get("format") != FORMAT:
         rep.add(where, f"format must be {FORMAT}")
-    for needed in ("beginner", "checkpoint"):
-        if needed not in h["templates"]:
-            rep.add(where, f"missing template {needed}")
+    st = h["stages"]
+    if not all(k in st for k in ("by_unit", "order", "ahead", "minutes", "sell")) or len(st["by_unit"]) != UNITS:
+        rep.add(where, f"stages needs by_unit ({UNITS} weeks), order, ahead, minutes and sell")
+        return False
+    for stage in st["order"]:
+        if stage not in h["templates"] or stage not in st["minutes"] or not st["sell"].get(stage):
+            rep.add(where, f"stage {stage} needs a template, its minutes and the page's line (sell)")
             return False
-    for level, tpl in h["levels"].items():
-        if tpl not in h["templates"]:
-            rep.add(where, f"door {level} points at unknown template {tpl}")
-    for name, lines in h["templates"].items():
-        text = "\n".join(lines)
-        for ph in ("{name}", "{class_label}", "{last}", "{week}", "{phrases}"):
-            if ph not in text:
-                rep.add(where, f"template {name} lacks {ph}")
-        for ph in ("{facts}", "{recap}"):
+    for stage in st["by_unit"]:
+        if stage not in st["order"]:
+            rep.add(where, f"by_unit names the unknown stage {stage}")
+            return False
+    for key in [str(u) for u in range(1, UNITS + 1)] + ["minuto"]:
+        scene = h["scenes"].get(key, "")
+        if not scene or len(scene) > h["limits"]["scene"] or "Sam" not in scene:
+            rep.add(where, f"scenes.{key}: every week has a role-play with Sam, of at most {h['limits']['scene']} characters")
+    for name in h["templates"]:
+        try:
+            text = "\n".join(template_lines(h, name))
+        except (KeyError, RecursionError):
+            rep.add(where, f"template {name} names a part that does not exist")
+            return False
+        for ph in ("{name}", "{class_label}", "{last}", "{week}", "{phrases}", "{review}", "{facts}", "{recap}",
+                   "{answers}", "{scene}", "{minutes}"):
             if ph not in text:
                 rep.add(where, f"template {name} lacks {ph}")
         for marker in ("RESUMEN DE CLASE", "Frases bien:", "Frases por repasar:", "No alcanzamos:", "Comentario:",
                        "FIN DEL RESUMEN"):
             if marker not in text:
                 rep.add(where, f"template {name} lacks the note line {marker!r} that the site parses")
+        # What every conversation promises (docs/chatgpt-class.md): nothing invented, no drill, no verdict.
+        for promise in ("De mí solo sabes lo que dice esta página", "ni me hagas repetir", "Nunca digas que está mal",
+                        "quiero terminar", "hola profe"):
+            if promise not in text:
+                rep.add(where, f"template {name} lacks the promise {promise!r}")
         if name not in h["cut_order"]:
             rep.add(where, f"template {name} has no cut order")
     sr = h["self_report"]
@@ -192,15 +245,22 @@ def check_handoff(rep, h):
         got.pop("raw")
         if got != test["expect"]:
             rep.add(f"{where}: note_tests[{i}]", f"parsed as {got}, expected {test['expect']}")
-    # The checkpoint class does not depend on the lesson: check its worst case once.
+    # A checkpoint does not depend on the lesson: check its worst case once, in every stage.
     worst_last = {"title": "W" * 80, "ok": 5, "total": 5, "comment": "W" * 200}
-    text, _ = build_handoff(h, "checkpoint", [WORST_PAIR] * h["limits"]["checkpoint_phrases"],
-                            "W" * 30, "W" * 120, worst_last, (), "W" * 200, **WORST_EXTRA,
-                            answers=["W" * MAX_PHRASE_CHARS + " → " + "W" * MAX_PHRASE_CHARS])
-    if len(text) > h["max_chars"]:
-        rep.add(where, f"the checkpoint hand-off is {len(text)} characters in the worst case, after every cut; "
-                       f"the limit is {h['max_chars']}")
+    for stage in st["order"]:
+        text, _ = build_handoff(h, stage, [WORST_PAIR] * h["limits"]["checkpoint_phrases"],
+                                "W" * 30, "W" * 120, worst_last, (), "W" * 200, **WORST_EXTRA,
+                                answers=["W" * MAX_PHRASE_CHARS + " → " + "W" * MAX_PHRASE_CHARS],
+                                scene="W" * h["limits"]["scene"])
+        if len(text) > h["max_chars"]:
+            rep.add(where, f"the checkpoint hand-off of stage {stage} is {len(text)} characters in the worst case, "
+                           f"after every cut; the limit is {h['max_chars']}")
     return True
+
+
+def worst_stages(h, unit):
+    """The stages a class of this week can be sent in: the week's own, and the one for a door that is ahead."""
+    return sorted({stage_for(h, unit, door) for door in [""] + list(h["stages"]["ahead"])})
 
 
 WORST_PAIR = "W" * MAX_PHRASE_CHARS + " = " + "W" * 70   # a phrase of another class with its meaning

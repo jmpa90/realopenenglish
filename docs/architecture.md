@@ -28,7 +28,7 @@ use any); `boot.js` is last and publishes `window.YEApp` for `js/player.js`.
 | `landing.js` | landing and intro | `generated.js` | topics written for an interest; where the learner's own words went |
 | `setup.js` | first run | `sample.js` | the owner's sample week |
 | `classes.js` | classes done, references, what the tutor said | `boot.js` | entering, boot, `window.YEApp` |
-| `animal.js` | the animal and its keepsakes | `handoff.js` | the spoken class with ChatGPT |
+| `animal.js` | the animal and its keepsakes | `handoff.js` | the conversation with ChatGPT (`docs/chatgpt-class.md`) |
 | `notice.js` | "Fíjate": a tip and a sound shown in the learner's phrase (plain data and markup; `tests/notice.test.js`) | `audio.js` | the lesson audio as files (Kokoro, `tools/audio/README.md`), fetched ahead; the words that light up while a phrase plays |
 | `hear.js` | "Escucha a alguien": two voices, then one tap (`window.YEHear`, shown by the player) | | |
 

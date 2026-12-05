@@ -77,8 +77,15 @@ function buildFor(ci) {
     } else if (prev.self) { opt.last.how = prev.self.how; opt.last.hard = m.marked[0] ? m.marked[0].en : null; }
     opt.review = m.marked.concat(m.sent.filter(p => !m.marked.includes(p))).map(pairOf);
   }
-  const template = info.lesson && info.lesson.kind === 'checkpoint' ? 'checkpoint' : C.handoff.levels[user.door] || 'beginner';
-  return L.buildHandoff(C.handoff, template, info.phrases.map(pairOf), user.name, info.label, opt);
+  const st = stageOf(ci);
+  opt.scene = L.handoffScene(C.handoff, st.unit, st.checkpoint);
+  return L.buildHandoff(C.handoff, st.stage, info.phrases.map(pairOf), user.name, info.label, opt);
+}
+// The conversation a class gets with the tutor: by its week and the learner's door (docs/chatgpt-class.md).
+function stageOf(ci) {
+  const c = user.classes[ci], lesson = C.lessons[c.lesson], w = L.whereOf(c.lesson), unit = w.u || 1;
+  const stage = L.handoffStage(C.handoff, unit, user.door);
+  return { unit, stage, checkpoint: w.b === 'minuto' || !!(lesson && lesson.kind === 'checkpoint' && !w.b), minutes: C.handoff.stages.minutes[stage], sell: C.handoff.stages.sell[stage] };
 }
 // One line about a class with the tutor, for the logbook. Never a count: nobody grades the learner.
 const HOW_YOU = { bien: 'Te fue bien.', 'mas-o-menos': 'Te fue más o menos.', dificil: 'Te costó, y es normal.' };

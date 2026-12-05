@@ -119,7 +119,8 @@ class ValidatorTest(unittest.TestCase):
         out = self.accepts(args=["--render", "formula1", "--prompt", "formula1-6"])
         self.assertIn("He's my dad.", out)
         self.assertIn("She's a big fan.", out)
-        self.assertIn("MIS FRASES (con su significado):", out)
+        self.assertIn("MIS FRASES DE HOY (con su significado):", out)
+        self.assertIn("Escena: te presento a Sam", out)   # a checkpoint has its own role-play
 
     # ----- format, respelling, Spanish (kept from format 1) -----
     def test_format_and_fields(self):
@@ -344,7 +345,7 @@ class ValidatorTest(unittest.TestCase):
         sys.path.insert(0, str(ROOT / "tools"))
         import validate_content as v
         h = json.loads((ROOT / "content/handoff.json").read_text(encoding="utf-8"))
-        text, _ = v.build_handoff(h, "beginner", ["I like tea."], "Ana", "x", {"title": "Yo y mi tema", "ok": 0, "total": 0})
+        text, _ = v.build_handoff(h, "primeras", ["I like tea."], "Ana", "x", {"title": "Yo y mi tema", "ok": 0, "total": 0})
         self.assertIn("CLASE PASADA: Yo y mi tema.\n", text)
         self.assertNotIn("0 de 0", text)
 
@@ -396,9 +397,14 @@ class ValidatorTest(unittest.TestCase):
     # ----- hand-off and note -----
     def test_handoff(self):
         f = "content/handoff.json"
-        self.rejects("note line", lambda d: d["templates"]["beginner"].remove("No alcanzamos: (números)"), f)
-        self.rejects("lacks {week}", lambda d: d["templates"]["checkpoint"].remove("ESTA SEMANA: {week}"), f)
-        self.rejects("worst case", lambda d: d.update(max_chars=2000), f)
+        self.rejects("note line", lambda d: d["parts"]["close_first"].remove("No alcanzamos: (números)"), f)
+        self.rejects("lacks {week}", lambda d: d["parts"]["head"].remove("ESTA SEMANA: {week}"), f)
+        self.rejects("lacks {scene}", lambda d: d["parts"]["historia"].pop(5), f)
+        self.rejects("worst case", lambda d: d.update(max_chars=3000), f)
+        self.rejects("a part that does not exist", lambda d: d["templates"]["primeras"].append("nothing"), f)
+        self.rejects("role-play with Sam", lambda d: d["scenes"].pop("7"), f)
+        self.rejects("the page's line", lambda d: d["stages"]["sell"].pop("situaciones"), f)
+        self.rejects("lacks the promise", lambda d: d["parts"]["head"].pop(13), f)
         self.rejects("parsed as", lambda d: d["note_tests"][0]["expect"].update(ok=[1]), f)
         self.rejects("self_report", lambda d: d["self_report"].pop("ask_hard"), f)
 
@@ -409,22 +415,22 @@ class ValidatorTest(unittest.TestCase):
         h = copy.deepcopy(h)
         phrases = ["I like Formula 1."] * 5
         last = {"title": "La clase anterior", "ok": 4, "total": 5, "comment": "Muy bien el equipo."}
-        full, cuts = v.build_handoff(h, "beginner", phrases, "Camila", "Fórmula 1, clase 2", last,
+        full, cuts = v.build_handoff(h, "primeras", phrases, "Camila", "Fórmula 1, clase 2", last,
                                      ["R one.", "R two."], "Tuve inglés 4 días.")
         self.assertEqual(cuts, [])
         self.assertIn("ESTA SEMANA: Tuve inglés 4 días.", full)
-        self.assertIn("algunas quedaron para repasar. Muy bien el equipo.", full)
+        self.assertIn('algunas quedaron para repasar. Mi profe anotó: "Muy bien el equipo."', full)
         self.assertNotRegex(full, r"\d de \d")
         h["max_chars"] = len(full) - 1
-        text, cuts = v.build_handoff(h, "beginner", phrases, "Camila", "Fórmula 1, clase 2", last,
+        text, cuts = v.build_handoff(h, "primeras", phrases, "Camila", "Fórmula 1, clase 2", last,
                                      ["R one.", "R two."], "Tuve inglés 4 días.")
         self.assertEqual(cuts, ["week"])
         self.assertIn("ESTA SEMANA: sin datos", text)
         two_taps = {"title": "La clase anterior", "how": "dificil", "hard": "I like Formula 1."}
         text, _ = v.build_handoff(json.loads((ROOT / "content/handoff.json").read_text(encoding="utf-8")),
-                                  "beginner", phrases, "Camila", "x", two_taps)
+                                  "primeras", phrases, "Camila", "x", two_taps)
         self.assertIn("Me costó bastante. La que más me costó: I like Formula 1.", text)
-        first, _ = v.build_handoff(h, "beginner", phrases, "Camila", "x")
+        first, _ = v.build_handoff(h, "primeras", phrases, "Camila", "x")
         self.assertIn("CLASE PASADA: ninguna, es mi primera clase", first)
 
 

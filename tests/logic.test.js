@@ -38,30 +38,33 @@ const f1 = lesson('formula1-1');
 const V = YE.valuesFor(f1, { team: 'Aston Martin', driver: 'W'.repeat(24), when: 'on weekends', who: 'with my partner' }, { name: 'Camila' });
 const five = f1.phrases.map(p => YE.fillItem(p, V, f1).en);
 const long = 'x'.repeat(140);
+const scene3 = handoff.scenes['3'];
 const cases = [
-  { template: 'beginner', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 1: La Fórmula 1 y yo', opt: {} },
-  { template: 'beginner', phrases: five.slice(0, 3), name: 'José Miguel', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
-    opt: { last: { title: 'La Fórmula 1 y yo', ok: 3, total: 4, comment: 'Dijiste muy claro tu equipo favorito.' },
+  { template: 'primeras', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 1: La Fórmula 1 y yo', opt: { scene: handoff.scenes['1'] } },
+  { template: 'primeras', phrases: five.slice(0, 3), name: 'José Miguel', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
+    opt: { last: { title: 'La Fórmula 1 y yo', ok: 3, total: 4, comment: 'Me contaste que ves las carreras con tu "compadre".' },
       review: ['My favorite driver is Alex.', 'I like Formula 1.', 'A third one.'], week: 'Tuve inglés 4 días. Reconocí una palabra mía en una canción o un video.',
       about: 'Tengo una gata que se llama "Luna" y me gusta la Fórmula 1', facts: ['Háblame en femenino.', 'Trátame de tú.', 'Cuando hables de Luna, di «ella».'] } },
-  { template: 'beginner', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
+  { template: 'primeras', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
     opt: { last: { title: 'La Fórmula 1 y yo', how: 'mas-o-menos', hard: 'My favorite driver is Alex.' }, review: ['My favorite driver is Alex.'], week: 'Tuve inglés 1 día.' } },
-  { template: 'beginner', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
+  { template: 'primeras', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
     opt: { last: { title: 'La Fórmula 1 y yo', how: 'bien', hard: null } } },
-  { template: 'beginner', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
+  { template: 'primeras', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
     opt: { last: { title: 'La Fórmula 1 y yo' }, review: ['I like Formula 1.'] } },
   // Everything long, so the cuts are applied in order until the text fits.
-  { template: 'beginner', phrases: five.map(() => 'W'.repeat(120)), name: 'W'.repeat(40), label: 'L'.repeat(90),
+  { template: 'primeras', phrases: five.map(() => 'W'.repeat(200)), name: 'W'.repeat(40), label: 'L'.repeat(90),
     opt: { last: { title: 'T'.repeat(50), ok: 4, total: 5, comment: long }, review: ['R'.repeat(120), 'S'.repeat(120)], week: long, about: long + long, facts: ['F'.repeat(90)] } },
-  { template: 'checkpoint', phrases: five.concat(['I watch the races with Alex.']), name: 'Camila', label: 'Fórmula 1, clase 6: Yo y la Fórmula 1',
-    opt: { last: { title: 'Con quién veo las carreras', ok: 5, total: 5, comment: 'Muy bien.' }, week: 'Tuve inglés 5 días.', about: 'x'.repeat(300), facts: ['a', 'b', 'c', 'd', 'e', 'f'] } },
-  { template: 'checkpoint', phrases: Array(6).fill('W'.repeat(130)), name: 'W'.repeat(30), label: 'L'.repeat(80),
+  { template: 'primeras', phrases: five.concat(['I watch the races with Alex.']), name: 'Camila', label: 'Fórmula 1, clase 6: Yo y la Fórmula 1',
+    opt: { last: { title: 'Con quién veo las carreras', ok: 5, total: 5, comment: 'Muy bien.' }, week: 'Tuve inglés 5 días.', about: 'x'.repeat(300), facts: ['a', 'b', 'c', 'd', 'e', 'f'], scene: handoff.scenes.minuto } },
+  { template: 'situaciones', phrases: Array(6).fill('W'.repeat(240)), name: 'W'.repeat(30), label: 'L'.repeat(80),
     opt: { last: { title: 'T'.repeat(40), ok: 4, total: 5, comment: long }, week: long, about: long } },
   // From week 3: the replies the tutor may say in English, and a text so long that they are cut.
-  { template: 'beginner', phrases: five, name: 'Hernán', label: 'Fútbol, semana 3, clase 1: ¿Y a ti te gusta?',
-    opt: { answers: ['And you? Do you like soccer? → Yes, I do. Me too.'] } },
-  { template: 'checkpoint', phrases: Array(6).fill('W'.repeat(190)), name: 'W'.repeat(30), label: 'Semana 3, Tu repaso',
-    opt: { last: { title: 'T'.repeat(40), ok: 4, total: 5, comment: long }, week: long, about: long, answers: ['Q'.repeat(48) + ' → ' + 'A'.repeat(48)] } }
+  { template: 'conversemos', phrases: five, name: 'Hernán', label: 'Fútbol, semana 3, clase 1: ¿Y a ti te gusta?',
+    opt: { answers: ['And you? Do you like soccer? → Yes, I do. Me too.'], scene: scene3 } },
+  { template: 'conversemos', phrases: Array(6).fill('W'.repeat(235)), name: 'W'.repeat(30), label: 'Semana 3, Tu repaso',
+    opt: { last: { title: 'T'.repeat(40), ok: 4, total: 5, comment: long }, week: long, about: long, answers: ['Q'.repeat(48) + ' → ' + 'A'.repeat(48)] } },
+  { template: 'historia', phrases: five, name: 'Paola', label: 'Vida diaria, semana 10, clase 2: Cómo me siento',
+    opt: { last: { title: 'Lo que pienso', how: 'dificil', hard: 'I think so.' }, about: 'Soy enfermera', scene: handoff.scenes['10'], week: 'Tuve inglés 6 días.' } }
 ];
 const py = `
 import json, sys
@@ -71,7 +74,7 @@ h = json.load(open(${JSON.stringify(path.join(root, 'content', 'handoff.json'))}
 out = []
 for c in json.load(sys.stdin):
     o = c['opt']
-    text, cuts = v.build_handoff(h, c['template'], c['phrases'], c['name'], c['label'], last=o.get('last'), review=o.get('review', ()), week=o.get('week', ''), about=o.get('about', ''), facts=o.get('facts', ()), answers=o.get('answers', ()))
+    text, cuts = v.build_handoff(h, c['template'], c['phrases'], c['name'], c['label'], last=o.get('last'), review=o.get('review', ()), week=o.get('week', ''), about=o.get('about', ''), facts=o.get('facts', ()), answers=o.get('answers', ()), scene=o.get('scene', ''))
     out.append({'text': text, 'cuts': cuts})
 print(json.dumps(out))
 `;
@@ -83,18 +86,43 @@ test('the hand-off text is identical to the reference builder, cut by cut', () =
     assert.deepStrictEqual(got.cuts, ref[i].cuts, 'cuts of case ' + i);
     assert.ok(got.chars <= handoff.max_chars, 'case ' + i + ' fits');
   });
-  const first = YE.buildHandoff(handoff, 'beginner', five, 'Camila', cases[0].label, {});
+  const first = YE.buildHandoff(handoff, 'primeras', five, 'Camila', cases[0].label, {});
   assert.ok(first.text.includes('CLASE PASADA: ninguna, es mi primera clase') && first.text.includes('con su significado):\ntodavía no hay'));
   // Never a fact the learner did not give (tester round 1, t5 F1): no country, no gender beyond their own answer.
   for (const t of [first.text, ref[1].text]) assert.ok(!/Chile|Soy (hombre|mujer)|persona adulta y/.test(t), t.slice(0, 200));
   assert.ok(!/\d+ de \d+/.test(ref[1].text) && ref[1].text.includes('algunas quedaron para repasar') && ref[6].text.includes('Me salieron todas las frases.'), 'the last class is never sent as a count');
   assert.ok(ref[1].text.includes("Lo que conté de mí: \"Tengo una gata que se llama 'Luna' y me gusta la Fórmula 1\"\nHáblame en femenino.") && !first.text.includes('\n\n\n'));
-  assert.ok(!first.text.includes('recuérdame en una oración la clase pasada') && ref[1].text.includes('recuérdame en una oración la clase pasada'), 'no recap of a class that did not happen');
+  assert.ok(!first.text.includes('recuérdame en una oración la clase pasada') && ref[1].text.includes('salúdame por mi nombre, recuérdame en una oración la clase pasada, y dime el plan'), 'no recap of a class that did not happen');
+  // What the tutor wrote down comes back as the tutor's words, so the next conversation picks up the thread.
+  assert.ok(ref[1].text.includes("algunas quedaron para repasar. Mi profe anotó: \"Me contaste que ves las carreras con tu 'compadre'.\"\n"), ref[1].text.slice(0, 600));
+  assert.ok(ref[2].text.includes('Me fue más o menos. La que más me costó: My favorite driver is Alex.\n'));
   assert.ok(ref[5].cuts.length >= 3 && ref[7].cuts.length >= 1, 'the long cases are cut: ' + JSON.stringify([ref[5].cuts, ref[7].cuts]));
   // Units 1 and 2 send no answers line; week 3 lets the tutor say the lesson's own replies, and nothing else.
   for (const t of ref.slice(0, 8)) assert.ok(!t.text.includes('contéstame corto'), 'no answers line before week 3');
-  assert.ok(ref[8].text.includes('respuesta que va al lado: And you? Do you like soccer? → Yes, I do. Me too.\n- Una frase a la vez'), ref[8].text);
+  assert.ok(ref[8].text.includes('respuesta que va al lado: And you? Do you like soccer? → Yes, I do. Me too.\n\nLA CONVERSACIÓN'), ref[8].text);
   assert.ok(ref[9].cuts.includes('answers') && !ref[9].text.includes('contéstame corto'), 'the answers line is cut before the class is');
+});
+
+test('the conversation with the tutor: a stage by week and door, a scene by week, and what every stage promises', () => {
+  const stage = (u, door) => YE.handoffStage(handoff, u, door);
+  assert.deepStrictEqual([1, 2, 3, 4, 5, 8, 9, 12].map(u => stage(u, 'cero')), ['primeras', 'primeras', 'conversemos', 'conversemos', 'situaciones', 'situaciones', 'historia', 'historia']);
+  assert.deepStrictEqual([1, 3, 5, 9, 12].map(u => stage(u, 'me-defiendo')), ['conversemos', 'situaciones', 'historia', 'historia', 'historia'], 'one stage ahead, never past the last');
+  assert.deepStrictEqual([stage(0, 'otra-vez'), stage(99, ''), stage(undefined, undefined)], ['primeras', 'historia', 'primeras']);
+  assert.strictEqual(YE.handoffScene(handoff, 8, false), handoff.scenes['8']);
+  assert.strictEqual(YE.handoffScene(handoff, 8, true), handoff.scenes.minuto);
+  assert.strictEqual(YE.handoffScene(handoff, 40, false), handoff.empty.scene);
+  for (const st of handoff.stages.order) {
+    const t = YE.buildHandoff(handoff, st, five, 'Ana', 'x', { scene: handoff.scenes['8'] }).text;
+    // Not a second class: a conversation, with nothing invented about the learner, no drill and no verdict.
+    for (const must of ['Hoy no quiero otra clase: quiero conversar contigo unos ' + handoff.stages.minutes[st] + ' minutos', 'De mí solo sabes lo que dice esta página',
+      'No inventes ni supongas nada de mi vida', 'No saques tú temas tristes', 'ni me hagas repetir frases en fila', 'Nunca digas que está mal', 'di tú mi parte y sigue',
+      'personaje inventado (di que es inventado)', 'Escena: ' + handoff.scenes['8'], 'no cierres antes por tu cuenta', 'RESUMEN DE CLASE', 'FIN DEL RESUMEN']) assert.ok(t.includes(must), st + ': ' + must);
+    assert.ok(!/\{\w+\}|\{>/.test(t), st + ': nothing left unfilled');
+    assert.strictEqual(YE.parseNote(t, 5).parsed, false, 'the unfilled summary in the text is not read as a summary');
+  }
+  const zero = YE.buildHandoff(handoff, 'primeras', five, 'Ana', 'x', {}).text, later = YE.buildHandoff(handoff, 'historia', five, 'Ana', 'x', {}).text;
+  assert.ok(zero.includes('Háblame en español.') && zero.includes('Ninguna otra palabra en inglés') && !later.includes('Háblame en español.'));
+  assert.ok(later.includes('Háblame en inglés claro y tranquilo') && later.includes('Español solo si lo pido o si me pierdo'), 'Spanish stays within reach in every stage');
 });
 
 test('what the learner already wrote is read: the pet, its name, its sex, the team; never a guess', () => {
@@ -295,7 +323,7 @@ test('whole topics: every session in order, and a short topic says where it ends
   assert.deepStrictEqual([p.n, p.why, p.fallback, p.others], [4, 'ends', null, ['formula1']]);
 });
 test('a note where nothing was reached never reads "0 de 0"', () => {
-  const t = YE.buildHandoff(handoff, 'beginner', five, 'Camila', 'Fórmula 1, clase 2', { last: { title: 'Yo y mi tema', ok: 0, total: 0, comment: 'x' } }).text;
+  const t = YE.buildHandoff(handoff, 'primeras', five, 'Camila', 'Fórmula 1, clase 2', { last: { title: 'Yo y mi tema', ok: 0, total: 0, comment: 'x' } }).text;
   assert.ok(t.includes('CLASE PASADA: Yo y mi tema.\n') && !t.includes('0 de 0'), t);
 });
 test('the week line, the log and seven-day recall', () => {

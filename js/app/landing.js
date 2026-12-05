@@ -16,7 +16,7 @@ views.landing = () => `
     <div class="card stack">
       <div class="feat"><div class="ico" aria-hidden="true"><img src="assets/emoji/bullseye.svg" alt="" width="40" height="40"></div><div><b>Se trata de ti</b><div class="soft">Cada frase habla de ti: tu equipo, tu trabajo, tu gente.</div></div></div>
       <div class="feat"><div class="ico" aria-hidden="true"><img src="assets/emoji/speaking-head.svg" alt="" width="40" height="40"></div><div><b>Hablas en cada clase</b><div class="soft">Escuchas cada frase lento y normal, y la repites en voz alta. Nadie te pone nota.</div></div></div>
-      <div class="feat"><div class="ico" aria-hidden="true"><img src="assets/emoji/headphone.svg" alt="" width="40" height="40"></div><div><b>Si quieres, practicas conversando</b><div class="soft">Al terminar puedes repetir tus frases por voz con un profesor automático, en una aplicación de otra empresa (ChatGPT). Es opcional: aquí te explicamos cómo.</div></div></div>
+      <div class="feat"><div class="ico" aria-hidden="true"><img src="assets/emoji/headphone.svg" alt="" width="40" height="40"></div><div><b>Si quieres, conversas de verdad</b><div class="soft">Al terminar puedes conversar unos diez minutos por voz con un profesor automático que te pregunta por lo tuyo y usa tus frases, en una aplicación de otra empresa (ChatGPT). Es opcional: aquí te explicamos cómo.</div></div></div>
     </div>
     <p><button class="btn btn-primary full" data-a="guest">Empezar ahora, sin cuenta</button></p>`;
 /* The intro animation (intro/intro.js and intro.css, from the video/intro branch): only on this screen, and
