@@ -265,7 +265,7 @@ class ValidatorTest(unittest.TestCase):
         self.rejects("topic data-science: sessions [2, 3", args=["--complete", "data-science"], remove=gone)
         self.rejects("no valid lesson of this topic", args=["--complete", "pets"], remove=gone)
         self.accepts(args=["--complete"])  # the real content: nothing pending, no session missing
-        self.rejects("goes up to session 3", lambda d: d.update(topic="soccer", id="soccer-5"), F5)
+        self.rejects("goes up to session 3", lambda d: d.update(topic="music", id="music-5"), F5)
         self.rejects("differs from the same slot", lambda d: d["slots"][3].update(ask_es="¿Con quién?"), F8)
         self.rejects("has no phrase", lambda d: d["review"][0].update(phrase="p9"), F8)
         # a sound is used once per topic in its stretch of the course: a second lesson of unit 5 with daily-life-21's
@@ -460,7 +460,7 @@ class ValidatorTest(unittest.TestCase):
         # sentence said again word for word.
         self.rejects("is in the other strand", lambda d: d["review"].__setitem__(0, {"lesson": "daily-life-14", "phrase": "p1"}),
                      "content/lessons/daily-life-15.json")
-        self.rejects("'too' is not in 'words'", lambda d: d["words"].pop(), S13)
+        self.rejects("'fan' is not in 'words'", lambda d: d["words"].pop(next(i for i, w in enumerate(d["words"]) if w["en"] == "a fan of")), S13)
         # daily-life's later lessons are met by learners of every topic: they never count on daily-life 1 to 3.
         self.rejects("'lot' is not in 'words'", lambda d: d["words"].pop(0), "content/lessons/daily-life-14.json")
         self.rejects("'Sorry' is not in 'words'", phrase(4, en="Sorry? That's nice.", es="¿Perdón? Qué lindo.", say="SA-ri dats nais"),
