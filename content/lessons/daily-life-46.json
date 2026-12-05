@@ -1,0 +1,298 @@
+{
+  "format": 2,
+  "id": "daily-life-46",
+  "topic": "daily-life",
+  "lesson": 46,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una invitación",
+  "goal_es": "Vas a poder invitar a alguien a almorzar, decir cuándo vas a llamar a esa persona, proponer algo juntos y comparar.",
+  "slots": [
+    {
+      "id": "person",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 20
+    },
+    {
+      "id": "callwhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo vas a llamar a esa persona?",
+      "options": [
+        {
+          "en": "tonight",
+          "es": "esta noche",
+          "say": "tu-NAIT"
+        },
+        {
+          "en": "tomorrow",
+          "es": "mañana",
+          "say": "tu-MA-rou"
+        },
+        {
+          "en": "later",
+          "es": "más tarde",
+          "say": "LEI-ter"
+        },
+        {
+          "en": "on Sunday",
+          "es": "el domingo",
+          "say": "on SAN-dei"
+        },
+        {
+          "en": "this weekend",
+          "es": "este fin de semana",
+          "say": "dis UIIK-end"
+        }
+      ]
+    },
+    {
+      "id": "letswe",
+      "type": "choice",
+      "ask_es": "¿Qué les gustaría hacer juntos?",
+      "options": [
+        {
+          "en": "cook",
+          "es": "cocinemos",
+          "say": "kuk"
+        },
+        {
+          "en": "have tea",
+          "es": "tomemos once",
+          "say": "jav tii"
+        },
+        {
+          "en": "go walking",
+          "es": "salgamos a caminar",
+          "say": "gou UO-king"
+        },
+        {
+          "en": "watch a movie",
+          "es": "veamos una película",
+          "say": "uach a MU-vi"
+        },
+        {
+          "en": "have lunch",
+          "es": "almorcemos",
+          "say": "jav lanch"
+        },
+        {
+          "en": "go shopping",
+          "es": "vamos de compras",
+          "say": "gou SHA-ping"
+        }
+      ]
+    },
+    {
+      "id": "pcan",
+      "type": "choice",
+      "ask_es": "¿Qué hace esa persona mejor que tú?",
+      "options": [
+        {
+          "en": "cook",
+          "es": "cocina",
+          "say": "kuk"
+        },
+        {
+          "en": "sing",
+          "es": "canta",
+          "say": "sing"
+        },
+        {
+          "en": "drive",
+          "es": "maneja",
+          "say": "draiv"
+        },
+        {
+          "en": "dance",
+          "es": "baila",
+          "say": "dans"
+        },
+        {
+          "en": "draw",
+          "es": "dibuja",
+          "say": "dro"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Do you want to have lunch with me?",
+      "es": "¿Quieres almorzar conmigo?",
+      "say": "du iu uant tu jav lanch uiz mi",
+      "reply": {
+        "en": "Sure. I'd like that.",
+        "es": "Claro, me encantaría.",
+        "say": "shur aid laik dat"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I'll call {person} {callwhen}.",
+      "es": "Voy a llamar a {person} {callwhen}.",
+      "say": "ail kol {person} {callwhen}"
+    },
+    {
+      "id": "p3",
+      "en": "Let's {letswe} together.",
+      "es": "{letswe} juntos.",
+      "say": "lets {letswe} tu-GUE-der"
+    },
+    {
+      "id": "p4",
+      "en": "{person} can {pcan} better than me.",
+      "es": "{person} {pcan} mejor que yo.",
+      "say": "{person} kan {pcan} BE-ter dan mi"
+    },
+    {
+      "id": "p5",
+      "en": "That's a good plan.",
+      "es": "Es un buen plan.",
+      "say": "dats a gud plan"
+    }
+  ],
+  "words": [
+    {
+      "en": "I'll",
+      "es": "voy a…, yo…",
+      "say": "ail",
+      "note_es": "«I'll» sirve para lo que tú decides hacer"
+    },
+    {
+      "en": "Let's",
+      "es": "vamos a…, hagamos…",
+      "say": "lets"
+    },
+    {
+      "en": "than",
+      "es": "que (para comparar)",
+      "say": "dan"
+    },
+    {
+      "en": "better",
+      "es": "mejor",
+      "say": "BE-ter"
+    },
+    {
+      "en": "plan",
+      "es": "plan",
+      "say": "plan"
+    }
+  ],
+  "tip": {
+    "id": "comparing",
+    "title_es": "Para comparar, than",
+    "scene_es": "Cuentas qué hace esa persona mejor que tú.",
+    "phrases": [
+      "p4"
+    ],
+    "focus": [
+      "than"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "Para comparar, el «que» es «than»: «better than me», mejor que yo.",
+    "why_es": "En español decimos «mejor que yo». En inglés el «que» de comparar es «than», y después va «me»: «Rosa can cook better than me»."
+  },
+  "hunt": [
+    {
+      "en": "Let's",
+      "es": "vamos",
+      "say": "lets"
+    },
+    {
+      "en": "than",
+      "es": "que",
+      "say": "dan"
+    },
+    {
+      "en": "maybe next time",
+      "es": "a lo mejor la próxima",
+      "say": "MEI-bi nekst taim",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "than",
+      "options": [
+        "than",
+        "plan",
+        "with"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When can you call {person}?",
+      "es": "¿Cuándo puedes llamar a {person}?",
+      "say": "uen kan iu kol {person}",
+      "answer": "p2",
+      "keywords": [
+        "call"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you want to do?",
+      "es": "¿Qué quieres hacer?",
+      "say": "uat du iu uant tu du",
+      "answer": "p3",
+      "keywords": [
+        "let's"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What does {person} do better?",
+      "es": "¿Qué hace mejor {person}?",
+      "say": "uat das {person} du BE-ter",
+      "answer": "p4",
+      "keywords": [
+        "than"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-44",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-42",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-40",
+      "phrase": "p1"
+    }
+  ]
+}
