@@ -24,7 +24,7 @@
       "keywords": ["cocin*", "receta*", "hornear", "horneo", "horno", "reposter*", "pasteler*", "queque*", "kuchen", "pan amasado", "asado*", "parrilla*", "comida*", "gastronom*", "empanada*", "postre*", "tortas", "masterchef"]
     },
     {
-      "id": "music", "kind": "hobby", "name_es": "Música y baile", "emoji": "🎵", "sessions": 3,
+      "id": "music", "kind": "hobby", "name_es": "Música y baile", "emoji": "🎵", "sessions": 12,
       "search_en": ["songs with lyrics", "live concert"],
       "keywords": ["music*", "cancion*", "cantar", "canto", "cantante*", "guitarra", "piano", "bateria", "violin", "banda*", "concierto*", "recital*", "rock", "pop", "reggaeton", "regueton", "cumbia", "salsa", "jazz", "metal", "rap", "trap", "k pop", "kpop", "spotify", "coro", "karaoke", "bailar", "baile*", "festival*", "lollapalooza", "vinilo*", "dj"]
     },

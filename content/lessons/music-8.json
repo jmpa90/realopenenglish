@@ -1,0 +1,92 @@
+{
+  "format": 2,
+  "id": "music-8",
+  "topic": "music",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo estuvo la música",
+  "goal_es": "Vas a poder contar dónde escuchaste música la semana pasada, cómo estuvo, cómo era la música y cómo estabas tú ayer.",
+  "slots": [
+    {"id": "wasat", "type": "choice", "ask_es": "¿Dónde escuchaste música la semana pasada?", "options": [
+      {"en": "at a concert", "es": "en un concierto", "say": "at a KAN-sert"},
+      {"en": "at a party", "es": "en una fiesta", "say": "at a PAR-ti"},
+      {"en": "at a wedding", "es": "en un matrimonio", "say": "at a UE-ding"},
+      {"en": "at church", "es": "en misa", "say": "at cherch"},
+      {"en": "at a restaurant", "es": "en un restaurante", "say": "at a RES-ta-rant"},
+      {"en": "in the car", "es": "en el auto", "say": "in de kar"},
+      {"en": "at home", "es": "en la casa", "say": "at joum"}
+    ]},
+    {"id": "itwas", "type": "choice", "ask_es": "¿Cómo estuvo?", "options": [
+      {"en": "great", "es": "buenísimo", "say": "greit"},
+      {"en": "very good", "es": "muy bueno", "say": "VE-ri gud"},
+      {"en": "fun", "es": "entretenido", "say": "fan"},
+      {"en": "OK", "es": "más o menos", "say": "ou-KEI"},
+      {"en": "very long", "es": "muy largo", "say": "VE-ri long"},
+      {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"}
+    ]},
+    {"id": "muswas", "type": "choice", "ask_es": "¿Cómo era la música?", "options": [
+      {"en": "great", "es": "buenísima", "say": "greit"},
+      {"en": "beautiful", "es": "linda", "say": "BIU-ti-ful"},
+      {"en": "happy", "es": "alegre", "say": "JA-pi"},
+      {"en": "romantic", "es": "romántica", "say": "rou-MAN-tik"},
+      {"en": "loud", "es": "fuerte", "say": "laud"},
+      {"en": "dance", "es": "bailable", "say": "dans"}
+    ]},
+    {"id": "wasfeel", "type": "choice", "ask_es": "¿Cómo estabas ayer?", "options": [
+      {"en": "happy", "es": "feliz", "say": "JA-pi"},
+      {"en": "very happy", "es": "muy feliz", "say": "VE-ri JA-pi"},
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "busy", "es": "[ocupado/a]", "say": "BI-si"},
+      {"en": "a little sad", "es": "un poco triste", "say": "a LI-tol sad"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I was {wasat} last week.", "es": "La semana pasada estuve {wasat}.", "say": "ai uas {wasat} last uiik"},
+    {"id": "p2", "en": "It was {itwas}.", "es": "Estuvo {itwas}.", "say": "it uas {itwas}"},
+    {"id": "p3", "en": "It was {muswas} music.", "es": "Era música {muswas}.", "say": "it uas {muswas} MIU-sik"},
+    {"id": "p4", "en": "How was the concert?", "es": "¿Cómo estuvo el concierto?", "say": "jau uas de KAN-sert"},
+    {"id": "p5", "en": "I was {wasfeel} yesterday.", "es": "Ayer estaba {wasfeel}.", "say": "ai uas {wasfeel} IES-ter-dei"}
+  ],
+  "words": [
+    {"en": "I was", "es": "estaba, estuve", "say": "ai uas"},
+    {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
+    {"en": "It was", "es": "estuvo, fue", "say": "it uas"},
+    {"en": "How", "es": "cómo", "say": "jau"},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"}
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Para lo que ya pasó: was",
+    "scene_es": "Te preguntan cómo era la música que escuchaste.",
+    "phrases": ["p3"],
+    "focus": ["was"],
+    "show": {"kind": "missing", "options": ["was", "is"]},
+    "text_es": "Para contar lo que ya pasó, «is» y «am» cambian a «was».",
+    "why_es": "Hoy dices «It's great music». Para la semana pasada, la misma palabra cambia: «It was great music». Con I también: «I'm happy» hoy, «I was happy» ayer. Una sola palabra, was, sirve para «estaba», «estuve» y «fue»."
+  },
+  "hunt": [
+    {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "what a night", "es": "qué noche", "say": "uat a nait", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "was", "options": ["was", "how", "music"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_phrase", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where were you last week?", "es": "¿Dónde estuviste la semana pasada?", "say": "uer uer iu last uiik", "answer": "p1", "keywords": ["was", "last", "week"]},
+    {"id": "q2", "en": "How was it?", "es": "¿Cómo estuvo?", "say": "jau uas it", "answer": "p2", "keywords": ["was"]},
+    {"id": "q3", "en": "What was the music like?", "es": "¿Cómo era la música?", "say": "uat uas de MIU-sik laik", "answer": "p3", "keywords": ["music", "was"]}
+  ],
+  "review": [
+    {"lesson": "music-7", "phrase": "p1"},
+    {"lesson": "music-5", "phrase": "p1"},
+    {"lesson": "music-4", "phrase": "p3"}
+  ]
+}

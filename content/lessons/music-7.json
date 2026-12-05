@@ -1,0 +1,78 @@
+{
+  "format": 2,
+  "id": "music-7",
+  "topic": "music",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuánta música y cuándo",
+  "goal_es": "Vas a poder decir cuántas horas al día escuchas música, qué días escuchas más, que hay una canción que te encanta y preguntar cuándo es un concierto.",
+  "slots": [
+    {"id": "hours", "type": "choice", "ask_es": "¿Cuánto rato al día escuchas música, más o menos?", "options": [
+      {"en": "thirty minutes", "es": "media hora", "say": "ZER-ti MI-nits"},
+      {"en": "an hour", "es": "una hora", "say": "an AU-er"},
+      {"en": "two hours", "es": "dos horas", "say": "tu AU-ers"},
+      {"en": "three hours", "es": "tres horas", "say": "zrii AU-ers"},
+      {"en": "four hours", "es": "cuatro horas", "say": "for AU-ers"},
+      {"en": "many hours", "es": "muchas horas", "say": "ME-ni AU-ers"}
+    ]},
+    {"id": "lday", "type": "choice", "ask_es": "¿Qué días escuchas más música?", "options": [
+      {"en": "Fridays", "es": "los viernes", "say": "FRAI-deis"},
+      {"en": "Saturdays", "es": "los sábados", "say": "SA-ter-deis"},
+      {"en": "Sundays", "es": "los domingos", "say": "SAN-deis"},
+      {"en": "Mondays", "es": "los lunes", "say": "MAN-deis"},
+      {"en": "weekends", "es": "los fines de semana", "say": "UIIK-ends"},
+      {"en": "weekdays", "es": "los días de semana", "say": "UIIK-deis"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I listen to music {hours} a day.", "es": "Escucho música {hours} al día.", "say": "ai LI-sen tu MIU-sik {hours} a dei"},
+    {"id": "p2", "en": "There's a song I really love.", "es": "Hay una canción que me encanta.", "say": "ders a song ai RII-li lav"},
+    {"id": "p3", "en": "I listen to a lot of music on {lday}.", "es": "Escucho mucha música {lday}.", "say": "ai LI-sen tu a lat ov MIU-sik on {lday}"},
+    {"id": "p4", "en": "There's a lot of music in September.", "es": "En septiembre hay mucha música.", "say": "ders a lat ov MIU-sik in sep-TEM-ber"},
+    {"id": "p5", "en": "When is the concert?", "es": "¿Cuándo es el concierto?", "say": "uen is de KAN-sert"}
+  ],
+  "words": [
+    {"en": "a day", "es": "al día", "say": "a dei", "note_es": "Two hours a day es «dos horas al día»."},
+    {"en": "There's", "es": "hay", "say": "ders", "note_es": "Es la forma corta de There is. Se usa cuando hay una sola cosa."},
+    {"en": "a lot of", "es": "mucho, mucha", "say": "a lat ov"},
+    {"en": "on", "es": "va antes del día: on Sundays", "say": "on"},
+    {"en": "in", "es": "en", "say": "in"},
+    {"en": "September", "es": "septiembre", "say": "sep-TEM-ber"},
+    {"en": "the", "es": "el, la, los, las", "say": "de"},
+    {"en": "concert", "es": "concierto", "say": "KAN-sert"}
+  ],
+  "tip": {
+    "id": "there-are",
+    "title_es": "«Hay» se dice There's",
+    "scene_es": "Le cuentas a alguien que hay una canción que te encanta.",
+    "phrases": ["p2"],
+    "focus": ["There's"],
+    "show": {"kind": "missing", "options": ["There's", "It's"]},
+    "text_es": "«Hay una canción» es «There's a song». «It's» es «es».",
+    "why_es": "En español «hay» es una palabra sola. En inglés se dice «There's», la forma corta de there is: «There's a song I really love». No se usa «It's» para decir que hay algo."
+  },
+  "hunt": [
+    {"en": "concert", "es": "concierto", "say": "KAN-sert"},
+    {"en": "a lot of", "es": "mucho, mucha", "say": "a lat ov"},
+    {"en": "tonight", "es": "esta noche", "say": "tu-NAIT", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "There's", "options": ["There's", "song", "love"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "on", "options": ["on", "a", "the"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How much music do you listen to?", "es": "¿Cuánta música escuchas al día?", "say": "jau mach MIU-sik du iu LI-sen tu", "answer": "p1", "keywords": ["day", "listen"]},
+    {"id": "q2", "en": "Is there a song you love?", "es": "¿Hay una canción que te encante?", "say": "is der a song iu lav", "answer": "p2", "keywords": ["there's", "song"]},
+    {"id": "q3", "en": "When do you listen to more music?", "es": "¿Cuándo escuchas más música?", "say": "uen du iu LI-sen tu mor MIU-sik", "answer": "p3", "keywords": ["on"]}
+  ],
+  "review": [
+    {"lesson": "music-5", "phrase": "p1"},
+    {"lesson": "music-4", "phrase": "p1"},
+    {"lesson": "music-2", "phrase": "p1"}
+  ]
+}

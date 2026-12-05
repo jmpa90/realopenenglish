@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "music-12",
+  "topic": "music",
+  "lesson": 12,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Mi semana con música",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 7 a 11 y a contar tu semana con música en un minuto.",
+  "review": [
+    {"lesson": "music-9", "phrase": "p2"},
+    {"lesson": "music-8", "phrase": "p1"},
+    {"lesson": "music-11", "phrase": "p2"},
+    {"lesson": "music-10", "phrase": "p1"},
+    {"lesson": "music-7", "phrase": "p2"},
+    {"lesson": "music-8", "phrase": "p2"},
+    {"lesson": "music-7", "phrase": "p1"},
+    {"lesson": "music-9", "phrase": "p3"},
+    {"lesson": "music-10", "phrase": "p3"},
+    {"lesson": "music-11", "phrase": "p1"},
+    {"lesson": "music-9", "phrase": "p1"},
+    {"lesson": "music-7", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"lesson": "music-9", "question": "q2"},
+    {"lesson": "music-8", "question": "q2"},
+    {"lesson": "music-11", "question": "q2"},
+    {"lesson": "music-10", "question": "q3"},
+    {"lesson": "music-7", "question": "q1"}
+  ]
+}

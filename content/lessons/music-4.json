@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "id": "music-4",
+  "topic": "music",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué me gusta",
+  "goal_es": "Vas a poder decir por qué te gusta tu música, cómo es tu canción favorita, qué música no te gusta tanto y preguntarle a otra persona por qué le gusta la música.",
+  "slots": [
+    {"id": "why", "type": "choice", "ask_es": "¿Por qué te gusta tu música?", "options": [
+      {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"},
+      {"en": "happy", "es": "alegre", "say": "JA-pi"},
+      {"en": "exciting", "es": "emocionante", "say": "ik-SAI-ting"},
+      {"en": "special", "es": "especial", "say": "SPE-shal"},
+      {"en": "romantic", "es": "romántica", "say": "rou-MAN-tik"}
+    ]},
+    {"id": "songis", "type": "choice", "ask_es": "¿Cómo es tu canción favorita?", "options": [
+      {"en": "old", "es": "antigua", "say": "ould"},
+      {"en": "happy", "es": "alegre", "say": "JA-pi"},
+      {"en": "sad", "es": "triste", "say": "sad"},
+      {"en": "romantic", "es": "romántica", "say": "rou-MAN-tik"},
+      {"en": "beautiful", "es": "linda", "say": "BIU-ti-ful"},
+      {"en": "long", "es": "larga", "say": "long"},
+      {"en": "new", "es": "nueva", "say": "nu"}
+    ]},
+    {"id": "nogenre", "type": "choice", "ask_es": "¿Qué música no te gusta tanto?", "options": [
+      {"en": "reggaeton", "es": "el reguetón", "say": "re-guei-TOUN"},
+      {"en": "rock", "es": "el rock", "say": "rak"},
+      {"en": "pop", "es": "el pop", "say": "pap"},
+      {"en": "jazz", "es": "el jazz", "say": "yas"},
+      {"en": "rap", "es": "el rap", "say": "rap"},
+      {"en": "cumbia", "es": "la cumbia", "say": "KUM-bi-a"},
+      {"en": "classical music", "es": "la música clásica", "say": "KLA-si-kal MIU-sik"},
+      {"en": "loud music", "es": "la música fuerte", "say": "laud MIU-sik"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like my music because it's {why}.", "es": "Me gusta mi música porque es {why}.", "say": "ai laik mai MIU-sik bi-KOS its {why}"},
+    {"id": "p2", "en": "I really love it.", "es": "Me encanta, de verdad.", "say": "ai RII-li lav it"},
+    {"id": "p3", "en": "My favorite song is very {songis}.", "es": "Mi canción favorita es muy {songis}.", "say": "mai FEI-vrit song is VE-ri {songis}"},
+    {"id": "p4", "en": "I don't like {nogenre} very much.", "es": "No me gusta mucho {nogenre}.", "say": "ai dount laik {nogenre} VE-ri mach"},
+    {"id": "p5", "en": "Why do you like music?", "es": "¿Por qué te gusta la música?", "say": "uai du iu laik MIU-sik"}
+  ],
+  "words": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad, realmente", "say": "RII-li", "note_es": "Le da fuerza a lo que dices: I really love es «me encanta de verdad»."},
+    {"en": "it", "es": "eso, lo, la (una cosa)", "say": "it", "note_es": "I love it es «me encanta». It es la cosa de la que hablas."},
+    {"en": "song", "es": "canción", "say": "song"},
+    {"en": "very", "es": "muy", "say": "VE-ri"},
+    {"en": "much", "es": "mucho", "say": "mach", "note_es": "Very much al final de la frase es «mucho»: I don't like it very much."},
+    {"en": "Why", "es": "por qué", "say": "uai"}
+  ],
+  "tip": {
+    "id": "because",
+    "title_es": "Because y después la razón completa",
+    "scene_es": "Te preguntan por qué te gusta tu música.",
+    "phrases": ["p1"],
+    "focus": ["it's"],
+    "show": {"kind": "missing", "options": ["it's", "is"]},
+    "text_es": "Después de «because» va una frase completa: «it's», no solo «is».",
+    "why_es": "Because es «porque». En español decimos «porque es relajante» y no hace falta más. En inglés la razón es una frase completa y no puede faltar el it's: «because it's relaxing», «because it's happy». Decir «because is» es el error más común."
+  },
+  "hunt": [
+    {"en": "song", "es": "canción", "say": "song"},
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "love song", "es": "canción de amor", "say": "lav song", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "really", "options": ["really", "song", "because"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "because", "options": ["because", "very", "song"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why do you like your music?", "es": "¿Por qué te gusta tu música?", "say": "uai du iu laik ior MIU-sik", "answer": "p1", "keywords": ["because"]},
+    {"id": "q2", "en": "What's your favorite song like?", "es": "¿Cómo es tu canción favorita?", "say": "uats ior FEI-vrit song laik", "answer": "p3", "keywords": ["song", "very"]},
+    {"id": "q3", "en": "What music don't you like?", "es": "¿Qué música no te gusta tanto?", "say": "uat MIU-sik dount iu laik", "answer": "p4", "keywords": ["don't", "like"]}
+  ],
+  "review": [
+    {"lesson": "music-1", "phrase": "p1"},
+    {"lesson": "music-2", "phrase": "p3"},
+    {"lesson": "music-3", "phrase": "p2"}
+  ]
+}
