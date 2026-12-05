@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "teaching-10",
+  "topic": "teaching",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Hiciste la tarea?",
+  "goal_es": "Vas a poder preguntar por la tarea y por las dudas, y contar cuándo no hiciste clases, qué no alcanzaste a hacer y a qué hora te acostaste.",
+  "slots": [
+    {"id": "didnt", "type": "choice", "ask_es": "¿Cuándo no hiciste clases?", "options": [
+      {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+      {"en": "today", "es": "hoy", "say": "tu-DEI"},
+      {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
+      {"en": "on Sunday", "es": "el domingo", "say": "on SAN-dei"},
+      {"en": "on Saturday", "es": "el sábado", "say": "on SA-ter-dei"},
+      {"en": "last weekend", "es": "el fin de semana pasado", "say": "last UIIK-end"},
+      {"en": "last year", "es": "el año pasado", "say": "last yir"}
+    ]},
+    {"id": "notime", "type": "choice", "ask_es": "Hace poco, ¿qué no alcanzaste a hacer?", "options": [
+      {"en": "eat", "es": "comer", "say": "iit"},
+      {"en": "rest", "es": "descansar", "say": "rest"},
+      {"en": "sit down", "es": "sentarme", "say": "sit daun"},
+      {"en": "have coffee", "es": "tomar café", "say": "jav KO-fi"},
+      {"en": "read", "es": "leer", "say": "riid"},
+      {"en": "call home", "es": "llamar a la casa", "say": "kol joum"}
+    ]},
+    {"id": "bedt", "type": "choice", "ask_es": "¿A qué hora te acostaste anoche?", "options": [
+      {"en": "early", "es": "temprano", "say": "ER-li"},
+      {"en": "late", "es": "tarde", "say": "leit"},
+      {"en": "at ten", "es": "a las diez", "say": "at ten"},
+      {"en": "at eleven", "es": "a las once", "say": "at i-LE-ven"},
+      {"en": "at midnight", "es": "a medianoche", "say": "at MID-nait"},
+      {"en": "after midnight", "es": "después de medianoche", "say": "AF-ter MID-nait"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Did you do your homework?", "es": "¿Hiciste la tarea?", "say": "did iu du ior JOUM-uerk"},
+    {"id": "p2", "en": "I didn't teach {didnt}.", "es": "No hice clases {didnt}.", "say": "ai DI-dent tiich {didnt}"},
+    {"id": "p3", "en": "I didn't have time to {notime}.", "es": "No alcancé a {notime}.", "say": "ai DI-dent jav taim tu {notime}"},
+    {"id": "p4", "en": "Did you have any questions?", "es": "¿Te quedó alguna duda?", "say": "did iu jav E-ni KUES-chons"},
+    {"id": "p5", "en": "I went to bed {bedt}.", "es": "Me acosté {bedt}.", "say": "ai uent tu bed {bedt}"}
+  ],
+  "words": [
+    {"en": "Did you", "es": "¿tú…? (en pasado)", "say": "did iu", "note_es": "Did no se traduce: avisa que la pregunta es sobre algo que ya pasó."},
+    {"en": "homework", "es": "tarea", "say": "JOUM-uerk"},
+    {"en": "I didn't", "es": "yo no… (en pasado)", "say": "ai DI-dent"},
+    {"en": "time", "es": "tiempo", "say": "taim"},
+    {"en": "bed", "es": "cama", "say": "bed"}
+  ],
+  "tip": {
+    "id": "did-question",
+    "title_es": "Did para preguntar por lo que ya pasó",
+    "scene_es": "Le preguntas a un alumno por la tarea.",
+    "phrases": ["p1"],
+    "focus": ["Did"],
+    "show": {"kind": "missing", "options": ["Did", "Do"]},
+    "text_es": "Para preguntar por lo que ya pasó, la pregunta empieza con «Did».",
+    "why_es": "Do you abre una pregunta de hoy: «Do you understand?», «¿Entiendes?». Did you abre una pregunta de lo que ya pasó: «Did you do your homework?», «¿Hiciste la tarea?». La acción queda igual, do; el pasado lo lleva did."
+  },
+  "hunt": [
+    {"en": "homework", "es": "tarea", "say": "JOUM-uerk"},
+    {"en": "time", "es": "tiempo", "say": "taim"},
+    {"en": "time is up", "es": "se acabó el tiempo", "say": "taim is ap", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "didn't", "options": ["didn't", "time", "bed"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Did you teach yesterday?", "es": "¿Hiciste clases ayer?", "say": "did iu tiich IES-ter-dei", "answer": "p2", "keywords": ["didn't"]},
+    {"id": "q2", "en": "Did you have time to eat?", "es": "¿Alcanzaste a comer?", "say": "did iu jav taim tu iit", "answer": "p3", "keywords": ["time"]},
+    {"id": "q3", "en": "When did you go to bed?", "es": "¿A qué hora te acostaste?", "say": "uen did iu gou tu bed", "answer": "p5", "keywords": ["bed"]}
+  ],
+  "review": [
+    {"lesson": "teaching-9", "phrase": "p1"},
+    {"lesson": "teaching-8", "phrase": "p2"},
+    {"lesson": "teaching-7", "phrase": "p2"}
+  ]
+}

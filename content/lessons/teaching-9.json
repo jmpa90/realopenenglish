@@ -1,0 +1,95 @@
+{
+  "format": 2,
+  "id": "teaching-9",
+  "topic": "teaching",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hice",
+  "goal_es": "Vas a poder contar cuándo hiciste una clase, a quién ayudaste, qué tuvieron, con quién hablaste y qué hiciste después.",
+  "slots": [
+    {"id": "wwhen", "type": "choice", "ask_es": "¿Cuándo fue la última vez que hiciste una clase?", "options": [
+      {"en": "today", "es": "hoy", "say": "tu-DEI"},
+      {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+      {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"},
+      {"en": "on Friday", "es": "el viernes", "say": "on FRAI-dei"},
+      {"en": "last month", "es": "el mes pasado", "say": "last manz"},
+      {"en": "last year", "es": "el año pasado", "say": "last yir"},
+      {"en": "years ago", "es": "hace años", "say": "yirs a-GOU"}
+    ]},
+    {"id": "count", "type": "choice", "ask_es": "Hace poco, ¿a quién ayudaste?", "options": [
+      {"en": "a student", "es": "a un alumno o una alumna", "say": "a STU-dent"},
+      {"en": "my students", "es": "a mis alumnos", "say": "mai STU-dents"},
+      {"en": "a coworker", "es": "a alguien del trabajo", "say": "a KOU-uer-ker"},
+      {"en": "a friend", "es": "a un amigo o una amiga", "say": "a frend"},
+      {"en": "my family", "es": "a mi familia", "say": "mai FA-mi-li"},
+      {"en": "my kids", "es": "a mis hijos", "say": "mai kids"},
+      {"en": "a neighbor", "es": "a alguien del barrio", "say": "a NEI-ber"}
+    ]},
+    {"id": "wehad", "type": "choice", "ask_es": "¿Qué tuvieron en tu última clase o reunión?", "options": [
+      {"en": "a test", "es": "una prueba", "say": "a test"},
+      {"en": "a meeting", "es": "una reunión", "say": "a MII-ting"},
+      {"en": "a good class", "es": "una buena clase", "say": "a gud klas"},
+      {"en": "a long day", "es": "un día largo", "say": "a long dei"},
+      {"en": "a party", "es": "una fiesta", "say": "a PAR-ti"},
+      {"en": "a break", "es": "un recreo", "say": "a breik"}
+    ]},
+    {"id": "talked", "type": "choice", "ask_es": "Hace poco, ¿con quién hablaste?", "options": [
+      {"en": "my students", "es": "con mis alumnos", "say": "mai STU-dents"},
+      {"en": "a parent", "es": "con un papá o una mamá", "say": "a PE-rent"},
+      {"en": "my boss", "es": "con mi jefatura", "say": "mai bos"},
+      {"en": "my coworkers", "es": "con mis colegas", "say": "mai KOU-uer-kers"},
+      {"en": "a friend", "es": "con un amigo o una amiga", "say": "a frend"},
+      {"en": "my family", "es": "con mi familia", "say": "mai FA-mi-li"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I taught a class {wwhen}.", "es": "Hice una clase {wwhen}.", "say": "ai tot a klas {wwhen}"},
+    {"id": "p2", "en": "I helped {count}.", "es": "Ayudé {count}.", "say": "ai jelpt {count}"},
+    {"id": "p3", "en": "We had {wehad}.", "es": "Tuvimos {wehad}.", "say": "ui jad {wehad}"},
+    {"id": "p4", "en": "I talked to {talked}.", "es": "Hablé {talked}.", "say": "ai tokt tu {talked}"},
+    {"id": "p5", "en": "I went home and had tea.", "es": "Me fui a la casa y tomé once.", "say": "ai uent joum and jad tii"}
+  ],
+  "words": [
+    {"en": "taught", "es": "enseñé; con a class, hice una clase", "say": "tot", "note_es": "Es el pasado de teach."},
+    {"en": "helped", "es": "ayudé", "say": "jelpt"},
+    {"en": "We had", "es": "tuvimos", "say": "ui jad", "note_es": "We es «nosotros» o «nosotras». Had es el pasado de have."},
+    {"en": "talked", "es": "hablé", "say": "tokt"},
+    {"en": "went home", "es": "me fui a la casa", "say": "uent joum"},
+    {"en": "and", "es": "y", "say": "and"},
+    {"en": "tea", "es": "té; en Chile, la once", "say": "tii"}
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Teach cambia entera: taught",
+    "scene_es": "Cuentas cuándo hiciste una clase.",
+    "phrases": ["p1"],
+    "focus": ["taught"],
+    "show": {"kind": "missing", "options": ["taught", "teach"]},
+    "text_es": "Para lo que ya pasó, «teach» cambia entera: «I teach» pasa a «I taught».",
+    "why_es": "Muchas acciones suman -ed para el pasado: help, helped; talk, talked. Otras cambian enteras y hay que aprenderlas así: teach pasa a taught, go pasa a went, have pasa a had."
+  },
+  "hunt": [
+    {"en": "taught", "es": "enseñé", "say": "tot"},
+    {"en": "helped", "es": "ayudé", "say": "jelpt"},
+    {"en": "you helped me", "es": "me ayudaste", "say": "iu jelpt mi", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "helped", "options": ["helped", "went", "talked"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When did you teach a class?", "es": "¿Cuándo hiciste una clase?", "say": "uen did iu tiich a klas", "answer": "p1", "keywords": ["taught"]},
+    {"id": "q2", "en": "Who did you help?", "es": "¿A quién ayudaste?", "say": "ju did iu jelp", "answer": "p2", "keywords": ["helped"]},
+    {"id": "q3", "en": "What did you do after class?", "es": "¿Qué hiciste después de clases?", "say": "uat did iu du AF-ter klas", "answer": "p5", "keywords": ["went", "home"]}
+  ],
+  "review": [
+    {"lesson": "teaching-8", "phrase": "p1"},
+    {"lesson": "teaching-7", "phrase": "p1"},
+    {"lesson": "teaching-8", "phrase": "p2"}
+  ]
+}

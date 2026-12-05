@@ -1,0 +1,81 @@
+{
+  "format": 2,
+  "id": "teaching-45",
+  "topic": "teaching",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Ofrecer y proponer",
+  "goal_es": "Vas a poder proponer que empiece la clase, ofrecerte a ayudar, invitar a almorzar, decir qué te parece mejor y despedirte hasta otro día.",
+  "slots": [
+    {"id": "offerdo", "type": "choice", "ask_es": "¿Qué te ofreces a hacer cuando alguien necesita ayuda?", "options": [
+      {"en": "help you", "es": "te ayudo", "say": "jelp iu"},
+      {"en": "explain it again", "es": "lo explico de nuevo", "say": "ik-SPLEIN it a-GUEN"},
+      {"en": "bring coffee", "es": "llevo café", "say": "bring KO-fi"},
+      {"en": "open the window", "es": "abro la ventana", "say": "OU-pen de UIN-dou"},
+      {"en": "write it down", "es": "lo anoto", "say": "rait it daun"},
+      {"en": "call you later", "es": "te llamo más rato", "say": "kol iu LEI-ter"}
+    ]},
+    {"id": "cmp", "type": "choice", "ask_es": "¿Qué crees que es mejor?", "options": [
+      {"en": "a small class", "es": "un curso chico", "say": "a smol klas"},
+      {"en": "a big class", "es": "un curso grande", "say": "a big klas"},
+      {"en": "a short class", "es": "una clase corta", "say": "a short klas"},
+      {"en": "a long class", "es": "una clase larga", "say": "a long klas"}
+    ]},
+    {"id": "seewhen", "type": "choice", "ask_es": "Te despides de alguien: ¿cuándo se vuelven a ver?", "options": [
+      {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"},
+      {"en": "on Friday", "es": "el viernes", "say": "on FRAI-dei"},
+      {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"},
+      {"en": "at five", "es": "a las cinco", "say": "at faiv"},
+      {"en": "later", "es": "más rato", "say": "LEI-ter"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Let's start the class.", "es": "Empecemos la clase.", "say": "lets start de klas"},
+    {"id": "p2", "en": "I'll {offerdo}.", "es": "Yo {offerdo}.", "say": "ail {offerdo}"},
+    {"id": "p3", "en": "Do you want to have lunch with me?", "es": "¿Quieres almorzar conmigo?", "say": "du iu uant tu jav lanch uiz mi", "reply": {"en": "Sure, let's go.", "es": "Ya, vamos.", "say": "shur lets gou"}},
+    {"id": "p4", "en": "I think {cmp} is better.", "es": "Creo que {cmp} es mejor.", "say": "ai zink {cmp} is BE-ter"},
+    {"id": "p5", "en": "OK. I'll see you {seewhen}.", "es": "Ya. Nos vemos {seewhen}.", "say": "ou-KEI ail sii iu {seewhen}"}
+  ],
+  "words": [
+    {"en": "Let's", "es": "hagamos, vamos a", "say": "lets"},
+    {"en": "I'll", "es": "yo (lo hago)", "say": "ail", "note_es": "Sirve para ofrecerte: I'll help you, «yo te ayudo»."},
+    {"en": "lunch", "es": "almuerzo", "say": "lanch"},
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "OK", "es": "ya, bueno", "say": "ou-KEI"},
+    {"en": "see", "es": "ver", "say": "sii"}
+  ],
+  "tip": {
+    "id": "ill-offer",
+    "title_es": "I'll para ofrecerte",
+    "scene_es": "Alguien necesita ayuda y tú te ofreces.",
+    "phrases": ["p2"],
+    "focus": ["I'll"],
+    "show": {"kind": "missing", "options": ["I'll", "I"]},
+    "text_es": "Para ofrecerte a hacer algo: «I'll» y la acción: «I'll help you».",
+    "why_es": "Cuando te ofreces a hacer algo en el momento, el inglés usa I'll: «I'll explain it again», «yo lo explico de nuevo». Es la forma corta de I will, pero aquí basta aprenderla como un pedazo."
+  },
+  "hunt": [
+    {"en": "let's", "es": "hagamos, vamos a", "say": "lets"},
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "let's go", "es": "vamos", "say": "lets gou", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "better", "options": ["better", "lunch", "see"]},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Are you ready?", "es": "¿Estamos listos?", "say": "ar iu RE-di", "answer": "p1", "keywords": ["start"]},
+    {"id": "q2", "en": "Can you help me?", "es": "¿Me puedes ayudar?", "say": "kan iu jelp mi", "answer": "p2", "keywords": ["i'll"]},
+    {"id": "q3", "en": "Is a big class better?", "es": "¿Es mejor un curso grande?", "say": "is a big klas BE-ter", "answer": "p4", "keywords": ["better"]}
+  ],
+  "review": [
+    {"lesson": "teaching-41", "phrase": "p1"},
+    {"lesson": "teaching-33", "phrase": "p2"}
+  ]
+}

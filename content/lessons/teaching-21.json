@@ -1,0 +1,86 @@
+{
+  "format": 2,
+  "id": "teaching-21",
+  "topic": "teaching",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien que enseña",
+  "goal_es": "Vas a poder contar qué enseña una persona que conoces, qué le gusta y qué no le gusta, y preguntarle a alguien si conoce profesores.",
+  "slots": [
+    {"id": "mate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien que enseña y con quien hablas mucho?", "placeholder_es": "Solo su nombre, por ejemplo: Carmen", "max": 15},
+    {"id": "msubj", "type": "choice", "ask_es": "¿Qué enseña esa persona?", "options": [
+      {"en": "math", "es": "matemática", "say": "maz"},
+      {"en": "Spanish", "es": "lenguaje", "say": "SPA-nish"},
+      {"en": "science", "es": "ciencias", "say": "SAI-ens"},
+      {"en": "history", "es": "historia", "say": "JIS-to-ri"},
+      {"en": "music", "es": "música", "say": "MIU-sik"},
+      {"en": "art", "es": "arte", "say": "art"},
+      {"en": "English", "es": "inglés", "say": "IN-glish"},
+      {"en": "little kids", "es": "a niños pequeños", "say": "LI-tol kids"}
+    ]},
+    {"id": "mlike", "type": "choice", "ask_es": "¿Qué le gusta?", "options": [
+      {"en": "coffee", "es": "el café", "say": "KO-fi"},
+      {"en": "music", "es": "la música", "say": "MIU-sik"},
+      {"en": "soccer", "es": "el fútbol", "say": "SA-ker"},
+      {"en": "dancing", "es": "bailar", "say": "DAN-sing"},
+      {"en": "reading", "es": "leer", "say": "RII-ding"},
+      {"en": "walking", "es": "caminar", "say": "UO-king"},
+      {"en": "sweet things", "es": "lo dulce", "say": "suiit zings"}
+    ]},
+    {"id": "mdis", "type": "choice", "ask_es": "¿Qué no le gusta?", "options": [
+      {"en": "the noise", "es": "el ruido", "say": "de nois"},
+      {"en": "the cold", "es": "el frío", "say": "de kould"},
+      {"en": "waiting", "es": "esperar", "say": "UEI-ting"},
+      {"en": "getting up early", "es": "levantarse temprano", "say": "GUE-ting ap ER-li"},
+      {"en": "being late", "es": "llegar tarde", "say": "BII-ing leit"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{mate} teaches {msubj}.", "es": "{mate} enseña {msubj}.", "say": "{mate} TII-chis {msubj}"},
+    {"id": "p2", "en": "{he} likes {mlike}.", "es": "Le gusta {mlike}.", "say": "{he} laiks {mlike}"},
+    {"id": "p3", "en": "{he} doesn't like {mdis}.", "es": "No le gusta {mdis}.", "say": "{he} DA-sent laik {mdis}"},
+    {"id": "p4", "en": "Do you know any teachers?", "es": "¿Conoces profesores?", "say": "du iu nou E-ni TII-chers", "reply": {"en": "Yes, my sister is a teacher.", "es": "Sí, mi hermana es profesora.", "say": "ies mai SIS-ter is a TII-cher"}},
+    {"id": "p5", "en": "I really like to talk to {mate}.", "es": "Me gusta mucho hablar con {mate}.", "say": "ai RII-li laik tu tok tu {mate}"}
+  ],
+  "words": [
+    {"en": "He", "es": "él", "say": "ji"},
+    {"en": "teaches", "es": "enseña (otra persona)", "say": "TII-chis"},
+    {"en": "likes", "es": "le gusta", "say": "laiks"},
+    {"en": "doesn't", "es": "no (de otra persona)", "say": "DA-sent"},
+    {"en": "know", "es": "conocer, saber", "say": "nou"},
+    {"en": "teachers", "es": "profesores, profesoras", "say": "TII-chers"}
+  ],
+  "tip": {
+    "id": "third-s",
+    "title_es": "Cuando hablas de otra persona, una s",
+    "scene_es": "Cuentas qué enseña esa persona.",
+    "phrases": ["p1"],
+    "focus": ["teaches"],
+    "show": {"kind": "missing", "options": ["teaches", "teach"]},
+    "text_es": "Yo: «I teach». Otra persona: «teaches», con una s al final.",
+    "why_es": "En español cambia el final: enseño, enseña. En inglés la acción de otra persona suma una s: «I teach», «Carmen teaches»; «I like», «She likes». Para decir que no, doesn't: «He doesn't like the cold»."
+  },
+  "hunt": [
+    {"en": "teaches", "es": "enseña", "say": "TII-chis"},
+    {"en": "likes", "es": "le gusta", "say": "laiks"},
+    {"en": "loves her job", "es": "le encanta su trabajo", "say": "lavs jer yab", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "likes", "options": ["likes", "know", "any"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What does {mate} teach?", "es": "¿Qué enseña {mate}?", "say": "uat das {mate} tiich", "answer": "p1", "keywords": ["teaches"]},
+    {"id": "q2", "en": "What does {mate} like?", "es": "¿Qué le gusta a {mate}?", "say": "uat das {mate} laik", "answer": "p2", "keywords": ["likes"]},
+    {"id": "q3", "en": "Do you like talking to {mate}?", "es": "¿Te gusta hablar con {mate}?", "say": "du iu laik TO-king tu {mate}", "answer": "p5", "keywords": ["like"]}
+  ],
+  "review": [
+    {"lesson": "teaching-5", "phrase": "p1"},
+    {"lesson": "teaching-17", "phrase": "p3"}
+  ]
+}

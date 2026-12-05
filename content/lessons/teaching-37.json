@@ -1,0 +1,89 @@
+{
+  "format": 2,
+  "id": "teaching-37",
+  "topic": "teaching",
+  "lesson": 37,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi día de ayer, en orden",
+  "goal_es": "Vas a poder contar tu día de ayer en orden: a qué hora te levantaste, qué hiciste después, a quién viste y qué hiciste en la noche.",
+  "slots": [
+    {"id": "gotup", "type": "choice", "ask_es": "¿A qué hora te levantaste ayer? Elige la más cercana", "options": [
+      {"en": "six", "es": "las seis", "say": "siks"},
+      {"en": "six thirty", "es": "las seis y media", "say": "siks ZER-ti"},
+      {"en": "seven", "es": "las siete", "say": "SE-ven"},
+      {"en": "eight", "es": "las ocho", "say": "eit"},
+      {"en": "nine", "es": "las nueve", "say": "nain"},
+      {"en": "ten", "es": "las diez", "say": "ten"}
+    ]},
+    {"id": "took", "type": "choice", "ask_es": "Después de levantarte, ¿qué hiciste?", "options": [
+      {"en": "a shower", "es": "me duché", "say": "a SHAU-er"},
+      {"en": "the bus", "es": "tomé la micro", "say": "de bas"},
+      {"en": "the metro", "es": "tomé el metro", "say": "de ME-trou"},
+      {"en": "a walk", "es": "salí a caminar", "say": "a uok"},
+      {"en": "a break", "es": "me tomé un descanso", "say": "a breik"},
+      {"en": "my time", "es": "me lo tomé con calma", "say": "mai taim"}
+    ]},
+    {"id": "saw", "type": "choice", "ask_es": "Ayer, ¿a quién viste?", "options": [
+      {"en": "my students", "es": "vi a mis alumnos", "say": "mai STU-dents"},
+      {"en": "a friend", "es": "vi a un amigo o una amiga", "say": "a frend"},
+      {"en": "my family", "es": "vi a mi familia", "say": "mai FA-mi-li"},
+      {"en": "my coworkers", "es": "vi a mis colegas", "say": "mai KOU-uer-kers"},
+      {"en": "many people", "es": "vi a mucha gente", "say": "ME-ni PII-pol"},
+      {"en": "no one", "es": "no vi a nadie", "say": "nou uan"}
+    ]},
+    {"id": "nightdid", "type": "choice", "ask_es": "¿Qué hiciste anoche?", "options": [
+      {"en": "made dinner", "es": "hice la comida", "say": "meid DI-ner"},
+      {"en": "watched TV", "es": "vi tele", "say": "uacht ti-VII"},
+      {"en": "read a book", "es": "leí un libro", "say": "riid a buk"},
+      {"en": "graded tests", "es": "corregí pruebas", "say": "GREI-did tests"},
+      {"en": "called my family", "es": "llamé a mi familia", "say": "kold mai FA-mi-li"},
+      {"en": "rested", "es": "descansé", "say": "RES-tid"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What did you do yesterday?", "es": "¿Qué hiciste ayer?", "say": "uat did iu du IES-ter-dei", "reply": {"en": "I taught all day.", "es": "Hice clases todo el día.", "say": "ai tot ol dei"}},
+    {"id": "p2", "en": "Yesterday, I got up at {gotup}.", "es": "Ayer me levanté a {gotup}.", "say": "IES-ter-dei ai gat ap at {gotup}"},
+    {"id": "p3", "en": "Then I took {took}.", "es": "Después {took}.", "say": "den ai tuk {took}"},
+    {"id": "p4", "en": "After that, I saw {saw}.", "es": "Después de eso {saw}.", "say": "AF-ter dat ai so {saw}"},
+    {"id": "p5", "en": "Last night, I {nightdid}.", "es": "Anoche {nightdid}.", "say": "last nait ai {nightdid}"}
+  ],
+  "words": [
+    {"en": "got up", "es": "me levanté", "say": "gat ap", "note_es": "Got es el pasado de get."},
+    {"en": "took", "es": "tomé", "say": "tuk", "note_es": "Es el pasado de take."},
+    {"en": "After that", "es": "después de eso", "say": "AF-ter dat"},
+    {"en": "saw", "es": "vi", "say": "so", "note_es": "Es el pasado de see."}
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Get cambia a got",
+    "scene_es": "Cuentas a qué hora te levantaste ayer.",
+    "phrases": ["p2"],
+    "focus": ["got"],
+    "show": {"kind": "missing", "options": ["got", "get"]},
+    "text_es": "Hoy: «I get up». Ayer: «I got up», porque get cambia entera a got.",
+    "why_es": "Algunas acciones no suman -ed para el pasado: cambian enteras. Get pasa a got, take pasa a took, see pasa a saw. «I usually get up at six», pero «Yesterday, I got up at seven»."
+  },
+  "hunt": [
+    {"en": "got up", "es": "me levanté", "say": "gat ap"},
+    {"en": "saw", "es": "vi", "say": "so"},
+    {"en": "see you later", "es": "nos vemos", "say": "sii iu LEI-ter", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "got", "options": ["got", "took", "saw"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What time did you get up yesterday?", "es": "¿A qué hora te levantaste ayer?", "say": "uat taim did iu guet ap IES-ter-dei", "answer": "p2", "keywords": ["got"]},
+    {"id": "q2", "en": "What did you do then?", "es": "¿Qué hiciste después?", "say": "uat did iu du den", "answer": "p3", "keywords": ["took"]},
+    {"id": "q3", "en": "What did you do last night?", "es": "¿Qué hiciste anoche?", "say": "uat did iu du last nait", "answer": "p5", "keywords": ["last", "night"]}
+  ],
+  "review": [
+    {"lesson": "teaching-25", "phrase": "p1"},
+    {"lesson": "teaching-9", "phrase": "p1"}
+  ]
+}

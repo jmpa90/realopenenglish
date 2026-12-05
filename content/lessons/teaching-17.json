@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "teaching-17",
+  "topic": "teaching",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Horarios de clases",
+  "goal_es": "Vas a poder preguntar a qué hora es una clase y decir cuánto duran tus clases, cuál es tu día favorito y qué días tienes libres.",
+  "slots": [
+    {"id": "clen", "type": "choice", "ask_es": "¿Cuánto duran las clases que das o tomas?", "options": [
+      {"en": "thirty", "es": "treinta", "say": "ZER-ti"},
+      {"en": "forty", "es": "cuarenta", "say": "FOR-ti"},
+      {"en": "forty-five", "es": "cuarenta y cinco", "say": "FOR-ti-faiv"},
+      {"en": "sixty", "es": "sesenta", "say": "SIKS-ti"},
+      {"en": "ninety", "es": "noventa", "say": "NAIN-ti"}
+    ]},
+    {"id": "day", "type": "choice", "ask_es": "¿Cuál es tu día favorito de la semana?", "options": [
+      {"en": "Monday", "es": "el lunes", "say": "MAN-dei"},
+      {"en": "Tuesday", "es": "el martes", "say": "TUS-dei"},
+      {"en": "Wednesday", "es": "el miércoles", "say": "UENS-dei"},
+      {"en": "Thursday", "es": "el jueves", "say": "ZERS-dei"},
+      {"en": "Friday", "es": "el viernes", "say": "FRAI-dei"},
+      {"en": "Saturday", "es": "el sábado", "say": "SA-ter-dei"},
+      {"en": "Sunday", "es": "el domingo", "say": "SAN-dei"}
+    ]},
+    {"id": "free", "type": "choice", "ask_es": "¿Qué días tienes libres?", "options": [
+      {"en": "Saturdays", "es": "los sábados", "say": "SA-ter-deis"},
+      {"en": "Sundays", "es": "los domingos", "say": "SAN-deis"},
+      {"en": "Mondays", "es": "los lunes", "say": "MAN-deis"},
+      {"en": "Fridays", "es": "los viernes", "say": "FRAI-deis"},
+      {"en": "weekends", "es": "los fines de semana", "say": "UIIK-ends"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What time is your first class?", "es": "¿A qué hora es tu primera clase?", "say": "uat taim is ior ferst klas", "reply": {"en": "At eight thirty.", "es": "A las ocho y media.", "say": "at eit ZER-ti"}},
+    {"id": "p2", "en": "My classes are {clen} minutes long.", "es": "Mis clases duran {clen} minutos.", "say": "mai KLA-sis ar {clen} MI-nits long"},
+    {"id": "p3", "en": "My favorite day is {day}.", "es": "Mi día favorito es {day}.", "say": "mai FEI-vrit dei is {day}"},
+    {"id": "p4", "en": "I'm free on {free}.", "es": "Tengo libres {free}.", "say": "aim fri on {free}"},
+    {"id": "p5", "en": "How many hours do you teach a week?", "es": "¿Cuántas horas de clases haces a la semana?", "say": "jau ME-ni AU-ers du iu tiich a uiik", "reply": {"en": "About twenty.", "es": "Unas veinte.", "say": "a-BAUT TUEN-ti"}}
+  ],
+  "words": [
+    {"en": "minutes", "es": "minutos", "say": "MI-nits"},
+    {"en": "long", "es": "largo, larga; con minutes, cuánto dura", "say": "long"},
+    {"en": "favorite", "es": "favorito, favorita", "say": "FEI-vrit"},
+    {"en": "free", "es": "libre", "say": "fri"},
+    {"en": "on", "es": "el, los (antes de un día)", "say": "on"},
+    {"en": "hours", "es": "horas", "say": "AU-ers"}
+  ],
+  "tip": {
+    "id": "what-time",
+    "title_es": "La hora se pregunta con What time",
+    "scene_es": "Quieres saber a qué hora tiene clases otra persona.",
+    "phrases": ["p1"],
+    "focus": ["time"],
+    "show": {"kind": "missing", "options": ["time", "many"]},
+    "text_es": "Para preguntar la hora: «What time». Para contar horas: «How many hours».",
+    "why_es": "En español decimos «¿A qué hora…?». En inglés es What time, al principio: «What time is your first class?». Para preguntar cuántas horas, en cambio, es How many: «How many hours do you teach?»."
+  },
+  "hunt": [
+    {"en": "minutes", "es": "minutos", "say": "MI-nits"},
+    {"en": "hours", "es": "horas", "say": "AU-ers"},
+    {"en": "five more minutes", "es": "cinco minutos más", "say": "faiv mor MI-nits", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "minutes", "options": ["minutes", "favorite", "free"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How long are your classes?", "es": "¿Cuánto duran tus clases?", "say": "jau long ar ior KLA-sis", "answer": "p2", "keywords": ["minutes"]},
+    {"id": "q2", "en": "What's your favorite day?", "es": "¿Cuál es tu día favorito?", "say": "uats ior FEI-vrit dei", "answer": "p3", "keywords": ["favorite"]},
+    {"id": "q3", "en": "When are you free?", "es": "¿Cuándo tienes libre?", "say": "uen ar iu fri", "answer": "p4", "keywords": ["free"]}
+  ],
+  "review": [
+    {"lesson": "teaching-7", "phrase": "p2"},
+    {"lesson": "teaching-11", "phrase": "p1"}
+  ]
+}

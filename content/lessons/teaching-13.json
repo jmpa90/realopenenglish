@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "teaching-13",
+  "topic": "teaching",
+  "lesson": 13,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Y tú?",
+  "goal_es": "Vas a poder responder que sí o que no cuando te preguntan por tu trabajo, devolver la pregunta y reaccionar a lo que te cuentan.",
+  "slots": [
+    {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu trabajo hoy?", "options": [
+      {"en": "a teacher", "es": "[profesor/a]", "say": "a TII-cher"},
+      {"en": "a preschool teacher", "es": "[educador/a] de párvulos", "say": "a PRII-skul TII-cher"},
+      {"en": "a teaching assistant", "es": "asistente de aula", "say": "a TII-ching a-SIS-tant"},
+      {"en": "a professor", "es": "[profesor/a] [universitario/a]", "say": "a pro-FE-ser"},
+      {"en": "a tutor", "es": "[profesor/a] particular", "say": "a TU-ter"},
+      {"en": "a trainer", "es": "[relator/a] o [capacitador/a]", "say": "a TREI-ner"},
+      {"en": "a principal", "es": "[director/a] de colegio", "say": "a PRIN-si-pal"},
+      {"en": "a special-ed teacher", "es": "[educador/a] diferencial", "say": "a SPE-shal-ed TII-cher"}
+    ]},
+    {"id": "who", "type": "choice", "ask_es": "¿A quién le enseñas?", "options": [
+      {"en": "little kids", "es": "niños pequeños", "say": "LI-tol kids"},
+      {"en": "kids", "es": "niños", "say": "kids"},
+      {"en": "teenagers", "es": "adolescentes", "say": "TIIN-ei-yers"},
+      {"en": "adults", "es": "adultos", "say": "a-DALTS"},
+      {"en": "college students", "es": "universitarios", "say": "KA-lech STU-dents"}
+    ]},
+    {"id": "off", "type": "choice", "ask_es": "¿Cuándo no trabajas?", "options": [
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "on Fridays", "es": "los viernes", "say": "on FRAI-deis"},
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "in the summer", "es": "en el verano", "say": "in de SA-mer"},
+      {"en": "in February", "es": "en febrero", "say": "in FE-bru-e-ri"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Yes, I do. I'm {role}.", "es": "Sí. Soy {role}.", "say": "ies ai du aim {role}"},
+    {"id": "p2", "en": "And you? What do you do?", "es": "¿Y tú? ¿A qué te dedicas?", "say": "and iu uat du iu du", "reply": {"en": "I'm a nurse.", "es": "Soy enfermera.", "say": "aim a ners"}},
+    {"id": "p3", "en": "I teach {who}. I like them.", "es": "Les enseño a {who}. Me caen muy bien.", "say": "ai tiich {who} ai laik dem"},
+    {"id": "p4", "en": "No, I don't. I don't work {off}.", "es": "No. No trabajo {off}.", "say": "nou ai dount ai dount uerk {off}"},
+    {"id": "p5", "en": "Really? That's nice.", "es": "¿En serio? Qué bueno.", "say": "RII-li dats nais"}
+  ],
+  "words": [
+    {"en": "Yes, I do", "es": "sí", "say": "ies ai du", "note_es": "Se repite el do de la pregunta. No basta con yes."},
+    {"en": "No", "es": "no", "say": "nou"},
+    {"en": "them", "es": "los, las (a ellos, a ellas)", "say": "dem"},
+    {"en": "That's nice", "es": "qué bueno, qué lindo", "say": "dats nais"}
+  ],
+  "tip": {
+    "id": "short-answers",
+    "title_es": "Para decir que sí, se repite el do",
+    "scene_es": "Te preguntan si te gusta enseñar.",
+    "phrases": ["p1"],
+    "focus": ["do"],
+    "show": {"kind": "missing", "options": ["do", "teach"]},
+    "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».",
+    "why_es": "En inglés la pregunta empieza con Do: «Do you like teaching?». Para responder no basta con yes: se repite el do, «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?»."
+  },
+  "hunt": [
+    {"en": "them", "es": "los, las", "say": "dem"},
+    {"en": "that's nice", "es": "qué bueno", "say": "dats nais"},
+    {"en": "how about you", "es": "¿y tú?", "say": "jau a-BAUT iu", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "them", "options": ["them", "really", "nice"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you like teaching?", "es": "¿Te gusta enseñar?", "say": "du iu laik TII-ching", "answer": "p1", "keywords": ["yes"]},
+    {"id": "q2", "en": "Do you like your students?", "es": "¿Te caen bien tus alumnos?", "say": "du iu laik ior STU-dents", "answer": "p3", "keywords": ["them"]},
+    {"id": "q3", "en": "Do you work {off}?", "es": "¿Trabajas {off}?", "say": "du iu uerk {off}", "answer": "p4", "keywords": ["don't"]}
+  ],
+  "review": [
+    {"lesson": "teaching-1", "phrase": "p1"},
+    {"lesson": "teaching-4", "phrase": "p1"}
+  ]
+}

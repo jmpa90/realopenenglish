@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "id": "teaching-43",
+  "topic": "teaching",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que pienso",
+  "goal_es": "Vas a poder preguntar una opinión y dar la tuya: cómo son los niños de hoy, qué les falta a los colegios, y decir «no creo» o «puede ser».",
+  "slots": [
+    {"id": "kidsare", "type": "choice", "ask_es": "¿Cómo crees que son los niños de hoy?", "options": [
+      {"en": "very smart", "es": "muy inteligentes", "say": "VE-ri smart"},
+      {"en": "very curious", "es": "muy curiosos", "say": "VE-ri KIU-ri-as"},
+      {"en": "different", "es": "distintos", "say": "DI-frent"},
+      {"en": "great", "es": "muy buenos", "say": "greit"},
+      {"en": "very fast", "es": "muy rápidos", "say": "VE-ri fast"},
+      {"en": "very kind", "es": "muy amables", "say": "VE-ri kaind"}
+    ]},
+    {"id": "needmore", "type": "choice", "ask_es": "¿Qué crees que les falta más a los colegios?", "options": [
+      {"en": "teachers", "es": "profesores", "say": "TII-chers"},
+      {"en": "time", "es": "tiempo", "say": "taim"},
+      {"en": "books", "es": "libros", "say": "buks"},
+      {"en": "money", "es": "plata", "say": "MA-ni"},
+      {"en": "music", "es": "música", "say": "MIU-sik"},
+      {"en": "art", "es": "arte", "say": "art"},
+      {"en": "space", "es": "espacio", "say": "speis"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What do you think?", "es": "¿Qué piensas tú?", "say": "uat du iu zink", "reply": {"en": "I think it's a good idea.", "es": "Creo que es una buena idea.", "say": "ai zink its a gud ai-DII-a"}},
+    {"id": "p2", "en": "I think kids today are {kidsare}.", "es": "Creo que los niños de hoy son {kidsare}.", "say": "ai zink kids tu-DEI ar {kidsare}"},
+    {"id": "p3", "en": "I think schools need more {needmore}.", "es": "Creo que los colegios necesitan más {needmore}.", "say": "ai zink skuls niid mor {needmore}"},
+    {"id": "p4", "en": "I don't think so. It's not an easy job.", "es": "No creo. No es un trabajo fácil.", "say": "ai dount zink sou its nat an II-si yab"},
+    {"id": "p5", "en": "Maybe. I'm not sure.", "es": "Puede ser. No estoy [seguro/a].", "say": "MEI-bi aim nat shur"}
+  ],
+  "words": [
+    {"en": "kids", "es": "niños, niñas", "say": "kids"},
+    {"en": "schools", "es": "colegios", "say": "skuls"},
+    {"en": "more", "es": "más", "say": "mor"},
+    {"en": "not", "es": "no", "say": "nat"},
+    {"en": "easy", "es": "fácil", "say": "II-si"},
+    {"en": "Maybe", "es": "puede ser, quizás", "say": "MEI-bi"},
+    {"en": "sure", "es": "seguro, segura", "say": "shur"}
+  ],
+  "tip": {
+    "id": "i-think",
+    "title_es": "«Creo que» es I think",
+    "scene_es": "Cuentas qué piensas de los niños de hoy.",
+    "phrases": ["p2"],
+    "focus": ["I think"],
+    "show": {"kind": "match", "chunks": [{"es": "Creo que", "en": "I think"}, {"es": "los niños de hoy", "en": "kids today"}, {"es": "son {kidsare}", "en": "are {kidsare}"}]},
+    "text_es": "«Creo que» es «I think». En inglés no hace falta el «que».",
+    "why_es": "En español decimos «creo que los niños de hoy son muy inteligentes». En inglés basta I think, sin el «que»: «I think kids today are very smart». Para decir que no: «I don't think so», «no creo»."
+  },
+  "listen": {
+    "title_es": "Dos profesores después de clases",
+    "lines": [
+      {"who": "a", "en": "How do you feel today?", "es": "¿Cómo te sientes hoy?", "say": "jau du iu fiil tu-DEI"},
+      {"who": "b", "en": "I'm tired. It was a long day.", "es": "Qué cansancio. Fue un día largo.", "say": "aim TAI-erd it uas a long dei"},
+      {"who": "a", "en": "I think we need more time.", "es": "Creo que necesitamos más tiempo.", "say": "ai zink ui niid mor taim"},
+      {"who": "b", "en": "Me too. And more teachers.", "es": "Yo también. Y más profesores.", "say": "mi tu and mor TII-chers"}
+    ],
+    "about_es": ["De cómo se sienten después de clases", "De un viaje a la playa", "De una receta de cocina"],
+    "gloss": [
+      {"en": "too", "es": "también", "say": "tu"},
+      {"en": "tired", "es": "cansado, cansada", "say": "TAI-erd"}
+    ]
+  },
+  "hunt": [
+    {"en": "maybe", "es": "puede ser, quizás", "say": "MEI-bi"},
+    {"en": "more", "es": "más", "say": "mor"},
+    {"en": "good point", "es": "buen punto", "say": "gud point", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "choose_meaning", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "not", "options": ["not", "more", "sure"]},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you think of kids today?", "es": "¿Qué piensas de los niños de hoy?", "say": "uat du iu zink ov kids tu-DEI", "answer": "p2", "keywords": ["think"]},
+    {"id": "q2", "en": "What do schools need?", "es": "¿Qué necesitan los colegios?", "say": "uat du skuls niid", "answer": "p3", "keywords": ["need"]},
+    {"id": "q3", "en": "Is teaching easy?", "es": "¿Enseñar es fácil?", "say": "is TII-ching II-si", "answer": "p4", "keywords": ["think"]}
+  ],
+  "review": [
+    {"lesson": "teaching-41", "phrase": "p2"},
+    {"lesson": "teaching-33", "phrase": "p2"}
+  ]
+}

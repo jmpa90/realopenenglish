@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "id": "teaching-8",
+  "topic": "teaching",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo estuvo mi día",
+  "goal_es": "Vas a poder contar dónde estuviste ayer, cómo fue tu día, cómo estuvo tu última clase y cómo quedaste después.",
+  "slots": [
+    {"id": "wasy", "type": "choice", "ask_es": "¿Dónde estuviste ayer?", "options": [
+      {"en": "at school", "es": "en el colegio", "say": "at skul"},
+      {"en": "at home", "es": "en la casa", "say": "at joum"},
+      {"en": "in class", "es": "en clases", "say": "in klas"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
+      {"en": "with friends", "es": "con amigos", "say": "uiz frends"}
+    ]},
+    {"id": "daywas", "type": "choice", "ask_es": "¿Cómo fue tu día ayer?", "options": [
+      {"en": "long", "es": "un día largo", "say": "long"},
+      {"en": "busy", "es": "un día de mucho trabajo", "say": "BI-si"},
+      {"en": "quiet", "es": "un día tranquilo", "say": "KUAI-et"},
+      {"en": "good", "es": "un buen día", "say": "gud"},
+      {"en": "hard", "es": "un día difícil", "say": "jard"},
+      {"en": "normal", "es": "un día normal", "say": "NOR-mal"}
+    ]},
+    {"id": "lastc", "type": "choice", "ask_es": "¿Cómo estuvo la última clase que diste o tomaste?", "options": [
+      {"en": "great", "es": "muy buena", "say": "greit"},
+      {"en": "good", "es": "buena", "say": "gud"},
+      {"en": "fun", "es": "entretenida", "say": "fan"},
+      {"en": "long", "es": "larga", "say": "long"},
+      {"en": "short", "es": "corta", "say": "short"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "quiet", "es": "tranquila", "say": "KUAI-et"}
+    ]},
+    {"id": "feltw", "type": "choice", "ask_es": "¿Cómo quedaste después de esa clase?", "options": [
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"},
+      {"en": "happy", "es": "[contento/a]", "say": "JA-pi"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "hungry", "es": "con hambre", "say": "JAN-gri"},
+      {"en": "fine", "es": "bien", "say": "fain"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I was {wasy} yesterday.", "es": "Ayer estuve {wasy}.", "say": "ai uas {wasy} IES-ter-dei"},
+    {"id": "p2", "en": "It was a {daywas} day.", "es": "Fue {daywas}.", "say": "it uas a {daywas} dei"},
+    {"id": "p3", "en": "My last class was {lastc}.", "es": "Mi última clase estuvo {lastc}.", "say": "mai last klas uas {lastc}"},
+    {"id": "p4", "en": "How was your day?", "es": "¿Cómo estuvo tu día?", "say": "jau uas ior dei"},
+    {"id": "p5", "en": "I was {feltw} after class.", "es": "Después de la clase estaba {feltw}.", "say": "ai uas {feltw} AF-ter klas"}
+  ],
+  "words": [
+    {"en": "I was", "es": "estuve, estaba, fui", "say": "ai uas"},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "It was", "es": "fue, estuvo", "say": "it uas"},
+    {"en": "day", "es": "día", "say": "dei"},
+    {"en": "last", "es": "último, última", "say": "last"},
+    {"en": "your", "es": "tu, tus", "say": "ior"},
+    {"en": "after", "es": "después de", "say": "AF-ter"}
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Was: así se cuenta cómo estuvo",
+    "scene_es": "Cuentas cómo fue tu día de ayer.",
+    "phrases": ["p2"],
+    "focus": ["was"],
+    "show": {"kind": "missing", "options": ["was", "is"]},
+    "text_es": "Para contar lo que ya pasó, «is» y «am» cambian a «was».",
+    "why_es": "Para hablar de algo que ya pasó, is cambia a was: «It is a long day» pasa a «It was a long day». Para hablar de ti también es was: «I was at school». En español hay varias formas (fue, estuvo, era, estaba); en inglés basta con was."
+  },
+  "hunt": [
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "last", "es": "último, última", "say": "last"},
+    {"en": "how was school", "es": "¿cómo te fue en el colegio?", "say": "jau uas skul", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "was", "options": ["was", "after", "last"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where were you yesterday?", "es": "¿Dónde estuviste ayer?", "say": "uer uer iu IES-ter-dei", "answer": "p1", "keywords": ["was"]},
+    {"id": "q2", "en": "How was your day yesterday?", "es": "¿Cómo estuvo tu día ayer?", "say": "jau uas ior dei IES-ter-dei", "answer": "p2", "keywords": ["was"]},
+    {"id": "q3", "en": "How was your last class?", "es": "¿Cómo estuvo tu última clase?", "say": "jau uas ior last klas", "answer": "p3", "keywords": ["class"]}
+  ],
+  "review": [
+    {"lesson": "teaching-7", "phrase": "p1"},
+    {"lesson": "teaching-5", "phrase": "p1"},
+    {"lesson": "teaching-4", "phrase": "p2"}
+  ]
+}

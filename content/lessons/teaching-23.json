@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "teaching-23",
+  "topic": "teaching",
+  "lesson": 23,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La vida de esa persona",
+  "goal_es": "Vas a poder contar dónde vive esa persona, qué tiene, cuándo no hace clases y de qué hablan siempre ustedes.",
+  "slots": [
+    {"id": "mate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien que enseña y con quien hablas mucho?", "placeholder_es": "Solo su nombre, por ejemplo: Carmen", "max": 15},
+    {"id": "mlives", "type": "choice", "ask_es": "¿Dónde vive esa persona?", "options": [
+      {"en": "near me", "es": "cerca de mí", "say": "nir mi"},
+      {"en": "far away", "es": "lejos", "say": "far a-UEI"},
+      {"en": "in my city", "es": "en mi ciudad", "say": "in mai SI-ti"},
+      {"en": "in another city", "es": "en otra ciudad", "say": "in a-NA-der SI-ti"},
+      {"en": "in my neighborhood", "es": "en mi barrio", "say": "in mai NEI-ber-jud"}
+    ]},
+    {"id": "mhas", "type": "choice", "ask_es": "¿Qué tiene esa persona?", "options": [
+      {"en": "many students", "es": "muchos alumnos", "say": "ME-ni STU-dents"},
+      {"en": "a big class", "es": "un curso grande", "say": "a big klas"},
+      {"en": "a small class", "es": "un curso chico", "say": "a smol klas"},
+      {"en": "two jobs", "es": "dos trabajos", "say": "tu yabs"},
+      {"en": "great ideas", "es": "muy buenas ideas", "say": "greit ai-DII-as"},
+      {"en": "a new job", "es": "un trabajo nuevo", "say": "a nu yab"}
+    ]},
+    {"id": "mday", "type": "choice", "ask_es": "¿Cuándo no hace clases esa persona?", "options": [
+      {"en": "on Fridays", "es": "los viernes", "say": "on FRAI-deis"},
+      {"en": "on Saturdays", "es": "los sábados", "say": "on SA-ter-deis"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "in the summer", "es": "en el verano", "say": "in de SA-mer"},
+      {"en": "in February", "es": "en febrero", "say": "in FE-bru-e-ri"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{mate} lives {mlives}.", "es": "{mate} vive {mlives}.", "say": "{mate} livs {mlives}"},
+    {"id": "p2", "en": "{he} has {mhas}.", "es": "Tiene {mhas}.", "say": "{he} jas {mhas}"},
+    {"id": "p3", "en": "{he} doesn't teach {mday}.", "es": "No hace clases {mday}.", "say": "{he} DA-sent tiich {mday}"},
+    {"id": "p4", "en": "Do you have a big class?", "es": "¿Tienes un curso grande?", "say": "du iu jav a big klas", "reply": {"en": "Yes, I do. Thirty students.", "es": "Sí. Treinta alumnos.", "say": "ies ai du ZER-ti STU-dents"}},
+    {"id": "p5", "en": "We always talk about teaching.", "es": "Siempre hablamos de enseñar.", "say": "ui OL-ueis tok a-BAUT TII-ching"}
+  ],
+  "words": [
+    {"en": "lives", "es": "vive", "say": "livs"},
+    {"en": "has", "es": "tiene (otra persona)", "say": "jas"},
+    {"en": "big", "es": "grande", "say": "big"},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "about", "es": "de, sobre", "say": "a-BAUT"}
+  ],
+  "tip": {
+    "id": "has",
+    "title_es": "Yo: have. Otra persona: has",
+    "scene_es": "Cuentas qué tiene esa persona.",
+    "phrases": ["p2"],
+    "focus": ["has"],
+    "show": {"kind": "missing", "options": ["has", "have"]},
+    "text_es": "Tú: «I have». Otra persona: «has».",
+    "why_es": "Have es de las pocas acciones que no suman solo una s: para otra persona cambia a has. «I have many students», «She has many students»."
+  },
+  "hunt": [
+    {"en": "lives", "es": "vive", "say": "livs"},
+    {"en": "has", "es": "tiene", "say": "jas"},
+    {"en": "my best friend", "es": "mi mejor amigo o amiga", "say": "mai best frend", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "has", "options": ["has", "lives", "big"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where does {mate} live?", "es": "¿Dónde vive {mate}?", "say": "uer das {mate} liv", "answer": "p1", "keywords": ["lives"]},
+    {"id": "q2", "en": "Does {mate} teach every day?", "es": "¿{mate} hace clases todos los días?", "say": "das {mate} tiich EV-ri dei", "answer": "p3", "keywords": ["doesn't"]},
+    {"id": "q3", "en": "What do you talk about?", "es": "¿De qué hablan?", "say": "uat du iu tok a-BAUT", "answer": "p5", "keywords": ["teaching"]}
+  ],
+  "review": [
+    {"lesson": "teaching-21", "phrase": "p1"},
+    {"lesson": "teaching-5", "phrase": "p2"}
+  ]
+}

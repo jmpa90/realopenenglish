@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "id": "teaching-27",
+  "topic": "teaching",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi semana",
+  "goal_es": "Vas a poder contar qué haces todos los días, después de clases y a veces en la noche, cuándo tomas desayuno, y preguntar cada cuánto.",
+  "slots": [
+    {"id": "daily", "type": "choice", "ask_es": "¿Qué haces todos los días?", "options": [
+      {"en": "teach", "es": "hago clases", "say": "tiich"},
+      {"en": "study English", "es": "estudio inglés", "say": "STA-di IN-glish"},
+      {"en": "read", "es": "leo", "say": "riid"},
+      {"en": "walk", "es": "camino", "say": "uok"},
+      {"en": "cook", "es": "cocino", "say": "kuk"},
+      {"en": "call my family", "es": "llamo a mi familia", "say": "kol mai FA-mi-li"},
+      {"en": "drink tea", "es": "tomo té", "say": "drink tii"}
+    ]},
+    {"id": "afterc", "type": "choice", "ask_es": "Después de una clase, ¿qué haces normalmente?", "options": [
+      {"en": "rest", "es": "descanso", "say": "rest"},
+      {"en": "go home", "es": "me voy a la casa", "say": "gou joum"},
+      {"en": "have tea", "es": "tomo once", "say": "jav tii"},
+      {"en": "plan my classes", "es": "preparo mis clases", "say": "plan mai KLA-sis"},
+      {"en": "cook", "es": "cocino", "say": "kuk"},
+      {"en": "see my family", "es": "veo a mi familia", "say": "sii mai FA-mi-li"}
+    ]},
+    {"id": "bfast", "type": "choice", "ask_es": "¿A qué hora o dónde tomas desayuno?", "options": [
+      {"en": "at six", "es": "a las seis", "say": "at siks"},
+      {"en": "at seven", "es": "a las siete", "say": "at SE-ven"},
+      {"en": "at eight", "es": "a las ocho", "say": "at eit"},
+      {"en": "at nine", "es": "a las nueve", "say": "at nain"},
+      {"en": "at home", "es": "en la casa", "say": "at joum"},
+      {"en": "at school", "es": "en el colegio", "say": "at skul"}
+    ]},
+    {"id": "some", "type": "choice", "ask_es": "¿Qué haces a veces en la noche?", "options": [
+      {"en": "plan my classes", "es": "preparo mis clases", "say": "plan mai KLA-sis"},
+      {"en": "grade tests", "es": "corrijo pruebas", "say": "greid tests"},
+      {"en": "read", "es": "leo", "say": "riid"},
+      {"en": "study", "es": "estudio", "say": "STA-di"},
+      {"en": "watch TV", "es": "veo tele", "say": "uach ti-VII"},
+      {"en": "work", "es": "trabajo", "say": "uerk"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Every day, I {daily}.", "es": "Todos los días {daily}.", "say": "EV-ri dei ai {daily}"},
+    {"id": "p2", "en": "After class, I usually {afterc}.", "es": "Después de clases normalmente {afterc}.", "say": "AF-ter klas ai IU-yu-a-li {afterc}"},
+    {"id": "p3", "en": "I have breakfast {bfast}.", "es": "Tomo desayuno {bfast}.", "say": "ai jav BREK-fast {bfast}"},
+    {"id": "p4", "en": "How often do you have meetings?", "es": "¿Cada cuánto tienes reuniones?", "say": "jau O-fen du iu jav MII-tings", "reply": {"en": "Once a week.", "es": "Una vez a la semana.", "say": "uans a uiik"}},
+    {"id": "p5", "en": "Sometimes I {some} at night.", "es": "A veces {some} en la noche.", "say": "SAM-taims ai {some} at nait"}
+  ],
+  "words": [
+    {"en": "Every day", "es": "todos los días", "say": "EV-ri dei"},
+    {"en": "breakfast", "es": "desayuno", "say": "BREK-fast"},
+    {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
+    {"en": "meetings", "es": "reuniones", "say": "MII-tings"},
+    {"en": "night", "es": "noche", "say": "nait"}
+  ],
+  "tip": {
+    "id": "have-breakfast",
+    "title_es": "«Tomo desayuno» es I have breakfast",
+    "scene_es": "Cuentas cuándo o dónde tomas desayuno.",
+    "phrases": ["p3"],
+    "focus": ["I have"],
+    "show": {"kind": "match", "chunks": [{"es": "Tomo", "en": "I have"}, {"es": "desayuno", "en": "breakfast"}, {"es": "{bfast}", "en": "{bfast}"}]},
+    "text_es": "Con las comidas se usa «have»: «I have breakfast». No se dice «take».",
+    "why_es": "En español decimos «tomo desayuno». En inglés las comidas van con have, la misma palabra de «tengo»: «I have breakfast at seven», «I have tea at home»."
+  },
+  "hunt": [
+    {"en": "breakfast", "es": "desayuno", "say": "BREK-fast"},
+    {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+    {"en": "every morning", "es": "todas las mañanas", "say": "EV-ri MOR-ning", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "breakfast", "options": ["breakfast", "often", "every"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do every day?", "es": "¿Qué haces todos los días?", "say": "uat du iu du EV-ri dei", "answer": "p1", "keywords": ["every"]},
+    {"id": "q2", "en": "What do you do after class?", "es": "¿Qué haces después de clases?", "say": "uat du iu du AF-ter klas", "answer": "p2", "keywords": ["after"]},
+    {"id": "q3", "en": "Do you have breakfast at home?", "es": "¿Tomas desayuno en la casa?", "say": "du iu jav BREK-fast at joum", "answer": "p3", "keywords": ["breakfast"]}
+  ],
+  "review": [
+    {"lesson": "teaching-25", "phrase": "p1"},
+    {"lesson": "teaching-8", "phrase": "p3"}
+  ]
+}

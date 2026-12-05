@@ -125,7 +125,7 @@
       "broad": ["kinesiolog*", "kine", "dentista*", "odontolog*", "matron*", "nutricionista*", "nutricion", "psicolog*", "fonoaudiolog*", "terapeuta*", "terapia ocupacional", "farmaceutic*"]
     },
     {
-      "id": "teaching", "kind": "job", "name_es": "Educación", "emoji": "🍎", "sessions": 3,
+      "id": "teaching", "kind": "job", "name_es": "Educación", "emoji": "🍎", "sessions": 12,
       "search_en": ["classroom English", "a day in the life of a teacher"],
       "keywords": ["profesor*", "profe", "profes", "docente*", "docencia", "maestra", "educador*", "parvulari*", "colegio*", "liceo", "escuela*", "jardin infantil", "sala cuna", "alumno*", "alumna*", "hago clases", "dar clases", "doy clases", "clases particulares", "pedagog*", "asistente de aula", "asistente de la educacion", "inspector*", "academic*", "tutor*", "capacita*", "relator*", "psicopedagog*", "educacion diferencial", "ensen*"]
     },

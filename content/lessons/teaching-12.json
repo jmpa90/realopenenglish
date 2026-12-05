@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "teaching-12",
+  "topic": "teaching",
+  "lesson": 12,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Mis clases, antes y después",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 7 a 11 y a contar tu semana en un minuto.",
+  "review": [
+    {"lesson": "teaching-7", "phrase": "p1"},
+    {"lesson": "teaching-8", "phrase": "p1"},
+    {"lesson": "teaching-9", "phrase": "p1"},
+    {"lesson": "teaching-10", "phrase": "p2"},
+    {"lesson": "teaching-11", "phrase": "p1"},
+    {"lesson": "teaching-7", "phrase": "p2"},
+    {"lesson": "teaching-8", "phrase": "p2"},
+    {"lesson": "teaching-9", "phrase": "p2"},
+    {"lesson": "teaching-10", "phrase": "p3"},
+    {"lesson": "teaching-11", "phrase": "p2"},
+    {"lesson": "teaching-7", "phrase": "p3"},
+    {"lesson": "teaching-11", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"lesson": "teaching-7", "question": "q1"},
+    {"lesson": "teaching-8", "question": "q1"},
+    {"lesson": "teaching-9", "question": "q1"},
+    {"lesson": "teaching-10", "question": "q1"},
+    {"lesson": "teaching-11", "question": "q1"}
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "format": 2,
+  "id": "teaching-19",
+  "topic": "teaching",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Edades, meses y precios",
+  "goal_es": "Vas a poder preguntar la edad y un precio, y decir qué edad tienen tus alumnos, en qué mes tienes más que hacer y qué haces los domingos.",
+  "slots": [
+    {"id": "sage", "type": "choice", "ask_es": "¿Qué edad tienen tus alumnos, la mayoría?", "options": [
+      {"en": "under five", "es": "menores de cinco años", "say": "AN-der faiv"},
+      {"en": "about eight", "es": "de unos ocho años", "say": "a-BAUT eit"},
+      {"en": "about twelve", "es": "de unos doce años", "say": "a-BAUT tuelv"},
+      {"en": "about fifteen", "es": "de unos quince años", "say": "a-BAUT fif-TIIN"},
+      {"en": "over eighteen", "es": "mayores de dieciocho", "say": "OU-ver ei-TIIN"},
+      {"en": "adults", "es": "adultos", "say": "a-DALTS"},
+      {"en": "of all ages", "es": "de todas las edades", "say": "ov ol EI-yes"}
+    ]},
+    {"id": "month", "type": "choice", "ask_es": "¿En qué mes tienes más que hacer?", "options": [
+      {"en": "March", "es": "marzo", "say": "march"},
+      {"en": "April", "es": "abril", "say": "EI-pril"},
+      {"en": "June", "es": "junio", "say": "yun"},
+      {"en": "July", "es": "julio", "say": "yu-LAI"},
+      {"en": "September", "es": "septiembre", "say": "sep-TEM-ber"},
+      {"en": "October", "es": "octubre", "say": "ak-TOU-ber"},
+      {"en": "November", "es": "noviembre", "say": "nou-VEM-ber"},
+      {"en": "December", "es": "diciembre", "say": "di-SEM-ber"}
+    ]},
+    {"id": "sunday", "type": "choice", "ask_es": "¿Qué haces los domingos?", "options": [
+      {"en": "rest", "es": "descanso", "say": "rest"},
+      {"en": "plan my classes", "es": "preparo mis clases", "say": "plan mai KLA-sis"},
+      {"en": "see my family", "es": "veo a mi familia", "say": "sii mai FA-mi-li"},
+      {"en": "go out", "es": "salgo", "say": "gou aut"},
+      {"en": "cook", "es": "cocino", "say": "kuk"},
+      {"en": "read", "es": "leo", "say": "riid"},
+      {"en": "go to church", "es": "voy a misa", "say": "gou tu cherch"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "How old are you?", "es": "¿Cuántos años tienes?", "say": "jau ould ar iu", "reply": {"en": "I'm seven.", "es": "Tengo siete.", "say": "aim SE-ven"}},
+    {"id": "p2", "en": "My students are {sage}.", "es": "Mis alumnos son {sage}.", "say": "mai STU-dents ar {sage}"},
+    {"id": "p3", "en": "In {month}, I'm very busy.", "es": "En {month} tengo mucho que hacer.", "say": "in {month} aim VE-ri BI-si"},
+    {"id": "p4", "en": "How much is the book?", "es": "¿Cuánto cuesta el libro?", "say": "jau mach is de buk", "reply": {"en": "It's ten thousand.", "es": "Diez mil.", "say": "its ten ZAU-sand"}},
+    {"id": "p5", "en": "On Sundays, I {sunday}.", "es": "Los domingos {sunday}.", "say": "on SAN-deis ai {sunday}"}
+  ],
+  "words": [
+    {"en": "How old", "es": "qué edad, cuántos años", "say": "jau ould"},
+    {"en": "busy", "es": "con mucho que hacer, ocupado", "say": "BI-si"},
+    {"en": "How much", "es": "cuánto (precio)", "say": "jau mach"},
+    {"en": "the book", "es": "el libro", "say": "de buk"},
+    {"en": "On Sundays", "es": "los domingos", "say": "on SAN-deis"}
+  ],
+  "tip": {
+    "id": "months-in",
+    "title_es": "In con el mes, on con el día",
+    "scene_es": "Cuentas en qué mes tienes más que hacer.",
+    "phrases": ["p3"],
+    "focus": ["In"],
+    "show": {"kind": "missing", "options": ["In", "On"]},
+    "text_es": "Con el mes va «in»: «In March». Con el día va «on»: «On Sundays».",
+    "why_es": "En español decimos «en marzo» y «los domingos». En inglés el mes lleva in, «in March», y el día lleva on, «on Sundays», «on Monday»."
+  },
+  "hunt": [
+    {"en": "busy", "es": "con mucho que hacer", "say": "BI-si"},
+    {"en": "book", "es": "libro", "say": "buk"},
+    {"en": "happy birthday", "es": "feliz cumpleaños", "say": "JA-pi BERZ-dei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "choose_meaning", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "much", "options": ["much", "busy", "very"]},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How old are your students?", "es": "¿Qué edad tienen tus alumnos?", "say": "jau ould ar ior STU-dents", "answer": "p2", "keywords": ["students"]},
+    {"id": "q2", "en": "When are you very busy?", "es": "¿Cuándo tienes mucho que hacer?", "say": "uen ar iu VE-ri BI-si", "answer": "p3", "keywords": ["busy"]},
+    {"id": "q3", "en": "What do you do on Sundays?", "es": "¿Qué haces los domingos?", "say": "uat du iu du on SAN-deis", "answer": "p5", "keywords": ["sundays"]}
+  ],
+  "review": [
+    {"lesson": "teaching-17", "phrase": "p2"},
+    {"lesson": "teaching-8", "phrase": "p1"}
+  ]
+}

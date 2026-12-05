@@ -1,0 +1,96 @@
+{
+  "format": 2,
+  "id": "teaching-39",
+  "topic": "teaching",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien que me enseñó",
+  "goal_es": "Vas a poder contar qué te dio y qué te enseñó esa persona, hace cuánto se conocieron, y escuchar a dos profesores después de clases.",
+  "slots": [
+    {"id": "mate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien que enseña y con quien hablas mucho?", "placeholder_es": "Solo su nombre, por ejemplo: Carmen", "max": 15},
+    {"id": "gave", "type": "choice", "ask_es": "¿Qué te dio esa persona alguna vez?", "options": [
+      {"en": "a good idea", "es": "una buena idea", "say": "a gud ai-DII-a"},
+      {"en": "a book", "es": "un libro", "say": "a buk"},
+      {"en": "a coffee", "es": "un café", "say": "a KO-fi"},
+      {"en": "a hand", "es": "una mano", "say": "a jand"},
+      {"en": "good advice", "es": "un buen consejo", "say": "gud ad-VAIS"},
+      {"en": "a hug", "es": "un abrazo", "say": "a jag"}
+    ]},
+    {"id": "taughtme", "type": "choice", "ask_es": "¿Qué te enseñó esa persona?", "options": [
+      {"en": "a lot", "es": "mucho", "say": "a lat"},
+      {"en": "a song", "es": "una canción", "say": "a song"},
+      {"en": "a game", "es": "un juego", "say": "a gueim"},
+      {"en": "a new idea", "es": "una idea nueva", "say": "a nu ai-DII-a"},
+      {"en": "to be patient", "es": "a tener paciencia", "say": "tu bi PEI-shent"},
+      {"en": "to listen", "es": "a escuchar", "say": "tu LI-sen"}
+    ]},
+    {"id": "metago", "type": "choice", "ask_es": "¿Hace cuánto se conocieron?", "options": [
+      {"en": "many years", "es": "muchos años", "say": "ME-ni yirs"},
+      {"en": "ten years", "es": "diez años", "say": "ten yirs"},
+      {"en": "five years", "es": "cinco años", "say": "faiv yirs"},
+      {"en": "two years", "es": "dos años", "say": "tu yirs"},
+      {"en": "a year", "es": "un año", "say": "a yir"},
+      {"en": "a few months", "es": "unos meses", "say": "a fiu manz"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{mate} gave me {gave}.", "es": "{mate} me dio {gave}.", "say": "{mate} gueiv mi {gave}"},
+    {"id": "p2", "en": "{he} taught me {taughtme}.", "es": "Me enseñó {taughtme}.", "say": "{he} tot mi {taughtme}"},
+    {"id": "p3", "en": "We met {metago} ago.", "es": "Nos conocimos hace {metago}.", "say": "ui met {metago} a-GOU"},
+    {"id": "p4", "en": "Did you have a good class?", "es": "¿Te fue bien en la clase?", "say": "did iu jav a gud klas", "reply": {"en": "Yes, it was fun.", "es": "Sí, estuvo entretenida.", "say": "ies it uas fan"}},
+    {"id": "p5", "en": "After that, I said thank you.", "es": "Después de eso le di las gracias.", "say": "AF-ter dat ai sed zank iu"}
+  ],
+  "words": [
+    {"en": "gave", "es": "dio, di", "say": "gueiv", "note_es": "Es el pasado de give."},
+    {"en": "met", "es": "conocí, nos conocimos", "say": "met", "note_es": "Es el pasado de meet."},
+    {"en": "ago", "es": "hace (tiempo)", "say": "a-GOU", "note_es": "Va al final: ten years ago, «hace diez años»."},
+    {"en": "said", "es": "dije, dijo", "say": "sed", "note_es": "Es el pasado de say."}
+  ],
+  "tip": {
+    "id": "people-past",
+    "title_es": "En pasado, otra persona no lleva s",
+    "scene_es": "Cuentas qué te dio esa persona.",
+    "phrases": ["p1"],
+    "focus": ["gave"],
+    "show": {"kind": "missing", "options": ["gave", "gives"]},
+    "text_es": "En pasado no hay s para otra persona: «She gave», igual que «I gave».",
+    "why_es": "En presente, otra persona lleva s: «She gives». En pasado ya no: «She gave», «He gave», «I gave». Give cambia entera a gave, como teach cambia a taught."
+  },
+  "listen": {
+    "title_es": "Dos profesores después de clases",
+    "lines": [
+      {"who": "a", "en": "How was your class today?", "es": "¿Cómo estuvo tu clase hoy?", "say": "jau uas ior klas tu-DEI"},
+      {"who": "b", "en": "It was long. I'm tired.", "es": "Fue larga. Qué cansancio.", "say": "it uas long aim TAI-erd"},
+      {"who": "a", "en": "Did you have time to rest?", "es": "¿Alcanzaste a descansar?", "say": "did iu jav taim tu rest"},
+      {"who": "b", "en": "No, I didn't. I was busy.", "es": "No. Tenía mucho que hacer.", "say": "nou ai DI-dent ai uas BI-si"}
+    ],
+    "about_es": ["De una clase larga", "De unas vacaciones", "De un partido de fútbol"],
+    "gloss": [
+      {"en": "tired", "es": "cansado, cansada", "say": "TAI-erd"},
+      {"en": "rest", "es": "descansar", "say": "rest"}
+    ]
+  },
+  "hunt": [
+    {"en": "gave", "es": "dio", "say": "gueiv"},
+    {"en": "ago", "es": "hace", "say": "a-GOU"},
+    {"en": "long time ago", "es": "hace mucho tiempo", "say": "long taim a-GOU", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "taught", "options": ["taught", "said", "met"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did {mate} give you?", "es": "¿Qué te dio {mate}?", "say": "uat did {mate} guiv iu", "answer": "p1", "keywords": ["gave"]},
+    {"id": "q2", "en": "What did {mate} teach you?", "es": "¿Qué te enseñó {mate}?", "say": "uat did {mate} tiich iu", "answer": "p2", "keywords": ["taught"]},
+    {"id": "q3", "en": "When did you meet {mate}?", "es": "¿Cuándo conociste a {mate}?", "say": "uen did iu miit {mate}", "answer": "p3", "keywords": ["ago"]}
+  ],
+  "review": [
+    {"lesson": "teaching-37", "phrase": "p2"},
+    {"lesson": "teaching-21", "phrase": "p1"}
+  ]
+}
