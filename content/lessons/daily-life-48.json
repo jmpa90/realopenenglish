@@ -110,9 +110,9 @@
       "es": "¿Quieres venir tú también?",
       "say": "du iu uant tu kam tu",
       "reply": {
-        "en": "Yes, I'd love to.",
+        "en": "Yes, I'd like that.",
         "es": "Sí, me encantaría.",
-        "say": "ies aid lav tu"
+        "say": "ies aid laik dat"
       }
     },
     {
@@ -181,9 +181,9 @@
       },
       {
         "who": "b",
-        "en": "Yes, I'd love to.",
+        "en": "Yes, I'd like that.",
         "es": "Sí, me encantaría.",
-        "say": "ies aid lav tu"
+        "say": "ies aid laik dat"
       },
       {
         "who": "a",
@@ -197,11 +197,6 @@
         "en": "Yes",
         "es": "sí",
         "say": "ies"
-      },
-      {
-        "en": "love",
-        "es": "encantar",
-        "say": "lav"
       }
     ],
     "about_es": [

@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "¿Cómo te sientes?",
-  "goal_es": "Vas a poder decir cómo te sientes hoy y qué te duele a veces, decir qué vas a hacer por eso y responder «creo que no».",
+  "goal_es": "Vas a poder decir cómo te sientes hoy y si algo te duele ahora, decir qué vas a hacer por eso y responder «creo que no».",
   "slots": [
     {
       "id": "feeltoday",

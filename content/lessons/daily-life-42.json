@@ -116,9 +116,9 @@
           "say": "a LI-tol sad"
         },
         {
-          "en": "not very well",
-          "es": "no muy bien",
-          "say": "nat VE-ri uel"
+          "en": "sick",
+          "es": "mal",
+          "say": "sik"
         }
       ]
     }
@@ -261,9 +261,9 @@
     },
     {
       "id": "q2",
-      "en": "How do you feel with {person}?",
+      "en": "How do you feel about {person}?",
       "es": "¿Cómo te sientes con {person}?",
-      "say": "jau du iu fiil uiz {person}",
+      "say": "jau du iu fiil a-BAUT {person}",
       "answer": "p2",
       "keywords": [
         "feel",

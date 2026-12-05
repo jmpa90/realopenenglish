@@ -91,9 +91,9 @@
           "say": "rait a buk"
         },
         {
-          "en": "see the snow",
+          "en": "see snow",
           "es": "conocer la nieve",
-          "say": "sii de snou"
+          "say": "sii snou"
         }
       ]
     },
@@ -328,9 +328,9 @@
     },
     {
       "id": "q3",
-      "en": "How is this week?",
-      "es": "¿Cómo está esta semana?",
-      "say": "jau is dis uiik",
+      "en": "How is your week?",
+      "es": "¿Cómo va tu semana?",
+      "say": "jau is ior uiik",
       "answer": "p3",
       "keywords": [
         "than"
