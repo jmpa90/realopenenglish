@@ -1,0 +1,52 @@
+{
+  "format": 2,
+  "id": "cars-29",
+  "topic": "cars",
+  "lesson": 29,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Ahora mismo",
+  "goal_es": "Vas a poder decir qué estás haciendo ahora mismo y dónde estás, preguntar qué está haciendo otra persona y pedir llamar más tarde.",
+  "slots": [
+    {"id": "doing", "type": "choice", "ask_es": "Imagina que te llaman ahora. ¿Qué estás haciendo?", "options": [{"en": "watching a race", "es": "viendo una carrera", "say": "UA-ching a reis"}, {"en": "watching car videos", "es": "viendo videos de autos", "say": "UA-ching kar VI-di-ous"}, {"en": "washing my car", "es": "lavando mi auto", "say": "UA-shing mai kar"}, {"en": "fixing my car", "es": "arreglando mi auto", "say": "FIK-sing mai kar"}, {"en": "reading car news", "es": "leyendo noticias de autos", "say": "RII-ding kar nus"}, {"en": "looking at cars", "es": "mirando autos", "say": "LU-king at kars"}, {"en": "resting", "es": "descansando", "say": "RES-ting"}]},
+    {"id": "nowplace", "type": "choice", "ask_es": "¿Dónde estás?", "options": [{"en": "at home", "es": "en la casa", "say": "at joum"}, {"en": "at work", "es": "en el trabajo", "say": "at uerk"}, {"en": "in the garage", "es": "en el garaje", "say": "in de ga-RACH"}, {"en": "on the street", "es": "en la calle", "say": "on de striit"}, {"en": "on the bus", "es": "en la micro", "say": "on de bas"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm {doing} right now.", "es": "Ahora mismo estoy {doing}.", "say": "aim {doing} rait nau"},
+    {"id": "p2", "en": "I'm {nowplace}.", "es": "Estoy {nowplace}.", "say": "aim {nowplace}"},
+    {"id": "p3", "en": "I'm learning English too.", "es": "También estoy aprendiendo inglés.", "say": "aim LER-ning IN-glish tu"},
+    {"id": "p4", "en": "What are you doing?", "es": "¿Qué estás haciendo?", "say": "uat ar iu DU-ing", "reply": {"en": "I'm washing my car.", "es": "Estoy lavando mi auto.", "say": "aim UA-shing mai kar"}},
+    {"id": "p5", "en": "Can I call you later?", "es": "¿Te puedo llamar más tarde?", "say": "kan ai kol iu LEI-ter", "reply": {"en": "Sure. Talk to you later.", "es": "Claro. Hablamos más tarde.", "say": "shur tok tu iu LEI-ter"}}
+  ],
+  "words": [
+    {"en": "right now", "es": "ahora mismo", "say": "rait nau"},
+    {"en": "learning", "es": "aprendiendo", "say": "LER-ning", "note_es": "Con I'm adelante es algo que pasa ahora: I'm learning, estoy aprendiendo."},
+    {"en": "English", "es": "inglés", "say": "IN-glish"},
+    {"en": "doing", "es": "haciendo", "say": "DU-ing"},
+    {"en": "later", "es": "más tarde", "say": "LEI-ter"}
+  ],
+  "tip": {"id": "ing-now", "title_es": "Lo que pasa ahora termina en ing", "scene_es": "Te llaman y cuentas en qué estás.", "phrases": ["p3"], "focus": ["learning"], "show": {"kind": "missing", "options": ["learning", "learn"]}, "text_es": "«I learn» es lo que haces siempre. «I'm learning» es lo que haces ahora."},
+  "hunt": [
+    {"en": "right now", "es": "ahora mismo", "say": "rait nau"},
+    {"en": "learning", "es": "aprendiendo", "say": "LER-ning"},
+    {"en": "live now", "es": "en vivo ahora", "say": "laiv nau", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "learning", "options": ["learning", "doing", "later"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you doing right now?", "es": "¿Qué estás haciendo ahora mismo?", "say": "uat ar iu DU-ing rait nau", "answer": "p1", "keywords": ["right", "now"]},
+    {"id": "q2", "en": "Where are you?", "es": "¿Dónde estás?", "say": "uer ar iu", "answer": "p2", "keywords": ["i'm"]},
+    {"id": "q3", "en": "Are you learning English?", "es": "¿Estás aprendiendo inglés?", "say": "ar iu LER-ning IN-glish", "answer": "p3", "keywords": ["learning"]}
+  ],
+  "review": [
+    {"lesson": "cars-27", "phrase": "p1"},
+    {"lesson": "cars-25", "phrase": "p1"},
+    {"lesson": "cars-23", "phrase": "p2"}
+  ]
+}
