@@ -21,7 +21,10 @@ direction A "Cuaderno" (3 Dec 2026; the previous version of this file is in git)
   pill. Hover styles only where a pointer hovers, so a tapped option never looks chosen on a phone.
 - **Icons.** Lucide (ISC), as `<symbol>`s at the top of `index.html`, used through `icon(name)` (`js/app/render.js`,
   published to the player as `App.icon`): the tabs, every listen button, slow, normal, "Así se lee", the microphone
-  and the back arrow of a class. Topic and logbook emoji are content and stay.
+  and the back arrow of a class; since 5 Dec 2026 also every label that had an emoji: the microphone of dictation,
+  the spoken class (`messages-square`), the starting points (`sprout`, `repeat`, `footprints`), the logbook kinds,
+  the moments (`sparkles`), the sound check (`thumbs-up`, `snail`, `volume-x`), the recorder and the YouTube links.
+  A topic's emoji stays only as decoration, `aria-hidden` (section 43 of the walk checks every label).
 - **People.** Open Peeps (CC0): a neighbour looks over the main button of the landing (on the first screen of a
   phone, never in the button's way), another closes each class in place of the party emoji, a third sits beside the
   title of "Sobre mí". The three reasons of the landing use Fluent Emoji pictures (MIT). Sources and licences:
@@ -50,8 +53,6 @@ questions; the intro animation on the landing (it takes the page's new colours t
 ## Left out
 
 - Dark mode (no design for it yet).
-- The remaining emoji inside sentences and option labels (🎤 in two secondary buttons, 🗣️ in two headings, the
-  starting-point options): they are part of labels the tests and the content read.
 
 ## Checked
 

@@ -112,20 +112,20 @@ function searchLinks() {
     out.push(q.replace('{thing}', row ? row.thing.en : ''));
   }
   // The words searched are English the learner has not been taught, so the label says what they will find.
-  return out.slice(0, 3).map(q => `<a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}">▶ Videos en inglés: «${esc(q)}»</a>`).join('');
+  return out.slice(0, 3).map(q => `<a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}">${icon('play')}Videos en inglés: «${esc(q)}»</a>`).join('');
 }
 function logCard() {
   const mine = user.log.filter(e => e.d === today());
   const whyDue = !user.whyAt || L.daysBetween(user.whyAt, today()) >= 7 || user.whyAt === today();
   if (whyDue && user.whyAt !== today()) { user.whyAt = today(); save(); }   // said on the first day and once a week
   const kind = ui.logKind && L.LOG_KINDS.find(k => k.id === ui.logKind);
-  const taps = mine.filter(e => e.u != null), done = taps.map(e => { const k = L.LOG_KINDS.find(x => x.id === e.w); return k ? k.icon + ' ' + k.label.toLowerCase() : ''; });
+  const taps = mine.filter(e => e.u != null), done = taps.map(e => { const k = L.LOG_KINDS.find(x => x.id === e.w); return k ? k.label.toLowerCase() : ''; });
   const said = (mine.some(e => e.w === 'lesson') ? ['tu clase'] : []).concat(mine.some(e => e.w === 'phrases') ? ['tus frases'] : [], done).filter(Boolean);
   const links = searchLinks();
   return `<div class="card" id="logCard"><h3>¿Tuviste inglés hoy?</h3>
       ${whyDue ? '<p class="small soft">Lo que más ayuda es oír un poco de inglés cada día: una canción, un video de tu tema, un juego. Cinco minutos bastan.</p>' : '<p class="small soft">Cinco minutos bastan. Anótalo con dos toques.</p>'}
-      ${kind ? `<p><b>${kind.icon} ${kind.label}. ¿Cuánto entendiste?</b></p><div class="row">${L.UNDERSTOOD.map((u, i) => `<button class="btn btn-ghost grow" data-a="logHow" data-v="${i}">${u}</button>`).join('')}</div>`
-    : `<div class="logkinds">${L.LOG_KINDS.map(k => `<button class="btn btn-ghost" data-a="logWhat" data-v="${k.id}"><span class="e">${k.icon}</span><span>${k.label}</span></button>`).join('')}</div>`}
+      ${kind ? `<p><b>${icon(kind.icon)} ${kind.label}. ¿Cuánto entendiste?</b></p><div class="row">${L.UNDERSTOOD.map((u, i) => `<button class="btn btn-ghost grow" data-a="logHow" data-v="${i}">${u}</button>`).join('')}</div>`
+    : `<div class="logkinds">${L.LOG_KINDS.map(k => `<button class="btn btn-ghost" data-a="logWhat" data-v="${k.id}"><span class="e">${icon(k.icon)}</span><span>${k.label}</span></button>`).join('')}</div>`}
       ${said.length ? `<div class="fb ok" id="logDone">Anotado hoy: ${said.join(' · ')}${taps.length ? ' <button class="link small" data-a="logUndo">Deshacer lo último</button>' : ''}</div>` : ''}
       ${links ? `<p class="small soft" style="margin-top:.8rem">¿No sabes qué escuchar? Estos enlaces abren YouTube:</p><div class="chips">${links}</div>` : ''}</div>`;
 }
@@ -146,7 +146,7 @@ function momentsCard() {
   if (!open.length) return just + mine;
   const shown = ui.msMore ? open : open.slice(0, 2);
   return `${just}${mine}<div class="card" id="momentsCard"><h3>¿Te pasó alguna de estas?</h3><p class="small soft">Son los momentos que valen. Anótalos con un toque cuando te pasen.</p>
-      <div class="stack">${shown.map(m => `<button class="opt" data-a="ms" data-v="${m.id}"><span class="e">✨</span><span>${esc(m.name)}${m.hint ? `<small>${esc(m.hint)}</small>` : ''}</span></button>`).join('')}</div>
+      <div class="stack">${shown.map(m => `<button class="opt" data-a="ms" data-v="${m.id}"><span class="e">${icon('sparkles')}</span><span>${esc(m.name)}${m.hint ? `<small>${esc(m.hint)}</small>` : ''}</span></button>`).join('')}</div>
       ${open.length > 2 ? `<p><button class="link" data-a="msMore">${ui.msMore ? 'Ver menos' : 'Ver más momentos'}</button></p>` : ''}</div>`;
 }
 // The words of the last class to listen for this week: a quiet list, closed until the learner opens it.
@@ -187,7 +187,7 @@ views.hoy = () => {
   const a = myAnimal();
   /* One clearly primary next step, the next class; everything else waits, closed, under «Más opciones»
      (tester round 2). What the tutor's summary said about the last class stays on home, also after a reload. */
-  const tutorOffer = pending && !c.w && !c.solo && classInfo(last).phrases.length ? `<div class="card" id="tutorOffer"><h3>🗣️ Practicar ${L.lessonParts(c.lesson).n && L.lessonParts(c.lesson).n <= L.SESSIONS ? 'tu clase ' + L.lessonParts(c.lesson).n : L.builtOf(c.lesson) ? 'tu ' + (L.builtOf(c.lesson).b === 'repaso' ? 'repaso' : 'minuto') : 'esta clase'} conversando</h3><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional: tu clase ya está completa.</p>
+  const tutorOffer = pending && !c.w && !c.solo && classInfo(last).phrases.length ? `<div class="card" id="tutorOffer"><h3>${icon('messages-square')} Practicar ${L.lessonParts(c.lesson).n && L.lessonParts(c.lesson).n <= L.SESSIONS ? 'tu clase ' + L.lessonParts(c.lesson).n : L.builtOf(c.lesson) ? 'tu ' + (L.builtOf(c.lesson).b === 'repaso' ? 'repaso' : 'minuto') : 'esta clase'} conversando</h3><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional: tu clase ya está completa.</p>
         <button class="btn btn-ghost full" data-a="openTutor" data-v="${last}">Ver cómo es</button></div>` : '';
   const gen = genSays(), own = gen.kind === 'new' ? '' : ownHome();
   const more = `${otherClasses()}${recallCard()}${tutorOffer}${sayCard()}${logCard()}${momentsCard()}${huntHome()}`;

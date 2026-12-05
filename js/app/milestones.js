@@ -16,7 +16,7 @@ const msCard = id => {
   return `<div class="card quiet" id="msCard"><p class="small soft">Anotado en tu bitácora · ${L.niceDay(got.d)}</p><p><b>${esc(m.name)}</b></p>
       ${editing ? `<p class="small">¿Dónde fue? Si quieres, cuéntalo para acordarte después.</p>
         <input class="field" id="msWhere" data-i="msWhere" data-v="${id}" aria-label="Dónde fue (opcional)" maxlength="80" placeholder="Por ejemplo: en una canción en la radio" value="${esc(got.w || '')}">
-        <div class="row" style="margin-top:.5rem">${SR ? '<button class="btn btn-ghost btn-sm" data-a="msDictate" aria-label="Dictar">🎤</button>' : ''}<button class="btn btn-ghost btn-sm grow" data-a="msWhere" data-v="${id}">Guardar</button></div>`
+        <div class="row" style="margin-top:.5rem">${SR ? `<button class="btn btn-ghost btn-sm" data-a="msDictate" aria-label="Dictar">${icon('mic')}</button>` : ''}<button class="btn btn-ghost btn-sm grow" data-a="msWhere" data-v="${id}">Guardar</button></div>`
       : `<p>${esc(got.w)}</p><p class="small" id="msSaved">Guardado ✓</p>`}
       <div class="keepsake">${keepsake('milestone', id, 'Tu animal guarda un recuerdo de este día:')}</div>
       <p><button class="link small" data-a="msUndo" data-v="${id}">Lo toqué sin querer: deshacer</button></p></div>`;

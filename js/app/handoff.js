@@ -38,7 +38,7 @@ function tutorFlow(ci) {
   const solo = `<button class="btn btn-ghost full" id="tutorSolo" data-a="tutorSolo" data-ci="${ci}">Hoy prefiero seguir solo aquí</button>`;
   if (c.w) {
     const two = ui.two && ui.two.ci === ci ? ui.two : null, sr = C.handoff.self_report;
-    return `<div class="card" id="handoffWait"><h3>🗣️ Tu conversación con tu profe</h3>
+    return `<div class="card" id="handoffWait"><h3>${icon('messages-square')} Tu conversación con tu profe</h3>
         ${two && two.how ? `<p><b>${esc(sr.ask_hard)}</b></p><div class="stack">${info.phrases.map((p, i) => `<button class="opt" data-a="twoHard" data-v="${i + 1}">${esc(p.en)}</button>`).join('')}
             <button class="opt" data-a="twoHard" data-v="0">${esc(sr.hard_none)}</button></div>`
       : `<p><b>${esc(sr.ask_how)}</b></p><p class="small soft">Cuando termines de hablar con tu profe, cuéntame aquí. No es una nota: es para saber qué repasar.</p>

@@ -457,9 +457,9 @@
 
   /* ---------- The learner ---------- */
   const DOORS = [
-    { id: 'cero', icon: '🌱', label: 'Parto de cero' },
-    { id: 'otra-vez', icon: '🔁', label: 'He empezado varias veces y siempre quedo en lo mismo' },
-    { id: 'me-defiendo', icon: '🚶', label: 'Me defiendo', hint: 'Entiendo y digo frases simples' }
+    { id: 'cero', icon: 'sprout', label: 'Parto de cero' },
+    { id: 'otra-vez', icon: 'repeat', label: 'He empezado varias veces y siempre quedo en lo mismo' },
+    { id: 'me-defiendo', icon: 'footprints', label: 'Me defiendo', hint: 'Entiendo y digo frases simples' }
   ];
   // Plan, section 8. The hints are ours and only the first four have one.
   const MILESTONES = [
@@ -473,9 +473,9 @@
     { id: 'laughed', name: 'Me reí de un chiste sin intentarlo' }
   ];
   const LOG_KINDS = [
-    { id: 'song', icon: '🎵', label: 'Una canción' }, { id: 'video', icon: '📺', label: 'Un video o una serie' },
-    { id: 'audio', icon: '🎧', label: 'Un audio o la radio' }, { id: 'game', icon: '🎮', label: 'Un juego' },
-    { id: 'talk', icon: '💬', label: 'Una conversación' }
+    { id: 'song', icon: 'music', label: 'Una canción' }, { id: 'video', icon: 'tv', label: 'Un video o una serie' },
+    { id: 'audio', icon: 'headphones', label: 'Un audio o la radio' }, { id: 'game', icon: 'gamepad-2', label: 'Un juego' },
+    { id: 'talk', icon: 'message-circle', label: 'Una conversación' }
   ];
   const UNDERSTOOD = ['Nada', 'Algo', 'Mucho'];
   const SPINE = ['Yo y mi tema', 'Lo que hago', 'Conversemos', 'Por qué', 'Mi gente', 'Repaso: yo en un minuto',

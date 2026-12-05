@@ -52,7 +52,7 @@ const OB = {
       ${ob.pre ? `<p class="notice small">Tus clases van a empezar con ${topicLabelPlain(ob.pre)}. Si quieres, cuéntanos algo más y sumamos otros temas; si no, toca «Continuar».</p>` : ''}
       <textarea class="field" id="obAbout" data-i="obAbout" aria-label="Lo que te gusta, en español" maxlength="600" placeholder="Por ejemplo: Me gusta el fútbol, soy del Colo y trabajo en una panadería.">${esc(ob.about)}</textarea>
       <p class="small soft">Con unas pocas palabras basta: «Continuar» se activa cuando escribes algo.</p>
-      ${SR ? `<p><button class="btn btn-ghost btn-sm ${ob.dict ? 'live' : ''}" data-a="obDictate">${ob.dict ? '🎤 Escuchando…' : '🎤 Mejor lo cuento hablando'}</button></p>` : ''}
+      ${SR ? `<p><button class="btn btn-ghost btn-sm ${ob.dict ? 'live' : ''}" data-a="obDictate">${icon('mic')}${ob.dict ? 'Escuchando…' : 'Mejor lo cuento hablando'}</button></p>` : ''}
       <p><button class="link" data-a="obPick">Prefiero elegir de una lista</button></p>`,
   topics: () => {
     const rows = ob.interests.map(id => C.interests.rows.find(r => r.id === id)).filter(Boolean);
@@ -68,7 +68,7 @@ const OB = {
         ${rows.map(r => `<div class="notice small">Todavía no tengo clases hechas a mano sobre ${esc(r.name_es)}. Tengo tres clases generales que hablan de eso, y después seguimos con tu día a día.</div>`).join('')}
         ${pronto ? '<div class="notice small">Los temas marcados «pronto» todavía se están escribiendo. Mientras llegan, tus clases usan otro de tus temas.</div>' : ''}
         ${chosen ? `<div class="card warm" id="firstClass"><p><b>Tu primera clase dura unos seis minutos.</b> Todo se dice en voz alta, a tu ritmo, y nadie te pone nota.</p>
-          ${several && first ? `<p class="small soft">Empezamos con ${first === 'my-interest' ? '⭐ ' + esc(rows[0].name_es) : topicLabelPlain(first)}. Los otros temas vienen después.</p>` : ''}</div>` : ''}
+          ${several && first ? `<p class="small soft">Empezamos con ${first === 'my-interest' ? '<span aria-hidden="true">⭐</span> ' + esc(rows[0].name_es) : topicLabelPlain(first)}. Los otros temas vienen después.</p>` : ''}</div>` : ''}
         ${ob.picker ? topicChips(ob.topics, 'obToggle') : '<p><button class="btn btn-ghost btn-sm" data-a="obPicker">Elegir otros temas</button></p>'}`;
   }
 };

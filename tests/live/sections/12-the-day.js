@@ -19,7 +19,7 @@ module.exports = {
     await page.locator('[data-a=logWhat][data-v=song]').click();
     has(await page.locator('#logCard').innerText(), '¿Cuánto entendiste?');
     await page.locator('[data-a=logHow][data-v="1"]').click();
-    has(await page.locator('#logDone').innerText(), '🎵');
+    has(await page.locator('#logDone').innerText(), 'una canción');
     assert.strictEqual(await page.locator('.week span.on').count(), 1, 'today is marked in the week');
     let p = await stored(page);
     assert.deepStrictEqual(p.log.map(e => [e.w, e.u]), [['song', 1]]); assert.strictEqual(p.days, 1);
@@ -51,7 +51,7 @@ module.exports = {
     assert.strictEqual(await page.locator('.av.big').getAttribute('aria-label'), 'Gato naranja con disco de vinilo');
     // after a reload everything is still there: the log, the moment, the animal with its keepsake
     await page.goto(BASE + '/'); await page.locator('#classCard').waitFor();
-    has(await page.locator('#logDone').innerText(), '🎵');
+    has(await page.locator('#logDone').innerText(), 'una canción');
     has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato naranja con disco de vinilo');
     assert.deepStrictEqual(await page.locator('#momentsCard [data-a=ms]').evaluateAll(els => els.map(e => e.dataset.v)), ['said_it', 'read_it'], 'a recorded moment is not offered again');
     await page.locator('.hello [data-a=mem]').click();
