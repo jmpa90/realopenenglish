@@ -1,0 +1,320 @@
+{
+  "format": 2,
+  "id": "soccer-25",
+  "topic": "soccer",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Un día de partido",
+  "goal_es": "Vas a poder contar qué haces un día de partido: primero, después y al final.",
+  "slots": [
+    {
+      "id": "gameday",
+      "type": "choice",
+      "ask_es": "¿Qué haces los días de partido?",
+      "options": [
+        {
+          "en": "wear my shirt",
+          "es": "me pongo la camiseta",
+          "say": "uer mai shert"
+        },
+        {
+          "en": "get up early",
+          "es": "me levanto temprano",
+          "say": "guet ap ER-li"
+        },
+        {
+          "en": "call my friends",
+          "es": "llamo a mis amigos",
+          "say": "kol mai frends"
+        },
+        {
+          "en": "rest at home",
+          "es": "descanso en la casa",
+          "say": "rest at joum"
+        }
+      ]
+    },
+    {
+      "id": "before",
+      "type": "choice",
+      "ask_es": "¿Qué haces antes del partido?",
+      "options": [
+        {
+          "en": "have lunch",
+          "es": "almuerzo",
+          "say": "jav lanch"
+        },
+        {
+          "en": "have a coffee",
+          "es": "me tomo un café",
+          "say": "jav a KO-fi"
+        },
+        {
+          "en": "take a nap",
+          "es": "duermo siesta",
+          "say": "teik a nap"
+        },
+        {
+          "en": "clean the house",
+          "es": "hago el aseo",
+          "say": "kliin de jaus"
+        },
+        {
+          "en": "cook",
+          "es": "cocino",
+          "say": "kuk"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "type": "choice",
+      "ask_es": "¿Con quién los ves?",
+      "options": [
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "with my friends",
+          "es": "con mis amigos",
+          "say": "uiz mai frends"
+        },
+        {
+          "en": "with my partner",
+          "es": "con mi pareja",
+          "say": "uiz mai PART-ner"
+        },
+        {
+          "en": "with my kids",
+          "es": "con mis hijos",
+          "say": "uiz mai kids"
+        },
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "type": "choice",
+      "ask_es": "¿Qué haces después del partido?",
+      "options": [
+        {
+          "en": "talk about it",
+          "es": "lo comento",
+          "say": "tok a-BAUT it"
+        },
+        {
+          "en": "go to bed",
+          "es": "me acuesto",
+          "say": "gou tu bed"
+        },
+        {
+          "en": "have dinner",
+          "es": "como algo",
+          "say": "jav DI-ner"
+        },
+        {
+          "en": "watch the goals",
+          "es": "veo los goles",
+          "say": "uach de gouls"
+        },
+        {
+          "en": "go out",
+          "es": "salgo",
+          "say": "gou aut"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "On game days, I {gameday}.",
+      "es": "Los días de partido, {gameday}.",
+      "say": "on gueim deis ai {gameday}"
+    },
+    {
+      "id": "p2",
+      "en": "First, I {before}.",
+      "es": "Primero, {before}.",
+      "say": "ferst ai {before}"
+    },
+    {
+      "id": "p3",
+      "en": "Then I watch the game {who}.",
+      "es": "Después veo el partido {who}.",
+      "say": "den ai uach de gueim {who}"
+    },
+    {
+      "id": "p4",
+      "en": "What do you usually do after the game?",
+      "es": "¿Qué haces normalmente después del partido?",
+      "say": "uat du iu IU-yu-a-li du AF-ter de gueim",
+      "reply": {
+        "en": "I usually go to bed.",
+        "es": "Normalmente me acuesto.",
+        "say": "ai IU-yu-a-li gou tu bed"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "After the game, I {after}.",
+      "es": "Después del partido, {after}.",
+      "say": "AF-ter de gueim ai {after}"
+    }
+  ],
+  "words": [
+    {
+      "en": "First",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "Then",
+      "es": "después, luego",
+      "say": "den"
+    },
+    {
+      "en": "usually",
+      "es": "normalmente",
+      "say": "IU-yu-a-li",
+      "note_es": "Va entre I y la acción: I usually go."
+    },
+    {
+      "en": "After",
+      "es": "después de",
+      "say": "AF-ter"
+    }
+  ],
+  "tip": {
+    "id": "first-then",
+    "title_es": "Primero First, después Then",
+    "scene_es": "Cuentas cómo es tu día de partido.",
+    "phrases": [
+      "p2",
+      "p3"
+    ],
+    "focus": [
+      "First"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "First",
+        "Then"
+      ]
+    },
+    "text_es": "Lo primero empieza con «First». Lo que viene después, con «Then».",
+    "why_es": "Para contar un día en orden: «First, I have lunch. Then I watch the game». Al final puedes agregar «After the game, I go to bed». Así quien te escucha sigue el orden sin perderse."
+  },
+  "hunt": [
+    {
+      "en": "First",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "usually",
+      "es": "normalmente",
+      "say": "IU-yu-a-li"
+    },
+    {
+      "en": "match day",
+      "es": "día de partido",
+      "say": "mach dei",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "First",
+      "options": [
+        "First",
+        "Then",
+        "After"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "Then",
+      "options": [
+        "Then",
+        "First",
+        "usually"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you do on game days?",
+      "es": "¿Qué haces los días de partido?",
+      "say": "uat du iu du on gueim deis",
+      "answer": "p1",
+      "keywords": [
+        "game",
+        "days"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do first?",
+      "es": "¿Qué haces primero?",
+      "say": "uat du iu du ferst",
+      "answer": "p2",
+      "keywords": [
+        "first"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who do you watch the game with?",
+      "es": "¿Con quién ves el partido?",
+      "say": "ju du iu uach de gueim uiz",
+      "answer": "p3",
+      "keywords": [
+        "then",
+        "watch"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-17",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "soccer-21",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-4",
+      "phrase": "p1"
+    }
+  ]
+}

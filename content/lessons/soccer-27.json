@@ -1,0 +1,284 @@
+{
+  "format": 2,
+  "id": "soccer-27",
+  "topic": "soccer",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi semana de fútbol",
+  "goal_es": "Vas a poder decir cada cuánto ves fútbol, qué haces en la mañana y dónde ves los partidos normalmente.",
+  "slots": [
+    {
+      "id": "freq",
+      "type": "choice",
+      "ask_es": "¿Cada cuánto ves fútbol?",
+      "options": [
+        {
+          "en": "once a week",
+          "es": "una vez a la semana",
+          "say": "uans a uiik"
+        },
+        {
+          "en": "twice a week",
+          "es": "dos veces a la semana",
+          "say": "tuais a uiik"
+        },
+        {
+          "en": "every day",
+          "es": "todos los días",
+          "say": "EV-ri dei"
+        },
+        {
+          "en": "almost every day",
+          "es": "casi todos los días",
+          "say": "OL-moust EV-ri dei"
+        },
+        {
+          "en": "on weekends",
+          "es": "los fines de semana",
+          "say": "on UIIK-ends"
+        }
+      ]
+    },
+    {
+      "id": "morning",
+      "type": "choice",
+      "ask_es": "¿Qué haces en la mañana?",
+      "options": [
+        {
+          "en": "read soccer news",
+          "es": "leo noticias de fútbol",
+          "say": "riid SA-ker nus"
+        },
+        {
+          "en": "watch soccer news",
+          "es": "veo noticias de fútbol",
+          "say": "uach SA-ker nus"
+        },
+        {
+          "en": "read the news",
+          "es": "leo las noticias",
+          "say": "riid de nus"
+        },
+        {
+          "en": "check my phone",
+          "es": "miro el celular",
+          "say": "chek mai foun"
+        },
+        {
+          "en": "have breakfast",
+          "es": "tomo desayuno",
+          "say": "jav BREK-fast"
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "type": "choice",
+      "ask_es": "¿Dónde ves los partidos?",
+      "options": [
+        {
+          "en": "at home",
+          "es": "en la casa",
+          "say": "at joum"
+        },
+        {
+          "en": "on TV",
+          "es": "en la tele",
+          "say": "on ti-VII"
+        },
+        {
+          "en": "on my phone",
+          "es": "en el celular",
+          "say": "on mai foun"
+        },
+        {
+          "en": "at the stadium",
+          "es": "en el estadio",
+          "say": "at de STEI-di-am"
+        },
+        {
+          "en": "on my computer",
+          "es": "en el computador",
+          "say": "on mai kom-PIU-ter"
+        },
+        {
+          "en": "at a bar",
+          "es": "en un bar",
+          "say": "at a bar"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I watch soccer {freq}.",
+      "es": "Veo fútbol {freq}.",
+      "say": "ai uach SA-ker {freq}"
+    },
+    {
+      "id": "p2",
+      "en": "In the morning, I {morning}.",
+      "es": "En la mañana, {morning}.",
+      "say": "in de MOR-ning ai {morning}"
+    },
+    {
+      "id": "p3",
+      "en": "How often do you watch soccer?",
+      "es": "¿Cada cuánto ves fútbol?",
+      "say": "jau O-fen du iu uach SA-ker",
+      "reply": {
+        "en": "Twice a week.",
+        "es": "Dos veces a la semana.",
+        "say": "tuais a uiik"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "I usually watch the games {where}.",
+      "es": "Normalmente veo los partidos {where}.",
+      "say": "ai IU-yu-a-li uach de gueims {where}"
+    },
+    {
+      "id": "p5",
+      "en": "Every weekend, there's a game.",
+      "es": "Todos los fines de semana hay partido.",
+      "say": "EV-ri UIIK-end ders a gueim"
+    }
+  ],
+  "words": [
+    {
+      "en": "How often",
+      "es": "cada cuánto",
+      "say": "jau O-fen"
+    },
+    {
+      "en": "In the morning",
+      "es": "en la mañana",
+      "say": "in de MOR-ning"
+    },
+    {
+      "en": "Every",
+      "es": "todos, todas, cada",
+      "say": "EV-ri"
+    },
+    {
+      "en": "weekend",
+      "es": "fin de semana",
+      "say": "UIIK-end"
+    }
+  ],
+  "tip": {
+    "id": "usually",
+    "title_es": "Usually va antes de la acción",
+    "scene_es": "Cuentas dónde ves los partidos casi siempre.",
+    "phrases": [
+      "p4"
+    ],
+    "focus": [
+      "usually"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Usually» va entre «I» y la acción: «I usually watch».",
+    "why_es": "En español puedes decir «normalmente» al principio o al final. En inglés «usually» va casi siempre en medio: «I usually watch the games at home». Lo mismo pasa con «always», «sometimes» y «never»."
+  },
+  "hunt": [
+    {
+      "en": "How often",
+      "es": "cada cuánto",
+      "say": "jau O-fen"
+    },
+    {
+      "en": "every weekend",
+      "es": "todos los fines de semana",
+      "say": "EV-ri UIIK-end"
+    },
+    {
+      "en": "highlights",
+      "es": "el resumen del partido",
+      "say": "JAI-laits",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "usually",
+      "options": [
+        "usually",
+        "often",
+        "every"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How often do you watch soccer?",
+      "es": "¿Cada cuánto ves fútbol?",
+      "say": "jau O-fen du iu uach SA-ker",
+      "answer": "p1",
+      "keywords": [
+        "watch"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do in the morning?",
+      "es": "¿Qué haces en la mañana?",
+      "say": "uat du iu du in de MOR-ning",
+      "answer": "p2",
+      "keywords": [
+        "morning"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where do you usually watch the games?",
+      "es": "¿Dónde ves los partidos normalmente?",
+      "say": "uer du iu IU-yu-a-li uach de gueims",
+      "answer": "p4",
+      "keywords": [
+        "usually"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-25",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "soccer-15",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "soccer-19",
+      "phrase": "p1"
+    }
+  ]
+}
