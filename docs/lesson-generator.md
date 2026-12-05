@@ -46,7 +46,13 @@ the worker does nothing and the page is exactly as before.
      lexicon's, else the one every lesson uses, but never a name said its own way, "real" as rei-AL) is written in
      it. Keywords another topic or interest has are left out, as before.
    - *validate*: `tools/validate_content.py` itself (packaged, not copied) runs on a scratch copy of `content/`
-     with the new topic in it (`backend/generator/checks.py`). Errors go back for repair, up to 3 rounds, grouped by
+     with the new topic and the generated topics already published in it (`backend/generator/checks.py`); an
+     interest row a generated topic was written for counts as replaced there, as on the site (the topic has its
+     keywords), unless a gate sends learners to it. **Only the lines about what the job writes count** (its lessons,
+     its lexicon additions, its catalogue entry and its keywords, the topic as a whole: `checks.split_errors`); a
+     line about a file it did not write (another published topic against the shared content, another topic's lesson)
+     is logged, listed in the owner's email and never sent for repair: it can neither fail the job nor be fixed by
+     it. Errors go back for repair, up to 3 rounds, grouped by
      lesson with the phrase they name (`phrases[4] (p5)`), with the draft in the answer's own shape; a repair may
      send only the lessons it changes (a lesson left out stays as it was). The validator's warnings about the
      topic (a respelling CMUdict disagrees with, a new word above its unit's level) go along in a repair the errors
@@ -390,7 +396,20 @@ published; home then says "Algo falló…" with the office topic. The reason and
 in the worker's logs (not read: no AWS access from that session); the cost is at most `TOPIC_BUDGET_USD` (8). The
 request starts again when a learner reports it more than an hour later (`RETRY_AFTER`), which costs again.
 
-**Why it failed (diagnosed offline, without the API or AWS, 5 Dec 2026).** The worker was run locally with only
+**What really failed (the worker's logs and the job, read by the coordinator, 5 Dec 2026).** Every generation
+since gen-beekeeping was published failed the same way: the published gen-beekeeping, written for the interest row
+`beekeeping`, has that row's keywords, and the worker validated every new topic with the generated topics and the
+whole interest table, so each round had two lines no answer could fix: "content/interests.json: beekeeping: keyword
+'apicultura' is already in topic gen-beekeeping" and the same for 'colmena*'. The writes passed; three repairs
+later the job ended `failed`. It killed «noticias» (gen-news, US$ 1.63), «moda» (gen-fashion, 1.38), «ciencia»
+(gen-science, 1.97) and the second «marketing digital» run (gen-digital-marketing, 6 calls, US$ 1.29, at
+e06c1c9). Fixed: the row counts as replaced, and only the job's own lines count (*validate*, above). Recorded runs
+`marketing-live` (the live catalogue, publishes in 5 calls) and `marketing-live-norow` (the two lines exactly as
+logged, kept apart and emailed). Those requests start again by the normal path: the page reports a failed interest
+again on a later day, and the API re-queues it once an hour has passed (`RETRY_AFTER`).
+
+**Why it failed (diagnosed offline, without the API or AWS, 5 Dec 2026; the offline replay could not see the
+catalogue above, so these were real faults but not the one that failed the live runs).** The worker was run locally with only
 the network call replaced: the answers were written to the prompts it really sends, playing the model, for
 «marketing digital», «yoga» and «fotografía» (the row `photography`). Since gen-beekeeping, the validator had
 learnt the visual «Fíjate», CEFR-J, CMUdict, `{he}`, pronunciation by level and rules version 2, and the prompt

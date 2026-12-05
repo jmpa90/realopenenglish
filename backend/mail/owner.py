@@ -22,6 +22,9 @@ def _groups(job):
         {"name": "Avisos del validador que quedaron",
          "note": "No impiden publicar: son preguntas sobre cómo se lee una palabra o sobre su nivel.",
          "items": list(job.get("warnings") or [])},
+        {"name": "Errores en archivos que este trabajo no escribió",
+         "note": "No impidieron publicar: no son de este tema y hay que corregirlos aparte.",
+         "items": list(job.get("foreign") or [])},
     ]
 
 

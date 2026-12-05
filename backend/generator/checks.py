@@ -162,11 +162,17 @@ def validate_all(entry, lessons, lexicon, extra_topics=(), replaces_row=None):
         (content / "lessons").mkdir(parents=True)
         cat = _load("content/catalogue.json")
         cat.pop("tests", None)
-        cat["topics"] += [catalogue_entry(t["id"], t) for t in extra_topics if t["id"] != entry["id"]] + [entry]
+        others = [t for t in extra_topics if t["id"] != entry["id"]]
+        cat["topics"] += [catalogue_entry(t["id"], t) for t in others] + [entry]
+        own_at = len(cat["topics"]) - 1
         interests = _load("content/interests.json")
         interests.pop("tests", None)
-        if replaces_row:
-            interests["rows"] = [r for r in interests["rows"] if r["id"] != replaces_row]
+        # A row a generated topic was written for is replaced by it on the site (the topic has the row's keywords):
+        # for this topic and for every generated topic published before, the row is left out here, unless a gate
+        # sends learners to it (pets: cats, dogs, animals). Kept, it made every generation fail on "keyword
+        # 'apicultura' is already in topic gen-beekeeping" (5 Dec 2026).
+        replaced = ({replaces_row} | {t.get("row") for t in others}) - {None} - _gated(cat)
+        interests["rows"] = [r for r in interests["rows"] if r["id"] not in replaced]
         (content / "catalogue.json").write_text(json.dumps(cat, ensure_ascii=False), encoding="utf-8")
         (content / "interests.json").write_text(json.dumps(interests, ensure_ascii=False), encoding="utf-8")
         for name in ("handoff.json", "say-lexicon.json"):
@@ -189,11 +195,58 @@ def validate_all(entry, lessons, lexicon, extra_topics=(), replaces_row=None):
         finally:
             vc.ROOT, vc.CONTENT = saved
         errors = [line[6:] for line in err.getvalue().splitlines() if line.startswith("ERROR ")]
+        # The topic's own entry is named by its id, not by its place in this scratch catalogue.
+        errors = [e.replace(f"content/catalogue.json: topics[{own_at}]", f"content/catalogue.json: {entry['id']}", 1)
+                  for e in errors]
         if code != 0 and not errors:
             errors = ["the validator failed without a message: " + err.getvalue()[-300:]]
         return errors + violent_words(lessons, entry["id"]), own_warnings(out.getvalue().splitlines(), entry["id"], lexicon)
     finally:
         shutil.rmtree(work, ignore_errors=True)
+
+
+def _gated(cat):
+    """The interest rows a topic's gate sends learners to (pets: cats, dogs, animals)."""
+    out = set()
+    for t in cat.get("topics") or []:
+        gate = t.get("gate") if isinstance(t.get("gate"), dict) else {}
+        for o in gate.get("options") or []:
+            route = o.get("route") if isinstance(o, dict) else None
+            out |= {r.get("row") for r in (route or {}).get("rows") or [] if isinstance(r, dict)}
+    return out
+
+
+def split_errors(errors, topic, sessions, entry=True, words=None):
+    """(own, foreign): the validator's lines about what a job writes, and the others. Own: the job's lessons
+    (`sessions` of `topic`), its lexicon additions (`words`; None: the whole lexicon file is the job's), its
+    catalogue entry and a keyword of it that an interest row also has (`entry`: a job that writes the entry), the
+    topic as a whole, a respelling one of its lessons uses, the generator's own check of its lessons, and a validator
+    that failed outright. Foreign: lines about files the job did not write and cannot change (a generated topic
+    published before against the shared content, another topic's lesson). A foreign line never sends a draft to
+    repair and never fails a job: the worker logs it and the owner's email lists it (5 Dec 2026: two such lines failed
+    every generation for hours)."""
+    t = re.escape(topic)
+    mine = re.compile(rf"(?<![\w-]){t}-({'|'.join(str(n) for n in sessions)})(?![\w-])")
+    own, foreign = [], []
+    for e in errors:
+        line = re.sub(r"^\[variant [^\]]*\] ", "", e)
+        m = re.match(rf"content/lessons/{t}-(\d+)\.json: ", line)
+        if m:
+            ok = int(m.group(1)) in sessions
+        elif line.startswith(f"content/lexicon/{topic}.json"):
+            ok = words is None or any(f"'{w}'" in line for w in words)
+        elif line.startswith("content/catalogue.json"):
+            ok = entry and (line.startswith(f"content/catalogue.json: {topic}:") or f"gate of {topic}:" in line)
+        elif line.startswith("content/interests.json"):
+            ok = entry and re.search(rf"already in topic {t}(?![\w-])", line) is not None
+        elif line.startswith(f"topic {topic}:"):
+            ok = entry or "unit " in line   # a week answers for its own completeness, not for sessions 1 to 3
+        elif line.startswith("respelling: "):
+            ok = mine.search(line) is not None
+        else:
+            ok = line.startswith("the validator failed")
+        (own if ok else foreign).append(e)
+    return own, foreign
 
 
 def respellings():

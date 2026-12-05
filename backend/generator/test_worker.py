@@ -671,6 +671,44 @@ class Validator(unittest.TestCase):
         self.assertTrue(any("aficionado/a" in e and "square brackets" in e for e in errors), errors)
         self.assertFalse(any("[aficionado/a]" in e for e in errors), errors)
 
+    def test_a_row_replaced_by_a_generated_topic_is_left_out_and_other_files_are_apart(self):
+        # The live failure of 5 Dec 2026: gen-beekeeping, published for the row beekeeping, has its keywords.
+        bee = {"id": "gen-beekeeping", "name_es": "Apicultura", "emoji": "🐝", "kind": "hobby", "search_en": ["bees"],
+               "keywords": ["apicultura", "colmena*", "apicultor*", "miel", "abeja*", "panal*", "polen", "enjambre*",
+                            "zangano*"]}
+        entry = checks.catalogue_entry(TOPIC, FIXTURE["topic"])
+        lines = ["content/interests.json: beekeeping: keyword 'apicultura' is already in topic gen-beekeeping",
+                 "content/interests.json: beekeeping: keyword 'colmena*' is already in topic gen-beekeeping"]
+        errors = checks.validate(entry, FIXTURE["lessons"], {}, [bee])
+        self.assertEqual(errors, lines)                                     # an entry that does not name its row
+        self.assertEqual(checks.split_errors(errors, TOPIC, (1, 2, 3)), ([], lines))
+        self.assertEqual(checks.validate(entry, FIXTURE["lessons"], {}, [dict(bee, row="beekeeping")]), [])
+        # A row a gate sends learners to stays (pets: cats): its clash is reported, and it is not this job's.
+        cats = dict(bee, id="gen-cats", keywords=bee["keywords"][2:] + ["felino*"], row="cats")
+        errors = checks.validate(entry, FIXTURE["lessons"], {}, [cats])
+        self.assertEqual(errors, ["content/interests.json: cats: keyword 'felino*' is already in topic gen-cats"])
+        self.assertEqual(checks.split_errors(errors, TOPIC, (1, 2, 3))[0], [])
+
+    def test_only_the_lines_about_what_a_job_writes_are_its_own(self):
+        t = TOPIC
+        own = [f"content/lessons/{t}-2.json: phrases[1]: x", f"[variant v1] content/lessons/{t}-1.json: hunt: x",
+               f"content/lexicon/{t}.json: 'seo': x", f"content/catalogue.json: {t}: keyword 'jardin' is already in gardening",
+               f"content/interests.json: gardening: keyword 'huerta' is already in topic {t}", f"topic {t}: sessions [2] are missing",
+               f"respelling: 'hour' is respelled in different ways: 'aur' in {t}-1; 'AU-er' in cooking-17. Pick one",
+               "the validator failed without a message: boom"]
+        foreign = ["content/interests.json: beekeeping: keyword 'apicultura' is already in topic gen-beekeeping",
+                   f"content/interests.json: x: keyword 'y' is already in topic {t}-2", "content/catalogue.json: topics[3]: x",
+                   f"content/lessons/{t}-13.json: phrases[1]: x", "content/lessons/cooking-17.json: phrases[1]: x",
+                   "topic gen-beekeeping: sessions [2] are missing", "content/say-lexicon.json: x",
+                   "respelling: 'hour' is respelled in different ways: 'aur' in gen-news-1; 'AU-er' in cooking-17. Pick one"]
+        self.assertEqual(checks.split_errors(own + foreign, t, (1, 2, 3)), (own, foreign))
+        # A week past session 3 answers for its two lessons, its own additions and its completeness only.
+        unit = [f"content/lessons/{t}-15.json: phrases[1]: x", f"content/lexicon/{t}.json: 'buff': x",
+                f"topic {t}: unit 3 is started but sessions [15] are missing"]
+        published = [f"content/lessons/{t}-2.json: phrases[1]: x", f"content/lexicon/{t}.json: 'rome': x",
+                     f"content/catalogue.json: {t}: x", f"topic {t}: sessions [2] are missing"]
+        self.assertEqual(checks.split_errors(unit + published, t, (13, 15), entry=False, words={"buff"}), (unit, published))
+
     def test_keywords_that_collide_with_the_catalogue_are_reported(self):
         entry = dict(checks.catalogue_entry(TOPIC, FIXTURE["topic"]), keywords=["jardin"] + FIXTURE["topic"]["keywords"])
         self.assertTrue(any("jardin" in e for e in checks.validate(entry, FIXTURE["lessons"], {})))

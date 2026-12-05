@@ -1,0 +1,78 @@
+{
+ "request": {
+  "key": "marketing digital",
+  "label": "Marketing digital",
+  "near": "office"
+ },
+ "topic": "gen-digital-marketing",
+ "expect": {
+  "state": "ready",
+  "efforts": [
+   "low",
+   "high",
+   "high",
+   "high",
+   "medium"
+  ],
+  "repairs": 0,
+  "reviews": 1,
+  "rounds": 1,
+  "max_usd": 1.2,
+  "lexicon": [
+   "ad",
+   "ads",
+   "advertising",
+   "bio",
+   "campaigns",
+   "clever",
+   "content",
+   "creativity",
+   "examples",
+   "facebook",
+   "ideas",
+   "instagram",
+   "link",
+   "linkedin",
+   "pop-up",
+   "seo",
+   "spam",
+   "tiktok",
+   "trends",
+   "whatsapp",
+   "youtube"
+  ]
+ },
+ "answers": "marketing",
+ "published": [
+  {
+   "id": "gen-beekeeping",
+   "kind": "hobby",
+   "name_es": "Apicultura",
+   "emoji": "🐝",
+   "sessions": 3,
+   "search_en": [
+    "beekeeping for beginners"
+   ],
+   "keywords": [
+    "apicultura",
+    "colmena*",
+    "apicultor*",
+    "miel",
+    "abeja*",
+    "panal*",
+    "polen",
+    "enjambre*",
+    "zangano*"
+   ],
+   "generated": true,
+   "path": "content/generated/gen-beekeeping/",
+   "lessons": [
+    1,
+    2,
+    3
+   ],
+   "added": "2026-12-03"
+  }
+ ],
+ "note": "The same, with an entry that does not say which row it replaced: the two lines the live runs failed on come back, about a file this job did not write; they are logged and emailed, never repaired."
+}
