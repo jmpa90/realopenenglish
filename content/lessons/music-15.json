@@ -1,0 +1,75 @@
+{
+  "format": 2,
+  "id": "music-15",
+  "topic": "music",
+  "lesson": 15,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Qué canciones te gustan?",
+  "goal_es": "Vas a poder preguntar qué canciones le gustan a alguien, decir cuáles te gustan a ti y dónde las escuchas, y pedir que te hablen más lento.",
+  "slots": [
+    {"id": "songkind", "type": "choice", "ask_es": "¿Qué canciones te gustan más?", "options": [
+      {"en": "old songs", "es": "las canciones antiguas", "say": "ould songs"},
+      {"en": "new songs", "es": "las canciones nuevas", "say": "nu songs"},
+      {"en": "love songs", "es": "las canciones románticas", "say": "lav songs"},
+      {"en": "happy songs", "es": "las canciones alegres", "say": "JA-pi songs"},
+      {"en": "sad songs", "es": "las canciones tristes", "say": "sad songs"},
+      {"en": "dance songs", "es": "las canciones para bailar", "say": "dans songs"}
+    ]},
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde escuchas música?", "options": [
+      {"en": "at home", "es": "en mi casa", "say": "at joum"},
+      {"en": "in the car", "es": "en el auto", "say": "in de kar"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "on the bus", "es": "en el bus", "say": "on de bas"},
+      {"en": "on the subway", "es": "en el metro", "say": "on de SAB-uei"},
+      {"en": "at the gym", "es": "en el gimnasio", "say": "at de yim"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What songs do you like?", "es": "¿Qué canciones te gustan?", "say": "uat songs du iu laik",
+     "reply": {"en": "Old songs. I love them.", "es": "Las antiguas. Me encantan.", "say": "ould songs ai lav dem"}},
+    {"id": "p2", "en": "I like {songkind}.", "es": "Me gustan {songkind}.", "say": "ai laik {songkind}"},
+    {"id": "p3", "en": "I listen to them {where}.", "es": "Las escucho {where}.", "say": "ai LI-sen tu dem {where}"},
+    {"id": "p4", "en": "Sorry? Slowly, please.", "es": "¿Perdón? Más lento, por favor.", "say": "SA-ri SLOU-li pliis"},
+    {"id": "p5", "en": "Do you sing them too?", "es": "¿Tú también las cantas?", "say": "du iu sing dem tu",
+     "reply": {"en": "Yes, I do. In the car.", "es": "Sí. En el auto.", "say": "ies ai du in de kar"}}
+  ],
+  "words": [
+    {"en": "them", "es": "los, las", "say": "dem"},
+    {"en": "Sorry", "es": "¿perdón?", "say": "SA-ri", "note_es": "Con tono de pregunta, pide que te lo repitan."},
+    {"en": "Slowly, please", "es": "más lento, por favor", "say": "SLOU-li pliis"},
+    {"en": "sing", "es": "cantar", "say": "sing"}
+  ],
+  "tip": {
+    "id": "them",
+    "title_es": "Them va después de la acción",
+    "scene_es": "Cuentas dónde escuchas las canciones que te gustan.",
+    "phrases": ["p3"],
+    "focus": ["them"],
+    "show": {"kind": "place"},
+    "text_es": "En español «las» va antes de la acción. En inglés «them» va después.",
+    "why_es": "En español decimos «las escucho»: primero las, después la acción. En inglés es al revés: «I listen to them». Them sirve para los y para las, para personas y para cosas."
+  },
+  "hunt": [
+    {"en": "them", "es": "los, las", "say": "dem"},
+    {"en": "slowly", "es": "lento, despacio", "say": "SLOU-li"},
+    {"en": "sing along", "es": "canten conmigo", "say": "sing a-LONG", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "choose_meaning", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "them", "options": ["them", "too", "please"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What songs do you like?", "es": "¿Qué canciones te gustan?", "say": "uat songs du iu laik", "answer": "p2", "keywords": ["like"]},
+    {"id": "q2", "en": "Where do you listen to them?", "es": "¿Dónde las escuchas?", "say": "uer du iu LI-sen tu dem", "answer": "p3", "keywords": ["them"]},
+    {"id": "q3", "en": "Do you understand me?", "es": "¿Me entiendes?", "say": "du iu an-der-STAND mi", "answer": "p4", "keywords": ["sorry", "slowly"]}
+  ],
+  "review": [
+    {"lesson": "music-13", "phrase": "p1"},
+    {"lesson": "music-13", "phrase": "p2"},
+    {"lesson": "music-4", "phrase": "p3"}
+  ]
+}

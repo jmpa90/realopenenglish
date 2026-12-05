@@ -1,0 +1,76 @@
+{
+  "format": 2,
+  "id": "music-13",
+  "topic": "music",
+  "lesson": 13,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Y a ti te gusta?",
+  "goal_es": "Vas a poder responder que sí te gusta la música, decir cuál es tu música favorita, devolver la pregunta y reaccionar a lo que te cuentan.",
+  "slots": [
+    {"id": "genre", "type": "choice", "ask_es": "¿Qué música te gusta más?", "options": [
+      {"en": "rock", "es": "el rock", "say": "rak"},
+      {"en": "pop", "es": "el pop", "say": "pap"},
+      {"en": "reggaeton", "es": "el reguetón", "say": "re-guei-TOUN"},
+      {"en": "cumbia", "es": "la cumbia", "say": "KUM-bi-a"},
+      {"en": "Latin music", "es": "la música latina", "say": "LA-tin MIU-sik"},
+      {"en": "romantic music", "es": "la música romántica", "say": "rou-MAN-tik MIU-sik"},
+      {"en": "classical music", "es": "la música clásica", "say": "KLA-si-kal MIU-sik"},
+      {"en": "folk music", "es": "la música folclórica", "say": "fouk MIU-sik"}
+    ]},
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde escuchas música?", "options": [
+      {"en": "at home", "es": "en mi casa", "say": "at joum"},
+      {"en": "in the car", "es": "en el auto", "say": "in de kar"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "on the bus", "es": "en el bus", "say": "on de bas"},
+      {"en": "on the subway", "es": "en el metro", "say": "on de SAB-uei"},
+      {"en": "at the gym", "es": "en el gimnasio", "say": "at de yim"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Yes, I do. I really love music.", "es": "Sí. Me encanta la música, de verdad.", "say": "ies ai du ai RII-li lav MIU-sik"},
+    {"id": "p2", "en": "My favorite music is {genre}.", "es": "Mi música favorita es {genre}.", "say": "mai FEI-vrit MIU-sik is {genre}"},
+    {"id": "p3", "en": "And you? Do you like music?", "es": "¿Y a ti? ¿Te gusta la música?", "say": "and iu du iu laik MIU-sik",
+     "reply": {"en": "Yes, I do. I love it.", "es": "Sí. Me encanta.", "say": "ies ai du ai lav it"}},
+    {"id": "p4", "en": "Really? That's nice.", "es": "¿En serio? Qué bueno.", "say": "RII-li dats nais"},
+    {"id": "p5", "en": "Me too. I listen to music {where}.", "es": "Yo también. Escucho música {where}.", "say": "mi tu ai LI-sen tu MIU-sik {where}"}
+  ],
+  "words": [
+    {"en": "Yes, I do", "es": "sí", "say": "ies ai du", "note_es": "Para decir que sí a una pregunta con Do."},
+    {"en": "And you", "es": "¿y tú?, ¿y a ti?", "say": "and iu"},
+    {"en": "That's nice", "es": "qué bueno, qué lindo", "say": "dats nais"},
+    {"en": "Me too", "es": "yo también", "say": "mi tu"}
+  ],
+  "tip": {
+    "id": "short-answers",
+    "title_es": "Para decir que sí, se repite el do",
+    "scene_es": "Te preguntan si te gusta la música.",
+    "phrases": ["p1"],
+    "focus": ["do"],
+    "show": {"kind": "missing", "options": ["do", "like"]},
+    "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».",
+    "why_es": "En español la pregunta se nota en la voz. En inglés empieza con Do: «Do you like music?». Para responder no basta con yes: se repite el do, «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?»."
+  },
+  "hunt": [
+    {"en": "Me too", "es": "yo también", "say": "mi tu"},
+    {"en": "That's nice", "es": "qué bueno", "say": "dats nais"},
+    {"en": "what about you", "es": "¿y tú?", "say": "uat a-BAUT iu", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "too", "options": ["too", "really", "nice"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you like music?", "es": "¿Te gusta la música?", "say": "du iu laik MIU-sik", "answer": "p1", "keywords": ["yes", "do"]},
+    {"id": "q2", "en": "What's your favorite music?", "es": "¿Cuál es tu música favorita?", "say": "uats ior FEI-vrit MIU-sik", "answer": "p2", "keywords": ["favorite", "music"]},
+    {"id": "q3", "en": "Where do you listen to music?", "es": "¿Dónde escuchas música?", "say": "uer du iu LI-sen tu MIU-sik", "answer": "p5", "keywords": ["listen", "music"]}
+  ],
+  "review": [
+    {"lesson": "music-1", "phrase": "p1"},
+    {"lesson": "music-2", "phrase": "p1"},
+    {"lesson": "music-3", "phrase": "p2"}
+  ]
+}
