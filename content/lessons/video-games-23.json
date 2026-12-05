@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "video-games-23",
+  "topic": "video-games",
+  "lesson": 23,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo es esa persona con los juegos",
+  "goal_es": "Vas a poder contar dónde vive esa persona, qué tiene, en qué juega y preguntarle a alguien con quién juega.",
+  "slots": [
+    {"id": "gmate", "name_of": "person", "type": "name", "max": 15, "ask_es": "¿Cómo se llama alguien con quien juegas o hablas de juegos?", "placeholder_es": "Solo su nombre, por ejemplo: Nico"},
+    {"id": "glives", "type": "choice", "ask_es": "¿Dónde vive esa persona?", "options": [{"en": "near me", "es": "cerca de mí", "say": "nir mi"}, {"en": "with me", "es": "conmigo", "say": "uiz mi"}, {"en": "in my city", "es": "en mi ciudad", "say": "in mai SI-ti"}, {"en": "far away", "es": "lejos", "say": "far a-UEI"}, {"en": "in another country", "es": "en otro país", "say": "in a-NA-der KAN-tri"}]},
+    {"id": "ghas", "type": "choice", "ask_es": "¿Qué tiene esa persona?", "options": [{"en": "many games", "es": "Tiene muchos juegos", "say": "ME-ni gueims"}, {"en": "a big TV", "es": "Tiene una tele grande", "say": "a big ti-VII"}, {"en": "a new phone", "es": "Tiene un celular nuevo", "say": "a nu foun"}, {"en": "a good computer", "es": "Tiene un buen computador", "say": "a gud kom-PIU-ter"}, {"en": "good headphones", "es": "Tiene buenos audífonos", "say": "gud JED-founs"}, {"en": "little time", "es": "Tiene poco tiempo", "say": "LI-tol taim"}]},
+    {"id": "gplat", "type": "choice", "ask_es": "¿En qué juega esa persona?", "options": [{"en": "PlayStation", "es": "PlayStation", "say": "PLEI-stei-shon"}, {"en": "Xbox", "es": "Xbox", "say": "EKS-baks"}, {"en": "Nintendo Switch", "es": "Nintendo Switch", "say": "nin-TEN-dou suich"}, {"en": "a computer", "es": "un computador", "say": "a kom-PIU-ter"}, {"en": "a phone", "es": "un celular", "say": "a foun"}, {"en": "a tablet", "es": "una tablet", "say": "a TA-blet"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{gmate} lives {glives}.", "es": "{gmate} vive {glives}.", "say": "{gmate} livs {glives}"},
+    {"id": "p2", "en": "{he} has {ghas}.", "es": "{ghas}.", "say": "{he} jas {ghas}"},
+    {"id": "p3", "en": "{he} plays on {gplat}.", "es": "Juega en {gplat}.", "say": "{he} pleis on {gplat}"},
+    {"id": "p4", "en": "Who do you play with?", "es": "¿Con quién juegas tú?", "say": "ju du iu plei uiz", "reply": {"en": "With my friends, online.", "es": "Con mis amigos, en línea.", "say": "uiz mai frends ON-lain"}},
+    {"id": "p5", "en": "We don't always like the same games.", "es": "No siempre nos gustan los mismos juegos.", "say": "ui dount OL-ueis laik de seim gueims"}
+  ],
+  "words": [
+    {"en": "lives", "es": "vive", "say": "livs"},
+    {"en": "has", "es": "tiene", "say": "jas", "note_es": "Yo: I have. Otra persona: has."},
+    {"en": "Who", "es": "quién", "say": "ju"},
+    {"en": "the same", "es": "el mismo, la misma, los mismos", "say": "de seim"}
+  ],
+  "tip": {"id": "has", "title_es": "Otra persona: has, no have", "scene_es": "Cuentas qué tiene esa persona para jugar.", "phrases": ["p2"], "focus": ["has"], "show": {"kind": "missing", "options": ["has", "have"]}, "text_es": "Yo digo «I have». Para otra persona cambia entera: «has»."},
+  "hunt": [
+    {"en": "lives", "es": "vive", "say": "livs"},
+    {"en": "has", "es": "tiene", "say": "jas"},
+    {"en": "save game", "es": "guardar partida", "say": "seiv gueim", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "has", "options": ["has", "lives", "with"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where does {gmate} live?", "es": "¿Dónde vive {gmate}?", "say": "uer das {gmate} liv", "answer": "p1", "keywords": ["lives"]},
+    {"id": "q2", "en": "What does {gmate} have?", "es": "¿Qué tiene {gmate}?", "say": "uat das {gmate} jav", "answer": "p2", "keywords": ["has"]},
+    {"id": "q3", "en": "What does {gmate} play on?", "es": "¿En qué juega {gmate}?", "say": "uat das {gmate} plei on", "answer": "p3", "keywords": ["plays"]}
+  ],
+  "review": [
+    {"lesson": "video-games-21", "phrase": "p1"},
+    {"lesson": "video-games-5", "phrase": "p2"},
+    {"lesson": "video-games-4", "phrase": "p1"}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "video-games-4",
+  "topic": "video-games",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué juego",
+  "goal_es": "Vas a poder decir por qué juegas, qué juegos te gustan mucho, cómo son algunos juegos y preguntarle a otra persona por qué juega.",
+  "slots": [
+    {"id": "why", "type": "choice", "ask_es": "¿Por qué te gusta jugar?", "options": [{"en": "fun", "es": "entretenido", "say": "fan"}, {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"}, {"en": "exciting", "es": "emocionante", "say": "ik-SAI-ting"}, {"en": "different", "es": "distinto", "say": "DI-frent"}]},
+    {"id": "kind", "type": "choice", "ask_es": "¿Qué juegos te gustan mucho?", "options": [{"en": "puzzle games", "es": "los juegos de puzzle", "say": "PA-sol gueims"}, {"en": "card games", "es": "los juegos de cartas", "say": "kard gueims"}, {"en": "sports games", "es": "los juegos de deportes", "say": "sports gueims"}, {"en": "racing games", "es": "los juegos de carreras", "say": "REI-sing gueims"}, {"en": "adventure games", "es": "los juegos de aventuras", "say": "ad-VEN-cher gueims"}, {"en": "shooting games", "es": "los juegos de disparos", "say": "SHU-ting gueims"}, {"en": "fighting games", "es": "los juegos de pelea", "say": "FAI-ting gueims"}, {"en": "word games", "es": "los juegos de palabras", "say": "uerd gueims"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I play because it's {why}.", "es": "Juego porque es {why}.", "say": "ai plei bi-KOS its {why}"},
+    {"id": "p2", "en": "I really like {kind}.", "es": "Me gustan mucho {kind}.", "say": "ai RII-li laik {kind}"},
+    {"id": "p3", "en": "It's a very good game.", "es": "Es un juego muy bueno.", "say": "its a VE-ri gud gueim"},
+    {"id": "p4", "en": "I like to win too.", "es": "También me gusta ganar.", "say": "ai laik tu uin tu"},
+    {"id": "p5", "en": "Why do you play?", "es": "¿Por qué juegas tú?", "say": "uai du iu plei"}
+  ],
+  "words": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad, mucho", "say": "RII-li", "note_es": "I really like es «me gusta mucho». Va antes de like."},
+    {"en": "very", "es": "muy", "say": "VE-ri"},
+    {"en": "good", "es": "bueno, buena", "say": "gud"},
+    {"en": "too", "es": "también", "say": "tu", "note_es": "Va al final de la frase."},
+    {"en": "Why do you", "es": "¿por qué…?", "say": "uai du iu", "note_es": "Do you no se traduce: avisa que la pregunta es para ti."}
+  ],
+  "tip": {"id": "because", "title_es": "Because y después la razón completa", "scene_es": "Te preguntan por qué juegas.", "phrases": ["p1"], "focus": ["it's"], "show": {"kind": "missing", "options": ["it's", "is"]}, "text_es": "Después de «because» va una frase completa: «it's», no solo «is».", "why_es": "Because es «porque». En español decimos «porque es entretenido» y basta. En inglés la razón es una frase completa y no puede faltar el it's: «because it's fun»."},
+  "hunt": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "very", "es": "muy", "say": "VE-ri"},
+    {"en": "new high score", "es": "nuevo récord", "say": "nu jai skor", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "because", "options": ["because", "really", "very"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "too", "options": ["too", "very", "good"]},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why do you play video games?", "es": "¿Por qué juegas videojuegos?", "say": "uai du iu plei VI-di-ou gueims", "answer": "p1", "keywords": ["because"]},
+    {"id": "q2", "en": "What games do you really like?", "es": "¿Qué juegos te gustan mucho?", "say": "uat gueims du iu RII-li laik", "answer": "p2", "keywords": ["really", "like"]},
+    {"id": "q3", "en": "Is your favorite game good?", "es": "¿Tu juego favorito es bueno?", "say": "is ior FEI-vrit gueim gud", "answer": "p3", "keywords": ["very", "good"]}
+  ],
+  "review": [
+    {"lesson": "video-games-1", "phrase": "p1"},
+    {"lesson": "video-games-2", "phrase": "p3"},
+    {"lesson": "video-games-3", "phrase": "p1"}
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "format": 2,
+  "id": "video-games-10",
+  "topic": "video-games",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Jugaste ayer?",
+  "goal_es": "Vas a poder preguntar si alguien jugó ayer, decir cuándo no jugaste, qué no entendiste de un juego en inglés y preguntar si ganó.",
+  "slots": [
+    {"id": "notwhen", "type": "choice", "ask_es": "¿Cuándo no jugaste?", "options": [{"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"}, {"en": "last night", "es": "anoche", "say": "last nait"}, {"en": "this morning", "es": "hoy en la mañana", "say": "dis MOR-ning"}, {"en": "last weekend", "es": "el fin de semana pasado", "say": "last UIIK-end"}, {"en": "last week", "es": "la semana pasada", "say": "last uiik"}, {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"}]},
+    {"id": "notund", "type": "choice", "ask_es": "Piensa en un juego en inglés. ¿Qué no entendiste?", "options": [{"en": "everything", "es": "todo", "say": "EV-ri-zing"}, {"en": "the story", "es": "la historia", "say": "de STO-ri"}, {"en": "the rules", "es": "las reglas", "say": "de ruls"}, {"en": "the menu", "es": "el menú", "say": "de ME-niu"}, {"en": "some words", "es": "algunas palabras", "say": "sam uerds"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Did you play yesterday?", "es": "¿Jugaste ayer?", "say": "did iu plei IES-ter-dei"},
+    {"id": "p2", "en": "I didn't play {notwhen}.", "es": "No jugué {notwhen}.", "say": "ai DI-dent plei {notwhen}"},
+    {"id": "p3", "en": "I didn't understand {notund}.", "es": "No entendí {notund}.", "say": "ai DI-dent an-der-STAND {notund}"},
+    {"id": "p4", "en": "Did you win?", "es": "¿Ganaste?", "say": "did iu uin"},
+    {"id": "p5", "en": "I didn't win every time, but it was fun.", "es": "No gané siempre, pero fue entretenido.", "say": "ai DI-dent uin EV-ri taim bat it uas fan"}
+  ],
+  "words": [
+    {"en": "Did you", "es": "¿tú…? (para preguntar por el pasado)", "say": "did iu", "note_es": "Did no se traduce: avisa que la pregunta es sobre algo que ya pasó."},
+    {"en": "I didn't", "es": "no (hice algo)", "say": "ai DI-dent", "note_es": "Después va la acción sin cambios: I didn't play."},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "understand", "es": "entender", "say": "an-der-STAND"},
+    {"en": "fun", "es": "entretenido, divertido", "say": "fan"}
+  ],
+  "tip": {"id": "did-question", "title_es": "Para preguntar por el pasado, Did", "scene_es": "Le preguntas a alguien si jugó ayer.", "phrases": ["p1", "p4"], "focus": ["Did"], "show": {"kind": "missing", "options": ["Did", "Do"]}, "text_es": "Para preguntar por lo que ya pasó, la pregunta empieza con «Did».", "why_es": "«Do you play?» pregunta por lo de siempre. «Did you play?» pregunta por lo que ya pasó. Después de Did la acción no cambia: se dice «Did you play», no «Did you played»."},
+  "hunt": [
+    {"en": "Did you", "es": "¿tú…? (en pasado)", "say": "did iu"},
+    {"en": "didn't", "es": "no (en pasado)", "say": "DI-dent"},
+    {"en": "try again", "es": "inténtalo de nuevo", "say": "trai a-GUEN", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "didn't", "options": ["didn't", "win", "every"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "but", "options": ["but", "every", "fun"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Did you play last night?", "es": "¿Jugaste anoche?", "say": "did iu plei last nait", "answer": "p2", "keywords": ["didn't", "play"]},
+    {"id": "q2", "en": "Did you understand everything?", "es": "¿Entendiste todo?", "say": "did iu an-der-STAND EV-ri-zing", "answer": "p3", "keywords": ["didn't", "understand"]},
+    {"id": "q3", "en": "Did you win every time?", "es": "¿Ganaste siempre?", "say": "did iu uin EV-ri taim", "answer": "p5", "keywords": ["didn't", "win"]}
+  ],
+  "review": [
+    {"lesson": "video-games-9", "phrase": "p1"},
+    {"lesson": "video-games-9", "phrase": "p3"},
+    {"lesson": "video-games-8", "phrase": "p1"}
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "format": 2,
+  "id": "video-games-15",
+  "topic": "video-games",
+  "lesson": 15,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Qué juegos te gustan?",
+  "goal_es": "Vas a poder preguntar qué juegos le gustan a otra persona, decir cuáles te encantan, en qué los juegas y pedir que te hablen más lento.",
+  "slots": [
+    {"id": "kind", "type": "choice", "ask_es": "¿Qué juegos te gustan mucho?", "options": [{"en": "puzzle games", "es": "los juegos de puzzle", "say": "PA-sol gueims"}, {"en": "card games", "es": "los juegos de cartas", "say": "kard gueims"}, {"en": "sports games", "es": "los juegos de deportes", "say": "sports gueims"}, {"en": "racing games", "es": "los juegos de carreras", "say": "REI-sing gueims"}, {"en": "adventure games", "es": "los juegos de aventuras", "say": "ad-VEN-cher gueims"}, {"en": "shooting games", "es": "los juegos de disparos", "say": "SHU-ting gueims"}, {"en": "fighting games", "es": "los juegos de pelea", "say": "FAI-ting gueims"}, {"en": "word games", "es": "los juegos de palabras", "say": "uerd gueims"}]},
+    {"id": "platform", "type": "choice", "ask_es": "¿En qué juegas más?", "options": [{"en": "PlayStation", "es": "PlayStation", "say": "PLEI-stei-shon"}, {"en": "Xbox", "es": "Xbox", "say": "EKS-baks"}, {"en": "Nintendo Switch", "es": "Nintendo Switch", "say": "nin-TEN-dou suich"}, {"en": "my computer", "es": "mi computador", "say": "mai kom-PIU-ter"}, {"en": "my phone", "es": "mi celular", "say": "mai foun"}, {"en": "my tablet", "es": "mi tablet", "say": "mai TA-blet"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What games do you like?", "es": "¿Qué juegos te gustan?", "say": "uat gueims du iu laik", "reply": {"en": "Card games. I love them.", "es": "Los juegos de cartas. Me encantan.", "say": "kard gueims ai lav dem"}},
+    {"id": "p2", "en": "I love {kind}.", "es": "Me encantan {kind}.", "say": "ai lav {kind}"},
+    {"id": "p3", "en": "I play them on {platform}.", "es": "Los juego en {platform}.", "say": "ai plei dem on {platform}"},
+    {"id": "p4", "en": "Sorry? Slowly, please.", "es": "¿Perdón? Más lento, por favor.", "say": "SA-ri SLOU-li pliis"},
+    {"id": "p5", "en": "Do you play them online?", "es": "¿Los juegas en línea?", "say": "du iu plei dem ON-lain", "reply": {"en": "Yes, I do. With my friends.", "es": "Sí. Con mis amigos.", "say": "ies ai du uiz mai frends"}}
+  ],
+  "words": [
+    {"en": "them", "es": "los, las", "say": "dem", "note_es": "Va después de la acción: I play them."},
+    {"en": "Sorry", "es": "¿perdón?", "say": "SA-ri"},
+    {"en": "Slowly, please", "es": "más lento, por favor", "say": "SLOU-li pliis"},
+    {"en": "online", "es": "en línea", "say": "ON-lain"}
+  ],
+  "tip": {"id": "them", "title_es": "Them va después de la acción", "scene_es": "Cuentas en qué juegas tus juegos.", "phrases": ["p3"], "focus": ["them"], "show": {"kind": "place"}, "text_es": "En español «los» va antes de la acción. En inglés «them» va después.", "why_es": "En español decimos «Los juego en el celular». En inglés el orden cambia: primero la acción y después them. Por eso se dice «I play them on my phone»."},
+  "hunt": [
+    {"en": "them", "es": "los, las", "say": "dem"},
+    {"en": "slowly", "es": "más lento", "say": "SLOU-li"},
+    {"en": "player one", "es": "jugador uno", "say": "PLEI-er uan", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "choose_meaning", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "them", "options": ["them", "love", "please"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What games do you love?", "es": "¿Qué juegos te encantan?", "say": "uat gueims du iu lav", "answer": "p2", "keywords": ["love"]},
+    {"id": "q2", "en": "Where do you play them?", "es": "¿En qué los juegas?", "say": "uer du iu plei dem", "answer": "p3", "keywords": ["them"]},
+    {"id": "q3", "en": "Do you understand me?", "es": "¿Me entiendes?", "say": "du iu an-der-STAND mi", "answer": "p4", "keywords": ["sorry", "slowly"]}
+  ],
+  "review": [
+    {"lesson": "video-games-13", "phrase": "p1"},
+    {"lesson": "video-games-13", "phrase": "p2"},
+    {"lesson": "video-games-4", "phrase": "p1"}
+  ]
+}

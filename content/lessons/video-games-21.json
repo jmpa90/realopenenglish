@@ -1,0 +1,56 @@
+{
+  "format": 2,
+  "id": "video-games-21",
+  "topic": "video-games",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que juega esa persona",
+  "goal_es": "Vas a poder contar qué juegos le encantan a la persona con la que juegas o hablas de juegos, cuándo juega y qué no le gusta.",
+  "slots": [
+    {"id": "gmate", "name_of": "person", "type": "name", "max": 15, "ask_es": "¿Cómo se llama alguien con quien juegas o hablas de juegos?", "placeholder_es": "Solo su nombre, por ejemplo: Nico"},
+    {"id": "gkind", "type": "choice", "ask_es": "¿Qué juegos le gustan a esa persona?", "options": [{"en": "puzzle games", "es": "los juegos de puzzle", "say": "PA-sol gueims"}, {"en": "card games", "es": "los juegos de cartas", "say": "kard gueims"}, {"en": "sports games", "es": "los juegos de deportes", "say": "sports gueims"}, {"en": "racing games", "es": "los juegos de carreras", "say": "REI-sing gueims"}, {"en": "adventure games", "es": "los juegos de aventuras", "say": "ad-VEN-cher gueims"}, {"en": "shooting games", "es": "los juegos de disparos", "say": "SHU-ting gueims"}, {"en": "fighting games", "es": "los juegos de pelea", "say": "FAI-ting gueims"}, {"en": "word games", "es": "los juegos de palabras", "say": "uerd gueims"}]},
+    {"id": "gwhen", "type": "choice", "ask_es": "¿Cuándo juega esa persona?", "options": [{"en": "at night", "es": "en la noche", "say": "at nait"}, {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"}, {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}, {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"}, {"en": "after school", "es": "después del colegio", "say": "AF-ter skul"}, {"en": "after work", "es": "después del trabajo", "say": "AF-ter uerk"}]},
+    {"id": "gdis", "type": "choice", "ask_es": "¿Qué juegos no le gustan?", "options": [{"en": "horror games", "es": "los juegos de terror", "say": "JO-rer gueims"}, {"en": "sports games", "es": "los juegos de deportes", "say": "sports gueims"}, {"en": "shooting games", "es": "los juegos de disparos", "say": "SHU-ting gueims"}, {"en": "card games", "es": "los juegos de cartas", "say": "kard gueims"}, {"en": "long games", "es": "los juegos largos", "say": "long gueims"}, {"en": "hard games", "es": "los juegos difíciles", "say": "jard gueims"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{gmate} loves {gkind}.", "es": "A {gmate} le encantan {gkind}.", "say": "{gmate} lavs {gkind}"},
+    {"id": "p2", "en": "{he} plays {gwhen}.", "es": "Juega {gwhen}.", "say": "{he} pleis {gwhen}"},
+    {"id": "p3", "en": "{he} doesn't like {gdis}.", "es": "No le gustan {gdis}.", "say": "{he} DA-sent laik {gdis}"},
+    {"id": "p4", "en": "Do you play on your phone?", "es": "¿Juegas en el celular?", "say": "du iu plei on ior foun", "reply": {"en": "Yes, I do. Every day.", "es": "Sí. Todos los días.", "say": "ies ai du EV-ri dei"}},
+    {"id": "p5", "en": "{he} knows a lot about games.", "es": "Sabe mucho de juegos.", "say": "{he} nous a lat a-BAUT gueims"}
+  ],
+  "words": [
+    {"en": "He", "es": "él", "say": "ji", "note_es": "La página pone He si es él y She si es ella."},
+    {"en": "loves", "es": "le encanta", "say": "lavs"},
+    {"en": "plays", "es": "juega", "say": "pleis", "note_es": "Yo: I play. Otra persona: plays."},
+    {"en": "doesn't like", "es": "no le gusta", "say": "DA-sent laik"},
+    {"en": "your phone", "es": "tu celular", "say": "ior foun"},
+    {"en": "knows", "es": "sabe", "say": "nous"}
+  ],
+  "tip": {"id": "third-s", "title_es": "Cuando hablas de otra persona, una s", "scene_es": "Cuentas cuándo juega esa persona.", "phrases": ["p2"], "focus": ["plays"], "show": {"kind": "missing", "options": ["plays", "play"]}, "text_es": "Yo: «I play». Otra persona: «plays», con «s» al final."},
+  "sound": {"id": "final", "title_es": "La s del final se oye", "text_es": "La s final de plays se dice. Sin ella, parece que hablas de ti.", "words": [{"en": "plays", "say": "pleis", "mark": "s", "mark_say": "s"}]},
+  "hunt": [
+    {"en": "loves", "es": "le encanta", "say": "lavs"},
+    {"en": "plays", "es": "juega", "say": "pleis"},
+    {"en": "multiplayer", "es": "para varios jugadores", "say": "MAL-ti-plei-er", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "plays", "options": ["plays", "play", "knows"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What does {gmate} like to play?", "es": "¿Qué le gusta jugar a {gmate}?", "say": "uat das {gmate} laik tu plei", "answer": "p1", "keywords": ["loves"]},
+    {"id": "q2", "en": "When does {gmate} play?", "es": "¿Cuándo juega {gmate}?", "say": "uen das {gmate} plei", "answer": "p2", "keywords": ["plays"]},
+    {"id": "q3", "en": "What doesn't {gmate} like?", "es": "¿Qué no le gusta a {gmate}?", "say": "uat DA-sent {gmate} laik", "answer": "p3", "keywords": ["doesn't"]}
+  ],
+  "review": [
+    {"lesson": "video-games-5", "phrase": "p1"},
+    {"lesson": "video-games-5", "phrase": "p3"},
+    {"lesson": "video-games-17", "phrase": "p3"}
+  ]
+}

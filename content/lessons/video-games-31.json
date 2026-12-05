@@ -1,0 +1,51 @@
+{
+  "format": 2,
+  "id": "video-games-31",
+  "topic": "video-games",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una llamada en plena partida",
+  "goal_es": "Vas a poder preguntar si alguien todavía está jugando, decir qué estás esperando, qué más estás haciendo y avisar que estás ocupado.",
+  "slots": [
+    {"id": "waitfor", "type": "choice", "ask_es": "En un juego, ¿qué esperas a veces?", "options": [{"en": "my turn", "es": "mi turno", "say": "mai tern"}, {"en": "my friends", "es": "a mis amigos", "say": "mai frends"}, {"en": "the next level", "es": "el siguiente nivel", "say": "de nekst LE-vel"}, {"en": "a new game", "es": "un juego nuevo", "say": "a nu gueim"}]},
+    {"id": "doingnow", "type": "choice", "ask_es": "¿Qué más haces mientras juegas?", "options": [{"en": "listening to music", "es": "escuchando música", "say": "LI-se-ning tu MIU-sik"}, {"en": "eating", "es": "comiendo", "say": "II-ting"}, {"en": "having tea", "es": "tomando once", "say": "JA-ving tii"}, {"en": "watching TV", "es": "viendo tele", "say": "UA-ching ti-VII"}, {"en": "resting", "es": "descansando", "say": "RES-ting"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Are you still playing?", "es": "¿Todavía estás jugando?", "say": "ar iu stil PLEI-ing", "reply": {"en": "Yes, I am. It's fun.", "es": "Sí. Es entretenido.", "say": "ies ai am its fan"}},
+    {"id": "p2", "en": "I'm waiting for {waitfor}.", "es": "Estoy esperando {waitfor}.", "say": "aim UEI-ting for {waitfor}"},
+    {"id": "p3", "en": "Right now, I'm {doingnow}.", "es": "Ahora mismo estoy {doingnow}.", "say": "rait nau aim {doingnow}"},
+    {"id": "p4", "en": "Sorry, I'm busy. I'm playing.", "es": "Perdón, estoy [ocupado/a]. Estoy jugando.", "say": "SA-ri aim BI-si aim PLEI-ing"},
+    {"id": "p5", "en": "What are you doing?", "es": "¿Qué estás haciendo?", "say": "uat ar iu DU-ing", "reply": {"en": "I'm watching TV.", "es": "Estoy viendo tele.", "say": "aim UA-ching ti-VII"}}
+  ],
+  "words": [
+    {"en": "still", "es": "todavía", "say": "stil"},
+    {"en": "waiting for", "es": "esperando", "say": "UEI-ting for"},
+    {"en": "busy", "es": "ocupado, ocupada", "say": "BI-si"},
+    {"en": "doing", "es": "haciendo", "say": "DU-ing"}
+  ],
+  "tip": {"id": "im-ing", "title_es": "Estoy esperando: I'm waiting", "scene_es": "Alguien te llama en plena partida.", "phrases": ["p2", "p3"], "focus": ["I'm"], "show": {"kind": "missing", "options": ["I'm", "I"]}, "text_es": "«Estoy esperando» son dos piezas: «I'm» y «waiting». Sin «I'm» no se entiende."},
+  "hunt": [
+    {"en": "waiting for", "es": "esperando", "say": "UEI-ting for"},
+    {"en": "busy", "es": "ocupado, ocupada", "say": "BI-si"},
+    {"en": "your turn", "es": "tu turno", "say": "ior tern", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "busy", "options": ["busy", "for", "doing"]},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you waiting for?", "es": "¿Qué estás esperando?", "say": "uat ar iu UEI-ting for", "answer": "p2", "keywords": ["waiting"]},
+    {"id": "q2", "en": "Can you talk now?", "es": "¿Puedes hablar ahora?", "say": "kan iu tok nau", "answer": "p3", "keywords": ["right", "now"]},
+    {"id": "q3", "en": "Are you busy?", "es": "¿Estás [ocupado/a]?", "say": "ar iu BI-si", "answer": "p4", "keywords": ["busy"]}
+  ],
+  "review": [
+    {"lesson": "video-games-29", "phrase": "p1"},
+    {"lesson": "video-games-29", "phrase": "p3"},
+    {"lesson": "video-games-17", "phrase": "p2"}
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": 2,
+  "id": "video-games-41",
+  "topic": "video-games",
+  "lesson": 41,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que siento cuando juego",
+  "goal_es": "Vas a poder decir cómo te sientes cuando juegas, para qué crees que sirven los juegos, por qué quieres jugar hoy y si algo te duele después.",
+  "slots": [
+    {"id": "gfeels", "type": "choice", "ask_es": "¿Cómo te sientes cuando juegas?", "options": [{"en": "happy", "es": "feliz", "say": "JA-pi"}, {"en": "calm", "es": "[tranquilo/a]", "say": "kam"}, {"en": "relaxed", "es": "[relajado/a]", "say": "ri-LAKST"}, {"en": "good", "es": "bien", "say": "gud"}, {"en": "young", "es": "joven", "say": "iang"}, {"en": "free", "es": "libre", "say": "fri"}]},
+    {"id": "goodfor", "type": "choice", "ask_es": "¿Para qué crees que son buenos los juegos?", "options": [{"en": "my English", "es": "mi inglés", "say": "mai IN-glish"}, {"en": "my memory", "es": "mi memoria", "say": "mai ME-mo-ri"}, {"en": "my head", "es": "mi cabeza", "say": "mai jed"}, {"en": "me", "es": "mí", "say": "mi"}]},
+    {"id": "mood", "type": "choice", "ask_es": "¿Cómo estás hoy?", "options": [{"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}, {"en": "bored", "es": "[aburrido/a]", "say": "bord"}, {"en": "happy", "es": "feliz", "say": "JA-pi"}, {"en": "sad", "es": "triste", "say": "sad"}, {"en": "nervous", "es": "[nervioso/a]", "say": "NER-vas"}]},
+    {"id": "hurtpart", "type": "choice", "ask_es": "Después de jugar mucho rato, ¿te duele algo?", "options": [{"en": "nothing hurts", "es": "no me duele nada", "say": "NA-zing jerts"}, {"en": "my back hurts", "es": "me duele la espalda", "say": "mai bak jerts"}, {"en": "my eyes hurt", "es": "me duelen los ojos", "say": "mai ais jert"}, {"en": "my hands hurt", "es": "me duelen las manos", "say": "mai jands jert"}, {"en": "my neck hurts", "es": "me duele el cuello", "say": "mai nek jerts"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I feel {gfeels} when I play.", "es": "Cuando juego me siento {gfeels}.", "say": "ai fiil {gfeels} uen ai plei"},
+    {"id": "p2", "en": "I think games are good for {goodfor}.", "es": "Creo que los juegos son buenos para {goodfor}.", "say": "ai zink gueims ar gud for {goodfor}"},
+    {"id": "p3", "en": "I'm {mood}, so I want to play.", "es": "Estoy {mood}, así que quiero jugar.", "say": "aim {mood} sou ai uant tu plei"},
+    {"id": "p4", "en": "Do you think I play too much?", "es": "¿Crees que juego demasiado?", "say": "du iu zink ai plei tu mach", "reply": {"en": "I don't think so.", "es": "Yo creo que no.", "say": "ai dount zink sou"}},
+    {"id": "p5", "en": "After a long game, {hurtpart}.", "es": "Después de jugar mucho rato, {hurtpart}.", "say": "AF-ter a long gueim {hurtpart}"}
+  ],
+  "words": [
+    {"en": "I feel", "es": "me siento", "say": "ai fiil"},
+    {"en": "when", "es": "cuando", "say": "uen"},
+    {"en": "I think", "es": "creo que", "say": "ai zink"},
+    {"en": "so", "es": "así que", "say": "sou"},
+    {"en": "long", "es": "largo, larga", "say": "long"}
+  ],
+  "tip": {"id": "i-think", "title_es": "Tu opinión empieza con I think", "scene_es": "Alguien dice que los juegos no sirven para nada.", "phrases": ["p2"], "focus": ["I think"], "show": {"kind": "place"}, "text_es": "Tu opinión empieza con «I think». Después va la frase completa, sin «que»."},
+  "sound": {"id": "th-z", "title_es": "La th de think", "text_es": "En think, la punta de la lengua sale un poco entre los dientes y sopla.", "why_es": "No es una t ni una s. Pon la punta de la lengua entre los dientes, sin morder, y deja salir el aire. Sin eso, think puede sonar a «sink».", "words": [{"en": "think", "say": "zink", "mark": "th", "mark_say": "z"}]},
+  "hunt": [
+    {"en": "I think", "es": "creo que", "say": "ai zink"},
+    {"en": "I feel", "es": "me siento", "say": "ai fiil"},
+    {"en": "take a break", "es": "tómate un descanso", "say": "teik a breik", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "so", "options": ["so", "when", "for"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "feel", "options": ["feel", "think", "long"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How do you feel when you play?", "es": "¿Cómo te sientes cuando juegas?", "say": "jau du iu fiil uen iu plei", "answer": "p1", "keywords": ["feel"]},
+    {"id": "q2", "en": "Are games good for you?", "es": "¿Los juegos son buenos para ti?", "say": "ar gueims gud for iu", "answer": "p2", "keywords": ["think", "good"]},
+    {"id": "q3", "en": "Why do you want to play today?", "es": "¿Por qué quieres jugar hoy?", "say": "uai du iu uant tu plei tu-DEI", "answer": "p3", "keywords": ["so"]}
+  ],
+  "review": [
+    {"lesson": "video-games-37", "phrase": "p1"},
+    {"lesson": "video-games-21", "phrase": "p1"},
+    {"lesson": "video-games-8", "phrase": "p2"}
+  ]
+}

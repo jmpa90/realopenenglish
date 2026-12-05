@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "video-games-12",
+  "topic": "video-games",
+  "lesson": 12,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Mi semana de juegos",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 7 a 11 y a contar tu semana de juegos.",
+  "review": [
+    {"lesson": "video-games-9", "phrase": "p1"},
+    {"lesson": "video-games-8", "phrase": "p1"},
+    {"lesson": "video-games-10", "phrase": "p2"},
+    {"lesson": "video-games-11", "phrase": "p1"},
+    {"lesson": "video-games-7", "phrase": "p1"},
+    {"lesson": "video-games-8", "phrase": "p2"},
+    {"lesson": "video-games-7", "phrase": "p2"},
+    {"lesson": "video-games-9", "phrase": "p2"},
+    {"lesson": "video-games-10", "phrase": "p3"},
+    {"lesson": "video-games-11", "phrase": "p2"},
+    {"lesson": "video-games-9", "phrase": "p3"},
+    {"lesson": "video-games-8", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"lesson": "video-games-8", "question": "q1"},
+    {"lesson": "video-games-9", "question": "q1"},
+    {"lesson": "video-games-7", "question": "q1"},
+    {"lesson": "video-games-11", "question": "q1"},
+    {"lesson": "video-games-10", "question": "q2"}
+  ]
+}

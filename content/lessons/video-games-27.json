@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "video-games-27",
+  "topic": "video-games",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi semana de juegos",
+  "goal_es": "Vas a poder decir cuántas horas juegas a la semana, en qué parte del día, qué pasa los fines de semana y preguntar cada cuánto juega alguien.",
+  "slots": [
+    {"id": "nweek", "type": "choice", "ask_es": "¿Cuánto juegas a la semana, más o menos?", "options": [{"en": "thirty minutes", "es": "treinta minutos", "say": "ZER-ti MI-nits"}, {"en": "one hour", "es": "una hora", "say": "uan AU-er"}, {"en": "two hours", "es": "dos horas", "say": "tu AU-ers"}, {"en": "five hours", "es": "cinco horas", "say": "faiv AU-ers"}, {"en": "ten hours", "es": "diez horas", "say": "ten AU-ers"}, {"en": "twenty hours", "es": "veinte horas", "say": "TUEN-ti AU-ers"}]},
+    {"id": "dpart", "type": "choice", "ask_es": "¿En qué parte del día juegas, normalmente?", "options": [{"en": "morning", "es": "mañana", "say": "MOR-ning"}, {"en": "afternoon", "es": "tarde", "say": "af-ter-NUN"}, {"en": "evening", "es": "noche", "say": "IIV-ning"}]},
+    {"id": "wkmore", "type": "choice", "ask_es": "Los fines de semana, ¿juegas más o menos?", "options": [{"en": "more", "es": "más", "say": "mor"}, {"en": "less", "es": "menos", "say": "les"}, {"en": "a lot", "es": "mucho", "say": "a lat"}, {"en": "very little", "es": "muy poco", "say": "VE-ri LI-tol"}]},
+    {"id": "afterdin", "type": "choice", "ask_es": "¿Qué haces después de cenar?", "options": [{"en": "play a little", "es": "juego un rato", "say": "plei a LI-tol"}, {"en": "watch TV", "es": "veo tele", "say": "uach ti-VII"}, {"en": "rest", "es": "descanso", "say": "rest"}, {"en": "read", "es": "leo", "say": "riid"}, {"en": "go to bed", "es": "me acuesto", "say": "gou tu bed"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I play around {nweek} a week.", "es": "Juego como {nweek} a la semana.", "say": "ai plei a-RAUND {nweek} a uiik"},
+    {"id": "p2", "en": "I usually play in the {dpart}.", "es": "Normalmente juego en la {dpart}.", "say": "ai IU-yu-a-li plei in de {dpart}"},
+    {"id": "p3", "en": "How often do you play?", "es": "¿Cada cuánto juegas tú?", "say": "jau O-fen du iu plei", "reply": {"en": "Twice a week.", "es": "Dos veces a la semana.", "say": "tuais a uiik"}},
+    {"id": "p4", "en": "On weekends, I play {wkmore}.", "es": "Los fines de semana juego {wkmore}.", "say": "on UIIK-ends ai plei {wkmore}"},
+    {"id": "p5", "en": "After dinner, I {afterdin}.", "es": "Después de cenar, {afterdin}.", "say": "AF-ter DI-ner ai {afterdin}"}
+  ],
+  "words": [
+    {"en": "around", "es": "como, más o menos", "say": "a-RAUND", "note_es": "Va antes de un número que no es exacto."},
+    {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
+    {"en": "On weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+    {"en": "After dinner", "es": "después de cenar", "say": "AF-ter DI-ner"}
+  ],
+  "tip": {"id": "in-the-morning", "title_es": "Mañana, tarde y noche llevan in the", "scene_es": "Cuentas en qué parte del día juegas.", "phrases": ["p2"], "focus": ["in"], "show": {"kind": "missing", "options": ["in", "on", "at"]}, "text_es": "Mañana, tarde y noche llevan «in the»: «in the morning», «in the evening»."},
+  "hunt": [
+    {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
+    {"en": "a week", "es": "a la semana", "say": "a uiik"},
+    {"en": "daily reward", "es": "premio diario", "say": "DEI-li ri-UORD", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "in", "options": ["in", "on", "a"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How much do you play a week?", "es": "¿Cuánto juegas a la semana?", "say": "jau mach du iu plei a uiik", "answer": "p1", "keywords": ["around", "week"]},
+    {"id": "q2", "en": "When do you usually play?", "es": "¿Cuándo juegas normalmente?", "say": "uen du iu IU-yu-a-li plei", "answer": "p2", "keywords": ["usually"]},
+    {"id": "q3", "en": "What do you do after dinner?", "es": "¿Qué haces después de cenar?", "say": "uat du iu du AF-ter DI-ner", "answer": "p5", "keywords": ["after"]}
+  ],
+  "review": [
+    {"lesson": "video-games-25", "phrase": "p1"},
+    {"lesson": "video-games-25", "phrase": "p2"},
+    {"lesson": "video-games-7", "phrase": "p2"}
+  ]
+}

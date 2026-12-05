@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "video-games-19",
+  "topic": "video-games",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Cuánto cuesta el juego?",
+  "goal_es": "Vas a poder preguntar cuánto cuesta un juego, decir un precio en pesos, si te parece caro, si pagas por tus juegos y en qué mes juegas más.",
+  "slots": [
+    {"id": "price", "type": "choice", "ask_es": "Piensa en un juego pagado. ¿Cuántos miles de pesos cuesta?", "options": [{"en": "two", "es": "dos", "say": "tu"}, {"en": "five", "es": "cinco", "say": "faiv"}, {"en": "ten", "es": "diez", "say": "ten"}, {"en": "twenty", "es": "veinte", "say": "TUEN-ti"}, {"en": "forty", "es": "cuarenta", "say": "FOR-ti"}, {"en": "sixty", "es": "sesenta", "say": "SIKS-ti"}]},
+    {"id": "costly", "type": "choice", "ask_es": "¿Qué te parece ese precio?", "options": [{"en": "expensive", "es": "caro", "say": "ik-SPEN-siv"}, {"en": "cheap", "es": "barato", "say": "chiip"}, {"en": "OK", "es": "razonable", "say": "ou-KEI"}]},
+    {"id": "payfreq", "type": "choice", "ask_es": "¿Pagas por tus juegos?", "options": [{"en": "always", "es": "siempre", "say": "OL-ueis"}, {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}, {"en": "never", "es": "nunca", "say": "NE-ver"}]},
+    {"id": "pmonth", "type": "choice", "ask_es": "¿En qué mes juegas más?", "options": [{"en": "January", "es": "enero", "say": "YA-niu-e-ri"}, {"en": "February", "es": "febrero", "say": "FE-bru-e-ri"}, {"en": "July", "es": "julio", "say": "yu-LAI"}, {"en": "September", "es": "septiembre", "say": "sep-TEM-ber"}, {"en": "December", "es": "diciembre", "say": "di-SEM-ber"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "How much is the game?", "es": "¿Cuánto cuesta el juego?", "say": "jau mach is de gueim", "reply": {"en": "Thirty thousand pesos.", "es": "Treinta mil pesos.", "say": "ZER-ti ZAU-sand PEI-sous"}},
+    {"id": "p2", "en": "It's {price} thousand pesos.", "es": "Cuesta {price} mil pesos.", "say": "its {price} ZAU-sand PEI-sous"},
+    {"id": "p3", "en": "It's {costly} for me.", "es": "Para mí es {costly}.", "say": "its {costly} for mi"},
+    {"id": "p4", "en": "I {payfreq} pay for my games.", "es": "Yo {payfreq} pago por mis juegos.", "say": "ai {payfreq} pei for mai gueims"},
+    {"id": "p5", "en": "In {pmonth}, I play more.", "es": "En {pmonth} juego más.", "say": "in {pmonth} ai plei mor"}
+  ],
+  "words": [
+    {"en": "How much", "es": "cuánto cuesta", "say": "jau mach", "note_es": "Sirve para preguntar un precio."},
+    {"en": "thousand", "es": "mil", "say": "ZAU-sand"},
+    {"en": "pesos", "es": "pesos", "say": "PEI-sous"},
+    {"en": "pay for", "es": "pagar por", "say": "pei for"}
+  ],
+  "tip": {"id": "how-much", "title_es": "El precio se pregunta con How much", "scene_es": "Estás viendo un juego y quieres saber cuánto cuesta.", "phrases": ["p1"], "focus": ["How much"], "show": {"kind": "place"}, "text_es": "Para preguntar un precio, «How much» va primero. Después, lo que quieres comprar."},
+  "hunt": [
+    {"en": "How much", "es": "cuánto cuesta", "say": "jau mach"},
+    {"en": "pay", "es": "pagar", "say": "pei"},
+    {"en": "free to play", "es": "se juega gratis", "say": "fri tu plei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "pay", "options": ["pay", "pesos", "much"]},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "much", "options": ["much", "for", "more"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How much is a new game?", "es": "¿Cuánto cuesta un juego nuevo?", "say": "jau mach is a nu gueim", "answer": "p2", "keywords": ["pesos"]},
+    {"id": "q2", "en": "Is it expensive?", "es": "¿Es caro?", "say": "is it ik-SPEN-siv", "answer": "p3", "keywords": ["for", "me"]},
+    {"id": "q3", "en": "Do you pay for your games?", "es": "¿Pagas por tus juegos?", "say": "du iu pei for ior gueims", "answer": "p4", "keywords": ["pay"]}
+  ],
+  "review": [
+    {"lesson": "video-games-17", "phrase": "p2"},
+    {"lesson": "video-games-7", "phrase": "p3"},
+    {"lesson": "video-games-2", "phrase": "p1"}
+  ]
+}

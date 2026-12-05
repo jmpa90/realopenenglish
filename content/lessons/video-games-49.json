@@ -1,0 +1,52 @@
+{
+  "format": 2,
+  "id": "video-games-49",
+  "topic": "video-games",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuando era joven",
+  "goal_es": "Vas a poder contar a qué jugabas cuando eras joven, qué había en tu casa, en qué juegas ahora y preguntarle lo mismo a otra persona.",
+  "slots": [
+    {"id": "oldgame", "type": "choice", "ask_es": "¿A qué jugabas cuando eras joven?", "options": [{"en": "outside", "es": "afuera", "say": "aut-SAID"}, {"en": "soccer", "es": "a la pelota", "say": "SA-ker"}, {"en": "cards", "es": "a las cartas", "say": "kards"}, {"en": "marbles", "es": "a las bolitas", "say": "MAR-bols"}, {"en": "board games", "es": "juegos de mesa", "say": "bord gueims"}, {"en": "arcade games", "es": "juegos de arcade", "say": "ar-KEID gueims"}, {"en": "video games", "es": "videojuegos", "say": "VI-di-ou gueims"}]},
+    {"id": "hadthen", "type": "choice", "ask_es": "¿Qué había en tu casa?", "options": [{"en": "no computer", "es": "no teníamos computador", "say": "nou kom-PIU-ter"}, {"en": "one TV", "es": "teníamos una tele", "say": "uan ti-VII"}, {"en": "a small TV", "es": "teníamos una tele chica", "say": "a smol ti-VII"}, {"en": "an old console", "es": "teníamos una consola antigua", "say": "an ould KAN-soul"}, {"en": "no phones", "es": "no teníamos celulares", "say": "nou founs"}, {"en": "a radio", "es": "teníamos una radio", "say": "a REI-di-ou"}]},
+    {"id": "nowhow", "type": "choice", "ask_es": "¿En qué juegas ahora?", "options": [{"en": "on my phone", "es": "en el celular", "say": "on mai foun"}, {"en": "on my computer", "es": "en el computador", "say": "on mai kom-PIU-ter"}, {"en": "on my tablet", "es": "en la tablet", "say": "on mai TA-blet"}, {"en": "on a console", "es": "en una consola", "say": "on a KAN-soul"}, {"en": "online", "es": "en línea", "say": "ON-lain"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "When I was young, I played {oldgame}.", "es": "Cuando era joven, jugaba {oldgame}.", "say": "uen ai uas iang ai pleid {oldgame}"},
+    {"id": "p2", "en": "We had {hadthen} at home.", "es": "En la casa {hadthen}.", "say": "ui jad {hadthen} at joum"},
+    {"id": "p3", "en": "Now I play {nowhow}.", "es": "Ahora juego {nowhow}.", "say": "nau ai plei {nowhow}"},
+    {"id": "p4", "en": "What did you play when you were young?", "es": "¿A qué jugabas cuando eras joven?", "say": "uat did iu plei uen iu uer iang", "reply": {"en": "Soccer, in the street.", "es": "A la pelota, en la calle.", "say": "SA-ker in de striit"}},
+    {"id": "p5", "en": "It was very simple then.", "es": "En esa época todo era muy simple.", "say": "it uas VE-ri SIM-pol den"}
+  ],
+  "words": [
+    {"en": "young", "es": "joven", "say": "iang"},
+    {"en": "were", "es": "eras, eran", "say": "uer", "note_es": "Es como was, pero para you y para varias cosas."},
+    {"en": "at home", "es": "en la casa", "say": "at joum"},
+    {"en": "simple", "es": "simple, sencillo", "say": "SIM-pol"}
+  ],
+  "tip": {"id": "when-i-was", "title_es": "La historia empieza con When I was young", "scene_es": "Le cuentas a alguien más joven a qué jugabas.", "phrases": ["p1"], "focus": ["When I was young"], "show": {"kind": "place"}, "text_es": "«When I was young» abre la historia. Después va lo que hacías, en pasado."},
+  "hunt": [
+    {"en": "young", "es": "joven", "say": "iang"},
+    {"en": "simple", "es": "simple, sencillo", "say": "SIM-pol"},
+    {"en": "old school", "es": "a la antigua", "say": "ould skul", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "Now", "options": ["Now", "were", "very"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "young", "options": ["young", "home", "very"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "And when you were young?", "es": "¿Y cuando eras joven?", "say": "and uen iu uer iang", "answer": "p1", "keywords": ["young", "played"]},
+    {"id": "q2", "en": "Did you have a computer?", "es": "¿Tenían computador?", "say": "did iu jav a kom-PIU-ter", "answer": "p2", "keywords": ["had"]},
+    {"id": "q3", "en": "How do you play now?", "es": "¿En qué juegas ahora?", "say": "jau du iu plei nau", "answer": "p3", "keywords": ["now"]}
+  ],
+  "review": [
+    {"lesson": "video-games-37", "phrase": "p1"},
+    {"lesson": "video-games-1", "phrase": "p1"},
+    {"lesson": "video-games-9", "phrase": "p1"}
+  ]
+}

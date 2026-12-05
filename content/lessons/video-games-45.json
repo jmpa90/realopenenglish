@@ -1,0 +1,54 @@
+{
+  "format": 2,
+  "id": "video-games-45",
+  "topic": "video-games",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Jugamos el sábado?",
+  "goal_es": "Vas a poder invitar a alguien a jugar, proponer dónde, ofrecer llevar algo, decir cómo es mejor y despedirte hasta la hora acordada.",
+  "slots": [
+    {"id": "meetday", "type": "choice", "ask_es": "¿Qué día podrían jugar?", "options": [{"en": "Friday", "es": "viernes", "say": "FRAI-dei"}, {"en": "Saturday", "es": "sábado", "say": "SA-ter-dei"}, {"en": "Sunday", "es": "domingo", "say": "SAN-dei"}, {"en": "Monday", "es": "lunes", "say": "MAN-dei"}, {"en": "Wednesday", "es": "miércoles", "say": "UENS-dei"}]},
+    {"id": "pwhere", "type": "choice", "ask_es": "¿Dónde podrían jugar?", "options": [{"en": "at my house", "es": "en mi casa", "say": "at mai jaus"}, {"en": "at your house", "es": "en tu casa", "say": "at ior jaus"}, {"en": "online", "es": "en línea", "say": "ON-lain"}]},
+    {"id": "bring", "type": "choice", "ask_es": "¿Qué podrías llevar tú?", "options": [{"en": "the snacks", "es": "algo para picar", "say": "de snaks"}, {"en": "the drinks", "es": "las bebidas", "say": "de drinks"}, {"en": "pizza", "es": "pizza", "say": "PIIT-sa"}, {"en": "my games", "es": "mis juegos", "say": "mai gueims"}, {"en": "my controller", "es": "mi control", "say": "mai kon-TROU-ler"}]},
+    {"id": "mtime", "type": "choice", "ask_es": "¿A qué hora?", "options": [{"en": "five", "es": "las cinco", "say": "faiv"}, {"en": "six", "es": "las seis", "say": "siks"}, {"en": "seven", "es": "las siete", "say": "SE-ven"}, {"en": "eight", "es": "las ocho", "say": "eit"}, {"en": "nine", "es": "las nueve", "say": "nain"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Do you want to play on {meetday}?", "es": "¿Quieres jugar el {meetday}?", "say": "du iu uant tu plei on {meetday}", "reply": {"en": "Sure. Let's play.", "es": "Ya. Juguemos.", "say": "shur lets plei"}},
+    {"id": "p2", "en": "Let's play {pwhere}.", "es": "Juguemos {pwhere}.", "say": "lets plei {pwhere}"},
+    {"id": "p3", "en": "I'll bring {bring}.", "es": "Yo llevo {bring}.", "say": "ail bring {bring}"},
+    {"id": "p4", "en": "It's better with friends.", "es": "Es mejor con amigos.", "say": "its BE-ter uiz frends"},
+    {"id": "p5", "en": "OK. See you at {mtime}.", "es": "Ya. Nos vemos a {mtime}.", "say": "ou-KEI sii iu at {mtime}"}
+  ],
+  "words": [
+    {"en": "Let's", "es": "hagamos algo juntos", "say": "lets", "note_es": "Let's play es «juguemos»."},
+    {"en": "I'll bring", "es": "yo llevo, yo traigo", "say": "ail bring", "note_es": "I'll sirve para ofrecer algo."},
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "friends", "es": "amigos, amigas", "say": "frends"},
+    {"en": "OK", "es": "ya, bueno", "say": "ou-KEI"}
+  ],
+  "tip": {"id": "lets", "title_es": "Para proponer algo: Let's", "scene_es": "Quieres juntarte a jugar con alguien.", "phrases": ["p2"], "focus": ["Let's"], "show": {"kind": "place"}, "text_es": "Para proponer algo juntos, la frase empieza con «Let's»: «Let's play», juguemos."},
+  "hunt": [
+    {"en": "Let's", "es": "hagamos algo juntos", "say": "lets"},
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "game night", "es": "noche de juegos", "say": "gueim nait", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "bring", "options": ["bring", "better", "see"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where do you want to play?", "es": "¿Dónde quieres jugar?", "say": "uer du iu uant tu plei", "answer": "p2", "keywords": ["let's", "play"]},
+    {"id": "q2", "en": "What can you bring?", "es": "¿Qué puedes llevar?", "say": "uat kan iu bring", "answer": "p3", "keywords": ["bring"]},
+    {"id": "q3", "en": "Is it fun to play alone?", "es": "¿Es entretenido jugar sin nadie más?", "say": "is it fan tu plei a-LOUN", "answer": "p4", "keywords": ["better"]}
+  ],
+  "review": [
+    {"lesson": "video-games-41", "phrase": "p1"},
+    {"lesson": "video-games-29", "phrase": "p1"},
+    {"lesson": "video-games-33", "phrase": "p1"}
+  ]
+}

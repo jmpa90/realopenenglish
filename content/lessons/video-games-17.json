@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "video-games-17",
+  "topic": "video-games",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿A qué hora juegas?",
+  "goal_es": "Vas a poder preguntar a qué hora juega alguien y decir a qué hora paras, qué día juegas más y después de qué hora no juegas nunca.",
+  "slots": [
+    {"id": "pday", "type": "choice", "ask_es": "¿Qué día juegas más?", "options": [{"en": "Mondays", "es": "lunes", "say": "MAN-deis"}, {"en": "Tuesdays", "es": "martes", "say": "TUS-deis"}, {"en": "Wednesdays", "es": "miércoles", "say": "UENS-deis"}, {"en": "Thursdays", "es": "jueves", "say": "ZERS-deis"}, {"en": "Fridays", "es": "viernes", "say": "FRAI-deis"}, {"en": "Saturdays", "es": "sábados", "say": "SA-ter-deis"}, {"en": "Sundays", "es": "domingos", "say": "SAN-deis"}]},
+    {"id": "stoptime", "type": "choice", "ask_es": "¿A qué hora paras de jugar, normalmente?", "options": [{"en": "nine", "es": "las nueve", "say": "nain"}, {"en": "ten", "es": "las diez", "say": "ten"}, {"en": "ten thirty", "es": "las diez y media", "say": "ten ZER-ti"}, {"en": "eleven", "es": "las once", "say": "i-LE-ven"}, {"en": "eleven thirty", "es": "las once y media", "say": "i-LE-ven ZER-ti"}, {"en": "twelve", "es": "las doce", "say": "tuelv"}]},
+    {"id": "latest", "type": "choice", "ask_es": "¿Después de qué hora no juegas nunca?", "options": [{"en": "ten", "es": "las diez", "say": "ten"}, {"en": "eleven", "es": "las once", "say": "i-LE-ven"}, {"en": "twelve", "es": "las doce", "say": "tuelv"}, {"en": "one", "es": "la una", "say": "uan"}, {"en": "two", "es": "las dos", "say": "tu"}, {"en": "three", "es": "las tres", "say": "zrii"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What time do you play?", "es": "¿A qué hora juegas?", "say": "uat taim du iu plei", "reply": {"en": "At nine, after work.", "es": "A las nueve, después del trabajo.", "say": "at nain AF-ter uerk"}},
+    {"id": "p2", "en": "I stop at {stoptime}.", "es": "Paro a {stoptime}.", "say": "ai stap at {stoptime}"},
+    {"id": "p3", "en": "I play more on {pday}.", "es": "Juego más los {pday}.", "say": "ai plei mor on {pday}"},
+    {"id": "p4", "en": "I never play after {latest}.", "es": "Nunca juego después de {latest}.", "say": "ai NE-ver plei AF-ter {latest}"},
+    {"id": "p5", "en": "What day do you play?", "es": "¿Qué día juegas tú?", "say": "uat dei du iu plei", "reply": {"en": "On Sundays, with my friends.", "es": "Los domingos, con mis amigos.", "say": "on SAN-deis uiz mai frends"}}
+  ],
+  "words": [
+    {"en": "stop", "es": "parar, dejar de jugar", "say": "stap"},
+    {"en": "more", "es": "más", "say": "mor"},
+    {"en": "never", "es": "nunca", "say": "NE-ver", "note_es": "Va antes de la acción: I never play."},
+    {"en": "after", "es": "después de", "say": "AF-ter"},
+    {"en": "What day", "es": "qué día", "say": "uat dei"}
+  ],
+  "tip": {"id": "time-at-on", "title_es": "At con la hora, on con el día", "scene_es": "Cuentas a qué hora paras de jugar.", "phrases": ["p2", "p3"], "focus": ["at"], "show": {"kind": "missing", "options": ["at", "on"]}, "text_es": "Antes de la hora va «at»: «at ten». Antes del día va «on»: «on Fridays»."},
+  "hunt": [
+    {"en": "What time", "es": "a qué hora", "say": "uat taim"},
+    {"en": "stop", "es": "parar", "say": "stap"},
+    {"en": "one more game", "es": "una partida más", "say": "uan mor gueim", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "at", "options": ["at", "on", "more"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "on", "options": ["on", "at", "stop"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When do you stop?", "es": "¿A qué hora paras?", "say": "uen du iu stap", "answer": "p2", "keywords": ["stop", "at"]},
+    {"id": "q2", "en": "What day do you play more?", "es": "¿Qué día juegas más?", "say": "uat dei du iu plei mor", "answer": "p3", "keywords": ["more", "on"]},
+    {"id": "q3", "en": "Do you play very late?", "es": "¿Juegas muy tarde?", "say": "du iu plei VE-ri leit", "answer": "p4", "keywords": ["never", "after"]}
+  ],
+  "review": [
+    {"lesson": "video-games-7", "phrase": "p1"},
+    {"lesson": "video-games-1", "phrase": "p3"},
+    {"lesson": "video-games-11", "phrase": "p1"}
+  ]
+}

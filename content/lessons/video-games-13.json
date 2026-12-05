@@ -1,0 +1,50 @@
+{
+  "format": 2,
+  "id": "video-games-13",
+  "topic": "video-games",
+  "lesson": 13,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Y tú juegas?",
+  "goal_es": "Vas a poder responder que sí juegas, decir qué es lo que más juegas, devolver la pregunta y reaccionar a lo que te cuentan.",
+  "slots": [
+    {"id": "kind", "type": "choice", "ask_es": "¿Qué juegos te gustan mucho?", "options": [{"en": "puzzle games", "es": "los juegos de puzzle", "say": "PA-sol gueims"}, {"en": "card games", "es": "los juegos de cartas", "say": "kard gueims"}, {"en": "sports games", "es": "los juegos de deportes", "say": "sports gueims"}, {"en": "racing games", "es": "los juegos de carreras", "say": "REI-sing gueims"}, {"en": "adventure games", "es": "los juegos de aventuras", "say": "ad-VEN-cher gueims"}, {"en": "shooting games", "es": "los juegos de disparos", "say": "SHU-ting gueims"}, {"en": "fighting games", "es": "los juegos de pelea", "say": "FAI-ting gueims"}, {"en": "word games", "es": "los juegos de palabras", "say": "uerd gueims"}]},
+    {"id": "when", "type": "choice", "ask_es": "¿Cuándo juegas?", "options": [{"en": "at night", "es": "en la noche", "say": "at nait"}, {"en": "late at night", "es": "tarde en la noche", "say": "leit at nait"}, {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"}, {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"}, {"en": "after work", "es": "después del trabajo", "say": "AF-ter uerk"}, {"en": "after class", "es": "después de clases", "say": "AF-ter klas"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Yes, I do. I really like games.", "es": "Sí. Me gustan mucho los juegos.", "say": "ies ai du ai RII-li laik gueims"},
+    {"id": "p2", "en": "I play {kind} the most.", "es": "Lo que más juego son {kind}.", "say": "ai plei {kind} de moust"},
+    {"id": "p3", "en": "And you? Do you play video games?", "es": "¿Y tú? ¿Juegas videojuegos?", "say": "and iu du iu plei VI-di-ou gueims", "reply": {"en": "Yes, I do. I love them.", "es": "Sí. Me encantan.", "say": "ies ai du ai lav dem"}},
+    {"id": "p4", "en": "Really? That's great.", "es": "¿En serio? Qué bueno.", "say": "RII-li dats greit"},
+    {"id": "p5", "en": "Me too. I play {when}.", "es": "Yo también. Juego {when}.", "say": "mi tu ai plei {when}"}
+  ],
+  "words": [
+    {"en": "Yes, I do", "es": "sí", "say": "ies ai du", "note_es": "Se responde con el mismo do de la pregunta."},
+    {"en": "And you", "es": "¿y tú?", "say": "and iu"},
+    {"en": "the most", "es": "lo que más", "say": "de moust"},
+    {"en": "That's great", "es": "qué bueno", "say": "dats greit"}
+  ],
+  "tip": {"id": "short-answers", "title_es": "Para decir que sí: Yes, I do", "scene_es": "Alguien te pregunta si juegas videojuegos.", "phrases": ["p1"], "focus": ["do"], "show": {"kind": "missing", "options": ["do", "play"]}, "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».", "why_es": "La pregunta es «Do you play video games?». La respuesta corta repite el do: «Yes, I do». Si es que no, «No, I don't»."},
+  "hunt": [
+    {"en": "Me too", "es": "yo también", "say": "mi tu"},
+    {"en": "That's great", "es": "qué bueno", "say": "dats greit"},
+    {"en": "what about you", "es": "¿y tú?", "say": "uat a-BAUT iu", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "too", "options": ["too", "do", "great"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you like games?", "es": "¿Te gustan los juegos?", "say": "du iu laik gueims", "answer": "p1", "keywords": ["yes", "do"]},
+    {"id": "q2", "en": "What do you play the most?", "es": "¿Qué es lo que más juegas?", "say": "uat du iu plei de moust", "answer": "p2", "keywords": ["most"]},
+    {"id": "q3", "en": "When do you play?", "es": "¿Cuándo juegas?", "say": "uen du iu plei", "answer": "p5", "keywords": ["play"]}
+  ],
+  "review": [
+    {"lesson": "video-games-1", "phrase": "p1"},
+    {"lesson": "video-games-2", "phrase": "p1"},
+    {"lesson": "video-games-3", "phrase": "p2"}
+  ]
+}

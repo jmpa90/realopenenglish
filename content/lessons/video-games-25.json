@@ -1,0 +1,54 @@
+{
+  "format": 2,
+  "id": "video-games-25",
+  "topic": "video-games",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi rato de juego",
+  "goal_es": "Vas a poder contar dónde juegas normalmente, qué haces primero, con quién juegas después y preguntar dónde juega otra persona.",
+  "slots": [
+    {"id": "uwhere", "type": "choice", "ask_es": "¿Dónde juegas, normalmente?", "options": [{"en": "on the couch", "es": "en el sillón", "say": "on de kauch"}, {"en": "in bed", "es": "en la cama", "say": "in bed"}, {"en": "in my room", "es": "en mi pieza", "say": "in mai rum"}, {"en": "at the table", "es": "en la mesa", "say": "at de TEI-bol"}, {"en": "on the bus", "es": "en la micro", "say": "on de bas"}, {"en": "at my desk", "es": "en mi escritorio", "say": "at mai desk"}]},
+    {"id": "first", "type": "choice", "ask_es": "¿Qué haces primero, antes de jugar?", "options": [{"en": "have dinner", "es": "ceno", "say": "jav DI-ner"}, {"en": "have tea", "es": "tomo once", "say": "jav tii"}, {"en": "take a shower", "es": "me ducho", "say": "teik a SHAU-er"}, {"en": "wash the dishes", "es": "lavo la loza", "say": "uash de DI-shis"}, {"en": "finish my work", "es": "termino mi trabajo", "say": "FI-nish mai uerk"}, {"en": "do my homework", "es": "hago mis tareas", "say": "du mai JOUM-uerk"}]},
+    {"id": "who", "type": "choice", "ask_es": "¿Con quién te gusta jugar?", "options": [{"en": "alone", "es": "[solo/a]", "say": "a-LOUN"}, {"en": "online", "es": "en línea", "say": "ON-lain"}, {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"}, {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"}, {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"}, {"en": "with my grandkids", "es": "con mis nietos", "say": "uiz mai GRAND-kids"}]},
+    {"id": "somuch", "type": "choice", "ask_es": "A veces, ¿cuánto juegas?", "options": [{"en": "too much", "es": "demasiado", "say": "tu mach"}, {"en": "all night", "es": "toda la noche", "say": "ol nait"}, {"en": "all afternoon", "es": "toda la tarde", "say": "ol af-ter-NUN"}, {"en": "very late", "es": "hasta muy tarde", "say": "VE-ri leit"}, {"en": "very little", "es": "muy poco", "say": "VE-ri LI-tol"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I usually play {uwhere}.", "es": "Normalmente juego {uwhere}.", "say": "ai IU-yu-a-li plei {uwhere}"},
+    {"id": "p2", "en": "First, I {first}.", "es": "Primero, {first}.", "say": "ferst ai {first}"},
+    {"id": "p3", "en": "Then I play {who}.", "es": "Después juego {who}.", "say": "den ai plei {who}"},
+    {"id": "p4", "en": "Where do you usually play?", "es": "¿Dónde juegas tú, normalmente?", "say": "uer du iu IU-yu-a-li plei", "reply": {"en": "On the couch, after dinner.", "es": "En el sillón, después de cenar.", "say": "on de kauch AF-ter DI-ner"}},
+    {"id": "p5", "en": "Sometimes I play {somuch}.", "es": "A veces juego {somuch}.", "say": "SAM-taims ai plei {somuch}"}
+  ],
+  "words": [
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+    {"en": "First", "es": "primero", "say": "ferst"},
+    {"en": "Then", "es": "después, luego", "say": "den"},
+    {"en": "Where", "es": "dónde", "say": "uer"},
+    {"en": "Sometimes", "es": "a veces", "say": "SAM-taims"}
+  ],
+  "tip": {"id": "first-then", "title_es": "First y después Then", "scene_es": "Cuentas qué haces antes de jugar.", "phrases": ["p2", "p3"], "focus": ["First"], "show": {"kind": "missing", "options": ["First", "Then"]}, "text_es": "Lo primero empieza con «First». Lo que viene después, con «Then»."},
+  "hunt": [
+    {"en": "First", "es": "primero", "say": "ferst"},
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+    {"en": "loading", "es": "cargando", "say": "LOU-ding", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "First", "options": ["First", "Then", "play"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "Then", "options": ["Then", "First", "usually"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where do you like to play?", "es": "¿Dónde te gusta jugar?", "say": "uer du iu laik tu plei", "answer": "p1", "keywords": ["usually"]},
+    {"id": "q2", "en": "What do you do first?", "es": "¿Qué haces primero?", "say": "uat du iu du ferst", "answer": "p2", "keywords": ["first"]},
+    {"id": "q3", "en": "And then?", "es": "¿Y después?", "say": "and den", "answer": "p3", "keywords": ["then", "play"]}
+  ],
+  "review": [
+    {"lesson": "video-games-17", "phrase": "p2"},
+    {"lesson": "video-games-1", "phrase": "p3"},
+    {"lesson": "video-games-9", "phrase": "p2"}
+  ]
+}

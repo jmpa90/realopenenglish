@@ -1,0 +1,54 @@
+{
+  "format": 2,
+  "id": "video-games-37",
+  "topic": "video-games",
+  "lesson": 37,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Un rato para jugar, en orden",
+  "goal_es": "Vas a poder contar cuánto tiempo tuviste para jugar, qué hiciste primero, con quién jugaste y hace cuánto empezaste tu juego.",
+  "slots": [
+    {"id": "hadtime", "type": "choice", "ask_es": "Piensa en la última vez que jugaste. ¿Cuánto tiempo tuviste?", "options": [{"en": "ten minutes", "es": "diez minutos", "say": "ten MI-nits"}, {"en": "an hour", "es": "una hora", "say": "an AU-er"}, {"en": "two hours", "es": "dos horas", "say": "tu AU-ers"}, {"en": "all afternoon", "es": "toda la tarde", "say": "ol af-ter-NUN"}, {"en": "very little time", "es": "muy poco tiempo", "say": "VE-ri LI-tol taim"}]},
+    {"id": "before", "type": "choice", "ask_es": "¿Qué hiciste antes de jugar?", "options": [{"en": "had dinner", "es": "cené", "say": "jad DI-ner"}, {"en": "made tea", "es": "preparé té", "say": "meid tii"}, {"en": "took a shower", "es": "me duché", "say": "tuk a SHAU-er"}, {"en": "came home", "es": "llegué a la casa", "say": "keim joum"}, {"en": "did my work", "es": "hice mi trabajo", "say": "did mai uerk"}]},
+    {"id": "who", "type": "choice", "ask_es": "¿Con quién te gusta jugar?", "options": [{"en": "alone", "es": "[solo/a]", "say": "a-LOUN"}, {"en": "online", "es": "en línea", "say": "ON-lain"}, {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"}, {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"}, {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"}, {"en": "with my grandkids", "es": "con mis nietos", "say": "uiz mai GRAND-kids"}]},
+    {"id": "agowhen", "type": "choice", "ask_es": "¿Hace cuánto empezaste el juego que juegas ahora?", "options": [{"en": "two days", "es": "dos días", "say": "tu deis"}, {"en": "a week", "es": "una semana", "say": "a uiik"}, {"en": "a month", "es": "un mes", "say": "a manz"}, {"en": "a year", "es": "un año", "say": "a yir"}, {"en": "five years", "es": "cinco años", "say": "faiv yirs"}, {"en": "many years", "es": "muchos años", "say": "ME-ni yirs"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I had {hadtime} to play.", "es": "Tuve {hadtime} para jugar.", "say": "ai jad {hadtime} tu plei"},
+    {"id": "p2", "en": "First, I {before}.", "es": "Primero, {before}.", "say": "ferst ai {before}"},
+    {"id": "p3", "en": "After that, I played {who}.", "es": "Después de eso, jugué {who}.", "say": "AF-ter dat ai pleid {who}"},
+    {"id": "p4", "en": "Did you see the new game?", "es": "¿Viste el juego nuevo?", "say": "did iu sii de nu gueim", "reply": {"en": "Yes, I saw it yesterday.", "es": "Sí, lo vi ayer.", "say": "ies ai so it IES-ter-dei"}},
+    {"id": "p5", "en": "I started my game {agowhen} ago.", "es": "Empecé mi juego hace {agowhen}.", "say": "ai STAR-tid mai gueim {agowhen} a-GOU"}
+  ],
+  "words": [
+    {"en": "had", "es": "tuve", "say": "jad", "note_es": "Es el pasado de have. Cambia entera."},
+    {"en": "After that", "es": "después de eso", "say": "AF-ter dat"},
+    {"en": "see", "es": "ver", "say": "sii"},
+    {"en": "started", "es": "empecé", "say": "STAR-tid"},
+    {"en": "ago", "es": "hace (tanto tiempo)", "say": "a-GOU", "note_es": "Va al final: a week ago."}
+  ],
+  "tip": {"id": "past-irregular", "title_es": "Have cambia entera: had", "scene_es": "Cuentas cuánto tiempo tuviste para jugar.", "phrases": ["p1"], "focus": ["had"], "show": {"kind": "missing", "options": ["had", "have"]}, "text_es": "«Have» es tener. En el pasado no lleva «ed»: cambia a «had», tuve."},
+  "hunt": [
+    {"en": "had", "es": "tuve, tuviste, tuvo", "say": "jad"},
+    {"en": "ago", "es": "hace (tanto tiempo)", "say": "a-GOU"},
+    {"en": "last save", "es": "última partida guardada", "say": "last seiv", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "that", "options": ["that", "first", "ago"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "had", "options": ["had", "see", "started"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Did you have time to play?", "es": "¿Tuviste tiempo para jugar?", "say": "did iu jav taim tu plei", "answer": "p1", "keywords": ["had"]},
+    {"id": "q2", "en": "What did you do first?", "es": "¿Qué hiciste primero?", "say": "uat did iu du ferst", "answer": "p2", "keywords": ["first"]},
+    {"id": "q3", "en": "When did you start your game?", "es": "¿Cuándo empezaste tu juego?", "say": "uen did iu start ior gueim", "answer": "p5", "keywords": ["started", "ago"]}
+  ],
+  "review": [
+    {"lesson": "video-games-33", "phrase": "p1"},
+    {"lesson": "video-games-29", "phrase": "p1"},
+    {"lesson": "video-games-25", "phrase": "p2"}
+  ]
+}
