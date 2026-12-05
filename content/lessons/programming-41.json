@@ -53,7 +53,7 @@
   "hunt": [
     {"en": "think", "es": "creer, opinar", "say": "zink"},
     {"en": "feel", "es": "sentir, sentirse", "say": "fiil"},
-    {"en": "no worries", "es": "no te preocupes", "say": "nou UE-ris", "heard": true}
+    {"en": "no worries", "es": "no te preocupes", "say": "nou UER-is", "heard": true}
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
