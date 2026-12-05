@@ -1,0 +1,18 @@
+```json
+{
+ "decision": "approved",
+ "reason_es": "",
+ "issues": [
+  "2: «los anuncios que saltan» suena raro; en Chile se dice «los anuncios que aparecen solos»"
+ ],
+ "nits": [
+  {
+   "lesson": "gen-digital-marketing-2",
+   "find": "los anuncios que saltan",
+   "replace": "los anuncios que aparecen solos"
+  }
+ ],
+ "lessons": [],
+ "lexicon": []
+}
+```

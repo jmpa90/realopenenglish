@@ -24,16 +24,33 @@ the worker does nothing and the page is exactly as before.
    - *write*: Claude Opus 5.5 (adaptive thinking, effort high, streaming) writes the three sessions as one
      ```json block, described by a JSON Schema at the end of the system prompt. It is not sent as structured output:
      compiled, that schema is too large for the API ("The compiled grammar is too large"). An answer that does not
-     parse is a repair round like a validator error; only the short screening call uses structured output. Its system prompt is the authors' brief, the spec and plan excerpts, six example lessons and the
-     lexicon (about 34k tokens, cached for an hour). It may decline.
+     parse is a repair round like a validator error; only the short screening call uses structured output. Its
+     system prompt (`prompts.py`, about 41k tokens, cached for an hour) holds what sessions 1 to 3 need of the
+     authors' brief (sections 3 to 11), the spec (2, 3.1 to 3.3, 4.1 to 4.5, 5.1) and the plan (1, 3); one whole
+     answer that passed the validator and the review (`example_set.json`); the lexicon and every respelling in use;
+     and the rules of a generated topic, which say where the validator is stricter than documents written for human
+     authors (no `sound`, the openers, "I'm a big fan" but not "a fan of", the words refused before session 9, the
+     24 characters of a name slot, `place` and `order_words`, names said their own way). Left out on purpose: units 4
+     to 12, gates, the generic topic and hand-made example lessons ("I work", "I'm a nurse", "I sing"). The request
+     names the keywords near the interest that other topics already have, and for a row, the row's own. It may
+     decline.
+   - *before validating*, the worker fixes what has one right answer (`checks.normalize`), and lists it in the
+     next repair and the logs: a `sound` (no notice before week 5), `listen` or `reply` is left out; a lexicon
+     addition of a word that already has a respelling is dropped (the existing form wins: an addition made every
+     lesson of other topics with that word an error the writer never saw); a word with one binding form (the
+     lexicon's, else the one every lesson uses, but never a name said its own way, "real" as rei-AL) is written in
+     it. Keywords another topic or interest has are left out, as before.
    - *validate*: `tools/validate_content.py` itself (packaged, not copied) runs on a scratch copy of `content/`
-     with the new topic in it (`backend/generator/checks.py`). Errors go back for repair, up to 3 rounds. The validator's warnings about the
+     with the new topic in it (`backend/generator/checks.py`). Errors go back for repair, up to 3 rounds, grouped by
+     lesson with the phrase they name (`phrases[4] (p5)`), with the draft in the answer's own shape; a repair may
+     send only the lessons it changes (a lesson left out stays as it was). The validator's warnings about the
      topic (a respelling CMUdict disagrees with, a new word above its unit's level) go along in a repair the errors
      caused and never cause a round of their own; a set is published with the warnings that remain, and the owner's
      email lists them. The package carries a subset of CMUdict, so a word outside it is not compared.
    - *review*: a separate pass (effort medium) against the reviewer checklist. The reviewer either approves, with a
-     short list of nits (exact text and its replacement, applied mechanically and validated again; a nit the
-     validator refuses is dropped), or rewrites the set, which is validated and reviewed again. **A topic is published
+     short list of nits (exact text and its replacement, applied mechanically and validated again; if the validator
+     refuses the result, every nit is dropped), or rewrites the lessons that need it, which are validated and
+     reviewed again. It sees the validator's warnings. **A topic is published
      only when the validator and the reviewer both pass.** Not approved after 2 rounds, it ends as `failed-review`:
      nothing is published and the owner gets an email.
    - *publish*: lessons and lexicon go to `content/generated/<topic>/`, the topic joins
@@ -180,11 +197,13 @@ the API are stored whole (up to 1500 characters, with anything shaped like a key
   starts unless its worst case (US$ 1.5) fits under the cap. At the cap jobs stop as `capped` and learners keep the
   generic topic. The count restarts on the 1st (UTC).
 - One topic may cost at most US$ 8 (`TOPIC_BUDGET_USD`).
-- Expected cost per topic (Opus 5.5: US$ 4 in, 20 out, 0.20 cache read per million tokens; a 1-hour cache write is
-  twice the input price): the write is about 34k prompt tokens written to the cache (≈ US$ 0.27) plus 15–25k output
-  tokens with thinking (≈ US$ 0.30–0.50); a review that approves is ≈ US$ 0.10–0.20; each repair or review with
-  fixes ≈ US$ 0.35–0.55. **Typically US$ 0.8–1.2 a topic, US$ 3 in a bad case**: 15 to 25 topics a month under the cap.
-  The owner's email shows the real figure for each topic.
+- Expected calls and cost per topic (Opus 5.5: US$ 4 in, 20 out, 0.20 cache read per million tokens; a 1-hour cache
+  write is twice the input price), as the recorded runs estimate them (`test_recorded.py`: text at 3.2 characters a
+  token, thinking assumed at 12k tokens with effort high and 4k with medium): the screening ≈ US$ 0.01; the write is
+  about 41k prompt tokens written to the cache (≈ US$ 0.33) plus about 18k output tokens with thinking (≈ US$ 0.36);
+  a review ≈ US$ 0.11; a repair or a partial rewrite ≈ US$ 0.15–0.40. **A set that passes at once: 3 calls, about
+  US$ 0.80; with one repair or a second review: 4 calls, US$ 0.95–1.20; US$ 3 in a bad case** (three repairs and a
+  rewrite). 15 to 25 topics a month under the cap. The owner's email shows the real figure for each topic.
 
 ## Turning it on and off (the owner, from a phone)
 
@@ -230,7 +249,7 @@ owner one copy per run (sample data) and a summary instead of one BCC per learne
 | Worker | `backend/generator/` (`worker.py`, `llm.py`, `prompts.py`, `checks.py`, `awsio.py`) |
 | SDK pin | `backend/generator/requirements.txt` (anthropic 2.16.0, hashes, Lambda python3.13 x86_64) |
 | Package | `tools/build_worker.py` (CI deploys it on every push) |
-| Tests | `backend/generator/test_worker.py` (Claude mocked; `fixtures/lesson_set.json` is a valid answer, rewritten by hand under rules version 2) |
+| Tests | `backend/generator/test_worker.py` (Claude mocked; `example_set.json` is a valid answer, rewritten by hand under rules version 2, and the prompt's example); `backend/generator/test_recorded.py` (whole runs replayed from `fixtures/recorded/`, below) |
 | Rules version | `backend/interest.py` (`GEN_VERSION`, `REGENERATE`, `stale`) |
 | Infra | `infra/site.yaml`: `GeneratorQueue` (+ dead letters), `WorkerFunction`, `WorkerEvents`, `GeneratorTopic` |
 | Page | `js/own.js` (`finds`, `findRows`, `genWants`, `genNext`, `ownFromAbout`), `js/logic.js` (`mergeGenerated`, `genFirst`), `js/app/generated.js` (`genReport`, `genCheck`, `genSays`, `ownList`), `js/app/setup.js` and `profile.js` (where it is typed) |
@@ -250,3 +269,42 @@ home showed "Estamos preparando tus clases de «Marketing digital»…" next to 
 published; home then says "Algo falló…" with the office topic. The reason and the cost are on `gen#…` in DynamoDB and
 in the worker's logs (not read: no AWS access from that session); the cost is at most `TOPIC_BUDGET_USD` (8). The
 request starts again when a learner reports it more than an hour later (`RETRY_AFTER`), which costs again.
+
+**Why it failed (diagnosed offline, without the API or AWS, 5 Dec 2026).** The worker was run locally with only
+the network call replaced: the answers were written to the prompts it really sends, playing the model, for
+«marketing digital», «yoga» and «fotografía» (the row `photography`). Since gen-beekeeping, the validator had
+learnt the visual «Fíjate», CEFR-J, CMUdict, `{he}`, pronunciation by level and rules version 2, and the prompt
+had not kept up. What broke a run, worst first:
+
+1. *Repairs that could not converge.* A lexicon addition of a word that already had a respelling ("hour" as "aur";
+   seven lessons of other topics say "AU-er") turned those seven lessons into errors, reported on files the writer
+   never saw, with "fix every problem; change nothing else". The writer fixed what it could see and sent the same
+   set again: after three repairs, `failed: still invalid after 3 repairs` (four long calls, about 40 minutes): the
+   live run's end. The stored reason kept only 200 characters of the errors.
+2. *A prompt that contradicted the validator.* Its schema required a `sound` in every lesson (none is shown before
+   week 5, and the brief said "never in weeks 1 to 4"); it called "I'm a big fan." right, while "I'm a big fan of
+   yoga." is refused; it proposed facts like "Bees make honey." (a noun opener is refused); it never said that
+   "paid ads" or "sponsored posts" count as past tenses, that a name slot counts as 24 characters ("My favorite
+   photographer is {who}." is too long), which keywords other topics have, or that a `place` needs two other
+   pieces. It also carried the brief's units 4 to 12 (replies, "listen"), the spec's section 5.2 and six hand-made
+   lessons that say "I work", "I'm a nurse" and "I sing".
+3. *A repair round trip that lost data.* The draft went back with its lexicon as an object while the answer had to
+   be a list: a writer that copied it lost every lexicon addition without a word. A row topic was never told it
+   replaced its row (`row_info` was never set). Any two cut answers in the life of a job failed it.
+
+The fixes are in the list of "How it works" above. The validator is unchanged. Still only a real run can tell
+the real thinking length and cost (`max_tokens` 64000 stays; two cut answers in a row still end the job), and
+whether the reviewer rewrites more often than these runs assume.
+
+## Recorded runs
+
+`backend/generator/fixtures/recorded/<case>/` holds whole runs: `case.json` (the request and what must happen:
+the state, the effort of each call, the repairs, reviews and validator rounds, a cost bound, the published
+lexicon) and one file per call, `NN-<kind>.txt`, the model's answer as written to the real prompt. The test
+replays them through the real worker, prompts, parser, validator, repairs and review; only the SDK client is a
+stand-in. A call with no answer left fails the test and prints the request it needed: a change to a prompt or a
+rule that changes what the worker asks shows up there, before a real run pays for it. `marketing`, `yoga` and
+`photography` were written to the prompt as it is now (`photography` with a partial rewrite by the reviewer and a
+second review); `photography-before` and `yoga-before` are answers written to the old prompt, which used to end
+as the live run did and now publish after one repair. To add a case, write `01-screen.txt` and the answers in
+turn, reading the request the test prints for each missing one; never call the API for it.

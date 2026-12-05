@@ -1,0 +1,10 @@
+```json
+{
+ "decision": "approved",
+ "reason_es": "",
+ "issues": [],
+ "nits": [],
+ "lessons": [],
+ "lexicon": []
+}
+```
