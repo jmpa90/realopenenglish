@@ -1,0 +1,309 @@
+{
+  "format": 2,
+  "id": "formula1-43",
+  "topic": "formula1",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Qué te pareció la carrera?",
+  "goal_es": "Vas a poder preguntar y decir qué te pareció la carrera, cómo te sentiste al final y quién podría ganar la próxima vez.",
+  "slots": [
+    {
+      "id": "racewas",
+      "type": "choice",
+      "ask_es": "¿Cómo fue la última carrera que viste?",
+      "options": [
+        {
+          "en": "great",
+          "es": "muy buena",
+          "say": "greit"
+        },
+        {
+          "en": "boring",
+          "es": "aburrida",
+          "say": "BO-ring"
+        },
+        {
+          "en": "close",
+          "es": "apretada",
+          "say": "klous"
+        },
+        {
+          "en": "long",
+          "es": "larga",
+          "say": "long"
+        },
+        {
+          "en": "crazy",
+          "es": "loca",
+          "say": "KREI-si"
+        },
+        {
+          "en": "fun",
+          "es": "entretenida",
+          "say": "fan"
+        }
+      ]
+    },
+    {
+      "id": "mood",
+      "type": "choice",
+      "ask_es": "¿Cómo te sentiste al final?",
+      "options": [
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "sad",
+          "es": "triste",
+          "say": "sad"
+        },
+        {
+          "en": "tired",
+          "es": "[cansado/a]",
+          "say": "TAI-erd"
+        },
+        {
+          "en": "calm",
+          "es": "[tranquilo/a]",
+          "say": "kam"
+        },
+        {
+          "en": "angry",
+          "es": "[enojado/a]",
+          "say": "AN-gri"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "What did you think of the race?",
+      "es": "¿Qué te pareció la carrera?",
+      "say": "uat did iu zink ov de reis",
+      "reply": {
+        "en": "I think it was very exciting.",
+        "es": "Creo que estuvo muy emocionante.",
+        "say": "ai zink it uas VE-ri ik-SAI-ting"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I think it was a {racewas} race.",
+      "es": "Creo que fue una carrera {racewas}.",
+      "say": "ai zink it uas a {racewas} reis"
+    },
+    {
+      "id": "p3",
+      "en": "I felt {mood} at the end.",
+      "es": "Al final me sentí {mood}.",
+      "say": "ai felt {mood} at de end"
+    },
+    {
+      "id": "p4",
+      "en": "Maybe next time.",
+      "es": "Quizás la próxima vez.",
+      "say": "MEI-bi nekst taim"
+    },
+    {
+      "id": "p5",
+      "en": "So I'm going to watch the next race.",
+      "es": "Así que voy a ver la próxima carrera.",
+      "say": "sou aim GOU-ing tu uach de nekst reis"
+    }
+  ],
+  "words": [
+    {
+      "en": "felt",
+      "es": "me sentí",
+      "say": "felt"
+    },
+    {
+      "en": "of",
+      "es": "de",
+      "say": "ov",
+      "note_es": "«What did you think of the race?» es «¿Qué te pareció la carrera?»."
+    },
+    {
+      "en": "the end",
+      "es": "el final",
+      "say": "de end"
+    },
+    {
+      "en": "Maybe",
+      "es": "quizás",
+      "say": "MEI-bi"
+    },
+    {
+      "en": "So",
+      "es": "así que",
+      "say": "sou"
+    }
+  ],
+  "tip": {
+    "id": "so",
+    "title_es": "Así que: So",
+    "scene_es": "Terminas de contar qué te pareció la carrera.",
+    "phrases": [
+      "p5"
+    ],
+    "focus": [
+      "So"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "So",
+        "Maybe"
+      ]
+    },
+    "text_es": "Para cerrar con una conclusión, la frase empieza con «So»: así que.",
+    "why_es": "«So» une lo que pasó con lo que viene: «I felt happy. So I'm going to watch the next race». Sirve en cualquier historia, y se dice mucho al conversar."
+  },
+  "hunt": [
+    {
+      "en": "Maybe",
+      "es": "quizás",
+      "say": "MEI-bi"
+    },
+    {
+      "en": "felt",
+      "es": "me sentí",
+      "say": "felt"
+    },
+    {
+      "en": "on the podium",
+      "es": "en el podio",
+      "say": "on de POU-di-am",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "felt",
+      "options": [
+        "felt",
+        "think",
+        "so"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What did you think of the race?",
+      "es": "¿Qué te pareció la carrera?",
+      "say": "uat did iu zink ov de reis",
+      "answer": "p2",
+      "keywords": [
+        "think"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How did you feel?",
+      "es": "¿Cómo te sentiste?",
+      "say": "jau did iu fiil",
+      "answer": "p3",
+      "keywords": [
+        "felt"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "And the next race?",
+      "es": "¿Y la próxima carrera?",
+      "say": "and de nekst reis",
+      "answer": "p5",
+      "keywords": [
+        "going",
+        "next"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-41",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "formula1-37",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "formula1-39",
+      "phrase": "p2"
+    }
+  ],
+  "listen": {
+    "title_es": "Dos personas, después de la carrera",
+    "gloss": [
+      {
+        "en": "good",
+        "es": "buena",
+        "say": "gud"
+      },
+      {
+        "en": "Me",
+        "es": "yo",
+        "say": "mi"
+      }
+    ],
+    "lines": [
+      {
+        "who": "a",
+        "en": "What did you think of the race?",
+        "es": "¿Qué te pareció la carrera?",
+        "say": "uat did iu zink ov de reis"
+      },
+      {
+        "who": "b",
+        "en": "I think it was very good.",
+        "es": "Creo que estuvo muy buena.",
+        "say": "ai zink it uas VE-ri gud"
+      },
+      {
+        "who": "a",
+        "en": "Me too. The start was great.",
+        "es": "Yo también. La largada estuvo muy buena.",
+        "say": "mi tu de start uas greit"
+      },
+      {
+        "who": "b",
+        "en": "Maybe next time we can go.",
+        "es": "Quizás la próxima vez podemos ir.",
+        "say": "MEI-bi nekst taim ui kan gou"
+      }
+    ],
+    "about_es": [
+      "De una carrera",
+      "De una comida",
+      "Del trabajo"
+    ]
+  }
+}

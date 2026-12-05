@@ -1,0 +1,304 @@
+{
+  "format": 2,
+  "id": "formula1-47",
+  "topic": "formula1",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Algún día, al autódromo",
+  "goal_es": "Vas a poder proponer ir a una carrera, ofrecerte a buscar entradas, comparar la Fórmula 1 de antes y de ahora, e invitar a alguien.",
+  "slots": [
+    {
+      "id": "cmp",
+      "type": "choice",
+      "ask_es": "¿Cómo encuentras la Fórmula 1 hoy, comparada con antes?",
+      "options": [
+        {
+          "en": "better",
+          "es": "mejor",
+          "say": "BE-ter"
+        },
+        {
+          "en": "more exciting",
+          "es": "más emocionante",
+          "say": "mor ik-SAI-ting"
+        },
+        {
+          "en": "the same",
+          "es": "igual",
+          "say": "de seim"
+        },
+        {
+          "en": "worse",
+          "es": "peor",
+          "say": "uers"
+        },
+        {
+          "en": "more boring",
+          "es": "más aburrida",
+          "say": "mor BO-ring"
+        }
+      ]
+    },
+    {
+      "id": "tripto",
+      "type": "choice",
+      "ask_es": "De las carreras en América, ¿a cuál te gustaría ir?",
+      "options": [
+        {
+          "en": "Brazil",
+          "es": "Brasil",
+          "say": "bra-SIL"
+        },
+        {
+          "en": "Mexico",
+          "es": "México",
+          "say": "MEK-si-kou"
+        },
+        {
+          "en": "Miami",
+          "es": "Miami",
+          "say": "mai-A-mi"
+        },
+        {
+          "en": "Las Vegas",
+          "es": "Las Vegas",
+          "say": "las VEI-gas"
+        },
+        {
+          "en": "Canada",
+          "es": "Canadá",
+          "say": "KA-na-da"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Let's go to a race one day.",
+      "es": "Vamos a una carrera algún día.",
+      "say": "lets gou tu a reis uan dei"
+    },
+    {
+      "id": "p2",
+      "en": "I'll look for cheap tickets.",
+      "es": "Yo busco entradas baratas.",
+      "say": "ail luk for chiip TI-kets"
+    },
+    {
+      "id": "p3",
+      "en": "I think Formula 1 is {cmp} now.",
+      "es": "Creo que la Fórmula 1 está {cmp} ahora.",
+      "say": "ai zink FOR-miu-la uan is {cmp} nau"
+    },
+    {
+      "id": "p4",
+      "en": "Do you want to come with me?",
+      "es": "¿Quieres venir conmigo?",
+      "say": "du iu uant tu kam uiz mi",
+      "reply": {
+        "en": "Yes, I'd like that.",
+        "es": "Sí, me encantaría.",
+        "say": "ies aid laik dat"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "{tripto} is closer than Europe.",
+      "es": "{tripto} está más cerca que Europa.",
+      "say": "{tripto} is KLOU-ser dan IU-rop"
+    }
+  ],
+  "words": [
+    {
+      "en": "look for",
+      "es": "buscar",
+      "say": "luk for"
+    },
+    {
+      "en": "cheap",
+      "es": "barato, barata",
+      "say": "chiip"
+    },
+    {
+      "en": "tickets",
+      "es": "entradas",
+      "say": "TI-kets"
+    },
+    {
+      "en": "come",
+      "es": "venir",
+      "say": "kam"
+    },
+    {
+      "en": "closer than",
+      "es": "más cerca que",
+      "say": "KLOU-ser dan"
+    }
+  ],
+  "tip": {
+    "id": "ill-offer",
+    "title_es": "Para ofrecerte: I'll",
+    "scene_es": "Propones ir a una carrera y te ofreces a buscar las entradas.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "I'll"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'll",
+        "I"
+      ]
+    },
+    "text_es": "«I look» es lo que haces siempre. Para ofrecerte ahora: «I'll look», yo busco.",
+    "why_es": "«I'll» es la forma corta para ofrecer algo en el momento: «I'll look for cheap tickets», «I'll make the coffee». Es lo que dices cuando te ofreces a hacer algo por otra persona."
+  },
+  "hunt": [
+    {
+      "en": "cheap",
+      "es": "barato",
+      "say": "chiip"
+    },
+    {
+      "en": "closer",
+      "es": "más cerca",
+      "say": "KLOU-ser"
+    },
+    {
+      "en": "sold out",
+      "es": "agotado",
+      "say": "sould aut",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "look",
+      "options": [
+        "look",
+        "come",
+        "than"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you want to do?",
+      "es": "¿Qué quieres hacer?",
+      "say": "uat du iu uant tu du",
+      "answer": "p1",
+      "keywords": [
+        "race"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Who's going to look for tickets?",
+      "es": "¿Quién va a buscar las entradas?",
+      "say": "jus GOU-ing tu luk for TI-kets",
+      "answer": "p2",
+      "keywords": [
+        "look",
+        "tickets"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What do you think of it now?",
+      "es": "¿Qué te parece ahora?",
+      "say": "uat du iu zink ov it nau",
+      "answer": "p3",
+      "keywords": [
+        "think",
+        "now"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-45",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "formula1-45",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "formula1-3",
+      "phrase": "p1"
+    }
+  ],
+  "listen": {
+    "title_es": "Dos amigos hacen planes",
+    "gloss": [
+      {
+        "en": "ten",
+        "es": "diez",
+        "say": "ten"
+      },
+      {
+        "en": "coffee",
+        "es": "café",
+        "say": "KO-fi"
+      }
+    ],
+    "lines": [
+      {
+        "who": "a",
+        "en": "Let's watch the race on Sunday.",
+        "es": "Veamos la carrera el domingo.",
+        "say": "lets uach de reis on SAN-dei"
+      },
+      {
+        "who": "b",
+        "en": "OK. What time?",
+        "es": "Ya. ¿A qué hora?",
+        "say": "ou-KEI uat taim"
+      },
+      {
+        "who": "a",
+        "en": "At ten. I'll make coffee.",
+        "es": "A las diez. Yo hago café.",
+        "say": "at ten ail meik KO-fi"
+      },
+      {
+        "who": "b",
+        "en": "Great. See you on Sunday.",
+        "es": "Buenísimo. Nos vemos el domingo.",
+        "say": "greit sii iu on SAN-dei"
+      }
+    ],
+    "about_es": [
+      "De ver una carrera juntos",
+      "De ir al médico",
+      "De un cumpleaños"
+    ]
+  }
+}

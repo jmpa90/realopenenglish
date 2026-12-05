@@ -1,0 +1,272 @@
+{
+  "format": 2,
+  "id": "formula1-49",
+  "topic": "formula1",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuando era joven",
+  "goal_es": "Vas a poder contar qué hacías con las carreras cuando eras joven, quién fue tu primer piloto favorito y con quién las ves ahora.",
+  "slots": [
+    {
+      "id": "young",
+      "type": "choice",
+      "ask_es": "Cuando eras joven, ¿qué hacías con las carreras?",
+      "options": [
+        {
+          "en": "watched every race",
+          "es": "veía todas las carreras",
+          "say": "uacht EV-ri reis"
+        },
+        {
+          "en": "liked fast cars",
+          "es": "me gustaban los autos rápidos",
+          "say": "laikt fast kars"
+        },
+        {
+          "en": "had toy cars",
+          "es": "tenía autitos",
+          "say": "jad toi kars"
+        },
+        {
+          "en": "loved the races",
+          "es": "me encantaban las carreras",
+          "say": "lavd de REI-sis"
+        },
+        {
+          "en": "didn't watch races",
+          "es": "no veía carreras",
+          "say": "DI-dent uach REI-sis"
+        }
+      ]
+    },
+    {
+      "id": "firstdriver",
+      "name_of": "person",
+      "type": "name",
+      "optional": true,
+      "ask_es": "¿Cómo se llama el piloto que más te gustaba de joven?",
+      "placeholder_es": "Escribe su nombre"
+    },
+    {
+      "id": "who",
+      "type": "choice",
+      "ask_es": "¿Con quién las ves?",
+      "options": [
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "with my friends",
+          "es": "con mis amigos",
+          "say": "uiz mai frends"
+        },
+        {
+          "en": "with my partner",
+          "es": "con mi pareja",
+          "say": "uiz mai PART-ner"
+        },
+        {
+          "en": "with my kids",
+          "es": "con mis hijos",
+          "say": "uiz mai kids"
+        },
+        {
+          "en": "with my grandkids",
+          "es": "con mis nietos",
+          "say": "uiz mai GRAND-kids"
+        },
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "When I was young, I {young}.",
+      "es": "Cuando era joven, {young}.",
+      "say": "uen ai uas iang ai {young}"
+    },
+    {
+      "id": "p2",
+      "en": "My favorite driver was {firstdriver}.",
+      "es": "Mi piloto favorito era {firstdriver}.",
+      "say": "mai FEI-vrit DRAI-ver uas {firstdriver}",
+      "skip": {
+        "en": "I liked many drivers.",
+        "es": "Me gustaban muchos pilotos.",
+        "say": "ai laikt ME-ni DRAI-vers"
+      }
+    },
+    {
+      "id": "p3",
+      "en": "Today, I watch the races {who}.",
+      "es": "Hoy veo las carreras {who}.",
+      "say": "tu-DEI ai uach de REI-sis {who}"
+    },
+    {
+      "id": "p4",
+      "en": "When did you start to watch Formula 1?",
+      "es": "¿Cuándo empezaste a ver la Fórmula 1?",
+      "say": "uen did iu start tu uach FOR-miu-la uan",
+      "reply": {
+        "en": "Years ago, with my dad.",
+        "es": "Hace años, con mi papá.",
+        "say": "yirs a-GOU uiz mai dad"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "It was very different years ago.",
+      "es": "Era muy distinto hace años.",
+      "say": "it uas VE-ri DI-frent yirs a-GOU"
+    }
+  ],
+  "words": [
+    {
+      "en": "young",
+      "es": "joven",
+      "say": "iang"
+    },
+    {
+      "en": "Today",
+      "es": "hoy",
+      "say": "tu-DEI"
+    },
+    {
+      "en": "different",
+      "es": "distinto, distinta",
+      "say": "DI-frent"
+    },
+    {
+      "en": "years",
+      "es": "años",
+      "say": "yirs"
+    }
+  ],
+  "tip": {
+    "id": "when-i-was",
+    "title_es": "Cuando era joven: When I was young",
+    "scene_es": "Cuentas cómo eran las carreras en tu vida antes.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "When I was young"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«When I was young» abre la historia. Después va lo que hacías, en pasado.",
+    "why_es": "Con «When I was young» llevas a quien te escucha a otra época: «When I was young, I watched every race». Después puedes volver al presente con «Today»: «Today, I watch the races with my family». Antes y ahora: eso ya es una historia."
+  },
+  "hunt": [
+    {
+      "en": "young",
+      "es": "joven",
+      "say": "iang"
+    },
+    {
+      "en": "years ago",
+      "es": "hace años",
+      "say": "yirs a-GOU"
+    },
+    {
+      "en": "a legend",
+      "es": "una leyenda",
+      "say": "a LE-yend",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "Today",
+      "options": [
+        "Today",
+        "When",
+        "years"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "young",
+      "options": [
+        "young",
+        "different",
+        "years"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "And when you were young?",
+      "es": "¿Y cuando eras joven?",
+      "say": "and uen iu uer iang",
+      "answer": "p1",
+      "keywords": [
+        "young"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Who was your favorite driver?",
+      "es": "¿Quién era tu piloto favorito?",
+      "say": "ju uas ior FEI-vrit DRAI-ver",
+      "answer": "p2",
+      "keywords": [
+        "favorite",
+        "driver"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who do you watch with today?",
+      "es": "¿Con quién las ves hoy?",
+      "say": "ju du iu uach uiz tu-DEI",
+      "answer": "p3",
+      "keywords": [
+        "today"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-1",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "formula1-37",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "formula1-45",
+      "phrase": "p2"
+    }
+  ]
+}
