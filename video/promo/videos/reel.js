@@ -5,6 +5,7 @@ PROMO.define('reel', async S => {
   await S.loadApp('soccer');
   await S.loadIcons(['volume-2', 'check', 'arrow-right', 'gift', 'ban', 'clock']);
   const W = S.W;
+  const END = 27;   // the end card: the last 3 s
   const bg = S.add('', { w: W, h: S.H, style: 'background:radial-gradient(120% 60% at 50% 0%, #fff3c4 0%, rgba(255,243,196,0) 60%), var(--page)' });
   void bg;
 
@@ -23,8 +24,8 @@ PROMO.define('reel', async S => {
 
   /* the phone, with the real screens */
   const ph = S.phone({ x: 250, y: 2000, w: 580, origin: '50% 6%' });
-  S.key(ph.el, 'y', [[2.4, 2000], [3.2, 400, 'out'], [23.6, 400], [24.4, 2000, 'in']]);
-  S.key(ph.el, 'o', [[2.39, 0], [2.4, 1], [24.4, 1], [24.41, 0]]);
+  S.key(ph.el, 'y', [[2.4, 2000], [3.2, 400, 'out'], [END - 0.4, 400], [END + 0.4, 2000, 'in']]);
+  S.key(ph.el, 'o', [[2.39, 0], [2.4, 1], [END + 0.4, 1], [END + 0.41, 0]]);
 
   // step labels above the phone
   const step = (n, text, t0, t1) => {
@@ -76,10 +77,10 @@ PROMO.define('reel', async S => {
   const row = S.add('', { w: W, y: 185, style: 'display:flex;justify-content:center;gap:16px' });
   chips.forEach(([ic, label], i) => {
     const c = S.add(`<span class="chip on" style="font-size:40px;background:#fff">${S.icon(ic)} ${label}</span>`, { parent: row, inline: true });
-    S.enter(c, t + i * 0.45, { out: 23.6, dy: 30, pop: true, od: 0.3 });
+    S.enter(c, t + i * 0.45, { out: END - 0.4, dy: 30, pop: true, od: 0.3 });
   });
 
-  /* 24 – 30: the end card */
-  PROMO.endCard(S, 24.0);
-  S.vo('end', 24.5, { cap: false });   // the card says it on screen
+  /* the end card */
+  PROMO.endCard(S, END, { quick: true });
+  S.vo('end', END + 0.3, { cap: false });   // the card says it on screen
 });
