@@ -472,6 +472,8 @@
   const UNIT_GOALS = { 3: 'preguntar de vuelta y pedir que te hablen más lento' };
   const UNIT_MOMENTS = { 3: 'real_exchange' };
   const unitOf = n => (n <= 6 ? 1 : n <= SESSIONS ? 2 : 3 + Math.floor((n - UNIT_FROM) / 4));
+  // Pronunciation by level (plan, decision 11): no sound notice before week 5, whatever the lesson file carries.
+  const soundShown = (lesson, n) => !!(lesson && lesson.sound) && unitOf(n) >= 5;
   const strandOf = n => (n < UNIT_FROM ? '' : (n - UNIT_FROM) % 2 === 0 ? 'topic' : 'life');
   const builtId = (b, u) => b + '-u' + u;
   const builtOf = id => { const m = /^(repaso|minuto)-u(\d+)$/.exec(String(id)); return m ? { b: m[1], u: +m[2] } : null; };
@@ -783,7 +785,7 @@
     aboutFacts, notAName, SKIPPED, isSkipped, effective, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
     phraseKeywords, sayForSpanishVoice, buildHandoff, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
-    UNIT_FROM, LAST_UNIT, UNIT_NAMES, UNIT_GOALS, UNIT_MOMENTS, unitOf, strandOf, builtId, builtOf, unitSteps, whereOf, classWhere, unitWritten,
+    UNIT_FROM, LAST_UNIT, UNIT_NAMES, UNIT_GOALS, UNIT_MOMENTS, unitOf, soundShown, strandOf, builtId, builtOf, unitSteps, whereOf, classWhere, unitWritten,
     repasoKeys, unitClasses, minutoRefs, unitQuestions,
     lessonParts, doneSessions, hasLesson, topicById, ownTopics, myTopics, petGone, likedAnimals, planNext, genFirst, mergeGenerated, otraVuelta, weekDays, newestMilestone,
     weekLine, addLog, phraseKey, learn, recallResult, duePhrases, recalled7, bytes, fitProfile,

@@ -115,7 +115,7 @@
         // "Fíjate" comes in the part that teaches the phrase its point is shown in (the sound, in the first part).
         const tipHere = ids.includes((lesson.tip.phrases || [])[0]) || (!ext && !all.includes((lesson.tip.phrases || [])[0]));
         if (tipHere) { askG(raw.tip, ext); S.push({ t: 'tip', ext }); }
-        if (!ext) { askG(raw.sound, false); S.push({ t: 'sound' }); }
+        if (!ext && L.soundShown(lesson, n)) { askG(raw.sound, false); S.push({ t: 'sound' }); }
         lesson.exercises.forEach((e, k) => { if (ids.includes(e.phrase)) S.push({ t: 'ex', e: k, ext }); });
         // A question is asked in the part that teaches its answer: q3 is in the core when a core phrase answers it.
         lesson.dialogue.forEach((q, k) => { if (ids.includes(q.answer)) { need(q, 'dialogue', ext); S.push({ t: 'talk', q: k, ext }); } });
