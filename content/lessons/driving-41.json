@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "driving-41",
+  "topic": "driving",
+  "lesson": 41,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo me siento en la calle",
+  "goal_es": "Vas a poder decir cómo te sientes cuando trabajas, qué piensas de tu trabajo y cómo quedas después de un día largo, y preguntarle a alguien cómo se siente.",
+  "slots": [
+    {"id": "feelw", "type": "choice", "ask_es": "¿Cómo te sientes cuando andas trabajando?", "options": [
+      {"en": "good", "es": "bien", "say": "gud"},
+      {"en": "happy", "es": "[contento/a]", "say": "JA-pi"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "free", "es": "libre", "say": "fri"},
+      {"en": "safe", "es": "[seguro/a]", "say": "seif"},
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}
+    ]},
+    {"id": "feel", "type": "choice", "ask_es": "¿Cómo es tu trabajo?", "options": [
+      {"en": "good", "es": "bueno", "say": "gud"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "tiring", "es": "cansador", "say": "TAI-ring"},
+      {"en": "stressful", "es": "estresante", "say": "STRES-ful"},
+      {"en": "lonely", "es": "solitario", "say": "LOUN-li"},
+      {"en": "fun", "es": "entretenido", "say": "fan"}
+    ]},
+    {"id": "afterbody", "type": "choice", "ask_es": "Después de un día largo, ¿cómo quedas?", "options": [
+      {"en": "I'm fine", "es": "estoy bien", "say": "aim fain"},
+      {"en": "nothing hurts", "es": "no me duele nada", "say": "NA-zing jerts"},
+      {"en": "I'm tired", "es": "estoy [cansado/a]", "say": "aim TAI-erd"},
+      {"en": "my back hurts", "es": "me duele la espalda", "say": "mai bak jerts"},
+      {"en": "my legs hurt", "es": "me duelen las piernas", "say": "mai legs jert"},
+      {"en": "my eyes hurt", "es": "me duelen los ojos", "say": "mai ais jert"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I feel {feelw} on the road.", "es": "En la calle me siento {feelw}.", "say": "ai fiil {feelw} on de roud"},
+    {"id": "p2", "en": "I think my job is {feel}.", "es": "Creo que mi trabajo es {feel}.", "say": "ai zink mai yab is {feel}"},
+    {"id": "p3", "en": "It's late, so I'm going home.", "es": "Es tarde, así que me voy a la casa.", "say": "its leit sou aim GOU-ing joum"},
+    {"id": "p4", "en": "How do you feel today?", "es": "¿Cómo te sientes hoy?", "say": "jau du iu fiil tu-DEI", "reply": {"en": "Fine, thank you.", "es": "Bien, gracias.", "say": "fain zank iu"}},
+    {"id": "p5", "en": "After a long day, {afterbody}.", "es": "Después de un día largo, {afterbody}.", "say": "AF-ter a long dei {afterbody}"}
+  ],
+  "words": [
+    {"en": "I feel", "es": "me siento", "say": "ai fiil"},
+    {"en": "I think", "es": "creo, pienso", "say": "ai zink"},
+    {"en": "late", "es": "tarde", "say": "leit"},
+    {"en": "so", "es": "así que", "say": "sou"},
+    {"en": "today", "es": "hoy", "say": "tu-DEI"},
+    {"en": "long", "es": "largo, larga", "say": "long"}
+  ],
+  "tip": {
+    "id": "so",
+    "title_es": "So es «así que»",
+    "scene_es": "Terminas tu día y te vas a la casa.",
+    "phrases": ["p3"],
+    "focus": ["so"],
+    "show": {"kind": "missing", "options": ["so", "because"]},
+    "text_es": "«So» es «así que»: «It's late, so…». «Because» es «porque».",
+    "why_es": "So une una cosa con lo que viene después: «It's late, so I'm going home», «es tarde, así que me voy a la casa». Because da la razón: «I'm going home because it's late»."
+  },
+  "hunt": [
+    {"en": "I feel", "es": "me siento", "say": "ai fiil"},
+    {"en": "late", "es": "tarde", "say": "leit"},
+    {"en": "take it easy", "es": "tómalo con calma", "say": "teik it II-si", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "so", "options": ["so", "late", "today"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How do you feel on the road?", "es": "¿Cómo te sientes en la calle?", "say": "jau du iu fiil on de roud", "answer": "p1", "keywords": ["feel"]},
+    {"id": "q2", "en": "What do you think of your job?", "es": "¿Qué piensas de tu trabajo?", "say": "uat du iu zink ov ior yab", "answer": "p2", "keywords": ["think"]},
+    {"id": "q3", "en": "Are you going home?", "es": "¿Te vas a la casa?", "say": "ar iu GOU-ing joum", "answer": "p3", "keywords": ["going", "home"]}
+  ],
+  "review": [
+    {"lesson": "driving-2", "phrase": "p3"},
+    {"lesson": "driving-8", "phrase": "p3"}
+  ]
+}
