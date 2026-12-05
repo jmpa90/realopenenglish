@@ -1,0 +1,90 @@
+{
+  "format": 2,
+  "id": "driving-21",
+  "topic": "driving",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien que veo seguido",
+  "goal_es": "Vas a poder contar cuándo trabaja una persona que ves seguido por tu trabajo, qué le gusta y qué no le gusta.",
+  "slots": [
+    {"id": "mate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien que ves seguido por tu trabajo?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
+    {"id": "mshift", "type": "choice", "ask_es": "¿Cuándo trabaja esa persona?", "options": [
+      {"en": "days", "es": "de día", "say": "deis"},
+      {"en": "nights", "es": "de noche", "say": "naits"},
+      {"en": "weekends", "es": "los fines de semana", "say": "UIIK-ends"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "part time", "es": "media jornada", "say": "part taim"},
+      {"en": "a lot", "es": "mucho", "say": "a lat"}
+    ]},
+    {"id": "mlike", "type": "choice", "ask_es": "¿Qué le gusta?", "options": [
+      {"en": "coffee", "es": "el café", "say": "KO-fi"},
+      {"en": "music", "es": "la música", "say": "MIU-sik"},
+      {"en": "soccer", "es": "el fútbol", "say": "SA-ker"},
+      {"en": "driving", "es": "manejar", "say": "DRAI-ving"},
+      {"en": "talking", "es": "conversar", "say": "TO-king"},
+      {"en": "the road", "es": "andar en la calle", "say": "de roud"}
+    ]},
+    {"id": "mdis", "type": "choice", "ask_es": "¿Qué no le gusta?", "options": [
+      {"en": "the traffic", "es": "el tráfico", "say": "de TRA-fik"},
+      {"en": "the rain", "es": "la lluvia", "say": "de rein"},
+      {"en": "the cold", "es": "el frío", "say": "de kould"},
+      {"en": "waiting", "es": "esperar", "say": "UEI-ting"},
+      {"en": "getting up early", "es": "levantarse temprano", "say": "GUE-ting ap ER-li"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{mate} works {mshift}.", "es": "{mate} trabaja {mshift}.", "say": "{mate} uerks {mshift}"},
+    {"id": "p2", "en": "{he} likes {mlike}.", "es": "Le gusta {mlike}.", "say": "{he} laiks {mlike}"},
+    {"id": "p3", "en": "{he} doesn't like {mdis}.", "es": "No le gusta {mdis}.", "say": "{he} DA-sent laik {mdis}"},
+    {"id": "p4", "en": "Do you know {mate}?", "es": "¿Conoces a {mate}?", "say": "du iu nou {mate}", "reply": {"en": "Yes, I do.", "es": "Sí.", "say": "ies ai du"}},
+    {"id": "p5", "en": "I see {mate} a lot.", "es": "Veo a {mate} muy seguido.", "say": "ai sii {mate} a lat"}
+  ],
+  "words": [
+    {"en": "He", "es": "él", "say": "ji"},
+    {"en": "works", "es": "trabaja (otra persona)", "say": "uerks"},
+    {"en": "likes", "es": "le gusta", "say": "laiks"},
+    {"en": "doesn't", "es": "no (de otra persona)", "say": "DA-sent"},
+    {"en": "see", "es": "ver", "say": "sii"}
+  ],
+  "tip": {
+    "id": "third-s",
+    "title_es": "Cuando hablas de otra persona, una s",
+    "scene_es": "Cuentas cuándo trabaja esa persona.",
+    "phrases": ["p1"],
+    "focus": ["works"],
+    "show": {"kind": "missing", "options": ["works", "work"]},
+    "text_es": "Yo: «I work». Otra persona: «works», con s al final.",
+    "why_es": "En español cambia el final: trabajo, trabaja. En inglés la acción de otra persona suma una s: «I work», «Rosa works»; «I like», «She likes». Para decir que no, doesn't: «He doesn't like the rain»."
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La s del final se oye",
+    "text_es": "La s final de works se pronuncia. Sin ella, parece que hablas de ti.",
+    "words": [
+      {"en": "works", "say": "uerks", "mark": "s", "mark_say": "s"}
+    ]
+  },
+  "hunt": [
+    {"en": "works", "es": "trabaja", "say": "uerks"},
+    {"en": "likes", "es": "le gusta", "say": "laiks"},
+    {"en": "loves the road", "es": "le encanta la calle", "say": "lavs de roud", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "likes", "options": ["likes", "works", "see"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When does {mate} work?", "es": "¿Cuándo trabaja {mate}?", "say": "uen das {mate} uerk", "answer": "p1", "keywords": ["works"]},
+    {"id": "q2", "en": "What does {mate} like?", "es": "¿Qué le gusta a {mate}?", "say": "uat das {mate} laik", "answer": "p2", "keywords": ["likes"]},
+    {"id": "q3", "en": "Do you see {mate} a lot?", "es": "¿Ves seguido a {mate}?", "say": "du iu sii {mate} a lat", "answer": "p5", "keywords": ["see"]}
+  ],
+  "review": [
+    {"lesson": "driving-5", "phrase": "p1"},
+    {"lesson": "driving-5", "phrase": "p2"}
+  ]
+}

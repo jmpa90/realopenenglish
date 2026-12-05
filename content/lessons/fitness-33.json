@@ -1,0 +1,76 @@
+{
+  "format": 2,
+  "id": "fitness-33",
+  "topic": "fitness",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En la tienda de deportes",
+  "goal_es": "Vas a poder pedir algo en una tienda de deportes, preguntar cuánto cuesta, decir de qué color lo quieres, pedir que te muestren otro y dar las gracias.",
+  "slots": [
+    {"id": "item", "type": "choice", "ask_es": "¿Qué pedirías en una tienda de deportes?", "options": [
+      {"en": "some sneakers", "es": "unas zapatillas", "say": "sam SNII-kers"},
+      {"en": "some socks", "es": "unos calcetines", "say": "sam saks"},
+      {"en": "a jacket", "es": "una chaqueta", "say": "a YA-ket"},
+      {"en": "a cap", "es": "un jockey", "say": "a kap"},
+      {"en": "a ball", "es": "una pelota", "say": "a bol"},
+      {"en": "a water bottle", "es": "una botella para el agua", "say": "a UO-ter BA-tol"},
+      {"en": "a yoga mat", "es": "un mat de yoga", "say": "a IOU-ga mat"},
+      {"en": "a swimsuit", "es": "un traje de baño", "say": "a SUIM-sut"}
+    ]},
+    {"id": "color", "type": "choice", "ask_es": "¿De qué color te gusta la ropa para moverte?", "options": [
+      {"en": "black", "es": "negro", "say": "blak"},
+      {"en": "white", "es": "blanco", "say": "uait"},
+      {"en": "blue", "es": "azul", "say": "blu"},
+      {"en": "red", "es": "rojo", "say": "red"},
+      {"en": "gray", "es": "gris", "say": "grei"},
+      {"en": "green", "es": "verde", "say": "griin"},
+      {"en": "pink", "es": "rosado", "say": "pink"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'd like {item}, please.", "es": "Quería {item}, por favor.", "say": "aid laik {item} pliis"},
+    {"id": "p2", "en": "How much is it?", "es": "¿Cuánto cuesta?", "say": "jau mach is it", "reply": {"en": "It's twenty thousand.", "es": "Cuesta veinte mil.", "say": "its TUEN-ti ZAU-sand"}},
+    {"id": "p3", "en": "I'd like it in {color}.", "es": "Lo quería en {color}.", "say": "aid laik it in {color}"},
+    {"id": "p4", "en": "Can I see that one, please?", "es": "¿Puedo ver ese, por favor?", "say": "kan ai sii dat uan pliis", "reply": {"en": "Sure. Here you are.", "es": "Claro. Aquí está.", "say": "shur jir iu ar"}},
+    {"id": "p5", "en": "Thank you very much.", "es": "Muchas gracias.", "say": "zank iu VE-ri mach"}
+  ],
+  "words": [
+    {"en": "I'd like", "es": "quería, quisiera", "say": "aid laik", "note_es": "Es la forma amable de pedir algo."},
+    {"en": "see", "es": "ver", "say": "sii"},
+    {"en": "that one", "es": "ese, esa", "say": "dat uan"},
+    {"en": "Thank you", "es": "gracias", "say": "zank iu"}
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Para pedir: I'd like",
+    "scene_es": "Estás en una tienda de deportes y pides algo.",
+    "phrases": ["p1"],
+    "focus": ["I'd like"],
+    "show": {"kind": "missing", "options": ["I'd like", "I like"]},
+    "text_es": "Para pedir algo: «I'd like». «I like» es «me gusta».",
+    "why_es": "«I like sneakers» cuenta un gusto: me gustan las zapatillas. «I'd like some sneakers» es pedir: quería unas zapatillas. Esa 'd chiquitita cambia todo, y hace que suene amable."
+  },
+  "hunt": [
+    {"en": "Thank you", "es": "gracias", "say": "zank iu"},
+    {"en": "that one", "es": "ese, esa", "say": "dat uan"},
+    {"en": "on sale", "es": "en oferta", "say": "on seil", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "Thank", "options": ["Thank", "see", "like"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Can I help you?", "es": "¿En qué te puedo ayudar?", "say": "kan ai jelp iu", "answer": "p1", "keywords": ["like", "please"]},
+    {"id": "q2", "en": "What color do you want?", "es": "¿De qué color lo quieres?", "say": "uat KA-ler du iu uant", "answer": "p3", "keywords": ["like", "in"]},
+    {"id": "q3", "en": "Is that all?", "es": "¿Eso es todo?", "say": "is dat ol", "answer": "p5", "keywords": ["thank"]}
+  ],
+  "review": [
+    {"lesson": "fitness-17", "phrase": "p3"},
+    {"lesson": "fitness-31", "phrase": "p1"},
+    {"lesson": "fitness-29", "phrase": "p3"}
+  ]
+}

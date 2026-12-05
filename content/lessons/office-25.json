@@ -1,0 +1,86 @@
+{
+  "format": 2,
+  "id": "office-25",
+  "topic": "office",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi mañana en el trabajo",
+  "goal_es": "Vas a poder contar tu mañana en orden: qué haces primero y después, qué haces casi siempre en la mañana y dónde almuerzas.",
+  "slots": [
+    {"id": "then", "type": "choice", "ask_es": "Después de revisar tu correo, ¿qué haces?", "options": [
+      {"en": "have coffee", "es": "tomo café", "say": "jav KO-fi"},
+      {"en": "make calls", "es": "hago llamadas", "say": "meik kols"},
+      {"en": "start work", "es": "empiezo a trabajar", "say": "start uerk"},
+      {"en": "read reports", "es": "leo informes", "say": "riid ri-PORTS"}
+    ]},
+    {"id": "morn", "type": "choice", "ask_es": "¿Qué haces casi siempre en la mañana?", "options": [
+      {"en": "answer emails", "es": "respondo correos", "say": "AN-ser II-meils"},
+      {"en": "have meetings", "es": "tengo reuniones", "say": "jav MII-tings"},
+      {"en": "make calls", "es": "hago llamadas", "say": "meik kols"},
+      {"en": "see clients", "es": "veo clientes", "say": "sii KLAI-ents"},
+      {"en": "write reports", "es": "escribo informes", "say": "rait ri-PORTS"}
+    ]},
+    {"id": "lunchw", "type": "choice", "ask_es": "¿Dónde almuerzas casi siempre?", "options": [
+      {"en": "at my desk", "es": "en mi escritorio", "say": "at mai desk"},
+      {"en": "at home", "es": "en la casa", "say": "at joum"},
+      {"en": "with my team", "es": "con mi equipo", "say": "uiz mai tiim"},
+      {"en": "in the cafeteria", "es": "en el casino", "say": "in de ka-fe-TI-ri-a"},
+      {"en": "out", "es": "afuera", "say": "aut"}
+    ]},
+    {"id": "once", "type": "choice", "ask_es": "¿Qué haces una vez a la semana?", "options": [
+      {"en": "send a report", "es": "mando un informe", "say": "send a ri-PORT"},
+      {"en": "work from home", "es": "trabajo desde la casa", "say": "uerk from joum"},
+      {"en": "call a client", "es": "llamo a un cliente", "say": "kol a KLAI-ent"},
+      {"en": "have a meeting", "es": "tengo una reunión", "say": "jav a MII-ting"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "First, I check my email. Then I {then}.", "es": "Primero reviso mi correo. Después {then}.", "say": "ferst ai chek mai II-meil den ai {then}"},
+    {"id": "p2", "en": "In the morning, I usually {morn}.", "es": "En la mañana casi siempre {morn}.", "say": "in de MOR-ning ai IU-yu-a-li {morn}"},
+    {"id": "p3", "en": "I usually have lunch {lunchw}.", "es": "Casi siempre almuerzo {lunchw}.", "say": "ai IU-yu-a-li jav lanch {lunchw}"},
+    {"id": "p4", "en": "How often do you have meetings?", "es": "¿Cada cuánto tienes reuniones?", "say": "jau O-fen du iu jav MII-tings", "reply": {"en": "Twice a week.", "es": "Dos veces a la semana.", "say": "tuais a uiik"}},
+    {"id": "p5", "en": "Once a week, I {once}.", "es": "Una vez a la semana, {once}.", "say": "uans a uiik ai {once}"}
+  ],
+  "words": [
+    {"en": "First", "es": "primero", "say": "ferst"},
+    {"en": "usually", "es": "casi siempre", "say": "IU-yu-a-li"},
+    {"en": "I check", "es": "reviso", "say": "ai chek"},
+    {"en": "Then", "es": "después", "say": "den"},
+    {"en": "In the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+    {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
+    {"en": "Once a week", "es": "una vez a la semana", "say": "uans a uiik"}
+  ],
+  "tip": {
+    "id": "usually",
+    "title_es": "Usually va antes de la acción",
+    "scene_es": "Te preguntan dónde almuerzas.",
+    "phrases": ["p3"],
+    "focus": ["usually"],
+    "show": {"kind": "place"},
+    "text_es": "«Usually» va entre «I» y la acción: «I usually have lunch». Igual que «always» y «never».",
+    "why_es": "En español «casi siempre» puede ir en varios lugares. En inglés usually tiene uno: después de I y antes de la acción."
+  },
+  "hunt": [
+    {"en": "First", "es": "primero", "say": "ferst"},
+    {"en": "usually", "es": "casi siempre", "say": "IU-yu-a-li"},
+    {"en": "coffee break", "es": "pausa para el café", "say": "KO-fi breik", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "usually", "options": ["usually", "first", "once"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do first?", "es": "¿Qué haces primero?", "say": "uat du iu du ferst", "answer": "p1", "keywords": ["first", "then"]},
+    {"id": "q2", "en": "What do you do in the morning?", "es": "¿Qué haces en la mañana?", "say": "uat du iu du in de MOR-ning", "answer": "p2", "keywords": ["morning"]},
+    {"id": "q3", "en": "Where do you have lunch?", "es": "¿Dónde almuerzas?", "say": "uer du iu jav lanch", "answer": "p3", "keywords": ["lunch"]}
+  ],
+  "review": [
+    {"lesson": "office-17", "phrase": "p3"},
+    {"lesson": "office-23", "phrase": "p1"}
+  ]
+}

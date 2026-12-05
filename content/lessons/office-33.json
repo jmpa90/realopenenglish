@@ -1,0 +1,73 @@
+{
+  "format": 2,
+  "id": "office-33",
+  "topic": "office",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Pedir con amabilidad",
+  "goal_es": "Vas a poder pedir hablar con alguien por teléfono, pedir algo con amabilidad, dar las gracias por la llamada y pedir que te llamen.",
+  "slots": [
+    {"id": "mate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien trabajas?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
+    {"id": "idlike", "type": "choice", "ask_es": "En una oficina te ofrecen ayuda. ¿Qué pides?", "options": [
+      {"en": "some water", "es": "agua", "say": "sam UO-ter"},
+      {"en": "a coffee", "es": "un café", "say": "a KO-fi"},
+      {"en": "a tea", "es": "un té", "say": "a tii"},
+      {"en": "a copy", "es": "una copia", "say": "a KA-pi"},
+      {"en": "more time", "es": "más tiempo", "say": "mor taim"},
+      {"en": "the wifi password", "es": "la clave del wifi", "say": "de UAI-fai PAS-uerd"}
+    ]},
+    {"id": "callme", "type": "choice", "ask_es": "¿Cuándo quieres que te llamen?", "options": [
+      {"en": "today", "es": "hoy", "say": "tu-DEI"},
+      {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+      {"en": "later", "es": "más tarde", "say": "LEI-ter"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"},
+      {"en": "this afternoon", "es": "hoy en la tarde", "say": "dis af-ter-NUN"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Can I speak to {mate}, please?", "es": "¿Puedo hablar con {mate}, por favor?", "say": "kan ai spiik tu {mate} pliis", "reply": {"en": "Yes. One moment, please.", "es": "Sí. Un momento, por favor.", "say": "ies uan MOU-ment pliis"}},
+    {"id": "p2", "en": "I'd like {idlike}, please.", "es": "Quisiera {idlike}, por favor.", "say": "aid laik {idlike} pliis"},
+    {"id": "p3", "en": "Thank you for calling.", "es": "Gracias por llamar.", "say": "zank iu for KO-ling"},
+    {"id": "p4", "en": "Can you call me {callme}, please?", "es": "¿Me puedes llamar {callme}, por favor?", "say": "kan iu kol mi {callme} pliis", "reply": {"en": "Yes, of course.", "es": "Sí, por supuesto.", "say": "ies ov kors"}},
+    {"id": "p5", "en": "Just a moment, please.", "es": "Un momento, por favor.", "say": "yast a MOU-ment pliis"}
+  ],
+  "words": [
+    {"en": "please", "es": "por favor", "say": "pliis"},
+    {"en": "I'd like", "es": "quisiera", "say": "aid laik"},
+    {"en": "Thank you", "es": "gracias", "say": "zank iu"},
+    {"en": "Just a moment", "es": "un momento", "say": "yast a MOU-ment"}
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Para pedir: I'd like",
+    "scene_es": "En la oficina de un cliente te ofrecen algo.",
+    "phrases": ["p2"],
+    "focus": ["I'd like"],
+    "show": {"kind": "missing", "options": ["I'd like", "I like"]},
+    "text_es": "Para pedir algo: «I'd like». «I like» es «me gusta».",
+    "why_es": "La diferencia es una sola letra, la d. «I like coffee» cuenta un gusto. «I'd like a coffee» lo pide con amabilidad, como «quisiera»."
+  },
+  "hunt": [
+    {"en": "please", "es": "por favor", "say": "pliis"},
+    {"en": "Thank you", "es": "gracias", "say": "zank iu"},
+    {"en": "hold on", "es": "espera un momento", "say": "jould on", "heard": true}
+  ],
+  "exercises": [
+    {"type": "order_words", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "like", "options": ["like", "please", "moment"]},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How can I help you?", "es": "¿En qué te puedo ayudar?", "say": "jau kan ai jelp iu", "answer": "p2", "keywords": ["like", "please"]},
+    {"id": "q2", "en": "Is that all?", "es": "¿Eso es todo?", "say": "is dat ol", "answer": "p3", "keywords": ["thank"]},
+    {"id": "q3", "en": "Can I speak to someone in sales?", "es": "¿Puedo hablar con alguien de ventas?", "say": "kan ai spiik tu SAM-uan in seils", "answer": "p5", "keywords": ["moment"]}
+  ],
+  "review": [
+    {"lesson": "office-15", "phrase": "p1"},
+    {"lesson": "office-29", "phrase": "p1"}
+  ]
+}

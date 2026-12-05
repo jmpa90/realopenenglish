@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "id": "office-37",
+  "topic": "office",
+  "lesson": 37,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi día de ayer, en orden",
+  "goal_es": "Vas a poder contar tu día de ayer en orden: cuántas reuniones tuviste, qué hiciste primero, qué escribiste y adónde fuiste después.",
+  "slots": [
+    {"id": "nmeet", "type": "choice", "ask_es": "¿Cuántas reuniones tuviste ayer?", "options": [
+      {"en": "no", "es": "cero", "say": "nou"},
+      {"en": "two", "es": "dos", "say": "tu"},
+      {"en": "three", "es": "tres", "say": "zrii"},
+      {"en": "four", "es": "cuatro", "say": "for"},
+      {"en": "many", "es": "muchas", "say": "ME-ni"},
+      {"en": "too many", "es": "demasiadas", "say": "tu ME-ni"}
+    ]},
+    {"id": "made", "type": "choice", "ask_es": "¿Qué fue lo primero que hiciste?", "options": [
+      {"en": "coffee", "es": "café", "say": "KO-fi"},
+      {"en": "tea", "es": "té", "say": "tii"},
+      {"en": "a list", "es": "una lista", "say": "a list"},
+      {"en": "a call", "es": "una llamada", "say": "a kol"},
+      {"en": "a plan", "es": "un plan", "say": "a plan"}
+    ]},
+    {"id": "wrote", "type": "choice", "ask_es": "¿Qué escribiste?", "options": [
+      {"en": "an email", "es": "un correo", "say": "an II-meil"},
+      {"en": "a long email", "es": "un correo largo", "say": "a long II-meil"},
+      {"en": "many messages", "es": "muchos mensajes", "say": "ME-ni ME-si-yis"},
+      {"en": "a report", "es": "un informe", "say": "a ri-PORT"},
+      {"en": "my notes", "es": "mis apuntes", "say": "mai nouts"}
+    ]},
+    {"id": "went", "type": "choice", "ask_es": "¿Adónde fuiste después?", "options": [
+      {"en": "to lunch", "es": "a almorzar", "say": "tu lanch"},
+      {"en": "to a meeting", "es": "a una reunión", "say": "tu a MII-ting"},
+      {"en": "home", "es": "a la casa", "say": "joum"},
+      {"en": "to the bank", "es": "al banco", "say": "tu de bank"},
+      {"en": "for a coffee", "es": "por un café", "say": "for a KO-fi"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Yesterday I had {nmeet} meetings.", "es": "Ayer tuve {nmeet} reuniones.", "say": "IES-ter-dei ai jad {nmeet} MII-tings"},
+    {"id": "p2", "en": "First, I made {made}.", "es": "Primero hice {made}.", "say": "ferst ai meid {made}"},
+    {"id": "p3", "en": "Then I wrote {wrote}.", "es": "Después escribí {wrote}.", "say": "den ai rout {wrote}"},
+    {"id": "p4", "en": "After that, I went {went}.", "es": "Después de eso fui {went}.", "say": "AF-ter dat ai uent {went}"},
+    {"id": "p5", "en": "What did you do last night?", "es": "¿Qué hiciste anoche?", "say": "uat did iu du last nait", "reply": {"en": "I watched a movie.", "es": "Vi una película.", "say": "ai uacht a MU-vi"}}
+  ],
+  "words": [
+    {"en": "I made", "es": "hice", "say": "ai meid"},
+    {"en": "I wrote", "es": "escribí", "say": "ai rout"},
+    {"en": "I went", "es": "fui", "say": "ai uent"},
+    {"en": "last night", "es": "anoche", "say": "last nait"}
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Ayer escribí: wrote, no write",
+    "scene_es": "Cuentas tu día de ayer.",
+    "phrases": ["p3"],
+    "focus": ["wrote"],
+    "show": {"kind": "missing", "options": ["wrote", "write"]},
+    "text_es": "Hoy es «I write» y ayer, «I wrote». Algunas acciones cambian enteras en el pasado.",
+    "why_es": "Muchas acciones solo suman «-ed»: «call», «called». Otras cambian de forma: «write», «wrote»; «make», «made»; «go», «went». Se aprenden de a una, como en español «voy» y «fui»."
+  },
+  "hunt": [
+    {"en": "wrote", "es": "escribí", "say": "rout"},
+    {"en": "went", "es": "fui", "say": "uent"},
+    {"en": "the other day", "es": "el otro día", "say": "de A-der dei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "made", "options": ["made", "wrote", "went"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How many meetings did you have?", "es": "¿Cuántas reuniones tuviste?", "say": "jau ME-ni MII-tings did iu jav", "answer": "p1", "keywords": ["had", "meetings"]},
+    {"id": "q2", "en": "What did you do first?", "es": "¿Qué hiciste primero?", "say": "uat did iu du ferst", "answer": "p2", "keywords": ["made"]},
+    {"id": "q3", "en": "Where did you go after that?", "es": "¿Adónde fuiste después de eso?", "say": "uer did iu gou AF-ter dat", "answer": "p4", "keywords": ["went"]}
+  ],
+  "review": [
+    {"lesson": "office-25", "phrase": "p1"},
+    {"lesson": "office-9", "phrase": "p1"},
+    {"lesson": "office-33", "phrase": "p2"}
+  ]
+}

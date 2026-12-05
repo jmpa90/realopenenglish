@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "fitness-51",
+  "topic": "fitness",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia con el ejercicio",
+  "goal_es": "Vas a poder contar tu historia con el ejercicio: cuándo empezó a gustarte, qué pasó después, qué quieres hoy y que nunca es tarde.",
+  "slots": [
+    {"id": "startwhen", "type": "choice", "ask_es": "¿Cuándo empezó a gustarte el ejercicio?", "options": [
+      {"en": "as a kid", "es": "de [niño/a]", "say": "as a kid"},
+      {"en": "at school", "es": "en el colegio", "say": "at skul"},
+      {"en": "many years ago", "es": "hace muchos años", "say": "ME-ni yirs a-GOU"},
+      {"en": "ten years ago", "es": "hace diez años", "say": "ten yirs a-GOU"},
+      {"en": "a year ago", "es": "hace un año", "say": "a yir a-GOU"},
+      {"en": "last year", "es": "el año pasado", "say": "last yir"},
+      {"en": "this year", "es": "este año", "say": "dis yir"}
+    ]},
+    {"id": "thenstory", "type": "choice", "ask_es": "¿Y qué pasó después?", "options": [
+      {"en": "stopped for years", "es": "lo dejé por años", "say": "stapt for yirs"},
+      {"en": "had less time", "es": "tuve menos tiempo", "say": "jad les taim"},
+      {"en": "played a lot", "es": "jugué harto", "say": "pleid a lat"},
+      {"en": "started to run", "es": "empecé a correr", "say": "STAR-tid tu ran"},
+      {"en": "started to walk", "es": "empecé a caminar", "say": "STAR-tid tu uok"},
+      {"en": "joined a group", "es": "entré a un grupo", "say": "yoind a grup"},
+      {"en": "never stopped", "es": "nunca paré", "say": "NE-ver stapt"}
+    ]},
+    {"id": "todaywant", "type": "choice", "ask_es": "¿Qué quieres hoy?", "options": [
+      {"en": "keep moving", "es": "seguir en movimiento", "say": "kiip MU-ving"},
+      {"en": "walk every day", "es": "caminar todos los días", "say": "uok EV-ri dei"},
+      {"en": "feel strong", "es": "sentirme fuerte", "say": "fiil strong"},
+      {"en": "start again", "es": "empezar de nuevo", "say": "start a-GUEN"},
+      {"en": "stay active", "es": "mantenerme [activo/a]", "say": "stei AK-tiv"},
+      {"en": "enjoy it", "es": "disfrutarlo", "say": "en-YOI it"},
+      {"en": "try new things", "es": "probar cosas nuevas", "say": "trai nu zings"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I started to like exercise {startwhen}.", "es": "Empezó a gustarme el ejercicio {startwhen}.", "say": "ai STAR-tid tu laik EK-ser-sais {startwhen}"},
+    {"id": "p2", "en": "Then I {thenstory}.", "es": "Después {thenstory}.", "say": "den ai {thenstory}"},
+    {"id": "p3", "en": "Today, I want to {todaywant}.", "es": "Hoy quiero {todaywant}.", "say": "tu-DEI ai uant tu {todaywant}"},
+    {"id": "p4", "en": "How did you start?", "es": "¿Cómo empezaste tú?", "say": "jau did iu start", "reply": {"en": "With a friend, at the park.", "es": "Con una amiga, en el parque.", "say": "uiz a frend at de park"}},
+    {"id": "p5", "en": "And that's my story. It's never too late.", "es": "Y esa es mi historia. Nunca es tarde.", "say": "and dats mai STO-ri its NE-ver tu leit"}
+  ],
+  "words": [
+    {"en": "started", "es": "empecé, empezó", "say": "STAR-tid", "note_es": "Es el pasado de start."},
+    {"en": "start", "es": "empezar", "say": "start"},
+    {"en": "story", "es": "historia", "say": "STO-ri"},
+    {"en": "late", "es": "tarde", "say": "leit"}
+  ],
+  "tip": {
+    "id": "story-order",
+    "title_es": "Tu historia en orden",
+    "scene_es": "Le cuentas a alguien tu historia con el ejercicio.",
+    "phrases": ["p2"],
+    "focus": ["Then"],
+    "show": {"kind": "missing", "options": ["Then", "When"]},
+    "text_es": "Después de cómo empezó, sigue con «Then»: «después». Y al final, «Today».",
+    "why_es": "Tu historia cabe en tres pasos: cómo empezó («I started…»), qué pasó después («Then I…») y qué quieres hoy («Today, I want to…»)."
+  },
+  "hunt": [
+    {"en": "started", "es": "empecé, empezó", "say": "STAR-tid"},
+    {"en": "story", "es": "historia", "say": "STO-ri"},
+    {"en": "never too late", "es": "nunca es tarde", "say": "NE-ver tu leit", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "story", "options": ["story", "start", "late"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When did you start?", "es": "¿Cuándo empezaste?", "say": "uen did iu start", "answer": "p1", "keywords": ["started"]},
+    {"id": "q2", "en": "What did you do then?", "es": "¿Qué pasó después?", "say": "uat did iu du den", "answer": "p2", "keywords": ["then"]},
+    {"id": "q3", "en": "What do you want today?", "es": "¿Qué quieres hoy?", "say": "uat du iu uant tu-DEI", "answer": "p3", "keywords": ["today", "want"]}
+  ],
+  "listen": {
+    "title_es": "Dos personas conversan",
+    "lines": [
+      {"who": "a", "en": "When did you start to exercise?", "es": "¿Cuándo empezaste a hacer ejercicio?", "say": "uen did iu start tu EK-ser-sais"},
+      {"who": "b", "en": "Many years ago. I started to walk.", "es": "Hace muchos años. Empecé a caminar.", "say": "ME-ni yirs a-GOU ai STAR-tid tu uok"},
+      {"who": "a", "en": "Really? Was it hard?", "es": "¿En serio? ¿Fue difícil?", "say": "RII-li uas it jard"},
+      {"who": "b", "en": "Yes. But now I love it.", "es": "Sí. Pero ahora me encanta.", "say": "ies bat nau ai lav it"}
+    ],
+    "about_es": ["De cómo empezó a hacer ejercicio", "De una fiesta", "De su trabajo"]
+  },
+  "review": [
+    {"lesson": "fitness-49", "phrase": "p1"},
+    {"lesson": "fitness-45", "phrase": "p1"},
+    {"lesson": "fitness-37", "phrase": "p1"}
+  ]
+}

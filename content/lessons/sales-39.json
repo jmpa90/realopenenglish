@@ -1,0 +1,92 @@
+{
+  "format": 2,
+  "id": "sales-39",
+  "topic": "sales",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien que vino",
+  "goal_es": "Vas a poder contar cuándo vino esa persona que ves seguido en tu trabajo, qué te dio, que le diste las gracias y hace cuánto la conoces.",
+  "slots": [
+    {"id": "mate", "type": "name", "name_of": "person", "ask_es": "¿Cómo se llama alguien que ves seguido en tu trabajo?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
+    {"id": "came", "type": "choice", "ask_es": "¿Cuándo vino esa persona la última vez?", "options": [
+      {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+      {"en": "this morning", "es": "esta mañana", "say": "dis MOR-ning"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"},
+      {"en": "on Saturday", "es": "el sábado", "say": "on SA-ter-dei"},
+      {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
+      {"en": "two days ago", "es": "hace dos días", "say": "tu deis a-GOU"}
+    ]},
+    {"id": "gave", "type": "choice", "ask_es": "¿Qué te dio esa persona alguna vez?", "options": [
+      {"en": "a coffee", "es": "un café", "say": "a KO-fi"},
+      {"en": "a hand", "es": "una mano", "say": "a jand"},
+      {"en": "a good idea", "es": "una buena idea", "say": "a gud ai-DII-a"},
+      {"en": "a tip", "es": "una propina", "say": "a tip"},
+      {"en": "a gift", "es": "un regalo", "say": "a guift"},
+      {"en": "a hug", "es": "un abrazo", "say": "a jag"},
+      {"en": "good news", "es": "una buena noticia", "say": "gud nus"}
+    ]},
+    {"id": "metago", "type": "choice", "ask_es": "¿Hace cuánto conoces a esa persona?", "options": [
+      {"en": "a month", "es": "un mes", "say": "a manz"},
+      {"en": "a year", "es": "un año", "say": "a yir"},
+      {"en": "two years", "es": "dos años", "say": "tu yirs"},
+      {"en": "five years", "es": "cinco años", "say": "faiv yirs"},
+      {"en": "ten years", "es": "diez años", "say": "ten yirs"},
+      {"en": "many years", "es": "muchos años", "say": "ME-ni yirs"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{mate} came {came}.", "es": "{mate} vino {came}.", "say": "{mate} keim {came}"},
+    {"id": "p2", "en": "{he} gave me {gave}.", "es": "Me dio {gave}.", "say": "{he} gueiv mi {gave}"},
+    {"id": "p3", "en": "After that, I said thank you.", "es": "Después de eso le di las gracias.", "say": "AF-ter dat ai sed zank iu"},
+    {"id": "p4", "en": "Did you have a good day?", "es": "¿Tuviste un buen día?", "say": "did iu jav a gud dei", "reply": {"en": "Yes, it was busy.", "es": "Sí, hubo mucho movimiento.", "say": "ies it uas BI-si"}},
+    {"id": "p5", "en": "I met {mate} {metago} ago.", "es": "Conocí a {mate} hace {metago}.", "say": "ai met {mate} {metago} a-GOU"}
+  ],
+  "words": [
+    {"en": "gave", "es": "dio, di (pasado de give)", "say": "gueiv"},
+    {"en": "said", "es": "dije, dijo (pasado de say)", "say": "sed"},
+    {"en": "met", "es": "conocí (pasado de meet)", "say": "met"},
+    {"en": "ago", "es": "hace (tiempo)", "say": "a-GOU"}
+  ],
+  "tip": {
+    "id": "people-past",
+    "title_es": "En pasado, otra persona no lleva s",
+    "scene_es": "Cuentas qué te dio esa persona.",
+    "phrases": ["p2"],
+    "focus": ["gave"],
+    "show": {"kind": "missing", "options": ["gave", "gives"]},
+    "text_es": "En pasado no hay s para otra persona: «She gave», igual que «I gave».",
+    "why_es": "En presente la otra persona lleva s: «She gives». En pasado la forma es una sola para todos: «I gave», «She gave», «We gave». Menos trabajo."
+  },
+  "hunt": [
+    {"en": "gave", "es": "dio", "say": "gueiv"},
+    {"en": "ago", "es": "hace (tiempo)", "say": "a-GOU"},
+    {"en": "thanks a lot", "es": "muchas gracias", "say": "zanks a lat", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "gave", "options": ["gave", "said", "met"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When did {mate} come?", "es": "¿Cuándo vino {mate}?", "say": "uen did {mate} kam", "answer": "p1", "keywords": ["came"]},
+    {"id": "q2", "en": "What did {mate} give you?", "es": "¿Qué te dio {mate}?", "say": "uat did {mate} guiv iu", "answer": "p2", "keywords": ["gave"]},
+    {"id": "q3", "en": "When did you meet {mate}?", "es": "¿Cuándo conociste a {mate}?", "say": "uen did iu miit {mate}", "answer": "p5", "keywords": ["met"]}
+  ],
+  "review": [
+    {"lesson": "sales-37", "phrase": "p1"},
+    {"lesson": "sales-21", "phrase": "p1"}
+  ],
+  "listen": {
+    "title_es": "Dos personas después del trabajo",
+    "lines": [
+      {"who": "a", "en": "How was your day?", "es": "¿Cómo estuvo tu día?", "say": "jau uas ior dei"},
+      {"who": "b", "en": "It was busy. I sold a lot.", "es": "Hubo mucho movimiento. Vendí harto.", "say": "it uas BI-si ai sould a lat"},
+      {"who": "a", "en": "Did you have lunch?", "es": "¿Almorzaste?", "say": "did iu jav lanch"},
+      {"who": "b", "en": "No. I didn't have time.", "es": "No. No alcancé.", "say": "nou ai DI-dent jav taim"}
+    ],
+    "about_es": ["De un día con mucho trabajo", "De unas vacaciones", "De un partido de fútbol"]
+  }
+}

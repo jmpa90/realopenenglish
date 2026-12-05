@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "id": "office-9",
+  "topic": "office",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hice hoy",
+  "goal_es": "Vas a poder contar qué hiciste hoy en el trabajo: qué mandaste, cuándo fue la reunión, a quién llamaste y a qué hora terminaste.",
+  "slots": [
+    {"id": "sent", "type": "choice", "ask_es": "¿Qué mandaste hoy?", "options": [
+      {"en": "an email", "es": "un correo", "say": "an II-meil"},
+      {"en": "many emails", "es": "muchos correos", "say": "ME-ni II-meils"},
+      {"en": "a report", "es": "un informe", "say": "a ri-PORT"},
+      {"en": "a message", "es": "un mensaje", "say": "a ME-sich"},
+      {"en": "a file", "es": "un archivo", "say": "a fail"},
+      {"en": "an invoice", "es": "una factura", "say": "an IN-vois"}
+    ]},
+    {"id": "mwhen", "type": "choice", "ask_es": "¿Cuándo fue tu última reunión?", "options": [
+      {"en": "today", "es": "hoy", "say": "tu-DEI"},
+      {"en": "this morning", "es": "hoy en la mañana", "say": "dis MOR-ning"},
+      {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"},
+      {"en": "last week", "es": "la semana pasada", "say": "last uiik"}
+    ]},
+    {"id": "called", "type": "choice", "ask_es": "¿A quién llamas por trabajo?", "options": [
+      {"en": "a client", "es": "a un cliente", "say": "a KLAI-ent"},
+      {"en": "my boss", "es": "a mi jefatura", "say": "mai bos"},
+      {"en": "a coworker", "es": "a alguien del trabajo", "say": "a KOU-uer-ker"},
+      {"en": "my team", "es": "a mi equipo", "say": "mai tiim"},
+      {"en": "a supplier", "es": "a un proveedor", "say": "a sa-PLAI-er"},
+      {"en": "my family", "es": "a mi familia", "say": "mai FA-mi-li"}
+    ]},
+    {"id": "fin", "type": "choice", "ask_es": "¿A qué hora terminaste?", "options": [
+      {"en": "five", "es": "cinco", "say": "faiv"},
+      {"en": "six", "es": "seis", "say": "siks"},
+      {"en": "seven", "es": "siete", "say": "SE-ven"},
+      {"en": "eight", "es": "ocho", "say": "eit"},
+      {"en": "two", "es": "dos", "say": "tu"},
+      {"en": "four", "es": "cuatro", "say": "for"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I sent {sent} today.", "es": "Hoy mandé {sent}.", "say": "ai sent {sent} tu-DEI"},
+    {"id": "p2", "en": "We had a meeting {mwhen}.", "es": "Tuvimos una reunión {mwhen}.", "say": "ui jad a MII-ting {mwhen}"},
+    {"id": "p3", "en": "I called {called}.", "es": "Llamé {called}.", "say": "ai kold {called}"},
+    {"id": "p4", "en": "I read a lot of emails.", "es": "Leí muchos correos.", "say": "ai red a lat ov II-meils"},
+    {"id": "p5", "en": "I finished at {fin}.", "es": "Terminé a las {fin}.", "say": "ai FI-nisht at {fin}"}
+  ],
+  "words": [
+    {"en": "I sent", "es": "mandé", "say": "ai sent"},
+    {"en": "today", "es": "hoy", "say": "tu-DEI"},
+    {"en": "We had", "es": "tuvimos", "say": "ui jad"},
+    {"en": "I called", "es": "llamé", "say": "ai kold"},
+    {"en": "I read", "es": "leí", "say": "ai red"},
+    {"en": "I finished", "es": "terminé", "say": "ai FI-nisht"}
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Hoy mandé: sent, no send",
+    "scene_es": "Al final del día cuentas qué hiciste.",
+    "phrases": ["p1"],
+    "focus": ["sent"],
+    "show": {"kind": "missing", "options": ["sent", "send"]},
+    "text_es": "Mando es «I send» y mandé, «I sent». Algunas acciones cambian en el pasado.",
+    "why_es": "Muchas acciones solo suman «-ed» en el pasado: «call», «called»; «finish», «finished». Otras cambian de forma: «send», «sent»; «have», «had». Se aprenden de a una, como en español «voy» y «fui»."
+  },
+  "hunt": [
+    {"en": "sent", "es": "mandé, mandado", "say": "sent"},
+    {"en": "called", "es": "llamé, llamó", "say": "kold"},
+    {"en": "message sent", "es": "mensaje enviado", "say": "ME-sich sent", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "called", "options": ["called", "sent", "today"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did you send today?", "es": "¿Qué mandaste hoy?", "say": "uat did iu send tu-DEI", "answer": "p1", "keywords": ["sent"]},
+    {"id": "q2", "en": "When did you have a meeting?", "es": "¿Cuándo tuviste una reunión?", "say": "uen did iu jav a MII-ting", "answer": "p2", "keywords": ["had", "meeting"]},
+    {"id": "q3", "en": "Who did you call?", "es": "¿A quién llamaste?", "say": "ju did iu kol", "answer": "p3", "keywords": ["called"]}
+  ],
+  "review": [
+    {"lesson": "office-8", "phrase": "p1"},
+    {"lesson": "office-7", "phrase": "p1"},
+    {"lesson": "office-8", "phrase": "p2"}
+  ]
+}

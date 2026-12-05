@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "office-6",
+  "topic": "office",
+  "lesson": 6,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Yo y mi trabajo",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 1 a 5 y a presentarte en un minuto.",
+  "review": [
+    {"lesson": "office-1", "phrase": "p1"},
+    {"lesson": "office-1", "phrase": "p2"},
+    {"lesson": "office-4", "phrase": "p1"},
+    {"lesson": "office-3", "phrase": "p1"},
+    {"lesson": "office-2", "phrase": "p1"},
+    {"lesson": "office-5", "phrase": "p1"},
+    {"lesson": "office-1", "phrase": "p3"},
+    {"lesson": "office-2", "phrase": "p2"},
+    {"lesson": "office-3", "phrase": "p2"},
+    {"lesson": "office-4", "phrase": "p2"},
+    {"lesson": "office-5", "phrase": "p2"},
+    {"lesson": "office-2", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"lesson": "office-1", "question": "q1"},
+    {"lesson": "office-1", "question": "q2"},
+    {"lesson": "office-4", "question": "q1"},
+    {"lesson": "office-3", "question": "q1"},
+    {"lesson": "office-5", "question": "q1"}
+  ]
+}

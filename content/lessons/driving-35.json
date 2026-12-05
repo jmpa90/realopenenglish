@@ -1,0 +1,84 @@
+{
+  "format": 2,
+  "id": "driving-35",
+  "topic": "driving",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Dónde queda?",
+  "goal_es": "Vas a poder preguntar dónde queda un lugar, decir que está cerca y qué tan lejos queda algo, pedir una dirección y escuchar a dos personas en la calle.",
+  "slots": [
+    {"id": "place", "type": "choice", "ask_es": "¿Qué lugar buscas más seguido en una ciudad nueva?", "options": [
+      {"en": "the airport", "es": "el aeropuerto", "say": "de ER-port"},
+      {"en": "the bus station", "es": "el terminal de buses", "say": "de bas STEI-shon"},
+      {"en": "the highway", "es": "la carretera", "say": "de JAI-uei"},
+      {"en": "the gas station", "es": "la bencinera", "say": "de gas STEI-shon"},
+      {"en": "the hospital", "es": "el hospital", "say": "de JAS-pi-tal"},
+      {"en": "the port", "es": "el puerto", "say": "de port"}
+    ]},
+    {"id": "howfar", "type": "choice", "ask_es": "Desde tu casa, ¿qué tan lejos queda el centro?", "options": [
+      {"en": "not far", "es": "cerca", "say": "nat far"},
+      {"en": "two blocks", "es": "a dos cuadras", "say": "tu blaks"},
+      {"en": "ten minutes", "es": "a diez minutos", "say": "ten MI-nits"},
+      {"en": "thirty minutes", "es": "a media hora", "say": "ZER-ti MI-nits"},
+      {"en": "far", "es": "lejos", "say": "far"},
+      {"en": "very far", "es": "muy lejos", "say": "VE-ri far"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Excuse me, where is {place}?", "es": "Disculpa, ¿dónde queda {place}?", "say": "ik-SKIUS mi uer is {place}", "reply": {"en": "Go straight. It's on the left.", "es": "Sigue derecho. Está a la izquierda.", "say": "gou streit its on de left"}},
+    {"id": "p2", "en": "It's near here, on the right.", "es": "Queda cerca de aquí, a la derecha.", "say": "its nir jir on de rait"},
+    {"id": "p3", "en": "It's {howfar} from my house.", "es": "Queda {howfar} de mi casa.", "say": "its {howfar} from mai jaus"},
+    {"id": "p4", "en": "Can you tell me the address, please?", "es": "¿Me puedes decir la dirección, por favor?", "say": "kan iu tel mi de A-dres pliis", "reply": {"en": "Sure. It's on my phone.", "es": "Claro. La tengo en el celular.", "say": "shur its on mai foun"}},
+    {"id": "p5", "en": "Thank you. I know the way now.", "es": "Gracias. Ahora sé cómo llegar.", "say": "zank iu ai nou de uei nau"}
+  ],
+  "words": [
+    {"en": "near", "es": "cerca", "say": "nir"},
+    {"en": "my house", "es": "mi casa", "say": "mai jaus"},
+    {"en": "tell me", "es": "decirme", "say": "tel mi"},
+    {"en": "the address", "es": "la dirección", "say": "de A-dres"}
+  ],
+  "tip": {
+    "id": "where-is",
+    "title_es": "Para preguntar por un lugar: where is",
+    "scene_es": "Andas en una ciudad nueva y buscas un lugar.",
+    "phrases": ["p1"],
+    "focus": ["where"],
+    "show": {"kind": "missing", "options": ["where", "what"]},
+    "text_es": "Para preguntar por un lugar: «where is» y el lugar. «Excuse me» va primero, para llamar la atención.",
+    "why_es": "Where es «dónde»: «Where is the airport?», «¿Dónde queda el aeropuerto?». What es «qué». Antes de preguntarle a alguien en la calle, se dice «Excuse me»."
+  },
+  "hunt": [
+    {"en": "on the right", "es": "a la derecha", "say": "on de rait"},
+    {"en": "address", "es": "dirección", "say": "A-dres"},
+    {"en": "go straight", "es": "sigue derecho", "say": "gou streit", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "near", "options": ["near", "house", "way"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Is it far from here?", "es": "¿Queda lejos de aquí?", "say": "is it far from jir", "answer": "p2", "keywords": ["near"]},
+    {"id": "q2", "en": "How far is downtown?", "es": "¿Qué tan lejos queda el centro?", "say": "jau far is daun-TAUN", "answer": "p3", "keywords": ["from", "house"]},
+    {"id": "q3", "en": "Can I show you on the map?", "es": "¿Te muestro en el mapa?", "say": "kan ai shou iu on de map", "answer": "p5", "keywords": ["know", "way"]}
+  ],
+  "listen": {
+    "title_es": "Dos personas en la calle",
+    "lines": [
+      {"who": "a", "en": "Excuse me, where is the bus station?", "es": "Disculpa, ¿dónde queda el terminal de buses?", "say": "ik-SKIUS mi uer is de bas STEI-shon"},
+      {"who": "b", "en": "It's on the right, two blocks from here.", "es": "Está a la derecha, a dos cuadras de aquí.", "say": "its on de rait tu blaks from jir"},
+      {"who": "a", "en": "Is it far?", "es": "¿Queda lejos?", "say": "is it far"},
+      {"who": "b", "en": "No, it's not far.", "es": "No, no queda lejos.", "say": "nou its nat far"},
+      {"who": "a", "en": "Thank you very much.", "es": "Muchas gracias.", "say": "zank iu VE-ri mach"}
+    ],
+    "about_es": ["De cómo llegar a un lugar", "De lo que van a almorzar", "Del precio de un pasaje"]
+  },
+  "review": [
+    {"lesson": "driving-33", "phrase": "p2"},
+    {"lesson": "driving-3", "phrase": "p3"}
+  ]
+}

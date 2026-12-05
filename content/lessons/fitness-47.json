@@ -1,0 +1,84 @@
+{
+  "format": 2,
+  "id": "fitness-47",
+  "topic": "fitness",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Qué es mejor?",
+  "goal_es": "Vas a poder decir que caminar es mejor que otra cosa, cuándo tienes más energía, ofrecerte a acompañar a alguien e invitarle a caminar contigo.",
+  "slots": [
+    {"id": "worse", "type": "choice", "ask_es": "¿Caminar es mejor que qué?", "options": [
+      {"en": "TV", "es": "la tele", "say": "ti-VII"},
+      {"en": "the couch", "es": "el sillón", "say": "de kauch"},
+      {"en": "the car", "es": "el auto", "say": "de kar"},
+      {"en": "the bus", "es": "la micro", "say": "de bas"},
+      {"en": "the elevator", "es": "el ascensor", "say": "de E-le-vei-ter"},
+      {"en": "doing nothing", "es": "no hacer nada", "say": "DU-ing NA-zing"}
+    ]},
+    {"id": "energy", "type": "choice", "ask_es": "¿Cuándo tienes más energía?", "options": [
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "in summer", "es": "en verano", "say": "in SA-mer"},
+      {"en": "after breakfast", "es": "después del desayuno", "say": "AF-ter BREK-fast"},
+      {"en": "with music", "es": "con música", "say": "uiz MIU-sik"},
+      {"en": "with friends", "es": "con amigos", "say": "uiz frends"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I think walking is better than {worse}.", "es": "Creo que caminar es mejor que {worse}.", "say": "ai zink UO-king is BE-ter dan {worse}"},
+    {"id": "p2", "en": "I have more energy {energy}.", "es": "Tengo más energía {energy}.", "say": "ai jav mor E-ner-yi {energy}"},
+    {"id": "p3", "en": "I'll walk with you.", "es": "Yo camino contigo.", "say": "ail uok uiz iu"},
+    {"id": "p4", "en": "Do you want to walk with me tomorrow?", "es": "¿Quieres caminar conmigo mañana?", "say": "du iu uant tu uok uiz mi tu-MA-rou", "reply": {"en": "Yes. Let's meet at nine.", "es": "Ya. Juntémonos a las nueve.", "say": "ies lets miit at nain"}},
+    {"id": "p5", "en": "It's easier with a friend.", "es": "En compañía es más fácil.", "say": "its II-si-er uiz a frend"}
+  ],
+  "words": [
+    {"en": "than", "es": "que (para comparar)", "say": "dan"},
+    {"en": "more", "es": "más", "say": "mor"},
+    {"en": "energy", "es": "energía", "say": "E-ner-yi"},
+    {"en": "easier", "es": "más fácil", "say": "II-si-er"}
+  ],
+  "tip": {
+    "id": "comparing",
+    "title_es": "«Mejor que» es better than",
+    "scene_es": "Le cuentas a alguien por qué prefieres caminar.",
+    "phrases": ["p1"],
+    "focus": ["than"],
+    "show": {"kind": "missing", "options": ["than", "that", "then"]},
+    "text_es": "«Mejor que» es «better than». «Than» es el «que» de comparar.",
+    "why_es": "Para comparar dos cosas el «que» se dice «than»: «better than TV», «more energy than yesterday». No es «that» ni «then», aunque se parezcan."
+  },
+  "hunt": [
+    {"en": "better than", "es": "mejor que", "say": "BE-ter dan"},
+    {"en": "more", "es": "más", "say": "mor"},
+    {"en": "one more", "es": "uno más", "say": "uan mor", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "more", "options": ["more", "than", "easier"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you think is better?", "es": "¿Qué crees que es mejor?", "say": "uat du iu zink is BE-ter", "answer": "p1", "keywords": ["better", "than"]},
+    {"id": "q2", "en": "When do you have more energy?", "es": "¿Cuándo tienes más energía?", "say": "uen du iu jav mor E-ner-yi", "answer": "p2", "keywords": ["more", "energy"]},
+    {"id": "q3", "en": "Are you going to come with me?", "es": "¿Vas a venir conmigo?", "say": "ar iu GOU-ing tu kam uiz mi", "answer": "p3", "keywords": ["i'll", "walk"]}
+  ],
+  "listen": {
+    "title_es": "Dos vecinos hacen planes",
+    "lines": [
+      {"who": "a", "en": "Do you want to walk tomorrow?", "es": "¿Quieres caminar mañana?", "say": "du iu uant tu uok tu-MA-rou"},
+      {"who": "b", "en": "Yes. What time?", "es": "Ya. ¿A qué hora?", "say": "ies uat taim"},
+      {"who": "a", "en": "In the morning. I'll bring water.", "es": "En la mañana. Yo llevo agua.", "say": "in de MOR-ning ail bring UO-ter"},
+      {"who": "b", "en": "Great. It's more fun with you.", "es": "Buenísimo. Contigo es más entretenido.", "say": "greit its mor fan uiz iu"}
+    ],
+    "about_es": ["De salir a caminar mañana", "De una receta", "De un partido de ayer"]
+  },
+  "review": [
+    {"lesson": "fitness-45", "phrase": "p1"},
+    {"lesson": "fitness-45", "phrase": "p3"},
+    {"lesson": "fitness-41", "phrase": "p2"}
+  ]
+}

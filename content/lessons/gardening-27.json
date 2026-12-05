@@ -1,0 +1,293 @@
+{
+  "format": 2,
+  "id": "gardening-27",
+  "topic": "gardening",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi año con las plantas",
+  "goal_es": "Vas a poder contar qué haces cada primavera y en otoño, cuándo nunca riegas, y preguntarle a otra persona qué hace en invierno.",
+  "slots": [
+    {
+      "id": "springdo",
+      "type": "choice",
+      "ask_es": "¿Qué haces cada primavera?",
+      "options": [
+        {
+          "en": "plant tomatoes",
+          "es": "planto tomates",
+          "say": "plant to-MEI-tous"
+        },
+        {
+          "en": "plant flowers",
+          "es": "planto flores",
+          "say": "plant FLAU-ers"
+        },
+        {
+          "en": "plant herbs",
+          "es": "planto hierbas",
+          "say": "plant erbs"
+        },
+        {
+          "en": "buy new plants",
+          "es": "compro plantas nuevas",
+          "say": "bai nu plants"
+        },
+        {
+          "en": "change the soil",
+          "es": "cambio la tierra",
+          "say": "cheinch de soil"
+        },
+        {
+          "en": "clean everything",
+          "es": "limpio todo",
+          "say": "kliin EV-ri-zing"
+        },
+        {
+          "en": "start again",
+          "es": "empiezo de nuevo",
+          "say": "start a-GUEN"
+        }
+      ]
+    },
+    {
+      "id": "falldo",
+      "type": "choice",
+      "ask_es": "¿Qué haces en otoño?",
+      "options": [
+        {
+          "en": "pick up leaves",
+          "es": "recojo las hojas",
+          "say": "pik ap liivs"
+        },
+        {
+          "en": "prune my roses",
+          "es": "podo mis rosas",
+          "say": "prun mai ROU-sis"
+        },
+        {
+          "en": "prune my plants",
+          "es": "podo mis plantas",
+          "say": "prun mai plants"
+        },
+        {
+          "en": "plant bulbs",
+          "es": "planto bulbos",
+          "say": "plant balbs"
+        },
+        {
+          "en": "water less",
+          "es": "riego menos",
+          "say": "UO-ter les"
+        },
+        {
+          "en": "rest a little",
+          "es": "descanso un poco",
+          "say": "rest a LI-tol"
+        }
+      ]
+    },
+    {
+      "id": "neverwhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo nunca riegas?",
+      "options": [
+        {
+          "en": "at noon",
+          "es": "al mediodía",
+          "say": "at nun"
+        },
+        {
+          "en": "in full sun",
+          "es": "a pleno sol",
+          "say": "in ful san"
+        },
+        {
+          "en": "at night",
+          "es": "en la noche",
+          "say": "at nait"
+        },
+        {
+          "en": "in the afternoon",
+          "es": "en la tarde",
+          "say": "in de af-ter-NUN"
+        },
+        {
+          "en": "on rainy days",
+          "es": "los días de lluvia",
+          "say": "on REI-ni deis"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Every spring, I {springdo}.",
+      "es": "Cada primavera {springdo}.",
+      "say": "EV-ri spring ai {springdo}"
+    },
+    {
+      "id": "p2",
+      "en": "In fall, I {falldo}.",
+      "es": "En otoño {falldo}.",
+      "say": "in fol ai {falldo}"
+    },
+    {
+      "id": "p3",
+      "en": "I never water {neverwhen}.",
+      "es": "Nunca riego {neverwhen}.",
+      "say": "ai NE-ver UO-ter {neverwhen}"
+    },
+    {
+      "id": "p4",
+      "en": "What do you do in winter?",
+      "es": "¿Qué haces tú en invierno?",
+      "say": "uat du iu du in UIN-ter",
+      "reply": {
+        "en": "I water very little.",
+        "es": "Riego muy poco.",
+        "say": "ai UO-ter VE-ri LI-tol"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Every summer, I water a lot.",
+      "es": "Cada verano riego harto.",
+      "say": "EV-ri SA-mer ai UO-ter a lat"
+    }
+  ],
+  "words": [
+    {
+      "en": "Every",
+      "es": "cada, todos, todas",
+      "say": "EV-ri",
+      "note_es": "Every spring es «cada primavera»."
+    },
+    {
+      "en": "spring",
+      "es": "primavera",
+      "say": "spring"
+    },
+    {
+      "en": "fall",
+      "es": "otoño",
+      "say": "fol"
+    },
+    {
+      "en": "never",
+      "es": "nunca",
+      "say": "NE-ver"
+    }
+  ],
+  "tip": {
+    "id": "frequency",
+    "title_es": "Never va antes de la acción",
+    "scene_es": "Alguien te pregunta si riegas al mediodía.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "never"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Never» va entre «I» y la acción: «I never water».",
+    "why_es": "En español decimos «nunca riego». En inglés never va después de I y antes de la acción: «I never water at noon». Y no lleva don't: never ya dice que no."
+  },
+  "hunt": [
+    {
+      "en": "spring",
+      "es": "primavera",
+      "say": "spring"
+    },
+    {
+      "en": "never",
+      "es": "nunca",
+      "say": "NE-ver"
+    },
+    {
+      "en": "fall colors",
+      "es": "colores de otoño",
+      "say": "fol KA-lers",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "fall",
+      "options": [
+        "fall",
+        "never",
+        "Every"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you do every spring?",
+      "es": "¿Qué haces cada primavera?",
+      "say": "uat du iu du EV-ri spring",
+      "answer": "p1",
+      "keywords": [
+        "every",
+        "spring"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do in fall?",
+      "es": "¿Qué haces en otoño?",
+      "say": "uat du iu du in fol",
+      "answer": "p2",
+      "keywords": [
+        "fall"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When do you never water?",
+      "es": "¿Cuándo nunca riegas?",
+      "say": "uen du iu NE-ver UO-ter",
+      "answer": "p3",
+      "keywords": [
+        "never",
+        "water"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "gardening-25",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-25",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "gardening-17",
+      "phrase": "p1"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "id": "driving-43",
+  "topic": "driving",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que pienso de mi ciudad",
+  "goal_es": "Vas a poder preguntarle a un turista qué le parece la ciudad, decir qué piensas tú de la ciudad y del tráfico, y responder «no creo» o «puede ser».",
+  "slots": [
+    {"id": "cityis", "type": "choice", "ask_es": "¿Cómo es la ciudad donde trabajas?", "options": [
+      {"en": "a nice city", "es": "una ciudad linda", "say": "a nais SI-ti"},
+      {"en": "a big city", "es": "una ciudad grande", "say": "a big SI-ti"},
+      {"en": "a small city", "es": "una ciudad chica", "say": "a smol SI-ti"},
+      {"en": "a quiet city", "es": "una ciudad tranquila", "say": "a KUAI-et SI-ti"},
+      {"en": "a busy city", "es": "una ciudad movida", "say": "a BI-si SI-ti"},
+      {"en": "an expensive city", "es": "una ciudad cara", "say": "an ik-SPEN-siv SI-ti"}
+    ]},
+    {"id": "traffic", "type": "choice", "ask_es": "¿Cómo es el tráfico donde trabajas?", "options": [
+      {"en": "bad", "es": "malo", "say": "bad"},
+      {"en": "terrible", "es": "terrible", "say": "TE-ri-bol"},
+      {"en": "slow", "es": "lento", "say": "slou"},
+      {"en": "heavy", "es": "pesado", "say": "JE-vi"},
+      {"en": "fine", "es": "normal", "say": "fain"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What do you think of the city?", "es": "¿Qué te parece la ciudad?", "say": "uat du iu zink ov de SI-ti", "reply": {"en": "I think it's beautiful.", "es": "Me parece muy linda.", "say": "ai zink its BIU-ti-ful"}},
+    {"id": "p2", "en": "I think it's {cityis}.", "es": "Creo que es {cityis}.", "say": "ai zink its {cityis}"},
+    {"id": "p3", "en": "I don't think so. It's not far.", "es": "No creo. No queda lejos.", "say": "ai dount zink sou its nat far"},
+    {"id": "p4", "en": "Maybe. I'm not sure.", "es": "Puede ser. No estoy [seguro/a].", "say": "MEI-bi aim nat shur"},
+    {"id": "p5", "en": "I think the traffic is {traffic} today.", "es": "Creo que hoy el tráfico está {traffic}.", "say": "ai zink de TRA-fik is {traffic} tu-DEI"}
+  ],
+  "words": [
+    {"en": "the city", "es": "la ciudad", "say": "de SI-ti"},
+    {"en": "not", "es": "no", "say": "nat"},
+    {"en": "far", "es": "lejos", "say": "far"},
+    {"en": "Maybe", "es": "puede ser, quizás", "say": "MEI-bi"},
+    {"en": "sure", "es": "seguro, segura", "say": "shur"}
+  ],
+  "tip": {
+    "id": "i-think",
+    "title_es": "«Creo que» es I think",
+    "scene_es": "Cuentas qué piensas de la ciudad donde trabajas.",
+    "phrases": ["p2"],
+    "focus": ["I think"],
+    "show": {"kind": "match", "chunks": [{"es": "Creo que", "en": "I think"}, {"es": "es", "en": "it's"}, {"es": "{cityis}", "en": "{cityis}"}]},
+    "text_es": "«Creo que» es «I think». En inglés no hace falta el «que».",
+    "why_es": "En español decimos «creo que es una ciudad linda». En inglés basta I think, sin el «que»: «I think it's a nice city». Para decir que no: «I don't think so», «no creo»."
+  },
+  "hunt": [
+    {"en": "I think", "es": "creo", "say": "ai zink"},
+    {"en": "not far", "es": "no queda lejos", "say": "nat far"},
+    {"en": "no worries", "es": "no te preocupes", "say": "nou UER-is", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "not", "options": ["not", "sure", "maybe"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you think of your city?", "es": "¿Qué piensas de tu ciudad?", "say": "uat du iu zink ov ior SI-ti", "answer": "p2", "keywords": ["think"]},
+    {"id": "q2", "en": "Is the airport far?", "es": "¿El aeropuerto queda lejos?", "say": "is de ER-port far", "answer": "p3", "keywords": ["think", "far"]},
+    {"id": "q3", "en": "How is the traffic today?", "es": "¿Cómo está el tráfico hoy?", "say": "jau is de TRA-fik tu-DEI", "answer": "p5", "keywords": ["traffic"]}
+  ],
+  "listen": {
+    "title_es": "Un turista y quien lo lleva",
+    "lines": [
+      {"who": "a", "en": "What do you think of the city?", "es": "¿Qué te parece la ciudad?", "say": "uat du iu zink ov de SI-ti"},
+      {"who": "b", "en": "I think it's beautiful.", "es": "Me parece muy linda.", "say": "ai zink its BIU-ti-ful"},
+      {"who": "a", "en": "Is your hotel far?", "es": "¿Tu hotel queda lejos?", "say": "is ior jou-TEL far"},
+      {"who": "b", "en": "No, I don't think so.", "es": "No, no creo.", "say": "nou ai dount zink sou"}
+    ],
+    "about_es": ["De la ciudad y del hotel", "De un partido de fútbol", "De lo que van a cocinar"],
+    "gloss": [
+      {"en": "beautiful", "es": "linda, hermosa", "say": "BIU-ti-ful"},
+      {"en": "hotel", "es": "hotel", "say": "jou-TEL"}
+    ]
+  },
+  "review": [
+    {"lesson": "driving-41", "phrase": "p2"},
+    {"lesson": "driving-1", "phrase": "p3"}
+  ]
+}

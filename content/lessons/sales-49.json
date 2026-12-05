@@ -1,0 +1,86 @@
+{
+  "format": 2,
+  "id": "sales-49",
+  "topic": "sales",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo empecé",
+  "goal_es": "Vas a poder contar cuándo empezaste en este trabajo, qué querías hacer de joven, qué eres ahora y qué aprendiste de tus clientes.",
+  "slots": [
+    {"id": "agos", "type": "choice", "ask_es": "¿Cuándo empezaste en este trabajo?", "options": [
+      {"en": "this year", "es": "este año", "say": "dis yir"},
+      {"en": "last year", "es": "el año pasado", "say": "last yir"},
+      {"en": "two years ago", "es": "hace dos años", "say": "tu yirs a-GOU"},
+      {"en": "five years ago", "es": "hace cinco años", "say": "faiv yirs a-GOU"},
+      {"en": "ten years ago", "es": "hace diez años", "say": "ten yirs a-GOU"},
+      {"en": "twenty years ago", "es": "hace veinte años", "say": "TUEN-ti yirs a-GOU"},
+      {"en": "thirty years ago", "es": "hace treinta años", "say": "ZER-ti yirs a-GOU"},
+      {"en": "forty years ago", "es": "hace cuarenta años", "say": "FOR-ti yirs a-GOU"}
+    ]},
+    {"id": "youngwant", "type": "choice", "ask_es": "De joven, ¿qué querías hacer?", "options": [
+      {"en": "travel", "es": "viajar", "say": "TRA-vel"},
+      {"en": "study", "es": "estudiar", "say": "STA-di"},
+      {"en": "sing", "es": "cantar", "say": "sing"},
+      {"en": "teach", "es": "enseñar", "say": "tiich"},
+      {"en": "play soccer", "es": "jugar fútbol", "say": "plei SA-ker"},
+      {"en": "sell things", "es": "vender cosas", "say": "sel zings"},
+      {"en": "help people", "es": "ayudar a la gente", "say": "jelp PII-pol"},
+      {"en": "be famous", "es": "ser [famoso/a]", "say": "bi FEI-mas"}
+    ]},
+    {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu trabajo hoy?", "options": [
+      {"en": "a salesperson", "es": "[vendedor/a]", "say": "a SEILS-per-son"},
+      {"en": "a cashier", "es": "[cajero/a]", "say": "a ka-SHIR"},
+      {"en": "a sales rep", "es": "[ejecutivo/a] de ventas", "say": "a seils rep"},
+      {"en": "a call-center agent", "es": "[ejecutivo/a] de call center", "say": "a kol-SEN-ter EI-yent"},
+      {"en": "a store manager", "es": "[jefe/a] de tienda", "say": "a stor MA-ni-yer"},
+      {"en": "a supervisor", "es": "[supervisor/a]", "say": "a SU-per-vai-ser"},
+      {"en": "a realtor", "es": "[corredor/a] de propiedades", "say": "a RIIL-ter"},
+      {"en": "a market vendor", "es": "feriante", "say": "a MAR-ket VEN-der"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I started this job {agos}.", "es": "Empecé en este trabajo {agos}.", "say": "ai STAR-tid dis yab {agos}"},
+    {"id": "p2", "en": "When I was young, I wanted to {youngwant}.", "es": "Cuando era joven, quería {youngwant}.", "say": "uen ai uas iang ai UAN-tid tu {youngwant}"},
+    {"id": "p3", "en": "Now I'm {role}.", "es": "Ahora soy {role}.", "say": "nau aim {role}"},
+    {"id": "p4", "en": "When did you start this job?", "es": "¿Cuándo empezaste en este trabajo?", "say": "uen did iu start dis yab", "reply": {"en": "Thirty years ago.", "es": "Hace treinta años.", "say": "ZER-ti yirs a-GOU"}},
+    {"id": "p5", "en": "I learned a lot from my customers.", "es": "Aprendí mucho de mis clientes.", "say": "ai lernd a lat from mai KAS-to-mers"}
+  ],
+  "words": [
+    {"en": "started", "es": "empecé", "say": "STAR-tid"},
+    {"en": "young", "es": "joven", "say": "iang"},
+    {"en": "wanted", "es": "quería", "say": "UAN-tid"},
+    {"en": "learned", "es": "aprendí", "say": "lernd"}
+  ],
+  "tip": {
+    "id": "when-i-was",
+    "title_es": "Cuando era joven: When I was young",
+    "scene_es": "Cuentas qué querías hacer de joven.",
+    "phrases": ["p2"],
+    "focus": ["When"],
+    "show": {"kind": "missing", "options": ["When", "Then"]},
+    "text_es": "«Cuando era joven» es «When I was young». Después va lo que pasaba.",
+    "why_es": "Para empezar una historia de hace tiempo: «When I was young», y después lo que querías o hacías: «I wanted to travel». La coma separa las dos partes."
+  },
+  "hunt": [
+    {"en": "young", "es": "joven", "say": "iang"},
+    {"en": "started", "es": "empecé", "say": "STAR-tid"},
+    {"en": "back then", "es": "en ese tiempo", "say": "bak den", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "learned", "options": ["learned", "started", "wanted"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When did you start?", "es": "¿Cuándo empezaste?", "say": "uen did iu start", "answer": "p1", "keywords": ["started"]},
+    {"id": "q2", "en": "What did you want to do?", "es": "¿Qué querías hacer?", "say": "uat did iu uant tu du", "answer": "p2", "keywords": ["wanted"]},
+    {"id": "q3", "en": "What do you do now?", "es": "¿A qué te dedicas ahora?", "say": "uat du iu du nau", "answer": "p3", "keywords": ["now"]}
+  ],
+  "review": [
+    {"lesson": "sales-47", "phrase": "p3"},
+    {"lesson": "sales-45", "phrase": "p1"}
+  ]
+}

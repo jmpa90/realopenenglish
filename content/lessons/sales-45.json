@@ -1,0 +1,73 @@
+{
+  "format": 2,
+  "id": "sales-45",
+  "topic": "sales",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Ofrecer y comparar",
+  "goal_es": "Vas a poder ofrecerte a hacer algo por un cliente, comparar dos cosas, invitarlo a probar y proponer una pausa.",
+  "slots": [
+    {"id": "offerdo", "type": "choice", "ask_es": "¿Qué te ofreces a hacer por un cliente?", "options": [
+      {"en": "check the price", "es": "reviso el precio", "say": "chek de prais"},
+      {"en": "get a bag", "es": "traigo una bolsa", "say": "guet a bag"},
+      {"en": "look for it", "es": "lo busco", "say": "luk for it"},
+      {"en": "ask someone", "es": "le pregunto a alguien", "say": "ask SAM-uan"},
+      {"en": "wrap it", "es": "lo envuelvo", "say": "rap it"},
+      {"en": "help you", "es": "te ayudo", "say": "jelp iu"}
+    ]},
+    {"id": "cmp", "type": "choice", "ask_es": "Un cliente compara dos cosas. ¿Cómo es la que recomiendas?", "options": [
+      {"en": "better", "es": "mejor", "say": "BE-ter"},
+      {"en": "bigger", "es": "más grande", "say": "BI-guer"},
+      {"en": "smaller", "es": "más chico", "say": "SMO-ler"},
+      {"en": "cheaper", "es": "más barato", "say": "CHII-per"},
+      {"en": "nicer", "es": "más lindo", "say": "NAI-ser"},
+      {"en": "more comfortable", "es": "más cómodo", "say": "mor KAMF-ter-bol"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'll {offerdo}.", "es": "Yo {offerdo}.", "say": "ail {offerdo}"},
+    {"id": "p2", "en": "I think this one is {cmp}.", "es": "Creo que este es {cmp}.", "say": "ai zink dis uan is {cmp}"},
+    {"id": "p3", "en": "Do you want to try it?", "es": "¿Quieres probarlo?", "say": "du iu uant tu trai it", "reply": {"en": "Sure. Thank you.", "es": "Ya. Gracias.", "say": "shur zank iu"}},
+    {"id": "p4", "en": "Let's take a break.", "es": "Hagamos una pausa.", "say": "lets teik a breik"},
+    {"id": "p5", "en": "OK. I'll see you tomorrow.", "es": "Ya. Nos vemos mañana.", "say": "ou-KEI ail sii iu tu-MA-rou"}
+  ],
+  "words": [
+    {"en": "I'll", "es": "yo (lo hago)", "say": "ail", "note_es": "Sirve para ofrecerte: I'll help you, «yo te ayudo»."},
+    {"en": "try", "es": "probar", "say": "trai"},
+    {"en": "Let's", "es": "hagamos, vamos a", "say": "lets"},
+    {"en": "break", "es": "pausa, descanso", "say": "breik"},
+    {"en": "OK", "es": "ya, bueno", "say": "ou-KEI"}
+  ],
+  "tip": {
+    "id": "ill-offer",
+    "title_es": "I'll para ofrecerte",
+    "scene_es": "Un cliente necesita algo y tú te ofreces.",
+    "phrases": ["p1"],
+    "focus": ["I'll"],
+    "show": {"kind": "missing", "options": ["I'll", "I"]},
+    "text_es": "Para ofrecerte a hacer algo: «I'll» y la acción: «I'll check the price».",
+    "why_es": "En español nos ofrecemos en presente: «yo lo busco», «te ayudo». En inglés esa oferta lleva I'll: «I'll look for it», «I'll help you». Sin I'll suena a algo que haces siempre."
+  },
+  "hunt": [
+    {"en": "try", "es": "probar", "say": "trai"},
+    {"en": "break", "es": "pausa, descanso", "say": "breik"},
+    {"en": "let me check", "es": "déjame revisar", "say": "let mi chek", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "break", "options": ["break", "try", "one"]},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Can you help me?", "es": "¿Me puedes ayudar?", "say": "kan iu jelp mi", "answer": "p1", "keywords": ["i'll"]},
+    {"id": "q2", "en": "How is this one?", "es": "¿Qué tal este?", "say": "jau is dis uan", "answer": "p2", "keywords": ["think"]},
+    {"id": "q3", "en": "Are you tired?", "es": "¿Estás [cansado/a]?", "say": "ar iu TAI-erd", "answer": "p4", "keywords": ["break"]}
+  ],
+  "review": [
+    {"lesson": "sales-43", "phrase": "p2"},
+    {"lesson": "sales-41", "phrase": "p1"}
+  ]
+}

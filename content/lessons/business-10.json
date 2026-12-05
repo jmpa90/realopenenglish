@@ -1,0 +1,75 @@
+{
+  "format": 2,
+  "id": "business-10",
+  "topic": "business",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Te llegó el mensaje?",
+  "goal_es": "Vas a poder preguntarle a un cliente si le gustó y si le llegó el mensaje, y decir lo que no hiciste y en qué trabajaste.",
+  "slots": [
+    {"id": "didnt", "type": "choice", "ask_es": "¿Qué no hiciste ayer?", "options": [
+      {"en": "work", "es": "trabajé", "say": "uerk"},
+      {"en": "sell much", "es": "vendí mucho", "say": "sel mach"},
+      {"en": "go out", "es": "salí", "say": "gou aut"},
+      {"en": "rest", "es": "descansé", "say": "rest"},
+      {"en": "sleep much", "es": "dormí mucho", "say": "sliip mach"},
+      {"en": "cook", "es": "cociné", "say": "kuk"}
+    ]},
+    {"id": "workedon", "type": "choice", "ask_es": "¿En qué trabajaste la semana pasada?", "options": [
+      {"en": "my idea", "es": "mi idea", "say": "mai ai-DII-a"},
+      {"en": "my prices", "es": "mis precios", "say": "mai PRAI-sis"},
+      {"en": "my page", "es": "mi página", "say": "mai peich"},
+      {"en": "my products", "es": "mis productos", "say": "mai PRA-dakts"},
+      {"en": "my plan", "es": "mi plan", "say": "mai plan"},
+      {"en": "my numbers", "es": "mis cuentas", "say": "mai NAM-bers"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Did you like it?", "es": "¿Te gustó?", "say": "did iu laik it"},
+    {"id": "p2", "en": "I didn't {didnt} yesterday.", "es": "Ayer no {didnt}.", "say": "ai DI-dent {didnt} IES-ter-dei"},
+    {"id": "p3", "en": "I worked on {workedon} last week.", "es": "La semana pasada trabajé en {workedon}.", "say": "ai uerkt on {workedon} last uiik"},
+    {"id": "p4", "en": "Did you get the message?", "es": "¿Te llegó el mensaje?", "say": "did iu guet de ME-sich"},
+    {"id": "p5", "en": "I didn't have time, but I can today.", "es": "No tuve tiempo, pero hoy puedo.", "say": "ai DI-dent jav taim bat ai kan tu-DEI"}
+  ],
+  "words": [
+    {"en": "Did you", "es": "¿tú…? (en pasado)", "say": "did iu", "note_es": "Así empieza una pregunta sobre algo que ya pasó."},
+    {"en": "I didn't", "es": "yo no (en pasado)", "say": "ai DI-dent", "note_es": "Después va la acción sin cambios: I didn't work."},
+    {"en": "get", "es": "recibir, conseguir", "say": "guet"},
+    {"en": "the message", "es": "el mensaje", "say": "de ME-sich"},
+    {"en": "time", "es": "tiempo", "say": "taim"}
+  ],
+  "tip": {
+    "id": "didnt",
+    "title_es": "Para decir que no en pasado: didn't",
+    "scene_es": "Cuentas lo que no hiciste ayer.",
+    "phrases": ["p2", "p5"],
+    "focus": ["didn't"],
+    "show": {"kind": "missing", "options": ["didn't", "don't"]},
+    "text_es": "«I don't» es de ahora. Para lo que ya pasó se dice «I didn't», y la acción no cambia.",
+    "why_es": "En pasado el «no» es didn't, la forma corta de did not. La acción que viene después va sin ed: «I didn't work yesterday», nunca «I didn't worked». El pasado ya lo dice didn't."
+  },
+  "hunt": [
+    {"en": "message", "es": "mensaje", "say": "ME-sich"},
+    {"en": "Did you", "es": "¿tú…? (en pasado)", "say": "did iu"},
+    {"en": "sold out", "es": "agotado", "say": "sould aut", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "didn't", "options": ["didn't", "did", "get"]},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What didn't you do yesterday?", "es": "¿Qué no hiciste ayer?", "say": "uat DI-dent iu du IES-ter-dei", "answer": "p2", "keywords": ["didn't"]},
+    {"id": "q2", "en": "What did you work on last week?", "es": "¿En qué trabajaste la semana pasada?", "say": "uat did iu uerk on last uiik", "answer": "p3", "keywords": ["worked", "on"]},
+    {"id": "q3", "en": "Did you have time yesterday?", "es": "¿Tuviste tiempo ayer?", "say": "did iu jav taim IES-ter-dei", "answer": "p5", "keywords": ["didn't", "time"]}
+  ],
+  "review": [
+    {"lesson": "business-9", "phrase": "p1"},
+    {"lesson": "business-8", "phrase": "p1"},
+    {"lesson": "business-9", "phrase": "p3"}
+  ]
+}

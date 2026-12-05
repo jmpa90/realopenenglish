@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "id": "fitness-27",
+  "topic": "fitness",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi día, del desayuno a la noche",
+  "goal_es": "Vas a poder decir cuándo te levantas, qué haces después del desayuno, cuántas horas duermes y que a veces el cansancio te gana.",
+  "slots": [
+    {"id": "up", "type": "choice", "ask_es": "¿Cuándo te levantas?", "options": [
+      {"en": "early", "es": "temprano", "say": "ER-li"},
+      {"en": "very early", "es": "muy temprano", "say": "VE-ri ER-li"},
+      {"en": "at six", "es": "a las seis", "say": "at siks"},
+      {"en": "at seven", "es": "a las siete", "say": "at SE-ven"},
+      {"en": "at eight", "es": "a las ocho", "say": "at eit"},
+      {"en": "at nine", "es": "a las nueve", "say": "at nain"},
+      {"en": "late", "es": "tarde", "say": "leit"}
+    ]},
+    {"id": "afterb", "type": "choice", "ask_es": "¿Qué haces después del desayuno?", "options": [
+      {"en": "go to work", "es": "voy al trabajo", "say": "gou tu uerk"},
+      {"en": "go walking", "es": "salgo a caminar", "say": "gou UO-king"},
+      {"en": "stretch a little", "es": "elongo un poco", "say": "strech a LI-tol"},
+      {"en": "clean the house", "es": "hago aseo", "say": "kliin de jaus"},
+      {"en": "read the news", "es": "leo las noticias", "say": "riid de nus"},
+      {"en": "walk my dog", "es": "saco a pasear a mi perro", "say": "uok mai dog"},
+      {"en": "rest a little", "es": "descanso un poco", "say": "rest a LI-tol"}
+    ]},
+    {"id": "sleephrs", "type": "choice", "ask_es": "¿Cuántas horas duermes cada noche?", "options": [
+      {"en": "five", "es": "cinco", "say": "faiv"},
+      {"en": "six", "es": "seis", "say": "siks"},
+      {"en": "seven", "es": "siete", "say": "SE-ven"},
+      {"en": "eight", "es": "ocho", "say": "eit"},
+      {"en": "nine", "es": "nueve", "say": "nain"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I get up {up}.", "es": "Me levanto {up}.", "say": "ai guet ap {up}"},
+    {"id": "p2", "en": "After breakfast, I {afterb}.", "es": "Después del desayuno {afterb}.", "say": "AF-ter BREK-fast ai {afterb}"},
+    {"id": "p3", "en": "I sleep {sleephrs} hours every night.", "es": "Duermo {sleephrs} horas todas las noches.", "say": "ai sliip {sleephrs} AU-ers EV-ri nait"},
+    {"id": "p4", "en": "What time do you get up?", "es": "¿A qué hora te levantas?", "say": "uat taim du iu guet ap", "reply": {"en": "At six thirty.", "es": "A las seis y media.", "say": "at siks ZER-ti"}},
+    {"id": "p5", "en": "Sometimes I'm too tired to exercise.", "es": "A veces estoy demasiado [cansado/a] para hacer ejercicio.", "say": "SAM-taims aim tu TAI-erd tu EK-ser-sais"}
+  ],
+  "words": [
+    {"en": "get up", "es": "levantarme, levantarse", "say": "guet ap"},
+    {"en": "After", "es": "después de", "say": "AF-ter"},
+    {"en": "breakfast", "es": "desayuno", "say": "BREK-fast"},
+    {"en": "sleep", "es": "dormir", "say": "sliip"},
+    {"en": "hours", "es": "horas", "say": "AU-ers"},
+    {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd", "note_es": "Too tired es «demasiado [cansado/a]»."}
+  ],
+  "tip": {
+    "id": "routine",
+    "title_es": "«Todas las noches» es every night",
+    "scene_es": "Cuentas cuántas horas duermes.",
+    "phrases": ["p3"],
+    "focus": ["every"],
+    "show": {"kind": "match", "chunks": [{"es": "Duermo", "en": "I sleep"}, {"es": "{sleephrs} horas", "en": "{sleephrs} hours"}, {"es": "todas las noches", "en": "every night."}]},
+    "text_es": "«Todas las noches» es «every night»: «every» y la palabra sin s al final.",
+    "why_es": "En español decimos «todas las noches», en plural. En inglés «every» va con una sola: «every night», «every day», «every week». Para lo que haces siempre, la acción va sola: «I sleep», «I get up»."
+  },
+  "hunt": [
+    {"en": "breakfast", "es": "desayuno", "say": "BREK-fast"},
+    {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"},
+    {"en": "sleep well", "es": "que duermas bien", "say": "sliip uel", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "sleep", "options": ["sleep", "get", "hours"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "breakfast", "options": ["breakfast", "hours", "tired"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When do you get up?", "es": "¿Cuándo te levantas?", "say": "uen du iu guet ap", "answer": "p1", "keywords": ["get", "up"]},
+    {"id": "q2", "en": "What do you do after breakfast?", "es": "¿Qué haces después del desayuno?", "say": "uat du iu du AF-ter BREK-fast", "answer": "p2", "keywords": ["after", "breakfast"]},
+    {"id": "q3", "en": "How many hours do you sleep?", "es": "¿Cuántas horas duermes?", "say": "jau ME-ni AU-ers du iu sliip", "answer": "p3", "keywords": ["sleep", "hours"]}
+  ],
+  "review": [
+    {"lesson": "fitness-25", "phrase": "p1"},
+    {"lesson": "fitness-25", "phrase": "p3"},
+    {"lesson": "fitness-23", "phrase": "p2"}
+  ]
+}

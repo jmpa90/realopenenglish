@@ -1,0 +1,86 @@
+{
+  "format": 2,
+  "id": "business-7",
+  "topic": "business",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mis horarios",
+  "goal_es": "Vas a poder decir a qué hora empiezas, cuántas horas trabajas y qué días hay más que hacer, y preguntar cuántos y para cuándo.",
+  "slots": [
+    {"id": "start", "type": "choice", "ask_es": "¿A qué hora empiezas a trabajar?", "options": [
+      {"en": "six", "es": "seis", "say": "siks"},
+      {"en": "seven", "es": "siete", "say": "SE-ven"},
+      {"en": "eight", "es": "ocho", "say": "eit"},
+      {"en": "nine", "es": "nueve", "say": "nain"},
+      {"en": "ten", "es": "diez", "say": "ten"},
+      {"en": "eleven", "es": "once", "say": "i-LE-ven"},
+      {"en": "twelve", "es": "doce", "say": "tuelv"}
+    ]},
+    {"id": "hours", "type": "choice", "ask_es": "¿Cuántas horas trabajas al día?", "options": [
+      {"en": "four", "es": "cuatro", "say": "for"},
+      {"en": "six", "es": "seis", "say": "siks"},
+      {"en": "eight", "es": "ocho", "say": "eit"},
+      {"en": "ten", "es": "diez", "say": "ten"},
+      {"en": "twelve", "es": "doce", "say": "tuelv"},
+      {"en": "many", "es": "muchas", "say": "ME-ni"}
+    ]},
+    {"id": "busyday", "type": "choice", "ask_es": "¿Cuándo tienes más que hacer?", "options": [
+      {"en": "Mondays", "es": "los lunes", "say": "MAN-deis"},
+      {"en": "Fridays", "es": "los viernes", "say": "FRAI-deis"},
+      {"en": "Saturdays", "es": "los sábados", "say": "SA-ter-deis"},
+      {"en": "Sundays", "es": "los domingos", "say": "SAN-deis"},
+      {"en": "weekends", "es": "los fines de semana", "say": "UIIK-ends"},
+      {"en": "holidays", "es": "los feriados", "say": "JA-li-deis"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I start work at {start}.", "es": "Empiezo a trabajar a las {start}.", "say": "ai start uerk at {start}"},
+    {"id": "p2", "en": "I work {hours} hours a day.", "es": "Trabajo {hours} horas al día.", "say": "ai uerk {hours} AU-ers a dei"},
+    {"id": "p3", "en": "There's a lot to do on {busyday}.", "es": "Hay mucho que hacer {busyday}.", "say": "ders a lat tu du on {busyday}"},
+    {"id": "p4", "en": "How many do you need?", "es": "¿Cuántos necesitas?", "say": "jau ME-ni du iu niid"},
+    {"id": "p5", "en": "When do you need it?", "es": "¿Para cuándo lo necesitas?", "say": "uen du iu niid it"}
+  ],
+  "words": [
+    {"en": "I start", "es": "empiezo", "say": "ai start"},
+    {"en": "at", "es": "a (antes de la hora)", "say": "at"},
+    {"en": "hours a day", "es": "horas al día", "say": "AU-ers a dei"},
+    {"en": "There's", "es": "hay", "say": "ders", "note_es": "Es la forma corta de There is."},
+    {"en": "on", "es": "el, los (antes del día)", "say": "on", "note_es": "On Mondays: los lunes."},
+    {"en": "How many", "es": "cuántos, cuántas", "say": "jau ME-ni"},
+    {"en": "When", "es": "cuándo", "say": "uen"}
+  ],
+  "tip": {
+    "id": "time-at-on",
+    "title_es": "A las ocho: at eight",
+    "scene_es": "Alguien te pregunta a qué hora empiezas.",
+    "phrases": ["p1"],
+    "focus": ["at"],
+    "show": {"kind": "missing", "options": ["at", "on", "in"]},
+    "text_es": "Antes de la hora va «at»: «at eight». Antes del día va «on»: «on Mondays».",
+    "why_es": "En español decimos «a las ocho» y «los lunes». En inglés la hora lleva at y el día lleva on: «I start work at eight», «There's a lot to do on Mondays»."
+  },
+  "hunt": [
+    {"en": "How many", "es": "cuántos, cuántas", "say": "jau ME-ni"},
+    {"en": "hours", "es": "horas", "say": "AU-ers"},
+    {"en": "opening hours", "es": "horario de atención", "say": "OU-pe-ning AU-ers", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "at", "options": ["at", "on", "a"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What time do you start work?", "es": "¿A qué hora empiezas a trabajar?", "say": "uat taim du iu start uerk", "answer": "p1", "keywords": ["start", "at"]},
+    {"id": "q2", "en": "How many hours do you work?", "es": "¿Cuántas horas trabajas?", "say": "jau ME-ni AU-ers du iu uerk", "answer": "p2", "keywords": ["hours"]},
+    {"id": "q3", "en": "When is there a lot to do?", "es": "¿Cuándo hay mucho que hacer?", "say": "uen is der a lat tu du", "answer": "p3", "keywords": ["on"]}
+  ],
+  "review": [
+    {"lesson": "business-2", "phrase": "p2"},
+    {"lesson": "business-3", "phrase": "p2"},
+    {"lesson": "business-4", "phrase": "p1"}
+  ]
+}

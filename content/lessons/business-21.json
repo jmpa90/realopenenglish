@@ -1,0 +1,99 @@
+{
+  "format": 2,
+  "id": "business-21",
+  "topic": "business",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hace por mí",
+  "goal_es": "Vas a poder contar en qué te ayuda la persona que te apoya, de qué sabe mucho y qué no le gusta.",
+  "slots": [
+    {"id": "ally", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien que te apoya con tu negocio o idea?", "placeholder_es": "Solo su nombre, por ejemplo: Carmen", "max": 15},
+    {"id": "helpwith", "type": "choice", "ask_es": "¿Con qué te ayuda esa persona?", "options": [
+      {"en": "my business", "es": "mi negocio", "say": "mai BIS-nes"},
+      {"en": "my idea", "es": "mi idea", "say": "mai ai-DII-a"},
+      {"en": "the numbers", "es": "las cuentas", "say": "de NAM-bers"},
+      {"en": "the customers", "es": "los clientes", "say": "de KAS-to-mers"},
+      {"en": "social media", "es": "las redes sociales", "say": "SOU-shal MII-di-a"},
+      {"en": "the money", "es": "la plata", "say": "de MA-ni"},
+      {"en": "the kids", "es": "los niños", "say": "de kids"},
+      {"en": "everything", "es": "todo", "say": "EV-ri-zing"}
+    ]},
+    {"id": "knows", "type": "choice", "ask_es": "¿De qué sabe mucho esa persona?", "options": [
+      {"en": "business", "es": "negocios", "say": "BIS-nes"},
+      {"en": "numbers", "es": "números", "say": "NAM-bers"},
+      {"en": "people", "es": "la gente", "say": "PII-pol"},
+      {"en": "computers", "es": "computadores", "say": "kom-PIU-ters"},
+      {"en": "sales", "es": "ventas", "say": "seils"},
+      {"en": "cooking", "es": "cocina", "say": "KU-king"},
+      {"en": "cars", "es": "autos", "say": "kars"},
+      {"en": "life", "es": "la vida", "say": "laif"}
+    ]},
+    {"id": "allydis", "type": "choice", "ask_es": "¿Qué no le gusta a esa persona?", "options": [
+      {"en": "Mondays", "es": "los lunes", "say": "MAN-deis"},
+      {"en": "numbers", "es": "los números", "say": "NAM-bers"},
+      {"en": "meetings", "es": "las reuniones", "say": "MII-tings"},
+      {"en": "risks", "es": "los riesgos", "say": "risks"},
+      {"en": "lines", "es": "las filas", "say": "lains"},
+      {"en": "bills", "es": "las cuentas", "say": "bils"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{ally} helps me with {helpwith}.", "es": "{ally} me ayuda con {helpwith}.", "say": "{ally} jelps mi uiz {helpwith}"},
+    {"id": "p2", "en": "{he} knows a lot about {knows}.", "es": "Sabe mucho de {knows}.", "say": "{he} nous a lat a-BAUT {knows}"},
+    {"id": "p3", "en": "{ally} has good ideas.", "es": "{ally} tiene buenas ideas.", "say": "{ally} jas gud ai-DII-as"},
+    {"id": "p4", "en": "Do you work alone?", "es": "¿Trabajas solo o sola?", "say": "du iu uerk a-LOUN", "reply": {"en": "No, I work with my family.", "es": "No, trabajo con mi familia.", "say": "nou ai uerk uiz mai FA-mi-li"}},
+    {"id": "p5", "en": "{he} doesn't like {allydis}.", "es": "No le gustan {allydis}.", "say": "{he} DA-sent laik {allydis}"}
+  ],
+  "words": [
+    {"en": "helps me", "es": "me ayuda", "say": "jelps mi"},
+    {"en": "He", "es": "él", "say": "ji"},
+    {"en": "knows", "es": "sabe", "say": "nous"},
+    {"en": "a lot about", "es": "mucho de", "say": "a lat a-BAUT"},
+    {"en": "has", "es": "tiene", "say": "jas"},
+    {"en": "alone", "es": "solo, sola", "say": "a-LOUN"},
+    {"en": "doesn't", "es": "no (él, ella)", "say": "DA-sent", "note_es": "Va antes de la acción, y la acción queda sin s."}
+  ],
+  "tip": {
+    "id": "third-s",
+    "title_es": "Cuando hablas de otra persona, una s",
+    "scene_es": "Cuentas en qué te ayuda esa persona.",
+    "phrases": ["p1", "p2"],
+    "focus": ["helps", "knows"],
+    "show": {"kind": "missing", "options": ["helps", "help"]},
+    "text_es": "Yo: «I help». Otra persona: «helps», con s al final.",
+    "why_es": "En español cambia el final: ayudo, ayuda. En inglés, cuando hablas de una sola persona que no eres tú, la acción lleva una s: «she helps», «he knows». Con have cambia más: «he has». Para decir que no, doesn't y la acción sin s."
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La s del final se oye",
+    "text_es": "La s final de helps y knows se pronuncia. Sin ella, parece que hablas de ti.",
+    "words": [
+      {"en": "helps", "say": "jelps", "mark": "help<s>", "mark_say": "jelp<s>"},
+      {"en": "knows", "say": "nous", "mark": "know<s>", "mark_say": "nou<s>"}
+    ]
+  },
+  "hunt": [
+    {"en": "helps", "es": "ayuda", "say": "jelps"},
+    {"en": "knows", "es": "sabe", "say": "nous"},
+    {"en": "she knows best", "es": "ella sabe más", "say": "shi nous best", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "helps", "options": ["helps", "has", "knows"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Does {ally} help you?", "es": "¿{ally} te ayuda?", "say": "das {ally} jelp iu", "answer": "p1", "keywords": ["helps"]},
+    {"id": "q2", "en": "What does {ally} know?", "es": "¿De qué sabe {ally}?", "say": "uat das {ally} nou", "answer": "p2", "keywords": ["knows"]},
+    {"id": "q3", "en": "Does {ally} have good ideas?", "es": "¿{ally} tiene buenas ideas?", "say": "das {ally} jav gud ai-DII-as", "answer": "p3", "keywords": ["has", "ideas"]}
+  ],
+  "review": [
+    {"lesson": "business-5", "phrase": "p1"},
+    {"lesson": "business-5", "phrase": "p3"},
+    {"lesson": "business-13", "phrase": "p2"}
+  ]
+}

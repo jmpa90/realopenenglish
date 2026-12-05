@@ -14,7 +14,8 @@
       {"en": "every other day", "es": "día por medio", "say": "EV-ri A-der dei"},
       {"en": "twice a week", "es": "dos veces a la semana", "say": "tuais a uiik"},
       {"en": "once a week", "es": "una vez a la semana", "say": "uans a uiik"},
-      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"}
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "a little", "es": "poco", "say": "a LI-tol"}
     ]},
     {"id": "dont", "type": "choice", "ask_es": "¿Qué cosa no haces?", "options": [
       {"en": "run", "es": "corro", "say": "ran"},

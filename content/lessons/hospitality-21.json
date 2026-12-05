@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "id": "hospitality-21",
+  "topic": "hospitality",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hace esa persona",
+  "goal_es": "Vas a poder contar dónde trabaja esa persona que atiende muy bien, qué idiomas habla y qué no le gusta.",
+  "slots": [
+    {"id": "mate", "type": "name", "ask_es": "¿Cómo se llama alguien que atiende muy bien?", "name_of": "person", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
+    {"id": "mworks", "type": "choice", "ask_es": "¿Dónde trabaja o atiende esa persona?", "options": [
+      {"en": "at a restaurant", "es": "en un restaurante", "say": "at a RES-ta-rant"},
+      {"en": "at a hotel", "es": "en un hotel", "say": "at a jou-TEL"},
+      {"en": "at a cafe", "es": "en una cafetería", "say": "at a ka-FEI"},
+      {"en": "at a bar", "es": "en un bar", "say": "at a bar"},
+      {"en": "at a hostel", "es": "en un hostal", "say": "at a JAS-tel"},
+      {"en": "in tourism", "es": "en turismo", "say": "in TU-ri-sem"},
+      {"en": "at a store", "es": "en una tienda", "say": "at a stor"},
+      {"en": "at home", "es": "en la casa", "say": "at joum"}
+    ]},
+    {"id": "mlang", "type": "choice", "ask_es": "¿Qué idiomas habla?", "options": [
+      {"en": "Spanish", "es": "español", "say": "SPA-nish"},
+      {"en": "a little English", "es": "un poco de inglés", "say": "a LI-tol IN-glish"},
+      {"en": "good English", "es": "buen inglés", "say": "gud IN-glish"},
+      {"en": "two languages", "es": "dos idiomas", "say": "tu LAN-güi-yis"},
+      {"en": "three languages", "es": "tres idiomas", "say": "zrii LAN-güi-yis"}
+    ]},
+    {"id": "mdis", "type": "choice", "ask_es": "¿Qué no le gusta?", "options": [
+      {"en": "bad service", "es": "la mala atención", "say": "bad SER-vis"},
+      {"en": "the cold", "es": "el frío", "say": "de kould"},
+      {"en": "getting up early", "es": "madrugar", "say": "GUE-ting ap ER-li"},
+      {"en": "waiting", "es": "esperar", "say": "UEI-ting"},
+      {"en": "being late", "es": "llegar tarde", "say": "BII-ing leit"},
+      {"en": "noise", "es": "el ruido", "say": "nois"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{mate} works {mworks}.", "es": "{mate} trabaja {mworks}.", "say": "{mate} uerks {mworks}"},
+    {"id": "p2", "en": "{he} speaks {mlang}.", "es": "Habla {mlang}.", "say": "{he} spiiks {mlang}"},
+    {"id": "p3", "en": "{he} doesn't like {mdis}.", "es": "No le gusta {mdis}.", "say": "{he} DA-sent laik {mdis}"},
+    {"id": "p4", "en": "Do you know {mate}?", "es": "¿Conoces a {mate}?", "say": "du iu nou {mate}", "reply": {"en": "Yes, I do.", "es": "Sí.", "say": "ies ai du"}},
+    {"id": "p5", "en": "I learn a lot from {mate}.", "es": "Aprendo mucho de {mate}.", "say": "ai lern a lat from {mate}"}
+  ],
+  "words": [
+    {"en": "He", "es": "él", "say": "ji"},
+    {"en": "works", "es": "trabaja (otra persona)", "say": "uerks"},
+    {"en": "speaks", "es": "habla (otra persona)", "say": "spiiks"},
+    {"en": "doesn't", "es": "no (de otra persona)", "say": "DA-sent"},
+    {"en": "know", "es": "conocer, saber", "say": "nou"},
+    {"en": "learn", "es": "aprender", "say": "lern"},
+    {"en": "a lot", "es": "mucho", "say": "a lat"}
+  ],
+  "tip": {
+    "id": "third-s",
+    "title_es": "Cuando hablas de otra persona, una s",
+    "scene_es": "Cuentas dónde trabaja esa persona.",
+    "phrases": ["p1"],
+    "focus": ["works"],
+    "show": {"kind": "missing", "options": ["works", "work"]},
+    "text_es": "Yo: «I work». Otra persona: «works», con s al final.",
+    "why_es": "Cuando la acción es de otra persona (he, she o su nombre), lleva una s al final: «I work», pero «Rosa works»; «I speak», pero «She speaks». Es la única forma que cambia."
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La s del final se oye",
+    "text_es": "La s final de works se pronuncia. Sin ella, parece que hablas de ti.",
+    "words": [{"en": "works", "say": "uerks", "mark": "s", "mark_say": "s"}]
+  },
+  "hunt": [
+    {"en": "works", "es": "trabaja", "say": "uerks"},
+    {"en": "speaks", "es": "habla", "say": "spiiks"},
+    {"en": "ask my coworker", "es": "pregúntale a mi colega", "say": "ask mai KOU-uer-ker", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "speaks", "options": ["speaks", "works", "learn"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where does {mate} work?", "es": "¿Dónde trabaja {mate}?", "say": "uer das {mate} uerk", "answer": "p1", "keywords": ["works"]},
+    {"id": "q2", "en": "Does {mate} speak English?", "es": "¿{mate} habla inglés?", "say": "das {mate} spiik IN-glish", "answer": "p2", "keywords": ["speaks"]},
+    {"id": "q3", "en": "Do you learn from {mate}?", "es": "¿Aprendes de {mate}?", "say": "du iu lern from {mate}", "answer": "p5", "keywords": ["learn"]}
+  ],
+  "review": [
+    {"lesson": "hospitality-5", "phrase": "p1"},
+    {"lesson": "hospitality-13", "phrase": "p2"}
+  ]
+}

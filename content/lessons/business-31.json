@@ -1,0 +1,75 @@
+{
+  "format": 2,
+  "id": "business-31",
+  "topic": "business",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En una llamada",
+  "goal_es": "Vas a poder decir por qué llamas y qué estás buscando, avisar que ya lo estás enviando y que vas en camino.",
+  "slots": [
+    {"id": "callabout", "type": "choice", "ask_es": "¿Por qué podrías llamar a alguien?", "options": [
+      {"en": "an order", "es": "un pedido", "say": "an OR-der"},
+      {"en": "my order", "es": "mi pedido", "say": "mai OR-der"},
+      {"en": "a delivery", "es": "una entrega", "say": "a di-LI-ve-ri"},
+      {"en": "the price", "es": "el precio", "say": "de prais"},
+      {"en": "your message", "es": "tu mensaje", "say": "ior ME-sich"},
+      {"en": "a payment", "es": "un pago", "say": "a PEI-ment"}
+    ]},
+    {"id": "lookfor", "type": "choice", "ask_es": "¿Qué estás buscando para tu negocio o tu idea?", "options": [
+      {"en": "new customers", "es": "clientes nuevos", "say": "nu KAS-to-mers"},
+      {"en": "a supplier", "es": "un proveedor", "say": "a sa-PLAI-er"},
+      {"en": "a place", "es": "un local", "say": "a pleis"},
+      {"en": "a partner", "es": "un socio o una socia", "say": "a PART-ner"},
+      {"en": "ideas", "es": "ideas", "say": "ai-DII-as"},
+      {"en": "help", "es": "ayuda", "say": "jelp"},
+      {"en": "a good price", "es": "un buen precio", "say": "a gud prais"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm calling about {callabout}.", "es": "Llamo por {callabout}.", "say": "aim KO-ling a-BAUT {callabout}"},
+    {"id": "p2", "en": "I'm looking for {lookfor}.", "es": "Estoy buscando {lookfor}.", "say": "aim LU-king for {lookfor}"},
+    {"id": "p3", "en": "Are you working today?", "es": "¿Estás trabajando hoy?", "say": "ar iu UER-king tu-DEI", "reply": {"en": "Yes, until six.", "es": "Sí, hasta las seis.", "say": "ies an-TIL siks"}},
+    {"id": "p4", "en": "I'm sending it right now.", "es": "Te lo estoy enviando ahora mismo.", "say": "aim SEN-ding it rait nau"},
+    {"id": "p5", "en": "I'm on my way.", "es": "Voy en camino.", "say": "aim on mai uei"}
+  ],
+  "words": [
+    {"en": "calling", "es": "llamando", "say": "KO-ling"},
+    {"en": "looking for", "es": "buscando", "say": "LU-king for"},
+    {"en": "sending", "es": "enviando", "say": "SEN-ding"},
+    {"en": "on my way", "es": "en camino", "say": "on mai uei"}
+  ],
+  "tip": {
+    "id": "ing-now",
+    "title_es": "Buscando, llamando: la acción con ing",
+    "scene_es": "Llamas a alguien por tu negocio.",
+    "phrases": ["p2", "p1"],
+    "focus": ["looking", "calling"],
+    "show": {"kind": "missing", "options": ["looking", "look"]},
+    "text_es": "Lo que pasa en este momento lleva «ing»: «I'm looking for», «I'm calling».",
+    "why_es": "«I'm looking for» es «estoy buscando». Aquí «for» no se traduce: look for es una sola idea, buscar. Lo mismo al teléfono: «I'm calling about my order», «llamo por mi pedido». En inglés va con ing porque está pasando ahora."
+  },
+  "hunt": [
+    {"en": "looking for", "es": "buscando", "say": "LU-king for"},
+    {"en": "on my way", "es": "en camino", "say": "on mai uei"},
+    {"en": "out for delivery", "es": "en reparto", "say": "aut for di-LI-ve-ri", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "looking", "options": ["looking", "calling", "sending"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why are you calling?", "es": "¿Por qué llamas?", "say": "uai ar iu KO-ling", "answer": "p1", "keywords": ["calling", "about"]},
+    {"id": "q2", "en": "What are you looking for?", "es": "¿Qué estás buscando?", "say": "uat ar iu LU-king for", "answer": "p2", "keywords": ["looking", "for"]},
+    {"id": "q3", "en": "Where are you now?", "es": "¿Dónde estás ahora?", "say": "uer ar iu nau", "answer": "p5", "keywords": ["way"]}
+  ],
+  "review": [
+    {"lesson": "business-29", "phrase": "p1"},
+    {"lesson": "business-29", "phrase": "p3"},
+    {"lesson": "business-19", "phrase": "p2"}
+  ]
+}

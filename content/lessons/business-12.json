@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "business-12",
+  "topic": "business",
+  "lesson": 12,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Mi negocio: ayer, hoy y mañana",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 7 a 11 y a contar en un minuto tu semana y tus planes.",
+  "review": [
+    {"lesson": "business-11", "phrase": "p1"},
+    {"lesson": "business-7", "phrase": "p1"},
+    {"lesson": "business-8", "phrase": "p1"},
+    {"lesson": "business-9", "phrase": "p1"},
+    {"lesson": "business-10", "phrase": "p3"},
+    {"lesson": "business-11", "phrase": "p2"},
+    {"lesson": "business-7", "phrase": "p2"},
+    {"lesson": "business-8", "phrase": "p2"},
+    {"lesson": "business-9", "phrase": "p2"},
+    {"lesson": "business-10", "phrase": "p2"},
+    {"lesson": "business-9", "phrase": "p3"},
+    {"lesson": "business-8", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"lesson": "business-7", "question": "q1"},
+    {"lesson": "business-8", "question": "q2"},
+    {"lesson": "business-9", "question": "q1"},
+    {"lesson": "business-10", "question": "q2"},
+    {"lesson": "business-11", "question": "q1"}
+  ]
+}

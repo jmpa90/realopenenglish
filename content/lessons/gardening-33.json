@@ -1,0 +1,323 @@
+{
+  "format": 2,
+  "id": "gardening-33",
+  "topic": "gardening",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En el vivero",
+  "goal_es": "Vas a poder pedir una planta en un vivero, preguntar cuánto es, decir para dónde la quieres, preguntar dónde está algo y dar las gracias.",
+  "slots": [
+    {
+      "id": "nwant",
+      "type": "choice",
+      "ask_es": "En un vivero, ¿qué pedirías?",
+      "options": [
+        {
+          "en": "a lemon tree",
+          "es": "un limonero",
+          "say": "a LE-mon trii"
+        },
+        {
+          "en": "a rose",
+          "es": "un rosal",
+          "say": "a rous"
+        },
+        {
+          "en": "an indoor plant",
+          "es": "una planta de interior",
+          "say": "an IN-dor plant"
+        },
+        {
+          "en": "two tomato plants",
+          "es": "dos matas de tomate",
+          "say": "tu to-MEI-tou plants"
+        },
+        {
+          "en": "some herbs",
+          "es": "unas hierbas",
+          "say": "sam erbs"
+        },
+        {
+          "en": "some seeds",
+          "es": "unas semillas",
+          "say": "sam siids"
+        },
+        {
+          "en": "a big pot",
+          "es": "un macetero grande",
+          "say": "a big pat"
+        },
+        {
+          "en": "some soil",
+          "es": "tierra",
+          "say": "sam soil"
+        }
+      ]
+    },
+    {
+      "id": "forwhere",
+      "type": "choice",
+      "ask_es": "¿Para dónde buscas una planta?",
+      "options": [
+        {
+          "en": "my balcony",
+          "es": "mi balcón",
+          "say": "mai BAL-ko-ni"
+        },
+        {
+          "en": "my kitchen",
+          "es": "mi cocina",
+          "say": "mai KI-chen"
+        },
+        {
+          "en": "my window",
+          "es": "mi ventana",
+          "say": "mai UIN-dou"
+        },
+        {
+          "en": "my garden",
+          "es": "mi jardín",
+          "say": "mai GAR-den"
+        },
+        {
+          "en": "a small space",
+          "es": "un espacio pequeño",
+          "say": "a smol speis"
+        },
+        {
+          "en": "the shade",
+          "es": "la sombra",
+          "say": "de sheid"
+        },
+        {
+          "en": "full sun",
+          "es": "pleno sol",
+          "say": "ful san"
+        },
+        {
+          "en": "my bathroom",
+          "es": "mi baño",
+          "say": "mai BAZ-rum"
+        }
+      ]
+    },
+    {
+      "id": "section",
+      "type": "choice",
+      "ask_es": "En el vivero, ¿qué quieres encontrar?",
+      "options": [
+        {
+          "en": "indoor plants",
+          "es": "las plantas de interior",
+          "say": "IN-dor plants"
+        },
+        {
+          "en": "fruit trees",
+          "es": "los árboles frutales",
+          "say": "frut triis"
+        },
+        {
+          "en": "roses",
+          "es": "las rosas",
+          "say": "ROU-sis"
+        },
+        {
+          "en": "herbs",
+          "es": "las hierbas",
+          "say": "erbs"
+        },
+        {
+          "en": "succulents",
+          "es": "las suculentas",
+          "say": "SA-kiu-lents"
+        },
+        {
+          "en": "seeds",
+          "es": "las semillas",
+          "say": "siids"
+        },
+        {
+          "en": "pots",
+          "es": "los maceteros",
+          "say": "pats"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'd like {nwant}, please.",
+      "es": "Quería {nwant}, por favor.",
+      "say": "aid laik {nwant} pliis"
+    },
+    {
+      "id": "p2",
+      "en": "How much is it?",
+      "es": "¿Cuánto es?",
+      "say": "jau mach is it",
+      "reply": {
+        "en": "It's three thousand pesos.",
+        "es": "Son tres mil pesos.",
+        "say": "its zrii ZAU-sand PEI-sous"
+      }
+    },
+    {
+      "id": "p3",
+      "en": "I'd like something for {forwhere}.",
+      "es": "Quisiera algo para {forwhere}.",
+      "say": "aid laik SAM-zing for {forwhere}"
+    },
+    {
+      "id": "p4",
+      "en": "Excuse me, where are the {section}?",
+      "es": "Perdón, ¿dónde están {section}?",
+      "say": "ik-SKIUS mi uer ar de {section}",
+      "reply": {
+        "en": "They're over there.",
+        "es": "Están por allá.",
+        "say": "der OU-ver der"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Thank you very much.",
+      "es": "Muchas gracias.",
+      "say": "zank iu VE-ri mach"
+    }
+  ],
+  "words": [
+    {
+      "en": "I'd like",
+      "es": "quería, quisiera",
+      "say": "aid laik",
+      "note_es": "Es la forma amable de pedir algo."
+    },
+    {
+      "en": "something",
+      "es": "algo",
+      "say": "SAM-zing"
+    },
+    {
+      "en": "Excuse me",
+      "es": "perdón, disculpa",
+      "say": "ik-SKIUS mi"
+    },
+    {
+      "en": "Thank you",
+      "es": "gracias",
+      "say": "zank iu"
+    }
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Para pedir: I'd like",
+    "scene_es": "Estás en un vivero y pides lo que buscas.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "I'd like"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'd like",
+        "I like"
+      ]
+    },
+    "text_es": "Para pedir algo: «I'd like». «I like» es «me gusta».",
+    "why_es": "I'd like es la forma amable de pedir: «I'd like a rose, please» es «quería un rosal, por favor». I like es otra cosa: «me gusta». Las dos se parecen, pero esa d cambia todo."
+  },
+  "hunt": [
+    {
+      "en": "Thank you",
+      "es": "gracias",
+      "say": "zank iu"
+    },
+    {
+      "en": "Excuse me",
+      "es": "perdón, disculpa",
+      "say": "ik-SKIUS mi"
+    },
+    {
+      "en": "on sale",
+      "es": "en oferta",
+      "say": "on seil",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "Thank",
+      "options": [
+        "Thank",
+        "Excuse",
+        "like"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Can I help you?",
+      "es": "¿En qué te puedo ayudar?",
+      "say": "kan ai jelp iu",
+      "answer": "p1",
+      "keywords": [
+        "like",
+        "please"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Is it for your home?",
+      "es": "¿Es para tu casa?",
+      "say": "is it for ior joum",
+      "answer": "p3",
+      "keywords": [
+        "something",
+        "for"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is that all?",
+      "es": "¿Eso es todo?",
+      "say": "is dat ol",
+      "answer": "p5",
+      "keywords": [
+        "thank"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "gardening-17",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-31",
+      "phrase": "p2"
+    }
+  ]
+}

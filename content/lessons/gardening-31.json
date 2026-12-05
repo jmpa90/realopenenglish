@@ -1,0 +1,275 @@
+{
+  "format": 2,
+  "id": "gardening-31",
+  "topic": "gardening",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una llamada entre plantas",
+  "goal_es": "Vas a poder decir dónde estás y qué estás buscando, avisar que no puedes hablar porque estás plantando, y preguntar si está lloviendo.",
+  "slots": [
+    {
+      "id": "nowat",
+      "type": "choice",
+      "ask_es": "Imagina que te llaman. ¿Dónde estás?",
+      "options": [
+        {
+          "en": "at home",
+          "es": "en la casa",
+          "say": "at joum"
+        },
+        {
+          "en": "in my garden",
+          "es": "en mi jardín",
+          "say": "in mai GAR-den"
+        },
+        {
+          "en": "on my balcony",
+          "es": "en mi balcón",
+          "say": "on mai BAL-ko-ni"
+        },
+        {
+          "en": "in the yard",
+          "es": "en el patio",
+          "say": "in de iard"
+        },
+        {
+          "en": "at the nursery",
+          "es": "en el vivero",
+          "say": "at de NER-se-ri"
+        },
+        {
+          "en": "at the market",
+          "es": "en la feria",
+          "say": "at de MAR-ket"
+        },
+        {
+          "en": "at the park",
+          "es": "en el parque",
+          "say": "at de park"
+        }
+      ]
+    },
+    {
+      "id": "lookfor",
+      "type": "choice",
+      "ask_es": "En un vivero, ¿qué estarías buscando?",
+      "options": [
+        {
+          "en": "a lemon tree",
+          "es": "un limonero",
+          "say": "a LE-mon trii"
+        },
+        {
+          "en": "a rose",
+          "es": "un rosal",
+          "say": "a rous"
+        },
+        {
+          "en": "herbs",
+          "es": "hierbas",
+          "say": "erbs"
+        },
+        {
+          "en": "indoor plants",
+          "es": "plantas de interior",
+          "say": "IN-dor plants"
+        },
+        {
+          "en": "a big pot",
+          "es": "un macetero grande",
+          "say": "a big pat"
+        },
+        {
+          "en": "good soil",
+          "es": "tierra buena",
+          "say": "gud soil"
+        },
+        {
+          "en": "a gift",
+          "es": "un regalo",
+          "say": "a guift"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'm {nowat} right now.",
+      "es": "Ahora mismo estoy {nowat}.",
+      "say": "aim {nowat} rait nau"
+    },
+    {
+      "id": "p2",
+      "en": "I'm looking for {lookfor}.",
+      "es": "Estoy buscando {lookfor}.",
+      "say": "aim LU-king for {lookfor}"
+    },
+    {
+      "id": "p3",
+      "en": "Sorry, I can't talk. I'm planting.",
+      "es": "Perdón, no puedo hablar. Estoy plantando.",
+      "say": "SA-ri ai kant tok aim PLAN-ting"
+    },
+    {
+      "id": "p4",
+      "en": "Is it raining there?",
+      "es": "¿Está lloviendo allá?",
+      "say": "is it REI-ning der",
+      "reply": {
+        "en": "No, it's sunny.",
+        "es": "No, hay sol.",
+        "say": "nou its SA-ni"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "What are you planting today?",
+      "es": "¿Qué estás plantando hoy?",
+      "say": "uat ar iu PLAN-ting tu-DEI",
+      "reply": {
+        "en": "A lemon tree.",
+        "es": "Un limonero.",
+        "say": "a LE-mon trii"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "looking for",
+      "es": "buscando",
+      "say": "LU-king for",
+      "note_es": "Look at es mirar. Look for es buscar."
+    },
+    {
+      "en": "planting",
+      "es": "plantando",
+      "say": "PLAN-ting"
+    },
+    {
+      "en": "raining",
+      "es": "lloviendo",
+      "say": "REI-ning"
+    },
+    {
+      "en": "today",
+      "es": "hoy",
+      "say": "tu-DEI"
+    }
+  ],
+  "tip": {
+    "id": "ing-now",
+    "title_es": "Lo que pasa ahora termina en -ing",
+    "scene_es": "Estás en un vivero y te llaman.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "looking"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "looking",
+        "look"
+      ]
+    },
+    "text_es": "Para lo que haces justo ahora: «I'm» y la acción con -ing: «I'm looking for».",
+    "why_es": "«I look for» es lo que haces siempre o seguido. «I'm looking for» es lo que haces en este momento. Por eso, en una llamada se dice «I'm looking for a rose», «I'm planting»."
+  },
+  "hunt": [
+    {
+      "en": "looking for",
+      "es": "buscando",
+      "say": "LU-king for"
+    },
+    {
+      "en": "raining",
+      "es": "lloviendo",
+      "say": "REI-ning"
+    },
+    {
+      "en": "call me back",
+      "es": "llámame después",
+      "say": "kol mi bak",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "planting",
+      "options": [
+        "planting",
+        "raining",
+        "looking"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where are you right now?",
+      "es": "¿Dónde estás ahora mismo?",
+      "say": "uer ar iu rait nau",
+      "answer": "p1",
+      "keywords": [
+        "right",
+        "now"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What are you looking for?",
+      "es": "¿Qué estás buscando?",
+      "say": "uat ar iu LU-king for",
+      "answer": "p2",
+      "keywords": [
+        "looking"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Can you talk now?",
+      "es": "¿Puedes hablar ahora?",
+      "say": "kan iu tok nau",
+      "answer": "p3",
+      "keywords": [
+        "sorry",
+        "planting"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "gardening-29",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "gardening-29",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "gardening-25",
+      "phrase": "p2"
+    }
+  ]
+}

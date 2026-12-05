@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "hospitality-11",
+  "topic": "hospitality",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que viene",
+  "goal_es": "Vas a poder decir qué vas a hacer el fin de semana, qué vas a lograr el próximo año y cómo va a estar el tiempo mañana.",
+  "slots": [
+    {"id": "plan", "type": "choice", "ask_es": "¿Qué vas a hacer este fin de semana?", "options": [
+      {"en": "work", "es": "trabajar", "say": "uerk"},
+      {"en": "rest", "es": "descansar", "say": "rest"},
+      {"en": "go out", "es": "salir", "say": "gou aut"},
+      {"en": "see my family", "es": "ver a mi familia", "say": "sii mai FA-mi-li"},
+      {"en": "cook", "es": "cocinar", "say": "kuk"},
+      {"en": "study English", "es": "estudiar inglés", "say": "STA-di IN-glish"},
+      {"en": "travel", "es": "viajar", "say": "TRA-vel"}
+    ]},
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
+      {"en": "speak with tourists", "es": "hablar con turistas", "say": "spiik uiz TU-rists"},
+      {"en": "work abroad", "es": "trabajar en el extranjero", "say": "uerk a-BROD"},
+      {"en": "work on cruises", "es": "trabajar en cruceros", "say": "uerk on KRU-sis"},
+      {"en": "earn more tips", "es": "ganar más propinas", "say": "ern mor tips"},
+      {"en": "open a restaurant", "es": "abrir un restaurante", "say": "OU-pen a RES-ta-rant"},
+      {"en": "be a chef", "es": "ser chef", "say": "bi a shef"}
+    ]},
+    {"id": "wx", "type": "choice", "ask_es": "¿Cómo va a estar el tiempo mañana?", "options": [
+      {"en": "sunny", "es": "soleado", "say": "SA-ni"},
+      {"en": "cloudy", "es": "nublado", "say": "KLAU-di"},
+      {"en": "cold", "es": "helado", "say": "kould"},
+      {"en": "hot", "es": "caluroso", "say": "jat"},
+      {"en": "rainy", "es": "lluvioso", "say": "REI-ni"},
+      {"en": "windy", "es": "con viento", "say": "UIN-di"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to {plan} this weekend.", "es": "Voy a {plan} este fin de semana.", "say": "aim GOU-ing tu {plan} dis UIIK-end"},
+    {"id": "p2", "en": "I'm going to {goal} next year.", "es": "El próximo año voy a {goal}.", "say": "aim GOU-ing tu {goal} nekst yir"},
+    {"id": "p3", "en": "I'm going to practice English tomorrow.", "es": "Mañana voy a practicar inglés.", "say": "aim GOU-ing tu PRAK-tis IN-glish tu-MA-rou"},
+    {"id": "p4", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou"},
+    {"id": "p5", "en": "It's going to be {wx} tomorrow.", "es": "Mañana va a estar {wx}.", "say": "its GOU-ing tu bi {wx} tu-MA-rou"}
+  ],
+  "words": [
+    {"en": "I'm going to", "es": "voy a", "say": "aim GOU-ing tu"},
+    {"en": "next year", "es": "el próximo año", "say": "nekst yir"},
+    {"en": "practice", "es": "practicar", "say": "PRAK-tis"},
+    {"en": "tomorrow", "es": "mañana (el día después de hoy)", "say": "tu-MA-rou"},
+    {"en": "What", "es": "qué", "say": "uat"}
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "«Voy a» es I'm going to",
+    "scene_es": "Cuentas qué vas a hacer este fin de semana.",
+    "phrases": ["p1"],
+    "focus": ["I'm going to"],
+    "show": {"kind": "match", "chunks": [{"es": "Voy a", "en": "I'm going to"}, {"es": "{plan}", "en": "{plan}"}, {"es": "este fin de semana.", "en": "this weekend."}]},
+    "text_es": "«Voy a» es «I'm going to», pieza por pieza. Después va la acción.",
+    "why_es": "Para hablar de planes se usa I'm going to y después la acción tal cual: «I'm going to rest», «I'm going to practice English». Sirve también para el tiempo: «It's going to be sunny»."
+  },
+  "hunt": [
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "next year", "es": "el próximo año", "say": "nekst yir"},
+    {"en": "see you tomorrow", "es": "nos vemos mañana", "say": "sii iu tu-MA-rou", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "practice", "options": ["practice", "going", "year"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Are you going to rest this weekend?", "es": "¿Vas a descansar este fin de semana?", "say": "ar iu GOU-ing tu rest dis UIIK-end", "answer": "p1", "keywords": ["going"]},
+    {"id": "q2", "en": "What's your plan for next year?", "es": "¿Cuál es tu plan para el próximo año?", "say": "uats ior plan for nekst yir", "answer": "p2", "keywords": ["year"]},
+    {"id": "q3", "en": "Are you going to practice tomorrow?", "es": "¿Vas a practicar mañana?", "say": "ar iu GOU-ing tu PRAK-tis tu-MA-rou", "answer": "p3", "keywords": ["practice"]}
+  ],
+  "review": [
+    {"lesson": "hospitality-10", "phrase": "p2"},
+    {"lesson": "hospitality-9", "phrase": "p1"},
+    {"lesson": "hospitality-8", "phrase": "p1"}
+  ]
+}

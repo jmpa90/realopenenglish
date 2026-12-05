@@ -1,0 +1,89 @@
+{
+  "format": 2,
+  "id": "driving-27",
+  "topic": "driving",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mañanas, noches y domingos",
+  "goal_es": "Vas a poder contar qué haces en la mañana, después del trabajo y los fines de semana, si trabajas los domingos, y preguntar cada cuánto.",
+  "slots": [
+    {"id": "amtask", "type": "choice", "ask_es": "¿Qué haces en la mañana?", "options": [
+      {"en": "work", "es": "trabajo", "say": "uerk"},
+      {"en": "make deliveries", "es": "hago entregas", "say": "meik di-LI-ve-ris"},
+      {"en": "take passengers", "es": "llevo pasajeros", "say": "teik PA-sen-yers"},
+      {"en": "drive a lot", "es": "manejo mucho", "say": "draiv a lat"},
+      {"en": "rest", "es": "descanso", "say": "rest"},
+      {"en": "sleep", "es": "duermo", "say": "sliip"}
+    ]},
+    {"id": "afterw", "type": "choice", "ask_es": "¿Qué haces después del trabajo, normalmente?", "options": [
+      {"en": "rest", "es": "descanso", "say": "rest"},
+      {"en": "go home", "es": "me voy a la casa", "say": "gou joum"},
+      {"en": "sleep", "es": "duermo", "say": "sliip"},
+      {"en": "cook", "es": "cocino", "say": "kuk"},
+      {"en": "see my family", "es": "veo a mi familia", "say": "sii mai FA-mi-li"},
+      {"en": "go out", "es": "salgo", "say": "gou aut"},
+      {"en": "watch TV", "es": "veo tele", "say": "uach ti-VII"}
+    ]},
+    {"id": "sunfreq", "type": "choice", "ask_es": "¿Trabajas los domingos?", "options": [
+      {"en": "always", "es": "siempre", "say": "OL-ueis"},
+      {"en": "usually", "es": "casi siempre", "say": "IU-yu-a-li"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+      {"en": "never", "es": "nunca", "say": "NE-ver"}
+    ]},
+    {"id": "wkend", "type": "choice", "ask_es": "¿Qué haces los fines de semana?", "options": [
+      {"en": "work a lot", "es": "trabajo mucho", "say": "uerk a lat"},
+      {"en": "rest", "es": "descanso", "say": "rest"},
+      {"en": "see my family", "es": "veo a mi familia", "say": "sii mai FA-mi-li"},
+      {"en": "sleep late", "es": "duermo hasta tarde", "say": "sliip leit"},
+      {"en": "go out", "es": "salgo", "say": "gou aut"},
+      {"en": "watch soccer", "es": "veo fútbol", "say": "uach SA-ker"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "In the morning, I {amtask}.", "es": "En la mañana {amtask}.", "say": "in de MOR-ning ai {amtask}"},
+    {"id": "p2", "en": "After work, I usually {afterw}.", "es": "Después del trabajo normalmente {afterw}.", "say": "AF-ter uerk ai IU-yu-a-li {afterw}"},
+    {"id": "p3", "en": "I {sunfreq} work on Sundays.", "es": "{sunfreq} trabajo los domingos.", "say": "ai {sunfreq} uerk on SAN-deis"},
+    {"id": "p4", "en": "How often do you work at night?", "es": "¿Cada cuánto trabajas de noche?", "say": "jau O-fen du iu uerk at nait", "reply": {"en": "Twice a week.", "es": "Dos veces a la semana.", "say": "tuais a uiik"}},
+    {"id": "p5", "en": "On weekends, I {wkend}.", "es": "Los fines de semana {wkend}.", "say": "on UIIK-ends ai {wkend}"}
+  ],
+  "words": [
+    {"en": "In the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+    {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+    {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
+    {"en": "at night", "es": "de noche", "say": "at nait"},
+    {"en": "On weekends", "es": "los fines de semana", "say": "on UIIK-ends"}
+  ],
+  "tip": {
+    "id": "in-the-morning",
+    "title_es": "En la mañana: in the morning",
+    "scene_es": "Cuentas qué haces en la mañana.",
+    "phrases": ["p1"],
+    "focus": ["In"],
+    "show": {"kind": "missing", "options": ["In", "On"]},
+    "text_es": "«En la mañana» es «in the morning», con «the». La noche es distinta: «at night».",
+    "why_es": "Las partes del día llevan in the: «in the morning», «in the afternoon». La noche es distinta: «at night». Los días llevan on: «on Sundays», «on weekends»."
+  },
+  "hunt": [
+    {"en": "morning", "es": "mañana", "say": "MOR-ning"},
+    {"en": "at night", "es": "de noche", "say": "at nait"},
+    {"en": "every other day", "es": "día por medio", "say": "EV-ri A-der dei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "Sundays", "options": ["Sundays", "weekends", "night"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do in the morning?", "es": "¿Qué haces en la mañana?", "say": "uat du iu du in de MOR-ning", "answer": "p1", "keywords": ["morning"]},
+    {"id": "q2", "en": "What do you do after work?", "es": "¿Qué haces después del trabajo?", "say": "uat du iu du AF-ter uerk", "answer": "p2", "keywords": ["after"]},
+    {"id": "q3", "en": "Do you work on Sundays?", "es": "¿Trabajas los domingos?", "say": "du iu uerk on SAN-deis", "answer": "p3", "keywords": ["sundays"]}
+  ],
+  "review": [
+    {"lesson": "driving-25", "phrase": "p1"},
+    {"lesson": "driving-2", "phrase": "p2"}
+  ]
+}
