@@ -1,0 +1,80 @@
+{
+  "format": 2,
+  "id": "travel-27",
+  "topic": "travel",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cada cuánto viajo",
+  "goal_es": "Vas a poder decir cada cuánto viajas, cada cuánto ves videos de viajes y cómo viajas normalmente, y preguntarle a alguien cada cuánto viaja.",
+  "slots": [
+    {"id": "tfreq", "type": "choice", "ask_es": "¿Cada cuánto viajas o sales de paseo?", "options": [
+      {"en": "once a year", "es": "una vez al año", "say": "uans a yir"},
+      {"en": "twice a year", "es": "dos veces al año", "say": "tuais a yir"},
+      {"en": "every summer", "es": "todos los veranos", "say": "EV-ri SA-mer"},
+      {"en": "every month", "es": "todos los meses", "say": "EV-ri manz"},
+      {"en": "on long weekends", "es": "en los fines de semana largos", "say": "on long UIIK-ends"},
+      {"en": "very little", "es": "muy poco", "say": "VE-ri LI-tol"}
+    ]},
+    {"id": "vfreq", "type": "choice", "ask_es": "¿Cada cuánto ves videos de viajes?", "options": [
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "once a week", "es": "una vez a la semana", "say": "uans a uiik"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"}
+    ]},
+    {"id": "how", "type": "choice", "ask_es": "¿Cómo viajas casi siempre?", "options": [
+      {"en": "by car", "es": "en auto", "say": "bai kar"},
+      {"en": "by bus", "es": "en bus", "say": "bai bas"},
+      {"en": "by plane", "es": "en avión", "say": "bai plein"},
+      {"en": "by train", "es": "en tren", "say": "bai trein"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I travel {tfreq}.", "es": "Viajo {tfreq}.", "say": "ai TRA-vel {tfreq}"},
+    {"id": "p2", "en": "I watch travel videos {vfreq}.", "es": "Veo videos de viajes {vfreq}.", "say": "ai uach TRA-vel VI-di-ous {vfreq}"},
+    {"id": "p3", "en": "How often do you travel?", "es": "¿Cada cuánto viajas?", "say": "jau O-fen du iu TRA-vel",
+     "reply": {"en": "Once a year.", "es": "Una vez al año.", "say": "uans a yir"}},
+    {"id": "p4", "en": "I usually travel {how}.", "es": "Normalmente viajo {how}.", "say": "ai IU-yu-a-li TRA-vel {how}"},
+    {"id": "p5", "en": "Every trip is different.", "es": "Cada viaje es distinto.", "say": "EV-ri trip is DI-frent"}
+  ],
+  "words": [
+    {"en": "watch", "es": "ver, mirar", "say": "uach"},
+    {"en": "videos", "es": "videos", "say": "VI-di-ous"},
+    {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
+    {"en": "Every", "es": "cada, todos los", "say": "EV-ri"},
+    {"en": "different", "es": "distinto, distinta", "say": "DI-frent"}
+  ],
+  "tip": {
+    "id": "frequency",
+    "title_es": "Cada cuánto va al final",
+    "scene_es": "Alguien te pregunta cada cuánto viajas.",
+    "phrases": ["p1"],
+    "focus": ["{tfreq}"],
+    "show": {"kind": "place"},
+    "text_es": "«Una vez al año», «todos los veranos»: en inglés van al final de la frase."
+  },
+  "hunt": [
+    {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
+    {"en": "Every", "es": "cada, todos los", "say": "EV-ri"},
+    {"en": "travel vlog", "es": "video de viajes", "say": "TRA-vel vlog", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "watch", "options": ["watch", "often", "every"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How often do you travel?", "es": "¿Cada cuánto viajas?", "say": "jau O-fen du iu TRA-vel", "answer": "p1", "keywords": ["travel"]},
+    {"id": "q2", "en": "Do you watch travel videos?", "es": "¿Ves videos de viajes?", "say": "du iu uach TRA-vel VI-di-ous", "answer": "p2", "keywords": ["watch", "videos"]},
+    {"id": "q3", "en": "How do you usually travel?", "es": "¿Cómo viajas normalmente?", "say": "jau du iu IU-yu-a-li TRA-vel", "answer": "p4", "keywords": ["usually"]}
+  ],
+  "review": [
+    {"lesson": "travel-25", "phrase": "p2"},
+    {"lesson": "travel-1", "phrase": "p3"},
+    {"lesson": "travel-19", "phrase": "p2"}
+  ]
+}

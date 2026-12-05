@@ -1,0 +1,337 @@
+{
+  "format": 2,
+  "id": "travel-25",
+  "topic": "travel",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Un día de paseo",
+  "goal_es": "Vas a poder contar cómo es un día tuyo en un viaje o un paseo, en orden: a qué hora te levantas, qué haces primero, después y en la noche.",
+  "slots": [
+    {
+      "id": "tripup",
+      "type": "choice",
+      "ask_es": "En un viaje o paseo, ¿a qué hora te levantas?",
+      "options": [
+        {
+          "en": "early",
+          "es": "temprano",
+          "say": "ER-li"
+        },
+        {
+          "en": "very early",
+          "es": "muy temprano",
+          "say": "VE-ri ER-li"
+        },
+        {
+          "en": "late",
+          "es": "tarde",
+          "say": "leit"
+        },
+        {
+          "en": "at seven",
+          "es": "a las siete",
+          "say": "at SE-ven"
+        },
+        {
+          "en": "at eight",
+          "es": "a las ocho",
+          "say": "at eit"
+        },
+        {
+          "en": "at nine",
+          "es": "a las nueve",
+          "say": "at nain"
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "type": "choice",
+      "ask_es": "¿Qué haces primero?",
+      "options": [
+        {
+          "en": "have breakfast",
+          "es": "tomo desayuno",
+          "say": "jav BREK-fast"
+        },
+        {
+          "en": "have a coffee",
+          "es": "me tomo un café",
+          "say": "jav a KO-fi"
+        },
+        {
+          "en": "take a shower",
+          "es": "me ducho",
+          "say": "teik a SHAU-er"
+        },
+        {
+          "en": "look at maps",
+          "es": "miro mapas",
+          "say": "luk at maps"
+        },
+        {
+          "en": "call my family",
+          "es": "llamo a mi familia",
+          "say": "kol mai FA-mi-li"
+        }
+      ]
+    },
+    {
+      "id": "tripgo",
+      "type": "choice",
+      "ask_es": "¿Y después a dónde vas?",
+      "options": [
+        {
+          "en": "to the beach",
+          "es": "a la playa",
+          "say": "tu de biich"
+        },
+        {
+          "en": "downtown",
+          "es": "al centro",
+          "say": "daun-TAUN"
+        },
+        {
+          "en": "to a museum",
+          "es": "a un museo",
+          "say": "tu a miu-SII-am"
+        },
+        {
+          "en": "to the market",
+          "es": "al mercado",
+          "say": "tu de MAR-ket"
+        },
+        {
+          "en": "for a walk",
+          "es": "a caminar",
+          "say": "for a uok"
+        },
+        {
+          "en": "to the river",
+          "es": "al río",
+          "say": "tu de RI-ver"
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "type": "choice",
+      "ask_es": "¿Y en la noche?",
+      "options": [
+        {
+          "en": "eat out",
+          "es": "como afuera",
+          "say": "iit aut"
+        },
+        {
+          "en": "rest",
+          "es": "descanso",
+          "say": "rest"
+        },
+        {
+          "en": "go out",
+          "es": "salgo",
+          "say": "gou aut"
+        },
+        {
+          "en": "watch TV",
+          "es": "veo tele",
+          "say": "uach ti-VII"
+        },
+        {
+          "en": "read a book",
+          "es": "leo un libro",
+          "say": "riid a buk"
+        },
+        {
+          "en": "go dancing",
+          "es": "salgo a bailar",
+          "say": "gou DAN-sing"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "On a trip, I usually get up {tripup}.",
+      "es": "En un viaje, normalmente me levanto {tripup}.",
+      "say": "on a trip ai IU-yu-a-li guet ap {tripup}"
+    },
+    {
+      "id": "p2",
+      "en": "First, I {first}.",
+      "es": "Primero, {first}.",
+      "say": "ferst ai {first}"
+    },
+    {
+      "id": "p3",
+      "en": "Then I go {tripgo}.",
+      "es": "Después voy {tripgo}.",
+      "say": "den ai gou {tripgo}"
+    },
+    {
+      "id": "p4",
+      "en": "What do you usually do on vacation?",
+      "es": "¿Qué haces normalmente en vacaciones?",
+      "say": "uat du iu IU-yu-a-li du on vei-KEI-shon",
+      "reply": {
+        "en": "I usually rest.",
+        "es": "Normalmente descanso.",
+        "say": "ai IU-yu-a-li rest"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "At night, I {night}.",
+      "es": "En la noche, {night}.",
+      "say": "at nait ai {night}"
+    }
+  ],
+  "words": [
+    {
+      "en": "usually",
+      "es": "normalmente",
+      "say": "IU-yu-a-li",
+      "note_es": "Va antes de la acción: I usually get up."
+    },
+    {
+      "en": "get up",
+      "es": "levantarse",
+      "say": "guet ap"
+    },
+    {
+      "en": "First",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "Then",
+      "es": "después, luego",
+      "say": "den"
+    },
+    {
+      "en": "vacation",
+      "es": "vacaciones",
+      "say": "vei-KEI-shon"
+    },
+    {
+      "en": "At night",
+      "es": "en la noche",
+      "say": "at nait"
+    }
+  ],
+  "tip": {
+    "id": "usually",
+    "title_es": "Usually va antes de la acción",
+    "scene_es": "Cuentas a qué hora te levantas cuando estás de viaje.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "usually"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Usually» va entre «I» y la acción, como «always»: «I usually get up early»."
+  },
+  "hunt": [
+    {
+      "en": "usually",
+      "es": "normalmente",
+      "say": "IU-yu-a-li"
+    },
+    {
+      "en": "First",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "sightseeing",
+      "es": "recorrer y conocer lugares",
+      "say": "SAIT-sii-ing",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "First",
+      "options": [
+        "First",
+        "Then",
+        "night"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What time do you get up?",
+      "es": "¿A qué hora te levantas?",
+      "say": "uat taim du iu guet ap",
+      "answer": "p1",
+      "keywords": [
+        "usually",
+        "get"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do first?",
+      "es": "¿Qué haces primero?",
+      "say": "uat du iu du ferst",
+      "answer": "p2",
+      "keywords": [
+        "first"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "And then?",
+      "es": "¿Y después?",
+      "say": "and den",
+      "answer": "p3",
+      "keywords": [
+        "then"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "travel-17",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "travel-9",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "travel-21",
+      "phrase": "p2"
+    }
+  ]
+}
