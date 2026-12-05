@@ -32,6 +32,7 @@
       {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
       {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
       {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
+      {"en": "with my grandkids", "es": "con mis nietos", "say": "uiz mai GRAND-kids"},
       {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
       {"en": "with my cat", "es": "con mi gato", "say": "uiz mai kat"}
     ]}

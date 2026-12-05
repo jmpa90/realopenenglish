@@ -1,0 +1,323 @@
+{
+  "format": 2,
+  "id": "movies-series-7",
+  "topic": "movies-series",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuándo veo mis series",
+  "goal_es": "Vas a poder decir cuándo hay un episodio nuevo, a qué hora ves tele, cuántos episodios ves a la semana y preguntar cuándo sale.",
+  "slots": [
+    {
+      "id": "soon",
+      "type": "choice",
+      "ask_es": "¿Cuándo sale un episodio nuevo de tu serie?",
+      "options": [
+        {
+          "en": "on Friday",
+          "es": "el viernes",
+          "say": "on FRAI-dei"
+        },
+        {
+          "en": "on Sunday",
+          "es": "el domingo",
+          "say": "on SAN-dei"
+        },
+        {
+          "en": "this week",
+          "es": "esta semana",
+          "say": "dis uiik"
+        },
+        {
+          "en": "this weekend",
+          "es": "este fin de semana",
+          "say": "dis UIIK-end"
+        },
+        {
+          "en": "next week",
+          "es": "la próxima semana",
+          "say": "nekst uiik"
+        },
+        {
+          "en": "next month",
+          "es": "el próximo mes",
+          "say": "nekst manz"
+        }
+      ]
+    },
+    {
+      "id": "hour",
+      "type": "choice",
+      "ask_es": "¿A qué hora ves tele, normalmente?",
+      "options": [
+        {
+          "en": "seven",
+          "es": "siete",
+          "say": "SE-ven"
+        },
+        {
+          "en": "eight",
+          "es": "ocho",
+          "say": "eit"
+        },
+        {
+          "en": "nine",
+          "es": "nueve",
+          "say": "nain"
+        },
+        {
+          "en": "ten",
+          "es": "diez",
+          "say": "ten"
+        },
+        {
+          "en": "eleven",
+          "es": "once",
+          "say": "i-LE-ven"
+        },
+        {
+          "en": "twelve",
+          "es": "doce",
+          "say": "tuelv"
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "type": "choice",
+      "ask_es": "¿Cuántos episodios ves a la semana, más o menos?",
+      "options": [
+        {
+          "en": "one episode",
+          "es": "un episodio",
+          "say": "uan E-pi-soud"
+        },
+        {
+          "en": "two episodes",
+          "es": "dos episodios",
+          "say": "tu E-pi-souds"
+        },
+        {
+          "en": "three episodes",
+          "es": "tres episodios",
+          "say": "zrii E-pi-souds"
+        },
+        {
+          "en": "five episodes",
+          "es": "cinco episodios",
+          "say": "faiv E-pi-souds"
+        },
+        {
+          "en": "ten episodes",
+          "es": "diez episodios",
+          "say": "ten E-pi-souds"
+        },
+        {
+          "en": "twenty episodes",
+          "es": "veinte episodios",
+          "say": "TUEN-ti E-pi-souds"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "There's a new episode {soon}.",
+      "es": "Hay un episodio nuevo {soon}.",
+      "say": "ders a nu E-pi-soud {soon}"
+    },
+    {
+      "id": "p2",
+      "en": "I watch TV at {hour}.",
+      "es": "Veo tele a las {hour}.",
+      "say": "ai uach ti-VII at {hour}"
+    },
+    {
+      "id": "p3",
+      "en": "I watch {count} a week.",
+      "es": "Veo {count} a la semana.",
+      "say": "ai uach {count} a uiik"
+    },
+    {
+      "id": "p4",
+      "en": "There are a lot of good movies.",
+      "es": "Hay muchas películas buenas.",
+      "say": "der ar a lat ov gud MU-vis"
+    },
+    {
+      "id": "p5",
+      "en": "When is the new episode?",
+      "es": "¿Cuándo sale el episodio nuevo?",
+      "say": "uen is de nu E-pi-soud"
+    }
+  ],
+  "words": [
+    {
+      "en": "There's",
+      "es": "hay",
+      "say": "ders",
+      "note_es": "Es la forma corta de There is. Se usa para una sola cosa."
+    },
+    {
+      "en": "new",
+      "es": "nuevo, nueva",
+      "say": "nu"
+    },
+    {
+      "en": "episode",
+      "es": "episodio, capítulo",
+      "say": "E-pi-soud"
+    },
+    {
+      "en": "at",
+      "es": "a (va antes de la hora)",
+      "say": "at"
+    },
+    {
+      "en": "a week",
+      "es": "a la semana",
+      "say": "a uiik"
+    },
+    {
+      "en": "There are",
+      "es": "hay",
+      "say": "der ar",
+      "note_es": "Se usa para varias cosas: there are a lot of shows."
+    },
+    {
+      "en": "a lot of",
+      "es": "mucho, mucha, muchos, muchas",
+      "say": "a lat ov"
+    },
+    {
+      "en": "When",
+      "es": "cuándo",
+      "say": "uen"
+    }
+  ],
+  "tip": {
+    "id": "there-are",
+    "title_es": "There's para una cosa, There are para varias",
+    "scene_es": "Cuentas que hay un episodio nuevo.",
+    "phrases": [
+      "p1",
+      "p4"
+    ],
+    "focus": [
+      "There's",
+      "There are"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "There's",
+        "There are"
+      ]
+    },
+    "text_es": "Para una cosa, «There's»; para varias, «There are». Las dos son «hay»."
+  },
+  "hunt": [
+    {
+      "en": "episode",
+      "es": "episodio, capítulo",
+      "say": "E-pi-soud"
+    },
+    {
+      "en": "a week",
+      "es": "a la semana",
+      "say": "a uiik"
+    },
+    {
+      "en": "new season",
+      "es": "temporada nueva",
+      "say": "nu SII-son",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "at",
+      "options": [
+        "at",
+        "new",
+        "is"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "When",
+      "options": [
+        "When",
+        "There",
+        "new"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Is there a new episode this week?",
+      "es": "¿Hay un episodio nuevo esta semana?",
+      "say": "is der a nu E-pi-soud dis uiik",
+      "answer": "p1",
+      "keywords": [
+        "there's",
+        "episode"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What time do you watch TV?",
+      "es": "¿A qué hora ves tele?",
+      "say": "uat taim du iu uach ti-VII",
+      "answer": "p2",
+      "keywords": [
+        "at"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How many episodes do you watch?",
+      "es": "¿Cuántos episodios ves?",
+      "say": "jau ME-ni E-pi-souds du iu uach",
+      "answer": "p3",
+      "keywords": [
+        "week"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "movies-series-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-4",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-2",
+      "phrase": "p1"
+    }
+  ]
+}

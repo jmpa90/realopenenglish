@@ -29,7 +29,7 @@
       "keywords": ["music*", "cancion*", "cantar", "canto", "cantante*", "guitarra", "piano", "bateria", "violin", "banda*", "concierto*", "recital*", "rock", "pop", "reggaeton", "regueton", "cumbia", "salsa", "jazz", "metal", "rap", "trap", "k pop", "kpop", "spotify", "coro", "karaoke", "bailar", "baile*", "festival*", "lollapalooza", "vinilo*", "dj"]
     },
     {
-      "id": "movies-series", "kind": "hobby", "name_es": "Series y películas", "emoji": "🎬", "sessions": 3,
+      "id": "movies-series", "kind": "hobby", "name_es": "Series y películas", "emoji": "🎬", "sessions": 12,
       "search_en": ["movie trailers", "series trailer"],
       "keywords": ["serie", "series", "pelicula*", "peli", "pelis", "netflix", "cine", "anime", "teleserie*", "telenovela*", "comedia*", "dorama*", "kdrama*", "hbo", "disney plus", "prime video", "streaming", "documental*", "marvel", "star wars", "actor", "actriz", "television", "tele", "tv", "youtube"]
     },
