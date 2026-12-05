@@ -1,0 +1,75 @@
+{
+  "format": 2,
+  "id": "business-13",
+  "topic": "business",
+  "lesson": 13,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Y tú, a qué te dedicas?",
+  "goal_es": "Vas a poder responder que sí trabajas por tu cuenta, devolver la pregunta, reaccionar y pedir que te hablen más lento.",
+  "slots": [
+    {"id": "does", "type": "choice", "ask_es": "¿Qué haces en tu negocio?", "options": [
+      {"en": "sell food", "es": "vendo comida", "say": "sel fud"},
+      {"en": "sell clothes", "es": "vendo ropa", "say": "sel klous"},
+      {"en": "sell many things", "es": "vendo de todo", "say": "sel ME-ni zings"},
+      {"en": "make food", "es": "preparo comida", "say": "meik fud"},
+      {"en": "make clothes", "es": "hago ropa", "say": "meik klous"},
+      {"en": "make crafts", "es": "hago artesanía", "say": "meik krafts"},
+      {"en": "offer services", "es": "ofrezco servicios", "say": "O-fer SER-vi-sis"},
+      {"en": "fix things", "es": "hago reparaciones", "say": "fiks zings"}
+    ]},
+    {"id": "talkwho", "type": "choice", "ask_es": "¿Con quién te gusta hablar en tu trabajo?", "options": [
+      {"en": "my customers", "es": "mis clientes", "say": "mai KAS-to-mers"},
+      {"en": "people", "es": "la gente", "say": "PII-pol"},
+      {"en": "my neighbors", "es": "mis vecinos", "say": "mai NEI-bers"},
+      {"en": "new people", "es": "gente nueva", "say": "nu PII-pol"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Yes, I do. I {does}.", "es": "Sí, {does}.", "say": "ies ai du ai {does}"},
+    {"id": "p2", "en": "I like to talk to {talkwho}.", "es": "Me gusta hablar con {talkwho}.", "say": "ai laik tu tok tu {talkwho}"},
+    {"id": "p3", "en": "And you? What do you do?", "es": "¿Y tú? ¿A qué te dedicas?", "say": "and iu uat du iu du", "reply": {"en": "I'm a nurse.", "es": "Soy enfermera.", "say": "aim a ners"}},
+    {"id": "p4", "en": "Really? Me too.", "es": "¿En serio? Yo también.", "say": "RII-li mi tu"},
+    {"id": "p5", "en": "Sorry? Slowly, please.", "es": "¿Perdón? Más lento, por favor.", "say": "SA-ri SLOU-li pliis"}
+  ],
+  "words": [
+    {"en": "Yes, I do", "es": "sí", "say": "ies ai du", "note_es": "Para decir que sí a una pregunta con Do."},
+    {"en": "talk to", "es": "hablar con", "say": "tok tu"},
+    {"en": "And you", "es": "¿y tú?, ¿y a ti?", "say": "and iu"},
+    {"en": "Me too", "es": "yo también, a mí también", "say": "mi tu"},
+    {"en": "Sorry", "es": "perdón", "say": "SA-ri"},
+    {"en": "Slowly, please", "es": "más lento, por favor", "say": "SLOU-li pliis"}
+  ],
+  "tip": {
+    "id": "short-answers",
+    "title_es": "Para decir que sí, se repite el do",
+    "scene_es": "Te preguntan si trabajas por tu cuenta.",
+    "phrases": ["p1"],
+    "focus": ["do"],
+    "show": {"kind": "missing", "options": ["do", "work"]},
+    "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».",
+    "why_es": "La pregunta empieza con Do: «Do you work for yourself?». Para responder se repite ese do: «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?»."
+  },
+  "hunt": [
+    {"en": "Me too", "es": "yo también", "say": "mi tu"},
+    {"en": "slowly", "es": "lento, despacio", "say": "SLOU-li"},
+    {"en": "what about you", "es": "¿y tú?", "say": "uat a-BAUT iu", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "too", "options": ["too", "you", "do"]},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you work for yourself?", "es": "¿Trabajas por tu cuenta?", "say": "du iu uerk for ior-SELF", "answer": "p1", "keywords": ["yes", "do"]},
+    {"id": "q2", "en": "Who do you like to talk to?", "es": "¿Con quién te gusta hablar?", "say": "ju du iu laik tu tok tu", "answer": "p2", "keywords": ["talk"]},
+    {"id": "q3", "en": "Can you say it slowly?", "es": "¿Lo puedes decir más lento?", "say": "kan iu sei it SLOU-li", "answer": "p5", "keywords": ["slowly"]}
+  ],
+  "review": [
+    {"lesson": "business-1", "phrase": "p1"},
+    {"lesson": "business-4", "phrase": "p1"},
+    {"lesson": "business-3", "phrase": "p1"}
+  ]
+}
