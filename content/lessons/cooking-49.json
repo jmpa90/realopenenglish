@@ -1,0 +1,337 @@
+{
+  "format": 2,
+  "id": "cooking-49",
+  "topic": "cooking",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuando era [chico/a]",
+  "goal_es": "Vas a poder contar qué comías de [chico/a], qué aprendiste a preparar hace años, para quién cocinas ahora y qué olor recuerdas.",
+  "slots": [
+    {
+      "id": "youngf",
+      "type": "choice",
+      "ask_es": "¿Qué comías de [chico/a]?",
+      "options": [
+        {
+          "en": "sopaipillas",
+          "es": "sopaipillas",
+          "say": "so-pai-PI-yas"
+        },
+        {
+          "en": "cazuela",
+          "es": "cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "beans",
+          "es": "porotos",
+          "say": "biins"
+        },
+        {
+          "en": "charquican",
+          "es": "charquicán",
+          "say": "char-ki-KAN"
+        },
+        {
+          "en": "homemade bread",
+          "es": "pan amasado",
+          "say": "JOUM-meid bred"
+        },
+        {
+          "en": "humitas",
+          "es": "humitas",
+          "say": "u-MI-tas"
+        },
+        {
+          "en": "rice",
+          "es": "arroz",
+          "say": "rais"
+        }
+      ]
+    },
+    {
+      "id": "lrn",
+      "type": "choice",
+      "ask_es": "¿Qué aprendiste a preparar hace años?",
+      "options": [
+        {
+          "en": "bread",
+          "es": "pan",
+          "say": "bred"
+        },
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "cazuela",
+          "es": "cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "cakes",
+          "es": "tortas",
+          "say": "keiks"
+        },
+        {
+          "en": "rice",
+          "es": "arroz",
+          "say": "rais"
+        },
+        {
+          "en": "pasta",
+          "es": "pasta",
+          "say": "PAS-ta"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "type": "choice",
+      "ask_es": "¿Para quién cocinas?",
+      "options": [
+        {
+          "en": "my family",
+          "es": "mi familia",
+          "say": "mai FA-mi-li"
+        },
+        {
+          "en": "my kids",
+          "es": "mis hijos",
+          "say": "mai kids"
+        },
+        {
+          "en": "my partner",
+          "es": "mi pareja",
+          "say": "mai PART-ner"
+        },
+        {
+          "en": "my friends",
+          "es": "mis amigos",
+          "say": "mai frends"
+        },
+        {
+          "en": "my grandkids",
+          "es": "mis nietos",
+          "say": "mai GRAND-kids"
+        },
+        {
+          "en": "myself",
+          "es": "mí",
+          "say": "mai-SELF"
+        }
+      ]
+    },
+    {
+      "id": "smell",
+      "type": "choice",
+      "ask_es": "¿A qué olor te acuerdas?",
+      "options": [
+        {
+          "en": "fresh bread",
+          "es": "pan recién hecho",
+          "say": "fresh bred"
+        },
+        {
+          "en": "cazuela",
+          "es": "cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "sopaipillas",
+          "es": "sopaipillas",
+          "say": "so-pai-PI-yas"
+        },
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "coffee",
+          "es": "café",
+          "say": "KO-fi"
+        },
+        {
+          "en": "toast",
+          "es": "pan tostado",
+          "say": "toust"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "When I was young, I ate {youngf}.",
+      "es": "Cuando era [chico/a], comía {youngf}.",
+      "say": "uen ai uas iang ai eit {youngf}"
+    },
+    {
+      "id": "p2",
+      "en": "I learned to make {lrn} many years ago.",
+      "es": "Aprendí a preparar {lrn} hace muchos años.",
+      "say": "ai lernd tu meik {lrn} ME-ni yirs a-GOU"
+    },
+    {
+      "id": "p3",
+      "en": "Now I cook for {who}.",
+      "es": "Ahora cocino para {who}.",
+      "say": "nau ai kuk for {who}"
+    },
+    {
+      "id": "p4",
+      "en": "What did your family eat on Sundays?",
+      "es": "¿Qué se comía en tu familia los domingos?",
+      "say": "uat did ior FA-mi-li iit on SAN-deis",
+      "reply": {
+        "en": "Always cazuela.",
+        "es": "Siempre cazuela.",
+        "say": "OL-ueis ka-SUEI-la"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I remember the smell of {smell}.",
+      "es": "Me acuerdo del olor a {smell}.",
+      "say": "ai ri-MEM-ber de smel ov {smell}"
+    }
+  ],
+  "words": [
+    {
+      "en": "young",
+      "es": "[chico/a], joven",
+      "say": "iang"
+    },
+    {
+      "en": "many years ago",
+      "es": "hace muchos años",
+      "say": "ME-ni yirs a-GOU"
+    },
+    {
+      "en": "Sundays",
+      "es": "los domingos",
+      "say": "SAN-deis"
+    },
+    {
+      "en": "remember",
+      "es": "acordarse, recordar",
+      "say": "ri-MEM-ber"
+    },
+    {
+      "en": "smell",
+      "es": "olor",
+      "say": "smel"
+    }
+  ],
+  "tip": {
+    "id": "years-ago",
+    "title_es": "Hace muchos años: many years ago",
+    "scene_es": "Cuentas cuándo aprendiste a preparar tu plato.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "ago"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Hace» va al final y se dice «ago»: «many years ago».",
+    "why_es": "En español «hace» va primero: «hace muchos años», «hace dos días». En inglés va al final: «many years ago», «two days ago». Primero cuánto tiempo, después ago."
+  },
+  "hunt": [
+    {
+      "en": "young",
+      "es": "joven",
+      "say": "iang"
+    },
+    {
+      "en": "years ago",
+      "es": "hace años",
+      "say": "yirs a-GOU"
+    },
+    {
+      "en": "the old days",
+      "es": "los viejos tiempos",
+      "say": "de ould deis",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "ago",
+      "options": [
+        "ago",
+        "young",
+        "now"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What did you eat as a kid?",
+      "es": "¿Qué comías de [chico/a]?",
+      "say": "uat did iu iit as a kid",
+      "answer": "p1",
+      "keywords": [
+        "young"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "When did you learn to make it?",
+      "es": "¿Cuándo aprendiste a prepararlo?",
+      "say": "uen did iu lern tu meik it",
+      "answer": "p2",
+      "keywords": [
+        "ago"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who do you cook for now?",
+      "es": "¿Para quién cocinas ahora?",
+      "say": "ju du iu kuk for nau",
+      "answer": "p3",
+      "keywords": [
+        "now"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-37",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-45",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-39",
+      "phrase": "p1"
+    }
+  ]
+}
