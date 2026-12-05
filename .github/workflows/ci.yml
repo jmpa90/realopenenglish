@@ -42,7 +42,7 @@ jobs:
       # The page's own matching, hand-off and note code against the content files and the reference algorithms.
       - name: Page logic tests
         run: |
-          for f in js/*.js js/app/*.js intro/intro.js tests/live_check.js; do node --check "$f"; done
+          for f in js/*.js js/app/*.js intro/intro.js tests/live_check.js tests/live/*.js tests/live/sections/*.js; do node --check "$f"; done
           node tests/logic.test.js
 
   deploy:

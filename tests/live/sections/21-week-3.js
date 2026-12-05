@@ -1,0 +1,53 @@
+/* Live check, section 21 (run by tests/live_check.js). */
+'use strict';
+const { assert, BASE, clean, has, hasNot, play, tab, toTutor, view } = require('../helpers');
+
+module.exports = {
+  k: 21,
+  title: 'week 3 from the owner\'s link: "Semana 3", the two strands, Tu repaso asks back, Tu minuto, a real profile untouched',
+  async run(T) {
+    let page = T.page;
+    const W3 = BASE + '/?semana=3&tema=soccer';
+    await page.goto(BASE + '/privacidad.html');   // a page that never reads the profile, so nothing rewrites it meanwhile
+    await page.evaluate(() => localStorage.setItem('roe-guest-v1', '{"v":2,"name":"Real"}'));
+    await page.goto(W3 + '&nuevo=1'); await page.locator('#classCard').waitFor();
+    let card = await page.locator('#classCard').innerText();
+    has(card, 'Semana 3'); has(card, 'Tu clase 1: ¿Y a ti te gusta?'); assert.ok(!/de 1?\d\b|\d+ de \d+/.test(card), 'a week, never a total: ' + card);
+    assert.ok(!page.url().includes('nuevo'), 'a fresh start is not repeated on a reload: ' + page.url());
+    const week = ['soccer-13', 'family-14', 'repaso-u3', 'soccer-15', 'family-16', 'minuto-u3'], seen = {};
+    for (const id of week) {
+      await page.goto(W3); await page.locator('#classCard').waitFor(); card = await clean(page, 'home before ' + id); has(card, 'Semana 3');
+      await page.locator(`#classCard [data-a=start][data-v="${id}"]`).click();
+      seen[id] = await play(page, id, { g: 'he' });
+      if (id === 'soccer-13') {
+        has(seen[id].intro, 'Empieza tu semana 3: «Conversemos de verdad».'); has(seen[id].intro, 'Fútbol · semana 3, clase 1');
+        has(seen[id].es, 'And you? Do you like soccer?'); has(seen[id].es, 'Yes, I do. I love soccer.');
+        await toTutor(page);
+        const hand = await page.locator('#handoffText').evaluate(e => e.textContent);
+        has(hand, 'CLASE DE HOY: Fútbol, semana 3, clase 1: ¿Y a ti te gusta?');
+        has(hand, 'respuesta que va al lado: And you? Do you like soccer? → Yes, I do. Me too.');
+        assert.ok(hand.length <= 2900, 'the text fits the link: ' + hand.length);
+      }
+    }
+    has(seen['family-14'].intro, 'Familia · semana 3, clase 2'); hasNot(seen['family-14'].intro, 'Empieza tu semana', 'said once a week');
+    const rv = seen['repaso-u3'];
+    assert.deepStrictEqual([rv.seen.filter(t => t === 'recall').length, rv.seen.filter(t => t === 'listen').length, rv.seen.filter(t => t === 'talk').length,
+      rv.seen.includes('askBack'), rv.seen.includes('minute'), rv.seen.includes('phrase')], [6, 4, 3, true, false, false], 'Tu repaso: ' + rv.seen.join(','));
+    has(rv.asked, 'Ahora pregúntame tú'); has(rv.asked, 'Yes, I do.');
+    const mn = seen['minuto-u3'];
+    assert.deepStrictEqual([mn.seen.filter(t => t === 'recall').length, mn.seen.filter(t => t === 'talk').length, mn.seen.includes('minute')], [12, 5, true]);
+    has(mn.end, 'La próxima semana: «Números y horas».');
+    await page.goto(W3); await page.locator('#classCard').waitFor();
+    card = await page.locator('#classCard').innerText();
+    has(card, 'Semana 4'); has(card, 'se está escribiendo');
+    await tab(page, 'avance');
+    const av = await clean(page, 'avance');
+    has(av, 'Semana 3: Conversemos de verdad'); has(av, 'Tu minuto de la semana 3');
+    await page.locator('[data-a=tab][data-v=frases]').click();
+    has(await clean(page, 'frases'), 'Semana 3');
+    assert.strictEqual(await page.evaluate(() => localStorage.getItem('roe-guest-v1')), '{"v":2,"name":"Real"}', 'a real profile on the phone is untouched');
+    // Without the link the page is the learner's own, as before: here, the real profile on this phone.
+    await page.goto(BASE + '/'); await page.locator('#classCard').waitFor();
+    has(await view(page), 'Real'); has(await page.locator('#classCard').innerText(), 'Semana 1');
+  }
+};
