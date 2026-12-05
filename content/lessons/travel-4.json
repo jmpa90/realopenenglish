@@ -17,10 +17,10 @@
     ]},
     {"id": "tripbest", "type": "choice", "ask_es": "¿Qué disfrutas más de un viaje?", "options": [
       {"en": "the food", "es": "la comida", "say": "de fud"},
-      {"en": "the people", "es": "la gente", "say": "de PII-pol"},
+      {"en": "meeting people", "es": "conocer gente", "say": "MII-ting PII-pol"},
       {"en": "the views", "es": "los paisajes", "say": "de viuz"},
       {"en": "new places", "es": "los lugares nuevos", "say": "nu PLEI-sis"},
-      {"en": "the photos", "es": "las fotos", "say": "de FOU-tous"},
+      {"en": "taking photos", "es": "sacar fotos", "say": "TEI-king FOU-tous"},
       {"en": "the road", "es": "el camino", "say": "de roud"}
     ]},
     {"id": "placeq", "type": "choice", "ask_es": "¿Cómo es tu lugar favorito?", "options": [
