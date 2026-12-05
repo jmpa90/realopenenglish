@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Política de privacidad · Ya Entendí</title>
 <style>
-  /* The design's tokens and type (docs/design-applied.md); the fonts are the page's own, in assets/fonts. */
-  @font-face { font-family: "Literata"; src: url("/assets/fonts/literata-wght.woff2") format("woff2"); font-weight: 500 700; font-style: normal; font-display: swap; }
-  @font-face { font-family: "Literata"; src: url("/assets/fonts/literata-wordmark-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
-  @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("/assets/fonts/atkinson-hyperlegible-next-wght.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
-  :root { --paper: #f7f1e5; --sheet: #fffdf8; --ink: #17203a; --ink-2: #454c63; --accent: #a8371f; --accent-dark: #7f2814; --marker: #ffe28a; --edge: #877d66; --rule: #d8ceb8; --focus: #2847c4; --line: 1px;
-    --font-read: "Literata", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    --font-ui: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  @media (prefers-contrast: more) { :root { --paper: #fff; --sheet: #fff; --ink: #000; --ink-2: #1f2433; --accent: #7a1e0a; --edge: #000; --rule: #000; --focus: #0000c8; --line: 2px; } }
+  /* The design's tokens and type (direction D, docs/design-applied.md); the fonts are the page's own, in assets/fonts. */
+  @font-face { font-family: "Bricolage Grotesque"; src: url("/assets/fonts/bricolage-grotesque-wght.woff2") format("woff2"); font-weight: 600 800; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Lexend"; src: url("/assets/fonts/lexend-wght.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+  :root { --paper: #fffcf8; --sheet: #fff; --ink: #1f2d5c; --ink-2: #555a63; --accent: #2f4cb3; --accent-dark: #263f96; --primary: #3e63dd; --marker: #ffc53d; --edge: #80838d; --rule: #e6e0d8; --focus: #1f2d5c; --line: 2px;
+    --font-read: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-ui: "Lexend", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  @media (prefers-contrast: more) { :root { --paper: #fff; --ink: #000; --ink-2: #1f2433; --accent: #0f2580; --primary: #1c3bb0; --edge: #000; --rule: #000; --focus: #000; } }
   * { box-sizing: border-box; margin: 0; }
   html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body { font-family: var(--font-ui); font-size: 1.125rem; background: var(--paper); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--font-ui); font-size: 1.125rem; background: var(--paper); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
   .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem 3rem; }
   .top { display: flex; align-items: center; justify-content: space-between; padding: .6rem 0; min-height: 4rem; }
-  .logo { display: inline-flex; align-items: center; gap: .28em; min-height: 3rem; font-family: var(--font-read); font-weight: 700; font-size: 1.375rem; letter-spacing: -.01em; color: var(--ink); text-decoration: none; }
-  .logo i { font-style: italic; background: linear-gradient(transparent 62%, var(--marker) 62%, var(--marker) 92%, transparent 92%); padding-inline: .08em; }
-  .card { background: var(--sheet); border: var(--line) solid var(--rule); border-radius: 2px; box-shadow: 0 1px 0 var(--rule), 0 6px 14px -12px rgba(23, 32, 58, .35); padding: 1.5rem 1.25rem; }
-  h1, h2 { font-family: var(--font-read); font-weight: 650; line-height: 1.2; letter-spacing: -.005em; text-wrap: balance; }
+  .logo { display: inline-flex; align-items: center; gap: .25em; min-height: 3rem; font-family: var(--font-read); font-weight: 800; font-size: 1.6rem; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+  .logo i { font-style: normal; color: var(--primary); position: relative; }
+  .logo i::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.06em; height: .14em; border-radius: 1em; background: var(--marker); }
+  .card { background: var(--sheet); border: var(--line) solid var(--rule); border-radius: 1.6rem; padding: 1.5rem 1.25rem; }
+  h1, h2 { font-family: var(--font-read); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
   h1 { font-size: 1.875rem; margin-bottom: .4rem; }
   h2 { font-size: 1.3125rem; margin: 1.75rem 0 .5rem; }
   p, ul { margin-bottom: .75rem; }
@@ -29,9 +29,9 @@
   li { margin-bottom: .4rem; }
   .soft { color: var(--ink-2); }
   .small { font-size: 1rem; }
-  a { color: var(--accent); font-weight: 700; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+  a { color: var(--accent); font-weight: 600; text-underline-offset: .2em; text-decoration-thickness: 2px; }
   a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-  footer { margin-top: 2rem; padding-top: 1.25rem; border-top: var(--line) solid var(--edge); text-align: center; }
+  footer { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); text-align: center; }
   footer a { color: var(--ink-2); font-weight: 400; }
   /* Large text on a narrow phone: long words break inside the card, never past the screen (tester round 2). */
   h1, h2, p, li, a { overflow-wrap: anywhere; hyphens: auto; }
