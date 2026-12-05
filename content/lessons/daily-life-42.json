@@ -28,7 +28,7 @@
         },
         {
           "en": "is very funny",
-          "es": "es muy divertido/a",
+          "es": "tiene muy buen humor",
           "say": "is VE-ri FA-ni"
         },
         {
@@ -106,13 +106,8 @@
           "say": "greit"
         },
         {
-          "en": "tired",
-          "es": "cansado/a",
-          "say": "TAI-erd"
-        },
-        {
           "en": "happy",
-          "es": "contento/a",
+          "es": "feliz",
           "say": "JA-pi"
         },
         {
@@ -121,9 +116,9 @@
           "say": "a LI-tol sad"
         },
         {
-          "en": "sick",
-          "es": "enfermo/a",
-          "say": "sik"
+          "en": "not very well",
+          "es": "no muy bien",
+          "say": "nat VE-ri uel"
         }
       ]
     }
