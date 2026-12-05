@@ -4,52 +4,135 @@
 /* ---------- Speech: synthesis for the model, recognition that never grades ---------- */
 const synth = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window ? window.speechSynthesis : null;
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-if (synth) { try { synth.getVoices(); } catch (e) {} }
+/* A link opened inside WhatsApp, Instagram or Facebook runs in the app's own browser: no speech recognition there,
+   and often no microphone. Told by the user agent, conservatively: the apps' own marks, or an iPhone/iPad
+   browser that is WebKit without the word Safari (every WKWebView). */
+const IN_APP = (ua => /\b(WhatsApp|Instagram|FBAN|FBAV|FBIOS|FB_IAB|FB4A|MicroMessenger|Line\/)/.test(ua)
+  || (/\b(iPhone|iPad|iPod)\b/.test(ua) && /AppleWebKit/.test(ua) && !/Safari\//.test(ua)))(navigator.userAgent || '');
+const IOS = /\b(iPhone|iPad|iPod)\b/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (synth) {
+  try { synth.getVoices(); } catch (e) {}
+  // Chrome on Android (and Samsung Internet) has no voices until this event: a screen that said "no voice" is drawn again.
+  try { synth.addEventListener('voiceschanged', () => { if (ui.view === 'lesson' && document.querySelector('#noVoice, #listenText, #noSynth')) render(true); }); } catch (e) {}
+}
+const voiceList = () => { try { return (synth && synth.getVoices()) || []; } catch (e) { return []; } };
+// Voices that are a joke or a robot (Safari lists them first, by alphabet, since iOS 16) are never the model.
+const NOVELTY = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|fred|grandma|grandpa|junior|kathy|ralph|reed|rocko|sandy|shelley|deranged|hysterical|pipe organ|princess|bruce|agnes|vicki|victoria)\b/i;
+const GOOD = /samantha|google us english|ava|allison|susan|zoe|nicky|aria|jenny|zira|united states|estados unidos/i;
 function voiceFor(prefixes) {
-  let voices = [];
-  try { voices = synth.getVoices() || []; } catch (e) {}
+  const voices = voiceList();
   for (const p of prefixes) {
-    const v = voices.find(x => String(x.lang).replace('_', '-').toLowerCase().startsWith(p));
+    const of = voices.filter(x => String(x.lang).replace('_', '-').toLowerCase().startsWith(p));
+    const v = of.find(x => GOOD.test(x.name || '') && !NOVELTY.test(x.name || '')) || of.find(x => x.default && !NOVELTY.test(x.name || '')) || of.find(x => !NOVELTY.test(x.name || '')) || of[0];
     if (v) return v;
   }
   return null;
 }
+/* ---------- What the learner sees of the sound: the button that is playing, and one line when it cannot ---------- */
+const AUDIO_NOTES = {
+  none: 'Este navegador no puede leer en voz alta. Lee la línea azul: así suena. Puedes seguir.',
+  fail: 'No se pudo reproducir el sonido. Lee la línea azul: así suena. Puedes seguir.',
+  quiet: 'Si no suena, sube el volumen y quita el modo silencio. Puedes seguir igual.',
+  tap: 'Toca el botón de escuchar para oírla.',
+  es: 'Tu teléfono no tiene una voz en inglés: puede sonar con acento. Puedes seguir igual.'
+};
+const audio = { now: null, note: '', noteT: 0, live: null };
+function audioPaint() {
+  const n = audio.now;
+  document.querySelectorAll('[data-a="play"], [data-a="playMine"]').forEach(b => {
+    const on = !!n && b.dataset.t === n.text && (b.dataset.m || 'both') === n.mode;
+    b.classList.toggle('playing', on);
+    if (on) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy');
+  });
+  let box = $('audioNote');
+  if (!box) {
+    box = document.createElement('div'); box.id = 'audioNote'; box.className = 'audio-note'; box.setAttribute('role', 'status'); box.hidden = true;
+    document.body.appendChild(box);
+  }
+  if (box.textContent !== audio.note) box.textContent = audio.note;
+  box.hidden = !audio.note;
+}
+function audioNote(kind) {
+  clearTimeout(audio.noteT);
+  audio.note = AUDIO_NOTES[kind] || '';
+  if (audio.note) audio.noteT = setTimeout(() => { audio.note = ''; audioPaint(); }, 9000);
+  audioPaint();
+}
+function stopSaying() {
+  sayToken++; audio.now = null;
+  if (synth) { try { synth.cancel(); } catch (e) {} }
+  audioPaint();
+}
+afterRender.push(audioPaint);
 let sayToken = 0;
-// parts: [{text, lang: 'en' | 'es', rate, pause}] said one after another.
-function say(parts) {
-  if (!synth) return;
+/* One part through the phone's own voice. cb.start when sound began, cb.end when it finished, cb.fail(kind) when it
+   could not: no synthesis, an error, or nothing at all after four seconds (in-app browsers on Android accept the
+   call and stay silent). */
+function speakPart(p, cb, cancelled) {
+  if (!synth) return cb.fail('none');
+  const u = new SpeechSynthesisUtterance(p.text);
+  const v = p.lang === 'es' ? voiceFor(['es-cl', 'es-mx', 'es-us', 'es-419', 'es']) : voiceFor(['en-us', 'en']);
+  if (v) u.voice = v;
+  u.lang = v ? v.lang : p.lang === 'es' ? 'es-MX' : 'en-US';
+  u.rate = p.rate || 1;
+  if (p.lang !== 'es' && !v && voiceList().length) cb.note('es');
+  let over = false, began = false;
+  const finish = kind => { if (over) return; over = true; clearTimeout(guard); clearTimeout(dead); if (audio.live === u) audio.live = null; if (kind) cb.fail(kind); else cb.end(); };
+  const guard = setTimeout(finish, 6000 + p.text.length * 200);   // some browsers never report the end
+  const dead = setTimeout(() => { if (!began && !over) cb.note('quiet'); }, 4000);
+  u.onstart = () => { began = true; cb.start(); };
+  u.onend = () => { began = true; finish(); };
+  u.onerror = e => {
+    const why = (e && e.error) || '';
+    if (why === 'interrupted' || why === 'canceled') return finish();
+    finish(why === 'not-allowed' ? 'tap' : 'fail');
+  };
+  audio.live = u;   // kept: Chrome drops the events of an utterance nobody holds
+  const go = () => { if (over) return; try { if (synth.paused) synth.resume(); synth.speak(u); } catch (e) { finish('fail'); } };
+  // A cancel right before speak swallows the new phrase on Chrome for Android and Samsung Internet: wait a moment.
+  if (cancelled) setTimeout(go, 150); else go();
+}
+// parts: [{text, lang: 'en' | 'es', rate, pause}] said one after another. key: {text, mode} of the button that asked.
+function say(parts, key) {
   const token = ++sayToken;
-  try { if (synth.speaking || synth.pending) synth.cancel(); } catch (e) {}   // a cancel right before speak drops it on some phones
+  let cancelled = false;
+  try { if (synth && (synth.speaking || synth.pending)) { synth.cancel(); cancelled = true; } } catch (e) {}
+  audio.now = key || null;
+  audioNote('');
   let i = 0;
+  const mine = () => token === sayToken;
+  const done = () => { if (mine()) { audio.now = null; audioPaint(); } };
   const next = () => {
-    if (token !== sayToken || i >= parts.length) return;
-    const p = parts[i++], u = new SpeechSynthesisUtterance(p.text);
-    const v = p.lang === 'es' ? voiceFor(['es-cl', 'es-mx', 'es-us', 'es-419', 'es']) : voiceFor(['en-us', 'en']);
-    if (v) u.voice = v;
-    u.lang = v ? v.lang : p.lang === 'es' ? 'es-MX' : 'en-US';
-    u.rate = p.rate || 1;
-    let ended = false;
-    const end = () => { if (ended) return; ended = true; clearTimeout(guard); setTimeout(next, p.pause || 0); };
-    const guard = setTimeout(end, 6000 + p.text.length * 200);   // some browsers never report the end
-    u.onend = end; u.onerror = end;
-    try { synth.speak(u); } catch (e) { end(); }
+    if (!mine()) return;
+    if (i >= parts.length) return done();
+    const p = parts[i++];
+    playPart(p, {
+      start: () => {},
+      note: kind => { if (mine()) audioNote(kind); },
+      end: () => { if (mine()) setTimeout(next, i < parts.length ? p.pause || 0 : 0); },
+      fail: kind => { if (mine()) { audioNote(kind); done(); } }
+    }, cancelled);
+    cancelled = false;
   };
   next();
 }
+const playPart = (p, cb, cancelled) => speakPart(p, cb, cancelled);
+// Whether this phrase can be heard here at all (else a listening step shows it written).
+const canSay = () => !!synth && voiceList().length > 0;
 // mode: 'both' (slow, a second and a half, normal: spec 2.5), 'slow', 'normal', 'read' (a Spanish voice reads the respelling: spec 3.4)
 function sayEn(text, mode) {
-  const s = user ? user.set : L.doorDefaults('');
-  if (mode === 'read') return say([{ text: L.sayForSpanishVoice(text), lang: 'es', rate: 0.85 }]);
-  if (mode === 'slow') return say([{ text, lang: 'en', rate: s.slow }]);
-  if (mode === 'normal') return say([{ text, lang: 'en', rate: s.norm }]);
-  say([{ text, lang: 'en', rate: s.slow, pause: 1500 }, { text, lang: 'en', rate: s.norm }]);
+  const s = user ? user.set : L.doorDefaults(''), key = { text, mode: mode || 'both' };
+  if (mode === 'read') return say([{ text: L.sayForSpanishVoice(text), lang: 'es', rate: 0.85 }], key);
+  if (mode === 'slow') return say([{ text, lang: 'en', rate: s.slow, speed: 'slow' }], key);
+  if (mode === 'normal') return say([{ text, lang: 'en', rate: s.norm, speed: 'normal' }], key);
+  say([{ text, lang: 'en', rate: s.slow, speed: 'slow', pause: 1500 }, { text, lang: 'en', rate: s.norm, speed: 'normal' }], key);
 }
 let rec = null;
 function stopListening() { if (rec) { try { rec.abort(); } catch (e) {} rec = null; } }
 function listen(lang, onText, onFail) {
   if (!SR) { onFail('unsupported'); return; }
   stopListening();
-  sayToken++; if (synth) { try { synth.cancel(); } catch (e) {} }
+  stopSaying();
   let settled = false;
   const r = rec = new SR();
   r.lang = lang; r.interimResults = false; r.maxAlternatives = 1;

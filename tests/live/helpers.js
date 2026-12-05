@@ -23,6 +23,7 @@ function contextOptions(o) {
   const d = Object.assign({}, DEVICES[DEVICE]);
   delete d.defaultBrowserType;
   if (o.width) d.viewport = { width: o.width, height: o.height };
+  if (o.userAgent) d.userAgent = o.userAgent;
   if (ENGINE === 'firefox') delete d.isMobile;
   return Object.assign(d, { locale: 'es-CL' });
 }
@@ -108,6 +109,7 @@ async function open(browser, o) {
   await ctx.route('**/api/interest**', r => r.abort());
   await ctx.route('**/api/interest**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"on": false}' }));
   await ctx.addInitScript(stubs);
+  if (o.sr) await ctx.addInitScript(() => { window.webkitSpeechRecognition = function () { this.start = () => setTimeout(() => { this.onerror && this.onerror({ error: 'service-not-allowed' }); this.onend && this.onend(); }, 10); this.abort = this.stop = () => {}; }; });   // a browser that has the recogniser's name and refuses to listen
   if (o.novoice) await ctx.addInitScript(() => { window.speechSynthesis.getVoices = () => []; });   // a phone that cannot read aloud
   if (o.font) await ctx.addInitScript(f => { const add = () => { const st = document.createElement('style'); st.textContent = `html, html.big0 { font-size: ${f}% !important; }`; document.head.appendChild(st); };
     if (document.head) add(); else document.addEventListener('DOMContentLoaded', add); }, o.font);
@@ -170,6 +172,15 @@ async function pictures(page, where) {
     hasNot(t.toLowerCase(), w, where + ': keepsakes are never prizes, counted or announced');
   for (const k of NOT_LIVED) hasNot(t, k, where + ': an item is never shown before it is lived');
 }
+// The forward button of a step is on the screen as it is drawn, without scrolling, and is its main button
+// (a first learner got stuck looking for it under the fold). Checked on every say and listen step the walk plays.
+async function forwardInView(page, sel, where) {
+  const r = await page.evaluate(s => { const b = document.querySelector(s); if (!b) return null; const x = b.getBoundingClientRect();
+    return { top: x.top, bottom: x.bottom, h: innerHeight, primary: b.classList.contains('btn-primary'), off: b.disabled, hit: document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2) === b || b.contains(document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2)) }; }, sel);
+  assert.ok(r, where + ': no forward button ' + sel);
+  assert.ok(r.top >= 0 && r.bottom <= r.h + 1 && r.hit, `${where}: the forward button is not on the screen (${Math.round(r.top)}–${Math.round(r.bottom)} of ${r.h})`);
+  assert.ok(r.primary && !r.off, where + ': the forward button is the main button');
+}
 let NOT_LIVED = [];
 /* Plays the class on screen to its last screen; returns what it showed.
    o.prefer: answers to tap where a question offers one of them (the stored value of the option). */
@@ -204,7 +215,7 @@ async function play(page, id, o) {
     else if (t === 'learnerG') { asked.push(text); await page.locator(`[data-a=learnerG][data-v=${(o && o.g) || 'she'}]`).click(); }
     else if (t === 'recall') { await page.locator('[data-a=reveal]').click(); await btn(page, 'Me acordé'); }
     else if (t === 'try') { await page.locator('[data-a=reveal]').click(); await btn(page, 'Todavía no'); }
-    else if (t === 'phrase') { es.push(text); await page.locator('#said').click(); }
+    else if (t === 'phrase') { es.push(text); await forwardInView(page, '#said', id + ' phrase'); await page.locator('#said').click(); }
     else if (t === 'ex') {
       if (await page.locator('#build').count()) {
         for (let k = 0; k < 40 && !(await page.getByText('✓ Eso es').count()); k++) {
@@ -213,11 +224,11 @@ async function play(page, id, o) {
         }
       } else for (let k = 0; k < 3 && !(await page.getByText('✓ Eso es').count()); k++) await page.locator('#screen .opt:not([disabled])').first().click();
       await page.getByText('✓ Eso es').waitFor(); await btn(page, 'Continuar');
-    } else if (t === 'talk') { talk.push(text); await page.locator('#said').click(); }
+    } else if (t === 'talk') { talk.push(text); await forwardInView(page, '#said', id + ' talk'); await page.locator('#said').click(); }
     else if (t === 'ext') await btn(page, 'Sí, dos frases más');
-    else if (t === 'listen') { heard.push(text); await btn(page, 'La entendí', true); await btn(page, 'Continuar'); }
-    else if (t === 'minute') await btn(page, 'Listo, las dije');
-    else if (t === 'askBack') { asked.push(text); await page.locator('#said').click(); asked.push(await page.locator('#reply').innerText()); await btn(page, 'Continuar'); }
+    else if (t === 'listen') { heard.push(text); await forwardInView(page, '[data-a=listenAns][data-v="1"]', id + ' listen'); await btn(page, 'La entendí', true); await btn(page, 'Continuar'); }
+    else if (t === 'minute') { await forwardInView(page, '#next', id + ' minute'); await btn(page, 'Listo, las dije'); }
+    else if (t === 'askBack') { asked.push(text); await forwardInView(page, '#said', id + ' askBack'); await page.locator('#said').click(); asked.push(await page.locator('#reply').innerText()); await btn(page, 'Continuar'); }
     else throw new Error('unknown screen ' + t);
   }
   const end = await clean(page, id + ' end');
@@ -293,4 +304,4 @@ const pageChecks = current => ({
   check: async where => { const page = current(); const t = await clean(page, where); await targets(page, where); await snap(page, where.replace(/[^a-z0-9]+/gi, '-')); return t; }
 });
 
-module.exports = { a11y, a11yFound, a11ySeen, assert, BASE, btn, clean, DEVICE, DOOR_ID, ENGINE, engine, errors, firstRun, G_ID, has, hasNot, ITEMS, lived, more, note, ONLY, open, pictures, play, seed, SET, SHOTS, snap, startClass, stored, stubs, tab, targets, toTutor, view, pageChecks };
+module.exports = { a11y, a11yFound, a11ySeen, assert, BASE, btn, clean, DEVICE, DOOR_ID, ENGINE, engine, errors, firstRun, forwardInView, G_ID, has, hasNot, ITEMS, lived, more, note, ONLY, open, pictures, play, seed, SET, SHOTS, snap, startClass, stored, stubs, tab, targets, toTutor, view, pageChecks };

@@ -51,7 +51,7 @@ module.exports = {
     // the microphone is tried when she first chooses it; here it hears nothing, says so, and she goes on without it
     if (await page.locator('[data-a=micOn]').count()) {
       await page.locator('[data-a=micOn]').click();
-      await page.getByText('No alcancé a escuchar').waitFor({ timeout: 15000 });
+      await page.getByText('no alcanzó a captar').waitFor({ timeout: 15000 });
       await page.locator('[data-a=micOff]').click();
       assert.ok(!(await page.locator('[data-a=micOn], [data-a=mic]').count()), 'the microphone is not offered again after "Seguir sin micrófono"');
     }

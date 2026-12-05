@@ -53,7 +53,7 @@ function keepFocus(was, nextOn) {
   const el = (!nextOn && on(next) && next) || (was.id && on($(was.id)) && $(was.id)) || same.find(e => (e.dataset.v || '') === was.v && on(e)) || same.find(on) || v.querySelector('h1');
   if (el) { if (el.tagName === 'H1') el.setAttribute('tabindex', '-1'); try { el.focus({ preventScroll: true }); } catch (e) {} }
 }
-function go(view, extra) { stopListening(); sayToken++; if (synth) { try { synth.cancel(); } catch (e) {} } Object.assign(ui, { flash: '', noted: null }, extra || {}, { view }); render(); }
+function go(view, extra) { stopListening(); stopSaying(); audioNote(''); Object.assign(ui, { flash: '', noted: null }, extra || {}, { view }); render(); }
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]');
   if (!el || el.disabled) return;

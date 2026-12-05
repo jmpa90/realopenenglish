@@ -48,7 +48,7 @@ views.yo = () => {
         <p><b>Frases por clase</b></p>${pick('setPace', [[3, 'Tres (unos 6 minutos)'], [5, 'Cinco (unos 10 minutos)']], s.pace)}
         <p><b>Velocidad del audio</b></p>${pick('setSpeed', SPEEDS.map((x, i) => [i, x[0]]), speed < 0 ? 0 : speed)}
         <p><b>Tamaño de la letra</b></p>${pick('setBig', [[0, 'Normal'], [1, 'Grande'], [2, 'Muy grande']], s.big)}
-        <p><b>Para decir las frases</b></p>${pick('setMode', (SR ? [['mic', '🎤 Con micrófono']] : []).concat([['said', 'Toco «Lo dije en voz alta»']]), s.mode)}
+        <p><b>Para decir las frases</b></p>${pick('setMode', (SR && !IN_APP ? [['mic', '🎤 Con micrófono']] : []).concat([['said', 'Toco «Ya la dije»']]), s.mode)}
         <p><b>Intentar cada frase antes de verla</b></p>${pick('setTry', [[1, 'Sí'], [0, 'No']], s.try ? 1 : 0)}
         ${user.cp[6] || s.es === 'tap' ? `<p><b>El español de cada frase</b></p>${pick('setEs', [['show', 'Siempre visible'], ['tap', 'Lo veo con un toque']], s.es)}` : ''}
         <p><b>Mis frases en español se escriben</b></p>${pick('setG', L.LEARNER_G, s.g)}
