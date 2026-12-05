@@ -22,11 +22,11 @@
     return 'none';
   }
   /* The card comes once the learner came back: a class on a second day (the first day already asks a lot of a
-     beginner), never inside WhatsApp's, Instagram's or Facebook's browser (nothing installs there, and «abre esta
-     página en Safari» is a dead end for someone who does not know what that means), and once dismissed it never
-     comes back. o.days: the days with a class (the two learners, 5 Dec 2026). */
+     beginner), and once dismissed it never comes back. Inside WhatsApp's, Instagram's or Facebook's browser it gives
+     the steps in an order that carries the progress to the icon (js/app/pwa.js). o.days: the days with a class
+     (the two learners, 5 Dec 2026). */
   function offerInstall(o) {
-    return (o.days || 0) >= 2 && !o.dismissed && !['installed', 'none', 'in-app'].includes(o.mode);
+    return (o.days || 0) >= 2 && !o.dismissed && !['installed', 'none'].includes(o.mode);
   }
   /* A new version takes over only on a screen where nothing is going on: never in a class, at its end, in the
      first run or in a topic's question. */

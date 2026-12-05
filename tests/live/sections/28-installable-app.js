@@ -1,7 +1,8 @@
 /* Live check, section 28 (run by tests/live_check.js): the installable app (docs/pwa.md).
    Every engine: the install card comes on the second day with a class and never before, with the steps of this
-   phone (Share → «Agregar a inicio» on an iPhone, Chrome's own prompt or its menu on Android), never inside
-   WhatsApp's browser (nor «Continuar con Google», which Google refuses there), and once dismissed it stays away; the daily reminder in «Sobre mí» is
+   phone (Share → «Agregar a inicio» on an iPhone, Chrome's own prompt or its menu on Android), inside WhatsApp's
+   browser the steps that carry the progress to the icon (no «Continuar con Google», which Google refuses there),
+   copied there and pasted in the icon with the same week, class and topics, and once dismissed it stays away; the daily reminder in «Sobre mí» is
    hidden until our API answers that it is set up, then opt-in at a chosen time and easy to turn off (the browser's
    push service is a stand-in here); the screen of what still works offline.
    Chromium only (Playwright drives service workers there): what Lighthouse would check for installability (Chrome's
@@ -83,24 +84,96 @@ async function installCardChecks(T) {
   return page;
 }
 
+/* A generated topic of her own (as A's «Marketing digital» may be), served here from a hand-made topic's lessons, so
+   the carry can be seen to bring it along. */
+const GEN = 'gen-test-carry';
+async function generatedTopic(ctx) {
+  await ctx.route('**/content/generated/catalogue.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ format: 2,
+    topics: [{ id: GEN, kind: 'job', name_es: 'Marketing digital', emoji: '📣', sessions: 3, search_en: ['digital marketing'], keywords: ['zz avance de prueba'],
+      generated: true, path: `content/generated/${GEN}/`, lessons: [1, 2, 3], added: '2026-12-05' }] }) }));
+  await ctx.route(`**/content/generated/${GEN}/*.json`, async r => {
+    const n = /-(\d)\.json/.exec(r.request().url())[1];
+    const body = (await (await ctx.request.get(`${BASE}/content/lessons/soccer-${n}.json`)).text()).split('"soccer-').join(`"${GEN}-`).replace('"topic": "soccer"', `"topic": "${GEN}"`);
+    return r.fulfill({ status: 200, contentType: 'application/json', body });
+  });
+}
+// The clipboard, a stand-in: what the page copies is kept, and what it reads is what the test gives it.
+const clipboard = given => {
+  window.__clip = given || '';
+  const c = { writeText: t => { window.__clip = String(t); return Promise.resolve(); }, readText: () => Promise.resolve(window.__clip) };
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, get: () => c });
+};
+// The class card's title once its lesson has been read (it names the class by its lesson when that file is in).
+const settled = async page => {
+  let last = '', same = 0;
+  for (let k = 0; k < 50 && same < 3; k++) { const t = await page.locator('#classCard h3').innerText(); same = t === last ? same + 1 : 0; last = t; await page.waitForTimeout(200); }
+  return last;
+};
+// The app opened from the icon on the home screen.
+const standaloneApp = () => {
+  Object.defineProperty(navigator, 'standalone', { configurable: true, get: () => true });
+  const mm = window.matchMedia.bind(window);
+  window.matchMedia = q => (/display-mode:\s*standalone/.test(q) ? { matches: true, media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} } : mm(q));
+};
+
 async function inAppChecks(T) {
-  /* Inside WhatsApp's browser nothing installs, and «abre esta página en Safari» was a dead end for a learner who
-     does not know what that means (the two learners, 5 Dec 2026): no install card, no reminder line that leads
-     nowhere, and no «Continuar con Google» (Google refuses to sign in inside an app's browser). */
+  /* Inside WhatsApp's browser nothing installs, Google refuses to sign in, and what was done stays there. The card
+     (from the second day) gives the steps in an order that carries the progress, because one clipboard holds one
+     thing: the link to Safari or Chrome, where the icon is added; back here, «Copiar mi avance»; in the icon,
+     «Pegar mi avance» (the two learners, 5 Dec 2026). «Sobre mí» offers the same copy. Then, in the app opened from
+     the icon, the paste brings the same week, class and topics, a generated one included. */
   const ua = (IOS ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/2.24'
     : 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36 WhatsApp/2.24');
-  const page = await open(T.browser, { userAgent: ua });
+  let page = await open(T.browser, { userAgent: ua });
+  await generatedTopic(page.context());
+  await page.context().addInitScript(clipboard);
   await page.route('**/auth/providers', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"providers": ["google"]}' }));
   await page.goto(BASE + '/');
   await page.locator('[data-a=guest]').first().waitFor(); await page.waitForTimeout(300);
   assert.strictEqual(await page.locator('[data-a=login]').count(), 0, 'no «Continuar con Google» where Google refuses to sign in');
-  await seed(page, profile(['formula1-1', 'formula1-2'], null, TWO_DAYS));
-  await page.waitForTimeout(300);
-  assert.strictEqual(await card(page).count(), 0, 'no install card inside WhatsApp');
-  await page.locator('[data-a=tab][data-v=yo]').click(); await page.locator('#reminder').waitFor();
-  assert.strictEqual(await page.locator('[data-a=toGoogle]').count(), 0, 'nor in «Sobre mí»');
+  const hers = profile(['formula1-1', 'formula1-2'], { topics: ['formula1', GEN], gen: { on: true, state: 'ready', src: 'w:marketing digital', w: 'Marketing digital', near: 'office', topic: GEN, use: GEN } }, TWO_DAYS);
+  await seed(page, hers);
+  await card(page).waitFor();
+  let t = await card(page).innerText();
+  for (const x of ['Copiar el enlace', 'No abras el ícono todavía', 'Vuelve aquí, a este mismo enlace', 'Copiar mi avance', '«Pegar mi avance»']) has(t, x);
+  assert.ok(t.indexOf('Copiar el enlace') < t.indexOf('Copiar mi avance') && t.indexOf('Copiar mi avance') < t.indexOf('«Pegar mi avance»'), 'the link first, the progress after, the paste last');
+  await clean(page, 'install card, WhatsApp'); await targets(page, 'install card, WhatsApp');
+  // one clipboard: each copy undoes the other's "copied"
+  await page.getByRole('button', { name: 'Copiar el enlace' }).click();
+  await page.getByRole('button', { name: 'Enlace copiado ✓' }).waitFor();
+  assert.strictEqual(await page.evaluate(() => window.__clip), BASE + '/');
+  await page.getByRole('button', { name: 'Copiar mi avance' }).click();
+  await page.getByRole('button', { name: 'Avance copiado ✓' }).waitFor();
+  assert.strictEqual(await page.getByRole('button', { name: 'Copiar el enlace' }).count(), 1, 'the link is no longer what is copied');
+  const packed = await page.evaluate(() => window.__clip);
+  assert.ok(packed.startsWith('YAENTENDI1:'), 'the format the icon pastes: ' + packed.slice(0, 20));
+  const before = await settled(page);
+  // «Sobre mí»: the same copy, next to the line that says the progress lives only in this browser
+  await page.locator('[data-a=tab][data-v=yo]').click(); await page.locator('#carryBox').waitFor();
+  has(await page.locator('#carryBox').innerText(), 'Copiar mi avance');
+  assert.strictEqual(await page.locator('[data-a=toGoogle]').count(), 0, 'no Google in «Sobre mí» either');
   hasNot(await page.locator('#guestNote').innerText(), 'Con una cuenta', 'no promise of an account that cannot be made here');
   await clean(page, 'Sobre mí, WhatsApp');
+  await page.context().close();
+
+  // The icon: a new app with nothing in it shows «Pegar mi avance» on its first screen; the paste brings her back.
+  page = await open(T.browser);
+  await generatedTopic(page.context());
+  await page.context().addInitScript(standaloneApp);
+  await page.context().addInitScript(clipboard, packed);
+  await page.goto(BASE + '/');
+  await page.locator('#pasteBox').waitFor();
+  has(await page.locator('#pasteBox').innerText(), '¿Ya hiciste clases?');
+  await clean(page, 'the icon\'s first screen');
+  await page.getByRole('button', { name: 'Pegar mi avance' }).click();
+  await page.locator('#classCard').waitFor();
+  assert.strictEqual(await settled(page), before, 'the same week and class as in WhatsApp');
+  const got = await page.evaluate(() => JSON.parse(localStorage.getItem('roe-guest-v1')));
+  assert.deepStrictEqual([got.name, got.topics, got.classes.map(c => c.lesson), got.gen.use], [hers.name, hers.topics, hers.classes.map(c => c.lesson), GEN], 'her name, topics, classes and her own topic');
+  assert.strictEqual(await page.locator('#installCard').count(), 0, 'in the icon: nothing more to install');
+  await page.locator('#moreBtn').click();
+  has(await page.locator('#moreOpts').innerText(), 'Marketing digital', 'her own topic is there, under «Más opciones»');
+  await clean(page, 'the icon after the paste');
   await page.context().close();
 }
 
@@ -271,7 +344,7 @@ async function serviceWorkerChecks(T) {
 
 module.exports = {
   k: 28,
-  title: 'the installable app: the install card on the second day (never in WhatsApp), the daily reminder, offline, and (Chromium) the service worker',
+  title: 'the installable app: the install card on the second day, from WhatsApp the progress carried into the icon, the daily reminder, offline, and (Chromium) the service worker',
   async run(T) {
     await installCardChecks(T);
     await inAppChecks(T);

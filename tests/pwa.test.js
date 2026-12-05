@@ -36,13 +36,14 @@ test('install steps by browser: iPhone Safari, iPhone Chrome, the native prompt,
   assert.strictEqual(PW.installMode({ standalone: true, inApp: true, ios: true }), 'installed');
 });
 
-test('the install card: from the second day with a class, never inside WhatsApp, never again once dismissed or installed', () => {
+test('the install card: from the second day with a class (inside WhatsApp too, with the steps that carry the progress), never again once dismissed or installed', () => {
   assert.strictEqual(PW.offerInstall({ days: 0, mode: 'ios' }), false);
   assert.strictEqual(PW.offerInstall({ days: 1, mode: 'ios' }), false, 'the first day already asks a lot');
   assert.strictEqual(PW.offerInstall({ days: 2, mode: 'ios' }), true, 'she came back: now it helps');
   assert.strictEqual(PW.offerInstall({ days: 7, mode: 'prompt' }), true);
   assert.strictEqual(PW.offerInstall({ days: 2, mode: 'android' }), true);
-  assert.strictEqual(PW.offerInstall({ days: 3, mode: 'in-app' }), false, 'nothing installs inside WhatsApp, and «abre en Safari» leads nowhere for him');
+  assert.strictEqual(PW.offerInstall({ days: 1, mode: 'in-app' }), false);
+  assert.strictEqual(PW.offerInstall({ days: 2, mode: 'in-app' }), true, 'inside WhatsApp: the link, the icon, then the progress, in that order');
   assert.strictEqual(PW.offerInstall({ days: 3, mode: 'ios', dismissed: true }), false);
   assert.strictEqual(PW.offerInstall({ days: 3, mode: 'installed' }), false);
   assert.strictEqual(PW.offerInstall({ days: 3, mode: 'none' }), false);
