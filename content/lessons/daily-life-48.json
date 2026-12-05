@@ -1,0 +1,309 @@
+{
+  "format": 2,
+  "id": "daily-life-48",
+  "topic": "daily-life",
+  "lesson": 48,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Planes con mi gente",
+  "goal_es": "Vas a poder contar qué van a hacer con esa persona, ofrecerte a cocinar algo, invitar a alguien a venir y proponer llamar a esa persona.",
+  "slots": [
+    {
+      "id": "person",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 20
+    },
+    {
+      "id": "pplan",
+      "type": "choice",
+      "ask_es": "¿Qué van a hacer pronto con esa persona?",
+      "options": [
+        {
+          "en": "have lunch",
+          "es": "almorzar",
+          "say": "jav lanch"
+        },
+        {
+          "en": "cook together",
+          "es": "cocinar juntos",
+          "say": "kuk tu-GUE-der"
+        },
+        {
+          "en": "go shopping",
+          "es": "ir de compras",
+          "say": "gou SHA-ping"
+        },
+        {
+          "en": "see a movie",
+          "es": "ver una película",
+          "say": "sii a MU-vi"
+        },
+        {
+          "en": "go walking",
+          "es": "salir a caminar",
+          "say": "gou UO-king"
+        },
+        {
+          "en": "have tea",
+          "es": "tomar once",
+          "say": "jav tii"
+        }
+      ]
+    },
+    {
+      "id": "imake",
+      "type": "choice",
+      "ask_es": "Si vienen a tu casa, ¿qué preparas?",
+      "options": [
+        {
+          "en": "lunch",
+          "es": "el almuerzo",
+          "say": "lanch"
+        },
+        {
+          "en": "a cake",
+          "es": "una torta",
+          "say": "a keik"
+        },
+        {
+          "en": "coffee",
+          "es": "café",
+          "say": "KO-fi"
+        },
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "dinner",
+          "es": "la comida",
+          "say": "DI-ner"
+        },
+        {
+          "en": "tea",
+          "es": "té",
+          "say": "tii"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "We're going to {pplan}.",
+      "es": "Vamos a {pplan}.",
+      "say": "uir GOU-ing tu {pplan}"
+    },
+    {
+      "id": "p2",
+      "en": "I'll make {imake}.",
+      "es": "Yo hago {imake}.",
+      "say": "ail meik {imake}"
+    },
+    {
+      "id": "p3",
+      "en": "Do you want to come too?",
+      "es": "¿Quieres venir tú también?",
+      "say": "du iu uant tu kam tu",
+      "reply": {
+        "en": "Yes, I'd love to.",
+        "es": "Sí, me encantaría.",
+        "say": "ies aid lav tu"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "It's better with {person}.",
+      "es": "Es mejor con {person}.",
+      "say": "its BE-ter uiz {person}"
+    },
+    {
+      "id": "p5",
+      "en": "Let's call {person} tonight.",
+      "es": "Llamemos a {person} esta noche.",
+      "say": "lets kol {person} tu-NAIT"
+    }
+  ],
+  "words": [
+    {
+      "en": "make",
+      "es": "hacer, preparar",
+      "say": "meik"
+    },
+    {
+      "en": "come",
+      "es": "venir",
+      "say": "kam"
+    },
+    {
+      "en": "too",
+      "es": "también",
+      "say": "tu"
+    },
+    {
+      "en": "It's",
+      "es": "es",
+      "say": "its"
+    }
+  ],
+  "tip": {
+    "id": "ill-offer",
+    "title_es": "Para ofrecerte: I'll",
+    "scene_es": "Se van a juntar y tú te ofreces a cocinar algo.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "I'll"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'll",
+        "I'm"
+      ]
+    },
+    "text_es": "Para ofrecerte a hacer algo, «I'll»: «I'll make lunch», yo hago el almuerzo.",
+    "why_es": "«I'll» es una forma corta de decir lo que tú vas a hacer, justo cuando lo decides o lo ofreces: «I'll make coffee», «I'll call you»."
+  },
+  "listen": {
+    "title_es": "Dos personas hacen un plan",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Do you want to have lunch this weekend?",
+        "es": "¿Quieres almorzar este fin de semana?",
+        "say": "du iu uant tu jav lanch dis UIIK-end"
+      },
+      {
+        "who": "b",
+        "en": "Yes, I'd love to.",
+        "es": "Sí, me encantaría.",
+        "say": "ies aid lav tu"
+      },
+      {
+        "who": "a",
+        "en": "Great. I'll make lunch.",
+        "es": "Qué bueno. Yo hago el almuerzo.",
+        "say": "greit ail meik lanch"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "Yes",
+        "es": "sí",
+        "say": "ies"
+      },
+      {
+        "en": "love",
+        "es": "encantar",
+        "say": "lav"
+      }
+    ],
+    "about_es": [
+      "De almorzar juntos el fin de semana",
+      "De lo que les duele",
+      "De su barrio"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "I'll",
+      "es": "yo voy a…",
+      "say": "ail"
+    },
+    {
+      "en": "come",
+      "es": "venir",
+      "say": "kam"
+    },
+    {
+      "en": "can't wait",
+      "es": "qué ganas",
+      "say": "kant ueit",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "make",
+      "options": [
+        "make",
+        "come",
+        "better"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What are your plans?",
+      "es": "¿Qué planes tienes?",
+      "say": "uat ar ior plans",
+      "answer": "p1",
+      "keywords": [
+        "going"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Can I help?",
+      "es": "¿Te puedo ayudar?",
+      "say": "kan ai jelp",
+      "answer": "p2",
+      "keywords": [
+        "make"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who do you want to call?",
+      "es": "¿A quién quieres llamar?",
+      "say": "ju du iu uant tu kol",
+      "answer": "p5",
+      "keywords": [
+        "call"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-46",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-44",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-42",
+      "phrase": "p2"
+    }
+  ]
+}

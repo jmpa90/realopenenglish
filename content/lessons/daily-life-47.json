@@ -1,0 +1,354 @@
+{
+  "format": 2,
+  "id": "daily-life-47",
+  "topic": "daily-life",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que viene",
+  "goal_es": "Vas a poder contar qué vas a hacer la otra semana y qué te gustaría hacer algún día, comparar esta semana con la pasada e invitar a alguien a ir contigo.",
+  "slots": [
+    {
+      "id": "nextwk",
+      "type": "choice",
+      "ask_es": "¿Qué vas a hacer la otra semana?",
+      "options": [
+        {
+          "en": "rest",
+          "es": "descansar",
+          "say": "rest"
+        },
+        {
+          "en": "see my family",
+          "es": "ver a mi familia",
+          "say": "sii mai FA-mi-li"
+        },
+        {
+          "en": "work a lot",
+          "es": "trabajar harto",
+          "say": "uerk a lat"
+        },
+        {
+          "en": "go shopping",
+          "es": "ir de compras",
+          "say": "gou SHA-ping"
+        },
+        {
+          "en": "clean the house",
+          "es": "limpiar la casa",
+          "say": "kliin de jaus"
+        },
+        {
+          "en": "study English",
+          "es": "estudiar inglés",
+          "say": "STA-di IN-glish"
+        },
+        {
+          "en": "see a doctor",
+          "es": "ir al doctor",
+          "say": "sii a DAK-ter"
+        },
+        {
+          "en": "travel",
+          "es": "viajar",
+          "say": "TRA-vel"
+        }
+      ]
+    },
+    {
+      "id": "wish",
+      "type": "choice",
+      "ask_es": "¿Qué te gustaría hacer algún día?",
+      "options": [
+        {
+          "en": "travel",
+          "es": "viajar",
+          "say": "TRA-vel"
+        },
+        {
+          "en": "learn to dance",
+          "es": "aprender a bailar",
+          "say": "lern tu dans"
+        },
+        {
+          "en": "speak English well",
+          "es": "hablar bien inglés",
+          "say": "spiik IN-glish uel"
+        },
+        {
+          "en": "have a garden",
+          "es": "tener un jardín",
+          "say": "jav a GAR-den"
+        },
+        {
+          "en": "visit my family",
+          "es": "visitar a mi familia",
+          "say": "VI-sit mai FA-mi-li"
+        },
+        {
+          "en": "write a book",
+          "es": "escribir un libro",
+          "say": "rait a buk"
+        },
+        {
+          "en": "see the snow",
+          "es": "conocer la nieve",
+          "say": "sii de snou"
+        }
+      ]
+    },
+    {
+      "id": "wkcomp",
+      "type": "choice",
+      "ask_es": "¿Cómo es esta semana, comparada con la pasada?",
+      "options": [
+        {
+          "en": "better",
+          "es": "mejor",
+          "say": "BE-ter"
+        },
+        {
+          "en": "busier",
+          "es": "más movida",
+          "say": "BI-si-er"
+        },
+        {
+          "en": "quieter",
+          "es": "más tranquila",
+          "say": "KUAI-e-ter"
+        },
+        {
+          "en": "harder",
+          "es": "más difícil",
+          "say": "JAR-der"
+        },
+        {
+          "en": "easier",
+          "es": "más fácil",
+          "say": "II-si-er"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'm going to {nextwk} next week.",
+      "es": "La otra semana voy a {nextwk}.",
+      "say": "aim GOU-ing tu {nextwk} nekst uiik"
+    },
+    {
+      "id": "p2",
+      "en": "I'd like to {wish} someday.",
+      "es": "Me gustaría {wish} algún día.",
+      "say": "aid laik tu {wish} SAM-dei"
+    },
+    {
+      "id": "p3",
+      "en": "I think this week is {wkcomp} than last week.",
+      "es": "Creo que esta semana está {wkcomp} que la pasada.",
+      "say": "ai zink dis uiik is {wkcomp} dan last uiik"
+    },
+    {
+      "id": "p4",
+      "en": "Do you want to come with me?",
+      "es": "¿Quieres venir conmigo?",
+      "say": "du iu uant tu kam uiz mi",
+      "reply": {
+        "en": "Sure. Let's go.",
+        "es": "Claro. Vamos.",
+        "say": "shur lets gou"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I'll call you tomorrow.",
+      "es": "Te llamo mañana.",
+      "say": "ail kol iu tu-MA-rou"
+    }
+  ],
+  "words": [
+    {
+      "en": "next week",
+      "es": "la otra semana, la próxima semana",
+      "say": "nekst uiik"
+    },
+    {
+      "en": "someday",
+      "es": "algún día",
+      "say": "SAM-dei"
+    },
+    {
+      "en": "than",
+      "es": "que (para comparar)",
+      "say": "dan"
+    },
+    {
+      "en": "come",
+      "es": "venir",
+      "say": "kam"
+    },
+    {
+      "en": "with me",
+      "es": "conmigo",
+      "say": "uiz mi"
+    }
+  ],
+  "tip": {
+    "id": "more-than",
+    "title_es": "Más que, mejor que: than",
+    "scene_es": "Comparas esta semana con la semana pasada.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "than"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "than",
+        "that"
+      ]
+    },
+    "text_es": "Para comparar dos cosas, «than»: «better than», mejor que.",
+    "why_es": "Muchas palabras suman «-er» para comparar: «busy», «busier»; «easy», «easier». Después va «than», que es el «que» de comparar."
+  },
+  "listen": {
+    "title_es": "Dos personas hacen un plan",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Do you want to come with me?",
+        "es": "¿Quieres venir conmigo?",
+        "say": "du iu uant tu kam uiz mi"
+      },
+      {
+        "who": "b",
+        "en": "Where?",
+        "es": "¿Adónde?",
+        "say": "uer"
+      },
+      {
+        "who": "a",
+        "en": "To the market. On Saturday.",
+        "es": "A la feria. El sábado.",
+        "say": "tu de MAR-ket on SA-ter-dei"
+      },
+      {
+        "who": "b",
+        "en": "OK. Let's go.",
+        "es": "Ya. Vamos.",
+        "say": "ou-KEI lets gou"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "market",
+        "es": "feria",
+        "say": "MAR-ket"
+      }
+    ],
+    "about_es": [
+      "De ir juntos a la feria el sábado",
+      "De lo que comieron ayer",
+      "De cómo se sienten hoy"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "than",
+      "es": "que",
+      "say": "dan"
+    },
+    {
+      "en": "someday",
+      "es": "algún día",
+      "say": "SAM-dei"
+    },
+    {
+      "en": "next time",
+      "es": "la próxima vez",
+      "say": "nekst taim",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "than",
+      "options": [
+        "than",
+        "come",
+        "someday"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What are you going to do?",
+      "es": "¿Qué vas a hacer?",
+      "say": "uat ar iu GOU-ing tu du",
+      "answer": "p1",
+      "keywords": [
+        "going"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you want to do someday?",
+      "es": "¿Qué quieres hacer algún día?",
+      "say": "uat du iu uant tu du SAM-dei",
+      "answer": "p2",
+      "keywords": [
+        "someday"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How is this week?",
+      "es": "¿Cómo está esta semana?",
+      "say": "jau is dis uiik",
+      "answer": "p3",
+      "keywords": [
+        "than"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-45",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-43",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-41",
+      "phrase": "p1"
+    }
+  ]
+}

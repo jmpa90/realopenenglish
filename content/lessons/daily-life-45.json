@@ -1,0 +1,341 @@
+{
+  "format": 2,
+  "id": "daily-life-45",
+  "topic": "daily-life",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Hagamos algo?",
+  "goal_es": "Vas a poder invitar a alguien a hacer algo, proponer un día, ofrecerte a llevar algo y decir qué te acomoda más.",
+  "slots": [
+    {
+      "id": "letsdo",
+      "type": "choice",
+      "ask_es": "¿Qué te gustaría hacer con alguien un día de estos?",
+      "options": [
+        {
+          "en": "go walking",
+          "es": "salir a caminar",
+          "say": "gou UO-king"
+        },
+        {
+          "en": "have lunch",
+          "es": "almorzar",
+          "say": "jav lanch"
+        },
+        {
+          "en": "see a movie",
+          "es": "ver una película",
+          "say": "sii a MU-vi"
+        },
+        {
+          "en": "have coffee",
+          "es": "tomar un café",
+          "say": "jav KO-fi"
+        },
+        {
+          "en": "go dancing",
+          "es": "salir a bailar",
+          "say": "gou DAN-sing"
+        },
+        {
+          "en": "cook together",
+          "es": "cocinar juntos",
+          "say": "kuk tu-GUE-der"
+        },
+        {
+          "en": "go shopping",
+          "es": "ir de compras",
+          "say": "gou SHA-ping"
+        },
+        {
+          "en": "play soccer",
+          "es": "jugar fútbol",
+          "say": "plei SA-ker"
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "type": "choice",
+      "ask_es": "¿Qué día te acomoda?",
+      "options": [
+        {
+          "en": "on Saturday",
+          "es": "el sábado",
+          "say": "on SA-ter-dei"
+        },
+        {
+          "en": "on Sunday",
+          "es": "el domingo",
+          "say": "on SAN-dei"
+        },
+        {
+          "en": "tomorrow",
+          "es": "mañana",
+          "say": "tu-MA-rou"
+        },
+        {
+          "en": "this weekend",
+          "es": "este fin de semana",
+          "say": "dis UIIK-end"
+        },
+        {
+          "en": "tonight",
+          "es": "esta noche",
+          "say": "tu-NAIT"
+        },
+        {
+          "en": "next week",
+          "es": "la otra semana",
+          "say": "nekst uiik"
+        }
+      ]
+    },
+    {
+      "id": "bring",
+      "type": "choice",
+      "ask_es": "Si te invitan, ¿qué te gusta llevar?",
+      "options": [
+        {
+          "en": "the bread",
+          "es": "el pan",
+          "say": "de bred"
+        },
+        {
+          "en": "some fruit",
+          "es": "fruta",
+          "say": "sam frut"
+        },
+        {
+          "en": "a cake",
+          "es": "una torta",
+          "say": "a keik"
+        },
+        {
+          "en": "the drinks",
+          "es": "las bebidas",
+          "say": "de drinks"
+        },
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "dessert",
+          "es": "el postre",
+          "say": "di-SERT"
+        }
+      ]
+    },
+    {
+      "id": "better",
+      "type": "choice",
+      "ask_es": "¿Qué momento te acomoda más?",
+      "options": [
+        {
+          "en": "Saturday",
+          "es": "el sábado",
+          "say": "SA-ter-dei"
+        },
+        {
+          "en": "Sunday",
+          "es": "el domingo",
+          "say": "SAN-dei"
+        },
+        {
+          "en": "the morning",
+          "es": "la mañana",
+          "say": "de MOR-ning"
+        },
+        {
+          "en": "the afternoon",
+          "es": "la tarde",
+          "say": "de af-ter-NUN"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Do you want to {letsdo}?",
+      "es": "¿Quieres {letsdo}?",
+      "say": "du iu uant tu {letsdo}",
+      "reply": {
+        "en": "Sure. Let's go.",
+        "es": "Claro. Vamos.",
+        "say": "shur lets gou"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "Let's go {when}.",
+      "es": "Vamos {when}.",
+      "say": "lets gou {when}"
+    },
+    {
+      "id": "p3",
+      "en": "I'll bring {bring}.",
+      "es": "Yo llevo {bring}.",
+      "say": "ail bring {bring}"
+    },
+    {
+      "id": "p4",
+      "en": "I think {better} is better.",
+      "es": "Creo que {better} es mejor.",
+      "say": "ai zink {better} is BE-ter"
+    },
+    {
+      "id": "p5",
+      "en": "OK. See you then.",
+      "es": "Ya. Nos vemos.",
+      "say": "ou-KEI sii iu den"
+    }
+  ],
+  "words": [
+    {
+      "en": "want to",
+      "es": "querer",
+      "say": "uant tu"
+    },
+    {
+      "en": "Let's",
+      "es": "vamos a…, hagamos…",
+      "say": "lets"
+    },
+    {
+      "en": "I'll bring",
+      "es": "yo llevo",
+      "say": "ail bring",
+      "note_es": "«I'll» sirve para ofrecerte a hacer algo"
+    },
+    {
+      "en": "better",
+      "es": "mejor",
+      "say": "BE-ter"
+    },
+    {
+      "en": "OK",
+      "es": "ya, bueno",
+      "say": "ou-KEI"
+    }
+  ],
+  "tip": {
+    "id": "lets",
+    "title_es": "Vamos: Let's",
+    "scene_es": "Quieres proponerle a alguien un día para salir.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "Let's"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Let's",
+        "I'm"
+      ]
+    },
+    "text_es": "«Vamos» o «hagamos» es «Let's». Después va la acción: «Let's go».",
+    "why_es": "Con «Let's» invitas a hacer algo juntos: «Let's go», «Let's have lunch». Es como decir «vamos» o «hagamos»."
+  },
+  "hunt": [
+    {
+      "en": "Let's",
+      "es": "vamos",
+      "say": "lets"
+    },
+    {
+      "en": "better",
+      "es": "mejor",
+      "say": "BE-ter"
+    },
+    {
+      "en": "sounds good",
+      "es": "suena bien",
+      "say": "saunds gud",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "bring",
+      "options": [
+        "bring",
+        "better",
+        "want"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When do you want to go?",
+      "es": "¿Cuándo quieres ir?",
+      "say": "uen du iu uant tu gou",
+      "answer": "p2",
+      "keywords": [
+        "let's"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Can I help?",
+      "es": "¿Te puedo ayudar?",
+      "say": "kan ai jelp",
+      "answer": "p3",
+      "keywords": [
+        "bring"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is Saturday OK for you?",
+      "es": "¿Te acomoda el sábado?",
+      "say": "is SA-ter-dei ou-KEI for iu",
+      "answer": "p4",
+      "keywords": [
+        "better"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-43",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-41",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-39",
+      "phrase": "p1"
+    }
+  ]
+}
