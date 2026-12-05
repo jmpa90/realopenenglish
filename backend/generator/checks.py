@@ -248,3 +248,15 @@ def normalize(lessons, additions):
                 notes.append(f"{lesson.get('id')}: «{item['en']}» respelled {fixed!r}, not {item['say']!r}")
                 item["say"] = fixed
     return kept, notes
+
+
+def normalized(answer):
+    """A copy of a whole answer ({"lessons", "lexicon": [{word, say}]...}) as the worker would keep it: the prompt's
+    example answer and the tests' fixture stay true to the content as it grows (a lesson written later may respell
+    one of their words)."""
+    out = json.loads(json.dumps(answer))
+    additions = {x["word"]: x["say"] for x in out.get("lexicon") or []}
+    kept, _ = normalize(out.get("lessons") or [], additions)
+    out["lexicon"] = [{"word": w, "say": f} for w, f in sorted(kept.items())]
+    return out
+

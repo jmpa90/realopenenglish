@@ -317,7 +317,7 @@
       {
        "en": "cactus plants",
        "es": "los cactus",
-       "say": "KAK-tus plants"
+       "say": "KAK-tas plants"
       },
       {
        "en": "big plants",
@@ -930,10 +930,6 @@
   }
  ],
  "lexicon": [
-  {
-   "word": "cactus",
-   "say": "KAK-tus"
-  },
   {
    "word": "gardens",
    "say": "GAR-dens"

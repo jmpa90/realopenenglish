@@ -198,8 +198,9 @@ def generator_rules():
 
 
 def example_answer():
-    """The answer of a generated topic that passed the validator and the review, as the model is to give it."""
-    return EXAMPLE.read_text(encoding="utf-8").strip()
+    """The answer of a generated topic that passed the validator and the review, as the model is to give it, with the
+    respellings the content uses today (checks.normalized)."""
+    return json.dumps(checks.normalized(json.loads(EXAMPLE.read_text(encoding="utf-8"))), ensure_ascii=False, indent=1)
 
 
 def system_prefix(respellings):

@@ -29,7 +29,22 @@ import llm      # noqa: E402
 import prompts  # noqa: E402
 import worker   # noqa: E402
 
-FIXTURE = json.loads((HERE / "example_set.json").read_text(encoding="utf-8"))
+FIXTURE = checks.normalized(json.loads((HERE / "example_set.json").read_text(encoding="utf-8")))
+
+
+def new_words():
+    """Two words the dictionary knows and no lesson or lexicon respells yet, with a respelling whose stress is wrong and
+    one that is right: (word, wrong, the syllable it stresses), (word, right). Lessons written later take words."""
+    known = set(checks.shared_lexicon()) | set(checks.respellings())
+    cmu = checks.validator().cmudict()
+    pool = [("cabbage", "ka-BICH", "BICH", "KA-bich"), ("spinach", "spi-NICH", "NICH", "SPI-nich"),
+            ("pumpkin", "pamp-KIN", "KIN", "PAMP-kin"), ("broccoli", "bra-KA-li", "KA", "BRA-ka-li"),
+            ("cucumber", "kiu-KAM-ber", "KAM", "KIU-kam-ber"), ("carrot", "ke-RAT", "RAT", "KE-rat")]
+    free = [x for x in pool if x[0] not in known and x[0] in cmu]
+    return free[0][:3], (free[1][0], free[1][3])
+
+
+(WORD, WRONG, STRESSED), (WORD2, RIGHT2) = new_words()
 TOPIC = "gen-vegetable-garden"
 SCREEN_OK = {"ok": True, "reason": "", "slug": "vegetable-garden", "name_es": "Huerta en casa", "kind": "hobby"}
 
@@ -185,7 +200,7 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(self.job()["repairs"], 1)
 
     def test_warnings_ride_on_a_repair_the_errors_caused(self):
-        broken = answer(lexicon=[{"word": "lettuce", "say": "le-TUS"}])
+        broken = answer(lexicon=[{"word": WORD, "say": WRONG}])
         del broken["lessons"][1]["hunt"]
         self.make(SCREEN_OK, broken, answer(), answer("approved", lessons=[], lexicon=[]))
         self.report("huerta")
@@ -194,13 +209,14 @@ class Pipeline(unittest.TestCase):
         self.assertTrue(repair.startswith("JOB: REPAIR"))
         self.assertIn("hunt", repair)
         self.assertIn("They are warnings, not problems", repair)
-        self.assertIn("lexicon: respelling 'le-TUS' for 'lettuce': stress is written on 'TUS'", repair)
-        self.assertIn("gen-vegetable-garden-1.json: words[6]: 'season' is B1 in the CEFR-J Wordlist", repair)
-        self.assertNotIn("formula1", repair.split("<draft>")[0])     # the repository's own warnings are not the writer's
+        self.assertIn(f"lexicon: respelling '{WRONG}' for '{WORD}': stress is written on '{STRESSED}'", repair)
+        asked = repair.split("They are warnings, not problems")[1].split("<draft>")[0]
+        for line in (x for x in asked.splitlines() if x.startswith("- ")):   # the repository's own are not the writer's
+            self.assertTrue(f"content/lessons/{TOPIC}-" in line or f"for '{WORD}'" in line, line)
         self.assertEqual((self.job()["state"], self.job()["repairs"]), ("ready", 1))
 
     def test_warnings_alone_cause_no_repair_and_are_published_and_told_to_the_owner(self):
-        kept = answer(lexicon=[{"word": "lettuce", "say": "le-TUS"}])
+        kept = answer(lexicon=[{"word": WORD, "say": WRONG}])
         self.make(SCREEN_OK, kept, answer("approved", lessons=[], lexicon=[]))
         self.report("huerta")
         self.drain()
@@ -208,12 +224,12 @@ class Pipeline(unittest.TestCase):
         self.assertFalse(any(c["user"].startswith("JOB: REPAIR") for c in self.claude.calls))
         self.assertEqual((self.job()["state"], int(self.job().get("repairs", 0))), ("ready", 0))
         self.assertIn(f"content/generated/{TOPIC}/{TOPIC}-1.json", self.bucket.files)
-        self.assertEqual(self.bucket.files[f"content/generated/{TOPIC}/lexicon.json"][0]["words"], {"lettuce": "le-TUS"})
+        self.assertEqual(self.bucket.files[f"content/generated/{TOPIC}/lexicon.json"][0]["words"], {WORD: WRONG})
         text = self.notifier.sent[0][1]
         self.assertIn("Avisos del validador que quedaron (no impiden publicar", text)
-        self.assertIn("  - lexicon: respelling 'le-TUS' for 'lettuce'", text)
-        self.assertIn("words[6]: 'season' is B1", text)
-        self.assertEqual(len(self.job()["warnings"]), 2)
+        self.assertIn(f"  - lexicon: respelling '{WRONG}' for '{WORD}'", text)
+        self.assertEqual([w for w in self.job()["warnings"] if "respelling" in w],
+                         [w for w in self.job()["warnings"] if f"for '{WORD}'" in w])
 
     def test_three_failed_repairs_end_the_job_without_publishing(self):
         broken = answer()
@@ -526,14 +542,14 @@ class Draft(unittest.TestCase):
         lessons[0]["phrases"][3]["say"] = "mai FEI-vo-rit SII-son is {season}"      # the lexicon says FEI-vrit
         lessons[1]["slots"][1]["options"][4]["say"] = "IN-te-res-ting"               # and IN-tres-ting
         lessons[0]["phrases"][0]["say"] = "ai lav"                                   # not word for word: left as is
-        kept, notes = checks.normalize(lessons, {"cactus": "KAK-tus", "Gardens": "GAR-dens", "hour": "aur",
+        kept, notes = checks.normalize(lessons, {WORD: WRONG, WORD2.capitalize(): RIGHT2, "hour": "aur",
                                                  "season": "SI-son"})
         self.assertNotIn("sound", lessons[0])
         self.assertNotIn("reply", lessons[2]["phrases"][3])
         self.assertEqual(lessons[0]["phrases"][3]["say"], "mai FEI-vrit SII-son is {season}")
         self.assertEqual(lessons[1]["slots"][1]["options"][4]["say"], "IN-tres-ting")
         self.assertEqual(lessons[0]["phrases"][0]["say"], "ai lav")
-        self.assertEqual(kept, {"cactus": "KAK-tus", "gardens": "GAR-dens"})      # hour and season already have one
+        self.assertEqual(kept, {WORD: WRONG, WORD2: RIGHT2})      # hour and season already have one
         self.assertTrue(any("'hour' is already respelled 'AU-er'" in n for n in notes), notes)
         self.assertEqual(len(notes), 6, notes)
 
@@ -550,7 +566,7 @@ class Draft(unittest.TestCase):
         self.assertTrue(w.take(job, answer()))
         one = copy.deepcopy(FIXTURE["lessons"][1])
         one["title_es"] = "Cómo son"
-        lexicon = {"cactus": "KAK-tus", "gardens": "GAR-dens"}
+        lexicon = {WORD: WRONG, WORD2: RIGHT2}
         self.assertTrue(w.take(job, {"decision": "lessons", "lessons": [one], "lexicon": lexicon}, partial=True))
         d = w.draft(job)
         self.assertEqual([l["title_es"] for l in d["lessons"]], [FIXTURE["lessons"][0]["title_es"], "Cómo son",
@@ -600,12 +616,13 @@ class Validator(unittest.TestCase):
         entry = checks.catalogue_entry(TOPIC, FIXTURE["topic"])
         errors, warnings = checks.validate_all(entry, FIXTURE["lessons"], {})
         self.assertEqual(errors, [])
-        self.assertEqual(len(warnings), 1, warnings)                  # the repository's own lessons have more
-        self.assertIn(f"content/lessons/{TOPIC}-1.json: words[6]: 'season' is B1", warnings[0])
-        errors, warnings = checks.validate_all(entry, FIXTURE["lessons"], {"lettuce": "le-TUS", "tomato": "ta-MEI-tou"})
+        # the repository's own lessons have hundreds; the topic's (its words' level, if any) are all that come back
+        self.assertTrue(all(w.startswith(f"content/lessons/{TOPIC}-") for w in warnings), warnings)
+        errors, more = checks.validate_all(entry, FIXTURE["lessons"], {WORD: WRONG, WORD2: RIGHT2})
         self.assertEqual(errors, [])
-        self.assertIn("lexicon: respelling 'le-TUS' for 'lettuce': stress", [w for w in warnings if "respelling" in w][0])
-        self.assertEqual(len(warnings), 2, warnings)                  # a respelling the dictionary agrees with says nothing
+        self.assertEqual([w for w in more if w not in warnings],     # a respelling the dictionary agrees with says nothing
+                         [w for w in more if w.startswith(f"lexicon: respelling '{WRONG}' for '{WORD}': stress")])
+        self.assertEqual(len(more), len(warnings) + 1, more)
 
     def test_an_assumed_life_is_refused(self):
         # The live gen-beekeeping of 3 Dec 2026 said "I have {hives}" with every option a number of hives.
