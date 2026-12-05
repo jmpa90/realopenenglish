@@ -112,6 +112,7 @@ function speakPart(p, cb) {
 // parts: [{text, lang: 'en' | 'es', rate, pause}] said one after another. key: {text, mode} of the button that asked.
 function say(parts, key) {
   const token = ++sayToken;
+  sfxHush();   // a sound effect never plays over the voice (js/app/sounds.js)
   audioStop();
   cancelSpeech();
   audio.now = key || null;

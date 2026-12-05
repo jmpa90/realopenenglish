@@ -1,0 +1,134 @@
+/* Sound effects and haptics: a few quiet cues for the moments of a class (tools/sounds/README.md).
+   Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope.
+
+   Seven short sounds of our own (tools/sounds/render.py), 10 to 14 dB under the voice. Rules:
+   - never over the lesson voice: a cue asked for while a phrase plays is skipped, and a phrase that starts cuts the
+     cue short (say() in js/app/speech.js calls sfxHush);
+   - never before the learner has touched the page (Web Audio starts only inside a tap), never in the in-app
+     browsers of WhatsApp, Instagram or Facebook (their web views handle a second sound source badly);
+   - nothing for a wrong answer: there is no grading, so there is no sound for it;
+   - "Sonidos" under "Sobre mí" turns sounds and vibration off together (user.set.sfx === 0; on by default).
+   On Android the same moments give a short vibration (navigator.vibrate; iPhones have none for the web). */
+'use strict';
+const SFX_NAMES = ['tap', 'step', 'said', 'done', 'week', 'keepsake', 'ready'];
+const SFX_BUZZ = { tap: 6, step: 8, said: [10, 60, 14], done: [14, 70, 14], week: [14, 60, 14, 60, 24], keepsake: [8, 50, 8], ready: [18, 80, 18] };
+const sfx = { ctx: null, gain: null, buf: {}, fmt: '', asked: false, src: null, touched: false, last: '', lastAt: 0, played: [] };
+const sfxOn = () => !!user && !(user.set && user.set.sfx === 0);
+// The lesson voice is playing (a file or the phone's voice), or about to.
+const voiceBusy = () => !!audio.now || !!(audioFiles.el && !audioFiles.el.paused && !audioFiles.el.ended) || !!(synth && (synth.speaking || synth.pending));
+/* The files: WebM/Opus where it decodes, MP3 on Apple's WebKit (as the lesson audio, js/app/audio.js). Fetched once,
+   after the first tap, a few kilobytes each. */
+function sfxLoad() {
+  if (sfx.asked || !sfx.ctx) return;
+  sfx.asked = true;
+  const probe = document.createElement('audio'), ua = navigator.userAgent || '';
+  const apple = IOS || (/Safari\//.test(ua) && !/Chrom(e|ium)|Android/.test(ua));
+  sfx.fmt = !apple && probe.canPlayType && probe.canPlayType('audio/webm; codecs="opus"') ? 'webm' : 'mp3';
+  for (const n of SFX_NAMES) {
+    fetch(`assets/sounds/${n}.${sfx.fmt}`, { credentials: 'omit' }).then(r => (r.ok ? r.arrayBuffer() : null))
+      .then(b => b && new Promise((ok, no) => { const p = sfx.ctx.decodeAudioData(b, ok, no); if (p && p.catch) p.catch(no); }))
+      .then(buf => { if (buf) sfx.buf[n] = buf; }).catch(() => {});
+  }
+}
+// The first tap of a visit: Web Audio may start only now (every browser's rule for sound before a gesture).
+function sfxWake() {
+  sfx.touched = true;
+  if (IN_APP || !sfxOn()) return;
+  try {
+    if (!sfx.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { sfx.none = true; return; }
+      sfx.ctx = new AC();
+      sfx.gain = sfx.ctx.createGain();
+      sfx.gain.connect(sfx.ctx.destination);
+    }
+    if (sfx.ctx.state !== 'running') sfx.ctx.resume().catch(() => {});
+    sfxLoad();
+  } catch (e) { sfx.ctx = null; }
+}
+// Created at the first touch and resumed at the end of it as well: iPhones count only the end of a tap as the gesture.
+['pointerdown', 'pointerup', 'touchend', 'keydown', 'click'].forEach(t => document.addEventListener(t, sfxWake, { capture: true, passive: true }));
+// A phrase is about to be said: a cue still sounding fades out in a few hundredths of a second.
+function sfxHush() {
+  const s = sfx.src;
+  if (!s || !sfx.ctx) return;
+  sfx.src = null;
+  try { const t = sfx.ctx.currentTime; s.g.gain.cancelScheduledValues(t); s.g.gain.setValueAtTime(s.g.gain.value, t); s.g.gain.linearRampToValueAtTime(0, t + 0.06); s.node.stop(t + 0.07); } catch (e) {}
+}
+/* Plays a cue now, or decides not to. Returns why it did not ('' when it played), for the tests (window.YESfx). */
+function sfxPlay(name, opts) {
+  const why = sfxWhyNot(name, opts);
+  sfx.played.push({ name, why });
+  if (sfx.played.length > 30) sfx.played.shift();
+  if (why && why !== 'in-app' && why !== 'no-audio') return why;
+  sfx.last = name; sfx.lastAt = Date.now();
+  sfxBuzz(name);   // the vibration goes with the sound, or stands in for it where this browser plays none
+  if (why) return why;
+  try {
+    const node = sfx.ctx.createBufferSource(), g = sfx.ctx.createGain();
+    node.buffer = sfx.buf[name];
+    node.connect(g); g.connect(sfx.gain);
+    const at = sfx.ctx.currentTime + ((opts && opts.delay) || 0);
+    node.start(at);
+    const me = sfx.src = { node, g };
+    node.onended = () => { if (sfx.src === me) sfx.src = null; };
+  } catch (e) { return 'error'; }
+  return '';
+}
+function sfxWhyNot(name) {
+  if (!sfxOn()) return 'off';
+  if (voiceBusy()) return 'voice';
+  if (sfx.last === name && Date.now() - sfx.lastAt < 250) return 'repeat';   // a double tap is one sound
+  if (IN_APP) return 'in-app';
+  if (sfx.none) return 'no-audio';
+  if (!sfx.touched || !sfx.ctx || sfx.ctx.state !== 'running') return 'no-gesture';
+  if (!sfx.buf[name]) return 'not-loaded';
+  return '';
+}
+// A short vibration on Android, only after a tap (Chrome refuses it before one and says so in the console).
+function sfxBuzz(name) {
+  try {
+    const act = navigator.userActivation;
+    if (!navigator.vibrate || IOS || !sfx.touched || (act && !act.hasBeenActive)) return;
+    navigator.vibrate(SFX_BUZZ[name] || 0);
+  } catch (e) {}
+}
+/* ---------- When ----------
+   Taps: a choice that stays chosen (the toggles of render.js), a step forward, a phrase said ("Ya la dije").
+   Answers to a practice question make no sound: right or wrong, the page never grades. */
+const SFX_STEP = new Set(['next', 'cnext', 'obNext', 'askDone']);
+document.addEventListener('click', e => {
+  const el = e.target.closest && e.target.closest('[data-a]');
+  if (!el || el.disabled || !$('view') || !$('view').contains(el)) return;
+  const a = el.dataset.a;
+  if (el.id === 'said' && a === 'next') sfxPlay('said');
+  else if (SFX_STEP.has(a)) sfxPlay('step');
+  else if (a === 'setSfx') return;   // the toggle itself plays its own (A.setSfx)
+  else if (TOGGLES.has(a) && !el.classList.contains('sel')) sfxPlay('tap');
+  else if (a === 'cAnimal' || a === 'animalSet' || (a === 'memOpen' && ui.mem !== el.dataset.v)) sfxPlay('keepsake');
+}, true);
+/* Screens that arrive: a class just finished (a week, when it is a review with its result), a phrase the
+   microphone heard, the classes of the learner's own topic ready. Each once, when it appears. */
+const sfxSeen = { done: false, heard: false };
+afterRender.push(() => {
+  const v = $('view'), done = ui.view === 'class' && ui.fresh && !!v.querySelector('#cdone'), heard = ui.view === 'lesson' && !!v.querySelector('#heardBox');
+  if (done && !sfxSeen.done) {
+    const week = !!v.querySelector('#cpResult');
+    sfxPlay(week ? 'week' : 'done');
+    if (week && v.querySelector('#cpResult .keepsake button, #cpResult .keepsake a')) setTimeout(() => { if (ui.view === 'class') sfxPlay('keepsake'); }, 1500);
+  }
+  if (heard && !sfxSeen.heard) sfxPlay('said');
+  sfxSeen.done = done; sfxSeen.heard = heard;
+  const gen = v.querySelector('#genCard'), key = 'ye-sfx-ready';
+  if (gen && user && user.gen && user.gen.topic && readLocal(key) !== user.gen.topic && /Nuevo/.test(gen.textContent)) {
+    const why = sfxPlay('ready');
+    if (!why || why === 'in-app' || why === 'no-audio' || why === 'off') writeLocal(key, user.gen.topic);   // else (no tap yet, voice playing) a later screen tries again
+  }
+});
+// "Sonidos" under "Sobre mí": on plays a tap at once, so the learner hears what they turned on.
+A.setSfx = el => {
+  user.set.sfx = el.dataset.v === '1' ? 1 : 0; save(); render(true);
+  if (user.set.sfx) { sfxWake(); setTimeout(() => sfxPlay('tap'), 120); } else sfxHush();
+};
+const sfxRow = () => `<p><b>Sonidos</b> <span class="small soft">(efectos suaves y vibración, nunca encima de la voz)</span></p>${pick('setSfx', [[1, 'Sí'], [0, 'No']], user.set.sfx === 0 ? 0 : 1)}`;
+window.YESfx = { play: sfxPlay, whyNot: sfxWhyNot, played: sfx.played, names: SFX_NAMES, state: sfx };

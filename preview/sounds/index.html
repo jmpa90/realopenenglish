@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ya Entendí · sonidos</title><meta name="robots" content="noindex, nofollow"><style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:1.125rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#FFFCF8;color:#1F2D5C}
+.wrap{max-width:44rem;margin:0 auto;padding:1.25rem 1rem 4rem}
+h1{font-size:1.75rem;line-height:1.2;margin:.25rem 0 .75rem}
+p{margin:.5rem 0}.soft{color:#555A63}.small{font-size:1rem}
+ul{list-style:none;padding:0;margin:1.25rem 0}
+li{display:flex;gap:1rem;align-items:center;background:#fff;border:2px solid #E8E2D9;border-radius:1rem;padding:.875rem 1rem;margin:.75rem 0}
+li div{flex:1}li b{display:block}
+button{flex:none;min-width:3.25rem;min-height:3.25rem;border-radius:999px;border:2px solid #1F2D5C;background:#FFC53D;color:#1F2D5C;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #1F2D5C}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #1F2D5C}
+button:focus-visible{outline:3px solid #3E63DD;outline-offset:3px}
+.all{padding:0 1.25rem}
+</style></head><body><div class="wrap">
+<h1>Los sonidos de la página</h1>
+<p>Siete sonidos cortos, hechos por nosotros desde cero (sin grabaciones ni bancos de sonido). Suenan más bajo que la voz de las clases, nunca encima de ella, y se apagan en «Sobre mí» → «Sonidos». En Android, los mismos momentos vibran un poquito.</p>
+<p class="soft small">Toca cada botón para escucharlo. Esta página no está enlazada desde el sitio.</p>
+<ul id="list"></ul>
+<p><button class="all" id="all">Escuchar todos seguidos</button></p>
+<p class="soft small">No hay sonido para una respuesta equivocada: la página nunca pone nota.</p>
+</div>
+<script>
+'use strict';
+const SOUNDS = [
+  ['tap', 'Elegir algo', 'Al tocar una opción que queda elegida (un tema, una velocidad, algo sobre ti).'],
+  ['step', 'Seguir', 'Al tocar «Continuar» para pasar al siguiente paso de la clase.'],
+  ['said', 'La dijiste', 'Al tocar «Ya la dije», o cuando el micrófono escucha tu frase.'],
+  ['done', 'Clase terminada', 'Al llegar a «¡Clase terminada!» (cerca de un segundo).'],
+  ['week', 'Semana terminada', 'Al terminar «Tu minuto», el repaso de la semana: un poco más de celebración.'],
+  ['keepsake', 'Un recuerdo de tu animal', 'Cuando tu animal guarda un recuerdo, lo eliges o abres uno de sus recuerdos.'],
+  ['ready', 'Tus clases están listas', 'Cuando las clases de un tema que pediste ya están listas en «Hoy».']
+];
+const probe = document.createElement('audio'), ua = navigator.userAgent || '';
+const apple = /\b(iPhone|iPad|iPod)\b/.test(ua) || (/Safari\//.test(ua) && !/Chrom(e|ium)|Android/.test(ua));
+const ext = !apple && probe.canPlayType && probe.canPlayType('audio/webm; codecs="opus"') ? 'webm' : 'mp3';
+const el = new Audio();
+const play = n => { el.pause(); el.src = `../../assets/sounds/${n}.${ext}`; el.play().catch(() => {}); };
+document.getElementById('list').innerHTML = SOUNDS.map(([n, t, d]) =>
+  `<li><button data-n="${n}" aria-label="Escuchar: ${t}">▶</button><div><b>${t}</b><span class="soft small">${d}</span></div></li>`).join('');
+document.addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) play(b.dataset.n); });
+document.getElementById('all').addEventListener('click', () => {
+  let i = 0;
+  const next = () => { if (i >= SOUNDS.length) { el.onended = null; return; } const n = SOUNDS[i++][0]; el.onended = () => setTimeout(next, 700); play(n); };
+  next();
+});
+</script>
+</body></html>
