@@ -12,9 +12,10 @@ Counts: **46 found, 38 fixed, 8 for the owner or the coordinator.** 27 lesson fi
 The `loved` wording (an animal the learner loves and does not own) must never assume that the animal is alive or
 near, in any unit. The writer kept that from unit 4 on. Units 1 and 2 did not: `docs/review-applied.md` (section 5,
 "Not solved") already said that sessions 5 and 7 told the animal's age, where it sleeps and how it is, in the
-present. And from unit 4 on, a variant that does not name a field inherits it from the owner's lesson: six tips
-still said «tu mascota», one put the pet «al lado» in a video call, and a shelter lesson played a dialogue about a
-sick pet at the vet. All of that is fixed below (rows 1 to 13). What a `loved` learner now says about the animal by
+present. And a variant that does not name a field inherits it from the owner's lesson: eleven inherited tips
+still spoke of «tu mascota» or of the vet (7 to 11, 23, 25, 31, 35, 41, 47), one of them with the pet «al lado» in a
+video call, and the shelter lesson played a dialogue about a sick pet at the vet. All of that is fixed below (rows 1
+to 13). What a `loved` learner now says about the animal by
 name is either past (*I met…, I was with… one day, …came to me … ago*), about a photo, or about what the animal is
 to them (*is important to me, is so special to me, has a special place in my heart, is part of my story*).
 
