@@ -255,9 +255,9 @@
   "dialogue": [
     {
       "id": "q1",
-      "en": "What is {mate} like?",
-      "es": "¿Cómo es {mate}?",
-      "say": "uat is {mate} laik",
+      "en": "What about {mate}?",
+      "es": "¿Y {mate}?",
+      "say": "uat a-BAUT {mate}",
       "answer": "p1",
       "keywords": [
         "has",

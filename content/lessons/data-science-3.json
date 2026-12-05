@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Lo que quiero y lo que puedo",
-  "goal_es": "Vas a poder decir qué quieres aprender y qué puedes explicar, y preguntarle a otra persona a qué se dedica y qué herramientas usa.",
+  "goal_es": "Vas a poder decir qué quieres aprender, qué puedes explicar y que no siempre puedes explicarlo en inglés, y preguntarle a otra persona a qué se dedica.",
   "slots": [
     {"id": "skill", "name_of": "brand", "type": "choice", "ask_es": "¿Qué quieres aprender?", "other": true, "options": [
       {"en": "Python", "es": "Python", "say": "PAI-zan"},
@@ -29,16 +29,16 @@
   "phrases": [
     {"id": "p1", "en": "I want to learn {skill}.", "es": "Quiero aprender {skill}.", "say": "ai uant tu lern {skill}"},
     {"id": "p2", "en": "I can explain {what}.", "es": "Puedo explicar {what}.", "say": "ai kan ik-SPLEIN {what}"},
-    {"id": "p3", "en": "I can't always explain my work.", "es": "No siempre puedo explicar mi trabajo.", "say": "ai kant OL-ueis ik-SPLEIN mai uerk"},
+    {"id": "p3", "en": "I can't always explain {what} in English.", "es": "No siempre puedo explicar {what} en inglés.", "say": "ai kant OL-ueis ik-SPLEIN {what} in IN-glish"},
     {"id": "p4", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du"},
     {"id": "p5", "en": "What tools do you use?", "es": "¿Qué herramientas usas?", "say": "uat tuls du iu ius"}
   ],
   "words": [
     {"en": "I want to", "es": "quiero", "say": "ai uant tu", "note_es": "Después va la acción: I want to learn."},
     {"en": "learn", "es": "aprender", "say": "lern"},
-    {"en": "I can", "es": "puedo", "say": "ai kan", "note_es": "Después va la acción directa, sin «to»: I can explain."},
-    {"en": "explain", "es": "explicar", "say": "ik-SPLEIN"},
+    {"en": "I can explain", "es": "puedo explicar", "say": "ai kan ik-SPLEIN", "note_es": "Después de can la acción va directa, sin «to»: I can explain."},
     {"en": "I can't always", "es": "no siempre puedo", "say": "ai kant OL-ueis", "note_es": "I can't es «no puedo». Always es «siempre»."},
+    {"en": "in English", "es": "en inglés", "say": "in IN-glish"},
     {"en": "What do you", "es": "¿qué…? (pregunta para ti)", "say": "uat du iu", "note_es": "What es «qué». Do you avisa que es una pregunta para ti."},
     {"en": "tools", "es": "herramientas", "say": "tuls"}
   ],
@@ -63,12 +63,12 @@
     {"type": "order_words", "phrase": "p3"},
     {"type": "choose_phrase", "phrase": "p4"},
     {"type": "order_words", "phrase": "p5"},
-    {"type": "fill_gap", "phrase": "p1", "gap": "want", "options": ["want", "explain", "work"]}
+    {"type": "fill_gap", "phrase": "p1", "gap": "want", "options": ["want", "explain", "can"]}
   ],
   "dialogue": [
     {"id": "q1", "en": "What do you want to learn?", "es": "¿Qué quieres aprender?", "say": "uat du iu uant tu lern", "answer": "p1", "keywords": ["want", "learn"]},
     {"id": "q2", "en": "What can you explain?", "es": "¿Qué puedes explicar?", "say": "uat kan iu ik-SPLEIN", "answer": "p2", "keywords": ["can", "explain"]},
-    {"id": "q3", "en": "Can you always explain your work?", "es": "¿Siempre puedes explicar tu trabajo?", "say": "kan iu OL-ueis ik-SPLEIN ior uerk", "answer": "p3", "keywords": ["can't", "always"]}
+    {"id": "q3", "en": "Can you explain it in English?", "es": "¿Lo puedes explicar en inglés?", "say": "kan iu ik-SPLEIN it in IN-glish", "answer": "p3", "keywords": ["can't", "always"]}
   ],
   "review": [
     {"lesson": "data-science-2", "phrase": "p3"},
