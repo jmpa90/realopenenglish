@@ -136,7 +136,7 @@
       "broad": ["mineria", "minero*", "mina", "prevencion de riesgos", "prevencionista*", "topograf*", "arquitect*", "guardia*", "seguridad"]
     },
     {
-      "id": "driving", "kind": "job", "name_es": "Transporte y reparto", "emoji": "🚚", "sessions": 3,
+      "id": "driving", "kind": "job", "name_es": "Transporte y reparto", "emoji": "🚚", "sessions": 12,
       "search_en": ["truck driver day in the life", "driving in the USA"],
       "keywords": ["chofer*", "conductor*", "camion*", "uber", "didi", "cabify", "taxi*", "colectiv*", "micro", "micros", "bus", "buses", "transporte*", "transportista*", "repart*", "delivery", "rappi", "pedidosya", "pedidos ya", "uber eats", "despacho*", "flete", "fletes", "mudanza*", "furgon*", "ruta*", "licencia profesional", "grua*", "encomienda*", "courier", "mensajer*", "motoboy"]
     },
