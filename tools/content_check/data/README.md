@@ -1,7 +1,8 @@
 # Data the validator reads
 
 Third-party data, used only by the content validator (`tools/content_check/`). None of it is served to the
-page, and the lesson generator's worker does not pack it. `build.py` rebuilds every file here from its source,
+page. The lesson generator's worker packs the two data files with their licence and terms
+(`tools/build_worker.py`, `REPO_DATA`), so the same rules run on generated lessons. `build.py` rebuilds every file here from its source,
 pinned by commit and checked by SHA-256; nothing else needs the network.
 
 | File | What | Source | Licence |

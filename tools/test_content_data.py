@@ -7,9 +7,11 @@ Run: python3 -m unittest tools/test_content_data.py   (from the repository root)
 import io
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from contextlib import redirect_stdout
 from pathlib import Path
 
@@ -177,6 +179,44 @@ class WordLevel(unittest.TestCase):
         with redirect_stdout(out):
             self.assertEqual(main([]), 0)
         self.assertRegex(out.getvalue(), r"new words: \d{3,} with a CEFR-J level, \d+ above their unit's, \d+ allowed with a reason, \d+ not in the list")
+
+
+class PackedWorker(unittest.TestCase):
+    """The lesson generator's Lambda package (tools/build_worker.py) carries the data, so both rules run there."""
+
+    def test_the_packed_validator_runs_both_data_rules(self):
+        import build_worker
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            with zipfile.ZipFile(tmp / "repo.zip", "w", zipfile.ZIP_DEFLATED) as z:
+                build_worker.write_repo(z)
+            size = (tmp / "repo.zip").stat().st_size
+            with zipfile.ZipFile(tmp / "repo.zip") as z:
+                names = set(z.namelist())
+                z.extractall(tmp)
+            data = "repo/tools/content_check/data/"
+            for f in ("cmudict-subset.txt.gz", "LICENSE-cmudict.txt", "cefrj-wordlist.tsv", "TERMS-cefrj.txt"):
+                self.assertIn(data + f, names)      # the data never travels without its licence or terms
+            self.assertLess(size, 900_000, "the repo/ part of the worker stays small")
+            # as the worker loads it (backend/generator/checks.py with ROE_REPO), from the unpacked package only
+            code = ("import sys, json; sys.path.insert(0, %r); import checks; vc = checks.validator(); "
+                    "from content_check import pronounce; from content_check.lesson import level; "
+                    "print(json.dumps([str(checks.REPO), pronounce.__file__, len(pronounce.cmudict()), len(level.levels())]))"
+                    % str(ROOT / "backend" / "generator"))
+            out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=tmp,
+                                 env={"ROE_REPO": str(tmp / "repo"), "PATH": "/usr/bin:/bin"})
+            self.assertEqual(out.returncode, 0, out.stderr)
+            repo, module, words, levels = json.loads(out.stdout)
+            self.assertEqual(repo, str(tmp / "repo"))
+            self.assertTrue(module.startswith(str(tmp / "repo")), module)
+            self.assertGreater(words, 15000)
+            self.assertGreater(levels, 6500)
+            run = subprocess.run([sys.executable, str(tmp / "repo/tools/validate_content.py")], capture_output=True, text=True, cwd=tmp)
+            self.assertEqual(run.returncode, 0, run.stderr[-500:])
+            self.assertRegex(run.stdout, r"respellings: \d{4} checked against CMUdict")
+            self.assertRegex(run.stdout, r"new words: \d{3,} with a CEFR-J level")
+        finally:
+            shutil.rmtree(tmp)
 
 
 if __name__ == "__main__":

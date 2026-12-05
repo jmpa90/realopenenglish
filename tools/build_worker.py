@@ -6,8 +6,9 @@
 The zip holds, at its root, the worker modules (backend/generator/*.py without the tests) and backend/interest.py,
 the anthropic SDK installed for the Lambda runtime (python3.13, x86_64) from backend/generator/requirements.txt
 with --require-hashes, and under repo/ the files the worker reads: the real content validator (validate_content.py
-and its package tools/content_check/), the content it checks against and the three content documents its prompt
-quotes. The function sets ROE_REPO=/var/task/repo.
+and its package tools/content_check/ with the data its rules read: the CMUdict subset and the CEFR-J word list,
+each with its licence or terms, about 160 KB), the content it checks against and the three content documents its
+prompt quotes. The function sets ROE_REPO=/var/task/repo.
 """
 import shutil
 import subprocess
@@ -21,6 +22,30 @@ GEN = ROOT / "backend" / "generator"
 REPO_FILES = ["tools/validate_content.py", "content/catalogue.json", "content/interests.json", "content/handoff.json",
               "content/say-lexicon.json", "docs/content-spec.md", "docs/content-plan.md", "docs/content-authoring.md"]
 REPO_DIRS = [("content/lexicon", "*.json"), ("content/lessons", "*.json")]
+# What the validator's data rules read (tools/content_check/data/README.md), never without its licence or terms.
+DATA = "tools/content_check/data/"
+REPO_DATA = [DATA + "cmudict-subset.txt.gz", DATA + "LICENSE-cmudict.txt", DATA + "cefrj-wordlist.tsv",
+             DATA + "TERMS-cefrj.txt", DATA + "README.md"]
+
+
+def write_repo(z):
+    """Writes the repo/ part of the package into an open zip; returns how many files."""
+    count = 0
+    for rel in REPO_FILES:
+        z.write(ROOT / rel, "repo/" + rel)
+        count += 1
+    for f in sorted((ROOT / "tools" / "content_check").rglob("*.py")):  # the validator's rules (a package)
+        z.write(f, "repo/" + f.relative_to(ROOT).as_posix())
+        count += 1
+    for rel in REPO_DATA:
+        # the dictionary is already compressed: stored as it is
+        z.write(ROOT / rel, "repo/" + rel, zipfile.ZIP_STORED if rel.endswith(".gz") else zipfile.ZIP_DEFLATED)
+        count += 1
+    for rel, pattern in REPO_DIRS:
+        for f in sorted((ROOT / rel).glob(pattern)):
+            z.write(f, f"repo/{rel}/{f.name}")
+            count += 1
+    return count
 
 
 def build(out):
@@ -42,16 +67,7 @@ def build(out):
                     z.write(f, f.name)
                     count += 1
             z.write(ROOT / "backend" / "interest.py", "interest.py")
-            for rel in REPO_FILES:
-                z.write(ROOT / rel, "repo/" + rel)
-            for f in sorted((ROOT / "tools" / "content_check").rglob("*.py")):  # the validator's rules (a package)
-                z.write(f, "repo/" + f.relative_to(ROOT).as_posix())
-                count += 1
-            for rel, pattern in REPO_DIRS:
-                for f in sorted((ROOT / rel).glob(pattern)):
-                    z.write(f, f"repo/{rel}/{f.name}")
-                    count += 1
-            count += 1 + len(REPO_FILES)
+            count += 1 + write_repo(z)
         print(f"{out}: {count} files, {Path(out).stat().st_size // 1024} KB")
     finally:
         shutil.rmtree(work, ignore_errors=True)

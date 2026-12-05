@@ -3,8 +3,8 @@ vowel. Warnings only: the dictionary knows American pronunciation, not what a Sp
 spelling, so a flag is a question for the author, not a verdict.
 
 The data is data/cmudict-subset.txt.gz: the entries of the CMU Pronouncing Dictionary for the words this course
-can meet (data/README.md: source, licence, how it is rebuilt). Without the file the check is silent (the lesson
-generator's worker packs only the rules)."""
+can meet (data/README.md: source, licence, how it is rebuilt). Without the file the check is silent; the lesson
+generator's worker packs it with its licence (tools/build_worker.py)."""
 import gzip
 import re
 from pathlib import Path

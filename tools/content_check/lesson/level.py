@@ -6,7 +6,7 @@ may sit one level above its unit's target, because a learner's own interest brin
 units 1 to 8, up to B1 in units 9 to 12. A word the list puts higher is a warning in units 1 to 3 (written
 before this rule) and an error from unit 4 on, unless the author recorded it with a reason under "above_level" in a
 file of content/lexicon/. Words the list does not have (names, the vocabulary of a trade) are counted, not judged.
-Without the data file the rule is silent (the lesson generator's worker packs only the rules)."""
+Without the data file the rule is silent; the lesson generator's worker packs it with its terms."""
 import json
 import re
 from pathlib import Path
