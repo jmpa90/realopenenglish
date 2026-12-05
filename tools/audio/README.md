@@ -39,3 +39,10 @@ voice, the speeds and the encoder settings. Changing any of them needs a new `ve
     node tools/audio/sentences.js > all.json
     python3 tools/audio/plan.py plan --sentences all.json --site https://d1r7cqnu0knji5.cloudfront.net --out work
     python3 tools/audio/render.py --sentences work/todo.json --out work/out --model-dir model --limit 5
+
+## When runs happen
+
+The workflow runs on every push to main that touches content or the audio tools, every six hours (to pick up
+topics written by the lesson generator), and by hand from the Actions tab. A run whose publish job never ran
+(for example, one stopped by a billing block) leaves its part files in the bucket; the next run adopts them, so
+nothing is rendered twice.
