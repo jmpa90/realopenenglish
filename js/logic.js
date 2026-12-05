@@ -45,8 +45,7 @@
   const RESERVED = {
     pron: { he: { en: "he's", es: 'él', say: 'jiis' }, she: { en: "she's", es: 'ella', say: 'shiis' } },
     poss: { he: { en: 'his', es: 'su', say: 'jis' }, she: { en: 'her', es: 'su', say: 'jer' } },
-    he: { he: { en: 'he', es: 'él', say: 'ji' }, she: { en: 'she', es: 'ella', say: 'shi' } }   // from week 5: He / She as a subject
-  };
+    he: { he: { en: 'he', es: 'él', say: 'ji' }, she: { en: 'she', es: 'ella', say: 'shi' } } };   // {he}: from week 5
   const RESERVED_WORDS = { "he's": 'he', "she's": 'she', his: 'he', her: 'she', he: 'he', she: 'she' };
   const usesPerson = lesson => /\{(pron|poss|he)\}/.test(JSON.stringify([lesson.phrases || [], lesson.dialogue || []]));
   // The answer to "¿Él o ella?" is kept with the slot that names the person, so later lessons reuse it.
@@ -201,6 +200,9 @@
     if ((g === 'he' || g === 'she') && usesPerson(lesson)) {   // only a lesson about that person resolves "o/a"
       V.g = g;
       for (const k of Object.keys(RESERVED)) put(k, RESERVED[k][g].en, RESERVED[k][g].es, RESERVED[k][g].say);
+    } else if (usesPerson(lesson)) {   // gender not known: {he} is the person's name, never a guessed He or She
+      const s = (lesson.slots || []).find(x => x.type === 'name'), v = s && tv[s.id] && tv[s.id] !== SKIPPED ? cleanValue(tv[s.id], s.max) : '';
+      if (v) put('he', v, v, v);
     } else if (lesson.agree) {   // "o/a" follows the thing the learner chose ("mi moto": "rápida")
       const s = (lesson.slots || []).find(x => x.id === lesson.agree);
       const o = s && optionOf(s, tv[s.id]);
@@ -467,8 +469,7 @@
      Units 1 and 2 are sessions 1 to 12. From unit 3 a unit has six classes: a lesson in the learner's interest (the
      topic strand), one about their life (the life strand), "Tu repaso" (built by the page), topic, life, and
      "Tu minuto" (the unit's checkpoint, built by the page). The learner sees "Semana N", never a total. */
-  const UNIT_FROM = 13, LAST_UNIT = 12;
-  const UNIT_NAMES = ['Yo en un minuto', 'Mi semana', 'Conversemos de verdad', 'Números y horas', 'Mi gente hace cosas', 'Mi día',
+  const UNIT_FROM = 13, LAST_UNIT = 12, UNIT_NAMES = ['Yo en un minuto', 'Mi semana', 'Conversemos de verdad', 'Números y horas', 'Mi gente hace cosas', 'Mi día',
     'Ahora mismo', 'Pedir y conseguir', 'Lo que pasó', 'Cómo me siento y qué pienso', 'Planes', 'Mi historia'];
   // What a learner can say at the end of each unit from 3 on, said when the unit starts (plan, sections 1 and 3.5).
   const UNIT_GOALS = { 3: 'preguntar de vuelta y pedir que te hablen más lento', 4: 'decir y entender números, edades, horas, días y precios',
@@ -482,8 +483,7 @@
   const soundShown = (lesson, n) => !!(lesson && lesson.sound) && unitOf(n) >= 5;
   const strandOf = n => (n < UNIT_FROM ? '' : (n - UNIT_FROM) % 2 === 0 ? 'topic' : 'life');
   const builtId = (b, u) => b + '-u' + u;
-  // 'vuelta': the review that welcomes a learner back after two weeks away (js/review.js), not a step of the week
-  const BUILT_NAMES = { repaso: 'Tu repaso', minuto: 'Tu minuto', vuelta: 'De vuelta' };
+  const BUILT_NAMES = { repaso: 'Tu repaso', minuto: 'Tu minuto', vuelta: 'De vuelta' };   // vuelta: js/review.js, not a step
   const builtOf = id => { const m = /^(repaso|minuto|vuelta)-u(\d+)$/.exec(String(id)); return m ? { b: m[1], u: +m[2] } : null; };
   // The classes of a unit in order: {n} for a lesson, {b, id} for a built class; k is its place in the week (1 to 6).
   function unitSteps(u) {

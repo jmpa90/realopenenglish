@@ -138,6 +138,19 @@ test('{he}: He or She as a subject, from the same answer as {pron}', () => {
   assert.strictEqual(YE.fillItem(lesson.phrases[2], V, lesson).es, 'Rosa es divertida.');
   const he = YE.valuesFor(lesson, { person: 'Mateo', 'pron:person': 'he' }, { name: 'Ana' });
   assert.strictEqual(YE.fillItem(lesson.phrases[0], he, lesson).en, 'He likes music.');
+  // gender not known (a review, the hand-off, a learner from before): the person's name, never a guessed pronoun
+  const none = YE.valuesFor(lesson, { person: 'Rosa' }, { name: 'Ana' });
+  assert.deepStrictEqual([YE.fillItem(lesson.phrases[0], none, lesson).en, YE.fillItem(lesson.phrases[0], none, lesson).say], ['Rosa likes music.', 'Rosa laiks MIU-sik']);
+  assert.strictEqual(YE.fillItem(lesson.phrases[1], none, lesson).en, 'Does Rosa live near you?');
+  // the lesson as published: daily-life-21 reads He or She, never {he}
+  const real = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'content', 'lessons', 'daily-life-21.json'), 'utf8'));
+  const tv = {}; real.slots.forEach(s => { tv[s.id] = s.type === 'name' ? 'Mateo' : YE.optKey(s.options[0]); });
+  for (const g of ['he', 'she', null]) {
+    if (g) tv[YE.genderKey(real)] = g; else delete tv[YE.genderKey(real)];
+    const V = YE.valuesFor(real, tv, { name: 'Ana' });
+    for (const p of real.phrases) { const f = YE.fillItem(p, V, real); assert.ok(!/\{[a-z]+\}/.test(f.en + f.es + f.say), g + ': ' + JSON.stringify(f)); }
+    assert.ok(YE.fillItem(real.phrases[1], V, real).en.startsWith(g === 'he' ? 'He ' : g === 'she' ? 'She ' : 'Mateo '));
+  }
   // the word list: "He" of a {he} lesson is shown as the learner's person is; elsewhere "he" stays a plain word
   const words = Object.assign({}, lesson, { words: [{ en: 'He', es: 'él', say: 'ji' }] });
   assert.deepStrictEqual(YE.wordsByPhrase(words, 'she').p1.map(w => w.en), ['She']);
