@@ -13,5 +13,6 @@ Everything is served from our own bucket; nothing is loaded from another server.
 | Pictures on the landing | `assets/emoji/*.svg` | Fluent Emoji Flat (`@iconify-json/fluent-emoji-flat` 1.2.6) | MIT (`assets/licences/MIT-Fluent-Emoji.txt`) |
 | Colours | the tokens in `index.html` | Radix Colors 3.0.0 steps (indigo, slate, amber, sky, grass, tomato) | MIT (`assets/licences/MIT-Radix-Colors.txt`) |
 | Animals | `assets/avatars/` | drawn for this site | ours |
+| Sound effects | `assets/sounds/` | synthesised for this site by `tools/sounds/render.py` (no recordings or samples) | ours |
 
 How the pieces were built (subsetting, composing the people): `preview/v3/src/build.js`.
