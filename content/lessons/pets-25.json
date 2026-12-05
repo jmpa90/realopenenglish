@@ -8,506 +8,74 @@
   "title_es": "Mi día con mi mascota",
   "goal_es": "Vas a poder contar qué haces primero en la mañana, cuándo juegas con tu mascota, qué haces una vez a la semana y cuándo duerme.",
   "slots": [
-    {
-      "id": "petname",
-      "name_of": "pet",
-      "type": "name",
-      "ask_es": "¿Cómo se llama tu gato o tu mascota?",
-      "placeholder_es": "Escribe su nombre",
-      "max": 18
-    },
-    {
-      "id": "playtime",
-      "type": "choice",
-      "ask_es": "¿Cuándo juegas con tu mascota, normalmente?",
-      "options": [
-        {
-          "en": "in the morning",
-          "es": "en la mañana",
-          "say": "in de MOR-ning"
-        },
-        {
-          "en": "in the afternoon",
-          "es": "en la tarde",
-          "say": "in de af-ter-NUN"
-        },
-        {
-          "en": "in the evening",
-          "es": "al final de la tarde",
-          "say": "in de IIV-ning"
-        },
-        {
-          "en": "at night",
-          "es": "en la noche",
-          "say": "at nait"
-        },
-        {
-          "en": "after lunch",
-          "es": "después de almuerzo",
-          "say": "AF-ter lanch"
-        },
-        {
-          "en": "on weekends",
-          "es": "los fines de semana",
-          "say": "on UIIK-ends"
-        }
-      ]
-    },
-    {
-      "id": "weekly",
-      "type": "choice",
-      "ask_es": "¿Qué haces una vez a la semana por tu mascota?",
-      "options": [
-        {
-          "en": "change the litter",
-          "es": "cambio la arena",
-          "say": "cheinch de LI-ter"
-        },
-        {
-          "en": "clean the cage",
-          "es": "limpio la jaula",
-          "say": "kliin de keich"
-        },
-        {
-          "en": "buy pet food",
-          "es": "compro su comida",
-          "say": "bai pet fud"
-        },
-        {
-          "en": "clean everything",
-          "es": "limpio todo",
-          "say": "kliin EV-ri-zing"
-        },
-        {
-          "en": "walk my dog",
-          "es": "saco a pasear a mi perro",
-          "say": "uok mai dog"
-        },
-        {
-          "en": "wash the bowls",
-          "es": "lavo sus platos",
-          "say": "uash de bouls"
-        }
-      ]
-    },
-    {
-      "id": "sleeptime",
-      "type": "choice",
-      "ask_es": "¿Cuándo duerme más, normalmente?",
-      "options": [
-        {
-          "en": "in the afternoon",
-          "es": "en la tarde",
-          "say": "in de af-ter-NUN"
-        },
-        {
-          "en": "all morning",
-          "es": "toda la mañana",
-          "say": "ol MOR-ning"
-        },
-        {
-          "en": "after lunch",
-          "es": "después de almuerzo",
-          "say": "AF-ter lanch"
-        },
-        {
-          "en": "at night",
-          "es": "en la noche",
-          "say": "at nait"
-        },
-        {
-          "en": "all day",
-          "es": "todo el día",
-          "say": "ol dei"
-        }
-      ]
-    }
+    {"id": "petname", "name_of": "pet", "type": "name", "ask_es": "¿Cómo se llama tu gato o tu mascota?", "placeholder_es": "Escribe su nombre", "max": 18},
+    {"id": "playtime", "type": "choice", "ask_es": "¿Cuándo juegas con tu mascota, normalmente?", "options": [{"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"}, {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"}, {"en": "in the evening", "es": "al final de la tarde", "say": "in de IIV-ning"}, {"en": "at night", "es": "en la noche", "say": "at nait"}, {"en": "after lunch", "es": "después de almuerzo", "say": "AF-ter lanch"}, {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"}]},
+    {"id": "weekly", "type": "choice", "ask_es": "¿Qué haces una vez a la semana por tu mascota?", "options": [{"en": "change the litter", "es": "cambio la arena", "say": "cheinch de LI-ter"}, {"en": "clean the cage", "es": "limpio la jaula", "say": "kliin de keich"}, {"en": "buy pet food", "es": "compro su comida", "say": "bai pet fud"}, {"en": "clean everything", "es": "limpio todo", "say": "kliin EV-ri-zing"}, {"en": "walk my dog", "es": "saco a pasear a mi perro", "say": "uok mai dog"}, {"en": "wash the bowls", "es": "lavo sus platos", "say": "uash de bouls"}]},
+    {"id": "sleeptime", "type": "choice", "ask_es": "¿Cuándo duerme más, normalmente?", "options": [{"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"}, {"en": "all morning", "es": "toda la mañana", "say": "ol MOR-ning"}, {"en": "after lunch", "es": "después de almuerzo", "say": "AF-ter lanch"}, {"en": "at night", "es": "en la noche", "say": "at nait"}, {"en": "all day", "es": "todo el día", "say": "ol dei"}]}
   ],
   "phrases": [
-    {
-      "id": "p1",
-      "en": "First, I feed {petname}. Then I eat.",
-      "es": "Primero le doy comida a {petname}. Después tomo desayuno.",
-      "say": "ferst ai fiid {petname} den ai iit"
-    },
-    {
-      "id": "p2",
-      "en": "I usually play with my pet {playtime}.",
-      "es": "Normalmente juego con mi mascota {playtime}.",
-      "say": "ai IU-yu-a-li plei uiz mai pet {playtime}"
-    },
-    {
-      "id": "p3",
-      "en": "Once a week, I {weekly}.",
-      "es": "Una vez a la semana, {weekly}.",
-      "say": "uans a uiik ai {weekly}"
-    },
-    {
-      "id": "p4",
-      "en": "When do you feed your pet?",
-      "es": "¿Cuándo le das comida a tu mascota?",
-      "say": "uen du iu fiid ior pet",
-      "reply": {
-        "en": "In the morning and at night.",
-        "es": "En la mañana y en la noche.",
-        "say": "in de MOR-ning and at nait"
-      }
-    },
-    {
-      "id": "p5",
-      "en": "{he} usually sleeps {sleeptime}.",
-      "es": "Normalmente duerme {sleeptime}.",
-      "say": "{he} IU-yu-a-li sliips {sleeptime}"
-    }
+    {"id": "p1", "en": "First, I feed {petname}. Then I eat.", "es": "Primero le doy comida a {petname}. Después tomo desayuno.", "say": "ferst ai fiid {petname} den ai iit"},
+    {"id": "p2", "en": "I usually play with my pet {playtime}.", "es": "Normalmente juego con mi mascota {playtime}.", "say": "ai IU-yu-a-li plei uiz mai pet {playtime}"},
+    {"id": "p3", "en": "Once a week, I {weekly}.", "es": "Una vez a la semana, {weekly}.", "say": "uans a uiik ai {weekly}"},
+    {"id": "p4", "en": "When do you feed your pet?", "es": "¿Cuándo le das comida a tu mascota?", "say": "uen du iu fiid ior pet", "reply": {"en": "In the morning and at night.", "es": "En la mañana y en la noche.", "say": "in de MOR-ning and at nait"}},
+    {"id": "p5", "en": "{he} usually sleeps {sleeptime}.", "es": "Normalmente duerme {sleeptime}.", "say": "{he} IU-yu-a-li sliips {sleeptime}"}
   ],
   "words": [
-    {
-      "en": "First",
-      "es": "primero",
-      "say": "ferst"
-    },
-    {
-      "en": "Then",
-      "es": "después, luego",
-      "say": "den"
-    },
-    {
-      "en": "usually",
-      "es": "normalmente",
-      "say": "IU-yu-a-li"
-    },
-    {
-      "en": "Once a week",
-      "es": "una vez a la semana",
-      "say": "uans a uiik"
-    },
-    {
-      "en": "When",
-      "es": "cuándo",
-      "say": "uen"
-    }
+    {"en": "First", "es": "primero", "say": "ferst"},
+    {"en": "Then", "es": "después, luego", "say": "den"},
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+    {"en": "Once a week", "es": "una vez a la semana", "say": "uans a uiik"},
+    {"en": "When", "es": "cuándo", "say": "uen"}
   ],
-  "tip": {
-    "id": "usually",
-    "title_es": "Usually va antes de la acción",
-    "scene_es": "Cuentas cómo es un día normal con tu mascota.",
-    "phrases": [
-      "p2"
-    ],
-    "focus": [
-      "usually"
-    ],
-    "show": {
-      "kind": "place"
-    },
-    "text_es": "«Usually» es «normalmente». Va justo antes de la acción: I usually play."
-  },
+  "tip": {"id": "usually", "title_es": "Usually va antes de la acción", "scene_es": "Cuentas cómo es un día normal con tu mascota.", "phrases": ["p2"], "focus": ["usually"], "show": {"kind": "place"}, "text_es": "«Usually» es «normalmente». Va justo antes de la acción: I usually play."},
   "hunt": [
-    {
-      "en": "usually",
-      "es": "normalmente",
-      "say": "IU-yu-a-li"
-    },
-    {
-      "en": "once a week",
-      "es": "una vez a la semana",
-      "say": "uans a uiik"
-    },
-    {
-      "en": "good morning",
-      "es": "buenos días",
-      "say": "gud MOR-ning",
-      "heard": true
-    }
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+    {"en": "once a week", "es": "una vez a la semana", "say": "uans a uiik"},
+    {"en": "good morning", "es": "buenos días", "say": "gud MOR-ning", "heard": true}
   ],
   "exercises": [
-    {
-      "type": "choose_meaning",
-      "phrase": "p1"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p2"
-    },
-    {
-      "type": "fill_gap",
-      "phrase": "p3",
-      "gap": "Once",
-      "options": [
-        "Once",
-        "First",
-        "Then"
-      ]
-    },
-    {
-      "type": "choose_phrase",
-      "phrase": "p4"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p5"
-    }
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "Once", "options": ["Once", "First", "Then"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
   ],
   "dialogue": [
-    {
-      "id": "q1",
-      "en": "What do you do first?",
-      "es": "¿Qué haces primero?",
-      "say": "uat du iu du ferst",
-      "answer": "p1",
-      "keywords": [
-        "first"
-      ]
-    },
-    {
-      "id": "q2",
-      "en": "When do you play with {petname}?",
-      "es": "¿Cuándo juegas con {petname}?",
-      "say": "uen du iu plei uiz {petname}",
-      "answer": "p2",
-      "keywords": [
-        "play"
-      ]
-    },
-    {
-      "id": "q3",
-      "en": "What do you do once a week?",
-      "es": "¿Qué haces una vez a la semana?",
-      "say": "uat du iu du uans a uiik",
-      "answer": "p3",
-      "keywords": [
-        "week"
-      ]
-    }
+    {"id": "q1", "en": "What do you do first?", "es": "¿Qué haces primero?", "say": "uat du iu du ferst", "answer": "p1", "keywords": ["first"]},
+    {"id": "q2", "en": "When do you play with {petname}?", "es": "¿Cuándo juegas con {petname}?", "say": "uen du iu plei uiz {petname}", "answer": "p2", "keywords": ["play"]},
+    {"id": "q3", "en": "What do you do once a week?", "es": "¿Qué haces una vez a la semana?", "say": "uat du iu du uans a uiik", "answer": "p3", "keywords": ["week"]}
   ],
   "review": [
-    {
-      "lesson": "pets-2",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "pets-17",
-      "phrase": "p2"
-    }
+    {"lesson": "pets-2", "phrase": "p1"},
+    {"lesson": "pets-17", "phrase": "p2"}
   ],
   "variants": {
     "loved": {
       "title_es": "Mi día y los animales",
       "goal_es": "Vas a poder contar qué haces primero en la mañana, dónde ves gatos, qué haces una vez a la semana y en la tarde.",
       "slots": [
-        {
-          "id": "thenwhat",
-          "type": "choice",
-          "ask_es": "Después de tomar desayuno, ¿qué haces?",
-          "options": [
-            {
-              "en": "go to work",
-              "es": "me voy a trabajar",
-              "say": "gou tu uerk"
-            },
-            {
-              "en": "take a walk",
-              "es": "salgo a caminar",
-              "say": "teik a uok"
-            },
-            {
-              "en": "watch TV",
-              "es": "veo tele",
-              "say": "uach ti-VII"
-            },
-            {
-              "en": "clean the house",
-              "es": "limpio la casa",
-              "say": "kliin de jaus"
-            },
-            {
-              "en": "feed the birds",
-              "es": "les doy comida a los pájaros",
-              "say": "fiid de berds"
-            },
-            {
-              "en": "feed the cats",
-              "es": "les doy comida a los gatos",
-              "say": "fiid de kats"
-            }
-          ]
-        },
-        {
-          "id": "seecats",
-          "type": "choice",
-          "ask_es": "¿Dónde ves gatos?",
-          "options": [
-            {
-              "en": "on my street",
-              "es": "en mi calle",
-              "say": "on mai striit"
-            },
-            {
-              "en": "in the park",
-              "es": "en el parque",
-              "say": "in de park"
-            },
-            {
-              "en": "on TV",
-              "es": "en la tele",
-              "say": "on ti-VII"
-            },
-            {
-              "en": "online",
-              "es": "en internet",
-              "say": "ON-lain"
-            },
-            {
-              "en": "everywhere",
-              "es": "en todas partes",
-              "say": "EV-ri-uer"
-            }
-          ]
-        },
-        {
-          "id": "lweekly",
-          "type": "choice",
-          "ask_es": "¿Qué haces una vez a la semana?",
-          "options": [
-            {
-              "en": "visit my family",
-              "es": "visito a mi familia",
-              "say": "VI-sit mai FA-mi-li"
-            },
-            {
-              "en": "go shopping",
-              "es": "voy de compras",
-              "say": "gou SHA-ping"
-            },
-            {
-              "en": "go to Mass",
-              "es": "voy a misa",
-              "say": "gou tu mas"
-            },
-            {
-              "en": "clean the house",
-              "es": "limpio la casa",
-              "say": "kliin de jaus"
-            },
-            {
-              "en": "watch a movie",
-              "es": "veo una película",
-              "say": "uach a MU-vi"
-            }
-          ]
-        },
-        {
-          "id": "aft",
-          "type": "choice",
-          "ask_es": "¿Qué haces en la tarde, normalmente?",
-          "options": [
-            {
-              "en": "take a nap",
-              "es": "duermo siesta",
-              "say": "teik a nap"
-            },
-            {
-              "en": "go out",
-              "es": "salgo",
-              "say": "gou aut"
-            },
-            {
-              "en": "watch TV",
-              "es": "veo tele",
-              "say": "uach ti-VII"
-            },
-            {
-              "en": "rest",
-              "es": "descanso",
-              "say": "rest"
-            },
-            {
-              "en": "cook",
-              "es": "cocino",
-              "say": "kuk"
-            },
-            {
-              "en": "read",
-              "es": "leo",
-              "say": "riid"
-            }
-          ]
-        }
+        {"id": "thenwhat", "type": "choice", "ask_es": "Después de tomar desayuno, ¿qué haces?", "options": [{"en": "go to work", "es": "me voy a trabajar", "say": "gou tu uerk"}, {"en": "take a walk", "es": "salgo a caminar", "say": "teik a uok"}, {"en": "watch TV", "es": "veo tele", "say": "uach ti-VII"}, {"en": "clean the house", "es": "limpio la casa", "say": "kliin de jaus"}, {"en": "feed the birds", "es": "les doy comida a los pájaros", "say": "fiid de berds"}, {"en": "feed the cats", "es": "les doy comida a los gatos", "say": "fiid de kats"}]},
+        {"id": "seecats", "type": "choice", "ask_es": "¿Dónde ves gatos?", "options": [{"en": "on my street", "es": "en mi calle", "say": "on mai striit"}, {"en": "in the park", "es": "en el parque", "say": "in de park"}, {"en": "on TV", "es": "en la tele", "say": "on ti-VII"}, {"en": "online", "es": "en internet", "say": "ON-lain"}, {"en": "everywhere", "es": "en todas partes", "say": "EV-ri-uer"}]},
+        {"id": "lweekly", "type": "choice", "ask_es": "¿Qué haces una vez a la semana?", "options": [{"en": "visit my family", "es": "visito a mi familia", "say": "VI-sit mai FA-mi-li"}, {"en": "go shopping", "es": "voy de compras", "say": "gou SHA-ping"}, {"en": "go to Mass", "es": "voy a misa", "say": "gou tu mas"}, {"en": "clean the house", "es": "limpio la casa", "say": "kliin de jaus"}, {"en": "watch a movie", "es": "veo una película", "say": "uach a MU-vi"}]},
+        {"id": "aft", "type": "choice", "ask_es": "¿Qué haces en la tarde, normalmente?", "options": [{"en": "take a nap", "es": "duermo siesta", "say": "teik a nap"}, {"en": "go out", "es": "salgo", "say": "gou aut"}, {"en": "watch TV", "es": "veo tele", "say": "uach ti-VII"}, {"en": "rest", "es": "descanso", "say": "rest"}, {"en": "cook", "es": "cocino", "say": "kuk"}, {"en": "read", "es": "leo", "say": "riid"}]}
       ],
       "phrases": [
-        {
-          "id": "p1",
-          "en": "First, I have breakfast. Then I {thenwhat}.",
-          "es": "Primero tomo desayuno. Después {thenwhat}.",
-          "say": "ferst ai jav BREK-fast den ai {thenwhat}"
-        },
-        {
-          "id": "p2",
-          "en": "I usually see cats {seecats}.",
-          "es": "Normalmente veo gatos {seecats}.",
-          "say": "ai IU-yu-a-li sii kats {seecats}"
-        },
-        {
-          "id": "p3",
-          "en": "Once a week, I {lweekly}.",
-          "es": "Una vez a la semana, {lweekly}.",
-          "say": "uans a uiik ai {lweekly}"
-        },
-        {
-          "id": "p5",
-          "en": "In the afternoon, I usually {aft}.",
-          "es": "En la tarde, normalmente {aft}.",
-          "say": "in de af-ter-NUN ai IU-yu-a-li {aft}"
-        }
+        {"id": "p1", "en": "First, I have breakfast. Then I {thenwhat}.", "es": "Primero tomo desayuno. Después {thenwhat}.", "say": "ferst ai jav BREK-fast den ai {thenwhat}"},
+        {"id": "p2", "en": "I usually see cats {seecats}.", "es": "Normalmente veo gatos {seecats}.", "say": "ai IU-yu-a-li sii kats {seecats}"},
+        {"id": "p3", "en": "Once a week, I {lweekly}.", "es": "Una vez a la semana, {lweekly}.", "say": "uans a uiik ai {lweekly}"},
+        {"id": "p5", "en": "In the afternoon, I usually {aft}.", "es": "En la tarde, normalmente {aft}.", "say": "in de af-ter-NUN ai IU-yu-a-li {aft}"}
       ],
       "words": [
-        {
-          "en": "First",
-          "es": "primero",
-          "say": "ferst"
-        },
-        {
-          "en": "Then",
-          "es": "después, luego",
-          "say": "den"
-        },
-        {
-          "en": "breakfast",
-          "es": "desayuno",
-          "say": "BREK-fast"
-        },
-        {
-          "en": "usually",
-          "es": "normalmente",
-          "say": "IU-yu-a-li"
-        },
-        {
-          "en": "Once a week",
-          "es": "una vez a la semana",
-          "say": "uans a uiik"
-        },
-        {
-          "en": "afternoon",
-          "es": "tarde",
-          "say": "af-ter-NUN"
-        },
-        {
-          "en": "When",
-          "es": "cuándo",
-          "say": "uen"
-        }
+        {"en": "First", "es": "primero", "say": "ferst"},
+        {"en": "Then", "es": "después, luego", "say": "den"},
+        {"en": "breakfast", "es": "desayuno", "say": "BREK-fast"},
+        {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+        {"en": "Once a week", "es": "una vez a la semana", "say": "uans a uiik"},
+        {"en": "afternoon", "es": "tarde", "say": "af-ter-NUN"},
+        {"en": "When", "es": "cuándo", "say": "uen"}
       ],
       "dialogue": [
-        {
-          "id": "q2",
-          "en": "Where do you see cats?",
-          "es": "¿Dónde ves gatos?",
-          "say": "uer du iu sii kats",
-          "answer": "p2",
-          "keywords": [
-            "cats"
-          ]
-        }
+        {"id": "q2", "en": "Where do you see cats?", "es": "¿Dónde ves gatos?", "say": "uer du iu sii kats", "answer": "p2", "keywords": ["cats"]}
       ]
     }
   }
