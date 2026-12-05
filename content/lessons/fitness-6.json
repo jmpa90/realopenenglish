@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "fitness-6",
+  "topic": "fitness",
+  "lesson": 6,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Yo y el ejercicio",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 1 a 5 y a presentarte en un minuto.",
+  "review": [
+    {"lesson": "fitness-1", "phrase": "p1"},
+    {"lesson": "fitness-4", "phrase": "p1"},
+    {"lesson": "fitness-3", "phrase": "p1"},
+    {"lesson": "fitness-2", "phrase": "p1"},
+    {"lesson": "fitness-5", "phrase": "p1"},
+    {"lesson": "fitness-3", "phrase": "p2"},
+    {"lesson": "fitness-1", "phrase": "p2"},
+    {"lesson": "fitness-2", "phrase": "p3"},
+    {"lesson": "fitness-4", "phrase": "p2"},
+    {"lesson": "fitness-5", "phrase": "p2"},
+    {"lesson": "fitness-1", "phrase": "p3"},
+    {"lesson": "fitness-4", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"lesson": "fitness-1", "question": "q1"},
+    {"lesson": "fitness-4", "question": "q1"},
+    {"lesson": "fitness-3", "question": "q1"},
+    {"lesson": "fitness-3", "question": "q2"},
+    {"lesson": "fitness-5", "question": "q1"}
+  ]
+}

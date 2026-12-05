@@ -1,0 +1,96 @@
+{
+  "format": 2,
+  "id": "fitness-9",
+  "topic": "fitness",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hice esta semana",
+  "goal_es": "Vas a poder contar qué hiciste la semana pasada, qué viste en la tele, cómo dormiste anoche, a qué hora te acostaste y que aprendiste palabras nuevas.",
+  "slots": [
+    {"id": "did", "type": "choice", "ask_es": "¿Qué hiciste la semana pasada?", "options": [
+      {"en": "walked a lot", "es": "caminé harto", "say": "uokt a lat"},
+      {"en": "went running", "es": "salí a correr", "say": "uent RA-ning"},
+      {"en": "went swimming", "es": "fui a nadar", "say": "uent SUI-ming"},
+      {"en": "rode my bike", "es": "anduve en bicicleta", "say": "roud mai baik"},
+      {"en": "played tennis", "es": "jugué tenis", "say": "pleid TE-nis"},
+      {"en": "played soccer", "es": "jugué fútbol", "say": "pleid SA-ker"},
+      {"en": "danced", "es": "bailé", "say": "danst"},
+      {"en": "rested a lot", "es": "descansé harto", "say": "RES-tid a lat"}
+    ]},
+    {"id": "watched", "type": "choice", "ask_es": "¿Qué viste en la tele esta semana?", "options": [
+      {"en": "a game", "es": "un partido", "say": "a gueim"},
+      {"en": "soccer", "es": "fútbol", "say": "SA-ker"},
+      {"en": "tennis", "es": "tenis", "say": "TE-nis"},
+      {"en": "the news", "es": "las noticias", "say": "de nus"},
+      {"en": "a movie", "es": "una película", "say": "a MU-vi"},
+      {"en": "a series", "es": "una serie", "say": "a SI-ris"}
+    ]},
+    {"id": "slept", "type": "choice", "ask_es": "¿Cómo dormiste anoche?", "options": [
+      {"en": "very well", "es": "muy bien", "say": "VE-ri uel"},
+      {"en": "well", "es": "bien", "say": "uel"},
+      {"en": "a little", "es": "poco", "say": "a LI-tol"},
+      {"en": "badly", "es": "mal", "say": "BAD-li"},
+      {"en": "eight hours", "es": "ocho horas", "say": "eit AU-ers"},
+      {"en": "six hours", "es": "seis horas", "say": "siks AU-ers"}
+    ]},
+    {"id": "bed", "type": "choice", "ask_es": "¿A qué hora te acostaste anoche?", "options": [
+      {"en": "early", "es": "temprano", "say": "ER-li"},
+      {"en": "late", "es": "tarde", "say": "leit"},
+      {"en": "very late", "es": "muy tarde", "say": "VE-ri leit"},
+      {"en": "at ten", "es": "a las diez", "say": "at ten"},
+      {"en": "at eleven", "es": "a las once", "say": "at i-LE-ven"},
+      {"en": "at midnight", "es": "a medianoche", "say": "at MID-nait"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I {did} last week.", "es": "La semana pasada {did}.", "say": "ai {did} last uiik"},
+    {"id": "p2", "en": "I watched {watched} on TV.", "es": "Vi {watched} en la tele.", "say": "ai uacht {watched} on ti-VII"},
+    {"id": "p3", "en": "I slept {slept} last night.", "es": "Anoche dormí {slept}.", "say": "ai slept {slept} last nait"},
+    {"id": "p4", "en": "I went to bed {bed}.", "es": "Me acosté {bed}.", "say": "ai uent tu bed {bed}"},
+    {"id": "p5", "en": "I learned new words last week.", "es": "La semana pasada aprendí palabras nuevas.", "say": "ai lernd nu uerds last uiik"}
+  ],
+  "words": [
+    {"en": "watched", "es": "vi (en la tele o en el celular)", "say": "uacht", "note_es": "Es el pasado de watch."},
+    {"en": "on TV", "es": "en la tele", "say": "on ti-VII"},
+    {"en": "slept", "es": "dormí", "say": "slept", "note_es": "Es el pasado de sleep."},
+    {"en": "last night", "es": "anoche", "say": "last nait"},
+    {"en": "went", "es": "fui", "say": "uent", "note_es": "Es el pasado de go. Went to bed es «me acosté»."},
+    {"en": "bed", "es": "cama", "say": "bed"},
+    {"en": "learned", "es": "aprendí", "say": "lernd", "note_es": "Es el pasado de learn."},
+    {"en": "new words", "es": "palabras nuevas", "say": "nu uerds"}
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Sleep cambia a slept",
+    "scene_es": "Cuentas cómo dormiste anoche.",
+    "phrases": ["p3"],
+    "focus": ["slept"],
+    "show": {"kind": "missing", "options": ["slept", "sleep"]},
+    "text_es": "En pasado, «sleep» cambia a «slept». Se aprende como una palabra nueva.",
+    "why_es": "Muchas acciones solo agregan -ed en pasado: watch, watched. Otras cambian enteras y se aprenden una por una: sleep, slept; go, went."
+  },
+  "hunt": [
+    {"en": "slept", "es": "dormí", "say": "slept"},
+    {"en": "last night", "es": "anoche", "say": "last nait"},
+    {"en": "good job", "es": "buen trabajo", "say": "gud yab", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "watched", "options": ["watched", "slept", "went"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "went", "options": ["went", "learned", "watched"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did you do last week?", "es": "¿Qué hiciste la semana pasada?", "say": "uat did iu du last uiik", "answer": "p1", "keywords": ["last", "week"]},
+    {"id": "q2", "en": "What did you watch on TV?", "es": "¿Qué viste en la tele?", "say": "uat did iu uach on ti-VII", "answer": "p2", "keywords": ["watched"]},
+    {"id": "q3", "en": "Did you sleep well?", "es": "¿Dormiste bien?", "say": "did iu sliip uel", "answer": "p3", "keywords": ["slept"]}
+  ],
+  "review": [
+    {"lesson": "fitness-8", "phrase": "p1"},
+    {"lesson": "fitness-8", "phrase": "p3"},
+    {"lesson": "fitness-7", "phrase": "p2"}
+  ]
+}

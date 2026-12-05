@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "id": "fitness-35",
+  "topic": "fitness",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Perdón, ¿dónde queda?",
+  "goal_es": "Vas a poder preguntar dónde queda un lugar, decir qué te gustaría hacer ahí, pedir un agua, pedir que te hablen más lento y dar las gracias.",
+  "slots": [
+    {"id": "placeq", "type": "choice", "ask_es": "¿Qué lugar buscarías en una ciudad que no conoces?", "options": [
+      {"en": "the park", "es": "el parque", "say": "de park"},
+      {"en": "the pool", "es": "la piscina", "say": "de pul"},
+      {"en": "the gym", "es": "el gimnasio", "say": "de yim"},
+      {"en": "the beach", "es": "la playa", "say": "de biich"},
+      {"en": "the stadium", "es": "el estadio", "say": "de STEI-di-am"},
+      {"en": "the bike path", "es": "la ciclovía", "say": "de baik paz"},
+      {"en": "the bathroom", "es": "el baño", "say": "de BAZ-rum"}
+    ]},
+    {"id": "try", "type": "choice", "ask_es": "¿Qué te gustaría hacer ahí?", "options": [
+      {"en": "walk a little", "es": "caminar un poco", "say": "uok a LI-tol"},
+      {"en": "try a class", "es": "probar una clase", "say": "trai a klas"},
+      {"en": "rent a bike", "es": "arrendar una bicicleta", "say": "rent a baik"},
+      {"en": "use the pool", "es": "usar la piscina", "say": "ius de pul"},
+      {"en": "see the gym", "es": "conocer el gimnasio", "say": "sii de yim"},
+      {"en": "play tennis", "es": "jugar tenis", "say": "plei TE-nis"},
+      {"en": "sit and rest", "es": "sentarme a descansar", "say": "sit and rest"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Excuse me, where is {placeq}?", "es": "Perdón, ¿dónde queda {placeq}?", "say": "ik-SKIUS mi uer is {placeq}", "reply": {"en": "It's near here.", "es": "Queda cerca de aquí.", "say": "its nir jir"}},
+    {"id": "p2", "en": "I'd like to {try}.", "es": "Quisiera {try}.", "say": "aid laik tu {try}"},
+    {"id": "p3", "en": "Just a water, please.", "es": "Solo un agua, por favor.", "say": "yast a UO-ter pliis"},
+    {"id": "p4", "en": "Can you speak slowly, please?", "es": "¿Puedes hablar más lento, por favor?", "say": "kan iu spiik SLOU-li pliis", "reply": {"en": "Sure. Sorry.", "es": "Claro. Perdón.", "say": "shur SA-ri"}},
+    {"id": "p5", "en": "Thanks a lot.", "es": "Muchas gracias.", "say": "zanks a lat"}
+  ],
+  "words": [
+    {"en": "Excuse me", "es": "perdón, disculpa", "say": "ik-SKIUS mi", "note_es": "Para llamar la atención de alguien antes de preguntarle."},
+    {"en": "where", "es": "dónde", "say": "uer"},
+    {"en": "Just", "es": "solo", "say": "yast"},
+    {"en": "water", "es": "agua", "say": "UO-ter"},
+    {"en": "speak", "es": "hablar", "say": "spiik"},
+    {"en": "Thanks", "es": "gracias", "say": "zanks"}
+  ],
+  "tip": {
+    "id": "excuse-me",
+    "title_es": "Para parar a alguien: Excuse me",
+    "scene_es": "En la calle, quieres preguntarle a alguien dónde queda un lugar.",
+    "phrases": ["p1"],
+    "focus": ["Excuse me"],
+    "show": {"kind": "missing", "options": ["Excuse me", "Sorry"]},
+    "text_es": "Antes de preguntarle algo a alguien: «Excuse me». «Sorry» es para pedir perdón.",
+    "why_es": "En español «perdón» sirve para las dos cosas. En inglés son dos: «Excuse me» abre la conversación con alguien que no conoces, y «Sorry» pide perdón o pide que te repitan algo."
+  },
+  "hunt": [
+    {"en": "Excuse me", "es": "perdón, disculpa", "say": "ik-SKIUS mi"},
+    {"en": "water", "es": "agua", "say": "UO-ter"},
+    {"en": "this way", "es": "por aquí", "say": "dis uei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "water", "options": ["water", "where", "speak"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want to do here?", "es": "¿Qué quieres hacer aquí?", "say": "uat du iu uant tu du jir", "answer": "p2", "keywords": ["like"]},
+    {"id": "q2", "en": "What can I get you?", "es": "¿Qué te sirvo?", "say": "uat kan ai guet iu", "answer": "p3", "keywords": ["water", "please"]},
+    {"id": "q3", "en": "Is this OK for you?", "es": "¿Así está bien?", "say": "is dis ou-KEI for iu", "answer": "p5", "keywords": ["thanks"]}
+  ],
+  "listen": {
+    "title_es": "Dos personas en la calle",
+    "lines": [
+      {"who": "a", "en": "Excuse me, where is the pool?", "es": "Perdón, ¿dónde queda la piscina?", "say": "ik-SKIUS mi uer is de pul"},
+      {"who": "b", "en": "It's near the park. Over there.", "es": "Queda cerca del parque. Por allá.", "say": "its nir de park OU-ver der"},
+      {"who": "a", "en": "Thank you. Can I walk there?", "es": "Gracias. ¿Puedo ir caminando?", "say": "zank iu kan ai uok der"},
+      {"who": "b", "en": "Sure. It's very near.", "es": "Claro. Queda muy cerca.", "say": "shur its VE-ri nir"}
+    ],
+    "gloss": [
+      {"en": "over there", "es": "por allá", "say": "OU-ver der"},
+      {"en": "Sure", "es": "claro", "say": "shur"}
+    ],
+    "about_es": ["De dónde queda la piscina", "De una comida", "De su familia"]
+  },
+  "review": [
+    {"lesson": "fitness-33", "phrase": "p1"},
+    {"lesson": "fitness-33", "phrase": "p3"},
+    {"lesson": "fitness-29", "phrase": "p2"}
+  ]
+}

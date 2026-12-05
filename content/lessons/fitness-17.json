@@ -1,0 +1,86 @@
+{
+  "format": 2,
+  "id": "fitness-17",
+  "topic": "fitness",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿A qué hora?",
+  "goal_es": "Vas a poder preguntar a qué hora hace ejercicio alguien, decir a qué hora te gusta a ti, qué día tienes libre y cuánto rato quieres caminar hoy.",
+  "slots": [
+    {"id": "extime", "type": "choice", "ask_es": "¿A qué hora te gusta más hacer ejercicio?", "options": [
+      {"en": "six", "es": "las seis", "say": "siks"},
+      {"en": "seven", "es": "las siete", "say": "SE-ven"},
+      {"en": "eight", "es": "las ocho", "say": "eit"},
+      {"en": "nine", "es": "las nueve", "say": "nain"},
+      {"en": "ten", "es": "las diez", "say": "ten"},
+      {"en": "eleven", "es": "las once", "say": "i-LE-ven"},
+      {"en": "five", "es": "las cinco", "say": "faiv"},
+      {"en": "seven thirty", "es": "las siete y media", "say": "SE-ven ZER-ti"}
+    ]},
+    {"id": "freeday", "type": "choice", "ask_es": "¿Qué día tienes más tiempo libre?", "options": [
+      {"en": "Monday", "es": "lunes", "say": "MAN-dei"},
+      {"en": "Tuesday", "es": "martes", "say": "TUS-dei"},
+      {"en": "Wednesday", "es": "miércoles", "say": "UENS-dei"},
+      {"en": "Thursday", "es": "jueves", "say": "ZERS-dei"},
+      {"en": "Friday", "es": "viernes", "say": "FRAI-dei"},
+      {"en": "Saturday", "es": "sábado", "say": "SA-ter-dei"},
+      {"en": "Sunday", "es": "domingo", "say": "SAN-dei"}
+    ]},
+    {"id": "walkmins", "type": "choice", "ask_es": "Si hoy sales a caminar, ¿cuánto rato te gustaría?", "options": [
+      {"en": "five minutes", "es": "cinco minutos", "say": "faiv MI-nits"},
+      {"en": "ten minutes", "es": "diez minutos", "say": "ten MI-nits"},
+      {"en": "twenty minutes", "es": "veinte minutos", "say": "TUEN-ti MI-nits"},
+      {"en": "thirty minutes", "es": "media hora", "say": "ZER-ti MI-nits"},
+      {"en": "an hour", "es": "una hora", "say": "an AU-er"},
+      {"en": "two hours", "es": "dos horas", "say": "tu AU-ers"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What time do you exercise?", "es": "¿A qué hora haces ejercicio?", "say": "uat taim du iu EK-ser-sais", "reply": {"en": "At seven thirty.", "es": "A las siete y media.", "say": "at SE-ven ZER-ti"}},
+    {"id": "p2", "en": "I like to exercise at {extime}.", "es": "Me gusta hacer ejercicio a {extime}.", "say": "ai laik tu EK-ser-sais at {extime}"},
+    {"id": "p3", "en": "I'm free on {freeday}.", "es": "Tengo tiempo libre el {freeday}.", "say": "aim fri on {freeday}"},
+    {"id": "p4", "en": "How much is the class?", "es": "¿Cuánto cuesta la clase?", "say": "jau mach is de klas", "reply": {"en": "It's five thousand.", "es": "Cuesta cinco mil.", "say": "its faiv ZAU-sand"}},
+    {"id": "p5", "en": "Today I want to walk for {walkmins}.", "es": "Hoy quiero caminar {walkmins}.", "say": "tu-DEI ai uant tu uok for {walkmins}"}
+  ],
+  "words": [
+    {"en": "What time", "es": "a qué hora, qué hora", "say": "uat taim"},
+    {"en": "at", "es": "a (va antes de la hora)", "say": "at", "note_es": "At seven es «a las siete»."},
+    {"en": "free", "es": "libre, con tiempo", "say": "fri"},
+    {"en": "the", "es": "el, la, los, las", "say": "de"},
+    {"en": "Today", "es": "hoy", "say": "tu-DEI"},
+    {"en": "walk", "es": "caminar", "say": "uok"}
+  ],
+  "tip": {
+    "id": "time-at-on",
+    "title_es": "At para la hora, on para el día",
+    "scene_es": "Le cuentas a alguien a qué hora y qué día puedes.",
+    "phrases": ["p2", "p3"],
+    "focus": ["at"],
+    "show": {"kind": "missing", "options": ["at", "on"]},
+    "text_es": "La hora lleva «at»: «at seven». El día lleva «on»: «on Saturday».",
+    "why_es": "En español decimos «a las siete» y «el sábado». En inglés cada uno tiene su palabra: «at» para la hora y «on» para el día: «at seven», «on Saturday»."
+  },
+  "hunt": [
+    {"en": "What time", "es": "a qué hora", "say": "uat taim"},
+    {"en": "walk", "es": "caminar", "say": "uok"},
+    {"en": "ten more minutes", "es": "diez minutos más", "say": "ten mor MI-nits", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "at", "options": ["at", "on", "the"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What time do you like to exercise?", "es": "¿A qué hora te gusta hacer ejercicio?", "say": "uat taim du iu laik tu EK-ser-sais", "answer": "p2", "keywords": ["at"]},
+    {"id": "q2", "en": "When are you free?", "es": "¿Cuándo tienes tiempo libre?", "say": "uen ar iu fri", "answer": "p3", "keywords": ["free", "on"]},
+    {"id": "q3", "en": "What do you want to do today?", "es": "¿Qué quieres hacer hoy?", "say": "uat du iu uant tu du tu-DEI", "answer": "p5", "keywords": ["today", "walk"]}
+  ],
+  "review": [
+    {"lesson": "fitness-7", "phrase": "p1"},
+    {"lesson": "fitness-11", "phrase": "p1"},
+    {"lesson": "fitness-13", "phrase": "p2"}
+  ]
+}

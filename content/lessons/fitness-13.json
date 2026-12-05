@@ -1,0 +1,88 @@
+{
+  "format": 2,
+  "id": "fitness-13",
+  "topic": "fitness",
+  "lesson": 13,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Y a ti te gusta?",
+  "goal_es": "Vas a poder responder que sí te gusta hacer ejercicio, decir cuál es tu deporte favorito, devolver la pregunta y reaccionar a lo que te cuentan.",
+  "slots": [
+    {"id": "activity", "type": "choice", "ask_es": "¿Qué ejercicio o deporte te gusta hacer?", "options": [
+      {"en": "work out", "es": "entrenar", "say": "uerk aut"},
+      {"en": "go running", "es": "salir a correr", "say": "gou RA-ning"},
+      {"en": "go walking", "es": "salir a caminar", "say": "gou UO-king"},
+      {"en": "ride my bike", "es": "andar en bicicleta", "say": "raid mai baik"},
+      {"en": "go swimming", "es": "ir a nadar", "say": "gou SUI-ming"},
+      {"en": "do yoga", "es": "hacer yoga", "say": "du IOU-ga"},
+      {"en": "play tennis", "es": "jugar tenis", "say": "plei TE-nis"},
+      {"en": "go hiking", "es": "hacer trekking", "say": "gou JAI-king"}
+    ]},
+    {"id": "favsport", "type": "choice", "ask_es": "¿Cuál es tu deporte favorito, para hacer o para ver?", "options": [
+      {"en": "soccer", "es": "el fútbol", "say": "SA-ker"},
+      {"en": "tennis", "es": "el tenis", "say": "TE-nis"},
+      {"en": "swimming", "es": "la natación", "say": "SUI-ming"},
+      {"en": "running", "es": "correr", "say": "RA-ning"},
+      {"en": "cycling", "es": "el ciclismo", "say": "SAI-kling"},
+      {"en": "walking", "es": "caminar", "say": "UO-king"},
+      {"en": "yoga", "es": "el yoga", "say": "IOU-ga"},
+      {"en": "dancing", "es": "bailar", "say": "DAN-sing"}
+    ]},
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
+      {"en": "exercise more", "es": "hacer más ejercicio", "say": "EK-ser-sais mor"},
+      {"en": "feel better", "es": "sentirme mejor", "say": "fiil BE-ter"},
+      {"en": "sleep better", "es": "dormir mejor", "say": "sliip BE-ter"},
+      {"en": "have more energy", "es": "tener más energía", "say": "jav mor E-ner-yi"},
+      {"en": "get stronger", "es": "estar más fuerte", "say": "guet STRON-guer"},
+      {"en": "lose weight", "es": "bajar de peso", "say": "lus ueit"},
+      {"en": "learn to swim", "es": "aprender a nadar", "say": "lern tu suim"},
+      {"en": "run a marathon", "es": "correr una maratón", "say": "ran a MA-ra-zan"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Yes, I do. I like to {activity}.", "es": "Sí. Me gusta {activity}.", "say": "ies ai du ai laik tu {activity}"},
+    {"id": "p2", "en": "My favorite sport is {favsport}.", "es": "Mi deporte favorito es {favsport}.", "say": "mai FEI-vrit sport is {favsport}"},
+    {"id": "p3", "en": "And you? Do you like sports?", "es": "¿Y a ti? ¿Te gustan los deportes?", "say": "and iu du iu laik sports", "reply": {"en": "Yes, I do. I really like tennis.", "es": "Sí. Me gusta mucho el tenis.", "say": "ies ai du ai RII-li laik TE-nis"}},
+    {"id": "p4", "en": "Really? That's great.", "es": "¿En serio? Qué bueno.", "say": "RII-li dats greit"},
+    {"id": "p5", "en": "Me too. I want to {goal}.", "es": "Yo también. Quiero {goal}.", "say": "mi tu ai uant tu {goal}"}
+  ],
+  "words": [
+    {"en": "Yes, I do", "es": "sí", "say": "ies ai du", "note_es": "Para decir que sí a una pregunta con Do."},
+    {"en": "And you", "es": "¿y tú?, ¿y a ti?", "say": "and iu"},
+    {"en": "sports", "es": "deportes", "say": "sports"},
+    {"en": "That's great", "es": "qué bueno, buenísimo", "say": "dats greit"},
+    {"en": "Me too", "es": "yo también", "say": "mi tu"}
+  ],
+  "tip": {
+    "id": "short-answers",
+    "title_es": "Para decir que sí, se repite el do",
+    "scene_es": "Te preguntan si te gusta hacer ejercicio.",
+    "phrases": ["p1"],
+    "focus": ["do"],
+    "show": {"kind": "missing", "options": ["do", "like"]},
+    "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».",
+    "why_es": "La pregunta empieza con Do: «Do you like to exercise?». La respuesta corta repite ese do: «Yes, I do». Para decir que no: «No, I don't»."
+  },
+  "hunt": [
+    {"en": "Me too", "es": "yo también", "say": "mi tu"},
+    {"en": "That's great", "es": "qué bueno", "say": "dats greit"},
+    {"en": "what about you", "es": "¿y tú?", "say": "uat a-BAUT iu", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "too", "options": ["too", "really", "great"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you like to exercise?", "es": "¿Te gusta hacer ejercicio?", "say": "du iu laik tu EK-ser-sais", "answer": "p1", "keywords": ["yes", "do"]},
+    {"id": "q2", "en": "What's your favorite sport?", "es": "¿Cuál es tu deporte favorito?", "say": "uats ior FEI-vrit sport", "answer": "p2", "keywords": ["favorite", "sport"]},
+    {"id": "q3", "en": "And you? What do you want?", "es": "¿Y tú? ¿Qué quieres lograr?", "say": "and iu uat du iu uant", "answer": "p5", "keywords": ["want"]}
+  ],
+  "review": [
+    {"lesson": "fitness-1", "phrase": "p1"},
+    {"lesson": "fitness-4", "phrase": "p1"},
+    {"lesson": "fitness-3", "phrase": "p1"}
+  ]
+}
