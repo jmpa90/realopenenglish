@@ -1,0 +1,55 @@
+{
+  "format": 2,
+  "id": "cars-27",
+  "topic": "cars",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cada semana, algo de autos",
+  "goal_es": "Vas a poder contar qué haces todas las semanas y una vez al mes, con qué sueñas a veces, y preguntar cada cuánto alguien ve carreras.",
+  "slots": [
+    {"id": "weekly", "type": "choice", "ask_es": "¿Qué haces todas las semanas?", "options": [{"en": "watch a race", "es": "veo una carrera", "say": "uach a reis"}, {"en": "watch car videos", "es": "veo videos de autos", "say": "uach kar VI-di-ous"}, {"en": "wash my car", "es": "lavo mi auto", "say": "uash mai kar"}, {"en": "read car news", "es": "leo noticias de autos", "say": "riid kar nus"}, {"en": "check car prices", "es": "reviso precios de autos", "say": "chek kar PRAI-sis"}, {"en": "talk about cars", "es": "hablo de autos", "say": "tok a-BAUT kars"}]},
+    {"id": "monthly", "type": "choice", "ask_es": "¿Qué haces una vez al mes, más o menos?", "options": [{"en": "wash my car", "es": "lavo mi auto", "say": "uash mai kar"}, {"en": "check the oil", "es": "reviso el aceite", "say": "chek de oil"}, {"en": "check the tires", "es": "reviso los neumáticos", "say": "chek de TAI-ers"}, {"en": "visit car dealers", "es": "visito automotoras", "say": "VI-sit kar DII-lers"}, {"en": "read car magazines", "es": "leo revistas de autos", "say": "riid kar MA-ga-siins"}, {"en": "watch a race", "es": "veo una carrera", "say": "uach a reis"}]},
+    {"id": "dream", "type": "choice", "ask_es": "¿Qué te gustaría comprar?", "options": [{"en": "a new car", "es": "un auto nuevo", "say": "a nu kar"}, {"en": "a classic car", "es": "un auto clásico", "say": "a KLA-sik kar"}, {"en": "a sports car", "es": "un auto deportivo", "say": "a sports kar"}, {"en": "an electric car", "es": "un auto eléctrico", "say": "an i-LEK-trik kar"}, {"en": "a truck", "es": "una camioneta", "say": "a trak"}, {"en": "a motorcycle", "es": "una moto", "say": "a MOU-ter-sai-kol"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Every week, I {weekly}.", "es": "Todas las semanas {weekly}.", "say": "EV-ri uiik ai {weekly}"},
+    {"id": "p2", "en": "I {monthly} once a month.", "es": "{monthly} una vez al mes.", "say": "ai {monthly} uans a manz"},
+    {"id": "p3", "en": "Sometimes I dream about {dream}.", "es": "A veces sueño con {dream}.", "say": "SAM-taims ai driim a-BAUT {dream}"},
+    {"id": "p4", "en": "How often do you watch races?", "es": "¿Cada cuánto ves carreras?", "say": "jau O-fen du iu uach REI-sis", "reply": {"en": "Every Sunday.", "es": "Todos los domingos.", "say": "EV-ri SAN-dei"}},
+    {"id": "p5", "en": "I look at cars a lot.", "es": "Miro mucho los autos.", "say": "ai luk at kars a lat"}
+  ],
+  "words": [
+    {"en": "Every week", "es": "todas las semanas", "say": "EV-ri uiik"},
+    {"en": "once a month", "es": "una vez al mes", "say": "uans a manz", "note_es": "Aquí «once» no es el número 11: es «una vez»."},
+    {"en": "Sometimes", "es": "a veces", "say": "SAM-taims"},
+    {"en": "dream about", "es": "soñar con", "say": "driim a-BAUT"},
+    {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
+    {"en": "races", "es": "carreras", "say": "REI-sis", "note_es": "Una sola: a race."},
+    {"en": "look at", "es": "mirar", "say": "luk at"}
+  ],
+  "tip": {"id": "once-a-week", "title_es": "Una vez al mes: once a month", "scene_es": "Cuentas qué haces una vez al mes.", "phrases": ["p2"], "focus": ["once a month"], "show": {"kind": "place"}, "text_es": "«Una vez al mes» es «once a month», y va al final de la frase."},
+  "hunt": [
+    {"en": "once a month", "es": "una vez al mes", "say": "uans a manz"},
+    {"en": "Every week", "es": "todas las semanas", "say": "EV-ri uiik"},
+    {"en": "oil change", "es": "cambio de aceite", "say": "oil cheinch", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "dream", "options": ["dream", "look", "week"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do every week?", "es": "¿Qué haces todas las semanas?", "say": "uat du iu du EV-ri uiik", "answer": "p1", "keywords": ["every", "week"]},
+    {"id": "q2", "en": "What do you do once a month?", "es": "¿Qué haces una vez al mes?", "say": "uat du iu du uans a manz", "answer": "p2", "keywords": ["once", "month"]},
+    {"id": "q3", "en": "What do you dream about?", "es": "¿Con qué sueñas?", "say": "uat du iu driim a-BAUT", "answer": "p3", "keywords": ["dream"]}
+  ],
+  "review": [
+    {"lesson": "cars-25", "phrase": "p1"},
+    {"lesson": "cars-25", "phrase": "p2"},
+    {"lesson": "cars-3", "phrase": "p1"}
+  ]
+}
