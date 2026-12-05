@@ -1,8 +1,11 @@
 # Travel: writer notes (5 Dec 2026)
 
 Written by the topic writer: sessions 4 to 12 (units 1 and 2, old rows) and the topic strand of units 4 to 12
-(17, 19, 21 ... 51). Sessions 13 and 15 (week 3) were not in the brief and are not written: a travel learner gets
-`daily-life` there. Self-reviewed three times with `--render travel` (as an older Chilean with no English, as
+(17, 19, 21 ... 51). Sessions 13 and 15 (week 3) were not in the brief; the integrator wrote them afterwards (without
+them the page tells a travel learner that class 13 "is still being written" and sends them to `daily-life`): 13 is
+"Yes, I do", asking back and *Me too*; 15 is *How do you travel?*, *them* (photos kept on the phone or in an album)
+and *Sorry? Slowly, please*. Words they now teach were taken out of later lists (19 *for me*, 33 *please*, 35
+*slowly*, 51 *and*). Self-reviewed three times with `--render travel` (as an older Chilean with no English, as
 an English teacher, as a course designer).
 
 ## The line the topic keeps
@@ -30,8 +33,8 @@ So:
    out" rather than "travelling", with *years ago* as the last option.
 2. **Chilean cities as a name list (`dest`, 19 and 35):** La Serena, Valdivia, Puerto Montt, Santiago, Arica,
    Iquique, Temuco, Antofagasta, with `other: true`. Cities with accents (Valparaíso, Concepción, Pucón, Viña del Mar)
-   cannot be listed: the validator refuses accents in an English option. A learner can still type them.
-   *Recommendation:* accept; or let the validator take accented proper names.
+   were not listed because the validator refused accents in an English option; it now takes them in a proper name
+   (or a Spanish word with en and es identical), so they can be added. The list is unchanged for now.
 3. **`passport` is above the level (B1)** and is recorded in `content/lexicon/u05-travel.json`: the traveller's own
    document.
 4. **Sound:** one, `final` in 21 (*likes, loves*), the meaning-changing *-s*. None in weeks 9 to 12 (optional there).

@@ -41,7 +41,6 @@
     {"en": "Excuse me", "es": "disculpa, perdón", "say": "ik-SKIUS mi"},
     {"en": "gate", "es": "puerta (de embarque)", "say": "gueit"},
     {"en": "window seat", "es": "asiento de ventana", "say": "UIN-dou siit"},
-    {"en": "slowly", "es": "lento, despacio", "say": "SLOU-li"},
     {"en": "Thanks", "es": "gracias", "say": "zanks"}
   ],
   "tip": {
