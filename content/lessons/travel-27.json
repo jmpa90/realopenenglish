@@ -13,7 +13,7 @@
       {"en": "twice a year", "es": "dos veces al año", "say": "tuais a yir"},
       {"en": "every summer", "es": "todos los veranos", "say": "EV-ri SA-mer"},
       {"en": "every month", "es": "todos los meses", "say": "EV-ri manz"},
-      {"en": "on long weekends", "es": "en los fines de semana largos", "say": "on long UIIK-ends"},
+      {"en": "on long weekends", "es": "los fines de semana largos", "say": "on long UIIK-ends"},
       {"en": "very little", "es": "muy poco", "say": "VE-ri LI-tol"}
     ]},
     {"id": "vfreq", "type": "choice", "ask_es": "¿Cada cuánto ves videos de viajes?", "options": [
