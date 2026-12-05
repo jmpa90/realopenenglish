@@ -266,9 +266,10 @@ class ValidatorTest(unittest.TestCase):
     # ----- topics being written, and whole topics -----
     def test_pending_then_complete(self):
         # Every topic is whole now, so the unfinished topics are made here: Formula 1 with sessions 1, 5, 6 and 8,
-        # data-science with session 1 only, and pets with nothing.
-        gone = [f"formula1-{k}.json" for k in (2, 3, 4, 7, 9, 10, 11, 12)] + ["data-science-[2-9].json",
-                                                                             "data-science-1[0-2].json", "pets-*.json"]
+        # data-science with session 1 only, and pets with nothing. A topic being written has nothing after the
+        # sessions it has, so every later session goes too, however far the real topic is written.
+        gone = [f"formula1-{k}.json" for k in (2, 3, 4, 7, 9)] + ["formula1-[1-9]?.json", "data-science-[2-9].json",
+                                                                  "data-science-[1-9]?.json", "pets-*.json"]
         out = self.accepts(remove=gone)
         self.assertRegex(out, r"PENDING content/lessons/formula1-6\.json: review\[\d+\]: formula1-[234] is not written yet")
         self.rejects("sessions [2, 3, 4, 7, 9, 10, 11, 12] are missing", args=["--complete"], remove=gone)
@@ -276,7 +277,12 @@ class ValidatorTest(unittest.TestCase):
         self.rejects("topic data-science: sessions [2, 3", args=["--complete", "data-science"], remove=gone)
         self.rejects("no valid lesson of this topic", args=["--complete", "pets"], remove=gone)
         self.accepts(args=["--complete"])  # the real content: nothing pending, no session missing
-        self.rejects("goes up to session 3", lambda d: d.update(topic="business", id="business-5"), F5)
+        # a lesson past its topic's last session: business made a three-session topic in the copy (every real topic
+        # goes to 12 now), with its later lessons gone
+        cat = json.loads((ROOT / "content/catalogue.json").read_text(encoding="utf-8"))
+        next(t for t in cat["topics"] if t["id"] == "business")["sessions"] = 3
+        self.rejects("topic business goes up to session 3", lambda d: d.update(topic="business", id="business-5"), F5,
+                     write={"content/catalogue.json": cat}, remove=["business-[4-9].json", "business-[1-9]?.json"])
         self.rejects("differs from the same slot", lambda d: d["slots"][3].update(ask_es="¿Con quién?"), F8)
         self.rejects("has no phrase", lambda d: d["review"][0].update(phrase="p9"), F8)
         # a sound is used once per topic in its stretch of the course: a second lesson of unit 5 with daily-life-21's
