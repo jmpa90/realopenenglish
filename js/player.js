@@ -112,7 +112,10 @@
       const cycle = (ids, ext) => {
         if (set.try) ids.forEach(p => { need(ph(p), 'phrases', ext); S.push({ t: 'try', p, ext }); });
         ids.forEach(p => { need(ph(p), 'phrases', ext); S.push({ t: 'phrase', p, ext }); });
-        if (!ext) { askG(raw.tip, false); askG(raw.sound, false); S.push({ t: 'tip' }); S.push({ t: 'sound' }); }
+        // "Fíjate" comes in the part that teaches the phrase its point is shown in (the sound, in the first part).
+        const tipHere = ids.includes((lesson.tip.phrases || [])[0]) || (!ext && !all.includes((lesson.tip.phrases || [])[0]));
+        if (tipHere) { askG(raw.tip, ext); S.push({ t: 'tip', ext }); }
+        if (!ext) { askG(raw.sound, false); S.push({ t: 'sound' }); }
         lesson.exercises.forEach((e, k) => { if (ids.includes(e.phrase)) S.push({ t: 'ex', e: k, ext }); });
         // A question is asked in the part that teaches its answer: q3 is in the core when a core phrase answers it.
         lesson.dialogue.forEach((q, k) => { if (ids.includes(q.answer)) { need(q, 'dialogue', ext); S.push({ t: 'talk', q: k, ext }); } });
@@ -425,17 +428,10 @@
         ${sayArea(L.phraseKeywords(item, vals))}</div>
         ${words.length ? `<div class="pwords"><div class="card" style="margin-top:1rem"><p class="small soft"><b>Palabras nuevas</b></p>${words.map(w => `<div class="line">${App.playBtn(w.en, 'slow')}<div><div class="en">${esc(w.en)}</div><div class="say">${esc(w.say)}</div><div class="es">${esc(w.es)}</div>${w.note_es ? `<div class="small soft">${esc(w.note_es)}</div>` : ''}</div></div>`).join('')}</div></div>` : ''}</div>`;
     },
-    tip: () => {
-      // Its examples are only phrases the learner has been taught by now: never one from the two extra ones.
-      const t = P.lesson.tip, shown = t.phrases.filter(id => P.ext === true || P.core.includes(id)).map(phrase).filter(x => x.ok);
-      return `<div class="step">Fíjate</div><h2 class="q">${esc(t.title_es)}</h2><div class="card warm" style="margin-top:1rem"><p>${esc(t.text_es)}</p></div>
-        ${shown.length ? `<div class="card">${shown.map(x => App.line(x)).join('')}</div>` : ''}${nextBtn()}`;
-    },
-    sound: () => {
-      const t = P.lesson.sound;
-      return `<div class="step">Fíjate en este sonido</div><h2 class="q">${esc(t.title_es)}</h2><div class="card warm" style="margin-top:1rem"><p>${esc(t.text_es)}</p></div>
-        <div class="card">${t.words.map(w => `<div class="line">${App.playBtn(w.en, 'both')}<div><div class="en">${esc(w.en)}</div><div class="say">${esc(w.say)}</div></div></div>`).join('')}</div>${nextBtn()}`;
-    },
+    // "Fíjate" (js/app/notice.js): the point is shown in the learner's own phrase, never one of the two extra ones
+    // before they are taught.
+    tip: () => App.notice.tipHtml(tipModel(), P.st, { play: App.playBtn, next: nextBtn }),
+    sound: () => App.notice.soundHtml(P.lesson.sound, { play: App.playBtn, next: nextBtn }),
     ex: s => {
       const e = P.lesson.exercises[s.e], item = P.lesson.phrases.find(x => x.id === e.phrase), vals = V(), p = L.fillItem(item, vals, P.lesson), st = P.st, [k, of] = count('ex', s, s.ext);
       const pool = () => { const taught = P.ext === true ? P.lesson.phrases : P.lesson.phrases.filter(x => P.core.includes(x.id)); return shuffle(taught.filter(x => x.id !== e.phrase)).slice(0, 2).map(x => L.fillItem(x, vals, P.lesson)); };
@@ -526,6 +522,8 @@
     const st = P.st, words = st.sel.map(k => U().hunt.items[k].en).join(', ');
     st.new = App.recordMilestone('caught_word', 'Escuché: ' + words); st.done = true; rerender();
   };
+  const tipModel = () => App.notice.tip(P.lesson.tip, P.lesson, V(), L, P.ext === true ? null : P.core);
+  A.tipPick = el => { P.st.pick = +el.dataset.v; App.sayEn(tipModel().en, 'normal'); rerender(); const f = $('next'); if (f) f.focus({ preventScroll: true }); };
   A.reveal = () => { const s = P.screens[P.i]; P.st.shown = true; App.sayEn((s.t === 'try' ? phrase(s.p) : s.cp ? P.items[s.r] : P.review[s.r]).en, 'normal'); rerender(); };
   A.recallAns = el => {
     const s = P.screens[P.i], p = s.cp ? P.items[s.r] : P.review[s.r], hit = el.dataset.v === '1';

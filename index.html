@@ -222,6 +222,41 @@
   .piece.used { visibility: hidden; }
   .piece.hint { border-color: var(--green); background: var(--tint-green); }
   .gapline { font-family: var(--font-read); font-size: 1.625rem; font-weight: 700; letter-spacing: -.02em; text-align: center; margin: .6rem 0 1rem; }
+  /* ---------- "Fíjate": the point of a class, shown in the learner's own phrase (js/app/notice.js) ---------- */
+  .hl { background: var(--sun); color: var(--ink); border-radius: .3em; padding: 0 .16em; margin: 0 .04em; box-shadow: 0 .14em 0 var(--sun-2); font-weight: 800; }
+  .nscene { font-size: var(--t-lead); color: var(--ink-2); margin: 0 0 1rem; }
+  .nbox { padding-top: .4rem; padding-bottom: .4rem; margin-bottom: 1rem; }
+  .nrow { padding: .8rem 0; }
+  .nrow + .nrow { border-top: 1px solid var(--rule); }
+  .nlab { font-size: var(--t-min); font-weight: 600; color: var(--ink-2); margin-bottom: .15rem; }
+  .nes { font-size: var(--t-lead); line-height: 1.35; }
+  .nen { font-family: var(--font-read); font-weight: 700; letter-spacing: -.02em; font-size: min(2rem, max(8.4vw, 1.125rem)); line-height: 1.3; }
+  .nlab:has(> .play) { display: flex; align-items: center; justify-content: space-between; }
+  .hl.in { padding: 0; margin: 0; border-radius: .2em; }
+  .ngap { display: inline-block; min-width: 2.3em; line-height: 1.25; text-align: center; border: 3px dashed var(--primary); border-radius: .45em; background: var(--soft); color: var(--primary-2); margin: 0 .08em; }
+  .ngap.part { min-width: 1.3em; margin-left: .04em; }
+  .nask { font-size: var(--t-lead); font-weight: 600; margin: 1rem 0 .7rem; }
+  .npiece { font-family: var(--font-read); font-weight: 800; background: var(--sun); border-radius: .3em; padding: 0 .25em; box-shadow: 0 .14em 0 var(--sun-2); white-space: nowrap; }
+  .nopt { justify-content: center; text-align: center; font-family: var(--font-read); font-weight: 700; font-size: 1.5rem; min-height: 3.75rem; }
+  .nplace { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .4rem; }
+  .nspot { flex: none; min-width: 3rem; min-height: 3rem; border: 3px dashed var(--primary); border-radius: 1rem; background: var(--soft); color: var(--primary-2); font-family: var(--font-read); font-weight: 800; font-size: 1.5rem; line-height: 1; }
+  .ncols { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+  .ncol { border: 2px solid var(--rule); border-radius: 1rem; padding: .45rem .7rem .55rem; text-align: center; min-width: 3.25rem; }
+  .ncol:has(.hl) { border-color: var(--sun-2); background: var(--sun-soft); }
+  .ncol .nen { font-size: min(1.625rem, max(6.8vw, 1.125rem)); }
+  .ncol .nes { font-size: var(--t-min); color: var(--ink-2); line-height: 1.3; }
+  .nvoid { color: var(--edge); font-weight: 700; }
+  .nall { margin-top: .8rem; }
+  .ntext { margin-bottom: .5rem; }
+  .ntext p { margin: 0; font-size: var(--t-lead); line-height: 1.45; }
+  .nwhy { border-top: 0; margin: 0 0 .5rem; }
+  .nwhy p { color: var(--ink-2); margin-top: 0; }
+  .nmore { margin-top: .75rem; }
+  .nmore .line .en { font-size: 1.375rem; }
+  .nword { display: flex; align-items: center; gap: min(1rem, 3.5vw); padding: .8rem 0; }
+  .nword + .nword { border-top: 1px solid var(--rule); }
+  .nword .nen { font-size: min(2.25rem, max(9.5vw, 1.125rem)); line-height: 1.2; }
+  .nsay { display: inline-block; margin-top: .3rem; color: var(--blue); font-weight: 600; font-size: min(1.5rem, max(6.6vw, 1.125rem)); line-height: 1.3; background: var(--soft); border-radius: .8rem; padding: .2rem .7rem; }
   ol.steps { margin: .6rem 0; padding-left: 1.4rem; }
   ol.steps li { margin: .5rem 0; padding-left: .25rem; }
   ol.steps li::marker { font-family: var(--font-read); font-weight: 800; color: var(--primary-2); }
@@ -417,6 +452,7 @@
 <script src="js/app/profile.js"></script>
 <script src="js/app/generated.js"></script>
 <script src="js/app/sample.js"></script>
+<script src="js/app/notice.js"></script>
 <script src="js/app/boot.js"></script>
 <script src="js/player.js"></script>
 </body>
