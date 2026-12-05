@@ -8,323 +8,57 @@
   "title_es": "En la tienda de mascotas",
   "goal_es": "Vas a poder pedir algo para tu mascota en una tienda, preguntar el precio y dónde están las cosas, y dar las gracias.",
   "slots": [
-    {
-      "id": "shopbuy",
-      "type": "choice",
-      "ask_es": "En la tienda de mascotas, ¿qué pides?",
-      "options": [
-        {
-          "en": "cat food",
-          "es": "comida para gatos",
-          "say": "kat fud"
-        },
-        {
-          "en": "dog food",
-          "es": "comida para perros",
-          "say": "dog fud"
-        },
-        {
-          "en": "cat litter",
-          "es": "arena para gatos",
-          "say": "kat LI-ter"
-        },
-        {
-          "en": "a toy",
-          "es": "un juguete",
-          "say": "a toi"
-        },
-        {
-          "en": "some treats",
-          "es": "unos premios",
-          "say": "sam triits"
-        },
-        {
-          "en": "a new bed",
-          "es": "una cama nueva",
-          "say": "a nu bed"
-        }
-      ]
-    },
-    {
-      "id": "petname",
-      "name_of": "pet",
-      "type": "name",
-      "ask_es": "¿Cómo se llama tu gato o tu mascota?",
-      "placeholder_es": "Escribe su nombre",
-      "max": 18
-    }
+    {"id": "shopbuy", "type": "choice", "ask_es": "En la tienda de mascotas, ¿qué pides?", "options": [{"en": "cat food", "es": "comida para gatos", "say": "kat fud"}, {"en": "dog food", "es": "comida para perros", "say": "dog fud"}, {"en": "cat litter", "es": "arena para gatos", "say": "kat LI-ter"}, {"en": "a toy", "es": "un juguete", "say": "a toi"}, {"en": "some treats", "es": "unos premios", "say": "sam triits"}, {"en": "a new bed", "es": "una cama nueva", "say": "a nu bed"}]},
+    {"id": "petname", "name_of": "pet", "type": "name", "ask_es": "¿Cómo se llama tu gato o tu mascota?", "placeholder_es": "Escribe su nombre", "max": 18}
   ],
   "phrases": [
-    {
-      "id": "p1",
-      "en": "I'd like {shopbuy}, please.",
-      "es": "Quisiera {shopbuy}, por favor.",
-      "say": "aid laik {shopbuy} pliis"
-    },
-    {
-      "id": "p2",
-      "en": "Just this, please.",
-      "es": "Solo esto, por favor.",
-      "say": "yast dis pliis"
-    },
-    {
-      "id": "p3",
-      "en": "How much is it?",
-      "es": "¿Cuánto es?",
-      "say": "jau mach is it",
-      "reply": {
-        "en": "Nine thousand pesos.",
-        "es": "Nueve mil pesos.",
-        "say": "nain ZAU-sand PEI-sous"
-      }
-    },
-    {
-      "id": "p4",
-      "en": "Excuse me, where are the toys?",
-      "es": "Perdón, ¿dónde están los juguetes?",
-      "say": "ik-SKIUS mi uer ar de tois",
-      "reply": {
-        "en": "Over there.",
-        "es": "Por allá.",
-        "say": "OU-ver der"
-      }
-    },
-    {
-      "id": "p5",
-      "en": "Thank you. It's for {petname}.",
-      "es": "Gracias. Es para {petname}.",
-      "say": "zank iu its for {petname}"
-    }
+    {"id": "p1", "en": "I'd like {shopbuy}, please.", "es": "Quisiera {shopbuy}, por favor.", "say": "aid laik {shopbuy} pliis"},
+    {"id": "p2", "en": "Just this, please.", "es": "Solo esto, por favor.", "say": "yast dis pliis"},
+    {"id": "p3", "en": "How much is it?", "es": "¿Cuánto es?", "say": "jau mach is it", "reply": {"en": "Nine thousand pesos.", "es": "Nueve mil pesos.", "say": "nain ZAU-sand PEI-sous"}},
+    {"id": "p4", "en": "Excuse me, where are the toys?", "es": "Perdón, ¿dónde están los juguetes?", "say": "ik-SKIUS mi uer ar de tois", "reply": {"en": "Over there.", "es": "Por allá.", "say": "OU-ver der"}},
+    {"id": "p5", "en": "Thank you. It's for {petname}.", "es": "Gracias. Es para {petname}.", "say": "zank iu its for {petname}"}
   ],
   "words": [
-    {
-      "en": "I'd like",
-      "es": "quisiera",
-      "say": "aid laik",
-      "note_es": "Es más amable que I want. Después va lo que pides."
-    },
-    {
-      "en": "please",
-      "es": "por favor",
-      "say": "pliis"
-    },
-    {
-      "en": "Just",
-      "es": "solo",
-      "say": "yast"
-    },
-    {
-      "en": "Excuse me",
-      "es": "perdón (para llamar la atención)",
-      "say": "ik-SKIUS mi"
-    },
-    {
-      "en": "toys",
-      "es": "juguetes",
-      "say": "tois"
-    },
-    {
-      "en": "Thank you",
-      "es": "gracias",
-      "say": "zank iu"
-    }
+    {"en": "I'd like", "es": "quisiera", "say": "aid laik", "note_es": "Es más amable que I want. Después va lo que pides."},
+    {"en": "please", "es": "por favor", "say": "pliis"},
+    {"en": "Just", "es": "solo", "say": "yast"},
+    {"en": "Excuse me", "es": "perdón (para llamar la atención)", "say": "ik-SKIUS mi"},
+    {"en": "toys", "es": "juguetes", "say": "tois"},
+    {"en": "Thank you", "es": "gracias", "say": "zank iu"}
   ],
-  "tip": {
-    "id": "id-like",
-    "title_es": "I'd like: quisiera",
-    "scene_es": "En la tienda de mascotas, pides lo que necesitas.",
-    "phrases": [
-      "p1"
-    ],
-    "focus": [
-      "I'd like"
-    ],
-    "show": {
-      "kind": "place"
-    },
-    "text_es": "«I'd like» es «quisiera». Va primero, y al final «please»."
-  },
+  "tip": {"id": "id-like", "title_es": "I'd like: quisiera", "scene_es": "En la tienda de mascotas, pides lo que necesitas.", "phrases": ["p1"], "focus": ["I'd like"], "show": {"kind": "place"}, "text_es": "«I'd like» es «quisiera». Va primero, y al final «please»."},
   "hunt": [
-    {
-      "en": "please",
-      "es": "por favor",
-      "say": "pliis"
-    },
-    {
-      "en": "toys",
-      "es": "juguetes",
-      "say": "tois"
-    },
-    {
-      "en": "here you are",
-      "es": "aquí está",
-      "say": "jir iu ar",
-      "heard": true
-    }
+    {"en": "please", "es": "por favor", "say": "pliis"},
+    {"en": "toys", "es": "juguetes", "say": "tois"},
+    {"en": "here you are", "es": "aquí está", "say": "jir iu ar", "heard": true}
   ],
   "exercises": [
-    {
-      "type": "choose_meaning",
-      "phrase": "p1"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p2"
-    },
-    {
-      "type": "choose_phrase",
-      "phrase": "p3"
-    },
-    {
-      "type": "fill_gap",
-      "phrase": "p4",
-      "gap": "Excuse",
-      "options": [
-        "Excuse",
-        "Thank",
-        "Just"
-      ]
-    },
-    {
-      "type": "order_words",
-      "phrase": "p5"
-    }
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "Excuse", "options": ["Excuse", "Thank", "Just"]},
+    {"type": "order_words", "phrase": "p5"}
   ],
   "dialogue": [
-    {
-      "id": "q1",
-      "en": "Can I help you?",
-      "es": "¿Te puedo ayudar?",
-      "say": "kan ai jelp iu",
-      "answer": "p1",
-      "keywords": [
-        "like"
-      ]
-    },
-    {
-      "id": "q2",
-      "en": "Do you need anything else?",
-      "es": "¿Necesitas algo más?",
-      "say": "du iu niid E-ni-zing els",
-      "answer": "p2",
-      "keywords": [
-        "just"
-      ]
-    },
-    {
-      "id": "q3",
-      "en": "Who is it for?",
-      "es": "¿Para quién es?",
-      "say": "ju is it for",
-      "answer": "p5",
-      "keywords": [
-        "for"
-      ]
-    }
+    {"id": "q1", "en": "Can I help you?", "es": "¿Te puedo ayudar?", "say": "kan ai jelp iu", "answer": "p1", "keywords": ["like"]},
+    {"id": "q2", "en": "Do you need anything else?", "es": "¿Necesitas algo más?", "say": "du iu niid E-ni-zing els", "answer": "p2", "keywords": ["just"]},
+    {"id": "q3", "en": "Who is it for?", "es": "¿Para quién es?", "say": "ju is it for", "answer": "p5", "keywords": ["for"]}
   ],
   "review": [
-    {
-      "lesson": "pets-19",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "pets-27",
-      "phrase": "p1"
-    }
+    {"lesson": "pets-19", "phrase": "p1"},
+    {"lesson": "pets-27", "phrase": "p1"}
   ],
   "variants": {
     "loved": {
       "title_es": "En la tienda de mascotas",
       "goal_es": "Vas a poder pedir algo en una tienda de mascotas, preguntar el precio y dónde están las cosas, y decir para quién es.",
       "slots": [
-        {
-          "id": "shopbuy",
-          "type": "choice",
-          "ask_es": "En la tienda de mascotas, ¿qué pides?",
-          "options": [
-            {
-              "en": "cat food",
-              "es": "comida para gatos",
-              "say": "kat fud"
-            },
-            {
-              "en": "dog food",
-              "es": "comida para perros",
-              "say": "dog fud"
-            },
-            {
-              "en": "cat litter",
-              "es": "arena para gatos",
-              "say": "kat LI-ter"
-            },
-            {
-              "en": "a toy",
-              "es": "un juguete",
-              "say": "a toi"
-            },
-            {
-              "en": "some treats",
-              "es": "unos premios",
-              "say": "sam triits"
-            },
-            {
-              "en": "a new bed",
-              "es": "una cama nueva",
-              "say": "a nu bed"
-            }
-          ]
-        },
-        {
-          "id": "giftfor",
-          "type": "choice",
-          "ask_es": "¿Para quién es?",
-          "options": [
-            {
-              "en": "a friend",
-              "es": "un amigo o una amiga",
-              "say": "a frend"
-            },
-            {
-              "en": "my neighbor",
-              "es": "mi vecino o vecina",
-              "say": "mai NEI-ber"
-            },
-            {
-              "en": "my family",
-              "es": "mi familia",
-              "say": "mai FA-mi-li"
-            },
-            {
-              "en": "my grandkids",
-              "es": "mis nietos",
-              "say": "mai GRAND-kids"
-            },
-            {
-              "en": "the street cats",
-              "es": "los gatos de la calle",
-              "say": "de striit kats"
-            }
-          ]
-        }
+        {"id": "shopbuy", "type": "choice", "ask_es": "En la tienda de mascotas, ¿qué pides?", "options": [{"en": "cat food", "es": "comida para gatos", "say": "kat fud"}, {"en": "dog food", "es": "comida para perros", "say": "dog fud"}, {"en": "cat litter", "es": "arena para gatos", "say": "kat LI-ter"}, {"en": "a toy", "es": "un juguete", "say": "a toi"}, {"en": "some treats", "es": "unos premios", "say": "sam triits"}, {"en": "a new bed", "es": "una cama nueva", "say": "a nu bed"}]},
+        {"id": "giftfor", "type": "choice", "ask_es": "¿Para quién es?", "options": [{"en": "a friend", "es": "un amigo o una amiga", "say": "a frend"}, {"en": "my neighbor", "es": "mi vecino o vecina", "say": "mai NEI-ber"}, {"en": "my family", "es": "mi familia", "say": "mai FA-mi-li"}, {"en": "my grandkids", "es": "mis nietos", "say": "mai GRAND-kids"}, {"en": "the street cats", "es": "los gatos de la calle", "say": "de striit kats"}]}
       ],
       "phrases": [
-        {
-          "id": "p3",
-          "en": "How much is it?",
-          "es": "¿Cuánto es?",
-          "say": "jau mach is it",
-          "reply": {
-            "en": "It's cheap.",
-            "es": "Es barato.",
-            "say": "its chiip"
-          }
-        },
-        {
-          "id": "p5",
-          "en": "Thank you. It's for {giftfor}.",
-          "es": "Gracias. Es para {giftfor}.",
-          "say": "zank iu its for {giftfor}"
-        }
+        {"id": "p3", "en": "How much is it?", "es": "¿Cuánto es?", "say": "jau mach is it", "reply": {"en": "It's cheap.", "es": "Es barato.", "say": "its chiip"}},
+        {"id": "p5", "en": "Thank you. It's for {giftfor}.", "es": "Gracias. Es para {giftfor}.", "say": "zank iu its for {giftfor}"}
       ]
     }
   }
