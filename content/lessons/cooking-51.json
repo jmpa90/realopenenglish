@@ -1,0 +1,385 @@
+{
+  "format": 2,
+  "id": "cooking-51",
+  "topic": "cooking",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia en la cocina",
+  "goal_es": "Vas a poder contar tu historia en la cocina: cuándo empezaste, qué aprendiste, para quién cocinas hoy y qué quieres hacer algún día.",
+  "slots": [
+    {
+      "id": "nyears",
+      "type": "choice",
+      "ask_es": "¿Hace cuántos años empezaste a cocinar?",
+      "options": [
+        {
+          "en": "two",
+          "es": "dos",
+          "say": "tu"
+        },
+        {
+          "en": "five",
+          "es": "cinco",
+          "say": "faiv"
+        },
+        {
+          "en": "ten",
+          "es": "diez",
+          "say": "ten"
+        },
+        {
+          "en": "twenty",
+          "es": "veinte",
+          "say": "TUEN-ti"
+        },
+        {
+          "en": "thirty",
+          "es": "treinta",
+          "say": "ZER-ti"
+        },
+        {
+          "en": "forty",
+          "es": "cuarenta",
+          "say": "FOR-ti"
+        },
+        {
+          "en": "fifty",
+          "es": "cincuenta",
+          "say": "FIF-ti"
+        }
+      ]
+    },
+    {
+      "id": "thenlearn",
+      "type": "choice",
+      "ask_es": "¿Qué aprendiste después?",
+      "options": [
+        {
+          "en": "bread",
+          "es": "pan",
+          "say": "bred"
+        },
+        {
+          "en": "cakes",
+          "es": "tortas",
+          "say": "keiks"
+        },
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "sushi",
+          "es": "sushi",
+          "say": "SU-shi"
+        },
+        {
+          "en": "Peruvian food",
+          "es": "comida peruana",
+          "say": "pe-RU-vi-an fud"
+        },
+        {
+          "en": "new things",
+          "es": "cosas nuevas",
+          "say": "nu zings"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "type": "choice",
+      "ask_es": "¿Para quién cocinas?",
+      "options": [
+        {
+          "en": "my family",
+          "es": "mi familia",
+          "say": "mai FA-mi-li"
+        },
+        {
+          "en": "my kids",
+          "es": "mis hijos",
+          "say": "mai kids"
+        },
+        {
+          "en": "my partner",
+          "es": "mi pareja",
+          "say": "mai PART-ner"
+        },
+        {
+          "en": "my friends",
+          "es": "mis amigos",
+          "say": "mai frends"
+        },
+        {
+          "en": "my grandkids",
+          "es": "mis nietos",
+          "say": "mai GRAND-kids"
+        },
+        {
+          "en": "myself",
+          "es": "mí",
+          "say": "mai-SELF"
+        }
+      ]
+    },
+    {
+      "id": "dream",
+      "type": "choice",
+      "ask_es": "¿Qué quieres hacer algún día?",
+      "options": [
+        {
+          "en": "open a restaurant",
+          "es": "abrir un restorán",
+          "say": "OU-pen a RES-ta-rant"
+        },
+        {
+          "en": "write recipes",
+          "es": "escribir recetas",
+          "say": "rait RE-si-pis"
+        },
+        {
+          "en": "learn more",
+          "es": "aprender más",
+          "say": "lern mor"
+        },
+        {
+          "en": "teach my grandkids",
+          "es": "enseñarles a mis nietos",
+          "say": "tiich mai GRAND-kids"
+        },
+        {
+          "en": "cook in Italy",
+          "es": "cocinar en Italia",
+          "say": "kuk in I-ta-li"
+        },
+        {
+          "en": "make bread",
+          "es": "hacer pan",
+          "say": "meik bred"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I started to cook {nyears} years ago.",
+      "es": "Empecé a cocinar hace {nyears} años.",
+      "say": "ai STAR-tid tu kuk {nyears} yirs a-GOU"
+    },
+    {
+      "id": "p2",
+      "en": "Then I learned to make {thenlearn}.",
+      "es": "Después aprendí a preparar {thenlearn}.",
+      "say": "den ai lernd tu meik {thenlearn}"
+    },
+    {
+      "id": "p3",
+      "en": "Today, I love to cook for {who}.",
+      "es": "Hoy me encanta cocinar para {who}.",
+      "say": "tu-DEI ai lav tu kuk for {who}"
+    },
+    {
+      "id": "p4",
+      "en": "Who taught you to cook?",
+      "es": "¿Quién te enseñó a cocinar?",
+      "say": "ju tot iu tu kuk",
+      "reply": {
+        "en": "My grandma.",
+        "es": "Mi abuela.",
+        "say": "mai GRAN-ma"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "One day, I want to {dream}.",
+      "es": "Algún día quiero {dream}.",
+      "say": "uan dei ai uant tu {dream}"
+    }
+  ],
+  "words": [
+    {
+      "en": "started",
+      "es": "empecé",
+      "say": "STAR-tid"
+    },
+    {
+      "en": "Today",
+      "es": "hoy",
+      "say": "tu-DEI"
+    },
+    {
+      "en": "taught",
+      "es": "enseñó",
+      "say": "tot",
+      "note_es": "Es el pasado de teach."
+    },
+    {
+      "en": "One day",
+      "es": "algún día",
+      "say": "uan dei"
+    }
+  ],
+  "tip": {
+    "id": "story-order",
+    "title_es": "Tu historia en orden",
+    "scene_es": "Cuentas cómo empezó tu historia en la cocina.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "Then"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Then",
+        "When"
+      ]
+    },
+    "text_es": "Después de cómo empezó, sigue con «Then»: «después». Y al final, «Today».",
+    "why_es": "Una historia corta tiene tres partes: cómo empezó («I started… years ago»), qué pasó después («Then I learned…») y cómo es hoy («Today, I…»). Con esas tres palabras puedes contar casi cualquier historia."
+  },
+  "listen": {
+    "title_es": "Dos personas se conocen",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Who taught you to cook?",
+        "es": "¿Quién te enseñó a cocinar?",
+        "say": "ju tot iu tu kuk"
+      },
+      {
+        "who": "b",
+        "en": "My mom. When I was young.",
+        "es": "Mi mamá. Cuando era chica.",
+        "say": "mai mam uen ai uas iang"
+      },
+      {
+        "who": "a",
+        "en": "Really? Do you cook every day?",
+        "es": "¿En serio? ¿Cocinas todos los días?",
+        "say": "RII-li du iu kuk EV-ri dei"
+      },
+      {
+        "who": "b",
+        "en": "Yes, I love it.",
+        "es": "Sí, me encanta.",
+        "say": "ies ai lav it"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "mom",
+        "es": "mamá",
+        "say": "mam"
+      },
+      {
+        "en": "every day",
+        "es": "todos los días",
+        "say": "EV-ri dei"
+      }
+    ],
+    "about_es": [
+      "De cómo aprendió a cocinar",
+      "De su trabajo",
+      "De un partido de fútbol"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "started",
+      "es": "empecé",
+      "say": "STAR-tid"
+    },
+    {
+      "en": "today",
+      "es": "hoy",
+      "say": "tu-DEI"
+    },
+    {
+      "en": "never too late",
+      "es": "nunca es tarde",
+      "say": "NE-ver tu leit",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "Then",
+      "options": [
+        "Then",
+        "Today",
+        "taught"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When did you start to cook?",
+      "es": "¿Cuándo empezaste a cocinar?",
+      "say": "uen did iu start tu kuk",
+      "answer": "p1",
+      "keywords": [
+        "started",
+        "ago"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you learn then?",
+      "es": "¿Qué aprendiste después?",
+      "say": "uat did iu lern den",
+      "answer": "p2",
+      "keywords": [
+        "learned"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who do you cook for today?",
+      "es": "¿Para quién cocinas hoy?",
+      "say": "ju du iu kuk for tu-DEI",
+      "answer": "p3",
+      "keywords": [
+        "cook",
+        "for"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-49",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-45",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-37",
+      "phrase": "p1"
+    }
+  ]
+}
