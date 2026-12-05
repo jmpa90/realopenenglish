@@ -1,0 +1,401 @@
+{
+  "format": 2,
+  "id": "pets-31",
+  "topic": "pets",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En una videollamada",
+  "goal_es": "Vas a poder mostrar a tu mascota en una videollamada: qué está haciendo, qué hacen juntos y cómo despedirte.",
+  "slots": [
+    {
+      "id": "petname",
+      "name_of": "pet",
+      "type": "name",
+      "ask_es": "¿Cómo se llama tu gato o tu mascota?",
+      "placeholder_es": "Escribe su nombre",
+      "max": 18
+    },
+    {
+      "id": "callpet",
+      "type": "choice",
+      "ask_es": "En la llamada, ¿qué está haciendo tu mascota?",
+      "options": [
+        {
+          "en": "sitting on me",
+          "es": "sentado/a encima mío",
+          "say": "SI-ting on mi"
+        },
+        {
+          "en": "sleeping on me",
+          "es": "durmiendo encima mío",
+          "say": "SLII-ping on mi"
+        },
+        {
+          "en": "watching the phone",
+          "es": "mirando el celular",
+          "say": "UA-ching de foun"
+        },
+        {
+          "en": "listening to you",
+          "es": "escuchándote",
+          "say": "LI-se-ning tu iu"
+        }
+      ]
+    },
+    {
+      "id": "wedoing",
+      "type": "choice",
+      "ask_es": "¿Qué están haciendo tu mascota y tú?",
+      "options": [
+        {
+          "en": "relaxing",
+          "es": "descansando",
+          "say": "ri-LAK-sing"
+        },
+        {
+          "en": "watching TV",
+          "es": "viendo tele",
+          "say": "UA-ching ti-VII"
+        },
+        {
+          "en": "playing",
+          "es": "jugando",
+          "say": "PLEI-ing"
+        },
+        {
+          "en": "having fun",
+          "es": "pasándolo bien",
+          "say": "JA-ving fan"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Now {petname} is {callpet}.",
+      "es": "Ahora {petname} está {callpet}.",
+      "say": "nau {petname} is {callpet}"
+    },
+    {
+      "id": "p2",
+      "en": "Can you see {petname}?",
+      "es": "¿Ves a {petname}?",
+      "say": "kan iu sii {petname}",
+      "reply": {
+        "en": "So cute.",
+        "es": "¡Qué ternura!",
+        "say": "sou kiut"
+      }
+    },
+    {
+      "id": "p3",
+      "en": "We're {wedoing} at home together.",
+      "es": "Estamos {wedoing} en la casa, los dos.",
+      "say": "uir {wedoing} at joum tu-GUE-der"
+    },
+    {
+      "id": "p4",
+      "en": "{pron} saying hello to you.",
+      "es": "{pron} está saludándote.",
+      "say": "{pron} SEI-ing je-LOU tu iu"
+    },
+    {
+      "id": "p5",
+      "en": "I have to go. {petname} is hungry.",
+      "es": "Tengo que irme. {petname} tiene hambre.",
+      "say": "ai jav tu gou {petname} is JAN-gri"
+    }
+  ],
+  "words": [
+    {
+      "en": "together",
+      "es": "juntos, los dos",
+      "say": "tu-GUE-der"
+    },
+    {
+      "en": "saying",
+      "es": "diciendo",
+      "say": "SEI-ing"
+    },
+    {
+      "en": "hello",
+      "es": "hola",
+      "say": "je-LOU"
+    },
+    {
+      "en": "hungry",
+      "es": "con hambre",
+      "say": "JAN-gri",
+      "note_es": "Is hungry es «tiene hambre»: en inglés el hambre se «es»."
+    }
+  ],
+  "tip": {
+    "id": "at-home",
+    "title_es": "At home: en casa",
+    "scene_es": "Estás en una videollamada con tu mascota al lado.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "at home"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«At home» es «en casa». Va después de lo que están haciendo."
+  },
+  "hunt": [
+    {
+      "en": "together",
+      "es": "juntos",
+      "say": "tu-GUE-der"
+    },
+    {
+      "en": "hungry",
+      "es": "con hambre",
+      "say": "JAN-gri"
+    },
+    {
+      "en": "say hi",
+      "es": "saluda",
+      "say": "sei jai",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "hungry",
+      "options": [
+        "hungry",
+        "hello",
+        "together"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What is {petname} doing now?",
+      "es": "¿Qué está haciendo {petname} ahora?",
+      "say": "uat is {petname} DU-ing nau",
+      "answer": "p1",
+      "keywords": [
+        "now"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What are you doing?",
+      "es": "¿Qué estás haciendo?",
+      "say": "uat ar iu DU-ing",
+      "answer": "p3",
+      "keywords": [
+        "home"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Why do you have to go?",
+      "es": "¿Por qué tienes que irte?",
+      "say": "uai du iu jav tu gou",
+      "answer": "p5",
+      "keywords": [
+        "hungry"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "pets-29",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "pets-23",
+      "phrase": "p1"
+    }
+  ],
+  "variants": {
+    "loved": {
+      "title_es": "En una videollamada",
+      "goal_es": "Vas a poder mostrar una foto de ese animal en una videollamada, contar qué estás haciendo y despedirte.",
+      "slots": [
+        {
+          "id": "petname",
+          "name_of": "pet",
+          "type": "name",
+          "ask_es": "¿Cómo se llama ese animal que quieres tanto?",
+          "placeholder_es": "Escribe su nombre",
+          "max": 18
+        },
+        {
+          "id": "loveddoing",
+          "type": "choice",
+          "ask_es": "¿Qué estás haciendo en tu casa?",
+          "options": [
+            {
+              "en": "relaxing",
+              "es": "descansando",
+              "say": "ri-LAK-sing"
+            },
+            {
+              "en": "watching TV",
+              "es": "viendo tele",
+              "say": "UA-ching ti-VII"
+            },
+            {
+              "en": "cooking",
+              "es": "cocinando",
+              "say": "KU-king"
+            },
+            {
+              "en": "reading",
+              "es": "leyendo",
+              "say": "RII-ding"
+            },
+            {
+              "en": "having fun",
+              "es": "pasándolo bien",
+              "say": "JA-ving fan"
+            }
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "p1",
+          "en": "I'm showing you a photo of {petname}.",
+          "es": "Te estoy mostrando una foto de {petname}.",
+          "say": "aim SHOU-ing iu a FOU-tou ov {petname}"
+        },
+        {
+          "id": "p3",
+          "en": "I'm {loveddoing} at home today.",
+          "es": "Hoy estoy {loveddoing} en la casa.",
+          "say": "aim {loveddoing} at joum tu-DEI"
+        },
+        {
+          "id": "p4",
+          "en": "{pron} so cute in this photo.",
+          "es": "{pron} está tan lindo/a en esta foto.",
+          "say": "{pron} sou kiut in dis FOU-tou"
+        },
+        {
+          "id": "p5",
+          "en": "I have to go now. Bye.",
+          "es": "Tengo que irme. Chao.",
+          "say": "ai jav tu gou nau bai"
+        }
+      ],
+      "words": [
+        {
+          "en": "showing",
+          "es": "mostrando",
+          "say": "SHOU-ing"
+        },
+        {
+          "en": "today",
+          "es": "hoy",
+          "say": "tu-DEI"
+        },
+        {
+          "en": "cute",
+          "es": "lindo, tierno",
+          "say": "kiut"
+        },
+        {
+          "en": "Bye",
+          "es": "chao",
+          "say": "bai"
+        }
+      ],
+      "hunt": [
+        {
+          "en": "showing",
+          "es": "mostrando",
+          "say": "SHOU-ing"
+        },
+        {
+          "en": "cute",
+          "es": "lindo, tierno",
+          "say": "kiut"
+        },
+        {
+          "en": "say hi",
+          "es": "saluda",
+          "say": "sei jai",
+          "heard": true
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choose_meaning",
+          "phrase": "p1"
+        },
+        {
+          "type": "choose_phrase",
+          "phrase": "p2"
+        },
+        {
+          "type": "order_words",
+          "phrase": "p3"
+        },
+        {
+          "type": "order_words",
+          "phrase": "p4"
+        },
+        {
+          "type": "fill_gap",
+          "phrase": "p5",
+          "gap": "go",
+          "options": [
+            "go",
+            "cute",
+            "showing"
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "q1",
+          "en": "What are you showing me?",
+          "es": "¿Qué me estás mostrando?",
+          "say": "uat ar iu SHOU-ing mi",
+          "answer": "p1",
+          "keywords": [
+            "photo"
+          ]
+        },
+        {
+          "id": "q3",
+          "en": "Is {petname} cute in the photo?",
+          "es": "¿{petname} sale lindo/a en la foto?",
+          "say": "is {petname} kiut in de FOU-tou",
+          "answer": "p4",
+          "keywords": [
+            "cute"
+          ]
+        }
+      ]
+    }
+  }
+}
