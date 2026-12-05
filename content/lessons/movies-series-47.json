@@ -1,0 +1,311 @@
+{
+  "format": 2,
+  "id": "movies-series-47",
+  "topic": "movies-series",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Vamos al cine",
+  "goal_es": "Vas a poder comparar libros, series y películas, decir dónde es más entretenido, proponer ir al cine e invitar a alguien.",
+  "slots": [
+    {
+      "id": "pref",
+      "type": "choice",
+      "ask_es": "¿Qué crees que es mejor?",
+      "options": [
+        {
+          "en": "movies are better",
+          "es": "las películas son mejores",
+          "say": "MU-vis ar BE-ter"
+        },
+        {
+          "en": "shows are better",
+          "es": "las series son mejores",
+          "say": "shous ar BE-ter"
+        },
+        {
+          "en": "books are better",
+          "es": "los libros son mejores",
+          "say": "buks ar BE-ter"
+        }
+      ]
+    },
+    {
+      "id": "funwhere",
+      "type": "choice",
+      "ask_es": "¿Dónde es más entretenido ver una película?",
+      "options": [
+        {
+          "en": "at the movies",
+          "es": "en el cine",
+          "say": "at de MU-vis"
+        },
+        {
+          "en": "at home",
+          "es": "en la casa",
+          "say": "at joum"
+        },
+        {
+          "en": "with friends",
+          "es": "con amigos",
+          "say": "uiz frends"
+        },
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        }
+      ]
+    },
+    {
+      "id": "gowhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo te gustaría ir al cine?",
+      "options": [
+        {
+          "en": "on Friday",
+          "es": "el viernes",
+          "say": "on FRAI-dei"
+        },
+        {
+          "en": "this weekend",
+          "es": "este fin de semana",
+          "say": "dis UIIK-end"
+        },
+        {
+          "en": "next week",
+          "es": "la próxima semana",
+          "say": "nekst uiik"
+        },
+        {
+          "en": "one day",
+          "es": "algún día",
+          "say": "uan dei"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I think {pref}.",
+      "es": "Creo que {pref}.",
+      "say": "ai zink {pref}"
+    },
+    {
+      "id": "p2",
+      "en": "It's more fun {funwhere}.",
+      "es": "Es más entretenido {funwhere}.",
+      "say": "its mor fan {funwhere}"
+    },
+    {
+      "id": "p3",
+      "en": "Let's go to the movies {gowhen}.",
+      "es": "Vamos al cine {gowhen}.",
+      "say": "lets gou tu de MU-vis {gowhen}"
+    },
+    {
+      "id": "p4",
+      "en": "Do you want to come?",
+      "es": "¿Quieres venir?",
+      "say": "du iu uant tu kam",
+      "reply": {
+        "en": "Yes, I'd like that.",
+        "es": "Sí, me gustaría.",
+        "say": "ies aid laik dat"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I'll buy the popcorn and the drinks.",
+      "es": "Yo compro las cabritas y las bebidas.",
+      "say": "ail bai de PAP-korn and de drinks"
+    }
+  ],
+  "words": [
+    {
+      "en": "more",
+      "es": "más",
+      "say": "mor",
+      "note_es": "More fun: más entretenido."
+    },
+    {
+      "en": "come",
+      "es": "venir",
+      "say": "kam"
+    },
+    {
+      "en": "buy",
+      "es": "comprar",
+      "say": "bai"
+    },
+    {
+      "en": "drinks",
+      "es": "bebidas",
+      "say": "drinks"
+    }
+  ],
+  "tip": {
+    "id": "comparing",
+    "title_es": "Mejor: better",
+    "scene_es": "Dices qué te gusta más: libros, series o películas.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "better"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "better",
+        "more good"
+      ]
+    },
+    "text_es": "«Good» es bueno. Para decir mejor no se dice «more good»: se dice «better»."
+  },
+  "listen": {
+    "title_es": "Dos amigos hacen planes",
+    "gloss": [
+      {
+        "en": "eight",
+        "es": "ocho",
+        "say": "eit"
+      }
+    ],
+    "lines": [
+      {
+        "who": "a",
+        "en": "Let's go to the movies on Friday.",
+        "es": "Vamos al cine el viernes.",
+        "say": "lets gou tu de MU-vis on FRAI-dei"
+      },
+      {
+        "who": "b",
+        "en": "OK. What time?",
+        "es": "Ya. ¿A qué hora?",
+        "say": "ou-KEI uat taim"
+      },
+      {
+        "who": "a",
+        "en": "At eight. I'll buy the tickets.",
+        "es": "A las ocho. Yo compro las entradas.",
+        "say": "at eit ail bai de TI-kets"
+      },
+      {
+        "who": "b",
+        "en": "Great. See you on Friday.",
+        "es": "Bien. Nos vemos el viernes.",
+        "say": "greit sii iu on FRAI-dei"
+      }
+    ],
+    "about_es": [
+      "De ir al cine juntos",
+      "De un viaje a la playa",
+      "De un cumpleaños"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "better",
+      "es": "mejor",
+      "say": "BE-ter"
+    },
+    {
+      "en": "more",
+      "es": "más",
+      "say": "mor"
+    },
+    {
+      "en": "box office",
+      "es": "taquilla",
+      "say": "baks O-fis",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "more",
+      "options": [
+        "more",
+        "buy",
+        "come"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What's better, books or movies?",
+      "es": "¿Qué es mejor, libros o películas?",
+      "say": "uats BE-ter buks or MU-vis",
+      "answer": "p1",
+      "keywords": [
+        "think"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Where is it more fun?",
+      "es": "¿Dónde es más entretenido?",
+      "say": "uer is it mor fan",
+      "answer": "p2",
+      "keywords": [
+        "more",
+        "fun"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When do you want to go?",
+      "es": "¿Cuándo quieres ir?",
+      "say": "uen du iu uant tu gou",
+      "answer": "p3",
+      "keywords": [
+        "let's",
+        "go"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "movies-series-45",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "movies-series-45",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "movies-series-19",
+      "phrase": "p2"
+    }
+  ]
+}
