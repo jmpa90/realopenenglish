@@ -1,0 +1,76 @@
+{
+  "format": 2,
+  "id": "travel-33",
+  "topic": "travel",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En el hotel",
+  "goal_es": "Vas a poder pedir una habitación, decir tu nombre, preguntar a qué hora es el desayuno, pedir algo que necesitas y dar las gracias.",
+  "slots": [
+    {"id": "nights", "type": "choice", "ask_es": "En un hotel, ¿por cuántas noches pedirías la habitación?", "options": [
+      {"en": "one night", "es": "una noche", "say": "uan nait"},
+      {"en": "two nights", "es": "dos noches", "say": "tu naits"},
+      {"en": "three nights", "es": "tres noches", "say": "zrii naits"},
+      {"en": "four nights", "es": "cuatro noches", "say": "for naits"},
+      {"en": "a week", "es": "una semana", "say": "a uiik"}
+    ]},
+    {"id": "hotelask", "type": "choice", "ask_es": "¿Qué le pedirías a la recepción?", "options": [
+      {"en": "the key", "es": "la llave", "say": "de kii"},
+      {"en": "the Wi-Fi password", "es": "la clave del wifi", "say": "de UAI-fai PAS-uerd"},
+      {"en": "a towel", "es": "una toalla", "say": "a TAU-el"},
+      {"en": "another pillow", "es": "otra almohada", "say": "a-NA-der PI-lou"},
+      {"en": "a map", "es": "un mapa", "say": "a map"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'd like a room for {nights}, please.", "es": "Quisiera una habitación por {nights}, por favor.", "say": "aid laik a rum for {nights} pliis"},
+    {"id": "p2", "en": "My name is {name}.", "es": "Me llamo {name}.", "say": "mai neim is {name}"},
+    {"id": "p3", "en": "What time is breakfast?", "es": "¿A qué hora es el desayuno?", "say": "uat taim is BREK-fast",
+     "reply": {"en": "From seven to ten.", "es": "De siete a diez.", "say": "from SE-ven tu ten"}},
+    {"id": "p4", "en": "Can I have {hotelask}, please?", "es": "¿Me das {hotelask}, por favor?", "say": "kan ai jav {hotelask} pliis",
+     "reply": {"en": "Here you are.", "es": "Aquí está.", "say": "jir iu ar"}},
+    {"id": "p5", "en": "Thank you very much.", "es": "Muchas gracias.", "say": "zank iu VE-ri mach"}
+  ],
+  "words": [
+    {"en": "I'd like", "es": "quisiera", "say": "aid laik", "note_es": "Es más amable que I want."},
+    {"en": "room", "es": "habitación, pieza", "say": "rum"},
+    {"en": "please", "es": "por favor", "say": "pliis"},
+    {"en": "name", "es": "nombre", "say": "neim"},
+    {"en": "breakfast", "es": "desayuno", "say": "BREK-fast"},
+    {"en": "Thank you", "es": "gracias", "say": "zank iu"}
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Quisiera: I'd like",
+    "scene_es": "Llegas a la recepción de un hotel.",
+    "phrases": ["p1"],
+    "focus": ["I'd like"],
+    "show": {"kind": "missing", "options": ["I'd like", "I like"]},
+    "text_es": "Para pedir algo con amabilidad: «I'd like». «I like» es «me gusta», no es pedir.",
+    "why_es": "I'd like es como «quisiera» en español: la forma amable de pedir. I want («quiero») suena brusco en una recepción. Y I like no sirve para pedir: dice que algo te gusta. I'd like, y después lo que pides."
+  },
+  "hunt": [
+    {"en": "please", "es": "por favor", "say": "pliis"},
+    {"en": "breakfast", "es": "desayuno", "say": "BREK-fast"},
+    {"en": "check out", "es": "dejar la habitación", "say": "chek aut", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "please", "options": ["please", "name", "room"]},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How many nights?", "es": "¿Cuántas noches?", "say": "jau ME-ni naits", "answer": "p1", "keywords": ["room"]},
+    {"id": "q2", "en": "What's your name?", "es": "¿Cómo te llamas?", "say": "uats ior neim", "answer": "p2", "keywords": ["name"]},
+    {"id": "q3", "en": "Is that all?", "es": "¿Eso es todo?", "say": "is dat ol", "answer": "p5", "keywords": ["thank"]}
+  ],
+  "review": [
+    {"lesson": "travel-19", "phrase": "p1"},
+    {"lesson": "travel-9", "phrase": "p3"},
+    {"lesson": "travel-29", "phrase": "p2"}
+  ]
+}
