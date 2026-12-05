@@ -1,19 +1,30 @@
 """What the lesson generator says to Claude, and the shapes it asks back. docs/lesson-generator.md explains why.
 
-The system prompt is one large, stable block: the authors' brief, the spec's lesson sections, the plan's spine,
-example lessons, the lexicon and every respelling already in use. It is built once per cold start from the
-files packaged with the worker, in a fixed order, so it is byte-identical between calls and is read from the
-prompt cache. Everything that changes per topic goes in the user message after it.
+The system prompt is one large, stable block: the parts of the authors' brief, the spec and the plan that sessions 1
+to 3 need, one whole answer that passed the validator and the review (example_set.json), the lexicon, every
+respelling already in use, and the rules of a generated topic, which say where the validator is stricter than the
+documents written for human authors. It is built once per cold start from the files packaged with the worker, in a
+fixed order, so it is byte-identical between calls and is read from the prompt cache. Everything that changes per
+topic goes in the user message after it.
+
+What is left out on purpose: the brief's batch and file instructions and its units 4 to 12 (replies, "listen",
+pronunciation in weeks 5 to 12), the spec's gates, its section 5.2 rows (what learners of a hand-made topic do) and
+the generic topic, and hand-made example lessons, which say "I work", "I'm a nurse" and "I sing": things a
+generated topic must never assume.
 """
 import json
 import re
+import unicodedata
+from pathlib import Path
 
+import checks
 from paths import REPO
 
-EXAMPLES = ["music-1", "music-2", "music-3", "health-1", "health-2", "health-3"]
-SPEC_PARTS = [("## 2. The lesson", "### 2.3 "), ("### 3.1 ", "### 3.4 "), ("## 4. The lesson file", "## 6. "),
-              ("### 7.5 ", "### 7.6 ")]
-PLAN_PARTS = [("## 1. The spine", "## 2. "), ("## 3. Lesson size", "## 4. "), ("## 11. ", "## 12. ")]
+EXAMPLE = Path(__file__).resolve().parent / "example_set.json"
+BRIEF_PARTS = [("## 3. Who you are writing for", "## 12. ")]
+SPEC_PARTS = [("## 2. The lesson", "### 2.3 "), ("### 3.1 ", "### 3.4 "), ("## 4. The lesson file", "### 4.6 "),
+              ("### 5.1 ", "### 5.2 ")]
+PLAN_PARTS = [("## 1. The spine", "## 2. "), ("## 3. Lesson size", "## 4. ")]
 
 
 def _between(text, start, end):
@@ -38,51 +49,79 @@ Your work here is one of three jobs, named in each request:
 
 Answer only with JSON in the schema the request gives."""
 
-GENERATOR_RULES = """# Rules for a generated topic (these add to the brief and the spec)
+GENERATOR_RULES = """# Rules for a generated topic (they add to the brief and the spec, and win where they differ)
 
-- The topic is a three-session topic: sessions 1, 2 and 3 of the spine, files `<topic id>-1`, `-2`, `-3`, with \
-`"topic"` equal to the topic id you are given, `"kind": "lesson"`, `"level": "a0"`, `"format": 2`. Follow the spine's grammar for sessions 1 to 3, but not the \
-section 5.2 rows about what learners do: a generated topic is about liking the topic (next rule). Session 1 what they \
-like and love about it and their favourites; session 2 what it is like and what they do not like; session 3 what \
-they want to see, learn or try, what they can say about it, and two questions they ask.
-- It is not the generic topic: never use `{thing}`, `{do}` or `{doinf}`. `{name}`, `{pron}` and `{poss}` follow the spec \
-(and `{pron}`/`{poss}` only from session 5, so not here). Declare your own slots; a slot reused in sessions 2 or 3 is \
-copied exactly from where it was first defined.
-- `words`: every fixed word of every phrase is taught in this topic's own sessions 1 to 3 (earlier sessions of other \
-topics do not count), and a word taught once is not listed again.
-- Respelling: use the form in the shared lexicon or in "Respellings already in use" for every word found there. For \
-a word that is in neither, follow spec section 3 and add it to `lexicon` (one lower-case English word and its \
-respelling); never add a word that is already in either list.
-- The topic entry: `name_es` is the Spanish name a learner would recognise, at most 30 characters, without an article \
-("Astronomía", "Apicultura"); `emoji` one emoji; `kind` "hobby" or "job"; `search_en` one to three short English search \
-phrases for real videos about it (no names of people); `keywords` 8 to 20 Spanish words or short phrases a learner in \
-Chile would write about it, lower case, without accents or punctuation, a trailing `*` only on a stem of at least five \
-letters ("astronom*"). Keywords must be specific to this interest: never a general word ("ver", "jugar", "hacer", \
-"trabajo", "casa", "musica"), never a word that belongs to another interest, never a person's name.
-- **About liking it, never an assumed life (the owner's rule; it overrides the brief, the spec and the example \
-lessons, which were written for topics a learner picked from a list).** All we know is that the learner named this \
-interest. Every phrase the learner says is about liking it or being interested in it: what they like or love about \
-it, their favourites, what it is like, what they do not like, what they want to see, learn or try, what they can say \
-about it in English, and plain facts about the topic itself ("Bees make honey."). Never state or presuppose a fact \
-about the learner's life they did not give: that they have, own or keep anything (hives, a garden, tools, a pet), \
-that they do, practise, make, grow, sell, use or play it, how often or since when, that they work at it, are a \
-member, a beginner or a professional ("I'm a beekeeper"), where they live, or their family, friends, partner, money \
-or skill ("my hives", "with my family", "I can open a hive"). A slot does not make such a phrase acceptable, not \
-even with a "not yet" option: the phrase is still about a life we were not told. "I like bees.", "I love honey.", \
-"My favorite part is the honey.", "It's interesting.", "I don't like the stings.", "I want to learn about bees.", \
-"I want to see a hive.", "I'm a big fan." are right. The validator refuses, in a generated topic, a statement \
-that starts "I have / own / keep / work / live / grow / make / sell / use / play …" (also after don't, can, can't or \
-a frequency word), "I'm a <anything but a fan or lover>", or "my <anything but favorite or name>", with every \
-option of its slots; the rule is wider than that check.
+The validator holds a generated topic to every line below; a draft it refuses goes back to you with its lines, and \
+each round costs time and money. Where the brief or the spec, written for human authors of hand-made topics, says \
+otherwise, these rules win.
+
+- Three sessions: `<topic id>-1`, `-2`, `-3`, with `"lesson"` 1, 2 and 3, `"topic"` the id you are given, \
+`"kind": "lesson"`, `"level": "a0"`, `"format": 2`, and the grammar of sessions 1 to 3 (brief, section 5). Session 1: \
+what they like and love about it, and their favourites; session 2: what it is like and what they do not like; \
+session 3: what they want to see, learn or try, what they can say about it, and the two questions they ask (`p4` and \
+`p5`, the only questions).
+- The fields of a lesson are exactly those of the answer format at the end. **No `sound`**: the page shows no \
+pronunciation notice before week 5 (the spec's table 4.1 and its section 3.3 were written before that decision). No \
+`reply`, `listen`, `agree`, `variants`, `optional` or `skip`. `review` only in sessions 2 and 3.
+- Slots: never `{thing}`, `{do}`, `{doinf}`, `{pron}`, `{poss}` or `{he}`. Declare 2 to 4 of your own in each \
+lesson and use each in a phrase (a slot that only a dialogue question uses counts as unused); a slot used again in a \
+later session is copied exactly. A `name` slot, and a choice with `other`, count as 24 characters toward the 48 of a \
+phrase unless `max` is lower: "My favorite artist is {artist}." fits, "My favorite photographer is {who}." does not \
+(give the slot `"max": 16`, or write a shorter phrase).
+- Statements start with I, I'm, My, Hello or Hi in session 1, and also with It, It's or The in sessions 2 and 3. \
+"My" only opens "My favorite …" or "My name …", and the verb after "My …" is "is" in session 1 ("is" or "are" from \
+session 2). A fact about the topic itself is "It's …" or "The … are …": a sentence that opens with a noun ("Bees \
+make honey.") or has a verb with -s ("It helps.") is refused.
+- **About liking it, never an assumed life (the owner's rule; it overrides the brief, the spec and every lesson \
+written for a hand-made topic, where a learner picked the topic from a list).** All we know is that the learner named \
+this interest. Every phrase the learner says is about liking it or being interested in it: what they like or love \
+about it, their favourites, what it is like, what they do not like, what they want to see, learn or try, what they \
+can say about it in English, and plain facts about the topic itself in the forms above. Never state or presuppose a \
+fact about the learner's life they did not give: that they have, own or keep anything (hives, a garden, tools, a pet, \
+a camera), that they do, practise, make, grow, sell, use or play it, how often or since when, that they work at it, \
+are a member, a beginner or a professional ("I'm a beekeeper"), where they live, or their family, friends, partner, \
+money or skill ("my hives", "with my family", "I can open a hive"). A slot does not make such a phrase acceptable, \
+not even with a "not yet" option: the phrase is still about a life we were not told. "I like bees.", "I love \
+honey.", "My favorite part is the honey.", "It's interesting.", "I don't like the stings.", "I want to learn about \
+bees.", "I want to see a hive.", "I'm interested in bees.", "I'm a big fan." and "I'm a bee fan." are right. After \
+"I'm a …" the phrase ends with fan or lover: "I'm a big fan of bees." is refused. The validator refuses, in a \
+generated topic, a statement that starts "I have / own / keep / work / live / grow / make / sell / use / play / take \
+/ study …" (also after don't, can, can't or a frequency word), "I'm a <anything but a fan or lover>", or "my \
+<anything but favorite or name>", with every option of its slots; the rule is wider than that check.
 - Nobody is made to claim something untrue: every phrase is true for anyone who likes this, or has a slot whose \
 options cover the common true answers about liking it, so that every learner finds one that is true for them.
 - Every option fits this interest and someone who likes it: nothing that would sound odd from them ("I can learn \
-fast" says nothing about the interest). Prefer the things people with this interest \
-actually say about it.
-- Nothing about real people, brands as claims, results, prices, places that may not exist, health or safety advice, or \
-anything a learner could take as a fact. Names appear only as the learner's own choice in a slot.
+fast" says nothing about the interest). Prefer the things people with this interest actually say about it.
+- Nothing about real people, brands as claims, results, prices, places that may not exist, health or safety advice, \
+or anything a learner could take as a fact. Names appear only as the learner's own choice in a slot.
+- Words the validator refuses in sessions 1 to 3, in phrases, options, questions and words alike: {never}; \
+{later}; and anything that looks like a past tense, even as an adjective or a noun: a word ending in -ed (but \
+{ed_ok}) or an irregular past ({irregular}). So no "paid ads", "sponsored posts", "likes and comments".
+- `words`: every fixed word of every phrase is taught in this topic's own sessions 1 to 3 (earlier sessions of other \
+topics do not count), and a word taught once is not listed again: an entry whose every word was taught in an \
+earlier session is refused ("my favorite" in session 1, then "favorite" or "my favorite" in session 2). Count the \
+entries that appear in `p1` to `p3`: at most five.
+- «Fíjate» (`tip`, spec 4.2): `focus` is found in the tip's first phrase with every option of its slot; `missing` \
+lists, for every option, the text of the hole; `place` needs the focus to be whole words with at least two other \
+pieces of the phrase around it (not in "It's {feel}."); `match` pieces spell the phrase. An English phrase inside \
+Spanish text goes between « and », never in straight quotes. `order_words` needs a phrase of at least three pieces.
+- Respelling: the forms of the shared lexicon and of "Respellings already in use" are binding; where yours differ, \
+the worker writes theirs. Some words there are names said their own way ({names}): do not use those words in \
+English. `lexicon` lists only words found in neither list, one lower-case word each, with the form you use in every \
+lesson; an addition of a word already in a list is dropped.
+- The topic entry: `name_es` is the Spanish name a learner would recognise, at most 30 characters, without an article \
+("Astronomía", "Apicultura"); `emoji` one emoji; `kind` "hobby" or "job"; `search_en` one to three short English \
+search phrases for real videos about it (no names of people); `keywords` 12 to 20 Spanish words or short phrases a \
+learner in Chile would write about it, lower case, without accents or punctuation, a trailing `*` only on a stem of at \
+least five letters ("astronom*"). Keywords must be specific to this interest: never a general word ("ver", "jugar", \
+"hacer", "trabajo", "casa", "musica"), never a person's name. A keyword another topic or interest already has is left \
+out (the request names the ones near this interest), and at least 8 must remain.
+- Level: the validator warns when a new word is above A2 in the CEFR-J list. In sessions 1 to 3 that is a question, \
+not a problem: keep the topic's own words a learner needs ("pose" for yoga) and prefer easy words for the rest. There \
+is no `above_level` here.
 - Spanish: natural, the way a person in Chile would say it; common Chilean words are fine ("lindo", "harto"), \
-slang is not ("bacán", "cachai", "pololo"); "tú".
+slang is not ("bacán", "cachai", "pololo"); "tú". After «es», «era» or «está» before a slot, every option is singular \
+(«Mi parte favorita es {part}» cannot take «las redes sociales»).
 - Gender: every Spanish word about the learner that changes with gender is written with the learner marker in square \
 brackets, exactly "[aficionado/a]", "[apicultor/a]", "[tranquilo/a]"; the page writes it from the learner's own \
 answer. Never a bare slash ("aficionado/a"), never "(a)", "o/a" or "el/la"; about anyone else, reword it ("un amigo o \
@@ -113,7 +152,7 @@ about liking the topic or being interested in it. Reject any phrase or option th
 about the learner's life they did not give: having, owning or keeping anything, doing, practising, making, growing, \
 selling, using or playing it, how often, working at it, being a beekeeper, member or beginner, where they live, \
 their family, friends, money or skill ("I have two hives", "I'm a new beekeeper", "I can open a hive", "with my \
-family"), even when a slot offers "not yet". "I like bees", "I want to learn about bees", "Bees make honey" are \
+family"), even when a slot offers "not yet". "I like bees", "I want to learn about bees", "It's interesting" are \
 fine. Also phrases that could be false for someone who likes it, without a slot that makes them true. Questions the \
 learner hears must be answerable by the phrase named in `answer`.
 6. Gender markers: about the learner only in square brackets ("[cansado/a]"); no bare "o/a" (there is no person in \
@@ -124,39 +163,62 @@ about the topic, never a fact.
 kind. Tips explain by contrast with Spanish in everyday words and quote phrases of the lesson.
 9. The topic entry: the Spanish name is natural; keywords are specific to this interest and would not catch learners \
 who meant something else.
+10. The draft passes the validator now. A nit or a rewrite goes through it again: keep to the rules of a generated \
+topic above (no `sound`, the openers, the words refused, `words` and its counts), and do not touch what passes \
+unless an item above requires it.
 
 Two ways to answer:
 - **Approve** (decision "approved", `lessons` and `lexicon` empty) when the set is good to publish, possibly after small \
 wording fixes. Give each such fix in `nits`: the lesson id, an exact piece of text from that lesson (`find`, as it \
-appears in one of its strings), and its replacement (`replace`). They are applied mechanically, as they are; a nit \
-whose `find` is not found is dropped. Use nits for words and short phrases, never to restructure a lesson. List \
-nothing you do not want changed.
-- **Rewrite** (decision "lessons", the whole corrected set: all three lessons, the topic entry and the lexicon \
-additions, each change listed in `issues`, one line each) only when something is wrong enough that nits cannot fix it. \
-Change only what the checklist requires.
+appears in one of its strings), and its replacement (`replace`). They are applied mechanically, everywhere `find` \
+appears in that lesson, so make `find` long enough to be unique; a nit whose `find` is not found is dropped, and if \
+the validator refuses the result, all the nits are dropped and the set is published as it was. Use nits for words \
+and short phrases, never to restructure a lesson. List nothing you do not want changed.
+- **Rewrite** (decision "lessons": the topic entry, every lesson you change, each whole, and the whole `lexicon` list; \
+a lesson you leave out stays as it is; each change listed in `issues`, one line each) only when something is wrong \
+enough that nits cannot fix it. Change only what the checklist requires.
 There are at most two review rounds. A set that the second round still rewrites is not published, so in the second \
 round approve whenever nits are enough."""
 
 
+def generator_rules():
+    """GENERATOR_RULES with the validator's own word lists in it, so the prompt and the check cannot drift apart."""
+    vc = checks.validator()
+    # The words a generated topic (sessions 1 to 3) never says: the banned ones, and those a later session opens
+    # (the third person of unit 5, "I'd" of unit 8...); and those that open in sessions 2 and 3.
+    never = set(vc.NEVER) | {w for w, n in vc.ALLOWED_FROM.items() if n > 3}
+    soon = {n: sorted(w for w, k in vc.ALLOWED_FROM.items() if k == n) for n in (2, 3)}
+    names = checks.spanish_names()
+    return (GENERATOR_RULES
+            .replace("{never}", "never " + ", ".join(sorted(never)))
+            .replace("{later}", "; ".join(f"{', '.join(ws)} only from session {n}" for n, ws in soon.items() if ws))
+            .replace("{ed_ok}", ", ".join(sorted(vc.ED_OK)))
+            .replace("{irregular}", ", ".join(sorted(vc.IRREGULAR_PAST)))
+            .replace("{names}", ", ".join(f"{w}: {f}" for w, f in sorted(names.items()))))
+
+
+def example_answer():
+    """The answer of a generated topic that passed the validator and the review, as the model is to give it."""
+    return EXAMPLE.read_text(encoding="utf-8").strip()
+
+
 def system_prefix(respellings):
     """The stable system prompt. respellings: {word: form} of every word respelled in the existing lessons."""
-    spec, plan = _read("docs/content-spec.md"), _read("docs/content-plan.md")
-    lex = json.loads(_read("content/say-lexicon.json"))["words"]
-    for path in sorted((REPO / "content" / "lexicon").glob("*.json")):
-        for w, f in json.loads(path.read_text(encoding="utf-8")).get("words", {}).items():
-            lex.setdefault(w, f)
-    examples = "\n\n".join(f'<lesson id="{i}">\n{_read(f"content/lessons/{i}.json").strip()}\n</lesson>' for i in EXAMPLES)
+    brief, spec, plan = _read("docs/content-authoring.md"), _read("docs/content-spec.md"), _read("docs/content-plan.md")
+    lex = checks.shared_lexicon()
     in_use = "\n".join(f"{w}: {f}" for w, f in sorted(respellings.items()) if w not in lex)
     parts = [
         ROLE,
-        "<authors_brief>\n" + _read("docs/content-authoring.md").strip() + "\n</authors_brief>",
+        "<authors_brief>\n" + "\n\n".join(_between(brief, a, b) for a, b in BRIEF_PARTS) + "\n</authors_brief>",
         "<content_spec_excerpts>\n" + "\n\n".join(_between(spec, a, b) for a, b in SPEC_PARTS) + "\n</content_spec_excerpts>",
         "<content_plan_excerpts>\n" + "\n\n".join(_between(plan, a, b) for a, b in PLAN_PARTS) + "\n</content_plan_excerpts>",
-        "<example_lessons>\n" + examples + "\n</example_lessons>",
+        "<example_answer>\nA whole answer for another interest (\"Huerta en casa\") that passed the validator and the "
+        "review under these rules. Its slots and words are its own: write yours for your interest.\n```json\n"
+        + example_answer() + "\n```\n</example_answer>",
         "<shared_lexicon>\n" + "\n".join(f"{w}: {json.dumps(f, ensure_ascii=False)}" for w, f in sorted(lex.items()))
         + "\n</shared_lexicon>",
         "<respellings_already_in_use>\n" + in_use + "\n</respellings_already_in_use>",
-        GENERATOR_RULES,
+        generator_rules(),
         REVIEW_CHECKLIST,
         ANSWER_FORMAT + "\n" + json.dumps(LESSON_SET, ensure_ascii=False, indent=1) + "\n```",
     ]
@@ -186,6 +248,8 @@ EXERCISE_GAP = _obj({"type": {"type": "string", "enum": ["fill_gap"]}, "phrase":
 SHOW = {"anyOf": [_obj({"kind": {"type": "string", "enum": ["missing"]}, "options": STRS}),
                   _obj({"kind": {"type": "string", "enum": ["place"]}}),
                   _obj({"kind": {"type": "string", "enum": ["match"]}, "chunks": {"type": "array", "items": _obj({"es": S, "en": S})}})]}
+# A lesson of sessions 1 to 3 of a generated topic: no "sound" (no pronunciation notice before week 5), and no field
+# that a hand-made topic may add later in the course ("reply", "listen", "agree", "variants", "optional", "skip").
 LESSON = _obj({
     "format": {"type": "integer", "enum": [2]}, "id": S, "topic": S, "lesson": {"type": "integer", "enum": [1, 2, 3]},
     "kind": {"type": "string", "enum": ["lesson"]}, "level": {"type": "string", "enum": ["a0"]},
@@ -195,8 +259,6 @@ LESSON = _obj({
     "words": {"type": "array", "items": _obj({"en": S, "es": S, "say": S, "note_es": S}, optional=("note_es",))},
     "tip": _obj({"id": S, "title_es": S, "scene_es": S, "phrases": STRS, "focus": STRS, "show": SHOW, "text_es": S, "why_es": S},
                 optional=("why_es",)),
-    "sound": _obj({"id": S, "title_es": S, "text_es": S, "why_es": S, "words": {"type": "array", "items": _obj(
-        {"en": S, "say": S, "mark": S, "mark_say": S}, optional=("mark_say",))}}, optional=("why_es",)),
     "hunt": {"type": "array", "items": _obj({"en": S, "es": S, "say": S, "heard": {"type": "boolean"}}, optional=("heard",))},
     "exercises": {"type": "array", "items": {"anyOf": [EXERCISE_PLAIN, EXERCISE_GAP]}},
     "dialogue": {"type": "array", "items": _obj({"id": S, "en": S, "es": S, "say": S, "answer": S, "keywords": STRS})},
@@ -244,31 +306,106 @@ def screen_user(text, topics):
 # goes back through the repair loop, like a validator error. The validator stays the real gate.
 ANSWER_FORMAT = ("# Answer format\n"
                  "Answer with exactly one JSON object inside one ```json fenced block, and nothing after the block. "
-                 "It follows this JSON Schema (every listed field, no others; lessons in the format of the example "
-                 "lessons above):\n```json")
+                 "It follows this JSON Schema: every listed field, no others, as in the example answer above. With "
+                 "decision \"lessons\": `topic`, the lessons and `lexicon` (the whole list of your additions, [] when "
+                 "there are none). A WRITE gives all three lessons. A REPAIR, or a review that rewrites, may give only "
+                 "the lessons it changes, each one whole: a lesson left out stays exactly as it is in the draft.\n```json")
+MAX_SHOWN = 80   # error lines shown in one repair round
+
+
+def _norm(text):
+    return re.sub(r"[^a-z0-9]+", " ", "".join(c for c in unicodedata.normalize("NFD", str(text).lower())
+                                              if unicodedata.category(c) != "Mn")).split()
+
+
+def row_of(job):
+    """The interest row a topic takes over (content/interests.json), or None."""
+    if job.get("row_info"):
+        return job["row_info"]
+    if not job.get("row"):
+        return None
+    rows = json.loads(_read("content/interests.json"))["rows"]
+    return next((r for r in rows if r["id"] == job["row"]), None)
+
+
+def near_keywords(job, owner):
+    """Keywords other topics and interests already have that share a word with this interest: the ones a writer would
+    reach for first ("yoga" belongs to the fitness topic). owner: checks.existing_keywords()."""
+    words = {w for w in _norm(job.get("interest", "")) + _norm(job.get("name_es", "")) if len(w) >= 4}
+    mine = f"interest {job.get('row')}" if job.get("row") else None
+    out = []
+    for k, who in owner.items():
+        stem = k.rstrip("*")
+        if who != mine and any(w in stem.split() or (k.endswith("*") and w.startswith(stem)) for w in words):
+            out.append(f"{k} ({who})")
+    return sorted(out)[:30]
 
 
 def task_header(job):
-    row = job.get("row_info")
+    row = row_of(job)
     lines = [f"Topic id: {job['topic']}", f"Interest (as the learner gave it): «{job['interest']}»",
              f"Spanish name: {job.get('name_es', '')}", f"Kind: {job.get('kind', 'hobby')}"]
     if row:
         lines.append(f"This interest is the row `{row['id']}` of content/interests.json, which the generic topic used until now "
                      f"(thing: {row['thing']['en']} / {row['thing']['es']}). "
                      f"Learners who wrote it get this topic instead. The generic topic says what learners do; this topic "
-                     f"must not: it is about liking {row['thing']['en']}.")
+                     f"must not: it is about liking {row['thing']['en']}. The row's keywords are this topic's own: "
+                     f"{', '.join(row['keywords'])}.")
     return "\n".join(lines)
 
 
-def write_user(job):
-    return (f"JOB: WRITE\n{task_header(job)}\n\nWrite sessions 1, 2 and 3 of this topic: the topic entry, the three "
+def _shaped(draft):
+    """A stored draft as the answer gives it (lexicon as a list), so that a copied draft is a valid answer."""
+    lex = draft.get("lexicon") or {}
+    items = sorted(lex.items()) if isinstance(lex, dict) else lex
+    return {"topic": draft.get("topic"), "lessons": draft.get("lessons"),
+            "lexicon": [{"word": w, "say": f} for w, f in items] if isinstance(lex, dict) else items}
+
+
+def write_user(job, taken=()):
+    near = ("\nKeywords that other topics or interests already have, so not this topic's: " + ", ".join(taken) + "."
+            if taken else "")
+    return (f"JOB: WRITE\n{task_header(job)}{near}\n\nWrite sessions 1, 2 and 3 of this topic: the topic entry, the three "
             f"lessons and any lexicon additions, following every rule above. Answer decision \"lessons\", or "
             f"\"declined\" with reason_es if the interest must be declined.")
 
 
-def repair_user(job, draft, errors, warnings=()):
-    shown = "\n".join(f"- {e}" for e in errors[:80])
-    more = f"\n(and {len(errors) - 80} more)" if len(errors) > 80 else ""
+def _place(line):
+    """An error line with the phrase or question it names: "phrases[4]" is p5, "dialogue[0]" is q1."""
+    line = re.sub(r"phrases\[(\d)\]", lambda m: f"phrases[{m.group(1)}] (p{int(m.group(1)) + 1})", line)
+    return re.sub(r"dialogue\[(\d)\]", lambda m: f"dialogue[{m.group(1)}] (q{int(m.group(1)) + 1})", line)
+
+
+def repair_user(job, draft, errors, warnings=(), dropped=(), fixed=()):
+    """The validator's lines, grouped by where they are, with the draft as an answer gives it."""
+    topic, rnd = job["topic"], int(job.get("repairs", 1))
+    groups = {}
+    for e in errors[:MAX_SHOWN]:
+        m = re.match(rf"content/lessons/({re.escape(topic)}-\d)\.json: (.*)", e)
+        if m:
+            key, line = m.group(1), m.group(2)
+        elif e.startswith(f"content/lexicon/{topic}.json: "):
+            key, line = "your lexicon additions", e.split(": ", 1)[1]
+        elif e.startswith(("content/catalogue.json", "keyword ")):
+            key, line = "the topic entry", e
+        elif e.startswith("respelling: "):
+            key, line = "respellings across lessons", e.split(": ", 1)[1]
+        elif e.startswith(f"topic {topic}: "):
+            key, line = "the topic as a whole", e.split(": ", 1)[1]
+        else:
+            key, line = "elsewhere", e
+        groups.setdefault(key, []).append(_place(line))
+    order = [f"{topic}-1", f"{topic}-2", f"{topic}-3", "the topic as a whole", "the topic entry", "your lexicon additions",
+             "respellings across lessons", "elsewhere"]
+    shown = "\n".join(f"{k}:\n" + "\n".join(f"- {x}" for x in groups[k]) for k in order if k in groups)
+    more = f"\n(and {len(errors) - MAX_SHOWN} more lines like these)" if len(errors) > MAX_SHOWN else ""
+    if "elsewhere" in groups:
+        shown += ("\nA line about another file (another topic's lesson, the shared lexicon or the respellings) comes from "
+                  "your lexicon additions or your respellings: the forms of the shared lexicon and of the respellings "
+                  "already in use win, so change yours.")
+    left = ("\n\nThese keywords were left out because they are too general or another topic or interest has them; "
+            "they need no answer, but keep at least 8 others: " + ", ".join(dropped) + "." if dropped else "")
+    done = ("\n\nThe worker already made these changes (keep them): " + "; ".join(fixed[:20]) + "." if fixed else "")
     # Warnings ride on a repair the errors already caused; they never cause one.
     asked = ""
     if warnings:
@@ -278,19 +415,24 @@ def repair_user(job, draft, errors, warnings=()):
                  "syllable, a vowel read from the English spelling, a hard word where an easy one says the same) and "
                  "leave each one that is right as it is (a name or a brand, a pronunciation the dictionary does not "
                  "list, the topic's own word that the learner needs):\n" + "\n".join(f"- {w}" for w in warnings[:40]))
-    return (f"JOB: REPAIR\n{task_header(job)}\n\nThe validator (tools/validate_content.py --complete on this topic) "
-            f"found these problems in the draft below:\n{shown}{more}{asked}\n\nAnswer decision \"lessons\" with the whole "
-            f"corrected set (topic entry, all three lessons, lexicon additions). Fix every problem; change nothing "
-            f"else.\n\n<draft>\n{json.dumps(draft, ensure_ascii=False)}\n</draft>")
+    if not draft:   # the last answer could not be read: there is nothing to keep
+        return (f"JOB: REPAIR (round {rnd} of 3)\n{task_header(job)}\n\n{shown}\n\nAnswer decision \"lessons\" with the "
+                f"whole set: the topic entry, all three lessons and the lexicon list, following every rule above.")
+    return (f"JOB: REPAIR (round {rnd} of 3)\n{task_header(job)}\n\nThe validator (tools/validate_content.py --complete "
+            f"on this topic) refused the draft below, for these reasons (each line: where, then the rule):\n{shown}{more}"
+            f"{left}{done}{asked}\n\nAnswer decision \"lessons\" with the topic entry, each lesson you change (whole) and "
+            f"the whole lexicon list. Fix every line above; change nothing else.\n\n<draft>\n"
+            f"{json.dumps(_shaped(draft), ensure_ascii=False)}\n</draft>")
 
 
-def review_user(job, draft):
+def review_user(job, draft, warnings=()):
     rnd = int(job.get("reviews", 0)) + 1
+    asked = ("\n\nThe validator's questions about this draft (warnings, never a reason to rewrite on their own; a nit may "
+             "answer one):\n" + "\n".join(f"- {w}" for w in warnings[:40]) if warnings else "")
     return (f"JOB: REVIEW (round {rnd} of 2)\n{task_header(job)}\n\nThe draft below passes the validator. Review it "
             f"against the review checklist, item by item, with every slot option."
             f"{' This is the last round: approve with nits unless a rewrite is unavoidable.' if rnd >= 2 else ''}"
-            f"\n\n<draft>\n"
-            f"{json.dumps(draft, ensure_ascii=False)}\n</draft>")
+            f"{asked}\n\n<draft>\n{json.dumps(_shaped(draft), ensure_ascii=False)}\n</draft>")
 
 
 def slug_ok(slug):

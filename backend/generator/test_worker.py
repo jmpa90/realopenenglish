@@ -1,8 +1,9 @@
 """Tests of the lesson generator with Claude mocked. Run from the repository root:
     python3 -m unittest discover -s backend/generator -p 'test_*.py'
 The SDK-level tests need the anthropic package (CI installs the pinned one); without it they are skipped.
-fixtures/lesson_set.json is a recorded answer: a valid lesson set (sessions 1 to 3 of gardening, re-filed under a
-generated topic id), so the real validator passes it.
+example_set.json is a valid answer (sessions 1 to 3 of gardening, rewritten by hand under rules version 2 and re-filed
+under a generated topic id), so the real validator passes it; the writing prompt shows it as its example answer.
+test_recorded.py replays whole runs whose answers were written to the real prompts (fixtures/recorded/).
 """
 import copy
 import json
@@ -28,7 +29,7 @@ import llm      # noqa: E402
 import prompts  # noqa: E402
 import worker   # noqa: E402
 
-FIXTURE = json.loads((HERE / "fixtures" / "lesson_set.json").read_text(encoding="utf-8"))
+FIXTURE = json.loads((HERE / "example_set.json").read_text(encoding="utf-8"))
 TOPIC = "gen-vegetable-garden"
 SCREEN_OK = {"ok": True, "reason": "", "slug": "vegetable-garden", "name_es": "Huerta en casa", "kind": "hobby"}
 
@@ -177,8 +178,10 @@ class Pipeline(unittest.TestCase):
         repair = self.claude.calls[2]
         self.assertEqual(repair["effort"], "high")
         self.assertTrue(repair["user"].startswith("JOB: REPAIR"))
-        self.assertIn("gen-vegetable-garden-2.json", repair["user"])
-        self.assertIn("hunt", repair["user"])
+        self.assertIn("gen-vegetable-garden-2:\n- missing fields ['hunt']", repair["user"])
+        self.assertIn("the topic as a whole:\n- sessions [2] are missing", repair["user"])
+        self.assertNotIn("elsewhere", repair["user"])
+        self.assertIn("gen-vegetable-garden-3:\n- phrases[0] (p1): 'say' has 1 words", repair["user"])
         self.assertEqual(self.job()["repairs"], 1)
 
     def test_warnings_ride_on_a_repair_the_errors_caused(self):
@@ -513,6 +516,75 @@ class Pipeline(unittest.TestCase):
         self.assertTrue(app.interest.verify(b"s" * 40, q["sig"], "withdraw", q["topic"], q["exp"]))
 
 
+class Draft(unittest.TestCase):
+    """What the worker does to an answer before the validator sees it (checks.normalize, worker.take)."""
+
+    def test_unshown_fields_go_and_binding_respellings_are_written(self):
+        lessons = copy.deepcopy(FIXTURE["lessons"])
+        lessons[0]["sound"] = {"id": "r", "title_es": "La r", "text_es": "x", "words": []}
+        lessons[2]["phrases"][3]["reply"] = {"en": "Yes, I do.", "es": "Sí.", "say": "ies ai du"}
+        lessons[0]["phrases"][3]["say"] = "mai FEI-vo-rit SII-son is {season}"      # the lexicon says FEI-vrit
+        lessons[1]["slots"][1]["options"][4]["say"] = "IN-te-res-ting"               # and IN-tres-ting
+        lessons[0]["phrases"][0]["say"] = "ai lav"                                   # not word for word: left as is
+        kept, notes = checks.normalize(lessons, {"cactus": "KAK-tus", "Gardens": "GAR-dens", "hour": "aur",
+                                                 "season": "SI-son"})
+        self.assertNotIn("sound", lessons[0])
+        self.assertNotIn("reply", lessons[2]["phrases"][3])
+        self.assertEqual(lessons[0]["phrases"][3]["say"], "mai FEI-vrit SII-son is {season}")
+        self.assertEqual(lessons[1]["slots"][1]["options"][4]["say"], "IN-tres-ting")
+        self.assertEqual(lessons[0]["phrases"][0]["say"], "ai lav")
+        self.assertEqual(kept, {"cactus": "KAK-tus", "gardens": "GAR-dens"})      # hour and season already have one
+        self.assertTrue(any("'hour' is already respelled 'AU-er'" in n for n in notes), notes)
+        self.assertEqual(len(notes), 6, notes)
+
+    def test_a_name_said_its_own_way_is_not_written_over_an_english_word(self):
+        lessons = copy.deepcopy(FIXTURE["lessons"])
+        lessons[2]["slots"][0]["options"][0].update(en="a real garden", say="a riil GAR-den")
+        checks.normalize(lessons, {})
+        self.assertEqual(lessons[2]["slots"][0]["options"][0]["say"], "a riil GAR-den")   # the validator asks the writer
+        self.assertIn("real", checks.spanish_names())
+
+    def test_a_repair_may_send_only_what_it_changed(self):
+        w = worker.Worker(Store(), Bucket(), Queue(), Notifier(), Params({}), claude=ScriptedClaude())
+        job = {"topic": TOPIC, "row": None}
+        self.assertTrue(w.take(job, answer()))
+        one = copy.deepcopy(FIXTURE["lessons"][1])
+        one["title_es"] = "Cómo son"
+        lexicon = {"cactus": "KAK-tus", "gardens": "GAR-dens"}
+        self.assertTrue(w.take(job, {"decision": "lessons", "lessons": [one], "lexicon": lexicon}, partial=True))
+        d = w.draft(job)
+        self.assertEqual([l["title_es"] for l in d["lessons"]], [FIXTURE["lessons"][0]["title_es"], "Cómo son",
+                                                                  FIXTURE["lessons"][2]["title_es"]])
+        self.assertEqual((d["topic"]["name_es"], d["lexicon"]), (FIXTURE["topic"]["name_es"], lexicon))   # object kept
+        self.assertFalse(w.take(job, {"decision": "lessons", "lessons": [one], "lexicon": []}))   # a write needs all three
+        self.assertIn("lessons 1, 2 and 3", job["errors"][0])
+
+    def test_a_row_topic_is_told_it_replaces_the_row(self):
+        header = prompts.task_header({"topic": "gen-photography", "interest": "la fotografía", "row": "photography"})
+        self.assertIn("the row `photography`", header)
+        self.assertIn("about liking photography", header)
+        self.assertNotIn("take photos", header)
+        owner = checks.existing_keywords()
+        self.assertEqual(prompts.near_keywords({"interest": "Yoga", "name_es": "Yoga"}, owner), ["yoga (topic fitness)"])
+        self.assertNotIn("fotografia (interest photography)",
+                         prompts.near_keywords({"interest": "la fotografía", "row": "photography"}, owner))
+
+    def test_two_cuts_fail_a_job_only_in_a_row(self):
+        broken = answer()
+        del broken["lessons"][1]["hunt"]
+        claude = ScriptedClaude(SCREEN_OK, llm.Truncated("max", 0.5), broken, llm.Truncated("max", 0.5), answer(),
+                                answer("approved", lessons=[], lexicon=[]))
+        store, bucket, queue = Store(), Bucket(), Queue()
+        w = worker.Worker(store, bucket, queue, Notifier(), Params({"anthropic-api-key": "k", "session-key": "s" * 40}),
+                          claude=claude, queue_url="q")
+        w._system = "SYSTEM PROMPT"
+        store.put({"pk": "req#huerta", "state": "queued", "created": 1, "updated": 1})
+        w.handle({"key": "huerta"})
+        while queue.sent:
+            w.handle(queue.sent.pop(0)[0])
+        self.assertEqual(store.items["gen#" + TOPIC]["state"], "ready")
+
+
 class Validator(unittest.TestCase):
     def test_the_fixture_is_valid_and_a_broken_one_is_not(self):
         entry = checks.catalogue_entry(TOPIC, FIXTURE["topic"])
@@ -568,10 +640,17 @@ class Prompt(unittest.TestCase):
         r = checks.respellings()
         a, b = prompts.system_prefix(r), prompts.system_prefix(dict(reversed(list(r.items()))))
         self.assertEqual(a, b)
-        for part in ("<authors_brief>", "### 4.4 Grammar by session", "<example_lessons>", "<shared_lexicon>",
-                     "# When to decline", "# The review checklist", "# Answer format", "[aficionado/a]", "bacán", "### 7.5 The generic topic",
-                     "never an assumed life", "5. An assumed life", "\"I want to learn about bees.\""):
+        for part in ("<authors_brief>", "### 4.4 Grammar by session", "<example_answer>", "<shared_lexicon>",
+                     "# When to decline", "# The review checklist", "# Answer format", "[aficionado/a]", "bacán",
+                     "never an assumed life", "5. An assumed life", "\"I want to learn about bees.\"", "**No `sound`**",
+                     "\"I'm a big fan of bees.\" is refused", "real: rei-AL", "paid, ran", "at least two other pieces"):
             self.assertIn(part, a)
+        # What a generated topic must not imitate: units 4 to 12, gates, the generic topic, hand-made lessons about a
+        # life ("I work", "I'm a nurse"), and a lesson schema that asks for a sound notice.
+        for part in ("## 14. Units 4 to 12", "### 4.6 ", "### 5.2 ", "### 7.5 ", "<lesson id=\"health-1\">", "## 1. Your batch"):
+            self.assertNotIn(part, a)
+        self.assertNotIn("sound", prompts.LESSON["properties"])
+        self.assertEqual(json.loads(prompts.example_answer())["lessons"][0]["id"], f"{TOPIC}-1")
         rows = json.loads((checks.REPO / "content" / "interests.json").read_text(encoding="utf-8"))["rows"]
         header = prompts.task_header({"topic": "gen-beekeeping", "interest": "la apicultura",
                                       "row_info": next(r for r in rows if r["id"] == "beekeeping")})

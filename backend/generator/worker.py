@@ -314,29 +314,48 @@ class Worker:
             self.charge(job, e.cost, e.usage)
             raise Stop(f"failed: {e}") from e
         self.charge(job, r.cost, r.usage)
+        job.pop("cut", None)   # "cut twice" means twice in a row, not twice in the life of the job
         log.info("job %s: %s cost %.4f tokens %s", job["topic"], kind, r.cost, r.usage)
         return r.data
 
-    def take(self, job, data):
-        """Keeps a lesson set from an answer. False when the answer has no usable set (the next repair says so)."""
+    def take(self, job, data, partial=False):
+        """Keeps a lesson set from an answer. False when the answer has no usable set (the next repair says so).
+        partial: a repair or a review rewrite, which may give only the lessons it changed (each whole) and may leave
+        out the topic entry; what it leaves out stays as in the current draft."""
         if data.get("decision") == "declined":
             raise Stop("declined: " + str(data.get("reason_es", ""))[:200])
-        lessons = sorted([x for x in data.get("lessons") or [] if isinstance(x, dict)], key=lambda x: x.get("lesson", 0))
-        if data.get("decision") != "lessons" or len(lessons) != 3 or not isinstance(data.get("topic"), dict):
-            job["errors"] = ["the answer must be decision \"lessons\" with the topic entry and exactly three lessons"]
+        old = self.draft(job) if partial and job.get("draft") else None
+        got = {}
+        for x in data.get("lessons") or []:
+            n = _session(x)
+            if n is not None:
+                got[n] = x
+        for n, lesson in enumerate((old or {}).get("lessons") or [], 1):
+            got.setdefault(n, lesson)
+        entry = data.get("topic") if isinstance(data.get("topic"), dict) else (old or {}).get("topic")
+        if data.get("decision") != "lessons" or sorted(got) != [1, 2, 3] or not isinstance(entry, dict):
+            job["errors"] = ["the answer must be decision \"lessons\" with the topic entry and lessons 1, 2 and 3 "
+                             "(a repair may give only the lessons it changes)"]
             return False
         topic = job["topic"]
+        lessons = [got[n] for n in (1, 2, 3)]
         for n, lesson in enumerate(lessons, 1):   # the ids we gave, whatever came back
-            lesson["topic"], lesson["id"] = topic, f"{topic}-{n}"
-        entry = dict(data["topic"])
+            lesson["topic"], lesson["id"], lesson["lesson"] = topic, f"{topic}-{n}", n
+        entry = dict(entry)
         owner = checks.existing_keywords(self.generated())
         entry["keywords"], dropped = checks.clean_keywords(list(entry.get("keywords") or []) + [], owner, job.get("row"))
-        lexicon = {}
-        for x in data.get("lexicon") or []:
-            if isinstance(x, dict) and isinstance(x.get("word"), str) and isinstance(x.get("say"), str):
-                lexicon[x["word"].strip()] = x["say"].strip()
+        # The lexicon additions: a list of {word, say} as the schema asks, or a {word: say} object as a stored draft
+        # used to show it (a model that copied it lost every addition). An answer that gives none keeps the draft's.
+        raw = data.get("lexicon")
+        pairs = raw.items() if isinstance(raw, dict) else [(x.get("word"), x.get("say")) for x in raw or [] if isinstance(x, dict)]
+        lexicon = {w.strip(): f.strip() for w, f in pairs if isinstance(w, str) and isinstance(f, str) and w.strip()}
+        if not lexicon and old:
+            lexicon = dict(old.get("lexicon") or {})
+        lexicon, fixed = checks.normalize(lessons, lexicon)
         job["draft"] = json.dumps({"topic": entry, "lessons": lessons, "lexicon": lexicon}, ensure_ascii=False)
-        job["dropped"] = dropped
+        job["dropped"], job["fixed"] = dropped, fixed[:40]
+        if fixed:
+            log.info("job %s: the worker fixed %d things: %s", topic, len(fixed), " | ".join(fixed[:10]))
         if data.get("issues"):
             job["issues"] = [str(i)[:300] for i in data["issues"]][:40]
         return True
@@ -378,20 +397,25 @@ class Worker:
                 job["draft"], job["warnings"] = json.dumps(d, ensure_ascii=False), warnings[:40]
         job["nits"], job["nits_dropped"] = applied, dropped
 
+    def taken(self, job):
+        """The keywords near this interest that other topics and interests already have (prompts.near_keywords)."""
+        return prompts.near_keywords(job, checks.existing_keywords(self.generated()))
+
     def step(self, job):
         phase = job.get("phase", "write")
         if phase == "write":
-            data = self.call(job, "write", prompts.write_user(job))
+            data = self.call(job, "write", prompts.write_user(job, self.taken(job)))
             if data is not None:
                 job["phase"] = "validate" if self.take(job, data) else "repair"
         elif phase == "repair":
             job["repairs"] = int(job.get("repairs", 0)) + 1
             if job["repairs"] > MAX_REPAIRS:
-                raise Stop("failed: still invalid after %d repairs: %s" % (MAX_REPAIRS, "; ".join(job.get("errors", []))[:200]))
+                raise Stop("failed: still invalid after %d repairs: %s" % (MAX_REPAIRS, "; ".join(job.get("errors", []))))
             draft = self.draft(job) if job.get("draft") else {}
-            data = self.call(job, "repair", prompts.repair_user(job, draft, job.get("errors") or [], job.get("warnings") or []))
+            data = self.call(job, "repair", prompts.repair_user(job, draft, job.get("errors") or [], job.get("warnings") or [],
+                                                                job.get("dropped") or [], job.get("fixed") or []))
             if data is not None:
-                job["phase"] = "validate" if self.take(job, data) else "repair"
+                job["phase"] = "validate" if self.take(job, data, partial=bool(draft)) else "repair"
         elif phase == "validate":
             d = self.draft(job)
             entry = checks.catalogue_entry(job["topic"], d["topic"])
@@ -399,9 +423,9 @@ class Worker:
             # along when errors do, and what is left of them is published and listed in the owner's email.
             errors, warnings = checks.validate_all(entry, d["lessons"], d["lexicon"], self.generated(), job.get("row"))
             job["warnings"] = warnings[:40]
-            if errors and job.get("dropped"):
-                errors += [f"keyword {k!r} was left out: it is too general, malformed, or another topic's or interest's"
-                           for k in job["dropped"]]
+            job["rounds"] = int(job.get("rounds", 0)) + 1
+            log.info("job %s: validator round %d: %d errors, %d warnings%s", job["topic"], job["rounds"], len(errors),
+                     len(warnings), (": " + " | ".join(errors[:8])) if errors else "")
             if not errors:
                 job["errors"] = []
                 job["phase"] = "publish" if job.get("approved") else "review"
@@ -409,7 +433,7 @@ class Worker:
                 job["errors"] = errors[:120]
                 job["phase"] = "repair"
         elif phase == "review":
-            data = self.call(job, "review", prompts.review_user(job, self.draft(job)))
+            data = self.call(job, "review", prompts.review_user(job, self.draft(job), job.get("warnings") or []))
             if data is None:
                 return
             job["reviews"] = int(job.get("reviews", 0)) + 1
@@ -422,7 +446,7 @@ class Worker:
                 job["state"] = "failed-review"
                 self.notify_failed_review(job)
                 raise Stop("failed-review: not approved after %d review rounds" % MAX_REVIEWS)
-            elif self.take(job, data):     # the reviewer's rewrite: validated again, with a fresh repair budget
+            elif self.take(job, data, partial=True):   # the reviewer's rewrite: validated again, with a fresh repair budget
                 job["approved"], job["repairs"], job["phase"] = False, 0, "validate"
             else:
                 raise Stop("failed: the review answered neither approval nor a lesson set")
@@ -540,6 +564,17 @@ class Worker:
                                   f"El generador de clases no pudo usar la clave guardada.\n\nRespuesta de la API: {error}\n\n"
                                   f"Revisa /realopenenglish/anthropic-api-key y, si la clave no pertenece a un espacio de trabajo "
                                   f"(workspace), guarda su ID en /realopenenglish/anthropic-workspace-id. Lo pendiente sigue en cola.")
+
+
+def _session(lesson):
+    """The session (1 to 3) of a lesson in an answer: its "lesson" field, else the number its id ends with."""
+    if not isinstance(lesson, dict):
+        return None
+    n = lesson.get("lesson")
+    if not isinstance(n, int) or isinstance(n, bool):
+        m = re.search(r"-(\d)$", str(lesson.get("id", "")))
+        n = int(m.group(1)) if m else None
+    return n if n in (1, 2, 3) else None
 
 
 def _gate_rows(topic):
