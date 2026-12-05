@@ -1,0 +1,291 @@
+{
+  "format": 2,
+  "id": "soccer-47",
+  "topic": "soccer",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Vamos al estadio",
+  "goal_es": "Vas a poder proponer ir al estadio, ofrecerte a comprar las entradas, comparar a tu equipo con el año pasado e invitar a alguien.",
+  "slots": [
+    {
+      "id": "stadwhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo te gustaría ir al estadio?",
+      "options": [
+        {
+          "en": "on Sunday",
+          "es": "el domingo",
+          "say": "on SAN-dei"
+        },
+        {
+          "en": "next week",
+          "es": "la próxima semana",
+          "say": "nekst uiik"
+        },
+        {
+          "en": "this weekend",
+          "es": "este fin de semana",
+          "say": "dis UIIK-end"
+        },
+        {
+          "en": "one day",
+          "es": "algún día",
+          "say": "uan dei"
+        }
+      ]
+    },
+    {
+      "id": "comp",
+      "type": "choice",
+      "ask_es": "¿Cómo está tu equipo este año?",
+      "options": [
+        {
+          "en": "better",
+          "es": "mejor",
+          "say": "BE-ter"
+        },
+        {
+          "en": "worse",
+          "es": "peor",
+          "say": "uers"
+        },
+        {
+          "en": "the same",
+          "es": "igual",
+          "say": "de seim"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Let's go to the stadium {stadwhen}.",
+      "es": "Vamos al estadio {stadwhen}.",
+      "say": "lets gou tu de STEI-di-am {stadwhen}"
+    },
+    {
+      "id": "p2",
+      "en": "I'll buy the tickets.",
+      "es": "Yo compro las entradas.",
+      "say": "ail bai de TI-kets"
+    },
+    {
+      "id": "p3",
+      "en": "My team is {comp} this year.",
+      "es": "Mi equipo está {comp} este año.",
+      "say": "mai tiim is {comp} dis yir"
+    },
+    {
+      "id": "p4",
+      "en": "Do you want to come?",
+      "es": "¿Quieres venir?",
+      "say": "du iu uant tu kam",
+      "reply": {
+        "en": "Yes, of course.",
+        "es": "Sí, claro.",
+        "say": "ies ov kors"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "It's more fun at the stadium.",
+      "es": "Es más entretenido en el estadio.",
+      "say": "its mor fan at de STEI-di-am"
+    }
+  ],
+  "words": [
+    {
+      "en": "buy",
+      "es": "comprar",
+      "say": "bai"
+    },
+    {
+      "en": "this",
+      "es": "este, esta",
+      "say": "dis"
+    },
+    {
+      "en": "come",
+      "es": "venir",
+      "say": "kam"
+    },
+    {
+      "en": "more",
+      "es": "más",
+      "say": "mor",
+      "note_es": "More fun: más entretenido."
+    },
+    {
+      "en": "fun",
+      "es": "entretenido, entretenida",
+      "say": "fan"
+    }
+  ],
+  "tip": {
+    "id": "ill-offer",
+    "title_es": "Para ofrecerte: I'll",
+    "scene_es": "Propones ir al estadio y te ofreces a comprar las entradas.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "I'll"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'll",
+        "I"
+      ]
+    },
+    "text_es": "«I buy» es lo que haces siempre. Para ofrecerte ahora: «I'll buy», yo compro.",
+    "why_es": "«I'll» es la forma corta para ofrecer algo en el momento: «I'll buy the tickets», «I'll bring the bread». Es lo que dices cuando te ofreces a hacer algo por otra persona."
+  },
+  "hunt": [
+    {
+      "en": "this year",
+      "es": "este año",
+      "say": "dis yir"
+    },
+    {
+      "en": "more",
+      "es": "más",
+      "say": "mor"
+    },
+    {
+      "en": "the fans",
+      "es": "la hinchada",
+      "say": "de fans",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "buy",
+      "options": [
+        "buy",
+        "come",
+        "more"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When do you want to go?",
+      "es": "¿Cuándo quieres ir?",
+      "say": "uen du iu uant tu gou",
+      "answer": "p1",
+      "keywords": [
+        "let's",
+        "stadium"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Who's going to buy the tickets?",
+      "es": "¿Quién va a comprar las entradas?",
+      "say": "jus GOU-ing tu bai de TI-kets",
+      "answer": "p2",
+      "keywords": [
+        "buy",
+        "tickets"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is it fun at the stadium?",
+      "es": "¿Es entretenido en el estadio?",
+      "say": "is it fan at de STEI-di-am",
+      "answer": "p5",
+      "keywords": [
+        "more",
+        "fun"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-45",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "soccer-45",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "soccer-19",
+      "phrase": "p2"
+    }
+  ],
+  "listen": {
+    "title_es": "Dos amigos hacen planes",
+    "gloss": [
+      {
+        "en": "house",
+        "es": "casa",
+        "say": "jaus"
+      },
+      {
+        "en": "drinks",
+        "es": "bebidas",
+        "say": "drinks"
+      }
+    ],
+    "lines": [
+      {
+        "who": "a",
+        "en": "Let's watch the game on Sunday.",
+        "es": "Veamos el partido el domingo.",
+        "say": "lets uach de gueim on SAN-dei"
+      },
+      {
+        "who": "b",
+        "en": "OK. At your house?",
+        "es": "Ya. ¿En tu casa?",
+        "say": "ou-KEI at ior jaus"
+      },
+      {
+        "who": "a",
+        "en": "Yes. I'll buy the drinks.",
+        "es": "Sí. Yo compro las bebidas.",
+        "say": "ies ail bai de drinks"
+      },
+      {
+        "who": "b",
+        "en": "Great. See you on Sunday.",
+        "es": "Bien. Nos vemos el domingo.",
+        "say": "greit sii iu on SAN-dei"
+      }
+    ],
+    "about_es": [
+      "De ver un partido juntos",
+      "De un viaje a la playa",
+      "De un cumpleaños"
+    ]
+  }
+}
