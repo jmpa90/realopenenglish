@@ -13,7 +13,9 @@
       {"en": "every night", "es": "todas las noches", "say": "EV-ri nait"},
       {"en": "almost every day", "es": "casi todos los días", "say": "OL-moust EV-ri dei"},
       {"en": "twice a week", "es": "dos veces a la semana", "say": "tuais a uiik"},
-      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"}
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "once a month", "es": "una vez al mes", "say": "uans a manz"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}
     ]},
     {"id": "nokind", "type": "choice", "ask_es": "¿Qué no lees?", "options": [
       {"en": "poetry", "es": "poesía", "say": "POU-e-tri"},

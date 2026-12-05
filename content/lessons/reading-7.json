@@ -1,0 +1,55 @@
+{
+  "format": 2,
+  "id": "reading-7",
+  "topic": "reading",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuántos libros y cuánto rato",
+  "goal_es": "Vas a poder decir cuántos libros hay en tu casa, cuándo tienes tiempo para leer, cuánto rato lees y preguntar cuántos libros tiene otra persona.",
+  "slots": [
+    {"id": "count", "type": "choice", "ask_es": "¿Cuántos libros hay en tu casa, más o menos?", "options": [{"en": "a few", "es": "unos pocos", "say": "a fiu"}, {"en": "about ten", "es": "unos diez", "say": "a-BAUT ten"}, {"en": "about twenty", "es": "unos veinte", "say": "a-BAUT TUEN-ti"}, {"en": "about fifty", "es": "unos cincuenta", "say": "a-BAUT FIF-ti"}, {"en": "about a hundred", "es": "unos cien", "say": "a-BAUT a JAN-dred"}, {"en": "a lot of", "es": "muchos", "say": "a lat ov"}]},
+    {"id": "freetime", "type": "choice", "ask_es": "¿Cuándo tienes tiempo para leer?", "options": [{"en": "at night", "es": "en la noche", "say": "at nait"}, {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"}, {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"}, {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"}, {"en": "on Mondays", "es": "los lunes", "say": "on MAN-deis"}, {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}]},
+    {"id": "mins", "type": "choice", "ask_es": "Cuando lees, ¿cuánto rato lees de una vez?", "options": [{"en": "ten minutes", "es": "diez minutos", "say": "ten MI-nits"}, {"en": "twenty minutes", "es": "veinte minutos", "say": "TUEN-ti MI-nits"}, {"en": "half an hour", "es": "media hora", "say": "jaf an AU-er"}, {"en": "an hour", "es": "una hora", "say": "an AU-er"}, {"en": "two hours", "es": "dos horas", "say": "tu AU-ers"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "There are {count} books in my house.", "es": "Hay {count} libros en mi casa.", "say": "der ar {count} buks in mai jaus"},
+    {"id": "p2", "en": "I have time to read {freetime}.", "es": "Tengo tiempo para leer {freetime}.", "say": "ai jav taim tu riid {freetime}"},
+    {"id": "p3", "en": "I read for {mins}.", "es": "Leo durante {mins}.", "say": "ai riid for {mins}"},
+    {"id": "p4", "en": "There are a lot of good books.", "es": "Hay muchos libros buenos.", "say": "der ar a lat ov gud buks"},
+    {"id": "p5", "en": "How many books do you have?", "es": "¿Cuántos libros tienes?", "say": "jau ME-ni buks du iu jav"}
+  ],
+  "words": [
+    {"en": "There are", "es": "hay", "say": "der ar", "note_es": "Se usa para varias cosas: there are ten books."},
+    {"en": "in my house", "es": "en mi casa", "say": "in mai jaus"},
+    {"en": "I have", "es": "tengo", "say": "ai jav"},
+    {"en": "time", "es": "tiempo", "say": "taim"},
+    {"en": "for", "es": "durante, por", "say": "for", "note_es": "Antes de cuánto rato: for an hour."},
+    {"en": "a lot of", "es": "mucho, mucha, muchos, muchas", "say": "a lat ov"},
+    {"en": "How many", "es": "cuántos, cuántas", "say": "jau ME-ni"}
+  ],
+  "tip": {"id": "there-are", "title_es": "Hay: There are", "scene_es": "Cuentas cuántos libros hay en tu casa.", "phrases": ["p1", "p4"], "focus": ["There are"], "show": {"kind": "missing", "options": ["There are", "There's"]}, "text_es": "Para varias cosas, «hay» es «There are». Para una sola es «There's»."},
+  "hunt": [
+    {"en": "a lot of", "es": "mucho, mucha, muchos, muchas", "say": "a lat ov"},
+    {"en": "time", "es": "tiempo", "say": "taim"},
+    {"en": "book fair", "es": "feria del libro", "say": "buk fer", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "time", "options": ["time", "for", "many"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "many", "options": ["many", "time", "lot"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How many books are in your house?", "es": "¿Cuántos libros hay en tu casa?", "say": "jau ME-ni buks ar in ior jaus", "answer": "p1", "keywords": ["there", "books"]},
+    {"id": "q2", "en": "When do you have time to read?", "es": "¿Cuándo tienes tiempo para leer?", "say": "uen du iu jav taim tu riid", "answer": "p2", "keywords": ["time"]},
+    {"id": "q3", "en": "Do you read for an hour?", "es": "¿Lees durante una hora?", "say": "du iu riid for an AU-er", "answer": "p3", "keywords": ["for"]}
+  ],
+  "review": [
+    {"lesson": "reading-5", "phrase": "p1"},
+    {"lesson": "reading-4", "phrase": "p1"},
+    {"lesson": "reading-2", "phrase": "p1"}
+  ]
+}

@@ -44,7 +44,7 @@
       "keywords": ["viaj*", "vacacion*", "turist*", "conocer paises", "conocer lugares", "mochil*", "avion*", "aeropuerto", "pasaje*", "playa*", "camping", "acampar", "torres del paine", "san pedro de atacama", "extranjero", "europa", "estados unidos", "eeuu", "miami", "disneyland", "disney world", "pasaporte", "crucero*", "road trip", "paseo*"]
     },
     {
-      "id": "reading", "kind": "hobby", "name_es": "Libros y lectura", "emoji": "📚", "sessions": 3,
+      "id": "reading", "kind": "hobby", "name_es": "Libros y lectura", "emoji": "📚", "sessions": 12,
       "search_en": ["book review", "short stories for beginners"],
       "keywords": ["libro*", "leer", "leyendo", "lectura*", "lector*", "novela*", "cuento*", "poesia", "poema*", "literatura", "comic*", "manga", "mangas", "biblioteca", "kindle", "audiolibro*", "escribir", "escritor*", "club de lectura", "harry potter", "ciencia ficcion"],
       "broad": ["escribir", "escritor*"]

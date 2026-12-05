@@ -1,0 +1,54 @@
+{
+  "format": 2,
+  "id": "reading-8",
+  "topic": "reading",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La última historia que leí",
+  "goal_es": "Vas a poder contar cómo fue la última historia que leíste, cómo quedaste al final, lo que más te gustó y dónde estabas ayer.",
+  "slots": [
+    {"id": "how", "type": "choice", "ask_es": "¿Cómo fue la última historia que leíste?", "options": [{"en": "great", "es": "muy buena", "say": "greit"}, {"en": "good", "es": "buena", "say": "gud"}, {"en": "beautiful", "es": "hermosa", "say": "BIU-ti-ful"}, {"en": "funny", "es": "divertida", "say": "FA-ni"}, {"en": "sad", "es": "triste", "say": "sad"}, {"en": "long", "es": "larga", "say": "long"}, {"en": "short", "es": "corta", "say": "short"}, {"en": "boring", "es": "aburrida", "say": "BO-ring"}]},
+    {"id": "endfeel", "type": "choice", "ask_es": "¿Cómo quedaste al final de esa historia?", "options": [{"en": "happy", "es": "feliz", "say": "JA-pi"}, {"en": "sad", "es": "triste", "say": "sad"}, {"en": "calm", "es": "[tranquilo/a]", "say": "kam"}, {"en": "surprised", "es": "[sorprendido/a]", "say": "ser-PRAISD"}, {"en": "bored", "es": "[aburrido/a]", "say": "bord"}, {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}]},
+    {"id": "best", "type": "choice", "ask_es": "¿Qué te gustó más de esa historia?", "options": [{"en": "the end", "es": "el final", "say": "de end"}, {"en": "the beginning", "es": "el comienzo", "say": "de bi-GUI-ning"}, {"en": "the first chapter", "es": "el primer capítulo", "say": "de ferst CHAP-ter"}, {"en": "the last page", "es": "la última página", "say": "de last peich"}, {"en": "the main character", "es": "el personaje principal", "say": "de mein KA-rak-ter"}]},
+    {"id": "ywhere", "type": "choice", "ask_es": "¿Dónde estabas ayer?", "options": [{"en": "at home", "es": "en la casa", "say": "at joum"}, {"en": "at work", "es": "en el trabajo", "say": "at uerk"}, {"en": "at the library", "es": "en la biblioteca", "say": "at de LAI-bre-ri"}, {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"}, {"en": "with friends", "es": "con amigos", "say": "uiz frends"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "It was a {how} story.", "es": "Fue una historia {how}.", "say": "it uas a {how} STO-ri"},
+    {"id": "p2", "en": "I was {endfeel} at the end.", "es": "Al final estaba {endfeel}.", "say": "ai uas {endfeel} at de end"},
+    {"id": "p3", "en": "My favorite part was {best}.", "es": "Lo que más me gustó fue {best}.", "say": "mai FEI-vrit part uas {best}"},
+    {"id": "p4", "en": "I was {ywhere} yesterday.", "es": "Ayer estaba {ywhere}.", "say": "ai uas {ywhere} IES-ter-dei"},
+    {"id": "p5", "en": "How was the book?", "es": "¿Cómo estuvo el libro?", "say": "jau uas de buk"}
+  ],
+  "words": [
+    {"en": "It was", "es": "fue, estuvo", "say": "it uas"},
+    {"en": "I was", "es": "estaba, estuve", "say": "ai uas"},
+    {"en": "at the end", "es": "al final", "say": "at de end"},
+    {"en": "part", "es": "parte", "say": "part"},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"}
+  ],
+  "tip": {"id": "was", "title_es": "Was: así se cuenta cómo estuvo", "scene_es": "Cuentas cómo fue la última historia que leíste.", "phrases": ["p1", "p2"], "focus": ["was"], "show": {"kind": "missing", "options": ["was", "is"]}, "text_es": "Para contar lo que ya pasó, «is» cambia a «was».", "why_es": "«It's a good story» es ahora. «It was a good story» es algo que ya pasó. Con I pasa lo mismo: «I'm sad» es ahora, «I was sad» fue antes."},
+  "hunt": [
+    {"en": "It was", "es": "fue, estuvo", "say": "it uas"},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "what a story", "es": "qué historia", "say": "uat a STO-ri", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "end", "options": ["end", "part", "story"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "was", "options": ["was", "part", "end"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How was the story?", "es": "¿Cómo estuvo la historia?", "say": "jau uas de STO-ri", "answer": "p1", "keywords": ["was"]},
+    {"id": "q2", "en": "What was your favorite part?", "es": "¿Qué fue lo que más te gustó?", "say": "uat uas ior FEI-vrit part", "answer": "p3", "keywords": ["favorite", "part"]},
+    {"id": "q3", "en": "Where were you yesterday?", "es": "¿Dónde estabas ayer?", "say": "uer uer iu IES-ter-dei", "answer": "p4", "keywords": ["was", "yesterday"]}
+  ],
+  "review": [
+    {"lesson": "reading-7", "phrase": "p1"},
+    {"lesson": "reading-5", "phrase": "p1"},
+    {"lesson": "reading-4", "phrase": "p2"}
+  ]
+}
