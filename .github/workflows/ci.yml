@@ -25,13 +25,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Backend tests
         working-directory: backend
-        run: python3 -m unittest -v test_app test_push
+        run: python3 -m unittest -v test_app test_push test_metrics
       # Email (docs/email.md): renderer, every email against its preview snapshot, the flows through the API, the
       # scheduled sends, bounces. A mailer that only records: nothing is ever sent.
       - name: Email tests
         run: |
           python3 -m unittest discover -v -s backend/mail -t backend -p 'test_*.py'
           python3 backend/mail/preview.py --check
+      # infra/site.yaml read with PyYAML: the metrics table, its rights, references that resolve (no AWS call).
+      - name: Stack template tests
+        run: python3 -m unittest -v infra/test_site.py
       # The lesson generator with Claude mocked. The SDK tests need the pinned SDK, built for the Lambda's Python
       # (3.13), so they run with the runner's 3.13 when it has one; the pipeline tests run either way.
       - name: Lesson generator tests
@@ -61,6 +64,7 @@ jobs:
           node tests/review.test.js
           node tests/pwa.test.js
           node tests/sounds.test.js
+          node tests/metrics.test.js
 
   # The browser walk (tests/live_check.js) against the local server, in Playwright's own Chromium, WebKit and
   # Firefox: the phones and the tablet in the engine they have, and a desktop window in all three. Linux WebKit is
@@ -121,6 +125,8 @@ jobs:
               z.write("backend/interest.py", "interest.py")
               write_mail(z)   # backend/mail: /api/mail/* (off until a sending domain exists, docs/email.md)
               z.write("backend/push.py", "push.py")
+              z.write("backend/metrics.py", "metrics.py")
+              z.write("backend/dashboard.py", "dashboard.py")
               z.writestr("index.py", "from app import handler\n")
           PY
           aws lambda update-function-code --function-name "$API_FUNCTION" --zip-file fileb://api.zip --query CodeSha256 --output text
@@ -216,6 +222,7 @@ jobs:
           check /404.html 'Volver al inicio' || fail=1
           check /js/logic.js 'buildHandoff' || fail=1
           check /js/own.js 'genWants' || fail=1
+          check /js/metrics.js 'sendBeacon' || fail=1
           check /js/app/handoff.js 'handoffCard' || fail=1
           check /js/player.js 'listenAns' || fail=1
           check /js/app/landing.js 'introSlot' || fail=1

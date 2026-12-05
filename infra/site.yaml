@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: English-learning site. Private S3 bucket and a Lambda API (login, profiles) behind one CloudFront distribution, the lesson generator (a queue and a worker Lambda), off until an API key is stored, and email through SES (off until a sending domain exists).
+Description: English-learning site. Private S3 bucket and a Lambda API (login, profiles) behind one CloudFront distribution, the lesson generator (a queue and a worker Lambda), off until an API key is stored, and email through SES (off until a sending domain exists), and anonymous daily usage counters.
 
 Parameters:
   OriginSecret:
@@ -34,6 +34,28 @@ Resources:
       SSESpecification:
         SSEEnabled: true
       # Rate-limit counters and generator requests carry a "ttl" (epoch seconds) and expire on their own.
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+
+  # Anonymous usage counters (backend/metrics.py, docs/metrics.md): one item per day, "m#YYYY-MM-DD", and short-lived
+  # abuse-limit items "rl#<keyed hash>". Every item carries "ttl" and DynamoDB deletes it: days after 400 days, limits
+  # after two. Kept apart from the accounts table so it holds no account data, has no backups that outlive the
+  # retention (no point-in-time recovery) and goes away with the stack.
+  MetricsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+      SSESpecification:
+        SSEEnabled: true
       TimeToLiveSpecification:
         AttributeName: ttl
         Enabled: true
@@ -73,6 +95,10 @@ Resources:
               - Effect: Allow
                 Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:DeleteItem, dynamodb:Query]
                 Resource: !GetAtt PushTable.Arn
+              # The beacon adds to counters; the owner's dashboard reads days back. Nothing deletes or scans.
+              - Effect: Allow
+                Action: [dynamodb:UpdateItem, dynamodb:BatchGetItem]
+                Resource: !GetAtt MetricsTable.Arn
 
   # The daily reminder (backend/push.py, docs/pwa.md): one item per phone that asked for it (its push address, the
   # time it chose and its time zone), under the quarter hour it is due. Nothing else about the learner.
@@ -134,6 +160,7 @@ Resources:
           ORIGIN_SECRET: !Ref OriginSecret
           QUEUE_URL: !Ref GeneratorQueue
           PUSH_TABLE: !Ref PushTable
+          METRICS_TABLE: !Ref MetricsTable
       Code:
         # Placeholder: infra/deploy.sh uploads the real code (backend/app.py) right after the stack is ready.
         ZipFile: |
@@ -223,6 +250,10 @@ Resources:
                 Resource:
                   - !Sub ['arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/${Name}', {Name: !If [HasMailDomain, !Ref MailDomain, no-domain-yet.invalid]}]
                   - !Sub 'arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:configuration-set/${MailConfigurationSet}'
+              # How generator work ended and what it cost, added to the day's counters (backend/generator/tally.py).
+              - Effect: Allow
+                Action: dynamodb:UpdateItem
+                Resource: !GetAtt MetricsTable.Arn
               - Effect: Allow
                 Action: ssm:GetParameters
                 Resource:
@@ -252,6 +283,7 @@ Resources:
           SSM_PREFIX: /realopenenglish
           GEN_PREFIX: content/generated/
           ROE_REPO: /var/task/repo
+          METRICS_TABLE: !Ref MetricsTable
       Code:
         # Placeholder: CI uploads the real package (tools/build_worker.py). Until then a message waits and retries.
         ZipFile: |
@@ -661,3 +693,5 @@ Outputs:
     Value: !Sub '${MailIdentity.DkimDNSTokenName3} CNAME ${MailIdentity.DkimDNSTokenValue3}'
   PushTable:
     Value: !Ref PushTable
+  MetricsTable:
+    Value: !Ref MetricsTable
