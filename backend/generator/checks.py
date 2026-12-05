@@ -9,6 +9,11 @@ exactly as CI runs it on the repository. What this module adds is only what a sc
   - when the topic takes over an interest row, that row leaves the copy of content/interests.json, as it would
     when a hand-made topic replaces a row;
   - topics generated earlier join the catalogue copy, so keywords never collide with theirs.
+
+normalize() is the one thing the worker does to a draft before the validator sees it, and only where the content
+has a single right answer the model may have missed: a notice the page never shows before week 5 is left out, a
+lexicon addition of a word that already has a respelling is dropped (the existing form wins, as the validator
+would insist, but on lessons the model never saw), and a word with a binding respelling is written in it.
 """
 import contextlib
 import importlib.util
@@ -24,8 +29,12 @@ from paths import REPO
 STOP_KEYWORDS = {"ver", "jugar", "hacer", "trabajo", "trabajar", "casa", "musica", "cosas", "gente", "personas", "mundo",
                  "aprender", "clases", "curso", "hobby", "hobbies", "pasatiempo", "tiempo", "libre", "gusta", "encanta"}
 KEYWORD_RE = re.compile(r"[a-z0-9]+( [a-z0-9]+)*\*?")
+# Fields a lesson of sessions 1 to 3 never shows: the page has no sound notice before week 5 (docs/course-plan.md,
+# decision 11) and "listen" starts in unit 5; a phrase's "reply" starts in unit 3.
+UNSHOWN = ("sound", "listen")
 
 _vc = None
+_cache = {}
 
 
 def validator():
@@ -142,12 +151,100 @@ def validate_all(entry, lessons, lexicon, extra_topics=(), replaces_row=None):
 
 
 def respellings():
-    """{word: form} for every word the existing lessons respell, as the validator collects them (ctx.seen)."""
+    """{word: form} for every word the existing lessons respell, as the validator collects them (ctx.seen). Read once:
+    the content does not change while the worker runs."""
+    if "seen" not in _cache:
+        vc = validator()
+        rep = vc.Report()
+        cat, interests = _load("content/catalogue.json"), _load("content/interests.json")
+        ctx = vc.Context(vc.check_catalogue(rep, cat, {}), interests, vc.load_lexicon(rep), _load("content/handoff.json"))
+        vc.check_interests(rep, interests, {}, ctx.lexicon, ctx.seen)
+        for path in sorted((REPO / "content" / "lessons").glob("*.json")):
+            vc.check_lesson(rep, path, json.loads(path.read_text(encoding="utf-8")), ctx)
+        _cache["seen"] = {w: next(iter(forms)) for w, forms in ctx.seen.items() if len(forms) == 1}
+    return dict(_cache["seen"])
+
+
+def shared_lexicon():
+    """{word: form, or a list of forms} of content/say-lexicon.json and the batch files of content/lexicon/, the shared
+    file winning, as the validator loads them."""
+    if "lexicon" not in _cache:
+        lex = dict(_load("content/say-lexicon.json")["words"])
+        for path in sorted((REPO / "content" / "lexicon").glob("*.json")):
+            for w, f in json.loads(path.read_text(encoding="utf-8")).get("words", {}).items():
+                lex.setdefault(w, f)
+        _cache["lexicon"] = lex
+    return dict(_cache["lexicon"])
+
+
+def spanish_names():
+    """Words whose respelling in use is a name said its own way, not the English word (pronounce.ACCEPTED: "real" is
+    rei-AL, Real Madrid): a lesson that means the English word has to say something else."""
+    return {w: f for (w, f), why in validator().ACCEPTED.items() if "not the " in why}
+
+
+def _say_fixed(en, say, forms):
+    """say with each word that has a binding form (forms: {word: form}) written in it. Unchanged when en and say do
+    not line up word for word: the validator reports that, as check_say does."""
     vc = validator()
-    rep = vc.Report()
-    cat, interests = _load("content/catalogue.json"), _load("content/interests.json")
-    ctx = vc.Context(vc.check_catalogue(rep, cat, {}), interests, vc.load_lexicon(rep), _load("content/handoff.json"))
-    vc.check_interests(rep, interests, {}, ctx.lexicon, ctx.seen)
-    for path in sorted((REPO / "content" / "lessons").glob("*.json")):
-        vc.check_lesson(rep, path, json.loads(path.read_text(encoding="utf-8")), ctx)
-    return {w: next(iter(forms)) for w, forms in ctx.seen.items() if len(forms) == 1}
+    et, st = vc.en_tokens(en), vc.say_tokens(say)
+    if len(et) != len(st):
+        return say
+    out = []
+    for (ek, ev), (sk, sv) in zip(et, st):
+        if sk == "slot":
+            out.append("{" + sv + "}")
+            continue
+        if ek == "word":
+            sv = forms.get(ev if ev.isupper() and ev in forms else ev.lower(), sv)
+        out.append(sv)
+    return " ".join(out)
+
+
+def _spoken(lesson):
+    """Every item of a lesson that carries en and say."""
+    items = []
+    for p in lesson.get("phrases") or []:
+        items += [p, p.get("skip"), p.get("reply")] if isinstance(p, dict) else []
+    for q in lesson.get("dialogue") or []:
+        items += [q, q.get("skip")] if isinstance(q, dict) else []
+    items += list(lesson.get("words") or []) + list(lesson.get("hunt") or [])
+    for s in lesson.get("slots") or []:
+        items += list(s.get("options") or []) if isinstance(s, dict) else []
+    return [x for x in items if isinstance(x, dict) and isinstance(x.get("en"), str) and isinstance(x.get("say"), str)]
+
+
+def normalize(lessons, additions):
+    """Fixes a draft in place where the content has one right answer (module docstring); returns (the lexicon additions
+    kept, one note per change). additions: {word: respelling} as the model gave them."""
+    notes = []
+    for lesson in lessons:
+        for field in UNSHOWN:
+            if lesson.pop(field, None) is not None:
+                notes.append(f"{lesson.get('id')}: '{field}' left out (sessions 1 to 3 show none)")
+        for i, p in enumerate(lesson.get("phrases") or []):
+            if isinstance(p, dict) and p.pop("reply", None) is not None:
+                notes.append(f"{lesson.get('id')}: phrases[{i}].reply left out (replies start in unit 3)")
+    shared, seen, names = shared_lexicon(), respellings(), spanish_names()
+    kept = {}
+    for word, form in additions.items():
+        key = word if word.isupper() else word.lower()
+        known = shared.get(key, seen.get(key))
+        if known is not None:
+            notes.append(f"lexicon: '{word}' is already respelled {known!r}; the addition {form!r} is dropped")
+        else:
+            kept[key] = form
+    # The binding forms: the shared lexicon's (a single form), then the form every lesson already uses (but not a name
+    # said its own way: an English "real" is not "rei-AL"), then the draft's own additions. "live" has two.
+    forms = {w: f for w, f in shared.items() if isinstance(f, str)}
+    for w, f in list(seen.items()) + list(kept.items()):
+        if w not in names:
+            forms.setdefault(w, f)
+    forms.pop("live", None)
+    for lesson in lessons:
+        for item in _spoken(lesson):
+            fixed = _say_fixed(item["en"], item["say"], forms)
+            if fixed.split() != item["say"].split():
+                notes.append(f"{lesson.get('id')}: «{item['en']}» respelled {fixed!r}, not {item['say']!r}")
+                item["say"] = fixed
+    return kept, notes
