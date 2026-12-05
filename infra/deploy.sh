@@ -54,7 +54,7 @@ import sys, zipfile
 sys.path.insert(0, sys.argv[3])
 from build_mail import write_mail
 with zipfile.ZipFile(sys.argv[2], "w", zipfile.ZIP_DEFLATED) as z:
-    for name in ("app.py", "interest.py", "push.py"):
+    for name in ("app.py", "interest.py", "push.py", "metrics.py", "dashboard.py"):
         z.write(f"{sys.argv[1]}/{name}", name)
     write_mail(z)
     z.writestr("index.py", "from app import handler\n")
