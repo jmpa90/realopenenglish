@@ -1,0 +1,288 @@
+{
+  "format": 2,
+  "id": "health-23",
+  "topic": "health",
+  "lesson": 23,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "El día de alguien de mi trabajo",
+  "goal_es": "Vas a poder contar a qué hora entra a trabajar esa persona, qué día no trabaja, qué idioma habla y cuándo trabajan juntos.",
+  "slots": [
+    {
+      "id": "mate",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien trabajas?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 15
+    },
+    {
+      "id": "mstart",
+      "type": "choice",
+      "ask_es": "¿A qué hora entra a trabajar? Elige la más cercana",
+      "options": [
+        {
+          "en": "seven",
+          "es": "las siete",
+          "say": "SE-ven"
+        },
+        {
+          "en": "seven thirty",
+          "es": "las siete y media",
+          "say": "SE-ven ZER-ti"
+        },
+        {
+          "en": "eight",
+          "es": "las ocho",
+          "say": "eit"
+        },
+        {
+          "en": "eight thirty",
+          "es": "las ocho y media",
+          "say": "eit ZER-ti"
+        },
+        {
+          "en": "nine",
+          "es": "las nueve",
+          "say": "nain"
+        },
+        {
+          "en": "seven at night",
+          "es": "las siete de la noche",
+          "say": "SE-ven at nait"
+        },
+        {
+          "en": "eight at night",
+          "es": "las ocho de la noche",
+          "say": "eit at nait"
+        }
+      ]
+    },
+    {
+      "id": "mday",
+      "type": "choice",
+      "ask_es": "¿Cuándo no trabaja esa persona?",
+      "options": [
+        {
+          "en": "on Sundays",
+          "es": "los domingos",
+          "say": "on SAN-deis"
+        },
+        {
+          "en": "on Saturdays",
+          "es": "los sábados",
+          "say": "on SA-ter-deis"
+        },
+        {
+          "en": "on Mondays",
+          "es": "los lunes",
+          "say": "on MAN-deis"
+        },
+        {
+          "en": "on weekends",
+          "es": "los fines de semana",
+          "say": "on UIIK-ends"
+        },
+        {
+          "en": "at night",
+          "es": "de noche",
+          "say": "at nait"
+        }
+      ]
+    },
+    {
+      "id": "mlang",
+      "type": "choice",
+      "ask_es": "¿Qué idioma habla esa persona?",
+      "options": [
+        {
+          "en": "Spanish",
+          "es": "español",
+          "say": "SPA-nish"
+        },
+        {
+          "en": "a little English",
+          "es": "un poco de inglés",
+          "say": "a LI-tol IN-glish"
+        },
+        {
+          "en": "English",
+          "es": "inglés",
+          "say": "IN-glish"
+        },
+        {
+          "en": "two languages",
+          "es": "dos idiomas",
+          "say": "tu LAN-güi-yis"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{mate} starts at {mstart}.",
+      "es": "{mate} entra a trabajar a {mstart}.",
+      "say": "{mate} starts at {mstart}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} doesn't work {mday}.",
+      "es": "No trabaja {mday}.",
+      "say": "{he} DA-sent uerk {mday}"
+    },
+    {
+      "id": "p3",
+      "en": "{he} speaks {mlang}.",
+      "es": "Habla {mlang}.",
+      "say": "{he} spiiks {mlang}"
+    },
+    {
+      "id": "p4",
+      "en": "Do you know {mate}?",
+      "es": "¿Conoces a {mate}?",
+      "say": "du iu nou {mate}",
+      "reply": {
+        "en": "Yes, I do.",
+        "es": "Sí.",
+        "say": "ies ai du"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "We work together.",
+      "es": "Trabajamos juntos.",
+      "say": "ui uerk tu-GUE-der"
+    }
+  ],
+  "words": [
+    {
+      "en": "starts",
+      "es": "empieza, entra (otra persona)",
+      "say": "starts"
+    },
+    {
+      "en": "speaks",
+      "es": "habla (otra persona)",
+      "say": "spiiks"
+    },
+    {
+      "en": "know",
+      "es": "conocer, saber",
+      "say": "nou"
+    },
+    {
+      "en": "together",
+      "es": "juntos, juntas",
+      "say": "tu-GUE-der"
+    }
+  ],
+  "tip": {
+    "id": "doesnt",
+    "title_es": "Doesn't para otra persona",
+    "scene_es": "Cuentas qué día no trabaja esa persona.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "doesn't"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "doesn't",
+        "don't"
+      ]
+    },
+    "text_es": "Tú: «I don't work». Otra persona: «doesn't work».",
+    "why_es": "Para ti es don't: «I don't work on Sundays». Para otra persona es doesn't: «She doesn't work on Sundays». La acción queda sin s: doesn't work, no doesn't works."
+  },
+  "hunt": [
+    {
+      "en": "speaks",
+      "es": "habla",
+      "say": "spiiks"
+    },
+    {
+      "en": "together",
+      "es": "juntos",
+      "say": "tu-GUE-der"
+    },
+    {
+      "en": "my new coworker",
+      "es": "mi colega nuevo",
+      "say": "mai nu KOU-uer-ker",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "doesn't",
+      "options": [
+        "doesn't",
+        "work",
+        "speaks"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What time does {mate} start?",
+      "es": "¿A qué hora entra {mate}?",
+      "say": "uat taim das {mate} start",
+      "answer": "p1",
+      "keywords": [
+        "starts"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Does {mate} speak English?",
+      "es": "¿{mate} habla inglés?",
+      "say": "das {mate} spiik IN-glish",
+      "answer": "p3",
+      "keywords": [
+        "speaks"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you work with {mate}?",
+      "es": "¿Trabajas con {mate}?",
+      "say": "du iu uerk uiz {mate}",
+      "answer": "p5",
+      "keywords": [
+        "together"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-21",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "health-7",
+      "phrase": "p2"
+    }
+  ]
+}
