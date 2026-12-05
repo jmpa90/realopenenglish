@@ -1,0 +1,312 @@
+{
+  "format": 2,
+  "id": "health-37",
+  "topic": "health",
+  "lesson": 37,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi último turno, en orden",
+  "goal_es": "Vas a poder contar en orden tu último turno: a qué hora llegaste, qué hiciste primero, a cuántos pacientes atendiste y qué hiciste después.",
+  "slots": [
+    {
+      "id": "arrived",
+      "type": "choice",
+      "ask_es": "¿A qué hora llegaste a tu último turno? Elige la más cercana",
+      "options": [
+        {
+          "en": "seven",
+          "es": "las siete",
+          "say": "SE-ven"
+        },
+        {
+          "en": "seven thirty",
+          "es": "las siete y media",
+          "say": "SE-ven ZER-ti"
+        },
+        {
+          "en": "eight",
+          "es": "las ocho",
+          "say": "eit"
+        },
+        {
+          "en": "eight thirty",
+          "es": "las ocho y media",
+          "say": "eit ZER-ti"
+        },
+        {
+          "en": "nine",
+          "es": "las nueve",
+          "say": "nain"
+        },
+        {
+          "en": "seven at night",
+          "es": "las siete de la noche",
+          "say": "SE-ven at nait"
+        },
+        {
+          "en": "eight at night",
+          "es": "las ocho de la noche",
+          "say": "eit at nait"
+        }
+      ]
+    },
+    {
+      "id": "firstdid",
+      "type": "choice",
+      "ask_es": "En tu último turno, ¿qué hiciste primero?",
+      "options": [
+        {
+          "en": "had a coffee",
+          "es": "me tomé un café",
+          "say": "jad a KO-fi"
+        },
+        {
+          "en": "washed my hands",
+          "es": "me lavé las manos",
+          "say": "uasht mai jands"
+        },
+        {
+          "en": "read the notes",
+          "es": "leí las notas del turno",
+          "say": "riid de nouts"
+        },
+        {
+          "en": "said hello",
+          "es": "saludé",
+          "say": "sed je-LOU"
+        }
+      ]
+    },
+    {
+      "id": "nsaw",
+      "type": "choice",
+      "ask_es": "¿A cuántos pacientes atendiste?",
+      "options": [
+        {
+          "en": "one patient",
+          "es": "a un paciente",
+          "say": "uan PEI-shent"
+        },
+        {
+          "en": "a few patients",
+          "es": "a pocos pacientes",
+          "say": "a fiu PEI-shents"
+        },
+        {
+          "en": "about five patients",
+          "es": "a unos cinco pacientes",
+          "say": "a-BAUT faiv PEI-shents"
+        },
+        {
+          "en": "about ten patients",
+          "es": "a unos diez pacientes",
+          "say": "a-BAUT ten PEI-shents"
+        },
+        {
+          "en": "about twenty patients",
+          "es": "a unos veinte pacientes",
+          "say": "a-BAUT TUEN-ti PEI-shents"
+        },
+        {
+          "en": "many patients",
+          "es": "a muchos pacientes",
+          "say": "ME-ni PEI-shents"
+        }
+      ]
+    },
+    {
+      "id": "tookwhat",
+      "type": "choice",
+      "ask_es": "Después del turno, ¿qué tomaste?",
+      "options": [
+        {
+          "en": "the bus",
+          "es": "la micro",
+          "say": "de bas"
+        },
+        {
+          "en": "the metro",
+          "es": "el metro",
+          "say": "de ME-trou"
+        },
+        {
+          "en": "a taxi",
+          "es": "un taxi",
+          "say": "a TAK-si"
+        },
+        {
+          "en": "a break",
+          "es": "un descanso",
+          "say": "a breik"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I got to work at {arrived}.",
+      "es": "Llegué al trabajo a {arrived}.",
+      "say": "ai gat tu uerk at {arrived}"
+    },
+    {
+      "id": "p2",
+      "en": "First, I {firstdid}.",
+      "es": "Primero {firstdid}.",
+      "say": "ferst ai {firstdid}"
+    },
+    {
+      "id": "p3",
+      "en": "Then I saw {nsaw}.",
+      "es": "Después atendí {nsaw}.",
+      "say": "den ai so {nsaw}"
+    },
+    {
+      "id": "p4",
+      "en": "After that, I took {tookwhat}.",
+      "es": "Después de eso tomé {tookwhat}.",
+      "say": "AF-ter dat ai tuk {tookwhat}"
+    },
+    {
+      "id": "p5",
+      "en": "What did you do yesterday?",
+      "es": "¿Qué hiciste ayer?",
+      "say": "uat did iu du IES-ter-dei",
+      "reply": {
+        "en": "I worked all day.",
+        "es": "Trabajé todo el día.",
+        "say": "ai uerkt ol dei"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "got to",
+      "es": "llegué a",
+      "say": "gat tu"
+    },
+    {
+      "en": "saw",
+      "es": "vi; con pacientes, atendí",
+      "say": "so"
+    },
+    {
+      "en": "After that",
+      "es": "después de eso",
+      "say": "AF-ter dat"
+    },
+    {
+      "en": "took",
+      "es": "tomé",
+      "say": "tuk"
+    }
+  ],
+  "tip": {
+    "id": "first-then-after",
+    "title_es": "First, then, after that",
+    "scene_es": "Cuentas tu último turno en orden.",
+    "phrases": [
+      "p4"
+    ],
+    "focus": [
+      "After that"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "After that",
+        "First"
+      ]
+    },
+    "text_es": "Para contar en orden: «First», después «Then» y al final «After that».",
+    "why_es": "Para contar algo en orden hay tres palabras: First, «primero»; Then, «después»; After that, «después de eso». Con ellas, tu turno se entiende como una historia."
+  },
+  "hunt": [
+    {
+      "en": "saw",
+      "es": "vi",
+      "say": "so"
+    },
+    {
+      "en": "after that",
+      "es": "después de eso",
+      "say": "AF-ter dat"
+    },
+    {
+      "en": "long night",
+      "es": "noche larga",
+      "say": "long nait",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "saw",
+      "options": [
+        "saw",
+        "got",
+        "did"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What time did you get to work?",
+      "es": "¿A qué hora llegaste al trabajo?",
+      "say": "uat taim did iu guet tu uerk",
+      "answer": "p1",
+      "keywords": [
+        "got"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you do first?",
+      "es": "¿Qué hiciste primero?",
+      "say": "uat did iu du ferst",
+      "answer": "p2",
+      "keywords": [
+        "first"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How many patients did you see?",
+      "es": "¿A cuántos pacientes atendiste?",
+      "say": "jau ME-ni PEI-shents did iu sii",
+      "answer": "p3",
+      "keywords": [
+        "saw"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-25",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "health-9",
+      "phrase": "p1"
+    }
+  ]
+}
