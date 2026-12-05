@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#fffcf8">
+<title>Mini historieta · prototipo</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+  .lead-h { font-size: 1.6rem; margin: .2rem 0 .5rem; }
+  .chip { min-height: 2.75rem; padding: .3rem .8rem; border-radius: 1rem; border: 2px solid var(--edge); background: var(--sheet); font-weight: 600; font-size: 1rem; flex: none; }
+  .chip[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); box-shadow: inset 0 0 0 1px var(--primary); }
+  .stories { display: grid; gap: .8rem; margin: .6rem 0 0; }
+  .story { display: block; width: 100%; text-align: left; padding: 0; border-radius: 1.3rem; overflow: hidden; border: 3px solid var(--ink); background: var(--sheet);
+    box-shadow: 0 4px 0 var(--ink); margin-bottom: 4px; touch-action: manipulation; }
+  .story:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+  .story .pic { aspect-ratio: 360 / 230; max-height: 11.5rem; width: 100%; }
+  .story span { display: block; padding: .55rem .9rem .7rem; border-top: 3px solid var(--ink); }
+  .story b { font-family: var(--read); font-size: 1.3rem; font-weight: 800; letter-spacing: -.01em; display: block; }
+  .story small { font-size: 1rem; color: var(--ink-2); }
+  .story[disabled] { opacity: .6; }
+  /* a comic panel: what is said above, the people below */
+  .comic { margin: 0; border: 3px solid var(--ink); border-radius: 1.3rem; overflow: hidden; display: flex; flex-direction: column; }
+  .bubs { display: flex; flex-direction: column; gap: .75rem; padding: .8rem .75rem .9rem; }
+  .bub { position: relative; display: block; max-width: 86%; text-align: left; background: #fff; border: 2.5px solid var(--ink); border-radius: 1.25rem;
+    padding: .4rem .85rem .55rem; touch-action: manipulation; }
+  .bub::after { content: ""; position: absolute; bottom: -9px; width: 15px; height: 15px; background: inherit; border-right: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); transform: rotate(45deg); }
+  .bub.a { align-self: flex-start; } .bub.a::after { left: 1.6rem; }
+  .bub.b { align-self: flex-end; background: #f3f6ff; } .bub.b::after { right: 1.6rem; }
+  .bub .nm { display: block; font-size: .9rem; font-weight: 600; color: var(--ink-2); }
+  .bub .en { display: block; font-size: 1.4rem; }
+  .bub .es { display: block; margin-top: .1rem; }
+  .bub.wait { visibility: hidden; }
+  .bub.now { box-shadow: 0 0 0 4px var(--sun); }
+  .no-es .bub .es { display: none; }
+  .art { display: block; width: 100%; padding: 0; margin-top: auto; }
+  .art .pic { aspect-ratio: 360 / 230; }
+  /* the end: the four panels as one comic page, two by two, the English only */
+  .page { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: .7rem 0 .2rem; }
+  .page .comic { border-width: 2.5px; border-radius: 1rem; }
+  .page .bubs { gap: .5rem; padding: .45rem .4rem .55rem; }
+  .page .bub { max-width: 100%; min-height: 2.75rem; display: flex; align-items: center; padding: .25rem .55rem; border-width: 2px; border-radius: .85rem; }
+  .page .bub .nm, .page .bub .es { display: none; }
+  .page .bub .en { font-size: 1rem; line-height: 1.2; }
+  .page .bub::after { width: 9px; height: 9px; bottom: -6px; border-right-width: 2px; border-bottom-width: 2px; }
+  .page .bub.a::after { left: 1rem; } .page .bub.b::after { right: 1rem; }
+  .page .bub.now { box-shadow: 0 0 0 3px var(--sun); }
+  .after { display: grid; gap: .5rem; margin: .8rem 0 .4rem; }
+  .ended #es { visibility: hidden; }
+  .moment { display: flex; gap: .7rem; align-items: center; }
+  .moment .face { width: 4rem; height: 4rem; border-radius: 50%; flex: none; }
+  .legend { font-size: 1rem; color: var(--ink-2); }
+</style></head>
+<body>
+<div class="app">
+  <header class="top"><a class="x" href="./" aria-label="Salir del prototipo"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a><div class="dots" id="dots" aria-hidden="true"></div>
+    <button class="chip" id="es" aria-pressed="true">Español</button></header>
+  <main class="main" id="main"><p class="soft">Cargando…</p></main>
+</div>
+<p id="live" class="vh" role="status" aria-live="polite"></p>
+<script src="../../js/audiokey.js"></script>
+<script src="kit.js"></script>
+<script src="art.js"></script>
+<script>
+'use strict';
+/* «Mini historieta»: four panels with the learner's own phrases in the bubbles (sample answers in the slots), two
+   people and two voices: "Tú" says the learner's phrases (the lesson voice, af_heart); the other person answers with
+   a line of a later class of the same topic, the second voice of the lessons (am_michael). Each bubble plays when
+   it appears and lights its words; a tap moves on. */
+const STORIES = {
+  futbol: { title: 'Un domingo de fútbol', sub: 'Tú y Pablo, tu amigo, ven el partido.', names: { a: 'Tú', b: 'Pablo' }, cover: 's1', face: 'tu',
+    lessons: ['soccer-1', 'soccer-2', 'soccer-35', 'soccer-39', 'soccer-47'],
+    panels: [
+      { art: 's1', tint: 't-sun', label: 'Tú y Pablo en el sofá, frente a la tele', lines: [
+        { who: 'a', en: 'I never miss [the big games].', es: 'Nunca me pierdo los partidos importantes.' },
+        { who: 'b', en: "Yes. It's on TV now.", es: 'Sí. Está en la tele ahora.' }] },
+      { art: 's2', tint: 't-sky', label: 'Tú, con el banderín de tu equipo', lines: [
+        { who: 'a', en: 'My favorite team is [Colo-Colo].', es: 'Mi equipo favorito es Colo-Colo.' }] },
+      { art: 's3', tint: 't-green', label: 'Un gol: los dos lo celebran', lines: [
+        { who: 'a', en: "It's [exciting].", es: 'Es emocionante.' },
+        { who: 'b', en: 'It was amazing.', es: 'Estuvo increíble.' }] },
+      { art: 's4', tint: 't-rose', label: 'Pablo se despide en la puerta', lines: [
+        { who: 'a', en: 'I watch the games [on weekends].', es: 'Veo los partidos los fines de semana.' },
+        { who: 'b', en: 'Great. See you on Sunday.', es: 'Bien. Nos vemos el domingo.' }] }] },
+  familia: { title: 'Almuerzo en familia', sub: 'Tú y tu hijo, un domingo en la mesa.', names: { a: 'Tú', b: 'Tu hijo' }, cover: 'f2', face: 'abuela',
+    lessons: ['family-1', 'family-2', 'family-36', 'family-44', 'cooking-51'],
+    panels: [
+      { art: 'f1', tint: 't-sky', label: 'Tú en la mesa, con la olla lista', lines: [
+        { who: 'a', en: 'I eat with my family [on Sundays].', es: 'Como con mi familia los domingos.' }] },
+      { art: 'f2', tint: 't-sun', label: 'La familia en la mesa; tu hijo te pasa el pan', lines: [
+        { who: 'a', en: 'I have [a big family].', es: 'Tengo una familia grande.' },
+        { who: 'b', en: 'Here you go.', es: 'Aquí tienes.' }] },
+      { art: 'f3', tint: 't-rose', label: 'Todos se ríen fuerte en la mesa', lines: [
+        { who: 'a', en: 'My family is [loud].', es: 'Mi familia es ruidosa.' },
+        { who: 'b', en: 'I think so.', es: 'Yo creo que sí.' }] },
+      { art: 'f4', tint: 't-green', label: 'Tú y tu hijo, contentos', lines: [
+        { who: 'a', en: 'I like family time.', es: 'Me gusta el tiempo en familia.' },
+        { who: 'b', en: 'Yes, I love it.', es: 'Sí, me encanta.' }] }] },
+};
+const main = K.$('#main'), dots = K.$('#dots');
+const st = { s: null, k: -1, run: 0 };
+const voiced = l => ({ en: l.en, voice: l.who === 'b' ? 'b' : 'a' });
+const pause = ms => new Promise(ok => setTimeout(ok, ms));
+
+K.$('#es').onclick = e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); document.body.classList.toggle('no-es', !on); };
+function setDots(n) { dots.innerHTML = st.s ? st.s.panels.map((_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join('') : ''; }
+function bubble(s, l, k, j, wait) {
+  return `<button class="bub ${l.who}${wait ? ' wait' : ''}" data-k="${k}" data-j="${j}"${wait ? ' aria-hidden="true" tabindex="-1"' : ''}>
+    <span class="nm">${K.esc(s.names[l.who])}</span><span class="en" lang="en">${K.words(l.en)}</span><span class="es">${K.esc(l.es)}</span></button>`;
+}
+function comic(s, k, all) {
+  const p = s.panels[k];
+  return `<figure class="comic ${p.tint}" id="c${k}"><div class="bubs">${p.lines.map((l, j) => bubble(s, l, k, j, !all)).join('')}</div>
+    <div class="art">${ART.panel(p.art, p.label)}</div></figure>`;
+}
+function intro() {
+  st.s = null; setDots(0);
+  main.innerHTML = `<p class="step">Prototipo 2 · Mini historieta</p>
+    <h1 class="lead-h" id="h">Una historieta con tus frases</h1>
+    <p>Elige una. Cada globo se escucha solo; toca «Seguir» para pasar a la siguiente viñeta.</p>
+    <div class="stories">${Object.entries(STORIES).map(([id, s]) => `<button class="story" data-s="${id}" disabled>
+      <div class="${s.panels[0].tint}">${ART.panel(s.cover)}</div><span><b>${K.esc(s.title)}</b><small>${K.esc(s.sub)}</small></span></button>`).join('')}</div>
+    <p class="legend">Lo que dice «Tú» son tus frases de la clase, con tus respuestas marcadas así: <span class="en slot">Colo-Colo</span> (aquí, de ejemplo).</p>`;
+  Promise.all([K.lessons([...new Set(Object.values(STORIES).flatMap(s => s.lessons))]), ART.ready]).then(() => {
+    main.querySelectorAll('.story').forEach(b => { b.disabled = false; b.onclick = () => begin(b.dataset.s); });
+  });
+}
+function begin(id) {
+  K.unlock();
+  st.s = STORIES[id];
+  K.preload(st.s.panels.flatMap(p => p.lines.map(voiced)));
+  panel(0);
+}
+function panel(k) {
+  const s = st.s, last = k === s.panels.length - 1, n = ++st.run;
+  st.k = k; setDots(k + 1);
+  main.innerHTML = `<h1 class="vh" id="h">${K.esc(s.title)}: viñeta ${k + 1} de ${s.panels.length}</h1>${comic(s, k, false)}
+    <div class="bar"><button class="btn btn-main full" id="next">${last ? 'Ver la historieta completa' : 'Seguir'} ${K.icon('arrow-right')}</button></div>`;
+  K.focusHead(K.$('#h'));
+  const next = K.arm(K.$('#next'), last ? 'done' : 'step');
+  const go = () => { st.run++; K.stop(); K.later(() => (last ? end() : panel(k + 1))); };
+  next.onclick = go;
+  K.$('#c' + k + ' .art').onclick = go;   // a tap on the drawing moves on too, as in a comic on a phone
+  main.querySelector('.bubs').onclick = e => { const b = e.target.closest('.bub:not(.wait)'); if (b) speak(b, n); };
+  play(k, n);
+}
+// Each bubble of a panel in turn: it appears, its person's face talks, its words light up.
+async function play(k, n) {
+  const bubs = main.querySelectorAll(`#c${k} .bub`);
+  for (let j = 0; j < bubs.length; j++) {
+    if (n !== st.run) return;
+    const b = bubs[j];
+    b.classList.remove('wait'); b.removeAttribute('aria-hidden'); b.removeAttribute('tabindex'); b.classList.add('rise');
+    if (!(await speak(b, n))) return;
+    await pause(450);
+  }
+}
+async function speak(b, n) {
+  const k = +b.dataset.k, l = st.s.panels[k].lines[+b.dataset.j], fig = K.$('#c' + k);
+  if (!fig) return false;
+  b.classList.add('now');
+  ART.setFace(fig, l.who, 'talk');
+  K.live(`${st.s.names[l.who]}: ${l.es}`);
+  const ok = await K.say(voiced(l), { box: b.querySelector('.en') });
+  b.classList.remove('now');
+  ART.setFace(fig, l.who);
+  return ok && n === st.run;
+}
+function end() {
+  const s = st.s, n = ++st.run;
+  setDots(s.panels.length);
+  document.body.classList.add('ended');
+  main.innerHTML = `<div class="moment">${ART.face(s.face)}<h1 class="lead-h" id="h">Tu historieta: ${K.esc(s.title.toLowerCase())}</h1></div>
+    <div class="page">${s.panels.map((_, k) => comic(s, k, true)).join('')}</div>
+    <p class="soft small">Toca un globo para oírlo otra vez.</p>
+    <div class="after"><button class="btn btn-ghost full" id="other">${K.icon('repeat', 'Otra historieta')}</button></div>
+    <div class="bar"><button class="btn btn-sound full" id="all">${K.icon('volume-2', 'Escuchar toda la historieta')}</button></div>`;
+  K.focusHead(K.$('#h'));
+  K.cue('done');
+  main.querySelector('.page').onclick = e => { const b = e.target.closest('.bub'); if (b) { st.run++; speak(b, st.run); } };
+  K.$('#all').onclick = async () => {
+    const run = ++st.run, btn = K.$('#all');
+    btn.classList.add('playing');
+    for (const b of main.querySelectorAll('.page .bub')) {
+      b.closest('.comic').scrollIntoView({ block: 'nearest', behavior: K.motion.matches ? 'auto' : 'smooth' });
+      if (!(await speak(b, run))) break;
+      await pause(500);
+    }
+    btn.classList.remove('playing');
+  };
+  K.$('#other').onclick = () => { st.run++; K.stop(); document.body.classList.remove('ended'); intro(); };
+}
+intro();
+</script>
+</body></html>

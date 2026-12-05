@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#fffcf8">
+<!-- Added to the home screen, this page opens alone (no manifest: the installed app's own start page is this one). -->
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vibración">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<title>¿Vibra tu iPhone? · prueba</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+  .app { padding-bottom: 2rem; }
+  h1 { font-size: 2rem; margin: .3rem 0 .5rem; }
+  h2 { font-size: 1.35rem; margin: 1.4rem 0 .5rem; }
+  .card { margin: 0 0 .9rem; }
+  .card h3 { font-family: var(--read); font-size: 1.2rem; font-weight: 800; margin: 0 0 .2rem; letter-spacing: -.01em; }
+  .card .n { color: var(--coral); font-weight: 600; font-size: 1rem; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; margin: .6rem 0 .2rem; }
+  .big-sw { min-width: 1.9rem; min-height: 1.9rem; transform: scale(1.5); transform-origin: left center; margin: .6rem 0; }   /* iOS draws its switch 51 × 31 */
+  .felt { display: flex; align-items: center; gap: .5rem; margin-top: .55rem; }
+  .felt span { font-size: 1rem; color: var(--ink-2); margin-right: auto; }
+  .felt button { min-height: 3rem; min-width: 4.2rem; border-radius: 1rem; border: 2px solid var(--edge); background: var(--sheet); font-weight: 600; }
+  .felt button[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); box-shadow: inset 0 0 0 2px var(--primary); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem .8rem; margin: .3rem 0; font-size: 1rem; }
+  dt { color: var(--ink-2); } dd { margin: 0; font-weight: 600; }
+  pre { white-space: pre-wrap; font: inherit; font-size: .95rem; background: var(--page); border: 2px solid var(--rule); border-radius: 1rem; padding: .7rem; margin: .5rem 0; }
+  ul.exp { padding-left: 1.2rem; margin: .4rem 0; } ul.exp li { margin: .35rem 0; }
+  .ua { font-size: .9rem; color: var(--ink-2); overflow-wrap: anywhere; }
+</style></head>
+<body>
+<div class="app">
+  <main class="main">
+    <p class="step">Prueba · no enlazada desde el sitio</p>
+    <h1>¿Vibra tu iPhone?</h1>
+    <p>Safari no deja que una página haga vibrar el iPhone, como sí pasa en Android. Pero los interruptores de iOS dan un golpecito suave cuando uno los toca, y una página puede aprovecharlo. Toca cada botón y marca si lo sentiste.</p>
+    <p class="soft small">Pruébalo en tres lugares: <b>1.</b> en Safari; <b>2.</b> en la app instalada (en Safari: Compartir → «Agregar a inicio», y ábrela desde el ícono «Vibración»); <b>3.</b> dentro de WhatsApp (mándate este enlace y ábrelo desde el chat). Después toca «Copiar el resultado» y mándalo.</p>
+
+    <h2>Lo que ve esta página</h2>
+    <div class="card"><dl id="diag"></dl><p class="ua" id="ua"></p></div>
+
+    <h2>Los botones</h2>
+    <div class="card" data-t="1"><span class="n">1</span><h3>El interruptor de iOS, tocado directamente</h3>
+      <p class="soft small">La base: toca el interruptor mismo. Si esto no vibra, nada vibrará aquí: revisa Ajustes → Sonidos y vibraciones → «Vibración del sistema».</p>
+      <div class="try"><input type="checkbox" switch id="sw1" class="big-sw" aria-label="Interruptor de prueba"></div></div>
+    <div class="card" data-t="2"><span class="n">2</span><h3>Un botón con el interruptor escondido debajo</h3>
+      <p class="soft small">Lo que usan los prototipos al acertar, al seguir y al terminar: tu dedo toca el interruptor sin verlo.</p>
+      <div class="try"><button class="btn btn-main" id="b2">Tócame</button></div></div>
+    <div class="card" data-t="3"><span class="n">3</span><h3>Un botón que lo activa desde el código</h3>
+      <p class="soft small">El truco antiguo: funcionaba hasta iOS 26.4; Apple lo cerró en iOS 26.5.</p>
+      <div class="try"><button class="btn btn-ghost" id="b3">Tócame</button><button class="btn btn-ghost" id="b3b">Dos veces seguidas</button></div></div>
+    <div class="card" data-t="4"><span class="n">4</span><h3>La vibración de Android</h3>
+      <p class="soft small">La que el sitio ya usa en Android. En un iPhone no existe.</p>
+      <div class="try"><button class="btn btn-ghost" id="b4">Tócame</button><span class="soft small" id="n4"></span></div></div>
+
+    <h2>Resultado</h2>
+    <pre id="out"></pre>
+    <button class="btn btn-main full" id="copy">Copiar el resultado</button>
+    <p class="soft small" id="copied" role="status"></p>
+
+    <h2>Qué esperamos (sin haberlo sentido)</h2>
+    <ul class="exp">
+      <li><b>Safari, iOS 18 a 26.4:</b> vibran 1, 2 y 3.</li>
+      <li><b>Safari, iOS 26.5 o más nuevo:</b> vibran 1 y 2; el 3 ya no (Apple lo cerró en 26.5).</li>
+      <li><b>App instalada:</b> igual que Safari: es el mismo motor.</li>
+      <li><b>Dentro de WhatsApp:</b> no se sabe. Si el 1 no vibra ahí, ningún otro lo hará.</li>
+      <li><b>iOS 17:</b> probablemente nada (el interruptor llegó en iOS 17.4; su vibración, en iOS 18). <b>Android:</b> solo el 4.</li>
+    </ul>
+    <p class="soft small">En los prototipos la vibración es solo un golpecito al acertar, al seguir y al terminar. Se apaga con «Sonidos y vibración» (en la página de los prototipos) y con «Reducir movimiento» del teléfono.</p>
+    <p><a href="./">Volver a los prototipos</a></p>
+  </main>
+</div>
+<script src="kit.js"></script>
+<script>
+'use strict';
+const UA = navigator.userAgent || '';
+const where = /WhatsApp/.test(UA) ? 'dentro de WhatsApp' : K.IN_APP ? 'dentro de otra app' : K.STANDALONE ? 'app instalada (ícono de inicio)'
+  : K.IOS && /Safari\//.test(UA) ? 'Safari' : /Android/.test(UA) ? 'Android' : 'otro navegador';
+/* Since iOS 26 the user agent keeps saying "OS 18_6"; Safari's own version (26.x) is then the system's. Inside an app
+   there is no Safari version, so 18.6 there means "18.6 or newer". */
+const saf = (UA.match(/Version\/(\d+(?:\.\d+)?)/) || [])[1], os = (UA.match(/OS (\d+)_(\d+)/) || []).slice(1, 3).join('.');
+const ios = saf && parseFloat(saf) >= 26 ? saf : os === '18.6' && !saf ? '18.6 o más nuevo' : os;
+const diag = [
+  ['Dónde', where],
+  ['Sistema', K.IOS ? `iPhone/iPad${ios ? ', iOS ' + ios : ''}` : (/Android/.test(UA) ? 'Android' : 'otro')],
+  ['Interruptor nativo', 'switch' in HTMLInputElement.prototype ? 'sí' : 'no detectado (puede funcionar igual)'],
+  ['Vibración de Android', navigator.vibrate ? 'sí' : 'no'],
+  ['Reducir movimiento', K.motion.matches ? 'activado (en las clases no vibraría)' : 'no'],
+  ['Sonidos y vibración', K.sfxOn() ? 'Sí' : 'No (en las clases no vibraría)'],
+];
+K.$('#diag').innerHTML = diag.map(([k, v]) => `<dt>${k}</dt><dd>${K.esc(v)}</dd>`).join('');
+K.$('#ua').textContent = UA;
+// "Did you feel it?" under each button, kept in this browser.
+const KEY = 'ye-proto-haptics', felt = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } })();
+document.querySelectorAll('.card[data-t]').forEach(c => {
+  c.insertAdjacentHTML('beforeend', `<div class="felt"><span>¿Lo sentiste?</span><button data-v="si">Sí</button><button data-v="no">No</button></div>`);
+  c.querySelector('.felt').onclick = e => { const b = e.target.closest('button'); if (!b) return; felt[c.dataset.t] = b.dataset.v; try { localStorage.setItem(KEY, JSON.stringify(felt)); } catch (err) {} paint(); };
+});
+function paint() {
+  document.querySelectorAll('.card[data-t]').forEach(c => c.querySelectorAll('.felt button').forEach(b => b.setAttribute('aria-pressed', felt[c.dataset.t] === b.dataset.v)));
+  const ans = t => (felt[t] === 'si' ? 'sí' : felt[t] === 'no' ? 'no' : '—');
+  K.$('#out').textContent = `Vibración · ${where}${ios ? ' · iOS ' + ios : ''}\n1 interruptor: ${ans(1)} · 2 escondido: ${ans(2)} · 3 desde el código: ${ans(3)} · 4 Android: ${ans(4)}\n${UA}`;
+}
+paint();
+// 2: the prototypes' way, armed whatever the settings (this page is the test).
+K.arm(K.$('#b2'), 'ok', true).dataset.hxKeep = '1';
+// 3: the old way (ios-haptics up to 0.1.x): a hidden label for a switch, clicked from the code inside the tap.
+function oldTick() {
+  try {
+    const label = document.createElement('label'), sw = document.createElement('input');
+    label.setAttribute('aria-hidden', 'true'); label.style.display = 'none';
+    sw.type = 'checkbox'; sw.setAttribute('switch', '');
+    label.appendChild(sw); document.head.appendChild(label);
+    label.click();
+    document.head.removeChild(label);
+  } catch (e) {}
+}
+K.$('#b3').onclick = () => oldTick();
+K.$('#b3b').onclick = () => { oldTick(); setTimeout(oldTick, 130); };
+K.$('#b4').onclick = () => {
+  if (navigator.vibrate) { try { navigator.vibrate([14, 70, 14]); } catch (e) {} K.$('#n4').textContent = ''; }
+  else K.$('#n4').textContent = 'Este teléfono no tiene esta función.';
+};
+K.$('#copy').onclick = () => {
+  const text = K.$('#out').textContent, done = ok => { K.$('#copied').textContent = ok ? 'Copiado. Pégalo en WhatsApp.' : 'Mantén el dedo sobre el texto de arriba para copiarlo.'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); else done(false);
+};
+</script>
+</body></html>
