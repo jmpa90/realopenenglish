@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Cuando era [chico/a]",
-  "goal_es": "Vas a poder contar qué comías de [chico/a], qué aprendiste a preparar hace años, para quién cocinas ahora y qué olor recuerdas.",
+  "goal_es": "Vas a poder contar qué comías de [chico/a], qué aprendiste a preparar hace años, cuánto cocinas ahora y qué olor recuerdas.",
   "slots": [
     {
       "id": "youngf",
@@ -88,46 +88,46 @@
       ]
     },
     {
-      "id": "who",
+      "id": "nowcook",
       "type": "choice",
-      "ask_es": "¿Para quién cocinas?",
+      "ask_es": "¿Cuánto o cuándo cocinas ahora?",
       "options": [
         {
-          "en": "my family",
-          "es": "mi familia",
-          "say": "mai FA-mi-li"
+          "en": "a lot",
+          "es": "mucho",
+          "say": "a lat"
         },
         {
-          "en": "my kids",
-          "es": "mis hijos",
-          "say": "mai kids"
+          "en": "every day",
+          "es": "todos los días",
+          "say": "EV-ri dei"
         },
         {
-          "en": "my partner",
-          "es": "mi pareja",
-          "say": "mai PART-ner"
+          "en": "on weekends",
+          "es": "los fines de semana",
+          "say": "on UIIK-ends"
         },
         {
-          "en": "my friends",
-          "es": "mis amigos",
-          "say": "mai frends"
+          "en": "on Sundays",
+          "es": "los domingos",
+          "say": "on SAN-deis"
         },
         {
-          "en": "my grandkids",
-          "es": "mis nietos",
-          "say": "mai GRAND-kids"
+          "en": "sometimes",
+          "es": "a veces",
+          "say": "SAM-taims"
         },
         {
-          "en": "myself",
-          "es": "mí",
-          "say": "mai-SELF"
+          "en": "a little",
+          "es": "un poco",
+          "say": "a LI-tol"
         }
       ]
     },
     {
       "id": "smell",
       "type": "choice",
-      "ask_es": "¿A qué olor te acuerdas?",
+      "ask_es": "¿De qué olor te acuerdas?",
       "options": [
         {
           "en": "fresh bread",
@@ -177,9 +177,9 @@
     },
     {
       "id": "p3",
-      "en": "Now I cook for {who}.",
-      "es": "Ahora cocino para {who}.",
-      "say": "nau ai kuk for {who}"
+      "en": "Now I cook {nowcook}.",
+      "es": "Ahora cocino {nowcook}.",
+      "say": "nau ai kuk {nowcook}"
     },
     {
       "id": "p4",
@@ -311,9 +311,9 @@
     },
     {
       "id": "q3",
-      "en": "Who do you cook for now?",
-      "es": "¿Para quién cocinas ahora?",
-      "say": "ju du iu kuk for nau",
+      "en": "How often do you cook now?",
+      "es": "¿Cada cuánto cocinas ahora?",
+      "say": "jau O-fen du iu kuk nau",
       "answer": "p3",
       "keywords": [
         "now"

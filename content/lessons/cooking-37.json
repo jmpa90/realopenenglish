@@ -88,24 +88,24 @@
       "ask_es": "¿Cuánto rato cocinaste?",
       "options": [
         {
-          "en": "thirty minutes",
+          "en": "for thirty minutes",
           "es": "media hora",
-          "say": "ZER-ti MI-nits"
+          "say": "for ZER-ti MI-nits"
         },
         {
-          "en": "one hour",
+          "en": "for an hour",
           "es": "una hora",
-          "say": "uan AU-er"
+          "say": "for an AU-er"
         },
         {
-          "en": "two hours",
+          "en": "for two hours",
           "es": "dos horas",
-          "say": "tu AU-ers"
+          "say": "for tu AU-ers"
         },
         {
-          "en": "three hours",
+          "en": "for three hours",
           "es": "tres horas",
-          "say": "zrii AU-ers"
+          "say": "for zrii AU-ers"
         },
         {
           "en": "all morning",
@@ -140,6 +140,11 @@
           "say": "uiz mai kids"
         },
         {
+          "en": "with my grandkids",
+          "es": "con mis nietos",
+          "say": "uiz mai GRAND-kids"
+        },
+        {
           "en": "alone",
           "es": "[solo/a]",
           "say": "a-LOUN"
@@ -162,9 +167,9 @@
     },
     {
       "id": "p3",
-      "en": "Then I cooked for {hours}.",
+      "en": "Then I cooked {hours}.",
       "es": "Después cociné {hours}.",
-      "say": "den ai kukt for {hours}"
+      "say": "den ai kukt {hours}"
     },
     {
       "id": "p4",

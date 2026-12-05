@@ -117,7 +117,7 @@
     {
       "id": "lwhere",
       "type": "choice",
-      "ask_es": "¿Dónde almuerzas normalmente?",
+      "ask_es": "¿Dónde o con quién almuerzas normalmente?",
       "options": [
         {
           "en": "at home",
