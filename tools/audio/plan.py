@@ -96,9 +96,15 @@ def main():
             continue
         have.update(part['timings'])
         stats['jobs'] += 1
+        ps = part['stats']
         for k in ('sentences', 'render_s', 'audio_s', 'bytes', 'no_timings'):
-            stats[k] += part['stats'][k]
-        stats['failed'] += len(part['stats']['failed'])
+            stats[k] += ps[k]
+        stats['failed'] += len(ps['failed'])
+        if ps.get('sentences'):   # loudness and slow length of the files this job made (render.py)
+            for k, pick in (('lufs_min', min), ('lufs_max', max), ('tp_max', max), ('slow_ratio_min', min)):
+                if k in ps:
+                    stats[k] = pick(stats[k], ps[k]) if k in stats else ps[k]
+            stats['slow_under_target'] = stats.get('slow_under_target', 0) + ps.get('slow_under_target', 0)
     site_dir = out / 'site'
     (site_dir / 'idx').mkdir(parents=True, exist_ok=True)
     names, changed, total = [], 0, set()
@@ -110,7 +116,8 @@ def main():
         if old_idx.get(name) != idx:
             changed += 1
             (site_dir / 'idx' / f'{name}.json').write_text(json.dumps(idx, separators=(',', ':')))
-    manifest = {'version': VER, 'voice': PINS['voice'], 'voice_b': PINS['voice_b'], 'model': PINS['model_card'], 'formats': PINS['formats'], 'speeds': PINS['speeds'], 'slow_pauses': {k: v for k, v in PINS.get('slow_pauses', {}).items() if k != 'why'},
+    manifest = {'version': VER, 'voice': PINS['voice'], 'voice_b': PINS['voice_b'], 'model': PINS['model_card'], 'formats': PINS['formats'], 'speeds': {'slow': PINS['slow']['speed'], 'normal': PINS['normal_speed']}, 'slow': {k: v for k, v in PINS['slow'].items() if k != 'why'},
+                'loudness': {k: v for k, v in PINS['loudness'].items() if k != 'why'},
                 'idx': names, 'sentences': len(total)}
     old = get(f'{site}/audio/{VER}/manifest.json') or {}
     (site_dir / 'pending.json').write_text('[]')   # uploaded last, once the indexes and the manifest are there

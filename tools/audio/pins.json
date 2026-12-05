@@ -1,6 +1,6 @@
 {
-  "version": "k2",
-  "about": "What the audio in the bucket was made with. A change of model, voice, speeds or encoder settings needs a new 'version': the pipeline then renders everything again into audio/<version>/ and the page (AUDIO_DIR in js/app/audio.js) is pointed at it. 'voice_b' is the second person of a conversation (sentences marked voice 'b'): adding it was additive, so no new version.",
+  "version": "k3",
+  "about": "What the audio in the bucket was made with. A change of model, voice, speeds, pauses, loudness or encoder settings needs a new 'version': the pipeline then renders everything again into audio/<version>/ and the page (AUDIO_DIR in js/app/audio.js) is pointed at it. 'voice_b' is the second person of a conversation (sentences marked voice 'b').",
   "model_card": "https://huggingface.co/hexgrad/Kokoro-82M (Kokoro-82M v1.0, Apache-2.0)",
   "model": {
     "file": "kokoro-v1.0.onnx",
@@ -15,15 +15,50 @@
   "voice": "af_heart",
   "voice_b": "am_michael",
   "lang": "en-us",
-  "speeds": {
-    "slow": 0.65,
-    "normal": 1.0
-  },
-  "slow_pauses": {
+  "normal_speed": 0.9,
+  "slow": {
+    "speed": 0.65,
+    "ladder": [
+      [
+        0.65,
+        false,
+        1.0
+      ],
+      [
+        0.65,
+        true,
+        1.0
+      ],
+      [
+        0.65,
+        true,
+        1.4
+      ],
+      [
+        0.6,
+        true,
+        1.4
+      ],
+      [
+        0.6,
+        true,
+        1.8
+      ]
+    ],
+    "min_ratio": 1.75,
     "punct": 0.3,
-    "group": 0.25,
-    "every": 3,
-    "why": "Slow was 0.75 in k1 (1.3-1.6x the normal length): a learner could not tell it from normal. 0.65 with short silences between word groups is 1.6-2.1x (median 1.8x over 30 lesson sentences) and Whisper small.en heard 25/30 exactly (0.60 without pauses: 23/30, with real slips such as 'cock' for 'cook')."
+    "group": 0.22,
+    "every": 2,
+    "short": 4,
+    "short_gap": 0.18,
+    "why": "k1 slow (0.75) was 1.3 to 1.6 times the normal length and a learner could not tell them apart; k2 (0.65 with pauses) was 1.6 to 2.1. k3: normal is 0.9 (beginners found 1.0 fast), and slow is 0.65 with short silences between word groups (before every word in phrases of four words or fewer, never after a/the/to/of...); where that stays under 1.8 times the normal length the ladder adds pauses, then longer ones, then 0.6 (render.py slow_take). The model slurs under 0.6 ('cock', 'c-cuck' for 'cook' in a Whisper check), and sounded a vowel before the first word at slow speeds (render.py clean_onset)."
+  },
+  "loudness": {
+    "lufs": -15.8,
+    "true_peak": -1.5,
+    "ceiling": -1.0,
+    "margin": 1.5,
+    "why": "Phones played k1/k2 too quietly (about -23.6 LUFS). EBU R128 integrated loudness by ffmpeg loudnorm, aimed at -15.8 so that the MP3 (which reads about 0.3 dB lower than the Opus file) lands near -16; true peak at most -1 dBTP in every encoded file."
   },
   "formats": [
     "webm",
