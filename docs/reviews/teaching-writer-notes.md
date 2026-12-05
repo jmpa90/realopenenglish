@@ -64,4 +64,4 @@ assume the level taught, nor that the learner works today**:
 - **teaching-47 p2 *It's better for me to teach {in the morning / kids / adults / online…}.*** A preference, also
   true for someone who does not teach now.
 - **Respellings I wrote myself** (not in the shared lexicon): *homework* `JOUM-uerk`, *teaches* `TII-chis`,
-  *forty-five* `FOR-ti-faiv`, *notebooks* `NOUT-buks`, *colored* `KA-lerd`, *pairs* `pers`, *graded* `GREI-did`.
+  *forty-five* `for-ti-FAIV`, *notebooks* `NOUT-buks`, *colored* `KA-lerd`, *pairs* `pers`, *graded* `GREI-did`.
