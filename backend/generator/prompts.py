@@ -213,8 +213,9 @@ def system_prefix(respellings):
         "<authors_brief>\n" + "\n\n".join(_between(brief, a, b) for a, b in BRIEF_PARTS) + "\n</authors_brief>",
         "<content_spec_excerpts>\n" + "\n\n".join(_between(spec, a, b) for a, b in SPEC_PARTS) + "\n</content_spec_excerpts>",
         "<content_plan_excerpts>\n" + "\n\n".join(_between(plan, a, b) for a, b in PLAN_PARTS) + "\n</content_plan_excerpts>",
-        "<example_answer>\nA whole answer for another interest (\"Huerta en casa\") that passed the validator and the "
-        "review under these rules. Its slots and words are its own: write yours for your interest.\n```json\n"
+        "<example_answer>\nThe three sessions written for another interest (\"Huerta en casa\"), which passed the "
+        "validator and the review under these rules, as one answer: a WRITE request asks for one session at a time. "
+        "Its slots and words are its own: write yours for your interest.\n```json\n"
         + example_answer() + "\n```\n</example_answer>",
         "<shared_lexicon>\n" + "\n".join(f"{w}: {json.dumps(f, ensure_ascii=False)}" for w, f in sorted(lex.items()))
         + "\n</shared_lexicon>",
@@ -308,9 +309,11 @@ def screen_user(text, topics):
 ANSWER_FORMAT = ("# Answer format\n"
                  "Answer with exactly one JSON object inside one ```json fenced block, and nothing after the block. "
                  "It follows this JSON Schema: every listed field, no others, as in the example answer above. With "
-                 "decision \"lessons\": `topic`, the lessons and `lexicon` (the whole list of your additions, [] when "
-                 "there are none). A WRITE gives all three lessons. A REPAIR, or a review that rewrites, may give only "
-                 "the lessons it changes, each one whole: a lesson left out stays exactly as it is in the draft.\n```json")
+                 "decision \"lessons\": the lessons, `lexicon` (your additions, [] when there are none) and `topic`. "
+                 "A WRITE gives the session its request names (session 1 with the topic entry; sessions 2 and 3 each in "
+                 "a request of its own). A REPAIR, or a review that rewrites, gives the topic entry, the whole lexicon "
+                 "list and only the lessons it changes, each one whole: a lesson left out stays exactly as it is in the "
+                 "draft.\n```json")
 MAX_SHOWN = 80   # error lines shown in one repair round
 
 
@@ -363,12 +366,28 @@ def _shaped(draft):
             "lexicon": [{"word": w, "say": f} for w, f in items] if isinstance(lex, dict) else items}
 
 
-def write_user(job, taken=()):
+def write_user(job, taken=(), session=1, written=None):
+    """One session per request, so that no answer nears max_tokens: session 1 with the topic entry, then 2 and 3, each
+    shown what the earlier ones say (written: {"topic", "lessons": {"1": lesson...}, "lexicon": {word: say}})."""
     near = ("\nKeywords that other topics or interests already have, so not this topic's: " + ", ".join(taken) + "."
             if taken else "")
-    return (f"JOB: WRITE\n{task_header(job)}{near}\n\nWrite sessions 1, 2 and 3 of this topic: the topic entry, the three "
-            f"lessons and any lexicon additions, following every rule above. Answer decision \"lessons\", or "
-            f"\"declined\" with reason_es if the interest must be declined.")
+    if session == 1:
+        return (f"JOB: WRITE (session 1 of 3)\n{task_header(job)}{near}\n\nWrite the topic entry and session 1 of this "
+                f"topic (lesson 1), with the lexicon additions it needs, following every rule above. Sessions 2 and 3 "
+                f"come next, each in its own request, with what you wrote. Answer decision \"lessons\" with `topic`, "
+                f"`lessons` holding lesson 1 only, and `lexicon`; or \"declined\" with reason_es if the interest must be "
+                f"declined.")
+    written = written or {}
+    lex = written.get("lexicon") or {}
+    earlier = {"topic": written.get("topic"), "lessons": [written["lessons"][k] for k in sorted(written.get("lessons") or {})],
+               "lexicon": [{"word": w, "say": f} for w, f in sorted(lex.items())]}
+    return (f"JOB: WRITE (session {session} of 3)\n{task_header(job)}\n\nWrite session {session} of this topic (lesson "
+            f"{session}), with the lexicon additions it needs, following every rule above. The topic entry and what you "
+            f"wrote before are below, not checked yet: a slot you use again is copied exactly, a word they teach is not "
+            f"listed again (and every word they teach may be used), `review` names their core phrases, and a lexicon "
+            f"word keeps its form. Answer decision \"lessons\" with `lessons` holding lesson {session} only and "
+            f"`lexicon` with the additions of this session ([] if none).\n\n<written>\n"
+            f"{json.dumps(earlier, ensure_ascii=False)}\n</written>")
 
 
 def _place(line):
@@ -393,11 +412,13 @@ def repair_user(job, draft, errors, warnings=(), dropped=(), fixed=()):
             key, line = "respellings across lessons", e.split(": ", 1)[1]
         elif e.startswith(f"topic {topic}: "):
             key, line = "the topic as a whole", e.split(": ", 1)[1]
+        elif e.startswith(("your answer", "the answer must")):
+            key, line = "your last answer", e
         else:
             key, line = "elsewhere", e
         groups.setdefault(key, []).append(_place(line))
-    order = [f"{topic}-1", f"{topic}-2", f"{topic}-3", "the topic as a whole", "the topic entry", "your lexicon additions",
-             "respellings across lessons", "elsewhere"]
+    order = ["your last answer", f"{topic}-1", f"{topic}-2", f"{topic}-3", "the topic as a whole", "the topic entry",
+             "your lexicon additions", "respellings across lessons", "elsewhere"]
     shown = "\n".join(f"{k}:\n" + "\n".join(f"- {x}" for x in groups[k]) for k in order if k in groups)
     more = f"\n(and {len(errors) - MAX_SHOWN} more lines like these)" if len(errors) > MAX_SHOWN else ""
     if "elsewhere" in groups:

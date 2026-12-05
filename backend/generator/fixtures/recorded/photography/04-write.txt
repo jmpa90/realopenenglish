@@ -1,0 +1,277 @@
+```json
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-photography-3",
+   "topic": "gen-photography",
+   "lesson": 3,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "Hablemos de fotografía",
+   "goal_es": "Vas a poder decir en inglés qué quieres aprender y ver, que puedes hablar de fotos y hacerle dos preguntas a otra persona.",
+   "slots": [
+    {
+     "id": "learn",
+     "type": "choice",
+     "ask_es": "¿Qué quieres aprender?",
+     "options": [
+      {
+       "en": "about light",
+       "es": "sobre la luz",
+       "say": "a-BAUT lait"
+      },
+      {
+       "en": "about cameras",
+       "es": "sobre cámaras",
+       "say": "a-BAUT KAM-ras"
+      },
+      {
+       "en": "to edit photos",
+       "es": "a editar fotos",
+       "say": "tu E-dit FOU-tous"
+      },
+      {
+       "en": "night photos",
+       "es": "a sacar fotos de noche",
+       "say": "nait FOU-tous"
+      }
+     ]
+    },
+    {
+     "id": "see",
+     "type": "choice",
+     "ask_es": "¿Qué quieres ver?",
+     "options": [
+      {
+       "en": "a photo exhibition",
+       "es": "una exposición de fotos",
+       "say": "a FOU-tou ek-si-BI-shon"
+      },
+      {
+       "en": "the stars",
+       "es": "las estrellas",
+       "say": "de stars"
+      },
+      {
+       "en": "old cameras",
+       "es": "cámaras antiguas",
+       "say": "ould KAM-ras"
+      },
+      {
+       "en": "famous photos",
+       "es": "fotos famosas",
+       "say": "FEI-mas FOU-tous"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "I want to learn {learn}.",
+     "es": "Quiero aprender {learn}.",
+     "say": "ai uant tu lern {learn}"
+    },
+    {
+     "id": "p2",
+     "en": "I want to see {see}.",
+     "es": "Quiero ver {see}.",
+     "say": "ai uant tu sii {see}"
+    },
+    {
+     "id": "p3",
+     "en": "I can talk about photos.",
+     "es": "Puedo hablar de fotos.",
+     "say": "ai kan tok a-BAUT FOU-tous"
+    },
+    {
+     "id": "p4",
+     "en": "Do you like photography?",
+     "es": "¿Te gusta la fotografía?",
+     "say": "du iu laik fo-TA-gra-fi"
+    },
+    {
+     "id": "p5",
+     "en": "What photos do you like?",
+     "es": "¿Qué fotos te gustan?",
+     "say": "uat FOU-tous du iu laik"
+    }
+   ],
+   "words": [
+    {
+     "en": "I want to",
+     "es": "quiero (hacer algo)",
+     "say": "ai uant tu"
+    },
+    {
+     "en": "learn",
+     "es": "aprender",
+     "say": "lern"
+    },
+    {
+     "en": "see",
+     "es": "ver",
+     "say": "sii"
+    },
+    {
+     "en": "I can",
+     "es": "puedo, sé (hacer algo)",
+     "say": "ai kan"
+    },
+    {
+     "en": "talk about",
+     "es": "hablar de",
+     "say": "tok a-BAUT"
+    },
+    {
+     "en": "do you",
+     "es": "¿tú…? (para preguntar)",
+     "say": "du iu",
+     "note_es": "Do no se traduce: avisa que viene una pregunta."
+    },
+    {
+     "en": "what",
+     "es": "qué",
+     "say": "uat"
+    }
+   ],
+   "tip": {
+    "id": "questions-do",
+    "title_es": "Las preguntas empiezan con Do you",
+    "scene_es": "Le preguntas a alguien si le gusta la fotografía.",
+    "phrases": [
+     "p4"
+    ],
+    "focus": [
+     "Do"
+    ],
+    "show": {
+     "kind": "missing",
+     "options": [
+      "Do",
+      "nada"
+     ]
+    },
+    "text_es": "En español la pregunta se nota en la voz. En inglés empieza con «Do».",
+    "why_es": "En español una pregunta se nota por el tono: «¿Te gusta la fotografía?». En inglés se pone Do you al principio: «Do you like photography». Do no se traduce: solo avisa que viene una pregunta."
+   },
+   "hunt": [
+    {
+     "en": "learn",
+     "es": "aprender",
+     "say": "lern"
+    },
+    {
+     "en": "see",
+     "es": "ver",
+     "say": "sii"
+    },
+    {
+     "en": "nice shot",
+     "es": "buena foto",
+     "say": "nais shat",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p2"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p3",
+     "gap": "can",
+     "options": [
+      "can",
+      "want",
+      "see"
+     ]
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p4"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p5"
+    },
+    {
+     "type": "choose_meaning",
+     "phrase": "p3"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "What do you want to learn?",
+     "es": "¿Qué quieres aprender?",
+     "say": "uat du iu uant tu lern",
+     "answer": "p1",
+     "keywords": [
+      "want",
+      "learn"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "What do you want to see?",
+     "es": "¿Qué quieres ver?",
+     "say": "uat du iu uant tu sii",
+     "answer": "p2",
+     "keywords": [
+      "see"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "Can you talk about photos?",
+     "es": "¿Puedes hablar de fotos?",
+     "say": "kan iu tok a-BAUT FOU-tous",
+     "answer": "p3",
+     "keywords": [
+      "can",
+      "talk"
+     ]
+    }
+   ],
+   "review": [
+    {
+     "lesson": "gen-photography-1",
+     "phrase": "p1"
+    },
+    {
+     "lesson": "gen-photography-2",
+     "phrase": "p1"
+    }
+   ]
+  }
+ ],
+ "lexicon": [
+  {
+   "word": "cameras",
+   "say": "KAM-ras"
+  },
+  {
+   "word": "edit",
+   "say": "E-dit"
+  },
+  {
+   "word": "exhibition",
+   "say": "ek-si-BI-shon"
+  },
+  {
+   "word": "shot",
+   "say": "shat"
+  }
+ ]
+}
+```

@@ -1,0 +1,327 @@
+```json
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-digital-marketing-2",
+   "topic": "gen-digital-marketing",
+   "lesson": 2,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "Cómo es el marketing digital",
+   "goal_es": "Vas a poder decir en inglés cómo es el marketing digital, qué no te gusta y cómo son los mejores anuncios.",
+   "slots": [
+    {
+     "id": "feel",
+     "type": "choice",
+     "ask_es": "¿Cómo es el marketing digital para ti?",
+     "options": [
+      {
+       "en": "fun",
+       "es": "entretenido",
+       "say": "fan"
+      },
+      {
+       "en": "creative",
+       "es": "creativo",
+       "say": "kri-EI-tiv"
+      },
+      {
+       "en": "interesting",
+       "es": "interesante",
+       "say": "IN-tres-ting"
+      },
+      {
+       "en": "fast",
+       "es": "rápido",
+       "say": "fast"
+      },
+      {
+       "en": "exciting",
+       "es": "emocionante",
+       "say": "ik-SAI-ting"
+      },
+      {
+       "en": "a big world",
+       "es": "un mundo enorme",
+       "say": "a big uerld"
+      }
+     ]
+    },
+    {
+     "id": "dislike",
+     "type": "choice",
+     "ask_es": "¿Qué no te gusta?",
+     "options": [
+      {
+       "en": "boring ads",
+       "es": "los anuncios aburridos",
+       "say": "BO-ring ads"
+      },
+      {
+       "en": "long videos",
+       "es": "los videos largos",
+       "say": "long VI-di-ous"
+      },
+      {
+       "en": "pop-up ads",
+       "es": "los anuncios que saltan",
+       "say": "PAP-ap ads"
+      },
+      {
+       "en": "spam emails",
+       "es": "los correos spam",
+       "say": "spam II-meils"
+      }
+     ]
+    },
+    {
+     "id": "best",
+     "type": "choice",
+     "ask_es": "¿Cómo son los mejores anuncios?",
+     "options": [
+      {
+       "en": "funny",
+       "es": "divertidos",
+       "say": "FA-ni"
+      },
+      {
+       "en": "short",
+       "es": "cortos",
+       "say": "short"
+      },
+      {
+       "en": "simple",
+       "es": "simples",
+       "say": "SIM-pol"
+      },
+      {
+       "en": "honest",
+       "es": "honestos",
+       "say": "A-nest"
+      },
+      {
+       "en": "beautiful",
+       "es": "lindos",
+       "say": "BIU-ti-ful"
+      },
+      {
+       "en": "creative",
+       "es": "creativos",
+       "say": "kri-EI-tiv"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "It's {feel}.",
+     "es": "Es {feel}.",
+     "say": "its {feel}"
+    },
+    {
+     "id": "p2",
+     "en": "I don't like {dislike}.",
+     "es": "No me gustan {dislike}.",
+     "say": "ai dount laik {dislike}"
+    },
+    {
+     "id": "p3",
+     "en": "It's never boring.",
+     "es": "Nunca es aburrido.",
+     "say": "its NE-ver BO-ring"
+    },
+    {
+     "id": "p4",
+     "en": "The best ads are {best}.",
+     "es": "Los mejores anuncios son {best}.",
+     "say": "de best ads ar {best}"
+    },
+    {
+     "id": "p5",
+     "en": "I love the ads.",
+     "es": "Me encantan los anuncios.",
+     "say": "ai lav de ads"
+    }
+   ],
+   "words": [
+    {
+     "en": "it's",
+     "es": "es, está",
+     "say": "its",
+     "note_es": "Es la forma corta de it is."
+    },
+    {
+     "en": "I don't",
+     "es": "yo no",
+     "say": "ai dount",
+     "note_es": "Va antes de la acción: I don't like."
+    },
+    {
+     "en": "never",
+     "es": "nunca",
+     "say": "NE-ver"
+    },
+    {
+     "en": "boring",
+     "es": "aburrido",
+     "say": "BO-ring"
+    },
+    {
+     "en": "the best",
+     "es": "los mejores, lo mejor",
+     "say": "de best"
+    },
+    {
+     "en": "ads",
+     "es": "anuncios",
+     "say": "ads"
+    },
+    {
+     "en": "are",
+     "es": "son, están",
+     "say": "ar"
+    }
+   ],
+   "tip": {
+    "id": "dont",
+    "title_es": "Para decir que no: don't",
+    "scene_es": "Cuentas qué no te gusta del marketing.",
+    "phrases": [
+     "p2"
+    ],
+    "focus": [
+     "don't"
+    ],
+    "show": {
+     "kind": "missing",
+     "options": [
+      "don't",
+      "no"
+     ]
+    },
+    "text_es": "En español basta «no». En inglés va «don't» antes de la acción.",
+    "why_es": "En español basta con poner «no» adelante: «No me gustan los anuncios aburridos». En inglés se pone don't antes de la acción: «I don't like boring ads». No se dice «I no like». Don't es la forma corta de do not."
+   },
+   "hunt": [
+    {
+     "en": "ads",
+     "es": "anuncios",
+     "say": "ads"
+    },
+    {
+     "en": "boring",
+     "es": "aburrido",
+     "say": "BO-ring"
+    },
+    {
+     "en": "skip ad",
+     "es": "omitir anuncio",
+     "say": "skip ad",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p2",
+     "gap": "don't",
+     "options": [
+      "don't",
+      "best",
+      "ads"
+     ]
+    },
+    {
+     "type": "order_words",
+     "phrase": "p3"
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p4"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p5",
+     "gap": "love",
+     "options": [
+      "love",
+      "never",
+      "best"
+     ]
+    },
+    {
+     "type": "choose_meaning",
+     "phrase": "p2"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "What's digital marketing like?",
+     "es": "¿Cómo es el marketing digital?",
+     "say": "uats DI-yi-tal MAR-ke-ting laik",
+     "answer": "p1",
+     "keywords": [
+      "it's"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "What don't you like?",
+     "es": "¿Qué no te gusta?",
+     "say": "uat dount iu laik",
+     "answer": "p2",
+     "keywords": [
+      "don't",
+      "like"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "What are the best ads like?",
+     "es": "¿Cómo son los mejores anuncios?",
+     "say": "uat ar de best ads laik",
+     "answer": "p4",
+     "keywords": [
+      "best",
+      "ads"
+     ]
+    }
+   ],
+   "review": [
+    {
+     "lesson": "gen-digital-marketing-1",
+     "phrase": "p1"
+    },
+    {
+     "lesson": "gen-digital-marketing-1",
+     "phrase": "p2"
+    }
+   ]
+  }
+ ],
+ "lexicon": [
+  {
+   "word": "ad",
+   "say": "ad"
+  },
+  {
+   "word": "pop-up",
+   "say": "PAP-ap"
+  },
+  {
+   "word": "spam",
+   "say": "spam"
+  }
+ ]
+}
+```

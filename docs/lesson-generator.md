@@ -21,8 +21,13 @@ the worker does nothing and the page is exactly as before.
 3. **The worker** (`backend/generator/worker.py`, a Lambda fed by the queue, at most 2 at a time):
    - *screen*: a short, cheap call (effort low, no cache) decides whether the text is a hobby or a job and gives the
      topic id (`gen-<slug>`) and Spanish name. Two texts with one slug share one job.
-   - *write*: Claude Opus 5.5 (adaptive thinking, effort high, streaming) writes the three sessions as one
-     ```json block, described by a JSON Schema at the end of the system prompt. It is not sent as structured output:
+   - *write*: Claude Opus 5.5 (adaptive thinking, effort high, streaming) writes the three sessions **one call
+     each** (session 1 with the topic entry; sessions 2 and 3 each shown what the earlier ones say), so that no answer
+     comes near `max_tokens` (64000) or the Lambda's 15 minutes: about 10k output tokens a call with thinking, where
+     one call for the whole set needed about 18k and could run past the cap. Each session is kept as it comes (a cut
+     or unreadable answer asks for the same session once more; twice in a row ends the job); an answer that holds
+     more sessions than asked is kept whole. Each answer is one ```json block, described by a JSON Schema at the end of
+     the system prompt. It is not sent as structured output:
      compiled, that schema is too large for the API ("The compiled grammar is too large"). An answer that does not
      parse is a repair round like a validator error; only the short screening call uses structured output. Its
      system prompt (`prompts.py`, about 41k tokens, cached for an hour) holds what sessions 1 to 3 need of the
@@ -199,11 +204,13 @@ the API are stored whole (up to 1500 characters, with anything shaped like a key
 - One topic may cost at most US$ 8 (`TOPIC_BUDGET_USD`).
 - Expected calls and cost per topic (Opus 5.5: US$ 4 in, 20 out, 0.20 cache read per million tokens; a 1-hour cache
   write is twice the input price), as the recorded runs estimate them (`test_recorded.py`: text at 3.2 characters a
-  token, thinking assumed at 12k tokens with effort high and 4k with medium): the screening ≈ US$ 0.01; the write is
-  about 41k prompt tokens written to the cache (≈ US$ 0.33) plus about 18k output tokens with thinking (≈ US$ 0.36);
-  a review ≈ US$ 0.11; a repair or a partial rewrite ≈ US$ 0.15–0.40. **A set that passes at once: 3 calls, about
-  US$ 0.80; with one repair or a second review: 4 calls, US$ 0.95–1.20; US$ 3 in a bad case** (three repairs and a
-  rewrite). 15 to 25 topics a month under the cap. The owner's email shows the real figure for each topic.
+  token, thinking assumed at 6k tokens for one session written, 12k for a repair, 4k for a review): the screening
+  ≈ US$ 0.01; the three session calls write the 44k-token prompt to the cache once (≈ US$ 0.35) and produce about
+  9–10k output tokens each with thinking (≈ US$ 0.19 each, plus the earlier sessions read as input); a review ≈ US$
+  0.11; a repair or a partial rewrite ≈ US$ 0.15–0.40. **A set that passes at once: 5 calls, about US$ 1.0; with one
+  repair or a second review: 6 calls, about US$ 1.1–1.4; US$ 3.5 in a bad case** (three repairs and a rewrite).
+  Writing per session costs about US$ 0.2 more than one call for the whole set and keeps every answer far from the
+  64k cap. 14 to 20 topics a month under the cap. The owner's email shows the real figure for each topic.
 
 ## Turning it on and off (the owner, from a phone)
 
@@ -292,9 +299,9 @@ had not kept up. What broke a run, worst first:
    be a list: a writer that copied it lost every lexicon addition without a word. A row topic was never told it
    replaced its row (`row_info` was never set). Any two cut answers in the life of a job failed it.
 
-The fixes are in the list of "How it works" above. The validator is unchanged. Still only a real run can tell
-the real thinking length and cost (`max_tokens` 64000 stays; two cut answers in a row still end the job), and
-whether the reviewer rewrites more often than these runs assume.
+The fixes are in the list of "How it works" above. The validator is unchanged. Since then the sessions are
+written one call each, so a long thinking pass no longer puts the whole set at risk of `max_tokens`. Only a real run
+can tell the real thinking length and cost, and whether the reviewer rewrites more often than these runs assume.
 
 ## Recorded runs
 
@@ -304,7 +311,8 @@ lexicon) and one file per call, `NN-<kind>.txt`, the model's answer as written t
 replays them through the real worker, prompts, parser, validator, repairs and review; only the SDK client is a
 stand-in. A call with no answer left fails the test and prints the request it needed: a change to a prompt or a
 rule that changes what the worker asks shows up there, before a real run pays for it. `marketing`, `yoga` and
-`photography` were written to the prompt as it is now (`photography` with a partial rewrite by the reviewer and a
-second review); `photography-before` and `yoga-before` are answers written to the old prompt, which used to end
-as the live run did and now publish after one repair. To add a case, write `01-screen.txt` and the answers in
+`photography` were written to the prompt as it is now, one session per call (`photography` with a partial rewrite
+by the reviewer and a second review); `photography-before` and `yoga-before` are answers written to the old prompt
+(the whole set in one answer, which the worker still takes), which used to end as the live run did and now
+publish after one repair. To add a case, write `01-screen.txt` and the answers in
 turn, reading the request the test prints for each missing one; never call the API for it.

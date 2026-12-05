@@ -427,16 +427,40 @@ class Pipeline(unittest.TestCase):
         finally:
             llm.Claude = real
 
-    def test_an_answer_that_does_not_parse_goes_to_repair(self):
-        self.make(SCREEN_OK, llm.Unparsed("the JSON block does not parse: Expecting ','", 0.3), answer(),
-                  answer("approved", lessons=[], lexicon=[]))
+    def test_an_answer_that_does_not_parse_is_asked_again(self):
+        # A write that cannot be read asks for the same session once more; a repair that cannot be read is a repair
+        # round like a validator error.
+        broken = answer()
+        del broken["lessons"][1]["hunt"]
+        self.make(SCREEN_OK, llm.Unparsed("the JSON block does not parse: Expecting ','", 0.3), broken,
+                  llm.Unparsed("the JSON block does not parse", 0.3), answer(), answer("approved", lessons=[], lexicon=[]))
         self.report("huerta")
         self.drain()
         self.assertEqual(self.job()["state"], "ready")
         self.assertIsNone(self.claude.calls[1]["schema"])        # the lesson set is a free answer, not structured output
         self.assertIs(self.claude.calls[0]["schema"], prompts.SCREEN)
-        self.assertTrue(self.claude.calls[2]["user"].startswith("JOB: REPAIR"))
-        self.assertIn("could not be read", self.claude.calls[2]["user"])
+        self.assertTrue(self.claude.calls[2]["user"].startswith("JOB: WRITE (session 1 of 3)"))
+        self.assertTrue(self.claude.calls[4]["user"].startswith("JOB: REPAIR (round 2 of 3)"))
+        self.assertIn("could not be read", self.claude.calls[4]["user"])
+
+    def test_the_sessions_are_written_one_call_each(self):
+        parts = [answer(lessons=[copy.deepcopy(FIXTURE["lessons"][0])], lexicon=[]),
+                 answer(lessons=[copy.deepcopy(FIXTURE["lessons"][1])], lexicon=[{"word": WORD2, "say": RIGHT2}]),
+                 answer(lessons=[copy.deepcopy(FIXTURE["lessons"][2])], lexicon=[])]
+        del parts[1]["topic"], parts[2]["topic"]                 # sessions 2 and 3 come without the topic entry
+        self.make(SCREEN_OK, parts[0], {"decision": "lessons", "lessons": []}, parts[1], parts[2],
+                  answer("approved", lessons=[], lexicon=[]))
+        self.report("huerta")
+        self.drain()
+        self.assertEqual(self.job()["state"], "ready")
+        users = [c["user"] for c in self.claude.calls]
+        self.assertEqual([u.split("\n")[0] for u in users[1:5]], ["JOB: WRITE (session 1 of 3)", "JOB: WRITE (session 2 of 3)",
+                                                                  "JOB: WRITE (session 2 of 3)", "JOB: WRITE (session 3 of 3)"])
+        self.assertIn('"title_es": "Me gustan las plantas"', users[3])      # session 2 sees session 1
+        self.assertIn('"title_es": "Cómo son las plantas"', users[4])       # session 3 sees 1 and 2
+        self.assertNotIn("Keywords that other topics", users[3])
+        self.assertEqual(self.bucket.files[f"content/generated/{TOPIC}/lexicon.json"][0]["words"], {WORD2: RIGHT2})
+        self.assertEqual(self.job()["calls"], 5)
 
     def test_temporary_errors_wait_and_resume(self):
         self.make(SCREEN_OK, llm.Transient("overloaded"), answer(), answer("approved", lessons=[], lexicon=[]))
