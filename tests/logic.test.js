@@ -681,4 +681,10 @@ test('weeks: Tu repaso mixes due phrases of this week and older ones; Tu minuto 
   assert.ok(refs.length >= 12 && refs.slice(12).every(r => r.phrase === 'p1'), 'then older classes, one phrase each');
   assert.ok(!refs.some(r => r.lesson === 'repaso-u3' || /-(6|12)$/.test(r.lesson)), 'never a built class or a checkpoint');
 });
+test('pronunciation by level (decision 11): no aid on how a word is said before week 5, then always', () => {
+  assert.deepStrictEqual([1, 6, 7, 12, 13, 20].map(YE.pronAids), [false, false, false, false, false, false], 'weeks 1 to 4');
+  assert.deepStrictEqual([21, 24, 25, 52].map(YE.pronAids), [true, true, true, true], 'from week 5');
+  for (let s = 1; s <= 52; s++) assert.strictEqual(YE.soundShown({ sound: { words: [] } }, s), YE.pronAids(s), 'a sound notice follows the same rule, session ' + s);
+  assert.strictEqual(YE.soundShown({}, 30), false, 'and needs a sound in the file');
+});
 console.log(`\n${n} tests passed`);

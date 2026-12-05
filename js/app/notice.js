@@ -109,24 +109,26 @@ const Notice = (() => {
     return m;
   }
 
-  /* The screen. st: the screen's own state (st.pick, what was tapped); h: {play(text, mode), next()} from the player. */
+  /* The screen. st: the screen's own state (st.pick, what was tapped); h: {play(text, mode), next(label, off, feedback)}
+     from the player: next draws the step's action bar, with what the tap did over its button. */
   const VOID = '<span class="nvoid" aria-hidden="true">—</span><span class="vh">nada</span>';
   const row = (lab, cls, html, id, side) => `<div class="nrow"><div class="nlab">${lab}${side || ''}</div><div class="${cls}"${id ? ` id="${id}"` : ''}>${html}</div></div>`;
   const why = text => (text ? `<details class="nwhy"><summary>¿Por qué?</summary><p>${E(text)}</p></details>` : '');
   function tipHtml(m, st, h) {
-    const head = `<div class="step">Fíjate</div><h2 class="q">${E(m.title)}</h2>${m.scene ? `<p class="nscene">${E(m.scene)}</p>` : ''}`;
+    const done = st.pick != null, ok = st.pick === m.right;
+    // the scene says what the phrase is about, for the question; once answered, the room goes to the answer
+    const head = `<div class="step">Fíjate</div><h2 class="q">${E(m.title)}</h2>${m.scene && !done ? `<p class="nscene">${E(m.scene)}</p>` : ''}`;
     const es = m.es ? row('En español', 'nes', E(m.es)) : '';
     const full = () => row('En inglés', 'nen', m.html, 'nEn', h.play(m.en, 'both'));
     const text = m.text ? `<div class="card warm ntext" id="nText"><p>${E(m.text)}</p></div>` : '';
     const more = m.more.length ? `<div class="card nmore"><p class="small soft"><b>${m.en ? 'También en tu otra frase' : 'En tus frases'}</b></p>${m.more.map(x =>
       `<div class="line">${h.play(x.en, 'both')}<div><div class="es">${E(x.es)}</div><div class="en">${x.html}</div></div></div>`).join('')}</div>` : '';
-    const end = text + why(m.why) + more + h.next();
-    const done = st.pick != null, ok = st.pick === m.right;
+    const end = (fb, pre) => text + why(m.why) + more + h.next('', false, fb ? `<div class="fb ${pre}">${fb}</div>` : '');
     if (m.kind === 'missing') {
       const hole = `${E(m.before)}<span class="ngap${m.part ? ' part' : ''}" aria-hidden="true">?</span><span class="vh"> (falta algo) </span>${E(m.after)}`;
       if (!done) return `${head}<div class="card nbox">${es}${row('En inglés', 'nen', hole, 'nEn')}</div>
         <p class="nask" id="nAsk">¿Qué falta en inglés? Toca una.</p><div class="opts2">${m.options.map((o, i) => `<button class="opt nopt" data-a="tipPick" data-v="${i}">${E(o)}</button>`).join('')}</div>`;
-      return `${head}<div class="card nbox">${es}${full()}</div><div class="fb ${ok ? 'ok' : 'soft'}" role="status">${ok ? '✓ Eso es.' : `Aquí va «${E(m.answer)}».`}</div>${end}`;
+      return `${head}<div class="card nbox">${es}${full()}</div>${end(ok ? '✓ Eso es.' : `Aquí va «${E(m.answer)}».`, ok ? 'ok' : 'soft')}`;
     }
     if (m.kind === 'place') {
       if (!done) {
@@ -135,14 +137,14 @@ const Notice = (() => {
         return `${head}<div class="card nbox">${es}${row('En inglés', 'nen nplace', line, 'nEn')}</div>
           <p class="nask" id="nAsk">¿Dónde va <b class="npiece">${E(m.piece)}</b>? Toca el lugar.</p>`;
       }
-      return `${head}<div class="card nbox">${es}${full()}</div><div class="fb ${ok ? 'ok' : 'soft'}" role="status">${ok ? '✓ Eso es.' : `«${E(m.piece)}» va aquí.`}</div>${end}`;
+      return `${head}<div class="card nbox">${es}${full()}</div>${end(ok ? '✓ Eso es.' : `«${E(m.piece)}» va aquí.`, ok ? 'ok' : 'soft')}`;
     }
     if (m.kind === 'match') {
       return `${head}<div class="card nbox">${es}<div class="nrow"><div class="nlab">En inglés, pieza por pieza</div>
         <div class="ncols" id="nEn">${m.cols.map(c => `<div class="ncol"><div class="nen">${c.en ? c.html : VOID}</div><div class="nes">${c.es ? E(c.es) : VOID}</div></div>`).join('')}</div>
-        <div class="nall"><span class="vh">${E(m.en)} </span>${h.play(m.en, 'both')}</div></div></div>${end}`;
+        <div class="nall"><span class="vh">${E(m.en)} </span>${h.play(m.en, 'both')}</div></div></div>${end()}`;
     }
-    return `${head}${m.en ? `<div class="card nbox">${es}${full()}</div>` : ''}${end}`;
+    return `${head}${m.en ? `<div class="card nbox">${es}${full()}</div>` : ''}${end()}`;
   }
 
   /* A sound: each example word with the letters that make the sound marked, over how it is read. */

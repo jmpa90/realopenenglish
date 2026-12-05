@@ -123,10 +123,13 @@
     .kw { transition: none; }
     .kw.on { background: none; box-shadow: none; color: inherit; text-decoration: underline; text-decoration-thickness: .14em; text-underline-offset: .2em; }
   }
-  /* The way forward of a step stays on the screen however long the step is (a learner got stuck under the fold). */
-  .fwd { position: sticky; bottom: 0; z-index: 4; margin-bottom: 0; padding: .6rem 0 max(.6rem, env(safe-area-inset-bottom)); background: linear-gradient(to bottom, transparent, var(--page) 28%); }
-  .fwd.said { margin-top: 1rem; }
-  #inApp { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+  /* The action bar of a step: what to do now, the button that does it and what the last tap did stay at the bottom
+     of the screen however long the step is (a learner got stuck under the fold; docs/ux-lesson-player.md). */
+  .fwd { position: sticky; bottom: 0; z-index: 4; margin: 1rem 0 0; padding: .8rem 0 max(.6rem, env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(255, 252, 248, 0), var(--page) .6rem); }
+  .fwd > .lead { margin: 0 0 .6rem; font-weight: 600; text-align: center; }
+  .fwd > .fb { margin: 0 0 .7rem; padding: .6rem .9rem; }
+  .fwd .why { margin: .5rem 0 0; }
+  .fwd .stack { gap: .6rem; }
   .link { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px; color: var(--primary-2); font-weight: 600; padding: .5rem 0; text-align: left; min-height: 2.75rem; display: inline-flex; align-items: center; }
   .link.small { min-height: 2.75rem; }
   .stack { display: grid; gap: .75rem; }
@@ -272,6 +275,43 @@
   .piece.used { visibility: hidden; }
   .piece.hint { border-color: var(--green); background: var(--tint-green); }
   .gapline { font-family: var(--font-read); font-size: 1.625rem; font-weight: 700; letter-spacing: -.02em; text-align: center; margin: .6rem 0 1rem; }
+  /* ---------- in a lesson only the step is on the screen: no wordmark, no footer links to leave by mistake ---------- */
+  .wrap:has(#view[data-v=lesson]):not(:has(#saveWarn:not(.hidden))) > .top, .wrap:has(#view[data-v=lesson]) > .site-foot, .wrap:has(#cdone) > .site-foot { display: none; }
+  .wrap:has(#view[data-v=lesson]) { padding-top: .75rem; padding-bottom: 0; }
+  .wrap:has(#cdone) { padding-bottom: 0; }
+  html:has(#view[data-v=lesson]), html:has(#cdone) { scroll-padding-bottom: min(10rem, 35vh); }   /* a control reached by keyboard is never under the bar */
+  .lhead [data-a=back]:disabled { visibility: hidden; }
+  #screen .lead { color: var(--ink); margin: .25rem 0 .75rem; line-height: 1.45; }
+  #screen .cue { padding: .75rem .5rem; }
+  #screen .link, #cdone .link { min-height: 3rem; }
+  #screen details summary { min-height: 3rem; display: flex; align-items: center; }
+  .piece { min-width: 3rem; }
+  /* one button a speed, both yellow (they make sound), each saying which it is; the one that plays is outlined */
+  .speeds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); gap: .75rem; margin: 0 0 .4rem; }
+  .speeds .btn { min-width: 0; min-height: 3.5rem; font-size: var(--t-lead); padding-inline: .5rem; }
+  .speeds .btn.slow { background: var(--sun); color: var(--ink); }
+  .sndq { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; margin: .4rem 0; }
+  .sndq b { margin-right: auto; }
+  /* «Conversa»: the question with its listen button, compact, so the answer fits on the first screen too */
+  .qcard { padding: min(1.1rem, 4.5vw); margin-bottom: .75rem; }
+  .qrow { display: flex; gap: .75rem; align-items: flex-start; }
+  .qrow > .grow { flex: 1; min-width: 0; }
+  .qcard .en { font-size: min(1.625rem, max(6.6vw, 1.125rem)); margin: 0 0 .4rem; }
+  .qcard .say { font-size: var(--t-body); padding: .35rem .7rem; }
+  .qcard .say::before { display: inline; }
+  .qcard .es { margin-top: .35rem; font-size: var(--t-body); }
+  #screen[data-t=talk] .cue, #screen[data-t=askBack] .cue { font-size: var(--t-lead); padding: .5rem; }
+  .opt.ok::after { content: ""; flex: none; width: 1.2em; height: 1.2em; margin-left: auto; background: var(--green);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  @media (max-width: 63.99em) { #cdone .person.big { width: min(7rem, 32vw); margin-bottom: .5rem; } }
+  /* a phone: a little less air around the step, so the phrase, its two buttons and the bar share the first screen */
+  @media (max-width: 37.49em) {
+    .lcq .lhead { margin-bottom: .5rem; }
+    #screen .card { margin-bottom: .75rem; }
+    #screen .phrase { padding: 1rem 1.1rem; }
+    #screen .phrase .en { margin: .2rem 0 .5rem; }
+  }
   /* ---------- "Fíjate": the point of a class, shown in the learner's own phrase (js/app/notice.js) ---------- */
   .hl { background: var(--sun); color: var(--ink); border-radius: .3em; padding: 0 .16em; margin: 0 .04em; box-shadow: 0 .14em 0 var(--sun-2); font-weight: 800; }
   .nscene { font-size: var(--t-lead); color: var(--ink-2); margin: 0 0 1rem; }
@@ -537,5 +577,6 @@
 <script src="js/app/sounds.js"></script>
 <script src="js/app/boot.js"></script>
 <script src="js/player.js"></script>
+<script src="js/player-end.js"></script>
 </body>
 </html>
