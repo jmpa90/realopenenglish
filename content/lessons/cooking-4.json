@@ -1,0 +1,296 @@
+{
+  "format": 2,
+  "id": "cooking-4",
+  "topic": "cooking",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué cocino",
+  "goal_es": "Vas a poder decir por qué te gusta cocinar, qué plato te queda muy bien y preguntarle a otra persona por qué cocina.",
+  "slots": [
+    {
+      "id": "why",
+      "type": "choice",
+      "ask_es": "¿Por qué te gusta cocinar?",
+      "options": [
+        {
+          "en": "relaxing",
+          "es": "relajante",
+          "say": "ri-LAK-sing"
+        },
+        {
+          "en": "fun",
+          "es": "entretenido",
+          "say": "fan"
+        },
+        {
+          "en": "creative",
+          "es": "creativo",
+          "say": "kri-EI-tiv"
+        },
+        {
+          "en": "useful",
+          "es": "útil",
+          "say": "IUS-ful"
+        },
+        {
+          "en": "healthy",
+          "es": "saludable",
+          "say": "JEL-zi"
+        }
+      ]
+    },
+    {
+      "id": "mine",
+      "type": "choice",
+      "ask_es": "¿Qué plato te queda muy bien?",
+      "options": [
+        {
+          "en": "soup",
+          "es": "sopa",
+          "say": "sup"
+        },
+        {
+          "en": "rice",
+          "es": "arroz",
+          "say": "rais"
+        },
+        {
+          "en": "bread",
+          "es": "pan",
+          "say": "bred"
+        },
+        {
+          "en": "cazuela",
+          "es": "cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "pasta",
+          "es": "pasta",
+          "say": "PAS-ta"
+        },
+        {
+          "en": "barbecue",
+          "es": "asado",
+          "say": "BAR-bi-kiu"
+        },
+        {
+          "en": "cake",
+          "es": "torta",
+          "say": "keik"
+        },
+        {
+          "en": "salad",
+          "es": "ensalada",
+          "say": "SA-lad"
+        }
+      ]
+    },
+    {
+      "id": "forme",
+      "type": "choice",
+      "ask_es": "¿Cómo es cocinar para ti?",
+      "options": [
+        {
+          "en": "easy",
+          "es": "fácil",
+          "say": "II-si"
+        },
+        {
+          "en": "hard",
+          "es": "difícil",
+          "say": "jard"
+        },
+        {
+          "en": "new",
+          "es": "nuevo",
+          "say": "nu"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I like to cook because it's {why}.",
+      "es": "Me gusta cocinar porque es {why}.",
+      "say": "ai laik tu kuk bi-KOS its {why}"
+    },
+    {
+      "id": "p2",
+      "en": "I cook because I like to eat.",
+      "es": "Cocino porque me gusta comer.",
+      "say": "ai kuk bi-KOS ai laik tu iit"
+    },
+    {
+      "id": "p3",
+      "en": "My {mine} is very good.",
+      "es": "Mi {mine} queda muy bien.",
+      "say": "mai {mine} is VE-ri gud"
+    },
+    {
+      "id": "p4",
+      "en": "It's {forme} for me.",
+      "es": "Para mí es {forme}.",
+      "say": "its {forme} for mi"
+    },
+    {
+      "id": "p5",
+      "en": "Why do you like to cook?",
+      "es": "¿Por qué te gusta cocinar?",
+      "say": "uai du iu laik tu kuk"
+    }
+  ],
+  "words": [
+    {
+      "en": "because",
+      "es": "porque",
+      "say": "bi-KOS"
+    },
+    {
+      "en": "eat",
+      "es": "comer",
+      "say": "iit"
+    },
+    {
+      "en": "very",
+      "es": "muy",
+      "say": "VE-ri"
+    },
+    {
+      "en": "good",
+      "es": "bueno, rico",
+      "say": "gud"
+    },
+    {
+      "en": "for me",
+      "es": "para mí",
+      "say": "for mi"
+    },
+    {
+      "en": "Why do you",
+      "es": "¿por qué…?",
+      "say": "uai du iu",
+      "note_es": "Do you no se traduce: avisa que la pregunta es para ti."
+    }
+  ],
+  "tip": {
+    "id": "because",
+    "title_es": "Because y después la razón completa",
+    "scene_es": "Te preguntan por qué te gusta cocinar.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "it's"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "it's",
+        "is"
+      ]
+    },
+    "text_es": "Después de «because» va una frase completa: «it's», no solo «is».",
+    "why_es": "Because es «porque». En español decimos «porque es relajante» y no hace falta más. En inglés la razón es una frase completa, y no puede faltar el it's: «because it's relaxing», «because it's fun». Decir «because is fun» es el error más común."
+  },
+  "hunt": [
+    {
+      "en": "because",
+      "es": "porque",
+      "say": "bi-KOS"
+    },
+    {
+      "en": "very good",
+      "es": "muy bueno, muy rico",
+      "say": "VE-ri gud"
+    },
+    {
+      "en": "homemade",
+      "es": "casero, hecho en casa",
+      "say": "JOUM-meid",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "because",
+      "options": [
+        "because",
+        "very",
+        "good"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Why do you like to cook?",
+      "es": "¿Por qué te gusta cocinar?",
+      "say": "uai du iu laik tu kuk",
+      "answer": "p1",
+      "keywords": [
+        "because"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Why do you cook?",
+      "es": "¿Por qué cocinas?",
+      "say": "uai du iu kuk",
+      "answer": "p2",
+      "keywords": [
+        "because",
+        "eat"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is your food good?",
+      "es": "¿Tu comida queda rica?",
+      "say": "is ior fud gud",
+      "answer": "p3",
+      "keywords": [
+        "very",
+        "good"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-1",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-2",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "cooking-3",
+      "phrase": "p2"
+    }
+  ]
+}

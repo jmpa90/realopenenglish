@@ -1,0 +1,362 @@
+{
+  "format": 2,
+  "id": "cooking-7",
+  "topic": "cooking",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuándo y para cuántos",
+  "goal_es": "Vas a poder decir para cuántas personas cocinas, qué hay cerca de tu casa, a qué hora almuerzas y qué días cocinas más.",
+  "slots": [
+    {
+      "id": "npeople",
+      "type": "choice",
+      "ask_es": "¿Para cuántas personas cocinas normalmente?",
+      "options": [
+        {
+          "en": "one person",
+          "es": "una persona",
+          "say": "uan PER-son"
+        },
+        {
+          "en": "two people",
+          "es": "dos personas",
+          "say": "tu PII-pol"
+        },
+        {
+          "en": "three people",
+          "es": "tres personas",
+          "say": "zrii PII-pol"
+        },
+        {
+          "en": "four people",
+          "es": "cuatro personas",
+          "say": "for PII-pol"
+        },
+        {
+          "en": "five people",
+          "es": "cinco personas",
+          "say": "faiv PII-pol"
+        },
+        {
+          "en": "six people",
+          "es": "seis personas",
+          "say": "siks PII-pol"
+        },
+        {
+          "en": "many people",
+          "es": "muchas personas",
+          "say": "ME-ni PII-pol"
+        }
+      ]
+    },
+    {
+      "id": "near",
+      "type": "choice",
+      "ask_es": "¿Qué hay cerca de tu casa?",
+      "options": [
+        {
+          "en": "a market",
+          "es": "una feria",
+          "say": "a MAR-ket"
+        },
+        {
+          "en": "a supermarket",
+          "es": "un supermercado",
+          "say": "a SU-per-mar-ket"
+        },
+        {
+          "en": "a bakery",
+          "es": "una panadería",
+          "say": "a BEI-ke-ri"
+        },
+        {
+          "en": "a small store",
+          "es": "un almacén",
+          "say": "a smol stor"
+        },
+        {
+          "en": "a restaurant",
+          "es": "un restaurante",
+          "say": "a RES-ta-rant"
+        },
+        {
+          "en": "a butcher shop",
+          "es": "una carnicería",
+          "say": "a BU-cher shap"
+        }
+      ]
+    },
+    {
+      "id": "hour",
+      "type": "choice",
+      "ask_es": "¿A qué hora almuerzas?",
+      "options": [
+        {
+          "en": "twelve",
+          "es": "las doce",
+          "say": "tuelv"
+        },
+        {
+          "en": "twelve thirty",
+          "es": "las doce y media",
+          "say": "tuelv ZER-ti"
+        },
+        {
+          "en": "one",
+          "es": "la una",
+          "say": "uan"
+        },
+        {
+          "en": "one thirty",
+          "es": "la una y media",
+          "say": "uan ZER-ti"
+        },
+        {
+          "en": "two",
+          "es": "las dos",
+          "say": "tu"
+        },
+        {
+          "en": "two thirty",
+          "es": "las dos y media",
+          "say": "tu ZER-ti"
+        },
+        {
+          "en": "three",
+          "es": "las tres",
+          "say": "zrii"
+        }
+      ]
+    },
+    {
+      "id": "cday",
+      "type": "choice",
+      "ask_es": "¿Qué días cocinas más?",
+      "options": [
+        {
+          "en": "Sundays",
+          "es": "los domingos",
+          "say": "SAN-deis"
+        },
+        {
+          "en": "Saturdays",
+          "es": "los sábados",
+          "say": "SA-ter-deis"
+        },
+        {
+          "en": "Fridays",
+          "es": "los viernes",
+          "say": "FRAI-deis"
+        },
+        {
+          "en": "Mondays",
+          "es": "los lunes",
+          "say": "MAN-deis"
+        },
+        {
+          "en": "weekends",
+          "es": "los fines de semana",
+          "say": "UIIK-ends"
+        },
+        {
+          "en": "weekdays",
+          "es": "los días de semana",
+          "say": "UIIK-deis"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I cook for {npeople}.",
+      "es": "Cocino para {npeople}.",
+      "say": "ai kuk for {npeople}"
+    },
+    {
+      "id": "p2",
+      "en": "There's {near} near my house.",
+      "es": "Hay {near} cerca de mi casa.",
+      "say": "ders {near} nir mai jaus"
+    },
+    {
+      "id": "p3",
+      "en": "I have lunch at {hour}.",
+      "es": "Almuerzo a {hour}.",
+      "say": "ai jav lanch at {hour}"
+    },
+    {
+      "id": "p4",
+      "en": "I cook a lot on {cday}.",
+      "es": "Cocino mucho {cday}.",
+      "say": "ai kuk a lat on {cday}"
+    },
+    {
+      "id": "p5",
+      "en": "When do you have lunch?",
+      "es": "¿Cuándo almuerzas?",
+      "say": "uen du iu jav lanch"
+    }
+  ],
+  "words": [
+    {
+      "en": "There's",
+      "es": "hay",
+      "say": "ders",
+      "note_es": "Es la forma corta de There is. Se usa cuando hay una sola cosa."
+    },
+    {
+      "en": "near my house",
+      "es": "cerca de mi casa",
+      "say": "nir mai jaus"
+    },
+    {
+      "en": "have lunch",
+      "es": "almorzar",
+      "say": "jav lanch"
+    },
+    {
+      "en": "at",
+      "es": "a (va antes de la hora)",
+      "say": "at"
+    },
+    {
+      "en": "on",
+      "es": "va antes del día: on Sundays",
+      "say": "on"
+    },
+    {
+      "en": "When",
+      "es": "cuándo",
+      "say": "uen"
+    }
+  ],
+  "tip": {
+    "id": "time-at-on",
+    "title_es": "At con la hora, on con el día",
+    "scene_es": "Cuentas a qué hora almuerzas.",
+    "phrases": [
+      "p3",
+      "p4"
+    ],
+    "focus": [
+      "at",
+      "on"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "at",
+        "on"
+      ]
+    },
+    "text_es": "La hora lleva «at». El día lleva «on».",
+    "why_es": "En español decimos «a la una» y «los domingos». En inglés cada uno lleva su palabra: at antes de la hora y on antes del día. «I have lunch at one», «I cook a lot on Sundays»."
+  },
+  "hunt": [
+    {
+      "en": "lunch",
+      "es": "almuerzo",
+      "say": "lanch"
+    },
+    {
+      "en": "near",
+      "es": "cerca",
+      "say": "nir"
+    },
+    {
+      "en": "lunch time",
+      "es": "hora de almuerzo",
+      "say": "lanch taim",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "near",
+      "options": [
+        "near",
+        "lunch",
+        "when"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "at",
+      "options": [
+        "at",
+        "on",
+        "when"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How many people do you cook for?",
+      "es": "¿Para cuántas personas cocinas?",
+      "say": "jau ME-ni PII-pol du iu kuk for",
+      "answer": "p1",
+      "keywords": [
+        "cook",
+        "for"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What is there near your house?",
+      "es": "¿Qué hay cerca de tu casa?",
+      "say": "uat is der nir ior jaus",
+      "answer": "p2",
+      "keywords": [
+        "near",
+        "house"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When do you have lunch?",
+      "es": "¿Cuándo almuerzas?",
+      "say": "uen du iu jav lanch",
+      "answer": "p3",
+      "keywords": [
+        "lunch",
+        "at"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-1",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "cooking-4",
+      "phrase": "p1"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "cooking-12",
+  "topic": "cooking",
+  "lesson": 12,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Mi semana en la cocina",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 7 a 11 y a contar tu semana en la cocina en un minuto.",
+  "review": [
+    {
+      "lesson": "cooking-9",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-8",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-11",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-10",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "cooking-7",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "cooking-8",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-7",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-9",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "cooking-10",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-11",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-9",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-11",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "lesson": "cooking-9",
+      "question": "q1"
+    },
+    {
+      "lesson": "cooking-8",
+      "question": "q2"
+    },
+    {
+      "lesson": "cooking-11",
+      "question": "q1"
+    },
+    {
+      "lesson": "cooking-10",
+      "question": "q2"
+    },
+    {
+      "lesson": "cooking-7",
+      "question": "q3"
+    }
+  ]
+}
