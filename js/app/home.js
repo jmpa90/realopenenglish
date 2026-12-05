@@ -16,7 +16,7 @@ function classCard() {
      at, which stays one tap away. Nothing is said about the days away. */
   const back = !ui.noBack && R.comeback(user, today(), plan.u);   // also while the next week is being written
   if (back) return `<div class="card warm" id="backCard"><h3>Qué bueno verte de nuevo</h3>
-      <p>Tus frases siguen aquí. Empecemos con algunas que ya son tuyas: unos cinco minutos, nada nuevo.</p>
+      <p>Tus frases siguen aquí. Empecemos con algunas que ya son tuyas: unos ${back.light ? 'tres' : 'cinco'} minutos, nada nuevo.</p>
       <button class="btn btn-primary full" data-a="start" data-v="${back.id}"><span>Empezar con mis frases</span></button>
       <p><button class="link small" data-a="skipBack">Prefiero seguir con mi clase</button></p></div>`;
   // "Semana N": where the learner is, never a total or a countdown (the owner's answer of 3 Dec 2026).

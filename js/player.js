@@ -53,7 +53,7 @@
       S.push({ t: 'intro' });
       P.items.forEach((_, k) => S.push({ t: 'recall', r: k, cp: true }));
       S.push({ t: 'listenIntro' });
-      P.items.forEach((_, k) => { if (lesson.built !== 'repaso' || k < 4) S.push({ t: 'listen', r: k }); });   // a review hears four
+      P.items.forEach((_, k) => { if (lesson.built !== 'repaso' || k < (lesson.light ? YER.VUELTA_LIGHT.listen : 4)) S.push({ t: 'listen', r: k }); });   // a review hears four
       P.qs.forEach((_, k) => S.push({ t: 'talk', cq: k }));
       if (P.back) S.push({ t: 'askBack' });
       if (lesson.built !== 'repaso') S.push({ t: 'minute' });
@@ -384,7 +384,7 @@
         <button class="btn btn-ghost full" data-a="next">Todavía no</button></div>`;
     },
     intro: () => {
-      const l = P.lesson, cp = l.kind === 'checkpoint', mins = l.built === 'repaso' ? 'Unos cinco minutos.' : cp ? 'Unos diez minutos.' : U().set.pace === 3 ? 'Unos seis minutos.' : 'Unos diez minutos.';
+      const l = P.lesson, cp = l.kind === 'checkpoint', mins = l.light ? 'Unos tres minutos.' : l.built === 'repaso' ? 'Unos cinco minutos.' : cp ? 'Unos diez minutos.' : U().set.pace === 3 ? 'Unos seis minutos.' : 'Unos diez minutos.';
       // The first class of a week says what the week is for, the moment it may bring, and the honest limit (plan 1).
       const w = L.whereOf(P.id), m = w.k === 1 && w.u >= 3 && !l.built ? L.MILESTONES.find(x => x.id === L.UNIT_MOMENTS[w.u]) : null;
       const weekStart = w.k === 1 && w.u >= 3 && !l.built ? `<div class="card warm" id="weekStart"><p><b>Empieza tu semana ${w.u}: «${esc(L.UNIT_NAMES[w.u - 1])}».</b>

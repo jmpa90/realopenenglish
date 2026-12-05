@@ -68,8 +68,11 @@ test('a phrase known well sleeps until week 12, and one missed twice comes first
 test('coming back after two weeks: a review of what they knew best, and nothing about the days away', () => {
   const u = learner(['soccer-1', 'soccer-2', 'soccer-3']);   // the last class on day 2
   assert.strictEqual(R.comeback(u, day(10), 4), null, 'eight days is not a gap');
-  assert.deepStrictEqual(R.comeback(u, day(16), 4), { id: 'vuelta-u4', u: 4, days: 14 });
-  assert.strictEqual(R.comeback(u, day(16), 3), null, 'weeks 1 to 3 are as they were');
+  assert.deepStrictEqual(R.comeback(u, day(16), 4), { id: 'vuelta-u4', u: 4, days: 14, light: false });
+  // weeks 1 to 3: a lighter one, where early dropouts are (the coordinator's decision of 5 Dec 2026)
+  for (const w of [1, 2, 3]) assert.deepStrictEqual(R.comeback(u, day(16), w), { id: 'vuelta-u' + w, u: w, days: 14, light: true }, 'week ' + w);
+  assert.ok(R.VUELTA_LIGHT.recall < 6 && R.VUELTA_LIGHT.listen < 4 && R.VUELTA_LIGHT.questions < 3, 'lighter than from week 4');
+  assert.strictEqual(R.comeback(u, day(10), 1), null, 'eight days is not a gap in week 1 either');
   assert.strictEqual(R.comeback(u, day(16), 13), null, 'after the twelve weeks there is no week to go back to');
   assert.strictEqual(R.comeback(YE.newProfile(), day(16), 4), null, 'a new learner is not welcomed back');
   u.ph['soccer-2.p2'][1] = 16; u.ph['soccer-1.p1'][1] = 8;
