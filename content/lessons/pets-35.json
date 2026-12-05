@@ -17,6 +17,38 @@
       "max": 18
     },
     {
+      "id": "vetmood",
+      "type": "choice",
+      "ask_es": "¿Cómo está tu mascota en el veterinario?",
+      "options": [
+        {
+          "en": "nervous",
+          "es": "nervioso/a",
+          "say": "NER-vas"
+        },
+        {
+          "en": "calm",
+          "es": "tranquilo/a",
+          "say": "kam"
+        },
+        {
+          "en": "scared",
+          "es": "asustado/a",
+          "say": "skerd"
+        },
+        {
+          "en": "fine",
+          "es": "bien",
+          "say": "fain"
+        },
+        {
+          "en": "very good",
+          "es": "muy bien portado/a",
+          "say": "VE-ri gud"
+        }
+      ]
+    },
+    {
       "id": "part",
       "type": "choice",
       "ask_es": "¿Qué le pides al veterinario que revise?",
@@ -63,9 +95,9 @@
     },
     {
       "id": "p2",
-      "en": "{petname} is nervous at the vet.",
-      "es": "{petname} está nervioso/a en el veterinario.",
-      "say": "{petname} is NER-vas at de vet"
+      "en": "{petname} is {vetmood} at the vet.",
+      "es": "En el veterinario, {petname} está {vetmood}.",
+      "say": "{petname} is {vetmood} at de vet"
     },
     {
       "id": "p3",
@@ -107,11 +139,6 @@
       "es": "aquí",
       "say": "jir",
       "note_es": "I'm here with Luna: vengo con Luna."
-    },
-    {
-      "en": "nervous",
-      "es": "nervioso, nerviosa",
-      "say": "NER-vas"
     },
     {
       "en": "look at",
@@ -262,12 +289,12 @@
     },
     {
       "id": "q2",
-      "en": "Is {petname} nervous?",
-      "es": "¿{petname} está nervioso/a?",
-      "say": "is {petname} NER-vas",
+      "en": "How is {petname} at the vet?",
+      "es": "¿Cómo está {petname} en el veterinario?",
+      "say": "jau is {petname} at de vet",
       "answer": "p2",
       "keywords": [
-        "nervous"
+        "vet"
       ]
     },
     {

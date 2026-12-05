@@ -48,7 +48,7 @@
     {
       "id": "gotyear",
       "type": "choice",
-      "ask_es": "¿Desde cuándo lo tienes?",
+      "ask_es": "¿Desde cuándo tienes a tu mascota?",
       "options": [
         {
           "en": "this year",
