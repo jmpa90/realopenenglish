@@ -2,17 +2,20 @@
    Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope. */
 'use strict';
 /* ---------- Rendering ---------- */
-const NAV = [['hoy', '☀️', 'Hoy'], ['frases', '💬', 'Mis frases'], ['avance', '🌱', 'Mi avance'], ['yo', '🙂', 'Sobre mí']];
+// An icon of the page's own set (the <symbol>s at the top of index.html); decoration only, the words say what it is.
+const icon = n => `<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;
+const NAV = [['hoy', 'sun', 'Hoy'], ['frases', 'message-circle', 'Mis frases'], ['avance', 'sprout', 'Mi avance'], ['yo', 'user', 'Sobre mí']];
 function render(keepScroll) {
   const y = window.scrollY, act = document.activeElement, v0 = $('view');
   // A tap that only changes this screen keeps the keyboard where it was (tester round 2): on the same control, on
   // «Continuar» when it has just appeared, on the control's first sibling when it left, else on the heading.
   const was = keepScroll && act && act !== document.body && v0.contains(act) ? { a: act.dataset.a || '', v: act.dataset.v || '', id: act.id || '' } : null;
   const nextOn = !!v0.querySelector('#next:not([disabled]), #cnext');
+  $('view').dataset.v = ui.view;   // the screen's name, for its layout
   $('view').innerHTML = (views[ui.view] || (() => ''))();
   const tabs = user && NAV.some(n => n[0] === ui.view);
   $('nav').classList.toggle('hidden', !tabs);
-  if (tabs) $('nav').innerHTML = NAV.map(([k, e, n]) => `<button data-a="tab" data-v="${k}" class="${k === ui.view ? 'on' : ''}"><span>${e}</span>${n}</button>`).join('');
+  if (tabs) $('nav').innerHTML = NAV.map(([k, e, n]) => `<button data-a="tab" data-v="${k}" class="${k === ui.view ? 'on' : ''}"><span>${icon(e)}</span>${n}</button>`).join('');
   $('topRight').innerHTML = user && !GUEST ? '<span class="badge demo hidden" id="saveWarn">No se pudo guardar. Revisa tu conexión.</span>' : '';
   document.documentElement.className = 'big' + ((user ? user.set.big : 0) || 0);
   document.body.classList.toggle('flow', ['onb', 'lesson', 'class', 'gate'].includes(ui.view));   // less on the screen while something is being done
@@ -73,7 +76,7 @@ async function goHome(extra) {
   go('hoy', extra);
 }
 A.home = () => goHome();
-const playBtn = (text, mode, label) => `<button class="play" data-a="play" data-t="${esc(text)}" data-m="${mode || 'both'}" aria-label="Escuchar">${label || '🔊'}</button>`;
+const playBtn = (text, mode, label) => `<button class="play" data-a="play" data-t="${esc(text)}" data-m="${mode || 'both'}" aria-label="Escuchar">${label || icon('volume-2')}</button>`;
 // A phrase in the order the spec asks for: Spanish, English, respelling.
 const line = (p, mode) => `<div class="line">${playBtn(p.en, mode)}<div><div class="es">${esc(p.es)}</div><div class="en">${esc(p.en)}</div><div class="say">${esc(p.say)}</div></div></div>`;
 const DAY2 = ['do', 'lu', 'ma', 'mi', 'ju', 'vi', 'sá'], DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];

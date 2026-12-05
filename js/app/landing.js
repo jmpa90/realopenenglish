@@ -7,16 +7,16 @@ views.landing = () => `
       <span class="badge">Gratis · sin anuncios · hablas desde el primer día</span>
       <h1>Clases de inglés que tratan <em>de ti</em>.</h1>
       <p class="lead">Nos cuentas qué te gusta y tus clases se arman con eso: frases cortas y verdaderas sobre ti.</p>
-      <button class="btn btn-primary full" data-a="guest">Empezar ahora, sin cuenta</button>
+      <div class="cta"><span class="peek" aria-hidden="true"><img src="assets/people/rosa.svg" alt="" width="88" height="106"></span><button class="btn btn-primary full" data-a="guest">Empezar ahora, sin cuenta</button></div>
       <p class="small soft">${ui.loginError ? 'No pudimos iniciar tu sesión. Inténtalo de nuevo.' : 'Es gratis. No pide tarjeta. Tu avance queda guardado en este teléfono o computador.'}</p>
       ${ui.google ? '<p><button class="btn btn-ghost full" data-a="login">Continuar con Google</button></p><p class="small soft">Con una cuenta, tu avance te sigue en cualquier teléfono o computador.</p>' : ''}
       <p class="small soft" style="margin-top:1.2rem"><b>Así funciona</b>, en medio minuto:</p>
       <div class="intro-slot" id="introSlot"></div>
     </section>
     <div class="card stack">
-      <div class="feat"><div class="ico" aria-hidden="true">🎯</div><div><b>Se trata de ti</b><div class="soft">Cada frase habla de ti: tu equipo, tu trabajo, tu gente.</div></div></div>
-      <div class="feat"><div class="ico" aria-hidden="true">🎤</div><div><b>Hablas en cada clase</b><div class="soft">Escuchas cada frase lento y normal, y la repites en voz alta. Nadie te pone nota.</div></div></div>
-      <div class="feat"><div class="ico" aria-hidden="true">🗣️</div><div><b>Si quieres, practicas conversando</b><div class="soft">Al terminar puedes repetir tus frases por voz con un profesor automático, en una aplicación de otra empresa (ChatGPT). Es opcional: aquí te explicamos cómo.</div></div></div>
+      <div class="feat"><div class="ico" aria-hidden="true"><img src="assets/emoji/bullseye.svg" alt="" width="40" height="40"></div><div><b>Se trata de ti</b><div class="soft">Cada frase habla de ti: tu equipo, tu trabajo, tu gente.</div></div></div>
+      <div class="feat"><div class="ico" aria-hidden="true"><img src="assets/emoji/speaking-head.svg" alt="" width="40" height="40"></div><div><b>Hablas en cada clase</b><div class="soft">Escuchas cada frase lento y normal, y la repites en voz alta. Nadie te pone nota.</div></div></div>
+      <div class="feat"><div class="ico" aria-hidden="true"><img src="assets/emoji/headphone.svg" alt="" width="40" height="40"></div><div><b>Si quieres, practicas conversando</b><div class="soft">Al terminar puedes repetir tus frases por voz con un profesor automático, en una aplicación de otra empresa (ChatGPT). Es opcional: aquí te explicamos cómo.</div></div></div>
     </div>
     <p><button class="btn btn-primary full" data-a="guest">Empezar ahora, sin cuenta</button></p>`;
 /* The intro animation (intro/intro.js and intro.css, from the video/intro branch): only on this screen, and

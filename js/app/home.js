@@ -168,7 +168,7 @@ views.hoy = () => {
   return `<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver sus recuerdos.">${avatarPic(a.id, 'md')}</button>` : ''}
       <h2 class="q">${h < 12 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'}, ${esc(user.name)}</h2></div>
       ${ui.flash ? `<div class="notice">${ui.flash}</div>` : ''}
-      <p class="small soft" style="margin-bottom:.2rem">Tus días con inglés esta semana${when ? ' · Quedamos ' + (when[0] === today() ? 'hoy ' : 'mañana ') + esc(when[1]) : ''}</p>${weekStrip()}
+      <div class="days"><p class="small soft">Tus días con inglés esta semana${when ? ' · Quedamos ' + (when[0] === today() ? 'hoy ' : 'mañana ') + esc(when[1]) : ''}</p>${weekStrip()}</div>
       ${(pending && c.w) || (c && (c.note || c.self)) ? tutorFlow(last) : ''}
       ${classCard()}
       ${more.trim() ? `<p class="more-row"><button class="btn btn-quiet full" id="moreBtn" data-a="more" aria-expanded="${!!ui.more}" aria-controls="moreOpts">${ui.more ? 'Menos opciones' : 'Más opciones'}</button></p>

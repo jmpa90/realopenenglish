@@ -183,8 +183,8 @@ jobs:
           check /js/logic.js 'KEEPSAKES' || fail=1
           check /assets/avatars/bases/cat-orange.svg '<svg' || fail=1
           check /assets/avatars/items/held/held-vinyl.svg '<svg' || fail=1
-          check /assets/fonts/OFL-Literata.txt 'SIL OPEN FONT LICENSE' || fail=1
-          check / 'literata-wght.woff2' || fail=1
+          check /assets/fonts/OFL-Lexend.txt 'SIL Open Font License' || fail=1
+          check / 'lexend-wght.woff2' || fail=1
           check /preview/design/index.html 'noindex' || fail=1
           check /preview/design/r/30-avatar.html 'noindex' || fail=1
           check /content/catalogue.json '"gate"' || fail=1

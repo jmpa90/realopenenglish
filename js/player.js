@@ -174,7 +174,7 @@
   function soundCheck() {
     const set = U().set, st = P.st;
     if (set.snd) return `<p><button class="link small" data-a="sndHelp">¿No suena?</button></p>${st.mute ? NO_SOUND : ''}`;
-    if (!st.played) return '<p class="small soft center" id="sndHint">Toca el botón oscuro para escuchar tu frase.</p>';
+    if (!st.played) return '<p class="small soft center" id="sndHint">Toca el botón amarillo para escuchar tu frase.</p>';
     return `<div class="card warm" id="sndAsk"><p><b>¿Se escuchó bien?</b></p><div class="stack">
       <button class="opt" data-a="sndOk"><span class="e">👍</span><span>${st.slower ? 'Así está mejor' : 'Sí, se entiende'}</span></button>
       <button class="opt" data-a="sndSlow"><span class="e">🐢</span><span>Más lento, por favor</span></button>
@@ -186,10 +186,10 @@
   A.sndSlow = () => { const set = U().set; set.slow = Math.max(0.4, +(set.slow - 0.12).toFixed(2)); set.norm = Math.max(0.7, +(set.norm - 0.12).toFixed(2)); P.st.slower = true; App.save(); rerender(); const s = P.screens[P.i]; if (s.t === 'phrase') App.sayEn(phrase(s.p).en, 'both'); };
   A.sndNo = () => { U().set.snd = 1; P.st.mute = true; App.save(); rerender(); };
   A.sndHelp = () => { P.st.mute = !P.st.mute; rerender(); };
-  const audioRow = (text, sayText) => `<button class="btn btn-dark full" data-a="play" data-t="${esc(text)}" data-m="both">🔊 Escuchar: lento y después normal</button>
-    <div class="row" style="margin-top:.6rem"><button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(text)}" data-m="slow">🐢 Lento</button>
-    <button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(text)}" data-m="normal">▶ Normal</button>
-    ${READ_ALOUD && sayText && App.synth ? `<button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(sayText)}" data-m="read" aria-label="Escuchar cómo se lee, con voz en español" style="flex:1 0 auto"><span class="nw"><span aria-hidden="true">🔊</span> Así se lee</span></button>` : ''}</div>${soundCheck()}`;
+  const audioRow = (text, sayText) => `<button class="btn btn-dark full" data-a="play" data-t="${esc(text)}" data-m="both">${App.icon('volume-2')}<span>Escuchar: lento y después normal</span></button>
+    <div class="row" style="margin-top:.6rem"><button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(text)}" data-m="slow">${App.icon('hourglass')}Lento</button>
+    <button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(text)}" data-m="normal">${App.icon('play')}Normal</button>
+    ${READ_ALOUD && sayText && App.synth ? `<button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(sayText)}" data-m="read" aria-label="Escuchar cómo se lee, con voz en español" style="flex:1 0 auto"><span class="nw">${App.icon('ear')} Así se lee</span></button>` : ''}</div>${soundCheck()}`;
   const esLine = (es, st) => (U().set.es === 'tap' && !st.es ? '<button class="link" data-a="showEs">Ver en español</button>' : `<div class="es">${esc(es)}</div>`);
   A.showEs = () => { P.st.es = true; rerender(); };
   /* Saying it aloud. Recognition, where there is one, shows what it heard and never grades or blocks:
@@ -202,7 +202,7 @@
     return `${st.nosup ? '<div class="fb soft" id="noMic">Aquí no se puede usar el micrófono. Di la frase en voz alta y toca «Lo dije en voz alta».</div>' : ''}${st.misses ? `<div class="fb soft">${st.heard ? 'Escuché: «' + esc(st.heard) + '». ' : 'No alcancé a escuchar. '}No importa: el micrófono a veces no capta bien. Puedes probar otra vez o tocar «Lo dije en voz alta».</div>` : ''}
       ${st.listening && !set.micOk ? '<p class="small soft">Si tu teléfono pregunta si permites el micrófono, di que sí. Después di la frase.</p>' : ''}
       <div class="stack" style="margin-top:1rem">
-      ${mic ? `<button class="btn ${micMain ? 'btn-primary' : 'btn-ghost'} full ${st.listening ? 'live' : ''}" data-a="mic">${st.listening ? '🎤 Escuchando…' : '🎤 Decirla al micrófono'}</button>` : ''}
+      ${mic ? `<button class="btn ${micMain ? 'btn-primary' : 'btn-ghost'} full ${st.listening ? 'live' : ''}" data-a="mic">${App.icon('mic')}${st.listening ? 'Escuchando…' : 'Decirla al micrófono'}</button>` : ''}
       <button class="btn ${micMain ? 'btn-ghost' : 'btn-primary'} full" id="said" data-a="next"><span>Lo dije en voz <span class="nw">alta ✓</span></span></button></div>
       ${mic ? '<p><button class="link small" data-a="micOff">Seguir sin micrófono</button></p>' : App.SR && !set.nomic ? '<p><button class="link small" data-a="micOn">Probar con el micrófono</button></p>' : ''}`;
   }
@@ -236,7 +236,7 @@
       st.other = slot.type === 'choice' && !!cur && !L.optionOf(slot, cur);
     }
     const input = (ph, max) => `<div class="row"><input class="field grow" id="slotIn" data-i="slotIn" aria-label="${esc(ph)}" maxlength="${max}" placeholder="${esc(ph)}" value="${esc(st.other || slot.type === 'name' ? (st.val === L.SKIPPED ? '' : st.val) : '')}" autocomplete="off">
-      ${App.SR ? `<button class="btn btn-ghost btn-sm ${st.dict ? 'live' : ''}" data-a="slotDictate" aria-label="Dictar con el micrófono"><span aria-hidden="true">🎤</span></button>` : ''}</div>`;
+      ${App.SR ? `<button class="btn btn-ghost btn-sm ${st.dict ? 'live' : ''}" data-a="slotDictate" aria-label="Dictar con el micrófono">${App.icon('mic')}</button>` : ''}</div>`;
     const ask = App.askOf(slot, P && ui.view === 'lesson' ? P.topic : ui.edit.topic);
     // A question about a favourite or a place can always be skipped (tester round 2): the class then says neutral words.
     if (slot.type === 'name') return `<h2 class="q">${esc(ask)}</h2>${input(slot.placeholder_es || 'Escribe el nombre', slot.max || 24)}
@@ -418,12 +418,12 @@
       const notes = (P.st.jn ? '<p class="small soft" id="jHelp">La «j» de la línea azul es suave: como un soplo, sin raspar.</p>' : '')
         + (P.st.zn ? '<p class="small soft" id="zHelp">La «z» de la línea azul es la lengua entre los dientes, con aire, como una s con la punta de la lengua afuera.</p>' : '');
       return `${head('Escucha y repite', k, of)}
-        <div class="card phrase">${esLine(p.es, P.st)}<div class="en">${esc(p.en)}</div><div class="saylab">Así se lee:</div><div class="say">${esc(p.say)}</div>
+        <div class="pgrid${words.length ? '' : ' solo'}"><div class="pmain"><div class="card phrase">${esLine(p.es, P.st)}<div class="en">${esc(p.en)}</div><div class="saylab">Así se lee:</div><div class="say">${esc(p.say)}</div>
         ${firstEver ? '<p class="small soft" id="sayHelp">La línea azul se lee como si fuera español. La parte en MAYÚSCULAS suena más fuerte.</p>' : ''}${notes}</div>
         ${App.synth ? audioRow(p.en, p.say) : '<div class="fb soft">Este navegador no puede leer en voz alta. Lee la línea azul: así suena.</div>'}
         <p class="soft" style="margin-top:1rem">Ahora dila tú en voz alta, las veces que quieras.</p>
-        ${sayArea(L.phraseKeywords(item, vals))}
-        ${words.length ? `<div class="card" style="margin-top:1rem"><p class="small soft"><b>Palabras nuevas</b></p>${words.map(w => `<div class="line">${App.playBtn(w.en, 'slow')}<div><div class="en">${esc(w.en)}</div><div class="say">${esc(w.say)}</div><div class="es">${esc(w.es)}</div>${w.note_es ? `<div class="small soft">${esc(w.note_es)}</div>` : ''}</div></div>`).join('')}</div>` : ''}`;
+        ${sayArea(L.phraseKeywords(item, vals))}</div>
+        ${words.length ? `<div class="pwords"><div class="card" style="margin-top:1rem"><p class="small soft"><b>Palabras nuevas</b></p>${words.map(w => `<div class="line">${App.playBtn(w.en, 'slow')}<div><div class="en">${esc(w.en)}</div><div class="say">${esc(w.say)}</div><div class="es">${esc(w.es)}</div>${w.note_es ? `<div class="small soft">${esc(w.note_es)}</div>` : ''}</div></div>`).join('')}</div></div>` : ''}</div>`;
     },
     tip: () => {
       // Its examples are only phrases the learner has been taught by now: never one from the two extra ones.
@@ -482,7 +482,7 @@
       st.auto = st.auto === undefined ? q.en : st.auto;
       return `${head('Conversa', k, of)}<p class="soft">Te hago una pregunta en inglés. Respóndela en voz alta con tu frase.</p>
         <div class="card phrase"><div class="en">${esc(q.en)}</div><div class="say">${esc(q.say)}</div>${esLine(q.es, st)}
-        <p>${App.synth ? `<button class="btn btn-ghost btn-sm" data-a="play" data-t="${esc(q.en)}" data-m="both">🔊 Escuchar la pregunta</button>` : ''}</p></div>
+        <p>${App.synth ? `<button class="btn btn-ghost btn-sm" data-a="play" data-t="${esc(q.en)}" data-m="both">${App.icon('volume-2')}Escuchar la pregunta</button>` : ''}</p></div>
         <p class="small soft" style="margin-bottom:0">Tu respuesta:</p><div class="cue" style="padding:.4rem">${esc(ans.es)}</div>
         ${st.help ? `<div class="card phrase"><div class="en">${esc(ans.en)}</div><div class="say">${esc(ans.say)}</div>${App.playBtn(ans.en, 'both')}</div>` : '<p class="center"><button class="link" data-a="help">Ver mi frase en inglés</button></p>'}
         ${sayArea(keywords)}`;
@@ -510,7 +510,7 @@
       const p = P.items[s.r], st = P.st, [k, of] = count('listen', s), written = noVoice() || st.see;
       if (st.auto === undefined) st.auto = p.en;
       return `${head('Escucha', k, of)}<p class="soft">${noVoice() ? 'Lee la frase. ¿La entendiste?' : 'Escucha la frase. ¿La entendiste?'}</p>
-        ${App.synth ? `<div class="row"><button class="btn btn-dark grow" data-a="play" data-t="${esc(p.en)}" data-m="normal">🔊 Otra vez</button><button class="btn btn-ghost grow" data-a="play" data-t="${esc(p.en)}" data-m="slow">🐢 Más lento</button></div>` : ''}
+        ${App.synth ? `<div class="row"><button class="btn btn-dark grow" data-a="play" data-t="${esc(p.en)}" data-m="normal">${App.icon('volume-2')}Otra vez</button><button class="btn btn-ghost grow" data-a="play" data-t="${esc(p.en)}" data-m="slow">${App.icon('hourglass')}Más lento</button></div>` : ''}
         ${st.ans != null ? '' : written ? `<div class="card phrase" id="listenText"><div class="en">${esc(p.en)}</div><div class="small soft">${noVoice() ? 'Si tu teléfono no la lee en voz alta, léela tú.' : 'Aquí está escrita, sin el español.'}</div></div>`
         : '<p><button class="link small" data-a="listenSee">¿No suena? Ver la frase escrita</button></p>'}
         ${st.ans == null ? `<div class="opts2" style="margin-top:1.2rem"><button class="btn btn-ghost" data-a="listenAns" data-v="0">No la entendí</button><button class="btn btn-primary" data-a="listenAns" data-v="1">La entendí</button></div>`
@@ -563,7 +563,7 @@
 
   views.lesson = () => {
     const s = P.screens[P.i], html = SCREEN[s.t](s), pct = Math.round(100 * P.i / P.screens.length);
-    return `<div class="lcq"><div class="lhead"><button class="btn btn-ghost btn-sm" data-a="back" ${P.i ? '' : 'disabled'} aria-label="Atrás">‹</button>
+    return `<div class="lcq"><div class="lhead"><button class="btn btn-ghost btn-sm" data-a="back" ${P.i ? '' : 'disabled'} aria-label="Atrás">${App.icon('arrow-left')}</button>
       <div class="lbar" role="progressbar" aria-label="Avance de la clase" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><button class="btn btn-ghost btn-sm" data-a="quit">Salir</button></div></div><div id="screen" data-t="${s.t}">${html}</div>`;
   };
   // A question, or a phrase to recognise, is said once when its screen arrives.
@@ -674,7 +674,7 @@
       const step = ui.csteps[ui.cs] || 'done', lastStep = ui.cs >= ui.csteps.length - 1;
       const onward = label => `<p style="margin-top:1rem"><button class="btn btn-primary full" id="cnext" data-a="cnext">${label || (lastStep ? 'Listo, volver al inicio' : 'Continuar')}</button></p>`;
       const said = ui.flash ? `<div class="notice">${esc(ui.flash)}</div>` : '';
-      if (step === 'done') return `<div id="cdone"><div class="card quiet center"><div style="font-size:2rem">🎉</div><h2 class="q" style="font-size:1.4rem">¡Clase terminada, ${esc(user.name)}!</h2></div>
+      if (step === 'done') return `<div id="cdone"><div class="card quiet center"><div class="person big" aria-hidden="true"><img src="assets/people/explica.svg" alt="" width="160" height="192"></div><h2 class="q">¡Clase terminada, ${esc(user.name)}!</h2></div>
         ${cpc ? cpResult() : `<div class="step">Ya puedes decir</div><div class="card" id="mine">${info.phrases.map(p => App.line(p)).join('')}</div>`}${onward()}</div>`;
       if (step === 'tutor') return said + App.tutorFlow(ci) + (lastStep && (c.note || c.self) ? '' : '');
       if (step === 'animal') return `${said}<div id="canimal"><div class="step">Antes de irte</div><h2 class="q">¿Quieres un animal que te acompañe?</h2>${App.ANIMAL_ASK}
