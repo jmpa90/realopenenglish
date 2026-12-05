@@ -2,7 +2,30 @@
    context of a phone, the first run, playing a class, the screen checks and the console-error collector. */
 'use strict';
 const assert = require('assert');
-const { chromium } = require('playwright');
+const playwright = require('playwright');
+// ENGINE: chromium (default), webkit or firefox. DEVICE: phone (default, 375×812), iphone, pixel, ipad or desktop
+// (1440×900). A section that opens its own size (320 px with 200% text, 1366 px for the keyboard) keeps it.
+const ENGINE = process.env.ENGINE || 'chromium';
+const DEVICE = process.env.DEVICE || 'phone';
+const DEVICES = {
+  phone: { viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
+  iphone: playwright.devices['iPhone 13'],
+  pixel: playwright.devices['Pixel 7'],
+  ipad: playwright.devices['iPad (gen 7)'],
+  desktop: { viewport: { width: 1440, height: 900 } }
+};
+assert.ok(playwright[ENGINE] && typeof playwright[ENGINE].launch === 'function', 'ENGINE is chromium, webkit or firefox: ' + ENGINE);
+assert.ok(DEVICES[DEVICE], 'DEVICE is one of ' + Object.keys(DEVICES).join(', ') + ': ' + DEVICE);
+const engine = playwright[ENGINE];
+// The context of the device: its size, pixel ratio, touch and user agent, in the engine asked for (Firefox has no
+// phone emulation, so there the size and touch are kept and the rest dropped).
+function contextOptions(o) {
+  const d = Object.assign({}, DEVICES[DEVICE]);
+  delete d.defaultBrowserType;
+  if (o.width) d.viewport = { width: o.width, height: o.height };
+  if (ENGINE === 'firefox') delete d.isMobile;
+  return Object.assign(d, { locale: 'es-CL' });
+}
 const BASE = (process.argv[2] || 'http://localhost:8765').replace(/\/$/, '');
 const SHOTS = process.env.SHOTS || '';
 const ONLY = (process.env.ONLY || '').split(',').filter(Boolean).map(Number);
@@ -28,7 +51,7 @@ async function clean(page, where) {
 // o: {width, height, font: root font size in percent, as a phone set to large text gives}
 async function open(browser, o) {
   o = o || {};
-  const ctx = await browser.newContext({ viewport: { width: o.width || 375, height: o.height || 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'es-CL' });
+  const ctx = await browser.newContext(contextOptions(o));
   // Never reaches the lesson generator (it costs money): the request is aborted first, and the route registered
   // after it (which Playwright tries first) answers every interest report "off".
   await ctx.route('**/api/interest**', r => r.abort());
@@ -38,7 +61,13 @@ async function open(browser, o) {
   if (o.font) await ctx.addInitScript(f => { const add = () => { const st = document.createElement('style'); st.textContent = `html, html.big0 { font-size: ${f}% !important; }`; document.head.appendChild(st); };
     if (document.head) add(); else document.addEventListener('DOMContentLoaded', add); }, o.font);
   const page = await ctx.newPage();
-  page.on('pageerror', e => errors.push('page error: ' + e));
+  // WebKit writes a console error when the page leaves while a file is still being fetched ("Fetch API cannot
+  // load <address> due to access control checks", on the site's own address, where no access control applies), and
+  // Playwright reports it as a page error although the page caught it (getLesson: "try again later"). Only that
+  // sentence about this site's own files is let through.
+  const HOST = new URL(BASE).host;
+  const left = e => ENGINE === 'webkit' && new RegExp('^Fetch API cannot load https?: ?//?' + HOST.replace(/[.]/g, '\\.') + '/\\S* due to access control checks\\.$').test(String(e.stack || e).split('\n')[0]);
+  page.on('pageerror', e => { if (!left(e)) errors.push('page error: ' + e); });
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   page.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
   return page;
@@ -207,4 +236,4 @@ const pageChecks = current => ({
   check: async where => { const page = current(); const t = await clean(page, where); await targets(page, where); await snap(page, where.replace(/[^a-z0-9]+/gi, '-')); return t; }
 });
 
-module.exports = { assert, BASE, btn, chromium, clean, DOOR_ID, errors, firstRun, G_ID, has, hasNot, ITEMS, lived, more, note, ONLY, open, pictures, play, seed, SET, SHOTS, snap, startClass, stored, stubs, tab, targets, toTutor, view, pageChecks };
+module.exports = { assert, BASE, btn, clean, DEVICE, DOOR_ID, ENGINE, engine, errors, firstRun, G_ID, has, hasNot, ITEMS, lived, more, note, ONLY, open, pictures, play, seed, SET, SHOTS, snap, startClass, stored, stubs, tab, targets, toTutor, view, pageChecks };

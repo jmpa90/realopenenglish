@@ -47,8 +47,42 @@ jobs:
           cat js/app/*.js | node --input-type=module --check
           node tests/logic.test.js
 
+  # The browser walk (tests/live_check.js) against the local server, in Playwright's own Chromium, WebKit and
+  # Firefox: the phones and the tablet in the engine they have, and a desktop window in all three. Linux WebKit is
+  # Safari's engine, not iOS Safari (no real voices, no microphone prompt); the walk's speech is a stand-in anyway.
+  # Playwright is pinned in tests/package-lock.json and is installed here only: nothing of it is served.
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { engine: webkit, device: iphone }
+          - { engine: chromium, device: pixel }
+          - { engine: webkit, device: ipad }
+          - { engine: chromium, device: desktop }
+          - { engine: webkit, device: desktop }
+          - { engine: firefox, device: desktop }
+    name: walk (${{ matrix.device }}, ${{ matrix.engine }})
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Playwright and its ${{ matrix.engine }}
+        working-directory: tests
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Browser walk
+        env:
+          ENGINE: ${{ matrix.engine }}
+          DEVICE: ${{ matrix.device }}
+        run: |
+          python3 tests/local_server.py --no-google > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://localhost:8765/ && break; sleep 1; done
+          node tests/live_check.js http://localhost:8765 || { cat server.log; exit 1; }
+
   deploy:
-    needs: test
+    needs: [test, browsers]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     concurrency: deploy

@@ -11,14 +11,15 @@
    mode is not covered: sign-in is off on the published site. Fails on any console error or failed request, on a
    slash form ("cansado/a"), a "pronto"/"adelantar", an unfilled slot or a score ("2 de 3 frases") on a screen,
    and on a screen wider than the phone. Speech is a stand-in. Needs Playwright (NODE_PATH may have to point at
-   it). SHOTS=dir saves pictures. ONLY=3,5 runs only those sections. EDGE404=0 skips the CloudFront 404 check.
+   it). ENGINE=chromium|webkit|firefox and DEVICE=phone|iphone|pixel|ipad|desktop choose the browser and the
+   device it stands for (CI runs six pairs, see .github/workflows/ci.yml). SHOTS=dir saves pictures. ONLY=3,5 runs only those sections. EDGE404=0 skips the CloudFront 404 check.
    This file is the runner: the helpers are tests/live/helpers.js and each section is one file of
    tests/live/sections/ (NN-name.js, exporting {k, title, run}), run in the order of k. A new section is a new file. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
-const { chromium, errors, ONLY, open } = require('./live/helpers');
+const { DEVICE, ENGINE, engine, errors, ONLY, open } = require('./live/helpers');
 
 const DIR = path.join(__dirname, 'live', 'sections');
 const SECTIONS = fs.readdirSync(DIR).filter(f => f.endsWith('.js')).map(f => require(path.join(DIR, f))).sort((a, b) => a.k - b.k);
@@ -26,16 +27,27 @@ const SECTIONS = fs.readdirSync(DIR).filter(f => f.endsWith('.js')).map(f => req
 const T = { browser: null, page: null, beforeCp: null };
 
 (async () => {
-  T.browser = await chromium.launch();
+  T.browser = await engine.launch();
+  console.log(`${ENGINE} ${T.browser.version()}, ${DEVICE}`);
+  // A section that fails does not stop the walk: every engine's failures are read from one run.
+  const failed = [];
   for (const s of SECTIONS) {
     if (ONLY.length && !ONLY.includes(s.k)) continue;
     T.page = await open(T.browser);
-    await s.run(T);
-    await T.page.context().close();
-    console.log(`[${s.k}] ${s.title}: ok`);
+    try {
+      await s.run(T);
+      console.log(`[${s.k}] ${s.title}: ok`);
+    } catch (e) {
+      failed.push(s.k);
+      console.log(`[${s.k}] ${s.title}: FAILED`);
+      try { console.error('VIEW: ' + (await T.page.locator('#view').innerText({ timeout: 2000 })).slice(0, 600)); } catch (x) {}
+      console.error(e);
+    }
+    await T.page.context().close().catch(() => {});
   }
 
   await T.browser.close();
+  assert.deepStrictEqual(failed, [], 'sections that failed');
   assert.deepStrictEqual(errors, [], 'console or network errors');
   console.log('\nLIVE CHECK OK: no console errors, no failed requests');
-})().catch(async e => { console.error(errors.join('\n')); try { console.error('VIEW: ' + (await T.page.locator('#view').innerText()).slice(0, 600)); } catch (x) {} console.error(e); process.exit(1); });
+})().catch(e => { console.error(errors.join('\n')); console.error(e); process.exit(1); });

@@ -1,0 +1,8 @@
+{
+  "name": "realopenenglish-browser-walk",
+  "private": true,
+  "description": "Test-only tools of tests/live_check.js. Nothing here is served to the page.",
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
