@@ -14,6 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'backend'))
 import app
+sys.path.insert(0, str(ROOT / 'tools' / 'pwa'))
+import stamp
 from test_app import FakeStore
 from mail.test_support import FakeMailer
 
@@ -23,6 +25,7 @@ GPORT = PORT + 1
 GOOGLE = '--no-google' not in sys.argv
 store = FakeStore()
 MAIL = {'mail-from': 'Ya Entendí <hola@example.cl>', 'owner-email': 'owner@example.cl'} if '--mail' in sys.argv else {}
+SW_SALT = ['']   # added to the worker's version by /__test/sw-bump
 cfg = app.Config(f'http://localhost:{PORT}', 'k' * 40, 'cid' if GOOGLE else '', 'shh' if GOOGLE else '', 'edge',
                  auth_url=f'http://localhost:{GPORT}/auth', token_url=f'http://localhost:{GPORT}/token',
                  userinfo_url=f'http://localhost:{GPORT}/userinfo', mail=MAIL)
@@ -36,7 +39,7 @@ class PrintMailer(FakeMailer):
 
 mailer = PrintMailer()
 WHO = {'sub': 'g-1', 'given_name': 'Cata', 'email': 'c@example.com', 'email_verified': True}
-TYPES = {'.png': 'image/png', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.md': 'text/plain; charset=utf-8', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8'}
+TYPES = {'.png': 'image/png', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.md': 'text/plain; charset=utf-8', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8'}
 
 
 def index_json():
@@ -67,9 +70,11 @@ class Edge(BaseHTTPRequestHandler):
             body = index_json()
         elif rel == 'audio/k1/manifest.json':   # no audio files here: the page uses the browser's voice (the walk's stand-in)
             body = b'{"version": "k1", "formats": [], "idx": []}'
+        elif rel == 'sw.js':   # stamped with the shell's hash, as the deploy job does (tools/pwa/stamp.py)
+            body = stamp.stamped(ROOT).replace("';   // tools/pwa/stamp.py", SW_SALT[0] + "';   // tools/pwa/stamp.py", 1).encode()
         elif rel == 'preview/design/':   # the deploy job stores the preview's index under this key too
             body = (ROOT / 'preview/design/index.html').read_bytes()
-        elif rel in ('index.html', 'privacidad.html', 'terminos.html', '404.html') or rel.startswith(('js/', 'content/', 'intro/', 'assets/', 'preview/')):
+        elif rel in ('index.html', 'privacidad.html', 'terminos.html', '404.html', 'manifest.webmanifest') or rel.startswith(('js/', 'content/', 'intro/', 'assets/', 'preview/')):
             f = (ROOT / rel).resolve()
             if ROOT in f.parents and f.is_file():
                 body = f.read_bytes()
@@ -82,6 +87,9 @@ class Edge(BaseHTTPRequestHandler):
 
     def _go(self):
         u = urllib.parse.urlsplit(self.path)
+        if u.path == '/__test/sw-bump':   # the walk's stand-in for a deploy that changes the page (section 28)
+            SW_SALT[0] = '-' + str(int(SW_SALT[0][1:] or 0) + 1)
+            self.send_response(200); self.send_header('content-length', '2'); self.end_headers(); self.wfile.write(b'ok'); return
         if not (u.path.startswith('/auth/') or u.path.startswith('/api/')):
             return self._static(u.path)
         n = int(self.headers.get('content-length') or 0)
