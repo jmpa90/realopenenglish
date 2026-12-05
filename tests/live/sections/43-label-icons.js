@@ -31,9 +31,20 @@ module.exports = {
     await noEmoji(page, 'topics');
     // the first phrase: the sound check after the first tap on the yellow button
     await btn(page, 'Empezar mi primera clase');
-    for (let i = 0; i < 10 && !(await page.locator('#screen[data-t=phrase]').count()); i++) {
-      await page.locator('#next, #said, [data-a=slotOpt], [data-a=gAns]').first().click().catch(() => {});
-      await page.waitForTimeout(150);
+    for (let i = 0; i < 20; i++) {   // the screens before the first phrase, as play() answers them
+      await page.waitForSelector('#screen');
+      const t = await page.locator('#screen').getAttribute('data-t');
+      if (t === 'phrase') break;
+      if (t === 'intro') await btn(page, 'Empezar', true);
+      else if (t === 'slot') {
+        if (await page.locator('#slotIn').count()) await page.fill('#slotIn', 'Luna'); else await page.locator('#screen [data-a=slotPick]').first().click();
+        await btn(page, 'Continuar');
+      } else if (t === 'learnerG') await page.locator('[data-a=learnerG][data-v=he]').click();
+      else if (t === 'gender') await btn(page, 'Ella', true);
+      else if (t === 'confirm') await page.locator('#confirmYes').click();
+      else if (t === 'try') { await page.locator('[data-a=reveal]').click(); await btn(page, 'Todavía no'); }
+      else await btn(page, 'Continuar');
+      await page.waitForFunction(old => !document.querySelector('#screen') || document.querySelector('#screen').dataset.t !== old || old === 'slot', t).catch(() => {});
     }
     await page.locator('#screen[data-t=phrase] [data-a=play]').first().click();
     await page.locator('#sndAsk').waitFor();
