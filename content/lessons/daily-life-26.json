@@ -1,0 +1,356 @@
+{
+  "format": 2,
+  "id": "daily-life-26",
+  "topic": "daily-life",
+  "lesson": 26,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Almuerzo y noche",
+  "goal_es": "Vas a poder contar con quién almuerzas, qué haces después de almorzar y qué comes en la noche, y preguntarle a alguien a qué hora cena.",
+  "slots": [
+    {
+      "id": "lunchwho",
+      "type": "choice",
+      "ask_es": "¿Con quién almuerzas normalmente?",
+      "options": [
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        },
+        {
+          "en": "with my coworkers",
+          "es": "con mis compañeros de trabajo",
+          "say": "uiz mai KOU-uer-kers"
+        },
+        {
+          "en": "with my friends",
+          "es": "con mis amigos",
+          "say": "uiz mai frends"
+        },
+        {
+          "en": "with my partner",
+          "es": "con mi pareja",
+          "say": "uiz mai PART-ner"
+        },
+        {
+          "en": "with my kids",
+          "es": "con mis hijos",
+          "say": "uiz mai kids"
+        },
+        {
+          "en": "with my parents",
+          "es": "con mis papás",
+          "say": "uiz mai PE-rents"
+        },
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        }
+      ]
+    },
+    {
+      "id": "afterl",
+      "type": "choice",
+      "ask_es": "¿Qué haces después de almorzar?",
+      "options": [
+        {
+          "en": "rest",
+          "es": "descanso",
+          "say": "rest"
+        },
+        {
+          "en": "take a nap",
+          "es": "duermo siesta",
+          "say": "teik a nap"
+        },
+        {
+          "en": "go to work",
+          "es": "me voy a trabajar",
+          "say": "gou tu uerk"
+        },
+        {
+          "en": "wash the dishes",
+          "es": "lavo la loza",
+          "say": "uash de DI-shis"
+        },
+        {
+          "en": "have a coffee",
+          "es": "tomo un café",
+          "say": "jav a KO-fi"
+        },
+        {
+          "en": "go walking",
+          "es": "salgo a caminar",
+          "say": "gou UO-king"
+        },
+        {
+          "en": "watch TV",
+          "es": "veo tele",
+          "say": "uach ti-VII"
+        },
+        {
+          "en": "read",
+          "es": "leo",
+          "say": "riid"
+        }
+      ]
+    },
+    {
+      "id": "eve",
+      "type": "choice",
+      "ask_es": "¿Qué comes en la noche?",
+      "options": [
+        {
+          "en": "have dinner",
+          "es": "ceno",
+          "say": "jav DI-ner"
+        },
+        {
+          "en": "have tea",
+          "es": "tomo once",
+          "say": "jav tii"
+        },
+        {
+          "en": "have a sandwich",
+          "es": "como un sándwich",
+          "say": "jav a SAND-uich"
+        },
+        {
+          "en": "have soup",
+          "es": "tomo sopa",
+          "say": "jav sup"
+        },
+        {
+          "en": "don't eat much",
+          "es": "no como mucho",
+          "say": "dount iit mach"
+        }
+      ]
+    },
+    {
+      "id": "favtime",
+      "type": "choice",
+      "ask_es": "¿Qué momento del día te gusta más?",
+      "options": [
+        {
+          "en": "the morning",
+          "es": "la mañana",
+          "say": "de MOR-ning"
+        },
+        {
+          "en": "lunch",
+          "es": "el almuerzo",
+          "say": "lanch"
+        },
+        {
+          "en": "the afternoon",
+          "es": "la tarde",
+          "say": "de af-ter-NUN"
+        },
+        {
+          "en": "the evening",
+          "es": "la noche",
+          "say": "de IIV-ning"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I usually have lunch {lunchwho}.",
+      "es": "Normalmente almuerzo {lunchwho}.",
+      "say": "ai IU-yu-a-li jav lanch {lunchwho}"
+    },
+    {
+      "id": "p2",
+      "en": "After lunch I {afterl}.",
+      "es": "Después de almorzar, {afterl}.",
+      "say": "AF-ter lanch ai {afterl}"
+    },
+    {
+      "id": "p3",
+      "en": "In the evening I {eve}.",
+      "es": "En la noche {eve}.",
+      "say": "in de IIV-ning ai {eve}"
+    },
+    {
+      "id": "p4",
+      "en": "What time do you have dinner?",
+      "es": "¿A qué hora cenas?",
+      "say": "uat taim du iu jav DI-ner",
+      "reply": {
+        "en": "At eight.",
+        "es": "A las ocho.",
+        "say": "at eit"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "My favorite time of the day is {favtime}.",
+      "es": "Mi momento favorito del día es {favtime}.",
+      "say": "mai FEI-vrit taim ov de dei is {favtime}"
+    }
+  ],
+  "words": [
+    {
+      "en": "After",
+      "es": "después de",
+      "say": "AF-ter"
+    },
+    {
+      "en": "In the evening",
+      "es": "en la noche",
+      "say": "in de IIV-ning"
+    },
+    {
+      "en": "What time",
+      "es": "a qué hora, qué hora",
+      "say": "uat taim"
+    },
+    {
+      "en": "have dinner",
+      "es": "cenar",
+      "say": "jav DI-ner"
+    },
+    {
+      "en": "favorite",
+      "es": "favorito",
+      "say": "FEI-vrit"
+    },
+    {
+      "en": "of the day",
+      "es": "del día",
+      "say": "ov de dei"
+    }
+  ],
+  "tip": {
+    "id": "have-breakfast",
+    "title_es": "Las comidas van con have",
+    "scene_es": "Quieres saber a qué hora cena la otra persona.",
+    "phrases": [
+      "p4"
+    ],
+    "focus": [
+      "have"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "have",
+        "take"
+      ]
+    },
+    "text_es": "Para las comidas se usa «have»: «have lunch», «have dinner». No se usa «take».",
+    "why_es": "En español decimos «tomo desayuno» o «tomo once», y dan ganas de decir «take». En inglés las comidas van con «have»: «I have lunch», «I have dinner»."
+  },
+  "hunt": [
+    {
+      "en": "dinner",
+      "es": "cena",
+      "say": "DI-ner"
+    },
+    {
+      "en": "After",
+      "es": "después de",
+      "say": "AF-ter"
+    },
+    {
+      "en": "dinner is ready",
+      "es": "la comida está lista",
+      "say": "DI-ner is RE-di",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "After",
+      "options": [
+        "After",
+        "In",
+        "What"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "lunch",
+      "options": [
+        "lunch",
+        "dinner",
+        "time"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Who do you have lunch with?",
+      "es": "¿Con quién almuerzas?",
+      "say": "ju du iu jav lanch uiz",
+      "answer": "p1",
+      "keywords": [
+        "lunch"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do after lunch?",
+      "es": "¿Qué haces después de almorzar?",
+      "say": "uat du iu du AF-ter lanch",
+      "answer": "p2",
+      "keywords": [
+        "after"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What's your favorite time of the day?",
+      "es": "¿Cuál es tu momento favorito del día?",
+      "say": "uats ior FEI-vrit taim ov de dei",
+      "answer": "p5",
+      "keywords": [
+        "favorite"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-20",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-18",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-14",
+      "phrase": "p2"
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "format": 2,
+  "id": "daily-life-25",
+  "topic": "daily-life",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mis mañanas",
+  "goal_es": "Vas a poder contar qué haces primero en la mañana y qué haces después, y preguntarle a alguien a qué hora toma desayuno.",
+  "slots": [
+    {
+      "id": "first",
+      "type": "choice",
+      "ask_es": "¿Qué es lo primero que haces en la mañana?",
+      "options": [
+        {
+          "en": "have coffee",
+          "es": "tomo café",
+          "say": "jav KO-fi"
+        },
+        {
+          "en": "have tea",
+          "es": "tomo té",
+          "say": "jav tii"
+        },
+        {
+          "en": "take a shower",
+          "es": "me ducho",
+          "say": "teik a SHAU-er"
+        },
+        {
+          "en": "check my phone",
+          "es": "reviso el celular",
+          "say": "chek mai foun"
+        },
+        {
+          "en": "pray",
+          "es": "rezo",
+          "say": "prei"
+        },
+        {
+          "en": "make the bed",
+          "es": "hago la cama",
+          "say": "meik de bed"
+        },
+        {
+          "en": "open the windows",
+          "es": "abro las ventanas",
+          "say": "OU-pen de UIN-dous"
+        },
+        {
+          "en": "have breakfast",
+          "es": "tomo desayuno",
+          "say": "jav BREK-fast"
+        }
+      ]
+    },
+    {
+      "id": "then",
+      "type": "choice",
+      "ask_es": "¿Y qué haces después?",
+      "options": [
+        {
+          "en": "go to work",
+          "es": "me voy al trabajo",
+          "say": "gou tu uerk"
+        },
+        {
+          "en": "take the bus",
+          "es": "tomo la micro",
+          "say": "teik de bas"
+        },
+        {
+          "en": "take the metro",
+          "es": "tomo el metro",
+          "say": "teik de ME-trou"
+        },
+        {
+          "en": "clean the house",
+          "es": "limpio la casa",
+          "say": "kliin de jaus"
+        },
+        {
+          "en": "go walking",
+          "es": "salgo a caminar",
+          "say": "gou UO-king"
+        },
+        {
+          "en": "watch the news",
+          "es": "veo las noticias",
+          "say": "uach de nus"
+        },
+        {
+          "en": "read",
+          "es": "leo",
+          "say": "riid"
+        },
+        {
+          "en": "rest",
+          "es": "descanso",
+          "say": "rest"
+        }
+      ]
+    },
+    {
+      "id": "satup",
+      "type": "choice",
+      "ask_es": "¿Y los sábados, a qué hora te levantas?",
+      "options": [
+        {
+          "en": "late",
+          "es": "tarde",
+          "say": "leit"
+        },
+        {
+          "en": "early",
+          "es": "temprano",
+          "say": "ER-li"
+        },
+        {
+          "en": "very early",
+          "es": "muy temprano",
+          "say": "VE-ri ER-li"
+        },
+        {
+          "en": "at eight",
+          "es": "a las ocho",
+          "say": "at eit"
+        },
+        {
+          "en": "at nine",
+          "es": "a las nueve",
+          "say": "at nain"
+        }
+      ]
+    },
+    {
+      "id": "mornq",
+      "type": "choice",
+      "ask_es": "¿Cómo son tus mañanas?",
+      "options": [
+        {
+          "en": "quiet",
+          "es": "tranquilas",
+          "say": "KUAI-et"
+        },
+        {
+          "en": "busy",
+          "es": "movidas",
+          "say": "BI-si"
+        },
+        {
+          "en": "slow",
+          "es": "lentas",
+          "say": "slou"
+        },
+        {
+          "en": "nice",
+          "es": "lindas",
+          "say": "nais"
+        },
+        {
+          "en": "long",
+          "es": "largas",
+          "say": "long"
+        },
+        {
+          "en": "short",
+          "es": "cortas",
+          "say": "short"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "First I {first}.",
+      "es": "Primero {first}.",
+      "say": "ferst ai {first}"
+    },
+    {
+      "id": "p2",
+      "en": "Then I {then}.",
+      "es": "Después {then}.",
+      "say": "den ai {then}"
+    },
+    {
+      "id": "p3",
+      "en": "What time do you have breakfast?",
+      "es": "¿A qué hora tomas desayuno?",
+      "say": "uat taim du iu jav BREK-fast",
+      "reply": {
+        "en": "At seven thirty.",
+        "es": "A las siete y media.",
+        "say": "at SE-ven ZER-ti"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "On Saturdays I get up {satup}.",
+      "es": "Los sábados me levanto {satup}.",
+      "say": "on SA-ter-deis ai guet ap {satup}"
+    },
+    {
+      "id": "p5",
+      "en": "My mornings are {mornq}.",
+      "es": "Mis mañanas son {mornq}.",
+      "say": "mai MOR-nings ar {mornq}"
+    }
+  ],
+  "words": [
+    {
+      "en": "First",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "Then",
+      "es": "después, luego",
+      "say": "den"
+    },
+    {
+      "en": "have breakfast",
+      "es": "tomar desayuno",
+      "say": "jav BREK-fast"
+    },
+    {
+      "en": "mornings",
+      "es": "mañanas",
+      "say": "MOR-nings"
+    }
+  ],
+  "tip": {
+    "id": "first-then",
+    "title_es": "First va al comienzo",
+    "scene_es": "Le cuentas a alguien cómo empiezan tus mañanas.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "First"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«First» va al comienzo, como «primero». Lo que sigue empieza con «Then».",
+    "why_es": "Para contar tu mañana en orden bastan dos palabras: «First» para lo primero y «Then» para lo que viene después. «First I have coffee. Then I take the bus.»"
+  },
+  "hunt": [
+    {
+      "en": "First",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "Then",
+      "es": "después",
+      "say": "den"
+    },
+    {
+      "en": "good morning",
+      "es": "buenos días",
+      "say": "gud MOR-ning",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "up",
+      "options": [
+        "up",
+        "on",
+        "my"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "First",
+      "options": [
+        "First",
+        "Then",
+        "What"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you do first?",
+      "es": "¿Qué haces primero?",
+      "say": "uat du iu du ferst",
+      "answer": "p1",
+      "keywords": [
+        "first"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do then?",
+      "es": "¿Y qué haces después?",
+      "say": "uat du iu du den",
+      "answer": "p2",
+      "keywords": [
+        "then"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When do you get up on Saturdays?",
+      "es": "¿A qué hora te levantas los sábados?",
+      "say": "uen du iu guet ap on SA-ter-deis",
+      "answer": "p4",
+      "keywords": [
+        "saturdays"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-17",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-15",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-7",
+      "phrase": "p1"
+    }
+  ]
+}
