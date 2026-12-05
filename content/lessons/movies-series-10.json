@@ -1,0 +1,286 @@
+{
+  "format": 2,
+  "id": "movies-series-10",
+  "topic": "movies-series",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Viste el episodio nuevo?",
+  "goal_es": "Vas a poder preguntar si alguien vio el episodio nuevo y si le gustó, y decir qué no viste, qué te gustó mucho y qué no entendiste.",
+  "slots": [
+    {
+      "id": "missed",
+      "type": "choice",
+      "ask_es": "¿Qué no alcanzaste a ver de lo último que viste?",
+      "options": [
+        {
+          "en": "the end",
+          "es": "el final",
+          "say": "de end"
+        },
+        {
+          "en": "the beginning",
+          "es": "el comienzo",
+          "say": "de bi-GUI-ning"
+        },
+        {
+          "en": "the first episode",
+          "es": "el primer episodio",
+          "say": "de ferst E-pi-soud"
+        },
+        {
+          "en": "the last episode",
+          "es": "el último episodio",
+          "say": "de last E-pi-soud"
+        },
+        {
+          "en": "the trailer",
+          "es": "el tráiler",
+          "say": "de TREI-ler"
+        }
+      ]
+    },
+    {
+      "id": "best",
+      "type": "choice",
+      "ask_es": "¿Qué te gustó más de la última película que viste?",
+      "options": [
+        {
+          "en": "the end",
+          "es": "el final",
+          "say": "de end"
+        },
+        {
+          "en": "the beginning",
+          "es": "el comienzo",
+          "say": "de bi-GUI-ning"
+        },
+        {
+          "en": "the music",
+          "es": "la música",
+          "say": "de MIU-sik"
+        },
+        {
+          "en": "the story",
+          "es": "la historia",
+          "say": "de STO-ri"
+        }
+      ]
+    },
+    {
+      "id": "notund",
+      "type": "choice",
+      "ask_es": "Cuando ves algo en inglés, ¿qué no entiendes?",
+      "options": [
+        {
+          "en": "everything",
+          "es": "todo",
+          "say": "EV-ri-zing"
+        },
+        {
+          "en": "much",
+          "es": "mucho",
+          "say": "mach"
+        },
+        {
+          "en": "the jokes",
+          "es": "los chistes",
+          "say": "de youks"
+        },
+        {
+          "en": "the story",
+          "es": "la historia",
+          "say": "de STO-ri"
+        },
+        {
+          "en": "the end",
+          "es": "el final",
+          "say": "de end"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Did you watch the new episode yesterday?",
+      "es": "¿Viste ayer el episodio nuevo?",
+      "say": "did iu uach de nu E-pi-soud IES-ter-dei"
+    },
+    {
+      "id": "p2",
+      "en": "I didn't watch {missed}.",
+      "es": "No vi {missed}.",
+      "say": "ai DI-dent uach {missed}"
+    },
+    {
+      "id": "p3",
+      "en": "I liked {best} a lot.",
+      "es": "Me gustó mucho {best}.",
+      "say": "ai laikt {best} a lat"
+    },
+    {
+      "id": "p4",
+      "en": "Did you like it?",
+      "es": "¿Te gustó?",
+      "say": "did iu laik it"
+    },
+    {
+      "id": "p5",
+      "en": "I didn't understand {notund}.",
+      "es": "No entendí {notund}.",
+      "say": "ai DI-dent an-der-STAND {notund}"
+    }
+  ],
+  "words": [
+    {
+      "en": "Did you",
+      "es": "así empieza una pregunta en pasado",
+      "say": "did iu"
+    },
+    {
+      "en": "I didn't",
+      "es": "yo no… (en pasado)",
+      "say": "ai DI-dent",
+      "note_es": "Es la forma corta de I did not."
+    },
+    {
+      "en": "I liked",
+      "es": "me gustó",
+      "say": "ai laikt",
+      "note_es": "Pasado de I like. «Me gustó», a secas, es I liked it."
+    },
+    {
+      "en": "yesterday",
+      "es": "ayer",
+      "say": "IES-ter-dei",
+      "note_es": "Va al final de la frase."
+    }
+  ],
+  "tip": {
+    "id": "did-question",
+    "title_es": "Did you: así se pregunta en pasado",
+    "scene_es": "Le preguntas a alguien por el episodio nuevo.",
+    "phrases": [
+      "p1",
+      "p4"
+    ],
+    "focus": [
+      "Did"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Did",
+        "Do"
+      ]
+    },
+    "text_es": "Para preguntar por lo que ya pasó, la pregunta empieza con «Did».",
+    "why_es": "«Do you watch…?» pregunta por lo que haces siempre. «Did you watch…?» pregunta por lo que ya pasó. Después de Did, la acción vuelve a su forma simple: watch, no watched."
+  },
+  "hunt": [
+    {
+      "en": "Did you",
+      "es": "¿tú…? (en pasado)",
+      "say": "did iu"
+    },
+    {
+      "en": "didn't",
+      "es": "no (en pasado)",
+      "say": "DI-dent"
+    },
+    {
+      "en": "season finale",
+      "es": "el último episodio de la temporada",
+      "say": "SII-son fi-NA-li",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "didn't",
+      "options": [
+        "didn't",
+        "liked",
+        "new"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "understand",
+      "options": [
+        "understand",
+        "lot",
+        "episode"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Did you watch everything?",
+      "es": "¿Viste todo?",
+      "say": "did iu uach EV-ri-zing",
+      "answer": "p2",
+      "keywords": [
+        "didn't",
+        "watch"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you like?",
+      "es": "¿Qué te gustó?",
+      "say": "uat did iu laik",
+      "answer": "p3",
+      "keywords": [
+        "liked",
+        "lot"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Did you understand everything?",
+      "es": "¿Entendiste todo?",
+      "say": "did iu an-der-STAND EV-ri-zing",
+      "answer": "p5",
+      "keywords": [
+        "didn't",
+        "understand"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "movies-series-9",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-9",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "movies-series-8",
+      "phrase": "p1"
+    }
+  ]
+}

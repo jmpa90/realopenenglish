@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "movies-series-6",
+  "topic": "movies-series",
+  "lesson": 6,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Yo y las series",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 1 a 5 y a presentarte en un minuto.",
+  "review": [
+    {
+      "lesson": "movies-series-1",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-1",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "movies-series-4",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-3",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-2",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-1",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "movies-series-2",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "movies-series-3",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "movies-series-4",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "movies-series-5",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "movies-series-2",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "lesson": "movies-series-1",
+      "question": "q1"
+    },
+    {
+      "lesson": "movies-series-1",
+      "question": "q2"
+    },
+    {
+      "lesson": "movies-series-4",
+      "question": "q1"
+    },
+    {
+      "lesson": "movies-series-3",
+      "question": "q1"
+    },
+    {
+      "lesson": "movies-series-5",
+      "question": "q1"
+    }
+  ]
+}

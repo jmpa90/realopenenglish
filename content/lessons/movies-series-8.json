@@ -1,0 +1,334 @@
+{
+  "format": 2,
+  "id": "movies-series-8",
+  "topic": "movies-series",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La última película que vi",
+  "goal_es": "Vas a poder contar cómo estuvo la última película que viste, cómo quedaste al final, lo que más te gustó y dónde estabas anoche.",
+  "slots": [
+    {
+      "id": "how",
+      "type": "choice",
+      "ask_es": "¿Cómo fue la última película que viste?",
+      "options": [
+        {
+          "en": "great",
+          "es": "muy buena",
+          "say": "greit"
+        },
+        {
+          "en": "good",
+          "es": "buena",
+          "say": "gud"
+        },
+        {
+          "en": "funny",
+          "es": "divertida",
+          "say": "FA-ni"
+        },
+        {
+          "en": "sad",
+          "es": "triste",
+          "say": "sad"
+        },
+        {
+          "en": "long",
+          "es": "larga",
+          "say": "long"
+        },
+        {
+          "en": "boring",
+          "es": "aburrida",
+          "say": "BO-ring"
+        },
+        {
+          "en": "scary",
+          "es": "de miedo",
+          "say": "SKE-ri"
+        }
+      ]
+    },
+    {
+      "id": "endfeel",
+      "type": "choice",
+      "ask_es": "¿Cómo quedaste al final de esa película?",
+      "options": [
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "sad",
+          "es": "triste",
+          "say": "sad"
+        },
+        {
+          "en": "scared",
+          "es": "[asustado/a]",
+          "say": "skerd"
+        },
+        {
+          "en": "bored",
+          "es": "[aburrido/a]",
+          "say": "bord"
+        },
+        {
+          "en": "tired",
+          "es": "[cansado/a]",
+          "say": "TAI-erd"
+        }
+      ]
+    },
+    {
+      "id": "best",
+      "type": "choice",
+      "ask_es": "¿Qué te gustó más de la última película que viste?",
+      "options": [
+        {
+          "en": "the end",
+          "es": "el final",
+          "say": "de end"
+        },
+        {
+          "en": "the beginning",
+          "es": "el comienzo",
+          "say": "de bi-GUI-ning"
+        },
+        {
+          "en": "the music",
+          "es": "la música",
+          "say": "de MIU-sik"
+        },
+        {
+          "en": "the story",
+          "es": "la historia",
+          "say": "de STO-ri"
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "type": "choice",
+      "ask_es": "¿Dónde estabas anoche?",
+      "options": [
+        {
+          "en": "at home",
+          "es": "en la casa",
+          "say": "at joum"
+        },
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        },
+        {
+          "en": "at the movies",
+          "es": "en el cine",
+          "say": "at de MU-vis"
+        },
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "with friends",
+          "es": "con amigos",
+          "say": "uiz frends"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "It was a {how} movie.",
+      "es": "Fue una película {how}.",
+      "say": "it uas a {how} MU-vi"
+    },
+    {
+      "id": "p2",
+      "en": "I was {endfeel} at the end.",
+      "es": "Al final estaba {endfeel}.",
+      "say": "ai uas {endfeel} at de end"
+    },
+    {
+      "id": "p3",
+      "en": "My favorite part was {best}.",
+      "es": "Lo que más me gustó fue {best}.",
+      "say": "mai FEI-vrit part uas {best}"
+    },
+    {
+      "id": "p4",
+      "en": "I was {where} last night.",
+      "es": "Anoche estaba {where}.",
+      "say": "ai uas {where} last nait"
+    },
+    {
+      "id": "p5",
+      "en": "How was the movie?",
+      "es": "¿Cómo estuvo la película?",
+      "say": "jau uas de MU-vi"
+    }
+  ],
+  "words": [
+    {
+      "en": "It was",
+      "es": "fue, estuvo",
+      "say": "it uas"
+    },
+    {
+      "en": "I was",
+      "es": "estaba, estuve",
+      "say": "ai uas"
+    },
+    {
+      "en": "at the end",
+      "es": "al final",
+      "say": "at de end"
+    },
+    {
+      "en": "part",
+      "es": "parte",
+      "say": "part"
+    },
+    {
+      "en": "last night",
+      "es": "anoche",
+      "say": "last nait"
+    },
+    {
+      "en": "How",
+      "es": "cómo",
+      "say": "jau"
+    }
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Was: así se cuenta cómo estuvo",
+    "scene_es": "Cuentas cómo estuvo la última película.",
+    "phrases": [
+      "p1",
+      "p2"
+    ],
+    "focus": [
+      "was"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "was",
+        "is"
+      ]
+    },
+    "text_es": "Para contar lo que ya pasó, «is» cambia a «was».",
+    "why_es": "«It's a good movie» es ahora. «It was a good movie» es algo que ya pasó. Con I pasa lo mismo: «I'm sad» es ahora, «I was sad» fue antes."
+  },
+  "hunt": [
+    {
+      "en": "It was",
+      "es": "fue, estuvo",
+      "say": "it uas"
+    },
+    {
+      "en": "last night",
+      "es": "anoche",
+      "say": "last nait"
+    },
+    {
+      "en": "what a movie",
+      "es": "qué película",
+      "say": "uat a MU-vi",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "was",
+      "options": [
+        "was",
+        "the",
+        "part"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "How",
+      "options": [
+        "How",
+        "My",
+        "It"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How was the movie?",
+      "es": "¿Cómo estuvo la película?",
+      "say": "jau uas de MU-vi",
+      "answer": "p1",
+      "keywords": [
+        "was"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What was your favorite part?",
+      "es": "¿Qué fue lo que más te gustó?",
+      "say": "uat uas ior FEI-vrit part",
+      "answer": "p3",
+      "keywords": [
+        "favorite",
+        "part"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where were you last night?",
+      "es": "¿Dónde estabas anoche?",
+      "say": "uer uer iu last nait",
+      "answer": "p4",
+      "keywords": [
+        "was",
+        "night"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "movies-series-7",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-4",
+      "phrase": "p2"
+    }
+  ]
+}

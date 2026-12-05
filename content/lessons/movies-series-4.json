@@ -1,0 +1,288 @@
+{
+  "format": 2,
+  "id": "movies-series-4",
+  "topic": "movies-series",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué me gusta ver tele",
+  "goal_es": "Vas a poder decir por qué te gusta ver tele, qué te gusta mucho, qué más te gusta de una película y preguntar por qué.",
+  "slots": [
+    {
+      "id": "why",
+      "type": "choice",
+      "ask_es": "¿Por qué te gusta ver tele?",
+      "options": [
+        {
+          "en": "relaxing",
+          "es": "relajante",
+          "say": "ri-LAK-sing"
+        },
+        {
+          "en": "fun",
+          "es": "entretenido",
+          "say": "fan"
+        },
+        {
+          "en": "interesting",
+          "es": "interesante",
+          "say": "IN-tres-ting"
+        },
+        {
+          "en": "exciting",
+          "es": "emocionante",
+          "say": "ik-SAI-ting"
+        }
+      ]
+    },
+    {
+      "id": "kind",
+      "type": "choice",
+      "ask_es": "¿Qué te gusta ver?",
+      "options": [
+        {
+          "en": "comedies",
+          "es": "las comedias",
+          "say": "KA-me-dis"
+        },
+        {
+          "en": "action movies",
+          "es": "las películas de acción",
+          "say": "AK-shon MU-vis"
+        },
+        {
+          "en": "horror movies",
+          "es": "las películas de terror",
+          "say": "JO-rer MU-vis"
+        },
+        {
+          "en": "romantic movies",
+          "es": "las películas románticas",
+          "say": "rou-MAN-tik MU-vis"
+        },
+        {
+          "en": "documentaries",
+          "es": "los documentales",
+          "say": "da-kiu-MEN-ta-ris"
+        },
+        {
+          "en": "crime shows",
+          "es": "las series policiales",
+          "say": "kraim shous"
+        },
+        {
+          "en": "soap operas",
+          "es": "las teleseries",
+          "say": "soup A-pe-ras"
+        },
+        {
+          "en": "anime shows",
+          "es": "las series de anime",
+          "say": "A-ni-mei shous"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I like to watch TV because it's {why}.",
+      "es": "Me gusta ver tele porque es {why}.",
+      "say": "ai laik tu uach ti-VII bi-KOS its {why}"
+    },
+    {
+      "id": "p2",
+      "en": "I really like {kind}.",
+      "es": "Me gustan mucho {kind}.",
+      "say": "ai RII-li laik {kind}"
+    },
+    {
+      "id": "p3",
+      "en": "The actors are very good.",
+      "es": "Los actores son muy buenos.",
+      "say": "de AK-ters ar VE-ri gud"
+    },
+    {
+      "id": "p4",
+      "en": "I like the story too.",
+      "es": "También me gusta la historia.",
+      "say": "ai laik de STO-ri tu"
+    },
+    {
+      "id": "p5",
+      "en": "Why do you like movies?",
+      "es": "¿Por qué te gustan las películas?",
+      "say": "uai du iu laik MU-vis"
+    }
+  ],
+  "words": [
+    {
+      "en": "because",
+      "es": "porque",
+      "say": "bi-KOS"
+    },
+    {
+      "en": "really",
+      "es": "de verdad, mucho",
+      "say": "RII-li",
+      "note_es": "I really like es «me gusta mucho». Va antes de like."
+    },
+    {
+      "en": "actors",
+      "es": "actores, actrices",
+      "say": "AK-ters"
+    },
+    {
+      "en": "are",
+      "es": "son, están",
+      "say": "ar",
+      "note_es": "Es como is, pero para varias cosas: the actors are."
+    },
+    {
+      "en": "very",
+      "es": "muy",
+      "say": "VE-ri"
+    },
+    {
+      "en": "movies",
+      "es": "películas",
+      "say": "MU-vis"
+    },
+    {
+      "en": "too",
+      "es": "también",
+      "say": "tu",
+      "note_es": "Va al final de la frase."
+    },
+    {
+      "en": "Why do you",
+      "es": "¿por qué…?",
+      "say": "uai du iu",
+      "note_es": "Do you no se traduce: avisa que la pregunta es para ti."
+    }
+  ],
+  "tip": {
+    "id": "because",
+    "title_es": "Because y después la razón completa",
+    "scene_es": "Te preguntan por qué te gusta ver tele.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "it's"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "it's",
+        "is"
+      ]
+    },
+    "text_es": "Después de «because» va una frase completa: «it's», no solo «is».",
+    "why_es": "Because es «porque». En español decimos «porque es relajante» y basta. En inglés la razón es una frase completa y no puede faltar el it's: «because it's fun»."
+  },
+  "hunt": [
+    {
+      "en": "because",
+      "es": "porque",
+      "say": "bi-KOS"
+    },
+    {
+      "en": "actors",
+      "es": "actores, actrices",
+      "say": "AK-ters"
+    },
+    {
+      "en": "true story",
+      "es": "historia real",
+      "say": "tru STO-ri",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "because",
+      "options": [
+        "because",
+        "really",
+        "very"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "too",
+      "options": [
+        "too",
+        "very",
+        "the"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Why do you watch TV?",
+      "es": "¿Por qué ves tele?",
+      "say": "uai du iu uach ti-VII",
+      "answer": "p1",
+      "keywords": [
+        "because"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you really like to watch?",
+      "es": "¿Qué te gusta mucho ver?",
+      "say": "uat du iu RII-li laik tu uach",
+      "answer": "p2",
+      "keywords": [
+        "really",
+        "like"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Are the actors good?",
+      "es": "¿Los actores son buenos?",
+      "say": "ar de AK-ters gud",
+      "answer": "p3",
+      "keywords": [
+        "actors",
+        "very"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "movies-series-1",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-2",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "movies-series-3",
+      "phrase": "p1"
+    }
+  ]
+}

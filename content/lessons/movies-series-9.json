@@ -1,0 +1,309 @@
+{
+  "format": 2,
+  "id": "movies-series-9",
+  "topic": "movies-series",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una noche de película",
+  "goal_es": "Vas a poder contar qué hiciste la última vez que viste una película: cuándo fue, qué preparaste, a qué hora te acostaste y con quién la comentaste.",
+  "slots": [
+    {
+      "id": "lastwhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo viste una película por última vez?",
+      "options": [
+        {
+          "en": "last night",
+          "es": "anoche",
+          "say": "last nait"
+        },
+        {
+          "en": "yesterday",
+          "es": "ayer",
+          "say": "IES-ter-dei"
+        },
+        {
+          "en": "last weekend",
+          "es": "el fin de semana pasado",
+          "say": "last UIIK-end"
+        },
+        {
+          "en": "last week",
+          "es": "la semana pasada",
+          "say": "last uiik"
+        },
+        {
+          "en": "on Sunday",
+          "es": "el domingo",
+          "say": "on SAN-dei"
+        },
+        {
+          "en": "last month",
+          "es": "el mes pasado",
+          "say": "last manz"
+        }
+      ]
+    },
+    {
+      "id": "snack",
+      "type": "choice",
+      "ask_es": "¿Qué preparaste para ver esa película?",
+      "options": [
+        {
+          "en": "popcorn",
+          "es": "cabritas",
+          "say": "PAP-korn"
+        },
+        {
+          "en": "tea",
+          "es": "té",
+          "say": "tii"
+        },
+        {
+          "en": "coffee",
+          "es": "café",
+          "say": "KO-fi"
+        },
+        {
+          "en": "a sandwich",
+          "es": "un sándwich",
+          "say": "a SAND-uich"
+        },
+        {
+          "en": "dinner",
+          "es": "la cena",
+          "say": "DI-ner"
+        }
+      ]
+    },
+    {
+      "id": "bedwhen",
+      "type": "choice",
+      "ask_es": "¿A qué hora te acostaste ese día?",
+      "options": [
+        {
+          "en": "early",
+          "es": "temprano",
+          "say": "ER-li"
+        },
+        {
+          "en": "late",
+          "es": "tarde",
+          "say": "leit"
+        },
+        {
+          "en": "very late",
+          "es": "muy tarde",
+          "say": "VE-ri leit"
+        },
+        {
+          "en": "at midnight",
+          "es": "a medianoche",
+          "say": "at MID-nait"
+        }
+      ]
+    },
+    {
+      "id": "buddy",
+      "name_of": "person",
+      "type": "name",
+      "max": 15,
+      "ask_es": "¿Cómo se llama alguien con quien ves series o películas?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I watched a movie {lastwhen}.",
+      "es": "Vi una película {lastwhen}.",
+      "say": "ai uacht a MU-vi {lastwhen}"
+    },
+    {
+      "id": "p2",
+      "en": "I made {snack}.",
+      "es": "Preparé {snack}.",
+      "say": "ai meid {snack}"
+    },
+    {
+      "id": "p3",
+      "en": "I went to bed {bedwhen}.",
+      "es": "Me acosté {bedwhen}.",
+      "say": "ai uent tu bed {bedwhen}"
+    },
+    {
+      "id": "p4",
+      "en": "I talked about the movie with {buddy}.",
+      "es": "Hablé de la película con {buddy}.",
+      "say": "ai tokt a-BAUT de MU-vi uiz {buddy}"
+    },
+    {
+      "id": "p5",
+      "en": "We always talk about movies.",
+      "es": "Siempre hablamos de películas.",
+      "say": "ui OL-ueis tok a-BAUT MU-vis"
+    }
+  ],
+  "words": [
+    {
+      "en": "I watched",
+      "es": "vi",
+      "say": "ai uacht",
+      "note_es": "Es el pasado de I watch."
+    },
+    {
+      "en": "I made",
+      "es": "preparé, hice",
+      "say": "ai meid"
+    },
+    {
+      "en": "went to bed",
+      "es": "me acosté",
+      "say": "uent tu bed"
+    },
+    {
+      "en": "I talked",
+      "es": "hablé",
+      "say": "ai tokt",
+      "note_es": "Es el pasado de I talk."
+    },
+    {
+      "en": "We",
+      "es": "nosotros, nosotras",
+      "say": "ui",
+      "note_es": "La acción no cambia: I talk, we talk."
+    },
+    {
+      "en": "always",
+      "es": "siempre",
+      "say": "OL-ueis",
+      "note_es": "Va antes de la acción: we always talk."
+    }
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Went y made: pasados que cambian",
+    "scene_es": "Cuentas tu noche de película.",
+    "phrases": [
+      "p3",
+      "p2"
+    ],
+    "focus": [
+      "went",
+      "made"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "went",
+        "go"
+      ]
+    },
+    "text_es": "En pasado, «go» cambia entera a «went». Se aprende como una palabra nueva.",
+    "why_es": "Muchas acciones forman el pasado con ed: watched, talked. Otras cambian enteras: go es went, make es made. Esas se aprenden una por una, como palabras nuevas."
+  },
+  "hunt": [
+    {
+      "en": "watched",
+      "es": "vi, vio, vimos (pasado de watch)",
+      "say": "uacht"
+    },
+    {
+      "en": "went to bed",
+      "es": "me acosté",
+      "say": "uent tu bed"
+    },
+    {
+      "en": "spoiler alert",
+      "es": "¡ojo, spoiler!",
+      "say": "SPOI-ler a-LERT",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "made",
+      "options": [
+        "made",
+        "movie",
+        "we"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "We",
+      "options": [
+        "We",
+        "I",
+        "the"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Did you watch a movie?",
+      "es": "¿Viste una película?",
+      "say": "did iu uach a MU-vi",
+      "answer": "p1",
+      "keywords": [
+        "watched"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Did you make popcorn?",
+      "es": "¿Hiciste cabritas?",
+      "say": "did iu meik PAP-korn",
+      "answer": "p2",
+      "keywords": [
+        "made"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Did you go to bed late?",
+      "es": "¿Te acostaste tarde?",
+      "say": "did iu gou tu bed leit",
+      "answer": "p3",
+      "keywords": [
+        "went",
+        "bed"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "movies-series-8",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-8",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "movies-series-5",
+      "phrase": "p1"
+    }
+  ]
+}
