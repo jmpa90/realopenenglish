@@ -1,0 +1,321 @@
+{
+  "format": 2,
+  "id": "family-40",
+  "topic": "family",
+  "lesson": 40,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuando nos juntamos",
+  "goal_es": "Vas a poder contar en orden la última salida con tu familia: adónde fueron, cómo lo pasaron y qué tomaron después. Y preguntar a otra persona adónde fue.",
+  "slots": [
+    {
+      "id": "famname",
+      "type": "name",
+      "name_of": "person",
+      "ask_es": "¿Cómo se llama alguien de tu familia que ves seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Mateo",
+      "max": 20
+    },
+    {
+      "id": "wewent",
+      "type": "choice",
+      "ask_es": "La última vez que salieron juntos, ¿adónde fueron?",
+      "options": [
+        {
+          "en": "the beach",
+          "es": "la playa",
+          "say": "de biich"
+        },
+        {
+          "en": "the park",
+          "es": "el parque",
+          "say": "de park"
+        },
+        {
+          "en": "a restaurant",
+          "es": "un restaurante",
+          "say": "a RES-ta-rant"
+        },
+        {
+          "en": "the market",
+          "es": "la feria",
+          "say": "de MAR-ket"
+        },
+        {
+          "en": "the country",
+          "es": "el campo",
+          "say": "de KAN-tri"
+        },
+        {
+          "en": "church",
+          "es": "misa",
+          "say": "cherch"
+        },
+        {
+          "en": "the mall",
+          "es": "el mall",
+          "say": "de mol"
+        },
+        {
+          "en": "the movies",
+          "es": "el cine",
+          "say": "de MU-vis"
+        }
+      ]
+    },
+    {
+      "id": "aftertea",
+      "type": "choice",
+      "ask_es": "Después, ¿qué tomaron o comieron?",
+      "options": [
+        {
+          "en": "tea",
+          "es": "tomamos once",
+          "say": "tii"
+        },
+        {
+          "en": "ice cream",
+          "es": "comimos helado",
+          "say": "ais kriim"
+        },
+        {
+          "en": "coffee",
+          "es": "tomamos café",
+          "say": "KO-fi"
+        },
+        {
+          "en": "cake",
+          "es": "comimos torta",
+          "say": "keik"
+        },
+        {
+          "en": "dinner",
+          "es": "comimos algo",
+          "say": "DI-ner"
+        },
+        {
+          "en": "a barbecue",
+          "es": "hicimos un asado",
+          "say": "a BAR-bi-kiu"
+        },
+        {
+          "en": "empanadas",
+          "es": "comimos empanadas",
+          "say": "em-pa-NA-das"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "We all went to {wewent}.",
+      "es": "Fuimos todos a {wewent}.",
+      "say": "ui ol uent tu {wewent}"
+    },
+    {
+      "id": "p2",
+      "en": "We had a wonderful day.",
+      "es": "Tuvimos un día maravilloso.",
+      "say": "ui jad a UAN-der-ful dei"
+    },
+    {
+      "id": "p3",
+      "en": "After that, we had {aftertea}.",
+      "es": "Después de eso, {aftertea}.",
+      "say": "AF-ter dat ui jad {aftertea}"
+    },
+    {
+      "id": "p4",
+      "en": "{famname} took a lot of photos.",
+      "es": "{famname} sacó muchas fotos.",
+      "say": "{famname} tuk a lat ov FOU-tous"
+    },
+    {
+      "id": "p5",
+      "en": "Where did you go?",
+      "es": "¿Adónde fuiste?",
+      "say": "uer did iu gou",
+      "reply": {
+        "en": "We went to the park.",
+        "es": "Fuimos al parque.",
+        "say": "ui uent tu de park"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "all",
+      "es": "todos, todas",
+      "say": "ol",
+      "note_es": "We all went: «fuimos todos»."
+    },
+    {
+      "en": "wonderful",
+      "es": "maravilloso",
+      "say": "UAN-der-ful"
+    },
+    {
+      "en": "day",
+      "es": "día",
+      "say": "dei"
+    },
+    {
+      "en": "took",
+      "es": "sacamos, tomamos; llevé",
+      "say": "tuk",
+      "note_es": "Es el pasado de take. Take photos es «sacar fotos»."
+    },
+    {
+      "en": "photos",
+      "es": "fotos",
+      "say": "FOU-tous"
+    }
+  ],
+  "tip": {
+    "id": "first-then-after",
+    "title_es": "Para contar en orden",
+    "scene_es": "Cuentas qué hicieron después.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "After that"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«After that» va al principio, como «después de eso». Ordena lo que cuentas."
+  },
+  "listen": {
+    "title_es": "Dos amigos se encuentran el lunes",
+    "lines": [
+      {
+        "who": "a",
+        "en": "What did you do on Sunday?",
+        "es": "¿Qué hiciste el domingo?",
+        "say": "uat did iu du on SAN-dei"
+      },
+      {
+        "who": "b",
+        "en": "I saw my family. We had lunch.",
+        "es": "Vi a mi familia. Almorzamos.",
+        "say": "ai so mai FA-mi-li ui jad lanch"
+      },
+      {
+        "who": "a",
+        "en": "That's nice. Was it fun?",
+        "es": "Qué lindo. ¿Estuvo divertido?",
+        "say": "dats nais uas it fan"
+      },
+      {
+        "who": "b",
+        "en": "It was great. I loved it.",
+        "es": "Estuvo genial. Me encantó.",
+        "say": "it uas greit ai lavd it"
+      }
+    ],
+    "about_es": [
+      "De lo que hizo el domingo",
+      "De su trabajo",
+      "De una película"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "took",
+      "es": "sacamos",
+      "say": "tuk"
+    },
+    {
+      "en": "wonderful",
+      "es": "maravilloso",
+      "say": "UAN-der-ful"
+    },
+    {
+      "en": "family day",
+      "es": "día en familia",
+      "say": "FA-mi-li dei",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "After",
+      "options": [
+        "After",
+        "all",
+        "took"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where did you go?",
+      "es": "¿Adónde fueron?",
+      "say": "uer did iu gou",
+      "answer": "p1",
+      "keywords": [
+        "went"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How was it?",
+      "es": "¿Cómo estuvo?",
+      "say": "jau uas it",
+      "answer": "p2",
+      "keywords": [
+        "wonderful",
+        "day"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What did you have after that?",
+      "es": "¿Qué tomaron después?",
+      "say": "uat did iu jav AF-ter dat",
+      "answer": "p3",
+      "keywords": [
+        "had"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-38",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-38",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-36",
+      "phrase": "p1"
+    }
+  ]
+}

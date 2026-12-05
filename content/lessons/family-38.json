@@ -1,0 +1,333 @@
+{
+  "format": 2,
+  "id": "family-38",
+  "topic": "family",
+  "lesson": 38,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La última vez que nos vimos",
+  "goal_es": "Vas a poder contar cuándo viste a alguien de tu familia, qué hicieron, qué te dio y qué hiciste después. Y preguntarle a otra persona qué hizo ayer.",
+  "slots": [
+    {
+      "id": "famname",
+      "type": "name",
+      "name_of": "person",
+      "ask_es": "¿Cómo se llama alguien de tu familia que ves seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Mateo",
+      "max": 20
+    },
+    {
+      "id": "cametime",
+      "type": "choice",
+      "ask_es": "¿Cuándo lo viste o la viste por última vez?",
+      "options": [
+        {
+          "en": "yesterday",
+          "es": "ayer",
+          "say": "IES-ter-dei"
+        },
+        {
+          "en": "last Sunday",
+          "es": "el domingo pasado",
+          "say": "last SAN-dei"
+        },
+        {
+          "en": "last weekend",
+          "es": "el fin de semana pasado",
+          "say": "last UIIK-end"
+        },
+        {
+          "en": "two days ago",
+          "es": "hace dos días",
+          "say": "tu deis a-GOU"
+        },
+        {
+          "en": "a week ago",
+          "es": "hace una semana",
+          "say": "a uiik a-GOU"
+        },
+        {
+          "en": "last month",
+          "es": "el mes pasado",
+          "say": "last manz"
+        },
+        {
+          "en": "long ago",
+          "es": "hace mucho",
+          "say": "long a-GOU"
+        }
+      ]
+    },
+    {
+      "id": "wedid",
+      "type": "choice",
+      "ask_es": "¿Qué hicieron juntos?",
+      "options": [
+        {
+          "en": "went walking",
+          "es": "salimos a caminar",
+          "say": "uent UO-king"
+        },
+        {
+          "en": "made a cake",
+          "es": "hicimos una torta",
+          "say": "meid a keik"
+        },
+        {
+          "en": "watched a movie",
+          "es": "vimos una película",
+          "say": "uacht a MU-vi"
+        },
+        {
+          "en": "had lunch",
+          "es": "almorzamos",
+          "say": "jad lanch"
+        },
+        {
+          "en": "played cards",
+          "es": "jugamos cartas",
+          "say": "pleid kards"
+        },
+        {
+          "en": "went shopping",
+          "es": "fuimos de compras",
+          "say": "uent SHA-ping"
+        },
+        {
+          "en": "cooked",
+          "es": "cocinamos",
+          "say": "kukt"
+        },
+        {
+          "en": "talked a lot",
+          "es": "conversamos mucho",
+          "say": "tokt a lat"
+        }
+      ]
+    },
+    {
+      "id": "gave",
+      "type": "choice",
+      "ask_es": "¿Qué te dio esa persona?",
+      "options": [
+        {
+          "en": "a hug",
+          "es": "un abrazo",
+          "say": "a jag"
+        },
+        {
+          "en": "a gift",
+          "es": "un regalo",
+          "say": "a guift"
+        },
+        {
+          "en": "flowers",
+          "es": "flores",
+          "say": "FLAU-ers"
+        },
+        {
+          "en": "a card",
+          "es": "una tarjeta",
+          "say": "a kard"
+        },
+        {
+          "en": "a big kiss",
+          "es": "un beso grande",
+          "say": "a big kis"
+        },
+        {
+          "en": "a cake",
+          "es": "una torta",
+          "say": "a keik"
+        },
+        {
+          "en": "good news",
+          "es": "una buena noticia",
+          "say": "gud nus"
+        },
+        {
+          "en": "some advice",
+          "es": "un consejo",
+          "say": "sam ad-VAIS"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I saw {famname} {cametime}.",
+      "es": "Vi a {famname} {cametime}.",
+      "say": "ai so {famname} {cametime}"
+    },
+    {
+      "id": "p2",
+      "en": "We {wedid} together.",
+      "es": "{wedid} juntos.",
+      "say": "ui {wedid} tu-GUE-der"
+    },
+    {
+      "id": "p3",
+      "en": "{he} gave me {gave}.",
+      "es": "Me dio {gave}.",
+      "say": "{he} gueiv mi {gave}"
+    },
+    {
+      "id": "p4",
+      "en": "What did you do yesterday?",
+      "es": "¿Qué hiciste ayer?",
+      "say": "uat did iu du IES-ter-dei",
+      "reply": {
+        "en": "I went to the beach.",
+        "es": "Fui a la playa.",
+        "say": "ai uent tu de biich"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "After that, I went home.",
+      "es": "Después me fui a la casa.",
+      "say": "AF-ter dat ai uent joum"
+    }
+  ],
+  "words": [
+    {
+      "en": "gave",
+      "es": "dio, di",
+      "say": "gueiv",
+      "note_es": "Es el pasado de give: dar."
+    },
+    {
+      "en": "went",
+      "es": "fui, fue, fuimos",
+      "say": "uent",
+      "note_es": "Es el pasado de go: ir."
+    },
+    {
+      "en": "After that",
+      "es": "después de eso",
+      "say": "AF-ter dat"
+    },
+    {
+      "en": "yesterday",
+      "es": "ayer",
+      "say": "IES-ter-dei"
+    }
+  ],
+  "tip": {
+    "id": "people-past",
+    "title_es": "El pasado no cambia con la persona",
+    "scene_es": "Cuentas qué te dio esa persona.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "gave"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "gave",
+        "gives",
+        "give"
+      ]
+    },
+    "text_es": "En pasado no hay -s para otra persona: «I gave», «She gave». Una sola forma para todos."
+  },
+  "hunt": [
+    {
+      "en": "gave",
+      "es": "dio",
+      "say": "gueiv"
+    },
+    {
+      "en": "After that",
+      "es": "después de eso",
+      "say": "AF-ter dat"
+    },
+    {
+      "en": "years ago",
+      "es": "hace años",
+      "say": "yirs a-GOU",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "gave",
+      "options": [
+        "gave",
+        "went",
+        "saw"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When did you see {famname}?",
+      "es": "¿Cuándo viste a {famname}?",
+      "say": "uen did iu sii {famname}",
+      "answer": "p1",
+      "keywords": [
+        "saw"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you do?",
+      "es": "¿Qué hicieron?",
+      "say": "uat did iu du",
+      "answer": "p2",
+      "keywords": [
+        "together"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Did {famname} give you something?",
+      "es": "¿{famname} te dio algo?",
+      "say": "did {famname} guiv iu SAM-zing",
+      "answer": "p3",
+      "keywords": [
+        "gave"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-22",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-32",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-10",
+      "phrase": "p2"
+    }
+  ]
+}
