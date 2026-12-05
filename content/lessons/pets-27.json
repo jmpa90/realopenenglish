@@ -46,7 +46,7 @@
     {
       "id": "brushoften",
       "type": "choice",
-      "ask_es": "¿Cada cuánto lo cepillas?",
+      "ask_es": "¿Cada cuánto cepillas a tu mascota?",
       "options": [
         {
           "en": "every day",

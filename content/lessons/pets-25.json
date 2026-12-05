@@ -127,7 +127,7 @@
     {
       "id": "p1",
       "en": "First, I feed {petname}. Then I eat.",
-      "es": "Primero le doy comida a {petname}. Después como yo.",
+      "es": "Primero le doy comida a {petname}. Después tomo desayuno.",
       "say": "ferst ai fiid {petname} den ai iit"
     },
     {
