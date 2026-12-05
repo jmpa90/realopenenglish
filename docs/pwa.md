@@ -52,16 +52,20 @@ phones pick it up at their next visit. The page works without a worker.
 
 ## The install card
 
-On «Hoy», after the class card, from the first finished class (never before), until the learner taps «Ahora no» or
-installs; then never again on that device (`localStorage` `ye-install`). One card, white, a ghost button: the class
-stays the one blue action. By browser (`PW.installMode`):
+On «Hoy», after the class card, from the second day with a class (5 Dec 2026, the two learners: the first day
+already asks a lot of a beginner, and a learner who came back once is the one an icon helps), until the learner taps
+«Ahora no» or installs; then never again on that device (`localStorage` `ye-install`). One card, white, a ghost
+button: the class stays the one blue action. Its words compare it with what the learner has: «Te queda un ícono en
+la pantalla, como el de WhatsApp: lo tocas y llegas directo a tu clase.» By browser (`PW.installMode`):
 
 - **iPhone or iPad, Safari**: a small picture of the Share button and the «Agregar a inicio» line, and three steps
   (Share, «Agregar a inicio», «Agregar»). Chrome or Firefox on an iPhone: the same, the Share button at the top.
 - **Android or a computer with Chrome's prompt**: «Instalar Ya Entendí» opens Chrome's own dialog.
 - **Android without the prompt**: the menu ⋮ and «Instalar aplicación» / «Agregar a la pantalla principal».
-- **WhatsApp's, Instagram's or Facebook's browser**: no steps, only «abre esta página en Safari/Chrome» and «Copiar el
-  enlace», the same hint the class gives for the microphone.
+- **WhatsApp's, Instagram's or Facebook's browser**: no card (since 5 Dec 2026). Nothing installs there, and «abre
+  esta página en Safari» with «Copiar el enlace» was a dead end for a learner of 68 who does not know what Safari or
+  a link is. The landing and «Sobre mí» there show no «Continuar con Google» either: Google refuses to sign in inside
+  an app's browser.
 - A computer without the prompt, or the app already installed: no card.
 
 **The iPhone keeps the installed app's storage apart from Safari's.** A guest's progress would stay behind in Safari.
@@ -80,7 +84,8 @@ and never before. The words are gentle and vary by day (`REMINDERS` in `sw.js`: 
 - **Hidden until our API answers.** The page asks `GET /api/push/key`; only `{"on": true, "key"}` shows the option.
   Until the stack update and the key below, the API answers `{"on": false}` and «Sobre mí» is as before.
 - **iPhone**: Web Push works only for the app installed on the home screen (iOS 16.4 or later). In Safari the card
-  says so and offers «Cómo instalarla» (the install card, also before the first class).
+  says so in plain words («con su ícono en tu pantalla», no version numbers) and offers «Cómo instalarla» (the
+  install card, also before the second day). Inside WhatsApp's browser nothing is said: nothing there can be set up.
 - **No payload.** The push is empty; the worker shows its own text. Nothing about the learner reaches the push
   service, and nothing needs encrypting (RFC 8291 is not used).
 - **What the server stores** (table `PushTable`): the phone's push address, the time chosen, its time zone and UTC
@@ -145,8 +150,8 @@ Check after the update: `curl -s https://d1r7cqnu0knji5.cloudfront.net/api/push/
   verifies our signatures), the VAPID header, the routes through `app.handler` (off until set up, refusals, rate
   limit), slots with summer time, a scheduled run against a fake push service (sent, gone, kept), and the run never
   reachable through the URL.
-- Walk section 28 (`tests/live/sections/28-installable-app.js`), all six CI jobs: the card after the first class and
-  not before, per device, dismissed for good, WhatsApp's browser, the reminder hidden until the API answers then on
+- Walk section 28 (`tests/live/sections/28-installable-app.js`), all six CI jobs: the card on the second day with a
+  class and not before, per device, dismissed for good, none in WhatsApp's browser (nor a Google button), the reminder hidden until the API answers then on
   and off (the browser's push service is a stand-in), the offline screen. Chromium only (Playwright drives service
   workers there): Chrome's own installability errors (none) and manifest errors (none), as Lighthouse checks them;
   the next lessons and their audio cached; reload and a class with `context.setOffline(true)`; a range request from

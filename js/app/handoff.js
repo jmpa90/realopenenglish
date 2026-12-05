@@ -57,7 +57,8 @@ function tutorFlow(ci) {
   if (!user.set.gpt && ui.tstep !== 'steps') {
     // Short on purpose: both answers fit on the first screen at 320 px and with large text (tester round 1).
     const st = stageOf(ci);
-    return `<div id="tutorExplain"><h2 class="q">¿Conversar un rato con tu profe?</h2>
+    // The question says what it is: nobody has to know yet who "tu profe" is (the two learners, 5 Dec 2026).
+    return `<div id="tutorExplain"><h2 class="q">¿Quieres conversar un rato, por voz, con un profesor automático?</h2>
         <div class="stack" style="margin:.6rem 0"><button class="opt" id="tutorYes" data-a="tutorYes"><span>Sí, muéstrame cómo</span></button>
           <button class="opt" id="tutorSolo" data-a="tutorSolo" data-ci="${ci}"><span>Hoy prefiero seguir solo aquí</span></button></div>
         <p class="soft">Es opcional. No es otra clase: son unos ${st.minutes} minutos de conversación con ChatGPT, una aplicación de otra empresa que te contesta con voz.</p>

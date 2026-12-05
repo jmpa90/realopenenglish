@@ -1,7 +1,9 @@
 /* The landing screen and the intro animation.
    Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope. */
 'use strict';
-/* ---------- Landing ---------- */
+/* ---------- Landing ----------
+   Google refuses to sign in inside the browsers of WhatsApp, Instagram or Facebook (IN_APP, js/app/speech.js): there
+   the button would end on Google's error page, in English, so it is not shown; the guest start is the only one. */
 views.landing = () => `
     <section class="hero">
       <span class="badge">Gratis · sin anuncios · hablas desde el primer día</span>
@@ -9,7 +11,7 @@ views.landing = () => `
       <p class="lead">Nos cuentas qué te gusta y tus clases se arman con eso: frases cortas y verdaderas sobre ti.</p>
       <div class="cta"><span class="peek" aria-hidden="true"><img src="assets/people/rosa.svg" alt="" width="88" height="106"></span><button class="btn btn-primary full" data-a="guest">Empezar ahora, sin cuenta</button></div>
       <p class="small soft">${ui.loginError ? 'No pudimos iniciar tu sesión. Inténtalo de nuevo.' : 'Es gratis. No pide tarjeta. Tu avance queda guardado en este teléfono o computador.'}</p>
-      ${ui.google ? '<p><button class="btn btn-ghost full" data-a="login">Continuar con Google</button></p><p class="small soft">Con una cuenta, tu avance te sigue en cualquier teléfono o computador.</p>' : ''}
+      ${ui.google && !IN_APP ? '<p><button class="btn btn-ghost full" data-a="login">Continuar con Google</button></p><p class="small soft">Con una cuenta, tu avance te sigue en cualquier teléfono o computador.</p>' : ''}
       <p class="small soft" style="margin-top:1.2rem"><b>Así funciona</b>, en medio minuto:</p>
       <div class="intro-slot" id="introSlot"></div>
     </section>

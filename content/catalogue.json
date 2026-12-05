@@ -26,12 +26,12 @@
     {
       "id": "music", "kind": "hobby", "name_es": "Música y baile", "emoji": "🎵", "sessions": 12,
       "search_en": ["songs with lyrics", "live concert"],
-      "keywords": ["music*", "cancion*", "cantar", "canto", "cantante*", "guitarra", "piano", "bateria", "violin", "banda*", "concierto*", "recital*", "rock", "pop", "reggaeton", "regueton", "cumbia", "salsa", "jazz", "metal", "rap", "trap", "k pop", "kpop", "spotify", "coro", "karaoke", "bailar", "baile*", "festival*", "lollapalooza", "vinilo*", "dj"]
+      "keywords": ["music*", "musica clasica", "cancion*", "cantar", "canto", "cantante*", "guitarra", "piano", "bateria", "violin", "banda*", "concierto*", "recital*", "rock", "pop", "reggaeton", "regueton", "cumbia", "salsa", "jazz", "metal", "rap", "trap", "k pop", "kpop", "spotify", "coro", "karaoke", "bailar", "baile*", "festival*", "lollapalooza", "vinilo*", "dj"]
     },
     {
       "id": "movies-series", "kind": "hobby", "name_es": "Series y películas", "emoji": "🎬", "sessions": 12,
       "search_en": ["movie trailers", "series trailer"],
-      "keywords": ["serie", "series", "pelicula*", "peli", "pelis", "netflix", "cine", "anime", "teleserie*", "telenovela*", "comedia*", "dorama*", "kdrama*", "hbo", "disney plus", "prime video", "streaming", "documental*", "marvel", "star wars", "actor", "actriz", "television", "tele", "tv", "youtube"]
+      "keywords": ["serie", "series", "pelicula*", "peli", "pelis", "netflix", "cine", "anime", "teleserie*", "telenovela*", "comedia*", "dorama*", "kdrama*", "hbo", "disney plus", "prime video", "streaming", "documental*", "marvel", "star wars", "guerra de las galaxias", "actor", "actriz", "television", "tele", "tv", "youtube"]
     },
     {
       "id": "video-games", "kind": "hobby", "name_es": "Videojuegos", "emoji": "🎮", "sessions": 12,
@@ -46,7 +46,7 @@
     {
       "id": "reading", "kind": "hobby", "name_es": "Libros y lectura", "emoji": "📚", "sessions": 12,
       "search_en": ["book review", "short stories for beginners"],
-      "keywords": ["libro*", "leer", "leyendo", "lectura*", "lector*", "novela*", "cuento*", "poesia", "poema*", "literatura", "comic*", "manga", "mangas", "biblioteca", "kindle", "audiolibro*", "escribir", "escritor*", "club de lectura", "harry potter", "ciencia ficcion"],
+      "keywords": ["libro*", "leer", "leyendo", "lectura*", "lector*", "novela*", "cuento*", "poesia", "poema*", "literatura", "comic*", "manga", "mangas", "biblioteca", "kindle", "audiolibro*", "escribir", "escritor*", "club de lectura", "harry potter", "ciencia ficcion", "sci fi", "scifi", "asimov"],
       "broad": ["escribir", "escritor*"]
     },
     {
@@ -94,7 +94,7 @@
     {
       "id": "daily-life", "kind": "life", "name_es": "Mi día a día", "emoji": "☀️", "sessions": 12, "fallback": true,
       "search_en": ["my morning routine", "a day in my life"],
-      "keywords": ["rutina*", "dia a dia", "mi dia", "mi casa", "en la casa", "duena de casa", "dueno de casa", "labores de casa", "quehaceres", "asesora del hogar", "nana", "aseo", "limpieza", "jubilad*", "pensionad*", "cesante", "sin trabajo", "busco trabajo", "buscando trabajo", "descansar", "descanso", "dormir", "amigos", "amigas", "ir de compras", "feria", "iglesia", "tomar once", "vecin*", "barrio", "estudi*", "universidad", "universitari*"]
+      "keywords": ["rutina*", "dia a dia", "mi dia", "mi casa", "en la casa", "duena de casa", "dueno de casa", "labores de casa", "quehaceres", "asesora del hogar", "nana", "aseo", "limpieza", "jubilad*", "pensionad*", "cesante", "sin trabajo", "busco trabajo", "buscando trabajo", "descansar", "descanso", "dormir", "amigos", "amigas", "ir de compras", "feria", "iglesia", "tomar once", "vecin*", "barrio", "estudiante*", "universidad", "universitari*"]
     },
     {
       "id": "data-science", "kind": "job", "name_es": "Ciencia de datos", "emoji": "📊", "sessions": 12,
@@ -109,8 +109,8 @@
     {
       "id": "office", "kind": "job", "name_es": "Oficina y administración", "emoji": "🗂️", "sessions": 12,
       "search_en": ["office day in the life", "business English for beginners"],
-      "keywords": ["oficina*", "administra*", "secretari*", "asistente*", "recepcionista", "contab*", "contador*", "finanzas", "financier*", "banco*", "bancari*", "recursos humanos", "rrhh", "rr hh", "excel", "planilla*", "reunion*", "correo*", "email*", "mail", "informes", "gerente*", "jefe*", "jefa", "jefatura", "ejecutiv*", "analista*", "abogad*", "estudio juridico", "ingenier*", "proyectos", "project manager", "logistica", "adquisiciones", "auditor*", "marketing", "publicidad", "comunicaciones", "periodis*", "funcionari*", "municipalidad", "sector publico"],
-      "broad": ["contab*", "contador*", "finanzas", "financier*", "banco*", "bancari*", "recursos humanos", "rrhh", "rr hh", "abogad*", "estudio juridico", "ingenier*", "logistica", "adquisiciones", "auditor*", "marketing", "publicidad", "comunicaciones", "periodis*"]
+      "keywords": ["oficina*", "administra*", "secretari*", "asistente*", "recepcionista", "contab*", "contador*", "finanzas", "financier*", "banco*", "bancari*", "recursos humanos", "rrhh", "rr hh", "excel", "planilla*", "reunion*", "correo*", "email*", "mail", "informes", "gerente*", "jefe*", "jefa", "jefatura", "ejecutiv*", "analista*", "abogad*", "estudio juridico", "ingenier*", "proyectos", "project manager", "logistica", "adquisiciones", "auditor*", "marketing", "marketin", "publicidad", "comunicaciones", "periodis*", "funcionari*", "municipalidad", "sector publico"],
+      "broad": ["contab*", "contador*", "finanzas", "financier*", "banco*", "bancari*", "recursos humanos", "rrhh", "rr hh", "abogad*", "estudio juridico", "ingenier*", "logistica", "adquisiciones", "auditor*", "marketing", "marketin", "publicidad", "comunicaciones", "periodis*"]
     },
     {
       "id": "sales", "kind": "job", "name_es": "Ventas y atención de público", "emoji": "🛍️", "sessions": 12,

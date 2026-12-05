@@ -87,8 +87,22 @@ keyword is the topic itself (`oficina*`, `enfermer*`, `gasfiter*`, `futbol`).
   familia"); never past punctuation, a number, or a word that is not part of a name ("yoga los martes" is "Yoga").
 - A broad keyword inside words that another topic has as its own is not broad: once `gen-digital-marketing` is
   published with the keyword `marketing digital`, the next learner who writes it gets that topic and nothing is asked.
-- One request at a time per learner (`user.gen`), in the order written; `user.asked` remembers what was asked. A
-  second interest waits until the first has been published and taken or left, or refused and read.
+- One request at a time per learner (`user.gen`); `user.asked` remembers what was asked. The order: words that went
+  to a broad topic, then the interest row (with the learner's own words for it, «Historia de la guerra», so home
+  says them), then words that matched nothing. A second interest waits until the first has been published and taken
+  or left, or refused and read.
+- **Words that matched nothing, in a sentence that matched something** (5 Dec 2026, the two learners): «las
+  conspiraciones» in "me gusta la historia de la guerra, las conspiraciones y el ruso que escribe ciencia ficción"
+  used to vanish. `strays` in `js/own.js` cuts the text into list items (commas, "y", "o", "también", and an article
+  that does not follow a preposition, so "la guerra las conspiraciones" is two items and "la historia de la guerra"
+  one). An item that matches no topic and no row is kept as `{t: '', w, b: 1}` (three at most) when it opens with
+  an article or a liking ("me gusta…", "soy fan de…") or its sentence is a bare list of short items ("guerra y
+  conspiraciones"), and never when it opens with a greeting, a possessive or a verb of the learner's life ("hola",
+  "mi señora", "vivo en Viña"). It is said on the topics screen, kept, and asked for in turn, as «Mis temas» does
+  with words that match nothing; when the whole text matched nothing, its items are asked for instead of the text.
+- **Longer words win** (`placeText`): words that a longer keyword of the rows or the topics covers count for that
+  one only, so «ciencia ficción» is the reading topic and not also the row of science, and «la segunda guerra
+  mundial» is the row of history and not soccer's «mundial».
 
 Known edge: the matcher reads every keyword, so "abogada de familia" also matches the family topic (`familia`);
 the learner sees both lines and can drop the chip.
@@ -114,16 +128,20 @@ so a catalogue change that moves one fails CI until this table is updated with i
 | psicología | Salud | broad (`psicolog*`) | «Psicología» |
 | natación | Deporte y ejercicio | broad (`natacion`) | «Natación» |
 | peluquería | Lo mío: la peluquería (generic) | interest row | the row `hair` |
-| corretaje de propiedades | none: she picks from the list | nothing matched | the text itself |
+| corretaje de propiedades | none: she picks from the list | nothing matched | her words, «Corretaje de propiedades» |
 | turismo | Restaurantes, hoteles y turismo | specific (`turismo`) | nothing |
 | fútbol | Fútbol | specific (`futbol`) | nothing |
 
 ## What the learner is told
 
 - **Where it was typed** (the topics screen of the first run; «Mis temas», which now has a field "¿No está tu tema?"
-  for a topic in the learner's own words): one line per match, "«Marketing digital» → lo vemos en 🗂️ Oficina y
-  administración", and for a broad match or a row "Si podemos, además te preparamos clases propias y te avisamos".
-  Words that match nothing: "todavía no tengo clases sobre eso. Lo anotamos…".
+  for a topic in the learner's own words): one line per thing written, "«Marketing digital» → lo vemos en 🗂️ Oficina y
+  administración", for a row "«Historia de la guerra» → lo vemos en ⭐ la historia, con tres clases generales", and
+  for a broad match or a row "Si podemos, además te preparamos clases propias y te avisamos". Words that match
+  nothing: "«Conspiraciones» → todavía no tengo clases sobre eso. Lo anotamos y, si podemos, te las preparamos."; when
+  nothing at all matched, the screen names them ("Todavía no tengo clases sobre «Guerra» y «Conspiraciones»") above
+  the list to choose from. Up to eight topics are kept (it was five: a learner who wrote eleven interests lost three
+  without a word).
 - **Kept** in the profile (`user.own`: words, topic, broad or not) and shown under «Sobre mí → Mis temas» ("Lo que
   escribiste") and, for a broad match, on home under the next class.
 - **While the topic is written** (`queued`, `running`), on home, next to the next class and never under «Más
@@ -137,10 +155,13 @@ so a catalogue change that moves one fails CI until this table is updated with i
   (`n` on the `user.own` entry): home stops saying "lo vemos en 🗂️ Oficina y administración", «Mis temas» says
   "«Marketing digital» → tus clases propias de 📣 Marketing digital", and they are never asked for again.
 - **Not written**: the note says so and names the topic the learner goes on with, until they tap *Entendido*.
-  `declined` and `rejected`: "Esta vez no vamos a poder preparar clases propias de «…». Si quieres, en «Sobre mí →
-  Mis temas» puedes elegir otro tema o escribir otro." (never a refusal left alone). `failed-review`: written but
-  not good enough to publish. `withdrawn`: taken back to be corrected. `failed`, `capped`, a request that did not get
-  through (no connection, 429): said, and the page asks again by itself on a later day, at most once a day.
+  `declined` and `rejected`: "Esta vez no vamos a poder preparar clases propias de «…»." with the topic they go on
+  with and a button «Elegir otro tema» that opens «Mis temas» (never a refusal left alone; the same button for
+  `failed-review`, written but not good enough to publish, and `withdrawn`, taken back to be corrected). `failed`:
+  "Tus clases de «…» todavía no quedaron listas."; a request that did not get through (no connection, 429): "Todavía
+  no pudimos pedir tus clases de «…»."; `capped`: said; each "Lo intentamos de nuevo otro día, sin que hagas nada.",
+  and the page asks again by itself on a later day, at most once a day. Nothing says "falló" (5 Dec 2026: a learner
+  of 68 reads it as something he broke).
 - **The generator is off** (`{"on": false}`): nothing is promised; the learner's words and their topic are still shown.
 - **A learner from before 5 Dec 2026** (`ownV` 0 in the profile): the first time they come back, their own words are
   read again from what they wrote in the first run, for the topics they still have. A broad match among them is
@@ -183,9 +204,12 @@ generator, so these are interests like any other, written with care:
   `bomba`, `bombas`, `robo`, `robos` instead of `arma*`, `bomba*`, `robo*`, which refused «armar maquetas», «la
   armada», «bombero» and «robótica». «guerra», «historia» and «conspiraciones» never were on the list; «las armas»,
   «fabricar bombas», «robar» still are (`backend/test_app.py`).
-- **Where the words go:** «historia de la guerra» matches the interest row `history` (keywords "historia", "segunda
-  guerra"), so the topic written for it takes over that row for everyone; «guerra» and «conspiraciones» match nothing
-  and are asked for as they are written.
+- **Where the words go:** «historia de la guerra», «guerra», «guerras», «la guerra mundial» match the interest row
+  `history` (keywords "historia", "guerra", "guerras", "guerra mundial", "primera guerra", "segunda guerra"; since 5
+  Dec 2026 «guerra» alone is there too, so a learner who writes only that starts at once with the general classes
+  of history instead of a list of 26 topics, and the row is asked for); the topic written for it takes over that row
+  for everyone. «conspiraciones» matches nothing: alone it is asked for as written, and in a sentence with other
+  interests it is kept as a list item and asked for after them (`strays`, above).
 - **The screening** accepts history with its wars (slug `war-history` for «guerra») and mysteries or conspiracy
   theories as stories people tell (slug `conspiracy-theories`), and refuses violence itself, weapons as a pastime,
   hate, a political side or a religion as such.
@@ -196,7 +220,9 @@ generator, so these are interests like any other, written with care:
   lesson, English or Spanish (`checks.VIOLENT`: kill, died, blood, bomb, gun, weapon, muerte, sangre, arma…), as one
   more error line that a repair round fixes; **the reviewer** rewrites anything that takes a side or tells a
   conspiracy as fact (checklist item 10).
-- **A refusal is never left alone:** the note on home says where another topic can be chosen or written.
+- **A refusal is never left alone:** the note on home names the topic the learner goes on with and has a button,
+  «Elegir otro tema», that opens «Mis temas» right there (5 Dec 2026: «Sobre mí → Mis temas» was a way a learner of
+  68 would not find by himself).
 
 Recorded runs: `history` (the row, from «historia de la guerra») and `conspiracies` publish after five calls; a
 third test screens «guerra» as `war-history`.
