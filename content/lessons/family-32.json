@@ -1,0 +1,291 @@
+{
+  "format": 2,
+  "id": "family-32",
+  "topic": "family",
+  "lesson": 32,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Ahora mismo, en familia",
+  "goal_es": "Vas a poder contar qué están haciendo tú y tu familia en este momento, y preguntarle a otra persona dónde está.",
+  "slots": [
+    {
+      "id": "famname",
+      "type": "name",
+      "name_of": "person",
+      "ask_es": "¿Cómo se llama alguien de tu familia que ves seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Mateo",
+      "max": 20
+    },
+    {
+      "id": "weing",
+      "type": "choice",
+      "ask_es": "Imagina que estás con tu familia. ¿Qué están haciendo?",
+      "options": [
+        {
+          "en": "having lunch",
+          "es": "almorzando",
+          "say": "JA-ving lanch"
+        },
+        {
+          "en": "watching a movie",
+          "es": "viendo una película",
+          "say": "UA-ching a MU-vi"
+        },
+        {
+          "en": "playing cards",
+          "es": "jugando cartas",
+          "say": "PLEI-ing kards"
+        },
+        {
+          "en": "cooking",
+          "es": "cocinando",
+          "say": "KU-king"
+        },
+        {
+          "en": "talking",
+          "es": "conversando",
+          "say": "TO-king"
+        },
+        {
+          "en": "celebrating",
+          "es": "celebrando",
+          "say": "SE-le-brei-ting"
+        },
+        {
+          "en": "having tea",
+          "es": "tomando once",
+          "say": "JA-ving tii"
+        },
+        {
+          "en": "laughing",
+          "es": "riéndonos",
+          "say": "LA-fing"
+        }
+      ]
+    },
+    {
+      "id": "heing",
+      "type": "choice",
+      "ask_es": "¿Y qué está haciendo esa persona?",
+      "options": [
+        {
+          "en": "sleeping",
+          "es": "durmiendo",
+          "say": "SLII-ping"
+        },
+        {
+          "en": "playing",
+          "es": "jugando",
+          "say": "PLEI-ing"
+        },
+        {
+          "en": "working",
+          "es": "trabajando",
+          "say": "UER-king"
+        },
+        {
+          "en": "studying",
+          "es": "estudiando",
+          "say": "STA-di-ing"
+        },
+        {
+          "en": "cooking",
+          "es": "cocinando",
+          "say": "KU-king"
+        },
+        {
+          "en": "watching TV",
+          "es": "viendo tele",
+          "say": "UA-ching ti-VII"
+        },
+        {
+          "en": "resting",
+          "es": "descansando",
+          "say": "RES-ting"
+        },
+        {
+          "en": "talking a lot",
+          "es": "conversando mucho",
+          "say": "TO-king a lat"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "We're {weing} right now.",
+      "es": "Estamos {weing} ahora mismo.",
+      "say": "uir {weing} rait nau"
+    },
+    {
+      "id": "p2",
+      "en": "{famname} is {heing}.",
+      "es": "{famname} está {heing}.",
+      "say": "{famname} is {heing}"
+    },
+    {
+      "id": "p3",
+      "en": "{famname} is here with me.",
+      "es": "{famname} está aquí conmigo.",
+      "say": "{famname} is jir uiz mi"
+    },
+    {
+      "id": "p4",
+      "en": "Where are you now?",
+      "es": "¿Dónde estás ahora?",
+      "say": "uer ar iu nau",
+      "reply": {
+        "en": "I'm at home.",
+        "es": "Estoy en la casa.",
+        "say": "aim at joum"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "We're having so much fun.",
+      "es": "Lo estamos pasando increíble.",
+      "say": "uir JA-ving sou mach fan"
+    }
+  ],
+  "words": [
+    {
+      "en": "Where",
+      "es": "dónde",
+      "say": "uer"
+    },
+    {
+      "en": "having",
+      "es": "pasando; comiendo, tomando",
+      "say": "JA-ving",
+      "note_es": "We're having lunch: «estamos almorzando»."
+    },
+    {
+      "en": "here",
+      "es": "aquí",
+      "say": "jir"
+    },
+    {
+      "en": "so much fun",
+      "es": "muy entretenido",
+      "say": "sou mach fan",
+      "note_es": "We're having so much fun: «lo estamos pasando increíble»."
+    }
+  ],
+  "tip": {
+    "id": "ing-now",
+    "title_es": "Lo que pasa ahora: -ing",
+    "scene_es": "Le cuentas a alguien qué están haciendo en este momento.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "We're"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "We're",
+        "We"
+      ]
+    },
+    "text_es": "Para lo que pasa ahora: «We're» y la acción con -ing. Sin «We're», no se entiende que es ahora."
+  },
+  "hunt": [
+    {
+      "en": "here",
+      "es": "aquí",
+      "say": "jir"
+    },
+    {
+      "en": "having",
+      "es": "pasando, comiendo",
+      "say": "JA-ving"
+    },
+    {
+      "en": "what's going on",
+      "es": "qué está pasando",
+      "say": "uats GOU-ing on",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "here",
+      "options": [
+        "here",
+        "Where",
+        "having"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What are you doing?",
+      "es": "¿Qué están haciendo?",
+      "say": "uat ar iu DU-ing",
+      "answer": "p1",
+      "keywords": [
+        "right",
+        "now"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What is {famname} doing?",
+      "es": "¿Qué está haciendo {famname}?",
+      "say": "uat is {famname} DU-ing",
+      "answer": "p2",
+      "keywords": [
+        "is"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who is with you?",
+      "es": "¿Quién está contigo?",
+      "say": "ju is uiz iu",
+      "answer": "p3",
+      "keywords": [
+        "here"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-30",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-22",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-16",
+      "phrase": "p3"
+    }
+  ]
+}

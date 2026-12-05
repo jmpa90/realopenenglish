@@ -1,0 +1,283 @@
+{
+  "format": 2,
+  "id": "family-30",
+  "topic": "family",
+  "lesson": 30,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una llamada",
+  "goal_es": "Vas a poder contestar una llamada de tu familia: qué estás haciendo y dónde estás. Y preguntar qué está haciendo la otra persona.",
+  "slots": [
+    {
+      "id": "nowdoing",
+      "type": "choice",
+      "ask_es": "Imagina que te llaman ahora. ¿Qué estás haciendo?",
+      "options": [
+        {
+          "en": "cooking",
+          "es": "cocinando",
+          "say": "KU-king"
+        },
+        {
+          "en": "watching TV",
+          "es": "viendo tele",
+          "say": "UA-ching ti-VII"
+        },
+        {
+          "en": "resting",
+          "es": "descansando",
+          "say": "RES-ting"
+        },
+        {
+          "en": "working",
+          "es": "trabajando",
+          "say": "UER-king"
+        },
+        {
+          "en": "walking",
+          "es": "caminando",
+          "say": "UO-king"
+        },
+        {
+          "en": "having lunch",
+          "es": "almorzando",
+          "say": "JA-ving lanch"
+        },
+        {
+          "en": "reading",
+          "es": "leyendo",
+          "say": "RII-ding"
+        },
+        {
+          "en": "cleaning",
+          "es": "limpiando",
+          "say": "KLII-ning"
+        }
+      ]
+    },
+    {
+      "id": "nowwhere",
+      "type": "choice",
+      "ask_es": "¿Dónde estás?",
+      "options": [
+        {
+          "en": "home",
+          "es": "la casa",
+          "say": "joum"
+        },
+        {
+          "en": "work",
+          "es": "el trabajo",
+          "say": "uerk"
+        },
+        {
+          "en": "the park",
+          "es": "el parque",
+          "say": "de park"
+        },
+        {
+          "en": "the bus stop",
+          "es": "el paradero",
+          "say": "de bas stap"
+        },
+        {
+          "en": "the store",
+          "es": "el negocio",
+          "say": "de stor"
+        },
+        {
+          "en": "the doctor",
+          "es": "el doctor",
+          "say": "de DAK-ter"
+        },
+        {
+          "en": "church",
+          "es": "la iglesia",
+          "say": "cherch"
+        },
+        {
+          "en": "my mom's house",
+          "es": "la casa de mi mamá",
+          "say": "mai mams jaus"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "What are you doing?",
+      "es": "¿Qué estás haciendo?",
+      "say": "uat ar iu DU-ing",
+      "reply": {
+        "en": "I'm cooking.",
+        "es": "Estoy cocinando.",
+        "say": "aim KU-king"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I'm {nowdoing} right now.",
+      "es": "Estoy {nowdoing} ahora.",
+      "say": "aim {nowdoing} rait nau"
+    },
+    {
+      "id": "p3",
+      "en": "I'm at {nowwhere}.",
+      "es": "Estoy en {nowwhere}.",
+      "say": "aim at {nowwhere}"
+    },
+    {
+      "id": "p4",
+      "en": "Can you talk now?",
+      "es": "¿Puedes hablar ahora?",
+      "say": "kan iu tok nau",
+      "reply": {
+        "en": "Yes, I can.",
+        "es": "Sí, puedo.",
+        "say": "ies ai kan"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I'm going to call you later.",
+      "es": "Te llamo más tarde.",
+      "say": "aim GOU-ing tu kol iu LEI-ter"
+    }
+  ],
+  "words": [
+    {
+      "en": "doing",
+      "es": "haciendo",
+      "say": "DU-ing"
+    },
+    {
+      "en": "right now",
+      "es": "ahora mismo",
+      "say": "rait nau"
+    },
+    {
+      "en": "talk",
+      "es": "hablar",
+      "say": "tok"
+    },
+    {
+      "en": "later",
+      "es": "más tarde",
+      "say": "LEI-ter"
+    }
+  ],
+  "tip": {
+    "id": "what-are-you-doing",
+    "title_es": "¿Qué estás haciendo?",
+    "scene_es": "Llamas a alguien de tu familia.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "are",
+      "doing"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«What are you doing?» es «¿qué estás haciendo?»: «are» es el «estás», y «doing» el «haciendo»."
+  },
+  "hunt": [
+    {
+      "en": "doing",
+      "es": "haciendo",
+      "say": "DU-ing"
+    },
+    {
+      "en": "right now",
+      "es": "ahora mismo",
+      "say": "rait nau"
+    },
+    {
+      "en": "call you back",
+      "es": "te devuelvo la llamada",
+      "say": "kol iu bak",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "at",
+      "options": [
+        "at",
+        "now",
+        "doing"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What are you doing?",
+      "es": "¿Qué estás haciendo?",
+      "say": "uat ar iu DU-ing",
+      "answer": "p2",
+      "keywords": [
+        "now"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Where are you?",
+      "es": "¿Dónde estás?",
+      "say": "uer ar iu",
+      "answer": "p3",
+      "keywords": [
+        "at"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Can we talk now?",
+      "es": "¿Podemos hablar ahora?",
+      "say": "kan ui tok nau",
+      "answer": "p5",
+      "keywords": [
+        "call",
+        "later"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-28",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-26",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-11",
+      "phrase": "p1"
+    }
+  ]
+}
