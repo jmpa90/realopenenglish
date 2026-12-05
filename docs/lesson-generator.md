@@ -137,7 +137,8 @@ so a catalogue change that moves one fails CI until this table is updated with i
   (`n` on the `user.own` entry): home stops saying "lo vemos en 🗂️ Oficina y administración", «Mis temas» says
   "«Marketing digital» → tus clases propias de 📣 Marketing digital", and they are never asked for again.
 - **Not written**: the note says so and names the topic the learner goes on with, until they tap *Entendido*.
-  `declined` and `rejected`: "Esta vez no vamos a poder preparar clases propias de «…»". `failed-review`: written but
+  `declined` and `rejected`: "Esta vez no vamos a poder preparar clases propias de «…». Si quieres, en «Sobre mí →
+  Mis temas» puedes elegir otro tema o escribir otro." (never a refusal left alone). `failed-review`: written but
   not good enough to publish. `withdrawn`: taken back to be corrected. `failed`, `capped`, a request that did not get
   through (no connection, 429): said, and the page asks again by itself on a later day, at most once a day.
 - **The generator is off** (`{"on": false}`): nothing is promised; the learner's words and their topic are still shown.
@@ -172,6 +173,33 @@ option. It holds for jobs too ("I'm interested in nursing", not "I work in a hos
   sell / use / play / eat …" (also after don't, can, can't or a frequency word), "I'm a …" unless it is a fan or a
   lover, and "my …" unless it is "my favorite" or "my name". The check is narrower than the rule; the reviewer covers
   the rest. The hand-made topics are not held to it: learners pick those from a list that says what they are about.
+
+## History, war, mysteries and conspiracy theories (5 Dec 2026)
+
+An older learner who will write «guerra», «historia de la guerra» and «conspiraciones» can only be served by the
+generator, so these are interests like any other, written with care:
+
+- **The API** (`backend/interest.py`) blocks whole words where a stem caught hobbies and jobs: `arma`, `armas`,
+  `bomba`, `bombas`, `robo`, `robos` instead of `arma*`, `bomba*`, `robo*`, which refused «armar maquetas», «la
+  armada», «bombero» and «robótica». «guerra», «historia» and «conspiraciones» never were on the list; «las armas»,
+  «fabricar bombas», «robar» still are (`backend/test_app.py`).
+- **Where the words go:** «historia de la guerra» matches the interest row `history` (keywords "historia", "segunda
+  guerra"), so the topic written for it takes over that row for everyone; «guerra» and «conspiraciones» match nothing
+  and are asked for as they are written.
+- **The screening** accepts history with its wars (slug `war-history` for «guerra») and mysteries or conspiracy
+  theories as stories people tell (slug `conspiracy-theories`), and refuses violence itself, weapons as a pastime,
+  hate, a political side or a religion as such.
+- **The writer** writes them about liking to learn about them (stories, eras, maps, museums, documentaries, a
+  question for another fan): history without violence described, no side taken, no country, people or group blamed,
+  no numbers or dates; a mystery or a conspiracy theory always as a story, never as a fact, a hidden truth or a lie,
+  and no person, group, company or government named. **The worker refuses** violent words in any text of a generated
+  lesson, English or Spanish (`checks.VIOLENT`: kill, died, blood, bomb, gun, weapon, muerte, sangre, arma…), as one
+  more error line that a repair round fixes; **the reviewer** rewrites anything that takes a side or tells a
+  conspiracy as fact (checklist item 10).
+- **A refusal is never left alone:** the note on home says where another topic can be chosen or written.
+
+Recorded runs: `history` (the row, from «historia de la guerra») and `conspiracies` publish after five calls; a
+third test screens «guerra» as `war-history`.
 
 ## Rule versions and regenerating a topic
 

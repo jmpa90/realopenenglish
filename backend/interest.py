@@ -35,10 +35,11 @@ BLOCKED = [
     "ingles", "english", "idioma*", "aprender",
     # sexual
     "sex*", "porno*", "porn", "erotic*", "desnud*", "fetich*", "onlyfans", "prostitu*", "stripper*", "xxx",
-    # drugs, weapons, violence, crime
-    "droga*", "marihuana", "cocaina", "pasta base", "weed", "porro*", "arma*", "pistola*", "fusil*", "bomba*",
-    "explosiv*", "matar", "asesin*", "violencia", "tortura*", "robar", "robo*", "hackear", "estafa*", "apuesta*",
-    "casino*", "terroris*", "suicid*", "autolesion*",
+    # drugs, weapons, violence, crime. Whole words where a stem would catch a hobby or a job: "armar maquetas",
+    # "la armada", "bombero", "robótica" are not blocked. The history of wars is an interest (docs/lesson-generator.md).
+    "droga*", "marihuana", "cocaina", "pasta base", "weed", "porro*", "arma", "armas", "armamento*", "pistola*",
+    "fusil*", "bomba", "bombas", "explosiv*", "matar", "asesin*", "violencia", "tortura*", "robar", "robo", "robos",
+    "hackear", "estafa*", "apuesta*", "casino*", "terroris*", "suicid*", "autolesion*",
     # hate and politics
     "nazi*", "racis*", "odio", "politica", "partido politico", "religion",
     # alcohol and tobacco as a pastime of their own

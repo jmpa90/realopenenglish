@@ -1,0 +1,356 @@
+```json
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "topic": {
+  "name_es": "Historia",
+  "emoji": "🏛️",
+  "kind": "hobby",
+  "search_en": [
+   "history documentaries",
+   "history for beginners",
+   "history museum tour"
+  ],
+  "keywords": [
+   "historia",
+   "segunda guerra",
+   "historia de la guerra",
+   "historia universal",
+   "historia de chile",
+   "historia antigua",
+   "guerras mundiales",
+   "primera guerra",
+   "edad media",
+   "imperio romano",
+   "documentales de historia",
+   "museos de historia",
+   "civilizaciones antiguas"
+  ]
+ },
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-history-1",
+   "topic": "gen-history",
+   "lesson": 1,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "Me encanta la historia",
+   "goal_es": "Vas a poder decir en inglés que te encanta la historia, qué época te gusta, que eres [fanático/a] y qué te gusta ver o leer sobre ella.",
+   "slots": [
+    {
+     "id": "era",
+     "type": "choice",
+     "ask_es": "¿Qué historia te gusta más?",
+     "options": [
+      {
+       "en": "ancient Rome",
+       "es": "la antigua Roma",
+       "say": "EIN-shent roum"
+      },
+      {
+       "en": "the Middle Ages",
+       "es": "la Edad Media",
+       "say": "de MI-dol EI-yes"
+      },
+      {
+       "en": "the Inca Empire",
+       "es": "el imperio inca",
+       "say": "de IN-ka EM-pair"
+      },
+      {
+       "en": "ancient Egypt",
+       "es": "el antiguo Egipto",
+       "say": "EIN-shent II-yipt"
+      },
+      {
+       "en": "war history",
+       "es": "la historia de las guerras",
+       "say": "uor JIS-to-ri"
+      },
+      {
+       "en": "Chilean history",
+       "es": "la historia de Chile",
+       "say": "chi-LE-an JIS-to-ri"
+      }
+     ]
+    },
+    {
+     "id": "part",
+     "type": "choice",
+     "ask_es": "¿Qué es lo que más te gusta de la historia?",
+     "options": [
+      {
+       "en": "the stories",
+       "es": "las historias",
+       "say": "de STO-ris"
+      },
+      {
+       "en": "the old photos",
+       "es": "las fotos antiguas",
+       "say": "de ould FOU-tous"
+      },
+      {
+       "en": "the maps",
+       "es": "los mapas",
+       "say": "de maps"
+      },
+      {
+       "en": "the castles",
+       "es": "los castillos",
+       "say": "de KA-sols"
+      },
+      {
+       "en": "the old clothes",
+       "es": "las ropas antiguas",
+       "say": "de ould klouds"
+      }
+     ]
+    },
+    {
+     "id": "media",
+     "type": "choice",
+     "ask_es": "¿Qué te gusta ver o leer de historia?",
+     "options": [
+      {
+       "en": "documentaries",
+       "es": "los documentales",
+       "say": "da-kiu-MEN-ta-ris"
+      },
+      {
+       "en": "books",
+       "es": "los libros",
+       "say": "buks"
+      },
+      {
+       "en": "movies",
+       "es": "las películas",
+       "say": "MU-vis"
+      },
+      {
+       "en": "podcasts",
+       "es": "los podcasts",
+       "say": "PAD-kasts"
+      },
+      {
+       "en": "museums",
+       "es": "los museos",
+       "say": "miu-SII-ams"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "I love history.",
+     "es": "Me encanta la historia.",
+     "say": "ai lav JIS-to-ri"
+    },
+    {
+     "id": "p2",
+     "en": "I like {era}.",
+     "es": "Me gusta {era}.",
+     "say": "ai laik {era}"
+    },
+    {
+     "id": "p3",
+     "en": "I'm a history fan.",
+     "es": "Soy [fanático/a] de la historia.",
+     "say": "aim a JIS-to-ri fan"
+    },
+    {
+     "id": "p4",
+     "en": "My favorite part is {part}.",
+     "es": "Lo que más me gusta son {part}.",
+     "say": "mai FEI-vrit part is {part}"
+    },
+    {
+     "id": "p5",
+     "en": "I like {media} about history.",
+     "es": "Me gustan {media} de historia.",
+     "say": "ai laik {media} a-BAUT JIS-to-ri"
+    }
+   ],
+   "words": [
+    {
+     "en": "I love",
+     "es": "me encanta",
+     "say": "ai lav"
+    },
+    {
+     "en": "history",
+     "es": "historia",
+     "say": "JIS-to-ri"
+    },
+    {
+     "en": "I like",
+     "es": "me gusta, me gustan",
+     "say": "ai laik"
+    },
+    {
+     "en": "I'm a",
+     "es": "soy un, soy una",
+     "say": "aim a",
+     "note_es": "I'm es la forma corta de I am."
+    },
+    {
+     "en": "fan",
+     "es": "[fanático/a]",
+     "say": "fan"
+    },
+    {
+     "en": "my favorite part",
+     "es": "lo que más me gusta",
+     "say": "mai FEI-vrit part"
+    },
+    {
+     "en": "is",
+     "es": "es",
+     "say": "is"
+    },
+    {
+     "en": "about",
+     "es": "sobre, de",
+     "say": "a-BAUT"
+    }
+   ],
+   "tip": {
+    "id": "adjective-first",
+    "title_es": "Primero history, después fan",
+    "scene_es": "Cuentas que te gusta la historia.",
+    "phrases": [
+     "p3"
+    ],
+    "focus": [
+     "history"
+    ],
+    "show": {
+     "kind": "place"
+    },
+    "text_es": "En inglés va al revés: primero lo que te gusta y después la persona: «history fan».",
+    "why_es": "En español decimos «[fanático/a] de la historia». En inglés primero va la cosa que te gusta y después la persona: «history fan», como «movie fan» o «music fan»."
+   },
+   "hunt": [
+    {
+     "en": "history",
+     "es": "historia",
+     "say": "JIS-to-ri"
+    },
+    {
+     "en": "stories",
+     "es": "historias",
+     "say": "STO-ris"
+    },
+    {
+     "en": "long ago",
+     "es": "hace mucho tiempo",
+     "say": "long a-GOU",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p2"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p3",
+     "gap": "fan",
+     "options": [
+      "fan",
+      "love",
+      "about"
+     ]
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p4"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p5"
+    },
+    {
+     "type": "choose_meaning",
+     "phrase": "p3"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "Do you like history?",
+     "es": "¿Te gusta la historia?",
+     "say": "du iu laik JIS-to-ri",
+     "answer": "p1",
+     "keywords": [
+      "love",
+      "history"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "What history do you like?",
+     "es": "¿Qué historia te gusta?",
+     "say": "uat JIS-to-ri du iu laik",
+     "answer": "p2",
+     "keywords": [
+      "like"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "What's your favorite part?",
+     "es": "¿Qué es lo que más te gusta?",
+     "say": "uats ior FEI-vrit part",
+     "answer": "p4",
+     "keywords": [
+      "favorite",
+      "part"
+     ]
+    }
+   ]
+  }
+ ],
+ "lexicon": [
+  {
+   "word": "rome",
+   "say": "roum"
+  },
+  {
+   "word": "inca",
+   "say": "IN-ka"
+  },
+  {
+   "word": "empire",
+   "say": "EM-pair"
+  },
+  {
+   "word": "ancient",
+   "say": "EIN-shent"
+  },
+  {
+   "word": "egypt",
+   "say": "II-yipt"
+  },
+  {
+   "word": "castles",
+   "say": "KA-sols"
+  },
+  {
+   "word": "clothes",
+   "say": "klouds"
+  },
+  {
+   "word": "war",
+   "say": "uor"
+  }
+ ]
+}
+```

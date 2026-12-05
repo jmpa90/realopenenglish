@@ -22,6 +22,7 @@ import json
 import re
 import shutil
 import tempfile
+import unicodedata
 from pathlib import Path
 
 from paths import REPO
@@ -32,6 +33,19 @@ KEYWORD_RE = re.compile(r"[a-z0-9]+( [a-z0-9]+)*\*?")
 # Fields a lesson of sessions 1 to 3 never shows: the page has no sound notice before week 5 (docs/course-plan.md,
 # decision 11) and "listen" starts in unit 5; a phrase's "reply" starts in unit 3.
 UNSHOWN = ("sound", "listen")
+# Words a generated topic never says, in English or in Spanish (without accents): history and war are written about
+# liking to learn them, never describing violence (docs/lesson-generator.md, "History, war, mysteries"). A check of
+# the generator's own, added to the validator's errors so a repair round fixes it; the validator itself is unchanged.
+VIOLENT = {
+    "kill", "kills", "killed", "killing", "killer", "murder", "murders", "murdered", "dead", "death", "deaths", "die",
+    "dies", "died", "dying", "blood", "bloody", "bomb", "bombs", "bombing", "bombed", "gun", "guns", "rifle", "rifles",
+    "weapon", "weapons", "shoot", "shooting", "massacre", "genocide", "torture", "tortured", "corpse", "corpses",
+    "wound", "wounds", "wounded", "execution", "executed", "terrorist", "terrorists", "terrorism", "nazi", "nazis",
+    "matar", "mato", "mataron", "muerte", "muertes", "muerto", "muertos", "murio", "murieron", "morir", "sangre",
+    "sangriento", "bomba", "bombas", "bombardeo", "arma", "armas", "fusil", "fusiles", "pistola", "pistolas", "disparo",
+    "disparos", "masacre", "genocidio", "tortura", "cadaver", "cadaveres", "herido", "heridos", "asesinato",
+    "asesinatos", "asesino", "terrorista", "terroristas",
+}
 
 _vc = None
 _cache = {}
@@ -91,6 +105,35 @@ def validate(entry, lessons, lexicon, extra_topics=(), replaces_row=None):
     return validate_all(entry, lessons, lexicon, extra_topics, replaces_row)[0]
 
 
+def _plain(text):
+    t = unicodedata.normalize("NFD", str(text).lower())
+    return "".join(c for c in t if unicodedata.category(c) != "Mn")
+
+
+def violent_words(lessons, topic_id):
+    """Lines like the validator's for every place where a lesson says a word of VIOLENT ("say" and ids aside)."""
+    out = []
+
+    def walk(v, where):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                if k not in ("say", "id", "topic", "mark_say"):
+                    walk(x, f"{where}.{k}" if where else k)
+        elif isinstance(v, list):
+            for i, x in enumerate(v):
+                walk(x, f"{where}[{i}]")
+        elif isinstance(v, str):
+            found = sorted({w for w in re.findall(r"[a-z]+", _plain(v)) if w in VIOLENT})
+            if found:
+                out.append((where, found))
+    for n, lesson in enumerate(lessons, 1):
+        walk(lesson, "")
+        out[:] = [x if isinstance(x, str) else
+                  f"content/lessons/{topic_id}-{n}.json: {x[0]}: {x[1]} describe violence; a generated topic never does "
+                  f"(history and war are told through their stories, eras, maps, museums and documentaries)" for x in out]
+    return out
+
+
 def own_warnings(lines, topic_id, lexicon):
     """The validator's WARNING lines that are about this topic: its lesson files, and the respellings of its own
     lexicon additions (which the validator reports under "lexicon"). The repository's own warnings are left out."""
@@ -145,7 +188,7 @@ def validate_all(entry, lessons, lexicon, extra_topics=(), replaces_row=None):
         errors = [line[6:] for line in err.getvalue().splitlines() if line.startswith("ERROR ")]
         if code != 0 and not errors:
             errors = ["the validator failed without a message: " + err.getvalue()[-300:]]
-        return errors, own_warnings(out.getvalue().splitlines(), entry["id"], lexicon)
+        return errors + violent_words(lessons, entry["id"]), own_warnings(out.getvalue().splitlines(), entry["id"], lexicon)
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

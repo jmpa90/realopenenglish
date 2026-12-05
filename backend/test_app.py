@@ -346,6 +346,15 @@ class Generator(unittest.TestCase):
         self.assertEqual(self.call("POST", "/api/interest", {"row": "../x"})[1]["state"], "rejected")
         self.assertEqual(self.queue.sent, [{"key": "astronomia"}])
 
+    def test_war_history_conspiracies_and_hobbies_near_the_block_list_are_interests(self):
+        # An older learner writes these, and only the generator can cover them (docs/lesson-generator.md).
+        for text, key in (("guerra", "guerra"), ("Me gusta la historia de la guerra", "historia guerra"),
+                          ("conspiraciones", "conspiracione"), ("armar maquetas", "armar maqueta"),
+                          ("bombero", "bombero"), ("la robótica", "robotica"), ("historia de la armada", "historia armada")):
+            self.assertEqual(app.interest.request_key(text=text)[0], key, text)
+        for text in ("las armas", "fabricar bombas", "robar autos", "matar zombies"):
+            self.assertEqual(app.interest.request_key(text=text), (None, "blocked"), text)
+
     def test_ready_topic_and_name_come_from_the_job(self):
         self.call("POST", "/api/interest", {"row": "chess"})
         self.store.put({"pk": "req#row:chess", "state": "running", "topic": "gen-chess", "created": 1})

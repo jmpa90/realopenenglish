@@ -98,8 +98,9 @@ const GEN_SAID = {
   capped: n => `Este mes ya escribimos todas las clases nuevas que podíamos, y las de «${n}» quedaron en espera. Lo intentamos de nuevo más adelante, sin que hagas nada.`,
   'failed-review': n => `Escribimos clases de «${n}», pero no quedaron lo bastante bien para dártelas. Preferimos no publicarlas.`,
   withdrawn: n => `Retiramos las clases de «${n}» para corregirlas.`,
-  declined: n => `Esta vez no vamos a poder preparar clases propias de «${n}».`,
-  rejected: n => `Esta vez no vamos a poder preparar clases propias de «${n}».`
+  // Never a refusal left alone: where to choose or write another topic (the owner's rule, 5 Dec 2026).
+  declined: n => `Esta vez no vamos a poder preparar clases propias de «${n}». Si quieres, en «Sobre mí → Mis temas» puedes elegir otro tema o escribir otro.`,
+  rejected: n => `Esta vez no vamos a poder preparar clases propias de «${n}». Si quieres, en «Sobre mí → Mis temas» puedes elegir otro tema o escribir otro.`
 };
 // The class the «new» card starts: the learner's next class when the new topic has it, else its first, as an extra.
 function genFirstClass(t) {

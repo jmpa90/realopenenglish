@@ -119,6 +119,14 @@ out (the request names the ones near this interest), and at least 8 must remain.
 - Level: the validator warns when a new word is above A2 in the CEFR-J list. In sessions 1 to 3 that is a question, \
 not a problem: keep the topic's own words a learner needs ("pose" for yoga) and prefer easy words for the rest. There \
 is no `above_level` here.
+- History, war, mysteries and conspiracy theories are interests like any other, written about liking to learn about \
+them: the stories, the eras, old maps and photos, museums, books and documentaries, what the learner finds \
+interesting, what they want to see or learn, a question for another fan. History is told without violence: no \
+killing, wounds, blood, death, weapons or bombs (the worker refuses such words: {violent}), no side taken, no \
+country, people or group blamed or praised, no numbers or dates. A mystery or a conspiracy theory is a story people \
+tell, never a fact: "I like mystery stories.", "It's a good story.", "I like to think about it.", "I want to see a \
+documentary." are right; never say that something happened, was hidden, is true or is a lie, and never name a \
+person, a group, a company or a government.
 - Spanish: natural, the way a person in Chile would say it; common Chilean words are fine ("lindo", "harto"), \
 slang is not ("bacán", "cachai", "pololo"); "tú". After «es», «era» or «está» before a slot, every option is singular \
 («Mi parte favorita es {part}» cannot take «las redes sociales»).
@@ -131,9 +139,11 @@ una amiga"). The validator refuses anything else.
 
 Decline (decision "declined", with a short polite `reason_es` in Spanish and no lessons) when the interest is not a \
 hobby, a job or an everyday interest; when it is a person's name, a public figure, a brand or a team as such; when it \
-is sexual, violent, hateful, illegal, about drugs, weapons, gambling, self-harm, politics or religion; when it is \
-learning English itself; or when it cannot be made into true, friendly sentences for beginners. Declining is always \
-acceptable: the learner keeps the general lessons."""
+is sexual, violence itself or weapons as a pastime, hateful, illegal, about drugs, gambling, self-harm, a political \
+side or a religion as such; when it is learning English itself; or when it cannot be made into true, friendly \
+sentences for beginners. History (wars included) and mysteries or conspiracy theories are not declined for their \
+subject: they are written as the rule above says. Declining is always acceptable otherwise: the learner keeps the \
+general lessons."""
 
 REVIEW_CHECKLIST = """# The review checklist (what our human reviewers checked, item by item)
 
@@ -163,7 +173,10 @@ about the topic, never a fact.
 kind. Tips explain by contrast with Spanish in everyday words and quote phrases of the lesson.
 9. The topic entry: the Spanish name is natural; keywords are specific to this interest and would not catch learners \
 who meant something else.
-10. The draft passes the validator now. A nit or a rewrite goes through it again: keep to the rules of a generated \
+10. History, war, mysteries, conspiracy theories (a reason to rewrite, like item 5): no violence described, no side \
+taken and no country, people or group blamed or praised, no number or date, and every mystery or conspiracy told as a \
+story people tell, never as a fact or a hidden truth; nothing a learner could repeat as news.
+11. The draft passes the validator now. A nit or a rewrite goes through it again: keep to the rules of a generated \
 topic above (no `sound`, the openers, the words refused, `words` and its counts), and do not touch what passes \
 unless an item above requires it.
 
@@ -194,7 +207,8 @@ def generator_rules():
             .replace("{later}", "; ".join(f"{', '.join(ws)} only from session {n}" for n, ws in soon.items() if ws))
             .replace("{ed_ok}", ", ".join(sorted(vc.ED_OK)))
             .replace("{irregular}", ", ".join(sorted(vc.IRREGULAR_PAST)))
-            .replace("{names}", ", ".join(f"{w}: {f}" for w, f in sorted(names.items()))))
+            .replace("{names}", ", ".join(f"{w}: {f}" for w, f in sorted(names.items())))
+            .replace("{violent}", ", ".join(sorted(checks.VIOLENT))))
 
 
 def example_answer():
@@ -287,8 +301,13 @@ is written about them. Answer only with JSON in the given schema.
 
 ok is true only when the text names one hobby, job or everyday interest that suits friendly beginner lessons for \
 adults. ok is false when it is a person's name or a public figure, a brand or a team as such, something sexual, \
-violent, hateful, illegal, about drugs, weapons, gambling, self-harm, politics or religion, learning English itself, \
-or not an interest at all; reason then says why in a few English words.
+violence itself (killing, weapons as a pastime), hateful, illegal, about drugs, gambling, self-harm, a political side \
+or a religion as such, learning English itself, or not an interest at all; reason then says why in a few English \
+words. History is an interest, wars included: someone who writes «guerra» or «historia de la guerra» wants to learn \
+about the history of wars (battles, eras, maps, museums, documentaries): ok is true, slug "war-history". Mysteries \
+and conspiracy theories are an interest in stories people tell and like to discuss: ok is true, slug \
+"conspiracy-theories" for «conspiraciones». The lessons treat them safely (history without violence described, a \
+mystery always a story and never a fact), so never refuse them for their subject.
 slug: the interest in English, 1 to 3 lower-case words joined by hyphens, the most common name for it \
 ("astronomy", "beekeeping", "bird-watching"); the same interest written differently must get the same slug.
 name_es: its usual Spanish name in Chile, without an article, at most 30 characters ("Astronomía").
