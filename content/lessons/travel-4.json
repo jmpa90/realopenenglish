@@ -34,13 +34,13 @@
       {"en": "cold", "es": "frío", "say": "kould"}
     ]},
     {"id": "dislike", "type": "choice", "ask_es": "¿Qué no te gusta de viajar?", "options": [
-      {"en": "flying", "es": "volar", "say": "FLAI-ing"},
       {"en": "waiting", "es": "esperar", "say": "UEI-ting"},
       {"en": "packing", "es": "hacer la maleta", "say": "PA-king"},
       {"en": "getting up early", "es": "levantarme temprano", "say": "GUE-ting ap ER-li"},
       {"en": "the cold", "es": "el frío", "say": "de kould"},
       {"en": "the heat", "es": "el calor", "say": "de jiit"},
-      {"en": "traffic", "es": "el tráfico", "say": "TRA-fik"}
+      {"en": "traffic", "es": "el tráfico", "say": "TRA-fik"},
+      {"en": "flying", "es": "volar", "say": "FLAI-ing"}
     ]}
   ],
   "phrases": [

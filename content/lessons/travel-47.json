@@ -23,7 +23,7 @@
     {"id": "p3", "en": "I want to see more places.", "es": "Quiero conocer más lugares.", "say": "ai uant tu sii mor PLEI-sis"},
     {"id": "p4", "en": "Do you want to come with me?", "es": "¿Quieres venir conmigo?", "say": "du iu uant tu kam uiz mi",
      "reply": {"en": "Yes, of course.", "es": "Sí, claro.", "say": "ies ov kors"}},
-    {"id": "p5", "en": "I'll learn more English for it.", "es": "Voy a aprender más inglés para eso.", "say": "ail lern mor IN-glish for it"}
+    {"id": "p5", "en": "I'll learn more English for that trip.", "es": "Voy a aprender más inglés para ese viaje.", "say": "ail lern mor IN-glish for dat trip"}
   ],
   "words": [
     {"en": "more", "es": "más", "say": "mor"},
