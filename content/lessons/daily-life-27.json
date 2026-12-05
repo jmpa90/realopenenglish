@@ -1,0 +1,363 @@
+{
+  "format": 2,
+  "id": "daily-life-27",
+  "topic": "daily-life",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi semana",
+  "goal_es": "Vas a poder contar qué haces una vez a la semana, qué haces a veces y qué no haces nunca, y preguntarle a alguien cada cuánto va de compras.",
+  "slots": [
+    {
+      "id": "onceweek",
+      "type": "choice",
+      "ask_es": "¿Qué haces una vez a la semana?",
+      "options": [
+        {
+          "en": "clean the house",
+          "es": "limpio la casa",
+          "say": "kliin de jaus"
+        },
+        {
+          "en": "go to church",
+          "es": "voy a la iglesia",
+          "say": "gou tu cherch"
+        },
+        {
+          "en": "see my family",
+          "es": "veo a mi familia",
+          "say": "sii mai FA-mi-li"
+        },
+        {
+          "en": "do the laundry",
+          "es": "lavo la ropa",
+          "say": "du de LON-dri"
+        },
+        {
+          "en": "call my family",
+          "es": "llamo a mi familia",
+          "say": "kol mai FA-mi-li"
+        },
+        {
+          "en": "play soccer",
+          "es": "juego fútbol",
+          "say": "plei SA-ker"
+        },
+        {
+          "en": "go shopping",
+          "es": "voy de compras",
+          "say": "gou SHA-ping"
+        },
+        {
+          "en": "go to class",
+          "es": "voy a clases",
+          "say": "gou tu klas"
+        }
+      ]
+    },
+    {
+      "id": "sometimes",
+      "type": "choice",
+      "ask_es": "¿Qué haces a veces, sin un día fijo?",
+      "options": [
+        {
+          "en": "eat out",
+          "es": "como afuera",
+          "say": "iit aut"
+        },
+        {
+          "en": "see a movie",
+          "es": "veo una película",
+          "say": "sii a MU-vi"
+        },
+        {
+          "en": "sleep late",
+          "es": "duermo hasta tarde",
+          "say": "sliip leit"
+        },
+        {
+          "en": "go walking",
+          "es": "salgo a caminar",
+          "say": "gou UO-king"
+        },
+        {
+          "en": "see my friends",
+          "es": "veo a mis amigos",
+          "say": "sii mai frends"
+        },
+        {
+          "en": "go dancing",
+          "es": "salgo a bailar",
+          "say": "gou DAN-sing"
+        },
+        {
+          "en": "stay home",
+          "es": "me quedo en la casa",
+          "say": "stei joum"
+        },
+        {
+          "en": "visit my family",
+          "es": "visito a mi familia",
+          "say": "VI-sit mai FA-mi-li"
+        }
+      ]
+    },
+    {
+      "id": "never",
+      "type": "choice",
+      "ask_es": "¿Qué cosa no haces nunca?",
+      "options": [
+        {
+          "en": "smoke",
+          "es": "fumo",
+          "say": "smouk"
+        },
+        {
+          "en": "drink coffee",
+          "es": "tomo café",
+          "say": "drink KO-fi"
+        },
+        {
+          "en": "eat meat",
+          "es": "como carne",
+          "say": "iit miit"
+        },
+        {
+          "en": "get up late",
+          "es": "me levanto tarde",
+          "say": "guet ap leit"
+        },
+        {
+          "en": "cook",
+          "es": "cocino",
+          "say": "kuk"
+        },
+        {
+          "en": "watch TV",
+          "es": "veo tele",
+          "say": "uach ti-VII"
+        },
+        {
+          "en": "drive",
+          "es": "manejo",
+          "say": "draiv"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Once a week I {onceweek}.",
+      "es": "Una vez a la semana {onceweek}.",
+      "say": "uans a uiik ai {onceweek}"
+    },
+    {
+      "id": "p2",
+      "en": "Sometimes I {sometimes}.",
+      "es": "A veces {sometimes}.",
+      "say": "SAM-taims ai {sometimes}"
+    },
+    {
+      "id": "p3",
+      "en": "How often do you go shopping?",
+      "es": "¿Cada cuánto vas de compras?",
+      "say": "jau O-fen du iu gou SHA-ping",
+      "reply": {
+        "en": "Twice a week.",
+        "es": "Dos veces a la semana.",
+        "say": "tuais a uiik"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "I never {never}.",
+      "es": "Nunca {never}.",
+      "say": "ai NE-ver {never}"
+    },
+    {
+      "id": "p5",
+      "en": "What do you do once a week?",
+      "es": "¿Y tú qué haces una vez a la semana?",
+      "say": "uat du iu du uans a uiik",
+      "reply": {
+        "en": "I go to the market.",
+        "es": "Voy a la feria.",
+        "say": "ai gou tu de MAR-ket"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "Once a week",
+      "es": "una vez a la semana",
+      "say": "uans a uiik",
+      "note_es": "«once» aquí no es once: es «una vez»"
+    },
+    {
+      "en": "Sometimes",
+      "es": "a veces",
+      "say": "SAM-taims"
+    },
+    {
+      "en": "How often",
+      "es": "cada cuánto",
+      "say": "jau O-fen"
+    },
+    {
+      "en": "never",
+      "es": "nunca",
+      "say": "NE-ver"
+    }
+  ],
+  "tip": {
+    "id": "once-a-week",
+    "title_es": "Once es una vez",
+    "scene_es": "Le cuentas a alguien qué haces cada semana.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "Once"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Once",
+        "Eleven"
+      ]
+    },
+    "text_es": "«Once» no es el número 11: es «una vez». «Once a week» es una vez a la semana.",
+    "why_es": "El número 11 es «eleven». «Once» se dice «uans» y quiere decir una vez. Dos veces es «twice»: «twice a week»."
+  },
+  "listen": {
+    "title_es": "Dos personas hablan de su semana",
+    "lines": [
+      {
+        "who": "a",
+        "en": "How often do you go shopping?",
+        "es": "¿Cada cuánto vas de compras?",
+        "say": "jau O-fen du iu gou SHA-ping"
+      },
+      {
+        "who": "b",
+        "en": "Once a week. On Saturdays.",
+        "es": "Una vez a la semana. Los sábados.",
+        "say": "uans a uiik on SA-ter-deis"
+      },
+      {
+        "who": "a",
+        "en": "Really? Me too.",
+        "es": "¿En serio? Yo también.",
+        "say": "RII-li mi tu"
+      }
+    ],
+    "about_es": [
+      "De cada cuánto van de compras",
+      "De a qué hora se levantan",
+      "De una persona que quieren mucho"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "Once a week",
+      "es": "una vez a la semana",
+      "say": "uans a uiik"
+    },
+    {
+      "en": "Sometimes",
+      "es": "a veces",
+      "say": "SAM-taims"
+    },
+    {
+      "en": "every other day",
+      "es": "día por medio",
+      "say": "EV-ri A-der dei",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "never",
+      "options": [
+        "never",
+        "often",
+        "week"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "Once",
+      "options": [
+        "Once",
+        "How",
+        "Never"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you do every week?",
+      "es": "¿Qué haces todas las semanas?",
+      "say": "uat du iu du EV-ri uiik",
+      "answer": "p1",
+      "keywords": [
+        "week"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do sometimes?",
+      "es": "¿Qué haces a veces?",
+      "say": "uat du iu du SAM-taims",
+      "answer": "p2",
+      "keywords": [
+        "sometimes"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What do you never do?",
+      "es": "¿Qué no haces nunca?",
+      "say": "uat du iu NE-ver du",
+      "answer": "p4",
+      "keywords": [
+        "never"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-25",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-19",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-21",
+      "phrase": "p3"
+    }
+  ]
+}

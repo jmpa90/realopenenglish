@@ -1,0 +1,357 @@
+{
+  "format": 2,
+  "id": "daily-life-28",
+  "topic": "daily-life",
+  "lesson": 28,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi gente, cada semana",
+  "goal_es": "Vas a poder contar cada cuánto ves a esa persona, qué hacen a veces y a qué hora se levanta, y preguntarle a alguien a quién ve todas las semanas.",
+  "slots": [
+    {
+      "id": "person",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 20
+    },
+    {
+      "id": "seeoften",
+      "type": "choice",
+      "ask_es": "¿Cada cuánto ves a esa persona?",
+      "options": [
+        {
+          "en": "every day",
+          "es": "todos los días",
+          "say": "EV-ri dei"
+        },
+        {
+          "en": "twice a week",
+          "es": "dos veces a la semana",
+          "say": "tuais a uiik"
+        },
+        {
+          "en": "once a week",
+          "es": "una vez a la semana",
+          "say": "uans a uiik"
+        },
+        {
+          "en": "on weekends",
+          "es": "los fines de semana",
+          "say": "on UIIK-ends"
+        },
+        {
+          "en": "once a month",
+          "es": "una vez al mes",
+          "say": "uans a manz"
+        },
+        {
+          "en": "once a year",
+          "es": "una vez al año",
+          "say": "uans a yir"
+        }
+      ]
+    },
+    {
+      "id": "wedo",
+      "type": "choice",
+      "ask_es": "¿Qué hacen cuando se ven?",
+      "options": [
+        {
+          "en": "eat lunch",
+          "es": "almorzamos",
+          "say": "iit lanch"
+        },
+        {
+          "en": "have tea",
+          "es": "tomamos once",
+          "say": "jav tii"
+        },
+        {
+          "en": "have coffee",
+          "es": "tomamos café",
+          "say": "jav KO-fi"
+        },
+        {
+          "en": "cook",
+          "es": "cocinamos",
+          "say": "kuk"
+        },
+        {
+          "en": "watch TV",
+          "es": "vemos tele",
+          "say": "uach ti-VII"
+        },
+        {
+          "en": "go walking",
+          "es": "salimos a caminar",
+          "say": "gou UO-king"
+        },
+        {
+          "en": "play games",
+          "es": "jugamos",
+          "say": "plei gueims"
+        },
+        {
+          "en": "laugh",
+          "es": "nos reímos",
+          "say": "laf"
+        }
+      ]
+    },
+    {
+      "id": "pup",
+      "type": "choice",
+      "ask_es": "¿Esa persona se levanta temprano o tarde?",
+      "options": [
+        {
+          "en": "very early",
+          "es": "muy temprano",
+          "say": "VE-ri ER-li"
+        },
+        {
+          "en": "early",
+          "es": "temprano",
+          "say": "ER-li"
+        },
+        {
+          "en": "late",
+          "es": "tarde",
+          "say": "leit"
+        },
+        {
+          "en": "at six",
+          "es": "a las seis",
+          "say": "at siks"
+        },
+        {
+          "en": "at seven",
+          "es": "a las siete",
+          "say": "at SE-ven"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I see {person} {seeoften}.",
+      "es": "Veo a {person} {seeoften}.",
+      "say": "ai sii {person} {seeoften}"
+    },
+    {
+      "id": "p2",
+      "en": "Sometimes we {wedo}.",
+      "es": "A veces {wedo}.",
+      "say": "SAM-taims ui {wedo}"
+    },
+    {
+      "id": "p3",
+      "en": "{he} gets up {pup}.",
+      "es": "Se levanta {pup}.",
+      "say": "{he} guets ap {pup}"
+    },
+    {
+      "id": "p4",
+      "en": "Who do you see every week?",
+      "es": "¿A quién ves todas las semanas?",
+      "say": "ju du iu sii EV-ri uiik",
+      "reply": {
+        "en": "My mom and my sister.",
+        "es": "A mi mamá y a mi hermana.",
+        "say": "mai mam and mai SIS-ter"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I'm very happy when I see {person}.",
+      "es": "Me pongo muy feliz cuando veo a {person}.",
+      "say": "aim VE-ri JA-pi uen ai sii {person}"
+    }
+  ],
+  "words": [
+    {
+      "en": "Sometimes",
+      "es": "a veces",
+      "say": "SAM-taims"
+    },
+    {
+      "en": "gets up",
+      "es": "se levanta",
+      "say": "guets ap"
+    },
+    {
+      "en": "every week",
+      "es": "todas las semanas",
+      "say": "EV-ri uiik"
+    },
+    {
+      "en": "happy",
+      "es": "feliz, contento",
+      "say": "JA-pi"
+    }
+  ],
+  "tip": {
+    "id": "routine",
+    "title_es": "Otra persona: gets up",
+    "scene_es": "Cuentas a qué hora se levanta esa persona.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "gets"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "gets",
+        "get"
+      ]
+    },
+    "text_es": "Tú: «I get up». Esa persona: «gets up», con s al final.",
+    "why_es": "Es lo mismo que con «likes» y «lives»: cuando cuentas lo que hace otra persona, la acción lleva una s. «I get up early. She gets up late.»"
+  },
+  "listen": {
+    "title_es": "Dos personas hablan de su familia",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Who do you see every week?",
+        "es": "¿A quién ves todas las semanas?",
+        "say": "ju du iu sii EV-ri uiik"
+      },
+      {
+        "who": "b",
+        "en": "My sister. We have lunch on Sundays.",
+        "es": "A mi hermana. Almorzamos los domingos.",
+        "say": "mai SIS-ter ui jav lanch on SAN-deis"
+      },
+      {
+        "who": "a",
+        "en": "That's nice. I see my mom.",
+        "es": "Qué lindo. Yo veo a mi mamá.",
+        "say": "dats nais ai sii mai mam"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "sister",
+        "es": "hermana",
+        "say": "SIS-ter"
+      },
+      {
+        "en": "mom",
+        "es": "mamá",
+        "say": "mam"
+      }
+    ],
+    "about_es": [
+      "De a quién ven todas las semanas",
+      "De lo que compran en la feria",
+      "De a qué hora se acuestan"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "Sometimes",
+      "es": "a veces",
+      "say": "SAM-taims"
+    },
+    {
+      "en": "gets up",
+      "es": "se levanta",
+      "say": "guets ap"
+    },
+    {
+      "en": "next week",
+      "es": "la próxima semana",
+      "say": "nekst uiik",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "Sometimes",
+      "options": [
+        "Sometimes",
+        "Who",
+        "Happy"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "gets",
+      "options": [
+        "gets",
+        "see",
+        "week"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How often do you see {person}?",
+      "es": "¿Cada cuánto ves a {person}?",
+      "say": "jau O-fen du iu sii {person}",
+      "answer": "p1",
+      "keywords": [
+        "see"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do with {person}?",
+      "es": "¿Qué hacen con {person}?",
+      "say": "uat du iu du uiz {person}",
+      "answer": "p2",
+      "keywords": [
+        "sometimes"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Does {person} get up early?",
+      "es": "¿{person} se levanta temprano?",
+      "say": "das {person} guet ap ER-li",
+      "answer": "p3",
+      "keywords": [
+        "gets"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-22",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-26",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-24",
+      "phrase": "p3"
+    }
+  ]
+}
