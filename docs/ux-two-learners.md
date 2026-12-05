@@ -106,8 +106,6 @@ Their whole sentences:
 - **WhatsApp's own browser on an iPhone.** If WhatsApp opens links inside the app, whether it keeps the progress
   from one day to the next cannot be checked from here; Safari does. The first-day messages below say to open the
   same link again; if B loses his progress, the fix is to open it once in Safari and add the icon.
-- **The ChatGPT offer after every class.** It is a whole screen after each class; after two «Hoy prefiero seguir
-  solo aquí» in a row it could come only from home. The class end is the lesson player's (below).
 - **«Sobre mí» is about eight screens long** for a guest: settings a learner of 68 will not need. A shorter page
   needs the owner's design.
 - **A generic topic for conspiracies.** «conspiraciones» has no topic and no row: B starts with his other topics,
@@ -116,8 +114,8 @@ Their whole sentences:
 
 ## For the lesson-player agent (in-lesson findings)
 
-Seen on the live site before `b14dc97`, the lesson player's own round for these two learners, which landed while
-this walk ran. What that commit already answers is marked; the rest is open.
+Seen on the live site before `b14dc97` and `7b1d5c8`, the lesson player's own rounds for these two learners, which
+landed while this walk ran. Each is marked with the commit that answers it.
 
 - **The speak step (A's "stuck").** The phrase screen had three listen buttons (the yellow «Escuchar: lento y
   después normal», then «Lento» and «Normal»), the respelling with a line about it, the new words, and «Ya la dije»,
@@ -128,10 +126,11 @@ this walk ran. What that commit already answers is marked; the rest is open.
   «Normal», and the one that plays lights up.* Speeds and volume are the audio agent's.
 - **A pronunciation note in week 1** (the «z» of the blue line on A's first phrase), against decision 11.
   *Answered: no note on a letter in weeks 1 to 4.*
-- **Open: "Mi libro favorito es {title}"** takes any name; B will type an author ("Asimov") and the phrase then
-  says "My favorite book is Asimov." A hint like "el título, por ejemplo: Fundación" would help.
-- **Open: the conversation with ChatGPT is offered at the end of every class** (`js/player-end.js`, the `tutor`
-  step): after two «Hoy prefiero seguir solo aquí» in a row it could come only from home.
+- **"Mi libro favorito es {title}"** took any name; B would type an author ("Asimov") and the phrase would say "My
+  favorite book is Asimov." *Answered by `7b1d5c8`: the title of the work is asked for, not its author.*
+- **The conversation with ChatGPT was offered at the end of every class**, a whole screen each time for a learner
+  who always says no. *Answered by `7b1d5c8`: after two «Hoy prefiero seguir solo aquí» in a row it waits on home,
+  under «Más opciones».*
 
 ## First-day WhatsApp messages
 
