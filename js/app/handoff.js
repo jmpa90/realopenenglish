@@ -87,6 +87,7 @@ A.gptOpen = el => {   // a real link, so no browser blocks it; the text is also 
   const ci = +el.dataset.ci;
   copyText(buildFor(ci).text);
   user.classes[ci].w = 1; delete user.classes[ci].solo; user.set.gpt = 1; save();
+  if (window.YEM) YEM.handoff();   // an anonymous count (js/metrics.js)
   setTimeout(() => render(true), 600);
 };
 A.gptCopy = el => { el.textContent = copyText(buildFor(+el.dataset.ci).text) ? 'Copiado ✓' : 'No se pudo copiar: mantén el dedo apretado sobre el texto y elige Copiar'; };
