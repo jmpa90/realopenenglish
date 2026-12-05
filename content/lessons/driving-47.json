@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "driving-47",
+  "topic": "driving",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Planes con alguien de visita",
+  "goal_es": "Vas a poder invitar a alguien a conocer un lugar, decir cuándo es mejor salir, quedar en un lugar, avisar que escribes mañana y escuchar un plan.",
+  "slots": [
+    {"id": "sight", "type": "choice", "ask_es": "¿Qué le mostrarías a alguien que viene de visita?", "options": [
+      {"en": "the city", "es": "la ciudad", "say": "de SI-ti"},
+      {"en": "downtown", "es": "el centro", "say": "daun-TAUN"},
+      {"en": "the beach", "es": "la playa", "say": "de biich"},
+      {"en": "the mountains", "es": "la cordillera", "say": "de MAUN-tens"},
+      {"en": "the port", "es": "el puerto", "say": "de port"},
+      {"en": "the market", "es": "el mercado", "say": "de MAR-ket"}
+    ]},
+    {"id": "bettergo", "type": "choice", "ask_es": "Para evitar el tráfico, ¿cuándo es mejor salir?", "options": [
+      {"en": "early", "es": "temprano", "say": "ER-li"},
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "after ten", "es": "después de las diez", "say": "AF-ter ten"},
+      {"en": "on Sunday", "es": "el domingo", "say": "on SAN-dei"}
+    ]},
+    {"id": "meetat", "type": "choice", "ask_es": "¿Dónde quedas de juntarte con alguien?", "options": [
+      {"en": "the hotel", "es": "el hotel", "say": "de jou-TEL"},
+      {"en": "the airport", "es": "el aeropuerto", "say": "de ER-port"},
+      {"en": "the entrance", "es": "la entrada", "say": "de EN-trans"},
+      {"en": "the gas station", "es": "la bencinera", "say": "de gas STEI-shon"},
+      {"en": "the bus stop", "es": "el paradero", "say": "de bas stap"},
+      {"en": "the corner", "es": "la esquina", "say": "de KOR-ner"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Do you want to see {sight}?", "es": "¿Quieres conocer {sight}?", "say": "du iu uant tu sii {sight}", "reply": {"en": "Yes, I'd like that.", "es": "Sí, me encantaría.", "say": "ies aid laik dat"}},
+    {"id": "p2", "en": "It's better to go {bettergo}.", "es": "Es mejor salir {bettergo}.", "say": "its BE-ter tu gou {bettergo}"},
+    {"id": "p3", "en": "Let's meet at {meetat}.", "es": "Juntémonos en {meetat}.", "say": "lets miit at {meetat}"},
+    {"id": "p4", "en": "I'll text you tomorrow.", "es": "Te escribo mañana.", "say": "ail tekst iu tu-MA-rou"},
+    {"id": "p5", "en": "What's better for you, today or tomorrow?", "es": "¿Qué te acomoda más, hoy o mañana?", "say": "uats BE-ter for iu tu-DEI or tu-MA-rou", "reply": {"en": "Tomorrow, I think.", "es": "Mañana, creo.", "say": "tu-MA-rou ai zink"}}
+  ],
+  "words": [
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "meet", "es": "juntarse", "say": "miit"},
+    {"en": "text", "es": "escribir (un mensaje)", "say": "tekst"},
+    {"en": "or", "es": "o", "say": "or"}
+  ],
+  "tip": {
+    "id": "comparing",
+    "title_es": "Mejor es better",
+    "scene_es": "Cuentas cuándo es mejor salir para evitar el tráfico.",
+    "phrases": ["p2"],
+    "focus": ["better"],
+    "show": {"kind": "missing", "options": ["better", "good"]},
+    "text_es": "Para comparar, «good» cambia a «better»: «mejor».",
+    "why_es": "Good es «bueno». Para decir que algo es mejor, no se dice more good: cambia a better. «It's better to go early», «es mejor salir temprano»."
+  },
+  "hunt": [
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "meet", "es": "juntarse", "say": "miit"},
+    {"en": "see you there", "es": "nos vemos allá", "say": "sii iu der", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "better", "options": ["better", "meet", "text"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When is it better to go?", "es": "¿Cuándo es mejor salir?", "say": "uen is it BE-ter tu gou", "answer": "p2", "keywords": ["better"]},
+    {"id": "q2", "en": "Where do we meet?", "es": "¿Dónde nos juntamos?", "say": "uer du ui miit", "answer": "p3", "keywords": ["meet"]},
+    {"id": "q3", "en": "Can you send me the address?", "es": "¿Me mandas la dirección?", "say": "kan iu send mi de A-dres", "answer": "p4", "keywords": ["text"]}
+  ],
+  "listen": {
+    "title_es": "Un turista y quien lo lleva",
+    "lines": [
+      {"who": "a", "en": "Do you want to see the beach?", "es": "¿Quieres conocer la playa?", "say": "du iu uant tu sii de biich"},
+      {"who": "b", "en": "Yes, I'd like that.", "es": "Sí, me encantaría.", "say": "ies aid laik dat"},
+      {"who": "a", "en": "Let's go tomorrow. It's better early.", "es": "Vamos mañana. Es mejor temprano.", "say": "lets gou tu-MA-rou its BE-ter ER-li"},
+      {"who": "b", "en": "OK. Let's meet at the hotel.", "es": "Ya. Juntémonos en el hotel.", "say": "ou-KEI lets miit at de jou-TEL"},
+      {"who": "a", "en": "Sure. I'll be there at nine.", "es": "Claro. Voy a estar ahí a las nueve.", "say": "shur ail bi der at nain"}
+    ],
+    "about_es": ["De un paseo para mañana", "Del precio de la bencina", "De lo que van a comer"],
+    "gloss": [
+      {"en": "nine", "es": "las nueve", "say": "nain"}
+    ]
+  },
+  "review": [
+    {"lesson": "driving-45", "phrase": "p2"},
+    {"lesson": "driving-11", "phrase": "p2"}
+  ]
+}
