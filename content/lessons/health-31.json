@@ -1,0 +1,254 @@
+{
+  "format": 2,
+  "id": "health-31",
+  "topic": "health",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una llamada en el trabajo",
+  "goal_es": "Vas a poder decir que ahora no puedes hablar, qué estás esperando y cómo está tu trabajo ahora, y preguntar si la otra persona trabaja hoy.",
+  "slots": [
+    {
+      "id": "wait",
+      "type": "choice",
+      "ask_es": "Cuando esperas en el trabajo, ¿qué esperas?",
+      "options": [
+        {
+          "en": "the bus",
+          "es": "la micro",
+          "say": "de bas"
+        },
+        {
+          "en": "my shift",
+          "es": "mi turno",
+          "say": "mai shift"
+        },
+        {
+          "en": "a patient",
+          "es": "a un paciente",
+          "say": "a PEI-shent"
+        },
+        {
+          "en": "my coffee",
+          "es": "mi café",
+          "say": "mai KO-fi"
+        },
+        {
+          "en": "the results",
+          "es": "los resultados",
+          "say": "de ri-SALTS"
+        }
+      ]
+    },
+    {
+      "id": "nowis",
+      "type": "choice",
+      "ask_es": "¿Cómo está tu lugar de trabajo ahora?",
+      "options": [
+        {
+          "en": "quiet",
+          "es": "está tranquilo",
+          "say": "KUAI-et"
+        },
+        {
+          "en": "very busy",
+          "es": "hay mucha gente",
+          "say": "VE-ri BI-si"
+        },
+        {
+          "en": "cold",
+          "es": "hace frío",
+          "say": "kould"
+        },
+        {
+          "en": "hot",
+          "es": "hace calor",
+          "say": "jat"
+        },
+        {
+          "en": "noisy",
+          "es": "hay mucho ruido",
+          "say": "NOI-si"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Sorry, I can't talk now.",
+      "es": "Perdón, ahora no puedo hablar.",
+      "say": "SA-ri ai kant tok nau"
+    },
+    {
+      "id": "p2",
+      "en": "I'm waiting for {wait}.",
+      "es": "Estoy esperando {wait}.",
+      "say": "aim UEI-ting for {wait}"
+    },
+    {
+      "id": "p3",
+      "en": "Now it's {nowis} here.",
+      "es": "Ahora, aquí {nowis}.",
+      "say": "nau its {nowis} jir"
+    },
+    {
+      "id": "p4",
+      "en": "I'm getting ready for work.",
+      "es": "Me estoy preparando para ir al trabajo.",
+      "say": "aim GUE-ting RE-di for uerk"
+    },
+    {
+      "id": "p5",
+      "en": "Are you working today?",
+      "es": "¿Trabajas hoy?",
+      "say": "ar iu UER-king tu-DEI",
+      "reply": {
+        "en": "No, I'm at home today.",
+        "es": "No, hoy estoy en la casa.",
+        "say": "nou aim at joum tu-DEI"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "can't",
+      "es": "no puedo",
+      "say": "kant"
+    },
+    {
+      "en": "waiting",
+      "es": "esperando",
+      "say": "UEI-ting"
+    },
+    {
+      "en": "for",
+      "es": "para; en waiting for, no se traduce",
+      "say": "for"
+    },
+    {
+      "en": "getting ready",
+      "es": "preparándome",
+      "say": "GUE-ting RE-di"
+    },
+    {
+      "en": "working",
+      "es": "trabajando",
+      "say": "UER-king"
+    },
+    {
+      "en": "today",
+      "es": "hoy",
+      "say": "tu-DEI"
+    }
+  ],
+  "tip": {
+    "id": "ing-now",
+    "title_es": "Lo que pasa ahora lleva -ing",
+    "scene_es": "Te llaman mientras esperas algo.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "waiting"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "waiting",
+        "wait"
+      ]
+    },
+    "text_es": "Lo que pasa ahora: «I'm» y la acción con -ing: «I'm waiting».",
+    "why_es": "«Espero» es «I wait». «Estoy esperando», justo ahora, es «I'm waiting». Para lo que pasa en este momento se usa I'm y la acción termina en -ing."
+  },
+  "hunt": [
+    {
+      "en": "waiting",
+      "es": "esperando",
+      "say": "UEI-ting"
+    },
+    {
+      "en": "ready",
+      "es": "listo, lista",
+      "say": "RE-di"
+    },
+    {
+      "en": "almost ready",
+      "es": "casi listo",
+      "say": "OL-moust RE-di",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "waiting",
+      "options": [
+        "waiting",
+        "getting",
+        "working"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Can you talk now?",
+      "es": "¿Puedes hablar ahora?",
+      "say": "kan iu tok nau",
+      "answer": "p1",
+      "keywords": [
+        "can't",
+        "talk"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What are you waiting for?",
+      "es": "¿Qué estás esperando?",
+      "say": "uat ar iu UEI-ting for",
+      "answer": "p2",
+      "keywords": [
+        "waiting"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is it quiet there now?",
+      "es": "¿Está tranquilo allá ahora?",
+      "say": "is it KUAI-et der nau",
+      "answer": "p3",
+      "keywords": [
+        "now"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-29",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "health-15",
+      "phrase": "p1"
+    }
+  ]
+}
