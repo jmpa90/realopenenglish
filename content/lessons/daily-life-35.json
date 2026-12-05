@@ -1,0 +1,302 @@
+{
+  "format": 2,
+  "id": "daily-life-35",
+  "topic": "daily-life",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En la feria",
+  "goal_es": "Vas a poder pedir un kilo de algo en la feria, preguntar el precio, pedir una bolsa y despedirte hasta la otra semana.",
+  "slots": [
+    {
+      "id": "fruit",
+      "type": "choice",
+      "ask_es": "¿Qué compras en la feria?",
+      "options": [
+        {
+          "en": "apples",
+          "es": "manzanas",
+          "say": "A-pols"
+        },
+        {
+          "en": "bananas",
+          "es": "plátanos",
+          "say": "ba-NA-nas"
+        },
+        {
+          "en": "tomatoes",
+          "es": "tomates",
+          "say": "to-MEI-tous"
+        },
+        {
+          "en": "avocados",
+          "es": "paltas",
+          "say": "a-vo-KA-dous"
+        },
+        {
+          "en": "lemons",
+          "es": "limones",
+          "say": "LE-mons"
+        },
+        {
+          "en": "potatoes",
+          "es": "papas",
+          "say": "po-TEI-tous"
+        },
+        {
+          "en": "onions",
+          "es": "cebollas",
+          "say": "A-nions"
+        },
+        {
+          "en": "oranges",
+          "es": "naranjas",
+          "say": "O-rin-yis"
+        }
+      ]
+    },
+    {
+      "id": "seeyou",
+      "type": "choice",
+      "ask_es": "¿Cuándo vuelves a la feria?",
+      "options": [
+        {
+          "en": "next week",
+          "es": "la otra semana",
+          "say": "nekst uiik"
+        },
+        {
+          "en": "on Saturday",
+          "es": "el sábado",
+          "say": "on SA-ter-dei"
+        },
+        {
+          "en": "on Sunday",
+          "es": "el domingo",
+          "say": "on SAN-dei"
+        },
+        {
+          "en": "on Wednesday",
+          "es": "el miércoles",
+          "say": "on UENS-dei"
+        },
+        {
+          "en": "tomorrow",
+          "es": "mañana",
+          "say": "tu-MA-rou"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "One kilo of {fruit}, please.",
+      "es": "Un kilo de {fruit}, por favor.",
+      "say": "uan KI-lou ov {fruit} pliis"
+    },
+    {
+      "id": "p2",
+      "en": "Sorry, I don't have change.",
+      "es": "Perdón, no tengo sencillo.",
+      "say": "SA-ri ai dount jav cheinch"
+    },
+    {
+      "id": "p3",
+      "en": "How much is a kilo of {fruit}?",
+      "es": "¿A cuánto el kilo de {fruit}?",
+      "say": "jau mach is a KI-lou ov {fruit}",
+      "reply": {
+        "en": "It's two thousand pesos.",
+        "es": "A dos mil pesos.",
+        "say": "its tu ZAU-sand PEI-sous"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "Can I have a bag, please?",
+      "es": "¿Me das una bolsa, por favor?",
+      "say": "kan ai jav a bag pliis",
+      "reply": {
+        "en": "Sure. Here you are.",
+        "es": "Claro. Aquí está.",
+        "say": "shur jir iu ar"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Thank you. See you {seeyou}.",
+      "es": "Gracias. Nos vemos {seeyou}.",
+      "say": "zank iu sii iu {seeyou}"
+    }
+  ],
+  "words": [
+    {
+      "en": "One",
+      "es": "uno, un",
+      "say": "uan"
+    },
+    {
+      "en": "kilo of",
+      "es": "kilo de",
+      "say": "KI-lou ov"
+    },
+    {
+      "en": "change",
+      "es": "sencillo, vuelto",
+      "say": "cheinch"
+    },
+    {
+      "en": "bag",
+      "es": "bolsa",
+      "say": "bag"
+    }
+  ],
+  "tip": {
+    "id": "can-i-have",
+    "title_es": "Para pedir algo, Can I have",
+    "scene_es": "En la feria quieres una bolsa para tus cosas.",
+    "phrases": [
+      "p4"
+    ],
+    "focus": [
+      "Can I have"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«¿Me das…?» se dice «Can I have…?». Va al comienzo de la pregunta.",
+    "why_es": "En inglés no se pide «dame»: se pregunta si uno puede tenerlo. «Can I have a bag, please?» sirve en la feria, en un café y en cualquier tienda."
+  },
+  "listen": {
+    "title_es": "Dos personas en la feria",
+    "lines": [
+      {
+        "who": "a",
+        "en": "How much is a kilo of apples?",
+        "es": "¿A cuánto el kilo de manzanas?",
+        "say": "jau mach is a KI-lou ov A-pols"
+      },
+      {
+        "who": "b",
+        "en": "It's two thousand pesos.",
+        "es": "A dos mil pesos.",
+        "say": "its tu ZAU-sand PEI-sous"
+      },
+      {
+        "who": "a",
+        "en": "One kilo, please. Thank you.",
+        "es": "Un kilo, por favor. Gracias.",
+        "say": "uan KI-lou pliis zank iu"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "two thousand",
+        "es": "dos mil",
+        "say": "tu ZAU-sand"
+      }
+    ],
+    "about_es": [
+      "De comprar fruta en la feria",
+      "De a qué hora almuerzan",
+      "De una película"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "One kilo of",
+      "es": "un kilo de",
+      "say": "uan KI-lou ov"
+    },
+    {
+      "en": "bag",
+      "es": "bolsa",
+      "say": "bag"
+    },
+    {
+      "en": "anything else",
+      "es": "algo más",
+      "say": "E-ni-zing els",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "kilo",
+      "options": [
+        "kilo",
+        "bag",
+        "change"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What can I get you?",
+      "es": "¿Qué te doy?",
+      "say": "uat kan ai guet iu",
+      "answer": "p1",
+      "keywords": [
+        "kilo"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Do you have change?",
+      "es": "¿Tienes sencillo?",
+      "say": "du iu jav cheinch",
+      "answer": "p2",
+      "keywords": [
+        "change"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you come every week?",
+      "es": "¿Vienes todas las semanas?",
+      "say": "du iu kam EV-ri uiik",
+      "answer": "p5",
+      "keywords": [
+        "see"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-33",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-19",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-31",
+      "phrase": "p2"
+    }
+  ]
+}
