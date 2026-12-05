@@ -65,7 +65,7 @@ function audioNote(kind) {
   audioPaint();
 }
 function stopSaying() {
-  sayToken++; audio.now = null;
+  sayToken++; audio.now = null; audioStop();
   cancelSpeech();
   audioPaint();
 }
@@ -83,10 +83,12 @@ function speakPart(p, cb) {
   u.rate = p.rate || 1;
   if (p.lang !== 'es' && !v && voiceList().length) cb.note('es');
   let over = false, began = false;
-  const finish = kind => { if (over) return; over = true; clearTimeout(guard); clearTimeout(dead); if (audio.live === u) audio.live = null; if (kind) cb.fail(kind); else cb.end(); };
+  const words = p.lang !== 'es';   // the words light up as they are said (js/app/audio.js)
+  const finish = kind => { if (over) return; over = true; clearTimeout(guard); clearTimeout(dead); if (audio.live === u) audio.live = null; if (words) karaokeStop(); if (kind) cb.fail(kind); else cb.end(); };
   const guard = setTimeout(finish, 6000 + p.text.length * 200);   // some browsers never report the end
   const dead = setTimeout(() => { if (!began && !over) cb.note('quiet'); }, 4000);
-  u.onstart = () => { began = true; cb.start(); };
+  u.onstart = () => { began = true; cb.start(); if (words) karaokeStart(p.text, { rate: u.rate }); };
+  u.onboundary = e => { if (words && e && (!e.name || e.name === 'word') && e.charIndex >= 0) karaokeAt(p.text, e.charIndex); };
   u.onend = () => { began = true; finish(); };
   u.onerror = e => {
     const why = (e && e.error) || '';
@@ -101,6 +103,7 @@ function speakPart(p, cb) {
 // parts: [{text, lang: 'en' | 'es', rate, pause}] said one after another. key: {text, mode} of the button that asked.
 function say(parts, key) {
   const token = ++sayToken;
+  audioStop();
   cancelSpeech();
   audio.now = key || null;
   audioNote('');
@@ -120,9 +123,9 @@ function say(parts, key) {
   };
   next();
 }
-const playPart = (p, cb) => speakPart(p, cb);
-// Whether this phrase can be heard here at all (else a listening step shows it written).
-const canSay = () => !!synth && voiceList().length > 0;
+// Whether this phrase can be heard here at all (else a listening step shows it written): it has a file
+// (js/app/audio.js, playPart), or the phone has a voice.
+const canSay = text => audioHas(text) || (!!synth && voiceList().length > 0);
 // mode: 'both' (slow, a second and a half, normal: spec 2.5), 'slow', 'normal', 'read' (a Spanish voice reads the respelling: spec 3.4)
 function sayEn(text, mode) {
   const s = user ? user.set : L.doorDefaults(''), key = { text, mode: mode || 'both' };

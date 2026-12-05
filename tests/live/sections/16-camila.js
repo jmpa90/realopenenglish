@@ -39,7 +39,7 @@ module.exports = {
     await page.locator('#screen[data-t=phrase]').waitFor();
     assert.strictEqual(screens, 4, 'screens between the landing and the first English phrase');
     let first = await check('camila first phrase');
-    for (const t of ['I love cats.', 'Me encantan los gatos.', 'Así se lee:', 'La línea azul se lee como si fuera español', 'Toca el botón amarillo para escuchar tu frase.']) has(first, t);
+    for (const t of ['I love cats.', 'Me encantan los gatos.', 'Así suena:', 'La línea azul se lee como si fuera español', 'Toca el botón amarillo para escuchar tu frase.']) has(first, t);
     assert.deepStrictEqual((await stored(page)).vals.pets, { animal: 'cats', pet: 'a female cat', petname: 'Luna' });
     // the sound is checked here, when the first phrase plays
     assert.ok(!(await page.locator('#sndAsk').count()));

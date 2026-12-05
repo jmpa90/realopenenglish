@@ -53,6 +53,8 @@ class Edge(BaseHTTPRequestHandler):
         body = None
         if rel == 'content/index.json':
             body = index_json()
+        elif rel == 'audio/k1/manifest.json':   # no audio files here: the page uses the browser's voice (the walk's stand-in)
+            body = b'{"version": "k1", "formats": [], "idx": []}'
         elif rel == 'preview/design/':   # the deploy job stores the preview's index under this key too
             body = (ROOT / 'preview/design/index.html').read_bytes()
         elif rel in ('index.html', 'privacidad.html', 'terminos.html', '404.html') or rel.startswith(('js/', 'content/', 'intro/', 'assets/', 'preview/')):

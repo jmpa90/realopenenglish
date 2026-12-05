@@ -428,7 +428,7 @@
       const notes = (P.st.jn ? '<p class="small soft" id="jHelp">La «j» de la línea azul es suave: como un soplo, sin raspar.</p>' : '')
         + (P.st.zn ? '<p class="small soft" id="zHelp">La «z» de la línea azul es la lengua entre los dientes, con aire, como una s con la punta de la lengua afuera.</p>' : '');
       return `${head('Escucha y repite', k, of)}
-        <div class="pgrid${words.length ? '' : ' solo'}"><div class="pmain"><div class="card phrase">${esLine(p.es, P.st)}<div class="en">${esc(p.en)}</div><div class="saylab">Así se lee:</div><div class="say">${esc(p.say)}</div>
+        <div class="pgrid${words.length ? '' : ' solo'}"><div class="pmain"><div class="card phrase">${esLine(p.es, P.st)}<div class="en">${esc(p.en)}</div><div class="saylab">Así suena:</div><div class="say">${esc(p.say)}</div>
         ${firstEver ? '<p class="small soft" id="sayHelp">La línea azul se lee como si fuera español. La parte en MAYÚSCULAS suena más fuerte.</p>' : ''}${notes}</div>
         ${noVoice(p.en) && !App.synth ? '<div class="fb soft" id="noSynth">Este navegador no puede leer en voz alta. Lee la línea azul: así suena.</div>' : audioRow(p.en, p.say)}
         <p class="soft" style="margin-top:1rem" id="sayInvite">Ahora dila tú en voz alta, como te salga. Lo importante es atreverse.</p>
@@ -571,9 +571,11 @@
     return `<div class="lcq"><div class="lhead"><button class="btn btn-ghost btn-sm" data-a="back" ${P.i ? '' : 'disabled'} aria-label="Atrás">${App.icon('arrow-left')}</button>
       <div class="lbar" role="progressbar" aria-label="Avance de la clase" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><button class="btn btn-ghost btn-sm" data-a="quit">Salir</button></div></div><div id="screen" data-t="${s.t}">${html}</div>`;
   };
-  // A question, or a phrase to recognise, is said once when its screen arrives.
+  // A question, or a phrase to recognise, is said once when its screen arrives. The next phrase's audio is fetched ahead.
   App.afterRender.push(() => {
-    if (ui.view !== 'lesson' || !P || !P.st.auto) return;
+    if (ui.view !== 'lesson' || !P) return;
+    try { const n = P.screens[P.i + 1], t = !n ? '' : n.t === 'phrase' ? phrase(n.p).en : n.t === 'listen' ? P.items[n.r].en : ''; if (t) App.audioPreload([t]); } catch (e) {}
+    if (!P.st.auto) return;
     const t = P.st.auto; P.st.auto = null; App.sayEn(t, 'normal');
   });
   // Leaving a phrase with its Spanish still hidden counts as understood without it (plan, section 9).

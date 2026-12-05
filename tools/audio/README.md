@@ -1,0 +1,41 @@
+# The lesson audio: rendered once with Kokoro, played as files
+
+The page plays a file for every English sentence that does not contain something the learner typed; a typed name
+keeps the phone's own voice. No audio is in the repository: the files live in the site bucket under
+`audio/<version>/` and are made by `.github/workflows/audio.yml`.
+
+| Step | File | What |
+|---|---|---|
+| which sentences | `sentences.js` | every text under an `en` key of every lesson, in every combination of its choice slots, filled by the page's own `js/logic.js`; the file name is `js/audiokey.js` of the text, the same function the page uses |
+| what is missing | `plan.py plan` | reads `audio/<version>/manifest.json` and the index files from the site: a key that is in an index is rendered. Only the rest is rendered (the cache is the hash of the text) |
+| render | `render.py` | Kokoro at two speeds (0.75 and 1.0), one loudness for all (RMS -20 dBFS, peak under 0.89), 80 ms before and 150 ms after; Opus in WebM, and MP3 for Safari before iOS 17.4; when each word starts, from the model's own durations |
+| publish | `plan.py publish` | one index per lesson (`idx/<lesson>.json`, key to word starts at both speeds) and the manifest; only changed files are uploaded |
+
+The workflow runs when content changes, by hand (`workflow_dispatch`, with "all" to render everything again), and
+every six hours for topics the lesson generator published (it reads them from the site, as the page does; a run
+with nothing to do takes about a minute). Until a topic's run, its sentences use the phone's voice. The jobs pass
+their lists to each other through `audio/<version>/parts/` in the bucket, because the CI role can put objects and
+nothing else.
+
+## Pinned, with licences
+
+`pins.json` holds the model file and the voice file with their SHA-256 (the render refuses any other), the
+voice, the speeds and the encoder settings. Changing any of them needs a new `version` there and in
+`AUDIO_DIR` of `js/app/audio.js`: a new folder in the bucket, never a mix.
+
+| What | Version | Licence |
+|---|---|---|
+| [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), model and the voice `af_heart` | v1.0, ONNX export of kokoro-onnx `model-files-v1.1` (the export that reports phoneme durations) | Apache-2.0 (`LICENSE-Kokoro-82M.txt`, also stored beside the audio as `audio/<version>/LICENSE.txt`) |
+| kokoro-onnx | 0.6.1 | MIT |
+| onnxruntime | 1.32.0 | MIT |
+| numpy | 2.5.5 | BSD-3-Clause |
+| espeak-ng through espeakng-loader 0.2.4 and phonemizer 3.6.0 | | GPL-3.0: build-time tools that turn text into sounds; nothing of them is in the audio or the page |
+| ffmpeg 7.0.2 through imageio-ffmpeg 0.6.0, with libopus and libmp3lame | | GPL/LGPL build-time tool; BSD-2-Clause wrapper |
+
+`requirements.txt` is the whole frozen set.
+
+## By hand
+
+    node tools/audio/sentences.js > all.json
+    python3 tools/audio/plan.py plan --sentences all.json --site https://d1r7cqnu0knji5.cloudfront.net --out work
+    python3 tools/audio/render.py --sentences work/todo.json --out work/out --model-dir model --limit 5
