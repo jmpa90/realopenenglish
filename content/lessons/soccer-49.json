@@ -1,0 +1,291 @@
+{
+  "format": 2,
+  "id": "soccer-49",
+  "topic": "soccer",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuando era joven",
+  "goal_es": "Vas a poder contar qué hacías con el fútbol cuando eras joven, con quién lo veías y cómo lo ves ahora.",
+  "slots": [
+    {
+      "id": "young",
+      "type": "choice",
+      "ask_es": "¿Qué hacías con el fútbol cuando eras joven?",
+      "options": [
+        {
+          "en": "played soccer",
+          "es": "jugaba fútbol",
+          "say": "pleid SA-ker"
+        },
+        {
+          "en": "played a lot",
+          "es": "jugaba mucho",
+          "say": "pleid a lat"
+        },
+        {
+          "en": "watched every game",
+          "es": "veía todos los partidos",
+          "say": "uacht EV-ri gueim"
+        },
+        {
+          "en": "didn't play",
+          "es": "no jugaba",
+          "say": "DI-dent plei"
+        },
+        {
+          "en": "didn't like soccer",
+          "es": "no me gustaba el fútbol",
+          "say": "DI-dent laik SA-ker"
+        }
+      ]
+    },
+    {
+      "id": "oldwho",
+      "type": "choice",
+      "ask_es": "¿Con quién veías fútbol de joven?",
+      "options": [
+        {
+          "en": "with my dad",
+          "es": "con mi papá",
+          "say": "uiz mai dad"
+        },
+        {
+          "en": "with my mom",
+          "es": "con mi mamá",
+          "say": "uiz mai mam"
+        },
+        {
+          "en": "with my grandpa",
+          "es": "con mi abuelo",
+          "say": "uiz mai GRAN-pa"
+        },
+        {
+          "en": "with my brothers",
+          "es": "con mis hermanos",
+          "say": "uiz mai BRA-ders"
+        },
+        {
+          "en": "with my friends",
+          "es": "con mis amigos",
+          "say": "uiz mai frends"
+        },
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "type": "choice",
+      "ask_es": "¿Con quién los ves?",
+      "options": [
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "with my friends",
+          "es": "con mis amigos",
+          "say": "uiz mai frends"
+        },
+        {
+          "en": "with my partner",
+          "es": "con mi pareja",
+          "say": "uiz mai PART-ner"
+        },
+        {
+          "en": "with my kids",
+          "es": "con mis hijos",
+          "say": "uiz mai kids"
+        },
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "When I was young, I {young}.",
+      "es": "Cuando era joven, {young}.",
+      "say": "uen ai uas iang ai {young}"
+    },
+    {
+      "id": "p2",
+      "en": "I watched soccer {oldwho}.",
+      "es": "Veía fútbol {oldwho}.",
+      "say": "ai uacht SA-ker {oldwho}"
+    },
+    {
+      "id": "p3",
+      "en": "Now I watch the games {who}.",
+      "es": "Ahora veo los partidos {who}.",
+      "say": "nau ai uach de gueims {who}"
+    },
+    {
+      "id": "p4",
+      "en": "Did you play soccer when you were young?",
+      "es": "¿Jugabas fútbol cuando eras joven?",
+      "say": "did iu plei SA-ker uen iu uer iang",
+      "reply": {
+        "en": "Yes, every day.",
+        "es": "Sí, todos los días.",
+        "say": "ies EV-ri dei"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "It was different years ago.",
+      "es": "Era distinto hace años.",
+      "say": "it uas DI-frent yirs a-GOU"
+    }
+  ],
+  "words": [
+    {
+      "en": "young",
+      "es": "joven",
+      "say": "iang"
+    },
+    {
+      "en": "were",
+      "es": "eras, éramos (pasado de are)",
+      "say": "uer",
+      "note_es": "When you were young: cuando eras joven."
+    },
+    {
+      "en": "years",
+      "es": "años",
+      "say": "yirs"
+    },
+    {
+      "en": "different",
+      "es": "distinto, distinta",
+      "say": "DI-frent"
+    }
+  ],
+  "tip": {
+    "id": "when-i-was",
+    "title_es": "Cuando era joven: When I was young",
+    "scene_es": "Cuentas cómo era el fútbol en tu vida antes.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "When I was young"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«When I was young» abre la historia. Después va lo que hacías, en pasado.",
+    "why_es": "Con «When I was young» llevas a quien te escucha a otra época: «When I was young, I played soccer». Después puedes volver al presente con «Now»: «Now I watch the games with my family». Antes y ahora: eso ya es una historia."
+  },
+  "hunt": [
+    {
+      "en": "young",
+      "es": "joven",
+      "say": "iang"
+    },
+    {
+      "en": "years ago",
+      "es": "hace años",
+      "say": "yirs a-GOU"
+    },
+    {
+      "en": "a legend",
+      "es": "una leyenda",
+      "say": "a LE-yend",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "Now",
+      "options": [
+        "Now",
+        "When",
+        "years"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "young",
+      "options": [
+        "young",
+        "different",
+        "now"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "And when you were young?",
+      "es": "¿Y cuando eras joven?",
+      "say": "and uen iu uer iang",
+      "answer": "p1",
+      "keywords": [
+        "young"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Who did you watch soccer with?",
+      "es": "¿Con quién veías fútbol?",
+      "say": "ju did iu uach SA-ker uiz",
+      "answer": "p2",
+      "keywords": [
+        "watched"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Was soccer different years ago?",
+      "es": "¿El fútbol era distinto hace años?",
+      "say": "uas SA-ker DI-frent yirs a-GOU",
+      "answer": "p5",
+      "keywords": [
+        "different"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-37",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-1",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-13",
+      "phrase": "p2"
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "format": 2,
+  "id": "soccer-51",
+  "topic": "soccer",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia con el fútbol",
+  "goal_es": "Vas a poder contar tu historia con el fútbol: tu primer equipo, tu primer partido y lo que el fútbol es para ti hoy.",
+  "slots": [
+    {
+      "id": "team",
+      "name_of": "team",
+      "type": "choice",
+      "ask_es": "¿Cuál es tu equipo favorito?",
+      "other": true,
+      "options": [
+        {
+          "en": "Colo-Colo",
+          "es": "Colo-Colo",
+          "say": "ko-lo-KO-lo"
+        },
+        {
+          "en": "Universidad de Chile",
+          "es": "Universidad de Chile",
+          "say": "u-ni-ver-si-DAD de CHI-li"
+        },
+        {
+          "en": "Chile",
+          "es": "Chile",
+          "say": "CHI-li"
+        },
+        {
+          "en": "Real Madrid",
+          "es": "Real Madrid",
+          "say": "rei-AL ma-DRID"
+        },
+        {
+          "en": "Barcelona",
+          "es": "Barcelona",
+          "say": "bar-se-LOU-na"
+        },
+        {
+          "en": "Manchester City",
+          "es": "Manchester City",
+          "say": "MAN-ches-ter SI-ti"
+        },
+        {
+          "en": "Liverpool",
+          "es": "Liverpool",
+          "say": "LI-ver-pul"
+        },
+        {
+          "en": "Inter Miami",
+          "es": "Inter Miami",
+          "say": "IN-ter mai-A-mi"
+        }
+      ]
+    },
+    {
+      "id": "firstgame",
+      "type": "choice",
+      "ask_es": "¿Cómo viste tu primer partido?",
+      "options": [
+        {
+          "en": "on TV",
+          "es": "en la tele",
+          "say": "on ti-VII"
+        },
+        {
+          "en": "at the stadium",
+          "es": "en el estadio",
+          "say": "at de STEI-di-am"
+        },
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "with my friends",
+          "es": "con mis amigos",
+          "say": "uiz mai frends"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "My first team was {team}.",
+      "es": "Mi primer equipo fue {team}.",
+      "say": "mai ferst tiim uas {team}"
+    },
+    {
+      "id": "p2",
+      "en": "I saw my first game {firstgame}.",
+      "es": "Vi mi primer partido {firstgame}.",
+      "say": "ai so mai ferst gueim {firstgame}"
+    },
+    {
+      "id": "p3",
+      "en": "Now I love it more than before.",
+      "es": "Ahora me gusta más que antes.",
+      "say": "nau ai lav it mor dan bi-FOR"
+    },
+    {
+      "id": "p4",
+      "en": "And you? When was your first game?",
+      "es": "¿Y tú? ¿Cuándo fue tu primer partido?",
+      "say": "and iu uen uas ior ferst gueim",
+      "reply": {
+        "en": "Years ago, with my dad.",
+        "es": "Hace años, con mi papá.",
+        "say": "yirs a-GOU uiz mai dad"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "It's part of my life.",
+      "es": "Es parte de mi vida.",
+      "say": "its part ov mai laif"
+    }
+  ],
+  "words": [
+    {
+      "en": "than",
+      "es": "que (para comparar)",
+      "say": "dan",
+      "note_es": "More than before: más que antes."
+    },
+    {
+      "en": "before",
+      "es": "antes",
+      "say": "bi-FOR"
+    },
+    {
+      "en": "part of",
+      "es": "parte de",
+      "say": "part ov"
+    },
+    {
+      "en": "life",
+      "es": "vida",
+      "say": "laif"
+    }
+  ],
+  "tip": {
+    "id": "now-i",
+    "title_es": "Antes y ahora: Now",
+    "scene_es": "Cuentas qué es el fútbol para ti hoy.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "Now"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Now» al comienzo trae la historia al presente: ahora.",
+    "why_es": "Una historia corta tiene un antes y un ahora. Antes, en pasado: «My first team was Colo-Colo». Ahora, con «Now» y el presente: «Now I love it more than before»."
+  },
+  "hunt": [
+    {
+      "en": "first",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "before",
+      "es": "antes",
+      "say": "bi-FOR"
+    },
+    {
+      "en": "a great story",
+      "es": "una gran historia",
+      "say": "a greit STO-ri",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "than",
+      "options": [
+        "than",
+        "before",
+        "part"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What was your first team?",
+      "es": "¿Cuál fue tu primer equipo?",
+      "say": "uat uas ior ferst tiim",
+      "answer": "p1",
+      "keywords": [
+        "first",
+        "team"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Where did you see your first game?",
+      "es": "¿Dónde viste tu primer partido?",
+      "say": "uer did iu sii ior ferst gueim",
+      "answer": "p2",
+      "keywords": [
+        "saw",
+        "first"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What is soccer for you?",
+      "es": "¿Qué es el fútbol para ti?",
+      "say": "uat is SA-ker for iu",
+      "answer": "p5",
+      "keywords": [
+        "part",
+        "life"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-49",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-49",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "soccer-13",
+      "phrase": "p1"
+    }
+  ],
+  "listen": {
+    "title_es": "Dos hinchas recuerdan",
+    "gloss": [
+      {
+        "en": "dad",
+        "es": "papá",
+        "say": "dad"
+      },
+      {
+        "en": "grandpa",
+        "es": "abuelo",
+        "say": "GRAN-pa"
+      }
+    ],
+    "lines": [
+      {
+        "who": "a",
+        "en": "When was your first game?",
+        "es": "¿Cuándo fue tu primer partido?",
+        "say": "uen uas ior ferst gueim"
+      },
+      {
+        "who": "b",
+        "en": "Years ago. I was young.",
+        "es": "Hace años. Era joven.",
+        "say": "yirs a-GOU ai uas iang"
+      },
+      {
+        "who": "a",
+        "en": "Did you go with your dad?",
+        "es": "¿Fuiste con tu papá?",
+        "say": "did iu gou uiz ior dad"
+      },
+      {
+        "who": "b",
+        "en": "With my grandpa.",
+        "es": "Con mi abuelo.",
+        "say": "uiz mai GRAN-pa"
+      }
+    ],
+    "about_es": [
+      "De su primer partido",
+      "De su primer trabajo",
+      "De un viaje"
+    ]
+  }
+}
