@@ -1,0 +1,329 @@
+{
+  "format": 2,
+  "id": "formula1-25",
+  "topic": "formula1",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Un día de carrera",
+  "goal_es": "Vas a poder contar en orden qué haces el día de la carrera: qué haces primero, con quién la ves y qué haces después.",
+  "slots": [
+    {
+      "id": "rday",
+      "type": "choice",
+      "ask_es": "¿Qué haces el día de la carrera?",
+      "options": [
+        {
+          "en": "wear my T-shirt",
+          "es": "me pongo la polera de mi equipo",
+          "say": "uer mai TII-shert"
+        },
+        {
+          "en": "make coffee",
+          "es": "hago café",
+          "say": "meik KO-fi"
+        },
+        {
+          "en": "stay home",
+          "es": "me quedo en la casa",
+          "say": "stei joum"
+        },
+        {
+          "en": "call my friends",
+          "es": "llamo a mis amigos",
+          "say": "kol mai frends"
+        },
+        {
+          "en": "wear my cap",
+          "es": "me pongo el jockey de mi equipo",
+          "say": "uer mai kap"
+        }
+      ]
+    },
+    {
+      "id": "before",
+      "type": "choice",
+      "ask_es": "¿Qué haces antes de la carrera?",
+      "options": [
+        {
+          "en": "have breakfast",
+          "es": "tomo desayuno",
+          "say": "jav BREK-fast"
+        },
+        {
+          "en": "read the news",
+          "es": "leo las noticias",
+          "say": "riid de nus"
+        },
+        {
+          "en": "check my phone",
+          "es": "reviso el celular",
+          "say": "chek mai foun"
+        },
+        {
+          "en": "take a shower",
+          "es": "me ducho",
+          "say": "teik a SHAU-er"
+        },
+        {
+          "en": "cook",
+          "es": "cocino",
+          "say": "kuk"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "type": "choice",
+      "ask_es": "¿Con quién las ves?",
+      "options": [
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "with my friends",
+          "es": "con mis amigos",
+          "say": "uiz mai frends"
+        },
+        {
+          "en": "with my partner",
+          "es": "con mi pareja",
+          "say": "uiz mai PART-ner"
+        },
+        {
+          "en": "with my kids",
+          "es": "con mis hijos",
+          "say": "uiz mai kids"
+        },
+        {
+          "en": "with my grandkids",
+          "es": "con mis nietos",
+          "say": "uiz mai GRAND-kids"
+        },
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "type": "choice",
+      "ask_es": "¿Qué haces después de la carrera?",
+      "options": [
+        {
+          "en": "have lunch",
+          "es": "almuerzo",
+          "say": "jav lanch"
+        },
+        {
+          "en": "take a nap",
+          "es": "duermo siesta",
+          "say": "teik a nap"
+        },
+        {
+          "en": "talk about it",
+          "es": "hablo de la carrera",
+          "say": "tok a-BAUT it"
+        },
+        {
+          "en": "go out",
+          "es": "salgo",
+          "say": "gou aut"
+        },
+        {
+          "en": "watch the highlights",
+          "es": "veo el resumen",
+          "say": "uach de JAI-laits"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "On race day, I {rday}.",
+      "es": "El día de la carrera, {rday}.",
+      "say": "on reis dei ai {rday}"
+    },
+    {
+      "id": "p2",
+      "en": "First, I {before}.",
+      "es": "Primero, {before}.",
+      "say": "ferst ai {before}"
+    },
+    {
+      "id": "p3",
+      "en": "Then I watch the race {who}.",
+      "es": "Después veo la carrera {who}.",
+      "say": "den ai uach de reis {who}"
+    },
+    {
+      "id": "p4",
+      "en": "What do you eat before the race?",
+      "es": "¿Qué comes antes de la carrera?",
+      "say": "uat du iu iit bi-FOR de reis",
+      "reply": {
+        "en": "Toast with avocado.",
+        "es": "Pan con palta.",
+        "say": "toust uiz a-vo-KA-dou"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "After the race, I {after}.",
+      "es": "Después de la carrera, {after}.",
+      "say": "AF-ter de reis ai {after}"
+    }
+  ],
+  "words": [
+    {
+      "en": "First",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "Then",
+      "es": "después, luego",
+      "say": "den"
+    },
+    {
+      "en": "eat",
+      "es": "comer",
+      "say": "iit"
+    },
+    {
+      "en": "before",
+      "es": "antes de",
+      "say": "bi-FOR"
+    }
+  ],
+  "tip": {
+    "id": "first-then",
+    "title_es": "Primero First, después Then",
+    "scene_es": "Cuentas cómo es tu día de carrera.",
+    "phrases": [
+      "p2",
+      "p3"
+    ],
+    "focus": [
+      "First"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "First",
+        "Then"
+      ]
+    },
+    "text_es": "Lo primero empieza con «First». Lo que viene después, con «Then».",
+    "why_es": "Para contar un día en orden: «First, I have breakfast. Then I watch the race». Al final puedes agregar «After the race, I have lunch». Así quien te escucha sigue el orden sin perderse."
+  },
+  "hunt": [
+    {
+      "en": "First",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "Then",
+      "es": "después",
+      "say": "den"
+    },
+    {
+      "en": "race day",
+      "es": "día de carrera",
+      "say": "reis dei",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "First",
+      "options": [
+        "First",
+        "Then",
+        "After"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "Then",
+      "options": [
+        "Then",
+        "First",
+        "eat"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you do on race day?",
+      "es": "¿Qué haces el día de la carrera?",
+      "say": "uat du iu du on reis dei",
+      "answer": "p1",
+      "keywords": [
+        "race",
+        "day"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do first?",
+      "es": "¿Qué haces primero?",
+      "say": "uat du iu du ferst",
+      "answer": "p2",
+      "keywords": [
+        "first"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who do you watch the race with?",
+      "es": "¿Con quién ves la carrera?",
+      "say": "ju du iu uach de reis uiz",
+      "answer": "p3",
+      "keywords": [
+        "then",
+        "watch"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-17",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "formula1-21",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "formula1-1",
+      "phrase": "p1"
+    }
+  ]
+}

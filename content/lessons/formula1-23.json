@@ -1,0 +1,302 @@
+{
+  "format": 2,
+  "id": "formula1-23",
+  "topic": "formula1",
+  "lesson": 23,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Así vive las carreras",
+  "goal_es": "Vas a poder contar dónde vive la persona con quien hablas de las carreras, qué hace después de una carrera y qué no ve.",
+  "slots": [
+    {
+      "id": "buddy",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas de las carreras?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 15
+    },
+    {
+      "id": "blives",
+      "type": "choice",
+      "ask_es": "¿Dónde vive esa persona?",
+      "options": [
+        {
+          "en": "near me",
+          "es": "cerca de mí",
+          "say": "nir mi"
+        },
+        {
+          "en": "with me",
+          "es": "conmigo",
+          "say": "uiz mi"
+        },
+        {
+          "en": "in my city",
+          "es": "en mi ciudad",
+          "say": "in mai SI-ti"
+        },
+        {
+          "en": "far away",
+          "es": "lejos",
+          "say": "far a-UEI"
+        },
+        {
+          "en": "in another country",
+          "es": "en otro país",
+          "say": "in a-NA-der KAN-tri"
+        }
+      ]
+    },
+    {
+      "id": "btalk",
+      "type": "choice",
+      "ask_es": "Después de una carrera, ¿cómo habla esa persona?",
+      "options": [
+        {
+          "en": "a lot",
+          "es": "mucho",
+          "say": "a lat"
+        },
+        {
+          "en": "all day",
+          "es": "todo el día",
+          "say": "ol dei"
+        },
+        {
+          "en": "with me",
+          "es": "conmigo",
+          "say": "uiz mi"
+        },
+        {
+          "en": "on the phone",
+          "es": "por teléfono",
+          "say": "on de foun"
+        },
+        {
+          "en": "very little",
+          "es": "muy poco",
+          "say": "VE-ri LI-tol"
+        }
+      ]
+    },
+    {
+      "id": "bskip",
+      "type": "choice",
+      "ask_es": "¿Qué es lo que esa persona no ve?",
+      "options": [
+        {
+          "en": "free practice",
+          "es": "las prácticas libres",
+          "say": "fri PRAK-tis"
+        },
+        {
+          "en": "qualifying",
+          "es": "la clasificación",
+          "say": "KUA-li-fai-ing"
+        },
+        {
+          "en": "the sprint",
+          "es": "el sprint",
+          "say": "de sprint"
+        },
+        {
+          "en": "the interviews",
+          "es": "las entrevistas",
+          "say": "de IN-ter-vius"
+        },
+        {
+          "en": "the podium",
+          "es": "el podio",
+          "say": "de POU-di-am"
+        },
+        {
+          "en": "every race",
+          "es": "todas las carreras",
+          "say": "EV-ri reis"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{buddy} lives {blives}.",
+      "es": "{buddy} vive {blives}.",
+      "say": "{buddy} livs {blives}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} talks {btalk} after the race.",
+      "es": "Después de la carrera, habla {btalk}.",
+      "say": "{he} toks {btalk} AF-ter de reis"
+    },
+    {
+      "id": "p3",
+      "en": "{he} doesn't watch {bskip}.",
+      "es": "No ve {bskip}.",
+      "say": "{he} DA-sent uach {bskip}"
+    },
+    {
+      "id": "p4",
+      "en": "Who do you watch the races with?",
+      "es": "¿Con quién ves las carreras?",
+      "say": "ju du iu uach de REI-sis uiz",
+      "reply": {
+        "en": "With my brother.",
+        "es": "Con mi hermano.",
+        "say": "uiz mai BRA-der"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "We don't always agree.",
+      "es": "No siempre estamos de acuerdo.",
+      "say": "ui dount OL-ueis a-GRII"
+    }
+  ],
+  "words": [
+    {
+      "en": "lives",
+      "es": "vive",
+      "say": "livs"
+    },
+    {
+      "en": "after",
+      "es": "después de",
+      "say": "AF-ter"
+    },
+    {
+      "en": "talks",
+      "es": "habla",
+      "say": "toks"
+    },
+    {
+      "en": "Who",
+      "es": "quién",
+      "say": "ju"
+    },
+    {
+      "en": "agree",
+      "es": "estar de acuerdo",
+      "say": "a-GRII"
+    }
+  ],
+  "tip": {
+    "id": "doesnt",
+    "title_es": "Otra persona: doesn't",
+    "scene_es": "Cuentas qué es lo que esa persona no ve.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "doesn't"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "doesn't",
+        "don't"
+      ]
+    },
+    "text_es": "Yo: «I don't watch». Otra persona: «doesn't watch», y «watch» queda sin s.",
+    "why_es": "Para decir que otra persona no hace algo se usa «doesn't»: «She doesn't watch the sprint». La s ya va en «doesn't», por eso «watch» queda sin s. Para ti y para nosotros sigue siendo «don't»: «We don't always agree»."
+  },
+  "hunt": [
+    {
+      "en": "lives",
+      "es": "vive",
+      "say": "livs"
+    },
+    {
+      "en": "after the race",
+      "es": "después de la carrera",
+      "say": "AF-ter de reis"
+    },
+    {
+      "en": "what a race",
+      "es": "¡qué carrera!",
+      "say": "uat a reis",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "doesn't",
+      "options": [
+        "doesn't",
+        "don't",
+        "lives"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where does {buddy} live?",
+      "es": "¿Dónde vive {buddy}?",
+      "say": "uer das {buddy} liv",
+      "answer": "p1",
+      "keywords": [
+        "lives"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Does {buddy} talk after the race?",
+      "es": "¿{buddy} habla después de la carrera?",
+      "say": "das {buddy} tok AF-ter de reis",
+      "answer": "p2",
+      "keywords": [
+        "talks"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What doesn't {buddy} watch?",
+      "es": "¿Qué no ve {buddy}?",
+      "say": "uat DA-sent {buddy} uach",
+      "answer": "p3",
+      "keywords": [
+        "doesn't",
+        "watch"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-21",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "formula1-5",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "formula1-9",
+      "phrase": "p1"
+    }
+  ]
+}

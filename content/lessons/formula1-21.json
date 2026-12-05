@@ -1,0 +1,287 @@
+{
+  "format": 2,
+  "id": "formula1-21",
+  "topic": "formula1",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que sabe y lo que le gusta",
+  "goal_es": "Vas a poder contar cuánto sabe de Fórmula 1 la persona con quien hablas de las carreras, dónde las ve y qué no le gusta.",
+  "slots": [
+    {
+      "id": "buddy",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas de las carreras?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 15
+    },
+    {
+      "id": "bknow",
+      "type": "choice",
+      "ask_es": "¿Cuánto sabe esa persona de Fórmula 1?",
+      "options": [
+        {
+          "en": "a lot",
+          "es": "mucho",
+          "say": "a lat"
+        },
+        {
+          "en": "a little",
+          "es": "un poco",
+          "say": "a LI-tol"
+        }
+      ]
+    },
+    {
+      "id": "bwhere",
+      "type": "choice",
+      "ask_es": "¿Dónde ve las carreras esa persona?",
+      "options": [
+        {
+          "en": "at home",
+          "es": "en su casa",
+          "say": "at joum"
+        },
+        {
+          "en": "with me",
+          "es": "conmigo",
+          "say": "uiz mi"
+        },
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        },
+        {
+          "en": "at a bar",
+          "es": "en un bar",
+          "say": "at a bar"
+        },
+        {
+          "en": "on TV",
+          "es": "en la tele",
+          "say": "on ti-VII"
+        }
+      ]
+    },
+    {
+      "id": "bdis",
+      "type": "choice",
+      "ask_es": "¿Qué no le gusta de las carreras?",
+      "options": [
+        {
+          "en": "the safety car",
+          "es": "el safety car",
+          "say": "de SEIF-ti kar"
+        },
+        {
+          "en": "the rain",
+          "es": "la lluvia",
+          "say": "de rein"
+        },
+        {
+          "en": "to lose",
+          "es": "perder",
+          "say": "tu lus"
+        },
+        {
+          "en": "to wait",
+          "es": "esperar",
+          "say": "tu ueit"
+        },
+        {
+          "en": "the strategy",
+          "es": "la estrategia",
+          "say": "de STRA-te-yi"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{buddy} knows {bknow} about Formula 1.",
+      "es": "{buddy} sabe {bknow} de Fórmula 1.",
+      "say": "{buddy} nous {bknow} a-BAUT FOR-miu-la uan"
+    },
+    {
+      "id": "p2",
+      "en": "{he} watches the races {bwhere}.",
+      "es": "Ve las carreras {bwhere}.",
+      "say": "{he} UA-chis de REI-sis {bwhere}"
+    },
+    {
+      "id": "p3",
+      "en": "{he} doesn't like {bdis}.",
+      "es": "No le gusta {bdis}.",
+      "say": "{he} DA-sent laik {bdis}"
+    },
+    {
+      "id": "p4",
+      "en": "Do you have a favorite team?",
+      "es": "¿Tienes un equipo favorito?",
+      "say": "du iu jav a FEI-vrit tiim",
+      "reply": {
+        "en": "Yes, I do.",
+        "es": "Sí, tengo.",
+        "say": "ies ai du"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "We love the races.",
+      "es": "Nos encantan las carreras.",
+      "say": "ui lav de REI-sis"
+    }
+  ],
+  "words": [
+    {
+      "en": "knows",
+      "es": "sabe",
+      "say": "nous"
+    },
+    {
+      "en": "He",
+      "es": "él",
+      "say": "ji",
+      "note_es": "La página pone He (él) o She (ella), según lo que contestaste."
+    },
+    {
+      "en": "watches",
+      "es": "ve",
+      "say": "UA-chis"
+    },
+    {
+      "en": "doesn't like",
+      "es": "no le gusta",
+      "say": "DA-sent laik"
+    },
+    {
+      "en": "Do you have",
+      "es": "tienes",
+      "say": "du iu jav"
+    },
+    {
+      "en": "love",
+      "es": "encantar",
+      "say": "lav"
+    }
+  ],
+  "tip": {
+    "id": "third-s",
+    "title_es": "Cuando hablas de otra persona, una s",
+    "scene_es": "Cuentas dónde ve las carreras esa persona.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "watches"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "watches",
+        "watch"
+      ]
+    },
+    "text_es": "Yo: «I watch». Otra persona: «watches», con «es» al final.",
+    "why_es": "Cuando hablas de otra persona, la acción lleva una s al final: «I know», pero «knows». Si la palabra termina en ch, se agrega es: «watches». Así se sabe que no hablas de ti."
+  },
+  "hunt": [
+    {
+      "en": "knows",
+      "es": "sabe",
+      "say": "nous"
+    },
+    {
+      "en": "watches",
+      "es": "ve",
+      "say": "UA-chis"
+    },
+    {
+      "en": "safety car",
+      "es": "el safety car",
+      "say": "SEIF-ti kar",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "watches",
+      "options": [
+        "watches",
+        "knows",
+        "like"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Does {buddy} know about Formula 1?",
+      "es": "¿{buddy} sabe de Fórmula 1?",
+      "say": "das {buddy} nou a-BAUT FOR-miu-la uan",
+      "answer": "p1",
+      "keywords": [
+        "knows"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Where does {buddy} watch the races?",
+      "es": "¿Dónde ve las carreras {buddy}?",
+      "say": "uer das {buddy} uach de REI-sis",
+      "answer": "p2",
+      "keywords": [
+        "watches"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What doesn't {buddy} like?",
+      "es": "¿Qué no le gusta a {buddy}?",
+      "say": "uat DA-sent {buddy} laik",
+      "answer": "p3",
+      "keywords": [
+        "doesn't"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "formula1-5",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "formula1-17",
+      "phrase": "p1"
+    }
+  ]
+}

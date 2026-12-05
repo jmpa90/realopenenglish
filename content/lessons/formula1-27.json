@@ -1,0 +1,306 @@
+{
+  "format": 2,
+  "id": "formula1-27",
+  "topic": "formula1",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi semana de Fórmula 1",
+  "goal_es": "Vas a poder contar cada cuánto lees noticias de la Fórmula 1, qué haces los sábados, dónde ves la carrera y a qué hora te levantas.",
+  "slots": [
+    {
+      "id": "newsfreq",
+      "type": "choice",
+      "ask_es": "¿Cada cuánto lees noticias de la Fórmula 1?",
+      "options": [
+        {
+          "en": "every day",
+          "es": "todos los días",
+          "say": "EV-ri dei"
+        },
+        {
+          "en": "once a week",
+          "es": "una vez a la semana",
+          "say": "uans a uiik"
+        },
+        {
+          "en": "twice a week",
+          "es": "dos veces a la semana",
+          "say": "tuais a uiik"
+        },
+        {
+          "en": "on weekends",
+          "es": "los fines de semana",
+          "say": "on UIIK-ends"
+        },
+        {
+          "en": "almost never",
+          "es": "casi nunca",
+          "say": "OL-moust NE-ver"
+        }
+      ]
+    },
+    {
+      "id": "sat",
+      "type": "choice",
+      "ask_es": "¿Qué haces los sábados de carrera?",
+      "options": [
+        {
+          "en": "watch qualifying",
+          "es": "veo la clasificación",
+          "say": "uach KUA-li-fai-ing"
+        },
+        {
+          "en": "watch the sprint",
+          "es": "veo el sprint",
+          "say": "uach de sprint"
+        },
+        {
+          "en": "work",
+          "es": "trabajo",
+          "say": "uerk"
+        },
+        {
+          "en": "rest",
+          "es": "descanso",
+          "say": "rest"
+        },
+        {
+          "en": "go out",
+          "es": "salgo",
+          "say": "gou aut"
+        }
+      ]
+    },
+    {
+      "id": "spot",
+      "type": "choice",
+      "ask_es": "¿Dónde ves la carrera normalmente?",
+      "options": [
+        {
+          "en": "at home",
+          "es": "en casa",
+          "say": "at joum"
+        },
+        {
+          "en": "on my phone",
+          "es": "en el celular",
+          "say": "on mai foun"
+        },
+        {
+          "en": "on my computer",
+          "es": "en el computador",
+          "say": "on mai kom-PIU-ter"
+        },
+        {
+          "en": "at a bar",
+          "es": "en un bar",
+          "say": "at a bar"
+        },
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        }
+      ]
+    },
+    {
+      "id": "gearly",
+      "type": "choice",
+      "ask_es": "¿A qué hora te levantas los días de carrera?",
+      "options": [
+        {
+          "en": "early",
+          "es": "temprano",
+          "say": "ER-li"
+        },
+        {
+          "en": "very early",
+          "es": "muy temprano",
+          "say": "VE-ri ER-li"
+        },
+        {
+          "en": "late",
+          "es": "tarde",
+          "say": "leit"
+        },
+        {
+          "en": "as usual",
+          "es": "como siempre",
+          "say": "as IU-yu-al"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I read Formula 1 news {newsfreq}.",
+      "es": "Leo noticias de la Fórmula 1 {newsfreq}.",
+      "say": "ai riid FOR-miu-la uan nus {newsfreq}"
+    },
+    {
+      "id": "p2",
+      "en": "On Saturdays, I usually {sat}.",
+      "es": "Los sábados, normalmente {sat}.",
+      "say": "on SA-ter-deis ai IU-yu-a-li {sat}"
+    },
+    {
+      "id": "p3",
+      "en": "How often do you watch the races?",
+      "es": "¿Cada cuánto ves las carreras?",
+      "say": "jau O-fen du iu uach de REI-sis",
+      "reply": {
+        "en": "Almost every race.",
+        "es": "Casi todas las carreras.",
+        "say": "OL-moust EV-ri reis"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "I usually watch the race {spot}.",
+      "es": "Normalmente veo la carrera {spot}.",
+      "say": "ai IU-yu-a-li uach de reis {spot}"
+    },
+    {
+      "id": "p5",
+      "en": "On race day, I get up {gearly}.",
+      "es": "El día de la carrera, me levanto {gearly}.",
+      "say": "on reis dei ai guet ap {gearly}"
+    }
+  ],
+  "words": [
+    {
+      "en": "I read",
+      "es": "leo",
+      "say": "ai riid"
+    },
+    {
+      "en": "news",
+      "es": "noticias",
+      "say": "nus"
+    },
+    {
+      "en": "How often",
+      "es": "cada cuánto",
+      "say": "jau O-fen"
+    },
+    {
+      "en": "I get up",
+      "es": "me levanto",
+      "say": "ai guet ap"
+    }
+  ],
+  "tip": {
+    "id": "usually",
+    "title_es": "Usually va antes de la acción",
+    "scene_es": "Cuentas dónde ves la carrera casi siempre.",
+    "phrases": [
+      "p4"
+    ],
+    "focus": [
+      "usually"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Usually» va entre «I» y la acción: «I usually watch».",
+    "why_es": "En español puedes decir «normalmente» al principio o al final. En inglés «usually» va casi siempre en medio: «I usually watch the race at home». Lo mismo pasa con «always», «sometimes» y «never»."
+  },
+  "hunt": [
+    {
+      "en": "How often",
+      "es": "cada cuánto",
+      "say": "jau O-fen"
+    },
+    {
+      "en": "news",
+      "es": "noticias",
+      "say": "nus"
+    },
+    {
+      "en": "race weekend",
+      "es": "fin de semana de carrera",
+      "say": "reis UIIK-end",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "usually",
+      "options": [
+        "usually",
+        "often",
+        "news"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How often do you read the news?",
+      "es": "¿Cada cuánto lees las noticias?",
+      "say": "jau O-fen du iu riid de nus",
+      "answer": "p1",
+      "keywords": [
+        "news"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do on Saturdays?",
+      "es": "¿Qué haces los sábados?",
+      "say": "uat du iu du on SA-ter-deis",
+      "answer": "p2",
+      "keywords": [
+        "saturdays"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where do you usually watch the race?",
+      "es": "¿Dónde ves la carrera normalmente?",
+      "say": "uer du iu IU-yu-a-li uach de reis",
+      "answer": "p4",
+      "keywords": [
+        "usually"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-25",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "formula1-7",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "formula1-19",
+      "phrase": "p1"
+    }
+  ]
+}

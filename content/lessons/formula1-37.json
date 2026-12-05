@@ -1,0 +1,323 @@
+{
+  "format": 2,
+  "id": "formula1-37",
+  "topic": "formula1",
+  "lesson": 37,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La última carrera, en orden",
+  "goal_es": "Vas a poder contar con quién viste la última carrera, qué hiciste antes y después, y hace cuánto fue.",
+  "slots": [
+    {
+      "id": "who",
+      "type": "choice",
+      "ask_es": "¿Con quién las ves?",
+      "options": [
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "with my friends",
+          "es": "con mis amigos",
+          "say": "uiz mai frends"
+        },
+        {
+          "en": "with my partner",
+          "es": "con mi pareja",
+          "say": "uiz mai PART-ner"
+        },
+        {
+          "en": "with my kids",
+          "es": "con mis hijos",
+          "say": "uiz mai kids"
+        },
+        {
+          "en": "with my grandkids",
+          "es": "con mis nietos",
+          "say": "uiz mai GRAND-kids"
+        },
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        }
+      ]
+    },
+    {
+      "id": "pre",
+      "type": "choice",
+      "ask_es": "¿Qué hiciste antes de la carrera?",
+      "options": [
+        {
+          "en": "had breakfast",
+          "es": "tomé desayuno",
+          "say": "jad BREK-fast"
+        },
+        {
+          "en": "had a coffee",
+          "es": "me tomé un café",
+          "say": "jad a KO-fi"
+        },
+        {
+          "en": "went out",
+          "es": "salí",
+          "say": "uent aut"
+        },
+        {
+          "en": "took a shower",
+          "es": "me duché",
+          "say": "tuk a SHAU-er"
+        },
+        {
+          "en": "read the news",
+          "es": "leí las noticias",
+          "say": "red de nus"
+        }
+      ]
+    },
+    {
+      "id": "afterr",
+      "type": "choice",
+      "ask_es": "¿Y qué hiciste después?",
+      "options": [
+        {
+          "en": "had lunch",
+          "es": "almorcé",
+          "say": "jad lanch"
+        },
+        {
+          "en": "took a nap",
+          "es": "dormí siesta",
+          "say": "tuk a nap"
+        },
+        {
+          "en": "went to bed",
+          "es": "me fui a acostar",
+          "say": "uent tu bed"
+        },
+        {
+          "en": "went out",
+          "es": "salí",
+          "say": "uent aut"
+        },
+        {
+          "en": "talked about it",
+          "es": "hablé de la carrera",
+          "say": "tokt a-BAUT it"
+        }
+      ]
+    },
+    {
+      "id": "agowhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo fue esa carrera?",
+      "options": [
+        {
+          "en": "two days",
+          "es": "dos días",
+          "say": "tu deis"
+        },
+        {
+          "en": "a week",
+          "es": "una semana",
+          "say": "a uiik"
+        },
+        {
+          "en": "two weeks",
+          "es": "dos semanas",
+          "say": "tu uiiks"
+        },
+        {
+          "en": "a month",
+          "es": "un mes",
+          "say": "a manz"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I saw the last race {who}.",
+      "es": "Vi la última carrera {who}.",
+      "say": "ai so de last reis {who}"
+    },
+    {
+      "id": "p2",
+      "en": "First, I {pre}.",
+      "es": "Primero, {pre}.",
+      "say": "ferst ai {pre}"
+    },
+    {
+      "id": "p3",
+      "en": "After that, I {afterr}.",
+      "es": "Después de eso, {afterr}.",
+      "say": "AF-ter dat ai {afterr}"
+    },
+    {
+      "id": "p4",
+      "en": "Did you see the start?",
+      "es": "¿Viste la largada?",
+      "say": "did iu sii de start",
+      "reply": {
+        "en": "No. I got up late.",
+        "es": "No. Me levanté tarde.",
+        "say": "nou ai gat ap leit"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "It was {agowhen} ago.",
+      "es": "Fue hace {agowhen}.",
+      "say": "it uas {agowhen} a-GOU"
+    }
+  ],
+  "words": [
+    {
+      "en": "saw",
+      "es": "vi",
+      "say": "so",
+      "note_es": "See es ver; saw es vi. No lleva ed."
+    },
+    {
+      "en": "After that",
+      "es": "después de eso",
+      "say": "AF-ter dat"
+    },
+    {
+      "en": "the start",
+      "es": "la largada",
+      "say": "de start"
+    },
+    {
+      "en": "ago",
+      "es": "hace (tiempo)",
+      "say": "a-GOU",
+      "note_es": "Va al final: two days ago, hace dos días."
+    }
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Algunas acciones cambian en el pasado",
+    "scene_es": "Cuentas con quién viste la última carrera.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "saw"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "saw",
+        "see"
+      ]
+    },
+    "text_es": "«See» es ver. En el pasado no lleva «ed»: cambia a «saw», vi.",
+    "why_es": "Muchas acciones forman el pasado con ed: watch, watched. Otras cambian entera: see es saw, go es went, have es had, take es took. Son pocas y se aprenden de a una, en tus propias frases."
+  },
+  "hunt": [
+    {
+      "en": "saw",
+      "es": "vi",
+      "say": "so"
+    },
+    {
+      "en": "ago",
+      "es": "hace (tiempo)",
+      "say": "a-GOU"
+    },
+    {
+      "en": "what a start",
+      "es": "¡qué largada!",
+      "say": "uat a start",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "that",
+      "options": [
+        "that",
+        "ago",
+        "saw"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "saw",
+      "options": [
+        "saw",
+        "see",
+        "ago"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Who did you watch the race with?",
+      "es": "¿Con quién viste la carrera?",
+      "say": "ju did iu uach de reis uiz",
+      "answer": "p1",
+      "keywords": [
+        "saw"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you do first?",
+      "es": "¿Qué hiciste primero?",
+      "say": "uat did iu du ferst",
+      "answer": "p2",
+      "keywords": [
+        "first"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When was it?",
+      "es": "¿Cuándo fue?",
+      "say": "uen uas it",
+      "answer": "p5",
+      "keywords": [
+        "ago"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-25",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "formula1-29",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "formula1-33",
+      "phrase": "p1"
+    }
+  ]
+}

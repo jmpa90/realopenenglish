@@ -1,0 +1,315 @@
+{
+  "format": 2,
+  "id": "formula1-33",
+  "topic": "formula1",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En el autódromo",
+  "goal_es": "Vas a poder pedir algo de tu equipo con amabilidad, preguntar dónde está algo, decir para quién es y dar las gracias.",
+  "slots": [
+    {
+      "id": "merch",
+      "type": "choice",
+      "ask_es": "¿Qué te gustaría comprar de tu equipo?",
+      "options": [
+        {
+          "en": "a cap",
+          "es": "un jockey",
+          "say": "a kap"
+        },
+        {
+          "en": "a T-shirt",
+          "es": "una polera",
+          "say": "a TII-shert"
+        },
+        {
+          "en": "a jacket",
+          "es": "una chaqueta",
+          "say": "a YA-ket"
+        },
+        {
+          "en": "a flag",
+          "es": "una bandera",
+          "say": "a flag"
+        },
+        {
+          "en": "a model car",
+          "es": "un autito de colección",
+          "say": "a MA-del kar"
+        },
+        {
+          "en": "a mug",
+          "es": "un tazón",
+          "say": "a mag"
+        }
+      ]
+    },
+    {
+      "id": "trackspot",
+      "type": "choice",
+      "ask_es": "En el autódromo, ¿qué estás buscando?",
+      "options": [
+        {
+          "en": "the bathroom",
+          "es": "el baño",
+          "say": "de BAZ-rum"
+        },
+        {
+          "en": "the entrance",
+          "es": "la entrada",
+          "say": "de EN-trans"
+        },
+        {
+          "en": "the exit",
+          "es": "la salida",
+          "say": "de EK-sit"
+        },
+        {
+          "en": "my seat",
+          "es": "mi asiento",
+          "say": "mai siit"
+        },
+        {
+          "en": "the team store",
+          "es": "la tienda del equipo",
+          "say": "de tiim stor"
+        }
+      ]
+    },
+    {
+      "id": "forwho",
+      "type": "choice",
+      "ask_es": "¿Para quién es lo que compras?",
+      "options": [
+        {
+          "en": "me",
+          "es": "mí",
+          "say": "mi"
+        },
+        {
+          "en": "my son",
+          "es": "mi hijo",
+          "say": "mai san"
+        },
+        {
+          "en": "my daughter",
+          "es": "mi hija",
+          "say": "mai DO-ter"
+        },
+        {
+          "en": "my grandson",
+          "es": "mi nieto",
+          "say": "mai GRAND-san"
+        },
+        {
+          "en": "my granddaughter",
+          "es": "mi nieta",
+          "say": "mai GRAND-do-ter"
+        },
+        {
+          "en": "my partner",
+          "es": "mi pareja",
+          "say": "mai PART-ner"
+        },
+        {
+          "en": "a friend",
+          "es": "un amigo o una amiga",
+          "say": "a frend"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'd like {merch}, please.",
+      "es": "Quisiera {merch}, por favor.",
+      "say": "aid laik {merch} pliis"
+    },
+    {
+      "id": "p2",
+      "en": "Excuse me, where is {trackspot}?",
+      "es": "Perdón, ¿dónde está {trackspot}?",
+      "say": "ik-SKIUS mi uer is {trackspot}",
+      "reply": {
+        "en": "It's over there.",
+        "es": "Está por allá.",
+        "say": "its OU-ver der"
+      }
+    },
+    {
+      "id": "p3",
+      "en": "It's for {forwho}.",
+      "es": "Es para {forwho}.",
+      "say": "its for {forwho}"
+    },
+    {
+      "id": "p4",
+      "en": "Can I have a bag, please?",
+      "es": "¿Me das una bolsa, por favor?",
+      "say": "kan ai jav a bag pliis",
+      "reply": {
+        "en": "Yes. Here you are.",
+        "es": "Sí. Aquí tienes.",
+        "say": "ies jir iu ar"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Thanks a lot.",
+      "es": "Muchas gracias.",
+      "say": "zanks a lat"
+    }
+  ],
+  "words": [
+    {
+      "en": "I'd like",
+      "es": "quisiera",
+      "say": "aid laik",
+      "note_es": "Para pedir algo con amabilidad. No es «I like», me gusta."
+    },
+    {
+      "en": "Excuse me",
+      "es": "perdón, disculpa",
+      "say": "ik-SKIUS mi"
+    },
+    {
+      "en": "where",
+      "es": "dónde",
+      "say": "uer"
+    },
+    {
+      "en": "Can I have",
+      "es": "me das",
+      "say": "kan ai jav"
+    },
+    {
+      "en": "a bag",
+      "es": "una bolsa",
+      "say": "a bag"
+    },
+    {
+      "en": "Thanks",
+      "es": "gracias",
+      "say": "zanks"
+    }
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Para pedir con amabilidad: I'd like",
+    "scene_es": "Estás en la tienda del autódromo y quieres comprar algo.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "I'd like"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'd like",
+        "I like"
+      ]
+    },
+    "text_es": "«I like» es «me gusta». Para pedir algo se dice «I'd like»: quisiera.",
+    "why_es": "«I want a cap» se entiende, pero suena brusco. «I'd like a cap, please» es lo que dice la gente al pedir algo en una tienda o un café. Ojo: «I like» es otra cosa, «me gusta»."
+  },
+  "hunt": [
+    {
+      "en": "Excuse me",
+      "es": "perdón",
+      "say": "ik-SKIUS mi"
+    },
+    {
+      "en": "please",
+      "es": "por favor",
+      "say": "pliis"
+    },
+    {
+      "en": "Here you are",
+      "es": "aquí tienes",
+      "say": "jir iu ar",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "like",
+      "options": [
+        "like",
+        "where",
+        "bag"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What can I get you?",
+      "es": "¿Qué te doy?",
+      "say": "uat kan ai guet iu",
+      "answer": "p1",
+      "keywords": [
+        "like",
+        "please"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Is it for you?",
+      "es": "¿Es para ti?",
+      "say": "is it for iu",
+      "answer": "p3",
+      "keywords": [
+        "for"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is that all?",
+      "es": "¿Eso es todo?",
+      "say": "is dat ol",
+      "answer": "p5",
+      "keywords": [
+        "thanks"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-19",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "formula1-29",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "formula1-25",
+      "phrase": "p2"
+    }
+  ]
+}
