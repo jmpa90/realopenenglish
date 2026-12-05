@@ -3,6 +3,7 @@
   "private": true,
   "description": "Test-only tools of tests/live_check.js. Nothing here is served to the page.",
   "devDependencies": {
+    "axe-core": "4.14.1",
     "playwright": "1.63.0"
   }
 }

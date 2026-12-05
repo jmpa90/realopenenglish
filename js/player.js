@@ -189,7 +189,7 @@
   const audioRow = (text, sayText) => `<button class="btn btn-dark full" data-a="play" data-t="${esc(text)}" data-m="both">${App.icon('volume-2')}<span>Escuchar: lento y después normal</span></button>
     <div class="row" style="margin-top:.6rem"><button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(text)}" data-m="slow">${App.icon('hourglass')}Lento</button>
     <button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(text)}" data-m="normal">${App.icon('play')}Normal</button>
-    ${READ_ALOUD && sayText && App.synth ? `<button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(sayText)}" data-m="read" aria-label="Escuchar cómo se lee, con voz en español" style="flex:1 0 auto"><span class="nw">${App.icon('ear')} Así se lee</span></button>` : ''}</div>${soundCheck()}`;
+    ${READ_ALOUD && sayText && App.synth ? `<button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(sayText)}" data-m="read" aria-label="Así se lee: escucharlo con voz en español" style="flex:1 0 auto"><span class="nw">${App.icon('ear')} Así se lee</span></button>` : ''}</div>${soundCheck()}`;
   const esLine = (es, st) => (U().set.es === 'tap' && !st.es ? '<button class="link" data-a="showEs">Ver en español</button>' : `<div class="es">${esc(es)}</div>`);
   A.showEs = () => { P.st.es = true; rerender(); };
   /* Saying it aloud. Recognition, where there is one, shows what it heard and never grades or blocks:
