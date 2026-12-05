@@ -1,0 +1,387 @@
+{
+  "format": 2,
+  "id": "data-science-51",
+  "topic": "data-science",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia con los datos",
+  "goal_es": "Vas a poder contar tu historia: tu primera herramienta, qué aprendiste después, qué usas hoy y qué quieres lograr algún día.",
+  "slots": [
+    {
+      "id": "firsttool",
+      "type": "choice",
+      "ask_es": "¿Cuál fue tu primera herramienta?",
+      "options": [
+        {
+          "en": "Excel",
+          "es": "Excel",
+          "say": "ik-SEL"
+        },
+        {
+          "en": "Python",
+          "es": "Python",
+          "say": "PAI-zan"
+        },
+        {
+          "en": "SQL",
+          "es": "SQL",
+          "say": "es-kiu-EL"
+        },
+        {
+          "en": "R",
+          "es": "R",
+          "say": "ar"
+        },
+        {
+          "en": "a calculator",
+          "es": "una calculadora",
+          "say": "a KAL-kiu-lei-ter"
+        },
+        {
+          "en": "a notebook",
+          "es": "un cuaderno",
+          "say": "a NOUT-buk"
+        },
+        {
+          "en": "pen and paper",
+          "es": "lápiz y papel",
+          "say": "pen and PEI-per"
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "name_of": "brand",
+      "type": "choice",
+      "ask_es": "¿Qué otra herramienta usas?",
+      "other": true,
+      "options": [
+        {
+          "en": "Python",
+          "es": "Python",
+          "say": "PAI-zan"
+        },
+        {
+          "en": "SQL",
+          "es": "SQL",
+          "say": "es-kiu-EL"
+        },
+        {
+          "en": "Excel",
+          "es": "Excel",
+          "say": "ik-SEL"
+        },
+        {
+          "en": "R",
+          "es": "R",
+          "say": "ar"
+        },
+        {
+          "en": "Power BI",
+          "es": "Power BI",
+          "say": "PAU-er bi-AI"
+        },
+        {
+          "en": "Tableau",
+          "es": "Tableau",
+          "say": "ta-BLOU"
+        },
+        {
+          "en": "Spark",
+          "es": "Spark",
+          "say": "spark"
+        },
+        {
+          "en": "Git",
+          "es": "Git",
+          "say": "guit"
+        }
+      ]
+    },
+    {
+      "id": "tool",
+      "name_of": "brand",
+      "type": "choice",
+      "ask_es": "¿Qué herramienta usas más?",
+      "other": true,
+      "options": [
+        {
+          "en": "Python",
+          "es": "Python",
+          "say": "PAI-zan"
+        },
+        {
+          "en": "SQL",
+          "es": "SQL",
+          "say": "es-kiu-EL"
+        },
+        {
+          "en": "Excel",
+          "es": "Excel",
+          "say": "ik-SEL"
+        },
+        {
+          "en": "R",
+          "es": "R",
+          "say": "ar"
+        },
+        {
+          "en": "Power BI",
+          "es": "Power BI",
+          "say": "PAU-er bi-AI"
+        },
+        {
+          "en": "Tableau",
+          "es": "Tableau",
+          "say": "ta-BLOU"
+        }
+      ]
+    },
+    {
+      "id": "goal",
+      "type": "choice",
+      "ask_es": "¿Qué quieres lograr algún día?",
+      "options": [
+        {
+          "en": "lead a team",
+          "es": "dirigir un equipo",
+          "say": "liid a tiim"
+        },
+        {
+          "en": "learn more",
+          "es": "aprender más",
+          "say": "lern mor"
+        },
+        {
+          "en": "teach",
+          "es": "enseñar",
+          "say": "tiich"
+        },
+        {
+          "en": "work abroad",
+          "es": "trabajar en otro país",
+          "say": "uerk a-BROD"
+        },
+        {
+          "en": "speak English well",
+          "es": "hablar bien inglés",
+          "say": "spiik IN-glish uel"
+        },
+        {
+          "en": "start a business",
+          "es": "tener mi propio negocio",
+          "say": "start a BIS-nes"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "My first tool was {firsttool}.",
+      "es": "Mi primera herramienta fue {firsttool}.",
+      "say": "mai ferst tul uas {firsttool}"
+    },
+    {
+      "id": "p2",
+      "en": "Then I learned {second}.",
+      "es": "Después aprendí {second}.",
+      "say": "den ai lernd {second}"
+    },
+    {
+      "id": "p3",
+      "en": "Today, I use {tool} a lot.",
+      "es": "Hoy uso mucho {tool}.",
+      "say": "tu-DEI ai ius {tool} a lat"
+    },
+    {
+      "id": "p4",
+      "en": "What was your first job?",
+      "es": "¿Cuál fue tu primer trabajo?",
+      "say": "uat uas ior ferst yab",
+      "reply": {
+        "en": "I was a teacher.",
+        "es": "Hacía clases.",
+        "say": "ai uas a TII-cher"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "One day, I want to {goal}.",
+      "es": "Algún día quiero {goal}.",
+      "say": "uan dei ai uant tu {goal}"
+    }
+  ],
+  "words": [
+    {
+      "en": "tool",
+      "es": "herramienta",
+      "say": "tul"
+    },
+    {
+      "en": "Today",
+      "es": "hoy",
+      "say": "tu-DEI"
+    },
+    {
+      "en": "job",
+      "es": "trabajo, empleo",
+      "say": "yab"
+    },
+    {
+      "en": "One day",
+      "es": "algún día",
+      "say": "uan dei"
+    }
+  ],
+  "tip": {
+    "id": "story-order",
+    "title_es": "Tu historia en orden: Then, Today",
+    "scene_es": "Cuentas qué aprendiste después de tu primera herramienta.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "Then"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Then",
+        "When"
+      ]
+    },
+    "text_es": "Después del comienzo, sigue con «Then»: «después». Para lo de ahora, «Today».",
+    "why_es": "Una historia corta tiene tres tiempos: cómo empezó («My first tool was…»), qué vino después («Then I learned…») y cómo es hoy («Today, I use…»). Si quieres, cierra con lo que viene: «One day, I want to…»."
+  },
+  "listen": {
+    "title_es": "Dos personas cuentan cómo empezaron",
+    "lines": [
+      {
+        "who": "a",
+        "en": "How did you start with data?",
+        "es": "¿Cómo empezaste con los datos?",
+        "say": "jau did iu start uiz DEI-ta"
+      },
+      {
+        "who": "b",
+        "en": "I started with Excel when I was young.",
+        "es": "Empecé con Excel cuando era joven.",
+        "say": "ai STAR-tid uiz ik-SEL uen ai uas iang"
+      },
+      {
+        "who": "a",
+        "en": "Really? Me too. Then I learned Python.",
+        "es": "¿En serio? Yo también. Después aprendí Python.",
+        "say": "RII-li mi tu den ai lernd PAI-zan"
+      },
+      {
+        "who": "b",
+        "en": "And today?",
+        "es": "¿Y hoy?",
+        "say": "and tu-DEI"
+      },
+      {
+        "who": "a",
+        "en": "Today, I use Python a lot.",
+        "es": "Hoy uso mucho Python.",
+        "say": "tu-DEI ai ius PAI-zan a lat"
+      }
+    ],
+    "about_es": [
+      "De cómo empezaron con los datos",
+      "De una película",
+      "De sus mascotas"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "first job",
+      "es": "primer trabajo",
+      "say": "ferst yab"
+    },
+    {
+      "en": "Today",
+      "es": "hoy",
+      "say": "tu-DEI"
+    },
+    {
+      "en": "career change",
+      "es": "cambio de carrera",
+      "say": "ka-RIR cheinch",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "use",
+      "options": [
+        "use",
+        "was",
+        "want"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What was your first tool?",
+      "es": "¿Cuál fue tu primera herramienta?",
+      "say": "uat uas ior ferst tul",
+      "answer": "p1",
+      "keywords": [
+        "first",
+        "tool"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you learn then?",
+      "es": "¿Qué aprendiste después?",
+      "say": "uat did iu lern den",
+      "answer": "p2",
+      "keywords": [
+        "learned"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What is your dream?",
+      "es": "¿Cuál es tu sueño?",
+      "say": "uat is ior driim",
+      "answer": "p5",
+      "keywords": [
+        "want"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-49",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "data-science-49",
+      "phrase": "p3"
+    }
+  ]
+}

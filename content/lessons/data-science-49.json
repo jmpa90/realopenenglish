@@ -1,0 +1,347 @@
+{
+  "format": 2,
+  "id": "data-science-49",
+  "topic": "data-science",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo empecé con los datos",
+  "goal_es": "Vas a poder contar cuándo empezaste a trabajar con datos, qué te gustaba cuando eras joven, qué eres ahora y cómo aprendiste.",
+  "slots": [
+    {
+      "id": "agos",
+      "type": "choice",
+      "ask_es": "¿Cuándo empezaste a trabajar con datos?",
+      "options": [
+        {
+          "en": "this year",
+          "es": "este año",
+          "say": "dis yir"
+        },
+        {
+          "en": "last year",
+          "es": "el año pasado",
+          "say": "last yir"
+        },
+        {
+          "en": "two years ago",
+          "es": "hace dos años",
+          "say": "tu yirs a-GOU"
+        },
+        {
+          "en": "five years ago",
+          "es": "hace cinco años",
+          "say": "faiv yirs a-GOU"
+        },
+        {
+          "en": "ten years ago",
+          "es": "hace diez años",
+          "say": "ten yirs a-GOU"
+        },
+        {
+          "en": "twenty years ago",
+          "es": "hace veinte años",
+          "say": "TUEN-ti yirs a-GOU"
+        },
+        {
+          "en": "thirty years ago",
+          "es": "hace treinta años",
+          "say": "ZER-ti yirs a-GOU"
+        }
+      ]
+    },
+    {
+      "id": "younglike",
+      "type": "choice",
+      "ask_es": "De [chico/a], ¿qué te gustaba?",
+      "options": [
+        {
+          "en": "numbers",
+          "es": "los números",
+          "say": "NAM-bers"
+        },
+        {
+          "en": "math",
+          "es": "las matemáticas",
+          "say": "maz"
+        },
+        {
+          "en": "computers",
+          "es": "los computadores",
+          "say": "kom-PIU-ters"
+        },
+        {
+          "en": "video games",
+          "es": "los videojuegos",
+          "say": "VI-di-ou gueims"
+        },
+        {
+          "en": "science",
+          "es": "las ciencias",
+          "say": "SAI-ens"
+        },
+        {
+          "en": "puzzles",
+          "es": "los puzzles",
+          "say": "PA-sols"
+        },
+        {
+          "en": "books",
+          "es": "los libros",
+          "say": "buks"
+        },
+        {
+          "en": "sports",
+          "es": "los deportes",
+          "say": "sports"
+        }
+      ]
+    },
+    {
+      "id": "role",
+      "type": "choice",
+      "ask_es": "¿Cuál te describe mejor hoy?",
+      "options": [
+        {
+          "en": "a data scientist",
+          "es": "[científico/a] de datos",
+          "say": "a DEI-ta SAI-en-tist"
+        },
+        {
+          "en": "a data analyst",
+          "es": "analista de datos",
+          "say": "a DEI-ta A-na-list"
+        },
+        {
+          "en": "a data engineer",
+          "es": "[ingeniero/a] de datos",
+          "say": "a DEI-ta en-yi-NIR"
+        },
+        {
+          "en": "an ML engineer",
+          "es": "[ingeniero/a] de machine learning",
+          "say": "an em-EL en-yi-NIR"
+        },
+        {
+          "en": "a BI analyst",
+          "es": "analista de BI",
+          "say": "a bi-AI A-na-list"
+        },
+        {
+          "en": "a statistician",
+          "es": "[estadístico/a]",
+          "say": "a sta-tis-TI-shan"
+        },
+        {
+          "en": "a student",
+          "es": "estudiante",
+          "say": "a STU-dent"
+        }
+      ]
+    },
+    {
+      "id": "howl",
+      "type": "choice",
+      "ask_es": "¿Cómo aprendiste lo que sabes de datos?",
+      "options": [
+        {
+          "en": "at the university",
+          "es": "en la universidad",
+          "say": "at de iu-ni-VER-si-ti"
+        },
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        },
+        {
+          "en": "on my own",
+          "es": "por mi cuenta",
+          "say": "on mai oun"
+        },
+        {
+          "en": "with videos",
+          "es": "con videos",
+          "say": "uiz VI-di-ous"
+        },
+        {
+          "en": "in a course",
+          "es": "en un curso",
+          "say": "in a kors"
+        },
+        {
+          "en": "from my team",
+          "es": "de mi equipo",
+          "say": "from mai tiim"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I started to work with data {agos}.",
+      "es": "Empecé a trabajar con datos {agos}.",
+      "say": "ai STAR-tid tu uerk uiz DEI-ta {agos}"
+    },
+    {
+      "id": "p2",
+      "en": "When I was young, I liked {younglike}.",
+      "es": "Cuando era joven, me gustaban {younglike}.",
+      "say": "uen ai uas iang ai laikt {younglike}"
+    },
+    {
+      "id": "p3",
+      "en": "Now I'm {role}.",
+      "es": "Ahora soy {role}.",
+      "say": "nau aim {role}"
+    },
+    {
+      "id": "p4",
+      "en": "When did you start?",
+      "es": "¿Cuándo empezaste?",
+      "say": "uen did iu start",
+      "reply": {
+        "en": "Five years ago.",
+        "es": "Hace cinco años.",
+        "say": "faiv yirs a-GOU"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I learned a lot {howl}.",
+      "es": "Aprendí mucho {howl}.",
+      "say": "ai lernd a lat {howl}"
+    }
+  ],
+  "words": [
+    {
+      "en": "started",
+      "es": "empecé",
+      "say": "STAR-tid"
+    },
+    {
+      "en": "young",
+      "es": "joven",
+      "say": "iang"
+    },
+    {
+      "en": "liked",
+      "es": "me gustaba",
+      "say": "laikt"
+    },
+    {
+      "en": "learned",
+      "es": "aprendí",
+      "say": "lernd"
+    }
+  ],
+  "tip": {
+    "id": "when-i-was",
+    "title_es": "Cuando era joven: When I was young",
+    "scene_es": "Cuentas qué te gustaba cuando eras joven.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "When"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "When",
+        "Then"
+      ]
+    },
+    "text_es": "«Cuando era joven» es «When I was young». Después va lo que te gustaba.",
+    "why_es": "Una historia parte con «When I was young» y una coma, y después viene lo que pasaba: «I liked numbers». En español cambia mucho la forma (era, gustaban); en inglés basta el pasado de siempre: «was», «liked»."
+  },
+  "hunt": [
+    {
+      "en": "started",
+      "es": "empecé",
+      "say": "STAR-tid"
+    },
+    {
+      "en": "years ago",
+      "es": "hace años",
+      "say": "yirs a-GOU"
+    },
+    {
+      "en": "my first job",
+      "es": "mi primer trabajo",
+      "say": "mai ferst yab",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "learned",
+      "options": [
+        "learned",
+        "young",
+        "liked"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When did you start with data?",
+      "es": "¿Cuándo empezaste con los datos?",
+      "say": "uen did iu start uiz DEI-ta",
+      "answer": "p1",
+      "keywords": [
+        "started"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you like as a kid?",
+      "es": "¿Qué te gustaba de [chico/a]?",
+      "say": "uat did iu laik as a kid",
+      "answer": "p2",
+      "keywords": [
+        "liked"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What do you do now?",
+      "es": "¿A qué te dedicas ahora?",
+      "say": "uat du iu du nau",
+      "answer": "p3",
+      "keywords": [
+        "now"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-47",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "data-science-45",
+      "phrase": "p1"
+    }
+  ]
+}
