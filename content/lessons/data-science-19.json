@@ -1,0 +1,338 @@
+{
+  "format": 2,
+  "id": "data-science-19",
+  "topic": "data-science",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Los números de mi trabajo",
+  "goal_es": "Vas a poder decir cuánto de tu tiempo se va en reuniones, en qué mes tienes más trabajo y con cuántas personas trabajas, y preguntar un precio.",
+  "slots": [
+    {
+      "id": "pct",
+      "type": "choice",
+      "ask_es": "¿Cuánto de tu tiempo se va en reuniones? Lo más cercano",
+      "options": [
+        {
+          "en": "ten",
+          "es": "el diez",
+          "say": "ten"
+        },
+        {
+          "en": "twenty",
+          "es": "el veinte",
+          "say": "TUEN-ti"
+        },
+        {
+          "en": "thirty",
+          "es": "el treinta",
+          "say": "ZER-ti"
+        },
+        {
+          "en": "forty",
+          "es": "el cuarenta",
+          "say": "FOR-ti"
+        },
+        {
+          "en": "fifty",
+          "es": "el cincuenta",
+          "say": "FIF-ti"
+        },
+        {
+          "en": "sixty",
+          "es": "el sesenta",
+          "say": "SIKS-ti"
+        },
+        {
+          "en": "seventy",
+          "es": "el setenta",
+          "say": "SE-ven-ti"
+        },
+        {
+          "en": "eighty",
+          "es": "el ochenta",
+          "say": "EI-ti"
+        }
+      ]
+    },
+    {
+      "id": "month",
+      "type": "choice",
+      "ask_es": "¿En qué mes tienes más trabajo? Elige el más cercano",
+      "options": [
+        {
+          "en": "January",
+          "es": "enero",
+          "say": "YA-niu-e-ri"
+        },
+        {
+          "en": "March",
+          "es": "marzo",
+          "say": "march"
+        },
+        {
+          "en": "May",
+          "es": "mayo",
+          "say": "mei"
+        },
+        {
+          "en": "June",
+          "es": "junio",
+          "say": "yun"
+        },
+        {
+          "en": "July",
+          "es": "julio",
+          "say": "yu-LAI"
+        },
+        {
+          "en": "September",
+          "es": "septiembre",
+          "say": "sep-TEM-ber"
+        },
+        {
+          "en": "November",
+          "es": "noviembre",
+          "say": "nou-VEM-ber"
+        },
+        {
+          "en": "December",
+          "es": "diciembre",
+          "say": "di-SEM-ber"
+        }
+      ]
+    },
+    {
+      "id": "npeople",
+      "type": "choice",
+      "ask_es": "¿Con cuántas personas trabajas o estudias, en total?",
+      "options": [
+        {
+          "en": "ten",
+          "es": "diez",
+          "say": "ten"
+        },
+        {
+          "en": "twenty",
+          "es": "veinte",
+          "say": "TUEN-ti"
+        },
+        {
+          "en": "thirty",
+          "es": "treinta",
+          "say": "ZER-ti"
+        },
+        {
+          "en": "fifty",
+          "es": "cincuenta",
+          "say": "FIF-ti"
+        },
+        {
+          "en": "a hundred",
+          "es": "cien",
+          "say": "a JAN-dred"
+        },
+        {
+          "en": "two hundred",
+          "es": "doscientas",
+          "say": "tu JAN-dred"
+        },
+        {
+          "en": "a thousand",
+          "es": "mil",
+          "say": "a ZAU-sand"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "How many people are on your team?",
+      "es": "¿Cuántas personas hay en tu equipo?",
+      "say": "jau ME-ni PII-pol ar on ior tiim",
+      "reply": {
+        "en": "There are six.",
+        "es": "Hay seis.",
+        "say": "der ar siks"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I'm in meetings {pct} percent of the time.",
+      "es": "Paso {pct} por ciento del tiempo en reuniones.",
+      "say": "aim in MII-tings {pct} per-SENT ov de taim"
+    },
+    {
+      "id": "p3",
+      "en": "I'm always busy in {month}.",
+      "es": "En {month} siempre tengo mucho trabajo.",
+      "say": "aim OL-ueis BI-si in {month}"
+    },
+    {
+      "id": "p4",
+      "en": "How much is it?",
+      "es": "¿Cuánto cuesta?",
+      "say": "jau mach is it",
+      "reply": {
+        "en": "It's eighty thousand pesos.",
+        "es": "Cuesta ochenta mil pesos.",
+        "say": "its EI-ti ZAU-sand PEI-sous"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I work with about {npeople} people.",
+      "es": "Trabajo con unas {npeople} personas.",
+      "say": "ai uerk uiz a-BAUT {npeople} PII-pol"
+    }
+  ],
+  "words": [
+    {
+      "en": "How many",
+      "es": "cuántos, cuántas",
+      "say": "jau ME-ni"
+    },
+    {
+      "en": "in",
+      "es": "en",
+      "say": "in"
+    },
+    {
+      "en": "percent",
+      "es": "por ciento",
+      "say": "per-SENT"
+    },
+    {
+      "en": "of",
+      "es": "de",
+      "say": "ov"
+    },
+    {
+      "en": "busy",
+      "es": "con mucho trabajo",
+      "say": "BI-si"
+    },
+    {
+      "en": "How much",
+      "es": "cuánto (para el precio)",
+      "say": "jau mach"
+    },
+    {
+      "en": "about",
+      "es": "más o menos, unos, unas",
+      "say": "a-BAUT"
+    }
+  ],
+  "tip": {
+    "id": "how-much",
+    "title_es": "How much para el precio, How many para contar",
+    "scene_es": "Quieres saber cuánto cuesta un curso de datos.",
+    "phrases": [
+      "p4",
+      "p1"
+    ],
+    "focus": [
+      "How much",
+      "How many"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "How much",
+        "How many"
+      ]
+    },
+    "text_es": "El precio se pregunta con «How much». Para contar personas o cosas es «How many».",
+    "why_es": "En español «cuánto» y «cuántos» sirven para todo. En inglés hay dos: «How much is it?» para la plata, y «How many people?» cuando vas a responder con un número de personas o de cosas."
+  },
+  "hunt": [
+    {
+      "en": "percent",
+      "es": "por ciento",
+      "say": "per-SENT"
+    },
+    {
+      "en": "How many",
+      "es": "cuántos, cuántas",
+      "say": "jau ME-ni"
+    },
+    {
+      "en": "on average",
+      "es": "en promedio",
+      "say": "on AV-rich",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "busy",
+      "options": [
+        "busy",
+        "much",
+        "many"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Are you in meetings a lot?",
+      "es": "¿Pasas mucho tiempo en reuniones?",
+      "say": "ar iu in MII-tings a lat",
+      "answer": "p2",
+      "keywords": [
+        "percent"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "When are you busy?",
+      "es": "¿Cuándo tienes más trabajo?",
+      "say": "uen ar iu BI-si",
+      "answer": "p3",
+      "keywords": [
+        "busy"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How many people do you work with?",
+      "es": "¿Con cuántas personas trabajas?",
+      "say": "jau ME-ni PII-pol du iu uerk uiz",
+      "answer": "p5",
+      "keywords": [
+        "about",
+        "people"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-17",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "data-science-7",
+      "phrase": "p2"
+    }
+  ]
+}
