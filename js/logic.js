@@ -738,6 +738,13 @@
     { ev: 'cp:12', item: 'bg-library', slot: 'background', name: 'Biblioteca', mem: 'Del repaso en que contaste tu semana' }
   ];
   const animalById = id => ANIMALS.find(a => a.id === id) || null;
+  /* The animal is offered at the end of week 1 (its checkpoint, "Yo en un minuto") and, after one "Ahora no"
+     (avatar.n = 1), once more at the end of week 3 (Tu minuto); then never, only under "Sobre mí". */
+  function animalOfferDue(user, lessonId) {
+    const w = whereOf(lessonId), a = user && user.avatar;
+    if (!user || w.k !== 6 || (w.u !== 1 && w.u !== 3)) return false;
+    return !a || (w.u === 3 && a.b === '' && a.n === 1);
+  }
   const avatarFile = id => (animalById(id) || id.endsWith('.paw') ? 'bases/' : 'items/' + ({ bg: 'background' }[id.split('-')[0]] || id.split('-')[0]) + '/') + id + '.svg';
   // When the thing a keepsake remembers happened, or null: {d: day, w: where the learner said it was}.
   function livedAt(user, ev) {
@@ -781,6 +788,7 @@
   function cleanAvatar(a) {
     if (!a || typeof a !== 'object' || Array.isArray(a)) return null;
     const out = { b: animalById(a.b) ? a.b : '', w: {} };
+    if (!out.b && a.n === 1) out.n = 1;   // "Ahora no" once: asked again at the end of week 3
     if (a.w && typeof a.w === 'object') for (const s of AVATAR_SLOTS) {
       if (a.w[s] === '' || KEEPSAKES.some(k => k.slot === s && k.item === a.w[s])) out.w[s] = a.w[s];
     }
@@ -813,5 +821,5 @@
     repasoKeys, unitClasses, minutoRefs, unitQuestions,
     lessonParts, doneSessions, hasLesson, topicById, ownTopics, myTopics, petGone, likedAnimals, planNext, genFirst, mergeGenerated, otraVuelta, weekDays, newestMilestone,
     weekLine, addLog, phraseKey, learn, recallResult, duePhrases, recalled7, bytes, fitProfile,
-    ANIMALS, AVATAR_SLOTS, KEEPSAKES, lostAnimal, animalsFor, animalById, avatarFile, livedAt, keepsakesOf, wornItems, avatarLayers, avatarLabel, cleanAvatar };
+    ANIMALS, AVATAR_SLOTS, KEEPSAKES, lostAnimal, animalsFor, animalById, animalOfferDue, avatarFile, livedAt, keepsakesOf, wornItems, avatarLayers, avatarLabel, cleanAvatar };
 });

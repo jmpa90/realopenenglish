@@ -174,7 +174,7 @@ views.hoy = () => {
   const tutorOffer = pending && !c.w && !c.solo && classInfo(last).phrases.length ? `<div class="card" id="tutorOffer"><h3>🗣️ Practicar ${L.lessonParts(c.lesson).n && L.lessonParts(c.lesson).n <= L.SESSIONS ? 'tu clase ' + L.lessonParts(c.lesson).n : L.builtOf(c.lesson) ? 'tu ' + (L.builtOf(c.lesson).b === 'repaso' ? 'repaso' : 'minuto') : 'esta clase'} conversando</h3><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional: tu clase ya está completa.</p>
         <button class="btn btn-ghost full" data-a="openTutor" data-v="${last}">Ver cómo es</button></div>` : '';
   const gen = genSays(), own = gen.kind === 'new' ? '' : ownHome();
-  const more = `${otherClasses()}${recallCard()}${tutorOffer}${sayCard()}${logCard()}${momentsCard()}${huntHome()}${animalCard()}`;
+  const more = `${otherClasses()}${recallCard()}${tutorOffer}${sayCard()}${logCard()}${momentsCard()}${huntHome()}`;
   return `<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver sus recuerdos.">${avatarPic(a.id, 'md')}</button>` : ''}
       <h2 class="q">${h < 12 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'}, ${esc(user.name)}</h2></div>
       ${ui.flash ? `<div class="notice">${ui.flash}</div>` : ''}

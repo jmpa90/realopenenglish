@@ -417,6 +417,26 @@ test('the animal and its keepsakes: read from what was lived, files exist, older
     assert.deepStrictEqual(YE.migrate(Object.assign(JSON.parse(JSON.stringify(u)), { avatar: stored })).profile.avatar, want);
   assert.ok(YE.bytes(back.avatar) < 120, 'the animal takes ' + YE.bytes(back.avatar) + ' bytes of the profile');
 });
+test('the animal is offered at the end of week 1, once more at the end of week 3 after "Ahora no", then never', () => {
+  const u = YE.newProfile(); u.name = 'Ana';
+  for (const id of ['formula1-1', 'formula1-5', 'repaso-u3', 'minuto-u2', 'formula1-12', 'minuto-u4', 'vuelta-u1']) assert.strictEqual(YE.animalOfferDue(u, id), false, id);
+  assert.ok(YE.animalOfferDue(u, 'formula1-6'), 'the end of week 1, in any topic');
+  assert.ok(YE.animalOfferDue(u, 'minuto-u3'), 'a profile never asked is asked at the end of week 3');
+  u.avatar = { b: '', w: {}, n: 1 };   // "Ahora no" at the end of week 1
+  assert.strictEqual(YE.animalOfferDue(u, 'cooking-6'), false, 'once in week 1');
+  assert.ok(YE.animalOfferDue(u, 'minuto-u3'), 'once more at the end of week 3');
+  assert.deepStrictEqual(YE.migrate(JSON.parse(JSON.stringify(u))).profile.avatar, { b: '', w: {}, n: 1 }, 'kept after a reload');
+  u.avatar = { b: '', w: {} };   // "Ahora no" twice, or "No tengo mascota"
+  assert.strictEqual(YE.animalOfferDue(u, 'minuto-u3'), false, 'then never');
+  u.avatar = { b: 'owl', w: {}, n: 1 };
+  assert.strictEqual(YE.animalOfferDue(u, 'minuto-u3'), false, 'an animal chosen is never offered again');
+  assert.deepStrictEqual(YE.migrate(JSON.parse(JSON.stringify(u))).profile.avatar, { b: 'owl', w: {} });
+  // after a pet that died, the first animals offered are never a dog or a cat
+  u.lost = 1;
+  assert.ok(YE.animalsFor(u).slice(0, 3).every(a => !/^(cat|dog)-/.test(a.id)), YE.animalsFor(u).map(a => a.id).join());
+  const v = YE.newProfile(); v.about = 'Tuve una perra, la Kira, que se murió el año pasado.';
+  assert.ok(!/^(cat|dog)-/.test(YE.animalsFor(v)[0].id), 'also when the learner only told it');
+});
 test('a generated topic joins the catalogue, takes the generic topic\'s place, and leaves when withdrawn', () => {
   const gcat = JSON.parse(JSON.stringify(cat)), index = { lessons: { 'my-interest': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'daily-life': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] } };
   const fx = JSON.parse(fs.readFileSync(path.join(root, 'backend/generator/fixtures/lesson_set.json'), 'utf8')).topic;
