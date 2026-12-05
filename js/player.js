@@ -34,7 +34,7 @@
     const saved0 = built ? App.readLocal(App.LKEY) : null;
     const lesson = built ? (saved0 && saved0.id === id && saved0.bl) || await App.builtLesson(id) : await App.getLesson(id);
     if (built) C.lessons[id] = lesson;
-    if (!lesson) return App.go('hoy', { flash: 'Esa clase todavía no está lista. Va a aparecer aquí cuando lo esté.' });
+    if (!lesson) return App.go('hoy', { flash: (typeof isOffline === 'function' ? isOffline() : navigator.onLine === false) ? 'Esta clase necesita conexión: todavía no está guardada en tu teléfono. Va a estar aquí cuando vuelva internet.' : 'Esa clase todavía no está lista. Va a aparecer aquí cuando lo esté.' });
     P = { id, lesson, topic, n, i: 0, known: {}, ext: null, st: {}, missed: 0, cp: { recall: 0, heard: 0 }, review: [], words0: [], items: [], qs: [], ask: [], needG: false, note, pre: {}, conf: [] };
     await App.preload(user.classes.map(c => c.lesson));
     const plan = L.planNext(user, C.cat, C.index);

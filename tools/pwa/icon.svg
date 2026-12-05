@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Ya Entendí's app icon (direction D, docs/design-applied.md): the main blue, a white speech balloon, "Ya" in
+       Bricolage Grotesque with the wordmark's yellow mark under it. Original, drawn for this project.
+       tools/pwa/icons.js renders it to the PNG files of assets/icons/ (the text needs the page's own font). -->
+  <rect id="bg" width="512" height="512" fill="#3E63DD"/>
+  <path d="M176 118h160a72 72 0 0 1 72 72v86a72 72 0 0 1-72 72H214l-62 50c-8 6-18 0-16-9l9-41a72 72 0 0 1-41-65v-93a72 72 0 0 1 72-72z" fill="#FFFFFF"/>
+  <text x="256" y="268" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="150" letter-spacing="-4" fill="#1F2D5C">Ya</text>
+  <rect x="190" y="292" width="132" height="18" rx="9" fill="#FFC53D"/>
+</svg>

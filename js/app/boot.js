@@ -22,7 +22,7 @@ function enter(stored) {
   startApp();
 }
 views.boot = () => '<p class="soft">Cargando…</p>';
-views.error = () => `<div class="card"><h3>No pude cargar las clases</h3><p class="soft">Revisa tu conexión a internet y vuelve a intentarlo.</p><button class="btn btn-primary full" data-a="reload">Reintentar</button></div>`;
+views.error = () => (isOffline() ? offlineScreen() : `<div class="card"><h3>No pude cargar las clases</h3><p class="soft">Revisa tu conexión a internet y vuelve a intentarlo.</p><button class="btn btn-primary full" data-a="reload">Reintentar</button></div>`);   // offline: js/app/pwa.js
 A.reload = () => location.reload();
 async function boot() {
   if (location.protocol === 'file:') {

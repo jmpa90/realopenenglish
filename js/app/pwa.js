@@ -1,0 +1,340 @@
+/* The installable app (docs/pwa.md): the service worker and its quiet updates, the lessons kept for offline use,
+   the one-time install card, the progress carried into the iPhone app, the daily reminder and the offline states.
+   Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope.
+   The logic without the DOM is js/pwa-logic.js (window.YEPWA, tests/pwa.test.js). Everything here is added to the
+   screens of other files after they are drawn (afterRender), so those files do not change. */
+'use strict';
+const PW = window.YEPWA;
+const PWA_KEY = 'ye-install';   // 'no' once the install card was dismissed, 'done' once installed (this device)
+const PUSH_KEY = 'ye-push';     // {at, offset}: this device has the daily reminder on
+const pwa = { reg: null, waiting: false, prompt: null, push: null, busy: false, msg: '', at: '', change: false, kept: '', touched: false,
+  controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller), focus: '', paste: false, offline: null };
+const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+const pwaMode = () => PW.installMode({ standalone: standalone(), inApp: IN_APP, ios: IOS, prompt: !!pwa.prompt, ua: navigator.userAgent || '' });
+const isOffline = () => navigator.onLine === false || pwa.netDown === true;
+
+/* ---------- The look of what this file adds (the page's tokens, direction D) ---------- */
+(() => {
+  const st = document.createElement('style');
+  st.textContent = `
+  .offline-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; margin: .5rem 0 0; padding: .55rem 1rem; border-radius: 1rem;
+    background: var(--sun-soft); border: 2px solid var(--sun-line); font-size: var(--t-min); }
+  .offline-bar .link { min-height: var(--tap); }
+  #installCard ol, #offlineView ul { padding-left: 1.4rem; margin: .5rem 0 1rem; }
+  #installCard li, #offlineView li { margin: .35rem 0; }
+  #installCard .ios-pic { display: block; width: 100%; max-width: 20rem; height: auto; margin: .25rem 0 .75rem; }
+  #installCard .row, #pushBox .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  #pushBox { margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--rule); }
+  #pushBox input[type=time] { min-height: var(--tap); padding: .3rem .6rem; border: 2px solid var(--edge); border-radius: .8rem; background: var(--sheet); font-size: var(--t-body); }
+  #pasteBox textarea { width: 100%; min-height: 6rem; border: 2px solid var(--edge); border-radius: .8rem; padding: .5rem; }
+  .ok-line { color: var(--green); font-weight: 600; }`;
+  document.head.appendChild(st);
+})();
+
+/* ---------- The service worker: registration, quiet updates, lessons kept ---------- */
+// A new version waits until nothing is going on: never in a class or its end. Before the first tap it takes over at
+// once (the page reloads as it opens); later only while the page is in the background, on a quiet screen.
+function pwaApply() {
+  const w = pwa.reg && pwa.reg.waiting;
+  if (!w || !pwa.controlled || !PW.quiet(ui.view)) return;
+  if (pwa.touched && !document.hidden) return;
+  pwa.reloading = true;
+  w.postMessage({ type: 'skipWaiting' });
+}
+function pwaWatch(reg) {
+  pwa.reg = reg;
+  const found = () => { if (reg.waiting) { pwa.waiting = true; pwaApply(); } };
+  found();
+  reg.addEventListener('updatefound', () => {
+    const w = reg.installing;
+    if (w) w.addEventListener('statechange', () => { if (w.state === 'installed') found(); });
+  });
+  navigator.serviceWorker.ready.then(() => pwaKeep()).catch(() => {});
+}
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // The first worker of this phone takes the page without a reload; a new version reloads only a quiet page.
+    if (pwa.controlled && pwa.reloading && PW.quiet(ui.view)) location.reload();
+    pwa.controlled = true;
+  });
+  const reg = () => navigator.serviceWorker.register('/sw.js').then(pwaWatch).catch(() => {});
+  if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg);
+}
+['pointerdown', 'keydown'].forEach(t => document.addEventListener(t, () => { pwa.touched = true; }, { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => { if (document.hidden) pwaApply(); });
+
+// The lesson's file, as js/app/content.js reads it.
+const lessonPath = id => { const t = L.topicById(C.cat, L.lessonParts(id).topic); return '/' + (t && t.generated ? t.path : 'content/lessons/') + id + '.json'; };
+// The worker keeps the lessons the learner is on and the next ones, with the sound of the current and next class.
+function pwaKeep() {
+  const sw = pwa.reg && pwa.reg.active;
+  if (!sw || !user || !C.cat || !C.index || SAMPLE_WEEK) return;
+  let list;
+  try { const cur = readLocal(LKEY); list = PW.keepList(L, user, C.cat, C.index, cur && cur.id, lessonPath); } catch (e) { return; }
+  audioReady.then(() => {
+    const man = audioFiles.man, idx = man ? list.audio.filter(id => man.idx.includes(id)) : [];
+    const msg = { type: 'keep', lessons: list.lessons, audio: { dir: '/' + AUDIO_DIR, fmt: audioFiles.fmt, idx },
+      saveData: !!(navigator.connection && navigator.connection.saveData) };
+    const sig = JSON.stringify(msg);
+    if (sig === pwa.kept) return;
+    pwa.kept = sig;
+    try { sw.postMessage(msg); } catch (e) {}
+  });
+}
+afterRender.push(() => { if (['hoy', 'lesson', 'class'].includes(ui.view)) pwaKeep(); });
+
+/* ---------- Offline: a line while there is no connection, and a screen of what still works ---------- */
+function pwaOfflineBar() {
+  let bar = $('offlineBar');
+  if (!isOffline()) { if (bar) bar.remove(); return; }
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'offlineBar'; bar.className = 'offline-bar'; bar.setAttribute('role', 'status');
+    document.querySelector('.wrap').insertBefore(bar, document.querySelector('.wrap > .top'));
+  }
+  const more = user && !['offline', 'lesson', 'onb'].includes(ui.view) ? ' <button class="link small" data-a="offlineWhat">Qué puedo hacer</button>' : '';
+  bar.innerHTML = `<span>Estás sin conexión. ${user ? 'Lo que hagas se guarda en este teléfono.' : 'Lo que ya está guardado sigue funcionando.'}</span>${more}`;
+}
+window.addEventListener('offline', () => { pwaOfflineBar(); if (ui.view === 'offline') pwaOfflineCheck(); });
+// The worker says when the network stopped or started answering (sw.js, "net").
+if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => {
+  const d = e.data || {};
+  if (d.type !== 'net' || pwa.netDown === !d.up) return;
+  pwa.netDown = !d.up;
+  pwaOfflineBar();
+  if (d.up && ui.view === 'offline') render(true);
+});
+window.addEventListener('online', () => {
+  pwaOfflineBar();
+  if (ui.view === 'error' || (ui.view === 'offline' && !user)) location.reload();
+  else if (ui.view === 'offline') render(true);
+});
+afterRender.push(pwaOfflineBar);
+A.offlineWhat = () => { pwa.back = ui.view; go('offline'); pwaOfflineCheck(); };
+A.offlineBack = () => (user ? go(PW.quiet(pwa.back) && pwa.back !== 'offline' ? pwa.back || 'hoy' : 'hoy') : location.reload());
+// Which of the next classes are on the phone: asked to the worker's caches, then the screen is drawn again.
+async function pwaOfflineCheck() {
+  if (!user || !C.cat || !C.index || !window.caches) return;
+  const plan = L.planNext(user, C.cat, C.index), cur = readLocal(LKEY);
+  const ids = [];
+  if (cur && cur.id) ids.push(cur.id);
+  if (plan.n) ids.push((plan.main || plan.skins[0] || plan.fallback) + '-' + plan.n);
+  const out = [];
+  for (const id of [...new Set(ids)]) {
+    if (L.builtOf(id)) { out.push({ id, ok: true }); continue; }
+    let ok = !!C.lessons[id];
+    try { ok = ok || !!(await caches.match(lessonPath(id))); } catch (e) {}
+    out.push({ id, ok });
+  }
+  if (plan.b) out.push({ id: plan.id, ok: true });   // Tu repaso and Tu minuto are built from phrases already here
+  pwa.offline = out;
+  if (ui.view === 'offline') render(true);
+}
+// What still works without a connection (and, with no profile yet, why nothing does).
+function offlineScreen() {
+  if (!user) return `<div class="card" id="offlineView"><h1>Estás sin conexión</h1>
+      <p>No pude abrir las clases porque no hay internet en este momento.</p>
+      <p class="soft">Cuando entres una vez con internet, Ya Entendí queda guardada en tu teléfono: tu clase de hoy, la siguiente y tus frases funcionan también sin conexión.</p>
+      <p class="small soft">La página se abre sola cuando vuelva la conexión.</p>
+      <button class="btn btn-primary full" data-a="reload">Reintentar</button></div>`;
+  const classes = (pwa.offline || []).map(x => {
+    const l = C.lessons[x.id], b = L.builtOf(x.id), name = b ? BUILT_TEXT[b.b][0] : l ? l.title_es : '';
+    return name ? `<li>${esc(name)}: ${x.ok ? '<span class="ok-line">lista sin internet</span>' : 'necesita conexión'}</li>` : '';
+  }).join('');
+  return `<h1>Estás sin conexión</h1>
+    <div class="card" id="offlineView"><h3>Sin internet puedes</h3>
+      <ul><li>Seguir tu clase y hacer la próxima, si ya está guardada en este teléfono.</li>
+        <li>Repasar y escuchar «Mis frases».</li>
+        <li>Anotar tu inglés de hoy: queda guardado aquí.</li></ul>
+      ${classes ? `<p class="small soft"><b>Tus próximas clases</b></p><ul>${classes}</ul>` : ''}</div>
+    <div class="card"><h3>Necesita conexión</h3>
+      <ul><li>Las clases que todavía no se han guardado en el teléfono.</li>
+        <li>${GUEST ? 'Los videos de YouTube y el profesor de ChatGPT.' : 'Guardar tu avance en tu cuenta, los videos de YouTube y el profesor de ChatGPT.'}</li></ul>
+      <p class="small soft">Cuando vuelva la conexión, todo sigue igual, sin hacer nada.</p></div>
+    <button class="btn btn-primary full" data-a="offlineBack">Volver</button>`;
+}
+views.offline = offlineScreen;
+
+/* ---------- The install card: once, after the first finished class ---------- */
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); pwa.prompt = e; if (ui.view === 'hoy') render(true); });
+window.addEventListener('appinstalled', () => { writeLocal(PWA_KEY, 'done'); pwa.prompt = null; pwa.justInstalled = true; if (ui.view === 'hoy') render(true); });
+// The iPhone's Share button and the line «Agregar a inicio» of its menu (Lucide's share and square-plus, ISC).
+const IOS_PIC = `<svg class="ios-pic" viewBox="0 0 320 132" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="318" height="130" rx="18" fill="#fff" stroke="#e6e0d8" stroke-width="2"/>
+  <rect x="14" y="14" width="292" height="48" rx="12" fill="#eef3ff"/>
+  <g transform="translate(26 26)" fill="none" stroke="#1f2d5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/></g>
+  <text x="60" y="44" font-family="Lexend, system-ui, sans-serif" font-size="17" font-weight="600" fill="#1f2d5c">Agregar a inicio</text>
+  <path d="M250 38h30m-8-7 8 7-8 7" fill="none" stroke="#3e63dd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 265 38)"/>
+  <rect x="14" y="76" width="292" height="42" rx="12" fill="#fbfaf8"/>
+  <g fill="none" stroke="#80838d" stroke-width="2" stroke-linecap="round"><path d="m40 97-6-6 6-6"/><path d="m64 85 6 6-6 6"/><path d="M230 90h14v14h-14z"/><path d="M262 90h14v14h-14z"/></g>
+  <circle cx="160" cy="97" r="17" fill="#ffc53d"/>
+  <g transform="translate(148 84)" fill="none" stroke="#1f2d5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></g>
+</svg>`;
+const SHARE_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg>';
+function installCard() {
+  if (pwa.justInstalled) return `<div class="card quiet" id="installCard"><h3>Lista</h3><p>Ya Entendí está en tu teléfono. Ábrela desde tu pantalla de inicio.</p></div>`;
+  const mode = pwaMode();
+  if (!pwa.ask && !PW.offerInstall({ classes: user.classes.length, dismissed: !!readLocal(PWA_KEY), mode })) return '';
+  if (mode === 'installed' || mode === 'none') return '';
+  const app = IOS ? 'Safari' : 'Chrome';
+  const later = '<p><button class="link" data-a="installNo">Ahora no</button></p>';
+  const head = '<h3>Instálala en tu teléfono</h3><p class="soft">Así la abres con un toque desde tu pantalla de inicio, como una aplicación, y tus clases guardadas funcionan también sin internet.</p>';
+  if (mode === 'in-app') return `<div class="card" id="installCard">${head}
+      <p>Para instalarla, abre esta página en ${app}. Aquí puedes seguir sin ella.</p>
+      <p><button class="btn btn-ghost btn-sm" data-a="installLink">${pwa.copied ? 'Enlace copiado ✓' : 'Copiar el enlace'}</button></p>${later}</div>`;
+  if (mode === 'ios' || mode === 'iosOther') {
+    const where = mode === 'iosOther' ? 'arriba, junto a la dirección' : /iPad/.test(navigator.userAgent) || !/iPhone|iPod/.test(navigator.userAgent) ? 'arriba' : 'abajo, en la barra de Safari';
+    const carry = GUEST && user.classes.length ? `<p class="small soft">En iPhone, la aplicación instalada empieza aparte de ${mode === 'iosOther' ? 'este navegador' : 'Safari'}. Para llevar tu avance, cópialo antes y pégalo al abrirla.</p>
+      <p><button class="btn btn-ghost btn-sm" data-a="installCopy">${pwa.packed ? 'Avance copiado ✓' : 'Copiar mi avance'}</button></p>` : '';
+    return `<div class="card" id="installCard">${head}${IOS_PIC}
+      <ol>${carry ? '<li>Toca «Copiar mi avance» (abajo).</li>' : ''}
+        <li>Toca el botón Compartir ${SHARE_ICON} (${where}).</li>
+        <li>Elige «Agregar a inicio». Si no lo ves, desliza la lista hacia arriba.</li>
+        <li>Toca «Agregar».${carry ? ' Abre Ya Entendí desde tu pantalla de inicio y toca «Pegar mi avance».' : ''}</li></ol>${carry}${later}</div>`;
+  }
+  if (mode === 'prompt') return `<div class="card" id="installCard">${head}
+      <p><button class="btn btn-ghost full" data-a="installGo">Instalar Ya Entendí</button></p>${later}</div>`;
+  return `<div class="card" id="installCard">${head}
+      <ol><li>Toca el menú ⋮ de tu navegador (arriba a la derecha).</li><li>Elige «Instalar aplicación» o «Agregar a la pantalla principal».</li></ol>${later}</div>`;
+}
+afterRender.push(() => {
+  if (ui.view !== 'hoy' || !user || $('installCard')) return;
+  const html = installCard();
+  if (!html) return;
+  const after = $('classCard') || document.querySelector('#view > .days');
+  if (after) after.insertAdjacentHTML('afterend', html); else $('view').insertAdjacentHTML('beforeend', html);
+  pwaRefocus();
+});
+function pwaRefocus() {
+  if (!pwa.focus) return;
+  const el = document.querySelector(`#view [data-a="${pwa.focus}"]`);
+  pwa.focus = '';
+  if (el) try { el.focus({ preventScroll: true }); } catch (e) {}
+}
+A.installNo = () => { writeLocal(PWA_KEY, 'no'); pwa.ask = false; render(true); };
+A.installLink = () => { copyText(location.origin + '/'); pwa.copied = true; pwa.focus = 'installLink'; render(true); };
+A.installCopy = () => { copyText(PW.packProfile(user)); pwa.packed = true; pwa.focus = 'installCopy'; render(true); };
+A.installGo = async () => {
+  const p = pwa.prompt;
+  if (!p) return;
+  pwa.prompt = null;
+  try { await p.prompt(); const c = await p.userChoice; if (c && c.outcome === 'accepted') { writeLocal(PWA_KEY, 'done'); pwa.justInstalled = true; } } catch (e) {}
+  render(true);
+};
+
+/* ---------- In the app installed on an iPhone: the progress from Safari ---------- */
+afterRender.push(() => {
+  if (ui.view !== 'landing' || !standalone() || $('pasteBox')) return;
+  const hero = document.querySelector('#view .hero');
+  const html = `<div class="card warm" id="pasteBox"><h3>¿Empezaste en Safari?</h3>
+      <p class="soft">Si copiaste tu avance antes de instalarla, tráelo aquí con un toque.</p>
+      <p><button class="btn btn-ghost full" data-a="pastePull">Pegar mi avance</button></p>
+      ${pwa.paste ? `<label class="small soft" for="pasteIn">Si no funcionó, mantén el dedo aquí, elige «Pegar» y toca «Usar este avance».</label>
+        <textarea id="pasteIn" autocomplete="off" spellcheck="false"></textarea><p><button class="btn btn-ghost btn-sm" data-a="pasteUse">Usar este avance</button></p>` : ''}
+      ${pwa.pasteMsg ? `<div class="notice small" role="alert">${esc(pwa.pasteMsg)}</div>` : ''}</div>`;
+  if (hero) hero.insertAdjacentHTML('beforebegin', html); else $('view').insertAdjacentHTML('afterbegin', html);
+  pwaRefocus();
+});
+function pwaTake(text) {
+  const p = PW.unpackProfile(text);
+  if (!p || !L.migrate(p).profile) { pwa.pasteMsg = 'Eso no parece tu avance. Vuelve a Safari, toca «Copiar mi avance» y prueba otra vez.'; pwa.paste = true; return render(true); }
+  writeLocal(GKEY, p);
+  location.reload();
+}
+A.pastePull = async () => {
+  let text = '';
+  try { text = await navigator.clipboard.readText(); } catch (e) {}
+  if (text) return pwaTake(text);
+  pwa.paste = true; pwa.focus = 'pasteUse'; render(true);
+};
+A.pasteUse = () => pwaTake(($('pasteIn') || {}).value || '');
+
+/* ---------- The daily reminder, in «Sobre mí» (backend/push.py) ----------
+   Shown only once our API answers that it is set up; until then the card is as before. */
+const pushable = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+if ((pushable() || IOS) && !SAMPLE_WEEK && location.protocol !== 'file:') {
+  api('/api/push/key').then(r => (r.ok ? r.json() : null)).then(j => {
+    if (!j || !j.on || typeof j.key !== 'string') return;
+    pwa.push = j;
+    if (ui.view === 'yo') render(true);
+    pwaPushResync();
+  }).catch(() => {});
+}
+const pushOn = () => readLocal(PUSH_KEY);
+const tzNow = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } };
+const offsetNow = () => -new Date().getTimezoneOffset();
+async function pushSend(at) {
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: PW.keyBytes(pwa.push.key) });
+  const r = await api('/api/push/subscribe', 'POST', { endpoint: sub.endpoint, at, tz: tzNow(), offset: offsetNow() });
+  if (!r.ok) throw new Error('subscribe ' + r.status);
+  writeLocal(PUSH_KEY, { at, offset: offsetNow(), key: pwa.push.key });
+}
+// A phone whose clock moved (summer time, a trip) tells the server again; a subscription the phone lost is off.
+async function pwaPushResync() {
+  const on = pushOn();
+  if (!on || !pushable()) return;
+  try {
+    const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+    if (!sub || Notification.permission !== 'granted') { writeLocal(PUSH_KEY, null); return; }
+    // A new server key (docs/pwa.md: never rotated lightly) needs a new subscription from this phone.
+    if (on.key && on.key !== pwa.push.key) { await sub.unsubscribe().catch(() => {}); return void await pushSend(on.at); }
+    if (on.offset !== offsetNow()) await pushSend(on.at);
+  } catch (e) {}
+}
+function pushBox() {
+  const on = pushOn();
+  const intro = '<p><b>Un aviso en tu teléfono</b></p>';
+  if (!pushable()) {
+    if (IOS && !standalone()) return `${intro}<p class="small soft">En iPhone, el aviso diario funciona solo con Ya Entendí instalada en tu pantalla de inicio (iOS 16.4 o más nuevo). Instálala y actívalo aquí desde la aplicación.</p>
+      ${pwaMode() !== 'in-app' ? '<p><button class="btn btn-ghost btn-sm" data-a="installHow">Cómo instalarla</button></p>' : ''}`;
+    return '';
+  }
+  if (IN_APP) return `${intro}<p class="small soft">Para recibir un aviso, abre esta página en ${IOS ? 'Safari' : 'Chrome'}.</p>`;
+  if (Notification.permission === 'denied') return `${intro}<p class="small soft">Los avisos de esta página están bloqueados en tu teléfono. Si quieres recibirlos, actívalos en los ajustes del navegador.</p>`;
+  const msg = pwa.msg ? `<div class="notice small" role="status">${esc(pwa.msg)}</div>` : '';
+  const at = pwa.at || (on && on.at) || '19:00';
+  const picker = label => `<div class="row"><label for="pushAt">Hora</label><input type="time" id="pushAt" data-i="pushAt" step="900" value="${esc(at)}">
+      <button class="btn btn-ghost btn-sm" data-a="pushSave" ${pwa.busy ? 'disabled' : ''}>${label}</button></div>`;
+  if (on) return `${intro}<p>Te aviso cada día a las <b>${esc(on.at)}</b>. Un mensaje corto, sin insistir.</p>${msg}
+      ${pwa.change ? picker('Guardar') : '<p><button class="btn btn-ghost btn-sm" data-a="pushChange">Cambiar la hora</button></p>'}
+      <p><button class="link" data-a="pushOff" ${pwa.busy ? 'disabled' : ''}>Dejar de avisarme</button></p>`;
+  return `${intro}<p class="small soft">Si quieres, una vez al día, a la hora que elijas, un mensaje corto y amable para tus cinco minutos de inglés. Lo apagas aquí cuando quieras.</p>
+    ${IOS ? '<p class="small soft">En iPhone funciona con la aplicación instalada, como ahora.</p>' : ''}${picker('Avisarme cada día')}${msg}`;
+}
+afterRender.push(() => {
+  if (ui.view !== 'yo' || !user || !pwa.push || $('pushBox')) return;
+  const html = pushBox(), card = $('reminder');
+  if (!html || !card) return;
+  card.insertAdjacentHTML('beforeend', `<div id="pushBox">${html}</div>`);
+  pwaRefocus();
+});
+I.pushAt = el => { pwa.at = el.value; };
+A.installHow = () => { pwa.ask = true; localStorage.removeItem(PWA_KEY); go('hoy'); };
+A.pushChange = () => { pwa.change = true; pwa.focus = 'pushSave'; render(true); };
+A.pushSave = async () => {
+  const at = PW.roundTime(pwa.at || (pushOn() || {}).at || '19:00');
+  if (!at) { pwa.msg = 'Elige una hora, por ejemplo 19:00.'; return render(true); }
+  pwa.busy = true; pwa.msg = '';
+  // Asked first, in the tap itself: an iPhone only asks for permission from a tap.
+  const perm = Notification.permission === 'granted' ? 'granted' : await Promise.resolve(Notification.requestPermission()).catch(() => 'default');
+  if (perm !== 'granted') {
+    pwa.busy = false;
+    pwa.msg = perm === 'denied' ? 'Sin permiso no puedo avisarte. Puedes cambiarlo en los ajustes del navegador.' : 'Cuando quieras, vuelve a tocar el botón y acepta los avisos.';
+    return render(true);
+  }
+  render(true);
+  try { await pushSend(at); pwa.change = false; pwa.msg = ''; }
+  catch (e) { pwa.msg = 'No pude activar el aviso. Revisa tu conexión y vuelve a intentarlo.'; }
+  pwa.busy = false; pwa.focus = 'pushChange'; render(true);
+};
+A.pushOff = async () => {
+  pwa.busy = true; render(true);
+  try {
+    const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+    if (sub) { await api('/api/push/unsubscribe', 'POST', { endpoint: sub.endpoint }).catch(() => {}); await sub.unsubscribe().catch(() => {}); }
+  } catch (e) {}
+  writeLocal(PUSH_KEY, null);
+  pwa.busy = false; pwa.change = false; pwa.msg = 'Listo, ya no te aviso.'; pwa.focus = 'pushSave'; render(true);
+};
