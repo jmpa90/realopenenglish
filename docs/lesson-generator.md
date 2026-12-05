@@ -123,33 +123,13 @@ so a catalogue change that moves one fails CI until this table is updated with i
   read again from what they wrote in the first run, for the topics they still have. A broad match among them is
   shown on home and asked for then, as if written that day.
 
-### Telling a signed-in learner by email (a plan; nothing is built)
+### Telling a signed-in learner by email (built, off until a domain exists)
 
-Today only the owner is emailed (SNS topic, below), and the page tells the learner on their next visit. An email
-"tus clases de Marketing digital están listas" would need, in this order:
-
-1. **A sending domain.** SES cannot send from the CloudFront address. Buy or use a domain (Route 53 or another
-   registrar), verify it in SES in us-east-2 with DKIM (three CNAME records), add SPF and a DMARC record, and set a
-   custom MAIL FROM subdomain. Without a domain the only choice is a verified single address, which lands in spam.
-2. **SES out of the sandbox.** A new account sends only to verified addresses, 200 a day. Production access is a
-   support request (use case, how addresses are collected, how bounces and complaints are handled); allow a few days.
-3. **Consent.** The Google sign-in gives a verified address (`email` on the account item) for signing in, not for
-   mail. Ask once, in the note itself ("¿Te aviso por correo cuando estén?"), default off; store `notify: 1` on the
-   account; one-tap unsubscribe link in every email (signed like the withdraw link) and the same switch under
-   «Sobre mí → Mi cuenta». Update `privacidad.html` (purpose, SES as processor) before the first email.
-4. **Who asked.** A request (`req#<key>`) holds no learner today. With consent, the API adds the account id to a
-   set on the request (`waiting`, capped at 50); guests have no address and keep the on-page note only.
-5. **Sending.** In `worker.publish`, after the owner's email: for each account in `waiting` of the requests that
-   point at the topic, one `ses:SendEmail` (plain text, Spanish, the topic's name, a link to the site, the
-   unsubscribe link), **BCC the owner** (the standing rule below), then clear the set. A failed topic sends nothing:
-   the page says it. IAM: `ses:SendEmail` on the one identity, for the worker role only.
-6. **Bounces and complaints.** An SES configuration set publishing to SNS; a bounce or complaint sets `notify: 0`
-   on the account. SES suspends accounts that ignore them.
-7. **Cost and tests.** US$ 0.10 per thousand emails; the domain about US$ 15 a year. Tests: the worker with a fake
-   mailer (as the fake notifier today), consent on and off, the BCC, the unsubscribe link in the API.
-
-Until then a signed-in learner is told the same way as a guest: on home, the next time they open the site. Their
-profile is on the server, so the note follows them to any device.
+Built as planned here, in `backend/mail/` (`docs/email.md`): a signed-in learner who switched on «Tus clases propias»
+in «Sobre mí» → «Correos» and confirmed the address is remembered as waiting when they report an interest
+(`mwait#…`, not on the request item), and after `worker.publish` gets "Tus clases de X están listas", BCC the owner.
+While email is off (no sending domain, `/realopenenglish/mail-from` unset) nothing changes: learners are told on home
+on their next visit, on any device.
 
 ## What a generated lesson may say (the owner's rule, 3 Dec 2026)
 
@@ -237,8 +217,10 @@ confirmed once from the email AWS sends). It receives every new topic and the ke
 the subscription; if it must become configurable, keep it in SSM `/realopenenglish/owner-email`, never in the
 repository.
 
-**Standing rule: every notification reaches the owner's inbox.** Learner email is out of scope today; any future
-email to a learner must BCC the owner.
+**Standing rule: every notification reaches the owner's inbox.** While email is on (`docs/email.md`) these emails
+go through SES with an HTML part and the same text; off, or if SES fails, through SNS as here. Learner emails that
+answer one learner's action (confirmation, "clases listas") BCC the owner; the weekly and monthly sends give the
+owner one copy per run (sample data) and a summary instead of one BCC per learner.
 
 ## Where things are
 
