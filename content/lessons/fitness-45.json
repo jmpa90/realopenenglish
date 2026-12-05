@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "id": "fitness-45",
+  "topic": "fitness",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Vamos a caminar?",
+  "goal_es": "Vas a poder invitar a alguien a moverse este fin de semana, ofrecerte a llevar algo, decir que va a ser un gran día y proponer una hora.",
+  "slots": [
+    {"id": "letsgo", "type": "choice", "ask_es": "¿Qué te gustaría hacer con alguien?", "options": [
+      {"en": "go walking", "es": "salgamos a caminar", "say": "gou UO-king"},
+      {"en": "go hiking", "es": "vamos de trekking", "say": "gou JAI-king"},
+      {"en": "go swimming", "es": "vamos a nadar", "say": "gou SUI-ming"},
+      {"en": "go dancing", "es": "vamos a bailar", "say": "gou DAN-sing"},
+      {"en": "play tennis", "es": "juguemos tenis", "say": "plei TE-nis"},
+      {"en": "ride our bikes", "es": "andemos en bicicleta", "say": "raid AU-er baiks"},
+      {"en": "do yoga", "es": "hagamos yoga", "say": "du IOU-ga"},
+      {"en": "watch the game", "es": "veamos el partido", "say": "uach de gueim"}
+    ]},
+    {"id": "bring", "type": "choice", "ask_es": "¿Qué te ofreces a llevar?", "options": [
+      {"en": "water", "es": "agua", "say": "UO-ter"},
+      {"en": "fruit", "es": "fruta", "say": "frut"},
+      {"en": "coffee", "es": "café", "say": "KO-fi"},
+      {"en": "snacks", "es": "algo para picar", "say": "snaks"},
+      {"en": "sunscreen", "es": "bloqueador", "say": "SAN-skrin"},
+      {"en": "the ball", "es": "la pelota", "say": "de bol"}
+    ]},
+    {"id": "meettime", "type": "choice", "ask_es": "¿A qué hora se juntarían?", "options": [
+      {"en": "eight", "es": "las ocho", "say": "eit"},
+      {"en": "nine", "es": "las nueve", "say": "nain"},
+      {"en": "ten", "es": "las diez", "say": "ten"},
+      {"en": "eleven", "es": "las once", "say": "i-LE-ven"},
+      {"en": "four", "es": "las cuatro", "say": "for"},
+      {"en": "five", "es": "las cinco", "say": "faiv"},
+      {"en": "six", "es": "las seis", "say": "siks"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Let's {letsgo} this weekend.", "es": "{letsgo} este fin de semana.", "say": "lets {letsgo} dis UIIK-end"},
+    {"id": "p2", "en": "Do you want to come with me?", "es": "¿Quieres venir conmigo?", "say": "du iu uant tu kam uiz mi", "reply": {"en": "Sure. I'd like that.", "es": "Ya, me encantaría.", "say": "shur aid laik dat"}},
+    {"id": "p3", "en": "I'll bring {bring}.", "es": "Yo llevo {bring}.", "say": "ail bring {bring}"},
+    {"id": "p4", "en": "It's going to be a great day.", "es": "Va a ser un gran día.", "say": "its GOU-ing tu bi a greit dei"},
+    {"id": "p5", "en": "Let's meet at {meettime}.", "es": "Juntémonos a {meettime}.", "say": "lets miit at {meettime}"}
+  ],
+  "words": [
+    {"en": "Let's", "es": "hagamos algo juntos", "say": "lets", "note_es": "Let's y la acción: Let's go walking es «salgamos a caminar»."},
+    {"en": "come", "es": "venir", "say": "kam"},
+    {"en": "I'll", "es": "yo (lo hago)", "say": "ail", "note_es": "Para ofrecerte: I'll bring water es «yo llevo agua»."},
+    {"en": "bring", "es": "llevar, traer", "say": "bring"},
+    {"en": "meet", "es": "juntarse, encontrarse", "say": "miit"}
+  ],
+  "tip": {
+    "id": "lets",
+    "title_es": "Para invitar: Let's",
+    "scene_es": "Invitas a alguien a moverse el fin de semana.",
+    "phrases": ["p1"],
+    "focus": ["Let's"],
+    "show": {"kind": "missing", "options": ["Let's", "I"]},
+    "text_es": "Para proponer algo juntos: «Let's» y la acción. «Let's meet» es «juntémonos».",
+    "why_es": "En español cambiamos la acción: salgamos, juguemos, juntémonos. En inglés basta poner «Let's» adelante y la acción queda igual: «Let's go», «Let's play», «Let's meet»."
+  },
+  "hunt": [
+    {"en": "let's go", "es": "vamos", "say": "lets gou"},
+    {"en": "bring", "es": "llevar, traer", "say": "bring"},
+    {"en": "let's move", "es": "a moverse", "say": "lets muv", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "great", "options": ["great", "meet", "come"]},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p1", "keywords": ["let's"]},
+    {"id": "q2", "en": "What are you going to bring?", "es": "¿Qué vas a llevar?", "say": "uat ar iu GOU-ing tu bring", "answer": "p3", "keywords": ["i'll", "bring"]},
+    {"id": "q3", "en": "What time do we meet?", "es": "¿A qué hora nos juntamos?", "say": "uat taim du ui miit", "answer": "p5", "keywords": ["meet", "at"]}
+  ],
+  "review": [
+    {"lesson": "fitness-41", "phrase": "p1"},
+    {"lesson": "fitness-37", "phrase": "p1"},
+    {"lesson": "fitness-33", "phrase": "p1"}
+  ]
+}

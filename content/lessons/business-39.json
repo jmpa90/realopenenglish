@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "id": "business-39",
+  "topic": "business",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi semana, con mi gente",
+  "goal_es": "Vas a poder contar lo que pasó la semana pasada con la persona que te apoya: a dónde vino, qué te dio y qué hicieron juntos.",
+  "slots": [
+    {"id": "ally", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien que te apoya con tu negocio o idea?", "placeholder_es": "Solo su nombre, por ejemplo: Carmen", "max": 15},
+    {"id": "cameto", "type": "choice", "ask_es": "¿A dónde vino esa persona la semana pasada?", "options": [
+      {"en": "my house", "es": "a mi casa", "say": "mai jaus"},
+      {"en": "my store", "es": "a mi local", "say": "mai stor"},
+      {"en": "my office", "es": "a mi oficina", "say": "mai O-fis"},
+      {"en": "the fair", "es": "a la feria", "say": "de fer"},
+      {"en": "see me", "es": "a verme", "say": "sii mi"},
+      {"en": "help me", "es": "a ayudarme", "say": "jelp mi"}
+    ]},
+    {"id": "gave", "type": "choice", "ask_es": "¿Qué te dio esa persona?", "options": [
+      {"en": "a good idea", "es": "una buena idea", "say": "a gud ai-DII-a"},
+      {"en": "good advice", "es": "un buen consejo", "say": "gud ad-VAIS"},
+      {"en": "a hand", "es": "una mano", "say": "a jand"},
+      {"en": "a hug", "es": "un abrazo", "say": "a jag"},
+      {"en": "a gift", "es": "un regalo", "say": "a guift"},
+      {"en": "good news", "es": "una buena noticia", "say": "gud nus"}
+    ]},
+    {"id": "hadwhat", "type": "choice", "ask_es": "¿Qué tomaron o comieron juntos?", "options": [
+      {"en": "lunch", "es": "almorzamos", "say": "lanch"},
+      {"en": "coffee", "es": "tomamos café", "say": "KO-fi"},
+      {"en": "tea", "es": "tomamos once", "say": "tii"},
+      {"en": "dinner", "es": "cenamos", "say": "DI-ner"},
+      {"en": "breakfast", "es": "tomamos desayuno", "say": "BREK-fast"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Last week, {ally} came to {cameto}.", "es": "La semana pasada, {ally} vino {cameto}.", "say": "last uiik {ally} keim tu {cameto}"},
+    {"id": "p2", "en": "{he} gave me {gave}.", "es": "Me dio {gave}.", "say": "{he} gueiv mi {gave}"},
+    {"id": "p3", "en": "We had {hadwhat} together.", "es": "{hadwhat} juntos.", "say": "ui jad {hadwhat} tu-GUE-der"},
+    {"id": "p4", "en": "What did you do last week?", "es": "¿Qué hiciste la semana pasada?", "say": "uat did iu du last uiik", "reply": {"en": "I went to a fair.", "es": "Fui a una feria.", "say": "ai uent tu a fer"}},
+    {"id": "p5", "en": "Then I took a break.", "es": "Después me tomé un descanso.", "say": "den ai tuk a breik"}
+  ],
+  "words": [
+    {"en": "came", "es": "vino", "say": "keim", "note_es": "Es el pasado de come."},
+    {"en": "gave me", "es": "me dio", "say": "gueiv mi", "note_es": "Gave es el pasado de give."},
+    {"en": "together", "es": "juntos, juntas", "say": "tu-GUE-der"},
+    {"en": "took", "es": "tomé", "say": "tuk", "note_es": "Es el pasado de take."},
+    {"en": "break", "es": "descanso", "say": "breik"}
+  ],
+  "tip": {
+    "id": "people-past",
+    "title_es": "En pasado no hay s: came, gave",
+    "scene_es": "Cuentas lo que hizo esa persona la semana pasada.",
+    "phrases": ["p2", "p1"],
+    "focus": ["gave", "came"],
+    "show": {"kind": "missing", "options": ["gave", "gives"]},
+    "text_es": "Ahora: «gives», con s. En pasado es «gave» para todos: I gave, he gave, she gave.",
+    "why_es": "Cuando hablas de otra persona en presente, la acción lleva s: «she gives». En pasado esa s desaparece y la forma es la misma para todos: «I came», «she came»; «I gave», «he gave». Son pasados que se aprenden como palabras."
+  },
+  "listen": {
+    "title_es": "Dos personas que tienen negocios",
+    "lines": [
+      {"who": "a", "en": "How was your week?", "es": "¿Cómo estuvo tu semana?", "say": "jau uas ior uiik"},
+      {"who": "b", "en": "It was good. I got more customers.", "es": "Estuvo buena. Conseguí más clientes.", "say": "it uas gud ai gat mor KAS-to-mers"},
+      {"who": "a", "en": "Really? That's great.", "es": "¿En serio? Qué bueno.", "say": "RII-li dats greit"},
+      {"who": "b", "en": "Yes. And then I took a break.", "es": "Sí. Y después me tomé un descanso.", "say": "ies and den ai tuk a breik"}
+    ],
+    "about_es": ["De cómo estuvo su semana", "De un viaje a la playa", "Del precio de una bolsa"]
+  },
+  "hunt": [
+    {"en": "came", "es": "vino, vine", "say": "keim"},
+    {"en": "together", "es": "juntos, juntas", "say": "tu-GUE-der"},
+    {"en": "thanks for coming", "es": "gracias por venir", "say": "zanks for KA-ming", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "came", "options": ["came", "gave", "took"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Who came last week?", "es": "¿Quién vino la semana pasada?", "say": "ju keim last uiik", "answer": "p1", "keywords": ["came"]},
+    {"id": "q2", "en": "What did {ally} give you?", "es": "¿Qué te dio {ally}?", "say": "uat did {ally} guiv iu", "answer": "p2", "keywords": ["gave"]},
+    {"id": "q3", "en": "What did you have together?", "es": "¿Qué tomaron o comieron juntos?", "say": "uat did iu jav tu-GUE-der", "answer": "p3", "keywords": ["had", "together"]}
+  ],
+  "review": [
+    {"lesson": "business-37", "phrase": "p1"},
+    {"lesson": "business-23", "phrase": "p1"},
+    {"lesson": "business-37", "phrase": "p3"}
+  ]
+}

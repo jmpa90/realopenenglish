@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "office-17",
+  "topic": "office",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La hora de la reunión",
+  "goal_es": "Vas a poder preguntar a qué hora es la reunión, decir a qué hora es, a qué hora almuerzas y cuántas horas trabajas a la semana.",
+  "slots": [
+    {"id": "mtime", "type": "choice", "ask_es": "¿A qué hora es tu próxima reunión? (O inventa una)", "options": [
+      {"en": "nine", "es": "nueve", "say": "nain"},
+      {"en": "ten", "es": "diez", "say": "ten"},
+      {"en": "ten thirty", "es": "diez y media", "say": "ten ZER-ti"},
+      {"en": "eleven", "es": "once", "say": "i-LE-ven"},
+      {"en": "three", "es": "tres", "say": "zrii"},
+      {"en": "four thirty", "es": "cuatro y media", "say": "for ZER-ti"}
+    ]},
+    {"id": "lunch", "type": "choice", "ask_es": "¿A qué hora almuerzas?", "options": [
+      {"en": "one", "es": "la una", "say": "uan"},
+      {"en": "one thirty", "es": "la una y media", "say": "uan ZER-ti"},
+      {"en": "two", "es": "las dos", "say": "tu"},
+      {"en": "twelve", "es": "las doce", "say": "tuelv"},
+      {"en": "twelve thirty", "es": "las doce y media", "say": "tuelv ZER-ti"},
+      {"en": "three", "es": "las tres", "say": "zrii"}
+    ]},
+    {"id": "hrs", "type": "choice", "ask_es": "¿Cuántas horas trabajas a la semana?", "options": [
+      {"en": "forty", "es": "cuarenta", "say": "FOR-ti"},
+      {"en": "forty-two", "es": "cuarenta y dos", "say": "for-ti-TU"},
+      {"en": "forty-four", "es": "cuarenta y cuatro", "say": "for-ti-FOR"},
+      {"en": "forty-five", "es": "cuarenta y cinco", "say": "for-ti-FAIV"},
+      {"en": "thirty", "es": "treinta", "say": "ZER-ti"},
+      {"en": "twenty", "es": "veinte", "say": "TUEN-ti"},
+      {"en": "fifty", "es": "cincuenta", "say": "FIF-ti"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What time is the meeting?", "es": "¿A qué hora es la reunión?", "say": "uat taim is de MII-ting", "reply": {"en": "At ten thirty.", "es": "A las diez y media.", "say": "at ten ZER-ti"}},
+    {"id": "p2", "en": "The next meeting is at {mtime}.", "es": "La próxima reunión es a las {mtime}.", "say": "de nekst MII-ting is at {mtime}"},
+    {"id": "p3", "en": "I have lunch at {lunch}.", "es": "Almuerzo a {lunch}.", "say": "ai jav lanch at {lunch}"},
+    {"id": "p4", "en": "I work {hrs} hours a week.", "es": "Trabajo {hrs} horas a la semana.", "say": "ai uerk {hrs} AU-ers a uiik"},
+    {"id": "p5", "en": "What time do you finish?", "es": "¿A qué hora terminas?", "say": "uat taim du iu FI-nish", "reply": {"en": "At six.", "es": "A las seis.", "say": "at siks"}}
+  ],
+  "words": [
+    {"en": "next", "es": "próximo, próxima", "say": "nekst"},
+    {"en": "lunch", "es": "almuerzo", "say": "lanch"},
+    {"en": "hours", "es": "horas", "say": "AU-ers"},
+    {"en": "finish", "es": "terminar", "say": "FI-nish"}
+  ],
+  "tip": {
+    "id": "what-time",
+    "title_es": "A qué hora: What time",
+    "scene_es": "Te invitan a una reunión y no sabes la hora.",
+    "phrases": ["p1"],
+    "focus": ["What time"],
+    "show": {"kind": "match", "chunks": [{"es": "a qué hora", "en": "What time"}, {"es": "es", "en": "is"}, {"es": "la reunión", "en": "the meeting?"}]},
+    "text_es": "«¿A qué hora?» es «What time?». Son dos palabras y no llevan nada antes.",
+    "why_es": "En español la pregunta empieza con «a»: «¿A qué hora…?». En inglés empieza directo con What time. La respuesta sí lleva at: «At ten thirty»."
+  },
+  "hunt": [
+    {"en": "What time", "es": "a qué hora", "say": "uat taim"},
+    {"en": "lunch", "es": "almuerzo", "say": "lanch"},
+    {"en": "lunch break", "es": "hora de almuerzo", "say": "lanch breik", "heard": true}
+  ],
+  "exercises": [
+    {"type": "order_words", "phrase": "p1"},
+    {"type": "choose_meaning", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "lunch", "options": ["lunch", "hours", "time"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What time is your next meeting?", "es": "¿A qué hora es tu próxima reunión?", "say": "uat taim is ior nekst MII-ting", "answer": "p2", "keywords": ["at"]},
+    {"id": "q2", "en": "What time do you have lunch?", "es": "¿A qué hora almuerzas?", "say": "uat taim du iu jav lanch", "answer": "p3", "keywords": ["lunch", "at"]},
+    {"id": "q3", "en": "How many hours do you work?", "es": "¿Cuántas horas trabajas?", "say": "jau ME-ni AU-ers du iu uerk", "answer": "p4", "keywords": ["hours"]}
+  ],
+  "review": [
+    {"lesson": "office-7", "phrase": "p1"},
+    {"lesson": "office-11", "phrase": "p3"}
+  ]
+}

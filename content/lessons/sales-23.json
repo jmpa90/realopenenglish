@@ -1,0 +1,84 @@
+{
+  "format": 2,
+  "id": "sales-23",
+  "topic": "sales",
+  "lesson": 23,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Más sobre esa persona",
+  "goal_es": "Vas a poder contar qué tiene esa persona, cuándo no viene, que sabe tu nombre y de qué conversan.",
+  "slots": [
+    {"id": "mate", "type": "name", "name_of": "person", "ask_es": "¿Cómo se llama alguien que ves seguido en tu trabajo?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
+    {"id": "mhas", "type": "choice", "ask_es": "¿Qué tiene esa persona?", "options": [
+      {"en": "a big family", "es": "una familia grande", "say": "a big FA-mi-li"},
+      {"en": "a great smile", "es": "una linda sonrisa", "say": "a greit smail"},
+      {"en": "good ideas", "es": "buenas ideas", "say": "gud ai-DII-as"},
+      {"en": "many friends", "es": "muchos amigos", "say": "ME-ni frends"},
+      {"en": "a store", "es": "una tienda", "say": "a stor"},
+      {"en": "a car", "es": "un auto", "say": "a kar"},
+      {"en": "a dog", "es": "un perro", "say": "a dog"},
+      {"en": "a cat", "es": "un gato", "say": "a kat"}
+    ]},
+    {"id": "mday", "type": "choice", "ask_es": "¿Cuándo no viene esa persona?", "options": [
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "on Mondays", "es": "los lunes", "say": "on MAN-deis"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "on holidays", "es": "los feriados", "say": "on JA-li-deis"},
+      {"en": "at night", "es": "de noche", "say": "at nait"}
+    ]},
+    {"id": "talkab", "type": "choice", "ask_es": "¿De qué conversan?", "options": [
+      {"en": "soccer", "es": "de fútbol", "say": "SA-ker"},
+      {"en": "the weather", "es": "del tiempo", "say": "de UE-der"},
+      {"en": "the family", "es": "de la familia", "say": "de FA-mi-li"},
+      {"en": "prices", "es": "de los precios", "say": "PRAI-sis"},
+      {"en": "work", "es": "del trabajo", "say": "uerk"},
+      {"en": "the news", "es": "de las noticias", "say": "de nus"},
+      {"en": "everything", "es": "de todo", "say": "EV-ri-zing"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{mate} has {mhas}.", "es": "{mate} tiene {mhas}.", "say": "{mate} jas {mhas}"},
+    {"id": "p2", "en": "{he} doesn't come {mday}.", "es": "No viene {mday}.", "say": "{he} DA-sent kam {mday}"},
+    {"id": "p3", "en": "{he} knows my name.", "es": "Sabe cómo me llamo.", "say": "{he} nous mai neim"},
+    {"id": "p4", "en": "Do you know {mate}?", "es": "¿Conoces a {mate}?", "say": "du iu nou {mate}", "reply": {"en": "Yes, I do.", "es": "Sí.", "say": "ies ai du"}},
+    {"id": "p5", "en": "We always talk about {talkab}.", "es": "Siempre conversamos {talkab}.", "say": "ui OL-ueis tok a-BAUT {talkab}"}
+  ],
+  "words": [
+    {"en": "has", "es": "tiene (otra persona)", "say": "jas"},
+    {"en": "come", "es": "venir", "say": "kam"},
+    {"en": "knows", "es": "sabe, conoce (otra persona)", "say": "nous"},
+    {"en": "know", "es": "conocer, saber", "say": "nou"},
+    {"en": "about", "es": "de, sobre", "say": "a-BAUT"}
+  ],
+  "tip": {
+    "id": "has",
+    "title_es": "Otra persona: has",
+    "scene_es": "Cuentas qué tiene esa persona.",
+    "phrases": ["p1"],
+    "focus": ["has"],
+    "show": {"kind": "missing", "options": ["has", "have"]},
+    "text_es": "Yo: «I have». Otra persona: «has».",
+    "why_es": "Have es la única acción que no suma una s cuando hablas de otra persona: cambia a has. «I have a store», «Rosa has a store»."
+  },
+  "hunt": [
+    {"en": "has", "es": "tiene", "say": "jas"},
+    {"en": "knows", "es": "sabe, conoce", "say": "nous"},
+    {"en": "see you soon", "es": "nos vemos pronto", "say": "sii iu sun", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "doesn't", "options": ["doesn't", "come", "knows"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Does {mate} come every day?", "es": "¿{mate} viene todos los días?", "say": "das {mate} kam EV-ri dei", "answer": "p2", "keywords": ["come"]},
+    {"id": "q2", "en": "Does {mate} know you?", "es": "¿{mate} te conoce?", "say": "das {mate} nou iu", "answer": "p3", "keywords": ["knows"]},
+    {"id": "q3", "en": "What do you talk about?", "es": "¿De qué conversan?", "say": "uat du iu tok a-BAUT", "answer": "p5", "keywords": ["talk"]}
+  ],
+  "review": [
+    {"lesson": "sales-21", "phrase": "p1"},
+    {"lesson": "sales-5", "phrase": "p1"}
+  ]
+}

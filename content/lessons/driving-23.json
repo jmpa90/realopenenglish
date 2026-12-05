@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "driving-23",
+  "topic": "driving",
+  "lesson": 23,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La vida de alguien que veo seguido",
+  "goal_es": "Vas a poder contar dónde vive esa persona, qué tiene y qué idioma habla, y preguntarle a un pasajero si vive acá.",
+  "slots": [
+    {"id": "mate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien que ves seguido por tu trabajo?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
+    {"id": "mlives", "type": "choice", "ask_es": "¿Dónde vive esa persona?", "options": [
+      {"en": "near me", "es": "cerca de mí", "say": "nir mi"},
+      {"en": "far from me", "es": "lejos de mí", "say": "far from mi"},
+      {"en": "downtown", "es": "en el centro", "say": "daun-TAUN"},
+      {"en": "in my neighborhood", "es": "en mi barrio", "say": "in mai NEI-ber-jud"},
+      {"en": "in another city", "es": "en otra ciudad", "say": "in a-NA-der SI-ti"},
+      {"en": "near my work", "es": "cerca de mi trabajo", "say": "nir mai uerk"}
+    ]},
+    {"id": "mhas", "type": "choice", "ask_es": "¿Qué tiene esa persona?", "options": [
+      {"en": "a car", "es": "un auto", "say": "a kar"},
+      {"en": "a truck", "es": "un camión", "say": "a trak"},
+      {"en": "a motorcycle", "es": "una moto", "say": "a MOU-ter-sai-kol"},
+      {"en": "a bike", "es": "una bicicleta", "say": "a baik"},
+      {"en": "a van", "es": "un furgón", "say": "a van"},
+      {"en": "a big family", "es": "una familia grande", "say": "a big FA-mi-li"},
+      {"en": "a dog", "es": "un perro", "say": "a dog"},
+      {"en": "a good job", "es": "un buen trabajo", "say": "a gud yab"}
+    ]},
+    {"id": "mlang", "type": "choice", "ask_es": "¿Qué idioma habla esa persona?", "options": [
+      {"en": "Spanish", "es": "español", "say": "SPA-nish"},
+      {"en": "a little English", "es": "un poco de inglés", "say": "a LI-tol IN-glish"},
+      {"en": "English", "es": "inglés", "say": "IN-glish"},
+      {"en": "two languages", "es": "dos idiomas", "say": "tu LAN-güi-yis"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{mate} lives {mlives}.", "es": "{mate} vive {mlives}.", "say": "{mate} livs {mlives}"},
+    {"id": "p2", "en": "{he} has {mhas}.", "es": "Tiene {mhas}.", "say": "{he} jas {mhas}"},
+    {"id": "p3", "en": "{he} speaks {mlang} at work.", "es": "En el trabajo habla {mlang}.", "say": "{he} spiiks {mlang} at uerk"},
+    {"id": "p4", "en": "Do you live here?", "es": "¿Vives acá?", "say": "du iu liv jir", "reply": {"en": "No, I'm on vacation.", "es": "No, ando de vacaciones.", "say": "nou aim on vei-KEI-shon"}},
+    {"id": "p5", "en": "We talk a lot.", "es": "Hablamos mucho.", "say": "ui tok a lat"}
+  ],
+  "words": [
+    {"en": "lives", "es": "vive", "say": "livs"},
+    {"en": "has", "es": "tiene", "say": "jas"},
+    {"en": "speaks", "es": "habla (otra persona)", "say": "spiiks"},
+    {"en": "live", "es": "vivir", "say": "liv"},
+    {"en": "We", "es": "nosotros, nosotras", "say": "ui"}
+  ],
+  "tip": {
+    "id": "has",
+    "title_es": "Otra persona: has",
+    "scene_es": "Cuentas qué tiene esa persona.",
+    "phrases": ["p2"],
+    "focus": ["has"],
+    "show": {"kind": "missing", "options": ["has", "have"]},
+    "text_es": "Yo: «I have». Otra persona: «has».",
+    "why_es": "Para ti es have: «I have a car». Para otra persona cambia a has: «He has a car», «She has a big family». No se dice haves."
+  },
+  "hunt": [
+    {"en": "lives", "es": "vive", "say": "livs"},
+    {"en": "has", "es": "tiene", "say": "jas"},
+    {"en": "on vacation", "es": "de vacaciones", "say": "on vei-KEI-shon", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "has", "options": ["has", "lives", "speaks"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where does {mate} live?", "es": "¿Dónde vive {mate}?", "say": "uer das {mate} liv", "answer": "p1", "keywords": ["lives"]},
+    {"id": "q2", "en": "Does {mate} speak English?", "es": "¿{mate} habla inglés?", "say": "das {mate} spiik IN-glish", "answer": "p3", "keywords": ["speaks"]},
+    {"id": "q3", "en": "Do you talk a lot?", "es": "¿Hablan mucho?", "say": "du iu tok a lat", "answer": "p5", "keywords": ["talk"]}
+  ],
+  "review": [
+    {"lesson": "driving-21", "phrase": "p1"},
+    {"lesson": "driving-5", "phrase": "p3"}
+  ]
+}

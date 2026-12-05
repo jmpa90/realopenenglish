@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "gardening-6",
+  "topic": "gardening",
+  "lesson": 6,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Mis plantas y yo, en un minuto",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 1 a 5 y a presentarte en un minuto.",
+  "review": [
+    {
+      "lesson": "gardening-1",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-1",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "gardening-4",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-3",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-2",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-1",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "gardening-2",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "gardening-3",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "gardening-4",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "gardening-5",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "gardening-5",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "lesson": "gardening-1",
+      "question": "q1"
+    },
+    {
+      "lesson": "gardening-1",
+      "question": "q2"
+    },
+    {
+      "lesson": "gardening-4",
+      "question": "q1"
+    },
+    {
+      "lesson": "gardening-3",
+      "question": "q1"
+    },
+    {
+      "lesson": "gardening-5",
+      "question": "q1"
+    }
+  ]
+}

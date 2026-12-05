@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "id": "business-9",
+  "topic": "business",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hice esta semana",
+  "goal_es": "Vas a poder contar lo que hiciste la semana pasada: cuánto trabajaste, con quién hablaste, qué hiciste y a dónde fuiste.",
+  "slots": [
+    {"id": "howmuch", "type": "choice", "ask_es": "¿Cuánto trabajaste la semana pasada?", "options": [
+      {"en": "a lot", "es": "mucho", "say": "a lat"},
+      {"en": "a little", "es": "poco", "say": "a LI-tol"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "on Sunday", "es": "el domingo", "say": "on SAN-dei"},
+      {"en": "six days", "es": "seis días", "say": "siks deis"},
+      {"en": "at night", "es": "de noche", "say": "at nait"}
+    ]},
+    {"id": "talkedto", "type": "choice", "ask_es": "¿Con quién hablaste de tu negocio o tu idea?", "options": [
+      {"en": "a customer", "es": "un cliente", "say": "a KAS-to-mer"},
+      {"en": "two customers", "es": "dos clientes", "say": "tu KAS-to-mers"},
+      {"en": "a friend", "es": "un amigo o una amiga", "say": "a frend"},
+      {"en": "my family", "es": "mi familia", "say": "mai FA-mi-li"},
+      {"en": "my partner", "es": "mi pareja", "say": "mai PART-ner"},
+      {"en": "many people", "es": "mucha gente", "say": "ME-ni PII-pol"}
+    ]},
+    {"id": "made", "type": "choice", "ask_es": "¿Qué hiciste?", "options": [
+      {"en": "a plan", "es": "un plan", "say": "a plan"},
+      {"en": "a list", "es": "una lista", "say": "a list"},
+      {"en": "some calls", "es": "unas llamadas", "say": "sam kols"},
+      {"en": "a sale", "es": "una venta", "say": "a seil"},
+      {"en": "a video", "es": "un video", "say": "a VI-di-ou"},
+      {"en": "something new", "es": "algo nuevo", "say": "SAM-zing nu"}
+    ]},
+    {"id": "wentto", "type": "choice", "ask_es": "¿A dónde fuiste?", "options": [
+      {"en": "the bank", "es": "al banco", "say": "de bank"},
+      {"en": "a fair", "es": "a una feria", "say": "a fer"},
+      {"en": "the post office", "es": "al correo", "say": "de poust O-fis"},
+      {"en": "a meeting", "es": "a una reunión", "say": "a MII-ting"},
+      {"en": "a class", "es": "a una clase", "say": "a klas"},
+      {"en": "the market", "es": "al mercado", "say": "de MAR-ket"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I worked {howmuch} last week.", "es": "La semana pasada trabajé {howmuch}.", "say": "ai uerkt {howmuch} last uiik"},
+    {"id": "p2", "en": "I talked to {talkedto}.", "es": "Hablé con {talkedto}.", "say": "ai tokt tu {talkedto}"},
+    {"id": "p3", "en": "I made {made}.", "es": "Hice {made}.", "say": "ai meid {made}"},
+    {"id": "p4", "en": "I went to {wentto}.", "es": "Fui {wentto}.", "say": "ai uent tu {wentto}"},
+    {"id": "p5", "en": "I learned a lot.", "es": "Aprendí mucho.", "say": "ai lernd a lat"}
+  ],
+  "words": [
+    {"en": "worked", "es": "trabajé", "say": "uerkt", "note_es": "Es el pasado de work."},
+    {"en": "talked", "es": "hablé", "say": "tokt", "note_es": "Es el pasado de talk."},
+    {"en": "made", "es": "hice", "say": "meid", "note_es": "Es el pasado de make."},
+    {"en": "went", "es": "fui", "say": "uent", "note_es": "Es el pasado de go."},
+    {"en": "learned", "es": "aprendí", "say": "lernd", "note_es": "Es el pasado de learn."}
+  ],
+  "tip": {
+    "id": "past-ed",
+    "title_es": "El pasado termina en ed",
+    "scene_es": "Cuentas cuánto trabajaste la semana pasada.",
+    "phrases": ["p1", "p2"],
+    "focus": ["worked", "talked"],
+    "show": {"kind": "missing", "options": ["worked", "work"]},
+    "text_es": "Para contar lo que ya pasó, muchas acciones terminan en «ed»: «work» pasa a «worked».",
+    "why_es": "En español cambia todo el final: trabajo, trabajé. En inglés muchas acciones solo agregan ed: work, worked; talk, talked; learn, learned. Otras cambian enteras y se aprenden como palabras: make, made; go, went."
+  },
+  "hunt": [
+    {"en": "worked", "es": "trabajé, trabajó", "say": "uerkt"},
+    {"en": "made", "es": "hice, hecho", "say": "meid"},
+    {"en": "handmade", "es": "hecho a mano", "say": "jand-MEID", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "worked", "options": ["worked", "made", "went"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "learned", "options": ["learned", "talked", "worked"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Did you work a lot last week?", "es": "¿Trabajaste mucho la semana pasada?", "say": "did iu uerk a lat last uiik", "answer": "p1", "keywords": ["worked"]},
+    {"id": "q2", "en": "Who did you talk to?", "es": "¿Con quién hablaste?", "say": "ju did iu tok tu", "answer": "p2", "keywords": ["talked"]},
+    {"id": "q3", "en": "What did you make?", "es": "¿Qué hiciste?", "say": "uat did iu meik", "answer": "p3", "keywords": ["made"]}
+  ],
+  "review": [
+    {"lesson": "business-8", "phrase": "p1"},
+    {"lesson": "business-7", "phrase": "p2"},
+    {"lesson": "business-8", "phrase": "p3"}
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "format": 2,
+  "id": "hospitality-29",
+  "topic": "hospitality",
+  "lesson": 29,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Ahora mismo",
+  "goal_es": "Vas a poder preguntar si alguien busca algo, contar qué estás haciendo y qué estás buscando, y decir «ya voy».",
+  "slots": [
+    {"id": "nowdoing", "type": "choice", "ask_es": "¿Qué estás haciendo ahora mismo?", "options": [
+      {"en": "working", "es": "trabajando", "say": "UER-king"},
+      {"en": "studying", "es": "estudiando", "say": "STA-di-ing"},
+      {"en": "resting", "es": "descansando", "say": "RES-ting"},
+      {"en": "cooking", "es": "cocinando", "say": "KU-king"},
+      {"en": "having lunch", "es": "almorzando", "say": "JA-ving lanch"},
+      {"en": "practicing English", "es": "practicando inglés", "say": "PRAK-ti-sing IN-glish"},
+      {"en": "going home", "es": "volviendo a la casa", "say": "GOU-ing joum"}
+    ]},
+    {"id": "lookfor", "type": "choice", "ask_es": "Estos días, ¿qué estás buscando?", "options": [
+      {"en": "a job", "es": "trabajo", "say": "a yab"},
+      {"en": "a new job", "es": "un trabajo nuevo", "say": "a nu yab"},
+      {"en": "more customers", "es": "más clientes", "say": "mor KAS-to-mers"},
+      {"en": "a good course", "es": "un buen curso", "say": "a gud kors"},
+      {"en": "new ideas", "es": "ideas nuevas", "say": "nu ai-DII-as"},
+      {"en": "my keys", "es": "mis llaves", "say": "mai kiis"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Are you looking for something?", "es": "¿Buscas algo?", "say": "ar iu LU-king for SAM-zing", "reply": {"en": "Yes, the bathroom.", "es": "Sí, el baño.", "say": "ies de BAZ-rum"}},
+    {"id": "p2", "en": "Right now, I'm {nowdoing}.", "es": "Ahora mismo estoy {nowdoing}.", "say": "rait nau aim {nowdoing}"},
+    {"id": "p3", "en": "I'm looking for {lookfor}.", "es": "Estoy buscando {lookfor}.", "say": "aim LU-king for {lookfor}"},
+    {"id": "p4", "en": "I'm coming. One moment, please.", "es": "Ya voy. Un momento, por favor.", "say": "aim KA-ming uan MOU-ment pliis"},
+    {"id": "p5", "en": "Are you enjoying your trip?", "es": "¿Estás disfrutando tu viaje?", "say": "ar iu en-YOI-ing ior trip", "reply": {"en": "Yes, a lot. Thank you.", "es": "Sí, mucho. Gracias.", "say": "ies a lat zank iu"}}
+  ],
+  "words": [
+    {"en": "looking for", "es": "buscando", "say": "LU-king for"},
+    {"en": "something", "es": "algo", "say": "SAM-zing"},
+    {"en": "Right now", "es": "ahora mismo", "say": "rait nau"},
+    {"en": "coming", "es": "viniendo; I'm coming es «ya voy»", "say": "KA-ming"},
+    {"en": "One moment", "es": "un momento", "say": "uan MOU-ment"},
+    {"en": "enjoying", "es": "disfrutando", "say": "en-YOI-ing"}
+  ],
+  "tip": {
+    "id": "ing-now",
+    "title_es": "Lo que pasa ahora lleva -ing",
+    "scene_es": "Cuentas qué estás buscando estos días.",
+    "phrases": ["p3"],
+    "focus": ["looking"],
+    "show": {"kind": "missing", "options": ["looking", "look"]},
+    "text_es": "Lo que pasa ahora: «I'm» y la acción con -ing: «I'm looking for».",
+    "why_es": "Para lo que está pasando en este momento se usa I'm y la acción terminada en -ing: «I'm working», «I'm looking for a job». Para preguntar se da vuelta: «Are you looking for something?»."
+  },
+  "hunt": [
+    {"en": "looking for", "es": "buscando", "say": "LU-king for"},
+    {"en": "right now", "es": "ahora mismo", "say": "rait nau"},
+    {"en": "on my way", "es": "voy en camino", "say": "on mai uei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "looking", "options": ["looking", "coming", "enjoying"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you doing right now?", "es": "¿Qué estás haciendo ahora mismo?", "say": "uat ar iu DU-ing rait nau", "answer": "p2", "keywords": ["now"]},
+    {"id": "q2", "en": "What are you looking for?", "es": "¿Qué estás buscando?", "say": "uat ar iu LU-king for", "answer": "p3", "keywords": ["looking"]},
+    {"id": "q3", "en": "Can you come, please?", "es": "¿Puedes venir, por favor?", "say": "kan iu kam pliis", "answer": "p4", "keywords": ["coming"]}
+  ],
+  "review": [
+    {"lesson": "hospitality-25", "phrase": "p1"},
+    {"lesson": "hospitality-11", "phrase": "p1"}
+  ]
+}

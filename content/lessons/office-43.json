@@ -1,0 +1,79 @@
+{
+  "format": 2,
+  "id": "office-43",
+  "topic": "office",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que pienso en una reunión",
+  "goal_es": "Vas a poder opinar en una reunión: decir que algo es buena idea, qué falta, que no estás de acuerdo o que no lo tienes claro.",
+  "slots": [
+    {"id": "more", "type": "choice", "ask_es": "¿Qué falta casi siempre en el trabajo?", "options": [
+      {"en": "time", "es": "tiempo", "say": "taim"},
+      {"en": "people", "es": "gente", "say": "PII-pol"},
+      {"en": "information", "es": "información", "say": "in-for-MEI-shon"},
+      {"en": "money", "es": "plata", "say": "MA-ni"},
+      {"en": "coffee", "es": "café", "say": "KO-fi"}
+    ]},
+    {"id": "too", "type": "choice", "ask_es": "Una idea no te convence. ¿Por qué?", "options": [
+      {"en": "expensive", "es": "caro", "say": "ik-SPEN-siv"},
+      {"en": "late", "es": "tarde", "say": "leit"},
+      {"en": "early", "es": "temprano", "say": "ER-li"},
+      {"en": "long", "es": "largo", "say": "long"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "soon", "es": "pronto", "say": "sun"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I think it's a good idea.", "es": "Creo que es una buena idea.", "say": "ai zink its a gud ai-DII-a"},
+    {"id": "p2", "en": "I think we need more {more}.", "es": "Creo que necesitamos más {more}.", "say": "ai zink ui niid mor {more}"},
+    {"id": "p3", "en": "I don't think so. It's too {too}.", "es": "No creo. Es demasiado {too}.", "say": "ai dount zink sou its tu {too}"},
+    {"id": "p4", "en": "What do you think?", "es": "¿Qué piensas tú?", "say": "uat du iu zink", "reply": {"en": "I think it's fine.", "es": "Creo que está bien.", "say": "ai zink its fain"}},
+    {"id": "p5", "en": "Maybe. I'm not sure.", "es": "A lo mejor. No estoy [seguro/a].", "say": "MEI-bi aim nat shur"}
+  ],
+  "words": [
+    {"en": "idea", "es": "idea", "say": "ai-DII-a"},
+    {"en": "we need", "es": "necesitamos", "say": "ui niid"},
+    {"en": "more", "es": "más", "say": "mor"},
+    {"en": "Maybe", "es": "a lo mejor", "say": "MEI-bi"},
+    {"en": "not sure", "es": "sin seguridad, con dudas", "say": "nat shur"}
+  ],
+  "tip": {
+    "id": "dont-think-so",
+    "title_es": "No creo: I don't think so",
+    "scene_es": "En una reunión proponen algo que no te convence.",
+    "phrases": ["p3"],
+    "focus": ["don't"],
+    "show": {"kind": "missing", "options": ["don't", "not"]},
+    "text_es": "«No creo» se dice «I don't think so». Es una forma amable de no estar de acuerdo.",
+    "why_es": "En vez de un «no» seco, en inglés se dice I don't think so y después la razón: «It's too expensive». Si no sabes, «Maybe. I'm not sure»."
+  },
+  "listen": {
+    "title_es": "Dos personas hablan en una reunión",
+    "lines": [{"who": "a", "en": "I think we need a meeting on Monday.", "es": "Creo que necesitamos una reunión el lunes.", "say": "ai zink ui niid a MII-ting on MAN-dei"}, {"who": "b", "en": "I don't think so. Monday is too early.", "es": "No creo. El lunes es demasiado pronto.", "say": "ai dount zink sou MAN-dei is tu ER-li"}, {"who": "a", "en": "What do you think about Friday?", "es": "¿Qué te parece el viernes?", "say": "uat du iu zink a-BAUT FRAI-dei"}, {"who": "b", "en": "Friday is fine. Good idea.", "es": "El viernes está bien. Buena idea.", "say": "FRAI-dei is fain gud ai-DII-a"}],
+    "gloss": [{"en": "fine", "es": "bien", "say": "fain"}, {"en": "Friday", "es": "viernes", "say": "FRAI-dei"}],
+    "about_es": ["De qué día tener una reunión", "De un informe muy largo", "De las vacaciones"]
+  },
+  "hunt": [
+    {"en": "good idea", "es": "buena idea", "say": "gud ai-DII-a"},
+    {"en": "Maybe", "es": "a lo mejor", "say": "MEI-bi"},
+    {"en": "makes sense", "es": "tiene sentido", "say": "meiks sens", "heard": true}
+  ],
+  "exercises": [
+    {"type": "order_words", "phrase": "p1"},
+    {"type": "choose_meaning", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "too", "options": ["too", "more", "sure"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Is it a good idea?", "es": "¿Es una buena idea?", "say": "is it a gud ai-DII-a", "answer": "p1", "keywords": ["think", "idea"]},
+    {"id": "q2", "en": "What do we need?", "es": "¿Qué necesitamos?", "say": "uat du ui niid", "answer": "p2", "keywords": ["need", "more"]},
+    {"id": "q3", "en": "Can we do it today?", "es": "¿Lo podemos hacer hoy?", "say": "kan ui du it tu-DEI", "answer": "p5", "keywords": ["maybe", "sure"]}
+  ],
+  "review": [
+    {"lesson": "office-41", "phrase": "p1"},
+    {"lesson": "office-39", "phrase": "p1"}
+  ]
+}

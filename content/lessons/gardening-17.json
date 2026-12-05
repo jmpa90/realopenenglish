@@ -1,0 +1,325 @@
+{
+  "format": 2,
+  "id": "gardening-17",
+  "topic": "gardening",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mis plantas y el calendario",
+  "goal_es": "Vas a poder decir en qué mes plantas más, cuántos días riegas en verano, cuánto tiempo tiene tu planta más antigua, y preguntar un precio.",
+  "slots": [
+    {
+      "id": "plantmonth",
+      "type": "choice",
+      "ask_es": "¿Cuándo plantas más?",
+      "options": [
+        {
+          "en": "August",
+          "es": "agosto",
+          "say": "O-gast"
+        },
+        {
+          "en": "September",
+          "es": "septiembre",
+          "say": "sep-TEM-ber"
+        },
+        {
+          "en": "October",
+          "es": "octubre",
+          "say": "ak-TOU-ber"
+        },
+        {
+          "en": "November",
+          "es": "noviembre",
+          "say": "nou-VEM-ber"
+        },
+        {
+          "en": "spring",
+          "es": "primavera",
+          "say": "spring"
+        },
+        {
+          "en": "fall",
+          "es": "otoño",
+          "say": "fol"
+        }
+      ]
+    },
+    {
+      "id": "wdays",
+      "type": "choice",
+      "ask_es": "En verano, ¿cuántos días a la semana riegas?",
+      "options": [
+        {
+          "en": "two",
+          "es": "dos",
+          "say": "tu"
+        },
+        {
+          "en": "three",
+          "es": "tres",
+          "say": "zrii"
+        },
+        {
+          "en": "four",
+          "es": "cuatro",
+          "say": "for"
+        },
+        {
+          "en": "five",
+          "es": "cinco",
+          "say": "faiv"
+        },
+        {
+          "en": "six",
+          "es": "seis",
+          "say": "siks"
+        },
+        {
+          "en": "seven",
+          "es": "siete",
+          "say": "SE-ven"
+        }
+      ]
+    },
+    {
+      "id": "oldage",
+      "type": "choice",
+      "ask_es": "¿Cuánto tiempo tiene tu planta más antigua?",
+      "options": [
+        {
+          "en": "six months",
+          "es": "seis meses",
+          "say": "siks manz"
+        },
+        {
+          "en": "one year",
+          "es": "un año",
+          "say": "uan yir"
+        },
+        {
+          "en": "two years",
+          "es": "dos años",
+          "say": "tu yirs"
+        },
+        {
+          "en": "five years",
+          "es": "cinco años",
+          "say": "faiv yirs"
+        },
+        {
+          "en": "ten years",
+          "es": "diez años",
+          "say": "ten yirs"
+        },
+        {
+          "en": "twenty years",
+          "es": "veinte años",
+          "say": "TUEN-ti yirs"
+        },
+        {
+          "en": "thirty years",
+          "es": "treinta años",
+          "say": "ZER-ti yirs"
+        },
+        {
+          "en": "fifty years",
+          "es": "cincuenta años",
+          "say": "FIF-ti yirs"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I plant a lot in {plantmonth}.",
+      "es": "Planto harto en {plantmonth}.",
+      "say": "ai plant a lat in {plantmonth}"
+    },
+    {
+      "id": "p2",
+      "en": "In summer, I water {wdays} days a week.",
+      "es": "En verano riego {wdays} días a la semana.",
+      "say": "in SA-mer ai UO-ter {wdays} deis a uiik"
+    },
+    {
+      "id": "p3",
+      "en": "My oldest plant is {oldage} old.",
+      "es": "Mi planta más antigua tiene {oldage}.",
+      "say": "mai OUL-dest plant is {oldage} ould"
+    },
+    {
+      "id": "p4",
+      "en": "How much is this plant?",
+      "es": "¿Cuánto cuesta esta planta?",
+      "say": "jau mach is dis plant",
+      "reply": {
+        "en": "Five thousand pesos.",
+        "es": "Cinco mil pesos.",
+        "say": "faiv ZAU-sand PEI-sous"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "When do you plant?",
+      "es": "¿Cuándo plantas tú?",
+      "say": "uen du iu plant",
+      "reply": {
+        "en": "In September.",
+        "es": "En septiembre.",
+        "say": "in sep-TEM-ber"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "in",
+      "es": "en",
+      "say": "in",
+      "note_es": "Va antes del mes y de la estación: in October, in summer."
+    },
+    {
+      "en": "summer",
+      "es": "verano",
+      "say": "SA-mer"
+    },
+    {
+      "en": "days",
+      "es": "días",
+      "say": "deis"
+    },
+    {
+      "en": "My oldest",
+      "es": "mi… más antiguo, más antigua",
+      "say": "mai OUL-dest"
+    },
+    {
+      "en": "old",
+      "es": "de edad, antiguo",
+      "say": "ould",
+      "note_es": "Ten years old es «tiene diez años»."
+    },
+    {
+      "en": "How much",
+      "es": "cuánto cuesta, cuánto es",
+      "say": "jau mach"
+    }
+  ],
+  "tip": {
+    "id": "months-in",
+    "title_es": "El mes va con in",
+    "scene_es": "Te preguntan cuándo plantas más.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "in"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ]
+    },
+    "text_es": "El mes y la estación llevan «in»: «in September», «in spring».",
+    "why_es": "En español decimos «en septiembre» y «en primavera». En inglés los dos llevan in: «in September», «in spring». Los meses se escriben con mayúscula. En Chile se planta harto de agosto a noviembre."
+  },
+  "hunt": [
+    {
+      "en": "summer",
+      "es": "verano",
+      "say": "SA-mer"
+    },
+    {
+      "en": "How much",
+      "es": "cuánto cuesta",
+      "say": "jau mach"
+    },
+    {
+      "en": "growing season",
+      "es": "temporada de cultivo",
+      "say": "GROU-ing SII-son",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "days",
+      "options": [
+        "days",
+        "old",
+        "much"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When do you plant a lot?",
+      "es": "¿Cuándo plantas harto?",
+      "say": "uen du iu plant a lat",
+      "answer": "p1",
+      "keywords": [
+        "plant",
+        "lot"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How often do you water in summer?",
+      "es": "¿Cada cuánto riegas en verano?",
+      "say": "jau O-fen du iu UO-ter in SA-mer",
+      "answer": "p2",
+      "keywords": [
+        "days",
+        "week"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How old is your oldest plant?",
+      "es": "¿Cuánto tiempo tiene tu planta más antigua?",
+      "say": "jau ould is ior OUL-dest plant",
+      "answer": "p3",
+      "keywords": [
+        "oldest",
+        "old"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "gardening-7",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-11",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "gardening-15",
+      "phrase": "p3"
+    }
+  ]
+}

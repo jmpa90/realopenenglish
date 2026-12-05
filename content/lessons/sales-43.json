@@ -1,0 +1,89 @@
+{
+  "format": 2,
+  "id": "sales-43",
+  "topic": "sales",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que pienso",
+  "goal_es": "Vas a poder dar tu opinión cuando un cliente te la pide, decir qué falta en tu trabajo, decir que no crees y contar cuándo te sientes feliz.",
+  "slots": [
+    {"id": "itis", "type": "choice", "ask_es": "Un cliente te pide tu opinión. ¿Qué le dices más seguido?", "options": [
+      {"en": "perfect for you", "es": "perfecto para ti", "say": "PER-fekt for iu"},
+      {"en": "very nice", "es": "muy lindo", "say": "VE-ri nais"},
+      {"en": "a good price", "es": "un buen precio", "say": "a gud prais"},
+      {"en": "a good idea", "es": "una buena idea", "say": "a gud ai-DII-a"},
+      {"en": "too big", "es": "muy grande", "say": "tu big"},
+      {"en": "too small", "es": "muy chico", "say": "tu smol"}
+    ]},
+    {"id": "needmore", "type": "choice", "ask_es": "¿Qué crees que falta más en tu trabajo?", "options": [
+      {"en": "people", "es": "gente", "say": "PII-pol"},
+      {"en": "time", "es": "tiempo", "say": "taim"},
+      {"en": "customers", "es": "clientes", "say": "KAS-to-mers"},
+      {"en": "space", "es": "espacio", "say": "speis"},
+      {"en": "sales", "es": "ventas", "say": "seils"}
+    ]},
+    {"id": "happywhen", "type": "choice", "ask_es": "¿Cuándo te sientes feliz en el trabajo?", "options": [
+      {"en": "I sell more", "es": "vendo más", "say": "ai sel mor"},
+      {"en": "I help someone", "es": "ayudo a alguien", "say": "ai jelp SAM-uan"},
+      {"en": "people say thanks", "es": "me dan las gracias", "say": "PII-pol sei zanks"},
+      {"en": "it's quiet", "es": "está tranquilo", "say": "its KUAI-et"},
+      {"en": "it's busy", "es": "hay movimiento", "say": "its BI-si"},
+      {"en": "I go home", "es": "me voy a la casa", "say": "ai gou joum"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What do you think?", "es": "¿Qué piensas tú?", "say": "uat du iu zink", "reply": {"en": "I think it's very nice.", "es": "Creo que es muy lindo.", "say": "ai zink its VE-ri nais"}},
+    {"id": "p2", "en": "I think it's {itis}.", "es": "Creo que es {itis}.", "say": "ai zink its {itis}"},
+    {"id": "p3", "en": "I think we need more {needmore}.", "es": "Creo que necesitamos más {needmore}.", "say": "ai zink ui niid mor {needmore}"},
+    {"id": "p4", "en": "I don't think so. It's not expensive.", "es": "No creo. No es caro.", "say": "ai dount zink sou its nat ik-SPEN-siv"},
+    {"id": "p5", "en": "I feel happy when {happywhen}.", "es": "Me siento feliz cuando {happywhen}.", "say": "ai fiil JA-pi uen {happywhen}"}
+  ],
+  "words": [
+    {"en": "not", "es": "no", "say": "nat"},
+    {"en": "expensive", "es": "caro, cara", "say": "ik-SPEN-siv"},
+    {"en": "happy", "es": "feliz, [contento/a]", "say": "JA-pi"},
+    {"en": "when", "es": "cuando", "say": "uen"}
+  ],
+  "tip": {
+    "id": "i-think",
+    "title_es": "«Creo que» es I think",
+    "scene_es": "Un cliente te pide tu opinión.",
+    "phrases": ["p2"],
+    "focus": ["I think"],
+    "show": {"kind": "match", "chunks": [{"es": "Creo que", "en": "I think"}, {"es": "es {itis}", "en": "it's {itis}"}]},
+    "text_es": "«Creo que» es «I think». En inglés no hace falta el «que».",
+    "why_es": "Para dar tu opinión sin sonar tajante, empieza con I think: «I think it's a good price». En español decimos «creo que»; en inglés ese «que» casi nunca se dice."
+  },
+  "hunt": [
+    {"en": "I think", "es": "creo", "say": "ai zink"},
+    {"en": "expensive", "es": "caro", "say": "ik-SPEN-siv"},
+    {"en": "good choice", "es": "buena elección", "say": "gud chois", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "need", "options": ["need", "think", "feel"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you think of this one?", "es": "¿Qué te parece este?", "say": "uat du iu zink ov dis uan", "answer": "p2", "keywords": ["think"]},
+    {"id": "q2", "en": "What do you need at work?", "es": "¿Qué necesitan en tu trabajo?", "say": "uat du iu niid at uerk", "answer": "p3", "keywords": ["need"]},
+    {"id": "q3", "en": "Is it expensive?", "es": "¿Es caro?", "say": "is it ik-SPEN-siv", "answer": "p4", "keywords": ["think"]}
+  ],
+  "review": [
+    {"lesson": "sales-41", "phrase": "p1"},
+    {"lesson": "sales-41", "phrase": "p2"}
+  ],
+  "listen": {
+    "title_es": "Un cliente y alguien que atiende",
+    "lines": [
+      {"who": "a", "en": "What do you think?", "es": "¿Qué piensas tú?", "say": "uat du iu zink"},
+      {"who": "b", "en": "I think it's too big.", "es": "Creo que es muy grande.", "say": "ai zink its tu big"},
+      {"who": "a", "en": "Is it expensive?", "es": "¿Es caro?", "say": "is it ik-SPEN-siv"},
+      {"who": "b", "en": "I don't think so. It's a good price.", "es": "No creo. Es un buen precio.", "say": "ai dount zink sou its a gud prais"}
+    ],
+    "about_es": ["De algo que quiere comprar", "De su familia", "De dónde almorzar"]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": 2,
+  "id": "driving-17",
+  "topic": "driving",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La hora y el aeropuerto",
+  "goal_es": "Vas a poder preguntar a qué hora es un vuelo, decir a qué hora puedes llevar a alguien, a cuántos minutos queda el aeropuerto y cuántas horas trabajas.",
+  "slots": [
+    {"id": "pickup", "type": "choice", "ask_es": "¿A qué hora puedes pasar a buscar a alguien mañana?", "options": [
+      {"en": "five", "es": "las cinco", "say": "faiv"},
+      {"en": "six thirty", "es": "las seis y media", "say": "siks ZER-ti"},
+      {"en": "seven", "es": "las siete", "say": "SE-ven"},
+      {"en": "eight thirty", "es": "las ocho y media", "say": "eit ZER-ti"},
+      {"en": "nine", "es": "las nueve", "say": "nain"},
+      {"en": "ten", "es": "las diez", "say": "ten"},
+      {"en": "noon", "es": "mediodía", "say": "nun"}
+    ]},
+    {"id": "mins", "type": "choice", "ask_es": "¿A cuántos minutos te queda el aeropuerto más cercano?", "options": [
+      {"en": "ten", "es": "diez", "say": "ten"},
+      {"en": "fifteen", "es": "quince", "say": "fif-TIIN"},
+      {"en": "twenty", "es": "veinte", "say": "TUEN-ti"},
+      {"en": "thirty", "es": "treinta", "say": "ZER-ti"},
+      {"en": "forty", "es": "cuarenta", "say": "FOR-ti"},
+      {"en": "fifty", "es": "cincuenta", "say": "FIF-ti"}
+    ]},
+    {"id": "nhours", "type": "choice", "ask_es": "¿Cuántas horas trabajas en un día normal?", "options": [
+      {"en": "six", "es": "seis", "say": "siks"},
+      {"en": "eight", "es": "ocho", "say": "eit"},
+      {"en": "ten", "es": "diez", "say": "ten"},
+      {"en": "twelve", "es": "doce", "say": "tuelv"},
+      {"en": "fourteen", "es": "catorce", "say": "for-TIIN"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What time is your flight?", "es": "¿A qué hora es tu vuelo?", "say": "uat taim is ior flait", "reply": {"en": "At ten thirty.", "es": "A las diez y media.", "say": "at ten ZER-ti"}},
+    {"id": "p2", "en": "I can take you at {pickup}.", "es": "Te puedo llevar a {pickup}.", "say": "ai kan teik iu at {pickup}"},
+    {"id": "p3", "en": "It's {mins} minutes to the airport.", "es": "Son {mins} minutos al aeropuerto.", "say": "its {mins} MI-nits tu de ER-port"},
+    {"id": "p4", "en": "I work {nhours} hours a day.", "es": "Trabajo {nhours} horas al día.", "say": "ai uerk {nhours} AU-ers a dei"},
+    {"id": "p5", "en": "At {pickup}? OK, no problem.", "es": "¿A {pickup}? Ya, no hay problema.", "say": "at {pickup} ou-KEI nou PRA-blem"}
+  ],
+  "words": [
+    {"en": "flight", "es": "vuelo", "say": "flait"},
+    {"en": "minutes", "es": "minutos", "say": "MI-nits"},
+    {"en": "the airport", "es": "el aeropuerto", "say": "de ER-port"},
+    {"en": "OK", "es": "ya, bueno", "say": "ou-KEI"},
+    {"en": "no problem", "es": "no hay problema", "say": "nou PRA-blem"}
+  ],
+  "tip": {
+    "id": "what-time",
+    "title_es": "La hora se pregunta con What time",
+    "scene_es": "Un pasajero va al aeropuerto y quieres saber la hora de su vuelo.",
+    "phrases": ["p1"],
+    "focus": ["time"],
+    "show": {"kind": "missing", "options": ["time", "many"]},
+    "text_es": "Para preguntar la hora: «What time». Después va lo que quieres saber.",
+    "why_es": "En español decimos «¿A qué hora…?». En inglés es What time, al principio: «What time is your flight?». Para preguntar cuántas horas, en cambio, es How many: «How many hours do you work?»."
+  },
+  "hunt": [
+    {"en": "flight", "es": "vuelo", "say": "flait"},
+    {"en": "the airport", "es": "el aeropuerto", "say": "de ER-port"},
+    {"en": "boarding time", "es": "hora de embarque", "say": "BOR-ding taim", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "take", "options": ["take", "work", "time"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What time can you take me?", "es": "¿A qué hora me puedes llevar?", "say": "uat taim kan iu teik mi", "answer": "p2", "keywords": ["take"]},
+    {"id": "q2", "en": "How far is the airport?", "es": "¿Qué tan lejos queda el aeropuerto?", "say": "jau far is de ER-port", "answer": "p3", "keywords": ["minutes"]},
+    {"id": "q3", "en": "How many hours do you work?", "es": "¿Cuántas horas trabajas?", "say": "jau ME-ni AU-ers du iu uerk", "answer": "p4", "keywords": ["hours"]}
+  ],
+  "review": [
+    {"lesson": "driving-7", "phrase": "p2"},
+    {"lesson": "driving-11", "phrase": "p1"}
+  ]
+}

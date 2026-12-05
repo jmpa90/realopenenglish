@@ -1,0 +1,104 @@
+{
+  "format": 2,
+  "id": "business-51",
+  "topic": "business",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi sueño, antes y ahora",
+  "goal_es": "Vas a poder contar tu historia: que hace un tiempo era solo un sueño, cómo estabas cuando tuviste la idea y qué quieres lograr algún día.",
+  "slots": [
+    {"id": "ago", "type": "choice", "ask_es": "¿Hace cuánto tuviste la idea de tu negocio?", "options": [
+      {"en": "a month", "es": "un mes", "say": "a manz"},
+      {"en": "six months", "es": "seis meses", "say": "siks manz"},
+      {"en": "a year", "es": "un año", "say": "a yir"},
+      {"en": "two years", "es": "dos años", "say": "tu yirs"},
+      {"en": "five years", "es": "cinco años", "say": "faiv yirs"},
+      {"en": "ten years", "es": "diez años", "say": "ten yirs"},
+      {"en": "many years", "es": "muchos años", "say": "ME-ni yirs"}
+    ]},
+    {"id": "nowits", "type": "choice", "ask_es": "¿Y qué es ahora?", "options": [
+      {"en": "my business", "es": "mi negocio", "say": "mai BIS-nes"},
+      {"en": "my work", "es": "mi trabajo", "say": "mai uerk"},
+      {"en": "my plan", "es": "mi plan", "say": "mai plan"},
+      {"en": "my life", "es": "mi vida", "say": "mai laif"}
+    ]},
+    {"id": "ideawas", "type": "choice", "ask_es": "¿Cómo estabas cuando tuviste la idea?", "options": [
+      {"en": "nervous", "es": "[nervioso/a]", "say": "NER-vas"},
+      {"en": "happy", "es": "feliz", "say": "JA-pi"},
+      {"en": "very excited", "es": "muy [entusiasmado/a]", "say": "VE-ri ik-SAI-tid"},
+      {"en": "scared", "es": "[asustado/a]", "say": "skerd"},
+      {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"},
+      {"en": "sure", "es": "[seguro/a]", "say": "shur"}
+    ]},
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
+      {"en": "sell more", "es": "vender más", "say": "sel mor"},
+      {"en": "grow", "es": "crecer", "say": "grou"},
+      {"en": "open a store", "es": "abrir una tienda", "say": "OU-pen a stor"},
+      {"en": "hire people", "es": "contratar gente", "say": "JAI-er PII-pol"},
+      {"en": "sell online", "es": "vender por internet", "say": "sel ON-lain"},
+      {"en": "sell abroad", "es": "vender en el extranjero", "say": "sel a-BROD"},
+      {"en": "work less", "es": "trabajar menos", "say": "uerk les"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "It was only a dream {ago} ago.", "es": "Hace {ago}, era solo un sueño.", "say": "it uas OUN-li a driim {ago} a-GOU"},
+    {"id": "p2", "en": "Now it's {nowits}.", "es": "Ahora es {nowits}.", "say": "nau its {nowits}"},
+    {"id": "p3", "en": "When I had the idea, I was {ideawas}.", "es": "Cuando tuve la idea, estaba {ideawas}.", "say": "uen ai jad de ai-DII-a ai uas {ideawas}"},
+    {"id": "p4", "en": "What's your dream for the future?", "es": "¿Cuál es tu sueño para el futuro?", "say": "uats ior driim for de FIU-cher", "reply": {"en": "I want to open a store.", "es": "Quiero abrir una tienda.", "say": "ai uant tu OU-pen a stor"}},
+    {"id": "p5", "en": "One day, I want to {goal}.", "es": "Algún día quiero {goal}.", "say": "uan dei ai uant tu {goal}"}
+  ],
+  "words": [
+    {"en": "only", "es": "solo, solamente", "say": "OUN-li"},
+    {"en": "a dream", "es": "un sueño", "say": "a driim"},
+    {"en": "What's", "es": "cuál es, qué es", "say": "uats"},
+    {"en": "the future", "es": "el futuro", "say": "de FIU-cher"},
+    {"en": "One day", "es": "algún día", "say": "uan dei"}
+  ],
+  "tip": {
+    "id": "now-i",
+    "title_es": "Antes y ahora: It was, Now it's",
+    "scene_es": "Cuentas cómo cambió tu idea con el tiempo.",
+    "phrases": ["p2", "p1"],
+    "focus": ["it's", "was"],
+    "show": {"kind": "missing", "options": ["it's", "it was"]},
+    "text_es": "Lo de antes va con «It was». Lo de hoy, con «Now it's».",
+    "why_es": "Una historia tiene un antes y un ahora. El antes va en pasado: «It was only a dream». El ahora, en presente y con Now adelante: «Now it's my business». Con esas dos frases ya contaste tu historia."
+  },
+  "listen": {
+    "title_es": "Alguien cuenta cómo empezó",
+    "lines": [
+      {"who": "a", "en": "When did you start your business?", "es": "¿Cuándo empezaste tu negocio?", "say": "uen did iu start ior BIS-nes"},
+      {"who": "b", "en": "Ten years ago. It was only a dream.", "es": "Hace diez años. Era solo un sueño.", "say": "ten yirs a-GOU it uas OUN-li a driim"},
+      {"who": "a", "en": "And now?", "es": "¿Y ahora?", "say": "and nau"},
+      {"who": "b", "en": "Now I work for myself. I love it.", "es": "Ahora trabajo por mi cuenta. Me encanta.", "say": "nau ai uerk for mai-SELF ai lav it"}
+    ],
+    "gloss": [
+      {"en": "love", "es": "encantar, amar", "say": "lav"}
+    ],
+    "about_es": ["De cómo empezó un negocio", "De un viaje de hace diez años", "De lo que van a hacer mañana"]
+  },
+  "hunt": [
+    {"en": "a dream", "es": "un sueño", "say": "a driim"},
+    {"en": "the future", "es": "el futuro", "say": "de FIU-cher"},
+    {"en": "dream big", "es": "sueña en grande", "say": "driim big", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "dream", "options": ["dream", "future", "only"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When was it only a dream?", "es": "¿Cuándo era solo un sueño?", "say": "uen uas it OUN-li a driim", "answer": "p1", "keywords": ["dream", "ago"]},
+    {"id": "q2", "en": "What is it now?", "es": "¿Qué es ahora?", "say": "uat is it nau", "answer": "p2", "keywords": ["now"]},
+    {"id": "q3", "en": "How did you feel then?", "es": "¿Cómo te sentías entonces?", "say": "jau did iu fiil den", "answer": "p3", "keywords": ["was"]}
+  ],
+  "review": [
+    {"lesson": "business-49", "phrase": "p1"},
+    {"lesson": "business-49", "phrase": "p3"},
+    {"lesson": "business-37", "phrase": "p1"}
+  ]
+}

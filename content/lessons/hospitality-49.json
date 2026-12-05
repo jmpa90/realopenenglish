@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "hospitality-49",
+  "topic": "hospitality",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo empecé",
+  "goal_es": "Vas a poder contar qué querías hacer de niño o niña, cuándo empezaste con el inglés y qué haces ahora, y preguntar a un turista si es su primera vez en Chile.",
+  "slots": [
+    {"id": "youngwant", "type": "choice", "ask_es": "De [chico/a], ¿qué querías hacer?", "options": [
+      {"en": "travel", "es": "viajar", "say": "TRA-vel"},
+      {"en": "cook", "es": "cocinar", "say": "kuk"},
+      {"en": "meet people", "es": "conocer gente", "say": "miit PII-pol"},
+      {"en": "help people", "es": "ayudar a la gente", "say": "jelp PII-pol"},
+      {"en": "sing", "es": "cantar", "say": "sing"},
+      {"en": "be famous", "es": "ser [famoso/a]", "say": "bi FEI-mas"},
+      {"en": "study", "es": "estudiar", "say": "STA-di"}
+    ]},
+    {"id": "agos", "type": "choice", "ask_es": "¿Cuándo empezaste a aprender inglés?", "options": [
+      {"en": "this year", "es": "este año", "say": "dis yir"},
+      {"en": "last year", "es": "el año pasado", "say": "last yir"},
+      {"en": "this month", "es": "este mes", "say": "dis manz"},
+      {"en": "two months ago", "es": "hace dos meses", "say": "tu manz a-GOU"},
+      {"en": "many years ago", "es": "hace muchos años", "say": "ME-ni yirs a-GOU"},
+      {"en": "at school", "es": "en el colegio", "say": "at skul"}
+    ]},
+    {"id": "nowi", "type": "choice", "ask_es": "¿Qué haces ahora?", "options": [
+      {"en": "study", "es": "estudio", "say": "STA-di"},
+      {"en": "work", "es": "trabajo", "say": "uerk"},
+      {"en": "cook every day", "es": "cocino todos los días", "say": "kuk EV-ri dei"},
+      {"en": "help my family", "es": "ayudo a mi familia", "say": "jelp mai FA-mi-li"},
+      {"en": "look for work", "es": "busco trabajo", "say": "luk for uerk"},
+      {"en": "speak a little", "es": "hablo un poco", "say": "spiik a LI-tol"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "When I was young, I wanted to {youngwant}.", "es": "Cuando era [chico/a], quería {youngwant}.", "say": "uen ai uas iang ai UAN-tid tu {youngwant}"},
+    {"id": "p2", "en": "I started to learn English {agos}.", "es": "Empecé a aprender inglés {agos}.", "say": "ai STAR-tid tu lern IN-glish {agos}"},
+    {"id": "p3", "en": "Now I {nowi}.", "es": "Ahora {nowi}.", "say": "nau ai {nowi}"},
+    {"id": "p4", "en": "Is this your first time in Chile?", "es": "¿Es tu primera vez en Chile?", "say": "is dis ior ferst taim in CHI-li", "reply": {"en": "Yes, it is. I love it.", "es": "Sí. Me encanta.", "say": "ies it is ai lav it"}},
+    {"id": "p5", "en": "I'm still learning, and I like it.", "es": "Todavía estoy aprendiendo, y me gusta.", "say": "aim stil LER-ning and ai laik it"}
+  ],
+  "words": [
+    {"en": "young", "es": "joven; de [chico/a]", "say": "iang"},
+    {"en": "wanted", "es": "quería", "say": "UAN-tid"},
+    {"en": "started", "es": "empecé", "say": "STAR-tid"},
+    {"en": "still learning", "es": "todavía aprendiendo", "say": "stil LER-ning"}
+  ],
+  "tip": {
+    "id": "when-i-was",
+    "title_es": "Cuando era joven: When I was young",
+    "scene_es": "Cuentas qué querías hacer de niño o niña.",
+    "phrases": ["p1"],
+    "focus": ["When"],
+    "show": {"kind": "missing", "options": ["When", "Then"]},
+    "text_es": "«Cuando era joven» es «When I was young». Después va lo que pasaba.",
+    "why_es": "Para empezar tu historia: «When I was young», y después de la coma, lo que querías o hacías: «I wanted to travel». Sirve igual para hombres y mujeres."
+  },
+  "hunt": [
+    {"en": "young", "es": "joven", "say": "iang"},
+    {"en": "started", "es": "empecé", "say": "STAR-tid"},
+    {"en": "first time here", "es": "primera vez aquí", "say": "ferst taim jir", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "now", "options": ["now", "when", "still"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "wanted", "options": ["wanted", "started", "learning"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did you want to do?", "es": "¿Qué querías hacer?", "say": "uat did iu uant tu du", "answer": "p1", "keywords": ["wanted"]},
+    {"id": "q2", "en": "When did you start English?", "es": "¿Cuándo empezaste con el inglés?", "say": "uen did iu start IN-glish", "answer": "p2", "keywords": ["started"]},
+    {"id": "q3", "en": "What do you do now?", "es": "¿Qué haces ahora?", "say": "uat du iu du nau", "answer": "p3", "keywords": ["now"]}
+  ],
+  "review": [
+    {"lesson": "hospitality-47", "phrase": "p1"},
+    {"lesson": "hospitality-45", "phrase": "p2"}
+  ]
+}

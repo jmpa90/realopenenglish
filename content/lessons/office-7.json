@@ -1,0 +1,84 @@
+{
+  "format": 2,
+  "id": "office-7",
+  "topic": "office",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Horas, días y reuniones",
+  "goal_es": "Vas a poder decir a qué hora empiezas, cuántos días trabajas y cuándo hay mucho trabajo, y preguntar cuándo es la reunión.",
+  "slots": [
+    {"id": "start", "type": "choice", "ask_es": "¿A qué hora empiezas a trabajar?", "options": [
+      {"en": "seven", "es": "siete", "say": "SE-ven"},
+      {"en": "eight", "es": "ocho", "say": "eit"},
+      {"en": "eight thirty", "es": "ocho y media", "say": "eit ZER-ti"},
+      {"en": "nine", "es": "nueve", "say": "nain"},
+      {"en": "nine thirty", "es": "nueve y media", "say": "nain ZER-ti"},
+      {"en": "ten", "es": "diez", "say": "ten"}
+    ]},
+    {"id": "ndays", "type": "choice", "ask_es": "¿Cuántos días trabajas a la semana?", "options": [
+      {"en": "five", "es": "cinco", "say": "faiv"},
+      {"en": "six", "es": "seis", "say": "siks"},
+      {"en": "four", "es": "cuatro", "say": "for"},
+      {"en": "three", "es": "tres", "say": "zrii"},
+      {"en": "two", "es": "dos", "say": "tu"},
+      {"en": "seven", "es": "siete", "say": "SE-ven"}
+    ]},
+    {"id": "busywhen", "type": "choice", "ask_es": "¿Cuándo hay mucho trabajo?", "options": [
+      {"en": "on Mondays", "es": "los lunes", "say": "on MAN-deis"},
+      {"en": "on Fridays", "es": "los viernes", "say": "on FRAI-deis"},
+      {"en": "this week", "es": "esta semana", "say": "dis uiik"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "in December", "es": "en diciembre", "say": "in di-SEM-ber"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I start at {start}.", "es": "Empiezo a las {start}.", "say": "ai start at {start}"},
+    {"id": "p2", "en": "I work {ndays} days a week.", "es": "Trabajo {ndays} días a la semana.", "say": "ai uerk {ndays} deis a uiik"},
+    {"id": "p3", "en": "There's a lot of work {busywhen}.", "es": "Hay mucho trabajo {busywhen}.", "say": "ders a lat ov uerk {busywhen}"},
+    {"id": "p4", "en": "When is the meeting?", "es": "¿Cuándo es la reunión?", "say": "uen is de MII-ting"},
+    {"id": "p5", "en": "How many people work here?", "es": "¿Cuántas personas trabajan aquí?", "say": "jau ME-ni PII-pol uerk jir"}
+  ],
+  "words": [
+    {"en": "I start", "es": "empiezo", "say": "ai start"},
+    {"en": "days a week", "es": "días a la semana", "say": "deis a uiik"},
+    {"en": "There's", "es": "hay", "say": "ders"},
+    {"en": "When is", "es": "cuándo es", "say": "uen is"},
+    {"en": "the meeting", "es": "la reunión", "say": "de MII-ting"},
+    {"en": "How many", "es": "cuántos, cuántas", "say": "jau ME-ni"},
+    {"en": "here", "es": "aquí", "say": "jir"}
+  ],
+  "tip": {
+    "id": "time-at-on",
+    "title_es": "La hora va con at",
+    "scene_es": "Te preguntan a qué hora empiezas.",
+    "phrases": ["p1"],
+    "focus": ["at"],
+    "show": {"kind": "missing", "options": ["at", "on", "in"]},
+    "text_es": "Con la hora, «at»: «at nine». Con el día, «on»: «on Mondays».",
+    "why_es": "En español decimos «a las nueve» y «los lunes». En inglés la hora lleva at, «at nine», y el día lleva on, «on Mondays»."
+  },
+  "hunt": [
+    {"en": "meeting", "es": "reunión", "say": "MII-ting"},
+    {"en": "How many", "es": "cuántos, cuántas", "say": "jau ME-ni"},
+    {"en": "nine to five", "es": "de nueve a cinco, el horario de oficina", "say": "nain tu faiv", "heard": true}
+  ],
+  "exercises": [
+    {"type": "fill_gap", "phrase": "p1", "gap": "at", "options": ["at", "here", "days"]},
+    {"type": "choose_meaning", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What time do you start?", "es": "¿A qué hora empiezas?", "say": "uat taim du iu start", "answer": "p1", "keywords": ["start", "at"]},
+    {"id": "q2", "en": "How many days do you work?", "es": "¿Cuántos días trabajas?", "say": "jau ME-ni deis du iu uerk", "answer": "p2", "keywords": ["days"]},
+    {"id": "q3", "en": "When is there a lot of work?", "es": "¿Cuándo hay mucho trabajo?", "say": "uen is der a lat ov uerk", "answer": "p3", "keywords": ["work"]}
+  ],
+  "review": [
+    {"lesson": "office-4", "phrase": "p1"},
+    {"lesson": "office-5", "phrase": "p1"},
+    {"lesson": "office-2", "phrase": "p1"}
+  ]
+}

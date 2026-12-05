@@ -13,7 +13,7 @@
       "keywords": ["formula 1", "formula1", "formula uno", "formula one", "fromula 1", "la formula", "f1", "f 1", "gran premio", "grand prix", "automovilismo", "monoplaza*", "pole position", "pit stop", "pits", "ferrari", "mclaren", "mc laren", "red bull", "aston martin", "verstappen", "hamilton", "leclerc", "norris", "piastri", "sainz", "fernando alonso", "checo perez", "colapinto", "senna", "schumacher", "carreras de autos", "carreras de formula"]
     },
     {
-      "id": "fitness", "kind": "hobby", "name_es": "Deporte y ejercicio", "emoji": "🏃", "sessions": 3,
+      "id": "fitness", "kind": "hobby", "name_es": "Deporte y ejercicio", "emoji": "🏃", "sessions": 12,
       "search_en": ["workout at home", "running tips"],
       "keywords": ["deporte*", "ejercicio*", "gimnasio", "gym", "gim", "entren*", "pesas", "crossfit", "correr", "corro", "trot*", "running", "maraton*", "bicicleta", "bici", "ciclis*", "pedale*", "natacion", "nadar", "nado", "piscina", "yoga", "pilates", "tenis", "padel", "basquet*", "basket*", "voleibol", "volley", "voley", "caminar", "caminata*", "trekking", "senderismo", "subir cerros", "zumba", "boxeo", "artes marciales", "karate", "surf", "skate", "ski", "esqui*", "rugby", "handball", "golf", "atletismo"],
       "broad": ["bicicleta", "bici", "ciclis*", "pedale*", "natacion", "nadar", "nado", "piscina", "yoga", "pilates", "tenis", "padel", "basquet*", "basket*", "voleibol", "volley", "voley", "trekking", "senderismo", "subir cerros", "zumba", "boxeo", "artes marciales", "karate", "surf", "skate", "ski", "esqui*", "rugby", "handball", "golf", "atletismo"]
@@ -70,7 +70,7 @@
       ]}
     },
     {
-      "id": "gardening", "kind": "hobby", "name_es": "Jardín y plantas", "emoji": "🌱", "sessions": 3,
+      "id": "gardening", "kind": "hobby", "name_es": "Jardín y plantas", "emoji": "🌱", "sessions": 12,
       "search_en": ["garden tour", "growing tomatoes"],
       "keywords": ["jardin", "jardines", "jardiner*", "planta*", "huerto*", "huerta*", "flor", "flores", "rosas", "suculenta*", "cactus", "arbol*", "regar", "riego", "sembrar", "siembra", "cosecha*", "tomates", "maceta*", "macetero*", "compost*", "invernadero", "parcela", "campo", "cesped", "pasto", "podar", "poda", "bonsai", "orquidea*"]
     },
@@ -107,13 +107,13 @@
       "keywords": ["programador*", "programacion", "programar", "programo", "desarrollador*", "developer", "dev", "software", "informatic*", "computacion", "computador*", "en sistemas", "de sistemas", "codigo", "codear", "backend", "back end", "frontend", "front end", "full stack", "fullstack", "javascript", "java", "react", "web", "desarrollo web", "desarrollo de apps", "aplicaciones moviles", "soporte tecnico", "soporte ti", "area ti", "tecnologia*", "ciberseguridad", "devops", "cloud", "aws", "qa", "tester", "linux", "github", "hacker*", "tech"]
     },
     {
-      "id": "office", "kind": "job", "name_es": "Oficina y administración", "emoji": "🗂️", "sessions": 3,
+      "id": "office", "kind": "job", "name_es": "Oficina y administración", "emoji": "🗂️", "sessions": 12,
       "search_en": ["office day in the life", "business English for beginners"],
       "keywords": ["oficina*", "administra*", "secretari*", "asistente*", "recepcionista", "contab*", "contador*", "finanzas", "financier*", "banco*", "bancari*", "recursos humanos", "rrhh", "rr hh", "excel", "planilla*", "reunion*", "correo*", "email*", "mail", "informes", "gerente*", "jefe*", "jefa", "jefatura", "ejecutiv*", "analista*", "abogad*", "estudio juridico", "ingenier*", "proyectos", "project manager", "logistica", "adquisiciones", "auditor*", "marketing", "publicidad", "comunicaciones", "periodis*", "funcionari*", "municipalidad", "sector publico"],
       "broad": ["contab*", "contador*", "finanzas", "financier*", "banco*", "bancari*", "recursos humanos", "rrhh", "rr hh", "abogad*", "estudio juridico", "ingenier*", "logistica", "adquisiciones", "auditor*", "marketing", "publicidad", "comunicaciones", "periodis*"]
     },
     {
-      "id": "sales", "kind": "job", "name_es": "Ventas y atención de público", "emoji": "🛍️", "sessions": 3,
+      "id": "sales", "kind": "job", "name_es": "Ventas y atención de público", "emoji": "🛍️", "sessions": 12,
       "search_en": ["customer service English", "at the store English"],
       "keywords": ["venta*", "vendo", "vender", "vendedor*", "atencion al cliente", "atencion de publico", "atencion a publico", "call center", "callcenter", "cajer*", "caja", "tienda*", "retail", "supermercado", "comercio", "cliente", "clientes", "promotor*", "reponedor*", "corredor de propiedades", "corredora de propiedades", "inmobiliari*", "seguros", "farmacia", "mall", "vitrina*", "mostrador"],
       "broad": ["corredor de propiedades", "corredora de propiedades", "inmobiliari*", "seguros"]
@@ -136,17 +136,17 @@
       "broad": ["mineria", "minero*", "mina", "prevencion de riesgos", "prevencionista*", "topograf*", "arquitect*", "guardia*", "seguridad"]
     },
     {
-      "id": "driving", "kind": "job", "name_es": "Transporte y reparto", "emoji": "🚚", "sessions": 3,
+      "id": "driving", "kind": "job", "name_es": "Transporte y reparto", "emoji": "🚚", "sessions": 12,
       "search_en": ["truck driver day in the life", "driving in the USA"],
       "keywords": ["chofer*", "conductor*", "camion*", "uber", "didi", "cabify", "taxi*", "colectiv*", "micro", "micros", "bus", "buses", "transporte*", "transportista*", "repart*", "delivery", "rappi", "pedidosya", "pedidos ya", "uber eats", "despacho*", "flete", "fletes", "mudanza*", "furgon*", "ruta*", "licencia profesional", "grua*", "encomienda*", "courier", "mensajer*", "motoboy"]
     },
     {
-      "id": "hospitality", "kind": "job", "name_es": "Restaurantes, hoteles y turismo", "emoji": "🍽️", "sessions": 3,
+      "id": "hospitality", "kind": "job", "name_es": "Restaurantes, hoteles y turismo", "emoji": "🍽️", "sessions": 12,
       "search_en": ["English for waiters", "hotel English"],
       "keywords": ["restaurant*", "restoran*", "garzon*", "mesero*", "mesera", "chef", "cocinero*", "cocinera", "ayudante de cocina", "barista", "bartender", "barman", "bar", "cafeteria*", "hotel*", "hostal*", "hosteria", "recepcion", "turismo", "guia turistico", "guia turistica", "guia de turismo", "tour*", "agencia de viajes", "cabanas", "airbnb", "eventos", "banqueter*", "catering", "propina*", "fuente de soda", "sangucheria", "food truck", "foodtruck", "lodge"]
     },
     {
-      "id": "business", "kind": "job", "name_es": "Mi negocio", "emoji": "💼", "sessions": 3,
+      "id": "business", "kind": "job", "name_es": "Mi negocio", "emoji": "💼", "sessions": 12,
       "search_en": ["small business day in the life", "how I started my business"],
       "keywords": ["negocio*", "emprend*", "pyme*", "mipyme", "microempresa*", "empresari*", "mi empresa", "mi propia empresa", "trabajo independiente", "independiente", "por mi cuenta", "cuenta propia", "comerciante*", "almacen", "mi local", "local comercial", "mi tienda", "freelance*", "boleta de honorarios", "socio*", "startup*", "feriante*", "feria libre", "importador*", "exporta*", "franquicia*"]
     },

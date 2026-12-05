@@ -1,0 +1,324 @@
+{
+  "format": 2,
+  "id": "gardening-49",
+  "topic": "gardening",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Las plantas de antes",
+  "goal_es": "Vas a poder contar cómo era tu vida con las plantas cuando eras joven, hace cuánto empezaste, qué sabes ahora y de qué olor te acuerdas.",
+  "slots": [
+    {
+      "id": "kidplants",
+      "type": "choice",
+      "ask_es": "Cuando eras joven, ¿cómo era?",
+      "options": [
+        {
+          "en": "had a garden",
+          "es": "tenía un jardín",
+          "say": "jad a GAR-den"
+        },
+        {
+          "en": "had no plants",
+          "es": "no tenía plantas",
+          "say": "jad nou plants"
+        },
+        {
+          "en": "played outside",
+          "es": "jugaba afuera",
+          "say": "pleid aut-SAID"
+        },
+        {
+          "en": "climbed trees",
+          "es": "me subía a los árboles",
+          "say": "klaimd triis"
+        },
+        {
+          "en": "helped my grandma",
+          "es": "ayudaba a mi abuela",
+          "say": "jelpt mai GRAN-ma"
+        },
+        {
+          "en": "loved flowers",
+          "es": "me encantaban las flores",
+          "say": "lavd FLAU-ers"
+        },
+        {
+          "en": "loved the country",
+          "es": "me encantaba el campo",
+          "say": "lavd de KAN-tri"
+        }
+      ]
+    },
+    {
+      "id": "agohow",
+      "type": "choice",
+      "ask_es": "¿Hace cuánto empezaste con las plantas?",
+      "options": [
+        {
+          "en": "a few months",
+          "es": "unos meses",
+          "say": "a fiu manz"
+        },
+        {
+          "en": "one year",
+          "es": "un año",
+          "say": "uan yir"
+        },
+        {
+          "en": "two years",
+          "es": "dos años",
+          "say": "tu yirs"
+        },
+        {
+          "en": "five years",
+          "es": "cinco años",
+          "say": "faiv yirs"
+        },
+        {
+          "en": "ten years",
+          "es": "diez años",
+          "say": "ten yirs"
+        },
+        {
+          "en": "twenty years",
+          "es": "veinte años",
+          "say": "TUEN-ti yirs"
+        },
+        {
+          "en": "many years",
+          "es": "muchos años",
+          "say": "ME-ni yirs"
+        }
+      ]
+    },
+    {
+      "id": "smell",
+      "type": "choice",
+      "ask_es": "¿De qué olor te acuerdas?",
+      "options": [
+        {
+          "en": "wet soil",
+          "es": "tierra mojada",
+          "say": "uet soil"
+        },
+        {
+          "en": "the rain",
+          "es": "lluvia",
+          "say": "de rein"
+        },
+        {
+          "en": "roses",
+          "es": "rosas",
+          "say": "ROU-sis"
+        },
+        {
+          "en": "jasmine",
+          "es": "jazmín",
+          "say": "YAS-min"
+        },
+        {
+          "en": "mint",
+          "es": "menta",
+          "say": "mint"
+        },
+        {
+          "en": "cut grass",
+          "es": "pasto recién cortado",
+          "say": "kat gras"
+        },
+        {
+          "en": "tomato plants",
+          "es": "matas de tomate",
+          "say": "to-MEI-tou plants"
+        },
+        {
+          "en": "lemon blossoms",
+          "es": "azahar",
+          "say": "LE-mon BLA-soms"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "When I was young, I {kidplants}.",
+      "es": "Cuando era joven, {kidplants}.",
+      "say": "uen ai uas iang ai {kidplants}"
+    },
+    {
+      "id": "p2",
+      "en": "I started with plants {agohow} ago.",
+      "es": "Empecé con las plantas hace {agohow}.",
+      "say": "ai STAR-tid uiz plants {agohow} a-GOU"
+    },
+    {
+      "id": "p3",
+      "en": "Now I know more about plants.",
+      "es": "Ahora sé más de plantas.",
+      "say": "nau ai nou mor a-BAUT plants"
+    },
+    {
+      "id": "p4",
+      "en": "Did you have plants when you were young?",
+      "es": "¿Tenías plantas cuando eras joven?",
+      "say": "did iu jav plants uen iu uer iang",
+      "reply": {
+        "en": "Yes, I did. We had a garden.",
+        "es": "Sí. Teníamos un jardín.",
+        "say": "ies ai did ui jad a GAR-den"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I remember the smell of {smell}.",
+      "es": "Me acuerdo del olor a {smell}.",
+      "say": "ai ri-MEM-ber de smel ov {smell}"
+    }
+  ],
+  "words": [
+    {
+      "en": "young",
+      "es": "joven",
+      "say": "iang"
+    },
+    {
+      "en": "started",
+      "es": "empecé, empezó",
+      "say": "STAR-tid",
+      "note_es": "Es el pasado de start."
+    },
+    {
+      "en": "ago",
+      "es": "hace (tiempo)",
+      "say": "a-GOU",
+      "note_es": "Va al final: ten years ago es «hace diez años»."
+    },
+    {
+      "en": "know",
+      "es": "saber",
+      "say": "nou"
+    },
+    {
+      "en": "remember",
+      "es": "acordarse de",
+      "say": "ri-MEM-ber"
+    },
+    {
+      "en": "smell",
+      "es": "olor",
+      "say": "smel"
+    }
+  ],
+  "tip": {
+    "id": "years-ago",
+    "title_es": "Ago va al final",
+    "scene_es": "Te preguntan hace cuánto empezaste con las plantas.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "ago"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "En español «hace» va primero. En inglés «ago» va al final: «ten years ago».",
+    "why_es": "«Hace diez años» es «ten years ago»: primero el tiempo y al final ago. Sirve con meses, años o días: «two days ago», «a few months ago»."
+  },
+  "hunt": [
+    {
+      "en": "years ago",
+      "es": "hace años",
+      "say": "yirs a-GOU"
+    },
+    {
+      "en": "remember",
+      "es": "acordarse",
+      "say": "ri-MEM-ber"
+    },
+    {
+      "en": "good old days",
+      "es": "los buenos tiempos",
+      "say": "gud ould deis",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "know",
+      "options": [
+        "know",
+        "ago",
+        "smell"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Did you have plants as a kid?",
+      "es": "¿Tenías plantas en tu infancia?",
+      "say": "did iu jav plants as a kid",
+      "answer": "p1",
+      "keywords": [
+        "young"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How long ago did you start?",
+      "es": "¿Hace cuánto empezaste?",
+      "say": "jau long a-GOU did iu start",
+      "answer": "p2",
+      "keywords": [
+        "started",
+        "ago"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you know about plants now?",
+      "es": "¿Ahora sabes de plantas?",
+      "say": "du iu nou a-BAUT plants nau",
+      "answer": "p3",
+      "keywords": [
+        "know",
+        "more"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "gardening-45",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-37",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-10",
+      "phrase": "p3"
+    }
+  ]
+}

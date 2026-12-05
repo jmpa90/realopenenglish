@@ -1,0 +1,326 @@
+{
+  "format": 2,
+  "id": "gardening-35",
+  "topic": "gardening",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Pedir un favor y una patilla",
+  "goal_es": "Vas a poder pedirle a alguien que riegue tus plantas, decirle cuánta agua, contar qué quieres aprender, pedir una patilla y dar las gracias.",
+  "slots": [
+    {
+      "id": "learn",
+      "type": "choice",
+      "ask_es": "¿De qué quieres aprender más?",
+      "options": [
+        {
+          "en": "roses",
+          "es": "rosas",
+          "say": "ROU-sis"
+        },
+        {
+          "en": "vegetables",
+          "es": "verduras",
+          "say": "VECH-ta-bols"
+        },
+        {
+          "en": "orchids",
+          "es": "orquídeas",
+          "say": "OR-kids"
+        },
+        {
+          "en": "native plants",
+          "es": "plantas nativas",
+          "say": "NEI-tiv plants"
+        },
+        {
+          "en": "compost",
+          "es": "compost",
+          "say": "KAM-poust"
+        },
+        {
+          "en": "pruning",
+          "es": "poda",
+          "say": "PRU-ning"
+        },
+        {
+          "en": "seeds",
+          "es": "semillas",
+          "say": "siids"
+        },
+        {
+          "en": "fruit trees",
+          "es": "árboles frutales",
+          "say": "frut triis"
+        }
+      ]
+    },
+    {
+      "id": "askfor",
+      "type": "choice",
+      "ask_es": "A alguien con muchas plantas, ¿qué le pedirías?",
+      "options": [
+        {
+          "en": "a cutting",
+          "es": "una patilla",
+          "say": "a KA-ting"
+        },
+        {
+          "en": "some seeds",
+          "es": "unas semillas",
+          "say": "sam siids"
+        },
+        {
+          "en": "a leaf",
+          "es": "una hojita",
+          "say": "a liif"
+        },
+        {
+          "en": "some mint",
+          "es": "un poco de menta",
+          "say": "sam mint"
+        },
+        {
+          "en": "some lemons",
+          "es": "unos limones",
+          "say": "sam LE-mons"
+        },
+        {
+          "en": "a little plant",
+          "es": "una plantita",
+          "say": "a LI-tol plant"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Can you water my plants, please?",
+      "es": "¿Puedes regar mis plantas, por favor?",
+      "say": "kan iu UO-ter mai plants pliis",
+      "reply": {
+        "en": "Yes, sure.",
+        "es": "Sí, claro.",
+        "say": "ies shur"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "Just a little water, please.",
+      "es": "Solo un poco de agua, por favor.",
+      "say": "yast a LI-tol UO-ter pliis"
+    },
+    {
+      "id": "p3",
+      "en": "I'd like to learn about {learn}.",
+      "es": "Quisiera aprender de {learn}.",
+      "say": "aid laik tu lern a-BAUT {learn}"
+    },
+    {
+      "id": "p4",
+      "en": "Can I have {askfor}, please?",
+      "es": "¿Me das {askfor}, por favor?",
+      "say": "kan ai jav {askfor} pliis",
+      "reply": {
+        "en": "Sure. Here you are.",
+        "es": "Claro. Aquí tienes.",
+        "say": "shur jir iu ar"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Thanks for your help.",
+      "es": "Gracias por tu ayuda.",
+      "say": "zanks for ior jelp"
+    }
+  ],
+  "words": [
+    {
+      "en": "Just",
+      "es": "solo",
+      "say": "yast"
+    },
+    {
+      "en": "a little",
+      "es": "un poco de",
+      "say": "a LI-tol"
+    },
+    {
+      "en": "learn",
+      "es": "aprender",
+      "say": "lern"
+    },
+    {
+      "en": "Thanks",
+      "es": "gracias",
+      "say": "zanks"
+    },
+    {
+      "en": "help",
+      "es": "ayuda, ayudar",
+      "say": "jelp"
+    }
+  ],
+  "tip": {
+    "id": "can-you",
+    "title_es": "Para pedirle algo a otro: Can you",
+    "scene_es": "Te vas unos días y le pides un favor a alguien.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "Can you"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Can you",
+        "Can I"
+      ]
+    },
+    "text_es": "«¿Puedes regar…?» es «Can you water…?». Primero «Can you», después la acción.",
+    "why_es": "Para pedirle algo a otra persona: Can you y la acción. «Can you water my plants, please?». Para pedir algo para ti es Can I: «Can I have a cutting, please?»."
+  },
+  "listen": {
+    "title_es": "Dos personas que viven cerca",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Excuse me, can you water my plants?",
+        "es": "Perdón, ¿puedes regar mis plantas?",
+        "say": "ik-SKIUS mi kan iu UO-ter mai plants"
+      },
+      {
+        "who": "b",
+        "en": "Sure. When?",
+        "es": "Claro. ¿Cuándo?",
+        "say": "shur uen"
+      },
+      {
+        "who": "a",
+        "en": "This weekend. Just a little water.",
+        "es": "Este fin de semana. Solo un poco de agua.",
+        "say": "dis UIIK-end yast a LI-tol UO-ter"
+      },
+      {
+        "who": "b",
+        "en": "OK. I can water them on Sunday.",
+        "es": "Ya. Las puedo regar el domingo.",
+        "say": "ou-KEI ai kan UO-ter dem on SAN-dei"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "Sure",
+        "es": "claro",
+        "say": "shur"
+      },
+      {
+        "en": "OK",
+        "es": "ya, bueno",
+        "say": "ou-KEI"
+      }
+    ],
+    "about_es": [
+      "De regar unas plantas",
+      "De un partido de fútbol",
+      "De una receta"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "a little",
+      "es": "un poco",
+      "say": "a LI-tol"
+    },
+    {
+      "en": "Thanks",
+      "es": "gracias",
+      "say": "zanks"
+    },
+    {
+      "en": "take a cutting",
+      "es": "saca una patilla",
+      "say": "teik a KA-ting",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "little",
+      "options": [
+        "little",
+        "learn",
+        "help"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How much water?",
+      "es": "¿Cuánta agua?",
+      "say": "jau mach UO-ter",
+      "answer": "p2",
+      "keywords": [
+        "little",
+        "water"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you want to learn?",
+      "es": "¿Qué quieres aprender?",
+      "say": "uat du iu uant tu lern",
+      "answer": "p3",
+      "keywords": [
+        "learn",
+        "about"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is there anything else?",
+      "es": "¿Algo más?",
+      "say": "is der E-ni-zing els",
+      "answer": "p5",
+      "keywords": [
+        "thanks",
+        "help"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "gardening-33",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-33",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "gardening-29",
+      "phrase": "p2"
+    }
+  ]
+}

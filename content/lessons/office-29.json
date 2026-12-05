@@ -1,0 +1,80 @@
+{
+  "format": 2,
+  "id": "office-29",
+  "topic": "office",
+  "lesson": 29,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Ahora mismo en el trabajo",
+  "goal_es": "Vas a poder decir por qué llamas, qué estás haciendo ahora y dónde estás trabajando hoy, y pedir que te dejen llamar más tarde.",
+  "slots": [
+    {"id": "about", "type": "choice", "ask_es": "Cuando llamas por trabajo, ¿por qué es?", "options": [
+      {"en": "the meeting", "es": "la reunión", "say": "de MII-ting"},
+      {"en": "the report", "es": "el informe", "say": "de ri-PORT"},
+      {"en": "an invoice", "es": "una factura", "say": "an IN-vois"},
+      {"en": "your email", "es": "tu correo", "say": "ior II-meil"},
+      {"en": "my order", "es": "mi pedido", "say": "mai OR-der"},
+      {"en": "the job", "es": "el trabajo", "say": "de yab"}
+    ]},
+    {"id": "doing", "type": "choice", "ask_es": "¿Qué estás haciendo ahora, o hace un rato?", "options": [
+      {"en": "working", "es": "trabajando", "say": "UER-king"},
+      {"en": "writing an email", "es": "escribiendo un correo", "say": "RAI-ting an II-meil"},
+      {"en": "reading a report", "es": "leyendo un informe", "say": "RII-ding a ri-PORT"},
+      {"en": "making calls", "es": "haciendo llamadas", "say": "MEI-king kols"},
+      {"en": "having lunch", "es": "almorzando", "say": "JA-ving lanch"},
+      {"en": "studying English", "es": "estudiando inglés", "say": "STA-di-ing IN-glish"}
+    ]},
+    {"id": "wtoday", "type": "choice", "ask_es": "¿Dónde estás trabajando hoy?", "options": [
+      {"en": "from home", "es": "desde la casa", "say": "from joum"},
+      {"en": "at the office", "es": "en la oficina", "say": "at de O-fis"},
+      {"en": "with a client", "es": "con un cliente", "say": "uiz a KLAI-ent"},
+      {"en": "in another city", "es": "en otra ciudad", "say": "in a-NA-der SI-ti"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm calling about {about}.", "es": "Llamo por {about}.", "say": "aim KO-ling a-BAUT {about}"},
+    {"id": "p2", "en": "Right now, I'm {doing}.", "es": "En este momento estoy {doing}.", "say": "rait nau aim {doing}"},
+    {"id": "p3", "en": "I'm working {wtoday} today.", "es": "Hoy estoy trabajando {wtoday}.", "say": "aim UER-king {wtoday} tu-DEI"},
+    {"id": "p4", "en": "What are you working on?", "es": "¿En qué estás trabajando?", "say": "uat ar iu UER-king on", "reply": {"en": "I'm writing a report.", "es": "Estoy escribiendo un informe.", "say": "aim RAI-ting a ri-PORT"}},
+    {"id": "p5", "en": "Sorry, can I call you later?", "es": "Perdón, ¿te puedo llamar más tarde?", "say": "SA-ri kan ai kol iu LEI-ter", "reply": {"en": "Sure. No problem.", "es": "Claro. No hay problema.", "say": "shur nou PRA-blem"}}
+  ],
+  "words": [
+    {"en": "calling", "es": "llamando", "say": "KO-ling"},
+    {"en": "about", "es": "por, sobre", "say": "a-BAUT"},
+    {"en": "Right now", "es": "en este momento, ahora mismo", "say": "rait nau"},
+    {"en": "working", "es": "trabajando", "say": "UER-king"},
+    {"en": "later", "es": "más tarde", "say": "LEI-ter"}
+  ],
+  "tip": {
+    "id": "im-ing",
+    "title_es": "Lo que haces ahora termina en -ing",
+    "scene_es": "Te llaman y cuentas dónde estás trabajando hoy.",
+    "phrases": ["p3"],
+    "focus": ["working"],
+    "show": {"kind": "missing", "options": ["working", "work"]},
+    "text_es": "«I work» es lo de siempre. «I'm working» es lo de ahora: «I'm» y la acción con -ing.",
+    "why_es": "En español decimos «trabajo» o «estoy trabajando». En inglés lo que pasa en este momento siempre va con I'm y -ing: «I'm working», «I'm calling», «I'm writing an email»."
+  },
+  "hunt": [
+    {"en": "calling", "es": "llamando", "say": "KO-ling"},
+    {"en": "Right now", "es": "en este momento", "say": "rait nau"},
+    {"en": "on my way", "es": "voy en camino", "say": "on mai uei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "working", "options": ["working", "calling", "later"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why are you calling?", "es": "¿Por qué llamas?", "say": "uai ar iu KO-ling", "answer": "p1", "keywords": ["calling", "about"]},
+    {"id": "q2", "en": "What are you doing right now?", "es": "¿Qué estás haciendo en este momento?", "say": "uat ar iu DU-ing rait nau", "answer": "p2", "keywords": ["now"]},
+    {"id": "q3", "en": "Where are you working today?", "es": "¿Dónde estás trabajando hoy?", "say": "uer ar iu UER-king tu-DEI", "answer": "p3", "keywords": ["working"]}
+  ],
+  "review": [
+    {"lesson": "office-27", "phrase": "p2"},
+    {"lesson": "office-25", "phrase": "p1"}
+  ]
+}

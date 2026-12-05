@@ -1,0 +1,95 @@
+{
+  "format": 2,
+  "id": "driving-9",
+  "topic": "driving",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hice en mi día",
+  "goal_es": "Vas a poder contar cuándo trabajaste, adónde fuiste, a quién o qué recogiste, con quién hablaste y qué hiciste después.",
+  "slots": [
+    {"id": "wwhen", "type": "choice", "ask_es": "¿Cuándo fue la última vez que trabajaste?", "options": [
+      {"en": "today", "es": "hoy", "say": "tu-DEI"},
+      {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+      {"en": "last night", "es": "anoche", "say": "last nait"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"},
+      {"en": "on Friday", "es": "el viernes", "say": "on FRAI-dei"},
+      {"en": "last weekend", "es": "el fin de semana pasado", "say": "last UIIK-end"},
+      {"en": "last week", "es": "la semana pasada", "say": "last uiik"}
+    ]},
+    {"id": "wentto", "type": "choice", "ask_es": "En tu último día de trabajo, ¿adónde fuiste?", "options": [
+      {"en": "to the airport", "es": "al aeropuerto", "say": "tu de ER-port"},
+      {"en": "downtown", "es": "al centro", "say": "daun-TAUN"},
+      {"en": "to another city", "es": "a otra ciudad", "say": "tu a-NA-der SI-ti"},
+      {"en": "to the port", "es": "al puerto", "say": "tu de port"},
+      {"en": "to the terminal", "es": "al terminal", "say": "tu de TER-mi-nal"},
+      {"en": "to a mall", "es": "a un mall", "say": "tu a mol"},
+      {"en": "to many places", "es": "a muchos lugares", "say": "tu ME-ni PLEI-sis"}
+    ]},
+    {"id": "took", "type": "choice", "ask_es": "En tu último día de trabajo, ¿a quién o qué recogiste?", "options": [
+      {"en": "a tourist", "es": "a un turista", "say": "a TU-rist"},
+      {"en": "two tourists", "es": "a dos turistas", "say": "tu TU-rists"},
+      {"en": "a family", "es": "a una familia", "say": "a FA-mi-li"},
+      {"en": "many passengers", "es": "a muchos pasajeros", "say": "ME-ni PA-sen-yers"},
+      {"en": "many packages", "es": "muchos paquetes", "say": "ME-ni PA-ki-chis"},
+      {"en": "food orders", "es": "pedidos de comida", "say": "fud OR-ders"},
+      {"en": "a big load", "es": "una carga grande", "say": "a big loud"}
+    ]},
+    {"id": "talked", "type": "choice", "ask_es": "En tu último día de trabajo, ¿con quién hablaste?", "options": [
+      {"en": "a tourist", "es": "con un turista", "say": "a TU-rist"},
+      {"en": "a customer", "es": "con un cliente", "say": "a KAS-to-mer"},
+      {"en": "my boss", "es": "con mi jefatura", "say": "mai bos"},
+      {"en": "other drivers", "es": "con otros conductores", "say": "A-der DRAI-vers"},
+      {"en": "many people", "es": "con mucha gente", "say": "ME-ni PII-pol"},
+      {"en": "my family", "es": "con mi familia", "say": "mai FA-mi-li"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I worked {wwhen}.", "es": "Trabajé {wwhen}.", "say": "ai uerkt {wwhen}"},
+    {"id": "p2", "en": "I went {wentto}.", "es": "Fui {wentto}.", "say": "ai uent {wentto}"},
+    {"id": "p3", "en": "I picked up {took}.", "es": "Recogí {took}.", "say": "ai pikt ap {took}"},
+    {"id": "p4", "en": "I talked to {talked}.", "es": "Hablé {talked}.", "say": "ai tokt tu {talked}"},
+    {"id": "p5", "en": "I went home and slept.", "es": "Me fui a la casa y dormí.", "say": "ai uent joum and slept"}
+  ],
+  "words": [
+    {"en": "worked", "es": "trabajé", "say": "uerkt"},
+    {"en": "went", "es": "fui, me fui", "say": "uent", "note_es": "Es el pasado de go. Cambia entera."},
+    {"en": "picked up", "es": "recogí, pasé a buscar", "say": "pikt ap"},
+    {"en": "talked to", "es": "hablé con", "say": "tokt tu"},
+    {"en": "home", "es": "a la casa", "say": "joum"},
+    {"en": "and", "es": "y", "say": "and"},
+    {"en": "slept", "es": "dormí", "say": "slept"}
+  ],
+  "tip": {
+    "id": "past-ed",
+    "title_es": "Lo que ya pasó lleva -ed",
+    "scene_es": "Cuentas cuándo trabajaste.",
+    "phrases": ["p1"],
+    "focus": ["worked"],
+    "show": {"kind": "missing", "options": ["worked", "work"]},
+    "text_es": "Para lo que ya pasó, la acción suma «-ed»: «I work» pasa a «I worked».",
+    "why_es": "En español cambia el final: trabajo, trabajé. En inglés muchas acciones suman -ed para el pasado: work, worked; talk, talked. Otras cambian enteras, como go, que pasa a went."
+  },
+  "hunt": [
+    {"en": "worked", "es": "trabajé", "say": "uerkt"},
+    {"en": "went home", "es": "me fui a la casa", "say": "uent joum"},
+    {"en": "you made it", "es": "llegaste", "say": "iu meid it", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "went", "options": ["went", "picked", "talked"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When did you work?", "es": "¿Cuándo trabajaste?", "say": "uen did iu uerk", "answer": "p1", "keywords": ["worked"]},
+    {"id": "q2", "en": "Where did you go?", "es": "¿Adónde fuiste?", "say": "uer did iu gou", "answer": "p2", "keywords": ["went"]},
+    {"id": "q3", "en": "What did you do after work?", "es": "¿Qué hiciste después del trabajo?", "say": "uat did iu du AF-ter uerk", "answer": "p5", "keywords": ["went", "home"]}
+  ],
+  "review": [
+    {"lesson": "driving-8", "phrase": "p1"},
+    {"lesson": "driving-7", "phrase": "p1"},
+    {"lesson": "driving-8", "phrase": "p2"}
+  ]
+}

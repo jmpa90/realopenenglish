@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "sales-4",
+  "topic": "sales",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué trabajo con clientes",
+  "goal_es": "Vas a poder decir por qué trabajas con clientes, qué te gusta mucho de tu trabajo y preguntarle a otra persona por el suyo.",
+  "slots": [
+    {"id": "why", "type": "choice", "ask_es": "¿Por qué trabajas con clientes?", "options": [
+      {"en": "I like people", "es": "me gusta la gente", "say": "ai laik PII-pol"},
+      {"en": "I like helping", "es": "me gusta ayudar", "say": "ai laik JEL-ping"},
+      {"en": "it's fun", "es": "es entretenido", "say": "its fan"},
+      {"en": "I need it", "es": "lo necesito", "say": "ai niid it"},
+      {"en": "I love it", "es": "me encanta", "say": "ai lav it"},
+      {"en": "it's near home", "es": "queda cerca de mi casa", "say": "its nir joum"}
+    ]},
+    {"id": "like", "type": "choice", "ask_es": "¿Qué te gusta más?", "options": [
+      {"en": "talking to people", "es": "conversar con la gente", "say": "TO-king tu PII-pol"},
+      {"en": "helping people", "es": "ayudar a la gente", "say": "JEL-ping PII-pol"},
+      {"en": "selling", "es": "vender", "say": "SE-ling"},
+      {"en": "my team", "es": "mi equipo", "say": "mai tiim"},
+      {"en": "my job", "es": "mi trabajo", "say": "mai yab"}
+    ]},
+    {"id": "mood", "type": "choice", "ask_es": "¿Cómo estás en el trabajo, la mayoría de los días?", "options": [
+      {"en": "happy", "es": "[contento/a]", "say": "JA-pi"},
+      {"en": "busy", "es": "[ocupado/a]", "say": "BI-si"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I work with customers because {why}.", "es": "Trabajo con clientes porque {why}.", "say": "ai uerk uiz KAS-to-mers bi-KOS {why}"},
+    {"id": "p2", "en": "I really like {like}.", "es": "Me gusta mucho {like}.", "say": "ai RII-li laik {like}"},
+    {"id": "p3", "en": "My customers are very important.", "es": "Mis clientes son muy importantes.", "say": "mai KAS-to-mers ar VE-ri im-POR-tant"},
+    {"id": "p4", "en": "I'm really {mood} at work.", "es": "En el trabajo estoy muy {mood}.", "say": "aim RII-li {mood} at uerk"},
+    {"id": "p5", "en": "Why do you like your job?", "es": "¿Por qué te gusta tu trabajo?", "say": "uai du iu laik ior yab"}
+  ],
+  "words": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad, mucho", "say": "RII-li"},
+    {"en": "My customers", "es": "mis clientes", "say": "mai KAS-to-mers", "note_es": "My es «mi» o «mis»: no cambia con el plural."},
+    {"en": "are", "es": "son, están", "say": "ar"},
+    {"en": "very important", "es": "muy importante", "say": "VE-ri im-POR-tant"},
+    {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+    {"en": "Why", "es": "por qué", "say": "uai"},
+    {"en": "your", "es": "tu, tus", "say": "ior"}
+  ],
+  "tip": {
+    "id": "because",
+    "title_es": "«Porque» es because",
+    "scene_es": "Alguien te pregunta por qué trabajas con clientes.",
+    "phrases": ["p1"],
+    "focus": ["because"],
+    "show": {"kind": "missing", "options": ["because", "why"]},
+    "text_es": "La razón empieza con «because». «Why» es solo para preguntar.",
+    "why_es": "En español «por qué» y «porque» suenan casi igual. En inglés son dos palabras distintas: Why pregunta, «Why do you like your job?», y because responde, «because I like people»."
+  },
+  "hunt": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "very important", "es": "muy importante", "say": "VE-ri im-POR-tant"},
+    {"en": "good morning", "es": "buenos días", "say": "gud MOR-ning", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "really", "options": ["really", "because", "customers"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why do you work with customers?", "es": "¿Por qué trabajas con clientes?", "say": "uai du iu uerk uiz KAS-to-mers", "answer": "p1", "keywords": ["because"]},
+    {"id": "q2", "en": "Do you like your job?", "es": "¿Te gusta tu trabajo?", "say": "du iu laik ior yab", "answer": "p2", "keywords": ["really", "like"]},
+    {"id": "q3", "en": "Are your customers important?", "es": "¿Tus clientes son importantes?", "say": "ar ior KAS-to-mers im-POR-tant", "answer": "p3", "keywords": ["important"]}
+  ],
+  "review": [
+    {"lesson": "sales-1", "phrase": "p1"},
+    {"lesson": "sales-2", "phrase": "p1"},
+    {"lesson": "sales-3", "phrase": "p2"}
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "format": 2,
+  "id": "gardening-37",
+  "topic": "gardening",
+  "lesson": 37,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Un día con mis plantas, en orden",
+  "goal_es": "Vas a poder contar qué viste esta semana en tus plantas y qué hiciste primero y después, y preguntarle a otra persona qué hizo ayer.",
+  "slots": [
+    {
+      "id": "saw",
+      "type": "choice",
+      "ask_es": "Esta semana, ¿qué viste en tus plantas o cerca?",
+      "options": [
+        {
+          "en": "a new leaf",
+          "es": "una hoja nueva",
+          "say": "a nu liif"
+        },
+        {
+          "en": "a new flower",
+          "es": "una flor nueva",
+          "say": "a nu FLAU-er"
+        },
+        {
+          "en": "a bee",
+          "es": "una abeja",
+          "say": "a bii"
+        },
+        {
+          "en": "a ladybug",
+          "es": "una chinita",
+          "say": "a LEI-di-bag"
+        },
+        {
+          "en": "a butterfly",
+          "es": "una mariposa",
+          "say": "a BA-ter-flai"
+        },
+        {
+          "en": "a hummingbird",
+          "es": "un picaflor",
+          "say": "a JA-ming-berd"
+        },
+        {
+          "en": "a snail",
+          "es": "un caracol",
+          "say": "a sneil"
+        },
+        {
+          "en": "a little tomato",
+          "es": "un tomatito",
+          "say": "a LI-tol to-MEI-tou"
+        }
+      ]
+    },
+    {
+      "id": "firstdid",
+      "type": "choice",
+      "ask_es": "Antes de regar, ¿qué hiciste?",
+      "options": [
+        {
+          "en": "checked my plants",
+          "es": "revisé mis plantas",
+          "say": "chekt mai plants"
+        },
+        {
+          "en": "cut dry leaves",
+          "es": "corté las hojas secas",
+          "say": "kat drai liivs"
+        },
+        {
+          "en": "pulled weeds",
+          "es": "saqué la maleza",
+          "say": "puld uiids"
+        },
+        {
+          "en": "moved some pots",
+          "es": "moví unos maceteros",
+          "say": "muvd sam pats"
+        },
+        {
+          "en": "had breakfast",
+          "es": "tomé desayuno",
+          "say": "jad BREK-fast"
+        },
+        {
+          "en": "made coffee",
+          "es": "hice café",
+          "say": "meid KO-fi"
+        }
+      ]
+    },
+    {
+      "id": "afterdid",
+      "type": "choice",
+      "ask_es": "Y después, ¿qué hiciste?",
+      "options": [
+        {
+          "en": "had a coffee",
+          "es": "me tomé un café",
+          "say": "jad a KO-fi"
+        },
+        {
+          "en": "sat outside",
+          "es": "me senté afuera",
+          "say": "sat aut-SAID"
+        },
+        {
+          "en": "took a photo",
+          "es": "saqué una foto",
+          "say": "tuk a FOU-tou"
+        },
+        {
+          "en": "made lunch",
+          "es": "hice el almuerzo",
+          "say": "meid lanch"
+        },
+        {
+          "en": "took a nap",
+          "es": "dormí siesta",
+          "say": "tuk a nap"
+        },
+        {
+          "en": "went out",
+          "es": "salí",
+          "say": "uent aut"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I saw {saw} this week.",
+      "es": "Esta semana vi {saw}.",
+      "say": "ai so {saw} dis uiik"
+    },
+    {
+      "id": "p2",
+      "en": "First, I {firstdid}. Then I watered.",
+      "es": "Primero {firstdid}. Después regué.",
+      "say": "ferst ai {firstdid} den ai UO-terd"
+    },
+    {
+      "id": "p3",
+      "en": "After that, I {afterdid}.",
+      "es": "Después de eso, {afterdid}.",
+      "say": "AF-ter dat ai {afterdid}"
+    },
+    {
+      "id": "p4",
+      "en": "What did you do yesterday?",
+      "es": "¿Qué hiciste ayer?",
+      "say": "uat did iu du IES-ter-dei",
+      "reply": {
+        "en": "I worked in my garden.",
+        "es": "Trabajé en mi jardín.",
+        "say": "ai uerkt in mai GAR-den"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "It was a great day for my plants.",
+      "es": "Fue un día buenísimo para mis plantas.",
+      "say": "it uas a greit dei for mai plants"
+    }
+  ],
+  "words": [
+    {
+      "en": "saw",
+      "es": "vi",
+      "say": "so",
+      "note_es": "Es el pasado de see, «ver»."
+    },
+    {
+      "en": "After that",
+      "es": "después de eso",
+      "say": "AF-ter dat"
+    },
+    {
+      "en": "great",
+      "es": "muy bueno, buenísimo",
+      "say": "greit"
+    },
+    {
+      "en": "day",
+      "es": "día",
+      "say": "dei"
+    }
+  ],
+  "tip": {
+    "id": "first-then-after",
+    "title_es": "First, Then, After that",
+    "scene_es": "Le cuentas a alguien tu mañana con las plantas, en orden.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "After that"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "After that",
+        "First"
+      ]
+    },
+    "text_es": "Para contar en orden: «First», «Then» y, para lo que sigue, «After that».",
+    "why_es": "Con tres palabras ordenas un cuento: First es «primero», Then es «después» y After that es «después de eso». «First, I cut dry leaves. Then I watered. After that, I had a coffee»."
+  },
+  "hunt": [
+    {
+      "en": "After that",
+      "es": "después de eso",
+      "say": "AF-ter dat"
+    },
+    {
+      "en": "great day",
+      "es": "un día buenísimo",
+      "say": "greit dei"
+    },
+    {
+      "en": "a beautiful day",
+      "es": "un lindo día",
+      "say": "a BIU-ti-ful dei",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "saw",
+      "options": [
+        "saw",
+        "great",
+        "watered"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What did you see this week?",
+      "es": "¿Qué viste esta semana?",
+      "say": "uat did iu sii dis uiik",
+      "answer": "p1",
+      "keywords": [
+        "saw"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you do first?",
+      "es": "¿Qué hiciste primero?",
+      "say": "uat did iu du ferst",
+      "answer": "p2",
+      "keywords": [
+        "first",
+        "then"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What did you do after that?",
+      "es": "¿Qué hiciste después de eso?",
+      "say": "uat did iu du AF-ter dat",
+      "answer": "p3",
+      "keywords": [
+        "after"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "gardening-9",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-25",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "gardening-31",
+      "phrase": "p2"
+    }
+  ]
+}

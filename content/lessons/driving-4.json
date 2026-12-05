@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "id": "driving-4",
+  "topic": "driving",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué hago este trabajo",
+  "goal_es": "Vas a poder decir por qué haces este trabajo, qué te gusta mucho, cómo es tu día y preguntarle a otra persona por qué hace el suyo.",
+  "slots": [
+    {"id": "why", "type": "choice", "ask_es": "¿Por qué haces este trabajo?", "options": [
+      {"en": "I like people", "es": "me gusta la gente", "say": "ai laik PII-pol"},
+      {"en": "I like cars", "es": "me gustan los autos", "say": "ai laik kars"},
+      {"en": "it's good money", "es": "se gana bien", "say": "its gud MA-ni"},
+      {"en": "I love it", "es": "me encanta", "say": "ai lav it"},
+      {"en": "I feel free", "es": "me siento libre", "say": "ai fiil fri"},
+      {"en": "I need it", "es": "lo necesito", "say": "ai niid it"}
+    ]},
+    {"id": "like", "type": "choice", "ask_es": "¿Qué es lo que más te gusta?", "options": [
+      {"en": "my job", "es": "mi trabajo", "say": "mai yab"},
+      {"en": "the road", "es": "andar en la calle", "say": "de roud"},
+      {"en": "driving", "es": "manejar", "say": "DRAI-ving"},
+      {"en": "meeting people", "es": "conocer gente", "say": "MII-ting PII-pol"},
+      {"en": "working alone", "es": "trabajar [solo/a]", "say": "UER-king a-LOUN"},
+      {"en": "my route", "es": "mi ruta", "say": "mai rut"}
+    ]},
+    {"id": "dayis", "type": "choice", "ask_es": "¿Cómo es un día normal de trabajo?", "options": [
+      {"en": "long", "es": "largo", "say": "long"},
+      {"en": "busy", "es": "movido", "say": "BI-si"},
+      {"en": "quiet", "es": "tranquilo", "say": "KUAI-et"},
+      {"en": "short", "es": "corto", "say": "short"},
+      {"en": "good", "es": "bueno", "say": "gud"},
+      {"en": "hard", "es": "pesado", "say": "jard"}
+    ]},
+    {"id": "toomuch", "type": "choice", "ask_es": "¿Qué te molesta a veces en la calle?", "options": [
+      {"en": "hot", "es": "hace demasiado calor", "say": "jat"},
+      {"en": "cold", "es": "hace demasiado frío", "say": "kould"},
+      {"en": "noisy", "es": "hay demasiado ruido", "say": "NOI-si"},
+      {"en": "slow", "es": "todo va demasiado lento", "say": "slou"},
+      {"en": "crowded", "es": "hay demasiada gente", "say": "KRAU-did"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I do this job because {why}.", "es": "Hago este trabajo porque {why}.", "say": "ai du dis yab bi-KOS {why}"},
+    {"id": "p2", "en": "I really like {like}.", "es": "Me gusta mucho {like}.", "say": "ai RII-li laik {like}"},
+    {"id": "p3", "en": "My day is very {dayis}.", "es": "Mi día es muy {dayis}.", "say": "mai dei is VE-ri {dayis}"},
+    {"id": "p4", "en": "It's too {toomuch} sometimes.", "es": "A veces {toomuch}.", "say": "its tu {toomuch} SAM-taims"},
+    {"id": "p5", "en": "Why do you do this job?", "es": "¿Por qué haces este trabajo?", "say": "uai du iu du dis yab"}
+  ],
+  "words": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "this job", "es": "este trabajo", "say": "dis yab"},
+    {"en": "I really like", "es": "me gusta mucho", "say": "ai RII-li laik"},
+    {"en": "My day", "es": "mi día", "say": "mai dei"},
+    {"en": "very", "es": "muy", "say": "VE-ri"},
+    {"en": "too", "es": "demasiado", "say": "tu", "note_es": "Too antes de cómo es algo dice que es más de la cuenta: too hot."},
+    {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+    {"en": "Why", "es": "por qué", "say": "uai"}
+  ],
+  "tip": {
+    "id": "really-very",
+    "title_es": "Really antes de la acción, very antes de cómo es",
+    "scene_es": "Cuentas qué te gusta de tu trabajo.",
+    "phrases": ["p2", "p3"],
+    "focus": ["really", "very"],
+    "show": {"kind": "place"},
+    "text_es": "«Really» va antes de la acción: «I really like». «Very» va antes de cómo es algo: «very long».",
+    "why_es": "En español decimos «me gusta mucho» y «muy largo». En inglés really va antes de la acción, «I really like my job», y very va antes de cómo es algo, «very long». Really también es «de verdad»."
+  },
+  "hunt": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "very good", "es": "muy bueno", "say": "VE-ri gud"},
+    {"en": "buckle up", "es": "abróchate el cinturón", "say": "BA-kol ap", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "really", "options": ["really", "very", "because"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why do you do this job?", "es": "¿Por qué haces este trabajo?", "say": "uai du iu du dis yab", "answer": "p1", "keywords": ["because"]},
+    {"id": "q2", "en": "Do you like your job?", "es": "¿Te gusta tu trabajo?", "say": "du iu laik ior yab", "answer": "p2", "keywords": ["really", "like"]},
+    {"id": "q3", "en": "How is your day?", "es": "¿Cómo es tu día?", "say": "jau is ior dei", "answer": "p3", "keywords": ["day"]}
+  ],
+  "review": [
+    {"lesson": "driving-1", "phrase": "p1"},
+    {"lesson": "driving-2", "phrase": "p1"},
+    {"lesson": "driving-3", "phrase": "p2"}
+  ]
+}

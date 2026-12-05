@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "hospitality-47",
+  "topic": "hospitality",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Planes y consejos",
+  "goal_es": "Vas a poder aconsejar cuándo es mejor ir, decir cuándo es más caro, quedar en un lugar, invitar a alguien y comparar precios.",
+  "slots": [
+    {"id": "bwhen", "type": "choice", "ask_es": "Un paseo cerca de donde vives: ¿cuándo es mejor?", "options": [
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "at sunset", "es": "al atardecer", "say": "at SAN-set"},
+      {"en": "on weekdays", "es": "en la semana", "say": "on UIIK-deis"},
+      {"en": "in the summer", "es": "en el verano", "say": "in de SA-mer"},
+      {"en": "with a guide", "es": "con guía", "say": "uiz a gaid"},
+      {"en": "by bus", "es": "en bus", "say": "bai bas"}
+    ]},
+    {"id": "exp", "type": "choice", "ask_es": "¿Cuándo o dónde es más caro?", "options": [
+      {"en": "in the summer", "es": "en el verano", "say": "in de SA-mer"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "in January", "es": "en enero", "say": "in YA-niu-e-ri"},
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "downtown", "es": "en el centro", "say": "daun-TAUN"},
+      {"en": "at the airport", "es": "en el aeropuerto", "say": "at de ER-port"}
+    ]},
+    {"id": "meetat", "type": "choice", "ask_es": "¿Dónde quedarías de juntarte con un grupo?", "options": [
+      {"en": "the entrance", "es": "la entrada", "say": "de EN-trans"},
+      {"en": "reception", "es": "la recepción", "say": "ri-SEP-shon"},
+      {"en": "the bus stop", "es": "el paradero", "say": "de bas stap"},
+      {"en": "the plaza", "es": "la plaza", "say": "de PLA-sa"},
+      {"en": "the hotel", "es": "el hotel", "say": "de jou-TEL"},
+      {"en": "the restaurant", "es": "el restaurante", "say": "de RES-ta-rant"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "It's better {bwhen}.", "es": "Es mejor {bwhen}.", "say": "its BE-ter {bwhen}"},
+    {"id": "p2", "en": "It's more expensive {exp}.", "es": "Es más caro {exp}.", "say": "its mor ik-SPEN-siv {exp}"},
+    {"id": "p3", "en": "Let's meet at {meetat}.", "es": "Juntémonos en {meetat}.", "say": "lets miit at {meetat}"},
+    {"id": "p4", "en": "Do you want to come with us?", "es": "¿Quieres venir con nosotros?", "say": "du iu uant tu kam uiz as", "reply": {"en": "Yes, I'd like that.", "es": "Sí, me encantaría.", "say": "ies aid laik dat"}},
+    {"id": "p5", "en": "It's cheaper than a taxi.", "es": "Es más barato que un taxi.", "say": "its CHII-per dan a TAK-si"}
+  ],
+  "words": [
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "more expensive", "es": "más caro", "say": "mor ik-SPEN-siv"},
+    {"en": "meet", "es": "juntarse", "say": "miit"},
+    {"en": "us", "es": "nosotros, nosotras", "say": "as"},
+    {"en": "cheaper than", "es": "más barato que", "say": "CHII-per dan"},
+    {"en": "taxi", "es": "taxi", "say": "TAK-si"}
+  ],
+  "tip": {
+    "id": "comparing",
+    "title_es": "Mejor es better",
+    "scene_es": "Un turista te pregunta cuándo le conviene ir.",
+    "phrases": ["p1"],
+    "focus": ["better"],
+    "show": {"kind": "missing", "options": ["better", "good"]},
+    "text_es": "Para comparar, «good» cambia a «better»: «mejor».",
+    "why_es": "Las palabras cortas comparan con -er: cheap, cheaper. Las largas, con more: more expensive. Good es especial: cambia entera a better. Y «que» es than: «cheaper than a taxi»."
+  },
+  "hunt": [
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "cheaper", "es": "más barato", "say": "CHII-per"},
+    {"en": "sounds good", "es": "me parece bien", "say": "saunds gud", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "more", "options": ["more", "better", "than"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "cheaper", "options": ["cheaper", "better", "meet"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When is it better to go?", "es": "¿Cuándo es mejor ir?", "say": "uen is it BE-ter tu gou", "answer": "p1", "keywords": ["better"]},
+    {"id": "q2", "en": "When is it more expensive?", "es": "¿Cuándo es más caro?", "say": "uen is it mor ik-SPEN-siv", "answer": "p2", "keywords": ["expensive"]},
+    {"id": "q3", "en": "Where do we meet?", "es": "¿Dónde nos juntamos?", "say": "uer du ui miit", "answer": "p3", "keywords": ["meet"]}
+  ],
+  "review": [
+    {"lesson": "hospitality-45", "phrase": "p1"},
+    {"lesson": "hospitality-43", "phrase": "p1"}
+  ],
+  "listen": {
+    "title_es": "Una guía y un turista",
+    "lines": [
+      {"who": "a", "en": "Do you want to see the lake?", "es": "¿Quieres conocer el lago?", "say": "du iu uant tu sii de leik"},
+      {"who": "b", "en": "Sure. Is it better in the morning?", "es": "Claro. ¿Es mejor en la mañana?", "say": "shur is it BE-ter in de MOR-ning"},
+      {"who": "a", "en": "Yes. Let's meet at nine.", "es": "Sí. Juntémonos a las nueve.", "say": "ies lets miit at nain"},
+      {"who": "b", "en": "OK. I'll be at reception.", "es": "Ya. Voy a estar en la recepción.", "say": "ou-KEI ail bi at ri-SEP-shon"}
+    ],
+    "about_es": ["Planean un paseo al lago", "Piden la cuenta", "Hablan de un colega"],
+    "gloss": [{"en": "lake", "es": "lago", "say": "leik"}, {"en": "nine", "es": "nueve", "say": "nain"}]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "format": 2,
+  "id": "office-4",
+  "topic": "office",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué quiero hablar inglés",
+  "goal_es": "Vas a poder decir por qué quieres hablar inglés, qué te gusta mucho de tu trabajo y preguntarle a otra persona por qué quiere hablar inglés.",
+  "slots": [
+    {"id": "why", "type": "choice", "ask_es": "¿Por qué quieres hablar inglés?", "options": [
+      {"en": "I need it", "es": "lo necesito", "say": "ai niid it"},
+      {"en": "it's important", "es": "es importante", "say": "its im-POR-tant"},
+      {"en": "it's useful", "es": "me sirve", "say": "its IUS-ful"},
+      {"en": "I like it", "es": "me gusta", "say": "ai laik it"},
+      {"en": "it's fun", "es": "es entretenido", "say": "its fan"}
+    ]},
+    {"id": "like", "type": "choice", "ask_es": "¿Qué te gusta mucho de tu trabajo?", "options": [
+      {"en": "my job", "es": "mi trabajo", "say": "mai yab"},
+      {"en": "my team", "es": "mi equipo", "say": "mai tiim"},
+      {"en": "my office", "es": "mi oficina", "say": "mai O-fis"},
+      {"en": "my schedule", "es": "mi horario", "say": "mai SKE-yul"},
+      {"en": "the coffee", "es": "el café", "say": "de KO-fi"},
+      {"en": "working from home", "es": "trabajar desde la casa", "say": "UER-king from joum"}
+    ]},
+    {"id": "how", "type": "choice", "ask_es": "¿Cómo es tu trabajo?", "options": [
+      {"en": "interesting", "es": "interesante", "say": "IN-tres-ting"},
+      {"en": "fun", "es": "entretenido", "say": "fan"},
+      {"en": "easy", "es": "fácil", "say": "II-si"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "stressful", "es": "estresante", "say": "STRES-ful"},
+      {"en": "boring", "es": "aburrido", "say": "BO-ring"}
+    ]},
+    {"id": "mood", "type": "choice", "ask_es": "¿Cómo estás en el trabajo, la mayoría de los días?", "options": [
+      {"en": "happy", "es": "[contento/a]", "say": "JA-pi"},
+      {"en": "busy", "es": "[ocupado/a]", "say": "BI-si"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to speak English because {why}.", "es": "Quiero hablar inglés porque {why}.", "say": "ai uant tu spiik IN-glish bi-KOS {why}"},
+    {"id": "p2", "en": "I really like {like}.", "es": "Me gusta mucho {like}.", "say": "ai RII-li laik {like}"},
+    {"id": "p3", "en": "My job is really {how}.", "es": "Mi trabajo es muy {how}.", "say": "mai yab is RII-li {how}"},
+    {"id": "p4", "en": "I'm very {mood} at work.", "es": "En el trabajo estoy muy {mood}.", "say": "aim VE-ri {mood} at uerk"},
+    {"id": "p5", "en": "Why do you want to speak English?", "es": "¿Por qué quieres hablar inglés?", "say": "uai du iu uant tu spiik IN-glish"}
+  ],
+  "words": [
+    {"en": "speak", "es": "hablar", "say": "spiik"},
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad, mucho", "say": "RII-li"},
+    {"en": "like", "es": "gustar", "say": "laik"},
+    {"en": "very", "es": "muy", "say": "VE-ri"},
+    {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+    {"en": "Why", "es": "por qué", "say": "uai"}
+  ],
+  "tip": {
+    "id": "because",
+    "title_es": "Because une lo que quieres con tu razón",
+    "scene_es": "Alguien te pregunta por qué estudias inglés.",
+    "phrases": ["p1"],
+    "focus": ["because"],
+    "show": {"kind": "missing", "options": ["because", "but"]},
+    "text_es": "«Because» es «porque». Va justo antes de la razón.",
+    "why_es": "Primero dices lo que quieres, «I want to speak English», y después la razón, con because adelante: «because I need it». Es una sola palabra, igual que «porque»."
+  },
+  "hunt": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad, mucho", "say": "RII-li"},
+    {"en": "sounds good", "es": "me parece bien", "say": "saunds gud", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "really", "options": ["really", "very", "because"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why do you want to speak English?", "es": "¿Por qué quieres hablar inglés?", "say": "uai du iu uant tu spiik IN-glish", "answer": "p1", "keywords": ["because"]},
+    {"id": "q2", "en": "What do you like at work?", "es": "¿Qué te gusta en el trabajo?", "say": "uat du iu laik at uerk", "answer": "p2", "keywords": ["really", "like"]},
+    {"id": "q3", "en": "How is your job?", "es": "¿Cómo es tu trabajo?", "say": "jau is ior yab", "answer": "p3", "keywords": ["really"]}
+  ],
+  "review": [
+    {"lesson": "office-1", "phrase": "p2"},
+    {"lesson": "office-2", "phrase": "p1"},
+    {"lesson": "office-3", "phrase": "p1"}
+  ]
+}

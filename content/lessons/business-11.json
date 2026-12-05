@@ -1,0 +1,75 @@
+{
+  "format": 2,
+  "id": "business-11",
+  "topic": "business",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que viene",
+  "goal_es": "Vas a poder contar tus planes: qué vas a lograr, qué vas a hacer mañana y preguntar por el fin de semana.",
+  "slots": [
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
+      {"en": "sell more", "es": "vender más", "say": "sel mor"},
+      {"en": "grow", "es": "crecer", "say": "grou"},
+      {"en": "open a store", "es": "abrir una tienda", "say": "OU-pen a stor"},
+      {"en": "hire people", "es": "contratar gente", "say": "JAI-er PII-pol"},
+      {"en": "sell online", "es": "vender por internet", "say": "sel ON-lain"},
+      {"en": "sell abroad", "es": "vender en el extranjero", "say": "sel a-BROD"},
+      {"en": "work less", "es": "trabajar menos", "say": "uerk les"}
+    ]},
+    {"id": "tomdo", "type": "choice", "ask_es": "¿Qué vas a hacer mañana?", "options": [
+      {"en": "work", "es": "trabajar", "say": "uerk"},
+      {"en": "rest", "es": "descansar", "say": "rest"},
+      {"en": "sell", "es": "vender", "say": "sel"},
+      {"en": "make calls", "es": "hacer llamadas", "say": "meik kols"},
+      {"en": "study", "es": "estudiar", "say": "STA-di"},
+      {"en": "buy supplies", "es": "comprar materiales", "say": "bai sa-PLAIS"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to {goal}.", "es": "Voy a {goal}.", "say": "aim GOU-ing tu {goal}"},
+    {"id": "p2", "en": "I'm going to {tomdo} tomorrow.", "es": "Mañana voy a {tomdo}.", "say": "aim GOU-ing tu {tomdo} tu-MA-rou"},
+    {"id": "p3", "en": "It's going to be a lot of work.", "es": "Va a ser mucho trabajo.", "say": "its GOU-ing tu bi a lat ov uerk"},
+    {"id": "p4", "en": "What are you going to do this weekend?", "es": "¿Qué vas a hacer este fin de semana?", "say": "uat ar iu GOU-ing tu du dis UIIK-end"},
+    {"id": "p5", "en": "I'm going to do it this weekend.", "es": "Lo voy a hacer este fin de semana.", "say": "aim GOU-ing tu du it dis UIIK-end"}
+  ],
+  "words": [
+    {"en": "I'm going to", "es": "voy a", "say": "aim GOU-ing tu", "note_es": "Para planes. Después va la acción."},
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "be", "es": "ser, estar", "say": "bi"},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"}
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "Voy a: I'm going to",
+    "scene_es": "Cuentas lo que vas a lograr con tu negocio.",
+    "phrases": ["p1", "p2"],
+    "focus": ["going to"],
+    "show": {"kind": "missing", "options": ["going to", "go to"]},
+    "text_es": "Para un plan se dice «I'm going to» y después la acción.",
+    "why_es": "«Voy a vender más» es «I'm going to sell more». No se habla de ir a ningún lugar: I'm going to es la forma de contar lo que tienes pensado hacer. I'm no puede faltar."
+  },
+  "hunt": [
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "coming soon", "es": "próximamente", "say": "KA-ming sun", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "tomorrow", "options": ["tomorrow", "going", "weekend"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you going to do?", "es": "¿Qué vas a hacer?", "say": "uat ar iu GOU-ing tu du", "answer": "p1", "keywords": ["going", "to"]},
+    {"id": "q2", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou", "answer": "p2", "keywords": ["going", "tomorrow"]},
+    {"id": "q3", "en": "Is it going to be hard?", "es": "¿Va a ser difícil?", "say": "is it GOU-ing tu bi jard", "answer": "p3", "keywords": ["going", "work"]}
+  ],
+  "review": [
+    {"lesson": "business-10", "phrase": "p3"},
+    {"lesson": "business-9", "phrase": "p1"},
+    {"lesson": "business-3", "phrase": "p3"}
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "format": 2,
+  "id": "fitness-19",
+  "topic": "fitness",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Los meses y los kilómetros",
+  "goal_es": "Vas a poder decir en qué mes te encanta estar al aire libre, en qué mes hace demasiado frío o calor, cuánto puedes caminar y preguntárselo a otra persona.",
+  "slots": [
+    {"id": "outmonth", "type": "choice", "ask_es": "¿En qué mes te encanta estar al aire libre?", "options": [
+      {"en": "January", "es": "enero", "say": "YA-niu-e-ri"},
+      {"en": "February", "es": "febrero", "say": "FE-bru-e-ri"},
+      {"en": "March", "es": "marzo", "say": "march"},
+      {"en": "April", "es": "abril", "say": "EI-pril"},
+      {"en": "September", "es": "septiembre", "say": "sep-TEM-ber"},
+      {"en": "October", "es": "octubre", "say": "ak-TOU-ber"},
+      {"en": "November", "es": "noviembre", "say": "nou-VEM-ber"},
+      {"en": "December", "es": "diciembre", "say": "di-SEM-ber"}
+    ]},
+    {"id": "coldmonth", "type": "choice", "ask_es": "¿En qué mes hace demasiado frío para ti?", "options": [
+      {"en": "May", "es": "mayo", "say": "mei"},
+      {"en": "June", "es": "junio", "say": "yun"},
+      {"en": "July", "es": "julio", "say": "yu-LAI"},
+      {"en": "August", "es": "agosto", "say": "O-gast"}
+    ]},
+    {"id": "walkkm", "type": "choice", "ask_es": "¿Cuánto puedes caminar de una vez?", "options": [
+      {"en": "a few blocks", "es": "unas cuadras", "say": "a fiu blaks"},
+      {"en": "one kilometer", "es": "un kilómetro", "say": "uan ki-LA-me-ter"},
+      {"en": "two kilometers", "es": "dos kilómetros", "say": "tu ki-LA-me-ters"},
+      {"en": "three kilometers", "es": "tres kilómetros", "say": "zrii ki-LA-me-ters"},
+      {"en": "five kilometers", "es": "cinco kilómetros", "say": "faiv ki-LA-me-ters"},
+      {"en": "ten kilometers", "es": "diez kilómetros", "say": "ten ki-LA-me-ters"},
+      {"en": "twenty kilometers", "es": "veinte kilómetros", "say": "TUEN-ti ki-LA-me-ters"}
+    ]},
+    {"id": "hotmonth", "type": "choice", "ask_es": "¿En qué mes hace mucho calor donde vives?", "options": [
+      {"en": "December", "es": "diciembre", "say": "di-SEM-ber"},
+      {"en": "January", "es": "enero", "say": "YA-niu-e-ri"},
+      {"en": "February", "es": "febrero", "say": "FE-bru-e-ri"},
+      {"en": "March", "es": "marzo", "say": "march"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I love to be outside in {outmonth}.", "es": "Me encanta estar al aire libre en {outmonth}.", "say": "ai lav tu bi aut-SAID in {outmonth}"},
+    {"id": "p2", "en": "It's too cold in {coldmonth}.", "es": "En {coldmonth} hace demasiado frío.", "say": "its tu kould in {coldmonth}"},
+    {"id": "p3", "en": "I can walk {walkkm}.", "es": "Puedo caminar {walkkm}.", "say": "ai kan uok {walkkm}"},
+    {"id": "p4", "en": "How many kilometers can you walk?", "es": "¿Cuántos kilómetros puedes caminar?", "say": "jau ME-ni ki-LA-me-ters kan iu uok", "reply": {"en": "Ten. It's easy for me.", "es": "Diez. Para mí es fácil.", "say": "ten its II-si for mi"}},
+    {"id": "p5", "en": "It's very hot in {hotmonth}.", "es": "En {hotmonth} hace mucho calor.", "say": "its VE-ri jat in {hotmonth}"}
+  ],
+  "words": [
+    {"en": "love", "es": "me encanta", "say": "lav", "note_es": "I love to es «me encanta» hacer algo."},
+    {"en": "outside", "es": "afuera, al aire libre", "say": "aut-SAID"},
+    {"en": "in", "es": "en (va antes del mes)", "say": "in", "note_es": "In January es «en enero»."},
+    {"en": "cold", "es": "frío", "say": "kould"},
+    {"en": "kilometers", "es": "kilómetros", "say": "ki-LA-me-ters"},
+    {"en": "hot", "es": "caluroso, con calor", "say": "jat"}
+  ],
+  "tip": {
+    "id": "months-in",
+    "title_es": "In con el mes",
+    "scene_es": "Cuentas en qué mes te encanta estar al aire libre.",
+    "phrases": ["p1"],
+    "focus": ["in"],
+    "show": {"kind": "missing", "options": ["in", "on", "at"]},
+    "text_es": "Con el mes va «in»: «in January». «On» es para el día y «at» para la hora.",
+    "why_es": "Tres palabras para decir cuándo: «at» con la hora (at seven), «on» con el día (on Saturday) e «in» con el mes (in January). Los meses se escriben con mayúscula."
+  },
+  "hunt": [
+    {"en": "outside", "es": "afuera, al aire libre", "say": "aut-SAID"},
+    {"en": "cold", "es": "frío", "say": "kould"},
+    {"en": "nice day", "es": "lindo día", "say": "nais dei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "cold", "options": ["cold", "hot", "outside"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When do you love to be outside?", "es": "¿Cuándo te encanta estar al aire libre?", "say": "uen du iu lav tu bi aut-SAID", "answer": "p1", "keywords": ["love", "outside"]},
+    {"id": "q2", "en": "When is it too cold for you?", "es": "¿Cuándo hace demasiado frío para ti?", "say": "uen is it tu kould for iu", "answer": "p2", "keywords": ["cold"]},
+    {"id": "q3", "en": "Can you walk a lot?", "es": "¿Puedes caminar harto?", "say": "kan iu uok a lat", "answer": "p3", "keywords": ["can", "walk"]}
+  ],
+  "review": [
+    {"lesson": "fitness-17", "phrase": "p2"},
+    {"lesson": "fitness-17", "phrase": "p3"},
+    {"lesson": "fitness-7", "phrase": "p2"}
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "format": 2,
+  "id": "office-8",
+  "topic": "office",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo estuvo mi día",
+  "goal_es": "Vas a poder contar dónde estuviste ayer, cómo estuvo tu día y cómo fue tu última reunión, y preguntarle a alguien cómo estuvo su día.",
+  "slots": [
+    {"id": "wasat", "type": "choice", "ask_es": "¿Dónde estuviste ayer?", "options": [
+      {"en": "at the office", "es": "en la oficina", "say": "at de O-fis"},
+      {"en": "at home", "es": "en la casa", "say": "at joum"},
+      {"en": "in a meeting", "es": "en una reunión", "say": "in a MII-ting"},
+      {"en": "on a call", "es": "en una llamada", "say": "on a kol"},
+      {"en": "with a client", "es": "con un cliente", "say": "uiz a KLAI-ent"},
+      {"en": "on vacation", "es": "de vacaciones", "say": "on vei-KEI-shon"}
+    ]},
+    {"id": "dayq", "type": "choice", "ask_es": "¿Cómo estuvo tu día?", "options": [
+      {"en": "long", "es": "largo", "say": "long"},
+      {"en": "short", "es": "corto", "say": "short"},
+      {"en": "good", "es": "bueno", "say": "gud"},
+      {"en": "busy", "es": "con mucho trabajo", "say": "BI-si"},
+      {"en": "quiet", "es": "tranquilo", "say": "KUAI-et"},
+      {"en": "hard", "es": "difícil", "say": "jard"}
+    ]},
+    {"id": "lastm", "type": "choice", "ask_es": "¿Cómo fue tu última reunión?", "options": [
+      {"en": "long", "es": "larga", "say": "long"},
+      {"en": "short", "es": "corta", "say": "short"},
+      {"en": "good", "es": "buena", "say": "gud"},
+      {"en": "boring", "es": "aburrida", "say": "BO-ring"},
+      {"en": "online", "es": "en línea", "say": "ON-lain"},
+      {"en": "in English", "es": "en inglés", "say": "in IN-glish"}
+    ]},
+    {"id": "lastw", "type": "choice", "ask_es": "¿Cómo estuviste la semana pasada?", "options": [
+      {"en": "very busy", "es": "muy [ocupado/a]", "say": "VE-ri BI-si"},
+      {"en": "very tired", "es": "muy [cansado/a]", "say": "VE-ri TAI-erd"},
+      {"en": "on vacation", "es": "de vacaciones", "say": "on vei-KEI-shon"},
+      {"en": "at home", "es": "en la casa", "say": "at joum"},
+      {"en": "fine", "es": "bien", "say": "fain"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I was {wasat} yesterday.", "es": "Ayer estuve {wasat}.", "say": "ai uas {wasat} IES-ter-dei"},
+    {"id": "p2", "en": "It was a {dayq} day.", "es": "Fue un día {dayq}.", "say": "it uas a {dayq} dei"},
+    {"id": "p3", "en": "My last meeting was {lastm}.", "es": "Mi última reunión fue {lastm}.", "say": "mai last MII-ting uas {lastm}"},
+    {"id": "p4", "en": "How was your day?", "es": "¿Cómo estuvo tu día?", "say": "jau uas ior dei"},
+    {"id": "p5", "en": "I was {lastw} last week.", "es": "La semana pasada estuve {lastw}.", "say": "ai uas {lastw} last uiik"}
+  ],
+  "words": [
+    {"en": "I was", "es": "estuve, estaba", "say": "ai uas"},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "It was", "es": "fue, estuvo", "say": "it uas"},
+    {"en": "last", "es": "último, última; pasado", "say": "last"},
+    {"en": "How was", "es": "cómo estuvo", "say": "jau uas"},
+    {"en": "your", "es": "tu", "say": "ior"},
+    {"en": "last week", "es": "la semana pasada", "say": "last uiik"}
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Ayer: I was, no I am",
+    "scene_es": "El lunes te preguntan dónde estuviste ayer.",
+    "phrases": ["p1"],
+    "focus": ["was"],
+    "show": {"kind": "missing", "options": ["was", "am"]},
+    "text_es": "Hoy es «I am» y ayer, «I was». La misma palabra dice «estuve» y «estaba».",
+    "why_es": "Para hablar de ayer, am e is cambian a was: «I was at home», «It was a long day». No hay que elegir entre «estuve», «estaba», «fue» o «era»: en inglés todas son was."
+  },
+  "hunt": [
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
+    {"en": "long day", "es": "día largo", "say": "long dei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "fill_gap", "phrase": "p1", "gap": "was", "options": ["was", "last", "day"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where were you yesterday?", "es": "¿Dónde estuviste ayer?", "say": "uer uer iu IES-ter-dei", "answer": "p1", "keywords": ["was"]},
+    {"id": "q2", "en": "How was your day?", "es": "¿Cómo estuvo tu día?", "say": "jau uas ior dei", "answer": "p2", "keywords": ["was"]},
+    {"id": "q3", "en": "How was your last meeting?", "es": "¿Cómo fue tu última reunión?", "say": "jau uas ior last MII-ting", "answer": "p3", "keywords": ["was"]}
+  ],
+  "review": [
+    {"lesson": "office-7", "phrase": "p1"},
+    {"lesson": "office-5", "phrase": "p1"},
+    {"lesson": "office-4", "phrase": "p1"}
+  ]
+}
