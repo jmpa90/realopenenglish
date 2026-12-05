@@ -1,0 +1,297 @@
+```json
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-digital-marketing-3",
+   "topic": "gen-digital-marketing",
+   "lesson": 3,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "Hablemos de marketing digital",
+   "goal_es": "Vas a poder decir en inglés qué quieres aprender y ver del marketing digital, que puedes hablar de él y hacerle dos preguntas a otra persona.",
+   "slots": [
+    {
+     "id": "learn",
+     "type": "choice",
+     "ask_es": "¿Sobre qué quieres aprender?",
+     "options": [
+      {
+       "en": "social media",
+       "es": "redes sociales",
+       "say": "SOU-shal MII-di-a"
+      },
+      {
+       "en": "online ads",
+       "es": "anuncios en internet",
+       "say": "ON-lain ads"
+      },
+      {
+       "en": "SEO",
+       "es": "SEO",
+       "say": "es-i-OU"
+      },
+      {
+       "en": "email marketing",
+       "es": "email marketing",
+       "say": "II-meil MAR-ke-ting"
+      },
+      {
+       "en": "video",
+       "es": "video",
+       "say": "VI-di-ou"
+      },
+      {
+       "en": "design",
+       "es": "diseño",
+       "say": "di-SAIN"
+      },
+      {
+       "en": "data",
+       "es": "datos",
+       "say": "DEI-ta"
+      }
+     ]
+    },
+    {
+     "id": "see",
+     "type": "choice",
+     "ask_es": "¿Qué te gustaría ver?",
+     "options": [
+      {
+       "en": "great ads",
+       "es": "anuncios muy buenos",
+       "say": "greit ads"
+      },
+      {
+       "en": "new ideas",
+       "es": "ideas nuevas",
+       "say": "nu ai-DII-as"
+      },
+      {
+       "en": "good examples",
+       "es": "buenos ejemplos",
+       "say": "gud ig-SAM-pols"
+      },
+      {
+       "en": "big campaigns",
+       "es": "campañas grandes",
+       "say": "big kam-PEINS"
+      },
+      {
+       "en": "the numbers",
+       "es": "los números",
+       "say": "de NAM-bers"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "I want to learn about {learn}.",
+     "es": "Quiero aprender sobre {learn}.",
+     "say": "ai uant tu lern a-BAUT {learn}"
+    },
+    {
+     "id": "p2",
+     "en": "I can talk about digital marketing.",
+     "es": "Puedo hablar de marketing digital.",
+     "say": "ai kan tok a-BAUT DI-yi-tal MAR-ke-ting"
+    },
+    {
+     "id": "p3",
+     "en": "I want to see {see}.",
+     "es": "Quiero ver {see}.",
+     "say": "ai uant tu sii {see}"
+    },
+    {
+     "id": "p4",
+     "en": "Do you like digital marketing?",
+     "es": "¿Te gusta el marketing digital?",
+     "say": "du iu laik DI-yi-tal MAR-ke-ting"
+    },
+    {
+     "id": "p5",
+     "en": "What's your favorite app?",
+     "es": "¿Cuál es tu app favorita?",
+     "say": "uats ior FEI-vrit ap"
+    }
+   ],
+   "words": [
+    {
+     "en": "I want to",
+     "es": "quiero (hacer algo)",
+     "say": "ai uant tu"
+    },
+    {
+     "en": "learn about",
+     "es": "aprender sobre",
+     "say": "lern a-BAUT"
+    },
+    {
+     "en": "I can",
+     "es": "puedo, sé (hacer algo)",
+     "say": "ai kan"
+    },
+    {
+     "en": "talk",
+     "es": "hablar",
+     "say": "tok"
+    },
+    {
+     "en": "see",
+     "es": "ver",
+     "say": "sii"
+    },
+    {
+     "en": "do you",
+     "es": "¿tú…? (para preguntar)",
+     "say": "du iu",
+     "note_es": "Do no se traduce: avisa que viene una pregunta."
+    },
+    {
+     "en": "what's your",
+     "es": "¿cuál es tu…?",
+     "say": "uats ior"
+    }
+   ],
+   "tip": {
+    "id": "want-to",
+    "title_es": "I want to + la acción",
+    "scene_es": "Cuentas qué quieres aprender.",
+    "phrases": [
+     "p1"
+    ],
+    "focus": [
+     "to"
+    ],
+    "show": {
+     "kind": "missing",
+     "options": [
+      "to",
+      "nada"
+     ]
+    },
+    "text_es": "En español las dos acciones van pegadas. En inglés, entre «want» y la acción va «to».",
+    "why_es": "«Quiero aprender» se dice «I want to learn». Entre want y la acción siempre va to: en español no existe esa palabra, pero en inglés no se puede saltar. No se dice «I want learn»."
+   },
+   "hunt": [
+    {
+     "en": "learn",
+     "es": "aprender",
+     "say": "lern"
+    },
+    {
+     "en": "talk",
+     "es": "hablar",
+     "say": "tok"
+    },
+    {
+     "en": "check it out",
+     "es": "míralo",
+     "say": "chek it aut",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p2",
+     "gap": "can",
+     "options": [
+      "can",
+      "see",
+      "your"
+     ]
+    },
+    {
+     "type": "order_words",
+     "phrase": "p3"
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p4"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p5"
+    },
+    {
+     "type": "choose_meaning",
+     "phrase": "p3"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "What do you want to learn?",
+     "es": "¿Qué quieres aprender?",
+     "say": "uat du iu uant tu lern",
+     "answer": "p1",
+     "keywords": [
+      "want",
+      "learn"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "Can you talk about it?",
+     "es": "¿Puedes hablar de eso?",
+     "say": "kan iu tok a-BAUT it",
+     "answer": "p2",
+     "keywords": [
+      "can",
+      "talk"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "What do you want to see?",
+     "es": "¿Qué quieres ver?",
+     "say": "uat du iu uant tu sii",
+     "answer": "p3",
+     "keywords": [
+      "see"
+     ]
+    }
+   ],
+   "review": [
+    {
+     "lesson": "gen-digital-marketing-1",
+     "phrase": "p2"
+    },
+    {
+     "lesson": "gen-digital-marketing-2",
+     "phrase": "p1"
+    },
+    {
+     "lesson": "gen-digital-marketing-2",
+     "phrase": "p2"
+    }
+   ]
+  }
+ ],
+ "lexicon": [
+  {
+   "word": "seo",
+   "say": "es-i-OU"
+  },
+  {
+   "word": "examples",
+   "say": "ig-SAM-pols"
+  },
+  {
+   "word": "campaigns",
+   "say": "kam-PEINS"
+  }
+ ]
+}
+```

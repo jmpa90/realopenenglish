@@ -5,8 +5,9 @@ Messages (JSON bodies on the queue):
   {"job": "<topic id>"}                     run the next steps of a topic's job
   {"action": "withdraw", "topic": "<id>"}   take a generated topic off the site (the owner's link or command)
 
-A job is one DynamoDB item, gen#<topic>, that moves through phases: write -> validate -> (repair -> validate)* ->
-review -> (validate -> review)? -> publish. Each phase saves the item, so a job resumes where it stopped: when
+A job is one DynamoDB item, gen#<topic>, that moves through phases: write (one call per session, so that no answer
+nears max_tokens or the Lambda's 15 minutes) -> validate -> (repair -> validate)* -> review -> (validate -> review)?
+-> publish. Each phase saves the item, so a job resumes where it stopped: when
 time runs short the worker sends itself the job again; a temporary API error waits a few minutes. Nothing runs
 while /realopenenglish/anthropic-api-key is missing or "unset", and nothing starts past the monthly spend cap.
 """
@@ -301,14 +302,13 @@ class Worker:
             raise Stop("declined: the model refused") from e
         except llm.Truncated as e:
             self.charge(job, e.cost, e.usage)
-            if job.get("cut"):
-                raise Stop("failed: the answer was cut twice") from e
-            job["cut"] = True
-            return None
-        except llm.Unparsed as e:   # a repair round, like a validator error
+            return self.again(job, "the answer was cut", e)
+        except llm.Unparsed as e:
             self.charge(job, e.cost, e.usage)
+            if kind == "write":   # one session is asked again, as for a cut answer
+                return self.again(job, "the answer could not be read", e)
             job["errors"] = [f"your answer could not be read: {e}. Answer with one ```json block holding the whole set"]
-            job["phase"] = "repair"
+            job["phase"] = "repair"   # a repair round, like a validator error
             return None
         except llm.Fatal as e:
             self.charge(job, e.cost, e.usage)
@@ -317,6 +317,43 @@ class Worker:
         job.pop("cut", None)   # "cut twice" means twice in a row, not twice in the life of the job
         log.info("job %s: %s cost %.4f tokens %s", job["topic"], kind, r.cost, r.usage)
         return r.data
+
+    @staticmethod
+    def again(job, what, error=None):
+        """A call that brought nothing usable is made once more; the second time in a row the job fails."""
+        if job.get("cut"):
+            raise Stop(f"failed: {what}, twice in a row") from error
+        job["cut"] = True
+        return None
+
+    def write_session(self, job):
+        """One call of the write phase: the next session not written yet, shown what the earlier ones say. An answer
+        may hold more sessions than asked (all three, as one call used to): they are kept and not asked again."""
+        written = json.loads(job.get("written") or "{}")
+        have = written.setdefault("lessons", {})
+        n = next(k for k in (1, 2, 3) if str(k) not in have)
+        data = self.call(job, "write", prompts.write_user(job, self.taken(job) if n == 1 else (), n, written))
+        if data is None:
+            return
+        if data.get("decision") == "declined":
+            raise Stop("declined: " + str(data.get("reason_es", ""))[:200])
+        got = {k: x for k, x in ((_session(x), x) for x in data.get("lessons") or []) if k is not None}
+        entry = data.get("topic") if isinstance(data.get("topic"), dict) else written.get("topic")
+        if data.get("decision") != "lessons" or n not in got or not isinstance(entry, dict):
+            return self.again(job, f"the answer for session {n} held no lesson {n}" + ("" if entry else " or no topic entry"))
+        job.pop("cut", None)
+        have.update({str(k): x for k, x in got.items() if str(k) not in have or k == n})
+        raw = data.get("lexicon")
+        pairs = raw.items() if isinstance(raw, dict) else [(x.get("word"), x.get("say")) for x in raw or [] if isinstance(x, dict)]
+        written["lexicon"] = dict(written.get("lexicon") or {}, **{w: f for w, f in pairs if isinstance(w, str) and isinstance(f, str)})
+        written["topic"] = entry
+        if len(have) < 3:
+            job["written"] = json.dumps(written, ensure_ascii=False)
+            return
+        job.pop("written", None)
+        whole = {"decision": "lessons", "topic": entry, "lessons": [have[str(k)] for k in (1, 2, 3)],
+                 "lexicon": written["lexicon"], "issues": data.get("issues")}
+        job["phase"] = "validate" if self.take(job, whole) else "repair"
 
     def take(self, job, data, partial=False):
         """Keeps a lesson set from an answer. False when the answer has no usable set (the next repair says so).
@@ -404,9 +441,7 @@ class Worker:
     def step(self, job):
         phase = job.get("phase", "write")
         if phase == "write":
-            data = self.call(job, "write", prompts.write_user(job, self.taken(job)))
-            if data is not None:
-                job["phase"] = "validate" if self.take(job, data) else "repair"
+            self.write_session(job)
         elif phase == "repair":
             job["repairs"] = int(job.get("repairs", 0)) + 1
             if job["repairs"] > MAX_REPAIRS:

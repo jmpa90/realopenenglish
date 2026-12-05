@@ -10,8 +10,8 @@ call with no answer left fails the test, and so does an answer left over: a prom
 worker asks, or what the validator accepts, shows up here before a real run pays for it.
 
 Token counts are estimated from the text (no tokenizer offline): input and output at 3.2 characters a token, plus
-the thinking each effort is assumed to cost (THINKING). The cost asserted is that estimate, priced as llm.cost_of
-prices a real response.
+the thinking each kind of request is assumed to cost (thinking()). The cost asserted is that estimate, priced as
+llm.cost_of prices a real response.
 """
 import json
 import re
@@ -35,7 +35,16 @@ import worker   # noqa: E402
 from test_worker import Bucket, Notifier, Params, Queue, Store  # noqa: E402
 
 CASES = HERE / "fixtures" / "recorded"
-THINKING = {"low": 300, "medium": 4000, "high": 12000}
+
+
+def thinking(user):
+    """Assumed thinking tokens of a request: one session written (effort high) 6k, a whole set written or repaired
+    (high) 12k, a review (medium) 4k, the screening (low) 300."""
+    if user.startswith("JOB: WRITE (session"):
+        return 6000
+    if user.startswith(("JOB: WRITE", "JOB: REPAIR")):
+        return 12000
+    return 4000 if user.startswith("JOB: REVIEW") else 300
 
 
 def tokens(text):
@@ -67,7 +76,7 @@ class Recorded:
         self.cached = self.cached or cache
         usage = types.SimpleNamespace(
             input_tokens=tokens(user) + (0 if cache else tokens(system)),
-            output_tokens=tokens(text) + THINKING[kw["output_config"]["effort"]],
+            output_tokens=tokens(text) + thinking(user),
             cache_read_input_tokens=read, cache_creation_input_tokens=write, iterations=None,
             cache_creation=types.SimpleNamespace(ephemeral_1h_input_tokens=write, ephemeral_5m_input_tokens=0))
         message = types.SimpleNamespace(stop_reason="end_turn", stop_details=None, model=llm.MODEL, usage=usage,
@@ -134,6 +143,7 @@ class Replay(unittest.TestCase):
         # social-media interest: left out, and no round is spent on it.
         job, users = self.run_case("marketing")
         self.assertIn("marketing (topic office)", users[1])           # the writer is told which keywords are taken
+        self.assertEqual([u.split("\n")[0] for u in users[1:4]], [f"JOB: WRITE (session {n} of 3)" for n in (1, 2, 3)])
         self.assertEqual(job["dropped"], ["redes sociales"])
         self.assertEqual((len(job["nits"]), job["nits_dropped"]), (1, []))
         lesson = self.bucket.files["content/generated/gen-digital-marketing/gen-digital-marketing-2.json"][0]
@@ -153,7 +163,7 @@ class Replay(unittest.TestCase):
         lesson = self.bucket.files["content/generated/gen-photography/gen-photography-2.json"][0]
         self.assertIn({"en": "golden hour", "es": "la hora dorada", "say": "GOUL-den AU-er", "heard": True}, lesson["hunt"])
         self.assertIn("lexicon: 'editing' is already respelled 'E-di-ting'", " ".join(job["fixed"]))   # the rewrite's
-        self.assertTrue(users[3].startswith("JOB: REVIEW (round 2 of 2)"))
+        self.assertTrue(users[5].startswith("JOB: REVIEW (round 2 of 2)"))
         lesson = self.bucket.files["content/generated/gen-photography/gen-photography-3.json"][0]
         self.assertEqual(lesson["phrases"][0]["en"], "I want to learn about {learn}.")   # the one lesson rewritten
         lesson = self.bucket.files["content/generated/gen-photography/gen-photography-1.json"][0]

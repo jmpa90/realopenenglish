@@ -1,0 +1,318 @@
+```json
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-yoga-2",
+   "topic": "gen-yoga",
+   "lesson": 2,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "Cómo es el yoga",
+   "goal_es": "Vas a poder decir en inglés cómo es el yoga, qué no te gusta y cómo son las posturas.",
+   "slots": [
+    {
+     "id": "feel",
+     "type": "choice",
+     "ask_es": "¿Cómo es el yoga para ti?",
+     "options": [
+      {
+       "en": "relaxing",
+       "es": "relajante",
+       "say": "ri-LAK-sing"
+      },
+      {
+       "en": "calm",
+       "es": "tranquilo",
+       "say": "kam"
+      },
+      {
+       "en": "hard",
+       "es": "difícil",
+       "say": "jard"
+      },
+      {
+       "en": "fun",
+       "es": "entretenido",
+       "say": "fan"
+      },
+      {
+       "en": "beautiful",
+       "es": "lindo",
+       "say": "BIU-ti-ful"
+      }
+     ]
+    },
+    {
+     "id": "dislike",
+     "type": "choice",
+     "ask_es": "¿Qué no te gusta?",
+     "options": [
+      {
+       "en": "hot rooms",
+       "es": "las salas calurosas",
+       "say": "jat rums"
+      },
+      {
+       "en": "loud music",
+       "es": "la música fuerte",
+       "say": "laud MIU-sik"
+      },
+      {
+       "en": "big classes",
+       "es": "las clases grandes",
+       "say": "big KLA-sis"
+      },
+      {
+       "en": "hard poses",
+       "es": "las posturas difíciles",
+       "say": "jard POU-sis"
+      }
+     ]
+    },
+    {
+     "id": "poses",
+     "type": "choice",
+     "ask_es": "¿Cómo son las posturas?",
+     "options": [
+      {
+       "en": "beautiful",
+       "es": "lindas",
+       "say": "BIU-ti-ful"
+      },
+      {
+       "en": "hard",
+       "es": "difíciles",
+       "say": "jard"
+      },
+      {
+       "en": "easy",
+       "es": "fáciles",
+       "say": "II-si"
+      },
+      {
+       "en": "slow",
+       "es": "lentas",
+       "say": "slou"
+      },
+      {
+       "en": "strong",
+       "es": "fuertes",
+       "say": "strong"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "It's {feel}.",
+     "es": "Es {feel}.",
+     "say": "its {feel}"
+    },
+    {
+     "id": "p2",
+     "en": "I don't like {dislike}.",
+     "es": "No me gusta {dislike}.",
+     "say": "ai dount laik {dislike}"
+    },
+    {
+     "id": "p3",
+     "en": "It's never boring.",
+     "es": "Nunca es aburrido.",
+     "say": "its NE-ver BO-ring"
+    },
+    {
+     "id": "p4",
+     "en": "The poses are {poses}.",
+     "es": "Las posturas son {poses}.",
+     "say": "de POU-sis ar {poses}"
+    },
+    {
+     "id": "p5",
+     "en": "I love the music.",
+     "es": "Me encanta la música.",
+     "say": "ai lav de MIU-sik"
+    }
+   ],
+   "words": [
+    {
+     "en": "it's",
+     "es": "es, está",
+     "say": "its",
+     "note_es": "Es la forma corta de it is."
+    },
+    {
+     "en": "I don't",
+     "es": "yo no",
+     "say": "ai dount",
+     "note_es": "Va antes de la acción: I don't like."
+    },
+    {
+     "en": "never",
+     "es": "nunca",
+     "say": "NE-ver"
+    },
+    {
+     "en": "boring",
+     "es": "aburrido",
+     "say": "BO-ring"
+    },
+    {
+     "en": "the",
+     "es": "el, la, los, las",
+     "say": "de"
+    },
+    {
+     "en": "poses",
+     "es": "posturas",
+     "say": "POU-sis"
+    },
+    {
+     "en": "are",
+     "es": "son, están",
+     "say": "ar"
+    },
+    {
+     "en": "music",
+     "es": "música",
+     "say": "MIU-sik"
+    }
+   ],
+   "tip": {
+    "id": "its",
+    "title_es": "No se puede omitir el it's",
+    "scene_es": "Cuentas cómo es el yoga para ti.",
+    "phrases": [
+     "p1"
+    ],
+    "focus": [
+     "It's"
+    ],
+    "show": {
+     "kind": "missing",
+     "options": [
+      "It's",
+      "Is"
+     ]
+    },
+    "text_es": "En español basta «es». En inglés la frase necesita «It's» adelante.",
+    "why_es": "En español decimos «Es relajante» y no hace falta nada antes. En inglés la frase no puede partir sin It's: «It's relaxing». It's es la forma corta de It is."
+   },
+   "hunt": [
+    {
+     "en": "relaxing",
+     "es": "relajante",
+     "say": "ri-LAK-sing"
+    },
+    {
+     "en": "poses",
+     "es": "posturas",
+     "say": "POU-sis"
+    },
+    {
+     "en": "namaste",
+     "es": "namasté (saludo)",
+     "say": "NA-ma-stei",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p2",
+     "gap": "don't",
+     "options": [
+      "don't",
+      "never",
+      "poses"
+     ]
+    },
+    {
+     "type": "order_words",
+     "phrase": "p3"
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p4"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p5",
+     "gap": "music",
+     "options": [
+      "music",
+      "poses",
+      "boring"
+     ]
+    },
+    {
+     "type": "choose_meaning",
+     "phrase": "p2"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "What's yoga like?",
+     "es": "¿Cómo es el yoga?",
+     "say": "uats IOU-ga laik",
+     "answer": "p1",
+     "keywords": [
+      "it's"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "What don't you like?",
+     "es": "¿Qué no te gusta?",
+     "say": "uat dount iu laik",
+     "answer": "p2",
+     "keywords": [
+      "don't",
+      "like"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "Is yoga boring?",
+     "es": "¿El yoga es aburrido?",
+     "say": "is IOU-ga BO-ring",
+     "answer": "p3",
+     "keywords": [
+      "never",
+      "boring"
+     ]
+    }
+   ],
+   "review": [
+    {
+     "lesson": "gen-yoga-1",
+     "phrase": "p1"
+    },
+    {
+     "lesson": "gen-yoga-1",
+     "phrase": "p3"
+    }
+   ]
+  }
+ ],
+ "lexicon": [
+  {
+   "word": "poses",
+   "say": "POU-sis"
+  },
+  {
+   "word": "namaste",
+   "say": "NA-ma-stei"
+  }
+ ]
+}
+```

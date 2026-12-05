@@ -1,0 +1,314 @@
+```json
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-yoga-3",
+   "topic": "gen-yoga",
+   "lesson": 3,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "Hablemos de yoga",
+   "goal_es": "Vas a poder decir en inglés qué quieres aprender y probar del yoga, qué sabes decir y hacerle dos preguntas a otra persona.",
+   "slots": [
+    {
+     "id": "learn",
+     "type": "choice",
+     "ask_es": "¿Qué quieres aprender?",
+     "options": [
+      {
+       "en": "new poses",
+       "es": "posturas nuevas",
+       "say": "nu POU-sis"
+      },
+      {
+       "en": "to meditate",
+       "es": "a meditar",
+       "say": "tu ME-di-teit"
+      },
+      {
+       "en": "the headstand",
+       "es": "la parada de cabeza",
+       "say": "de JED-stand"
+      },
+      {
+       "en": "to breathe",
+       "es": "a respirar",
+       "say": "tu briid"
+      },
+      {
+       "en": "the names",
+       "es": "los nombres de las posturas",
+       "say": "de neims"
+      }
+     ]
+    },
+    {
+     "id": "say",
+     "type": "choice",
+     "ask_es": "¿Qué sabes decir en inglés?",
+     "options": [
+      {
+       "en": "namaste",
+       "es": "namasté",
+       "say": "NA-ma-stei"
+      },
+      {
+       "en": "the poses",
+       "es": "las posturas",
+       "say": "de POU-sis"
+      },
+      {
+       "en": "a few words",
+       "es": "algunas palabras",
+       "say": "a fiu uerds"
+      },
+      {
+       "en": "good morning",
+       "es": "buenos días",
+       "say": "gud MOR-ning"
+      }
+     ]
+    },
+    {
+     "id": "try",
+     "type": "choice",
+     "ask_es": "¿Qué quieres probar?",
+     "options": [
+      {
+       "en": "hot yoga",
+       "es": "el yoga caliente",
+       "say": "jat IOU-ga"
+      },
+      {
+       "en": "beach yoga",
+       "es": "yoga en la playa",
+       "say": "biich IOU-ga"
+      },
+      {
+       "en": "aerial yoga",
+       "es": "yoga aéreo",
+       "say": "E-ri-al IOU-ga"
+      },
+      {
+       "en": "a retreat",
+       "es": "un retiro",
+       "say": "a ri-TRIIT"
+      },
+      {
+       "en": "a new class",
+       "es": "una clase nueva",
+       "say": "a nu klas"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "I want to learn {learn}.",
+     "es": "Quiero aprender {learn}.",
+     "say": "ai uant tu lern {learn}"
+    },
+    {
+     "id": "p2",
+     "en": "I can say {say}.",
+     "es": "Puedo decir {say}.",
+     "say": "ai kan sei {say}"
+    },
+    {
+     "id": "p3",
+     "en": "I want to try {try}.",
+     "es": "Quiero probar {try}.",
+     "say": "ai uant tu trai {try}"
+    },
+    {
+     "id": "p4",
+     "en": "Do you like yoga?",
+     "es": "¿Te gusta el yoga?",
+     "say": "du iu laik IOU-ga"
+    },
+    {
+     "id": "p5",
+     "en": "What's your favorite pose?",
+     "es": "¿Cuál es tu postura favorita?",
+     "say": "uats ior FEI-vrit pous"
+    }
+   ],
+   "words": [
+    {
+     "en": "I want to",
+     "es": "quiero (hacer algo)",
+     "say": "ai uant tu"
+    },
+    {
+     "en": "learn",
+     "es": "aprender",
+     "say": "lern"
+    },
+    {
+     "en": "I can",
+     "es": "puedo, sé (hacer algo)",
+     "say": "ai kan"
+    },
+    {
+     "en": "say",
+     "es": "decir",
+     "say": "sei"
+    },
+    {
+     "en": "try",
+     "es": "probar",
+     "say": "trai"
+    },
+    {
+     "en": "do you",
+     "es": "¿tú…? (para preguntar)",
+     "say": "du iu",
+     "note_es": "Do no se traduce: avisa que viene una pregunta."
+    },
+    {
+     "en": "what's your",
+     "es": "¿cuál es tu…?",
+     "say": "uats ior"
+    }
+   ],
+   "tip": {
+    "id": "want-to",
+    "title_es": "I want to + la acción",
+    "scene_es": "Cuentas qué quieres aprender.",
+    "phrases": [
+     "p1"
+    ],
+    "focus": [
+     "to"
+    ],
+    "show": {
+     "kind": "missing",
+     "options": [
+      "to",
+      "nada"
+     ]
+    },
+    "text_es": "En español las dos acciones van pegadas. En inglés, entre «want» y la acción va «to».",
+    "why_es": "«Quiero aprender» se dice «I want to learn». Entre want y la acción siempre va to: en español no existe esa palabra, pero en inglés no se puede saltar."
+   },
+   "hunt": [
+    {
+     "en": "learn",
+     "es": "aprender",
+     "say": "lern"
+    },
+    {
+     "en": "try",
+     "es": "probar",
+     "say": "trai"
+    },
+    {
+     "en": "breathe out",
+     "es": "exhala",
+     "say": "briid aut",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p2",
+     "gap": "can",
+     "options": [
+      "can",
+      "want",
+      "try"
+     ]
+    },
+    {
+     "type": "order_words",
+     "phrase": "p3"
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p4"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p5"
+    },
+    {
+     "type": "choose_meaning",
+     "phrase": "p2"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "What do you want to learn?",
+     "es": "¿Qué quieres aprender?",
+     "say": "uat du iu uant tu lern",
+     "answer": "p1",
+     "keywords": [
+      "want",
+      "learn"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "What can you say?",
+     "es": "¿Qué sabes decir?",
+     "say": "uat kan iu sei",
+     "answer": "p2",
+     "keywords": [
+      "can",
+      "say"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "What do you want to try?",
+     "es": "¿Qué quieres probar?",
+     "say": "uat du iu uant tu trai",
+     "answer": "p3",
+     "keywords": [
+      "try"
+     ]
+    }
+   ],
+   "review": [
+    {
+     "lesson": "gen-yoga-1",
+     "phrase": "p3"
+    },
+    {
+     "lesson": "gen-yoga-2",
+     "phrase": "p1"
+    }
+   ]
+  }
+ ],
+ "lexicon": [
+  {
+   "word": "headstand",
+   "say": "JED-stand"
+  },
+  {
+   "word": "retreat",
+   "say": "ri-TRIIT"
+  },
+  {
+   "word": "aerial",
+   "say": "E-ri-al"
+  },
+  {
+   "word": "names",
+   "say": "neims"
+  }
+ ]
+}
+```
