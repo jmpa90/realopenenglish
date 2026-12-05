@@ -73,7 +73,7 @@
   "dialogue": [
     {"id": "q1", "en": "What do you think of music today?", "es": "¿Qué te parece la música de hoy?", "say": "uat du iu zink ov MIU-sik tu-DEI", "answer": "p1", "keywords": ["think", "today"]},
     {"id": "q2", "en": "Why are you listening to that?", "es": "¿Por qué estás escuchando eso?", "say": "uai ar iu LI-se-ning tu dat", "answer": "p2", "keywords": ["tired", "so"]},
-    {"id": "q3", "en": "How do you feel with old songs?", "es": "¿Cómo te sientes con las canciones antiguas?", "say": "jau du iu fiil uiz ould songs", "answer": "p3", "keywords": ["feel", "old"]}
+    {"id": "q3", "en": "How do old songs make you feel?", "es": "¿Cómo te hacen sentir las canciones antiguas?", "say": "jau du ould songs meik iu fiil", "answer": "p3", "keywords": ["feel", "old"]}
   ],
   "review": [
     {"lesson": "music-41", "phrase": "p1"},
