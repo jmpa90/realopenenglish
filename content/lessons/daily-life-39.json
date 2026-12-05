@@ -1,0 +1,405 @@
+{
+  "format": 2,
+  "id": "daily-life-39",
+  "topic": "daily-life",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "El fin de semana pasado",
+  "goal_es": "Vas a poder contar qué hiciste el sábado pasado, qué compraste y qué comiste, y preguntarle a alguien qué hizo el domingo.",
+  "slots": [
+    {
+      "id": "lastsat",
+      "type": "choice",
+      "ask_es": "¿Qué hiciste el sábado pasado?",
+      "options": [
+        {
+          "en": "went shopping",
+          "es": "fui de compras",
+          "say": "uent SHA-ping"
+        },
+        {
+          "en": "cleaned the house",
+          "es": "limpié la casa",
+          "say": "kliind de jaus"
+        },
+        {
+          "en": "watched a movie",
+          "es": "vi una película",
+          "say": "uacht a MU-vi"
+        },
+        {
+          "en": "cooked lunch",
+          "es": "cociné el almuerzo",
+          "say": "kukt lanch"
+        },
+        {
+          "en": "visited my family",
+          "es": "visité a mi familia",
+          "say": "VI-si-tid mai FA-mi-li"
+        },
+        {
+          "en": "rested",
+          "es": "descansé",
+          "say": "RES-tid"
+        },
+        {
+          "en": "worked",
+          "es": "trabajé",
+          "say": "uerkt"
+        },
+        {
+          "en": "played soccer",
+          "es": "jugué fútbol",
+          "say": "pleid SA-ker"
+        }
+      ]
+    },
+    {
+      "id": "bought",
+      "type": "choice",
+      "ask_es": "¿Qué compraste el fin de semana?",
+      "options": [
+        {
+          "en": "some fruit",
+          "es": "fruta",
+          "say": "sam frut"
+        },
+        {
+          "en": "bread",
+          "es": "pan",
+          "say": "bred"
+        },
+        {
+          "en": "vegetables",
+          "es": "verduras",
+          "say": "VECH-ta-bols"
+        },
+        {
+          "en": "new shoes",
+          "es": "zapatos nuevos",
+          "say": "nu shus"
+        },
+        {
+          "en": "a gift",
+          "es": "un regalo",
+          "say": "a guift"
+        },
+        {
+          "en": "some meat",
+          "es": "carne",
+          "say": "sam miit"
+        }
+      ]
+    },
+    {
+      "id": "ate",
+      "type": "choice",
+      "ask_es": "¿Qué comiste?",
+      "options": [
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "chicken",
+          "es": "pollo",
+          "say": "CHI-ken"
+        },
+        {
+          "en": "fish",
+          "es": "pescado",
+          "say": "fish"
+        },
+        {
+          "en": "pizza",
+          "es": "pizza",
+          "say": "PIIT-sa"
+        },
+        {
+          "en": "rice",
+          "es": "arroz",
+          "say": "rais"
+        },
+        {
+          "en": "soup",
+          "es": "sopa",
+          "say": "sup"
+        }
+      ]
+    },
+    {
+      "id": "wkq",
+      "type": "choice",
+      "ask_es": "¿Cómo estuvo tu último fin de semana?",
+      "options": [
+        {
+          "en": "great",
+          "es": "muy bueno",
+          "say": "greit"
+        },
+        {
+          "en": "quiet",
+          "es": "tranquilo",
+          "say": "KUAI-et"
+        },
+        {
+          "en": "fun",
+          "es": "entretenido",
+          "say": "fan"
+        },
+        {
+          "en": "short",
+          "es": "corto",
+          "say": "short"
+        },
+        {
+          "en": "long",
+          "es": "largo",
+          "say": "long"
+        },
+        {
+          "en": "boring",
+          "es": "aburrido",
+          "say": "BO-ring"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Last Saturday I {lastsat}.",
+      "es": "El sábado pasado {lastsat}.",
+      "say": "last SA-ter-dei ai {lastsat}"
+    },
+    {
+      "id": "p2",
+      "en": "I bought {bought}.",
+      "es": "Compré {bought}.",
+      "say": "ai bot {bought}"
+    },
+    {
+      "id": "p3",
+      "en": "Then I ate {ate}.",
+      "es": "Después comí {ate}.",
+      "say": "den ai eit {ate}"
+    },
+    {
+      "id": "p4",
+      "en": "What did you do on Sunday?",
+      "es": "¿Qué hiciste el domingo?",
+      "say": "uat did iu du on SAN-dei",
+      "reply": {
+        "en": "I rested at home.",
+        "es": "Descansé en la casa.",
+        "say": "ai RES-tid at joum"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "It was {wkq}.",
+      "es": "Estuvo {wkq}.",
+      "say": "it uas {wkq}"
+    }
+  ],
+  "words": [
+    {
+      "en": "Saturday",
+      "es": "sábado",
+      "say": "SA-ter-dei"
+    },
+    {
+      "en": "bought",
+      "es": "compré",
+      "say": "bot"
+    },
+    {
+      "en": "ate",
+      "es": "comí",
+      "say": "eit"
+    },
+    {
+      "en": "Sunday",
+      "es": "domingo",
+      "say": "SAN-dei"
+    }
+  ],
+  "tip": {
+    "id": "last-yesterday",
+    "title_es": "El sábado pasado: Last Saturday",
+    "scene_es": "Cuentas qué hiciste el fin de semana.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "Last"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Last",
+        "Next"
+      ]
+    },
+    "text_es": "«El sábado pasado» es «Last Saturday». «Last» va adelante, antes del día.",
+    "why_es": "En español «pasado» va después: el sábado pasado, la semana pasada. En inglés «last» va antes: «last Saturday», «last week», «last night»."
+  },
+  "sound": {
+    "id": "ed",
+    "title_es": "La -ed casi nunca es otra sílaba",
+    "text_es": "En «watched» la -ed suena como una t corta: «uacht». Solo después de t o d suena «id»: «visited».",
+    "words": [
+      {
+        "en": "watched",
+        "say": "uacht",
+        "mark": "ed",
+        "mark_say": "t"
+      },
+      {
+        "en": "visited",
+        "say": "VI-si-tid",
+        "mark": "ed",
+        "mark_say": "id"
+      }
+    ]
+  },
+  "listen": {
+    "title_es": "Dos personas hablan del fin de semana",
+    "lines": [
+      {
+        "who": "a",
+        "en": "What did you do on Sunday?",
+        "es": "¿Qué hiciste el domingo?",
+        "say": "uat did iu du on SAN-dei"
+      },
+      {
+        "who": "b",
+        "en": "I rested. Then I ate empanadas.",
+        "es": "Descansé. Después comí empanadas.",
+        "say": "ai RES-tid den ai eit em-pa-NA-das"
+      },
+      {
+        "who": "a",
+        "en": "Really? Me too.",
+        "es": "¿En serio? Yo también.",
+        "say": "RII-li mi tu"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "rested",
+        "es": "descansé",
+        "say": "RES-tid"
+      }
+    ],
+    "about_es": [
+      "De lo que hicieron el domingo",
+      "De lo que van a hacer mañana",
+      "De su trabajo"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "bought",
+      "es": "compré",
+      "say": "bot"
+    },
+    {
+      "en": "ate",
+      "es": "comí",
+      "say": "eit"
+    },
+    {
+      "en": "what a weekend",
+      "es": "qué fin de semana",
+      "say": "uat a UIIK-end",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "ate",
+      "options": [
+        "ate",
+        "bought",
+        "Sunday"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "Last",
+      "options": [
+        "Last",
+        "Then",
+        "Sunday"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What did you do last Saturday?",
+      "es": "¿Qué hiciste el sábado pasado?",
+      "say": "uat did iu du last SA-ter-dei",
+      "answer": "p1",
+      "keywords": [
+        "last"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you buy?",
+      "es": "¿Qué compraste?",
+      "say": "uat did iu bai",
+      "answer": "p2",
+      "keywords": [
+        "bought"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How was it?",
+      "es": "¿Cómo estuvo?",
+      "say": "jau uas it",
+      "answer": "p5",
+      "keywords": [
+        "was"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-37",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-35",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-27",
+      "phrase": "p2"
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "format": 2,
+  "id": "daily-life-40",
+  "topic": "daily-life",
+  "lesson": 40,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Me llamó",
+  "goal_es": "Vas a poder contar cuándo te llamó esa persona, qué te contó y cuándo llegaste a la casa. Y preguntarle a alguien si llamó a su familia.",
+  "slots": [
+    {
+      "id": "person",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 20
+    },
+    {
+      "id": "calledwhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo te llamó o te escribió esa persona por última vez?",
+      "options": [
+        {
+          "en": "this morning",
+          "es": "esta mañana",
+          "say": "dis MOR-ning"
+        },
+        {
+          "en": "yesterday",
+          "es": "ayer",
+          "say": "IES-ter-dei"
+        },
+        {
+          "en": "last night",
+          "es": "anoche",
+          "say": "last nait"
+        },
+        {
+          "en": "two days ago",
+          "es": "hace dos días",
+          "say": "tu deis a-GOU"
+        },
+        {
+          "en": "last week",
+          "es": "la semana pasada",
+          "say": "last uiik"
+        }
+      ]
+    },
+    {
+      "id": "told",
+      "type": "choice",
+      "ask_es": "¿Qué te contó?",
+      "options": [
+        {
+          "en": "a funny story",
+          "es": "una historia divertida",
+          "say": "a FA-ni STO-ri"
+        },
+        {
+          "en": "some news",
+          "es": "una noticia",
+          "say": "sam nus"
+        },
+        {
+          "en": "good news",
+          "es": "una buena noticia",
+          "say": "gud nus"
+        },
+        {
+          "en": "a secret",
+          "es": "un secreto",
+          "say": "a SII-kret"
+        },
+        {
+          "en": "about work",
+          "es": "de su trabajo",
+          "say": "a-BAUT uerk"
+        },
+        {
+          "en": "about the family",
+          "es": "de la familia",
+          "say": "a-BAUT de FA-mi-li"
+        }
+      ]
+    },
+    {
+      "id": "camehome",
+      "type": "choice",
+      "ask_es": "Ayer, ¿cuándo llegaste a la casa?",
+      "options": [
+        {
+          "en": "early",
+          "es": "temprano",
+          "say": "ER-li"
+        },
+        {
+          "en": "late",
+          "es": "tarde",
+          "say": "leit"
+        },
+        {
+          "en": "at six",
+          "es": "a las seis",
+          "say": "at siks"
+        },
+        {
+          "en": "at eight",
+          "es": "a las ocho",
+          "say": "at eit"
+        },
+        {
+          "en": "at night",
+          "es": "en la noche",
+          "say": "at nait"
+        },
+        {
+          "en": "for lunch",
+          "es": "a almorzar",
+          "say": "for lanch"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{person} called me {calledwhen}.",
+      "es": "{person} me llamó {calledwhen}.",
+      "say": "{person} kold mi {calledwhen}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} told me {told}.",
+      "es": "Me contó {told}.",
+      "say": "{he} tould mi {told}"
+    },
+    {
+      "id": "p3",
+      "en": "We talked a lot.",
+      "es": "Hablamos harto.",
+      "say": "ui tokt a lat"
+    },
+    {
+      "id": "p4",
+      "en": "Did you call your family yesterday?",
+      "es": "¿Llamaste a tu familia ayer?",
+      "say": "did iu kol ior FA-mi-li IES-ter-dei",
+      "reply": {
+        "en": "Yes, I did.",
+        "es": "Sí.",
+        "say": "ies ai did"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I came home {camehome}.",
+      "es": "Llegué a la casa {camehome}.",
+      "say": "ai keim joum {camehome}"
+    }
+  ],
+  "words": [
+    {
+      "en": "called",
+      "es": "llamó, llamé",
+      "say": "kold"
+    },
+    {
+      "en": "told",
+      "es": "contó, conté",
+      "say": "tould"
+    },
+    {
+      "en": "family",
+      "es": "familia",
+      "say": "FA-mi-li"
+    },
+    {
+      "en": "came home",
+      "es": "llegué a la casa",
+      "say": "keim joum"
+    }
+  ],
+  "tip": {
+    "id": "past-ed",
+    "title_es": "Muchas acciones pasadas terminan en -ed",
+    "scene_es": "Cuentas cuándo te llamó esa persona.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "called"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "called",
+        "call"
+      ]
+    },
+    "text_es": "«call» es llamar. «called», con -ed, es que ya llamó.",
+    "why_es": "Muchas acciones forman el pasado sumando «-ed»: «call», «called»; «talk», «talked»; «watch», «watched». La forma es la misma para ti y para otra persona."
+  },
+  "listen": {
+    "title_es": "Dos personas hablan de una llamada",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Did you call your family?",
+        "es": "¿Llamaste a tu familia?",
+        "say": "did iu kol ior FA-mi-li"
+      },
+      {
+        "who": "b",
+        "en": "Yes. I called my sister.",
+        "es": "Sí. Llamé a mi hermana.",
+        "say": "ies ai kold mai SIS-ter"
+      },
+      {
+        "who": "a",
+        "en": "That's great.",
+        "es": "Qué bueno.",
+        "say": "dats greit"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "Yes",
+        "es": "sí",
+        "say": "ies"
+      },
+      {
+        "en": "sister",
+        "es": "hermana",
+        "say": "SIS-ter"
+      }
+    ],
+    "about_es": [
+      "De si llamaron a su familia",
+      "De lo que compraron en la feria",
+      "De a qué hora se levantan"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "called",
+      "es": "llamó",
+      "say": "kold"
+    },
+    {
+      "en": "told",
+      "es": "contó",
+      "say": "tould"
+    },
+    {
+      "en": "call me back",
+      "es": "llámame de vuelta",
+      "say": "kol mi bak",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "told",
+      "options": [
+        "told",
+        "called",
+        "came"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When did {person} call you?",
+      "es": "¿Cuándo te llamó {person}?",
+      "say": "uen did {person} kol iu",
+      "answer": "p1",
+      "keywords": [
+        "called"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did {he} tell you?",
+      "es": "¿Qué te contó?",
+      "say": "uat did {he} tel iu",
+      "answer": "p2",
+      "keywords": [
+        "told"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When did you come home?",
+      "es": "¿Cuándo llegaste a la casa?",
+      "say": "uen did iu kam joum",
+      "answer": "p5",
+      "keywords": [
+        "came"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-38",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-36",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-34",
+      "phrase": "p2"
+    }
+  ]
+}
