@@ -185,22 +185,34 @@
    "tip": {
     "id": "adjective-first",
     "title_es": "Primero plant, después lover",
-    "text_es": "En español decimos «amante de las plantas». En inglés va al revés: primero la cosa que te gusta y después la persona: «plant lover». Igual con «favorite season»: primero favorite.",
+    "scene_es": "Cuentas que te encantan las plantas.",
     "phrases": [
      "p3",
      "p4"
-    ]
+    ],
+    "focus": [
+     "plant",
+     "favorite"
+    ],
+    "show": {
+     "kind": "place"
+    },
+    "text_es": "En inglés va al revés: primero la cosa que te gusta y después la persona.",
+    "why_es": "En español decimos «amante de las plantas». En inglés va al revés: primero la cosa que te gusta y después la persona: «plant lover». Igual con «favorite season»: primero favorite."
    },
    "sound": {
     "id": "r",
     "title_es": "La r de roses no vibra",
-    "text_es": "La r inglesa no golpea ni vibra como la nuestra. La lengua se echa un poco atrás y no toca nada. Prueba con roses: «ROU-sis», con la r suave y redonda.",
+    "text_es": "La r del inglés no vibra. La lengua se va hacia atrás y no toca nada.",
     "words": [
      {
       "en": "roses",
-      "say": "ROU-sis"
+      "say": "ROU-sis",
+      "mark": "r",
+      "mark_say": "R"
      }
-    ]
+    ],
+    "why_es": "La r inglesa no golpea ni vibra como la nuestra. La lengua se echa un poco atrás y no toca nada. Prueba con roses: «ROU-sis», con la r suave y redonda."
    },
    "hunt": [
     {
@@ -494,21 +506,46 @@
    "tip": {
     "id": "plural-s",
     "title_es": "Plants lleva s; green no",
-    "text_es": "Para hablar de varias cosas, en inglés se agrega una s a la cosa: plant pasa a plants. Pero la palabra que dice cómo son no cambia: «I like green plants», nunca «greens plants». En español cambian las dos: «plantas verdes».",
+    "scene_es": "Cuentas qué plantas te gustan.",
     "phrases": [
      "p3"
-    ]
+    ],
+    "focus": [
+     "plant<s>"
+    ],
+    "show": {
+     "kind": "match",
+     "chunks": [
+      {
+       "es": "Me gustan",
+       "en": "I like"
+      },
+      {
+       "es": "{color}",
+       "en": "{color}"
+      },
+      {
+       "es": "las plantas",
+       "en": "plants"
+      }
+     ]
+    },
+    "text_es": "Para varias cosas se agrega «s» a la cosa. La palabra que dice cómo son no cambia.",
+    "why_es": "Para hablar de varias cosas, en inglés se agrega una s a la cosa: plant pasa a plants. Pero la palabra que dice cómo son no cambia: «I like green plants», nunca «greens plants». En español cambian las dos: «plantas verdes»."
    },
    "sound": {
     "id": "a-ei",
     "title_es": "La a de plants es abierta",
-    "text_es": "En plants la a no es la nuestra: la boca se abre más, entre una a y una e. Prueba «plants» con la boca bien abierta y sonriendo.",
+    "text_es": "Esta a se dice con la boca más abierta, entre una «a» y una «e».",
     "words": [
      {
       "en": "plants",
-      "say": "plants"
+      "say": "plants",
+      "mark": "a",
+      "mark_say": "a"
      }
-    ]
+    ],
+    "why_es": "En plants la a no es la nuestra: la boca se abre más, entre una a y una e. Prueba «plants» con la boca bien abierta y sonriendo."
    },
    "hunt": [
     {
@@ -795,26 +832,44 @@
    "tip": {
     "id": "can",
     "title_es": "Can va sin to; want lleva to",
-    "text_es": "«Puedo decir» es «I can say»: después de can la acción va directa, nunca «I can to say». Con want es distinto y sí lleva to: «I want to see».",
+    "scene_es": "Cuentas qué sabes decir en inglés.",
     "phrases": [
-     "p1",
-     "p3"
-    ]
+     "p3",
+     "p1"
+    ],
+    "focus": [
+     "can",
+     "to"
+    ],
+    "show": {
+     "kind": "missing",
+     "options": [
+      "can",
+      "can to"
+     ]
+    },
+    "text_es": "Después de «can» la acción va directo. Después de «want» sí va «to».",
+    "why_es": "«Puedo decir» es «I can say»: después de can la acción va directa, nunca «I can to say». Con want es distinto y sí lleva to: «I want to see»."
    },
    "sound": {
     "id": "w",
     "title_es": "La w de want y What",
-    "text_es": "La w en inglés es una u rápida, pegada a la vocal que sigue. Want se dice «uant» y What se dice «uat», de un solo golpe. No es una v ni una «gu».",
+    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
     "words": [
      {
       "en": "want",
-      "say": "uant"
+      "say": "uant",
+      "mark": "w",
+      "mark_say": "u"
      },
      {
       "en": "What",
-      "say": "uat"
+      "say": "uat",
+      "mark": "Wh",
+      "mark_say": "u"
      }
-    ]
+    ],
+    "why_es": "La w en inglés es una u rápida, pegada a la vocal que sigue. Want se dice «uant» y What se dice «uat», de un solo golpe. No es una v ni una «gu»."
    },
    "hunt": [
     {

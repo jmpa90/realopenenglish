@@ -6,7 +6,7 @@ except `js/logic.js` and `js/player.js` (under 800; see the end).
 ## The page (no build step)
 
 `index.html` loads, in this order: `js/logic.js` (everything without the DOM, `window.YE`, also `require`d by
-Node in `tests/logic.test.js`), the 18 files of `js/app/` (the screens), and `js/player.js` (the lesson
+Node in `tests/logic.test.js`), the 19 files of `js/app/` (the screens), and `js/player.js` (the lesson
 player). `intro/` is fetched by the landing only. CI uploads `js/` recursively with `no-cache`, as before.
 
 The files of `js/app/` are **classic scripts that share one scope**: a top-level `const`, `let` or `function`
@@ -26,6 +26,7 @@ use any); `boot.js` is last and publishes `window.YEApp` for `js/player.js`.
 | `setup.js` | first run | `sample.js` | the owner's sample week |
 | `classes.js` | classes done, references, what the tutor said | `boot.js` | entering, boot, `window.YEApp` |
 | `animal.js` | the animal and its keepsakes | `handoff.js` | the spoken class with ChatGPT |
+| `notice.js` | "Fíjate": a tip and a sound shown in the learner's phrase (plain data and markup; `tests/notice.test.js`) | | |
 
 A new screen is a new file of `js/app/` plus one `<script>` line in `index.html` before `boot.js` (and its name in
 `window.YEApp` if the player needs it). A new top-level folder (not under `js/`, `content/`, `assets/`) also needs
@@ -48,7 +49,7 @@ algorithms), `context`, `checkpoint`, `generated`, `topic`, `output`, `cli`, and
 - `units/unitNN.py`: one per unit of the course, `registry.unit(...)` for its grammar rows and `@needs` for what
   its sessions must contain. Adding unit N is adding `unitNN.py`; `WRITTEN_UNTIL` follows.
 - `lesson/<family>.py`: one per rule family of a lesson file (`gender`, `slots`, `phrases`, `sessions`, `words`,
-  `tip_sound`, `hunt`, `exercises`, `dialogue`, `review`, `generated_topic`, `level`), each a `@lesson_rule(order)`
+  `tip_sound`, `hunt`, `exercises`, `notice`, `dialogue`, `review`, `generated_topic`, `level`), each a `@lesson_rule(order)`
   function on the shared `LessonState` (`lesson/state.py`), run in order by `check_lesson`.
 
 **Rules that read vendored data** (most only warn: `Report.warn`, printed as `WARNING`, never a failure) use

@@ -92,7 +92,7 @@ setting (section 8).
 | 4 | Recuerda (from session 2) | Two or three earlier phrases: Spanish cue, the learner says it, then sees and hears it, and taps "me acordé" or "todavía no" | `review` |
 | 5 | Inténtalo primero (doors 2 and 3) | Each new phrase as a Spanish cue first; the learner tries it and taps "lo sabía" or "todavía no". Known phrases are skipped in step 6 | `phrases` |
 | 6 | Escucha y repite | One phrase per screen: Spanish meaning, English, respelling, audio slow then normal, the learner repeats. New words of that phrase listed below | `phrases`, `words` |
-| 7 | Fíjate | One remark on a pattern and one on a sound | `tip`, `sound` |
+| 7 | Fíjate | One point about a pattern, shown in the learner's own phrase (a word to tap, a place to tap, or piece by piece over the Spanish), and one sound with its letters marked | `tip`, `sound` |
 | 8 | Practica | Tap exercises, checked by the page | `exercises` |
 | 9 | Conversa | The page asks the questions aloud; the learner answers aloud with their own phrase | `dialogue` |
 | 10 | Ya puedes decir | The learner's phrases in a list; one sentence to say to someone today (`p1`, or another they pick); "Esta semana, escucha: *race, team, driver*"; the button for the spoken class | `phrases`, `hunt`, hand-off |
@@ -374,10 +374,35 @@ of this lesson or an earlier lesson of the same topic; proper nouns, *I* and dig
 are not listed: the page adds the learner's chosen values to their word list. A learner who arrives from
 another topic first taps through this topic's earlier words (section 8).
 
-**Tip**: `{id, title_es, text_es, phrases}`. One pattern, explained in Spanish by contrast with Spanish, in
-everyday words ("pasado", "pregunta"; never "auxiliar" or "tercera persona"). `title_es` at most 50 characters,
-`text_es` at most 320. `phrases` names one or two phrases of the lesson that show the pattern. `id` comes from
-this list, by session:
+**Tip**: `{id, title_es, scene_es, phrases, focus, show, text_es}` and optional `why_es`. One pattern, **shown, not
+told**: the learner sees it in their own phrase and reads at most two short sentences about it (the owner's phone, 5
+Dec 2026: nine lines of yellow text about a letter that the phrase under it did not even mark). The page draws it
+(`js/app/notice.js`); the validator holds every tip to this (`tools/content_check/lesson/notice.py`).
+
+| Field | Meaning |
+|---|---|
+| `title_es` | The point as a heading, at most 50 characters |
+| `scene_es` | The moment the phrase is said, one short line, at most 80 characters: "Alguien te pregunta a qué te dedicas." The point arrives through the learner's own phrase in a small situation, never as a rule |
+| `phrases` | One or two phrases of the lesson. **The first is the one the point is shown in**, with what the learner chose for its slot; the second, if it carries the focus too, is listed under it. A tip whose first phrase is `p4` or `p5` is shown after those two phrases are taught |
+| `focus` | 1 to 3 things to mark inside the English: a word or words (`"a"`, `"going to"`), a slot (`"{pron}"`: what the learner chose), or a word with the part to mark between `<` and `>` (`"plant<s>"`). Whole words, any case. **At least one must be in the first phrase with every option of its slot**; the first one found is the hole of a `missing` and the piece of a `place`. Marked with the yellow highlighter, and named for a screen reader ("Fíjate en: an.") |
+| `show` | The picture (below) |
+| `text_es` | What the picture showed, in words: **at most 140 characters and two sentences**, by contrast with Spanish, in everyday words ("pasado", "pregunta"; never "auxiliar" or "tercera persona") |
+| `why_es` | Optional, at most 320 characters: the longer reason, behind «¿Por qué?». Nobody has to open it |
+
+`show` is one of:
+
+- `{"kind": "missing", "options": [...]}`: the phrase with a hole where the focus goes, and 2 or 3 words to tap
+  (at most 12 characters each), one of them the focus for every option of the slot: `["a", "an"]`, `["It's", "Is"]`,
+  `["to", "nada"]` (the Spanish "nada" is the learner's instinct: Spanish puts nothing there). Any tap shows the
+  phrase whole, with the focus marked; a wrong one is never a mistake that blocks.
+- `{"kind": "place"}`: the phrase without the focus and three places to tap ("¿Dónde va *always*?"). The focus is
+  whole words of the phrase, or a whole slot; never part of what the learner chose.
+- `{"kind": "match", "chunks": [{es, en}, ...]}`: the phrase piece by piece, each English piece over its Spanish, 2
+  to 5 pairs in the order of the English. The English pieces spell the phrase; a Spanish piece is at most 24
+  characters and may be a word-for-word gloss (`{"es": "soy, estoy", "en": "I'm"}`); an empty text on one side means that
+  language says nothing there. No tap.
+
+`id` comes from this list, by session:
 
 | Session | `id` | The point |
 |---|---|---|
@@ -416,9 +441,12 @@ this list, by session:
 | 11 | `going-to` | *I'm going to* + action for plans |
 | 11 | `future-time` | *tomorrow*, *this weekend*, *next week* |
 
-**Sound**: `{id, title_es, text_es, words}`. One sound, described in Spanish by what the mouth does or what
-Spanish sound it resembles. `words` holds 1 to 3 `{en, say}` examples that are words of this lesson. No sound
-is used twice in a topic. `id` comes from this list:
+**Sound**: `{id, title_es, text_es, words}` and optional `why_es`. One sound, described in Spanish by what the mouth
+does or what Spanish sound it resembles: `text_es` in at most 140 characters and two sentences, the rest in `why_es`
+(at most 320). `words` holds 1 to 3 examples `{en, say, mark}` that are words of this lesson; `mark` is the letters
+of the word that carry the sound (`"or"` in *work*: their first place), or the word with them between `<` and `>`
+(`"exercis<e>"`), and the optional `mark_say` is the same for the respelling (`"er"` in `uerk`). The page marks both.
+No sound is used twice in a topic. `id` comes from this list:
 
 | `id` | The point |
 |---|---|
