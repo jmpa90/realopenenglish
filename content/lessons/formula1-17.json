@@ -1,0 +1,342 @@
+{
+  "format": 2,
+  "id": "formula1-17",
+  "topic": "formula1",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿A qué hora es la carrera?",
+  "goal_es": "Vas a poder preguntar a qué hora es la carrera, decir la hora en Chile, contar tu número favorito y preguntar cuántas carreras hay este año.",
+  "slots": [
+    {
+      "id": "rtime",
+      "type": "choice",
+      "ask_es": "¿A qué hora es la próxima carrera en Chile, más o menos?",
+      "options": [
+        {
+          "en": "one",
+          "es": "la una",
+          "say": "uan"
+        },
+        {
+          "en": "two",
+          "es": "las dos",
+          "say": "tu"
+        },
+        {
+          "en": "three",
+          "es": "las tres",
+          "say": "zrii"
+        },
+        {
+          "en": "four",
+          "es": "las cuatro",
+          "say": "for"
+        },
+        {
+          "en": "six",
+          "es": "las seis",
+          "say": "siks"
+        },
+        {
+          "en": "eight",
+          "es": "las ocho",
+          "say": "eit"
+        },
+        {
+          "en": "nine",
+          "es": "las nueve",
+          "say": "nain"
+        },
+        {
+          "en": "ten",
+          "es": "las diez",
+          "say": "ten"
+        }
+      ]
+    },
+    {
+      "id": "carnum",
+      "type": "choice",
+      "ask_es": "¿Qué número de auto te gusta más?",
+      "options": [
+        {
+          "en": "one",
+          "es": "uno",
+          "say": "uan"
+        },
+        {
+          "en": "four",
+          "es": "cuatro",
+          "say": "for"
+        },
+        {
+          "en": "fourteen",
+          "es": "catorce",
+          "say": "for-TIIN"
+        },
+        {
+          "en": "sixteen",
+          "es": "dieciséis",
+          "say": "siks-TIIN"
+        },
+        {
+          "en": "forty-four",
+          "es": "cuarenta y cuatro",
+          "say": "for-ti-FOR"
+        },
+        {
+          "en": "fifty-five",
+          "es": "cincuenta y cinco",
+          "say": "fif-ti-FAIV"
+        },
+        {
+          "en": "sixty-three",
+          "es": "sesenta y tres",
+          "say": "siks-ti-ZRII"
+        },
+        {
+          "en": "eighty-one",
+          "es": "ochenta y uno",
+          "say": "ei-ti-UAN"
+        }
+      ]
+    },
+    {
+      "id": "fmonth",
+      "type": "choice",
+      "ask_es": "¿En qué mes es tu carrera favorita?",
+      "options": [
+        {
+          "en": "March",
+          "es": "marzo",
+          "say": "march"
+        },
+        {
+          "en": "April",
+          "es": "abril",
+          "say": "EI-pril"
+        },
+        {
+          "en": "May",
+          "es": "mayo",
+          "say": "mei"
+        },
+        {
+          "en": "June",
+          "es": "junio",
+          "say": "yun"
+        },
+        {
+          "en": "July",
+          "es": "julio",
+          "say": "yu-LAI"
+        },
+        {
+          "en": "September",
+          "es": "septiembre",
+          "say": "sep-TEM-ber"
+        },
+        {
+          "en": "October",
+          "es": "octubre",
+          "say": "ak-TOU-ber"
+        },
+        {
+          "en": "November",
+          "es": "noviembre",
+          "say": "no-VEM-ber"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "What time is the race?",
+      "es": "¿A qué hora es la carrera?",
+      "say": "uat taim is de reis",
+      "reply": {
+        "en": "At nine in the morning.",
+        "es": "A las nueve de la mañana.",
+        "say": "at nain in de MOR-ning"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "In Chile, it's at {rtime}.",
+      "es": "En Chile es a {rtime}.",
+      "say": "in CHI-li its at {rtime}"
+    },
+    {
+      "id": "p3",
+      "en": "My favorite number is {carnum}.",
+      "es": "Mi número favorito es el {carnum}.",
+      "say": "mai FEI-vrit NAM-ber is {carnum}"
+    },
+    {
+      "id": "p4",
+      "en": "How many races are there this year?",
+      "es": "¿Cuántas carreras hay este año?",
+      "say": "jau ME-ni REI-sis ar der dis yir",
+      "reply": {
+        "en": "A lot of races.",
+        "es": "Muchas carreras.",
+        "say": "a lat ov REI-sis"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "My favorite race is in {fmonth}.",
+      "es": "Mi carrera favorita es en {fmonth}.",
+      "say": "mai FEI-vrit reis is in {fmonth}"
+    }
+  ],
+  "words": [
+    {
+      "en": "What time",
+      "es": "a qué hora, qué hora",
+      "say": "uat taim"
+    },
+    {
+      "en": "number",
+      "es": "número",
+      "say": "NAM-ber",
+      "note_es": "En la Fórmula 1 cada auto lleva su número: car number forty-four."
+    },
+    {
+      "en": "How many",
+      "es": "cuántos, cuántas",
+      "say": "jau ME-ni"
+    },
+    {
+      "en": "are there",
+      "es": "hay",
+      "say": "ar der",
+      "note_es": "Para varias cosas: there are, hay. En la pregunta se dan vuelta: are there."
+    },
+    {
+      "en": "this year",
+      "es": "este año",
+      "say": "dis yir"
+    }
+  ],
+  "tip": {
+    "id": "what-time",
+    "title_es": "La hora: What time",
+    "scene_es": "Quieres saber a qué hora ver la carrera.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "What time"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "Para preguntar la hora, la pregunta empieza con «What time»: ¿a qué hora?",
+    "why_es": "«What time is the race?» es «¿A qué hora es la carrera?». La respuesta lleva «at» antes de la hora: «At nine». Para contar cosas, en cambio, se dice «How many»: «How many races?»."
+  },
+  "hunt": [
+    {
+      "en": "What time",
+      "es": "a qué hora",
+      "say": "uat taim"
+    },
+    {
+      "en": "number",
+      "es": "número",
+      "say": "NAM-ber"
+    },
+    {
+      "en": "lights out",
+      "es": "se apagan las luces: la largada",
+      "say": "laits aut",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "at",
+      "options": [
+        "at",
+        "many",
+        "number"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "many",
+      "options": [
+        "many",
+        "time",
+        "number"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What time is the race in Chile?",
+      "es": "¿A qué hora es la carrera en Chile?",
+      "say": "uat taim is de reis in CHI-li",
+      "answer": "p2",
+      "keywords": [
+        "at"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What's your favorite number?",
+      "es": "¿Cuál es tu número favorito?",
+      "say": "uats ior FEI-vrit NAM-ber",
+      "answer": "p3",
+      "keywords": [
+        "number"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When is your favorite race?",
+      "es": "¿Cuándo es tu carrera favorita?",
+      "say": "uen is ior FEI-vrit reis",
+      "answer": "p5",
+      "keywords": [
+        "in"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-7",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "formula1-1",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "formula1-11",
+      "phrase": "p3"
+    }
+  ]
+}

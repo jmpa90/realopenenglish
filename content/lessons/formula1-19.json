@@ -1,0 +1,311 @@
+{
+  "format": 2,
+  "id": "formula1-19",
+  "topic": "formula1",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Cuánto cuesta el jockey?",
+  "goal_es": "Vas a poder preguntar cuánto cuesta algo de tu equipo, decir el precio en pesos, decir si te parece caro y pedir lo que quieres.",
+  "slots": [
+    {
+      "id": "capprice",
+      "type": "choice",
+      "ask_es": "¿Cuánto cuesta más o menos un jockey de tu equipo?",
+      "options": [
+        {
+          "en": "ten thousand",
+          "es": "diez mil",
+          "say": "ten ZAU-sand"
+        },
+        {
+          "en": "fifteen thousand",
+          "es": "quince mil",
+          "say": "fif-TIIN ZAU-sand"
+        },
+        {
+          "en": "twenty thousand",
+          "es": "veinte mil",
+          "say": "TUEN-ti ZAU-sand"
+        },
+        {
+          "en": "thirty thousand",
+          "es": "treinta mil",
+          "say": "ZER-ti ZAU-sand"
+        },
+        {
+          "en": "forty thousand",
+          "es": "cuarenta mil",
+          "say": "FOR-ti ZAU-sand"
+        },
+        {
+          "en": "fifty thousand",
+          "es": "cincuenta mil",
+          "say": "FIF-ti ZAU-sand"
+        }
+      ]
+    },
+    {
+      "id": "costly",
+      "type": "choice",
+      "ask_es": "¿Qué te parece ese precio?",
+      "options": [
+        {
+          "en": "expensive",
+          "es": "caro",
+          "say": "ik-SPEN-siv"
+        },
+        {
+          "en": "very expensive",
+          "es": "muy caro",
+          "say": "VE-ri ik-SPEN-siv"
+        },
+        {
+          "en": "cheap",
+          "es": "barato",
+          "say": "chiip"
+        },
+        {
+          "en": "a good price",
+          "es": "a buen precio",
+          "say": "a gud prais"
+        }
+      ]
+    },
+    {
+      "id": "merch",
+      "type": "choice",
+      "ask_es": "¿Qué te gustaría comprar de tu equipo?",
+      "options": [
+        {
+          "en": "a cap",
+          "es": "un jockey",
+          "say": "a kap"
+        },
+        {
+          "en": "a T-shirt",
+          "es": "una polera",
+          "say": "a TII-shert"
+        },
+        {
+          "en": "a jacket",
+          "es": "una chaqueta",
+          "say": "a YA-ket"
+        },
+        {
+          "en": "a flag",
+          "es": "una bandera",
+          "say": "a flag"
+        },
+        {
+          "en": "a model car",
+          "es": "un autito de colección",
+          "say": "a MA-del kar"
+        },
+        {
+          "en": "a mug",
+          "es": "un tazón",
+          "say": "a mag"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "How much is the team cap?",
+      "es": "¿Cuánto cuesta el jockey del equipo?",
+      "say": "jau mach is de tiim kap",
+      "reply": {
+        "en": "Thirty thousand pesos.",
+        "es": "Treinta mil pesos.",
+        "say": "ZER-ti ZAU-sand PEI-sous"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "It's {capprice} pesos.",
+      "es": "Cuesta {capprice} pesos.",
+      "say": "its {capprice} PEI-sous"
+    },
+    {
+      "id": "p3",
+      "en": "It's {costly} for me.",
+      "es": "Para mí, está {costly}.",
+      "say": "its {costly} for mi"
+    },
+    {
+      "id": "p4",
+      "en": "How much is a ticket for the race?",
+      "es": "¿Cuánto cuesta una entrada para la carrera?",
+      "say": "jau mach is a TI-ket for de reis",
+      "reply": {
+        "en": "It's very expensive.",
+        "es": "Es muy cara.",
+        "say": "its VE-ri ik-SPEN-siv"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I want {merch}, please.",
+      "es": "Quiero {merch}, por favor.",
+      "say": "ai uant {merch} pliis"
+    }
+  ],
+  "words": [
+    {
+      "en": "How much",
+      "es": "cuánto, cuánta",
+      "say": "jau mach"
+    },
+    {
+      "en": "cap",
+      "es": "jockey",
+      "say": "kap"
+    },
+    {
+      "en": "pesos",
+      "es": "pesos",
+      "say": "PEI-sous"
+    },
+    {
+      "en": "for me",
+      "es": "para mí",
+      "say": "for mi"
+    },
+    {
+      "en": "a ticket",
+      "es": "una entrada",
+      "say": "a TI-ket"
+    },
+    {
+      "en": "please",
+      "es": "por favor",
+      "say": "pliis"
+    }
+  ],
+  "tip": {
+    "id": "how-much",
+    "title_es": "Cuánto cuesta: How much",
+    "scene_es": "Ves un jockey de tu equipo y quieres saber el precio.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "How much"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "How much",
+        "How many"
+      ]
+    },
+    "text_es": "Para un precio se pregunta «How much»: ¿cuánto cuesta? «How many» es para contar.",
+    "why_es": "«How much is the team cap?» es «¿Cuánto cuesta el jockey del equipo?». La respuesta trae el número y los pesos: «It's thirty thousand pesos». «How many» sirve para otra cosa: cuántas carreras, cuántas entradas."
+  },
+  "hunt": [
+    {
+      "en": "How much",
+      "es": "cuánto",
+      "say": "jau mach"
+    },
+    {
+      "en": "pesos",
+      "es": "pesos",
+      "say": "PEI-sous"
+    },
+    {
+      "en": "sold out",
+      "es": "agotado",
+      "say": "sould aut",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "pesos",
+      "options": [
+        "pesos",
+        "please",
+        "cap"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "much",
+      "options": [
+        "much",
+        "please",
+        "ticket"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How much is the cap?",
+      "es": "¿Cuánto cuesta el jockey?",
+      "say": "jau mach is de kap",
+      "answer": "p2",
+      "keywords": [
+        "pesos"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Is it expensive?",
+      "es": "¿Está caro?",
+      "say": "is it ik-SPEN-siv",
+      "answer": "p3",
+      "keywords": [
+        "for",
+        "me"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What do you want?",
+      "es": "¿Qué quieres?",
+      "say": "uat du iu uant",
+      "answer": "p5",
+      "keywords": [
+        "want",
+        "please"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-17",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "formula1-4",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "formula1-3",
+      "phrase": "p1"
+    }
+  ]
+}
