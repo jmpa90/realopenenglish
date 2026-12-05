@@ -1,0 +1,293 @@
+{
+  "format": 2,
+  "id": "daily-life-29",
+  "topic": "daily-life",
+  "lesson": 29,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Qué estás haciendo?",
+  "goal_es": "Vas a poder decir qué estás haciendo y dónde estás ahora, y preguntarle a alguien qué está haciendo.",
+  "slots": [
+    {
+      "id": "doing",
+      "type": "choice",
+      "ask_es": "Imagina que alguien te llama. ¿Qué estás haciendo?",
+      "options": [
+        {
+          "en": "cooking",
+          "es": "cocinando",
+          "say": "KU-king"
+        },
+        {
+          "en": "resting",
+          "es": "descansando",
+          "say": "RES-ting"
+        },
+        {
+          "en": "working",
+          "es": "trabajando",
+          "say": "UER-king"
+        },
+        {
+          "en": "watching TV",
+          "es": "viendo tele",
+          "say": "UA-ching ti-VII"
+        },
+        {
+          "en": "reading",
+          "es": "leyendo",
+          "say": "RII-ding"
+        },
+        {
+          "en": "cleaning",
+          "es": "limpiando",
+          "say": "KLII-ning"
+        },
+        {
+          "en": "walking",
+          "es": "caminando",
+          "say": "UO-king"
+        },
+        {
+          "en": "studying English",
+          "es": "estudiando inglés",
+          "say": "STA-di-ing IN-glish"
+        }
+      ]
+    },
+    {
+      "id": "place",
+      "type": "choice",
+      "ask_es": "¿Dónde estás ahora?",
+      "options": [
+        {
+          "en": "at home",
+          "es": "en la casa",
+          "say": "at joum"
+        },
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        },
+        {
+          "en": "on the bus",
+          "es": "en la micro",
+          "say": "on de bas"
+        },
+        {
+          "en": "at the park",
+          "es": "en el parque",
+          "say": "at de park"
+        },
+        {
+          "en": "outside",
+          "es": "afuera",
+          "say": "aut-SAID"
+        },
+        {
+          "en": "in the kitchen",
+          "es": "en la cocina",
+          "say": "in de KI-chen"
+        },
+        {
+          "en": "in my room",
+          "es": "en mi pieza",
+          "say": "in mai rum"
+        },
+        {
+          "en": "in bed",
+          "es": "en la cama",
+          "say": "in bed"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "What are you doing?",
+      "es": "¿Qué estás haciendo?",
+      "say": "uat ar iu DU-ing",
+      "reply": {
+        "en": "I'm cooking.",
+        "es": "Estoy cocinando.",
+        "say": "aim KU-king"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I'm {doing} right now.",
+      "es": "Estoy {doing} ahora.",
+      "say": "aim {doing} rait nau"
+    },
+    {
+      "id": "p3",
+      "en": "I'm {place}.",
+      "es": "Estoy {place}.",
+      "say": "aim {place}"
+    },
+    {
+      "id": "p4",
+      "en": "Now I'm learning English.",
+      "es": "Ahora estoy aprendiendo inglés.",
+      "say": "nau aim LER-ning IN-glish"
+    },
+    {
+      "id": "p5",
+      "en": "Are you busy?",
+      "es": "¿Tienes mucho que hacer ahora?",
+      "say": "ar iu BI-si",
+      "reply": {
+        "en": "A little. I'm working.",
+        "es": "Un poco. Estoy trabajando.",
+        "say": "a LI-tol aim UER-king"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "doing",
+      "es": "haciendo",
+      "say": "DU-ing"
+    },
+    {
+      "en": "right now",
+      "es": "ahora, ahora mismo",
+      "say": "rait nau"
+    },
+    {
+      "en": "learning English",
+      "es": "aprendiendo inglés",
+      "say": "LER-ning IN-glish"
+    },
+    {
+      "en": "busy",
+      "es": "ocupado, ocupada",
+      "say": "BI-si"
+    }
+  ],
+  "tip": {
+    "id": "im-ing",
+    "title_es": "Estoy: I'm, y la acción con -ing",
+    "scene_es": "Alguien te llama y te pregunta qué estás haciendo.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "I'm"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'm",
+        "I"
+      ]
+    },
+    "text_es": "«Estoy cocinando» es «I'm cooking». Sin «I'm», la frase queda coja.",
+    "why_es": "Para lo que haces en este momento, el inglés junta dos piezas: «I'm» (estoy) y la acción con «-ing» al final: «cooking», «working», «resting»."
+  },
+  "hunt": [
+    {
+      "en": "doing",
+      "es": "haciendo",
+      "say": "DU-ing"
+    },
+    {
+      "en": "right now",
+      "es": "ahora mismo",
+      "say": "rait nau"
+    },
+    {
+      "en": "on my way",
+      "es": "voy en camino",
+      "say": "on mai uei",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "learning",
+      "options": [
+        "learning",
+        "doing",
+        "busy"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "now",
+      "options": [
+        "now",
+        "busy",
+        "doing"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What are you doing now?",
+      "es": "¿Qué estás haciendo ahora?",
+      "say": "uat ar iu DU-ing nau",
+      "answer": "p2",
+      "keywords": [
+        "now"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Where are you?",
+      "es": "¿Dónde estás?",
+      "say": "uer ar iu",
+      "answer": "p3",
+      "keywords": [
+        "i'm"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Are you learning English?",
+      "es": "¿Estás aprendiendo inglés?",
+      "say": "ar iu LER-ning IN-glish",
+      "answer": "p4",
+      "keywords": [
+        "learning",
+        "english"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-25",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-17",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-15",
+      "phrase": "p3"
+    }
+  ]
+}

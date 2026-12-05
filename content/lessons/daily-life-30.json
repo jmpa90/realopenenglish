@@ -1,0 +1,259 @@
+{
+  "format": 2,
+  "id": "daily-life-30",
+  "topic": "daily-life",
+  "lesson": 30,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una llamada",
+  "goal_es": "Vas a poder contar qué estás haciendo con esa persona, mandar sus saludos y decir que llamas más tarde. Y preguntarle a alguien qué está haciendo.",
+  "slots": [
+    {
+      "id": "person",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 20
+    },
+    {
+      "id": "withp",
+      "type": "choice",
+      "ask_es": "Te llaman y estás con esa persona. ¿Qué están haciendo?",
+      "options": [
+        {
+          "en": "having lunch",
+          "es": "almorzando",
+          "say": "JA-ving lanch"
+        },
+        {
+          "en": "having tea",
+          "es": "tomando once",
+          "say": "JA-ving tii"
+        },
+        {
+          "en": "having coffee",
+          "es": "tomando café",
+          "say": "JA-ving KO-fi"
+        },
+        {
+          "en": "cooking",
+          "es": "cocinando",
+          "say": "KU-king"
+        },
+        {
+          "en": "watching TV",
+          "es": "viendo tele",
+          "say": "UA-ching ti-VII"
+        },
+        {
+          "en": "walking",
+          "es": "caminando",
+          "say": "UO-king"
+        },
+        {
+          "en": "talking",
+          "es": "conversando",
+          "say": "TO-king"
+        },
+        {
+          "en": "shopping",
+          "es": "comprando",
+          "say": "SHA-ping"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "What are you doing now?",
+      "es": "¿Qué estás haciendo ahora?",
+      "say": "uat ar iu DU-ing nau",
+      "reply": {
+        "en": "I'm cooking.",
+        "es": "Estoy cocinando.",
+        "say": "aim KU-king"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I'm {withp} with {person}.",
+      "es": "Estoy {withp} con {person}.",
+      "say": "aim {withp} uiz {person}"
+    },
+    {
+      "id": "p3",
+      "en": "{he} says hi.",
+      "es": "Te manda saludos.",
+      "say": "{he} ses jai"
+    },
+    {
+      "id": "p4",
+      "en": "Can you talk now?",
+      "es": "¿Puedes hablar ahora?",
+      "say": "kan iu tok nau",
+      "reply": {
+        "en": "Yes, I can.",
+        "es": "Sí, puedo.",
+        "say": "ies ai kan"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I can call you later.",
+      "es": "Te puedo llamar más tarde.",
+      "say": "ai kan kol iu LEI-ter"
+    }
+  ],
+  "words": [
+    {
+      "en": "doing",
+      "es": "haciendo",
+      "say": "DU-ing"
+    },
+    {
+      "en": "now",
+      "es": "ahora",
+      "say": "nau"
+    },
+    {
+      "en": "says hi",
+      "es": "manda saludos",
+      "say": "ses jai"
+    },
+    {
+      "en": "Can you",
+      "es": "¿puedes…?",
+      "say": "kan iu"
+    },
+    {
+      "en": "call",
+      "es": "llamar",
+      "say": "kol"
+    },
+    {
+      "en": "later",
+      "es": "más tarde",
+      "say": "LEI-ter"
+    }
+  ],
+  "tip": {
+    "id": "what-are-you-doing",
+    "title_es": "Para lo de ahora, are y -ing",
+    "scene_es": "Llamas a alguien y quieres saber qué está haciendo.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "are"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "are",
+        "do"
+      ]
+    },
+    "text_es": "«What do you do?» pregunta lo de siempre. «What are you doing?», lo de ahora.",
+    "why_es": "«What do you do?» es «¿a qué te dedicas?». Para saber qué hace la otra persona en este momento se pregunta con «are» y «-ing»: «What are you doing?»."
+  },
+  "hunt": [
+    {
+      "en": "now",
+      "es": "ahora",
+      "say": "nau"
+    },
+    {
+      "en": "later",
+      "es": "más tarde",
+      "say": "LEI-ter"
+    },
+    {
+      "en": "see you later",
+      "es": "nos vemos",
+      "say": "sii iu LEI-ter",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "with",
+      "options": [
+        "with",
+        "now",
+        "later"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What are you doing with {person}?",
+      "es": "¿Qué estás haciendo con {person}?",
+      "say": "uat ar iu DU-ing uiz {person}",
+      "answer": "p2",
+      "keywords": [
+        "with"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What does {person} say?",
+      "es": "¿Qué dice {person}?",
+      "say": "uat das {person} sei",
+      "answer": "p3",
+      "keywords": [
+        "says",
+        "hi"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Can you talk now?",
+      "es": "¿Puedes hablar ahora?",
+      "say": "kan iu tok nau",
+      "answer": "p5",
+      "keywords": [
+        "call",
+        "later"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-26",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-22",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "daily-life-28",
+      "phrase": "p1"
+    }
+  ]
+}
