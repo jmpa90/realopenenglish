@@ -205,9 +205,9 @@
     },
     {
       "id": "q2",
-      "en": "What are you doing?",
-      "es": "¿Qué estás haciendo?",
-      "say": "uat ar iu DU-ing",
+      "en": "What are you two doing?",
+      "es": "¿Qué están haciendo ustedes?",
+      "say": "uat ar iu tu DU-ing",
       "answer": "p3",
       "keywords": [
         "home"
@@ -383,6 +383,16 @@
           "answer": "p1",
           "keywords": [
             "photo"
+          ]
+        },
+        {
+          "id": "q2",
+          "en": "What are you doing today?",
+          "es": "¿Qué estás haciendo hoy?",
+          "say": "uat ar iu DU-ing tu-DEI",
+          "answer": "p3",
+          "keywords": [
+            "home"
           ]
         },
         {
