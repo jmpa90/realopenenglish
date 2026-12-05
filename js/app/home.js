@@ -3,6 +3,7 @@
 'use strict';
 /* ---------- Home ---------- */
 const skinButton = (id, n, label, cls) => `<button class="btn ${cls || 'btn-primary'} full" data-a="start" data-v="${id}-${n}"><span>${label || topicLabel(id)}</span></button>`;
+A.skipBack = () => { ui.noBack = true; render(true); };
 function classCard() {
   const cur = readLocal(LKEY), plan = L.planNext(user, C.cat, C.index), first = !user.classes.length;
   let h = '';
@@ -11,6 +12,13 @@ function classCard() {
         <p><button class="link small" data-a="dropLesson">Dejarla y empezar otra</button></p></div>`;
     return h;
   }
+  /* Back after two weeks or more (plan E10): first a review of phrases they knew best, then the class they were
+     at, which stays one tap away. Nothing is said about the days away. */
+  const back = !ui.noBack && R.comeback(user, today(), plan.u);   // also while the next week is being written
+  if (back) return `<div class="card warm" id="backCard"><h3>Qué bueno verte de nuevo</h3>
+      <p>Tus frases siguen aquí. Empecemos con algunas que ya son tuyas: unos cinco minutos, nada nuevo.</p>
+      <button class="btn btn-primary full" data-a="start" data-v="${back.id}"><span>Empezar con mis frases</span></button>
+      <p><button class="link small" data-a="skipBack">Prefiero seguir con mi clase</button></p></div>`;
   // "Semana N": where the learner is, never a total or a countdown (the owner's answer of 3 Dec 2026).
   const weekNo = plan.u && plan.u <= L.LAST_UNIT ? `<p class="small soft" id="weekNo">Semana ${plan.u}</p>` : '';
   if (plan.finished) return plan.u > L.LAST_UNIT ? `<div class="card" id="classCard"><h3>Terminaste las doce semanas</h3><p class="soft">Puedes repetir cualquier clase desde «Mi avance» y seguir con tu inglés de cada día.</p></div>`
@@ -74,7 +82,8 @@ function recallCard() {
   if (user.log.some(e => e.d === today() && e.w === 'lesson')) return '';
   if (user.rc === today() && !(ui.rc && ui.rc.day === today() && ui.rc.i < ui.rc.items.length)) return '<div class="card quiet" id="recallCard"><b>Repaso de hoy: listo.</b> <span class="soft">Cuenta como tu inglés de hoy.</span></div>';
   if (!ui.rc || ui.rc.day !== today()) {
-    const items = L.duePhrases(user, today()).map(phraseByKey).filter(Boolean).slice(0, 3);
+    const u = L.planNext(user, C.cat, C.index).u;   // from week 4 within the six of a day (js/review.js)
+    const items = (u >= R.FROM_UNIT ? R.recuerdaKeys(user, today(), u) : L.duePhrases(user, today())).map(phraseByKey).filter(Boolean).slice(0, 3);
     ui.rc = { day: today(), items, i: 0, shown: false };
   }
   const rc = ui.rc;
@@ -90,7 +99,7 @@ function recallCard() {
 A.rcShow = () => { ui.rc.shown = true; sayEn(ui.rc.items[ui.rc.i].en, 'normal'); render(true); };
 A.rcAns = el => {
   const rc = ui.rc;
-  L.recallResult(user, rc.items[rc.i].key, el.dataset.v === '1', today());
+  R.recall(user, rc.items[rc.i].key, el.dataset.v === '1', today());
   L.addLog(user, today(), 'phrases');
   rc.i++; rc.shown = false;
   if (rc.i >= rc.items.length) user.rc = today();   // done for today, also after a reload

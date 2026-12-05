@@ -40,7 +40,9 @@ function classInfo(ci) {
     answers = phrases.filter(p => p.reply).map(p => `${p.en} → ${p.reply.en}`);   // from unit 3: what the tutor may answer
   }
   const where = L.classWhere(c.lesson), title = c.t || (lesson ? lesson.title_es : '');
-  const label = built ? where[0].toUpperCase() + where.slice(1) : `${topicName(parts.topic)}, ${where}: ${title}`;
+  // From week 4 the tutor also reads the week's name, when the line has room for it (handoff.json limits.class_label).
+  const w = L.whereOf(c.lesson), named = `${topicName(parts.topic)}, semana ${w.u} «${L.UNIT_NAMES[w.u - 1]}», clase ${w.k}: ${title}`;
+  const label = built ? where[0].toUpperCase() + where.slice(1) : w.u >= 4 && named.length <= C.handoff.limits.class_label ? named : `${topicName(parts.topic)}, ${where}: ${title}`;
   return { c, lesson, topic: parts.topic, n: parts.n, built, phrases, answers, label };
 }
 // Numbers the note or the two taps marked for review, as phrases of that class.

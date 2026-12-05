@@ -186,7 +186,7 @@ let NOT_LIVED = [];
 /* Plays the class on screen to its last screen; returns what it showed.
    o.prefer: answers to tap where a question offers one of them (the stored value of the option). */
 async function play(page, id, o) {
-  const seen = [], es = [], slots = [], talk = [], intro = [], asked = [], heard = [], prefer = (o && o.prefer) || [];
+  const seen = [], es = [], slots = [], talk = [], intro = [], asked = [], heard = [], hear = [], prefer = (o && o.prefer) || [];
   for (let guard = 0; guard < 300; guard++) {
     await page.waitForSelector('#screen, #cdone');
     if (!(await page.locator('#screen').count())) break;
@@ -230,10 +230,15 @@ async function play(page, id, o) {
     else if (t === 'listen') { heard.push(text); await forwardInView(page, '[data-a=listenAns][data-v="1"]', id + ' listen'); await btn(page, 'La entendí', true); await btn(page, 'Continuar'); }
     else if (t === 'minute') { await forwardInView(page, '#next', id + ' minute'); await btn(page, 'Listo, las dije'); }
     else if (t === 'askBack') { asked.push(text); await forwardInView(page, '#said', id + ' askBack'); await page.locator('#said').click(); asked.push(await page.locator('#reply').innerText()); await btn(page, 'Continuar'); }
+    else if (t === 'hear') {   // "Escucha a alguien": two voices, then one tap (o.onHear: what a section checks there)
+      hear.push(text);
+      if (o && o.onHear) await o.onHear(page);
+      await page.locator('#screen [data-a=hearPick]').first().click(); hear.push(await clean(page, id + ' hear, after the tap')); await btn(page, 'Continuar');
+    }
     else throw new Error('unknown screen ' + t);
   }
   const end = await clean(page, id + ' end');
-  return { seen, es: es.join(' | '), slots: slots.join(' | '), talk: talk.join(' | '), intro: intro.join(' | '), asked: asked.join(' | '), heard: heard.join(' | '), end };
+  return { seen, es: es.join(' | '), slots: slots.join(' | '), talk: talk.join(' | '), intro: intro.join(' | '), asked: asked.join(' | '), heard: heard.join(' | '), hear: hear.join(' | '), end };
 }
 // From the first of the last screens of a class to the steps of the spoken class, where its text can be read.
 async function toTutor(page) {

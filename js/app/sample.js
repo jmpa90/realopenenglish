@@ -58,6 +58,13 @@ async function sampleProfile(pv) {
       C.lessons[again] = al; guard++;
     }
   }
+  // A week asked for past the ones written stops early: the last class is still yesterday, not weeks ago.
+  const late = p.classes.length ? L.daysBetween(p.classes[p.classes.length - 1].date, L.addDays(today(), -1)) : 0;
+  if (late > 0) {
+    p.classes.forEach(c => { c.date = L.addDays(c.date, late); });
+    Object.values(p.ph).forEach(e => { e[0] = L.addDays(e[0], late); e[2] = L.addDays(e[2], late); });
+    Object.values(p.cp).forEach(e => { e.d = L.addDays(e.d, late); });
+  }
   p.log = p.classes.slice(-5).map(c => ({ d: c.date, w: 'lesson' }));
   p.days = p.log.length;
   return p;
