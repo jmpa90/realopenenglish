@@ -1,0 +1,39 @@
+{
+  "month": "2026-12",
+  "approved": false,
+  "about": "The newsletter of one month. It is sent only while 'approved' is true (the owner flips it and pushes). Rules: plain Chilean Spanish; the three phrases and the story at A1; no learner data; images only from the site. docs/email.md, 'The monthly newsletter'.",
+  "subject": "Diciembre en inglés: tres frases y un cuento de verano",
+  "preheader": "Tres frases para estas fiestas y un cuento corto que se lee en dos minutos.",
+  "eyebrow": "Boletín · diciembre 2026",
+  "title": "Un inglés para el verano",
+  "pic": "cafe",
+  "editorial": [
+    "Llegó diciembre, con sus fiestas, sus despedidas de año y, para muchos, las vacaciones. Es un mes en que la rutina se desordena, y está bien.",
+    "Un consejo para estas semanas: no pienses en «estudiar». Piensa en dos minutos al día con tus frases, cuando puedas: en la micro, mientras se calienta el agua o antes de dormir. Lo que ya aprendiste no se pierde por unos días sin clases.",
+    "Este mes te dejamos tres frases que sirven justo ahora y un cuento corto, escrito con palabras que ya conoces o que vas a conocer pronto."
+  ],
+  "phrases_intro": "Frases para estas fechas. Dilas en voz alta, aunque sea una vez.",
+  "phrases": [
+    {"en": "I'm on vacation.", "es": "Estoy de vacaciones.", "say": "aim on vei-KEI-shon"},
+    {"en": "Happy New Year!", "es": "¡Feliz Año Nuevo!", "say": "JA-pi niu yir"},
+    {"en": "See you next year.", "es": "Nos vemos el próximo año.", "say": "si yu nekst yir"}
+  ],
+  "story": {
+    "title": "Ana at the beach",
+    "intro": "Léelo primero en inglés. Si una frase se te hace difícil, mira el español de abajo.",
+    "paragraphs": [
+      {"en": "Ana is on vacation. She is at the beach with her sister.", "es": "Ana está de vacaciones. Está en la playa con su hermana."},
+      {"en": "It is hot. The water is cold. Ana likes the cold water.", "es": "Hace calor. El agua está fría. A Ana le gusta el agua fría."},
+      {"en": "Her sister reads a book. Ana listens to music and says her English phrases.", "es": "Su hermana lee un libro. Ana escucha música y dice sus frases en inglés."},
+      {"en": "At night, they eat ice cream. \"Happy New Year!\" says Ana. \"See you next year!\"", "es": "En la noche comen helado. «¡Feliz Año Nuevo!», dice Ana. «¡Nos vemos el próximo año!»"}
+    ],
+    "words": [
+      {"en": "beach", "es": "playa"},
+      {"en": "hot", "es": "caluroso; hace calor"},
+      {"en": "cold", "es": "frío"},
+      {"en": "ice cream", "es": "helado"}
+    ]
+  },
+  "closing": "Gracias por practicar con nosotros este año. Nos vemos en enero, con más frases tuyas.",
+  "button": "Practicar hoy"
+}

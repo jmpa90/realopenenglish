@@ -1,0 +1,29 @@
+{{> head}}
+{{#editorial}}
+<p class="ink" style="margin:20px 0 0;">{{.}}</p>
+{{/editorial}}
+<h2 class="ink" style="margin:32px 0 6px;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:23px;line-height:29px;font-weight:800;color:#1F2D5C;">Tres frases del mes</h2>
+<p class="ink2" style="margin:0 0 16px;font-size:16px;line-height:24px;color:#555A63;">{{phrases_intro}}</p>
+{{#phrases}}{{> phrase}}{{/phrases}}
+<h2 class="ink" style="margin:32px 0 6px;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:23px;line-height:29px;font-weight:800;color:#1F2D5C;">Un cuento corto: <span lang="en">{{story.title}}</span></h2>
+<p class="ink2" style="margin:0 0 14px;font-size:16px;line-height:24px;color:#555A63;">{{story.intro}}</p>
+{{#story.paragraphs}}
+<p class="ink" lang="en" style="margin:0 0 4px;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:20px;line-height:29px;font-weight:600;color:#1F2D5C;">{{en}}</p>
+<p class="ink2" style="margin:0 0 16px;font-size:15px;line-height:23px;color:#555A63;">{{es}}</p>
+{{/story.paragraphs}}
+{{#story.has_words}}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 0;">
+  <tr>
+    <td class="note" style="background:#FFF8E1;border-radius:14px;padding:14px 16px;">
+      <p class="ink" style="margin:0 0 6px;font-size:16px;line-height:24px;font-weight:600;color:#1F2D5C;">Palabras del cuento</p>
+{{#story.words}}
+      <p class="ink" style="margin:0;font-size:16px;line-height:25px;color:#1F2D5C;"><b lang="en">{{en}}</b> · {{es}}</p>
+{{/story.words}}
+    </td>
+  </tr>
+</table>
+{{/story.has_words}}
+{{#closing}}
+<p class="ink" style="margin:22px 0 0;">{{closing}}</p>
+{{/closing}}
+{{#button}}{{> button}}{{/button}}

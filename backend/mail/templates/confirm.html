@@ -1,0 +1,15 @@
+{{> head}}
+<p class="ink" style="margin:20px 0 0;">Hola{{#name}}, {{name}}{{/name}}: pediste recibir estos correos de Ya Entendí en <b>{{email}}</b>.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 0;">
+{{#lists}}
+  <tr>
+    <td width="34" valign="top" style="width:34px;padding:2px 0 12px;">
+      <div class="mark" style="width:26px;height:26px;border-radius:999px;background:#E6ECFD;color:#2F4CB3;font-size:16px;line-height:26px;font-weight:700;text-align:center;" aria-hidden="true">&#10003;</div>
+    </td>
+    <td valign="top" class="ink" style="padding:2px 0 12px;"><b>{{label}}</b><br><span class="ink2" style="font-size:16px;line-height:24px;color:#555A63;">{{hint}}</span></td>
+  </tr>
+{{/lists}}
+</table>
+<p class="ink" style="margin:6px 0 0;">Para empezar, confirma que este correo es tuyo:</p>
+{{#button}}{{> button}}{{/button}}
+<p class="ink2" style="margin:18px 0 0;font-size:15px;line-height:23px;color:#555A63;">Si no fuiste tú, no hagas nada: sin tu confirmación no te enviamos nada más. El botón vale 7 días.</p>

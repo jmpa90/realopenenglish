@@ -1,0 +1,22 @@
+{{title}}
+
+{{lead}}
+
+{{intro}}
+
+{{#phrases}}
+* {{en}}
+{{#es}}
+  {{es}}
+{{/es}}
+{{#say}}
+  Se lee: {{say}}
+{{/say}}
+{{#audio}}
+  Escuchar: {{audio}}
+{{/audio}}
+
+{{/phrases}}
+Para hoy: {{tip}}
+
+{{button.label}}: {{button.url}}

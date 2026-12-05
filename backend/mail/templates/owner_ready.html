@@ -1,0 +1,15 @@
+{{> head}}
+<p class="ink" style="margin:20px 0 0;">Se publicó un tema nuevo, escrito por Claude y aprobado por el validador y por el revisor.</p>
+{{> facts}}
+{{> groups}}
+<h2 class="ink" style="margin:26px 0 8px;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:20px;line-height:26px;font-weight:800;color:#1F2D5C;">Las tres clases</h2>
+<ul style="margin:0;padding:0 0 0 20px;">
+{{#files}}
+  <li style="margin:0 0 6px;font-size:16px;line-height:24px;"><a class="link" href="{{url}}" style="color:#2F4CB3;font-weight:600;">{{name}}</a></li>
+{{/files}}
+</ul>
+<h2 class="ink" style="margin:26px 0 4px;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:20px;line-height:26px;font-weight:800;color:#1F2D5C;">¿Retirarlo?</h2>
+<p class="ink2" style="margin:0;font-size:15px;line-height:22px;color:#555A63;">El botón abre una página con un solo botón; vale {{withdraw_days}} días. Quien lo tenía sigue con su clase general.</p>
+{{#button}}{{> button}}{{/button}}
+<p class="ink2" style="margin:14px 0 4px;font-size:15px;line-height:22px;color:#555A63;">O con un comando:</p>
+<p class="ink code" style="margin:0;padding:12px;background:#F4F1EC;border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:19px;color:#1F2D5C;word-break:break-all;">{{command}}</p>

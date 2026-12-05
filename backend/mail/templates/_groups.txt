@@ -1,0 +1,8 @@
+{{#groups}}
+{{name}}:
+{{#note}}{{note}}
+{{/note}}
+{{#items}}
+  - {{.}}
+{{/items}}
+{{/groups}}
