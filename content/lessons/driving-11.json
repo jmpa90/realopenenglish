@@ -1,0 +1,95 @@
+{
+  "format": 2,
+  "id": "driving-11",
+  "topic": "driving",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que viene",
+  "goal_es": "Vas a poder decir cuándo vuelves a trabajar, qué vas a hacer el fin de semana, qué vas a lograr el próximo año y a qué hora empiezas mañana.",
+  "slots": [
+    {"id": "nextw", "type": "choice", "ask_es": "¿Cuándo vuelves a trabajar?", "options": [
+      {"en": "today", "es": "hoy", "say": "tu-DEI"},
+      {"en": "tonight", "es": "esta noche", "say": "tu-NAIT"},
+      {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+      {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"},
+      {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"}
+    ]},
+    {"id": "plan", "type": "choice", "ask_es": "¿Qué vas a hacer este fin de semana?", "options": [
+      {"en": "rest", "es": "descansar", "say": "rest"},
+      {"en": "sleep a lot", "es": "dormir harto", "say": "sliip a lat"},
+      {"en": "see my family", "es": "ver a mi familia", "say": "sii mai FA-mi-li"},
+      {"en": "work", "es": "trabajar", "say": "uerk"},
+      {"en": "go out", "es": "salir", "say": "gou aut"},
+      {"en": "watch soccer", "es": "ver fútbol", "say": "uach SA-ker"},
+      {"en": "clean the house", "es": "hacer aseo", "say": "kliin de jaus"}
+    ]},
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
+      {"en": "buy a truck", "es": "comprar un camión", "say": "bai a trak"},
+      {"en": "buy a car", "es": "comprar un auto", "say": "bai a kar"},
+      {"en": "buy a motorcycle", "es": "comprar una moto", "say": "bai a MOU-ter-sai-kol"},
+      {"en": "make more money", "es": "ganar más", "say": "meik mor MA-ni"},
+      {"en": "work for myself", "es": "trabajar por mi cuenta", "say": "uerk for mai-SELF"},
+      {"en": "work less", "es": "trabajar menos", "say": "uerk les"},
+      {"en": "learn English", "es": "aprender inglés", "say": "lern IN-glish"}
+    ]},
+    {"id": "start", "type": "choice", "ask_es": "¿A qué hora empiezas a trabajar? Elige la más cercana", "options": [
+      {"en": "five", "es": "las cinco", "say": "faiv"},
+      {"en": "six", "es": "las seis", "say": "siks"},
+      {"en": "seven", "es": "las siete", "say": "SE-ven"},
+      {"en": "eight", "es": "las ocho", "say": "eit"},
+      {"en": "nine", "es": "las nueve", "say": "nain"},
+      {"en": "noon", "es": "mediodía", "say": "nun"},
+      {"en": "ten at night", "es": "las diez de la noche", "say": "ten at nait"},
+      {"en": "midnight", "es": "medianoche", "say": "MID-nait"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to work {nextw}.", "es": "Voy a trabajar {nextw}.", "say": "aim GOU-ing tu uerk {nextw}"},
+    {"id": "p2", "en": "I'm going to {plan} this weekend.", "es": "Este fin de semana voy a {plan}.", "say": "aim GOU-ing tu {plan} dis UIIK-end"},
+    {"id": "p3", "en": "I'm going to {goal} next year.", "es": "El próximo año voy a {goal}.", "say": "aim GOU-ing tu {goal} nekst yir"},
+    {"id": "p4", "en": "I'm going to start at {start} tomorrow.", "es": "Mañana voy a empezar a {start}.", "say": "aim GOU-ing tu start at {start} tu-MA-rou"},
+    {"id": "p5", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou"}
+  ],
+  "words": [
+    {"en": "I'm going to", "es": "voy a", "say": "aim GOU-ing tu"},
+    {"en": "tomorrow", "es": "mañana (el día después de hoy)", "say": "tu-MA-rou"},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "next year", "es": "el próximo año", "say": "nekst yir"},
+    {"en": "What", "es": "qué", "say": "uat"},
+    {"en": "are", "es": "eres, estás (con you)", "say": "ar"}
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "«Voy a» es I'm going to",
+    "scene_es": "Cuentas cuándo vuelves a trabajar.",
+    "phrases": ["p1"],
+    "focus": ["I'm going to"],
+    "show": {"kind": "match", "chunks": [{"es": "Voy a", "en": "I'm going to"}, {"es": "trabajar", "en": "work"}, {"es": "{nextw}", "en": "{nextw}"}]},
+    "text_es": "«Voy a» es «I'm going to», pieza por pieza. Después va la acción.",
+    "why_es": "Para lo que viene, el inglés usa I'm going to, igual que nuestro «voy a»: «I'm going to work tomorrow», «voy a trabajar mañana». Después siempre va la acción: «I'm going to rest»."
+  },
+  "hunt": [
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "next year", "es": "el próximo año", "say": "nekst yir"},
+    {"en": "see you tomorrow", "es": "nos vemos mañana", "say": "sii iu tu-MA-rou", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "going", "options": ["going", "next", "are"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When are you going to work?", "es": "¿Cuándo vas a trabajar?", "say": "uen ar iu GOU-ing tu uerk", "answer": "p1", "keywords": ["going", "work"]},
+    {"id": "q2", "en": "Are you going to rest this weekend?", "es": "¿Vas a descansar este fin de semana?", "say": "ar iu GOU-ing tu rest dis UIIK-end", "answer": "p2", "keywords": ["going"]},
+    {"id": "q3", "en": "And next year? What's your plan?", "es": "¿Y el próximo año? ¿Qué plan tienes?", "say": "and nekst yir uats ior plan", "answer": "p3", "keywords": ["year"]}
+  ],
+  "review": [
+    {"lesson": "driving-10", "phrase": "p2"},
+    {"lesson": "driving-9", "phrase": "p1"},
+    {"lesson": "driving-8", "phrase": "p1"}
+  ]
+}

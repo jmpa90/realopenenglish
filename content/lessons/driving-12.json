@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "driving-12",
+  "topic": "driving",
+  "lesson": 12,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Mi semana en la calle",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 7 a 11: lo que haces, lo que hiciste y lo que viene.",
+  "review": [
+    {"lesson": "driving-8", "phrase": "p2"},
+    {"lesson": "driving-9", "phrase": "p1"},
+    {"lesson": "driving-10", "phrase": "p1"},
+    {"lesson": "driving-11", "phrase": "p1"},
+    {"lesson": "driving-7", "phrase": "p1"},
+    {"lesson": "driving-9", "phrase": "p2"},
+    {"lesson": "driving-7", "phrase": "p2"},
+    {"lesson": "driving-8", "phrase": "p1"},
+    {"lesson": "driving-10", "phrase": "p2"},
+    {"lesson": "driving-11", "phrase": "p2"},
+    {"lesson": "driving-7", "phrase": "p3"},
+    {"lesson": "driving-10", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"lesson": "driving-8", "question": "q2"},
+    {"lesson": "driving-9", "question": "q1"},
+    {"lesson": "driving-10", "question": "q1"},
+    {"lesson": "driving-11", "question": "q2"},
+    {"lesson": "driving-7", "question": "q2"}
+  ]
+}
