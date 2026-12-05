@@ -1,0 +1,54 @@
+{
+  "format": 2,
+  "id": "cars-23",
+  "topic": "cars",
+  "lesson": 23,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Su vida y sus autos",
+  "goal_es": "Vas a poder contar dónde vive la persona con la que hablas de autos, qué tiene y qué hace los fines de semana.",
+  "slots": [
+    {"id": "buddy", "name_of": "person", "type": "name", "max": 15, "ask_es": "¿Cómo se llama alguien con quien hablas de autos o motos?", "placeholder_es": "Solo su nombre, por ejemplo: Luis"},
+    {"id": "blives", "type": "choice", "ask_es": "¿Dónde vive esa persona?", "options": [{"en": "near me", "es": "cerca de mí", "say": "nir mi"}, {"en": "with me", "es": "conmigo", "say": "uiz mi"}, {"en": "in my city", "es": "en mi ciudad", "say": "in mai SI-ti"}, {"en": "in another city", "es": "en otra ciudad", "say": "in a-NA-der SI-ti"}, {"en": "far away", "es": "lejos", "say": "far a-UEI"}, {"en": "next door", "es": "al lado", "say": "nekst dor"}]},
+    {"id": "bhas", "type": "choice", "ask_es": "¿Qué tiene esa persona?", "options": [{"en": "a car", "es": "Tiene un auto", "say": "a kar"}, {"en": "an old car", "es": "Tiene un auto viejo", "say": "an ould kar"}, {"en": "a motorcycle", "es": "Tiene una moto", "say": "a MOU-ter-sai-kol"}, {"en": "a truck", "es": "Tiene una camioneta", "say": "a trak"}, {"en": "two cars", "es": "Tiene dos autos", "say": "tu kars"}, {"en": "no car", "es": "No tiene auto", "say": "nou kar"}]},
+    {"id": "bliketo", "type": "choice", "ask_es": "¿Qué le gusta hacer los fines de semana?", "options": [{"en": "fix cars", "es": "arreglar autos", "say": "fiks kars"}, {"en": "watch races", "es": "ver carreras", "say": "uach REI-sis"}, {"en": "wash the car", "es": "lavar el auto", "say": "uash de kar"}, {"en": "drive", "es": "manejar", "say": "draiv"}, {"en": "ride a motorcycle", "es": "andar en moto", "say": "raid a MOU-ter-sai-kol"}, {"en": "rest", "es": "descansar", "say": "rest"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{buddy} lives {blives}.", "es": "{buddy} vive {blives}.", "say": "{buddy} livs {blives}"},
+    {"id": "p2", "en": "{he} has {bhas}.", "es": "{bhas}.", "say": "{he} jas {bhas}"},
+    {"id": "p3", "en": "{he} likes to {bliketo} on weekends.", "es": "Los fines de semana le gusta {bliketo}.", "say": "{he} laiks tu {bliketo} on UIIK-ends"},
+    {"id": "p4", "en": "Do you have a motorcycle?", "es": "¿Tienes moto?", "say": "du iu jav a MOU-ter-sai-kol", "reply": {"en": "No, but I want one.", "es": "No, pero quiero una.", "say": "nou bat ai uant uan"}},
+    {"id": "p5", "en": "{buddy} is great.", "es": "{buddy} es una gran persona.", "say": "{buddy} is greit"}
+  ],
+  "words": [
+    {"en": "lives", "es": "vive", "say": "livs"},
+    {"en": "has", "es": "tiene", "say": "jas", "note_es": "Yo: I have. Otra persona: has."},
+    {"en": "likes", "es": "le gusta", "say": "laiks"},
+    {"en": "motorcycle", "es": "moto", "say": "MOU-ter-sai-kol"},
+    {"en": "great", "es": "muy bueno, genial", "say": "greit"}
+  ],
+  "tip": {"id": "has", "title_es": "Tiene: has", "scene_es": "Cuentas qué tiene esa persona.", "phrases": ["p2"], "focus": ["has"], "show": {"kind": "missing", "options": ["has", "have"]}, "text_es": "Yo: «I have». Otra persona: «has», que cambia entera."},
+  "hunt": [
+    {"en": "lives", "es": "vive", "say": "livs"},
+    {"en": "has", "es": "tiene", "say": "jas"},
+    {"en": "daily driver", "es": "el auto de todos los días", "say": "DEI-li DRAI-ver", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "has", "options": ["has", "lives", "great"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where does {buddy} live?", "es": "¿Dónde vive {buddy}?", "say": "uer das {buddy} liv", "answer": "p1", "keywords": ["lives"]},
+    {"id": "q2", "en": "Does {buddy} have a car?", "es": "¿{buddy} tiene auto?", "say": "das {buddy} jav a kar", "answer": "p2", "keywords": ["has"]},
+    {"id": "q3", "en": "What does {buddy} like to do?", "es": "¿Qué le gusta hacer a {buddy}?", "say": "uat das {buddy} laik tu du", "answer": "p3", "keywords": ["likes"]}
+  ],
+  "review": [
+    {"lesson": "cars-21", "phrase": "p1"},
+    {"lesson": "cars-5", "phrase": "p2"},
+    {"lesson": "cars-19", "phrase": "p2"}
+  ]
+}
