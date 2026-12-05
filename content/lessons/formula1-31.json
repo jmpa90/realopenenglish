@@ -1,0 +1,260 @@
+{
+  "format": 2,
+  "id": "formula1-31",
+  "topic": "formula1",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mensajes en plena carrera",
+  "goal_es": "Vas a poder preguntar si alguien está viendo la carrera, contar en qué la ves, qué estás esperando y quién te está mandando mensajes.",
+  "slots": [
+    {
+      "id": "screen",
+      "type": "choice",
+      "ask_es": "¿En qué ves la carrera?",
+      "options": [
+        {
+          "en": "TV",
+          "es": "la tele",
+          "say": "ti-VII"
+        },
+        {
+          "en": "my phone",
+          "es": "el celular",
+          "say": "mai foun"
+        },
+        {
+          "en": "my computer",
+          "es": "el computador",
+          "say": "mai kom-PIU-ter"
+        },
+        {
+          "en": "my tablet",
+          "es": "la tablet",
+          "say": "mai TA-blet"
+        }
+      ]
+    },
+    {
+      "id": "waitfor",
+      "type": "choice",
+      "ask_es": "En plena carrera, ¿qué estás esperando?",
+      "options": [
+        {
+          "en": "the start",
+          "es": "la largada",
+          "say": "de start"
+        },
+        {
+          "en": "the rain",
+          "es": "la lluvia",
+          "say": "de rein"
+        },
+        {
+          "en": "the pit stops",
+          "es": "las paradas en boxes",
+          "say": "de pit staps"
+        },
+        {
+          "en": "the last lap",
+          "es": "la última vuelta",
+          "say": "de last lap"
+        },
+        {
+          "en": "the end",
+          "es": "el final",
+          "say": "de end"
+        }
+      ]
+    },
+    {
+      "id": "buddy",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas de las carreras?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 15
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Are you watching the race?",
+      "es": "¿Estás viendo la carrera?",
+      "say": "ar iu UA-ching de reis",
+      "reply": {
+        "en": "Yes. It's amazing.",
+        "es": "Sí. Está increíble.",
+        "say": "ies its a-MEI-sing"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I'm watching it on {screen}.",
+      "es": "La estoy viendo en {screen}.",
+      "say": "aim UA-ching it on {screen}"
+    },
+    {
+      "id": "p3",
+      "en": "I'm waiting for {waitfor}.",
+      "es": "Estoy esperando {waitfor}.",
+      "say": "aim UEI-ting for {waitfor}"
+    },
+    {
+      "id": "p4",
+      "en": "{buddy} is sending me messages.",
+      "es": "{buddy} me está mandando mensajes.",
+      "say": "{buddy} is SEN-ding mi ME-si-yis"
+    },
+    {
+      "id": "p5",
+      "en": "We're watching the same race.",
+      "es": "Estamos viendo la misma carrera.",
+      "say": "uir UA-ching de seim reis"
+    }
+  ],
+  "words": [
+    {
+      "en": "waiting for",
+      "es": "esperando",
+      "say": "UEI-ting for"
+    },
+    {
+      "en": "sending",
+      "es": "mandando",
+      "say": "SEN-ding"
+    },
+    {
+      "en": "messages",
+      "es": "mensajes",
+      "say": "ME-si-yis"
+    },
+    {
+      "en": "We're",
+      "es": "estamos",
+      "say": "uir"
+    },
+    {
+      "en": "same",
+      "es": "mismo, misma",
+      "say": "seim"
+    }
+  ],
+  "tip": {
+    "id": "im-ing",
+    "title_es": "Estoy: I'm, y la acción con ing",
+    "scene_es": "Te escriben y cuentas qué estás haciendo.",
+    "phrases": [
+      "p2",
+      "p3"
+    ],
+    "focus": [
+      "I'm"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'm",
+        "I"
+      ]
+    },
+    "text_es": "«Estoy viendo» son dos piezas: «I'm» y «watching». Sin «I'm» no se entiende.",
+    "why_es": "En español «estoy» va junto a la acción: estoy viendo, estoy esperando. En inglés igual: «I'm watching», «I'm waiting». Si dices solo «I watching», falta una pieza."
+  },
+  "hunt": [
+    {
+      "en": "waiting for",
+      "es": "esperando",
+      "say": "UEI-ting for"
+    },
+    {
+      "en": "the same",
+      "es": "el mismo, la misma",
+      "say": "de seim"
+    },
+    {
+      "en": "last lap",
+      "es": "última vuelta",
+      "say": "last lap",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "waiting",
+      "options": [
+        "waiting",
+        "sending",
+        "same"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where are you watching it?",
+      "es": "¿Dónde la estás viendo?",
+      "say": "uer ar iu UA-ching it",
+      "answer": "p2",
+      "keywords": [
+        "watching"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What are you waiting for?",
+      "es": "¿Qué estás esperando?",
+      "say": "uat ar iu UEI-ting for",
+      "answer": "p3",
+      "keywords": [
+        "waiting"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who is sending you messages?",
+      "es": "¿Quién te está mandando mensajes?",
+      "say": "ju is SEN-ding iu ME-si-yis",
+      "answer": "p4",
+      "keywords": [
+        "sending"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-29",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "formula1-27",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "formula1-17",
+      "phrase": "p1"
+    }
+  ]
+}

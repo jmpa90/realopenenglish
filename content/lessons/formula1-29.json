@@ -1,0 +1,247 @@
+{
+  "format": 2,
+  "id": "formula1-29",
+  "topic": "formula1",
+  "lesson": 29,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Estoy viendo la carrera",
+  "goal_es": "Vas a poder decir que estás viendo la carrera ahora mismo, dónde estás, cómo le va a tu equipo y que no puedes hablar.",
+  "slots": [
+    {
+      "id": "nowplace",
+      "type": "choice",
+      "ask_es": "Si te llaman en plena carrera, ¿dónde estás?",
+      "options": [
+        {
+          "en": "at home",
+          "es": "en la casa",
+          "say": "at joum"
+        },
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        },
+        {
+          "en": "at a bar",
+          "es": "en un bar",
+          "say": "at a bar"
+        },
+        {
+          "en": "on the bus",
+          "es": "en la micro",
+          "say": "on de bas"
+        },
+        {
+          "en": "in bed",
+          "es": "en la cama",
+          "say": "in bed"
+        }
+      ]
+    },
+    {
+      "id": "teamhow",
+      "type": "choice",
+      "ask_es": "¿Cómo le está yendo a tu equipo?",
+      "options": [
+        {
+          "en": "well",
+          "es": "bien",
+          "say": "uel"
+        },
+        {
+          "en": "badly",
+          "es": "mal",
+          "say": "BAD-li"
+        },
+        {
+          "en": "OK",
+          "es": "más o menos",
+          "say": "ou-KEI"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'm watching the race right now.",
+      "es": "Estoy viendo la carrera ahora mismo.",
+      "say": "aim UA-ching de reis rait nau"
+    },
+    {
+      "id": "p2",
+      "en": "I'm {nowplace}.",
+      "es": "Estoy {nowplace}.",
+      "say": "aim {nowplace}"
+    },
+    {
+      "id": "p3",
+      "en": "My team is doing {teamhow}.",
+      "es": "A mi equipo le está yendo {teamhow}.",
+      "say": "mai tiim is DU-ing {teamhow}"
+    },
+    {
+      "id": "p4",
+      "en": "What are you doing?",
+      "es": "¿Qué estás haciendo?",
+      "say": "uat ar iu DU-ing",
+      "reply": {
+        "en": "I'm watching the race too.",
+        "es": "Yo también estoy viendo la carrera.",
+        "say": "aim UA-ching de reis tu"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Sorry, I can't talk right now.",
+      "es": "Perdón, no puedo hablar ahora.",
+      "say": "SA-ri ai kant tok rait nau"
+    }
+  ],
+  "words": [
+    {
+      "en": "I'm watching",
+      "es": "estoy viendo",
+      "say": "aim UA-ching"
+    },
+    {
+      "en": "right now",
+      "es": "ahora mismo",
+      "say": "rait nau"
+    },
+    {
+      "en": "doing",
+      "es": "haciendo",
+      "say": "DU-ing",
+      "note_es": "«My team is doing well» es «a mi equipo le está yendo bien»."
+    },
+    {
+      "en": "I can't",
+      "es": "no puedo",
+      "say": "ai kant"
+    },
+    {
+      "en": "Sorry",
+      "es": "perdón",
+      "say": "SA-ri"
+    }
+  ],
+  "tip": {
+    "id": "ing-now",
+    "title_es": "Lo que pasa ahora termina en ing",
+    "scene_es": "Te llaman justo en plena carrera.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "watching"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "watching",
+        "watch"
+      ]
+    },
+    "text_es": "«I watch» es lo que haces siempre. «I'm watching» es lo que haces ahora.",
+    "why_es": "«I watch the races» dice que ves carreras en general. Para decir que la estás viendo en este momento se usa «I'm» y la acción con «ing»: «I'm watching the race right now». Igual que «estoy viendo»."
+  },
+  "hunt": [
+    {
+      "en": "right now",
+      "es": "ahora mismo",
+      "say": "rait nau"
+    },
+    {
+      "en": "I'm watching",
+      "es": "estoy viendo",
+      "say": "aim UA-ching"
+    },
+    {
+      "en": "box box",
+      "es": "¡a boxes!",
+      "say": "baks baks",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "doing",
+      "options": [
+        "doing",
+        "watching",
+        "right"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What are you doing right now?",
+      "es": "¿Qué estás haciendo ahora mismo?",
+      "say": "uat ar iu DU-ing rait nau",
+      "answer": "p1",
+      "keywords": [
+        "watching"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Where are you?",
+      "es": "¿Dónde estás?",
+      "say": "uer ar iu",
+      "answer": "p2",
+      "keywords": [
+        "i'm"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How is your team doing?",
+      "es": "¿Cómo le va a tu equipo?",
+      "say": "jau is ior tiim DU-ing",
+      "answer": "p3",
+      "keywords": [
+        "doing"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-27",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "formula1-21",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "formula1-8",
+      "phrase": "p2"
+    }
+  ]
+}

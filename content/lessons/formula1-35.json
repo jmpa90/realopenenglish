@@ -1,0 +1,300 @@
+{
+  "format": 2,
+  "id": "formula1-35",
+  "topic": "formula1",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La carrera en un bar",
+  "goal_es": "Vas a poder pedir que pongan la carrera, que suban el volumen, pedir algo para tomar y pedir la cuenta.",
+  "slots": [
+    {
+      "id": "drink",
+      "type": "choice",
+      "ask_es": "¿Qué pides para tomar en un bar?",
+      "options": [
+        {
+          "en": "a coffee",
+          "es": "un café",
+          "say": "a KO-fi"
+        },
+        {
+          "en": "a beer",
+          "es": "una cerveza",
+          "say": "a bir"
+        },
+        {
+          "en": "a juice",
+          "es": "un jugo",
+          "say": "a yus"
+        },
+        {
+          "en": "a soda",
+          "es": "una bebida",
+          "say": "a SOU-da"
+        },
+        {
+          "en": "a water",
+          "es": "un agua",
+          "say": "a UO-ter"
+        }
+      ]
+    },
+    {
+      "id": "seewhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo vas a volver a ese bar?",
+      "options": [
+        {
+          "en": "on Sunday",
+          "es": "el domingo",
+          "say": "on SAN-dei"
+        },
+        {
+          "en": "next Sunday",
+          "es": "el próximo domingo",
+          "say": "nekst SAN-dei"
+        },
+        {
+          "en": "next week",
+          "es": "la próxima semana",
+          "say": "nekst uiik"
+        },
+        {
+          "en": "soon",
+          "es": "pronto",
+          "say": "sun"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Can you put on the race, please?",
+      "es": "¿Puedes poner la carrera, por favor?",
+      "say": "kan iu put on de reis pliis",
+      "reply": {
+        "en": "Of course.",
+        "es": "Claro.",
+        "say": "ov kors"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I'd like {drink}, please.",
+      "es": "Quisiera {drink}, por favor.",
+      "say": "aid laik {drink} pliis"
+    },
+    {
+      "id": "p3",
+      "en": "The check, please.",
+      "es": "La cuenta, por favor.",
+      "say": "de chek pliis"
+    },
+    {
+      "id": "p4",
+      "en": "Can you turn it up a little, please?",
+      "es": "¿Puedes subirle un poco el volumen, por favor?",
+      "say": "kan iu tern it ap a LI-tol pliis",
+      "reply": {
+        "en": "No problem.",
+        "es": "No hay problema.",
+        "say": "nou PRA-blem"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Thanks. See you {seewhen}.",
+      "es": "Gracias. Nos vemos {seewhen}.",
+      "say": "zanks sii iu {seewhen}"
+    }
+  ],
+  "words": [
+    {
+      "en": "put on",
+      "es": "poner",
+      "say": "put on"
+    },
+    {
+      "en": "turn it up",
+      "es": "súbele",
+      "say": "tern it ap",
+      "note_es": "Para el volumen: turn it up, súbele."
+    },
+    {
+      "en": "a little",
+      "es": "un poco",
+      "say": "a LI-tol"
+    },
+    {
+      "en": "the check",
+      "es": "la cuenta",
+      "say": "de chek"
+    }
+  ],
+  "tip": {
+    "id": "can-you",
+    "title_es": "Para pedir un favor: Can you",
+    "scene_es": "En el bar no está la carrera y quieres que la pongan.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "Can you"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Can you",
+        "Do you"
+      ]
+    },
+    "text_es": "Para pedirle algo a alguien, la pregunta empieza con «Can you»: ¿puedes…?",
+    "why_es": "«Can you put on the race?» es «¿Puedes poner la carrera?». Con «please» al final queda amable. Para pedir algo para ti se cambia a «Can I»: «Can I have a bag?»."
+  },
+  "hunt": [
+    {
+      "en": "put on",
+      "es": "poner",
+      "say": "put on"
+    },
+    {
+      "en": "the check",
+      "es": "la cuenta",
+      "say": "de chek"
+    },
+    {
+      "en": "anything else",
+      "es": "algo más",
+      "say": "E-ni-zing els",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "turn",
+      "options": [
+        "turn",
+        "put",
+        "check"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What can I get you?",
+      "es": "¿Qué te traigo?",
+      "say": "uat kan ai guet iu",
+      "answer": "p2",
+      "keywords": [
+        "like",
+        "please"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Do you want anything else?",
+      "es": "¿Quieres algo más?",
+      "say": "du iu uant E-ni-zing els",
+      "answer": "p3",
+      "keywords": [
+        "check"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Are you coming back?",
+      "es": "¿Vas a volver?",
+      "say": "ar iu KA-ming bak",
+      "answer": "p5",
+      "keywords": [
+        "thanks",
+        "see"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-33",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "formula1-29",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "formula1-31",
+      "phrase": "p2"
+    }
+  ],
+  "listen": {
+    "title_es": "Dos personas en un bar, con la carrera",
+    "gloss": [
+      {
+        "en": "great",
+        "es": "buenísimo",
+        "say": "greit"
+      },
+      {
+        "en": "Here",
+        "es": "aquí",
+        "say": "jir"
+      }
+    ],
+    "lines": [
+      {
+        "who": "a",
+        "en": "Excuse me. Is the race on?",
+        "es": "Perdón. ¿Están dando la carrera?",
+        "say": "ik-SKIUS mi is de reis on"
+      },
+      {
+        "who": "b",
+        "en": "It's on TV right now.",
+        "es": "Está en la tele ahora mismo.",
+        "say": "its on ti-VII rait nau"
+      },
+      {
+        "who": "a",
+        "en": "Great. A coffee, please.",
+        "es": "Buenísimo. Un café, por favor.",
+        "say": "greit a KO-fi pliis"
+      },
+      {
+        "who": "b",
+        "en": "Here you are.",
+        "es": "Aquí tienes.",
+        "say": "jir iu ar"
+      }
+    ],
+    "about_es": [
+      "De ver la carrera en el bar",
+      "De un viaje a Brasil",
+      "De la familia"
+    ]
+  }
+}

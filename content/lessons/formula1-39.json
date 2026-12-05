@@ -1,0 +1,333 @@
+{
+  "format": 2,
+  "id": "formula1-39",
+  "topic": "formula1",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Después de la carrera",
+  "goal_es": "Vas a poder preguntar si alguien vio la última vuelta, contar dónde la viste, qué hizo tu amigo o amiga de las carreras y cuánto rato hablaron.",
+  "slots": [
+    {
+      "id": "buddy",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas de las carreras?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 15
+    },
+    {
+      "id": "seeit",
+      "type": "choice",
+      "ask_es": "¿Dónde viste la última vuelta de la última carrera?",
+      "options": [
+        {
+          "en": "on TV",
+          "es": "en la tele",
+          "say": "on ti-VII"
+        },
+        {
+          "en": "on my phone",
+          "es": "en el celular",
+          "say": "on mai foun"
+        },
+        {
+          "en": "on my computer",
+          "es": "en el computador",
+          "say": "on mai kom-PIU-ter"
+        },
+        {
+          "en": "at a bar",
+          "es": "en un bar",
+          "say": "at a bar"
+        },
+        {
+          "en": "at the track",
+          "es": "en el autódromo",
+          "say": "at de trak"
+        }
+      ]
+    },
+    {
+      "id": "bdid",
+      "type": "choice",
+      "ask_es": "¿Qué hizo esa persona después de la última carrera?",
+      "options": [
+        {
+          "en": "called me",
+          "es": "me llamó",
+          "say": "kold mi"
+        },
+        {
+          "en": "texted me",
+          "es": "me escribió",
+          "say": "TEKS-tid mi"
+        },
+        {
+          "en": "came over",
+          "es": "vino a la casa",
+          "say": "keim OU-ver"
+        },
+        {
+          "en": "went to bed",
+          "es": "se fue a acostar",
+          "say": "uent tu bed"
+        },
+        {
+          "en": "was very happy",
+          "es": "quedó muy feliz",
+          "say": "uas VE-ri JA-pi"
+        }
+      ]
+    },
+    {
+      "id": "talklong",
+      "type": "choice",
+      "ask_es": "¿Cuánto rato hablaron de la carrera?",
+      "options": [
+        {
+          "en": "ten minutes",
+          "es": "diez minutos",
+          "say": "ten MI-nits"
+        },
+        {
+          "en": "an hour",
+          "es": "una hora",
+          "say": "an AU-er"
+        },
+        {
+          "en": "two hours",
+          "es": "dos horas",
+          "say": "tu AU-ers"
+        },
+        {
+          "en": "a long time",
+          "es": "mucho rato",
+          "say": "a long taim"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Did you see the last lap?",
+      "es": "¿Viste la última vuelta?",
+      "say": "did iu sii de last lap",
+      "reply": {
+        "en": "Yes. It was amazing.",
+        "es": "Sí. Estuvo increíble.",
+        "say": "ies it uas a-MEI-sing"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I saw it live {seeit}.",
+      "es": "La vi en vivo {seeit}.",
+      "say": "ai so it laiv {seeit}"
+    },
+    {
+      "id": "p3",
+      "en": "After the race, {buddy} {bdid}.",
+      "es": "Después de la carrera, {buddy} {bdid}.",
+      "say": "AF-ter de reis {buddy} {bdid}"
+    },
+    {
+      "id": "p4",
+      "en": "We talked about it for {talklong}.",
+      "es": "Hablamos de la carrera {talklong}.",
+      "say": "ui tokt a-BAUT it for {talklong}"
+    },
+    {
+      "id": "p5",
+      "en": "It was a great weekend.",
+      "es": "Fue un fin de semana muy bueno.",
+      "say": "it uas a greit UIIK-end"
+    }
+  ],
+  "words": [
+    {
+      "en": "lap",
+      "es": "vuelta",
+      "say": "lap"
+    },
+    {
+      "en": "live",
+      "es": "en vivo",
+      "say": "laiv",
+      "note_es": "Aquí se dice laiv: I saw it live, la vi en vivo."
+    },
+    {
+      "en": "great",
+      "es": "muy bueno, muy buena",
+      "say": "greit"
+    },
+    {
+      "en": "weekend",
+      "es": "fin de semana",
+      "say": "UIIK-end"
+    }
+  ],
+  "tip": {
+    "id": "people-past",
+    "title_es": "Tu gente en el pasado: la misma forma",
+    "scene_es": "Cuentas qué hizo tu amigo o amiga después de la carrera.",
+    "phrases": [
+      "p4"
+    ],
+    "focus": [
+      "talked"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "talked",
+        "talks"
+      ]
+    },
+    "text_es": "En el pasado no hay s para otra persona: «I talked», «we talked», «Pedro called».",
+    "why_es": "En el presente se agrega una s cuando hablas de otra persona: «Pedro talks». En el pasado eso desaparece: «I talked», «we talked», «Pedro called». Una sola forma para todos."
+  },
+  "hunt": [
+    {
+      "en": "the last lap",
+      "es": "la última vuelta",
+      "say": "de last lap"
+    },
+    {
+      "en": "called",
+      "es": "llamó",
+      "say": "kold"
+    },
+    {
+      "en": "what a race",
+      "es": "¡qué carrera!",
+      "say": "uat a reis",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "talked",
+      "options": [
+        "talked",
+        "saw",
+        "lap"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where did you see it?",
+      "es": "¿Dónde la viste?",
+      "say": "uer did iu sii it",
+      "answer": "p2",
+      "keywords": [
+        "saw"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did {buddy} do then?",
+      "es": "¿Y qué hizo {buddy} después?",
+      "say": "uat did {buddy} du den",
+      "answer": "p3",
+      "keywords": [
+        "after"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How long did you talk?",
+      "es": "¿Cuánto rato hablaron?",
+      "say": "jau long did iu tok",
+      "answer": "p4",
+      "keywords": [
+        "talked"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "formula1-37",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "formula1-21",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "formula1-31",
+      "phrase": "p2"
+    }
+  ],
+  "listen": {
+    "title_es": "Dos amigos conversan el lunes",
+    "gloss": [
+      {
+        "en": "home",
+        "es": "la casa",
+        "say": "joum"
+      },
+      {
+        "en": "amazing",
+        "es": "increíble",
+        "say": "a-MEI-sing"
+      }
+    ],
+    "lines": [
+      {
+        "who": "a",
+        "en": "Did you see the race?",
+        "es": "¿Viste la carrera?",
+        "say": "did iu sii de reis"
+      },
+      {
+        "who": "b",
+        "en": "I saw it at home.",
+        "es": "La vi en la casa.",
+        "say": "ai so it at joum"
+      },
+      {
+        "who": "a",
+        "en": "Was it great?",
+        "es": "¿Estuvo buena?",
+        "say": "uas it greit"
+      },
+      {
+        "who": "b",
+        "en": "The last lap was amazing.",
+        "es": "La última vuelta estuvo increíble.",
+        "say": "de last lap uas a-MEI-sing"
+      }
+    ],
+    "about_es": [
+      "De una carrera",
+      "De un viaje",
+      "De la comida"
+    ]
+  }
+}
