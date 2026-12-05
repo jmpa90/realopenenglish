@@ -119,7 +119,7 @@ language rule and moves 2 to 5; `open` and the two closes are shared.
 
 ```
 Soy Hernán y estoy aprendiendo inglés. Hoy no quiero otra clase: quiero conversar contigo unos 10 minutos, como con una persona paciente que habla inglés y español.
-Lo que conté de mí: "Soy jubilado, tengo dos nietos y me gusta el fútbol"
+Lo que conté de mí: "Tengo dos nietos y me gusta el fútbol"
 Háblame en masculino.
 Trátame de usted.
 
@@ -255,7 +255,7 @@ repository).
 
 | # | Learner | Week, stage | Again tomorrow? | What decided it |
 |---|---|---|---|---|
-| 1 | Hernán, 68, retired, zero English | 1, `primeras` | yes | talked about a goal he saw with his son; understood Sam's three sentences; left with a line to tease his grandson |
+| 1 | Hernán (invented), zero English | 1, `primeras` | yes | talked about a goal he saw with his son; understood Sam's three sentences; left with a line to tease his grandson |
 | 2 | Paola, 45, nurse, her dog died | 1, `primeras` | yes | the tutor never raised the dog; she did, and it stayed with her; she asked "And you?" unprompted |
 | 3 | Gladys, 61, answers only "sí" | 3, `conversemos` | round 3: yes, probably; round 4: yes | round 3 opened with "te costó" and re-asked her "sí" as "yes"; round 4 took her Spanish as answers, the talk found her boleros on the radio, and she chose to go on after the scene |
 | 4 | Hernán | 6, `situaciones` | yes | lost twice in a row at minute two; the two-misses rule brought Spanish back and he kept answering in English |

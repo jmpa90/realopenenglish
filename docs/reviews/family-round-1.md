@@ -1,7 +1,7 @@
 # family: independent content review, round 1 (5 Dec 2026)
 
 Read all 32 lessons (sessions 1 to 12, then 14 to 52, even only: the life strand) three times with
-`--render family` and the JSON (slots, words, tips, replies, `listen`): as a 68-year-old Chilean with no English,
+`--render family` and the JSON (slots, words, tips, replies, `listen`): as an older Chilean with no English,
 as a Chilean English teacher, and as a course designer. Units follow `docs/course-plan.md` row by row; no `sound` and
 no pronunciation notes in weeks 1 to 4; `listen` is in 36, 40, 44, 48 and 52 as unit 8 on requires.
 

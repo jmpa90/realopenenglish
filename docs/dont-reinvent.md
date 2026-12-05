@@ -8,7 +8,7 @@ How to read the marks: **checked** means read on the source page, the package re
 that date; **not checked** means taken from memory or a secondary page and to be confirmed in the spike. Nothing here
 was installed in the site and nothing costs money unless a row says so.
 
-Constraints every candidate was held to: no build step (plain files from S3), a 68-year-old on a cheap Android or
+Constraints every candidate was held to: no build step (plain files from S3), an older beginner on a cheap Android or
 an old iPhone, "the recordings of your voice never leave your phone" (`privacidad.html`), nothing graded, no spend
 without the owner, and a private repository (so "free for open source" programmes do not apply).
 
@@ -286,7 +286,7 @@ What we have: our own CSS in `index.html`, Atkinson Hyperlegible Next and Litera
 | [Gobierno de Chile Kit Digital](https://kitdigital.gob.cl) | What Chilean public sites look like (Bootstrap based) | open (not checked) | Skip the code; a useful reference for what feels familiar and official to a Chilean older adult |
 | [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/) | Reference behaviour for dialogs, tabs, disclosure | W3C licence | **Adopt as the reference** whenever a new widget is written; prefer native `<dialog>`, `<details>`, `<button>` |
 | [Open Props](https://open-props.style) | CSS variables (sizes, easings) from a CDN | MIT | Skip: our variables exist |
-| Web Awesome / Shoelace | Web components from a CDN | MIT | Skip: 68-year-olds gain nothing from a component runtime |
+| Web Awesome / Shoelace | Web components from a CDN | MIT | Skip: older beginners gain nothing from a component runtime |
 
 The real substitute for a design system here is test coverage: axe (action 3), text at 200 %, and the device page.
 
@@ -298,7 +298,7 @@ The real substitute for a design system here is test coverage: axe (action 3), t
 |---|---|---|---|
 | A hand-written service worker | About sixty lines: cache the shell, serve content and audio cache-first with an update in the background | ours | **Adopt, after audio files** |
 | [Workbox](https://github.com/GoogleChrome/workbox) (`workbox-sw` 7.4.1, May 2026) | Google's service-worker recipes; usable without a build by `importScripts` of a copy in our bucket | MIT | Adopt **only if** the hand-written one grows past simple: its range-request and expiry plugins are what audio caching eventually needs |
-| Web app manifest | Name, icon, "add to home screen" | standard | **Adopt now (S)**: none exists; an icon on the home screen is how a 68-year-old finds the site again |
+| Web app manifest | Name, icon, "add to home screen" | standard | **Adopt now (S)**: none exists; an icon on the home screen is how an older beginner finds the site again |
 | [idb-keyval](https://github.com/jakearchibald/idb-keyval) | A 1 kB promise wrapper over IndexedDB | Apache-2.0 (6.3.0, Jul 2026) | Adopt later if profile storage moves from `localStorage` (the 30 kB budget is the server's, but `localStorage` is also what iOS clears first) |
 
 ### 7.2 Analytics that respect privacy

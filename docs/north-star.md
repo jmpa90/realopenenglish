@@ -7,7 +7,7 @@ Stated by the owner on 3 Dec 2026. This is the goal the product is judged agains
 Not a certificate, not a level, not "I finished the course". The goal is the moment a learner realises they
 understood English without trying.
 
-The owner's own moment: he was in the kitchen making a sandwich while his sister watched a sitcom in English in
+The owner's own moment: he was in the kitchen making a sandwich while someone watched a sitcom in English in
 the next room. He overheard a line, laughed at the joke, and only then noticed that he had understood it, words
 and pronunciation, without meaning to. He was not looking for it. Twenty years later he still remembers it, and
 now consumes English content daily without thinking about it.

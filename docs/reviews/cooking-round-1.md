@@ -2,7 +2,7 @@
 
 Independent review of `cooking` sessions 1 to 51 (all 32 files: units 1 and 2 as kept, week 3, and the writer's
 units 4 to 12), read three times from `--render cooking` and the lesson JSON (slots, replies, tips, sounds, `listen`,
-exercises): as a 68-year-old Chilean with no English, as a Chilean English teacher, and as a course designer.
+exercises): as an older Chilean with no English, as a Chilean English teacher, and as a course designer.
 
 ## Fixed (13)
 
@@ -19,7 +19,7 @@ exercises): as a 68-year-old Chilean with no English, as a Chilean English teach
 | cooking-43 | option *I feel heavy after a big lunch* is a calque of «pesado» | *tired* («[cansado/a]», taught in 41) |
 | cooking-49 / 51 | the same sentence and question twice in unit 12: *Now I cook for {who}* / *Who do you cook for now?* (49) and *Today, I love to cook for {who}* / *Who do you cook for today?* (51) | 49 p3 is now *Now I cook {a lot / every day / on weekends / on Sundays / sometimes / a little}*, q3 *How often do you cook now?*; *a little* is honest for someone who cooks less than before |
 | cooking-49 | slot `smell` asked «¿A qué olor te acuerdas?» | «¿De qué olor te acuerdas?» |
-| cooking-51 | *I started to cook {n} years ago* stopped at fifty: a 68-year-old who started as a child has no option | added *sixty* |
+| cooking-51 | *I started to cook {n} years ago* stopped at fifty: an older beginner who started as a child has no option | added *sixty* |
 | cooking-21 | *{mate} cooks …* had no option for someone who hardly cooks | added *very little* («muy poco») |
 
 ## Checked and kept (backlog items)

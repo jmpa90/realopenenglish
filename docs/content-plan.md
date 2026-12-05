@@ -333,15 +333,15 @@ topic has lessons 1–3 or 1–12. `parse_note` and `build_handoff` follow.
    default.
 3. **Recognition works on their phones.** Five session-1 phrases twice per phone; count correct "Escuché"
    lines. Under half: self-report by default.
-4. **The animals suit a 60-year-old.** Show him the gallery; otherwise the avatar hides until asked for.
+4. **The animals suit an older learner.** Show the gallery; otherwise the avatar hides until asked for.
 5. **Past tense by session 9 from zero.** A week after a learner's session 8, ask its three core phrases. Fewer
    than two: "otra vuelta" before 9.
 
 ## 15. The owner's decisions
 
-1. **Which topics get twelve sessions.** Only he knows what the two learners care about besides cats. Default:
+1. **Which topics get twelve sessions.** Only he knows what the first learners care about. Default:
    the four above.
-2. **Whether he asks the two learners to share progress with him.** Default: he asks after checkpoint 1.
+2. **Whether he asks the first learners to share progress with him.** Default: he asks after checkpoint 1.
 3. **Whether a recording may ever leave the phone,** which needs a lawyer's reading of Ley 21.719. Default: no.
 4. **If test 1 fails:** keep the class from session 1, labelled "en prueba", or hold it for door 1 until
    checkpoint 1. Default: keep it.

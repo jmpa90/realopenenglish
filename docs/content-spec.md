@@ -58,7 +58,7 @@ how the content is written. "Unsure" marks the ones a test with a real beginner 
 ### 2.1 Who it is for
 
 An adult Spanish speaker in Chile who knows little or no English (A0 to A1), on a phone, possibly not
-technical, possibly 60 years old. They need to feel within the first two minutes that the class is about them
+technical, possibly older. They need to feel within the first two minutes that the class is about them
 and that they can do it. The goal the product is judged against is in `docs/north-star.md`: the moment the
 learner notices they understood English without trying. Lessons exist to make that moment more likely.
 
@@ -1086,7 +1086,7 @@ lists the five tests that settle the open questions, each under twenty minutes:
 2. **A learner brings the note back alone.** If not, the two taps become the default.
 3. **Recognition works on their phones.** Five session-1 phrases twice per phone. Under half: self-report by
    default.
-4. **The animals suit a 60-year-old.**
+4. **The animals suit an older learner.**
 5. **Past tense by session 9 from zero.** A week after a learner's session 8, ask its three core phrases.
 
 Also unverified, and not covered by those tests:

@@ -1,7 +1,7 @@
 """Accounts and login for the site.
 
 Google sign-in (OAuth 2.0 authorization code + PKCE), a cookie session and the learner's profile.
-Same routes and cookie model as the web flow of the game's account service, on Lambda + DynamoDB.
+A Lambda behind CloudFront, with DynamoDB.
 
 Routes (all behind CloudFront, same origin as the page):
   GET  /auth/providers          {"providers": ["google"]} when Google credentials are configured
@@ -276,9 +276,16 @@ def _hash(text):
 
 
 def _client_ip(headers, event):
-    """The viewer's address: CloudFront puts it first in x-forwarded-for."""
-    xff = headers.get("x-forwarded-for", "")
-    return xff.split(",")[0].strip() or event.get("requestContext", {}).get("http", {}).get("sourceIp", "")
+    """The viewer's address, for the per-IP limit. CloudFront appends the address it saw to x-forwarded-for, so
+    the entries before it are whatever the client sent and are never trusted: the last entry is taken, after
+    dropping trailing copies of the address that connected to the function (CloudFront's own edge, in case the
+    function URL appends it). cloudfront-viewer-address is not used: the distribution's origin request policy
+    (AllViewerExceptHostHeader) does not add it, so a value there could come from the client."""
+    source = event.get("requestContext", {}).get("http", {}).get("sourceIp", "")
+    hops = [h.strip() for h in headers.get("x-forwarded-for", "").split(",") if h.strip()]
+    while hops and source and hops[-1] == source:
+        hops.pop()
+    return hops[-1] if hops else source
 
 
 def _month_spend(store):
@@ -433,7 +440,8 @@ def handler(event, context=None, store=None, cfg=None, http=_http, queue=None):
     store = store or DynamoStore(os.environ["TABLE"])
     queue = queue or SqsQueue(os.environ.get("QUEUE_URL", ""))
     headers = {k.lower(): v for k, v in (event.get("headers") or {}).items()}
-    if cfg.origin_secret and not hmac.compare_digest(headers.get("x-origin-verify", ""), cfg.origin_secret):
+    # Only CloudFront knows the origin secret. With no secret configured nothing is let through (fail closed).
+    if not cfg.origin_secret or not hmac.compare_digest(headers.get("x-origin-verify", ""), cfg.origin_secret):
         return _resp(403, {"error": "forbidden"})
     method = event.get("requestContext", {}).get("http", {}).get("method", "GET")
     path = event.get("rawPath", "/")

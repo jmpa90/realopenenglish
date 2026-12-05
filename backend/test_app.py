@@ -140,10 +140,10 @@ class Flow(unittest.TestCase):
     def test_two_people_get_separate_accounts(self):
         _, _, a = self.login()
         self.call("PUT", "/api/profile", cookies=self.jar(a), body={"name": "Cata"})
-        FakeGoogle.user = {"sub": "g-999", "name": "Suegro", "email": "x@example.com", "email_verified": False}
+        FakeGoogle.user = {"sub": "g-999", "name": "Second Tester", "email": "x@example.com", "email_verified": False}
         _, _, b = self.login()
         me = json.loads(self.call("GET", "/api/me", cookies=self.jar(b))["body"])
-        self.assertEqual(me["account"]["display_name"], "Suegro")
+        self.assertEqual(me["account"]["display_name"], "Second Tester")
         self.assertIsNone(me["account"]["email"])       # unverified email is not kept
         self.assertIsNone(me["profile"])
 
@@ -216,17 +216,66 @@ class FakeQueue:
         self.sent.append(message)
 
 
+EDGE_IP = "130.176.0.1"
+
+
+class ClientAddress(unittest.TestCase):
+    """The per-IP limit's key: a client-sent x-forwarded-for must not choose it."""
+    def ip(self, xff, source=EDGE_IP):
+        ev = {"requestContext": {"http": {"sourceIp": source}}}
+        return app._client_ip({"x-forwarded-for": xff} if xff is not None else {}, ev)
+
+    def test_the_hop_cloudfront_appended_wins_over_what_the_client_sent(self):
+        self.assertEqual(self.ip("6.6.6.6, 1.2.3.4"), "1.2.3.4")
+        self.assertEqual(self.ip("6.6.6.6,7.7.7.7 , 1.2.3.4"), "1.2.3.4")
+
+    def test_the_edge_appended_after_the_viewer_is_dropped(self):
+        self.assertEqual(self.ip(f"6.6.6.6, 1.2.3.4, {EDGE_IP}"), "1.2.3.4")
+
+    def test_without_the_header_the_source_is_used(self):
+        self.assertEqual(self.ip(None), EDGE_IP)
+        self.assertEqual(self.ip(" , "), EDGE_IP)
+
+    def test_a_viewer_address_header_is_not_trusted(self):
+        ev = {"requestContext": {"http": {"sourceIp": EDGE_IP}}}
+        h = {"x-forwarded-for": "1.2.3.4", "cloudfront-viewer-address": "6.6.6.6:443"}
+        self.assertEqual(app._client_ip(h, ev), "1.2.3.4")
+
+
+class OriginSecret(unittest.TestCase):
+    """Direct calls to the function URL (not through CloudFront) are refused, also when no secret is configured."""
+    def call(self, secret, sent):
+        cfg = app.Config("https://site.test", "k" * 32, "", "", secret)
+        h = {} if sent is None else {"x-origin-verify": sent}
+        ev = {"rawPath": "/auth/providers", "requestContext": {"http": {"method": "GET"}}, "headers": h}
+        return app.handler(ev, store=FakeStore(), cfg=cfg, queue=FakeQueue())["statusCode"]
+
+    def test_wrong_or_missing_secret_is_refused(self):
+        self.assertEqual(self.call("edge", "nope"), 403)
+        self.assertEqual(self.call("edge", None), 403)
+
+    def test_an_empty_secret_fails_closed(self):
+        self.assertEqual(self.call("", ""), 403)
+        self.assertEqual(self.call("", None), 403)
+        self.assertEqual(self.call("", "anything"), 403)
+
+    def test_the_right_secret_passes(self):
+        self.assertEqual(self.call("edge", "edge"), 200)
+
+
 class Generator(unittest.TestCase):
     """The routes of the lesson generator (docs/lesson-generator.md). The worker has its own tests."""
     def setUp(self):
         self.cfg = app.Config("https://site.test", "k" * 32, "", "", "edge", generator_on=True)
         self.store, self.queue = FakeStore(), FakeQueue()
 
-    def call(self, method, path, body=None, query=None, ip="1.2.3.4", roe=True, raw=None):
-        h = {"x-origin-verify": "edge", "x-forwarded-for": f"{ip}, 10.0.0.1"}
+    def call(self, method, path, body=None, query=None, ip="1.2.3.4", roe=True, raw=None, xff=None):
+        # CloudFront appends the viewer's address to x-forwarded-for; the function sees the edge as its source.
+        h = {"x-origin-verify": "edge", "x-forwarded-for": xff if xff is not None else ip}
         if roe:
             h["x-roe"] = "1"
-        ev = {"rawPath": path, "requestContext": {"http": {"method": method}}, "headers": h, "queryStringParameters": query}
+        ev = {"rawPath": path, "requestContext": {"http": {"method": method, "sourceIp": EDGE_IP}}, "headers": h,
+              "queryStringParameters": query}
         if body is not None:
             ev["body"] = json.dumps(body)
         if raw is not None:
@@ -309,6 +358,11 @@ class Generator(unittest.TestCase):
         for i in range(app.LIMIT_PER_GUEST_DAY):
             self.assertEqual(self.call("POST", "/api/interest", {"row": f"g{i}", "gid": "same"}, ip=f"9.9.9.{i}")[0], 200)
         self.assertEqual(self.call("POST", "/api/interest", {"row": "gx", "gid": "same"}, ip="8.8.8.8")[0], 429)
+
+    def test_a_spoofed_forwarded_for_does_not_reset_the_ip_limit(self):
+        for i in range(app.LIMIT_PER_IP_HOUR):
+            self.assertEqual(self.call("POST", "/api/interest", {"row": f"s{i}", "gid": f"s{i}"}, xff=f"6.6.6.{i}, 1.2.3.4")[0], 200)
+        self.assertEqual(self.call("POST", "/api/interest", {"row": "sx", "gid": "sx"}, xff="7.7.7.7, 1.2.3.4")[0], 429)
 
     def test_spend_cap_stops_new_work(self):
         import time as t

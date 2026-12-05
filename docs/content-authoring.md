@@ -34,8 +34,8 @@ the file name without `.json`. Topic ids are those of `content/catalogue.json`.
 
 ## 3. Who you are writing for
 
-An adult in Chile who speaks Spanish and almost no English, on a phone. Think of a 60-year-old who has never
-studied English and a 30-year-old who left a bad course. Both must finish a lesson feeling "this was about me
+An adult in Chile who speaks Spanish and almost no English, on a phone. Think of an older adult who has never
+studied English and a younger one who left a bad course. Both must finish a lesson feeling "this was about me
 and I could do it". What the product is after is the day they understand something in English without
 trying; your lesson gives them words they will meet again.
 

@@ -1,0 +1,27 @@
+Ya Entendí: lesson content and documentation
+Copyright (c) 2026 Ya Entendí contributors
+
+The lesson content (everything under content/, including the lesson text, the
+catalogue, the interest table, the lexicons and the ChatGPT hand-off templates)
+and the documentation (everything under docs/) are licensed under the
+Creative Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0).
+
+Full legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+Summary:         https://creativecommons.org/licenses/by-sa/4.0/
+
+Summary (not a substitute for the legal code). You are free to:
+  - Share: copy and redistribute the material in any medium or format, for any
+    purpose, even commercially.
+  - Adapt: remix, transform and build upon the material for any purpose, even
+    commercially.
+Under the following terms:
+  - Attribution: give appropriate credit ("Ya Entendí contributors"), provide a
+    link to the licence, and indicate if changes were made.
+  - ShareAlike: if you remix, transform or build upon the material, you must
+    distribute your contributions under the same licence as the original.
+  - No additional restrictions: you may not apply legal terms or technological
+    measures that legally restrict others from doing anything the licence
+    permits.
+
+Third-party material inside these paths keeps its own licence (see the
+"License" section of README.md).

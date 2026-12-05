@@ -3,7 +3,7 @@
 The page (`index.html`, `js/logic.js`, `js/app/`, `js/player.js`) implements `docs/content-plan.md` and
 `docs/content-spec.md`. This file lists what those two left open and how the page decided it, where the page
 does something other than the spec says, defects found in the spec or the content format, and what nobody has
-verified. The rule for an open detail was: the simplest behaviour that serves a 60-year-old on a phone.
+verified. The rule for an open detail was: the simplest behaviour that serves an older beginner on a phone.
 
 ## 1. How it is built
 
@@ -172,7 +172,7 @@ phrase. See `docs/decisions.md` and `docs/integration-notes.md`.
   the second (normal-speed) utterance, which starts from a timer, or recognition altogether; the page then still
   works through "Lo dije en voz alta". The copy to the clipboard and the recording were tested in Chromium only.
 - **Google sign-in in production** is still off; account mode was tested against the local stand-in.
-- **A 60-year-old using it.** No learner has seen any screen.
+- **An older beginner using it.** No learner has seen any screen.
 
 **Review pass (3 Dec, night):** a topic may ask one question before its first lesson (`gate` in the catalogue,
 spec 4.6). `pets` asks "¿Tienes mascota?": "Sí" is the topic as written; "No, pero hay un animal que quiero

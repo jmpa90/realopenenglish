@@ -31,7 +31,7 @@ I hold; the spec and curriculum paper reached the same rule independently. The o
 
 Changed my mind: the spec's five phrases with a three-phrase core replaces my three-sentence lesson, and "contact" is a better daily ask than "a lesson".
 
-Agree with the refused list (no score, level, percentage or comparison). It matters most for him ([stereotype cues](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360754)) and for her (the academy).
+Agree with the refused list (no score, level, percentage or comparison). It matters most for him ([stereotype cues](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360754)) and for her (the old course).
 
 Disagree on three points [J]:
 
@@ -43,7 +43,7 @@ The day-1 recording is right for both. Keep playback private.
 
 ## 5. Avatars and unlockable animals
 
-No evidence that a 60-year-old finds them childish, or enjoys them; research on gamification for over-55s is thin and mostly about health ([Koivisto & Malik](https://trepo.tuni.fi/handle/10024/216190), abstract only). Rewards given for doing or finishing a task lowered intrinsic motivation, d = -0.28 to -0.40 ([Deci et al. 1999](https://pubmed.ncbi.nlm.nih.gov/10589297/)).
+No evidence that an older beginner finds them childish, or enjoys them; research on gamification for over-55s is thin and mostly about health ([Koivisto & Malik](https://trepo.tuni.fi/handle/10024/216190), abstract only). Rewards given for doing or finishing a task lowered intrinsic motivation, d = -0.28 to -0.40 ([Deci et al. 1999](https://pubmed.ncbi.nlm.nih.gov/10589297/)).
 
 Rules, identical for both, so age decides nothing [J]:
 

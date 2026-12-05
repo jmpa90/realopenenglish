@@ -37,12 +37,11 @@ taps to come back), the daily log, milestones and the learner's own progress.
 ## Status (3 Dec 2026)
 
 Two simulated learners walked the site and their 52 findings were worked through (`docs/learner-walk-fixes.md`:
-43 fixed, 4 partly, 5 not). This is the version for the first two real learners. Not verified by anything but a
+43 fixed, 4 partly, 5 not). This is the version for the first real testers. Not verified by anything but a
 real phone and a real ChatGPT account: the voices, the microphone, and whether ChatGPT's page and app take the
 hand-off text from the link.
 
-Live at https://d1r7cqnu0knji5.cloudfront.net (stack `realopenenglish-site`, account of the game, `us-east-2`,
-separate from every game resource). Page, API, table and secrets are deployed and answer. Google sign-in is
+Live at https://d1r7cqnu0knji5.cloudfront.net (stack `realopenenglish-site`, `us-east-2`). Page, API, table and secrets are deployed and answer. Google sign-in is
 still off: the two Google parameters in SSM do not exist yet. Until then the site runs in guest mode: the main
 button starts without an account and the profile stays in that browser (`localStorage`); the first Google
 sign-in moves a guest profile to the account.
@@ -56,7 +55,7 @@ Next steps, in order:
 3. Later: a ChatGPT plugin so the spoken class runs inside ChatGPT without copy and paste
    (`reports/Competencia para aprender inglés.md` has the background).
 
-Deploying: every push to `main` runs the tests and then deploys the API code, the lesson content and the page
+Deploying: the stack's ids are repository variables (`vars.*`), not in the repository. Every push to `main` runs the tests and then deploys the API code, the lesson content and the page
 (`.github/workflows/ci.yml`). GitHub authenticates through OIDC as the role `realopenenglish-github-deploy`
 (stack `realopenenglish-ci`, `infra/ci.yaml`): no keys are stored anywhere, and the role can only update this
 function, write to this bucket and invalidate this distribution. Infrastructure changes (`infra/site.yaml`,
@@ -74,6 +73,22 @@ The owner is often on a phone: do the work, keep instructions to him minimal, an
 - **Before real development starts, stop and plan**: language and architecture, modules, the CI/CD pipeline,
   the views, behaviour across screen sizes, typography, colours, images and other assets. Nothing of the real
   build starts before that plan is agreed with the owner.
-- **Deploys go through CI/CD.** Done with GitHub OIDC. The game's docs say the organisation's SCP denies the
-  OIDC provider; as of 3 Dec 2026 no attached SCP denies it, and creating the provider and role worked.
-- **Issues**: the owner's partner files issues with the Spanish templates; the coordinator reads and resolves them.
+- **Deploys go through CI/CD.** Done with GitHub OIDC.
+- **Issues**: testers file issues with the Spanish templates; the coordinator reads and resolves them.
+
+## License
+
+- **Code** (everything not listed below: `js/`, `intro/`, `backend/`, `tools/`, `tests/`, `infra/`, the pages, the
+  workflows): MIT, `LICENSE`.
+- **Content and documentation** (`content/`, including the lesson text, and `docs/`): CC BY-SA 4.0,
+  `LICENSE-CONTENT`.
+- **Third-party material keeps its own licence**, with its notice beside it:
+  - fonts (Atkinson Hyperlegible Next, Bricolage Grotesque, Lexend, Literata, Fraunces, Instrument Sans,
+    Newsreader): SIL OFL 1.1, `assets/fonts/OFL-*.txt` and the preview font folders;
+  - icons and design tokens: Lucide (ISC), Fluent Emoji Flat, Phosphor, Tabler, Radix Colors, Open Props (MIT),
+    `assets/licences/` and `preview/v3/licences/`;
+  - Open Peeps illustrations: CC0, `assets/licences/CC0-Open-Peeps.txt`;
+  - CMU Pronouncing Dictionary subset: BSD-style, `tools/content_check/data/LICENSE-cmudict.txt`;
+  - CEFR-J Wordlist 1.5 (Tono Lab, TUFS): used under its terms with the required citation,
+    `tools/content_check/data/TERMS-cefrj.txt`;
+  - Kokoro-82M (lesson audio, not committed): Apache-2.0, `tools/audio/LICENSE-Kokoro-82M.txt`.

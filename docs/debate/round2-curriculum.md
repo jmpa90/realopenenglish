@@ -11,7 +11,7 @@ Changed my mind:
 - Third-person verbs (*he drives*) leave the first twelve. My own evidence said "-s" comes late.
 - The spec's "no claims about real people" kills my "Verstappen won". Past lessons are about the learner: *I watched*, *It was great*.
 
-Still disagree: the spec bans *he / she* altogether, but *He's fast* has no "-s" problem and is one step from its own *It's* + adjective. And I would write twelve stages for the two real learners' topics before three stages for 25.
+Still disagree: the spec bans *he / she* altogether, but *He's fast* has no "-s" problem and is one step from its own *It's* + adjective. And I would write twelve stages for the two learners' topics before three stages for 25.
 
 ## 2. Stable facts first, "my week" later
 

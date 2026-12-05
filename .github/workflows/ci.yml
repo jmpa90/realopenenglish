@@ -7,12 +7,13 @@ permissions:
   contents: read
 env:
   AWS_REGION: us-east-2
-  DEPLOY_ROLE: arn:aws:iam::849996547824:role/realopenenglish-github-deploy
-  SITE_BUCKET: realopenenglish-site-sitebucket-yxehsqeyum7n
-  API_FUNCTION: realopenenglish-site-ApiFunction-1toYJWZy06Gr
-  DISTRIBUTION_ID: E3NLA4606VQIAY
-  SITE_URL: https://d1r7cqnu0knji5.cloudfront.net
-  WORKER_FUNCTION: realopenenglish-site-WorkerFunction-EqPEM14o8S2c
+  # The deploy ids are repository variables (Settings > Secrets and variables > Actions > Variables).
+  DEPLOY_ROLE: ${{ vars.DEPLOY_ROLE }}
+  SITE_BUCKET: ${{ vars.SITE_BUCKET }}
+  API_FUNCTION: ${{ vars.API_FUNCTION }}
+  DISTRIBUTION_ID: ${{ vars.DISTRIBUTION_ID }}
+  SITE_URL: ${{ vars.SITE_URL }}
+  WORKER_FUNCTION: ${{ vars.WORKER_FUNCTION }}
 jobs:
   test:
     runs-on: ubuntu-latest

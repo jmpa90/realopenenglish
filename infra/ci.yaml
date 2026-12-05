@@ -2,18 +2,15 @@ AWSTemplateFormatVersion: '2010-09-09'
 Description: Lets GitHub Actions of jmpa90/realopenenglish (main branch) deploy the site through OIDC, without stored keys.
 
 Parameters:
+  # The site stack's outputs (realopenenglish-site); no defaults, so no account's ids live in the repository.
   Function:
     Type: String
-    Default: realopenenglish-site-ApiFunction-1toYJWZy06Gr
   WorkerFunction:
     Type: String
-    Default: realopenenglish-site-WorkerFunction-EqPEM14o8S2c
   Bucket:
     Type: String
-    Default: realopenenglish-site-sitebucket-yxehsqeyum7n
   DistributionId:
     Type: String
-    Default: E3NLA4606VQIAY
 
 Resources:
   GitHubOidc:

@@ -42,7 +42,7 @@ The gap the north star exposes: my lessons are production. The learner never hea
 
 Best without AI: two tiers. Keep the 25 hand-written topics and add one generic topic driven by a table of 500 to 1,000 interests and jobs (Spanish keywords, English noun, verb phrase, respelling: "pesca", *fishing*, *go fishing*). The same matcher feeds it: "I like astronomy", "I play chess on Sundays". Shallow, but theirs.
 
-Possible today: the learner's ChatGPT writes five phrases in a fixed block, pasted back like the note and gated by the validator's rules. Unreviewed English and two copy-pastes: fine for the owner, too much for his father-in-law.
+Possible today: the learner's ChatGPT writes five phrases in a fixed block, pasted back like the note and gated by the validator's rules. Unreviewed English and two copy-pastes: fine for the owner, too much for the older learner.
 
 A plugin removes the copy and paste and returns structured data. Server-side generation writes lesson files in this format per learner, with the validator as the gate: the format becomes the contract instead of the bottleneck.
 

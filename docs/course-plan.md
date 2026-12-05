@@ -226,7 +226,7 @@ grandchildren, children, siblings, nephews; and a relative who died is never rea
 
 1. Author agent: validator, `--render`, `--prompt`, report with doubts (as today).
 2. Reviewer agent, a different run from the author: the authors' checklist plus four new items: the unit's can-do
-   is reachable from the lesson; a spiral thread returns; nothing presupposes a life; would a 68-year-old with
+   is reachable from the lesson; a spiral thread returns; nothing presupposes a life; would an older beginner with
    zero English follow the tip?
 3. Fixer, CI green, `tests/live_check.js` against the published site.
 4. **The owner reads:** this plan; the rendered unit 3 of `daily-life`, `family` and `soccer` before anything else
@@ -269,7 +269,7 @@ strand: they never run out; the job runs on the 1st. `TOPIC_BUDGET_USD` (8) beco
 
 Order of need: E1, E2, E5 (units 3–4 rows), E3, E4, E6, then E7, E8, E9, E10.
 
-## 6. Risks for a 68-year-old with zero English
+## 6. Risks for an older beginner with zero English
 
 | Risk | Guard in this plan |
 |---|---|
@@ -285,7 +285,7 @@ Order of need: E1, E2, E5 (units 3–4 rows), E3, E4, E6, then E7, E8, E9, E10.
 
 ## 7. A worked week: unit 3 for one learner
 
-The learner: 68, retired, zero English, three phrases a class. In units 1–2 he chose `soccer` (team Colo-Colo) and
+The learner (the invented sample persona of section 9): zero English, three phrases a class. In units 1–2 he chose `soccer` (team Colo-Colo) and
 `family` (he wrote "mis nietos"; the gate prefilled grandchildren). He has two grandchildren; one is Mateo.
 Phrases are shown with every slot filled as he would see them; options are listed once. Respellings use the shared
 lexicon; *them* `dem`, *that's* `dats`, *tell* `tel`, *grandson* `GRAND-san`, *granddaughter* `GRAND-do-ter` are new

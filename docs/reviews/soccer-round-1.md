@@ -1,7 +1,7 @@
 # Soccer, review round 1 (5 Dec 2026)
 
 Independent reviewer, after the writer finished sessions 13 to 51. All 32 lessons (1 to 51) read with
-`--render soccer` and the JSON (tips, words, replies, `listen`) three times: as a 68-year-old Chilean with zero
+`--render soccer` and the JSON (tips, words, replies, `listen`) three times: as an older Chilean with zero
 English, as a Chilean English teacher, as a course designer.
 
 Overall: the topic is in good shape. The English is natural, the Spanish is Chilean (*la tele, el celular, la
