@@ -27,6 +27,10 @@ Email (docs/email.md, backend/mail/api.py), off while /realopenenglish/mail-from
 The daily reminder by Web Push (backend/push.py, docs/pwa.md), off until PUSH_TABLE and the VAPID key exist:
   GET  /api/push/key, POST /api/push/subscribe, POST /api/push/unsubscribe
   and {"task": "reminders"}, invoked directly by the EventBridge schedule every fifteen minutes (never by URL).
+Anonymous usage counts (backend/metrics.py, docs/metrics.md):
+  POST /api/e                   the page's beacon (navigator.sendBeacon, so no x-roe header); always 204
+  GET  /api/admin/metrics       the owner's dashboard (backend/dashboard.py): only for a signed-in account whose
+                                verified email is in /realopenenglish/owner-emails; ?days=7|30|90|365&by=day|week
 """
 import base64
 import hashlib
@@ -41,11 +45,13 @@ import urllib.parse
 import urllib.request
 import uuid
 
+import dashboard
 import interest
 import mail.api
 import mail.prefs
 from mail.config import MailConfig
 import push
+import metrics
 
 SESSION_COOKIE = "roe_session"   # HttpOnly, signed session
 HINT_COOKIE = "roe_logged_in"    # readable by the page: only says a session exists
@@ -72,7 +78,7 @@ class Config:
                  auth_url="https://accounts.google.com/o/oauth2/v2/auth",
                  token_url="https://oauth2.googleapis.com/token",
                  userinfo_url="https://openidconnect.googleapis.com/v1/userinfo", generator_on=False, mail=None,
-                 vapid_key="", vapid_subject=""):
+                 vapid_key="", vapid_subject="", owners=""):
         self.base_url = base_url.rstrip("/")
         self.session_key = session_key if isinstance(session_key, bytes) else session_key.encode()
         self.client_id, self.client_secret, self.origin_secret = client_id, client_secret, origin_secret
@@ -83,6 +89,8 @@ class Config:
                                m.get("mail-reply-to", ""))
         self.vapid_key = vapid_key          # the daily reminder's signing key (backend/push.py); "" while not set up
         self.vapid_subject = vapid_subject or self.base_url
+        # Who may see the metrics: verified Google emails, separated by commas or spaces (SSM owner-emails).
+        self.owners = frozenset(x.lower() for x in re.split(r"[\s,]+", owners or "") if "@" in x)
 
     @property
     def google_enabled(self):
@@ -103,13 +111,15 @@ def load_config():
         return _cached[1]
     import boto3
     names = ["public-base-url", "session-key", "google-client-id", "google-client-secret", "anthropic-api-key",
-             "mail-from", "owner-email", "mail-reply-to", "vapid-private-key", "vapid-subject"]
+             "mail-from", "owner-email", "mail-reply-to", "vapid-private-key", "vapid-subject",
+             "owner-emails"]
     got = boto3.client("ssm").get_parameters(Names=[f"{SSM_PREFIX}/{n}" for n in names], WithDecryption=True)
     p = {x["Name"].rsplit("/", 1)[1]: x["Value"] for x in got["Parameters"]}
     cfg = Config(p["public-base-url"], p["session-key"], p.get("google-client-id", ""),
                  p.get("google-client-secret", ""), os.environ.get("ORIGIN_SECRET", ""),
                  generator_on=p.pop("anthropic-api-key", "").strip() not in KEY_OFF, mail=p,
-                 vapid_key=p.get("vapid-private-key", ""), vapid_subject=p.get("vapid-subject", ""))
+                 vapid_key=p.get("vapid-private-key", ""), vapid_subject=p.get("vapid-subject", ""),
+                 owners=p.get("owner-emails", ""))
     _cached = (time.time(), cfg)
     return cfg
 
@@ -243,16 +253,23 @@ def _body_json(event):
 
 
 # ---------- routes ----------
-def _start(cfg):
+NEXT_ALLOWED = ("/api/admin/metrics",)   # where a login may return to besides the page itself
+
+
+def _start(cfg, event=None):
     if not cfg.google_enabled:
         return _redirect(cfg.base_url + "/?login=off")
+    nxt = ((event or {}).get("queryStringParameters") or {}).get("next", "")
     state, verifier = secrets.token_urlsafe(32), secrets.token_urlsafe(48)
     challenge = _b64(hashlib.sha256(verifier.encode()).digest())
     q = urllib.parse.urlencode({
         "response_type": "code", "client_id": cfg.client_id,
         "redirect_uri": cfg.base_url + "/auth/google/callback", "scope": "openid email profile",
         "state": state, "code_challenge": challenge, "code_challenge_method": "S256", "prompt": "select_account"})
-    flow = sign({"state": state, "verifier": verifier}, cfg.session_key, "flow", FLOW_TTL)
+    claims = {"state": state, "verifier": verifier}
+    if nxt in NEXT_ALLOWED:
+        claims["next"] = nxt
+    flow = sign(claims, cfg.session_key, "flow", FLOW_TTL)
     return _redirect(f"{cfg.auth_url}?{q}", [_cookie(cfg, FLOW_COOKIE, flow, FLOW_TTL, path="/auth")])
 
 
@@ -285,7 +302,8 @@ def _callback(event, cfg, store, http):
     else:
         account_id = ident["account"]
     session = sign({"sub": account_id}, cfg.session_key, "web", SESSION_TTL)
-    return _redirect(cfg.base_url + "/", _session_cookies(cfg, session, SESSION_TTL) +
+    back = flow.get("next") if flow.get("next") in NEXT_ALLOWED else "/"
+    return _redirect(cfg.base_url + back, _session_cookies(cfg, session, SESSION_TTL) +
                      [_cookie(cfg, FLOW_COOKIE, "", 0, path="/auth")])
 
 
@@ -465,6 +483,41 @@ def _account(event, cfg, store):
     return store.get(f"acct#{s['sub']}") if s else None
 
 
+def _metrics_page(event, cfg, store, mstore):
+    acct = _account(event, cfg, store)
+    if not acct:
+        return _redirect(cfg.base_url + "/auth/google/start?next=/api/admin/metrics")
+    if not acct.get("email") or acct["email"].lower() not in cfg.owners:
+        return _page(403, "Solo para el dueño", "<p>Esta página es solo para quien administra el sitio.</p>")
+    q = event.get("queryStringParameters") or {}
+    try:
+        days = int(q.get("days", 30))
+    except ValueError:
+        days = 30
+    now = time.time()
+    today = metrics.chile_day(now)
+    data = mstore.days(dashboard.window(today, metrics.RETENTION_DAYS)) if mstore else {}
+    m = dashboard.model(data, today, days, q.get("by", "day"), spend_usd=_month_spend(store), cap_usd=MONTHLY_CAP_USD,
+                        ready=mstore is not None)
+    out = _page(200, "", "")
+    out["body"] = dashboard.render(m)
+    out["headers"]["content-security-policy"] = ("default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; "
+                                                 "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+    return out
+
+
+def _count_interest(mstore, resp):
+    try:
+        state = json.loads(resp.get("body") or "{}").get("state")
+    except ValueError:
+        return
+    if state in metrics.GEN_REQ_STATES:
+        metrics.count(mstore, {f"gen_req|state={state}": 1}, time.time())
+
+
+_NO_METRICS = object()
+
+
 def _when(text):
     """The moment of a scheduled run: the event's own time (EventBridge sends it), else now."""
     import datetime as dt
@@ -479,8 +532,10 @@ def _push_store():
     return push.DynamoPushStore(name) if name else None
 
 
-def handler(event, context=None, store=None, cfg=None, http=_http, queue=None, mailer=None, push_store=None):
+def handler(event, context=None, store=None, cfg=None, http=_http, queue=None, mailer=None, push_store=None,
+            mstore=_NO_METRICS):
     cfg = cfg or load_config()
+    mstore = metrics.table_from_env() if mstore is _NO_METRICS else mstore
     # The reminders' schedule invokes the function directly; a request through the function URL always has a
     # requestContext, so no one on the internet can start a run.
     if "requestContext" not in event and event.get("task") == "reminders":
@@ -494,6 +549,8 @@ def handler(event, context=None, store=None, cfg=None, http=_http, queue=None, m
         return _resp(403, {"error": "forbidden"})
     method = event.get("requestContext", {}).get("http", {}).get("method", "GET")
     path = event.get("rawPath", "/")
+    if (method, path) == ("POST", "/api/e"):   # sendBeacon cannot add the x-roe header; it changes nothing but counts
+        return metrics.beacon(event, headers, mstore, cfg.session_key, time.time())
     if path == "/api/admin/withdraw" and method in ("GET", "POST"):
         return _withdraw(event, cfg, queue, method)   # signed by the worker; no x-roe header from an email link
     if path in mail.api.SIGNED and method in ("GET", "POST"):   # links in the emails: the signature is the proof
@@ -506,7 +563,7 @@ def handler(event, context=None, store=None, cfg=None, http=_http, queue=None, m
     if (method, path) == ("GET", "/auth/providers"):
         return _resp(200, {"providers": ["google"] if cfg.google_enabled else []})
     if (method, path) == ("GET", "/auth/google/start"):
-        return _start(cfg)
+        return _start(cfg, event)
     if (method, path) == ("GET", "/auth/google/callback"):
         return _callback(event, cfg, store, http)
     if (method, path) == ("POST", "/auth/logout"):
@@ -533,7 +590,10 @@ def handler(event, context=None, store=None, cfg=None, http=_http, queue=None, m
             return _resp(400, {"error": "invalid_json"})
         out = _report_interest(event, cfg, store, queue, headers, body)
         _wait_for_mail(event, cfg, store, out)
+        _count_interest(mstore, out)
         return out
+    if (method, path) == ("GET", "/api/admin/metrics"):
+        return _metrics_page(event, cfg, store, mstore)
 
     if path in ("/api/me", "/api/profile", "/api/me/delete") + mail.api.SESSION:
         acct = _account(event, cfg, store)

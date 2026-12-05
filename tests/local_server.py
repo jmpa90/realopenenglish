@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / 'tools' / 'pwa'))
 import stamp
 from test_app import FakeStore
 from mail.test_support import FakeMailer
+from test_metrics import FakeMetrics
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 PORT = int(args[0]) if args else 8765
@@ -28,7 +29,7 @@ MAIL = {'mail-from': 'Ya Entendí <hola@example.cl>', 'owner-email': 'owner@exam
 SW_SALT = ['']   # added to the worker's version by /__test/sw-bump
 cfg = app.Config(f'http://localhost:{PORT}', 'k' * 40, 'cid' if GOOGLE else '', 'shh' if GOOGLE else '', 'edge',
                  auth_url=f'http://localhost:{GPORT}/auth', token_url=f'http://localhost:{GPORT}/token',
-                 userinfo_url=f'http://localhost:{GPORT}/userinfo', mail=MAIL)
+                 userinfo_url=f'http://localhost:{GPORT}/userinfo', mail=MAIL, owners='c@example.com')
 
 
 class PrintMailer(FakeMailer):
@@ -38,6 +39,7 @@ class PrintMailer(FakeMailer):
 
 
 mailer = PrintMailer()
+mstore = FakeMetrics()   # the beacon's counters in memory; the fake Google person is the owner of /api/admin/metrics
 WHO = {'sub': 'g-1', 'given_name': 'Cata', 'email': 'c@example.com', 'email_verified': True}
 TYPES = {'.png': 'image/png', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.md': 'text/plain; charset=utf-8', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webm': 'audio/webm', '.mp3': 'audio/mpeg'}
 
@@ -98,7 +100,7 @@ class Edge(BaseHTTPRequestHandler):
               'queryStringParameters': dict(urllib.parse.parse_qsl(u.query)) or None,
               'cookies': [c.strip() for c in self.headers.get('cookie', '').split(';') if c.strip()],
               'body': self.rfile.read(n).decode() if n else None}
-        r = app.handler(ev, store=store, cfg=cfg, mailer=mailer)
+        r = app.handler(ev, store=store, cfg=cfg, mailer=mailer, mstore=mstore)
         self.send_response(r['statusCode'])
         for k, v in r['headers'].items(): self.send_header(k, v)
         for c in r.get('cookies', []): self.send_header('set-cookie', c)
