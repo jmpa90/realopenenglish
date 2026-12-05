@@ -1,0 +1,331 @@
+{
+  "format": 2,
+  "id": "soccer-17",
+  "topic": "soccer",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿A qué hora es el partido?",
+  "goal_es": "Vas a poder preguntar a qué hora es el próximo partido, decir qué día y a qué hora es, y contar tu número de camiseta favorito.",
+  "slots": [
+    {
+      "id": "kick",
+      "type": "choice",
+      "ask_es": "¿A qué hora es el próximo partido que quieres ver?",
+      "options": [
+        {
+          "en": "three",
+          "es": "las tres",
+          "say": "zrii"
+        },
+        {
+          "en": "five thirty",
+          "es": "las cinco y media",
+          "say": "faiv ZER-ti"
+        },
+        {
+          "en": "six",
+          "es": "las seis",
+          "say": "siks"
+        },
+        {
+          "en": "seven thirty",
+          "es": "las siete y media",
+          "say": "SE-ven ZER-ti"
+        },
+        {
+          "en": "eight",
+          "es": "las ocho",
+          "say": "eit"
+        },
+        {
+          "en": "nine",
+          "es": "las nueve",
+          "say": "nain"
+        },
+        {
+          "en": "ten",
+          "es": "las diez",
+          "say": "ten"
+        }
+      ]
+    },
+    {
+      "id": "day",
+      "type": "choice",
+      "ask_es": "¿Qué día es?",
+      "options": [
+        {
+          "en": "Friday",
+          "es": "viernes",
+          "say": "FRAI-dei"
+        },
+        {
+          "en": "Saturday",
+          "es": "sábado",
+          "say": "SA-ter-dei"
+        },
+        {
+          "en": "Sunday",
+          "es": "domingo",
+          "say": "SAN-dei"
+        },
+        {
+          "en": "Monday",
+          "es": "lunes",
+          "say": "MAN-dei"
+        },
+        {
+          "en": "Tuesday",
+          "es": "martes",
+          "say": "TUS-dei"
+        },
+        {
+          "en": "Wednesday",
+          "es": "miércoles",
+          "say": "UENS-dei"
+        },
+        {
+          "en": "Thursday",
+          "es": "jueves",
+          "say": "ZERS-dei"
+        }
+      ]
+    },
+    {
+      "id": "num",
+      "type": "choice",
+      "ask_es": "¿Qué número de camiseta te gusta más?",
+      "options": [
+        {
+          "en": "one",
+          "es": "uno",
+          "say": "uan"
+        },
+        {
+          "en": "seven",
+          "es": "siete",
+          "say": "SE-ven"
+        },
+        {
+          "en": "nine",
+          "es": "nueve",
+          "say": "nain"
+        },
+        {
+          "en": "ten",
+          "es": "diez",
+          "say": "ten"
+        },
+        {
+          "en": "eleven",
+          "es": "once",
+          "say": "i-LE-ven"
+        },
+        {
+          "en": "eight",
+          "es": "ocho",
+          "say": "eit"
+        },
+        {
+          "en": "five",
+          "es": "cinco",
+          "say": "faiv"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "What time is the next game?",
+      "es": "¿A qué hora es el próximo partido?",
+      "say": "uat taim is de nekst gueim",
+      "reply": {
+        "en": "At eight thirty.",
+        "es": "A las ocho y media.",
+        "say": "at eit ZER-ti"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "It's at {kick}.",
+      "es": "Es a {kick}.",
+      "say": "its at {kick}"
+    },
+    {
+      "id": "p3",
+      "en": "The next game is on {day}.",
+      "es": "El próximo partido es el {day}.",
+      "say": "de nekst gueim is on {day}"
+    },
+    {
+      "id": "p4",
+      "en": "My favorite shirt number is {num}.",
+      "es": "Mi número de camiseta favorito es el {num}.",
+      "say": "mai FEI-vrit shert NAM-ber is {num}"
+    },
+    {
+      "id": "p5",
+      "en": "Is the game on TV?",
+      "es": "¿Dan el partido en la tele?",
+      "say": "is de gueim on ti-VII",
+      "reply": {
+        "en": "Yes, it is.",
+        "es": "Sí, lo dan.",
+        "say": "ies it is"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "What time",
+      "es": "a qué hora, qué hora",
+      "say": "uat taim"
+    },
+    {
+      "en": "next",
+      "es": "próximo, próxima",
+      "say": "nekst"
+    },
+    {
+      "en": "shirt",
+      "es": "camiseta",
+      "say": "shert"
+    },
+    {
+      "en": "number",
+      "es": "número",
+      "say": "NAM-ber"
+    },
+    {
+      "en": "on TV",
+      "es": "en la tele",
+      "say": "on ti-VII"
+    }
+  ],
+  "tip": {
+    "id": "time-at-on",
+    "title_es": "La hora con at, el día con on",
+    "scene_es": "Te preguntan cuándo es el próximo partido.",
+    "phrases": [
+      "p2",
+      "p3"
+    ],
+    "focus": [
+      "at"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "at",
+        "on"
+      ]
+    },
+    "text_es": "Antes de la hora va «at»: «at eight». Antes del día va «on»: «on Sunday».",
+    "why_es": "En español decimos «a las ocho» y «el domingo». En inglés cambia la palabrita: «at» para la hora, «It's at eight», y «on» para el día, «on Sunday». Con eso ya puedes dar la hora y el día de cualquier partido."
+  },
+  "hunt": [
+    {
+      "en": "What time",
+      "es": "a qué hora",
+      "say": "uat taim"
+    },
+    {
+      "en": "next",
+      "es": "próximo",
+      "say": "nekst"
+    },
+    {
+      "en": "live",
+      "es": "en vivo",
+      "say": "laiv",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "at",
+      "options": [
+        "at",
+        "is",
+        "next"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "next",
+      "options": [
+        "next",
+        "time",
+        "shirt"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What time is the game?",
+      "es": "¿A qué hora es el partido?",
+      "say": "uat taim is de gueim",
+      "answer": "p2",
+      "keywords": [
+        "at"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "When is the next game?",
+      "es": "¿Cuándo es el próximo partido?",
+      "say": "uen is de nekst gueim",
+      "answer": "p3",
+      "keywords": [
+        "next",
+        "on"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What's your favorite number?",
+      "es": "¿Cuál es tu número favorito?",
+      "say": "uats ior FEI-vrit NAM-ber",
+      "answer": "p4",
+      "keywords": [
+        "number"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-7",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "soccer-1",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "soccer-13",
+      "phrase": "p2"
+    }
+  ]
+}
