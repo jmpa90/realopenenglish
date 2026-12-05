@@ -1,0 +1,270 @@
+{
+  "format": 2,
+  "id": "family-10",
+  "topic": "family",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Viste a tu familia?",
+  "goal_es": "Vas a poder preguntarle a otra persona si vio a su familia y si lo pasó bien, contar cuándo viste a la tuya y decir algo que no hiciste.",
+  "slots": [
+    {
+      "id": "lastfam",
+      "type": "choice",
+      "ask_es": "¿Cuándo estuviste con tu familia la última vez?",
+      "options": [
+        {
+          "en": "today",
+          "es": "hoy",
+          "say": "tu-DEI"
+        },
+        {
+          "en": "yesterday",
+          "es": "ayer",
+          "say": "IES-ter-dei"
+        },
+        {
+          "en": "last week",
+          "es": "la semana pasada",
+          "say": "last uiik"
+        },
+        {
+          "en": "last weekend",
+          "es": "el fin de semana pasado",
+          "say": "last UIIK-end"
+        },
+        {
+          "en": "last month",
+          "es": "el mes pasado",
+          "say": "last manz"
+        },
+        {
+          "en": "last year",
+          "es": "el año pasado",
+          "say": "last yir"
+        }
+      ]
+    },
+    {
+      "id": "nodid",
+      "type": "choice",
+      "ask_es": "¿Qué NO hiciste la semana pasada?",
+      "options": [
+        {
+          "en": "travel",
+          "es": "viajé",
+          "say": "TRA-vel"
+        },
+        {
+          "en": "go out",
+          "es": "salí",
+          "say": "gou aut"
+        },
+        {
+          "en": "cook",
+          "es": "cociné",
+          "say": "kuk"
+        },
+        {
+          "en": "call my family",
+          "es": "llamé a mi familia",
+          "say": "kol mai FA-mi-li"
+        },
+        {
+          "en": "visit my family",
+          "es": "visité a mi familia",
+          "say": "VI-sit mai FA-mi-li"
+        },
+        {
+          "en": "eat out",
+          "es": "salí a comer",
+          "say": "iit aut"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Did you see your family?",
+      "es": "¿Viste a tu familia?",
+      "say": "did iu sii ior FA-mi-li"
+    },
+    {
+      "id": "p2",
+      "en": "I saw my family {lastfam}.",
+      "es": "Vi a mi familia {lastfam}.",
+      "say": "ai so mai FA-mi-li {lastfam}"
+    },
+    {
+      "id": "p3",
+      "en": "I didn't {nodid} last week.",
+      "es": "La semana pasada no {nodid}.",
+      "say": "ai DI-dent {nodid} last uiik"
+    },
+    {
+      "id": "p4",
+      "en": "Did you have a good time?",
+      "es": "¿Lo pasaste bien?",
+      "say": "did iu jav a gud taim"
+    },
+    {
+      "id": "p5",
+      "en": "It was great to see my family.",
+      "es": "Fue genial ver a mi familia.",
+      "say": "it uas greit tu sii mai FA-mi-li"
+    }
+  ],
+  "words": [
+    {
+      "en": "Did",
+      "es": "así empieza una pregunta en pasado",
+      "say": "did",
+      "note_es": "Después de Did la acción va sin cambios: Did you see."
+    },
+    {
+      "en": "see",
+      "es": "ver",
+      "say": "sii"
+    },
+    {
+      "en": "I saw",
+      "es": "vi",
+      "say": "ai so",
+      "note_es": "Es el pasado de see."
+    },
+    {
+      "en": "I didn't",
+      "es": "yo no (en pasado)",
+      "say": "ai DI-dent",
+      "note_es": "Después va la acción sin cambios: I didn't cook."
+    },
+    {
+      "en": "last week",
+      "es": "la semana pasada",
+      "say": "last uiik"
+    }
+  ],
+  "tip": {
+    "id": "did-question",
+    "title_es": "Did: preguntar por lo que ya pasó",
+    "scene_es": "Le preguntas a alguien por su familia.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "Did"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Did",
+        "Do"
+      ]
+    },
+    "text_es": "Para preguntar por algo que ya pasó, la pregunta empieza con «Did».",
+    "why_es": "Do you see es «¿ves?» y Did you see es «¿viste?». El pasado lo marca Did, así que la acción queda sin cambios: se dice «Did you see», no «Did you saw». Para responder que no, I didn't y la acción igual: «I didn't see»."
+  },
+  "hunt": [
+    {
+      "en": "last week",
+      "es": "la semana pasada",
+      "say": "last uiik"
+    },
+    {
+      "en": "I saw",
+      "es": "vi",
+      "say": "ai so"
+    },
+    {
+      "en": "miss you",
+      "es": "te extraño",
+      "say": "mis iu",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "didn't",
+      "options": [
+        "didn't",
+        "did",
+        "saw"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "saw",
+      "options": [
+        "saw",
+        "see",
+        "good"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When did you see your family?",
+      "es": "¿Cuándo viste a tu familia?",
+      "say": "uen did iu sii ior FA-mi-li",
+      "answer": "p2",
+      "keywords": [
+        "saw"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What didn't you do last week?",
+      "es": "¿Qué no hiciste la semana pasada?",
+      "say": "uat DI-dent iu du last uiik",
+      "answer": "p3",
+      "keywords": [
+        "didn't"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How was it?",
+      "es": "¿Cómo estuvo?",
+      "say": "jau uas it",
+      "answer": "p5",
+      "keywords": [
+        "great"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-9",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "family-8",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-9",
+      "phrase": "p2"
+    }
+  ]
+}

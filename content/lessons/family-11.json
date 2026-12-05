@@ -1,0 +1,286 @@
+{
+  "format": 2,
+  "id": "family-11",
+  "topic": "family",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Pronto nos vemos",
+  "goal_es": "Vas a poder decir cuándo vas a ver a tu familia y qué van a hacer, y preguntarle a otra persona por sus planes.",
+  "slots": [
+    {
+      "id": "nextfam",
+      "type": "choice",
+      "ask_es": "¿Cuándo vas a ver a tu familia?",
+      "options": [
+        {
+          "en": "today",
+          "es": "hoy",
+          "say": "tu-DEI"
+        },
+        {
+          "en": "tomorrow",
+          "es": "mañana",
+          "say": "tu-MA-rou"
+        },
+        {
+          "en": "this weekend",
+          "es": "este fin de semana",
+          "say": "dis UIIK-end"
+        },
+        {
+          "en": "on Sunday",
+          "es": "el domingo",
+          "say": "on SAN-dei"
+        },
+        {
+          "en": "next week",
+          "es": "la próxima semana",
+          "say": "nekst uiik"
+        },
+        {
+          "en": "next month",
+          "es": "el próximo mes",
+          "say": "nekst manz"
+        },
+        {
+          "en": "this year",
+          "es": "este año",
+          "say": "dis yir"
+        },
+        {
+          "en": "soon",
+          "es": "pronto",
+          "say": "sun"
+        }
+      ]
+    },
+    {
+      "id": "famplan",
+      "type": "choice",
+      "ask_es": "¿Qué van a hacer?",
+      "options": [
+        {
+          "en": "eat together",
+          "es": "comer juntos",
+          "say": "iit tu-GUE-der"
+        },
+        {
+          "en": "have lunch",
+          "es": "almorzar",
+          "say": "jav lanch"
+        },
+        {
+          "en": "have a barbecue",
+          "es": "hacer un asado",
+          "say": "jav a BAR-bi-kiu"
+        },
+        {
+          "en": "celebrate a birthday",
+          "es": "celebrar un cumpleaños",
+          "say": "SE-le-breit a BERZ-dei"
+        },
+        {
+          "en": "talk a lot",
+          "es": "conversar mucho",
+          "say": "tok a lat"
+        },
+        {
+          "en": "go out",
+          "es": "salir",
+          "say": "gou aut"
+        },
+        {
+          "en": "watch a movie",
+          "es": "ver una película",
+          "say": "uach a MU-vi"
+        },
+        {
+          "en": "rest",
+          "es": "descansar",
+          "say": "rest"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'm going to see my family {nextfam}.",
+      "es": "Voy a ver a mi familia {nextfam}.",
+      "say": "aim GOU-ing tu sii mai FA-mi-li {nextfam}"
+    },
+    {
+      "id": "p2",
+      "en": "We're going to {famplan}.",
+      "es": "Vamos a {famplan}.",
+      "say": "uir GOU-ing tu {famplan}"
+    },
+    {
+      "id": "p3",
+      "en": "I can't wait.",
+      "es": "No veo la hora.",
+      "say": "ai kant ueit"
+    },
+    {
+      "id": "p4",
+      "en": "What are you going to do this weekend?",
+      "es": "¿Qué vas a hacer este fin de semana?",
+      "say": "uat ar iu GOU-ing tu du dis UIIK-end"
+    },
+    {
+      "id": "p5",
+      "en": "Are you going to see your family?",
+      "es": "¿Vas a ver a tu familia?",
+      "say": "ar iu GOU-ing tu sii ior FA-mi-li"
+    }
+  ],
+  "words": [
+    {
+      "en": "going to",
+      "es": "voy a, vamos a (un plan)",
+      "say": "GOU-ing tu",
+      "note_es": "Después va la acción sin cambios: going to see."
+    },
+    {
+      "en": "We're",
+      "es": "nosotros estamos, nosotras estamos",
+      "say": "uir",
+      "note_es": "Es la forma corta de We are."
+    },
+    {
+      "en": "can't wait",
+      "es": "no veo la hora",
+      "say": "kant ueit",
+      "note_es": "Palabra por palabra: «no puedo esperar»."
+    },
+    {
+      "en": "What",
+      "es": "qué",
+      "say": "uat"
+    },
+    {
+      "en": "this",
+      "es": "este, esta",
+      "say": "dis"
+    }
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "Going to: lo que vas a hacer",
+    "scene_es": "Cuentas cuándo vas a ver a tu familia.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "going to"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "Para un plan: «I'm going to» y después la acción, sin cambiarla.",
+    "why_es": "En español decimos «voy a ver». En inglés es I'm going to see: primero I'm, después going to y al final la acción tal cual. Con otra persona cambia solo el principio: «We're going to eat together»."
+  },
+  "hunt": [
+    {
+      "en": "going to",
+      "es": "voy a, vamos a",
+      "say": "GOU-ing tu"
+    },
+    {
+      "en": "this weekend",
+      "es": "este fin de semana",
+      "say": "dis UIIK-end"
+    },
+    {
+      "en": "see you soon",
+      "es": "nos vemos pronto",
+      "say": "sii iu sun",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "going",
+      "options": [
+        "going",
+        "wait",
+        "see"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "wait",
+      "options": [
+        "wait",
+        "see",
+        "going"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Are you going to see your family?",
+      "es": "¿Vas a ver a tu familia?",
+      "say": "ar iu GOU-ing tu sii ior FA-mi-li",
+      "answer": "p1",
+      "keywords": [
+        "going"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What are you going to do?",
+      "es": "¿Qué van a hacer?",
+      "say": "uat ar iu GOU-ing tu du",
+      "answer": "p2",
+      "keywords": [
+        "going"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Are you happy?",
+      "es": "¿Estás feliz?",
+      "say": "ar iu JA-pi",
+      "answer": "p3",
+      "keywords": [
+        "wait"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-10",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-9",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "family-8",
+      "phrase": "p1"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "family-6",
+  "topic": "family",
+  "lesson": 6,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Mi familia en un minuto",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 1 a 5 y a presentar a tu familia en un minuto.",
+  "review": [
+    {
+      "lesson": "family-1",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-1",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "family-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-5",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-4",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-2",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-1",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-3",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-4",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-2",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "family-3",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-5",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "lesson": "family-1",
+      "question": "q1"
+    },
+    {
+      "lesson": "family-1",
+      "question": "q2"
+    },
+    {
+      "lesson": "family-5",
+      "question": "q1"
+    },
+    {
+      "lesson": "family-4",
+      "question": "q3"
+    },
+    {
+      "lesson": "family-3",
+      "question": "q1"
+    }
+  ]
+}

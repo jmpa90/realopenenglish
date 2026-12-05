@@ -1,0 +1,336 @@
+{
+  "format": 2,
+  "id": "family-7",
+  "topic": "family",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuántos somos y dónde estamos",
+  "goal_es": "Vas a poder decir cuántas personas hay en tu familia, dónde está y cuándo estás con ella. Y preguntar cuántos son en otra familia y cuándo es un cumpleaños.",
+  "slots": [
+    {
+      "id": "famsize",
+      "type": "choice",
+      "ask_es": "¿Cuántas personas hay en tu familia?",
+      "options": [
+        {
+          "en": "two",
+          "es": "dos",
+          "say": "tu"
+        },
+        {
+          "en": "three",
+          "es": "tres",
+          "say": "zrii"
+        },
+        {
+          "en": "four",
+          "es": "cuatro",
+          "say": "for"
+        },
+        {
+          "en": "five",
+          "es": "cinco",
+          "say": "faiv"
+        },
+        {
+          "en": "six",
+          "es": "seis",
+          "say": "siks"
+        },
+        {
+          "en": "eight",
+          "es": "ocho",
+          "say": "eit"
+        },
+        {
+          "en": "ten",
+          "es": "diez",
+          "say": "ten"
+        },
+        {
+          "en": "many",
+          "es": "muchas",
+          "say": "ME-ni"
+        }
+      ]
+    },
+    {
+      "id": "famwhere",
+      "type": "choice",
+      "ask_es": "¿Dónde está tu familia?",
+      "options": [
+        {
+          "en": "near my house",
+          "es": "cerca de mi casa",
+          "say": "nir mai jaus"
+        },
+        {
+          "en": "in my city",
+          "es": "en mi ciudad",
+          "say": "in mai SI-ti"
+        },
+        {
+          "en": "in another city",
+          "es": "en otra ciudad",
+          "say": "in a-NA-der SI-ti"
+        },
+        {
+          "en": "in the south",
+          "es": "en el sur",
+          "say": "in de sauz"
+        },
+        {
+          "en": "in the north",
+          "es": "en el norte",
+          "say": "in de norz"
+        },
+        {
+          "en": "in another country",
+          "es": "en otro país",
+          "say": "in a-NA-der KAN-tri"
+        },
+        {
+          "en": "in many places",
+          "es": "en muchas partes",
+          "say": "in ME-ni PLEI-sis"
+        }
+      ]
+    },
+    {
+      "id": "famdays",
+      "type": "choice",
+      "ask_es": "¿Cuándo estás con tu familia?",
+      "options": [
+        {
+          "en": "every day",
+          "es": "todos los días",
+          "say": "EV-ri dei"
+        },
+        {
+          "en": "on Sundays",
+          "es": "los domingos",
+          "say": "on SAN-deis"
+        },
+        {
+          "en": "on weekends",
+          "es": "los fines de semana",
+          "say": "on UIIK-ends"
+        },
+        {
+          "en": "on birthdays",
+          "es": "en los cumpleaños",
+          "say": "on BERZ-deis"
+        },
+        {
+          "en": "on holidays",
+          "es": "en las fiestas",
+          "say": "on JA-li-deis"
+        },
+        {
+          "en": "on vacation",
+          "es": "en las vacaciones",
+          "say": "on vei-KEI-shon"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "There are {famsize} people in my family.",
+      "es": "Hay {famsize} personas en mi familia.",
+      "say": "der ar {famsize} PII-pol in mai FA-mi-li"
+    },
+    {
+      "id": "p2",
+      "en": "My family is {famwhere}.",
+      "es": "Mi familia está {famwhere}.",
+      "say": "mai FA-mi-li is {famwhere}"
+    },
+    {
+      "id": "p3",
+      "en": "I'm with my family {famdays}.",
+      "es": "Estoy con mi familia {famdays}.",
+      "say": "aim uiz mai FA-mi-li {famdays}"
+    },
+    {
+      "id": "p4",
+      "en": "How many people are in your family?",
+      "es": "¿Cuántas personas hay en tu familia?",
+      "say": "jau ME-ni PII-pol ar in ior FA-mi-li"
+    },
+    {
+      "id": "p5",
+      "en": "When is your birthday?",
+      "es": "¿Cuándo es tu cumpleaños?",
+      "say": "uen is ior BERZ-dei"
+    }
+  ],
+  "words": [
+    {
+      "en": "There are",
+      "es": "hay (varias personas o cosas)",
+      "say": "der ar",
+      "note_es": "Para una sola se dice There's."
+    },
+    {
+      "en": "people",
+      "es": "personas, gente",
+      "say": "PII-pol"
+    },
+    {
+      "en": "in",
+      "es": "en",
+      "say": "in"
+    },
+    {
+      "en": "How many",
+      "es": "cuántos, cuántas",
+      "say": "jau ME-ni"
+    },
+    {
+      "en": "When",
+      "es": "cuándo",
+      "say": "uen"
+    },
+    {
+      "en": "birthday",
+      "es": "cumpleaños",
+      "say": "BERZ-dei"
+    }
+  ],
+  "tip": {
+    "id": "there-are",
+    "title_es": "There are es «hay»",
+    "scene_es": "Cuentas cuántos son en tu familia.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "There are"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "Hay",
+          "en": "There are"
+        },
+        {
+          "es": "{famsize} personas",
+          "en": "{famsize} people"
+        },
+        {
+          "es": "en mi familia",
+          "en": "in my family."
+        }
+      ]
+    },
+    "text_es": "«Hay» son dos palabras en inglés: «There are». Después va cuántos.",
+    "why_es": "Para decir que hay varias personas o cosas, en inglés se usa There are: «There are five people in my family». Si es una sola, se dice There's. En español «hay» sirve para las dos."
+  },
+  "hunt": [
+    {
+      "en": "people",
+      "es": "personas, gente",
+      "say": "PII-pol"
+    },
+    {
+      "en": "How many",
+      "es": "cuántos, cuántas",
+      "say": "jau ME-ni"
+    },
+    {
+      "en": "happy birthday",
+      "es": "feliz cumpleaños",
+      "say": "JA-pi BERZ-dei",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "many",
+      "options": [
+        "many",
+        "birthday",
+        "when"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "people",
+      "options": [
+        "people",
+        "birthday",
+        "when"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How many people are in your family?",
+      "es": "¿Cuántas personas hay en tu familia?",
+      "say": "jau ME-ni PII-pol ar in ior FA-mi-li",
+      "answer": "p1",
+      "keywords": [
+        "people"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Where is your family?",
+      "es": "¿Dónde está tu familia?",
+      "say": "uer is ior FA-mi-li",
+      "answer": "p2",
+      "keywords": [
+        "family"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When are you with your family?",
+      "es": "¿Cuándo estás con tu familia?",
+      "say": "uen ar iu uiz ior FA-mi-li",
+      "answer": "p3",
+      "keywords": [
+        "with",
+        "family"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-4",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-1",
+      "phrase": "p1"
+    }
+  ]
+}

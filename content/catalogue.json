@@ -87,7 +87,7 @@
       "broad": ["pintar", "pintura*", "dibuj*", "arte", "acuarela*", "ceramica", "greda", "madera*", "muebles", "origami", "bisuteria", "joyeria"]
     },
     {
-      "id": "family", "kind": "life", "name_es": "Familia", "emoji": "👪", "sessions": 3,
+      "id": "family", "kind": "life", "name_es": "Familia", "emoji": "👪", "sessions": 12,
       "search_en": ["family vlog", "family dinner"],
       "keywords": ["familia*", "hijo", "hijos", "hija", "hijas", "niet*", "espos*", "marido", "pareja", "polol*", "mama", "papa", "mis papas", "padres", "madre", "padre", "herman*", "abuel*", "guagua*", "bebe*", "sobrin*", "mis ninos", "mis ninas", "crianza", "embaraz*", "suegr*", "casad*"]
     },

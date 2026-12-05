@@ -1,0 +1,297 @@
+{
+  "format": 2,
+  "id": "family-8",
+  "topic": "family",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La última vez que nos vimos",
+  "goal_es": "Vas a poder contar cuándo estuviste con tu familia la última vez, cómo estuvo y cómo estabas tú. Y preguntarle a otra persona por su fin de semana.",
+  "slots": [
+    {
+      "id": "lastfam",
+      "type": "choice",
+      "ask_es": "¿Cuándo estuviste con tu familia la última vez?",
+      "options": [
+        {
+          "en": "today",
+          "es": "hoy",
+          "say": "tu-DEI"
+        },
+        {
+          "en": "yesterday",
+          "es": "ayer",
+          "say": "IES-ter-dei"
+        },
+        {
+          "en": "last week",
+          "es": "la semana pasada",
+          "say": "last uiik"
+        },
+        {
+          "en": "last weekend",
+          "es": "el fin de semana pasado",
+          "say": "last UIIK-end"
+        },
+        {
+          "en": "last month",
+          "es": "el mes pasado",
+          "say": "last manz"
+        },
+        {
+          "en": "last year",
+          "es": "el año pasado",
+          "say": "last yir"
+        }
+      ]
+    },
+    {
+      "id": "howwas",
+      "type": "choice",
+      "ask_es": "¿Cómo estuvo?",
+      "options": [
+        {
+          "en": "fun",
+          "es": "divertido",
+          "say": "fan"
+        },
+        {
+          "en": "nice",
+          "es": "agradable",
+          "say": "nais"
+        },
+        {
+          "en": "great",
+          "es": "genial",
+          "say": "greit"
+        },
+        {
+          "en": "loud",
+          "es": "ruidoso",
+          "say": "laud"
+        },
+        {
+          "en": "quiet",
+          "es": "tranquilo",
+          "say": "KUAI-et"
+        },
+        {
+          "en": "short",
+          "es": "corto",
+          "say": "short"
+        }
+      ]
+    },
+    {
+      "id": "mefelt",
+      "type": "choice",
+      "ask_es": "¿Cómo estabas tú?",
+      "options": [
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "relaxed",
+          "es": "[relajado/a]",
+          "say": "ri-LAKST"
+        },
+        {
+          "en": "tired",
+          "es": "[cansado/a]",
+          "say": "TAI-erd"
+        },
+        {
+          "en": "excited",
+          "es": "[emocionado/a]",
+          "say": "ik-SAI-tid"
+        },
+        {
+          "en": "nervous",
+          "es": "[nervioso/a]",
+          "say": "NER-vas"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I was with my family {lastfam}.",
+      "es": "Estuve con mi familia {lastfam}.",
+      "say": "ai uas uiz mai FA-mi-li {lastfam}"
+    },
+    {
+      "id": "p2",
+      "en": "It was {howwas}.",
+      "es": "Estuvo {howwas}.",
+      "say": "it uas {howwas}"
+    },
+    {
+      "id": "p3",
+      "en": "I was very {mefelt}.",
+      "es": "Yo estaba muy {mefelt}.",
+      "say": "ai uas VE-ri {mefelt}"
+    },
+    {
+      "id": "p4",
+      "en": "How was your weekend?",
+      "es": "¿Cómo estuvo tu fin de semana?",
+      "say": "jau uas ior UIIK-end"
+    },
+    {
+      "id": "p5",
+      "en": "Were you with your family?",
+      "es": "¿Estuviste con tu familia?",
+      "say": "uer iu uiz ior FA-mi-li"
+    }
+  ],
+  "words": [
+    {
+      "en": "I was",
+      "es": "estuve, estaba; también «fui, era»",
+      "say": "ai uas",
+      "note_es": "Es el pasado de I'm."
+    },
+    {
+      "en": "It was",
+      "es": "estuvo, fue",
+      "say": "it uas",
+      "note_es": "Es el pasado de It's."
+    },
+    {
+      "en": "weekend",
+      "es": "fin de semana",
+      "say": "UIIK-end"
+    },
+    {
+      "en": "Were you",
+      "es": "¿estuviste?, ¿estabas?",
+      "say": "uer iu"
+    }
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Was: lo que ya pasó",
+    "scene_es": "Cuentas la última vez que estuviste con tu familia.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "was"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "was",
+        "is"
+      ]
+    },
+    "text_es": "Para algo que ya pasó se usa «was». Sirve para «estuve» y para «estaba».",
+    "why_es": "I'm es para ahora y I was es para lo que ya pasó: «I was with my family yesterday». Was sirve para «estuve», «estaba», «fui» y «era», así que con una sola palabra cuentas cómo estuvo algo y cómo estabas tú."
+  },
+  "hunt": [
+    {
+      "en": "weekend",
+      "es": "fin de semana",
+      "say": "UIIK-end"
+    },
+    {
+      "en": "It was",
+      "es": "estuvo, fue",
+      "say": "it uas"
+    },
+    {
+      "en": "how was it",
+      "es": "¿cómo estuvo?",
+      "say": "jau uas it",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "very",
+      "options": [
+        "very",
+        "weekend",
+        "with"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "was",
+      "options": [
+        "was",
+        "were",
+        "your"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When were you with your family?",
+      "es": "¿Cuándo estuviste con tu familia?",
+      "say": "uen uer iu uiz ior FA-mi-li",
+      "answer": "p1",
+      "keywords": [
+        "with",
+        "family"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How was it?",
+      "es": "¿Cómo estuvo?",
+      "say": "jau uas it",
+      "answer": "p2",
+      "keywords": [
+        "was"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Were you happy?",
+      "es": "¿Estabas feliz?",
+      "say": "uer iu JA-pi",
+      "answer": "p3",
+      "keywords": [
+        "very"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-7",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "family-4",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-7",
+      "phrase": "p1"
+    }
+  ]
+}
