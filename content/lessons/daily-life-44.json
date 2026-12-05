@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Cómo me siento en la casa",
-  "goal_es": "Vas a poder decir cómo te sientes en la casa, qué te duele un poco y qué vas a hacer por eso, y preguntarle a alguien cómo se siente.",
+  "goal_es": "Vas a poder decir cómo te sientes en la casa, qué te parece tu casa y qué vas a hacer esta noche, y preguntarle a alguien cómo se siente.",
   "slots": [
     {
       "id": "person",
@@ -54,86 +54,76 @@
       ]
     },
     {
-      "id": "hurtnow",
+      "id": "homeis",
       "type": "choice",
-      "ask_es": "¿Te duele algo ahora? Si no, elige «no me duele nada».",
+      "ask_es": "¿Cómo es tu casa para ti?",
       "options": [
         {
-          "en": "nothing hurts",
-          "es": "no me duele nada",
-          "say": "NA-zing jerts"
+          "en": "very quiet",
+          "es": "muy tranquila",
+          "say": "VE-ri KUAI-et"
         },
         {
-          "en": "my back hurts",
-          "es": "me duele la espalda",
-          "say": "mai bak jerts"
+          "en": "small but nice",
+          "es": "chica pero bonita",
+          "say": "smol bat nais"
         },
         {
-          "en": "my head hurts",
-          "es": "me duele la cabeza",
-          "say": "mai jed jerts"
+          "en": "always busy",
+          "es": "siempre llena de gente",
+          "say": "OL-ueis BI-si"
         },
         {
-          "en": "my knee hurts",
-          "es": "me duele la rodilla",
-          "say": "mai nii jerts"
+          "en": "cozy",
+          "es": "acogedora",
+          "say": "KOU-si"
         },
         {
-          "en": "my neck hurts",
-          "es": "me duele el cuello",
-          "say": "mai nek jerts"
+          "en": "a little noisy",
+          "es": "un poco ruidosa",
+          "say": "a LI-tol NOI-si"
         },
         {
-          "en": "my stomach hurts",
-          "es": "me duele el estómago",
-          "say": "mai STA-mak jerts"
-        },
-        {
-          "en": "my leg hurts",
-          "es": "me duele la pierna",
-          "say": "mai leg jerts"
-        },
-        {
-          "en": "my hand hurts",
-          "es": "me duele la mano",
-          "say": "mai jand jerts"
+          "en": "my favorite place",
+          "es": "mi lugar favorito",
+          "say": "mai FEI-vrit pleis"
         }
       ]
     },
     {
-      "id": "sodo",
+      "id": "tonight",
       "type": "choice",
-      "ask_es": "¿Qué vas a hacer hoy para sentirte bien?",
+      "ask_es": "¿Qué vas a hacer esta noche?",
       "options": [
         {
-          "en": "rest",
-          "es": "descansar",
-          "say": "rest"
+          "en": "go to bed",
+          "es": "acostarme temprano",
+          "say": "gou tu bed"
         },
         {
-          "en": "see a doctor",
-          "es": "ir al doctor",
-          "say": "sii a DAK-ter"
+          "en": "watch a movie",
+          "es": "ver una película",
+          "say": "uach a MU-vi"
         },
         {
-          "en": "take a walk",
-          "es": "salir a caminar",
-          "say": "teik a uok"
+          "en": "read a book",
+          "es": "leer un libro",
+          "say": "riid a buk"
         },
         {
-          "en": "drink some tea",
-          "es": "tomar un té",
-          "say": "drink sam tii"
+          "en": "cook something nice",
+          "es": "cocinar algo rico",
+          "say": "kuk SAM-zing nais"
         },
         {
-          "en": "sleep a lot",
-          "es": "dormir harto",
-          "say": "sliip a lat"
+          "en": "take a shower",
+          "es": "darme una ducha",
+          "say": "teik a SHAU-er"
         },
         {
-          "en": "call my family",
-          "es": "llamar a mi familia",
-          "say": "kol mai FA-mi-li"
+          "en": "do nothing",
+          "es": "no hacer nada",
+          "say": "du NA-zing"
         }
       ]
     }
@@ -147,9 +137,9 @@
     },
     {
       "id": "p2",
-      "en": "Today {hurtnow}.",
-      "es": "Hoy {hurtnow}.",
-      "say": "tu-DEI {hurtnow}"
+      "en": "I think my home is {homeis}.",
+      "es": "Creo que mi casa es {homeis}.",
+      "say": "ai zink mai joum is {homeis}"
     },
     {
       "id": "p3",
@@ -164,9 +154,9 @@
     },
     {
       "id": "p4",
-      "en": "So I'm going to {sodo} today.",
-      "es": "Así que hoy voy a {sodo}.",
-      "say": "sou aim GOU-ing tu {sodo} tu-DEI"
+      "en": "So tonight I'm going to {tonight}.",
+      "es": "Así que esta noche voy a {tonight}.",
+      "say": "sou tu-NAIT aim GOU-ing tu {tonight}"
     },
     {
       "id": "p5",
@@ -200,7 +190,7 @@
   "tip": {
     "id": "so",
     "title_es": "Así que: So",
-    "scene_es": "Cuentas qué vas a hacer hoy para sentirte bien.",
+    "scene_es": "Cuentas qué vas a hacer esta noche para sentirte bien.",
     "phrases": [
       "p4"
     ],
@@ -211,7 +201,7 @@
       "kind": "place"
     },
     "text_es": "«Así que» es «So». Va al comienzo, antes de lo que vas a hacer.",
-    "why_es": "Con «So» unes dos ideas: cómo estás y qué haces por eso. «My back hurts. So I'm going to rest today.»"
+    "why_es": "Con «So» unes dos ideas: cómo estás y qué haces por eso. «I feel tired at home. So tonight I'm going to go to bed.»"
   },
   "listen": {
     "title_es": "Dos personas hablan de cómo se sienten",
@@ -224,9 +214,9 @@
       },
       {
         "who": "b",
-        "en": "My head hurts today.",
-        "es": "Hoy me duele la cabeza.",
-        "say": "mai jed jerts tu-DEI"
+        "en": "I feel tired today.",
+        "es": "Hoy me siento cansado.",
+        "say": "ai fiil TAI-erd tu-DEI"
       },
       {
         "who": "a",
@@ -311,12 +301,12 @@
     },
     {
       "id": "q2",
-      "en": "Are you OK?",
-      "es": "¿Estás bien?",
-      "say": "ar iu ou-KEI",
+      "en": "What do you think of your home?",
+      "es": "¿Qué te parece tu casa?",
+      "say": "uat du iu zink ov ior joum",
       "answer": "p2",
       "keywords": [
-        "today"
+        "think"
       ]
     },
     {
