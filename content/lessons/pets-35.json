@@ -21,18 +21,18 @@
   ],
   "words": [
     {"en": "Hi", "es": "hola", "say": "jai"},
-    {"en": "here", "es": "aquí", "say": "jir", "note_es": "I'm here with Luna: vengo con Luna."},
+    {"en": "here", "es": "aquí", "say": "jir", "note_es": "I'm here with… es «vengo con…»."},
     {"en": "look at", "es": "mirar, revisar", "say": "luk at"},
     {"en": "pay by card", "es": "pagar con tarjeta", "say": "pei bai kard"},
     {"en": "help", "es": "ayuda; ayudar", "say": "jelp"}
   ],
   "tip": {"id": "can-you", "title_es": "Para pedir un favor: Can you", "scene_es": "Le pides algo al veterinario.", "phrases": ["p3"], "focus": ["Can you"], "show": {"kind": "place"}, "text_es": "Para pedir un favor: «Can you…?». Al final, «please»."},
   "sound": {"id": "v", "title_es": "La v de vet", "text_es": "En vet, los dientes de arriba tocan el labio de abajo y la v vibra. Con b, se oye bet, «apuesta».", "words": [{"en": "vet", "say": "vet", "mark": "v", "mark_say": "v"}]},
-  "listen": {"title_es": "Dos personas hablan en el veterinario", "gloss": [{"en": "sick", "es": "enfermo, enferma", "say": "sik"}, {"en": "twelve", "es": "doce", "say": "tuelv"}], "lines": [{"who": "a", "en": "Hi. Can I help you?", "es": "Hola. ¿Te puedo ayudar?", "say": "jai kan ai jelp iu"}, {"who": "b", "en": "My pet is sick.", "es": "Mi mascota está enferma.", "say": "mai pet is sik"}, {"who": "a", "en": "How old is your pet?", "es": "¿Cuántos años tiene tu mascota?", "say": "jau ould is ior pet"}, {"who": "b", "en": "About twelve.", "es": "Unos doce.", "say": "a-BAUT tuelv"}], "about_es": ["De un gato enfermo", "De la comida del gato", "De un viaje en auto"]},
+  "listen": {"title_es": "Dos personas hablan en el veterinario", "gloss": [{"en": "sick", "es": "enfermo, enferma", "say": "sik"}, {"en": "twelve", "es": "doce", "say": "tuelv"}], "lines": [{"who": "a", "en": "Hi. Can I help you?", "es": "Hola. ¿Te puedo ayudar?", "say": "jai kan ai jelp iu"}, {"who": "b", "en": "My pet is sick.", "es": "Mi mascota está enferma.", "say": "mai pet is sik"}, {"who": "a", "en": "How old is your pet?", "es": "¿Cuántos años tiene tu mascota?", "say": "jau ould is ior pet"}, {"who": "b", "en": "About twelve.", "es": "Unos doce.", "say": "a-BAUT tuelv"}], "about_es": ["De una mascota enferma", "De la comida de una mascota", "De un viaje en auto"]},
   "hunt": [
     {"en": "vet", "es": "veterinario", "say": "vet"},
     {"en": "card", "es": "tarjeta", "say": "kard"},
-    {"en": "good boy", "es": "¡muy bien!, a un macho", "say": "gud boi", "heard": true}
+    {"en": "it's okay", "es": "tranquilo, ya pasó", "say": "its ou-KEI", "heard": true}
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
@@ -54,9 +54,11 @@
     "loved": {
       "title_es": "En un refugio de animales",
       "goal_es": "Vas a poder decir en un refugio de animales a qué vienes, pedir que te muestren a los animales, preguntar si puedes dejar comida y dar las gracias.",
+      "tip": {"id": "can-you", "title_es": "Para pedir un favor: Can you", "scene_es": "En el refugio, pides que te muestren a los animales.", "phrases": ["p3"], "focus": ["Can you"], "show": {"kind": "place"}, "text_es": "Para pedir un favor: «Can you…?». Al final, «please»."},
+      "listen": {"title_es": "Dos personas hablan en un refugio", "gloss": [{"en": "sure", "es": "claro", "say": "shur"}], "lines": [{"who": "a", "en": "Hi. Can I help you?", "es": "Hola. ¿Te puedo ayudar?", "say": "jai kan ai jelp iu"}, {"who": "b", "en": "I'd like to help here.", "es": "Quisiera ayudar aquí.", "say": "aid laik tu jelp jir"}, {"who": "a", "en": "Can you walk the dogs?", "es": "¿Puedes pasear a los perros?", "say": "kan iu uok de dogs"}, {"who": "b", "en": "Sure. I love dogs.", "es": "Claro. Me encantan los perros.", "say": "shur ai lav dogs"}], "about_es": ["De ayudar en un refugio", "De una visita al veterinario", "De un viaje a la playa"]},
       "slots": [
         {"id": "lwhich", "type": "choice", "ask_es": "En el refugio, ¿qué animales quieres ver?", "options": [{"en": "the kittens", "es": "los gatitos", "say": "de KI-tens"}, {"en": "the dogs", "es": "los perros", "say": "de dogs"}, {"en": "the puppies", "es": "los cachorros", "say": "de PA-pis"}, {"en": "the old cats", "es": "los gatos viejitos", "say": "de ould kats"}]},
-        {"id": "lhelp", "type": "choice", "ask_es": "¿A qué vas a un refugio de animales?", "options": [{"en": "help", "es": "ayudar", "say": "jelp"}, {"en": "play with cats", "es": "jugar con gatos", "say": "plei uiz kats"}, {"en": "walk the dogs", "es": "pasear a los perros", "say": "uok de dogs"}, {"en": "give some love", "es": "dar cariño", "say": "guiv sam lav"}]}
+        {"id": "lhelp", "type": "choice", "ask_es": "Imagina que vas a un refugio de animales. ¿A qué vas?", "options": [{"en": "help", "es": "ayudar", "say": "jelp"}, {"en": "play with cats", "es": "jugar con gatos", "say": "plei uiz kats"}, {"en": "walk the dogs", "es": "pasear a los perros", "say": "uok de dogs"}, {"en": "give some love", "es": "dar cariño", "say": "guiv sam lav"}]}
       ],
       "phrases": [
         {"id": "p1", "en": "Hi, I'd like to see the cats.", "es": "Hola, quisiera ver a los gatos.", "say": "jai aid laik tu sii de kats"},
@@ -76,7 +78,7 @@
       "hunt": [
         {"en": "kittens", "es": "gatitos", "say": "KI-tens"},
         {"en": "food", "es": "comida", "say": "fud"},
-        {"en": "good boy", "es": "¡muy bien!, a un macho", "say": "gud boi", "heard": true}
+        {"en": "adopt me", "es": "adóptame", "say": "a-DAPT mi", "heard": true}
       ],
       "exercises": [
         {"type": "choose_meaning", "phrase": "p1"},

@@ -9,7 +9,7 @@
   "goal_es": "Vas a poder pedirle a alguien que cuide a tu mascota, ofrecer mandar fotos y un regalo, y decir dónde está más feliz.",
   "slots": [
     {"id": "petname", "name_of": "pet", "type": "name", "ask_es": "¿Cómo se llama tu gato o tu mascota?", "placeholder_es": "Escribe su nombre", "max": 18},
-    {"id": "sitday", "type": "choice", "ask_es": "¿Cuándo necesitas que alguien cuide a tu mascota?", "options": [{"en": "on Saturday", "es": "el sábado", "say": "on SA-ter-dei"}, {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"}, {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"}, {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"}]}
+    {"id": "sitday", "type": "choice", "ask_es": "Imagina que sales y alguien cuida a tu mascota. ¿Cuándo?", "options": [{"en": "on Saturday", "es": "el sábado", "say": "on SA-ter-dei"}, {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"}, {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"}, {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"}]}
   ],
   "phrases": [
     {"id": "p1", "en": "Can you feed {petname} {sitday}?", "es": "¿Puedes darle comida a {petname} {sitday}?", "say": "kan iu fiid {petname} {sitday}", "reply": {"en": "Sure, I can.", "es": "Claro, puedo.", "say": "shur ai kan"}},
@@ -27,7 +27,7 @@
     {"en": "a gift", "es": "un regalo", "say": "a guift"}
   ],
   "tip": {"id": "ill-offer", "title_es": "I'll: para ofrecer algo", "scene_es": "Alguien va a cuidar a tu mascota y tú le ofreces algo.", "phrases": ["p4"], "focus": ["I'll"], "show": {"kind": "place"}, "text_es": "«I'll» sirve para ofrecer algo en el momento: «I'll send you photos», «te mando fotos»."},
-  "listen": {"title_es": "Dos personas hacen un plan", "gloss": [{"en": "beach", "es": "playa", "say": "biich"}], "lines": [{"who": "a", "en": "Let's go to the beach on Saturday.", "es": "Vamos a la playa el sábado.", "say": "lets gou tu de biich on SA-ter-dei"}, {"who": "b", "en": "I'd like that. But my pet?", "es": "Me encantaría. ¿Pero mi mascota?", "say": "aid laik dat bat mai pet"}, {"who": "a", "en": "I can feed your pet.", "es": "Yo le puedo dar comida a tu mascota.", "say": "ai kan fiid ior pet"}, {"who": "b", "en": "Really? Thank you so much.", "es": "¿En serio? Muchas gracias.", "say": "RII-li zank iu sou mach"}], "about_es": ["De un paseo y quién cuida la mascota", "De una receta de cocina", "De un partido de fútbol"]},
+  "listen": {"title_es": "Dos personas hacen un plan", "gloss": [{"en": "beach", "es": "playa", "say": "biich"}], "lines": [{"who": "a", "en": "Are you going to the beach on Saturday?", "es": "¿Vas a ir a la playa el sábado?", "say": "ar iu GOU-ing tu de biich on SA-ter-dei"}, {"who": "b", "en": "I want to. But my pet?", "es": "Quiero ir. ¿Pero mi mascota?", "say": "ai uant tu bat mai pet"}, {"who": "a", "en": "I can feed your pet.", "es": "Yo le puedo dar comida a tu mascota.", "say": "ai kan fiid ior pet"}, {"who": "b", "en": "Really? Thank you so much.", "es": "¿En serio? Muchas gracias.", "say": "RII-li zank iu sou mach"}], "about_es": ["De un paseo y quién cuida la mascota", "De una receta de cocina", "De un partido de fútbol"]},
   "hunt": [
     {"en": "I'll", "es": "voy a…, te…", "say": "ail"},
     {"en": "happier", "es": "más feliz", "say": "JA-pi-er"},
@@ -53,6 +53,7 @@
     "loved": {
       "title_es": "Un plan con alguien",
       "goal_es": "Vas a poder invitar a alguien a salir, decir cuándo se juntan, comparar dos lugares y ofrecer mandar fotos.",
+      "tip": {"id": "ill-offer", "title_es": "I'll: para ofrecer algo", "scene_es": "Haces un plan con alguien y le ofreces algo.", "phrases": ["p4"], "focus": ["I'll"], "show": {"kind": "place"}, "text_es": "«I'll» sirve para ofrecer algo en el momento: «I'll send you photos», «te mando fotos»."},
       "slots": [
         {"id": "lplace", "type": "choice", "ask_es": "¿Adónde quieres invitar a alguien?", "options": [{"en": "the park", "es": "al parque", "say": "de park"}, {"en": "the beach", "es": "a la playa", "say": "de biich"}, {"en": "the market", "es": "a la feria", "say": "de MAR-ket"}, {"en": "the zoo", "es": "al zoológico", "say": "de su"}]},
         {"id": "meetday", "type": "choice", "ask_es": "¿Cuándo se juntan?", "options": [{"en": "on Saturday", "es": "el sábado", "say": "on SA-ter-dei"}, {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"}, {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"}, {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"}]}

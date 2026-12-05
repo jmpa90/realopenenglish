@@ -18,7 +18,7 @@
     {"id": "p2", "en": "Then {petname} slept {sleptwhere}.", "es": "Después {petname} durmió {sleptwhere}.", "say": "den {petname} slept {sleptwhere}"},
     {"id": "p3", "en": "After that, {petname} ate {ate}.", "es": "Después de eso, {petname} comió {ate}.", "say": "AF-ter dat {petname} eit {ate}"},
     {"id": "p4", "en": "What did you do last weekend?", "es": "¿Qué hiciste el fin de semana pasado?", "say": "uat did iu du last UIIK-end", "reply": {"en": "I went to the beach.", "es": "Fui a la playa.", "say": "ai uent tu de biich"}},
-    {"id": "p5", "en": "Last week, I was with {petname} a lot.", "es": "La semana pasada estuve harto con {petname}.", "say": "last uiik ai uas uiz {petname} a lat"}
+    {"id": "p5", "en": "Last week, I was with {petname} a lot.", "es": "La semana pasada estuve mucho con {petname}.", "say": "last uiik ai uas uiz {petname} a lat"}
   ],
   "words": [
     {"en": "I gave", "es": "le di", "say": "ai gueiv", "note_es": "Es el pasado de give, «dar»."},
@@ -27,7 +27,7 @@
     {"en": "ate", "es": "comió", "say": "eit"},
     {"en": "Last week", "es": "la semana pasada", "say": "last uiik"}
   ],
-  "tip": {"id": "past-irregular", "title_es": "Give en pasado es gave", "scene_es": "Cuentas qué le diste ayer a tu mascota.", "phrases": ["p1"], "focus": ["gave"], "show": {"kind": "missing", "options": ["gave", "give"]}, "text_es": "Algunas acciones cambian entera en pasado: give es «dar», gave es «di»."},
+  "tip": {"id": "past-irregular", "title_es": "Give en pasado es gave", "scene_es": "Cuentas qué le diste ayer a tu mascota.", "phrases": ["p1"], "focus": ["gave"], "show": {"kind": "missing", "options": ["gave", "give"]}, "text_es": "Algunas acciones cambian enteras en pasado: give es «dar», gave es «di»."},
   "hunt": [
     {"en": "gave", "es": "le di", "say": "gueiv"},
     {"en": "after that", "es": "después de eso", "say": "AF-ter dat"},
@@ -78,7 +78,7 @@
         {"type": "choose_phrase", "phrase": "p4"},
         {"type": "order_words", "phrase": "p5"}
       ],
-      "tip": {"id": "past-irregular", "title_es": "Give en pasado es gave", "scene_es": "Cuentas qué le diste un día a ese animal.", "phrases": ["p1"], "focus": ["gave"], "show": {"kind": "missing", "options": ["gave", "give"]}, "text_es": "Algunas acciones cambian entera en pasado: give es «dar», gave es «di»."},
+      "tip": {"id": "past-irregular", "title_es": "Give en pasado es gave", "scene_es": "Cuentas qué le diste un día a ese animal.", "phrases": ["p1"], "focus": ["gave"], "show": {"kind": "missing", "options": ["gave", "give"]}, "text_es": "Algunas acciones cambian enteras en pasado: give es «dar», gave es «di»."},
       "dialogue": [
         {"id": "q3", "en": "Did you take photos of {petname}?", "es": "¿Le sacaste fotos a {petname}?", "say": "did iu teik FOU-tous ov {petname}", "answer": "p5", "keywords": ["photos"]}
       ]

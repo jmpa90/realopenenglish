@@ -16,7 +16,7 @@
     {"id": "p1", "en": "Let's play, {petname}.", "es": "¡Vamos a jugar, {petname}!", "say": "lets plei {petname}"},
     {"id": "p2", "en": "{petname} is {comp} than me.", "es": "{petname} es más {comp} que yo.", "say": "{petname} is {comp} dan mi"},
     {"id": "p3", "en": "I'll buy {poss} favorite food.", "es": "Le voy a comprar su comida favorita.", "say": "ail bai {poss} FEI-vrit fud"},
-    {"id": "p4", "en": "Do you want to meet {petname}?", "es": "¿Quieres conocer a {petname}?", "say": "du iu uant tu miit {petname}", "reply": {"en": "Sure. I love cats.", "es": "Claro. Me encantan los gatos.", "say": "shur ai lav kats"}},
+    {"id": "p4", "en": "Do you want to meet {petname}?", "es": "¿Quieres conocer a {petname}?", "say": "du iu uant tu miit {petname}", "reply": {"en": "Sure. I love animals.", "es": "Claro. Me encantan los animales.", "say": "shur ai lav A-ni-mals"}},
     {"id": "p5", "en": "I think {cmp}.", "es": "Creo que {cmp}.", "say": "ai zink {cmp}"}
   ],
   "words": [
@@ -41,8 +41,8 @@
     {"type": "order_words", "phrase": "p5"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "Do you play with {petname}?", "es": "¿Juegas con {petname}?", "say": "du iu plei uiz {petname}", "answer": "p1", "keywords": ["play"]},
-    {"id": "q2", "en": "Is {petname} smart?", "es": "¿{petname} es inteligente?", "say": "is {petname} smart", "answer": "p2", "keywords": ["than"]},
+    {"id": "q1", "en": "What do you say to {petname}?", "es": "¿Qué le dices a {petname}?", "say": "uat du iu sei tu {petname}", "answer": "p1", "keywords": ["play"]},
+    {"id": "q2", "en": "Is {petname} like you?", "es": "¿{petname} es como tú?", "say": "is {petname} laik iu", "answer": "p2", "keywords": ["than"]},
     {"id": "q3", "en": "Are cats better than dogs?", "es": "¿Los gatos son mejores que los perros?", "say": "ar kats BE-ter dan dogs", "answer": "p5", "keywords": ["think"]}
   ],
   "review": [
@@ -82,7 +82,7 @@
       ],
       "dialogue": [
         {"id": "q1", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p1", "keywords": ["watch"]},
-        {"id": "q2", "en": "What do you think of cats?", "es": "¿Qué piensas de los gatos?", "say": "uat du iu zink ov kats", "answer": "p2", "keywords": ["think"]},
+        {"id": "q2", "en": "Are cats better than dogs?", "es": "¿Los gatos son mejores que los perros?", "say": "ar kats BE-ter dan dogs", "answer": "p2", "keywords": ["think"]},
         {"id": "q3", "en": "Do you like cat videos?", "es": "¿Te gustan los videos de gatos?", "say": "du iu laik kat VI-di-ous", "answer": "p5", "keywords": ["more"]}
       ]
     }

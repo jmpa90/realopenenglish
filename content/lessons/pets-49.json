@@ -36,7 +36,7 @@
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
     {"type": "order_words", "phrase": "p2"},
-    {"type": "fill_gap", "phrase": "p3", "gap": "better", "options": ["better", "best", "young"]},
+    {"type": "fill_gap", "phrase": "p3", "gap": "better", "options": ["better", "today", "young"]},
     {"type": "choose_phrase", "phrase": "p4"},
     {"type": "order_words", "phrase": "p5"}
   ],

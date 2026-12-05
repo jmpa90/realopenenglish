@@ -10,7 +10,7 @@
   "slots": [
     {"id": "petname", "name_of": "pet", "type": "name", "ask_es": "¿Cómo se llama tu gato o tu mascota?", "placeholder_es": "Escribe su nombre", "max": 18},
     {"id": "doingnow", "type": "choice", "ask_es": "¿Qué está haciendo tu mascota ahora mismo?", "options": [{"en": "sleeping", "es": "durmiendo", "say": "SLII-ping"}, {"en": "eating", "es": "comiendo", "say": "II-ting"}, {"en": "playing", "es": "jugando", "say": "PLEI-ing"}, {"en": "looking at me", "es": "mirándome", "say": "LU-king at mi"}, {"en": "waiting for me", "es": "esperándome", "say": "UEI-ting for mi"}]},
-    {"id": "imdoing", "type": "choice", "ask_es": "¿Qué estás haciendo con tu mascota?", "options": [{"en": "watching TV", "es": "viendo tele", "say": "UA-ching ti-VII"}, {"en": "relaxing", "es": "descansando", "say": "ri-LAK-sing"}, {"en": "reading", "es": "leyendo", "say": "RII-ding"}, {"en": "working", "es": "trabajando", "say": "UER-king"}, {"en": "cooking", "es": "cocinando", "say": "KU-king"}]}
+    {"id": "imdoing", "type": "choice", "ask_es": "¿Qué estás haciendo tú, con tu mascota al lado?", "options": [{"en": "studying English", "es": "estudiando inglés", "say": "STA-di-ing IN-glish"}, {"en": "watching TV", "es": "viendo tele", "say": "UA-ching ti-VII"}, {"en": "relaxing", "es": "descansando", "say": "ri-LAK-sing"}, {"en": "reading", "es": "leyendo", "say": "RII-ding"}, {"en": "working", "es": "trabajando", "say": "UER-king"}, {"en": "cooking", "es": "cocinando", "say": "KU-king"}]}
   ],
   "phrases": [
     {"id": "p1", "en": "Right now, {petname} is {doingnow}.", "es": "Ahora mismo, {petname} está {doingnow}.", "say": "rait nau {petname} is {doingnow}"},
@@ -26,7 +26,7 @@
     {"en": "feeding", "es": "dándole comida", "say": "FII-ding"},
     {"en": "looking at me", "es": "mirándome", "say": "LU-king at mi"}
   ],
-  "tip": {"id": "ing-now", "title_es": "Lo que pasa ahora: is + -ing", "scene_es": "Cuentas qué está haciendo tu mascota en este momento.", "phrases": ["p1"], "focus": ["is"], "show": {"kind": "missing", "options": ["is", "are"]}, "text_es": "Para lo que pasa ahora: «is» y la acción con -ing. «Luna is sleeping»."},
+  "tip": {"id": "ing-now", "title_es": "Lo que pasa ahora: is + -ing", "scene_es": "Cuentas qué está haciendo tu mascota en este momento.", "phrases": ["p1"], "focus": ["is"], "show": {"kind": "missing", "options": ["is", "are"]}, "text_es": "Para lo que pasa ahora: «is» y la acción con -ing al final."},
   "hunt": [
     {"en": "right now", "es": "ahora mismo", "say": "rait nau"},
     {"en": "doing", "es": "haciendo", "say": "DU-ing"},

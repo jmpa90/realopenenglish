@@ -93,13 +93,12 @@
         {"id": "other", "type": "choice", "ask_es": "¿Qué otros animales te gustan?", "options": [{"en": "cats", "es": "los gatos", "say": "kats"}, {"en": "dogs", "es": "los perros", "say": "dogs"}, {"en": "birds", "es": "los pájaros", "say": "berds"}, {"en": "rabbits", "es": "los conejos", "say": "RA-bits"}, {"en": "horses", "es": "los caballos", "say": "JOR-sis"}, {"en": "all animals", "es": "todos los animales", "say": "ol A-ni-mals"}]}
       ],
       "phrases": [
-        {"id": "p1", "en": "I'm happy because I know {petname}.", "es": "Estoy feliz porque conozco a {petname}.", "say": "aim JA-pi bi-KOS ai nou {petname}"},
+        {"id": "p1", "en": "I'm happy because I love {petname}.", "es": "Estoy feliz porque quiero a {petname}.", "say": "aim JA-pi bi-KOS ai lav {petname}"},
         {"id": "p4", "en": "I really like to talk about {petname}.", "es": "Me gusta mucho hablar de {petname}.", "say": "ai RII-li laik tu tok a-BAUT {petname}"},
         {"id": "p5", "en": "I smile because I think of {petname}.", "es": "Sonrío porque pienso en {petname}.", "say": "ai smail bi-KOS ai zink ov {petname}"}
       ],
       "words": [
         {"en": "because", "es": "porque", "say": "bi-KOS"},
-        {"en": "I know", "es": "conozco; también «sé»", "say": "ai nou"},
         {"en": "really", "es": "de verdad, mucho", "say": "RII-li"},
         {"en": "I like", "es": "me gusta", "say": "ai laik"},
         {"en": "too", "es": "también", "say": "tu"},
@@ -113,7 +112,7 @@
         "focus": ["I"],
         "show": {"kind": "missing", "options": ["I", "nada"]},
         "text_es": "Después de «because» va una frase completa, con su «I».",
-        "why_es": "«Porque» es because. Después va una frase entera, con su I: «because I love animals». En español decimos «porque quiero», sin el «yo»; en inglés el I no se puede sacar. Así se une todo: «I'm happy because I know…»."
+        "why_es": "«Porque» es because. Después va una frase entera, con su I: «because I love animals». En español decimos «porque quiero», sin el «yo»; en inglés el I no se puede sacar. Así se une todo: «I'm happy because I love…»."
       },
       "exercises": [
         {"type": "choose_meaning", "phrase": "p1"},
