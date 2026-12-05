@@ -1,0 +1,349 @@
+{
+  "format": 2,
+  "id": "daily-life-19",
+  "topic": "daily-life",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Cuánto cuesta?",
+  "goal_es": "Vas a poder preguntar cuánto cuesta algo, entender el precio en pesos y contar qué compras todas las semanas.",
+  "slots": [
+    {
+      "id": "buy",
+      "type": "choice",
+      "ask_es": "¿Qué compras casi todas las semanas?",
+      "options": [
+        {
+          "en": "bread",
+          "es": "pan",
+          "say": "bred"
+        },
+        {
+          "en": "fruit",
+          "es": "fruta",
+          "say": "frut"
+        },
+        {
+          "en": "vegetables",
+          "es": "verduras",
+          "say": "VECH-ta-bols"
+        },
+        {
+          "en": "milk",
+          "es": "leche",
+          "say": "milk"
+        },
+        {
+          "en": "eggs",
+          "es": "huevos",
+          "say": "egs"
+        },
+        {
+          "en": "meat",
+          "es": "carne",
+          "say": "miit"
+        },
+        {
+          "en": "chicken",
+          "es": "pollo",
+          "say": "CHI-ken"
+        },
+        {
+          "en": "rice",
+          "es": "arroz",
+          "say": "rais"
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "type": "choice",
+      "ask_es": "¿Cuánto pagas por eso, más o menos?",
+      "options": [
+        {
+          "en": "five hundred",
+          "es": "quinientos",
+          "say": "faiv JAN-dred"
+        },
+        {
+          "en": "one thousand",
+          "es": "mil",
+          "say": "uan ZAU-sand"
+        },
+        {
+          "en": "two thousand",
+          "es": "dos mil",
+          "say": "tu ZAU-sand"
+        },
+        {
+          "en": "three thousand",
+          "es": "tres mil",
+          "say": "zrii ZAU-sand"
+        },
+        {
+          "en": "five thousand",
+          "es": "cinco mil",
+          "say": "faiv ZAU-sand"
+        },
+        {
+          "en": "ten thousand",
+          "es": "diez mil",
+          "say": "ten ZAU-sand"
+        },
+        {
+          "en": "twenty thousand",
+          "es": "veinte mil",
+          "say": "TUEN-ti ZAU-sand"
+        }
+      ]
+    },
+    {
+      "id": "shopday",
+      "type": "choice",
+      "ask_es": "¿Qué día vas de compras?",
+      "options": [
+        {
+          "en": "Mondays",
+          "es": "lunes",
+          "say": "MAN-deis"
+        },
+        {
+          "en": "Tuesdays",
+          "es": "martes",
+          "say": "TUS-deis"
+        },
+        {
+          "en": "Wednesdays",
+          "es": "miércoles",
+          "say": "UENS-deis"
+        },
+        {
+          "en": "Thursdays",
+          "es": "jueves",
+          "say": "ZERS-deis"
+        },
+        {
+          "en": "Fridays",
+          "es": "viernes",
+          "say": "FRAI-deis"
+        },
+        {
+          "en": "Saturdays",
+          "es": "sábados",
+          "say": "SA-ter-deis"
+        },
+        {
+          "en": "Sundays",
+          "es": "domingos",
+          "say": "SAN-deis"
+        },
+        {
+          "en": "weekends",
+          "es": "fines de semana",
+          "say": "UIIK-ends"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "How much is this?",
+      "es": "¿Cuánto cuesta esto?",
+      "say": "jau mach is dis",
+      "reply": {
+        "en": "It's two thousand pesos.",
+        "es": "Son dos mil pesos.",
+        "say": "its tu ZAU-sand PEI-sous"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I buy {buy} every week.",
+      "es": "Compro {buy} todas las semanas.",
+      "say": "ai bai {buy} EV-ri uiik"
+    },
+    {
+      "id": "p3",
+      "en": "It's {price} pesos.",
+      "es": "Son {price} pesos.",
+      "say": "its {price} PEI-sous"
+    },
+    {
+      "id": "p4",
+      "en": "I go shopping on {shopday}.",
+      "es": "Voy de compras los {shopday}.",
+      "say": "ai gou SHA-ping on {shopday}"
+    },
+    {
+      "id": "p5",
+      "en": "That's expensive.",
+      "es": "Qué caro.",
+      "say": "dats ik-SPEN-siv"
+    }
+  ],
+  "words": [
+    {
+      "en": "How much",
+      "es": "cuánto (cuesta)",
+      "say": "jau mach"
+    },
+    {
+      "en": "I buy",
+      "es": "compro",
+      "say": "ai bai"
+    },
+    {
+      "en": "every week",
+      "es": "todas las semanas",
+      "say": "EV-ri uiik"
+    },
+    {
+      "en": "pesos",
+      "es": "pesos",
+      "say": "PEI-sous"
+    },
+    {
+      "en": "go shopping",
+      "es": "ir de compras",
+      "say": "gou SHA-ping"
+    },
+    {
+      "en": "expensive",
+      "es": "caro",
+      "say": "ik-SPEN-siv"
+    }
+  ],
+  "tip": {
+    "id": "how-much",
+    "title_es": "El precio se pregunta con How much",
+    "scene_es": "Estás en una tienda y quieres saber el precio de algo.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "How much"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "cuánto",
+          "en": "How much"
+        },
+        {
+          "es": "cuesta",
+          "en": "is"
+        },
+        {
+          "es": "esto",
+          "en": "this?"
+        }
+      ]
+    },
+    "text_es": "«How much» es «cuánto». Después va «is», no una palabra para «cuesta».",
+    "why_es": "En español decimos «¿Cuánto cuesta?». En inglés se pregunta con «is»: «How much is this?», como si dijeras «¿cuánto es esto?». La respuesta parte con «It's»: «It's two thousand pesos»."
+  },
+  "hunt": [
+    {
+      "en": "How much",
+      "es": "cuánto",
+      "say": "jau mach"
+    },
+    {
+      "en": "expensive",
+      "es": "caro",
+      "say": "ik-SPEN-siv"
+    },
+    {
+      "en": "on sale",
+      "es": "en oferta",
+      "say": "on seil",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "shopping",
+      "options": [
+        "shopping",
+        "pesos",
+        "much"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "much",
+      "options": [
+        "much",
+        "week",
+        "buy"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you buy every week?",
+      "es": "¿Qué compras todas las semanas?",
+      "say": "uat du iu bai EV-ri uiik",
+      "answer": "p2",
+      "keywords": [
+        "buy"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How much is it?",
+      "es": "¿Cuánto cuesta?",
+      "say": "jau mach is it",
+      "answer": "p3",
+      "keywords": [
+        "pesos"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When do you go shopping?",
+      "es": "¿Cuándo vas de compras?",
+      "say": "uen du iu gou SHA-ping",
+      "answer": "p4",
+      "keywords": [
+        "shopping"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-17",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-13",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-15",
+      "phrase": "p2"
+    }
+  ]
+}
