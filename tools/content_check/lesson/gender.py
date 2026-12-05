@@ -12,7 +12,7 @@ def rule_gender(st):
     rep, where, lesson, ctx = st.rep, st.where, st.lesson, st.ctx
     # Both-genders Spanish: "o/a" only where the page resolves it
     agree = lesson.get("agree")
-    person = bool(re.search(r"\{(pron|poss)\}", json.dumps([lesson.get("phrases"), lesson.get("dialogue")])))
+    person = bool(re.search(r"\{(pron|poss|he)\}", json.dumps([lesson.get("phrases"), lesson.get("dialogue")])))
     if agree is not None:
         target = next((s for s in lesson["slots"] if isinstance(s, dict) and s.get("id") == agree), None) \
             if isinstance(lesson["slots"], list) else None
@@ -41,7 +41,7 @@ def rule_gender(st):
         # or question of the lesson, and in the options of a slot such a sentence shows, a bare form would give
         # the learner ("I was ...", "Were you ...?") the gender of someone else.
         names = [s.get("id") for s in lesson["slots"] if isinstance(s, dict) and s.get("type") == "name"]
-        about_person = re.compile(r"\{(?:pron|poss" + "".join("|" + re.escape(str(x)) for x in names) + r")\}")
+        about_person = re.compile(r"\{(?:pron|poss|he" + "".join("|" + re.escape(str(x)) for x in names) + r")\}")
         choice = [s for s in lesson["slots"] if isinstance(s, dict) and s.get("type") == "choice"]
         items = [x for x in lesson["phrases"] if isinstance(x, dict)]
         items += [x for x in lesson.get("dialogue") or [] if isinstance(x, dict)] if isinstance(lesson.get("dialogue"), list) else []

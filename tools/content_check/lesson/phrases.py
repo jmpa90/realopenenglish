@@ -5,12 +5,31 @@ from ..context import worst_values
 from ..english import check_en_text, is_past_verb
 from ..handoff import fill
 from ..limits import (
-    BE_PAST, CORE, MAX_PHRASE_CHARS, MIN_WORDS_IN_PHRASE, OWN_PAST_OPENERS, PHRASES, QUESTION_OPENERS,
-    QUESTION_WORDS, REACTION_OPENERS, RESERVED, SLOT_RE, STATEMENT_OPENERS, SUBJECT_VERBS, TEXT_LIMITS,
-    THIRD_PERSON_FROM, UNIT_FROM, max_words)
+    BE_PAST, CORE, MAX_PHRASE_CHARS, MIN_WORDS_IN_PHRASE, MY_VERBS, OWN_PAST_OPENERS, PAST_LEADS, PERSON_PAST_FROM,
+    PHRASES, QUESTION_OPENERS, QUESTION_WORDS, REACTION_OPENERS, RESERVED, SLOT_RE, STATEMENT_OPENERS,
+    SUBJECT_ADVERBS, SUBJECT_VERBS, TEXT_LIMITS, THIRD_PERSON_FROM, THIRD_S_FROM, UNIT_FROM, max_words)
 from ..registry import lesson_rule
 from ..say import check_say, en_tokens, lower_tokens
 from ..spanish import check_es
+
+
+def subject_verb_ok(st, toks, n):
+    """What follows a slot that opens a statement as its subject: is, can, can't, was; from unit 5, after {he} or the
+    name of a person or pet, a third-person verb (-s, has, doesn't), with an adverb before it if any; from unit 9
+    their past."""
+    person = st.is_person(toks[0][1].lower())
+    rest = [v.lower() for k, v in toks[1:] if k == "word"] if all(k == "word" for k, _ in toks[1:2]) else []
+    if n >= THIRD_S_FROM and person:
+        while rest and rest[0] in SUBJECT_ADVERBS:
+            rest = rest[1:]
+    if not rest:
+        return False
+    verb = rest[0]
+    if verb in SUBJECT_VERBS:
+        return True
+    if n >= THIRD_S_FROM and person and (verb in ("doesn't", "has", "isn't") or (verb.endswith("s") and len(verb) > 2)):
+        return True
+    return n >= PERSON_PAST_FROM and person and (verb in ("didn't", "wasn't") or is_past_verb(verb))
 
 
 @lesson_rule(30)
@@ -62,8 +81,11 @@ def rule_phrases(st):
                       if isinstance(o, dict) and re.match(r"(?:los|las|unos|unas|mis) ", str(o.get("es", "")))]
             if plural:
                 rep.add(w, f"«{p['es']}» with {plural}: «es» needs a singular option (or reword the phrase)")
-        if sum(1 for x in here if x not in RESERVED) > 1 or len(here) > 2:
-            rep.add(w, "at most one slot of the lesson per phrase (plus one reserved slot)")
+        # From unit 5 the person the learner named may stand beside one more slot: "{gkname} lives in {city}."
+        own = [x for x in here if x not in RESERVED and not (n >= THIRD_S_FROM and st.is_person(x))]
+        if len(own) > 1 or len(here) > 2:
+            rep.add(w, "at most one slot of the lesson per phrase (plus one reserved slot"
+                       + (", or the name of the learner's person or pet)" if n >= THIRD_S_FROM else ")"))
         personalised += bool(here)
         toks = en_tokens(p["en"])
         if not toks:
@@ -77,10 +99,12 @@ def rule_phrases(st):
             if first == "do" or (n < THIRD_PERSON_FROM and first != "thing"):
                 rep.add(w, f"{p['en']!r}: a phrase opens with a slot only from session {THIRD_PERSON_FROM} "
                            f"(a person or pet the learner names, {{pron}} or {{poss}})")
-            if first not in ("pron", "poss") and (len(toks) < 2 or toks[1][0] != "word"
-                                                  or toks[1][1].lower() not in SUBJECT_VERBS):
+            if first not in ("pron", "poss") and not subject_verb_ok(st, toks, n):
                 rep.add(w, f"after a name as subject only {sorted(SUBJECT_VERBS)} may follow "
-                           f"(no third-person verbs such as 'likes')")
+                           + ("(no third-person verbs such as 'likes')" if n < THIRD_S_FROM else
+                              "or, after {he} or the name of a person or pet the learner gave, a verb with -s, "
+                              "has or doesn't" + (", or a past verb" if n >= PERSON_PAST_FROM else "")
+                              + " (never the bare verb: 'Mateo plays', not 'Mateo play')"))
         else:
             table = QUESTION_OPENERS if is_question else STATEMENT_OPENERS
             if first in REACTION_OPENERS and not is_question and i < CORE:
@@ -93,16 +117,24 @@ def rule_phrases(st):
             third_person += first == "they're"
             if first == "my" and not is_question:
                 verbs = {"is"} | ({"are"} if n > 1 else set()) | ({"can", "can't"} if n >= THIRD_PERSON_FROM else set()) \
-                    | ({"was", "were"} if n >= 8 else set())
+                    | ({"was", "were"} if n >= 8 else set()) | {v for v, s in MY_VERBS.items() if s <= n}
                 if not verbs & set(words):
                     rep.add(w, f"after 'My ...' the only verbs allowed in session {n} are {sorted(verbs)} "
                                f"(no third-person verbs such as 'likes')")
                 third_person += n >= THIRD_PERSON_FROM
         past = [t for t in words if t in BE_PAST or t == "didn't" or is_past_verb(t)]
         if past and not is_question:
-            if kind0 != "word" or first not in OWN_PAST_OPENERS:
+            # From unit 9 the subject may come after a lead (First, I went. When I was young, I...), and may be the
+            # person or pet the learner named (Mateo came to my house): still never a team, never a result.
+            subj = next((t for t in toks if not (n >= PERSON_PAST_FROM and t[0] == "word" and t[1].lower() in PAST_LEADS)),
+                        toks[0])
+            kind0, first = subj[0], subj[1].lower()
+            if kind0 == "slot" and n >= PERSON_PAST_FROM and st.is_person(first):
+                pass
+            elif kind0 != "word" or first not in OWN_PAST_OPENERS:
                 rep.add(w, f"{p['en']!r}: a past phrase is about the learner and starts with I, It, We or My "
-                           f"(own past, never a result)")
+                           + ("or the person or pet they named " if n >= PERSON_PAST_FROM else "")
+                           + "(own past, never a result)")
             elif first == "my" and any(t not in BE_PAST for t in past):
                 rep.add(w, "after 'My ...' the past is only 'was' or 'were' (how it was, never a result)")
         count = sum(1 if k == "word" else slot_words(v) for k, v in toks)

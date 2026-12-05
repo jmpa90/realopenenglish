@@ -26,7 +26,7 @@ def render_lesson(lesson, ctx, by_id):
     for p in lesson["phrases"]:
         used = SLOT_RE.findall(p["en"])
         own = next((s for s in used if s in slots and slots[s].get("options")), None)
-        people = ["he", "she"] if {"pron", "poss"} & set(used) else ["he"]
+        people = ["he", "she"] if {"pron", "poss", "he"} & set(used) else ["he"]
         rows = ctx.rows if {"thing", "do"} & set(used) else [None]
         for row in rows:
             for person in people:

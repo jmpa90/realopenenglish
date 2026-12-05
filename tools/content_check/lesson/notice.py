@@ -162,7 +162,7 @@ def rule_notice_tip(st):
 
 @lesson_rule(62)
 def rule_notice_sound(st):
-    rep, snd = st.rep, st.lesson["sound"]
+    rep, snd = st.rep, st.lesson.get("sound")
     w = f"{st.where}: sound"
     if not isinstance(snd, dict) or set(snd) - {"why_es"} != SOUND_FIELDS:
         return

@@ -70,7 +70,8 @@ def new_words(n):
 #   name: the learner's name.  pron, poss: "él o ella", asked once per lesson that uses them.
 #   thing, do: the learner's interest, from content/interests.json; only in the generic topic.
 #   doinf: Spanish only, the infinitive of {do} ("Quiero {doinf} más").
-RESERVED = {"name", "pron", "poss", "thing", "do"}
+#   he: "He" or "She" as a bare subject, from unit 5 (docs/course-plan.md 2.1): the person or pet the learner named.
+RESERVED = {"name", "pron", "poss", "thing", "do", "he"}
 # The proper names a learner may type into a slot that goes inside an English sentence (spec 4.2, "Slot").
 NAME_KINDS = {"person", "pet", "team", "place", "title", "brand"}
 ES_ONLY = {"doinf": "do"}
@@ -79,9 +80,22 @@ RESERVED_VALUES = {
              {"id": "she", "en": "she's", "es": "ella", "say": "shiis"}],
     "poss": [{"id": "he", "en": "his", "es": "su", "say": "jis"},
              {"id": "she", "en": "her", "es": "su", "say": "jer"}],
+    "he": [{"id": "he", "en": "he", "es": "él", "say": "ji"},
+           {"id": "she", "en": "she", "es": "ella", "say": "shi"}],
 }
-RESERVED_WORDS = {"he's": "pron", "she's": "pron", "his": "poss", "her": "poss"}  # may be listed in 'words'
+RESERVED_WORDS = {"he's": "pron", "she's": "pron", "his": "poss", "her": "poss", "he": "he", "she": "he"}  # may be listed in 'words'
 THIRD_PERSON_FROM = 5
+# Unit 5 (docs/course-plan.md 2.1, decision 2): third person -s, doesn't, Does...? and {he}, only about a person or
+# pet the learner named. Unit 9: that person's past (Mateo came to my house).
+THIRD_S_FROM = 21
+PERSON_PAST_FROM = 37
+PERSON_KINDS = {"person", "pet"}
+# Words that may stand between a subject and its verb (Mateo usually plays; He never cooks).
+SUBJECT_ADVERBS = {"always", "usually", "sometimes", "never", "often", "really", "also"}
+# From unit 9 a past statement may open with these before its subject (First, I went... When I was young, I...).
+PAST_LEADS = {"first", "then", "after", "that", "yesterday", "last", "week", "night", "year", "month", "weekend",
+              "and", "but", "so", "when", "later", "today"}
+MY_VERBS = {}  # verbs a unit lets follow "My ..." besides is, are, can, was, were: {word: first session} (units/)
 SUBJECT_VERBS = {"is", "can", "can't", "was"}  # the only words allowed right after a person's name as subject
 
 # Grammar by session (section 4.4). A word is allowed from the session given here.
@@ -92,6 +106,20 @@ QUESTION_OPENERS = {"do": 1, "what": 1, "what's": 1, "where": 1, "when": 1, "who
 # A reaction is true as an answer to someone else (Me too. That's nice. Really? That's great.): only p4 or p5, from
 # unit 3 (docs/course-plan.md, 2.1).
 REACTION_OPENERS = {"me", "that's", "really"}
+# From unit 4 every question the learner asks carries the other person's answer ("reply"): the page answers with it
+# in "Pregúntame tú", "Tu repaso" and "Tu minuto", and the tutor may say it (docs/course-plan.md, decision 8).
+REPLY_FROM = 17
+# "Escucha a alguien" (the lesson's "listen", docs/course-plan.md E7): allowed from unit 5, and from unit 8 the
+# second lesson of each strand (the unit's third and fourth session) must carry one.
+LISTEN_FROM = 21
+LISTEN_NEEDED_FROM = 33
+LISTEN_LINES = (3, 5)
+LISTEN_GLOSS = 2
+# From unit 4: at most 12 new words or chunks per strand in a unit (two lessons; 24 a week for the learner), and at
+# least three of a lesson's five phrases are made mostly of words of earlier sessions (docs/course-plan.md 4.3).
+REUSE_FROM = 17
+STRAND_NEW_WORDS = 12
+REUSE_PHRASES = 3
 QUESTIONS_FROM_UNIT_3 = 3  # from unit 3 asking back is the function: up to three questions, also in the core
 HEARD_EARLY = {"did": 9}  # in a dialogue question the learner only hears, allowed one session before
 ALLOWED_FROM = {"don't": 2, "not": 2, "never": 2, "but": 2, "isn't": 2, "aren't": 2,
@@ -135,6 +163,16 @@ TIPS = {
 # From unit 3, each unit's tips are in its file of units/.
 SOUNDS = {"h", "th-d", "th-z", "v", "sh", "j", "r", "w", "er", "long-i", "s-start", "final", "a-ei", "silent-e",
           "o-a", "ed", "ng"}
+# Pronunciation by level (the owner's decision of 5 Dec 2026, docs/course-plan.md, decision 11). Weeks 1 to 4 are for
+# understanding and daring to say things: no "sound" in a lesson. That is an error in unit 4; in units 1 to 3 the
+# field is optional and not judged while their lessons and the lesson generator, written before the decision, still
+# carry one (the page does not show it): once they are clean, SOUND_LEGACY_UNTIL becomes 0. Weeks 5 to 8: a
+# sound is optional and only one of the few that change the meaning or block understanding. Weeks 9 to 12: optional,
+# any of the list, as deliberate work on the learner's own phrases.
+SOUND_FROM_UNIT = 5
+SOUND_LEGACY_UNTIL = 3
+SOUND_ANY_FROM_UNIT = 9
+SOUNDS_MEANING = {"final", "long-i", "sh", "v", "j"}
 EXERCISE_TYPES = {"choose_meaning", "choose_phrase", "order_words", "fill_gap"}
 
 # Spanish that would not read naturally in Chile (peninsular forms, formal usted).
@@ -146,9 +184,9 @@ LESSON_FIELDS = {"format", "id", "topic", "lesson", "kind", "level", "title_es",
                  "words", "tip", "sound", "hunt", "exercises", "dialogue", "review"}
 # agree: the choice slot whose answer decides "o/a" endings (section 4.2).
 # variants: other wordings of this lesson, by the id of an answer to the topic's gate (section 4.6).
-OPTIONAL_FIELDS = {"review", "agree", "variants"}
+OPTIONAL_FIELDS = {"review", "agree", "variants", "sound", "listen"}
 VARIANT_FIELDS = {"title_es", "goal_es", "slots", "phrases", "words", "tip", "sound", "hunt", "exercises", "dialogue",
-                  "review", "agree"}
+                  "review", "agree", "listen"}
 VARIANT_BY_ID = {"phrases", "dialogue"}  # a variant replaces these item by item (by id); any other field whole
 CHECKPOINT_FIELDS = {"format", "id", "topic", "lesson", "kind", "level", "title_es", "goal_es", "review", "dialogue"}
 
@@ -167,6 +205,8 @@ def apply_units():
         STATEMENT_OPENERS.update(u["statement_openers"])
         QUESTION_OPENERS.update(u["question_openers"])
         ALLOWED_FROM.update(u["allowed_from"])
+        NEVER.difference_update(u["allowed_from"])  # a unit that names the session of a banned word opens it there
+        MY_VERBS.update(u["my_verbs"])
         for tip, sessions in u["tips"].items():
             TIPS[tip] = TIPS.get(tip, set()) | set(sessions)
     WRITTEN_UNTIL = max(s for u in UNITS for s in u["sessions"])

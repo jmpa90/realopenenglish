@@ -4,7 +4,9 @@ from . import paths
 from .catalogue import apply_variant, gate_variants
 from .english import proper_noun_positions
 from .lesson import check_lesson
-from .limits import CHECKPOINTS, CORE, SESSIONS, UNIT_FROM, WRITTEN_UNTIL, strand_of, unit_of, unit_sessions
+from .limits import (
+    CHECKPOINTS, CORE, LISTEN_GLOSS, REUSE_FROM, REUSE_PHRASES, SESSIONS, STRAND_NEW_WORDS, UNIT_FROM, WRITTEN_UNTIL,
+    strand_of, unit_of, unit_sessions)
 from .report import VariantReport
 from .say import en_tokens, lower_tokens
 
@@ -29,7 +31,7 @@ def check_topic(rep, topic, lessons, ctx, complete):
     # From unit 3 each strand stands on its own: a learner meets the topic strand in one topic and the life strand
     # in another, so a lesson may count only on the sessions 1 to 12 they walked and on earlier lessons of its own
     # strand. A three-session topic's learners walked sessions 4 to 12 in daily-life (ctx.walked).
-    strand_known, phrases_seen = {"topic": set(), "life": set()}, {}
+    strand_known, phrases_seen, new_in = {"topic": set(), "life": set()}, {}, {}
     for n in sorted(lessons):
         lesson, where = lessons[n]
         strand = strand_of(n)
@@ -95,6 +97,8 @@ def check_topic(rep, topic, lessons, ctx, complete):
                 if same:
                     rep.add(f"{where}: phrases[{i}]", f"{p['en']!r} is already a phrase of {same}: a later unit "
                                                       f"re-uses words, not whole sentences")
+        if strand is not None and n >= REUSE_FROM:
+            check_unit_lesson(rep, where, lesson, n, taught, have, options, gaps, new_in.setdefault((unit_of(n), strand), []))
         for p in lesson["phrases"]:
             phrases_seen.setdefault(str(p.get("en", "")).lower(), lesson["id"])
         for s in lesson["slots"]:
@@ -103,9 +107,12 @@ def check_topic(rep, topic, lessons, ctx, complete):
                 rep.add(where, f"slot {{{s.get('id')}}} differs from the same slot in an earlier lesson of {topic}; "
                                f"a slot keeps one definition so the learner's answer stays valid")
             slot_defs[s.get("id")] = s
-        sid = isinstance(lesson["sound"], dict) and lesson["sound"].get("id")
-        if sid in sounds:
-            rep.add(where, f"sound '{sid}' was already the sound of session {sounds[sid]} of {topic}")
+        sid = isinstance(lesson.get("sound"), dict) and lesson["sound"].get("id")
+        # Once per topic, counted apart in each stretch of the course (limits.py, "Pronunciation by level"): the
+        # lessons of weeks 1 to 4 written before that decision, weeks 5 to 8 with their short list, weeks 9 to 12.
+        sid = sid and (0 if unit_of(n) < 5 else 5 if unit_of(n) < 9 else 9, sid)
+        if sid and sid in sounds:
+            rep.add(where, f"sound '{sid[1]}' was already the sound of session {sounds[sid]} of {topic}")
         sounds[sid] = n
         for i, r in enumerate(lesson.get("review", []) or []):
             w = f"{where}: review[{i}]"
@@ -124,6 +131,35 @@ def check_topic(rep, topic, lessons, ctx, complete):
             if r["phrase"] not in [f"p{k + 1}" for k in range(CORE)]:
                 rep.add(w, f"review names core phrases only (p1 to p{CORE}): a learner at three phrases never "
                            f"learned {r['phrase']!r}")
+
+
+def check_unit_lesson(rep, where, lesson, n, taught, have, options, gaps, new_words):
+    """From unit 4 (docs/course-plan.md 4.3): a lesson stands mostly on words the learner already has, a strand adds
+    few new ones in a unit, and what the learner only hears ("listen") is made of their words. new_words: the new
+    words of the strand's lessons of this unit so far, added to here."""
+    def fixed(text):
+        proper = proper_noun_positions(text)
+        return [v.lower() for j, (k, v) in enumerate(en_tokens(text)) if k == "word" and j not in proper
+                and v.lower() != "i" and not v.isdigit()]
+
+    if not gaps:
+        reused = sum(1 for p in lesson["phrases"]
+                     if (lambda ws: not ws or 2 * sum(t in have for t in ws) >= len(ws))(fixed(str(p.get("en", "")))))
+        if reused < REUSE_PHRASES:
+            rep.add(where, f"only {reused} of the five phrases are made mostly of words of earlier sessions; at least "
+                           f"{REUSE_PHRASES} are needed (a unit re-uses what the learner has; docs/course-plan.md 4.3)")
+    new_words.extend(str(wd.get("en")) for wd in lesson["words"] if isinstance(wd, dict))
+    if len(new_words) > STRAND_NEW_WORDS:
+        rep.add(where, f"unit {unit_of(n)} now teaches {len(new_words)} new words or chunks in the {strand_of(n)} strand; "
+                       f"the limit is {STRAND_NEW_WORDS} for its two lessons (overload; docs/course-plan.md 6)")
+    lis = lesson.get("listen")
+    if isinstance(lis, dict) and isinstance(lis.get("lines"), list):
+        gloss = {t.lower() for g in (lis.get("gloss") or [])[:LISTEN_GLOSS] if isinstance(g, dict) for t in str(g.get("en", "")).split()}
+        for i, x in enumerate(lis["lines"]):
+            new = sorted({t for t in fixed(str(x.get("en", ""))) if t not in taught | have | options | gloss}) if isinstance(x, dict) else []
+            if new:
+                msg = f"{new} are not words the learner has: a line uses taught words, or the word is in 'gloss'"
+                (rep.wait if gaps else rep.add)(f"{where}: listen.lines[{i}]", msg + (f" (sessions {gaps} are not written yet)" if gaps else ""))
 
 
 def check_variants(rep, topic, lessons, ctx):

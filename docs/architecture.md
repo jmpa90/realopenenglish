@@ -49,7 +49,7 @@ algorithms), `context`, `checkpoint`, `generated`, `topic`, `output`, `cli`, and
 - `units/unitNN.py`: one per unit of the course, `registry.unit(...)` for its grammar rows and `@needs` for what
   its sessions must contain. Adding unit N is adding `unitNN.py`; `WRITTEN_UNTIL` follows.
 - `lesson/<family>.py`: one per rule family of a lesson file (`gender`, `slots`, `phrases`, `sessions`, `words`,
-  `tip_sound`, `hunt`, `exercises`, `notice`, `dialogue`, `review`, `generated_topic`, `level`), each a `@lesson_rule(order)`
+  `tip_sound`, `hunt`, `exercises`, `notice`, `dialogue`, `review`, `generated_topic`, `level`, `third_s`, `listen`), each a `@lesson_rule(order)`
   function on the shared `LessonState` (`lesson/state.py`), run in order by `check_lesson`.
 
 **Rules that read vendored data** (most only warn: `Report.warn`, printed as `WARNING`, never a failure) use
@@ -67,7 +67,7 @@ the worker packs the data files with their licences, about 160 kB; without a fil
   unit 4**, unless the author's `content/lexicon/` file records the word under `above_level` with a reason. Words
   not in the list are counted, not judged. `forms.py` maps a regular form to its headword.
 
-Its tests: `tools/test_validate_content.py` and, for the rules that read data, `tools/test_content_data.py`. The lesson generator (`backend/generator/checks.py`) runs it on a
+Its tests: `tools/test_validate_content.py`, `tools/test_units.py` (units 4 to 12, with the two example lessons of `docs/examples/`) and, for the rules that read data, `tools/test_content_data.py`. The lesson generator (`backend/generator/checks.py`) runs it on a
 scratch copy, and `tools/build_worker.py` packs the package and its data into the worker (`PackedWorker` in
 `tools/test_content_data.py` unpacks it and runs both data rules from the copy). A warning about a
 generated topic rides on a repair round its errors caused, never one of its own, and what remains is published

@@ -1,0 +1,308 @@
+{
+  "format": 2,
+  "id": "daily-life-21",
+  "topic": "daily-life",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Te cuento de alguien",
+  "goal_es": "Vas a poder contar dónde vive y qué le gusta a una persona con la que hablas todos los días.",
+  "slots": [
+    {
+      "id": "person",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 20
+    },
+    {
+      "id": "lives",
+      "type": "choice",
+      "ask_es": "¿Dónde vive?",
+      "options": [
+        {
+          "en": "near my home",
+          "es": "cerca de mi casa",
+          "say": "nir mai joum"
+        },
+        {
+          "en": "in my neighborhood",
+          "es": "en mi barrio",
+          "say": "in mai NEI-ber-jud"
+        },
+        {
+          "en": "in my city",
+          "es": "en mi ciudad",
+          "say": "in mai SI-ti"
+        },
+        {
+          "en": "far away",
+          "es": "lejos",
+          "say": "far a-UEI"
+        }
+      ]
+    },
+    {
+      "id": "plike",
+      "type": "choice",
+      "ask_es": "¿Qué le gusta?",
+      "options": [
+        {
+          "en": "music",
+          "es": "la música",
+          "say": "MIU-sik"
+        },
+        {
+          "en": "soccer",
+          "es": "el fútbol",
+          "say": "SA-ker"
+        },
+        {
+          "en": "movies",
+          "es": "las películas",
+          "say": "MU-vis"
+        },
+        {
+          "en": "food",
+          "es": "la comida",
+          "say": "fud"
+        }
+      ]
+    },
+    {
+      "id": "pdis",
+      "type": "choice",
+      "ask_es": "¿Qué no le gusta?",
+      "options": [
+        {
+          "en": "Mondays",
+          "es": "los lunes",
+          "say": "MAN-deis"
+        },
+        {
+          "en": "the cold",
+          "es": "el frío",
+          "say": "de kould"
+        },
+        {
+          "en": "the noise",
+          "es": "el ruido",
+          "say": "de nois"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{person} lives {lives}.",
+      "es": "{person} vive {lives}.",
+      "say": "{person} livs {lives}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} likes {plike}.",
+      "es": "Le gusta {plike}.",
+      "say": "{he} laiks {plike}"
+    },
+    {
+      "id": "p3",
+      "en": "{he} doesn't like {pdis}.",
+      "es": "No le gustan {pdis}.",
+      "say": "{he} DA-sent laik {pdis}"
+    },
+    {
+      "id": "p4",
+      "en": "Do you talk to your family every day?",
+      "es": "¿Hablas con tu familia todos los días?",
+      "say": "du iu tok tu ior FA-mi-li EV-ri dei",
+      "reply": {
+        "en": "Yes, I do.",
+        "es": "Sí.",
+        "say": "ies ai du"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I love to talk to {person}.",
+      "es": "Me encanta hablar con {person}.",
+      "say": "ai lav tu tok tu {person}"
+    }
+  ],
+  "words": [
+    {
+      "en": "He",
+      "es": "él",
+      "say": "ji"
+    },
+    {
+      "en": "lives",
+      "es": "vive",
+      "say": "livs"
+    },
+    {
+      "en": "likes",
+      "es": "le gusta",
+      "say": "laiks"
+    },
+    {
+      "en": "doesn't like",
+      "es": "no le gusta",
+      "say": "DA-sent laik"
+    },
+    {
+      "en": "family",
+      "es": "familia",
+      "say": "FA-mi-li"
+    }
+  ],
+  "tip": {
+    "id": "third-s",
+    "title_es": "Cuando hablas de otra persona, una s",
+    "scene_es": "Cuentas qué le gusta a esa persona.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "likes"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "likes",
+        "like"
+      ]
+    },
+    "text_es": "Yo: «I like». Otra persona: «likes», con s al final."
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La s del final se oye",
+    "text_es": "La s final de likes se pronuncia. Sin ella, parece que hablas de ti.",
+    "words": [
+      {
+        "en": "likes",
+        "say": "laiks",
+        "mark": "s",
+        "mark_say": "s"
+      }
+    ]
+  },
+  "listen": {
+    "title_es": "Dos personas hablan del barrio",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Do you like your neighborhood?",
+        "es": "¿Te gusta tu barrio?",
+        "say": "du iu laik ior NEI-ber-jud"
+      },
+      {
+        "who": "b",
+        "en": "Yes, I do. It's great.",
+        "es": "Sí. Es muy bueno.",
+        "say": "ies ai du its greit"
+      },
+      {
+        "who": "a",
+        "en": "Really? Me too.",
+        "es": "¿En serio? A mí también.",
+        "say": "RII-li mi tu"
+      }
+    ],
+    "about_es": [
+      "De su barrio",
+      "De su trabajo",
+      "De la comida"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "lives",
+      "es": "vive",
+      "say": "livs"
+    },
+    {
+      "en": "likes",
+      "es": "le gusta",
+      "say": "laiks"
+    },
+    {
+      "en": "she loves it",
+      "es": "le encanta",
+      "say": "shi lavs it",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "likes",
+      "options": [
+        "likes",
+        "lives",
+        "talk"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where does {person} live?",
+      "es": "¿Dónde vive {person}?",
+      "say": "uer das {person} liv",
+      "answer": "p1",
+      "keywords": [
+        "lives"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Does {person} like {plike}?",
+      "es": "¿A {person} le gusta {plike}?",
+      "say": "das {person} laik {plike}",
+      "answer": "p2",
+      "keywords": [
+        "likes"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you talk to {person}?",
+      "es": "¿Hablas con {person}?",
+      "say": "du iu tok tu {person}",
+      "answer": "p5",
+      "keywords": [
+        "talk"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-17",
+      "phrase": "p2"
+    }
+  ]
+}

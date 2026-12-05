@@ -1,5 +1,6 @@
 """The tip and the sound of the lesson."""
-from ..limits import SOUNDS, TEXT_LIMITS, TIPS
+from ..limits import (
+    SOUNDS, SOUNDS_MEANING, SOUND_ANY_FROM_UNIT, SOUND_FROM_UNIT, SOUND_LEGACY_UNTIL, TEXT_LIMITS, TIPS, unit_of)
 from ..registry import lesson_rule
 from ..say import check_say
 from ..spanish import check_es
@@ -22,8 +23,20 @@ def rule_tip_sound(st):
         if not isinstance(tip["phrases"], list) or not 1 <= len(tip["phrases"]) <= 2 \
                 or any(p not in phrases for p in tip["phrases"]):
             rep.add(w, "phrases: one or two ids of phrases in this lesson")
-    snd = lesson["sound"]
+    snd = lesson.get("sound")
     w = f"{where}: sound"
+    if snd is None:
+        return
+    # Pronunciation by level (docs/course-plan.md, decision 11): none in weeks 1 to 4, a few sounds that change
+    # the meaning in weeks 5 to 8, deliberate work from week 9.
+    u = unit_of(n)
+    if SOUND_LEGACY_UNTIL < u < SOUND_FROM_UNIT:
+        rep.add(w, (
+            f"weeks 1 to {SOUND_FROM_UNIT - 1} are for understanding and daring to speak: pronunciation is not a goal "
+            f"there, so a lesson of unit {u} has no 'sound' (remove the field; the respelling stays as a quiet aid)"))
+    elif SOUND_FROM_UNIT <= u < SOUND_ANY_FROM_UNIT and isinstance(snd, dict) and snd.get("id") in SOUNDS and snd["id"] not in SOUNDS_MEANING:
+        rep.add(w, f"in weeks {SOUND_FROM_UNIT} to {SOUND_ANY_FROM_UNIT - 1} a sound is optional and only one that "
+                   f"changes the meaning or blocks understanding: {sorted(SOUNDS_MEANING)}; others wait for week 9")
     if not isinstance(snd, dict) or set(snd) - {"why_es"} != {"id", "title_es", "text_es", "words"}:
         rep.add(w, "a sound has exactly id, title_es, text_es and words (and why_es)")
     else:
