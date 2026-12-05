@@ -299,9 +299,9 @@
     },
     {
       "id": "q3",
-      "en": "Do you need anything else?",
-      "es": "¿Necesitas algo más?",
-      "say": "du iu niid E-ni-zing els",
+      "en": "Is that all?",
+      "es": "¿Eso es todo?",
+      "say": "is dat ol",
       "answer": "p5",
       "keywords": [
         "help"
