@@ -1,0 +1,329 @@
+{
+  "format": 2,
+  "id": "health-25",
+  "topic": "health",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Antes de mi turno",
+  "goal_es": "Vas a poder contar a qué hora te levantas, qué haces primero en el trabajo, cómo llegas y qué haces una vez a la semana.",
+  "slots": [
+    {
+      "id": "wake",
+      "type": "choice",
+      "ask_es": "¿A qué hora te levantas los días de trabajo?",
+      "options": [
+        {
+          "en": "five",
+          "es": "las cinco",
+          "say": "faiv"
+        },
+        {
+          "en": "five thirty",
+          "es": "las cinco y media",
+          "say": "faiv ZER-ti"
+        },
+        {
+          "en": "six",
+          "es": "las seis",
+          "say": "siks"
+        },
+        {
+          "en": "six thirty",
+          "es": "las seis y media",
+          "say": "siks ZER-ti"
+        },
+        {
+          "en": "seven",
+          "es": "las siete",
+          "say": "SE-ven"
+        },
+        {
+          "en": "eight",
+          "es": "las ocho",
+          "say": "eit"
+        },
+        {
+          "en": "ten",
+          "es": "las diez",
+          "say": "ten"
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "type": "choice",
+      "ask_es": "¿Qué haces primero al llegar al trabajo?",
+      "options": [
+        {
+          "en": "have coffee",
+          "es": "tomo café",
+          "say": "jav KO-fi"
+        },
+        {
+          "en": "wash my hands",
+          "es": "me lavo las manos",
+          "say": "uash mai jands"
+        },
+        {
+          "en": "change clothes",
+          "es": "me cambio de ropa",
+          "say": "cheinch klous"
+        },
+        {
+          "en": "read the notes",
+          "es": "leo las notas del turno",
+          "say": "riid de nouts"
+        },
+        {
+          "en": "say hello",
+          "es": "saludo",
+          "say": "sei je-LOU"
+        },
+        {
+          "en": "eat something",
+          "es": "como algo",
+          "say": "iit SAM-zing"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "type": "choice",
+      "ask_es": "¿Cómo te vas al trabajo?",
+      "options": [
+        {
+          "en": "by bus",
+          "es": "en micro",
+          "say": "bai bas"
+        },
+        {
+          "en": "by metro",
+          "es": "en metro",
+          "say": "bai ME-trou"
+        },
+        {
+          "en": "by car",
+          "es": "en auto",
+          "say": "bai kar"
+        },
+        {
+          "en": "on foot",
+          "es": "a pie",
+          "say": "on fut"
+        },
+        {
+          "en": "by bike",
+          "es": "en bicicleta",
+          "say": "bai baik"
+        }
+      ]
+    },
+    {
+      "id": "weekly",
+      "type": "choice",
+      "ask_es": "¿Qué haces una vez a la semana?",
+      "options": [
+        {
+          "en": "have a meeting",
+          "es": "tengo reunión",
+          "say": "jav a MII-ting"
+        },
+        {
+          "en": "work at night",
+          "es": "trabajo de noche",
+          "say": "uerk at nait"
+        },
+        {
+          "en": "study",
+          "es": "estudio",
+          "say": "STA-di"
+        },
+        {
+          "en": "work late",
+          "es": "trabajo hasta tarde",
+          "say": "uerk leit"
+        },
+        {
+          "en": "rest all day",
+          "es": "descanso todo el día",
+          "say": "rest ol dei"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I usually get up at {wake}.",
+      "es": "Normalmente me levanto a {wake}.",
+      "say": "ai IU-yu-a-li guet ap at {wake}"
+    },
+    {
+      "id": "p2",
+      "en": "First, I {first}. Then I start work.",
+      "es": "Primero {first}. Después empiezo a trabajar.",
+      "say": "ferst ai {first} den ai start uerk"
+    },
+    {
+      "id": "p3",
+      "en": "I usually go to work {how}.",
+      "es": "Normalmente me voy al trabajo {how}.",
+      "say": "ai IU-yu-a-li gou tu uerk {how}"
+    },
+    {
+      "id": "p4",
+      "en": "How do you get to work?",
+      "es": "¿Cómo te vas al trabajo?",
+      "say": "jau du iu guet tu uerk",
+      "reply": {
+        "en": "By bus. It's near.",
+        "es": "En micro. Queda cerca.",
+        "say": "bai bas its nir"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Once a week, I {weekly}.",
+      "es": "Una vez a la semana {weekly}.",
+      "say": "uans a uiik ai {weekly}"
+    }
+  ],
+  "words": [
+    {
+      "en": "usually",
+      "es": "normalmente",
+      "say": "IU-yu-a-li"
+    },
+    {
+      "en": "get up",
+      "es": "levantarse",
+      "say": "guet ap"
+    },
+    {
+      "en": "First",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "Then",
+      "es": "después, luego",
+      "say": "den"
+    },
+    {
+      "en": "go",
+      "es": "ir",
+      "say": "gou"
+    },
+    {
+      "en": "Once",
+      "es": "una vez",
+      "say": "uans"
+    }
+  ],
+  "tip": {
+    "id": "usually",
+    "title_es": "Usually va antes de la acción",
+    "scene_es": "Cuentas a qué hora te levantas.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "usually"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Usually» va entre «I» y la acción: «I usually get up». Igual que «always» y «sometimes».",
+    "why_es": "Usually es «normalmente». En español puede ir al principio, «Normalmente me levanto…». En inglés va entre I y la acción: «I usually get up at six», «I usually go to work by bus»."
+  },
+  "hunt": [
+    {
+      "en": "usually",
+      "es": "normalmente",
+      "say": "IU-yu-a-li"
+    },
+    {
+      "en": "first",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "on my way",
+      "es": "voy en camino",
+      "say": "on mai uei",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "usually",
+      "options": [
+        "usually",
+        "once",
+        "up"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What time do you get up?",
+      "es": "¿A qué hora te levantas?",
+      "say": "uat taim du iu guet ap",
+      "answer": "p1",
+      "keywords": [
+        "get",
+        "up"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do first?",
+      "es": "¿Qué haces primero?",
+      "say": "uat du iu du ferst",
+      "answer": "p2",
+      "keywords": [
+        "first"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What do you do once a week?",
+      "es": "¿Qué haces una vez a la semana?",
+      "say": "uat du iu du uans a uiik",
+      "answer": "p5",
+      "keywords": [
+        "once"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-17",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "health-7",
+      "phrase": "p2"
+    }
+  ]
+}

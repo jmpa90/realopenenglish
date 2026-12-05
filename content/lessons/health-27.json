@@ -1,0 +1,327 @@
+{
+  "format": 2,
+  "id": "health-27",
+  "topic": "health",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi semana en salud",
+  "goal_es": "Vas a poder contar qué haces en la mañana y después del trabajo, cuándo tomas desayuno, con quién hablas todos los días y preguntar cada cuánto.",
+  "slots": [
+    {
+      "id": "amtask",
+      "type": "choice",
+      "ask_es": "¿Qué haces en la mañana?",
+      "options": [
+        {
+          "en": "see patients",
+          "es": "atiendo pacientes",
+          "say": "sii PEI-shents"
+        },
+        {
+          "en": "have meetings",
+          "es": "tengo reuniones",
+          "say": "jav MII-tings"
+        },
+        {
+          "en": "rest",
+          "es": "descanso",
+          "say": "rest"
+        },
+        {
+          "en": "sleep",
+          "es": "duermo",
+          "say": "sliip"
+        },
+        {
+          "en": "study",
+          "es": "estudio",
+          "say": "STA-di"
+        },
+        {
+          "en": "go to work",
+          "es": "me voy al trabajo",
+          "say": "gou tu uerk"
+        }
+      ]
+    },
+    {
+      "id": "afterw",
+      "type": "choice",
+      "ask_es": "¿Qué haces después del trabajo, normalmente?",
+      "options": [
+        {
+          "en": "rest",
+          "es": "descanso",
+          "say": "rest"
+        },
+        {
+          "en": "go home",
+          "es": "me voy a la casa",
+          "say": "gou joum"
+        },
+        {
+          "en": "sleep",
+          "es": "duermo",
+          "say": "sliip"
+        },
+        {
+          "en": "cook",
+          "es": "cocino",
+          "say": "kuk"
+        },
+        {
+          "en": "see my family",
+          "es": "veo a mi familia",
+          "say": "sii mai FA-mi-li"
+        },
+        {
+          "en": "go out",
+          "es": "salgo",
+          "say": "gou aut"
+        },
+        {
+          "en": "study",
+          "es": "estudio",
+          "say": "STA-di"
+        }
+      ]
+    },
+    {
+      "id": "bfast",
+      "type": "choice",
+      "ask_es": "¿A qué hora o dónde tomas desayuno?",
+      "options": [
+        {
+          "en": "at six",
+          "es": "a las seis",
+          "say": "at siks"
+        },
+        {
+          "en": "at seven",
+          "es": "a las siete",
+          "say": "at SE-ven"
+        },
+        {
+          "en": "at eight",
+          "es": "a las ocho",
+          "say": "at eit"
+        },
+        {
+          "en": "at nine",
+          "es": "a las nueve",
+          "say": "at nain"
+        },
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        },
+        {
+          "en": "after my shift",
+          "es": "después del turno",
+          "say": "AF-ter mai shift"
+        }
+      ]
+    },
+    {
+      "id": "talkd",
+      "type": "choice",
+      "ask_es": "¿Con quién hablas todos los días en el trabajo?",
+      "options": [
+        {
+          "en": "my patients",
+          "es": "con mis pacientes",
+          "say": "mai PEI-shents"
+        },
+        {
+          "en": "my team",
+          "es": "con mi equipo",
+          "say": "mai tiim"
+        },
+        {
+          "en": "my boss",
+          "es": "con mi jefatura",
+          "say": "mai bos"
+        },
+        {
+          "en": "families",
+          "es": "con las familias",
+          "say": "FA-mi-lis"
+        },
+        {
+          "en": "many people",
+          "es": "con mucha gente",
+          "say": "ME-ni PII-pol"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "In the morning, I {amtask}.",
+      "es": "En la mañana {amtask}.",
+      "say": "in de MOR-ning ai {amtask}"
+    },
+    {
+      "id": "p2",
+      "en": "After work, I usually {afterw}.",
+      "es": "Después del trabajo normalmente {afterw}.",
+      "say": "AF-ter uerk ai IU-yu-a-li {afterw}"
+    },
+    {
+      "id": "p3",
+      "en": "I have breakfast {bfast}.",
+      "es": "Tomo desayuno {bfast}.",
+      "say": "ai jav BREK-fast {bfast}"
+    },
+    {
+      "id": "p4",
+      "en": "How often do you work on the weekend?",
+      "es": "¿Cada cuánto trabajas el fin de semana?",
+      "say": "jau O-fen du iu uerk on de UIIK-end",
+      "reply": {
+        "en": "Twice a month.",
+        "es": "Dos veces al mes.",
+        "say": "tuais a manz"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Every day, I talk to {talkd}.",
+      "es": "Todos los días hablo {talkd}.",
+      "say": "EV-ri dei ai tok tu {talkd}"
+    }
+  ],
+  "words": [
+    {
+      "en": "In the morning",
+      "es": "en la mañana",
+      "say": "in de MOR-ning"
+    },
+    {
+      "en": "breakfast",
+      "es": "desayuno",
+      "say": "BREK-fast"
+    },
+    {
+      "en": "How often",
+      "es": "cada cuánto",
+      "say": "jau O-fen"
+    },
+    {
+      "en": "talk",
+      "es": "hablar",
+      "say": "tok"
+    }
+  ],
+  "tip": {
+    "id": "in-the-morning",
+    "title_es": "En la mañana: in the morning",
+    "scene_es": "Cuentas qué haces en la mañana.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "In"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "In",
+        "On"
+      ]
+    },
+    "text_es": "«En la mañana» es «in the morning», con «the». La noche es distinta: «at night».",
+    "why_es": "Las partes del día llevan in the: «in the morning», «in the afternoon». La noche es distinta: «at night». Los días llevan on: «on Monday»."
+  },
+  "hunt": [
+    {
+      "en": "morning",
+      "es": "mañana",
+      "say": "MOR-ning"
+    },
+    {
+      "en": "breakfast",
+      "es": "desayuno",
+      "say": "BREK-fast"
+    },
+    {
+      "en": "every morning",
+      "es": "todas las mañanas",
+      "say": "EV-ri MOR-ning",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "breakfast",
+      "options": [
+        "breakfast",
+        "morning",
+        "talk"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you do in the morning?",
+      "es": "¿Qué haces en la mañana?",
+      "say": "uat du iu du in de MOR-ning",
+      "answer": "p1",
+      "keywords": [
+        "morning"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do after work?",
+      "es": "¿Qué haces después del trabajo?",
+      "say": "uat du iu du AF-ter uerk",
+      "answer": "p2",
+      "keywords": [
+        "after"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who do you talk to every day?",
+      "es": "¿Con quién hablas todos los días?",
+      "say": "ju du iu tok tu EV-ri dei",
+      "answer": "p5",
+      "keywords": [
+        "talk"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-25",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "health-8",
+      "phrase": "p3"
+    }
+  ]
+}
