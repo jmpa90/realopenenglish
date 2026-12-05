@@ -1,0 +1,72 @@
+/* Direction E · Vecinos a plena luz: C (cream, aubergine, Newsreader, people) brightened with B's clarity.
+   Added to c.css: white surfaces, bigger plain text, B's buttons (rounded, with a pressable edge) and tiles in
+   place of the hand-drawn corners and ink outlines, and the aubergine kept for the landing example and the
+   primary action only. */
+:root {
+  --surface: #fff; --field: #fff; --bar: #fff; --page: #fff9f1; --line: #ecdfd0; --r-btn: 1.1rem; --r-card: 1.6rem; --r-field: 1.1rem; --sun-edge: #e2a336;
+}
+body { font-size: 1.1875rem; word-spacing: .06em; }
+.brand em { font-style: normal; font-weight: 600; }
+mark { font-style: normal; font-weight: inherit; }
+.btn { border-color: transparent; }
+.btn.primary { box-shadow: 0 5px 0 var(--primary-2); margin-bottom: 5px; }
+.btn.primary:active, .listen-main:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--primary-2); }
+.btn.secondary, .btn.mini, .btn.quiet, .btn.more { border: 2px solid var(--line-strong); border-radius: 1.1rem; background: var(--surface); box-shadow: 0 3px 0 var(--line-strong); margin-bottom: 3px; }
+.iconbtn { border-color: var(--line-strong); border-radius: 1rem; }
+.play, .listen-main { border-color: transparent; border-radius: 1.1rem; }
+.listen-main { box-shadow: 0 5px 0 var(--sun-edge); margin-bottom: 5px; }
+.listen-main:active { box-shadow: 0 1px 0 var(--sun-edge); }
+.play { box-shadow: 0 3px 0 var(--sun-edge); }
+.words .play, .said .play { box-shadow: 0 3px 0 var(--line-strong); border-color: var(--line-strong); }
+.progress { border: 0; background: var(--soft-2); }
+.progress i { background: var(--primary); border-radius: inherit; }
+.eyebrow { background: var(--sun-soft); color: var(--ink); display: inline-block; padding: .35rem .9rem; border-radius: 1rem; }
+
+/* landing */
+.bubble { border: 0; border-radius: 1.4rem 1.4rem 1.4rem .3rem; }
+.sample .art img { width: 40%; max-width: 10rem; }
+.pills span { border: 0; background: rgba(255, 255, 255, .14); }
+.feats li { border: 2px solid var(--line); background: var(--surface); border-radius: var(--r-card); padding: min(1.25rem, 5vw); }
+.feat-ic { border: 0; border-radius: 1.1rem; }
+.again { border: 0; border-radius: var(--r-card); background: var(--panel); color: var(--on-panel); }
+.again .btn.primary { background: var(--sun); color: var(--ink); box-shadow: 0 5px 0 var(--sun-edge); }
+.again .note { color: var(--on-panel); }
+
+/* lesson: the phrase on a white card, the aubergine in the words */
+.phrase { background: var(--surface); color: var(--ink); border: 2px solid var(--line); }
+.phrase .es, .phrase .hint, .phrase .say .k2 { color: var(--ink-2); }
+.phrase .en { color: var(--primary); }
+.phrase .say { color: var(--say); background: var(--soft); border-radius: 1rem; padding: .6rem .9rem; }
+.step { color: var(--coral-text); }
+.phrase .btn.mini { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.phrase .btn.mini:hover { background: var(--soft); }
+.phrase :focus-visible, .side :focus-visible { outline-color: var(--focus); }
+.words { border: 0; background: var(--sun-soft); border-radius: var(--r-card); padding: min(1.5rem, 5.5vw); --line: #f0cf9e; }
+
+/* home, end, about me */
+.tabs a[aria-current] { border-radius: 1rem; }
+.next, .done .can { border-color: var(--line); }
+.days, .said { background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-card); padding: min(1.25rem, 5vw); }
+.week { border: 0; border-radius: .8rem; padding: .25rem .8rem; }
+.dot { border-radius: .8rem; }
+.cheer-art { border: 0; }
+.me-art { background: var(--sun); }
+.chip, .tag { border-radius: 1rem; }
+.tag { border: 0; }
+.chip[aria-pressed=true], .opt[aria-pressed=true] { background: var(--soft); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+
+@media (min-width: 48em) {
+  .side { background: var(--surface); border-bottom: 2px solid var(--line); }
+  .me-art { width: 6rem; }
+}
+@media (min-width: 64em) {
+  .sample .art img { max-width: 13rem; }
+  /* the app: the panel at the left turns light; only the current section is aubergine */
+  .side { background: var(--soft); color: var(--ink); border: 0; }
+  .tabs a { color: var(--ink-2); }
+  .tabs a[aria-current] { background: var(--panel); color: var(--on-panel); }
+  .side-art img { width: 12rem; }
+  .me-art { display: none; }
+  .words { border: 0; }
+  .phrase .en { font-size: 4.5rem; }
+}

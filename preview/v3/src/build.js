@@ -14,6 +14,8 @@ const ICONS = {
   b: { dir: 'lucide-static/icons', suf: '', map: { today: 'sun', phrases: 'message-circle', progress: 'sprout', me: 'user', listen: 'volume-2', play: 'play', slow: 'hourglass', check: 'check', mic: 'mic', back: 'arrow-left', down: 'chevron-down', next: 'arrow-right', edit: 'pencil', heart: 'heart', pot: 'cooking-pot', ear: 'ear', chat: 'messages-square', leaf: 'sprout' } },
   c: { dir: '@tabler/icons/icons/outline', suf: '', map: { today: 'sun', phrases: 'message-circle', progress: 'plant-2', me: 'user', listen: 'volume', play: 'player-play', slow: 'hourglass-empty', check: 'check', mic: 'microphone', back: 'arrow-left', down: 'chevron-down', next: 'arrow-right', edit: 'pencil', heart: 'heart', pot: 'tools-kitchen-2', ear: 'ear', chat: 'messages', leaf: 'plant-2' } },
 };
+ICONS.d = ICONS.b; ICONS.e = ICONS.c;
+const BASE_OF = { d: 'b', e: 'c' };   // D is B warmed with C's people; E is C brightened with B's clarity
 function icon(d, name) {
   const s = ICONS[d], f = path.join(NM, s.dir, s.map[name] + s.suf + '.svg');
   let svg = read(name === 'check' && d === 'a' ? path.join(NM, '@phosphor-icons/core/assets/bold/check-bold.svg') : f).replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ').trim();
@@ -33,17 +35,20 @@ function pictures() {
   // B: Fluent Emoji Flat (MIT), as files.
   const fe = JSON.parse(read(path.join(NM, '@iconify-json/fluent-emoji-flat/icons.json')));
   for (const k of ['cooking', 'sun', 'waving-hand', 'speech-balloon', 'glowing-star', 'speaking-head', 'bullseye', 'headphone'])
-    write(path.join(OUT, 'b/img/' + k + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${fe.icons[k].body}</svg>`);
+    for (const d of ['b', 'd']) write(path.join(OUT, d + '/img/' + k + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${fe.icons[k].body}</svg>`);
   // C: Open Peeps (CC0 drawings by Pablo Stanley, packaged by opeeps.fun under MIT), composed here.
   const { Effigy } = require(path.join(DEPS, 'peeps/Effigy.js'));
-  const ink = '#2a1740', sets = {
-    rosa: { body: { type: 'PoloSweater', options: { topColor: '#e54d2e', skinColor: '#d9a07a', outlineColor: ink } }, head: { type: 'GrayShort', options: { hairColor: '#ece6ee', skinColor: '#d9a07a', outlineColor: ink } }, face: { type: 'Smile', options: { outlineColor: ink } }, accessory: { type: 'Glasses', options: { outlineColor: ink } } },
-    cafe: { body: { type: 'Coffee', options: { topColor: '#ffc53d', cupColor: '#e54d2e', skinColor: '#b97a56', outlineColor: ink } }, head: { type: 'Bun', options: { hairColor: ink, skinColor: '#b97a56', outlineColor: ink } }, face: { type: 'Calm', options: { outlineColor: ink } } },
-    explica: { body: { type: 'Explaining', options: { topColor: '#ffc53d', skinColor: '#e0b08f', outlineColor: ink } }, head: { type: 'ShortOne', options: { hairColor: ink, skinColor: '#e0b08f', outlineColor: ink } }, face: { type: 'Smile', options: { outlineColor: ink } } },
-    abuelo: { body: { type: 'ButtonShirt', options: { topColor: '#fff8f0', skinColor: '#c98f68', outlineColor: ink } }, head: { type: 'NoHairTwo', options: { hairColor: '#ece6ee', skinColor: '#c98f68', outlineColor: ink } }, face: { type: 'Smile', options: { outlineColor: ink } }, accessory: { type: 'GlassesTwo', options: { outlineColor: ink } } },
-    apunta: { body: { type: 'PointingUp', options: { topColor: '#e54d2e', skinColor: '#d9a07a', outlineColor: ink } }, head: { type: 'MediumBangs', options: { hairColor: ink, skinColor: '#d9a07a', outlineColor: ink } }, face: { type: 'SmileTeeth', options: { outlineColor: ink } } },
-  };
-  for (const [k, v] of Object.entries(sets)) write(path.join(OUT, 'c/img/' + k + '.svg'), Effigy(v).replace(/ width="[^"]*px" height="[^"]*px"/, '').replace(/(\d+\.\d{2})\d+/g, '$1'));
+  const peeps = (ink, c1, c2, light) => ({
+    rosa: { body: { type: 'PoloSweater', options: { topColor: c1, skinColor: '#d9a07a', outlineColor: ink } }, head: { type: 'GrayShort', options: { hairColor: light, skinColor: '#d9a07a', outlineColor: ink } }, face: { type: 'Smile', options: { outlineColor: ink } }, accessory: { type: 'Glasses', options: { outlineColor: ink } } },
+    cafe: { body: { type: 'Coffee', options: { topColor: c2, cupColor: c1, skinColor: '#b97a56', outlineColor: ink } }, head: { type: 'Bun', options: { hairColor: ink, skinColor: '#b97a56', outlineColor: ink } }, face: { type: 'Calm', options: { outlineColor: ink } } },
+    explica: { body: { type: 'Explaining', options: { topColor: c2, skinColor: '#e0b08f', outlineColor: ink } }, head: { type: 'ShortOne', options: { hairColor: ink, skinColor: '#e0b08f', outlineColor: ink } }, face: { type: 'Smile', options: { outlineColor: ink } } },
+    abuelo: { body: { type: 'ButtonShirt', options: { topColor: '#fff8f0', skinColor: '#c98f68', outlineColor: ink } }, head: { type: 'NoHairTwo', options: { hairColor: light, skinColor: '#c98f68', outlineColor: ink } }, face: { type: 'Smile', options: { outlineColor: ink } }, accessory: { type: 'GlassesTwo', options: { outlineColor: ink } } },
+    apunta: { body: { type: 'PointingUp', options: { topColor: c1, skinColor: '#d9a07a', outlineColor: ink } }, head: { type: 'MediumBangs', options: { hairColor: ink, skinColor: '#d9a07a', outlineColor: ink } }, face: { type: 'SmileTeeth', options: { outlineColor: ink } } },
+  });
+  const draw = (d, set, names) => { for (const k of names) write(path.join(OUT, d + '/img/' + k + '.svg'), Effigy(set[k]).replace(/ width="[^"]*px" height="[^"]*px"/, '').replace(/(\d+\.\d)\d+/g, '$1')); };
+  draw('c', peeps('#2a1740', '#e54d2e', '#ffc53d', '#ece6ee'), ['rosa', 'cafe', 'explica', 'abuelo', 'apunta']);
+  draw('d', peeps('#1f2d5c', '#3e63dd', '#ffc53d', '#e8e8ec'), ['rosa', 'cafe', 'explica']);
+  draw('e', peeps('#2a1740', '#e54d2e', '#ffc53d', '#ece6ee'), ['rosa', 'cafe', 'explica', 'apunta']);
 }
 
 // ---- fonts ---------------------------------------------------------------------------------------------------
@@ -51,11 +56,13 @@ const FONT = {
   a: [['Fraunces', 'fraunces.woff2', '500 700', 'normal', FONTS], ['Atkinson Hyperlegible Next', 'atkinson-hyperlegible-next-wght.woff2', '400 700', 'normal', path.join(REPO, 'assets/fonts')]],
   b: [['Bricolage Grotesque', 'bricolage.woff2', '600 800', 'normal', FONTS], ['Lexend', 'lexend.woff2', '400 600', 'normal', FONTS]],
   c: [['Newsreader', 'newsreader.woff2', '500 700', 'normal', FONTS], ['Newsreader', 'newsreader-italic.woff2', '500', 'italic', FONTS], ['Instrument Sans', 'instrument-sans.woff2', '400 700', 'normal', FONTS]],
+  e: [['Newsreader', 'newsreader.woff2', '500 700', 'normal', FONTS], ['Instrument Sans', 'instrument-sans.woff2', '400 700', 'normal', FONTS]],
 };
+FONT.d = FONT.b;
 const fontCss = d => FONT[d].map(([fam, file, w, st]) => `@font-face{font-family:"${fam}";src:url(fonts/${file}) format("woff2");font-weight:${w};font-style:${st};font-display:swap}`).join('\n');
 
 // ---- the screens ---------------------------------------------------------------------------------------------
-const NAMES = { a: 'A · Jardín', b: 'B · Día claro', c: 'C · Vecinos' };
+const NAMES = { a: 'A · Jardín', b: 'B · Día claro', c: 'C · Vecinos', d: 'D · Día claro con vecinos', e: 'E · Vecinos a plena luz' };
 const brand = '<a class="brand" href="index.html" aria-label="Ya Entendí, inicio"><span>Ya</span> <em>entendí</em></a>';
 const foot = '<footer class="foot"><p><a href="#">Privacidad</a> · <a href="#">Términos de uso</a></p><p>Versión de prueba · <a href="../index.html">vista previa de diseño</a></p></footer>';
 function page(d, id, title, body, cls) {
@@ -83,6 +90,8 @@ const ART = {   // the pictures of each direction, by place
   b: { hero: '<span class="tile t1"><img src="img/cooking.svg" alt="" width="96" height="96"></span><span class="tile t2"><img src="img/speech-balloon.svg" alt="" width="64" height="64"></span><span class="tile t3"><img src="img/sun.svg" alt="" width="64" height="64"></span>', done: '<img src="img/glowing-star.svg" alt="" width="120" height="120">', side: '', home: '<img src="img/waving-hand.svg" alt="" width="56" height="56">', how: ['<img src="img/bullseye.svg" alt="" width="48" height="48">', '<img src="img/speaking-head.svg" alt="" width="48" height="48">', '<img src="img/headphone.svg" alt="" width="48" height="48">'] },
   c: { hero: '<img class="p1" src="img/abuelo.svg" alt="" width="300" height="360"><img class="p2" src="img/rosa.svg" alt="" width="300" height="360"><img class="p3" src="img/apunta.svg" alt="" width="300" height="360">', done: '<img src="img/explica.svg" alt="" width="300" height="360">', side: '<img src="img/cafe.svg" alt="" width="300" height="360">', home: '', how: ['', '', ''] },
 };
+ART.d = { ...ART.b, hero: '<span class="tile t1"><img src="img/rosa.svg" alt="" width="300" height="360"></span><span class="tile t2"><img src="img/speech-balloon.svg" alt="" width="64" height="64"></span><span class="tile t3"><img src="img/cooking.svg" alt="" width="64" height="64"></span>', done: '<img src="img/explica.svg" alt="" width="300" height="360">', me: '<img src="img/cafe.svg" alt="" width="300" height="360">' };
+ART.e = { ...ART.c, hero: '<img class="p1" src="img/rosa.svg" alt="" width="300" height="360"><img class="p3" src="img/apunta.svg" alt="" width="300" height="360">', me: '<img src="img/cafe.svg" alt="" width="300" height="360">' };
 const PHRASES = [['Me gusta cocinar.', 'I like to cook.', 'ai laik tu kuk'], ['Mi plato favorito es la pasta.', 'My favorite dish is pasta.', 'mai FEI-vrit dish is PAS-ta'], ['Cocino para mi familia.', 'I cook for my family.', 'ai kuk for mai FA-mi-li']];
 const phraseList = d => `<ul class="phrases">${PHRASES.map(([es, en, say]) => `<li><button class="play" type="button" aria-label="Escuchar: ${en}">${icon(d, 'listen')}</button><div><span class="es">${es}</span><b class="en" lang="en">${en}</b><span class="say">${say}</span></div></li>`).join('')}</ul>`;
 
@@ -200,7 +209,7 @@ function me(d) {
   return page(d, 'me', 'Sobre mí', `<div class="shell">
 <header class="side">${brand}${tabs(d, 'me')}<div class="side-art" aria-hidden="true">${ART[d].side}</div></header>
 <main id="main" class="me">
-<h1>Sobre mí</h1>
+${ART[d].me ? `<header class="me-head"><h1>Sobre mí</h1><span class="me-art" aria-hidden="true">${ART[d].me}</span></header>` : '<h1>Sobre mí</h1>'}
 <div class="cards">
 <section class="card"><h2><label for="nm">Mi nombre</label></h2><div class="field"><input id="nm" type="text" value="Rosa" autocomplete="given-name"><button class="btn secondary" type="button">Guardar</button></div></section>
 <section class="card"><h2>Lo que sé de ti</h2><p class="sub">Tus frases se arman con esto. Puedes cambiarlo cuando quieras.</p>
@@ -232,9 +241,9 @@ ${foot}
 }
 
 pictures();
-for (const d of ['a', 'b', 'c']) {
+for (const d of ['a', 'b', 'c', 'd', 'e']) {
   for (const [fam, file, , , dir] of FONT[d]) fs.mkdirSync(path.join(OUT, d, 'fonts'), { recursive: true }), fs.copyFileSync(path.join(dir, file), path.join(OUT, d, 'fonts', file));
-  write(path.join(OUT, d, 'styles.css'), `/* Built by ../src/build.js from src/base.css and src/${d}.css. */\n${fontCss(d)}\n${read(path.join(__dirname, 'base.css'))}\n${read(path.join(__dirname, d + '.css'))}`);
+  write(path.join(OUT, d, 'styles.css'), `/* Built by ../src/build.js from src/base.css${BASE_OF[d] ? ', src/' + BASE_OF[d] + '.css' : ''} and src/${d}.css. */\n${fontCss(d)}\n${read(path.join(__dirname, 'base.css'))}\n${BASE_OF[d] ? read(path.join(__dirname, BASE_OF[d] + '.css')) + '\n' : ''}${read(path.join(__dirname, d + '.css'))}`);
   write(path.join(OUT, d, 'index.html'), landing(d));
   write(path.join(OUT, d, 'leccion.html'), lesson(d));
   write(path.join(OUT, d, 'inicio.html'), home(d));
