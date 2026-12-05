@@ -1,0 +1,319 @@
+{
+  "format": 2,
+  "id": "cooking-35",
+  "topic": "cooking",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En un café",
+  "goal_es": "Vas a poder pedir algo en un café, pedir la cuenta, preguntar dónde está el baño y decir que estaba rico.",
+  "slots": [
+    {
+      "id": "cafe",
+      "type": "choice",
+      "ask_es": "¿Qué pides en un café?",
+      "options": [
+        {
+          "en": "a coffee",
+          "es": "un café",
+          "say": "a KO-fi"
+        },
+        {
+          "en": "a tea",
+          "es": "un té",
+          "say": "a tii"
+        },
+        {
+          "en": "a juice",
+          "es": "un jugo",
+          "say": "a yus"
+        },
+        {
+          "en": "a sandwich",
+          "es": "un sándwich",
+          "say": "a SAND-uich"
+        },
+        {
+          "en": "an empanada",
+          "es": "una empanada",
+          "say": "an em-pa-NA-da"
+        },
+        {
+          "en": "a kuchen",
+          "es": "un kuchen",
+          "say": "a KU-jen"
+        }
+      ]
+    },
+    {
+      "id": "drink",
+      "type": "choice",
+      "ask_es": "¿Qué tomas con la comida?",
+      "options": [
+        {
+          "en": "water",
+          "es": "agua",
+          "say": "UO-ter"
+        },
+        {
+          "en": "tea",
+          "es": "té",
+          "say": "tii"
+        },
+        {
+          "en": "coffee",
+          "es": "café",
+          "say": "KO-fi"
+        },
+        {
+          "en": "juice",
+          "es": "jugo",
+          "say": "yus"
+        },
+        {
+          "en": "soda",
+          "es": "bebida",
+          "say": "SOU-da"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'd like {cafe}, please.",
+      "es": "Quería {cafe}, por favor.",
+      "say": "aid laik {cafe} pliis"
+    },
+    {
+      "id": "p2",
+      "en": "Can you bring the bill, please?",
+      "es": "¿Me traes la cuenta, por favor?",
+      "say": "kan iu bring de bil pliis",
+      "reply": {
+        "en": "Of course.",
+        "es": "Por supuesto.",
+        "say": "ov kors"
+      }
+    },
+    {
+      "id": "p3",
+      "en": "It was delicious. Thank you.",
+      "es": "Estaba delicioso. Gracias.",
+      "say": "it uas di-LI-shas zank iu"
+    },
+    {
+      "id": "p4",
+      "en": "Excuse me, where is the bathroom?",
+      "es": "Perdón, ¿dónde está el baño?",
+      "say": "ik-SKIUS mi uer is de BAZ-rum",
+      "reply": {
+        "en": "It's on the left.",
+        "es": "Está a la izquierda.",
+        "say": "its on de left"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Just {drink} for me, please.",
+      "es": "Para mí solo {drink}, por favor.",
+      "say": "yast {drink} for mi pliis"
+    }
+  ],
+  "words": [
+    {
+      "en": "bring",
+      "es": "traer",
+      "say": "bring"
+    },
+    {
+      "en": "bill",
+      "es": "cuenta (para pagar)",
+      "say": "bil"
+    },
+    {
+      "en": "bathroom",
+      "es": "baño",
+      "say": "BAZ-rum"
+    },
+    {
+      "en": "Just",
+      "es": "solo",
+      "say": "yast"
+    }
+  ],
+  "tip": {
+    "id": "can-you",
+    "title_es": "Can you: para pedir que alguien haga algo",
+    "scene_es": "Terminaste de comer y quieres pagar.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "Can you"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "me traes",
+          "en": "Can you bring"
+        },
+        {
+          "es": "la cuenta",
+          "en": "the bill,"
+        },
+        {
+          "es": "por favor",
+          "en": "please?"
+        }
+      ]
+    },
+    "text_es": "«¿Me traes…?» se dice «Can you bring…?». Primero «Can you», después la acción.",
+    "why_es": "En español pedimos «¿me traes la cuenta?». En inglés se pregunta si la otra persona puede: «Can you bring the bill?». Can you sirve para pedir casi cualquier cosa: «Can you help me?»."
+  },
+  "listen": {
+    "title_es": "Dos personas en un café",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Excuse me. Can I have a tea, please?",
+        "es": "Perdón. ¿Me das un té, por favor?",
+        "say": "ik-SKIUS mi kan ai jav a tii pliis"
+      },
+      {
+        "who": "b",
+        "en": "Sure. And to eat?",
+        "es": "Claro. ¿Y para comer?",
+        "say": "shur and tu iit"
+      },
+      {
+        "who": "a",
+        "en": "An empanada, please.",
+        "es": "Una empanada, por favor.",
+        "say": "an em-pa-NA-da pliis"
+      },
+      {
+        "who": "b",
+        "en": "Here you are.",
+        "es": "Aquí tienes.",
+        "say": "jir iu ar"
+      },
+      {
+        "who": "a",
+        "en": "Thank you very much.",
+        "es": "Muchas gracias.",
+        "say": "zank iu VE-ri mach"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "Sure",
+        "es": "claro",
+        "say": "shur"
+      },
+      {
+        "en": "Here",
+        "es": "aquí",
+        "say": "jir"
+      }
+    ],
+    "about_es": [
+      "Piden algo para tomar y comer",
+      "Hablan de un viaje",
+      "Hablan del trabajo"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "bill",
+      "es": "cuenta",
+      "say": "bil"
+    },
+    {
+      "en": "bathroom",
+      "es": "baño",
+      "say": "BAZ-rum"
+    },
+    {
+      "en": "here you are",
+      "es": "aquí tienes",
+      "say": "jir iu ar",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "bathroom",
+      "options": [
+        "bathroom",
+        "bill",
+        "bring"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What can I get for you?",
+      "es": "¿Qué te sirvo?",
+      "say": "uat kan ai guet for iu",
+      "answer": "p1",
+      "keywords": [
+        "like"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How was the food?",
+      "es": "¿Cómo estuvo la comida?",
+      "say": "jau uas de fud",
+      "answer": "p3",
+      "keywords": [
+        "delicious"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "And to drink?",
+      "es": "¿Y para tomar?",
+      "say": "and tu drink",
+      "answer": "p5",
+      "keywords": [
+        "just"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-33",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-29",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-31",
+      "phrase": "p1"
+    }
+  ]
+}

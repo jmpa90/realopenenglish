@@ -1,0 +1,275 @@
+{
+  "format": 2,
+  "id": "cooking-33",
+  "topic": "cooking",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En la feria",
+  "goal_es": "Vas a poder pedir un kilo de algo en la feria, preguntar cuánto es, pedir una bolsa y dar las gracias.",
+  "slots": [
+    {
+      "id": "kilo",
+      "type": "choice",
+      "ask_es": "¿Qué compras por kilo en la feria?",
+      "options": [
+        {
+          "en": "tomatoes",
+          "es": "tomates",
+          "say": "to-MEI-tous"
+        },
+        {
+          "en": "potatoes",
+          "es": "papas",
+          "say": "po-TEI-tous"
+        },
+        {
+          "en": "onions",
+          "es": "cebollas",
+          "say": "A-nions"
+        },
+        {
+          "en": "apples",
+          "es": "manzanas",
+          "say": "A-pols"
+        },
+        {
+          "en": "lemons",
+          "es": "limones",
+          "say": "LE-mons"
+        },
+        {
+          "en": "avocados",
+          "es": "paltas",
+          "say": "a-vo-KA-dous"
+        },
+        {
+          "en": "carrots",
+          "es": "zanahorias",
+          "say": "KE-rots"
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "type": "choice",
+      "ask_es": "¿Qué buscas en el supermercado?",
+      "options": [
+        {
+          "en": "the bread",
+          "es": "el pan",
+          "say": "de bred"
+        },
+        {
+          "en": "the milk",
+          "es": "la leche",
+          "say": "de milk"
+        },
+        {
+          "en": "the rice",
+          "es": "el arroz",
+          "say": "de rais"
+        },
+        {
+          "en": "the oil",
+          "es": "el aceite",
+          "say": "de oil"
+        },
+        {
+          "en": "the flour",
+          "es": "la harina",
+          "say": "de FLAU-er"
+        },
+        {
+          "en": "the eggs",
+          "es": "los huevos",
+          "say": "de egs"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'd like a kilo of {kilo}, please.",
+      "es": "Quería un kilo de {kilo}, por favor.",
+      "say": "aid laik a KI-lou ov {kilo} pliis"
+    },
+    {
+      "id": "p2",
+      "en": "How much is it?",
+      "es": "¿Cuánto es?",
+      "say": "jau mach is it",
+      "reply": {
+        "en": "It's three thousand.",
+        "es": "Son tres mil.",
+        "say": "its zrii ZAU-sand"
+      }
+    },
+    {
+      "id": "p3",
+      "en": "Thank you. That's all.",
+      "es": "Gracias. Eso es todo.",
+      "say": "zank iu dats ol"
+    },
+    {
+      "id": "p4",
+      "en": "Can I have a bag, please?",
+      "es": "¿Me das una bolsa, por favor?",
+      "say": "kan ai jav a bag pliis",
+      "reply": {
+        "en": "Here you are.",
+        "es": "Aquí tienes.",
+        "say": "jir iu ar"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Excuse me, I'm looking for {look}.",
+      "es": "Perdón, ando buscando {look}.",
+      "say": "ik-SKIUS mi aim LU-king for {look}"
+    }
+  ],
+  "words": [
+    {
+      "en": "I'd like",
+      "es": "quería, quisiera",
+      "say": "aid laik",
+      "note_es": "Es la forma amable de pedir algo."
+    },
+    {
+      "en": "Thank you",
+      "es": "gracias",
+      "say": "zank iu"
+    },
+    {
+      "en": "That's all",
+      "es": "eso es todo",
+      "say": "dats ol"
+    },
+    {
+      "en": "bag",
+      "es": "bolsa",
+      "say": "bag"
+    },
+    {
+      "en": "Excuse me",
+      "es": "perdón, disculpa",
+      "say": "ik-SKIUS mi"
+    },
+    {
+      "en": "looking for",
+      "es": "buscando",
+      "say": "LU-king for"
+    }
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Para pedir: I'd like",
+    "scene_es": "Estás en la feria y pides tomates.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "I'd like"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'd like",
+        "I like"
+      ]
+    },
+    "text_es": "Para pedir algo: «I'd like». «I like» es «me gusta».",
+    "why_es": "En la feria decimos «quería un kilo de…». En inglés la forma amable de pedir es «I'd like». Sin la d, «I like tomatoes» cuenta que te gustan, no los pide."
+  },
+  "hunt": [
+    {
+      "en": "please",
+      "es": "por favor",
+      "say": "pliis"
+    },
+    {
+      "en": "thank you",
+      "es": "gracias",
+      "say": "zank iu"
+    },
+    {
+      "en": "anything else",
+      "es": "algo más",
+      "say": "E-ni-zing els",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "all",
+      "options": [
+        "all",
+        "bag",
+        "please"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What can I get you?",
+      "es": "¿Qué te doy?",
+      "say": "uat kan ai guet iu",
+      "answer": "p1",
+      "keywords": [
+        "like",
+        "kilo"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Is that all?",
+      "es": "¿Eso es todo?",
+      "say": "is dat ol",
+      "answer": "p3",
+      "keywords": [
+        "all"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What are you looking for?",
+      "es": "¿Qué andas buscando?",
+      "say": "uat ar iu LU-king for",
+      "answer": "p5",
+      "keywords": [
+        "looking"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-17",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-29",
+      "phrase": "p2"
+    }
+  ]
+}
