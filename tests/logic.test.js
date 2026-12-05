@@ -439,7 +439,7 @@ test('the animal is offered at the end of week 1, once more at the end of week 3
 });
 test('a generated topic joins the catalogue, takes the generic topic\'s place, and leaves when withdrawn', () => {
   const gcat = JSON.parse(JSON.stringify(cat)), index = { lessons: { 'my-interest': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'daily-life': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] } };
-  const fx = JSON.parse(fs.readFileSync(path.join(root, 'backend/generator/fixtures/lesson_set.json'), 'utf8')).topic;
+  const fx = JSON.parse(fs.readFileSync(path.join(root, 'backend/generator/example_set.json'), 'utf8')).topic;
   const entry = Object.assign({}, fx, { id: 'gen-vegetable-garden', sessions: 3, path: 'content/generated/gen-vegetable-garden/', lessons: [1, 2, 3], generated: true, row: 'chess' });
   const bad = [{ id: 'formula1', path: 'content/generated/formula1/', lessons: [1], name_es: 'x' }, { id: 'gen-x', path: '../../evil/', lessons: [1], name_es: 'x' },
     { id: 'gen-y', path: 'content/generated/gen-y/', lessons: [], name_es: 'y' }, null, 'gen-z'];
