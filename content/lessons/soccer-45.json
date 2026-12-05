@@ -1,0 +1,277 @@
+{
+  "format": 2,
+  "id": "soccer-45",
+  "topic": "soccer",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Vemos el partido juntos?",
+  "goal_es": "Vas a poder invitar a alguien a ver el partido, proponer dónde, ofrecer llevar algo y decir dónde es mejor verlo.",
+  "slots": [
+    {
+      "id": "meetplace",
+      "type": "choice",
+      "ask_es": "¿Dónde te gustaría ver el próximo partido?",
+      "options": [
+        {
+          "en": "my house",
+          "es": "mi casa",
+          "say": "mai jaus"
+        },
+        {
+          "en": "your house",
+          "es": "tu casa",
+          "say": "ior jaus"
+        },
+        {
+          "en": "a bar",
+          "es": "un bar",
+          "say": "a bar"
+        },
+        {
+          "en": "the stadium",
+          "es": "el estadio",
+          "say": "de STEI-di-am"
+        }
+      ]
+    },
+    {
+      "id": "bring",
+      "type": "choice",
+      "ask_es": "¿Qué llevarías?",
+      "options": [
+        {
+          "en": "the drinks",
+          "es": "las bebidas",
+          "say": "de drinks"
+        },
+        {
+          "en": "something to eat",
+          "es": "algo para comer",
+          "say": "SAM-zing tu iit"
+        },
+        {
+          "en": "the bread",
+          "es": "el pan",
+          "say": "de bred"
+        },
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "chips",
+          "es": "papas fritas",
+          "say": "chips"
+        }
+      ]
+    },
+    {
+      "id": "betterwhere",
+      "type": "choice",
+      "ask_es": "¿Dónde es mejor ver un partido?",
+      "options": [
+        {
+          "en": "at home",
+          "es": "en la casa",
+          "say": "at joum"
+        },
+        {
+          "en": "at the stadium",
+          "es": "en el estadio",
+          "say": "at de STEI-di-am"
+        },
+        {
+          "en": "with friends",
+          "es": "con amigos",
+          "say": "uiz frends"
+        },
+        {
+          "en": "at a bar",
+          "es": "en un bar",
+          "say": "at a bar"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Do you want to watch the game with me?",
+      "es": "¿Quieres ver el partido conmigo?",
+      "say": "du iu uant tu uach de gueim uiz mi",
+      "reply": {
+        "en": "Sure. At eight.",
+        "es": "Claro. A las ocho.",
+        "say": "shur at eit"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "Let's watch it at {meetplace}.",
+      "es": "Veámoslo en {meetplace}.",
+      "say": "lets uach it at {meetplace}"
+    },
+    {
+      "id": "p3",
+      "en": "I'll bring {bring}.",
+      "es": "Yo llevo {bring}.",
+      "say": "ail bring {bring}"
+    },
+    {
+      "id": "p4",
+      "en": "It's better {betterwhere}.",
+      "es": "Es mejor {betterwhere}.",
+      "say": "its BE-ter {betterwhere}"
+    },
+    {
+      "id": "p5",
+      "en": "OK. See you then.",
+      "es": "Ya. Nos vemos.",
+      "say": "ou-KEI sii iu den"
+    }
+  ],
+  "words": [
+    {
+      "en": "Let's",
+      "es": "vamos a…",
+      "say": "lets",
+      "note_es": "Let's watch: veamos. Es para proponer algo juntos."
+    },
+    {
+      "en": "I'll",
+      "es": "yo…",
+      "say": "ail",
+      "note_es": "Para ofrecer algo: I'll bring the bread, yo llevo el pan."
+    },
+    {
+      "en": "bring",
+      "es": "llevar, traer",
+      "say": "bring"
+    },
+    {
+      "en": "better",
+      "es": "mejor",
+      "say": "BE-ter"
+    },
+    {
+      "en": "OK",
+      "es": "ya, bueno",
+      "say": "ou-KEI"
+    }
+  ],
+  "tip": {
+    "id": "lets",
+    "title_es": "Para proponer: Let's",
+    "scene_es": "Invitas a alguien a ver el partido juntos.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "Let's"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "Para proponer algo juntos, la frase empieza con «Let's»: «Let's watch it», veámoslo.",
+    "why_es": "«Let's» es una invitación: tú y la otra persona. «Let's watch it at my house» es «Veámoslo en mi casa». Después de «Let's» va la acción sola, sin «to»."
+  },
+  "hunt": [
+    {
+      "en": "Let's",
+      "es": "vamos a…",
+      "say": "lets"
+    },
+    {
+      "en": "better",
+      "es": "mejor",
+      "say": "BE-ter"
+    },
+    {
+      "en": "let's go",
+      "es": "¡vamos!",
+      "say": "lets gou",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "bring",
+      "options": [
+        "bring",
+        "better",
+        "see"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where do you want to watch it?",
+      "es": "¿Dónde lo quieres ver?",
+      "say": "uer du iu uant tu uach it",
+      "answer": "p2",
+      "keywords": [
+        "let's",
+        "watch"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What can you bring?",
+      "es": "¿Qué puedes llevar?",
+      "say": "uat kan iu bring",
+      "answer": "p3",
+      "keywords": [
+        "bring"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where is it better?",
+      "es": "¿Dónde es mejor?",
+      "say": "uer is it BE-ter",
+      "answer": "p4",
+      "keywords": [
+        "better"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-43",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "soccer-29",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-33",
+      "phrase": "p1"
+    }
+  ]
+}
