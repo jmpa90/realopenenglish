@@ -1,0 +1,140 @@
+# The lesson player, made obvious for two real learners (5 Dec 2026)
+
+The owner's decision of 5 Dec 2026: UX comes first, content work waits. This is the pass over every step of a class
+(`js/player.js`, `js/player-end.js`, `js/app/notice.js`, `js/app/hear.js` and their CSS in `index.html`), judged as
+the two people who actually use the site:
+
+- **Learner A**: a younger woman, iPhone, opens the link from WhatsApp, a little English. Her real feedback:
+  she got stuck on the speak step, could not tell the slow audio from the normal one, and the audio was too quiet.
+- **Learner B**: an older man, iPhone, opens the link from WhatsApp, no English at all.
+
+## How it was measured
+
+Classes 1 and 2 and the week-1 checkpoint ("Yo en un minuto", class 6; classes 3 to 5 played on the way) were played
+on the live site, first as B, then as A, in Playwright's WebKit as an iPhone 13 (390×664 visible, the WhatsApp in-app
+browser's user agent, `es-CL`). The after walks also ran with the site's service worker blocked (in WebKit a
+worker sends requests past Playwright's routes), a canary request that the abort of `/api/interest` must stop before
+anything is typed, and a hard stop if any request there got an answer: none did. B is "Hernán" ("me gusta el fútbol,
+soy del Colo, y mis nietos"; three phrases a class, he ends with «Terminar aquí»); A is "Camila" ("me encantan los
+gatos, tengo una gata que se llama Luna, y cocinar"; she takes the two extra phrases). The walk script photographs
+every step as it arrives and after each tap that changes it, and measures what the learner sees before any scroll:
+the page height in screens, whether the main button is on the screen, the words of instruction (everything that is
+not a phrase, an option or a button), controls under 48 px, text under 16 px, and taps (each "listen" tap counted).
+
+- **Before**: the live site at `cee7a8c` (the player as of `dd69367`), 5 Dec 2026 20:04 UTC.
+- **After**: the live site at `4adba64`, 5 Dec 2026 21:50 UTC (B) and 21:52 UTC (A), with `b14dc97`, `44ac27f` and `7b1d5c8`
+  deployed (CI run 47569930391: all six browser walks and the tests green, deployed 21:48 UTC).
+
+## Learner A's three complaints
+
+- **Stuck on the speak step**: «Ya la dije» was found only after scrolling past four listen buttons, and inside
+  WhatsApp the step said the microphone needed Safari. Now the step's one way on is in the bar on the first
+  screen, with what to do written over it, and nothing listens unless asked.
+- **Could not tell slow from normal**: one long button played both. Now there is one button a speed, a phrase plays
+  by itself slow and then normal, and the button of the speed that plays is the one outlined. The slow files
+  themselves are clearly slower from the audio agent's k2 render on (at least 1.7 times the normal length).
+- **Too quiet**: the loudness is the audio agent's (k3 and k4 are rendered at -16 LUFS; the page plays k2 until it
+  moves). The player asks once, under the buttons, whether it can be heard, and keeps "¿No se oye?" there.
+
+## Results
+
+| Learner | Class | Steps | Taps | of them, listen or reveal taps | Words of instruction | Steps taller than the phone | Screens with the way on off the screen | Controls under 48 px |
+|---|---|---|---|---|---|---|---|---|
+| B (Hernán) | class 1 | 12 | 27 → **25** | 3 → 1 | 305 → **253** | 12 → 3 | 1 → 0 | 5 → 0 |
+| B (Hernán) | class 2 | 18 | 33 → **30** | 5 → 2 | 391 → **347** | 15 → 5 | 3 → 0 | 6 → 0 |
+| B (Hernán) | week 1 review (class 6) | 32 | 58 → **58** | 12 → 12 | 556 → **435** | 7 → 1 | 2 → 0 | 17 → 0 |
+| B (Hernán) | **all six classes of week 1** | 118 | 229 → **214** | 38 → 24 | 2589 → **2152** | 77 → 19 | 14 → 0 | 49 → 0 |
+| A (Camila) | class 1 | 18 | 38 → **33** | 5 → 0 | 446 → **343** | 17 → 5 | 1 → 0 | 8 → 0 |
+| A (Camila) | class 2 | 23 | 51 → **46** | 7 → 2 | 505 → **434** | 20 → 5 | 2 → 0 | 12 → 0 |
+| A (Camila) | week 1 review (class 6) | 32 | 58 → **58** | 12 → 12 | 564 → **443** | 7 → 1 | 2 → 0 | 17 → 0 |
+| A (Camila) | **all six classes of week 1** | 140 | 301 → **275** | 47 → 22 | 3004 → **2503** | 99 → 28 | 15 → 0 | 67 → 0 |
+
+Over the six classes of week 1: taps 229 → 214 for B and 301 → 275 for A (most of the cut is listening: a phrase
+plays by itself, 38 → 24 and 47 → 22 listen taps), words of instruction 17 % fewer for both, the way on off the
+screen 14 → 0 and 15 → 0, controls under 48 px 49 → 0 and 67 → 0.
+
+"Taller than the phone": the steps whose first screen does not hold the whole step. Since the action bar is sticky,
+every step's way on is on the first screen whatever its height; what is left below the fold is secondary (the new
+words of a phrase, the longer reason of «Fíjate»). The checkpoint keeps its 32 screens: twelve phrases recalled and
+twelve heard is the course plan's, not the player's (remaining issues).
+
+## What changed, step by step
+
+Screenshots (iPhone 13, what the learner sees before any scroll) are in `docs/ux-lesson-player/`, `before-*` and
+`after-*` of the same step.
+
+| Step | Before | After | Screenshots |
+|---|---|---|---|
+| **Every step** | The way on was often under the fold: «Continuar» after the last tap of every class (12 of 12 walked), "Todavía no" of «¿Te pasó?» (8 of 8), «Continuar» after choosing an answer (5 of 16), «Me acordé» (4 of 45). The wordmark and the footer links (Temas, Blog…) took room and offered ways out mid-class; a disabled back arrow looked broken | One **action bar** at the bottom of the screen in every step: what to do now (one line), the button that does it, and what the last tap did. Same place, same look, every step. No wordmark or footer during a class; the back arrow is hidden on the first step | [before](ux-lesson-player/before-end.png) · [after](ux-lesson-player/after-end.png) |
+| **Escucha y repite** (the speak step) | 2.0 to 2.9 screens tall. Four listen buttons: a long yellow "Escuchar: lento y después normal" (two lines) and «Lento», «Normal», «Así se lee» half hidden under the sticky «Ya la dije». Nothing said which speed was playing. "Ahora dila tú en voz alta…" sat under the fold, so «Ya la dije» was seen before the instruction; inside WhatsApp: "Para usar el micrófono, abre esta página en Safari… Copiar el enlace", which reads as "you need the microphone" and would lose a guest's progress | Two yellow buttons of the same size, **«Lento» and «Normal»**, on the first screen. A phrase opened from a tap **plays by itself, slow, a pause, then normal**, and the button of the speed that plays is the one outlined: the two speeds are told apart by sight as well as by ear. The bar says "Ahora dila en voz alta, como te salga." over «Ya la dije»; the first time it names the button, and when nothing has played yet (the first phrase of all) it says to tap «Lento». Nothing about a microphone inside WhatsApp; in Safari a small "Probar con el micrófono" link, never in the bar. «Así se lee» and the notes on the "j" and "z" of the blue line wait for week 5 (decision 11) | [before](ux-lesson-player/before-phrase-first.png) · [after](ux-lesson-player/after-phrase-first.png)<br>[before](ux-lesson-player/before-phrase-plays.png) · [after](ux-lesson-player/after-phrase-plays.png) |
+| **The sound check** | A yellow card with three options appeared under the fold after the first listen (1 of 1 off the screen), and came back on every phrase until answered | One line right under the two buttons, asked once: **«¿Se oye bien?» Sí / No**. "No" gives the one tip (volume buttons, silent switch) and keeps "¿No se oye?" under the buttons | [before](ux-lesson-player/before-sound.png) · [after](ux-lesson-player/after-sound.png) |
+| **Conversa** | The question card, then "Tu respuesta" and "Ver mi frase en inglés" under the fold on every question (36 of 36): B saw an English question and «Ya la dije» with nothing to say | The question with its round listen button (it says itself on arriving), "Respóndela con tu frase:" and the Spanish answer, and **«Ver mi frase en inglés»** (a 48 px button, it shows and says the English slowly), all above the bar | [before](ux-lesson-player/before-talk.png) · [after](ux-lesson-player/after-talk.png) |
+| **Practica** (meaning, phrase, gap, order) | "✓ Eso es" and "Esa no es. Prueba con otra." were written under the options, under the sticky «Continuar»; a word of one letter in «Ordena» was 38 px wide | What the tap did is **in the bar**, over «Continuar» (or alone, after a wrong tap); the right option gets a green tick; every word to order is at least 48 px | [before](ux-lesson-player/before-practice.png) · [after](ux-lesson-player/after-practice.png) |
+| **Fíjate** | After the tap, its feedback sat at the bottom edge, half under «Continuar» | The scene line goes once answered; "✓ Eso es." or "Aquí va «an»." is in the bar | [before](ux-lesson-player/before-tip.png) · [after](ux-lesson-player/after-tip.png) |
+| **Cuéntame de ti / Lo que me contaste** | After choosing, «Continuar» was under the list | «Continuar» (and the one line saying why it is off) in the bar; the two answers of the confirmation in the bar | [before](ux-lesson-player/before-slot.png) · [after](ux-lesson-player/after-slot.png) |
+| **¿Te pasó?** | B, who heard nothing, saw a disabled dashed "Sí, la escuché" and had to scroll for "Todavía no" | «Todavía no» and «Sí, la escuché» side by side in the bar; the question in one line | [before](ux-lesson-player/before-hunt.png) · [after](ux-lesson-player/after-hunt.png) |
+| **Recuerda / Inténtalo primero** | «Me acordé» off the screen on long phrases; the full instruction repeated on each of twelve recalls | Both answers in the bar; the phrase card has its listen button; after the first recall only "¿Cómo se dice en inglés?" | [before](ux-lesson-player/before-recall.png) · [after](ux-lesson-player/after-recall.png) |
+| **¿Seguimos con dos frases más?** | Fine, 31 words | The same buttons in the bar; 19 words | — |
+| **Escucha** (the week's review) and **Ahora, todas seguidas** | "Otra vez" and "Más lento" in other words and colours than the phrase step's | The same «Lento» and «Normal» as a phrase; the answer in the bar, then the meaning and «Continuar»; after the first, only "¿La entendiste?" | [before](ux-lesson-player/before-listen.png) · [after](ux-lesson-player/after-listen.png) |
+| **Pregúntame tú**, **Escucha a alguien** (weeks 4 and 5 on; not in the walked classes) | | The same bar and the same two speed buttons | — |
+| **End of a class** | A 160 px drawing pushed «Continuar» under the fold in every class; the spoken class (ChatGPT) was a screen of its own after every class, though B declined it every time | A smaller drawing on a phone; «Continuar» in the bar; "Sí, probemos" of the hidden-Spanish offer is no longer a second main button; after two «Hoy prefiero seguir solo aquí» in a row the spoken class waits on home, under «Más opciones» (one tap less a class from class 3) | [before](ux-lesson-player/before-end.png) · [after](ux-lesson-player/after-end.png) |
+
+## Accessibility for an older reader
+
+- **Text size.** Nothing in a step is under 16 px; instructions are 18 px (`.lead`), the phrase 36 px, the blue line
+  24 px. With large text (149 % as Hernán's phone, 200 % at 320 px) the bar keeps only its buttons when its words
+  would take it over three tenths of the screen: the words go back into the page above it (`js/player.js`,
+  `afterRender`), so a bar never covers the step.
+- **Targets.** Every control of a step is at least 48×48 px (the walk's new section checks it on every screen):
+  "¿No se oye?", "Ver mi frase en inglés", "¿No suena? Ver la frase escrita", "¿Por qué?" and a word of one letter
+  in «Ordena» were 44 or 38 px.
+- **Contrast.** Unchanged palette (every text at least 4.5:1); the sound buttons are both yellow with dark ink.
+- **Focus.** A new step still puts the focus on its heading; after a tap the focus moves to «Continuar» when it
+  appears (in the bar). `scroll-padding-bottom` keeps a control reached by keyboard above the bar.
+- **Reduced motion.** Nothing in the player moves by itself: the button that plays is outlined, and with "reduce
+  motion" the outline stays still (the walk checks it). A fade between steps was tried and dropped: a colour in
+  the middle of a fade is a colour the contrast rules cannot vouch for.
+- **Screen readers.** What a tap did ("Eso es.", "Esa no es. Prueba con otra.", "Entendida sin ver el español.",
+  "Hablaron de otra cosa.") is also said through one live line (`#lessonLive`, `role="status"`), because the step
+  is drawn again and a new live region is not reliably read. The question's listen button is named «Escuchar la
+  pregunta»; "No" of the sound check is named «No, no se oye».
+
+## Tests
+
+- `tests/live/sections/48-lesson-player.js` (new): Hernán inside WhatsApp and Camila in Safari at 390×664, every
+  step of their first class: the bar's buttons on the first screen, every control at least 48 px, nothing about a
+  microphone or another browser inside WhatsApp, the first phrase waits for «Lento» and asks about the sound once
+  above the bar, a phrase opened from a tap lights «Lento» then «Normal» (slow rate, then normal), a tap on a speed
+  stops the sequence, a wrong answer is said in the bar and to the live line, «Conversa» shows the answer and its
+  help above the bar, no pronunciation note in week 1, nothing pulses with "reduce motion", and large text keeps
+  the bar's buttons on the screen.
+- Sections 16, 23, 24, 26 and 43 follow the new words and buttons (the long "lento y después normal" button is
+  gone; the sound check has two answers; the in-app hint is gone; "Fíjate"'s feedback is in the bar).
+- `tests/logic.test.js`: `pronAids` (no aid on how a word is said before week 5) and `soundShown` follow one rule.
+- `tests/notice.test.js`: the action bar receives "Fíjate"'s feedback.
+
+## Remaining issues
+
+1. **The week's review is long.** "Yo en un minuto" (class 6) is 32 steps and 58 taps, about ten minutes for B:
+   twelve phrases recalled, twelve heard, five questions and the minute. Twelve and twelve is the course plan's
+   (`docs/course-plan.md`), not the player's; a lighter week 1 (six and six, as "De vuelta" does) is the owner's
+   call.
+2. **The first phrase of all cannot play by itself**: it opens after the first run's start, which waits for the
+   lesson file, and a phone plays sound only right after a tap on the screen. The bar asks for «Lento» instead.
+3. **A guest inside WhatsApp stays inside WhatsApp.** Their progress lives in WhatsApp's browser; opening Safari
+   starts over. The player no longer suggests it; carrying progress across (an account, a link) is the owner's.
+4. **Loudness and speeds are the audio agent's.** The k3 and k4 renders are louder (-16 LUFS) and their slow is at
+   least 1.7 times the normal; the page plays `audio/k2/` until `AUDIO_DIR` in `js/app/audio.js` moves. A's "too
+   quiet" waits for that move; the page's part is the "¿No se oye?" tip.
+5. **Outside the lessons** (another agent's, `docs/ux-two-learners.md`; as seen in the after walk): the spoken-class
+   offer after a class still has two equal answers and no main button (`js/app/handoff.js`); home's weekday letters
+   are 15 px; the landing is 3.4 screens tall. The topics screen's start button is now in the same bar as a lesson's.
+6. **«Fíjate»'s one line** can fall under the bar on a long phrase (the point is marked in the phrase above it; the
+   line is one scroll away).
+7. **The keyboard.** With the keyboard open on a name question, the bar may sit under it; Enter in the field
+   continues (tester round 2). Not measured in emulation.
+8. **The microphone in Safari** is still offered in weeks 1 to 4, as a small link that never grades. Whether to
+   offer it at all before week 5 (decision 11: no pronunciation pressure) is the owner's.
+9. **Emulation is not an iPhone.** Playwright's WebKit on Linux is Safari's engine, not iOS, and there is no real
+   WhatsApp: a phrase playing by itself after a tap relies on WebKit's rule that a tap allows sound, checked only
+   here. A real iPhone, inside WhatsApp, is the next check.
