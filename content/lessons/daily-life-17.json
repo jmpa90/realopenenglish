@@ -1,0 +1,291 @@
+{
+  "format": 2,
+  "id": "daily-life-17",
+  "topic": "daily-life",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿A qué hora?",
+  "goal_es": "Vas a poder decir a qué hora te levantas y a qué hora te acuestas, y preguntarle la hora a otra persona.",
+  "slots": [
+    {
+      "id": "wake",
+      "type": "choice",
+      "ask_es": "¿A qué hora te levantas?",
+      "options": [
+        {
+          "en": "five",
+          "es": "cinco",
+          "say": "faiv"
+        },
+        {
+          "en": "six",
+          "es": "seis",
+          "say": "siks"
+        },
+        {
+          "en": "six thirty",
+          "es": "seis y media",
+          "say": "siks ZER-ti"
+        },
+        {
+          "en": "seven",
+          "es": "siete",
+          "say": "SE-ven"
+        },
+        {
+          "en": "seven thirty",
+          "es": "siete y media",
+          "say": "SE-ven ZER-ti"
+        },
+        {
+          "en": "eight",
+          "es": "ocho",
+          "say": "eit"
+        },
+        {
+          "en": "nine",
+          "es": "nueve",
+          "say": "nain"
+        },
+        {
+          "en": "ten",
+          "es": "diez",
+          "say": "ten"
+        }
+      ]
+    },
+    {
+      "id": "bed",
+      "type": "choice",
+      "ask_es": "¿A qué hora te acuestas?",
+      "options": [
+        {
+          "en": "eight",
+          "es": "las ocho",
+          "say": "eit"
+        },
+        {
+          "en": "nine",
+          "es": "las nueve",
+          "say": "nain"
+        },
+        {
+          "en": "ten",
+          "es": "las diez",
+          "say": "ten"
+        },
+        {
+          "en": "ten thirty",
+          "es": "las diez y media",
+          "say": "ten ZER-ti"
+        },
+        {
+          "en": "eleven",
+          "es": "las once",
+          "say": "i-LE-ven"
+        },
+        {
+          "en": "eleven thirty",
+          "es": "las once y media",
+          "say": "i-LE-ven ZER-ti"
+        },
+        {
+          "en": "twelve",
+          "es": "las doce",
+          "say": "tuelv"
+        },
+        {
+          "en": "one",
+          "es": "la una",
+          "say": "uan"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "What time do you get up?",
+      "es": "¿A qué hora te levantas?",
+      "say": "uat taim du iu guet ap",
+      "reply": {
+        "en": "At six thirty.",
+        "es": "A las seis y media.",
+        "say": "at siks ZER-ti"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I usually get up at {wake}.",
+      "es": "Normalmente me levanto a las {wake}.",
+      "say": "ai IU-yu-a-li guet ap at {wake}"
+    },
+    {
+      "id": "p3",
+      "en": "I go to bed at {bed}.",
+      "es": "Me acuesto a {bed}.",
+      "say": "ai gou tu bed at {bed}"
+    },
+    {
+      "id": "p4",
+      "en": "What time is it?",
+      "es": "¿Qué hora es?",
+      "say": "uat taim is it",
+      "reply": {
+        "en": "It's ten thirty.",
+        "es": "Son las diez y media.",
+        "say": "its ten ZER-ti"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "It's late. I'm going to bed.",
+      "es": "Es tarde. Me voy a acostar.",
+      "say": "its leit aim GOU-ing tu bed"
+    }
+  ],
+  "words": [
+    {
+      "en": "What time",
+      "es": "a qué hora, qué hora",
+      "say": "uat taim"
+    },
+    {
+      "en": "get up",
+      "es": "levantarse",
+      "say": "guet ap"
+    },
+    {
+      "en": "bed",
+      "es": "cama",
+      "say": "bed",
+      "note_es": "Go to bed es «acostarse»: ir a la cama."
+    },
+    {
+      "en": "is",
+      "es": "es",
+      "say": "is"
+    },
+    {
+      "en": "late",
+      "es": "tarde",
+      "say": "leit"
+    }
+  ],
+  "tip": {
+    "id": "what-time",
+    "title_es": "La hora se pregunta con What time",
+    "scene_es": "Quieres saber a qué hora se levanta la otra persona.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "What time"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«What time» va primero. Después viene «do you».",
+    "why_es": "En español la pregunta empieza con «a»: «¿A qué hora…?». En inglés no hace falta: empieza directo con «What time». Para responder, la hora lleva «at»: «At six thirty»."
+  },
+  "hunt": [
+    {
+      "en": "What time",
+      "es": "qué hora",
+      "say": "uat taim"
+    },
+    {
+      "en": "late",
+      "es": "tarde",
+      "say": "leit"
+    },
+    {
+      "en": "good night",
+      "es": "buenas noches",
+      "say": "gud nait",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "late",
+      "options": [
+        "late",
+        "time",
+        "bed"
+      ]
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "bed",
+      "options": [
+        "bed",
+        "time",
+        "late"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What time do you get up?",
+      "es": "¿A qué hora te levantas?",
+      "say": "uat taim du iu guet ap",
+      "answer": "p2",
+      "keywords": [
+        "get",
+        "up"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What time do you go to bed?",
+      "es": "¿A qué hora te acuestas?",
+      "say": "uat taim du iu gou tu bed",
+      "answer": "p3",
+      "keywords": [
+        "bed"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is it late?",
+      "es": "¿Es tarde?",
+      "say": "is it leit",
+      "answer": "p5",
+      "keywords": [
+        "late"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-7",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-15",
+      "phrase": "p2"
+    }
+  ]
+}

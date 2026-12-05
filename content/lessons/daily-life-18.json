@@ -1,0 +1,339 @@
+{
+  "format": 2,
+  "id": "daily-life-18",
+  "topic": "daily-life",
+  "lesson": 18,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Con quién vives?",
+  "goal_es": "Vas a poder decir con cuántas personas vives y más o menos qué edad tienes, y preguntarle la edad a otra persona.",
+  "slots": [
+    {
+      "id": "livewith",
+      "type": "choice",
+      "ask_es": "¿Con cuántas personas vives?",
+      "options": [
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        },
+        {
+          "en": "with one person",
+          "es": "con una persona",
+          "say": "uiz uan PER-son"
+        },
+        {
+          "en": "with two people",
+          "es": "con dos personas",
+          "say": "uiz tu PII-pol"
+        },
+        {
+          "en": "with three people",
+          "es": "con tres personas",
+          "say": "uiz zrii PII-pol"
+        },
+        {
+          "en": "with four people",
+          "es": "con cuatro personas",
+          "say": "uiz for PII-pol"
+        },
+        {
+          "en": "with five people",
+          "es": "con cinco personas",
+          "say": "uiz faiv PII-pol"
+        },
+        {
+          "en": "with six people",
+          "es": "con seis personas",
+          "say": "uiz siks PII-pol"
+        },
+        {
+          "en": "with many people",
+          "es": "con mucha gente",
+          "say": "uiz ME-ni PII-pol"
+        }
+      ]
+    },
+    {
+      "id": "age",
+      "type": "choice",
+      "ask_es": "¿Cuántos años tienes, más o menos? Más de…",
+      "options": [
+        {
+          "en": "eighteen",
+          "es": "dieciocho",
+          "say": "ei-TIIN"
+        },
+        {
+          "en": "twenty",
+          "es": "veinte",
+          "say": "TUEN-ti"
+        },
+        {
+          "en": "thirty",
+          "es": "treinta",
+          "say": "ZER-ti"
+        },
+        {
+          "en": "forty",
+          "es": "cuarenta",
+          "say": "FOR-ti"
+        },
+        {
+          "en": "fifty",
+          "es": "cincuenta",
+          "say": "FIF-ti"
+        },
+        {
+          "en": "sixty",
+          "es": "sesenta",
+          "say": "SIKS-ti"
+        },
+        {
+          "en": "seventy",
+          "es": "setenta",
+          "say": "SE-ven-ti"
+        },
+        {
+          "en": "eighty",
+          "es": "ochenta",
+          "say": "EI-ti"
+        }
+      ]
+    },
+    {
+      "id": "nearwho",
+      "type": "choice",
+      "ask_es": "¿Cerca de qué o de quién vives?",
+      "options": [
+        {
+          "en": "my family",
+          "es": "mi familia",
+          "say": "mai FA-mi-li"
+        },
+        {
+          "en": "my friends",
+          "es": "mis amigos",
+          "say": "mai frends"
+        },
+        {
+          "en": "my kids",
+          "es": "mis hijos",
+          "say": "mai kids"
+        },
+        {
+          "en": "my parents",
+          "es": "mis papás",
+          "say": "mai PE-rents"
+        },
+        {
+          "en": "my work",
+          "es": "mi trabajo",
+          "say": "mai uerk"
+        },
+        {
+          "en": "a park",
+          "es": "un parque",
+          "say": "a park"
+        },
+        {
+          "en": "a school",
+          "es": "un colegio",
+          "say": "a skul"
+        },
+        {
+          "en": "a church",
+          "es": "una iglesia",
+          "say": "a cherch"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I live {livewith}.",
+      "es": "Vivo {livewith}.",
+      "say": "ai liv {livewith}"
+    },
+    {
+      "id": "p2",
+      "en": "How old are you?",
+      "es": "¿Cuántos años tienes?",
+      "say": "jau ould ar iu",
+      "reply": {
+        "en": "I'm thirty-five.",
+        "es": "Tengo treinta y cinco.",
+        "say": "aim zer-ti-FAIV"
+      }
+    },
+    {
+      "id": "p3",
+      "en": "I'm over {age}.",
+      "es": "Tengo más de {age}.",
+      "say": "aim OU-ver {age}"
+    },
+    {
+      "id": "p4",
+      "en": "I live near {nearwho}.",
+      "es": "Vivo cerca de {nearwho}.",
+      "say": "ai liv nir {nearwho}"
+    },
+    {
+      "id": "p5",
+      "en": "And you? Who do you live with?",
+      "es": "¿Y tú? ¿Con quién vives?",
+      "say": "and iu ju du iu liv uiz",
+      "reply": {
+        "en": "I live with my family.",
+        "es": "Vivo con mi familia.",
+        "say": "ai liv uiz mai FA-mi-li"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "I live",
+      "es": "vivo",
+      "say": "ai liv"
+    },
+    {
+      "en": "How old",
+      "es": "qué edad, cuántos años",
+      "say": "jau ould"
+    },
+    {
+      "en": "over",
+      "es": "más de",
+      "say": "OU-ver"
+    },
+    {
+      "en": "with",
+      "es": "con",
+      "say": "uiz"
+    }
+  ],
+  "tip": {
+    "id": "age-is",
+    "title_es": "La edad va con I'm",
+    "scene_es": "Alguien te pregunta la edad.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "I'm"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'm",
+        "I have"
+      ]
+    },
+    "text_es": "En español «tengo» años. En inglés la edad va con «I'm», como «soy».",
+    "why_es": "En español la edad se tiene: «Tengo sesenta». En inglés la edad se es: «I'm sixty». Por eso la pregunta es «How old are you?», con «are», y nunca se usa «have» para los años."
+  },
+  "hunt": [
+    {
+      "en": "How old",
+      "es": "qué edad",
+      "say": "jau ould"
+    },
+    {
+      "en": "I live",
+      "es": "vivo",
+      "say": "ai liv"
+    },
+    {
+      "en": "years old",
+      "es": "años (de edad)",
+      "say": "yirs ould",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "near",
+      "options": [
+        "near",
+        "over",
+        "old"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "over",
+      "options": [
+        "over",
+        "with",
+        "old"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Who do you live with?",
+      "es": "¿Con quién vives?",
+      "say": "ju du iu liv uiz",
+      "answer": "p1",
+      "keywords": [
+        "live"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How old are you?",
+      "es": "¿Cuántos años tienes?",
+      "say": "jau ould ar iu",
+      "answer": "p3",
+      "keywords": [
+        "over"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you live near your family?",
+      "es": "¿Vives cerca de tu familia?",
+      "say": "du iu liv nir ior FA-mi-li",
+      "answer": "p4",
+      "keywords": [
+        "near"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-14",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-7",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-16",
+      "phrase": "p2"
+    }
+  ]
+}

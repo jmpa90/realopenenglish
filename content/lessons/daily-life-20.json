@@ -1,0 +1,345 @@
+{
+  "format": 2,
+  "id": "daily-life-20",
+  "topic": "daily-life",
+  "lesson": 20,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Hoy, la hora y el teléfono",
+  "goal_es": "Vas a poder decir qué día es hoy, a qué hora almuerzas y qué haces los domingos, y pedirle el número de teléfono a alguien.",
+  "slots": [
+    {
+      "id": "today",
+      "type": "choice",
+      "ask_es": "¿Qué día es hoy?",
+      "options": [
+        {
+          "en": "Monday",
+          "es": "lunes",
+          "say": "MAN-dei"
+        },
+        {
+          "en": "Tuesday",
+          "es": "martes",
+          "say": "TUS-dei"
+        },
+        {
+          "en": "Wednesday",
+          "es": "miércoles",
+          "say": "UENS-dei"
+        },
+        {
+          "en": "Thursday",
+          "es": "jueves",
+          "say": "ZERS-dei"
+        },
+        {
+          "en": "Friday",
+          "es": "viernes",
+          "say": "FRAI-dei"
+        },
+        {
+          "en": "Saturday",
+          "es": "sábado",
+          "say": "SA-ter-dei"
+        },
+        {
+          "en": "Sunday",
+          "es": "domingo",
+          "say": "SAN-dei"
+        }
+      ]
+    },
+    {
+      "id": "lunch",
+      "type": "choice",
+      "ask_es": "¿A qué hora almuerzas?",
+      "options": [
+        {
+          "en": "twelve",
+          "es": "las doce",
+          "say": "tuelv"
+        },
+        {
+          "en": "twelve thirty",
+          "es": "las doce y media",
+          "say": "tuelv ZER-ti"
+        },
+        {
+          "en": "one",
+          "es": "la una",
+          "say": "uan"
+        },
+        {
+          "en": "one thirty",
+          "es": "la una y media",
+          "say": "uan ZER-ti"
+        },
+        {
+          "en": "two",
+          "es": "las dos",
+          "say": "tu"
+        },
+        {
+          "en": "two thirty",
+          "es": "las dos y media",
+          "say": "tu ZER-ti"
+        },
+        {
+          "en": "three",
+          "es": "las tres",
+          "say": "zrii"
+        }
+      ]
+    },
+    {
+      "id": "sunday",
+      "type": "choice",
+      "ask_es": "¿Qué haces los domingos?",
+      "options": [
+        {
+          "en": "rest",
+          "es": "descanso",
+          "say": "rest"
+        },
+        {
+          "en": "see my family",
+          "es": "veo a mi familia",
+          "say": "sii mai FA-mi-li"
+        },
+        {
+          "en": "go to church",
+          "es": "voy a la iglesia",
+          "say": "gou tu cherch"
+        },
+        {
+          "en": "cook",
+          "es": "cocino",
+          "say": "kuk"
+        },
+        {
+          "en": "sleep late",
+          "es": "duermo hasta tarde",
+          "say": "sliip leit"
+        },
+        {
+          "en": "watch TV",
+          "es": "veo tele",
+          "say": "uach ti-VII"
+        },
+        {
+          "en": "clean the house",
+          "es": "limpio la casa",
+          "say": "kliin de jaus"
+        },
+        {
+          "en": "work",
+          "es": "trabajo",
+          "say": "uerk"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Today is {today}.",
+      "es": "Hoy es {today}.",
+      "say": "tu-DEI is {today}"
+    },
+    {
+      "id": "p2",
+      "en": "I have lunch at {lunch}.",
+      "es": "Almuerzo a {lunch}.",
+      "say": "ai jav lanch at {lunch}"
+    },
+    {
+      "id": "p3",
+      "en": "What's your phone number?",
+      "es": "¿Cuál es tu número de teléfono?",
+      "say": "uats ior foun NAM-ber",
+      "reply": {
+        "en": "It's five, five, five, one, two, three.",
+        "es": "Es el cinco, cinco, cinco, uno, dos, tres.",
+        "say": "its faiv faiv faiv uan tu zrii"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "On Sundays I {sunday}.",
+      "es": "Los domingos {sunday}.",
+      "say": "on SAN-deis ai {sunday}"
+    },
+    {
+      "id": "p5",
+      "en": "And you? What day is it today?",
+      "es": "¿Y tú? ¿Qué día es hoy?",
+      "say": "and iu uat dei is it tu-DEI",
+      "reply": {
+        "en": "It's Friday.",
+        "es": "Es viernes.",
+        "say": "its FRAI-dei"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "Today",
+      "es": "hoy",
+      "say": "tu-DEI"
+    },
+    {
+      "en": "have lunch",
+      "es": "almorzar",
+      "say": "jav lanch"
+    },
+    {
+      "en": "What's",
+      "es": "cuál es, qué es",
+      "say": "uats",
+      "note_es": "Es la forma corta de What is."
+    },
+    {
+      "en": "phone number",
+      "es": "número de teléfono",
+      "say": "foun NAM-ber"
+    },
+    {
+      "en": "On Sundays",
+      "es": "los domingos",
+      "say": "on SAN-deis"
+    }
+  ],
+  "tip": {
+    "id": "phone-number",
+    "title_es": "El teléfono se dice número por número",
+    "scene_es": "Quieres anotar el teléfono de alguien.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "phone number"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "cuál es",
+          "en": "What's"
+        },
+        {
+          "es": "tu",
+          "en": "your"
+        },
+        {
+          "es": "número de teléfono",
+          "en": "phone number?"
+        }
+      ]
+    },
+    "text_es": "En inglés el orden es al revés: «phone number». Y el número se dice de a uno: «five, five, five…».",
+    "why_es": "En español decimos «número de teléfono». En inglés va primero phone y después number, sin «de». Para dar el número, se dice cifra por cifra, despacio: «five, five, five, one, two, three»."
+  },
+  "hunt": [
+    {
+      "en": "phone number",
+      "es": "número de teléfono",
+      "say": "foun NAM-ber"
+    },
+    {
+      "en": "today",
+      "es": "hoy",
+      "say": "tu-DEI"
+    },
+    {
+      "en": "call me",
+      "es": "llámame",
+      "say": "kol mi",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "Sundays",
+      "options": [
+        "Sundays",
+        "today",
+        "lunch"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "lunch",
+      "options": [
+        "lunch",
+        "phone",
+        "number"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What day is it today?",
+      "es": "¿Qué día es hoy?",
+      "say": "uat dei is it tu-DEI",
+      "answer": "p1",
+      "keywords": [
+        "today"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What time do you have lunch?",
+      "es": "¿A qué hora almuerzas?",
+      "say": "uat taim du iu jav lanch",
+      "answer": "p2",
+      "keywords": [
+        "lunch"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What do you do on Sundays?",
+      "es": "¿Qué haces los domingos?",
+      "say": "uat du iu du on SAN-deis",
+      "answer": "p4",
+      "keywords": [
+        "sundays"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-18",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-14",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-8",
+      "phrase": "p1"
+    }
+  ]
+}
