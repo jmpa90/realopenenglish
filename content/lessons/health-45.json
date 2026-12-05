@@ -1,0 +1,286 @@
+{
+  "format": 2,
+  "id": "health-45",
+  "topic": "health",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Ofrecer ayuda",
+  "goal_es": "Vas a poder proponer una pausa, ofrecerte a ayudar, invitar a almorzar, comparar turnos y quedar a una hora.",
+  "slots": [
+    {
+      "id": "offerdo",
+      "type": "choice",
+      "ask_es": "¿Qué te ofreces a hacer cuando alguien necesita ayuda?",
+      "options": [
+        {
+          "en": "get a chair",
+          "es": "traigo una silla",
+          "say": "guet a cher"
+        },
+        {
+          "en": "bring water",
+          "es": "traigo agua",
+          "say": "bring UO-ter"
+        },
+        {
+          "en": "open the door",
+          "es": "abro la puerta",
+          "say": "OU-pen de dor"
+        },
+        {
+          "en": "call someone",
+          "es": "llamo a alguien",
+          "say": "kol SAM-uan"
+        },
+        {
+          "en": "get help",
+          "es": "busco ayuda",
+          "say": "guet jelp"
+        }
+      ]
+    },
+    {
+      "id": "cmp",
+      "type": "choice",
+      "ask_es": "¿Qué turno crees que es mejor?",
+      "options": [
+        {
+          "en": "the day shift",
+          "es": "el turno de día",
+          "say": "de dei shift"
+        },
+        {
+          "en": "the night shift",
+          "es": "el turno de noche",
+          "say": "de nait shift"
+        },
+        {
+          "en": "a short shift",
+          "es": "un turno corto",
+          "say": "a short shift"
+        },
+        {
+          "en": "a long shift",
+          "es": "un turno largo",
+          "say": "a long shift"
+        }
+      ]
+    },
+    {
+      "id": "seeat",
+      "type": "choice",
+      "ask_es": "Si quedas de verte con alguien en el trabajo, ¿a qué hora?",
+      "options": [
+        {
+          "en": "one",
+          "es": "la una",
+          "say": "uan"
+        },
+        {
+          "en": "two",
+          "es": "las dos",
+          "say": "tu"
+        },
+        {
+          "en": "three",
+          "es": "las tres",
+          "say": "zrii"
+        },
+        {
+          "en": "five",
+          "es": "las cinco",
+          "say": "faiv"
+        },
+        {
+          "en": "six",
+          "es": "las seis",
+          "say": "siks"
+        },
+        {
+          "en": "seven",
+          "es": "las siete",
+          "say": "SE-ven"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Let's take a break.",
+      "es": "Hagamos una pausa.",
+      "say": "lets teik a breik"
+    },
+    {
+      "id": "p2",
+      "en": "I'll {offerdo}.",
+      "es": "Yo {offerdo}.",
+      "say": "ail {offerdo}"
+    },
+    {
+      "id": "p3",
+      "en": "Do you want to have lunch with me?",
+      "es": "¿Quieres almorzar conmigo?",
+      "say": "du iu uant tu jav lanch uiz mi",
+      "reply": {
+        "en": "Sure, let's go.",
+        "es": "Ya, vamos.",
+        "say": "shur lets gou"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "I think {cmp} is better.",
+      "es": "Creo que {cmp} es mejor.",
+      "say": "ai zink {cmp} is BE-ter"
+    },
+    {
+      "id": "p5",
+      "en": "OK. I'll see you at {seeat}.",
+      "es": "Ya. Nos vemos a {seeat}.",
+      "say": "ou-KEI ail sii iu at {seeat}"
+    }
+  ],
+  "words": [
+    {
+      "en": "Let's",
+      "es": "hagamos, vamos a",
+      "say": "lets"
+    },
+    {
+      "en": "break",
+      "es": "pausa, descanso",
+      "say": "breik"
+    },
+    {
+      "en": "I'll",
+      "es": "yo (lo hago)",
+      "say": "ail",
+      "note_es": "Sirve para ofrecerte: I'll help you, «yo te ayudo»."
+    },
+    {
+      "en": "lunch",
+      "es": "almuerzo",
+      "say": "lanch"
+    },
+    {
+      "en": "better",
+      "es": "mejor",
+      "say": "BE-ter"
+    },
+    {
+      "en": "OK",
+      "es": "ya, bueno",
+      "say": "ou-KEI"
+    }
+  ],
+  "tip": {
+    "id": "ill-offer",
+    "title_es": "I'll para ofrecerte",
+    "scene_es": "Alguien necesita ayuda y tú te ofreces.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "I'll"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'll",
+        "I"
+      ]
+    },
+    "text_es": "Para ofrecerte a hacer algo: «I'll» y la acción: «I'll bring water».",
+    "why_es": "Cuando te ofreces a hacer algo en el momento, el inglés usa I'll: «I'll get a chair», «yo traigo una silla». Es la forma corta de I will, pero aquí basta aprenderla como un pedazo."
+  },
+  "hunt": [
+    {
+      "en": "break",
+      "es": "pausa, descanso",
+      "say": "breik"
+    },
+    {
+      "en": "better",
+      "es": "mejor",
+      "say": "BE-ter"
+    },
+    {
+      "en": "let me help",
+      "es": "déjame ayudar",
+      "say": "let mi jelp",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "I'll",
+      "options": [
+        "I'll",
+        "better",
+        "lunch"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Are you tired?",
+      "es": "¿Estás [cansado/a]?",
+      "say": "ar iu TAI-erd",
+      "answer": "p1",
+      "keywords": [
+        "break"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Can you help me?",
+      "es": "¿Me puedes ayudar?",
+      "say": "kan iu jelp mi",
+      "answer": "p2",
+      "keywords": [
+        "i'll"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is the night shift better?",
+      "es": "¿El turno de noche es mejor?",
+      "say": "is de nait shift BE-ter",
+      "answer": "p4",
+      "keywords": [
+        "better"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-43",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "health-41",
+      "phrase": "p1"
+    }
+  ]
+}
