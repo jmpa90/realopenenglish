@@ -29,7 +29,8 @@
       {"en": "the first laps", "es": "las primeras vueltas", "say": "de ferst laps"},
       {"en": "the last laps", "es": "las últimas vueltas", "say": "de last laps"},
       {"en": "every lap", "es": "todas las vueltas", "say": "EV-ri lap"},
-      {"en": "the whole race", "es": "toda la carrera", "say": "de joul reis"}
+      {"en": "the whole race", "es": "toda la carrera", "say": "de joul reis"},
+      {"en": "the interviews", "es": "las entrevistas", "say": "de IN-ter-vius"}
     ]}
   ],
   "phrases": [

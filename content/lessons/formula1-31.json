@@ -38,7 +38,7 @@
     {
       "id": "waitfor",
       "type": "choice",
-      "ask_es": "En plena carrera, ¿qué estás esperando?",
+      "ask_es": "El día de la carrera, ¿qué estás esperando?",
       "options": [
         {
           "en": "the start",
@@ -158,7 +158,7 @@
         "I"
       ]
     },
-    "text_es": "«Estoy viendo» son dos piezas: «I'm» y «watching». Sin «I'm» no se entiende.",
+    "text_es": "«Estoy viendo» son dos piezas: «I'm» y «watching». Van siempre juntas.",
     "why_es": "En español «estoy» va junto a la acción: estoy viendo, estoy esperando. En inglés igual: «I'm watching», «I'm waiting». Si dices solo «I watching», falta una pieza."
   },
   "hunt": [
@@ -173,9 +173,9 @@
       "say": "de seim"
     },
     {
-      "en": "last lap",
-      "es": "última vuelta",
-      "say": "last lap",
+      "en": "team radio",
+      "es": "la radio del equipo",
+      "say": "tiim REI-di-ou",
       "heard": true
     }
   ],

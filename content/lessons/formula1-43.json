@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "¿Qué te pareció la carrera?",
-  "goal_es": "Vas a poder preguntar y decir qué te pareció la carrera, cómo te sentiste al final y quién podría ganar la próxima vez.",
+  "goal_es": "Vas a poder preguntar y decir qué te pareció la carrera, cómo te sentiste al final y que vas a ver la próxima.",
   "slots": [
     {
       "id": "racewas",
@@ -25,7 +25,7 @@
         },
         {
           "en": "close",
-          "es": "apretada",
+          "es": "reñida",
           "say": "klous"
         },
         {
@@ -261,7 +261,7 @@
     }
   ],
   "listen": {
-    "title_es": "Dos personas, después de la carrera",
+    "title_es": "Dos personas conversan",
     "gloss": [
       {
         "en": "good",

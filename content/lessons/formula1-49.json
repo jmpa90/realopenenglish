@@ -99,9 +99,9 @@
       "es": "Mi piloto favorito era {firstdriver}.",
       "say": "mai FEI-vrit DRAI-ver uas {firstdriver}",
       "skip": {
-        "en": "I liked many drivers.",
-        "es": "Me gustaban muchos pilotos.",
-        "say": "ai laikt ME-ni DRAI-vers"
+        "en": "It was a different time.",
+        "es": "Eran otros tiempos.",
+        "say": "it uas a DI-frent taim"
       }
     },
     {

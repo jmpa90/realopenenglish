@@ -112,7 +112,7 @@
     {
       "id": "agowhen",
       "type": "choice",
-      "ask_es": "¿Cuándo fue esa carrera?",
+      "ask_es": "¿Hace cuánto fue esa carrera?",
       "options": [
         {
           "en": "two days",
@@ -133,6 +133,11 @@
           "en": "a month",
           "es": "un mes",
           "say": "a manz"
+        },
+        {
+          "en": "a long time",
+          "es": "mucho tiempo",
+          "say": "a long taim"
         }
       ]
     }
@@ -216,7 +221,7 @@
       ]
     },
     "text_es": "«See» es ver. En el pasado no lleva «ed»: cambia a «saw», vi.",
-    "why_es": "Muchas acciones forman el pasado con ed: watch, watched. Otras cambian entera: see es saw, go es went, have es had, take es took. Son pocas y se aprenden de a una, en tus propias frases."
+    "why_es": "Muchas acciones forman el pasado con ed: watch, watched. Otras cambian enteras: see es saw, go es went, have es had, take es took. Son pocas y se aprenden de a una, en tus propias frases."
   },
   "hunt": [
     {

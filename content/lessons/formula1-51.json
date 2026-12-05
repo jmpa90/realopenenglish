@@ -56,10 +56,10 @@
       ]
     },
     {
-      "id": "team",
+      "id": "firstteam",
       "name_of": "team",
       "type": "choice",
-      "ask_es": "¿Cuál es tu equipo favorito?",
+      "ask_es": "¿Cuál fue tu primer equipo?",
       "other": true,
       "options": [
         {
@@ -73,9 +73,9 @@
           "say": "ma-KLA-ren"
         },
         {
-          "en": "Mercedes",
-          "es": "Mercedes",
-          "say": "mer-SEI-dis"
+          "en": "Williams",
+          "es": "Williams",
+          "say": "UIL-iams"
         },
         {
           "en": "Red Bull",
@@ -83,24 +83,24 @@
           "say": "red bul"
         },
         {
-          "en": "Williams",
-          "es": "Williams",
-          "say": "UIL-iams"
+          "en": "Mercedes",
+          "es": "Mercedes",
+          "say": "mer-SEI-dis"
         },
         {
-          "en": "Aston Martin",
-          "es": "Aston Martin",
-          "say": "AS-ton MAR-tin"
+          "en": "Renault",
+          "es": "Renault",
+          "say": "re-NOU"
+        },
+        {
+          "en": "Lotus",
+          "es": "Lotus",
+          "say": "LOU-tas"
         },
         {
           "en": "Alpine",
           "es": "Alpine",
           "say": "al-PIIN"
-        },
-        {
-          "en": "Audi",
-          "es": "Audi",
-          "say": "AU-di"
         }
       ]
     },
@@ -141,9 +141,9 @@
     },
     {
       "id": "p2",
-      "en": "My first team was {team}.",
-      "es": "Mi primer equipo fue {team}.",
-      "say": "mai ferst tiim uas {team}"
+      "en": "My first team was {firstteam}.",
+      "es": "Mi primer equipo fue {firstteam}.",
+      "say": "mai ferst tiim uas {firstteam}"
     },
     {
       "id": "p3",
@@ -164,9 +164,9 @@
     },
     {
       "id": "p5",
-      "en": "It's a big part of my life.",
-      "es": "Es una parte importante de mi vida.",
-      "say": "its a big part ov mai laif"
+      "en": "It's part of my life.",
+      "es": "Es parte de mi vida.",
+      "say": "its part ov mai laif"
     }
   ],
   "words": [

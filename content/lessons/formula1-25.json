@@ -15,7 +15,7 @@
       "options": [
         {
           "en": "wear my T-shirt",
-          "es": "me pongo la polera de mi equipo",
+          "es": "me pongo mi polera",
           "say": "uer mai TII-shert"
         },
         {
@@ -35,7 +35,7 @@
         },
         {
           "en": "wear my cap",
-          "es": "me pongo el jockey de mi equipo",
+          "es": "me pongo mi jockey",
           "say": "uer mai kap"
         }
       ]
@@ -126,7 +126,7 @@
         },
         {
           "en": "talk about it",
-          "es": "hablo de la carrera",
+          "es": "la comento",
           "say": "tok a-BAUT it"
         },
         {
@@ -210,7 +210,8 @@
       "p3"
     ],
     "focus": [
-      "First"
+      "First",
+      "Then"
     ],
     "show": {
       "kind": "missing",
@@ -234,9 +235,9 @@
       "say": "den"
     },
     {
-      "en": "race day",
-      "es": "día de carrera",
-      "say": "reis dei",
+      "en": "formation lap",
+      "es": "vuelta de formación",
+      "say": "for-MEI-shon lap",
       "heard": true
     }
   ],
