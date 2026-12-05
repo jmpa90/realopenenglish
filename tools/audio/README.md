@@ -8,7 +8,7 @@ keeps the phone's own voice. No audio is in the repository: the files live in th
 |---|---|---|
 | which sentences | `sentences.js` | every text under an `en` key of every lesson, in every combination of its choice slots, filled by the page's own `js/logic.js`; the file name is `js/audiokey.js` of the text, the same function the page uses |
 | what is missing | `plan.py plan` | reads `audio/<version>/manifest.json` and the index files from the site: a key that is in an index is rendered. Only the rest is rendered (the cache is the hash of the text) |
-| render | `render.py` | Kokoro at two speeds (0.75 and 1.0), one loudness for all (RMS -20 dBFS, peak under 0.89), 80 ms before and 150 ms after; Opus in WebM, and MP3 for Safari before iOS 17.4; when each word starts, from the model's own durations |
+| render | `render.py` | Kokoro at two speeds: slow 0.65 with silences of 0.25–0.3 s between word groups (`slow_pauses`, about 1.8 times the normal length), and 1.0; one loudness for all (RMS -20 dBFS, peak under 0.89), 80 ms before and 150 ms after; Opus in WebM, and MP3 for Safari before iOS 17.4; when each word starts, from the model's own durations |
 | publish | `plan.py publish` | one index per lesson (`idx/<lesson>.json`, key to word starts at both speeds) and the manifest; only changed files are uploaded |
 
 The workflow runs when content changes, by hand (`workflow_dispatch`, with "all" to render everything again), and

@@ -205,7 +205,7 @@
   A.sndNo = () => { U().set.snd = 1; P.st.mute = true; App.save(); rerender(); };
   A.sndHelp = () => { P.st.mute = !P.st.mute; rerender(); };
   const audioRow = (text, sayText) => `<button class="btn btn-dark full" data-a="play" data-t="${esc(text)}" data-m="both">${App.icon('volume-2')}<span>Escuchar: lento y después normal</span></button>
-    <div class="row" style="margin-top:.6rem"><button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(text)}" data-m="slow">${App.icon('hourglass')}Lento</button>
+    <div class="row" style="margin-top:.6rem"><button class="btn btn-ghost btn-sm grow slow" data-a="play" data-t="${esc(text)}" data-m="slow">${App.icon('turtle')}Lento</button>
     <button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(text)}" data-m="normal">${App.icon('play')}Normal</button>
     ${READ_ALOUD && sayText && App.synth && App.canSay() ? `<button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(sayText)}" data-m="read" aria-label="Así se lee: escucharlo con voz en español" style="flex:1 0 auto"><span class="nw">${App.icon('ear')} Así se lee</span></button>` : ''}</div>${soundCheck()}`;
   const esLine = (es, st) => (U().set.es === 'tap' && !st.es ? '<button class="link" data-a="showEs">Ver en español</button>' : `<div class="es">${esc(es)}</div>`);
@@ -528,7 +528,7 @@
       const p = P.items[s.r], st = P.st, [k, of] = count('listen', s), nv = noVoice(p.en), written = nv || st.see;
       if (st.auto === undefined) st.auto = p.en;
       return `${head('Escucha', k, of)}<p class="soft">${nv ? 'Lee la frase. ¿La entendiste?' : 'Escucha la frase. ¿La entendiste?'}</p>
-        ${App.synth || !nv ? `<div class="row"><button class="btn btn-dark grow" data-a="play" data-t="${esc(p.en)}" data-m="normal">${App.icon('volume-2')}Otra vez</button><button class="btn btn-ghost grow" data-a="play" data-t="${esc(p.en)}" data-m="slow">${App.icon('hourglass')}Más lento</button></div>` : ''}
+        ${App.synth || !nv ? `<div class="row"><button class="btn btn-dark grow" data-a="play" data-t="${esc(p.en)}" data-m="normal">${App.icon('volume-2')}Otra vez</button><button class="btn btn-ghost grow slow" data-a="play" data-t="${esc(p.en)}" data-m="slow">${App.icon('turtle')}Más lento</button></div>` : ''}
         ${st.ans == null && P.lesson.built === 'minuto' && P.lesson.unit >= YER.FROM_UNIT && YER.missedTwice(U(), p.key) ? `<div class="cue" id="listenEs" style="padding:.4rem">${esc(p.es)}</div>` : ''}
         ${st.ans != null ? '' : written ? `<div class="card phrase" id="listenText"><div class="en">${esc(p.en)}</div><div class="small soft">${nv ? 'Si tu teléfono no la lee en voz alta, léela tú.' : 'Aquí está escrita, sin el español.'}</div></div>`
         : '<p><button class="link small" data-a="listenSee">¿No suena? Ver la frase escrita</button></p>'}

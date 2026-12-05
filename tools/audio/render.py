@@ -83,6 +83,47 @@ def word_starts(text, timings, shift):
     return out if all(b >= a for a, b in zip(out, out[1:])) else None
 
 
+def with_pauses(text, audio, tm, cfg):
+    """The slow file with short silences between word groups: cfg['punct'] seconds after a word that ends in a
+    comma or a stop, cfg['group'] seconds before every cfg['every']-th word (never before the last word). Each cut
+    is put at the quietest 10 ms just before the word the model says starts there, with 6 ms fades, so it does
+    not click. Returns (audio, word starts in seconds in that audio) or (audio, None) when the words and the
+    model's timings do not line up (then the file has no pauses)."""
+    starts = word_starts(text, tm, 0.0)
+    if not starts or not cfg:
+        return audio, None
+    words, x = text.split(), np.asarray(audio, np.float32)
+    starts = [t / 100 for t in starts]
+    win, step, fade = int(0.01 * SR), int(0.002 * SR), int(0.006 * SR)
+    out, last, added = [], 0, 0.0
+    new = list(starts)
+    for i in range(1, len(words)):
+        gap = cfg['punct'] if words[i - 1][-1] in ',.?!;:' else cfg['group'] if i % cfg['every'] == 0 and len(words) - i >= 2 else 0
+        if not gap:
+            continue
+        at = int(starts[i] * SR)
+        lo, hi = max(last + fade * 2, at - int(0.06 * SR)), min(len(x) - win, at + int(0.01 * SR))
+        if hi <= lo:
+            continue
+        e = [float(np.sum(x[j:j + win] ** 2)) for j in range(lo, hi, step)]
+        cut = lo + int(np.argmin(e)) * step + win // 2
+        seg = x[last:cut].copy()
+        if out:
+            seg[:fade] *= np.linspace(0, 1, fade, dtype=np.float32)
+        seg[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)
+        out += [seg, np.zeros(int(gap * SR), np.float32)]
+        added += gap
+        for j in range(i, len(new)):
+            new[j] = starts[j] + added
+        last = cut
+    if not out:
+        return audio, None
+    seg = x[last:].copy()
+    seg[:fade] *= np.linspace(0, 1, fade, dtype=np.float32)
+    out.append(seg)
+    return np.concatenate(out), new
+
+
 def encode(ffmpeg, pcm, path, codec):
     args = {'webm': ['-c:a', 'libopus', '-b:a', PINS['opus_bitrate'], '-application', 'voip', '-f', 'webm'],
             'mp3': ['-c:a', 'libmp3lame', '-b:a', PINS['mp3_bitrate'], '-ar', '24000', '-f', 'mp3']}[codec]
@@ -114,6 +155,9 @@ def main():
             for tag, speed in SPEEDS:
                 audio, sr, tm = k.create_timed(s['text'], voice=PINS['voice_b'] if s.get('voice') == 'b' else PINS['voice'], speed=speed, lang=PINS['lang'])
                 assert sr == SR
+                paused = None
+                if tag == 's':
+                    audio, paused = with_pauses(s['text'], audio, tm, PINS.get('slow_pauses'))
                 y, shift = normalise(audio)
                 if len(y) < SR * 0.15:
                     raise RuntimeError('no sound')
@@ -122,7 +166,7 @@ def main():
                     p = out / 'f' / f'{s["id"]}-{tag}.{codec}'
                     encode(ffmpeg, pcm, p, codec); size += p.stat().st_size
                 seconds += len(y) / SR
-                both.append(word_starts(s['text'], tm, shift) or 0)
+                both.append([max(0, round((t + shift) * 100)) for t in paused] if paused else word_starts(s['text'], tm, shift) or 0)
             timings[s['id']] = both
         except Exception as e:   # one sentence that cannot be rendered stays on the phone's own voice
             failed.append(s['id'])
