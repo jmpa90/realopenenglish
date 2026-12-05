@@ -1,0 +1,506 @@
+{
+  "format": 2,
+  "id": "pets-35",
+  "topic": "pets",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En el veterinario",
+  "goal_es": "Vas a poder decir en el veterinario con quién vienes, pedir que revise algo, preguntar si puedes pagar con tarjeta y dar las gracias.",
+  "slots": [
+    {
+      "id": "petname",
+      "name_of": "pet",
+      "type": "name",
+      "ask_es": "¿Cómo se llama tu gato o tu mascota?",
+      "placeholder_es": "Escribe su nombre",
+      "max": 18
+    },
+    {
+      "id": "part",
+      "type": "choice",
+      "ask_es": "¿Qué le pides al veterinario que revise?",
+      "options": [
+        {
+          "en": "eyes",
+          "es": "los ojos",
+          "say": "ais"
+        },
+        {
+          "en": "ears",
+          "es": "las orejas",
+          "say": "irs"
+        },
+        {
+          "en": "teeth",
+          "es": "los dientes",
+          "say": "tiiz"
+        },
+        {
+          "en": "stomach",
+          "es": "la guatita",
+          "say": "STA-mak"
+        },
+        {
+          "en": "leg",
+          "es": "la pata",
+          "say": "leg"
+        },
+        {
+          "en": "skin",
+          "es": "la piel",
+          "say": "skin"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Hi, I'm here with {petname}.",
+      "es": "Hola, vengo con {petname}.",
+      "say": "jai aim jir uiz {petname}"
+    },
+    {
+      "id": "p2",
+      "en": "{petname} is nervous at the vet.",
+      "es": "{petname} está nervioso/a en el veterinario.",
+      "say": "{petname} is NER-vas at de vet"
+    },
+    {
+      "id": "p3",
+      "en": "Can you look at {poss} {part}, please?",
+      "es": "¿Puedes revisarle {part}, por favor?",
+      "say": "kan iu luk at {poss} {part} pliis",
+      "reply": {
+        "en": "Sure.",
+        "es": "Claro.",
+        "say": "shur"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "Can I pay by card?",
+      "es": "¿Puedo pagar con tarjeta?",
+      "say": "kan ai pei bai kard",
+      "reply": {
+        "en": "Yes, of course.",
+        "es": "Sí, claro.",
+        "say": "ies ov kors"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Thank you for your help.",
+      "es": "Gracias por la ayuda.",
+      "say": "zank iu for ior jelp"
+    }
+  ],
+  "words": [
+    {
+      "en": "Hi",
+      "es": "hola",
+      "say": "jai"
+    },
+    {
+      "en": "here",
+      "es": "aquí",
+      "say": "jir",
+      "note_es": "I'm here with Luna: vengo con Luna."
+    },
+    {
+      "en": "nervous",
+      "es": "nervioso, nerviosa",
+      "say": "NER-vas"
+    },
+    {
+      "en": "look at",
+      "es": "mirar, revisar",
+      "say": "luk at"
+    },
+    {
+      "en": "pay by card",
+      "es": "pagar con tarjeta",
+      "say": "pei bai kard"
+    },
+    {
+      "en": "help",
+      "es": "ayuda; ayudar",
+      "say": "jelp"
+    }
+  ],
+  "tip": {
+    "id": "can-you",
+    "title_es": "Para pedir un favor: Can you",
+    "scene_es": "Le pides algo al veterinario.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "Can you"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "Para pedir un favor: «Can you…?». Al final, «please»."
+  },
+  "sound": {
+    "id": "v",
+    "title_es": "La v de vet",
+    "text_es": "En vet, los dientes de arriba tocan el labio de abajo y la v vibra. Con b, se oye bet, «apuesta».",
+    "words": [
+      {
+        "en": "vet",
+        "say": "vet",
+        "mark": "v",
+        "mark_say": "v"
+      }
+    ]
+  },
+  "listen": {
+    "title_es": "Dos personas hablan en el veterinario",
+    "gloss": [
+      {
+        "en": "sick",
+        "es": "enfermo, enferma",
+        "say": "sik"
+      },
+      {
+        "en": "twelve",
+        "es": "doce",
+        "say": "tuelv"
+      }
+    ],
+    "lines": [
+      {
+        "who": "a",
+        "en": "Hi. Can I help you?",
+        "es": "Hola. ¿Te puedo ayudar?",
+        "say": "jai kan ai jelp iu"
+      },
+      {
+        "who": "b",
+        "en": "My pet is sick.",
+        "es": "Mi mascota está enferma.",
+        "say": "mai pet is sik"
+      },
+      {
+        "who": "a",
+        "en": "How old is your pet?",
+        "es": "¿Cuántos años tiene tu mascota?",
+        "say": "jau ould is ior pet"
+      },
+      {
+        "who": "b",
+        "en": "About twelve.",
+        "es": "Unos doce.",
+        "say": "a-BAUT tuelv"
+      }
+    ],
+    "about_es": [
+      "De un gato enfermo",
+      "De la comida del gato",
+      "De un viaje en auto"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "vet",
+      "es": "veterinario",
+      "say": "vet"
+    },
+    {
+      "en": "card",
+      "es": "tarjeta",
+      "say": "kard"
+    },
+    {
+      "en": "good boy",
+      "es": "¡muy bien!, a un macho",
+      "say": "gud boi",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "pay",
+      "options": [
+        "pay",
+        "help",
+        "here"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Who are you here with?",
+      "es": "¿Con quién vienes?",
+      "say": "ju ar iu jir uiz",
+      "answer": "p1",
+      "keywords": [
+        "here"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Is {petname} nervous?",
+      "es": "¿{petname} está nervioso/a?",
+      "say": "is {petname} NER-vas",
+      "answer": "p2",
+      "keywords": [
+        "nervous"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you need anything else?",
+      "es": "¿Necesitas algo más?",
+      "say": "du iu niid E-ni-zing els",
+      "answer": "p5",
+      "keywords": [
+        "help"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "pets-33",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "pets-21",
+      "phrase": "p3"
+    }
+  ],
+  "variants": {
+    "loved": {
+      "title_es": "En un refugio de animales",
+      "goal_es": "Vas a poder decir en un refugio de animales a qué vienes, pedir que te muestren a los animales, preguntar si puedes dejar comida y dar las gracias.",
+      "slots": [
+        {
+          "id": "lwhich",
+          "type": "choice",
+          "ask_es": "En el refugio, ¿qué animales quieres ver?",
+          "options": [
+            {
+              "en": "the kittens",
+              "es": "los gatitos",
+              "say": "de KI-tens"
+            },
+            {
+              "en": "the dogs",
+              "es": "los perros",
+              "say": "de dogs"
+            },
+            {
+              "en": "the puppies",
+              "es": "los cachorros",
+              "say": "de PA-pis"
+            },
+            {
+              "en": "the old cats",
+              "es": "los gatos viejitos",
+              "say": "de ould kats"
+            }
+          ]
+        },
+        {
+          "id": "lhelp",
+          "type": "choice",
+          "ask_es": "¿A qué vas a un refugio de animales?",
+          "options": [
+            {
+              "en": "help",
+              "es": "ayudar",
+              "say": "jelp"
+            },
+            {
+              "en": "play with cats",
+              "es": "jugar con gatos",
+              "say": "plei uiz kats"
+            },
+            {
+              "en": "walk the dogs",
+              "es": "pasear a los perros",
+              "say": "uok de dogs"
+            },
+            {
+              "en": "give some love",
+              "es": "dar cariño",
+              "say": "guiv sam lav"
+            }
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "p1",
+          "en": "Hi, I'd like to see the cats.",
+          "es": "Hola, quisiera ver a los gatos.",
+          "say": "jai aid laik tu sii de kats"
+        },
+        {
+          "id": "p2",
+          "en": "I'm here to {lhelp}.",
+          "es": "Vengo a {lhelp}.",
+          "say": "aim jir tu {lhelp}"
+        },
+        {
+          "id": "p3",
+          "en": "Can you show me {lwhich}, please?",
+          "es": "¿Me puedes mostrar {lwhich}, por favor?",
+          "say": "kan iu shou mi {lwhich} pliis",
+          "reply": {
+            "en": "Sure.",
+            "es": "Claro.",
+            "say": "shur"
+          }
+        },
+        {
+          "id": "p4",
+          "en": "Can I leave food here?",
+          "es": "¿Puedo dejar comida aquí?",
+          "say": "kan ai liiv fud jir",
+          "reply": {
+            "en": "Yes, thank you very much.",
+            "es": "Sí, muchas gracias.",
+            "say": "ies zank iu VE-ri mach"
+          }
+        }
+      ],
+      "words": [
+        {
+          "en": "Hi",
+          "es": "hola",
+          "say": "jai"
+        },
+        {
+          "en": "here",
+          "es": "aquí",
+          "say": "jir",
+          "note_es": "I'm here to help: vengo a ayudar."
+        },
+        {
+          "en": "show me",
+          "es": "mostrarme",
+          "say": "shou mi"
+        },
+        {
+          "en": "leave",
+          "es": "dejar",
+          "say": "liiv"
+        },
+        {
+          "en": "food",
+          "es": "comida",
+          "say": "fud"
+        },
+        {
+          "en": "help",
+          "es": "ayuda; ayudar",
+          "say": "jelp"
+        }
+      ],
+      "sound": {
+        "id": "v",
+        "title_es": "La v de leave",
+        "text_es": "En leave, los dientes de arriba tocan el labio de abajo y la v vibra. No es una b.",
+        "words": [
+          {
+            "en": "leave",
+            "say": "liiv",
+            "mark": "v",
+            "mark_say": "v"
+          }
+        ]
+      },
+      "hunt": [
+        {
+          "en": "kittens",
+          "es": "gatitos",
+          "say": "KI-tens"
+        },
+        {
+          "en": "food",
+          "es": "comida",
+          "say": "fud"
+        },
+        {
+          "en": "good boy",
+          "es": "¡muy bien!, a un macho",
+          "say": "gud boi",
+          "heard": true
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choose_meaning",
+          "phrase": "p1"
+        },
+        {
+          "type": "order_words",
+          "phrase": "p2"
+        },
+        {
+          "type": "choose_phrase",
+          "phrase": "p3"
+        },
+        {
+          "type": "fill_gap",
+          "phrase": "p4",
+          "gap": "leave",
+          "options": [
+            "leave",
+            "help",
+            "here"
+          ]
+        },
+        {
+          "type": "order_words",
+          "phrase": "p5"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "q1",
+          "en": "Can I help you?",
+          "es": "¿Te puedo ayudar?",
+          "say": "kan ai jelp iu",
+          "answer": "p1",
+          "keywords": [
+            "see"
+          ]
+        },
+        {
+          "id": "q2",
+          "en": "Why are you here?",
+          "es": "¿A qué vienes?",
+          "say": "uai ar iu jir",
+          "answer": "p2",
+          "keywords": [
+            "here"
+          ]
+        }
+      ]
+    }
+  }
+}
