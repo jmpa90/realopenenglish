@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Cómo empecé en salud",
-  "goal_es": "Vas a poder contar cuándo empezaste a trabajar en salud, qué querías hacer de [chico/a], qué eres ahora y qué aprendiste de tus pacientes.",
+  "goal_es": "Vas a poder contar cuándo empezaste a trabajar en salud, qué querías hacer de niño o niña, qué eres ahora y qué aprendiste de tus pacientes.",
   "slots": [
     {
       "id": "agos",
@@ -212,7 +212,7 @@
   "tip": {
     "id": "when-i-was",
     "title_es": "Cuando era joven: When I was young",
-    "scene_es": "Cuentas qué querías hacer de [chico/a].",
+    "scene_es": "Cuentas qué querías hacer de niño o niña.",
     "phrases": [
       "p2"
     ],
@@ -227,7 +227,7 @@
       ]
     },
     "text_es": "«Cuando era joven» es «When I was young». Después va lo que pasaba.",
-    "why_es": "Para hablar de cuando eras [chico/a], el inglés usa When I was young y después lo que pasaba: «When I was young, I wanted to be a nurse». When es «cuando»; then es «después»."
+    "why_es": "Para hablar de cuando eras niño o niña, el inglés usa When I was young y después lo que pasaba: «When I was young, I wanted to be a nurse». When es «cuando»; then es «después»."
   },
   "hunt": [
     {
