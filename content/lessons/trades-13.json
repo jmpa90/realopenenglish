@@ -1,0 +1,74 @@
+{
+  "format": 2,
+  "id": "trades-13",
+  "topic": "trades",
+  "lesson": 13,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Y tú?",
+  "goal_es": "Vas a poder responder que sí o que no cuando te preguntan por tu trabajo, devolver la pregunta y reaccionar a lo que te cuentan.",
+  "slots": [
+    {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu oficio?", "options": [
+      {"en": "a construction worker", "es": "[trabajador/a] de la construcción", "say": "a kon-STRAK-shon UER-ker"},
+      {"en": "an electrician", "es": "electricista", "say": "an i-lek-TRI-shan"},
+      {"en": "a plumber", "es": "gasfíter", "say": "a PLA-mer"},
+      {"en": "a carpenter", "es": "[carpintero/a]", "say": "a KAR-pen-ter"},
+      {"en": "a mechanic", "es": "[mecánico/a]", "say": "a me-KA-nik"},
+      {"en": "a painter", "es": "[pintor/a]", "say": "a PEIN-ter"},
+      {"en": "a handyman", "es": "[maestro/a]", "say": "a JAN-di-man"},
+      {"en": "a miner", "es": "[minero/a]", "say": "a MAI-ner"}
+    ]},
+    {"id": "off", "type": "choice", "ask_es": "¿Cuándo no trabajas?", "options": [
+      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "in the rain", "es": "con lluvia", "say": "in de rein"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Yes, I do. I'm {role}.", "es": "Sí. Soy {role}.", "say": "ies ai du aim {role}"},
+    {"id": "p2", "en": "And you? What do you do?", "es": "¿Y tú? ¿A qué te dedicas?", "say": "and iu uat du iu du", "reply": {"en": "I'm a driver.", "es": "Soy chofer.", "say": "aim a DRAI-ver"}},
+    {"id": "p3", "en": "I like my work. It's good work.", "es": "Me gusta mi trabajo. Es un buen trabajo.", "say": "ai laik mai uerk its gud uerk"},
+    {"id": "p4", "en": "No, I don't. I don't work {off}.", "es": "No. No trabajo {off}.", "say": "nou ai dount ai dount uerk {off}"},
+    {"id": "p5", "en": "Really? Me too. That's nice.", "es": "¿En serio? Yo también. Qué bueno.", "say": "RII-li mi tu dats nais"}
+  ],
+  "words": [
+    {"en": "Yes, I do", "es": "sí", "say": "ies ai du", "note_es": "Se repite el do de la pregunta. No basta con yes."},
+    {"en": "No", "es": "no", "say": "nou"},
+    {"en": "Me too", "es": "yo también", "say": "mi tu"},
+    {"en": "That's nice", "es": "qué bueno, qué lindo", "say": "dats nais"}
+  ],
+  "tip": {
+    "id": "short-answers",
+    "title_es": "Para decir que sí, se repite el do",
+    "scene_es": "Te preguntan si trabajas con las manos.",
+    "phrases": ["p1"],
+    "focus": ["do"],
+    "show": {"kind": "missing", "options": ["do", "work"]},
+    "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».",
+    "why_es": "En inglés la pregunta empieza con Do: «Do you work with your hands?». Para responder no basta con yes: se repite el do, «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?»."
+  },
+  "hunt": [
+    {"en": "me too", "es": "yo también", "say": "mi tu"},
+    {"en": "that's nice", "es": "qué bueno", "say": "dats nais"},
+    {"en": "how about you", "es": "¿y tú?", "say": "jau a-BAUT iu", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "like", "options": ["like", "no", "too"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you work with your hands?", "es": "¿Trabajas con las manos?", "say": "du iu uerk uiz ior jands", "answer": "p1", "keywords": ["yes"]},
+    {"id": "q2", "en": "Do you like your work?", "es": "¿Te gusta tu trabajo?", "say": "du iu laik ior uerk", "answer": "p3", "keywords": ["like"]},
+    {"id": "q3", "en": "Do you work {off}?", "es": "¿Trabajas {off}?", "say": "du iu uerk {off}", "answer": "p4", "keywords": ["don't"]}
+  ],
+  "review": [
+    {"lesson": "trades-1", "phrase": "p1"},
+    {"lesson": "trades-3", "phrase": "p1"}
+  ]
+}
