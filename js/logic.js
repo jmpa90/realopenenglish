@@ -732,6 +732,33 @@
     }
     return refs;
   }
+  /* Tu minuto, the week's own review, for an older learner (the coordinator's decision of 5 Dec 2026, the owner's
+     to delegate: under 25 taps and about five minutes). At most `n` of the week's phrases, spaced across its classes:
+     one a class in the week's order, then a second round, the learner's own words (a slot) first within a class.
+     items: [{key: 'soccer-1.p2', own: true}] in the order the lesson lists them; returns their keys in the week's
+     order. The questions: those answered by a phrase kept, then the others, at most `m`, as indexes in their order. */
+  function minuteSet(items, n) {
+    const by = new Map();
+    items.forEach((it, i) => { const c = it.key.slice(0, it.key.lastIndexOf('.')); if (!by.has(c)) by.set(c, []); by.get(c).push(Object.assign({ i }, it)); });
+    const classes = [...by.keys()].sort((a, b) => lessonParts(a).n - lessonParts(b).n);
+    classes.forEach(c => by.get(c).sort((x, y) => (y.own ? 1 : 0) - (x.own ? 1 : 0) || x.i - y.i));
+    const out = [];
+    for (let r = 0; out.length < n && classes.some(c => by.get(c).length > r); r++) for (const c of classes) if (out.length < n && by.get(c)[r]) out.push(by.get(c)[r]);
+    const at = it => [lessonParts(it.key.slice(0, it.key.lastIndexOf('.'))).n, +it.key.slice(it.key.lastIndexOf('.') + 2) || 0];
+    return out.sort((x, y) => at(x)[0] - at(y)[0] || at(x)[1] - at(y)[1]).map(it => it.key);
+  }
+  function minuteQuestions(answerKeys, kept, m) {
+    const idx = answerKeys.map((k, i) => i), first = idx.filter(i => kept.includes(answerKeys[i]));
+    return first.concat(idx.filter(i => !first.includes(i))).slice(0, m).sort((a, b) => a - b);
+  }
+  /* The spoken class (ChatGPT) waits on home, under «Más opciones», once the learner's last two answers to its offer
+     were "Hoy prefiero seguir solo aquí" (c.solo). Answers, not classes: a class it was not offered after (a week's
+     review that offered the animal, a class after which it already waited) does not break the two in a row; opening
+     it (c.w), its note or the two taps of how it went (c.note, c.self) are a yes. classes: the learner's, in order. */
+  function tutorAlone(classes) {
+    const said = classes.filter(c => c && (c.solo || c.w || c.note || c.self)).slice(-2);
+    return said.length === 2 && said.every(c => !!c.solo);
+  }
   // The questions the week's classes asked, first q1 of each, then q2, then q3.
   function unitQuestions(user, u) {
     const cs = unitClasses(user, u), out = [];
@@ -846,7 +873,7 @@
     phraseKeywords, sayForSpanishVoice, buildHandoff, handoffStage, handoffScene, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
     UNIT_FROM, LAST_UNIT, UNIT_NAMES, UNIT_GOALS, UNIT_MOMENTS, unitOf, pronAids, soundShown, strandOf, builtId, builtOf, BUILT_NAMES, unitSteps, whereOf, classWhere, unitWritten,
-    repasoKeys, unitClasses, minutoRefs, unitQuestions,
+    repasoKeys, unitClasses, minutoRefs, minuteSet, minuteQuestions, tutorAlone, unitQuestions,
     lessonParts, doneSessions, hasLesson, topicById, ownTopics, myTopics, petGone, likedAnimals, planNext, genFirst, mergeGenerated, genUnitsWanted, otraVuelta, weekDays, newestMilestone,
     weekLine, addLog, phraseKey, learn, recallResult, duePhrases, recalled7, bytes, fitProfile,
     ANIMALS, AVATAR_SLOTS, KEEPSAKES, lostAnimal, animalsFor, animalById, animalOfferDue, avatarFile, livedAt, keepsakesOf, wornItems, avatarLayers, avatarLabel, cleanAvatar };

@@ -134,9 +134,10 @@ landed while this walk ran. Each is marked with the commit that answers it.
   favorite book is Asimov." *Answered by `7b1d5c8`: the title of the work is asked for, not its author.*
 - **The conversation with ChatGPT was offered at the end of every class**, a whole screen each time for a learner
   who always says no. *Answered by `7b1d5c8`: after two «Hoy prefiero seguir solo aquí» in a row it waits on home,
-  under «Más opciones».* **Open, seen live after it:** for both learners, who always say no, it came after classes
-  1 and 2, not 3, then again after 4 and 5: class 3, where it was not offered, breaks the "two in a row". Counting
-  the learner's last two answers, not the last two classes, would keep it on home.
+  under «Más opciones».* Seen live after it: for both learners, who always say no, it came after classes 1 and 2,
+  not 3, then again after 4 and 5: class 3, where it was not offered, broke the "two in a row". *Answered by the
+  lesson player's second round: the learner's last two answers count, not the last two classes (`tutorAlone`,
+  tested in `tests/logic.test.js` and live section 48; `docs/ux-lesson-player.md`).*
 
 ## Science fiction in the reading lessons (done after the walk)
 

@@ -31,7 +31,7 @@ function classInfo(ci) {
   const c = user.classes[ci], lesson = C.lessons[c.lesson] || null, parts = L.lessonParts(c.lesson), built = L.builtOf(c.lesson);
   let phrases = [], answers = [];
   if (lesson && lesson.kind === 'checkpoint') {
-    phrases = uniqueRefs(lesson.review, 'phrases').slice(0, C.handoff.limits.checkpoint_phrases);
+    phrases = uniqueRefs(c.refs || lesson.review, 'phrases').slice(0, C.handoff.limits.checkpoint_phrases);   // the ones it played (js/player.js)
     const ask = lesson.ask && resolveRef(lesson.ask, 'phrases');
     if (ask && ask.item.reply) answers = [`${ask.en} → ${ask.item.reply.en}`];
   } else if (lesson) {

@@ -1,12 +1,12 @@
 /* Live check, section 48 (run by tests/live_check.js): the lesson player as the two real learners met it
    (docs/ux-lesson-player.md). Hernán, 68, no English, opens the link inside WhatsApp; Camila, in her thirties, a
    little English, in Safari. On an iPhone 13's screen (390×664 once Safari's bars are drawn): every step shows its
-   one way on without scrolling, in the action bar; a phrase plays by itself, slow and then normal, and the button of
+   one way on without scrolling, in the action bar (or, while an answer is still to be chosen, the answers); a phrase plays by itself, slow and then normal, and the button of
    the speed that plays is the one that lights up; nothing listens unless asked, and inside WhatsApp nothing sends
    the learner to another browser; what a tap did is said in the bar and to a screen reader; weeks 1 to 4 have no
    notes on how a word is said; every control a finger taps is at least 48 px. */
 'use strict';
-const { assert, clean, firstRun, has, hasNot, open, snap } = require('../helpers');
+const { assert, clean, firstRun, has, hasNot, more, open, seed, SET, snap } = require('../helpers');
 const { fakeSynth } = require('./24-audio-and-forward');
 
 const WHATSAPP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/24.20.79';
@@ -26,6 +26,13 @@ async function barInView(page, where) {
   assert.ok(r && r.out.length, where + ': no action bar');
   for (const b of r.out) assert.ok(b.top >= 0 && b.bottom <= r.h + 1 && b.hit, `${where}: «${b.t}» is not on the screen (${b.top}–${b.bottom} of ${r.h})`);
 }
+// While an answer is still to be chosen the bar's button is off, and the bar waits after the answers instead of
+// covering them (a long list, as the other teams of class 4, would hide «Otro» under it): the way on is then the
+// answers, and the first of them is on the screen as the step is drawn.
+async function answersInView(page, where) {
+  const r = await page.evaluate(() => { const a = document.querySelector('#screen .opt, #slotIn'); if (!a) return null; const x = a.getBoundingClientRect(); return { top: Math.round(x.top), bottom: Math.round(x.bottom), h: innerHeight }; });
+  assert.ok(r && r.top >= 0 && r.bottom <= r.h, where + ': the first answer is not on the screen: ' + JSON.stringify(r));
+}
 // Every control a finger taps in the step is at least 48 px both ways (a word to place may be narrower than tall: 48 px wide too).
 async function fingers(page, where) {
   const small = await page.evaluate(() => [...document.querySelectorAll('#screen button, #screen summary, .lhead button, #cdone button')]
@@ -35,6 +42,20 @@ async function fingers(page, where) {
   assert.deepStrictEqual(small, [], where + ': controls under 48 px');
 }
 const said = page => page.evaluate(() => (document.getElementById('lessonLive') || {}).textContent || '');
+// What a step needs is never under its bar when the step opens: the phrase and its two speeds, the sound question, the
+// answer to give and its help, the cue to recall, what was told (a list that goes on, as the new words, may go under).
+async function uncovered(page, where) {
+  const hidden = await page.evaluate(() => {
+    const fwd = document.querySelector('#screen .fwd, #cdone .fwd');
+    if (!fwd || getComputedStyle(fwd).position !== 'sticky') return [];
+    const top = fwd.getBoundingClientRect().top, H = innerHeight;
+    return [...document.querySelectorAll('#screen .pmain .phrase .en, #screen .speeds .btn, #sndAsk, #screen .cue, #screen [data-a=help], #screen .qcard, #screen [data-a=reveal], #confirmList, #slotIn')]
+      .filter(e => e.offsetParent && !fwd.contains(e))
+      .filter(e => { const r = e.getBoundingClientRect(); return r.top < H - 1 && r.bottom > top + 2; })
+      .map(e => (e.innerText || e.id || e.className).replace(/\s+/g, ' ').trim().slice(0, 30));
+  });
+  assert.deepStrictEqual(hidden, [], where + ': under the bar');
+}
 // What the two buttons of a phrase light up, in order, while it plays by itself.
 const watchSpeeds = page => page.evaluate(() => {
   window.__lit = [];
@@ -55,7 +76,8 @@ async function walk(page, who, o) {
     const text = await clean(page, where);
     hasNot(text, 'Safari', where + ': nothing sends the learner to another browser');
     await fingers(page, where);
-    if (!['gender', 'learnerG', 'ex', 'tip'].includes(t)) await barInView(page, where);
+    if (!['gender', 'learnerG', 'ex', 'tip'].includes(t)) await (await page.locator('#screen .fwd > #next:disabled').count() ? answersInView : barInView)(page, where);
+    if (o.uncovered) await uncovered(page, where);
     if (t === 'phrase') {
       const ph = await page.evaluate(() => { const c = document.querySelector('#screen .phrase'); return { en: c.querySelector('.en').innerText.trim(), es: (c.querySelector('.es') || {}).innerText || '' }; });
       known[ph.es.trim()] = ph.en; known[ph.en] = ph.es.trim();
@@ -158,7 +180,7 @@ module.exports = {
     await page.waitForFunction(() => window.__spoken.length >= 2);
     const rates = (await page.evaluate(() => window.__spoken)).map(x => +x.split(' ').pop());
     assert.ok(rates.length === 2 && rates[0] < rates[1], 'the slow speed, then the normal one: ' + rates);
-    has(await page.locator('#sayInvite').innerText(), 'Ahora dila en voz alta, como te salga.');
+    has(await page.locator('#sayInvite').innerText(), 'Dila en voz alta, como te salga.');
     // A tap on a speed while it plays by itself: only that speed, nothing after it.
     await page.locator('#said').click();
     await page.locator('#screen').waitFor();
@@ -203,13 +225,40 @@ module.exports = {
     assert.ok(b.wrongShown || c.wrongShown, 'a wrong answer was tried at least once');
     await page.context().close();
 
+    // The smallest iPhone (SE, 375×667): Hernán's whole first class again, nothing a step needs under its bar.
+    page = T.page = await open(T.browser, { userAgent: WHATSAPP, sr: true, width: 375, height: 667 });
+    await page.context().addInitScript(fakeSynth, 'long');
+    await firstRun(page, { name: 'Hernán', about: 'me gusta el fútbol, soy del Colo, y mis nietos', stay: true });
+    await page.locator('#screen[data-t=phrase]').waitFor();
+    const se = await walk(page, 'hernan SE', { g: 'he', ext: '0', uncovered: true });
+    assert.ok(se.seen.includes('talk'), se.seen.join(' '));
+    await snap(page, 'player-end-se');
+    await page.context().close();
+
     // Large text (149 %, as Hernán's phone) on a small phone: the way on is still on the first screen of each step.
     page = T.page = await open(T.browser, { width: 360, height: 640, font: 149 });
     await firstRun(page, { name: 'Hernán', about: 'me gusta el fútbol, soy del Colo', stay: true });
     await page.locator('#screen[data-t=phrase]').waitFor();
     await barInView(page, 'large text, first phrase');
+    // with large text the bar keeps only its buttons (its words go back into the page): never over a quarter of the screen
+    assert.ok(await page.evaluate(() => document.querySelector('#screen .fwd').offsetHeight <= innerHeight * 0.25 + 1), 'a small bar with large text');
+    has(await page.locator('#sayInvite').innerText(), 'Toca «Lento»');
     await page.locator('#said').click();
     await page.locator('#screen[data-t=confirm]').waitFor();
     await barInView(page, 'large text, confirmation');
+    await page.context().close();
+
+    // The spoken class waits on home once his last two answers to it were «Hoy prefiero seguir solo aquí»: answers,
+    // not classes. Class 3 ended without the offer (it was waiting on home already); class 4 does not bring it back.
+    page = T.page = await open(T.browser, Object.assign({ userAgent: WHATSAPP }, PHONE));
+    const yesterday = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+    await seed(page, { v: 2, name: 'Hernán', door: 'cero', about: 'me gusta el fútbol', topics: ['soccer'], interests: [], set: Object.assign({}, SET, { pace: 3 }), vals: {}, avatar: { b: '', w: {} },
+      classes: [1, 2, 3].map(k => Object.assign({ lesson: 'soccer-' + k, date: yesterday, values: {}, t: 'Una clase', n: 3 }, k < 3 ? { solo: 1 } : {})) });
+    await page.locator('#classCard [data-a=start][data-v="soccer-4"]').click();
+    await walk(page, 'hernan class 4', { g: 'he', ext: '0' });
+    has(await page.locator('#cnext').innerText(), 'Listo, volver al inicio', 'class 4 ends without the spoken class');
+    await page.locator('#cnext').click();
+    await more(page);
+    assert.strictEqual(await page.locator('#tutorOffer').count(), 1, 'it waits on home, under «Más opciones»');
   }
 };

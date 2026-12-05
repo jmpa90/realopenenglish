@@ -55,8 +55,40 @@ screen 14 → 0 and 15 → 0, controls under 48 px 49 → 0 and 67 → 0.
 
 "Taller than the phone": the steps whose first screen does not hold the whole step. Since the action bar is sticky,
 every step's way on is on the first screen whatever its height; what is left below the fold is secondary (the new
-words of a phrase, the longer reason of «Fíjate»). The checkpoint keeps its 32 screens: twelve phrases recalled and
-twelve heard is the course plan's, not the player's (remaining issues).
+words of a phrase, the longer reason of «Fíjate»). The week's review was then left at 32 screens; the second round
+below shortened it.
+
+## Second round (the coordinator's decisions, 5 Dec 2026)
+
+- **Tu minuto for a 68-year-old** (course plan, decision 12): at most six of the week's phrases, spaced across its
+  classes (one a class first, the learner's own words first): three said from memory, three heard with the Spanish
+  hidden, two questions (those its six phrases answer first), then the six in a row, and the same close
+  ("¡Clase terminada!", what was understood, the keepsake, next week's name). `minuteSet` and `minuteQuestions` in
+  `js/logic.js` choose them; the class keeps the six it played (`refs`), so its end screen, the spoken class and
+  "Mi avance" speak of the same six. The checkpoint files keep their twelve.
+
+  | Tu minuto of week 1 | Steps | Taps | Words of instruction |
+  |---|---|---|---|
+  | B (Hernán) | 32 → **14** | 58 → **19** | 556 → **205** |
+  | A (Camila) | 32 → **14** | 58 → **19** | 564 → **213** |
+
+  About three and a half minutes at a calm pace (three recalls, three phrases heard, two questions, the six in a
+  row), against about ten.
+- **«Lento» shows a snail** (the turtle read as a car); «Normal» keeps the speaker.
+- **The smallest iPhone (SE, 375×667).** Both learners' whole week walked at that size: on every step the phrase,
+  its two speed buttons, the sound question, the answer to give and its help, the cue to recall and what was told
+  are above the bar when the step opens. To get there: "Así suena:" sits on the line of the respelling, "¿No se
+  oye?" moved beside the step's name (a 48 px target that adds no height), the say line is one line ("Dila en voz
+  alta, como te salga."), the capitals note of the first phrase went (a note on how a word is said, decision 11),
+  the end of a class has no wordmark and a smaller drawing on a short screen, and a bar whose button is still off
+  (an answer to choose first) waits after the answers instead of covering them (a long list, as the other teams
+  of class 4, would hide «Otro» under it). Tu minuto's six, with their Spanish, fit one screen. What can still go
+  under the bar is a list that goes on (the new words of a phrase, the end of a class): it scrolls up above it.
+- **Large text** ("Muy grande" and 149 %): a step is two or three screens tall, so the bar keeps only its buttons
+  (its words go back into the page past a quarter of the screen; 17 % at 375×667) and the fade above the bar
+  lets a tap through to what shows under it. Nothing is out of reach: a scroll brings it above the bar.
+- **The spoken class waits on home** once the learner's last two answers to its offer were "Hoy prefiero seguir
+  solo aquí": answers, not classes (`tutorAlone`; a class it was not offered after no longer brings it back).
 
 ## What changed, step by step
 
@@ -75,7 +107,7 @@ Screenshots (iPhone 13, what the learner sees before any scroll) are in `docs/ux
 | **¿Te pasó?** | B, who heard nothing, saw a disabled dashed "Sí, la escuché" and had to scroll for "Todavía no" | «Todavía no» and «Sí, la escuché» side by side in the bar; the question in one line | [before](ux-lesson-player/before-hunt.png) · [after](ux-lesson-player/after-hunt.png) |
 | **Recuerda / Inténtalo primero** | «Me acordé» off the screen on long phrases; the full instruction repeated on each of twelve recalls | Both answers in the bar; the phrase card has its listen button; after the first recall only "¿Cómo se dice en inglés?" | [before](ux-lesson-player/before-recall.png) · [after](ux-lesson-player/after-recall.png) |
 | **¿Seguimos con dos frases más?** | Fine, 31 words | The same buttons in the bar; 19 words | — |
-| **Escucha** (the week's review) and **Ahora, todas seguidas** | "Otra vez" and "Más lento" in other words and colours than the phrase step's | The same «Lento» and «Normal» as a phrase; the answer in the bar, then the meaning and «Continuar»; after the first, only "¿La entendiste?" | [before](ux-lesson-player/before-listen.png) · [after](ux-lesson-player/after-listen.png) |
+| **Escucha** (the week's review) and **Ahora, todas seguidas** | "Otra vez" and "Más lento" in other words and colours than the phrase step's; twelve phrases recalled, twelve heard, five questions | The same «Lento» and «Normal» as a phrase; the answer in the bar, then the meaning and «Continuar»; after the first, only "¿La entendiste?". Six phrases, two questions (second round) | [before](ux-lesson-player/before-listen.png) · [after](ux-lesson-player/after-listen.png) |
 | **Pregúntame tú**, **Escucha a alguien** (weeks 4 and 5 on; not in the walked classes) | | The same bar and the same two speed buttons | — |
 | **End of a class** | A 160 px drawing pushed «Continuar» under the fold in every class; the spoken class (ChatGPT) was a screen of its own after every class, though B declined it every time | A smaller drawing on a phone; «Continuar» in the bar; "Sí, probemos" of the hidden-Spanish offer is no longer a second main button; after two «Hoy prefiero seguir solo aquí» in a row the spoken class waits on home, under «Más opciones» (one tap less a class from class 3) | [before](ux-lesson-player/before-end.png) · [after](ux-lesson-player/after-end.png) |
 
@@ -83,7 +115,7 @@ Screenshots (iPhone 13, what the learner sees before any scroll) are in `docs/ux
 
 - **Text size.** Nothing in a step is under 16 px; instructions are 18 px (`.lead`), the phrase 36 px, the blue line
   24 px. With large text (149 % as Hernán's phone, 200 % at 320 px) the bar keeps only its buttons when its words
-  would take it over three tenths of the screen: the words go back into the page above it (`js/player.js`,
+  would take it over a quarter of the screen: the words go back into the page above it (`js/player.js`,
   `afterRender`), so a bar never covers the step.
 - **Targets.** Every control of a step is at least 48×48 px (the walk's new section checks it on every screen):
   "¿No se oye?", "Ver mi frase en inglés", "¿No suena? Ver la frase escrita", "¿Por qué?" and a word of one letter
@@ -110,15 +142,19 @@ Screenshots (iPhone 13, what the learner sees before any scroll) are in `docs/ux
   the bar's buttons on the screen.
 - Sections 16, 23, 24, 26 and 43 follow the new words and buttons (the long "lento y después normal" button is
   gone; the sound check has two answers; the in-app hint is gone; "Fíjate"'s feedback is in the bar).
-- `tests/logic.test.js`: `pronAids` (no aid on how a word is said before week 5) and `soundShown` follow one rule.
+- Second round: section 48 walks Hernán's whole first class again at 375×667 and checks that nothing a step needs is
+  under its bar, that with large text the bar is at most a quarter of the screen, and that after two «Hoy prefiero
+  seguir solo aquí» and a class without the offer, his next class ends without it and it waits on home; section 21
+  checks week 3's Tu minuto (three recalls, three heard, two questions, the six from all four classes of the week).
+- `tests/logic.test.js`: `pronAids` (no aid on how a word is said before week 5) and `soundShown` follow one rule;
+  `minuteSet` and `minuteQuestions` (six spaced across the week, own words first, the questions its phrases answer);
+  `tutorAlone` (answers, not classes).
 - `tests/notice.test.js`: the action bar receives "Fíjate"'s feedback.
 
 ## Remaining issues
 
-1. **The week's review is long.** "Yo en un minuto" (class 6) is 32 steps and 58 taps, about ten minutes for B:
-   twelve phrases recalled, twelve heard, five questions and the minute. Twelve and twelve is the course plan's
-   (`docs/course-plan.md`), not the player's; a lighter week 1 (six and six, as "De vuelta" does) is the owner's
-   call.
+1. **Tu repaso** (the mid-week review, weeks 3 on) keeps its six recalls and four phrases heard; only Tu minuto
+   was shortened.
 2. **The first phrase of all cannot play by itself**: it opens after the first run's start, which waits for the
    lesson file, and a phone plays sound only right after a tap on the screen. The bar asks for «Lento» instead.
 3. **A guest inside WhatsApp stays inside WhatsApp.** Their progress lives in WhatsApp's browser; opening Safari
