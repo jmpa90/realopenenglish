@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "id": "travel-7",
+  "topic": "travel",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuándo y dónde",
+  "goal_es": "Vas a poder decir qué hay cerca de tu casa, qué día prefieres para viajar y por cuántos días quieres ir, y preguntar por el bus.",
+  "slots": [
+    {"id": "near", "type": "choice", "ask_es": "¿Qué hay cerca de tu casa?", "options": [
+      {"en": "a beach", "es": "una playa", "say": "a biich"},
+      {"en": "a river", "es": "un río", "say": "a RI-ver"},
+      {"en": "a lake", "es": "un lago", "say": "a leik"},
+      {"en": "a hill", "es": "un cerro", "say": "a jil"},
+      {"en": "a big park", "es": "un parque grande", "say": "a big park"},
+      {"en": "an airport", "es": "un aeropuerto", "say": "an ER-port"}
+    ]},
+    {"id": "day", "type": "choice", "ask_es": "¿Qué día te gusta más para viajar?", "options": [
+      {"en": "Monday", "es": "lunes", "say": "MAN-dei"},
+      {"en": "Tuesday", "es": "martes", "say": "TUS-dei"},
+      {"en": "Wednesday", "es": "miércoles", "say": "UENS-dei"},
+      {"en": "Thursday", "es": "jueves", "say": "ZERS-dei"},
+      {"en": "Friday", "es": "viernes", "say": "FRAI-dei"},
+      {"en": "Saturday", "es": "sábado", "say": "SA-ter-dei"},
+      {"en": "Sunday", "es": "domingo", "say": "SAN-dei"}
+    ]},
+    {"id": "tdays", "type": "choice", "ask_es": "¿Por cuánto tiempo te gustaría ir de viaje?", "options": [
+      {"en": "two days", "es": "dos días", "say": "tu deis"},
+      {"en": "three days", "es": "tres días", "say": "zrii deis"},
+      {"en": "five days", "es": "cinco días", "say": "faiv deis"},
+      {"en": "a week", "es": "una semana", "say": "a uiik"},
+      {"en": "ten days", "es": "diez días", "say": "ten deis"},
+      {"en": "two weeks", "es": "dos semanas", "say": "tu uiiks"},
+      {"en": "a month", "es": "un mes", "say": "a manz"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "There's {near} near my home.", "es": "Hay {near} cerca de mi casa.", "say": "ders {near} nir mai joum"},
+    {"id": "p2", "en": "My favorite day to travel is {day}.", "es": "Mi día favorito para viajar es el {day}.", "say": "mai FEI-vrit dei tu TRA-vel is {day}"},
+    {"id": "p3", "en": "I want to go for {tdays}.", "es": "Quiero ir por {tdays}.", "say": "ai uant tu gou for {tdays}"},
+    {"id": "p4", "en": "Where is the bus station?", "es": "¿Dónde está el terminal de buses?", "say": "uer is de bas STEI-shon"},
+    {"id": "p5", "en": "Is the bus station near?", "es": "¿El terminal de buses queda cerca?", "say": "is de bas STEI-shon nir"}
+  ],
+  "words": [
+    {"en": "There's", "es": "hay", "say": "ders", "note_es": "Es la forma corta de There is. Se usa cuando hay una sola cosa."},
+    {"en": "near", "es": "cerca de", "say": "nir"},
+    {"en": "home", "es": "casa, hogar", "say": "joum"},
+    {"en": "day", "es": "día", "say": "dei"},
+    {"en": "for", "es": "por, para", "say": "for"},
+    {"en": "bus station", "es": "terminal de buses", "say": "bas STEI-shon"},
+    {"en": "the", "es": "el, la, los, las", "say": "de"}
+  ],
+  "tip": {
+    "id": "there-are",
+    "title_es": "Hay se dice There's",
+    "scene_es": "Cuentas qué hay cerca de tu casa.",
+    "phrases": ["p1"],
+    "focus": ["There's"],
+    "show": {"kind": "missing", "options": ["There's", "It's"]},
+    "text_es": "«Hay» se dice «There's». Va al comienzo de la frase.",
+    "why_es": "En español decimos «Hay un río cerca de mi casa». En inglés se empieza con There's y después va la cosa: «There's a river near my home». There's es la forma corta de There is y sirve cuando hay una sola cosa."
+  },
+  "hunt": [
+    {"en": "near", "es": "cerca de", "say": "nir"},
+    {"en": "bus station", "es": "terminal de buses", "say": "bas STEI-shon"},
+    {"en": "departures", "es": "salidas", "say": "di-PAR-chers", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "near", "options": ["near", "for", "day"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What's near your home?", "es": "¿Qué hay cerca de tu casa?", "say": "uats nir ior joum", "answer": "p1", "keywords": ["near", "home"]},
+    {"id": "q2", "en": "What's your favorite day to travel?", "es": "¿Qué día te gusta más para viajar?", "say": "uats ior FEI-vrit dei tu TRA-vel", "answer": "p2", "keywords": ["day"]},
+    {"id": "q3", "en": "How many days do you want?", "es": "¿Cuántos días quieres ir?", "say": "jau ME-ni deis du iu uant", "answer": "p3", "keywords": ["for"]}
+  ],
+  "review": [
+    {"lesson": "travel-5", "phrase": "p1"},
+    {"lesson": "travel-4", "phrase": "p1"},
+    {"lesson": "travel-1", "phrase": "p3"}
+  ]
+}

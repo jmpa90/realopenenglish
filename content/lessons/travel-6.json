@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "travel-6",
+  "topic": "travel",
+  "lesson": 6,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Yo y los viajes",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 1 a 5 y a contar en un minuto cómo te gusta viajar.",
+  "review": [
+    {"lesson": "travel-1", "phrase": "p1"},
+    {"lesson": "travel-4", "phrase": "p1"},
+    {"lesson": "travel-3", "phrase": "p1"},
+    {"lesson": "travel-1", "phrase": "p2"},
+    {"lesson": "travel-5", "phrase": "p1"},
+    {"lesson": "travel-2", "phrase": "p1"},
+    {"lesson": "travel-1", "phrase": "p3"},
+    {"lesson": "travel-2", "phrase": "p2"},
+    {"lesson": "travel-3", "phrase": "p2"},
+    {"lesson": "travel-4", "phrase": "p2"},
+    {"lesson": "travel-5", "phrase": "p2"},
+    {"lesson": "travel-5", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"lesson": "travel-1", "question": "q1"},
+    {"lesson": "travel-1", "question": "q2"},
+    {"lesson": "travel-4", "question": "q1"},
+    {"lesson": "travel-3", "question": "q1"},
+    {"lesson": "travel-5", "question": "q1"}
+  ]
+}
