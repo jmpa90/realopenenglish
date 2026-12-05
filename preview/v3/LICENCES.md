@@ -37,4 +37,10 @@ packages below (exact versions), with the fonts cut down to the Latin characters
 | Icons | Tabler Icons, `@tabler/icons` | 3.55.0 | MIT (`licences/MIT-Tabler-Icons.txt`) |
 | Pictures | Open Peeps by Pablo Stanley (drawings: CC0 1.0, public domain), composed with `@opeepsfun/open-peeps` (MIT) | 1.0.6 | CC0 1.0 / MIT (`licences/CC0-Open-Peeps.txt`) |
 
+## D · Día claro con vecinos and E · Vecinos a plena luz
+
+The two blends add nothing new. D uses B's fonts, icons and emoji plus three Open Peeps people (outline and clothes
+in B's blue and yellow); its font licence texts are in `d/fonts/`. E uses C's Newsreader (roman only), Instrument
+Sans, Tabler icons and four Open Peeps people; its font licence texts are in `e/fonts/`.
+
 No third-party logo or trademark is drawn anywhere; "Google" and "ChatGPT" appear only as words, as on the live page.

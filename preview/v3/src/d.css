@@ -1,0 +1,31 @@
+/* Direction D · Día claro con vecinos: B (white, blue, yellow, Lexend, Lucide, B's layouts) warmed with C's people.
+   Added to b.css: a warm white page and warm lines, a coral accent (Radix tomato), Open Peeps people on the
+   landing, at the end of a class and on "Sobre mí". */
+:root {
+  --page: #fffcf8; --line: #e6e0d8; --soft: #eef3ff; --coral: #e54d2e; --coral-text: #c2290c; --sun-soft: #fff3c4; --rose: #ffe9e2;
+}
+.eyebrow { background: var(--sun-soft); color: var(--ink); }
+.step { color: var(--coral-text); }
+.meta .ic, .topic .ic { color: var(--coral-text); }
+.progress { background: var(--line); }
+.brand em { position: relative; }
+.brand em::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.08em; height: .14em; border-radius: 1em; background: var(--sun); }
+
+/* the neighbour in the big tile */
+.t1 { overflow: hidden; align-items: end; background: var(--sun); }
+.t1 img { width: auto; height: 118%; max-height: none; margin-bottom: -26%; }
+.t3 img { width: 62%; }
+.cheer-art { width: min(11.5rem, 50vw); aspect-ratio: 1; padding: 0; overflow: hidden; display: grid; place-items: end center; background: var(--sun); }
+.cheer-art img { width: 86%; margin-bottom: -20%; }
+.me-art { background: var(--sun); }
+.words { background: var(--sun-soft); --line: #ecd9a0; }
+.feats li { background: var(--surface); }
+
+@media (min-width: 48em) {
+  .me-art { width: 6rem; }
+}
+@media (min-width: 64em) {
+  .t1 img { width: auto; }
+  .cheer-art { width: 17rem; }
+  .cheer-art img { width: 86%; }
+}
