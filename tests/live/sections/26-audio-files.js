@@ -16,7 +16,7 @@ function wav(seconds) {
   return b;
 }
 const PHRASE = 'I love cats.', BROKEN = 'I love', UNTIMED = 'I have a cat.';
-const IDX = { [audioKey(PHRASE)]: [[10, 70, 130], [5, 45, 85]], [audioKey(BROKEN)]: [0, 0], [audioKey(UNTIMED)]: [0, 0] };
+const IDX = { [audioKey(PHRASE)]: [[10, 70, 130], [5, 45, 85]], [audioKey(PHRASE, 'b')]: [[10, 70, 130], [5, 45, 85]], [audioKey(BROKEN)]: [0, 0], [audioKey(UNTIMED)]: [0, 0] };
 // The site with audio for the first class: the manifest, the index of pets-1, and a tone for every file asked.
 async function withAudio(page, asked) {
   const ctx = page.context(), json = body => ({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
@@ -65,6 +65,11 @@ module.exports = {
     for (let k = 0; k < 100 && !(asked.includes(key + '-s.wav') && asked.includes(key + '-n.wav')); k++) await page.waitForTimeout(50);
     assert.ok(asked.includes(key + '-s.wav') && asked.includes(key + '-n.wav'), 'both speeds of the phrase are fetched ahead: ' + asked);
     has(await page.locator('#view .card.phrase .saylab').innerText(), 'Así suena');
+    // The second person of a conversation ("Escucha a alguien") has a file of its own, in the other voice.
+    await page.evaluate(t => window.YEApp.say([{ text: t, lang: 'en', rate: 1, speed: 'normal', voice: 'b' }]), PHRASE);
+    for (let k = 0; k < 100 && !asked.includes(audioKey(PHRASE, 'b') + '-n.wav'); k++) await page.waitForTimeout(50);
+    assert.ok(asked.includes(audioKey(PHRASE, 'b') + '-n.wav'), 'voice b plays its own file: ' + asked);
+    await page.evaluate(() => { window.YEApp.say([]); window.__played.length = 0; });
     if (!can) {
       // No sound here: the file cannot start, and the phone's voice says the phrase instead. The class goes on.
       await page.locator('.btn[data-a=play][data-m=normal]').click();
@@ -115,6 +120,23 @@ module.exports = {
       assert.ok(look[0].includes('underline') && /rgba\(0, 0, 0, 0\)|transparent/.test(look[1]), 'underlined, not painted: ' + look);
       await page.context().close();
     }
+
+    // Without files, the phone's voice says the second person in another English voice (a man's when it can
+    // tell); with only one English voice, the same voice lower.
+    page = await firstPhrase(T.browser, 'long');
+    const voices = async list => page.evaluate(async list => {
+      window.speechSynthesis.getVoices = () => list.map(([lang, name]) => ({ lang, name }));
+      const heard = [], speak = window.speechSynthesis.speak;
+      window.speechSynthesis.speak = function (u) { heard.push((u.voice ? u.voice.name : '-') + (u.pitch && u.pitch !== 1 ? ' low' : '')); u.onstart && u.onstart(); setTimeout(() => u.onend && u.onend(), 5); };
+      window.YEApp.say([{ text: 'What did you do?', lang: 'en', rate: 1, voice: 'a' }, { text: 'I saw my family.', lang: 'en', rate: 1, voice: 'b' }]);
+      for (let k = 0; k < 100 && heard.length < 2; k++) await new Promise(r => setTimeout(r, 30));
+      window.speechSynthesis.speak = speak;
+      return heard;
+    }, list);
+    assert.deepStrictEqual(await voices([['en-US', 'Samantha'], ['en-US', 'Karen'], ['en-GB', 'Daniel'], ['es-MX', 'Paulina']]), ['Samantha', 'Daniel']);
+    assert.deepStrictEqual(await voices([['en-US', 'Samantha'], ['en-US', 'Karen']]), ['Samantha', 'Karen']);
+    assert.deepStrictEqual(await voices([['en-US', 'Samantha'], ['es-MX', 'Paulina']]), ['Samantha', 'Samantha low']);
+    await page.context().close();
 
     // The phone's voice (a phrase with a typed name, or no file): the words still light up, by its word events
     // when it has them and by an estimate when it has not.

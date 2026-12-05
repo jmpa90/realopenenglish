@@ -34,6 +34,11 @@ without the owner, and a private repository (so "free for open source" programme
 - Action 3, 5 Dec 2026: axe-core 4.14.1 on every screen of the walk, in all six jobs; serious and critical
   violations fail. First run: one finding on 42 screens (the "Así se lee" button's spoken name did not contain
   its visible words, WCAG 2.5.3), fixed in `js/player.js`.
+- Action 1, 5 Dec 2026: Kokoro-82M (`af_heart`; `am_michael` for the second person of "Escucha a alguien")
+  renders every sentence that has no typed name, slow and normal, in GitHub Actions (`tools/audio/README.md`);
+  the page plays the file and keeps the phone's voice as the fallback. First render: 9,092 sentences in 20 jobs,
+  343 MB (WebM/Opus and MP3), 7.8 runner hours, 74 minutes from start to the last file; only new or changed
+  sentences are rendered after that. The words light up as they are said, timed by the model's own durations.
 - Action 4, 5 Dec 2026: `tools/content_check/pronounce.py` checks every respelling against a vendored subset of
   CMUdict (131 kB, licence beside it), as warnings. First run: 1,321 respellings checked, 47 words not in the
   dictionary (names), 26 flagged. Three were errors and are fixed (*hard-working* stressed on the wrong word,

@@ -9,6 +9,10 @@ on:
         description: Render everything again (after a change of tools/audio/pins.json)
         type: boolean
         default: false
+      adopt:
+        description: Part files of an earlier run whose publish never ran, as RUNID-ATTEMPT:JOBS (e.g. 47528101332-1:20)
+        type: string
+        default: ''
   push:
     branches: [main]
     paths: ['content/**', 'js/logic.js', 'js/audiokey.js', 'tools/audio/**', '.github/workflows/audio.yml']
@@ -27,6 +31,9 @@ env:
   DISTRIBUTION_ID: E3NLA4606VQIAY
   SITE_URL: https://d1r7cqnu0knji5.cloudfront.net
   RUN_KEY: ${{ github.run_id }}-${{ github.run_attempt }}
+  # The first full render (5 Dec 2026), whose publish was refused for billing: its files are in the bucket and are
+  # adopted, not rendered again. Once indexed, plan.py drops it by itself (a part already in the indexes is done).
+  ADOPT_FIRST: 47528101332-1:20
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -42,9 +49,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: What is not rendered yet
         id: plan
+        env:
+          ADOPT_INPUT: ${{ inputs.adopt }}
         run: |
           node tools/audio/sentences.js --site "$SITE_URL" > all.json
-          python3 tools/audio/plan.py plan --sentences all.json --site "$SITE_URL" --out work ${{ inputs.all && '--all' || '' }} >> "$GITHUB_OUTPUT"
+          adopt() {  # RUNKEY:JOBS -> the addresses of that run's part files
+            [ -n "$1" ] && python3 -c "import sys; k, n = sys.argv[1].split(':'); print(' '.join('$SITE_URL/audio/%s/parts/%s-%d.json' % (sys.argv[2], k, i) for i in range(int(n))))" "$1" "$V"
+          }
+          V="$(python3 -c "import json; print(json.load(open('tools/audio/pins.json'))['version'])")"
+          python3 tools/audio/plan.py plan --sentences all.json --site "$SITE_URL" --out work --run-key "$RUN_KEY" \
+            --adopt $(adopt "$ADOPT_FIRST") $(adopt "$ADOPT_INPUT") ${{ inputs.all && '--all' || '' }} >> "$GITHUB_OUTPUT"
           echo "version=$(python3 -c "import json; print(json.load(open('tools/audio/pins.json'))['version'])")" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
@@ -57,6 +71,10 @@ jobs:
           V="${{ steps.plan.outputs.version }}"
           aws s3 cp --only-show-errors all.json "s3://$SITE_BUCKET/audio/$V/parts/$RUN_KEY-all.json" --content-type application/json --cache-control no-cache
           aws s3 cp --only-show-errors work/todo.json "s3://$SITE_BUCKET/audio/$V/parts/$RUN_KEY-todo.json" --content-type application/json --cache-control no-cache
+          aws s3 cp --only-show-errors work/pending.json "s3://$SITE_BUCKET/audio/$V/parts/$RUN_KEY-pending.json" --content-type application/json --cache-control no-cache
+          # Until a publish indexes them, the next run adopts these part files instead of rendering their sentences again.
+          aws s3 cp --only-show-errors work/pending.json "s3://$SITE_BUCKET/audio/$V/pending.json" --content-type application/json --cache-control no-cache
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/audio/$V/pending.json" --query Invalidation.Id --output text
 
   render:
     needs: plan
@@ -126,7 +144,8 @@ jobs:
         run: |
           V="${{ needs.plan.outputs.version }}"
           for i in $(seq 1 12); do curl -sS --fail -o all.json "$SITE_URL/audio/$V/parts/$RUN_KEY-all.json" && break; sleep 10; done
-          PARTS="$(python3 -c "import json, os; print(' '.join('$SITE_URL/audio/$V/parts/$RUN_KEY-%d.json' % k for k in json.loads(os.environ['SHARDS'])))")"
+          for i in $(seq 1 12); do curl -sS --fail -o pending.json "$SITE_URL/audio/$V/parts/$RUN_KEY-pending.json" && break; sleep 10; done
+          PARTS="$(python3 -c "import json; print(' '.join(json.load(open('pending.json'))))")"
           python3 tools/audio/plan.py publish --sentences all.json --site "$SITE_URL" --out work --parts $PARTS | tee result.txt
           grep '^changed=' result.txt >> "$GITHUB_OUTPUT"
           { echo '### Audio'; echo '```'; head -1 result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
@@ -146,4 +165,5 @@ jobs:
           if [ -f work/site/manifest.json ]; then
             aws s3 cp --only-show-errors work/site/manifest.json "s3://$SITE_BUCKET/audio/$V/manifest.json" --content-type "application/json; charset=utf-8" --cache-control "public, max-age=300"
           fi
-          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/audio/$V/manifest.json" "/audio/$V/idx/*" --query Invalidation.Id --output text
+          aws s3 cp --only-show-errors work/site/pending.json "s3://$SITE_BUCKET/audio/$V/pending.json" --content-type application/json --cache-control no-cache
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/audio/$V/manifest.json" "/audio/$V/idx/*" "/audio/$V/pending.json" --query Invalidation.Id --output text

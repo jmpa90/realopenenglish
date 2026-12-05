@@ -39,10 +39,11 @@ function audioIndex(name) {
 }
 // Waits for a lesson's index, but never long: a slow network leaves the class on the phone's voice.
 const audioFor = id => Promise.race([audioIndex(id), new Promise(ok => setTimeout(ok, 1500))]);
-const audioHas = text => !!text && !!audioFiles.fmt && audioFiles.idx.has(audioKeyOf(text));
-const audioUrl = (text, speed) => (audioHas(text) ? `${AUDIO_DIR}f/${audioKeyOf(text)}-${speed === 'slow' ? 's' : 'n'}.${audioFiles.fmt}` : null);
-function audioTimings(text, speed) {
-  const t = audioFiles.idx.get(audioKeyOf(text)), w = Array.isArray(t) ? t[speed === 'slow' ? 0 : 1] : null;
+// voice: 'b' for the second person of a conversation (js/app/hear.js), a file of its own in another voice.
+const audioHas = (text, voice) => !!text && !!audioFiles.fmt && audioFiles.idx.has(audioKeyOf(text, voice));
+const audioUrl = (text, speed, voice) => (audioHas(text, voice) ? `${AUDIO_DIR}f/${audioKeyOf(text, voice)}-${speed === 'slow' ? 's' : 'n'}.${audioFiles.fmt}` : null);
+function audioTimings(text, speed, voice) {
+  const t = audioFiles.idx.get(audioKeyOf(text, voice)), w = Array.isArray(t) ? t[speed === 'slow' ? 0 : 1] : null;
   return Array.isArray(w) ? w.map(x => x / 100) : null;
 }
 /* The next phrases are fetched ahead and kept as blobs (at most 40), so a tap plays at once and a class already
@@ -67,7 +68,7 @@ function audioStop() {
 /* One part of what is said (js/app/speech.js, say): its file when there is one, else the phone's voice. The same
    <audio> element plays everything: once a tap has started it, an iPhone lets it play the next part by itself. */
 function playPart(p, cb) {
-  const url = p.lang !== 'es' && p.speed ? audioUrl(p.text, p.speed) : null;
+  const url = p.lang !== 'es' && p.speed ? audioUrl(p.text, p.speed, p.voice) : null;
   if (!url) return speakPart(p, cb);
   const el = audioFiles.el || (audioFiles.el = new Audio());
   let over = false;
@@ -80,7 +81,7 @@ function playPart(p, cb) {
   // Nothing after eight seconds: the voice says it, unless the file is in fact playing (a busy phone, a late event).
   const dead = setTimeout(() => { if (!el.paused && el.currentTime > 0 && el.onplaying) el.onplaying(); else finish(voice); }, 8000);
   audioFiles.cancel = () => { finish(); try { el.pause(); } catch (e) {} };
-  el.onplaying = () => { clearTimeout(dead); cb.start(); karaokeStart(p.text, { el, starts: audioTimings(p.text, p.speed) }); };
+  el.onplaying = () => { clearTimeout(dead); cb.start(); karaokeStart(p.text, { el, starts: audioTimings(p.text, p.speed, p.voice) }); };
   el.onended = () => finish(() => { karaokeStop(); cb.end(); });
   el.preload = 'auto';
   el.dataset.url = url;   // which file this is, whatever copy of it plays

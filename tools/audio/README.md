@@ -25,7 +25,7 @@ voice, the speeds and the encoder settings. Changing any of them needs a new `ve
 
 | What | Version | Licence |
 |---|---|---|
-| [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), model and the voice `af_heart` | v1.0, ONNX export of kokoro-onnx `model-files-v1.1` (the export that reports phoneme durations) | Apache-2.0 (`LICENSE-Kokoro-82M.txt`, also stored beside the audio as `audio/<version>/LICENSE.txt`) |
+| [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), model and the voices `af_heart` and `am_michael` (the second person of a conversation) | v1.0, ONNX export of kokoro-onnx `model-files-v1.1` (the export that reports phoneme durations) | Apache-2.0 (`LICENSE-Kokoro-82M.txt`, also stored beside the audio as `audio/<version>/LICENSE.txt`) |
 | kokoro-onnx | 0.6.1 | MIT |
 | onnxruntime | 1.32.0 | MIT |
 | numpy | 2.5.5 | BSD-3-Clause |
