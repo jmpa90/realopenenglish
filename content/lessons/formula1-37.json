@@ -162,9 +162,9 @@
       "es": "¿Viste la largada?",
       "say": "did iu sii de start",
       "reply": {
-        "en": "No. I got up late.",
-        "es": "No. Me levanté tarde.",
-        "say": "nou ai gat ap leit"
+        "en": "No, I was late.",
+        "es": "No, llegué tarde.",
+        "say": "nou ai uas leit"
       }
     },
     {
