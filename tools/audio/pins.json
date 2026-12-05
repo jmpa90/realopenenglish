@@ -1,5 +1,5 @@
 {
-  "version": "k5",
+  "version": "k6",
   "about": "What the audio in the bucket was made with. A change of model, voice, speeds, pauses, loudness or encoder settings needs a new 'version': the pipeline then renders everything again into audio/<version>/ and the page (AUDIO_DIR in js/app/audio.js) is pointed at it. 'voice_b' is the second person of a conversation (sentences marked voice 'b').",
   "model_card": "https://huggingface.co/hexgrad/Kokoro-82M (Kokoro-82M v1.0, Apache-2.0)",
   "model": {
@@ -41,11 +41,15 @@
     "pause_cap": 0.4
   },
   "loudness": {
-    "lufs": -15.8,
-    "true_peak": -1.5,
-    "ceiling": -1.0,
-    "margin": 1.5,
-    "why": "Phones played k1/k2 too quietly (about -23.6 LUFS). EBU R128 integrated loudness by ffmpeg loudnorm, aimed at -15.8 so that the MP3 (which reads about 0.3 dB lower than the Opus file) lands near -16; true peak at most -1 dBTP in every encoded file."
+    "lufs": -15.9,
+    "true_peak": -2.0,
+    "margin": 1.0,
+    "ceiling": -1.5,
+    "range": [
+      -17.0,
+      -15.0
+    ],
+    "why": "Phones played k1 and k2 too quietly (k2: -24.9 to -22.4 LUFS, median -23.5, true peaks -5 to -9 dBTP). Every file is -16 LUFS integrated within 1 LU and at most -1.5 dBTP true peak, in both formats (EBU R128): aimed at -15.9 so that the MP3, which reads about 0.3 dB lower than the Opus file, and the Opus file both land near -16. tools/audio/measure.py checks every file after the render and fails the job otherwise (docs/audio-loudness.md)."
   },
   "formats": [
     "webm",

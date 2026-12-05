@@ -171,42 +171,45 @@ def loudness(ffmpeg, path_or_pcm):
     return float(m['input_i']), float(m['input_tp'])
 
 
-def tame_peaks(ffmpeg, pcm, i, tp):
-    """The model often starts a phrase with one burst 3 to 6 dB above the rest of it, and -16 LUFS under the peak
-    ceiling leaves about 14 dB between loudness and peak. A lookahead limiter, run at four times the rate so that it
-    sees true peaks, holds the peaks to that distance (less a margin for the encoder); it touches those bursts and
-    little else. Returns (pcm, whether it limited)."""
-    L = PINS['loudness']
-    room = L['true_peak'] - L['lufs'] - L['margin']
-    if tp - i <= room or i + room > -0.1:
-        return pcm, False
-    lim = max(0.0625, 10 ** ((i + room) / 20))
+def limit(ffmpeg, pcm, ceiling_db):
+    """A lookahead limiter, run at four times the rate so that it sees true peaks, holding the peaks to ceiling_db
+    (dBFS); it touches the bursts above it and nothing else."""
+    lim = max(0.0625, min(1.0, 10 ** (ceiling_db / 20)))
     af = f'aresample={SR * 4},alimiter=limit={lim:.4f}:attack=2:release=40:level=disabled:latency=1,aresample={SR}'
     r = subprocess.run([ffmpeg, '-hide_banner', '-nostats', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', 'pipe:0', '-af', af,
                         '-f', 's16le', '-ar', str(SR), '-ac', '1', 'pipe:1'], input=pcm, capture_output=True)
     if r.returncode or len(r.stdout) < len(pcm) * 0.9:
         raise RuntimeError('alimiter: ' + r.stderr.decode()[-300:])
-    return r.stdout[:len(pcm)], True
+    return r.stdout[:len(pcm)]
 
 
-def loudnorm(ffmpeg, pcm, gain_db=0.0):
-    """The PCM at the pinned loudness (pins.json 'loudness'): measured by ffmpeg's loudnorm (EBU R128 integrated
-    loudness and true peak), its peaks tamed (tame_peaks) and measured again, then one gain for the whole file, as
-    loudnorm's second pass does in linear mode (never its dynamic mode, which on a two-second phrase is audible): to
-    the target loudness, or less when the true peak would pass the ceiling. gain_db lowers it further (used when the
-    encoder pushed a peak over). Returns (pcm, how: 'linear', 'limited', '+capped' when the peak held the gain)."""
-    L = PINS['loudness']
-    i, tp = loudness(ffmpeg, pcm)
-    pcm, limited = tame_peaks(ffmpeg, pcm, i, tp)
-    if limited:
-        i, tp = loudness(ffmpeg, pcm)
-    want = L['lufs'] - i
-    g = min(want, L['true_peak'] - tp) + gain_db
-    r = subprocess.run([ffmpeg, '-hide_banner', '-nostats', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', 'pipe:0', '-af', f'volume={g:.2f}dB',
+def gain(ffmpeg, pcm, db):
+    r = subprocess.run([ffmpeg, '-hide_banner', '-nostats', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', 'pipe:0', '-af', f'volume={db:.2f}dB',
                         '-f', 's16le', '-ar', str(SR), '-ac', '1', 'pipe:1'], input=pcm, capture_output=True)
     if r.returncode or len(r.stdout) < len(pcm) * 0.9:
         raise RuntimeError('volume: ' + r.stderr.decode()[-300:])
-    return r.stdout, ('limited' if limited else 'linear') + ('+capped' if g < want + gain_db - 0.01 else '')
+    return r.stdout
+
+
+def loudnorm(ffmpeg, pcm, extra=0.0, shift=0.0):
+    """The PCM at the pinned loudness (pins.json 'loudness'), in two passes as ffmpeg's loudnorm does: the first
+    measures it (EBU R128 integrated loudness and true peak, by loudnorm), the second applies one gain for the whole
+    file (loudnorm's linear mode; its dynamic mode is audible on a two-second phrase). The model often starts a
+    phrase with one burst 3 to 6 dB above the rest of it, and the target leaves only 'lufs' to 'true_peak' between
+    loudness and peak: before the gain, a limiter holds the peaks to that distance less 'margin' (and less `extra`,
+    which the caller raises when the encoder pushed a peak over the ceiling), measured again until they fit. So the
+    loudness is always the target (moved by `shift` when an encoded file read outside the range) and the peaks give
+    way, never the other way round. Returns (pcm, passes of the limiter)."""
+    L = PINS['loudness']
+    target = L['lufs'] + shift
+    room = L['true_peak'] - target - L['margin'] - extra
+    i, tp = loudness(ffmpeg, pcm)
+    passes = 0
+    while tp - i > room + 0.1 and passes < 4:
+        pcm = limit(ffmpeg, pcm, i + room - 0.6 - 0.4 * passes)   # the limiter lets a little through: aim under
+        i, tp = loudness(ffmpeg, pcm)
+        passes += 1
+    return gain(ffmpeg, pcm, target - i), passes
 
 
 def clean_onset(audio, tm):
@@ -377,22 +380,27 @@ def main():
                 if len(y) < SR * 0.15:
                     raise RuntimeError('no sound')
                 raw = (np.clip(y, -1, 1) * 32767).astype('<i2').tobytes()
-                off, again = 0.0, ''
+                L, extra, shift = PINS['loudness'], 0.0, 0.0
                 for attempt in range(5):
-                    pcm, how = loudnorm(ffmpeg, raw, off)
+                    pcm, passes = loudnorm(ffmpeg, raw, extra, shift)
                     tps = []
                     for codec in PINS['formats']:
                         p = out / 'f' / f'{s["id"]}-{tag}.{codec}'
                         encode(ffmpeg, pcm, p, codec)
                         tps.append(loudness(ffmpeg, p))
-                    over = max(tp for _, tp in tps) - PINS['loudness']['ceiling']
-                    if over <= 0:
+                    over = max(tp for _, tp in tps) - L['ceiling']
+                    off = [li for li, _ in tps if not L['range'][0] <= li <= L['range'][1]]
+                    if over <= 0 and not off:
                         break
-                    off -= over + 0.1   # the encoder pushed a peak over: the whole file a little lower, and again
-                    again = '+again'
+                    extra += max(over, 0) + 0.3 if over > 0 else 0   # the encoder pushed a peak over: hold the peaks lower
+                    hi = max(li for li, _ in tps) - L['range'][1]
+                    lo = L['range'][0] - min(li for li, _ in tps)
+                    shift += -(hi + 0.2) if hi > 0 else (lo + 0.2) if lo > 0 else 0
                 else:
-                    raise RuntimeError(f'true peak {over + PINS["loudness"]["ceiling"]:.2f} dBTP after five tries')
-                how += again
+                    raise RuntimeError(f'loudness {[round(li, 2) for li, _ in tps]} LUFS, true peak {max(tp for _, tp in tps):.2f} dBTP after five tries')
+                how = f'limited x{passes}' if passes else 'gain only'
+                if attempt:
+                    how += ' +again'
                 lufs[how] = lufs.get(how, 0) + 1
                 lufs['i'].append(tps[-1][0]); lufs['tp'].append(max(tp for _, tp in tps))
                 size += sum((out / 'f' / f'{s["id"]}-{tag}.{codec}').stat().st_size for codec in PINS['formats'])
