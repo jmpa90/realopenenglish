@@ -70,7 +70,7 @@
       ]}
     },
     {
-      "id": "gardening", "kind": "hobby", "name_es": "Jardín y plantas", "emoji": "🌱", "sessions": 3,
+      "id": "gardening", "kind": "hobby", "name_es": "Jardín y plantas", "emoji": "🌱", "sessions": 12,
       "search_en": ["garden tour", "growing tomatoes"],
       "keywords": ["jardin", "jardines", "jardiner*", "planta*", "huerto*", "huerta*", "flor", "flores", "rosas", "suculenta*", "cactus", "arbol*", "regar", "riego", "sembrar", "siembra", "cosecha*", "tomates", "maceta*", "macetero*", "compost*", "invernadero", "parcela", "campo", "cesped", "pasto", "podar", "poda", "bonsai", "orquidea*"]
     },

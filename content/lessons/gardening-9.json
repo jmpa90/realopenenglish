@@ -1,0 +1,361 @@
+{
+  "format": 2,
+  "id": "gardening-9",
+  "topic": "gardening",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hice con mis plantas",
+  "goal_es": "Vas a poder contar cuándo regaste, qué plantaste, qué compraste, adónde fuiste y decir que te gustó.",
+  "slots": [
+    {
+      "id": "whenw",
+      "type": "choice",
+      "ask_es": "¿Cuándo regaste la última vez?",
+      "options": [
+        {
+          "en": "today",
+          "es": "hoy",
+          "say": "tu-DEI"
+        },
+        {
+          "en": "this morning",
+          "es": "esta mañana",
+          "say": "dis MOR-ning"
+        },
+        {
+          "en": "yesterday",
+          "es": "ayer",
+          "say": "IES-ter-dei"
+        },
+        {
+          "en": "last night",
+          "es": "anoche",
+          "say": "last nait"
+        },
+        {
+          "en": "on Sunday",
+          "es": "el domingo",
+          "say": "on SAN-dei"
+        },
+        {
+          "en": "last week",
+          "es": "la semana pasada",
+          "say": "last uiik"
+        }
+      ]
+    },
+    {
+      "id": "planted",
+      "type": "choice",
+      "ask_es": "¿Qué plantaste la última vez?",
+      "options": [
+        {
+          "en": "flowers",
+          "es": "flores",
+          "say": "FLAU-ers"
+        },
+        {
+          "en": "herbs",
+          "es": "hierbas",
+          "say": "erbs"
+        },
+        {
+          "en": "tomatoes",
+          "es": "tomates",
+          "say": "to-MEI-tous"
+        },
+        {
+          "en": "lettuce",
+          "es": "lechugas",
+          "say": "LE-tis"
+        },
+        {
+          "en": "basil",
+          "es": "albahaca",
+          "say": "BEI-sil"
+        },
+        {
+          "en": "seeds",
+          "es": "semillas",
+          "say": "siids"
+        },
+        {
+          "en": "succulents",
+          "es": "suculentas",
+          "say": "SA-kiu-lents"
+        },
+        {
+          "en": "a tree",
+          "es": "un árbol",
+          "say": "a trii"
+        }
+      ]
+    },
+    {
+      "id": "bought",
+      "type": "choice",
+      "ask_es": "¿Qué fue lo último que compraste para tus plantas?",
+      "options": [
+        {
+          "en": "a plant",
+          "es": "una planta",
+          "say": "a plant"
+        },
+        {
+          "en": "seeds",
+          "es": "semillas",
+          "say": "siids"
+        },
+        {
+          "en": "soil",
+          "es": "tierra",
+          "say": "soil"
+        },
+        {
+          "en": "a pot",
+          "es": "un macetero",
+          "say": "a pat"
+        },
+        {
+          "en": "a big pot",
+          "es": "un macetero grande",
+          "say": "a big pat"
+        },
+        {
+          "en": "flowers",
+          "es": "flores",
+          "say": "FLAU-ers"
+        },
+        {
+          "en": "plant food",
+          "es": "abono",
+          "say": "plant fud"
+        }
+      ]
+    },
+    {
+      "id": "wentwhere",
+      "type": "choice",
+      "ask_es": "¿Adónde fuiste esta semana?",
+      "options": [
+        {
+          "en": "the nursery",
+          "es": "al vivero",
+          "say": "de NER-se-ri"
+        },
+        {
+          "en": "the market",
+          "es": "a la feria",
+          "say": "de MAR-ket"
+        },
+        {
+          "en": "the park",
+          "es": "al parque",
+          "say": "de park"
+        },
+        {
+          "en": "the supermarket",
+          "es": "al supermercado",
+          "say": "de SU-per-mar-ket"
+        },
+        {
+          "en": "a flower shop",
+          "es": "a una florería",
+          "say": "a FLAU-er shap"
+        },
+        {
+          "en": "the square",
+          "es": "a la plaza",
+          "say": "de skuer"
+        },
+        {
+          "en": "work",
+          "es": "al trabajo",
+          "say": "uerk"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I watered my plants {whenw}.",
+      "es": "Regué mis plantas {whenw}.",
+      "say": "ai UO-terd mai plants {whenw}"
+    },
+    {
+      "id": "p2",
+      "en": "I planted {planted}.",
+      "es": "Planté {planted}.",
+      "say": "ai PLAN-tid {planted}"
+    },
+    {
+      "id": "p3",
+      "en": "I bought {bought}.",
+      "es": "Compré {bought}.",
+      "say": "ai bot {bought}"
+    },
+    {
+      "id": "p4",
+      "en": "I went to {wentwhere}.",
+      "es": "Fui {wentwhere}.",
+      "say": "ai uent tu {wentwhere}"
+    },
+    {
+      "id": "p5",
+      "en": "I liked it a lot.",
+      "es": "Me gustó mucho.",
+      "say": "ai laikt it a lat"
+    }
+  ],
+  "words": [
+    {
+      "en": "watered",
+      "es": "regué",
+      "say": "UO-terd",
+      "note_es": "Es el pasado de water."
+    },
+    {
+      "en": "planted",
+      "es": "planté",
+      "say": "PLAN-tid",
+      "note_es": "Es el pasado de plant."
+    },
+    {
+      "en": "bought",
+      "es": "compré",
+      "say": "bot",
+      "note_es": "Es el pasado de buy, «comprar»."
+    },
+    {
+      "en": "went",
+      "es": "fui",
+      "say": "uent",
+      "note_es": "Es el pasado de go, «ir»."
+    },
+    {
+      "en": "liked",
+      "es": "me gustó",
+      "say": "laikt",
+      "note_es": "I liked it es «me gustó»."
+    },
+    {
+      "en": "a lot",
+      "es": "mucho, harto",
+      "say": "a lat"
+    }
+  ],
+  "tip": {
+    "id": "past-ed",
+    "title_es": "Lo que ya hiciste termina en -ed",
+    "scene_es": "Cuentas cuándo regaste tus plantas.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "watered"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "watered",
+        "water"
+      ]
+    },
+    "text_es": "Hoy: «I water». Lo que ya hiciste: «I watered», con -ed al final.",
+    "why_es": "Muchas acciones forman el pasado agregando -ed: water, watered; plant, planted. Otras cambian entera y se aprenden como palabras nuevas: buy es bought, go es went."
+  },
+  "hunt": [
+    {
+      "en": "watered",
+      "es": "regué, regó",
+      "say": "UO-terd"
+    },
+    {
+      "en": "planted",
+      "es": "planté, plantó",
+      "say": "PLAN-tid"
+    },
+    {
+      "en": "last frost",
+      "es": "la última helada",
+      "say": "last frost",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "bought",
+      "options": [
+        "bought",
+        "went",
+        "liked"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Did you water your plants?",
+      "es": "¿Regaste tus plantas?",
+      "say": "did iu UO-ter ior plants",
+      "answer": "p1",
+      "keywords": [
+        "watered"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you plant?",
+      "es": "¿Qué plantaste?",
+      "say": "uat did iu plant",
+      "answer": "p2",
+      "keywords": [
+        "planted"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What did you buy?",
+      "es": "¿Qué compraste?",
+      "say": "uat did iu bai",
+      "answer": "p3",
+      "keywords": [
+        "bought"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "gardening-8",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-8",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "gardening-7",
+      "phrase": "p1"
+    }
+  ]
+}

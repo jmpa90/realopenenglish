@@ -1,0 +1,353 @@
+{
+  "format": 2,
+  "id": "gardening-8",
+  "topic": "gardening",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo estuvo mi semana con las plantas",
+  "goal_es": "Vas a poder contar dónde estuviste el fin de semana, cómo estuvo el tiempo, cómo estaban tus plantas y cómo estabas tú ayer.",
+  "slots": [
+    {
+      "id": "wasat",
+      "type": "choice",
+      "ask_es": "¿Dónde estuviste el fin de semana pasado?",
+      "options": [
+        {
+          "en": "at home",
+          "es": "en la casa",
+          "say": "at joum"
+        },
+        {
+          "en": "in my garden",
+          "es": "en mi jardín",
+          "say": "in mai GAR-den"
+        },
+        {
+          "en": "on my balcony",
+          "es": "en mi balcón",
+          "say": "on mai BAL-ko-ni"
+        },
+        {
+          "en": "in the yard",
+          "es": "en el patio",
+          "say": "in de iard"
+        },
+        {
+          "en": "at the nursery",
+          "es": "en el vivero",
+          "say": "at de NER-se-ri"
+        },
+        {
+          "en": "at the market",
+          "es": "en la feria",
+          "say": "at de MAR-ket"
+        },
+        {
+          "en": "at the park",
+          "es": "en el parque",
+          "say": "at de park"
+        },
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        }
+      ]
+    },
+    {
+      "id": "weawas",
+      "type": "choice",
+      "ask_es": "¿Cómo estuvo el tiempo la semana pasada?",
+      "options": [
+        {
+          "en": "sunny",
+          "es": "soleado",
+          "say": "SA-ni"
+        },
+        {
+          "en": "hot",
+          "es": "caluroso",
+          "say": "jat"
+        },
+        {
+          "en": "cold",
+          "es": "frío",
+          "say": "kould"
+        },
+        {
+          "en": "rainy",
+          "es": "lluvioso",
+          "say": "REI-ni"
+        },
+        {
+          "en": "windy",
+          "es": "ventoso",
+          "say": "UIN-di"
+        },
+        {
+          "en": "cloudy",
+          "es": "nublado",
+          "say": "KLAU-di"
+        }
+      ]
+    },
+    {
+      "id": "pwere",
+      "type": "choice",
+      "ask_es": "¿Cómo estaban tus plantas?",
+      "options": [
+        {
+          "en": "fine",
+          "es": "bien",
+          "say": "fain"
+        },
+        {
+          "en": "happy",
+          "es": "felices",
+          "say": "JA-pi"
+        },
+        {
+          "en": "beautiful",
+          "es": "lindas",
+          "say": "BIU-ti-ful"
+        },
+        {
+          "en": "dry",
+          "es": "secas",
+          "say": "drai"
+        },
+        {
+          "en": "very thirsty",
+          "es": "con mucha sed",
+          "say": "VE-ri ZERS-ti"
+        },
+        {
+          "en": "a little sad",
+          "es": "un poco tristes",
+          "say": "a LI-tol sad"
+        }
+      ]
+    },
+    {
+      "id": "wasfeel",
+      "type": "choice",
+      "ask_es": "¿Cómo estabas ayer?",
+      "options": [
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "very happy",
+          "es": "muy feliz",
+          "say": "VE-ri JA-pi"
+        },
+        {
+          "en": "tired",
+          "es": "[cansado/a]",
+          "say": "TAI-erd"
+        },
+        {
+          "en": "calm",
+          "es": "[tranquilo/a]",
+          "say": "kam"
+        },
+        {
+          "en": "busy",
+          "es": "[ocupado/a]",
+          "say": "BI-si"
+        },
+        {
+          "en": "a little sad",
+          "es": "un poco triste",
+          "say": "a LI-tol sad"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I was {wasat} last weekend.",
+      "es": "El fin de semana pasado estuve {wasat}.",
+      "say": "ai uas {wasat} last UIIK-end"
+    },
+    {
+      "id": "p2",
+      "en": "It was {weawas} last week.",
+      "es": "La semana pasada estuvo {weawas}.",
+      "say": "it uas {weawas} last uiik"
+    },
+    {
+      "id": "p3",
+      "en": "My plants were {pwere}.",
+      "es": "Mis plantas estaban {pwere}.",
+      "say": "mai plants uer {pwere}"
+    },
+    {
+      "id": "p4",
+      "en": "How was your weekend?",
+      "es": "¿Cómo estuvo tu fin de semana?",
+      "say": "jau uas ior UIIK-end"
+    },
+    {
+      "id": "p5",
+      "en": "I was {wasfeel} yesterday.",
+      "es": "Ayer estaba {wasfeel}.",
+      "say": "ai uas {wasfeel} IES-ter-dei"
+    }
+  ],
+  "words": [
+    {
+      "en": "I was",
+      "es": "estaba, estuve",
+      "say": "ai uas"
+    },
+    {
+      "en": "last weekend",
+      "es": "el fin de semana pasado",
+      "say": "last UIIK-end"
+    },
+    {
+      "en": "It was",
+      "es": "estuvo, fue",
+      "say": "it uas"
+    },
+    {
+      "en": "last week",
+      "es": "la semana pasada",
+      "say": "last uiik"
+    },
+    {
+      "en": "were",
+      "es": "estaban, eran",
+      "say": "uer",
+      "note_es": "Es el was de varias cosas: My plants were."
+    },
+    {
+      "en": "your",
+      "es": "tu, tus",
+      "say": "ior"
+    },
+    {
+      "en": "yesterday",
+      "es": "ayer",
+      "say": "IES-ter-dei"
+    }
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Para lo que ya pasó: was",
+    "scene_es": "Te preguntan cómo estuvo el tiempo la semana pasada.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "was"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "was",
+        "is"
+      ]
+    },
+    "text_es": "Para contar lo que ya pasó, «is» y «am» cambian a «was».",
+    "why_es": "Hoy dices «It's sunny». Para la semana pasada, la misma palabra cambia: «It was sunny». Con I también: «I'm happy» hoy, «I was happy» ayer. Para varias cosas es were: «My plants were fine»."
+  },
+  "hunt": [
+    {
+      "en": "last week",
+      "es": "la semana pasada",
+      "say": "last uiik"
+    },
+    {
+      "en": "yesterday",
+      "es": "ayer",
+      "say": "IES-ter-dei"
+    },
+    {
+      "en": "what a day",
+      "es": "qué día",
+      "say": "uat a dei",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "were",
+      "options": [
+        "were",
+        "how",
+        "last"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where were you last weekend?",
+      "es": "¿Dónde estuviste el fin de semana pasado?",
+      "say": "uer uer iu last UIIK-end",
+      "answer": "p1",
+      "keywords": [
+        "was",
+        "weekend"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How was the weather?",
+      "es": "¿Cómo estuvo el tiempo?",
+      "say": "jau uas de UE-der",
+      "answer": "p2",
+      "keywords": [
+        "was"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How were your plants?",
+      "es": "¿Cómo estaban tus plantas?",
+      "say": "jau uer ior plants",
+      "answer": "p3",
+      "keywords": [
+        "were"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "gardening-7",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-4",
+      "phrase": "p3"
+    }
+  ]
+}

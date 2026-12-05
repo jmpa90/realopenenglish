@@ -1,0 +1,321 @@
+{
+  "format": 2,
+  "id": "gardening-5",
+  "topic": "gardening",
+  "lesson": 5,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien con quien hablo de plantas",
+  "goal_es": "Vas a poder hablar de una persona con la que conversas de plantas: quién es, cómo es con las plantas y cómo están sus plantas.",
+  "slots": [
+    {
+      "id": "gfriend",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas de plantas?",
+      "name_of": "person",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 15
+    },
+    {
+      "id": "rel",
+      "type": "choice",
+      "ask_es": "¿Quién es para ti?",
+      "options": [
+        {
+          "en": "friend",
+          "es": "amigo/a",
+          "say": "frend"
+        },
+        {
+          "en": "neighbor",
+          "es": "vecino/a",
+          "say": "NEI-ber"
+        },
+        {
+          "en": "partner",
+          "es": "pareja",
+          "say": "PART-ner"
+        },
+        {
+          "en": "mom",
+          "es": "mamá",
+          "say": "mam"
+        },
+        {
+          "en": "dad",
+          "es": "papá",
+          "say": "dad"
+        },
+        {
+          "en": "sister",
+          "es": "hermana",
+          "say": "SIS-ter"
+        },
+        {
+          "en": "daughter",
+          "es": "hija",
+          "say": "DO-ter"
+        },
+        {
+          "en": "son",
+          "es": "hijo",
+          "say": "san"
+        }
+      ]
+    },
+    {
+      "id": "gis",
+      "type": "choice",
+      "ask_es": "¿Cómo es con las plantas?",
+      "options": [
+        {
+          "en": "a good gardener",
+          "es": "bueno/a para las plantas",
+          "say": "a gud GAR-de-ner"
+        },
+        {
+          "en": "a great gardener",
+          "es": "excelente para las plantas",
+          "say": "a greit GAR-de-ner"
+        },
+        {
+          "en": "a plant lover",
+          "es": "amante de las plantas",
+          "say": "a plant LA-ver"
+        },
+        {
+          "en": "very patient",
+          "es": "muy paciente",
+          "say": "VE-ri PEI-shent"
+        },
+        {
+          "en": "a beginner",
+          "es": "principiante",
+          "say": "a bi-GUI-ner"
+        },
+        {
+          "en": "an expert",
+          "es": "experto/a",
+          "say": "an EK-spert"
+        }
+      ]
+    },
+    {
+      "id": "plantsare",
+      "type": "choice",
+      "ask_es": "¿Cómo están tus plantas hoy?",
+      "options": [
+        {
+          "en": "beautiful",
+          "es": "lindas",
+          "say": "BIU-ti-ful"
+        },
+        {
+          "en": "big",
+          "es": "grandes",
+          "say": "big"
+        },
+        {
+          "en": "green",
+          "es": "verdes",
+          "say": "griin"
+        },
+        {
+          "en": "healthy",
+          "es": "sanas",
+          "say": "JEL-zi"
+        },
+        {
+          "en": "happy",
+          "es": "felices",
+          "say": "JA-pi"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I talk to {gfriend} about plants.",
+      "es": "Hablo de plantas con {gfriend}.",
+      "say": "ai tok tu {gfriend} a-BAUT plants"
+    },
+    {
+      "id": "p2",
+      "en": "{pron} my {rel}.",
+      "es": "{pron} es mi {rel}.",
+      "say": "{pron} mai {rel}"
+    },
+    {
+      "id": "p3",
+      "en": "{pron} {gis}.",
+      "es": "{pron} es {gis}.",
+      "say": "{pron} {gis}"
+    },
+    {
+      "id": "p4",
+      "en": "{poss} plants are {plantsare}.",
+      "es": "Sus plantas están {plantsare}.",
+      "say": "{poss} plants ar {plantsare}"
+    },
+    {
+      "id": "p5",
+      "en": "{gfriend} is really nice.",
+      "es": "{gfriend} es muy simpático/a.",
+      "say": "{gfriend} is RII-li nais"
+    }
+  ],
+  "words": [
+    {
+      "en": "about",
+      "es": "de, sobre",
+      "say": "a-BAUT"
+    },
+    {
+      "en": "He's",
+      "es": "él es, él está",
+      "say": "jiis",
+      "note_es": "Es la forma corta de He is."
+    },
+    {
+      "en": "She's",
+      "es": "ella es, ella está",
+      "say": "shiis",
+      "note_es": "Es la forma corta de She is."
+    },
+    {
+      "en": "His",
+      "es": "su, sus (de él)",
+      "say": "jis"
+    },
+    {
+      "en": "Her",
+      "es": "su, sus (de ella)",
+      "say": "jer"
+    },
+    {
+      "en": "nice",
+      "es": "simpático, simpática",
+      "say": "nais"
+    }
+  ],
+  "tip": {
+    "id": "he-she",
+    "title_es": "He's para él, She's para ella",
+    "scene_es": "Cuentas quién es la persona con la que hablas de plantas.",
+    "phrases": [
+      "p2",
+      "p3"
+    ],
+    "focus": [
+      "{pron}"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "He's",
+        "She's"
+      ]
+    },
+    "text_es": "En inglés siempre se dice quién. Es «He's» para él y «She's» para ella.",
+    "why_es": "En español basta con decir «Es mi vecina». En inglés siempre se dice quién: «He's my neighbor» si es hombre, «She's my neighbor» si es mujer. La terminación 's es la forma corta de is, la misma palabra para «es» y para «está»."
+  },
+  "hunt": [
+    {
+      "en": "about",
+      "es": "de, sobre",
+      "say": "a-BAUT"
+    },
+    {
+      "en": "nice",
+      "es": "simpático, simpática",
+      "say": "nais"
+    },
+    {
+      "en": "plant people",
+      "es": "gente de plantas",
+      "say": "plant PII-pol",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "about",
+      "options": [
+        "about",
+        "nice",
+        "are"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Who do you talk to about plants?",
+      "es": "¿Con quién hablas de plantas?",
+      "say": "ju du iu tok tu a-BAUT plants",
+      "answer": "p1",
+      "keywords": [
+        "talk",
+        "about"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Who is {gfriend}?",
+      "es": "¿Quién es {gfriend}?",
+      "say": "ju is {gfriend}",
+      "answer": "p2",
+      "keywords": [
+        "my"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How are {poss} plants?",
+      "es": "¿Cómo están sus plantas?",
+      "say": "jau ar {poss} plants",
+      "answer": "p4",
+      "keywords": [
+        "plants",
+        "are"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "gardening-1",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "gardening-4",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-3",
+      "phrase": "p2"
+    }
+  ]
+}
