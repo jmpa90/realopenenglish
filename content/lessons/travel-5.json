@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "id": "travel-5",
+  "topic": "travel",
+  "lesson": 5,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Con quién quiero viajar",
+  "goal_es": "Vas a poder hablar de alguien con quien viajas o te gustaría viajar: quién es, cómo es y cuál es su lugar favorito.",
+  "slots": [
+    {"id": "tripmate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien viajas o quieres viajar?", "placeholder_es": "Solo su nombre, por ejemplo: Carmen", "max": 15},
+    {"id": "tmrel", "type": "choice", "ask_es": "¿Quién es para ti?", "options": [
+      {"en": "friend", "es": "amigo/a", "say": "frend"},
+      {"en": "partner", "es": "pareja", "say": "PART-ner"},
+      {"en": "sister", "es": "hermana", "say": "SIS-ter"},
+      {"en": "brother", "es": "hermano", "say": "BRA-der"},
+      {"en": "daughter", "es": "hija", "say": "DO-ter"},
+      {"en": "son", "es": "hijo", "say": "san"},
+      {"en": "grandkid", "es": "nieto/a", "say": "GRAND-kid"},
+      {"en": "mom", "es": "mamá", "say": "mam"}
+    ]},
+    {"id": "tmtrait", "type": "choice", "ask_es": "¿Cómo es esa persona en un viaje?", "options": [
+      {"en": "funny", "es": "divertido/a", "say": "FA-ni"},
+      {"en": "calm", "es": "tranquilo/a", "say": "kam"},
+      {"en": "quiet", "es": "callado/a", "say": "KUAI-et"},
+      {"en": "patient", "es": "paciente", "say": "PEI-shent"},
+      {"en": "happy", "es": "feliz", "say": "JA-pi"},
+      {"en": "nice", "es": "simpático/a", "say": "nais"}
+    ]},
+    {"id": "tmplace", "type": "choice", "ask_es": "¿Cuál es el lugar favorito de esa persona?", "options": [
+      {"en": "the beach", "es": "la playa", "say": "de biich"},
+      {"en": "the south", "es": "el sur", "say": "de sauz"},
+      {"en": "the north", "es": "el norte", "say": "de norz"},
+      {"en": "the countryside", "es": "el campo", "say": "de KAN-tri-said"},
+      {"en": "the city", "es": "la ciudad", "say": "de SI-ti"},
+      {"en": "the mountains", "es": "la cordillera", "say": "de MAUN-tens"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I want to travel with {tripmate}.", "es": "Quiero viajar con {tripmate}.", "say": "ai uant tu TRA-vel uiz {tripmate}"},
+    {"id": "p2", "en": "{pron} my {tmrel}.", "es": "{pron} es mi {tmrel}.", "say": "{pron} mai {tmrel}"},
+    {"id": "p3", "en": "{pron} very {tmtrait}.", "es": "{pron} es muy {tmtrait}.", "say": "{pron} VE-ri {tmtrait}"},
+    {"id": "p4", "en": "{poss} favorite place is {tmplace}.", "es": "Su lugar favorito es {tmplace}.", "say": "{poss} FEI-vrit pleis is {tmplace}"},
+    {"id": "p5", "en": "Who do you want to travel with?", "es": "¿Con quién quieres viajar?", "say": "ju du iu uant tu TRA-vel uiz"}
+  ],
+  "words": [
+    {"en": "with", "es": "con", "say": "uiz"},
+    {"en": "He's", "es": "él es, él está", "say": "jiis", "note_es": "Es la forma corta de He is."},
+    {"en": "She's", "es": "ella es, ella está", "say": "shiis", "note_es": "Es la forma corta de She is."},
+    {"en": "His", "es": "su (de él)", "say": "jis"},
+    {"en": "Her", "es": "su (de ella)", "say": "jer"},
+    {"en": "Who", "es": "quién", "say": "ju"}
+  ],
+  "tip": {
+    "id": "his-her",
+    "title_es": "His para él, Her para ella",
+    "scene_es": "Cuentas cuál es el lugar favorito de esa persona.",
+    "phrases": ["p4"],
+    "focus": ["{poss}"],
+    "show": {"kind": "missing", "options": ["His", "Her"]},
+    "text_es": "«Su» es «His» si es de él y «Her» si es de ella. Depende de la persona, no del lugar.",
+    "why_es": "En español «su» sirve para todo: su lugar, su casa, de él o de ella. En inglés hay que elegir según la persona: «His favorite place» si es un hombre, «Her favorite place» si es una mujer. Lo que viene después no cambia nada."
+  },
+  "hunt": [
+    {"en": "with", "es": "con", "say": "uiz"},
+    {"en": "favorite place", "es": "lugar favorito", "say": "FEI-vrit pleis"},
+    {"en": "travel buddy", "es": "compañero de viaje", "say": "TRA-vel BA-di", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "with", "options": ["with", "very", "who"]},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Who do you want to travel with?", "es": "¿Con quién quieres viajar?", "say": "ju du iu uant tu TRA-vel uiz", "answer": "p1", "keywords": ["with"]},
+    {"id": "q2", "en": "Who is {tripmate}?", "es": "¿Quién es {tripmate}?", "say": "ju is {tripmate}", "answer": "p2", "keywords": ["my"]},
+    {"id": "q3", "en": "What's {tripmate} like?", "es": "¿Cómo es {tripmate}?", "say": "uats {tripmate} laik", "answer": "p3", "keywords": ["very"]}
+  ],
+  "review": [
+    {"lesson": "travel-1", "phrase": "p3"},
+    {"lesson": "travel-4", "phrase": "p1"},
+    {"lesson": "travel-3", "phrase": "p3"}
+  ]
+}

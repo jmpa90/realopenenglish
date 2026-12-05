@@ -1,0 +1,81 @@
+{
+  "format": 2,
+  "id": "travel-10",
+  "topic": "travel",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Te fue bien en el viaje?",
+  "goal_es": "Vas a poder contar lo que no llevaste y lo que no hiciste en un viaje, y preguntarle a alguien cómo le fue y dónde se quedó.",
+  "slots": [
+    {"id": "missed", "type": "choice", "ask_es": "¿Qué se te olvidó llevar alguna vez en un viaje?", "options": [
+      {"en": "a jacket", "es": "chaqueta", "say": "a YA-ket"},
+      {"en": "sunscreen", "es": "bloqueador", "say": "SAN-skrin"},
+      {"en": "an umbrella", "es": "paraguas", "say": "an am-BRE-la"},
+      {"en": "my charger", "es": "mi cargador", "say": "mai CHAR-yer"},
+      {"en": "a towel", "es": "toalla", "say": "a TAU-el"},
+      {"en": "my glasses", "es": "mis lentes", "say": "mai GLA-sis"}
+    ]},
+    {"id": "didnt", "type": "choice", "ask_es": "¿Qué no hiciste en tu último viaje o paseo?", "options": [
+      {"en": "sleep well", "es": "dormí bien", "say": "sliip uel"},
+      {"en": "spend much", "es": "gasté mucho", "say": "spend mach"},
+      {"en": "want to leave", "es": "me quería ir", "say": "uant tu liiv"},
+      {"en": "have much time", "es": "tuve mucho tiempo", "say": "jav mach taim"},
+      {"en": "rest much", "es": "descansé mucho", "say": "rest mach"}
+    ]},
+    {"id": "notwhen", "type": "choice", "ask_es": "¿Cuándo no viajaste?", "options": [
+      {"en": "last year", "es": "el año pasado", "say": "last yir"},
+      {"en": "last summer", "es": "el verano pasado", "say": "last SA-mer"},
+      {"en": "last month", "es": "el mes pasado", "say": "last manz"},
+      {"en": "this year", "es": "este año", "say": "dis yir"},
+      {"en": "much this year", "es": "mucho este año", "say": "mach dis yir"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I didn't take {missed}.", "es": "No llevé {missed}.", "say": "ai DI-dent teik {missed}"},
+    {"id": "p2", "en": "Did you have a good trip?", "es": "¿Te fue bien en el viaje?", "say": "did iu jav a gud trip"},
+    {"id": "p3", "en": "I didn't {didnt}.", "es": "No {didnt}.", "say": "ai DI-dent {didnt}"},
+    {"id": "p4", "en": "Where did you stay?", "es": "¿Dónde te quedaste?", "say": "uer did iu stei"},
+    {"id": "p5", "en": "I didn't travel {notwhen}.", "es": "No viajé {notwhen}.", "say": "ai DI-dent TRA-vel {notwhen}"}
+  ],
+  "words": [
+    {"en": "I didn't", "es": "yo no… (algo que ya pasó)", "say": "ai DI-dent"},
+    {"en": "Did you", "es": "¿tú…? (pregunta sobre el pasado)", "say": "did iu"},
+    {"en": "have", "es": "tener, pasar", "say": "jav", "note_es": "Have a good trip: que te vaya bien en el viaje."},
+    {"en": "good", "es": "bueno, buena", "say": "gud"},
+    {"en": "stay", "es": "quedarse", "say": "stei"}
+  ],
+  "tip": {
+    "id": "didnt",
+    "title_es": "No llevé: I didn't take",
+    "scene_es": "Te das cuenta de que se te olvidó algo en el viaje.",
+    "phrases": ["p1", "p5"],
+    "focus": ["didn't"],
+    "show": {"kind": "missing", "options": ["didn't", "don't"]},
+    "text_es": "Para decir que no en pasado, «didn't» va antes de la acción. La acción no cambia: «take», no «took».",
+    "why_es": "En español el «no» va solo y la acción cambia: «No llevo», «No llevé». En inglés didn't ya dice que es pasado, así que la acción queda igual que siempre: «I didn't take», «I didn't travel». Nunca «I didn't took»."
+  },
+  "hunt": [
+    {"en": "I didn't", "es": "yo no… (en pasado)", "say": "ai DI-dent"},
+    {"en": "Did you", "es": "¿tú…? (en pasado)", "say": "did iu"},
+    {"en": "lost luggage", "es": "equipaje perdido", "say": "lost LA-guich", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "didn't", "options": ["didn't", "did", "good"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Did you forget something?", "es": "¿Se te olvidó algo?", "say": "did iu for-GUET SAM-zing", "answer": "p1", "keywords": ["didn't", "take"]},
+    {"id": "q2", "en": "How was the trip?", "es": "¿Qué tal el viaje?", "say": "jau uas de trip", "answer": "p3", "keywords": ["didn't"]},
+    {"id": "q3", "en": "Did you travel last year?", "es": "¿Viajaste el año pasado?", "say": "did iu TRA-vel last yir", "answer": "p5", "keywords": ["didn't", "travel"]}
+  ],
+  "review": [
+    {"lesson": "travel-9", "phrase": "p1"},
+    {"lesson": "travel-8", "phrase": "p2"},
+    {"lesson": "travel-7", "phrase": "p1"}
+  ]
+}

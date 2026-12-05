@@ -1,0 +1,92 @@
+{
+  "format": 2,
+  "id": "travel-4",
+  "topic": "travel",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué me gusta viajar",
+  "goal_es": "Vas a poder decir por qué te gusta viajar, qué disfrutas más de un viaje y cómo es tu lugar favorito, y preguntar por qué.",
+  "slots": [
+    {"id": "travelq", "type": "choice", "ask_es": "¿Cómo es viajar para ti?", "options": [
+      {"en": "fun", "es": "entretenido", "say": "fan"},
+      {"en": "exciting", "es": "emocionante", "say": "ik-SAI-ting"},
+      {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"},
+      {"en": "different", "es": "distinto", "say": "DI-frent"},
+      {"en": "interesting", "es": "interesante", "say": "IN-tres-ting"}
+    ]},
+    {"id": "tripbest", "type": "choice", "ask_es": "¿Qué disfrutas más de un viaje?", "options": [
+      {"en": "the food", "es": "la comida", "say": "de fud"},
+      {"en": "the people", "es": "la gente", "say": "de PII-pol"},
+      {"en": "the views", "es": "los paisajes", "say": "de viuz"},
+      {"en": "new places", "es": "los lugares nuevos", "say": "nu PLEI-sis"},
+      {"en": "the photos", "es": "las fotos", "say": "de FOU-tous"},
+      {"en": "the road", "es": "el camino", "say": "de roud"}
+    ]},
+    {"id": "placeq", "type": "choice", "ask_es": "¿Cómo es tu lugar favorito?", "options": [
+      {"en": "beautiful", "es": "hermoso", "say": "BIU-ti-ful"},
+      {"en": "quiet", "es": "tranquilo", "say": "KUAI-et"},
+      {"en": "fun", "es": "entretenido", "say": "fan"},
+      {"en": "big", "es": "grande", "say": "big"},
+      {"en": "small", "es": "pequeño", "say": "smol"},
+      {"en": "different", "es": "distinto", "say": "DI-frent"},
+      {"en": "warm", "es": "cálido", "say": "uorm"},
+      {"en": "cold", "es": "frío", "say": "kould"}
+    ]},
+    {"id": "dislike", "type": "choice", "ask_es": "¿Qué no te gusta de viajar?", "options": [
+      {"en": "flying", "es": "volar", "say": "FLAI-ing"},
+      {"en": "waiting", "es": "esperar", "say": "UEI-ting"},
+      {"en": "packing", "es": "hacer la maleta", "say": "PA-king"},
+      {"en": "getting up early", "es": "levantarme temprano", "say": "GUE-ting ap ER-li"},
+      {"en": "the cold", "es": "el frío", "say": "de kould"},
+      {"en": "the heat", "es": "el calor", "say": "de jiit"},
+      {"en": "traffic", "es": "el tráfico", "say": "TRA-fik"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like to travel because it's {travelq}.", "es": "Me gusta viajar porque es {travelq}.", "say": "ai laik tu TRA-vel bi-KOS its {travelq}"},
+    {"id": "p2", "en": "I really like {tripbest}.", "es": "Disfruto mucho {tripbest}.", "say": "ai RII-li laik {tripbest}"},
+    {"id": "p3", "en": "My favorite place is very {placeq}.", "es": "Mi lugar favorito es muy {placeq}.", "say": "mai FEI-vrit pleis is VE-ri {placeq}"},
+    {"id": "p4", "en": "I love to travel, but not {dislike}.", "es": "Me encanta viajar, pero no me gusta {dislike}.", "say": "ai lav tu TRA-vel bat nat {dislike}"},
+    {"id": "p5", "en": "Why do you like to travel?", "es": "¿Por qué te gusta viajar?", "say": "uai du iu laik tu TRA-vel"}
+  ],
+  "words": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad, mucho", "say": "RII-li", "note_es": "Va antes de la acción: I really like."},
+    {"en": "very", "es": "muy", "say": "VE-ri"},
+    {"en": "but not", "es": "pero no", "say": "bat nat"},
+    {"en": "Why", "es": "por qué", "say": "uai"}
+  ],
+  "tip": {
+    "id": "really-very",
+    "title_es": "Really va antes de la acción",
+    "scene_es": "Cuentas qué es lo que más disfrutas de un viaje.",
+    "phrases": ["p2"],
+    "focus": ["really"],
+    "show": {"kind": "place"},
+    "text_es": "«Really» va entre «I» y la acción: «I really like». «Very» va antes de cómo es algo: «very quiet»."
+  },
+  "hunt": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad, mucho", "say": "RII-li"},
+    {"en": "road trip", "es": "viaje en auto", "say": "roud trip", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "because", "options": ["because", "very", "why"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "very", "options": ["very", "because", "why"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why do you like to travel?", "es": "¿Por qué te gusta viajar?", "say": "uai du iu laik tu TRA-vel", "answer": "p1", "keywords": ["because"]},
+    {"id": "q2", "en": "What do you like about traveling?", "es": "¿Qué te gusta de viajar?", "say": "uat du iu laik a-BAUT TRA-ve-ling", "answer": "p2", "keywords": ["really", "like"]},
+    {"id": "q3", "en": "Is your favorite place nice?", "es": "¿Tu lugar favorito es lindo?", "say": "is ior FEI-vrit pleis nais", "answer": "p3", "keywords": ["very", "place"]}
+  ],
+  "review": [
+    {"lesson": "travel-1", "phrase": "p1"},
+    {"lesson": "travel-2", "phrase": "p3"},
+    {"lesson": "travel-3", "phrase": "p1"}
+  ]
+}

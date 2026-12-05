@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "id": "travel-8",
+  "topic": "travel",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo estuvo el viaje",
+  "goal_es": "Vas a poder contar a dónde fue tu último viaje o paseo, cómo estuvo, cómo estabas tú y qué tiempo hizo allá.",
+  "slots": [
+    {"id": "lasttrip", "type": "choice", "ask_es": "¿A dónde fue tu último viaje o paseo?", "options": [
+      {"en": "to the beach", "es": "a la playa", "say": "tu de biich"},
+      {"en": "to the south", "es": "al sur", "say": "tu de sauz"},
+      {"en": "to the north", "es": "al norte", "say": "tu de norz"},
+      {"en": "to the countryside", "es": "al campo", "say": "tu de KAN-tri-said"},
+      {"en": "to another city", "es": "a otra ciudad", "say": "tu a-NA-der SI-ti"},
+      {"en": "to visit family", "es": "a visitar a la familia", "say": "tu VI-sit FA-mi-li"},
+      {"en": "abroad", "es": "al extranjero", "say": "a-BROD"}
+    ]},
+    {"id": "tripwas", "type": "choice", "ask_es": "¿Cómo estuvo?", "options": [
+      {"en": "great", "es": "muy bueno", "say": "greit"},
+      {"en": "fun", "es": "entretenido", "say": "fan"},
+      {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"},
+      {"en": "short", "es": "corto", "say": "short"},
+      {"en": "long", "es": "largo", "say": "long"},
+      {"en": "hard", "es": "difícil", "say": "jard"}
+    ]},
+    {"id": "tripmood", "type": "choice", "ask_es": "¿Cómo estabas tú allá?", "options": [
+      {"en": "happy", "es": "feliz", "say": "JA-pi"},
+      {"en": "very happy", "es": "muy feliz", "say": "VE-ri JA-pi"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"},
+      {"en": "a little sad", "es": "un poco triste", "say": "a LI-tol sad"}
+    ]},
+    {"id": "weather", "type": "choice", "ask_es": "¿Qué tiempo hizo?", "options": [
+      {"en": "hot", "es": "hizo calor", "say": "jat"},
+      {"en": "cold", "es": "hizo frío", "say": "kould"},
+      {"en": "sunny", "es": "hubo sol", "say": "SA-ni"},
+      {"en": "rainy", "es": "llovió", "say": "REI-ni"},
+      {"en": "windy", "es": "hubo viento", "say": "UIN-di"},
+      {"en": "nice", "es": "estuvo lindo", "say": "nais"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "My last trip was {lasttrip}.", "es": "Mi último viaje fue {lasttrip}.", "say": "mai last trip uas {lasttrip}"},
+    {"id": "p2", "en": "It was {tripwas}.", "es": "Estuvo {tripwas}.", "say": "it uas {tripwas}"},
+    {"id": "p3", "en": "I was {tripmood} there.", "es": "Allá estaba {tripmood}.", "say": "ai uas {tripmood} der"},
+    {"id": "p4", "en": "It was {weather} there.", "es": "Allá {weather}.", "say": "it uas {weather} der"},
+    {"id": "p5", "en": "How was your last trip?", "es": "¿Cómo estuvo tu último viaje?", "say": "jau uas ior last trip"}
+  ],
+  "words": [
+    {"en": "last trip", "es": "último viaje", "say": "last trip", "note_es": "Un viaje puede ser corto: un paseo de un día también es a trip."},
+    {"en": "It was", "es": "fue, estuvo", "say": "it uas"},
+    {"en": "I was", "es": "yo estaba, yo estuve", "say": "ai uas"},
+    {"en": "there", "es": "allá, ahí", "say": "der"},
+    {"en": "How", "es": "cómo", "say": "jau"},
+    {"en": "your", "es": "tu, tus", "say": "ior"}
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Fue, estuvo, estaba: was",
+    "scene_es": "Alguien te pregunta por tu último viaje.",
+    "phrases": ["p1", "p3"],
+    "focus": ["was"],
+    "show": {"kind": "missing", "options": ["was", "is"]},
+    "text_es": "Para lo que ya pasó, «is» y «am» cambian a «was». Sirve para «fue», «estuvo» y «estaba»."
+  },
+  "hunt": [
+    {"en": "last trip", "es": "último viaje", "say": "last trip"},
+    {"en": "there", "es": "allá, ahí", "say": "der"},
+    {"en": "the weather", "es": "el tiempo, el clima", "say": "de UE-der", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "was", "options": ["was", "there", "your"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_phrase", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where was your last trip?", "es": "¿A dónde fue tu último viaje?", "say": "uer uas ior last trip", "answer": "p1", "keywords": ["last", "trip"]},
+    {"id": "q2", "en": "How was it?", "es": "¿Cómo estuvo?", "say": "jau uas it", "answer": "p2", "keywords": ["was"]},
+    {"id": "q3", "en": "Were you happy there?", "es": "¿Estabas feliz allá?", "say": "uer iu JA-pi der", "answer": "p3", "keywords": ["there"]}
+  ],
+  "review": [
+    {"lesson": "travel-7", "phrase": "p1"},
+    {"lesson": "travel-5", "phrase": "p1"},
+    {"lesson": "travel-4", "phrase": "p1"}
+  ]
+}
