@@ -1,0 +1,298 @@
+{
+  "format": 2,
+  "id": "data-science-23",
+  "topic": "data-science",
+  "lesson": 23,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo trabaja esa persona",
+  "goal_es": "Vas a poder contar de qué tiene mucho esa persona, cuándo no trabaja y con qué te ayuda, y preguntarle a alguien por sus reuniones.",
+  "slots": [
+    {
+      "id": "mate",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien trabajas o estudias?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa"
+    },
+    {
+      "id": "mlot",
+      "type": "choice",
+      "ask_es": "¿De qué tiene mucho esa persona?",
+      "options": [
+        {
+          "en": "meetings",
+          "es": "muchas reuniones",
+          "say": "MII-tings"
+        },
+        {
+          "en": "work",
+          "es": "mucho trabajo",
+          "say": "uerk"
+        },
+        {
+          "en": "ideas",
+          "es": "muchas ideas",
+          "say": "ai-DII-as"
+        },
+        {
+          "en": "energy",
+          "es": "mucha energía",
+          "say": "E-ner-yi"
+        },
+        {
+          "en": "patience",
+          "es": "mucha paciencia",
+          "say": "PEI-shens"
+        },
+        {
+          "en": "friends",
+          "es": "muchos amigos",
+          "say": "frends"
+        }
+      ]
+    },
+    {
+      "id": "moff",
+      "type": "choice",
+      "ask_es": "¿Cuándo no trabaja esa persona?",
+      "options": [
+        {
+          "en": "on Fridays",
+          "es": "los viernes",
+          "say": "on FRAI-deis"
+        },
+        {
+          "en": "on Mondays",
+          "es": "los lunes",
+          "say": "on MAN-deis"
+        },
+        {
+          "en": "on weekends",
+          "es": "los fines de semana",
+          "say": "on UIIK-ends"
+        },
+        {
+          "en": "in the afternoon",
+          "es": "en la tarde",
+          "say": "in de af-ter-NUN"
+        },
+        {
+          "en": "at night",
+          "es": "de noche",
+          "say": "at nait"
+        }
+      ]
+    },
+    {
+      "id": "mhelp",
+      "type": "choice",
+      "ask_es": "¿Con qué te ayuda esa persona?",
+      "options": [
+        {
+          "en": "my code",
+          "es": "mi código",
+          "say": "mai koud"
+        },
+        {
+          "en": "my reports",
+          "es": "mis informes",
+          "say": "mai ri-PORTS"
+        },
+        {
+          "en": "the data",
+          "es": "los datos",
+          "say": "de DEI-ta"
+        },
+        {
+          "en": "SQL",
+          "es": "SQL",
+          "say": "es-kiu-EL"
+        },
+        {
+          "en": "my English",
+          "es": "mi inglés",
+          "say": "mai IN-glish"
+        },
+        {
+          "en": "many things",
+          "es": "muchas cosas",
+          "say": "ME-ni zings"
+        },
+        {
+          "en": "everything",
+          "es": "todo",
+          "say": "EV-ri-zing"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{mate} has a lot of {mlot}.",
+      "es": "{mate} tiene {mlot}.",
+      "say": "{mate} jas a lat ov {mlot}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} doesn't work {moff}.",
+      "es": "No trabaja {moff}.",
+      "say": "{he} DA-sent uerk {moff}"
+    },
+    {
+      "id": "p3",
+      "en": "{he} helps me with {mhelp}.",
+      "es": "Me ayuda con {mhelp}.",
+      "say": "{he} jelps mi uiz {mhelp}"
+    },
+    {
+      "id": "p4",
+      "en": "Do you have a lot of meetings?",
+      "es": "¿Tienes muchas reuniones?",
+      "say": "du iu jav a lat ov MII-tings",
+      "reply": {
+        "en": "Yes, too many.",
+        "es": "Sí, demasiadas.",
+        "say": "ies tu ME-ni"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "We work together.",
+      "es": "Trabajamos juntos.",
+      "say": "ui uerk tu-GUE-der"
+    }
+  ],
+  "words": [
+    {
+      "en": "has",
+      "es": "tiene",
+      "say": "jas"
+    },
+    {
+      "en": "a lot of",
+      "es": "mucho, mucha, muchos, muchas",
+      "say": "a lat ov"
+    },
+    {
+      "en": "helps",
+      "es": "ayuda",
+      "say": "jelps"
+    },
+    {
+      "en": "together",
+      "es": "juntos, juntas",
+      "say": "tu-GUE-der"
+    }
+  ],
+  "tip": {
+    "id": "has",
+    "title_es": "Yo: have. Otra persona: has",
+    "scene_es": "Cuentas de qué tiene mucho esa persona.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "has"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "has",
+        "have"
+      ]
+    },
+    "text_es": "Yo: «I have». Otra persona: «has», no «haves».",
+    "why_es": "«Have» no pasa a «haves»: cuando hablas de una sola persona es «has». «I have a lot of meetings», pero «Rosa has a lot of meetings». En la pregunta vuelve «have»: «Does Rosa have…?»."
+  },
+  "hunt": [
+    {
+      "en": "has",
+      "es": "tiene",
+      "say": "jas"
+    },
+    {
+      "en": "together",
+      "es": "juntos, juntas",
+      "say": "tu-GUE-der"
+    },
+    {
+      "en": "lots of data",
+      "es": "muchos datos",
+      "say": "lats ov DEI-ta",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "doesn't",
+      "options": [
+        "doesn't",
+        "has",
+        "together"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What is {mate} like?",
+      "es": "¿Cómo es {mate}?",
+      "say": "uat is {mate} laik",
+      "answer": "p1",
+      "keywords": [
+        "has",
+        "lot"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Does {mate} work {moff}?",
+      "es": "¿{mate} trabaja {moff}?",
+      "say": "das {mate} uerk {moff}",
+      "answer": "p2",
+      "keywords": [
+        "doesn't"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you work with {mate}?",
+      "es": "¿Trabajas con {mate}?",
+      "say": "du iu uerk uiz {mate}",
+      "answer": "p5",
+      "keywords": [
+        "together"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-21",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "data-science-7",
+      "phrase": "p1"
+    }
+  ]
+}

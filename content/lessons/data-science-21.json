@@ -1,0 +1,316 @@
+{
+  "format": 2,
+  "id": "data-science-21",
+  "topic": "data-science",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien con quien trabajo",
+  "goal_es": "Vas a poder contar qué herramienta usa una persona con la que trabajas, qué hace muy bien y qué no le gusta.",
+  "slots": [
+    {
+      "id": "mate",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien trabajas o estudias?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa"
+    },
+    {
+      "id": "mtool",
+      "type": "choice",
+      "ask_es": "¿Qué herramienta usa más esa persona?",
+      "options": [
+        {
+          "en": "Python",
+          "es": "Python",
+          "say": "PAI-zan"
+        },
+        {
+          "en": "SQL",
+          "es": "SQL",
+          "say": "es-kiu-EL"
+        },
+        {
+          "en": "Excel",
+          "es": "Excel",
+          "say": "ik-SEL"
+        },
+        {
+          "en": "R",
+          "es": "R",
+          "say": "ar"
+        },
+        {
+          "en": "Power BI",
+          "es": "Power BI",
+          "say": "PAU-er bi-AI"
+        },
+        {
+          "en": "Tableau",
+          "es": "Tableau",
+          "say": "ta-BLOU"
+        },
+        {
+          "en": "many tools",
+          "es": "muchas herramientas",
+          "say": "ME-ni tuls"
+        }
+      ]
+    },
+    {
+      "id": "mmakes",
+      "type": "choice",
+      "ask_es": "¿Qué hace muy bien?",
+      "options": [
+        {
+          "en": "great charts",
+          "es": "gráficos muy buenos",
+          "say": "greit charts"
+        },
+        {
+          "en": "good dashboards",
+          "es": "buenos dashboards",
+          "say": "gud DASH-bords"
+        },
+        {
+          "en": "good reports",
+          "es": "buenos informes",
+          "say": "gud ri-PORTS"
+        },
+        {
+          "en": "great presentations",
+          "es": "presentaciones muy buenas",
+          "say": "greit pre-sen-TEI-shons"
+        },
+        {
+          "en": "good plans",
+          "es": "buenos planes",
+          "say": "gud plans"
+        },
+        {
+          "en": "good coffee",
+          "es": "buen café",
+          "say": "gud KO-fi"
+        }
+      ]
+    },
+    {
+      "id": "mdis",
+      "type": "choice",
+      "ask_es": "¿Qué no le gusta?",
+      "options": [
+        {
+          "en": "long meetings",
+          "es": "las reuniones largas",
+          "say": "long MII-tings"
+        },
+        {
+          "en": "messy data",
+          "es": "los datos sucios",
+          "say": "ME-si DEI-ta"
+        },
+        {
+          "en": "tight deadlines",
+          "es": "los plazos cortos",
+          "say": "tait DED-lains"
+        },
+        {
+          "en": "Mondays",
+          "es": "los lunes",
+          "say": "MAN-deis"
+        },
+        {
+          "en": "emails",
+          "es": "los correos",
+          "say": "II-meils"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{mate} uses {mtool}.",
+      "es": "{mate} usa {mtool}.",
+      "say": "{mate} IU-sis {mtool}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} makes {mmakes}.",
+      "es": "Hace {mmakes}.",
+      "say": "{he} meiks {mmakes}"
+    },
+    {
+      "id": "p3",
+      "en": "{he} doesn't like {mdis}.",
+      "es": "No le gustan {mdis}.",
+      "say": "{he} DA-sent laik {mdis}"
+    },
+    {
+      "id": "p4",
+      "en": "Who do you work with?",
+      "es": "¿Con quién trabajas tú?",
+      "say": "ju du iu uerk uiz",
+      "reply": {
+        "en": "With a small team.",
+        "es": "Con un equipo pequeño.",
+        "say": "uiz a smol tiim"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I like to work with {mate}.",
+      "es": "Me gusta trabajar con {mate}.",
+      "say": "ai laik tu uerk uiz {mate}"
+    }
+  ],
+  "words": [
+    {
+      "en": "He",
+      "es": "él",
+      "say": "ji"
+    },
+    {
+      "en": "uses",
+      "es": "usa",
+      "say": "IU-sis"
+    },
+    {
+      "en": "makes",
+      "es": "hace",
+      "say": "meiks"
+    },
+    {
+      "en": "doesn't",
+      "es": "no (cuando hablas de él o de ella)",
+      "say": "DA-sent"
+    },
+    {
+      "en": "Who",
+      "es": "quién",
+      "say": "ju"
+    }
+  ],
+  "tip": {
+    "id": "third-s",
+    "title_es": "Cuando hablas de otra persona, una s",
+    "scene_es": "Cuentas qué herramienta usa esa persona.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "uses"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "uses",
+        "use"
+      ]
+    },
+    "text_es": "Yo: «I use». Otra persona: «uses», con s al final.",
+    "why_es": "Con «I», «you» y «we» la acción no cambia: «I use», «we use». Cuando hablas de una sola persona, la acción lleva una s: «uses», «makes», «works». Para decir que no, la s se va a «doesn't»: «doesn't like»."
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La s del final se oye",
+    "text_es": "La s final de makes se pronuncia. Sin ella, parece que hablas de ti.",
+    "words": [
+      {
+        "en": "makes",
+        "say": "meiks",
+        "mark": "s",
+        "mark_say": "s"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "uses",
+      "es": "usa",
+      "say": "IU-sis"
+    },
+    {
+      "en": "makes",
+      "es": "hace",
+      "say": "meiks"
+    },
+    {
+      "en": "works with data",
+      "es": "trabaja con datos",
+      "say": "uerks uiz DEI-ta",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "makes",
+      "options": [
+        "makes",
+        "who",
+        "with"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What does {mate} use?",
+      "es": "¿Qué usa {mate}?",
+      "say": "uat das {mate} ius",
+      "answer": "p1",
+      "keywords": [
+        "uses"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Does {mate} like {mdis}?",
+      "es": "¿A {mate} le gustan {mdis}?",
+      "say": "das {mate} laik {mdis}",
+      "answer": "p3",
+      "keywords": [
+        "doesn't"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who do you like to work with?",
+      "es": "¿Con quién te gusta trabajar?",
+      "say": "ju du iu laik tu uerk uiz",
+      "answer": "p5",
+      "keywords": [
+        "like",
+        "work"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "data-science-19",
+      "phrase": "p2"
+    }
+  ]
+}
