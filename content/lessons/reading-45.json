@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "reading-45",
+  "topic": "reading",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Vamos a la biblioteca?",
+  "goal_es": "Vas a poder invitar a alguien a la biblioteca, proponer cuándo ir, ofrecerte a llevar algo, proponer leer el mismo libro y despedirte.",
+  "slots": [
+    {"id": "meetwhen", "type": "choice", "ask_es": "¿Cuándo te gustaría ir?", "options": [{"en": "on Saturday", "es": "el sábado", "say": "on SA-ter-dei"}, {"en": "on Sunday", "es": "el domingo", "say": "on SAN-dei"}, {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"}, {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"}, {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"}]},
+    {"id": "bring", "type": "choice", "ask_es": "¿Qué podrías llevar tú?", "options": [{"en": "a good book", "es": "un buen libro", "say": "a gud buk"}, {"en": "my books", "es": "mis libros", "say": "mai buks"}, {"en": "my glasses", "es": "mis lentes", "say": "mai GLA-sis"}, {"en": "coffee", "es": "café", "say": "KO-fi"}, {"en": "tea", "es": "té", "say": "tii"}, {"en": "a cake", "es": "una torta", "say": "a keik"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Do you want to go to the library?", "es": "¿Quieres ir a la biblioteca?", "say": "du iu uant tu gou tu de LAI-bre-ri", "reply": {"en": "Sure, I'd like that.", "es": "Claro, me gustaría.", "say": "shur aid laik dat"}},
+    {"id": "p2", "en": "Let's go {meetwhen}.", "es": "Vamos {meetwhen}.", "say": "lets gou {meetwhen}"},
+    {"id": "p3", "en": "I'll bring {bring}.", "es": "Yo llevo {bring}.", "say": "ail bring {bring}"},
+    {"id": "p4", "en": "Let's read the same book.", "es": "Leamos el mismo libro.", "say": "lets riid de seim buk"},
+    {"id": "p5", "en": "OK. See you there.", "es": "Ya. Nos vemos allá.", "say": "ou-KEI sii iu der"}
+  ],
+  "words": [
+    {"en": "the library", "es": "la biblioteca", "say": "de LAI-bre-ri"},
+    {"en": "Let's", "es": "vamos a…", "say": "lets", "note_es": "Let's go: vamos. Es para proponer algo juntos."},
+    {"en": "I'll", "es": "yo…", "say": "ail", "note_es": "Para ofrecer algo: I'll bring tea, yo llevo té."},
+    {"en": "bring", "es": "llevar, traer", "say": "bring"},
+    {"en": "OK", "es": "ya, bueno", "say": "ou-KEI"},
+    {"en": "See you there", "es": "nos vemos allá", "say": "sii iu der"}
+  ],
+  "tip": {"id": "lets", "title_es": "Para proponer: Let's", "scene_es": "Invitas a alguien a ir a la biblioteca.", "phrases": ["p2"], "focus": ["Let's"], "show": {"kind": "place"}, "text_es": "Para proponer algo juntos, la frase empieza con «Let's»: «Let's go», vamos."},
+  "hunt": [
+    {"en": "Let's go", "es": "vamos", "say": "lets gou"},
+    {"en": "See you", "es": "nos vemos", "say": "sii iu"},
+    {"en": "book signing", "es": "firma de libros", "say": "buk SAI-ning", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "go", "options": ["go", "bring", "read"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "See", "options": ["See", "bring", "same"]},
+    {"type": "order_words", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When do you want to go?", "es": "¿Cuándo quieres ir?", "say": "uen du iu uant tu gou", "answer": "p2", "keywords": ["let's", "go"]},
+    {"id": "q2", "en": "What can you bring?", "es": "¿Qué puedes llevar?", "say": "uat kan iu bring", "answer": "p3", "keywords": ["bring"]},
+    {"id": "q3", "en": "Do you want to read with me?", "es": "¿Quieres leer conmigo?", "say": "du iu uant tu riid uiz mi", "answer": "p4", "keywords": ["same", "book"]}
+  ],
+  "review": [
+    {"lesson": "reading-11", "phrase": "p1"},
+    {"lesson": "reading-43", "phrase": "p2"},
+    {"lesson": "reading-33", "phrase": "p1"}
+  ]
+}

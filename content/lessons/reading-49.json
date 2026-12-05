@@ -1,0 +1,52 @@
+{
+  "format": 2,
+  "id": "reading-49",
+  "topic": "reading",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuando era joven",
+  "goal_es": "Vas a poder contar qué leías cuando eras joven, si había libros en tu casa y en qué lees ahora.",
+  "slots": [
+    {"id": "oldlike", "type": "choice", "ask_es": "¿Qué leías cuando eras joven?", "options": [{"en": "comics", "es": "cómics", "say": "KA-miks"}, {"en": "magazines", "es": "revistas", "say": "MA-ga-siins"}, {"en": "short stories", "es": "cuentos", "say": "short STO-ris"}, {"en": "novels", "es": "novelas", "say": "NA-vels"}, {"en": "school books", "es": "los libros del colegio", "say": "skul buks"}, {"en": "very little", "es": "muy poco", "say": "VE-ri LI-tol"}]},
+    {"id": "homebooks", "type": "choice", "ask_es": "¿Había libros en tu casa cuando eras joven?", "options": [{"en": "many books", "es": "Teníamos muchos libros", "say": "ME-ni buks"}, {"en": "a few books", "es": "Teníamos pocos libros", "say": "a fiu buks"}, {"en": "just the Bible", "es": "Teníamos solo la Biblia", "say": "yast de BAI-bol"}, {"en": "no books", "es": "No teníamos libros", "say": "nou buks"}]},
+    {"id": "nowhow", "type": "choice", "ask_es": "¿Cómo lees ahora?", "options": [{"en": "on paper", "es": "en papel", "say": "on PEI-per"}, {"en": "on my phone", "es": "en el celular", "say": "on mai foun"}, {"en": "on my tablet", "es": "en la tablet", "say": "on mai TA-blet"}, {"en": "with glasses", "es": "con lentes", "say": "uiz GLA-sis"}, {"en": "in bed", "es": "en la cama", "say": "in bed"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "When I was young, I read {oldlike}.", "es": "Cuando era joven, leía {oldlike}.", "say": "uen ai uas iang ai red {oldlike}"},
+    {"id": "p2", "en": "We had {homebooks}.", "es": "{homebooks}.", "say": "ui jad {homebooks}"},
+    {"id": "p3", "en": "Now I read {nowhow}.", "es": "Ahora leo {nowhow}.", "say": "nau ai riid {nowhow}"},
+    {"id": "p4", "en": "What did you read when you were young?", "es": "¿Qué leías cuando eras joven?", "say": "uat did iu riid uen iu uer iang", "reply": {"en": "Comics, every Sunday.", "es": "Cómics, todos los domingos.", "say": "KA-miks EV-ri SAN-dei"}},
+    {"id": "p5", "en": "It was very different then.", "es": "En esa época era muy distinto.", "say": "it uas VE-ri DI-frent den"}
+  ],
+  "words": [
+    {"en": "When", "es": "cuando", "say": "uen"},
+    {"en": "young", "es": "joven", "say": "iang"},
+    {"en": "were", "es": "eras, éramos (pasado de are)", "say": "uer", "note_es": "When you were young: cuando eras joven."},
+    {"en": "different", "es": "distinto, distinta", "say": "DI-frent"}
+  ],
+  "tip": {"id": "when-i-was", "title_es": "Cuando era joven: When I was young", "scene_es": "Cuentas qué leías antes.", "phrases": ["p1"], "focus": ["When I was young"], "show": {"kind": "place"}, "text_es": "«When I was young» abre la historia. Después va lo que hacías, en pasado."},
+  "hunt": [
+    {"en": "young", "es": "joven", "say": "iang"},
+    {"en": "different", "es": "distinto, distinta", "say": "DI-frent"},
+    {"en": "first edition", "es": "primera edición", "say": "ferst i-DI-shon", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "had", "options": ["had", "were", "young"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "different", "options": ["different", "young", "now"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "And when you were young?", "es": "¿Y cuando eras joven?", "say": "and uen iu uer iang", "answer": "p1", "keywords": ["young"]},
+    {"id": "q2", "en": "Did you have books at home?", "es": "¿Tenían libros en tu casa?", "say": "did iu jav buks at joum", "answer": "p2", "keywords": ["had"]},
+    {"id": "q3", "en": "How do you read now?", "es": "¿Cómo lees ahora?", "say": "jau du iu riid nau", "answer": "p3", "keywords": ["now"]}
+  ],
+  "review": [
+    {"lesson": "reading-47", "phrase": "p1"},
+    {"lesson": "reading-37", "phrase": "p1"},
+    {"lesson": "reading-9", "phrase": "p1"}
+  ]
+}

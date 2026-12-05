@@ -1,0 +1,55 @@
+{
+  "format": 2,
+  "id": "reading-41",
+  "topic": "reading",
+  "lesson": 41,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que siento con un libro",
+  "goal_es": "Vas a poder decir cómo te sientes con un buen libro, qué libro crees que es muy bueno y por qué quieres leer hoy.",
+  "slots": [
+    {"id": "mfeel", "type": "choice", "ask_es": "¿Cómo te sientes con un buen libro?", "options": [{"en": "happy", "es": "feliz", "say": "JA-pi"}, {"en": "great", "es": "muy bien", "say": "greit"}, {"en": "good", "es": "bien", "say": "gud"}, {"en": "calm", "es": "[tranquilo/a]", "say": "kam"}, {"en": "relaxed", "es": "[relajado/a]", "say": "ri-LAKST"}]},
+    {"id": "title", "name_of": "title", "type": "name", "optional": true, "ask_es": "¿Cuál es tu libro favorito?", "placeholder_es": "Escribe el título"},
+    {"id": "mood", "type": "choice", "ask_es": "¿Cómo estás hoy?", "options": [{"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}, {"en": "bored", "es": "[aburrido/a]", "say": "bord"}, {"en": "sad", "es": "triste", "say": "sad"}, {"en": "happy", "es": "feliz", "say": "JA-pi"}, {"en": "calm", "es": "[tranquilo/a]", "say": "kam"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I feel {mfeel} with a good book.", "es": "Con un buen libro me siento {mfeel}.", "say": "ai fiil {mfeel} uiz a gud buk"},
+    {"id": "p2", "en": "I think {title} is great.", "es": "Creo que {title} es genial.", "say": "ai zink {title} is greit", "skip": {"en": "I think a good story is important.", "es": "Creo que una buena historia es importante.", "say": "ai zink a gud STO-ri is im-POR-tant"}},
+    {"id": "p3", "en": "I'm {mood}, so I want to read.", "es": "Estoy {mood}, así que quiero leer.", "say": "aim {mood} sou ai uant tu riid"},
+    {"id": "p4", "en": "Do you think it's a good book?", "es": "¿Crees que es un buen libro?", "say": "du iu zink its a gud buk", "reply": {"en": "Yes, I think so.", "es": "Sí, creo que sí.", "say": "ies ai zink sou"}},
+    {"id": "p5", "en": "Maybe I'm going to read it again.", "es": "Quizás lo voy a leer otra vez.", "say": "MEI-bi aim GOU-ing tu riid it a-GUEN"}
+  ],
+  "words": [
+    {"en": "I feel", "es": "me siento", "say": "ai fiil"},
+    {"en": "I think", "es": "creo, pienso", "say": "ai zink", "note_es": "Para dar tu opinión: I think…"},
+    {"en": "great", "es": "genial, muy bueno", "say": "greit"},
+    {"en": "so", "es": "así que", "say": "sou"},
+    {"en": "Maybe", "es": "quizás", "say": "MEI-bi"},
+    {"en": "again", "es": "otra vez", "say": "a-GUEN"}
+  ],
+  "tip": {"id": "i-think", "title_es": "Creo que: I think", "scene_es": "Te preguntan por un libro muy bueno.", "phrases": ["p2"], "focus": ["I think"], "show": {"kind": "place"}, "text_es": "Tu opinión empieza con «I think». Después va la frase completa, sin «que»."},
+  "sound": {"id": "th-z", "title_es": "La th de think", "text_es": "En think, la punta de la lengua sale un poco entre los dientes y sopla.", "why_es": "No es una t ni una s. Pon la punta de la lengua entre los dientes, sin morder, y deja salir el aire. Sin eso, think puede sonar a «sink».", "words": [{"en": "think", "say": "zink", "mark": "th", "mark_say": "z"}]},
+  "hunt": [
+    {"en": "I think", "es": "creo, pienso", "say": "ai zink"},
+    {"en": "again", "es": "otra vez", "say": "a-GUEN"},
+    {"en": "good read", "es": "buena lectura", "say": "gud riid", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "think", "options": ["think", "feel", "again"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "again", "options": ["again", "so", "feel"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How do you feel with a book?", "es": "¿Cómo te sientes con un libro?", "say": "jau du iu fiil uiz a buk", "answer": "p1", "keywords": ["feel"]},
+    {"id": "q2", "en": "What book do you love?", "es": "¿Qué libro te encanta?", "say": "uat buk du iu lav", "answer": "p2", "keywords": ["think"]},
+    {"id": "q3", "en": "Why do you want to read?", "es": "¿Por qué quieres leer?", "say": "uai du iu uant tu riid", "answer": "p3", "keywords": ["so"]}
+  ],
+  "review": [
+    {"lesson": "reading-4", "phrase": "p3"},
+    {"lesson": "reading-8", "phrase": "p2"},
+    {"lesson": "reading-39", "phrase": "p2"}
+  ]
+}

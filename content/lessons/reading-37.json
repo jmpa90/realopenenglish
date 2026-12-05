@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "reading-37",
+  "topic": "reading",
+  "lesson": 37,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una historia, en orden",
+  "goal_es": "Vas a poder contar en orden la última vez que leíste una historia: cómo era, qué hiciste primero, a dónde te llevaste el libro y cuándo fue.",
+  "slots": [
+    {"id": "how", "type": "choice", "ask_es": "¿Cómo fue la última historia que leíste?", "options": [{"en": "great", "es": "muy buena", "say": "greit"}, {"en": "good", "es": "buena", "say": "gud"}, {"en": "beautiful", "es": "hermosa", "say": "BIU-ti-ful"}, {"en": "funny", "es": "divertida", "say": "FA-ni"}, {"en": "sad", "es": "triste", "say": "sad"}, {"en": "long", "es": "larga", "say": "long"}, {"en": "short", "es": "corta", "say": "short"}, {"en": "boring", "es": "aburrida", "say": "BO-ring"}]},
+    {"id": "before", "type": "choice", "ask_es": "¿Qué hiciste antes de leer?", "options": [{"en": "made tea", "es": "preparé un té", "say": "meid tii"}, {"en": "had dinner", "es": "cené", "say": "jad DI-ner"}, {"en": "took a shower", "es": "me duché", "say": "tuk a SHAU-er"}, {"en": "washed the dishes", "es": "lavé la loza", "say": "uasht de DI-shis"}, {"en": "got into bed", "es": "me acosté", "say": "gat IN-tu bed"}]},
+    {"id": "tookwhere", "type": "choice", "ask_es": "¿A dónde te llevaste lo que ibas a leer?", "options": [{"en": "to bed", "es": "a la cama", "say": "tu bed"}, {"en": "to the couch", "es": "al sillón", "say": "tu de kauch"}, {"en": "to the table", "es": "a la mesa", "say": "tu de TEI-bol"}, {"en": "outside", "es": "afuera", "say": "aut-SAID"}, {"en": "to the park", "es": "al parque", "say": "tu de park"}]},
+    {"id": "agowhen", "type": "choice", "ask_es": "¿Cuándo fue eso?", "options": [{"en": "two days", "es": "dos días", "say": "tu deis"}, {"en": "three days", "es": "tres días", "say": "zrii deis"}, {"en": "a week", "es": "una semana", "say": "a uiik"}, {"en": "a month", "es": "un mes", "say": "a manz"}, {"en": "a year", "es": "un año", "say": "a yir"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I read a {how} story.", "es": "Leí una historia {how}.", "say": "ai red a {how} STO-ri"},
+    {"id": "p2", "en": "First, I {before}.", "es": "Primero, {before}.", "say": "ferst ai {before}"},
+    {"id": "p3", "en": "After that, I took my book {tookwhere}.", "es": "Después de eso, me llevé el libro {tookwhere}.", "say": "AF-ter dat ai tuk mai buk {tookwhere}"},
+    {"id": "p4", "en": "Did you buy the book?", "es": "¿Compraste el libro?", "say": "did iu bai de buk", "reply": {"en": "No. I got it at the library.", "es": "No. Lo saqué de la biblioteca.", "say": "nou ai gat it at de LAI-bre-ri"}},
+    {"id": "p5", "en": "It was {agowhen} ago.", "es": "Fue hace {agowhen}.", "say": "it uas {agowhen} a-GOU"}
+  ],
+  "words": [
+    {"en": "After that", "es": "después de eso", "say": "AF-ter dat"},
+    {"en": "took", "es": "llevé, tomé", "say": "tuk", "note_es": "Es el pasado de take. No lleva ed."},
+    {"en": "buy", "es": "comprar", "say": "bai"},
+    {"en": "ago", "es": "hace (tiempo)", "say": "a-GOU", "note_es": "Va al final: two days ago, hace dos días."}
+  ],
+  "tip": {"id": "past-irregular", "title_es": "Read en pasado se escribe igual", "scene_es": "Cuentas qué historia leíste.", "phrases": ["p1"], "focus": ["read"], "show": {"kind": "missing", "options": ["read", "readed"]}, "text_es": "«Read» no lleva «ed» en pasado: se escribe igual. Solo cambia el sonido: se dice «red».", "why_es": "Muchas acciones forman el pasado con ed: talked, learned. Otras cambian: take es took. Read es especial: se escribe igual que ahora, pero en pasado suena «red», como el color rojo."},
+  "hunt": [
+    {"en": "ago", "es": "hace (tiempo)", "say": "a-GOU"},
+    {"en": "After that", "es": "después de eso", "say": "AF-ter dat"},
+    {"en": "the next day", "es": "al día siguiente", "say": "de nekst dei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "First", "options": ["First", "After", "ago"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "ago", "options": ["ago", "that", "first"]},
+    {"type": "order_words", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did you read?", "es": "¿Qué leíste?", "say": "uat did iu riid", "answer": "p1", "keywords": ["read", "story"]},
+    {"id": "q2", "en": "What did you do first?", "es": "¿Qué hiciste primero?", "say": "uat did iu du ferst", "answer": "p2", "keywords": ["first"]},
+    {"id": "q3", "en": "When was it?", "es": "¿Cuándo fue?", "say": "uen uas it", "answer": "p5", "keywords": ["ago"]}
+  ],
+  "review": [
+    {"lesson": "reading-8", "phrase": "p1"},
+    {"lesson": "reading-9", "phrase": "p1"},
+    {"lesson": "reading-35", "phrase": "p2"}
+  ]
+}

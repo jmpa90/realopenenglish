@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "reading-43",
+  "topic": "reading",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Qué te pareció el libro?",
+  "goal_es": "Vas a poder preguntar qué le pareció un libro a alguien, dar tu opinión, decir cómo te sentiste al final y qué escritor te gusta más.",
+  "slots": [
+    {"id": "how", "type": "choice", "ask_es": "¿Cómo fue la última historia que leíste?", "options": [{"en": "great", "es": "muy buena", "say": "greit"}, {"en": "good", "es": "buena", "say": "gud"}, {"en": "beautiful", "es": "hermosa", "say": "BIU-ti-ful"}, {"en": "funny", "es": "divertida", "say": "FA-ni"}, {"en": "sad", "es": "triste", "say": "sad"}, {"en": "long", "es": "larga", "say": "long"}, {"en": "short", "es": "corta", "say": "short"}, {"en": "boring", "es": "aburrida", "say": "BO-ring"}]},
+    {"id": "endmood", "type": "choice", "ask_es": "¿Cómo te sentiste al final de esa historia?", "options": [{"en": "happy", "es": "feliz", "say": "JA-pi"}, {"en": "sad", "es": "triste", "say": "sad"}, {"en": "calm", "es": "[tranquilo/a]", "say": "kam"}, {"en": "surprised", "es": "[sorprendido/a]", "say": "ser-PRAISD"}, {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}]},
+    {"id": "author", "name_of": "person", "type": "name", "optional": true, "ask_es": "¿Cómo se llama el escritor o la escritora que más te gusta?", "placeholder_es": "Escribe su nombre"}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What did you think of the book?", "es": "¿Qué te pareció el libro?", "say": "uat did iu zink ov de buk", "reply": {"en": "I think it was great.", "es": "Creo que estuvo muy bueno.", "say": "ai zink it uas greit"}},
+    {"id": "p2", "en": "I think it was a {how} story.", "es": "Creo que fue una historia {how}.", "say": "ai zink it uas a {how} STO-ri"},
+    {"id": "p3", "en": "I felt {endmood} at the end.", "es": "Al final me sentí {endmood}.", "say": "ai felt {endmood} at de end"},
+    {"id": "p4", "en": "I love the books by {author}.", "es": "Me encantan los libros de {author}.", "say": "ai lav de buks bai {author}", "skip": {"en": "I don't have a favorite writer.", "es": "No tengo un escritor favorito.", "say": "ai dount jav a FEI-vrit RAI-ter"}},
+    {"id": "p5", "en": "I don't think so. It was a bit slow.", "es": "Yo creo que no. Fue un poco lento.", "say": "ai dount zink sou it uas a bit slou"}
+  ],
+  "words": [
+    {"en": "felt", "es": "me sentí", "say": "felt", "note_es": "Es el pasado de feel."},
+    {"en": "a bit", "es": "un poco", "say": "a bit"},
+    {"en": "slow", "es": "lento, lenta", "say": "slou"},
+    {"en": "by", "es": "de (quien lo escribió)", "say": "bai", "note_es": "Books by…: libros de…, escritos por…"}
+  ],
+  "tip": {"id": "dont-think-so", "title_es": "Creo que no: I don't think so", "scene_es": "Alguien dice que el libro es muy bueno, y tú no estás de acuerdo.", "phrases": ["p5"], "focus": ["I don't think so"], "show": {"kind": "place"}, "text_es": "Para decir «creo que no» con amabilidad: «I don't think so». Después dices por qué."},
+  "hunt": [
+    {"en": "felt", "es": "me sentí", "say": "felt"},
+    {"en": "a bit", "es": "un poco", "say": "a bit"},
+    {"en": "book review", "es": "reseña de un libro", "say": "buk ri-VIU", "heard": true}
+  ],
+  "listen": {"title_es": "Dos personas hablan de un libro", "lines": [{"who": "a", "en": "What did you think of the book?", "es": "¿Qué te pareció el libro?", "say": "uat did iu zink ov de buk"}, {"who": "b", "en": "I think it was very good.", "es": "Creo que estuvo muy bueno.", "say": "ai zink it uas VE-ri gud"}, {"who": "a", "en": "Really? I felt sad at the end.", "es": "¿En serio? Al final me sentí triste.", "say": "RII-li ai felt sad at de end"}, {"who": "b", "en": "It was a sad story.", "es": "Fue una historia triste.", "say": "it uas a sad STO-ri"}], "about_es": ["De un libro", "De un partido", "De un viaje"]},
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "think", "options": ["think", "felt", "bit"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "slow", "options": ["slow", "bit", "felt"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did you think of it?", "es": "¿Qué te pareció?", "say": "uat did iu zink ov it", "answer": "p2", "keywords": ["think"]},
+    {"id": "q2", "en": "How did you feel at the end?", "es": "¿Cómo te sentiste al final?", "say": "jau did iu fiil at de end", "answer": "p3", "keywords": ["felt"]},
+    {"id": "q3", "en": "Who's your favorite writer?", "es": "¿Qué escritor o escritora te gusta más?", "say": "jus ior FEI-vrit RAI-ter", "answer": "p4", "keywords": ["books", "by"]}
+  ],
+  "review": [
+    {"lesson": "reading-41", "phrase": "p1"},
+    {"lesson": "reading-41", "phrase": "p3"},
+    {"lesson": "reading-37", "phrase": "p1"}
+  ]
+}

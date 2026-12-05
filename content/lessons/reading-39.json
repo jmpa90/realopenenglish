@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "reading-39",
+  "topic": "reading",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "El libro que me recomendaron",
+  "goal_es": "Vas a poder contar quién te habló de un libro, dónde lo encontraste, si te gustó y qué te dijo esa persona, y preguntar qué leyó otra persona.",
+  "slots": [
+    {"id": "buddy", "name_of": "person", "type": "name", "max": 15, "ask_es": "¿Cómo se llama alguien con quien hablas de lo que lees?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa"},
+    {"id": "foundwhere", "type": "choice", "ask_es": "¿Dónde encontraste el último libro que te recomendaron?", "options": [{"en": "at the library", "es": "en la biblioteca", "say": "at de LAI-bre-ri"}, {"en": "at a bookstore", "es": "en una librería", "say": "at a BUK-stor"}, {"en": "online", "es": "en internet", "say": "ON-lain"}, {"en": "at home", "es": "en la casa", "say": "at joum"}, {"en": "on my phone", "es": "en el celular", "say": "on mai foun"}]},
+    {"id": "likedit", "type": "choice", "ask_es": "¿Te gustó ese libro?", "options": [{"en": "loved it", "es": "Me encantó", "say": "lavd it"}, {"en": "liked it", "es": "Me gustó", "say": "laikt it"}, {"en": "didn't like it", "es": "No me gustó", "say": "DI-dent laik it"}, {"en": "didn't read it", "es": "No lo leí", "say": "DI-dent riid it"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{buddy} told me about a book.", "es": "{buddy} me habló de un libro.", "say": "{buddy} tould mi a-BAUT a buk"},
+    {"id": "p2", "en": "Then I found it {foundwhere}.", "es": "Después lo encontré {foundwhere}.", "say": "den ai faund it {foundwhere}"},
+    {"id": "p3", "en": "I {likedit}.", "es": "{likedit}.", "say": "ai {likedit}"},
+    {"id": "p4", "en": "What did you read last night?", "es": "¿Qué leíste anoche?", "say": "uat did iu riid last nait", "reply": {"en": "A short story. It was good.", "es": "Un cuento. Estuvo bueno.", "say": "a short STO-ri it uas gud"}},
+    {"id": "p5", "en": "{he} said it was very good.", "es": "Dijo que era muy bueno.", "say": "{he} sed it uas VE-ri gud"}
+  ],
+  "words": [
+    {"en": "told me", "es": "me habló, me contó", "say": "tould mi", "note_es": "Es el pasado de tell. Igual para todos: I told, Ana told."},
+    {"en": "found", "es": "encontré", "say": "faund", "note_es": "Es el pasado de find."},
+    {"en": "last night", "es": "anoche", "say": "last nait"},
+    {"en": "said", "es": "dijo", "say": "sed", "note_es": "Es el pasado de say."}
+  ],
+  "tip": {"id": "people-past", "title_es": "Tu gente en el pasado: la misma forma", "scene_es": "Cuentas quién te habló de un libro.", "phrases": ["p1"], "focus": ["told"], "show": {"kind": "missing", "options": ["told", "tells"]}, "text_es": "En el pasado no hay s para otra persona: «I told», «Ana told». Igual para todos."},
+  "hunt": [
+    {"en": "told me", "es": "me habló, me contó", "say": "tould mi"},
+    {"en": "found", "es": "encontré", "say": "faund"},
+    {"en": "highly recommended", "es": "muy recomendado", "say": "JAI-li re-ko-MEN-did", "heard": true}
+  ],
+  "listen": {"title_es": "Dos personas se encuentran", "gloss": [{"en": "sad", "es": "triste", "say": "sad"}], "lines": [{"who": "a", "en": "Did you read the book?", "es": "¿Leíste el libro?", "say": "did iu riid de buk"}, {"who": "b", "en": "Yes. I found it at the library.", "es": "Sí. Lo encontré en la biblioteca.", "say": "ies ai faund it at de LAI-bre-ri"}, {"who": "a", "en": "Was it good?", "es": "¿Estuvo bueno?", "say": "uas it gud"}, {"who": "b", "en": "It was very sad.", "es": "Fue muy triste.", "say": "it uas VE-ri sad"}], "about_es": ["De un libro", "De un partido de fútbol", "De la comida"]},
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "found", "options": ["found", "told", "said"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "said", "options": ["said", "found", "told"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Who told you about the book?", "es": "¿Quién te habló del libro?", "say": "ju tould iu a-BAUT de buk", "answer": "p1", "keywords": ["told"]},
+    {"id": "q2", "en": "Where did you find it?", "es": "¿Dónde lo encontraste?", "say": "uer did iu faind it", "answer": "p2", "keywords": ["found"]},
+    {"id": "q3", "en": "What did {buddy} say?", "es": "¿Qué dijo {buddy}?", "say": "uat did {buddy} sei", "answer": "p5", "keywords": ["said", "good"]}
+  ],
+  "review": [
+    {"lesson": "reading-37", "phrase": "p1"},
+    {"lesson": "reading-21", "phrase": "p1"},
+    {"lesson": "reading-10", "phrase": "p3"}
+  ]
+}

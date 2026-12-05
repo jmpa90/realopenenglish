@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "reading-47",
+  "topic": "reading",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿El libro o la película?",
+  "goal_es": "Vas a poder decir qué es mejor, el libro o la película, comparar los dos, proponer conversar del libro e invitar a alguien a leerlo.",
+  "slots": [
+    {"id": "pref", "type": "choice", "ask_es": "Casi siempre, ¿qué es mejor: el libro o la película?", "options": [{"en": "book", "es": "el libro", "say": "buk"}, {"en": "movie", "es": "la película", "say": "MU-vi"}]},
+    {"id": "cmpadj", "type": "choice", "ask_es": "Para ti, ¿cómo es un libro al lado de una película?", "options": [{"en": "interesting", "es": "interesante", "say": "IN-tres-ting"}, {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"}, {"en": "fun", "es": "entretenido", "say": "fan"}, {"en": "difficult", "es": "difícil", "say": "DI-fi-kolt"}, {"en": "boring", "es": "aburrido", "say": "BO-ring"}]},
+    {"id": "talkwhen", "type": "choice", "ask_es": "¿Cuándo podrían conversar del libro?", "options": [{"en": "on Friday", "es": "el viernes", "say": "on FRAI-dei"}, {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"}, {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"}, {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"}, {"en": "on Sunday", "es": "el domingo", "say": "on SAN-dei"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I think the {pref} is better.", "es": "Creo que {pref} es mejor.", "say": "ai zink de {pref} is BE-ter"},
+    {"id": "p2", "en": "A book is more {cmpadj} than a movie.", "es": "Un libro es más {cmpadj} que una película.", "say": "a buk is mor {cmpadj} dan a MU-vi"},
+    {"id": "p3", "en": "Let's talk about the book {talkwhen}.", "es": "Hablemos del libro {talkwhen}.", "say": "lets tok a-BAUT de buk {talkwhen}"},
+    {"id": "p4", "en": "Do you want to read it too?", "es": "¿Quieres leerlo también?", "say": "du iu uant tu riid it tu", "reply": {"en": "Yes, I'd like that.", "es": "Sí, me gustaría.", "say": "ies aid laik dat"}},
+    {"id": "p5", "en": "I'll give you my book.", "es": "Yo te doy mi libro.", "say": "ail guiv iu mai buk"}
+  ],
+  "words": [
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "movie", "es": "película", "say": "MU-vi"},
+    {"en": "than", "es": "que (para comparar)", "say": "dan", "note_es": "More interesting than: más interesante que."},
+    {"en": "give you", "es": "darte", "say": "guiv iu"}
+  ],
+  "tip": {"id": "comparing", "title_es": "Mejor: better", "scene_es": "Dices qué te gusta más: el libro o la película.", "phrases": ["p1"], "focus": ["better"], "show": {"kind": "missing", "options": ["better", "more good"]}, "text_es": "«Good» es bueno. Para decir mejor no se dice «more good»: se dice «better»."},
+  "hunt": [
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "than", "es": "que (para comparar)", "say": "dan"},
+    {"en": "book lovers", "es": "amantes de los libros", "say": "buk LA-vers", "heard": true}
+  ],
+  "listen": {"title_es": "Dos personas hacen planes", "gloss": [{"en": "four", "es": "cuatro", "say": "for"}], "lines": [{"who": "a", "en": "Let's go to the library on Friday.", "es": "Vamos a la biblioteca el viernes.", "say": "lets gou tu de LAI-bre-ri on FRAI-dei"}, {"who": "b", "en": "OK. What time?", "es": "Ya. ¿A qué hora?", "say": "ou-KEI uat taim"}, {"who": "a", "en": "At four. I'll bring my books.", "es": "A las cuatro. Yo llevo mis libros.", "say": "at for ail bring mai buks"}, {"who": "b", "en": "Great. See you on Friday.", "es": "Bien. Nos vemos el viernes.", "say": "greit sii iu on FRAI-dei"}], "about_es": ["De ir juntos a la biblioteca", "De un viaje a la playa", "De un cumpleaños"]},
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "than", "options": ["than", "better", "give"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "give", "options": ["give", "talk", "than"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Is the book better?", "es": "¿El libro es mejor?", "say": "is de buk BE-ter", "answer": "p1", "keywords": ["think", "better"]},
+    {"id": "q2", "en": "Is a book more fun?", "es": "¿Un libro es más entretenido?", "say": "is a buk mor fan", "answer": "p2", "keywords": ["more", "than"]},
+    {"id": "q3", "en": "When can we talk about it?", "es": "¿Cuándo podemos conversar de eso?", "say": "uen kan ui tok a-BAUT it", "answer": "p3", "keywords": ["let's", "talk"]}
+  ],
+  "review": [
+    {"lesson": "reading-45", "phrase": "p2"},
+    {"lesson": "reading-45", "phrase": "p3"},
+    {"lesson": "reading-43", "phrase": "p2"}
+  ]
+}
