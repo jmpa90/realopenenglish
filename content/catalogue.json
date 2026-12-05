@@ -146,7 +146,7 @@
       "keywords": ["restaurant*", "restoran*", "garzon*", "mesero*", "mesera", "chef", "cocinero*", "cocinera", "ayudante de cocina", "barista", "bartender", "barman", "bar", "cafeteria*", "hotel*", "hostal*", "hosteria", "recepcion", "turismo", "guia turistico", "guia turistica", "guia de turismo", "tour*", "agencia de viajes", "cabanas", "airbnb", "eventos", "banqueter*", "catering", "propina*", "fuente de soda", "sangucheria", "food truck", "foodtruck", "lodge"]
     },
     {
-      "id": "business", "kind": "job", "name_es": "Mi negocio", "emoji": "💼", "sessions": 3,
+      "id": "business", "kind": "job", "name_es": "Mi negocio", "emoji": "💼", "sessions": 12,
       "search_en": ["small business day in the life", "how I started my business"],
       "keywords": ["negocio*", "emprend*", "pyme*", "mipyme", "microempresa*", "empresari*", "mi empresa", "mi propia empresa", "trabajo independiente", "independiente", "por mi cuenta", "cuenta propia", "comerciante*", "almacen", "mi local", "local comercial", "mi tienda", "freelance*", "boleta de honorarios", "socio*", "startup*", "feriante*", "feria libre", "importador*", "exporta*", "franquicia*"]
     },

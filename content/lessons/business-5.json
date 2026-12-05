@@ -1,0 +1,90 @@
+{
+  "format": 2,
+  "id": "business-5",
+  "topic": "business",
+  "lesson": 5,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien que me apoya",
+  "goal_es": "Vas a poder hablar de una persona que te apoya con tu negocio o tu idea: quién es, cómo es y en qué es buena.",
+  "slots": [
+    {"id": "ally", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien que te apoya con tu negocio o idea?", "placeholder_es": "Solo su nombre, por ejemplo: Carmen", "max": 15},
+    {"id": "allyrel", "type": "choice", "ask_es": "¿Quién es para ti?", "options": [
+      {"en": "partner", "es": "pareja", "say": "PART-ner"},
+      {"en": "friend", "es": "amigo/a", "say": "frend"},
+      {"en": "sister", "es": "hermana", "say": "SIS-ter"},
+      {"en": "brother", "es": "hermano", "say": "BRA-der"},
+      {"en": "daughter", "es": "hija", "say": "DO-ter"},
+      {"en": "son", "es": "hijo", "say": "san"},
+      {"en": "mom", "es": "mamá", "say": "mam"},
+      {"en": "dad", "es": "papá", "say": "dad"}
+    ]},
+    {"id": "allytrait", "type": "choice", "ask_es": "¿Cómo es esa persona?", "options": [
+      {"en": "smart", "es": "inteligente", "say": "smart"},
+      {"en": "patient", "es": "paciente", "say": "PEI-shent"},
+      {"en": "honest", "es": "honesto/a", "say": "A-nest"},
+      {"en": "creative", "es": "creativo/a", "say": "kri-EI-tiv"},
+      {"en": "calm", "es": "tranquilo/a", "say": "kam"},
+      {"en": "hardworking", "es": "trabajador/a", "say": "jard-UER-king"}
+    ]},
+    {"id": "allygood", "type": "choice", "ask_es": "¿Con qué es buena esa persona?", "options": [
+      {"en": "numbers", "es": "los números", "say": "NAM-bers"},
+      {"en": "people", "es": "la gente", "say": "PII-pol"},
+      {"en": "customers", "es": "los clientes", "say": "KAS-to-mers"},
+      {"en": "computers", "es": "los computadores", "say": "kom-PIU-ters"},
+      {"en": "money", "es": "la plata", "say": "MA-ni"},
+      {"en": "words", "es": "las palabras", "say": "uerds"},
+      {"en": "social media", "es": "las redes sociales", "say": "SOU-shal MII-di-a"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{ally} is a big help.", "es": "{ally} me ayuda mucho.", "say": "{ally} is a big jelp"},
+    {"id": "p2", "en": "{pron} my {allyrel}.", "es": "{pron} es mi {allyrel}.", "say": "{pron} mai {allyrel}"},
+    {"id": "p3", "en": "{pron} very {allytrait}.", "es": "{pron} es muy {allytrait}.", "say": "{pron} VE-ri {allytrait}"},
+    {"id": "p4", "en": "{pron} really good with {allygood}.", "es": "{pron} es muy bueno/a con {allygood}.", "say": "{pron} RII-li gud uiz {allygood}"},
+    {"id": "p5", "en": "{poss} ideas are great.", "es": "Sus ideas son muy buenas.", "say": "{poss} ai-DII-as ar greit"}
+  ],
+  "words": [
+    {"en": "a big help", "es": "una gran ayuda", "say": "a big jelp"},
+    {"en": "He's", "es": "él es, él está", "say": "jiis", "note_es": "Es la forma corta de He is."},
+    {"en": "She's", "es": "ella es, ella está", "say": "shiis", "note_es": "Es la forma corta de She is."},
+    {"en": "good with", "es": "bueno con, buena con", "say": "gud uiz"},
+    {"en": "His", "es": "su (de él)", "say": "jis"},
+    {"en": "Her", "es": "su (de ella)", "say": "jer"},
+    {"en": "ideas", "es": "ideas", "say": "ai-DII-as"},
+    {"en": "great", "es": "muy bueno, genial", "say": "greit"}
+  ],
+  "tip": {
+    "id": "he-she",
+    "title_es": "He's para él, She's para ella",
+    "scene_es": "Cuentas quién es esa persona que te apoya.",
+    "phrases": ["p2", "p3"],
+    "focus": ["{pron}"],
+    "show": {"kind": "missing", "options": ["He's", "She's"]},
+    "text_es": "En español basta «Es mi…». En inglés siempre se dice quién: «He's» o «She's».",
+    "why_es": "En español decimos «Es mi hermana» y ya se entiende de quién hablamos. En inglés no se puede omitir: «She's my sister», «He's my friend». He's es la forma corta de He is, y She's, de She is."
+  },
+  "hunt": [
+    {"en": "help", "es": "ayuda, ayudar", "say": "jelp"},
+    {"en": "great", "es": "muy bueno, genial", "say": "greit"},
+    {"en": "teamwork", "es": "trabajo en equipo", "say": "TIIM-uerk", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "very", "options": ["very", "good", "big"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Is {ally} a big help?", "es": "¿{ally} te ayuda mucho?", "say": "is {ally} a big jelp", "answer": "p1", "keywords": ["help"]},
+    {"id": "q2", "en": "Who is {ally}?", "es": "¿Quién es {ally}?", "say": "ju is {ally}", "answer": "p2", "keywords": ["my"]},
+    {"id": "q3", "en": "What's {ally} like?", "es": "¿Cómo es {ally}?", "say": "uats {ally} laik", "answer": "p3", "keywords": ["very"]}
+  ],
+  "review": [
+    {"lesson": "business-1", "phrase": "p1"},
+    {"lesson": "business-4", "phrase": "p2"},
+    {"lesson": "business-3", "phrase": "p1"}
+  ]
+}
