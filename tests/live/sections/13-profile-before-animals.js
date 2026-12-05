@@ -4,7 +4,7 @@ const { assert, BASE, btn, clean, has, lived, more, open, pictures, seed, SET, s
 
 module.exports = {
   k: 13,
-  title: 'a profile from before the animals: asked once on the home screen, and what was lived is already kept',
+  title: 'a profile from before the animals: chooses under "Sobre mí", and what was lived is already kept',
   async run(T) {
     const { browser } = T;
     let page = T.page;
@@ -14,16 +14,15 @@ module.exports = {
     lived();
     assert.strictEqual(await page.locator('.av').count(), 0, 'no animal until one is chosen');
     await more(page);
-    has(await page.locator('#animalCard').innerText(), 'un animal puede acompañarte', 'offered quietly on home, on a day after the first class');
-    await clean(page, 'home with the question'); await pictures(page, 'home with the question'); await snap(page, 'animal-card');
-    assert.ok((await stored(page)).avatar == null, 'looking answers nothing');
-    await btn(page, 'Ver los animales');
+    assert.ok(!(await page.locator('#animalCard').count()), 'never offered on home: the offer is at the end of week 1 and of week 3 (section 41)');
+    await tab(page, 'yo');
+    await page.locator('#animalMine [data-a=animalEdit]').click();
     assert.strictEqual(await page.locator('[data-a=animalSet]').first().getAttribute('data-v'), 'cat-orange', 'a cat comes first');
-    await clean(page, 'choosing'); await pictures(page, 'choosing');
+    await clean(page, 'choosing'); await pictures(page, 'choosing'); await snap(page, 'animal-choose');
+    assert.ok((await stored(page)).avatar == null, 'looking answers nothing');
     await page.locator('[data-a=animalSet][data-v=cat-tuxedo]').click();
-    await page.locator('#classCard').waitFor();
+    await tab(page, 'hoy'); await page.locator('#classCard').waitFor();
     lived('Lentes de lectura', 'Lentes de estrella', 'Audífonos');
-    assert.ok(!(await page.locator('#animalCard').count()), 'the card leaves when answered');
     has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato de esmoquin con lentes de estrella y audífonos', 'it has on the newest keepsake of each kind');
     assert.deepStrictEqual((await stored(page)).avatar, { b: 'cat-tuxedo', w: {} });
     await page.locator('.hello [data-a=mem]').click();
@@ -36,16 +35,12 @@ module.exports = {
     has(await page.locator('.av.big').getAttribute('aria-label'), 'con lentes de lectura y audífonos');
     await page.goto(BASE + '/'); await page.locator('#classCard').waitFor();
     has(await page.locator('.hello .av').getAttribute('aria-label'), 'Gato de esmoquin con lentes de lectura y audífonos', 'kept after a reload');
-    assert.ok(!(await page.locator('#animalCard').count()), 'asked once');
-    // "Prefiero no elegir ahora" also answers it
+    // a learner in the middle of week 1 is not asked on home; the animals are always under "Sobre mí"
     await page.context().close(); page = T.page = await open(browser);
     await seed(page, { v: 2, name: 'Luis', door: 'cero', topics: ['formula1'], interests: [], set: SET, vals: {},
       classes: [{ lesson: 'formula1-1', date: '2026-11-18', values: {}, t: 'Yo y mi tema', n: 3, solo: 1 }] });
     await more(page);
-    await btn(page, 'Ahora no');
-    assert.ok(!(await page.locator('#animalCard, .av').count()));
-    await page.goto(BASE + '/'); await page.locator('#classCard').waitFor();
-    assert.ok(!(await page.locator('#animalCard, .av').count()), 'not asked again');
+    assert.ok(!(await page.locator('#animalCard, .av').count()), 'nothing about animals on home');
     await tab(page, 'yo');
     has(await page.locator('#animalMine').innerText(), 'Elegir un animal');
   }

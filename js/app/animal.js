@@ -48,8 +48,8 @@ views.recuerdos = () => {
             <button class="btn btn-ghost btn-sm" data-a="memWear" data-v="${k.ev}">${on ? 'Quitárselo' : 'Ponérselo'}</button></div>` : ''}</div>`; }).join('')}</div>` : ''}
       <p><button class="btn btn-ghost full" data-a="animalEdit">Cambiar de animal</button></p>${back}`;
 };
-/* Choosing the animal: once in the first run, once on the home screen for a profile from before the animals,
-   and under "Sobre mí" whenever the learner wants. Always skippable. */
+/* Choosing the animal: offered at the end of week 1 (and once more at the end of week 3), and under "Sobre mí"
+   whenever the learner wants. Always skippable. */
 const ANIMAL_ASK = '<p class="soft">Va contigo en esta página. Con el tiempo guarda recuerdos de lo que vas viviendo en inglés.</p>';
 function setAnimal(id) {
   user.avatar = { b: L.animalById(id) ? id : '', w: (user.avatar && user.avatar.w) || {} };
@@ -62,13 +62,20 @@ views.animal = () => `<h2 class="q">Elige un animal que te acompañe</h2>${ANIMA
     ${myAnimal() ? '<button class="link" data-a="animalSet" data-v="">Prefiero no tener animal</button>' : ''}</div>`;
 A.animalEdit = () => go('animal', { memBack: NAV.some(n => n[0] === ui.view) ? ui.view : ui.memBack || 'yo' });
 A.animalSet = el => { setAnimal(el.dataset.v); go(ui.memBack || 'yo'); };
-A.animalHome = el => { setAnimal(el.dataset.v); render(true); };
 // No companion; a pet that is gone is never a topic, a class or a suggestion again (tester round 2).
 A.animalNo = el => { if (el.dataset.v === 'gone') user.lost = 1; setAnimal(''); go(ui.memBack || 'yo'); };
-/* Offered once, quietly, on home on a day after the first class (never inside a class's last screens).
-   "Ahora no" ends it; it stays under "Sobre mí". */
-function animalCard() {
-  if (user.avatar || L.lostAnimal(user) || !user.classes.some(c => c.date < today())) return '';
-  return `<div class="card quiet" id="animalCard"><p class="small"><b>Si quieres, un animal puede acompañarte en esta página.</b> Guarda recuerdos de lo que vas viviendo en inglés.</p>
-      <div class="opts2"><button class="btn btn-ghost btn-sm" data-a="animalHome" data-v="">Ahora no</button><button class="btn btn-ghost btn-sm" data-a="animalEdit">Ver los animales</button></div></div>`;
+/* Offered at the end of week 1, after "Yo en un minuto", as one calm question; after "Ahora no", once more at the
+   end of week 3 (L.animalOfferDue), then only under "Sobre mí". The animals appear only if the learner says yes. */
+function animalLater() {
+  const again = !(user.avatar && user.avatar.n === 1);
+  user.avatar = Object.assign({ b: '', w: (user.avatar && user.avatar.w) || {} }, again ? { n: 1 } : {});
+  save();
 }
+const animalOffer = () => `<div id="canimal"><div class="step">Antes de irte</div>${ui.animalPick
+  ? `<h2 class="q">Elige el que quieras</h2>${animalGrid('cAnimal', '')}<p><button class="btn btn-ghost full" data-a="cAnimalNo">Ahora no</button></p>`
+  : `<div class="card quiet" id="animalOffer"><h2 class="q">¿Quieres un animal que te acompañe?</h2>
+      <p class="soft">Va contigo en esta página y, con el tiempo, guarda recuerdos de lo que vas viviendo en inglés. Es opcional.</p>
+      <div class="opts2"><button class="btn btn-ghost" data-a="cAnimalNo">Ahora no</button><button class="btn btn-primary" data-a="cAnimalSee">Ver los animales</button></div></div>`}</div>`;
+A.cAnimalSee = () => { ui.animalPick = true; render(); };
+A.cAnimal = el => { ui.animalPick = false; setAnimal(el.dataset.v); A.cnext(); };
+A.cAnimalNo = () => { ui.animalPick = false; animalLater(); A.cnext('Si algún día quieres un animal, está en «Sobre mí».'); };

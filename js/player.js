@@ -648,10 +648,11 @@
     P = null;
     ui.more = false; try { sessionStorage.removeItem('ye-more'); } catch (e) {}   // home after a class: one next step
     // The last screens of a class: the phrases, then at most one optional thing (the spoken class), then home.
-    // The animal is offered on home on a later day; the starting point and the reminder live in "Sobre mí".
+    // At the end of week 1 (and of week 3 after one "Ahora no") the animal is offered, and nothing else.
     const steps = ['done'];
-    if (App.classInfo(ci).phrases.length && !c.note && !c.self) steps.push('tutor');
-    App.go('class', { ci, fresh: true, pickSay: false, only: '', csteps: steps, cs: 0, tstep: '' });
+    if (cp && L.animalOfferDue(user, l.id)) steps.push('animal');
+    else if (App.classInfo(ci).phrases.length && !c.note && !c.self) steps.push('tutor');
+    App.go('class', { ci, fresh: true, pickSay: false, only: '', csteps: steps, cs: 0, tstep: '', animalPick: false });
   }
 
   /* ---------- The last screen of a class: "Ya puedes decir", the hunt, the spoken class, the recording ---------- */
@@ -704,9 +705,7 @@
       if (step === 'done') return `<div id="cdone"><div class="card quiet center"><div class="person big" aria-hidden="true"><img src="assets/people/explica.svg" alt="" width="160" height="192"></div><h2 class="q">¡Clase terminada, ${esc(user.name)}!</h2></div>
         ${cpc ? cpResult() : `<div class="step">Ya puedes decir</div><div class="card" id="mine">${info.phrases.map(p => App.line(p)).join('')}</div>`}${onward()}</div>`;
       if (step === 'tutor') return said + App.tutorFlow(ci) + (lastStep && (c.note || c.self) ? '' : '');
-      if (step === 'animal') return `${said}<div id="canimal"><div class="step">Antes de irte</div><h2 class="q">¿Quieres un animal que te acompañe?</h2>${App.ANIMAL_ASK}
-        ${App.animalGrid('cAnimal', user.avatar ? user.avatar.b : '')}
-        <p><button class="btn btn-ghost full" data-a="cAnimal" data-v="">Ahora no</button></p></div>`;
+      if (step === 'animal') return said + App.animalOffer();
       if (step === 'door') return `${said}<div id="cdoor"><div class="step">Para tus próximas clases</div><h2 class="q">¿Cuál es tu punto de partida?</h2>
         <p class="soft">No es una prueba y no hay respuesta mala. Sirve para ajustar el ritmo; puedes cambiarlo cuando quieras en «Sobre mí».</p>
         <div class="stack">${L.DOORS.map(d => `<button class="opt" data-a="cDoor" data-v="${d.id}"><span class="e">${d.icon}</span><span>${d.label}</span></button>`).join('')}</div>
@@ -737,7 +736,6 @@
     if (!ui.fresh && ui.only === 'tutor' && ui.tstep === 'steps' && !U().set.gpt) { ui.tstep = ''; return App.render(); }
     App.go('hoy');
   };
-  A.cAnimal = el => { App.setAnimal(el.dataset.v); A.cnext(); };
   A.cDoor = el => { const user = U(), d = L.doorDefaults(el.dataset.v); user.door = el.dataset.v; user.set.try = d.try; user.set.pace = d.pace; App.save(); A.cnext(); };
   A.sayOther = () => { ui.pickSay = true; rerender(); };
   A.sayPick = el => { U().say = el.dataset.v; ui.pickSay = false; App.save(); rerender(); };

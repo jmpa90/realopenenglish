@@ -6,9 +6,13 @@ something the learner lived, never a prize.**
 
 ## What the learner sees
 
-- **Choosing.** The first run asks once, "Elige un animal que te acompañe": the nine animals, cats first, all of
-  them available. It can be skipped ("Prefiero no elegir ahora"). A profile from before the animals is asked once
-  by a card on the home screen. "Sobre mí" changes the animal or removes it at any time.
+- **Choosing.** Offered once, at the end of week 1 (after "Yo en un minuto", the checkpoint of class 6), as one
+  calm card: "¿Quieres un animal que te acompañe?" with "Ahora no" and "Ver los animales"; the animals appear only
+  after a yes, so nothing is put in front of the learner at once. "Ahora no" is stored as `avatar.n = 1` and the
+  question comes back once more at the end of week 3 (after Tu minuto); a second "Ahora no" ends it. Never on home
+  and never inside a class. "Sobre mí" chooses, changes or removes the animal at any time. After a pet that died
+  (`user.lost`, or "se murió" in what the learner wrote) the first animals are the fox, the penguin and the owl,
+  never a dog or a cat. The rule is `L.animalOfferDue`; the card is `animalOffer` in `js/app/animal.js`.
 - **Where it is.** Small, next to the greeting on the home screen and next to the title of "Mi avance" (moments
   and logbook). Larger on its own screen, "Mi animal". Never inside a lesson. The last screen of a checkpoint and
   the card of the first class with the tutor show only the one-line keepsake.
@@ -43,7 +47,8 @@ a slot the animal wears the newest and the learner can swap; every keepsake stay
 
 ## Storage
 
-`profile.avatar` is `null` (never asked), or `{b, w}`: `b` the animal id (`''` when the learner wants none) and
+`profile.avatar` is `null` (never asked), or `{b, w}`: `b` the animal id (`''` when the learner wants none; with `n: 1`
+after one "Ahora no", asked once more at the end of week 3) and
 `w` the learner's choice per slot (`{held: 'held-vinyl'}`, `''` for nothing). About 60 bytes. Which keepsakes
 exist is not stored: `keepsakesOf` in `js/logic.js` reads them from `ms`, `cp` and the class records, so an
 older profile has its keepsakes the moment an animal is chosen, and a keepsake cannot exist without its memory.
