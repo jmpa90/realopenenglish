@@ -1,0 +1,51 @@
+{
+  "format": 2,
+  "id": "reading-13",
+  "topic": "reading",
+  "lesson": 13,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Y tú lees?",
+  "goal_es": "Vas a poder responder que sí te gusta leer, decir qué no lees, preguntarle a otra persona si lee y ofrecerle contarle de tu libro favorito.",
+  "slots": [
+    {"id": "nokind", "type": "choice", "ask_es": "¿Qué no lees?", "options": [{"en": "poetry", "es": "poesía", "say": "POU-e-tri"}, {"en": "comics", "es": "cómics", "say": "KA-miks"}, {"en": "horror books", "es": "libros de terror", "say": "JO-rer buks"}, {"en": "self-help books", "es": "libros de autoayuda", "say": "SELF-jelp buks"}, {"en": "romance novels", "es": "novelas románticas", "say": "rou-MANS NA-vels"}, {"en": "e-books", "es": "libros digitales", "say": "II-buks"}, {"en": "the news", "es": "las noticias", "say": "de nus"}]},
+    {"id": "kind", "type": "choice", "ask_es": "¿Qué lees más?", "options": [{"en": "novels", "es": "novelas", "say": "NA-vels"}, {"en": "short stories", "es": "cuentos", "say": "short STO-ris"}, {"en": "history books", "es": "libros de historia", "say": "JIS-to-ri buks"}, {"en": "self-help books", "es": "libros de autoayuda", "say": "SELF-jelp buks"}, {"en": "poetry", "es": "poesía", "say": "POU-e-tri"}, {"en": "comics", "es": "cómics", "say": "KA-miks"}, {"en": "the news", "es": "las noticias", "say": "de nus"}, {"en": "the Bible", "es": "la Biblia", "say": "de BAI-bol"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Yes, I do. I love to read.", "es": "Sí. Me encanta leer.", "say": "ies ai du ai lav tu riid"},
+    {"id": "p2", "en": "No, I don't. I don't read {nokind}.", "es": "No. No leo {nokind}.", "say": "nou ai dount ai dount riid {nokind}"},
+    {"id": "p3", "en": "And you? Do you read?", "es": "¿Y tú? ¿Lees?", "say": "and iu du iu riid"},
+    {"id": "p4", "en": "Do you read {kind} too?", "es": "¿Tú también lees {kind}?", "say": "du iu riid {kind} tu"},
+    {"id": "p5", "en": "I can tell you about my favorite book.", "es": "Te puedo contar de mi libro favorito.", "say": "ai kan tel iu a-BAUT mai FEI-vrit buk"}
+  ],
+  "words": [
+    {"en": "Yes, I do", "es": "sí", "say": "ies ai du", "note_es": "A una pregunta con «Do you…?» se responde con el mismo do: «Yes, I do»."},
+    {"en": "No", "es": "no", "say": "nou", "note_es": "Para decir que no: «No, I don't»."},
+    {"en": "And you", "es": "¿y tú?", "say": "and iu"},
+    {"en": "tell you", "es": "contarte", "say": "tel iu"}
+  ],
+  "tip": {"id": "short-answers", "title_es": "Para decir que sí, se repite el do", "scene_es": "Te preguntan si te gusta leer.", "phrases": ["p1", "p3"], "focus": ["do"], "show": {"kind": "missing", "options": ["do", "read"]}, "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».", "why_es": "En español la pregunta se nota en la voz. En inglés empieza con Do: «Do you read?». Para responder no basta con yes: se repite el do, «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?»."},
+  "hunt": [
+    {"en": "And you", "es": "¿y tú?", "say": "and iu"},
+    {"en": "tell you", "es": "contarte", "say": "tel iu"},
+    {"en": "bookworm", "es": "ratón de biblioteca", "say": "BUK-uerm", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "do", "too"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "tell", "options": ["tell", "love", "read"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you like to read?", "es": "¿Te gusta leer?", "say": "du iu laik tu riid", "answer": "p1", "keywords": ["yes", "love"]},
+    {"id": "q2", "en": "Do you read everything?", "es": "¿Lees de todo?", "say": "du iu riid EV-ri-zing", "answer": "p2", "keywords": ["don't"]},
+    {"id": "q3", "en": "Can you tell me about a book?", "es": "¿Me puedes contar de un libro?", "say": "kan iu tel mi a-BAUT a buk", "answer": "p5", "keywords": ["tell", "favorite"]}
+  ],
+  "review": [
+    {"lesson": "reading-1", "phrase": "p1"},
+    {"lesson": "reading-4", "phrase": "p1"},
+    {"lesson": "reading-10", "phrase": "p2"}
+  ]
+}

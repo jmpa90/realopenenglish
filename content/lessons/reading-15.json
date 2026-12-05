@@ -1,0 +1,52 @@
+{
+  "format": 2,
+  "id": "reading-15",
+  "topic": "reading",
+  "lesson": 15,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿De dónde sacas tus libros?",
+  "goal_es": "Vas a poder preguntar de dónde saca sus libros otra persona, decir dónde consigues los tuyos y dónde los lees, y pedir que te hablen más lento.",
+  "slots": [
+    {"id": "getwhere", "type": "choice", "ask_es": "¿Dónde consigues lo que lees?", "options": [{"en": "at the library", "es": "en la biblioteca", "say": "at de LAI-bre-ri"}, {"en": "at a bookstore", "es": "en una librería", "say": "at a BUK-stor"}, {"en": "online", "es": "por internet", "say": "ON-lain"}, {"en": "from friends", "es": "con mis amigos", "say": "from frends"}, {"en": "from my family", "es": "con mi familia", "say": "from mai FA-mi-li"}, {"en": "at book fairs", "es": "en ferias del libro", "say": "at buk fers"}]},
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde lees siempre?", "options": [{"en": "in bed", "es": "en la cama", "say": "in bed"}, {"en": "at home", "es": "en mi casa", "say": "at joum"}, {"en": "outside", "es": "al aire libre", "say": "aut-SAID"}, {"en": "on the bus", "es": "en el bus", "say": "on de bas"}, {"en": "on the subway", "es": "en el metro", "say": "on de SAB-uei"}, {"en": "at the library", "es": "en la biblioteca", "say": "at de LAI-bre-ri"}, {"en": "on my phone", "es": "en el celular", "say": "on mai foun"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Where do you get your books?", "es": "¿De dónde sacas tus libros?", "say": "uer du iu guet ior buks", "reply": {"en": "I get them at the library.", "es": "Los saco de la biblioteca.", "say": "ai guet dem at de LAI-bre-ri"}},
+    {"id": "p2", "en": "I get them {getwhere}.", "es": "Los consigo {getwhere}.", "say": "ai guet dem {getwhere}"},
+    {"id": "p3", "en": "Sorry? Slowly, please.", "es": "¿Perdón? Más lento, por favor.", "say": "SA-ri SLOU-li pliis"},
+    {"id": "p4", "en": "I read them {where}.", "es": "Los leo {where}.", "say": "ai riid dem {where}"},
+    {"id": "p5", "en": "Really? Me too.", "es": "¿En serio? Yo también.", "say": "RII-li mi tu"}
+  ],
+  "words": [
+    {"en": "Where", "es": "dónde", "say": "uer"},
+    {"en": "get", "es": "conseguir, sacar", "say": "guet"},
+    {"en": "them", "es": "los, las", "say": "dem", "note_es": "Va después de la acción: I get them es «los consigo»."},
+    {"en": "Sorry", "es": "¿perdón?", "say": "SA-ri", "note_es": "Con tono de pregunta sirve para pedir que te repitan."},
+    {"en": "Slowly, please", "es": "más lento, por favor", "say": "SLOU-li pliis"}
+  ],
+  "tip": {"id": "them", "title_es": "Them va después de la acción", "scene_es": "Te preguntan de dónde sacas tus libros.", "phrases": ["p2"], "focus": ["them"], "show": {"kind": "place"}, "text_es": "En español «los» va antes de la acción. En inglés «them» va después.", "why_es": "En español decimos «los leo»: primero los, después la acción. En inglés es al revés: «I read them». Them sirve para los y para las, para personas y para cosas."},
+  "hunt": [
+    {"en": "them", "es": "los, las", "say": "dem"},
+    {"en": "slowly", "es": "lento, despacio", "say": "SLOU-li"},
+    {"en": "public library", "es": "biblioteca pública", "say": "PA-blik LAI-bre-ri", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "them", "options": ["them", "too", "your"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "too", "options": ["too", "them", "get"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where do you get your books?", "es": "¿De dónde sacas tus libros?", "say": "uer du iu guet ior buks", "answer": "p2", "keywords": ["get", "them"]},
+    {"id": "q2", "en": "What do you get at the library?", "es": "¿Qué sacas de la biblioteca?", "say": "uat du iu guet at de LAI-bre-ri", "answer": "p3", "keywords": ["sorry", "slowly"]},
+    {"id": "q3", "en": "Where do you read your books?", "es": "¿Dónde lees tus libros?", "say": "uer du iu riid ior buks", "answer": "p4", "keywords": ["read", "them"]}
+  ],
+  "review": [
+    {"lesson": "reading-13", "phrase": "p1"},
+    {"lesson": "reading-2", "phrase": "p1"},
+    {"lesson": "reading-5", "phrase": "p1"}
+  ]
+}
