@@ -1,0 +1,90 @@
+{
+  "format": 2,
+  "id": "travel-17",
+  "topic": "travel",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿A qué hora sale el bus?",
+  "goal_es": "Vas a poder preguntar a qué hora sale el bus y cuánto dura el viaje, y decir a qué hora quieres salir y qué mes prefieres para viajar.",
+  "slots": [
+    {"id": "leave", "type": "choice", "ask_es": "Si viajas, ¿a qué hora te gusta salir?", "options": [
+      {"en": "six", "es": "seis", "say": "siks"},
+      {"en": "seven", "es": "siete", "say": "SE-ven"},
+      {"en": "seven thirty", "es": "siete y media", "say": "SE-ven ZER-ti"},
+      {"en": "eight", "es": "ocho", "say": "eit"},
+      {"en": "nine", "es": "nueve", "say": "nain"},
+      {"en": "ten", "es": "diez", "say": "ten"},
+      {"en": "ten thirty", "es": "diez y media", "say": "ten ZER-ti"}
+    ]},
+    {"id": "month", "type": "choice", "ask_es": "¿Qué mes te gusta más para viajar?", "options": [
+      {"en": "January", "es": "enero", "say": "YA-niu-e-ri"},
+      {"en": "February", "es": "febrero", "say": "FE-bru-e-ri"},
+      {"en": "March", "es": "marzo", "say": "march"},
+      {"en": "April", "es": "abril", "say": "EI-pril"},
+      {"en": "September", "es": "septiembre", "say": "sep-TEM-ber"},
+      {"en": "October", "es": "octubre", "say": "ak-TOU-ber"},
+      {"en": "November", "es": "noviembre", "say": "nou-VEM-ber"},
+      {"en": "December", "es": "diciembre", "say": "di-SEM-ber"}
+    ]},
+    {"id": "day", "type": "choice", "ask_es": "¿Qué día te gusta más para viajar?", "options": [
+      {"en": "Monday", "es": "lunes", "say": "MAN-dei"},
+      {"en": "Tuesday", "es": "martes", "say": "TUS-dei"},
+      {"en": "Wednesday", "es": "miércoles", "say": "UENS-dei"},
+      {"en": "Thursday", "es": "jueves", "say": "ZERS-dei"},
+      {"en": "Friday", "es": "viernes", "say": "FRAI-dei"},
+      {"en": "Saturday", "es": "sábado", "say": "SA-ter-dei"},
+      {"en": "Sunday", "es": "domingo", "say": "SAN-dei"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What time is the next bus?", "es": "¿A qué hora sale el próximo bus?", "say": "uat taim is de nekst bas",
+     "reply": {"en": "At ten thirty.", "es": "A las diez y media.", "say": "at ten ZER-ti"}},
+    {"id": "p2", "en": "I want to leave at {leave}.", "es": "Quiero salir a las {leave}.", "say": "ai uant tu liiv at {leave}"},
+    {"id": "p3", "en": "My favorite month to travel is {month}.", "es": "Mi mes favorito para viajar es {month}.", "say": "mai FEI-vrit manz tu TRA-vel is {month}"},
+    {"id": "p4", "en": "How long is the trip?", "es": "¿Cuánto dura el viaje?", "say": "jau long is de trip",
+     "reply": {"en": "About six hours.", "es": "Unas seis horas.", "say": "a-BAUT siks AU-ers"}},
+    {"id": "p5", "en": "I can leave on {day}.", "es": "Puedo salir el {day}.", "say": "ai kan liiv on {day}"}
+  ],
+  "words": [
+    {"en": "What time", "es": "a qué hora, qué hora", "say": "uat taim"},
+    {"en": "next", "es": "próximo, próxima", "say": "nekst"},
+    {"en": "leave", "es": "salir, irse", "say": "liiv"},
+    {"en": "at", "es": "a (antes de la hora)", "say": "at"},
+    {"en": "month", "es": "mes", "say": "manz"},
+    {"en": "How long", "es": "cuánto tiempo, cuánto dura", "say": "jau long"},
+    {"en": "on", "es": "el (antes del día)", "say": "on", "note_es": "On Friday: el viernes."}
+  ],
+  "tip": {
+    "id": "time-at-on",
+    "title_es": "A las siete: at seven",
+    "scene_es": "Cuentas a qué hora quieres salir de viaje.",
+    "phrases": ["p2", "p5"],
+    "focus": ["at"],
+    "show": {"kind": "missing", "options": ["at", "on", "in"]},
+    "text_es": "Antes de la hora va «at»: «at seven». Antes del día va «on»: «on Friday»."
+  },
+  "hunt": [
+    {"en": "What time", "es": "a qué hora", "say": "uat taim"},
+    {"en": "next", "es": "próximo, próxima", "say": "nekst"},
+    {"en": "on time", "es": "a la hora", "say": "on taim", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "at", "options": ["at", "on", "next"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What time do you want to leave?", "es": "¿A qué hora quieres salir?", "say": "uat taim du iu uant tu liiv", "answer": "p2", "keywords": ["leave", "at"]},
+    {"id": "q2", "en": "What's your favorite month to travel?", "es": "¿Qué mes te gusta más para viajar?", "say": "uats ior FEI-vrit manz tu TRA-vel", "answer": "p3", "keywords": ["month"]},
+    {"id": "q3", "en": "When can you leave?", "es": "¿Cuándo puedes salir?", "say": "uen kan iu liiv", "answer": "p5", "keywords": ["leave", "on"]}
+  ],
+  "review": [
+    {"lesson": "travel-7", "phrase": "p2"},
+    {"lesson": "travel-11", "phrase": "p1"},
+    {"lesson": "travel-3", "phrase": "p1"}
+  ]
+}

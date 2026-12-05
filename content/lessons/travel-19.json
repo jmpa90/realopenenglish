@@ -1,0 +1,320 @@
+{
+  "format": 2,
+  "id": "travel-19",
+  "topic": "travel",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Cuánto cuesta el pasaje?",
+  "goal_es": "Vas a poder preguntar cuánto cuesta un pasaje, decir el precio en pesos y si te parece caro o barato, preguntar cómo pagar y decir a dónde quieres ir.",
+  "slots": [
+    {
+      "id": "dest",
+      "name_of": "place",
+      "type": "choice",
+      "other": true,
+      "ask_es": "¿A qué ciudad te gustaría ir en bus?",
+      "options": [
+        {
+          "en": "La Serena",
+          "es": "La Serena",
+          "say": "la se-RE-na"
+        },
+        {
+          "en": "Valdivia",
+          "es": "Valdivia",
+          "say": "bal-DI-bia"
+        },
+        {
+          "en": "Puerto Montt",
+          "es": "Puerto Montt",
+          "say": "PUER-to mont"
+        },
+        {
+          "en": "Santiago",
+          "es": "Santiago",
+          "say": "san-TIA-go"
+        },
+        {
+          "en": "Arica",
+          "es": "Arica",
+          "say": "a-RI-ka"
+        },
+        {
+          "en": "Iquique",
+          "es": "Iquique",
+          "say": "i-KI-ke"
+        },
+        {
+          "en": "Temuco",
+          "es": "Temuco",
+          "say": "te-MU-ko"
+        },
+        {
+          "en": "Antofagasta",
+          "es": "Antofagasta",
+          "say": "an-to-fa-GAS-ta"
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "type": "choice",
+      "ask_es": "¿Cuánto crees que cuesta ese pasaje, más o menos?",
+      "options": [
+        {
+          "en": "five thousand",
+          "es": "cinco mil",
+          "say": "faiv ZAU-sand"
+        },
+        {
+          "en": "ten thousand",
+          "es": "diez mil",
+          "say": "ten ZAU-sand"
+        },
+        {
+          "en": "fifteen thousand",
+          "es": "quince mil",
+          "say": "fif-TIIN ZAU-sand"
+        },
+        {
+          "en": "twenty thousand",
+          "es": "veinte mil",
+          "say": "TUEN-ti ZAU-sand"
+        },
+        {
+          "en": "thirty thousand",
+          "es": "treinta mil",
+          "say": "ZER-ti ZAU-sand"
+        },
+        {
+          "en": "fifty thousand",
+          "es": "cincuenta mil",
+          "say": "FIF-ti ZAU-sand"
+        }
+      ]
+    },
+    {
+      "id": "costly",
+      "type": "choice",
+      "ask_es": "¿Qué te parece ese precio?",
+      "options": [
+        {
+          "en": "expensive",
+          "es": "caro",
+          "say": "ik-SPEN-siv"
+        },
+        {
+          "en": "cheap",
+          "es": "barato",
+          "say": "chiip"
+        },
+        {
+          "en": "OK",
+          "es": "un precio justo",
+          "say": "ou-KEI"
+        }
+      ]
+    },
+    {
+      "id": "payby",
+      "type": "choice",
+      "ask_es": "¿Cómo te gusta pagar?",
+      "options": [
+        {
+          "en": "in cash",
+          "es": "en efectivo",
+          "say": "in kash"
+        },
+        {
+          "en": "by card",
+          "es": "con tarjeta",
+          "say": "bai kard"
+        },
+        {
+          "en": "with my phone",
+          "es": "con el celular",
+          "say": "uiz mai foun"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "How much is a ticket?",
+      "es": "¿Cuánto cuesta el pasaje?",
+      "say": "jau mach is a TI-ket",
+      "reply": {
+        "en": "Fifteen thousand pesos.",
+        "es": "Quince mil pesos.",
+        "say": "fif-TIIN ZAU-sand PEI-sous"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "It's {price} pesos.",
+      "es": "Cuesta {price} pesos.",
+      "say": "its {price} PEI-sous"
+    },
+    {
+      "id": "p3",
+      "en": "It's {costly} for me.",
+      "es": "Para mí es {costly}.",
+      "say": "its {costly} for mi"
+    },
+    {
+      "id": "p4",
+      "en": "Can I pay {payby}?",
+      "es": "¿Puedo pagar {payby}?",
+      "say": "kan ai pei {payby}",
+      "reply": {
+        "en": "Of course.",
+        "es": "Claro que sí.",
+        "say": "ov kors"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I want to go to {dest}.",
+      "es": "Quiero ir a {dest}.",
+      "say": "ai uant tu gou tu {dest}"
+    }
+  ],
+  "words": [
+    {
+      "en": "How much",
+      "es": "cuánto",
+      "say": "jau mach"
+    },
+    {
+      "en": "ticket",
+      "es": "pasaje, boleto",
+      "say": "TI-ket"
+    },
+    {
+      "en": "pesos",
+      "es": "pesos",
+      "say": "PEI-sous"
+    },
+    {
+      "en": "for me",
+      "es": "para mí",
+      "say": "for mi"
+    },
+    {
+      "en": "pay",
+      "es": "pagar",
+      "say": "pei"
+    }
+  ],
+  "tip": {
+    "id": "how-much",
+    "title_es": "¿Cuánto cuesta? How much",
+    "scene_es": "En el terminal, preguntas el precio de un pasaje.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "How much"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "Para preguntar un precio, «How much» va primero y después «is».",
+    "why_es": "En español decimos «¿Cuánto cuesta…?». En inglés lo más simple es «How much is…», con is: «How much is a ticket», cuánto cuesta el pasaje. No hace falta un verbo como «costar»: con is basta."
+  },
+  "hunt": [
+    {
+      "en": "How much",
+      "es": "cuánto",
+      "say": "jau mach"
+    },
+    {
+      "en": "ticket",
+      "es": "pasaje, boleto",
+      "say": "TI-ket"
+    },
+    {
+      "en": "one way",
+      "es": "solo ida",
+      "say": "uan uei",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "for",
+      "options": [
+        "for",
+        "much",
+        "pay"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How much is the ticket?",
+      "es": "¿Cuánto cuesta el pasaje?",
+      "say": "jau mach is de TI-ket",
+      "answer": "p2",
+      "keywords": [
+        "pesos"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Is it expensive?",
+      "es": "¿Es caro?",
+      "say": "is it ik-SPEN-siv",
+      "answer": "p3",
+      "keywords": [
+        "for",
+        "me"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where do you want to go?",
+      "es": "¿A dónde quieres ir?",
+      "say": "uer du iu uant tu gou",
+      "answer": "p5",
+      "keywords": [
+        "go"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "travel-17",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "travel-7",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "travel-11",
+      "phrase": "p2"
+    }
+  ]
+}
