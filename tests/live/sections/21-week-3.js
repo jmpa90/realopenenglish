@@ -36,7 +36,13 @@ module.exports = {
       rv.seen.includes('askBack'), rv.seen.includes('minute'), rv.seen.includes('phrase')], [6, 4, 3, true, false, false], 'Tu repaso: ' + rv.seen.join(','));
     has(rv.asked, 'Ahora pregúntame tú'); has(rv.asked, 'Yes, I do.');
     const mn = seen['minuto-u3'];
-    assert.deepStrictEqual([mn.seen.filter(t => t === 'recall').length, mn.seen.filter(t => t === 'talk').length, mn.seen.includes('minute')], [12, 5, true]);
+    // Tu minuto for an older learner: six of the week's phrases, three from memory and three heard, two questions, all
+    // six in a row (the coordinator's decision of 5 Dec 2026), one from each class of the week first
+    assert.deepStrictEqual([mn.seen.filter(t => t === 'recall').length, mn.seen.filter(t => t === 'listen').length, mn.seen.filter(t => t === 'talk').length, mn.seen.includes('minute')], [3, 3, 2, true]);
+    has(mn.intro, 'Unos cinco minutos.');
+    const kept = JSON.parse(await page.evaluate(() => localStorage.getItem('ye-sample-soccer'))).classes.find(c => c.lesson === 'minuto-u3');
+    assert.deepStrictEqual([...new Set(kept.refs.map(r => r.lesson))].sort(), ['family-14', 'family-16', 'soccer-13', 'soccer-15'], 'every class of the week: ' + JSON.stringify(kept.refs));
+    assert.strictEqual(kept.refs.length, 6);
     has(mn.end, 'La próxima semana: «Números y horas».');
     await page.goto(W3); await page.locator('#classCard').waitFor();
     card = await page.locator('#classCard').innerText();

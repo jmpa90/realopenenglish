@@ -16,6 +16,7 @@
     try { await start(el.dataset.v); } finally { starting = false; }
   };
   const HAS_G = /\[[a-zñáéíóú]+\/a\]/i;   // a word written differently for a man and a woman
+  const MINUTE = { phrases: 6, questions: 2 };   // Tu minuto: the week's phrases and questions it takes
   async function start(id) {
     const note = ui.startNote || '';
     ui.startNote = '';
@@ -50,10 +51,20 @@
       P.back = lesson.ask ? App.resolveRef(lesson.ask, 'phrases') : null;
       if (P.back && !P.back.item.reply) P.back = null;
       if (!P.items.length) return App.go('hoy', { flash: 'Ese repaso usa tus frases de las clases anteriores, y todavía no tienes ninguna guardada.' });
+      // Tu minuto (the week's own, not Tu repaso): six of the week's phrases at most, spaced across its classes and the
+      // learner's own words first, half said from memory and half heard; two questions; then all of them in a row
+      // (the coordinator's decision of 5 Dec 2026: under 25 taps and about five minutes for an older learner).
+      const minute = lesson.built !== 'repaso';
+      if (minute) {
+        const keep = L.minuteSet(P.items.map(f => ({ key: f.key, own: L.slotsIn(f.item.en).length > 0 })), MINUTE.phrases);
+        P.items = keep.map(k => P.items.find(f => f.key === k));
+        P.qs = L.minuteQuestions(P.qs.map(q => q.key), keep, MINUTE.questions).map(i => P.qs[i]);
+      }
+      const half = Math.ceil(P.items.length / 2);
       S.push({ t: 'intro' });
-      P.items.forEach((_, k) => S.push({ t: 'recall', r: k, cp: true }));
+      P.items.forEach((_, k) => { if (!minute || k < half) S.push({ t: 'recall', r: k, cp: true }); });
       S.push({ t: 'listenIntro' });
-      P.items.forEach((_, k) => { if (lesson.built !== 'repaso' || k < (lesson.light ? YER.VUELTA_LIGHT.listen : 4)) S.push({ t: 'listen', r: k }); });   // a review hears four
+      P.items.forEach((_, k) => { if (minute ? k >= half : k < (lesson.light ? YER.VUELTA_LIGHT.listen : 4)) S.push({ t: 'listen', r: k }); });   // a review hears four
       P.qs.forEach((_, k) => S.push({ t: 'talk', cq: k }));
       if (P.back) S.push({ t: 'askBack' });
       if (lesson.built !== 'repaso') S.push({ t: 'minute' });
@@ -190,7 +201,7 @@
   /* The step's action bar (docs/ux-lesson-player.md): the one thing to do now, and what the last tap did, stay at
      the bottom of the screen however long the step is (a first learner got stuck looking for them under the fold). */
   const bar = (inner, fb) => `<div class="fwd">${fb || ''}${inner}</div>`;
-  const SAY_IT = 'Ahora dila en voz alta, como te salga.';
+  const SAY_IT = 'Dila en voz alta, como te salga.';   // one line over «Ya la dije», even on the smallest iPhone
   const fbBox = (kind, html, id) => `<div class="fb ${kind}"${id ? ` id="${id}"` : ''}>${html}</div>`;
   const nextBtn = (label, off, fb) => bar(`<button class="btn btn-primary full" id="next" data-a="next" ${off ? 'disabled' : ''}>${label || 'Continuar'}</button>`, fb);
   const saidBtn = (label, action, lead) => bar(`${lead ? `<p class="lead" id="sayInvite">${lead}</p>` : ''}<button class="btn btn-primary full" id="said" data-a="${action}"><span>${label}</span>${App.icon('arrow-right')}</button>`);
@@ -199,10 +210,12 @@
   const tell = text => { live.textContent = ''; setTimeout(() => { live.textContent = text; }, 80); };
   const NO_SOUND = '<div class="fb soft" id="noSound">Sube el volumen con los botones del costado y revisa que el teléfono no esté en silencio. Si igual no suena, sigue: la línea azul dice cómo se lee.</div>';
   /* The sound is checked where the first phrase plays, never before, in one line under the listen buttons: asked
-     once, two answers. Afterwards "¿No se oye?" stays there. */
+     once, two answers. Afterwards "¿No se oye?" stays beside the step's name, at the top (soundHelp), where it takes
+     no room from the phrase even on the smallest iPhone; its tip opens under the buttons. */
+  const soundHelp = () => (U().set.snd ? `<button class="link" data-a="sndHelp" aria-expanded="${P.st.mute ? 'true' : 'false'}">¿No se oye?</button>` : '');
   function soundCheck() {
     const set = U().set, st = P.st;
-    if (set.snd) return `<p class="center"><button class="link" data-a="sndHelp" aria-expanded="${st.mute ? 'true' : 'false'}">¿No se oye?</button></p>${st.mute ? NO_SOUND : ''}`;
+    if (set.snd) return st.mute ? NO_SOUND : '';
     if (!st.played) return '';   // nothing played yet: the bar says to tap «Lento»
     return `<div class="sndq" id="sndAsk"><b>¿Se oye bien?</b><button class="btn btn-ghost btn-sm" data-a="sndOk">${App.icon('thumbs-up')}Sí</button><button class="btn btn-ghost btn-sm" data-a="sndNo" aria-label="No, no se oye">${App.icon('volume-x')}No</button></div>`;
   }
@@ -229,7 +242,7 @@
   A.sndHelp = () => { P.st.mute = !P.st.mute; rerender(); };
   // One button a speed, each saying what it plays. "Así se lee" (a Spanish voice reads the blue line) is a
   // pronunciation aid: from week 5 only (course plan, decision 11).
-  const audioRow = (text, sayText) => `<div class="speeds"><button class="btn btn-dark slow" data-a="play" data-t="${esc(text)}" data-m="slow">${App.icon('turtle')}<span>Lento</span></button>
+  const audioRow = (text, sayText) => `<div class="speeds"><button class="btn btn-dark slow" data-a="play" data-t="${esc(text)}" data-m="slow">${App.icon('snail')}<span>Lento</span></button>
     <button class="btn btn-dark" data-a="play" data-t="${esc(text)}" data-m="normal">${App.icon('volume-2')}<span>Normal</span></button></div>
     ${READ_ALOUD && sayText && P.n && L.pronAids(P.n) && App.synth && App.canSay() ? `<p class="center"><button class="btn btn-ghost btn-sm" data-a="play" data-t="${esc(sayText)}" data-m="read" aria-label="Así se lee: escucharlo con voz en español"><span class="nw">${App.icon('ear')} Así se lee</span></button></p>` : ''}${soundCheck()}`;
   const esLine = (es, st) => (U().set.es === 'tap' && !st.es ? '<button class="link" data-a="showEs">Ver en español</button>' : `<div class="es">${esc(es)}</div>`);
@@ -274,7 +287,7 @@
   };
   const head = (title, k, of) => `<div class="step">${title}${of > 1 ? ` <span class="nw">· ${k} de ${of}</span>` : ''}</div>`;
   // Recuerda and Inténtalo primero: say it from the Spanish, then see and hear it, then say how it went. Two taps.
-  // The whole instruction on the first of a row; after it the question alone (a week's review has twelve).
+  // The whole instruction on the first of a row; after it the question alone (a week's review asks several in a row).
   const recallBody = (p, act, yes, show, k) => `<p class="lead">${act === 'tryAns' ? '¿Sabes decirlo en inglés?' : '¿Cómo se dice en inglés?'}${k > 1 ? '' : ' Dilo en voz alta y después mira.'}</p><div class="cue">${esc(p.es)}</div>
     ${P.st.shown ? `<div class="card phrase"><div class="en">${esc(p.en)}</div><div class="say">${esc(p.say)}</div>${App.playBtn(p.en, 'normal')}</div>`
       + bar(`<div class="opts2"><button class="btn btn-ghost" data-a="${act}" data-v="0">Todavía no</button><button class="btn btn-primary" data-a="${act}" data-v="1">${yes}</button></div>`)
@@ -330,7 +343,9 @@
     App.save();
     if (edit) App.go('yo'); else advance(1);
   };
-  A.slotPick = el => { const st = slotState(); st.val = el.dataset.v; st.other = false; rerender(); };
+  // The answer just chosen stays in sight: once «Continuar» can be tapped the bar stays at the bottom, over the list.
+  const keepInSight = sel => { const e = document.querySelector(sel); if (e) e.scrollIntoView({ block: 'nearest' }); };
+  A.slotPick = el => { const st = slotState(); st.val = el.dataset.v; st.other = false; rerender(); keepInSight('#view .opt.sel'); };
   A.slotOther = () => { const st = slotState(); st.other = true; st.val = ''; rerender(); const f = $('slotIn'); if (f) f.focus(); };
   I.slotIn = el => { slotState().val = el.value; slotOk(); };
   A.slotDictate = () => {
@@ -416,7 +431,7 @@
         ${bar(`<div class="opts2"><button class="btn btn-ghost" data-a="next">Todavía no</button><button class="btn btn-primary" data-a="huntYes" ${st.sel.length ? '' : 'disabled'}>Sí, la escuché</button></div>${whyLine(st.sel.length ? '' : 'Para «Sí», primero toca la palabra que oíste.')}`)}`;
     },
     intro: () => {
-      const l = P.lesson, cp = l.kind === 'checkpoint', mins = l.light ? 'Unos tres minutos.' : l.built === 'repaso' ? 'Unos cinco minutos.' : cp ? 'Unos diez minutos.' : U().set.pace === 3 ? 'Unos seis minutos.' : 'Unos diez minutos.';
+      const l = P.lesson, cp = l.kind === 'checkpoint', mins = l.light ? 'Unos tres minutos.' : cp ? 'Unos cinco minutos.' : U().set.pace === 3 ? 'Unos seis minutos.' : 'Unos diez minutos.';
       // The first class of a week says what the week is for, the moment it may bring, and the honest limit (plan 1).
       const w = L.whereOf(P.id), m = w.k === 1 && w.u >= 3 && !l.built ? L.MILESTONES.find(x => x.id === L.UNIT_MOMENTS[w.u]) : null;
       const weekStart = w.k === 1 && w.u >= 3 && !l.built ? `<div class="card warm" id="weekStart"><p><b>Empieza tu semana ${w.u}: «${esc(L.UNIT_NAMES[w.u - 1])}».</b>
@@ -472,9 +487,9 @@
       // did not play by itself (the first one of all) asks for the tap that plays it.
       const lead = !P.st.played ? '<span id="sndHint">Toca «Lento» para escucharla.</span> Después dila en voz alta, como te salga, y toca «Ya la dije».'
         : firstEver ? 'Dila en voz alta, como te salga, y toca «Ya la dije».' : SAY_IT;
-      return `${head('Escucha y repite', k, of)}
+      return `<div class="stephead">${head('Escucha y repite', k, of)}${soundHelp()}</div>
         <div class="pgrid${words.length ? '' : ' solo'}"><div class="pmain"><div class="card phrase">${esLine(p.es, P.st)}<div class="en">${esc(p.en)}</div><div class="saylab">Así suena:</div><div class="say">${esc(p.say)}</div>
-        ${firstEver ? '<p class="small soft" id="sayHelp">La línea azul se lee como si fuera español. Las MAYÚSCULAS, más fuerte.</p>' : ''}${notes}</div>
+        ${firstEver ? '<p class="small soft" id="sayHelp">La línea azul se lee como si fuera español.</p>' : ''}${notes}</div>
         ${noVoice(p.en) && !App.synth ? '<div class="fb soft" id="noSynth">Este navegador no puede leer en voz alta. Lee la línea azul: así suena.</div>' : audioRow(p.en, p.say)}
         ${sayArea(L.phraseKeywords(item, vals), lead)}</div>
         ${words.length ? `<div class="pwords"><div class="card" style="margin-top:1rem"><p class="small soft"><b>Palabras nuevas</b></p>${words.map(w => `<div class="line">${App.playBtn(w.en, 'slow')}<div><div class="en">${esc(w.en)}</div><div class="say">${esc(w.say)}</div><div class="es">${esc(w.es)}</div>${w.note_es ? `<div class="small soft">${esc(w.note_es)}</div>` : ''}</div></div>`).join('')}</div></div>` : ''}</div>`;
@@ -533,9 +548,9 @@
       // answer one tap away, said as it appears.
       return `${head('Conversa', k, of)}<p class="lead">Te preguntan en inglés:</p>
         <div class="card phrase qcard"><div class="qrow">${App.synth || !noVoice(q.en) ? `<button class="play" data-a="play" data-t="${esc(q.en)}" data-m="both" aria-label="Escuchar la pregunta">${App.icon('volume-2')}</button>` : ''}
-        <div class="grow"><div class="en">${esc(q.en)}</div><div class="say">${esc(q.say)}</div>${esLine(q.es, st)}</div></div></div>
+        <div class="grow"><div class="en">${esc(q.en)}</div><div class="say">${esc(q.say)}</div></div></div>${esLine(q.es, st)}</div>
         <p class="lead">Respóndela con tu frase:</p><div class="cue">${esc(ans.es)}</div>
-        ${st.help ? `<div class="card phrase" id="helpEn"><div class="en">${esc(ans.en)}</div><div class="say">${esc(ans.say)}</div>${App.playBtn(ans.en, 'both')}</div>` : '<p class="center"><button class="btn btn-ghost" data-a="help">Ver mi frase en inglés</button></p>'}
+        ${st.help ? `<div class="card phrase" id="helpEn"><div class="en">${esc(ans.en)}</div><div class="say">${esc(ans.say)}</div>${App.playBtn(ans.en, 'both')}</div>` : '<p class="center help"><button class="btn btn-ghost btn-sm" data-a="help">Ver mi frase en inglés</button></p>'}
         ${sayArea(keywords, SAY_IT)}`;
     },
     hear: () => window.YEHear.html(P.lesson.listen, P.st, { noVoice: noVoice(), canPlay: !!App.synth || !noVoice(), play: App.playBtn, next: nextBtn }),
@@ -544,7 +559,7 @@
       st.helpEn = q.en;
       return `<div class="step">Pregunta tú</div><h2 class="q">Ahora pregúntame tú</h2>
         <p class="lead">Hazme esta pregunta en inglés. Después te respondo.</p><div class="cue">${esc(q.es)}</div>
-        ${st.help || st.done ? `<div class="card phrase" id="helpEn"><div class="en">${esc(q.en)}</div><div class="say">${esc(q.say)}</div>${App.playBtn(q.en, 'both')}</div>` : '<p class="center"><button class="btn btn-ghost" data-a="help">Ver mi pregunta en inglés</button></p>'}
+        ${st.help || st.done ? `<div class="card phrase" id="helpEn"><div class="en">${esc(q.en)}</div><div class="say">${esc(q.say)}</div>${App.playBtn(q.en, 'both')}</div>` : '<p class="center help"><button class="btn btn-ghost btn-sm" data-a="help">Ver mi pregunta en inglés</button></p>'}
         ${st.done ? `<p class="lead">Te respondo:</p><div class="card phrase" id="reply"><div class="en">${esc(r.en)}</div><div class="say">${esc(r.say)}</div>${esLine(r.es, st)}${App.playBtn(r.en, 'both')}</div>${nextBtn()}`
         : saidBtn('Ya te lo pregunté', 'askDone', 'Pregúntala en voz alta, como te salga.')}`;
     },
@@ -564,7 +579,7 @@
       if (st.auto === undefined) st.auto = p.en;
       // The same two buttons as a phrase (it says itself once at the normal speed on arriving), and the answer in the bar.
       return `${head('Escucha', k, of)}<p class="lead">${k > 1 ? '¿La entendiste?' : nv ? 'Lee la frase. ¿La entendiste?' : 'Escucha la frase. ¿La entendiste?'}</p>
-        ${App.synth || !nv ? `<div class="speeds"><button class="btn btn-dark slow" data-a="play" data-t="${esc(p.en)}" data-m="slow">${App.icon('turtle')}<span>Lento</span></button><button class="btn btn-dark" data-a="play" data-t="${esc(p.en)}" data-m="normal">${App.icon('volume-2')}<span>Normal</span></button></div>` : ''}
+        ${App.synth || !nv ? `<div class="speeds"><button class="btn btn-dark slow" data-a="play" data-t="${esc(p.en)}" data-m="slow">${App.icon('snail')}<span>Lento</span></button><button class="btn btn-dark" data-a="play" data-t="${esc(p.en)}" data-m="normal">${App.icon('volume-2')}<span>Normal</span></button></div>` : ''}
         ${st.ans == null && P.lesson.built === 'minuto' && P.lesson.unit >= YER.FROM_UNIT && YER.missedTwice(U(), p.key) ? `<div class="cue" id="listenEs" style="padding:.4rem">${esc(p.es)}</div>` : ''}
         ${st.ans != null ? '' : written ? `<div class="card phrase" id="listenText"><div class="en">${esc(p.en)}</div><div class="small soft">${nv ? 'Si tu teléfono no la lee en voz alta, léela tú.' : 'Aquí está escrita, sin el español.'}</div></div>`
         : '<p class="center"><button class="link" data-a="listenSee">¿No suena? Ver la frase escrita</button></p>'}
@@ -573,10 +588,10 @@
           ${nextBtn('', false, fbBox(st.ans ? 'ok' : 'soft', st.ans ? '✓ Entendida sin ver el español.' : 'Va a volver en tu repaso de cada día.'))}`}`;
     },
     minute: () => `<div class="step">${P.lesson.built ? 'Tu minuto' : P.n === 12 ? 'Mi semana' : 'Yo en un minuto'}</div><h2 class="q">Ahora, todas seguidas</h2>
-      <p class="lead">Di tus frases una tras otra, en voz alta, como si te presentaras a alguien. Sin apuro; puedes mirarlas.</p>
+      <p class="lead">Dilas una tras otra, en voz alta.</p>
       <div class="card">${P.items.map(p => `<div class="line"><div><div class="en">${esc(p.en)}</div><div class="es">${esc(p.es)}</div></div></div>`).join('')}</div>${nextBtn('Listo, las dije')}`
   };
-  A.huntPick = el => { const st = P.st, k = +el.dataset.v; st.sel = st.sel.includes(k) ? st.sel.filter(x => x !== k) : st.sel.concat(k); rerender(); };
+  A.huntPick = el => { const st = P.st, k = +el.dataset.v; st.sel = st.sel.includes(k) ? st.sel.filter(x => x !== k) : st.sel.concat(k); rerender(); keepInSight(`#screen [data-a=huntPick][data-v="${k}"]`); };
   A.huntYes = () => {
     const st = P.st, words = st.sel.map(k => U().hunt.items[k].en).join(', ');
     st.new = App.recordMilestone('caught_word', 'Escuché: ' + words); st.done = true; rerender();
@@ -627,11 +642,13 @@
     tell(P.st.ans ? 'Entendida sin ver el español.' : 'Va a volver en tu repaso de cada día.');
   };
 
-  // Large text: a bar over three tenths of the screen would hide the step, so its words go back into the page,
-  // above it, and only its buttons stay at the bottom.
+  // Large text: a bar over a quarter of the screen would hide the step, so its words go back into the page, above
+  // it, and only its buttons stay at the bottom; what the last tap did stays with them unless the bar is still big.
   App.afterRender.push(() => {
-    const b = document.querySelector('#view .fwd');
-    if (b) for (const e of [...b.querySelectorAll(':scope > .lead, :scope > .fb, :scope > .why')]) { if (b.offsetHeight <= innerHeight * 0.3) break; b.before(e); }
+    const b = document.querySelector('#view .fwd'), over = k => b.offsetHeight > innerHeight * k;
+    if (!b) return;
+    for (const e of [...b.querySelectorAll(':scope > .lead, :scope > .why')]) if (over(0.25)) b.before(e);
+    for (const e of [...b.querySelectorAll(':scope > .fb')]) if (over(0.4)) b.before(e);
   });
   views.lesson = () => {
     const s = P.screens[P.i], html = SCREEN[s.t](s), pct = Math.round(100 * P.i / P.screens.length);
@@ -668,9 +685,10 @@
     const isNew = !c;
     if (!c) { c = { lesson: l.id, date: day, t: l.title_es, n: taught, values }; user.classes.push(c); }
     else { c.values = values; c.n = Math.max(c.n || 0, taught); }
-    if (built) Object.assign(c, { refs: l.review, qs: l.dialogue, ask: l.ask || null });   // it reads the same later
+    // A week's review reads the same later: the phrases and questions it played (Tu minuto keeps six of the week's).
+    if (cp) Object.assign(c, { refs: P.items.map(f => ({ lesson: f.src.id, phrase: f.item.id })), qs: P.qs.map(f => ({ lesson: f.src.id, question: f.item.id })) }, built ? { ask: l.ask || null } : {});
     const cpKey = built ? l.id : P.n, firstCp = cp && !user.cp[cpKey];
-    if (cp) user.cp[cpKey] = { d: user.cp[cpKey] ? user.cp[cpKey].d : day, heard: P.cp.heard, of: P.cp.of || P.screens.filter(x => x.t === 'listen').length, recall: P.cp.recall };
+    if (cp) user.cp[cpKey] = { d: user.cp[cpKey] ? user.cp[cpKey].d : day, heard: P.cp.heard, of: P.cp.of || P.screens.filter(x => x.t === 'listen').length, recall: P.cp.recall, rof: P.screens.filter(x => x.t === 'recall').length };
     else {
       l.phrases.slice(0, taught).forEach(p => L.learn(user, L.phraseKey(l.id, p.id), day));
       if (isNew) {
@@ -698,9 +716,9 @@
     ui.more = false; try { sessionStorage.removeItem('ye-more'); } catch (e) {}   // home after a class: one next step
     // The last screens of a class: the phrases, then at most one optional thing (the spoken class), then home.
     // At the end of week 1 (and of week 3 after one "Ahora no") the animal is offered, and nothing else.
-    // The spoken class is offered after a class until the learner says twice in a row "Hoy prefiero seguir solo
-    // aquí"; then it waits on home, under «Más opciones» (docs/ux-two-learners.md).
-    const steps = ['done'], prev = user.classes.filter(x => x !== c).slice(-2), alone = prev.length === 2 && prev.every(x => x.solo);
+    // The spoken class is offered after a class until the learner's last two answers to it were "Hoy prefiero seguir
+    // solo aquí"; then it waits on home, under «Más opciones» (docs/ux-two-learners.md; L.tutorAlone).
+    const steps = ['done'], alone = L.tutorAlone(user.classes.filter(x => x !== c));
     if (cp && L.animalOfferDue(user, l.id)) steps.push('animal');
     else if (App.classInfo(ci).phrases.length && !c.note && !c.self && !alone) steps.push('tutor');
     App.go('class', { ci, fresh: true, pickSay: false, only: '', csteps: steps, cs: 0, tstep: '', animalPick: false });

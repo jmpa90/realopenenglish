@@ -51,7 +51,7 @@ const BUILT_TEXT = {
   // weeks 1 to 3 (R.VUELTA_LIGHT)
   vueltaLight: ['De vuelta', 'Qué bueno verte. Empezamos con frases que ya son tuyas: cuatro de memoria, tres escuchadas y dos preguntas. Nada nuevo; después sigues donde quedaste.'],
   repaso: ['Tu repaso', 'Seis frases tuyas de memoria, cuatro escuchadas sin el español, tres preguntas para responder y una para hacer tú. Nada nuevo.'],
-  minuto: ['Tu minuto', 'Tu semana en un minuto: doce frases tuyas de memoria, escucharlas sin el español, cinco preguntas y todas seguidas, como si te presentaras.']
+  minuto: ['Tu minuto', 'Tu semana en un minuto: seis frases tuyas, tres de memoria y tres de oído, dos preguntas y todas seguidas, como si te presentaras.']
 };
 const refOf = (f, part) => (part === 'dialogue' ? { lesson: f.src.id, question: f.item.id } : { lesson: f.src.id, phrase: f.item.id });
 async function builtLesson(id, fresh) {

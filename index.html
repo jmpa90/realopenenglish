@@ -100,7 +100,7 @@
   .btn-primary:disabled { background: var(--page); border: 2px dashed var(--edge); color: var(--ink-2); cursor: not-allowed; box-shadow: none; transform: none; }
   .btn-ghost, .btn-quiet { background: var(--sheet); border-color: var(--edge); color: var(--ink); box-shadow: 0 3px 0 var(--edge); margin-bottom: 3px; }
   .btn-ghost:active, .btn-quiet:active, .btn-dark:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
-  /* The slow button looks unlike «Normal»: a turtle and the blue of the respelling line. */
+  /* The slow button looks unlike «Normal»: a snail (in a lesson both are yellow, the sound colour; js/player.js). */
   .btn.slow { background: var(--soft); color: var(--blue); }
   .btn-ghost:disabled { border-style: dashed; color: var(--ink-2); cursor: not-allowed; box-shadow: none; transform: none; }
   .btn-dark { background: var(--sun); border-color: var(--sun); color: var(--ink); box-shadow: 0 5px 0 var(--sun-2); margin-bottom: 5px; }
@@ -125,8 +125,13 @@
   }
   /* The action bar of a step: what to do now, the button that does it and what the last tap did stay at the bottom
      of the screen however long the step is (a learner got stuck under the fold; docs/ux-lesson-player.md). */
-  .fwd { position: sticky; bottom: 0; z-index: 4; margin: 1rem 0 0; padding: .8rem 0 max(.6rem, env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(255, 252, 248, 0), var(--page) .6rem); }
-  .fwd > .lead { margin: 0 0 .6rem; font-weight: 600; text-align: center; }
+  .fwd { position: sticky; bottom: 0; z-index: 4; margin: 1rem 0 0; padding: .7rem 0 max(.6rem, env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(255, 252, 248, 0), var(--page) .6rem); }
+  /* while its button is off (an answer to choose first), the bar waits after the answers instead of covering them */
+  .fwd:has(> #next:disabled) { position: static; }
+  /* a tap on what shows through the bar's fade reaches it: only the bar's own words and buttons take taps */
+  .fwd { pointer-events: none; }
+  .fwd > * { pointer-events: auto; }
+  .fwd > .lead { margin: 0 0 .5rem; font-weight: 600; text-align: center; }
   .fwd > .fb { margin: 0 0 .7rem; padding: .6rem .9rem; }
   .fwd .why { margin: .5rem 0 0; }
   .fwd .stack { gap: .6rem; }
@@ -277,7 +282,9 @@
   .piece.hint { border-color: var(--green); background: var(--tint-green); }
   .gapline { font-family: var(--font-read); font-size: 1.625rem; font-weight: 700; letter-spacing: -.02em; text-align: center; margin: .6rem 0 1rem; }
   /* ---------- in a lesson only the step is on the screen: no wordmark, no footer links to leave by mistake ---------- */
-  .wrap:has(#view[data-v=lesson]):not(:has(#saveWarn:not(.hidden))) > .top, .wrap:has(#view[data-v=lesson]) > .site-foot, .wrap:has(#cdone) > .site-foot { display: none; }
+  .wrap:has(#view[data-v=lesson]):not(:has(#saveWarn:not(.hidden))) > .top, .wrap:has(#cdone):not(:has(#saveWarn:not(.hidden))) > .top,
+  .wrap:has(#view[data-v=lesson]) > .site-foot, .wrap:has(#cdone) > .site-foot { display: none; }
+  .wrap:has(#cdone) { padding-top: .75rem; }
   .wrap:has(#view[data-v=lesson]) { padding-top: .75rem; padding-bottom: 0; }
   .wrap:has(#cdone) { padding-bottom: 0; }
   html:has(#view[data-v=lesson]), html:has(#cdone) { scroll-padding-bottom: min(10rem, 35vh); }   /* a control reached by keyboard is never under the bar */
@@ -291,6 +298,9 @@
   .speeds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); gap: .75rem; margin: 0 0 .4rem; }
   .speeds .btn { min-width: 0; min-height: 3.5rem; font-size: var(--t-lead); padding-inline: .5rem; }
   .speeds .btn.slow { background: var(--sun); color: var(--ink); }
+  .stephead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: .75rem; }
+  .stephead > .step { margin: 0; }
+  .stephead > .link { padding: 0; font-size: var(--t-min); margin: -.75rem 0; }   /* a 48 px target that adds no height */
   .sndq { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; margin: .4rem 0; }
   .sndq b { margin-right: auto; }
   /* «Conversa»: the question with its listen button, compact, so the answer fits on the first screen too */
@@ -312,6 +322,33 @@
     #screen .card { margin-bottom: .75rem; }
     #screen .phrase { padding: 1rem 1.1rem; }
     #screen .phrase .en { margin: .2rem 0 .5rem; }
+    /* "Así suena:" on the same line as the blue line, one line less on every phrase (the words are the same) */
+    #screen .phrase .saylab { float: left; position: relative; z-index: 1; background: none; border-radius: 0; padding: .45rem .35em 0 .9rem;
+      line-height: calc(min(1.5rem, max(6.6vw, 1.125rem)) * 1.3); }
+    #screen .phrase .saylab + .say { border-radius: 1rem; padding-top: .45rem; }
+    /* «Conversa»: the question, the answer to give and its help above the bar on the smallest iPhone */
+    #screen .qcard { padding: .8rem .9rem; margin-bottom: .5rem; }
+    #screen[data-t=talk] .lead, #screen[data-t=askBack] .lead { margin: .15rem 0 .4rem; }
+    #screen[data-t=talk] .cue, #screen[data-t=askBack] .cue { padding: .35rem .5rem; line-height: 1.35; }
+    #screen p.help { margin: .25rem 0; }
+    /* «Fíjate»: the phrase and its two or three answers on the first screen of the smallest iPhone */
+    #screen .nscene { font-size: var(--t-body); margin-bottom: .75rem; }
+    #screen .nen { font-size: min(1.625rem, max(7vw, 1.125rem)); }
+    #screen .nrow { padding: .55rem 0; }
+    #screen .nask { margin: .75rem 0 .5rem; }
+    /* a list of the learner's phrases (the end of a class, Tu minuto): closer lines, the drawing smaller */
+    #cdone .line, #screen[data-t=minute] .line { padding: .5rem 0; }
+    #cdone .line .en, #screen[data-t=minute] .line .en { font-size: 1.25rem; }
+    /* Tu minuto's six on one screen of the smallest iPhone */
+    #screen[data-t=minute] .card { padding: .5rem 1rem; }
+    #screen[data-t=minute] .line { padding: .35rem 0; }
+    #screen[data-t=minute] .line .en { font-size: 1.125rem; line-height: 1.25; }
+    #cdone .card.quiet h1, #cdone .card.quiet h2 { font-size: min(1.75rem, max(8vw, 1.125rem)) !important; }
+  }
+  @media (max-width: 37.49em) and (max-height: 700px) {
+    #cdone .person.big { width: min(5rem, 24vw); }
+    #screen[data-t=minute] h2.q { margin-bottom: .4rem; }
+    #screen[data-t=minute] .line .es { line-height: 1.25; }
   }
   /* ---------- "Fíjate": the point of a class, shown in the learner's own phrase (js/app/notice.js) ---------- */
   .hl { background: var(--sun); color: var(--ink); border-radius: .3em; padding: 0 .16em; margin: 0 .04em; box-shadow: 0 .14em 0 var(--sun-2); font-weight: 800; }

@@ -20,7 +20,8 @@
     const tomorrow = L.addDays(App.today(), 1), chosen = user.when.startsWith(tomorrow + '|') ? user.when.split('|')[1] : '';
     const links = App.searchLinks();
     const cpResult = () => {
-      const r = user.cp[info.built ? c.lesson : info.n] || { heard: 0, of: 0, recall: 0 }, weak = r.of && (r.heard < r.of * 2 / 3 || r.recall < r.of * 2 / 3);
+      // rof: how many were said from memory (Tu minuto says half of its phrases and hears the other half)
+      const r = user.cp[info.built ? c.lesson : info.n] || { heard: 0, of: 0, recall: 0 }, rof = r.rof || r.of, weak = r.of && (r.heard < r.of * 2 / 3 || r.recall < rof * 2 / 3);
       // Otra vuelta after a weak checkpoint: a session it reviewed, in another of the learner's topics. Never a gate.
       const have = new Set(user.classes.map(x => x.lesson)), again = [];
       const reviewed = info.built ? L.unitSteps(info.built.u).filter(x => x.n).map(x => x.n) : L.CHECKPOINTS[info.n] || [];
@@ -30,7 +31,7 @@
       for (const k of reviewed) for (const id of L.ownTopics(user)) if (L.hasLesson(C.index, id, k) && !have.has(id + '-' + k) && again.length < 3) again.push({ topic: id, n: k });
       return `<div class="step">${esc(l.title_es)}</div>
         <div class="card" id="cpResult"><h3>${esc(App.cpLine(r) || 'Repaso terminado.')}</h3>
-        <p>${r.of && r.recall >= r.of ? 'Y las dijiste todas de memoria.' : 'Las que no salieron de memoria o de oído vuelven en tu repaso de cada día.'}</p>${nextWeek}
+        <p>${r.of && r.recall >= rof ? 'Y las dijiste todas de memoria.' : 'Las que no salieron de memoria o de oído vuelven en tu repaso de cada día.'}</p>${nextWeek}
         <div class="keepsake">${App.keepsake('checkpoint', info.n, 'Tu animal guarda un recuerdo de este repaso:')}</div></div>
         ${weak && ui.fresh && !(info.built && info.built.b === 'vuelta') ? `<div class="card warm"><h3>Si quieres, otra vuelta</h3><p>Antes de seguir puedes repetir una clase anterior${again.length ? ' con otro de tus temas' : ''} para reforzar. No es obligación: tu próxima clase está disponible igual.</p>
           ${again.length ? '<div class="stack">' + again.map(x => `<button class="btn btn-ghost full" data-a="start" data-v="${x.topic}-${x.n}"><span>${x.n <= L.SESSIONS ? `Clase ${x.n} · ${App.topicLabel(x.topic)}` : App.classTag(x.topic + '-' + x.n)}</span></button>`).join('') + '</div>' : '<p class="small soft">Las encuentras en «Mi avance», con el botón Repetir.</p>'}</div>` : ''}

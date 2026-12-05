@@ -22,6 +22,7 @@ The owner answered section 8.2; the coordinator took the plan's default for the 
 | 9 | Relatives in the life strand | A relative who died is handled exactly like a pet that died: never assumed alive, never a "what does X do now" lesson | coordinator (default) |
 | 10 | What the owner reads before bulk writing | Week 3 on the page (section 9), before anything else is written at scale | owner |
 | 11 | Pronunciation by level (5 Dec 2026) | **Weeks 1–4:** understanding and daring to say things; pronunciation is not a goal: no sound notice, no pronunciation notes, no "say it correctly" framing; the respelling stays only as a quiet aid. **Weeks 5–8:** light intelligibility, only for the few sounds that change the meaning or block understanding. **Weeks 9–12:** some deliberate pronunciation work on the learner's own phrases. The validator holds lessons to it (`sound`, `tools/content_check/limits.py`) and the page shows no sound notice before week 5 | owner |
+| 12 | Tu minuto for an older learner (5 Dec 2026) | The week's review (sessions 6 and 12, then "Tu minuto" of every week) takes **at most six** of the week's phrases, spaced across its classes (one a class first, the learner's own words first): three said from memory, three heard with the Spanish hidden, **two questions**, then all six in a row, and the same celebratory close. Under 25 taps and about five minutes (it was 32 steps, 58 taps, about ten). The checkpoint files keep their twelve; the page picks the six (`minuteSet`, `minuteQuestions` in `js/logic.js`; `docs/ux-lesson-player.md`) | coordinator (owner delegated) |
 
 Read with: `docs/content-spec.md` (format, grammar table), `docs/content-authoring.md` (rules and quality bar),
 `docs/lesson-generator.md` (paid generation), the tester rounds (what hurt real learners).
@@ -55,7 +56,7 @@ done, the optional tutor's note, a milestone they record.
 
 | After | Can do (CEFR) | Shown by |
 |---|---|---|
-| **Week 1** (unit 1, sessions 1–6) | **Pre-A1.** Say 15 to 30 true phrases about themselves and their interest from a Spanish cue: who they are, what they like, their favourite, what they do and do not do, what they want and can do, why, and one person or pet of theirs (*He's / She's*). Hear *Do you like…? What's your favorite…?* and answer aloud with their own phrase. Say twelve of their phrases in a row. | Checkpoint 1 done ("yo en un minuto"); moment `said_it` (each class ends with a sentence to say to someone) |
+| **Week 1** (unit 1, sessions 1–6) | **Pre-A1.** Say 15 to 30 true phrases about themselves and their interest from a Spanish cue: who they are, what they like, their favourite, what they do and do not do, what they want and can do, why, and one person or pet of theirs (*He's / She's*). Hear *Do you like…? What's your favorite…?* and answer aloud with their own phrase. Say six of their phrases in a row (decision 12). | Checkpoint 1 done ("yo en un minuto"); moment `said_it` (each class ends with a sentence to say to someone) |
 | **Week 4** (units 1–4) | **A1, entry.** Keep a short exchange going about their interest and family: ask *Do you…? Where…? Who…? How many…?*, answer *Yes, I do / No, I don't*, react *Me too, Really?*, repair *Sorry? Slowly, please.* Say what they did last weekend and how it was in three or four sentences, and what they are going to do. Say and catch, spoken slowly, numbers to 100, ages, times, days, prices in pesos. | Unit 4 talk; the asking-back step done; moment `got_question`; optional tutor class as a real five-minute exchange |
 | **Week 8** (units 5–8) | **A1.** Tell about their own people's lives (*Mateo lives in Viña. He plays soccer.*); describe a normal day and what they are doing right now (a phone or video call); get things done politely: order in a café, buy in a shop, ask where something is and how much it is, ask someone to repeat. Understand a short, slow scripted dialogue on their topic with the Spanish hidden. | Listening step without Spanish; moments `read_it`, `real_exchange` |
 | **Week 12** (units 9–12) | **A1 solid, first A2 edges.** Tell a one- to two-minute personal story (a day they remember, when they were young) with *first, then, after that*; say how they feel, what hurts, what they think and why; compare two things; make and answer plans and invitations; introduce themselves and their people for two minutes without a cue. Catch whole sentences in slow real content on their topic. | Final talk "mi historia" (recorded on the phone if they want); moments `whole_sentence`, `by_accident` |
@@ -128,7 +129,7 @@ The same table for unit 5 would read *Mateo plays soccer* (grandchildren), *Luna
 | 3 | **Tu repaso** | six of their own phrases due for review, four of them heard with the Spanish hidden, three questions answered aloud, one question asked back. No new words | the page |
 | 4 | T2, topic strand | the function extended (question, negative, a second frame) | authors |
 | 5 | L2, life strand | the function applied to their week | authors |
-| 6 | **Tu minuto** (checkpoint) | twelve of the unit's and older phrases recalled, the listening check, five questions, a one-minute talk built from their phrases, the optional recording and tutor | the page |
+| 6 | **Tu minuto** (checkpoint) | six of the unit's phrases (decision 12): three recalled, three in the listening check, two questions, a one-minute talk built from the six, the optional recording and tutor | the page |
 | 7 | rest card | three recalls, the log, "¿Te pasó?" (exists today) | the page |
 
 A class keeps the length the learner chose (three or five phrases). "Week" is a label, not a calendar: a learner
@@ -383,9 +384,9 @@ Hunt: *together* · *grandson* · heard only: *I love you, Grandpa*.
 
 ### Day 6, Saturday: Tu minuto (built by the page)
 
-Twelve of his phrases recalled, the six best first; the listening check with the Spanish hidden; five questions
-asked aloud (*Do you like soccer? What team do you like? Where do you watch the games? Do you have grandkids?
-Who is Mateo?*); then the one-minute talk, his phrases shown in order:
+Six of his phrases (decision 12), one from each class of the week first: three recalled, three in the listening
+check with the Spanish hidden; two questions asked aloud (*Do you like soccer? Who is Mateo?*); then the one-minute
+talk, the six shown in order. (Written before decision 12, the talk below was twelve phrases long:)
 
 > *Yes, I do. I love soccer. I'm a Colo-Colo fan. I watch the games on TV, with my grandkids. I have two grandkids.
 > I see them on Sundays. I want to tell you about Mateo. He's my grandson. We play soccer together. He's very
@@ -458,7 +459,7 @@ lessons' own options (Colo-Colo, grandkids, cazuela; a grandson called Mateo).
 |---|---|---|
 | E1 | The path goes on in weeks: units 1–2 as before, then six classes a week (topic, life, Tu repaso, topic, life, Tu minuto). Topic sessions in the learner's interest (the topic of their latest class first), life sessions in `family` when they have it, else `daily-life`. "Semana N" on home, no total; "Mis frases" and "Mi avance" in weeks; the first class of a week says what the week is for, the moment it may bring and that understanding comes from daily contact; the end of a week names the next one. A week nobody has written yet says it is being written | `js/logic.js` (`planNext`, `unitSteps`, `classWhere`), `js/app/`, `js/player.js` |
 | E3 | Tu repaso: six of the learner's own phrases, due ones first (this week's and older ones in turns), four heard with the Spanish hidden, three questions of the week, and one question the learner asks, answered by the page with the lesson's reply | `builtLesson` in `js/app/content.js`, `repasoKeys` in `js/logic.js` |
-| E4 | Tu minuto: the week's core phrases in order (then older ones), the listening check, five questions of the week, the one-minute talk | `minutoRefs`, `unitQuestions` |
+| E4 | Tu minuto: the week's core phrases in order (then older ones), of which the page plays six (decision 12): three recalled, three heard, two questions of the week, the one-minute talk | `minutoRefs`, `unitQuestions`, `minuteSet`, `minuteQuestions` |
 | E5 | Validator rows for unit 3 (sessions 13–16): its openers (*Yes, No, Me, That's, Really, Sorry*), *them* from 13, up to three questions also in the core, at least one, reactions only as `p4`/`p5`, the unit's tips; strands (a life topic writes only life sessions, a hobby only topic ones, the fallback both); each strand counts only on sessions 1–12 the learner walked and on its own earlier lessons; no sentence repeated from an earlier session; a unit started is complete in the topic's strand, and the fallback has the whole unit | `tools/validate_content.py` |
 | E6 (part) | "Pregunta tú" inside Tu repaso; a question phrase may carry `reply`, the short listed answer | lesson field `reply` |
 | E9 | The hand-off's class line names the week (only the label passed to it; the prompt itself is `content/handoff.json`) ("Fútbol, semana 3, clase 1: …") and lets the tutor say the lesson's replies in English, and nothing else | `content/handoff.json` (`answers_line`, cut `answers`) |

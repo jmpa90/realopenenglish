@@ -780,4 +780,31 @@ test('pronunciation by level (decision 11): no aid on how a word is said before 
   for (let s = 1; s <= 52; s++) assert.strictEqual(YE.soundShown({ sound: { words: [] } }, s), YE.pronAids(s), 'a sound notice follows the same rule, session ' + s);
   assert.strictEqual(YE.soundShown({}, 30), false, 'and needs a sound in the file');
 });
+test('Tu minuto for an older learner: six of the week\'s phrases, spaced across its classes, the learner\'s own first; two questions', () => {
+  // soccer-6 lists twelve; "own" marks a phrase with the learner's words in it (a slot)
+  const listed = [['soccer-1.p1', 0], ['soccer-1.p2', 1], ['soccer-2.p1', 0], ['soccer-4.p1', 0], ['soccer-3.p1', 0], ['soccer-5.p1', 0], ['soccer-1.p3', 0],
+    ['soccer-2.p3', 1], ['soccer-3.p2', 1], ['soccer-5.p2', 0], ['soccer-5.p3', 1], ['soccer-4.p2', 1]].map(([key, own]) => ({ key, own: !!own }));
+  const keep = YE.minuteSet(listed, 6);
+  assert.deepStrictEqual(keep, ['soccer-1.p1', 'soccer-1.p2', 'soccer-2.p3', 'soccer-3.p2', 'soccer-4.p2', 'soccer-5.p3'], 'one a class first, own words first, in the week\'s order');
+  assert.deepStrictEqual(YE.minuteSet(keep.map(key => ({ key, own: false })), 6), keep, 'the six it kept give the same six (a review opened again)');
+  assert.deepStrictEqual(YE.minuteSet(listed.slice(0, 2), 6), ['soccer-1.p1', 'soccer-1.p2'], 'fewer than six: all of them');
+  assert.deepStrictEqual(YE.minuteSet([{ key: 'family-14.p1', own: false }, { key: 'soccer-13.p2', own: true }, { key: 'family-14.p3', own: true }], 2), ['soccer-13.p2', 'family-14.p3'], 'week 3: two topics, by session');
+  // questions answered by a phrase it kept come first, in their order; at most two
+  assert.deepStrictEqual(YE.minuteQuestions(['soccer-1.p1', 'soccer-1.p2', 'soccer-4.p1', 'soccer-3.p2', 'soccer-5.p1'], keep, 2), [0, 1]);
+  assert.deepStrictEqual(YE.minuteQuestions(['soccer-2.p1', 'soccer-4.p1', 'soccer-3.p2', 'soccer-5.p3'], keep, 2), [2, 3]);
+  assert.deepStrictEqual(YE.minuteQuestions(['soccer-2.p1'], keep, 2), [0], 'one question when the week has one');
+});
+test('the spoken class waits on home after two «Hoy prefiero seguir solo aquí» in a row: answers, not classes', () => {
+  const solo = { solo: 1 }, open = { w: 1 }, none = {}, A = YE.tutorAlone;
+  assert.strictEqual(A([]), false);
+  assert.strictEqual(A([solo]), false, 'one answer');
+  assert.strictEqual(A([solo, solo]), true);
+  assert.strictEqual(A([solo, solo, none]), true, 'a class it was not offered after keeps it on home (it used to come back)');
+  assert.strictEqual(A([solo, solo, none, none, none]), true, 'and so on, class after class');
+  assert.strictEqual(A([solo, none, solo]), true, 'a week\'s review that offered the animal instead does not break the two');
+  assert.strictEqual(A([solo, open, solo]), false, 'the last two answers: opened, then alone');
+  assert.strictEqual(A([open, solo, solo]), true);
+  assert.strictEqual(A([solo, solo, { note: 'Frases bien: 1, 2' }]), false, 'a note from the tutor is a yes');
+  assert.strictEqual(A([solo, solo, { self: { how: 'bien' } }]), false, 'so are the two taps of how it went');
+});
 console.log(`\n${n} tests passed`);
