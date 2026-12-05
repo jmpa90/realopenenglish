@@ -1,0 +1,311 @@
+{
+  "format": 2,
+  "id": "data-science-33",
+  "topic": "data-science",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Pedir en el trabajo",
+  "goal_es": "Vas a poder pedir la palabra, pedir que te manden algo, pedir ayuda, preguntar dónde queda un lugar y dar las gracias.",
+  "slots": [
+    {
+      "id": "sendme",
+      "type": "choice",
+      "ask_es": "¿Qué pides seguido que te manden?",
+      "options": [
+        {
+          "en": "the file",
+          "es": "el archivo",
+          "say": "de fail"
+        },
+        {
+          "en": "the data",
+          "es": "los datos",
+          "say": "de DEI-ta"
+        },
+        {
+          "en": "the link",
+          "es": "el link",
+          "say": "de link"
+        },
+        {
+          "en": "the report",
+          "es": "el informe",
+          "say": "de ri-PORT"
+        },
+        {
+          "en": "the dashboard",
+          "es": "el dashboard",
+          "say": "de DASH-bord"
+        },
+        {
+          "en": "the query",
+          "es": "la consulta",
+          "say": "de KUI-ri"
+        }
+      ]
+    },
+    {
+      "id": "helpw",
+      "type": "choice",
+      "ask_es": "¿Con qué pides ayuda?",
+      "options": [
+        {
+          "en": "this chart",
+          "es": "este gráfico",
+          "say": "dis chart"
+        },
+        {
+          "en": "this query",
+          "es": "esta consulta",
+          "say": "dis KUI-ri"
+        },
+        {
+          "en": "my code",
+          "es": "mi código",
+          "say": "mai koud"
+        },
+        {
+          "en": "the data",
+          "es": "los datos",
+          "say": "de DEI-ta"
+        },
+        {
+          "en": "this report",
+          "es": "este informe",
+          "say": "dis ri-PORT"
+        },
+        {
+          "en": "this error",
+          "es": "este error",
+          "say": "dis E-ror"
+        }
+      ]
+    },
+    {
+      "id": "room",
+      "type": "choice",
+      "ask_es": "¿Qué lugar buscarías en una oficina nueva?",
+      "options": [
+        {
+          "en": "the meeting room",
+          "es": "la sala de reuniones",
+          "say": "de MII-ting rum"
+        },
+        {
+          "en": "the bathroom",
+          "es": "el baño",
+          "say": "de BAZ-rum"
+        },
+        {
+          "en": "the kitchen",
+          "es": "la cocina",
+          "say": "de KI-chen"
+        },
+        {
+          "en": "the elevator",
+          "es": "el ascensor",
+          "say": "de E-le-vei-ter"
+        },
+        {
+          "en": "the exit",
+          "es": "la salida",
+          "say": "de EK-sit"
+        },
+        {
+          "en": "the coffee machine",
+          "es": "la máquina de café",
+          "say": "de KO-fi ma-SHIIN"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'd like to ask a question.",
+      "es": "Quisiera hacer una pregunta.",
+      "say": "aid laik tu ask a KUES-chon"
+    },
+    {
+      "id": "p2",
+      "en": "Can you send me {sendme}, please?",
+      "es": "¿Me puedes mandar {sendme}, por favor?",
+      "say": "kan iu send mi {sendme} pliis",
+      "reply": {
+        "en": "Yes, I can send it today.",
+        "es": "Sí, te lo mando hoy.",
+        "say": "ies ai kan send it tu-DEI"
+      }
+    },
+    {
+      "id": "p3",
+      "en": "I'd like your help with {helpw}.",
+      "es": "Quisiera tu ayuda con {helpw}.",
+      "say": "aid laik ior jelp uiz {helpw}"
+    },
+    {
+      "id": "p4",
+      "en": "Excuse me, where is {room}?",
+      "es": "Disculpa, ¿dónde está {room}?",
+      "say": "ik-SKIUS mi uer is {room}",
+      "reply": {
+        "en": "It's on the second floor.",
+        "es": "Está en el segundo piso.",
+        "say": "its on de SE-kond flor"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Thank you for your help.",
+      "es": "Gracias por tu ayuda.",
+      "say": "zank iu for ior jelp"
+    }
+  ],
+  "words": [
+    {
+      "en": "I'd like",
+      "es": "quisiera, me gustaría",
+      "say": "aid laik"
+    },
+    {
+      "en": "ask",
+      "es": "preguntar",
+      "say": "ask",
+      "note_es": "«Ask a question» es «hacer una pregunta»."
+    },
+    {
+      "en": "question",
+      "es": "pregunta",
+      "say": "KUES-chon"
+    },
+    {
+      "en": "send",
+      "es": "mandar, enviar",
+      "say": "send"
+    },
+    {
+      "en": "help",
+      "es": "ayuda, ayudar",
+      "say": "jelp"
+    },
+    {
+      "en": "Excuse me",
+      "es": "disculpa, permiso",
+      "say": "ik-SKIUS mi"
+    },
+    {
+      "en": "Thank you",
+      "es": "gracias",
+      "say": "zank iu"
+    }
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Para pedir con amabilidad: I'd like",
+    "scene_es": "En una reunión, quieres hacer una pregunta.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "I'd like"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'd like",
+        "I like"
+      ]
+    },
+    "text_es": "Para pedir algo con amabilidad: «I'd like». «I like» es «me gusta».",
+    "why_es": "«I want» se entiende, pero suena directo. «I'd like» es la forma amable, como «quisiera»: «I'd like to ask a question». La 'd es lo único que la separa de «I like», que es «me gusta»."
+  },
+  "hunt": [
+    {
+      "en": "question",
+      "es": "pregunta",
+      "say": "KUES-chon"
+    },
+    {
+      "en": "send",
+      "es": "mandar, enviar",
+      "say": "send"
+    },
+    {
+      "en": "any questions",
+      "es": "¿alguna pregunta?",
+      "say": "E-ni KUES-chons",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "help",
+      "options": [
+        "help",
+        "send",
+        "ask"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Do you have a question?",
+      "es": "¿Tienes una pregunta?",
+      "say": "du iu jav a KUES-chon",
+      "answer": "p1",
+      "keywords": [
+        "question"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Can I help you?",
+      "es": "¿Te puedo ayudar?",
+      "say": "kan ai jelp iu",
+      "answer": "p3",
+      "keywords": [
+        "help"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is it OK now?",
+      "es": "¿Ya está bien?",
+      "say": "is it ou-KEI nau",
+      "answer": "p5",
+      "keywords": [
+        "thank"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-29",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "data-science-15",
+      "phrase": "p2"
+    }
+  ]
+}
