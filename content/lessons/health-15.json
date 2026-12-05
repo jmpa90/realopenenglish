@@ -1,0 +1,265 @@
+{
+  "format": 2,
+  "id": "health-15",
+  "topic": "health",
+  "lesson": 15,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuando no entiendo",
+  "goal_es": "Vas a poder pedir que te hablen más lento, decir que no entiendes y qué idioma hablas, y preguntarle el nombre a una persona.",
+  "slots": [
+    {
+      "id": "lang",
+      "type": "choice",
+      "ask_es": "¿Qué idioma hablas?",
+      "options": [
+        {
+          "en": "Spanish",
+          "es": "español",
+          "say": "SPA-nish"
+        },
+        {
+          "en": "a little English",
+          "es": "un poco de inglés",
+          "say": "a LI-tol IN-glish"
+        },
+        {
+          "en": "only Spanish",
+          "es": "solo español",
+          "say": "OUN-li SPA-nish"
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "type": "choice",
+      "ask_es": "¿Dónde trabajas?",
+      "options": [
+        {
+          "en": "at a hospital",
+          "es": "en un hospital",
+          "say": "at a JAS-pi-tal"
+        },
+        {
+          "en": "at a clinic",
+          "es": "en una clínica",
+          "say": "at a KLI-nik"
+        },
+        {
+          "en": "in primary care",
+          "es": "en atención primaria",
+          "say": "in PRAI-me-ri ker"
+        },
+        {
+          "en": "in elder care",
+          "es": "en cuidado de adultos mayores",
+          "say": "in EL-der ker"
+        },
+        {
+          "en": "in private practice",
+          "es": "en una consulta particular",
+          "say": "in PRAI-vet PRAK-tis"
+        },
+        {
+          "en": "in home care",
+          "es": "en atención a domicilio",
+          "say": "in joum ker"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Sorry? Slowly, please.",
+      "es": "¿Perdón? Más lento, por favor.",
+      "say": "SA-ri SLOU-li pliis"
+    },
+    {
+      "id": "p2",
+      "en": "I don't understand. I speak {lang}.",
+      "es": "No entiendo. Hablo {lang}.",
+      "say": "ai dount an-der-STAND ai spiik {lang}"
+    },
+    {
+      "id": "p3",
+      "en": "My name is {name}.",
+      "es": "Me llamo {name}.",
+      "say": "mai neim is {name}"
+    },
+    {
+      "id": "p4",
+      "en": "What's your name?",
+      "es": "¿Cómo te llamas?",
+      "say": "uats ior neim",
+      "reply": {
+        "en": "I'm Tom.",
+        "es": "Soy Tom.",
+        "say": "aim tam"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Really? I work {where}.",
+      "es": "¿En serio? Yo trabajo {where}.",
+      "say": "RII-li ai uerk {where}"
+    }
+  ],
+  "words": [
+    {
+      "en": "Sorry",
+      "es": "¿perdón?, ¿cómo?",
+      "say": "SA-ri",
+      "note_es": "Dicho con tono de pregunta, pide que repitan."
+    },
+    {
+      "en": "Slowly, please",
+      "es": "más lento, por favor",
+      "say": "SLOU-li pliis"
+    },
+    {
+      "en": "understand",
+      "es": "entender",
+      "say": "an-der-STAND"
+    },
+    {
+      "en": "I speak",
+      "es": "hablo",
+      "say": "ai spiik"
+    },
+    {
+      "en": "What's",
+      "es": "qué es, cuál es",
+      "say": "uats",
+      "note_es": "Es la forma corta de What is."
+    },
+    {
+      "en": "name",
+      "es": "nombre",
+      "say": "neim"
+    }
+  ],
+  "tip": {
+    "id": "repair",
+    "title_es": "Si no entiendes, dos palabras bastan",
+    "scene_es": "Un paciente te habla en inglés muy rápido.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "Sorry",
+      "Slowly"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "¿Perdón?",
+          "en": "Sorry?"
+        },
+        {
+          "es": "Más lento,",
+          "en": "Slowly,"
+        },
+        {
+          "es": "por favor.",
+          "en": "please."
+        }
+      ]
+    },
+    "text_es": "No hace falta una frase larga. Con dos palabras la otra persona repite más lento.",
+    "why_es": "Cuando no entiendes, no hace falta armar una frase larga ni pedir disculpas. Basta con «Sorry?», con tono de pregunta, y «Slowly, please». Es normal y la otra persona repite más lento."
+  },
+  "hunt": [
+    {
+      "en": "name",
+      "es": "nombre",
+      "say": "neim"
+    },
+    {
+      "en": "slowly",
+      "es": "más lento",
+      "say": "SLOU-li"
+    },
+    {
+      "en": "your last name",
+      "es": "tu apellido",
+      "say": "ior last neim",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "name",
+      "options": [
+        "name",
+        "work",
+        "speak"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Do you understand?",
+      "es": "¿Entiendes?",
+      "say": "du iu an-der-STAND",
+      "answer": "p2",
+      "keywords": [
+        "understand"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What's your name?",
+      "es": "¿Cómo te llamas?",
+      "say": "uats ior neim",
+      "answer": "p3",
+      "keywords": [
+        "name"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where do you work?",
+      "es": "¿Dónde trabajas?",
+      "say": "uer du iu uerk",
+      "answer": "p5",
+      "keywords": [
+        "work"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-1",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "health-3",
+      "phrase": "p1"
+    }
+  ]
+}

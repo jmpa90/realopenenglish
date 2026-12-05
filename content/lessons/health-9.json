@@ -1,0 +1,333 @@
+{
+  "format": 2,
+  "id": "health-9",
+  "topic": "health",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hice en el turno",
+  "goal_es": "Vas a poder contar cuándo trabajaste, a quién ayudaste, qué tuvieron en el equipo, con quién hablaste y qué hiciste después.",
+  "slots": [
+    {
+      "id": "wwhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo fue la última vez que trabajaste?",
+      "options": [
+        {
+          "en": "today",
+          "es": "hoy",
+          "say": "tu-DEI"
+        },
+        {
+          "en": "yesterday",
+          "es": "ayer",
+          "say": "IES-ter-dei"
+        },
+        {
+          "en": "last night",
+          "es": "anoche",
+          "say": "last nait"
+        },
+        {
+          "en": "on Monday",
+          "es": "el lunes",
+          "say": "on MAN-dei"
+        },
+        {
+          "en": "on Friday",
+          "es": "el viernes",
+          "say": "on FRAI-dei"
+        },
+        {
+          "en": "last weekend",
+          "es": "el fin de semana pasado",
+          "say": "last UIIK-end"
+        },
+        {
+          "en": "last week",
+          "es": "la semana pasada",
+          "say": "last uiik"
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "type": "choice",
+      "ask_es": "En tu último turno, ¿a quién ayudaste?",
+      "options": [
+        {
+          "en": "many patients",
+          "es": "a muchos pacientes",
+          "say": "ME-ni PEI-shents"
+        },
+        {
+          "en": "a few patients",
+          "es": "a algunos pacientes",
+          "say": "a fiu PEI-shents"
+        },
+        {
+          "en": "one patient",
+          "es": "a un paciente",
+          "say": "uan PEI-shent"
+        },
+        {
+          "en": "my team",
+          "es": "a mi equipo",
+          "say": "mai tiim"
+        },
+        {
+          "en": "a patient's family",
+          "es": "a la familia de un paciente",
+          "say": "a PEI-shents FA-mi-li"
+        }
+      ]
+    },
+    {
+      "id": "wehad",
+      "type": "choice",
+      "ask_es": "En tu último turno, ¿qué tuvieron tú y tu equipo?",
+      "options": [
+        {
+          "en": "a meeting",
+          "es": "una reunión",
+          "say": "a MII-ting"
+        },
+        {
+          "en": "a long day",
+          "es": "un día largo",
+          "say": "a long dei"
+        },
+        {
+          "en": "a quiet night",
+          "es": "una noche tranquila",
+          "say": "a KUAI-et nait"
+        },
+        {
+          "en": "a busy day",
+          "es": "un día de mucho trabajo",
+          "say": "a BI-si dei"
+        },
+        {
+          "en": "a new patient",
+          "es": "un paciente nuevo",
+          "say": "a nu PEI-shent"
+        }
+      ]
+    },
+    {
+      "id": "talked",
+      "type": "choice",
+      "ask_es": "En tu último turno, ¿con quién hablaste?",
+      "options": [
+        {
+          "en": "my boss",
+          "es": "con mi jefatura",
+          "say": "mai bos"
+        },
+        {
+          "en": "my team",
+          "es": "con mi equipo",
+          "say": "mai tiim"
+        },
+        {
+          "en": "my coworkers",
+          "es": "con mis colegas",
+          "say": "mai KOU-uer-kers"
+        },
+        {
+          "en": "a patient's family",
+          "es": "con la familia de un paciente",
+          "say": "a PEI-shents FA-mi-li"
+        },
+        {
+          "en": "many patients",
+          "es": "con muchos pacientes",
+          "say": "ME-ni PEI-shents"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I worked {wwhen}.",
+      "es": "Trabajé {wwhen}.",
+      "say": "ai uerkt {wwhen}"
+    },
+    {
+      "id": "p2",
+      "en": "I helped {count}.",
+      "es": "Ayudé {count}.",
+      "say": "ai jelpt {count}"
+    },
+    {
+      "id": "p3",
+      "en": "We had {wehad}.",
+      "es": "Tuvimos {wehad}.",
+      "say": "ui jad {wehad}"
+    },
+    {
+      "id": "p4",
+      "en": "I talked to {talked}.",
+      "es": "Hablé {talked}.",
+      "say": "ai tokt tu {talked}"
+    },
+    {
+      "id": "p5",
+      "en": "I went home and slept.",
+      "es": "Me fui a la casa y dormí.",
+      "say": "ai uent joum and slept"
+    }
+  ],
+  "words": [
+    {
+      "en": "worked",
+      "es": "trabajé",
+      "say": "uerkt"
+    },
+    {
+      "en": "helped",
+      "es": "ayudé",
+      "say": "jelpt"
+    },
+    {
+      "en": "We had",
+      "es": "tuvimos",
+      "say": "ui jad",
+      "note_es": "We es «nosotros» o «nosotras». Had es el pasado de have."
+    },
+    {
+      "en": "talked to",
+      "es": "hablé con",
+      "say": "tokt tu"
+    },
+    {
+      "en": "went home",
+      "es": "me fui a la casa",
+      "say": "uent joum"
+    },
+    {
+      "en": "and",
+      "es": "y",
+      "say": "and"
+    },
+    {
+      "en": "slept",
+      "es": "dormí",
+      "say": "slept"
+    }
+  ],
+  "tip": {
+    "id": "past-ed",
+    "title_es": "Lo que ya pasó lleva -ed",
+    "scene_es": "Cuentas cuándo trabajaste.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "worked"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "worked",
+        "work"
+      ]
+    },
+    "text_es": "Para lo que ya pasó, la acción suma «-ed»: «I work» pasa a «I worked».",
+    "why_es": "En español cambia el final: trabajo, trabajé. En inglés muchas acciones suman -ed para el pasado: work, worked; help, helped; talk, talked. Otras cambian enteras, como go, que pasa a went."
+  },
+  "hunt": [
+    {
+      "en": "worked",
+      "es": "trabajé",
+      "say": "uerkt"
+    },
+    {
+      "en": "helped",
+      "es": "ayudé",
+      "say": "jelpt"
+    },
+    {
+      "en": "you helped me",
+      "es": "me ayudaste",
+      "say": "iu jelpt mi",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "helped",
+      "options": [
+        "helped",
+        "went",
+        "talked"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When did you work?",
+      "es": "¿Cuándo trabajaste?",
+      "say": "uen did iu uerk",
+      "answer": "p1",
+      "keywords": [
+        "worked"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Who did you help?",
+      "es": "¿A quién ayudaste?",
+      "say": "ju did iu jelp",
+      "answer": "p2",
+      "keywords": [
+        "helped"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What did you do after work?",
+      "es": "¿Qué hiciste después del trabajo?",
+      "say": "uat did iu du AF-ter uerk",
+      "answer": "p5",
+      "keywords": [
+        "went",
+        "home"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-8",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "health-7",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "health-8",
+      "phrase": "p2"
+    }
+  ]
+}
