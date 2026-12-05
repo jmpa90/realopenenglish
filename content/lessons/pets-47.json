@@ -1,0 +1,443 @@
+{
+  "format": 2,
+  "id": "pets-47",
+  "topic": "pets",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Quién la cuida cuando salgo",
+  "goal_es": "Vas a poder pedirle a alguien que cuide a tu mascota, ofrecer mandar fotos y un regalo, y decir dónde está más feliz.",
+  "slots": [
+    {
+      "id": "petname",
+      "name_of": "pet",
+      "type": "name",
+      "ask_es": "¿Cómo se llama tu gato o tu mascota?",
+      "placeholder_es": "Escribe su nombre",
+      "max": 18
+    },
+    {
+      "id": "sitday",
+      "type": "choice",
+      "ask_es": "¿Cuándo necesitas que alguien cuide a tu mascota?",
+      "options": [
+        {
+          "en": "on Saturday",
+          "es": "el sábado",
+          "say": "on SA-ter-dei"
+        },
+        {
+          "en": "this weekend",
+          "es": "este fin de semana",
+          "say": "dis UIIK-end"
+        },
+        {
+          "en": "tomorrow",
+          "es": "mañana",
+          "say": "tu-MA-rou"
+        },
+        {
+          "en": "next week",
+          "es": "la próxima semana",
+          "say": "nekst uiik"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Can you feed {petname} {sitday}?",
+      "es": "¿Puedes darle comida a {petname} {sitday}?",
+      "say": "kan iu fiid {petname} {sitday}",
+      "reply": {
+        "en": "Sure, I can.",
+        "es": "Claro, puedo.",
+        "say": "shur ai kan"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I'll leave you the food.",
+      "es": "Te voy a dejar la comida.",
+      "say": "ail liiv iu de fud"
+    },
+    {
+      "id": "p3",
+      "en": "{petname} is happier at home.",
+      "es": "{petname} está más feliz en la casa.",
+      "say": "{petname} is JA-pi-er at joum"
+    },
+    {
+      "id": "p4",
+      "en": "I'll send you photos.",
+      "es": "Te voy a mandar fotos.",
+      "say": "ail send iu FOU-tous"
+    },
+    {
+      "id": "p5",
+      "en": "Thank you. I'll bring you a gift.",
+      "es": "Gracias. Te voy a traer un regalo.",
+      "say": "zank iu ail bring iu a guift"
+    }
+  ],
+  "words": [
+    {
+      "en": "leave",
+      "es": "dejar",
+      "say": "liiv"
+    },
+    {
+      "en": "happier",
+      "es": "más feliz",
+      "say": "JA-pi-er"
+    },
+    {
+      "en": "send",
+      "es": "mandar",
+      "say": "send"
+    },
+    {
+      "en": "photos",
+      "es": "fotos",
+      "say": "FOU-tous"
+    },
+    {
+      "en": "bring",
+      "es": "traer",
+      "say": "bring"
+    },
+    {
+      "en": "a gift",
+      "es": "un regalo",
+      "say": "a guift"
+    }
+  ],
+  "tip": {
+    "id": "ill-offer",
+    "title_es": "I'll: para ofrecer algo",
+    "scene_es": "Alguien va a cuidar a tu mascota y tú le ofreces algo.",
+    "phrases": [
+      "p4"
+    ],
+    "focus": [
+      "I'll"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«I'll» sirve para ofrecer algo en el momento: «I'll send you photos», «te mando fotos»."
+  },
+  "listen": {
+    "title_es": "Dos personas hacen un plan",
+    "gloss": [
+      {
+        "en": "beach",
+        "es": "playa",
+        "say": "biich"
+      }
+    ],
+    "lines": [
+      {
+        "who": "a",
+        "en": "Let's go to the beach on Saturday.",
+        "es": "Vamos a la playa el sábado.",
+        "say": "lets gou tu de biich on SA-ter-dei"
+      },
+      {
+        "who": "b",
+        "en": "I'd like that. But my pet?",
+        "es": "Me encantaría. ¿Pero mi mascota?",
+        "say": "aid laik dat bat mai pet"
+      },
+      {
+        "who": "a",
+        "en": "I can feed your pet.",
+        "es": "Yo le puedo dar comida a tu mascota.",
+        "say": "ai kan fiid ior pet"
+      },
+      {
+        "who": "b",
+        "en": "Really? Thank you so much.",
+        "es": "¿En serio? Muchas gracias.",
+        "say": "RII-li zank iu sou mach"
+      }
+    ],
+    "about_es": [
+      "De un paseo y quién cuida la mascota",
+      "De una receta de cocina",
+      "De un partido de fútbol"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "I'll",
+      "es": "voy a…, te…",
+      "say": "ail"
+    },
+    {
+      "en": "happier",
+      "es": "más feliz",
+      "say": "JA-pi-er"
+    },
+    {
+      "en": "no problem",
+      "es": "no hay problema",
+      "say": "nou PRA-blem",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "leave",
+      "options": [
+        "leave",
+        "happier",
+        "photos"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What about the food?",
+      "es": "¿Y la comida?",
+      "say": "uat a-BAUT de fud",
+      "answer": "p2",
+      "keywords": [
+        "leave"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Is {petname} happy at home?",
+      "es": "¿{petname} está feliz en la casa?",
+      "say": "is {petname} JA-pi at joum",
+      "answer": "p3",
+      "keywords": [
+        "happier"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Can you send me photos?",
+      "es": "¿Me puedes mandar fotos?",
+      "say": "kan iu send mi FOU-tous",
+      "answer": "p4",
+      "keywords": [
+        "send"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "pets-45",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "pets-33",
+      "phrase": "p1"
+    }
+  ],
+  "variants": {
+    "loved": {
+      "title_es": "Un plan con alguien",
+      "goal_es": "Vas a poder invitar a alguien a salir, decir cuándo se juntan, comparar dos lugares y ofrecer mandar fotos.",
+      "slots": [
+        {
+          "id": "lplace",
+          "type": "choice",
+          "ask_es": "¿Adónde quieres invitar a alguien?",
+          "options": [
+            {
+              "en": "the park",
+              "es": "al parque",
+              "say": "de park"
+            },
+            {
+              "en": "the beach",
+              "es": "a la playa",
+              "say": "de biich"
+            },
+            {
+              "en": "the market",
+              "es": "a la feria",
+              "say": "de MAR-ket"
+            },
+            {
+              "en": "the zoo",
+              "es": "al zoológico",
+              "say": "de su"
+            }
+          ]
+        },
+        {
+          "id": "meetday",
+          "type": "choice",
+          "ask_es": "¿Cuándo se juntan?",
+          "options": [
+            {
+              "en": "on Saturday",
+              "es": "el sábado",
+              "say": "on SA-ter-dei"
+            },
+            {
+              "en": "this weekend",
+              "es": "este fin de semana",
+              "say": "dis UIIK-end"
+            },
+            {
+              "en": "tomorrow",
+              "es": "mañana",
+              "say": "tu-MA-rou"
+            },
+            {
+              "en": "next week",
+              "es": "la próxima semana",
+              "say": "nekst uiik"
+            }
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "p1",
+          "en": "Do you want to go to {lplace}?",
+          "es": "¿Quieres ir {lplace}?",
+          "say": "du iu uant tu gou tu {lplace}",
+          "reply": {
+            "en": "Sure, I'd like that.",
+            "es": "Claro, me encantaría.",
+            "say": "shur aid laik dat"
+          }
+        },
+        {
+          "id": "p2",
+          "en": "Let's meet {meetday}.",
+          "es": "Juntémonos {meetday}.",
+          "say": "lets miit {meetday}"
+        },
+        {
+          "id": "p3",
+          "en": "It's nicer than the mall.",
+          "es": "Es más lindo que el mall.",
+          "say": "its NAI-ser dan de mol"
+        },
+        {
+          "id": "p5",
+          "en": "OK, see you there.",
+          "es": "Ya, nos vemos allá.",
+          "say": "ou-KEI sii iu der"
+        }
+      ],
+      "words": [
+        {
+          "en": "meet",
+          "es": "juntarse, conocer",
+          "say": "miit"
+        },
+        {
+          "en": "nicer",
+          "es": "más lindo",
+          "say": "NAI-ser"
+        },
+        {
+          "en": "the mall",
+          "es": "el mall",
+          "say": "de mol"
+        },
+        {
+          "en": "OK",
+          "es": "ya, bueno",
+          "say": "ou-KEI"
+        }
+      ],
+      "hunt": [
+        {
+          "en": "I'll",
+          "es": "voy a…, te…",
+          "say": "ail"
+        },
+        {
+          "en": "nicer",
+          "es": "más lindo",
+          "say": "NAI-ser"
+        },
+        {
+          "en": "no problem",
+          "es": "no hay problema",
+          "say": "nou PRA-blem",
+          "heard": true
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choose_phrase",
+          "phrase": "p1"
+        },
+        {
+          "type": "order_words",
+          "phrase": "p2"
+        },
+        {
+          "type": "fill_gap",
+          "phrase": "p3",
+          "gap": "nicer",
+          "options": [
+            "nicer",
+            "meet",
+            "see"
+          ]
+        },
+        {
+          "type": "choose_meaning",
+          "phrase": "p4"
+        },
+        {
+          "type": "order_words",
+          "phrase": "p5"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "q1",
+          "en": "When do you want to meet?",
+          "es": "¿Cuándo quieres que nos juntemos?",
+          "say": "uen du iu uant tu miit",
+          "answer": "p2",
+          "keywords": [
+            "meet"
+          ]
+        },
+        {
+          "id": "q2",
+          "en": "Is it nice?",
+          "es": "¿Es lindo?",
+          "say": "is it nais",
+          "answer": "p3",
+          "keywords": [
+            "nicer"
+          ]
+        }
+      ]
+    }
+  }
+}
