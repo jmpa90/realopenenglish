@@ -5,8 +5,9 @@
 
 The zip holds, at its root, the worker modules (backend/generator/*.py without the tests) and backend/interest.py,
 the anthropic SDK installed for the Lambda runtime (python3.13, x86_64) from backend/generator/requirements.txt
-with --require-hashes, and under repo/ the files the worker reads: the real content validator, the content it
-checks against and the three content documents its prompt quotes. The function sets ROE_REPO=/var/task/repo.
+with --require-hashes, and under repo/ the files the worker reads: the real content validator (validate_content.py
+and its package tools/content_check/), the content it checks against and the three content documents its prompt
+quotes. The function sets ROE_REPO=/var/task/repo.
 """
 import shutil
 import subprocess
@@ -43,6 +44,9 @@ def build(out):
             z.write(ROOT / "backend" / "interest.py", "interest.py")
             for rel in REPO_FILES:
                 z.write(ROOT / rel, "repo/" + rel)
+            for f in sorted((ROOT / "tools" / "content_check").rglob("*.py")):  # the validator's rules (a package)
+                z.write(f, "repo/" + f.relative_to(ROOT).as_posix())
+                count += 1
             for rel, pattern in REPO_DIRS:
                 for f in sorted((ROOT / rel).glob(pattern)):
                     z.write(f, f"repo/{rel}/{f.name}")
