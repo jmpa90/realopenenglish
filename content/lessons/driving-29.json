@@ -9,6 +9,7 @@
   "goal_es": "Vas a poder decir qué estás haciendo ahora, que vas en camino y dónde estás esperando, y ofrecer llamar más rato si te llaman mientras trabajas.",
   "slots": [
     {"id": "nowdoing", "type": "choice", "ask_es": "¿Qué estás haciendo ahora mismo?", "options": [
+      {"en": "learning English", "es": "aprendiendo inglés", "say": "LER-ning IN-glish"},
       {"en": "driving", "es": "manejando", "say": "DRAI-ving"},
       {"en": "working", "es": "trabajando", "say": "UER-king"},
       {"en": "resting", "es": "descansando", "say": "RES-ting"},

@@ -6,9 +6,9 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "La hora y el aeropuerto",
-  "goal_es": "Vas a poder preguntar a qué hora es un vuelo, decir a qué hora puedes llevar a alguien, a cuántos minutos queda el aeropuerto y cuántas horas trabajas.",
+  "goal_es": "Vas a poder preguntar a qué hora es un vuelo, decir a qué hora puedes llegar, a cuántos minutos queda el aeropuerto y cuántas horas trabajas.",
   "slots": [
-    {"id": "pickup", "type": "choice", "ask_es": "¿A qué hora puedes pasar a buscar a alguien mañana?", "options": [
+    {"id": "pickup", "type": "choice", "ask_es": "Si te llaman para mañana, ¿a qué hora puedes llegar?", "options": [
       {"en": "five", "es": "las cinco", "say": "faiv"},
       {"en": "six thirty", "es": "las seis y media", "say": "siks ZER-ti"},
       {"en": "seven", "es": "las siete", "say": "SE-ven"},
@@ -35,13 +35,14 @@
   ],
   "phrases": [
     {"id": "p1", "en": "What time is your flight?", "es": "¿A qué hora es tu vuelo?", "say": "uat taim is ior flait", "reply": {"en": "At ten thirty.", "es": "A las diez y media.", "say": "at ten ZER-ti"}},
-    {"id": "p2", "en": "I can take you at {pickup}.", "es": "Te puedo llevar a {pickup}.", "say": "ai kan teik iu at {pickup}"},
-    {"id": "p3", "en": "It's {mins} minutes to the airport.", "es": "Son {mins} minutos al aeropuerto.", "say": "its {mins} MI-nits tu de ER-port"},
+    {"id": "p2", "en": "I can be there at {pickup}.", "es": "Puedo estar ahí a {pickup}.", "say": "ai kan bi der at {pickup}"},
+    {"id": "p3", "en": "It's {mins} minutes to the airport.", "es": "El aeropuerto queda a {mins} minutos.", "say": "its {mins} MI-nits tu de ER-port"},
     {"id": "p4", "en": "I work {nhours} hours a day.", "es": "Trabajo {nhours} horas al día.", "say": "ai uerk {nhours} AU-ers a dei"},
     {"id": "p5", "en": "At {pickup}? OK, no problem.", "es": "¿A {pickup}? Ya, no hay problema.", "say": "at {pickup} ou-KEI nou PRA-blem"}
   ],
   "words": [
     {"en": "flight", "es": "vuelo", "say": "flait"},
+    {"en": "be there", "es": "estar ahí", "say": "bi der"},
     {"en": "minutes", "es": "minutos", "say": "MI-nits"},
     {"en": "the airport", "es": "el aeropuerto", "say": "de ER-port"},
     {"en": "OK", "es": "ya, bueno", "say": "ou-KEI"},
@@ -64,13 +65,13 @@
   ],
   "exercises": [
     {"type": "choose_phrase", "phrase": "p1"},
-    {"type": "fill_gap", "phrase": "p2", "gap": "take", "options": ["take", "work", "time"]},
+    {"type": "fill_gap", "phrase": "p2", "gap": "there", "options": ["there", "work", "time"]},
     {"type": "order_words", "phrase": "p3"},
     {"type": "choose_meaning", "phrase": "p4"},
     {"type": "order_words", "phrase": "p5"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "What time can you take me?", "es": "¿A qué hora me puedes llevar?", "say": "uat taim kan iu teik mi", "answer": "p2", "keywords": ["take"]},
+    {"id": "q1", "en": "What time can you be here?", "es": "¿A qué hora puedes estar aquí?", "say": "uat taim kan iu bi jir", "answer": "p2", "keywords": ["there"]},
     {"id": "q2", "en": "How far is the airport?", "es": "¿Qué tan lejos queda el aeropuerto?", "say": "jau far is de ER-port", "answer": "p3", "keywords": ["minutes"]},
     {"id": "q3", "en": "How many hours do you work?", "es": "¿Cuántas horas trabajas?", "say": "jau ME-ni AU-ers du iu uerk", "answer": "p4", "keywords": ["hours"]}
   ],

@@ -14,7 +14,8 @@
       {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
       {"en": "free", "es": "libre", "say": "fri"},
       {"en": "safe", "es": "[seguro/a]", "say": "seif"},
-      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"},
+      {"en": "stressed", "es": "[estresado/a]", "say": "strest"}
     ]},
     {"id": "feel", "type": "choice", "ask_es": "¿Cómo es tu trabajo?", "options": [
       {"en": "good", "es": "bueno", "say": "gud"},

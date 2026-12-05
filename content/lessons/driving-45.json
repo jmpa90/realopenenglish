@@ -43,8 +43,7 @@
     {"en": "Let's", "es": "vamos a…, hagamos", "say": "lets"},
     {"en": "faster", "es": "más rápido", "say": "FAS-ter"},
     {"en": "stop", "es": "parar", "say": "stap"},
-    {"en": "coffee", "es": "café", "say": "KO-fi"},
-    {"en": "be there", "es": "estar ahí", "say": "bi der"}
+    {"en": "coffee", "es": "café", "say": "KO-fi"}
   ],
   "tip": {
     "id": "ill-offer",
@@ -71,8 +70,8 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "Can you help me with this?", "es": "¿Me ayudas con esto?", "say": "kan iu jelp mi uiz dis", "answer": "p1", "keywords": ["i'll"]},
-    {"id": "q2", "en": "What way do we take?", "es": "¿Por dónde nos vamos?", "say": "uat uei du ui teik", "answer": "p2", "keywords": ["take"]},
-    {"id": "q3", "en": "What time can you be here?", "es": "¿A qué hora puedes estar aquí?", "say": "uat taim kan iu bi jir", "answer": "p5", "keywords": ["there"]}
+    {"id": "q2", "en": "How do we get there?", "es": "¿Cómo llegamos?", "say": "jau du ui guet der", "answer": "p2", "keywords": ["take"]},
+    {"id": "q3", "en": "When can you be here?", "es": "¿Cuándo puedes estar aquí?", "say": "uen kan iu bi jir", "answer": "p5", "keywords": ["there"]}
   ],
   "review": [
     {"lesson": "driving-3", "phrase": "p1"},

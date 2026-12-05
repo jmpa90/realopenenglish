@@ -33,7 +33,7 @@
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "It's {fare} thousand pesos to the airport.", "es": "Son {fare} mil pesos al aeropuerto.", "say": "its {fare} ZAU-sand PEI-sous tu de ER-port"},
+    {"id": "p1", "en": "It's {fare} thousand pesos to the airport.", "es": "Al aeropuerto son {fare} mil pesos.", "say": "its {fare} ZAU-sand PEI-sous tu de ER-port"},
     {"id": "p2", "en": "How much is it?", "es": "¿Cuánto es?", "say": "jau mach is it", "reply": {"en": "It's two thousand pesos.", "es": "Son dos mil pesos.", "say": "its tu ZAU-sand PEI-sous"}},
     {"id": "p3", "en": "In {month}, I work a lot.", "es": "En {month} trabajo mucho.", "say": "in {month} ai uerk a lat"},
     {"id": "p4", "en": "How many bags do you have?", "es": "¿Cuántas maletas tienes?", "say": "jau ME-ni bags du iu jav", "reply": {"en": "Two big bags.", "es": "Dos maletas grandes.", "say": "tu big bags"}},

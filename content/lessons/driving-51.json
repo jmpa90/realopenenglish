@@ -15,7 +15,7 @@
       {"en": "on a farm", "es": "en el campo", "say": "on a farm"},
       {"en": "in construction", "es": "en la construcción", "say": "in kon-STRAK-shon"},
       {"en": "in a factory", "es": "en una fábrica", "say": "in a FAK-to-ri"},
-      {"en": "as a driver", "es": "manejando", "say": "as a DRAI-ver"}
+      {"en": "as a driver", "es": "de [conductor/a]", "say": "as a DRAI-ver"}
     ]},
     {"id": "learnedto", "type": "choice", "ask_es": "¿Qué aprendiste después?", "options": [
       {"en": "drive", "es": "manejar", "say": "draiv"},
@@ -85,7 +85,7 @@
     {"id": "q3", "en": "What do you hope to do?", "es": "¿Qué esperas hacer algún día?", "say": "uat du iu joup tu du", "answer": "p5", "keywords": ["hope"]}
   ],
   "listen": {
-    "title_es": "Dos conductores cuentan cómo empezaron",
+    "title_es": "Dos conductores conversan",
     "lines": [
       {"who": "a", "en": "How did you start in this job?", "es": "¿Cómo empezaste en este trabajo?", "say": "jau did iu start in dis yab"},
       {"who": "b", "en": "My first job was in a store.", "es": "Mi primer trabajo fue en una tienda.", "say": "mai ferst yab uas in a stor"},

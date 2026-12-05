@@ -35,7 +35,7 @@
       {"en": "a passenger", "es": "un pasajero", "say": "a PA-sen-yer"},
       {"en": "two tourists", "es": "dos turistas", "say": "tu TU-rists"},
       {"en": "a family", "es": "una familia", "say": "a FA-mi-li"},
-      {"en": "many packages", "es": "muchos paquetes", "say": "ME-ni PA-ki-chis"},
+      {"en": "many packages", "es": "muchos paquetes", "say": "ME-ni PA-ki-yis"},
       {"en": "food orders", "es": "pedidos de comida", "say": "fud OR-ders"},
       {"en": "a big load", "es": "una carga grande", "say": "a big loud"}
     ]}
@@ -56,7 +56,7 @@
   "tip": {
     "id": "ing-now",
     "title_es": "Lo que pasa ahora lleva -ing",
-    "scene_es": "Vas manejando y no encuentras el lugar.",
+    "scene_es": "Vas en camino y no encuentras el lugar.",
     "phrases": ["p2"],
     "focus": ["looking"],
     "show": {"kind": "missing", "options": ["looking", "look"]},

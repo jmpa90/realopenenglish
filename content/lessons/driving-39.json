@@ -39,7 +39,7 @@
     {"id": "p2", "en": "{he} gave me {gave}.", "es": "Me dio {gave}.", "say": "{he} gueiv mi {gave}"},
     {"id": "p3", "en": "We talked about {talkabout}.", "es": "Hablamos {talkabout}.", "say": "ui tokt a-BAUT {talkabout}"},
     {"id": "p4", "en": "How was your flight?", "es": "¿Cómo estuvo tu vuelo?", "say": "jau uas ior flait", "reply": {"en": "It was long, but good.", "es": "Fue largo, pero bueno.", "say": "it uas long bat gud"}},
-    {"id": "p5", "en": "After that, I went home.", "es": "Después de eso me fui a la casa.", "say": "AF-ter dat ai uent joum"}
+    {"id": "p5", "en": "It was nice to see {mate}.", "es": "Me gustó ver a {mate}.", "say": "it uas nais tu sii {mate}"}
   ],
   "words": [
     {"en": "saw", "es": "vi", "say": "so"},

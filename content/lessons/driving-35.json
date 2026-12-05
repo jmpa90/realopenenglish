@@ -26,8 +26,8 @@
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "Excuse me, where is {place}?", "es": "Disculpa, ¿dónde queda {place}?", "say": "ik-SKIUS mi uer is {place}", "reply": {"en": "Go straight. It's on the left.", "es": "Sigue derecho. Está a la izquierda.", "say": "gou streit its on de left"}},
-    {"id": "p2", "en": "It's near here, on the right.", "es": "Queda cerca de aquí, a la derecha.", "say": "its nir jir on de rait"},
+    {"id": "p1", "en": "Excuse me, where is {place}?", "es": "Disculpa, ¿dónde queda {place}?", "say": "ik-SKIUS mi uer is {place}", "reply": {"en": "Go straight. It's on the right.", "es": "Sigue derecho. Está a la derecha.", "say": "gou streit its on de rait"}},
+    {"id": "p2", "en": "It's near here, on the left.", "es": "Queda cerca de aquí, a la izquierda.", "say": "its nir jir on de left"},
     {"id": "p3", "en": "It's {howfar} from my house.", "es": "Queda {howfar} de mi casa.", "say": "its {howfar} from mai jaus"},
     {"id": "p4", "en": "Can you tell me the address, please?", "es": "¿Me puedes decir la dirección, por favor?", "say": "kan iu tel mi de A-dres pliis", "reply": {"en": "Sure. It's on my phone.", "es": "Claro. La tengo en el celular.", "say": "shur its on mai foun"}},
     {"id": "p5", "en": "Thank you. I know the way now.", "es": "Gracias. Ahora sé cómo llegar.", "say": "zank iu ai nou de uei nau"}
@@ -36,7 +36,8 @@
     {"en": "near", "es": "cerca", "say": "nir"},
     {"en": "my house", "es": "mi casa", "say": "mai jaus"},
     {"en": "tell me", "es": "decirme", "say": "tel mi"},
-    {"en": "the address", "es": "la dirección", "say": "de A-dres"}
+    {"en": "the address", "es": "la dirección", "say": "de A-dres"},
+    {"en": "on the left", "es": "a la izquierda", "say": "on de left"}
   ],
   "tip": {
     "id": "where-is",
@@ -49,7 +50,7 @@
     "why_es": "Where es «dónde»: «Where is the airport?», «¿Dónde queda el aeropuerto?». What es «qué». Antes de preguntarle a alguien en la calle, se dice «Excuse me»."
   },
   "hunt": [
-    {"en": "on the right", "es": "a la derecha", "say": "on de rait"},
+    {"en": "on the left", "es": "a la izquierda", "say": "on de left"},
     {"en": "address", "es": "dirección", "say": "A-dres"},
     {"en": "go straight", "es": "sigue derecho", "say": "gou streit", "heard": true}
   ],

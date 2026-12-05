@@ -23,7 +23,7 @@
       {"en": "some tea", "es": "tomé un té", "say": "sam tii"},
       {"en": "some bread", "es": "comí pan", "say": "sam bred"},
       {"en": "some water", "es": "tomé agua", "say": "sam UO-ter"},
-      {"en": "something", "es": "comí algo", "say": "SAM-zing"}
+      {"en": "something to eat", "es": "comí algo", "say": "SAM-zing tu iit"}
     ]},
     {"id": "wentto", "type": "choice", "ask_es": "En tu último día de trabajo, ¿adónde fuiste?", "options": [
       {"en": "to the airport", "es": "al aeropuerto", "say": "tu de ER-port"},
@@ -65,7 +65,7 @@
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
-    {"type": "fill_gap", "phrase": "p2", "gap": "had", "options": ["had", "came", "got"]},
+    {"type": "fill_gap", "phrase": "p2", "gap": "had", "options": ["had", "came", "went"]},
     {"type": "order_words", "phrase": "p3"},
     {"type": "choose_phrase", "phrase": "p4"},
     {"type": "choose_phrase", "phrase": "p5"},

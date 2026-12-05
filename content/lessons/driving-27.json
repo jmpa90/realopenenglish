@@ -11,7 +11,7 @@
     {"id": "amtask", "type": "choice", "ask_es": "¿Qué haces en la mañana?", "options": [
       {"en": "work", "es": "trabajo", "say": "uerk"},
       {"en": "make deliveries", "es": "hago entregas", "say": "meik di-LI-ve-ris"},
-      {"en": "take passengers", "es": "llevo pasajeros", "say": "teik PA-sen-yers"},
+      {"en": "pick up passengers", "es": "recojo pasajeros", "say": "pik ap PA-sen-yers"},
       {"en": "drive a lot", "es": "manejo mucho", "say": "draiv a lat"},
       {"en": "rest", "es": "descanso", "say": "rest"},
       {"en": "sleep", "es": "duermo", "say": "sliip"}

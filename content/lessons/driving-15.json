@@ -11,7 +11,9 @@
     {"id": "lang", "type": "choice", "ask_es": "¿Qué idioma hablas?", "options": [
       {"en": "Spanish", "es": "español", "say": "SPA-nish"},
       {"en": "a little English", "es": "un poco de inglés", "say": "a LI-tol IN-glish"},
-      {"en": "only Spanish", "es": "solo español", "say": "OUN-li SPA-nish"}
+      {"en": "only Spanish", "es": "solo español", "say": "OUN-li SPA-nish"},
+      {"en": "French", "es": "francés", "say": "french"},
+      {"en": "Creole", "es": "creole", "say": "KRII-oul"}
     ]},
     {"id": "origin", "name_of": "place", "type": "choice", "ask_es": "¿De qué país eres?", "other": true, "options": [
       {"en": "Chile", "es": "Chile", "say": "CHI-li"},
