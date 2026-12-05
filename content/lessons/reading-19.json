@@ -1,0 +1,52 @@
+{
+  "format": 2,
+  "id": "reading-19",
+  "topic": "reading",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Un libro nuevo",
+  "goal_es": "Vas a poder preguntar cuánto cuesta un libro, decir el precio y si te parece caro, en qué mes tienes más tiempo para leer y preguntar por libros en inglés.",
+  "slots": [
+    {"id": "price", "type": "choice", "ask_es": "¿Cuánto cuesta un libro nuevo, más o menos?", "options": [{"en": "eight thousand", "es": "ocho mil", "say": "eit ZAU-sand"}, {"en": "ten thousand", "es": "diez mil", "say": "ten ZAU-sand"}, {"en": "twelve thousand", "es": "doce mil", "say": "tuelv ZAU-sand"}, {"en": "fifteen thousand", "es": "quince mil", "say": "fif-TIIN ZAU-sand"}, {"en": "twenty thousand", "es": "veinte mil", "say": "TUEN-ti ZAU-sand"}, {"en": "thirty thousand", "es": "treinta mil", "say": "ZER-ti ZAU-sand"}]},
+    {"id": "costly", "type": "choice", "ask_es": "¿Qué te parece ese precio?", "options": [{"en": "expensive", "es": "caro", "say": "ik-SPEN-siv"}, {"en": "cheap", "es": "barato", "say": "chiip"}, {"en": "OK", "es": "un precio justo", "say": "ou-KEI"}]},
+    {"id": "month", "type": "choice", "ask_es": "¿En qué mes tienes más tiempo para leer?", "options": [{"en": "January", "es": "enero", "say": "YA-niu-e-ri"}, {"en": "February", "es": "febrero", "say": "FE-bru-e-ri"}, {"en": "July", "es": "julio", "say": "yu-LAI"}, {"en": "September", "es": "septiembre", "say": "sep-TEM-ber"}, {"en": "December", "es": "diciembre", "say": "di-SEM-ber"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "How much is this book?", "es": "¿Cuánto cuesta este libro?", "say": "jau mach is dis buk", "reply": {"en": "Twelve thousand pesos.", "es": "Doce mil pesos.", "say": "tuelv ZAU-sand PEI-sous"}},
+    {"id": "p2", "en": "It's {price} pesos for a new book.", "es": "Un libro nuevo cuesta {price} pesos.", "say": "its {price} PEI-sous for a nu buk"},
+    {"id": "p3", "en": "It's {costly} for me.", "es": "Para mí es {costly}.", "say": "its {costly} for mi"},
+    {"id": "p4", "en": "In {month}, I have more time to read.", "es": "En {month} tengo más tiempo para leer.", "say": "in {month} ai jav mor taim tu riid"},
+    {"id": "p5", "en": "Do you have books in English here?", "es": "¿Tienen libros en inglés aquí?", "say": "du iu jav buks in IN-glish jir", "reply": {"en": "Yes, over there.", "es": "Sí, por allá.", "say": "ies OU-ver der"}}
+  ],
+  "words": [
+    {"en": "How much", "es": "cuánto", "say": "jau mach"},
+    {"en": "pesos", "es": "pesos", "say": "PEI-sous", "note_es": "En inglés el número va antes: ten thousand pesos."},
+    {"en": "more", "es": "más", "say": "mor"},
+    {"en": "here", "es": "aquí", "say": "jir"}
+  ],
+  "tip": {"id": "how-much", "title_es": "Cuánto cuesta: How much", "scene_es": "Quieres saber cuánto cuesta un libro.", "phrases": ["p1"], "focus": ["How much"], "show": {"kind": "place"}, "text_es": "Para preguntar un precio, «How much» va primero. Después, lo que quieres comprar."},
+  "hunt": [
+    {"en": "How much", "es": "cuánto", "say": "jau mach"},
+    {"en": "pesos", "es": "pesos", "say": "PEI-sous"},
+    {"en": "on sale", "es": "en oferta", "say": "on seil", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "pesos", "options": ["pesos", "time", "more"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "here", "options": ["here", "much", "more"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How much is a new book?", "es": "¿Cuánto cuesta un libro nuevo?", "say": "jau mach is a nu buk", "answer": "p2", "keywords": ["pesos"]},
+    {"id": "q2", "en": "Is it expensive?", "es": "¿Es caro?", "say": "is it ik-SPEN-siv", "answer": "p3", "keywords": ["for", "me"]},
+    {"id": "q3", "en": "When do you have more time?", "es": "¿Cuándo tienes más tiempo?", "say": "uen du iu jav mor taim", "answer": "p4", "keywords": ["more", "time"]}
+  ],
+  "review": [
+    {"lesson": "reading-7", "phrase": "p2"},
+    {"lesson": "reading-17", "phrase": "p3"},
+    {"lesson": "reading-8", "phrase": "p1"}
+  ]
+}

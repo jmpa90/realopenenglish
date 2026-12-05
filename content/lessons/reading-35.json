@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "reading-35",
+  "topic": "reading",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En la biblioteca",
+  "goal_es": "Vas a poder pedir ayuda en una biblioteca, decir qué te gustaría leer, llevarte un solo libro, preguntar si puedes llevarlo a la casa y dar las gracias.",
+  "slots": [
+    {"id": "wantread", "type": "choice", "ask_es": "¿Qué te gustaría leer?", "options": [{"en": "a novel", "es": "una novela", "say": "a NA-vel"}, {"en": "a short book", "es": "un libro corto", "say": "a short buk"}, {"en": "something easy", "es": "algo fácil", "say": "SAM-zing II-si"}, {"en": "something funny", "es": "algo divertido", "say": "SAM-zing FA-ni"}, {"en": "an English book", "es": "un libro en inglés", "say": "an IN-glish buk"}]},
+    {"id": "hmany", "type": "choice", "ask_es": "¿Cuántos libros te llevarías de una biblioteca?", "options": [{"en": "this one", "es": "este", "say": "dis uan"}, {"en": "one book", "es": "un libro", "say": "uan buk"}, {"en": "two books", "es": "dos libros", "say": "tu buks"}, {"en": "these two", "es": "estos dos", "say": "diis tu"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Can you help me, please?", "es": "¿Me puedes ayudar, por favor?", "say": "kan iu jelp mi pliis", "reply": {"en": "Yes, of course.", "es": "Sí, claro.", "say": "ies ov kors"}},
+    {"id": "p2", "en": "I'd like to read {wantread}.", "es": "Me gustaría leer {wantread}.", "say": "aid laik tu riid {wantread}"},
+    {"id": "p3", "en": "Just {hmany}, please.", "es": "Solo {hmany}, por favor.", "say": "yast {hmany} pliis"},
+    {"id": "p4", "en": "Can I take this book home?", "es": "¿Puedo llevarme este libro a la casa?", "say": "kan ai teik dis buk joum", "reply": {"en": "Yes. For two weeks.", "es": "Sí. Por dos semanas.", "say": "ies for tu uiiks"}},
+    {"id": "p5", "en": "Thanks. It's very good.", "es": "Gracias. Está muy bueno.", "say": "zanks its VE-ri gud"}
+  ],
+  "words": [
+    {"en": "help", "es": "ayudar", "say": "jelp"},
+    {"en": "Just", "es": "solo", "say": "yast"},
+    {"en": "take", "es": "llevar", "say": "teik"},
+    {"en": "home", "es": "a la casa", "say": "joum"},
+    {"en": "Thanks", "es": "gracias", "say": "zanks"}
+  ],
+  "tip": {"id": "can", "title_es": "Para pedir un favor o permiso: Can", "scene_es": "Pides ayuda en una biblioteca.", "phrases": ["p1", "p4"], "focus": ["Can"], "show": {"kind": "missing", "options": ["Can", "Do"]}, "text_es": "Para pedir un favor o permiso, la pregunta empieza con «Can»: ¿puedes?, ¿puedo?"},
+  "hunt": [
+    {"en": "help", "es": "ayudar", "say": "jelp"},
+    {"en": "Thanks", "es": "gracias", "say": "zanks"},
+    {"en": "quiet please", "es": "silencio, por favor", "say": "KUAI-et pliis", "heard": true}
+  ],
+  "listen": {"title_es": "Dos personas hablan en una biblioteca", "gloss": [{"en": "of course", "es": "claro", "say": "ov kors"}, {"en": "over there", "es": "por allá", "say": "OU-ver der"}], "lines": [{"who": "a", "en": "Excuse me, can you help me?", "es": "Perdón, ¿me puedes ayudar?", "say": "ik-SKIUS mi kan iu jelp mi"}, {"who": "b", "en": "Yes, of course.", "es": "Sí, claro.", "say": "ies ov kors"}, {"who": "a", "en": "I'd like a book in English.", "es": "Quisiera un libro en inglés.", "say": "aid laik a buk in IN-glish"}, {"who": "b", "en": "The new books are over there.", "es": "Los libros nuevos están por allá.", "say": "de nu buks ar OU-ver der"}], "about_es": ["De buscar un libro", "De un partido de fútbol", "Del precio del pan"]},
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "like", "options": ["like", "help", "take"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "Thanks", "options": ["Thanks", "Just", "home"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want today?", "es": "¿Qué quieres hoy?", "say": "uat du iu uant tu-DEI", "answer": "p2", "keywords": ["like", "read"]},
+    {"id": "q2", "en": "How many books do you want?", "es": "¿Cuántos libros quieres?", "say": "jau ME-ni buks du iu uant", "answer": "p3", "keywords": ["just", "please"]},
+    {"id": "q3", "en": "Is this book OK?", "es": "¿Este libro está bien?", "say": "is dis buk ou-KEI", "answer": "p5", "keywords": ["good"]}
+  ],
+  "review": [
+    {"lesson": "reading-33", "phrase": "p1"},
+    {"lesson": "reading-33", "phrase": "p2"},
+    {"lesson": "reading-29", "phrase": "p1"}
+  ]
+}

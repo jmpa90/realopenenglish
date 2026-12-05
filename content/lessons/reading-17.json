@@ -1,0 +1,52 @@
+{
+  "format": 2,
+  "id": "reading-17",
+  "topic": "reading",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Cuántas páginas tiene?",
+  "goal_es": "Vas a poder preguntar qué tan largo es un libro, decir cuántas páginas tiene tu libro favorito, a qué hora puedes leer hoy y cuántas páginas lees de una vez.",
+  "slots": [
+    {"id": "pages", "type": "choice", "ask_es": "¿Cuántas páginas tiene tu libro favorito, más o menos?", "options": [{"en": "fifty", "es": "cincuenta", "say": "FIF-ti"}, {"en": "eighty", "es": "ochenta", "say": "EI-ti"}, {"en": "a hundred", "es": "cien", "say": "a JAN-dred"}, {"en": "two hundred", "es": "doscientas", "say": "tu JAN-dred"}, {"en": "three hundred", "es": "trescientas", "say": "zrii JAN-dred"}, {"en": "five hundred", "es": "quinientas", "say": "faiv JAN-dred"}]},
+    {"id": "rtime", "type": "choice", "ask_es": "¿A qué hora puedes leer un rato hoy?", "options": [{"en": "seven", "es": "las siete", "say": "SE-ven"}, {"en": "eight thirty", "es": "las ocho y media", "say": "eit ZER-ti"}, {"en": "nine", "es": "las nueve", "say": "nain"}, {"en": "ten", "es": "las diez", "say": "ten"}, {"en": "ten thirty", "es": "las diez y media", "say": "ten ZER-ti"}, {"en": "eleven", "es": "las once", "say": "i-LE-ven"}]},
+    {"id": "npages", "type": "choice", "ask_es": "Cuando lees, ¿cuántas páginas lees de una vez?", "options": [{"en": "two", "es": "dos", "say": "tu"}, {"en": "five", "es": "cinco", "say": "faiv"}, {"en": "ten", "es": "diez", "say": "ten"}, {"en": "twenty", "es": "veinte", "say": "TUEN-ti"}, {"en": "thirty", "es": "treinta", "say": "ZER-ti"}, {"en": "fifty", "es": "cincuenta", "say": "FIF-ti"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "How long is the book?", "es": "¿Qué tan largo es el libro?", "say": "jau long is de buk", "reply": {"en": "About three hundred pages.", "es": "Unas trescientas páginas.", "say": "a-BAUT zrii JAN-dred PEI-yis"}},
+    {"id": "p2", "en": "My favorite book is {pages} pages long.", "es": "Mi libro favorito tiene {pages} páginas.", "say": "mai FEI-vrit buk is {pages} PEI-yis long"},
+    {"id": "p3", "en": "Today, I can read at {rtime}.", "es": "Hoy puedo leer a {rtime}.", "say": "tu-DEI ai kan riid at {rtime}"},
+    {"id": "p4", "en": "I read {npages} pages at a time.", "es": "Leo {npages} páginas de una vez.", "say": "ai riid {npages} PEI-yis at a taim"},
+    {"id": "p5", "en": "What time do you read?", "es": "¿A qué hora lees?", "say": "uat taim du iu riid", "reply": {"en": "At ten, in bed.", "es": "A las diez, en la cama.", "say": "at ten in bed"}}
+  ],
+  "words": [
+    {"en": "How long", "es": "qué tan largo, cuánto dura", "say": "jau long"},
+    {"en": "pages", "es": "páginas", "say": "PEI-yis", "note_es": "Una sola: a page."},
+    {"en": "long", "es": "largo, larga", "say": "long", "note_es": "Después del número de páginas: 200 pages long."},
+    {"en": "Today", "es": "hoy", "say": "tu-DEI"}
+  ],
+  "tip": {"id": "time-at-on", "title_es": "La hora va con at", "scene_es": "Cuentas a qué hora puedes leer hoy.", "phrases": ["p3"], "focus": ["at"], "show": {"kind": "missing", "options": ["at", "on", "in"]}, "text_es": "Antes de la hora va «at»: «at nine», a las nueve."},
+  "hunt": [
+    {"en": "pages", "es": "páginas", "say": "PEI-yis"},
+    {"en": "today", "es": "hoy", "say": "tu-DEI"},
+    {"en": "page one", "es": "página uno", "say": "peich uan", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "long", "options": ["long", "time", "today"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "time", "options": ["time", "long", "pages"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How many pages is your favorite book?", "es": "¿Cuántas páginas tiene tu libro favorito?", "say": "jau ME-ni PEI-yis is ior FEI-vrit buk", "answer": "p2", "keywords": ["pages"]},
+    {"id": "q2", "en": "What time can you read today?", "es": "¿A qué hora puedes leer hoy?", "say": "uat taim kan iu riid tu-DEI", "answer": "p3", "keywords": ["at"]},
+    {"id": "q3", "en": "How many pages do you read?", "es": "¿Cuántas páginas lees?", "say": "jau ME-ni PEI-yis du iu riid", "answer": "p4", "keywords": ["pages"]}
+  ],
+  "review": [
+    {"lesson": "reading-7", "phrase": "p1"},
+    {"lesson": "reading-11", "phrase": "p1"},
+    {"lesson": "reading-4", "phrase": "p1"}
+  ]
+}

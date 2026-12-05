@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "reading-23",
+  "topic": "reading",
+  "lesson": 23,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hace esa persona",
+  "goal_es": "Vas a poder contar qué libros tiene la persona con la que hablas de lo que lees, de qué te cuenta, y preguntar por su escritor favorito.",
+  "slots": [
+    {"id": "buddy", "name_of": "person", "type": "name", "max": 15, "ask_es": "¿Cómo se llama alguien con quien hablas de lo que lees?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa"},
+    {"id": "bhas", "type": "choice", "ask_es": "¿Qué tiene esa persona en su casa?", "options": [{"en": "many books", "es": "muchos libros", "say": "ME-ni buks"}, {"en": "a few books", "es": "pocos libros", "say": "a fiu buks"}, {"en": "many comics", "es": "muchos cómics", "say": "ME-ni KA-miks"}, {"en": "a big library", "es": "una gran biblioteca", "say": "a big LAI-bre-ri"}, {"en": "an e-reader", "es": "un lector digital", "say": "an II-rii-der"}]},
+    {"id": "btells", "type": "choice", "ask_es": "¿De qué te cuenta esa persona?", "options": [{"en": "new books", "es": "libros nuevos", "say": "nu buks"}, {"en": "good stories", "es": "buenas historias", "say": "gud STO-ris"}, {"en": "the news", "es": "las noticias", "say": "de nus"}, {"en": "movies", "es": "películas", "say": "MU-vis"}, {"en": "everything", "es": "todo", "say": "EV-ri-zing"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{buddy} has {bhas}.", "es": "{buddy} tiene {bhas}.", "say": "{buddy} jas {bhas}"},
+    {"id": "p2", "en": "{he} tells me about {btells}.", "es": "Me cuenta de {btells}.", "say": "{he} tels mi a-BAUT {btells}"},
+    {"id": "p3", "en": "{he} likes to talk about books.", "es": "Le gusta hablar de libros.", "say": "{he} laiks tu tok a-BAUT buks"},
+    {"id": "p4", "en": "Who's your favorite writer?", "es": "¿Qué escritor o escritora te gusta más?", "say": "jus ior FEI-vrit RAI-ter", "reply": {"en": "I like a lot of writers.", "es": "Me gustan muchos escritores.", "say": "ai laik a lat ov RAI-ters"}},
+    {"id": "p5", "en": "I like to talk with {buddy}.", "es": "Me gusta conversar con {buddy}.", "say": "ai laik tu tok uiz {buddy}"}
+  ],
+  "words": [
+    {"en": "has", "es": "tiene", "say": "jas", "note_es": "Yo: I have. Otra persona: has."},
+    {"en": "tells me", "es": "me cuenta", "say": "tels mi", "note_es": "Yo: I tell. Otra persona: tells."},
+    {"en": "likes", "es": "le gusta", "say": "laiks", "note_es": "Yo: I like. Otra persona: likes."},
+    {"en": "Who's", "es": "quién es", "say": "jus"},
+    {"en": "writer", "es": "escritor, escritora", "say": "RAI-ter"}
+  ],
+  "tip": {"id": "has", "title_es": "Tiene: has", "scene_es": "Cuentas qué tiene esa persona en su casa.", "phrases": ["p1"], "focus": ["has"], "show": {"kind": "missing", "options": ["has", "have"]}, "text_es": "Yo: «I have». Otra persona: «has», no «haves»."},
+  "hunt": [
+    {"en": "has", "es": "tiene", "say": "jas"},
+    {"en": "writer", "es": "escritor, escritora", "say": "RAI-ter"},
+    {"en": "written by", "es": "escrito por", "say": "RI-ten bai", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "tells", "options": ["tells", "likes", "has"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "talk", "options": ["talk", "likes", "has"]},
+    {"type": "order_words", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Does {buddy} have many books?", "es": "¿{buddy} tiene muchos libros?", "say": "das {buddy} jav ME-ni buks", "answer": "p1", "keywords": ["has"]},
+    {"id": "q2", "en": "What does {buddy} tell you about?", "es": "¿De qué te cuenta {buddy}?", "say": "uat das {buddy} tel iu a-BAUT", "answer": "p2", "keywords": ["tells"]},
+    {"id": "q3", "en": "Does {buddy} like books?", "es": "¿A {buddy} le gustan los libros?", "say": "das {buddy} laik buks", "answer": "p3", "keywords": ["likes"]}
+  ],
+  "review": [
+    {"lesson": "reading-21", "phrase": "p1"},
+    {"lesson": "reading-5", "phrase": "p1"},
+    {"lesson": "reading-7", "phrase": "p1"}
+  ]
+}
