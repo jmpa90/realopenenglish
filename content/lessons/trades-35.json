@@ -70,7 +70,7 @@
     "title_es": "Dos personas en una ferretería",
     "lines": [
       {"who": "a", "en": "Excuse me. Do you have nails?", "es": "Disculpa. ¿Tienes clavos?", "say": "ik-SKIUS mi du iu jav neils"},
-      {"who": "b", "en": "Yes, I do. Over there.", "es": "Sí. Por allá.", "say": "ies ai du OU-ver der"},
+      {"who": "b", "en": "Yes, we do. Over there.", "es": "Sí. Por allá.", "say": "ies ui du OU-ver der"},
       {"who": "a", "en": "How much is it?", "es": "¿Cuánto cuesta?", "say": "jau mach is it"},
       {"who": "b", "en": "It's two thousand.", "es": "Son dos mil.", "say": "its tu ZAU-sand"},
       {"who": "a", "en": "Thank you very much.", "es": "Muchas gracias.", "say": "zank iu VE-ri mach"}

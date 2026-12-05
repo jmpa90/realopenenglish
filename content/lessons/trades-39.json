@@ -26,7 +26,7 @@
     {"id": "talkabout", "type": "choice", "ask_es": "¿De qué hablaron?", "options": [
       {"en": "work", "es": "trabajo", "say": "uerk"},
       {"en": "soccer", "es": "fútbol", "say": "SA-ker"},
-      {"en": "the family", "es": "la familia", "say": "de FA-mi-li"},
+      {"en": "family", "es": "la familia", "say": "FA-mi-li"},
       {"en": "money", "es": "plata", "say": "MA-ni"},
       {"en": "a new job", "es": "un trabajo nuevo", "say": "a nu yab"},
       {"en": "cars", "es": "autos", "say": "kars"}

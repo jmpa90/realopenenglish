@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Mi oficio",
-  "goal_es": "Vas a poder decir en inglés cuál es tu oficio, qué haces, dónde trabajas y con quién.",
+  "goal_es": "Vas a poder decir en inglés cuál es tu oficio, qué haces, cómo estás hoy con el trabajo y qué te gusta.",
   "slots": [
     {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu oficio?", "options": [
       {"en": "a construction worker", "es": "[trabajador/a] de la construcción", "say": "a kon-STRAK-shon UER-ker"},
@@ -18,7 +18,7 @@
       {"en": "a handyman", "es": "[maestro/a]", "say": "a JAN-di-man"},
       {"en": "a miner", "es": "[minero/a]", "say": "a MAI-ner"}
     ]},
-    {"id": "task", "type": "choice", "ask_es": "¿Qué haces en tu trabajo?", "options": [
+    {"id": "task", "type": "choice", "ask_es": "¿Qué haces en tu oficio?", "options": [
       {"en": "build houses", "es": "construyo casas", "say": "bild JAU-sis"},
       {"en": "fix houses", "es": "arreglo casas", "say": "fiks JAU-sis"},
       {"en": "fix pipes", "es": "arreglo cañerías", "say": "fiks paips"},
@@ -28,39 +28,39 @@
       {"en": "paint houses", "es": "pinto casas", "say": "peint JAU-sis"},
       {"en": "operate machines", "es": "opero máquinas", "say": "A-pe-reit ma-SHIINS"}
     ]},
-    {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
-      {"en": "in construction", "es": "en la construcción", "say": "in kon-STRAK-shon"},
-      {"en": "at a company", "es": "en una empresa", "say": "at a KAM-pa-ni"},
-      {"en": "on my own", "es": "por mi cuenta", "say": "on mai oun"},
-      {"en": "in people's homes", "es": "en casas particulares", "say": "in PII-pols joums"},
-      {"en": "at a mine", "es": "en una mina", "say": "at a main"},
-      {"en": "at a workshop", "es": "en un taller", "say": "at a UERK-shap"},
-      {"en": "at a factory", "es": "en una fábrica", "say": "at a FAK-to-ri"}
+    {"id": "status", "type": "choice", "ask_es": "¿Cuál te describe mejor hoy?", "options": [
+      {"en": "in construction", "es": "trabajo en la construcción", "say": "in kon-STRAK-shon"},
+      {"en": "in mining", "es": "trabajo en la minería", "say": "in MAI-ning"},
+      {"en": "in maintenance", "es": "trabajo en mantención", "say": "in MEIN-te-nans"},
+      {"en": "my own boss", "es": "soy independiente", "say": "mai oun bos"},
+      {"en": "an employee", "es": "trabajo para una empresa", "say": "an em-PLOI-i"},
+      {"en": "retired", "es": "soy [jubilado/a]", "say": "ri-TAI-erd"},
+      {"en": "looking for work", "es": "estoy buscando trabajo", "say": "LU-king for uerk"},
+      {"en": "a student", "es": "soy estudiante", "say": "a STU-dent"}
     ]},
-    {"id": "who", "type": "choice", "ask_es": "¿Con quién trabajas?", "options": [
-      {"en": "with my team", "es": "con mi equipo", "say": "uiz mai tiim"},
-      {"en": "with a helper", "es": "con un ayudante", "say": "uiz a JEL-per"},
-      {"en": "with my brother", "es": "con mi hermano", "say": "uiz mai BRA-der"},
-      {"en": "with my dad", "es": "con mi papá", "say": "uiz mai dad"},
-      {"en": "with my son", "es": "con mi hijo", "say": "uiz mai san"},
-      {"en": "with a partner", "es": "con un socio", "say": "uiz a PART-ner"},
-      {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"}
+    {"id": "like", "type": "choice", "ask_es": "¿Qué te gusta más de tu oficio?", "options": [
+      {"en": "fixing things", "es": "arreglar cosas", "say": "FIK-sing zings"},
+      {"en": "building things", "es": "construir cosas", "say": "BIL-ding zings"},
+      {"en": "working outside", "es": "trabajar al aire libre", "say": "UER-king aut-SAID"},
+      {"en": "working alone", "es": "trabajar [solo/a]", "say": "UER-king a-LOUN"},
+      {"en": "my team", "es": "mi equipo", "say": "mai tiim"},
+      {"en": "learning new things", "es": "aprender cosas nuevas", "say": "LER-ning nu zings"}
     ]}
   ],
   "phrases": [
     {"id": "p1", "en": "I'm {role}.", "es": "Soy {role}.", "say": "aim {role}"},
     {"id": "p2", "en": "I {task}.", "es": "{task}.", "say": "ai {task}"},
-    {"id": "p3", "en": "I work {where}.", "es": "Trabajo {where}.", "say": "ai uerk {where}"},
-    {"id": "p4", "en": "I work {who}.", "es": "Trabajo {who}.", "say": "ai uerk {who}"},
-    {"id": "p5", "en": "I work with my hands every day.", "es": "Trabajo con las manos todos los días.", "say": "ai uerk uiz mai jands EV-ri dei"}
+    {"id": "p3", "en": "I'm {status}.", "es": "{status}.", "say": "aim {status}"},
+    {"id": "p4", "en": "I like {like}.", "es": "Me gusta {like}.", "say": "ai laik {like}"},
+    {"id": "p5", "en": "I'm good with my hands.", "es": "Soy [bueno/a] para trabajar con las manos.", "say": "aim gud uiz mai jands"}
   ],
   "words": [
     {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
-    {"en": "I work", "es": "trabajo", "say": "ai uerk"},
+    {"en": "I like", "es": "me gusta", "say": "ai laik"},
+    {"en": "good", "es": "bueno, buena", "say": "gud"},
     {"en": "with", "es": "con", "say": "uiz"},
     {"en": "my", "es": "mi, mis", "say": "mai"},
-    {"en": "hands", "es": "manos", "say": "jands"},
-    {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+    {"en": "hands", "es": "manos", "say": "jands"}
   ],
   "tip": {
     "id": "a-with-jobs",
@@ -80,14 +80,14 @@
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
     {"type": "choose_phrase", "phrase": "p2"},
-    {"type": "fill_gap", "phrase": "p5", "gap": "hands", "options": ["hands", "every", "with"]},
     {"type": "choose_meaning", "phrase": "p3"},
     {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "hands", "options": ["hands", "like", "good"]},
     {"type": "order_words", "phrase": "p5"}
   ],
   "dialogue": [
     {"id": "q1", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du", "answer": "p1", "keywords": ["i'm"]},
-    {"id": "q2", "en": "Where do you work?", "es": "¿Dónde trabajas?", "say": "uer du iu uerk", "answer": "p3", "keywords": ["work"]},
-    {"id": "q3", "en": "Who do you work with?", "es": "¿Con quién trabajas?", "say": "ju du iu uerk uiz", "answer": "p4", "keywords": ["work"]}
+    {"id": "q2", "en": "Are you working now?", "es": "¿Estás trabajando ahora?", "say": "ar iu UER-king nau", "answer": "p3", "keywords": ["i'm"]},
+    {"id": "q3", "en": "What do you like?", "es": "¿Qué te gusta?", "say": "uat du iu laik", "answer": "p4", "keywords": ["like"]}
   ]
 }

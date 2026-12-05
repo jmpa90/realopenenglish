@@ -47,7 +47,6 @@
     {"en": "She's", "es": "ella es, ella está", "say": "shiis", "note_es": "Es la forma corta de She is."},
     {"en": "His", "es": "su (de él)", "say": "jis"},
     {"en": "Her", "es": "su (de ella)", "say": "jer"},
-    {"en": "good", "es": "bueno, buena", "say": "gud"},
     {"en": "They're", "es": "ellos son, ellas son", "say": "der", "note_es": "Es la forma corta de They are. Sirve para hombres y para mujeres."}
   ],
   "tip": {

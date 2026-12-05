@@ -30,7 +30,9 @@
       {"en": "start a business", "es": "empezar un negocio", "say": "start a BIS-nes"},
       {"en": "buy a truck", "es": "comprar una camioneta", "say": "bai a trak"},
       {"en": "work abroad", "es": "trabajar en el extranjero", "say": "uerk a-BROD"},
-      {"en": "learn English", "es": "aprender inglés", "say": "lern IN-glish"}
+      {"en": "learn English", "es": "aprender inglés", "say": "lern IN-glish"},
+      {"en": "find a job", "es": "encontrar trabajo", "say": "faind a yab"},
+      {"en": "learn a trade", "es": "aprender un oficio", "say": "lern a treid"}
     ]},
     {"id": "finby", "type": "choice", "ask_es": "¿Cuándo vas a terminar tu trabajo de estos días?", "options": [
       {"en": "today", "es": "hoy", "say": "tu-DEI"},
@@ -78,7 +80,7 @@
   "dialogue": [
     {"id": "q1", "en": "When are you going to work?", "es": "¿Cuándo vas a trabajar?", "say": "uen ar iu GOU-ing tu uerk", "answer": "p1", "keywords": ["going", "work"]},
     {"id": "q2", "en": "Are you going to rest this weekend?", "es": "¿Vas a descansar este fin de semana?", "say": "ar iu GOU-ing tu rest dis UIIK-end", "answer": "p2", "keywords": ["going"]},
-    {"id": "q3", "en": "Are you going to learn English?", "es": "¿Vas a aprender inglés?", "say": "ar iu GOU-ing tu lern IN-glish", "answer": "p3", "keywords": ["year"]}
+    {"id": "q3", "en": "What about next year?", "es": "¿Y el próximo año?", "say": "uat a-BAUT nekst yir", "answer": "p3", "keywords": ["year"]}
   ],
   "review": [
     {"lesson": "trades-10", "phrase": "p2"},

@@ -19,6 +19,7 @@
       {"en": "eight at night", "es": "las ocho de la noche", "say": "eit at nait"}
     ]},
     {"id": "mhas", "type": "choice", "ask_es": "¿Qué tiene esa persona?", "options": [
+      {"en": "a car", "es": "un auto", "say": "a kar"},
       {"en": "a truck", "es": "una camioneta", "say": "a trak"},
       {"en": "a van", "es": "un furgón", "say": "a van"},
       {"en": "good tools", "es": "buenas herramientas", "say": "gud tuls"},

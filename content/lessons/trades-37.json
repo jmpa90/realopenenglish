@@ -35,7 +35,9 @@
       {"en": "the bus", "es": "la micro", "say": "de bas"},
       {"en": "the metro", "es": "el metro", "say": "de ME-trou"},
       {"en": "a break", "es": "un descanso", "say": "a breik"},
-      {"en": "a shower", "es": "una ducha", "say": "a SHAU-er"}
+      {"en": "a shower", "es": "una ducha", "say": "a SHAU-er"},
+      {"en": "a taxi", "es": "un taxi", "say": "a TAK-si"},
+      {"en": "my car", "es": "el auto", "say": "mai kar"}
     ]}
   ],
   "phrases": [
@@ -64,7 +66,7 @@
   "hunt": [
     {"en": "took", "es": "tomé", "say": "tuk"},
     {"en": "after that", "es": "después de eso", "say": "AF-ter dat"},
-    {"en": "long day", "es": "día largo", "say": "long dei", "heard": true}
+    {"en": "clock out", "es": "marcar la salida", "say": "klak aut", "heard": true}
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
