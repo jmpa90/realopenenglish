@@ -53,14 +53,19 @@
   "tip": {
     "id": "dont",
     "title_es": "Para decir que no: don't",
-    "text_es": "En español basta con poner «no» adelante. En inglés se usa «don't» entre «I» y la acción: «I don't» y después lo que haces. No se dice «I no». Don't es la forma corta de do not. Con «I'm» es distinto: ahí se agrega solo «not», como en «I'm not an expert».",
-    "phrases": ["p2", "p5"]
+    "scene_es": "Cuentas que con lo tuyo no te aburres.",
+    "phrases": ["p2", "p5"],
+    "focus": ["don't"],
+    "show": {"kind": "missing", "options": ["don't", "no"]},
+    "text_es": "En español basta «no». En inglés va «don't» antes de la acción.",
+    "why_es": "En español basta con poner «no» adelante. En inglés se usa «don't» entre «I» y la acción: «I don't» y después lo que haces. No se dice «I no». Don't es la forma corta de do not. Con «I'm» es distinto: ahí se agrega solo «not», como en «I'm not an expert»."
   },
   "sound": {
     "id": "final",
     "title_es": "La consonante del final se dice",
-    "text_es": "En español casi ninguna palabra termina en t, y tendemos a comérnosla. En inglés hay que decirla, aunque sea cortita: don't es «dount», but es «bat» e it's es «its». Sin ese final, la palabra no se entiende.",
-    "words": [{"en": "don't", "say": "dount"}, {"en": "but", "say": "bat"}, {"en": "it's", "say": "its"}]
+    "text_es": "En inglés las letras del final se dicen, cortitas y claras.",
+    "words": [{"en": "don't", "say": "dount", "mark": "don'<t>", "mark_say": "doun<t>"}, {"en": "but", "say": "bat", "mark": "bu<t>", "mark_say": "ba<t>"}, {"en": "it's", "say": "its", "mark": "i<t's>", "mark_say": "i<ts>"}],
+    "why_es": "En español casi ninguna palabra termina en t, y tendemos a comérnosla. En inglés hay que decirla, aunque sea cortita: don't es «dount», but es «bat» e it's es «its». Sin ese final, la palabra no se entiende."
   },
   "hunt": [
     {"en": "I think", "es": "pienso, creo", "say": "ai zink"},

@@ -60,14 +60,19 @@
   "tip": {
     "id": "plural-s",
     "title_es": "Para decir varios se agrega una s",
-    "text_es": "Igual que en español, el plural lleva una s al final: meeting pasa a meetings, email pasa a emails. La diferencia es que lo demás no cambia: «a lot of» sirve igual para «mucho», «mucha», «muchos» y «muchas».",
-    "phrases": ["p1", "p5"]
+    "scene_es": "Cuentas cuándo tienes reuniones.",
+    "phrases": ["p1", "p5"],
+    "focus": ["meeting<s>", "email<s>"],
+    "show": {"kind": "match", "chunks": [{"es": "Tengo", "en": "I have"}, {"es": "reuniones", "en": "meetings"}, {"es": "{meetwhen}", "en": "{meetwhen}"}]},
+    "text_es": "Para decir varios se agrega una «s» al final, igual que en español.",
+    "why_es": "Igual que en español, el plural lleva una s al final: meeting pasa a meetings, email pasa a emails. La diferencia es que lo demás no cambia: «a lot of» sirve igual para «mucho», «mucha», «muchos» y «muchas»."
   },
   "sound": {
     "id": "long-i",
     "title_es": "La i larga de meetings y emails",
-    "text_es": "En meetings y emails hay una i larga: se estira un poco, con los labios como en una sonrisa. Se dicen «MII-tings» e «II-meils». La i de is y de it, en cambio, es corta y relajada.",
-    "words": [{"en": "meetings", "say": "MII-tings"}, {"en": "emails", "say": "II-meils"}]
+    "text_es": "La i larga se estira, con la boca como en una sonrisa. La i corta es rápida.",
+    "words": [{"en": "meetings", "say": "MII-tings", "mark": "ee", "mark_say": "II"}, {"en": "emails", "say": "II-meils", "mark": "e", "mark_say": "II"}],
+    "why_es": "En meetings y emails hay una i larga: se estira un poco, con los labios como en una sonrisa. Se dicen «MII-tings» e «II-meils». La i de is y de it, en cambio, es corta y relajada."
   },
   "hunt": [
     {"en": "meetings", "es": "reuniones", "say": "MII-tings"},

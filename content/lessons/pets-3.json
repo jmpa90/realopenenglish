@@ -40,14 +40,19 @@
   "tip": {
     "id": "can",
     "title_es": "Can y can't van sin to",
-    "text_es": "«Puedo tener» es «I can have» y «No puedo tener» es «I can't have». Después de can o can't la acción va directa: se dice «I can have», nunca «I can to have». Con want es distinto y sí lleva to: «I want to adopt».",
-    "phrases": ["p2", "p3"]
+    "scene_es": "Cuentas qué mascota no puedes tener en tu casa.",
+    "phrases": ["p3", "p2"],
+    "focus": ["can't", "can", "{canpet}"],
+    "show": {"kind": "missing", "options": ["can't", "can't to"]},
+    "text_es": "Después de «can» y de «can't» la acción va directo, sin «to».",
+    "why_es": "«Puedo tener» es «I can have» y «No puedo tener» es «I can't have». Después de can o can't la acción va directa: se dice «I can have», nunca «I can to have». Con want es distinto y sí lleva to: «I want to adopt»."
   },
   "sound": {
     "id": "h",
     "title_es": "La h sí suena: have, home",
-    "text_es": "En inglés la h no es muda. Es un soplo de aire, parecido a una j muy suave, sin raspar: have suena «jav» y home suena «joum». Si no la dices, la palabra no se entiende.",
-    "words": [{"en": "have", "say": "jav"}, {"en": "home", "say": "joum"}]
+    "text_es": "En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave.",
+    "words": [{"en": "have", "say": "jav", "mark": "h", "mark_say": "j"}, {"en": "home", "say": "joum", "mark": "h", "mark_say": "j"}],
+    "why_es": "En inglés la h no es muda. Es un soplo de aire, parecido a una j muy suave, sin raspar: have suena «jav» y home suena «joum». Si no la dices, la palabra no se entiende."
   },
   "hunt": [
     {"en": "adopt", "es": "adoptar", "say": "a-DAPT"},

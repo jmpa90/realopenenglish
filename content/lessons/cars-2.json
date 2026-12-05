@@ -56,14 +56,19 @@
   "tip": {
     "id": "its",
     "title_es": "No se puede omitir el it's",
-    "text_es": "En español decimos «Es rápido» y listo. En inglés la frase tiene que decir de qué hablas: para una cosa se usa It, casi siempre pegado a is: It's. «It's fast», «It's old». Decir solo «Is fast» es un error muy común y suena incompleto.",
-    "phrases": ["p2", "p5"]
+    "scene_es": "Cuentas cómo es lo que manejas.",
+    "phrases": ["p2", "p5"],
+    "focus": ["It's"],
+    "show": {"kind": "missing", "options": ["It's", "Is"]},
+    "text_es": "En español basta «es». En inglés la frase necesita «It's» adelante.",
+    "why_es": "En español decimos «Es rápido» y listo. En inglés la frase tiene que decir de qué hablas: para una cosa se usa It, casi siempre pegado a is: It's. «It's fast», «It's old». Decir solo «Is fast» es un error muy común y suena incompleto."
   },
   "sound": {
     "id": "v",
     "title_es": "La v de love",
-    "text_es": "En español la v y la b suenan igual. En inglés la v se dice con los dientes de arriba tocando el labio de abajo, dejando salir el aire, como una f con voz. Love termina con ese sonido: «lav». No cierres los dos labios como en una b.",
-    "words": [{"en": "love", "say": "lav"}, {"en": "expensive", "say": "ik-SPEN-siv"}]
+    "text_es": "La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b».",
+    "words": [{"en": "love", "say": "lav", "mark": "v", "mark_say": "v"}, {"en": "expensive", "say": "ik-SPEN-siv", "mark": "v", "mark_say": "v"}],
+    "why_es": "En español la v y la b suenan igual. En inglés la v se dice con los dientes de arriba tocando el labio de abajo, dejando salir el aire, como una f con voz. Love termina con ese sonido: «lav». No cierres los dos labios como en una b."
   },
   "hunt": [
     {"en": "fast", "es": "rápido", "say": "fast"},

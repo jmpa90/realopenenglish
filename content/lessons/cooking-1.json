@@ -53,14 +53,19 @@
   "tip": {
     "id": "subject-i",
     "title_es": "En inglés siempre se dice I",
-    "text_es": "En español «Cocino» ya dice quién cocina. En inglés la acción sola no basta: siempre va I adelante. «Cocino para…» es «I cook for…», nunca «Cook for…». Y esa I se escribe siempre con mayúscula, vaya donde vaya en la frase.",
-    "phrases": ["p3", "p4"]
+    "scene_es": "Cuentas para quién cocinas.",
+    "phrases": ["p3", "p4"],
+    "focus": ["I"],
+    "show": {"kind": "missing", "options": ["I", "My"]},
+    "text_es": "«Cocino» ya dice quién. En inglés la acción sola no basta: siempre va «I» adelante.",
+    "why_es": "En español «Cocino» ya dice quién cocina. En inglés la acción sola no basta: siempre va I adelante. «Cocino para…» es «I cook for…», nunca «Cook for…». Y esa I se escribe siempre con mayúscula, vaya donde vaya en la frase."
   },
   "sound": {
     "id": "silent-e",
     "title_es": "La e del final no suena",
-    "text_es": "En muchas palabras en inglés, la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Favorite no termina en «te»: es «FEI-vrit». Y use se dice «ius».",
-    "words": [{"en": "like", "say": "laik"}, {"en": "use", "say": "ius"}, {"en": "favorite", "say": "FEI-vrit"}]
+    "text_es": "La e del final se escribe pero no se dice. La palabra termina en la consonante.",
+    "words": [{"en": "like", "say": "laik", "mark": "lik<e>"}, {"en": "use", "say": "ius", "mark": "us<e>"}, {"en": "favorite", "say": "FEI-vrit", "mark": "favorit<e>"}],
+    "why_es": "En muchas palabras en inglés, la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Favorite no termina en «te»: es «FEI-vrit». Y use se dice «ius»."
   },
   "hunt": [
     {"en": "cook", "es": "cocinar", "say": "kuk"},

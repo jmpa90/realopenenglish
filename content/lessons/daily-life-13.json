@@ -208,26 +208,19 @@
   "tip": {
     "id": "short-answers",
     "title_es": "Para decir que sí, se repite el do",
-    "text_es": "En español la pregunta se nota en la voz. En inglés empieza con Do: «Do you like soccer?». Para responder no basta con yes: se repite el do, «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?».",
-    "phrases": [
-      "p1",
-      "p3"
-    ]
+    "scene_es": "Te preguntan si algo te gusta.",
+    "phrases": ["p1", "p3"],
+    "focus": ["do"],
+    "show": {"kind": "missing", "options": ["do", "like"]},
+    "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».",
+    "why_es": "En español la pregunta se nota en la voz. En inglés empieza con Do: «Do you like soccer?». Para responder no basta con yes: se repite el do, «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?»."
   },
   "sound": {
     "id": "silent-e",
     "title_es": "La e del final de love no suena",
-    "text_es": "Love se escribe con e al final, pero no se dice: es «lav». Lo mismo pasa con like: «laik». Termina la palabra en la consonante, sin agregar una e.",
-    "words": [
-      {
-        "en": "love",
-        "say": "lav"
-      },
-      {
-        "en": "like",
-        "say": "laik"
-      }
-    ]
+    "text_es": "La e del final se escribe pero no se dice. La palabra termina en la consonante.",
+    "words": [{"en": "love", "say": "lav", "mark": "lov<e>"}, {"en": "like", "say": "laik", "mark": "lik<e>"}],
+    "why_es": "Love se escribe con e al final, pero no se dice: es «lav». Lo mismo pasa con like: «laik». Termina la palabra en la consonante, sin agregar una e."
   },
   "hunt": [
     {

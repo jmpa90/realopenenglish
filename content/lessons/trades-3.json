@@ -53,14 +53,19 @@
   "tip": {
     "id": "can",
     "title_es": "I can + la acción, sin «to»",
-    "text_es": "Para decir que puedes hacer algo, pon can antes de la acción: «I can fix the lights», «I can start today». No lleva «to» y no cambia nunca. En español decimos «puedo arreglar»; en inglés es can y la acción, tal cual.",
-    "phrases": ["p1", "p3"]
+    "scene_es": "Cuentas qué puedes arreglar.",
+    "phrases": ["p1", "p3"],
+    "focus": ["can", "can't"],
+    "show": {"kind": "missing", "options": ["can", "can to"]},
+    "text_es": "Después de «can» la acción va directo, sin «to».",
+    "why_es": "Para decir que puedes hacer algo, pon can antes de la acción: «I can fix the lights», «I can start today». No lleva «to» y no cambia nunca. En español decimos «puedo arreglar»; en inglés es can y la acción, tal cual."
   },
   "sound": {
     "id": "final",
     "title_es": "El final de fix y de start se dice",
-    "text_es": "Fix termina en «ks»: «fiks». Start termina en t. En español casi ninguna palabra termina así, y por costumbre no decimos esos sonidos. En inglés hay que decirlos, cortos y sin agregar una vocal después.",
-    "words": [{"en": "fix", "say": "fiks"}, {"en": "start", "say": "start"}, {"en": "want", "say": "uant"}]
+    "text_es": "En inglés las letras del final se dicen, cortitas y claras.",
+    "words": [{"en": "fix", "say": "fiks", "mark": "fi<x>", "mark_say": "fi<ks>"}, {"en": "start", "say": "start", "mark": "star<t>", "mark_say": "star<t>"}, {"en": "want", "say": "uant", "mark": "wan<t>", "mark_say": "uan<t>"}],
+    "why_es": "Fix termina en «ks»: «fiks». Start termina en t. En español casi ninguna palabra termina así, y por costumbre no decimos esos sonidos. En inglés hay que decirlos, cortos y sin agregar una vocal después."
   },
   "hunt": [
     {"en": "fix", "es": "arreglar, reparar", "say": "fiks"},

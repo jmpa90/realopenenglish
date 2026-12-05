@@ -39,14 +39,19 @@
   "tip": {
     "id": "want-to",
     "title_es": "I want to + lo que quieres hacer",
-    "text_es": "En español decimos «Quiero ir», «Quiero ver». En inglés, entre want y la acción siempre va to: «I want to go», «I want to see». Sin ese to la frase queda incompleta. Con can es distinto: ahí la acción va directo, «I can speak».",
-    "phrases": ["p1", "p3"]
+    "scene_es": "Cuentas adónde quieres ir.",
+    "phrases": ["p1", "p3"],
+    "focus": ["to"],
+    "show": {"kind": "missing", "options": ["to", "nada"]},
+    "text_es": "En español las dos acciones van pegadas. En inglés, entre «want» y la acción va «to».",
+    "why_es": "En español decimos «Quiero ir», «Quiero ver». En inglés, entre want y la acción siempre va to: «I want to go», «I want to see». Sin ese to la frase queda incompleta. Con can es distinto: ahí la acción va directo, «I can speak»."
   },
   "sound": {
     "id": "w",
     "title_es": "Want y where empiezan con una u rápida",
-    "text_es": "La w en inglés suena como una u corta, pegada a la vocal que sigue: want es «uant» y where es «uer». No es una v ni una «gu»: los labios parten redondos, como para decir «u», y se abren de inmediato.",
-    "words": [{"en": "want", "say": "uant"}, {"en": "where", "say": "uer"}]
+    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
+    "words": [{"en": "want", "say": "uant", "mark": "w", "mark_say": "u"}, {"en": "where", "say": "uer", "mark": "wh", "mark_say": "u"}],
+    "why_es": "La w en inglés suena como una u corta, pegada a la vocal que sigue: want es «uant» y where es «uer». No es una v ni una «gu»: los labios parten redondos, como para decir «u», y se abren de inmediato."
   },
   "hunt": [
     {"en": "I want to", "es": "quiero", "say": "ai uant tu"},

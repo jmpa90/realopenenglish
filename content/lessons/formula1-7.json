@@ -56,14 +56,19 @@
   "tip": {
     "id": "time-at-on",
     "title_es": "On con el día, at con la hora",
-    "text_es": "En español decimos «los domingos» y «a las 9». En inglés cada uno lleva su palabra: on antes del día y at antes de la hora. «I watch the race on Sundays», «I usually watch at 9». Si dices las dos cosas, primero va el día y después la hora: «on Sundays at 9».",
-    "phrases": ["p2", "p3"]
+    "scene_es": "Cuentas qué día ves la carrera.",
+    "phrases": ["p2", "p3"],
+    "focus": ["on", "at"],
+    "show": {"kind": "missing", "options": ["on", "at"]},
+    "text_es": "El día lleva «on». La hora lleva «at».",
+    "why_es": "En español decimos «los domingos» y «a las 9». En inglés cada uno lleva su palabra: on antes del día y at antes de la hora. «I watch the race on Sundays», «I usually watch at 9». Si dices las dos cosas, primero va el día y después la hora: «on Sundays at 9»."
   },
   "sound": {
     "id": "th-d",
     "title_es": "La th de There's, the y this",
-    "text_es": "La th de There's, the y this se parece a la d de «nada»: suave, con la punta de la lengua apenas entre los dientes. There's se dice «ders» y this se dice «dis». No es una t, ni una d fuerte como la de «dos».",
-    "words": [{"en": "There's", "say": "ders"}, {"en": "the", "say": "de"}, {"en": "this", "say": "dis"}]
+    "text_es": "Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes.",
+    "words": [{"en": "There's", "say": "ders", "mark": "Th", "mark_say": "d"}, {"en": "the", "say": "de", "mark": "th", "mark_say": "d"}, {"en": "this", "say": "dis", "mark": "th", "mark_say": "d"}],
+    "why_es": "La th de There's, the y this se parece a la d de «nada»: suave, con la punta de la lengua apenas entre los dientes. There's se dice «ders» y this se dice «dis». No es una t, ni una d fuerte como la de «dos»."
   },
   "hunt": [
     {"en": "race weekend", "es": "fin de semana de carrera", "say": "reis UIIK-end"},

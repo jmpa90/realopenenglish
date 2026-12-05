@@ -42,14 +42,19 @@
   "tip": {
     "id": "did-question",
     "title_es": "Did you: preguntar por lo que ya pasó",
-    "text_es": "Para preguntar por algo que ya pasó, la pregunta empieza con Did you y la acción vuelve a su forma simple: «Did you feed», nunca «Did you fed». Did ya dice que es pasado. Al responder sí se usa el pasado: «I fed».",
-    "phrases": ["p1", "p2"]
+    "scene_es": "Preguntas si tu mascota ya comió.",
+    "phrases": ["p1", "p2"],
+    "focus": ["Did"],
+    "show": {"kind": "missing", "options": ["Did", "Do"]},
+    "text_es": "Para preguntar por lo que ya pasó, la pregunta empieza con «Did».",
+    "why_es": "Para preguntar por algo que ya pasó, la pregunta empieza con Did you y la acción vuelve a su forma simple: «Did you feed», nunca «Did you fed». Did ya dice que es pasado. Al responder sí se usa el pasado: «I fed»."
   },
   "sound": {
     "id": "final",
     "title_es": "La d y la t del final se dicen",
-    "text_es": "En español casi no terminamos palabras en d o en t, y tendemos a no decirlas. En inglés hay que decirlas, cortas y claras: did y fed terminan en d, didn't termina en t.",
-    "words": [{"en": "did", "say": "did"}, {"en": "fed", "say": "fed"}, {"en": "didn't", "say": "DI-dent"}]
+    "text_es": "En inglés las letras del final se dicen, cortitas y claras.",
+    "words": [{"en": "did", "say": "did", "mark": "di<d>", "mark_say": "di<d>"}, {"en": "fed", "say": "fed", "mark": "fe<d>", "mark_say": "fe<d>"}, {"en": "didn't", "say": "DI-dent", "mark": "didn'<t>", "mark_say": "DI-den<t>"}],
+    "why_es": "En español casi no terminamos palabras en d o en t, y tendemos a no decirlas. En inglés hay que decirlas, cortas y claras: did y fed terminan en d, didn't termina en t."
   },
   "hunt": [
     {"en": "this morning", "es": "hoy en la mañana", "say": "dis MOR-ning"},

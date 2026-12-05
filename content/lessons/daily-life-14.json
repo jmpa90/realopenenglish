@@ -168,25 +168,19 @@
   "tip": {
     "id": "them",
     "title_es": "Them va después de la acción",
-    "text_es": "En español decimos «los veo»: primero los, después la acción. En inglés es al revés: «I see them». Them sirve para los y para las, para personas y para cosas.",
-    "phrases": [
-      "p2"
-    ]
+    "scene_es": "Cuentas cuándo ves a tu gente.",
+    "phrases": ["p2"],
+    "focus": ["them"],
+    "show": {"kind": "place"},
+    "text_es": "En español «los» va antes de la acción. En inglés «them» va después.",
+    "why_es": "En español decimos «los veo»: primero los, después la acción. En inglés es al revés: «I see them». Them sirve para los y para las, para personas y para cosas."
   },
   "sound": {
     "id": "r",
     "title_es": "La r de very",
-    "text_es": "La r inglesa no vibra ni toca el paladar: la lengua se recoge hacia atrás y no toca nada. Very no es «be-ri» con r de «pero»: es «VE-ri», suave. Lo mismo en important.",
-    "words": [
-      {
-        "en": "very",
-        "say": "VE-ri"
-      },
-      {
-        "en": "important",
-        "say": "im-POR-tant"
-      }
-    ]
+    "text_es": "La r del inglés no vibra. La lengua se va hacia atrás y no toca nada.",
+    "words": [{"en": "very", "say": "VE-ri", "mark": "r", "mark_say": "r"}, {"en": "important", "say": "im-POR-tant", "mark": "r", "mark_say": "R"}],
+    "why_es": "La r inglesa no vibra ni toca el paladar: la lengua se recoge hacia atrás y no toca nada. Very no es «be-ri» con r de «pero»: es «VE-ri», suave. Lo mismo en important."
   },
   "hunt": [
     {

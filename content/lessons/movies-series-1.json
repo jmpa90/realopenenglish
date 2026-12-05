@@ -56,14 +56,19 @@
   "tip": {
     "id": "subject-i",
     "title_es": "En inglés siempre se dice I",
-    "text_es": "En español decimos «Veo televisión» y ya se sabe quién. En inglés hay que decir siempre «I»: «I watch TV». Sin «I» la frase queda incompleta. Y otra cosa: «I» se escribe siempre con mayúscula, aunque vaya en medio de la frase.",
-    "phrases": ["p3", "p4"]
+    "scene_es": "Cuentas cuándo ves televisión.",
+    "phrases": ["p3", "p4"],
+    "focus": ["I"],
+    "show": {"kind": "missing", "options": ["I", "My"]},
+    "text_es": "«Veo» ya dice quién. En inglés la acción sola no basta: siempre va «I» adelante.",
+    "why_es": "En español decimos «Veo televisión» y ya se sabe quién. En inglés hay que decir siempre «I»: «I watch TV». Sin «I» la frase queda incompleta. Y otra cosa: «I» se escribe siempre con mayúscula, aunque vaya en medio de la frase."
   },
   "sound": {
     "id": "w",
     "title_es": "La w es una «u» rápida",
-    "text_es": "La w en inglés suena como una «u» corta que se une a la vocal que sigue. Watch es «uach». No es una «b» ni una «gu».",
-    "words": [{"en": "watch", "say": "uach"}]
+    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
+    "words": [{"en": "watch", "say": "uach", "mark": "w", "mark_say": "u"}],
+    "why_es": "La w en inglés suena como una «u» corta que se une a la vocal que sigue. Watch es «uach». No es una «b» ni una «gu»."
   },
   "hunt": [
     {"en": "movie", "es": "película", "say": "MU-vi"},

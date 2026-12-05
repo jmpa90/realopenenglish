@@ -47,14 +47,19 @@
   "tip": {
     "id": "subject-i",
     "title_es": "En inglés siempre se dice I",
-    "text_es": "En español decimos «Tengo mi propio negocio» y ya se entiende quién. En inglés hay que decir siempre quién: «I have my own business», «I work for myself». Sin I la frase queda incompleta. I se escribe siempre con mayúscula.",
-    "phrases": ["p1", "p5"]
+    "scene_es": "Alguien te pregunta a qué te dedicas.",
+    "phrases": ["p1", "p5"],
+    "focus": ["I"],
+    "show": {"kind": "missing", "options": ["I", "My"]},
+    "text_es": "«Tengo» ya dice quién. En inglés la acción sola no basta: siempre va «I» adelante.",
+    "why_es": "En español decimos «Tengo mi propio negocio» y ya se entiende quién. En inglés hay que decir siempre quién: «I have my own business», «I work for myself». Sin I la frase queda incompleta. I se escribe siempre con mayúscula."
   },
   "sound": {
     "id": "h",
     "title_es": "La h de have sí suena",
-    "text_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave, sin raspar. Have suena «jav», no «av». Pon la mano frente a la boca: tienes que sentir el aire.",
-    "words": [{"en": "have", "say": "jav"}]
+    "text_es": "En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave.",
+    "words": [{"en": "have", "say": "jav", "mark": "h", "mark_say": "j"}],
+    "why_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave, sin raspar. Have suena «jav», no «av». Pon la mano frente a la boca: tienes que sentir el aire."
   },
   "hunt": [
     {"en": "business", "es": "negocio, empresa", "say": "BIS-nes"},

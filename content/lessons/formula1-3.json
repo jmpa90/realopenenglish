@@ -49,14 +49,19 @@
   "tip": {
     "id": "want-to",
     "title_es": "I want to y después la acción",
-    "text_es": "En español decimos «Quiero ver» y «Quiero ir», con las dos acciones pegadas. En inglés, entre want y la acción siempre va to: «I want to see», «I want to go». Sin ese to la frase queda incompleta. Apréndelo como un bloque: I want to.",
-    "phrases": ["p1", "p2"]
+    "scene_es": "Cuentas tu sueño de ver una carrera.",
+    "phrases": ["p1", "p2"],
+    "focus": ["to"],
+    "show": {"kind": "missing", "options": ["to", "nada"]},
+    "text_es": "En español las dos acciones van pegadas. En inglés, entre «want» y la acción va «to».",
+    "why_es": "En español decimos «Quiero ver» y «Quiero ir», con las dos acciones pegadas. En inglés, entre want y la acción siempre va to: «I want to see», «I want to go». Sin ese to la frase queda incompleta. Apréndelo como un bloque: I want to."
   },
   "sound": {
     "id": "final",
     "title_es": "La t del final sí se dice",
-    "text_es": "En inglés las consonantes del final se pronuncian, aunque sea suave. Want termina en t: «uant». En can't, esa t es justamente la que marca el «no»: «kant». Si no la dices, se puede entender can, que es lo contrario.",
-    "words": [{"en": "want", "say": "uant"}, {"en": "can't", "say": "kant"}]
+    "text_es": "En inglés las letras del final se dicen, cortitas y claras.",
+    "words": [{"en": "want", "say": "uant", "mark": "wan<t>", "mark_say": "uan<t>"}, {"en": "can't", "say": "kant", "mark": "can'<t>", "mark_say": "kan<t>"}],
+    "why_es": "En inglés las consonantes del final se pronuncian, aunque sea suave. Want termina en t: «uant». En can't, esa t es justamente la que marca el «no»: «kant». Si no la dices, se puede entender can, que es lo contrario."
   },
   "hunt": [
     {"en": "I want", "es": "quiero", "say": "ai uant"},

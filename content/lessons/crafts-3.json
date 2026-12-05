@@ -46,14 +46,19 @@
   "tip": {
     "id": "questions-do",
     "title_es": "Do you: así empieza la pregunta",
-    "text_es": "En español la pregunta se nota solo por el tono: «¿Haces cosas?». En inglés hay que poner Do you adelante: «Do you make things». Con What pasa lo mismo: primero What y después do you: «What do you make».",
-    "phrases": ["p4", "p5"]
+    "scene_es": "Quieres saber si la otra persona también hace cosas.",
+    "phrases": ["p4", "p5"],
+    "focus": ["Do"],
+    "show": {"kind": "missing", "options": ["Do", "nada"]},
+    "text_es": "En español la pregunta se nota en la voz. En inglés empieza con «Do».",
+    "why_es": "En español la pregunta se nota solo por el tono: «¿Haces cosas?». En inglés hay que poner Do you adelante: «Do you make things». Con What pasa lo mismo: primero What y después do you: «What do you make»."
   },
   "sound": {
     "id": "final",
     "title_es": "La t del final se dice",
-    "text_es": "En inglés las consonantes del final se dicen. La t de can't es lo único que la distingue de can: «kan» es puedo y «kant» es no puedo. Dila corta y clara. Lo mismo en want: «uant».",
-    "words": [{"en": "can't", "say": "kant"}, {"en": "want", "say": "uant"}]
+    "text_es": "En inglés las letras del final se dicen, cortitas y claras.",
+    "words": [{"en": "can't", "say": "kant", "mark": "can'<t>", "mark_say": "kan<t>"}, {"en": "want", "say": "uant", "mark": "wan<t>", "mark_say": "uan<t>"}],
+    "why_es": "En inglés las consonantes del final se dicen. La t de can't es lo único que la distingue de can: «kan» es puedo y «kant» es no puedo. Dila corta y clara. Lo mismo en want: «uant»."
   },
   "hunt": [
     {"en": "teach", "es": "enseñar", "say": "tiich"},

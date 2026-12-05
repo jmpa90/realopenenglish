@@ -59,14 +59,19 @@
   "tip": {
     "id": "dont",
     "title_es": "Para decir que no: don't antes de la acción",
-    "text_es": "En español basta con poner «no» adelante: «No entiendo». En inglés, entre I y la acción va don't: «I don't understand», «I don't drive». Nunca se dice «I no understand». Si mañana no entiendes algo en inglés, ya sabes qué decir.",
-    "phrases": ["p2", "p5"]
+    "scene_es": "Cuentas algo que no haces.",
+    "phrases": ["p2", "p5"],
+    "focus": ["don't"],
+    "show": {"kind": "missing", "options": ["don't", "no"]},
+    "text_es": "En español basta «no». En inglés va «don't» antes de la acción.",
+    "why_es": "En español basta con poner «no» adelante: «No entiendo». En inglés, entre I y la acción va don't: «I don't understand», «I don't drive». Nunca se dice «I no understand». Si mañana no entiendes algo en inglés, ya sabes qué decir."
   },
   "sound": {
     "id": "final",
     "title_es": "Las letras del final también se dicen",
-    "text_es": "En español casi ninguna palabra termina en t, p o d, y por eso tendemos a no decirlas. En inglés se dicen, cortitas: don't termina en t («dount»), up termina en p («ap») y understand termina en d. Sin su t final, don't deja de entenderse.",
-    "words": [{"en": "don't", "say": "dount"}, {"en": "up", "say": "ap"}, {"en": "understand", "say": "an-der-STAND"}]
+    "text_es": "En inglés las letras del final se dicen, cortitas y claras.",
+    "words": [{"en": "don't", "say": "dount", "mark": "don'<t>", "mark_say": "doun<t>"}, {"en": "up", "say": "ap", "mark": "u<p>", "mark_say": "a<p>"}, {"en": "understand", "say": "an-der-STAND", "mark": "understan<d>", "mark_say": "an-der-STAN<D>"}],
+    "why_es": "En español casi ninguna palabra termina en t, p o d, y por eso tendemos a no decirlas. En inglés se dicen, cortitas: don't termina en t («dount»), up termina en p («ap») y understand termina en d. Sin su t final, don't deja de entenderse."
   },
   "hunt": [
     {"en": "morning", "es": "mañana", "say": "MOR-ning"},

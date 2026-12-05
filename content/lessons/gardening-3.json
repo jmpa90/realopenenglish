@@ -54,14 +54,19 @@
   "tip": {
     "id": "can",
     "title_es": "Can y can't van sin to",
-    "text_es": "«Puedo cultivar» es «I can grow» y «No puedo cultivar» es «I can't grow». Después de can o can't la acción va directa: nunca «I can to grow». Con want es distinto y sí lleva to: «I want to plant».",
-    "phrases": ["p2", "p3"]
+    "scene_es": "Cuentas qué puedes cultivar en tu casa.",
+    "phrases": ["p2", "p3"],
+    "focus": ["can", "can't"],
+    "show": {"kind": "missing", "options": ["can", "can to"]},
+    "text_es": "Después de «can» la acción va directo, sin «to».",
+    "why_es": "«Puedo cultivar» es «I can grow» y «No puedo cultivar» es «I can't grow». Después de can o can't la acción va directa: nunca «I can to grow». Con want es distinto y sí lleva to: «I want to plant»."
   },
   "sound": {
     "id": "w",
     "title_es": "La w de want y What",
-    "text_es": "La w en inglés es una u rápida, pegada a la vocal que sigue. Want se dice «uant» y What se dice «uat», de un solo golpe. No es una v ni una «gu».",
-    "words": [{"en": "want", "say": "uant"}, {"en": "What", "say": "uat"}]
+    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
+    "words": [{"en": "want", "say": "uant", "mark": "w", "mark_say": "u"}, {"en": "What", "say": "uat", "mark": "Wh", "mark_say": "u"}],
+    "why_es": "La w en inglés es una u rápida, pegada a la vocal que sigue. Want se dice «uant» y What se dice «uat», de un solo golpe. No es una v ni una «gu»."
   },
   "hunt": [
     {"en": "plant", "es": "planta, plantar", "say": "plant"},

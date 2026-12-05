@@ -62,14 +62,19 @@
   "tip": {
     "id": "there-are",
     "title_es": "«Hay» se dice There are",
-    "text_es": "En español «hay» sirve para una cosa o para muchas. En inglés cambia: «There are five people» cuando son varias, y «There's one person» cuando es una sola. Después de «There are» va el número y luego la cosa.",
-    "phrases": ["p2"]
+    "scene_es": "Cuentas cuántas personas hay en tu equipo.",
+    "phrases": ["p2"],
+    "focus": ["There are"],
+    "show": {"kind": "missing", "options": ["There are", "There's"]},
+    "text_es": "«Hay» es «There are» cuando son varios. Para uno solo es «There's».",
+    "why_es": "En español «hay» sirve para una cosa o para muchas. En inglés cambia: «There are five people» cuando son varias, y «There's one person» cuando es una sola. Después de «There are» va el número y luego la cosa."
   },
   "sound": {
     "id": "th-d",
     "title_es": "La th de there y the",
-    "text_es": "La th de there y de the suena parecido a la d de «nada»: suave, con la punta de la lengua tocando apenas los dientes de arriba. There suena «der» y the suena «de». No es una t ni una d fuerte.",
-    "words": [{"en": "there", "say": "der"}, {"en": "the", "say": "de"}]
+    "text_es": "Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes.",
+    "words": [{"en": "there", "say": "der", "mark": "th", "mark_say": "d"}, {"en": "the", "say": "de", "mark": "th", "mark_say": "d"}],
+    "why_es": "La th de there y de the suena parecido a la d de «nada»: suave, con la punta de la lengua tocando apenas los dientes de arriba. There suena «der» y the suena «de». No es una t ni una d fuerte."
   },
   "hunt": [
     {"en": "meeting", "es": "reunión", "say": "MII-ting"},

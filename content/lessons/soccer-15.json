@@ -158,25 +158,19 @@
   "tip": {
     "id": "wh-do",
     "title_es": "Dónde, qué, con quién: primero esa palabra",
-    "text_es": "En español basta con «¿Dónde ves los partidos?». En inglés la palabra de la pregunta va primero y después do you: «Where do you watch the games?». Lo mismo con What y Who: «What do you…?», «Who do you…?».",
-    "phrases": [
-      "p1"
-    ]
+    "scene_es": "Quieres saber dónde ve los partidos la otra persona.",
+    "phrases": ["p1"],
+    "focus": ["Where"],
+    "show": {"kind": "place"},
+    "text_es": "La palabra de la pregunta va primero. Después viene «do you».",
+    "why_es": "En español basta con «¿Dónde ves los partidos?». En inglés la palabra de la pregunta va primero y después do you: «Where do you watch the games?». Lo mismo con What y Who: «What do you…?», «Who do you…?»."
   },
   "sound": {
     "id": "th-d",
     "title_es": "La th de them y the",
-    "text_es": "Esta th se parece a la d suave de «nada»: la punta de la lengua toca apenas los dientes de arriba. Them suena «dem» y the suena «de». No es una t ni una d fuerte.",
-    "words": [
-      {
-        "en": "them",
-        "say": "dem"
-      },
-      {
-        "en": "the",
-        "say": "de"
-      }
-    ]
+    "text_es": "Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes.",
+    "words": [{"en": "them", "say": "dem", "mark": "th", "mark_say": "d"}, {"en": "the", "say": "de", "mark": "th", "mark_say": "d"}],
+    "why_es": "Esta th se parece a la d suave de «nada»: la punta de la lengua toca apenas los dientes de arriba. Them suena «dem» y the suena «de». No es una t ni una d fuerte."
   },
   "hunt": [
     {

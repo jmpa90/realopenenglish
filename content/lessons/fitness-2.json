@@ -60,14 +60,19 @@
   "tip": {
     "id": "its",
     "title_es": "No se puede omitir el it's",
-    "text_es": "En español decimos «Es difícil» y la frase está completa. En inglés la frase no puede partir por «is»: siempre lleva «It» adelante. Por eso se dice «It's hard», «It's fun», «It's relaxing». Ese «It» no se traduce, pero siempre va.",
-    "phrases": ["p3", "p4"]
+    "scene_es": "Cuentas cómo es hacer ejercicio.",
+    "phrases": ["p3", "p4"],
+    "focus": ["It's"],
+    "show": {"kind": "missing", "options": ["It's", "Is"]},
+    "text_es": "En español basta «es». En inglés la frase necesita «It's» adelante.",
+    "why_es": "En español decimos «Es difícil» y la frase está completa. En inglés la frase no puede partir por «is»: siempre lleva «It» adelante. Por eso se dice «It's hard», «It's fun», «It's relaxing». Ese «It» no se traduce, pero siempre va."
   },
   "sound": {
     "id": "h",
     "title_es": "La h sí suena",
-    "text_es": "En español la h es muda. En inglés se dice, como una «j» muy suave, solo con aire: hard es «jard» y home es «joum». No raspes la garganta: es apenas un soplo.",
-    "words": [{"en": "hard", "say": "jard"}, {"en": "home", "say": "joum"}]
+    "text_es": "En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave.",
+    "words": [{"en": "hard", "say": "jard", "mark": "h", "mark_say": "j"}, {"en": "home", "say": "joum", "mark": "h", "mark_say": "j"}],
+    "why_es": "En español la h es muda. En inglés se dice, como una «j» muy suave, solo con aire: hard es «jard» y home es «joum». No raspes la garganta: es apenas un soplo."
   },
   "hunt": [
     {"en": "hard", "es": "difícil", "say": "jard"},

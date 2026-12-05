@@ -63,14 +63,19 @@
   "tip": {
     "id": "subject-i",
     "title_es": "En inglés siempre se dice I",
-    "text_es": "En español decimos «Enseño matemática» y ya se entiende quién. En inglés hay que decir siempre quién hace la acción: «I teach math», «I work at a school». Sin I la frase queda incompleta. I se escribe siempre con mayúscula.",
-    "phrases": ["p2", "p3"]
+    "scene_es": "Cuentas qué enseñas.",
+    "phrases": ["p2", "p3"],
+    "focus": ["I"],
+    "show": {"kind": "missing", "options": ["I", "My"]},
+    "text_es": "«Enseño» ya dice quién. En inglés la acción sola no basta: siempre va «I» adelante.",
+    "why_es": "En español decimos «Enseño matemática» y ya se entiende quién. En inglés hay que decir siempre quién hace la acción: «I teach math», «I work at a school». Sin I la frase queda incompleta. I se escribe siempre con mayúscula."
   },
   "sound": {
     "id": "long-i",
     "title_es": "Teach lleva una i larga",
-    "text_es": "El inglés tiene una i larga y una i corta. La de teach es larga: estira la boca como al sonreír y alarga el sonido, «tiich». La de in es corta y relajada: «in». Compara las dos: teach, in.",
-    "words": [{"en": "teach", "say": "tiich"}, {"en": "in", "say": "in"}]
+    "text_es": "La i larga se estira, con la boca como en una sonrisa. La i corta es rápida.",
+    "words": [{"en": "teach", "say": "tiich", "mark": "ea", "mark_say": "ii"}, {"en": "in", "say": "in", "mark": "i", "mark_say": "i"}],
+    "why_es": "El inglés tiene una i larga y una i corta. La de teach es larga: estira la boca como al sonreír y alarga el sonido, «tiich». La de in es corta y relajada: «in». Compara las dos: teach, in."
   },
   "hunt": [
     {"en": "teacher", "es": "profesor, profesora", "say": "TII-cher"},

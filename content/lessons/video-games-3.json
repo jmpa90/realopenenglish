@@ -37,14 +37,19 @@
   "tip": {
     "id": "questions-do",
     "title_es": "La pregunta empieza con Do you",
-    "text_es": "En español la pregunta se nota por el tono: «¿Juegas videojuegos?». En inglés se pone «Do you» al principio: «Do you play…», «Do you want to play…». Ese «do» no se traduce: solo avisa que viene una pregunta.",
-    "phrases": ["p4", "p5"]
+    "scene_es": "Invitas a alguien a jugar.",
+    "phrases": ["p4", "p5"],
+    "focus": ["Do"],
+    "show": {"kind": "missing", "options": ["Do", "nada"]},
+    "text_es": "En español la pregunta se nota en la voz. En inglés empieza con «Do».",
+    "why_es": "En español la pregunta se nota por el tono: «¿Juegas videojuegos?». En inglés se pone «Do you» al principio: «Do you play…», «Do you want to play…». Ese «do» no se traduce: solo avisa que viene una pregunta."
   },
   "sound": {
     "id": "w",
     "title_es": "La w es una «u» rápida",
-    "text_es": "La w en inglés suena como una «u» corta que se une a la vocal que sigue. Want es «uant», win es «uin» y with es «uiz». No es una «b» ni una «gu».",
-    "words": [{"en": "want", "say": "uant"}, {"en": "win", "say": "uin"}, {"en": "with", "say": "uiz"}]
+    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
+    "words": [{"en": "want", "say": "uant", "mark": "w", "mark_say": "u"}, {"en": "win", "say": "uin", "mark": "w", "mark_say": "u"}, {"en": "with", "say": "uiz", "mark": "w", "mark_say": "u"}],
+    "why_es": "La w en inglés suena como una «u» corta que se une a la vocal que sigue. Want es «uant», win es «uin» y with es «uiz». No es una «b» ni una «gu»."
   },
   "hunt": [
     {"en": "you win", "es": "ganaste", "say": "iu uin"},

@@ -59,14 +59,19 @@
   "tip": {
     "id": "a-with-jobs",
     "title_es": "La profesión lleva una «a» adelante",
-    "text_es": "En español decimos «Soy enfermera», sin nada antes. En inglés, la profesión lleva «a» adelante: «I'm a nurse», «I'm a doctor». Sin esa «a» la frase suena incompleta.",
-    "phrases": ["p1"]
+    "scene_es": "Alguien te pregunta a qué te dedicas.",
+    "phrases": ["p1"],
+    "focus": ["a", "an"],
+    "show": {"kind": "missing", "options": ["a", "an"]},
+    "text_es": "En inglés tu ocupación lleva «a» adelante. Antes de un sonido de vocal es «an».",
+    "why_es": "En español decimos «Soy enfermera», sin nada antes. En inglés, la profesión lleva «a» adelante: «I'm a nurse», «I'm a doctor». Sin esa «a» la frase suena incompleta."
   },
   "sound": {
     "id": "sh",
     "title_es": "El sonido de pedir silencio",
-    "text_es": "Patients no se lee como en español. La «ti» del medio suena como cuando pides silencio: «shhh». Por eso se dice «PEI-shents». Es el mismo sonido con que empieza shifts, que significa turnos.",
-    "words": [{"en": "patients", "say": "PEI-shents"}, {"en": "shifts", "say": "shifts"}]
+    "text_es": "Es el sonido de pedir silencio: «shhh». No es la «ch» de «chao».",
+    "words": [{"en": "patients", "say": "PEI-shents", "mark": "ti", "mark_say": "sh"}, {"en": "shifts", "say": "shifts", "mark": "sh", "mark_say": "sh"}],
+    "why_es": "Patients no se lee como en español. La «ti» del medio suena como cuando pides silencio: «shhh». Por eso se dice «PEI-shents». Es el mismo sonido con que empieza shifts, que significa turnos."
   },
   "hunt": [
     {"en": "patient", "es": "paciente", "say": "PEI-shent"},

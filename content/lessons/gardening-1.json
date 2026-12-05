@@ -61,14 +61,19 @@
   "tip": {
     "id": "adjective-first",
     "title_es": "Primero favorite, después season",
-    "text_es": "En español decimos «estación favorita». En inglés el orden es al revés: primero cómo es y después la cosa. Por eso se dice «favorite season», y también «small garden» para «jardín pequeño».",
-    "phrases": ["p5"]
+    "scene_es": "Hablas de tu estación del año. En español dices «estación favorita».",
+    "phrases": ["p5"],
+    "focus": ["favorite"],
+    "show": {"kind": "place"},
+    "text_es": "En inglés primero va cómo es y después la cosa: «favorite season».",
+    "why_es": "En español decimos «estación favorita». En inglés el orden es al revés: primero cómo es y después la cosa. Por eso se dice «favorite season», y también «small garden» para «jardín pequeño»."
   },
   "sound": {
     "id": "r",
     "title_es": "La r de grow no vibra",
-    "text_es": "La r inglesa no golpea ni vibra como la nuestra. La lengua se echa un poco atrás y no toca nada. Prueba con grow: «grou», con la r suave y redonda.",
-    "words": [{"en": "grow", "say": "grou"}]
+    "text_es": "La r del inglés no vibra. La lengua se va hacia atrás y no toca nada.",
+    "words": [{"en": "grow", "say": "grou", "mark": "r", "mark_say": "r"}],
+    "why_es": "La r inglesa no golpea ni vibra como la nuestra. La lengua se echa un poco atrás y no toca nada. Prueba con grow: «grou», con la r suave y redonda."
   },
   "hunt": [
     {"en": "plants", "es": "plantas", "say": "plants"},

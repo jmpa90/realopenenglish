@@ -37,14 +37,19 @@
   "tip": {
     "id": "can",
     "title_es": "I can va pegado a la acción",
-    "text_es": "Después de «I can» y de «I can't» viene la acción directamente, sin «to»: «I can show you», «I can talk». Can no cambia nunca: es igual para «puedo», «puedes» y «podemos».",
-    "phrases": ["p1", "p2"]
+    "scene_es": "Cuentas de qué puedes hablar.",
+    "phrases": ["p1", "p2"],
+    "focus": ["can", "can't"],
+    "show": {"kind": "missing", "options": ["can", "can to"]},
+    "text_es": "Después de «can» la acción va directo, sin «to».",
+    "why_es": "Después de «I can» y de «I can't» viene la acción directamente, sin «to»: «I can show you», «I can talk». Can no cambia nunca: es igual para «puedo», «puedes» y «podemos»."
   },
   "sound": {
     "id": "sh",
     "title_es": "La sh de show",
-    "text_es": "La sh es el sonido que hacemos para pedir silencio: «shhh». No es la «ch» de «chao»: el aire sale suave y largo. Show empieza con ese sonido: «shou».",
-    "words": [{"en": "show", "say": "shou"}]
+    "text_es": "Es el sonido de pedir silencio: «shhh». No es la «ch» de «chao».",
+    "words": [{"en": "show", "say": "shou", "mark": "sh", "mark_say": "sh"}],
+    "why_es": "La sh es el sonido que hacemos para pedir silencio: «shhh». No es la «ch» de «chao»: el aire sale suave y largo. Show empieza con ese sonido: «shou»."
   },
   "hunt": [
     {"en": "I can", "es": "puedo", "say": "ai kan"},

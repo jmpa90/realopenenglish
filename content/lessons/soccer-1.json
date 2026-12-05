@@ -53,14 +53,19 @@
   "tip": {
     "id": "subject-i",
     "title_es": "En inglés siempre se dice I",
-    "text_es": "En español decimos «Veo los partidos» y se entiende que soy yo. En inglés la frase tiene que decir quién: «I watch the games». Sin el I queda incompleta. Y ese I se escribe siempre con mayúscula, aunque vaya en medio de la frase.",
-    "phrases": ["p4", "p5"]
+    "scene_es": "Cuentas cuándo ves los partidos.",
+    "phrases": ["p4", "p5"],
+    "focus": ["I"],
+    "show": {"kind": "missing", "options": ["I", "My"]},
+    "text_es": "«Veo» ya dice quién. En inglés la acción sola no basta: siempre va «I» adelante.",
+    "why_es": "En español decimos «Veo los partidos» y se entiende que soy yo. En inglés la frase tiene que decir quién: «I watch the games». Sin el I queda incompleta. Y ese I se escribe siempre con mayúscula, aunque vaya en medio de la frase."
   },
   "sound": {
     "id": "o-a",
     "title_es": "Soccer suena con a",
-    "text_es": "La o de soccer no suena como la o del español. En el inglés de Estados Unidos esa o corta se abre y suena casi como una a: «SA-ker». Escúchala lento y repite: soccer.",
-    "words": [{"en": "soccer", "say": "SA-ker"}]
+    "text_es": "Esta o se dice con la boca bien abierta. Suena casi como una «a».",
+    "words": [{"en": "soccer", "say": "SA-ker", "mark": "o", "mark_say": "A"}],
+    "why_es": "La o de soccer no suena como la o del español. En el inglés de Estados Unidos esa o corta se abre y suena casi como una a: «SA-ker». Escúchala lento y repite: soccer."
   },
   "hunt": [
     {"en": "game", "es": "partido", "say": "gueim"},

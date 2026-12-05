@@ -61,14 +61,19 @@
   "tip": {
     "id": "a-with-jobs",
     "title_es": "La profesión lleva una «a» adelante",
-    "text_es": "En español decimos «Soy analista», sin nada antes. En inglés, la profesión u ocupación lleva «a» adelante: «I'm a data analyst», «I'm a student». Sin esa «a» la frase suena incompleta. Si lo que sigue empieza con sonido de vocal, se usa «an»: «an ML engineer».",
-    "phrases": ["p2"]
+    "scene_es": "Alguien te pregunta a qué te dedicas.",
+    "phrases": ["p2"],
+    "focus": ["a", "an"],
+    "show": {"kind": "missing", "options": ["a", "an"]},
+    "text_es": "En inglés tu ocupación lleva «a» adelante. Antes de un sonido de vocal es «an».",
+    "why_es": "En español decimos «Soy analista», sin nada antes. En inglés, la profesión u ocupación lleva «a» adelante: «I'm a data analyst», «I'm a student». Sin esa «a» la frase suena incompleta. Si lo que sigue empieza con sonido de vocal, se usa «an»: «an ML engineer»."
   },
   "sound": {
     "id": "er",
     "title_es": "Work no suena «uork»",
-    "text_es": "La «or» de work no suena como se escribe. Suena parecido a «er», con la boca casi cerrada: «uerk». Escúchala lento y repite: I work.",
-    "words": [{"en": "work", "say": "uerk"}]
+    "text_es": "Estas letras suenan parecido a «er», con la boca casi cerrada.",
+    "words": [{"en": "work", "say": "uerk", "mark": "or", "mark_say": "er"}],
+    "why_es": "La «or» de work no suena como se escribe. Suena parecido a «er», con la boca casi cerrada: «uerk». Escúchala lento y repite: I work."
   },
   "hunt": [
     {"en": "data", "es": "datos", "say": "DEI-ta"},

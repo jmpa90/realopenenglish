@@ -164,25 +164,19 @@
   "tip": {
     "id": "them",
     "title_es": "Them va después de la acción",
-    "text_es": "En español decimos «los veo»: primero los, después la acción. En inglés es al revés: «I see them». Them sirve para los y para las, para personas y para cosas.",
-    "phrases": [
-      "p2"
-    ]
+    "scene_es": "Cuentas cuándo ves a tu familia.",
+    "phrases": ["p2"],
+    "focus": ["them"],
+    "show": {"kind": "place"},
+    "text_es": "En español «los» va antes de la acción. En inglés «them» va después.",
+    "why_es": "En español decimos «los veo»: primero los, después la acción. En inglés es al revés: «I see them». Them sirve para los y para las, para personas y para cosas."
   },
   "sound": {
     "id": "th-d",
     "title_es": "La th de them y They're",
-    "text_es": "Esta th se parece a la d suave de «nada»: la punta de la lengua toca apenas los dientes de arriba. Them suena «dem» y They're suena «der». No es una t ni una d fuerte.",
-    "words": [
-      {
-        "en": "them",
-        "say": "dem"
-      },
-      {
-        "en": "They're",
-        "say": "der"
-      }
-    ]
+    "text_es": "Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes.",
+    "words": [{"en": "them", "say": "dem", "mark": "th", "mark_say": "d"}, {"en": "They're", "say": "der", "mark": "Th", "mark_say": "d"}],
+    "why_es": "Esta th se parece a la d suave de «nada»: la punta de la lengua toca apenas los dientes de arriba. Them suena «dem» y They're suena «der». No es una t ni una d fuerte."
   },
   "hunt": [
     {

@@ -45,14 +45,19 @@
   "tip": {
     "id": "want-to",
     "title_es": "Después de I want va to",
-    "text_es": "«Quiero aprender» se dice «I want to learn»: entre want y la acción siempre va «to». Lo mismo en «I want to work». En cambio, después de «I can» la acción va directa, sin «to»: «I can fix it».",
-    "phrases": ["p1", "p3"]
+    "scene_es": "Cuentas qué quieres aprender.",
+    "phrases": ["p1", "p3"],
+    "focus": ["to"],
+    "show": {"kind": "missing", "options": ["to", "nada"]},
+    "text_es": "En español las dos acciones van pegadas. En inglés, entre «want» y la acción va «to».",
+    "why_es": "«Quiero aprender» se dice «I want to learn»: entre want y la acción siempre va «to». Lo mismo en «I want to work». En cambio, después de «I can» la acción va directa, sin «to»: «I can fix it»."
   },
   "sound": {
     "id": "er",
     "title_es": "Learn y work suenan con «er»",
-    "text_es": "La «ear» de learn y la «or» de work suenan igual: parecido a «er», con la boca casi cerrada. Learn se dice «lern» y work se dice «uerk». No es «lirn» ni «uork».",
-    "words": [{"en": "learn", "say": "lern"}, {"en": "work", "say": "uerk"}]
+    "text_es": "Estas letras suenan parecido a «er», con la boca casi cerrada.",
+    "words": [{"en": "learn", "say": "lern", "mark": "ear", "mark_say": "er"}, {"en": "work", "say": "uerk", "mark": "or", "mark_say": "er"}],
+    "why_es": "La «ear» de learn y la «or» de work suenan igual: parecido a «er», con la boca casi cerrada. Learn se dice «lern» y work se dice «uerk». No es «lirn» ni «uork»."
   },
   "hunt": [
     {"en": "learn", "es": "aprender", "say": "lern"},

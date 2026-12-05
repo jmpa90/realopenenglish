@@ -48,14 +48,19 @@
   "tip": {
     "id": "because",
     "title_es": "Because: después va la razón completa",
-    "text_es": "Because es «porque» y se usa igual: une lo que dices con tu razón. Pero la razón tiene que ser una frase completa, con su it's: «because it's…». En español decimos «porque es útil», sin nada antes de «es». En inglés, «because is useful» queda incompleto: falta it's.",
-    "phrases": ["p1"]
+    "scene_es": "Te preguntan por qué quieres aprender inglés.",
+    "phrases": ["p1"],
+    "focus": ["it's"],
+    "show": {"kind": "missing", "options": ["it's", "is"]},
+    "text_es": "Después de «because» va una frase completa: «it's», no solo «is».",
+    "why_es": "Because es «porque» y se usa igual: une lo que dices con tu razón. Pero la razón tiene que ser una frase completa, con su it's: «because it's…». En español decimos «porque es útil», sin nada antes de «es». En inglés, «because is useful» queda incompleto: falta it's."
   },
   "sound": {
     "id": "v",
     "title_es": "La v se dice con los dientes",
-    "text_es": "En español la v y la b suenan igual. En inglés no: para la v, los dientes de arriba tocan el labio de abajo y sale un zumbido suave. Very no es «beri»: es «VE-ri». Pruébalo lento: very.",
-    "words": [{"en": "very", "say": "VE-ri"}]
+    "text_es": "La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b».",
+    "words": [{"en": "very", "say": "VE-ri", "mark": "v", "mark_say": "V"}],
+    "why_es": "En español la v y la b suenan igual. En inglés no: para la v, los dientes de arriba tocan el labio de abajo y sale un zumbido suave. Very no es «beri»: es «VE-ri». Pruébalo lento: very."
   },
   "hunt": [
     {"en": "because", "es": "porque", "say": "bi-KOS"},
