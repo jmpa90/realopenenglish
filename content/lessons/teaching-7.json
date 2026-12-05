@@ -46,7 +46,7 @@
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "I have {nst}.", "es": "Yo {nst}.", "say": "ai jav {nst}"},
+    {"id": "p1", "en": "I have {nst}.", "es": "{nst}.", "say": "ai jav {nst}"},
     {"id": "p2", "en": "My first class is at {start}.", "es": "Mi primera clase es a {start}.", "say": "mai ferst klas is at {start}"},
     {"id": "p3", "en": "There's {near} near my house.", "es": "Hay {near} cerca de mi casa.", "say": "ders {near} nir mai jaus"},
     {"id": "p4", "en": "I have classes {ndays} a week.", "es": "Tengo clases {ndays} a la semana.", "say": "ai jav KLA-sis {ndays} a uiik"},

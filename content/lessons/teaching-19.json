@@ -34,7 +34,7 @@
       {"en": "go out", "es": "salgo", "say": "gou aut"},
       {"en": "cook", "es": "cocino", "say": "kuk"},
       {"en": "read", "es": "leo", "say": "riid"},
-      {"en": "go to church", "es": "voy a misa", "say": "gou tu cherch"}
+      {"en": "go to church", "es": "voy a la iglesia", "say": "gou tu cherch"}
     ]}
   ],
   "phrases": [
@@ -49,7 +49,8 @@
     {"en": "busy", "es": "con mucho que hacer, ocupado", "say": "BI-si"},
     {"en": "How much", "es": "cuánto (precio)", "say": "jau mach"},
     {"en": "the book", "es": "el libro", "say": "de buk"},
-    {"en": "On Sundays", "es": "los domingos", "say": "on SAN-deis"}
+    {"en": "On Sundays", "es": "los domingos", "say": "on SAN-deis"},
+    {"en": "In", "es": "en (con el mes)", "say": "in"}
   ],
   "tip": {
     "id": "months-in",

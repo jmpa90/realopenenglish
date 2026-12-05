@@ -26,7 +26,7 @@
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "Excuse me, do you have {item}?", "es": "Disculpa, ¿tienes {item}?", "say": "ik-SKIUS mi du iu jav {item}", "reply": {"en": "Yes, they're over there.", "es": "Sí, están por allá.", "say": "ies der OU-ver der"}},
+    {"id": "p1", "en": "Excuse me, do you have {item}?", "es": "Disculpa, ¿tienes {item}?", "say": "ik-SKIUS mi du iu jav {item}", "reply": {"en": "Yes, over there.", "es": "Sí, por allá.", "say": "ies OU-ver der"}},
     {"id": "p2", "en": "I'd like {qty}, please.", "es": "Quería {qty}, por favor.", "say": "aid laik {qty} pliis"},
     {"id": "p3", "en": "I need a small bag, please.", "es": "Necesito una bolsa chica, por favor.", "say": "ai niid a smol bag pliis"},
     {"id": "p4", "en": "How much is it?", "es": "¿Cuánto cuesta?", "say": "jau mach is it", "reply": {"en": "It's five thousand pesos.", "es": "Son cinco mil pesos.", "say": "its faiv ZAU-sand PEI-sous"}},
@@ -52,7 +52,7 @@
     "title_es": "Dos personas en una librería",
     "lines": [
       {"who": "a", "en": "Excuse me. Do you have notebooks?", "es": "Disculpa. ¿Tienes cuadernos?", "say": "ik-SKIUS mi du iu jav NOUT-buks"},
-      {"who": "b", "en": "Yes, I do. How many?", "es": "Sí. ¿Cuántos?", "say": "ies ai du jau ME-ni"},
+      {"who": "b", "en": "Yes, we do. How many?", "es": "Sí. ¿Cuántos?", "say": "ies ui du jau ME-ni"},
       {"who": "a", "en": "I'd like ten, please.", "es": "Quería diez, por favor.", "say": "aid laik ten pliis"},
       {"who": "b", "en": "Here you are.", "es": "Aquí tienes.", "say": "jir iu ar"},
       {"who": "a", "en": "Thank you very much.", "es": "Muchas gracias.", "say": "zank iu VE-ri mach"}

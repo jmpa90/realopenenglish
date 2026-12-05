@@ -39,7 +39,7 @@
     {"id": "p2", "en": "{he} taught me {taughtme}.", "es": "Me enseñó {taughtme}.", "say": "{he} tot mi {taughtme}"},
     {"id": "p3", "en": "We met {metago} ago.", "es": "Nos conocimos hace {metago}.", "say": "ui met {metago} a-GOU"},
     {"id": "p4", "en": "Did you have a good class?", "es": "¿Te fue bien en la clase?", "say": "did iu jav a gud klas", "reply": {"en": "Yes, it was fun.", "es": "Sí, estuvo entretenida.", "say": "ies it uas fan"}},
-    {"id": "p5", "en": "After that, I said thank you.", "es": "Después de eso le di las gracias.", "say": "AF-ter dat ai sed zank iu"}
+    {"id": "p5", "en": "I said thank you to {mate}.", "es": "Le di las gracias a {mate}.", "say": "ai sed zank iu tu {mate}"}
   ],
   "words": [
     {"en": "gave", "es": "dio, di", "say": "gueiv", "note_es": "Es el pasado de give."},

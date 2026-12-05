@@ -70,7 +70,7 @@
     {"type": "choose_meaning", "phrase": "p3"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "Are you ready?", "es": "¿Estamos listos?", "say": "ar iu RE-di", "answer": "p1", "keywords": ["start"]},
+    {"id": "q1", "en": "Are we ready?", "es": "¿Estamos listos?", "say": "ar ui RE-di", "answer": "p1", "keywords": ["start"]},
     {"id": "q2", "en": "Can you help me?", "es": "¿Me puedes ayudar?", "say": "kan iu jelp mi", "answer": "p2", "keywords": ["i'll"]},
     {"id": "q3", "en": "Is a big class better?", "es": "¿Es mejor un curso grande?", "say": "is a big klas BE-ter", "answer": "p4", "keywords": ["better"]}
   ],

@@ -24,7 +24,9 @@
       {"en": "read in English", "es": "leer en inglés", "say": "riid in IN-glish"},
       {"en": "teach abroad", "es": "enseñar en el extranjero", "say": "tiich a-BROD"},
       {"en": "help my students", "es": "ayudar a mis alumnos", "say": "jelp mai STU-dents"},
-      {"en": "learn more", "es": "aprender más", "say": "lern mor"}
+      {"en": "learn more", "es": "aprender más", "say": "lern mor"},
+      {"en": "travel", "es": "viajar", "say": "TRA-vel"},
+      {"en": "find a job", "es": "encontrar trabajo", "say": "faind a yab"}
     ]},
     {"id": "tom", "type": "choice", "ask_es": "¿Qué vas a hacer mañana?", "options": [
       {"en": "teach", "es": "hacer clases", "say": "tiich"},
