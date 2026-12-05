@@ -191,6 +191,56 @@ class Replay(unittest.TestCase):
         self.assertIn("keep at least 8 others: yoga.", users[2])
 
 
+    # Two interests a learner of 68 types, which only the generator can cover (the owner, 5 Dec 2026).
+    def published_text(self, topic):
+        """Every text of the three published lessons (their strings, not their JSON)."""
+        def strings(v):
+            if isinstance(v, dict):
+                return [x for k, y in v.items() if k not in ("say", "id") for x in strings(y)]
+            if isinstance(v, list):
+                return [x for y in v for x in strings(y)]
+            return [v] if isinstance(v, str) else []
+        return " ".join(x for n in (1, 2, 3) for x in strings(self.bucket.files[f"content/generated/{topic}/{topic}-{n}.json"][0]))
+
+    def test_war_history_is_history_told_without_violence(self):
+        # «historia de la guerra» matches the interest row `history` (keywords "historia", "segunda guerra"): the topic
+        # written for it takes over the row.
+        job, users = self.run_case("history")
+        self.assertIn("History is an interest, wars included", self.client.requests[0]["system"][0]["text"])
+        self.assertIn("The row's keywords are this topic's own: historia, segunda guerra.", users[1])
+        self.assertIn("History is told without violence", self.client.requests[1]["system"][0]["text"])
+        self.assertIn("10. History, war, mysteries, conspiracy theories", users[4] + self.system)
+        lessons = [self.bucket.files[f"content/generated/gen-history/gen-history-{n}.json"][0] for n in (1, 2, 3)]
+        self.assertEqual(checks.violent_words(lessons, "gen-history"), [])
+        self.assertIn("war history", self.published_text("gen-history"))
+        self.assertIn("historia de la guerra", self.bucket.files["content/generated/catalogue.json"][0]["topics"][0]["keywords"])
+
+    def test_conspiracies_are_mysteries_told_as_stories(self):
+        job, users = self.run_case("conspiracies")
+        self.assertIn("«conspiraciones»", users[0])
+        self.assertEqual(job["dropped"], ["misterios"])                 # the true-crime interest has it
+        text = self.published_text("gen-conspiracy-theories").lower()
+        for claim in ("true", "lie", "secret", "hidden", "government", "they say"):
+            self.assertNotIn(f" {claim} ", f" {re.sub(r'[^a-z ]', ' ', text)} ", claim)
+        self.assertIn("i love mystery stories.", text)
+
+    def test_guerra_alone_is_screened_as_war_history(self):
+        claude = types.SimpleNamespace(calls=[])
+
+        def call(**kw):
+            claude.calls.append(kw)
+            return llm.Result({"ok": True, "reason": "", "slug": "war-history", "name_es": "Historia de las guerras",
+                               "kind": "hobby"}, 0.01)
+        claude.call = call
+        store, queue = Store(), Queue()
+        w = worker.Worker(store, Bucket(), queue, Notifier(), Params({"anthropic-api-key": "k"}), claude=claude)
+        store.put({"pk": "req#guerra", "state": "queued", "label": "guerra", "created": 1, "updated": 1})
+        w.handle({"key": "guerra"})
+        self.assertIn('slug "war-history"', claude.calls[0]["system"])
+        self.assertIn("«guerra»", claude.calls[0]["user"])
+        self.assertEqual((store.items["gen#gen-war-history"]["state"], queue.sent), ("running", [({"job": "gen-war-history"}, 0)]))
+
+
 class Stale(unittest.TestCase):
     def test_every_case_has_its_expectations(self):
         for case in sorted(p for p in CASES.iterdir() if p.is_dir()):

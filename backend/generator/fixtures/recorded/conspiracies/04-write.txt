@@ -1,0 +1,290 @@
+```json
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-conspiracy-theories-3",
+   "topic": "gen-conspiracy-theories",
+   "lesson": 3,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "Hablemos de misterios",
+   "goal_es": "Vas a poder decir en inglés qué quieres ver y aprender, que puedes hablar de misterios y hacerle dos preguntas a otra persona.",
+   "slots": [
+    {
+     "id": "see",
+     "type": "choice",
+     "ask_es": "¿Qué te gustaría ver?",
+     "options": [
+      {
+       "en": "a documentary",
+       "es": "un documental",
+       "say": "a da-kiu-MEN-ta-ri"
+      },
+      {
+       "en": "old photos",
+       "es": "fotos antiguas",
+       "say": "ould FOU-tous"
+      },
+      {
+       "en": "old castles",
+       "es": "castillos antiguos",
+       "say": "ould KA-sols"
+      },
+      {
+       "en": "strange places",
+       "es": "lugares extraños",
+       "say": "streinch PLEI-sis"
+      },
+      {
+       "en": "the night sky",
+       "es": "el cielo de noche",
+       "say": "de nait skai"
+      }
+     ]
+    },
+    {
+     "id": "learn",
+     "type": "choice",
+     "ask_es": "¿Sobre qué quieres aprender?",
+     "options": [
+      {
+       "en": "old legends",
+       "es": "leyendas antiguas",
+       "say": "ould LE-yends"
+      },
+      {
+       "en": "famous mysteries",
+       "es": "misterios famosos",
+       "say": "FEI-mas MIS-te-ris"
+      },
+      {
+       "en": "space",
+       "es": "el espacio",
+       "say": "speis"
+      },
+      {
+       "en": "ancient Egypt",
+       "es": "el antiguo Egipto",
+       "say": "EIN-shent II-yipt"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "I want to see {see}.",
+     "es": "Quiero ver {see}.",
+     "say": "ai uant tu sii {see}"
+    },
+    {
+     "id": "p2",
+     "en": "I want to learn about {learn}.",
+     "es": "Quiero aprender sobre {learn}.",
+     "say": "ai uant tu lern a-BAUT {learn}"
+    },
+    {
+     "id": "p3",
+     "en": "I can talk about mysteries.",
+     "es": "Puedo hablar de misterios.",
+     "say": "ai kan tok a-BAUT MIS-te-ris"
+    },
+    {
+     "id": "p4",
+     "en": "Do you like mystery stories?",
+     "es": "¿Te gustan las historias de misterio?",
+     "say": "du iu laik MIS-te-ri STO-ris"
+    },
+    {
+     "id": "p5",
+     "en": "What's your favorite story?",
+     "es": "¿Cuál es tu historia favorita?",
+     "say": "uats ior FEI-vrit STO-ri"
+    }
+   ],
+   "words": [
+    {
+     "en": "I want to",
+     "es": "quiero (hacer algo)",
+     "say": "ai uant tu"
+    },
+    {
+     "en": "see",
+     "es": "ver",
+     "say": "sii"
+    },
+    {
+     "en": "learn",
+     "es": "aprender",
+     "say": "lern"
+    },
+    {
+     "en": "I can",
+     "es": "puedo, sé (hacer algo)",
+     "say": "ai kan"
+    },
+    {
+     "en": "talk",
+     "es": "hablar",
+     "say": "tok"
+    },
+    {
+     "en": "do you",
+     "es": "¿tú…? (para preguntar)",
+     "say": "du iu",
+     "note_es": "Do no se traduce: avisa que viene una pregunta."
+    },
+    {
+     "en": "what's your",
+     "es": "¿cuál es tu…?",
+     "say": "uats ior"
+    },
+    {
+     "en": "favorite",
+     "es": "favorito, favorita",
+     "say": "FEI-vrit"
+    }
+   ],
+   "tip": {
+    "id": "want-to",
+    "title_es": "I want to + la acción",
+    "scene_es": "Cuentas qué quieres ver.",
+    "phrases": [
+     "p1"
+    ],
+    "focus": [
+     "to"
+    ],
+    "show": {
+     "kind": "missing",
+     "options": [
+      "to",
+      "nada"
+     ]
+    },
+    "text_es": "En español las dos acciones van pegadas. En inglés, entre «want» y la acción va «to».",
+    "why_es": "«Quiero ver» se dice «I want to see». Entre want y la acción siempre va to: en español no existe esa palabra, pero en inglés no se puede saltar."
+   },
+   "hunt": [
+    {
+     "en": "learn",
+     "es": "aprender",
+     "say": "lern"
+    },
+    {
+     "en": "see",
+     "es": "ver",
+     "say": "sii"
+    },
+    {
+     "en": "stay tuned",
+     "es": "no te vayas",
+     "say": "stei tund",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p3",
+     "gap": "can",
+     "options": [
+      "can",
+      "see",
+      "your"
+     ]
+    },
+    {
+     "type": "order_words",
+     "phrase": "p2"
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p4"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p5"
+    },
+    {
+     "type": "choose_meaning",
+     "phrase": "p2"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "What do you want to see?",
+     "es": "¿Qué quieres ver?",
+     "say": "uat du iu uant tu sii",
+     "answer": "p1",
+     "keywords": [
+      "see"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "What do you want to learn about?",
+     "es": "¿Sobre qué quieres aprender?",
+     "say": "uat du iu uant tu lern a-BAUT",
+     "answer": "p2",
+     "keywords": [
+      "learn"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "Can you talk about mysteries?",
+     "es": "¿Puedes hablar de misterios?",
+     "say": "kan iu tok a-BAUT MIS-te-ris",
+     "answer": "p3",
+     "keywords": [
+      "can",
+      "talk"
+     ]
+    }
+   ],
+   "review": [
+    {
+     "lesson": "gen-conspiracy-theories-1",
+     "phrase": "p1"
+    },
+    {
+     "lesson": "gen-conspiracy-theories-2",
+     "phrase": "p1"
+    }
+   ]
+  }
+ ],
+ "lexicon": [
+  {
+   "word": "castles",
+   "say": "KA-sols"
+  },
+  {
+   "word": "sky",
+   "say": "skai"
+  },
+  {
+   "word": "ancient",
+   "say": "EIN-shent"
+  },
+  {
+   "word": "egypt",
+   "say": "II-yipt"
+  },
+  {
+   "word": "tuned",
+   "say": "tund"
+  }
+ ]
+}
+```

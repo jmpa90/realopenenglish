@@ -1,0 +1,287 @@
+```json
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-history-3",
+   "topic": "gen-history",
+   "lesson": 3,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "Hablemos de historia",
+   "goal_es": "Vas a poder decir en inglés qué quieres aprender y ver de la historia, que puedes hablar de ella y hacerle dos preguntas a otra persona.",
+   "slots": [
+    {
+     "id": "era",
+     "type": "choice",
+     "ask_es": "¿Qué historia te gusta más?",
+     "options": [
+      {
+       "en": "ancient Rome",
+       "es": "la antigua Roma",
+       "say": "EIN-shent roum"
+      },
+      {
+       "en": "the Middle Ages",
+       "es": "la Edad Media",
+       "say": "de MI-dol EI-yes"
+      },
+      {
+       "en": "the Inca Empire",
+       "es": "el imperio inca",
+       "say": "de IN-ka EM-pair"
+      },
+      {
+       "en": "ancient Egypt",
+       "es": "el antiguo Egipto",
+       "say": "EIN-shent II-yipt"
+      },
+      {
+       "en": "war history",
+       "es": "la historia de las guerras",
+       "say": "uor JIS-to-ri"
+      },
+      {
+       "en": "Chilean history",
+       "es": "la historia de Chile",
+       "say": "chi-LE-an JIS-to-ri"
+      }
+     ]
+    },
+    {
+     "id": "place",
+     "type": "choice",
+     "ask_es": "¿Qué te gustaría ver?",
+     "options": [
+      {
+       "en": "a history museum",
+       "es": "un museo de historia",
+       "say": "a JIS-to-ri miu-SII-am"
+      },
+      {
+       "en": "old castles",
+       "es": "castillos antiguos",
+       "say": "ould KA-sols"
+      },
+      {
+       "en": "the pyramids",
+       "es": "las pirámides",
+       "say": "de PI-ra-mids"
+      },
+      {
+       "en": "Machu Picchu",
+       "es": "Machu Picchu",
+       "say": "MA-chu PIK-chu"
+      },
+      {
+       "en": "old ruins",
+       "es": "ruinas antiguas",
+       "say": "ould RU-ins"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "I want to learn about {era}.",
+     "es": "Quiero aprender sobre {era}.",
+     "say": "ai uant tu lern a-BAUT {era}"
+    },
+    {
+     "id": "p2",
+     "en": "I want to see {place}.",
+     "es": "Quiero ver {place}.",
+     "say": "ai uant tu sii {place}"
+    },
+    {
+     "id": "p3",
+     "en": "I can talk about history.",
+     "es": "Puedo hablar de historia.",
+     "say": "ai kan tok a-BAUT JIS-to-ri"
+    },
+    {
+     "id": "p4",
+     "en": "Do you like history?",
+     "es": "¿Te gusta la historia?",
+     "say": "du iu laik JIS-to-ri"
+    },
+    {
+     "id": "p5",
+     "en": "What's your favorite part?",
+     "es": "¿Qué es lo que más te gusta?",
+     "say": "uats ior FEI-vrit part"
+    }
+   ],
+   "words": [
+    {
+     "en": "I want to",
+     "es": "quiero (hacer algo)",
+     "say": "ai uant tu"
+    },
+    {
+     "en": "learn",
+     "es": "aprender",
+     "say": "lern"
+    },
+    {
+     "en": "see",
+     "es": "ver",
+     "say": "sii"
+    },
+    {
+     "en": "I can",
+     "es": "puedo, sé (hacer algo)",
+     "say": "ai kan"
+    },
+    {
+     "en": "talk",
+     "es": "hablar",
+     "say": "tok"
+    },
+    {
+     "en": "do you",
+     "es": "¿tú…? (para preguntar)",
+     "say": "du iu",
+     "note_es": "Do no se traduce: avisa que viene una pregunta."
+    },
+    {
+     "en": "what's your",
+     "es": "¿cuál es tu…?",
+     "say": "uats ior"
+    }
+   ],
+   "tip": {
+    "id": "want-to",
+    "title_es": "I want to + la acción",
+    "scene_es": "Cuentas qué quieres aprender.",
+    "phrases": [
+     "p1"
+    ],
+    "focus": [
+     "to"
+    ],
+    "show": {
+     "kind": "missing",
+     "options": [
+      "to",
+      "nada"
+     ]
+    },
+    "text_es": "En español las dos acciones van pegadas. En inglés, entre «want» y la acción va «to».",
+    "why_es": "«Quiero aprender» se dice «I want to learn». Entre want y la acción siempre va to: en español no existe esa palabra, pero en inglés no se puede saltar."
+   },
+   "hunt": [
+    {
+     "en": "learn",
+     "es": "aprender",
+     "say": "lern"
+    },
+    {
+     "en": "museum",
+     "es": "museo",
+     "say": "miu-SII-am"
+    },
+    {
+     "en": "did you know",
+     "es": "sabías que",
+     "say": "did iu nou",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p3",
+     "gap": "can",
+     "options": [
+      "can",
+      "see",
+      "your"
+     ]
+    },
+    {
+     "type": "order_words",
+     "phrase": "p2"
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p4"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p5"
+    },
+    {
+     "type": "choose_meaning",
+     "phrase": "p2"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "What do you want to learn about?",
+     "es": "¿Sobre qué quieres aprender?",
+     "say": "uat du iu uant tu lern a-BAUT",
+     "answer": "p1",
+     "keywords": [
+      "learn"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "What do you want to see?",
+     "es": "¿Qué quieres ver?",
+     "say": "uat du iu uant tu sii",
+     "answer": "p2",
+     "keywords": [
+      "see"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "Can you talk about history?",
+     "es": "¿Puedes hablar de historia?",
+     "say": "kan iu tok a-BAUT JIS-to-ri",
+     "answer": "p3",
+     "keywords": [
+      "can",
+      "talk"
+     ]
+    }
+   ],
+   "review": [
+    {
+     "lesson": "gen-history-1",
+     "phrase": "p1"
+    },
+    {
+     "lesson": "gen-history-2",
+     "phrase": "p1"
+    }
+   ]
+  }
+ ],
+ "lexicon": [
+  {
+   "word": "machu",
+   "say": "MA-chu"
+  },
+  {
+   "word": "picchu",
+   "say": "PIK-chu"
+  },
+  {
+   "word": "ruins",
+   "say": "RU-ins"
+  }
+ ]
+}
+```

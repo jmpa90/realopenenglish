@@ -1,0 +1,38 @@
+{
+ "request": {
+  "key": "conspiraciones",
+  "label": "conspiraciones"
+ },
+ "topic": "gen-conspiracy-theories",
+ "expect": {
+  "state": "ready",
+  "efforts": [
+   "low",
+   "high",
+   "high",
+   "high",
+   "medium"
+  ],
+  "repairs": 0,
+  "reviews": 1,
+  "rounds": 1,
+  "max_usd": 1.2,
+  "lexicon": [
+   "ancient",
+   "castles",
+   "clues",
+   "egypt",
+   "endings",
+   "fake",
+   "legends",
+   "mysteries",
+   "mystery",
+   "plot",
+   "sky",
+   "strange",
+   "surprising",
+   "tuned",
+   "twist"
+  ]
+ }
+}

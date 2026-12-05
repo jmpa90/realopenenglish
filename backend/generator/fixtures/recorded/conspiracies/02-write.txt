@@ -1,0 +1,314 @@
+```json
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "topic": {
+  "name_es": "Misterios y conspiraciones",
+  "emoji": "🔍",
+  "kind": "hobby",
+  "search_en": [
+   "unsolved mysteries documentary",
+   "mystery stories",
+   "famous legends explained"
+  ],
+  "keywords": [
+   "conspiraciones",
+   "teorias conspirativas",
+   "teoria de la conspiracion",
+   "misterios sin resolver",
+   "enigmas",
+   "leyendas urbanas",
+   "documentales de misterio",
+   "fenomenos extranos",
+   "casos sin resolver",
+   "ovnis",
+   "extraterrestres",
+   "historias de misterio",
+   "misterios"
+  ]
+ },
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-conspiracy-theories-1",
+   "topic": "gen-conspiracy-theories",
+   "lesson": 1,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "Me encantan los misterios",
+   "goal_es": "Vas a poder decir en inglés que te encantan las historias de misterio, qué te gusta de ellas y qué te gusta ver o escuchar.",
+   "slots": [
+    {
+     "id": "part",
+     "type": "choice",
+     "ask_es": "¿Qué te gusta de los misterios?",
+     "options": [
+      {
+       "en": "the questions",
+       "es": "las preguntas",
+       "say": "de KUES-chons"
+      },
+      {
+       "en": "the clues",
+       "es": "las pistas",
+       "say": "de klus"
+      },
+      {
+       "en": "the old photos",
+       "es": "las fotos antiguas",
+       "say": "de ould FOU-tous"
+      },
+      {
+       "en": "strange stories",
+       "es": "las historias raras",
+       "say": "streinch STO-ris"
+      },
+      {
+       "en": "old legends",
+       "es": "las leyendas antiguas",
+       "say": "ould LE-yends"
+      }
+     ]
+    },
+    {
+     "id": "media",
+     "type": "choice",
+     "ask_es": "¿Qué te gusta ver o escuchar?",
+     "options": [
+      {
+       "en": "documentaries",
+       "es": "los documentales",
+       "say": "da-kiu-MEN-ta-ris"
+      },
+      {
+       "en": "podcasts",
+       "es": "los podcasts",
+       "say": "PAD-kasts"
+      },
+      {
+       "en": "books",
+       "es": "los libros",
+       "say": "buks"
+      },
+      {
+       "en": "videos",
+       "es": "los videos",
+       "say": "VI-di-ous"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "I love mystery stories.",
+     "es": "Me encantan las historias de misterio.",
+     "say": "ai lav MIS-te-ri STO-ris"
+    },
+    {
+     "id": "p2",
+     "en": "I like {part}.",
+     "es": "Me gustan {part}.",
+     "say": "ai laik {part}"
+    },
+    {
+     "id": "p3",
+     "en": "I'm a mystery fan.",
+     "es": "Soy [fanático/a] de los misterios.",
+     "say": "aim a MIS-te-ri fan"
+    },
+    {
+     "id": "p4",
+     "en": "I like {media} about mysteries.",
+     "es": "Me gustan {media} de misterios.",
+     "say": "ai laik {media} a-BAUT MIS-te-ris"
+    },
+    {
+     "id": "p5",
+     "en": "I love a good story.",
+     "es": "Me encanta una buena historia.",
+     "say": "ai lav a gud STO-ri"
+    }
+   ],
+   "words": [
+    {
+     "en": "I love",
+     "es": "me encanta, me encantan",
+     "say": "ai lav"
+    },
+    {
+     "en": "mystery stories",
+     "es": "historias de misterio",
+     "say": "MIS-te-ri STO-ris"
+    },
+    {
+     "en": "I like",
+     "es": "me gusta, me gustan",
+     "say": "ai laik"
+    },
+    {
+     "en": "I'm a",
+     "es": "soy un, soy una",
+     "say": "aim a",
+     "note_es": "I'm es la forma corta de I am."
+    },
+    {
+     "en": "fan",
+     "es": "[fanático/a]",
+     "say": "fan"
+    },
+    {
+     "en": "about",
+     "es": "sobre, de",
+     "say": "a-BAUT"
+    },
+    {
+     "en": "mysteries",
+     "es": "misterios",
+     "say": "MIS-te-ris"
+    },
+    {
+     "en": "good",
+     "es": "bueno, buena",
+     "say": "gud"
+    },
+    {
+     "en": "story",
+     "es": "historia",
+     "say": "STO-ri"
+    }
+   ],
+   "tip": {
+    "id": "adjective-first",
+    "title_es": "Primero mystery, después fan",
+    "scene_es": "Cuentas que te gustan los misterios.",
+    "phrases": [
+     "p3"
+    ],
+    "focus": [
+     "mystery"
+    ],
+    "show": {
+     "kind": "place"
+    },
+    "text_es": "En inglés va al revés: primero lo que te gusta y después la persona: «mystery fan».",
+    "why_es": "En español decimos «[fanático/a] de los misterios». En inglés primero va la cosa que te gusta y después la persona: «mystery fan», como «history fan» o «movie fan»."
+   },
+   "hunt": [
+    {
+     "en": "mystery",
+     "es": "misterio",
+     "say": "MIS-te-ri"
+    },
+    {
+     "en": "story",
+     "es": "historia",
+     "say": "STO-ri"
+    },
+    {
+     "en": "plot twist",
+     "es": "giro inesperado",
+     "say": "plat tuist",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p2"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p3",
+     "gap": "fan",
+     "options": [
+      "fan",
+      "love",
+      "about"
+     ]
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p4"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p5"
+    },
+    {
+     "type": "choose_meaning",
+     "phrase": "p3"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "Do you like mysteries?",
+     "es": "¿Te gustan los misterios?",
+     "say": "du iu laik MIS-te-ris",
+     "answer": "p1",
+     "keywords": [
+      "love",
+      "mystery"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "What do you like?",
+     "es": "¿Qué te gusta?",
+     "say": "uat du iu laik",
+     "answer": "p2",
+     "keywords": [
+      "like"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "Are you a fan?",
+     "es": "¿Eres [fanático/a]?",
+     "say": "ar iu a fan",
+     "answer": "p3",
+     "keywords": [
+      "fan"
+     ]
+    }
+   ]
+  }
+ ],
+ "lexicon": [
+  {
+   "word": "mystery",
+   "say": "MIS-te-ri"
+  },
+  {
+   "word": "mysteries",
+   "say": "MIS-te-ris"
+  },
+  {
+   "word": "clues",
+   "say": "klus"
+  },
+  {
+   "word": "strange",
+   "say": "streinch"
+  },
+  {
+   "word": "legends",
+   "say": "LE-yends"
+  },
+  {
+   "word": "plot",
+   "say": "plat"
+  },
+  {
+   "word": "twist",
+   "say": "tuist"
+  }
+ ]
+}
+```

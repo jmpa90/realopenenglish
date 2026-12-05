@@ -1,0 +1,35 @@
+{
+ "request": {
+  "key": "row:history"
+ },
+ "topic": "gen-history",
+ "expect": {
+  "state": "ready",
+  "efforts": [
+   "low",
+   "high",
+   "high",
+   "high",
+   "medium"
+  ],
+  "repairs": 0,
+  "reviews": 1,
+  "rounds": 1,
+  "max_usd": 1.2,
+  "lexicon": [
+   "ancient",
+   "castles",
+   "clothes",
+   "egypt",
+   "empire",
+   "fact",
+   "inca",
+   "machu",
+   "picchu",
+   "rome",
+   "ruins",
+   "surprising",
+   "war"
+  ]
+ }
+}
