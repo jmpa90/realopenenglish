@@ -1,0 +1,310 @@
+{
+  "format": 2,
+  "id": "health-43",
+  "topic": "health",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que pienso del trabajo",
+  "goal_es": "Vas a poder preguntarle a un paciente dónde le duele, decir qué piensas de tu equipo y de lo que necesitan, y responder «no creo».",
+  "slots": [
+    {
+      "id": "teamis",
+      "type": "choice",
+      "ask_es": "¿Cómo es tu equipo de trabajo?",
+      "options": [
+        {
+          "en": "great",
+          "es": "excelente",
+          "say": "greit"
+        },
+        {
+          "en": "very good",
+          "es": "muy bueno",
+          "say": "VE-ri gud"
+        },
+        {
+          "en": "small",
+          "es": "chico",
+          "say": "smol"
+        },
+        {
+          "en": "big",
+          "es": "grande",
+          "say": "big"
+        },
+        {
+          "en": "new",
+          "es": "nuevo",
+          "say": "nu"
+        }
+      ]
+    },
+    {
+      "id": "needmore",
+      "type": "choice",
+      "ask_es": "¿Qué crees que falta más en tu trabajo?",
+      "options": [
+        {
+          "en": "people",
+          "es": "gente",
+          "say": "PII-pol"
+        },
+        {
+          "en": "time",
+          "es": "tiempo",
+          "say": "taim"
+        },
+        {
+          "en": "beds",
+          "es": "camas",
+          "say": "beds"
+        },
+        {
+          "en": "nurses",
+          "es": "enfermeras y enfermeros",
+          "say": "NER-ses"
+        },
+        {
+          "en": "money",
+          "es": "plata",
+          "say": "MA-ni"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Where is the pain?",
+      "es": "¿Dónde te duele?",
+      "say": "uer is de pein",
+      "reply": {
+        "en": "Here, in my back.",
+        "es": "Aquí, en la espalda.",
+        "say": "jir in mai bak"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I think my team is {teamis}.",
+      "es": "Creo que mi equipo es {teamis}.",
+      "say": "ai zink mai tiim is {teamis}"
+    },
+    {
+      "id": "p3",
+      "en": "I think we need more {needmore}.",
+      "es": "Creo que necesitamos más {needmore}.",
+      "say": "ai zink ui niid mor {needmore}"
+    },
+    {
+      "id": "p4",
+      "en": "What do you think?",
+      "es": "¿Qué piensas tú?",
+      "say": "uat du iu zink",
+      "reply": {
+        "en": "I think it's a good idea.",
+        "es": "Creo que es una buena idea.",
+        "say": "ai zink its a gud ai-DII-a"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I don't think so. It's not an easy job.",
+      "es": "No creo. No es un trabajo fácil.",
+      "say": "ai dount zink sou its nat an II-si yab"
+    }
+  ],
+  "words": [
+    {
+      "en": "pain",
+      "es": "dolor",
+      "say": "pein"
+    },
+    {
+      "en": "team",
+      "es": "equipo",
+      "say": "tiim"
+    },
+    {
+      "en": "more",
+      "es": "más",
+      "say": "mor"
+    },
+    {
+      "en": "not",
+      "es": "no",
+      "say": "nat"
+    },
+    {
+      "en": "easy",
+      "es": "fácil",
+      "say": "II-si"
+    }
+  ],
+  "tip": {
+    "id": "i-think",
+    "title_es": "«Creo que» es I think",
+    "scene_es": "Cuentas qué piensas de tu equipo.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "I think"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "Creo que",
+          "en": "I think"
+        },
+        {
+          "es": "mi equipo",
+          "en": "my team"
+        },
+        {
+          "es": "es {teamis}",
+          "en": "is {teamis}"
+        }
+      ]
+    },
+    "text_es": "«Creo que» es «I think». En inglés no hace falta el «que».",
+    "why_es": "En español decimos «creo que mi equipo es excelente». En inglés basta I think, sin el «que»: «I think my team is great». Para decir que no: «I don't think so», «no creo»."
+  },
+  "listen": {
+    "title_es": "Un paciente y alguien del equipo",
+    "lines": [
+      {
+        "who": "a",
+        "en": "How do you feel today?",
+        "es": "¿Cómo te sientes hoy?",
+        "say": "jau du iu fiil tu-DEI"
+      },
+      {
+        "who": "b",
+        "en": "Better, thank you.",
+        "es": "Mejor, gracias.",
+        "say": "BE-ter zank iu"
+      },
+      {
+        "who": "a",
+        "en": "Where is the pain?",
+        "es": "¿Dónde te duele?",
+        "say": "uer is de pein"
+      },
+      {
+        "who": "b",
+        "en": "Here, in my back.",
+        "es": "Aquí, en la espalda.",
+        "say": "jir in mai bak"
+      }
+    ],
+    "about_es": [
+      "De cómo se siente un paciente",
+      "De unas vacaciones",
+      "De una receta de cocina"
+    ],
+    "gloss": [
+      {
+        "en": "better",
+        "es": "mejor",
+        "say": "BE-ter"
+      },
+      {
+        "en": "back",
+        "es": "espalda",
+        "say": "bak"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "pain",
+      "es": "dolor",
+      "say": "pein"
+    },
+    {
+      "en": "I think",
+      "es": "creo",
+      "say": "ai zink"
+    },
+    {
+      "en": "get well soon",
+      "es": "que te mejores",
+      "say": "guet uel sun",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "need",
+      "options": [
+        "need",
+        "think",
+        "pain"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you think of your team?",
+      "es": "¿Qué piensas de tu equipo?",
+      "say": "uat du iu zink ov ior tiim",
+      "answer": "p2",
+      "keywords": [
+        "think",
+        "team"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you need at work?",
+      "es": "¿Qué necesitan en tu trabajo?",
+      "say": "uat du iu niid at uerk",
+      "answer": "p3",
+      "keywords": [
+        "need"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is your job easy?",
+      "es": "¿Tu trabajo es fácil?",
+      "say": "is ior yab II-si",
+      "answer": "p5",
+      "keywords": [
+        "think"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-41",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "health-41",
+      "phrase": "p2"
+    }
+  ]
+}
