@@ -1,0 +1,90 @@
+{
+  "format": 2,
+  "id": "music-35",
+  "topic": "music",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Pedir una canción",
+  "goal_es": "Vas a poder pedir una canción en una fiesta o un karaoke, decir qué quieres cantar, que quieres cantar después, pedir una más y preguntar qué canción suena.",
+  "slots": [
+    {"id": "request", "type": "choice", "ask_es": "En una fiesta, ¿qué canción pedirías?", "options": [
+      {"en": "a cumbia", "es": "una cumbia", "say": "a KUM-bi-a"},
+      {"en": "a bolero", "es": "un bolero", "say": "a bo-LE-ro"},
+      {"en": "a cueca", "es": "una cueca", "say": "a KUE-ka"},
+      {"en": "a slow song", "es": "una lenta", "say": "a slou song"},
+      {"en": "a love song", "es": "una romántica", "say": "a lav song"},
+      {"en": "something happy", "es": "algo alegre", "say": "SAM-zing JA-pi"},
+      {"en": "some rock", "es": "algo de rock", "say": "sam rak"}
+    ]},
+    {"id": "singsong", "type": "choice", "ask_es": "En un karaoke, ¿qué te gustaría cantar?", "options": [
+      {"en": "this song", "es": "esta canción", "say": "dis song"},
+      {"en": "a bolero", "es": "un bolero", "say": "a bo-LE-ro"},
+      {"en": "an old song", "es": "una canción antigua", "say": "an ould song"},
+      {"en": "a love song", "es": "una romántica", "say": "a lav song"},
+      {"en": "with you", "es": "contigo", "say": "uiz iu"},
+      {"en": "a little", "es": "un poco", "say": "a LI-tol"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Can you play {request}, please?", "es": "¿Puedes poner {request}, por favor?", "say": "kan iu plei {request} pliis",
+     "reply": {"en": "Sure.", "es": "Claro.", "say": "shur"}},
+    {"id": "p2", "en": "I'd like to sing {singsong}.", "es": "Quisiera cantar {singsong}.", "say": "aid laik tu sing {singsong}"},
+    {"id": "p3", "en": "I want to sing next.", "es": "Quiero cantar después.", "say": "ai uant tu sing nekst"},
+    {"id": "p4", "en": "Just one more song, please.", "es": "Solo una canción más, por favor.", "say": "yast uan mor song pliis"},
+    {"id": "p5", "en": "Excuse me, what song is this?", "es": "Perdón, ¿qué canción es esta?", "say": "ik-SKIUS mi uat song is dis",
+     "reply": {"en": "It's an old bolero.", "es": "Es un bolero antiguo.", "say": "its an ould bo-LE-ro"}}
+  ],
+  "words": [
+    {"en": "play", "es": "poner (música), tocar", "say": "plei", "note_es": "Play a song es «poner una canción»."},
+    {"en": "next", "es": "después, el siguiente", "say": "nekst"},
+    {"en": "Just", "es": "solo", "say": "yast"},
+    {"en": "one more", "es": "una más, uno más", "say": "uan mor"}
+  ],
+  "tip": {
+    "id": "can-you",
+    "title_es": "Para pedirle algo a otro: Can you",
+    "scene_es": "En una fiesta, le pides una canción a quien pone la música.",
+    "phrases": ["p1"],
+    "focus": ["Can you"],
+    "show": {"kind": "missing", "options": ["Can you", "Can I"]},
+    "text_es": "«¿Puedes poner…?» es «Can you play…?». Primero «Can you», después la acción.",
+    "why_es": "Para pedirle algo a otra persona: Can you y la acción. «Can you play a cumbia, please?» es «¿puedes poner una cumbia, por favor?». Para pedir algo para ti es Can I: «Can I sing?»."
+  },
+  "hunt": [
+    {"en": "one more", "es": "una más", "say": "uan mor"},
+    {"en": "next", "es": "el siguiente", "say": "nekst"},
+    {"en": "last song", "es": "la última canción", "say": "last song", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "more", "options": ["more", "next", "play"]},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you want to sing?", "es": "¿Quieres cantar?", "say": "du iu uant tu sing", "answer": "p2", "keywords": ["like", "sing"]},
+    {"id": "q2", "en": "Who's next?", "es": "¿Quién sigue?", "say": "jus nekst", "answer": "p3", "keywords": ["next"]},
+    {"id": "q3", "en": "Is that the last song?", "es": "¿Esa es la última canción?", "say": "is dat de last song", "answer": "p4", "keywords": ["more", "song"]}
+  ],
+  "review": [
+    {"lesson": "music-33", "phrase": "p1"},
+    {"lesson": "music-29", "phrase": "p2"},
+    {"lesson": "music-31", "phrase": "p3"}
+  ],
+  "listen": {
+    "title_es": "Dos personas en una fiesta",
+    "lines": [
+      {"who": "a", "en": "Excuse me, what song is this?", "es": "Perdón, ¿qué canción es esta?", "say": "ik-SKIUS mi uat song is dis"},
+      {"who": "b", "en": "It's a cumbia. Do you like it?", "es": "Es una cumbia. ¿Te gusta?", "say": "its a KUM-bi-a du iu laik it"},
+      {"who": "a", "en": "Yes, I love it. Can you play it again?", "es": "Sí, me encanta. ¿La puedes poner otra vez?", "say": "ies ai lav it kan iu plei it a-GUEN"},
+      {"who": "b", "en": "Sure. One more cumbia.", "es": "Claro. Una cumbia más.", "say": "shur uan mor KUM-bi-a"}
+    ],
+    "gloss": [
+      {"en": "again", "es": "otra vez", "say": "a-GUEN"},
+      {"en": "Sure", "es": "claro", "say": "shur"}
+    ],
+    "about_es": ["De una canción", "Del trabajo", "De un viaje"]
+  }
+}

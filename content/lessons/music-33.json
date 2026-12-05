@@ -1,0 +1,73 @@
+{
+  "format": 2,
+  "id": "music-33",
+  "topic": "music",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Entradas para un concierto",
+  "goal_es": "Vas a poder pedir entradas para un concierto, preguntar cuánto es, decir dónde quieres estar, preguntar dónde es el concierto y dar las gracias.",
+  "slots": [
+    {"id": "ntix", "type": "choice", "ask_es": "¿Cuántas entradas pedirías para un concierto?", "options": [
+      {"en": "one ticket", "es": "una entrada", "say": "uan TI-ket"},
+      {"en": "two tickets", "es": "dos entradas", "say": "tu TI-kets"},
+      {"en": "three tickets", "es": "tres entradas", "say": "zrii TI-kets"},
+      {"en": "four tickets", "es": "cuatro entradas", "say": "for TI-kets"},
+      {"en": "five tickets", "es": "cinco entradas", "say": "faiv TI-kets"}
+    ]},
+    {"id": "tixwhere", "type": "choice", "ask_es": "¿Dónde te gusta estar en un concierto?", "options": [
+      {"en": "near the stage", "es": "cerca del escenario", "say": "nir de steich"},
+      {"en": "in the back", "es": "atrás", "say": "in de bak"},
+      {"en": "in the middle", "es": "al medio", "say": "in de MI-dol"},
+      {"en": "near the door", "es": "cerca de la puerta", "say": "nir de dor"},
+      {"en": "in a seat", "es": "en un asiento", "say": "in a siit"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'd like {ntix} for the concert.", "es": "Quería {ntix} para el concierto.", "say": "aid laik {ntix} for de KAN-sert"},
+    {"id": "p2", "en": "How much is it?", "es": "¿Cuánto es?", "say": "jau mach is it",
+     "reply": {"en": "It's forty thousand.", "es": "Son cuarenta mil.", "say": "its FOR-ti ZAU-sand"}},
+    {"id": "p3", "en": "I'd like to be {tixwhere}.", "es": "Quisiera estar {tixwhere}.", "say": "aid laik tu bi {tixwhere}"},
+    {"id": "p4", "en": "Excuse me, where is the concert?", "es": "Perdón, ¿dónde es el concierto?", "say": "ik-SKIUS mi uer is de KAN-sert",
+     "reply": {"en": "It's over there.", "es": "Es por allá.", "say": "its OU-ver der"}},
+    {"id": "p5", "en": "Thank you very much.", "es": "Muchas gracias.", "say": "zank iu VE-ri mach"}
+  ],
+  "words": [
+    {"en": "I'd like", "es": "quería, quisiera", "say": "aid laik", "note_es": "Es la forma amable de pedir algo."},
+    {"en": "for", "es": "para", "say": "for"},
+    {"en": "Excuse me", "es": "perdón, disculpa", "say": "ik-SKIUS mi"},
+    {"en": "where", "es": "dónde", "say": "uer"},
+    {"en": "Thank you", "es": "gracias", "say": "zank iu"}
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Para pedir: I'd like",
+    "scene_es": "Estás en la boletería y pides entradas.",
+    "phrases": ["p1"],
+    "focus": ["I'd like"],
+    "show": {"kind": "missing", "options": ["I'd like", "I like"]},
+    "text_es": "Para pedir algo: «I'd like». «I like» es «me gusta».",
+    "why_es": "I'd like es la forma amable de pedir: «I'd like two tickets» es «quería dos entradas». I like es otra cosa: «me gusta». Las dos se parecen, pero esa d cambia todo."
+  },
+  "hunt": [
+    {"en": "Thank you", "es": "gracias", "say": "zank iu"},
+    {"en": "Excuse me", "es": "perdón, disculpa", "say": "ik-SKIUS mi"},
+    {"en": "front row", "es": "primera fila", "say": "frant rou", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "Thank", "options": ["Thank", "Excuse", "like"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Can I help you?", "es": "¿En qué te puedo ayudar?", "say": "kan ai jelp iu", "answer": "p1", "keywords": ["like", "concert"]},
+    {"id": "q2", "en": "Where do you want to be?", "es": "¿Dónde quieres estar?", "say": "uer du iu uant tu bi", "answer": "p3", "keywords": ["like", "be"]},
+    {"id": "q3", "en": "Is that all?", "es": "¿Eso es todo?", "say": "is dat ol", "answer": "p5", "keywords": ["thank"]}
+  ],
+  "review": [
+    {"lesson": "music-17", "phrase": "p1"},
+    {"lesson": "music-31", "phrase": "p2"}
+  ]
+}
