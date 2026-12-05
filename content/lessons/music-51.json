@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "id": "music-51",
+  "topic": "music",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia con la música",
+  "goal_es": "Vas a poder contar tu historia con la música: cuándo empezó a gustarte, qué vino después, qué es hoy para ti y qué les gustaba a tus papás.",
+  "slots": [
+    {"id": "startwhen", "type": "choice", "ask_es": "¿Cuándo empezó a gustarte la música?", "options": [
+      {"en": "as a kid", "es": "de [niño/a]", "say": "as a kid"},
+      {"en": "at school", "es": "en el colegio", "say": "at skul"},
+      {"en": "at fifteen", "es": "a los quince", "say": "at fif-TIIN"},
+      {"en": "with the radio", "es": "con la radio", "say": "uiz de REI-di-ou"},
+      {"en": "with my parents", "es": "con mis papás", "say": "uiz mai PE-rents"},
+      {"en": "very young", "es": "muy joven", "say": "VE-ri iang"}
+    ]},
+    {"id": "thenmus", "type": "choice", "ask_es": "¿Y qué vino después?", "options": [
+      {"en": "went to concerts", "es": "fui a conciertos", "say": "uent tu KAN-serts"},
+      {"en": "learned to dance", "es": "aprendí a bailar", "say": "lernd tu dans"},
+      {"en": "bought records", "es": "compré discos", "say": "bot RE-kords"},
+      {"en": "danced a lot", "es": "bailé mucho", "say": "danst a lat"},
+      {"en": "sang a lot", "es": "canté mucho", "say": "sang a lat"},
+      {"en": "listened to everything", "es": "escuché de todo", "say": "LI-send tu EV-ri-zing"}
+    ]},
+    {"id": "musicis", "type": "choice", "ask_es": "¿Qué es la música para ti hoy?", "options": [
+      {"en": "life", "es": "vida", "say": "laif"},
+      {"en": "best friend", "es": "mejor amiga", "say": "best frend"},
+      {"en": "company", "es": "compañía", "say": "KAM-pa-ni"},
+      {"en": "joy", "es": "alegría", "say": "yoi"},
+      {"en": "therapy", "es": "terapia", "say": "ZE-ra-pi"},
+      {"en": "hobby", "es": "pasatiempo", "say": "JA-bi"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I started to like music {startwhen}.", "es": "Empezó a gustarme la música {startwhen}.", "say": "ai STAR-tid tu laik MIU-sik {startwhen}"},
+    {"id": "p2", "en": "Then, years later, I {thenmus}.", "es": "Después, años más tarde, {thenmus}.", "say": "den yirs LEI-ter ai {thenmus}"},
+    {"id": "p3", "en": "Today, music is my {musicis}.", "es": "Hoy la música es mi {musicis}.", "say": "tu-DEI MIU-sik is mai {musicis}"},
+    {"id": "p4", "en": "What music did your parents love?", "es": "¿Qué música les encantaba a tus papás?", "say": "uat MIU-sik did ior PE-rents lav",
+     "reply": {"en": "Boleros and tangos.", "es": "Boleros y tangos.", "say": "bo-LE-ros and TAN-gous"}},
+    {"id": "p5", "en": "And that's my story with music.", "es": "Y esa es mi historia con la música.", "say": "and dats mai STO-ri uiz MIU-sik"}
+  ],
+  "words": [
+    {"en": "started", "es": "empecé, empezó", "say": "STAR-tid", "note_es": "Es el pasado de start."},
+    {"en": "parents", "es": "papás", "say": "PE-rents"},
+    {"en": "later", "es": "más tarde, después", "say": "LEI-ter"},
+    {"en": "story", "es": "historia", "say": "STO-ri"}
+  ],
+  "tip": {
+    "id": "story-order",
+    "title_es": "Tu historia en orden",
+    "scene_es": "Le cuentas a alguien tu historia con la música.",
+    "phrases": ["p2"],
+    "focus": ["Then"],
+    "show": {"kind": "missing", "options": ["Then", "When"]},
+    "text_es": "Después de cómo empezó, sigue con «Then»: «después». Y al final, «Today».",
+    "why_es": "Una historia corta tiene tres partes: cómo empezó («I started…»), qué vino después («Then I…») y cómo es hoy («Today…»). Con esas tres palabras puedes contar tu historia en un minuto."
+  },
+  "hunt": [
+    {"en": "started", "es": "empezó", "say": "STAR-tid"},
+    {"en": "story", "es": "historia", "say": "STO-ri"},
+    {"en": "my life", "es": "mi vida", "say": "mai laif", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "story", "options": ["story", "parents", "started"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When did you start to like music?", "es": "¿Cuándo empezó a gustarte la música?", "say": "uen did iu start tu laik MIU-sik", "answer": "p1", "keywords": ["started"]},
+    {"id": "q2", "en": "What did you do then?", "es": "¿Qué hiciste después?", "say": "uat did iu du den", "answer": "p2", "keywords": ["then"]},
+    {"id": "q3", "en": "What is music for you today?", "es": "¿Qué es la música para ti hoy?", "say": "uat is MIU-sik for iu tu-DEI", "answer": "p3", "keywords": ["today", "music"]}
+  ],
+  "review": [
+    {"lesson": "music-49", "phrase": "p1"},
+    {"lesson": "music-45", "phrase": "p1"},
+    {"lesson": "music-37", "phrase": "p1"}
+  ],
+  "listen": {
+    "title_es": "Dos personas conversan",
+    "lines": [
+      {"who": "a", "en": "When did you start to like music?", "es": "¿Cuándo empezó a gustarte la música?", "say": "uen did iu start tu laik MIU-sik"},
+      {"who": "b", "en": "When I was young. My dad sang a lot.", "es": "Cuando era joven. Mi papá cantaba harto.", "say": "uen ai uas iang mai dad sang a lat"},
+      {"who": "a", "en": "Really? Did you sing too?", "es": "¿En serio? ¿Y tú también cantabas?", "say": "RII-li did iu sing tu"},
+      {"who": "b", "en": "I did. I love to sing.", "es": "Sí. Me encanta cantar.", "say": "ai did ai lav tu sing"}
+    ],
+    "gloss": [{"en": "start", "es": "empezar", "say": "start"}, {"en": "dad", "es": "papá", "say": "dad"}],
+    "about_es": ["De cómo empezó a gustarle la música", "De un viaje", "De su trabajo"]
+  }
+}
