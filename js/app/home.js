@@ -164,7 +164,7 @@ function sayCard() {
   return `<div class="card warm" id="sayCard"><h3>Dile esta frase a alguien hoy</h3>${line(p)}
       <button class="btn btn-ghost full" data-a="ms" data-v="said_it">Ya se la dije a alguien</button></div>`;
 }
-/* "Lo que ya dices" (preview D): the learner's own newest phrases with their sound, beside the next class on a
+/* "Lo que ya dices" (design D): the learner's own newest phrases with their sound, beside the next class on a
    computer. A phone keeps one next step and «Más opciones»: there the block is not shown (index.html, 1024 px). */
 function saidBlock() {
   const out = [];
