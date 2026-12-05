@@ -8,7 +8,7 @@
   "title_es": "En la biblioteca",
   "goal_es": "Vas a poder pedir ayuda en una biblioteca, decir qué te gustaría leer, llevarte un solo libro, preguntar si puedes llevarlo a la casa y dar las gracias.",
   "slots": [
-    {"id": "wantread", "type": "choice", "ask_es": "¿Qué te gustaría leer?", "options": [{"en": "a novel", "es": "una novela", "say": "a NA-vel"}, {"en": "a short book", "es": "un libro corto", "say": "a short buk"}, {"en": "something easy", "es": "algo fácil", "say": "SAM-zing II-si"}, {"en": "something funny", "es": "algo divertido", "say": "SAM-zing FA-ni"}, {"en": "an English book", "es": "un libro en inglés", "say": "an IN-glish buk"}]},
+    {"id": "wantread", "type": "choice", "ask_es": "¿Qué te gustaría leer?", "options": [{"en": "a novel", "es": "una novela", "say": "a NA-vel"}, {"en": "science fiction", "es": "ciencia ficción", "say": "SAI-ens FIK-shon"}, {"en": "a short book", "es": "un libro corto", "say": "a short buk"}, {"en": "something easy", "es": "algo fácil", "say": "SAM-zing II-si"}, {"en": "something funny", "es": "algo divertido", "say": "SAM-zing FA-ni"}, {"en": "an English book", "es": "un libro en inglés", "say": "an IN-glish buk"}]},
     {"id": "hmany", "type": "choice", "ask_es": "¿Cuántos libros te llevarías de una biblioteca?", "options": [{"en": "this one", "es": "este", "say": "dis uan"}, {"en": "one book", "es": "un libro", "say": "uan buk"}, {"en": "two books", "es": "dos libros", "say": "tu buks"}, {"en": "these two", "es": "estos dos", "say": "diis tu"}]}
   ],
   "phrases": [
