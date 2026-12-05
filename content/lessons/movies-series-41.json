@@ -1,0 +1,286 @@
+{
+  "format": 2,
+  "id": "movies-series-41",
+  "topic": "movies-series",
+  "lesson": 41,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que siento con una película",
+  "goal_es": "Vas a poder decir cómo te sientes después de una buena película, qué serie o película crees que es la mejor y por qué quieres ver una película hoy.",
+  "slots": [
+    {
+      "id": "mfeel",
+      "type": "choice",
+      "ask_es": "¿Cómo te sientes después de una buena película?",
+      "options": [
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "great",
+          "es": "muy bien",
+          "say": "greit"
+        },
+        {
+          "en": "good",
+          "es": "bien",
+          "say": "gud"
+        },
+        {
+          "en": "calm",
+          "es": "[tranquilo/a]",
+          "say": "kam"
+        },
+        {
+          "en": "relaxed",
+          "es": "[relajado/a]",
+          "say": "ri-LAKST"
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "name_of": "title",
+      "type": "name",
+      "optional": true,
+      "ask_es": "¿Cuál es tu serie o película favorita?",
+      "placeholder_es": "Escribe el título"
+    },
+    {
+      "id": "mood",
+      "type": "choice",
+      "ask_es": "¿Cómo estás hoy?",
+      "options": [
+        {
+          "en": "tired",
+          "es": "[cansado/a]",
+          "say": "TAI-erd"
+        },
+        {
+          "en": "bored",
+          "es": "[aburrido/a]",
+          "say": "bord"
+        },
+        {
+          "en": "sad",
+          "es": "triste",
+          "say": "sad"
+        },
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I feel {mfeel} after a good movie.",
+      "es": "Después de una buena película me siento {mfeel}.",
+      "say": "ai fiil {mfeel} AF-ter a gud MU-vi"
+    },
+    {
+      "id": "p2",
+      "en": "I think {title} is the best.",
+      "es": "Creo que {title} es lo mejor.",
+      "say": "ai zink {title} is de best",
+      "skip": {
+        "en": "I think a good story is the best.",
+        "es": "Creo que lo mejor es una buena historia.",
+        "say": "ai zink a gud STO-ri is de best"
+      }
+    },
+    {
+      "id": "p3",
+      "en": "I'm {mood}, so I want to watch a movie.",
+      "es": "Estoy {mood}, así que quiero ver una película.",
+      "say": "aim {mood} sou ai uant tu uach a MU-vi"
+    },
+    {
+      "id": "p4",
+      "en": "Do you think it's a good movie?",
+      "es": "¿Crees que es una buena película?",
+      "say": "du iu zink its a gud MU-vi",
+      "reply": {
+        "en": "I don't think so.",
+        "es": "Creo que no.",
+        "say": "ai dount zink sou"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Maybe I'm going to watch it again.",
+      "es": "Quizás la voy a ver otra vez.",
+      "say": "MEI-bi aim GOU-ing tu uach it a-GUEN"
+    }
+  ],
+  "words": [
+    {
+      "en": "I feel",
+      "es": "me siento",
+      "say": "ai fiil"
+    },
+    {
+      "en": "I think",
+      "es": "creo, pienso",
+      "say": "ai zink",
+      "note_es": "Para dar tu opinión: I think…"
+    },
+    {
+      "en": "the best",
+      "es": "lo mejor, el mejor, la mejor",
+      "say": "de best"
+    },
+    {
+      "en": "so",
+      "es": "así que",
+      "say": "sou"
+    },
+    {
+      "en": "Maybe",
+      "es": "quizás",
+      "say": "MEI-bi"
+    },
+    {
+      "en": "again",
+      "es": "otra vez",
+      "say": "a-GUEN"
+    }
+  ],
+  "tip": {
+    "id": "i-think",
+    "title_es": "Creo que: I think",
+    "scene_es": "Te preguntan cuál es la mejor serie o película.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "I think"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "Tu opinión empieza con «I think». Después va la frase completa, sin «que»."
+  },
+  "sound": {
+    "id": "th-z",
+    "title_es": "La th de think",
+    "text_es": "En think, la punta de la lengua sale un poco entre los dientes y sopla.",
+    "why_es": "No es una t ni una s. Pon la punta de la lengua entre los dientes, sin morder, y deja salir el aire. Sin eso, think puede sonar a «sink».",
+    "words": [
+      {
+        "en": "think",
+        "say": "zink",
+        "mark": "th",
+        "mark_say": "z"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "I think",
+      "es": "creo",
+      "say": "ai zink"
+    },
+    {
+      "en": "the best",
+      "es": "lo mejor",
+      "say": "de best"
+    },
+    {
+      "en": "a classic",
+      "es": "un clásico",
+      "say": "a KLA-sik",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "so",
+      "options": [
+        "so",
+        "the",
+        "after"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "feel",
+      "options": [
+        "feel",
+        "think",
+        "so"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How do you feel after a movie?",
+      "es": "¿Cómo te sientes después de una película?",
+      "say": "jau du iu fiil AF-ter a MU-vi",
+      "answer": "p1",
+      "keywords": [
+        "feel"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What's the best show?",
+      "es": "¿Cuál es la mejor serie?",
+      "say": "uats de best shou",
+      "answer": "p2",
+      "keywords": [
+        "think",
+        "best"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Why do you want a movie?",
+      "es": "¿Por qué quieres ver una película?",
+      "say": "uai du iu uant a MU-vi",
+      "answer": "p3",
+      "keywords": [
+        "so"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "movies-series-37",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-21",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-8",
+      "phrase": "p2"
+    }
+  ]
+}
