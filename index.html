@@ -81,6 +81,16 @@
   .btn.full { width: 100%; }
   .btn.live { background: var(--coral); border-color: var(--coral); color: #fff; box-shadow: none; animation: pulse 1.6s ease-in-out infinite; }
   @keyframes pulse { 50% { box-shadow: 0 0 0 .5rem var(--rose); } }
+  /* The sound: the button that is playing, and the one line when it cannot play (js/app/speech.js). */
+  .btn.playing, .play.playing { outline: 3px solid var(--primary); outline-offset: 2px; animation: sounding 1s ease-in-out infinite; }
+  @keyframes sounding { 50% { outline-offset: 6px; } }
+  .audio-note { position: fixed; z-index: 30; left: 50%; top: .6rem; transform: translateX(-50%); width: min(34rem, calc(100vw - 1.2rem)); padding: .7rem 1rem; border-radius: 1rem;
+    background: var(--ink); color: #fff; font-weight: 500; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
+  .audio-note[hidden] { display: none; }
+  /* The way forward of a step stays on the screen however long the step is (a learner got stuck under the fold). */
+  .fwd { position: sticky; bottom: 0; z-index: 4; margin-bottom: 0; padding: .6rem 0 max(.6rem, env(safe-area-inset-bottom)); background: linear-gradient(to bottom, transparent, var(--page) 28%); }
+  .fwd.said { margin-top: 1rem; }
+  #inApp { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
   .link { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px; color: var(--primary-2); font-weight: 600; padding: .5rem 0; text-align: left; min-height: 2.75rem; display: inline-flex; align-items: center; }
   .link.small { min-height: 2.75rem; }
   .stack { display: grid; gap: .75rem; }
@@ -420,6 +430,7 @@
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
 <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
 <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="i-ear" viewBox="0 0 24 24"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></symbol>
 </svg>

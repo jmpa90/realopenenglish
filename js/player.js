@@ -169,8 +169,9 @@
     return shown.length >= 2 ? shown.concat(shown.length < lines.length ? [{ more: lines.length - shown.length }] : []) : [];
   }
   // The phone has no voice to read with: what would be heard is written instead (the learner can also ask to see it).
-  const noVoice = () => { let v = []; try { v = (App.synth && App.synth.getVoices()) || []; } catch (e) {} return !App.synth || !v.length; };
-  const nextBtn = (label, off) => `<p style="margin-top:1rem"><button class="btn btn-primary full" id="next" data-a="next" ${off ? 'disabled' : ''}>${label || 'Continuar'}</button></p>`;
+  const noVoice = text => !App.canSay(text);
+  const nextBtn = (label, off) => `<p class="fwd" style="margin-top:1rem"><button class="btn btn-primary full" id="next" data-a="next" ${off ? 'disabled' : ''}>${label || 'Continuar'}</button></p>`;
+  const saidBtn = (label, action) => `<p class="fwd said"><button class="btn btn-primary full" id="said" data-a="${action}"><span>${label}</span>${App.icon('arrow-right')}</button></p>`;
   const NO_SOUND = '<div class="fb soft" id="noSound">Revisa que tu teléfono no esté en silencio y sube el volumen. Si igual no suena, puedes seguir: cada frase está escrita, y la línea azul dice cómo se lee.</div>';
   /* The sound is checked where the first phrase plays, not before: after the first tap on a listen button the
      page asks once whether it was heard. Afterwards "¿No suena?" stays under the buttons. */
@@ -192,23 +193,29 @@
   const audioRow = (text, sayText) => `<button class="btn btn-dark full" data-a="play" data-t="${esc(text)}" data-m="both">${App.icon('volume-2')}<span>Escuchar: lento y después normal</span></button>
     <div class="row" style="margin-top:.6rem"><button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(text)}" data-m="slow">${App.icon('hourglass')}Lento</button>
     <button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(text)}" data-m="normal">${App.icon('play')}Normal</button>
-    ${READ_ALOUD && sayText && App.synth ? `<button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(sayText)}" data-m="read" aria-label="Así se lee: escucharlo con voz en español" style="flex:1 0 auto"><span class="nw">${App.icon('ear')} Así se lee</span></button>` : ''}</div>${soundCheck()}`;
+    ${READ_ALOUD && sayText && App.synth && App.canSay() ? `<button class="btn btn-ghost btn-sm grow" data-a="play" data-t="${esc(sayText)}" data-m="read" aria-label="Así se lee: escucharlo con voz en español" style="flex:1 0 auto"><span class="nw">${App.icon('ear')} Así se lee</span></button>` : ''}</div>${soundCheck()}`;
   const esLine = (es, st) => (U().set.es === 'tap' && !st.es ? '<button class="link" data-a="showEs">Ver en español</button>' : `<div class="es">${esc(es)}</div>`);
   A.showEs = () => { P.st.es = true; rerender(); };
   /* Saying it aloud. Recognition, where there is one, shows what it heard and never grades or blocks:
-     "Lo dije en voz alta" is always there, and becomes the main button after two misses (spec 2.5). */
+     "Ya la dije" is always there, always the main button and always on the screen (a first learner got stuck
+     looking for it under the fold). */
   function sayArea(keywords) {
-    const st = P.st, set = U().set, mic = App.SR && set.mode === 'mic';
-    if (st.ok) return `<div class="fb ok">✓ Escuché: «${esc(st.heard)}»</div>${nextBtn()}`;
+    const st = P.st, set = U().set, can = App.SR && !App.IN_APP, mic = can && set.mode === 'mic';
+    // What the microphone caught is a curiosity, never a verdict: it is shown only when the learner asks for it.
+    if (st.ok) return `<div class="fb ok" id="heardBox">¡La dijiste! Lo importante es atreverse.${st.heardShown ? `<div class="small">El micrófono captó: «${esc(st.heard)}». No siempre capta bien, y no importa.</div>` : ' <button class="link small" data-a="heardShow">Ver qué captó el micrófono</button>'}</div>${nextBtn()}`;
     const micMain = mic && (st.misses || 0) < 2;
     P.keywords = keywords;
-    return `${st.nosup ? '<div class="fb soft" id="noMic">Aquí no se puede usar el micrófono. Di la frase en voz alta y toca «Lo dije en voz alta».</div>' : ''}${st.misses ? `<div class="fb soft">${st.heard ? 'Escuché: «' + esc(st.heard) + '». ' : 'No alcancé a escuchar. '}No importa: el micrófono a veces no capta bien. Puedes probar otra vez o tocar «Lo dije en voz alta».</div>` : ''}
+    // Inside WhatsApp, Instagram or Facebook there is no microphone: said once, with the way out, and never in the way.
+    if (App.IN_APP && !set.iab && st.iab === undefined) { st.iab = true; set.iab = 1; App.save(); }
+    const inApp = st.iab ? `<div class="fb soft" id="inApp"><span>Para usar el micrófono, abre esta página en ${App.IOS ? 'Safari' : 'Chrome'}. Aquí puedes seguir sin él.</span> <button class="btn btn-ghost btn-sm" data-a="copyLink">${st.copied ? 'Enlace copiado ✓' : 'Copiar el enlace'}</button></div>` : '';
+    return `${st.nosup ? '<div class="fb soft" id="noMic">Aquí no se puede usar el micrófono. Di la frase en voz alta y toca «Ya la dije».</div>' : ''}${st.misses ? '<div class="fb soft">El micrófono no alcanzó a captar nada, y no importa: si la dijiste, vale. Toca «Ya la dije».</div>' : ''}
       ${st.listening && !set.micOk ? '<p class="small soft">Si tu teléfono pregunta si permites el micrófono, di que sí. Después di la frase.</p>' : ''}
-      <div class="stack" style="margin-top:1rem">
-      ${mic ? `<button class="btn ${micMain ? 'btn-primary' : 'btn-ghost'} full ${st.listening ? 'live' : ''}" data-a="mic">${App.icon('mic')}${st.listening ? 'Escuchando…' : 'Decirla al micrófono'}</button>` : ''}
-      <button class="btn ${micMain ? 'btn-ghost' : 'btn-primary'} full" id="said" data-a="next"><span>Lo dije en voz <span class="nw">alta ✓</span></span></button></div>
-      ${mic ? '<p><button class="link small" data-a="micOff">Seguir sin micrófono</button></p>' : App.SR && !set.nomic ? '<p><button class="link small" data-a="micOn">Probar con el micrófono</button></p>' : ''}`;
+      ${mic ? `<p style="margin-top:1rem"><button class="btn ${micMain ? 'btn-dark' : 'btn-ghost'} full ${st.listening ? 'live' : ''}" data-a="mic">${App.icon('mic')}${st.listening ? 'Escuchando…' : 'Decirla al micrófono'}</button></p>` : ''}
+      ${saidBtn('Ya la dije', 'next')}
+      ${mic ? '<p><button class="link small" data-a="micOff">Seguir sin micrófono</button></p>' : can && !set.nomic ? '<p><button class="link small" data-a="micOn">Probar con el micrófono</button></p>' : ''}${inApp}`;
   }
+  A.heardShow = () => { P.st.heardShown = true; rerender(); };
+  A.copyLink = () => { App.copyText(location.origin + '/'); P.st.copied = true; rerender(); };
   // The microphone is tried the moment the learner chooses it: no test before the class.
   A.micOn = () => { U().set.mode = 'mic'; App.save(); A.mic(); };
   A.micOff = () => { const set = U().set; set.mode = 'said'; set.nomic = 1; App.stopListening(); P.st.listening = false; App.save(); rerender(); };
@@ -225,7 +232,7 @@
       if (st.misses === 2 && ++P.missed >= 2) { U().set.mode = 'said'; App.save(); }   // the microphone is not helping this learner
       if (P.st === st) rerender();
     };
-    App.listen('en-US', t => { U().set.micOk = 1; if (L.heardOk(t, P.keywords || [])) { st.listening = false; st.heard = t; st.ok = true; if (P.st === st) rerender(); } else miss(t); }, why => miss('', why));
+    App.listen('en-US', t => { U().set.micOk = 1; if (String(t).trim()) { st.listening = false; st.heard = t; st.ok = true; if (P.st === st) rerender(); } else miss(''); }, why => miss('', why));
   };
   const head = (title, k, of) => `<div class="step">${title}${of > 1 ? ` <span class="nw">· ${k} de ${of}</span>` : ''}</div>`;
   const count = (t, s, ext) => { const same = P.screens.filter(x => x.t === t && !!x.ext === !!ext && !skip(x)); return [same.indexOf(s) + 1, same.length]; };
@@ -423,8 +430,8 @@
       return `${head('Escucha y repite', k, of)}
         <div class="pgrid${words.length ? '' : ' solo'}"><div class="pmain"><div class="card phrase">${esLine(p.es, P.st)}<div class="en">${esc(p.en)}</div><div class="saylab">Así se lee:</div><div class="say">${esc(p.say)}</div>
         ${firstEver ? '<p class="small soft" id="sayHelp">La línea azul se lee como si fuera español. La parte en MAYÚSCULAS suena más fuerte.</p>' : ''}${notes}</div>
-        ${App.synth ? audioRow(p.en, p.say) : '<div class="fb soft">Este navegador no puede leer en voz alta. Lee la línea azul: así suena.</div>'}
-        <p class="soft" style="margin-top:1rem">Ahora dila tú en voz alta, las veces que quieras.</p>
+        ${noVoice(p.en) && !App.synth ? '<div class="fb soft" id="noSynth">Este navegador no puede leer en voz alta. Lee la línea azul: así suena.</div>' : audioRow(p.en, p.say)}
+        <p class="soft" style="margin-top:1rem" id="sayInvite">Ahora dila tú en voz alta, como te salga. Lo importante es atreverse.</p>
         ${sayArea(L.phraseKeywords(item, vals))}</div>
         ${words.length ? `<div class="pwords"><div class="card" style="margin-top:1rem"><p class="small soft"><b>Palabras nuevas</b></p>${words.map(w => `<div class="line">${App.playBtn(w.en, 'slow')}<div><div class="en">${esc(w.en)}</div><div class="say">${esc(w.say)}</div><div class="es">${esc(w.es)}</div>${w.note_es ? `<div class="small soft">${esc(w.note_es)}</div>` : ''}</div></div>`).join('')}</div></div>` : ''}</div>`;
     },
@@ -476,9 +483,9 @@
       }
       const [k, of] = count('talk', s, s.ext);
       st.auto = st.auto === undefined ? q.en : st.auto;
-      return `${head('Conversa', k, of)}<p class="soft">Te hago una pregunta en inglés. Respóndela en voz alta con tu frase.</p>
+      return `${head('Conversa', k, of)}<p class="soft">Te hago una pregunta en inglés. Respóndela en voz alta con tu frase, como te salga.</p>
         <div class="card phrase"><div class="en">${esc(q.en)}</div><div class="say">${esc(q.say)}</div>${esLine(q.es, st)}
-        <p>${App.synth ? `<button class="btn btn-ghost btn-sm" data-a="play" data-t="${esc(q.en)}" data-m="both">${App.icon('volume-2')}Escuchar la pregunta</button>` : ''}</p></div>
+        <p>${App.synth || !noVoice(q.en) ? `<button class="btn btn-ghost btn-sm" data-a="play" data-t="${esc(q.en)}" data-m="both">${App.icon('volume-2')}Escuchar la pregunta</button>` : ''}</p></div>
         <p class="small soft" style="margin-bottom:0">Tu respuesta:</p><div class="cue" style="padding:.4rem">${esc(ans.es)}</div>
         ${st.help ? `<div class="card phrase"><div class="en">${esc(ans.en)}</div><div class="say">${esc(ans.say)}</div>${App.playBtn(ans.en, 'both')}</div>` : '<p class="center"><button class="link" data-a="help">Ver mi frase en inglés</button></p>'}
         ${sayArea(keywords)}`;
@@ -486,10 +493,10 @@
     askBack: () => {
       const q = P.back, r = q.item.reply, st = P.st;
       return `<div class="step">Pregunta tú</div><h2 class="q">Ahora pregúntame tú</h2>
-        <p class="soft">Hazme esta pregunta en inglés, en voz alta. Después te respondo.</p><div class="cue">${esc(q.es)}</div>
+        <p class="soft">Hazme esta pregunta en inglés, en voz alta, como te salga. Después te respondo.</p><div class="cue">${esc(q.es)}</div>
         ${st.help || st.done ? `<div class="card phrase"><div class="en">${esc(q.en)}</div><div class="say">${esc(q.say)}</div>${App.playBtn(q.en, 'both')}</div>` : '<p class="center"><button class="link" data-a="help">Ver mi pregunta en inglés</button></p>'}
         ${st.done ? `<p class="small soft" style="margin-bottom:0">Te respondo:</p><div class="card phrase" id="reply"><div class="en">${esc(r.en)}</div><div class="say">${esc(r.say)}</div>${esLine(r.es, st)}${App.playBtn(r.en, 'both')}</div>${nextBtn()}`
-        : '<div class="stack" style="margin-top:1rem"><button class="btn btn-primary full" id="said" data-a="askDone"><span>Ya te lo <span class="nw">pregunté ✓</span></span></button></div>'}`;
+        : saidBtn('Ya te lo pregunté', 'askDone')}`;
     },
     ext: () => {
       const five = U().set.pace === 5 || (U().extRun || 0) >= 2;   // someone who keeps asking for them gets "Sí" first; the exit stays
@@ -499,15 +506,15 @@
         <button class="btn ${five ? 'btn-ghost' : 'btn-primary'} full" data-a="ext" data-v="0">Terminar aquí</button></div>`;
     },
     listenIntro: () => `<div class="step">Escucha</div><h2 class="q">Ahora, sin el español</h2>
-      ${noVoice() ? '<p id="noVoice">Parece que tu teléfono no puede leer en voz alta ahora, así que vas a ver tus frases en inglés, una por una, sin el español. Después de cada una me dices si la entendiste.</p>'
+      ${noVoice((P.items[0] || {}).en) ? '<p id="noVoice">Parece que tu teléfono no puede leer en voz alta ahora, así que vas a ver tus frases en inglés, una por una, sin el español. Después de cada una me dices si la entendiste.</p>'
       : '<p>Vas a oír tus frases en inglés, una por una, sin verlas escritas. Después de cada una me dices si la entendiste.</p>'}
       <p class="soft">No es una prueba: sirve para que tú veas cuánto entiendes ya de oído.</p>${nextBtn('Empezar')}`,
     listen: s => {
-      const p = P.items[s.r], st = P.st, [k, of] = count('listen', s), written = noVoice() || st.see;
+      const p = P.items[s.r], st = P.st, [k, of] = count('listen', s), nv = noVoice(p.en), written = nv || st.see;
       if (st.auto === undefined) st.auto = p.en;
-      return `${head('Escucha', k, of)}<p class="soft">${noVoice() ? 'Lee la frase. ¿La entendiste?' : 'Escucha la frase. ¿La entendiste?'}</p>
-        ${App.synth ? `<div class="row"><button class="btn btn-dark grow" data-a="play" data-t="${esc(p.en)}" data-m="normal">${App.icon('volume-2')}Otra vez</button><button class="btn btn-ghost grow" data-a="play" data-t="${esc(p.en)}" data-m="slow">${App.icon('hourglass')}Más lento</button></div>` : ''}
-        ${st.ans != null ? '' : written ? `<div class="card phrase" id="listenText"><div class="en">${esc(p.en)}</div><div class="small soft">${noVoice() ? 'Si tu teléfono no la lee en voz alta, léela tú.' : 'Aquí está escrita, sin el español.'}</div></div>`
+      return `${head('Escucha', k, of)}<p class="soft">${nv ? 'Lee la frase. ¿La entendiste?' : 'Escucha la frase. ¿La entendiste?'}</p>
+        ${App.synth || !nv ? `<div class="row"><button class="btn btn-dark grow" data-a="play" data-t="${esc(p.en)}" data-m="normal">${App.icon('volume-2')}Otra vez</button><button class="btn btn-ghost grow" data-a="play" data-t="${esc(p.en)}" data-m="slow">${App.icon('hourglass')}Más lento</button></div>` : ''}
+        ${st.ans != null ? '' : written ? `<div class="card phrase" id="listenText"><div class="en">${esc(p.en)}</div><div class="small soft">${nv ? 'Si tu teléfono no la lee en voz alta, léela tú.' : 'Aquí está escrita, sin el español.'}</div></div>`
         : '<p><button class="link small" data-a="listenSee">¿No suena? Ver la frase escrita</button></p>'}
         ${st.ans == null ? `<div class="opts2" style="margin-top:1.2rem"><button class="btn btn-ghost" data-a="listenAns" data-v="0">No la entendí</button><button class="btn btn-primary" data-a="listenAns" data-v="1">La entendí</button></div>`
         : `<div class="card phrase" style="margin-top:1rem"><div class="en">${esc(p.en)}</div><div class="es">${esc(p.es)}</div></div>
