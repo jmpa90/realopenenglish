@@ -293,10 +293,13 @@ class Generator(unittest.TestCase):
         class SSM:
             def __init__(self, value): self.value = value
             def get_parameters(self, Names, WithDecryption):
-                p = [{"Name": "/realopenenglish/public-base-url", "Value": "https://x"}, {"Name": "/realopenenglish/session-key", "Value": "k" * 32}]
+                if len(Names) > 10:   # as AWS does: GetParameters takes at most 10 names
+                    raise ValueError("ValidationException: at most 10 names")
+                p = {"/realopenenglish/public-base-url": "https://x", "/realopenenglish/session-key": "k" * 32,
+                     "/realopenenglish/owner-emails": "owner@example.com"}
                 if self.value is not None:
-                    p.append({"Name": "/realopenenglish/anthropic-api-key", "Value": self.value})
-                return {"Parameters": p}
+                    p["/realopenenglish/anthropic-api-key"] = self.value
+                return {"Parameters": [{"Name": n, "Value": v} for n, v in p.items() if n in Names]}
         import sys, types
         for value, on in ((None, False), ("unset", False), (" unset\n", False), ("", False), ("sk-ant-test", True)):
             fake = types.SimpleNamespace(client=lambda name, v=value: SSM(v))
@@ -304,6 +307,7 @@ class Generator(unittest.TestCase):
             try:
                 self.assertEqual(app.load_config().generator_on, on, value)
                 self.assertFalse(hasattr(app.load_config(), "anthropic_api_key"))
+                self.assertEqual(app.load_config().owners, {"owner@example.com"})   # the eleventh name is read too
             finally:
                 del sys.modules["boto3"]
                 app._cached = (0.0, None)
