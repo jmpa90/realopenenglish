@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Cuando era niño",
-  "goal_es": "Vas a poder contar con quién vivías de niño, qué tenían en la casa y hace cuántos años fue. Y preguntarle a alguien dónde nació.",
+  "goal_es": "Vas a poder contar cómo eras de niño, con quién vivías si quieres contarlo, y hace cuántos años fue. Y preguntarle a alguien dónde nació.",
   "slots": [
     {
       "id": "person",
@@ -17,88 +17,88 @@
       "max": 20
     },
     {
-      "id": "kidlived",
+      "id": "kidq",
       "type": "choice",
-      "ask_es": "Cuando eras niño o niña, ¿con quién vivías?",
+      "ask_es": "¿Cómo eras cuando eras niño o niña?",
       "options": [
         {
-          "en": "my parents",
-          "es": "mis papás",
-          "say": "mai PE-rents"
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
         },
         {
-          "en": "my mom",
-          "es": "mi mamá",
-          "say": "mai mam"
+          "en": "quiet",
+          "es": "[tranquilo/a]",
+          "say": "KUAI-et"
         },
         {
-          "en": "my dad",
-          "es": "mi papá",
-          "say": "mai dad"
+          "en": "shy",
+          "es": "[tímido/a]",
+          "say": "shai"
         },
         {
-          "en": "my grandparents",
-          "es": "mis abuelos",
-          "say": "mai GRAND-pe-rents"
+          "en": "active",
+          "es": "[inquieto/a]",
+          "say": "AK-tiv"
         },
         {
-          "en": "my aunt",
-          "es": "mi tía",
-          "say": "mai ant"
+          "en": "curious",
+          "es": "[curioso/a]",
+          "say": "KIU-ri-as"
         },
         {
-          "en": "my family",
-          "es": "mi familia",
-          "say": "mai FA-mi-li"
-        },
-        {
-          "en": "my brothers",
-          "es": "mis hermanos",
-          "say": "mai BRA-ders"
+          "en": "funny",
+          "es": "[divertido/a]",
+          "say": "FA-ni"
         }
       ]
     },
     {
-      "id": "homehad",
+      "id": "kidhome",
       "type": "choice",
-      "ask_es": "¿Qué tenían en esa casa?",
+      "ask_es": "De niño, ¿con quién vivías? Puedes no contarlo.",
       "options": [
         {
-          "en": "a big house",
-          "es": "una casa grande",
-          "say": "a big jaus"
+          "en": "keep it private",
+          "es": "Prefiero no contarlo.",
+          "say": "kiip it PRAI-vet"
         },
         {
-          "en": "a small house",
-          "es": "una casa chica",
-          "say": "a smol jaus"
+          "en": "lived with family",
+          "es": "Vivía con mi familia.",
+          "say": "livd uiz FA-mi-li"
         },
         {
-          "en": "a dog",
-          "es": "un perro",
-          "say": "a dog"
+          "en": "lived with Mom",
+          "es": "Vivía con mi mamá.",
+          "say": "livd uiz mam"
         },
         {
-          "en": "a cat",
-          "es": "un gato",
-          "say": "a kat"
+          "en": "lived with Dad",
+          "es": "Vivía con mi papá.",
+          "say": "livd uiz dad"
         },
         {
-          "en": "a garden",
-          "es": "un jardín",
-          "say": "a GAR-den"
+          "en": "lived with grandparents",
+          "es": "Vivía con mis abuelos.",
+          "say": "livd uiz GRAND-pe-rents"
         },
         {
-          "en": "many animals",
-          "es": "muchos animales",
-          "say": "ME-ni A-ni-mals"
+          "en": "lived with relatives",
+          "es": "Vivía con parientes.",
+          "say": "livd uiz RE-la-tivs"
+        },
+        {
+          "en": "moved a lot",
+          "es": "Me cambiaba mucho de casa.",
+          "say": "muvd a lat"
         }
       ]
     },
     {
       "id": "yrs",
       "type": "choice",
-      "ask_es": "¿Hace cuántos años fue eso, más o menos?",
+      "ask_es": "¿Hace cuántos años eras niño o niña, más o menos?",
       "options": [
         {
           "en": "twenty",
@@ -141,15 +141,15 @@
   "phrases": [
     {
       "id": "p1",
-      "en": "I lived with {kidlived} as a kid.",
-      "es": "De [niño/a], vivía con {kidlived}.",
-      "say": "ai livd uiz {kidlived} as a kid"
+      "en": "When I was a kid, I was very {kidq}.",
+      "es": "Cuando era [niño/a], era muy {kidq}.",
+      "say": "uen ai uas a kid ai uas VE-ri {kidq}"
     },
     {
       "id": "p2",
-      "en": "We had {homehad}.",
-      "es": "Teníamos {homehad}.",
-      "say": "ui jad {homehad}"
+      "en": "I {kidhome}.",
+      "es": "{kidhome}",
+      "say": "ai {kidhome}"
     },
     {
       "id": "p3",
@@ -177,19 +177,19 @@
   ],
   "words": [
     {
-      "en": "as a kid",
-      "es": "de niño, de niña",
-      "say": "as a kid"
+      "en": "a kid",
+      "es": "un niño, una niña",
+      "say": "a kid"
     },
     {
-      "en": "lived",
-      "es": "vivía, viví",
-      "say": "livd"
+      "en": "were",
+      "es": "eras, fuiste",
+      "say": "uer"
     },
     {
-      "en": "were you born",
-      "es": "naciste",
-      "say": "uer iu born"
+      "en": "born",
+      "es": "nacido (were you born: naciste)",
+      "say": "born"
     },
     {
       "en": "years ago",
@@ -220,9 +220,9 @@
       "say": "yirs a-GOU"
     },
     {
-      "en": "as a kid",
-      "es": "de niño",
-      "say": "as a kid"
+      "en": "a kid",
+      "es": "un niño",
+      "say": "a kid"
     },
     {
       "en": "good old days",
@@ -266,22 +266,22 @@
   "dialogue": [
     {
       "id": "q1",
-      "en": "Who did you live with?",
-      "es": "¿Con quién vivías?",
-      "say": "ju did iu liv uiz",
+      "en": "What were you like as a kid?",
+      "es": "¿Cómo eras de niño o niña?",
+      "say": "uat uer iu laik as a kid",
       "answer": "p1",
       "keywords": [
-        "lived"
+        "kid"
       ]
     },
     {
       "id": "q2",
-      "en": "What did you have at home?",
-      "es": "¿Qué tenían en la casa?",
-      "say": "uat did iu jav at joum",
-      "answer": "p2",
+      "en": "Who do you talk to now?",
+      "es": "¿Con quién hablas ahora?",
+      "say": "ju du iu tok tu nau",
+      "answer": "p3",
       "keywords": [
-        "had"
+        "now"
       ]
     },
     {

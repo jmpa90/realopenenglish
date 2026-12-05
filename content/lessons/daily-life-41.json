@@ -56,49 +56,49 @@
       ]
     },
     {
-      "id": "body",
+      "id": "hurtnow",
       "type": "choice",
-      "ask_es": "Cuando te duele algo, ¿qué es muchas veces?",
+      "ask_es": "¿Te duele algo ahora? Si no, elige «no me duele nada».",
       "options": [
         {
-          "en": "back",
-          "es": "la espalda",
-          "say": "bak"
+          "en": "nothing hurts",
+          "es": "no me duele nada",
+          "say": "NA-zing jerts"
         },
         {
-          "en": "head",
-          "es": "la cabeza",
-          "say": "jed"
+          "en": "my back hurts",
+          "es": "me duele la espalda",
+          "say": "mai bak jerts"
         },
         {
-          "en": "knee",
-          "es": "la rodilla",
-          "say": "nii"
+          "en": "my head hurts",
+          "es": "me duele la cabeza",
+          "say": "mai jed jerts"
         },
         {
-          "en": "neck",
-          "es": "el cuello",
-          "say": "nek"
+          "en": "my knee hurts",
+          "es": "me duele la rodilla",
+          "say": "mai nii jerts"
         },
         {
-          "en": "stomach",
-          "es": "el estómago",
-          "say": "STA-mak"
+          "en": "my neck hurts",
+          "es": "me duele el cuello",
+          "say": "mai nek jerts"
         },
         {
-          "en": "shoulder",
-          "es": "el hombro",
-          "say": "SHOUL-der"
+          "en": "my stomach hurts",
+          "es": "me duele el estómago",
+          "say": "mai STA-mak jerts"
         },
         {
-          "en": "leg",
-          "es": "la pierna",
-          "say": "leg"
+          "en": "my leg hurts",
+          "es": "me duele la pierna",
+          "say": "mai leg jerts"
         },
         {
-          "en": "hand",
-          "es": "la mano",
-          "say": "jand"
+          "en": "my hand hurts",
+          "es": "me duele la mano",
+          "say": "mai jand jerts"
         }
       ]
     },
@@ -149,9 +149,9 @@
     },
     {
       "id": "p2",
-      "en": "Sometimes my {body} hurts.",
-      "es": "A veces me duele {body}.",
-      "say": "SAM-taims mai {body} jerts"
+      "en": "Right now {hurtnow}.",
+      "es": "Ahora {hurtnow}.",
+      "say": "rait nau {hurtnow}"
     },
     {
       "id": "p3",
@@ -187,11 +187,6 @@
       "en": "today",
       "es": "hoy",
       "say": "tu-DEI"
-    },
-    {
-      "en": "hurts",
-      "es": "duele",
-      "say": "jerts"
     },
     {
       "en": "So",
@@ -254,9 +249,9 @@
       "say": "ai fiil"
     },
     {
-      "en": "hurts",
-      "es": "duele",
-      "say": "jerts"
+      "en": "today",
+      "es": "hoy",
+      "say": "tu-DEI"
     },
     {
       "en": "take care",
@@ -288,11 +283,11 @@
     },
     {
       "type": "fill_gap",
-      "phrase": "p2",
-      "gap": "hurts",
+      "phrase": "p1",
+      "gap": "feel",
       "options": [
-        "hurts",
         "feel",
+        "think",
         "today"
       ]
     }
@@ -315,7 +310,7 @@
       "say": "ar iu ou-KEI",
       "answer": "p2",
       "keywords": [
-        "hurts"
+        "now"
       ]
     },
     {
