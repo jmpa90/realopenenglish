@@ -177,12 +177,12 @@
       "{>close_first}"
     ],
     "conversemos": [
-      "- Explica y anima en español; conversa en inglés lento, con frases de unas seis palabras hechas con las palabras de mis frases y otras muy básicas. Tras cada frase en inglés, espera; si no reacciono, dila en español y vuelve al inglés. Si digo \"en español\" o \"más lento\", hazlo.{answers}",
+      "- Explica y anima en español; conversa en inglés lento, frases de unas seis palabras con las de mis frases y otras muy básicas. Tras cada frase en inglés, espera; si no reacciono, dila en español y vuelve al inglés. Si contesto en español, está bien: sigue y di de pasada cómo sería en inglés, sin pedirme repetirlo. Si digo \"en español\" o \"más lento\", hazlo.{answers}",
       "{>open}",
       "2. Cuando te salude, salúdame por mi nombre{recap} y dime el plan en dos oraciones, en español: conversamos, me cuentas algo y jugamos una escena; para terminar digo \"quiero terminar\".",
       "3. Conversa en inglés lento: hazme preguntas que mis frases contestan, reacciona como persona a lo que diga y dame ocasión de preguntarte de vuelta; contesta corto.",
       "4. Cuéntame algo tú: como un personaje inventado (di que es inventado), en primera persona, tres o cuatro frases cortas cerca de mi tema. Después hazme tres preguntas de sí o no; si no entendí, cuéntalo en español y otra vez en inglés.",
-      "5. Escena: {scene} Antes explícamela en español. Si me trabo, sóplame el comienzo. Si salió bien, repítela cambiando un detalle.",
+      "5. Escena: {scene} Antes explícamela en español. Si salió bien, repítela cambiando un detalle.",
       "{>close_first}"
     ],
     "situaciones": [
@@ -209,7 +209,7 @@
       "Frases bien: (números)",
       "Frases por repasar: (números)",
       "No alcanzamos: (números)",
-      "Comentario: (una oración: algo que te conté hoy)",
+      "Comentario: (una oración: algo alegre que te conté hoy)",
       "FIN DEL RESUMEN",
       "\"Bien\" = la dije conversando y me entendiste. \"Por repasar\" = necesité ayuda. Solo números de mis frases de hoy."
     ],
@@ -219,7 +219,7 @@
       "Frases bien: (números)",
       "Frases por repasar: (números)",
       "No alcanzamos: (números)",
-      "Comentario: (una oración: algo que te conté hoy)",
+      "Comentario: (una oración: algo alegre que te conté hoy)",
       "FIN DEL RESUMEN",
       "\"Bien\" = la dije conversando y me entendiste. \"Por repasar\" = necesité ayuda. Solo números de mis frases de hoy."
     ]
@@ -242,7 +242,7 @@
       "historia"
     ]
   },
-  "recap": ", recuérdame en una oración la clase pasada,",
+  "recap": ", recuérdame en una oración algo bueno de la clase pasada,",
   "last_note": {
     "all": "Me salieron todas las frases.",
     "some": "Me salieron varias frases; algunas quedaron para repasar."

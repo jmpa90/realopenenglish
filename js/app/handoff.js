@@ -8,7 +8,7 @@
 const ICON_SEND = '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#17203a"/><path d="M12 17V8M8 11.5 12 7.5l4 4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICON_VOICE = '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#17203a"/><path d="M7.5 10.5v3M10.5 8v8M13.5 9.5v5M16.5 11v2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
 const tutorSteps = (ci, h) => `<ol class="steps">
-      <li>Toca el botón «Abrir mi clase en ChatGPT», abajo. Se abre <b>otra ventana</b> con ChatGPT. ${h.fits ? 'Tu clase ya va escrita en el cuadro donde se escriben los mensajes.' : 'Tu clase queda copiada en tu teléfono: mantén el dedo apretado sobre el cuadro donde se escriben los mensajes hasta que aparezca la palabra «Pegar», y tócala.'}</li>
+      <li>Toca el botón «Abrir la conversación en ChatGPT», abajo. Se abre <b>otra ventana</b> con ChatGPT. ${h.fits ? 'El mensaje para tu profe ya va escrito en el cuadro donde se escriben los mensajes.' : 'El mensaje para tu profe queda copiado en tu teléfono: mantén el dedo apretado sobre el cuadro donde se escriben los mensajes hasta que aparezca la palabra «Pegar», y tócala.'}</li>
       <li>Si ChatGPT te pide una cuenta, puedes pedirle ayuda a alguien de tu casa, o saltarte este paso. Con la cuenta lista, vuelve aquí y toca el botón otra vez.</li>
       <li>Toca la flecha que apunta hacia arriba${ICON_SEND}, a la derecha del cuadro, para <b>enviar</b> el texto. ChatGPT contesta por escrito: «Listo, ${esc(user.name)}…».</li>
       <li>Toca el botón de <b>voz</b>${ICON_VOICE}, al lado del cuadro: es redondo y tiene unas rayitas, como ondas de sonido. Di: <b>«hola profe»</b>. Tu profe te contesta hablando${stageOf(ci).stage === 'historia' ? '' : ', en español'}, y conversan.</li>
@@ -24,7 +24,7 @@ function tutorFlow(ci) {
   if (c.note || c.self) {
     const hard = c.self && c.self.hard && info.phrases[c.self.hard - 1];
     const at = k => c.note[k].map(n => info.phrases[n - 1]).filter(Boolean);
-    return `<div class="card quiet" id="handoffDone"><h3>Tu clase con tu profe</h3>
+    return `<div class="card quiet" id="handoffDone"><h3>Tu conversación con tu profe</h3>
         ${c.note ? `<p>Guardé el resumen de tu profe.</p>
           ${at('ok').length ? `<p>Estas ya te salen: ${phraseList(at('ok'))}.</p>` : ''}
           ${at('review').length ? `<p>Estas vuelven en tu próximo repaso: ${phraseList(at('review'))}.</p>` : ''}
@@ -38,12 +38,12 @@ function tutorFlow(ci) {
   const solo = `<button class="btn btn-ghost full" id="tutorSolo" data-a="tutorSolo" data-ci="${ci}">Hoy prefiero seguir solo aquí</button>`;
   if (c.w) {
     const two = ui.two && ui.two.ci === ci ? ui.two : null, sr = C.handoff.self_report;
-    return `<div class="card" id="handoffWait"><h3>🗣️ Tu clase con tu profe</h3>
+    return `<div class="card" id="handoffWait"><h3>🗣️ Tu conversación con tu profe</h3>
         ${two && two.how ? `<p><b>${esc(sr.ask_hard)}</b></p><div class="stack">${info.phrases.map((p, i) => `<button class="opt" data-a="twoHard" data-v="${i + 1}">${esc(p.en)}</button>`).join('')}
             <button class="opt" data-a="twoHard" data-v="0">${esc(sr.hard_none)}</button></div>`
       : `<p><b>${esc(sr.ask_how)}</b></p><p class="small soft">Cuando termines de hablar con tu profe, cuéntame aquí. No es una nota: es para saber qué repasar.</p>
           <div class="stack">${sr.how.map(x => `<button class="opt" data-a="twoHow" data-ci="${ci}" data-v="${x.id}">${esc(x.label)}</button>`).join('')}</div>
-          <p><a class="btn btn-ghost full" href="${esc(url)}" target="_blank" rel="noopener" data-a="gptOpen" data-ci="${ci}">Abrir mi clase en ChatGPT otra vez</a></p>
+          <p><a class="btn btn-ghost full" href="${esc(url)}" target="_blank" rel="noopener" data-a="gptOpen" data-ci="${ci}">Abrir la conversación en ChatGPT otra vez</a></p>
           <details><summary>Ver los pasos otra vez</summary>${tutorSteps(ci, h)}</details>
           <details id="noteBox" ${ui.noteMsg ? 'open' : ''}><summary>¿Tu profe te escribió un resumen? Puedes traerlo (opcional)</summary>
             <p class="small soft">Si lo traes, la próxima vez tu profe sabe de qué conversaron y sigue desde ahí. Al terminar, tu profe escribe un mensaje que empieza con RESUMEN DE CLASE. Para traerlo: mantén el dedo apretado sobre ese mensaje hasta que aparezca «Copiar», y tócalo. Vuelve aquí, mantén el dedo apretado en el cuadro de abajo hasta que aparezca «Pegar», y tócalo. Si no te resulta, no importa: con los botones de arriba basta.</p>
@@ -69,8 +69,8 @@ function tutorFlow(ci) {
       <p class="soft">Tu clase ya está completa. Esto es un extra, en ChatGPT, una aplicación de otra empresa. Si nunca lo has usado, está bien saltarlo, o hacerlo con alguien de tu casa al lado.</p>
       <p class="small soft">La versión gratis puede limitar el tiempo de voz; si te pide pagar, no hace falta.</p>
       <div class="card">${tutorSteps(ci, h)}
-        <a class="btn btn-primary full" id="gptOpen" href="${esc(url)}" target="_blank" rel="noopener" data-a="gptOpen" data-ci="${ci}">Abrir mi clase en ChatGPT</a>
-        ${h.fits ? '<details><summary>¿El cuadro de ChatGPT aparece vacío?</summary><p class="small soft">Tu clase quedó copiada en tu teléfono. Mantén el dedo apretado sobre el cuadro vacío hasta que aparezca la palabra «Pegar», y tócala.</p></details>' : ''}
+        <a class="btn btn-primary full" id="gptOpen" href="${esc(url)}" target="_blank" rel="noopener" data-a="gptOpen" data-ci="${ci}">Abrir la conversación en ChatGPT</a>
+        ${h.fits ? '<details><summary>¿El cuadro de ChatGPT aparece vacío?</summary><p class="small soft">El mensaje para tu profe quedó copiado en tu teléfono. Mantén el dedo apretado sobre el cuadro vacío hasta que aparezca la palabra «Pegar», y tócala.</p></details>' : ''}
         <details><summary>Ver lo que le enviamos al profe</summary><pre class="handoff" id="handoffText">${esc(h.text)}</pre>
         <button class="btn btn-ghost btn-sm" data-a="gptCopy" data-ci="${ci}">Copiar el texto</button></details></div>
       ${solo}</div>`;

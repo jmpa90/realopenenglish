@@ -3,9 +3,9 @@ content/handoff.json."""
 import re
 import unicodedata
 from .limits import FORMAT, MAX_PHRASE_CHARS, PHRASES, SLOT_RE
+from .spanish import strip_accents
 
 UNITS = 12   # the twelve weeks of docs/course-plan.md
-from .spanish import strip_accents
 
 
 # ---------- Hand-off ----------

@@ -16,7 +16,7 @@ module.exports = {
     for (const t of ['Camila', '1. I like Formula 1. = Me gusta la Fórmula 1.', 'RESUMEN DE CLASE', 'ninguna, es mi primera clase', 'Háblame en femenino.',
       'Ninguna otra palabra en inglés', 'Nunca me apures', 'si me quedo en silencio, dame tiempo', 'salúdame por mi nombre y dime el plan', 'Hoy no quiero otra clase: quiero conversar contigo unos 10 minutos',
       'De mí solo sabes lo que dice esta página', 'Escena: tú eres Sam']) has(hand, t);
-    hasNot(hand, 'recuérdame en una oración la clase pasada', 'a first class has no class to recap');
+    hasNot(hand, 'recuérdame en una oración', 'a first class has no class to recap');
     hasNot(hand, 'Trátame de', 'tú or usted only when she chose it (tester round 2)');
     assert.ok(hand.length <= 4600 && !/\d de \d/.test(hand), 'the text fits the link and carries no score: ' + hand.length);
     lived();
@@ -32,7 +32,7 @@ module.exports = {
     assert.ok(r.card.includes('Tu clase 2') && r.seen.includes('recall'), r.card);
     await toTutor(page);
     const hand2 = await page.locator('#handoffText').evaluate(e => e.textContent);
-    has(hand2, 'algunas quedaron para repasar'); has(hand2, 'Mi profe anotó: "Muy buen comienzo."', 'what the tutor wrote down is the thread of the next conversation'); has(hand2, 'R1. '); has(hand2, 'recuérdame en una oración la clase pasada');
+    has(hand2, 'algunas quedaron para repasar'); has(hand2, 'Mi profe anotó: "Muy buen comienzo."', 'what the tutor wrote down is the thread of the next conversation'); has(hand2, 'R1. '); has(hand2, 'recuérdame en una oración algo bueno de la clase pasada');
     assert.ok(!/\d de \d/.test(hand2), 'the last class is never sent as a count');
     hasNot(await note(page, 'NOTA DE CLASE\nFrases bien: -\nFrases por repasar: -\nNo alcanzamos: 1, 2, 3\nFIN DE NOTA', 'No alcanzaron a ver las frases'), 'Audífonos', 'only the first class with the tutor leaves a keepsake');
     r = await startClass(page, 'formula1-3');
