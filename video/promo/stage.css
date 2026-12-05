@@ -1,0 +1,43 @@
+/* The look of the promo videos: design D (docs/design-applied.md), at video size. */
+@font-face { font-family: "Bricolage Grotesque"; src: url(/assets/fonts/bricolage-grotesque-wght.woff2) format("woff2"); font-weight: 600 800; }
+@font-face { font-family: "Lexend"; src: url(/assets/fonts/lexend-wght.woff2) format("woff2"); font-weight: 400 600; }
+:root {
+  --page: #fffcf8; --sheet: #fff; --ink: #1f2d5c; --ink-2: #555a63; --primary: #3e63dd; --primary-2: #2f4cb3;
+  --soft: #eef3ff; --sun: #ffc53d; --sun-2: #e2a336; --sun-soft: #fff3c4; --coral: #c2290c; --green: #18794e;
+  --edge: #e6dfd6; --read: "Bricolage Grotesque", system-ui, sans-serif; --ui: "Lexend", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--page); overflow: hidden; }
+#stage { position: relative; overflow: hidden; background: var(--page); color: var(--ink); font-family: var(--ui); }
+#stage > *, .abs { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+.h1 { font-family: var(--read); font-weight: 800; letter-spacing: -.025em; line-height: 1.04; color: var(--ink); text-wrap: balance; }
+.h2 { font-family: var(--read); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: var(--ink); text-wrap: balance; }
+.p { font-family: var(--ui); font-weight: 400; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
+.mark { background: var(--sun); border-radius: .18em; padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.blue { color: var(--primary); }
+.eyebrow { font-family: var(--ui); font-weight: 600; color: var(--coral); letter-spacing: .01em; }
+/* the wordmark, as on the page: "Ya" in ink, "entendí" in blue over a yellow line */
+.brand { font-family: var(--read); font-weight: 800; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+.brand i { font-style: normal; color: var(--primary); position: relative; }
+.brand i::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.12em; height: .12em; border-radius: .1em; background: var(--sun); }
+/* a phone: the real screen inside a plain frame */
+.phone { background: var(--ink); box-shadow: 0 40px 80px -30px rgba(31, 45, 92, .45), 0 12px 24px -12px rgba(31, 45, 92, .3); }
+.phone .scr { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--page); }
+.phone .scr img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
+.phone .notch { position: absolute; left: 50%; top: 2.6%; width: 26%; height: 2.4%; transform: translateX(-50%); background: var(--ink); border-radius: 99px; z-index: 3; }
+.card { background: var(--sheet); border: 3px solid var(--edge); border-radius: 36px; }
+.chip { display: inline-flex; align-items: center; gap: .4em; font-family: var(--ui); font-weight: 600; color: var(--ink); background: var(--sheet); border: 3px solid var(--ink); border-radius: 999px; padding: .35em .9em; white-space: nowrap; }
+.chip.on { background: var(--soft); border-color: var(--primary); }
+.chip.sun { background: var(--sun-soft); border-color: var(--sun-2); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .45em; font-family: var(--ui); font-weight: 600; border-radius: .7em; padding: .55em 1.1em; white-space: nowrap; }
+.btn.primary { background: var(--primary); color: #fff; box-shadow: 0 .22em 0 var(--primary-2); }
+.btn.sun { background: var(--sun); color: var(--ink); box-shadow: 0 .22em 0 var(--sun-2); }
+.ic { width: 1em; height: 1em; flex: none; }
+.ic svg { width: 100%; height: 100%; display: block; }
+/* captions: burned in, for people who watch without sound */
+.cap { display: flex; justify-content: center; pointer-events: none; }
+.cap span { display: inline-block; max-width: 86%; text-align: center; font-family: var(--ui); font-weight: 600; color: #fff; background: rgba(31, 45, 92, .94); border-radius: .5em; padding: .28em .7em .34em; line-height: 1.32; text-wrap: balance; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.bubble { font-family: var(--ui); font-weight: 500; border-radius: 1.1em; padding: .7em 1em; line-height: 1.35; }
+.bubble.them { background: var(--sheet); border: 3px solid var(--edge); color: var(--ink); border-bottom-left-radius: .25em; }
+.bubble.me { background: var(--primary); color: #fff; border-bottom-right-radius: .25em; }
+.dot { border-radius: 50%; }

@@ -60,7 +60,7 @@ jobs:
       # The page's own matching, hand-off and note code against the content files and the reference algorithms.
       - name: Page logic tests
         run: |
-          for f in sw.js js/*.js js/app/*.js intro/intro.js tests/*.test.js tests/live_check.js tests/live/*.js tests/live/sections/*.js; do node --check "$f"; done
+          for f in sw.js js/*.js js/app/*.js intro/intro.js video/promo/*.js video/promo/videos/*.js tests/*.test.js tests/live_check.js tests/live/*.js tests/live/sections/*.js; do node --check "$f"; done
           # js/app/ shares one scope: read as one module, a top-level name declared in two files is an error.
           cat js/app/*.js | node --input-type=module --check
           node tests/logic.test.js
