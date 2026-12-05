@@ -1,0 +1,334 @@
+{
+  "format": 2,
+  "id": "family-26",
+  "topic": "family",
+  "lesson": 26,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Un día en familia",
+  "goal_es": "Vas a poder contar cada cuánto ves a tu familia, qué hacen primero y después, y a qué hora vuelves. Y preguntarle a otra persona cada cuánto ve a la suya.",
+  "slots": [
+    {
+      "id": "famfreq",
+      "type": "choice",
+      "ask_es": "¿Cada cuánto ves a tu familia, normalmente?",
+      "options": [
+        {
+          "en": "every day",
+          "es": "todos los días",
+          "say": "EV-ri dei"
+        },
+        {
+          "en": "twice a week",
+          "es": "dos veces a la semana",
+          "say": "tuais a uiik"
+        },
+        {
+          "en": "once a week",
+          "es": "una vez a la semana",
+          "say": "uans a uiik"
+        },
+        {
+          "en": "every weekend",
+          "es": "todos los fines de semana",
+          "say": "EV-ri UIIK-end"
+        },
+        {
+          "en": "once a month",
+          "es": "una vez al mes",
+          "say": "uans a manz"
+        },
+        {
+          "en": "on birthdays",
+          "es": "en los cumpleaños",
+          "say": "on BERZ-deis"
+        },
+        {
+          "en": "on holidays",
+          "es": "en las fiestas",
+          "say": "on JA-li-deis"
+        },
+        {
+          "en": "twice a year",
+          "es": "dos veces al año",
+          "say": "tuais a yir"
+        }
+      ]
+    },
+    {
+      "id": "famthen",
+      "type": "choice",
+      "ask_es": "Después de comer, ¿qué hacen?",
+      "options": [
+        {
+          "en": "talk a lot",
+          "es": "conversamos mucho",
+          "say": "tok a lat"
+        },
+        {
+          "en": "go walking",
+          "es": "salimos a caminar",
+          "say": "gou UO-king"
+        },
+        {
+          "en": "watch TV",
+          "es": "vemos tele",
+          "say": "uach ti-VII"
+        },
+        {
+          "en": "play cards",
+          "es": "jugamos cartas",
+          "say": "plei kards"
+        },
+        {
+          "en": "have tea",
+          "es": "tomamos once",
+          "say": "jav tii"
+        },
+        {
+          "en": "rest",
+          "es": "descansamos",
+          "say": "rest"
+        },
+        {
+          "en": "look at photos",
+          "es": "vemos fotos",
+          "say": "luk at FOU-tous"
+        },
+        {
+          "en": "play outside",
+          "es": "jugamos afuera",
+          "say": "plei aut-SAID"
+        }
+      ]
+    },
+    {
+      "id": "gohome",
+      "type": "choice",
+      "ask_es": "¿A qué hora vuelves a tu casa?",
+      "options": [
+        {
+          "en": "five",
+          "es": "las cinco",
+          "say": "faiv"
+        },
+        {
+          "en": "six",
+          "es": "las seis",
+          "say": "siks"
+        },
+        {
+          "en": "seven",
+          "es": "las siete",
+          "say": "SE-ven"
+        },
+        {
+          "en": "eight",
+          "es": "las ocho",
+          "say": "eit"
+        },
+        {
+          "en": "nine",
+          "es": "las nueve",
+          "say": "nain"
+        },
+        {
+          "en": "ten",
+          "es": "las diez",
+          "say": "ten"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I usually see my family {famfreq}.",
+      "es": "Normalmente veo a mi familia {famfreq}.",
+      "say": "ai IU-yu-a-li sii mai FA-mi-li {famfreq}"
+    },
+    {
+      "id": "p2",
+      "en": "First, we have lunch together.",
+      "es": "Primero almorzamos juntos.",
+      "say": "ferst ui jav lanch tu-GUE-der"
+    },
+    {
+      "id": "p3",
+      "en": "Then we {famthen}.",
+      "es": "Después {famthen}.",
+      "say": "den ui {famthen}"
+    },
+    {
+      "id": "p4",
+      "en": "How often do you see your family?",
+      "es": "¿Cada cuánto ves a tu familia?",
+      "say": "jau O-fen du iu sii ior FA-mi-li",
+      "reply": {
+        "en": "Once a week.",
+        "es": "Una vez a la semana.",
+        "say": "uans a uiik"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I usually go home at {gohome}.",
+      "es": "Normalmente vuelvo a la casa a {gohome}.",
+      "say": "ai IU-yu-a-li gou joum at {gohome}"
+    }
+  ],
+  "words": [
+    {
+      "en": "usually",
+      "es": "normalmente",
+      "say": "IU-yu-a-li",
+      "note_es": "Va antes de la acción: I usually see."
+    },
+    {
+      "en": "First",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "Then",
+      "es": "después, luego",
+      "say": "den"
+    },
+    {
+      "en": "have lunch",
+      "es": "almorzar",
+      "say": "jav lanch"
+    },
+    {
+      "en": "How often",
+      "es": "cada cuánto",
+      "say": "jau O-fen"
+    },
+    {
+      "en": "go home",
+      "es": "volver a la casa",
+      "say": "gou joum"
+    }
+  ],
+  "tip": {
+    "id": "first-then",
+    "title_es": "Primero y después: «First» y «Then»",
+    "scene_es": "Cuentas cómo es un día con tu familia.",
+    "phrases": [
+      "p2",
+      "p3"
+    ],
+    "focus": [
+      "First",
+      "Then"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«First» y «Then» van al principio, como «primero» y «después». Ordenan lo que cuentas."
+  },
+  "hunt": [
+    {
+      "en": "usually",
+      "es": "normalmente",
+      "say": "IU-yu-a-li"
+    },
+    {
+      "en": "First",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "once a week",
+      "es": "una vez a la semana",
+      "say": "uans a uiik",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "First",
+      "options": [
+        "First",
+        "Then",
+        "usually"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "usually",
+      "options": [
+        "usually",
+        "First",
+        "Then"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How often do you see your family?",
+      "es": "¿Cada cuánto ves a tu familia?",
+      "say": "jau O-fen du iu sii ior FA-mi-li",
+      "answer": "p1",
+      "keywords": [
+        "usually",
+        "see"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do first?",
+      "es": "¿Qué hacen primero?",
+      "say": "uat du iu du ferst",
+      "answer": "p2",
+      "keywords": [
+        "first",
+        "lunch"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What time do you go home?",
+      "es": "¿A qué hora vuelves a tu casa?",
+      "say": "uat taim du iu gou joum",
+      "answer": "p5",
+      "keywords": [
+        "home"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-18",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "family-9",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-22",
+      "phrase": "p3"
+    }
+  ]
+}
