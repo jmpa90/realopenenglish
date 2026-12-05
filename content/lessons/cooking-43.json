@@ -1,0 +1,329 @@
+{
+  "format": 2,
+  "id": "cooking-43",
+  "topic": "cooking",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que opino de la comida",
+  "goal_es": "Vas a poder decir qué comida encuentras una delicia, cómo te sientes después de un almuerzo grande y preguntar si algo está muy salado.",
+  "slots": [
+    {
+      "id": "chfood",
+      "type": "choice",
+      "ask_es": "¿Qué comida encuentras una delicia?",
+      "options": [
+        {
+          "en": "pastel de choclo",
+          "es": "el pastel de choclo",
+          "say": "pas-TEL de CHO-klo"
+        },
+        {
+          "en": "cazuela",
+          "es": "la cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "charquican",
+          "es": "el charquicán",
+          "say": "char-ki-KAN"
+        },
+        {
+          "en": "Chilean food",
+          "es": "la comida chilena",
+          "say": "chi-LE-an fud"
+        },
+        {
+          "en": "Peruvian food",
+          "es": "la comida peruana",
+          "say": "pe-RU-vi-an fud"
+        },
+        {
+          "en": "homemade bread",
+          "es": "el pan amasado",
+          "say": "JOUM-meid bred"
+        }
+      ]
+    },
+    {
+      "id": "aflunch",
+      "type": "choice",
+      "ask_es": "¿Cómo te sientes después de un almuerzo grande?",
+      "options": [
+        {
+          "en": "sleepy",
+          "es": "con sueño",
+          "say": "SLII-pi"
+        },
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "full",
+          "es": "[lleno/a]",
+          "say": "ful"
+        },
+        {
+          "en": "heavy",
+          "es": "[pesado/a]",
+          "say": "JE-vi"
+        }
+      ]
+    },
+    {
+      "id": "maybe",
+      "type": "choice",
+      "ask_es": "¿Qué podrías preparar mañana?",
+      "options": [
+        {
+          "en": "bread",
+          "es": "pan",
+          "say": "bred"
+        },
+        {
+          "en": "a cake",
+          "es": "una torta",
+          "say": "a keik"
+        },
+        {
+          "en": "cazuela",
+          "es": "cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "something new",
+          "es": "algo nuevo",
+          "say": "SAM-zing nu"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I think {chfood} is delicious.",
+      "es": "Creo que {chfood} es una delicia.",
+      "say": "ai zink {chfood} is di-LI-shas"
+    },
+    {
+      "id": "p2",
+      "en": "I feel {aflunch} after a big lunch.",
+      "es": "Después de un almuerzo grande me siento {aflunch}.",
+      "say": "ai fiil {aflunch} AF-ter a big lanch"
+    },
+    {
+      "id": "p3",
+      "en": "Maybe I'm going to make {maybe} tomorrow.",
+      "es": "A lo mejor mañana preparo {maybe}.",
+      "say": "MEI-bi aim GOU-ing tu meik {maybe} tu-MA-rou"
+    },
+    {
+      "id": "p4",
+      "en": "Do you think it's too salty?",
+      "es": "¿Crees que está muy salado?",
+      "say": "du iu zink its tu SOL-ti",
+      "reply": {
+        "en": "No, I think it's perfect.",
+        "es": "No, creo que está perfecto.",
+        "say": "nou ai zink its PER-fekt"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I ate too much. My stomach hurts.",
+      "es": "Comí demasiado. Me duele el estómago.",
+      "say": "ai eit tu mach mai STA-mak jerts"
+    }
+  ],
+  "words": [
+    {
+      "en": "big",
+      "es": "grande",
+      "say": "big"
+    },
+    {
+      "en": "Maybe",
+      "es": "a lo mejor, quizás",
+      "say": "MEI-bi"
+    },
+    {
+      "en": "salty",
+      "es": "salado, salada",
+      "say": "SOL-ti"
+    },
+    {
+      "en": "stomach",
+      "es": "estómago",
+      "say": "STA-mak"
+    },
+    {
+      "en": "hurts",
+      "es": "duele",
+      "say": "jerts",
+      "note_es": "My stomach hurts es «me duele el estómago»."
+    }
+  ],
+  "tip": {
+    "id": "i-think",
+    "title_es": "I think: lo que opinas",
+    "scene_es": "Cuentas qué comida encuentras una delicia.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "I think"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "Creo que",
+          "en": "I think"
+        },
+        {
+          "es": "{chfood}",
+          "en": "{chfood}"
+        },
+        {
+          "es": "es una delicia",
+          "en": "is delicious"
+        }
+      ]
+    },
+    "text_es": "«Creo que» es «I think». En inglés no hace falta el «que».",
+    "why_es": "En español decimos «creo que es rico». En inglés basta con «I think it's good»: el que se puede dejar fuera, y casi siempre se deja."
+  },
+  "listen": {
+    "title_es": "Dos personas en la mesa",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Is the food good?",
+        "es": "¿Está buena la comida?",
+        "say": "is de fud gud"
+      },
+      {
+        "who": "b",
+        "en": "Yes, I think it's delicious.",
+        "es": "Sí, creo que está deliciosa.",
+        "say": "ies ai zink its di-LI-shas"
+      },
+      {
+        "who": "a",
+        "en": "Is it too salty?",
+        "es": "¿Está muy salada?",
+        "say": "is it tu SOL-ti"
+      },
+      {
+        "who": "b",
+        "en": "I don't think so.",
+        "es": "No creo.",
+        "say": "ai dount zink sou"
+      }
+    ],
+    "about_es": [
+      "De la comida",
+      "De un viaje",
+      "Del trabajo"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "salty",
+      "es": "salado",
+      "say": "SOL-ti"
+    },
+    {
+      "en": "maybe",
+      "es": "a lo mejor",
+      "say": "MEI-bi"
+    },
+    {
+      "en": "too much salt",
+      "es": "demasiada sal",
+      "say": "tu mach solt",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "Maybe",
+      "options": [
+        "Maybe",
+        "big",
+        "salty"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you think of Chilean food?",
+      "es": "¿Qué te parece la comida chilena?",
+      "say": "uat du iu zink ov chi-LE-an fud",
+      "answer": "p1",
+      "keywords": [
+        "think"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How do you feel after lunch?",
+      "es": "¿Cómo te sientes después de almorzar?",
+      "say": "jau du iu fiil AF-ter lanch",
+      "answer": "p2",
+      "keywords": [
+        "feel"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What are you going to make tomorrow?",
+      "es": "¿Qué vas a preparar mañana?",
+      "say": "uat ar iu GOU-ing tu meik tu-MA-rou",
+      "answer": "p3",
+      "keywords": [
+        "maybe"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-41",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-41",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-37",
+      "phrase": "p2"
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "format": 2,
+  "id": "cooking-41",
+  "topic": "cooking",
+  "lesson": 41,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo me siento en la cocina",
+  "goal_es": "Vas a poder decir cómo te sientes en la cocina, qué opinas de tu plato y qué preparas cuando estás [cansado/a].",
+  "slots": [
+    {
+      "id": "feelc",
+      "type": "choice",
+      "ask_es": "¿Cómo te sientes en la cocina?",
+      "options": [
+        {
+          "en": "relaxed",
+          "es": "[relajado/a]",
+          "say": "ri-LAKST"
+        },
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "calm",
+          "es": "[tranquilo/a]",
+          "say": "kam"
+        },
+        {
+          "en": "free",
+          "es": "libre",
+          "say": "fri"
+        },
+        {
+          "en": "nervous",
+          "es": "[nervioso/a]",
+          "say": "NER-vas"
+        }
+      ]
+    },
+    {
+      "id": "mydish",
+      "type": "choice",
+      "ask_es": "¿Qué plato te queda bien?",
+      "options": [
+        {
+          "en": "cazuela",
+          "es": "cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "bread",
+          "es": "pan",
+          "say": "bred"
+        },
+        {
+          "en": "soup",
+          "es": "sopa",
+          "say": "sup"
+        },
+        {
+          "en": "rice",
+          "es": "arroz",
+          "say": "rais"
+        },
+        {
+          "en": "cake",
+          "es": "torta",
+          "say": "keik"
+        },
+        {
+          "en": "salad",
+          "es": "ensalada",
+          "say": "SA-lad"
+        },
+        {
+          "en": "pasta",
+          "es": "pasta",
+          "say": "PAS-ta"
+        },
+        {
+          "en": "barbecue",
+          "es": "asado",
+          "say": "BAR-bi-kiu"
+        }
+      ]
+    },
+    {
+      "id": "easy",
+      "type": "choice",
+      "ask_es": "¿Qué preparas cuando estás [cansado/a]?",
+      "options": [
+        {
+          "en": "something easy",
+          "es": "algo fácil",
+          "say": "SAM-zing II-si"
+        },
+        {
+          "en": "soup",
+          "es": "una sopa",
+          "say": "sup"
+        },
+        {
+          "en": "eggs",
+          "es": "huevos",
+          "say": "egs"
+        },
+        {
+          "en": "a sandwich",
+          "es": "un sándwich",
+          "say": "a SAND-uich"
+        },
+        {
+          "en": "tea and bread",
+          "es": "once",
+          "say": "tii and bred"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I feel {feelc} in the kitchen.",
+      "es": "En la cocina me siento {feelc}.",
+      "say": "ai fiil {feelc} in de KI-chen"
+    },
+    {
+      "id": "p2",
+      "en": "I think my {mydish} is very good.",
+      "es": "Creo que mi {mydish} me queda muy bien.",
+      "say": "ai zink mai {mydish} is VE-ri gud"
+    },
+    {
+      "id": "p3",
+      "en": "I'm tired, so I'm making {easy}.",
+      "es": "Estoy [cansado/a], así que estoy preparando {easy}.",
+      "say": "aim TAI-erd sou aim MEI-king {easy}"
+    },
+    {
+      "id": "p4",
+      "en": "What do you think?",
+      "es": "¿Qué te parece?",
+      "say": "uat du iu zink",
+      "reply": {
+        "en": "I think it's delicious.",
+        "es": "Creo que está delicioso.",
+        "say": "ai zink its di-LI-shas"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I don't think so. It's very good.",
+      "es": "No creo. Está muy bueno.",
+      "say": "ai dount zink sou its VE-ri gud"
+    }
+  ],
+  "words": [
+    {
+      "en": "I feel",
+      "es": "me siento",
+      "say": "ai fiil"
+    },
+    {
+      "en": "I think",
+      "es": "creo, pienso",
+      "say": "ai zink",
+      "note_es": "I think + lo que opinas: «I think it's good»."
+    },
+    {
+      "en": "tired",
+      "es": "[cansado/a]",
+      "say": "TAI-erd"
+    },
+    {
+      "en": "so",
+      "es": "así que",
+      "say": "sou"
+    }
+  ],
+  "tip": {
+    "id": "so",
+    "title_es": "So: lo que pasa, y entonces lo que haces",
+    "scene_es": "Llegas [cansado/a] y cuentas qué vas a preparar.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "so"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "so",
+        "because"
+      ]
+    },
+    "text_es": "«So» es «así que»: «I'm tired, so…». «Because» es «porque».",
+    "why_es": "So y because unen dos ideas al revés. «I'm tired, so I'm going to make soup»: primero lo que pasa, después lo que haces. «I'm going to make soup because I'm tired»: primero lo que haces, después por qué."
+  },
+  "sound": {
+    "id": "th-z",
+    "title_es": "La th de think",
+    "text_es": "En «think» la th se dice con la lengua entre los dientes, como una s suave.",
+    "words": [
+      {
+        "en": "think",
+        "say": "zink",
+        "mark": "th",
+        "mark_say": "z"
+      }
+    ],
+    "why_es": "Esta th no es una t: «I think» con t suena a otra palabra. Pon la punta de la lengua entre los dientes y deja salir el aire, sin voz. Escucha y repite: think."
+  },
+  "hunt": [
+    {
+      "en": "I think",
+      "es": "creo",
+      "say": "ai zink"
+    },
+    {
+      "en": "tired",
+      "es": "cansado",
+      "say": "TAI-erd"
+    },
+    {
+      "en": "I feel great",
+      "es": "me siento muy bien",
+      "say": "ai fiil greit",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "so",
+      "options": [
+        "so",
+        "think",
+        "feel"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How do you feel in the kitchen?",
+      "es": "¿Cómo te sientes en la cocina?",
+      "say": "jau du iu fiil in de KI-chen",
+      "answer": "p1",
+      "keywords": [
+        "feel"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Is your food good?",
+      "es": "¿Tu comida queda rica?",
+      "say": "is ior fud gud",
+      "answer": "p2",
+      "keywords": [
+        "think"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What are you going to make?",
+      "es": "¿Qué vas a preparar?",
+      "say": "uat ar iu GOU-ing tu meik",
+      "answer": "p3",
+      "keywords": [
+        "tired",
+        "so"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-37",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-39",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "cooking-35",
+      "phrase": "p3"
+    }
+  ]
+}
