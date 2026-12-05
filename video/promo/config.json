@@ -1,18 +1,19 @@
 {
-  "about": "Sizes, lengths and encoding of the promo videos (README.md). 'url' is the address on the end cards; PROMO_URL overrides it at build time.",
+  "about": "Sizes, lengths and encoding of the promo videos (README.md). 'voiceover' adds the Kokoro Spanish voice (off: the owner found it too synthetic; the text is on screen instead). 'url' is the address on the end cards; PROMO_URL overrides it at build time.",
   "url": "d1r7cqnu0knji5.cloudfront.net",
   "site": "https://d1r7cqnu0knji5.cloudfront.net",
   "fps": 30,
-  "music_gain": 0.16,
+  "voiceover": false,
+  "music_gain": 0.2,
   "encode": {
     "short": { "crf": 18, "maxrate": "3.5M", "bufsize": "7M" },
     "long": { "crf": 19, "maxrate": "1.8M", "bufsize": "3.6M" }
   },
   "videos": {
-    "reel": { "w": 1080, "h": 1920, "dur": 30, "enc": "short", "cap": { "y": 1480, "size": 54 }, "seed": 1 },
-    "explainer": { "w": 1920, "h": 1080, "dur": 60, "enc": "long", "cap": { "y": 966, "size": 40 }, "seed": 2 },
-    "spot-familia": { "w": 1080, "h": 1920, "dur": 15, "enc": "short", "cap": { "y": 1480, "size": 54 }, "seed": 3 },
-    "spot-futbol": { "w": 1080, "h": 1920, "dur": 15, "enc": "short", "cap": { "y": 1480, "size": 54 }, "seed": 4 },
-    "spot-trabajo": { "w": 1080, "h": 1920, "dur": 15, "enc": "short", "cap": { "y": 1480, "size": 54 }, "seed": 5 }
+    "reel": { "w": 1080, "h": 1920, "dur": 30, "enc": "short", "cap": { "y": 1450, "size": 62 }, "seed": 1 },
+    "explainer": { "w": 1920, "h": 1080, "dur": 60, "enc": "long", "cap": { "y": 905, "size": 50 }, "seed": 2 },
+    "spot-familia": { "w": 1080, "h": 1920, "dur": 15, "enc": "short", "cap": { "y": 1450, "size": 62 }, "seed": 3 },
+    "spot-futbol": { "w": 1080, "h": 1920, "dur": 15, "enc": "short", "cap": { "y": 1450, "size": 62 }, "seed": 4 },
+    "spot-trabajo": { "w": 1080, "h": 1920, "dur": 15, "enc": "short", "cap": { "y": 1450, "size": 62 }, "seed": 5 }
   }
 }

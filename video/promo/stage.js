@@ -30,6 +30,19 @@
   async function text(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return r.text(); }
   async function json(url) { return JSON.parse(await text(url)); }
 
+  /* The Spanish lines of script.json. With voice-over (config "voiceover": true) each lasts as long as its
+     rendered voice; without it (the default since the owner's review), as long as it takes to read: 14 characters
+     a second, never under 1.4 s. */
+  async function lines(id, cfg) {
+    const script = await json('script.json');
+    const out = {};
+    const heard = cfg.voiceover ? await json('/work/voice/' + id + '/lines.json') : {};
+    for (const [k, l] of Object.entries(script.videos[id].lines)) {
+      out[k] = { text: l.text, dur: cfg.voiceover ? heard[k].dur : Math.max(1.4, l.text.length / 14), file: k + '.wav' };
+    }
+    return out;
+  }
+
   async function start() {
     const id = q.get('video');
     const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
@@ -44,7 +57,7 @@
     const S = {
       W: V.w, H: V.h, D: V.dur, fps: cfg.fps, url: cfg.url, root, cfg,
       vertical: V.h > V.w,
-      lines: await json('/work/voice/' + id + '/lines.json'),
+      lines: await lines(id, cfg),
       durations: await json('/work/app/durations.json'),
       app: {},
       /* An element: html, absolute at x, y (px) inside parent (default the stage). */
@@ -92,12 +105,13 @@
         seqs.push(list);
         return list;
       },
-      /* A voice-over line at time at: its sound, and its caption (unless cap is false). Returns {at, end}. */
+      /* A line at time at: its caption (unless cap is false; then the screen shows it in big type), and its voice
+         when the video has voice-over. Returns {at, end}. */
       vo(lid, at, o) {
         o = o || {};
         const L = S.lines[lid];
         if (!L) throw new Error('no line ' + lid);
-        audio.push({ file: '/work/voice/' + id + '/' + L.file, at, gain: 1, kind: 'voice', dur: L.dur });
+        if (S.cfg.voiceover) audio.push({ file: '/work/voice/' + id + '/' + L.file, at, gain: 1, kind: 'voice', dur: L.dur });
         if (o.cap !== false) S.captions(L.text, at, at + L.dur + (o.hold == null ? 0.35 : o.hold));
         return { at, end: at + L.dur };
       },

@@ -38,8 +38,10 @@ echo "== the real app, from $SITE"
 node capture.js "$SITE" "$WORK/app"
 echo "== the people"
 node peeps.js "$WORK/peeps"
-echo "== the voice"
-"$PROMO_PYTHON" voice.py --model-dir "$WORK/model" --out "$WORK/voice"
+if python3 -c "import json,sys; sys.exit(0 if json.load(open('config.json')).get('voiceover') else 1)"; then
+  echo "== the voice"
+  "$PROMO_PYTHON" voice.py --model-dir "$WORK/model" --out "$WORK/voice"
+fi
 for v in $VIDEOS; do
   echo "== $v"
   node render.js "$v" --work "$WORK" --out "$OUT"

@@ -76,6 +76,8 @@ function durations() {
   const shoot = t => page.evaluate(t => { seek(t); return new Promise(r => requestAnimationFrame(() => r())); }, t);
 
   if (STILLS) {
+    // the timing of the captions, to check the reading time while editing
+    fs.writeFileSync(path.join(OUT, id + '.captions.json'), JSON.stringify(await page.evaluate(() => window.CAPTIONS.map(c => [+c[0].toFixed(2), +c[1].toFixed(2), c[2]]))));
     for (const s of STILLS.split(',')) {
       await shoot(parseFloat(s));
       await page.screenshot({ path: path.join(OUT, `${id}-${s}.png`) });

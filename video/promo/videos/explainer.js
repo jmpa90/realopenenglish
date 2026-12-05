@@ -30,9 +30,7 @@ PROMO.define('explainer', async S => {
   /* the phone, on the right */
   const ph = S.phone({ x: 1330, y: 1200, w: 384, origin: '50% 6%' });
   let t = v.end + 0.9;
-  const phoneIn = t, phoneOut = 50.2;
-  S.key(ph.el, 'y', [[phoneIn, 1200], [phoneIn + 0.9, 80, 'out'], [phoneOut, 80], [phoneOut + 0.8, 1200, 'in']]);
-  S.key(ph.el, 'o', [[phoneIn - 0.01, 0], [phoneIn, 1], [phoneOut + 0.8, 1], [phoneOut + 0.81, 0]]);
+  const phoneIn = t;
 
   /* B: what you like */
   ph.show(phoneIn, 'soccer', 'topics', 0);
@@ -87,14 +85,14 @@ PROMO.define('explainer', async S => {
     ['me', 'My favorite team is Colo-Colo.']
   ];
   chat.forEach(([who, text], i) => {
-    const b = S.add(`<div class="bubble ${who}" style="font-size:36px;display:inline-block">${text}</div>`, { x: who === 'me' ? LX + 260 : LX, y: 420 + i * 112 });
+    const b = S.add(`<div class="bubble ${who}" style="font-size:32px;display:inline-block">${text}</div>`, { x: who === 'me' ? LX + 260 : LX, y: 388 + i * 100 });
     S.enter(b, t + 1.2 + i * 1.6, { out: dOut, dy: 20, od: 0.35 });
   });
   const note = S.add('<div class="p" style="font-size:28px">Ejemplo de conversación. ChatGPT es una aplicación de otra empresa; se usa con tu propia cuenta.</div>', { x: LX, y: 880, w: LW });
   void note;
   S.key(note, 'o', [[t + 1.2, 0], [t + 1.7, 1], [dOut, 1], [dOut + 0.35, 0]]);
   // the caption band sits at 940: the note moves up while captions show
-  note._tr.y = [[0, 860]];
+  note._tr.y = [[0, 790]];
 
   /* E: twelve weeks */
   t = dOut + 0.4;
@@ -102,6 +100,9 @@ PROMO.define('explainer', async S => {
   v = S.vo('path', t + 0.3);
   const goal = S.vo('goal', v.end + 0.4);
   const eOut = Math.max(goal.end + 0.8, 51);
+  const phoneOut = eOut - 0.6;
+  S.key(ph.el, 'y', [[phoneIn, 1200], [phoneIn + 0.9, 80, 'out'], [phoneOut, 80], [phoneOut + 0.8, 1200, 'in']]);
+  S.key(ph.el, 'o', [[phoneIn - 0.01, 0], [phoneIn, 1], [phoneOut + 0.8, 1], [phoneOut + 0.81, 0]]);
   title('El camino', 'Doce semanas, una clase al día', t, eOut);
   for (let i = 0; i < 12; i++) {
     const col = i % 6, row = Math.floor(i / 6);
