@@ -55,6 +55,10 @@ without the owner, and a private repository (so "free for open source" programme
   *vet*, *adopt*, *artist*, *neighborhood*, *season*, *project*). *sometimes* (B1 in the list, session 2 of the
   spine) is excepted in the rule.
 
+- Action 6, 5 Dec 2026, **changed by the owner's decision** (no IP storage): a first-party beacon to our Lambda with
+  daily DynamoDB counters and a private dashboard instead of CloudFront logs and GoAccess (`docs/metrics.md`, which
+  says why logs add nothing the owner asked for).
+
 Decisions the other way, just as useful: **do not adopt FSRS now** (2.1), **do not adopt a CSS framework** (6),
 **do not adopt LibreLingo or Oppia** (4), **do not use Piper's best-sounding English voices** (their datasets are
 non-commercial, 2.2), **do not use Tatoeba sentences as lesson content** (3.1), **no pronunciation scoring** (2.4).
@@ -310,7 +314,7 @@ The real substitute for a design system here is test coverage: axe (action 3), t
 | Candidate | What it is | Licence, cost | Verdict |
 |---|---|---|---|
 | CloudFront standard logs + [GoAccess](https://github.com/allinurl/goaccess) | Server logs to S3, a report built on demand; no script, no cookie | MIT; S3 cents | **Adopt now.** Requests for `content/lessons/<topic>-<n>.json` already say which class was opened. Set a 90-day expiry on the log bucket and add one line to `privacidad.html` (logs hold IP addresses) |
-| A first-party counter in our Lambda | Three anonymous events (class started, class finished, a milestone recorded) into DynamoDB | ours | Adopt later, if logs cannot answer a question the owner asks |
+| A first-party counter in our Lambda | Anonymous events into DynamoDB daily counters | ours | **Adopted 5 Dec 2026** in place of the logs (`docs/metrics.md`) |
 | [GoatCounter](https://www.goatcounter.com) | Light privacy analytics; hosted free for non-commercial sites | EUPL-style open source | Skip: a third-party script and a second place holding visitor data, for no more than the logs give |
 | [Plausible](https://github.com/plausible/analytics), [Umami](https://github.com/umami-software/umami) | Privacy dashboards | AGPL / MIT; need a database server or a paid plan | Skip |
 | Cloudflare Web Analytics | Free beacon | proprietary | Skip: a third party on a page that promises none |
