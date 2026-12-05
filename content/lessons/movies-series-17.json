@@ -1,0 +1,314 @@
+{
+  "format": 2,
+  "id": "movies-series-17",
+  "topic": "movies-series",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿A qué hora es la película?",
+  "goal_es": "Vas a poder preguntar a qué hora es una película, decir la hora y el día en que ves películas, y cuántas horas de tele ves.",
+  "slots": [
+    {
+      "id": "mtime",
+      "type": "choice",
+      "ask_es": "¿A qué hora es la película que quieres ver hoy?",
+      "options": [
+        {
+          "en": "six",
+          "es": "las seis",
+          "say": "siks"
+        },
+        {
+          "en": "seven thirty",
+          "es": "las siete y media",
+          "say": "SE-ven ZER-ti"
+        },
+        {
+          "en": "eight",
+          "es": "las ocho",
+          "say": "eit"
+        },
+        {
+          "en": "nine",
+          "es": "las nueve",
+          "say": "nain"
+        },
+        {
+          "en": "nine thirty",
+          "es": "las nueve y media",
+          "say": "nain ZER-ti"
+        },
+        {
+          "en": "ten",
+          "es": "las diez",
+          "say": "ten"
+        }
+      ]
+    },
+    {
+      "id": "mday",
+      "type": "choice",
+      "ask_es": "¿Qué día ves películas, normalmente?",
+      "options": [
+        {
+          "en": "Mondays",
+          "es": "lunes",
+          "say": "MAN-deis"
+        },
+        {
+          "en": "Tuesdays",
+          "es": "martes",
+          "say": "TUS-deis"
+        },
+        {
+          "en": "Wednesdays",
+          "es": "miércoles",
+          "say": "UENS-deis"
+        },
+        {
+          "en": "Thursdays",
+          "es": "jueves",
+          "say": "ZERS-deis"
+        },
+        {
+          "en": "Fridays",
+          "es": "viernes",
+          "say": "FRAI-deis"
+        },
+        {
+          "en": "Saturdays",
+          "es": "sábados",
+          "say": "SA-ter-deis"
+        },
+        {
+          "en": "Sundays",
+          "es": "domingos",
+          "say": "SAN-deis"
+        }
+      ]
+    },
+    {
+      "id": "hours",
+      "type": "choice",
+      "ask_es": "¿Cuánta tele ves al día, más o menos?",
+      "options": [
+        {
+          "en": "half an hour",
+          "es": "media hora",
+          "say": "jaf an AU-er"
+        },
+        {
+          "en": "one hour",
+          "es": "una hora",
+          "say": "uan AU-er"
+        },
+        {
+          "en": "two hours",
+          "es": "dos horas",
+          "say": "tu AU-ers"
+        },
+        {
+          "en": "three hours",
+          "es": "tres horas",
+          "say": "zrii AU-ers"
+        },
+        {
+          "en": "four hours",
+          "es": "cuatro horas",
+          "say": "for AU-ers"
+        },
+        {
+          "en": "five hours",
+          "es": "cinco horas",
+          "say": "faiv AU-ers"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "What time is the movie?",
+      "es": "¿A qué hora es la película?",
+      "say": "uat taim is de MU-vi",
+      "reply": {
+        "en": "At nine thirty.",
+        "es": "A las nueve y media.",
+        "say": "at nain ZER-ti"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "The movie is at {mtime} tonight.",
+      "es": "La película es hoy a {mtime}.",
+      "say": "de MU-vi is at {mtime} tu-NAIT"
+    },
+    {
+      "id": "p3",
+      "en": "I watch movies on {mday}.",
+      "es": "Veo películas los {mday}.",
+      "say": "ai uach MU-vis on {mday}"
+    },
+    {
+      "id": "p4",
+      "en": "I watch {hours} of TV a day.",
+      "es": "Veo {hours} de tele al día.",
+      "say": "ai uach {hours} ov ti-VII a dei"
+    },
+    {
+      "id": "p5",
+      "en": "What time do you watch movies at home?",
+      "es": "¿A qué hora ves películas en la casa?",
+      "say": "uat taim du iu uach MU-vis at joum",
+      "reply": {
+        "en": "At ten, in bed.",
+        "es": "A las diez, en la cama.",
+        "say": "at ten in bed"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "What time",
+      "es": "a qué hora, qué hora",
+      "say": "uat taim"
+    },
+    {
+      "en": "tonight",
+      "es": "esta noche, hoy en la noche",
+      "say": "tu-NAIT"
+    },
+    {
+      "en": "a day",
+      "es": "al día",
+      "say": "a dei"
+    },
+    {
+      "en": "at home",
+      "es": "en la casa",
+      "say": "at joum"
+    }
+  ],
+  "tip": {
+    "id": "time-at-on",
+    "title_es": "La hora con at, el día con on",
+    "scene_es": "Te cuentan que la película es esta noche.",
+    "phrases": [
+      "p2",
+      "p3"
+    ],
+    "focus": [
+      "at"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "at",
+        "on"
+      ]
+    },
+    "text_es": "Antes de la hora va «at»: «at nine». Antes del día va «on»: «on Fridays»."
+  },
+  "hunt": [
+    {
+      "en": "What time",
+      "es": "a qué hora",
+      "say": "uat taim"
+    },
+    {
+      "en": "tonight",
+      "es": "esta noche",
+      "say": "tu-NAIT"
+    },
+    {
+      "en": "now playing",
+      "es": "en cartelera",
+      "say": "nau PLEI-ing",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "at",
+      "options": [
+        "at",
+        "on",
+        "of"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "on",
+      "options": [
+        "on",
+        "at",
+        "of"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When is the movie?",
+      "es": "¿Cuándo es la película?",
+      "say": "uen is de MU-vi",
+      "answer": "p2",
+      "keywords": [
+        "at"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What day do you watch movies?",
+      "es": "¿Qué día ves películas?",
+      "say": "uat dei du iu uach MU-vis",
+      "answer": "p3",
+      "keywords": [
+        "on"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How much TV do you watch?",
+      "es": "¿Cuánta tele ves?",
+      "say": "jau mach ti-VII du iu uach",
+      "answer": "p4",
+      "keywords": [
+        "day"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "movies-series-7",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "movies-series-1",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "movies-series-11",
+      "phrase": "p1"
+    }
+  ]
+}
