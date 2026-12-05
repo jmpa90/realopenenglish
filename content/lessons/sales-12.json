@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "sales-12",
+  "topic": "sales",
+  "lesson": 12,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Mi semana en el trabajo",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 7 a 11 y a contar tu semana en un minuto.",
+  "review": [
+    {"lesson": "sales-8", "phrase": "p2"},
+    {"lesson": "sales-9", "phrase": "p1"},
+    {"lesson": "sales-10", "phrase": "p1"},
+    {"lesson": "sales-11", "phrase": "p1"},
+    {"lesson": "sales-7", "phrase": "p1"},
+    {"lesson": "sales-9", "phrase": "p2"},
+    {"lesson": "sales-7", "phrase": "p2"},
+    {"lesson": "sales-8", "phrase": "p1"},
+    {"lesson": "sales-10", "phrase": "p2"},
+    {"lesson": "sales-11", "phrase": "p2"},
+    {"lesson": "sales-7", "phrase": "p3"},
+    {"lesson": "sales-10", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"lesson": "sales-8", "question": "q2"},
+    {"lesson": "sales-9", "question": "q1"},
+    {"lesson": "sales-10", "question": "q1"},
+    {"lesson": "sales-11", "question": "q2"},
+    {"lesson": "sales-7", "question": "q1"}
+  ]
+}

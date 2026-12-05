@@ -113,7 +113,7 @@
       "broad": ["contab*", "contador*", "finanzas", "financier*", "banco*", "bancari*", "recursos humanos", "rrhh", "rr hh", "abogad*", "estudio juridico", "ingenier*", "logistica", "adquisiciones", "auditor*", "marketing", "publicidad", "comunicaciones", "periodis*"]
     },
     {
-      "id": "sales", "kind": "job", "name_es": "Ventas y atención de público", "emoji": "🛍️", "sessions": 3,
+      "id": "sales", "kind": "job", "name_es": "Ventas y atención de público", "emoji": "🛍️", "sessions": 12,
       "search_en": ["customer service English", "at the store English"],
       "keywords": ["venta*", "vendo", "vender", "vendedor*", "atencion al cliente", "atencion de publico", "atencion a publico", "call center", "callcenter", "cajer*", "caja", "tienda*", "retail", "supermercado", "comercio", "cliente", "clientes", "promotor*", "reponedor*", "corredor de propiedades", "corredora de propiedades", "inmobiliari*", "seguros", "farmacia", "mall", "vitrina*", "mostrador"],
       "broad": ["corredor de propiedades", "corredora de propiedades", "inmobiliari*", "seguros"]
