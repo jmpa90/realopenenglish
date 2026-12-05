@@ -1,0 +1,337 @@
+{
+  "format": 2,
+  "id": "data-science-37",
+  "topic": "data-science",
+  "lesson": 37,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Ayer en el trabajo, en orden",
+  "goal_es": "Vas a poder contar tu día de ayer en orden: qué tuviste, qué te llegó primero, qué encontraste después y qué mandaste al final.",
+  "slots": [
+    {
+      "id": "yhad",
+      "type": "choice",
+      "ask_es": "¿Qué tuviste ayer?",
+      "options": [
+        {
+          "en": "a long meeting",
+          "es": "una reunión larga",
+          "say": "a long MII-ting"
+        },
+        {
+          "en": "two meetings",
+          "es": "dos reuniones",
+          "say": "tu MII-tings"
+        },
+        {
+          "en": "many meetings",
+          "es": "muchas reuniones",
+          "say": "ME-ni MII-tings"
+        },
+        {
+          "en": "lots of work",
+          "es": "mucho trabajo",
+          "say": "lats ov uerk"
+        },
+        {
+          "en": "a busy day",
+          "es": "un día de mucho trabajo",
+          "say": "a BI-si dei"
+        },
+        {
+          "en": "a quiet day",
+          "es": "un día tranquilo",
+          "say": "a KUAI-et dei"
+        },
+        {
+          "en": "a good day",
+          "es": "un buen día",
+          "say": "a gud dei"
+        },
+        {
+          "en": "a day off",
+          "es": "el día libre",
+          "say": "a dei of"
+        }
+      ]
+    },
+    {
+      "id": "got",
+      "type": "choice",
+      "ask_es": "En tu último día de trabajo, ¿qué te llegó primero?",
+      "options": [
+        {
+          "en": "an email",
+          "es": "un correo",
+          "say": "an II-meil"
+        },
+        {
+          "en": "a question",
+          "es": "una pregunta",
+          "say": "a KUES-chon"
+        },
+        {
+          "en": "a new task",
+          "es": "una tarea nueva",
+          "say": "a nu task"
+        },
+        {
+          "en": "a new file",
+          "es": "un archivo nuevo",
+          "say": "a nu fail"
+        },
+        {
+          "en": "a message",
+          "es": "un mensaje",
+          "say": "a ME-sich"
+        },
+        {
+          "en": "a call",
+          "es": "una llamada",
+          "say": "a kol"
+        }
+      ]
+    },
+    {
+      "id": "found",
+      "type": "choice",
+      "ask_es": "¿Y qué encontraste después?",
+      "options": [
+        {
+          "en": "a problem",
+          "es": "un problema",
+          "say": "a PRA-blem"
+        },
+        {
+          "en": "an error",
+          "es": "un error",
+          "say": "an E-ror"
+        },
+        {
+          "en": "the answer",
+          "es": "la respuesta",
+          "say": "de AN-ser"
+        },
+        {
+          "en": "a solution",
+          "es": "una solución",
+          "say": "a so-LU-shon"
+        },
+        {
+          "en": "something strange",
+          "es": "algo raro",
+          "say": "SAM-zing streinch"
+        },
+        {
+          "en": "the cause",
+          "es": "la causa",
+          "say": "de kos"
+        }
+      ]
+    },
+    {
+      "id": "sent",
+      "type": "choice",
+      "ask_es": "¿Qué mandaste después?",
+      "options": [
+        {
+          "en": "the report",
+          "es": "el informe",
+          "say": "de ri-PORT"
+        },
+        {
+          "en": "the file",
+          "es": "el archivo",
+          "say": "de fail"
+        },
+        {
+          "en": "the results",
+          "es": "los resultados",
+          "say": "de ri-SALTS"
+        },
+        {
+          "en": "an email",
+          "es": "un correo",
+          "say": "an II-meil"
+        },
+        {
+          "en": "the link",
+          "es": "el link",
+          "say": "de link"
+        },
+        {
+          "en": "a message",
+          "es": "un mensaje",
+          "say": "a ME-sich"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Yesterday, I had {yhad}.",
+      "es": "Ayer tuve {yhad}.",
+      "say": "IES-ter-dei ai jad {yhad}"
+    },
+    {
+      "id": "p2",
+      "en": "First, I got {got}.",
+      "es": "Primero me llegó {got}.",
+      "say": "ferst ai gat {got}"
+    },
+    {
+      "id": "p3",
+      "en": "Then I found {found}.",
+      "es": "Después encontré {found}.",
+      "say": "den ai faund {found}"
+    },
+    {
+      "id": "p4",
+      "en": "After that, I sent {sent}.",
+      "es": "Después de eso mandé {sent}.",
+      "say": "AF-ter dat ai sent {sent}"
+    },
+    {
+      "id": "p5",
+      "en": "What did you find?",
+      "es": "¿Qué encontraste?",
+      "say": "uat did iu faind",
+      "reply": {
+        "en": "I found a big problem.",
+        "es": "Encontré un problema grande.",
+        "say": "ai faund a big PRA-blem"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "got",
+      "es": "me llegó, recibí",
+      "say": "gat"
+    },
+    {
+      "en": "found",
+      "es": "encontré",
+      "say": "faund"
+    },
+    {
+      "en": "sent",
+      "es": "mandé, envié",
+      "say": "sent"
+    },
+    {
+      "en": "find",
+      "es": "encontrar",
+      "say": "faind"
+    }
+  ],
+  "tip": {
+    "id": "first-then-after",
+    "title_es": "En orden: First, Then, After that",
+    "scene_es": "Cuentas tu día de ayer, paso a paso.",
+    "phrases": [
+      "p4"
+    ],
+    "focus": [
+      "After that"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "After that",
+        "First"
+      ]
+    },
+    "text_es": "Para contar en orden: «First», después «Then» y al final «After that».",
+    "why_es": "Tres palabras ordenan cualquier relato: «First» (primero), «Then» (después) y «After that» (después de eso). Van al principio de la frase y lo demás no cambia: «First, I got an email. Then I found a problem. After that, I sent the report»."
+  },
+  "hunt": [
+    {
+      "en": "found",
+      "es": "encontré",
+      "say": "faund"
+    },
+    {
+      "en": "sent",
+      "es": "mandé, envié",
+      "say": "sent"
+    },
+    {
+      "en": "step by step",
+      "es": "paso a paso",
+      "say": "step bai step",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "found",
+      "options": [
+        "found",
+        "after",
+        "that"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How was your day yesterday?",
+      "es": "¿Cómo estuvo tu día ayer?",
+      "say": "jau uas ior dei IES-ter-dei",
+      "answer": "p1",
+      "keywords": [
+        "had"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you get first?",
+      "es": "¿Qué te llegó primero?",
+      "say": "uat did iu guet ferst",
+      "answer": "p2",
+      "keywords": [
+        "got"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What did you send?",
+      "es": "¿Qué mandaste?",
+      "say": "uat did iu send",
+      "answer": "p4",
+      "keywords": [
+        "sent"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-9",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "data-science-25",
+      "phrase": "p2"
+    }
+  ]
+}

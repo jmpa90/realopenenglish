@@ -1,0 +1,356 @@
+{
+  "format": 2,
+  "id": "data-science-39",
+  "topic": "data-science",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien que me ayudó",
+  "goal_es": "Vas a poder contar con qué te ayudó esa persona, qué te dio y hace cuánto tuvieron una reunión, y preguntar si llegó tu correo.",
+  "slots": [
+    {
+      "id": "mate",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien trabajas o estudias?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa"
+    },
+    {
+      "id": "helped",
+      "type": "choice",
+      "ask_es": "¿Con qué te ayudó esa persona hace poco?",
+      "options": [
+        {
+          "en": "my code",
+          "es": "mi código",
+          "say": "mai koud"
+        },
+        {
+          "en": "a query",
+          "es": "una consulta",
+          "say": "a KUI-ri"
+        },
+        {
+          "en": "a chart",
+          "es": "un gráfico",
+          "say": "a chart"
+        },
+        {
+          "en": "a bug",
+          "es": "un error",
+          "say": "a bag"
+        },
+        {
+          "en": "my work",
+          "es": "mi trabajo",
+          "say": "mai uerk"
+        },
+        {
+          "en": "a task",
+          "es": "una tarea",
+          "say": "a task"
+        }
+      ]
+    },
+    {
+      "id": "gave",
+      "type": "choice",
+      "ask_es": "¿Qué te dio esa persona?",
+      "options": [
+        {
+          "en": "a good idea",
+          "es": "una buena idea",
+          "say": "a gud ai-DII-a"
+        },
+        {
+          "en": "good advice",
+          "es": "un buen consejo",
+          "say": "gud ad-VAIS"
+        },
+        {
+          "en": "the answer",
+          "es": "la respuesta",
+          "say": "de AN-ser"
+        },
+        {
+          "en": "more time",
+          "es": "más tiempo",
+          "say": "mor taim"
+        },
+        {
+          "en": "a hand",
+          "es": "una mano",
+          "say": "a jand"
+        },
+        {
+          "en": "a coffee",
+          "es": "un café",
+          "say": "a KO-fi"
+        }
+      ]
+    },
+    {
+      "id": "agow",
+      "type": "choice",
+      "ask_es": "¿Hace cuánto tuvieron una reunión? Lo más cercano",
+      "options": [
+        {
+          "en": "two days",
+          "es": "dos días",
+          "say": "tu deis"
+        },
+        {
+          "en": "three days",
+          "es": "tres días",
+          "say": "zrii deis"
+        },
+        {
+          "en": "a week",
+          "es": "una semana",
+          "say": "a uiik"
+        },
+        {
+          "en": "two weeks",
+          "es": "dos semanas",
+          "say": "tu uiiks"
+        },
+        {
+          "en": "a month",
+          "es": "un mes",
+          "say": "a manz"
+        },
+        {
+          "en": "a long time",
+          "es": "mucho tiempo",
+          "say": "a long taim"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{mate} helped me with {helped}.",
+      "es": "{mate} me ayudó con {helped}.",
+      "say": "{mate} jelpt mi uiz {helped}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} gave me {gave}.",
+      "es": "Me dio {gave}.",
+      "say": "{he} gueiv mi {gave}"
+    },
+    {
+      "id": "p3",
+      "en": "We had a meeting {agow} ago.",
+      "es": "Tuvimos una reunión hace {agow}.",
+      "say": "ui jad a MII-ting {agow} a-GOU"
+    },
+    {
+      "id": "p4",
+      "en": "Did you get my email?",
+      "es": "¿Te llegó mi correo?",
+      "say": "did iu guet mai II-meil",
+      "reply": {
+        "en": "Yes, I got it.",
+        "es": "Sí, me llegó.",
+        "say": "ies ai gat it"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "And I said thank you.",
+      "es": "Y le di las gracias.",
+      "say": "and ai sed zank iu"
+    }
+  ],
+  "words": [
+    {
+      "en": "helped",
+      "es": "ayudó",
+      "say": "jelpt"
+    },
+    {
+      "en": "gave",
+      "es": "dio",
+      "say": "gueiv"
+    },
+    {
+      "en": "ago",
+      "es": "hace (un tiempo)",
+      "say": "a-GOU",
+      "note_es": "Va al final: «two days ago» es «hace dos días»."
+    },
+    {
+      "en": "get",
+      "es": "recibir",
+      "say": "guet",
+      "note_es": "«Did you get my email?» es «¿te llegó mi correo?»."
+    },
+    {
+      "en": "email",
+      "es": "correo",
+      "say": "II-meil"
+    },
+    {
+      "en": "said",
+      "es": "dije",
+      "say": "sed"
+    }
+  ],
+  "tip": {
+    "id": "people-past",
+    "title_es": "En pasado, la s desaparece",
+    "scene_es": "Cuentas qué te dio esa persona.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "gave"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "gave",
+        "gives"
+      ]
+    },
+    "text_es": "En pasado no hay s para otra persona: «She gave», igual que «I gave».",
+    "why_es": "En presente, otra persona lleva s: «gives», «helps». En pasado la forma es una sola para todos: «I gave», «she gave», «we gave». Lo mismo con «helped», «found» y «sent»."
+  },
+  "listen": {
+    "title_es": "Dos colegas hablan por teléfono",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Did you get my email?",
+        "es": "¿Te llegó mi correo?",
+        "say": "did iu guet mai II-meil"
+      },
+      {
+        "who": "b",
+        "en": "Yes, I got it yesterday.",
+        "es": "Sí, me llegó ayer.",
+        "say": "ies ai gat it IES-ter-dei"
+      },
+      {
+        "who": "a",
+        "en": "Did you find the problem?",
+        "es": "¿Encontraste el problema?",
+        "say": "did iu faind de PRA-blem"
+      },
+      {
+        "who": "b",
+        "en": "Yes, I found it and fixed it.",
+        "es": "Sí, lo encontré y lo arreglé.",
+        "say": "ies ai faund it and fikst it"
+      },
+      {
+        "who": "a",
+        "en": "Thank you for your help.",
+        "es": "Gracias por tu ayuda.",
+        "say": "zank iu for ior jelp"
+      }
+    ],
+    "about_es": [
+      "De un correo y un problema",
+      "De una fiesta",
+      "Del clima"
+    ],
+    "gloss": [
+      {
+        "en": "problem",
+        "es": "problema",
+        "say": "PRA-blem"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "ago",
+      "es": "hace (un tiempo)",
+      "say": "a-GOU"
+    },
+    {
+      "en": "gave",
+      "es": "dio",
+      "say": "gueiv"
+    },
+    {
+      "en": "good catch",
+      "es": "bien visto",
+      "say": "gud kach",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "gave",
+      "options": [
+        "gave",
+        "said",
+        "ago"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Who helped you?",
+      "es": "¿Quién te ayudó?",
+      "say": "ju jelpt iu",
+      "answer": "p1",
+      "keywords": [
+        "helped"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did {mate} give you?",
+      "es": "¿Qué te dio {mate}?",
+      "say": "uat did {mate} guiv iu",
+      "answer": "p2",
+      "keywords": [
+        "gave"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When did you have a meeting?",
+      "es": "¿Cuándo tuvieron una reunión?",
+      "say": "uen did iu jav a MII-ting",
+      "answer": "p3",
+      "keywords": [
+        "ago"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-37",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "data-science-23",
+      "phrase": "p3"
+    }
+  ]
+}
