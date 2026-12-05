@@ -9,6 +9,7 @@ from .handoff import check_handoff
 from .lesson import check_lesson
 from .limits import FORMAT, SESSIONS, UNIT_FROM, WRITTEN_UNTIL, unit_of, unit_sessions
 from .output import catalogue_table, render_lesson, show_prompt
+from .pronounce import check_respellings
 from .report import Report
 from .say import say_token_problem
 from .topic import check_topic, check_variants
@@ -122,8 +123,15 @@ def main(argv=None):
             detail = "; ".join(f"'{f}' in {w}" for f, w in forms.items())
             rep.add("respelling", f"'{word}' is respelled in different ways: {detail}. Pick one for all lessons")
 
+    # Questions for the author, never failures: every respelling against CMUdict (pronounce.py).
+    pairs = [(w, f, "lexicon") for w, v in sorted(lexicon.items()) for f in (v if isinstance(v, list) else [v]) if isinstance(f, str)]
+    pairs += [(w, f, where) for w, forms in sorted(ctx.seen.items()) for f, where in forms.items()]
+    said = check_respellings(rep, pairs)
+
     for p in rep.pending:
         print("PENDING " + p)
+    for w in rep.warnings:
+        print("WARNING " + w)
     if rep.errors:
         for e in rep.errors:
             print("ERROR " + e, file=sys.stderr)
@@ -146,6 +154,10 @@ def main(argv=None):
         (paths.CONTENT / "index.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
         print("wrote content/index.json")
     waiting = f", {len(rep.pending)} pending" if rep.pending else ""
+    if said[0]:
+        waiting += f"; respellings: {said[0]} checked against CMUdict, {said[2]} flagged, {said[1]} not in it"
+    if rep.warnings:
+        waiting += f"; {len(rep.warnings)} warning(s)"
     print(f"OK: {len(files)} lesson file(s), {len(topics)} catalogue topics, {len(ctx.rows)} interests, "
           f"{len(lexicon)} lexicon words{waiting}.")
     return 0

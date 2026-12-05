@@ -26,7 +26,7 @@
       {"en": "quiet", "es": "callado/a", "say": "KUAI-et"},
       {"en": "smart", "es": "inteligente", "say": "smart"},
       {"en": "strong", "es": "fuerte", "say": "strong"},
-      {"en": "hard-working", "es": "trabajador/a", "say": "JARD-uer-king"}
+      {"en": "hard-working", "es": "trabajador/a", "say": "jard-UER-king"}
     ]},
     {"id": "origin", "type": "choice", "ask_es": "¿De dónde es?", "options": [
       {"en": "here", "es": "de aquí", "say": "jir"},

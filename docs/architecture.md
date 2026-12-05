@@ -51,7 +51,16 @@ algorithms), `context`, `checkpoint`, `generated`, `topic`, `output`, `cli`, and
   `tip_sound`, `hunt`, `exercises`, `dialogue`, `review`, `generated_topic`), each a `@lesson_rule(order)`
   function on the shared `LessonState` (`lesson/state.py`), run in order by `check_lesson`.
 
-Its tests: `tools/test_validate_content.py`. The lesson generator (`backend/generator/checks.py`) runs it on a
+**Rules that warn** (`Report.warn`, printed as `WARNING`, never a failure) read vendored data in
+`tools/content_check/data/` (sources, pinned commits and licences in its `README.md`; `build.py` rebuilds it;
+the worker does not pack it and the rules are then silent):
+
+- `pronounce.py`: every respelling of the lexicons, the lessons and `interests.json` against a subset of
+  [CMUdict](https://github.com/cmusphinx/cmudict) (BSD-style, Carnegie Mellon University; 131 kB): the stressed
+  syllable, the class of each vowel by the table of spec 3.3, the number of syllables. A respelling kept against
+  the dictionary is a pair in its `ACCEPTED` list, with the reason.
+
+Its tests: `tools/test_validate_content.py` and, for the rules that read data, `tools/test_content_data.py`. The lesson generator (`backend/generator/checks.py`) runs it on a
 scratch copy, and `tools/build_worker.py` packs the package into the worker.
 
 ## Tests

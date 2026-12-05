@@ -165,6 +165,18 @@ say so in your report. Two special cases: *live* is `liv` after its subject or h
 and `laiv` elsewhere (*see it live*); an abbreviation in capitals (*IT*) may have its own entry, apart from
 the lower-case word.
 
+**The validator also compares every respelling with a pronouncing dictionary** (CMUdict, American English)
+and prints a `WARNING` when they disagree: the capitals are not on the syllable the dictionary stresses, a vowel
+is not the one section 3.3 of the spec writes for that sound (`lik` for *like*, `MAR-ning` for *morning*), or
+the number of syllables differs. A warning does not fail the run; it is a question you answer. Either the
+respelling is wrong (most often the English spelling read as Spanish, or the stress of the Spanish cognate:
+`JOU-tel`), and you fix it; or it is right and the dictionary is not (a name, a brand, a Spanish word, a
+pronunciation it does not list), and you say so in your report with the word, the respelling and where a
+learner's dictionary shows it, so the reviewer adds it to the accepted list (`ACCEPTED` in
+`tools/content_check/pronounce.py`). Names and words the dictionary does not have are skipped; letters said one
+by one (`es-kiu-EL`) are not compared. The check cannot hear consonants, and it accepts any one Spanish vowel
+for a weak vowel.
+
 ## 8. How to work
 
 1. Decide the slots first: what would a person in this topic want to say about themselves? Reuse session 1's
