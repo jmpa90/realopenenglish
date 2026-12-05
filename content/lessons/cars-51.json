@@ -1,0 +1,55 @@
+{
+  "format": 2,
+  "id": "cars-51",
+  "topic": "cars",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia con los autos",
+  "goal_es": "Vas a poder contar hace cuántos años te empezaron a gustar los autos, con qué empezó todo, qué te encanta hoy y qué quieres hacer algún día.",
+  "slots": [
+    {"id": "yearsago", "type": "choice", "ask_es": "¿Hace cuántos años te empezaron a gustar los autos?", "options": [{"en": "five", "es": "cinco", "say": "faiv"}, {"en": "ten", "es": "diez", "say": "ten"}, {"en": "twenty", "es": "veinte", "say": "TUEN-ti"}, {"en": "thirty", "es": "treinta", "say": "ZER-ti"}, {"en": "forty", "es": "cuarenta", "say": "FOR-ti"}, {"en": "fifty", "es": "cincuenta", "say": "FIF-ti"}, {"en": "sixty", "es": "sesenta", "say": "SIKS-ti"}, {"en": "seventy", "es": "setenta", "say": "SE-ven-ti"}]},
+    {"id": "startwith", "type": "choice", "ask_es": "¿Con qué o con quién empezó todo?", "options": [{"en": "my dad", "es": "mi papá", "say": "mai dad"}, {"en": "my grandpa", "es": "mi abuelo", "say": "mai GRAN-pa"}, {"en": "my mom", "es": "mi mamá", "say": "mai mam"}, {"en": "my brother", "es": "mi hermano", "say": "mai BRA-der"}, {"en": "a friend", "es": "un amigo o una amiga", "say": "a frend"}, {"en": "a toy car", "es": "un autito de juguete", "say": "a toi kar"}, {"en": "a race", "es": "una carrera", "say": "a reis"}, {"en": "a movie", "es": "una película", "say": "a MU-vi"}]},
+    {"id": "kind", "type": "choice", "ask_es": "¿Qué te gusta más?", "options": [{"en": "cars", "es": "los autos", "say": "kars"}, {"en": "motorcycles", "es": "las motos", "say": "MOU-ter-sai-kols"}, {"en": "classic cars", "es": "los autos clásicos", "say": "KLA-sik kars"}, {"en": "sports cars", "es": "los autos deportivos", "say": "sports kars"}, {"en": "trucks", "es": "las camionetas", "say": "traks"}, {"en": "race cars", "es": "los autos de carrera", "say": "reis kars"}]},
+    {"id": "oneday", "type": "choice", "ask_es": "¿Qué quieres hacer algún día?", "options": [{"en": "learn to drive", "es": "aprender a manejar", "say": "lern tu draiv"}, {"en": "buy that car", "es": "comprar ese auto", "say": "bai dat kar"}, {"en": "see a race", "es": "ir a ver una carrera", "say": "sii a reis"}, {"en": "fix old cars", "es": "arreglar autos antiguos", "say": "fiks ould kars"}, {"en": "travel by car", "es": "viajar en auto", "say": "TRA-vel bai kar"}, {"en": "ride across Chile", "es": "recorrer Chile en moto", "say": "raid a-KROS CHI-li"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I started to like cars {yearsago} years ago.", "es": "Me empezaron a gustar los autos hace {yearsago} años.", "say": "ai STAR-tid tu laik kars {yearsago} yirs a-GOU"},
+    {"id": "p2", "en": "It started with {startwith}.", "es": "Todo empezó con {startwith}.", "say": "it STAR-tid uiz {startwith}"},
+    {"id": "p3", "en": "Today, I still love {kind}.", "es": "Hoy todavía me encantan {kind}.", "say": "tu-DEI ai stil lav {kind}"},
+    {"id": "p4", "en": "And you? When did you learn to drive?", "es": "¿Y tú? ¿Cuándo aprendiste a manejar?", "say": "and iu uen did iu lern tu draiv", "reply": {"en": "Thirty years ago, with my dad.", "es": "Hace treinta años, con mi papá.", "say": "ZER-ti yirs a-GOU uiz mai dad"}},
+    {"id": "p5", "en": "One day, I want to {oneday}.", "es": "Algún día quiero {oneday}.", "say": "uan dei ai uant tu {oneday}"}
+  ],
+  "words": [
+    {"en": "started", "es": "empezó, empecé", "say": "STAR-tid", "note_es": "Es el pasado de start."},
+    {"en": "Today", "es": "hoy", "say": "tu-DEI"},
+    {"en": "still", "es": "todavía", "say": "stil"},
+    {"en": "drive", "es": "manejar", "say": "draiv"},
+    {"en": "One day", "es": "algún día", "say": "uan dei"}
+  ],
+  "tip": {"id": "years-ago", "title_es": "Hace años: years ago", "scene_es": "Cuentas cuándo te empezaron a gustar los autos.", "phrases": ["p1"], "focus": ["ago"], "show": {"kind": "place"}, "text_es": "«Hace veinte años» es «twenty years ago»: primero cuánto tiempo, al final «ago»."},
+  "listen": {"title_es": "Dos amigos recuerdan", "gloss": [{"en": "start", "es": "empezar", "say": "start"}, {"en": "them", "es": "los, las (a ellos)", "say": "dem"}], "lines": [{"who": "a", "en": "When did you start to like cars?", "es": "¿Cuándo te empezaron a gustar los autos?", "say": "uen did iu start tu laik kars"}, {"who": "b", "en": "Forty years ago. I was young.", "es": "Hace cuarenta años. Era joven.", "say": "FOR-ti yirs a-GOU ai uas iang"}, {"who": "a", "en": "And now?", "es": "¿Y ahora?", "say": "and nau"}, {"who": "b", "en": "Now I still love them.", "es": "Ahora todavía me encantan.", "say": "nau ai stil lav dem"}], "about_es": ["De su historia con los autos", "De un viaje a la playa", "De su trabajo"]},
+  "hunt": [
+    {"en": "years ago", "es": "hace años", "say": "yirs a-GOU"},
+    {"en": "still", "es": "todavía", "say": "stil"},
+    {"en": "dream garage", "es": "el garaje soñado", "say": "driim ga-RACH", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "still", "options": ["still", "started", "drive"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "started", "options": ["started", "still", "drive"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When did it start?", "es": "¿Cuándo empezó?", "say": "uen did it start", "answer": "p1", "keywords": ["started", "ago"]},
+    {"id": "q2", "en": "How did it start?", "es": "¿Cómo empezó?", "say": "jau did it start", "answer": "p2", "keywords": ["started", "with"]},
+    {"id": "q3", "en": "What do you love now?", "es": "¿Qué te encanta ahora?", "say": "uat du iu lav nau", "answer": "p3", "keywords": ["still", "love"]}
+  ],
+  "review": [
+    {"lesson": "cars-49", "phrase": "p1"},
+    {"lesson": "cars-49", "phrase": "p3"},
+    {"lesson": "cars-47", "phrase": "p3"}
+  ]
+}
