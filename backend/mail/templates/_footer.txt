@@ -1,0 +1,5 @@
+--
+{{reason}}
+{{unsub_label}}: {{unsub_url}}
+Elegir qué correos recibo: {{prefs_url}}
+Privacidad: {{base_url}}/privacidad.html

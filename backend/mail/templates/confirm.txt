@@ -1,0 +1,12 @@
+{{title}}
+
+Hola{{#name}}, {{name}}{{/name}}: pediste recibir estos correos de Ya Entendí en {{email}}:
+
+{{#lists}}
+- {{label}}: {{hint}}
+{{/lists}}
+
+Para empezar, confirma que este correo es tuyo:
+{{button.url}}
+
+Si no fuiste tú, no hagas nada: sin tu confirmación no te enviamos nada más. El enlace vale 7 días.
