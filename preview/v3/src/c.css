@@ -1,0 +1,118 @@
+/* Direction C · Vecinos: human, close, like a neighbour teaching you at the table. Radix Colors: purple (aubergine),
+   mauve (greys), amber and tomato (accents), orange 2 (cream). Newsreader for headings and English, Instrument Sans
+   for everything else. Tabler icons, Open Peeps people, hand-drawn corners from Open Props. */
+:root {
+  --font-head: "Newsreader", Georgia, "Times New Roman", serif; --font-en: var(--font-head); --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --page: #fff7ed; --surface: #fffdfa; --field: #fffdfa; --bar: #fffdfa;
+  --ink: #2a1740; --ink-2: #5d5967; --say: #7a3fae; --primary: #402060; --primary-2: #2a1740; --on-primary: #fff7ed;
+  --panel: #402060; --on-panel: #fff7ed; --on-panel-2: #e0c4f4;
+  --soft: #f7edfe; --soft-2: #ead5f9; --sun: #ffc53d; --sun-2: #ffba18; --sun-soft: #ffefd6; --coral: #e54d2e; --coral-text: #c23212;
+  --line: #ead9c8; --line-strong: #84828e; --focus: #2a1740; --danger: #c23212;
+  --r-btn: var(--drawn-1); --r-card: 1.25rem; --r-field: .9rem;
+}
+body { line-height: 1.55; word-spacing: .08em; }
+h1, h2, h3, .brand { font-weight: 600; letter-spacing: -.01em; }
+.en { --w-en: 600; letter-spacing: -.01em; }
+.brand { font-size: 1.7rem; font-weight: 600; }
+.brand em { font-style: italic; font-weight: 500; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: .12em; text-underline-offset: .12em; }
+.btn { border: 2px solid var(--ink); }
+.btn.primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.btn.primary:hover { background: var(--primary-2); }
+.btn.secondary, .btn.mini, .btn.quiet { background: var(--surface); }
+.btn.mini, .btn.quiet { border-radius: var(--drawn-3); }
+.btn.more { border-style: dashed; border-color: var(--line-strong); border-radius: var(--drawn-2); }
+.btn.secondary:hover, .btn.mini:hover, .btn.quiet:hover, .btn.more:hover, .chip:hover, .opt:hover { background: var(--soft); }
+.iconbtn { border: 2px solid var(--ink); background: var(--surface); }
+.play, .listen-main { background: var(--sun); color: var(--ink); border-color: var(--ink); }
+.play:hover, .listen-main:hover { background: var(--sun-2); }
+.link { color: var(--primary); }
+.eyebrow { color: var(--coral-text); }
+.progress { background: var(--line); border: 2px solid var(--ink); height: 1rem; }
+.progress i { background: var(--coral); border-radius: 0; }
+mark { font-style: italic; font-weight: 500; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: .09em; text-underline-offset: .1em; }
+
+/* landing: the example lives on an aubergine panel with the neighbours looking over it */
+.sample { background: var(--panel); color: var(--on-panel); border-radius: var(--r-card); padding: 0 min(1.25rem, 5vw) min(1.5rem, 5vw); margin-top: 3.5rem; }
+.sample .art { display: flex; justify-content: center; align-items: flex-end; height: 7.5rem; margin-top: -3.5rem; overflow: hidden; border-bottom: 3px solid var(--sun); }
+.sample .art img { width: 34%; max-width: 9rem; margin-inline: -2%; align-self: flex-start; }
+.sample .art .p2 { width: 38%; max-width: 10rem; z-index: 1; }
+.bubble { background: var(--on-panel); color: var(--ink); border-radius: var(--drawn-3); padding: .8rem 1.2rem; justify-self: start; border: 2px solid var(--ink); }
+.bubble .k { color: var(--ink-2); }
+.phrase-card .k { color: var(--on-panel-2); }
+.phrase-card .en { font-size: min(2.6rem, max(11vw, 1.125rem)); }
+.phrase-card .say { color: var(--sun); }
+.pills span { border: 2px solid var(--on-panel-2); color: var(--on-panel); }
+.feats li { border-top: 2px solid var(--ink); padding-top: 1rem; }
+.feat-ic { background: var(--sun); border: 2px solid var(--ink); border-radius: var(--blob-3); }
+.again { border: 2px solid var(--ink); border-radius: var(--drawn-2); padding: min(2.5rem, 8vw) min(1.75rem, 6vw); background: var(--sun-soft); }
+.again h2 { font-size: min(2.1rem, max(8.5vw, 1.125rem)); }
+
+/* lesson: the phrase on the aubergine panel */
+.phrase { background: var(--panel); color: var(--on-panel); border-radius: var(--r-card); padding: min(1.5rem, 5.5vw); }
+.phrase .es, .phrase .hint, .phrase .say .k2 { color: var(--on-panel-2); }
+.phrase .say { color: var(--sun); }
+.phrase .en { font-size: min(3.2rem, max(13.5vw, 1.125rem)); }
+.step { color: var(--on-panel-2); }
+.phrase .btn.mini { background: transparent; color: var(--on-panel); border-color: var(--on-panel-2); }
+.phrase .btn.mini:hover { background: rgba(255, 255, 255, .12); }
+.phrase :focus-visible, .side :focus-visible { outline-color: var(--sun); }
+.words { border-top: 2px solid var(--ink); padding-top: 1rem; }
+.words .play, .said .play { background: var(--surface); }
+
+/* home */
+.tabs a[aria-current] { background: var(--panel); color: var(--on-panel); border-radius: var(--drawn-3); }
+.next { background: var(--surface); border: 2px solid var(--ink); border-radius: var(--r-card); padding: min(1.5rem, 5.5vw); }
+.week { background: var(--sun); color: var(--ink); padding: .2rem .9rem; border-radius: var(--drawn-3); border: 2px solid var(--ink); }
+.meta .ic { color: var(--coral-text); }
+.dot { background: var(--surface); }
+.strip .on .dot { background: var(--coral); border-color: var(--ink); color: var(--ink); }
+.strip .today abbr { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 3px; text-underline-offset: .2em; }
+.days h2, .said h2, .can h2 { font-family: var(--font-body); }
+.cheer-art { background: var(--sun); border: 2px solid var(--ink); border-radius: var(--blob-1); width: min(12rem, 52vw); aspect-ratio: 1; overflow: hidden; display: grid; place-items: end center; }
+.cheer-art img { width: 88%; margin-bottom: -18%; }
+.done .can { background: var(--surface); border: 2px solid var(--ink); border-radius: var(--r-card); padding: min(1.5rem, 5.5vw); }
+
+/* about me */
+.card { border: 2px solid var(--line); }
+.chip { border-radius: var(--drawn-3); }
+.chip[aria-pressed=true], .opt[aria-pressed=true] { background: var(--sun-soft); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.opt[aria-pressed=true] .mark { background: var(--panel); border-color: var(--panel); color: var(--on-panel); }
+.tag { background: var(--sun); border: 2px solid var(--ink); border-radius: var(--drawn-3); }
+.topic .ic { color: var(--coral-text); }
+
+@media (min-width: 48em) {
+  .sample { padding: 0 2rem 2rem; }
+  .sample .art { height: 9rem; margin-top: -4rem; }
+  .phrase { padding: 2.25rem; }
+  .next { padding: 2rem; }
+}
+@media (min-width: 64em) {
+  /* landing: cream at the left, the aubergine panel fills the right half of the screen */
+  .s-landing { background: linear-gradient(90deg, var(--page) 0 54%, var(--panel) 54% 100%) no-repeat top / 100% 46rem, var(--page); }
+  .lp-top { padding-top: 1.5rem; }
+  .hero { grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); gap: 0; min-height: 40rem; }
+  .hero-copy { padding-right: 3rem; }
+  .sample { background: none; margin: 0; padding: 0 0 0 3.5rem; max-width: none; justify-self: stretch; }
+  .sample .art { height: 15rem; margin: 0 0 .75rem; justify-content: flex-start; }
+  .sample .art img { max-width: 12rem; } .sample .art .p2 { max-width: 13rem; }
+  .phrase-card .en { font-size: 3.6rem; }
+  .how { margin-top: 5rem; }
+  /* the app: the aubergine panel at the left holds the wordmark, the sections and a neighbour */
+  .shell { display: grid; grid-template-columns: 19rem minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  .side { grid-row: 1 / -1; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 2.5rem; padding: 2rem 1.5rem 0; background: var(--panel); color: var(--on-panel); position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .side .brand { font-size: 2rem; }
+  .tabs { flex-direction: column; gap: .4rem; }
+  .tabs a { justify-content: flex-start; padding: .7rem 1rem; font-size: 1.125rem; gap: .7rem; min-height: 3.25rem; color: var(--on-panel-2); }
+  .tabs a[aria-current] { background: var(--on-panel); color: var(--ink); }
+  .tabs .ic { width: 1.6rem; height: 1.6rem; }
+  .side-art { display: block; margin-top: auto; }
+  .side-art img { width: 13rem; margin: 0 auto -4.5rem; }
+  .shell main { padding: 3rem 3rem 2rem; margin-inline: 0; justify-self: center; }
+  .next { padding: 2.5rem; }
+  .lesson { padding-top: 2rem; }
+  .phrase { padding: 3rem; }
+  .phrase .en { font-size: 4.75rem; }
+  .words { border: 2px solid var(--ink); border-radius: var(--r-card); padding: 1.75rem; }
+  .can { padding: 2rem 2.25rem; }
+  .cheer-art { width: 17rem; }
+}

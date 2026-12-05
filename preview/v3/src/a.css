@@ -1,0 +1,103 @@
+/* Direction A · Jardín: calm, botanical, warm. Radix Colors: brown (paper), olive (greys), jade (green), amber (sound).
+   Fraunces (soft) for headings and English, Atkinson Hyperlegible Next for everything else. Phosphor duotone icons. */
+:root {
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif; --font-en: var(--font-head); --font-body: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --page: #fcf9f6; --page-2: #f6eee7; --surface: #fff; --field: #fff; --bar: #fff;
+  --ink: #1d3b31; --ink-2: #565b54; --say: #19705a; --primary: #1c6753; --primary-2: #17574a; --on-primary: #fff;
+  --soft: #e6f7ed; --soft-2: #c3e9d7; --sun: #ffc53d; --sun-2: #ffba18; --sun-soft: #fff7c2;
+  --line: #ebdaca; --line-strong: #7f847d; --focus: #1d3b31; --danger: #b42d12;
+  --r-btn: var(--radius-round); --r-card: 1.75rem; --r-field: 1.1rem;
+  --shadow: 0 1px 2px rgba(62, 51, 46, .06), 0 10px 28px -10px rgba(62, 51, 46, .18);
+}
+h1, h2, h3, .en, .brand { font-variation-settings: "SOFT" 100, "WONK" 0; font-weight: 600; }
+.brand em { position: relative; z-index: 0; }
+.brand em::after { content: ""; position: absolute; z-index: -1; left: -.12em; right: -.12em; bottom: .02em; height: .42em; background: var(--sun); border-radius: var(--blob-2); }
+.btn.primary { background: var(--primary); color: var(--on-primary); box-shadow: 0 2px 0 var(--primary-2), 0 10px 20px -10px rgba(28, 103, 83, .7); }
+.btn.primary:hover { background: var(--primary-2); }
+.btn.secondary, .btn.mini { background: var(--surface); border-color: var(--ink); }
+.btn.secondary:hover, .btn.mini:hover, .chip:hover, .opt:hover { background: var(--soft); }
+.btn.quiet { border-color: var(--line-strong); background: var(--surface); min-height: 3rem; }
+.btn.more { background: var(--page-2); }
+.btn.more:hover { background: var(--line); }
+.iconbtn { background: var(--surface); border: 2px solid var(--line-strong); }
+.play, .listen-main { background: var(--sun); color: var(--ink); }
+.play:hover, .listen-main:hover { background: var(--sun-2); }
+.listen-main { box-shadow: 0 2px 0 #e2a336; }
+.link { color: var(--primary-2); }
+.eyebrow { color: var(--primary-2); }
+.progress { background: var(--line); }
+.progress i { background: var(--primary); }
+mark { background: linear-gradient(transparent 62%, var(--sun) 62%, var(--sun) 92%, transparent 92%); padding-inline: .08em; }
+
+/* landing */
+.sample { grid-template-columns: min(7.5rem, 30%) minmax(0, 1fr); align-items: center; }
+.sample .art { position: relative; aspect-ratio: 1; }
+.sample .blob { position: absolute; inset: 0; background: var(--sun); border-radius: var(--blob-1); }
+.sample .art-main { position: relative; width: 100%; border-radius: 0 0 40% 40%; }
+.sample .art-extra { display: none; }
+.bubble { background: var(--surface); border-radius: 1.5rem 1.5rem 1.5rem .4rem; padding: .8rem 1.1rem; box-shadow: var(--shadow); }
+.sample .k { color: var(--ink-2); }
+.phrase-card { grid-column: 1 / -1; background: var(--surface); border-radius: var(--r-card); padding: min(1.4rem, 5vw); box-shadow: var(--shadow); }
+.pills span { background: var(--soft); }
+.pills span:last-child { background: var(--sun-soft); }
+.how { background: var(--page-2); border-radius: var(--r-card); padding: min(1.75rem, 6vw); }
+.feat-ic { background: var(--surface); border-radius: var(--blob-3); color: var(--primary); }
+.again { background: var(--ink); color: #fff; border-radius: var(--r-card); padding: min(2.5rem, 8vw) min(1.75rem, 6vw); }
+.again h2 { font-size: min(2rem, max(8.5vw, 1.125rem)); }
+.again .btn.primary { background: var(--sun); color: var(--ink); box-shadow: none; }
+.again .note { color: var(--soft-2); }
+
+/* lesson */
+.phrase, .next, .can, .words { background: var(--surface); border-radius: var(--r-card); padding: min(1.5rem, 5.5vw); box-shadow: var(--shadow); }
+.step, .week { display: inline-block; background: var(--soft); color: var(--ink); padding: .3rem .9rem; border-radius: var(--radius-round); }
+.week { background: var(--sun-soft); }
+.words { box-shadow: none; background: var(--page-2); }
+.words .play { background: var(--surface); border-color: var(--line-strong); }
+
+/* home */
+.tabs a[aria-current] { background: var(--soft); }
+.tabs a[aria-current] .ic { color: var(--primary); }
+.meta .ic { color: var(--primary); }
+.strip .on .dot { background: var(--primary); border-color: var(--primary); color: #fff; }
+.strip .today abbr { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.said .play { background: var(--surface); border-color: var(--line-strong); }
+
+/* about me */
+.card { box-shadow: var(--shadow); }
+.chip[aria-pressed=true], .opt[aria-pressed=true] { background: var(--soft); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.chip[aria-pressed=true] .ic { color: var(--primary); }
+.opt[aria-pressed=true] .mark { background: var(--primary); border-color: var(--primary); color: #fff; }
+.tag { background: var(--sun-soft); }
+.topic .ic { color: var(--primary); }
+
+@media (min-width: 48em) {
+  .sample { grid-template-columns: 9.5rem minmax(0, 1fr); }
+  .how { padding: 2.5rem; }
+  .phrase { padding: 2.25rem; }
+  .next { padding: 2rem; }
+}
+@media (min-width: 64em) {
+  .lp-top { padding-top: 1.5rem; }
+  .sample { max-width: 34rem; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.25rem; }
+  .sample .art-extra { display: block; position: absolute; width: 6.5rem; right: -3.2rem; top: -4.5rem; transform: rotate(18deg); }
+  .phrase-card { padding: 2rem; }
+  .phrase-card .en { font-size: 3rem; }
+  .again { padding: 4rem 2rem; }
+  /* the app: a quiet rail at the left */
+  .shell { display: grid; grid-template-columns: 17rem minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  .side { grid-row: 1 / -1; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 2rem; padding: 2rem 1.25rem; background: var(--page-2); position: sticky; top: 0; height: 100vh; }
+  .side .brand { padding-left: .9rem; font-size: 1.75rem; }
+  .tabs { flex-direction: column; gap: .35rem; }
+  .tabs a { justify-content: flex-start; padding: .7rem .9rem; font-size: 1.125rem; gap: .7rem; min-height: 3.25rem; }
+  .tabs a[aria-current] { background: var(--surface); box-shadow: var(--shadow); }
+  .tabs .ic { width: 1.6rem; height: 1.6rem; }
+  .side-art { display: block; margin-top: auto; }
+  .side-art img { width: 7rem; margin-inline: auto; }
+  .shell main { padding: 3rem 3rem 2rem; margin-inline: 0; justify-self: center; }
+  .next { padding: 2.5rem; }
+  .said, .days { background: var(--page-2); border-radius: var(--r-card); padding: 1.5rem; }
+  .lesson { padding-top: 2rem; }
+  .phrase { padding: 3rem; }
+  .words { padding: 1.75rem; }
+  .can { padding: 2rem 2.25rem; }
+}
