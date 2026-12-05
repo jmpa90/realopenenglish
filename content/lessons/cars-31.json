@@ -1,0 +1,54 @@
+{
+  "format": 2,
+  "id": "cars-31",
+  "topic": "cars",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mira ese auto",
+  "goal_es": "Vas a poder contar que estás mirando un auto o una moto, que le estás sacando una foto y a quién se la mandas, y decir que no estás ocupado.",
+  "slots": [
+    {"id": "lookcar", "type": "choice", "ask_es": "Imagina que pasa un auto o una moto. ¿Qué es?", "options": [{"en": "a red car", "es": "un auto rojo", "say": "a red kar"}, {"en": "a classic car", "es": "un auto clásico", "say": "a KLA-sik kar"}, {"en": "a new truck", "es": "una camioneta nueva", "say": "a nu trak"}, {"en": "an old motorcycle", "es": "una moto antigua", "say": "an ould MOU-ter-sai-kol"}, {"en": "a sports car", "es": "un auto deportivo", "say": "a sports kar"}, {"en": "a race car", "es": "un auto de carrera", "say": "a reis kar"}]},
+    {"id": "photos", "type": "choice", "ask_es": "¿Qué haces con el celular?", "options": [{"en": "a photo", "es": "sacando una foto", "say": "a FOU-tou"}, {"en": "two photos", "es": "sacando dos fotos", "say": "tu FOU-tous"}, {"en": "many photos", "es": "sacando muchas fotos", "say": "ME-ni FOU-tous"}, {"en": "a video", "es": "grabando un video", "say": "a VI-di-ou"}]},
+    {"id": "buddy", "name_of": "person", "type": "name", "max": 15, "ask_es": "¿Cómo se llama alguien con quien hablas de autos o motos?", "placeholder_es": "Solo su nombre, por ejemplo: Luis"}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm looking at {lookcar} right now.", "es": "Ahora mismo estoy mirando {lookcar}.", "say": "aim LU-king at {lookcar} rait nau"},
+    {"id": "p2", "en": "I'm taking {photos}.", "es": "Estoy {photos}.", "say": "aim TEI-king {photos}"},
+    {"id": "p3", "en": "I'm sending it to {buddy}.", "es": "Se lo estoy mandando a {buddy}.", "say": "aim SEN-ding it tu {buddy}"},
+    {"id": "p4", "en": "Are you watching the race?", "es": "¿Estás viendo la carrera?", "say": "ar iu UA-ching de reis", "reply": {"en": "No, I'm working.", "es": "No, estoy trabajando.", "say": "nou aim UER-king"}},
+    {"id": "p5", "en": "I'm not busy now.", "es": "Ahora no estoy [ocupado/a].", "say": "aim nat BI-si nau"}
+  ],
+  "words": [
+    {"en": "looking at", "es": "mirando", "say": "LU-king at"},
+    {"en": "taking", "es": "sacando, tomando", "say": "TEI-king"},
+    {"en": "sending", "es": "mandando", "say": "SEN-ding"},
+    {"en": "watching", "es": "viendo", "say": "UA-ching"},
+    {"en": "not", "es": "no", "say": "nat", "note_es": "Va después de I'm: I'm not busy."},
+    {"en": "busy", "es": "ocupado, ocupada", "say": "BI-si"}
+  ],
+  "tip": {"id": "im-ing", "title_es": "I'm y la acción con ing", "scene_es": "Pasa un auto increíble y sacas el celular.", "phrases": ["p2"], "focus": ["I'm"], "show": {"kind": "missing", "options": ["I'm", "I"]}, "text_es": "Lo que haces ahora lleva «I'm» adelante: «I'm taking», estoy sacando."},
+  "hunt": [
+    {"en": "looking at", "es": "mirando", "say": "LU-king at"},
+    {"en": "taking", "es": "sacando, tomando", "say": "TEI-king"},
+    {"en": "check this out", "es": "mira esto", "say": "chek dis aut", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "taking", "options": ["taking", "busy", "not"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "busy", "options": ["busy", "race", "now"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you looking at?", "es": "¿Qué estás mirando?", "say": "uat ar iu LU-king at", "answer": "p1", "keywords": ["looking"]},
+    {"id": "q2", "en": "Are you taking photos?", "es": "¿Estás sacando fotos?", "say": "ar iu TEI-king FOU-tous", "answer": "p2", "keywords": ["taking"]},
+    {"id": "q3", "en": "Are you busy now?", "es": "¿Estás [ocupado/a] ahora?", "say": "ar iu BI-si nau", "answer": "p5", "keywords": ["not", "busy"]}
+  ],
+  "review": [
+    {"lesson": "cars-29", "phrase": "p1"},
+    {"lesson": "cars-29", "phrase": "p3"},
+    {"lesson": "cars-27", "phrase": "p3"}
+  ]
+}
