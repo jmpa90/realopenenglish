@@ -56,7 +56,7 @@
   "tip": {
     "id": "frequency",
     "title_es": "Always, sometimes y never tienen su lugar",
-    "scene_es": "Cuentas qué haces mientras manejas.",
+    "scene_es": "Cuentas qué haces mientras trabajas.",
     "phrases": ["p4", "p5"],
     "focus": ["{freq}", "always"],
     "show": {"kind": "place"},

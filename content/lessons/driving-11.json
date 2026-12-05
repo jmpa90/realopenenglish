@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Lo que viene",
-  "goal_es": "Vas a poder decir cuándo vuelves a trabajar, qué vas a hacer el fin de semana, qué vas a lograr el próximo año y a qué hora empiezas mañana.",
+  "goal_es": "Vas a poder decir cuándo vuelves a trabajar, qué vas a hacer el fin de semana, qué vas a lograr el próximo año y a qué hora vas a empezar.",
   "slots": [
     {"id": "nextw", "type": "choice", "ask_es": "¿Cuándo vuelves a trabajar?", "options": [
       {"en": "today", "es": "hoy", "say": "tu-DEI"},
@@ -49,7 +49,7 @@
     {"id": "p1", "en": "I'm going to work {nextw}.", "es": "Voy a trabajar {nextw}.", "say": "aim GOU-ing tu uerk {nextw}"},
     {"id": "p2", "en": "I'm going to {plan} this weekend.", "es": "Este fin de semana voy a {plan}.", "say": "aim GOU-ing tu {plan} dis UIIK-end"},
     {"id": "p3", "en": "I'm going to {goal} next year.", "es": "El próximo año voy a {goal}.", "say": "aim GOU-ing tu {goal} nekst yir"},
-    {"id": "p4", "en": "I'm going to start at {start} tomorrow.", "es": "Mañana voy a empezar a {start}.", "say": "aim GOU-ing tu start at {start} tu-MA-rou"},
+    {"id": "p4", "en": "I'm going to start at {start}.", "es": "Voy a empezar a {start}.", "say": "aim GOU-ing tu start at {start}"},
     {"id": "p5", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou"}
   ],
   "words": [

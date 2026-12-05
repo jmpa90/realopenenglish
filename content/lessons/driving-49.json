@@ -32,6 +32,7 @@
       {"en": "a truck driver", "es": "[camionero/a]", "say": "a trak DRAI-ver"},
       {"en": "a bus driver", "es": "[conductor/a] de bus", "say": "a bas DRAI-ver"},
       {"en": "a taxi driver", "es": "taxista", "say": "a TAK-si DRAI-ver"},
+      {"en": "a taxi driver", "es": "[colectivero/a]", "say": "a TAK-si DRAI-ver", "k": "shared taxi driver"},
       {"en": "a rideshare driver", "es": "[conductor/a] de aplicación", "say": "a RAID-sher DRAI-ver"},
       {"en": "a delivery driver", "es": "[repartidor/a]", "say": "a di-LI-ve-ri DRAI-ver"},
       {"en": "a courier", "es": "[mensajero/a]", "say": "a KU-ri-er"}
