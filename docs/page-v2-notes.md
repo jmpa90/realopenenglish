@@ -1,6 +1,6 @@
 # Page, version 2: choices, divergences and what is not verified
 
-The page (`index.html`, `js/logic.js`, `js/app.js`, `js/player.js`) implements `docs/content-plan.md` and
+The page (`index.html`, `js/logic.js`, `js/app/`, `js/player.js`) implements `docs/content-plan.md` and
 `docs/content-spec.md`. This file lists what those two left open and how the page decided it, where the page
 does something other than the spec says, defects found in the spec or the content format, and what nobody has
 verified. The rule for an open detail was: the simplest behaviour that serves an older beginner on a phone.

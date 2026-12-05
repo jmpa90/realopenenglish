@@ -42,7 +42,7 @@ jobs:
       # The page's own matching, hand-off and note code against the content files and the reference algorithms.
       - name: Page logic tests
         run: |
-          for f in js/logic.js js/app.js js/player.js intro/intro.js tests/live_check.js; do node --check "$f"; done
+          for f in js/*.js js/app/*.js intro/intro.js tests/live_check.js; do node --check "$f"; done
           node tests/logic.test.js
 
   deploy:
@@ -128,21 +128,22 @@ jobs:
           }
           fail=0
           check / 'js/player.js' || fail=1
+          check / 'js/app/boot.js' || fail=1
           check / 'privacidad.html' || fail=1
           check /privacidad.html 'Política de privacidad' || fail=1
           check /terminos.html 'Términos de uso' || fail=1
           check /404.html 'Volver al inicio' || fail=1
           check /js/logic.js 'buildHandoff' || fail=1
-          check /js/app.js 'handoffCard' || fail=1
+          check /js/app/handoff.js 'handoffCard' || fail=1
           check /js/player.js 'listenAns' || fail=1
-          check /js/app.js 'introSlot' || fail=1
+          check /js/app/landing.js 'introSlot' || fail=1
           check /intro/intro.js 'YaEntendiIntro' || fail=1
           check /intro/intro.css 'yei-pic' || fail=1
           check /auth/providers 'providers' || fail=1
           check /content/index.json '"formula1"' || fail=1
           check /content/index.json '"daily-life"' || fail=1
-          check /js/app.js 'gateAns' || fail=1
-          check /js/app.js 'animalGrid' || fail=1
+          check /js/app/gate.js 'gateAns' || fail=1
+          check /js/app/animal.js 'animalGrid' || fail=1
           check /js/logic.js 'KEEPSAKES' || fail=1
           check /assets/avatars/bases/cat-orange.svg '<svg' || fail=1
           check /assets/avatars/items/held/held-vinyl.svg '<svg' || fail=1
@@ -152,7 +153,7 @@ jobs:
           check /preview/design/r/30-avatar.html 'noindex' || fail=1
           check /content/catalogue.json '"gate"' || fail=1
           check /content/generated/catalogue.json '"topics"' || fail=1
-          check /js/app.js 'genCard' || fail=1
+          check /js/app/generated.js 'genCard' || fail=1
           check /content/lessons/pets-1.json '"variants"' || fail=1
           check /content/lessons/formula1-12.json '"id": "formula1-12"' || fail=1
           check /content/handoff.json 'NOTA DE CLASE' || fail=1

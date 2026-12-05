@@ -1,0 +1,47 @@
+/* The landing screen and the intro animation.
+   Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope. */
+'use strict';
+/* ---------- Landing ---------- */
+views.landing = () => `
+    <section class="hero">
+      <span class="badge">Gratis · sin anuncios · hablas desde el primer día</span>
+      <h1>Clases de inglés que tratan <em>de ti</em>.</h1>
+      <p class="lead">Nos cuentas qué te gusta y tus clases se arman con eso: frases cortas y verdaderas sobre ti.</p>
+      <button class="btn btn-primary full" data-a="guest">Empezar ahora, sin cuenta</button>
+      <p class="small soft">${ui.loginError ? 'No pudimos iniciar tu sesión. Inténtalo de nuevo.' : 'Es gratis. No pide tarjeta. Tu avance queda guardado en este teléfono o computador.'}</p>
+      ${ui.google ? '<p><button class="btn btn-ghost full" data-a="login">Continuar con Google</button></p><p class="small soft">Con una cuenta, tu avance te sigue en cualquier teléfono o computador.</p>' : ''}
+      <p class="small soft" style="margin-top:1.2rem"><b>Así funciona</b>, en medio minuto:</p>
+      <div class="intro-slot" id="introSlot"></div>
+    </section>
+    <div class="card stack">
+      <div class="feat"><div class="ico" aria-hidden="true">🎯</div><div><b>Se trata de ti</b><div class="soft">Cada frase habla de ti: tu equipo, tu trabajo, tu gente.</div></div></div>
+      <div class="feat"><div class="ico" aria-hidden="true">🎤</div><div><b>Hablas en cada clase</b><div class="soft">Escuchas cada frase lento y normal, y la repites en voz alta. Nadie te pone nota.</div></div></div>
+      <div class="feat"><div class="ico" aria-hidden="true">🗣️</div><div><b>Si quieres, practicas conversando</b><div class="soft">Al terminar puedes repetir tus frases por voz con un profesor automático, en una aplicación de otra empresa (ChatGPT). Es opcional: aquí te explicamos cómo.</div></div></div>
+    </div>
+    <p><button class="btn btn-primary full" data-a="guest">Empezar ahora, sin cuenta</button></p>`;
+/* The intro animation (intro/intro.js and intro.css, from the video/intro branch): only on this screen, and
+   fetched after the page is up, so it never delays it. Its place is kept free meanwhile; if anything fails,
+   the sample phrase takes it. */
+const INTRO_FALLBACK = '<div class="card phrase" aria-hidden="true"><div class="es">Mi equipo favorito es Ferrari.</div><div class="en">My favorite team is Ferrari.</div><div class="say">mai FEI-vrit tiim is fe-RA-ri</div></div>';
+let introFiles = null, intro = null;
+const loadIntro = () => introFiles || (introFiles = new Promise((ok, no) => {
+  const css = document.createElement('link'), js = document.createElement('script');
+  let n = 0;
+  css.rel = 'stylesheet'; css.href = 'intro/intro.css'; js.src = 'intro/intro.js'; js.async = true;
+  css.onload = js.onload = () => { if (++n === 2) ok(); };
+  css.onerror = js.onerror = no;
+  document.head.append(css, js);
+  setTimeout(no, 15000);
+}));
+afterRender.push(() => {
+  if (intro) { try { intro.destroy(); } catch (e) {} intro = null; }
+  if (!$('introSlot')) return;
+  const fallback = () => { const s = $('introSlot'); if (s && !intro) { s.classList.add('plain'); s.innerHTML = INTRO_FALLBACK; } };
+  loadIntro().then(() => {
+    const s = $('introSlot');
+    if (!s || intro) return;
+    try { intro = window.YaEntendiIntro.mount(s); } catch (e) { intro = null; fallback(); }
+  }, fallback);
+});
+A.login = () => { if (ui.google) location.href = '/auth/google/start'; else A.guest(); };
+A.guest = () => { GUEST = true; startOnboarding(null, readLocal(SKEY)); };

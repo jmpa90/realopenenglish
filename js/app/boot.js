@@ -1,0 +1,64 @@
+/* Boot: entering with a profile, the first screen, and window.YEApp for js/player.js. Loaded last of js/app/.
+   Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope. */
+'use strict';
+/* ---------- Boot ---------- */
+async function startApp(flash) {
+  const genBefore = user.gen.state;
+  genReport().then(genCheck).then(() => { if (ui.view === 'hoy' && user.gen.state !== genBefore && !$('genCard') && !$('genNote')) render(true); }).catch(() => {});
+  const plan = L.planNext(user, C.cat, C.index);   // the next class too, for its title on the home screen
+  await preload(user.classes.map(c => c.lesson).concat(plan.n ? plan.skins.concat(plan.fallback || []).map(id => id + '-' + plan.n) : []));
+  // A first class that was interrupted (a reload, the phone's back button) goes on where it stopped.
+  const cur = readLocal(LKEY);
+  if (!user.classes.length && cur && cur.id && !ui.resumed) { ui.resumed = true; ui.firstRun = !!cur.ni; return A.start({ dataset: { v: cur.id } }); }
+  go('hoy', { flash: flash || '' });
+}
+function enter(stored) {
+  const m = L.migrate(stored);
+  if (!m.profile) return startOnboarding(null, readLocal(SKEY));
+  if (m.from === 'v1') return startOnboarding(m.profile, readLocal(SKEY));   // version 1: name and "about" kept, set-up to finish
+  user = m.profile;
+  relearn();
+  startApp();
+}
+views.boot = () => '<p class="soft">Cargando…</p>';
+views.error = () => `<div class="card"><h3>No pude cargar las clases</h3><p class="soft">Revisa tu conexión a internet y vuelve a intentarlo.</p><button class="btn btn-primary full" data-a="reload">Reintentar</button></div>`;
+A.reload = () => location.reload();
+async function boot() {
+  if (location.protocol === 'file:') {
+    $('view').innerHTML = '<div class="card"><h3>Abre la página desde el servidor</h3><p class="soft">Las clases se leen de la carpeta content/, y eso no funciona abriendo el archivo directamente. Usa python3 tests/local_server.py y entra a http://localhost:8765.</p></div>';
+    return;
+  }
+  ui.loginError = new URLSearchParams(location.search).get('login') === 'error';
+  if (location.search && !SAMPLE_WEEK) history.replaceState(null, '', location.pathname);
+  try { await loadContent(); } catch (e) { return go('error'); }
+  if (SAMPLE_WEEK) { GUEST = true; return startSample(); }
+  const local = readLocal(GKEY), hasLocal = !!L.migrate(local).profile;
+  api('/auth/providers').then(r => r.json()).then(j => { ui.google = (j.providers || []).includes('google'); if (ui.view === 'landing' || ui.view === 'yo') render(true); }).catch(() => {});
+  if (document.cookie.includes('roe_logged_in=1')) {
+    try {
+      const r = await api('/api/me');
+      if (r.ok) {
+        const me = await r.json();
+        account = me.account;
+        if (L.migrate(me.profile).profile) return enter(me.profile);
+        if (hasLocal) {   // first sign-in after using the site as a guest: keep what the learner already did
+          moveLocal = true;
+          enter(local);
+          if (user) save();
+          return;
+        }
+        return startOnboarding(null, readLocal(SKEY));
+      }
+    } catch (e) {}
+  }
+  if (hasLocal) { GUEST = true; return enter(local); }
+  const setup = readLocal(SKEY);
+  if (setup && typeof setup.name === 'string' && setup.name.trim()) { GUEST = true; return startOnboarding(null, setup); }   // a first run left half-way
+  go('landing');
+}
+
+window.YEApp = { L, C, ui, A, I, views, $, esc, readLocal, writeLocal, LKEY, today, save, render, go, getLesson, preload, topic, topicLabel, topicName,
+  exists, builtLesson, classTag, BUILT_TEXT, SAMPLE_WEEK,
+  afterRender, Vfor, needsGate, sayEn, say, listen, stopListening, synth, SR, playBtn, line, resolveRef, uniqueRefs, phraseByKey, classInfo, markedForReview,
+  goHome, handoffCard, tutorFlow, recordMilestone, msCard, keepsake, gained, avatarPic, animalGrid, ANIMAL_ASK, setAnimal, searchLinks, interestRow, relearn, gateOf, askOf, petOption, cpLine, copyText,
+  get user() { return user; }, boot };

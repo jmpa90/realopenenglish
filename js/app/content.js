@@ -1,0 +1,92 @@
+/* Content: the static files under content/, the lessons written for this learner, the classes the page builds
+   (Tu repaso, Tu minuto) and the topic labels.
+   Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope. */
+'use strict';
+/* ---------- Content: static files under content/ ---------- */
+async function getJSON(path) {
+  const r = await fetch(path, { credentials: 'omit' });
+  if (!r.ok) throw new Error(path + ': ' + r.status);
+  return r.json();
+}
+// content/generated/catalogue.json: topics written for a learner's interest (docs/lesson-generator.md). Optional:
+// without it the page is the same as before.
+const genCatalogue = () => fetch('content/generated/catalogue.json', { credentials: 'omit', cache: 'no-cache' })
+  .then(r => (r.ok ? r.json() : null)).catch(() => null);
+async function loadContent() {
+  let gen;
+  [C.cat, C.interests, C.handoff, C.index, gen] = await Promise.all(
+    ['catalogue', 'interests', 'handoff', 'index'].map(f => getJSON('content/' + f + '.json')).concat(genCatalogue()));
+  try { L.mergeGenerated(C.cat, C.index, gen); } catch (e) {}
+}
+// A lesson, or null when it is not written yet or cannot be read. The page never fails on a missing lesson.
+// C.raw holds the files; C.lessons holds them written for this learner ("[cansado/a]" as "cansada").
+const learnerG = () => (user ? user.set.g : '');
+const variantOf = lesson => (user && lesson ? (user.gates || {})[lesson.topic] : null);   // the learner's answer to the topic's gate
+const forMe = lesson => L.lessonFor(lesson, learnerG(), variantOf(lesson));
+const relearn = () => { for (const id of Object.keys(C.raw)) C.lessons[id] = forMe(C.raw[id]); };
+async function getLesson(id) {
+  if (id in C.lessons) return C.lessons[id];
+  if (L.builtOf(id)) return (C.lessons[id] = await builtLesson(id));
+  const { topic, n } = L.lessonParts(id);
+  let lesson = null;
+  if (L.hasLesson(C.index, topic, n)) {
+    const t = L.topicById(C.cat, topic), dir = t && t.generated ? t.path : 'content/lessons/';
+    try { lesson = await getJSON(dir + id + '.json'); } catch (e) { return null; }   // maybe offline: try again later
+    if (!lesson || lesson.format !== 2 || lesson.id !== id) lesson = null;
+  }
+  C.raw[id] = lesson;
+  return (C.lessons[id] = forMe(lesson));
+}
+const preload = ids => Promise.all([...new Set(ids)].map(getLesson));
+// A class that can be started: a written lesson, or a class the page builds (Tu repaso, Tu minuto).
+const exists = id => !!L.builtOf(id) || L.hasLesson(C.index, L.lessonParts(id).topic, L.lessonParts(id).n);
+/* ---------- Tu repaso and Tu minuto (docs/course-plan.md, 3.1 and 5: E3, E4) ----------
+   Built by the page from the learner's own phrases, as a checkpoint: review lists {lesson, phrase}, dialogue
+   {lesson, question}; a review also has 'ask', one question of the week the learner asks, with its reply. What a
+   finished one used is kept in its class entry (refs, qs, ask), so it reads the same later. */
+const BUILT_TEXT = {
+  repaso: ['Tu repaso', 'Seis frases tuyas de memoria, cuatro escuchadas sin el español, tres preguntas para responder y una para hacer tú. Nada nuevo.'],
+  minuto: ['Tu minuto', 'Tu semana en un minuto: doce frases tuyas de memoria, escucharlas sin el español, cinco preguntas y todas seguidas, como si te presentaras.']
+};
+const refOf = (f, part) => (part === 'dialogue' ? { lesson: f.src.id, question: f.item.id } : { lesson: f.src.id, phrase: f.item.id });
+async function builtLesson(id, fresh) {
+  const b = L.builtOf(id), c = !fresh && user.classes.find(x => x.lesson === id);
+  await preload(user.classes.map(x => x.lesson).filter(x => !L.builtOf(x)));
+  const out = { format: 2, id, topic: '', lesson: 0, kind: 'checkpoint', level: 'a0', built: b.b, unit: b.u,
+    title_es: BUILT_TEXT[b.b][0], goal_es: BUILT_TEXT[b.b][1], review: [], dialogue: [], ask: null };
+  if (c && Array.isArray(c.refs)) return Object.assign(out, { review: c.refs, dialogue: c.qs || [], ask: c.ask || null });
+  if (b.b === 'repaso') {
+    const seen = new Set();
+    for (const key of L.repasoKeys(user, today())) {
+      const f = phraseByKey(key);
+      if (f && !seen.has(f.key) && out.review.length < 6) { seen.add(f.key); out.review.push(refOf(f, 'phrases')); }
+    }
+    out.dialogue = uniqueRefs(L.unitQuestions(user, b.u), 'dialogue').slice(0, 3).map(f => refOf(f, 'dialogue'));
+    // One question of the week the learner asks, the newest that has a reply.
+    for (const k of L.unitClasses(user, b.u).reverse()) {
+      const l = C.lessons[k.lesson], p = l && l.phrases.slice(0, k.n || 5).filter(x => x.reply && /\?$/.test(x.en)).pop();
+      if (p) { out.ask = { lesson: l.id, phrase: p.id }; break; }
+    }
+  } else {
+    out.review = uniqueRefs(L.minutoRefs(user, b.u), 'phrases').slice(0, 12).map(f => refOf(f, 'phrases'));
+    out.dialogue = uniqueRefs(L.unitQuestions(user, b.u), 'dialogue').slice(0, 5).map(f => refOf(f, 'dialogue'));
+  }
+  return out;
+}
+// "Fútbol · semana 3, clase 1", "Semana 3 · Tu repaso", "Fútbol · clase 2": where a class sits, for the screens.
+function classTag(id) {
+  const w = L.whereOf(id), p = L.lessonParts(id);
+  if (w.b) return `<span>Semana ${w.u} · ${w.b === 'repaso' ? 'Tu repaso' : 'Tu minuto'}</span>`;
+  return `${topicLabel(p.topic)} · ${L.classWhere(id)}`;
+}
+const topic = id => L.topicById(C.cat, id) || { id, name_es: id, emoji: '', sessions: 0, search_en: [] };
+const interestRow = () => (C.interests.rows.find(r => r.id === user.interests[0]) || null);
+// An emoji is decoration: a screen reader reads only the name (tester round 2).
+const emo = e => (e ? `<span aria-hidden="true">${e}</span> ` : '');
+const topicName = id => (id === 'my-interest' ? 'Lo mío' : topic(id).name_es);
+function topicLabel(id) {
+  const t = topic(id), row = id === 'my-interest' && user ? interestRow() : null;
+  return `<span>${emo(t.emoji)}${t.name_es}${row ? ': ' + row.name_es : ''}</span>`;
+}
+const hasAny = id => ((C.index.lessons || {})[id] || []).length > 0;
+const Vfor = lesson => L.valuesFor(lesson, user.vals[lesson.topic], { name: user.name, row: lesson.topic === 'my-interest' ? interestRow() : null });
