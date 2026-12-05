@@ -625,11 +625,11 @@
     tell(P.st.ans ? 'Entendida sin ver el español.' : 'Va a volver en tu repaso de cada día.');
   };
 
-  // Very large text: a bar over two fifths of the screen would hide the step, so its words go back into the page,
+  // Large text: a bar over three tenths of the screen would hide the step, so its words go back into the page,
   // above it, and only its buttons stay at the bottom.
   App.afterRender.push(() => {
     const b = document.querySelector('#view .fwd');
-    if (b) for (const e of [...b.querySelectorAll(':scope > .lead, :scope > .fb, :scope > .why')]) { if (b.offsetHeight <= innerHeight * 0.4) break; b.before(e); }
+    if (b) for (const e of [...b.querySelectorAll(':scope > .lead, :scope > .fb, :scope > .why')]) { if (b.offsetHeight <= innerHeight * 0.3) break; b.before(e); }
   });
   views.lesson = () => {
     const s = P.screens[P.i], html = SCREEN[s.t](s), pct = Math.round(100 * P.i / P.screens.length);
