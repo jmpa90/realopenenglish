@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Pedir con amabilidad",
-  "goal_es": "Vas a poder pedir hablar con alguien por teléfono, pedir algo con amabilidad, dar las gracias por la llamada y pedir que te llamen.",
+  "goal_es": "Vas a poder pedir hablar con alguien por teléfono, pedir algo con amabilidad, dar las gracias por la ayuda y pedir que te llamen.",
   "slots": [
     {"id": "mate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien trabajas?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
     {"id": "idlike", "type": "choice", "ask_es": "En una oficina te ofrecen ayuda. ¿Qué pides?", "options": [
@@ -28,7 +28,7 @@
   "phrases": [
     {"id": "p1", "en": "Can I speak to {mate}, please?", "es": "¿Puedo hablar con {mate}, por favor?", "say": "kan ai spiik tu {mate} pliis", "reply": {"en": "Yes. One moment, please.", "es": "Sí. Un momento, por favor.", "say": "ies uan MOU-ment pliis"}},
     {"id": "p2", "en": "I'd like {idlike}, please.", "es": "Quisiera {idlike}, por favor.", "say": "aid laik {idlike} pliis"},
-    {"id": "p3", "en": "Thank you for calling.", "es": "Gracias por llamar.", "say": "zank iu for KO-ling"},
+    {"id": "p3", "en": "Thank you for your help.", "es": "Gracias por tu ayuda.", "say": "zank iu for ior jelp"},
     {"id": "p4", "en": "Can you call me {callme}, please?", "es": "¿Me puedes llamar {callme}, por favor?", "say": "kan iu kol mi {callme} pliis", "reply": {"en": "Yes, of course.", "es": "Sí, por supuesto.", "say": "ies ov kors"}},
     {"id": "p5", "en": "Just a moment, please.", "es": "Un momento, por favor.", "say": "yast a MOU-ment pliis"}
   ],

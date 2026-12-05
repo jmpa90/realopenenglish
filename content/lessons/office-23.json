@@ -21,6 +21,7 @@
       {"en": "every week", "es": "todas las semanas", "say": "EV-ri uiik"},
       {"en": "on Mondays", "es": "los lunes", "say": "on MAN-deis"},
       {"en": "a lot", "es": "mucho", "say": "a lat"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
       {"en": "very early", "es": "muy temprano", "say": "VE-ri ER-li"}
     ]},
     {"id": "moff", "type": "choice", "ask_es": "¿Cuándo no trabaja esa persona?", "options": [
@@ -72,7 +73,7 @@
   "dialogue": [
     {"id": "q1", "en": "What time does {mate} start?", "es": "¿A qué hora empieza {mate}?", "say": "uat taim das {mate} start", "answer": "p1", "keywords": ["starts"]},
     {"id": "q2", "en": "Does {mate} call you?", "es": "¿{mate} te llama?", "say": "das {mate} kol iu", "answer": "p2", "keywords": ["calls"]},
-    {"id": "q3", "en": "Does {mate} work on weekends?", "es": "¿{mate} trabaja los fines de semana?", "say": "das {mate} uerk on UIIK-ends", "answer": "p3", "keywords": ["doesn't"]}
+    {"id": "q3", "en": "Does {mate} work {moff}?", "es": "¿{mate} trabaja {moff}?", "say": "das {mate} uerk {moff}", "answer": "p3", "keywords": ["doesn't"]}
   ],
   "review": [
     {"lesson": "office-21", "phrase": "p1"},

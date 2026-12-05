@@ -25,7 +25,7 @@
       {"en": "be famous", "es": "ser [famoso/a]", "say": "bi FEI-mas"},
       {"en": "help people", "es": "ayudar a la gente", "say": "jelp PII-pol"}
     ]},
-    {"id": "area", "type": "choice", "ask_es": "¿En qué área trabajas?", "options": [
+    {"id": "area", "type": "choice", "ask_es": "¿Cuál es tu área, de trabajo o de estudio?", "options": [
       {"en": "administration", "es": "administración", "say": "ad-mi-nis-TREI-shon"},
       {"en": "accounting", "es": "contabilidad", "say": "a-KAUN-ting"},
       {"en": "finance", "es": "finanzas", "say": "FAI-nans"},
@@ -33,11 +33,11 @@
       {"en": "marketing", "es": "marketing", "say": "MAR-ke-ting"},
       {"en": "logistics", "es": "logística", "say": "lo-YIS-tiks"},
       {"en": "engineering", "es": "ingeniería", "say": "en-yi-NI-ring"},
-      {"en": "law", "es": "el área legal", "say": "lo"}
+      {"en": "law", "es": "lo legal", "say": "lo"}
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "I started to work {sago}.", "es": "Empecé a trabajar {sago}.", "say": "ai STAR-tid tu uerk {sago}"},
+    {"id": "p1", "en": "I started working {sago}.", "es": "Empecé a trabajar {sago}.", "say": "ai STAR-tid UER-king {sago}"},
     {"id": "p2", "en": "When I was young, I wanted to {wanted}.", "es": "Cuando era joven, quería {wanted}.", "say": "uen ai uas iang ai UAN-tid tu {wanted}"},
     {"id": "p3", "en": "Now I work in {area}.", "es": "Ahora trabajo en {area}.", "say": "nau ai uerk in {area}"},
     {"id": "p4", "en": "When did you start here?", "es": "¿Cuándo empezaste aquí?", "say": "uen did iu start jir", "reply": {"en": "Three years ago.", "es": "Hace tres años.", "say": "zrii yirs a-GOU"}},
@@ -73,7 +73,7 @@
     {"type": "choose_meaning", "phrase": "p2"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "When did you start to work?", "es": "¿Cuándo empezaste a trabajar?", "say": "uen did iu start tu uerk", "answer": "p1", "keywords": ["started"]},
+    {"id": "q1", "en": "When did you start working?", "es": "¿Cuándo empezaste a trabajar?", "say": "uen did iu start UER-king", "answer": "p1", "keywords": ["started"]},
     {"id": "q2", "en": "What did you want to do?", "es": "¿Qué querías hacer?", "say": "uat did iu uant tu du", "answer": "p2", "keywords": ["wanted"]},
     {"id": "q3", "en": "Where do you work now?", "es": "¿Dónde trabajas ahora?", "say": "uer du iu uerk nau", "answer": "p3", "keywords": ["now"]}
   ],

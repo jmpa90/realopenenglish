@@ -8,7 +8,7 @@
   "title_es": "Ahora mismo en el trabajo",
   "goal_es": "Vas a poder decir por qué llamas, qué estás haciendo ahora y dónde estás trabajando hoy, y pedir que te dejen llamar más tarde.",
   "slots": [
-    {"id": "about", "type": "choice", "ask_es": "Cuando llamas por trabajo, ¿por qué es?", "options": [
+    {"id": "about", "type": "choice", "ask_es": "Cuando llamas por trabajo, ¿por qué llamas?", "options": [
       {"en": "the meeting", "es": "la reunión", "say": "de MII-ting"},
       {"en": "the report", "es": "el informe", "say": "de ri-PORT"},
       {"en": "an invoice", "es": "una factura", "say": "an IN-vois"},
