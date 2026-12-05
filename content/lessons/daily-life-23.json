@@ -1,0 +1,332 @@
+{
+  "format": 2,
+  "id": "daily-life-23",
+  "topic": "daily-life",
+  "lesson": 23,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que no le gusta",
+  "goal_es": "Vas a poder contar qué no le gusta a esa persona y de qué le gusta hablar, y preguntarle a alguien si conversa mucho.",
+  "slots": [
+    {
+      "id": "buddy",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien que ves seguido y te cae bien?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Luis",
+      "max": 20
+    },
+    {
+      "id": "bdis",
+      "type": "choice",
+      "ask_es": "¿Qué no le gusta?",
+      "options": [
+        {
+          "en": "the cold",
+          "es": "el frío",
+          "say": "de kould"
+        },
+        {
+          "en": "the heat",
+          "es": "el calor",
+          "say": "de jiit"
+        },
+        {
+          "en": "noise",
+          "es": "el ruido",
+          "say": "nois"
+        },
+        {
+          "en": "traffic",
+          "es": "el tráfico",
+          "say": "TRA-fik"
+        },
+        {
+          "en": "the rain",
+          "es": "la lluvia",
+          "say": "de rein"
+        },
+        {
+          "en": "spicy food",
+          "es": "la comida picante",
+          "say": "SPAI-si fud"
+        },
+        {
+          "en": "waiting",
+          "es": "esperar",
+          "say": "UEI-ting"
+        },
+        {
+          "en": "soccer",
+          "es": "el fútbol",
+          "say": "SA-ker"
+        }
+      ]
+    },
+    {
+      "id": "btopic",
+      "type": "choice",
+      "ask_es": "¿De qué le gusta hablar?",
+      "options": [
+        {
+          "en": "soccer",
+          "es": "fútbol",
+          "say": "SA-ker"
+        },
+        {
+          "en": "work",
+          "es": "trabajo",
+          "say": "uerk"
+        },
+        {
+          "en": "food",
+          "es": "comida",
+          "say": "fud"
+        },
+        {
+          "en": "family",
+          "es": "la familia",
+          "say": "FA-mi-li"
+        },
+        {
+          "en": "the news",
+          "es": "las noticias",
+          "say": "de nus"
+        },
+        {
+          "en": "music",
+          "es": "música",
+          "say": "MIU-sik"
+        },
+        {
+          "en": "money",
+          "es": "plata",
+          "say": "MA-ni"
+        },
+        {
+          "en": "politics",
+          "es": "política",
+          "say": "PA-li-tiks"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{buddy} doesn't like {bdis}.",
+      "es": "A {buddy} no le gusta {bdis}.",
+      "say": "{buddy} DA-sent laik {bdis}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} likes to talk about {btopic}.",
+      "es": "Le gusta hablar de {btopic}.",
+      "say": "{he} laiks tu tok a-BAUT {btopic}"
+    },
+    {
+      "id": "p3",
+      "en": "We talk a lot.",
+      "es": "Conversamos mucho.",
+      "say": "ui tok a lat"
+    },
+    {
+      "id": "p4",
+      "en": "And you? Do you talk a lot?",
+      "es": "¿Y tú? ¿Conversas mucho?",
+      "say": "and iu du iu tok a lat",
+      "reply": {
+        "en": "Yes, I do. I love to talk.",
+        "es": "Sí. Me encanta conversar.",
+        "say": "ies ai du ai lav tu tok"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I really like to talk to {buddy}.",
+      "es": "Me gusta mucho conversar con {buddy}.",
+      "say": "ai RII-li laik tu tok tu {buddy}"
+    }
+  ],
+  "words": [
+    {
+      "en": "doesn't like",
+      "es": "no le gusta",
+      "say": "DA-sent laik"
+    },
+    {
+      "en": "talk about",
+      "es": "hablar de",
+      "say": "tok a-BAUT"
+    },
+    {
+      "en": "We",
+      "es": "nosotros, nosotras",
+      "say": "ui"
+    },
+    {
+      "en": "a lot",
+      "es": "mucho",
+      "say": "a lat"
+    }
+  ],
+  "tip": {
+    "id": "doesnt",
+    "title_es": "Para otra persona, doesn't",
+    "scene_es": "Cuentas qué no le gusta a esa persona.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "doesn't"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "doesn't",
+        "don't"
+      ]
+    },
+    "text_es": "Si hablas de ti, es «I don't like». Si hablas de otra persona, es «doesn't like».",
+    "why_es": "Para decir que no, tú usas don't: «I don't like the cold». Cuando hablas de él o de ella, don't cambia a doesn't: «He doesn't like the cold». Y como doesn't ya lleva la s, like queda sin s."
+  },
+  "listen": {
+    "title_es": "Dos personas hablan de sus vecinos",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Do you talk to your neighbors?",
+        "es": "¿Conversas con tus vecinos?",
+        "say": "du iu tok tu ior NEI-bers"
+      },
+      {
+        "who": "b",
+        "en": "Yes, I do. We talk a lot.",
+        "es": "Sí. Conversamos mucho.",
+        "say": "ies ai du ui tok a lat"
+      },
+      {
+        "who": "a",
+        "en": "That's great. I don't.",
+        "es": "Qué bueno. Yo no.",
+        "say": "dats greit ai dount"
+      }
+    ],
+    "about_es": [
+      "De si conversan con sus vecinos",
+      "De lo que compran en la semana",
+      "De la hora en que se levantan"
+    ],
+    "gloss": [
+      {
+        "en": "neighbors",
+        "es": "vecinos",
+        "say": "NEI-bers"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "doesn't like",
+      "es": "no le gusta",
+      "say": "DA-sent laik"
+    },
+    {
+      "en": "a lot",
+      "es": "mucho",
+      "say": "a lat"
+    },
+    {
+      "en": "let's talk",
+      "es": "conversemos",
+      "say": "lets tok",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "lot",
+      "options": [
+        "lot",
+        "about",
+        "like"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "doesn't",
+      "options": [
+        "doesn't",
+        "talk",
+        "really"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Does {buddy} like {bdis}?",
+      "es": "¿A {buddy} le gusta {bdis}?",
+      "say": "das {buddy} laik {bdis}",
+      "answer": "p1",
+      "keywords": [
+        "doesn't"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What does {he} talk about?",
+      "es": "¿De qué habla?",
+      "say": "uat das {he} tok a-BAUT",
+      "answer": "p2",
+      "keywords": [
+        "talk",
+        "about"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you like {buddy}?",
+      "es": "¿Te cae bien {buddy}?",
+      "say": "du iu laik {buddy}",
+      "answer": "p5",
+      "keywords": [
+        "really",
+        "like"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-21",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-21",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-13",
+      "phrase": "p2"
+    }
+  ]
+}
