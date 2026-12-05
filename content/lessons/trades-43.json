@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "trades-43",
+  "topic": "trades",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que pienso de un trabajo",
+  "goal_es": "Vas a poder decirle a un cliente qué piensas de un trabajo y qué falta, preguntarle qué piensa y decir «no creo» cuando algo no es seguro.",
+  "slots": [
+    {"id": "assess", "type": "choice", "ask_es": "Un cliente te muestra un problema. ¿Qué piensas?", "options": [
+      {"en": "a small job", "es": "un trabajo chico", "say": "a smol yab"},
+      {"en": "a big job", "es": "un trabajo grande", "say": "a big yab"},
+      {"en": "an easy job", "es": "un trabajo fácil", "say": "an II-si yab"},
+      {"en": "a hard job", "es": "un trabajo difícil", "say": "a jard yab"},
+      {"en": "a quick job", "es": "un trabajo rápido", "say": "a kuik yab"}
+    ]},
+    {"id": "needmore", "type": "choice", "ask_es": "En un trabajo, ¿qué falta más seguido?", "options": [
+      {"en": "time", "es": "tiempo", "say": "taim"},
+      {"en": "people", "es": "gente", "say": "PII-pol"},
+      {"en": "tools", "es": "herramientas", "say": "tuls"},
+      {"en": "materials", "es": "materiales", "say": "ma-TI-ri-als"},
+      {"en": "money", "es": "plata", "say": "MA-ni"},
+      {"en": "light", "es": "luz", "say": "lait"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I think it's {assess}.", "es": "Creo que es {assess}.", "say": "ai zink its {assess}"},
+    {"id": "p2", "en": "I think we need more {needmore}.", "es": "Creo que necesitamos más {needmore}.", "say": "ai zink ui niid mor {needmore}"},
+    {"id": "p3", "en": "What do you think?", "es": "¿Qué piensas tú?", "say": "uat du iu zink", "reply": {"en": "I think it's a good idea.", "es": "Creo que es una buena idea.", "say": "ai zink its a gud ai-DII-a"}},
+    {"id": "p4", "en": "I don't think so. It's not safe.", "es": "No creo. No es seguro.", "say": "ai dount zink sou its nat seif"},
+    {"id": "p5", "en": "Maybe I can come tomorrow.", "es": "Tal vez puedo ir mañana.", "say": "MEI-bi ai kan kam tu-MA-rou"}
+  ],
+  "words": [
+    {"en": "more", "es": "más", "say": "mor"},
+    {"en": "not", "es": "no", "say": "nat"},
+    {"en": "safe", "es": "seguro, sin peligro", "say": "seif"},
+    {"en": "Maybe", "es": "tal vez, a lo mejor", "say": "MEI-bi"},
+    {"en": "tomorrow", "es": "mañana (el día después de hoy)", "say": "tu-MA-rou"}
+  ],
+  "tip": {
+    "id": "i-think",
+    "title_es": "«Creo que» es I think",
+    "scene_es": "Un cliente te muestra un problema y le dices qué piensas.",
+    "phrases": ["p1"],
+    "focus": ["I think"],
+    "show": {"kind": "match", "chunks": [{"es": "Creo que", "en": "I think"}, {"es": "es", "en": "it's"}, {"es": "{assess}", "en": "{assess}"}]},
+    "text_es": "«Creo que» es «I think». En inglés no hace falta el «que».",
+    "why_es": "En español decimos «creo que es un trabajo chico». En inglés basta I think, sin el «que»: «I think it's a small job». Para decir que no: «I don't think so», «no creo»."
+  },
+  "hunt": [
+    {"en": "I think", "es": "creo", "say": "ai zink"},
+    {"en": "safe", "es": "seguro", "say": "seif"},
+    {"en": "safety first", "es": "la seguridad primero", "say": "SEIF-ti ferst", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "safe", "options": ["safe", "more", "maybe"]},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "listen": {
+    "title_es": "Un cliente y alguien que arregla cosas",
+    "lines": [
+      {"who": "a", "en": "Can you fix it today?", "es": "¿Lo puedes arreglar hoy?", "say": "kan iu fiks it tu-DEI"},
+      {"who": "b", "en": "I don't think so. It's a big job.", "es": "No creo. Es un trabajo grande.", "say": "ai dount zink sou its a big yab"},
+      {"who": "a", "en": "How many days do you need?", "es": "¿Cuántos días necesitas?", "say": "jau ME-ni deis du iu niid"},
+      {"who": "b", "en": "Maybe a week.", "es": "Tal vez una semana.", "say": "MEI-bi a uiik"}
+    ],
+    "about_es": ["De cuánto demora un arreglo", "De una comida", "De un partido de fútbol"]
+  },
+  "dialogue": [
+    {"id": "q1", "en": "Is it a big job?", "es": "¿Es un trabajo grande?", "say": "is it a big yab", "answer": "p1", "keywords": ["think"]},
+    {"id": "q2", "en": "What do you need?", "es": "¿Qué necesitan?", "say": "uat du iu niid", "answer": "p2", "keywords": ["need", "more"]},
+    {"id": "q3", "en": "Can you do it without gloves?", "es": "¿Lo puedes hacer sin guantes?", "say": "kan iu du it uiz-AUT glavs", "answer": "p4", "keywords": ["safe"]}
+  ],
+  "review": [
+    {"lesson": "trades-41", "phrase": "p1"},
+    {"lesson": "trades-41", "phrase": "p2"}
+  ]
+}

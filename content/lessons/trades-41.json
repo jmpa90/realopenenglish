@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "trades-41",
+  "topic": "trades",
+  "lesson": 41,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo me siento en el trabajo",
+  "goal_es": "Vas a poder decir cómo te sientes en el trabajo, qué piensas de tu trabajo y cómo quedas después, y preguntarle a alguien si está bien.",
+  "slots": [
+    {"id": "feelw", "type": "choice", "ask_es": "¿Cómo te sientes en el trabajo?", "options": [
+      {"en": "good", "es": "bien", "say": "gud"},
+      {"en": "happy", "es": "[contento/a]", "say": "JA-pi"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "useful", "es": "útil", "say": "IUS-ful"},
+      {"en": "proud", "es": "[orgulloso/a]", "say": "praud"},
+      {"en": "safe", "es": "[seguro/a]", "say": "seif"},
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}
+    ]},
+    {"id": "jobis", "type": "choice", "ask_es": "¿Qué piensas de tu trabajo?", "options": [
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "tiring", "es": "cansador", "say": "TAI-ring"},
+      {"en": "dangerous", "es": "peligroso", "say": "DEIN-ye-ras"},
+      {"en": "fun", "es": "entretenido", "say": "fan"},
+      {"en": "interesting", "es": "interesante", "say": "IN-tres-ting"},
+      {"en": "important", "es": "importante", "say": "im-POR-tant"}
+    ]},
+    {"id": "afterbody", "type": "choice", "ask_es": "Después de un día de trabajo, ¿cómo quedas?", "options": [
+      {"en": "I'm fine", "es": "estoy bien", "say": "aim fain"},
+      {"en": "nothing hurts", "es": "no me duele nada", "say": "NA-zing jerts"},
+      {"en": "I'm tired", "es": "estoy [cansado/a]", "say": "aim TAI-erd"},
+      {"en": "my back hurts", "es": "me duele la espalda", "say": "mai bak jerts"},
+      {"en": "my hands hurt", "es": "me duelen las manos", "say": "mai jands jert"},
+      {"en": "my knees hurt", "es": "me duelen las rodillas", "say": "mai niis jert"},
+      {"en": "my feet hurt", "es": "me duelen los pies", "say": "mai fiit jert"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I feel {feelw} at work.", "es": "En el trabajo me siento {feelw}.", "say": "ai fiil {feelw} at uerk"},
+    {"id": "p2", "en": "I think my job is {jobis}.", "es": "Creo que mi trabajo es {jobis}.", "say": "ai zink mai yab is {jobis}"},
+    {"id": "p3", "en": "It's late, so I'm going home.", "es": "Es tarde, así que me voy a la casa.", "say": "its leit sou aim GOU-ing joum"},
+    {"id": "p4", "en": "Are you OK? How do you feel?", "es": "¿Estás bien? ¿Cómo te sientes?", "say": "ar iu ou-KEI jau du iu fiil", "reply": {"en": "I'm fine, thank you.", "es": "Estoy bien, gracias.", "say": "aim fain zank iu"}},
+    {"id": "p5", "en": "After work, {afterbody}.", "es": "Después del trabajo, {afterbody}.", "say": "AF-ter uerk {afterbody}"}
+  ],
+  "words": [
+    {"en": "I feel", "es": "me siento", "say": "ai fiil"},
+    {"en": "I think", "es": "creo, pienso", "say": "ai zink"},
+    {"en": "late", "es": "tarde", "say": "leit"},
+    {"en": "so", "es": "así que", "say": "sou"},
+    {"en": "OK", "es": "bien", "say": "ou-KEI"}
+  ],
+  "tip": {
+    "id": "i-feel",
+    "title_es": "«Me siento» es I feel",
+    "scene_es": "Cuentas cómo te sientes en el trabajo.",
+    "phrases": ["p1"],
+    "focus": ["I feel"],
+    "show": {"kind": "match", "chunks": [{"es": "Me siento", "en": "I feel"}, {"es": "{feelw}", "en": "{feelw}"}, {"es": "en el trabajo", "en": "at work"}]},
+    "text_es": "«Me siento» es «I feel». Después va cómo te sientes.",
+    "why_es": "En español decimos «me siento bien». En inglés es I feel y cómo te sientes, sin nada en medio: «I feel good», «I feel safe». Para preguntarle a otra persona: «How do you feel?»."
+  },
+  "hunt": [
+    {"en": "I feel", "es": "me siento", "say": "ai fiil"},
+    {"en": "late", "es": "tarde", "say": "leit"},
+    {"en": "take it easy", "es": "tómalo con calma", "say": "teik it II-si", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "think", "options": ["think", "late", "so"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How do you feel at work?", "es": "¿Cómo te sientes en el trabajo?", "say": "jau du iu fiil at uerk", "answer": "p1", "keywords": ["feel"]},
+    {"id": "q2", "en": "What do you think of your job?", "es": "¿Qué piensas de tu trabajo?", "say": "uat du iu zink ov ior yab", "answer": "p2", "keywords": ["think"]},
+    {"id": "q3", "en": "Are you going home?", "es": "¿Te vas a la casa?", "say": "ar iu GOU-ing joum", "answer": "p3", "keywords": ["going", "home"]}
+  ],
+  "review": [
+    {"lesson": "trades-39", "phrase": "p1"},
+    {"lesson": "trades-4", "phrase": "p1"}
+  ]
+}
