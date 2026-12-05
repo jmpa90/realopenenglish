@@ -1,0 +1,371 @@
+{
+  "format": 2,
+  "id": "daily-life-52",
+  "topic": "daily-life",
+  "lesson": 52,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia",
+  "goal_es": "Vas a poder contar tu historia en cuatro frases: dónde naciste, qué hacías de niño, qué pasó después y cómo es tu vida hoy. Y preguntarle a alguien por la suya.",
+  "slots": [
+    {
+      "id": "bornin",
+      "type": "choice",
+      "ask_es": "¿Dónde naciste?",
+      "options": [
+        {
+          "en": "Chile",
+          "es": "Chile",
+          "say": "CHI-li"
+        },
+        {
+          "en": "the city",
+          "es": "la ciudad",
+          "say": "de SI-ti"
+        },
+        {
+          "en": "the country",
+          "es": "el campo",
+          "say": "de KAN-tri"
+        },
+        {
+          "en": "the north",
+          "es": "el norte",
+          "say": "de norz"
+        },
+        {
+          "en": "the south",
+          "es": "el sur",
+          "say": "de sauz"
+        },
+        {
+          "en": "a small town",
+          "es": "un pueblo chico",
+          "say": "a smol taun"
+        },
+        {
+          "en": "another country",
+          "es": "otro país",
+          "say": "a-NA-der KAN-tri"
+        }
+      ]
+    },
+    {
+      "id": "kiddid",
+      "type": "choice",
+      "ask_es": "De niño o niña, ¿qué hacías mucho?",
+      "options": [
+        {
+          "en": "played outside",
+          "es": "jugaba afuera",
+          "say": "pleid aut-SAID"
+        },
+        {
+          "en": "helped at home",
+          "es": "ayudaba en la casa",
+          "say": "jelpt at joum"
+        },
+        {
+          "en": "read a lot",
+          "es": "leía mucho",
+          "say": "red a lat"
+        },
+        {
+          "en": "watched TV",
+          "es": "veía tele",
+          "say": "uacht ti-VII"
+        },
+        {
+          "en": "played soccer",
+          "es": "jugaba fútbol",
+          "say": "pleid SA-ker"
+        },
+        {
+          "en": "worked",
+          "es": "trabajaba",
+          "say": "uerkt"
+        }
+      ]
+    },
+    {
+      "id": "thendid",
+      "type": "choice",
+      "ask_es": "¿Y qué pasó después, cuando creciste?",
+      "options": [
+        {
+          "en": "started to work",
+          "es": "empecé a trabajar",
+          "say": "STAR-tid tu uerk"
+        },
+        {
+          "en": "got married",
+          "es": "me casé",
+          "say": "gat ME-rid"
+        },
+        {
+          "en": "had kids",
+          "es": "tuve hijos",
+          "say": "jad kids"
+        },
+        {
+          "en": "studied",
+          "es": "estudié",
+          "say": "STA-did"
+        },
+        {
+          "en": "traveled",
+          "es": "viajé",
+          "say": "TRA-veld"
+        },
+        {
+          "en": "moved",
+          "es": "me cambié de casa",
+          "say": "muvd"
+        }
+      ]
+    },
+    {
+      "id": "lifeis",
+      "type": "choice",
+      "ask_es": "¿Cómo es tu vida ahora?",
+      "options": [
+        {
+          "en": "quiet",
+          "es": "tranquila",
+          "say": "KUAI-et"
+        },
+        {
+          "en": "busy",
+          "es": "movida",
+          "say": "BI-si"
+        },
+        {
+          "en": "good",
+          "es": "buena",
+          "say": "gud"
+        },
+        {
+          "en": "different",
+          "es": "distinta",
+          "say": "DI-frent"
+        },
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "better",
+          "es": "mejor",
+          "say": "BE-ter"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I was born in {bornin}.",
+      "es": "Nací en {bornin}.",
+      "say": "ai uas born in {bornin}"
+    },
+    {
+      "id": "p2",
+      "en": "When I was a kid, I {kiddid}.",
+      "es": "Cuando era [niño/a], {kiddid}.",
+      "say": "uen ai uas a kid ai {kiddid}"
+    },
+    {
+      "id": "p3",
+      "en": "Then I grew up and {thendid}.",
+      "es": "Después crecí y {thendid}.",
+      "say": "den ai gru ap and {thendid}"
+    },
+    {
+      "id": "p4",
+      "en": "Now my life is {lifeis}.",
+      "es": "Ahora mi vida es {lifeis}.",
+      "say": "nau mai laif is {lifeis}"
+    },
+    {
+      "id": "p5",
+      "en": "And you? What's your story?",
+      "es": "¿Y tú? ¿Cuál es tu historia?",
+      "say": "and iu uats ior STO-ri",
+      "reply": {
+        "en": "I was born in the south.",
+        "es": "Nací en el sur.",
+        "say": "ai uas born in de sauz"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "Then",
+      "es": "después",
+      "say": "den"
+    },
+    {
+      "en": "grew up",
+      "es": "crecí",
+      "say": "gru ap"
+    },
+    {
+      "en": "life",
+      "es": "vida",
+      "say": "laif"
+    },
+    {
+      "en": "story",
+      "es": "historia",
+      "say": "STO-ri"
+    }
+  ],
+  "tip": {
+    "id": "story-order",
+    "title_es": "Tu historia, en orden",
+    "scene_es": "Le cuentas tu historia a alguien, de principio a fin.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "Then"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Then» es «después». Con él tu historia avanza: antes, después, ahora.",
+    "why_es": "Una historia corta se arma con pocas piezas: «When I was a kid…» para el comienzo, «Then…» para lo que vino después y «Now…» para hoy."
+  },
+  "listen": {
+    "title_es": "Dos personas se cuentan su historia",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Where were you born?",
+        "es": "¿Dónde naciste?",
+        "say": "uer uer iu born"
+      },
+      {
+        "who": "b",
+        "en": "In the south. Then I came here.",
+        "es": "En el sur. Después me vine para acá.",
+        "say": "in de sauz den ai keim jir"
+      },
+      {
+        "who": "a",
+        "en": "That's nice. I was born here.",
+        "es": "Qué lindo. Yo nací aquí.",
+        "say": "dats nais ai uas born jir"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "south",
+        "es": "sur",
+        "say": "sauz"
+      }
+    ],
+    "about_es": [
+      "De dónde nacieron",
+      "De lo que compraron en la feria",
+      "De cómo se sienten hoy"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "story",
+      "es": "historia",
+      "say": "STO-ri"
+    },
+    {
+      "en": "grew up",
+      "es": "crecí",
+      "say": "gru ap"
+    },
+    {
+      "en": "my whole life",
+      "es": "toda mi vida",
+      "say": "mai joul laif",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "grew",
+      "options": [
+        "grew",
+        "born",
+        "story"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where were you born?",
+      "es": "¿Dónde naciste?",
+      "say": "uer uer iu born",
+      "answer": "p1",
+      "keywords": [
+        "born"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you do as a kid?",
+      "es": "¿Qué hacías de niño o niña?",
+      "say": "uat did iu du as a kid",
+      "answer": "p2",
+      "keywords": [
+        "kid"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How is your life now?",
+      "es": "¿Cómo es tu vida ahora?",
+      "say": "jau is ior laif nau",
+      "answer": "p4",
+      "keywords": [
+        "life"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-50",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-48",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-38",
+      "phrase": "p1"
+    }
+  ]
+}

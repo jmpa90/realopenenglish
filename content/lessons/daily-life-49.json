@@ -1,0 +1,380 @@
+{
+  "format": 2,
+  "id": "daily-life-49",
+  "topic": "daily-life",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuando era joven",
+  "goal_es": "Vas a poder contar dónde vivías y qué hacías cuando eras joven, dónde vives ahora y cómo fue esa época. Y preguntarle a alguien dónde vivía.",
+  "slots": [
+    {
+      "id": "youngplace",
+      "type": "choice",
+      "ask_es": "¿Dónde vivías cuando eras joven?",
+      "options": [
+        {
+          "en": "in the city",
+          "es": "en la ciudad",
+          "say": "in de SI-ti"
+        },
+        {
+          "en": "in the country",
+          "es": "en el campo",
+          "say": "in de KAN-tri"
+        },
+        {
+          "en": "in the south",
+          "es": "en el sur",
+          "say": "in de sauz"
+        },
+        {
+          "en": "in the north",
+          "es": "en el norte",
+          "say": "in de norz"
+        },
+        {
+          "en": "near the sea",
+          "es": "cerca del mar",
+          "say": "nir de sii"
+        },
+        {
+          "en": "in a town",
+          "es": "en un pueblo",
+          "say": "in a taun"
+        },
+        {
+          "en": "in another country",
+          "es": "en otro país",
+          "say": "in a-NA-der KAN-tri"
+        }
+      ]
+    },
+    {
+      "id": "youngdo",
+      "type": "choice",
+      "ask_es": "¿Qué hacías mucho cuando eras joven?",
+      "options": [
+        {
+          "en": "played soccer",
+          "es": "jugaba fútbol",
+          "say": "pleid SA-ker"
+        },
+        {
+          "en": "danced",
+          "es": "bailaba",
+          "say": "danst"
+        },
+        {
+          "en": "read",
+          "es": "leía",
+          "say": "red"
+        },
+        {
+          "en": "rode my bike",
+          "es": "andaba en bici",
+          "say": "roud mai baik"
+        },
+        {
+          "en": "listened to music",
+          "es": "escuchaba música",
+          "say": "LI-send tu MIU-sik"
+        },
+        {
+          "en": "played outside",
+          "es": "jugaba afuera",
+          "say": "pleid aut-SAID"
+        },
+        {
+          "en": "watched TV",
+          "es": "veía tele",
+          "say": "uacht ti-VII"
+        }
+      ]
+    },
+    {
+      "id": "nowlive",
+      "type": "choice",
+      "ask_es": "¿Y dónde vives ahora?",
+      "options": [
+        {
+          "en": "in the city",
+          "es": "en la ciudad",
+          "say": "in de SI-ti"
+        },
+        {
+          "en": "in the country",
+          "es": "en el campo",
+          "say": "in de KAN-tri"
+        },
+        {
+          "en": "in the south",
+          "es": "en el sur",
+          "say": "in de sauz"
+        },
+        {
+          "en": "in the north",
+          "es": "en el norte",
+          "say": "in de norz"
+        },
+        {
+          "en": "near the sea",
+          "es": "cerca del mar",
+          "say": "nir de sii"
+        },
+        {
+          "en": "in a town",
+          "es": "en un pueblo",
+          "say": "in a taun"
+        },
+        {
+          "en": "in another country",
+          "es": "en otro país",
+          "say": "in a-NA-der KAN-tri"
+        }
+      ]
+    },
+    {
+      "id": "timeq",
+      "type": "choice",
+      "ask_es": "¿Cómo fue esa época?",
+      "options": [
+        {
+          "en": "great",
+          "es": "muy linda",
+          "say": "greit"
+        },
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "hard",
+          "es": "difícil",
+          "say": "jard"
+        },
+        {
+          "en": "quiet",
+          "es": "tranquila",
+          "say": "KUAI-et"
+        },
+        {
+          "en": "fun",
+          "es": "entretenida",
+          "say": "fan"
+        },
+        {
+          "en": "different",
+          "es": "distinta",
+          "say": "DI-frent"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "When I was young, I lived {youngplace}.",
+      "es": "Cuando era joven, vivía {youngplace}.",
+      "say": "uen ai uas iang ai livd {youngplace}"
+    },
+    {
+      "id": "p2",
+      "en": "I {youngdo} every day.",
+      "es": "{youngdo} todos los días.",
+      "say": "ai {youngdo} EV-ri dei"
+    },
+    {
+      "id": "p3",
+      "en": "Now I live {nowlive}.",
+      "es": "Ahora vivo {nowlive}.",
+      "say": "nau ai liv {nowlive}"
+    },
+    {
+      "id": "p4",
+      "en": "Where did you live when you were young?",
+      "es": "¿Dónde vivías cuando eras joven?",
+      "say": "uer did iu liv uen iu uer iang",
+      "reply": {
+        "en": "In the south, near the sea.",
+        "es": "En el sur, cerca del mar.",
+        "say": "in de sauz nir de sii"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "It was a {timeq} time.",
+      "es": "Fue una época {timeq}.",
+      "say": "it uas a {timeq} taim"
+    }
+  ],
+  "words": [
+    {
+      "en": "young",
+      "es": "joven",
+      "say": "iang"
+    },
+    {
+      "en": "lived",
+      "es": "vivía, viví",
+      "say": "livd"
+    },
+    {
+      "en": "live",
+      "es": "vivir",
+      "say": "liv"
+    },
+    {
+      "en": "were",
+      "es": "eras, estabas",
+      "say": "uer"
+    }
+  ],
+  "tip": {
+    "id": "when-i-was",
+    "title_es": "Cuando era joven: When I was young",
+    "scene_es": "Le cuentas a alguien cómo era tu vida antes.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "When I was young"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "Cuando era joven,",
+          "en": "When I was young,"
+        },
+        {
+          "es": "vivía",
+          "en": "I lived"
+        },
+        {
+          "es": "{youngplace}",
+          "en": "{youngplace}."
+        }
+      ]
+    },
+    "text_es": "«Cuando era joven» es «When I was young». «Era» y «estaba» son «was».",
+    "why_es": "Con «When I was young» abres tu historia. Después va lo que hacías: «I lived», «I played». En inglés «vivía» y «viví» son la misma palabra: «lived»."
+  },
+  "sound": {
+    "id": "v",
+    "title_es": "La v de live",
+    "text_es": "Apoya los dientes de arriba en el labio de abajo y deja salir el aire. Así suena la v de «live».",
+    "words": [
+      {
+        "en": "live",
+        "say": "liv",
+        "mark": "v",
+        "mark_say": "v"
+      },
+      {
+        "en": "lived",
+        "say": "livd",
+        "mark": "v",
+        "mark_say": "v"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "young",
+      "es": "joven",
+      "say": "iang"
+    },
+    {
+      "en": "lived",
+      "es": "vivía",
+      "say": "livd"
+    },
+    {
+      "en": "long ago",
+      "es": "hace mucho",
+      "say": "long a-GOU",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "Now",
+      "options": [
+        "Now",
+        "When",
+        "Young"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where did you live?",
+      "es": "¿Dónde vivías?",
+      "say": "uer did iu liv",
+      "answer": "p1",
+      "keywords": [
+        "lived"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you like to do?",
+      "es": "¿Qué te gustaba hacer?",
+      "say": "uat did iu laik tu du",
+      "answer": "p2",
+      "keywords": [
+        "every",
+        "day"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where do you live now?",
+      "es": "¿Dónde vives ahora?",
+      "say": "uer du iu liv nau",
+      "answer": "p3",
+      "keywords": [
+        "now"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-47",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-45",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-37",
+      "phrase": "p1"
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "format": 2,
+  "id": "daily-life-51",
+  "topic": "daily-life",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Antes y ahora",
+  "goal_es": "Vas a poder contar qué hacías hace años y qué haces ahora, decir qué piensas de tu vida hoy y decir algo muy tuyo: que ya lo puedes decir en inglés.",
+  "slots": [
+    {
+      "id": "pastdid",
+      "type": "choice",
+      "ask_es": "¿Qué hacías hace años que ya no haces?",
+      "options": [
+        {
+          "en": "worked a lot",
+          "es": "trabajaba mucho",
+          "say": "uerkt a lat"
+        },
+        {
+          "en": "smoked",
+          "es": "fumaba",
+          "say": "smoukt"
+        },
+        {
+          "en": "lived alone",
+          "es": "vivía [solo/a]",
+          "say": "livd a-LOUN"
+        },
+        {
+          "en": "played soccer",
+          "es": "jugaba fútbol",
+          "say": "pleid SA-ker"
+        },
+        {
+          "en": "danced a lot",
+          "es": "bailaba mucho",
+          "say": "danst a lat"
+        },
+        {
+          "en": "studied",
+          "es": "estudiaba",
+          "say": "STA-did"
+        },
+        {
+          "en": "traveled a lot",
+          "es": "viajaba mucho",
+          "say": "TRA-veld a lat"
+        },
+        {
+          "en": "cooked more",
+          "es": "cocinaba más",
+          "say": "kukt mor"
+        }
+      ]
+    },
+    {
+      "id": "nowdo",
+      "type": "choice",
+      "ask_es": "¿Y qué haces ahora?",
+      "options": [
+        {
+          "en": "rest more",
+          "es": "descanso más",
+          "say": "rest mor"
+        },
+        {
+          "en": "walk a lot",
+          "es": "camino harto",
+          "say": "uok a lat"
+        },
+        {
+          "en": "cook a lot",
+          "es": "cocino harto",
+          "say": "kuk a lat"
+        },
+        {
+          "en": "study English",
+          "es": "estudio inglés",
+          "say": "STA-di IN-glish"
+        },
+        {
+          "en": "read a lot",
+          "es": "leo harto",
+          "say": "riid a lat"
+        },
+        {
+          "en": "work at home",
+          "es": "trabajo en la casa",
+          "say": "uerk at joum"
+        },
+        {
+          "en": "help my family",
+          "es": "ayudo a mi familia",
+          "say": "jelp mai FA-mi-li"
+        }
+      ]
+    },
+    {
+      "id": "lifenow",
+      "type": "choice",
+      "ask_es": "¿Cómo es tu vida ahora, comparada con antes?",
+      "options": [
+        {
+          "en": "better",
+          "es": "mejor",
+          "say": "BE-ter"
+        },
+        {
+          "en": "easier",
+          "es": "más fácil",
+          "say": "II-si-er"
+        },
+        {
+          "en": "harder",
+          "es": "más difícil",
+          "say": "JAR-der"
+        },
+        {
+          "en": "quieter",
+          "es": "más tranquila",
+          "say": "KUAI-e-ter"
+        },
+        {
+          "en": "busier",
+          "es": "más movida",
+          "say": "BI-si-er"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I {pastdid} years ago.",
+      "es": "Hace años {pastdid}.",
+      "say": "ai {pastdid} yirs a-GOU"
+    },
+    {
+      "id": "p2",
+      "en": "Now I {nowdo}.",
+      "es": "Ahora {nowdo}.",
+      "say": "nau ai {nowdo}"
+    },
+    {
+      "id": "p3",
+      "en": "I think life is {lifenow} now.",
+      "es": "Creo que ahora la vida es {lifenow}.",
+      "say": "ai zink laif is {lifenow} nau"
+    },
+    {
+      "id": "p4",
+      "en": "What did you do when you were young?",
+      "es": "¿Qué hacías cuando eras joven?",
+      "say": "uat did iu du uen iu uer iang",
+      "reply": {
+        "en": "I played soccer a lot.",
+        "es": "Jugaba mucho fútbol.",
+        "say": "ai pleid SA-ker a lat"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Today I can say it in English.",
+      "es": "Hoy lo puedo decir en inglés.",
+      "say": "tu-DEI ai kan sei it in IN-glish"
+    }
+  ],
+  "words": [
+    {
+      "en": "years ago",
+      "es": "hace años",
+      "say": "yirs a-GOU"
+    },
+    {
+      "en": "life",
+      "es": "vida",
+      "say": "laif"
+    },
+    {
+      "en": "say",
+      "es": "decir",
+      "say": "sei"
+    },
+    {
+      "en": "in English",
+      "es": "en inglés",
+      "say": "in IN-glish"
+    }
+  ],
+  "tip": {
+    "id": "now-i",
+    "title_es": "Ahora: Now I…",
+    "scene_es": "Cuentas cómo es tu vida hoy, después de contar cómo era antes.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "Now"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Ahora» es «Now». Va al comienzo, y después lo que haces hoy.",
+    "why_es": "Para contar un antes y un después bastan dos frases: «I smoked years ago.» y «Now I walk a lot.». Lo de antes en pasado; lo de ahora, como siempre."
+  },
+  "listen": {
+    "title_es": "Dos personas hablan de su juventud",
+    "lines": [
+      {
+        "who": "a",
+        "en": "What did you do when you were young?",
+        "es": "¿Qué hacías cuando eras joven?",
+        "say": "uat did iu du uen iu uer iang"
+      },
+      {
+        "who": "b",
+        "en": "I played soccer. And I danced a lot.",
+        "es": "Jugaba fútbol. Y bailaba mucho.",
+        "say": "ai pleid SA-ker and ai danst a lat"
+      },
+      {
+        "who": "a",
+        "en": "Really? Me too.",
+        "es": "¿En serio? Yo también.",
+        "say": "RII-li mi tu"
+      }
+    ],
+    "about_es": [
+      "De lo que hacían cuando eran jóvenes",
+      "De lo que van a comer hoy",
+      "De a qué hora se levantan"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "years ago",
+      "es": "hace años",
+      "say": "yirs a-GOU"
+    },
+    {
+      "en": "life",
+      "es": "vida",
+      "say": "laif"
+    },
+    {
+      "en": "back then",
+      "es": "en ese tiempo",
+      "say": "bak den",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "English",
+      "options": [
+        "English",
+        "life",
+        "ago"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What did you do years ago?",
+      "es": "¿Qué hacías hace años?",
+      "say": "uat did iu du yirs a-GOU",
+      "answer": "p1",
+      "keywords": [
+        "ago"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do now?",
+      "es": "¿Qué haces ahora?",
+      "say": "uat du iu du nau",
+      "answer": "p2",
+      "keywords": [
+        "now"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Can you say it in English?",
+      "es": "¿Lo puedes decir en inglés?",
+      "say": "kan iu sei it in IN-glish",
+      "answer": "p5",
+      "keywords": [
+        "english"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-49",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-47",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-45",
+      "phrase": "p2"
+    }
+  ]
+}
