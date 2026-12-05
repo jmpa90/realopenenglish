@@ -47,8 +47,8 @@
     "phrases": ["p1"],
     "focus": ["do"],
     "show": {"kind": "missing", "options": ["do", "make"]},
-    "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».",
-    "why_es": "La pregunta empieza con Do: «Do you make things?». Para responder no basta con yes: se repite el do, «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?»."
+    "text_es": "Al «Yes» se le suma el «do» de la pregunta: «Yes, I do». Si dices solo «Yes», te entienden igual.",
+    "why_es": "La pregunta empieza con Do: «Do you make things?». Para responder que sí, al yes se le suma ese do: «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?»."
   },
   "hunt": [
     {"en": "Me too", "es": "yo también", "say": "mi tu"},

@@ -56,14 +56,14 @@
     {"en": "We both", "es": "los dos, las dos", "say": "ui bouz"}
   ],
   "tip": {
-    "id": "has",
-    "title_es": "Otra persona: has",
-    "scene_es": "Cuentas qué tiene esa persona que también hace cosas a mano.",
-    "phrases": ["p1"],
-    "focus": ["has"],
-    "show": {"kind": "missing", "options": ["has", "have"]},
-    "text_es": "Para ti: «I have». Para otra persona: «has».",
-    "why_es": "Have cambia cuando hablas de otra persona: I have a project, pero she has a workshop, he has many tools. No se dice «haves»: la palabra entera cambia a has."
+    "id": "third-s",
+    "title_es": "Otra persona: la acción lleva s",
+    "scene_es": "Cuentas de qué sabe mucho esa persona que también hace cosas a mano.",
+    "phrases": ["p2"],
+    "focus": ["knows"],
+    "show": {"kind": "missing", "options": ["knows", "know"]},
+    "text_es": "Para ti: «I know». Para otra persona: «knows», con una s al final.",
+    "why_es": "En inglés la acción casi no cambia, salvo en un caso: cuando hablas de otra persona, se le agrega una s. I know, pero she knows; I help, pero he helps. Have cambia por completo: I have, pero she has."
   },
   "hunt": [
     {"en": "has", "es": "tiene", "say": "jas"},

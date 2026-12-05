@@ -11,7 +11,7 @@
     {"id": "betterc", "type": "choice", "ask_es": "Para ti, ¿qué es mejor?", "options": [
       {"en": "handmade", "es": "lo hecho a mano", "say": "jand-MEID"},
       {"en": "a small project", "es": "un proyecto chico", "say": "a smol PRA-yekt"},
-      {"en": "real wool", "es": "la lana natural", "say": "rei-AL uul"},
+      {"en": "natural wool", "es": "la lana natural", "say": "NA-che-ral uul"},
       {"en": "recycled wood", "es": "la madera reciclada", "say": "ri-SAI-kold uud"},
       {"en": "working slowly", "es": "trabajar lento", "say": "UER-king SLOU-li"},
       {"en": "working with others", "es": "trabajar con otros", "say": "UER-king uiz A-ders"}

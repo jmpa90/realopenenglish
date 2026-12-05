@@ -44,14 +44,14 @@
     {"en": "see", "es": "ver", "say": "sii"}
   ],
   "tip": {
-    "id": "them",
-    "title_es": "Them va después de la acción",
-    "scene_es": "Cuentas dónde haces tus cosas.",
-    "phrases": ["p3"],
-    "focus": ["them"],
+    "id": "wh-do",
+    "title_es": "Qué, dónde, cuándo: primero esa palabra",
+    "scene_es": "Quieres saber qué le gusta hacer a la otra persona.",
+    "phrases": ["p1"],
+    "focus": ["What"],
     "show": {"kind": "place"},
-    "text_es": "«Them» va después de la acción: «I make them». En español «las» va antes.",
-    "why_es": "Them reemplaza a varias cosas de las que ya hablaste: scarves, blankets, cards. En español decimos «las hago», con «las» adelante. En inglés va después de la acción: «I make them», «I love them»."
+    "text_es": "La palabra de la pregunta va primero. Después viene «do you».",
+    "why_es": "En español basta con «¿Qué te gusta hacer?». En inglés la palabra de la pregunta va primero y después do you: «What do you like to make?». Lo mismo con Where y When: «Where do you make them?», «When do you…?»."
   },
   "hunt": [
     {"en": "them", "es": "los, las", "say": "dem"},

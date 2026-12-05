@@ -48,7 +48,7 @@
     "title_es": "La hora con at, el día con on",
     "scene_es": "Cuentas cuándo es la clase que quieres tomar.",
     "phrases": ["p3", "p2"],
-    "focus": ["at"],
+    "focus": ["at", "on"],
     "show": {"kind": "missing", "options": ["at", "on"]},
     "text_es": "La hora va con «at»: «at ten». El día va con «on»: «on Monday».",
     "why_es": "En español decimos «a las diez» y «el lunes». En inglés la hora lleva at, «at ten thirty», y el día lleva on, «on Monday». Son dos palabras cortas que casi nunca se cambian entre sí."

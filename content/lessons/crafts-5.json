@@ -13,7 +13,7 @@
       {"en": "friend", "es": "amigo/a", "say": "frend"},
       {"en": "partner", "es": "pareja", "say": "PART-ner"},
       {"en": "mom", "es": "mamá", "say": "mam"},
-      {"en": "dad", "es": "papá", "say": "dad"},
+      {"en": "grandkid", "es": "nieto/a", "say": "GRAND-kid"},
       {"en": "sister", "es": "hermana", "say": "SIS-ter"},
       {"en": "brother", "es": "hermano", "say": "BRA-der"},
       {"en": "daughter", "es": "hija", "say": "DO-ter"},
@@ -63,7 +63,7 @@
   "hunt": [
     {"en": "beautiful", "es": "lindo, linda", "say": "BIU-ti-ful"},
     {"en": "fun", "es": "divertido, divertida", "say": "fan"},
-    {"en": "she can sew", "es": "ella sabe coser", "say": "shi kan sou", "heard": true}
+    {"en": "nice work", "es": "buen trabajo", "say": "nais uerk", "heard": true}
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},

@@ -6,17 +6,17 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Mi año con las manos",
-  "goal_es": "Vas a poder decir a qué edad empezaste a hacer cosas, qué haces en diciembre, cuántos días a la semana haces cosas y preguntar cuánto dura una clase.",
+  "goal_es": "Vas a poder decir cuándo empezaste a hacer cosas, qué haces en diciembre, cuántos días a la semana haces cosas y preguntar cuánto dura una clase.",
   "slots": [
     {"id": "startage", "type": "choice", "ask_es": "¿A qué edad empezaste a hacer cosas a mano, más o menos?", "options": [
-      {"en": "seven", "es": "siete", "say": "SE-ven"},
-      {"en": "ten", "es": "diez", "say": "ten"},
-      {"en": "fifteen", "es": "quince", "say": "fif-TIIN"},
-      {"en": "twenty", "es": "veinte", "say": "TUEN-ti"},
-      {"en": "thirty", "es": "treinta", "say": "ZER-ti"},
-      {"en": "forty", "es": "cuarenta", "say": "FOR-ti"},
-      {"en": "fifty", "es": "cincuenta", "say": "FIF-ti"},
-      {"en": "sixty", "es": "sesenta", "say": "SIKS-ti"}
+      {"en": "as a kid", "es": "en mi infancia", "say": "as a kid"},
+      {"en": "at fifteen", "es": "a los quince años", "say": "at fif-TIIN"},
+      {"en": "at twenty", "es": "a los veinte años", "say": "at TUEN-ti"},
+      {"en": "at thirty", "es": "a los treinta años", "say": "at ZER-ti"},
+      {"en": "at forty", "es": "a los cuarenta años", "say": "at FOR-ti"},
+      {"en": "at fifty", "es": "a los cincuenta años", "say": "at FIF-ti"},
+      {"en": "at sixty", "es": "a los sesenta años", "say": "at SIKS-ti"},
+      {"en": "years ago", "es": "hace años, no me acuerdo cuándo", "say": "yirs a-GOU"}
     ]},
     {"id": "dec", "type": "choice", "ask_es": "¿Qué haces en diciembre?", "options": [
       {"en": "make gifts", "es": "hago regalos", "say": "meik guifts"},
@@ -37,7 +37,7 @@
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "I started to make things at {startage}.", "es": "Empecé a hacer cosas a los {startage} años.", "say": "ai STAR-tid tu meik zings at {startage}"},
+    {"id": "p1", "en": "I started to make things {startage}.", "es": "Empecé a hacer cosas {startage}.", "say": "ai STAR-tid tu meik zings {startage}"},
     {"id": "p2", "en": "In December, I {dec}.", "es": "En diciembre {dec}.", "say": "in di-SEM-ber ai {dec}"},
     {"id": "p3", "en": "I make things {dweek} a week.", "es": "Hago cosas {dweek} a la semana.", "say": "ai meik zings {dweek} a uiik"},
     {"id": "p4", "en": "How long is the class?", "es": "¿Cuánto dura la clase?", "say": "jau long is de klas",
@@ -74,7 +74,7 @@
     {"type": "order_words", "phrase": "p5"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "When did you start to make things?", "es": "¿Cuándo empezaste a hacer cosas?", "say": "uen did iu start tu meik zings", "answer": "p1", "keywords": ["started", "at"]},
+    {"id": "q1", "en": "When did you start to make things?", "es": "¿Cuándo empezaste a hacer cosas?", "say": "uen did iu start tu meik zings", "answer": "p1", "keywords": ["started"]},
     {"id": "q2", "en": "What do you do in December?", "es": "¿Qué haces en diciembre?", "say": "uat du iu du in di-SEM-ber", "answer": "p2", "keywords": ["december"]},
     {"id": "q3", "en": "How many days a week?", "es": "¿Cuántos días a la semana?", "say": "jau ME-ni deis a uiik", "answer": "p3", "keywords": ["week"]}
   ],

@@ -70,7 +70,7 @@
     "focus": ["worked"],
     "show": {"kind": "missing", "options": ["worked", "work"]},
     "text_es": "Lo que ya hiciste termina en «-ed»: «I worked». «I work» es lo de siempre.",
-    "why_es": "Para contar algo que ya pasó, a muchas acciones se les agrega -ed: work, worked; learn, learned; like, liked. Algunas cambian entera y hay que aprenderlas así: buy, bought; go, went."
+    "why_es": "Para contar algo que ya pasó, a muchas acciones se les agrega -ed: work, worked; learn, learned; like, liked. Algunas cambian enteras y hay que aprenderlas así: buy, bought; go, went."
   },
   "hunt": [
     {"en": "bought", "es": "compré", "say": "bot"},
