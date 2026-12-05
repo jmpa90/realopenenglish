@@ -11,7 +11,7 @@
     {"id": "lang", "type": "choice", "ask_es": "¿Qué idioma hablas?", "options": [
       {"en": "Spanish", "es": "español", "say": "SPA-nish"},
       {"en": "a little English", "es": "un poco de inglés", "say": "a LI-tol IN-glish"},
-      {"en": "only Spanish", "es": "solo español", "say": "OUN-li SPA-nish"}
+      {"en": "very little English", "es": "muy poco inglés", "say": "VE-ri LI-tol IN-glish"}
     ]},
     {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
       {"en": "in construction", "es": "en la construcción", "say": "in kon-STRAK-shon"},
@@ -28,7 +28,7 @@
     {"id": "p2", "en": "I don't understand. I speak {lang}.", "es": "No entiendo. Hablo {lang}.", "say": "ai dount an-der-STAND ai spiik {lang}"},
     {"id": "p3", "en": "My name is {name}.", "es": "Me llamo {name}.", "say": "mai neim is {name}"},
     {"id": "p4", "en": "What's your name?", "es": "¿Cómo te llamas?", "say": "uats ior neim", "reply": {"en": "I'm Tom.", "es": "Soy Tom.", "say": "aim tam"}},
-    {"id": "p5", "en": "Really? I work {where}.", "es": "¿En serio? Yo trabajo {where}.", "say": "RII-li ai uerk {where}"}
+    {"id": "p5", "en": "Me? I work {where}.", "es": "¿Yo? Trabajo {where}.", "say": "mi ai uerk {where}"}
   ],
   "words": [
     {"en": "Sorry", "es": "¿perdón?, ¿cómo?", "say": "SA-ri", "note_es": "Dicho con tono de pregunta, pide que repitan."},

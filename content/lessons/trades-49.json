@@ -6,17 +6,17 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Cómo empecé en mi oficio",
-  "goal_es": "Vas a poder contar cuándo empezaste a trabajar, qué querías hacer de niño o niña, qué eres ahora y de quién aprendiste.",
+  "goal_es": "Vas a poder contar cuándo empezaste a trabajar, qué querías hacer de niño o niña, en qué estás ahora y de quién aprendiste.",
   "slots": [
     {"id": "agos", "type": "choice", "ask_es": "¿Cuándo empezaste a trabajar?", "options": [
-      {"en": "this year", "es": "este año", "say": "dis yir"},
       {"en": "last year", "es": "el año pasado", "say": "last yir"},
       {"en": "five years ago", "es": "hace cinco años", "say": "faiv yirs a-GOU"},
       {"en": "ten years ago", "es": "hace diez años", "say": "ten yirs a-GOU"},
       {"en": "twenty years ago", "es": "hace veinte años", "say": "TUEN-ti yirs a-GOU"},
       {"en": "thirty years ago", "es": "hace treinta años", "say": "ZER-ti yirs a-GOU"},
       {"en": "forty years ago", "es": "hace cuarenta años", "say": "FOR-ti yirs a-GOU"},
-      {"en": "fifty years ago", "es": "hace cincuenta años", "say": "FIF-ti yirs a-GOU"}
+      {"en": "fifty years ago", "es": "hace cincuenta años", "say": "FIF-ti yirs a-GOU"},
+      {"en": "sixty years ago", "es": "hace sesenta años", "say": "SIKS-ti yirs a-GOU"}
     ]},
     {"id": "youngwant", "type": "choice", "ask_es": "De [chico/a], ¿qué querías ser o hacer?", "options": [
       {"en": "build houses", "es": "construir casas", "say": "bild JAU-sis"},
@@ -27,15 +27,15 @@
       {"en": "help people", "es": "ayudar a la gente", "say": "jelp PII-pol"},
       {"en": "make money", "es": "ganar plata", "say": "meik MA-ni"}
     ]},
-    {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu oficio?", "options": [
-      {"en": "a construction worker", "es": "[trabajador/a] de la construcción", "say": "a kon-STRAK-shon UER-ker"},
-      {"en": "an electrician", "es": "electricista", "say": "an i-lek-TRI-shan"},
-      {"en": "a plumber", "es": "gasfíter", "say": "a PLA-mer"},
-      {"en": "a carpenter", "es": "[carpintero/a]", "say": "a KAR-pen-ter"},
-      {"en": "a mechanic", "es": "[mecánico/a]", "say": "a me-KA-nik"},
-      {"en": "a painter", "es": "[pintor/a]", "say": "a PEIN-ter"},
-      {"en": "a handyman", "es": "[maestro/a]", "say": "a JAN-di-man"},
-      {"en": "a miner", "es": "[minero/a]", "say": "a MAI-ner"}
+    {"id": "status", "type": "choice", "ask_es": "¿Cuál te describe mejor hoy?", "options": [
+      {"en": "in construction", "es": "trabajo en la construcción", "say": "in kon-STRAK-shon"},
+      {"en": "in mining", "es": "trabajo en la minería", "say": "in MAI-ning"},
+      {"en": "in maintenance", "es": "trabajo en mantención", "say": "in MEIN-te-nans"},
+      {"en": "my own boss", "es": "soy independiente", "say": "mai oun bos"},
+      {"en": "an employee", "es": "trabajo para una empresa", "say": "an em-PLOI-i"},
+      {"en": "retired", "es": "soy [jubilado/a]", "say": "ri-TAI-erd"},
+      {"en": "looking for work", "es": "estoy buscando trabajo", "say": "LU-king for uerk"},
+      {"en": "a student", "es": "soy estudiante", "say": "a STU-dent"}
     ]},
     {"id": "learnfrom", "type": "choice", "ask_es": "¿De quién o de qué aprendiste más?", "options": [
       {"en": "my dad", "es": "de mi papá", "say": "mai dad"},
@@ -50,7 +50,7 @@
   "phrases": [
     {"id": "p1", "en": "I started to work {agos}.", "es": "Empecé a trabajar {agos}.", "say": "ai STAR-tid tu uerk {agos}"},
     {"id": "p2", "en": "When I was young, I wanted to {youngwant}.", "es": "Cuando era [chico/a], quería {youngwant}.", "say": "uen ai uas iang ai UAN-tid tu {youngwant}"},
-    {"id": "p3", "en": "Now I'm {role}.", "es": "Ahora soy {role}.", "say": "nau aim {role}"},
+    {"id": "p3", "en": "Now I'm {status}.", "es": "Ahora {status}.", "say": "nau aim {status}"},
     {"id": "p4", "en": "When did you start to work?", "es": "¿Cuándo empezaste a trabajar?", "say": "uen did iu start tu uerk", "reply": {"en": "Twenty years ago.", "es": "Hace veinte años.", "say": "TUEN-ti yirs a-GOU"}},
     {"id": "p5", "en": "I learned a lot from {learnfrom}.", "es": "Aprendí mucho {learnfrom}.", "say": "ai lernd a lat from {learnfrom}"}
   ],

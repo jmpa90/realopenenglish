@@ -15,7 +15,7 @@
       {"en": "it's honest work", "es": "es un trabajo honrado", "say": "its A-nest uerk"},
       {"en": "I love it", "es": "me encanta", "say": "ai lav it"}
     ]},
-    {"id": "like", "type": "choice", "ask_es": "¿Qué te gusta más de tu trabajo?", "options": [
+    {"id": "like", "type": "choice", "ask_es": "¿Qué te gusta más de tu oficio?", "options": [
       {"en": "fixing things", "es": "arreglar cosas", "say": "FIK-sing zings"},
       {"en": "building things", "es": "construir cosas", "say": "BIL-ding zings"},
       {"en": "working outside", "es": "trabajar al aire libre", "say": "UER-king aut-SAID"},
@@ -34,13 +34,12 @@
     {"id": "p1", "en": "I work with my hands because {why}.", "es": "Trabajo con las manos porque {why}.", "say": "ai uerk uiz mai jands bi-KOS {why}"},
     {"id": "p2", "en": "I really like {like}.", "es": "Me gusta mucho {like}.", "say": "ai RII-li laik {like}"},
     {"id": "p3", "en": "It's very important work.", "es": "Es un trabajo muy importante.", "say": "its VE-ri im-POR-tant uerk"},
-    {"id": "p4", "en": "I'm really {mood} at work.", "es": "En el trabajo estoy muy {mood}.", "say": "aim RII-li {mood} at uerk"},
+    {"id": "p4", "en": "I'm very {mood} at work.", "es": "En el trabajo estoy muy {mood}.", "say": "aim VE-ri {mood} at uerk"},
     {"id": "p5", "en": "Why do you like your work?", "es": "¿Por qué te gusta tu trabajo?", "say": "uai du iu laik ior uerk"}
   ],
   "words": [
     {"en": "because", "es": "porque", "say": "bi-KOS"},
     {"en": "really", "es": "de verdad, mucho", "say": "RII-li"},
-    {"en": "like", "es": "gustar", "say": "laik", "note_es": "I like es «me gusta»."},
     {"en": "very", "es": "muy", "say": "VE-ri"},
     {"en": "important", "es": "importante", "say": "im-POR-tant"},
     {"en": "at work", "es": "en el trabajo", "say": "at uerk"},

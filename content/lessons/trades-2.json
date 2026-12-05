@@ -23,7 +23,8 @@
       {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
       {"en": "at night", "es": "de noche", "say": "at nait"},
       {"en": "in the rain", "es": "con lluvia", "say": "in de rein"},
-      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "now", "es": "ahora", "say": "nau"}
     ]},
     {"id": "feel", "type": "choice", "ask_es": "¿Cómo es tu trabajo?", "options": [
       {"en": "hard", "es": "pesado", "say": "jard"},
@@ -41,7 +42,7 @@
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "I use {tool} every day.", "es": "Uso {tool} todos los días.", "say": "ai ius {tool} EV-ri dei"},
+    {"id": "p1", "en": "I use {tool}.", "es": "Uso {tool}.", "say": "ai ius {tool}"},
     {"id": "p2", "en": "I don't work {off}.", "es": "No trabajo {off}.", "say": "ai dount uerk {off}"},
     {"id": "p3", "en": "It's {feel} work.", "es": "Es un trabajo {feel}.", "say": "its {feel} uerk"},
     {"id": "p4", "en": "I'm always careful.", "es": "Siempre tengo cuidado.", "say": "aim OL-ueis KER-ful"},
@@ -49,6 +50,7 @@
   ],
   "words": [
     {"en": "I use", "es": "uso", "say": "ai ius"},
+    {"en": "work", "es": "trabajar, trabajo", "say": "uerk"},
     {"en": "I don't", "es": "yo no", "say": "ai dount", "note_es": "Es la forma corta de I do not. Va antes de la acción."},
     {"en": "It's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de It is. En inglés no se puede omitir."},
     {"en": "always", "es": "siempre", "say": "OL-ueis"},
@@ -73,14 +75,14 @@
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
-    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "every", "careful"]},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "use", "careful"]},
     {"type": "order_words", "phrase": "p3"},
     {"type": "choose_phrase", "phrase": "p4"},
     {"type": "fill_gap", "phrase": "p5", "gap": "without", "options": ["without", "always", "use"]},
-    {"type": "order_words", "phrase": "p1"}
+    {"type": "order_words", "phrase": "p2"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "What do you use every day?", "es": "¿Qué usas todos los días?", "say": "uat du iu ius EV-ri dei", "answer": "p1", "keywords": ["use"]},
+    {"id": "q1", "en": "What tools do you use?", "es": "¿Qué herramientas usas?", "say": "uat tuls du iu ius", "answer": "p1", "keywords": ["use"]},
     {"id": "q2", "en": "Do you work every day?", "es": "¿Trabajas todos los días?", "say": "du iu uerk EV-ri dei", "answer": "p2", "keywords": ["don't", "work"]},
     {"id": "q3", "en": "Is it hard work?", "es": "¿Es un trabajo pesado?", "say": "is it jard uerk", "answer": "p3", "keywords": ["work"]}
   ],

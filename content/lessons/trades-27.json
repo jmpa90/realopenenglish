@@ -5,7 +5,7 @@
   "lesson": 27,
   "kind": "lesson",
   "level": "a0",
-  "title_es": "Mi semana de trabajo",
+  "title_es": "Mañana, almuerzo y después del trabajo",
   "goal_es": "Vas a poder contar qué haces en la mañana y después del trabajo, cuándo almuerzas, con quién hablas todos los días y preguntar cada cuánto.",
   "slots": [
     {"id": "amtask", "type": "choice", "ask_es": "¿Qué haces en la mañana?", "options": [
@@ -52,7 +52,8 @@
     {"en": "In the morning", "es": "en la mañana", "say": "in de MOR-ning"},
     {"en": "lunch", "es": "almuerzo", "say": "lanch"},
     {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
-    {"en": "Saturdays", "es": "los sábados", "say": "SA-ter-deis"}
+    {"en": "Saturdays", "es": "los sábados", "say": "SA-ter-deis"},
+    {"en": "Every day", "es": "todos los días", "say": "EV-ri dei"}
   ],
   "tip": {
     "id": "in-the-morning",

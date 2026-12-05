@@ -22,7 +22,7 @@
       {"en": "a roof", "es": "un techo", "say": "a ruf"},
       {"en": "a kitchen", "es": "una cocina", "say": "a KI-chen"},
       {"en": "a car", "es": "un auto", "say": "a kar"},
-      {"en": "a truck", "es": "un camión", "say": "a trak"},
+      {"en": "my English", "es": "mi inglés", "say": "mai IN-glish"},
       {"en": "a machine", "es": "una máquina", "say": "a ma-SHIIN"},
       {"en": "a big job", "es": "un trabajo grande", "say": "a big yab"}
     ]},

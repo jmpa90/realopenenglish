@@ -51,7 +51,7 @@
   "hunt": [
     {"en": "I think", "es": "creo", "say": "ai zink"},
     {"en": "safe", "es": "seguro", "say": "seif"},
-    {"en": "safety first", "es": "la seguridad primero", "say": "SEIF-ti ferst", "heard": true}
+    {"en": "stay safe", "es": "cuídate", "say": "stei seif", "heard": true}
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
