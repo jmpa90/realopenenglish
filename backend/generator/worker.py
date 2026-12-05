@@ -32,7 +32,8 @@ from paths import REPO
 log = logging.getLogger("generator")
 log.setLevel(logging.INFO)
 
-MONTHLY_CAP_USD = 20.0      # the owner's cap: estimated from each response's usage, per calendar month (UTC)
+# The owner's cap (US$ 50 from 5 Dec 2026; it was 20): estimated from each response's usage, per calendar month (UTC).
+MONTHLY_CAP_USD = 50.0
 START_MARGIN_USD = 2.0      # a new topic starts only while the month has this much left under the cap
 CALL_RESERVE_USD = 1.5      # the most one call can cost (64k output tokens at US$ 20/M, plus input): no call starts
                             # unless it fits under the cap, so the month never goes past it

@@ -16,7 +16,7 @@ The owner answered section 8.2; the coordinator took the plan's default for the 
 | 3 | Who pays for hand-written lessons | Written by authoring agents in work sessions: no API spend | coordinator |
 | 4 | Depth first | `soccer`, `family`, `cooking` | owner |
 | 5 | Generated topics past session 3 | The generator writes only the topic strand of interest topics, one unit ahead, at most US$ 2 a unit. Built 5 Dec 2026: a learner's page asks for the week after theirs (`docs/lesson-generator.md`, "Past session 3") | coordinator (default) |
-| 6 | The cap | US$ 20 a month stays | coordinator (default) |
+| 6 | The cap | US$ 20 a month stays. Raised to US$ 50 a month on 5 Dec 2026 | coordinator (default); owner (US$ 50) |
 | 7 | "Semana N" on home | Yes, with no total ("Semana 3", never "3 de 12") | owner |
 | 8 | The tutor in "Pregunta tú" | May say short listed English answers: only the replies written in the lesson | coordinator (default) |
 | 9 | Relatives in the life strand | A relative who died is handled exactly like a pet that died: never assumed alive, never a "what does X do now" lesson | coordinator (default) |
@@ -40,8 +40,8 @@ Read with: `docs/content-spec.md` (format, grammar table), `docs/content-authori
 7. **About 275 hand-written lessons in three phases**, by authoring agents with the current validator and reviewer
    loop. API cost: zero for these.
 8. **The paid generator only extends generated topics, one unit ahead of the furthest learner,** under the
-   "liking, never an assumed life" rule. About US$ 0.6–0.9 a unit, so the US$ 20 cap carries about five generated
-   topics in progress plus about four new ones a month.
+   "liking, never an assumed life" rule. About US$ 0.6–0.9 a unit, so the cap (US$ 20 then; US$ 50 since 5 Dec
+   2026) carries about five generated topics in progress plus about four new ones a month, at US$ 20.
 9. **Target at twelve weeks: a solid A1 about their own life and interest,** with first edges of A2 (telling a past
    story, comparing). Listening at real speed comes from daily contact, not from the course, and the site says so.
 10. **Engine work:** a longer path with units and strands, a review scheduler over the learner's own phrases, two
@@ -246,7 +246,7 @@ input price):
 | A new generated topic (sessions 1–3, today) | US$ 1.0–1.5 |
 | One unit of a generated topic (two lessons): cache write of the 34k prompt ≈ 0.27, writing ≈ 0.2–0.3, review ≈ 0.1–0.2, repairs on average ≈ 0.1–0.2 | **US$ 0.6–0.9** |
 | A generated topic over the whole path (ten units) | US$ 6–9, spread over ten weeks |
-| Under US$ 20 a month | about four new topics (≈ 5) plus about five generated topics in progress (≈ 15) |
+| Under US$ 20 a month (the cap until 5 Dec 2026; US$ 50 since, about two and a half times this) | about four new topics (≈ 5) plus about five generated topics in progress (≈ 15) |
 
 Two levers if demand grows: the Message Batches API halves the price, and a unit written a week ahead can wait for
 it; jobs started within the same hour share the cached prompt. At the cap, learners get `daily-life` for the topic
@@ -424,6 +424,7 @@ The standing rule: **written content stays at least two units ahead of the furth
 5. **Generated topics past session 3:** topic strand only, liking-only, one unit ahead, US$ 2 a unit at most?
    *Default: yes, with the Batch API once more than three topics are in progress.*
 6. **The cap:** keep US$ 20 a month? *Default: keep it; at the cap learners get `daily-life` and nothing breaks.*
+   (The owner raised it to US$ 50 a month on 5 Dec 2026.)
 7. **Show "Semana N" on home?** *Default: yes, without a total ("Semana 3", never "3 de 12").*
 8. **The tutor in "Pregunta tú":** may it say short listed answers in English (*Yes, I do. Me too.*)? *Default: yes,
    only lines from the lesson.*

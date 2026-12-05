@@ -57,6 +57,15 @@ class Packed(unittest.TestCase):
             self.assertIn("repo/" + rel, names)
 
 
+class SameNumbers(unittest.TestCase):
+    def test_the_api_and_the_worker_agree_on_the_cap_and_the_weeks_budget(self):
+        import app
+        self.assertEqual(app.MONTHLY_CAP_USD, worker.MONTHLY_CAP_USD)
+        self.assertEqual(worker.MONTHLY_CAP_USD, 50.0)   # the owner's decision of 5 Dec 2026 (it was 20)
+        self.assertEqual((app.UNIT_TRIES, app.UNIT_BUDGET_USD, app.UNIT_RETRY_USD),
+                         (units.UNIT_TRIES, units.UNIT_BUDGET_USD, units.UNIT_RETRY_USD))
+
+
 class StartUnit(unittest.TestCase):
     def setUp(self):
         self.now = time.time()
