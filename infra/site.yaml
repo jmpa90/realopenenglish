@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: English-learning site. Private S3 bucket and a Lambda API (login, profiles) behind one CloudFront distribution, and the lesson generator (a queue and a worker Lambda), off until an API key is stored.
+Description: English-learning site. Private S3 bucket and a Lambda API (login, profiles) behind one CloudFront distribution, the lesson generator (a queue and a worker Lambda), off until an API key is stored, and email through SES (off until a sending domain exists).
 
 Parameters:
   OriginSecret:
@@ -7,6 +7,14 @@ Parameters:
     NoEcho: true
     MinLength: 32
     Description: Shared secret CloudFront sends to the API so it cannot be called directly.
+  MailDomain:
+    Type: String
+    Default: ''
+    AllowedPattern: '^$|^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$'
+    Description: The domain email is sent from (docs/email.md). Empty until one exists; then the SES identity is made with DKIM and a MAIL FROM subdomain.
+
+Conditions:
+  HasMailDomain: !Not [!Equals [!Ref MailDomain, '']]
 
 Resources:
   Table:
@@ -56,6 +64,12 @@ Resources:
               - Effect: Allow
                 Action: sqs:SendMessage
                 Resource: !GetAtt GeneratorQueue.Arn
+              # The double opt-in email (docs/email.md); only from the site's own identity, through its configuration set.
+              - Effect: Allow
+                Action: ses:SendEmail
+                Resource:
+                  - !Sub ['arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/${Name}', {Name: !If [HasMailDomain, !Ref MailDomain, no-domain-yet.invalid]}]
+                  - !Sub 'arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:configuration-set/${MailConfigurationSet}'
 
   ApiFunction:
     Type: AWS::Lambda::Function
@@ -154,9 +168,18 @@ Resources:
               - Effect: Allow
                 Action: sns:Publish
                 Resource: !Ref GeneratorTopic
+              # "Tus clases de X están listas" and the owner's emails in HTML, while email is on (docs/email.md).
+              - Effect: Allow
+                Action: ses:SendEmail
+                Resource:
+                  - !Sub ['arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/${Name}', {Name: !If [HasMailDomain, !Ref MailDomain, no-domain-yet.invalid]}]
+                  - !Sub 'arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:configuration-set/${MailConfigurationSet}'
               - Effect: Allow
                 Action: ssm:GetParameters
                 Resource:
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/mail-from'
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/owner-email'
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/mail-reply-to'
                   - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/anthropic-api-key'
                   - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/anthropic-workspace-id'
                   - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/session-key'
@@ -194,6 +217,222 @@ Resources:
       BatchSize: 1
       ScalingConfig:
         MaximumConcurrency: 2
+
+  # ---------- Email (docs/email.md) ----------
+  # Off until a sending domain exists: with MailDomain empty there is no SES identity, so nothing can be sent, the
+  # schedules are disabled, and the code also checks /realopenenglish/mail-from ("unset"). Bounces and complaints of
+  # every email go through the configuration set to SNS and the mail Lambda, which suppresses the address.
+  MailConfigurationSet:
+    Type: AWS::SES::ConfigurationSet
+    Properties:
+      Name: realopenenglish-mail
+      DeliveryOptions:
+        TlsPolicy: REQUIRE
+      ReputationOptions:
+        ReputationMetricsEnabled: true
+      SendingOptions:
+        SendingEnabled: true
+      SuppressionOptions:
+        SuppressedReasons: [BOUNCE, COMPLAINT]
+
+  MailFeedbackTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: realopenenglish-mail-feedback
+      KmsMasterKeyId: alias/aws/sns
+
+  MailFeedbackTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics: [!Ref MailFeedbackTopic]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ses.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref MailFeedbackTopic
+            Condition:
+              StringEquals:
+                AWS:SourceAccount: !Ref AWS::AccountId
+
+  MailEventDestination:
+    Type: AWS::SES::ConfigurationSetEventDestination
+    DependsOn: MailFeedbackTopicPolicy
+    Properties:
+      ConfigurationSetName: !Ref MailConfigurationSet
+      EventDestination:
+        Name: bounces-and-complaints
+        Enabled: true
+        MatchingEventTypes: [bounce, complaint, reject]
+        SnsDestination:
+          TopicARN: !Ref MailFeedbackTopic
+
+  # The identity of the future domain: Easy DKIM (three CNAME records, see the outputs) and MAIL FROM mail.<domain>.
+  MailIdentity:
+    Type: AWS::SES::EmailIdentity
+    Condition: HasMailDomain
+    Properties:
+      EmailIdentity: !Ref MailDomain
+      ConfigurationSetAttributes:
+        ConfigurationSetName: !Ref MailConfigurationSet
+      DkimAttributes:
+        SigningEnabled: true
+      DkimSigningAttributes:
+        NextSigningKeyLength: RSA_2048_BIT
+      FeedbackAttributes:
+        EmailForwardingEnabled: false
+      MailFromAttributes:
+        MailFromDomain: !Sub 'mail.${MailDomain}'
+        BehaviorOnMxFailure: USE_DEFAULT_VALUE
+
+  MailRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub 'arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole'
+      Policies:
+        - PolicyName: mail
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:UpdateItem, dynamodb:DeleteItem, dynamodb:Scan]
+                Resource: !GetAtt Table.Arn
+              - Effect: Allow
+                Action: ses:SendEmail
+                Resource:
+                  - !Sub ['arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/${Name}', {Name: !If [HasMailDomain, !Ref MailDomain, no-domain-yet.invalid]}]
+                  - !Sub 'arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:configuration-set/${MailConfigurationSet}'
+              - Effect: Allow
+                Action: ssm:GetParameters
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/public-base-url'
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/session-key'
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/mail-from'
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/owner-email'
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/realopenenglish/mail-reply-to'
+
+  MailFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: realopenenglish-mail
+      Runtime: python3.13
+      Architectures: [x86_64]
+      Handler: mail_handler.handler
+      Role: !GetAtt MailRole.Arn
+      Timeout: 900
+      MemorySize: 256
+      Environment:
+        Variables:
+          TABLE: !Ref Table
+          SSM_PREFIX: /realopenenglish
+          MAIL_CONFIG_SET: !Ref MailConfigurationSet
+          # Emails per second. 1 in the SES sandbox; raise it to the account's sending rate once out of it.
+          MAIL_RATE: '1'
+      Code:
+        # Placeholder: CI (or infra/deploy.sh) uploads tools/build_mail.py's package.
+        ZipFile: |
+          def handler(event, context):
+              raise RuntimeError("the mail code is not deployed yet")
+
+  MailFeedbackPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref MailFunction
+      Action: lambda:InvokeFunction
+      Principal: sns.amazonaws.com
+      SourceArn: !Ref MailFeedbackTopic
+
+  MailFeedbackSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref MailFeedbackTopic
+      Protocol: lambda
+      Endpoint: !GetAtt MailFunction.Arn
+
+  MailSchedulerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: scheduler.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+      Policies:
+        - PolicyName: invoke-mail
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt MailFunction.Arn
+
+  # Every hour of the sending day, Chile time: each start goes on where the last one stopped and a finished run
+  # makes the later ones return at once (backend/mail/campaign.py). DISABLED until email is switched on.
+  MailWeeklySchedule:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Name: realopenenglish-mail-weekly
+      Description: Weekly encouragement email, Mondays 09:00-20:00 Chile time
+      State: DISABLED
+      ScheduleExpression: cron(0 9-20 ? * MON *)
+      ScheduleExpressionTimezone: America/Santiago
+      FlexibleTimeWindow:
+        Mode: 'OFF'
+      Target:
+        Arn: !GetAtt MailFunction.Arn
+        RoleArn: !GetAtt MailSchedulerRole.Arn
+        Input: '{"kind": "weekly"}'
+        RetryPolicy:
+          MaximumRetryAttempts: 0
+
+  MailMonthlySchedule:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Name: realopenenglish-mail-monthly
+      Description: Monthly newsletter, first Saturday 10:00-21:00 Chile time (only an approved issue is sent)
+      State: DISABLED
+      ScheduleExpression: cron(0 10-21 ? * SAT#1 *)
+      ScheduleExpressionTimezone: America/Santiago
+      FlexibleTimeWindow:
+        Mode: 'OFF'
+      Target:
+        Arn: !GetAtt MailFunction.Arn
+        RoleArn: !GetAtt MailSchedulerRole.Arn
+        Input: '{"kind": "monthly"}'
+        RetryPolicy:
+          MaximumRetryAttempts: 0
+
+  MailErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Ya Entendi mail Lambda errors
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref MailFunction
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref GeneratorTopic]
 
   SiteBucket:
     Type: AWS::S3::Bucket
@@ -357,3 +596,18 @@ Outputs:
     Value: !Ref GeneratorQueue
   GeneratorTopicArn:
     Value: !Ref GeneratorTopic
+  MailFunction:
+    Value: !Ref MailFunction
+  MailFeedbackTopicArn:
+    Value: !Ref MailFeedbackTopic
+  # The three DKIM records to create at the domain's DNS (CNAME name -> value), once MailDomain is set.
+  MailDkim1:
+    Condition: HasMailDomain
+    Value: !Sub '${MailIdentity.DkimDNSTokenName1} CNAME ${MailIdentity.DkimDNSTokenValue1}'
+  MailDkim2:
+    Condition: HasMailDomain
+    Value: !Sub '${MailIdentity.DkimDNSTokenName2} CNAME ${MailIdentity.DkimDNSTokenValue2}'
+  MailDkim3:
+    Condition: HasMailDomain
+    Value: !Sub '${MailIdentity.DkimDNSTokenName3} CNAME ${MailIdentity.DkimDNSTokenValue3}'
+
