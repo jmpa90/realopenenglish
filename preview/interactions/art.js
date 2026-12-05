@@ -1,5 +1,5 @@
 /* The pictures of the interaction prototypes: the neighbours (people.svg, Open Peeps CC0) in small scenes drawn
-   here as plain SVG in the page's colours. A scene is a string of SVG; scene(name) returns it whole.
+   here as plain SVG in the page's colours. picture(), panel() and photo() return a whole <svg>; face() a portrait.
    Every person is a bust: "<id>-b", a face, "<id>-f" (src/people.js). A face can change while a person speaks
    (setFace). Nothing here moves by itself. */
 'use strict';
@@ -142,12 +142,13 @@ window.ART = (() => {
     lunch: P.familyTable,
   };
   function svg(body, vb, label) {
-    return `<svg class="pic" viewBox="${vb}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'} focusable="false" overflow="hidden">${body}</svg>`;
+    // slice: on a short phone a picture may be drawn a little flatter (kit.css), losing a sliver above and below
+    return `<svg class="pic" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'} focusable="false" overflow="hidden">${body}</svg>`;
   }
   const picture = (name, label) => svg(P[name](), '0 0 400 160', label);
   const panel = (name, label) => svg(PANEL[name](), '0 0 360 230', label);
   const photo = (name, label) => svg(PHOTO[name](), '0 0 400 160', label);
   // A round portrait of a person (the conversation's header and its friend's messages).
   const face = (id, label) => `<svg class="face" viewBox="330 190 640 640" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'} focusable="false"><circle cx="650" cy="510" r="320" fill="#fff3c4"/>${bust(id, 184, 211, 1131)}</svg>`;
-  return { ready, bust, setFace, picture, panel, photo, face, P, PANEL };
+  return { ready, setFace, picture, panel, photo, face };
 })();

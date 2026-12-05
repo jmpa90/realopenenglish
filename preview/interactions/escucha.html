@@ -11,6 +11,7 @@
     box-shadow: 0 4px 0 var(--rule); margin-bottom: 4px; transition: opacity .25s, transform .1s, box-shadow .1s; touch-action: manipulation; }
   .pick:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--rule); }
   .pick .pic { aspect-ratio: 400 / 160; }
+  @media (max-height: 620px) { .pick .pic { aspect-ratio: 400 / 138; } .picks { gap: .5rem; } .speeds .btn { min-height: 3rem; } }   /* a 320 × 568 phone: all three fit */
   .pick.ok { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-line); transform: none; }
   .pick.ok::after { content: ""; position: absolute; top: .55rem; right: .55rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 3px solid #fff;
     background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 58% no-repeat; }
