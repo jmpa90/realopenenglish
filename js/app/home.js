@@ -177,8 +177,9 @@ function saidBlock() {
   }
   return out.length ? `<section class="said-home" id="saidBlock" aria-labelledby="saidH"><h3 id="saidH">Lo que ya dices</h3>
       ${out.map(p => `<div class="line"><button class="play" data-a="playMine" data-t="${esc(p.en)}" aria-label="Escuchar: ${esc(p.en)}">${icon('volume-2')}</button><div><div class="es">${esc(p.es)}</div><div class="en" lang="en">${esc(p.en)}</div><div class="say">${esc(p.say)}</div></div></div>`).join('')}
-      <p><button class="link small" data-a="tab" data-v="frases">Ver todas mis frases</button></p></section>` : '';
+      <p><button class="link small" data-a="saidAll">Ver todas mis frases</button></p></section>` : '';
 }
+A.saidAll = () => go('frases');   // not data-a=tab: the tabs are found by that
 views.hoy = () => {
   const h = new Date().getHours(), last = user.classes.length - 1, c = last >= 0 ? user.classes[last] : null;
   const pending = c && !c.note && !c.self;
