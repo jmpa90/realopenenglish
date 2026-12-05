@@ -1,0 +1,269 @@
+{
+  "format": 2,
+  "id": "movies-series-33",
+  "topic": "movies-series",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En el cine",
+  "goal_es": "Vas a poder pedir entradas y algo para comer en el cine, preguntar dónde está el baño y pedir que te hablen más lento.",
+  "slots": [
+    {
+      "id": "tix",
+      "type": "choice",
+      "ask_es": "¿Cuántas entradas quieres?",
+      "options": [
+        {
+          "en": "one ticket",
+          "es": "una entrada",
+          "say": "uan TI-ket"
+        },
+        {
+          "en": "two tickets",
+          "es": "dos entradas",
+          "say": "tu TI-kets"
+        },
+        {
+          "en": "three tickets",
+          "es": "tres entradas",
+          "say": "zrii TI-kets"
+        },
+        {
+          "en": "four tickets",
+          "es": "cuatro entradas",
+          "say": "for TI-kets"
+        }
+      ]
+    },
+    {
+      "id": "csnack",
+      "type": "choice",
+      "ask_es": "¿Qué te gusta comprar en el cine?",
+      "options": [
+        {
+          "en": "popcorn",
+          "es": "cabritas",
+          "say": "PAP-korn"
+        },
+        {
+          "en": "a soda",
+          "es": "una bebida",
+          "say": "a SOU-da"
+        },
+        {
+          "en": "a water",
+          "es": "un agua",
+          "say": "a UO-ter"
+        },
+        {
+          "en": "nachos",
+          "es": "nachos",
+          "say": "NA-chous"
+        },
+        {
+          "en": "a coffee",
+          "es": "un café",
+          "say": "a KO-fi"
+        },
+        {
+          "en": "some candy",
+          "es": "unos dulces",
+          "say": "sam KAN-di"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'd like {tix}, please.",
+      "es": "Quisiera {tix}, por favor.",
+      "say": "aid laik {tix} pliis"
+    },
+    {
+      "id": "p2",
+      "en": "I'd like {csnack} too.",
+      "es": "Quisiera {csnack} también.",
+      "say": "aid laik {csnack} tu"
+    },
+    {
+      "id": "p3",
+      "en": "Excuse me, where is the bathroom?",
+      "es": "Perdón, ¿dónde está el baño?",
+      "say": "ik-SKIUS mi uer is de BAZ-rum",
+      "reply": {
+        "en": "It's over there.",
+        "es": "Está por allá.",
+        "say": "its OU-ver der"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "Can you speak slowly, please?",
+      "es": "¿Puedes hablar más lento, por favor?",
+      "say": "kan iu spiik SLOU-li pliis",
+      "reply": {
+        "en": "Of course. It's over there.",
+        "es": "Claro. Está por allá.",
+        "say": "ov kors its OU-ver der"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Thank you very much.",
+      "es": "Muchas gracias.",
+      "say": "zank iu VE-ri mach"
+    }
+  ],
+  "words": [
+    {
+      "en": "I'd like",
+      "es": "quisiera",
+      "say": "aid laik",
+      "note_es": "Es más amable que I want."
+    },
+    {
+      "en": "Excuse me",
+      "es": "perdón, disculpa",
+      "say": "ik-SKIUS mi",
+      "note_es": "Para llamar la atención de alguien antes de preguntar."
+    },
+    {
+      "en": "where",
+      "es": "dónde",
+      "say": "uer"
+    },
+    {
+      "en": "bathroom",
+      "es": "baño",
+      "say": "BAZ-rum"
+    },
+    {
+      "en": "speak slowly",
+      "es": "hablar más lento",
+      "say": "spiik SLOU-li"
+    },
+    {
+      "en": "Thank you",
+      "es": "gracias",
+      "say": "zank iu"
+    }
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Para pedir con amabilidad: I'd like",
+    "scene_es": "Compras entradas en la boletería del cine.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "I'd like"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'd like",
+        "I like"
+      ]
+    },
+    "text_es": "«I like» es «me gusta». Para pedir algo se dice «I'd like»: quisiera."
+  },
+  "hunt": [
+    {
+      "en": "Excuse me",
+      "es": "perdón",
+      "say": "ik-SKIUS mi"
+    },
+    {
+      "en": "Thank you",
+      "es": "gracias",
+      "say": "zank iu"
+    },
+    {
+      "en": "enjoy the movie",
+      "es": "que disfrutes la película",
+      "say": "en-YOI de MU-vi",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "slowly",
+      "options": [
+        "slowly",
+        "bathroom",
+        "very"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How many tickets?",
+      "es": "¿Cuántas entradas?",
+      "say": "jau ME-ni TI-kets",
+      "answer": "p1",
+      "keywords": [
+        "like",
+        "please"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What else do you want?",
+      "es": "¿Qué más quieres?",
+      "say": "uat els du iu uant",
+      "answer": "p2",
+      "keywords": [
+        "like",
+        "too"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is that all?",
+      "es": "¿Eso es todo?",
+      "say": "is dat ol",
+      "answer": "p5",
+      "keywords": [
+        "thank"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "movies-series-19",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-29",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-25",
+      "phrase": "p2"
+    }
+  ]
+}
