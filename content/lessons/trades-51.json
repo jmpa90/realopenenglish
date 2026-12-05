@@ -1,0 +1,106 @@
+{
+  "format": 2,
+  "id": "trades-51",
+  "topic": "trades",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia en mi oficio",
+  "goal_es": "Vas a poder contar tu historia: tu primer trabajo, qué aprendiste después, dónde trabajas hoy y qué quieres lograr algún día.",
+  "slots": [
+    {"id": "firstjob", "type": "choice", "ask_es": "¿Dónde fue tu primer trabajo?", "options": [
+      {"en": "in construction", "es": "en la construcción", "say": "in kon-STRAK-shon"},
+      {"en": "at a workshop", "es": "en un taller", "say": "at a UERK-shap"},
+      {"en": "at a factory", "es": "en una fábrica", "say": "at a FAK-to-ri"},
+      {"en": "in a store", "es": "en una tienda", "say": "in a stor"},
+      {"en": "on a farm", "es": "en el campo", "say": "on a farm"},
+      {"en": "at a mine", "es": "en una mina", "say": "at a main"},
+      {"en": "in a restaurant", "es": "en un restaurante", "say": "in a RES-ta-rant"},
+      {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"}
+    ]},
+    {"id": "learned", "type": "choice", "ask_es": "¿Qué aprendiste después?", "options": [
+      {"en": "to weld", "es": "a soldar", "say": "tu ueld"},
+      {"en": "to paint", "es": "a pintar", "say": "tu peint"},
+      {"en": "to fix cars", "es": "a arreglar autos", "say": "tu fiks kars"},
+      {"en": "to build", "es": "a construir", "say": "tu bild"},
+      {"en": "electrical work", "es": "electricidad", "say": "i-LEK-tri-kal uerk"},
+      {"en": "plumbing", "es": "gasfitería", "say": "PLA-ming"},
+      {"en": "carpentry", "es": "carpintería", "say": "KAR-pen-tri"},
+      {"en": "a lot", "es": "mucho", "say": "a lat"}
+    ]},
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
+      {"en": "in construction", "es": "en la construcción", "say": "in kon-STRAK-shon"},
+      {"en": "at a company", "es": "en una empresa", "say": "at a KAM-pa-ni"},
+      {"en": "on my own", "es": "por mi cuenta", "say": "on mai oun"},
+      {"en": "in people's homes", "es": "en casas particulares", "say": "in PII-pols joums"},
+      {"en": "at a mine", "es": "en una mina", "say": "at a main"},
+      {"en": "at a workshop", "es": "en un taller", "say": "at a UERK-shap"},
+      {"en": "at a factory", "es": "en una fábrica", "say": "at a FAK-to-ri"}
+    ]},
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
+      {"en": "get more work", "es": "conseguir más trabajo", "say": "guet mor uerk"},
+      {"en": "start a business", "es": "empezar un negocio", "say": "start a BIS-nes"},
+      {"en": "buy a truck", "es": "comprar una camioneta", "say": "bai a trak"},
+      {"en": "work abroad", "es": "trabajar en el extranjero", "say": "uerk a-BROD"},
+      {"en": "learn English", "es": "aprender inglés", "say": "lern IN-glish"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "My first job was {firstjob}.", "es": "Mi primer trabajo fue {firstjob}.", "say": "mai ferst yab uas {firstjob}"},
+    {"id": "p2", "en": "Then I learned {learned}.", "es": "Después aprendí {learned}.", "say": "den ai lernd {learned}"},
+    {"id": "p3", "en": "Today, I still work {where}.", "es": "Hoy todavía trabajo {where}.", "say": "tu-DEI ai stil uerk {where}"},
+    {"id": "p4", "en": "How did you learn your trade?", "es": "¿Cómo aprendiste tu oficio?", "say": "jau did iu lern ior treid", "reply": {"en": "I learned on the job.", "es": "Aprendí trabajando.", "say": "ai lernd on de yab"}},
+    {"id": "p5", "en": "One day, I hope to {goal}.", "es": "Algún día espero {goal}.", "say": "uan dei ai joup tu {goal}"}
+  ],
+  "words": [
+    {"en": "still", "es": "todavía", "say": "stil"},
+    {"en": "learn", "es": "aprender", "say": "lern"},
+    {"en": "trade", "es": "oficio", "say": "treid"},
+    {"en": "hope", "es": "esperar (algo bueno)", "say": "joup"}
+  ],
+  "tip": {
+    "id": "story-order",
+    "title_es": "Después de cómo empezó, Then",
+    "scene_es": "Cuentas tu historia en tu oficio.",
+    "phrases": ["p2"],
+    "focus": ["Then"],
+    "show": {"kind": "missing", "options": ["Then", "When"]},
+    "text_es": "Después de cómo empezó, sigue con «Then»: «después». Y al final, «Today».",
+    "why_es": "Una historia corta tiene tres pasos: cómo empezó, «My first job was…»; qué vino después, «Then I learned…»; y cómo es hoy, «Today, I still work…»."
+  },
+  "hunt": [
+    {"en": "trade", "es": "oficio", "say": "treid"},
+    {"en": "still", "es": "todavía", "say": "stil"},
+    {"en": "my first day", "es": "mi primer día", "say": "mai ferst dei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "still", "options": ["still", "first", "hope"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "listen": {
+    "title_es": "Dos personas cuentan cómo aprendieron",
+    "lines": [
+      {"who": "a", "en": "How did you learn your trade?", "es": "¿Cómo aprendiste tu oficio?", "say": "jau did iu lern ior treid"},
+      {"who": "b", "en": "I learned from my dad.", "es": "Aprendí de mi papá.", "say": "ai lernd from mai dad"},
+      {"who": "a", "en": "Really? When?", "es": "¿En serio? ¿Cuándo?", "say": "RII-li uen"},
+      {"who": "b", "en": "Many years ago. I was young.", "es": "Hace muchos años. Era joven.", "say": "ME-ni yirs a-GOU ai uas iang"}
+    ],
+    "about_es": ["De cómo aprendió su oficio", "De lo que va a cocinar", "De un partido de fútbol"],
+    "gloss": [
+      {"en": "dad", "es": "papá", "say": "dad"},
+      {"en": "years", "es": "años", "say": "yirs"}
+    ]
+  },
+  "dialogue": [
+    {"id": "q1", "en": "Where was your first job?", "es": "¿Dónde fue tu primer trabajo?", "say": "uer uas ior ferst yab", "answer": "p1", "keywords": ["first"]},
+    {"id": "q2", "en": "What did you learn?", "es": "¿Qué aprendiste?", "say": "uat did iu lern", "answer": "p2", "keywords": ["learned"]},
+    {"id": "q3", "en": "Where do you work today?", "es": "¿Dónde trabajas hoy?", "say": "uer du iu uerk tu-DEI", "answer": "p3", "keywords": ["today"]}
+  ],
+  "review": [
+    {"lesson": "trades-49", "phrase": "p1"},
+    {"lesson": "trades-49", "phrase": "p3"}
+  ]
+}
