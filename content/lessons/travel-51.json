@@ -1,0 +1,99 @@
+{
+  "format": 2,
+  "id": "travel-51",
+  "topic": "travel",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia de viajes",
+  "goal_es": "Vas a poder contar cuál fue tu primer viaje grande, qué recuerdas de él y qué quieres ver ahora, y preguntarle a alguien por su primer viaje.",
+  "slots": [
+    {"id": "firsttrip", "type": "choice", "ask_es": "¿A dónde fue tu primer viaje grande?", "options": [
+      {"en": "to the beach", "es": "a la playa", "say": "tu de biich"},
+      {"en": "to the south", "es": "al sur", "say": "tu de sauz"},
+      {"en": "to the north", "es": "al norte", "say": "tu de norz"},
+      {"en": "to Santiago", "es": "a Santiago", "say": "tu san-TIA-go"},
+      {"en": "to the countryside", "es": "al campo", "say": "tu de KAN-tri-said"},
+      {"en": "to another city", "es": "a otra ciudad", "say": "tu a-NA-der SI-ti"},
+      {"en": "abroad", "es": "al extranjero", "say": "a-BROD"}
+    ]},
+    {"id": "remember", "type": "choice", "ask_es": "¿De qué te acuerdas de ese viaje?", "options": [
+      {"en": "the sea", "es": "del mar", "say": "de sii"},
+      {"en": "the bus", "es": "del bus", "say": "de bas"},
+      {"en": "the food", "es": "de la comida", "say": "de fud"},
+      {"en": "the people", "es": "de la gente", "say": "de PII-pol"},
+      {"en": "the road", "es": "del camino", "say": "de roud"},
+      {"en": "the cold", "es": "del frío", "say": "de kould"},
+      {"en": "the music", "es": "de la música", "say": "de MIU-sik"}
+    ]},
+    {"id": "see", "type": "choice", "ask_es": "¿Qué quieres ver algún día?", "options": [
+      {"en": "the snow", "es": "la nieve", "say": "de snou"},
+      {"en": "the sea", "es": "el mar", "say": "de sii"},
+      {"en": "the desert", "es": "el desierto", "say": "de DE-sert"},
+      {"en": "the mountains", "es": "las montañas", "say": "de MAUN-tens"},
+      {"en": "a volcano", "es": "un volcán", "say": "a val-KEI-nou"},
+      {"en": "the pyramids", "es": "las pirámides", "say": "de PI-ra-mids"},
+      {"en": "the northern lights", "es": "la aurora boreal", "say": "de NOR-dern laits"},
+      {"en": "a big city", "es": "una ciudad grande", "say": "a big SI-ti"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "My first big trip was {firsttrip}.", "es": "Mi primer viaje grande fue {firsttrip}.", "say": "mai ferst big trip uas {firsttrip}"},
+    {"id": "p2", "en": "I remember {remember}.", "es": "Me acuerdo {remember}.", "say": "ai ri-MEM-ber {remember}"},
+    {"id": "p3", "en": "Now I want to see {see}.", "es": "Ahora quiero ver {see}.", "say": "nau ai uant tu sii {see}"},
+    {"id": "p4", "en": "What was your first trip?", "es": "¿Cuál fue tu primer viaje?", "say": "uat uas ior ferst trip",
+     "reply": {"en": "To the south, years ago.", "es": "Al sur, hace años.", "say": "tu de sauz yirs a-GOU"}},
+    {"id": "p5", "en": "I love to learn about new places and people.", "es": "Me encanta conocer lugares y gente nueva.", "say": "ai lav tu lern a-BAUT nu PLEI-sis and PII-pol"}
+  ],
+  "words": [
+    {"en": "big", "es": "grande", "say": "big"},
+    {"en": "remember", "es": "acordarse, recordar", "say": "ri-MEM-ber"},
+    {"en": "new", "es": "nuevo, nueva", "say": "nu"},
+    {"en": "and", "es": "y", "say": "and"},
+    {"en": "people", "es": "gente, personas", "say": "PII-pol"}
+  ],
+  "tip": {
+    "id": "now-i",
+    "title_es": "Antes y ahora: Now I",
+    "scene_es": "Terminas tu historia de viajes con lo que quieres ahora.",
+    "phrases": ["p3"],
+    "focus": ["Now"],
+    "show": {"kind": "place"},
+    "text_es": "Después del pasado, «Now» al comienzo te trae al presente: «Now I want to see…»."
+  },
+  "listen": {
+    "title_es": "Dos amigos conversan",
+    "lines": [
+      {"who": "a", "en": "What was your first trip?", "es": "¿Cuál fue tu primer viaje?", "say": "uat uas ior ferst trip"},
+      {"who": "b", "en": "To the south, years ago.", "es": "Al sur, hace años.", "say": "tu de sauz yirs a-GOU"},
+      {"who": "a", "en": "Do you remember it?", "es": "¿Te acuerdas?", "say": "du iu ri-MEM-ber it"},
+      {"who": "b", "en": "I remember the people.", "es": "Me acuerdo de la gente.", "say": "ai ri-MEM-ber de PII-pol"}
+    ],
+    "gloss": [
+      {"en": "south", "es": "sur", "say": "sauz"}
+    ],
+    "about_es": ["De su primer viaje", "De su primer trabajo", "De un partido"]
+  },
+  "hunt": [
+    {"en": "remember", "es": "acordarse, recordar", "say": "ri-MEM-ber"},
+    {"en": "new", "es": "nuevo, nueva", "say": "nu"},
+    {"en": "travel memories", "es": "recuerdos de viaje", "say": "TRA-vel ME-mo-ris", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "remember", "options": ["remember", "people", "big"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where was your first big trip?", "es": "¿A dónde fue tu primer viaje grande?", "say": "uer uas ior ferst big trip", "answer": "p1", "keywords": ["first"]},
+    {"id": "q2", "en": "What do you remember?", "es": "¿De qué te acuerdas?", "say": "uat du iu ri-MEM-ber", "answer": "p2", "keywords": ["remember"]},
+    {"id": "q3", "en": "What do you want to see now?", "es": "¿Qué quieres ver ahora?", "say": "uat du iu uant tu sii nau", "answer": "p3", "keywords": ["see"]}
+  ],
+  "review": [
+    {"lesson": "travel-49", "phrase": "p1"},
+    {"lesson": "travel-49", "phrase": "p3"},
+    {"lesson": "travel-3", "phrase": "p3"}
+  ]
+}
