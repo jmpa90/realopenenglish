@@ -3,10 +3,11 @@ on:
   push:
     branches: [main]
   pull_request:
-# A newer push to main replaces the older run still in the queue: one run per state of main, fewer emails.
+# One run at a time per branch: the run in progress always finishes (so a deploy can happen even while many
+# pushes arrive), and a newer push only replaces the run still waiting in the queue.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: read
 env:
