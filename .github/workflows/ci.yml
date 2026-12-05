@@ -51,6 +51,9 @@ jobs:
       # so nothing may be pending and no session may be missing (--complete with no topic means all of them).
       - name: Lesson content
         run: python3 tools/validate_content.py --complete
+      # The public pages (tools/site/build.js): every example a real lesson phrase, titles, links, sharing pictures.
+      - name: Public pages
+        run: node tools/site/build.js --check
       - name: Content validator tests
         run: python3 -m unittest tools/test_validate_content.py tools/test_content_data.py tools/test_notice_rules.py tools/test_units.py
       # The page's own matching, hand-off and note code against the content files and the reference algorithms.
@@ -186,6 +189,16 @@ jobs:
             --content-type "audio/webm" --cache-control "public, max-age=3600"
           aws s3 cp --only-show-errors --recursive assets/sounds/ "s3://$SITE_BUCKET/assets/sounds/" --exclude '*' --include '*.mp3' \
             --content-type "audio/mpeg" --cache-control "public, max-age=3600"
+          # The public pages (tools/site/build.js), each stored under its own address ("temas/futbol/"), as preview/design/.
+          aws s3 cp --only-show-errors --recursive assets/og/ "s3://$SITE_BUCKET/assets/og/" --exclude '*' --include '*.png' \
+            --content-type "image/png" --cache-control "public, max-age=3600"
+          node tools/site/build.js
+          aws s3 cp --only-show-errors site/sitemap.xml "s3://$SITE_BUCKET/sitemap.xml" --content-type "application/xml; charset=utf-8" --cache-control "no-cache"
+          aws s3 cp --only-show-errors site/robots.txt "s3://$SITE_BUCKET/robots.txt" --content-type "text/plain; charset=utf-8" --cache-control "no-cache"
+          (cd site && find temas blog -name index.html) | while read -r f; do
+            aws s3api put-object --bucket "$SITE_BUCKET" --key "${f%index.html}" --body "site/$f" \
+              --content-type "text/html; charset=utf-8" --cache-control "no-cache" --query ETag --output text > /dev/null
+          done
           for page in index.html privacidad.html terminos.html 404.html; do
             aws s3 cp --only-show-errors "$page" "s3://$SITE_BUCKET/$page" \
               --content-type "text/html; charset=utf-8" --cache-control "no-cache"
@@ -245,6 +258,12 @@ jobs:
           check /preview/design/r/30-avatar.html 'noindex' || fail=1
           check /preview/sounds/index.html 'noindex' || fail=1
           check /js/app/sounds.js 'sfxPlay' || fail=1
+          check /temas/futbol/ '"@type":"Course"' || fail=1
+          check /blog/ '"@type":"Blog"' || fail=1
+          check /sitemap.xml '/blog/' || fail=1
+          check /robots.txt 'Sitemap:' || fail=1
+          check /js/pages.js 'data-say' || fail=1
+          check /assets/og/tema-futbol.png 'PNG' || fail=1
           check /content/catalogue.json '"gate"' || fail=1
           check /content/generated/catalogue.json '"topics"' || fail=1
           check /js/app/generated.js 'genCard' || fail=1

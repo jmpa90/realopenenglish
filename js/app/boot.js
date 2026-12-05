@@ -55,6 +55,7 @@ async function boot() {
   if (hasLocal) { GUEST = true; return enter(local); }
   const setup = readLocal(SKEY);
   if (setup && typeof setup.name === 'string' && setup.name.trim()) { GUEST = true; return startOnboarding(null, setup); }   // a first run left half-way
+  if (preTopic()) return A.guest();   // from a topic page's start button: straight into the first run, that topic chosen
   go('landing');
 }
 

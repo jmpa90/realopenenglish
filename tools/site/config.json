@@ -1,0 +1,7 @@
+{
+  "about": "The public pages (tools/site/build.js). base is the site's address: every canonical, Open Graph and sitemap address starts with it. When the domain changes, change it here and run node tools/site/build.js --rebase, which also rewrites the hand-written pages (index.html, privacidad.html, terminos.html).",
+  "base": "https://d1r7cqnu0knji5.cloudfront.net",
+  "name": "Ya Entendí",
+  "locale": "es_CL",
+  "lang": "es-CL"
+}
