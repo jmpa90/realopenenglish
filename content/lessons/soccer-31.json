@@ -1,0 +1,242 @@
+{
+  "format": 2,
+  "id": "soccer-31",
+  "topic": "soccer",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una llamada en pleno partido",
+  "goal_es": "Vas a poder decir en una llamada en qué estás viendo el partido y qué estás esperando, y pedir que te llamen más tarde.",
+  "slots": [
+    {
+      "id": "screen",
+      "type": "choice",
+      "ask_es": "¿En qué ves el partido?",
+      "options": [
+        {
+          "en": "TV",
+          "es": "la tele",
+          "say": "ti-VII"
+        },
+        {
+          "en": "my phone",
+          "es": "el celular",
+          "say": "mai foun"
+        },
+        {
+          "en": "my computer",
+          "es": "el computador",
+          "say": "mai kom-PIU-ter"
+        }
+      ]
+    },
+    {
+      "id": "waitfor",
+      "type": "choice",
+      "ask_es": "¿Qué estás esperando?",
+      "options": [
+        {
+          "en": "the second half",
+          "es": "el segundo tiempo",
+          "say": "de SE-kond jaf"
+        },
+        {
+          "en": "the first goal",
+          "es": "el primer gol",
+          "say": "de ferst goul"
+        },
+        {
+          "en": "the end",
+          "es": "el final",
+          "say": "de end"
+        },
+        {
+          "en": "the next game",
+          "es": "el próximo partido",
+          "say": "de nekst gueim"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Are you watching the game?",
+      "es": "¿Estás viendo el partido?",
+      "say": "ar iu UA-ching de gueim",
+      "reply": {
+        "en": "Yes, I am.",
+        "es": "Sí.",
+        "say": "ies ai am"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I'm watching it on {screen}.",
+      "es": "Lo estoy viendo en {screen}.",
+      "say": "aim UA-ching it on {screen}"
+    },
+    {
+      "id": "p3",
+      "en": "I'm waiting for {waitfor}.",
+      "es": "Estoy esperando {waitfor}.",
+      "say": "aim UEI-ting for {waitfor}"
+    },
+    {
+      "id": "p4",
+      "en": "I can call you later.",
+      "es": "Te puedo llamar más tarde.",
+      "say": "ai kan kol iu LEI-ter"
+    },
+    {
+      "id": "p5",
+      "en": "Right now, it's half time.",
+      "es": "Ahora es el entretiempo.",
+      "say": "rait nau its jaf taim"
+    }
+  ],
+  "words": [
+    {
+      "en": "waiting for",
+      "es": "esperando",
+      "say": "UEI-ting for"
+    },
+    {
+      "en": "half time",
+      "es": "entretiempo",
+      "say": "jaf taim"
+    },
+    {
+      "en": "I can",
+      "es": "puedo",
+      "say": "ai kan"
+    },
+    {
+      "en": "call",
+      "es": "llamar",
+      "say": "kol"
+    },
+    {
+      "en": "later",
+      "es": "más tarde",
+      "say": "LEI-ter"
+    }
+  ],
+  "tip": {
+    "id": "im-ing",
+    "title_es": "Estoy: I'm, y la acción con ing",
+    "scene_es": "Te llaman y cuentas qué estás haciendo.",
+    "phrases": [
+      "p2",
+      "p3"
+    ],
+    "focus": [
+      "I'm"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'm",
+        "I"
+      ]
+    },
+    "text_es": "«Estoy viendo» son dos piezas: «I'm» y «watching». Sin «I'm» no se entiende.",
+    "why_es": "En español «estoy» va junto a la acción: estoy viendo, estoy esperando. En inglés igual: «I'm watching», «I'm waiting». Si dices solo «I watching», falta una pieza."
+  },
+  "hunt": [
+    {
+      "en": "half time",
+      "es": "entretiempo",
+      "say": "jaf taim"
+    },
+    {
+      "en": "second half",
+      "es": "segundo tiempo",
+      "say": "SE-kond jaf"
+    },
+    {
+      "en": "what a game",
+      "es": "¡qué partidazo!",
+      "say": "uat a gueim",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "waiting",
+      "options": [
+        "waiting",
+        "call",
+        "half"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where are you watching the game?",
+      "es": "¿Dónde estás viendo el partido?",
+      "say": "uer ar iu UA-ching de gueim",
+      "answer": "p2",
+      "keywords": [
+        "watching"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What are you waiting for?",
+      "es": "¿Qué estás esperando?",
+      "say": "uat ar iu UEI-ting for",
+      "answer": "p3",
+      "keywords": [
+        "waiting"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is it half time?",
+      "es": "¿Es el entretiempo?",
+      "say": "is it jaf taim",
+      "answer": "p5",
+      "keywords": [
+        "half"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-29",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-27",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "soccer-17",
+      "phrase": "p1"
+    }
+  ]
+}
