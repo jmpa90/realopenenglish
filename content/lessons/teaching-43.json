@@ -13,7 +13,7 @@
       {"en": "very curious", "es": "muy curiosos", "say": "VE-ri KIU-ri-as"},
       {"en": "different", "es": "distintos", "say": "DI-frent"},
       {"en": "great", "es": "muy buenos", "say": "greit"},
-      {"en": "very fast", "es": "muy rápidos", "say": "VE-ri fast"},
+      {"en": "very quick", "es": "muy rápidos", "say": "VE-ri kuik"},
       {"en": "very kind", "es": "muy amables", "say": "VE-ri kaind"}
     ]},
     {"id": "needmore", "type": "choice", "ask_es": "¿Qué crees que les falta más a los colegios?", "options": [
@@ -53,7 +53,7 @@
     "why_es": "En español decimos «creo que los niños de hoy son muy inteligentes». En inglés basta I think, sin el «que»: «I think kids today are very smart». Para decir que no: «I don't think so», «no creo»."
   },
   "listen": {
-    "title_es": "Dos profesores después de clases",
+    "title_es": "Dos colegas en la sala de profesores",
     "lines": [
       {"who": "a", "en": "How do you feel today?", "es": "¿Cómo te sientes hoy?", "say": "jau du iu fiil tu-DEI"},
       {"who": "b", "en": "I'm tired. It was a long day.", "es": "Qué cansancio. Fue un día largo.", "say": "aim TAI-erd it uas a long dei"},

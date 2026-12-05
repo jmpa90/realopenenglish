@@ -5,20 +5,20 @@
   "lesson": 1,
   "kind": "lesson",
   "level": "a0",
-  "title_es": "Mi trabajo en educación",
-  "goal_es": "Vas a poder decir en inglés a qué te dedicas, qué enseñas, dónde trabajas y con quién.",
+  "title_es": "Yo y la educación",
+  "goal_es": "Vas a poder decir en inglés qué te describe, qué te gusta enseñar y con quiénes te gusta trabajar, y saludar a un grupo.",
   "slots": [
-    {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu trabajo hoy?", "options": [
+    {"id": "role", "type": "choice", "ask_es": "¿Qué te describe mejor hoy?", "options": [
       {"en": "a teacher", "es": "[profesor/a]", "say": "a TII-cher"},
       {"en": "a preschool teacher", "es": "[educador/a] de párvulos", "say": "a PRII-skul TII-cher"},
       {"en": "a teaching assistant", "es": "asistente de aula", "say": "a TII-ching a-SIS-tant"},
-      {"en": "a professor", "es": "[profesor/a] [universitario/a]", "say": "a pro-FE-ser"},
       {"en": "a tutor", "es": "[profesor/a] particular", "say": "a TU-ter"},
       {"en": "a trainer", "es": "[relator/a] o [capacitador/a]", "say": "a TREI-ner"},
-      {"en": "a principal", "es": "[director/a] de colegio", "say": "a PRIN-si-pal"},
-      {"en": "a special-ed teacher", "es": "[educador/a] diferencial", "say": "a SPE-shal-ed TII-cher"}
+      {"en": "a special-ed teacher", "es": "[educador/a] diferencial", "say": "a SPE-shal-ed TII-cher"},
+      {"en": "a retired teacher", "es": "[profesor/a] [jubilado/a]", "say": "a ri-TAI-erd TII-cher"},
+      {"en": "a student", "es": "estudiante", "say": "a STU-dent"}
     ]},
-    {"id": "subject", "type": "choice", "ask_es": "¿Qué enseñas?", "options": [
+    {"id": "subject", "type": "choice", "ask_es": "¿Qué te gusta enseñar?", "options": [
       {"en": "math", "es": "matemática", "say": "maz"},
       {"en": "Spanish", "es": "lenguaje", "say": "SPA-nish"},
       {"en": "science", "es": "ciencias", "say": "SAI-ens"},
@@ -28,16 +28,7 @@
       {"en": "PE", "es": "educación física", "say": "pi-II"},
       {"en": "everything", "es": "de todo", "say": "EV-ri-zing"}
     ]},
-    {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
-      {"en": "at a school", "es": "en un colegio o liceo", "say": "at a skul"},
-      {"en": "at a preschool", "es": "en un jardín infantil", "say": "at a PRII-skul"},
-      {"en": "at a university", "es": "en una universidad", "say": "at a iu-ni-VER-si-ti"},
-      {"en": "at a college", "es": "en un instituto", "say": "at a KA-lech"},
-      {"en": "at a company", "es": "en una empresa", "say": "at a KAM-pa-ni"},
-      {"en": "from home", "es": "desde mi casa", "say": "from joum"},
-      {"en": "online", "es": "por internet", "say": "ON-lain"}
-    ]},
-    {"id": "who", "type": "choice", "ask_es": "¿A quién le enseñas?", "options": [
+    {"id": "who", "type": "choice", "ask_es": "¿Con quiénes te gusta trabajar?", "options": [
       {"en": "little kids", "es": "niños pequeños", "say": "LI-tol kids"},
       {"en": "kids", "es": "niños", "say": "kids"},
       {"en": "teenagers", "es": "adolescentes", "say": "TIIN-ei-yers"},
@@ -47,28 +38,30 @@
   ],
   "phrases": [
     {"id": "p1", "en": "I'm {role}.", "es": "Soy {role}.", "say": "aim {role}"},
-    {"id": "p2", "en": "I teach {subject}.", "es": "Enseño {subject}.", "say": "ai tiich {subject}"},
-    {"id": "p3", "en": "I work {where}.", "es": "Trabajo {where}.", "say": "ai uerk {where}"},
-    {"id": "p4", "en": "I work with {who}.", "es": "Trabajo con {who}.", "say": "ai uerk uiz {who}"},
-    {"id": "p5", "en": "I teach in Spanish.", "es": "Enseño en español.", "say": "ai tiich in SPA-nish"}
+    {"id": "p2", "en": "I like to teach {subject}.", "es": "Me gusta enseñar {subject}.", "say": "ai laik tu tiich {subject}"},
+    {"id": "p3", "en": "I like to work with {who}.", "es": "Me gusta trabajar con {who}.", "say": "ai laik tu uerk uiz {who}"},
+    {"id": "p4", "en": "I like to learn.", "es": "Me gusta aprender.", "say": "ai laik tu lern"},
+    {"id": "p5", "en": "Hello, everyone.", "es": "Hola a todos.", "say": "je-LOU EV-ri-uan"}
   ],
   "words": [
     {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
-    {"en": "I teach", "es": "enseño, hago clases", "say": "ai tiich"},
-    {"en": "I work", "es": "trabajo", "say": "ai uerk"},
+    {"en": "I like", "es": "me gusta", "say": "ai laik"},
+    {"en": "to teach", "es": "enseñar, hacer clases", "say": "tu tiich"},
+    {"en": "to work", "es": "trabajar", "say": "tu uerk"},
     {"en": "with", "es": "con", "say": "uiz"},
-    {"en": "in", "es": "en", "say": "in"},
-    {"en": "Spanish", "es": "español", "say": "SPA-nish", "note_es": "Es el idioma. La asignatura de lenguaje también se llama Spanish."}
+    {"en": "to learn", "es": "aprender", "say": "tu lern"},
+    {"en": "Hello", "es": "hola", "say": "je-LOU"},
+    {"en": "everyone", "es": "todos, todas", "say": "EV-ri-uan", "note_es": "Hello, everyone es lo que se dice al saludar a un curso o a un grupo."}
   ],
   "tip": {
-    "id": "subject-i",
-    "title_es": "En inglés siempre se dice I",
-    "scene_es": "Cuentas qué enseñas.",
+    "id": "i-like",
+    "title_es": "I like: «me gusta», pero al revés",
+    "scene_es": "Cuentas qué te gusta enseñar.",
     "phrases": ["p2", "p3"],
     "focus": ["I"],
-    "show": {"kind": "missing", "options": ["I", "My"]},
-    "text_es": "«Enseño» ya dice quién. En inglés la acción sola no basta: siempre va «I» adelante.",
-    "why_es": "En español decimos «Enseño matemática» y ya se entiende quién. En inglés hay que decir siempre quién hace la acción: «I teach math», «I work at a school». Sin I la frase queda incompleta. I se escribe siempre con mayúscula."
+    "show": {"kind": "missing", "options": ["I", "Me"]},
+    "text_es": "En inglés la frase parte por la persona: «I like». El «me» del español no se usa.",
+    "why_es": "En español decimos «Me gusta enseñar matemática» y la persona no aparece como «yo». En inglés se parte por la persona: «I like to teach math». No lleva «me»: nunca se dice «Me like». I se escribe siempre con mayúscula."
   },
   "hunt": [
     {"en": "teacher", "es": "profesor, profesora", "say": "TII-cher"},
@@ -77,15 +70,15 @@
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
-    {"type": "fill_gap", "phrase": "p2", "gap": "teach", "options": ["teach", "with", "in"]},
-    {"type": "order_words", "phrase": "p4"},
-    {"type": "choose_phrase", "phrase": "p3"},
-    {"type": "fill_gap", "phrase": "p5", "gap": "in", "options": ["in", "with", "work"]},
+    {"type": "fill_gap", "phrase": "p2", "gap": "teach", "options": ["teach", "with", "everyone"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "everyone", "options": ["everyone", "with", "learn"]},
     {"type": "order_words", "phrase": "p2"}
   ],
   "dialogue": [
     {"id": "q1", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du", "answer": "p1", "keywords": ["i'm"]},
-    {"id": "q2", "en": "What do you teach?", "es": "¿Qué enseñas?", "say": "uat du iu tiich", "answer": "p2", "keywords": ["teach"]},
-    {"id": "q3", "en": "Where do you work?", "es": "¿Dónde trabajas?", "say": "uer du iu uerk", "answer": "p3", "keywords": ["work"]}
+    {"id": "q2", "en": "What do you like to teach?", "es": "¿Qué te gusta enseñar?", "say": "uat du iu laik tu tiich", "answer": "p2", "keywords": ["teach"]},
+    {"id": "q3", "en": "Who do you like to work with?", "es": "¿Con quiénes te gusta trabajar?", "say": "ju du iu laik tu uerk uiz", "answer": "p3", "keywords": ["work"]}
   ]
 }

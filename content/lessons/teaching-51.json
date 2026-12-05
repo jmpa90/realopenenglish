@@ -38,7 +38,9 @@
       {"en": "read in English", "es": "leer en inglés", "say": "riid in IN-glish"},
       {"en": "teach abroad", "es": "enseñar en el extranjero", "say": "tiich a-BROD"},
       {"en": "help my students", "es": "ayudar a mis alumnos", "say": "jelp mai STU-dents"},
-      {"en": "learn more", "es": "aprender más", "say": "lern mor"}
+      {"en": "learn more", "es": "aprender más", "say": "lern mor"},
+      {"en": "travel", "es": "viajar", "say": "TRA-vel"},
+      {"en": "find a job", "es": "encontrar trabajo", "say": "faind a yab"}
     ]}
   ],
   "phrases": [
@@ -65,9 +67,9 @@
     "why_es": "Una historia corta tiene un antes y un hoy: cómo empezó, «My first class was hard»; cómo estabas, «I was very nervous that day»; y cómo es hoy, «Today, teaching is my life»."
   },
   "listen": {
-    "title_es": "Dos profesores cuentan cómo empezaron",
+    "title_es": "Dos profesores conversan",
     "lines": [
-      {"who": "a", "en": "When did you start to teach?", "es": "¿Cuándo empezaste a enseñar?", "say": "uen did iu start tu tiich"},
+      {"who": "a", "en": "When did you start teaching?", "es": "¿Cuándo empezaste a enseñar?", "say": "uen did iu start TII-ching"},
       {"who": "b", "en": "Many years ago. I was very young.", "es": "Hace muchos años. Era muy joven.", "say": "ME-ni yirs a-GOU ai uas VE-ri iang"},
       {"who": "a", "en": "Really? Was it hard?", "es": "¿En serio? ¿Fue difícil?", "say": "RII-li uas it jard"},
       {"who": "b", "en": "Yes, but I loved it.", "es": "Sí, pero me encantó.", "say": "ies bat ai lavd it"}

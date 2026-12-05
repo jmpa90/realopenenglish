@@ -18,7 +18,7 @@
     ]},
     {"id": "daywas", "type": "choice", "ask_es": "¿Cómo fue tu día ayer?", "options": [
       {"en": "long", "es": "un día largo", "say": "long"},
-      {"en": "busy", "es": "un día de mucho trabajo", "say": "BI-si"},
+      {"en": "busy", "es": "un día con mucho que hacer", "say": "BI-si"},
       {"en": "quiet", "es": "un día tranquilo", "say": "KUAI-et"},
       {"en": "good", "es": "un buen día", "say": "gud"},
       {"en": "hard", "es": "un día difícil", "say": "jard"},

@@ -78,7 +78,7 @@
     {"type": "choose_meaning", "phrase": "p3"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "When do you like to teach?", "es": "¿Cuándo te gusta enseñar?", "say": "uen du iu laik tu tiich", "answer": "p2", "keywords": ["better"]},
+    {"id": "q1", "en": "How do you like to teach?", "es": "¿Cómo te gusta enseñar?", "say": "jau du iu laik tu tiich", "answer": "p2", "keywords": ["better"]},
     {"id": "q2", "en": "Where do we meet?", "es": "¿Dónde nos juntamos?", "say": "uer du ui miit", "answer": "p3", "keywords": ["meet"]},
     {"id": "q3", "en": "Can you send me a message?", "es": "¿Me puedes mandar un mensaje?", "say": "kan iu send mi a ME-sich", "answer": "p4", "keywords": ["text"]}
   ],

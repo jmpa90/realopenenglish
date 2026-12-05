@@ -71,7 +71,7 @@
     {"type": "order_words", "phrase": "p5"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "Did you teach yesterday?", "es": "¿Hiciste clases ayer?", "say": "did iu tiich IES-ter-dei", "answer": "p2", "keywords": ["didn't"]},
+    {"id": "q1", "en": "Did you teach every day?", "es": "¿Hiciste clases todos los días?", "say": "did iu tiich EV-ri dei", "answer": "p2", "keywords": ["didn't"]},
     {"id": "q2", "en": "Did you have time to eat?", "es": "¿Alcanzaste a comer?", "say": "did iu jav taim tu iit", "answer": "p3", "keywords": ["time"]},
     {"id": "q3", "en": "When did you go to bed?", "es": "¿A qué hora te acostaste?", "say": "uen did iu gou tu bed", "answer": "p5", "keywords": ["bed"]}
   ],

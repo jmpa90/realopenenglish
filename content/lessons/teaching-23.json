@@ -22,6 +22,7 @@
       {"en": "a small class", "es": "un curso chico", "say": "a smol klas"},
       {"en": "two jobs", "es": "dos trabajos", "say": "tu yabs"},
       {"en": "great ideas", "es": "muy buenas ideas", "say": "greit ai-DII-as"},
+      {"en": "a big heart", "es": "un gran corazón", "say": "a big jart"},
       {"en": "a new job", "es": "un trabajo nuevo", "say": "a nu yab"}
     ]},
     {"id": "mday", "type": "choice", "ask_es": "¿Cuándo no hace clases esa persona?", "options": [

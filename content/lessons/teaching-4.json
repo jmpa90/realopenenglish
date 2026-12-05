@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Por qué me gusta enseñar",
-  "goal_es": "Vas a poder decir por qué te gusta enseñar, qué te gusta mucho y cómo eres con tus alumnos, y preguntarle a otra persona por qué enseña.",
+  "goal_es": "Vas a poder decir por qué te gusta enseñar, qué te gusta mucho y cómo eres con los alumnos, y preguntarle a otra persona por qué enseña.",
   "slots": [
     {"id": "why", "type": "choice", "ask_es": "¿Por qué te gusta enseñar?", "options": [
       {"en": "I like kids", "es": "me gustan los niños", "say": "ai laik kids"},
@@ -24,7 +24,7 @@
       {"en": "my job", "es": "mi trabajo", "say": "mai yab"},
       {"en": "my class", "es": "mi clase", "say": "mai klas"}
     ]},
-    {"id": "mood", "type": "choice", "ask_es": "¿Cómo eres con tus alumnos?", "options": [
+    {"id": "mood", "type": "choice", "ask_es": "¿Cómo eres con los alumnos?", "options": [
       {"en": "patient", "es": "paciente", "say": "PEI-shent"},
       {"en": "warm", "es": "[cariñoso/a]", "say": "uorm"},
       {"en": "strict", "es": "[estricto/a]", "say": "strikt"},
@@ -36,7 +36,7 @@
     {"id": "p1", "en": "I love teaching because {why}.", "es": "Me encanta enseñar porque {why}.", "say": "ai lav TII-ching bi-KOS {why}"},
     {"id": "p2", "en": "I really like {like}.", "es": "Me gusta mucho {like}.", "say": "ai RII-li laik {like}"},
     {"id": "p3", "en": "It's very important to me.", "es": "Es muy importante para mí.", "say": "its VE-ri im-POR-tant tu mi"},
-    {"id": "p4", "en": "I'm very {mood} with my students.", "es": "Soy muy {mood} con mis alumnos.", "say": "aim VE-ri {mood} uiz mai STU-dents"},
+    {"id": "p4", "en": "I'm very {mood} with students.", "es": "Soy muy {mood} con los alumnos.", "say": "aim VE-ri {mood} uiz STU-dents"},
     {"id": "p5", "en": "Why do you teach?", "es": "¿Por qué enseñas?", "say": "uai du iu tiich"}
   ],
   "words": [
@@ -45,7 +45,8 @@
     {"en": "I really like", "es": "me gusta mucho", "say": "ai RII-li laik", "note_es": "Really va antes de la acción: I really like."},
     {"en": "very", "es": "muy", "say": "VE-ri"},
     {"en": "to me", "es": "para mí", "say": "tu mi"},
-    {"en": "Why", "es": "por qué", "say": "uai"}
+    {"en": "Why", "es": "por qué", "say": "uai"},
+    {"en": "students", "es": "alumnos, estudiantes", "say": "STU-dents"}
   ],
   "tip": {
     "id": "really-very",

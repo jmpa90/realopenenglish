@@ -5,10 +5,10 @@
   "lesson": 2,
   "kind": "lesson",
   "level": "a0",
-  "title_es": "Mis clases y mis alumnos",
-  "goal_es": "Vas a poder decir cuándo tienes clases, cuándo no trabajas, cómo son tus alumnos y cómo es tu trabajo.",
+  "title_es": "Clases y trabajo",
+  "goal_es": "Vas a poder decir cuándo tienes clases, cuándo no trabajas, cómo son tus clases y qué no te gusta.",
   "slots": [
-    {"id": "when", "type": "choice", "ask_es": "¿Cuándo tienes clases?", "options": [
+    {"id": "when", "type": "choice", "ask_es": "¿Cuándo tienes clases, las que das o las que tomas?", "options": [
       {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
       {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
       {"en": "all day", "es": "todo el día", "say": "ol dei"},
@@ -17,75 +17,80 @@
       {"en": "on Saturdays", "es": "los sábados", "say": "on SA-ter-deis"}
     ]},
     {"id": "off", "type": "choice", "ask_es": "¿Cuándo no trabajas?", "options": [
-      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
-      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
-      {"en": "on Fridays", "es": "los viernes", "say": "on FRAI-deis"},
-      {"en": "at night", "es": "de noche", "say": "at nait"},
-      {"en": "in the summer", "es": "en el verano", "say": "in de SA-mer"},
-      {"en": "in February", "es": "en febrero", "say": "in FE-bru-e-ri"},
-      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+      {"en": "on weekends", "es": "no trabajo los fines de semana", "say": "on UIIK-ends"},
+      {"en": "on Sundays", "es": "no trabajo los domingos", "say": "on SAN-deis"},
+      {"en": "at night", "es": "no trabajo de noche", "say": "at nait"},
+      {"en": "in the summer", "es": "no trabajo en el verano", "say": "in de SA-mer"},
+      {"en": "in February", "es": "no trabajo en febrero", "say": "in FE-bru-e-ri"},
+      {"en": "every day", "es": "no trabajo todos los días", "say": "EV-ri dei"},
+      {"en": "right now", "es": "por ahora no trabajo", "say": "rait nau"},
+      {"en": "anymore", "es": "ya no trabajo", "say": "e-ni-MOR"}
     ]},
-    {"id": "trait", "type": "choice", "ask_es": "¿Cómo son tus alumnos?", "options": [
-      {"en": "great", "es": "muy buenos", "say": "greit"},
-      {"en": "nice", "es": "simpáticos", "say": "nais"},
-      {"en": "funny", "es": "divertidos", "say": "FA-ni"},
-      {"en": "smart", "es": "inteligentes", "say": "smart"},
-      {"en": "curious", "es": "curiosos", "say": "KIU-ri-as"},
-      {"en": "loud", "es": "ruidosos", "say": "laud"},
-      {"en": "quiet", "es": "tranquilos", "say": "KUAI-et"}
+    {"id": "ctrait", "type": "choice", "ask_es": "¿Cómo son tus clases, las que das o las que tomas?", "options": [
+      {"en": "fun", "es": "entretenidas", "say": "fan"},
+      {"en": "great", "es": "muy buenas", "say": "greit"},
+      {"en": "interesting", "es": "interesantes", "say": "IN-tres-ting"},
+      {"en": "easy", "es": "fáciles", "say": "II-si"},
+      {"en": "hard", "es": "difíciles", "say": "jard"},
+      {"en": "long", "es": "largas", "say": "long"},
+      {"en": "short", "es": "cortas", "say": "short"},
+      {"en": "online", "es": "por internet", "say": "ON-lain"}
     ]},
-    {"id": "extra", "type": "choice", "ask_es": "¿Qué te toca hacer a veces?", "options": [
-      {"en": "at home", "es": "en la casa", "say": "at joum"},
-      {"en": "at night", "es": "en la noche", "say": "at nait"},
-      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
-      {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
-      {"en": "late", "es": "hasta tarde", "say": "leit"}
+    {"id": "dislike", "type": "choice", "ask_es": "¿Qué no te gusta?", "options": [
+      {"en": "noise", "es": "el ruido", "say": "nois"},
+      {"en": "long meetings", "es": "las reuniones largas", "say": "long MII-tings"},
+      {"en": "Mondays", "es": "los lunes", "say": "MAN-deis"},
+      {"en": "tests", "es": "las pruebas", "say": "tests"},
+      {"en": "paperwork", "es": "el papeleo", "say": "PEI-per-uerk"},
+      {"en": "the cold", "es": "el frío", "say": "de kould"},
+      {"en": "getting up early", "es": "levantarme temprano", "say": "GUE-ting ap ER-li"},
+      {"en": "waiting", "es": "esperar", "say": "UEI-ting"}
     ]}
   ],
   "phrases": [
     {"id": "p1", "en": "I have classes {when}.", "es": "Tengo clases {when}.", "say": "ai jav KLA-sis {when}"},
-    {"id": "p2", "en": "I don't work {off}.", "es": "No trabajo {off}.", "say": "ai dount uerk {off}"},
-    {"id": "p3", "en": "My students are {trait}.", "es": "Mis alumnos son {trait}.", "say": "mai STU-dents ar {trait}"},
+    {"id": "p2", "en": "I don't work {off}.", "es": "{off}.", "say": "ai dount uerk {off}"},
+    {"id": "p3", "en": "My classes are {ctrait}.", "es": "Mis clases son {ctrait}.", "say": "mai KLA-sis ar {ctrait}"},
     {"id": "p4", "en": "It's an important job.", "es": "Es un trabajo importante.", "say": "its an im-POR-tant yab"},
-    {"id": "p5", "en": "I sometimes work {extra}.", "es": "A veces trabajo {extra}.", "say": "ai SAM-taims uerk {extra}"}
+    {"id": "p5", "en": "I don't like {dislike}.", "es": "No me gusta {dislike}.", "say": "ai dount laik {dislike}"}
   ],
   "words": [
     {"en": "I have", "es": "tengo", "say": "ai jav"},
     {"en": "classes", "es": "clases", "say": "KLA-sis", "note_es": "Una sola es a class."},
     {"en": "I don't", "es": "yo no", "say": "ai dount", "note_es": "Es la forma corta de I do not. Va antes de la acción."},
-    {"en": "My students are", "es": "mis alumnos son", "say": "mai STU-dents ar"},
+    {"en": "My", "es": "mi, mis", "say": "mai"},
+    {"en": "are", "es": "son, están", "say": "ar", "note_es": "Va con varias cosas o personas: My classes are long, «mis clases son largas»."},
     {"en": "It's an", "es": "es un, es una", "say": "its an", "note_es": "It's es la forma corta de It is. «A» pasa a «an» antes de un sonido de vocal."},
     {"en": "important", "es": "importante", "say": "im-POR-tant"},
-    {"en": "job", "es": "trabajo, empleo", "say": "yab", "note_es": "Job es el empleo que tienes. Work es trabajar."},
-    {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}
+    {"en": "job", "es": "trabajo, empleo", "say": "yab", "note_es": "Job es un empleo. Work es trabajar."}
   ],
   "tip": {
     "id": "plural-s",
     "title_es": "Para varios se agrega una s, y nada más",
-    "scene_es": "Cuentas cómo son tus alumnos.",
+    "scene_es": "Cuentas cómo son tus clases.",
     "phrases": ["p3", "p1"],
-    "focus": ["student<s>", "class<es>"],
-    "show": {"kind": "match", "chunks": [{"es": "Mis", "en": "My"}, {"es": "alumnos", "en": "students"}, {"es": "son", "en": "are"}, {"es": "{trait}", "en": "{trait}"}]},
+    "focus": ["class<es>"],
+    "show": {"kind": "match", "chunks": [{"es": "Mis", "en": "My"}, {"es": "clases", "en": "classes"}, {"es": "son", "en": "are"}, {"es": "{ctrait}", "en": "{ctrait}"}]},
     "text_es": "Para varias cosas se agrega «s» a la cosa. La palabra que dice cómo son no cambia.",
-    "why_es": "Para hablar de varios se agrega una s: class pasa a classes, student a students. Pero la palabra que dice cómo son no cambia. En español decimos «alumnos simpáticos», con s; en inglés es «My students are nice», sin s en nice."
+    "why_es": "Para hablar de varias cosas se agrega una s: class pasa a classes. Pero la palabra que dice cómo son no cambia. En español decimos «clases largas», con s; en inglés es «My classes are long», sin s en long."
   },
   "hunt": [
     {"en": "class", "es": "clase", "say": "klas"},
-    {"en": "students", "es": "alumnos, estudiantes", "say": "STU-dents"},
-    {"en": "important", "es": "importante", "say": "im-POR-tant"}
+    {"en": "important", "es": "importante", "say": "im-POR-tant"},
+    {"en": "job", "es": "trabajo, empleo", "say": "yab"}
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
     {"type": "fill_gap", "phrase": "p3", "gap": "are", "options": ["are", "have", "job"]},
     {"type": "order_words", "phrase": "p2"},
     {"type": "choose_phrase", "phrase": "p4"},
-    {"type": "fill_gap", "phrase": "p5", "gap": "sometimes", "options": ["sometimes", "classes", "job"]},
+    {"type": "fill_gap", "phrase": "p5", "gap": "like", "options": ["like", "are", "job"]},
     {"type": "order_words", "phrase": "p1"}
   ],
   "dialogue": [
     {"id": "q1", "en": "When do you have classes?", "es": "¿Cuándo tienes clases?", "say": "uen du iu jav KLA-sis", "answer": "p1", "keywords": ["have", "classes"]},
     {"id": "q2", "en": "Do you work every day?", "es": "¿Trabajas todos los días?", "say": "du iu uerk EV-ri dei", "answer": "p2", "keywords": ["don't", "work"]},
-    {"id": "q3", "en": "Are your students nice?", "es": "¿Tus alumnos son simpáticos?", "say": "ar ior STU-dents nais", "answer": "p3", "keywords": ["students"]}
+    {"id": "q3", "en": "How are your classes?", "es": "¿Cómo son tus clases?", "say": "jau ar ior KLA-sis", "answer": "p3", "keywords": ["classes"]}
   ],
   "review": [
     {"lesson": "teaching-1", "phrase": "p1"},

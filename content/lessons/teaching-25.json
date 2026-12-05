@@ -25,7 +25,7 @@
       {"en": "get dressed", "es": "me visto", "say": "guet drest"},
       {"en": "pray", "es": "rezo", "say": "prei"}
     ]},
-    {"id": "when", "type": "choice", "ask_es": "¿Cuándo tienes clases?", "options": [
+    {"id": "when", "type": "choice", "ask_es": "¿Cuándo tienes clases, las que das o las que tomas?", "options": [
       {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
       {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
       {"en": "all day", "es": "todo el día", "say": "ol dei"},

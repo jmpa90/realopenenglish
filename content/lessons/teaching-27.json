@@ -54,7 +54,8 @@
     {"en": "breakfast", "es": "desayuno", "say": "BREK-fast"},
     {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
     {"en": "meetings", "es": "reuniones", "say": "MII-tings"},
-    {"en": "night", "es": "noche", "say": "nait"}
+    {"en": "night", "es": "noche", "say": "nait"},
+    {"en": "Sometimes", "es": "a veces", "say": "SAM-taims"}
   ],
   "tip": {
     "id": "have-breakfast",
