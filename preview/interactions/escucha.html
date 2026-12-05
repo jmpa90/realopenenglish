@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#fffcf8">
+<title>Escucha y toca el dibujo · prototipo</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+  .lead-h { font-size: 1.6rem; margin: .2rem 0 .4rem; }
+  .hero { border-radius: 1.4rem; overflow: hidden; border: 2px solid var(--rule); margin: .6rem 0 .4rem; }
+  .picks { display: grid; gap: .65rem; margin: .7rem 0 .2rem; }
+  .pick { position: relative; display: block; width: 100%; padding: 0; border-radius: 1.3rem; overflow: hidden; border: 3px solid var(--rule);
+    box-shadow: 0 4px 0 var(--rule); margin-bottom: 4px; transition: opacity .25s, transform .1s, box-shadow .1s; touch-action: manipulation; }
+  .pick:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--rule); }
+  .pick .pic { aspect-ratio: 400 / 160; }
+  .pick.ok { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-line); transform: none; }
+  .pick.ok::after { content: ""; position: absolute; top: .55rem; right: .55rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 3px solid #fff;
+    background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 58% no-repeat; }
+  /* a picture that was not it steps back, quietly: no colour of its own, no sound */
+  .pick.no { opacity: .4; border-style: dashed; box-shadow: none; transform: none; }
+  .pick.gone { display: none; }
+  .said { margin: .9rem .2rem .2rem; }
+  .said .en { font-size: min(2rem, 8.6vw); }
+  .said .es { font-size: 1.1rem; margin-top: .3rem; }
+  .ends { display: grid; gap: .6rem; margin: .8rem 0 0; }
+  .end { background: var(--sheet); border: 2px solid var(--rule); border-radius: 1.3rem; overflow: hidden; }
+  .end .row { flex-wrap: nowrap; align-items: center; padding: .65rem .75rem .75rem; }
+  .end .row > div { flex: 1; min-width: 0; }
+  .end .en { font-size: 1.3rem; }
+  .end .es { font-size: 1rem; }
+  .moment { display: flex; gap: .7rem; align-items: center; }
+  .moment .face { width: 4.2rem; height: 4.2rem; border-radius: 50%; flex: none; }
+</style></head>
+<body>
+<div class="app">
+  <header class="top"><a class="x" href="./" aria-label="Salir del prototipo"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a><div class="dots" id="dots" aria-hidden="true"></div></header>
+  <main class="main" id="main"><p class="soft">Cargando…</p></main>
+</div>
+<p id="live" class="vh" role="status" aria-live="polite"></p>
+<script src="../../js/audiokey.js"></script>
+<script src="kit.js"></script>
+<script src="art.js"></script>
+<script>
+'use strict';
+/* «Escucha y toca el dibujo»: hear a phrase of your own classes and tap its picture among three. Nothing to read
+   until it is found; a picture that is not it only steps back, and the phrase plays again, slowly. */
+const ROUNDS = [
+  { lesson: 'soccer-2', en: 'I [always] go to the stadium.', es: 'Siempre voy al estadio.', ok: 'stadium', pics: ['nightTv', 'stadium', 'playBall'] },
+  { lesson: 'soccer-1', en: 'I watch [with my friends].', es: 'Los veo con mis amigos.', ok: 'friendsTv', pics: ['familyTv', 'aloneTv', 'friendsTv'] },
+  { lesson: 'family-1', en: 'I have [a big family].', es: 'Tengo una familia grande.', ok: 'bigFamily', pics: ['bigFamily', 'smallFamily', 'liveAlone'] },
+  { lesson: 'family-2', en: 'I eat with my family [on Sundays].', es: 'Como con mi familia los domingos.', ok: 'familyTable', pics: ['loudFamily', 'familyTable', 'familyTv'] },
+];
+const TINT = { stadium: 't-sky', nightTv: 't-sun', playBall: 't-rose', friendsTv: 't-green', familyTv: 't-soft', aloneTv: 't-sky', bigFamily: 't-sun',
+  smallFamily: 't-rose', liveAlone: 't-green', familyTable: 't-sun', loudFamily: 't-sky' };
+// What each picture shows, for a screen reader (said in place of the picture).
+const LABEL = { stadium: 'Un estadio de fútbol lleno de gente', nightTv: 'Un hombre ve el partido en la tele, de noche', playBall: 'Un hombre juega a la pelota en una cancha',
+  friendsTv: 'Dos amigos ven el partido en el sofá', familyTv: 'Una familia ve el partido en el sofá', aloneTv: 'Un hombre ve el partido solo',
+  bigFamily: 'Una familia grande, de cinco personas', smallFamily: 'Una pareja: una familia pequeña', liveAlone: 'Un hombre solo, frente a su casa',
+  familyTable: 'Una familia almuerza junta en la mesa', loudFamily: 'Una familia que se ríe muy fuerte' };
+const main = K.$('#main'), dots = K.$('#dots');
+const st = { i: -1, missed: 0, done: false };
+const line = r => ({ en: r.en, voice: 'a' });
+
+function setDots(n) { dots.innerHTML = ROUNDS.map((_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join(''); }
+function intro() {
+  setDots(0);
+  main.innerHTML = `<p class="step">Prototipo 1 · Escucha y toca el dibujo</p>
+    <h1 class="lead-h" id="h">Escucha una frase y toca su dibujo</h1>
+    <div class="hero t-green">${ART.picture('friendsTv')}</div>
+    <p>No hay que leer nada: solo escuchar. Son frases de tus clases de fútbol y de familia.</p>
+    <p class="soft small">Si no la entiendes, escúchala otra vez. Nadie te pone nota.</p>
+    <div class="bar"><button class="btn btn-main full" id="go" disabled>Cargando el audio…</button><p class="note">Sube el volumen del teléfono.</p></div>`;
+  Promise.all([K.lessons(ROUNDS.map(r => r.lesson)), ART.ready]).then(() => {
+    const go = K.$('#go');
+    go.disabled = false; go.textContent = 'Empezar';
+    go.onclick = () => { K.unlock(); round(0); };
+    K.preload(ROUNDS.map(line), ['slow', 'normal']);
+  });
+}
+function round(i) {
+  st.i = i; st.missed = 0;
+  const r = ROUNDS[i];
+  setDots(i);
+  main.innerHTML = `<h1 class="vh" id="h">Dibujo ${i + 1} de ${ROUNDS.length}: escucha la frase y toca su dibujo</h1>
+    <div class="speeds"><button class="btn btn-sound" id="slow">${K.icon('snail', 'Lento')}</button><button class="btn btn-sound" id="normal">${K.icon('volume-2', 'Normal')}</button></div>
+    <div class="picks" id="picks">${r.pics.map(p => `<button class="pick ${TINT[p]}" data-p="${p}" aria-label="${K.esc(LABEL[p])}">${ART.picture(p)}</button>`).join('')}</div>
+    <div class="said" id="said" hidden></div>
+    <div class="bar" id="bar"><p class="lead">Toca el dibujo de lo que escuchas.</p></div>`;
+  K.arm(main.querySelector(`.pick[data-p="${r.ok}"]`), 'ok');
+  K.focusHead(K.$('#h'));
+  K.$('#slow').onclick = () => K.say(line(r), { speed: 'slow', btn: K.$('#slow'), box: () => K.$('#said') });
+  K.$('#normal').onclick = () => K.say(line(r), { speed: 'normal', btn: K.$('#normal'), box: () => K.$('#said') });
+  K.$('#picks').onclick = e => { const b = e.target.closest('.pick'); if (b && !b.classList.contains('no') && !st.done) choose(b); };
+  // It plays by itself, slowly, as soon as the round is on the screen (the tap that opened it allows the sound).
+  K.say(line(r), { speed: 'slow', btn: K.$('#slow') });
+}
+function choose(b) {
+  const r = ROUNDS[st.i];
+  if (b.dataset.p !== r.ok) {
+    st.missed++;
+    b.classList.add('no'); b.setAttribute('aria-disabled', 'true');
+    K.$('#bar').innerHTML = `<p class="lead">Escúchala otra vez.</p>`;
+    K.live('Ese no. Escúchala otra vez.');
+    K.later(() => K.say(line(r), { speed: 'slow', btn: K.$('#slow') }), 350);
+    return;
+  }
+  st.done = true;
+  b.classList.add('ok'); b.setAttribute('aria-disabled', 'true');
+  main.querySelectorAll('.pick').forEach(x => { if (x !== b) x.classList.add('no'); });
+  const played = K.cue('said');
+  const last = st.i === ROUNDS.length - 1;
+  K.later(() => {
+    main.querySelectorAll('.pick.no').forEach(x => x.classList.add('gone'));
+    const said = K.$('#said');
+    said.hidden = false;
+    said.innerHTML = `<p class="en" lang="en">${K.words(r.en)}</p><p class="es">${K.esc(r.es)}</p>`;
+    K.$('#bar').innerHTML = `<p class="fb ok" id="fb">${K.icon('check')} Eso es. Así suena a velocidad normal.</p>
+      <button class="btn btn-main full" id="next">${last ? 'Terminar' : 'Seguir'} ${K.icon('arrow-right')}</button>`;
+    K.arm(K.$('#next'), last ? 'done' : 'step');
+    K.$('#next').onclick = () => { K.stop(); st.done = false; K.later(() => (last ? end() : round(st.i + 1))); };
+    K.live(`Eso es. ${r.es}`);
+    K.say(line(r), { speed: 'normal', btn: K.$('#normal'), box: () => K.$('#said') });
+  }, played ? 520 : 200);
+}
+function end() {
+  setDots(ROUNDS.length);
+  main.innerHTML = `<div class="moment">${ART.face('abuela')}<h1 class="lead-h" id="h">Entendiste cuatro frases en inglés sin leerlas</h1></div>
+    <p class="soft">Las escuchaste y supiste qué decían. Tócalas para oírlas de nuevo.</p>
+    <div class="ends">${ROUNDS.map((r, k) => `<div class="end"><div class="${TINT[r.ok]}">${ART.picture(r.ok, LABEL[r.ok])}</div>
+      <div class="row"><div id="e${k}"><p class="en" lang="en">${K.words(r.en)}</p><p class="es">${K.esc(r.es)}</p></div>
+      <button class="play" data-k="${k}" aria-label="Escuchar: ${K.esc(r.en.replace(/[[\]]/g, ''))}">${K.icon('volume-2')}</button></div></div>`).join('')}</div>
+    <div class="bar"><div class="stack"><button class="btn btn-sound full" id="all">${K.icon('volume-2', 'Escuchar las cuatro')}</button>
+      <button class="btn btn-ghost full" id="again">${K.icon('repeat', 'Otra vez')}</button></div></div>`;
+  K.focusHead(K.$('#h'));
+  K.cue('done');
+  main.querySelectorAll('.play').forEach(b => { b.onclick = () => { const k = +b.dataset.k; K.say(line(ROUNDS[k]), { btn: b, box: K.$('#e' + k) }); }; });
+  K.$('#all').onclick = async () => {
+    const btn = K.$('#all'), n = ++allRun;
+    for (let k = 0; k < ROUNDS.length && n === allRun; k++) {
+      K.$('#e' + k).closest('.end').scrollIntoView({ block: 'nearest', behavior: K.motion.matches ? 'auto' : 'smooth' });
+      if (!(await K.say(line(ROUNDS[k]), { btn, box: K.$('#e' + k) }))) break;
+      await new Promise(ok => setTimeout(ok, 600));
+    }
+  };
+  K.$('#again').onclick = () => { allRun++; K.stop(); round(0); };
+}
+let allRun = 0;
+intro();
+</script>
+</body></html>

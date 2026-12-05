@@ -212,9 +212,12 @@ jobs:
           }
           put html "text/html; charset=utf-8"; put css "text/css; charset=utf-8"; put svg "image/svg+xml"
           put woff2 "font/woff2"; put md "text/plain; charset=utf-8"; put txt "text/plain; charset=utf-8"
-          aws s3api put-object --bucket "$SITE_BUCKET" --key "preview/design/" --body preview/design/index.html \
-            --content-type "text/html; charset=utf-8" --cache-control "no-cache" --query ETag --output text \
-            || echo "the preview is still at /preview/design/index.html"
+          put js "text/javascript; charset=utf-8"   # the interaction prototypes' shared scripts (preview/interactions/)
+          for dir in design interactions; do
+            aws s3api put-object --bucket "$SITE_BUCKET" --key "preview/$dir/" --body "preview/$dir/index.html" \
+              --content-type "text/html; charset=utf-8" --cache-control "no-cache" --query ETag --output text \
+              || echo "the preview is still at /preview/$dir/index.html"
+          done
           aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths '/*' --query Invalidation.Id --output text
       # The invalidation takes a moment and the role cannot wait for it, so each address is retried for two minutes.
       - name: Smoke check
@@ -258,6 +261,8 @@ jobs:
           check /assets/email/cafe.png 'PNG' || fail=1
           check /preview/design/r/30-avatar.html 'noindex' || fail=1
           check /preview/sounds/index.html 'noindex' || fail=1
+          check /preview/interactions/ 'noindex' || fail=1
+          check /preview/interactions/kit.js 'hapticsOn' || fail=1
           check /js/app/sounds.js 'sfxPlay' || fail=1
           check /temas/futbol/ '"@type":"Course"' || fail=1
           check /blog/ '"@type":"Blog"' || fail=1

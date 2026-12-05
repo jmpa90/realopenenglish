@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#fffcf8">
+<title>Arma la conversación · prototipo</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+  .lead-h { font-size: 1.6rem; margin: .2rem 0 .5rem; }
+  .who-top { display: flex; align-items: center; gap: .6rem; flex: 1; min-width: 0; }
+  .who-top .face { width: 2.9rem; height: 2.9rem; border-radius: 50%; flex: none; }
+  .who-top b { display: block; font-family: var(--read); font-size: 1.25rem; line-height: 1.1; }
+  .who-top small { color: var(--ink-2); font-size: 1rem; }
+  .chats { display: grid; gap: .8rem; margin: .6rem 0 0; }
+  .pickc { display: flex; gap: .8rem; align-items: center; width: 100%; text-align: left; padding: .8rem .9rem; border-radius: 1.3rem; background: var(--sheet);
+    border: 2px solid var(--edge); box-shadow: 0 3px 0 var(--edge); margin-bottom: 3px; touch-action: manipulation; }
+  .pickc:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+  .pickc .face { width: 4rem; height: 4rem; border-radius: 50%; flex: none; }
+  .pickc b { font-family: var(--read); font-size: 1.3rem; display: block; line-height: 1.15; }
+  .pickc small { color: var(--ink-2); font-size: 1rem; }
+  .pickc[disabled] { opacity: .6; }
+  /* the conversation: the other person on the left, you on the right, as in a chat */
+  .chat { display: flex; flex-direction: column; gap: .7rem; padding: .3rem 0 1rem; }
+  .day { align-self: center; font-size: .9rem; font-weight: 600; color: var(--ink-2); background: var(--sheet); border: 2px solid var(--rule); border-radius: 1rem; padding: .1rem .8rem; }
+  .msg { display: flex; gap: .5rem; align-items: flex-end; max-width: 94%; }
+  .msg.f { align-self: flex-start; } .msg.me { align-self: flex-end; }
+  .msg > .face { width: 2.4rem; height: 2.4rem; border-radius: 50%; flex: none; }
+  .msg .bub { display: grid; grid-template-columns: 1fr auto; gap: .05rem .55rem; align-items: center; background: #fff; border: 2px solid var(--rule);
+    border-radius: 1.2rem 1.2rem 1.2rem .35rem; padding: .5rem .55rem .55rem .85rem; }
+  .msg.me .bub { background: var(--soft); border-color: var(--soft-2); border-radius: 1.2rem 1.2rem .35rem 1.2rem; }
+  .msg .bub .en { grid-column: 1; font-size: 1.35rem; }
+  .msg .bub .es { grid-column: 1; }
+  .msg .bub .play { grid-column: 2; grid-row: 1 / span 2; width: 2.9rem; height: 2.9rem; }
+  .msg.now .bub { box-shadow: 0 0 0 3px var(--sun); }
+  .msg .photo { width: min(15rem, 66vw); border-radius: 1rem; overflow: hidden; border: 2px solid var(--rule); }
+  .typing .bub { display: flex; gap: .3rem; padding: .85rem 1rem; }
+  .typing .bub i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--edge); animation: dot 1s ease-in-out infinite; }
+  .typing .bub i:nth-child(2) { animation-delay: .15s; } .typing .bub i:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 50% { transform: translateY(-.3rem); opacity: .5; } }
+  .opts { display: grid; gap: .6rem; }
+  .opt { position: relative; display: block; width: 100%; text-align: left; padding: .6rem 1rem .7rem; min-height: 4rem; border-radius: 1.2rem; background: var(--sheet);
+    border: 2px solid var(--edge); box-shadow: 0 3px 0 var(--edge); margin-bottom: 3px; touch-action: manipulation; }
+  .opt:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+  .opt .en { display: block; font-size: 1.3rem; }
+  .opt .es { display: block; }
+  .opt.no { opacity: .45; border-style: dashed; box-shadow: none; transform: none; }
+  .done-line .ic { color: var(--green); stroke-width: 3; }
+</style></head>
+<body>
+<div class="app">
+  <header class="top"><a class="x" href="./" aria-label="Salir del prototipo"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a><div class="who-top" id="who"></div></header>
+  <main class="main" id="main"><p class="soft">Cargando…</p></main>
+</div>
+<p id="live" class="vh" role="status" aria-live="polite"></p>
+<script src="../../js/audiokey.js"></script>
+<script src="kit.js"></script>
+<script src="art.js"></script>
+<script>
+'use strict';
+/* «Arma la conversación»: a friend writes, with a voice note; the learner answers by tapping the right one of two of
+   their own phrases, which then plays. The conversation grows line by line, and at the end it plays whole, two
+   voices: the friend is the lessons' second voice (am_michael, lines of later classes of the topic), "Tú" the lesson
+   voice (af_heart). The wrong option only steps back; nothing sounds for it. */
+const CHATS = {
+  futbol: { friend: 'pablo', name: 'Pablo', sub: 'tu amigo', about: 'Te escribe del partido de ayer.', photo: 'score', photoLabel: 'Foto de la tele: el partido terminó 1 a 2',
+    lessons: ['soccer-1', 'soccer-2', 'soccer-43', 'soccer-47', 'family-1', 'family-2'],
+    turns: [
+      { f: { en: 'I think it was very good.', es: 'Creo que estuvo muy bueno.' },
+        ask: [{ en: "I don't like to lose.", es: 'No me gusta perder.', ok: true }, { en: 'My family is [loud].', es: 'Mi familia es ruidosa.' }] },
+      { f: { en: 'Maybe we can win next week.', es: 'Quizás ganemos la próxima semana.' },
+        ask: [{ en: 'I have [a small family].', es: 'Tengo una familia pequeña.' }, { en: 'I never miss [the big games].', es: 'Nunca me pierdo los partidos importantes.', ok: true }] },
+      { f: { en: 'Great. See you on Sunday.', es: 'Bien. Nos vemos el domingo.' } }] },
+  familia: { friend: 'hijo', name: 'Jorge', sub: 'tu vecino', about: 'Te cuenta de su domingo.', photo: 'lunch', photoLabel: 'Foto de Jorge: su familia almorzando',
+    lessons: ['family-1', 'family-2', 'family-40', 'cars-43', 'soccer-1', 'soccer-2'],
+    turns: [
+      { f: { en: 'I saw my family. We had lunch.', es: 'Vi a mi familia. Almorzamos.' },
+        ask: [{ en: 'I eat with my family [on Sundays].', es: 'Como con mi familia los domingos.', ok: true }, { en: "I don't like to lose.", es: 'No me gusta perder.' }] },
+      { f: { en: 'It was great. I loved it.', es: 'Estuvo genial. Me encantó.' },
+        ask: [{ en: 'My favorite team is [Colo-Colo].', es: 'Mi equipo favorito es Colo-Colo.' }, { en: 'I love my family.', es: 'Quiero mucho a mi familia.', ok: true }] },
+      { f: { en: "I think it's beautiful.", es: 'Creo que es hermoso.' } }] },
+};
+const main = K.$('#main'), who = K.$('#who');
+const st = { c: null, run: 0 };
+const pause = ms => new Promise(ok => setTimeout(ok, ms));
+// The newest line is scrolled up to just above the bar, whatever the bar holds at the moment.
+const scrollTo = el => {
+  const bar = K.$('#bar');
+  document.documentElement.style.scrollPaddingBottom = (bar ? bar.offsetHeight + 12 : 0) + 'px';
+  if (el) el.scrollIntoView({ block: 'end', behavior: K.motion.matches ? 'auto' : 'smooth' });
+};
+const setBar = html => { K.$('#bar').innerHTML = html; const chat = K.$('#chat'); scrollTo(chat && chat.lastElementChild); };
+
+function intro() {
+  st.c = null; who.innerHTML = '';
+  main.innerHTML = `<p class="step">Prototipo 3 · Arma la conversación</p>
+    <h1 class="lead-h" id="h">Contesta con tus frases</h1>
+    <p>Alguien te escribe con un audio. Tú eliges cuál de tus frases le respondes, y la conversación se va armando.</p>
+    <div class="chats">${Object.entries(CHATS).map(([id, c]) => `<button class="pickc" data-c="${id}" disabled>${ART.face(c.friend)}
+      <span><b>${K.esc(c.name)}, ${K.esc(c.sub)}</b><small>${K.esc(c.about)}</small></span></button>`).join('')}</div>`;
+  Promise.all([K.lessons([...new Set(Object.values(CHATS).flatMap(c => c.lessons))]), ART.ready]).then(() => {
+    main.querySelectorAll('.pickc').forEach(b => { b.disabled = false; b.onclick = () => begin(b.dataset.c); });
+  });
+}
+function begin(id) {
+  K.unlock();
+  const c = st.c = CHATS[id], n = ++st.run;
+  K.preload(c.turns.flatMap(t => [{ en: t.f.en, voice: 'b' }].concat((t.ask || []).filter(o => o.ok).map(o => ({ en: o.en, voice: 'a' })))));
+  who.innerHTML = `${ART.face(c.friend)}<span><b>${K.esc(c.name)}</b><small>${K.esc(c.sub)}</small></span>`;
+  main.innerHTML = `<h1 class="vh" id="h">Conversación con ${K.esc(c.name)}</h1><div class="chat" id="chat" aria-live="off"><p class="day">Hoy</p></div>
+    <div class="bar" id="bar"><p class="lead">${K.esc(c.name)} te está escribiendo…</p></div>`;
+  K.focusHead(K.$('#h'));
+  add(`<div class="msg f rise">${ART.face(c.friend)}<div class="photo t-sun">${ART.photo(c.photo, c.photoLabel)}</div></div>`);
+  friend(0, n);
+}
+function add(html) {
+  const chat = K.$('#chat');
+  chat.insertAdjacentHTML('beforeend', html);
+  const m = chat.lastElementChild;
+  scrollTo(m);
+  return m;
+}
+function line(l, mine) {
+  return add(`<div class="msg ${mine ? 'me' : 'f'} rise">${mine ? '' : ART.face(st.c.friend)}<div class="bub">
+    <span class="vh">${mine ? 'Tú' : K.esc(st.c.name)}:</span><p class="en" lang="en">${K.words(l.en)}</p><p class="es">${K.esc(l.es)}</p>
+    <button class="play" aria-label="Escuchar otra vez: ${K.esc(l.en.replace(/[[\]]/g, ''))}">${K.icon('volume-2')}</button></div></div>`);
+}
+async function say(m, l, voice, n) {
+  m.classList.add('now');
+  const ok = await K.say({ en: l.en, voice }, { box: m.querySelector('.en'), btn: m.querySelector('.play') });
+  m.classList.remove('now');
+  return ok && n === st.run;
+}
+// The friend's turn: a moment of "writing…", then the line, which plays; then the two answers, or the end.
+async function friend(t, n) {
+  const c = st.c, turn = c.turns[t];
+  const dots = add(`<div class="msg f typing" aria-hidden="true">${ART.face(c.friend)}<div class="bub"><i></i><i></i><i></i></div></div>`);
+  await pause(t ? 900 : 700);
+  if (n !== st.run) return;
+  dots.remove();
+  const m = line(turn.f, false);
+  m.dataset.voice = 'b';
+  K.live(`${c.name}: ${turn.f.es}`);
+  if (!(await say(m, turn.f, 'b', n))) { if (n === st.run) (turn.ask ? options(t, n) : end(n)); return; }
+  await pause(250);
+  if (n !== st.run) return;
+  if (turn.ask) options(t, n); else end(n);
+}
+function options(t, n) {
+  const turn = st.c.turns[t], last = !st.c.turns[t + 1].ask;
+  setBar(`<p class="lead" id="ask">¿Qué le contestas?</p><div class="opts" role="group" aria-labelledby="ask">${turn.ask.map((o, k) => `<button class="opt" data-k="${k}">
+    <span class="en" lang="en">${K.words(o.en)}</span><span class="es">${K.esc(o.es)}</span></button>`).join('')}</div>`);
+  const ok = K.$('#bar .opt[data-k="' + turn.ask.findIndex(o => o.ok) + '"]');
+  K.arm(ok, last ? 'done' : 'ok');
+  K.$('#bar .opts').onclick = e => {
+    const b = e.target.closest('.opt');
+    if (!b || b.classList.contains('no') || n !== st.run) return;
+    const o = turn.ask[+b.dataset.k];
+    if (!o.ok) {
+      b.classList.add('no'); b.setAttribute('aria-disabled', 'true');
+      K.$('#ask').textContent = `Esa no le responde a ${st.c.name}. Prueba la otra.`;
+      K.live(`Esa no le responde a ${st.c.name}. Prueba la otra.`);
+      return;
+    }
+    b.setAttribute('aria-disabled', 'true');
+    K.later(async () => {
+      setBar(`<p class="lead">Así se lo dices:</p>`);
+      const m = line(o, true);
+      m.dataset.voice = 'a';
+      if (!(await say(m, o, 'a', n))) { if (n !== st.run) return; }
+      setBar(`<p class="lead">${K.esc(st.c.name)} te está escribiendo…</p>`);
+      await pause(300);
+      if (n === st.run) friend(t + 1, n);
+    });
+  };
+}
+function end(n) {
+  if (n !== st.run) return;
+  K.cue('done');
+  setBar(`<p class="lead done-line">${K.icon('check')} Armaste una conversación en inglés.</p>
+    <div class="stack"><button class="btn btn-sound full" id="all">${K.icon('volume-2', 'Escuchar la conversación')}</button>
+    <button class="btn btn-ghost full" id="other">${K.icon('repeat', 'Otra conversación')}</button></div>`);
+  K.live('Armaste una conversación en inglés.');
+  K.$('#all').onclick = async () => {
+    const run = ++st.run, btn = K.$('#all');
+    btn.classList.add('playing');
+    for (const m of K.$('#chat').querySelectorAll('.msg[data-voice]')) {
+      scrollTo(m);
+      if (!(await say(m, { en: m.querySelector('.en').textContent }, m.dataset.voice, run))) break;
+      await pause(450);
+    }
+    btn.classList.remove('playing');
+  };
+  K.$('#other').onclick = () => { st.run++; K.stop(); document.documentElement.style.scrollPaddingBottom = ''; intro(); };
+}
+// A line that is tapped plays again, in its own voice (the conversation goes on where it was).
+document.addEventListener('click', e => {
+  const b = e.target.closest('.msg .play');
+  if (!b) return;
+  const m = b.closest('.msg');
+  m.classList.add('now');
+  K.say({ en: m.querySelector('.en').textContent, voice: m.dataset.voice }, { box: m.querySelector('.en'), btn: b }).then(() => m.classList.remove('now'));
+});
+intro();
+</script>
+</body></html>

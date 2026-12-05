@@ -1,0 +1,99 @@
+/* The interaction prototypes (preview/interactions/): design D of the live page (docs/design-applied.md), phone first.
+   Blue is the one main action, yellow everything that makes sound, green a right answer; nothing is ever red. */
+@font-face { font-family: "Bricolage Grotesque"; src: url("../../assets/fonts/bricolage-grotesque-wght.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
+@font-face { font-family: "Lexend"; src: url("../../assets/fonts/lexend-wght.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+:root {
+  --page: #fffcf8; --sheet: #fff; --ink: #1f2d5c; --ink-2: #555a63; --primary: #3e63dd; --primary-2: #2f4cb3; --soft: #eef3ff; --soft-2: #d2deff;
+  --sun: #ffc53d; --sun-2: #e2a336; --sun-soft: #fff3c4; --green: #18794e; --tint-green: #e9f6e9; --green-line: #94ce9a;
+  --rose: #ffe9e2; --sky: #e1f6fd; --coral: #c2290c; --rule: #e6e0d8; --edge: #80838d; --blue: #3a5bc7;
+  --read: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ui: "Lexend", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gutter: min(1rem, 4vw);
+}
+@media (prefers-contrast: more) { :root { --page: #fff; --ink: #000; --ink-2: #1f2433; --primary: #1c3bb0; --edge: #000; --rule: #000; --green: #0b4d34; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { margin: 0; }
+body { font-family: var(--ui); font-size: 1.125rem; line-height: 1.5; background: var(--page); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-wrap: anywhere; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; letter-spacing: inherit; -webkit-tap-highlight-color: transparent; }
+h1, h2 { font-family: var(--read); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: .4rem 0; }
+a { color: var(--primary-2); }
+.soft { color: var(--ink-2); }
+.small { font-size: 1rem; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+.ic { width: 1.35em; height: 1.35em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.3em; }
+
+/* A screen: the step at the top, its way on in a bar that stays at the bottom (as in a class). */
+.app { max-width: 30rem; margin: 0 auto; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+  padding: .5rem max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left)); }
+.top { display: flex; align-items: center; gap: .6rem; min-height: 3rem; margin-bottom: .5rem; }
+.top .x { width: 3rem; height: 3rem; display: grid; place-items: center; border-radius: 1rem; color: var(--ink-2); flex: none; text-decoration: none; }
+.top .x .ic { width: 1.6rem; height: 1.6rem; }
+.dots { flex: 1; display: flex; gap: .35rem; }
+.dots i { flex: 1; height: .7rem; border-radius: 1rem; background: var(--rule); }
+.dots i.on { background: var(--primary); }
+.main { flex: 1; display: flex; flex-direction: column; }
+.bar { position: sticky; bottom: 0; z-index: 4; margin-top: auto; padding: .7rem 0 max(.7rem, env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, rgba(255, 252, 248, 0), var(--page) .7rem); }
+.bar .lead { margin: 0 0 .55rem; font-weight: 600; text-align: center; line-height: 1.35; }
+.step { font-size: 1rem; font-weight: 600; color: var(--coral); margin: 0 0 .2rem; }
+
+/* Buttons: an edge that presses. Blue: the main action. Yellow: sound. White: the rest. */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.25rem; padding: .55rem 1.2rem;
+  border-radius: 1.1rem; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; border: 2px solid transparent;
+  transition: transform .1s, box-shadow .1s; touch-action: manipulation; }
+.btn.full { width: 100%; min-height: 3.6rem; font-size: 1.2rem; }
+.btn-main { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 5px 0 var(--primary-2); margin-bottom: 5px; }
+.btn-main:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--primary-2); }
+.btn-sound { background: var(--sun); border-color: var(--sun); color: var(--ink); box-shadow: 0 5px 0 var(--sun-2); margin-bottom: 5px; }
+.btn-sound:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--sun-2); }
+.btn-ghost { background: var(--sheet); border-color: var(--edge); color: var(--ink); box-shadow: 0 3px 0 var(--edge); margin-bottom: 3px; }
+.btn-ghost:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.btn.playing { outline: 3px solid var(--primary); outline-offset: 2px; }
+.speeds { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.speeds .btn { min-height: 3.4rem; font-size: 1.15rem; padding-inline: .5rem; }
+.play { position: relative; display: inline-grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 1.1rem; background: var(--sun); color: var(--ink);
+  box-shadow: 0 3px 0 var(--sun-2); margin-bottom: 3px; flex: none; touch-action: manipulation; }
+.play:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--sun-2); }
+.play .ic { width: 50%; height: 50%; }
+.play.playing { outline: 3px solid var(--primary); outline-offset: 2px; }
+.row { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; }
+.stack { display: grid; gap: .7rem; }
+@media (hover: hover) { .btn-main:hover { background: #3358d4; } .btn-ghost:hover { background: var(--soft); } .btn-sound:hover, .play:hover { background: #ffba18; } }
+
+.card { background: var(--sheet); border: 2px solid var(--rule); border-radius: 1.6rem; padding: 1.1rem; }
+.en { font-family: var(--read); font-weight: 700; letter-spacing: -.015em; line-height: 1.2; }
+.es { color: var(--ink-2); font-size: 1rem; line-height: 1.35; }
+/* The learner's own answer inside a phrase (a slot of the class), marked like a highlighter, never by colour alone. */
+.slot { background: linear-gradient(transparent 62%, var(--sun-soft) 62%); box-shadow: inset 0 -.14em 0 var(--sun); border-radius: .15em; }
+/* The word being said (the same karaoke as a class). */
+.kw { border-radius: .25em; transition: background-color .12s, box-shadow .12s; }
+.kw.on { background: var(--sun); box-shadow: 0 0 0 .12em var(--sun); color: var(--ink); }
+
+/* A picture: an illustration on a tinted plate. */
+.pic { display: block; width: 100%; height: auto; }
+.t-sky { background: var(--sky); } .t-sun { background: var(--sun-soft); } .t-rose { background: var(--rose); } .t-green { background: var(--tint-green); } .t-soft { background: var(--soft); }
+
+/* What a tap did, said in the bar (never red, never a buzzer). */
+.fb { margin: 0 0 .6rem; padding: .6rem .85rem; border-radius: 1rem; border: 2px solid var(--blue); background: var(--soft); font-weight: 500; }
+.fb.ok { border-color: var(--green); background: var(--tint-green); }
+
+/* iOS: the hidden switch that turns a tap into the system's own haptic (kit.js, arm). */
+.hx { position: absolute; inset: 0; z-index: 2; border-radius: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.hx input { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; visibility: hidden; }
+
+.note { font-size: 1rem; color: var(--ink-2); text-align: center; margin: .3rem 0 0; }
+.audio-note { position: fixed; z-index: 30; left: 50%; top: .6rem; transform: translateX(-50%); width: min(30rem, calc(100vw - 1.2rem)); padding: .7rem 1rem;
+  border-radius: 1rem; background: var(--ink); color: #fff; font-weight: 500; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
+.audio-note[hidden] { display: none; }
+
+/* Things that arrive fade in and rise a little; with "reduce motion" they simply appear. */
+@keyframes rise { from { opacity: 0; transform: translateY(.6rem); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .35s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .kw.on { background: none; box-shadow: none; color: inherit; text-decoration: underline; text-decoration-thickness: .14em; text-underline-offset: .2em; }
+}
