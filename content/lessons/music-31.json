@@ -1,0 +1,76 @@
+{
+  "format": 2,
+  "id": "music-31",
+  "topic": "music",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una llamada con música de fondo",
+  "goal_es": "Vas a poder preguntar si se escucha la música, decir dónde estás y qué estás viendo, y avisar que no puedes hablar ahora.",
+  "slots": [
+    {"id": "nowat", "type": "choice", "ask_es": "Imagina que te llaman. ¿Dónde estás?", "options": [
+      {"en": "at home", "es": "en la casa", "say": "at joum"},
+      {"en": "at a party", "es": "en una fiesta", "say": "at a PAR-ti"},
+      {"en": "at a concert", "es": "en un concierto", "say": "at a KAN-sert"},
+      {"en": "at a wedding", "es": "en un matrimonio", "say": "at a UE-ding"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "in the car", "es": "en el auto", "say": "in de kar"},
+      {"en": "at church", "es": "en misa", "say": "at cherch"}
+    ]},
+    {"id": "watching", "type": "choice", "ask_es": "¿Qué estás viendo?", "options": [
+      {"en": "a concert", "es": "un concierto", "say": "a KAN-sert"},
+      {"en": "music videos", "es": "videos musicales", "say": "MIU-sik VI-di-ous"},
+      {"en": "a music show", "es": "un programa de música", "say": "a MIU-sik shou"},
+      {"en": "the festival", "es": "el festival", "say": "de FES-ti-val"},
+      {"en": "a dance show", "es": "un programa de baile", "say": "a dans shou"},
+      {"en": "a movie", "es": "una película", "say": "a MU-vi"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Can you hear the music?", "es": "¿Escuchas la música?", "say": "kan iu jir de MIU-sik",
+     "reply": {"en": "Yes, it's very loud.", "es": "Sí, está muy fuerte.", "say": "ies its VE-ri laud"}},
+    {"id": "p2", "en": "I'm {nowat} right now.", "es": "Ahora mismo estoy {nowat}.", "say": "aim {nowat} rait nau"},
+    {"id": "p3", "en": "I'm watching {watching}.", "es": "Estoy viendo {watching}.", "say": "aim UA-ching {watching}"},
+    {"id": "p4", "en": "Sorry, I can't talk now.", "es": "Perdón, ahora no puedo hablar.", "say": "SA-ri ai kant tok nau"},
+    {"id": "p5", "en": "What are you watching?", "es": "¿Qué estás viendo tú?", "say": "uat ar iu UA-ching",
+     "reply": {"en": "A music show.", "es": "Un programa de música.", "say": "a MIU-sik shou"}}
+  ],
+  "words": [
+    {"en": "hear", "es": "oír, escuchar", "say": "jir", "note_es": "Hear es oír algo; listen to es poner atención."},
+    {"en": "right now", "es": "ahora mismo", "say": "rait nau"},
+    {"en": "watching", "es": "viendo (en la tele o el celular)", "say": "UA-ching"},
+    {"en": "talk", "es": "hablar, conversar", "say": "tok"}
+  ],
+  "tip": {
+    "id": "ing-now",
+    "title_es": "Lo que pasa ahora termina en -ing",
+    "scene_es": "Te llaman mientras ves un programa.",
+    "phrases": ["p3"],
+    "focus": ["watching"],
+    "show": {"kind": "missing", "options": ["watching", "watch"]},
+    "text_es": "Para lo que haces justo ahora: «I'm» y la acción con -ing: «I'm watching».",
+    "why_es": "«I watch» es lo que haces siempre o seguido. «I'm watching» es lo que haces en este momento. Por eso, en una llamada se dice «I'm watching a concert», «I'm listening to the radio»."
+  },
+  "hunt": [
+    {"en": "right now", "es": "ahora mismo", "say": "rait nau"},
+    {"en": "watching", "es": "viendo", "say": "UA-ching"},
+    {"en": "call me back", "es": "llámame después", "say": "kol mi bak", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "watching", "options": ["watching", "talk", "hear"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where are you right now?", "es": "¿Dónde estás ahora mismo?", "say": "uer ar iu rait nau", "answer": "p2", "keywords": ["right", "now"]},
+    {"id": "q2", "en": "What are you watching?", "es": "¿Qué estás viendo?", "say": "uat ar iu UA-ching", "answer": "p3", "keywords": ["watching"]},
+    {"id": "q3", "en": "Can you talk now?", "es": "¿Puedes hablar ahora?", "say": "kan iu tok nau", "answer": "p4", "keywords": ["sorry", "talk"]}
+  ],
+  "review": [
+    {"lesson": "music-29", "phrase": "p2"},
+    {"lesson": "music-29", "phrase": "p3"},
+    {"lesson": "music-25", "phrase": "p2"}
+  ]
+}
