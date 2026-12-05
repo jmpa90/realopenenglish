@@ -10,13 +10,14 @@
   "slots": [
     {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
       {"en": "speak with tourists", "es": "hablar con turistas", "say": "spiik uiz TU-rists"},
+      {"en": "find a job", "es": "encontrar trabajo", "say": "faind a yab"},
       {"en": "work abroad", "es": "trabajar en el extranjero", "say": "uerk a-BROD"},
       {"en": "work on cruises", "es": "trabajar en cruceros", "say": "uerk on KRU-sis"},
       {"en": "earn more tips", "es": "ganar más propinas", "say": "ern mor tips"},
       {"en": "open a restaurant", "es": "abrir un restaurante", "say": "OU-pen a RES-ta-rant"},
       {"en": "be a chef", "es": "ser chef", "say": "bi a shef"}
     ]},
-    {"id": "offer", "type": "choice", "ask_es": "¿Qué ofreces más seguido?", "options": [
+    {"id": "offer", "type": "choice", "ask_es": "¿Qué le ofrecerías a un turista?", "options": [
       {"en": "a table", "es": "una mesa", "say": "a TEI-bol"},
       {"en": "the menu", "es": "la carta", "say": "de ME-niu"},
       {"en": "something to drink", "es": "algo para tomar", "say": "SAM-zing tu drink"},

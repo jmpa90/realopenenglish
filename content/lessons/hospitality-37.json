@@ -71,7 +71,7 @@
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
-    {"type": "fill_gap", "phrase": "p2", "gap": "had", "options": ["had", "saw", "got"]},
+    {"type": "fill_gap", "phrase": "p2", "gap": "had", "options": ["had", "saw", "then"]},
     {"type": "order_words", "phrase": "p3"},
     {"type": "order_words", "phrase": "p4"},
     {"type": "choose_phrase", "phrase": "p5"},

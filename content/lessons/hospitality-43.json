@@ -18,7 +18,7 @@
       {"en": "the old town", "es": "el casco histórico", "say": "de ould taun"},
       {"en": "the house special", "es": "la especialidad de la casa", "say": "de jaus SPE-shal"}
     ]},
-    {"id": "wx", "type": "choice", "ask_es": "¿Cómo va a estar el tiempo mañana?", "options": [
+    {"id": "weather", "type": "choice", "ask_es": "¿Cómo va a estar el tiempo mañana?", "options": [
       {"en": "sunny", "es": "soleado", "say": "SA-ni"},
       {"en": "cloudy", "es": "nublado", "say": "KLAU-di"},
       {"en": "cold", "es": "helado", "say": "kould"},
@@ -36,7 +36,7 @@
   ],
   "phrases": [
     {"id": "p1", "en": "I think {rec} is great.", "es": "Creo que {rec} es excelente.", "say": "ai zink {rec} is greit"},
-    {"id": "p2", "en": "I think it's going to be {wx} tomorrow.", "es": "Creo que mañana va a estar {wx}.", "say": "ai zink its GOU-ing tu bi {wx} tu-MA-rou"},
+    {"id": "p2", "en": "I think it's going to be {weather} tomorrow.", "es": "Creo que mañana va a estar {weather}.", "say": "ai zink its GOU-ing tu bi {weather} tu-MA-rou"},
     {"id": "p3", "en": "I don't think so. It's not {neg}.", "es": "No creo. No es tan {neg}.", "say": "ai dount zink sou its nat {neg}"},
     {"id": "p4", "en": "What do you think?", "es": "¿Qué piensas tú?", "say": "uat du iu zink", "reply": {"en": "I think it's a good idea.", "es": "Creo que es una buena idea.", "say": "ai zink its a gud ai-DII-a"}},
     {"id": "p5", "en": "It's late, so we're closing.", "es": "Es tarde, así que estamos cerrando.", "say": "its leit sou uir KLOU-sing"}
@@ -45,7 +45,8 @@
     {"en": "not", "es": "no", "say": "nat"},
     {"en": "so", "es": "así que; en I don't think so, «no creo»", "say": "sou"},
     {"en": "late", "es": "tarde", "say": "leit"},
-    {"en": "closing", "es": "cerrando", "say": "KLOU-sing"}
+    {"en": "closing", "es": "cerrando", "say": "KLOU-sing"},
+    {"en": "we're", "es": "nosotros estamos, nosotras estamos", "say": "uir", "note_es": "Es la forma corta de we are."}
   ],
   "tip": {
     "id": "dont-think-so",

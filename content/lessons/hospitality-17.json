@@ -41,18 +41,17 @@
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "We open at {opens}.", "es": "Abrimos a {opens}.", "say": "ui OU-pen at {opens}"},
-    {"id": "p2", "en": "We close at {closes}.", "es": "Cerramos a {closes}.", "say": "ui klous at {closes}"},
+    {"id": "p1", "en": "It's open from {opens}.", "es": "Está abierto desde {opens}.", "say": "its OU-pen from {opens}"},
+    {"id": "p2", "en": "It's open until {closes}.", "es": "Está abierto hasta {closes}.", "say": "its OU-pen an-TIL {closes}"},
     {"id": "p3", "en": "What time do you want to come?", "es": "¿A qué hora quieres venir?", "say": "uat taim du iu uant tu kam", "reply": {"en": "At eight, please.", "es": "A las ocho, por favor.", "say": "at eit pliis"}},
     {"id": "p4", "en": "It's {price} pesos.", "es": "Son {price} pesos.", "say": "its {price} PEI-sous"},
-    {"id": "p5", "en": "We're open {days}.", "es": "Atendemos {days}.", "say": "uir OU-pen {days}"}
+    {"id": "p5", "en": "It's open {days}.", "es": "Está abierto {days}.", "say": "its OU-pen {days}"}
   ],
   "words": [
     {"en": "open", "es": "abrir; abierto", "say": "OU-pen"},
-    {"en": "close", "es": "cerrar", "say": "klous"},
+    {"en": "until", "es": "hasta", "say": "an-TIL"},
     {"en": "come", "es": "venir", "say": "kam"},
-    {"en": "pesos", "es": "pesos", "say": "PEI-sous"},
-    {"en": "We're", "es": "nosotros estamos, nosotras estamos", "say": "uir", "note_es": "Es la forma corta de We are."}
+    {"en": "pesos", "es": "pesos", "say": "PEI-sous"}
   ],
   "tip": {
     "id": "what-time",
@@ -66,20 +65,20 @@
   },
   "hunt": [
     {"en": "open", "es": "abrir; abierto", "say": "OU-pen"},
-    {"en": "close", "es": "cerrar", "say": "klous"},
+    {"en": "until", "es": "hasta", "say": "an-TIL"},
     {"en": "opening hours", "es": "horario de atención", "say": "OU-pe-ning AU-ers", "heard": true}
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
-    {"type": "fill_gap", "phrase": "p2", "gap": "close", "options": ["close", "open", "come"]},
+    {"type": "fill_gap", "phrase": "p2", "gap": "until", "options": ["until", "from", "come"]},
     {"type": "choose_phrase", "phrase": "p3"},
     {"type": "order_words", "phrase": "p4"},
     {"type": "order_words", "phrase": "p5"},
     {"type": "order_words", "phrase": "p3"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "What time do you open?", "es": "¿A qué hora abren?", "say": "uat taim du iu OU-pen", "answer": "p1", "keywords": ["open"]},
-    {"id": "q2", "en": "What time do you close?", "es": "¿A qué hora cierran?", "say": "uat taim du iu klous", "answer": "p2", "keywords": ["close"]},
+    {"id": "q1", "en": "When is it open?", "es": "¿Cuándo está abierto?", "say": "uen is it OU-pen", "answer": "p1", "keywords": ["from"]},
+    {"id": "q2", "en": "Is it open late?", "es": "¿Está abierto hasta tarde?", "say": "is it OU-pen leit", "answer": "p2", "keywords": ["until"]},
     {"id": "q3", "en": "How much is it?", "es": "¿Cuánto cuesta?", "say": "jau mach is it", "answer": "p4", "keywords": ["pesos"]}
   ],
   "review": [

@@ -8,7 +8,7 @@
   "title_es": "Planes y consejos",
   "goal_es": "Vas a poder aconsejar cuándo es mejor ir, decir cuándo es más caro, quedar en un lugar, invitar a alguien y comparar precios.",
   "slots": [
-    {"id": "bwhen", "type": "choice", "ask_es": "Un paseo cerca de donde vives: ¿cuándo es mejor?", "options": [
+    {"id": "bwhen", "type": "choice", "ask_es": "Un paseo cerca de donde vives: ¿cuándo o cómo es mejor?", "options": [
       {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
       {"en": "at sunset", "es": "al atardecer", "say": "at SAN-set"},
       {"en": "on weekdays", "es": "en la semana", "say": "on UIIK-deis"},

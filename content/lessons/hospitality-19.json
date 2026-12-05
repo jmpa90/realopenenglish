@@ -47,7 +47,8 @@
     {"en": "reservation", "es": "reserva", "say": "re-ser-VEI-shon"},
     {"en": "ready", "es": "listo, lista", "say": "RE-di"},
     {"en": "for you", "es": "para ti", "say": "for iu"},
-    {"en": "month", "es": "mes", "say": "manz"}
+    {"en": "month", "es": "mes", "say": "manz"},
+    {"en": "on", "es": "el (con un día); en, sobre", "say": "on"}
   ],
   "tip": {
     "id": "days-on",

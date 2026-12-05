@@ -43,7 +43,6 @@
     {"id": "p5", "en": "{pron} very good at {skill}.", "es": "{pron} es muy bueno/a para {skill}.", "say": "{pron} VE-ri gud at {skill}"}
   ],
   "words": [
-    {"en": "is", "es": "es, está", "say": "is"},
     {"en": "great", "es": "excelente, muy bueno", "say": "greit"},
     {"en": "He's", "es": "él es, él está", "say": "jiis", "note_es": "Es la forma corta de He is."},
     {"en": "She's", "es": "ella es, ella está", "say": "shiis", "note_es": "Es la forma corta de She is."},
