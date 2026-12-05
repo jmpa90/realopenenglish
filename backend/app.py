@@ -61,6 +61,7 @@ FLOW_TTL = 600
 PROFILE_MAX = 32 * 1024
 SSM_PREFIX = os.environ.get("SSM_PREFIX", "/realopenenglish")
 CONFIG_TTL = 300
+SSM_BATCH = 10   # the most names one SSM GetParameters call accepts (more is a ValidationException)
 # Lesson generator: what the API enforces before anything is queued (the worker enforces the spend cap too).
 MONTHLY_CAP_USD = 20.0
 START_MARGIN_USD = 2.0          # a new topic starts only while the month has at least this much left under the cap
@@ -113,8 +114,10 @@ def load_config():
     names = ["public-base-url", "session-key", "google-client-id", "google-client-secret", "anthropic-api-key",
              "mail-from", "owner-email", "mail-reply-to", "vapid-private-key", "vapid-subject",
              "owner-emails"]
-    got = boto3.client("ssm").get_parameters(Names=[f"{SSM_PREFIX}/{n}" for n in names], WithDecryption=True)
-    p = {x["Name"].rsplit("/", 1)[1]: x["Value"] for x in got["Parameters"]}
+    ssm, p = boto3.client("ssm"), {}
+    for i in range(0, len(names), SSM_BATCH):   # GetParameters takes at most 10 names a call
+        got = ssm.get_parameters(Names=[f"{SSM_PREFIX}/{n}" for n in names[i:i + SSM_BATCH]], WithDecryption=True)
+        p.update({x["Name"].rsplit("/", 1)[1]: x["Value"] for x in got["Parameters"]})
     cfg = Config(p["public-base-url"], p["session-key"], p.get("google-client-id", ""),
                  p.get("google-client-secret", ""), os.environ.get("ORIGIN_SECRET", ""),
                  generator_on=p.pop("anthropic-api-key", "").strip() not in KEY_OFF, mail=p,
