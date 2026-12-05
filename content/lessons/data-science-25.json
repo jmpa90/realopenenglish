@@ -1,0 +1,344 @@
+{
+  "format": 2,
+  "id": "data-science-25",
+  "topic": "data-science",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi día de trabajo",
+  "goal_es": "Vas a poder contar tu día en orden: a qué hora empiezas, qué haces primero, qué haces en la mañana y a qué hora almuerzas.",
+  "slots": [
+    {
+      "id": "start",
+      "type": "choice",
+      "ask_es": "¿A qué hora empiezas a trabajar o a estudiar?",
+      "options": [
+        {
+          "en": "seven",
+          "es": "las siete",
+          "say": "SE-ven"
+        },
+        {
+          "en": "seven thirty",
+          "es": "las siete y media",
+          "say": "SE-ven ZER-ti"
+        },
+        {
+          "en": "eight",
+          "es": "las ocho",
+          "say": "eit"
+        },
+        {
+          "en": "eight thirty",
+          "es": "las ocho y media",
+          "say": "eit ZER-ti"
+        },
+        {
+          "en": "nine",
+          "es": "las nueve",
+          "say": "nain"
+        },
+        {
+          "en": "nine thirty",
+          "es": "las nueve y media",
+          "say": "nain ZER-ti"
+        },
+        {
+          "en": "ten",
+          "es": "las diez",
+          "say": "ten"
+        },
+        {
+          "en": "eleven",
+          "es": "las once",
+          "say": "i-LE-ven"
+        }
+      ]
+    },
+    {
+      "id": "firstdo",
+      "type": "choice",
+      "ask_es": "¿Qué haces primero al empezar tu día?",
+      "options": [
+        {
+          "en": "check my email",
+          "es": "reviso mi correo",
+          "say": "chek mai II-meil"
+        },
+        {
+          "en": "have coffee",
+          "es": "tomo café",
+          "say": "jav KO-fi"
+        },
+        {
+          "en": "check the dashboard",
+          "es": "reviso el dashboard",
+          "say": "chek de DASH-bord"
+        },
+        {
+          "en": "read my messages",
+          "es": "leo mis mensajes",
+          "say": "riid mai ME-si-yis"
+        },
+        {
+          "en": "make a list",
+          "es": "hago una lista",
+          "say": "meik a list"
+        },
+        {
+          "en": "say hello",
+          "es": "saludo",
+          "say": "sei je-LOU"
+        }
+      ]
+    },
+    {
+      "id": "amdo",
+      "type": "choice",
+      "ask_es": "¿Qué haces en la mañana, normalmente?",
+      "options": [
+        {
+          "en": "write code",
+          "es": "escribo código",
+          "say": "rait koud"
+        },
+        {
+          "en": "clean data",
+          "es": "limpio datos",
+          "say": "kliin DEI-ta"
+        },
+        {
+          "en": "have meetings",
+          "es": "tengo reuniones",
+          "say": "jav MII-tings"
+        },
+        {
+          "en": "make charts",
+          "es": "hago gráficos",
+          "say": "meik charts"
+        },
+        {
+          "en": "study",
+          "es": "estudio",
+          "say": "STA-di"
+        },
+        {
+          "en": "answer emails",
+          "es": "respondo correos",
+          "say": "AN-ser II-meils"
+        }
+      ]
+    },
+    {
+      "id": "lunch",
+      "type": "choice",
+      "ask_es": "¿A qué hora almuerzas? Elige la más cercana",
+      "options": [
+        {
+          "en": "twelve",
+          "es": "las doce",
+          "say": "tuelv"
+        },
+        {
+          "en": "twelve thirty",
+          "es": "las doce y media",
+          "say": "tuelv ZER-ti"
+        },
+        {
+          "en": "one",
+          "es": "la una",
+          "say": "uan"
+        },
+        {
+          "en": "one thirty",
+          "es": "la una y media",
+          "say": "uan ZER-ti"
+        },
+        {
+          "en": "two",
+          "es": "las dos",
+          "say": "tu"
+        },
+        {
+          "en": "two thirty",
+          "es": "las dos y media",
+          "say": "tu ZER-ti"
+        },
+        {
+          "en": "three",
+          "es": "las tres",
+          "say": "zrii"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I usually start at {start}.",
+      "es": "Normalmente empiezo a {start}.",
+      "say": "ai IU-yu-a-li start at {start}"
+    },
+    {
+      "id": "p2",
+      "en": "First, I {firstdo}.",
+      "es": "Primero {firstdo}.",
+      "say": "ferst ai {firstdo}"
+    },
+    {
+      "id": "p3",
+      "en": "In the morning, I {amdo}.",
+      "es": "En la mañana {amdo}.",
+      "say": "in de MOR-ning ai {amdo}"
+    },
+    {
+      "id": "p4",
+      "en": "What do you do first?",
+      "es": "¿Qué haces primero?",
+      "say": "uat du iu du ferst",
+      "reply": {
+        "en": "I have coffee. Then I work.",
+        "es": "Tomo café. Después trabajo.",
+        "say": "ai jav KO-fi den ai uerk"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Then I have lunch at {lunch}.",
+      "es": "Después almuerzo a {lunch}.",
+      "say": "den ai jav lanch at {lunch}"
+    }
+  ],
+  "words": [
+    {
+      "en": "usually",
+      "es": "normalmente",
+      "say": "IU-yu-a-li"
+    },
+    {
+      "en": "First",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "In the morning",
+      "es": "en la mañana",
+      "say": "in de MOR-ning"
+    },
+    {
+      "en": "Then",
+      "es": "después",
+      "say": "den"
+    },
+    {
+      "en": "lunch",
+      "es": "almuerzo",
+      "say": "lanch"
+    }
+  ],
+  "tip": {
+    "id": "usually",
+    "title_es": "Usually va antes de la acción",
+    "scene_es": "Cuentas a qué hora empiezas normalmente.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "usually"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Usually» va entre «I» y la acción: «I usually start». Igual que «always».",
+    "why_es": "En español «normalmente» puede ir al principio o al final. En inglés lo más común es ponerlo justo antes de la acción: «I usually start at nine», igual que «I always check the data»."
+  },
+  "hunt": [
+    {
+      "en": "usually",
+      "es": "normalmente",
+      "say": "IU-yu-a-li"
+    },
+    {
+      "en": "First",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "daily routine",
+      "es": "rutina diaria",
+      "say": "DEI-li ru-TIIN",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "morning",
+      "options": [
+        "morning",
+        "lunch",
+        "first"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What time do you usually start?",
+      "es": "¿A qué hora empiezas normalmente?",
+      "say": "uat taim du iu IU-yu-a-li start",
+      "answer": "p1",
+      "keywords": [
+        "usually",
+        "start"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do first?",
+      "es": "¿Qué haces primero?",
+      "say": "uat du iu du ferst",
+      "answer": "p2",
+      "keywords": [
+        "first"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What time do you have lunch?",
+      "es": "¿A qué hora almuerzas?",
+      "say": "uat taim du iu jav lanch",
+      "answer": "p5",
+      "keywords": [
+        "lunch"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-17",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "data-science-1",
+      "phrase": "p3"
+    }
+  ]
+}
