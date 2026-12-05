@@ -258,11 +258,20 @@ def write_user(job):
             f"\"declined\" with reason_es if the interest must be declined.")
 
 
-def repair_user(job, draft, errors):
+def repair_user(job, draft, errors, warnings=()):
     shown = "\n".join(f"- {e}" for e in errors[:80])
     more = f"\n(and {len(errors) - 80} more)" if len(errors) > 80 else ""
+    # Warnings ride on a repair the errors already caused; they never cause one.
+    asked = ""
+    if warnings:
+        asked = ("\n\nThe validator also asks about these. They are warnings, not problems: a pronouncing dictionary "
+                 "(CMUdict) disagrees with a respelling, or a word list (CEFR-J) puts a new word above the level of "
+                 "the unit. In this same answer, correct each one that is a real mistake (the stress on the wrong "
+                 "syllable, a vowel read from the English spelling, a hard word where an easy one says the same) and "
+                 "leave each one that is right as it is (a name or a brand, a pronunciation the dictionary does not "
+                 "list, the topic's own word that the learner needs):\n" + "\n".join(f"- {w}" for w in warnings[:40]))
     return (f"JOB: REPAIR\n{task_header(job)}\n\nThe validator (tools/validate_content.py --complete on this topic) "
-            f"found these problems in the draft below:\n{shown}{more}\n\nAnswer decision \"lessons\" with the whole "
+            f"found these problems in the draft below:\n{shown}{more}{asked}\n\nAnswer decision \"lessons\" with the whole "
             f"corrected set (topic entry, all three lessons, lexicon additions). Fix every problem; change nothing "
             f"else.\n\n<draft>\n{json.dumps(draft, ensure_ascii=False)}\n</draft>")
 

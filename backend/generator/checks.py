@@ -79,6 +79,27 @@ def catalogue_entry(topic_id, topic):
 def validate(entry, lessons, lexicon, extra_topics=(), replaces_row=None):
     """Errors of the validator for this topic, as its own lines ('ERROR ' taken off). [] means valid.
     entry: catalogue entry; lessons: list of lesson dicts; lexicon: {word: respelling}."""
+    return validate_all(entry, lessons, lexicon, extra_topics, replaces_row)[0]
+
+
+def own_warnings(lines, topic_id, lexicon):
+    """The validator's WARNING lines that are about this topic: its lesson files, and the respellings of its own
+    lexicon additions (which the validator reports under "lexicon"). The repository's own warnings are left out."""
+    out = []
+    for line in lines:
+        if not line.startswith("WARNING "):
+            continue
+        text = line[8:]
+        word = re.match(r"lexicon: respelling '[^']*' for '([^']*)'", text)
+        if f"content/lessons/{topic_id}-" in text.split(": ", 1)[0] or (word and word.group(1) in (lexicon or {})):
+            out.append(text)
+    return out
+
+
+def validate_all(entry, lessons, lexicon, extra_topics=(), replaces_row=None):
+    """(errors, warnings) of the validator for this topic. Warnings never make a set invalid: they are the
+    respellings CMUdict disagrees with and the new words above the unit's level (tools/content_check/pronounce.py,
+    lesson/level.py), questions the writer answers in a repair round it already has, and the owner reads."""
     vc = validator()
     work = Path(tempfile.mkdtemp(prefix="vc-"))
     try:
@@ -115,7 +136,7 @@ def validate(entry, lessons, lexicon, extra_topics=(), replaces_row=None):
         errors = [line[6:] for line in err.getvalue().splitlines() if line.startswith("ERROR ")]
         if code != 0 and not errors:
             errors = ["the validator failed without a message: " + err.getvalue()[-300:]]
-        return errors
+        return errors, own_warnings(out.getvalue().splitlines(), entry["id"], lexicon)
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
