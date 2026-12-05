@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "teaching-11",
+  "topic": "teaching",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que viene",
+  "goal_es": "Vas a poder decir qué vas a hacer el fin de semana, el próximo año y mañana, y contarle a un curso qué van a hacer hoy.",
+  "slots": [
+    {"id": "plan", "type": "choice", "ask_es": "¿Qué vas a hacer este fin de semana?", "options": [
+      {"en": "rest", "es": "descansar", "say": "rest"},
+      {"en": "sleep a lot", "es": "dormir harto", "say": "sliip a lat"},
+      {"en": "see my family", "es": "ver a mi familia", "say": "sii mai FA-mi-li"},
+      {"en": "plan my classes", "es": "preparar mis clases", "say": "plan mai KLA-sis"},
+      {"en": "grade tests", "es": "corregir pruebas", "say": "greid tests"},
+      {"en": "go out", "es": "salir", "say": "gou aut"},
+      {"en": "read", "es": "leer", "say": "riid"},
+      {"en": "study English", "es": "estudiar inglés", "say": "STA-di IN-glish"}
+    ]},
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
+      {"en": "teach in English", "es": "enseñar en inglés", "say": "tiich in IN-glish"},
+      {"en": "speak English", "es": "hablar inglés", "say": "spiik IN-glish"},
+      {"en": "read in English", "es": "leer en inglés", "say": "riid in IN-glish"},
+      {"en": "teach abroad", "es": "enseñar en el extranjero", "say": "tiich a-BROD"},
+      {"en": "help my students", "es": "ayudar a mis alumnos", "say": "jelp mai STU-dents"},
+      {"en": "learn more", "es": "aprender más", "say": "lern mor"}
+    ]},
+    {"id": "tom", "type": "choice", "ask_es": "¿Qué vas a hacer mañana?", "options": [
+      {"en": "teach", "es": "hacer clases", "say": "tiich"},
+      {"en": "study", "es": "estudiar", "say": "STA-di"},
+      {"en": "rest", "es": "descansar", "say": "rest"},
+      {"en": "work", "es": "trabajar", "say": "uerk"},
+      {"en": "stay home", "es": "quedarme en la casa", "say": "stei joum"},
+      {"en": "see friends", "es": "ver a mis amigos", "say": "sii frends"}
+    ]},
+    {"id": "classdo", "type": "choice", "ask_es": "En una clase tuya, ¿qué van a hacer hoy?", "options": [
+      {"en": "read a story", "es": "leer un cuento", "say": "riid a STO-ri"},
+      {"en": "sing a song", "es": "cantar una canción", "say": "sing a song"},
+      {"en": "play a game", "es": "jugar un juego", "say": "plei a gueim"},
+      {"en": "watch a video", "es": "ver un video", "say": "uach a VI-di-ou"},
+      {"en": "take a test", "es": "hacer una prueba", "say": "teik a test"},
+      {"en": "work in groups", "es": "trabajar en grupos", "say": "uerk in grups"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to {plan} this weekend.", "es": "Este fin de semana voy a {plan}.", "say": "aim GOU-ing tu {plan} dis UIIK-end"},
+    {"id": "p2", "en": "I'm going to {goal} next year.", "es": "El próximo año voy a {goal}.", "say": "aim GOU-ing tu {goal} nekst yir"},
+    {"id": "p3", "en": "I'm going to {tom} tomorrow.", "es": "Mañana voy a {tom}.", "say": "aim GOU-ing tu {tom} tu-MA-rou"},
+    {"id": "p4", "en": "We're going to {classdo} today.", "es": "Hoy vamos a {classdo}.", "say": "uir GOU-ing tu {classdo} tu-DEI"},
+    {"id": "p5", "en": "What are you going to do this weekend?", "es": "¿Qué vas a hacer este fin de semana?", "say": "uat ar iu GOU-ing tu du dis UIIK-end"}
+  ],
+  "words": [
+    {"en": "I'm going to", "es": "voy a", "say": "aim GOU-ing tu"},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "next year", "es": "el próximo año", "say": "nekst yir"},
+    {"en": "tomorrow", "es": "mañana (el día después de hoy)", "say": "tu-MA-rou"},
+    {"en": "We're", "es": "nosotros estamos, nosotras estamos", "say": "uir", "note_es": "Es la forma corta de We are."},
+    {"en": "today", "es": "hoy", "say": "tu-DEI"},
+    {"en": "What", "es": "qué", "say": "uat"}
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "«Voy a» es I'm going to",
+    "scene_es": "Cuentas qué vas a hacer el fin de semana.",
+    "phrases": ["p1"],
+    "focus": ["I'm going to"],
+    "show": {"kind": "match", "chunks": [{"es": "Voy a", "en": "I'm going to"}, {"es": "{plan}", "en": "{plan}"}, {"es": "este fin de semana", "en": "this weekend"}]},
+    "text_es": "«Voy a» es «I'm going to», pieza por pieza. Después va la acción.",
+    "why_es": "Para lo que viene, el inglés usa I'm going to, igual que nuestro «voy a»: «I'm going to rest this weekend», «voy a descansar este fin de semana». Con un grupo cambia el comienzo: «We're going to…», «vamos a…»."
+  },
+  "hunt": [
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "next year", "es": "el próximo año", "say": "nekst yir"},
+    {"en": "see you tomorrow", "es": "nos vemos mañana", "say": "sii iu tu-MA-rou", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "going", "options": ["going", "today", "weekend"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Are you going to rest this weekend?", "es": "¿Vas a descansar este fin de semana?", "say": "ar iu GOU-ing tu rest dis UIIK-end", "answer": "p1", "keywords": ["going"]},
+    {"id": "q2", "en": "What's your plan for next year?", "es": "¿Qué planes tienes para el próximo año?", "say": "uats ior plan for nekst yir", "answer": "p2", "keywords": ["year"]},
+    {"id": "q3", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou", "answer": "p3", "keywords": ["tomorrow"]}
+  ],
+  "review": [
+    {"lesson": "teaching-10", "phrase": "p2"},
+    {"lesson": "teaching-9", "phrase": "p1"},
+    {"lesson": "teaching-8", "phrase": "p1"}
+  ]
+}

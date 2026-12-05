@@ -1,0 +1,89 @@
+{
+  "format": 2,
+  "id": "teaching-47",
+  "topic": "teaching",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Planes después de clases",
+  "goal_es": "Vas a poder invitar a alguien a tomar un café, decir cómo te acomoda más enseñar, quedar en un lugar y escuchar a dos profesores hacer planes.",
+  "slots": [
+    {"id": "tbetter", "type": "choice", "ask_es": "¿Cómo te acomoda más enseñar?", "options": [
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
+      {"en": "small groups", "es": "a grupos chicos", "say": "smol grups"},
+      {"en": "kids", "es": "a niños", "say": "kids"},
+      {"en": "adults", "es": "a adultos", "say": "a-DALTS"},
+      {"en": "online", "es": "por internet", "say": "ON-lain"}
+    ]},
+    {"id": "meetat", "type": "choice", "ask_es": "¿Dónde te juntarías con alguien a conversar?", "options": [
+      {"en": "the coffee shop", "es": "el café", "say": "de KO-fi shap"},
+      {"en": "the school", "es": "el colegio", "say": "de skul"},
+      {"en": "the library", "es": "la biblioteca", "say": "de LAI-bre-ri"},
+      {"en": "the park", "es": "el parque", "say": "de park"},
+      {"en": "my house", "es": "mi casa", "say": "mai jaus"},
+      {"en": "the metro station", "es": "la estación de metro", "say": "de ME-trou STEI-shon"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Do you want to get a coffee after class?", "es": "¿Quieres ir a tomar un café después de clases?", "say": "du iu uant tu guet a KO-fi AF-ter klas", "reply": {"en": "Yes, I'd like that.", "es": "Sí, me encantaría.", "say": "ies aid laik dat"}},
+    {"id": "p2", "en": "It's better for me to teach {tbetter}.", "es": "Para mí es mejor enseñar {tbetter}.", "say": "its BE-ter for mi tu tiich {tbetter}"},
+    {"id": "p3", "en": "Let's meet at {meetat}.", "es": "Juntémonos en {meetat}.", "say": "lets miit at {meetat}"},
+    {"id": "p4", "en": "I'll text you tomorrow.", "es": "Te escribo mañana.", "say": "ail tekst iu tu-MA-rou"},
+    {"id": "p5", "en": "What's better for you, mornings or afternoons?", "es": "¿Qué es mejor para ti, la mañana o la tarde?", "say": "uats BE-ter for iu MOR-nings or af-ter-NUNS", "reply": {"en": "Mornings, I think.", "es": "La mañana, creo.", "say": "MOR-nings ai zink"}}
+  ],
+  "words": [
+    {"en": "coffee", "es": "café", "say": "KO-fi"},
+    {"en": "meet", "es": "juntarse", "say": "miit"},
+    {"en": "text", "es": "escribir (un mensaje)", "say": "tekst"},
+    {"en": "or", "es": "o", "say": "or"},
+    {"en": "mornings", "es": "las mañanas", "say": "MOR-nings"},
+    {"en": "afternoons", "es": "las tardes", "say": "af-ter-NUNS"}
+  ],
+  "tip": {
+    "id": "comparing",
+    "title_es": "Mejor es better",
+    "scene_es": "Cuentas cómo te acomoda más enseñar.",
+    "phrases": ["p2"],
+    "focus": ["better"],
+    "show": {"kind": "missing", "options": ["better", "good"]},
+    "text_es": "Para comparar, «good» cambia a «better»: «mejor».",
+    "why_es": "Good es «bueno». Para decir que algo es mejor, no se dice more good: cambia a better. «It's better for me to teach in the morning», «para mí es mejor enseñar en la mañana»."
+  },
+  "listen": {
+    "title_es": "Dos profesores hacen planes",
+    "lines": [
+      {"who": "a", "en": "Do you want to have lunch?", "es": "¿Quieres almorzar?", "say": "du iu uant tu jav lanch"},
+      {"who": "b", "en": "Sure. Let's meet at school.", "es": "Ya. Juntémonos en el colegio.", "say": "shur lets miit at skul"},
+      {"who": "a", "en": "OK. I'll bring coffee.", "es": "Ya. Yo llevo café.", "say": "ou-KEI ail bring KO-fi"},
+      {"who": "b", "en": "Thank you very much.", "es": "Muchas gracias.", "say": "zank iu VE-ri mach"}
+    ],
+    "about_es": ["Planean almorzar juntos", "Hablan de un alumno", "Compran en una librería"],
+    "gloss": [
+      {"en": "Sure", "es": "claro, ya", "say": "shur"},
+      {"en": "bring", "es": "llevar, traer", "say": "bring"}
+    ]
+  },
+  "hunt": [
+    {"en": "meet", "es": "juntarse", "say": "miit"},
+    {"en": "coffee", "es": "café", "say": "KO-fi"},
+    {"en": "see you there", "es": "nos vemos allá", "say": "sii iu der", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "better", "options": ["better", "coffee", "meet"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When do you like to teach?", "es": "¿Cuándo te gusta enseñar?", "say": "uen du iu laik tu tiich", "answer": "p2", "keywords": ["better"]},
+    {"id": "q2", "en": "Where do we meet?", "es": "¿Dónde nos juntamos?", "say": "uer du ui miit", "answer": "p3", "keywords": ["meet"]},
+    {"id": "q3", "en": "Can you send me a message?", "es": "¿Me puedes mandar un mensaje?", "say": "kan iu send mi a ME-sich", "answer": "p4", "keywords": ["text"]}
+  ],
+  "review": [
+    {"lesson": "teaching-45", "phrase": "p1"},
+    {"lesson": "teaching-41", "phrase": "p2"}
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "id": "teaching-35",
+  "topic": "teaching",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En la librería",
+  "goal_es": "Vas a poder preguntar si tienen algo en una librería, pedir cuántos quieres y una bolsa, preguntar el precio y despedirte.",
+  "slots": [
+    {"id": "item", "type": "choice", "ask_es": "¿Qué compras en una librería?", "options": [
+      {"en": "notebooks", "es": "cuadernos", "say": "NOUT-buks"},
+      {"en": "markers", "es": "plumones", "say": "MAR-kers"},
+      {"en": "pencils", "es": "lápices", "say": "PEN-sils"},
+      {"en": "stickers", "es": "stickers", "say": "STI-kers"},
+      {"en": "colored paper", "es": "papel de colores", "say": "KA-lerd PEI-per"},
+      {"en": "glue", "es": "pegamento", "say": "glu"}
+    ]},
+    {"id": "qty", "type": "choice", "ask_es": "¿Cuántos llevas?", "options": [
+      {"en": "one", "es": "uno", "say": "uan"},
+      {"en": "two", "es": "dos", "say": "tu"},
+      {"en": "three", "es": "tres", "say": "zrii"},
+      {"en": "five", "es": "cinco", "say": "faiv"},
+      {"en": "ten", "es": "diez", "say": "ten"},
+      {"en": "twenty", "es": "veinte", "say": "TUEN-ti"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Excuse me, do you have {item}?", "es": "Disculpa, ¿tienes {item}?", "say": "ik-SKIUS mi du iu jav {item}", "reply": {"en": "Yes, they're over there.", "es": "Sí, están por allá.", "say": "ies der OU-ver der"}},
+    {"id": "p2", "en": "I'd like {qty}, please.", "es": "Quería {qty}, por favor.", "say": "aid laik {qty} pliis"},
+    {"id": "p3", "en": "I need a small bag, please.", "es": "Necesito una bolsa chica, por favor.", "say": "ai niid a smol bag pliis"},
+    {"id": "p4", "en": "How much is it?", "es": "¿Cuánto cuesta?", "say": "jau mach is it", "reply": {"en": "It's five thousand pesos.", "es": "Son cinco mil pesos.", "say": "its faiv ZAU-sand PEI-sous"}},
+    {"id": "p5", "en": "That's all. Thank you very much.", "es": "Eso es todo. Muchas gracias.", "say": "dats ol zank iu VE-ri mach"}
+  ],
+  "words": [
+    {"en": "I'd like", "es": "quería, quisiera", "say": "aid laik", "note_es": "Es la forma amable de pedir. I like es «me gusta»."},
+    {"en": "small", "es": "chico, chica", "say": "smol"},
+    {"en": "bag", "es": "bolsa", "say": "bag"},
+    {"en": "all", "es": "todo", "say": "ol"}
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Para pedir, I'd like",
+    "scene_es": "Pides lo que quieres llevar.",
+    "phrases": ["p2"],
+    "focus": ["I'd like"],
+    "show": {"kind": "missing", "options": ["I'd like", "I like"]},
+    "text_es": "Para pedir algo: «I'd like». «I like» es «me gusta».",
+    "why_es": "«I like notebooks» es «me gustan los cuadernos». Para pedirlos se dice I'd like, como nuestro «quería» o «quisiera»: «I'd like ten, please». Es amable y sirve en cualquier tienda."
+  },
+  "listen": {
+    "title_es": "Dos personas en una librería",
+    "lines": [
+      {"who": "a", "en": "Excuse me. Do you have notebooks?", "es": "Disculpa. ¿Tienes cuadernos?", "say": "ik-SKIUS mi du iu jav NOUT-buks"},
+      {"who": "b", "en": "Yes, I do. How many?", "es": "Sí. ¿Cuántos?", "say": "ies ai du jau ME-ni"},
+      {"who": "a", "en": "I'd like ten, please.", "es": "Quería diez, por favor.", "say": "aid laik ten pliis"},
+      {"who": "b", "en": "Here you are.", "es": "Aquí tienes.", "say": "jir iu ar"},
+      {"who": "a", "en": "Thank you very much.", "es": "Muchas gracias.", "say": "zank iu VE-ri mach"}
+    ],
+    "about_es": ["Compran cuadernos en una librería", "Hablan de un alumno", "Piden un café"],
+    "gloss": [
+      {"en": "Here", "es": "aquí; Here you are es «aquí tienes»", "say": "jir"}
+    ]
+  },
+  "hunt": [
+    {"en": "small", "es": "chico, chica", "say": "smol"},
+    {"en": "bag", "es": "bolsa", "say": "bag"},
+    {"en": "cash or card", "es": "¿efectivo o tarjeta?", "say": "kash or kard", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "like", "options": ["like", "bag", "all"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How many do you want?", "es": "¿Cuántos quieres?", "say": "jau ME-ni du iu uant", "answer": "p2", "keywords": ["like"]},
+    {"id": "q2", "en": "Do you need a bag?", "es": "¿Necesitas una bolsa?", "say": "du iu niid a bag", "answer": "p3", "keywords": ["bag"]},
+    {"id": "q3", "en": "Is that all?", "es": "¿Eso es todo?", "say": "is dat ol", "answer": "p5", "keywords": ["all"]}
+  ],
+  "review": [
+    {"lesson": "teaching-33", "phrase": "p2"},
+    {"lesson": "teaching-17", "phrase": "p3"}
+  ]
+}

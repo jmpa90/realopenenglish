@@ -1,0 +1,103 @@
+{
+  "format": 2,
+  "id": "teaching-51",
+  "topic": "teaching",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia enseñando",
+  "goal_es": "Vas a poder contar tu historia: cómo fue tu primera clase, cómo estabas ese día, qué es enseñar para ti hoy y qué esperas lograr algún día.",
+  "slots": [
+    {"id": "firstc", "type": "choice", "ask_es": "¿Cómo fue la primera clase que hiciste?", "options": [
+      {"en": "great", "es": "muy buena", "say": "greit"},
+      {"en": "good", "es": "buena", "say": "gud"},
+      {"en": "fun", "es": "entretenida", "say": "fan"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "long", "es": "larga", "say": "long"},
+      {"en": "short", "es": "corta", "say": "short"}
+    ]},
+    {"id": "firstfelt", "type": "choice", "ask_es": "¿Cómo estabas ese día?", "options": [
+      {"en": "nervous", "es": "[nervioso/a]", "say": "NER-vas"},
+      {"en": "happy", "es": "[contento/a]", "say": "JA-pi"},
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"},
+      {"en": "excited", "es": "[emocionado/a]", "say": "ik-SAI-tid"},
+      {"en": "scared", "es": "[asustado/a]", "say": "skerd"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"}
+    ]},
+    {"id": "tnow", "type": "choice", "ask_es": "Hoy, ¿qué es enseñar para ti?", "options": [
+      {"en": "my life", "es": "mi vida", "say": "mai laif"},
+      {"en": "my job", "es": "mi trabajo", "say": "mai yab"},
+      {"en": "a good memory", "es": "un lindo recuerdo", "say": "a gud ME-mo-ri"},
+      {"en": "fun", "es": "algo entretenido", "say": "fan"},
+      {"en": "easier", "es": "algo más fácil", "say": "II-si-er"},
+      {"en": "still hard", "es": "todavía difícil", "say": "stil jard"}
+    ]},
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
+      {"en": "teach in English", "es": "enseñar en inglés", "say": "tiich in IN-glish"},
+      {"en": "speak English", "es": "hablar inglés", "say": "spiik IN-glish"},
+      {"en": "read in English", "es": "leer en inglés", "say": "riid in IN-glish"},
+      {"en": "teach abroad", "es": "enseñar en el extranjero", "say": "tiich a-BROD"},
+      {"en": "help my students", "es": "ayudar a mis alumnos", "say": "jelp mai STU-dents"},
+      {"en": "learn more", "es": "aprender más", "say": "lern mor"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "My first class was {firstc}.", "es": "Mi primera clase fue {firstc}.", "say": "mai ferst klas uas {firstc}"},
+    {"id": "p2", "en": "I was very {firstfelt} that day.", "es": "Ese día estaba muy {firstfelt}.", "say": "ai uas VE-ri {firstfelt} dat dei"},
+    {"id": "p3", "en": "Today, teaching is {tnow}.", "es": "Hoy, enseñar es {tnow}.", "say": "tu-DEI TII-ching is {tnow}"},
+    {"id": "p4", "en": "How many years did you study?", "es": "¿Cuántos años estudiaste?", "say": "jau ME-ni yirs did iu STA-di", "reply": {"en": "Five years.", "es": "Cinco años.", "say": "faiv yirs"}},
+    {"id": "p5", "en": "One day, I hope to {goal}.", "es": "Algún día espero {goal}.", "say": "uan dei ai joup tu {goal}"}
+  ],
+  "words": [
+    {"en": "study", "es": "estudiar", "say": "STA-di"},
+    {"en": "years", "es": "años", "say": "yirs"},
+    {"en": "I hope", "es": "espero (algo bueno)", "say": "ai joup"},
+    {"en": "One day", "es": "algún día", "say": "uan dei"}
+  ],
+  "tip": {
+    "id": "story-order",
+    "title_es": "Una historia va de antes a hoy",
+    "scene_es": "Cuentas tu historia enseñando.",
+    "phrases": ["p3"],
+    "focus": ["Today"],
+    "show": {"kind": "missing", "options": ["Today", "Then"]},
+    "text_es": "Primero cómo empezó: «My first class was…». Al final, cómo es hoy: «Today…».",
+    "why_es": "Una historia corta tiene un antes y un hoy: cómo empezó, «My first class was hard»; cómo estabas, «I was very nervous that day»; y cómo es hoy, «Today, teaching is my life»."
+  },
+  "listen": {
+    "title_es": "Dos profesores cuentan cómo empezaron",
+    "lines": [
+      {"who": "a", "en": "When did you start to teach?", "es": "¿Cuándo empezaste a enseñar?", "say": "uen did iu start tu tiich"},
+      {"who": "b", "en": "Many years ago. I was very young.", "es": "Hace muchos años. Era muy joven.", "say": "ME-ni yirs a-GOU ai uas VE-ri iang"},
+      {"who": "a", "en": "Really? Was it hard?", "es": "¿En serio? ¿Fue difícil?", "say": "RII-li uas it jard"},
+      {"who": "b", "en": "Yes, but I loved it.", "es": "Sí, pero me encantó.", "say": "ies bat ai lavd it"}
+    ],
+    "about_es": ["De cómo empezó a enseñar", "De lo que va a cocinar", "De un partido de fútbol"],
+    "gloss": [
+      {"en": "but", "es": "pero", "say": "bat"},
+      {"en": "loved", "es": "me encantó", "say": "lavd"}
+    ]
+  },
+  "hunt": [
+    {"en": "years", "es": "años", "say": "yirs"},
+    {"en": "hope", "es": "esperar", "say": "joup"},
+    {"en": "many years ago", "es": "hace muchos años", "say": "ME-ni yirs a-GOU", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "Today", "options": ["Today", "One", "How"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How was your first class?", "es": "¿Cómo fue tu primera clase?", "say": "jau uas ior ferst klas", "answer": "p1", "keywords": ["first"]},
+    {"id": "q2", "en": "How did you feel that day?", "es": "¿Cómo estabas ese día?", "say": "jau did iu fiil dat dei", "answer": "p2", "keywords": ["was"]},
+    {"id": "q3", "en": "What is teaching for you today?", "es": "¿Qué es enseñar para ti hoy?", "say": "uat is TII-ching for iu tu-DEI", "answer": "p3", "keywords": ["today"]}
+  ],
+  "review": [
+    {"lesson": "teaching-49", "phrase": "p1"},
+    {"lesson": "teaching-49", "phrase": "p2"}
+  ]
+}

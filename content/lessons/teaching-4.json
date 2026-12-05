@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "teaching-4",
+  "topic": "teaching",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué me gusta enseñar",
+  "goal_es": "Vas a poder decir por qué te gusta enseñar, qué te gusta mucho y cómo eres con tus alumnos, y preguntarle a otra persona por qué enseña.",
+  "slots": [
+    {"id": "why", "type": "choice", "ask_es": "¿Por qué te gusta enseñar?", "options": [
+      {"en": "I like kids", "es": "me gustan los niños", "say": "ai laik kids"},
+      {"en": "I like people", "es": "me gusta la gente", "say": "ai laik PII-pol"},
+      {"en": "I like helping", "es": "me gusta ayudar", "say": "ai laik JEL-ping"},
+      {"en": "it's important", "es": "es importante", "say": "its im-POR-tant"},
+      {"en": "it's fun", "es": "es entretenido", "say": "its fan"},
+      {"en": "I love learning", "es": "me encanta aprender", "say": "ai lav LER-ning"}
+    ]},
+    {"id": "like", "type": "choice", "ask_es": "¿Qué te gusta mucho?", "options": [
+      {"en": "teaching kids", "es": "enseñarles a los niños", "say": "TII-ching kids"},
+      {"en": "helping people", "es": "ayudar a la gente", "say": "JEL-ping PII-pol"},
+      {"en": "learning", "es": "aprender", "say": "LER-ning"},
+      {"en": "reading", "es": "leer", "say": "RII-ding"},
+      {"en": "my job", "es": "mi trabajo", "say": "mai yab"},
+      {"en": "my class", "es": "mi clase", "say": "mai klas"}
+    ]},
+    {"id": "mood", "type": "choice", "ask_es": "¿Cómo eres con tus alumnos?", "options": [
+      {"en": "patient", "es": "paciente", "say": "PEI-shent"},
+      {"en": "warm", "es": "[cariñoso/a]", "say": "uorm"},
+      {"en": "strict", "es": "[estricto/a]", "say": "strikt"},
+      {"en": "funny", "es": "[divertido/a]", "say": "FA-ni"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I love teaching because {why}.", "es": "Me encanta enseñar porque {why}.", "say": "ai lav TII-ching bi-KOS {why}"},
+    {"id": "p2", "en": "I really like {like}.", "es": "Me gusta mucho {like}.", "say": "ai RII-li laik {like}"},
+    {"id": "p3", "en": "It's very important to me.", "es": "Es muy importante para mí.", "say": "its VE-ri im-POR-tant tu mi"},
+    {"id": "p4", "en": "I'm very {mood} with my students.", "es": "Soy muy {mood} con mis alumnos.", "say": "aim VE-ri {mood} uiz mai STU-dents"},
+    {"id": "p5", "en": "Why do you teach?", "es": "¿Por qué enseñas?", "say": "uai du iu tiich"}
+  ],
+  "words": [
+    {"en": "I love teaching", "es": "me encanta enseñar", "say": "ai lav TII-ching"},
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "I really like", "es": "me gusta mucho", "say": "ai RII-li laik", "note_es": "Really va antes de la acción: I really like."},
+    {"en": "very", "es": "muy", "say": "VE-ri"},
+    {"en": "to me", "es": "para mí", "say": "tu mi"},
+    {"en": "Why", "es": "por qué", "say": "uai"}
+  ],
+  "tip": {
+    "id": "really-very",
+    "title_es": "Really antes de la acción, very antes de cómo es",
+    "scene_es": "Cuentas qué te gusta de enseñar.",
+    "phrases": ["p2", "p3"],
+    "focus": ["really", "very"],
+    "show": {"kind": "place"},
+    "text_es": "«Really» va antes de la acción: «I really like». «Very» va antes de cómo es algo: «very important».",
+    "why_es": "En español decimos «me gusta mucho» y «muy importante». En inglés really va antes de la acción, «I really like my job», y very va antes de cómo es algo, «very important». Really también es «de verdad»."
+  },
+  "hunt": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "very important", "es": "muy importante", "say": "VE-ri im-POR-tant"},
+    {"en": "good job", "es": "buen trabajo", "say": "gud yab", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "really", "options": ["really", "very", "because"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why do you love teaching?", "es": "¿Por qué te encanta enseñar?", "say": "uai du iu lav TII-ching", "answer": "p1", "keywords": ["because"]},
+    {"id": "q2", "en": "What do you really like?", "es": "¿Qué te gusta mucho?", "say": "uat du iu RII-li laik", "answer": "p2", "keywords": ["really", "like"]},
+    {"id": "q3", "en": "Is teaching important to you?", "es": "¿Enseñar es importante para ti?", "say": "is TII-ching im-POR-tant tu iu", "answer": "p3", "keywords": ["important"]}
+  ],
+  "review": [
+    {"lesson": "teaching-1", "phrase": "p1"},
+    {"lesson": "teaching-2", "phrase": "p3"},
+    {"lesson": "teaching-3", "phrase": "p1"}
+  ]
+}

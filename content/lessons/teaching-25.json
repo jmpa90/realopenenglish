@@ -1,0 +1,92 @@
+{
+  "format": 2,
+  "id": "teaching-25",
+  "topic": "teaching",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Antes de mis clases",
+  "goal_es": "Vas a poder contar a qué hora te levantas, qué haces primero, cuándo tienes clases y qué haces una vez a la semana.",
+  "slots": [
+    {"id": "wake", "type": "choice", "ask_es": "¿A qué hora te levantas normalmente?", "options": [
+      {"en": "five thirty", "es": "las cinco y media", "say": "faiv ZER-ti"},
+      {"en": "six", "es": "las seis", "say": "siks"},
+      {"en": "six thirty", "es": "las seis y media", "say": "siks ZER-ti"},
+      {"en": "seven", "es": "las siete", "say": "SE-ven"},
+      {"en": "seven thirty", "es": "las siete y media", "say": "SE-ven ZER-ti"},
+      {"en": "eight", "es": "las ocho", "say": "eit"},
+      {"en": "nine", "es": "las nueve", "say": "nain"}
+    ]},
+    {"id": "first", "type": "choice", "ask_es": "¿Qué haces primero en la mañana?", "options": [
+      {"en": "have coffee", "es": "tomo café", "say": "jav KO-fi"},
+      {"en": "have breakfast", "es": "tomo desayuno", "say": "jav BREK-fast"},
+      {"en": "shower", "es": "me ducho", "say": "SHAU-er"},
+      {"en": "drink water", "es": "tomo agua", "say": "drink UO-ter"},
+      {"en": "get dressed", "es": "me visto", "say": "guet drest"},
+      {"en": "pray", "es": "rezo", "say": "prei"}
+    ]},
+    {"id": "when", "type": "choice", "ask_es": "¿Cuándo tienes clases?", "options": [
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
+      {"en": "all day", "es": "todo el día", "say": "ol dei"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "Monday to Friday", "es": "de lunes a viernes", "say": "MAN-dei tu FRAI-dei"},
+      {"en": "on Saturdays", "es": "los sábados", "say": "on SA-ter-deis"}
+    ]},
+    {"id": "weekly", "type": "choice", "ask_es": "¿Qué haces una vez a la semana?", "options": [
+      {"en": "have a meeting", "es": "tengo reunión", "say": "jav a MII-ting"},
+      {"en": "grade tests", "es": "corrijo pruebas", "say": "greid tests"},
+      {"en": "plan my classes", "es": "preparo mis clases", "say": "plan mai KLA-sis"},
+      {"en": "see my friends", "es": "veo a mis amigos", "say": "sii mai frends"},
+      {"en": "go shopping", "es": "hago las compras", "say": "gou SHA-ping"},
+      {"en": "call my family", "es": "llamo a mi familia", "say": "kol mai FA-mi-li"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I usually get up at {wake}.", "es": "Normalmente me levanto a {wake}.", "say": "ai IU-yu-a-li guet ap at {wake}"},
+    {"id": "p2", "en": "First, I {first}. Then I start my day.", "es": "Primero {first}. Después empiezo mi día.", "say": "ferst ai {first} den ai start mai dei"},
+    {"id": "p3", "en": "I usually have classes {when}.", "es": "Normalmente tengo clases {when}.", "say": "ai IU-yu-a-li jav KLA-sis {when}"},
+    {"id": "p4", "en": "How do you get to school?", "es": "¿Cómo te vas al colegio?", "say": "jau du iu guet tu skul", "reply": {"en": "By bus. It's near.", "es": "En micro. Queda cerca.", "say": "bai bas its nir"}},
+    {"id": "p5", "en": "Once a week, I {weekly}.", "es": "Una vez a la semana {weekly}.", "say": "uans a uiik ai {weekly}"}
+  ],
+  "words": [
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+    {"en": "get up", "es": "levantarse", "say": "guet ap"},
+    {"en": "Then", "es": "después, luego", "say": "den"},
+    {"en": "start", "es": "empezar", "say": "start"},
+    {"en": "school", "es": "colegio, escuela", "say": "skul"},
+    {"en": "Once", "es": "una vez", "say": "uans"}
+  ],
+  "tip": {
+    "id": "usually",
+    "title_es": "Usually va antes de la acción",
+    "scene_es": "Cuentas a qué hora te levantas.",
+    "phrases": ["p1"],
+    "focus": ["usually"],
+    "show": {"kind": "place"},
+    "text_es": "«Usually» va entre «I» y la acción: «I usually get up». Igual que «sometimes».",
+    "why_es": "Usually es «normalmente». En español puede ir al principio, «Normalmente me levanto…». En inglés va entre I y la acción: «I usually get up at six», «I usually have classes in the morning»."
+  },
+  "hunt": [
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+    {"en": "first", "es": "primero", "say": "ferst"},
+    {"en": "on my way", "es": "voy en camino", "say": "on mai uei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "usually", "options": ["usually", "school", "up"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "up", "options": ["up", "then", "start"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What time do you get up?", "es": "¿A qué hora te levantas?", "say": "uat taim du iu guet ap", "answer": "p1", "keywords": ["get", "up"]},
+    {"id": "q2", "en": "What do you do first?", "es": "¿Qué haces primero?", "say": "uat du iu du ferst", "answer": "p2", "keywords": ["first"]},
+    {"id": "q3", "en": "What do you do once a week?", "es": "¿Qué haces una vez a la semana?", "say": "uat du iu du uans a uiik", "answer": "p5", "keywords": ["once"]}
+  ],
+  "review": [
+    {"lesson": "teaching-17", "phrase": "p2"},
+    {"lesson": "teaching-7", "phrase": "p2"}
+  ]
+}

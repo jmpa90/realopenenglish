@@ -1,0 +1,97 @@
+{
+  "format": 2,
+  "id": "teaching-7",
+  "topic": "teaching",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuántos, cuándo y dónde",
+  "goal_es": "Vas a poder decir cuántos alumnos tienes, a qué hora es tu primera clase, qué hay cerca de tu casa y cuántos días tienes clases.",
+  "slots": [
+    {"id": "nst", "type": "choice", "ask_es": "¿Cuántos alumnos tienes ahora?", "options": [
+      {"en": "about ten students", "es": "tengo unos diez alumnos", "say": "a-BAUT ten STU-dents"},
+      {"en": "about twenty students", "es": "tengo unos veinte alumnos", "say": "a-BAUT TUEN-ti STU-dents"},
+      {"en": "about thirty students", "es": "tengo unos treinta alumnos", "say": "a-BAUT ZER-ti STU-dents"},
+      {"en": "about forty students", "es": "tengo unos cuarenta alumnos", "say": "a-BAUT FOR-ti STU-dents"},
+      {"en": "a few students", "es": "tengo pocos alumnos", "say": "a fiu STU-dents"},
+      {"en": "one student", "es": "tengo un solo alumno", "say": "uan STU-dent"},
+      {"en": "many students", "es": "tengo muchos alumnos", "say": "ME-ni STU-dents"},
+      {"en": "no students now", "es": "no tengo alumnos por ahora", "say": "nou STU-dents nau"}
+    ]},
+    {"id": "start", "type": "choice", "ask_es": "¿A qué hora es la primera clase que das o tomas?", "options": [
+      {"en": "eight", "es": "las ocho", "say": "eit"},
+      {"en": "eight thirty", "es": "las ocho y media", "say": "eit ZER-ti"},
+      {"en": "nine", "es": "las nueve", "say": "nain"},
+      {"en": "ten", "es": "las diez", "say": "ten"},
+      {"en": "two", "es": "las dos", "say": "tu"},
+      {"en": "six", "es": "las seis", "say": "siks"},
+      {"en": "seven at night", "es": "las siete de la noche", "say": "SE-ven at nait"}
+    ]},
+    {"id": "near", "type": "choice", "ask_es": "¿Qué hay cerca de tu casa?", "options": [
+      {"en": "a school", "es": "un colegio", "say": "a skul"},
+      {"en": "a preschool", "es": "un jardín infantil", "say": "a PRII-skul"},
+      {"en": "a university", "es": "una universidad", "say": "a iu-ni-VER-si-ti"},
+      {"en": "a library", "es": "una biblioteca", "say": "a LAI-bre-ri"},
+      {"en": "a park", "es": "un parque", "say": "a park"},
+      {"en": "a bookstore", "es": "una librería", "say": "a BUK-stor"},
+      {"en": "a square", "es": "una plaza", "say": "a skuer"}
+    ]},
+    {"id": "ndays", "type": "choice", "ask_es": "¿Cuántos días a la semana tienes clases?", "options": [
+      {"en": "one day", "es": "un día", "say": "uan dei"},
+      {"en": "two days", "es": "dos días", "say": "tu deis"},
+      {"en": "three days", "es": "tres días", "say": "zrii deis"},
+      {"en": "four days", "es": "cuatro días", "say": "for deis"},
+      {"en": "five days", "es": "cinco días", "say": "faiv deis"},
+      {"en": "six days", "es": "seis días", "say": "siks deis"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I have {nst}.", "es": "Yo {nst}.", "say": "ai jav {nst}"},
+    {"id": "p2", "en": "My first class is at {start}.", "es": "Mi primera clase es a {start}.", "say": "mai ferst klas is at {start}"},
+    {"id": "p3", "en": "There's {near} near my house.", "es": "Hay {near} cerca de mi casa.", "say": "ders {near} nir mai jaus"},
+    {"id": "p4", "en": "I have classes {ndays} a week.", "es": "Tengo clases {ndays} a la semana.", "say": "ai jav KLA-sis {ndays} a uiik"},
+    {"id": "p5", "en": "How many students do you have?", "es": "¿Cuántos alumnos tienes?", "say": "jau ME-ni STU-dents du iu jav"}
+  ],
+  "words": [
+    {"en": "first class", "es": "primera clase", "say": "ferst klas"},
+    {"en": "is at", "es": "es a (con la hora)", "say": "is at"},
+    {"en": "There's", "es": "hay", "say": "ders", "note_es": "Es la forma corta de There is. Se usa cuando hay una sola cosa."},
+    {"en": "near", "es": "cerca de", "say": "nir"},
+    {"en": "house", "es": "casa", "say": "jaus"},
+    {"en": "a week", "es": "a la semana", "say": "a uiik"},
+    {"en": "How many", "es": "cuántos, cuántas", "say": "jau ME-ni"}
+  ],
+  "tip": {
+    "id": "time-at-on",
+    "title_es": "At con la hora, on con el día",
+    "scene_es": "Cuentas a qué hora es tu primera clase.",
+    "phrases": ["p2"],
+    "focus": ["at"],
+    "show": {"kind": "missing", "options": ["at", "on"]},
+    "text_es": "La hora lleva «at»: «at eight». El día lleva «on»: «on Monday».",
+    "why_es": "En español decimos «a las ocho» y «el lunes». En inglés cada uno lleva su palabra: at antes de la hora y on antes del día. «My first class is at eight», «I don't work on Sundays»."
+  },
+  "hunt": [
+    {"en": "near", "es": "cerca de", "say": "nir"},
+    {"en": "first class", "es": "primera clase", "say": "ferst klas"},
+    {"en": "class is over", "es": "se acabó la clase", "say": "klas is OU-ver", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "There's", "options": ["There's", "My", "I"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "at", "options": ["at", "near", "many"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How many students do you have?", "es": "¿Cuántos alumnos tienes?", "say": "jau ME-ni STU-dents du iu jav", "answer": "p1", "keywords": ["have"]},
+    {"id": "q2", "en": "What time is your first class?", "es": "¿A qué hora es tu primera clase?", "say": "uat taim is ior ferst klas", "answer": "p2", "keywords": ["first"]},
+    {"id": "q3", "en": "What's near your house?", "es": "¿Qué hay cerca de tu casa?", "say": "uats nir ior jaus", "answer": "p3", "keywords": ["near"]}
+  ],
+  "review": [
+    {"lesson": "teaching-5", "phrase": "p1"},
+    {"lesson": "teaching-1", "phrase": "p2"},
+    {"lesson": "teaching-4", "phrase": "p1"}
+  ]
+}

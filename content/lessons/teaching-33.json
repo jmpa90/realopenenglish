@@ -1,0 +1,84 @@
+{
+  "format": 2,
+  "id": "teaching-33",
+  "topic": "teaching",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Pedir en la sala",
+  "goal_es": "Vas a poder pedir ayuda y cosas, dar las gracias, preguntar dónde está un lugar y pedirle algo a un curso con «please».",
+  "slots": [
+    {"id": "need", "type": "choice", "ask_es": "¿Qué pides seguido?", "options": [
+      {"en": "a pen", "es": "un lápiz", "say": "a pen"},
+      {"en": "a marker", "es": "un plumón", "say": "a MAR-ker"},
+      {"en": "some paper", "es": "papel", "say": "sam PEI-per"},
+      {"en": "a chair", "es": "una silla", "say": "a cher"},
+      {"en": "a minute", "es": "un minuto", "say": "a MI-nit"},
+      {"en": "help", "es": "ayuda", "say": "jelp"}
+    ]},
+    {"id": "whereis", "type": "choice", "ask_es": "¿Por qué lugar preguntas o te preguntan seguido?", "options": [
+      {"en": "the bathroom", "es": "el baño", "say": "de BAZ-rum"},
+      {"en": "the office", "es": "la oficina", "say": "de O-fis"},
+      {"en": "the library", "es": "la biblioteca", "say": "de LAI-bre-ri"},
+      {"en": "the exit", "es": "la salida", "say": "de EK-sit"},
+      {"en": "the cafeteria", "es": "el casino", "say": "de ka-fe-TI-ri-a"},
+      {"en": "the teachers' room", "es": "la sala de profesores", "say": "de TII-chers rum"}
+    ]},
+    {"id": "classreq", "type": "choice", "ask_es": "¿Qué le pides seguido a un curso?", "options": [
+      {"en": "open your books", "es": "abran sus libros", "say": "OU-pen ior buks"},
+      {"en": "sit down", "es": "siéntense", "say": "sit daun"},
+      {"en": "listen", "es": "escuchen", "say": "LI-sen"},
+      {"en": "be quiet", "es": "guarden silencio", "say": "bi KUAI-et"},
+      {"en": "raise your hand", "es": "levanten la mano", "say": "reis ior jand"},
+      {"en": "work in pairs", "es": "trabajen en parejas", "say": "uerk in pers"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Can you help me, please?", "es": "¿Me puedes ayudar, por favor?", "say": "kan iu jelp mi pliis", "reply": {"en": "Sure, no problem.", "es": "Claro, no hay problema.", "say": "shur nou PRA-blem"}},
+    {"id": "p2", "en": "I need {need}, please.", "es": "Necesito {need}, por favor.", "say": "ai niid {need} pliis"},
+    {"id": "p3", "en": "Thank you. You're very kind.", "es": "Gracias. Eres muy amable.", "say": "zank iu iur VE-ri kaind"},
+    {"id": "p4", "en": "Excuse me, where is {whereis}?", "es": "Perdón, ¿dónde está {whereis}?", "say": "ik-SKIUS mi uer is {whereis}", "reply": {"en": "It's on the left.", "es": "Está a la izquierda.", "say": "its on de left"}},
+    {"id": "p5", "en": "Please {classreq}.", "es": "Por favor, {classreq}.", "say": "pliis {classreq}"}
+  ],
+  "words": [
+    {"en": "help me", "es": "ayudarme", "say": "jelp mi"},
+    {"en": "I need", "es": "necesito", "say": "ai niid"},
+    {"en": "Thank you", "es": "gracias", "say": "zank iu"},
+    {"en": "You're", "es": "eres, estás", "say": "iur", "note_es": "Es la forma corta de You are."},
+    {"en": "kind", "es": "amable", "say": "kaind"},
+    {"en": "Excuse me", "es": "perdón, disculpa", "say": "ik-SKIUS mi", "note_es": "Se dice para llamar la atención de alguien antes de preguntar."},
+    {"en": "where", "es": "dónde", "say": "uer"}
+  ],
+  "tip": {
+    "id": "can-you",
+    "title_es": "Un favor se pide con Can you",
+    "scene_es": "Necesitas que alguien te ayude.",
+    "phrases": ["p1"],
+    "focus": ["Can you"],
+    "show": {"kind": "missing", "options": ["Can you", "Do you"]},
+    "text_es": "Para pedir un favor: «Can you…?». Al final, «please».",
+    "why_es": "«Do you help me?» pregunta si alguien te ayuda normalmente. Para pedir un favor ahora se dice Can you, como nuestro «¿me puedes…?»: «Can you help me, please?». Con please al final suena amable."
+  },
+  "hunt": [
+    {"en": "please", "es": "por favor", "say": "pliis"},
+    {"en": "thank you", "es": "gracias", "say": "zank iu"},
+    {"en": "here you are", "es": "aquí tienes", "say": "jir iu ar", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "need", "options": ["need", "kind", "where"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Can I help you?", "es": "¿Te puedo ayudar?", "say": "kan ai jelp iu", "answer": "p2", "keywords": ["need"]},
+    {"id": "q2", "en": "Is that OK?", "es": "¿Está bien así?", "say": "is dat ou-KEI", "answer": "p3", "keywords": ["thank"]},
+    {"id": "q3", "en": "What do we do now?", "es": "¿Qué hacemos ahora?", "say": "uat du ui du nau", "answer": "p5", "keywords": ["please"]}
+  ],
+  "review": [
+    {"lesson": "teaching-29", "phrase": "p2"},
+    {"lesson": "teaching-15", "phrase": "p1"}
+  ]
+}

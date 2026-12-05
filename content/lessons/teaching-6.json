@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "teaching-6",
+  "topic": "teaching",
+  "lesson": 6,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Yo y mi gusto por enseñar",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 1 a 5 y a presentarte en un minuto.",
+  "review": [
+    {"lesson": "teaching-1", "phrase": "p1"},
+    {"lesson": "teaching-1", "phrase": "p2"},
+    {"lesson": "teaching-4", "phrase": "p1"},
+    {"lesson": "teaching-3", "phrase": "p1"},
+    {"lesson": "teaching-2", "phrase": "p3"},
+    {"lesson": "teaching-5", "phrase": "p1"},
+    {"lesson": "teaching-1", "phrase": "p3"},
+    {"lesson": "teaching-2", "phrase": "p1"},
+    {"lesson": "teaching-3", "phrase": "p2"},
+    {"lesson": "teaching-4", "phrase": "p2"},
+    {"lesson": "teaching-5", "phrase": "p2"},
+    {"lesson": "teaching-2", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"lesson": "teaching-1", "question": "q1"},
+    {"lesson": "teaching-1", "question": "q2"},
+    {"lesson": "teaching-4", "question": "q1"},
+    {"lesson": "teaching-3", "question": "q1"},
+    {"lesson": "teaching-5", "question": "q1"}
+  ]
+}

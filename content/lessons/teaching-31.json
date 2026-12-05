@@ -1,0 +1,73 @@
+{
+  "format": 2,
+  "id": "teaching-31",
+  "topic": "teaching",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una llamada",
+  "goal_es": "Vas a poder decir que ahora no puedes hablar, qué estás esperando y qué están haciendo en una clase, y preguntar si te están escuchando.",
+  "slots": [
+    {"id": "wait", "type": "choice", "ask_es": "¿Qué esperas seguido?", "options": [
+      {"en": "the bus", "es": "la micro", "say": "de bas"},
+      {"en": "my students", "es": "a mis alumnos", "say": "mai STU-dents"},
+      {"en": "a friend", "es": "a un amigo o una amiga", "say": "a frend"},
+      {"en": "my class", "es": "mi clase", "say": "mai klas"},
+      {"en": "my coffee", "es": "mi café", "say": "mai KO-fi"},
+      {"en": "a call", "es": "una llamada", "say": "a kol"}
+    ]},
+    {"id": "wenow", "type": "choice", "ask_es": "En una clase, ¿qué están haciendo ahora?", "options": [
+      {"en": "reading a story", "es": "leyendo un cuento", "say": "RII-ding a STO-ri"},
+      {"en": "singing a song", "es": "cantando una canción", "say": "SING-ing a song"},
+      {"en": "playing a game", "es": "jugando un juego", "say": "PLEI-ing a gueim"},
+      {"en": "taking a test", "es": "haciendo una prueba", "say": "TEI-king a test"},
+      {"en": "watching a video", "es": "viendo un video", "say": "UA-ching a VI-di-ou"},
+      {"en": "working in groups", "es": "trabajando en grupos", "say": "UER-king in grups"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Sorry, I can't talk now.", "es": "Perdón, ahora no puedo hablar.", "say": "SA-ri ai kant tok nau"},
+    {"id": "p2", "en": "I'm waiting for {wait}.", "es": "Estoy esperando {wait}.", "say": "aim UEI-ting for {wait}"},
+    {"id": "p3", "en": "We're {wenow} now.", "es": "Ahora estamos {wenow}.", "say": "uir {wenow} nau"},
+    {"id": "p4", "en": "Are you listening?", "es": "¿Estás escuchando?", "say": "ar iu LI-se-ning", "reply": {"en": "Yes, I am.", "es": "Sí.", "say": "ies ai am"}},
+    {"id": "p5", "en": "Are you working today?", "es": "¿Trabajas hoy?", "say": "ar iu UER-king tu-DEI", "reply": {"en": "No, I'm at home today.", "es": "No, hoy estoy en la casa.", "say": "nou aim at joum tu-DEI"}}
+  ],
+  "words": [
+    {"en": "can't", "es": "no puedo", "say": "kant"},
+    {"en": "waiting", "es": "esperando", "say": "UEI-ting"},
+    {"en": "listening", "es": "escuchando", "say": "LI-se-ning"},
+    {"en": "working", "es": "trabajando", "say": "UER-king"}
+  ],
+  "tip": {
+    "id": "ing-now",
+    "title_es": "Lo que pasa ahora lleva -ing",
+    "scene_es": "Te llaman mientras esperas algo.",
+    "phrases": ["p2"],
+    "focus": ["waiting"],
+    "show": {"kind": "missing", "options": ["waiting", "wait"]},
+    "text_es": "Lo que pasa ahora: «I'm» y la acción con -ing: «I'm waiting».",
+    "why_es": "«Espero» es «I wait». «Estoy esperando», justo ahora, es «I'm waiting». Para lo que pasa en este momento se usa I'm, o We're, y la acción termina en -ing."
+  },
+  "hunt": [
+    {"en": "waiting", "es": "esperando", "say": "UEI-ting"},
+    {"en": "listening", "es": "escuchando", "say": "LI-se-ning"},
+    {"en": "are you ready", "es": "¿están listos?", "say": "ar iu RE-di", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "waiting", "options": ["waiting", "can't", "today"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Can you talk now?", "es": "¿Puedes hablar ahora?", "say": "kan iu tok nau", "answer": "p1", "keywords": ["can't", "talk"]},
+    {"id": "q2", "en": "What are you waiting for?", "es": "¿Qué estás esperando?", "say": "uat ar iu UEI-ting for", "answer": "p2", "keywords": ["waiting"]},
+    {"id": "q3", "en": "What are you doing in class?", "es": "¿Qué están haciendo en clases?", "say": "uat ar iu DU-ing in klas", "answer": "p3", "keywords": ["now"]}
+  ],
+  "review": [
+    {"lesson": "teaching-29", "phrase": "p2"},
+    {"lesson": "teaching-15", "phrase": "p1"}
+  ]
+}
