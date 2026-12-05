@@ -1,0 +1,97 @@
+{
+  "format": 2,
+  "id": "travel-39",
+  "topic": "travel",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que me contó y me dio",
+  "goal_es": "Vas a poder contar cuándo saliste con la persona con quien viajas o quieres viajar, de qué te habló y qué te dio, y preguntar si alguien salió.",
+  "slots": [
+    {"id": "tripmate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien viajas o quieres viajar?", "placeholder_es": "Solo su nombre, por ejemplo: Carmen", "max": 15},
+    {"id": "outwhen", "type": "choice", "ask_es": "¿Cuándo salieron la última vez?", "options": [
+      {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+      {"en": "last weekend", "es": "el fin de semana pasado", "say": "last UIIK-end"},
+      {"en": "last month", "es": "el mes pasado", "say": "last manz"},
+      {"en": "last year", "es": "el año pasado", "say": "last yir"},
+      {"en": "years ago", "es": "hace años", "say": "yirs a-GOU"}
+    ]},
+    {"id": "told", "type": "choice", "ask_es": "¿De qué te habló esa persona la última vez?", "options": [
+      {"en": "a trip", "es": "un viaje", "say": "a trip"},
+      {"en": "a new place", "es": "un lugar nuevo", "say": "a nu pleis"},
+      {"en": "a beach", "es": "una playa", "say": "a biich"},
+      {"en": "a good hotel", "es": "un buen hotel", "say": "a gud jou-TEL"},
+      {"en": "a restaurant", "es": "un restaurante", "say": "a RES-ta-rant"},
+      {"en": "a movie", "es": "una película", "say": "a MU-vi"}
+    ]},
+    {"id": "gave", "type": "choice", "ask_es": "¿Qué te dio alguna vez?", "options": [
+      {"en": "a gift", "es": "un regalo", "say": "a guift"},
+      {"en": "a book", "es": "un libro", "say": "a buk"},
+      {"en": "a map", "es": "un mapa", "say": "a map"},
+      {"en": "some photos", "es": "unas fotos", "say": "sam FOU-tous"},
+      {"en": "a good idea", "es": "una buena idea", "say": "a gud ai-DII-a"},
+      {"en": "a postcard", "es": "una postal", "say": "a POUST-kard"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I went out with {tripmate} {outwhen}.", "es": "Salí con {tripmate} {outwhen}.", "say": "ai uent aut uiz {tripmate} {outwhen}"},
+    {"id": "p2", "en": "{he} told me about {told}.", "es": "Me contó de {told}.", "say": "{he} tould mi a-BAUT {told}"},
+    {"id": "p3", "en": "{he} gave me {gave}.", "es": "Me dio {gave}.", "say": "{he} gueiv mi {gave}"},
+    {"id": "p4", "en": "Did you go out last weekend?", "es": "¿Saliste el fin de semana pasado?", "say": "did iu gou aut last UIIK-end",
+     "reply": {"en": "No, I stayed home.", "es": "No, me quedé en la casa.", "say": "nou ai steid joum"}},
+    {"id": "p5", "en": "We had a good time.", "es": "Lo pasamos bien.", "say": "ui jad a gud taim"}
+  ],
+  "words": [
+    {"en": "out", "es": "afuera (went out: salimos)", "say": "aut"},
+    {"en": "told", "es": "contó, conté", "say": "tould", "note_es": "Es el pasado de tell. Told me about: me contó de."},
+    {"en": "about", "es": "de, sobre", "say": "a-BAUT"},
+    {"en": "gave", "es": "dio, di", "say": "gueiv", "note_es": "Es el pasado de give."},
+    {"en": "weekend", "es": "fin de semana", "say": "UIIK-end"},
+    {"en": "had", "es": "tuvimos, pasamos", "say": "jad", "note_es": "Had a good time: lo pasamos bien."}
+  ],
+  "tip": {
+    "id": "people-past",
+    "title_es": "Me dio: gave, igual para todos",
+    "scene_es": "Cuentas qué te dio esa persona.",
+    "phrases": ["p3", "p2"],
+    "focus": ["gave"],
+    "show": {"kind": "missing", "options": ["gave", "gives"]},
+    "text_es": "En pasado no se agrega s: «gave» sirve para él, para ella y para ti.",
+    "why_es": "En presente, de otra persona se dice gives, con s. En pasado eso desaparece: I gave, she gave, he gave. Una sola forma para todos, como «dio» y «di» pero todavía más simple."
+  },
+  "listen": {
+    "title_es": "Dos amigos hablan en la calle",
+    "lines": [
+      {"who": "a", "en": "Did you go on a trip?", "es": "¿Te fuiste de viaje?", "say": "did iu gou on a trip"},
+      {"who": "b", "en": "I went to the south.", "es": "Fui al sur.", "say": "ai uent tu de sauz"},
+      {"who": "a", "en": "How was it?", "es": "¿Cómo estuvo?", "say": "jau uas it"},
+      {"who": "b", "en": "I was very happy there.", "es": "Allá estaba muy feliz.", "say": "ai uas VE-ri JA-pi der"}
+    ],
+    "gloss": [
+      {"en": "south", "es": "sur", "say": "sauz"}
+    ],
+    "about_es": ["De un viaje al sur", "De un partido de fútbol", "De una comida en la casa"]
+  },
+  "hunt": [
+    {"en": "told", "es": "contó, conté", "say": "tould"},
+    {"en": "gave", "es": "dio, di", "say": "gueiv"},
+    {"en": "she told me", "es": "me contó", "say": "shi tould mi", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "told", "options": ["told", "gave", "had"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When did you see {tripmate}?", "es": "¿Cuándo viste a {tripmate}?", "say": "uen did iu sii {tripmate}", "answer": "p1", "keywords": ["went", "out"]},
+    {"id": "q2", "en": "What did {tripmate} tell you about?", "es": "¿De qué te habló {tripmate}?", "say": "uat did {tripmate} tel iu a-BAUT", "answer": "p2", "keywords": ["told"]},
+    {"id": "q3", "en": "Did you have a good time?", "es": "¿Lo pasaron bien?", "say": "did iu jav a gud taim", "answer": "p5", "keywords": ["had"]}
+  ],
+  "review": [
+    {"lesson": "travel-37", "phrase": "p1"},
+    {"lesson": "travel-21", "phrase": "p1"},
+    {"lesson": "travel-23", "phrase": "p1"}
+  ]
+}
