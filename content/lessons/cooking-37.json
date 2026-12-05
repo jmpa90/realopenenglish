@@ -1,0 +1,337 @@
+{
+  "format": 2,
+  "id": "cooking-37",
+  "topic": "cooking",
+  "lesson": 37,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que preparé el fin de semana",
+  "goal_es": "Vas a poder contar en orden qué preparaste el fin de semana pasado: qué compraste, cuánto cocinaste y con quién comiste.",
+  "slots": [
+    {
+      "id": "lwdish",
+      "type": "choice",
+      "ask_es": "¿Qué preparaste el fin de semana pasado?",
+      "options": [
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "a barbecue",
+          "es": "un asado",
+          "say": "a BAR-bi-kiu"
+        },
+        {
+          "en": "cazuela",
+          "es": "cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "pastel de choclo",
+          "es": "pastel de choclo",
+          "say": "pas-TEL de CHO-klo"
+        },
+        {
+          "en": "a cake",
+          "es": "una torta",
+          "say": "a keik"
+        },
+        {
+          "en": "bread",
+          "es": "pan",
+          "say": "bred"
+        },
+        {
+          "en": "something simple",
+          "es": "algo sencillo",
+          "say": "SAM-zing SIM-pol"
+        }
+      ]
+    },
+    {
+      "id": "fresh",
+      "type": "choice",
+      "ask_es": "¿Qué compraste fresco?",
+      "options": [
+        {
+          "en": "meat",
+          "es": "carne fresca",
+          "say": "miit"
+        },
+        {
+          "en": "vegetables",
+          "es": "verduras frescas",
+          "say": "VECH-ta-bols"
+        },
+        {
+          "en": "fish",
+          "es": "pescado fresco",
+          "say": "fish"
+        },
+        {
+          "en": "corn",
+          "es": "choclo fresco",
+          "say": "korn"
+        },
+        {
+          "en": "tomatoes",
+          "es": "tomates frescos",
+          "say": "to-MEI-tous"
+        }
+      ]
+    },
+    {
+      "id": "hours",
+      "type": "choice",
+      "ask_es": "¿Cuánto rato cocinaste?",
+      "options": [
+        {
+          "en": "thirty minutes",
+          "es": "media hora",
+          "say": "ZER-ti MI-nits"
+        },
+        {
+          "en": "one hour",
+          "es": "una hora",
+          "say": "uan AU-er"
+        },
+        {
+          "en": "two hours",
+          "es": "dos horas",
+          "say": "tu AU-ers"
+        },
+        {
+          "en": "three hours",
+          "es": "tres horas",
+          "say": "zrii AU-ers"
+        },
+        {
+          "en": "all morning",
+          "es": "toda la mañana",
+          "say": "ol MOR-ning"
+        }
+      ]
+    },
+    {
+      "id": "atewith",
+      "type": "choice",
+      "ask_es": "¿Con quién comiste?",
+      "options": [
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "with friends",
+          "es": "con amigos",
+          "say": "uiz frends"
+        },
+        {
+          "en": "with my partner",
+          "es": "con mi pareja",
+          "say": "uiz mai PART-ner"
+        },
+        {
+          "en": "with my kids",
+          "es": "con mis hijos",
+          "say": "uiz mai kids"
+        },
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Last weekend, I made {lwdish}.",
+      "es": "El fin de semana pasado preparé {lwdish}.",
+      "say": "last UIIK-end ai meid {lwdish}"
+    },
+    {
+      "id": "p2",
+      "en": "First, I bought fresh {fresh}.",
+      "es": "Primero compré {fresh}.",
+      "say": "ferst ai bot fresh {fresh}"
+    },
+    {
+      "id": "p3",
+      "en": "Then I cooked for {hours}.",
+      "es": "Después cociné {hours}.",
+      "say": "den ai kukt for {hours}"
+    },
+    {
+      "id": "p4",
+      "en": "After that, I ate {atewith}.",
+      "es": "Después de eso comí {atewith}.",
+      "say": "AF-ter dat ai eit {atewith}"
+    },
+    {
+      "id": "p5",
+      "en": "What did you do last weekend?",
+      "es": "¿Qué hiciste el fin de semana pasado?",
+      "say": "uat did iu du last UIIK-end",
+      "reply": {
+        "en": "I went to the beach.",
+        "es": "Fui a la playa.",
+        "say": "ai uent tu de biich"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "bought",
+      "es": "compré",
+      "say": "bot",
+      "note_es": "Es el pasado de buy."
+    },
+    {
+      "en": "fresh",
+      "es": "fresco, fresca",
+      "say": "fresh"
+    },
+    {
+      "en": "After that",
+      "es": "después de eso",
+      "say": "AF-ter dat"
+    },
+    {
+      "en": "ate",
+      "es": "comí",
+      "say": "eit",
+      "note_es": "Es el pasado de eat."
+    }
+  ],
+  "tip": {
+    "id": "first-then-after",
+    "title_es": "First, then, after that: en orden",
+    "scene_es": "Cuentas cómo fue tu fin de semana en la cocina.",
+    "phrases": [
+      "p4"
+    ],
+    "focus": [
+      "After that"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "After that",
+        "First"
+      ]
+    },
+    "text_es": "Para contar en orden: «First», después «Then» y al final «After that».",
+    "why_es": "En español decimos «primero», «después» y «después de eso». En inglés: First, Then, After that. Van al comienzo de la frase y ordenan la historia."
+  },
+  "sound": {
+    "id": "ed",
+    "title_es": "La -ed de cooked suena como t",
+    "text_es": "En «cooked» la -ed suena como una t corta: «kukt». No se dice «kuk-ed».",
+    "words": [
+      {
+        "en": "cooked",
+        "say": "kukt",
+        "mark": "ed",
+        "mark_say": "t"
+      }
+    ],
+    "why_es": "Después de k, p, s, sh o ch, la -ed del pasado suena como una t pegada: cooked es «kukt», liked es «laikt». Solo después de t o d se oye una sílaba más: started, «STAR-tid»."
+  },
+  "hunt": [
+    {
+      "en": "bought",
+      "es": "compré",
+      "say": "bot"
+    },
+    {
+      "en": "ate",
+      "es": "comí",
+      "say": "eit"
+    },
+    {
+      "en": "really good",
+      "es": "muy rico",
+      "say": "RII-li gud",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "bought",
+      "options": [
+        "bought",
+        "ate",
+        "cooked"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What did you make last weekend?",
+      "es": "¿Qué preparaste el fin de semana pasado?",
+      "say": "uat did iu meik last UIIK-end",
+      "answer": "p1",
+      "keywords": [
+        "made"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you buy?",
+      "es": "¿Qué compraste?",
+      "say": "uat did iu bai",
+      "answer": "p2",
+      "keywords": [
+        "bought"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Who did you eat with?",
+      "es": "¿Con quién comiste?",
+      "say": "ju did iu iit uiz",
+      "answer": "p4",
+      "keywords": [
+        "ate"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-33",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-25",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-27",
+      "phrase": "p3"
+    }
+  ]
+}
