@@ -182,6 +182,10 @@ SLOT_NAME = _obj({"id": S, "type": {"type": "string", "enum": ["name"]}, "ask_es
                   "name_of": NAME_OF}, optional=("max",))
 EXERCISE_PLAIN = _obj({"type": {"type": "string", "enum": ["choose_meaning", "choose_phrase", "order_words"]}, "phrase": S})
 EXERCISE_GAP = _obj({"type": {"type": "string", "enum": ["fill_gap"]}, "phrase": S, "gap": S, "options": STRS})
+# «Fíjate» (spec 4.2, "Tip"): the point is shown in the learner's phrase by one of three pictures.
+SHOW = {"anyOf": [_obj({"kind": {"type": "string", "enum": ["missing"]}, "options": STRS}),
+                  _obj({"kind": {"type": "string", "enum": ["place"]}}),
+                  _obj({"kind": {"type": "string", "enum": ["match"]}, "chunks": {"type": "array", "items": _obj({"es": S, "en": S})}})]}
 LESSON = _obj({
     "format": {"type": "integer", "enum": [2]}, "id": S, "topic": S, "lesson": {"type": "integer", "enum": [1, 2, 3]},
     "kind": {"type": "string", "enum": ["lesson"]}, "level": {"type": "string", "enum": ["a0"]},
@@ -189,8 +193,10 @@ LESSON = _obj({
     "slots": {"type": "array", "items": {"anyOf": [SLOT_CHOICE, SLOT_NAME]}},
     "phrases": {"type": "array", "items": _obj({"id": S, "en": S, "es": S, "say": S})},
     "words": {"type": "array", "items": _obj({"en": S, "es": S, "say": S, "note_es": S}, optional=("note_es",))},
-    "tip": _obj({"id": S, "title_es": S, "text_es": S, "phrases": STRS}),
-    "sound": _obj({"id": S, "title_es": S, "text_es": S, "words": {"type": "array", "items": _obj({"en": S, "say": S})}}),
+    "tip": _obj({"id": S, "title_es": S, "scene_es": S, "phrases": STRS, "focus": STRS, "show": SHOW, "text_es": S, "why_es": S},
+                optional=("why_es",)),
+    "sound": _obj({"id": S, "title_es": S, "text_es": S, "why_es": S, "words": {"type": "array", "items": _obj(
+        {"en": S, "say": S, "mark": S, "mark_say": S}, optional=("mark_say",))}}, optional=("why_es",)),
     "hunt": {"type": "array", "items": _obj({"en": S, "es": S, "say": S, "heard": {"type": "boolean"}}, optional=("heard",))},
     "exercises": {"type": "array", "items": {"anyOf": [EXERCISE_PLAIN, EXERCISE_GAP]}},
     "dialogue": {"type": "array", "items": _obj({"id": S, "en": S, "es": S, "say": S, "answer": S, "keywords": STRS})},

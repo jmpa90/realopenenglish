@@ -130,7 +130,14 @@ A row adds to the rows above it.
   (`{name}`, `{pron}`, `{poss}`; in `my-interest` also `{thing}`, `{do}` and, in Spanish only, `{doinf}`).
   With `{pron}`, the Spanish is `{pron} es …` or `{pron} está …`; with `{poss}`, the Spanish says "Su".
 - `words`: the new words and chunks, with an optional `note_es`.
-- `tip`, `sound`: one each, in Spanish, by contrast with Spanish, in everyday words.
+- `tip`: one point, **shown in the learner's own phrase, not told** (spec 4.2, "Tip"). `scene_es` is the moment
+  ("Alguien te pregunta a qué te dedicas."); `phrases[0]` is the phrase it is shown in; `focus` names what to mark
+  inside the English (`"a"`, `"going to"`, `"{pron}"`, `"plant<s>"`) and must be there with every option of the
+  slot; `show` is the picture: `missing` (a hole and two or three words to tap), `place` (three places to tap) or
+  `match` (piece by piece over the Spanish); `text_es` says what the picture showed in at most 140 characters and two
+  sentences; `why_es` (optional) is the longer reason, behind «¿Por qué?».
+- `sound`: one sound; each example word carries `mark`, the letters that make it (`"or"`, or `"exercis<e>"`), and
+  `mark_say` for the respelling. The same short `text_es` and optional `why_es`.
 - `hunt`: three `{en, es, say}`.
 - `exercises`: 5 or 6, at least three types, every phrase practised once or twice.
 - `dialogue`: `q1` to `q3`, each answered by a different statement of the lesson; `q1` and `q2` by core
@@ -232,7 +239,8 @@ topic with all twelve.
 - [ ] Later sessions reuse words and slots of earlier ones; `review` picks the phrases most worth
       remembering.
 - [ ] Each `fill_gap` has one right answer only, given the Spanish shown.
-- [ ] The tip explains by contrast with Spanish, in everyday words, and quotes phrases of the lesson.
+- [ ] The tip is seen at a glance: read only the scene, the phrase with its mark and the two lines. Is the point
+      there without opening «¿Por qué?»?
 - [ ] `hunt` words are ones the learner is likely to hear in real content about the topic.
 - [ ] A person who knows the topic would not find anything odd or wrong.
 
@@ -264,6 +272,8 @@ topic with all twelve.
 | A distractor that also works | *I ___ Formula 1*: like / watch | words of another kind: like / my / team |
 | A question harder than its answer | *How often do you usually train?* | *Do you train every week?* |
 | A tip in grammar jargon | "El adjetivo antecede al sustantivo" | "Primero cómo es, después la cosa" |
+| A tip that tells | nine lines on «a» and «an» | the learner's phrase with a hole, «a» and «an» to tap, two lines |
+| A focus some option does not have | `"focus": ["a"]` with the option "an engineer" | `["a", "an"]` |
 | A `hunt` line that states a fact | *Hamilton wins* | *lights out*, *what a race* |
 | A checkpoint with something new | a new question in session 6 | only entries that point at earlier sessions |
 | Assuming a life | *I play with my kids.* | a slot with options, none preselected |
