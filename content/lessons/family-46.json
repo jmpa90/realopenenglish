@@ -1,0 +1,333 @@
+{
+  "format": 2,
+  "id": "family-46",
+  "topic": "family",
+  "lesson": 46,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Juntémonos",
+  "goal_es": "Vas a poder invitar a tu familia a tu casa, ofrecer llevar algo y proponer qué hacer después de almorzar.",
+  "slots": [
+    {
+      "id": "famname",
+      "type": "name",
+      "name_of": "person",
+      "ask_es": "¿Cómo se llama alguien de tu familia que ves seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Mateo",
+      "max": 20
+    },
+    {
+      "id": "letday",
+      "type": "choice",
+      "ask_es": "¿Qué día te acomoda juntarte con tu familia?",
+      "options": [
+        {
+          "en": "Friday",
+          "es": "viernes",
+          "say": "FRAI-dei"
+        },
+        {
+          "en": "Saturday",
+          "es": "sábado",
+          "say": "SA-ter-dei"
+        },
+        {
+          "en": "Sunday",
+          "es": "domingo",
+          "say": "SAN-dei"
+        },
+        {
+          "en": "Monday",
+          "es": "lunes",
+          "say": "MAN-dei"
+        },
+        {
+          "en": "Tuesday",
+          "es": "martes",
+          "say": "TUS-dei"
+        },
+        {
+          "en": "Wednesday",
+          "es": "miércoles",
+          "say": "UENS-dei"
+        },
+        {
+          "en": "Thursday",
+          "es": "jueves",
+          "say": "ZERS-dei"
+        }
+      ]
+    },
+    {
+      "id": "illbring",
+      "type": "choice",
+      "ask_es": "Si te juntas con tu familia, ¿qué te gusta llevar?",
+      "options": [
+        {
+          "en": "the bread",
+          "es": "el pan",
+          "say": "de bred"
+        },
+        {
+          "en": "dessert",
+          "es": "el postre",
+          "say": "di-SERT"
+        },
+        {
+          "en": "the drinks",
+          "es": "las bebidas",
+          "say": "de drinks"
+        },
+        {
+          "en": "a salad",
+          "es": "una ensalada",
+          "say": "a SA-lad"
+        },
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "a cake",
+          "es": "una torta",
+          "say": "a keik"
+        },
+        {
+          "en": "the wine",
+          "es": "el vino",
+          "say": "de uain"
+        },
+        {
+          "en": "ice cream",
+          "es": "helado",
+          "say": "ais kriim"
+        }
+      ]
+    },
+    {
+      "id": "letdo",
+      "type": "choice",
+      "ask_es": "Después de almorzar, ¿qué te gusta hacer?",
+      "options": [
+        {
+          "en": "go walking",
+          "es": "salgamos a caminar",
+          "say": "gou UO-king"
+        },
+        {
+          "en": "play cards",
+          "es": "juguemos cartas",
+          "say": "plei kards"
+        },
+        {
+          "en": "watch a movie",
+          "es": "veamos una película",
+          "say": "uach a MU-vi"
+        },
+        {
+          "en": "rest a little",
+          "es": "descansemos un rato",
+          "say": "rest a LI-tol"
+        },
+        {
+          "en": "take photos",
+          "es": "saquemos fotos",
+          "say": "teik FOU-tous"
+        },
+        {
+          "en": "have tea",
+          "es": "tomemos once",
+          "say": "jav tii"
+        },
+        {
+          "en": "talk",
+          "es": "conversemos",
+          "say": "tok"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Let's have lunch on {letday}.",
+      "es": "Almorcemos el {letday}.",
+      "say": "lets jav lanch on {letday}"
+    },
+    {
+      "id": "p2",
+      "en": "Do you want to come to my house?",
+      "es": "¿Quieres venir a mi casa?",
+      "say": "du iu uant tu kam tu mai jaus",
+      "reply": {
+        "en": "Sure. Thank you.",
+        "es": "Claro. Gracias.",
+        "say": "shur zank iu"
+      }
+    },
+    {
+      "id": "p3",
+      "en": "I'll bring {illbring}.",
+      "es": "Yo llevo {illbring}.",
+      "say": "ail bring {illbring}"
+    },
+    {
+      "id": "p4",
+      "en": "Let's {letdo} after lunch.",
+      "es": "Después de almorzar, {letdo}.",
+      "say": "lets {letdo} AF-ter lanch"
+    },
+    {
+      "id": "p5",
+      "en": "{famname} can come too.",
+      "es": "{famname} también puede venir.",
+      "say": "{famname} kan kam tu"
+    }
+  ],
+  "words": [
+    {
+      "en": "Let's",
+      "es": "(hagamos algo juntos)",
+      "say": "lets",
+      "note_es": "Let's have lunch: «almorcemos»."
+    },
+    {
+      "en": "come",
+      "es": "venir",
+      "say": "kam"
+    },
+    {
+      "en": "I'll",
+      "es": "yo (ofrezco hacer algo)",
+      "say": "ail",
+      "note_es": "I'll bring the bread: «yo llevo el pan»."
+    },
+    {
+      "en": "bring",
+      "es": "llevar, traer",
+      "say": "bring"
+    },
+    {
+      "en": "too",
+      "es": "también",
+      "say": "tu",
+      "note_es": "Va al final: can come too."
+    }
+  ],
+  "tip": {
+    "id": "lets",
+    "title_es": "Para proponer: «Let's»",
+    "scene_es": "Invitas a tu familia a almorzar.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "Let's"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Let's",
+        "I'm"
+      ]
+    },
+    "text_es": "«Let's» y la acción es «hagamos algo juntos»: «Let's have lunch» es «almorcemos»."
+  },
+  "hunt": [
+    {
+      "en": "Let's",
+      "es": "hagamos",
+      "say": "lets"
+    },
+    {
+      "en": "bring",
+      "es": "llevar",
+      "say": "bring"
+    },
+    {
+      "en": "sounds good",
+      "es": "me parece bien",
+      "say": "saunds gud",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "bring",
+      "options": [
+        "bring",
+        "come",
+        "after"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When can we have lunch?",
+      "es": "¿Cuándo podemos almorzar?",
+      "say": "uen kan ui jav lanch",
+      "answer": "p1",
+      "keywords": [
+        "let's"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What can you bring?",
+      "es": "¿Qué puedes llevar?",
+      "say": "uat kan iu bring",
+      "answer": "p3",
+      "keywords": [
+        "bring"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What do we do after lunch?",
+      "es": "¿Qué hacemos después de almorzar?",
+      "say": "uat du ui du AF-ter lanch",
+      "answer": "p4",
+      "keywords": [
+        "after"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-36",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-40",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-28",
+      "phrase": "p1"
+    }
+  ]
+}

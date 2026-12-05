@@ -1,0 +1,305 @@
+{
+  "format": 2,
+  "id": "family-48",
+  "topic": "family",
+  "lesson": 48,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Comparar",
+  "goal_es": "Vas a poder comparar a alguien de tu familia contigo, decir cómo está tu familia ahora y ofrecer mostrar fotos antiguas.",
+  "slots": [
+    {
+      "id": "famname",
+      "type": "name",
+      "name_of": "person",
+      "ask_es": "¿Cómo se llama alguien de tu familia que ves seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Mateo",
+      "max": 20
+    },
+    {
+      "id": "compare",
+      "type": "choice",
+      "ask_es": "Comparado contigo, esa persona es…",
+      "options": [
+        {
+          "en": "older",
+          "es": "mayor",
+          "say": "OUL-der"
+        },
+        {
+          "en": "younger",
+          "es": "menor",
+          "say": "IANG-guer"
+        },
+        {
+          "en": "stronger",
+          "es": "más fuerte",
+          "say": "STRON-guer"
+        },
+        {
+          "en": "smarter",
+          "es": "más inteligente",
+          "say": "SMAR-ter"
+        },
+        {
+          "en": "happier",
+          "es": "más feliz",
+          "say": "JA-pi-er"
+        },
+        {
+          "en": "more patient",
+          "es": "más paciente",
+          "say": "mor PEI-shent"
+        }
+      ]
+    },
+    {
+      "id": "famnow",
+      "type": "choice",
+      "ask_es": "¿Cómo está tu familia ahora, comparada con antes?",
+      "options": [
+        {
+          "en": "bigger",
+          "es": "más grande",
+          "say": "BI-guer"
+        },
+        {
+          "en": "smaller",
+          "es": "más chica",
+          "say": "SMO-ler"
+        },
+        {
+          "en": "closer",
+          "es": "más unida",
+          "say": "KLOU-ser"
+        },
+        {
+          "en": "quieter",
+          "es": "más tranquila",
+          "say": "KUAI-e-ter"
+        },
+        {
+          "en": "louder",
+          "es": "más ruidosa",
+          "say": "LAU-der"
+        },
+        {
+          "en": "happier",
+          "es": "más feliz",
+          "say": "JA-pi-er"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{famname} is {compare} than me.",
+      "es": "{famname} es {compare} que yo.",
+      "say": "{famname} is {compare} dan mi"
+    },
+    {
+      "id": "p2",
+      "en": "My family is {famnow} now.",
+      "es": "Mi familia está {famnow} ahora.",
+      "say": "mai FA-mi-li is {famnow} nau"
+    },
+    {
+      "id": "p3",
+      "en": "It's always better with family.",
+      "es": "Siempre es mejor en familia.",
+      "say": "its OL-ueis BE-ter uiz FA-mi-li"
+    },
+    {
+      "id": "p4",
+      "en": "{he} talks more than me.",
+      "es": "Habla más que yo.",
+      "say": "{he} toks mor dan mi"
+    },
+    {
+      "id": "p5",
+      "en": "Do you want to see my old photos?",
+      "es": "¿Quieres ver mis fotos antiguas?",
+      "say": "du iu uant tu sii mai ould FOU-tous",
+      "reply": {
+        "en": "Yes, please.",
+        "es": "Sí, por favor.",
+        "say": "ies pliis"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "than",
+      "es": "que (al comparar)",
+      "say": "dan",
+      "note_es": "Taller than me: «más alto que yo»."
+    },
+    {
+      "en": "better",
+      "es": "mejor",
+      "say": "BE-ter"
+    },
+    {
+      "en": "talks",
+      "es": "habla",
+      "say": "toks"
+    },
+    {
+      "en": "old",
+      "es": "antiguo, viejo",
+      "say": "ould"
+    }
+  ],
+  "tip": {
+    "id": "comparing",
+    "title_es": "Para comparar: -er y «than»",
+    "scene_es": "Comparas a esa persona contigo.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "than"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "than",
+        "that",
+        "then"
+      ]
+    },
+    "text_es": "«Más alto que yo» es «taller than me»: la palabra lleva -er y después va «than»."
+  },
+  "listen": {
+    "title_es": "Dos hermanas hablan por teléfono",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Do you want to come on Sunday?",
+        "es": "¿Quieres venir el domingo?",
+        "say": "du iu uant tu kam on SAN-dei"
+      },
+      {
+        "who": "b",
+        "en": "OK. I'll bring a cake.",
+        "es": "Ya. Yo llevo una torta.",
+        "say": "ou-KEI ail bring a keik"
+      },
+      {
+        "who": "a",
+        "en": "Great. Let's eat together.",
+        "es": "Genial. Comamos juntos.",
+        "say": "greit lets iit tu-GUE-der"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "cake",
+        "es": "torta",
+        "say": "keik"
+      }
+    ],
+    "about_es": [
+      "De juntarse el domingo",
+      "De un partido",
+      "Del clima"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "than",
+      "es": "que",
+      "say": "dan"
+    },
+    {
+      "en": "better",
+      "es": "mejor",
+      "say": "BE-ter"
+    },
+    {
+      "en": "family photo",
+      "es": "foto familiar",
+      "say": "FA-mi-li FOU-tou",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "better",
+      "options": [
+        "better",
+        "than",
+        "talks"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Is {famname} older than you?",
+      "es": "¿{famname} es mayor que tú?",
+      "say": "is {famname} OUL-der dan iu",
+      "answer": "p1",
+      "keywords": [
+        "than"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How is your family now?",
+      "es": "¿Cómo está tu familia ahora?",
+      "say": "jau is ior FA-mi-li nau",
+      "answer": "p2",
+      "keywords": [
+        "now"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is it better with family?",
+      "es": "¿Es mejor en familia?",
+      "say": "is it BE-ter uiz FA-mi-li",
+      "answer": "p3",
+      "keywords": [
+        "better"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-46",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-46",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "family-42",
+      "phrase": "p2"
+    }
+  ]
+}
