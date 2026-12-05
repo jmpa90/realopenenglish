@@ -14,6 +14,11 @@ DL11 = "content/lessons/daily-life-11.json"    # match: I'm going to, piece by p
 G2 = "content/lessons/gardening-2.json"        # match with the end of a word: plant<s>
 
 
+def sound(change):
+    """run_copy's arguments so that the example lesson of unit 5 is in the copy, its sound changed by `change`."""
+    return base.with_example(lambda d: change(d["sound"]))
+
+
 def tip(**kw):
     return lambda d: d["tip"].update(kw)
 
@@ -31,7 +36,8 @@ class NoticeRules(unittest.TestCase):
         self.accepts(tip(text_es="Va «a» antes: «I'm a nurse.». Con vocal, «an»."), DS1)   # a quoted phrase keeps its stop
         self.rejects("tip.why_es: 3", tip(why_es="x" * 321), DS1)
         self.rejects("the limit is 80", tip(scene_es="Alguien que no conoces te pregunta en una reunión a qué te dedicas tú ahora mismo."), DS1)
-        self.rejects("sound.text_es", lambda d: d["sound"].update(text_es="Se dice así. " * 12), DS1)
+        # a sound is a lesson of unit 5 or later (docs/examples/daily-life-21): units 1 to 4 have none
+        self.rejects("sound.text_es", **sound(lambda s: s.update(text_es="Se dice así. " * 12)))
         self.accepts(lambda d: d["tip"].pop("why_es"), DS1)   # the longer reason is optional
 
     def test_the_focus_is_named_and_is_in_the_phrase(self):
@@ -64,13 +70,14 @@ class NoticeRules(unittest.TestCase):
         self.accepts(lambda d: d["tip"]["show"]["chunks"].insert(1, {"es": "de verdad", "en": ""}), DL11)   # Spanish says it, English does not
 
     def test_the_sound_marks_its_letters(self):
-        self.rejects("an example has exactly en, say and mark", lambda d: d["sound"]["words"][0].pop("mark"), DS1)
-        self.rejects("mark: the letters of 'work'", lambda d: d["sound"]["words"][0].update(mark="ea"), DS1)
-        self.rejects("mark: the letters of 'work'", lambda d: d["sound"]["words"][0].update(mark="wor<d>"), DS1)
-        self.rejects("mark_say: the letters of 'uerk'", lambda d: d["sound"]["words"][0].update(mark_say="or"), DS1)
-        self.accepts(lambda d: d["sound"]["words"][0].update(mark="w<or>k", mark_say="u<er>k"), DS1)
-        self.accepts(lambda d: d["sound"]["words"][0].pop("mark_say"), DS1)
-
+        # daily-life-21 (docs/examples/), a lesson of unit 5: its sound has one word, likes «laiks», marked s / s
+        word = lambda **kw: sound(lambda s: s["words"][0].update(kw))
+        self.rejects("an example has exactly en, say and mark", **sound(lambda s: s["words"][0].pop("mark")))
+        self.rejects("mark: the letters of 'likes'", **word(mark="ea"))
+        self.rejects("mark: the letters of 'likes'", **word(mark="like<d>"))
+        self.rejects("mark_say: the letters of 'laiks'", **word(mark_say="or"))
+        self.accepts(**word(mark="like<s>", mark_say="laik<s>"))
+        self.accepts(**sound(lambda s: s["words"][0].pop("mark_say")))
 
 if __name__ == "__main__":
     unittest.main()

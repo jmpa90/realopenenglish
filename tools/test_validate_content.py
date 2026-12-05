@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 F1 = "content/lessons/formula1-1.json"
 F5 = "content/lessons/formula1-5.json"
+EX21 = "daily-life-21"                         # docs/examples/: a lesson of unit 5, with a sound
 F6 = "content/lessons/formula1-6.json"
 F8 = "content/lessons/formula1-8.json"
 
@@ -61,6 +62,19 @@ def generic_lesson():
             {"id": "q3", "en": "Are you a fan?", "es": "¿Eres fan?", "say": "ar iu a fan",
              "answer": "p4", "keywords": ["fan"]}],
     }
+
+
+def with_example(mutate=None, also=None):
+    """run_copy's `write` and `remove` so that the two example lessons of docs/examples/ stand in for daily-life 17 on:
+    daily-life-17 and daily-life-21, a lesson of unit 5, the first unit whose lessons may carry a sound (the written
+    lessons after session 16 leave the copy, as in tools/test_units.py). `mutate` changes daily-life-21; `also` adds
+    files made from the pair (a second lesson with the same sound)."""
+    ex = {x: json.loads((ROOT / f"docs/examples/{x}.json").read_text(encoding="utf-8")) for x in ("daily-life-17", EX21)}
+    if mutate:
+        mutate(ex[EX21])
+    files = {f"content/lessons/{x}.json": d for x, d in ex.items()}
+    files.update(also(ex) if also else {})
+    return {"write": files, "remove": ("daily-life-1[7-9].json", "daily-life-[2-9][0-9].json")}
 
 
 class ValidatorTest(unittest.TestCase):
@@ -253,7 +267,10 @@ class ValidatorTest(unittest.TestCase):
         self.rejects("goes up to session 3", lambda d: d.update(topic="soccer", id="soccer-5"), F5)
         self.rejects("differs from the same slot", lambda d: d["slots"][3].update(ask_es="¿Con quién?"), F8)
         self.rejects("has no phrase", lambda d: d["review"][0].update(phrase="p9"), F8)
-        self.rejects("already the sound", lambda d: d["sound"].update(id="silent-e"), F5)
+        # a sound is used once per topic in its stretch of the course: a second lesson of unit 5 with daily-life-21's
+        again = lambda ex: {"content/lessons/daily-life-23.json": dict(ex[EX21], id="daily-life-23", lesson=23)}
+        self.accepts(**with_example())
+        self.rejects("sound 'final' was already the sound of session 21 of daily-life", **with_example(also=again))
 
     # ----- rules added when the batches were merged -----
     def test_both_genders_spanish(self):
@@ -305,13 +322,21 @@ class ValidatorTest(unittest.TestCase):
         self.rejects("review names core phrases only", lambda d: d["review"][0].update(phrase="p4"), F8)
 
     def test_small_allowances(self):
-        fam = "content/lessons/family-1.json"  # teaches "I live" and has "live" alone in its sound
+        fam = "content/lessons/family-1.json"  # teaches "I live"
 
         def verb_as_adverb(d):
             for p in d["phrases"]:
                 p["say"] = p["say"].replace("ai liv ", "ai laiv ")
         self.rejects("'live' must be respelled liv", verb_as_adverb, fam)
-        self.accepts(lambda d: [w.update(say="laiv") for w in d["sound"]["words"] if w["en"] == "live"], fam)
+
+        def live_alone(say):  # "live" alone in a sound (a lesson of unit 5: earlier ones have no sound) is either word
+            def mutate(d):
+                d["slots"][2]["options"][0] = {"en": "live music", "es": "la música en vivo", "say": "laiv MIU-sik"}
+                d["sound"].update(id="long-i", words=[{"en": "live", "say": say, "mark": "i"}])
+            return with_example(mutate)
+        self.accepts(**live_alone("liv"))
+        self.accepts(**live_alone("laiv"))
+        self.rejects("'live'", **live_alone("lev"))
         self.accepts(lambda d: d["tip"].update(text_es=d["tip"]["text_es"] + " Se pregunta «Do you like it?»."))
         self.rejects("opening mark", lambda d: d["tip"].update(text_es=d["tip"]["text_es"] + " Se pregunta así?"))
 
