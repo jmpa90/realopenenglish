@@ -1,0 +1,270 @@
+{
+  "format": 2,
+  "id": "data-science-31",
+  "topic": "data-science",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En una videollamada",
+  "goal_es": "Vas a poder avisar que compartes tu pantalla, preguntar si la ven, decir qué estás mostrando y avisar que no escuchas.",
+  "slots": [
+    {
+      "id": "show",
+      "type": "choice",
+      "ask_es": "¿Qué muestras cuando compartes tu pantalla?",
+      "options": [
+        {
+          "en": "a chart",
+          "es": "un gráfico",
+          "say": "a chart"
+        },
+        {
+          "en": "the dashboard",
+          "es": "el dashboard",
+          "say": "de DASH-bord"
+        },
+        {
+          "en": "the results",
+          "es": "los resultados",
+          "say": "de ri-SALTS"
+        },
+        {
+          "en": "my code",
+          "es": "mi código",
+          "say": "mai koud"
+        },
+        {
+          "en": "a table",
+          "es": "una tabla",
+          "say": "a TEI-bol"
+        },
+        {
+          "en": "the report",
+          "es": "el informe",
+          "say": "de ri-PORT"
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "type": "choice",
+      "ask_es": "En el trabajo, ¿qué esperas seguido?",
+      "options": [
+        {
+          "en": "the data",
+          "es": "los datos",
+          "say": "de DEI-ta"
+        },
+        {
+          "en": "the results",
+          "es": "los resultados",
+          "say": "de ri-SALTS"
+        },
+        {
+          "en": "an email",
+          "es": "un correo",
+          "say": "an II-meil"
+        },
+        {
+          "en": "an answer",
+          "es": "una respuesta",
+          "say": "an AN-ser"
+        },
+        {
+          "en": "a meeting",
+          "es": "una reunión",
+          "say": "a MII-ting"
+        },
+        {
+          "en": "the query",
+          "es": "la consulta",
+          "say": "de KUI-ri"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'm sharing my screen.",
+      "es": "Estoy compartiendo mi pantalla.",
+      "say": "aim SHE-ring mai skriin"
+    },
+    {
+      "id": "p2",
+      "en": "Can you see my screen?",
+      "es": "¿Ves mi pantalla?",
+      "say": "kan iu sii mai skriin",
+      "reply": {
+        "en": "Yes, I can see it.",
+        "es": "Sí, la veo.",
+        "say": "ies ai kan sii it"
+      }
+    },
+    {
+      "id": "p3",
+      "en": "Now I'm showing you {show}.",
+      "es": "Ahora te estoy mostrando {show}.",
+      "say": "nau aim SHOU-ing iu {show}"
+    },
+    {
+      "id": "p4",
+      "en": "Sorry, I can't hear you.",
+      "es": "Perdón, no te escucho.",
+      "say": "SA-ri ai kant jir iu"
+    },
+    {
+      "id": "p5",
+      "en": "I'm waiting for {wait}.",
+      "es": "Estoy esperando {wait}.",
+      "say": "aim UEI-ting for {wait}"
+    }
+  ],
+  "words": [
+    {
+      "en": "sharing",
+      "es": "compartiendo",
+      "say": "SHE-ring"
+    },
+    {
+      "en": "screen",
+      "es": "pantalla",
+      "say": "skriin"
+    },
+    {
+      "en": "see",
+      "es": "ver",
+      "say": "sii"
+    },
+    {
+      "en": "showing",
+      "es": "mostrando",
+      "say": "SHOU-ing"
+    },
+    {
+      "en": "hear",
+      "es": "escuchar, oír",
+      "say": "jir"
+    },
+    {
+      "en": "waiting",
+      "es": "esperando",
+      "say": "UEI-ting"
+    },
+    {
+      "en": "for",
+      "es": "para, por",
+      "say": "for",
+      "note_es": "«I'm waiting for…» es «estoy esperando…»."
+    }
+  ],
+  "tip": {
+    "id": "ing-now",
+    "title_es": "Lo que pasa ahora termina en -ing",
+    "scene_es": "En una videollamada, avisas que compartes tu pantalla.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "sharing"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "sharing",
+        "share"
+      ]
+    },
+    "text_es": "Lo que pasa ahora: «I'm» y la acción con -ing: «I'm sharing my screen»."
+  },
+  "hunt": [
+    {
+      "en": "screen",
+      "es": "pantalla",
+      "say": "skriin"
+    },
+    {
+      "en": "sharing",
+      "es": "compartiendo",
+      "say": "SHE-ring"
+    },
+    {
+      "en": "you're on mute",
+      "es": "tu micrófono está apagado",
+      "say": "iur on miut",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "hear",
+      "options": [
+        "hear",
+        "screen",
+        "for"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Are you sharing your screen?",
+      "es": "¿Estás compartiendo tu pantalla?",
+      "say": "ar iu SHE-ring ior skriin",
+      "answer": "p1",
+      "keywords": [
+        "sharing",
+        "screen"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What are you showing?",
+      "es": "¿Qué estás mostrando?",
+      "say": "uat ar iu SHOU-ing",
+      "answer": "p3",
+      "keywords": [
+        "showing"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Can you hear me?",
+      "es": "¿Me escuchas?",
+      "say": "kan iu jir mi",
+      "answer": "p4",
+      "keywords": [
+        "can't",
+        "hear"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-29",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "data-science-29",
+      "phrase": "p3"
+    }
+  ]
+}
