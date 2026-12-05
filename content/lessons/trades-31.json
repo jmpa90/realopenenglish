@@ -1,0 +1,72 @@
+{
+  "format": 2,
+  "id": "trades-31",
+  "topic": "trades",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una llamada en el trabajo",
+  "goal_es": "Vas a poder decir que ahora no puedes hablar, qué estás esperando y qué protección llevas puesta, y preguntar si la otra persona trabaja hoy.",
+  "slots": [
+    {"id": "wait", "type": "choice", "ask_es": "Cuando esperas en el trabajo, ¿qué esperas?", "options": [
+      {"en": "the bus", "es": "la micro", "say": "de bas"},
+      {"en": "a client", "es": "a un cliente", "say": "a KLAI-ent"},
+      {"en": "the materials", "es": "los materiales", "say": "de ma-TI-ri-als"},
+      {"en": "my helper", "es": "a mi ayudante", "say": "mai JEL-per"},
+      {"en": "the truck", "es": "el camión", "say": "de trak"},
+      {"en": "my lunch", "es": "mi almuerzo", "say": "mai lanch"}
+    ]},
+    {"id": "gear", "type": "choice", "ask_es": "¿Qué usas siempre para cuidarte?", "options": [
+      {"en": "gloves", "es": "guantes", "say": "glavs"},
+      {"en": "a hard hat", "es": "casco", "say": "a jard jat"},
+      {"en": "safety glasses", "es": "lentes de seguridad", "say": "SEIF-ti GLA-sis"},
+      {"en": "safety boots", "es": "zapatos de seguridad", "say": "SEIF-ti buts"},
+      {"en": "a mask", "es": "mascarilla", "say": "a mask"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Sorry, I can't talk now.", "es": "Perdón, ahora no puedo hablar.", "say": "SA-ri ai kant tok nau"},
+    {"id": "p2", "en": "I'm waiting for {wait}.", "es": "Estoy esperando {wait}.", "say": "aim UEI-ting for {wait}"},
+    {"id": "p3", "en": "I'm wearing {gear}.", "es": "Estoy con {gear}.", "say": "aim UE-ring {gear}"},
+    {"id": "p4", "en": "I'm getting ready for work.", "es": "Me estoy preparando para ir al trabajo.", "say": "aim GUE-ting RE-di for uerk"},
+    {"id": "p5", "en": "Are you working today?", "es": "¿Trabajas hoy?", "say": "ar iu UER-king tu-DEI", "reply": {"en": "No, I'm at home today.", "es": "No, hoy estoy en la casa.", "say": "nou aim at joum tu-DEI"}}
+  ],
+  "words": [
+    {"en": "can't", "es": "no puedo", "say": "kant"},
+    {"en": "waiting", "es": "esperando", "say": "UEI-ting"},
+    {"en": "wearing", "es": "usando, con (algo puesto)", "say": "UE-ring"},
+    {"en": "getting ready", "es": "preparándome", "say": "GUE-ting RE-di"},
+    {"en": "today", "es": "hoy", "say": "tu-DEI"}
+  ],
+  "tip": {
+    "id": "ing-now",
+    "title_es": "Lo que pasa ahora lleva -ing",
+    "scene_es": "Te llaman mientras esperas algo.",
+    "phrases": ["p2"],
+    "focus": ["waiting"],
+    "show": {"kind": "missing", "options": ["waiting", "wait"]},
+    "text_es": "Lo que pasa ahora: «I'm» y la acción con -ing: «I'm waiting».",
+    "why_es": "«Espero» es «I wait». «Estoy esperando», justo ahora, es «I'm waiting». Para lo que pasa en este momento se usa I'm y la acción termina en -ing."
+  },
+  "hunt": [
+    {"en": "waiting", "es": "esperando", "say": "UEI-ting"},
+    {"en": "wearing", "es": "usando, con algo puesto", "say": "UE-ring"},
+    {"en": "almost ready", "es": "casi listo", "say": "OL-moust RE-di", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "waiting", "options": ["waiting", "getting", "wearing"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Can you talk now?", "es": "¿Puedes hablar ahora?", "say": "kan iu tok nau", "answer": "p1", "keywords": ["can't", "talk"]},
+    {"id": "q2", "en": "What are you waiting for?", "es": "¿Qué estás esperando?", "say": "uat ar iu UEI-ting for", "answer": "p2", "keywords": ["waiting"]},
+    {"id": "q3", "en": "Are you wearing your safety gear?", "es": "¿Estás con tu protección?", "say": "ar iu UE-ring ior SEIF-ti guir", "answer": "p3", "keywords": ["wearing"]}
+  ],
+  "review": [
+    {"lesson": "trades-29", "phrase": "p2"},
+    {"lesson": "trades-15", "phrase": "p1"}
+  ]
+}
