@@ -126,7 +126,7 @@ def check_catalogue(rep, cat, owner):
     ids = {}
     for i, t in enumerate(topics):
         w = f"{where}: topics[{i}]"
-        extra = set(t) - {"id", "kind", "name_es", "emoji", "sessions", "search_en", "keywords", "fallback", "gate"}
+        extra = set(t) - {"id", "kind", "name_es", "emoji", "sessions", "search_en", "keywords", "broad", "fallback", "gate"}
         if extra:
             rep.add(w, f"unknown fields {sorted(extra)}")
         tid = t.get("id", "")
@@ -153,6 +153,13 @@ def check_catalogue(rep, cat, owner):
             rep.add(w, f"{tid}: at least 8 keywords")
         for kw in kws:
             check_keyword(rep, w, kw, owner, f"topic {tid}")
+        # 'broad': keywords that name a field of their own, which this topic only shelters (docs/lesson-generator.md).
+        if "broad" in t:
+            broad = t["broad"]
+            if not isinstance(broad, list) or not broad or len(set(broad)) != len(broad) or any(b not in kws for b in broad):
+                rep.add(w, "broad: a list of this topic's own keywords, each once")
+            elif len(broad) == len(kws):
+                rep.add(w, "broad: a topic whose every keyword is broad is about nothing")
         if "gate" in t:
             check_gate(rep, f"{w}.gate", t["gate"])
     if sum(1 for t in topics if t.get("fallback")) != 1:

@@ -3,8 +3,7 @@
 'use strict';
 /* ---------- Boot ---------- */
 async function startApp(flash) {
-  const genBefore = user.gen.state;
-  genReport().then(genCheck).then(() => { if (ui.view === 'hoy' && user.gen.state !== genBefore && !$('genCard') && !$('genNote')) render(true); }).catch(() => {});
+  genRefresh();   // the learner's interest without a topic of its own: asked for, and home says what became of it
   const plan = L.planNext(user, C.cat, C.index);   // the next class too, for its title on the home screen
   await preload(user.classes.map(c => c.lesson).concat(plan.n ? plan.skins.concat(plan.fallback || []).map(id => id + '-' + plan.n) : []));
   // A first class that was interrupted (a reload, the phone's back button) goes on where it stopped.
@@ -17,6 +16,8 @@ function enter(stored) {
   if (!m.profile) return startOnboarding(null, readLocal(SKEY));
   if (m.from === 'v1') return startOnboarding(m.profile, readLocal(SKEY));   // version 1: name and "about" kept, set-up to finish
   user = m.profile;
+  // A profile from before the learner's own words were kept: they are read again from what was written then.
+  if (!user.ownV) { try { if (!user.own.length) user.own = L.ownFromAbout(user, C.cat, C.interests); } catch (e) {} user.ownV = 1; save(); }
   relearn();
   startApp();
 }

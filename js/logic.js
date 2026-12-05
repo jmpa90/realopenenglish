@@ -502,7 +502,7 @@
   const doorDefaults = door => ({ pace: door === 'cero' || !door ? 3 : 5, slow: 0.7, norm: 1, big: 0, es: 'show', mode: 'said',
     try: door !== 'cero' && !!door, first: '', g: '' });
   function newProfile() {
-    return { v: 2, name: '', door: '', about: '', unmatched: false, topics: [], interests: [], wanted: [],
+    return { v: 2, name: '', door: '', about: '', unmatched: false, topics: [], interests: [], wanted: [], own: [], ownV: 0, asked: [],
       set: doorDefaults(''), vals: {}, classes: [], ph: {}, hid: [], cp: {}, log: [], days: 0, ms: {},
       hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {}, rc: '', gen: {}, lost: 0, petPick: 0 };
   }
@@ -546,8 +546,9 @@
   const ownTopics = user => myTopics(user).concat(user.interests.length && !user.topics.includes('my-interest') ? ['my-interest'] : []);
 
   /* A topic written for this learner's interest (docs/lesson-generator.md) takes the place of the generic one
-     for the sessions it has; my-interest comes back after them. */
-  const genFirst = (user, ids) => (user.gen && user.gen.use && ids.includes(user.gen.use) ? ids.filter(id => id !== 'my-interest') : ids);
+     for the sessions it has; my-interest comes back after them. A topic written for words that went to a broad topic
+     (gen.near) replaces nothing. */
+  const genFirst = (user, ids) => (user.gen && user.gen.use && ids.includes(user.gen.use) && (!user.gen.near || user.gen.near === 'my-interest') ? ids.filter(id => id !== 'my-interest') : ids);
 
   /* The generated catalogue (content/generated/catalogue.json) joined to the shipped one: each topic once, never
      over a hand-made one, its lessons in the index. Returns the ids added. Anything malformed is skipped. */
@@ -567,14 +568,6 @@
     }
     return added;
   }
-  /* What the page reports to the generator for this learner: the interest row they matched (their classes use the
-     generic topic), or the free text when nothing matched. null when there is nothing to report. */
-  function genReport(user) {
-    if (user.interests.length) return { row: user.interests[0] };
-    if (user.unmatched && user.about.trim()) return { text: user.about.trim().slice(0, 200) };
-    return null;
-  }
-
   /* What the home screen offers next (spec 8, "The path"). The position is the lowest session not done yet.
      It never skips: a later session is not offered while this one is open.
      skins: the learner's topics that have it. Otherwise daily-life (why: 'ends' when their topics stop before it,
@@ -792,7 +785,7 @@
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
     UNIT_FROM, LAST_UNIT, UNIT_NAMES, UNIT_GOALS, UNIT_MOMENTS, unitOf, strandOf, builtId, builtOf, unitSteps, whereOf, classWhere, unitWritten,
     repasoKeys, unitClasses, minutoRefs, unitQuestions,
-    lessonParts, doneSessions, hasLesson, topicById, ownTopics, myTopics, petGone, likedAnimals, planNext, genFirst, mergeGenerated, genReport, otraVuelta, weekDays, newestMilestone,
+    lessonParts, doneSessions, hasLesson, topicById, ownTopics, myTopics, petGone, likedAnimals, planNext, genFirst, mergeGenerated, otraVuelta, weekDays, newestMilestone,
     weekLine, addLog, phraseKey, learn, recallResult, duePhrases, recalled7, bytes, fitProfile,
     ANIMALS, AVATAR_SLOTS, KEEPSAKES, lostAnimal, animalsFor, animalById, avatarFile, livedAt, keepsakesOf, wornItems, avatarLayers, avatarLabel, cleanAvatar };
 });

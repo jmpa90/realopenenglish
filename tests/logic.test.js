@@ -5,7 +5,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const YE = require('../js/logic.js');
+const YE = require('../js/own.js');   // js/logic.js with the functions of js/own.js added
 
 const root = path.join(__dirname, '..');
 const read = f => JSON.parse(fs.readFileSync(path.join(root, 'content', f), 'utf8'));
@@ -410,6 +410,79 @@ test('a generated topic joins the catalogue, takes the generic topic\'s place, a
   assert.deepStrictEqual(YE.genReport(free), { text: 'me gusta la cetrería' });
   free.unmatched = false; assert.strictEqual(YE.genReport(free), null);
   assert.deepStrictEqual(YE.migrate(JSON.parse(JSON.stringify(u))).profile.gen, { use: 'gen-vegetable-garden' });
+});
+/* Where an interest goes (docs/lesson-generator.md lists these fifteen): the topic, and whether a topic of its
+   own is asked for. want: the words sent to the generator; near: the broad topic the learner starts with. */
+const WHERE = [
+  ['marketing digital', { topics: ['office'], want: 'Marketing digital', near: 'office' }],
+  ['contabilidad', { topics: ['office'], want: 'Contabilidad', near: 'office' }],
+  ['fotografía', { topics: [], row: 'photography' }],
+  ['yoga', { topics: ['fitness'], want: 'Yoga', near: 'fitness' }],
+  ['mecánica', { topics: ['cars'], want: 'Mecánica', near: 'cars' }],
+  ['enfermería', { topics: ['health'] }],
+  ['minería', { topics: ['trades'], want: 'Minería', near: 'trades' }],
+  ['gasfitería', { topics: ['trades'] }],
+  ['repostería', { topics: ['cooking'] }],
+  ['psicología', { topics: ['health'], want: 'Psicología', near: 'health' }],
+  ['natación', { topics: ['fitness'], want: 'Natación', near: 'fitness' }],
+  ['peluquería', { topics: [], row: 'hair' }],
+  ['corretaje de propiedades', { topics: [] }],
+  ['turismo', { topics: ['hospitality'] }],
+  ['fútbol', { topics: ['soccer'] }]
+];
+test('where an interest goes: the topic itself, a broad topic plus a request, a row, or nothing', () => {
+  for (const [text, x] of WHERE) {
+    const f = YE.finds(text, cat), rows = YE.findRows(text, interests);
+    assert.deepStrictEqual([...new Set(f.map(o => o.t))], x.topics, text);
+    assert.deepStrictEqual(YE.matchTopics(text, cat), x.topics, text);
+    const broad = f.filter(o => o.b);
+    assert.deepStrictEqual(broad.map(o => [o.w, o.t]), x.want ? [[x.want, x.near]] : [], text + ': broad');
+    assert.deepStrictEqual(rows.map(o => o.t), x.row ? ['row:' + x.row] : [], text + ': row');
+    // What the page sends: her words and the broad topic; the row; or, when nothing matched, the text itself.
+    const u = YE.newProfile(); u.name = 'Ana'; u.about = text; u.topics = x.topics.slice(); u.own = f; u.interests = rows.map(o => o.t.slice(4));
+    u.unmatched = !f.length && !rows.length;
+    assert.deepStrictEqual(YE.genReport(u), x.want ? { text: x.want, near: x.near } : x.row ? { row: x.row } : u.unmatched ? { text } : null, text + ': request');
+  }
+  // In a sentence: her own words, never past a word that is not part of the name, never past punctuation.
+  const own = t => YE.finds(t, cat).map(o => [o.t, o.w, o.b]);
+  assert.deepStrictEqual(own('Trabajo en marketing digital para una empresa'), [['office', 'Marketing digital', 1]]);
+  assert.deepStrictEqual(own('Trabajo en una oficina, en el área de marketing digital'), [['office', 'Oficina', 0], ['office', 'Marketing digital', 1]]);
+  assert.deepStrictEqual(own('Soy contadora en una empresa de retail'), [['office', 'Contadora', 1], ['sales', 'Retail', 0]]);
+  assert.deepStrictEqual(own('me gusta el yoga los martes, y hago natación 3 veces'), [['fitness', 'Yoga', 1], ['fitness', 'Natación', 1]]);
+  assert.deepStrictEqual(own('soy guardia de seguridad'), [['trades', 'Guardia de seguridad', 1]]);
+  assert.deepStrictEqual(own('soy abogada de familia'), [['office', 'Abogada de familia', 1], ['family', 'Familia', 0]]);
+  // The words the matcher reads are the ones kept, one for one.
+  for (const t of cat.tests) {
+    assert.strictEqual(' ' + YE.textWords(t.text).map(w => w.f).join(' ') + ' ', YE.normText(t.text), t.text);
+    assert.deepStrictEqual([...new Set(YE.finds(t.text, cat).map(o => o.t))], YE.matchTopics(t.text, cat), t.text);
+  }
+  // Every broad keyword is one of its topic's keywords, and no topic is broad all over.
+  for (const t of cat.topics) { for (const b of t.broad || []) assert.ok(t.keywords.includes(b), t.id + ': ' + b); assert.ok((t.broad || []).length < Math.max(1, t.keywords.length), t.id); }
+  // A topic written since for those words is the topic itself: nothing more is asked for.
+  const later = JSON.parse(JSON.stringify(cat));
+  later.topics.push({ id: 'gen-digital-marketing', kind: 'job', name_es: 'Marketing digital', emoji: '📣', sessions: 3, keywords: ['marketing digital', 'redes sociales'], generated: true });
+  assert.deepStrictEqual(YE.finds('marketing digital', later).map(o => [o.t, o.b]), [['gen-digital-marketing', 0], ['office', 0]]);
+  // One request at a time, in the order written; what was asked is not asked again; a dropped topic takes its words along.
+  const u = YE.newProfile(); u.name = 'Ana'; u.topics = ['office', 'fitness']; u.interests = ['chess'];
+  u.own = YE.finds('marketing digital y yoga', cat);
+  assert.deepStrictEqual(YE.genWants(u).map(w => w.id), ['w:marketing digital', 'w:yoga', 'row:chess']);
+  u.asked = ['w:marketing digital'];
+  assert.deepStrictEqual(YE.genReport(u), { text: 'Yoga', near: 'fitness' });
+  u.topics = ['office'];
+  assert.deepStrictEqual(YE.genReport(u), { row: 'chess' });
+  // Words written under «Mis temas» that matched nothing are asked for as they are.
+  u.asked = []; u.interests = []; u.own = [{ t: '', w: 'Corretaje de propiedades', b: 1 }];
+  assert.deepStrictEqual(YE.genReport(u), { text: 'Corretaje de propiedades' });
+  // A topic written for words that went to a broad topic replaces nothing: the generic topic stays.
+  const g = YE.newProfile(); g.name = 'Eva'; g.interests = ['chess']; g.topics = ['office', 'gen-x']; g.gen = { use: 'gen-x', near: 'office' };
+  assert.ok(YE.ownTopics(g).includes('my-interest') && YE.genFirst(g, YE.ownTopics(g)).includes('my-interest'));
+  assert.deepStrictEqual(YE.migrate(JSON.parse(JSON.stringify(u))).profile.own, u.own);
+  // A profile from before the words were kept: read again from what she wrote, for the topics she still has.
+  const old = YE.migrate({ v: 2, name: 'Ana', about: 'Trabajo en marketing digital, me gusta el fútbol y la pesca', topics: ['office'], interests: ['fishing'] }).profile;
+  assert.strictEqual(old.ownV, 0);
+  assert.deepStrictEqual(YE.ownFromAbout(old, cat, interests), [{ t: 'office', w: 'Marketing digital', b: 1 }, { t: 'row:fishing', w: 'Pesca', b: 0 }]);
+  old.own = YE.ownFromAbout(old, cat, interests);
+  assert.deepStrictEqual(YE.genReport(old), { text: 'Marketing digital', near: 'office' });
 });
 test('tester round 2: a pet that died is never a topic; names of several words; a skipped name says neutral words', () => {
   // r2b: "Tuve una perra que se llamaba Kira, murió el año pasado." matches pets, but pets is never her topic or class.

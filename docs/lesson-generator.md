@@ -10,8 +10,10 @@ the worker does nothing and the page is exactly as before.
 
 ## How it works
 
-1. **The page reports the interest** once (`POST /api/interest`, with the `x-roe` header): the interest row the learner
-   matched, or the free text when nothing matched. It never waits for the answer.
+1. **The page reports the interest** (`POST /api/interest`, with the `x-roe` header), one request at a time per
+   learner: the learner's own words when they went to a broad topic (with that topic as `near`), the interest row
+   they matched, or the free text when nothing matched ("Where an interest goes", below). It never waits for the
+   answer: the first class starts at once.
 2. **The API** (`backend/app.py`, `backend/interest.py`) normalises the text to a key (`me gusta la astronomía` →
    `astronomia`), rejects anything that is not a hobby or a job (names, sex, drugs, weapons, politics, English itself,
    too long), rate-limits per IP (6 an hour) and per guest id (4 a day), dedupes on the key, checks the spend cap and
@@ -39,11 +41,108 @@ the worker does nothing and the page is exactly as before.
      owner gets an email.
    Only the interest text reaches Claude: nothing about the learner.
 4. **The page** loads `content/generated/catalogue.json` with the catalogue (a missing file changes nothing). New
-   learners whose words match a generated topic get it like any topic. A learner who reported the interest sees
-   "Estamos preparando clases sobre …" on home while it is written, then "Tu clase de … está lista" with
-   *Usar* / *Seguir como antes*. Using it changes only the next class, never one in progress; the topic replaces
-   the generic one for the sessions it has, and the generic one comes back after them. Home checks once a minute
-   while open (15 times at most per visit).
+   learners whose words match a generated topic get it like any topic. What a learner who reported the interest sees on home is in "What the learner is told", below.
+   Home checks once a minute while open (15 times at most per visit).
+
+## Where an interest goes (5 Dec 2026)
+
+A learner wrote "marketing digital", it matched the keyword `marketing` of the office topic, no request was sent and
+nothing on the screen said where her words had gone. The rule since then: **what a learner types is always visibly
+handled.**
+
+**The match rule.** A topic of `content/catalogue.json` may list some of its keywords under `broad`: keywords that
+name a field of their own which the topic only shelters (`marketing`, `contab*`, `abogad*` in the office topic; `yoga`,
+`natacion`, `tenis` in the fitness topic; `mecanic*` in cars; `mineria` in trades; `psicolog*` in health). Every other
+keyword is the topic itself (`oficina*`, `enfermer*`, `gasfiter*`, `futbol`).
+
+- A text that hits a keyword that is **not** in `broad` is a *specific* match: the learner gets the topic, as before.
+- A text that hits a `broad` keyword is a *broad* match: the learner gets the topic and starts with it at once,
+  **and** the page asks for a topic of their own, in their own words, through `/api/interest` (`{"text": "Marketing
+  digital", "near": "office"}`): the same rules, block list, rate limits, dedupe on the key, daily limit and monthly
+  cap as any request. `near` is kept on the request so that the screening call does not answer "existing: office".
+- The learner's own words (`finds` in `js/own.js`) are the keyword's words as written and, for a broad match, one
+  more word when it is part of the name ("marketing digital", "mecánica automotriz") and "de …" once ("abogada de
+  familia"); never past punctuation, a number, or a word that is not part of a name ("yoga los martes" is "Yoga").
+- A broad keyword inside words that another topic has as its own is not broad: once `gen-digital-marketing` is
+  published with the keyword `marketing digital`, the next learner who writes it gets that topic and nothing is asked.
+- One request at a time per learner (`user.gen`), in the order written; `user.asked` remembers what was asked. A
+  second interest waits until the first has been published and taken or left, or refused and read.
+
+The lists are the owner's to tune: moving a keyword into or out of `broad` is the whole change (the validator checks
+that each one is a keyword of its topic). A longer `broad` list means more requests, each about US$ 1 under the cap.
+
+**Fifteen interests an adult in Chile might write, and where each goes** (`tests/logic.test.js` holds the same table):
+
+| The learner writes | Topic at once | Match | Asked for |
+|---|---|---|---|
+| marketing digital | Oficina y administración | broad (`marketing`) | «Marketing digital» |
+| contabilidad | Oficina y administración | broad (`contab*`) | «Contabilidad» |
+| fotografía | Lo mío: la fotografía (generic) | interest row | the row `photography` |
+| yoga | Deporte y ejercicio | broad (`yoga`) | «Yoga» |
+| mecánica | Autos y motos | broad (`mecanic*`) | «Mecánica» |
+| enfermería | Salud | specific (`enfermer*`) | nothing |
+| minería | Construcción y oficios | broad (`mineria`) | «Minería» |
+| gasfitería | Construcción y oficios | specific (`gasfiter*`) | nothing |
+| repostería | Cocina | specific (`reposter*`) | nothing |
+| psicología | Salud | broad (`psicolog*`) | «Psicología» |
+| natación | Deporte y ejercicio | broad (`natacion`) | «Natación» |
+| peluquería | Lo mío: la peluquería (generic) | interest row | the row `hair` |
+| corretaje de propiedades | none: she picks from the list | nothing matched | the text itself |
+| turismo | Restaurantes, hoteles y turismo | specific (`turismo`) | nothing |
+| fútbol | Fútbol | specific (`futbol`) | nothing |
+
+## What the learner is told
+
+- **Where it was typed** (the topics screen of the first run; «Mis temas», which now has a field "¿No está tu tema?"
+  for a topic in the learner's own words): one line per match, "«Marketing digital» → lo vemos en 🗂️ Oficina y
+  administración", and for a broad match or a row "Si podemos, además te preparamos clases propias y te avisamos".
+  Words that match nothing: "todavía no tengo clases sobre eso. Lo anotamos…".
+- **Kept** in the profile (`user.own`: words, topic, broad or not) and shown under «Sobre mí → Mis temas» ("Lo que
+  escribiste") and, for a broad match, on home under the next class.
+- **While the topic is written** (`queued`, `running`), on home, next to the next class and never under «Más
+  opciones»: "Estamos preparando tus clases de «Marketing digital». Te avisamos aquí cuando estén. Mientras tanto, lo
+  vemos en 🗂️ Oficina y administración."
+- **Published** (`ready`, and the topic is in the generated catalogue): a card above the next class, marked "Nuevo",
+  "Tus clases de Marketing digital están listas", with *Empezar con 📣 Marketing digital* (the topic joins the
+  learner's and its class starts: the next class when the topic has that session, else its first, as an extra) and
+  *Seguir como antes*. A topic written for a row replaces the generic topic for the sessions it has; one written for
+  a broad match replaces nothing, and the broad topic stays.
+- **Not written**: the note says so and names the topic the learner goes on with, until they tap *Entendido*.
+  `declined` and `rejected`: "Esta vez no vamos a poder preparar clases propias de «…»". `failed-review`: written but
+  not good enough to publish. `withdrawn`: taken back to be corrected. `failed`, `capped`, a request that did not get
+  through (no connection, 429): said, and the page asks again by itself on a later day, at most once a day.
+- **The generator is off** (`{"on": false}`): nothing is promised; the learner's words and their topic are still shown.
+- **A learner from before 5 Dec 2026** (`ownV` 0 in the profile): the first time they come back, their own words are
+  read again from what they wrote in the first run, for the topics they still have. A broad match among them is
+  shown on home and asked for then, as if written that day.
+
+### Telling a signed-in learner by email (a plan; nothing is built)
+
+Today only the owner is emailed (SNS topic, below), and the page tells the learner on their next visit. An email
+"tus clases de Marketing digital están listas" would need, in this order:
+
+1. **A sending domain.** SES cannot send from the CloudFront address. Buy or use a domain (Route 53 or another
+   registrar), verify it in SES in us-east-2 with DKIM (three CNAME records), add SPF and a DMARC record, and set a
+   custom MAIL FROM subdomain. Without a domain the only choice is a verified single address, which lands in spam.
+2. **SES out of the sandbox.** A new account sends only to verified addresses, 200 a day. Production access is a
+   support request (use case, how addresses are collected, how bounces and complaints are handled); allow a few days.
+3. **Consent.** The Google sign-in gives a verified address (`email` on the account item) for signing in, not for
+   mail. Ask once, in the note itself ("¿Te aviso por correo cuando estén?"), default off; store `notify: 1` on the
+   account; one-tap unsubscribe link in every email (signed like the withdraw link) and the same switch under
+   «Sobre mí → Mi cuenta». Update `privacidad.html` (purpose, SES as processor) before the first email.
+4. **Who asked.** A request (`req#<key>`) holds no learner today. With consent, the API adds the account id to a
+   set on the request (`waiting`, capped at 50); guests have no address and keep the on-page note only.
+5. **Sending.** In `worker.publish`, after the owner's email: for each account in `waiting` of the requests that
+   point at the topic, one `ses:SendEmail` (plain text, Spanish, the topic's name, a link to the site, the
+   unsubscribe link), **BCC the owner** (the standing rule below), then clear the set. A failed topic sends nothing:
+   the page says it. IAM: `ses:SendEmail` on the one identity, for the worker role only.
+6. **Bounces and complaints.** An SES configuration set publishing to SNS; a bounce or complaint sets `notify: 0`
+   on the account. SES suspends accounts that ignore them.
+7. **Cost and tests.** US$ 0.10 per thousand emails; the domain about US$ 15 a year. Tests: the worker with a fake
+   mailer (as the fake notifier today), consent on and off, the BCC, the unsubscribe link in the API.
+
+Until then a signed-in learner is told the same way as a guest: on home, the next time they open the site. Their
+profile is on the server, so the note follows them to any device.
 
 ## What a generated lesson may say (the owner's rule, 3 Dec 2026)
 
@@ -145,7 +244,10 @@ email to a learner must BCC the owner.
 | Tests | `backend/generator/test_worker.py` (Claude mocked; `fixtures/lesson_set.json` is a valid answer, rewritten by hand under rules version 2) |
 | Rules version | `backend/interest.py` (`GEN_VERSION`, `REGENERATE`, `stale`) |
 | Infra | `infra/site.yaml`: `GeneratorQueue` (+ dead letters), `WorkerFunction`, `WorkerEvents`, `GeneratorTopic` |
-| Page | `js/logic.js` (`mergeGenerated`, `genReport`, `genFirst`), `js/app/generated.js` (`genCard`, `genCheck`) |
+| Page | `js/own.js` (`finds`, `findRows`, `genWants`, `genNext`, `ownFromAbout`), `js/logic.js` (`mergeGenerated`, `genFirst`), `js/app/generated.js` (`genReport`, `genCheck`, `genSays`, `ownList`), `js/app/setup.js` and `profile.js` (where it is typed) |
+| Broad keywords | `content/catalogue.json` (`broad`), checked by `tools/content_check/catalogue.py` |
+| Browser walk | `tests/live/sections/25-own-words.js` (answers written in the test; the generator is never reached) |
+| The one real request | `tests/live/marketing_digital_once.js` (run by hand, once, after a deploy; see its header) |
 
 What only a real key can verify: that the prompts give lessons that pass the validator without many repairs, the
 real token counts and cost, refusals and fallbacks as the API sends them, and the end-to-end path from a learner's

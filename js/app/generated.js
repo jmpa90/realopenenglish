@@ -2,10 +2,15 @@
    Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope. */
 'use strict';
 /* ---------- Topics written for an interest (docs/lesson-generator.md) ----------
-   The learner's interest is reported once; while a topic is being written home says so quietly, and when it is
-   ready home offers it for the next class. Nothing waits for the generator: when it is off, every answer is
-   {on: false} and the page is as before. */
+   What a learner wrote is never left without an answer. Their words and the topic they went to are kept
+   (user.own) and shown where they were typed, on home and under «Mis temas». An interest with no topic of its own
+   (a broad match, a row of the generic topic, words that matched nothing) is asked for, one at a time
+   (user.gen, user.asked): while it is written home says so, when it is published home shows it as new with a
+   start button, and when it cannot be written home says that too and names the topic the learner goes on with.
+   Nothing waits for the generator: when it is off, every answer is {on: false} and nothing is promised. */
 const GEN_WAIT = ['queued', 'running'];
+const GEN_AGAIN = ['failed', 'capped', 'busy', 'unknown'];   // asked again on a later day, without the learner
+const GEN_BAD = ['declined', 'rejected', 'failed-review', 'withdrawn'].concat(GEN_AGAIN);
 let genPolls = 0;
 function guestId() {
   let g = readLocal('ye-gid');
@@ -15,6 +20,10 @@ function guestId() {
   }
   return g;
 }
+// A request the learner has not had the last word about: being written, ready and not yet taken or left, or
+// ended badly and not yet read. g.err: the request itself did not get through.
+const genOpen = g => !!g && (!!g.err || (g.on === true && (GEN_WAIT.includes(g.state)
+  || (g.state === 'ready' && !!g.topic && g.topic !== g.use && g.topic !== g.no) || (GEN_BAD.includes(g.state) && !g.ok))));
 function genTake(j) {
   if (!user || !j || typeof j !== 'object') return;
   const g = user.gen, before = JSON.stringify(g);
@@ -24,44 +33,131 @@ function genTake(j) {
   }
   if (JSON.stringify(g) !== before) save();
 }
-async function genReport() {
-  const body = user && !user.gen.sent && user.gen.tried !== today() ? L.genReport(user) : null;
-  if (!body) return;
-  user.gen.tried = today();
-  try {
-    const r = await api('/api/interest', 'POST', Object.assign({ gid: guestId() }, body));
-    if (!r.ok) return;
-    const j = await r.json();
-    if (j.on === true) user.gen.sent = today();
-    genTake(j);
-  } catch (e) {}
+/* Asks for the learner's next interest without a topic of its own, or asks again, on a later day, for one whose
+   request did not get through or ended in a way that may change (GEN_AGAIN). now: asked by the learner's own
+   action (a first run just finished, a topic just written under «Mis temas»), so today's try does not count. */
+async function genReport(now) {
+  if (!user) return;
+  let g = user.gen;
+  const wants = L.genWants(user);
+  // A profile from before user.asked: what it reported then was its row or its free text.
+  if (g.key && !g.src && !user.asked.length) for (const w of wants) if (w.id[0] !== 'w') user.asked.push(w.id);
+  let want = g.src ? wants.find(w => w.id === g.src) : null;
+  if (genOpen(g)) {
+    if (!want || g.ok || g.tried === today() || !(g.err || GEN_AGAIN.includes(g.state))) return;
+  } else {
+    want = L.genNext(user);
+    if (!want || (!now && g.tried === today())) return;
+  }
+  g.tried = today();
+  let j = null;
+  try { const r = await api('/api/interest', 'POST', Object.assign({ gid: guestId() }, want.body)); if (r.ok) j = await r.json(); else if (r.status === 429) j = { on: true, state: 'busy' }; } catch (e) {}
+  if (!user) return;
+  if (j && j.on !== true) { if (g.src === want.id && g.err) { g.err = 0; } g.on = false; save(); return; }   // the generator is off: nothing is promised
+  if (g.src !== want.id) g = user.gen = Object.assign({ src: want.id, near: want.near, tried: today() }, want.w ? { w: want.w } : {}, g.use ? { use: g.use } : {});
+  if (!j) { g.err = 1; save(); return; }
+  g.err = 0; g.sent = today(); delete g.ok;
+  if (!user.asked.includes(want.id)) user.asked = user.asked.concat(want.id).slice(-12);
+  genTake(j); save();
 }
 async function genCheck() {
   const g = user && user.gen;
   if (!g || !g.on || !g.key) return;
   const waiting = GEN_WAIT.includes(g.state), missing = g.state === 'ready' && g.topic && !L.topicById(C.cat, g.topic);
   if (!waiting && !missing) return;
-  const shown = genCard();
   try { const r = await api('/api/interest?key=' + encodeURIComponent(g.key)); if (r.ok) genTake(await r.json()); } catch (e) {}
   if (g.state === 'ready' && g.topic && !L.topicById(C.cat, g.topic)) L.mergeGenerated(C.cat, C.index, await genCatalogue());
-  // Home is drawn again only when what it says changed and nothing is being typed.
-  const typing = document.activeElement && document.activeElement !== document.body;
-  if (ui.view === 'hoy' && !typing && genCard() !== shown) render(true);
 }
-setInterval(() => { if (user && ui.view === 'hoy' && !document.hidden && genPolls < 15) { genPolls++; genCheck(); } }, 60000);
-function genCard() {
+// Home is drawn again only when what it says about the request changed and nothing is being typed.
+async function genRefresh(now) {
+  const shown = user ? genHome() : '';
+  try { await genReport(now); await genCheck(); } catch (e) {}
+  const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+  if (user && ui.view === 'hoy' && !typing && genHome() !== shown) render(true);
+}
+setInterval(() => { if (user && ui.view === 'hoy' && !document.hidden && genPolls < 15) { genPolls++; genRefresh(); } }, 60000);
+
+/* ---------- What home and «Mis temas» say ---------- */
+// The interest in the learner's words; else the topic's name, the server's label or the row's Spanish name.
+function genName(g) {
+  const row = /^row:/.test(g.src || g.key || '') && C.interests ? C.interests.rows.find(r => 'row:' + r.id === (g.src || g.key)) : null;
+  return g.w || g.name || g.label || (row ? row.name_es : '');
+}
+// Where the learner's classes go on meanwhile: the broad topic by its name, the generic one, or their other topics.
+function genNear(g) {
+  const near = g.near || (/^row:/.test(g.key || '') ? 'my-interest' : '');
+  if (near === 'my-interest') return user.interests.length ? 'Mientras tanto, tus clases hablan de eso de forma general.' : '';
+  if (near && user.topics.includes(near) && L.topicById(C.cat, near)) return `Mientras tanto, lo vemos en ${topicLabelPlain(near)}.`;
+  return 'Mientras tanto, tus clases siguen con tus otros temas.';
+}
+const GEN_SAID = {
+  err: n => `Todavía no pudimos enviar tu pedido de clases de «${n}»: falló la conexión. Lo intentamos de nuevo otro día, sin que hagas nada.`,
+  busy: n => `Todavía no pudimos enviar tu pedido de clases de «${n}». Lo intentamos de nuevo otro día, sin que hagas nada.`,
+  failed: n => `Algo falló mientras escribíamos tus clases de «${n}». Lo intentamos de nuevo otro día, sin que hagas nada.`,
+  unknown: n => `Algo falló mientras escribíamos tus clases de «${n}». Lo intentamos de nuevo otro día, sin que hagas nada.`,
+  capped: n => `Este mes ya escribimos todas las clases nuevas que podíamos, y las de «${n}» quedaron en espera. Lo intentamos de nuevo más adelante, sin que hagas nada.`,
+  'failed-review': n => `Escribimos clases de «${n}», pero no quedaron lo bastante bien para dártelas. Preferimos no publicarlas.`,
+  withdrawn: n => `Retiramos las clases de «${n}» para corregirlas.`,
+  declined: n => `Esta vez no vamos a poder preparar clases propias de «${n}».`,
+  rejected: n => `Esta vez no vamos a poder preparar clases propias de «${n}».`
+};
+// The class the «new» card starts: the learner's next class when the new topic has it, else its first, as an extra.
+function genFirstClass(t) {
+  const plan = L.planNext(user, C.cat, C.index);
+  const n = plan.n && plan.n <= t.sessions && L.hasLesson(C.index, t.id, plan.n) ? plan.n : 1;
+  return L.hasLesson(C.index, t.id, n) ? { n, extra: n !== plan.n } : null;
+}
+// kind: 'new' (published: a card with a start button), 'wait', 'bad' or ''. Home shows it next to the next class.
+function genSays() {
   const g = user.gen;
-  if (!g || !g.on) return '';
-  const t = g.topic && L.topicById(C.cat, g.topic), plan = L.planNext(user, C.cat, C.index);
-  if (g.state === 'ready' && t && g.topic !== g.use && g.topic !== g.no && plan.n && plan.n <= t.sessions) {
-    return `<div class="card warm" id="genCard"><h3>Tu clase de ${esc(t.name_es)} está lista</h3>
-        <p class="soft">La escribimos a partir de lo que nos contaste. Empieza en tu próxima clase.</p>
-        <div class="stack"><button class="btn btn-primary full" data-a="genUse"><span>Usar ${topicLabelPlain(t.id)}</span></button>
-        <button class="btn btn-ghost full" data-a="genNo">Seguir como antes</button></div></div>`;
+  if (!genOpen(g)) return { kind: '', html: '' };
+  const name = genName(g), t = g.state === 'ready' && g.topic ? L.topicById(C.cat, g.topic) : null;
+  if (t && !g.err) {
+    const first = genFirstClass(t), busy = !!readLocal(LKEY);
+    if (!first) return { kind: '', html: '' };
+    return { kind: 'new', html: `<div class="card warm" id="genCard"><div class="step">Nuevo</div><h3>Tus clases de ${esc(t.name_es)} están listas</h3>
+        <p class="soft">Las escribimos a partir de lo que nos contaste${g.w && L.normText(g.w) !== L.normText(t.name_es) ? ': «' + esc(g.w) + '»' : ''}. ${first.extra ? 'Son un extra: tu camino sigue igual.' : 'Tu próxima clase puede ser con este tema.'}</p>
+        <div class="stack">${busy ? '<p class="small soft">Termina primero la clase que tienes a medias.</p>' : `<button class="btn btn-primary full" data-a="genStart"><span>Empezar con ${topicLabelPlain(t.id)}</span></button>`}
+        <button class="btn btn-ghost full" data-a="genNo">Seguir como antes</button></div></div>` };
   }
-  const row = /^row:/.test(g.key || '') && C.interests ? C.interests.rows.find(r => 'row:' + r.id === g.key) : null;
-  const name = g.name || g.label || (row ? row.name_es : '');   // a row's own Spanish name until the worker names the topic
-  return GEN_WAIT.includes(g.state) && name ? `<p class="small soft" id="genNote">Estamos preparando clases sobre ${esc(name)}.</p>` : '';
+  if (!name) return { kind: '', html: '' };
+  if (!g.err && GEN_WAIT.includes(g.state)) return { kind: 'wait', html: `<div class="notice small" id="genNote">Estamos preparando tus clases de «${esc(name)}». Te avisamos aquí cuando estén. <span class="soft">${genNear(g)}</span></div>` };
+  const said = g.err ? GEN_SAID.err : GEN_SAID[g.state];
+  if (!said) return { kind: '', html: '' };   // ready, and its files are not on the site yet: the next check brings them
+  return { kind: 'bad', html: `<div class="notice small" id="genNote">${esc(said(name))} <span class="soft">${genNear(g)}</span>
+      <button class="link" data-a="genOk">Entendido</button></div>` };
 }
+// The learner's own words that went to a broader topic, when no note above already says where.
+function ownHome() {
+  const g = user.gen, told = genOpen(g) && g.w ? L.normText(g.w) : '';
+  return (user.own || []).filter(o => o && o.b && o.t && user.topics.includes(o.t) && L.topicById(C.cat, o.t) && L.normText(o.w) !== told).slice(0, 2)
+    .map(o => `<p class="small soft own-line">«${esc(o.w)}» → lo vemos en ${topicLabelPlain(o.t)}</p>`).join('');
+}
+const genHome = () => { const s = genSays(); return s.html + (s.kind === 'new' ? '' : ownHome()); };
+/* One line for what the learner wrote and where it went («Marketing digital» → lo vemos en «Oficina y
+   administración»), as the first run, home and «Mis temas» say it. */
+function findLine(o) {
+  if (/^row:/.test(o.t)) { const r = C.interests.rows.find(x => 'row:' + x.id === o.t); return r ? `«${esc(o.w)}» → lo vemos en <span><span aria-hidden="true">⭐</span> ${esc(r.name_es)}</span>, con clases generales` : ''; }
+  if (!o.t) return `«${esc(o.w)}» → todavía no tengo clases sobre eso`;
+  return L.topicById(C.cat, o.t) ? `«${esc(o.w)}» → lo vemos en ${topicLabelPlain(o.t)}` : '';
+}
+// The learner's words under «Mis temas», each with what is happening to it.
+function ownList() {
+  const g = user.gen, says = genSays().kind;
+  const state = o => (g.src && g.src === 'w:' + L.normText(o.w).trim() ? { wait: ' · estamos preparando clases propias', new: ' · tus clases propias están listas', bad: ' · no pudimos preparar clases propias' }[says] || '' : '');
+  const rows = (user.own || []).filter(o => o && typeof o.w === 'string' && (!o.t || (/^row:/.test(o.t) ? user.interests.includes(o.t.slice(4)) : user.topics.includes(o.t))));
+  const lines = rows.map(o => [findLine(o), state(o)]).filter(x => x[0]);
+  return lines.length ? `<div id="ownList"><p class="small soft" style="margin:.8rem 0 .2rem"><b>Lo que escribiste</b></p>${lines.map(x => `<p class="small">${x[0]}<span class="soft">${x[1]}</span></p>`).join('')}</div>` : '';
+}
+// The new topic joins the learner's topics and its class starts at once.
+A.genStart = () => {
+  const g = user.gen, t = g.topic && L.topicById(C.cat, g.topic), first = t && genFirstClass(t);
+  if (!first) return render(true);
+  if (!user.topics.includes(t.id)) user.topics = user.topics.concat(t.id);
+  g.use = t.id; save();
+  return A.start({ dataset: { v: t.id + '-' + first.n } });
+};
 A.genUse = () => { const id = user.gen.topic; if (!user.topics.includes(id)) user.topics = user.topics.concat(id); user.gen.use = id; save(); render(true); };
 A.genNo = () => { user.gen.no = user.gen.topic; save(); render(true); };
+// Read: the note goes. What may still change is asked again on a later day; the next interest waits until then too.
+A.genOk = () => { user.gen.ok = 1; user.gen.err = 0; save(); render(true); };

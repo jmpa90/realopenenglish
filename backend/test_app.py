@@ -267,6 +267,24 @@ class Generator(unittest.TestCase):
         self.assertEqual(self.queue.sent, [{"key": "row:chess"}])
         self.assertEqual(self.call("GET", "/api/interest", query={"key": "row:chess"})[1]["state"], "queued")
 
+    def test_words_that_went_to_a_broad_topic_are_queued_with_that_topic(self):
+        """«Marketing digital» matched the office topic on the page: the request names it (near), so the screening
+        call does not take the office topic for the same thing. The usual rules, dedupe and cap still hold."""
+        body = self.call("POST", "/api/interest", {"text": "Marketing digital", "near": "office", "gid": "g1"})[1]
+        self.assertEqual((body["state"], body["key"], body["label"]), ("queued", "marketing digital", "marketing digital"))
+        self.assertEqual(self.store.items["req#marketing digital"]["near"], "office")
+        again = self.call("POST", "/api/interest", {"text": "trabajo en marketing digital", "gid": "g2"}, ip="5.6.7.8")[1]
+        self.assertEqual((again["state"], again["key"]), ("queued", "marketing digital"))
+        self.assertEqual(self.queue.sent, [{"key": "marketing digital"}])
+        for text, near in (("contabilidad", "../x"), ("yoga", 7), ("mecánica", "x" * 41)):
+            self.call("POST", "/api/interest", {"text": text, "near": near})
+        self.assertFalse([k for k, v in self.store.items.items() if k.startswith("req#") and k != "req#marketing digital" and "near" in v])
+        self.call("POST", "/api/interest", {"row": "chess", "near": "office"})
+        self.assertNotIn("near", self.store.items["req#row:chess"])
+        self.assertEqual(self.call("POST", "/api/interest", {"text": "me gusta el porno", "near": "office"})[1], {"on": True, "state": "rejected"})
+        self.store.items["spend#" + time.strftime("%Y-%m", time.gmtime())] = {"pk": "x", "usd": 19.0}
+        self.assertEqual(self.call("POST", "/api/interest", {"text": "psicología", "near": "health"})[1], {"on": True, "state": "capped"})
+
     def test_free_text_becomes_a_short_key_and_bad_text_is_rejected(self):
         body = self.call("POST", "/api/interest", {"text": "Me gusta mucho la astronomía, y mi gata"})[1]
         self.assertEqual((body["key"], body["label"]), ("astronomia", "astronomía"))
