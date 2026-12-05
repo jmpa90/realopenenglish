@@ -300,10 +300,12 @@
       ${slot.options.map(o => `<button class="opt ${!st.other && st.val === L.optKey(o) ? 'sel' : ''}" data-a="slotPick" data-v="${esc(L.optKey(o))}">${esc(g ? L.genderize(o.es, g) : o.es)}</button>`).join('')}
       ${slot.other ? `<button class="opt ${st.other ? 'sel' : ''}" data-a="slotOther">Otro</button>${st.other ? input('Escribe el nombre', 24) : ''}` : ''}</div>`;
   }
-  // A name is all that is typed: it goes into the English phrase as it is.
+  // A name is all that is typed: it goes into the English phrase as it is. A title is the work's, not its author's.
   const NAME_EG = { person: 'Rosa', pet: 'Luna', team: 'Colo-Colo', place: 'Valparaíso', title: 'el título tal como se llama', brand: 'Python' };
+  const NOT_WHO = { reading: ' (no el autor)', 'movies-series': ' (no un actor)' };
   function nameHint(slot, val) {
     if (L.notAName(val, slot.name_of)) return `<b>Escribe solo el nombre</b>, sin «mi» ni frases. Por ejemplo: ${esc(NAME_EG[slot.name_of] || 'Rosa')}.`;
+    if (slot.name_of === 'title') return `Escribe solo el título, tal como se llama${NOT_WHO[P && ui.view === 'lesson' ? P.topic : (ui.edit || {}).topic] || ''}. Va tal cual en tu frase en inglés.`;
     return `Escribe solo el nombre, de una o varias palabras${App.SR ? '; también puedes dictarlo con el micrófono' : ''}. Va tal cual en tu frase en inglés.`;
   }
   const curSlot = () => (P && ui.view === 'lesson' ? P.lesson.slots[P.screens[P.i].s] : ui.edit && ui.edit.slot);
@@ -696,9 +698,11 @@
     ui.more = false; try { sessionStorage.removeItem('ye-more'); } catch (e) {}   // home after a class: one next step
     // The last screens of a class: the phrases, then at most one optional thing (the spoken class), then home.
     // At the end of week 1 (and of week 3 after one "Ahora no") the animal is offered, and nothing else.
-    const steps = ['done'];
+    // The spoken class is offered after a class until the learner says twice in a row "Hoy prefiero seguir solo
+    // aquí"; then it waits on home, under «Más opciones» (docs/ux-two-learners.md).
+    const steps = ['done'], prev = user.classes.filter(x => x !== c).slice(-2), alone = prev.length === 2 && prev.every(x => x.solo);
     if (cp && L.animalOfferDue(user, l.id)) steps.push('animal');
-    else if (App.classInfo(ci).phrases.length && !c.note && !c.self) steps.push('tutor');
+    else if (App.classInfo(ci).phrases.length && !c.note && !c.self && !alone) steps.push('tutor');
     App.go('class', { ci, fresh: true, pickSay: false, only: '', csteps: steps, cs: 0, tstep: '', animalPick: false });
   }
 
