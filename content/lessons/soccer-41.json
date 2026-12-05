@@ -1,0 +1,317 @@
+{
+  "format": 2,
+  "id": "soccer-41",
+  "topic": "soccer",
+  "lesson": 41,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que siento y lo que creo",
+  "goal_es": "Vas a poder decir cómo te sientes los días de partido, qué crees que va a pasar, qué piensas del árbitro y qué te duele después.",
+  "slots": [
+    {
+      "id": "gamefeel",
+      "type": "choice",
+      "ask_es": "¿Cómo te sientes los días de partido?",
+      "options": [
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "nervous",
+          "es": "[nervioso/a]",
+          "say": "NER-vas"
+        },
+        {
+          "en": "excited",
+          "es": "[emocionado/a]",
+          "say": "ik-SAI-tid"
+        },
+        {
+          "en": "young",
+          "es": "joven",
+          "say": "iang"
+        },
+        {
+          "en": "great",
+          "es": "muy bien",
+          "say": "greit"
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "name_of": "team",
+      "type": "choice",
+      "ask_es": "¿Cuál es tu equipo favorito?",
+      "other": true,
+      "options": [
+        {
+          "en": "Colo-Colo",
+          "es": "Colo-Colo",
+          "say": "ko-lo-KO-lo"
+        },
+        {
+          "en": "Universidad de Chile",
+          "es": "Universidad de Chile",
+          "say": "u-ni-ver-si-DAD de CHI-li"
+        },
+        {
+          "en": "Chile",
+          "es": "Chile",
+          "say": "CHI-li"
+        },
+        {
+          "en": "Real Madrid",
+          "es": "Real Madrid",
+          "say": "rei-AL ma-DRID"
+        },
+        {
+          "en": "Barcelona",
+          "es": "Barcelona",
+          "say": "bar-se-LOU-na"
+        },
+        {
+          "en": "Manchester City",
+          "es": "Manchester City",
+          "say": "MAN-ches-ter SI-ti"
+        },
+        {
+          "en": "Liverpool",
+          "es": "Liverpool",
+          "say": "LI-ver-pul"
+        },
+        {
+          "en": "Inter Miami",
+          "es": "Inter Miami",
+          "say": "IN-ter mai-A-mi"
+        }
+      ]
+    },
+    {
+      "id": "ref",
+      "type": "choice",
+      "ask_es": "¿Qué te parecen los árbitros de tu liga?",
+      "options": [
+        {
+          "en": "good",
+          "es": "buenos",
+          "say": "gud"
+        },
+        {
+          "en": "bad",
+          "es": "malos",
+          "say": "bad"
+        },
+        {
+          "en": "OK",
+          "es": "más o menos",
+          "say": "ou-KEI"
+        }
+      ]
+    },
+    {
+      "id": "hurtpart",
+      "type": "choice",
+      "ask_es": "¿Qué te duele después de un partido?",
+      "options": [
+        {
+          "en": "throat",
+          "es": "la garganta",
+          "say": "zrout"
+        },
+        {
+          "en": "head",
+          "es": "la cabeza",
+          "say": "jed"
+        },
+        {
+          "en": "back",
+          "es": "la espalda",
+          "say": "bak"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I feel {gamefeel} on game days.",
+      "es": "Los días de partido me siento {gamefeel}.",
+      "say": "ai fiil {gamefeel} on gueim deis"
+    },
+    {
+      "id": "p2",
+      "en": "I think {team} can win.",
+      "es": "Creo que {team} puede ganar.",
+      "say": "ai zink {team} kan uin"
+    },
+    {
+      "id": "p3",
+      "en": "I think the referees are {ref}.",
+      "es": "Creo que los árbitros son {ref}.",
+      "say": "ai zink de re-fe-RIIS ar {ref}"
+    },
+    {
+      "id": "p4",
+      "en": "Do you think we're going to win?",
+      "es": "¿Crees que vamos a ganar?",
+      "say": "du iu zink uir GOU-ing tu uin",
+      "reply": {
+        "en": "I don't think so.",
+        "es": "Creo que no.",
+        "say": "ai dount zink sou"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "After the game, my {hurtpart} hurts.",
+      "es": "Después del partido, me duele {hurtpart}.",
+      "say": "AF-ter de gueim mai {hurtpart} jerts"
+    }
+  ],
+  "words": [
+    {
+      "en": "I feel",
+      "es": "me siento",
+      "say": "ai fiil"
+    },
+    {
+      "en": "I think",
+      "es": "creo, pienso",
+      "say": "ai zink",
+      "note_es": "Para dar tu opinión: I think…"
+    },
+    {
+      "en": "referees",
+      "es": "árbitros",
+      "say": "re-fe-RIIS"
+    },
+    {
+      "en": "hurts",
+      "es": "duele",
+      "say": "jerts",
+      "note_es": "My back hurts: me duele la espalda."
+    }
+  ],
+  "tip": {
+    "id": "i-think",
+    "title_es": "Creo que: I think",
+    "scene_es": "Te preguntan quién va a ganar.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "I think"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "Tu opinión empieza con «I think». Después va la frase completa, sin «que».",
+    "why_es": "En español decimos «Creo que Colo-Colo puede ganar». En inglés no hace falta el «que»: «I think Colo-Colo can win». Si no estás de acuerdo con alguien, puedes decir «I don't think so», creo que no."
+  },
+  "hunt": [
+    {
+      "en": "I think",
+      "es": "creo",
+      "say": "ai zink"
+    },
+    {
+      "en": "hurts",
+      "es": "duele",
+      "say": "jerts"
+    },
+    {
+      "en": "come on",
+      "es": "¡vamos!",
+      "say": "kam on",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "think",
+      "options": [
+        "think",
+        "feel",
+        "hurts"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "feel",
+      "options": [
+        "feel",
+        "think",
+        "referees"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How do you feel on game days?",
+      "es": "¿Cómo te sientes los días de partido?",
+      "say": "jau du iu fiil on gueim deis",
+      "answer": "p1",
+      "keywords": [
+        "feel"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Who's going to win?",
+      "es": "¿Quién va a ganar?",
+      "say": "jus GOU-ing tu uin",
+      "answer": "p2",
+      "keywords": [
+        "think",
+        "win"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What do you think of the referees?",
+      "es": "¿Qué piensas de los árbitros?",
+      "say": "uat du iu zink ov de re-fe-RIIS",
+      "answer": "p3",
+      "keywords": [
+        "referees"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-37",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-11",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-21",
+      "phrase": "p3"
+    }
+  ]
+}
