@@ -380,7 +380,7 @@ owner one copy per run (sample data) and a summary instead of one BCC per learne
 | Page | `js/own.js` (`finds`, `findRows`, `genWants`, `genNext`, `ownFromAbout`), `js/logic.js` (`mergeGenerated`, `genFirst`, `genUnitsWanted`), `js/app/generated.js` (`genReport`, `genCheck`, `genSays`, `ownList`, `genUnits`, `unitHome`), `js/app/setup.js` and `profile.js` (where it is typed) |
 | Broad keywords | `content/catalogue.json` (`broad`), checked by `tools/content_check/catalogue.py` |
 | Browser walk | `tests/live/sections/25-own-words.js` (answers written in the test; the generator is never reached) |
-| The one real request | `tests/live/marketing_digital_once.js` (run by hand, once, after a deploy; see its header) |
+| The one real request | `tests/live/interest_once.js` (`ONCE=marketing-digital` or `ONCE=war-history`, `DRY=1` to send nothing; run by hand, once, after a deploy; see its header). Its context blocks the service worker: while sw.js controls the page, the page's requests go around Playwright's routes, so the guard that stops a second report never saw them (found 5 Dec 2026, when a dry run sent a real «historia de la guerra» request); it now checks that it sees the page's requests before anything is typed |
 
 What only a real key can verify: that the prompts give lessons that pass the validator without many repairs, the
 real token counts and cost, refusals and fallbacks as the API sends them, and the end-to-end path from a learner's
