@@ -8,9 +8,7 @@
    (user.gen, user.asked): while it is written home says so, when it is published home shows it as new with a
    start button, and when it cannot be written home says that too and names the topic the learner goes on with.
    Nothing waits for the generator: when it is off, every answer is {on: false} and nothing is promised. */
-const GEN_WAIT = ['queued', 'running'];
-const GEN_AGAIN = ['failed', 'capped', 'busy', 'unknown'];   // asked again on a later day, without the learner
-const GEN_BAD = ['declined', 'rejected', 'failed-review', 'withdrawn'].concat(GEN_AGAIN);
+const { GEN_WAIT, GEN_AGAIN, GEN_BAD, genOpen } = L;   // js/own.js: the states, and what is asked again and when
 let genPolls = 0;
 function guestId() {
   let g = readLocal('ye-gid');
@@ -20,10 +18,6 @@ function guestId() {
   }
   return g;
 }
-// A request the learner has not had the last word about: being written, ready and not yet taken or left, or
-// ended badly and not yet read. g.err: the request itself did not get through.
-const genOpen = g => !!g && (!!g.err || (g.on === true && (GEN_WAIT.includes(g.state)
-  || (g.state === 'ready' && !!g.topic && g.topic !== g.use && g.topic !== g.no) || (GEN_BAD.includes(g.state) && !g.ok))));
 function genTake(j) {
   if (!user || !j || typeof j !== 'object') return;
   const g = user.gen, before = JSON.stringify(g);
@@ -34,29 +28,28 @@ function genTake(j) {
   if (JSON.stringify(g) !== before) save();
 }
 /* Asks for the learner's next interest without a topic of its own, or asks again, on a later day, for one whose
-   request did not get through or ended in a way that may change (GEN_AGAIN). now: asked by the learner's own
-   action (a first run just finished, a topic just written under «Mis temas»), so today's try does not count. */
+   request did not get through or ended in a way that may change (GEN_AGAIN), also once its note was read, quietly
+   (L.genAsk). now: asked by the learner's own action (a first run just finished, a topic just written under «Mis
+   temas»), so today's try does not count. */
 async function genReport(now) {
   if (!user) return;
   let g = user.gen;
   const wants = L.genWants(user);
   // A profile from before user.asked: what it reported then was its row or its free text.
   if (g.key && !g.src && !user.asked.length) for (const w of wants) if (w.id[0] !== 'w') user.asked.push(w.id);
-  let want = g.src ? wants.find(w => w.id === g.src) : null;
-  if (genOpen(g)) {
-    if (!want || g.ok || g.tried === today() || !(g.err || GEN_AGAIN.includes(g.state))) return;
-  } else {
-    want = L.genNext(user);
-    if (!want || (!now && g.tried === today())) return;
-  }
+  const ask = L.genAsk(user, today(), now);
+  if (!ask) return;
+  const want = ask.want;
   g.tried = today();
+  if (ask.quiet) g.retry = (g.retry || 0) + 1;
   let j = null;
   try { const r = await api('/api/interest', 'POST', Object.assign({ gid: guestId() }, want.body)); if (r.ok) j = await r.json(); else if (r.status === 429) j = { on: true, state: 'busy' }; } catch (e) {}
   if (!user) return;
   if (j && j.on !== true) { if (g.src === want.id && g.err) { g.err = 0; } g.on = false; save(); return; }   // the generator is off: nothing is promised
   if (g.src !== want.id) g = user.gen = Object.assign({ src: want.id, near: want.near, tried: today() }, want.w ? { w: want.w } : {}, g.use ? { use: g.use } : {});
   if (!j) { g.err = 1; save(); return; }
-  g.err = 0; g.sent = today(); delete g.ok;
+  g.err = 0; g.sent = today();
+  if (!ask.quiet) { delete g.ok; delete g.retry; }   // read before, it stays quiet: a new failure is not told again
   if (!user.asked.includes(want.id)) user.asked = user.asked.concat(want.id).slice(-12);
   genTake(j); save();
 }
@@ -168,6 +161,7 @@ function genSays() {
         <button class="btn btn-ghost full" data-a="genNo">Seguir como antes</button></div></div>` };
   }
   if (!name) return { kind: '', html: '' };
+  if (!g.err && GEN_WAIT.includes(g.state) && g.ok) return { kind: '', html: '' };   // a quiet retry (L.genAsk)
   if (!g.err && GEN_WAIT.includes(g.state)) return { kind: 'wait', html: `<div class="notice small" id="genNote">Estamos preparando tus clases de «${esc(name)}». Te avisamos aquí cuando estén. <span class="soft">${genNear(g)}</span></div>` };
   const said = g.err ? GEN_SAID.err : GEN_SAID[g.state];
   if (!said) return { kind: '', html: '' };   // ready, and its files are not on the site yet: the next check brings them

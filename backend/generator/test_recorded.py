@@ -328,6 +328,33 @@ class Replay(unittest.TestCase):
         self.assertIn("las clases 13 y 15", text)
         self.assertIn(f"US$ {job['cost']:.2f} (4 llamadas", text)
 
+    def test_marketing_weeks_3_and_4_beside_the_live_catalogue(self):
+        # The topic of the live run, then its weeks 3 and 4, with the two lines about gen-beekeeping that failed every
+        # generation: each job keeps them apart (checks.split_errors), never sends them to the model, and publishes.
+        job, users = self.run_case("marketing-u4")
+        lines = ["content/interests.json: beekeeping: keyword 'apicultura' is already in topic gen-beekeeping",
+                 "content/interests.json: beekeeping: keyword 'colmena*' is already in topic gen-beekeeping"]
+        for pk in ("gen#gen-digital-marketing", "gen#gen-digital-marketing#u3", "gen#gen-digital-marketing#u4"):
+            self.assertEqual((self.store.items[pk]["state"], self.store.items[pk]["foreign"]), ("ready", lines), pk)
+        self.assertFalse(any("apicultura" in u for u in users))
+        self.assertEqual([u.split("\n")[0] for u in users], ["JOB: WRITE UNIT 4 (session 17)", "JOB: WRITE UNIT 4 (session 19)",
+                                                             "JOB: REPAIR UNIT 4 (round 1 of 3)", "JOB: REVIEW UNIT 4 (round 1 of 2)"])
+        self.assertIn("gen-digital-marketing-17:\n- phrases[3] (p4): from unit 4 a question the learner asks carries 'reply'",
+                      users[2])
+        self.assertIn('"first": "gen-digital-marketing-13"', users[0])          # week 3's slots are offered to copy
+        files = self.bucket.files
+        entry = next(t for t in files["content/generated/catalogue.json"][0]["topics"] if t["id"] == "gen-digital-marketing")
+        self.assertEqual(entry["lessons"], [1, 2, 3, 13, 15, 17, 19])
+        l17, l19 = (files[f"content/generated/gen-digital-marketing/gen-digital-marketing-{n}.json"][0] for n in (17, 19))
+        for lesson in (l17, l19):   # week 4: every question the learner asks carries its reply; no sound
+            self.assertTrue(all("reply" in p for p in lesson["phrases"] if p["en"].endswith("?")), lesson["id"])
+            self.assertNotIn("sound", lesson)
+        self.assertEqual(l17["phrases"][3]["reply"]["en"], "Too many.")         # the repair, of lesson 17 only
+        self.assertEqual(l19["phrases"][1]["es"], "Mi mes favorito para ver anuncios es {month}.")   # the nit
+        subject, text = self.notifier.sent[-1]
+        self.assertEqual(subject, "Ya Entendí: semana 4 de Marketing digital")
+        self.assertIn(worker.FOREIGN_NOTE + "\n  - " + lines[0], text)
+
     def test_a_unit_waits_for_the_one_before_it_and_is_not_written_twice(self):
         self.run_case("history")
         self.worker_for(CASES / "history-u3")

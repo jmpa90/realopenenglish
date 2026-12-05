@@ -1,0 +1,24 @@
+{
+ "after": "marketing-live-norow",
+ "unit": {
+  "topic": "gen-digital-marketing",
+  "unit": 3
+ },
+ "topic": "gen-digital-marketing#u3",
+ "expect": {
+  "state": "ready",
+  "efforts": [
+   "high",
+   "high",
+   "medium"
+  ],
+  "repairs": 0,
+  "reviews": 1,
+  "rounds": 1,
+  "max_usd": 1.0,
+  "lexicon": [
+   "viral"
+  ]
+ },
+ "note": "Week 3 of the topic «marketing digital» published, beside the live catalogue (gen-beekeeping, as an entry that does not name its row: two lines about files this job did not write, kept apart)."
+}

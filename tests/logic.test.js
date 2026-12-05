@@ -462,6 +462,30 @@ test('a generated topic joins the catalogue, takes the generic topic\'s place, a
   free.unmatched = false; assert.strictEqual(YE.genReport(free), null);
   assert.deepStrictEqual(YE.migrate(JSON.parse(JSON.stringify(u))).profile.gen, { use: 'gen-vegetable-garden' });
 });
+test('a failed interest is asked again on a later day, also after «Entendido», quietly and twice at most', () => {
+  const u = YE.newProfile(); u.name = 'Ana'; u.interests = ['news']; u.asked = ['row:news'];
+  u.own = [{ w: 'Marketing digital', t: 'office', b: 1 }]; u.topics = ['office'];
+  u.gen = { src: 'row:news', near: 'my-interest', tried: '2026-12-05', on: true, state: 'failed', key: 'row:news' };
+  const ask = (day, now) => { const a = YE.genAsk(u, day, now); return a && [a.want.id, a.quiet]; };
+  assert.deepStrictEqual(ask('2026-12-05'), null, 'never twice the same day');
+  assert.deepStrictEqual(ask('2026-12-06'), ['row:news', false], 'unread: asked again the next day, as before');
+  u.gen.ok = 1;   // «Entendido»: the note said "Lo intentamos de nuevo otro día, sin que hagas nada"
+  assert.deepStrictEqual(ask('2026-12-06'), ['row:news', true], 'read: asked again all the same, quietly');
+  assert.ok(!YE.genOpen(u.gen), 'and home has nothing to say about it');
+  u.gen.retry = 1; u.gen.err = 1; u.gen.tried = '2026-12-06';   // that report did not get through
+  assert.deepStrictEqual(ask('2026-12-06', true), null, 'not again the same day, even after the learner acts');
+  assert.deepStrictEqual(ask('2026-12-07'), ['row:news', true], 'the next day, still quietly');
+  u.gen = Object.assign(u.gen, { err: 0, retry: 2, state: 'failed', tried: '2026-12-07' });
+  assert.deepStrictEqual(ask('2026-12-08'), ['w:marketing digital', false], 'after two quiet tries, the next interest');
+  for (const state of ['declined', 'rejected', 'failed-review', 'withdrawn']) {   // final: never asked again
+    u.gen = { src: 'row:news', tried: '2026-12-05', on: true, state, key: 'row:news', ok: 1 };
+    assert.deepStrictEqual(ask('2026-12-06'), ['w:marketing digital', false], state);
+  }
+  u.gen = { src: 'row:news', tried: '2026-12-05', on: true, state: 'capped', key: 'row:news', ok: 1 };
+  assert.deepStrictEqual(ask('2026-12-06'), ['row:news', true], 'capped may change too');
+  u.gen = { src: 'row:news', tried: '2026-12-05', on: true, state: 'running', key: 'row:news' };
+  assert.deepStrictEqual(ask('2026-12-06'), null, 'being written: nothing to ask');
+});
 test('a generated topic goes on past session 3, one week ahead of its learner (course plan, decision 5)', () => {
   const gcat = JSON.parse(JSON.stringify(cat)), upto = k => Array.from({ length: k }, (_, i) => i + 1);
   const index = { lessons: { 'daily-life': upto(52), 'my-interest': upto(12) } };

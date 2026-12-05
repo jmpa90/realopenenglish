@@ -1,0 +1,284 @@
+```json
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-digital-marketing-15",
+   "topic": "gen-digital-marketing",
+   "lesson": 15,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "¿Qué te gusta ver?",
+   "goal_es": "Vas a poder preguntarle a otra persona qué le gusta del marketing digital y dónde lo ve, responder sin repetir la palabra y pedir que te hablen más lento.",
+   "slots": [
+    {
+     "id": "love",
+     "type": "choice",
+     "ask_es": "¿Qué te encanta ver en internet?",
+     "options": [
+      {
+       "en": "creative ads",
+       "es": "los anuncios creativos",
+       "say": "kri-EI-tiv ads"
+      },
+      {
+       "en": "funny videos",
+       "es": "los videos divertidos",
+       "say": "FA-ni VI-di-ous"
+      },
+      {
+       "en": "good stories",
+       "es": "las buenas historias",
+       "say": "gud STO-ris"
+      },
+      {
+       "en": "nice photos",
+       "es": "las fotos lindas",
+       "say": "nais FOU-tous"
+      },
+      {
+       "en": "new trends",
+       "es": "las tendencias nuevas",
+       "say": "nu trends"
+      },
+      {
+       "en": "clever ideas",
+       "es": "las ideas ingeniosas",
+       "say": "KLE-ver ai-DII-as"
+      }
+     ]
+    },
+    {
+     "id": "app",
+     "type": "choice",
+     "ask_es": "¿Cuál es tu app favorita?",
+     "other": true,
+     "name_of": "brand",
+     "options": [
+      {
+       "en": "Instagram",
+       "es": "Instagram",
+       "say": "INS-ta-gram"
+      },
+      {
+       "en": "TikTok",
+       "es": "TikTok",
+       "say": "TIK-tak"
+      },
+      {
+       "en": "YouTube",
+       "es": "YouTube",
+       "say": "IU-tub"
+      },
+      {
+       "en": "Facebook",
+       "es": "Facebook",
+       "say": "FEIS-buk"
+      },
+      {
+       "en": "LinkedIn",
+       "es": "LinkedIn",
+       "say": "LINKT-in"
+      },
+      {
+       "en": "WhatsApp",
+       "es": "WhatsApp",
+       "say": "UATS-ap"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "What do you like about digital marketing?",
+     "es": "¿Qué te gusta del marketing digital?",
+     "say": "uat du iu laik a-BAUT DI-yi-tal MAR-ke-ting"
+    },
+    {
+     "id": "p2",
+     "en": "I like {love}. I like them a lot.",
+     "es": "Me gustan {love}. Me gustan mucho.",
+     "say": "ai laik {love} ai laik dem a lat"
+    },
+    {
+     "id": "p3",
+     "en": "Sorry? Slowly, please.",
+     "es": "¿Perdón? Más lento, por favor.",
+     "say": "SO-ri SLOU-li pliis"
+    },
+    {
+     "id": "p4",
+     "en": "Where do you see {love}?",
+     "es": "¿Dónde ves {love}?",
+     "say": "uer du iu sii {love}"
+    },
+    {
+     "id": "p5",
+     "en": "I love them on {app}.",
+     "es": "Me encantan en {app}.",
+     "say": "ai lav dem on {app}"
+    }
+   ],
+   "words": [
+    {
+     "en": "them",
+     "es": "los, las",
+     "say": "dem",
+     "note_es": "«Them» reemplaza algo que ya se dijo: «I like ads. I like them a lot»."
+    },
+    {
+     "en": "a lot",
+     "es": "mucho",
+     "say": "a lat"
+    },
+    {
+     "en": "Sorry",
+     "es": "¿perdón?",
+     "say": "SO-ri"
+    },
+    {
+     "en": "slowly",
+     "es": "más lento",
+     "say": "SLOU-li"
+    },
+    {
+     "en": "please",
+     "es": "por favor",
+     "say": "pliis"
+    }
+   ],
+   "tip": {
+    "id": "them",
+    "title_es": "«Them», para no repetir",
+    "scene_es": "Otra persona te pregunta qué te gusta del marketing digital.",
+    "phrases": [
+     "p2",
+     "p5"
+    ],
+    "focus": [
+     "them"
+    ],
+    "show": {
+     "kind": "missing",
+     "options": [
+      "them",
+      "you"
+     ]
+    },
+    "text_es": "«Them» reemplaza algo que ya dijiste: «I like ads. I like them a lot».",
+    "why_es": "En español decimos «me gustan mucho» sin repetir de qué hablamos. En inglés se dice «them» para no repetirlo: «I love them»."
+   },
+   "hunt": [
+    {
+     "en": "them",
+     "es": "los, las",
+     "say": "dem"
+    },
+    {
+     "en": "slowly",
+     "es": "más lento",
+     "say": "SLOU-li"
+    },
+    {
+     "en": "trending",
+     "es": "en tendencia",
+     "say": "TREN-ding",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p2",
+     "gap": "them",
+     "options": [
+      "them",
+      "you",
+      "lot"
+     ]
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p3"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p4"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p5",
+     "gap": "love",
+     "options": [
+      "love",
+      "like",
+      "see"
+     ]
+    },
+    {
+     "type": "order_words",
+     "phrase": "p1"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "What do you like about digital marketing?",
+     "es": "¿Qué te gusta del marketing digital?",
+     "say": "uat du iu laik a-BAUT DI-yi-tal MAR-ke-ting",
+     "answer": "p2",
+     "keywords": [
+      "like",
+      "them"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "Do you like the new algorithm?",
+     "es": "¿Te gusta el algoritmo nuevo?",
+     "say": "du iu laik de nu AL-go-ri-dem",
+     "answer": "p3",
+     "keywords": [
+      "sorry",
+      "slowly"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "Do you like funny videos?",
+     "es": "¿Te gustan los videos divertidos?",
+     "say": "du iu laik FA-ni VI-di-ous",
+     "answer": "p5",
+     "keywords": [
+      "love",
+      "them"
+     ]
+    }
+   ],
+   "review": [
+    {
+     "lesson": "gen-digital-marketing-13",
+     "phrase": "p1"
+    },
+    {
+     "lesson": "gen-digital-marketing-1",
+     "phrase": "p3"
+    },
+    {
+     "lesson": "gen-digital-marketing-3",
+     "phrase": "p3"
+    }
+   ]
+  }
+ ],
+ "lexicon": []
+}
+```

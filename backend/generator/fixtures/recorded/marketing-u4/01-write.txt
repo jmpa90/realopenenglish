@@ -1,0 +1,314 @@
+```json
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-digital-marketing-17",
+   "topic": "gen-digital-marketing",
+   "lesson": 17,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "¿A qué hora y cuántos?",
+   "goal_es": "Vas a poder preguntarle a otra persona a qué hora ve videos y cuántos anuncios ve al día, y decir cuándo te gusta verlos y cuánto deberían durar los mejores.",
+   "slots": [
+    {
+     "id": "vtime",
+     "type": "choice",
+     "ask_es": "¿Cuándo te gusta más ver videos?",
+     "options": [
+      {
+       "en": "the morning",
+       "es": "la mañana",
+       "say": "de MOR-ning"
+      },
+      {
+       "en": "lunch time",
+       "es": "la hora de almuerzo",
+       "say": "lanch taim"
+      },
+      {
+       "en": "the night",
+       "es": "la noche",
+       "say": "de nait"
+      },
+      {
+       "en": "Sunday",
+       "es": "el domingo",
+       "say": "SAN-dei"
+      },
+      {
+       "en": "the weekend",
+       "es": "el fin de semana",
+       "say": "de UIIK-end"
+      }
+     ]
+    },
+    {
+     "id": "day",
+     "type": "choice",
+     "ask_es": "¿Qué día te gustaría aprender más?",
+     "options": [
+      {
+       "en": "Monday",
+       "es": "El lunes",
+       "say": "MAN-dei"
+      },
+      {
+       "en": "Wednesday",
+       "es": "El miércoles",
+       "say": "UENS-dei"
+      },
+      {
+       "en": "Friday",
+       "es": "El viernes",
+       "say": "FRAI-dei"
+      },
+      {
+       "en": "Saturday",
+       "es": "El sábado",
+       "say": "SA-ter-dei"
+      },
+      {
+       "en": "Sunday",
+       "es": "El domingo",
+       "say": "SAN-dei"
+      }
+     ]
+    },
+    {
+     "id": "secs",
+     "type": "choice",
+     "ask_es": "¿Cuánto deberían durar los mejores anuncios?",
+     "options": [
+      {
+       "en": "ten",
+       "es": "diez",
+       "say": "ten"
+      },
+      {
+       "en": "fifteen",
+       "es": "quince",
+       "say": "fif-TIIN"
+      },
+      {
+       "en": "twenty",
+       "es": "veinte",
+       "say": "TUEN-ti"
+      },
+      {
+       "en": "thirty",
+       "es": "treinta",
+       "say": "ZER-ti"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "What time do you see videos?",
+     "es": "¿A qué hora ves videos?",
+     "say": "uat taim du iu sii VI-di-ous",
+     "reply": {
+      "en": "At night.",
+      "es": "En la noche.",
+      "say": "at nait"
+     }
+    },
+    {
+     "id": "p2",
+     "en": "My favorite time for videos is {vtime}.",
+     "es": "Mi momento favorito para ver videos es {vtime}.",
+     "say": "mai FEI-vrit taim for VI-di-ous is {vtime}"
+    },
+    {
+     "id": "p3",
+     "en": "On {day}, I want to see new ads.",
+     "es": "{day} quiero ver anuncios nuevos.",
+     "say": "on {day} ai uant tu sii nu ads"
+    },
+    {
+     "id": "p4",
+     "en": "How many ads do you see a day?",
+     "es": "¿Cuántos anuncios ves al día?",
+     "say": "jau ME-ni ads du iu sii a dei"
+    },
+    {
+     "id": "p5",
+     "en": "The best ads are {secs} seconds long.",
+     "es": "Los mejores anuncios duran {secs} segundos.",
+     "say": "de best ads ar {secs} SE-konds long"
+    }
+   ],
+   "words": [
+    {
+     "en": "What time",
+     "es": "a qué hora",
+     "say": "uat taim"
+    },
+    {
+     "en": "videos",
+     "es": "videos",
+     "say": "VI-di-ous"
+    },
+    {
+     "en": "for",
+     "es": "para",
+     "say": "for"
+    },
+    {
+     "en": "new",
+     "es": "nuevo, nuevos",
+     "say": "nu"
+    },
+    {
+     "en": "How many",
+     "es": "cuántos",
+     "say": "jau ME-ni"
+    },
+    {
+     "en": "seconds",
+     "es": "segundos",
+     "say": "SE-konds"
+    },
+    {
+     "en": "long",
+     "es": "de largo",
+     "say": "long"
+    }
+   ],
+   "tip": {
+    "id": "what-time",
+    "title_es": "A qué hora: What time",
+    "scene_es": "Quieres saber a qué hora ve videos otra persona.",
+    "phrases": [
+     "p1"
+    ],
+    "focus": [
+     "What time"
+    ],
+    "show": {
+     "kind": "match",
+     "chunks": [
+      {
+       "es": "a qué hora",
+       "en": "What time"
+      },
+      {
+       "es": "ves",
+       "en": "do you see"
+      },
+      {
+       "es": "videos",
+       "en": "videos?"
+      }
+     ]
+    },
+    "text_es": "«¿A qué hora?» es «What time?». Son dos palabras y no llevan nada antes.",
+    "why_es": "En español la pregunta empieza con «a»: «¿A qué hora…?». En inglés empieza directo con What time. La respuesta sí lleva at: «At night»."
+   },
+   "hunt": [
+    {
+     "en": "What time",
+     "es": "a qué hora",
+     "say": "uat taim"
+    },
+    {
+     "en": "seconds",
+     "es": "segundos",
+     "say": "SE-konds"
+    },
+    {
+     "en": "prime time",
+     "es": "horario estelar",
+     "say": "praim taim",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "order_words",
+     "phrase": "p1"
+    },
+    {
+     "type": "choose_meaning",
+     "phrase": "p2"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p3",
+     "gap": "new",
+     "options": [
+      "new",
+      "many",
+      "long"
+     ]
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p4"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p5"
+    },
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "What's your favorite time for videos?",
+     "es": "¿Cuál es tu momento favorito para ver videos?",
+     "say": "uats ior FEI-vrit taim for VI-di-ous",
+     "answer": "p2",
+     "keywords": [
+      "time"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "What do you want to see?",
+     "es": "¿Qué quieres ver?",
+     "say": "uat du iu uant tu sii",
+     "answer": "p3",
+     "keywords": [
+      "want",
+      "see"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "How long are the best ads?",
+     "es": "¿Cuánto duran los mejores anuncios?",
+     "say": "jau long ar de best ads",
+     "answer": "p5",
+     "keywords": [
+      "seconds"
+     ]
+    }
+   ],
+   "review": [
+    {
+     "lesson": "gen-digital-marketing-13",
+     "phrase": "p1"
+    },
+    {
+     "lesson": "gen-digital-marketing-15",
+     "phrase": "p2"
+    },
+    {
+     "lesson": "gen-digital-marketing-2",
+     "phrase": "p1"
+    }
+   ]
+  }
+ ],
+ "lexicon": []
+}
+```

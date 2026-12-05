@@ -1,0 +1,306 @@
+```json
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-digital-marketing-13",
+   "topic": "gen-digital-marketing",
+   "lesson": 13,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "¿Y a ti te gusta?",
+   "goal_es": "Vas a poder responder que sí o que no, devolverle la pregunta a otra persona y contarle qué es lo que más te gusta del marketing digital.",
+   "slots": [
+    {
+     "id": "nolike",
+     "type": "choice",
+     "ask_es": "¿Qué no te gusta tanto?",
+     "options": [
+      {
+       "en": "loud ads",
+       "es": "los anuncios con mucho ruido",
+       "say": "laud ads"
+      },
+      {
+       "en": "long emails",
+       "es": "los correos largos",
+       "say": "long II-meils"
+      },
+      {
+       "en": "bad photos",
+       "es": "las fotos malas",
+       "say": "bad FOU-tous"
+      },
+      {
+       "en": "fake reviews",
+       "es": "las reseñas falsas",
+       "say": "feik ri-VIUS"
+      }
+     ]
+    },
+    {
+     "id": "app",
+     "type": "choice",
+     "ask_es": "¿Cuál es tu app favorita?",
+     "other": true,
+     "name_of": "brand",
+     "options": [
+      {
+       "en": "Instagram",
+       "es": "Instagram",
+       "say": "INS-ta-gram"
+      },
+      {
+       "en": "TikTok",
+       "es": "TikTok",
+       "say": "TIK-tak"
+      },
+      {
+       "en": "YouTube",
+       "es": "YouTube",
+       "say": "IU-tub"
+      },
+      {
+       "en": "Facebook",
+       "es": "Facebook",
+       "say": "FEIS-buk"
+      },
+      {
+       "en": "LinkedIn",
+       "es": "LinkedIn",
+       "say": "LINKT-in"
+      },
+      {
+       "en": "WhatsApp",
+       "es": "WhatsApp",
+       "say": "UATS-ap"
+      }
+     ]
+    },
+    {
+     "id": "part",
+     "type": "choice",
+     "ask_es": "¿Qué te gusta más del marketing digital?",
+     "options": [
+      {
+       "en": "the creativity",
+       "es": "la creatividad",
+       "say": "de kri-ei-TI-vi-ti"
+      },
+      {
+       "en": "the design",
+       "es": "el diseño",
+       "say": "de di-SAIN"
+      },
+      {
+       "en": "the content",
+       "es": "el contenido",
+       "say": "de KAN-tent"
+      },
+      {
+       "en": "the strategy",
+       "es": "la estrategia",
+       "say": "de STRA-te-yi"
+      },
+      {
+       "en": "advertising",
+       "es": "la publicidad",
+       "say": "AD-ver-tai-sing"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "Yes, I do. I love it.",
+     "es": "Sí. Me encanta.",
+     "say": "ies ai du ai lav it"
+    },
+    {
+     "id": "p2",
+     "en": "No, I don't. I don't like {nolike}.",
+     "es": "No. No me gustan {nolike}.",
+     "say": "nou ai dount ai dount laik {nolike}"
+    },
+    {
+     "id": "p3",
+     "en": "And you? Do you like ads?",
+     "es": "¿Y tú? ¿Te gustan los anuncios?",
+     "say": "and iu du iu laik ads"
+    },
+    {
+     "id": "p4",
+     "en": "Do you like {app} too?",
+     "es": "¿A ti también te gusta {app}?",
+     "say": "du iu laik {app} tu"
+    },
+    {
+     "id": "p5",
+     "en": "I like {part}. It's great.",
+     "es": "Me gusta {part}. Es genial.",
+     "say": "ai laik {part} its greit"
+    }
+   ],
+   "words": [
+    {
+     "en": "Yes, I do",
+     "es": "sí",
+     "say": "ies ai du",
+     "note_es": "A una pregunta con «Do you…?» se responde con el mismo do: «Yes, I do»."
+    },
+    {
+     "en": "No, I don't",
+     "es": "no",
+     "say": "nou ai dount",
+     "note_es": "Para decir que no: «No, I don't»."
+    },
+    {
+     "en": "too",
+     "es": "también",
+     "say": "tu"
+    },
+    {
+     "en": "great",
+     "es": "genial",
+     "say": "greit"
+    }
+   ],
+   "tip": {
+    "id": "short-answers",
+    "title_es": "Para decir que sí, se repite el do",
+    "scene_es": "Otra persona te pregunta si te gusta el marketing digital.",
+    "phrases": [
+     "p1",
+     "p3"
+    ],
+    "focus": [
+     "do"
+    ],
+    "show": {
+     "kind": "missing",
+     "options": [
+      "do",
+      "like"
+     ]
+    },
+    "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».",
+    "why_es": "En español la pregunta se nota en la voz. En inglés empieza con Do: «Do you like ads?». Para responder que sí se repite el do: «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta: «And you?»."
+   },
+   "hunt": [
+    {
+     "en": "too",
+     "es": "también",
+     "say": "tu"
+    },
+    {
+     "en": "great",
+     "es": "genial",
+     "say": "greit"
+    },
+    {
+     "en": "go viral",
+     "es": "hacerse viral",
+     "say": "gou VAI-ral",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p2",
+     "gap": "don't",
+     "options": [
+      "don't",
+      "do",
+      "like"
+     ]
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p3"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p4"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p5",
+     "gap": "great",
+     "options": [
+      "great",
+      "like",
+      "too"
+     ]
+    },
+    {
+     "type": "order_words",
+     "phrase": "p3"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "Do you like digital marketing?",
+     "es": "¿Te gusta el marketing digital?",
+     "say": "du iu laik DI-yi-tal MAR-ke-ting",
+     "answer": "p1",
+     "keywords": [
+      "yes",
+      "love"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "Do you like all the ads?",
+     "es": "¿Te gustan todos los anuncios?",
+     "say": "du iu laik ol de ads",
+     "answer": "p2",
+     "keywords": [
+      "don't"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "What do you like about it?",
+     "es": "¿Qué es lo que te gusta?",
+     "say": "uat du iu laik a-BAUT it",
+     "answer": "p5",
+     "keywords": [
+      "like",
+      "great"
+     ]
+    }
+   ],
+   "review": [
+    {
+     "lesson": "gen-digital-marketing-1",
+     "phrase": "p1"
+    },
+    {
+     "lesson": "gen-digital-marketing-2",
+     "phrase": "p1"
+    },
+    {
+     "lesson": "gen-digital-marketing-3",
+     "phrase": "p1"
+    }
+   ]
+  }
+ ],
+ "lexicon": [
+  {
+   "word": "viral",
+   "say": "VAI-ral"
+  }
+ ]
+}
+```

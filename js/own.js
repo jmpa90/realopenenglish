@@ -194,5 +194,33 @@
   const genNext = user => genWants(user).find(w => !(user.asked || []).includes(w.id)) || null;
   const genReport = user => { const w = genNext(user); return w ? w.body : null; };
 
-  return Object.assign(YE, { textWords, finds, findRows, placeText, strays, ownFromAbout, genWants, genNext, genReport });
+  /* The states of a request as the page keeps them (user.gen, js/app/generated.js). GEN_AGAIN: it may still change,
+     so it is asked again on a later day, without the learner. */
+  const GEN_WAIT = ['queued', 'running'], GEN_AGAIN = ['failed', 'capped', 'busy', 'unknown'];
+  const GEN_BAD = ['declined', 'rejected', 'failed-review', 'withdrawn'].concat(GEN_AGAIN);
+  const GEN_QUIET_TRIES = 2;
+  // A request the learner has not had the last word about: being written, ready and not yet taken or left, or
+  // ended badly and not yet read. g.err: the request itself did not get through.
+  const genOpen = g => !!g && (!!g.err || (g.on === true && (GEN_WAIT.includes(g.state)
+    || (g.state === 'ready' && !!g.topic && g.topic !== g.use && g.topic !== g.no) || (GEN_BAD.includes(g.state) && !g.ok))));
+  /* What the page reports today, or null: {want, quiet}. A request that did not get through, or ended in a way that
+     may change, is asked again on a later day. So is one whose note the learner read («Entendido», g.ok): the note
+     promised it ("Lo intentamos de nuevo otro día, sin que hagas nada"). That retry is quiet (home says nothing while
+     it is written, nor if it fails again; a published topic is still announced), at most GEN_QUIET_TRIES times
+     (g.retry); meanwhile the next interest waits. Otherwise the next interest not asked yet. now: the learner's own
+     action, so today's try does not count. */
+  function genAsk(user, day, now) {
+    const g = user.gen || {};
+    const want = g.src ? genWants(user).find(w => w.id === g.src) : null;
+    const quiet = !!want && !!g.ok && (!!g.err || (g.on === true && GEN_AGAIN.includes(g.state))) && (g.retry || 0) < GEN_QUIET_TRIES;
+    if (genOpen(g) || quiet) {
+      if (!want || g.tried === day || (g.ok && !quiet) || !(g.err || GEN_AGAIN.includes(g.state))) return null;
+      return { want, quiet };
+    }
+    const next = genNext(user);
+    return next && (now || g.tried !== day) ? { want: next, quiet: false } : null;
+  }
+
+  return Object.assign(YE, { textWords, finds, findRows, placeText, strays, ownFromAbout, genWants, genNext, genReport,
+    GEN_WAIT, GEN_AGAIN, GEN_BAD, genOpen, genAsk });
 });
