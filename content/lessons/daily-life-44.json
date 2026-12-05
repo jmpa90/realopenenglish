@@ -54,49 +54,49 @@
       ]
     },
     {
-      "id": "body",
+      "id": "hurtnow",
       "type": "choice",
-      "ask_es": "Cuando te duele algo, ¿qué es muchas veces?",
+      "ask_es": "¿Te duele algo ahora? Si no, elige «no me duele nada».",
       "options": [
         {
-          "en": "back",
-          "es": "la espalda",
-          "say": "bak"
+          "en": "nothing hurts",
+          "es": "no me duele nada",
+          "say": "NA-zing jerts"
         },
         {
-          "en": "head",
-          "es": "la cabeza",
-          "say": "jed"
+          "en": "my back hurts",
+          "es": "me duele la espalda",
+          "say": "mai bak jerts"
         },
         {
-          "en": "knee",
-          "es": "la rodilla",
-          "say": "nii"
+          "en": "my head hurts",
+          "es": "me duele la cabeza",
+          "say": "mai jed jerts"
         },
         {
-          "en": "neck",
-          "es": "el cuello",
-          "say": "nek"
+          "en": "my knee hurts",
+          "es": "me duele la rodilla",
+          "say": "mai nii jerts"
         },
         {
-          "en": "stomach",
-          "es": "el estómago",
-          "say": "STA-mak"
+          "en": "my neck hurts",
+          "es": "me duele el cuello",
+          "say": "mai nek jerts"
         },
         {
-          "en": "shoulder",
-          "es": "el hombro",
-          "say": "SHOUL-der"
+          "en": "my stomach hurts",
+          "es": "me duele el estómago",
+          "say": "mai STA-mak jerts"
         },
         {
-          "en": "leg",
-          "es": "la pierna",
-          "say": "leg"
+          "en": "my leg hurts",
+          "es": "me duele la pierna",
+          "say": "mai leg jerts"
         },
         {
-          "en": "hand",
-          "es": "la mano",
-          "say": "jand"
+          "en": "my hand hurts",
+          "es": "me duele la mano",
+          "say": "mai jand jerts"
         }
       ]
     },
@@ -147,19 +147,19 @@
     },
     {
       "id": "p2",
-      "en": "My {body} hurts a little.",
-      "es": "Me duele un poco {body}.",
-      "say": "mai {body} jerts a LI-tol"
+      "en": "Today {hurtnow}.",
+      "es": "Hoy {hurtnow}.",
+      "say": "tu-DEI {hurtnow}"
     },
     {
       "id": "p3",
-      "en": "How are you feeling today?",
-      "es": "¿Cómo te sientes hoy?",
-      "say": "jau ar iu FII-ling tu-DEI",
+      "en": "Are you feeling fine today?",
+      "es": "¿Te sientes bien hoy?",
+      "say": "ar iu FII-ling fain tu-DEI",
       "reply": {
-        "en": "I'm good, thanks.",
-        "es": "Bien, gracias.",
-        "say": "aim gud zanks"
+        "en": "Yes, thanks.",
+        "es": "Sí, gracias.",
+        "say": "ies zanks"
       }
     },
     {
@@ -170,62 +170,48 @@
     },
     {
       "id": "p5",
-      "en": "{person} always helps me.",
-      "es": "{person} siempre me ayuda.",
-      "say": "{person} OL-ueis jelps mi"
+      "en": "{person} helps me when I need it.",
+      "es": "{person} me ayuda cuando lo necesito.",
+      "say": "{person} jelps mi uen ai niid it"
     }
   ],
   "words": [
-    {
-      "en": "hurts",
-      "es": "duele",
-      "say": "jerts"
-    },
-    {
-      "en": "a little",
-      "es": "un poco",
-      "say": "a LI-tol"
-    },
     {
       "en": "feeling",
       "es": "sintiendo",
       "say": "FII-ling"
     },
     {
+      "en": "fine",
+      "es": "bien",
+      "say": "fain"
+    },
+    {
       "en": "So",
       "es": "así que",
       "say": "sou"
+    },
+    {
+      "en": "need",
+      "es": "necesitar",
+      "say": "niid"
     }
   ],
   "tip": {
-    "id": "hurts",
-    "title_es": "Me duele: My … hurts",
-    "scene_es": "Le cuentas a alguien que te duele algo.",
+    "id": "so",
+    "title_es": "Así que: So",
+    "scene_es": "Cuentas qué vas a hacer hoy para sentirte bien.",
     "phrases": [
-      "p2"
+      "p4"
     ],
     "focus": [
-      "hurts"
+      "So"
     ],
     "show": {
-      "kind": "match",
-      "chunks": [
-        {
-          "es": "{body}",
-          "en": "My {body}"
-        },
-        {
-          "es": "me duele",
-          "en": "hurts"
-        },
-        {
-          "es": "un poco",
-          "en": "a little."
-        }
-      ]
+      "kind": "place"
     },
-    "text_es": "En inglés primero va lo que duele, con «My»: «My back hurts».",
-    "why_es": "En español decimos «me duele la espalda». En inglés se dice «mi espalda duele»: «My back hurts». Con «My» y no con «the»."
+    "text_es": "«Así que» es «So». Va al comienzo, antes de lo que vas a hacer.",
+    "why_es": "Con «So» unes dos ideas: cómo estás y qué haces por eso. «My back hurts. So I'm going to rest today.»"
   },
   "listen": {
     "title_es": "Dos personas hablan de cómo se sienten",
@@ -238,9 +224,9 @@
       },
       {
         "who": "b",
-        "en": "My head hurts a little.",
-        "es": "Me duele un poco la cabeza.",
-        "say": "mai jed jerts a LI-tol"
+        "en": "My head hurts today.",
+        "es": "Hoy me duele la cabeza.",
+        "say": "mai jed jerts tu-DEI"
       },
       {
         "who": "a",
@@ -264,14 +250,14 @@
   },
   "hunt": [
     {
-      "en": "hurts",
-      "es": "duele",
-      "say": "jerts"
+      "en": "feeling",
+      "es": "sintiendo",
+      "say": "FII-ling"
     },
     {
-      "en": "a little",
-      "es": "un poco",
-      "say": "a LI-tol"
+      "en": "fine",
+      "es": "bien",
+      "say": "fain"
     },
     {
       "en": "get well soon",
@@ -303,11 +289,11 @@
     },
     {
       "type": "fill_gap",
-      "phrase": "p2",
-      "gap": "hurts",
+      "phrase": "p5",
+      "gap": "need",
       "options": [
-        "hurts",
-        "little",
+        "need",
+        "fine",
         "feeling"
       ]
     }
@@ -330,7 +316,7 @@
       "say": "ar iu ou-KEI",
       "answer": "p2",
       "keywords": [
-        "hurts"
+        "today"
       ]
     },
     {
