@@ -87,11 +87,13 @@ const Notice = (() => {
       if (whole && ps.length - at.length >= 2) {
         const tail = (/[.,?!]+$/.exec(ps[at[at.length - 1]]) || [''])[0];
         const rest = ps.filter((_, i) => !at.includes(i)), right = at[0];
-        if (tail && right > 0 && !/[.,?!]$/.test(rest[right - 1])) rest[right - 1] += tail;
+        const last = at[at.length - 1] === ps.length - 1;   // the piece ends the phrase: its mark is the end ("bread, please?")
+        if (tail && right > 0 && !last && !/[.,?!]$/.test(rest[right - 1])) rest[right - 1] += tail;
         const spots = [right - 1, right, right + 1, right + 2, right - 2].filter(k => k >= 0 && k <= rest.length).slice(0, 3).sort((x, y) => x - y);
-        const end = (/[.,?!]+$/.exec(rest[rest.length - 1]) || [''])[0];   // the full stop goes after the last place
-        rest[rest.length - 1] = rest[rest.length - 1].slice(0, rest[rest.length - 1].length - end.length);
-        Object.assign(m, { kind: 'place', piece: demo.en.slice(hit.wa, hit.wb), rest, end, spots, right: spots.indexOf(right) });
+        const end = last ? tail : (/[.,?!]+$/.exec(rest[rest.length - 1]) || [''])[0];   // the full stop goes after the last place
+        if (!last) rest[rest.length - 1] = rest[rest.length - 1].slice(0, rest[rest.length - 1].length - end.length);
+        // a piece that opens the phrase keeps its comma ("First, we..."): there is no word before it to carry it
+        Object.assign(m, { kind: 'place', piece: demo.en.slice(hit.wa, hit.wb) + (right === 0 && tail !== '.' ? tail : ''), rest, end, spots, right: spots.indexOf(right) });
       }
     } else if (show.kind === 'match' && !d.plain) {
       const cols = (show.chunks || []).map(c => ({ es: fillIn(c.es, V.es), en: fillIn(c.en, V.en) }));
