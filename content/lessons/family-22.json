@@ -1,0 +1,291 @@
+{
+  "format": 2,
+  "id": "family-22",
+  "topic": "family",
+  "lesson": 22,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La vida de alguien de mi familia",
+  "goal_es": "Vas a poder contar dónde vive alguien de tu familia, qué tiene y cómo es contigo, y preguntarle a otra persona si ve seguido a su familia.",
+  "slots": [
+    {
+      "id": "famname",
+      "type": "name",
+      "name_of": "person",
+      "ask_es": "¿Cómo se llama alguien de tu familia que ves seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Mateo",
+      "max": 20
+    },
+    {
+      "id": "famlives",
+      "type": "choice",
+      "ask_es": "¿Dónde vive?",
+      "options": [
+        {
+          "en": "with me",
+          "es": "conmigo",
+          "say": "uiz mi"
+        },
+        {
+          "en": "near my house",
+          "es": "cerca de mi casa",
+          "say": "nir mai jaus"
+        },
+        {
+          "en": "in my neighborhood",
+          "es": "en mi barrio",
+          "say": "in mai NEI-ber-jud"
+        },
+        {
+          "en": "in my city",
+          "es": "en mi ciudad",
+          "say": "in mai SI-ti"
+        },
+        {
+          "en": "in another city",
+          "es": "en otra ciudad",
+          "say": "in a-NA-der SI-ti"
+        },
+        {
+          "en": "in the south",
+          "es": "en el sur",
+          "say": "in de sauz"
+        },
+        {
+          "en": "in the north",
+          "es": "en el norte",
+          "say": "in de norz"
+        },
+        {
+          "en": "in another country",
+          "es": "en otro país",
+          "say": "in a-NA-der KAN-tri"
+        }
+      ]
+    },
+    {
+      "id": "famhas",
+      "type": "choice",
+      "ask_es": "¿Qué tiene esa persona?",
+      "options": [
+        {
+          "en": "a dog",
+          "es": "un perro",
+          "say": "a dog"
+        },
+        {
+          "en": "a cat",
+          "es": "un gato",
+          "say": "a kat"
+        },
+        {
+          "en": "a car",
+          "es": "un auto",
+          "say": "a kar"
+        },
+        {
+          "en": "a garden",
+          "es": "un jardín",
+          "say": "a GAR-den"
+        },
+        {
+          "en": "many friends",
+          "es": "muchos amigos",
+          "say": "ME-ni frends"
+        },
+        {
+          "en": "a good job",
+          "es": "un buen trabajo",
+          "say": "a gud yab"
+        },
+        {
+          "en": "a big house",
+          "es": "una casa grande",
+          "say": "a big jaus"
+        },
+        {
+          "en": "a bike",
+          "es": "una bicicleta",
+          "say": "a baik"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{famname} lives {famlives}.",
+      "es": "{famname} vive {famlives}.",
+      "say": "{famname} livs {famlives}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} has {famhas}.",
+      "es": "Tiene {famhas}.",
+      "say": "{he} jas {famhas}"
+    },
+    {
+      "id": "p3",
+      "en": "I see {famname} a lot.",
+      "es": "Veo mucho a {famname}.",
+      "say": "ai sii {famname} a lat"
+    },
+    {
+      "id": "p4",
+      "en": "Do you see your family a lot?",
+      "es": "¿Ves mucho a tu familia?",
+      "say": "du iu sii ior FA-mi-li a lat",
+      "reply": {
+        "en": "Yes, a lot.",
+        "es": "Sí, mucho.",
+        "say": "ies a lat"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "We always have a great time together.",
+      "es": "Siempre lo pasamos muy bien juntos.",
+      "say": "ui OL-ueis jav a greit taim tu-GUE-der"
+    }
+  ],
+  "words": [
+    {
+      "en": "He",
+      "es": "él",
+      "say": "ji",
+      "note_es": "Para una mujer o una niña es She."
+    },
+    {
+      "en": "lives",
+      "es": "vive",
+      "say": "livs"
+    },
+    {
+      "en": "has",
+      "es": "tiene",
+      "say": "jas",
+      "note_es": "Es I have, pero para otra persona."
+    },
+    {
+      "en": "always",
+      "es": "siempre",
+      "say": "OL-ueis",
+      "note_es": "Va antes de la acción: We always have."
+    }
+  ],
+  "tip": {
+    "id": "has",
+    "title_es": "Otra persona «has»",
+    "scene_es": "Cuentas qué tiene alguien de tu familia.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "has"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "has",
+        "have"
+      ]
+    },
+    "text_es": "Tú dices «I have». Para otra persona es «has»."
+  },
+  "hunt": [
+    {
+      "en": "lives",
+      "es": "vive",
+      "say": "livs"
+    },
+    {
+      "en": "has",
+      "es": "tiene",
+      "say": "jas"
+    },
+    {
+      "en": "she lives here",
+      "es": "vive aquí",
+      "say": "shi livs jir",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "has",
+      "options": [
+        "has",
+        "lives",
+        "see"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where does {famname} live?",
+      "es": "¿Dónde vive {famname}?",
+      "say": "uer das {famname} liv",
+      "answer": "p1",
+      "keywords": [
+        "lives"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Does {famname} have {famhas}?",
+      "es": "¿{famname} tiene {famhas}?",
+      "say": "das {famname} jav {famhas}",
+      "answer": "p2",
+      "keywords": [
+        "has"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you see {famname} a lot?",
+      "es": "¿Ves mucho a {famname}?",
+      "say": "du iu sii {famname} a lat",
+      "answer": "p3",
+      "keywords": [
+        "see"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-5",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-16",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-18",
+      "phrase": "p2"
+    }
+  ]
+}

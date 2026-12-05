@@ -1,0 +1,325 @@
+{
+  "format": 2,
+  "id": "family-24",
+  "topic": "family",
+  "lesson": 24,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que le gusta y lo que no",
+  "goal_es": "Vas a poder contar qué le gusta y qué no a alguien de tu familia y cada cuánto te llama, y preguntarle a otra persona qué le gusta hacer con su familia.",
+  "slots": [
+    {
+      "id": "famname",
+      "type": "name",
+      "name_of": "person",
+      "ask_es": "¿Cómo se llama alguien de tu familia que ves seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Mateo",
+      "max": 20
+    },
+    {
+      "id": "famlikes",
+      "type": "choice",
+      "ask_es": "¿Qué le gusta?",
+      "options": [
+        {
+          "en": "music",
+          "es": "la música",
+          "say": "MIU-sik"
+        },
+        {
+          "en": "soccer",
+          "es": "el fútbol",
+          "say": "SA-ker"
+        },
+        {
+          "en": "cooking",
+          "es": "cocinar",
+          "say": "KU-king"
+        },
+        {
+          "en": "dancing",
+          "es": "bailar",
+          "say": "DAN-sing"
+        },
+        {
+          "en": "reading",
+          "es": "leer",
+          "say": "RII-ding"
+        },
+        {
+          "en": "the beach",
+          "es": "la playa",
+          "say": "de biich"
+        },
+        {
+          "en": "TV",
+          "es": "la tele",
+          "say": "ti-VII"
+        },
+        {
+          "en": "chocolate",
+          "es": "el chocolate",
+          "say": "CHOK-lat"
+        }
+      ]
+    },
+    {
+      "id": "famdislike",
+      "type": "choice",
+      "ask_es": "¿Qué no le gusta?",
+      "options": [
+        {
+          "en": "the cold",
+          "es": "el frío",
+          "say": "de kould"
+        },
+        {
+          "en": "the heat",
+          "es": "el calor",
+          "say": "de jiit"
+        },
+        {
+          "en": "the rain",
+          "es": "la lluvia",
+          "say": "de rein"
+        },
+        {
+          "en": "noise",
+          "es": "el ruido",
+          "say": "nois"
+        },
+        {
+          "en": "traffic",
+          "es": "el taco",
+          "say": "TRA-fik"
+        },
+        {
+          "en": "waiting",
+          "es": "esperar",
+          "say": "UEI-ting"
+        },
+        {
+          "en": "getting up early",
+          "es": "levantarse temprano",
+          "say": "GUE-ting ap ER-li"
+        },
+        {
+          "en": "spicy food",
+          "es": "la comida picante",
+          "say": "SPAI-si fud"
+        }
+      ]
+    },
+    {
+      "id": "famcall",
+      "type": "choice",
+      "ask_es": "¿Cada cuánto te llama?",
+      "options": [
+        {
+          "en": "every day",
+          "es": "todos los días",
+          "say": "EV-ri dei"
+        },
+        {
+          "en": "every week",
+          "es": "todas las semanas",
+          "say": "EV-ri uiik"
+        },
+        {
+          "en": "on Sundays",
+          "es": "los domingos",
+          "say": "on SAN-deis"
+        },
+        {
+          "en": "at night",
+          "es": "en la noche",
+          "say": "at nait"
+        },
+        {
+          "en": "sometimes",
+          "es": "a veces",
+          "say": "SAM-taims"
+        },
+        {
+          "en": "on my birthday",
+          "es": "para mi cumpleaños",
+          "say": "on mai BERZ-dei"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{he} likes {famlikes}.",
+      "es": "Le gusta {famlikes}.",
+      "say": "{he} laiks {famlikes}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} doesn't like {famdislike}.",
+      "es": "No le gusta {famdislike}.",
+      "say": "{he} DA-sent laik {famdislike}"
+    },
+    {
+      "id": "p3",
+      "en": "{famname} calls me {famcall}.",
+      "es": "{famname} me llama {famcall}.",
+      "say": "{famname} kols mi {famcall}"
+    },
+    {
+      "id": "p4",
+      "en": "What do you like to do with your family?",
+      "es": "¿Qué te gusta hacer con tu familia?",
+      "say": "uat du iu laik tu du uiz ior FA-mi-li",
+      "reply": {
+        "en": "We like to eat together.",
+        "es": "Nos gusta comer juntos.",
+        "say": "ui laik tu iit tu-GUE-der"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "{he} makes me laugh.",
+      "es": "Me hace reír.",
+      "say": "{he} meiks mi laf"
+    }
+  ],
+  "words": [
+    {
+      "en": "likes",
+      "es": "le gusta",
+      "say": "laiks"
+    },
+    {
+      "en": "doesn't like",
+      "es": "no le gusta",
+      "say": "DA-sent laik"
+    },
+    {
+      "en": "calls me",
+      "es": "me llama",
+      "say": "kols mi"
+    },
+    {
+      "en": "makes me laugh",
+      "es": "me hace reír",
+      "say": "meiks mi laf"
+    }
+  ],
+  "tip": {
+    "id": "doesnt",
+    "title_es": "Lo que no le gusta: «doesn't»",
+    "scene_es": "Cuentas qué no le gusta a esa persona.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "doesn't"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "doesn't",
+        "don't"
+      ]
+    },
+    "text_es": "Tú dices «I don't like». Para otra persona es «doesn't like», y «like» queda igual."
+  },
+  "hunt": [
+    {
+      "en": "likes",
+      "es": "le gusta",
+      "say": "laiks"
+    },
+    {
+      "en": "doesn't like",
+      "es": "no le gusta",
+      "say": "DA-sent laik"
+    },
+    {
+      "en": "he loves it",
+      "es": "le encanta",
+      "say": "ji lavs it",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "doesn't",
+      "options": [
+        "doesn't",
+        "likes",
+        "calls"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What does {famname} like?",
+      "es": "¿Qué le gusta a {famname}?",
+      "say": "uat das {famname} laik",
+      "answer": "p1",
+      "keywords": [
+        "likes"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Does {famname} like {famdislike}?",
+      "es": "¿A {famname} le gusta {famdislike}?",
+      "say": "das {famname} laik {famdislike}",
+      "answer": "p2",
+      "keywords": [
+        "doesn't"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Does {famname} call you?",
+      "es": "¿{famname} te llama?",
+      "say": "das {famname} kol iu",
+      "answer": "p3",
+      "keywords": [
+        "calls"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-22",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-16",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "family-14",
+      "phrase": "p1"
+    }
+  ]
+}
