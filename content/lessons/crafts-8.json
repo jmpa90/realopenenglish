@@ -1,0 +1,92 @@
+{
+  "format": 2,
+  "id": "crafts-8",
+  "topic": "crafts",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo me fue con mi proyecto",
+  "goal_es": "Vas a poder decir cuál fue tu último proyecto, cómo fue hacerlo, si te gustó cómo quedó y dónde estuviste ayer.",
+  "slots": [
+    {"id": "lastproj", "type": "choice", "ask_es": "¿Cuál fue el último proyecto que terminaste?", "options": [
+      {"en": "a scarf", "es": "una bufanda", "say": "a skarf"},
+      {"en": "a blanket", "es": "una manta", "say": "a BLAN-ket"},
+      {"en": "a sweater", "es": "un suéter", "say": "a SUE-ter"},
+      {"en": "a bag", "es": "un bolso", "say": "a bag"},
+      {"en": "a table", "es": "una mesa", "say": "a TEI-bol"},
+      {"en": "a painting", "es": "un cuadro", "say": "a PEIN-ting"},
+      {"en": "a gift", "es": "un regalo", "say": "a guift"},
+      {"en": "a toy", "es": "un juguete", "say": "a toi"}
+    ]},
+    {"id": "itwas", "type": "choice", "ask_es": "¿Cómo fue hacerlo?", "options": [
+      {"en": "easy", "es": "fácil", "say": "II-si"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "fun", "es": "entretenido", "say": "fan"},
+      {"en": "slow", "es": "lento", "say": "slou"},
+      {"en": "long", "es": "largo", "say": "long"},
+      {"en": "hard work", "es": "mucho trabajo", "say": "jard uerk"}
+    ]},
+    {"id": "happyw", "type": "choice", "ask_es": "¿Te gustó cómo quedó?", "options": [
+      {"en": "very happy", "es": "Quedé muy [contento/a]", "say": "VE-ri JA-pi"},
+      {"en": "happy", "es": "Quedé [contento/a]", "say": "JA-pi"},
+      {"en": "not very happy", "es": "No quedé muy [contento/a]", "say": "nat VE-ri JA-pi"}
+    ]},
+    {"id": "wasat", "type": "choice", "ask_es": "¿Dónde estuviste ayer?", "options": [
+      {"en": "at home", "es": "en mi casa", "say": "at joum"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "at a class", "es": "en una clase", "say": "at a klas"},
+      {"en": "at the market", "es": "en la feria", "say": "at de MAR-ket"},
+      {"en": "at the store", "es": "en la tienda", "say": "at de stor"},
+      {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
+      {"en": "out all day", "es": "afuera todo el día", "say": "aut ol dei"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "My last project was {lastproj}.", "es": "Mi último proyecto fue {lastproj}.", "say": "mai last PRA-yekt uas {lastproj}"},
+    {"id": "p2", "en": "It was {itwas}.", "es": "Fue {itwas}.", "say": "it uas {itwas}"},
+    {"id": "p3", "en": "I was {happyw} with it.", "es": "{happyw} con el resultado.", "say": "ai uas {happyw} uiz it"},
+    {"id": "p4", "en": "How was your week?", "es": "¿Cómo estuvo tu semana?", "say": "jau uas ior uiik"},
+    {"id": "p5", "en": "I was {wasat} yesterday.", "es": "Ayer estuve {wasat}.", "say": "ai uas {wasat} IES-ter-dei"}
+  ],
+  "words": [
+    {"en": "last", "es": "último, última", "say": "last"},
+    {"en": "It was", "es": "fue, estuvo", "say": "it uas"},
+    {"en": "I was", "es": "estuve, estaba, quedé", "say": "ai uas"},
+    {"en": "How", "es": "cómo", "say": "jau"},
+    {"en": "your week", "es": "tu semana", "say": "ior uiik"},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"}
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Lo que ya pasó: was",
+    "scene_es": "Cuentas cuál fue tu último proyecto.",
+    "phrases": ["p1"],
+    "focus": ["was"],
+    "show": {"kind": "missing", "options": ["was", "is"]},
+    "text_es": "Lo que ya pasó lleva «was». «Is» es para lo de ahora.",
+    "why_es": "Is es para el presente: «My project is big». Para algo que ya pasó se usa was: «My last project was a scarf», «It was easy». En español cambia a «fue» o «estuvo»; en inglés es siempre was."
+  },
+  "hunt": [
+    {"en": "last", "es": "último, última", "say": "last"},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "well done", "es": "bien hecho", "say": "uel dan", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "was", "options": ["was", "last", "how"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_phrase", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What was your last project?", "es": "¿Cuál fue tu último proyecto?", "say": "uat uas ior last PRA-yekt", "answer": "p1", "keywords": ["last", "was"]},
+    {"id": "q2", "en": "How was it?", "es": "¿Cómo fue?", "say": "jau uas it", "answer": "p2", "keywords": ["was"]},
+    {"id": "q3", "en": "Were you happy with it?", "es": "¿Te gustó cómo quedó?", "say": "uer iu JA-pi uiz it", "answer": "p3", "keywords": ["was"]}
+  ],
+  "review": [
+    {"lesson": "crafts-7", "phrase": "p2"},
+    {"lesson": "crafts-5", "phrase": "p1"},
+    {"lesson": "crafts-4", "phrase": "p3"}
+  ]
+}

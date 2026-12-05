@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "id": "crafts-37",
+  "topic": "crafts",
+  "lesson": 37,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi último proyecto, en orden",
+  "goal_es": "Vas a poder contar en orden tu último proyecto: cuándo lo terminaste, qué hiciste primero, qué pasó después y cuánto te demoraste.",
+  "slots": [
+    {"id": "finwhen", "type": "choice", "ask_es": "¿Cuándo terminaste tu último proyecto?", "options": [
+      {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+      {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
+      {"en": "last month", "es": "el mes pasado", "say": "last manz"},
+      {"en": "two months ago", "es": "hace dos meses", "say": "tu manz a-GOU"},
+      {"en": "a year ago", "es": "hace un año", "say": "a yir a-GOU"},
+      {"en": "long ago", "es": "hace mucho", "say": "long a-GOU"}
+    ]},
+    {"id": "firstdid", "type": "choice", "ask_es": "¿Qué hiciste primero?", "options": [
+      {"en": "had an idea", "es": "tuve una idea", "say": "jad an ai-DII-a"},
+      {"en": "saw a video", "es": "vi un video", "say": "so a VI-di-ou"},
+      {"en": "made a drawing", "es": "hice un dibujo", "say": "meid a DRO-ing"},
+      {"en": "made a plan", "es": "hice un plan", "say": "meid a plan"},
+      {"en": "bought the materials", "es": "compré los materiales", "say": "bot de ma-TI-ri-als"},
+      {"en": "got my things", "es": "junté mis cosas", "say": "gat mai zings"}
+    ]},
+    {"id": "thendid", "type": "choice", "ask_es": "¿Y qué pasó después?", "options": [
+      {"en": "worked every day", "es": "trabajé todos los días", "say": "uerkt EV-ri dei"},
+      {"en": "made mistakes", "es": "me equivoqué", "say": "meid mis-TEIKS"},
+      {"en": "started over", "es": "empecé de nuevo", "say": "STAR-tid OU-ver"},
+      {"en": "learned a lot", "es": "aprendí mucho", "say": "lernd a lat"},
+      {"en": "had fun", "es": "lo pasé bien", "say": "jad fan"},
+      {"en": "took my time", "es": "me tomé mi tiempo", "say": "tuk mai taim"}
+    ]},
+    {"id": "took", "type": "choice", "ask_es": "¿Cuánto te demoraste?", "options": [
+      {"en": "two days", "es": "dos días", "say": "tu deis"},
+      {"en": "a week", "es": "una semana", "say": "a uiik"},
+      {"en": "two weeks", "es": "dos semanas", "say": "tu uiiks"},
+      {"en": "a month", "es": "un mes", "say": "a manz"},
+      {"en": "three months", "es": "tres meses", "say": "zrii manz"},
+      {"en": "six months", "es": "seis meses", "say": "siks manz"},
+      {"en": "a year", "es": "un año", "say": "a yir"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I finished my last project {finwhen}.", "es": "Terminé mi último proyecto {finwhen}.", "say": "ai FI-nisht mai last PRA-yekt {finwhen}"},
+    {"id": "p2", "en": "First, I {firstdid}.", "es": "Primero {firstdid}.", "say": "ferst ai {firstdid}"},
+    {"id": "p3", "en": "After that, I {thendid}.", "es": "Después de eso, {thendid}.", "say": "AF-ter dat ai {thendid}"},
+    {"id": "p4", "en": "It took me almost {took}.", "es": "Me demoré casi {took}.", "say": "it tuk mi OL-moust {took}"},
+    {"id": "p5", "en": "How long did it take?", "es": "¿Cuánto te demoraste?", "say": "jau long did it teik",
+     "reply": {"en": "About two weeks.", "es": "Unas dos semanas.", "say": "a-BAUT tu uiiks"}}
+  ],
+  "words": [
+    {"en": "finished", "es": "terminé", "say": "FI-nisht"},
+    {"en": "After that", "es": "después de eso", "say": "AF-ter dat"},
+    {"en": "took me", "es": "me tomó, me demoré", "say": "tuk mi", "note_es": "Took es el pasado de take."},
+    {"en": "almost", "es": "casi", "say": "OL-moust"}
+  ],
+  "tip": {
+    "id": "first-then-after",
+    "title_es": "El orden: First, After that",
+    "scene_es": "Cuentas paso a paso cómo hiciste tu último proyecto.",
+    "phrases": ["p3"],
+    "focus": ["After that"],
+    "show": {"kind": "missing", "options": ["After that", "First"]},
+    "text_es": "«First» es lo primero. «After that» es lo que vino después.",
+    "why_es": "Para contar algo en orden: First, lo primero; Then o After that, lo que siguió. «First, I had an idea. After that, I learned a lot.» Van al principio y después una coma."
+  },
+  "hunt": [
+    {"en": "finished", "es": "terminé", "say": "FI-nisht"},
+    {"en": "took", "es": "tomó, demoró", "say": "tuk"},
+    {"en": "all done", "es": "todo listo", "say": "ol dan", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "took", "options": ["took", "almost", "first"]},
+    {"type": "choose_phrase", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When did you finish your last project?", "es": "¿Cuándo terminaste tu último proyecto?", "say": "uen did iu FI-nish ior last PRA-yekt", "answer": "p1", "keywords": ["finished"]},
+    {"id": "q2", "en": "What did you do first?", "es": "¿Qué hiciste primero?", "say": "uat did iu du ferst", "answer": "p2", "keywords": ["first"]},
+    {"id": "q3", "en": "How long did it take you?", "es": "¿Cuánto te demoraste?", "say": "jau long did it teik iu", "answer": "p4", "keywords": ["took"]}
+  ],
+  "review": [
+    {"lesson": "crafts-35", "phrase": "p3"},
+    {"lesson": "crafts-33", "phrase": "p1"},
+    {"lesson": "crafts-31", "phrase": "p2"}
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "format": 2,
+  "id": "crafts-5",
+  "topic": "crafts",
+  "lesson": 5,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien que también hace cosas",
+  "goal_es": "Vas a poder hablar de una persona que también hace cosas a mano: qué sabe hacer, quién es para ti, cómo es y cómo es su trabajo.",
+  "slots": [
+    {"id": "cfriend", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien que también hace cosas a mano?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
+    {"id": "rel", "type": "choice", "ask_es": "¿Quién es para ti?", "options": [
+      {"en": "friend", "es": "amigo/a", "say": "frend"},
+      {"en": "partner", "es": "pareja", "say": "PART-ner"},
+      {"en": "mom", "es": "mamá", "say": "mam"},
+      {"en": "dad", "es": "papá", "say": "dad"},
+      {"en": "sister", "es": "hermana", "say": "SIS-ter"},
+      {"en": "brother", "es": "hermano", "say": "BRA-der"},
+      {"en": "daughter", "es": "hija", "say": "DO-ter"},
+      {"en": "teacher", "es": "profesor/a", "say": "TII-cher"}
+    ]},
+    {"id": "cis", "type": "choice", "ask_es": "¿Cómo es con lo que hace?", "options": [
+      {"en": "very good", "es": "muy bueno/a en esto", "say": "VE-ri gud"},
+      {"en": "very creative", "es": "muy creativo/a", "say": "VE-ri kri-EI-tiv"},
+      {"en": "very patient", "es": "muy paciente", "say": "VE-ri PEI-shent"},
+      {"en": "very fast", "es": "muy rápido/a", "say": "VE-ri fast"},
+      {"en": "a great teacher", "es": "excelente para enseñar", "say": "a greit TII-cher"},
+      {"en": "a big help", "es": "una gran ayuda", "say": "a big jelp"}
+    ]},
+    {"id": "workis", "type": "choice", "ask_es": "¿Cómo es su trabajo?", "options": [
+      {"en": "very good", "es": "muy bueno", "say": "VE-ri gud"},
+      {"en": "perfect", "es": "perfecto", "say": "PER-fekt"},
+      {"en": "special", "es": "especial", "say": "SPE-shal"},
+      {"en": "different", "es": "distinto", "say": "DI-frent"},
+      {"en": "very neat", "es": "muy prolijo", "say": "VE-ri niit"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{cfriend} can make beautiful things.", "es": "{cfriend} sabe hacer cosas lindas.", "say": "{cfriend} kan meik BIU-ti-ful zings"},
+    {"id": "p2", "en": "{pron} my {rel}.", "es": "{pron} es mi {rel}.", "say": "{pron} mai {rel}"},
+    {"id": "p3", "en": "{pron} {cis}.", "es": "{pron} es {cis}.", "say": "{pron} {cis}"},
+    {"id": "p4", "en": "{poss} work is {workis}.", "es": "Su trabajo es {workis}.", "say": "{poss} uerk is {workis}"},
+    {"id": "p5", "en": "{pron} really fun.", "es": "{pron} es muy divertido/a.", "say": "{pron} RII-li fan"}
+  ],
+  "words": [
+    {"en": "He's", "es": "él es, él está", "say": "jiis", "note_es": "Es la forma corta de He is."},
+    {"en": "She's", "es": "ella es, ella está", "say": "shiis", "note_es": "Es la forma corta de She is."},
+    {"en": "His", "es": "su (de él)", "say": "jis"},
+    {"en": "Her", "es": "su (de ella)", "say": "jer"},
+    {"en": "beautiful", "es": "lindo, linda", "say": "BIU-ti-ful"},
+    {"en": "fun", "es": "divertido, divertida", "say": "fan"}
+  ],
+  "tip": {
+    "id": "he-she",
+    "title_es": "He's para él, She's para ella",
+    "scene_es": "Cuentas quién es esa persona que también hace cosas a mano.",
+    "phrases": ["p2", "p3"],
+    "focus": ["{pron}"],
+    "show": {"kind": "missing", "options": ["He's", "She's"]},
+    "text_es": "En inglés siempre se dice quién. Es «He's» para él y «She's» para ella.",
+    "why_es": "En español basta con decir «Es mi hermana». En inglés siempre se dice quién: «He's my brother» si es hombre, «She's my sister» si es mujer. La terminación 's es la forma corta de is, la misma palabra para «es» y para «está»."
+  },
+  "hunt": [
+    {"en": "beautiful", "es": "lindo, linda", "say": "BIU-ti-ful"},
+    {"en": "fun", "es": "divertido, divertida", "say": "fan"},
+    {"en": "she can sew", "es": "ella sabe coser", "say": "shi kan sou", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "beautiful", "options": ["beautiful", "fun", "work"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What can {cfriend} do?", "es": "¿Qué sabe hacer {cfriend}?", "say": "uat kan {cfriend} du", "answer": "p1", "keywords": ["can"]},
+    {"id": "q2", "en": "Who is {cfriend}?", "es": "¿Quién es {cfriend}?", "say": "ju is {cfriend}", "answer": "p2", "keywords": ["my"]},
+    {"id": "q3", "en": "What's {poss} work like?", "es": "¿Cómo es su trabajo?", "say": "uats {poss} uerk laik", "answer": "p4", "keywords": ["work"]}
+  ],
+  "review": [
+    {"lesson": "crafts-1", "phrase": "p3"},
+    {"lesson": "crafts-4", "phrase": "p1"},
+    {"lesson": "crafts-3", "phrase": "p2"}
+  ]
+}

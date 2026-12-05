@@ -81,7 +81,7 @@
       "broad": ["mecanic*"]
     },
     {
-      "id": "crafts", "kind": "hobby", "name_es": "Manualidades y tejido", "emoji": "🧶", "sessions": 3,
+      "id": "crafts", "kind": "hobby", "name_es": "Manualidades y tejido", "emoji": "🧶", "sessions": 12,
       "search_en": ["knitting for beginners", "easy crafts"],
       "keywords": ["manualidad*", "tejer", "tejo", "tejido*", "tejiendo", "crochet", "croche", "palillos", "lana*", "bordar", "bordado*", "coser", "costura*", "maquina de coser", "pintar", "pintura*", "dibuj*", "artesani*", "ceramica", "greda", "madera*", "muebles", "origami", "scrapbook*", "macrame", "bisuteria", "joyeria", "diy", "bricolaje", "amigurumi*", "patchwork", "arte", "acuarela*"],
       "broad": ["pintar", "pintura*", "dibuj*", "arte", "acuarela*", "ceramica", "greda", "madera*", "muebles", "origami", "bisuteria", "joyeria"]

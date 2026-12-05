@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "id": "crafts-31",
+  "topic": "crafts",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una llamada con las manos ocupadas",
+  "goal_es": "Vas a poder decir dónde estás ahora mismo, en qué estás trabajando, qué estás usando, que tienes las manos ocupadas y preguntar si puedes llamar después.",
+  "slots": [
+    {"id": "nowat", "type": "choice", "ask_es": "Imagina que te llaman. ¿Dónde estás?", "options": [
+      {"en": "at home", "es": "en mi casa", "say": "at joum"},
+      {"en": "in my workshop", "es": "en mi taller", "say": "in mai UERK-shap"},
+      {"en": "in a class", "es": "en una clase", "say": "in a klas"},
+      {"en": "at the fair", "es": "en la feria", "say": "at de fer"},
+      {"en": "at the store", "es": "en la tienda", "say": "at de stor"},
+      {"en": "in the kitchen", "es": "en la cocina", "say": "in de KI-chen"},
+      {"en": "outside", "es": "afuera", "say": "aut-SAID"}
+    ]},
+    {"id": "workingon", "type": "choice", "ask_es": "¿En qué estás trabajando?", "options": [
+      {"en": "my project", "es": "mi proyecto", "say": "mai PRA-yekt"},
+      {"en": "a gift", "es": "un regalo", "say": "a guift"},
+      {"en": "a new idea", "es": "una idea nueva", "say": "a nu ai-DII-a"},
+      {"en": "something small", "es": "algo chico", "say": "SAM-zing smol"},
+      {"en": "something big", "es": "algo grande", "say": "SAM-zing big"},
+      {"en": "the last part", "es": "la última parte", "say": "de last part"},
+      {"en": "an old chair", "es": "una silla antigua", "say": "an ould cher"}
+    ]},
+    {"id": "using", "type": "choice", "ask_es": "¿Qué estás usando?", "options": [
+      {"en": "yarn", "es": "lana", "say": "iarn"},
+      {"en": "thread", "es": "hilo", "say": "zred"},
+      {"en": "fabric", "es": "tela", "say": "FA-brik"},
+      {"en": "wood", "es": "madera", "say": "uud"},
+      {"en": "paint", "es": "pintura", "say": "peint"},
+      {"en": "paper", "es": "papel", "say": "PEI-per"},
+      {"en": "old clothes", "es": "ropa usada", "say": "ould klous"},
+      {"en": "recycled things", "es": "cosas recicladas", "say": "ri-SAI-kold zings"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm {nowat} right now.", "es": "Ahora mismo estoy {nowat}.", "say": "aim {nowat} rait nau"},
+    {"id": "p2", "en": "I'm working on {workingon}.", "es": "Estoy trabajando en {workingon}.", "say": "aim UER-king on {workingon}"},
+    {"id": "p3", "en": "I'm using {using}.", "es": "Estoy usando {using}.", "say": "aim IU-sing {using}"},
+    {"id": "p4", "en": "Sorry, my hands are busy now.", "es": "Perdón, ahora tengo las manos ocupadas.", "say": "SA-ri mai jands ar BI-si nau"},
+    {"id": "p5", "en": "Can I call you later?", "es": "¿Te puedo llamar más rato?", "say": "kan ai kol iu LEI-ter",
+     "reply": {"en": "Sure. Talk to you later.", "es": "Claro. Hablamos más rato.", "say": "shur tok tu iu LEI-ter"}}
+  ],
+  "words": [
+    {"en": "right now", "es": "ahora mismo", "say": "rait nau"},
+    {"en": "using", "es": "usando", "say": "IU-sing"},
+    {"en": "busy", "es": "ocupado, ocupada", "say": "BI-si"},
+    {"en": "call you", "es": "llamarte", "say": "kol iu"},
+    {"en": "later", "es": "después, más rato", "say": "LEI-ter"}
+  ],
+  "tip": {
+    "id": "ing-now",
+    "title_es": "Ahora mismo: la acción con -ing",
+    "scene_es": "Te llaman y cuentas qué estás usando en este momento.",
+    "phrases": ["p3"],
+    "focus": ["using"],
+    "show": {"kind": "missing", "options": ["using", "use"]},
+    "text_es": "Lo que haces ahora mismo termina en «-ing»: «I'm using». «I use» es lo de siempre.",
+    "why_es": "Después de I'm, la acción lleva -ing cuando está pasando ahora: «I'm using yarn», «I'm working on a gift». Sin -ing, «I use yarn», hablas de lo que haces siempre."
+  },
+  "hunt": [
+    {"en": "using", "es": "usando", "say": "IU-sing"},
+    {"en": "later", "es": "después, más rato", "say": "LEI-ter"},
+    {"en": "hold on", "es": "espera un poco", "say": "jould on", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "using", "options": ["using", "later", "right"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where are you right now?", "es": "¿Dónde estás ahora mismo?", "say": "uer ar iu rait nau", "answer": "p1", "keywords": ["right", "now"]},
+    {"id": "q2", "en": "What are you working on?", "es": "¿En qué estás trabajando?", "say": "uat ar iu UER-king on", "answer": "p2", "keywords": ["working"]},
+    {"id": "q3", "en": "Can you talk now?", "es": "¿Puedes hablar ahora?", "say": "kan iu tok nau", "answer": "p4", "keywords": ["busy"]}
+  ],
+  "review": [
+    {"lesson": "crafts-29", "phrase": "p2"},
+    {"lesson": "crafts-27", "phrase": "p2"},
+    {"lesson": "crafts-25", "phrase": "p3"}
+  ]
+}

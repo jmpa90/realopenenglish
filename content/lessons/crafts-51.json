@@ -1,0 +1,97 @@
+{
+  "format": 2,
+  "id": "crafts-51",
+  "topic": "crafts",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia con mis manos",
+  "goal_es": "Vas a poder contar tu historia: cuándo empezó todo, qué vino después y qué es para ti hoy hacer cosas, y preguntarle a alguien cuándo empezó.",
+  "slots": [
+    {"id": "startwhen", "type": "choice", "ask_es": "¿Cuándo o cómo empezó todo?", "options": [
+      {"en": "at home", "es": "en mi casa", "say": "at joum"},
+      {"en": "at school", "es": "en el colegio", "say": "at skul"},
+      {"en": "at fifteen", "es": "a los quince", "say": "at fif-TIIN"},
+      {"en": "with my mom", "es": "con mi mamá", "say": "uiz mai mam"},
+      {"en": "with my grandma", "es": "con mi abuela", "say": "uiz mai GRAN-ma"},
+      {"en": "with a class", "es": "con un taller", "say": "uiz a klas"},
+      {"en": "years ago", "es": "hace años", "say": "yirs a-GOU"},
+      {"en": "not long ago", "es": "hace poco", "say": "nat long a-GOU"}
+    ]},
+    {"id": "thenc", "type": "choice", "ask_es": "¿Y qué vino después, de a poco?", "options": [
+      {"en": "learned more", "es": "aprendí más", "say": "lernd mor"},
+      {"en": "got better", "es": "mejoré", "say": "gat BE-ter"},
+      {"en": "made bigger things", "es": "hice cosas más grandes", "say": "meid BI-guer zings"},
+      {"en": "lost my fear", "es": "perdí el miedo", "say": "lost mai fir"},
+      {"en": "found my style", "es": "encontré mi estilo", "say": "faund mai stail"},
+      {"en": "taught others", "es": "les enseñé a otros", "say": "tot A-ders"}
+    ]},
+    {"id": "makingis", "type": "choice", "ask_es": "¿Qué es para ti hoy hacer cosas a mano?", "options": [
+      {"en": "hobby", "es": "pasatiempo", "say": "JA-bi"},
+      {"en": "therapy", "es": "terapia", "say": "ZE-ra-pi"},
+      {"en": "joy", "es": "alegría", "say": "yoi"},
+      {"en": "quiet time", "es": "momento de calma", "say": "KUAI-et taim"},
+      {"en": "passion", "es": "pasión", "say": "PA-shon"},
+      {"en": "life", "es": "vida", "say": "laif"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "It all began {startwhen}.", "es": "Todo empezó {startwhen}.", "say": "it ol bi-GAN {startwhen}"},
+    {"id": "p2", "en": "Then, little by little, I {thenc}.", "es": "Después, de a poco, {thenc}.", "say": "den LI-tol bai LI-tol ai {thenc}"},
+    {"id": "p3", "en": "Today, making things is my {makingis}.", "es": "Hoy hacer cosas es mi {makingis}.", "say": "tu-DEI MEI-king zings is mai {makingis}"},
+    {"id": "p4", "en": "When did you start?", "es": "¿Cuándo empezaste tú?", "say": "uen did iu start",
+     "reply": {"en": "When I was ten.", "es": "A los diez años.", "say": "uen ai uas ten"}},
+    {"id": "p5", "en": "And that's my story so far.", "es": "Y esa es mi historia hasta ahora.", "say": "and dats mai STO-ri sou far"}
+  ],
+  "words": [
+    {"en": "began", "es": "empezó", "say": "bi-GAN", "note_es": "Es el pasado de begin, «empezar»."},
+    {"en": "little by little", "es": "de a poco", "say": "LI-tol bai LI-tol"},
+    {"en": "story", "es": "historia", "say": "STO-ri"},
+    {"en": "so far", "es": "hasta ahora", "say": "sou far"}
+  ],
+  "tip": {
+    "id": "story-order",
+    "title_es": "Then: lo que vino después",
+    "scene_es": "Cuentas tu historia con las manos, en orden.",
+    "phrases": ["p2"],
+    "focus": ["Then"],
+    "show": {"kind": "missing", "options": ["Then", "When"]},
+    "text_es": "«Then» es «después»: lo que vino a continuación. «When» es «cuando».",
+    "why_es": "Una historia se arma con pocas palabras de orden: It all began, cómo empezó; Then, lo que vino después; Today, cómo es ahora. Then y when suenan parecido, pero then siempre es «después»."
+  },
+  "hunt": [
+    {"en": "story", "es": "historia", "say": "STO-ri"},
+    {"en": "began", "es": "empezó", "say": "bi-GAN"},
+    {"en": "long ago", "es": "hace mucho tiempo", "say": "long a-GOU", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "story", "options": ["story", "far", "all"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How did it all begin?", "es": "¿Cómo empezó todo?", "say": "jau did it ol bi-GUIN", "answer": "p1", "keywords": ["began"]},
+    {"id": "q2", "en": "What did you do then?", "es": "¿Qué vino después?", "say": "uat did iu du den", "answer": "p2", "keywords": ["then", "little"]},
+    {"id": "q3", "en": "What is making things for you today?", "es": "¿Qué es para ti hoy hacer cosas?", "say": "uat is MEI-king zings for iu tu-DEI", "answer": "p3", "keywords": ["today", "making"]}
+  ],
+  "review": [
+    {"lesson": "crafts-49", "phrase": "p1"},
+    {"lesson": "crafts-47", "phrase": "p1"},
+    {"lesson": "crafts-45", "phrase": "p1"}
+  ],
+  "listen": {
+    "title_es": "Dos personas hablan de cómo empezaron",
+    "lines": [
+      {"who": "a", "en": "When did you start to make things?", "es": "¿Cuándo empezaste a hacer cosas?", "say": "uen did iu start tu meik zings"},
+      {"who": "b", "en": "When I was young. My mom taught me.", "es": "Cuando era joven. Me enseñó mi mamá.", "say": "uen ai uas iang mai mam tot mi"},
+      {"who": "a", "en": "Really? Did you like it?", "es": "¿En serio? ¿Te gustaba?", "say": "RII-li did iu laik it"},
+      {"who": "b", "en": "I loved it. I still make things.", "es": "Me encantaba. Todavía hago cosas.", "say": "ai lavd it ai stil meik zings"}
+    ],
+    "gloss": [
+      {"en": "mom", "es": "mamá", "say": "mam"}
+    ],
+    "about_es": ["De cómo empezó a hacer cosas", "De una receta", "De un partido"]
+  }
+}

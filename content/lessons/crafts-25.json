@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "id": "crafts-25",
+  "topic": "crafts",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mis manos en mi día",
+  "goal_es": "Vas a poder contar cuándo haces cosas normalmente, qué haces primero, qué haces una vez a la semana y preguntarle a otra persona cuándo hace sus cosas.",
+  "slots": [
+    {"id": "upart", "type": "choice", "ask_es": "¿Cuándo haces cosas normalmente?", "options": [
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "after lunch", "es": "después de almuerzo", "say": "AF-ter lanch"},
+      {"en": "after work", "es": "después del trabajo", "say": "AF-ter uerk"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"}
+    ]},
+    {"id": "prep", "type": "choice", "ask_es": "Antes de empezar, ¿qué haces primero?", "options": [
+      {"en": "make tea", "es": "me hago un té", "say": "meik tii"},
+      {"en": "make coffee", "es": "me hago un café", "say": "meik KO-fi"},
+      {"en": "put on music", "es": "pongo música", "say": "put on MIU-sik"},
+      {"en": "clear the table", "es": "despejo la mesa", "say": "klir de TEI-bol"},
+      {"en": "get my things", "es": "busco mis cosas", "say": "guet mai zings"},
+      {"en": "wash my hands", "es": "me lavo las manos", "say": "uash mai jands"}
+    ]},
+    {"id": "weekly", "type": "choice", "ask_es": "¿Qué haces una vez a la semana?", "options": [
+      {"en": "take a class", "es": "voy a un taller", "say": "teik a klas"},
+      {"en": "buy materials", "es": "compro materiales", "say": "bai ma-TI-ri-als"},
+      {"en": "watch videos", "es": "veo videos", "say": "uach VI-di-ous"},
+      {"en": "start something new", "es": "empiezo algo nuevo", "say": "start SAM-zing nu"},
+      {"en": "finish something", "es": "termino algo", "say": "FI-nish SAM-zing"},
+      {"en": "see my group", "es": "veo a mi grupo", "say": "sii mai grup"},
+      {"en": "tidy my things", "es": "ordeno mis cosas", "say": "TAI-di mai zings"}
+    ]},
+    {"id": "sun", "type": "choice", "ask_es": "¿Qué haces los domingos?", "options": [
+      {"en": "rest", "es": "descanso", "say": "rest"},
+      {"en": "make things", "es": "hago cosas", "say": "meik zings"},
+      {"en": "see my family", "es": "veo a mi familia", "say": "sii mai FA-mi-li"},
+      {"en": "go out", "es": "salgo", "say": "gou aut"},
+      {"en": "cook", "es": "cocino", "say": "kuk"},
+      {"en": "do very little", "es": "hago muy poco", "say": "du VE-ri LI-tol"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I usually make things {upart}.", "es": "Normalmente hago cosas {upart}.", "say": "ai IU-yu-a-li meik zings {upart}"},
+    {"id": "p2", "en": "First, I {prep}. Then I start.", "es": "Primero {prep}. Después empiezo.", "say": "ferst ai {prep} den ai start"},
+    {"id": "p3", "en": "Once a week, I {weekly}.", "es": "Una vez a la semana {weekly}.", "say": "uans a uiik ai {weekly}"},
+    {"id": "p4", "en": "When do you usually make things?", "es": "¿Cuándo haces tus cosas tú, normalmente?", "say": "uen du iu IU-yu-a-li meik zings",
+     "reply": {"en": "At night, after dinner.", "es": "En la noche, después de comer.", "say": "at nait AF-ter DI-ner"}},
+    {"id": "p5", "en": "On Sundays, I {sun}.", "es": "Los domingos {sun}.", "say": "on SAN-deis ai {sun}"}
+  ],
+  "words": [
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+    {"en": "Then", "es": "después", "say": "den"},
+    {"en": "start", "es": "empezar", "say": "start"},
+    {"en": "Once", "es": "una vez", "say": "uans", "note_es": "Once a week es «una vez a la semana»."}
+  ],
+  "tip": {
+    "id": "first-then",
+    "title_es": "First y Then ponen el orden",
+    "scene_es": "Cuentas qué haces antes de ponerte a trabajar con tus manos.",
+    "phrases": ["p2"],
+    "focus": ["Then"],
+    "show": {"kind": "missing", "options": ["Then", "First"]},
+    "text_es": "«First» es lo primero. «Then» es lo que viene después.",
+    "why_es": "Para contar las cosas en orden: First, lo primero, y Then, lo que sigue. «First, I make tea. Then I start.» Van al principio de la frase."
+  },
+  "hunt": [
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+    {"en": "Then", "es": "después", "say": "den"},
+    {"en": "every morning", "es": "todas las mañanas", "say": "EV-ri MOR-ning", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "Once", "options": ["Once", "start", "things"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When do you usually make things?", "es": "¿Cuándo haces cosas normalmente?", "say": "uen du iu IU-yu-a-li meik zings", "answer": "p1", "keywords": ["usually"]},
+    {"id": "q2", "en": "What do you do first?", "es": "¿Qué haces primero?", "say": "uat du iu du ferst", "answer": "p2", "keywords": ["first", "then"]},
+    {"id": "q3", "en": "What do you do once a week?", "es": "¿Qué haces una vez a la semana?", "say": "uat du iu du uans a uiik", "answer": "p3", "keywords": ["once", "week"]}
+  ],
+  "review": [
+    {"lesson": "crafts-23", "phrase": "p1"},
+    {"lesson": "crafts-21", "phrase": "p1"},
+    {"lesson": "crafts-19", "phrase": "p3"}
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "format": 2,
+  "id": "crafts-13",
+  "topic": "crafts",
+  "lesson": 13,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Y tú también haces cosas?",
+  "goal_es": "Vas a poder responder que sí haces cosas a mano, decir qué haces cuando puedes, devolver la pregunta y reaccionar a lo que te cuentan.",
+  "slots": [
+    {"id": "craft", "type": "choice", "ask_es": "¿Qué haces con tus manos?", "options": [
+      {"en": "knit", "es": "tejo", "say": "nit"},
+      {"en": "crochet", "es": "tejo a crochet", "say": "krou-SHEI"},
+      {"en": "sew", "es": "coso", "say": "sou"},
+      {"en": "embroider", "es": "bordo", "say": "im-BROI-der"},
+      {"en": "paint", "es": "pinto", "say": "peint"},
+      {"en": "draw", "es": "dibujo", "say": "dro"},
+      {"en": "make pottery", "es": "hago cerámica", "say": "meik PA-te-ri"},
+      {"en": "work with wood", "es": "trabajo con madera", "say": "uerk uiz uud"}
+    ]},
+    {"id": "craftwhen", "type": "choice", "ask_es": "¿Cuándo trabajas con tus manos?", "options": [
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "after lunch", "es": "después del almuerzo", "say": "AF-ter lanch"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Yes, I do. I love to make things.", "es": "Sí. Me encanta hacer cosas.", "say": "ies ai du ai lav tu meik zings"},
+    {"id": "p2", "en": "I {craft} when I can.", "es": "{craft} cuando puedo.", "say": "ai {craft} uen ai kan"},
+    {"id": "p3", "en": "And you? Do you make things too?", "es": "¿Y tú? ¿También haces cosas a mano?", "say": "and iu du iu meik zings tu",
+     "reply": {"en": "Yes, I do. I paint.", "es": "Sí. Yo pinto.", "say": "ies ai du ai peint"}},
+    {"id": "p4", "en": "Really? That's nice.", "es": "¿En serio? Qué bueno.", "say": "RII-li dats nais"},
+    {"id": "p5", "en": "Me too. I make things {craftwhen}.", "es": "Yo también. Hago cosas {craftwhen}.", "say": "mi tu ai meik zings {craftwhen}"}
+  ],
+  "words": [
+    {"en": "Yes, I do", "es": "sí", "say": "ies ai du", "note_es": "Para decir que sí a una pregunta con Do."},
+    {"en": "And", "es": "y", "say": "and", "note_es": "Con And you devuelves la pregunta."},
+    {"en": "That's nice", "es": "qué bueno, qué lindo", "say": "dats nais"},
+    {"en": "Me too", "es": "yo también", "say": "mi tu"}
+  ],
+  "tip": {
+    "id": "short-answers",
+    "title_es": "Para decir que sí, se repite el do",
+    "scene_es": "Te preguntan si haces cosas a mano.",
+    "phrases": ["p1"],
+    "focus": ["do"],
+    "show": {"kind": "missing", "options": ["do", "make"]},
+    "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».",
+    "why_es": "La pregunta empieza con Do: «Do you make things?». Para responder no basta con yes: se repite el do, «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?»."
+  },
+  "hunt": [
+    {"en": "Me too", "es": "yo también", "say": "mi tu"},
+    {"en": "That's nice", "es": "qué bueno", "say": "dats nais"},
+    {"en": "what about you", "es": "¿y tú?", "say": "uat a-BAUT iu", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "too", "options": ["too", "really", "nice"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you make things?", "es": "¿Haces cosas a mano?", "say": "du iu meik zings", "answer": "p1", "keywords": ["yes", "do"]},
+    {"id": "q2", "en": "What do you do with your hands?", "es": "¿Qué haces con tus manos?", "say": "uat du iu du uiz ior jands", "answer": "p2", "keywords": ["can"]},
+    {"id": "q3", "en": "When do you make things?", "es": "¿Cuándo haces cosas?", "say": "uen du iu meik zings", "answer": "p5", "keywords": ["make", "things"]}
+  ],
+  "review": [
+    {"lesson": "crafts-1", "phrase": "p1"},
+    {"lesson": "crafts-11", "phrase": "p1"},
+    {"lesson": "crafts-10", "phrase": "p1"}
+  ]
+}

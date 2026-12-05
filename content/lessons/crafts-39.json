@@ -1,0 +1,100 @@
+{
+  "format": 2,
+  "id": "crafts-39",
+  "topic": "crafts",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La última vez que nos vimos",
+  "goal_es": "Vas a poder contar cuándo viste a esa persona que también hace cosas, de qué te contó y qué hicieron, y preguntarle a alguien qué hizo la semana pasada.",
+  "slots": [
+    {"id": "cfriend", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien que también hace cosas a mano?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
+    {"id": "sawwhen", "type": "choice", "ask_es": "¿Cuándo viste a esa persona la última vez?", "options": [
+      {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+      {"en": "this morning", "es": "esta mañana", "say": "dis MOR-ning"},
+      {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
+      {"en": "last weekend", "es": "el fin de semana pasado", "say": "last UIIK-end"},
+      {"en": "on Sunday", "es": "el domingo", "say": "on SAN-dei"},
+      {"en": "two days ago", "es": "hace dos días", "say": "tu deis a-GOU"},
+      {"en": "last month", "es": "el mes pasado", "say": "last manz"}
+    ]},
+    {"id": "toldabout", "type": "choice", "ask_es": "Esa vez, ¿de qué te contó?", "options": [
+      {"en": "a new project", "es": "un proyecto nuevo", "say": "a nu PRA-yekt"},
+      {"en": "a class", "es": "un taller", "say": "a klas"},
+      {"en": "a craft fair", "es": "una feria de artesanía", "say": "a kraft fer"},
+      {"en": "a new store", "es": "una tienda nueva", "say": "a nu stor"},
+      {"en": "a video", "es": "un video", "say": "a VI-di-ou"},
+      {"en": "a new idea", "es": "una idea nueva", "say": "a nu ai-DII-a"},
+      {"en": "other things", "es": "otras cosas", "say": "A-der zings"}
+    ]},
+    {"id": "wedid", "type": "choice", "ask_es": "¿Qué hicieron?", "options": [
+      {"en": "talked", "es": "Conversamos", "say": "tokt"},
+      {"en": "worked", "es": "Trabajamos", "say": "uerkt"},
+      {"en": "laughed", "es": "Nos reímos", "say": "laft"},
+      {"en": "made things", "es": "Hicimos cosas", "say": "meid zings"},
+      {"en": "knitted", "es": "Tejimos", "say": "NI-tid"},
+      {"en": "sewed", "es": "Cosimos", "say": "soud"},
+      {"en": "painted", "es": "Pintamos", "say": "PEIN-tid"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I saw {cfriend} {sawwhen}.", "es": "Vi a {cfriend} {sawwhen}.", "say": "ai so {cfriend} {sawwhen}"},
+    {"id": "p2", "en": "{he} told me about {toldabout}.", "es": "Me contó de {toldabout}.", "say": "{he} tould mi a-BAUT {toldabout}"},
+    {"id": "p3", "en": "We {wedid} for a long time.", "es": "{wedid} un buen rato.", "say": "ui {wedid} for a long taim"},
+    {"id": "p4", "en": "We had a lot of fun together.", "es": "Lo pasamos muy bien.", "say": "ui jad a lat ov fan tu-GUE-der"},
+    {"id": "p5", "en": "What did you make last week?", "es": "¿Qué hiciste tú la semana pasada?", "say": "uat did iu meik last uiik",
+     "reply": {"en": "I made a gift.", "es": "Hice un regalo.", "say": "ai meid a guift"}}
+  ],
+  "words": [
+    {"en": "saw", "es": "vi", "say": "so"},
+    {"en": "told", "es": "contó, dijo", "say": "tould", "note_es": "Es el pasado de tell."},
+    {"en": "had", "es": "tuvimos, tuve", "say": "jad", "note_es": "We had fun es «lo pasamos bien»."},
+    {"en": "a lot of", "es": "mucho, mucha", "say": "a lat ov"},
+    {"en": "together", "es": "juntos, juntas", "say": "tu-GUE-der"}
+  ],
+  "tip": {
+    "id": "people-past",
+    "title_es": "En el pasado no hay s",
+    "scene_es": "Cuentas de qué te habló esa persona la última vez.",
+    "phrases": ["p2"],
+    "focus": ["told"],
+    "show": {"kind": "missing", "options": ["told", "tells"]},
+    "text_es": "En el pasado la acción es igual para todos: «told», sin s.",
+    "why_es": "En el presente, otra persona lleva s: she tells, he makes. En el pasado no: I told, she told, we told. Por eso el pasado es más fácil: una sola forma para todos."
+  },
+  "hunt": [
+    {"en": "saw", "es": "vi", "say": "so"},
+    {"en": "told", "es": "contó", "say": "tould"},
+    {"en": "long time", "es": "mucho tiempo", "say": "long taim", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "told", "options": ["told", "fun", "together"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When did you see {cfriend}?", "es": "¿Cuándo viste a {cfriend}?", "say": "uen did iu sii {cfriend}", "answer": "p1", "keywords": ["saw"]},
+    {"id": "q2", "en": "What did {cfriend} tell you?", "es": "¿Qué te contó {cfriend}?", "say": "uat did {cfriend} tel iu", "answer": "p2", "keywords": ["told", "about"]},
+    {"id": "q3", "en": "Did you have fun?", "es": "¿Lo pasaron bien?", "say": "did iu jav fan", "answer": "p4", "keywords": ["fun"]}
+  ],
+  "review": [
+    {"lesson": "crafts-37", "phrase": "p1"},
+    {"lesson": "crafts-23", "phrase": "p1"},
+    {"lesson": "crafts-21", "phrase": "p1"}
+  ],
+  "listen": {
+    "title_es": "Dos personas se cuentan el fin de semana",
+    "lines": [
+      {"who": "a", "en": "What did you do last weekend?", "es": "¿Qué hiciste el fin de semana pasado?", "say": "uat did iu du last UIIK-end"},
+      {"who": "b", "en": "I went to a craft fair.", "es": "Fui a una feria de artesanía.", "say": "ai uent tu a kraft fer"},
+      {"who": "a", "en": "Really? Did you buy something?", "es": "¿En serio? ¿Compraste algo?", "say": "RII-li did iu bai SAM-zing"},
+      {"who": "b", "en": "Yes. I bought a lot of things.", "es": "Sí. Compré muchas cosas.", "say": "ies ai bot a lat ov zings"}
+    ],
+    "gloss": [
+      {"en": "buy", "es": "comprar", "say": "bai"}
+    ],
+    "about_es": ["De una feria de artesanía", "De un partido de fútbol", "De una película"]
+  }
+}

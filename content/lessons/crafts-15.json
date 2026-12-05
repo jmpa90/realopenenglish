@@ -1,0 +1,78 @@
+{
+  "format": 2,
+  "id": "crafts-15",
+  "topic": "crafts",
+  "lesson": 15,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Qué te gusta hacer?",
+  "goal_es": "Vas a poder preguntarle a otra persona qué le gusta hacer, decir qué te gusta hacer a ti y dónde, pedir que te hablen más lento y pedir que te muestren algo.",
+  "slots": [
+    {"id": "likemake", "type": "choice", "ask_es": "¿Qué cosas te gusta más hacer?", "options": [
+      {"en": "scarves", "es": "bufandas", "say": "skarvs"},
+      {"en": "blankets", "es": "mantas", "say": "BLAN-kets"},
+      {"en": "bags", "es": "carteras", "say": "bags"},
+      {"en": "cards", "es": "tarjetas", "say": "kards"},
+      {"en": "paintings", "es": "pinturas", "say": "PEIN-tings"},
+      {"en": "boxes", "es": "cajas", "say": "BAK-sis"},
+      {"en": "tables", "es": "mesas", "say": "TEI-bols"},
+      {"en": "small things", "es": "cosas chicas", "say": "smol zings"}
+    ]},
+    {"id": "cwhere", "type": "choice", "ask_es": "¿Dónde haces tus cosas?", "options": [
+      {"en": "at home", "es": "en mi casa", "say": "at joum"},
+      {"en": "at the table", "es": "en la mesa", "say": "at de TEI-bol"},
+      {"en": "in the kitchen", "es": "en la cocina", "say": "in de KI-chen"},
+      {"en": "in my room", "es": "en mi pieza", "say": "in mai rum"},
+      {"en": "in my workshop", "es": "en mi taller", "say": "in mai UERK-shap"},
+      {"en": "in a class", "es": "en una clase", "say": "in a klas"},
+      {"en": "outside", "es": "afuera", "say": "aut-SAID"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What do you like to make?", "es": "¿Qué te gusta hacer?", "say": "uat du iu laik tu meik",
+     "reply": {"en": "Blankets. I love to make them.", "es": "Mantas. Me encanta hacerlas.", "say": "BLAN-kets ai lav tu meik dem"}},
+    {"id": "p2", "en": "I like to make {likemake}.", "es": "Me gusta hacer {likemake}.", "say": "ai laik tu meik {likemake}"},
+    {"id": "p3", "en": "I make them {cwhere}.", "es": "Las hago {cwhere}.", "say": "ai meik dem {cwhere}"},
+    {"id": "p4", "en": "Sorry? Slowly, please.", "es": "¿Perdón? Más lento, por favor.", "say": "SA-ri SLOU-li pliis"},
+    {"id": "p5", "en": "Can I see them?", "es": "¿Las puedo ver?", "say": "kan ai sii dem",
+     "reply": {"en": "Sure. Look.", "es": "Claro. Mira.", "say": "shur luk"}}
+  ],
+  "words": [
+    {"en": "them", "es": "los, las (varias cosas)", "say": "dem", "note_es": "Va después de la acción: I make them."},
+    {"en": "Sorry", "es": "perdón", "say": "SA-ri"},
+    {"en": "Slowly, please", "es": "más lento, por favor", "say": "SLOU-li pliis"},
+    {"en": "see", "es": "ver", "say": "sii"}
+  ],
+  "tip": {
+    "id": "them",
+    "title_es": "Them va después de la acción",
+    "scene_es": "Cuentas dónde haces tus cosas.",
+    "phrases": ["p3"],
+    "focus": ["them"],
+    "show": {"kind": "place"},
+    "text_es": "«Them» va después de la acción: «I make them». En español «las» va antes.",
+    "why_es": "Them reemplaza a varias cosas de las que ya hablaste: scarves, blankets, cards. En español decimos «las hago», con «las» adelante. En inglés va después de la acción: «I make them», «I love them»."
+  },
+  "hunt": [
+    {"en": "them", "es": "los, las", "say": "dem"},
+    {"en": "Sorry", "es": "perdón", "say": "SA-ri"},
+    {"en": "let me see", "es": "déjame ver", "say": "let mi sii", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "choose_meaning", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "them", "options": ["them", "see", "sorry"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you like to make?", "es": "¿Qué te gusta hacer?", "say": "uat du iu laik tu meik", "answer": "p2", "keywords": ["like", "make"]},
+    {"id": "q2", "en": "Where do you make them?", "es": "¿Dónde las haces?", "say": "uer du iu meik dem", "answer": "p3", "keywords": ["make", "them"]},
+    {"id": "q3", "en": "Do you understand me?", "es": "¿Me entiendes?", "say": "du iu an-der-STAND mi", "answer": "p4", "keywords": ["sorry", "slowly"]}
+  ],
+  "review": [
+    {"lesson": "crafts-13", "phrase": "p1"},
+    {"lesson": "crafts-1", "phrase": "p3"},
+    {"lesson": "crafts-11", "phrase": "p2"}
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "format": 2,
+  "id": "crafts-4",
+  "topic": "crafts",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué me gusta",
+  "goal_es": "Vas a poder decir por qué te gusta hacer cosas a mano, cómo es tu proyecto, que te hace bien y preguntarle a otra persona por qué le gusta.",
+  "slots": [
+    {"id": "whylike", "type": "choice", "ask_es": "¿Por qué te gusta hacer cosas a mano?", "options": [
+      {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"},
+      {"en": "fun", "es": "entretenido", "say": "fan"},
+      {"en": "useful", "es": "útil", "say": "IUS-ful"},
+      {"en": "creative", "es": "creativo", "say": "kri-EI-tiv"},
+      {"en": "quiet", "es": "tranquilo", "say": "KUAI-et"},
+      {"en": "different", "es": "distinto", "say": "DI-frent"}
+    ]},
+    {"id": "projis", "type": "choice", "ask_es": "¿Cómo es tu proyecto de ahora?", "options": [
+      {"en": "big", "es": "grande", "say": "big"},
+      {"en": "small", "es": "chico", "say": "smol"},
+      {"en": "easy", "es": "fácil", "say": "II-si"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "slow", "es": "lento", "say": "slou"},
+      {"en": "long", "es": "largo", "say": "long"},
+      {"en": "new", "es": "nuevo", "say": "nu"},
+      {"en": "special", "es": "especial", "say": "SPE-shal"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like to make things because it's {whylike}.", "es": "Me gusta hacer cosas porque es {whylike}.", "say": "ai laik tu meik zings bi-KOS its {whylike}"},
+    {"id": "p2", "en": "I really love it.", "es": "Me encanta, de verdad.", "say": "ai RII-li lav it"},
+    {"id": "p3", "en": "My project is very {projis}.", "es": "Mi proyecto es muy {projis}.", "say": "mai PRA-yekt is VE-ri {projis}"},
+    {"id": "p4", "en": "I make things because it's good for me.", "es": "Hago cosas porque me hace bien.", "say": "ai meik zings bi-KOS its gud for mi"},
+    {"id": "p5", "en": "Why do you like to make things?", "es": "¿Por qué te gusta hacer cosas?", "say": "uai du iu laik tu meik zings"}
+  ],
+  "words": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad, realmente", "say": "RII-li", "note_es": "Le da fuerza a lo que dices: I really love it es «me encanta de verdad»."},
+    {"en": "is", "es": "es, está", "say": "is"},
+    {"en": "very", "es": "muy", "say": "VE-ri"},
+    {"en": "good for me", "es": "bueno para mí", "say": "gud for mi", "note_es": "It's good for me es «me hace bien»."},
+    {"en": "Why", "es": "por qué", "say": "uai"}
+  ],
+  "tip": {
+    "id": "because",
+    "title_es": "Because y después la razón completa",
+    "scene_es": "Te preguntan por qué te gusta hacer cosas a mano.",
+    "phrases": ["p1"],
+    "focus": ["it's"],
+    "show": {"kind": "missing", "options": ["it's", "is"]},
+    "text_es": "Después de «because» va una frase completa: «it's», no solo «is».",
+    "why_es": "Because es «porque». En español decimos «porque es relajante» y no hace falta más. En inglés la razón es una frase completa y no puede faltar el it's: «because it's relaxing», «because it's fun». Decir «because is» es el error más común."
+  },
+  "hunt": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad", "say": "RII-li"},
+    {"en": "it's so easy", "es": "es muy fácil", "say": "its sou II-si", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "really", "options": ["really", "because", "project"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "because", "options": ["because", "very", "really"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why do you make things?", "es": "¿Por qué haces cosas a mano?", "say": "uai du iu meik zings", "answer": "p1", "keywords": ["because"]},
+    {"id": "q2", "en": "What's your project like?", "es": "¿Cómo es tu proyecto?", "say": "uats ior PRA-yekt laik", "answer": "p3", "keywords": ["project", "very"]},
+    {"id": "q3", "en": "Is it good for you?", "es": "¿Te hace bien?", "say": "is it gud for iu", "answer": "p4", "keywords": ["good"]}
+  ],
+  "review": [
+    {"lesson": "crafts-1", "phrase": "p1"},
+    {"lesson": "crafts-2", "phrase": "p1"},
+    {"lesson": "crafts-3", "phrase": "p2"}
+  ]
+}

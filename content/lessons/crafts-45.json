@@ -1,0 +1,76 @@
+{
+  "format": 2,
+  "id": "crafts-45",
+  "topic": "crafts",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Hagamos algo?",
+  "goal_es": "Vas a poder proponerle un plan a alguien, invitar, ofrecerte a llevar o hacer algo y decir que va a ser entretenido.",
+  "slots": [
+    {"id": "lets", "type": "choice", "ask_es": "¿Qué te gustaría proponerle a alguien?", "options": [
+      {"en": "make something", "es": "Hagamos algo", "say": "meik SAM-zing"},
+      {"en": "visit the fair", "es": "Vamos a la feria", "say": "VI-sit de fer"},
+      {"en": "take a class", "es": "Tomemos un taller", "say": "teik a klas"},
+      {"en": "paint something", "es": "Pintemos algo", "say": "peint SAM-zing"},
+      {"en": "buy materials", "es": "Compremos materiales", "say": "bai ma-TI-ri-als"},
+      {"en": "make a gift", "es": "Hagamos un regalo", "say": "meik a guift"}
+    ]},
+    {"id": "offer", "type": "choice", "ask_es": "¿Qué te ofreces a hacer?", "options": [
+      {"en": "bring the materials", "es": "llevo los materiales", "say": "bring de ma-TI-ri-als"},
+      {"en": "bring my tools", "es": "llevo mis herramientas", "say": "bring mai tuls"},
+      {"en": "make tea", "es": "hago té", "say": "meik tii"},
+      {"en": "show you", "es": "te muestro", "say": "shou iu"},
+      {"en": "help you", "es": "te ayudo", "say": "jelp iu"},
+      {"en": "teach you", "es": "te enseño", "say": "tiich iu"},
+      {"en": "drive", "es": "manejo", "say": "draiv"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Let's {lets} this weekend.", "es": "{lets} este fin de semana.", "say": "lets {lets} dis UIIK-end"},
+    {"id": "p2", "en": "Do you want to come with me?", "es": "¿Quieres venir conmigo?", "say": "du iu uant tu kam uiz mi",
+     "reply": {"en": "Yes, I'd like that.", "es": "Sí, me gustaría.", "say": "ies aid laik dat"}},
+    {"id": "p3", "en": "I'll {offer}.", "es": "Yo {offer}.", "say": "ail {offer}"},
+    {"id": "p4", "en": "It's going to be fun.", "es": "Va a ser entretenido.", "say": "its GOU-ing tu bi fan"},
+    {"id": "p5", "en": "Do you want to try?", "es": "¿Quieres probar?", "say": "du iu uant tu trai",
+     "reply": {"en": "Sure. Show me.", "es": "Claro. Muéstrame.", "say": "shur shou mi"}}
+  ],
+  "words": [
+    {"en": "Let's", "es": "hagamos, vamos a", "say": "lets", "note_es": "Después va la acción: Let's make something."},
+    {"en": "come", "es": "venir", "say": "kam"},
+    {"en": "I'll", "es": "yo (me ofrezco a)", "say": "ail", "note_es": "Sirve para ofrecerte: I'll help you es «yo te ayudo»."},
+    {"en": "try", "es": "probar, intentar", "say": "trai"}
+  ],
+  "tip": {
+    "id": "lets",
+    "title_es": "Para proponer: Let's",
+    "scene_es": "Le propones a alguien hacer algo este fin de semana.",
+    "phrases": ["p1"],
+    "focus": ["Let's"],
+    "show": {"kind": "missing", "options": ["Let's", "I"]},
+    "text_es": "Para proponer algo entre los dos: «Let's» y la acción.",
+    "why_es": "Let's es la forma de decir «hagamos», «vamos a». «Let's make something» es «hagamos algo»; «Let's take a class», «tomemos un taller». Después de Let's la acción va directa, sin to."
+  },
+  "hunt": [
+    {"en": "Let's", "es": "hagamos, vamos a", "say": "lets"},
+    {"en": "try", "es": "probar", "say": "trai"},
+    {"en": "join us", "es": "ven con nosotros", "say": "yoin as", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "fun", "options": ["fun", "try", "come"]},
+    {"type": "choose_phrase", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p1", "keywords": ["let's"]},
+    {"id": "q2", "en": "What are you going to do?", "es": "¿Y tú qué vas a hacer?", "say": "uat ar iu GOU-ing tu du", "answer": "p3", "keywords": ["i'll"]},
+    {"id": "q3", "en": "How is it going to be?", "es": "¿Cómo va a ser?", "say": "jau is it GOU-ing tu bi", "answer": "p4", "keywords": ["going", "fun"]}
+  ],
+  "review": [
+    {"lesson": "crafts-43", "phrase": "p1"},
+    {"lesson": "crafts-41", "phrase": "p1"},
+    {"lesson": "crafts-39", "phrase": "p1"}
+  ]
+}
