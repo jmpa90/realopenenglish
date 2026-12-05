@@ -84,6 +84,11 @@
           "en": "every day",
           "es": "todos los días",
           "say": "EV-ri dei"
+        },
+        {
+          "en": "now",
+          "es": "ahora",
+          "say": "nau"
         }
       ]
     }
@@ -130,7 +135,7 @@
       "en": "Yes, I do",
       "es": "sí",
       "say": "ies ai du",
-      "note_es": "Se repite el do de la pregunta. No basta con yes."
+      "note_es": "A una pregunta con «Do you…?» se responde con el mismo do: «Yes, I do»."
     },
     {
       "en": "No",

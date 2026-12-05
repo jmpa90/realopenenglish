@@ -244,7 +244,7 @@
       "gap": "didn't",
       "options": [
         "didn't",
-        "did",
+        "well",
         "sleep"
       ]
     },
@@ -264,9 +264,9 @@
   "dialogue": [
     {
       "id": "q1",
-      "en": "Did you work yesterday?",
-      "es": "¿Trabajaste ayer?",
-      "say": "did iu uerk IES-ter-dei",
+      "en": "Did you work every day this week?",
+      "es": "¿Trabajaste todos los días esta semana?",
+      "say": "did iu uerk EV-ri dei dis uiik",
       "answer": "p2",
       "keywords": [
         "didn't"

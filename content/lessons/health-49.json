@@ -11,7 +11,7 @@
     {
       "id": "agos",
       "type": "choice",
-      "ask_es": "¿Cuándo empezaste a trabajar en salud?",
+      "ask_es": "¿Cuándo empezaste a trabajar en salud? Elige lo más cercano",
       "options": [
         {
           "en": "this year",
@@ -47,6 +47,11 @@
           "en": "forty years ago",
           "es": "hace cuarenta años",
           "say": "FOR-ti yirs a-GOU"
+        },
+        {
+          "en": "fifty years ago",
+          "es": "hace cincuenta años",
+          "say": "FIF-ti yirs a-GOU"
         }
       ]
     },
@@ -270,8 +275,8 @@
       "gap": "learned",
       "options": [
         "learned",
-        "started",
-        "wanted"
+        "young",
+        "now"
       ]
     }
   ],

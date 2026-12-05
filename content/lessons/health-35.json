@@ -83,7 +83,7 @@
     {
       "id": "p2",
       "en": "I'd like the small one, please.",
-      "es": "Quería el chico, por favor.",
+      "es": "Quería el tamaño chico, por favor.",
       "say": "aid laik de smol uan pliis"
     },
     {
@@ -118,8 +118,9 @@
     },
     {
       "en": "one",
-      "es": "uno; the small one es «el chico»",
-      "say": "uan"
+      "es": "uno, una",
+      "say": "uan",
+      "note_es": "The small one es «el chico» o «la chica»: one va en lugar de la cosa."
     },
     {
       "en": "pay",
@@ -254,7 +255,7 @@
     {
       "id": "q1",
       "en": "Do you want the big one?",
-      "es": "¿Quieres el grande?",
+      "es": "¿Quieres el tamaño grande?",
       "say": "du iu uant de big uan",
       "answer": "p2",
       "keywords": [

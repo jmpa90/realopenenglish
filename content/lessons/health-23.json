@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "El día de alguien de mi trabajo",
-  "goal_es": "Vas a poder contar a qué hora entra a trabajar esa persona, qué día no trabaja, qué idioma habla y cuándo trabajan juntos.",
+  "goal_es": "Vas a poder contar a qué hora entra a trabajar esa persona, qué día no trabaja, qué idioma habla y que trabajan juntos.",
   "slots": [
     {
       "id": "mate",
@@ -45,6 +45,11 @@
           "en": "nine",
           "es": "las nueve",
           "say": "nain"
+        },
+        {
+          "en": "two",
+          "es": "las dos de la tarde",
+          "say": "tu"
         },
         {
           "en": "seven at night",
@@ -210,7 +215,7 @@
     },
     {
       "en": "my new coworker",
-      "es": "mi colega nuevo",
+      "es": "mi colega nuevo o nueva",
       "say": "mai nu KOU-uer-ker",
       "heard": true
     }

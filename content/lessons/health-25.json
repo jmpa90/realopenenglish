@@ -47,6 +47,11 @@
           "en": "ten",
           "es": "las diez",
           "say": "ten"
+        },
+        {
+          "en": "two",
+          "es": "las dos de la tarde",
+          "say": "tu"
         }
       ]
     },
@@ -218,7 +223,8 @@
     {
       "en": "Once",
       "es": "una vez",
-      "say": "uans"
+      "say": "uans",
+      "note_es": "Aquí «once» no es el número 11 ni la once de la tarde: es «una vez»."
     }
   ],
   "tip": {

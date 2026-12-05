@@ -48,7 +48,7 @@
     {
       "id": "feel",
       "type": "choice",
-      "ask_es": "¿Cómo es tu trabajo?",
+      "ask_es": "¿Cómo es el trabajo en salud?",
       "options": [
         {
           "en": "hard",
@@ -223,7 +223,7 @@
       "gap": "think",
       "options": [
         "think",
-        "feel",
+        "late",
         "so"
       ]
     },
