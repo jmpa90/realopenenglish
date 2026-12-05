@@ -31,6 +31,7 @@ except ImportError:      # the worker imports llm, which imports anthropic; noth
 import checks   # noqa: E402
 import llm      # noqa: E402
 import prompts  # noqa: E402
+import units    # noqa: E402
 import worker   # noqa: E402
 from test_worker import Bucket, Notifier, Params, Queue, Store  # noqa: E402
 
@@ -39,9 +40,11 @@ CASES = HERE / "fixtures" / "recorded"
 
 def thinking(user):
     """Assumed thinking tokens of a request: one session written (effort high) 6k, a whole set written or repaired
-    (high) 12k, a review (medium) 4k, the screening (low) 300."""
-    if user.startswith("JOB: WRITE (session"):
+    (high) 12k, a unit's two lessons repaired (high) 8k, a review (medium) 4k, the screening (low) 300."""
+    if user.startswith(("JOB: WRITE (session", "JOB: WRITE UNIT")):
         return 6000
+    if user.startswith("JOB: REPAIR UNIT"):
+        return 8000
     if user.startswith(("JOB: WRITE", "JOB: REPAIR")):
         return 12000
     return 4000 if user.startswith("JOB: REVIEW") else 300
@@ -96,28 +99,41 @@ class Recorded:
 
 
 class Replay(unittest.TestCase):
-    system = None
+    system = unit_system = None
 
     @classmethod
     def setUpClass(cls):
         cls.system = prompts.system_prefix(checks.respellings())   # the real prompt, as a cold start builds it
+        cls.unit_system = prompts.unit_system_prefix(checks.respellings())
 
-    def run_case(self, name):
-        case = CASES / name
-        spec = json.loads((case / "case.json").read_text(encoding="utf-8"))
-        self.store, self.bucket, self.queue, self.notifier = Store(), Bucket(), Queue(), Notifier()
+    def worker_for(self, case):
         self.client = Recorded(case)
         params = Params({"anthropic-api-key": "sk-ant-test", "session-key": "s" * 40, "public-base-url": "https://site.test"})
         self.w = worker.Worker(self.store, self.bucket, self.queue, self.notifier, params,
                                claude=llm.Claude(client=self.client), queue_url="https://sqs.test/q")
-        self.w._system = self.system
-        req = dict(spec["request"], pk="req#" + spec["request"]["key"], state="queued", created=1, updated=1)
-        key = req.pop("key")
-        self.store.put(req)
-        self.w.handle({"Records": [{"body": json.dumps({"key": key})}]})
+        self.w._system, self.w._unit_system = self.system, self.unit_system
+
+    def drain(self, first):
+        self.w.handle({"Records": [{"body": json.dumps(first)}]})
         while self.queue.sent:
             msg, _ = self.queue.sent.pop(0)
             self.w.handle({"Records": [{"body": json.dumps(msg)}]})
+
+    def run_case(self, name):
+        case = CASES / name
+        spec = json.loads((case / "case.json").read_text(encoding="utf-8"))
+        if "after" in spec:   # a unit of a topic a recorded case published: that case first, then the unit's job
+            self.run_case(spec["after"])
+            self.worker_for(case)
+            self.drain(spec["unit"])
+            key = None
+        else:
+            self.store, self.bucket, self.queue, self.notifier = Store(), Bucket(), Queue(), Notifier()
+            self.worker_for(case)
+            req = dict(spec["request"], pk="req#" + spec["request"]["key"], state="queued", created=1, updated=1)
+            key = req.pop("key")
+            self.store.put(req)
+            self.drain({"key": key})
         job = self.store.items["gen#" + spec["topic"]]
         expect = spec["expect"]
         self.assertEqual(job["state"], expect["state"], job.get("reason") or job.get("errors"))
@@ -125,8 +141,17 @@ class Replay(unittest.TestCase):
         self.assertEqual([r["output_config"]["effort"] for r in self.client.requests], expect["efforts"])
         self.assertEqual((int(job.get("repairs", 0)), int(job.get("reviews", 0)), int(job.get("rounds", 0))),
                          (expect["repairs"], expect["reviews"], expect["rounds"]))
-        self.assertLessEqual(job["cost"] + float(self.store.items["req#" + key].get("cost", 0)), expect["max_usd"])
-        if job["state"] == "ready":
+        self.assertLessEqual(job["cost"] + float(self.store.items["req#" + key].get("cost", 0) if key else 0), expect["max_usd"])
+        if job["state"] == "ready" and "after" in spec:
+            topic, unit = spec["unit"]["topic"], spec["unit"]["unit"]
+            for n in units.sessions_of(unit):
+                lesson = self.bucket.files[f"content/generated/{topic}/{topic}-{n}.json"][0]
+                self.assertEqual((lesson["id"], lesson["lesson"]), (f"{topic}-{n}", n))
+                self.assertNotIn("sound", lesson)
+            words = self.bucket.files[f"content/generated/{topic}/lexicon.json"][0]["words"]
+            known = set(checks.shared_lexicon()) | set(checks.respellings())
+            self.assertTrue({w for w in expect["lexicon"] if w not in known} <= set(words), sorted(words))
+        elif job["state"] == "ready":
             for n in (1, 2, 3):
                 lesson = self.bucket.files[f"content/generated/{spec['topic']}/{spec['topic']}-{n}.json"][0]
                 self.assertFalse({"sound", "listen"} & set(lesson), lesson["id"])
@@ -239,6 +264,55 @@ class Replay(unittest.TestCase):
         self.assertIn('slug "war-history"', claude.calls[0]["system"])
         self.assertIn("«guerra»", claude.calls[0]["user"])
         self.assertEqual((store.items["gen#gen-war-history"]["state"], queue.sent), ("running", [({"job": "gen-war-history"}, 0)]))
+
+
+    # Past session 3 (docs/course-plan.md, decision 5): the topic strand, a week at a time, one week ahead.
+    def test_history_unit_3_is_written_whole_after_one_repair(self):
+        job, users = self.run_case("history-u3")
+        self.assertEqual([u.split("\n")[0] for u in users], ["JOB: WRITE UNIT 3 (session 13)", "JOB: WRITE UNIT 3 (session 15)",
+                                                             "JOB: REPAIR UNIT 3 (round 1 of 3)", "JOB: REVIEW UNIT 3 (round 1 of 2)"])
+        self.assertTrue(all(r["system"][0]["text"] == self.unit_system for r in self.client.requests))
+        self.assertIn("Rules for a unit of a generated topic", self.unit_system)
+        self.assertIn('"first": "gen-history-1", "slot": {"id": "era"', users[0])     # slots to copy, with their lesson
+        self.assertIn("gen-history-3 p2: I want to see {place}.", users[0])            # what was said, not to repeat
+        self.assertIn('"lesson": 13', users[1])                                        # the second sees the first
+        self.assertNotIn("row's keywords", users[0])                                   # a unit chooses no keywords
+        repair = users[2]
+        self.assertIn("gen-history-13:\n- hunt[0]: 'Yes, I do': one to three words", repair)
+        self.assertNotIn("gen-history-1.json", repair)          # the published lessons are not the unit's to answer
+        self.assertNotIn("'empire'", repair)                     # nor the topic's own respellings
+        self.assertNotIn('"topic": null', repair)
+        # The repair gave lesson 13 only: 15 is kept as written, and the reviewer's nit is in it.
+        lesson = self.bucket.files["content/generated/gen-history/gen-history-15.json"][0]
+        self.assertEqual(lesson["phrases"][3]["es"], "¿Dónde aprendes de {era}?")
+        self.assertEqual(lesson["slots"][1], json.loads(self.store.items["gen#gen-history"]["draft"])["lessons"][0]["slots"][0])
+        lesson = self.bucket.files["content/generated/gen-history/gen-history-13.json"][0]
+        self.assertIn({"en": "They're great", "es": "son geniales", "say": "der greit"}, lesson["words"])
+        cat = self.bucket.files["content/generated/catalogue.json"][0]["topics"][0]
+        self.assertEqual(cat["lessons"], [1, 2, 3, 13, 15])
+        self.assertEqual(json.loads(self.store.items["gencat"]["topics"])[0]["lessons"], [1, 2, 3, 13, 15])
+        lexicon = self.bucket.files["content/generated/gen-history/lexicon.json"][0]["words"]
+        self.assertEqual((lexicon.get("rome"), lexicon.get("buff")), ("roum", "baf"))   # the topic's words, and the unit's
+        lessons = [self.bucket.files[f"content/generated/gen-history/gen-history-{n}.json"][0] for n in (13, 15)]
+        self.assertEqual(checks.violent_words(lessons, "gen-history"), [])
+        self.assertEqual(job["nits"], ["gen-history-15: «¿Dónde aprendes sobre {era}?» -> «¿Dónde aprendes de {era}?»"])
+        subject, text = self.notifier.sent[-1]                                        # the owner is told, with the cost
+        self.assertEqual(subject, "Ya Entendí: semana 3 de Historia")
+        self.assertIn("las clases 13 y 15", text)
+        self.assertIn(f"US$ {job['cost']:.2f} (4 llamadas", text)
+
+    def test_a_unit_waits_for_the_one_before_it_and_is_not_written_twice(self):
+        self.run_case("history")
+        self.worker_for(CASES / "history-u3")
+        self.w.handle({"Records": [{"body": json.dumps({"unit": 5, "topic": "gen-history"})}]})
+        self.assertEqual(self.queue.sent, [({"job": "gen-history#u3"}, 0)])             # unit 3 first, whatever was asked
+        job = self.store.items["gen#gen-history#u3"]
+        self.assertEqual((job["unit"], job["state"], job["phase"], job["tries"]), (3, "running", "write", 1))
+        self.w.handle({"Records": [{"body": json.dumps({"unit": 3, "topic": "gen-history"})}]})
+        self.assertEqual(len(self.queue.sent), 1)                                        # running: not started again
+        for bad in ({"unit": 3, "topic": "gen-nothing"}, {"unit": 2, "topic": "gen-history"}, {"unit": "3", "topic": "gen-history"}):
+            self.w.handle({"Records": [{"body": json.dumps(bad)}]})
+        self.assertEqual(len(self.queue.sent), 1)
 
 
 class Stale(unittest.TestCase):

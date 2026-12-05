@@ -1,0 +1,277 @@
+```json
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-history-15",
+   "topic": "gen-history",
+   "lesson": 15,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "¿Qué te gusta de la historia?",
+   "goal_es": "Vas a poder preguntarle a otra persona qué le gusta de la historia y dónde aprende, responder sin repetir la palabra y pedir que te hablen más lento.",
+   "slots": [
+    {
+     "id": "media",
+     "type": "choice",
+     "ask_es": "¿Qué te gusta ver o leer de historia?",
+     "options": [
+      {
+       "en": "documentaries",
+       "es": "los documentales",
+       "say": "da-kiu-MEN-ta-ris"
+      },
+      {
+       "en": "books",
+       "es": "los libros",
+       "say": "buks"
+      },
+      {
+       "en": "movies",
+       "es": "las películas",
+       "say": "MU-vis"
+      },
+      {
+       "en": "podcasts",
+       "es": "los podcasts",
+       "say": "PAD-kasts"
+      },
+      {
+       "en": "museums",
+       "es": "los museos",
+       "say": "miu-SII-ams"
+      }
+     ]
+    },
+    {
+     "id": "era",
+     "type": "choice",
+     "ask_es": "¿Qué historia te gusta más?",
+     "options": [
+      {
+       "en": "ancient Rome",
+       "es": "la antigua Roma",
+       "say": "EIN-shent roum"
+      },
+      {
+       "en": "the Middle Ages",
+       "es": "la Edad Media",
+       "say": "de MI-dol EI-yes"
+      },
+      {
+       "en": "the Inca Empire",
+       "es": "el imperio inca",
+       "say": "de IN-ka EM-pair"
+      },
+      {
+       "en": "ancient Egypt",
+       "es": "el antiguo Egipto",
+       "say": "EIN-shent II-yipt"
+      },
+      {
+       "en": "war history",
+       "es": "la historia de las guerras",
+       "say": "uor JIS-to-ri"
+      },
+      {
+       "en": "Chilean history",
+       "es": "la historia de Chile",
+       "say": "chi-LE-an JIS-to-ri"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "What do you like about history?",
+     "es": "¿Qué te gusta de la historia?",
+     "say": "uat du iu laik a-BAUT JIS-to-ri"
+    },
+    {
+     "id": "p2",
+     "en": "I like {media}. I like them a lot.",
+     "es": "Me gustan {media}. Me gustan mucho.",
+     "say": "ai laik {media} ai laik dem a lat"
+    },
+    {
+     "id": "p3",
+     "en": "Sorry? Slowly, please.",
+     "es": "¿Perdón? Más lento, por favor.",
+     "say": "SO-ri SLOU-li pliis"
+    },
+    {
+     "id": "p4",
+     "en": "Where do you learn about {era}?",
+     "es": "¿Dónde aprendes sobre {era}?",
+     "say": "uer du iu lern a-BAUT {era}"
+    },
+    {
+     "id": "p5",
+     "en": "Yes, I do. I love them.",
+     "es": "Sí. Me encantan.",
+     "say": "ies ai du ai lav dem"
+    }
+   ],
+   "words": [
+    {
+     "en": "them",
+     "es": "los, las",
+     "say": "dem",
+     "note_es": "«Them» reemplaza algo que ya se dijo: «I like books. I like them a lot»."
+    },
+    {
+     "en": "a lot",
+     "es": "mucho",
+     "say": "a lat"
+    },
+    {
+     "en": "Sorry",
+     "es": "¿perdón?",
+     "say": "SO-ri"
+    },
+    {
+     "en": "slowly",
+     "es": "más lento",
+     "say": "SLOU-li"
+    },
+    {
+     "en": "please",
+     "es": "por favor",
+     "say": "pliis"
+    }
+   ],
+   "tip": {
+    "id": "them",
+    "title_es": "«Them», para no repetir",
+    "scene_es": "Otra persona te pregunta qué te gusta de la historia.",
+    "phrases": [
+     "p2",
+     "p5"
+    ],
+    "focus": [
+     "them"
+    ],
+    "show": {
+     "kind": "missing",
+     "options": [
+      "them",
+      "you"
+     ]
+    },
+    "text_es": "«Them» reemplaza algo que ya dijiste: «I like books. I like them a lot».",
+    "why_es": "En español decimos «me gustan mucho» sin repetir de qué hablamos. En inglés se dice «them» para no repetirlo: «I love them»."
+   },
+   "hunt": [
+    {
+     "en": "them",
+     "es": "los, las",
+     "say": "dem"
+    },
+    {
+     "en": "slowly",
+     "es": "más lento",
+     "say": "SLOU-li"
+    },
+    {
+     "en": "old times",
+     "es": "los tiempos antiguos",
+     "say": "ould taims",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p2",
+     "gap": "them",
+     "options": [
+      "them",
+      "you",
+      "lot"
+     ]
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p3"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p4"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p5",
+     "gap": "love",
+     "options": [
+      "love",
+      "like",
+      "learn"
+     ]
+    },
+    {
+     "type": "order_words",
+     "phrase": "p1"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "What do you like about history?",
+     "es": "¿Qué te gusta de la historia?",
+     "say": "uat du iu laik a-BAUT JIS-to-ri",
+     "answer": "p2",
+     "keywords": [
+      "like",
+      "them"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "Do you like the Roman Empire?",
+     "es": "¿Te gusta el Imperio romano?",
+     "say": "du iu laik de ROU-man EM-pair",
+     "answer": "p3",
+     "keywords": [
+      "sorry",
+      "slowly"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "Do you like history documentaries?",
+     "es": "¿Te gustan los documentales de historia?",
+     "say": "du iu laik JIS-to-ri da-kiu-MEN-ta-ris",
+     "answer": "p5",
+     "keywords": [
+      "love",
+      "them"
+     ]
+    }
+   ],
+   "review": [
+    {
+     "lesson": "gen-history-13",
+     "phrase": "p1"
+    },
+    {
+     "lesson": "gen-history-1",
+     "phrase": "p2"
+    },
+    {
+     "lesson": "gen-history-3",
+     "phrase": "p1"
+    }
+   ]
+  }
+ ],
+ "lexicon": []
+}
+```

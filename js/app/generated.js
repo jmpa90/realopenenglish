@@ -68,12 +68,57 @@ async function genCheck() {
   try { const r = await api('/api/interest?key=' + encodeURIComponent(g.key)); if (r.ok) genTake(await r.json()); } catch (e) {}
   if (g.state === 'ready' && g.topic && !L.topicById(C.cat, g.topic)) L.mergeGenerated(C.cat, C.index, await genCatalogue());
 }
+/* ---------- The next week of a generated topic (docs/lesson-generator.md, "Past session 3") ----------
+   From week 2 the page asks for the week after the learner's in each of their generated topics (L.genUnitsWanted),
+   so the generator writes it one week ahead; until it is published, that week's topic classes are in «Día a día»
+   and home says the next week is being prepared. user.gu[topic] = {u: the week asked for, s: its state, k: the key
+   to ask about it, t: the day it was last asked for}. Asked once a day, and at once when a later week is wanted;
+   while it is written, home asks how it goes; once it is ready, the generated catalogue is read again. */
+async function genUnits() {
+  if (!user) return;
+  if (!user.gu || typeof user.gu !== 'object' || Array.isArray(user.gu)) user.gu = {};
+  for (const w of L.genUnitsWanted(user, C.cat, C.index)) {
+    const g = user.gu[w.topic] = user.gu[w.topic] || {}, before = JSON.stringify(g);
+    let j = null;
+    if (g.k && g.u === w.missing && GEN_WAIT.includes(g.s)) {
+      try { const r = await api('/api/interest?key=' + encodeURIComponent(g.k)); if (r.ok) j = await r.json(); } catch (e) {}
+    } else if (g.t !== today() || !(g.u >= w.missing)) {
+      g.t = today(); g.u = w.missing;
+      try {
+        const r = await api('/api/interest', 'POST', { gid: guestId(), topic: w.topic, unit: w.unit });
+        if (r.ok) j = await r.json(); else if (r.status === 429) j = { on: true, state: 'busy' };
+      } catch (e) {}
+      if (!j) g.s = 'err';
+    }
+    if (j && j.on !== true) g.s = 'off';
+    else if (j) {
+      g.s = String(j.state || '').slice(0, 20);
+      if (Number.isInteger(j.unit) && j.unit >= 3 && j.unit <= L.LAST_UNIT) g.u = j.unit;
+      if (typeof j.key === 'string' && j.key) g.k = j.key.slice(0, 80);
+    }
+    // Published, or the server has a later week than this page: the catalogue this page read is older.
+    if (g.s === 'ready' || g.u > w.missing) { const gen = await genCatalogue(); if (gen) L.mergeGenerated(C.cat, C.index, gen); }
+    if (JSON.stringify(g) !== before) save();
+  }
+}
+// What home says about it: while the learner's generated topic waits for its next week, they go on in «Día a día».
+function unitHome() {
+  const plan = L.planNext(user, C.cat, C.index), out = [];
+  for (const w of L.genUnitsWanted(user, C.cat, C.index)) {
+    const g = (user.gu || {})[w.topic], t = L.topicById(C.cat, w.topic);
+    if (!g || !t || g.s === 'off' || ['rejected', 'unknown', 'ready'].includes(g.s)) continue;
+    if (GEN_WAIT.includes(g.s)) out.push(`Estamos preparando tu próxima semana de «${esc(t.name_es)}». Mientras tanto, sigues con tu día a día.`);
+    // Not ready on the day the learner needs it, and not being written (asked again tomorrow): said without a promise.
+    else if (plan.strand === 'topic' && plan.u >= w.missing) out.push(`Tu próxima semana de «${esc(t.name_es)}» todavía no está lista. Mientras tanto, sigues con tu día a día.`);
+  }
+  return out.length ? `<div class="notice small" id="unitNote">${out.join('<br>')}</div>` : '';
+}
 // Home is drawn again only when what it says about the request changed and nothing is being typed.
 async function genRefresh(now) {
-  const shown = user ? genHome() : '';
-  try { await genReport(now); await genCheck(); } catch (e) {}
+  const shown = user ? genHome() + unitHome() : '';
+  try { await genReport(now); await genCheck(); await genUnits(); } catch (e) {}
   const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
-  if (user && ui.view === 'hoy' && !typing && genHome() !== shown) render(true);
+  if (user && ui.view === 'hoy' && !typing && genHome() + unitHome() !== shown) render(true);
 }
 setInterval(() => { if (user && ui.view === 'hoy' && !document.hidden && genPolls < 15) { genPolls++; genRefresh(); } }, 60000);
 

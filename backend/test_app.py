@@ -402,6 +402,87 @@ class Generator(unittest.TestCase):
         self.assertEqual(len(self.queue.sent), 1)
 
 
+class GeneratorUnits(unittest.TestCase):
+    """The next week of a generated topic (docs/lesson-generator.md, "Past session 3"): the page of a learner in week N
+    asks for week N + 1; the lowest week the topic lacks up to it is queued, once."""
+    setUp, call = Generator.setUp, Generator.call
+
+    def published(self, lessons=(1, 2, 3)):
+        self.store.put({"pk": "gencat", "topics": json.dumps([{"id": "gen-history", "name_es": "Historia",
+                                                               "lessons": list(lessons)}])})
+
+    def test_the_lowest_week_missing_is_queued_once(self):
+        self.published()
+        code, body = self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 4, "gid": "g1"})
+        self.assertEqual((code, body), (200, {"on": True, "state": "queued", "key": "unit:gen-history:3",
+                                              "topic": "gen-history", "unit": 3}))
+        self.assertEqual(self.queue.sent, [{"unit": 3, "topic": "gen-history"}])
+        again = self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 3, "gid": "g2"}, ip="5.6.7.8")[1]
+        self.assertEqual((again["state"], again["key"]), ("queued", "unit:gen-history:3"))
+        self.store.put({"pk": "gen#gen-history#u3", "state": "running", "updated": int(time.time())})
+        self.assertEqual(self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 4})[1]["state"], "running")
+        self.assertEqual(self.call("GET", "/api/interest", query={"key": "unit:gen-history:3"})[1],
+                         {"on": True, "state": "running", "key": "unit:gen-history:3", "topic": "gen-history", "unit": 3})
+        self.assertEqual(len(self.queue.sent), 1)
+
+    def test_a_published_week_is_ready_and_the_next_one_is_asked(self):
+        self.published((1, 2, 3, 13, 15))
+        self.assertEqual(self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 3})[1],
+                         {"on": True, "state": "ready", "topic": "gen-history", "unit": 3})
+        self.assertEqual(self.queue.sent, [])
+        self.assertEqual(self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 4})[1]["key"], "unit:gen-history:4")
+        self.assertEqual(self.queue.sent, [{"unit": 4, "topic": "gen-history"}])
+
+    def test_unknown_topics_and_bad_weeks_queue_nothing(self):
+        self.published()
+        for body, state in (({"topic": "gen-nothing", "unit": 3}, "unknown"), ({"topic": "soccer", "unit": 3}, "rejected"),
+                            ({"topic": "gen-history", "unit": 2}, "rejected"), ({"topic": "gen-history", "unit": 13}, "rejected"),
+                            ({"topic": "gen-history", "unit": "3"}, "rejected"), ({"topic": "gen-history", "unit": True}, "rejected"),
+                            ({"topic": "../gen-history", "unit": 3}, "rejected")):
+            self.assertEqual(self.call("POST", "/api/interest", body)[1], {"on": True, "state": state}, body)
+        self.assertEqual(self.queue.sent, [])
+
+    def test_a_failed_week_starts_again_after_an_hour_while_it_has_tries_and_budget(self):
+        self.published()
+        self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 3})
+        old = int(time.time()) - app.RETRY_AFTER - 5
+        self.store.put({"pk": "gen#gen-history#u3", "state": "failed", "updated": int(time.time()) - 60, "cost": 0.5})
+        self.assertEqual(self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 3})[1]["state"], "failed")
+        self.store.items["gen#gen-history#u3"]["updated"] = old
+        self.assertEqual(self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 3})[1]["state"], "queued")
+        self.assertEqual(len(self.queue.sent), 2)
+        for spent in ({"tries": 2, "cost": 0.5}, {"tries": 1, "cost": 1.2}):   # tried twice, or too much of US$ 2 spent
+            self.store.put(dict({"pk": "gen#gen-history#u3", "state": "failed", "updated": old}, **spent))
+            self.assertEqual(self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 3})[1]["state"], "failed")
+        self.assertEqual(len(self.queue.sent), 2)
+
+    def test_limits_and_the_cap_hold_for_weeks_too(self):
+        self.published()
+        import time as t
+        self.store.put({"pk": "spend#" + t.strftime("%Y-%m", t.gmtime()), "usd": app.MONTHLY_CAP_USD - 1})
+        self.assertEqual(self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 3})[1],
+                         {"on": True, "state": "capped", "topic": "gen-history", "unit": 3})
+        for i in range(app.LIMIT_PER_IP_HOUR - 1):
+            self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 3})
+        self.assertEqual(self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 3})[0], 429)
+        self.assertEqual(self.queue.sent, [])
+        self.assertEqual(self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 3}, roe=False)[0], 403)
+
+    def test_a_stalled_week_is_nudged_after_an_hour(self):
+        self.published()
+        self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 3})
+        self.store.put({"pk": "gen#gen-history#u3", "state": "running", "updated": int(time.time()) - app.NUDGE_AFTER - 5})
+        self.call("GET", "/api/interest", query={"key": "unit:gen-history:3"})
+        self.call("GET", "/api/interest", query={"key": "unit:gen-history:3"})
+        self.assertEqual(self.queue.sent, [{"unit": 3, "topic": "gen-history"}, {"job": "gen-history#u3"}])
+        # a message that never reached the worker (no job after an hour) is sent again, once
+        self.store.delete("gen#gen-history#u3")
+        self.store.items["req#unit:gen-history:3"]["updated"] = int(time.time()) - app.NUDGE_AFTER - 5
+        self.call("GET", "/api/interest", query={"key": "unit:gen-history:3"})
+        self.call("GET", "/api/interest", query={"key": "unit:gen-history:3"})
+        self.assertEqual(self.queue.sent[2:], [{"unit": 3, "topic": "gen-history"}])
+
+
 class GeneratorNudge(unittest.TestCase):
     setUp, call = Generator.setUp, Generator.call
 

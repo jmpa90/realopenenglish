@@ -201,6 +201,63 @@ generator, so these are interests like any other, written with care:
 Recorded runs: `history` (the row, from «historia de la guerra») and `conspiracies` publish after five calls; a
 third test screens «guerra» as `war-history`.
 
+## Past session 3: a week at a time, one week ahead (5 Dec 2026)
+
+A generated topic used to stop at session 3; its learners then had `daily-life` for every topic class of weeks 3 to
+12. The plan's decision 5 (`docs/course-plan.md`, 4.2 and 4.5): the generator writes **only the topic strand** of a
+generated topic (sessions 13 + 4(N−3) and 15 + 4(N−3) of week N: 13 and 15, 17 and 19, … 49 and 51), **one week at
+a time, one week ahead of its furthest learner, at most US$ 2 a week.** The life strand (14, 16, …) stays with
+`family` or `daily-life`, as for every learner.
+
+- **The page** (`L.genUnitsWanted` in `js/logic.js`, `genUnits` in `js/app/generated.js`): from week 2, for each of
+  the learner's generated topics that lacks a week up to the one after theirs, it sends `POST /api/interest`
+  `{"topic": "gen-history", "unit": 4, "gid": …}` (the week after theirs), once a day, and at once when a later week
+  is wanted; while it is written, home asks `GET /api/interest?key=unit:gen-history:3` with the others, and when it
+  is ready it reads `content/generated/catalogue.json` again (`mergeGenerated` now keeps the topic-strand lessons of
+  weeks 3 to 12 and adds what was published since). `user.gu[topic]` keeps the week asked, its state, its key and the
+  day. Until the week is published the learner takes those classes in `daily-life` (the plan's fallback, as before),
+  and home says: **"Estamos preparando tu próxima semana de «Historia». Mientras tanto, sigues con tu día a día."**
+  while it is queued or written, or "Tu próxima semana de «Historia» todavía no está lista. Mientras tanto, sigues con
+  tu día a día." on a day the learner needs it and it is not being written (asked again the next day).
+- **The API** (`_report_unit` in `backend/app.py`): a generated topic id and a week from 3 to 12, the topic in the
+  generated catalogue; the **lowest week the topic lacks** up to that one is the one queued (`{"unit", "topic"}`),
+  deduped on `unit:<topic>:<week>`; a week already published answers `ready`. The same limits as an interest: per IP
+  and per guest, and the month's cap (`capped`). A stalled week is queued again after an hour.
+- **The worker** (`backend/generator/units.py`, mixed into `Worker`): one job per week, `gen#<topic>#u<N>`, with the
+  phases of a topic's job: write (one call per session; the second sees the first) → validate → (repair →
+  validate)×3 at most → review ×2 at most (nits as for a topic) → publish. It is validated **with the whole topic**
+  (sessions 1 to 3 and every earlier week, as the validator counts what the learner has: these lessons and
+  `daily-life` 4 to 12); lines about lessons already published are not the week's to answer (they are logged), nor
+  warnings about the topic's own respellings. Before validating, `checks.normalize` binds the topic's earlier lexicon
+  forms, a slot asked before is copied from the lesson that first asked it (the learner's answer stays valid), and
+  `sound` is left out (and `listen` before week 5). Published: the two lessons, the topic's merged `lexicon.json`,
+  the week's sessions added to the topic's `lessons` in the catalogue, and the owner's email ("semana N de X", with
+  the cost).
+- **Its prompt** (`prompts.unit_system_prefix`, about 47k tokens, cached for an hour, apart from the topic's): the
+  brief (sections 3 to 11 and 14, the rows of weeks 4 to 12), the spec and the plan as for a topic, plus the plan's
+  rules for the generator (4.2); two hand-made unit lessons as examples of the format only (`daily-life-17`, `-21`);
+  the lexicon and respellings; the rules of a generated topic, then those of a week (what of sessions 1 to 3 does not
+  apply: `reply`, `optional` and `skip` allowed, `listen` from week 5, the grammar of the week's sessions, no keywords,
+  no decline; liking only, the past and the future only about the class itself, no numbers, dates or people of the
+  real world, a person only one the learner names in an optional slot); the checklist and the schema. Each request
+  shows the topic so far: its slots (with the lesson that asked each), every phrase said (not to be repeated), the
+  words the learner has, and the topic's lexicon.
+- **Budget:** a week costs at most US$ 2 in all, its tries together (`UNIT_BUDGET_USD`; a job stops before a call
+  with less than US$ 0.30 of it left). A week that failed starts again when a learner asks an hour or more later, at
+  most twice in all and only with US$ 1 or more of its budget left; otherwise its learners keep `daily-life` for
+  that week, at no further cost. At the month's cap a week waits as `capped` and starts again when asked.
+- **When the topic changes:** written again under new rules, its catalogue entry goes back to sessions 1 to 3 and
+  its weeks are written again as learners reach them; withdrawn, its weeks' files go with it.
+- **Expected cost** (recorded run `history-u3`, estimated as above with 6k thinking tokens for a session written and
+  8k for a week repaired): the first call writes the 47k-token prompt to the cache (≈ US$ 0.38) and session 13 (≈
+  US$ 0.17); session 15 ≈ US$ 0.2; a review ≈ US$ 0.1; a repair ≈ US$ 0.2. **A week that passes at once: 3 calls,
+  about US$ 0.85; with one repair: 4 calls, about US$ 1.05.** A generated topic over weeks 3 to 12 (ten weeks):
+  about US$ 9–11, spread over ten weeks of one learner's progress; weeks of several topics asked within the same hour
+  share the cached prompt.
+
+Recorded run: `history-u3` (week 3 of the history topic: two writes, a repair of session 13 only, a review with one
+nit), and `test_units.py` (which week starts, retries, the budget, a withdrawn topic).
+
 ## Rule versions and regenerating a topic
 
 Each job records the rules it was written under (`version`; `GEN_VERSION` in `backend/interest.py`, shared by the
@@ -229,7 +286,8 @@ the API are stored whole (up to 1500 characters, with anything shaped like a key
 - **The month's cap is US$ 20** (`MONTHLY_CAP_USD`). No new interest starts with less than US$ 2 left, and no call
   starts unless its worst case (US$ 1.5) fits under the cap. At the cap jobs stop as `capped` and learners keep the
   generic topic. The count restarts on the 1st (UTC).
-- One topic may cost at most US$ 8 (`TOPIC_BUDGET_USD`).
+- One topic may cost at most US$ 8 (`TOPIC_BUDGET_USD`); one week past session 3, at most US$ 2 with its tries
+  together (`UNIT_BUDGET_USD`, "Past session 3").
 - Expected calls and cost per topic (Opus 5.5: US$ 4 in, 20 out, 0.20 cache read per million tokens; a 1-hour cache
   write is twice the input price), as the recorded runs estimate them (`test_recorded.py`: text at 3.2 characters a
   token, thinking assumed at 6k tokens for one session written, 12k for a repair, 4k for a review): the screening
@@ -281,13 +339,13 @@ owner one copy per run (sample data) and a summary instead of one BCC per learne
 | What | Where |
 |---|---|
 | API routes | `backend/app.py` (`/api/interest`, `/api/admin/withdraw`), `backend/interest.py` |
-| Worker | `backend/generator/` (`worker.py`, `llm.py`, `prompts.py`, `checks.py`, `awsio.py`) |
+| Worker | `backend/generator/` (`worker.py`, `units.py` for weeks past session 3, `llm.py`, `prompts.py`, `checks.py`, `awsio.py`) |
 | SDK pin | `backend/generator/requirements.txt` (anthropic 2.16.0, hashes, Lambda python3.13 x86_64) |
 | Package | `tools/build_worker.py` (CI deploys it on every push) |
-| Tests | `backend/generator/test_worker.py` (Claude mocked; `example_set.json` is a valid answer, rewritten by hand under rules version 2, and the prompt's example); `backend/generator/test_recorded.py` (whole runs replayed from `fixtures/recorded/`, below) |
+| Tests | `backend/generator/test_worker.py` (Claude mocked; `example_set.json` is a valid answer, rewritten by hand under rules version 2, and the prompt's example); `backend/generator/test_recorded.py` (whole runs replayed from `fixtures/recorded/`, below); `backend/generator/test_units.py` (weeks past session 3) |
 | Rules version | `backend/interest.py` (`GEN_VERSION`, `REGENERATE`, `stale`) |
 | Infra | `infra/site.yaml`: `GeneratorQueue` (+ dead letters), `WorkerFunction`, `WorkerEvents`, `GeneratorTopic` |
-| Page | `js/own.js` (`finds`, `findRows`, `genWants`, `genNext`, `ownFromAbout`), `js/logic.js` (`mergeGenerated`, `genFirst`), `js/app/generated.js` (`genReport`, `genCheck`, `genSays`, `ownList`), `js/app/setup.js` and `profile.js` (where it is typed) |
+| Page | `js/own.js` (`finds`, `findRows`, `genWants`, `genNext`, `ownFromAbout`), `js/logic.js` (`mergeGenerated`, `genFirst`, `genUnitsWanted`), `js/app/generated.js` (`genReport`, `genCheck`, `genSays`, `ownList`, `genUnits`, `unitHome`), `js/app/setup.js` and `profile.js` (where it is typed) |
 | Broad keywords | `content/catalogue.json` (`broad`), checked by `tools/content_check/catalogue.py` |
 | Browser walk | `tests/live/sections/25-own-words.js` (answers written in the test; the generator is never reached) |
 | The one real request | `tests/live/marketing_digital_once.js` (run by hand, once, after a deploy; see its header) |

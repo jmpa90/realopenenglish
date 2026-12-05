@@ -62,4 +62,5 @@ class Tally:
         if state not in END_STATES or item.get("counted") == state or not pk.startswith(("gen#", "req#")):
             return
         item["counted"] = state
-        self.add({f"{'gen_out' if pk.startswith('gen#') else 'gen_screen'}|state={state}": 1})
+        kind = "gen_screen" if pk.startswith("req#") else "gen_unit" if "#u" in pk[4:] else "gen_out"
+        self.add({f"{kind}|state={state}": 1})

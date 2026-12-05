@@ -338,6 +338,11 @@ STATES = ("queued", "running", "ready", "declined", "failed", "failed-review", "
 
 def _interest_state(store, item):
     """A request's state as the page sees it. Once the worker has linked it to a topic, the topic's state wins."""
+    if item.get("unit"):   # a unit of a generated topic: its job's state
+        job = store.get(f"gen#{item['topic']}#u{item['unit']}") or {}
+        state = job.get("state", item.get("state", "queued"))
+        return {"on": True, "state": state if state in STATES else "running", "key": item["pk"].split("#", 1)[1],
+                "topic": item["topic"], "unit": item["unit"]}
     out = {"on": True, "state": item.get("state", "queued"), "key": item["pk"].split("#", 1)[1]}
     if item.get("label"):
         out["label"] = item["label"]
@@ -369,6 +374,16 @@ def _retryable(store, item, now):
 def _nudge(store, queue, item):
     """Work that stopped (the key was missing or failing, a worker timed out) is queued again, at most once an hour."""
     now = int(time.time())
+    if item.get("unit"):   # a week of a generated topic: its message, or its job, is sent again
+        key = f"{item['topic']}#u{item['unit']}"
+        job = store.get("gen#" + key)
+        if job is None and now - int(item.get("updated", now)) > NUDGE_AFTER:
+            store.put(dict(item, updated=now))
+            queue.enqueue({"unit": item["unit"], "topic": item["topic"]})
+        elif job and job.get("state") == "running" and now - int(job.get("updated", now)) > NUDGE_AFTER:
+            store.put(dict(job, updated=now))
+            queue.enqueue({"job": key})
+        return
     if item.get("state") == "queued" and now - int(item.get("updated", now)) > NUDGE_AFTER:
         store.put(dict(item, updated=now))
         queue.enqueue({"key": item["pk"].split("#", 1)[1]})
@@ -379,11 +394,61 @@ def _nudge(store, queue, item):
             queue.enqueue({"job": item["topic"]})
 
 
+GEN_TOPIC_RE = re.compile(r"gen-[a-z0-9]+(-[a-z0-9]+)*")
+UNIT_TRIES, UNIT_BUDGET_USD, UNIT_RETRY_USD = 2, 2.0, 1.0   # as in generator/units.py
+
+
+def _report_unit(event, store, queue, headers, body):
+    """A learner of a generated topic reached the unit before `unit` (docs/lesson-generator.md, "Past session 3"): the
+    lowest unit of the topic strand not published yet, up to that one, is written, one unit ahead of the furthest
+    learner. The same limits as any request: per IP and guest, the month's cap; a unit that failed starts again an
+    hour later, when a learner reports it again."""
+    topic, unit = body.get("topic"), body.get("unit")
+    if (not isinstance(topic, str) or len(topic) > 60 or not GEN_TOPIC_RE.fullmatch(topic) or not isinstance(unit, int)
+            or isinstance(unit, bool) or not 3 <= unit <= 12):
+        return _resp(200, {"on": True, "state": "rejected"})
+    cat = store.get("gencat")
+    entry = next((t for t in json.loads(cat["topics"]) if t.get("id") == topic), None) if cat and cat.get("topics") else None
+    if entry is None:
+        return _resp(200, {"on": True, "state": "unknown"})
+    have = set(entry.get("lessons") or [])
+    todo = [u for u in range(3, unit + 1) if not {13 + 4 * (u - 3), 15 + 4 * (u - 3)} <= have]
+    if not todo:
+        return _resp(200, {"on": True, "state": "ready", "topic": topic, "unit": unit})
+    now, gm = int(time.time()), time.gmtime()
+    hour, day, ttl = time.strftime("%Y%m%d%H", gm), time.strftime("%Y%m%d", gm), now + COUNTER_TTL
+    if store.add(f"rl#ip#{_hash(_client_ip(headers, event))}#{hour}", "n", 1, ttl) > LIMIT_PER_IP_HOUR:
+        return _resp(429, {"on": True, "state": "busy"})
+    gid = body.get("gid")
+    if isinstance(gid, str) and gid and store.add(f"rl#gid#{_hash(gid[:64])}#{day}", "n", 1, ttl) > LIMIT_PER_GUEST_DAY:
+        return _resp(429, {"on": True, "state": "busy"})
+    u = todo[0]
+    key = f"unit:{topic}:{u}"
+    known, job = store.get("req#" + key), store.get(f"gen#{topic}#u{u}")
+    # As the worker decides (generator/units.py, start_unit): a unit that failed starts again an hour later, while it
+    # has tries and budget left.
+    state, spent = (job or {}).get("state"), float((job or {}).get("cost", 0)) + float((job or {}).get("earlier_cost", 0))
+    again = (job is None and known is None) or state in ("capped", "ready") or (
+        state in ("failed", "failed-review") and now - int(job.get("updated", now)) > RETRY_AFTER
+        and int(job.get("tries", 1)) < UNIT_TRIES and spent <= UNIT_BUDGET_USD - UNIT_RETRY_USD)
+    if known and not again:
+        _nudge(store, queue, known)
+        return _resp(200, _interest_state(store, known))
+    if _month_spend(store) > MONTHLY_CAP_USD - START_MARGIN_USD:
+        return _resp(200, {"on": True, "state": "capped", "topic": topic, "unit": u})
+    item = {"pk": "req#" + key, "state": "queued", "topic": topic, "unit": u, "created": now, "updated": now}
+    store.put(item)
+    queue.enqueue({"unit": u, "topic": topic})
+    return _resp(200, {"on": True, "state": "queued", "key": key, "topic": topic, "unit": u})
+
+
 def _report_interest(event, cfg, store, queue, headers, body):
     if not cfg.generator_on:
         return _resp(200, {"on": False})
     if not isinstance(body, dict):
         return _resp(400, {"error": "invalid_body"})
+    if "unit" in body:
+        return _report_unit(event, store, queue, headers, body)
     key, label = interest.request_key(text=body.get("text") if "row" not in body else None, row=body.get("row"))
     if key is None:
         return _resp(200, {"on": True, "state": "rejected"})
@@ -427,7 +492,7 @@ def _interest_status(event, cfg, store, queue):
     if not cfg.generator_on:
         return _resp(200, {"on": False})
     key = (event.get("queryStringParameters") or {}).get("key", "")
-    item = store.get("req#" + key) if isinstance(key, str) and 0 < len(key) <= 60 else None
+    item = store.get("req#" + key) if isinstance(key, str) and 0 < len(key) <= 80 else None
     if item:
         _nudge(store, queue, item)
     return _resp(200, _interest_state(store, item) if item else {"on": True, "state": "unknown"})

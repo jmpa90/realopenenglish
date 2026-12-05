@@ -29,7 +29,7 @@ PLAN_PARTS = [("## 1. The spine", "## 2. "), ("## 3. Lesson size", "## 4. ")]
 
 def _between(text, start, end):
     i = text.index(start)
-    j = text.find("\n" + end, i)
+    j = text.find("\n" + end, i) if end else -1
     return text[i: j if j > 0 else len(text)].strip()
 
 
@@ -368,7 +368,7 @@ def task_header(job):
     row = row_of(job)
     lines = [f"Topic id: {job['topic']}", f"Interest (as the learner gave it): «{job['interest']}»",
              f"Spanish name: {job.get('name_es', '')}", f"Kind: {job.get('kind', 'hobby')}"]
-    if row:
+    if row and not job.get("unit"):   # a unit has no keywords to choose
         lines.append(f"This interest is the row `{row['id']}` of content/interests.json, which the generic topic used until now "
                      f"(thing: {row['thing']['en']} / {row['thing']['es']}). "
                      f"Learners who wrote it get this topic instead. The generic topic says what learners do; this topic "
@@ -381,8 +381,9 @@ def _shaped(draft):
     """A stored draft as the answer gives it (lexicon as a list), so that a copied draft is a valid answer."""
     lex = draft.get("lexicon") or {}
     items = sorted(lex.items()) if isinstance(lex, dict) else lex
-    return {"topic": draft.get("topic"), "lessons": draft.get("lessons"),
-            "lexicon": [{"word": w, "say": f} for w, f in items] if isinstance(lex, dict) else items}
+    out = {"topic": draft.get("topic")} if "topic" in draft else {}   # a unit's draft has no topic entry
+    return dict(out, lessons=draft.get("lessons"),
+                lexicon=[{"word": w, "say": f} for w, f in items] if isinstance(lex, dict) else items)
 
 
 def write_user(job, taken=(), session=1, written=None):
@@ -420,7 +421,7 @@ def repair_user(job, draft, errors, warnings=(), dropped=(), fixed=()):
     topic, rnd = job["topic"], int(job.get("repairs", 1))
     groups = {}
     for e in errors[:MAX_SHOWN]:
-        m = re.match(rf"content/lessons/({re.escape(topic)}-\d)\.json: (.*)", e)
+        m = re.match(rf"content/lessons/({re.escape(topic)}-\d+)\.json: (.*)", e)
         if m:
             key, line = m.group(1), m.group(2)
         elif e.startswith(f"content/lexicon/{topic}.json: "):
@@ -436,8 +437,9 @@ def repair_user(job, draft, errors, warnings=(), dropped=(), fixed=()):
         else:
             key, line = "elsewhere", e
         groups.setdefault(key, []).append(_place(line))
-    order = ["your last answer", f"{topic}-1", f"{topic}-2", f"{topic}-3", "the topic as a whole", "the topic entry",
-             "your lexicon additions", "respellings across lessons", "elsewhere"]
+    lessons = sorted((k for k in groups if k.startswith(topic + "-")), key=lambda k: int(k.rsplit("-", 1)[1]))
+    order = ["your last answer"] + lessons + ["the topic as a whole", "the topic entry", "your lexicon additions",
+                                              "respellings across lessons", "elsewhere"]
     shown = "\n".join(f"{k}:\n" + "\n".join(f"- {x}" for x in groups[k]) for k in order if k in groups)
     more = f"\n(and {len(errors) - MAX_SHOWN} more lines like these)" if len(errors) > MAX_SHOWN else ""
     if "elsewhere" in groups:
@@ -456,12 +458,16 @@ def repair_user(job, draft, errors, warnings=(), dropped=(), fixed=()):
                  "syllable, a vowel read from the English spelling, a hard word where an easy one says the same) and "
                  "leave each one that is right as it is (a name or a brand, a pronunciation the dictionary does not "
                  "list, the topic's own word that the learner needs):\n" + "\n".join(f"- {w}" for w in warnings[:40]))
+    unit = job.get("unit")
+    job_line = f"JOB: REPAIR UNIT {unit} (round {rnd} of 3)" if unit else f"JOB: REPAIR (round {rnd} of 3)"
+    whole = "both lessons of the unit and the lexicon list" if unit else "the topic entry, all three lessons and the lexicon list"
     if not draft:   # the last answer could not be read: there is nothing to keep
-        return (f"JOB: REPAIR (round {rnd} of 3)\n{task_header(job)}\n\n{shown}\n\nAnswer decision \"lessons\" with the "
-                f"whole set: the topic entry, all three lessons and the lexicon list, following every rule above.")
-    return (f"JOB: REPAIR (round {rnd} of 3)\n{task_header(job)}\n\nThe validator (tools/validate_content.py --complete "
+        return (f"{job_line}\n{task_header(job)}\n\n{shown}\n\nAnswer decision \"lessons\" with the whole set: {whole}, "
+                f"following every rule above.")
+    give = "each lesson you change (whole)" if unit else "the topic entry, each lesson you change (whole)"
+    return (f"{job_line}\n{task_header(job)}\n\nThe validator (tools/validate_content.py --complete "
             f"on this topic) refused the draft below, for these reasons (each line: where, then the rule):\n{shown}{more}"
-            f"{left}{done}{asked}\n\nAnswer decision \"lessons\" with the topic entry, each lesson you change (whole) and "
+            f"{left}{done}{asked}\n\nAnswer decision \"lessons\" with {give} and "
             f"the whole lexicon list. Fix every line above; change nothing else.\n\n<draft>\n"
             f"{json.dumps(_shaped(draft), ensure_ascii=False)}\n</draft>")
 
@@ -478,3 +484,149 @@ def review_user(job, draft, warnings=()):
 
 def slug_ok(slug):
     return isinstance(slug, str) and re.fullmatch(r"[a-z]+(-[a-z]+){0,2}", slug) is not None and len(slug) <= 30
+
+
+# ---------------------------------------------------------------- generated topics past session 3 (units.py)
+BRIEF_UNIT_PARTS = [("## 3. Who you are writing for", "## 12. "), ("## 14. Units 4 to 12", None)]
+COURSE_PLAN_PARTS = [("### 4.2 Rules the generator must follow", "### 4.3 ")]
+UNIT_EXAMPLES = ["docs/examples/daily-life-17.json", "docs/examples/daily-life-21.json"]
+
+ROLE_UNIT = """You write lessons for "Ya Entendí", a free site where adults in Chile who speak Spanish and almost no English \
+learn English on their phones, through short spoken classes about what they already care about. The content rules \
+below are binding; they are the same ones our human authors and reviewers follow, and a program \
+(tools/validate_content.py) checks every file you write against them.
+
+Your work here: WRITE (or REPAIR) one unit of the topic strand of a topic that was written for a learner's interest, \
+one session per request, and REVIEW such a unit as our human reviewers did. Answer only with JSON in the schema the \
+request gives."""
+
+GENERATOR_UNIT_RULES = """# Rules for a unit of a generated topic (they add to everything above, and win where they differ)
+
+A generated topic goes on in the topic strand only, one unit at a time: unit N is sessions 13 + 4(N-3) and \
+15 + 4(N-3) (unit 3: 13 and 15; unit 4: 17 and 19; unit 12: 49 and 51). Its learners took this topic's sessions 1 to \
+3, daily-life 4 to 12, the life strand of each unit in another topic, and this topic's earlier units. Each request \
+asks for one session: write that lesson only (`"lesson"` its number); the request for the second shows the first.
+
+The rules of a generated topic above hold, except the lines written for sessions 1 to 3:
+- not three sessions but the unit's two, each with the grammar of its sessions (the spec's table 4.4 for unit 3, the \
+brief's rows in section 14.2 from unit 4) and what each of them must contain;
+- the fields: a unit may have `reply`, and a name slot with `optional` and `skip`; `listen` from unit 5; still no \
+`sound`, `agree` or `variants`;
+- the openers and the words refused in sessions 1 to 3: a unit uses those of its sessions (spec 4.4, brief 14.2), and \
+never would, could, should or will;
+- `words`: a word the learner has (the request lists them) is not taught again; at most twelve new words or chunks for \
+the two lessons together, and three of a lesson's five phrases are made mostly of words the learner has;
+- no topic entry, no keywords and no decline: the topic was accepted.
+
+What stays, and what a unit adds:
+- Liking, never an assumed life, as in sessions 1 to 3. Where the unit's grammar has a past or a future, it is only \
+about the class itself ("I learned the word castle.", "I'm going to learn more words about castles."), never what \
+the learner did or will do with the interest ("I saw…", "I went…", "I made…", "I watched…", "I'm going to buy…").
+- A phrase about another person (unit 5 on: a verb with -s, has, doesn't) is about someone the learner names in a \
+`name` slot who also likes the topic, with `"optional": true` and neutral words in `skip`, so nobody is made to have one.
+- Facts: no numbers, records, prices, dates or people of the real world. A unit that must contain numbers, a time or \
+a price (unit 4) uses the learner's own choices in a slot, or a question to another fan, never a fact.
+- No sentence of an earlier session is repeated; `review` names core phrases (p1 to p3) of this topic's sessions 1 to \
+3 or of its earlier units.
+- From unit 4 every question the learner asks carries `reply` (what another fan might answer about themselves: taught \
+words and at most two new ones), and every lesson asks one. From unit 8 the second lesson of the unit has `listen`: \
+two fans talking about the topic, liking only.
+- A slot used again is copied exactly from the lesson that first declared it (the request lists each `slot` with \
+that lesson, `first`)."""
+
+UNIT_LESSON = _obj(dict(LESSON["properties"], **{
+    "lesson": {"type": "integer"},
+    "slots": {"type": "array", "items": {"anyOf": [SLOT_CHOICE, _obj(dict(SLOT_NAME["properties"], optional={"type": "boolean"}),
+                                                                  optional=("max", "optional"))]}},
+    "phrases": {"type": "array", "items": _obj({"id": S, "en": S, "es": S, "say": S, "skip": TRIPLE, "reply": TRIPLE},
+                                               optional=("skip", "reply"))},
+    "dialogue": {"type": "array", "items": _obj({"id": S, "en": S, "es": S, "say": S, "answer": S, "keywords": STRS,
+                                                 "skip": TRIPLE}, optional=("skip",))},
+    "listen": _obj({"title_es": S, "lines": {"type": "array", "items": _obj({"who": S, "en": S, "es": S, "say": S})},
+                    "about_es": STRS, "gloss": {"type": "array", "items": TRIPLE}}, optional=("gloss",)),
+}), optional=("review", "listen"))
+UNIT_SET = _obj({
+    "decision": {"type": "string", "enum": ["lessons", "approved"]},
+    "reason_es": S,
+    "issues": STRS,
+    "nits": {"type": "array", "items": _obj({"lesson": S, "find": S, "replace": S})},
+    "lessons": {"type": "array", "items": UNIT_LESSON},
+    "lexicon": {"type": "array", "items": _obj({"word": S, "say": S})},
+}, optional=("nits",))
+UNIT_ANSWER_FORMAT = ("# Answer format\n"
+                      "Answer with exactly one JSON object inside one ```json fenced block, and nothing after the block. "
+                      "It follows this JSON Schema: every listed field, no others. With decision \"lessons\": the "
+                      "lessons and `lexicon` (your additions, [] when there are none). A WRITE gives the session its "
+                      "request names. A REPAIR, or a review that rewrites, gives the whole lexicon list and only the "
+                      "lessons it changes, each one whole: a lesson left out stays exactly as it is in the draft.\n```json")
+
+
+def unit_system_prefix(respellings):
+    """The stable system prompt of unit jobs: what a unit needs of the brief (sections 3 to 11 and 14), the spec, the
+    plan and its rules for the generator, two hand-made unit lessons as examples of format, the lexicon, the
+    respellings in use, the rules of a generated topic and of its units, the checklist and the answer format."""
+    brief, spec, plan = _read("docs/content-authoring.md"), _read("docs/content-spec.md"), _read("docs/content-plan.md")
+    course = _read("docs/course-plan.md")
+    lex = checks.shared_lexicon()
+    in_use = "\n".join(f"{w}: {f}" for w, f in sorted(respellings.items()) if w not in lex)
+    examples = "\n\n".join(f'<lesson file="{p}">\n{_read(p).strip()}\n</lesson>' for p in UNIT_EXAMPLES)
+    parts = [
+        ROLE_UNIT,
+        "<authors_brief>\n" + "\n\n".join(_between(brief, a, b) for a, b in BRIEF_UNIT_PARTS) + "\n</authors_brief>",
+        "<content_spec_excerpts>\n" + "\n\n".join(_between(spec, a, b) for a, b in SPEC_PARTS) + "\n</content_spec_excerpts>",
+        "<content_plan_excerpts>\n" + "\n\n".join(_between(plan, a, b) for a, b in PLAN_PARTS)
+        + "\n\n" + "\n\n".join(_between(course, a, b) for a, b in COURSE_PLAN_PARTS) + "\n</content_plan_excerpts>",
+        "<example_lessons>\nTwo hand-made lessons of the course (units 4 and 5), as examples of the format of a unit "
+        "(`reply`, `{he}`, a name slot with `skip`, `listen`). They are about a life the learner told; a generated unit "
+        "never is.\n" + examples + "\n</example_lessons>",
+        "<shared_lexicon>\n" + "\n".join(f"{w}: {json.dumps(f, ensure_ascii=False)}" for w, f in sorted(lex.items()))
+        + "\n</shared_lexicon>",
+        "<respellings_already_in_use>\n" + in_use + "\n</respellings_already_in_use>",
+        generator_rules(),
+        GENERATOR_UNIT_RULES,
+        REVIEW_CHECKLIST,
+        UNIT_ANSWER_FORMAT + "\n" + json.dumps(UNIT_SET, ensure_ascii=False, indent=1) + "\n```",
+    ]
+    return "\n\n".join(parts)
+
+
+def unit_context(job, lessons, entry, lexicon, walked):
+    """What a unit's requests show of the topic as published: its slots (to copy exactly), the phrases said so far,
+    the words the learner has, and the topic's lexicon. lessons: {session: lesson}."""
+    slots, said, taught = {}, [], set()
+    for n in sorted(lessons):
+        lesson = lessons[n]
+        for sl in lesson.get("slots") or []:
+            slots.setdefault(sl.get("id"), {"first": f"{job['topic']}-{n}", "slot": sl})
+        said += [f"{job['topic']}-{n} {p.get('id')}: {p.get('en')}" for p in lesson.get("phrases") or []]
+        for w in lesson.get("words") or []:
+            taught |= {t.lower().strip(".,?") for t in str(w.get("en", "")).split()}
+    return {"name_es": entry.get("name_es", ""), "slots": list(slots.values()), "said": said,
+            "have": sorted(taught | set(walked)), "lexicon": dict(sorted((lexicon or {}).items()))}
+
+
+def _unit_head(job, context):
+    from units import sessions_of
+    s1, s2 = sessions_of(job["unit"])
+    return (f"{task_header(job)}\nUnit: {job['unit']} (sessions {s1} and {s2})\n\n<topic_so_far>\n"
+            f"{json.dumps(context, ensure_ascii=False)}\n</topic_so_far>")
+
+
+def unit_write_user(job, session, context, written=None):
+    first = (written or {}).get("lessons") or {}
+    shown = ("\n\nThe first lesson of this unit, as you wrote it (not checked yet):\n<written>\n"
+             + json.dumps([first[k] for k in sorted(first)], ensure_ascii=False) + "\n</written>") if first else ""
+    return (f"JOB: WRITE UNIT {job['unit']} (session {session})\n{_unit_head(job, context)}{shown}\n\nWrite session "
+            f"{session} of this topic (lesson {session}), with the lexicon additions it needs, following every rule "
+            f"above. Answer decision \"lessons\" with `lessons` holding lesson {session} only and `lexicon`.")
+
+
+def unit_review_user(job, draft, context, warnings=()):
+    rnd = int(job.get("reviews", 0)) + 1
+    asked = ("\n\nThe validator's questions about this unit (warnings, never a reason to rewrite on their own):\n"
+             + "\n".join(f"- {w}" for w in warnings[:40]) if warnings else "")
+    return (f"JOB: REVIEW UNIT {job['unit']} (round {rnd} of 2)\n{_unit_head(job, context)}\n\nThe unit below passes "
+            f"the validator. Review it against the review checklist and the rules of a unit, item by item, with every "
+            f"slot option.{' This is the last round: approve with nits unless a rewrite is unavoidable.' if rnd >= 2 else ''}"
+            f"{asked}\n\n<draft>\n{json.dumps(_shaped(draft), ensure_ascii=False)}\n</draft>")
+

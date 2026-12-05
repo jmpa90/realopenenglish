@@ -196,7 +196,7 @@ views.hoy = () => {
       ${ui.flash ? `<div class="notice">${ui.flash}</div>` : ''}
       <div class="side"><div class="days"><p class="small soft">Tus días con inglés esta semana${when ? ' · Quedamos ' + (when[0] === today() ? 'hoy ' : 'mañana ') + esc(when[1]) : ''}</p>${weekStrip()}</div>${saidBlock()}</div>
       ${(pending && c.w) || (c && (c.note || c.self)) ? tutorFlow(last) : ''}
-      ${gen.kind === 'new' ? gen.html : ''}${classCard()}${gen.kind === 'new' ? '' : gen.html}${own}
+      ${gen.kind === 'new' ? gen.html : ''}${classCard()}${unitHome()}${gen.kind === 'new' ? '' : gen.html}${own}
       ${more.trim() ? `<p class="more-row"><button class="btn btn-quiet full" id="moreBtn" data-a="more" aria-expanded="${!!ui.more}" aria-controls="moreOpts">${ui.more ? 'Menos opciones' : 'Más opciones'}</button></p>
         ${ui.more ? `<div id="moreOpts">${more}</div>` : ''}` : ''}`;
 };

@@ -30,9 +30,11 @@ from paths import REPO
 STOP_KEYWORDS = {"ver", "jugar", "hacer", "trabajo", "trabajar", "casa", "musica", "cosas", "gente", "personas", "mundo",
                  "aprender", "clases", "curso", "hobby", "hobbies", "pasatiempo", "tiempo", "libre", "gusta", "encanta"}
 KEYWORD_RE = re.compile(r"[a-z0-9]+( [a-z0-9]+)*\*?")
-# Fields a lesson of sessions 1 to 3 never shows: the page has no sound notice before week 5 (docs/course-plan.md,
-# decision 11) and "listen" starts in unit 5; a phrase's "reply" starts in unit 3.
-UNSHOWN = ("sound", "listen")
+# Fields a generated lesson does not keep: "sound" (the page shows none before week 5, and a generated unit does not
+# write one), "listen" before unit 5 (session 21) and a phrase's "reply" before unit 3 (session 13), where the
+# validator refuses them.
+UNSHOWN = {"sound": 99, "listen": 21}
+REPLY_FROM = 13
 # Words a generated topic never says, in English or in Spanish (without accents): history and war are written about
 # liking to learn them, never describing violence (docs/lesson-generator.md, "History, war, mysteries"). A check of
 # the generator's own, added to the validator's errors so a repair round fixes it; the validator itself is unchanged.
@@ -127,6 +129,7 @@ def violent_words(lessons, topic_id):
             if found:
                 out.append((where, found))
     for n, lesson in enumerate(lessons, 1):
+        n = lesson.get("lesson") if isinstance(lesson.get("lesson"), int) else n
         walk(lesson, "")
         out[:] = [x if isinstance(x, str) else
                   f"content/lessons/{topic_id}-{n}.json: {x[0]}: {x[1]} describe violence; a generated topic never does "
@@ -175,7 +178,7 @@ def validate_all(entry, lessons, lexicon, extra_topics=(), replaces_row=None):
         for f in (REPO / "content" / "lessons").glob("*.json"):
             (content / "lessons" / f.name).symlink_to(f)
         for n, lesson in enumerate(lessons, 1):
-            name = f"{entry['id']}-{n}.json"
+            name = f"{entry['id']}-{lesson.get('lesson', n) if isinstance(lesson.get('lesson'), int) else n}.json"
             (content / "lessons" / name).write_text(json.dumps(lesson, ensure_ascii=False, indent=1), encoding="utf-8")
         out, err = io.StringIO(), io.StringIO()
         saved = vc.ROOT, vc.CONTENT
@@ -202,10 +205,22 @@ def respellings():
         cat, interests = _load("content/catalogue.json"), _load("content/interests.json")
         ctx = vc.Context(vc.check_catalogue(rep, cat, {}), interests, vc.load_lexicon(rep), _load("content/handoff.json"))
         vc.check_interests(rep, interests, {}, ctx.lexicon, ctx.seen)
+        walked = set()
         for path in sorted((REPO / "content" / "lessons").glob("*.json")):
-            vc.check_lesson(rep, path, json.loads(path.read_text(encoding="utf-8")), ctx)
+            lesson = json.loads(path.read_text(encoding="utf-8"))
+            vc.check_lesson(rep, path, lesson, ctx)
+            if lesson.get("topic") == "daily-life" and isinstance(lesson.get("lesson"), int) and 4 <= lesson["lesson"] <= 12:
+                walked |= set(lesson.get("_taught") or ())
         _cache["seen"] = {w: next(iter(forms)) for w, forms in ctx.seen.items() if len(forms) == 1}
+        _cache["walked"] = walked
     return dict(_cache["seen"])
+
+
+def walked_words():
+    """The words a learner of a three-session topic was taught in daily-life sessions 4 to 12, as the validator
+    counts them (ctx.walked): a unit of a generated topic may use them as known."""
+    respellings()
+    return set(_cache["walked"])
 
 
 def shared_lexicon():
@@ -257,16 +272,19 @@ def _spoken(lesson):
     return [x for x in items if isinstance(x, dict) and isinstance(x.get("en"), str) and isinstance(x.get("say"), str)]
 
 
-def normalize(lessons, additions):
+def normalize(lessons, additions, binding=None):
     """Fixes a draft in place where the content has one right answer (module docstring); returns (the lexicon additions
-    kept, one note per change). additions: {word: respelling} as the model gave them."""
+    kept, one note per change). additions: {word: respelling} as the model gave them. binding: more forms that win
+    (a unit: the additions its topic made before)."""
     notes = []
     for lesson in lessons:
-        for field in UNSHOWN:
-            if lesson.pop(field, None) is not None:
-                notes.append(f"{lesson.get('id')}: '{field}' left out (sessions 1 to 3 show none)")
+        n = lesson.get("lesson") if isinstance(lesson.get("lesson"), int) else 1
+        for field, until in UNSHOWN.items():
+            if n < until and lesson.pop(field, None) is not None:
+                notes.append(f"{lesson.get('id')}: '{field}' left out (not before session {until})" if until < 99
+                             else f"{lesson.get('id')}: '{field}' left out (a generated lesson shows none)")
         for i, p in enumerate(lesson.get("phrases") or []):
-            if isinstance(p, dict) and p.pop("reply", None) is not None:
+            if n < REPLY_FROM and isinstance(p, dict) and p.pop("reply", None) is not None:
                 notes.append(f"{lesson.get('id')}: phrases[{i}].reply left out (replies start in unit 3)")
     shared, seen, names = shared_lexicon(), respellings(), spanish_names()
     kept = {}
@@ -280,6 +298,9 @@ def normalize(lessons, additions):
     # The binding forms: the shared lexicon's (a single form), then the form every lesson already uses (but not a name
     # said its own way: an English "real" is not "rei-AL"), then the draft's own additions. "live" has two.
     forms = {w: f for w, f in shared.items() if isinstance(f, str)}
+    for w, f in (binding or {}).items():
+        kept.pop(w, None)
+        forms.setdefault(w, f)
     for w, f in list(seen.items()) + list(kept.items()):
         if w not in names:
             forms.setdefault(w, f)
