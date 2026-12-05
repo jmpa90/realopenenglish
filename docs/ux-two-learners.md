@@ -24,6 +24,13 @@ with the reminder). Every context aborted `/api/interest` before anything else, 
 the generator's other answers (being written, refused) were seen with answers written in the script. Every screen
 was saved as a picture and judged as that person (pictures in the session scratchpad, not committed).
 
+After the deploy of these fixes (CI run 47569930391, green in all six walks) the same journeys ran again on the live
+site with a guard against the paid generator: service workers blocked (in WebKit a page a service worker controls
+sends its requests around Playwright's routes), every `/api/interest` request aborted or answered by the script,
+a status query from the page proven caught before anything was typed, and every attempt the page made counted and
+matched against what the route caught. Every run ended with no request sent: B in WhatsApp 6 aborted (one a day,
+`row:history`), A in WhatsApp 6, each Safari run 2, and the generator's answers 5, all written by the script.
+
 ## Where each interest goes now
 
 What the first run does with each text typed alone (`js/own.js`: `placeText`, `finds`, `findRows`, `strays`,
@@ -130,7 +137,9 @@ landed while this walk ran. Each is marked with the commit that answers it.
   favorite book is Asimov." *Answered by `7b1d5c8`: the title of the work is asked for, not its author.*
 - **The conversation with ChatGPT was offered at the end of every class**, a whole screen each time for a learner
   who always says no. *Answered by `7b1d5c8`: after two «Hoy prefiero seguir solo aquí» in a row it waits on home,
-  under «Más opciones».*
+  under «Más opciones».* **Open, seen live after it:** for both learners, who always say no, it came after classes
+  1 and 2, not 3, then again after 4 and 5: class 3, where it was not offered, breaks the "two in a row". Counting
+  the learner's last two answers, not the last two classes, would keep it on home.
 
 ## First-day WhatsApp messages
 
