@@ -14,39 +14,39 @@
       "ask_es": "Cuando eras chico o chica, ¿dónde vivían?",
       "options": [
         {
-          "en": "the city",
-          "es": "la ciudad",
-          "say": "de SI-ti"
+          "en": "in the city",
+          "es": "en la ciudad",
+          "say": "in de SI-ti"
         },
         {
-          "en": "the country",
-          "es": "el campo",
-          "say": "de KAN-tri"
+          "en": "in the country",
+          "es": "en el campo",
+          "say": "in de KAN-tri"
         },
         {
-          "en": "the south",
-          "es": "el sur",
-          "say": "de sauz"
+          "en": "in the south",
+          "es": "en el sur",
+          "say": "in de sauz"
         },
         {
-          "en": "the north",
-          "es": "el norte",
-          "say": "de norz"
+          "en": "in the north",
+          "es": "en el norte",
+          "say": "in de norz"
         },
         {
-          "en": "the coast",
-          "es": "la costa",
-          "say": "de koust"
+          "en": "on the coast",
+          "es": "en la costa",
+          "say": "on de koust"
         },
         {
-          "en": "a town",
-          "es": "un pueblo",
-          "say": "a taun"
+          "en": "in a town",
+          "es": "en un pueblo",
+          "say": "in a taun"
         },
         {
-          "en": "another country",
-          "es": "otro país",
-          "say": "a-NA-der KAN-tri"
+          "en": "in another country",
+          "es": "en otro país",
+          "say": "in a-NA-der KAN-tri"
         }
       ]
     },
@@ -138,9 +138,9 @@
   "phrases": [
     {
       "id": "p1",
-      "en": "When I was young, we lived in {younglived}.",
-      "es": "Cuando era [chico/a], vivíamos en {younglived}.",
-      "say": "uen ai uas iang ui livd in {younglived}"
+      "en": "When I was young, we lived {younglived}.",
+      "es": "Cuando era [chico/a], vivíamos {younglived}.",
+      "say": "uen ai uas iang ui livd {younglived}"
     },
     {
       "id": "p2",
@@ -157,7 +157,7 @@
     {
       "id": "p4",
       "en": "Where did you live when you were young?",
-      "es": "¿Dónde vivías cuando eras [chico/a]?",
+      "es": "¿Dónde vivías cuando eras chico o chica?",
       "say": "uer did iu liv uen iu uer iang",
       "reply": {
         "en": "In the south.",
