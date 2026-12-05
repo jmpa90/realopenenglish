@@ -1,0 +1,330 @@
+{
+  "format": 2,
+  "id": "soccer-8",
+  "topic": "soccer",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo estuvo el partido",
+  "goal_es": "Vas a poder contar cómo estuvo el último partido que viste, cuándo fue, dónde estabas y cómo te sentías.",
+  "slots": [
+    {
+      "id": "gamewas",
+      "type": "choice",
+      "ask_es": "¿Cómo fue el último partido que viste?",
+      "options": [
+        {
+          "en": "great",
+          "es": "muy bueno",
+          "say": "greit"
+        },
+        {
+          "en": "good",
+          "es": "bueno",
+          "say": "gud"
+        },
+        {
+          "en": "bad",
+          "es": "malo",
+          "say": "bad"
+        },
+        {
+          "en": "boring",
+          "es": "aburrido",
+          "say": "BO-ring"
+        },
+        {
+          "en": "hard",
+          "es": "difícil",
+          "say": "jard"
+        },
+        {
+          "en": "close",
+          "es": "reñido",
+          "say": "klous"
+        },
+        {
+          "en": "fun",
+          "es": "entretenido",
+          "say": "fan"
+        }
+      ]
+    },
+    {
+      "id": "mood",
+      "type": "choice",
+      "ask_es": "¿Cómo estabas tú?",
+      "options": [
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "nervous",
+          "es": "[nervioso/a]",
+          "say": "NER-vas"
+        },
+        {
+          "en": "excited",
+          "es": "[emocionado/a]",
+          "say": "ik-SAI-tid"
+        },
+        {
+          "en": "tired",
+          "es": "[cansado/a]",
+          "say": "TAI-erd"
+        },
+        {
+          "en": "sad",
+          "es": "triste",
+          "say": "sad"
+        },
+        {
+          "en": "calm",
+          "es": "[tranquilo/a]",
+          "say": "kam"
+        }
+      ]
+    },
+    {
+      "id": "lastwhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo fue?",
+      "options": [
+        {
+          "en": "yesterday",
+          "es": "ayer",
+          "say": "IES-ter-dei"
+        },
+        {
+          "en": "last night",
+          "es": "anoche",
+          "say": "last nait"
+        },
+        {
+          "en": "last week",
+          "es": "la semana pasada",
+          "say": "last uiik"
+        },
+        {
+          "en": "last weekend",
+          "es": "el fin de semana pasado",
+          "say": "last UIIK-end"
+        },
+        {
+          "en": "on Sunday",
+          "es": "el domingo",
+          "say": "on SAN-dei"
+        }
+      ]
+    },
+    {
+      "id": "wasat",
+      "type": "choice",
+      "ask_es": "¿Dónde estabas?",
+      "options": [
+        {
+          "en": "home",
+          "es": "en la casa",
+          "say": "joum"
+        },
+        {
+          "en": "the stadium",
+          "es": "en el estadio",
+          "say": "de STEI-di-am"
+        },
+        {
+          "en": "a bar",
+          "es": "en un bar",
+          "say": "a bar"
+        },
+        {
+          "en": "a friend's house",
+          "es": "donde un amigo o una amiga",
+          "say": "a frends jaus"
+        },
+        {
+          "en": "work",
+          "es": "en el trabajo",
+          "say": "uerk"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "It was a {gamewas} game.",
+      "es": "Fue un partido {gamewas}.",
+      "say": "it uas a {gamewas} gueim"
+    },
+    {
+      "id": "p2",
+      "en": "I was {mood}.",
+      "es": "Estaba {mood}.",
+      "say": "ai uas {mood}"
+    },
+    {
+      "id": "p3",
+      "en": "It was {lastwhen}.",
+      "es": "Fue {lastwhen}.",
+      "say": "it uas {lastwhen}"
+    },
+    {
+      "id": "p4",
+      "en": "I was at {wasat}.",
+      "es": "Estaba {wasat}.",
+      "say": "ai uas at {wasat}"
+    },
+    {
+      "id": "p5",
+      "en": "Was it a good game?",
+      "es": "¿Fue un buen partido?",
+      "say": "uas it a gud gueim"
+    }
+  ],
+  "words": [
+    {
+      "en": "It was",
+      "es": "fue, estuvo",
+      "say": "it uas",
+      "note_es": "Es el pasado de It's."
+    },
+    {
+      "en": "I was",
+      "es": "yo estaba, yo estuve",
+      "say": "ai uas",
+      "note_es": "Es el pasado de I'm."
+    },
+    {
+      "en": "good",
+      "es": "bueno, buena",
+      "say": "gud"
+    },
+    {
+      "en": "Was it",
+      "es": "¿fue…?, ¿estuvo…?",
+      "say": "uas it",
+      "note_es": "En la pregunta, was va primero."
+    }
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Is cambia a was",
+    "scene_es": "Cuentas cómo estuvo el último partido.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "was"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "was",
+        "is"
+      ]
+    },
+    "text_es": "Para algo que ya pasó, «is» cambia a «was».",
+    "why_es": "It's a good game es «es un buen partido», ahora. Si el partido ya se jugó, is cambia a was: «It was a good game». Lo mismo contigo: I'm es ahora, I was es antes. «I was nervous» es «estaba nervioso» o «estaba nerviosa»."
+  },
+  "hunt": [
+    {
+      "en": "last night",
+      "es": "anoche",
+      "say": "last nait"
+    },
+    {
+      "en": "good game",
+      "es": "buen partido",
+      "say": "gud gueim"
+    },
+    {
+      "en": "full time",
+      "es": "final del partido",
+      "say": "ful taim",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "was",
+      "options": [
+        "was",
+        "good",
+        "game"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How was the game?",
+      "es": "¿Cómo estuvo el partido?",
+      "say": "jau uas de gueim",
+      "answer": "p1",
+      "keywords": [
+        "was",
+        "game"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Were you nervous?",
+      "es": "¿Estabas [nervioso/a]?",
+      "say": "uer iu NER-vas",
+      "answer": "p2",
+      "keywords": [
+        "was"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where were you?",
+      "es": "¿Dónde estabas?",
+      "say": "uer uer iu",
+      "answer": "p4",
+      "keywords": [
+        "was",
+        "at"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-7",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-4",
+      "phrase": "p1"
+    }
+  ]
+}
