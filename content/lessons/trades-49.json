@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "trades-49",
+  "topic": "trades",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo empecé en mi oficio",
+  "goal_es": "Vas a poder contar cuándo empezaste a trabajar, qué querías hacer de niño o niña, qué eres ahora y de quién aprendiste.",
+  "slots": [
+    {"id": "agos", "type": "choice", "ask_es": "¿Cuándo empezaste a trabajar?", "options": [
+      {"en": "this year", "es": "este año", "say": "dis yir"},
+      {"en": "last year", "es": "el año pasado", "say": "last yir"},
+      {"en": "five years ago", "es": "hace cinco años", "say": "faiv yirs a-GOU"},
+      {"en": "ten years ago", "es": "hace diez años", "say": "ten yirs a-GOU"},
+      {"en": "twenty years ago", "es": "hace veinte años", "say": "TUEN-ti yirs a-GOU"},
+      {"en": "thirty years ago", "es": "hace treinta años", "say": "ZER-ti yirs a-GOU"},
+      {"en": "forty years ago", "es": "hace cuarenta años", "say": "FOR-ti yirs a-GOU"},
+      {"en": "fifty years ago", "es": "hace cincuenta años", "say": "FIF-ti yirs a-GOU"}
+    ]},
+    {"id": "youngwant", "type": "choice", "ask_es": "De [chico/a], ¿qué querías ser o hacer?", "options": [
+      {"en": "build houses", "es": "construir casas", "say": "bild JAU-sis"},
+      {"en": "fix cars", "es": "arreglar autos", "say": "fiks kars"},
+      {"en": "travel", "es": "viajar", "say": "TRA-vel"},
+      {"en": "play soccer", "es": "jugar fútbol", "say": "plei SA-ker"},
+      {"en": "study", "es": "estudiar", "say": "STA-di"},
+      {"en": "help people", "es": "ayudar a la gente", "say": "jelp PII-pol"},
+      {"en": "make money", "es": "ganar plata", "say": "meik MA-ni"}
+    ]},
+    {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu oficio?", "options": [
+      {"en": "a construction worker", "es": "[trabajador/a] de la construcción", "say": "a kon-STRAK-shon UER-ker"},
+      {"en": "an electrician", "es": "electricista", "say": "an i-lek-TRI-shan"},
+      {"en": "a plumber", "es": "gasfíter", "say": "a PLA-mer"},
+      {"en": "a carpenter", "es": "[carpintero/a]", "say": "a KAR-pen-ter"},
+      {"en": "a mechanic", "es": "[mecánico/a]", "say": "a me-KA-nik"},
+      {"en": "a painter", "es": "[pintor/a]", "say": "a PEIN-ter"},
+      {"en": "a handyman", "es": "[maestro/a]", "say": "a JAN-di-man"},
+      {"en": "a miner", "es": "[minero/a]", "say": "a MAI-ner"}
+    ]},
+    {"id": "learnfrom", "type": "choice", "ask_es": "¿De quién o de qué aprendiste más?", "options": [
+      {"en": "my dad", "es": "de mi papá", "say": "mai dad"},
+      {"en": "my mom", "es": "de mi mamá", "say": "mai mam"},
+      {"en": "my uncle", "es": "de mi tío", "say": "mai AN-kol"},
+      {"en": "my coworkers", "es": "de mis compañeros", "say": "mai KOU-uer-kers"},
+      {"en": "good teachers", "es": "de buenos maestros", "say": "gud TII-chers"},
+      {"en": "videos", "es": "de videos", "say": "VI-di-ous"},
+      {"en": "my mistakes", "es": "de mis errores", "say": "mai mis-TEIKS"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I started to work {agos}.", "es": "Empecé a trabajar {agos}.", "say": "ai STAR-tid tu uerk {agos}"},
+    {"id": "p2", "en": "When I was young, I wanted to {youngwant}.", "es": "Cuando era [chico/a], quería {youngwant}.", "say": "uen ai uas iang ai UAN-tid tu {youngwant}"},
+    {"id": "p3", "en": "Now I'm {role}.", "es": "Ahora soy {role}.", "say": "nau aim {role}"},
+    {"id": "p4", "en": "When did you start to work?", "es": "¿Cuándo empezaste a trabajar?", "say": "uen did iu start tu uerk", "reply": {"en": "Twenty years ago.", "es": "Hace veinte años.", "say": "TUEN-ti yirs a-GOU"}},
+    {"id": "p5", "en": "I learned a lot from {learnfrom}.", "es": "Aprendí mucho {learnfrom}.", "say": "ai lernd a lat from {learnfrom}"}
+  ],
+  "words": [
+    {"en": "started", "es": "empecé", "say": "STAR-tid"},
+    {"en": "young", "es": "joven; de [chico/a]", "say": "iang"},
+    {"en": "wanted", "es": "quería", "say": "UAN-tid"},
+    {"en": "learned", "es": "aprendí", "say": "lernd"}
+  ],
+  "tip": {
+    "id": "when-i-was",
+    "title_es": "Cuando era joven: When I was young",
+    "scene_es": "Cuentas qué querías hacer de niño o niña.",
+    "phrases": ["p2"],
+    "focus": ["When"],
+    "show": {"kind": "missing", "options": ["When", "Then"]},
+    "text_es": "«Cuando era joven» es «When I was young». Después va lo que pasaba.",
+    "why_es": "Para hablar de cuando eras niño o niña, el inglés usa When I was young y después lo que pasaba: «When I was young, I wanted to build houses». When es «cuando»; then es «después»."
+  },
+  "hunt": [
+    {"en": "young", "es": "joven", "say": "iang"},
+    {"en": "started", "es": "empecé", "say": "STAR-tid"},
+    {"en": "back then", "es": "en ese tiempo", "say": "bak den", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "learned", "options": ["learned", "young", "when"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When did you start to work?", "es": "¿Cuándo empezaste a trabajar?", "say": "uen did iu start tu uerk", "answer": "p1", "keywords": ["started"]},
+    {"id": "q2", "en": "What did you want to do?", "es": "¿Qué querías hacer?", "say": "uat did iu uant tu du", "answer": "p2", "keywords": ["wanted"]},
+    {"id": "q3", "en": "What do you do now?", "es": "¿A qué te dedicas ahora?", "say": "uat du iu du nau", "answer": "p3", "keywords": ["now"]}
+  ],
+  "review": [
+    {"lesson": "trades-47", "phrase": "p3"},
+    {"lesson": "trades-45", "phrase": "p1"}
+  ]
+}
