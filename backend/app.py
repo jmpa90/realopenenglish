@@ -20,6 +20,10 @@ The lesson generator (docs/lesson-generator.md), off while /realopenenglish/anth
   GET  /api/admin/withdraw      the owner's signed link from the notification email: a page with one button
   POST /api/admin/withdraw      takes a generated topic off the site (signed; no x-roe header: the signature is
                                 the proof)
+
+Email (docs/email.md, backend/mail/api.py), off while /realopenenglish/mail-from is missing or "unset":
+  GET|PUT /api/mail, PUT /api/mail/digest       the signed-in learner's choices and the weekly email's material
+  /api/mail/confirm, /api/mail/unsubscribe, /api/mail/prefs   the signed links of the emails (no x-roe header)
 """
 import base64
 import hashlib
@@ -35,6 +39,9 @@ import urllib.request
 import uuid
 
 import interest
+import mail.api
+import mail.prefs
+from mail.config import MailConfig
 
 SESSION_COOKIE = "roe_session"   # HttpOnly, signed session
 HINT_COOKIE = "roe_logged_in"    # readable by the page: only says a session exists
@@ -60,12 +67,15 @@ class Config:
     def __init__(self, base_url, session_key, client_id="", client_secret="", origin_secret="",
                  auth_url="https://accounts.google.com/o/oauth2/v2/auth",
                  token_url="https://oauth2.googleapis.com/token",
-                 userinfo_url="https://openidconnect.googleapis.com/v1/userinfo", generator_on=False):
+                 userinfo_url="https://openidconnect.googleapis.com/v1/userinfo", generator_on=False, mail=None):
         self.base_url = base_url.rstrip("/")
         self.session_key = session_key if isinstance(session_key, bytes) else session_key.encode()
         self.client_id, self.client_secret, self.origin_secret = client_id, client_secret, origin_secret
         self.auth_url, self.token_url, self.userinfo_url = auth_url, token_url, userinfo_url
         self.generator_on = generator_on   # only whether a key is stored; the key itself is never kept here
+        m = mail or {}
+        self.mail = MailConfig(self.base_url, self.session_key, m.get("mail-from", ""), m.get("owner-email", ""),
+                               m.get("mail-reply-to", ""))
 
     @property
     def google_enabled(self):
@@ -85,12 +95,13 @@ def load_config():
     if _cached[1] is not None and time.time() - _cached[0] < CONFIG_TTL:
         return _cached[1]
     import boto3
-    names = ["public-base-url", "session-key", "google-client-id", "google-client-secret", "anthropic-api-key"]
+    names = ["public-base-url", "session-key", "google-client-id", "google-client-secret", "anthropic-api-key",
+             "mail-from", "owner-email", "mail-reply-to"]
     got = boto3.client("ssm").get_parameters(Names=[f"{SSM_PREFIX}/{n}" for n in names], WithDecryption=True)
     p = {x["Name"].rsplit("/", 1)[1]: x["Value"] for x in got["Parameters"]}
     cfg = Config(p["public-base-url"], p["session-key"], p.get("google-client-id", ""),
                  p.get("google-client-secret", ""), os.environ.get("ORIGIN_SECRET", ""),
-                 generator_on=p.pop("anthropic-api-key", "").strip() not in KEY_OFF)
+                 generator_on=p.pop("anthropic-api-key", "").strip() not in KEY_OFF, mail=p)
     _cached = (time.time(), cfg)
     return cfg
 
@@ -430,12 +441,23 @@ def _withdraw(event, cfg, queue, method):
     return _page(200, "Listo", f"<p>El tema <b>{_esc(topic)}</b> sale del sitio en menos de un minuto.</p>")
 
 
+def _wait_for_mail(event, cfg, store, out):
+    """A signed-in learner who asked for the "your topic is ready" email is remembered as waiting for this interest."""
+    if not cfg.mail.on or out.get("statusCode") != 200:
+        return
+    body = json.loads(out.get("body") or "{}")
+    acct = _account(event, cfg, store)
+    if acct and body.get("key") and body.get("state") in ("queued", "running"):
+        req = store.get("req#" + body["key"]) or {}
+        mail.api.remember_waiting(store, acct["pk"].split("#", 1)[1], body["key"], req.get("topic"))
+
+
 def _account(event, cfg, store):
     s = verify(_cookies_of(event).get(SESSION_COOKIE, ""), cfg.session_key, "web")
     return store.get(f"acct#{s['sub']}") if s else None
 
 
-def handler(event, context=None, store=None, cfg=None, http=_http, queue=None):
+def handler(event, context=None, store=None, cfg=None, http=_http, queue=None, mailer=None):
     cfg = cfg or load_config()
     store = store or DynamoStore(os.environ["TABLE"])
     queue = queue or SqsQueue(os.environ.get("QUEUE_URL", ""))
@@ -447,6 +469,8 @@ def handler(event, context=None, store=None, cfg=None, http=_http, queue=None):
     path = event.get("rawPath", "/")
     if path == "/api/admin/withdraw" and method in ("GET", "POST"):
         return _withdraw(event, cfg, queue, method)   # signed by the worker; no x-roe header from an email link
+    if path in mail.api.SIGNED and method in ("GET", "POST"):   # links in the emails: the signature is the proof
+        return mail.api.signed(event, method, path, cfg.mail, store, mailer)
     # State-changing requests must come from the page itself: a custom header cannot be sent cross-site without CORS.
     if method not in ("GET", "HEAD") and headers.get("x-roe") != "1":
         return _resp(403, {"error": "forbidden"})
@@ -468,13 +492,20 @@ def handler(event, context=None, store=None, cfg=None, http=_http, queue=None):
             _, body = _body_json(event)
         except ValueError:
             return _resp(400, {"error": "invalid_json"})
-        return _report_interest(event, cfg, store, queue, headers, body)
+        out = _report_interest(event, cfg, store, queue, headers, body)
+        _wait_for_mail(event, cfg, store, out)
+        return out
 
-    if path in ("/api/me", "/api/profile", "/api/me/delete"):
+    if path in ("/api/me", "/api/profile", "/api/me/delete") + mail.api.SESSION:
         acct = _account(event, cfg, store)
         if not acct:
             return _resp(401, {"error": "unauthenticated"}, cookies=clear)
         account_id = acct["pk"].split("#", 1)[1]
+        if path in mail.api.SESSION:
+            if mailer is None and cfg.mail.on:
+                from mail.ses import SesMailer
+                mailer = SesMailer(cfg.mail)
+            return mail.api.session(event, method, path, cfg.mail, store, mailer, acct, account_id, _resp)
         if (method, path) == ("GET", "/api/me"):
             profile = json.loads(acct["profile"]) if acct.get("profile") else None
             return _resp(200, {"account": {"id": account_id, "display_name": acct.get("name") or "",
@@ -494,6 +525,7 @@ def handler(event, context=None, store=None, cfg=None, http=_http, queue=None):
             if not isinstance(body, dict) or body.get("confirm") != "ELIMINAR":
                 return _resp(400, {"error": "confirm_required"})
             store.delete(f"google#{acct['google_sub']}")
+            mail.prefs.forget(store, account_id)   # the email choices and address go too (docs/email.md)
             store.delete(acct["pk"])
             return _resp(204, cookies=clear)
     return _resp(404, {"error": "not_found"})

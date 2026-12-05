@@ -4,7 +4,7 @@
     python3 tools/build_worker.py worker.zip
 
 The zip holds, at its root, the worker modules (backend/generator/*.py without the tests) and backend/interest.py,
-the anthropic SDK installed for the Lambda runtime (python3.13, x86_64) from backend/generator/requirements.txt
+the email package mail/ (backend/mail, tools/build_mail.py), the anthropic SDK installed for the Lambda runtime (python3.13, x86_64) from backend/generator/requirements.txt
 with --require-hashes, and under repo/ the files the worker reads: the real content validator (validate_content.py
 and its package tools/content_check/ with the data its rules read: the CMUdict subset and the CEFR-J word list,
 each with its licence or terms, about 160 KB), the content it checks against and the three content documents its
@@ -18,6 +18,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from build_mail import write_mail  # noqa: E402  (backend/mail: the owner's HTML emails, "your topic is ready")
 GEN = ROOT / "backend" / "generator"
 REPO_FILES = ["tools/validate_content.py", "content/catalogue.json", "content/interests.json", "content/handoff.json",
               "content/say-lexicon.json", "docs/content-spec.md", "docs/content-plan.md", "docs/content-authoring.md"]
@@ -67,7 +69,7 @@ def build(out):
                     z.write(f, f.name)
                     count += 1
             z.write(ROOT / "backend" / "interest.py", "interest.py")
-            count += 1 + write_repo(z)
+            count += 1 + write_repo(z) + write_mail(z)
         print(f"{out}: {count} files, {Path(out).stat().st_size // 1024} KB")
     finally:
         shutil.rmtree(work, ignore_errors=True)

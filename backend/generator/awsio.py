@@ -107,7 +107,8 @@ class Params:
 
     def _all(self):
         if time.time() - self.cache[0] > 120:
-            names = [f"{self.prefix}/{n}" for n in ("anthropic-api-key", "anthropic-workspace-id", "session-key", "public-base-url")]
+            names = [f"{self.prefix}/{n}" for n in ("anthropic-api-key", "anthropic-workspace-id", "session-key", "public-base-url",
+                                                    "mail-from", "owner-email", "mail-reply-to")]
             got = self.ssm.get_parameters(Names=names, WithDecryption=True)
             self.cache = (time.time(), {p["Name"].rsplit("/", 1)[1]: p["Value"] for p in got["Parameters"]})
         return self.cache[1]
@@ -116,7 +117,19 @@ class Params:
         return self._all().get(name, "")
 
 
+class Mailer:
+    """SES through backend/mail, configured from the parameters each time (email may be switched on or off)."""
+    def __init__(self, params):
+        self.params = params
+
+    def send(self, msg, to, bcc=()):
+        from mail.config import MailConfig
+        from mail.ses import SesMailer
+        return SesMailer(MailConfig.from_params(self.params.get)).send(msg, to, bcc)
+
+
 def from_env():
     env = os.environ
+    params = Params(env.get("SSM_PREFIX", "/realopenenglish"))
     return dict(store=Table(env["TABLE"]), bucket=Bucket(env["BUCKET"]), queue=Queue(env["QUEUE_URL"]),
-                notifier=Notifier(env["NOTIFY_TOPIC"]), params=Params(env.get("SSM_PREFIX", "/realopenenglish")))
+                notifier=Notifier(env["NOTIFY_TOPIC"]), params=params, mailer=Mailer(params))

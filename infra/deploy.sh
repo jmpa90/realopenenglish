@@ -45,11 +45,14 @@ URL="$(aws ssm get-parameter --name "$SSM/public-base-url" --query Parameter.Val
 
 log "API code"
 ZIP="$(mktemp -d)/api.zip"
-"$PY" - "$ROOT/backend" "$ZIP" <<'PYEOF'
+"$PY" - "$ROOT/backend" "$ZIP" "$ROOT/tools" <<'PYEOF'
 import sys, zipfile
+sys.path.insert(0, sys.argv[3])
+from build_mail import write_mail
 with zipfile.ZipFile(sys.argv[2], "w", zipfile.ZIP_DEFLATED) as z:
     for name in ("app.py", "interest.py"):
         z.write(f"{sys.argv[1]}/{name}", name)
+    write_mail(z)
     z.writestr("index.py", "from app import handler\n")
 PYEOF
 aws lambda update-function-code --function-name "$FN" --zip-file "fileb://$ZIP" >/dev/null
@@ -65,6 +68,14 @@ WZIP="$(mktemp -d)/worker.zip"
 "$PY" "$ROOT/tools/build_worker.py" "$WZIP" >/dev/null
 aws lambda update-function-code --function-name "$(out WorkerFunction)" --zip-file "fileb://$WZIP" >/dev/null
 aws lambda wait function-updated --function-name "$(out WorkerFunction)"
+
+log "email (off until /realopenenglish/mail-from holds a sender; docs/email.md)"
+have mail-from || aws ssm put-parameter --name "$SSM/mail-from" --type String --value unset \
+  --tags Key=project,Value=realopenenglish >/dev/null
+MZIP="$(mktemp -d)/mail.zip"
+"$PY" "$ROOT/tools/build_mail.py" "$MZIP" >/dev/null
+aws lambda update-function-code --function-name realopenenglish-mail --zip-file "fileb://$MZIP" >/dev/null
+aws lambda wait function-updated --function-name realopenenglish-mail
 
 log "page"
 aws s3 cp --only-show-errors "$ROOT/index.html" "s3://$BUCKET/index.html" \

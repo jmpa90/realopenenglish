@@ -20,7 +20,10 @@ import urllib.parse
 import checks
 import interest
 import llm
+import mail.owner
+import mail.ready
 import prompts
+from mail.config import MailConfig
 from paths import REPO
 
 log = logging.getLogger("generator")
@@ -53,13 +56,14 @@ class Stop(Exception):
 
 class Worker:
     def __init__(self, store, bucket, queue, notifier, params, claude=None, now=time.time,
-                 prefix=None, base_url=None, queue_url=None):
+                 prefix=None, base_url=None, queue_url=None, mailer=None):
         self.store, self.bucket, self.queue, self.notifier, self.params = store, bucket, queue, notifier, params
         self._injected, self._claude, self._creds, self.now = claude, None, None, now
         self.prefix = prefix or os.environ.get("GEN_PREFIX", "content/generated/")
         self.queue_url = queue_url or os.environ.get("QUEUE_URL", "")
         self._base = base_url
         self._system = None
+        self.mailer = mailer   # email through SES (backend/mail), used only while /realopenenglish/mail-from is set
 
     # ---------- small helpers ----------
     def api_key(self):
@@ -81,6 +85,22 @@ class Worker:
 
     def base_url(self):
         return (self._base or self.params.get("public-base-url") or "").rstrip("/")
+
+    def mail_cfg(self):
+        return MailConfig.from_params(self.params.get, base_url=self.base_url())
+
+    def tell_owner(self, subject, text, html=None):
+        """The owner's email. While email is on (a sending domain and /realopenenglish/owner-email exist) it goes
+        through SES with an HTML part (html(cfg) builds it); otherwise as before, plain text through SNS."""
+        cfg = self.mail_cfg()
+        if cfg.on and cfg.owner and self.mailer is not None:
+            try:
+                msg = html(cfg) if html else mail.owner.note(cfg, subject, text)
+                self.mailer.send(msg, cfg.owner)
+                return
+            except Exception as e:   # never lose the owner's email: SNS still has it
+                log.warning("owner email through SES failed (%s); using SNS", type(e).__name__)
+        self.notifier.publish(subject, text)
 
     def spend(self):
         item = self.store.get("spend#" + month(self.now()))
@@ -194,6 +214,7 @@ class Worker:
             self.queue.send({"job": topic})
         req.update(topic=topic, state="running")
         self.save(req)
+        mail.ready.link(self.store, key, topic)   # whoever waits by email for this interest now waits for the topic
 
     def new_job(self, topic, text, name_es, kind, row, key):
         return {"pk": "gen#" + topic, "state": "running", "phase": "write", "topic": topic, "interest": text,
@@ -442,6 +463,11 @@ class Worker:
         job.update(state="ready", phase="done", name_es=entry["name_es"], published=int(self.now()))
         self.save(job)
         self.notify_ready(job, entry)
+        cfg = self.mail_cfg()
+        if cfg.on:
+            sent, skipped = mail.ready.send(self.store, self.mailer, cfg, topic, entry["name_es"], entry.get("emoji", ""),
+                                            [job.get("key")], self.now(), words=job.get("interest", ""))
+            log.info("ready emails for %s: %s sent, %s skipped", topic, sent, skipped)
 
     def withdraw(self, topic):
         if not re.fullmatch(r"gen-[a-z0-9]+(-[a-z0-9]+)*", topic):
@@ -456,7 +482,7 @@ class Worker:
             job.update(state="withdrawn", withdrawn=int(self.now()))
             self.save(job)
         log.info("withdrew %s", topic)
-        self.notifier.publish(f"Ya Entendí: tema retirado ({topic})", f"El tema {topic} ya no está en el sitio.")
+        self.tell_owner(f"Ya Entendí: tema retirado ({topic})", f"El tema {topic} ya no está en el sitio.")
 
     # ---------- 4. the owner ----------
     def withdraw_link(self, topic):
@@ -485,7 +511,11 @@ class Worker:
                 f"Para retirarlo (vale {WITHDRAW_DAYS} días; abre una página con un botón):\n  {self.withdraw_link(topic)}\n\n"
                 f"O con un comando:\n  aws sqs send-message --region us-east-2 --queue-url {self.queue_url} "
                 f"--message-body '{{\"action\":\"withdraw\",\"topic\":\"{topic}\"}}'\n")
-        self.notifier.publish(f"Ya Entendí: clases nuevas sobre {entry['name_es']}", text)
+        urls = [f"{self.base_url()}/{entry['path']}{topic}-{n}.json" for n in (1, 2, 3)]
+        command = (f"aws sqs send-message --region us-east-2 --queue-url {self.queue_url} "
+                   f"--message-body '{{\"action\":\"withdraw\",\"topic\":\"{topic}\"}}'")
+        self.tell_owner(f"Ya Entendí: clases nuevas sobre {entry['name_es']}", text, lambda cfg: mail.owner.topic_ready(
+            cfg, job, entry, text, self.spend(), MONTHLY_CAP_USD, urls, self.withdraw_link(topic), command, WITHDRAW_DAYS))
 
     def notify_failed_review(self, job):
         t = job.get("tokens") or {}
@@ -497,11 +527,12 @@ class Worker:
                 + (f"Lo que pidió cambiar en la última ronda:\n" + "\n".join(f"  - {i}" for i in job.get("issues", [])) + "\n" if job.get("issues") else "")
                 + "\nQuien tenía ese interés sigue con su clase general. El borrador queda guardado en la tabla (gen#"
                 + job["topic"] + ").\n")
-        self.notifier.publish(f"Ya Entendí: tema no publicado ({job.get('name_es') or job['topic']})", text)
+        self.tell_owner(f"Ya Entendí: tema no publicado ({job.get('name_es') or job['topic']})", text,
+                        lambda cfg: mail.owner.failed_review(cfg, job, text, self.spend(), MONTHLY_CAP_USD, MAX_REVIEWS))
 
     def key_alert(self, error):
         if self.store.acquire("alert#key", 6 * 3600):
-            self.notifier.publish("Ya Entendí: la clave de Claude no funciona",
+            self.tell_owner("Ya Entendí: la clave de Claude no funciona",
                                   f"El generador de clases no pudo usar la clave guardada.\n\nRespuesta de la API: {error}\n\n"
                                   f"Revisa /realopenenglish/anthropic-api-key y, si la clave no pertenece a un espacio de trabajo "
                                   f"(workspace), guarda su ID en /realopenenglish/anthropic-workspace-id. Lo pendiente sigue en cola.")
