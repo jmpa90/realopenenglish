@@ -1,0 +1,86 @@
+{
+  "format": 2,
+  "id": "trades-19",
+  "topic": "trades",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Precios, meses y minutos",
+  "goal_es": "Vas a poder preguntar un precio, decir cuánto cuesta un trabajo, en qué mes tienes más trabajo y en cuántos minutos llegas, y preguntar de cuándo es una casa.",
+  "slots": [
+    {"id": "price", "type": "choice", "ask_es": "¿Cuánto cuesta un trabajo chico? Elige una cifra", "options": [
+      {"en": "twenty thousand", "es": "veinte mil", "say": "TUEN-ti ZAU-sand"},
+      {"en": "thirty thousand", "es": "treinta mil", "say": "ZER-ti ZAU-sand"},
+      {"en": "fifty thousand", "es": "cincuenta mil", "say": "FIF-ti ZAU-sand"},
+      {"en": "eighty thousand", "es": "ochenta mil", "say": "EI-ti ZAU-sand"},
+      {"en": "a hundred thousand", "es": "cien mil", "say": "a JAN-dred ZAU-sand"},
+      {"en": "two hundred thousand", "es": "doscientos mil", "say": "tu JAN-dred ZAU-sand"}
+    ]},
+    {"id": "busymonth", "type": "choice", "ask_es": "¿En qué mes tienes más trabajo?", "options": [
+      {"en": "January", "es": "enero", "say": "YA-niu-e-ri"},
+      {"en": "March", "es": "marzo", "say": "march"},
+      {"en": "June", "es": "junio", "say": "yun"},
+      {"en": "July", "es": "julio", "say": "yu-LAI"},
+      {"en": "September", "es": "septiembre", "say": "sep-TEM-ber"},
+      {"en": "October", "es": "octubre", "say": "ak-TOU-ber"},
+      {"en": "November", "es": "noviembre", "say": "nou-VEM-ber"},
+      {"en": "December", "es": "diciembre", "say": "di-SEM-ber"}
+    ]},
+    {"id": "mins", "type": "choice", "ask_es": "Cuando te llaman y estás cerca, ¿en cuántos minutos llegas?", "options": [
+      {"en": "five", "es": "cinco", "say": "faiv"},
+      {"en": "ten", "es": "diez", "say": "ten"},
+      {"en": "fifteen", "es": "quince", "say": "fif-TIIN"},
+      {"en": "twenty", "es": "veinte", "say": "TUEN-ti"},
+      {"en": "thirty", "es": "treinta", "say": "ZER-ti"},
+      {"en": "forty", "es": "cuarenta", "say": "FOR-ti"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "How much is a good drill?", "es": "¿Cuánto cuesta un buen taladro?", "say": "jau mach is a gud dril", "reply": {"en": "About fifty thousand pesos.", "es": "Unos cincuenta mil pesos.", "say": "a-BAUT FIF-ti ZAU-sand PEI-sous"}},
+    {"id": "p2", "en": "It's {price} pesos for the job.", "es": "Son {price} pesos por el trabajo.", "say": "its {price} PEI-sous for de yab"},
+    {"id": "p3", "en": "I work a lot in {busymonth}.", "es": "Trabajo mucho en {busymonth}.", "say": "ai uerk a lat in {busymonth}"},
+    {"id": "p4", "en": "How old is your house?", "es": "¿Cuántos años tiene tu casa?", "say": "jau ould is ior jaus", "reply": {"en": "It's forty years old.", "es": "Tiene cuarenta años.", "say": "its FOR-ti yirs ould"}},
+    {"id": "p5", "en": "I can be there in {mins} minutes.", "es": "Puedo estar allá en {mins} minutos.", "say": "ai kan bi der in {mins} MI-nits"}
+  ],
+  "words": [
+    {"en": "How much", "es": "cuánto (precio)", "say": "jau mach"},
+    {"en": "drill", "es": "taladro", "say": "dril"},
+    {"en": "pesos", "es": "pesos", "say": "PEI-sous"},
+    {"en": "a lot", "es": "mucho", "say": "a lat"},
+    {"en": "in", "es": "en", "say": "in"},
+    {"en": "old", "es": "viejo; en How old, cuántos años tiene", "say": "ould"},
+    {"en": "be there", "es": "estar allá", "say": "bi der"},
+    {"en": "minutes", "es": "minutos", "say": "MI-nits"}
+  ],
+  "tip": {
+    "id": "how-much",
+    "title_es": "El precio se pregunta con How much",
+    "scene_es": "Quieres saber cuánto cuesta una herramienta.",
+    "phrases": ["p1"],
+    "focus": ["How much"],
+    "show": {"kind": "missing", "options": ["How much", "How many"]},
+    "text_es": "El precio se pregunta con «How much». «How many» es para contar.",
+    "why_es": "How much es «cuánto» cuando se habla de plata: «How much is a good drill?», «¿cuánto cuesta un buen taladro?». How many es para contar cosas: «How many days do you need?»."
+  },
+  "hunt": [
+    {"en": "how much", "es": "cuánto cuesta", "say": "jau mach"},
+    {"en": "minutes", "es": "minutos", "say": "MI-nits"},
+    {"en": "free estimate", "es": "presupuesto gratis", "say": "fri ES-ti-mat", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "in", "options": ["in", "a", "for"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How much is the job?", "es": "¿Cuánto cuesta el trabajo?", "say": "jau mach is de yab", "answer": "p2", "keywords": ["pesos"]},
+    {"id": "q2", "en": "When do you work a lot?", "es": "¿Cuándo trabajas mucho?", "say": "uen du iu uerk a lat", "answer": "p3", "keywords": ["lot"]},
+    {"id": "q3", "en": "When can you be here?", "es": "¿Cuándo puedes estar aquí?", "say": "uen kan iu bi jir", "answer": "p5", "keywords": ["minutes"]}
+  ],
+  "review": [
+    {"lesson": "trades-17", "phrase": "p2"},
+    {"lesson": "trades-8", "phrase": "p1"}
+  ]
+}

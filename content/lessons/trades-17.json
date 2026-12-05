@@ -1,0 +1,81 @@
+{
+  "format": 2,
+  "id": "trades-17",
+  "topic": "trades",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Días y horas con un cliente",
+  "goal_es": "Vas a poder preguntarle a un cliente qué hora le acomoda, decir a qué hora puedes ir, qué día terminas y cuántos días necesitas.",
+  "slots": [
+    {"id": "cometime", "type": "choice", "ask_es": "¿A qué hora puedes ir a ver un trabajo? Elige una", "options": [
+      {"en": "eight", "es": "las ocho", "say": "eit"},
+      {"en": "nine", "es": "las nueve", "say": "nain"},
+      {"en": "ten", "es": "las diez", "say": "ten"},
+      {"en": "eleven", "es": "las once", "say": "i-LE-ven"},
+      {"en": "two", "es": "las dos", "say": "tu"},
+      {"en": "three", "es": "las tres", "say": "zrii"},
+      {"en": "five", "es": "las cinco", "say": "faiv"}
+    ]},
+    {"id": "finday", "type": "choice", "ask_es": "Piensa en un trabajo corto. ¿Qué día lo terminas?", "options": [
+      {"en": "Monday", "es": "el lunes", "say": "MAN-dei"},
+      {"en": "Tuesday", "es": "el martes", "say": "TUS-dei"},
+      {"en": "Wednesday", "es": "el miércoles", "say": "UENS-dei"},
+      {"en": "Thursday", "es": "el jueves", "say": "ZERS-dei"},
+      {"en": "Friday", "es": "el viernes", "say": "FRAI-dei"},
+      {"en": "Saturday", "es": "el sábado", "say": "SA-ter-dei"}
+    ]},
+    {"id": "ndaysjob", "type": "choice", "ask_es": "¿Cuánto tiempo necesitas para un trabajo normal?", "options": [
+      {"en": "one day", "es": "un día", "say": "uan dei"},
+      {"en": "two days", "es": "dos días", "say": "tu deis"},
+      {"en": "three days", "es": "tres días", "say": "zrii deis"},
+      {"en": "five days", "es": "cinco días", "say": "faiv deis"},
+      {"en": "one week", "es": "una semana", "say": "uan uiik"},
+      {"en": "two weeks", "es": "dos semanas", "say": "tu uiiks"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What time is good for you?", "es": "¿A qué hora te acomoda?", "say": "uat taim is gud for iu", "reply": {"en": "At ten, please.", "es": "A las diez, por favor.", "say": "at ten pliis"}},
+    {"id": "p2", "en": "I can come at {cometime}.", "es": "Puedo ir a {cometime}.", "say": "ai kan kam at {cometime}"},
+    {"id": "p3", "en": "I can finish the job on {finday}.", "es": "Puedo terminar el trabajo {finday}.", "say": "ai kan FI-nish de yab on {finday}"},
+    {"id": "p4", "en": "I need {ndaysjob} for the job.", "es": "Necesito {ndaysjob} para el trabajo.", "say": "ai niid {ndaysjob} for de yab"},
+    {"id": "p5", "en": "When can I start?", "es": "¿Cuándo puedo empezar?", "say": "uen kan ai start", "reply": {"en": "On Monday, at nine.", "es": "El lunes, a las nueve.", "say": "on MAN-dei at nain"}}
+  ],
+  "words": [
+    {"en": "for", "es": "para", "say": "for"},
+    {"en": "come", "es": "ir, venir", "say": "kam"},
+    {"en": "on", "es": "el (antes de un día)", "say": "on"},
+    {"en": "When", "es": "cuándo", "say": "uen"}
+  ],
+  "tip": {
+    "id": "what-time",
+    "title_es": "La hora se pregunta con What time",
+    "scene_es": "Quieres saber a qué hora le acomoda a un cliente.",
+    "phrases": ["p1"],
+    "focus": ["time"],
+    "show": {"kind": "missing", "options": ["time", "many"]},
+    "text_es": "Para preguntar la hora: «What time». Para preguntar cuántos, «How many».",
+    "why_es": "En español decimos «¿A qué hora…?». En inglés es What time, al principio: «What time is good for you?». Para preguntar cuántas horas o cuántos días, en cambio, es How many: «How many days do you need?»."
+  },
+  "hunt": [
+    {"en": "when", "es": "cuándo", "say": "uen"},
+    {"en": "come", "es": "ir, venir", "say": "kam"},
+    {"en": "see you Monday", "es": "nos vemos el lunes", "say": "sii iu MAN-dei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "come", "options": ["come", "for", "when"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What time can you come?", "es": "¿A qué hora puedes venir?", "say": "uat taim kan iu kam", "answer": "p2", "keywords": ["come"]},
+    {"id": "q2", "en": "When can you finish?", "es": "¿Cuándo puedes terminar?", "say": "uen kan iu FI-nish", "answer": "p3", "keywords": ["finish"]},
+    {"id": "q3", "en": "How many days do you need?", "es": "¿Cuántos días necesitas?", "say": "jau ME-ni deis du iu niid", "answer": "p4", "keywords": ["need"]}
+  ],
+  "review": [
+    {"lesson": "trades-7", "phrase": "p2"},
+    {"lesson": "trades-11", "phrase": "p1"}
+  ]
+}
