@@ -51,7 +51,7 @@
   "hunt": [
     {"en": "I think", "es": "creo", "say": "ai zink"},
     {"en": "not far", "es": "no queda lejos", "say": "nat far"},
-    {"en": "no worries", "es": "no te preocupes", "say": "nou UE-ris", "heard": true}
+    {"en": "no worries", "es": "no te preocupes", "say": "nou UER-is", "heard": true}
   ],
   "exercises": [
     {"type": "choose_phrase", "phrase": "p1"},
