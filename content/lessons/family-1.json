@@ -61,13 +61,6 @@
     "text_es": "«I'm» sirve para «soy» y también para «estoy». En inglés es una sola palabra.",
     "why_es": "I'm es la forma corta de I am, y sirve para «soy» y para «estoy». «Soy mamá» es «I'm a mom». Fíjate en la a: en inglés se dice «a mom», «a son», «a sister», aunque en español no pongamos nada antes."
   },
-  "sound": {
-    "id": "v",
-    "title_es": "La v de live, love y have",
-    "text_es": "La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b».",
-    "words": [{"en": "live", "say": "liv", "mark": "v", "mark_say": "v"}, {"en": "love", "say": "lav", "mark": "v", "mark_say": "v"}, {"en": "have", "say": "jav", "mark": "v", "mark_say": "v"}],
-    "why_es": "En inglés la v no suena como la b. Apoya los dientes de arriba en el labio de abajo y deja salir el aire con voz, como una f que vibra. Escucha y repite: live, love, have."
-  },
   "hunt": [
     {"en": "family", "es": "familia", "say": "FA-mi-li"},
     {"en": "mom", "es": "mamá", "say": "mam"},

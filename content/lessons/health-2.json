@@ -64,13 +64,6 @@
     "text_es": "En español basta «es». En inglés la frase necesita «It's» adelante.",
     "why_es": "En español decimos «Es un trabajo importante» y no hace falta nada antes. En inglés la frase no puede partir sin It's: «It's an important job». It's es la forma corta de It is y equivale a «es» o «está»."
   },
-  "sound": {
-    "id": "j",
-    "title_es": "La j de job no es la jota",
-    "text_es": "La j del inglés suena como una «y» dicha con fuerza. No es la jota del español.",
-    "words": [{"en": "job", "say": "yab", "mark": "j", "mark_say": "y"}],
-    "why_es": "La j en inglés no suena como la jota del español. Se parece a una «y» dicha con fuerza, como en «yo» cuando se dice con énfasis. Job se dice «yab», con la boca bien abierta en la vocal."
-  },
   "hunt": [
     {"en": "important", "es": "importante", "say": "im-POR-tant"},
     {"en": "job", "es": "trabajo, empleo", "say": "yab"},

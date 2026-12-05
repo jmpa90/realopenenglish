@@ -52,7 +52,7 @@
     {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am. Al hablar casi siempre se usa la corta."},
     {"en": "I work", "es": "trabajo", "say": "ai uerk"},
     {"en": "with", "es": "con", "say": "uiz"},
-    {"en": "patients", "es": "pacientes", "say": "PEI-shents", "note_es": "Se escribe casi igual que en español, pero suena muy distinto."},
+    {"en": "patients", "es": "pacientes", "say": "PEI-shents"},
     {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
     {"en": "I like", "es": "me gusta", "say": "ai laik"}
   ],
@@ -65,13 +65,6 @@
     "show": {"kind": "missing", "options": ["a", "an"]},
     "text_es": "En inglés tu ocupación lleva «a» adelante. Antes de un sonido de vocal es «an».",
     "why_es": "En español decimos «Soy enfermera», sin nada antes. En inglés, la profesión lleva «a» adelante: «I'm a nurse», «I'm a doctor». Sin esa «a» la frase suena incompleta."
-  },
-  "sound": {
-    "id": "sh",
-    "title_es": "El sonido de pedir silencio",
-    "text_es": "Es el sonido de pedir silencio: «shhh». No es la «ch» de «chao».",
-    "words": [{"en": "patients", "say": "PEI-shents", "mark": "ti", "mark_say": "sh"}, {"en": "shifts", "say": "shifts", "mark": "sh", "mark_say": "sh"}],
-    "why_es": "Patients no se lee como en español. La «ti» del medio suena como cuando pides silencio: «shhh». Por eso se dice «PEI-shents». Es el mismo sonido con que empieza shifts, que significa turnos."
   },
   "hunt": [
     {"en": "patient", "es": "paciente", "say": "PEI-shent"},

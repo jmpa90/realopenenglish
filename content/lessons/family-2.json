@@ -66,13 +66,6 @@
     "text_es": "En español basta «es». En inglés la frase necesita «It's» adelante.",
     "why_es": "En español decimos «Es divertido» y listo. En inglés la frase necesita It's adelante: «It's fun». It's es la forma corta de It is y siempre va, sea cual sea la palabra: «It's fun», «It's nice», «It's easy»."
   },
-  "sound": {
-    "id": "th-z",
-    "title_es": "La th de with",
-    "text_es": "Para esta th, la punta de la lengua va entre los dientes y sale aire.",
-    "words": [{"en": "with", "say": "uiz", "mark": "th", "mark_say": "z"}],
-    "why_es": "Para la th de with, pon la punta de la lengua entre los dientes y sopla suave, como una s dicha con la punta de la lengua afuera. With suena «uiz». No es una s ni una t."
-  },
   "hunt": [
     {"en": "eat", "es": "comer", "say": "iit"},
     {"en": "I like", "es": "me gusta", "say": "ai laik"},

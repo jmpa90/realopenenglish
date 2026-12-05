@@ -175,13 +175,6 @@
     "text_es": "No hace falta una frase larga. Con dos palabras la otra persona repite más lento.",
     "why_es": "Cuando no entiendes, no hace falta armar una frase larga ni pedir disculpas en español. Basta con «Sorry?», con tono de pregunta, y «Slowly, please». Es normal y la otra persona repite más lento."
   },
-  "sound": {
-    "id": "o-a",
-    "title_es": "Sorry suena con a",
-    "text_es": "Esta o se dice con la boca bien abierta. Suena casi como una «a».",
-    "words": [{"en": "Sorry", "say": "SA-ri", "mark": "o", "mark_say": "A"}],
-    "why_es": "La o de sorry no suena como la o del español. En el inglés de Estados Unidos esa o se abre y suena casi como una a: «SA-ri». Escucha y repite: sorry."
-  },
   "hunt": [
     {
       "en": "Sorry",

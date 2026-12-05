@@ -54,14 +54,7 @@
     "focus": ["I'm going to"],
     "show": {"kind": "match", "chunks": [{"es": "Voy a", "en": "I'm going to"}, {"es": "ver", "en": "watch"}, {"es": "la carrera", "en": "the race"}, {"es": "{spot}", "en": "{spot}"}]},
     "text_es": "«Voy a» es «I'm going to», pieza por pieza. Después va la acción.",
-    "why_es": "Para hablar de planes, en español decimos «Voy a ver». En inglés es «I'm going to watch»: primero I'm, después going to y al final la acción en su forma simple. No puede faltar el I'm: «I going to watch» queda incompleto. Todo junto suena «aim GOU-ing tu»."
-  },
-  "sound": {
-    "id": "ng",
-    "title_es": "Going termina en ng, sin g fuerte",
-    "text_es": "La g del final no se dice sola. El sonido sale por la nariz, como la n de «tengo».",
-    "words": [{"en": "going", "say": "GOU-ing", "mark": "ng", "mark_say": "ng"}],
-    "why_es": "En going la g del final no se dice aparte. No es «goin-g» ni «goin-ga». La lengua sube atrás, el aire sale por la nariz y ahí termina, como la n de «tengo» justo antes de la g: «GOU-ing»."
+    "why_es": "Para hablar de planes, en español decimos «Voy a ver». En inglés es «I'm going to watch»: primero I'm, después going to y al final la acción en su forma simple. No puede faltar el I'm: «I going to watch» queda incompleto."
   },
   "hunt": [
     {"en": "going to", "es": "voy a, va a, vamos a…", "say": "GOU-ing tu"},

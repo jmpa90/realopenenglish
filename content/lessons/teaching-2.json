@@ -69,13 +69,6 @@
     "text_es": "Para varias cosas se agrega «s» a la cosa. La palabra que dice cómo son no cambia.",
     "why_es": "Para hablar de varios se agrega una s: class pasa a classes, student a students. Pero la palabra que dice cómo son no cambia. En español decimos «alumnos simpáticos», con s; en inglés es «My students are nice», sin s en nice."
   },
-  "sound": {
-    "id": "s-start",
-    "title_es": "Students empieza con s, no con «es»",
-    "text_es": "La palabra parte directo con la «s», sin una «e» adelante.",
-    "words": [{"en": "students", "say": "STU-dents", "mark": "s", "mark_say": "S"}],
-    "why_es": "En español ninguna palabra empieza con s seguida de otra consonante, y por costumbre decimos «estudents». En inglés no hay e al comienzo: se parte directo con la s, «STU-dents». Alarga la s un momento y sigue."
-  },
   "hunt": [
     {"en": "class", "es": "clase", "say": "klas"},
     {"en": "students", "es": "alumnos, estudiantes", "say": "STU-dents"},

@@ -44,7 +44,7 @@
     {"id": "p5", "en": "{person} is very important to me.", "es": "{person} es muy importante para mí.", "say": "{person} is VE-ri im-POR-tant tu mi"}
   ],
   "words": [
-    {"en": "I talk to", "es": "hablo con", "say": "ai tok tu", "note_es": "La l de talk no se dice: suena «tok»."},
+    {"en": "I talk to", "es": "hablo con", "say": "ai tok tu"},
     {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
     {"en": "He's", "es": "él es, él está", "say": "jiis", "note_es": "Es la forma corta de He is."},
     {"en": "She's", "es": "ella es, ella está", "say": "shiis", "note_es": "Es la forma corta de She is."},
@@ -60,13 +60,6 @@
     "show": {"kind": "missing", "options": ["He's", "She's"]},
     "text_es": "En inglés siempre se dice quién. Es «He's» para él y «She's» para ella.",
     "why_es": "En español basta con decir «Es mi mamá» o «Es de aquí». En inglés siempre se dice quién: He's si es hombre, She's si es mujer. La terminación 's es la forma corta de is, la misma palabra para «es» y para «está». Una frase nunca empieza solo con is."
-  },
-  "sound": {
-    "id": "sh",
-    "title_es": "La sh de She's: como pedir silencio",
-    "text_es": "Es el sonido de pedir silencio: «shhh». No es la «ch» de «chao».",
-    "words": [{"en": "She's", "say": "shiis", "mark": "Sh", "mark_say": "sh"}],
-    "why_es": "El sonido sh no existe en español, pero lo haces cuando pides silencio: «shhh». She's empieza así: «shiis». No es «chis» ni «sis»: el aire sale suave y seguido, sin golpe."
   },
   "hunt": [
     {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},

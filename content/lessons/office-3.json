@@ -37,7 +37,7 @@
     {"en": "in English", "es": "en inglés", "say": "in IN-glish"},
     {"en": "I can", "es": "puedo", "say": "ai kan", "note_es": "Después va la acción directa, sin «to»: I can help."},
     {"en": "help you", "es": "ayudarte", "say": "jelp iu", "note_es": "Help es «ayudar». You es «tú» y también «te»."},
-    {"en": "I can't", "es": "no puedo", "say": "ai kant", "note_es": "Forma corta de I cannot. La t del final es lo que la distingue de can."},
+    {"en": "I can't", "es": "no puedo", "say": "ai kant", "note_es": "Forma corta de I cannot."},
     {"en": "Where do you", "es": "¿dónde…? (pregunta para ti)", "say": "uer du iu", "note_es": "Where es «dónde». Do you avisa que es una pregunta para ti."}
   ],
   "tip": {
@@ -49,13 +49,6 @@
     "show": {"kind": "missing", "options": ["do", "nada"]},
     "text_es": "En español la pregunta se nota en la voz. En inglés lleva «do» antes de «you».",
     "why_es": "En español la pregunta y la respuesta usan casi las mismas palabras: «Trabajas en un banco» y «¿Dónde trabajas?». En inglés, para preguntarle algo a otra persona se agrega «do» antes de «you»: «Where do you work». Con can es distinto: solo cambia el orden, y «I can help you» pasa a «Can I help you»."
-  },
-  "sound": {
-    "id": "w",
-    "title_es": "La w de want, where y work",
-    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
-    "words": [{"en": "want", "say": "uant", "mark": "w", "mark_say": "u"}, {"en": "where", "say": "uer", "mark": "wh", "mark_say": "u"}, {"en": "work", "say": "uerk", "mark": "w", "mark_say": "u"}],
-    "why_es": "La w suena como una u rápida, pegada a la vocal que sigue. Want se dice «uant», where se dice «uer» y work se dice «uerk». No es una v ni una «gu»."
   },
   "hunt": [
     {"en": "help", "es": "ayuda, ayudar", "say": "jelp"},

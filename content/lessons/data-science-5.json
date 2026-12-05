@@ -59,13 +59,6 @@
     "text_es": "En inglés siempre se dice quién. Es «He's» para él y «She's» para ella.",
     "why_es": "En español basta con decir «Es mi colega». En inglés siempre se dice quién: «He's» si es hombre, «She's» si es mujer. La terminación 's es la forma corta de is, la misma palabra para «es» y para «está». Para varias personas se usa «They're»."
   },
-  "sound": {
-    "id": "h",
-    "title_es": "La h de He's sí suena",
-    "text_es": "En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave.",
-    "words": [{"en": "He's", "say": "jiis", "mark": "H", "mark_say": "j"}, {"en": "Her", "say": "jer", "mark": "H", "mark_say": "j"}],
-    "why_es": "En inglés la h se pronuncia: es un soplo de aire, como una j muy suave, sin raspar. He's suena «jiis» y Her suena «jer». Si no la dices, He's se confunde con is."
-  },
   "hunt": [
     {"en": "boss", "es": "jefe, jefa", "say": "bos"},
     {"en": "good", "es": "bueno, buena", "say": "gud"},

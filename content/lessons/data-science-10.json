@@ -39,7 +39,7 @@
     {"en": "finish", "es": "terminar", "say": "FI-nish"},
     {"en": "Did you", "es": "¿tú…? (en pasado)", "say": "did iu", "note_es": "Con estas dos palabras empieza una pregunta en pasado."},
     {"en": "the report", "es": "el informe", "say": "de ri-PORT"},
-    {"en": "used", "es": "usé", "say": "iusd", "note_es": "Es el pasado de use. Se dice de un golpe: «iusd»."}
+    {"en": "used", "es": "usé", "say": "iusd", "note_es": "Es el pasado de use."}
   ],
   "tip": {
     "id": "did-question",
@@ -50,13 +50,6 @@
     "show": {"kind": "missing", "options": ["Did", "Do"]},
     "text_es": "Para preguntar por lo que ya pasó, la pregunta empieza con «Did».",
     "why_es": "La pregunta en pasado empieza con «Did you» y la acción vuelve a su forma normal: se dice «What did you use», no «What did you used». El pasado ya lo marca did. En la respuesta sí va la forma en pasado: «I used…». Con «I didn't» pasa lo mismo: «I didn't finish»."
-  },
-  "sound": {
-    "id": "silent-e",
-    "title_es": "La e final de time y use no suena",
-    "text_es": "La e del final se escribe pero no se dice. La palabra termina en la consonante.",
-    "words": [{"en": "time", "say": "taim", "mark": "tim<e>"}, {"en": "use", "say": "ius", "mark": "us<e>"}],
-    "why_es": "En muchas palabras la e del final se escribe pero no se dice. Time no es «ti-me»: es «taim», y use se dice «ius». Esa e muda avisa que la vocal de antes cambia: la i de time suena «ai»."
   },
   "hunt": [
     {"en": "time", "es": "tiempo", "say": "taim"},

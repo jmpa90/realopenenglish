@@ -61,13 +61,6 @@
     "text_es": "Para contar lo que ya pasó, «is» y «am» cambian a «was».",
     "why_es": "Para hablar de algo que ya pasó, is cambia a was: «It's great» pasa a «It was great». Para hablar de ti también es was: «I was at home». En español hay varias formas (fue, estuvo, era, estaba); en inglés basta con was."
   },
-  "sound": {
-    "id": "w",
-    "title_es": "Was suena «uas»",
-    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
-    "words": [{"en": "was", "say": "uas", "mark": "w", "mark_say": "u"}, {"en": "work", "say": "uerk", "mark": "w", "mark_say": "u"}],
-    "why_es": "La w en inglés suena como una u rápida, pegada a la vocal que sigue. Was se dice «uas», de un solo golpe, y work se dice «uerk». No es una v ni una «gu»."
-  },
   "hunt": [
     {"en": "start", "es": "largada, partida", "say": "start"},
     {"en": "last race", "es": "última carrera", "say": "last reis"},

@@ -67,13 +67,6 @@
     "text_es": "En inglés la frase parte por la persona: «I like». El «me» del español no se usa.",
     "why_es": "En español decimos «Me gusta cocinar»: lo que gusta va al final y la persona no aparece como «yo». En inglés se parte por la persona: «I like cooking», «I like my job». No lleva «me»: nunca se dice «Me like»."
   },
-  "sound": {
-    "id": "long-i",
-    "title_es": "Feet lleva una i larga",
-    "text_es": "La i larga se estira, con la boca como en una sonrisa. La i corta es rápida.",
-    "words": [{"en": "feet", "say": "fiit", "mark": "ee", "mark_say": "ii"}, {"en": "meeting", "say": "MII-ting", "mark": "ee", "mark_say": "II"}],
-    "why_es": "El inglés tiene una i larga y una i corta. La de feet es larga: estira la boca como al sonreír y alarga el sonido, «fiit». Si la dices corta, suena a otra palabra. Lo mismo pasa en meeting, «MII-ting»."
-  },
   "hunt": [
     {"en": "restaurant", "es": "restaurante", "say": "RES-ta-rant"},
     {"en": "hotel", "es": "hotel", "say": "jou-TEL"},

@@ -55,13 +55,6 @@
     "text_es": "Para preguntar por lo que ya pasó, la pregunta empieza con «Did».",
     "why_es": "Para preguntar por algo que ya pasó, la pregunta empieza con Did you. Did ya marca el pasado, así que la acción vuelve a su forma simple: se dice «I watched the race», pero se pregunta «Did you watch the race». Con didn't pasa lo mismo: «I didn't watch», nunca «I didn't watched»."
   },
-  "sound": {
-    "id": "long-i",
-    "title_es": "See es larga, did es corta",
-    "text_es": "La i larga se estira, con la boca como en una sonrisa. La i corta es rápida.",
-    "words": [{"en": "see", "say": "sii", "mark": "ee", "mark_say": "ii"}, {"en": "did", "say": "did", "mark": "i", "mark_say": "i"}, {"en": "it", "say": "it", "mark": "i", "mark_say": "i"}],
-    "why_es": "El inglés tiene dos íes. La de see es larga y tensa, con la boca estirada como en una sonrisa: «sii». La de did y la de it son cortas y relajadas, casi entre una i y una e. Si alargas la de it, se entiende eat, que es «comer»."
-  },
   "hunt": [
     {"en": "did you see", "es": "¿viste…?", "say": "did iu sii"},
     {"en": "didn't", "es": "no (en pasado)", "say": "DI-dent"},

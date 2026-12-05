@@ -62,13 +62,6 @@
     "text_es": "«Always», «sometimes» y «never» van entre «I» y la acción.",
     "why_es": "En español podemos decir «Nunca me pierdo» o «No me pierdo nunca». En inglés never, always y sometimes van justo antes de la acción: «I never miss», «I always go». Y con never no se agrega otro «no»: se dice «I never miss», no «I don't never miss»."
   },
-  "sound": {
-    "id": "s-start",
-    "title_es": "Stadium empieza con s, sin e",
-    "text_es": "La palabra parte directo con la «s», sin una «e» adelante.",
-    "words": [{"en": "stadium", "say": "STEI-di-am", "mark": "s", "mark_say": "S"}],
-    "why_es": "En español ninguna palabra empieza con s seguida de otra consonante, y por eso se nos escapa una e: «estadio». En inglés stadium parte directo con la s: «STEI-di-am». Alarga la s un momento, «sss», y sigue con el resto, sin poner una e antes."
-  },
   "hunt": [
     {"en": "stadium", "es": "estadio", "say": "STEI-di-am"},
     {"en": "never miss", "es": "nunca perderse", "say": "NE-ver mis"},

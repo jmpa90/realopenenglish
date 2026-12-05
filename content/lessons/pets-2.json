@@ -36,7 +36,7 @@
     {"en": "I don't", "es": "yo no", "say": "ai dount", "note_es": "Va antes de la acción: I don't travel."},
     {"en": "It's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de It is."},
     {"en": "always", "es": "siempre", "say": "OL-ueis"},
-    {"en": "talk to", "es": "hablarle a", "say": "tok tu", "note_es": "La l de talk no se dice."},
+    {"en": "talk to", "es": "hablarle a", "say": "tok tu"},
     {"en": "never", "es": "nunca", "say": "NE-ver"},
     {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"}
   ],
@@ -49,13 +49,6 @@
     "show": {"kind": "missing", "options": ["don't", "no"]},
     "text_es": "En español basta «no». En inglés va «don't» antes de la acción.",
     "why_es": "En español basta con poner «no» adelante: «No viajo mucho». En inglés se pone don't entre I y la acción: «I feed» pasa a «I don't feed», «I travel» pasa a «I don't travel». La acción no cambia."
-  },
-  "sound": {
-    "id": "long-i",
-    "title_es": "La i larga de feed",
-    "text_es": "La i larga se estira, con la boca como en una sonrisa. La i corta es rápida.",
-    "words": [{"en": "feed", "say": "fiid", "mark": "ee", "mark_say": "ii"}, {"en": "It's", "say": "its", "mark": "I", "mark_say": "i"}],
-    "why_es": "Feed tiene una i larga: estira los labios como en una sonrisa y sostén el sonido, «fiid». It's tiene una i corta y rápida, «its». En inglés esa diferencia distingue palabras."
   },
   "hunt": [
     {"en": "feed", "es": "dar de comer", "say": "fiid"},
@@ -94,7 +87,7 @@
         {"id": "p5", "en": "I'm always happy with animals.", "es": "Siempre estoy feliz con los animales.", "say": "aim OL-ueis JA-pi uiz A-ni-mals"}
       ],
       "words": [
-        {"en": "talk about", "es": "hablar de", "say": "tok a-BAUT", "note_es": "La l de talk no se dice: suena «tok»."},
+        {"en": "talk about", "es": "hablar de", "say": "tok a-BAUT"},
         {"en": "I don't", "es": "yo no", "say": "ai dount"},
         {"en": "It's", "es": "es, está", "say": "its"},
         {"en": "never forget", "es": "nunca olvidar", "say": "NE-ver for-GUET"},
@@ -111,13 +104,6 @@
         "show": {"kind": "missing", "options": ["don't", "no"]},
         "text_es": "En español basta «no». En inglés va «don't» antes de la acción.",
         "why_es": "En español basta con poner «no» adelante: «No tengo mascota». En inglés se pone don't entre I y la acción: «I have» pasa a «I don't have», «I talk» pasa a «I don't talk». La acción no cambia."
-      },
-      "sound": {
-        "id": "long-i",
-        "title_es": "La i larga de easy",
-        "text_es": "La i larga se estira, con la boca como en una sonrisa. La i corta es rápida.",
-        "words": [{"en": "easy", "say": "II-si", "mark": "ea", "mark_say": "II"}, {"en": "It's", "say": "its", "mark": "I", "mark_say": "i"}],
-        "why_es": "Easy empieza con una i larga: estira los labios como en una sonrisa y sostén el sonido, «II-si». It's tiene una i corta y rápida, «its». En inglés esa diferencia distingue palabras."
       },
       "hunt": [
         {"en": "always", "es": "siempre", "say": "OL-ueis"},

@@ -38,7 +38,7 @@
     {"en": "learn", "es": "aprender", "say": "lern"},
     {"en": "I can", "es": "puedo", "say": "ai kan", "note_es": "Después va la acción directa, sin «to»: I can explain."},
     {"en": "explain", "es": "explicar", "say": "ik-SPLEIN"},
-    {"en": "I can't always", "es": "no siempre puedo", "say": "ai kant OL-ueis", "note_es": "I can't es «no puedo»: la t final la distingue de can. Always es «siempre»."},
+    {"en": "I can't always", "es": "no siempre puedo", "say": "ai kant OL-ueis", "note_es": "I can't es «no puedo». Always es «siempre»."},
     {"en": "What do you", "es": "¿qué…? (pregunta para ti)", "say": "uat du iu", "note_es": "What es «qué». Do you avisa que es una pregunta para ti."},
     {"en": "tools", "es": "herramientas", "say": "tuls"}
   ],
@@ -51,13 +51,6 @@
     "show": {"kind": "missing", "options": ["can", "can to"]},
     "text_es": "Después de «can» la acción va directo. Después de «want» sí va «to».",
     "why_es": "Después de «I want» va «to» y luego la acción: «I want to learn». Después de «I can» y «I can't» la acción va directa, sin «to»: «I can explain». En español es igual en los dos casos («quiero aprender», «puedo explicar»); en inglés solo want lleva «to»."
-  },
-  "sound": {
-    "id": "final",
-    "title_es": "Las consonantes del final se dicen",
-    "text_es": "En inglés las letras del final se dicen, cortitas y claras.",
-    "words": [{"en": "want", "say": "uant", "mark": "wan<t>", "mark_say": "uan<t>"}, {"en": "can't", "say": "kant", "mark": "can'<t>", "mark_say": "kan<t>"}],
-    "why_es": "En inglés las consonantes del final se pronuncian, aunque sea suave. Want termina en t: «uant». La diferencia entre can y can't es justamente esa t del final: «kan» y «kant». Si no la dices, se entiende lo contrario."
   },
   "hunt": [
     {"en": "learn", "es": "aprender", "say": "lern"},

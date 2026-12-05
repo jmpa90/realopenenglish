@@ -60,13 +60,6 @@
     "text_es": "En español basta «no». En inglés va «don't» antes de la acción.",
     "why_es": "En español basta con poner «no»: «No veo las entrevistas». En inglés no se dice «I no watch». Antes de la acción va don't: «I don't watch the interviews». El resto de la frase queda igual que cuando dices que sí: «I watch», «I don't watch»."
   },
-  "sound": {
-    "id": "r",
-    "title_es": "La r de race no vibra",
-    "text_es": "La r del inglés no vibra. La lengua se va hacia atrás y no toca nada.",
-    "words": [{"en": "race", "say": "reis", "mark": "r", "mark_say": "r"}],
-    "why_es": "La r del inglés es suave. La lengua se va un poco hacia atrás, sin tocar nada y sin vibrar, y los labios se redondean. Race no parte con la r fuerte de «rápido»: escucha el audio lento y repite, «reis»."
-  },
   "hunt": [
     {"en": "qualifying", "es": "la clasificación", "say": "KUA-li-fai-ing"},
     {"en": "free practice", "es": "las prácticas libres", "say": "fri PRAK-tis"},

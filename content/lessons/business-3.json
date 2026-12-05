@@ -52,13 +52,6 @@
     "text_es": "En español las dos acciones van pegadas. En inglés, entre «want» y la acción va «to».",
     "why_es": "Si quieres una cosa, se dice I want y la cosa: «I want more customers». Si quieres hacer algo, se agrega to antes de la acción: «I want to sell more». Ese «to» no se traduce, pero no puede faltar."
   },
-  "sound": {
-    "id": "w",
-    "title_es": "Want y what empiezan con una u rápida",
-    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
-    "words": [{"en": "want", "say": "uant", "mark": "w", "mark_say": "u"}, {"en": "what", "say": "uat", "mark": "wh", "mark_say": "u"}],
-    "why_es": "La w en inglés suena como una u corta, pegada a la vocal que sigue. Want se dice «uant» y what se dice «uat». No es una v ni una «gu»."
-  },
   "hunt": [
     {"en": "need", "es": "necesitar", "say": "niid"},
     {"en": "today", "es": "hoy", "say": "tu-DEI"},

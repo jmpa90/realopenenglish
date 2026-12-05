@@ -57,13 +57,6 @@
     "text_es": "En inglés la frase parte por la persona: «I like». El «me» del español no se usa.",
     "why_es": "En español decimos «Me gusta viajar»: no hay un «yo». En inglés la persona va primero, con I, y el «me» no existe: «I like to travel». Cuando lo que te gusta es una acción, antes de la acción va to. Con love es igual: «I love…» es «Me encanta…»."
   },
-  "sound": {
-    "id": "v",
-    "title_es": "La v de travel se dice con los dientes",
-    "text_es": "La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b».",
-    "words": [{"en": "travel", "say": "TRA-vel", "mark": "v", "mark_say": "v"}, {"en": "favorite", "say": "FEI-vrit", "mark": "v", "mark_say": "v"}, {"en": "love", "say": "lav", "mark": "v", "mark_say": "v"}],
-    "why_es": "En español la v y la b suenan igual. En inglés no: para la v, los dientes de arriba tocan el labio de abajo y sale un zumbido suave. Travel no es «trabel» y love no es «lab». Pruébalo lento: travel, favorite, love."
-  },
   "hunt": [
     {"en": "travel", "es": "viajar", "say": "TRA-vel"},
     {"en": "place", "es": "lugar", "say": "pleis"},

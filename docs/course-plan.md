@@ -307,7 +307,7 @@ Slots: `team` and `who`, copied from `soccer-1` (`who` with the new option "with
 New words: *Yes, I do* (sí; note_es: "se responde con el mismo do de la pregunta"), *I love* (me encanta), *a … fan*
 (hincha de…), *Do you like…?* (¿te gusta…?), *What team* (qué equipo).
 Tip: "En español la pregunta se nota en la voz. En inglés empieza con *Do*: *Do you like soccer?* Para responder
-que sí, se repite el *do*: *Yes, I do.*" Sound: the *v* of *love*, the lower lip on the upper teeth.
+que sí, se repite el *do*: *Yes, I do.*"
 Pregunta tú (E6): the page says *I like soccer.*; he asks p3; the page answers *Yes, I do. Me too.*
 Hunt: *fan* · *Do you like…?* · heard only: *What a goal* ("¡qué golazo!").
 
@@ -491,3 +491,307 @@ Where it differs from the worked week (section 7), and why:
    they teach again where first used words a `daily-life` learner already met in 1 to 3 (*like, it's, a lot, I want
    to, is*).
 3. The tutor may now say English that is not on the phrase list: only the reply written next to each question.
+
+## 10. Pronunciation by level (decision 11), and the notes held for weeks 5 to 12 (5 Dec 2026)
+
+The owner watched a beginner strain to pronounce class 1 perfectly. That is not what a beginner needs, so the focus
+changes by level:
+
+| Weeks | Units | Pronunciation |
+|---|---|---|
+| 1–4 | 1–4 | **Not a goal.** The goal is understanding and daring to say it: «Lo importante es que lo entiendas y te atrevas a decirlo». No sound notice, no note on how a word is said, nothing that asks the learner to say it right. The respelling under a phrase stays as a quiet aid |
+| 5–8 | 5–8 | **Light intelligibility,** only for sounds that change the meaning (*can / can't*, *live / leave*, *vet / bet*): at most one short notice in a class, heard before said |
+| 9–12 | 9–12 | **Deliberate work** on the learner's own phrases: the sounds below, a few at a time, on sentences they already say |
+
+So the lessons of units 1 to 3 lost their «Fíjate en este sonido» step (119 notices, three of them in the `loved` variants of `pets`)
+and 22 notes or lines on how a word is said; three lines that called a slip an error now say that the learner is understood
+anyway. A class is one step shorter: 21.3 steps on average instead of 22.3 (the five-phrase path of a first run:
+intro, recalls, questions, phrases, tip, exercises, talk). Nothing was put in the gap; the tip, about meaning, is now
+the only «Fíjate». The lessons as they were are at commit `5da4cb2` (`git show 5da4cb2:content/lessons/<id>.json`),
+with each notice's longer `why_es`.
+
+### 10.1 The sound notices, by sound
+
+Held for weeks 5 to 12, not deleted: reuse the good ones, in the shape of spec 4.2 (`sound`). "Changes meaning" is the
+authors' first guess at what belongs to weeks 5 to 8; the rest wait for weeks 9 to 12. Words are written *word* «respelling»
+(letters marked). The wording to reuse is the short text; one longer explanation is kept per sound.
+
+**`long-i`: long *ee* against short *i* (*easy / it's*).** Changes meaning: yes (*eat / it*, *leave / live*, *these / this*). 8 notices.
+
+Longer explanation (`formula1-10`): "El inglés tiene dos íes. La de see es larga y tensa, con la boca estirada como en una sonrisa: «sii». La de did y la de it son cortas y relajadas, casi entre una i y una e. Si alargas la de it, se entiende eat, que es «comer»."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `daily-life-3` | *please* «pliis» (ea), *repeat* «ri-PIIT» (ea) | La i larga de please y repeat | La i larga se estira, con la boca como en una sonrisa. La i corta es rápida. |
+| `formula1-10` | *see* «sii» (ee), *did* «did» (i), *it* «it» (i) | See es larga, did es corta | La i larga se estira, con la boca como en una sonrisa. La i corta es rápida. |
+| `hospitality-1` | *feet* «fiit» (ee), *meeting* «MII-ting» (ee) | Feet lleva una i larga | La i larga se estira, con la boca como en una sonrisa. La i corta es rápida. |
+| `office-2` | *meetings* «MII-tings» (ee), *emails* «II-meils» (e) | La i larga de meetings y emails | La i larga se estira, con la boca como en una sonrisa. La i corta es rápida. |
+| `pets-2` | *feed* «fiid» (ee), *It's* «its» (I) | La i larga de feed | La i larga se estira, con la boca como en una sonrisa. La i corta es rápida. |
+| `pets-2` (loved) | *easy* «II-si» (ea), *It's* «its» (I) | La i larga de easy | La i larga se estira, con la boca como en una sonrisa. La i corta es rápida. |
+| `reading-1` | *read* «riid» (ea), *is* «is» (i) | La i larga de read | La i larga se estira, con la boca como en una sonrisa. La i corta es rápida. |
+| `teaching-1` | *teach* «tiich» (ea), *in* «in» (i) | Teach lleva una i larga | La i larga se estira, con la boca como en una sonrisa. La i corta es rápida. |
+
+**`v`: *v* is not *b* (*love, have, very*).** Changes meaning: yes (*vet / bet*, *very / berry*). 11 notices.
+
+Longer explanation (`cars-2`): "En español la v y la b suenan igual. En inglés la v se dice con los dientes de arriba tocando el labio de abajo, dejando salir el aire, como una f con voz. Love termina con ese sonido: «lav». No cierres los dos labios como en una b."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `cars-2` | *love* «lav» (v), *expensive* «ik-SPEN-siv» (v) | La v de love | La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b». |
+| `cooking-13` | *love* «lav» (v) | La v de love | La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b». |
+| `daily-life-4` | *very* «VE-ri» (v) | La v se dice con los dientes | La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b». |
+| `data-science-4` | *very* «VE-ri» (v) | La v se dice con los dientes | La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b». |
+| `family-1` | *live* «liv» (v), *love* «lav» (v), *have* «jav» (v) | La v de live, love y have | La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b». |
+| `formula1-4` | *very* «VE-ri» (v) | La v se dice con los dientes | La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b». |
+| `music-1` | *favorite* «FEI-vrit» (v), *love* «lav» (v) | La v no es una b | La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b». |
+| `pets-1` | *love* «lav» (v), *have* «jav» (v) | La v de love y have | La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b». |
+| `pets-1` (loved) | *love* «lav» (v), *favorite* «FEI-vrit» (v) | La v de love y favorite | La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b». |
+| `soccer-13` | *love* «lav» (v) | La v de love | La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b». |
+| `travel-1` | *travel* «TRA-vel» (v), *favorite* «FEI-vrit» (v), *love* «lav» (v) | La v de travel se dice con los dientes | La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b». |
+
+**`sh`: *sh* is not *ch* (*she, shop, fish*).** Changes meaning: yes (*shop / chop*, *wash / watch*). 7 notices.
+
+Longer explanation (`cooking-2`): "En delicious, las letras «ci» suenan como sh, el sonido que haces al pedir silencio: «di-LI-shas». Es el mismo sonido con que termina fish. No es una «ch»: el aire sale suave y seguido, sin golpe."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `cooking-2` | *delicious* «di-LI-shas» (ci), *fish* «fish» (sh) | La sh de delicious | Es el sonido de pedir silencio: «shhh». No es la «ch» de «chao». |
+| `daily-life-5` | *She's* «shiis» (Sh) | La sh de She's: como pedir silencio | Es el sonido de pedir silencio: «shhh». No es la «ch» de «chao». |
+| `health-1` | *patients* «PEI-shents» (ti), *shifts* «shifts» (sh) | El sonido de pedir silencio | Es el sonido de pedir silencio: «shhh». No es la «ch» de «chao». |
+| `hospitality-3` | *English* «IN-glish» (sh) | El sonido de pedir silencio | Es el sonido de pedir silencio: «shhh». No es la «ch» de «chao». |
+| `movies-series-3` | *English* «IN-glish» (sh) | La sh de English | Es el sonido de pedir silencio: «shhh». No es la «ch» de «chao». |
+| `my-interest-3` | *show* «shou» (sh) | La sh de show | Es el sonido de pedir silencio: «shhh». No es la «ch» de «chao». |
+| `pets-5` | *She's* «shiis» (Sh) | La sh de She's | Es el sonido de pedir silencio: «shhh». No es la «ch» de «chao». |
+
+**`final`: the last consonant is said (*work, want, can't*).** Changes meaning: yes (*can / can't*, *play / played*, *car / card*). 13 notices.
+
+Longer explanation (`daily-life-2`): "En español casi ninguna palabra termina en t, p o d, y por eso tendemos a no decirlas. En inglés se dicen, cortitas: don't termina en t («dount»), up termina en p («ap») y understand termina en d. Sin su t final, don't deja de entenderse."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `cars-3` | *can't* «kant» (t), *want* «uant» (t) | La t de can't marca la diferencia | En inglés las letras del final se dicen, cortitas y claras. |
+| `crafts-3` | *can't* «kant» (t), *want* «uant» (t) | La t del final se dice | En inglés las letras del final se dicen, cortitas y claras. |
+| `daily-life-2` | *don't* «dount» (t), *up* «ap» (p), *understand* «an-der-STAND» (d) | Las letras del final también se dicen | En inglés las letras del final se dicen, cortitas y claras. |
+| `data-science-3` | *want* «uant» (t), *can't* «kant» (t) | Las consonantes del final se dicen | En inglés las letras del final se dicen, cortitas y claras. |
+| `formula1-3` | *want* «uant» (t), *can't* «kant» (t) | La t del final sí se dice | En inglés las letras del final se dicen, cortitas y claras. |
+| `my-interest-2` | *don't* «dount» (t), *but* «bat» (t), *it's* «its» (t's) | La consonante del final se dice | En inglés las letras del final se dicen, cortitas y claras. |
+| `pets-10` | *did* «did» (d), *fed* «fed» (d), *didn't* «DI-dent» (t) | La d y la t del final se dicen | En inglés las letras del final se dicen, cortitas y claras. |
+| `reading-3` | *want* «uant» (t), *fast* «fast» (t), *can't* «kant» (t) | La t del final se dice | En inglés las letras del final se dicen, cortitas y claras. |
+| `sales-3` | *help* «jelp» (p), *need* «niid» (d), *want* «uant» (t) | Las consonantes del final se dicen | En inglés las letras del final se dicen, cortitas y claras. |
+| `soccer-3` | *can't* «kant» (t), *want* «uant» (t) | La t de can't marca la diferencia | En inglés las letras del final se dicen, cortitas y claras. |
+| `teaching-3` | *want* «uant» (t), *understand* «an-der-STAND» (d) | Las consonantes del final se dicen | En inglés las letras del final se dicen, cortitas y claras. |
+| `trades-3` | *fix* «fiks» (x), *start* «start» (t), *want* «uant» (t) | El final de fix y de start se dice | En inglés las letras del final se dicen, cortitas y claras. |
+| `video-games-2` | *don't* «dount» (t), *but* «bat» (t), *it's* «its» (t's) | La consonante del final se dice | En inglés las letras del final se dicen, cortitas y claras. |
+
+**`ed`: the past ending *-ed* said as «t» or «d» (*watched, played*).** Changes meaning: yes (it is how the past is heard: *watch / watched*). 4 notices.
+
+Longer explanation (`daily-life-9`): "Talked se escribe con -ed, pero esa e no se dice: es «tokt», de una sola sílaba. Lo mismo pasa con watched («uacht») y cooked («kukt»). No digas «tok-ed»: solo agrega una t cortita al final."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `daily-life-9` | *talked* «tokt» (ed), *watched* «uacht» (ed), *cooked* «kukt» (ed) | La -ed del pasado casi no suena | La e de -ed no se dice. Solo se agrega una «t» o una «d» corta al final. |
+| `data-science-9` | *cleaned* «kliind» (ed), *fixed* «fikst» (ed) | La -ed del pasado no agrega una sílaba | La e de -ed no se dice. Solo se agrega una «t» o una «d» corta al final. |
+| `formula1-9` | *watched* «uacht» (ed), *talked* «tokt» (ed) | Watched se dice de un solo golpe | La e de -ed no se dice. Solo se agrega una «t» o una «d» corta al final. |
+| `pets-9` | *played* «pleid» (ed), *cleaned* «kliind» (ed) | La e de -ed no se dice | La e de -ed no se dice. Solo se agrega una «t» o una «d» corta al final. |
+
+**`h`: the breathed *h* (*have*, not «av»).** Changes meaning: sometimes (*his / is*, *hi / I*). 11 notices.
+
+Longer explanation (`daily-life-1`): "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave, sin raspar. Hello no es «elou»: es «je-LOU». Pon la mano frente a la boca al decirlo: tienes que sentir el aire."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `business-1` | *have* «jav» (h) | La h de have sí suena | En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave. |
+| `daily-life-1` | *Hello* «je-LOU» (H) | La h de Hello sí suena | En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave. |
+| `data-science-5` | *He's* «jiis» (H), *Her* «jer» (H) | La h de He's sí suena | En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave. |
+| `fitness-2` | *hard* «jard» (h), *home* «joum» (h) | La h sí suena | En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave. |
+| `formula1-5` | *He's* «jiis» (H), *Her* «jer» (H) | La h de He's sí suena | En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave. |
+| `health-3` | *Hello* «je-LOU» (H), *help* «jelp» (h) | La h de hello sí suena | En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave. |
+| `music-2` | *happy* «JA-pi» (h), *home* «joum» (h) | La h sí suena | En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave. |
+| `office-1` | *Hi* «jai» (H) | La h de Hi sí suena | En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave. |
+| `pets-3` | *have* «jav» (h), *home* «joum» (h) | La h sí suena: have, home | En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave. |
+| `sales-2` | *help* «jelp» (h) | La h de help sí suena | En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave. |
+| `trades-1` | *hands* «jands» (h) | La h de hands sí suena | En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave. |
+
+**`th-z`: the *th* of *think, three, Thursday*.** Changes meaning: sometimes (*three / tree*, *think / sink*). 5 notices.
+
+Longer explanation (`hospitality-2`): "Para decir thank, pon la punta de la lengua entre los dientes y sopla, como una s dicha con la punta de la lengua afuera. No es una t: se dice «zank iu», no «tank iu». Si al principio te cuesta, una s suave también se entiende."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `crafts-1` | *things* «zings» (th), *with* «uiz» (th) | La th de things y with | Para esta th, la punta de la lengua va entre los dientes y sale aire. |
+| `family-2` | *with* «uiz» (th) | La th de with | Para esta th, la punta de la lengua va entre los dientes y sale aire. |
+| `hospitality-2` | *thank* «zank» (th) | La th de thank you | Para esta th, la punta de la lengua va entre los dientes y sale aire. |
+| `programming-1` | *with* «uiz» (th) | La th de with | Para esta th, la punta de la lengua va entre los dientes y sale aire. |
+| `reading-2` | *with* «uiz» (th) | La th de with | Para esta th, la punta de la lengua va entre los dientes y sale aire. |
+
+**`j`: the *j* of *job, just* is not *y*.** Changes meaning: sometimes (*jet / yet*). 1 notice.
+
+Longer explanation (`health-2`): "La j en inglés no suena como la jota del español. Se parece a una «y» dicha con fuerza, como en «yo» cuando se dice con énfasis. Job se dice «yab», con la boca bien abierta en la vocal."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `health-2` | *job* «yab» (j) | La j de job no es la jota | La j del inglés suena como una «y» dicha con fuerza. No es la jota del español. |
+
+**`th-d`: the soft *th* of *the, this, with*.** Changes meaning: no. 9 notices.
+
+Longer explanation (`driving-2`): "El sonido con que empieza the se parece mucho a la d suave de «nada» o «lado»: la punta de la lengua toca apenas los dientes de arriba. Por eso the suena «de», no «te» ni «ze». Prueba: the traffic, the road."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `cooking-15` | *them* «dem» (th), *the* «de» (th) | La th de them y the | Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes. |
+| `daily-life-7` | *There's* «ders» (Th), *the* «de» (th) | La th de There's y de the | Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes. |
+| `data-science-7` | *there* «der» (th), *the* «de» (th) | La th de there y the | Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes. |
+| `driving-2` | *the* «de» (th) | The suena casi como «de» | Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes. |
+| `family-14` | *them* «dem» (th), *They're* «der» (Th) | La th de them y They're | Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes. |
+| `formula1-7` | *There's* «ders» (Th), *the* «de» (th), *this* «dis» (th) | La th de There's, the y this | Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes. |
+| `movies-series-2` | *the* «de» (th) | La th de the | Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes. |
+| `pets-7` | *There* «der» (Th), *the* «de» (th) | La th de There | Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes. |
+| `soccer-15` | *them* «dem» (th), *the* «de» (th) | La th de them y the | Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes. |
+
+**`w`: *w* is «u», never «gu» (*watch, we, with*).** Changes meaning: no. 16 notices.
+
+Longer explanation (`cooking-3`): "La w en inglés suena como una u corta, pegada a la vocal que sigue: want es «uant» y What's es «uats». No es una v ni una «gu»: los labios parten redondos, como para decir «u», y se abren de inmediato."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `business-3` | *want* «uant» (w), *what* «uat» (wh) | Want y what empiezan con una u rápida | La w suena como una «u» corta, pegada a la vocal que sigue. |
+| `cooking-3` | *want* «uant» (w), *What's* «uats» (Wh) | Want y What's empiezan con una u rápida | La w suena como una «u» corta, pegada a la vocal que sigue. |
+| `daily-life-8` | *was* «uas» (w), *weekend* «UIIK-end» (w) | Was suena «uas» | La w suena como una «u» corta, pegada a la vocal que sigue. |
+| `data-science-8` | *was* «uas» (w), *week* «uiik» (w) | Was y week empiezan con una u rápida | La w suena como una «u» corta, pegada a la vocal que sigue. |
+| `driving-3` | *want* «uant» (w), *way* «uei» (w), *where* «uer» (wh) | Want, way y where empiezan con una u rápida | La w suena como una «u» corta, pegada a la vocal que sigue. |
+| `family-3` | *want* «uant» (w), *with* «uiz» (w) | La w de want | La w suena como una «u» corta, pegada a la vocal que sigue. |
+| `fitness-3` | *want* «uant» (w), *swim* «suim» (w) | La w es una «u» rápida | La w suena como una «u» corta, pegada a la vocal que sigue. |
+| `formula1-8` | *was* «uas» (w), *work* «uerk» (w) | Was suena «uas» | La w suena como una «u» corta, pegada a la vocal que sigue. |
+| `gardening-3` | *want* «uant» (w), *What* «uat» (Wh) | La w de want y What | La w suena como una «u» corta, pegada a la vocal que sigue. |
+| `movies-series-1` | *watch* «uach» (w) | La w es una «u» rápida | La w suena como una «u» corta, pegada a la vocal que sigue. |
+| `music-3` | *want* «uant» (w), *what* «uat» (wh) | La w es una «u» rápida | La w suena como una «u» corta, pegada a la vocal que sigue. |
+| `office-3` | *want* «uant» (w), *where* «uer» (wh), *work* «uerk» (w) | La w de want, where y work | La w suena como una «u» corta, pegada a la vocal que sigue. |
+| `pets-8` | *was* «uas» (w), *with* «uiz» (w) | Was suena «uas» | La w suena como una «u» corta, pegada a la vocal que sigue. |
+| `sales-1` | *work* «uerk» (w), *with* «uiz» (w) | Work y with empiezan con una u rápida | La w suena como una «u» corta, pegada a la vocal que sigue. |
+| `travel-3` | *want* «uant» (w), *where* «uer» (wh) | Want y where empiezan con una u rápida | La w suena como una «u» corta, pegada a la vocal que sigue. |
+| `video-games-3` | *want* «uant» (w), *win* «uin» (w), *with* «uiz» (w) | La w es una «u» rápida | La w suena como una «u» corta, pegada a la vocal que sigue. |
+
+**`r`: the American *r*.** Changes meaning: no. 4 notices.
+
+Longer explanation (`driving-1`): "La r del inglés no es la nuestra. La lengua se echa un poco hacia atrás y no toca nada: no golpea ni vibra. Al principio de una palabra tampoco es la «rr» de «ruta». Prueba con road, «roud», y con driver."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `daily-life-14` | *very* «VE-ri» (r), *important* «im-POR-tant» (r) | La r de very | La r del inglés no vibra. La lengua se va hacia atrás y no toca nada. |
+| `driving-1` | *road* «roud» (r), *driver* «DRAI-ver» (r) | La r de road no vibra | La r del inglés no vibra. La lengua se va hacia atrás y no toca nada. |
+| `formula1-2` | *race* «reis» (r) | La r de race no vibra | La r del inglés no vibra. La lengua se va hacia atrás y no toca nada. |
+| `gardening-1` | *grow* «grou» (r) | La r de grow no vibra | La r del inglés no vibra. La lengua se va hacia atrás y no toca nada. |
+
+**`er`: the weak ending *-er* (*player, driver*).** Changes meaning: no. 5 notices.
+
+Longer explanation (`trades-2`): "La «or» de work no suena como se escribe. Suena parecido a «er», con la boca casi cerrada y la lengua quieta: «uerk». No es «uork» ni «uirk». Escúchala lento y repite: work."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `daily-life-16` | *together* «tu-GUE-der» (er) | El final de together | El final suena «er» suave, con la lengua recogida y sin vibrar. |
+| `data-science-1` | *work* «uerk» (or) | Work no suena «uork» | Estas letras suenan parecido a «er», con la boca casi cerrada. |
+| `family-16` | *together* «tu-GUE-der» (er) | El final de together | El final suena «er» suave, con la lengua recogida y sin vibrar. |
+| `programming-3` | *learn* «lern» (ear), *work* «uerk» (or) | Learn y work suenan con «er» | Estas letras suenan parecido a «er», con la boca casi cerrada. |
+| `trades-2` | *work* «uerk» (or) | Work no suena «uork» | Estas letras suenan parecido a «er», con la boca casi cerrada. |
+
+**`s-start`: *s* + consonant with no «e» before it (*school, Spanish*).** Changes meaning: no. 3 notices.
+
+Longer explanation (`soccer-2`): "En español ninguna palabra empieza con s seguida de otra consonante, y por eso se nos escapa una e: «estadio». En inglés stadium parte directo con la s: «STEI-di-am». Alarga la s un momento, «sss», y sigue con el resto, sin poner una e antes."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `daily-life-10` | *sleep* «sliip» (s), *slept* «slept» (s) | Sleep empieza con s, sin «e» adelante | La palabra parte directo con la «s», sin una «e» adelante. |
+| `soccer-2` | *stadium* «STEI-di-am» (s) | Stadium empieza con s, sin e | La palabra parte directo con la «s», sin una «e» adelante. |
+| `teaching-2` | *students* «STU-dents» (s) | Students empieza con s, no con «es» | La palabra parte directo con la «s», sin una «e» adelante. |
+
+**`a-ei`: *a* read «ei» (*game, data, late*).** Changes meaning: no. 4 notices.
+
+Longer explanation (`travel-2`): "En muchas palabras en inglés la letra a no suena «a», sino «ei»: take es «teik» y place es «pleis». La e del final no se dice: está ahí para avisar que la a cambia. No es «ta-ke» ni «pla-ce»."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `data-science-2` | *data* «DEI-ta» (a) | La primera a de data suena «ei» | En estas palabras la a suena «ei», como en «rey». |
+| `gardening-2` | *take* «teik» (a) | La a de take suena «ei» | En estas palabras la a suena «ei», como en «rey». |
+| `travel-2` | *take* «teik» (a), *place* «pleis» (a) | La a de take y place suena «ei» | En estas palabras la a suena «ei», como en «rey». |
+| `video-games-1` | *play* «plei» (a), *game* «gueim» (a) | La a que suena «ei» | En estas palabras la a suena «ei», como en «rey». |
+
+**`silent-e`: the final *e* that is written and not said (*like, home*).** Changes meaning: no. 10 notices.
+
+Longer explanation (`data-science-10`): "En muchas palabras la e del final se escribe pero no se dice. Time no es «ti-me»: es «taim», y use se dice «ius». Esa e muda avisa que la vocal de antes cambia: la i de time suena «ai»."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `cars-1` | *like* «laik» (e), *have* «jav» (e), *favorite* «FEI-vrit» (e) | La e del final no suena | La e del final se escribe pero no se dice. La palabra termina en la consonante. |
+| `cooking-1` | *like* «laik» (e), *use* «ius» (e), *favorite* «FEI-vrit» (e) | La e del final no suena | La e del final se escribe pero no se dice. La palabra termina en la consonante. |
+| `crafts-2` | *make* «meik» (e), *time* «taim» (e), *have* «jav» (e) | La e final de make no suena | La e del final se escribe pero no se dice. La palabra termina en la consonante. |
+| `daily-life-13` | *love* «lav» (e), *like* «laik» (e) | La e del final de love no suena | La e del final se escribe pero no se dice. La palabra termina en la consonante. |
+| `data-science-10` | *time* «taim» (e), *use* «ius» (e) | La e final de time y use no suena | La e del final se escribe pero no se dice. La palabra termina en la consonante. |
+| `fitness-1` | *like* «laik» (e), *place* «pleis» (e), *exercise* «EK-ser-sais» (e) | La e del final no suena | La e del final se escribe pero no se dice. La palabra termina en la consonante. |
+| `formula1-1` | *like* «laik» (e), *favorite* «FEI-vrit» (e) | La e del final no suena | La e del final se escribe pero no se dice. La palabra termina en la consonante. |
+| `my-interest-1` | *like* «laik» (e), *love* «lav» (e) | La e del final no suena | La e del final se escribe pero no se dice. La palabra termina en la consonante. |
+| `pets-4` | *like* «laik» (e), *love* «lav» (e), *have* «jav» (e) | La e final de like no suena | La e del final se escribe pero no se dice. La palabra termina en la consonante. |
+| `pets-4` (loved) | *like* «laik» (e), *love* «lav» (e), *smile* «smail» (e) | La e final de like no suena | La e del final se escribe pero no se dice. La palabra termina en la consonante. |
+
+**`o-a`: the open American short *o* (*soccer, job*).** Changes meaning: no. 4 notices.
+
+Longer explanation (`business-2`): "En inglés americano, la o de lot no suena como nuestra o. Se abre bien la boca y sale casi una a: «lat». Por eso «a lot» se dice «a lat». Pasa lo mismo en otras palabras cortas, como job y not."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `business-2` | *lot* «lat» (o) | La o de lot suena casi como una a | Esta o se dice con la boca bien abierta. Suena casi como una «a». |
+| `daily-life-15` | *Sorry* «SA-ri» (o) | Sorry suena con a | Esta o se dice con la boca bien abierta. Suena casi como una «a». |
+| `programming-2` | *job* «yab» (o), *not* «nat» (o) | La o de job y not suena casi «a» | Esta o se dice con la boca bien abierta. Suena casi como una «a». |
+| `soccer-1` | *soccer* «SA-ker» (o) | Soccer suena con a | Esta o se dice con la boca bien abierta. Suena casi como una «a». |
+
+**`ng`: the ending *-ng* (*going, morning*).** Changes meaning: no. 4 notices.
+
+Longer explanation (`daily-life-11`): "En going, la g del final no se dice sola. El sonido ng sale por la nariz, como la n de «tengo» justo antes de la g. Se dice «GOU-ing» y el sonido se apaga suave: no es «GOU-in», y tampoco termina con un golpe de g."
+
+| Lesson | Words | Title | Text |
+|---|---|---|---|
+| `daily-life-11` | *going* «GOU-ing» (ng) | Going termina en ng, sin una g fuerte | La g del final no se dice sola. El sonido sale por la nariz, como la n de «tengo». |
+| `data-science-11` | *going* «GOU-ing» (ng) | Going termina en ng, sin g fuerte | La g del final no se dice sola. El sonido sale por la nariz, como la n de «tengo». |
+| `formula1-11` | *going* «GOU-ing» (ng) | Going termina en ng, sin g fuerte | La g del final no se dice sola. El sonido sale por la nariz, como la n de «tengo». |
+| `pets-11` | *going* «GOU-ing» (ng) | La ng de going | La g del final no se dice sola. El sonido sale por la nariz, como la n de «tengo». |
+
+### 10.2 Notes on how a word is said
+
+They were `note_es` of a word (one was the last line of a tip). The rest of each note, about meaning or use, stayed in the lesson.
+
+| Lesson | Word | Note taken out |
+|---|---|---|
+| `business-1` | *business* «BIS-nes» | La i del medio no se dice: son solo dos sílabas. |
+| `cars-1` | *of* «ov» | Termina con sonido de v suave, no de f. |
+| `cooking-15` | *vegetables* «VECH-ta-bols» | Se dice en tres sílabas: «VECH-ta-bols». |
+| `daily-life-5` | *I talk to* «ai tok tu» | La l de talk no se dice: suena «tok». |
+| `data-science-1` | *data* «DEI-ta» | Se dice igual para un dato o para muchos. La primera a suena «ei». |
+| `data-science-3` | *I can't always* «ai kant OL-ueis» | La t final la distingue de can. |
+| `data-science-10` | *used* «iusd» | Es el pasado de use. Se dice de un golpe: «iusd». |
+| `data-science-11` | *present* «pri-SENT» | Como acción, la fuerza va al final: «pri-SENT». |
+| `formula1-5` | *talk about* «tok a-BAUT» | La l de talk no se dice: suena «tok». |
+| `gardening-2` | *talk to* «tok tu» | La l de talk no se dice. |
+| `health-1` | *patients* «PEI-shents» | Se escribe casi igual que en español, pero suena muy distinto. |
+| `music-1` | *I listen to* «ai LI-sen tu» | Siempre lleva to antes de lo que escuchas. La t de listen no suena. |
+| `office-3` | *I can't* «ai kant» | Forma corta de I cannot. La t del final es lo que la distingue de can. |
+| `pets-2` | *talk to* «tok tu» | La l de talk no se dice. |
+| `pets-2` (loved) | *talk about* «tok a-BAUT» | La l de talk no se dice: suena «tok». |
+| `pets-4` (loved) | *I know* «ai nou» | La k de know no se dice. |
+| `pets-9` | *I bought* «ai bot» | Es el pasado de buy. La gh no se dice. |
+| `pets-9` (loved) | *I bought* «ai bot» | Es el pasado de buy. La gh no se dice. |
+| `programming-1` | *technology* «tek-NA-lo-yi» | La fuerza va en «NA». La ch suena como k. |
+| `programming-1` | *I* «ai» | (del tip) I se dice «ai». |
+| `soccer-13` | *a fan of* «a fan ov» | Fan se dice «fan», como en español. |
+| `formula1-11` | *I'm going to* «aim GOU-ing tu» | (del tip) Todo junto suena «aim GOU-ing tu». |
+
+### 10.3 Lines reworded toward being understood
+
+| Lesson | Was | Now |
+|---|---|---|
+| `cars-2` (tip, `why_es`) | Decir solo «Is fast» es un error muy común y suena incompleto. | Si dices solo «Is fast», te van a entender igual; con It's la frase queda completa. |
+| `cooking-2` (tip, `why_es`) | Decir solo «Is delicious» es un error muy común de quienes hablamos español. | Si dices solo «Is delicious», te entienden igual: nos pasa a todos los que hablamos español. |
+| `formula1-4` (tip, `why_es`) | Decir «because is fast» es el error más común. | Si se te escapa «because is fast», te entienden igual. |
+
+### 10.4 Left for their owners
+
+- `docs/content-spec.md` 4.2 and `docs/content-authoring.md` (sections 5, 6 and 10) still describe `sound` as a part of every lesson; `backend/generator/prompts.py` still asks the generator for one.
+- The worked week of section 7 was written with a sound in each class; day 1's is now out of the text.

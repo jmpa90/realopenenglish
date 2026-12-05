@@ -54,13 +54,6 @@
     "text_es": "En español la pregunta se nota en la voz. En inglés empieza con «Do».",
     "why_es": "En español una pregunta se nota por el tono: «¿Entiendes?». En inglés se pone Do you al principio: «Do you understand». Do no se traduce: solo avisa que viene una pregunta. Pasa lo mismo en «Do you have any questions»."
   },
-  "sound": {
-    "id": "final",
-    "title_es": "Las consonantes del final se dicen",
-    "text_es": "En inglés las letras del final se dicen, cortitas y claras.",
-    "words": [{"en": "want", "say": "uant", "mark": "wan<t>", "mark_say": "uan<t>"}, {"en": "understand", "say": "an-der-STAND", "mark": "understan<d>", "mark_say": "an-der-STAN<D>"}],
-    "why_es": "En español casi ninguna palabra termina en t o en d, y por costumbre no las decimos. En inglés hay que decirlas: want termina en t y understand termina en d. Dilas cortas, sin agregar una vocal después."
-  },
   "hunt": [
     {"en": "questions", "es": "preguntas", "say": "KUES-chons"},
     {"en": "again", "es": "de nuevo, otra vez", "say": "a-GUEN"},

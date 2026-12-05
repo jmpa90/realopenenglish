@@ -66,13 +66,6 @@
     "text_es": "«Always», «sometimes» y «never» van entre «I» y la acción.",
     "why_es": "En español «siempre» y «nunca» se mueven con libertad por la frase. En inglés tienen un lugar fijo: antes de la acción, como en «I never work without gloves». Con I'm van justo después: «I'm always careful»."
   },
-  "sound": {
-    "id": "er",
-    "title_es": "Work no suena «uork»",
-    "text_es": "Estas letras suenan parecido a «er», con la boca casi cerrada.",
-    "words": [{"en": "work", "say": "uerk", "mark": "or", "mark_say": "er"}],
-    "why_es": "La «or» de work no suena como se escribe. Suena parecido a «er», con la boca casi cerrada y la lengua quieta: «uerk». No es «uork» ni «uirk». Escúchala lento y repite: work."
-  },
   "hunt": [
     {"en": "work", "es": "trabajo, trabajar", "say": "uerk"},
     {"en": "careful", "es": "con cuidado", "say": "KER-ful"},
