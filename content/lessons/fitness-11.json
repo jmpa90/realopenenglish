@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "id": "fitness-11",
+  "topic": "fitness",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que voy a hacer",
+  "goal_es": "Vas a poder decir qué vas a hacer mañana y este fin de semana, cómo crees que va a estar y preguntarle a otra persona por sus planes.",
+  "slots": [
+    {"id": "plan", "type": "choice", "ask_es": "¿Qué vas a hacer mañana?", "options": [
+      {"en": "walk a little", "es": "caminar un poco", "say": "uok a LI-tol"},
+      {"en": "go running", "es": "salir a correr", "say": "gou RA-ning"},
+      {"en": "go swimming", "es": "ir a nadar", "say": "gou SUI-ming"},
+      {"en": "do yoga", "es": "hacer yoga", "say": "du IOU-ga"},
+      {"en": "ride my bike", "es": "andar en bicicleta", "say": "raid mai baik"},
+      {"en": "stretch", "es": "elongar", "say": "strech"},
+      {"en": "play tennis", "es": "jugar tenis", "say": "plei TE-nis"},
+      {"en": "rest", "es": "descansar", "say": "rest"}
+    ]},
+    {"id": "willbe", "type": "choice", "ask_es": "¿Cómo crees que va a estar?", "options": [
+      {"en": "fun", "es": "entretenido", "say": "fan"},
+      {"en": "great", "es": "buenísimo", "say": "greit"},
+      {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"},
+      {"en": "easy", "es": "fácil", "say": "II-si"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "good for me", "es": "bueno para mí", "say": "gud for mi"}
+    ]},
+    {"id": "wkplan", "type": "choice", "ask_es": "¿Qué vas a hacer este fin de semana?", "options": [
+      {"en": "go hiking", "es": "hacer trekking", "say": "gou JAI-king"},
+      {"en": "walk a lot", "es": "caminar harto", "say": "uok a lat"},
+      {"en": "watch a game", "es": "ver un partido", "say": "uach a gueim"},
+      {"en": "play soccer", "es": "jugar fútbol", "say": "plei SA-ker"},
+      {"en": "see my friends", "es": "ver a mis amigos", "say": "sii mai frends"},
+      {"en": "go dancing", "es": "ir a bailar", "say": "gou DAN-sing"},
+      {"en": "sleep late", "es": "dormir hasta tarde", "say": "sliip leit"},
+      {"en": "rest a lot", "es": "descansar harto", "say": "rest a lat"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to {plan} tomorrow.", "es": "Mañana voy a {plan}.", "say": "aim GOU-ing tu {plan} tu-MA-rou"},
+    {"id": "p2", "en": "It's going to be {willbe}.", "es": "Va a estar {willbe}.", "say": "its GOU-ing tu bi {willbe}"},
+    {"id": "p3", "en": "I'm going to {wkplan} this weekend.", "es": "Este fin de semana voy a {wkplan}.", "say": "aim GOU-ing tu {wkplan} dis UIIK-end"},
+    {"id": "p4", "en": "What are you going to do this weekend?", "es": "¿Qué vas a hacer este fin de semana?", "say": "uat ar iu GOU-ing tu du dis UIIK-end"},
+    {"id": "p5", "en": "Are you going to exercise tomorrow?", "es": "¿Vas a hacer ejercicio mañana?", "say": "ar iu GOU-ing tu EK-ser-sais tu-MA-rou"}
+  ],
+  "words": [
+    {"en": "I'm going to", "es": "voy a (hacer algo)", "say": "aim GOU-ing tu", "note_es": "Después va la acción: I'm going to rest es «voy a descansar»."},
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "be", "es": "ser, estar", "say": "bi"},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "What", "es": "qué", "say": "uat"}
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "«Voy a» es I'm going to",
+    "scene_es": "Cuentas qué vas a hacer mañana.",
+    "phrases": ["p1"],
+    "focus": ["I'm going to"],
+    "show": {"kind": "match", "chunks": [{"es": "Voy a", "en": "I'm going to"}, {"es": "{plan}", "en": "{plan}"}, {"es": "mañana", "en": "tomorrow"}]},
+    "text_es": "«Voy a» es «I'm going to», pieza por pieza. Después va la acción.",
+    "why_es": "Para tus planes: «I'm going to» y la acción en su forma simple. «Voy a descansar» es «I'm going to rest»; «voy a caminar» es «I'm going to walk»."
+  },
+  "hunt": [
+    {"en": "I'm going to", "es": "voy a", "say": "aim GOU-ing tu"},
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "see you tomorrow", "es": "nos vemos mañana", "say": "sii iu tu-MA-rou", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "weekend", "options": ["weekend", "tomorrow", "be"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "tomorrow", "options": ["tomorrow", "weekend", "are"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou", "answer": "p1", "keywords": ["going", "tomorrow"]},
+    {"id": "q2", "en": "How is it going to be?", "es": "¿Cómo va a estar?", "say": "jau is it GOU-ing tu bi", "answer": "p2", "keywords": ["going", "be"]},
+    {"id": "q3", "en": "And this weekend?", "es": "¿Y este fin de semana?", "say": "and dis UIIK-end", "answer": "p3", "keywords": ["going", "weekend"]}
+  ],
+  "review": [
+    {"lesson": "fitness-9", "phrase": "p1"},
+    {"lesson": "fitness-10", "phrase": "p1"},
+    {"lesson": "fitness-7", "phrase": "p2"}
+  ]
+}

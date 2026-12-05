@@ -1,0 +1,90 @@
+{
+  "format": 2,
+  "id": "fitness-41",
+  "topic": "fitness",
+  "lesson": 41,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo me siento después",
+  "goal_es": "Vas a poder decir cómo te sientes después de caminar, cuál crees que es el mejor ejercicio, qué haces con el cansancio y si te duele algo.",
+  "slots": [
+    {"id": "feelwalk", "type": "choice", "ask_es": "¿Cómo te sientes después de caminar un rato?", "options": [
+      {"en": "great", "es": "muy bien", "say": "greit"},
+      {"en": "good", "es": "bien", "say": "gud"},
+      {"en": "happy", "es": "feliz", "say": "JA-pi"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "relaxed", "es": "[relajado/a]", "say": "ri-LAKST"},
+      {"en": "full of energy", "es": "con mucha energía", "say": "ful ov E-ner-yi"},
+      {"en": "better", "es": "mejor", "say": "BE-ter"}
+    ]},
+    {"id": "bestex", "type": "choice", "ask_es": "¿Cuál crees que es el mejor ejercicio?", "options": [
+      {"en": "walking", "es": "caminar", "say": "UO-king"},
+      {"en": "swimming", "es": "nadar", "say": "SUI-ming"},
+      {"en": "dancing", "es": "bailar", "say": "DAN-sing"},
+      {"en": "running", "es": "correr", "say": "RA-ning"},
+      {"en": "yoga", "es": "el yoga", "say": "IOU-ga"},
+      {"en": "cycling", "es": "andar en bicicleta", "say": "SAI-kling"},
+      {"en": "soccer", "es": "el fútbol", "say": "SA-ker"}
+    ]},
+    {"id": "tiredso", "type": "choice", "ask_es": "Cuando el cansancio te gana, ¿qué haces?", "options": [
+      {"en": "rest", "es": "descansar", "say": "rest"},
+      {"en": "sleep early", "es": "dormirme temprano", "say": "sliip ER-li"},
+      {"en": "stretch a little", "es": "elongar un poco", "say": "strech a LI-tol"},
+      {"en": "walk slowly", "es": "caminar lento", "say": "uok SLOU-li"},
+      {"en": "take a nap", "es": "dormir siesta", "say": "teik a nap"},
+      {"en": "stay home", "es": "quedarme en la casa", "say": "stei joum"}
+    ]},
+    {"id": "hurt", "type": "choice", "ask_es": "¿Te duele algo después de una caminata larga?", "options": [
+      {"en": "nothing hurts", "es": "no me duele nada", "say": "NA-zing jerts"},
+      {"en": "my feet hurt", "es": "me duelen los pies", "say": "mai fiit jert"},
+      {"en": "my legs hurt", "es": "me duelen las piernas", "say": "mai legs jert"},
+      {"en": "my back hurts", "es": "me duele la espalda", "say": "mai bak jerts"},
+      {"en": "my knees hurt", "es": "me duelen las rodillas", "say": "mai niis jert"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I feel {feelwalk} after a walk.", "es": "Me siento {feelwalk} después de caminar.", "say": "ai fiil {feelwalk} AF-ter a uok"},
+    {"id": "p2", "en": "I think {bestex} is the best exercise.", "es": "Creo que {bestex} es el mejor ejercicio.", "say": "ai zink {bestex} is de best EK-ser-sais"},
+    {"id": "p3", "en": "I'm tired, so I'm going to {tiredso}.", "es": "Estoy [cansado/a], así que voy a {tiredso}.", "say": "aim TAI-erd sou aim GOU-ing tu {tiredso}"},
+    {"id": "p4", "en": "How do you feel today?", "es": "¿Cómo te sientes hoy?", "say": "jau du iu fiil tu-DEI", "reply": {"en": "I feel great, thanks.", "es": "Me siento muy bien, gracias.", "say": "ai fiil greit zanks"}},
+    {"id": "p5", "en": "After a long walk, {hurt}.", "es": "Después de una caminata larga, {hurt}.", "say": "AF-ter a long uok {hurt}"}
+  ],
+  "words": [
+    {"en": "I think", "es": "creo, pienso", "say": "ai zink", "note_es": "I think + lo que opinas: «I think it's great»."},
+    {"en": "best", "es": "el mejor, la mejor, lo mejor", "say": "best"},
+    {"en": "so", "es": "así que", "say": "sou"},
+    {"en": "long", "es": "largo, larga", "say": "long"}
+  ],
+  "tip": {
+    "id": "i-think",
+    "title_es": "«Creo que» es I think",
+    "scene_es": "Alguien te pregunta cuál es el mejor ejercicio.",
+    "phrases": ["p2"],
+    "focus": ["I think"],
+    "show": {"kind": "match", "chunks": [{"es": "Creo que", "en": "I think"}, {"es": "{bestex}", "en": "{bestex}"}, {"es": "es el mejor ejercicio", "en": "is the best exercise."}]},
+    "text_es": "«Creo que» es «I think». En inglés no hace falta el «que».",
+    "why_es": "Para dar tu opinión: «I think» y después la frase completa. «Creo que caminar es el mejor ejercicio» es «I think walking is the best exercise». El «que» no se traduce."
+  },
+  "hunt": [
+    {"en": "I think", "es": "creo", "say": "ai zink"},
+    {"en": "best", "es": "el mejor", "say": "best"},
+    {"en": "almost there", "es": "ya casi llegas", "say": "OL-moust der", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "so", "options": ["so", "best", "long"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How do you feel after a walk?", "es": "¿Cómo te sientes después de caminar?", "say": "jau du iu fiil AF-ter a uok", "answer": "p1", "keywords": ["feel"]},
+    {"id": "q2", "en": "What exercise do you think is best?", "es": "¿Cuál crees que es el mejor ejercicio?", "say": "uat EK-ser-sais du iu zink is best", "answer": "p2", "keywords": ["think", "best"]},
+    {"id": "q3", "en": "Are you tired today?", "es": "¿Estás [cansado/a] hoy?", "say": "ar iu TAI-erd tu-DEI", "answer": "p3", "keywords": ["tired", "so"]}
+  ],
+  "review": [
+    {"lesson": "fitness-37", "phrase": "p1"},
+    {"lesson": "fitness-39", "phrase": "p3"},
+    {"lesson": "fitness-35", "phrase": "p2"}
+  ]
+}

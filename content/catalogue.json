@@ -13,7 +13,7 @@
       "keywords": ["formula 1", "formula1", "formula uno", "formula one", "fromula 1", "la formula", "f1", "f 1", "gran premio", "grand prix", "automovilismo", "monoplaza*", "pole position", "pit stop", "pits", "ferrari", "mclaren", "mc laren", "red bull", "aston martin", "verstappen", "hamilton", "leclerc", "norris", "piastri", "sainz", "fernando alonso", "checo perez", "colapinto", "senna", "schumacher", "carreras de autos", "carreras de formula"]
     },
     {
-      "id": "fitness", "kind": "hobby", "name_es": "Deporte y ejercicio", "emoji": "🏃", "sessions": 3,
+      "id": "fitness", "kind": "hobby", "name_es": "Deporte y ejercicio", "emoji": "🏃", "sessions": 12,
       "search_en": ["workout at home", "running tips"],
       "keywords": ["deporte*", "ejercicio*", "gimnasio", "gym", "gim", "entren*", "pesas", "crossfit", "correr", "corro", "trot*", "running", "maraton*", "bicicleta", "bici", "ciclis*", "pedale*", "natacion", "nadar", "nado", "piscina", "yoga", "pilates", "tenis", "padel", "basquet*", "basket*", "voleibol", "volley", "voley", "caminar", "caminata*", "trekking", "senderismo", "subir cerros", "zumba", "boxeo", "artes marciales", "karate", "surf", "skate", "ski", "esqui*", "rugby", "handball", "golf", "atletismo"],
       "broad": ["bicicleta", "bici", "ciclis*", "pedale*", "natacion", "nadar", "nado", "piscina", "yoga", "pilates", "tenis", "padel", "basquet*", "basket*", "voleibol", "volley", "voley", "trekking", "senderismo", "subir cerros", "zumba", "boxeo", "artes marciales", "karate", "surf", "skate", "ski", "esqui*", "rugby", "handball", "golf", "atletismo"]
