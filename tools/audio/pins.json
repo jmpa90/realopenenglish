@@ -1,5 +1,5 @@
 {
-  "version": "k1",
+  "version": "k2",
   "about": "What the audio in the bucket was made with. A change of model, voice, speeds or encoder settings needs a new 'version': the pipeline then renders everything again into audio/<version>/ and the page (AUDIO_DIR in js/app/audio.js) is pointed at it. 'voice_b' is the second person of a conversation (sentences marked voice 'b'): adding it was additive, so no new version.",
   "model_card": "https://huggingface.co/hexgrad/Kokoro-82M (Kokoro-82M v1.0, Apache-2.0)",
   "model": {
@@ -16,8 +16,14 @@
   "voice_b": "am_michael",
   "lang": "en-us",
   "speeds": {
-    "slow": 0.75,
+    "slow": 0.65,
     "normal": 1.0
+  },
+  "slow_pauses": {
+    "punct": 0.3,
+    "group": 0.25,
+    "every": 3,
+    "why": "Slow was 0.75 in k1 (1.3-1.6x the normal length): a learner could not tell it from normal. 0.65 with short silences between word groups is 1.6-2.1x (median 1.8x over 30 lesson sentences) and Whisper small.en heard 25/30 exactly (0.60 without pauses: 23/30, with real slips such as 'cock' for 'cook')."
   },
   "formats": [
     "webm",

@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 PINS = json.loads((HERE / 'pins.json').read_text())
 VER = PINS['version']
 PER_SHARD = 450   # sentences a render job takes
-MAX_SHARDS = 20
+MAX_SHARDS = 30
 
 
 def get(url, tries=1):
@@ -110,7 +110,7 @@ def main():
         if old_idx.get(name) != idx:
             changed += 1
             (site_dir / 'idx' / f'{name}.json').write_text(json.dumps(idx, separators=(',', ':')))
-    manifest = {'version': VER, 'voice': PINS['voice'], 'voice_b': PINS['voice_b'], 'model': PINS['model_card'], 'formats': PINS['formats'], 'speeds': PINS['speeds'],
+    manifest = {'version': VER, 'voice': PINS['voice'], 'voice_b': PINS['voice_b'], 'model': PINS['model_card'], 'formats': PINS['formats'], 'speeds': PINS['speeds'], 'slow_pauses': {k: v for k, v in PINS.get('slow_pauses', {}).items() if k != 'why'},
                 'idx': names, 'sentences': len(total)}
     old = get(f'{site}/audio/{VER}/manifest.json') or {}
     (site_dir / 'pending.json').write_text('[]')   # uploaded last, once the indexes and the manifest are there

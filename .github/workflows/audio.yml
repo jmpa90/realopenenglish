@@ -32,9 +32,6 @@ env:
   DISTRIBUTION_ID: ${{ vars.DISTRIBUTION_ID }}
   SITE_URL: ${{ vars.SITE_URL }}
   RUN_KEY: ${{ github.run_id }}-${{ github.run_attempt }}
-  # The first full render (5 Dec 2026), whose publish was refused for billing: its files are in the bucket and are
-  # adopted, not rendered again. Once indexed, plan.py drops it by itself (a part already in the indexes is done).
-  ADOPT_FIRST: 47528101332-1:20
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -59,7 +56,7 @@ jobs:
           }
           V="$(python3 -c "import json; print(json.load(open('tools/audio/pins.json'))['version'])")"
           python3 tools/audio/plan.py plan --sentences all.json --site "$SITE_URL" --out work --run-key "$RUN_KEY" \
-            --adopt $(adopt "$ADOPT_FIRST") $(adopt "$ADOPT_INPUT") ${{ inputs.all && '--all' || '' }} >> "$GITHUB_OUTPUT"
+            --adopt $(adopt "$ADOPT_INPUT") ${{ inputs.all && '--all' || '' }} >> "$GITHUB_OUTPUT"
           echo "version=$(python3 -c "import json; print(json.load(open('tools/audio/pins.json'))['version'])")" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
@@ -87,7 +84,7 @@ jobs:
       contents: read
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 20
       matrix:
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     name: render ${{ matrix.shard }}

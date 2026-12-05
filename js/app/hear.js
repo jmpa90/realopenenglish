@@ -16,7 +16,7 @@ window.YEHear = (() => {
       ${lis.gloss.map(g => `<div class="line">${h.canPlay ? h.play(g.en, 'slow') : ''}<div><div class="en">${esc(g.en)}</div><div class="say">${esc(g.say)}</div><div class="es">${esc(g.es)}</div></div></div>`).join('')}</div>` : '';
     const line = (x, es) => `<div class="line hline"><div><div class="small soft">${WHO[x.who] || ''}</div><div class="en">${esc(x.en)}</div>${es ? `<div class="es">${esc(x.es)}</div>` : ''}</div></div>`;
     const play = h.canPlay ? `<div class="row"><button class="btn btn-dark grow" data-a="hearPlay" data-v="normal">${icon('volume-2')}${done ? 'Otra vez' : 'Escuchar'}</button>
-      <button class="btn btn-ghost grow" data-a="hearPlay" data-v="slow">${icon('hourglass')}Más lento</button></div>` : '';
+      <button class="btn btn-ghost grow slow" data-a="hearPlay" data-v="slow">${icon('turtle')}Más lento</button></div>` : '';
     const text = done ? `<div class="card" id="hearLines">${lis.lines.map(x => line(x, true)).join('')}</div>`
       : written ? `<div class="card" id="hearLines">${lis.lines.map(x => line(x, false)).join('')}<p class="small soft">${h.noVoice ? 'Tu teléfono no puede leerla en voz alta ahora: léela tú.' : 'Aquí está escrita, sin el español.'}</p></div>`
       : '<p><button class="link small" data-a="hearSee">¿No suena? Ver la conversación escrita</button></p>';
