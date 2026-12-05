@@ -110,6 +110,18 @@ class State:
 
 
 class WordLevel(unittest.TestCase):
+    """The rule against a lexicon of its own: the real content/lexicon/ records words of its topics under
+    "above_level" ("data" for data-science, maybe "adopt" one day), which would change what these tests see."""
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        (self.tmp / "content/lexicon").mkdir(parents=True)
+        self.saved = paths.ROOT, paths.CONTENT
+        paths.ROOT, paths.CONTENT = self.tmp, self.tmp / "content"
+
+    def tearDown(self):
+        paths.ROOT, paths.CONTENT = self.saved
+        shutil.rmtree(self.tmp)
+
     def test_the_list_is_there_with_its_citation(self):
         known = level.levels()
         self.assertGreater(len(known), 6500)
@@ -154,26 +166,21 @@ class WordLevel(unittest.TestCase):
         self.assertEqual(st.ctx.level_stats["unknown"], 2)
 
     def test_a_recorded_reason_allows_a_word(self):
-        tmp = Path(tempfile.mkdtemp())
-        root, content = paths.ROOT, paths.CONTENT
-        try:
-            (tmp / "content/lexicon").mkdir(parents=True)
-            (tmp / "content/lexicon/u04-pets.json").write_text(json.dumps(
-                {"format": 2, "words": {}, "above_level": {"vet": "the animal's doctor: the topic's own word", "Data": "no"}}), encoding="utf-8")
-            paths.ROOT, paths.CONTENT = tmp, tmp / "content"
-            st = State(17, ["the vet", "adopt"])
-            level.rule_level(st)
-            self.assertEqual(len(st.rep.errors), 1)
-            self.assertIn("'adopt'", st.rep.errors[0])
-            self.assertEqual(st.ctx.level_stats["allowed"], 1)
-            rep = Report()
-            level.check_allowances(rep)       # a reason is a few words
-            self.assertEqual(len(rep.errors), 1)
-            self.assertIn("content/lexicon/u04-pets.json: above_level: 'data' must be one lower-case word with its reason", rep.errors[0])
-        finally:
-            paths.ROOT, paths.CONTENT = root, content
-            shutil.rmtree(tmp)
+        (self.tmp / "content/lexicon/u04-pets.json").write_text(json.dumps(
+            {"format": 2, "words": {}, "above_level": {"vet": "the animal's doctor: the topic's own word", "Data": "no"}}), encoding="utf-8")
+        level._allowed.clear()   # the same folder as setUp's empty one: read it again
+        st = State(17, ["the vet", "adopt"])
+        level.rule_level(st)
+        self.assertEqual(len(st.rep.errors), 1)
+        self.assertIn("'adopt'", st.rep.errors[0])
+        self.assertEqual(st.ctx.level_stats["allowed"], 1)
+        rep = Report()
+        level.check_allowances(rep)       # a reason is a few words
+        self.assertEqual(len(rep.errors), 1)
+        self.assertIn("content/lexicon/u04-pets.json: above_level: 'data' must be one lower-case word with its reason", rep.errors[0])
 
+
+class RealContentLevels(unittest.TestCase):
     def test_the_real_content_says_how_many_it_checked(self):
         out = io.StringIO()
         with redirect_stdout(out):
