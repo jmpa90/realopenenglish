@@ -39,6 +39,12 @@ without the owner, and a private repository (so "free for open source" programme
   dictionary (names), 26 flagged. Three were errors and are fixed (*hard-working* stressed on the wrong word,
   *barista* and *graffiti* without the long `ii`); 23 are right and are kept in the accepted list with the reason
   (names and brands, Spanish words, pronunciations CMUdict does not list).
+- Action 5, 5 Dec 2026: `tools/content_check/lesson/level.py` checks the new words of every lesson against the
+  CEFR-J Wordlist 1.5 (cited in `tools/content_check/data/`; NGSL was not needed, so no share-alike data is in the
+  repository). Warnings in units 1 to 3, errors from unit 4. First run: 1,368 new-word tokens have a level, 22 are
+  not in the list, and 16 are above A2, all in units 1 and 2 and all the topic's own words (*race*, *data*,
+  *vet*, *adopt*, *artist*, *neighborhood*, *season*, *project*). *sometimes* (B1 in the list, session 2 of the
+  spine) is excepted in the rule.
 
 Decisions the other way, just as useful: **do not adopt FSRS now** (2.1), **do not adopt a CSS framework** (6),
 **do not adopt LibreLingo or Oppia** (4), **do not use Piper's best-sounding English voices** (their datasets are

@@ -7,6 +7,7 @@ from .catalogue import check_catalogue, check_interests, gate_rows, match_intere
 from .context import Context
 from .handoff import check_handoff
 from .lesson import check_lesson
+from .lesson.level import check_allowances
 from .limits import FORMAT, SESSIONS, UNIT_FROM, WRITTEN_UNTIL, unit_of, unit_sessions
 from .output import catalogue_table, render_lesson, show_prompt
 from .pronounce import check_respellings
@@ -88,6 +89,7 @@ def main(argv=None):
         catalogue_table(cat)
         return 0
 
+    check_allowances(rep)
     by_topic, valid = {}, []
     files = sorted((paths.CONTENT / "lessons").glob("*.json"))
     if not files:
@@ -156,6 +158,10 @@ def main(argv=None):
     waiting = f", {len(rep.pending)} pending" if rep.pending else ""
     if said[0]:
         waiting += f"; respellings: {said[0]} checked against CMUdict, {said[2]} flagged, {said[1]} not in it"
+    lv = getattr(ctx, "level_stats", None)
+    if lv:
+        waiting += (f"; new words: {lv['checked']} with a CEFR-J level, {lv['flagged']} above their unit's, "
+                    f"{lv['allowed']} allowed with a reason, {lv['unknown']} not in the list")
     if rep.warnings:
         waiting += f"; {len(rep.warnings)} warning(s)"
     print(f"OK: {len(files)} lesson file(s), {len(topics)} catalogue topics, {len(ctx.rows)} interests, "

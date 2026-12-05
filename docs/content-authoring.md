@@ -177,6 +177,22 @@ learner's dictionary shows it, so the reviewer adds it to the accepted list (`AC
 by one (`es-kiu-EL`) are not compared. The check cannot hear consonants, and it accepts any one Spanish vowel
 for a weak vowel.
 
+**The level of your new words is checked too.** Each word of `words` is looked up in the CEFR-J Wordlist (A1 to
+B2; a regular form counts as its headword). The course works at A1 until unit 8 and reaches the first edges of A2
+in units 9 to 12 (`docs/course-plan.md`, section 1), and a new word may sit one level above that: **up to A2 in
+units 1 to 8, up to B1 in units 9 to 12.** A word the list puts higher is a `WARNING` in units 1 to 3 and an
+**error from unit 4 on**. First look for an easier word (*doctor for animals* is not it; *help* instead of
+*assist* is). If the word is the topic's own and the learner needs it (*vet* for a pet owner, *race* for a
+Formula 1 fan), keep it and record why in your lexicon file, beside `words`:
+
+```json
+{"format": 2, "words": {}, "above_level": {"vet": "the animal's doctor: a pet owner says it every month"}}
+```
+
+One lower-case word per entry, with a reason in a few words; the reviewer reads the reasons. Words the list does
+not have (names, brands, the vocabulary of a trade such as *hive*) are not judged: the rule about re-using
+earlier words still limits them.
+
 ## 8. How to work
 
 1. Decide the slots first: what would a person in this topic want to say about themselves? Reuse session 1's
