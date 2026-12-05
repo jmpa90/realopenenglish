@@ -8,7 +8,7 @@ CloudFront), builds content/index.json on the fly as the deploy job does, and ru
 with a fake Google that signs everybody in as the same person. --no-google leaves sign-in off, as in production.
 --mail turns email on (docs/email.md) with a mailer that only prints each email's subject and links: nothing is sent.
 """
-import json, mimetypes, sys, threading, urllib.parse
+import json, mimetypes, re, sys, threading, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -71,8 +71,8 @@ class Edge(BaseHTTPRequestHandler):
         body = None
         if rel == 'content/index.json':
             body = index_json()
-        elif rel == 'audio/k1/manifest.json':   # no audio files here: the page uses the browser's voice (the walk's stand-in)
-            body = b'{"version": "k1", "formats": [], "idx": []}'
+        elif re.fullmatch(r'audio/k[0-9]+/manifest.json', rel):   # no audio files here: the page uses the browser's voice (the walk's stand-in)
+            body = json.dumps({'version': rel.split('/')[1], 'formats': [], 'idx': []}).encode()
         elif rel == 'sw.js':   # stamped with the shell's hash, as the deploy job does (tools/pwa/stamp.py)
             body = stamp.stamped(ROOT).replace("';   // tools/pwa/stamp.py", SW_SALT[0] + "';   // tools/pwa/stamp.py", 1).encode()
         elif rel.startswith(('temas/', 'blog/')) or rel in ('sitemap.xml', 'robots.txt'):   # the public pages, as the deploy job stores them

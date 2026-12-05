@@ -25,9 +25,9 @@ daily reminder and the offline screens. No build step and no library: Workbox wa
 | the page (`/`, `/index.html`) | the shell first; network if missing; a small Spanish offline page if neither | `ye-shell-<version>` |
 | other pages (privacy, terms, a future blog) | network first; the shell's copy or the offline page when offline | shell |
 | `js/`, `intro/`, manifest | shell first, network for anything new | shell |
-| `content/*.json`, `content/generated/catalogue.json`, `audio/k1/manifest.json` | network first; the cache after 3.5 s or offline | `ye-content-1` (40) |
-| lessons, generated lessons, `audio/k1/idx/*` | cache at once, refreshed in the background | `ye-lessons-1` (220) |
-| `audio/k1/f/*` | cache first; a range request is cut from the cached file (206) | `ye-audio-1` (900 files) |
+| `content/*.json`, `content/generated/catalogue.json`, `audio/k2/manifest.json` | network first; the cache after 3.5 s or offline | `ye-content-1` (40) |
+| lessons, generated lessons, `audio/k2/idx/*` | cache at once, refreshed in the background | `ye-lessons-1` (220) |
+| `audio/k2/f/*` | cache first; a range request is cut from the cached file (206) | `ye-audio-1` (900 files) |
 | other `assets/` (avatars) | the shell's copy, else cache refreshed in the background | `ye-assets-1` (250) |
 
 The shell is read from `index.html` at install (every `<script src>` and local `<link href>`) plus a fixed list (intro,
