@@ -78,7 +78,7 @@
   "dialogue": [
     {"id": "q1", "en": "Do you like to exercise?", "es": "¿Te gusta hacer ejercicio?", "say": "du iu laik tu EK-ser-sais", "answer": "p1", "keywords": ["yes", "do"]},
     {"id": "q2", "en": "What's your favorite sport?", "es": "¿Cuál es tu deporte favorito?", "say": "uats ior FEI-vrit sport", "answer": "p2", "keywords": ["favorite", "sport"]},
-    {"id": "q3", "en": "And you? What do you want?", "es": "¿Y tú? ¿Qué quieres lograr?", "say": "and iu uat du iu uant", "answer": "p5", "keywords": ["want"]}
+    {"id": "q3", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p5", "keywords": ["want"]}
   ],
   "review": [
     {"lesson": "fitness-1", "phrase": "p1"},

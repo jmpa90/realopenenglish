@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Lo que voy a hacer",
-  "goal_es": "Vas a poder decir qué vas a hacer mañana y este fin de semana, cómo crees que va a estar y preguntarle a otra persona por sus planes.",
+  "goal_es": "Vas a poder decir qué vas a hacer mañana y este fin de semana, cómo crees que va a ser y preguntarle a otra persona por sus planes.",
   "slots": [
     {"id": "plan", "type": "choice", "ask_es": "¿Qué vas a hacer mañana?", "options": [
       {"en": "walk a little", "es": "caminar un poco", "say": "uok a LI-tol"},
@@ -18,7 +18,7 @@
       {"en": "play tennis", "es": "jugar tenis", "say": "plei TE-nis"},
       {"en": "rest", "es": "descansar", "say": "rest"}
     ]},
-    {"id": "willbe", "type": "choice", "ask_es": "¿Cómo crees que va a estar?", "options": [
+    {"id": "willbe", "type": "choice", "ask_es": "¿Cómo crees que va a ser?", "options": [
       {"en": "fun", "es": "entretenido", "say": "fan"},
       {"en": "great", "es": "buenísimo", "say": "greit"},
       {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"},
@@ -39,7 +39,7 @@
   ],
   "phrases": [
     {"id": "p1", "en": "I'm going to {plan} tomorrow.", "es": "Mañana voy a {plan}.", "say": "aim GOU-ing tu {plan} tu-MA-rou"},
-    {"id": "p2", "en": "It's going to be {willbe}.", "es": "Va a estar {willbe}.", "say": "its GOU-ing tu bi {willbe}"},
+    {"id": "p2", "en": "It's going to be {willbe}.", "es": "Va a ser {willbe}.", "say": "its GOU-ing tu bi {willbe}"},
     {"id": "p3", "en": "I'm going to {wkplan} this weekend.", "es": "Este fin de semana voy a {wkplan}.", "say": "aim GOU-ing tu {wkplan} dis UIIK-end"},
     {"id": "p4", "en": "What are you going to do this weekend?", "es": "¿Qué vas a hacer este fin de semana?", "say": "uat ar iu GOU-ing tu du dis UIIK-end"},
     {"id": "p5", "en": "Are you going to exercise tomorrow?", "es": "¿Vas a hacer ejercicio mañana?", "say": "ar iu GOU-ing tu EK-ser-sais tu-MA-rou"}
@@ -76,7 +76,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou", "answer": "p1", "keywords": ["going", "tomorrow"]},
-    {"id": "q2", "en": "How is it going to be?", "es": "¿Cómo va a estar?", "say": "jau is it GOU-ing tu bi", "answer": "p2", "keywords": ["going", "be"]},
+    {"id": "q2", "en": "How is it going to be?", "es": "¿Cómo va a ser?", "say": "jau is it GOU-ing tu bi", "answer": "p2", "keywords": ["going", "be"]},
     {"id": "q3", "en": "And this weekend?", "es": "¿Y este fin de semana?", "say": "and dis UIIK-end", "answer": "p3", "keywords": ["going", "weekend"]}
   ],
   "review": [

@@ -18,19 +18,22 @@
       {"en": "play tennis", "es": "jugar tenis", "say": "plei TE-nis"},
       {"en": "go hiking", "es": "hacer trekking", "say": "gou JAI-king"}
     ]},
-    {"id": "when", "type": "choice", "ask_es": "¿Cuándo haces ejercicio?", "options": [
+    {"id": "when", "type": "choice", "ask_es": "¿Cuándo haces ejercicio, aunque sea un poco?", "options": [
       {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
       {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
       {"en": "at night", "es": "en la noche", "say": "at nait"},
       {"en": "after work", "es": "después del trabajo", "say": "AF-ter uerk"},
       {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
-      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "when I'm free", "es": "cuando tengo tiempo", "say": "uen aim fri"},
+      {"en": "now and then", "es": "de vez en cuando", "say": "nau and den"}
     ]},
     {"id": "who", "type": "choice", "ask_es": "¿Con quién haces ejercicio?", "options": [
       {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"},
       {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
       {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
       {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
+      {"en": "with my grandkids", "es": "con mis nietos", "say": "uiz mai GRAND-kids"},
       {"en": "with a group", "es": "con un grupo", "say": "uiz a grup"},
       {"en": "with my dog", "es": "con mi perro", "say": "uiz mai dog"}
     ]},

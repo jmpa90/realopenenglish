@@ -31,7 +31,7 @@
   "phrases": [
     {"id": "p1", "en": "I'd like {item}, please.", "es": "Quería {item}, por favor.", "say": "aid laik {item} pliis"},
     {"id": "p2", "en": "How much is it?", "es": "¿Cuánto cuesta?", "say": "jau mach is it", "reply": {"en": "It's twenty thousand.", "es": "Cuesta veinte mil.", "say": "its TUEN-ti ZAU-sand"}},
-    {"id": "p3", "en": "I'd like it in {color}.", "es": "Lo quería en {color}.", "say": "aid laik it in {color}"},
+    {"id": "p3", "en": "In {color}, please.", "es": "En {color}, por favor.", "say": "in {color} pliis"},
     {"id": "p4", "en": "Can I see that one, please?", "es": "¿Puedo ver ese, por favor?", "say": "kan ai sii dat uan pliis", "reply": {"en": "Sure. Here you are.", "es": "Claro. Aquí está.", "say": "shur jir iu ar"}},
     {"id": "p5", "en": "Thank you very much.", "es": "Muchas gracias.", "say": "zank iu VE-ri mach"}
   ],
@@ -65,7 +65,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "Can I help you?", "es": "¿En qué te puedo ayudar?", "say": "kan ai jelp iu", "answer": "p1", "keywords": ["like", "please"]},
-    {"id": "q2", "en": "What color do you want?", "es": "¿De qué color lo quieres?", "say": "uat KA-ler du iu uant", "answer": "p3", "keywords": ["like", "in"]},
+    {"id": "q2", "en": "What color do you want?", "es": "¿De qué color lo quieres?", "say": "uat KA-ler du iu uant", "answer": "p3", "keywords": ["in", "please"]},
     {"id": "q3", "en": "Is that all?", "es": "¿Eso es todo?", "say": "is dat ol", "answer": "p5", "keywords": ["thank"]}
   ],
   "review": [

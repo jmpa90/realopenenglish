@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Lo que hace esa persona",
-  "goal_es": "Vas a poder contar qué le gusta hacer a la persona que conoces y que hace ejercicio, cada cuánto lo hace y qué no le gusta.",
+  "goal_es": "Vas a poder contar qué le gusta hacer a la persona que conoces y que hace ejercicio, cuándo o cómo lo hace y qué no le gusta.",
   "slots": [
     {"id": "pal", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien que conoces que hace ejercicio?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
     {"id": "palact", "type": "choice", "ask_es": "¿Qué le gusta hacer?", "options": [
@@ -19,7 +19,7 @@
       {"en": "play tennis", "es": "jugar tenis", "say": "plei TE-nis"},
       {"en": "do yoga", "es": "hacer yoga", "say": "du IOU-ga"}
     ]},
-    {"id": "paloften", "type": "choice", "ask_es": "¿Cada cuánto hace ejercicio?", "options": [
+    {"id": "paloften", "type": "choice", "ask_es": "¿Cuándo o cómo hace ejercicio?", "options": [
       {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
       {"en": "a lot", "es": "harto", "say": "a lat"},
       {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},

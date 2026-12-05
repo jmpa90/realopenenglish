@@ -56,7 +56,7 @@
     "title_es": "At para la hora, on para el día",
     "scene_es": "Le cuentas a alguien a qué hora y qué día puedes.",
     "phrases": ["p2", "p3"],
-    "focus": ["at"],
+    "focus": ["at", "on"],
     "show": {"kind": "missing", "options": ["at", "on"]},
     "text_es": "La hora lleva «at»: «at seven». El día lleva «on»: «on Saturday».",
     "why_es": "En español decimos «a las siete» y «el sábado». En inglés cada uno tiene su palabra: «at» para la hora y «on» para el día: «at seven», «on Saturday»."

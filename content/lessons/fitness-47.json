@@ -29,7 +29,7 @@
   "phrases": [
     {"id": "p1", "en": "I think walking is better than {worse}.", "es": "Creo que caminar es mejor que {worse}.", "say": "ai zink UO-king is BE-ter dan {worse}"},
     {"id": "p2", "en": "I have more energy {energy}.", "es": "Tengo más energía {energy}.", "say": "ai jav mor E-ner-yi {energy}"},
-    {"id": "p3", "en": "I'll walk with you.", "es": "Yo camino contigo.", "say": "ail uok uiz iu"},
+    {"id": "p3", "en": "I'll come with you.", "es": "Yo voy contigo.", "say": "ail kam uiz iu"},
     {"id": "p4", "en": "Do you want to walk with me tomorrow?", "es": "¿Quieres caminar conmigo mañana?", "say": "du iu uant tu uok uiz mi tu-MA-rou", "reply": {"en": "Yes. Let's meet at nine.", "es": "Ya. Juntémonos a las nueve.", "say": "ies lets miit at nain"}},
     {"id": "p5", "en": "It's easier with a friend.", "es": "En compañía es más fácil.", "say": "its II-si-er uiz a frend"}
   ],
@@ -64,7 +64,7 @@
   "dialogue": [
     {"id": "q1", "en": "What do you think is better?", "es": "¿Qué crees que es mejor?", "say": "uat du iu zink is BE-ter", "answer": "p1", "keywords": ["better", "than"]},
     {"id": "q2", "en": "When do you have more energy?", "es": "¿Cuándo tienes más energía?", "say": "uen du iu jav mor E-ner-yi", "answer": "p2", "keywords": ["more", "energy"]},
-    {"id": "q3", "en": "Are you going to come with me?", "es": "¿Vas a venir conmigo?", "say": "ar iu GOU-ing tu kam uiz mi", "answer": "p3", "keywords": ["i'll", "walk"]}
+    {"id": "q3", "en": "Are you going to come with me?", "es": "¿Vas a venir conmigo?", "say": "ar iu GOU-ing tu kam uiz mi", "answer": "p3", "keywords": ["i'll", "come"]}
   ],
   "listen": {
     "title_es": "Dos vecinos hacen planes",
