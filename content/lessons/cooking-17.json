@@ -1,0 +1,319 @@
+{
+  "format": 2,
+  "id": "cooking-17",
+  "topic": "cooking",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Horas, minutos y precios",
+  "goal_es": "Vas a poder decir a qué hora comes en la noche, a qué edad aprendiste a cocinar y cuánto se demora tu plato, y preguntar un precio en la feria.",
+  "slots": [
+    {
+      "id": "dinner",
+      "type": "choice",
+      "ask_es": "¿A qué hora comes en la noche?",
+      "options": [
+        {
+          "en": "seven",
+          "es": "las siete",
+          "say": "SE-ven"
+        },
+        {
+          "en": "seven thirty",
+          "es": "las siete y media",
+          "say": "SE-ven ZER-ti"
+        },
+        {
+          "en": "eight",
+          "es": "las ocho",
+          "say": "eit"
+        },
+        {
+          "en": "eight thirty",
+          "es": "las ocho y media",
+          "say": "eit ZER-ti"
+        },
+        {
+          "en": "nine",
+          "es": "las nueve",
+          "say": "nain"
+        },
+        {
+          "en": "nine thirty",
+          "es": "las nueve y media",
+          "say": "nain ZER-ti"
+        },
+        {
+          "en": "ten",
+          "es": "las diez",
+          "say": "ten"
+        }
+      ]
+    },
+    {
+      "id": "age",
+      "type": "choice",
+      "ask_es": "¿A qué edad aprendiste a cocinar?",
+      "options": [
+        {
+          "en": "eight",
+          "es": "ocho",
+          "say": "eit"
+        },
+        {
+          "en": "ten",
+          "es": "diez",
+          "say": "ten"
+        },
+        {
+          "en": "twelve",
+          "es": "doce",
+          "say": "tuelv"
+        },
+        {
+          "en": "fifteen",
+          "es": "quince",
+          "say": "fif-TIIN"
+        },
+        {
+          "en": "eighteen",
+          "es": "dieciocho",
+          "say": "ei-TIIN"
+        },
+        {
+          "en": "twenty",
+          "es": "veinte",
+          "say": "TUEN-ti"
+        },
+        {
+          "en": "thirty",
+          "es": "treinta",
+          "say": "ZER-ti"
+        },
+        {
+          "en": "forty",
+          "es": "cuarenta",
+          "say": "FOR-ti"
+        }
+      ]
+    },
+    {
+      "id": "ready",
+      "type": "choice",
+      "ask_es": "¿Cuánto se demora tu plato favorito?",
+      "options": [
+        {
+          "en": "ten minutes",
+          "es": "diez minutos",
+          "say": "ten MI-nits"
+        },
+        {
+          "en": "twenty minutes",
+          "es": "veinte minutos",
+          "say": "TUEN-ti MI-nits"
+        },
+        {
+          "en": "thirty minutes",
+          "es": "treinta minutos",
+          "say": "ZER-ti MI-nits"
+        },
+        {
+          "en": "an hour",
+          "es": "una hora",
+          "say": "an AU-er"
+        },
+        {
+          "en": "two hours",
+          "es": "dos horas",
+          "say": "tu AU-ers"
+        },
+        {
+          "en": "three hours",
+          "es": "tres horas",
+          "say": "zrii AU-ers"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "What time do you have dinner?",
+      "es": "¿A qué hora comes en la noche?",
+      "say": "uat taim du iu jav DI-ner",
+      "reply": {
+        "en": "At eight thirty.",
+        "es": "A las ocho y media.",
+        "say": "at eit ZER-ti"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I have dinner at {dinner}.",
+      "es": "En la noche como a {dinner}.",
+      "say": "ai jav DI-ner at {dinner}"
+    },
+    {
+      "id": "p3",
+      "en": "I learned to cook at {age}.",
+      "es": "Aprendí a cocinar a los {age} años.",
+      "say": "ai lernd tu kuk at {age}"
+    },
+    {
+      "id": "p4",
+      "en": "My favorite dish is ready in {ready}.",
+      "es": "Mi plato favorito queda listo en {ready}.",
+      "say": "mai FEI-vrit dish is RE-di in {ready}"
+    },
+    {
+      "id": "p5",
+      "en": "How much is a kilo of tomatoes?",
+      "es": "¿A cuánto está el kilo de tomates?",
+      "say": "jau mach is a KI-lou ov to-MEI-tous",
+      "reply": {
+        "en": "Two thousand.",
+        "es": "A dos mil.",
+        "say": "tu ZAU-sand"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "dinner",
+      "es": "comida de la noche, cena",
+      "say": "DI-ner"
+    },
+    {
+      "en": "ready",
+      "es": "listo, lista",
+      "say": "RE-di"
+    },
+    {
+      "en": "How much",
+      "es": "cuánto (precio)",
+      "say": "jau mach"
+    },
+    {
+      "en": "kilo",
+      "es": "kilo",
+      "say": "KI-lou"
+    },
+    {
+      "en": "tomatoes",
+      "es": "tomates",
+      "say": "to-MEI-tous"
+    }
+  ],
+  "tip": {
+    "id": "what-time",
+    "title_es": "La hora con What time, el precio con How much",
+    "scene_es": "Quieres saber a qué hora come la otra persona en la noche.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "time"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "time",
+        "much"
+      ]
+    },
+    "text_es": "Para preguntar la hora: «What time». Para preguntar el precio: «How much».",
+    "why_es": "En español «¿a qué hora?» y «¿cuánto?» son preguntas distintas, y en inglés también: «What time do you have dinner?» pregunta la hora; «How much is it?» pregunta el precio."
+  },
+  "hunt": [
+    {
+      "en": "dinner",
+      "es": "comida de la noche",
+      "say": "DI-ner"
+    },
+    {
+      "en": "ready",
+      "es": "listo",
+      "say": "RE-di"
+    },
+    {
+      "en": "dinner is ready",
+      "es": "la comida está lista",
+      "say": "DI-ner is RE-di",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "ready",
+      "options": [
+        "ready",
+        "dinner",
+        "kilo"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What time do you have dinner?",
+      "es": "¿A qué hora comes en la noche?",
+      "say": "uat taim du iu jav DI-ner",
+      "answer": "p2",
+      "keywords": [
+        "dinner"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "When did you learn to cook?",
+      "es": "¿Cuándo aprendiste a cocinar?",
+      "say": "uen did iu lern tu kuk",
+      "answer": "p3",
+      "keywords": [
+        "learned"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When is your favorite dish ready?",
+      "es": "¿Cuándo queda listo tu plato favorito?",
+      "say": "uen is ior FEI-vrit dish RE-di",
+      "answer": "p4",
+      "keywords": [
+        "ready"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-7",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "cooking-15",
+      "phrase": "p2"
+    }
+  ]
+}

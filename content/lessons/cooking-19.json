@@ -1,0 +1,317 @@
+{
+  "format": 2,
+  "id": "cooking-19",
+  "topic": "cooking",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Comidas del año",
+  "goal_es": "Vas a poder contar qué preparas en septiembre, en invierno y en verano, y qué comes para el dieciocho.",
+  "slots": [
+    {
+      "id": "sept",
+      "type": "choice",
+      "ask_es": "¿Qué preparas en septiembre?",
+      "options": [
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "a barbecue",
+          "es": "un asado",
+          "say": "a BAR-bi-kiu"
+        },
+        {
+          "en": "anticuchos",
+          "es": "anticuchos",
+          "say": "an-ti-KU-chos"
+        },
+        {
+          "en": "sopaipillas",
+          "es": "sopaipillas",
+          "say": "so-pai-PI-yas"
+        },
+        {
+          "en": "nothing special",
+          "es": "nada especial",
+          "say": "NA-zing SPE-shal"
+        }
+      ]
+    },
+    {
+      "id": "winter",
+      "type": "choice",
+      "ask_es": "¿Qué preparas en invierno?",
+      "options": [
+        {
+          "en": "cazuela",
+          "es": "cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "soup",
+          "es": "sopa",
+          "say": "sup"
+        },
+        {
+          "en": "beans",
+          "es": "porotos",
+          "say": "biins"
+        },
+        {
+          "en": "lentils",
+          "es": "lentejas",
+          "say": "LEN-tils"
+        },
+        {
+          "en": "charquican",
+          "es": "charquicán",
+          "say": "char-ki-KAN"
+        },
+        {
+          "en": "sopaipillas",
+          "es": "sopaipillas",
+          "say": "so-pai-PI-yas"
+        }
+      ]
+    },
+    {
+      "id": "summer",
+      "type": "choice",
+      "ask_es": "¿Qué comes en verano?",
+      "options": [
+        {
+          "en": "salads",
+          "es": "ensaladas",
+          "say": "SA-lads"
+        },
+        {
+          "en": "pastel de choclo",
+          "es": "pastel de choclo",
+          "say": "pas-TEL de CHO-klo"
+        },
+        {
+          "en": "humitas",
+          "es": "humitas",
+          "say": "u-MI-tas"
+        },
+        {
+          "en": "fish",
+          "es": "pescado",
+          "say": "fish"
+        },
+        {
+          "en": "ice cream",
+          "es": "helado",
+          "say": "ais kriim"
+        },
+        {
+          "en": "fruit",
+          "es": "fruta",
+          "say": "frut"
+        }
+      ]
+    },
+    {
+      "id": "eatsep",
+      "type": "choice",
+      "ask_es": "¿Qué comes para el dieciocho?",
+      "options": [
+        {
+          "en": "a lot",
+          "es": "mucho",
+          "say": "a lat"
+        },
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "very little",
+          "es": "muy poco",
+          "say": "VE-ri LI-tol"
+        },
+        {
+          "en": "anticuchos",
+          "es": "anticuchos",
+          "say": "an-ti-KU-chos"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "In September, I make {sept}.",
+      "es": "En septiembre preparo {sept}.",
+      "say": "in sep-TEM-ber ai meik {sept}"
+    },
+    {
+      "id": "p2",
+      "en": "In winter, I make {winter}.",
+      "es": "En invierno preparo {winter}.",
+      "say": "in UIN-ter ai meik {winter}"
+    },
+    {
+      "id": "p3",
+      "en": "In summer, I eat {summer}.",
+      "es": "En verano como {summer}.",
+      "say": "in SA-mer ai iit {summer}"
+    },
+    {
+      "id": "p4",
+      "en": "What do you make in September?",
+      "es": "¿Qué preparas tú en septiembre?",
+      "say": "uat du iu meik in sep-TEM-ber",
+      "reply": {
+        "en": "Empanadas, of course.",
+        "es": "Empanadas, por supuesto.",
+        "say": "em-pa-NA-das ov kors"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "On September eighteenth, I eat {eatsep}.",
+      "es": "Para el dieciocho como {eatsep}.",
+      "say": "on sep-TEM-ber ei-TIINZ ai iit {eatsep}"
+    }
+  ],
+  "words": [
+    {
+      "en": "September",
+      "es": "septiembre",
+      "say": "sep-TEM-ber"
+    },
+    {
+      "en": "winter",
+      "es": "invierno",
+      "say": "UIN-ter"
+    },
+    {
+      "en": "summer",
+      "es": "verano",
+      "say": "SA-mer"
+    },
+    {
+      "en": "eighteenth",
+      "es": "dieciocho (la fecha)",
+      "say": "ei-TIINZ",
+      "note_es": "Para las fechas: September eighteenth es el 18 de septiembre."
+    }
+  ],
+  "tip": {
+    "id": "months-in",
+    "title_es": "In con el mes, on con el día",
+    "scene_es": "Cuentas qué preparas en septiembre.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "In"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "In",
+        "On"
+      ]
+    },
+    "text_es": "Con el mes va «in»: «In September». Con un día exacto va «on»: «On September eighteenth».",
+    "why_es": "En español decimos «en septiembre» y «el dieciocho». En inglés el mes y la estación llevan in («in September», «in winter») y un día exacto lleva on («on September eighteenth»)."
+  },
+  "hunt": [
+    {
+      "en": "September",
+      "es": "septiembre",
+      "say": "sep-TEM-ber"
+    },
+    {
+      "en": "winter",
+      "es": "invierno",
+      "say": "UIN-ter"
+    },
+    {
+      "en": "hot soup",
+      "es": "sopa calentita",
+      "say": "jat sup",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "summer",
+      "options": [
+        "summer",
+        "winter",
+        "September"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you make in September?",
+      "es": "¿Qué preparas en septiembre?",
+      "say": "uat du iu meik in sep-TEM-ber",
+      "answer": "p1",
+      "keywords": [
+        "september"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you make in winter?",
+      "es": "¿Qué preparas en invierno?",
+      "say": "uat du iu meik in UIN-ter",
+      "answer": "p2",
+      "keywords": [
+        "winter"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What do you eat in summer?",
+      "es": "¿Qué comes en verano?",
+      "say": "uat du iu iit in SA-mer",
+      "answer": "p3",
+      "keywords": [
+        "summer"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-17",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-13",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "cooking-9",
+      "phrase": "p1"
+    }
+  ]
+}
