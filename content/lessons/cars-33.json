@@ -1,0 +1,52 @@
+{
+  "format": 2,
+  "id": "cars-33",
+  "topic": "cars",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En la automotora",
+  "goal_es": "Vas a poder pedir que te muestren un auto o una moto, decir qué parte quieres ver, preguntar si es muy caro y dar las gracias.",
+  "slots": [
+    {"id": "seethis", "type": "choice", "ask_es": "¿Qué quieres ver de cerca?", "options": [{"en": "this car", "es": "este auto", "say": "dis kar"}, {"en": "this motorcycle", "es": "esta moto", "say": "dis MOU-ter-sai-kol"}, {"en": "this truck", "es": "esta camioneta", "say": "dis trak"}, {"en": "that car", "es": "ese auto", "say": "dat kar"}]},
+    {"id": "seepart", "type": "choice", "ask_es": "¿Qué parte quieres ver?", "options": [{"en": "the engine", "es": "el motor", "say": "de EN-yin"}, {"en": "the interior", "es": "el interior", "say": "de in-TI-ri-er"}, {"en": "the trunk", "es": "la maleta", "say": "de trank"}, {"en": "the seats", "es": "los asientos", "say": "de siits"}, {"en": "the wheels", "es": "las ruedas", "say": "de uiils"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Excuse me, can I see {seethis}?", "es": "Perdón, ¿puedo ver {seethis}?", "say": "ik-SKIUS mi kan ai sii {seethis}", "reply": {"en": "Of course.", "es": "Claro.", "say": "ov kors"}},
+    {"id": "p2", "en": "I'd like to see {seepart}, please.", "es": "Quisiera ver {seepart}, por favor.", "say": "aid laik tu sii {seepart} pliis"},
+    {"id": "p3", "en": "I can't buy it, but I love it.", "es": "No lo puedo comprar, pero me encanta.", "say": "ai kant bai it bat ai lav it"},
+    {"id": "p4", "en": "Is it very expensive?", "es": "¿Es muy caro?", "say": "is it VE-ri ik-SPEN-siv", "reply": {"en": "It's twenty million pesos.", "es": "Cuesta veinte millones de pesos.", "say": "its TUEN-ti MI-lion PEI-sous"}},
+    {"id": "p5", "en": "Thank you very much.", "es": "Muchas gracias.", "say": "zank iu VE-ri mach"}
+  ],
+  "words": [
+    {"en": "Excuse me", "es": "perdón, disculpa", "say": "ik-SKIUS mi", "note_es": "Para llamar la atención de alguien antes de preguntar."},
+    {"en": "see", "es": "ver", "say": "sii"},
+    {"en": "I'd like", "es": "quisiera", "say": "aid laik", "note_es": "Es más amable que I want."},
+    {"en": "please", "es": "por favor", "say": "pliis"},
+    {"en": "Thank you", "es": "gracias", "say": "zank iu"}
+  ],
+  "tip": {"id": "id-like", "title_es": "Para pedir con amabilidad: I'd like", "scene_es": "Estás en una automotora, frente a un auto que te encanta.", "phrases": ["p2"], "focus": ["I'd like"], "show": {"kind": "missing", "options": ["I'd like", "I like"]}, "text_es": "«I like» es «me gusta». Para pedir algo se dice «I'd like»: quisiera."},
+  "hunt": [
+    {"en": "Excuse me", "es": "perdón", "say": "ik-SKIUS mi"},
+    {"en": "Thank you", "es": "gracias", "say": "zank iu"},
+    {"en": "take a seat", "es": "toma asiento", "say": "teik a siit", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "see", "options": ["see", "thank", "very"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you want to see?", "es": "¿Qué quieres ver?", "say": "uat du iu uant tu sii", "answer": "p2", "keywords": ["like", "see"]},
+    {"id": "q2", "en": "Do you want to buy it?", "es": "¿Lo quieres comprar?", "say": "du iu uant tu bai it", "answer": "p3", "keywords": ["can't", "buy"]},
+    {"id": "q3", "en": "Is that all?", "es": "¿Eso es todo?", "say": "is dat ol", "answer": "p5", "keywords": ["thank"]}
+  ],
+  "review": [
+    {"lesson": "cars-19", "phrase": "p2"},
+    {"lesson": "cars-31", "phrase": "p1"},
+    {"lesson": "cars-29", "phrase": "p1"}
+  ]
+}
