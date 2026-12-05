@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "id": "crafts-49",
+  "topic": "crafts",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mis manos cuando era joven",
+  "goal_es": "Vas a poder contar qué hacías con tus manos cuando eras joven, qué te encantaba, qué haces ahora y preguntarle a alguien si hacía cosas hace años.",
+  "slots": [
+    {"id": "youngdid", "type": "choice", "ask_es": "Cuando eras joven, ¿qué hacías con tus manos?", "options": [
+      {"en": "made my clothes", "es": "me hacía mi ropa", "say": "meid mai klous"},
+      {"en": "made toys", "es": "hacía juguetes", "say": "meid tois"},
+      {"en": "knitted a little", "es": "tejía un poco", "say": "NI-tid a LI-tol"},
+      {"en": "drew a lot", "es": "dibujaba mucho", "say": "dru a lat"},
+      {"en": "fixed things", "es": "arreglaba cosas", "say": "fikst zings"},
+      {"en": "helped my mom", "es": "ayudaba a mi mamá", "say": "jelpt mai mam"},
+      {"en": "helped my dad", "es": "ayudaba a mi papá", "say": "jelpt mai dad"},
+      {"en": "made very little", "es": "hacía muy poco", "say": "meid VE-ri LI-tol"}
+    ]},
+    {"id": "lovedy", "type": "choice", "ask_es": "¿Qué te encantaba?", "options": [
+      {"en": "drawing", "es": "dibujar", "say": "DRO-ing"},
+      {"en": "painting", "es": "pintar", "say": "PEIN-ting"},
+      {"en": "sewing", "es": "coser", "say": "SOU-ing"},
+      {"en": "knitting", "es": "tejer", "say": "NI-ting"},
+      {"en": "working with wood", "es": "trabajar con madera", "say": "UER-king uiz uud"},
+      {"en": "fixing things", "es": "arreglar cosas", "say": "FIK-sing zings"},
+      {"en": "learning", "es": "aprender", "say": "LER-ning"}
+    ]},
+    {"id": "nowc", "type": "choice", "ask_es": "¿Y ahora qué haces?", "options": [
+      {"en": "more things", "es": "más cosas", "say": "mor zings"},
+      {"en": "fewer things", "es": "menos cosas", "say": "FIU-er zings"},
+      {"en": "better things", "es": "cosas mejores", "say": "BE-ter zings"},
+      {"en": "bigger things", "es": "cosas más grandes", "say": "BI-guer zings"},
+      {"en": "things for fun", "es": "cosas por gusto", "say": "zings for fan"},
+      {"en": "the same things", "es": "las mismas cosas", "say": "de seim zings"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "When I was young, I {youngdid}.", "es": "Cuando era joven, {youngdid}.", "say": "uen ai uas iang ai {youngdid}"},
+    {"id": "p2", "en": "I loved {lovedy}.", "es": "Me encantaba {lovedy}.", "say": "ai lavd {lovedy}"},
+    {"id": "p3", "en": "Now I make {nowc}.", "es": "Ahora hago {nowc}.", "say": "nau ai meik {nowc}"},
+    {"id": "p4", "en": "Did you make things years ago?", "es": "¿Hacías cosas a mano hace años?", "say": "did iu meik zings yirs a-GOU",
+     "reply": {"en": "Yes, I made toys.", "es": "Sí, hacía juguetes.", "say": "ies ai meid tois"}},
+    {"id": "p5", "en": "I still love to make things.", "es": "Todavía me encanta hacer cosas.", "say": "ai stil lav tu meik zings"}
+  ],
+  "words": [
+    {"en": "young", "es": "joven", "say": "iang"},
+    {"en": "loved", "es": "me encantaba", "say": "lavd"},
+    {"en": "years ago", "es": "hace años", "say": "yirs a-GOU"},
+    {"en": "still", "es": "todavía", "say": "stil"}
+  ],
+  "tip": {
+    "id": "when-i-was",
+    "title_es": "De cuando eras joven: When I was",
+    "scene_es": "Le cuentas a alguien qué hacías con tus manos cuando eras joven.",
+    "phrases": ["p1"],
+    "focus": ["was"],
+    "show": {"kind": "missing", "options": ["was", "am"]},
+    "text_es": "Para hablar de antes: «When I was young». «Am» es para ahora.",
+    "why_es": "I'm es para ahora: «I'm tired». Para una época que ya pasó se usa was: «When I was young». Después va lo que hacías, también en pasado: «I made toys», «I drew a lot»."
+  },
+  "hunt": [
+    {"en": "young", "es": "joven", "say": "iang"},
+    {"en": "still", "es": "todavía", "say": "stil"},
+    {"en": "years ago", "es": "hace años", "say": "yirs a-GOU"}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "still", "options": ["still", "young", "ago"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did you do back then?", "es": "¿Qué hacías en esos años?", "say": "uat did iu du bak den", "answer": "p1", "keywords": ["young"]},
+    {"id": "q2", "en": "What did you love?", "es": "¿Qué te encantaba?", "say": "uat did iu lav", "answer": "p2", "keywords": ["loved"]},
+    {"id": "q3", "en": "What do you make now?", "es": "¿Qué haces ahora?", "say": "uat du iu meik nau", "answer": "p3", "keywords": ["now"]}
+  ],
+  "review": [
+    {"lesson": "crafts-47", "phrase": "p1"},
+    {"lesson": "crafts-45", "phrase": "p1"},
+    {"lesson": "crafts-43", "phrase": "p1"}
+  ]
+}

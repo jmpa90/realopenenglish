@@ -1,0 +1,78 @@
+{
+  "format": 2,
+  "id": "crafts-29",
+  "topic": "crafts",
+  "lesson": 29,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Estoy haciendo algo",
+  "goal_es": "Vas a poder preguntar «¿qué estás haciendo?», decir qué estás haciendo ahora con tus manos y que estás trabajando en algo nuevo.",
+  "slots": [
+    {"id": "nowmaking", "type": "choice", "ask_es": "Imagina que ahora mismo estás haciendo algo. ¿Qué es?", "options": [
+      {"en": "a scarf", "es": "una bufanda", "say": "a skarf"},
+      {"en": "a blanket", "es": "una manta", "say": "a BLAN-ket"},
+      {"en": "a sweater", "es": "un suéter", "say": "a SUE-ter"},
+      {"en": "a bag", "es": "un bolso", "say": "a bag"},
+      {"en": "a gift", "es": "un regalo", "say": "a guift"},
+      {"en": "a toy", "es": "un juguete", "say": "a toi"},
+      {"en": "a table", "es": "una mesa", "say": "a TEI-bol"},
+      {"en": "a painting", "es": "un cuadro", "say": "a PEIN-ting"}
+    ]},
+    {"id": "nowact", "type": "choice", "ask_es": "¿Y qué haces en este momento?", "options": [
+      {"en": "knitting", "es": "tejiendo", "say": "NI-ting"},
+      {"en": "sewing", "es": "cosiendo", "say": "SOU-ing"},
+      {"en": "embroidering", "es": "bordando", "say": "im-BROI-de-ring"},
+      {"en": "painting", "es": "pintando", "say": "PEIN-ting"},
+      {"en": "drawing", "es": "dibujando", "say": "DRO-ing"},
+      {"en": "cutting", "es": "cortando", "say": "KA-ting"},
+      {"en": "sanding", "es": "lijando", "say": "SAN-ding"},
+      {"en": "gluing", "es": "pegando", "say": "GLU-ing"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What are you doing?", "es": "¿Qué estás haciendo?", "say": "uat ar iu DU-ing",
+     "reply": {"en": "I'm making a scarf.", "es": "Estoy haciendo una bufanda.", "say": "aim MEI-king a skarf"}},
+    {"id": "p2", "en": "I'm making {nowmaking}.", "es": "Estoy haciendo {nowmaking}.", "say": "aim MEI-king {nowmaking}"},
+    {"id": "p3", "en": "Now I'm {nowact}.", "es": "Ahora estoy {nowact}.", "say": "nau aim {nowact}"},
+    {"id": "p4", "en": "I'm working on something new.", "es": "Estoy trabajando en algo nuevo.", "say": "aim UER-king on SAM-zing nu"},
+    {"id": "p5", "en": "I'm at home, making things.", "es": "Estoy en la casa, haciendo cosas.", "say": "aim at joum MEI-king zings"}
+  ],
+  "words": [
+    {"en": "doing", "es": "haciendo", "say": "DU-ing"},
+    {"en": "making", "es": "haciendo (algo con tus manos)", "say": "MEI-king"},
+    {"en": "working", "es": "trabajando", "say": "UER-king"},
+    {"en": "home", "es": "casa", "say": "joum", "note_es": "At home es «en la casa»."}
+  ],
+  "tip": {
+    "id": "im-ing",
+    "title_es": "Estoy haciendo: I'm making",
+    "scene_es": "Te preguntan qué estás haciendo ahora.",
+    "phrases": ["p2"],
+    "focus": ["I'm"],
+    "show": {"kind": "match", "chunks": [{"es": "Estoy", "en": "I'm"}, {"es": "haciendo", "en": "making"}, {"es": "{nowmaking}", "en": "{nowmaking}"}]},
+    "text_es": "«Estoy» es «I'm», y la acción termina en «-ing»: «making».",
+    "why_es": "Para lo que está pasando ahora mismo: I'm y la acción con -ing. «I'm making a scarf», «I'm knitting». «I make scarves» es lo de siempre; «I'm making a scarf» es en este momento."
+  },
+  "hunt": [
+    {"en": "making", "es": "haciendo", "say": "MEI-king"},
+    {"en": "doing", "es": "haciendo", "say": "DU-ing"},
+    {"en": "work in progress", "es": "trabajo en proceso", "say": "uerk in PRA-gres", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "working", "options": ["working", "doing", "home"]},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you making?", "es": "¿Qué estás haciendo?", "say": "uat ar iu MEI-king", "answer": "p2", "keywords": ["making"]},
+    {"id": "q2", "en": "What are you doing now?", "es": "¿Qué haces en este momento?", "say": "uat ar iu DU-ing nau", "answer": "p3", "keywords": ["now"]},
+    {"id": "q3", "en": "Is it a new project?", "es": "¿Es un proyecto nuevo?", "say": "is it a nu PRA-yekt", "answer": "p4", "keywords": ["working", "new"]}
+  ],
+  "review": [
+    {"lesson": "crafts-27", "phrase": "p1"},
+    {"lesson": "crafts-25", "phrase": "p1"},
+    {"lesson": "crafts-23", "phrase": "p1"}
+  ]
+}

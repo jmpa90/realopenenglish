@@ -1,0 +1,101 @@
+{
+  "format": 2,
+  "id": "crafts-35",
+  "topic": "crafts",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Me puedes ayudar?",
+  "goal_es": "Vas a poder pedir ayuda, pedir que te muestren algo, decir qué te gustaría aprender, pedir un momento y pedir algo prestado.",
+  "slots": [
+    {"id": "showme", "type": "choice", "ask_es": "En una clase, ¿qué pedirías que te muestren?", "options": [
+      {"en": "this stitch", "es": "este punto", "say": "dis stich"},
+      {"en": "that again", "es": "eso otra vez", "say": "dat a-GUEN"},
+      {"en": "how to start", "es": "cómo empezar", "say": "jau tu start"},
+      {"en": "how to finish", "es": "cómo terminar", "say": "jau tu FI-nish"},
+      {"en": "the first step", "es": "el primer paso", "say": "de ferst step"},
+      {"en": "an easy way", "es": "una forma fácil", "say": "an II-si uei"}
+    ]},
+    {"id": "cantdo", "type": "choice", "ask_es": "¿Qué no sabes hacer todavía?", "options": [
+      {"en": "knit", "es": "tejer", "say": "nit"},
+      {"en": "crochet", "es": "tejer a crochet", "say": "krou-SHEI"},
+      {"en": "sew", "es": "coser", "say": "sou"},
+      {"en": "embroider", "es": "bordar", "say": "im-BROI-der"},
+      {"en": "paint", "es": "pintar", "say": "peint"},
+      {"en": "draw", "es": "dibujar", "say": "dro"},
+      {"en": "make pottery", "es": "hacer cerámica", "say": "meik PA-te-ri"},
+      {"en": "work with wood", "es": "trabajar con madera", "say": "uerk uiz uud"}
+    ]},
+    {"id": "borrow", "type": "choice", "ask_es": "¿Qué pedirías prestado?", "options": [
+      {"en": "the scissors", "es": "la tijera", "say": "de SI-sers"},
+      {"en": "the glue", "es": "el pegamento", "say": "de glu"},
+      {"en": "a needle", "es": "una aguja", "say": "a NII-dol"},
+      {"en": "a pencil", "es": "un lápiz", "say": "a PEN-sil"},
+      {"en": "a ruler", "es": "una regla", "say": "a RU-ler"},
+      {"en": "a tape measure", "es": "una huincha de medir", "say": "a teip ME-yer"},
+      {"en": "a hammer", "es": "un martillo", "say": "a JA-mer"},
+      {"en": "a brush", "es": "un pincel", "say": "a brash"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Can you help me, please?", "es": "¿Me puedes ayudar, por favor?", "say": "kan iu jelp mi pliis",
+     "reply": {"en": "Sure. I can help you.", "es": "Claro. Te puedo ayudar.", "say": "shur ai kan jelp iu"}},
+    {"id": "p2", "en": "Please show me {showme}.", "es": "Por favor, muéstrame {showme}.", "say": "pliis shou mi {showme}"},
+    {"id": "p3", "en": "I'd like to learn to {cantdo}.", "es": "Quisiera aprender a {cantdo}.", "say": "aid laik tu lern tu {cantdo}"},
+    {"id": "p4", "en": "Just a moment, please.", "es": "Un momento, por favor.", "say": "yast a MOU-ment pliis"},
+    {"id": "p5", "en": "Excuse me, can I use {borrow}?", "es": "Perdón, ¿puedo usar {borrow}?", "say": "ik-SKIUS mi kan ai ius {borrow}",
+     "reply": {"en": "Sure. Here you are.", "es": "Claro. Aquí está.", "say": "shur jir iu ar"}}
+  ],
+  "words": [
+    {"en": "help me", "es": "ayudarme", "say": "jelp mi"},
+    {"en": "show me", "es": "muéstrame, mostrarme", "say": "shou mi"},
+    {"en": "Just", "es": "solo", "say": "yast"},
+    {"en": "a moment", "es": "un momento", "say": "a MOU-ment"},
+    {"en": "use", "es": "usar", "say": "ius"}
+  ],
+  "tip": {
+    "id": "can-you",
+    "title_es": "Para pedirle algo a otro: Can you",
+    "scene_es": "En un taller, le pides ayuda a quien sabe más.",
+    "phrases": ["p1"],
+    "focus": ["Can you"],
+    "show": {"kind": "missing", "options": ["Can you", "Can I"]},
+    "text_es": "«¿Me puedes ayudar?» es «Can you help me?». Primero «Can you», después la acción.",
+    "why_es": "Para pedirle algo a otra persona: Can you y la acción. «Can you help me, please?». Para pedir permiso para ti es Can I: «Can I use the scissors?»."
+  },
+  "hunt": [
+    {"en": "help", "es": "ayuda, ayudar", "say": "jelp"},
+    {"en": "show me", "es": "muéstrame", "say": "shou mi"},
+    {"en": "like this", "es": "así", "say": "laik dis", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "moment", "options": ["moment", "help", "show"]},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you need?", "es": "¿Qué necesitas?", "say": "uat du iu niid", "answer": "p2", "keywords": ["show"]},
+    {"id": "q2", "en": "What do you want to learn?", "es": "¿Qué quieres aprender?", "say": "uat du iu uant tu lern", "answer": "p3", "keywords": ["like", "learn"]},
+    {"id": "q3", "en": "Are you ready?", "es": "¿Estás [listo/a]?", "say": "ar iu RE-di", "answer": "p4", "keywords": ["moment"]}
+  ],
+  "review": [
+    {"lesson": "crafts-33", "phrase": "p1"},
+    {"lesson": "crafts-31", "phrase": "p1"},
+    {"lesson": "crafts-29", "phrase": "p3"}
+  ],
+  "listen": {
+    "title_es": "Dos personas en un taller",
+    "lines": [
+      {"who": "a", "en": "Excuse me, can you help me?", "es": "Perdón, ¿me puedes ayudar?", "say": "ik-SKIUS mi kan iu jelp mi"},
+      {"who": "b", "en": "Sure. What are you making?", "es": "Claro. ¿Qué estás haciendo?", "say": "shur uat ar iu MEI-king"},
+      {"who": "a", "en": "Something new. Can you show me this stitch?", "es": "Algo nuevo. ¿Me muestras este punto?", "say": "SAM-zing nu kan iu shou mi dis stich"},
+      {"who": "b", "en": "Sure. Just a moment, please.", "es": "Claro. Un momento, por favor.", "say": "shur yast a MOU-ment pliis"}
+    ],
+    "gloss": [
+      {"en": "Sure", "es": "claro", "say": "shur"}
+    ],
+    "about_es": ["De pedir ayuda en un taller", "De una fiesta", "De un viaje"]
+  }
+}

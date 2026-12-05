@@ -1,0 +1,98 @@
+{
+  "format": 2,
+  "id": "crafts-9",
+  "topic": "crafts",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hice con mis manos",
+  "goal_es": "Vas a poder contar lo que hiciste: cuándo trabajaste en tu proyecto, qué compraste, de dónde aprendiste y dónde fuiste este mes.",
+  "slots": [
+    {"id": "workwhen", "type": "choice", "ask_es": "¿Cuándo trabajaste en tu proyecto la última vez?", "options": [
+      {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"},
+      {"en": "on Saturday", "es": "el sábado", "say": "on SA-ter-dei"},
+      {"en": "last weekend", "es": "el fin de semana pasado", "say": "last UIIK-end"},
+      {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
+      {"en": "this week", "es": "esta semana", "say": "dis uiik"}
+    ]},
+    {"id": "bought", "type": "choice", "ask_es": "¿Qué compraste hace poco para tus cosas?", "options": [
+      {"en": "yarn", "es": "Compré lana", "say": "iarn"},
+      {"en": "thread", "es": "Compré hilo", "say": "zred"},
+      {"en": "fabric", "es": "Compré tela", "say": "FA-brik"},
+      {"en": "paint", "es": "Compré pintura", "say": "peint"},
+      {"en": "wood", "es": "Compré madera", "say": "uud"},
+      {"en": "paper", "es": "Compré papel", "say": "PEI-per"},
+      {"en": "glue", "es": "Compré pegamento", "say": "glu"},
+      {"en": "nothing", "es": "No compré nada", "say": "NA-zing"}
+    ]},
+    {"id": "learnfrom", "type": "choice", "ask_es": "¿De dónde aprendiste más?", "options": [
+      {"en": "videos", "es": "con videos", "say": "VI-di-ous"},
+      {"en": "a class", "es": "en un taller", "say": "a klas"},
+      {"en": "my mom", "es": "de mi mamá", "say": "mai mam"},
+      {"en": "my grandma", "es": "de mi abuela", "say": "mai GRAN-ma"},
+      {"en": "my friends", "es": "de mis amigos", "say": "mai frends"},
+      {"en": "books", "es": "con libros", "say": "buks"},
+      {"en": "magazines", "es": "con revistas", "say": "MA-ga-sins"},
+      {"en": "my mistakes", "es": "de mis errores", "say": "mai mis-TEIKS"}
+    ]},
+    {"id": "wentc", "type": "choice", "ask_es": "¿Dónde fuiste este mes?", "options": [
+      {"en": "to a fair", "es": "fui a una feria de artesanía", "say": "tu a fer"},
+      {"en": "to a class", "es": "fui a un taller", "say": "tu a klas"},
+      {"en": "to the market", "es": "fui a la feria", "say": "tu de MAR-ket"},
+      {"en": "to the store", "es": "fui a la tienda", "say": "tu de stor"},
+      {"en": "to the mall", "es": "fui al mall", "say": "tu de mol"},
+      {"en": "downtown", "es": "fui al centro", "say": "daun-TAUN"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I worked on my project {workwhen}.", "es": "Trabajé en mi proyecto {workwhen}.", "say": "ai uerkt on mai PRA-yekt {workwhen}"},
+    {"id": "p2", "en": "I bought {bought}.", "es": "{bought}.", "say": "ai bot {bought}"},
+    {"id": "p3", "en": "I learned a lot from {learnfrom}.", "es": "Aprendí mucho {learnfrom}.", "say": "ai lernd a lat from {learnfrom}"},
+    {"id": "p4", "en": "I liked it a lot.", "es": "Me gustó mucho.", "say": "ai laikt it a lat"},
+    {"id": "p5", "en": "I went {wentc} this month.", "es": "Este mes {wentc}.", "say": "ai uent {wentc} dis manz"}
+  ],
+  "words": [
+    {"en": "worked", "es": "trabajé", "say": "uerkt"},
+    {"en": "bought", "es": "compré", "say": "bot"},
+    {"en": "learned", "es": "aprendí", "say": "lernd"},
+    {"en": "a lot", "es": "mucho", "say": "a lat"},
+    {"en": "from", "es": "de, desde", "say": "from"},
+    {"en": "liked", "es": "me gustó", "say": "laikt"},
+    {"en": "went", "es": "fui", "say": "uent"},
+    {"en": "this month", "es": "este mes", "say": "dis manz"}
+  ],
+  "tip": {
+    "id": "past-ed",
+    "title_es": "Lo que ya hiciste termina en -ed",
+    "scene_es": "Cuentas cuándo trabajaste en tu proyecto.",
+    "phrases": ["p1"],
+    "focus": ["worked"],
+    "show": {"kind": "missing", "options": ["worked", "work"]},
+    "text_es": "Lo que ya hiciste termina en «-ed»: «I worked». «I work» es lo de siempre.",
+    "why_es": "Para contar algo que ya pasó, a muchas acciones se les agrega -ed: work, worked; learn, learned; like, liked. Algunas cambian entera y hay que aprenderlas así: buy, bought; go, went."
+  },
+  "hunt": [
+    {"en": "bought", "es": "compré", "say": "bot"},
+    {"en": "learned", "es": "aprendí", "say": "lernd"},
+    {"en": "I made this", "es": "esto lo hice yo", "say": "ai meid dis", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "bought", "options": ["bought", "from", "month"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "learned", "options": ["learned", "project", "month"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When did you work on your project?", "es": "¿Cuándo trabajaste en tu proyecto?", "say": "uen did iu uerk on ior PRA-yekt", "answer": "p1", "keywords": ["worked"]},
+    {"id": "q2", "en": "What did you buy?", "es": "¿Qué compraste?", "say": "uat did iu bai", "answer": "p2", "keywords": ["bought"]},
+    {"id": "q3", "en": "How did you learn?", "es": "¿Cómo aprendiste?", "say": "jau did iu lern", "answer": "p3", "keywords": ["learned", "from"]}
+  ],
+  "review": [
+    {"lesson": "crafts-8", "phrase": "p1"},
+    {"lesson": "crafts-7", "phrase": "p3"},
+    {"lesson": "crafts-5", "phrase": "p1"}
+  ]
+}

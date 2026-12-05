@@ -1,0 +1,86 @@
+{
+  "format": 2,
+  "id": "crafts-19",
+  "topic": "crafts",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi año con las manos",
+  "goal_es": "Vas a poder decir a qué edad empezaste a hacer cosas, qué haces en diciembre, cuántos días a la semana haces cosas y preguntar cuánto dura una clase.",
+  "slots": [
+    {"id": "startage", "type": "choice", "ask_es": "¿A qué edad empezaste a hacer cosas a mano, más o menos?", "options": [
+      {"en": "seven", "es": "siete", "say": "SE-ven"},
+      {"en": "ten", "es": "diez", "say": "ten"},
+      {"en": "fifteen", "es": "quince", "say": "fif-TIIN"},
+      {"en": "twenty", "es": "veinte", "say": "TUEN-ti"},
+      {"en": "thirty", "es": "treinta", "say": "ZER-ti"},
+      {"en": "forty", "es": "cuarenta", "say": "FOR-ti"},
+      {"en": "fifty", "es": "cincuenta", "say": "FIF-ti"},
+      {"en": "sixty", "es": "sesenta", "say": "SIKS-ti"}
+    ]},
+    {"id": "dec", "type": "choice", "ask_es": "¿Qué haces en diciembre?", "options": [
+      {"en": "make gifts", "es": "hago regalos", "say": "meik guifts"},
+      {"en": "make cards", "es": "hago tarjetas", "say": "meik kards"},
+      {"en": "make Christmas things", "es": "hago cosas de Navidad", "say": "meik KRIS-mas zings"},
+      {"en": "make a lot", "es": "hago muchas cosas", "say": "meik a lat"},
+      {"en": "make very little", "es": "hago muy poco", "say": "meik VE-ri LI-tol"},
+      {"en": "rest", "es": "descanso", "say": "rest"}
+    ]},
+    {"id": "dweek", "type": "choice", "ask_es": "¿Cuántos días a la semana haces cosas?", "options": [
+      {"en": "one day", "es": "un día", "say": "uan dei"},
+      {"en": "two days", "es": "dos días", "say": "tu deis"},
+      {"en": "three days", "es": "tres días", "say": "zrii deis"},
+      {"en": "four days", "es": "cuatro días", "say": "for deis"},
+      {"en": "five days", "es": "cinco días", "say": "faiv deis"},
+      {"en": "six days", "es": "seis días", "say": "siks deis"},
+      {"en": "seven days", "es": "los siete días", "say": "SE-ven deis"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I started to make things at {startage}.", "es": "Empecé a hacer cosas a los {startage} años.", "say": "ai STAR-tid tu meik zings at {startage}"},
+    {"id": "p2", "en": "In December, I {dec}.", "es": "En diciembre {dec}.", "say": "in di-SEM-ber ai {dec}"},
+    {"id": "p3", "en": "I make things {dweek} a week.", "es": "Hago cosas {dweek} a la semana.", "say": "ai meik zings {dweek} a uiik"},
+    {"id": "p4", "en": "How long is the class?", "es": "¿Cuánto dura la clase?", "say": "jau long is de klas",
+     "reply": {"en": "Two hours.", "es": "Dos horas.", "say": "tu AU-ers"}},
+    {"id": "p5", "en": "What month is the craft fair?", "es": "¿En qué mes es la feria de artesanía?", "say": "uat manz is de kraft fer",
+     "reply": {"en": "In November.", "es": "En noviembre.", "say": "in nou-VEM-ber"}}
+  ],
+  "words": [
+    {"en": "started", "es": "empecé", "say": "STAR-tid"},
+    {"en": "In December", "es": "en diciembre", "say": "in di-SEM-ber"},
+    {"en": "long", "es": "largo; con How, «cuánto dura»", "say": "long"},
+    {"en": "craft fair", "es": "feria de artesanía", "say": "kraft fer"}
+  ],
+  "tip": {
+    "id": "months-in",
+    "title_es": "El mes va con In",
+    "scene_es": "Cuentas qué haces en diciembre.",
+    "phrases": ["p2"],
+    "focus": ["In"],
+    "show": {"kind": "missing", "options": ["In", "On"]},
+    "text_es": "El mes va con «In»: «In December». «On» es para los días.",
+    "why_es": "En español decimos «en diciembre» y «el lunes». En inglés el mes lleva In, «In December», y el día lleva on, «on Monday»."
+  },
+  "hunt": [
+    {"en": "December", "es": "diciembre", "say": "di-SEM-ber"},
+    {"en": "craft fair", "es": "feria de artesanía", "say": "kraft fer"},
+    {"en": "handmade gifts", "es": "regalos hechos a mano", "say": "jand-MEID guifts", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "December", "options": ["December", "week", "started"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When did you start to make things?", "es": "¿Cuándo empezaste a hacer cosas?", "say": "uen did iu start tu meik zings", "answer": "p1", "keywords": ["started", "at"]},
+    {"id": "q2", "en": "What do you do in December?", "es": "¿Qué haces en diciembre?", "say": "uat du iu du in di-SEM-ber", "answer": "p2", "keywords": ["december"]},
+    {"id": "q3", "en": "How many days a week?", "es": "¿Cuántos días a la semana?", "say": "jau ME-ni deis a uiik", "answer": "p3", "keywords": ["week"]}
+  ],
+  "review": [
+    {"lesson": "crafts-17", "phrase": "p2"},
+    {"lesson": "crafts-15", "phrase": "p2"},
+    {"lesson": "crafts-10", "phrase": "p3"}
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "format": 2,
+  "id": "crafts-11",
+  "topic": "crafts",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que voy a hacer",
+  "goal_es": "Vas a poder decir que vas a hacer cosas este fin de semana, qué vas a hacer mañana y cómo va a quedar, y preguntarle a alguien qué va a hacer.",
+  "slots": [
+    {"id": "cplan", "type": "choice", "ask_es": "¿Qué vas a hacer mañana con tus manos?", "options": [
+      {"en": "knit a little", "es": "tejer un poco", "say": "nit a LI-tol"},
+      {"en": "sew a little", "es": "coser un poco", "say": "sou a LI-tol"},
+      {"en": "paint a little", "es": "pintar un poco", "say": "peint a LI-tol"},
+      {"en": "work with wood", "es": "trabajar con madera", "say": "uerk uiz uud"},
+      {"en": "finish my project", "es": "terminar mi proyecto", "say": "FI-nish mai PRA-yekt"},
+      {"en": "start something new", "es": "empezar algo nuevo", "say": "start SAM-zing nu"},
+      {"en": "buy materials", "es": "comprar materiales", "say": "bai ma-TI-ri-als"},
+      {"en": "rest my hands", "es": "descansar las manos", "say": "rest mai jands"}
+    ]},
+    {"id": "willbe", "type": "choice", "ask_es": "¿Cómo crees que va a quedar tu proyecto?", "options": [
+      {"en": "beautiful", "es": "lindo", "say": "BIU-ti-ful"},
+      {"en": "great", "es": "excelente", "say": "greit"},
+      {"en": "good", "es": "bueno", "say": "gud"},
+      {"en": "OK", "es": "bien", "say": "ou-KEI"},
+      {"en": "perfect", "es": "perfecto", "say": "PER-fekt"},
+      {"en": "different", "es": "distinto", "say": "DI-frent"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to make things this weekend.", "es": "Este fin de semana voy a hacer cosas.", "say": "aim GOU-ing tu meik zings dis UIIK-end"},
+    {"id": "p2", "en": "I'm going to {cplan} tomorrow.", "es": "Mañana voy a {cplan}.", "say": "aim GOU-ing tu {cplan} tu-MA-rou"},
+    {"id": "p3", "en": "It's going to be {willbe}.", "es": "Va a quedar {willbe}.", "say": "its GOU-ing tu bi {willbe}"},
+    {"id": "p4", "en": "What are you going to make?", "es": "¿Qué vas a hacer tú?", "say": "uat ar iu GOU-ing tu meik"},
+    {"id": "p5", "en": "Are you going to finish it this week?", "es": "¿Lo vas a terminar esta semana?", "say": "ar iu GOU-ing tu FI-nish it dis uiik"}
+  ],
+  "words": [
+    {"en": "I'm going to", "es": "voy a", "say": "aim GOU-ing tu", "note_es": "Después va la acción: I'm going to make."},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "be", "es": "ser, estar, quedar", "say": "bi"},
+    {"en": "finish", "es": "terminar", "say": "FI-nish"}
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "Voy a: I'm going to",
+    "scene_es": "Cuentas qué vas a hacer mañana con tus manos.",
+    "phrases": ["p2"],
+    "focus": ["I'm going to"],
+    "show": {"kind": "match", "chunks": [{"es": "Voy a", "en": "I'm going to"}, {"es": "{cplan}", "en": "{cplan}"}, {"es": "mañana", "en": "tomorrow"}]},
+    "text_es": "«Voy a» es «I'm going to» y después va la acción. «Tomorrow» va al final.",
+    "why_es": "Para decir lo que vas a hacer: I'm going to y la acción. «I'm going to sew a little tomorrow». No se dice «I go to sew». Para una cosa: «It's going to be beautiful»."
+  },
+  "hunt": [
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "coming soon", "es": "muy pronto", "say": "KA-ming sun", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "be", "options": ["be", "to", "tomorrow"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "tomorrow", "options": ["tomorrow", "be", "finish"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Are you going to make things?", "es": "¿Vas a hacer cosas?", "say": "ar iu GOU-ing tu meik zings", "answer": "p1", "keywords": ["going"]},
+    {"id": "q2", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou", "answer": "p2", "keywords": ["going", "tomorrow"]},
+    {"id": "q3", "en": "How is it going to be?", "es": "¿Cómo va a quedar?", "say": "jau is it GOU-ing tu bi", "answer": "p3", "keywords": ["going", "be"]}
+  ],
+  "review": [
+    {"lesson": "crafts-10", "phrase": "p1"},
+    {"lesson": "crafts-9", "phrase": "p1"},
+    {"lesson": "crafts-8", "phrase": "p1"}
+  ]
+}

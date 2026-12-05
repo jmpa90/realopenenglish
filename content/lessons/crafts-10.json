@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "id": "crafts-10",
+  "topic": "crafts",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo aprendí",
+  "goal_es": "Vas a poder contar cómo aprendiste a hacer cosas, qué no te gustaba en tu infancia, cuál fue tu primer proyecto y preguntar «¿esto lo hiciste tú?».",
+  "slots": [
+    {"id": "learnhow", "type": "choice", "ask_es": "¿Cómo o cuándo aprendiste a hacer cosas a mano?", "options": [
+      {"en": "as a kid", "es": "en mi infancia", "say": "as a kid"},
+      {"en": "at school", "es": "en el colegio", "say": "at skul"},
+      {"en": "at home", "es": "en mi casa", "say": "at joum"},
+      {"en": "in a class", "es": "en un taller", "say": "in a klas"},
+      {"en": "with videos", "es": "con videos", "say": "uiz VI-di-ous"},
+      {"en": "on my own", "es": "por mi cuenta", "say": "on mai oun"},
+      {"en": "as an adult", "es": "de grande", "say": "as an a-DALT"},
+      {"en": "not long ago", "es": "hace poco", "say": "nat long a-GOU"}
+    ]},
+    {"id": "kidno", "type": "choice", "ask_es": "En tu infancia, ¿qué no te gustaba hacer?", "options": [
+      {"en": "sew", "es": "coser", "say": "sou"},
+      {"en": "knit", "es": "tejer", "say": "nit"},
+      {"en": "draw", "es": "dibujar", "say": "dro"},
+      {"en": "paint", "es": "pintar", "say": "peint"},
+      {"en": "study", "es": "estudiar", "say": "STA-di"},
+      {"en": "clean", "es": "hacer aseo", "say": "kliin"},
+      {"en": "cook", "es": "cocinar", "say": "kuk"},
+      {"en": "read", "es": "leer", "say": "riid"}
+    ]},
+    {"id": "firstp", "type": "choice", "ask_es": "¿Cuál fue tu primer proyecto?", "options": [
+      {"en": "a scarf", "es": "una bufanda", "say": "a skarf"},
+      {"en": "a drawing", "es": "un dibujo", "say": "a DRO-ing"},
+      {"en": "a painting", "es": "un cuadro", "say": "a PEIN-ting"},
+      {"en": "a toy", "es": "un juguete", "say": "a toi"},
+      {"en": "a card", "es": "una tarjeta", "say": "a kard"},
+      {"en": "a bag", "es": "un bolso", "say": "a bag"},
+      {"en": "a small box", "es": "una cajita", "say": "a smol baks"},
+      {"en": "a doll's dress", "es": "un vestido de muñeca", "say": "a dals dres"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I learned to make things {learnhow}.", "es": "Aprendí a hacer cosas {learnhow}.", "say": "ai lernd tu meik zings {learnhow}"},
+    {"id": "p2", "en": "I didn't like to {kidno} as a kid.", "es": "En mi infancia no me gustaba {kidno}.", "say": "ai DI-dent laik tu {kidno} as a kid"},
+    {"id": "p3", "en": "My first project was {firstp}.", "es": "Mi primer proyecto fue {firstp}.", "say": "mai ferst PRA-yekt uas {firstp}"},
+    {"id": "p4", "en": "Did you make this?", "es": "¿Esto lo hiciste tú?", "say": "did iu meik dis"},
+    {"id": "p5", "en": "Where did you learn to do that?", "es": "¿Dónde aprendiste a hacer eso?", "say": "uer did iu lern tu du dat"}
+  ],
+  "words": [
+    {"en": "I didn't", "es": "yo no (en el pasado)", "say": "ai DI-dent", "note_es": "Va antes de la acción: I didn't like."},
+    {"en": "as a kid", "es": "en mi infancia", "say": "as a kid"},
+    {"en": "first", "es": "primero, primer", "say": "ferst"},
+    {"en": "Did you", "es": "¿tú…? (en el pasado)", "say": "did iu", "note_es": "Así empieza una pregunta sobre algo que ya pasó."},
+    {"en": "Where", "es": "dónde", "say": "uer"},
+    {"en": "learn", "es": "aprender", "say": "lern"},
+    {"en": "that", "es": "eso", "say": "dat"}
+  ],
+  "tip": {
+    "id": "didnt",
+    "title_es": "El «no» del pasado: didn't",
+    "scene_es": "Cuentas qué no te gustaba hacer en tu infancia.",
+    "phrases": ["p2"],
+    "focus": ["didn't"],
+    "show": {"kind": "missing", "options": ["didn't", "don't"]},
+    "text_es": "Para el pasado, «don't» cambia a «didn't». La acción queda igual: «like».",
+    "why_es": "Don't es el «no» de siempre: «I don't like to sew». Para algo que ya pasó se usa didn't: «I didn't like to sew». Después de didn't la acción va sin -ed, porque el pasado ya lo marca didn't."
+  },
+  "hunt": [
+    {"en": "first", "es": "primero, primer", "say": "ferst"},
+    {"en": "as a kid", "es": "en mi infancia", "say": "as a kid"},
+    {"en": "first try", "es": "primer intento", "say": "ferst trai", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "didn't", "options": ["didn't", "first", "this"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "first", "options": ["first", "kid", "that"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How did you learn to make things?", "es": "¿Cómo aprendiste a hacer cosas?", "say": "jau did iu lern tu meik zings", "answer": "p1", "keywords": ["learned"]},
+    {"id": "q2", "en": "What didn't you like as a kid?", "es": "¿Qué no te gustaba en tu infancia?", "say": "uat DI-dent iu laik as a kid", "answer": "p2", "keywords": ["didn't"]},
+    {"id": "q3", "en": "What was your first project?", "es": "¿Cuál fue tu primer proyecto?", "say": "uat uas ior ferst PRA-yekt", "answer": "p3", "keywords": ["first", "was"]}
+  ],
+  "review": [
+    {"lesson": "crafts-9", "phrase": "p1"},
+    {"lesson": "crafts-8", "phrase": "p1"},
+    {"lesson": "crafts-3", "phrase": "p2"}
+  ]
+}

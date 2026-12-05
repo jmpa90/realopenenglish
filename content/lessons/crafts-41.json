@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "id": "crafts-41",
+  "topic": "crafts",
+  "lesson": 41,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que siento cuando hago cosas",
+  "goal_es": "Vas a poder decir cómo te sientes cuando haces cosas, qué piensas de lo hecho a mano, cuándo te dan ganas de hacer cosas y pedir una opinión sobre un color.",
+  "slots": [
+    {"id": "feelmake", "type": "choice", "ask_es": "¿Cómo te sientes cuando haces cosas a mano?", "options": [
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "happy", "es": "feliz", "say": "JA-pi"},
+      {"en": "relaxed", "es": "[relajado/a]", "say": "ri-LAKST"},
+      {"en": "free", "es": "libre", "say": "fri"},
+      {"en": "useful", "es": "útil", "say": "IUS-ful"},
+      {"en": "good", "es": "bien", "say": "gud"}
+    ]},
+    {"id": "handmadeis", "type": "choice", "ask_es": "¿Cómo son para ti las cosas hechas a mano?", "options": [
+      {"en": "special", "es": "especiales", "say": "SPE-shal"},
+      {"en": "beautiful", "es": "lindas", "say": "BIU-ti-ful"},
+      {"en": "different", "es": "distintas", "say": "DI-frent"},
+      {"en": "better", "es": "mejores", "say": "BE-ter"},
+      {"en": "more personal", "es": "más personales", "say": "mor PER-so-nal"},
+      {"en": "the best", "es": "lo mejor", "say": "de best"}
+    ]},
+    {"id": "whenmake", "type": "choice", "ask_es": "¿Cuándo te dan más ganas de hacer cosas?", "options": [
+      {"en": "sad", "es": "triste", "say": "sad"},
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"},
+      {"en": "happy", "es": "[contento/a]", "say": "JA-pi"},
+      {"en": "bored", "es": "[aburrido/a]", "say": "bord"},
+      {"en": "nervous", "es": "[nervioso/a]", "say": "NER-vas"},
+      {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"}
+    ]},
+    {"id": "hurtpart", "type": "choice", "ask_es": "Después de muchas horas haciendo cosas, ¿te duele algo?", "options": [
+      {"en": "nothing hurts", "es": "no me duele nada", "say": "NA-zing jerts"},
+      {"en": "my hands hurt", "es": "me duelen las manos", "say": "mai jands jert"},
+      {"en": "my back hurts", "es": "me duele la espalda", "say": "mai bak jerts"},
+      {"en": "my eyes hurt", "es": "me duelen los ojos", "say": "mai ais jert"},
+      {"en": "my neck hurts", "es": "me duele el cuello", "say": "mai nek jerts"},
+      {"en": "my fingers hurt", "es": "me duelen los dedos", "say": "mai FIN-guers jert"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I feel {feelmake} when I make things.", "es": "Me siento {feelmake} cuando hago cosas.", "say": "ai fiil {feelmake} uen ai meik zings"},
+    {"id": "p2", "en": "I think handmade things are {handmadeis}.", "es": "Creo que las cosas hechas a mano son {handmadeis}.", "say": "ai zink jand-MEID zings ar {handmadeis}"},
+    {"id": "p3", "en": "I make things when I'm {whenmake}.", "es": "Hago cosas cuando estoy {whenmake}.", "say": "ai meik zings uen aim {whenmake}"},
+    {"id": "p4", "en": "What do you think of this color?", "es": "¿Qué te parece este color?", "say": "uat du iu zink ov dis KA-ler",
+     "reply": {"en": "I think it's beautiful.", "es": "Me parece lindo.", "say": "ai zink its BIU-ti-ful"}},
+    {"id": "p5", "en": "After many hours, {hurtpart}.", "es": "Después de muchas horas, {hurtpart}.", "say": "AF-ter ME-ni AU-ers {hurtpart}"}
+  ],
+  "words": [
+    {"en": "I feel", "es": "me siento", "say": "ai fiil"},
+    {"en": "I think", "es": "creo que, pienso que", "say": "ai zink"},
+    {"en": "handmade", "es": "hecho a mano", "say": "jand-MEID"},
+    {"en": "color", "es": "color", "say": "KA-ler"},
+    {"en": "hours", "es": "horas", "say": "AU-ers"}
+  ],
+  "tip": {
+    "id": "i-think",
+    "title_es": "Creo que: I think",
+    "scene_es": "Te preguntan qué piensas de las cosas hechas a mano.",
+    "phrases": ["p2"],
+    "focus": ["I think"],
+    "show": {"kind": "match", "chunks": [{"es": "Creo que", "en": "I think"}, {"es": "las cosas hechas a mano", "en": "handmade things"}, {"es": "son {handmadeis}", "en": "are {handmadeis}."}]},
+    "text_es": "«Creo que» es «I think». Después va la frase completa, sin «que».",
+    "why_es": "Para dar tu opinión: I think y la frase. «I think handmade things are special». En español decimos «creo que»; en inglés el «que» casi siempre se salta."
+  },
+  "hunt": [
+    {"en": "handmade", "es": "hecho a mano", "say": "jand-MEID"},
+    {"en": "I think", "es": "creo que", "say": "ai zink"},
+    {"en": "made with love", "es": "hecho con cariño", "say": "meid uiz lav", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "when", "options": ["when", "of", "feel"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How do you feel when you work?", "es": "¿Cómo te sientes cuando haces cosas?", "say": "jau du iu fiil uen iu uerk", "answer": "p1", "keywords": ["feel"]},
+    {"id": "q2", "en": "What do you think of handmade things?", "es": "¿Qué piensas de lo hecho a mano?", "say": "uat du iu zink ov jand-MEID zings", "answer": "p2", "keywords": ["think"]},
+    {"id": "q3", "en": "When do you want to make things?", "es": "¿Cuándo te dan ganas de hacer cosas?", "say": "uen du iu uant tu meik zings", "answer": "p3", "keywords": ["when"]}
+  ],
+  "review": [
+    {"lesson": "crafts-39", "phrase": "p1"},
+    {"lesson": "crafts-37", "phrase": "p1"},
+    {"lesson": "crafts-35", "phrase": "p3"}
+  ]
+}

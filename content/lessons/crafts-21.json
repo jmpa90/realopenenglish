@@ -1,0 +1,95 @@
+{
+  "format": 2,
+  "id": "crafts-21",
+  "topic": "crafts",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Las manos de alguien",
+  "goal_es": "Vas a poder contar qué hace esa persona que también hace cosas a mano, cómo trabaja y qué no le gusta hacer, y preguntarle a alguien cómo le gusta trabajar.",
+  "slots": [
+    {"id": "cfriend", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien que también hace cosas a mano?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
+    {"id": "fmakes", "type": "choice", "ask_es": "¿Qué hace esa persona?", "options": [
+      {"en": "scarves", "es": "bufandas", "say": "skarvs"},
+      {"en": "blankets", "es": "mantas", "say": "BLAN-kets"},
+      {"en": "clothes", "es": "ropa", "say": "klous"},
+      {"en": "toys", "es": "juguetes", "say": "tois"},
+      {"en": "jewelry", "es": "joyas", "say": "YU-el-ri"},
+      {"en": "furniture", "es": "muebles", "say": "FER-ni-cher"},
+      {"en": "paintings", "es": "cuadros", "say": "PEIN-tings"},
+      {"en": "beautiful things", "es": "cosas lindas", "say": "BIU-ti-ful zings"}
+    ]},
+    {"id": "fworks", "type": "choice", "ask_es": "¿Cómo trabaja?", "options": [
+      {"en": "very fast", "es": "muy rápido", "say": "VE-ri fast"},
+      {"en": "very slowly", "es": "muy lento", "say": "VE-ri SLOU-li"},
+      {"en": "very well", "es": "muy bien", "say": "VE-ri uel"},
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "with music", "es": "con música", "say": "uiz MIU-sik"},
+      {"en": "in silence", "es": "en silencio", "say": "in SAI-lens"}
+    ]},
+    {"id": "fno", "type": "choice", "ask_es": "¿Qué no le gusta hacer?", "options": [
+      {"en": "sew", "es": "coser", "say": "sou"},
+      {"en": "knit", "es": "tejer", "say": "nit"},
+      {"en": "embroider", "es": "bordar", "say": "im-BROI-der"},
+      {"en": "paint", "es": "pintar", "say": "peint"},
+      {"en": "draw", "es": "dibujar", "say": "dro"},
+      {"en": "cut", "es": "cortar", "say": "kat"},
+      {"en": "iron", "es": "planchar", "say": "AI-ern"},
+      {"en": "start over", "es": "empezar de nuevo", "say": "start OU-ver"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{cfriend} makes {fmakes}.", "es": "{cfriend} hace {fmakes}.", "say": "{cfriend} meiks {fmakes}"},
+    {"id": "p2", "en": "{he} works {fworks}.", "es": "Trabaja {fworks}.", "say": "{he} uerks {fworks}"},
+    {"id": "p3", "en": "{he} doesn't like to {fno}.", "es": "No le gusta {fno}.", "say": "{he} DA-sent laik tu {fno}"},
+    {"id": "p4", "en": "Do you like to work fast?", "es": "¿Te gusta trabajar rápido?", "say": "du iu laik tu uerk fast",
+     "reply": {"en": "No, I like to work slowly.", "es": "No, me gusta trabajar lento.", "say": "nou ai laik tu uerk SLOU-li"}},
+    {"id": "p5", "en": "I learn a lot from {cfriend}.", "es": "Aprendo mucho de {cfriend}.", "say": "ai lern a lat from {cfriend}"}
+  ],
+  "words": [
+    {"en": "He", "es": "él", "say": "ji", "note_es": "She es «ella». La página pone el que corresponde."},
+    {"en": "makes", "es": "hace (otra persona)", "say": "meiks"},
+    {"en": "works", "es": "trabaja (otra persona)", "say": "uerks"},
+    {"en": "doesn't", "es": "no (de otra persona)", "say": "DA-sent", "note_es": "Doesn't like es «no le gusta»."},
+    {"en": "fast", "es": "rápido", "say": "fast"}
+  ],
+  "tip": {
+    "id": "third-s",
+    "title_es": "Otra persona: la acción lleva s",
+    "scene_es": "Cuentas cómo trabaja esa persona que también hace cosas a mano.",
+    "phrases": ["p2"],
+    "focus": ["works"],
+    "show": {"kind": "missing", "options": ["works", "work"]},
+    "text_es": "Para ti: «I work». Para otra persona: «works», con una s al final.",
+    "why_es": "En inglés la acción casi no cambia, salvo en un caso: cuando hablas de otra persona, se le agrega una s. I work, pero she works; I make, pero he makes. Esa s es la que avisa que hablas de otra persona."
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La s del final se oye",
+    "text_es": "La s final de works se pronuncia. Sin ella, parece que hablas de ti.",
+    "words": [{"en": "works", "say": "uerks", "mark": "s", "mark_say": "s"}]
+  },
+  "hunt": [
+    {"en": "makes", "es": "hace", "say": "meiks"},
+    {"en": "works", "es": "trabaja", "say": "uerks"},
+    {"en": "she made this", "es": "ella hizo esto", "say": "shi meid dis", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "works", "options": ["works", "fast", "from"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What does {cfriend} make?", "es": "¿Qué hace {cfriend}?", "say": "uat das {cfriend} meik", "answer": "p1", "keywords": ["makes"]},
+    {"id": "q2", "en": "How does {cfriend} work?", "es": "¿Cómo trabaja {cfriend}?", "say": "jau das {cfriend} uerk", "answer": "p2", "keywords": ["works"]},
+    {"id": "q3", "en": "Who do you learn from?", "es": "¿De quién aprendes?", "say": "ju du iu lern from", "answer": "p5", "keywords": ["learn", "from"]}
+  ],
+  "review": [
+    {"lesson": "crafts-5", "phrase": "p1"},
+    {"lesson": "crafts-17", "phrase": "p2"},
+    {"lesson": "crafts-19", "phrase": "p1"}
+  ]
+}

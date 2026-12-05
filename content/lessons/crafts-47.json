@@ -1,0 +1,88 @@
+{
+  "format": 2,
+  "id": "crafts-47",
+  "topic": "crafts",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Qué es mejor?",
+  "goal_es": "Vas a poder decir qué te parece mejor, qué te gusta más que otra cosa, ofrecer mostrar algo mañana e invitar a alguien a ver tu proyecto.",
+  "slots": [
+    {"id": "betterc", "type": "choice", "ask_es": "Para ti, ¿qué es mejor?", "options": [
+      {"en": "handmade", "es": "lo hecho a mano", "say": "jand-MEID"},
+      {"en": "a small project", "es": "un proyecto chico", "say": "a smol PRA-yekt"},
+      {"en": "real wool", "es": "la lana natural", "say": "rei-AL uul"},
+      {"en": "recycled wood", "es": "la madera reciclada", "say": "ri-SAI-kold uud"},
+      {"en": "working slowly", "es": "trabajar lento", "say": "UER-king SLOU-li"},
+      {"en": "working with others", "es": "trabajar con otros", "say": "UER-king uiz A-ders"}
+    ]},
+    {"id": "morethan", "type": "choice", "ask_es": "¿Qué te gusta menos que hacer cosas a mano?", "options": [
+      {"en": "watching TV", "es": "ver tele", "say": "UA-ching ti-VII"},
+      {"en": "going out", "es": "salir", "say": "GOU-ing aut"},
+      {"en": "cooking", "es": "cocinar", "say": "KU-king"},
+      {"en": "cleaning", "es": "hacer aseo", "say": "KLII-ning"},
+      {"en": "shopping", "es": "ir de compras", "say": "SHA-ping"},
+      {"en": "sleeping", "es": "dormir", "say": "SLII-ping"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I think {betterc} is better.", "es": "Creo que {betterc} es mejor.", "say": "ai zink {betterc} is BE-ter"},
+    {"id": "p2", "en": "I like making things more than {morethan}.", "es": "Me gusta más hacer cosas que {morethan}.", "say": "ai laik MEI-king zings mor dan {morethan}"},
+    {"id": "p3", "en": "I'll show you tomorrow.", "es": "Mañana te muestro.", "say": "ail shou iu tu-MA-rou"},
+    {"id": "p4", "en": "Do you want to see my project?", "es": "¿Quieres ver mi proyecto?", "say": "du iu uant tu sii mai PRA-yekt",
+     "reply": {"en": "Yes, please. Show me.", "es": "Sí, por favor. Muéstrame.", "say": "ies pliis shou mi"}},
+    {"id": "p5", "en": "It's more fun with a friend.", "es": "Entre amigos es más entretenido.", "say": "its mor fan uiz a frend"}
+  ],
+  "words": [
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "more", "es": "más", "say": "mor"},
+    {"en": "than", "es": "que (al comparar)", "say": "dan"},
+    {"en": "a friend", "es": "un amigo, una amiga", "say": "a frend"}
+  ],
+  "tip": {
+    "id": "more-than",
+    "title_es": "Más que: more than",
+    "scene_es": "Comparas hacer cosas a mano con otra cosa.",
+    "phrases": ["p2"],
+    "focus": ["than"],
+    "show": {"kind": "missing", "options": ["than", "that", "then"]},
+    "text_es": "Al comparar, «que» es «than»: «more than». No es «that» ni «then».",
+    "why_es": "En español usamos «que» para todo. En inglés, al comparar, es than: «more than watching TV», «better than before». That es «eso» y then es «después»: suenan parecido, pero son otras palabras."
+  },
+  "hunt": [
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "than", "es": "que", "say": "dan"},
+    {"en": "less is more", "es": "menos es más", "say": "les is mor", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "than", "options": ["than", "better", "show"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you think is better?", "es": "¿Qué crees que es mejor?", "say": "uat du iu zink is BE-ter", "answer": "p1", "keywords": ["better"]},
+    {"id": "q2", "en": "What do you like more?", "es": "¿Qué te gusta más?", "say": "uat du iu laik mor", "answer": "p2", "keywords": ["more", "than"]},
+    {"id": "q3", "en": "When can I see it?", "es": "¿Cuándo lo puedo ver?", "say": "uen kan ai sii it", "answer": "p3", "keywords": ["show", "tomorrow"]}
+  ],
+  "review": [
+    {"lesson": "crafts-45", "phrase": "p1"},
+    {"lesson": "crafts-43", "phrase": "p1"},
+    {"lesson": "crafts-41", "phrase": "p1"}
+  ],
+  "listen": {
+    "title_es": "Dos personas hacen un plan",
+    "lines": [
+      {"who": "a", "en": "Do you want to take a class?", "es": "¿Quieres tomar un taller?", "say": "du iu uant tu teik a klas"},
+      {"who": "b", "en": "Sure. When is the class?", "es": "Claro. ¿Cuándo es la clase?", "say": "shur uen is de klas"},
+      {"who": "a", "en": "Tomorrow. It's going to be fun.", "es": "Mañana. Va a ser entretenido.", "say": "tu-MA-rou its GOU-ing tu bi fan"},
+      {"who": "b", "en": "Great. I'll come with you.", "es": "Qué bueno. Voy contigo.", "say": "greit ail kam uiz iu"}
+    ],
+    "gloss": [
+      {"en": "Sure", "es": "claro", "say": "shur"},
+      {"en": "Great", "es": "qué bueno", "say": "greit"}
+    ],
+    "about_es": ["De tomar una clase", "De un almuerzo", "De una película"]
+  }
+}

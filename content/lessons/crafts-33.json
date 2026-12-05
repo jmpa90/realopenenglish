@@ -1,0 +1,88 @@
+{
+  "format": 2,
+  "id": "crafts-33",
+  "topic": "crafts",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En la tienda de materiales",
+  "goal_es": "Vas a poder pedir lo que necesitas en una tienda, pedirlo en un color, preguntar cuánto cuesta y dónde está algo, y dar las gracias.",
+  "slots": [
+    {"id": "buy", "type": "choice", "ask_es": "¿Qué pedirías en una tienda de materiales?", "options": [
+      {"en": "some yarn", "es": "lana", "say": "sam iarn"},
+      {"en": "some thread", "es": "hilo", "say": "sam zred"},
+      {"en": "some fabric", "es": "tela", "say": "sam FA-brik"},
+      {"en": "some buttons", "es": "botones", "say": "sam BA-tons"},
+      {"en": "some paint", "es": "pintura", "say": "sam peint"},
+      {"en": "some glue", "es": "pegamento", "say": "sam glu"},
+      {"en": "some paper", "es": "papel", "say": "sam PEI-per"},
+      {"en": "some nails", "es": "clavos", "say": "sam neils"}
+    ]},
+    {"id": "color", "type": "choice", "ask_es": "¿En qué color lo pedirías?", "options": [
+      {"en": "red", "es": "rojo", "say": "red"},
+      {"en": "blue", "es": "azul", "say": "blu"},
+      {"en": "green", "es": "verde", "say": "griin"},
+      {"en": "yellow", "es": "amarillo", "say": "IE-lou"},
+      {"en": "white", "es": "blanco", "say": "uait"},
+      {"en": "black", "es": "negro", "say": "blak"},
+      {"en": "pink", "es": "rosado", "say": "pink"},
+      {"en": "brown", "es": "café", "say": "braun"}
+    ]},
+    {"id": "wherex", "type": "choice", "ask_es": "¿Qué buscarías en la tienda?", "options": [
+      {"en": "yarn", "es": "la lana", "say": "iarn"},
+      {"en": "thread", "es": "el hilo", "say": "zred"},
+      {"en": "fabric", "es": "la tela", "say": "FA-brik"},
+      {"en": "paint", "es": "la pintura", "say": "peint"},
+      {"en": "wood", "es": "la madera", "say": "uud"},
+      {"en": "paper", "es": "el papel", "say": "PEI-per"},
+      {"en": "glue", "es": "el pegamento", "say": "glu"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'd like {buy}, please.", "es": "Quería {buy}, por favor.", "say": "aid laik {buy} pliis"},
+    {"id": "p2", "en": "I'd like it in {color}.", "es": "Lo quería en {color}.", "say": "aid laik it in {color}"},
+    {"id": "p3", "en": "How much is it?", "es": "¿Cuánto es?", "say": "jau mach is it",
+     "reply": {"en": "It's five thousand.", "es": "Son cinco mil.", "say": "its faiv ZAU-sand"}},
+    {"id": "p4", "en": "Excuse me, where is the {wherex}?", "es": "Perdón, ¿dónde está {wherex}?", "say": "ik-SKIUS mi uer is de {wherex}",
+     "reply": {"en": "It's over there.", "es": "Está allá.", "say": "its OU-ver der"}},
+    {"id": "p5", "en": "That's all, thank you.", "es": "Eso es todo, gracias.", "say": "dats ol zank iu"}
+  ],
+  "words": [
+    {"en": "I'd like", "es": "quería, quisiera", "say": "aid laik", "note_es": "Así se pide algo con amabilidad."},
+    {"en": "Excuse me", "es": "perdón, disculpa", "say": "ik-SKIUS mi"},
+    {"en": "all", "es": "todo", "say": "ol"},
+    {"en": "thank you", "es": "gracias", "say": "zank iu"}
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Para pedir: I'd like",
+    "scene_es": "En la tienda, pides lo que necesitas para tu proyecto.",
+    "phrases": ["p1"],
+    "focus": ["I'd like"],
+    "show": {"kind": "missing", "options": ["I'd like", "I like"]},
+    "text_es": "Para pedir algo: «I'd like». «I like» es «me gusta», otra cosa.",
+    "why_es": "I'd like es la forma amable de pedir: «I'd like some yarn, please» es «quería lana, por favor». Sin la d cambia todo: «I like yarn» es «me gusta la lana»."
+  },
+  "hunt": [
+    {"en": "I'd like", "es": "quería, quisiera", "say": "aid laik"},
+    {"en": "Excuse me", "es": "perdón, disculpa", "say": "ik-SKIUS mi"},
+    {"en": "on sale", "es": "en oferta", "say": "on seil", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "all", "options": ["all", "like", "much"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Can I help you?", "es": "¿Te puedo ayudar?", "say": "kan ai jelp iu", "answer": "p1", "keywords": ["like", "please"]},
+    {"id": "q2", "en": "What color do you want?", "es": "¿En qué color lo quieres?", "say": "uat KA-ler du iu uant", "answer": "p2", "keywords": ["like", "in"]},
+    {"id": "q3", "en": "Is that all?", "es": "¿Eso es todo?", "say": "is dat ol", "answer": "p5", "keywords": ["all", "thank"]}
+  ],
+  "review": [
+    {"lesson": "crafts-31", "phrase": "p3"},
+    {"lesson": "crafts-29", "phrase": "p2"},
+    {"lesson": "crafts-27", "phrase": "p1"}
+  ]
+}

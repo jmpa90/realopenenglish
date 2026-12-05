@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "crafts-27",
+  "topic": "crafts",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cada cuánto hago cosas",
+  "goal_es": "Vas a poder decir cada cuánto trabajas en tu proyecto, qué haces siempre mientras haces cosas, qué te pasa a veces y preguntar «¿cada cuánto?».",
+  "slots": [
+    {"id": "poften", "type": "choice", "ask_es": "¿Cada cuánto trabajas en tu proyecto?", "options": [
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "every night", "es": "todas las noches", "say": "EV-ri nait"},
+      {"en": "twice a week", "es": "dos veces a la semana", "say": "tuais a uiik"},
+      {"en": "once a week", "es": "una vez a la semana", "say": "uans a uiik"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "when I can", "es": "cuando puedo", "say": "uen ai kan"}
+    ]},
+    {"id": "alwaysdo", "type": "choice", "ask_es": "Mientras haces cosas, ¿qué haces siempre?", "options": [
+      {"en": "listen to music", "es": "escucho música", "say": "LI-sen tu MIU-sik"},
+      {"en": "watch TV", "es": "veo tele", "say": "uach ti-VII"},
+      {"en": "drink tea", "es": "tomo té", "say": "drink tii"},
+      {"en": "drink mate", "es": "tomo mate", "say": "drink MA-tei"},
+      {"en": "talk with someone", "es": "converso con alguien", "say": "tok uiz SAM-uan"},
+      {"en": "work in silence", "es": "trabajo en silencio", "say": "uerk in SAI-lens"},
+      {"en": "sing a little", "es": "canto un poco", "say": "sing a LI-tol"}
+    ]},
+    {"id": "somet", "type": "choice", "ask_es": "¿Qué te pasa a veces?", "options": [
+      {"en": "work all day", "es": "trabajo todo el día", "say": "uerk ol dei"},
+      {"en": "work all night", "es": "trabajo toda la noche", "say": "uerk ol nait"},
+      {"en": "forget the time", "es": "se me pasa la hora", "say": "for-GUET de taim"},
+      {"en": "forget to eat", "es": "se me olvida comer", "say": "for-GUET tu iit"},
+      {"en": "start over", "es": "empiezo de nuevo", "say": "start OU-ver"},
+      {"en": "make mistakes", "es": "me equivoco", "say": "meik mis-TEIKS"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I work on my project {poften}.", "es": "Trabajo en mi proyecto {poften}.", "say": "ai uerk on mai PRA-yekt {poften}"},
+    {"id": "p2", "en": "I always {alwaysdo} when I make things.", "es": "Siempre {alwaysdo} cuando hago cosas.", "say": "ai OL-ueis {alwaysdo} uen ai meik zings"},
+    {"id": "p3", "en": "Sometimes I {somet}.", "es": "A veces {somet}.", "say": "SAM-taims ai {somet}"},
+    {"id": "p4", "en": "How often do you make things?", "es": "¿Cada cuánto haces cosas?", "say": "jau O-fen du iu meik zings",
+     "reply": {"en": "Twice a week.", "es": "Dos veces a la semana.", "say": "tuais a uiik"}},
+    {"id": "p5", "en": "Every week, I learn something new.", "es": "Todas las semanas aprendo algo nuevo.", "say": "EV-ri uiik ai lern SAM-zing nu"}
+  ],
+  "words": [
+    {"en": "Sometimes", "es": "a veces", "say": "SAM-taims"},
+    {"en": "often", "es": "seguido", "say": "O-fen", "note_es": "How often es «cada cuánto»."},
+    {"en": "Every week", "es": "todas las semanas", "say": "EV-ri uiik"},
+    {"en": "new", "es": "nuevo, nueva", "say": "nu"}
+  ],
+  "tip": {
+    "id": "frequency",
+    "title_es": "Sometimes puede abrir la frase",
+    "scene_es": "Cuentas lo que te pasa a veces cuando haces cosas.",
+    "phrases": ["p3"],
+    "focus": ["Sometimes"],
+    "show": {"kind": "place"},
+    "text_es": "«Sometimes» puede ir al principio: «Sometimes I forget the time».",
+    "why_es": "Always va entre I y la acción: «I always drink tea». Sometimes es más libre y muchas veces abre la frase: «Sometimes I start over». Las dos avisan cada cuánto pasa algo."
+  },
+  "hunt": [
+    {"en": "often", "es": "seguido", "say": "O-fen"},
+    {"en": "Sometimes", "es": "a veces", "say": "SAM-taims"},
+    {"en": "now and then", "es": "de vez en cuando", "say": "nau and den", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "new", "options": ["new", "often", "always"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How often do you work on it?", "es": "¿Cada cuánto trabajas en tu proyecto?", "say": "jau O-fen du iu uerk on it", "answer": "p1", "keywords": ["work", "project"]},
+    {"id": "q2", "en": "What do you always do?", "es": "¿Qué haces siempre?", "say": "uat du iu OL-ueis du", "answer": "p2", "keywords": ["always", "when"]},
+    {"id": "q3", "en": "What do you do sometimes?", "es": "¿Qué te pasa a veces?", "say": "uat du iu du SAM-taims", "answer": "p3", "keywords": ["sometimes"]}
+  ],
+  "review": [
+    {"lesson": "crafts-25", "phrase": "p1"},
+    {"lesson": "crafts-23", "phrase": "p2"},
+    {"lesson": "crafts-21", "phrase": "p2"}
+  ]
+}

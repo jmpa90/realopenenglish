@@ -1,0 +1,96 @@
+{
+  "format": 2,
+  "id": "crafts-43",
+  "topic": "crafts",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que pienso de mi trabajo",
+  "goal_es": "Vas a poder decir qué piensas de tu trabajo, qué haces cuando te cansas, cómo te sientes al terminar y preguntarle a alguien su opinión.",
+  "slots": [
+    {"id": "mywork", "type": "choice", "ask_es": "¿Qué piensas de tu trabajo?", "options": [
+      {"en": "good", "es": "es bueno", "say": "gud"},
+      {"en": "very good", "es": "es muy bueno", "say": "VE-ri gud"},
+      {"en": "OK", "es": "está bien", "say": "ou-KEI"},
+      {"en": "not bad", "es": "no está mal", "say": "nat bad"},
+      {"en": "not perfect", "es": "no es perfecto", "say": "nat PER-fekt"},
+      {"en": "better now", "es": "está mejor ahora", "say": "BE-ter nau"}
+    ]},
+    {"id": "sodo", "type": "choice", "ask_es": "Cuando te cansas, ¿qué haces?", "options": [
+      {"en": "stop for today", "es": "parar por hoy", "say": "stap for tu-DEI"},
+      {"en": "rest a little", "es": "descansar un poco", "say": "rest a LI-tol"},
+      {"en": "finish tomorrow", "es": "terminar mañana", "say": "FI-nish tu-MA-rou"},
+      {"en": "make tea", "es": "hacerme un té", "say": "meik tii"},
+      {"en": "take a walk", "es": "salir a caminar", "say": "teik a uok"},
+      {"en": "go to bed", "es": "acostarme", "say": "gou tu bed"}
+    ]},
+    {"id": "feelfin", "type": "choice", "ask_es": "¿Cómo te sientes cuando terminas un proyecto?", "options": [
+      {"en": "happy", "es": "feliz", "say": "JA-pi"},
+      {"en": "great", "es": "muy bien", "say": "greit"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "free", "es": "libre", "say": "fri"},
+      {"en": "a little sad", "es": "un poco triste", "say": "a LI-tol sad"},
+      {"en": "ready for more", "es": "con ganas de más", "say": "RE-di for mor"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I think my work is {mywork}.", "es": "Creo que mi trabajo {mywork}.", "say": "ai zink mai uerk is {mywork}"},
+    {"id": "p2", "en": "I'm tired, so I'm going to {sodo}.", "es": "Estoy [cansado/a], así que voy a {sodo}.", "say": "aim TAI-erd sou aim GOU-ing tu {sodo}"},
+    {"id": "p3", "en": "I feel {feelfin} when I finish.", "es": "Me siento {feelfin} cuando termino.", "say": "ai fiil {feelfin} uen ai FI-nish"},
+    {"id": "p4", "en": "Do you think it's too big?", "es": "¿Crees que quedó muy grande?", "say": "du iu zink its tu big",
+     "reply": {"en": "I don't think so. It's fine.", "es": "Yo creo que no. Está bien.", "say": "ai dount zink sou its fain"}},
+    {"id": "p5", "en": "Maybe. I'm not sure.", "es": "Puede ser. No estoy [seguro/a].", "say": "MEI-bi aim nat shur"}
+  ],
+  "words": [
+    {"en": "tired", "es": "cansado, cansada", "say": "TAI-erd"},
+    {"en": "so", "es": "así que", "say": "sou"},
+    {"en": "big", "es": "grande", "say": "big"},
+    {"en": "Maybe", "es": "puede ser, quizás", "say": "MEI-bi"},
+    {"en": "not sure", "es": "no seguro, no segura", "say": "nat shur"}
+  ],
+  "tip": {
+    "id": "so",
+    "title_es": "So: así que",
+    "scene_es": "Estás trabajando en tu proyecto y te cansaste.",
+    "phrases": ["p2"],
+    "focus": ["so"],
+    "show": {"kind": "missing", "options": ["so", "because"]},
+    "text_es": "«So» es «así que»: primero la razón, después lo que vas a hacer.",
+    "why_es": "Because y so son espejos. Con because, la razón va después: «I'm going to stop because I'm tired». Con so, la razón va primero: «I'm tired, so I'm going to stop»."
+  },
+  "hunt": [
+    {"en": "so", "es": "así que", "say": "sou"},
+    {"en": "Maybe", "es": "puede ser", "say": "MEI-bi"},
+    {"en": "not bad", "es": "nada mal", "say": "nat bad", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "so", "options": ["so", "big", "maybe"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you think of your work?", "es": "¿Qué piensas de tu trabajo?", "say": "uat du iu zink ov ior uerk", "answer": "p1", "keywords": ["think", "work"]},
+    {"id": "q2", "en": "Are you tired?", "es": "¿Te cansaste?", "say": "ar iu TAI-erd", "answer": "p2", "keywords": ["tired", "so"]},
+    {"id": "q3", "en": "How do you feel when you finish?", "es": "¿Cómo te sientes cuando terminas?", "say": "jau du iu fiil uen iu FI-nish", "answer": "p3", "keywords": ["feel", "finish"]}
+  ],
+  "review": [
+    {"lesson": "crafts-41", "phrase": "p1"},
+    {"lesson": "crafts-39", "phrase": "p1"},
+    {"lesson": "crafts-37", "phrase": "p1"}
+  ],
+  "listen": {
+    "title_es": "Dos personas miran un suéter tejido",
+    "lines": [
+      {"who": "a", "en": "What do you think of this sweater?", "es": "¿Qué te parece este suéter?", "say": "uat du iu zink ov dis SUE-ter"},
+      {"who": "b", "en": "I think it's beautiful.", "es": "Me parece lindo.", "say": "ai zink its BIU-ti-ful"},
+      {"who": "a", "en": "Really? I think it's too big.", "es": "¿En serio? Yo creo que quedó muy grande.", "say": "RII-li ai zink its tu big"},
+      {"who": "b", "en": "I don't think so. It's perfect.", "es": "Yo creo que no. Está perfecto.", "say": "ai dount zink sou its PER-fekt"}
+    ],
+    "gloss": [
+      {"en": "sweater", "es": "suéter", "say": "SUE-ter"}
+    ],
+    "about_es": ["De un suéter", "De una comida", "De un viaje"]
+  }
+}

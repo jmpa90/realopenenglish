@@ -1,0 +1,78 @@
+{
+  "format": 2,
+  "id": "crafts-17",
+  "topic": "crafts",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿A qué hora es la clase?",
+  "goal_es": "Vas a poder preguntar a qué hora es una clase y cuánto cuesta, y decir qué día y a qué hora es la clase que quieres tomar.",
+  "slots": [
+    {"id": "classday", "type": "choice", "ask_es": "Piensa en un taller que te gustaría tomar. ¿Qué día sería?", "options": [
+      {"en": "Monday", "es": "lunes", "say": "MAN-dei"},
+      {"en": "Tuesday", "es": "martes", "say": "TUS-dei"},
+      {"en": "Wednesday", "es": "miércoles", "say": "UENS-dei"},
+      {"en": "Thursday", "es": "jueves", "say": "ZERS-dei"},
+      {"en": "Friday", "es": "viernes", "say": "FRAI-dei"},
+      {"en": "Saturday", "es": "sábado", "say": "SA-ter-dei"},
+      {"en": "Sunday", "es": "domingo", "say": "SAN-dei"}
+    ]},
+    {"id": "ctime", "type": "choice", "ask_es": "¿A qué hora sería, más o menos?", "options": [
+      {"en": "nine", "es": "las nueve", "say": "nain"},
+      {"en": "ten", "es": "las diez", "say": "ten"},
+      {"en": "ten thirty", "es": "las diez y media", "say": "ten ZER-ti"},
+      {"en": "eleven", "es": "las once", "say": "i-LE-ven"},
+      {"en": "three", "es": "las tres", "say": "zrii"},
+      {"en": "four", "es": "las cuatro", "say": "for"},
+      {"en": "six", "es": "las seis", "say": "siks"},
+      {"en": "seven thirty", "es": "las siete y media", "say": "SE-ven ZER-ti"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What time is the class?", "es": "¿A qué hora es la clase?", "say": "uat taim is de klas",
+     "reply": {"en": "At ten thirty.", "es": "A las diez y media.", "say": "at ten ZER-ti"}},
+    {"id": "p2", "en": "The class I want to take is on {classday}.", "es": "La clase que quiero tomar es el {classday}.", "say": "de klas ai uant tu teik is on {classday}"},
+    {"id": "p3", "en": "It's at {ctime}.", "es": "Es a {ctime}.", "say": "its at {ctime}"},
+    {"id": "p4", "en": "How much is the class?", "es": "¿Cuánto cuesta la clase?", "say": "jau mach is de klas",
+     "reply": {"en": "Ten thousand pesos.", "es": "Diez mil pesos.", "say": "ten ZAU-sand PEI-sous"}},
+    {"id": "p5", "en": "Today I want to make something.", "es": "Hoy quiero hacer algo.", "say": "tu-DEI ai uant tu meik SAM-zing"}
+  ],
+  "words": [
+    {"en": "take", "es": "tomar", "say": "teik", "note_es": "Take a class es «tomar una clase»."},
+    {"en": "at", "es": "a (con la hora)", "say": "at"},
+    {"en": "How much", "es": "cuánto, cuánto cuesta", "say": "jau mach"},
+    {"en": "Today", "es": "hoy", "say": "tu-DEI"}
+  ],
+  "tip": {
+    "id": "time-at-on",
+    "title_es": "La hora con at, el día con on",
+    "scene_es": "Cuentas cuándo es la clase que quieres tomar.",
+    "phrases": ["p3", "p2"],
+    "focus": ["at"],
+    "show": {"kind": "missing", "options": ["at", "on"]},
+    "text_es": "La hora va con «at»: «at ten». El día va con «on»: «on Monday».",
+    "why_es": "En español decimos «a las diez» y «el lunes». En inglés la hora lleva at, «at ten thirty», y el día lleva on, «on Monday». Son dos palabras cortas que casi nunca se cambian entre sí."
+  },
+  "hunt": [
+    {"en": "How much", "es": "cuánto cuesta", "say": "jau mach"},
+    {"en": "at", "es": "a (con la hora)", "say": "at"},
+    {"en": "sign up", "es": "inscríbete", "say": "sain ap", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "at", "options": ["at", "take", "much"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When is the class?", "es": "¿Cuándo es la clase?", "say": "uen is de klas", "answer": "p2", "keywords": ["class", "on"]},
+    {"id": "q2", "en": "What time?", "es": "¿A qué hora?", "say": "uat taim", "answer": "p3", "keywords": ["at"]},
+    {"id": "q3", "en": "What do you want to do today?", "es": "¿Qué quieres hacer hoy?", "say": "uat du iu uant tu du tu-DEI", "answer": "p5", "keywords": ["today", "make"]}
+  ],
+  "review": [
+    {"lesson": "crafts-15", "phrase": "p2"},
+    {"lesson": "crafts-13", "phrase": "p1"},
+    {"lesson": "crafts-7", "phrase": "p3"}
+  ]
+}

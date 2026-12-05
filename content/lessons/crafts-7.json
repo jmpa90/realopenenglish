@@ -1,0 +1,80 @@
+{
+  "format": 2,
+  "id": "crafts-7",
+  "topic": "crafts",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuántos proyectos y cuándo",
+  "goal_es": "Vas a poder decir cuántos proyectos tienes, que hay muchas cosas que quieres hacer, qué días haces cosas y preguntar cuándo es una clase.",
+  "slots": [
+    {"id": "nproj", "type": "choice", "ask_es": "¿Cuántos proyectos tienes ahora, más o menos?", "options": [
+      {"en": "one project", "es": "un proyecto", "say": "uan PRA-yekt"},
+      {"en": "two projects", "es": "dos proyectos", "say": "tu PRA-yekts"},
+      {"en": "three projects", "es": "tres proyectos", "say": "zrii PRA-yekts"},
+      {"en": "four projects", "es": "cuatro proyectos", "say": "for PRA-yekts"},
+      {"en": "five projects", "es": "cinco proyectos", "say": "faiv PRA-yekts"},
+      {"en": "many projects", "es": "muchos proyectos", "say": "ME-ni PRA-yekts"}
+    ]},
+    {"id": "cday", "type": "choice", "ask_es": "¿Qué días haces más cosas?", "options": [
+      {"en": "Mondays", "es": "los lunes", "say": "MAN-deis"},
+      {"en": "Tuesdays", "es": "los martes", "say": "TUS-deis"},
+      {"en": "Wednesdays", "es": "los miércoles", "say": "UENS-deis"},
+      {"en": "Thursdays", "es": "los jueves", "say": "ZERS-deis"},
+      {"en": "Fridays", "es": "los viernes", "say": "FRAI-deis"},
+      {"en": "Saturdays", "es": "los sábados", "say": "SA-ter-deis"},
+      {"en": "Sundays", "es": "los domingos", "say": "SAN-deis"},
+      {"en": "weekends", "es": "los fines de semana", "say": "UIIK-ends"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I have {nproj} now.", "es": "Ahora tengo {nproj}.", "say": "ai jav {nproj} nau"},
+    {"id": "p2", "en": "There are many things I want to make.", "es": "Hay muchas cosas que quiero hacer.", "say": "der ar ME-ni zings ai uant tu meik"},
+    {"id": "p3", "en": "I make things on {cday}.", "es": "Hago cosas {cday}.", "say": "ai meik zings on {cday}"},
+    {"id": "p4", "en": "There's always something to make.", "es": "Siempre hay algo que hacer.", "say": "ders OL-ueis SAM-zing tu meik"},
+    {"id": "p5", "en": "When is the class?", "es": "¿Cuándo es la clase?", "say": "uen is de klas"}
+  ],
+  "words": [
+    {"en": "There are", "es": "hay (varias cosas)", "say": "der ar"},
+    {"en": "many", "es": "muchos, muchas", "say": "ME-ni"},
+    {"en": "on", "es": "va antes del día: on Sundays", "say": "on"},
+    {"en": "There's", "es": "hay (una cosa)", "say": "ders", "note_es": "Es la forma corta de There is."},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"},
+    {"en": "something", "es": "algo", "say": "SAM-zing"},
+    {"en": "When", "es": "cuándo", "say": "uen"},
+    {"en": "the class", "es": "la clase", "say": "de klas"}
+  ],
+  "tip": {
+    "id": "there-are",
+    "title_es": "«Hay» se dice There are",
+    "scene_es": "Cuentas que hay muchas cosas que quieres hacer.",
+    "phrases": ["p2"],
+    "focus": ["There are"],
+    "show": {"kind": "missing", "options": ["There are", "It's"]},
+    "text_es": "«Hay muchas cosas» es «There are many things». «It's» es «es».",
+    "why_es": "En español «hay» es una palabra sola. En inglés se dice «There are» cuando son varias cosas: «There are many things». Con una sola cosa es «There's»: «There's always something to make»."
+  },
+  "hunt": [
+    {"en": "many", "es": "muchos, muchas", "say": "ME-ni"},
+    {"en": "something", "es": "algo", "say": "SAM-zing"},
+    {"en": "new class", "es": "clase nueva", "say": "nu klas", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "many", "options": ["many", "on", "class"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "on", "options": ["on", "many", "when"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How many projects do you have?", "es": "¿Cuántos proyectos tienes?", "say": "jau ME-ni PRA-yekts du iu jav", "answer": "p1", "keywords": ["have"]},
+    {"id": "q2", "en": "Are there things you want to make?", "es": "¿Hay cosas que quieras hacer?", "say": "ar der zings iu uant tu meik", "answer": "p2", "keywords": ["many", "things"]},
+    {"id": "q3", "en": "When do you make things?", "es": "¿Cuándo haces cosas?", "say": "uen du iu meik zings", "answer": "p3", "keywords": ["on"]}
+  ],
+  "review": [
+    {"lesson": "crafts-5", "phrase": "p1"},
+    {"lesson": "crafts-4", "phrase": "p1"},
+    {"lesson": "crafts-2", "phrase": "p1"}
+  ]
+}
