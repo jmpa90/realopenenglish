@@ -6,6 +6,15 @@
 <link rel="preload" href="assets/fonts/lexend-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bricolage-grotesque-wght.woff2" as="font" type="font/woff2" crossorigin>
 <title>Ya Entendí — clases de inglés que tratan de ti</title>
+<!-- Installable app (docs/pwa.md): manifest, icons, the iPhone's home-screen tags; sw.js is registered by js/app/pwa.js. -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fffcf8">
+<link rel="icon" href="assets/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ya Entendí">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   /* The design (direction D, "Día claro con vecinos"; docs/design-applied.md): a warm white page, white cards,
      a clear blue for the one main action, yellow for everything that makes sound, Bricolage Grotesque for
@@ -465,6 +474,7 @@
 <script src="js/review.js"></script>
 <script src="js/own.js"></script>
 <script src="js/audiokey.js"></script>
+<script src="js/pwa-logic.js"></script>
 <!-- The screens: js/app/, in this order (docs/architecture.md); boot.js last. -->
 <script src="js/app/state.js"></script>
 <script src="js/app/storage.js"></script>
@@ -487,6 +497,7 @@
 <script src="js/app/sample.js"></script>
 <script src="js/app/notice.js"></script>
 <script src="js/app/hear.js"></script>
+<script src="js/app/pwa.js"></script>
 <script src="js/app/boot.js"></script>
 <script src="js/player.js"></script>
 </body>
