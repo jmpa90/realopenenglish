@@ -1,0 +1,276 @@
+{
+  "format": 2,
+  "id": "movies-series-49",
+  "topic": "movies-series",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuando era joven",
+  "goal_es": "Vas a poder contar qué veías en la tele cuando eras joven, cómo era la tele en tu casa y cómo ves películas ahora.",
+  "slots": [
+    {
+      "id": "oldshow",
+      "type": "choice",
+      "ask_es": "¿Qué veías en la tele cuando eras joven?",
+      "options": [
+        {
+          "en": "cartoons",
+          "es": "dibujos animados",
+          "say": "kar-TUNS"
+        },
+        {
+          "en": "soap operas",
+          "es": "teleseries",
+          "say": "soup A-pe-ras"
+        },
+        {
+          "en": "lots of TV",
+          "es": "mucha tele",
+          "say": "lats ov ti-VII"
+        },
+        {
+          "en": "westerns",
+          "es": "películas de vaqueros",
+          "say": "UES-terns"
+        },
+        {
+          "en": "very little TV",
+          "es": "muy poca tele",
+          "say": "VE-ri LI-tol ti-VII"
+        }
+      ]
+    },
+    {
+      "id": "tvs",
+      "type": "choice",
+      "ask_es": "¿Cómo era la tele en tu casa?",
+      "options": [
+        {
+          "en": "one TV",
+          "es": "Teníamos una sola tele",
+          "say": "uan ti-VII"
+        },
+        {
+          "en": "a small TV",
+          "es": "Teníamos una tele chica",
+          "say": "a smol ti-VII"
+        },
+        {
+          "en": "two TVs",
+          "es": "Teníamos dos teles",
+          "say": "tu ti-VIIS"
+        },
+        {
+          "en": "no TV",
+          "es": "No teníamos tele",
+          "say": "nou ti-VII"
+        }
+      ]
+    },
+    {
+      "id": "nowhow",
+      "type": "choice",
+      "ask_es": "¿Dónde ves películas ahora?",
+      "options": [
+        {
+          "en": "on my phone",
+          "es": "en el celular",
+          "say": "on mai foun"
+        },
+        {
+          "en": "on TV",
+          "es": "en la tele",
+          "say": "on ti-VII"
+        },
+        {
+          "en": "on my computer",
+          "es": "en el computador",
+          "say": "on mai kom-PIU-ter"
+        },
+        {
+          "en": "at the movies",
+          "es": "en el cine",
+          "say": "at de MU-vis"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "When I was young, I watched {oldshow}.",
+      "es": "Cuando era joven, veía {oldshow}.",
+      "say": "uen ai uas iang ai uacht {oldshow}"
+    },
+    {
+      "id": "p2",
+      "en": "We had {tvs}.",
+      "es": "{tvs}.",
+      "say": "ui jad {tvs}"
+    },
+    {
+      "id": "p3",
+      "en": "Now I watch movies {nowhow}.",
+      "es": "Ahora veo películas {nowhow}.",
+      "say": "nau ai uach MU-vis {nowhow}"
+    },
+    {
+      "id": "p4",
+      "en": "What did you watch when you were young?",
+      "es": "¿Qué veías cuando eras joven?",
+      "say": "uat did iu uach uen iu uer iang",
+      "reply": {
+        "en": "Cartoons, every Saturday.",
+        "es": "Dibujos animados, todos los sábados.",
+        "say": "kar-TUNS EV-ri SA-ter-dei"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "It was very different then.",
+      "es": "En esa época era muy distinto.",
+      "say": "it uas VE-ri DI-frent den"
+    }
+  ],
+  "words": [
+    {
+      "en": "young",
+      "es": "joven",
+      "say": "iang"
+    },
+    {
+      "en": "had",
+      "es": "teníamos, tenía",
+      "say": "jad",
+      "note_es": "Es el pasado de have."
+    },
+    {
+      "en": "were",
+      "es": "eras, éramos (pasado de are)",
+      "say": "uer",
+      "note_es": "When you were young: cuando eras joven."
+    },
+    {
+      "en": "different",
+      "es": "distinto, distinta",
+      "say": "DI-frent"
+    }
+  ],
+  "tip": {
+    "id": "when-i-was",
+    "title_es": "Cuando era joven: When I was young",
+    "scene_es": "Cuentas qué veías en la tele antes.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "When I was young"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«When I was young» abre la historia. Después va lo que hacías, en pasado."
+  },
+  "hunt": [
+    {
+      "en": "young",
+      "es": "joven",
+      "say": "iang"
+    },
+    {
+      "en": "different",
+      "es": "distinto",
+      "say": "DI-frent"
+    },
+    {
+      "en": "black and white",
+      "es": "en blanco y negro",
+      "say": "blak and uait",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "Now",
+      "options": [
+        "Now",
+        "When",
+        "had"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "young",
+      "options": [
+        "young",
+        "different",
+        "had"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "And when you were young?",
+      "es": "¿Y cuando eras joven?",
+      "say": "and uen iu uer iang",
+      "answer": "p1",
+      "keywords": [
+        "young"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Did you have a TV?",
+      "es": "¿Tenían tele en tu casa?",
+      "say": "did iu jav a ti-VII",
+      "answer": "p2",
+      "keywords": [
+        "had"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How do you watch movies now?",
+      "es": "¿Cómo ves películas ahora?",
+      "say": "jau du iu uach MU-vis nau",
+      "answer": "p3",
+      "keywords": [
+        "now"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "movies-series-37",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-1",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-9",
+      "phrase": "p1"
+    }
+  ]
+}
