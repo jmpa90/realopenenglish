@@ -53,7 +53,7 @@ algorithms), `context`, `checkpoint`, `generated`, `topic`, `output`, `cli`, and
 
 **Rules that read vendored data** (most only warn: `Report.warn`, printed as `WARNING`, never a failure) use
 `tools/content_check/data/` (sources, pinned commits and licences in its `README.md`; `build.py` rebuilds it;
-the worker does not pack it and the rules are then silent):
+the worker packs the data files with their licences, about 160 kB; without a file its rule is silent):
 
 - `pronounce.py`: every respelling of the lexicons, the lessons and `interests.json` against a subset of
   [CMUdict](https://github.com/cmusphinx/cmudict) (BSD-style, Carnegie Mellon University; 131 kB): the stressed
@@ -67,7 +67,9 @@ the worker does not pack it and the rules are then silent):
   not in the list are counted, not judged. `forms.py` maps a regular form to its headword.
 
 Its tests: `tools/test_validate_content.py` and, for the rules that read data, `tools/test_content_data.py`. The lesson generator (`backend/generator/checks.py`) runs it on a
-scratch copy, and `tools/build_worker.py` packs the package into the worker.
+scratch copy, and `tools/build_worker.py` packs the package and its data into the worker (`PackedWorker` in
+`tools/test_content_data.py` unpacks it and runs both data rules from the copy). The worker reads the validator's
+errors only: a warning about a generated lesson is printed and not sent back for repair.
 
 ## Tests
 
