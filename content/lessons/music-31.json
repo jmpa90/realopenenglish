@@ -15,7 +15,7 @@
       {"en": "at a wedding", "es": "en un matrimonio", "say": "at a UE-ding"},
       {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
       {"en": "in the car", "es": "en el auto", "say": "in de kar"},
-      {"en": "at church", "es": "en misa", "say": "at cherch"}
+      {"en": "at church", "es": "en la iglesia", "say": "at cherch"}
     ]},
     {"id": "watching", "type": "choice", "ask_es": "¿Qué estás viendo?", "options": [
       {"en": "a concert", "es": "un concierto", "say": "a KAN-sert"},

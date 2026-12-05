@@ -53,7 +53,7 @@
   "hunt": [
     {"en": "them", "es": "los, las", "say": "dem"},
     {"en": "slowly", "es": "lento, despacio", "say": "SLOU-li"},
-    {"en": "sing along", "es": "canten conmigo", "say": "sing a-LONG", "heard": true}
+    {"en": "play it again", "es": "ponla otra vez", "say": "plei it a-GUEN", "heard": true}
   ],
   "exercises": [
     {"type": "choose_phrase", "phrase": "p1"},

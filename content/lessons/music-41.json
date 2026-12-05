@@ -27,7 +27,7 @@
       {"en": "folk music", "es": "la música folclórica", "say": "fouk MIU-sik"}
     ]},
     {"id": "sadmus", "type": "choice", "ask_es": "¿Qué escuchas cuando estás triste?", "options": [
-      {"en": "boleros", "es": "boleros", "say": "bo-LE-ros"},
+      {"en": "boleros", "es": "boleros", "say": "bo-LE-rous"},
       {"en": "love songs", "es": "canciones románticas", "say": "lav songs"},
       {"en": "happy music", "es": "música alegre", "say": "JA-pi MIU-sik"},
       {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
@@ -83,9 +83,9 @@
     {"type": "choose_meaning", "phrase": "p5"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "How do you feel when you listen?", "es": "¿Cómo te sientes cuando escuchas música?", "say": "jau du iu fiil uen iu LI-sen", "answer": "p1", "keywords": ["feel"]},
+    {"id": "q1", "en": "How do you feel with music on?", "es": "¿Cómo te sientes con música puesta?", "say": "jau du iu fiil uiz MIU-sik on", "answer": "p1", "keywords": ["feel"]},
     {"id": "q2", "en": "What music do you think is best?", "es": "¿Qué música crees que es la mejor?", "say": "uat MIU-sik du iu zink is best", "answer": "p2", "keywords": ["think", "best"]},
-    {"id": "q3", "en": "What do you play when you're sad?", "es": "¿Qué escuchas cuando estás triste?", "say": "uat du iu plei uen iur sad", "answer": "p3", "keywords": ["sad"]}
+    {"id": "q3", "en": "What do you play when you're sad?", "es": "¿Qué música pones cuando estás triste?", "say": "uat du iu plei uen iur sad", "answer": "p3", "keywords": ["sad"]}
   ],
   "review": [
     {"lesson": "music-37", "phrase": "p1"},

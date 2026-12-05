@@ -14,14 +14,14 @@
       {"en": "my mom's records", "es": "los discos de mi mamá", "say": "mai mams RE-kords"},
       {"en": "cassettes", "es": "casetes", "say": "ka-SETS"},
       {"en": "folk music", "es": "música folclórica", "say": "fouk MIU-sik"},
-      {"en": "boleros", "es": "boleros", "say": "bo-LE-ros"},
+      {"en": "boleros", "es": "boleros", "say": "bo-LE-rous"},
       {"en": "rock", "es": "rock", "say": "rak"},
       {"en": "pop", "es": "pop", "say": "pap"}
     ]},
     {"id": "didntlike", "type": "choice", "ask_es": "¿Qué música no te gustaba en tu infancia?", "options": [
       {"en": "classical music", "es": "la música clásica", "say": "KLA-si-kal MIU-sik"},
       {"en": "rock", "es": "el rock", "say": "rak"},
-      {"en": "boleros", "es": "los boleros", "say": "bo-LE-ros"},
+      {"en": "boleros", "es": "el bolero", "say": "bo-LE-rous"},
       {"en": "folk music", "es": "la música folclórica", "say": "fouk MIU-sik"},
       {"en": "loud music", "es": "la música fuerte", "say": "laud MIU-sik"},
       {"en": "my dad's music", "es": "la música de mi papá", "say": "mai dads MIU-sik"},

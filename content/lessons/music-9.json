@@ -13,7 +13,7 @@
       {"en": "in the car", "es": "en el auto", "say": "in de kar"},
       {"en": "in the shower", "es": "en la ducha", "say": "in de SHAU-er"},
       {"en": "at home", "es": "en la casa", "say": "at joum"},
-      {"en": "at church", "es": "en misa", "say": "at cherch"},
+      {"en": "at church", "es": "en la iglesia", "say": "at cherch"},
       {"en": "at a party", "es": "en una fiesta", "say": "at a PAR-ti"},
       {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
       {"en": "very quietly", "es": "muy despacito", "say": "VE-ri KUAI-et-li"}
@@ -30,7 +30,7 @@
       {"en": "to a concert", "es": "fui a un concierto", "say": "tu a KAN-sert"},
       {"en": "to a party", "es": "fui a una fiesta", "say": "tu a PAR-ti"},
       {"en": "to a wedding", "es": "fui a un matrimonio", "say": "tu a UE-ding"},
-      {"en": "to church", "es": "fui a misa", "say": "tu cherch"},
+      {"en": "to church", "es": "fui a la iglesia", "say": "tu cherch"},
       {"en": "dancing", "es": "fui a bailar", "say": "DAN-sing"},
       {"en": "out with friends", "es": "salí con amigos", "say": "aut uiz frends"},
       {"en": "to the market", "es": "fui a la feria", "say": "tu de MAR-ket"},

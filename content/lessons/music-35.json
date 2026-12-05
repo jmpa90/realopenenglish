@@ -6,11 +6,11 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Pedir una canción",
-  "goal_es": "Vas a poder pedir una canción en una fiesta o un karaoke, decir qué quieres cantar, que quieres cantar después, pedir una más y preguntar qué canción suena.",
+  "goal_es": "Vas a poder pedir una canción en una fiesta o un karaoke, decir qué quieres cantar, pedir tu turno, pedir una canción más y preguntar qué canción suena.",
   "slots": [
     {"id": "request", "type": "choice", "ask_es": "En una fiesta, ¿qué canción pedirías?", "options": [
       {"en": "a cumbia", "es": "una cumbia", "say": "a KUM-bi-a"},
-      {"en": "a bolero", "es": "un bolero", "say": "a bo-LE-ro"},
+      {"en": "a bolero", "es": "un bolero", "say": "a bo-LE-rou"},
       {"en": "a cueca", "es": "una cueca", "say": "a KUE-ka"},
       {"en": "a slow song", "es": "una lenta", "say": "a slou song"},
       {"en": "a love song", "es": "una romántica", "say": "a lav song"},
@@ -19,7 +19,7 @@
     ]},
     {"id": "singsong", "type": "choice", "ask_es": "En un karaoke, ¿qué te gustaría cantar?", "options": [
       {"en": "this song", "es": "esta canción", "say": "dis song"},
-      {"en": "a bolero", "es": "un bolero", "say": "a bo-LE-ro"},
+      {"en": "a bolero", "es": "un bolero", "say": "a bo-LE-rou"},
       {"en": "an old song", "es": "una canción antigua", "say": "an ould song"},
       {"en": "a love song", "es": "una romántica", "say": "a lav song"},
       {"en": "with you", "es": "contigo", "say": "uiz iu"},
@@ -30,10 +30,10 @@
     {"id": "p1", "en": "Can you play {request}, please?", "es": "¿Puedes poner {request}, por favor?", "say": "kan iu plei {request} pliis",
      "reply": {"en": "Sure.", "es": "Claro.", "say": "shur"}},
     {"id": "p2", "en": "I'd like to sing {singsong}.", "es": "Quisiera cantar {singsong}.", "say": "aid laik tu sing {singsong}"},
-    {"id": "p3", "en": "I want to sing next.", "es": "Quiero cantar después.", "say": "ai uant tu sing nekst"},
+    {"id": "p3", "en": "I want to sing next.", "es": "Después quiero cantar yo.", "say": "ai uant tu sing nekst"},
     {"id": "p4", "en": "Just one more song, please.", "es": "Solo una canción más, por favor.", "say": "yast uan mor song pliis"},
     {"id": "p5", "en": "Excuse me, what song is this?", "es": "Perdón, ¿qué canción es esta?", "say": "ik-SKIUS mi uat song is dis",
-     "reply": {"en": "It's an old bolero.", "es": "Es un bolero antiguo.", "say": "its an ould bo-LE-ro"}}
+     "reply": {"en": "It's an old bolero.", "es": "Es un bolero antiguo.", "say": "its an ould bo-LE-rou"}}
   ],
   "words": [
     {"en": "play", "es": "poner (música), tocar", "say": "plei", "note_es": "Play a song es «poner una canción»."},

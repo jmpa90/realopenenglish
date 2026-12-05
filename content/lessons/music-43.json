@@ -19,7 +19,7 @@
     {"id": "quietmus", "type": "choice", "ask_es": "¿Qué escuchas cuando estás [cansado/a]?", "options": [
       {"en": "quiet music", "es": "música tranquila", "say": "KUAI-et MIU-sik"},
       {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
-      {"en": "boleros", "es": "boleros", "say": "bo-LE-ros"},
+      {"en": "boleros", "es": "boleros", "say": "bo-LE-rous"},
       {"en": "classical music", "es": "música clásica", "say": "KLA-si-kal MIU-sik"},
       {"en": "love songs", "es": "canciones románticas", "say": "lav songs"},
       {"en": "jazz", "es": "jazz", "say": "yas"}
@@ -46,7 +46,7 @@
     {"en": "so", "es": "así que", "say": "sou"},
     {"en": "old", "es": "antiguo, antigua, viejo", "say": "ould"},
     {"en": "Maybe", "es": "puede ser, a lo mejor", "say": "MEI-bi"},
-    {"en": "not sure", "es": "no [seguro/a]", "say": "nat shur"}
+    {"en": "I'm not sure", "es": "no estoy [seguro/a]", "say": "aim nat shur"}
   ],
   "tip": {
     "id": "so",
@@ -81,7 +81,7 @@
     {"lesson": "music-37", "phrase": "p3"}
   ],
   "listen": {
-    "title_es": "Dos personas en una fiesta",
+    "title_es": "Dos personas escuchan una canción",
     "lines": [
       {"who": "a", "en": "Do you like this song?", "es": "¿Te gusta esta canción?", "say": "du iu laik dis song"},
       {"who": "b", "en": "Yes, I think it's great.", "es": "Sí, creo que es buenísima.", "say": "ies ai zink its greit"},
