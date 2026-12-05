@@ -9,7 +9,7 @@
   "goal_es": "Vas a poder decir qué es mejor, el libro o la película, comparar los dos, proponer conversar del libro e invitar a alguien a leerlo.",
   "slots": [
     {"id": "pref", "type": "choice", "ask_es": "Casi siempre, ¿qué es mejor: el libro o la película?", "options": [{"en": "book", "es": "el libro", "say": "buk"}, {"en": "movie", "es": "la película", "say": "MU-vi"}]},
-    {"id": "cmpadj", "type": "choice", "ask_es": "Para ti, ¿cómo es un libro al lado de una película?", "options": [{"en": "interesting", "es": "interesante", "say": "IN-tres-ting"}, {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"}, {"en": "fun", "es": "entretenido", "say": "fan"}, {"en": "difficult", "es": "difícil", "say": "DI-fi-kolt"}, {"en": "boring", "es": "aburrido", "say": "BO-ring"}]},
+    {"id": "cmpadj", "type": "choice", "ask_es": "Para ti, ¿cómo es un libro al lado de una película?", "options": [{"en": "interesting", "es": "interesante", "say": "IN-tres-ting"}, {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"}, {"en": "fun", "es": "entretenido", "say": "fan"}, {"en": "difficult", "es": "difícil", "say": "DI-fi-kalt"}, {"en": "boring", "es": "aburrido", "say": "BO-ring"}]},
     {"id": "talkwhen", "type": "choice", "ask_es": "¿Cuándo podrían conversar del libro?", "options": [{"en": "on Friday", "es": "el viernes", "say": "on FRAI-dei"}, {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"}, {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"}, {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"}, {"en": "on Sunday", "es": "el domingo", "say": "on SAN-dei"}]}
   ],
   "phrases": [

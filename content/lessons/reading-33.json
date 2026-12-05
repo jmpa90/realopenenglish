@@ -8,7 +8,7 @@
   "title_es": "En la librería",
   "goal_es": "Vas a poder pedir un libro en una librería, decir qué andas buscando, preguntar dónde están los libros nuevos, pedir una bolsa y dar las gracias.",
   "slots": [
-    {"id": "buy", "type": "choice", "ask_es": "¿Qué te gustaría comprar en una librería?", "options": [{"en": "this book", "es": "este libro", "say": "dis buk"}, {"en": "a novel", "es": "una novela", "say": "a NA-vel"}, {"en": "a comic", "es": "un cómic", "say": "a KA-mik"}, {"en": "a notebook", "es": "un cuaderno", "say": "a NOUT-buk"}, {"en": "a dictionary", "es": "un diccionario", "say": "a DIK-sho-ne-ri"}, {"en": "a magazine", "es": "una revista", "say": "a MA-ga-siin"}]},
+    {"id": "buy", "type": "choice", "ask_es": "¿Qué te gustaría comprar en una librería?", "options": [{"en": "this book", "es": "este libro", "say": "dis buk"}, {"en": "a novel", "es": "una novela", "say": "a NA-vel"}, {"en": "a comic", "es": "un cómic", "say": "a KA-mik"}, {"en": "a notebook", "es": "un cuaderno", "say": "a NOUT-buk"}, {"en": "a dictionary", "es": "un diccionario", "say": "a DIK-sho-ne-ri"}, {"en": "a magazine", "es": "una revista", "say": "a MA-ga-sin"}]},
     {"id": "section", "type": "choice", "ask_es": "¿Qué buscas en una librería?", "options": [{"en": "books in English", "es": "libros en inglés", "say": "buks in IN-glish"}, {"en": "easy books", "es": "libros fáciles", "say": "II-si buks"}, {"en": "novels", "es": "novelas", "say": "NA-vels"}, {"en": "comics", "es": "cómics", "say": "KA-miks"}, {"en": "history books", "es": "libros de historia", "say": "JIS-to-ri buks"}, {"en": "a gift", "es": "un regalo", "say": "a guift"}]}
   ],
   "phrases": [
