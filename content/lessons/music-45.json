@@ -64,7 +64,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "What do you want to do?", "es": "¿Qué quieres hacer?", "say": "uat du iu uant tu du", "answer": "p1", "keywords": ["let's", "go"]},
-    {"id": "q2", "en": "Who's going to drive?", "es": "¿Quién va a manejar?", "say": "jus GOU-ing tu draiv", "answer": "p3", "keywords": ["i'll"]},
+    {"id": "q2", "en": "What can you do?", "es": "¿Qué puedes hacer tú?", "say": "uat kan iu du", "answer": "p3", "keywords": ["i'll"]},
     {"id": "q3", "en": "How is it going to be?", "es": "¿Cómo va a estar?", "say": "jau is it GOU-ing tu bi", "answer": "p4", "keywords": ["great", "night"]}
   ],
   "review": [

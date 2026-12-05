@@ -19,7 +19,7 @@
     {"id": "likemore", "type": "choice", "ask_es": "¿Qué te gusta más que la tele?", "options": [
       {"en": "music", "es": "la música", "say": "MIU-sik"},
       {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
-      {"en": "concerts", "es": "los conciertos", "say": "KAN-serts"},
+      {"en": "going to concerts", "es": "ir a conciertos", "say": "GOU-ing tu KAN-serts"},
       {"en": "dancing", "es": "bailar", "say": "DAN-sing"},
       {"en": "singing", "es": "cantar", "say": "SING-ing"},
       {"en": "reading", "es": "leer", "say": "RII-ding"}
@@ -30,7 +30,7 @@
     {"id": "p2", "en": "I like {likemore} more than TV.", "es": "Me gusta más {likemore} que la tele.", "say": "ai laik {likemore} mor dan ti-VII"},
     {"id": "p3", "en": "I'll call you tomorrow.", "es": "Te llamo mañana.", "say": "ail kol iu tu-MA-rou"},
     {"id": "p4", "en": "Do you want to come to the concert?", "es": "¿Quieres venir al concierto?", "say": "du iu uant tu kam tu de KAN-sert",
-     "reply": {"en": "Great, thank you.", "es": "Buenísimo, gracias.", "say": "greit zank iu"}},
+     "reply": {"en": "Sure, thank you.", "es": "Ya, gracias.", "say": "shur zank iu"}},
     {"id": "p5", "en": "It's more fun with you.", "es": "Contigo es más entretenido.", "say": "its mor fan uiz iu"}
   ],
   "words": [

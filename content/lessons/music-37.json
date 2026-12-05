@@ -8,23 +8,23 @@
   "title_es": "Una salida, en orden",
   "goal_es": "Vas a poder contar en orden una salida del mes pasado: adónde fuiste, qué hiciste primero, qué hiciste después y cuándo volviste a la casa.",
   "slots": [
-    {"id": "wentmus", "type": "choice", "ask_es": "¿Qué hiciste el fin de semana pasado?", "options": [
+    {"id": "outing", "type": "choice", "ask_es": "Piensa en una salida del mes pasado. ¿Adónde fuiste?", "options": [
       {"en": "to a concert", "es": "fui a un concierto", "say": "tu a KAN-sert"},
       {"en": "to a party", "es": "fui a una fiesta", "say": "tu a PAR-ti"},
       {"en": "to a wedding", "es": "fui a un matrimonio", "say": "tu a UE-ding"},
-      {"en": "to church", "es": "fui a misa", "say": "tu cherch"},
+      {"en": "to church", "es": "fui a la iglesia", "say": "tu cherch"},
       {"en": "dancing", "es": "fui a bailar", "say": "DAN-sing"},
       {"en": "out with friends", "es": "salí con amigos", "say": "aut uiz frends"},
-      {"en": "to the market", "es": "fui a la feria", "say": "tu de MAR-ket"},
+      {"en": "to a barbecue", "es": "fui a un asado", "say": "tu a BAR-bi-kiu"},
       {"en": "for a walk", "es": "salí a caminar", "say": "for a uok"}
     ]},
     {"id": "firstdid", "type": "choice", "ask_es": "Ese día, ¿qué hiciste primero?", "options": [
       {"en": "got ready", "es": "me arreglé", "say": "gat RE-di"},
-      {"en": "had dinner", "es": "comí", "say": "jad DI-ner"},
+      {"en": "had dinner", "es": "cené", "say": "jad DI-ner"},
       {"en": "took the bus", "es": "tomé la micro", "say": "tuk de bas"},
       {"en": "took a taxi", "es": "tomé un taxi", "say": "tuk a TAK-si"},
       {"en": "met my friends", "es": "me junté con mis amigos", "say": "met mai frends"},
-      {"en": "called a friend", "es": "llamé a un amigo", "say": "kold a frend"}
+      {"en": "called a friend", "es": "llamé a un amigo o una amiga", "say": "kold a frend"}
     ]},
     {"id": "thendid", "type": "choice", "ask_es": "¿Y qué hiciste después?", "options": [
       {"en": "danced a lot", "es": "bailé harto", "say": "danst a lat"},
@@ -44,12 +44,12 @@
     ]}
   ],
   "phrases": [
-    {"id": "p1", "en": "Last month, I went {wentmus}.", "es": "El mes pasado {wentmus}.", "say": "last manz ai uent {wentmus}"},
+    {"id": "p1", "en": "Last month, I went {outing}.", "es": "El mes pasado {outing}.", "say": "last manz ai uent {outing}"},
     {"id": "p2", "en": "First, I {firstdid}.", "es": "Primero {firstdid}.", "say": "ferst ai {firstdid}"},
     {"id": "p3", "en": "Then I {thendid}.", "es": "Después {thendid}.", "say": "den ai {thendid}"},
     {"id": "p4", "en": "After that, I came back home {cametime}.", "es": "Después de eso volví a la casa {cametime}.", "say": "AF-ter dat ai keim bak joum {cametime}"},
     {"id": "p5", "en": "Did you have fun?", "es": "¿Lo pasaste bien?", "say": "did iu jav fan",
-     "reply": {"en": "Yes, a lot.", "es": "Sí, muy bien.", "say": "ies a lat"}}
+     "reply": {"en": "Yes, it was great.", "es": "Sí, estuvo buenísimo.", "say": "ies it uas greit"}}
   ],
   "words": [
     {"en": "Last month", "es": "el mes pasado", "say": "last manz"},
@@ -70,7 +70,7 @@
   "hunt": [
     {"en": "after that", "es": "después de eso", "say": "AF-ter dat"},
     {"en": "last month", "es": "el mes pasado", "say": "last manz"},
-    {"en": "what a night", "es": "qué noche", "say": "uat a nait", "heard": true}
+    {"en": "all night long", "es": "toda la noche", "say": "ol nait long", "heard": true}
   ],
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},

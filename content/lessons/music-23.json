@@ -72,7 +72,7 @@
     {"type": "order_words", "phrase": "p5"}
   ],
   "dialogue": [
-    {"id": "q1", "en": "Does {mfriend} have a good voice?", "es": "¿{mfriend} tiene buena voz?", "say": "das {mfriend} jav a gud vois", "answer": "p1", "keywords": ["has"]},
+    {"id": "q1", "en": "What does {mfriend} have?", "es": "¿Qué tiene {mfriend}?", "say": "uat das {mfriend} jav", "answer": "p1", "keywords": ["has"]},
     {"id": "q2", "en": "When does {mfriend} play music?", "es": "¿Cuándo pone música {mfriend}?", "say": "uen das {mfriend} plei MIU-sik", "answer": "p2", "keywords": ["plays", "music"]},
     {"id": "q3", "en": "Does {mfriend} know many songs?", "es": "¿{mfriend} se sabe muchas canciones?", "say": "das {mfriend} nou ME-ni songs", "answer": "p3", "keywords": ["knows"]}
   ],

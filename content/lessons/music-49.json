@@ -11,7 +11,7 @@
     {"id": "younglisten", "type": "choice", "ask_es": "¿Qué escuchabas cuando eras joven?", "options": [
       {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
       {"en": "rock", "es": "rock", "say": "rak"},
-      {"en": "boleros", "es": "boleros", "say": "bo-LE-ros"},
+      {"en": "boleros", "es": "boleros", "say": "bo-LE-rous"},
       {"en": "cumbia", "es": "cumbia", "say": "KUM-bi-a"},
       {"en": "folk music", "es": "música folclórica", "say": "fouk MIU-sik"},
       {"en": "disco music", "es": "música disco", "say": "DIS-kou MIU-sik"},
@@ -40,8 +40,8 @@
     {"id": "p1", "en": "When I was young, I listened to {younglisten}.", "es": "Cuando era joven, escuchaba {younglisten}.", "say": "uen ai uas iang ai LI-send tu {younglisten}"},
     {"id": "p2", "en": "I loved {lovedyoung}.", "es": "Me encantaba {lovedyoung}.", "say": "ai lavd {lovedyoung}"},
     {"id": "p3", "en": "Now I listen to {nowmus}.", "es": "Ahora escucho {nowmus}.", "say": "nau ai LI-sen tu {nowmus}"},
-    {"id": "p4", "en": "Who was your favorite artist?", "es": "¿Quién era tu artista favorito?", "say": "ju uas ior FEI-vrit AR-tist",
-     "reply": {"en": "A romantic singer.", "es": "Un cantante romántico.", "say": "a rou-MAN-tik SIN-guer"}},
+    {"id": "p4", "en": "Who was your favorite artist?", "es": "¿Qué artista te gustaba más?", "say": "ju uas ior FEI-vrit AR-tist",
+     "reply": {"en": "A romantic singer.", "es": "Un cantante romántico.", "say": "a rou-MAN-tik SING-er"}},
     {"id": "p5", "en": "I sang at school many years ago.", "es": "Hace muchos años cantaba en el colegio.", "say": "ai sang at skul ME-ni yirs a-GOU"}
   ],
   "words": [

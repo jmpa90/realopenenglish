@@ -14,7 +14,7 @@
       {"en": "go dancing", "es": "ir a bailar", "say": "gou DAN-sing"},
       {"en": "see a concert", "es": "ver un concierto", "say": "sii a KAN-sert"},
       {"en": "play some music", "es": "poner música", "say": "plei sam MIU-sik"},
-      {"en": "rest with music", "es": "descansar con música", "say": "rest uiz MIU-sik"}
+      {"en": "relax with music", "es": "relajarme con música", "say": "ri-LAKS uiz MIU-sik"}
     ]},
     {"id": "willbe", "type": "choice", "ask_es": "¿Cómo crees que va a estar tu fin de semana?", "options": [
       {"en": "great", "es": "buenísimo", "say": "greit"},

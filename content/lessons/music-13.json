@@ -32,8 +32,8 @@
     {"id": "p2", "en": "My favorite music is {genre}.", "es": "Mi música favorita es {genre}.", "say": "mai FEI-vrit MIU-sik is {genre}"},
     {"id": "p3", "en": "And you? Do you like music?", "es": "¿Y a ti? ¿Te gusta la música?", "say": "and iu du iu laik MIU-sik",
      "reply": {"en": "Yes, I do. I love it.", "es": "Sí. Me encanta.", "say": "ies ai du ai lav it"}},
-    {"id": "p4", "en": "Really? That's nice.", "es": "¿En serio? Qué bueno.", "say": "RII-li dats nais"},
-    {"id": "p5", "en": "Me too. I listen to music {where}.", "es": "Yo también. Escucho música {where}.", "say": "mi tu ai LI-sen tu MIU-sik {where}"}
+    {"id": "p4", "en": "I love to listen to music {where}.", "es": "Me encanta escuchar música {where}.", "say": "ai lav tu LI-sen tu MIU-sik {where}"},
+    {"id": "p5", "en": "Really? Me too. That's nice.", "es": "¿En serio? Yo también. Qué bueno.", "say": "RII-li mi tu dats nais"}
   ],
   "words": [
     {"en": "Yes, I do", "es": "sí", "say": "ies ai du", "note_es": "Para decir que sí a una pregunta con Do."},
@@ -61,12 +61,12 @@
     {"type": "order_words", "phrase": "p2"},
     {"type": "choose_phrase", "phrase": "p3"},
     {"type": "choose_meaning", "phrase": "p4"},
-    {"type": "fill_gap", "phrase": "p5", "gap": "too", "options": ["too", "really", "nice"]}
+    {"type": "fill_gap", "phrase": "p5", "gap": "too", "options": ["too", "you", "do"]}
   ],
   "dialogue": [
     {"id": "q1", "en": "Do you like music?", "es": "¿Te gusta la música?", "say": "du iu laik MIU-sik", "answer": "p1", "keywords": ["yes", "do"]},
     {"id": "q2", "en": "What's your favorite music?", "es": "¿Cuál es tu música favorita?", "say": "uats ior FEI-vrit MIU-sik", "answer": "p2", "keywords": ["favorite", "music"]},
-    {"id": "q3", "en": "Where do you listen to music?", "es": "¿Dónde escuchas música?", "say": "uer du iu LI-sen tu MIU-sik", "answer": "p5", "keywords": ["listen", "music"]}
+    {"id": "q3", "en": "Where do you listen to music?", "es": "¿Dónde escuchas música?", "say": "uer du iu LI-sen tu MIU-sik", "answer": "p4", "keywords": ["listen", "music"]}
   ],
   "review": [
     {"lesson": "music-1", "phrase": "p1"},

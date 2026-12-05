@@ -16,12 +16,12 @@
       {"en": "on Sunday", "es": "el domingo", "say": "on SAN-dei"},
       {"en": "two days ago", "es": "hace dos días", "say": "tu deis a-GOU"},
       {"en": "last month", "es": "el mes pasado", "say": "last manz"},
-      {"en": "long ago", "es": "hace mucho", "say": "long a-GOU"}
+      {"en": "a while ago", "es": "hace un tiempo", "say": "a uail a-GOU"}
     ]},
     {"id": "played", "type": "choice", "ask_es": "Esa vez, ¿qué música puso o tocó?", "options": [
       {"en": "old songs", "es": "puso canciones antiguas", "say": "ould songs"},
       {"en": "cumbia", "es": "puso cumbia", "say": "KUM-bi-a"},
-      {"en": "boleros", "es": "puso boleros", "say": "bo-LE-ros"},
+      {"en": "boleros", "es": "puso boleros", "say": "bo-LE-rous"},
       {"en": "rock", "es": "puso rock", "say": "rak"},
       {"en": "the radio", "es": "puso la radio", "say": "de REI-di-ou"},
       {"en": "the guitar", "es": "tocó guitarra", "say": "de gui-TAR"},
@@ -59,7 +59,7 @@
     "phrases": ["p2"],
     "focus": ["played"],
     "show": {"kind": "missing", "options": ["played", "plays"]},
-    "text_es": "Hoy: «she plays». Lo que ya pasó: «she played», sin la s y con -ed.",
+    "text_es": "Hoy: «plays», con s. Lo que ya pasó: «played», sin la s y con -ed.",
     "why_es": "Para otra persona, hoy la acción lleva s: plays. En pasado no hay s para nadie: I played, she played, we played. Basta con el -ed del final."
   },
   "hunt": [

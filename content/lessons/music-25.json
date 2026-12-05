@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "La música en mi día",
-  "goal_es": "Vas a poder decir cuándo escuchas música normalmente, qué escuchas en la mañana, qué haces con la música una vez a la semana y qué escuchas los domingos.",
+  "goal_es": "Vas a poder decir cuándo escuchas música normalmente, qué escuchas en la mañana, qué haces con la música una vez a la semana y cuándo cantas a veces.",
   "slots": [
     {"id": "upart", "type": "choice", "ask_es": "¿Cuándo escuchas música normalmente?", "options": [
       {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
@@ -26,21 +26,20 @@
     ]},
     {"id": "weekly", "type": "choice", "ask_es": "¿Qué haces con la música una vez a la semana?", "options": [
       {"en": "go dancing", "es": "voy a bailar", "say": "gou DAN-sing"},
-      {"en": "sing at church", "es": "canto en misa", "say": "sing at cherch"},
+      {"en": "sing at church", "es": "canto en la iglesia", "say": "sing at cherch"},
       {"en": "dance at home", "es": "bailo en la casa", "say": "dans at joum"},
       {"en": "sing karaoke", "es": "canto karaoke", "say": "sing ke-ri-OU-ki"},
       {"en": "watch a concert", "es": "veo un concierto", "say": "uach a KAN-sert"},
       {"en": "play the guitar", "es": "toco guitarra", "say": "plei de gui-TAR"},
-      {"en": "listen to boleros", "es": "escucho boleros", "say": "LI-sen tu bo-LE-ros"}
+      {"en": "listen to boleros", "es": "escucho boleros", "say": "LI-sen tu bo-LE-rous"}
     ]},
-    {"id": "sunmus", "type": "choice", "ask_es": "¿Qué escuchas los domingos?", "options": [
-      {"en": "old songs", "es": "canciones antiguas", "say": "ould songs"},
-      {"en": "boleros", "es": "boleros", "say": "bo-LE-ros"},
-      {"en": "cumbia", "es": "cumbia", "say": "KUM-bi-a"},
-      {"en": "love songs", "es": "canciones románticas", "say": "lav songs"},
-      {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
-      {"en": "classical music", "es": "música clásica", "say": "KLA-si-kal MIU-sik"},
-      {"en": "tango", "es": "tango", "say": "TAN-gou"}
+    {"id": "singwhen", "type": "choice", "ask_es": "¿Cuándo o dónde cantas a veces, aunque sea bajito?", "options": [
+      {"en": "in the shower", "es": "en la ducha", "say": "in de SHAU-er"},
+      {"en": "in the car", "es": "en el auto", "say": "in de kar"},
+      {"en": "when I cook", "es": "cuando cocino", "say": "uen ai kuk"},
+      {"en": "when I clean", "es": "cuando hago aseo", "say": "uen ai kliin"},
+      {"en": "at parties", "es": "en las fiestas", "say": "at PAR-tis"},
+      {"en": "very quietly", "es": "muy despacito", "say": "VE-ri KUAI-et-li"}
     ]}
   ],
   "phrases": [
@@ -49,13 +48,13 @@
     {"id": "p3", "en": "Once a week, I {weekly}.", "es": "Una vez a la semana {weekly}.", "say": "uans a uiik ai {weekly}"},
     {"id": "p4", "en": "When do you usually listen to music?", "es": "¿Cuándo escuchas música tú, normalmente?", "say": "uen du iu IU-yu-a-li LI-sen tu MIU-sik",
      "reply": {"en": "In the car.", "es": "En el auto.", "say": "in de kar"}},
-    {"id": "p5", "en": "On Sundays, I listen to {sunmus}.", "es": "Los domingos escucho {sunmus}.", "say": "on SAN-deis ai LI-sen tu {sunmus}"}
+    {"id": "p5", "en": "I sometimes sing {singwhen}.", "es": "A veces canto {singwhen}.", "say": "ai SAM-taims sing {singwhen}"}
   ],
   "words": [
     {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
     {"en": "morning", "es": "mañana (parte del día)", "say": "MOR-ning"},
     {"en": "Once", "es": "una vez", "say": "uans", "note_es": "Aquí «once» no es el número 11 ni la once de la tarde: es «una vez»."},
-    {"en": "Sundays", "es": "los domingos", "say": "SAN-deis"}
+    {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}
   ],
   "tip": {
     "id": "usually",
@@ -64,8 +63,8 @@
     "phrases": ["p1"],
     "focus": ["usually"],
     "show": {"kind": "place"},
-    "text_es": "«Usually» va entre «I» y la acción: «I usually listen». Igual que «always».",
-    "why_es": "En español «normalmente» puede ir en muchos lugares. En inglés usually va entre I y la acción: «I usually listen to music». Lo mismo pasa con always y never: «I always listen», «I never sing»."
+    "text_es": "«Usually» va entre «I» y la acción: «I usually listen». Igual que «always» y «sometimes».",
+    "why_es": "En español «normalmente» puede ir en muchos lugares. En inglés usually va entre I y la acción: «I usually listen to music». Lo mismo pasa con always y sometimes: «I always listen», «I sometimes sing»."
   },
   "hunt": [
     {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
@@ -75,7 +74,7 @@
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
     {"type": "order_words", "phrase": "p2"},
-    {"type": "fill_gap", "phrase": "p3", "gap": "Once", "options": ["Once", "Sundays", "usually"]},
+    {"type": "fill_gap", "phrase": "p3", "gap": "Once", "options": ["Once", "morning", "sing"]},
     {"type": "choose_phrase", "phrase": "p4"},
     {"type": "order_words", "phrase": "p5"}
   ],

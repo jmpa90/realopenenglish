@@ -5,7 +5,7 @@
   "lesson": 27,
   "kind": "lesson",
   "level": "a0",
-  "title_es": "Mi semana con música",
+  "title_es": "Mi rutina con música",
   "goal_es": "Vas a poder contar qué haces con música puesta, qué te gusta escuchar en la noche, cada cuánto escuchas radio y preguntar cada cuánto alguien baila.",
   "slots": [
     {"id": "aftermus", "type": "choice", "ask_es": "Cuando pones música en la casa, ¿qué haces?", "options": [
@@ -19,7 +19,7 @@
     {"id": "nightlike", "type": "choice", "ask_es": "¿Qué te gusta escuchar en la noche?", "options": [
       {"en": "quiet music", "es": "música tranquila", "say": "KUAI-et MIU-sik"},
       {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
-      {"en": "boleros", "es": "boleros", "say": "bo-LE-ros"},
+      {"en": "boleros", "es": "boleros", "say": "bo-LE-rous"},
       {"en": "love songs", "es": "canciones románticas", "say": "lav songs"},
       {"en": "jazz", "es": "jazz", "say": "yas"},
       {"en": "the news", "es": "las noticias", "say": "de nus"}
@@ -75,7 +75,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "What do you do with music on?", "es": "¿Qué haces con música puesta?", "say": "uat du iu du uiz MIU-sik on", "answer": "p1", "keywords": ["first", "then"]},
-    {"id": "q2", "en": "What do you like at night?", "es": "¿Qué te gusta escuchar en la noche?", "say": "uat du iu laik at nait", "answer": "p2", "keywords": ["night"]},
+    {"id": "q2", "en": "What do you listen to at night?", "es": "¿Qué escuchas en la noche?", "say": "uat du iu LI-sen tu at nait", "answer": "p2", "keywords": ["night"]},
     {"id": "q3", "en": "Do you listen to the radio?", "es": "¿Escuchas radio?", "say": "du iu LI-sen tu de REI-di-ou", "answer": "p3", "keywords": ["radio"]}
   ],
   "review": [

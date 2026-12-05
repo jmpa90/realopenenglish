@@ -8,7 +8,7 @@
   "title_es": "¿A qué hora es el concierto?",
   "goal_es": "Vas a poder preguntar a qué hora es un concierto, decir qué día y a qué hora es el que quieres ver y preguntar cuánto cuestan las entradas.",
   "slots": [
-    {"id": "cday", "type": "choice", "ask_es": "Piensa en un concierto que quieres ver. ¿Qué día es?", "options": [
+    {"id": "cday", "type": "choice", "ask_es": "Imagina un concierto que quieres ver. ¿Qué día es?", "options": [
       {"en": "Friday", "es": "viernes", "say": "FRAI-dei"},
       {"en": "Saturday", "es": "sábado", "say": "SA-ter-dei"},
       {"en": "Sunday", "es": "domingo", "say": "SAN-dei"},
@@ -65,7 +65,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "When is the concert?", "es": "¿Cuándo es el concierto?", "say": "uen is de KAN-sert", "answer": "p2", "keywords": ["on"]},
-    {"id": "q2", "en": "What time is it?", "es": "¿A qué hora es?", "say": "uat taim is it", "answer": "p3", "keywords": ["at"]},
+    {"id": "q2", "en": "What time is the concert?", "es": "¿A qué hora es el concierto?", "say": "uat taim is de KAN-sert", "answer": "p3", "keywords": ["at"]},
     {"id": "q3", "en": "What do you want to do today?", "es": "¿Qué quieres hacer hoy?", "say": "uat du iu uant tu du tu-DEI", "answer": "p5", "keywords": ["today", "listen"]}
   ],
   "review": [

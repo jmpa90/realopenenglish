@@ -13,15 +13,15 @@
       {"en": "partner", "es": "pareja", "say": "PART-ner"},
       {"en": "friend", "es": "amigo/a", "say": "frend"},
       {"en": "mom", "es": "mamá", "say": "mam"},
-      {"en": "dad", "es": "papá", "say": "dad"},
       {"en": "son", "es": "hijo", "say": "san"},
       {"en": "daughter", "es": "hija", "say": "DO-ter"},
       {"en": "brother", "es": "hermano", "say": "BRA-der"},
-      {"en": "sister", "es": "hermana", "say": "SIS-ter"}
+      {"en": "sister", "es": "hermana", "say": "SIS-ter"},
+      {"en": "grandkid", "es": "nieto/a", "say": "GRAND-kid"}
     ]},
     {"id": "mis", "type": "choice", "ask_es": "¿Cómo es con la música?", "options": [
-      {"en": "a good singer", "es": "bueno/a para cantar", "say": "a gud SIN-guer"},
-      {"en": "a great singer", "es": "excelente para cantar", "say": "a greit SIN-guer"},
+      {"en": "a good singer", "es": "bueno/a para cantar", "say": "a gud SING-er"},
+      {"en": "a great singer", "es": "excelente para cantar", "say": "a greit SING-er"},
       {"en": "a good dancer", "es": "bueno/a para bailar", "say": "a gud DAN-ser"},
       {"en": "a great dancer", "es": "excelente para bailar", "say": "a greit DAN-ser"},
       {"en": "a music fan", "es": "muy fan de la música", "say": "a MIU-sik fan"},

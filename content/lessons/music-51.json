@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Mi historia con la música",
-  "goal_es": "Vas a poder contar tu historia con la música: cuándo empezó a gustarte, qué vino después, qué es hoy para ti y qué les gustaba a tus papás.",
+  "goal_es": "Vas a poder contar tu historia con la música: cómo empezó, qué vino después y qué es hoy para ti, y preguntarle a alguien por la música de sus papás.",
   "slots": [
     {"id": "startwhen", "type": "choice", "ask_es": "¿Cuándo empezó a gustarte la música?", "options": [
       {"en": "as a kid", "es": "de [niño/a]", "say": "as a kid"},
@@ -38,7 +38,7 @@
     {"id": "p2", "en": "Then, years later, I {thenmus}.", "es": "Después, años más tarde, {thenmus}.", "say": "den yirs LEI-ter ai {thenmus}"},
     {"id": "p3", "en": "Today, music is my {musicis}.", "es": "Hoy la música es mi {musicis}.", "say": "tu-DEI MIU-sik is mai {musicis}"},
     {"id": "p4", "en": "What music did your parents love?", "es": "¿Qué música les encantaba a tus papás?", "say": "uat MIU-sik did ior PE-rents lav",
-     "reply": {"en": "Boleros and tangos.", "es": "Boleros y tangos.", "say": "bo-LE-ros and TAN-gous"}},
+     "reply": {"en": "Boleros and tangos.", "es": "Boleros y tangos.", "say": "bo-LE-rous and TAN-gous"}},
     {"id": "p5", "en": "And that's my story with music.", "es": "Y esa es mi historia con la música.", "say": "and dats mai STO-ri uiz MIU-sik"}
   ],
   "words": [
@@ -85,7 +85,7 @@
       {"who": "a", "en": "When did you start to like music?", "es": "¿Cuándo empezó a gustarte la música?", "say": "uen did iu start tu laik MIU-sik"},
       {"who": "b", "en": "When I was young. My dad sang a lot.", "es": "Cuando era joven. Mi papá cantaba harto.", "say": "uen ai uas iang mai dad sang a lat"},
       {"who": "a", "en": "Really? Did you sing too?", "es": "¿En serio? ¿Y tú también cantabas?", "say": "RII-li did iu sing tu"},
-      {"who": "b", "en": "I did. I love to sing.", "es": "Sí. Me encanta cantar.", "say": "ai did ai lav tu sing"}
+      {"who": "b", "en": "Yes, I did. I love to sing.", "es": "Sí. Me encanta cantar.", "say": "ies ai did ai lav tu sing"}
     ],
     "gloss": [{"en": "start", "es": "empezar", "say": "start"}, {"en": "dad", "es": "papá", "say": "dad"}],
     "about_es": ["De cómo empezó a gustarle la música", "De un viaje", "De su trabajo"]

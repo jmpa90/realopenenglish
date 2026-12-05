@@ -12,9 +12,8 @@
       {"en": "at a concert", "es": "en un concierto", "say": "at a KAN-sert"},
       {"en": "at a party", "es": "en una fiesta", "say": "at a PAR-ti"},
       {"en": "at a wedding", "es": "en un matrimonio", "say": "at a UE-ding"},
-      {"en": "at church", "es": "en misa", "say": "at cherch"},
+      {"en": "at church", "es": "en la iglesia", "say": "at cherch"},
       {"en": "at a restaurant", "es": "en un restaurante", "say": "at a RES-ta-rant"},
-      {"en": "in the car", "es": "en el auto", "say": "in de kar"},
       {"en": "at home", "es": "en la casa", "say": "at joum"}
     ]},
     {"id": "itwas", "type": "choice", "ask_es": "¿Cómo estuvo?", "options": [
