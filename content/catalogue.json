@@ -107,7 +107,7 @@
       "keywords": ["programador*", "programacion", "programar", "programo", "desarrollador*", "developer", "dev", "software", "informatic*", "computacion", "computador*", "en sistemas", "de sistemas", "codigo", "codear", "backend", "back end", "frontend", "front end", "full stack", "fullstack", "javascript", "java", "react", "web", "desarrollo web", "desarrollo de apps", "aplicaciones moviles", "soporte tecnico", "soporte ti", "area ti", "tecnologia*", "ciberseguridad", "devops", "cloud", "aws", "qa", "tester", "linux", "github", "hacker*", "tech"]
     },
     {
-      "id": "office", "kind": "job", "name_es": "Oficina y administración", "emoji": "🗂️", "sessions": 3,
+      "id": "office", "kind": "job", "name_es": "Oficina y administración", "emoji": "🗂️", "sessions": 12,
       "search_en": ["office day in the life", "business English for beginners"],
       "keywords": ["oficina*", "administra*", "secretari*", "asistente*", "recepcionista", "contab*", "contador*", "finanzas", "financier*", "banco*", "bancari*", "recursos humanos", "rrhh", "rr hh", "excel", "planilla*", "reunion*", "correo*", "email*", "mail", "informes", "gerente*", "jefe*", "jefa", "jefatura", "ejecutiv*", "analista*", "abogad*", "estudio juridico", "ingenier*", "proyectos", "project manager", "logistica", "adquisiciones", "auditor*", "marketing", "publicidad", "comunicaciones", "periodis*", "funcionari*", "municipalidad", "sector publico"],
       "broad": ["contab*", "contador*", "finanzas", "financier*", "banco*", "bancari*", "recursos humanos", "rrhh", "rr hh", "abogad*", "estudio juridico", "ingenier*", "logistica", "adquisiciones", "auditor*", "marketing", "publicidad", "comunicaciones", "periodis*"]

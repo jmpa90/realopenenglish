@@ -1,0 +1,81 @@
+{
+  "format": 2,
+  "id": "office-45",
+  "topic": "office",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Planes en el trabajo",
+  "goal_es": "Vas a poder proponer una reunión, ofrecerte a mandar algo, decir qué día es mejor y preguntar si hablan ahora o más tarde.",
+  "slots": [
+    {"id": "letsm", "type": "choice", "ask_es": "¿Cuándo propones una reunión?", "options": [
+      {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"},
+      {"en": "this week", "es": "esta semana", "say": "dis uiik"},
+      {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"},
+      {"en": "after lunch", "es": "después de almuerzo", "say": "AF-ter lanch"}
+    ]},
+    {"id": "illsend", "type": "choice", "ask_es": "¿Qué te ofreces a mandar?", "options": [
+      {"en": "the file", "es": "el archivo", "say": "de fail"},
+      {"en": "the report", "es": "el informe", "say": "de ri-PORT"},
+      {"en": "the link", "es": "el link", "say": "de link"},
+      {"en": "an email", "es": "un correo", "say": "an II-meil"},
+      {"en": "the invoice", "es": "la factura", "say": "de IN-vois"},
+      {"en": "the invite", "es": "la invitación", "say": "de in-VAIT"}
+    ]},
+    {"id": "bday", "type": "choice", "ask_es": "¿Qué día es mejor para ti?", "options": [
+      {"en": "Monday", "es": "lunes", "say": "MAN-dei"},
+      {"en": "Tuesday", "es": "martes", "say": "TUS-dei"},
+      {"en": "Wednesday", "es": "miércoles", "say": "UENS-dei"},
+      {"en": "Thursday", "es": "jueves", "say": "ZERS-dei"},
+      {"en": "Friday", "es": "viernes", "say": "FRAI-dei"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Let's have a meeting {letsm}.", "es": "Tengamos una reunión {letsm}.", "say": "lets jav a MII-ting {letsm}"},
+    {"id": "p2", "en": "I'll send you {illsend}.", "es": "Yo te mando {illsend}.", "say": "ail send iu {illsend}"},
+    {"id": "p3", "en": "I think {bday} is better.", "es": "Creo que el {bday} es mejor.", "say": "ai zink {bday} is BE-ter"},
+    {"id": "p4", "en": "Do you want to talk now or later?", "es": "¿Quieres hablar ahora o más tarde?", "say": "du iu uant tu tok nau or LEI-ter", "reply": {"en": "Later, please. I'm busy.", "es": "Más tarde, por favor. Estoy con mucho trabajo.", "say": "LEI-ter pliis aim BI-si"}},
+    {"id": "p5", "en": "OK. I'll call you tomorrow.", "es": "Ya. Te llamo mañana.", "say": "ou-KEI ail kol iu tu-MA-rou"}
+  ],
+  "words": [
+    {"en": "Let's", "es": "hagamos, tengamos", "say": "lets"},
+    {"en": "I'll", "es": "yo (me ofrezco a…)", "say": "ail"},
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "talk", "es": "hablar", "say": "tok"},
+    {"en": "or", "es": "o", "say": "or"},
+    {"en": "OK", "es": "ya, está bien", "say": "ou-KEI"}
+  ],
+  "tip": {
+    "id": "ill-offer",
+    "title_es": "Para ofrecerte: I'll",
+    "scene_es": "En una reunión falta un documento y tú lo tienes.",
+    "phrases": ["p2"],
+    "focus": ["I'll"],
+    "show": {"kind": "missing", "options": ["I'll", "I"]},
+    "text_es": "Para ofrecerte a hacer algo: «I'll» y la acción. «I'll send you the file».",
+    "why_es": "En español decimos «yo te lo mando». En inglés ese ofrecimiento lleva I'll antes de la acción: «I'll send you the link», «I'll call you tomorrow»."
+  },
+  "hunt": [
+    {"en": "Let's", "es": "hagamos", "say": "lets"},
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "sounds great", "es": "me parece muy bien", "say": "saunds greit", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "I'll", "options": ["I'll", "Let's", "OK"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_phrase", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When can we talk about it?", "es": "¿Cuándo podemos hablar de eso?", "say": "uen kan ui tok a-BAUT it", "answer": "p1", "keywords": ["let's", "meeting"]},
+    {"id": "q2", "en": "Can you send it to me?", "es": "¿Me lo puedes mandar?", "say": "kan iu send it tu mi", "answer": "p2", "keywords": ["send"]},
+    {"id": "q3", "en": "What day is better for you?", "es": "¿Qué día es mejor para ti?", "say": "uat dei is BE-ter for iu", "answer": "p3", "keywords": ["better"]}
+  ],
+  "review": [
+    {"lesson": "office-43", "phrase": "p1"},
+    {"lesson": "office-41", "phrase": "p2"}
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "id": "office-21",
+  "topic": "office",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien de mi trabajo",
+  "goal_es": "Vas a poder contar dónde trabaja una persona de tu trabajo, qué tiene, qué no le gusta, y decir que le mandas muchos correos.",
+  "slots": [
+    {"id": "mate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien trabajas?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
+    {"id": "mwork", "type": "choice", "ask_es": "¿Dónde trabaja esa persona?", "options": [
+      {"en": "from home", "es": "desde la casa", "say": "from joum"},
+      {"en": "at the office", "es": "en la oficina", "say": "at de O-fis"},
+      {"en": "in another city", "es": "en otra ciudad", "say": "in a-NA-der SI-ti"},
+      {"en": "in my area", "es": "en mi área", "say": "in mai E-ri-a"},
+      {"en": "with me", "es": "conmigo", "say": "uiz mi"}
+    ]},
+    {"id": "mhas", "type": "choice", "ask_es": "¿Qué tiene en el trabajo?", "options": [
+      {"en": "lots of meetings", "es": "muchas reuniones", "say": "lats ov MII-tings"},
+      {"en": "lots of clients", "es": "muchos clientes", "say": "lats ov KLAI-ents"},
+      {"en": "a big team", "es": "un equipo grande", "say": "a big tiim"},
+      {"en": "a nice office", "es": "una oficina linda", "say": "a nais O-fis"},
+      {"en": "good ideas", "es": "buenas ideas", "say": "gud ai-DII-as"}
+    ]},
+    {"id": "mdis", "type": "choice", "ask_es": "¿Qué no le gusta?", "options": [
+      {"en": "waiting", "es": "esperar", "say": "UEI-ting"},
+      {"en": "being late", "es": "llegar tarde", "say": "BII-ing leit"},
+      {"en": "the noise", "es": "el ruido", "say": "de nois"},
+      {"en": "working late", "es": "trabajar hasta tarde", "say": "UER-king leit"},
+      {"en": "the cold", "es": "el frío", "say": "de kould"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{mate} works {mwork}.", "es": "{mate} trabaja {mwork}.", "say": "{mate} uerks {mwork}"},
+    {"id": "p2", "en": "{he} has {mhas}.", "es": "Tiene {mhas}.", "say": "{he} jas {mhas}"},
+    {"id": "p3", "en": "{he} doesn't like {mdis}.", "es": "No le gusta {mdis}.", "say": "{he} DA-sent laik {mdis}"},
+    {"id": "p4", "en": "Do you work with a lot of people?", "es": "¿Trabajas con mucha gente?", "say": "du iu uerk uiz a lat ov PII-pol", "reply": {"en": "No, it's a small team.", "es": "No, es un equipo chico.", "say": "nou its a smol tiim"}},
+    {"id": "p5", "en": "I send {mate} a lot of emails.", "es": "Le mando muchos correos a {mate}.", "say": "ai send {mate} a lat ov II-meils"}
+  ],
+  "words": [
+    {"en": "He", "es": "él", "say": "ji"},
+    {"en": "works", "es": "trabaja (otra persona)", "say": "uerks"},
+    {"en": "has", "es": "tiene (otra persona)", "say": "jas"},
+    {"en": "doesn't", "es": "no (de otra persona)", "say": "DA-sent"}
+  ],
+  "tip": {
+    "id": "third-s",
+    "title_es": "Cuando hablas de otra persona, una s",
+    "scene_es": "Cuentas dónde trabaja esa persona.",
+    "phrases": ["p1"],
+    "focus": ["works"],
+    "show": {"kind": "missing", "options": ["works", "work"]},
+    "text_es": "Yo: «I work». Otra persona: «works», con s al final.",
+    "why_es": "En español cambia el final: trabajo, trabaja. En inglés la acción de otra persona suma una s: «I work», «Rosa works». «I have» cambia a «has». Para decir que no, doesn't: «He doesn't like the noise»."
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La s del final se oye",
+    "text_es": "La s final de works se pronuncia. Sin ella, parece que hablas de ti.",
+    "words": [{"en": "works", "say": "uerks", "mark": "s", "mark_say": "s"}]
+  },
+  "hunt": [
+    {"en": "works", "es": "trabaja", "say": "uerks"},
+    {"en": "has", "es": "tiene", "say": "jas"},
+    {"en": "works remotely", "es": "trabaja a distancia", "say": "uerks ri-MOUT-li", "heard": true}
+  ],
+  "exercises": [
+    {"type": "fill_gap", "phrase": "p1", "gap": "works", "options": ["works", "work", "has"]},
+    {"type": "choose_meaning", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where does {mate} work?", "es": "¿Dónde trabaja {mate}?", "say": "uer das {mate} uerk", "answer": "p1", "keywords": ["works"]},
+    {"id": "q2", "en": "What does {mate} have at work?", "es": "¿Qué tiene {mate} en el trabajo?", "say": "uat das {mate} jav at uerk", "answer": "p2", "keywords": ["has"]},
+    {"id": "q3", "en": "Do you send {mate} emails?", "es": "¿Le mandas correos a {mate}?", "say": "du iu send {mate} II-meils", "answer": "p5", "keywords": ["send", "emails"]}
+  ],
+  "review": [
+    {"lesson": "office-5", "phrase": "p1"},
+    {"lesson": "office-17", "phrase": "p2"}
+  ]
+}

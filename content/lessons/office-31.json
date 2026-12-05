@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "office-31",
+  "topic": "office",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mando, espero y busco",
+  "goal_es": "Vas a poder decir qué estás mandando, qué estás esperando y qué estás buscando, y preguntar si alguien viene a la reunión.",
+  "slots": [
+    {"id": "sending", "type": "choice", "ask_es": "¿Qué estás mandando?", "options": [
+      {"en": "the file", "es": "el archivo", "say": "de fail"},
+      {"en": "the report", "es": "el informe", "say": "de ri-PORT"},
+      {"en": "the invoice", "es": "la factura", "say": "de IN-vois"},
+      {"en": "the link", "es": "el link", "say": "de link"},
+      {"en": "an email", "es": "un correo", "say": "an II-meil"},
+      {"en": "the address", "es": "la dirección", "say": "de A-dres"}
+    ]},
+    {"id": "waitfor", "type": "choice", "ask_es": "¿Qué estás esperando?", "options": [
+      {"en": "an email", "es": "un correo", "say": "an II-meil"},
+      {"en": "a call", "es": "una llamada", "say": "a kol"},
+      {"en": "an answer", "es": "una respuesta", "say": "an AN-ser"},
+      {"en": "the report", "es": "el informe", "say": "de ri-PORT"},
+      {"en": "a client", "es": "a un cliente", "say": "a KLAI-ent"},
+      {"en": "my boss", "es": "a mi jefatura", "say": "mai bos"}
+    ]},
+    {"id": "lookfor", "type": "choice", "ask_es": "¿Qué estás buscando?", "options": [
+      {"en": "a file", "es": "un archivo", "say": "a fail"},
+      {"en": "an email", "es": "un correo", "say": "an II-meil"},
+      {"en": "my phone", "es": "mi celular", "say": "mai foun"},
+      {"en": "my glasses", "es": "mis lentes", "say": "mai GLA-sis"},
+      {"en": "the meeting room", "es": "la sala de reuniones", "say": "de MII-ting rum"},
+      {"en": "a pen", "es": "un lápiz", "say": "a pen"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm sending you {sending} now.", "es": "Te estoy mandando {sending} ahora.", "say": "aim SEN-ding iu {sending} nau"},
+    {"id": "p2", "en": "I'm waiting for {waitfor}.", "es": "Estoy esperando {waitfor}.", "say": "aim UEI-ting for {waitfor}"},
+    {"id": "p3", "en": "I'm looking for {lookfor}.", "es": "Estoy buscando {lookfor}.", "say": "aim LU-king for {lookfor}"},
+    {"id": "p4", "en": "Are you coming to the meeting?", "es": "¿Vienes a la reunión?", "say": "ar iu KA-ming tu de MII-ting", "reply": {"en": "Yes, I'm coming now.", "es": "Sí, voy ahora.", "say": "ies aim KA-ming nau"}},
+    {"id": "p5", "en": "I'm leaving now. See you tomorrow.", "es": "Ya me voy. Nos vemos mañana.", "say": "aim LII-ving nau sii iu tu-MA-rou"}
+  ],
+  "words": [
+    {"en": "sending", "es": "mandando", "say": "SEN-ding"},
+    {"en": "waiting for", "es": "esperando", "say": "UEI-ting for"},
+    {"en": "looking for", "es": "buscando", "say": "LU-king for"},
+    {"en": "coming", "es": "viniendo", "say": "KA-ming"},
+    {"en": "leaving", "es": "yéndome, saliendo", "say": "LII-ving"}
+  ],
+  "tip": {
+    "id": "now",
+    "title_es": "Now va al final",
+    "scene_es": "Avisas por teléfono que el archivo va en camino.",
+    "phrases": ["p1"],
+    "focus": ["now"],
+    "show": {"kind": "place"},
+    "text_es": "«Now» es «ahora». Casi siempre va al final de la frase.",
+    "why_es": "En español «ahora» puede ir al comienzo o al final. En inglés lo más común es dejar now al final: «I'm sending you the file now», «I'm leaving now»."
+  },
+  "hunt": [
+    {"en": "waiting for", "es": "esperando", "say": "UEI-ting for"},
+    {"en": "See you", "es": "nos vemos", "say": "sii iu"},
+    {"en": "just a second", "es": "un segundito", "say": "yast a SE-kond", "heard": true}
+  ],
+  "exercises": [
+    {"type": "order_words", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "waiting", "options": ["waiting", "looking", "leaving"]},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you sending me?", "es": "¿Qué me estás mandando?", "say": "uat ar iu SEN-ding mi", "answer": "p1", "keywords": ["sending"]},
+    {"id": "q2", "en": "What are you waiting for?", "es": "¿Qué estás esperando?", "say": "uat ar iu UEI-ting for", "answer": "p2", "keywords": ["waiting"]},
+    {"id": "q3", "en": "What are you looking for?", "es": "¿Qué estás buscando?", "say": "uat ar iu LU-king for", "answer": "p3", "keywords": ["looking"]}
+  ],
+  "review": [
+    {"lesson": "office-29", "phrase": "p1"},
+    {"lesson": "office-27", "phrase": "p3"}
+  ]
+}

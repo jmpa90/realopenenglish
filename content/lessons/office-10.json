@@ -1,0 +1,75 @@
+{
+  "format": 2,
+  "id": "office-10",
+  "topic": "office",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Te llegó mi correo?",
+  "goal_es": "Vas a poder preguntar si llegó tu correo, decir que no viste un mensaje o que no tuviste tiempo, y avisar que el correo sí te llegó.",
+  "slots": [
+    {"id": "notime", "type": "choice", "ask_es": "¿Cuándo no tuviste tiempo?", "options": [
+      {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+      {"en": "today", "es": "hoy", "say": "tu-DEI"},
+      {"en": "this week", "es": "esta semana", "say": "dis uiik"},
+      {"en": "this morning", "es": "hoy en la mañana", "say": "dis MOR-ning"},
+      {"en": "last week", "es": "la semana pasada", "say": "last uiik"}
+    ]},
+    {"id": "didsend", "type": "choice", "ask_es": "¿Qué te piden mandar?", "options": [
+      {"en": "the report", "es": "el informe", "say": "de ri-PORT"},
+      {"en": "the file", "es": "el archivo", "say": "de fail"},
+      {"en": "the email", "es": "el correo", "say": "de II-meil"},
+      {"en": "the invoice", "es": "la factura", "say": "de IN-vois"},
+      {"en": "the message", "es": "el mensaje", "say": "de ME-sich"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Did you get my email?", "es": "¿Te llegó mi correo?", "say": "did iu guet mai II-meil"},
+    {"id": "p2", "en": "I didn't see your message.", "es": "No vi tu mensaje.", "say": "ai DI-dent sii ior ME-sich"},
+    {"id": "p3", "en": "I didn't have time {notime}.", "es": "No tuve tiempo {notime}.", "say": "ai DI-dent jav taim {notime}"},
+    {"id": "p4", "en": "Did you send {didsend}?", "es": "¿Mandaste {didsend}?", "say": "did iu send {didsend}"},
+    {"id": "p5", "en": "I got your email.", "es": "Me llegó tu correo.", "say": "ai gat ior II-meil"}
+  ],
+  "words": [
+    {"en": "Did you get", "es": "¿recibiste?, ¿te llegó?", "say": "did iu guet"},
+    {"en": "my email", "es": "mi correo", "say": "mai II-meil"},
+    {"en": "I didn't see", "es": "no vi", "say": "ai DI-dent sii"},
+    {"en": "message", "es": "mensaje", "say": "ME-sich"},
+    {"en": "time", "es": "tiempo", "say": "taim"},
+    {"en": "send", "es": "mandar", "say": "send"},
+    {"en": "I got", "es": "recibí, me llegó", "say": "ai gat"}
+  ],
+  "tip": {
+    "id": "did-question",
+    "title_es": "Para preguntar por el pasado: Did",
+    "scene_es": "Mandaste un correo ayer y no te han respondido.",
+    "phrases": ["p1"],
+    "focus": ["Did"],
+    "show": {"kind": "missing", "options": ["Did", "Do"]},
+    "text_es": "«Do you…?» pregunta por hoy. «Did you…?» pregunta por lo que ya pasó.",
+    "why_es": "Para preguntar por el pasado, Did va adelante y la acción queda igual, sin cambiar: «Did you get my email?», «Did you send the report?». Para decir que no: «I didn't»."
+  },
+  "hunt": [
+    {"en": "email", "es": "correo", "say": "II-meil"},
+    {"en": "message", "es": "mensaje", "say": "ME-sich"},
+    {"en": "got it", "es": "entendido, recibido", "say": "gat it", "heard": true}
+  ],
+  "exercises": [
+    {"type": "fill_gap", "phrase": "p1", "gap": "Did", "options": ["Did", "time", "see"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Did you see my message?", "es": "¿Viste mi mensaje?", "say": "did iu sii mai ME-sich", "answer": "p2", "keywords": ["didn't", "see"]},
+    {"id": "q2", "en": "Did you have time?", "es": "¿Tuviste tiempo?", "say": "did iu jav taim", "answer": "p3", "keywords": ["didn't", "time"]},
+    {"id": "q3", "en": "Did you get my email?", "es": "¿Te llegó mi correo?", "say": "did iu guet mai II-meil", "answer": "p5", "keywords": ["got"]}
+  ],
+  "review": [
+    {"lesson": "office-9", "phrase": "p1"},
+    {"lesson": "office-8", "phrase": "p1"},
+    {"lesson": "office-9", "phrase": "p3"}
+  ]
+}
