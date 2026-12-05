@@ -185,13 +185,13 @@
       {
         "who": "a",
         "en": "Is it good?",
-        "es": "¿Es buena?",
+        "es": "¿Está buena?",
         "say": "is it gud"
       },
       {
         "who": "b",
         "en": "Yes, it's very good.",
-        "es": "Sí, es muy buena.",
+        "es": "Sí, está muy buena.",
         "say": "ies its VE-ri gud"
       }
     ],
@@ -281,7 +281,7 @@
     {
       "id": "q3",
       "en": "Is it good?",
-      "es": "¿Es bueno?",
+      "es": "¿Está bueno?",
       "say": "is it gud",
       "answer": "p4",
       "keywords": [

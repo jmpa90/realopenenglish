@@ -128,7 +128,7 @@
     {
       "id": "p4",
       "en": "I can call {person} tonight.",
-      "es": "Puedo llamar a {person} en la noche.",
+      "es": "Puedo llamar a {person} esta noche.",
       "say": "ai kan kol {person} tu-NAIT"
     },
     {

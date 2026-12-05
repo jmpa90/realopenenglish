@@ -5,8 +5,8 @@
   "lesson": 50,
   "kind": "lesson",
   "level": "a0",
-  "title_es": "Cuando era niño",
-  "goal_es": "Vas a poder contar cómo eras de niño, con quién vivías si quieres contarlo, y hace cuántos años fue. Y preguntarle a alguien dónde nació.",
+  "title_es": "Mi infancia",
+  "goal_es": "Vas a poder contar cómo eras de niño o niña, qué te encantaba y hace cuántos años fue. Y preguntarle a alguien dónde nació.",
   "slots": [
     {
       "id": "person",
@@ -54,44 +54,49 @@
       ]
     },
     {
-      "id": "kidhome",
+      "id": "kidlove",
       "type": "choice",
-      "ask_es": "De niño, ¿con quién vivías? Puedes no contarlo.",
+      "ask_es": "De niño o niña, ¿qué te encantaba?",
       "options": [
         {
-          "en": "keep it private",
-          "es": "Prefiero no contarlo.",
-          "say": "kiip it PRAI-vet"
+          "en": "school",
+          "es": "el colegio",
+          "say": "skul"
         },
         {
-          "en": "lived with family",
-          "es": "Vivía con mi familia.",
-          "say": "livd uiz FA-mi-li"
+          "en": "playing outside",
+          "es": "jugar afuera",
+          "say": "PLEI-ing aut-SAID"
         },
         {
-          "en": "lived with Mom",
-          "es": "Vivía con mi mamá.",
-          "say": "livd uiz mam"
+          "en": "soccer",
+          "es": "el fútbol",
+          "say": "SA-ker"
         },
         {
-          "en": "lived with Dad",
-          "es": "Vivía con mi papá.",
-          "say": "livd uiz dad"
+          "en": "music",
+          "es": "la música",
+          "say": "MIU-sik"
         },
         {
-          "en": "lived with grandparents",
-          "es": "Vivía con mis abuelos.",
-          "say": "livd uiz GRAND-pe-rents"
+          "en": "reading",
+          "es": "leer",
+          "say": "RII-ding"
         },
         {
-          "en": "lived with relatives",
-          "es": "Vivía con parientes.",
-          "say": "livd uiz RE-la-tivs"
+          "en": "drawing",
+          "es": "dibujar",
+          "say": "DRO-ing"
         },
         {
-          "en": "moved a lot",
-          "es": "Me cambiaba mucho de casa.",
-          "say": "muvd a lat"
+          "en": "the beach",
+          "es": "la playa",
+          "say": "de biich"
+        },
+        {
+          "en": "dancing",
+          "es": "bailar",
+          "say": "DAN-sing"
         }
       ]
     },
@@ -147,9 +152,9 @@
     },
     {
       "id": "p2",
-      "en": "I {kidhome}.",
-      "es": "{kidhome}",
-      "say": "ai {kidhome}"
+      "en": "I loved {kidlove}.",
+      "es": "Me encantaba {kidlove}.",
+      "say": "ai lavd {kidlove}"
     },
     {
       "id": "p3",
@@ -180,6 +185,11 @@
       "en": "a kid",
       "es": "un niño, una niña",
       "say": "a kid"
+    },
+    {
+      "en": "I loved",
+      "es": "me encantaba",
+      "say": "ai lavd"
     },
     {
       "en": "were",
