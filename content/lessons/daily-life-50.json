@@ -1,0 +1,312 @@
+{
+  "format": 2,
+  "id": "daily-life-50",
+  "topic": "daily-life",
+  "lesson": 50,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuando era niño",
+  "goal_es": "Vas a poder contar con quién vivías de niño, qué tenían en la casa y hace cuántos años fue. Y preguntarle a alguien dónde nació.",
+  "slots": [
+    {
+      "id": "person",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 20
+    },
+    {
+      "id": "kidlived",
+      "type": "choice",
+      "ask_es": "Cuando eras niño o niña, ¿con quién vivías?",
+      "options": [
+        {
+          "en": "my parents",
+          "es": "mis papás",
+          "say": "mai PE-rents"
+        },
+        {
+          "en": "my mom",
+          "es": "mi mamá",
+          "say": "mai mam"
+        },
+        {
+          "en": "my dad",
+          "es": "mi papá",
+          "say": "mai dad"
+        },
+        {
+          "en": "my grandparents",
+          "es": "mis abuelos",
+          "say": "mai GRAND-pe-rents"
+        },
+        {
+          "en": "my aunt",
+          "es": "mi tía",
+          "say": "mai ant"
+        },
+        {
+          "en": "my family",
+          "es": "mi familia",
+          "say": "mai FA-mi-li"
+        },
+        {
+          "en": "my brothers",
+          "es": "mis hermanos",
+          "say": "mai BRA-ders"
+        }
+      ]
+    },
+    {
+      "id": "homehad",
+      "type": "choice",
+      "ask_es": "¿Qué tenían en esa casa?",
+      "options": [
+        {
+          "en": "a big house",
+          "es": "una casa grande",
+          "say": "a big jaus"
+        },
+        {
+          "en": "a small house",
+          "es": "una casa chica",
+          "say": "a smol jaus"
+        },
+        {
+          "en": "a dog",
+          "es": "un perro",
+          "say": "a dog"
+        },
+        {
+          "en": "a cat",
+          "es": "un gato",
+          "say": "a kat"
+        },
+        {
+          "en": "a garden",
+          "es": "un jardín",
+          "say": "a GAR-den"
+        },
+        {
+          "en": "many animals",
+          "es": "muchos animales",
+          "say": "ME-ni A-ni-mals"
+        }
+      ]
+    },
+    {
+      "id": "yrs",
+      "type": "choice",
+      "ask_es": "¿Hace cuántos años fue eso, más o menos?",
+      "options": [
+        {
+          "en": "twenty",
+          "es": "veinte",
+          "say": "TUEN-ti"
+        },
+        {
+          "en": "thirty",
+          "es": "treinta",
+          "say": "ZER-ti"
+        },
+        {
+          "en": "forty",
+          "es": "cuarenta",
+          "say": "FOR-ti"
+        },
+        {
+          "en": "fifty",
+          "es": "cincuenta",
+          "say": "FIF-ti"
+        },
+        {
+          "en": "sixty",
+          "es": "sesenta",
+          "say": "SIKS-ti"
+        },
+        {
+          "en": "seventy",
+          "es": "setenta",
+          "say": "SE-ven-ti"
+        },
+        {
+          "en": "many",
+          "es": "muchos",
+          "say": "ME-ni"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I lived with {kidlived} as a kid.",
+      "es": "De [niño/a], vivía con {kidlived}.",
+      "say": "ai livd uiz {kidlived} as a kid"
+    },
+    {
+      "id": "p2",
+      "en": "We had {homehad}.",
+      "es": "Teníamos {homehad}.",
+      "say": "ui jad {homehad}"
+    },
+    {
+      "id": "p3",
+      "en": "Now I talk to {person} every day.",
+      "es": "Ahora hablo con {person} todos los días.",
+      "say": "nau ai tok tu {person} EV-ri dei"
+    },
+    {
+      "id": "p4",
+      "en": "Where were you born?",
+      "es": "¿Dónde naciste?",
+      "say": "uer uer iu born",
+      "reply": {
+        "en": "In Chile.",
+        "es": "En Chile.",
+        "say": "in CHI-li"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "It was {yrs} years ago.",
+      "es": "Fue hace {yrs} años.",
+      "say": "it uas {yrs} yirs a-GOU"
+    }
+  ],
+  "words": [
+    {
+      "en": "as a kid",
+      "es": "de niño, de niña",
+      "say": "as a kid"
+    },
+    {
+      "en": "lived",
+      "es": "vivía, viví",
+      "say": "livd"
+    },
+    {
+      "en": "were you born",
+      "es": "naciste",
+      "say": "uer iu born"
+    },
+    {
+      "en": "years ago",
+      "es": "hace … años",
+      "say": "yirs a-GOU"
+    }
+  ],
+  "tip": {
+    "id": "years-ago",
+    "title_es": "Hace años: years ago",
+    "scene_es": "Cuentas cuándo pasó algo de tu historia.",
+    "phrases": [
+      "p5"
+    ],
+    "focus": [
+      "ago"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Hace veinte años» es «twenty years ago». «ago» va al final.",
+    "why_es": "En español «hace» va primero: hace veinte años. En inglés el número va antes y «ago» cierra: «twenty years ago», «two days ago»."
+  },
+  "hunt": [
+    {
+      "en": "years ago",
+      "es": "hace años",
+      "say": "yirs a-GOU"
+    },
+    {
+      "en": "as a kid",
+      "es": "de niño",
+      "say": "as a kid"
+    },
+    {
+      "en": "good old days",
+      "es": "los buenos tiempos",
+      "say": "gud ould deis",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "ago",
+      "options": [
+        "ago",
+        "kid",
+        "born"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Who did you live with?",
+      "es": "¿Con quién vivías?",
+      "say": "ju did iu liv uiz",
+      "answer": "p1",
+      "keywords": [
+        "lived"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you have at home?",
+      "es": "¿Qué tenían en la casa?",
+      "say": "uat did iu jav at joum",
+      "answer": "p2",
+      "keywords": [
+        "had"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When was that?",
+      "es": "¿Cuándo fue eso?",
+      "say": "uen uas dat",
+      "answer": "p5",
+      "keywords": [
+        "ago"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-48",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-46",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-44",
+      "phrase": "p1"
+    }
+  ]
+}
