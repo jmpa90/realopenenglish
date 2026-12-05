@@ -1,0 +1,285 @@
+{
+  "format": 2,
+  "id": "health-39",
+  "topic": "health",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien que me ayudó",
+  "goal_es": "Vas a poder contar cómo te ayudó una persona de tu trabajo, qué te dio y cuándo trabajaron juntos, y escuchar a dos colegas.",
+  "slots": [
+    {
+      "id": "mate",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien trabajas?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 15
+    },
+    {
+      "id": "gave",
+      "type": "choice",
+      "ask_es": "¿Qué te dio esa persona hace poco?",
+      "options": [
+        {
+          "en": "a coffee",
+          "es": "un café",
+          "say": "a KO-fi"
+        },
+        {
+          "en": "a chocolate",
+          "es": "un chocolate",
+          "say": "a CHOK-lat"
+        },
+        {
+          "en": "a good idea",
+          "es": "una buena idea",
+          "say": "a gud ai-DII-a"
+        },
+        {
+          "en": "a hand",
+          "es": "una mano",
+          "say": "a jand"
+        },
+        {
+          "en": "a hug",
+          "es": "un abrazo",
+          "say": "a jag"
+        }
+      ]
+    },
+    {
+      "id": "agow",
+      "type": "choice",
+      "ask_es": "¿Hace cuánto trabajaron juntos la última vez?",
+      "options": [
+        {
+          "en": "a few days",
+          "es": "unos días",
+          "say": "a fiu deis"
+        },
+        {
+          "en": "two days",
+          "es": "dos días",
+          "say": "tu deis"
+        },
+        {
+          "en": "three days",
+          "es": "tres días",
+          "say": "zrii deis"
+        },
+        {
+          "en": "a week",
+          "es": "una semana",
+          "say": "a uiik"
+        },
+        {
+          "en": "a month",
+          "es": "un mes",
+          "say": "a manz"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Last week, {mate} helped me a lot.",
+      "es": "La semana pasada {mate} me ayudó mucho.",
+      "say": "last uiik {mate} jelpt mi a lat"
+    },
+    {
+      "id": "p2",
+      "en": "{he} gave me {gave}.",
+      "es": "Me dio {gave}.",
+      "say": "{he} gueiv mi {gave}"
+    },
+    {
+      "id": "p3",
+      "en": "We worked together {agow} ago.",
+      "es": "Trabajamos juntos hace {agow}.",
+      "say": "ui uerkt tu-GUE-der {agow} a-GOU"
+    },
+    {
+      "id": "p4",
+      "en": "Did you have a good shift?",
+      "es": "¿Te fue bien en el turno?",
+      "say": "did iu jav a gud shift",
+      "reply": {
+        "en": "Yes, it was quiet.",
+        "es": "Sí, estuvo tranquilo.",
+        "say": "ies it uas KUAI-et"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "After that, I said thank you.",
+      "es": "Después de eso le di las gracias.",
+      "say": "AF-ter dat ai sed zank iu"
+    }
+  ],
+  "words": [
+    {
+      "en": "a lot",
+      "es": "mucho",
+      "say": "a lat"
+    },
+    {
+      "en": "gave",
+      "es": "dio, di (pasado de give)",
+      "say": "gueiv"
+    },
+    {
+      "en": "said",
+      "es": "dije, dijo (pasado de say)",
+      "say": "sed"
+    },
+    {
+      "en": "ago",
+      "es": "hace (tiempo)",
+      "say": "a-GOU"
+    }
+  ],
+  "tip": {
+    "id": "people-past",
+    "title_es": "En pasado, otra persona no lleva s",
+    "scene_es": "Cuentas qué te dio esa persona.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "gave"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "gave",
+        "gives"
+      ]
+    },
+    "text_es": "En pasado no hay s para otra persona: «{he} gave», igual que «I gave».",
+    "why_es": "En presente, otra persona lleva s: «She gives». En pasado ya no: «She gave», «He gave», «I gave». Give cambia entera a gave, como go cambia a went."
+  },
+  "listen": {
+    "title_es": "Dos colegas después del turno",
+    "lines": [
+      {
+        "who": "a",
+        "en": "How was your shift?",
+        "es": "¿Cómo estuvo tu turno?",
+        "say": "jau uas ior shift"
+      },
+      {
+        "who": "b",
+        "en": "It was long. We saw many patients.",
+        "es": "Fue largo. Atendimos a muchos pacientes.",
+        "say": "it uas long ui so ME-ni PEI-shents"
+      },
+      {
+        "who": "a",
+        "en": "Did you eat?",
+        "es": "¿Comiste?",
+        "say": "did iu iit"
+      },
+      {
+        "who": "b",
+        "en": "No. I didn't have time.",
+        "es": "No. No alcancé.",
+        "say": "nou ai DI-dent jav taim"
+      }
+    ],
+    "about_es": [
+      "De un turno largo",
+      "De unas vacaciones",
+      "De un partido de fútbol"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "gave",
+      "es": "dio",
+      "say": "gueiv"
+    },
+    {
+      "en": "a lot",
+      "es": "mucho",
+      "say": "a lat"
+    },
+    {
+      "en": "thanks a lot",
+      "es": "muchas gracias",
+      "say": "zanks a lat",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "gave",
+      "options": [
+        "gave",
+        "said",
+        "worked"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Who helped you last week?",
+      "es": "¿Quién te ayudó la semana pasada?",
+      "say": "ju jelpt iu last uiik",
+      "answer": "p1",
+      "keywords": [
+        "helped"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did {mate} give you?",
+      "es": "¿Qué te dio {mate}?",
+      "say": "uat did {mate} guiv iu",
+      "answer": "p2",
+      "keywords": [
+        "gave"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When did you work with {mate}?",
+      "es": "¿Cuándo trabajaste con {mate}?",
+      "say": "uen did iu uerk uiz {mate}",
+      "answer": "p3",
+      "keywords": [
+        "together"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-37",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "health-23",
+      "phrase": "p1"
+    }
+  ]
+}
