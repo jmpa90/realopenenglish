@@ -1,0 +1,309 @@
+```json
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-history-13",
+   "topic": "gen-history",
+   "lesson": 13,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "¿Y a ti te gusta?",
+   "goal_es": "Vas a poder responder que sí o que no, devolver la pregunta y preguntarle a otra persona qué historia le gusta.",
+   "slots": [
+    {
+     "id": "nolike",
+     "type": "choice",
+     "ask_es": "¿Qué no te gusta tanto?",
+     "options": [
+      {
+       "en": "history tests",
+       "es": "las pruebas de historia",
+       "say": "JIS-to-ri tests"
+      },
+      {
+       "en": "war movies",
+       "es": "las películas de guerra",
+       "say": "uor MU-vis"
+      },
+      {
+       "en": "long documentaries",
+       "es": "los documentales largos",
+       "say": "long da-kiu-MEN-ta-ris"
+      },
+      {
+       "en": "big museums",
+       "es": "los museos grandes",
+       "say": "big miu-SII-ams"
+      }
+     ]
+    },
+    {
+     "id": "era",
+     "type": "choice",
+     "ask_es": "¿Qué historia te gusta más?",
+     "options": [
+      {
+       "en": "ancient Rome",
+       "es": "la antigua Roma",
+       "say": "EIN-shent roum"
+      },
+      {
+       "en": "the Middle Ages",
+       "es": "la Edad Media",
+       "say": "de MI-dol EI-yes"
+      },
+      {
+       "en": "the Inca Empire",
+       "es": "el imperio inca",
+       "say": "de IN-ka EM-pair"
+      },
+      {
+       "en": "ancient Egypt",
+       "es": "el antiguo Egipto",
+       "say": "EIN-shent II-yipt"
+      },
+      {
+       "en": "war history",
+       "es": "la historia de las guerras",
+       "say": "uor JIS-to-ri"
+      },
+      {
+       "en": "Chilean history",
+       "es": "la historia de Chile",
+       "say": "chi-LE-an JIS-to-ri"
+      }
+     ]
+    },
+    {
+     "id": "part",
+     "type": "choice",
+     "ask_es": "¿Qué es lo que más te gusta de la historia?",
+     "options": [
+      {
+       "en": "the stories",
+       "es": "las historias",
+       "say": "de STO-ris"
+      },
+      {
+       "en": "the old photos",
+       "es": "las fotos antiguas",
+       "say": "de ould FOU-tous"
+      },
+      {
+       "en": "the maps",
+       "es": "los mapas",
+       "say": "de maps"
+      },
+      {
+       "en": "the castles",
+       "es": "los castillos",
+       "say": "de KA-sols"
+      },
+      {
+       "en": "the old clothes",
+       "es": "las ropas antiguas",
+       "say": "de ould klous"
+      }
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "p1",
+     "en": "Yes, I do. I love history.",
+     "es": "Sí. Me encanta la historia.",
+     "say": "ies ai du ai lav JIS-to-ri"
+    },
+    {
+     "id": "p2",
+     "en": "No, I don't. I don't like {nolike}.",
+     "es": "No. No me gustan {nolike}.",
+     "say": "nou ai dount ai dount laik {nolike}"
+    },
+    {
+     "id": "p3",
+     "en": "And you? Do you like history?",
+     "es": "¿Y tú? ¿Te gusta la historia?",
+     "say": "and iu du iu laik JIS-to-ri"
+    },
+    {
+     "id": "p4",
+     "en": "Really? Do you like {era} too?",
+     "es": "¿En serio? ¿A ti también te gusta {era}?",
+     "say": "RII-li du iu laik {era} tu"
+    },
+    {
+     "id": "p5",
+     "en": "I like {part}. They're great.",
+     "es": "Me gustan {part}. Son geniales.",
+     "say": "ai laik {part} deir greit"
+    }
+   ],
+   "words": [
+    {
+     "en": "Yes, I do",
+     "es": "sí",
+     "say": "ies ai du",
+     "note_es": "A una pregunta con «Do you…?» se responde con el mismo do: «Yes, I do»."
+    },
+    {
+     "en": "No, I don't",
+     "es": "no",
+     "say": "nou ai dount",
+     "note_es": "Para decir que no: «No, I don't»."
+    },
+    {
+     "en": "too",
+     "es": "también",
+     "say": "tu"
+    },
+    {
+     "en": "Really",
+     "es": "¿en serio?",
+     "say": "RII-li"
+    },
+    {
+     "en": "They're great",
+     "es": "son geniales",
+     "say": "deir greit"
+    }
+   ],
+   "tip": {
+    "id": "short-answers",
+    "title_es": "Para decir que sí, se repite el do",
+    "scene_es": "Otra persona te pregunta si te gusta la historia.",
+    "phrases": [
+     "p1",
+     "p3"
+    ],
+    "focus": [
+     "do"
+    ],
+    "show": {
+     "kind": "missing",
+     "options": [
+      "do",
+      "like"
+     ]
+    },
+    "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».",
+    "why_es": "En español la pregunta se nota en la voz. En inglés empieza con Do: «Do you like history?». Para responder que sí se repite el do: «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta: «And you?»."
+   },
+   "hunt": [
+    {
+     "en": "too",
+     "es": "también",
+     "say": "tu"
+    },
+    {
+     "en": "great",
+     "es": "genial",
+     "say": "greit"
+    },
+    {
+     "en": "history buff",
+     "es": "alguien a quien le encanta la historia",
+     "say": "JIS-to-ri baf",
+     "heard": true
+    }
+   ],
+   "exercises": [
+    {
+     "type": "choose_meaning",
+     "phrase": "p1"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p2",
+     "gap": "don't",
+     "options": [
+      "don't",
+      "do",
+      "like"
+     ]
+    },
+    {
+     "type": "choose_phrase",
+     "phrase": "p3"
+    },
+    {
+     "type": "order_words",
+     "phrase": "p4"
+    },
+    {
+     "type": "fill_gap",
+     "phrase": "p5",
+     "gap": "great",
+     "options": [
+      "great",
+      "like",
+      "too"
+     ]
+    },
+    {
+     "type": "order_words",
+     "phrase": "p1"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "q1",
+     "en": "Do you like history?",
+     "es": "¿Te gusta la historia?",
+     "say": "du iu laik JIS-to-ri",
+     "answer": "p1",
+     "keywords": [
+      "yes",
+      "love"
+     ]
+    },
+    {
+     "id": "q2",
+     "en": "Do you like everything about history?",
+     "es": "¿Te gusta todo de la historia?",
+     "say": "du iu laik EV-ri-zing a-BAUT JIS-to-ri",
+     "answer": "p2",
+     "keywords": [
+      "don't"
+     ]
+    },
+    {
+     "id": "q3",
+     "en": "What do you like about history?",
+     "es": "¿Qué te gusta de la historia?",
+     "say": "uat du iu laik a-BAUT JIS-to-ri",
+     "answer": "p5",
+     "keywords": [
+      "like",
+      "great"
+     ]
+    }
+   ],
+   "review": [
+    {
+     "lesson": "gen-history-1",
+     "phrase": "p1"
+    },
+    {
+     "lesson": "gen-history-2",
+     "phrase": "p1"
+    },
+    {
+     "lesson": "gen-history-3",
+     "phrase": "p2"
+    }
+   ]
+  }
+ ],
+ "lexicon": [
+  {
+   "word": "buff",
+   "say": "baf"
+  }
+ ]
+}
+```

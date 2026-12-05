@@ -15,7 +15,7 @@ The owner answered section 8.2; the coordinator took the plan's default for the 
 | 2 | Grammar after unit 2 | Third person *-s* from unit 5, only about people the learner named; questions in the core from unit 3; *I'd like* and *I'll* as chunks at 8 and 11 | coordinator (default) |
 | 3 | Who pays for hand-written lessons | Written by authoring agents in work sessions: no API spend | coordinator |
 | 4 | Depth first | `soccer`, `family`, `cooking` | owner |
-| 5 | Generated topics past session 3 | The generator writes only the topic strand of interest topics, one unit ahead, at most US$ 2 a unit. Not built or triggered yet | coordinator (default) |
+| 5 | Generated topics past session 3 | The generator writes only the topic strand of interest topics, one unit ahead, at most US$ 2 a unit. Built 5 Dec 2026: a learner's page asks for the week after theirs (`docs/lesson-generator.md`, "Past session 3") | coordinator (default) |
 | 6 | The cap | US$ 20 a month stays | coordinator (default) |
 | 7 | "Semana N" on home | Yes, with no total ("Semana 3", never "3 de 12") | owner |
 | 8 | The tutor in "Pregunta tú" | May say short listed English answers: only the replies written in the lesson | coordinator (default) |

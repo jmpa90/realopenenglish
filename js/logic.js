@@ -532,7 +532,7 @@
   function newProfile() {
     return { v: 2, name: '', door: '', about: '', unmatched: false, topics: [], interests: [], wanted: [], own: [], ownV: 0, asked: [],
       set: doorDefaults(''), vals: {}, classes: [], ph: {}, hid: [], cp: {}, log: [], days: 0, ms: {},
-      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {}, rc: '', gen: {}, lost: 0, petPick: 0, rd: [] };
+      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {}, rc: '', gen: {}, gu: {}, lost: 0, petPick: 0, rd: [] };
   }
   /* Reads whatever was stored. Returns {profile, from}: from is 'v2', or 'v1' when a version-1 profile was
      converted (name and "about" kept, lesson progress reset, set-up to be finished), or null for nothing usable. */
@@ -577,22 +577,48 @@
      (gen.near) replaces nothing. */
   const genFirst = (user, ids) => (user.gen && user.gen.use && ids.includes(user.gen.use) && (!user.gen.near || user.gen.near === 'my-interest') ? ids.filter(id => id !== 'my-interest') : ids);
   /* The generated catalogue (content/generated/catalogue.json) joined to the shipped one: each topic once, never
-     over a hand-made one, its lessons in the index. Returns the ids added. Anything malformed is skipped. */
+     over a hand-made one, its lessons in the index: its sessions (1 to 3) and, from week 3, the topic-strand
+     lessons of the weeks written so far (docs/lesson-generator.md, "Past session 3"). Read again, it adds what was
+     published since. Returns the ids added. Anything malformed is skipped. */
+  const LAST_SESSION = UNIT_FROM + 4 * (LAST_UNIT - 2) - 1;
   function mergeGenerated(cat, index, gen) {
     const added = [];
     if (!cat || !index || !gen || !Array.isArray(gen.topics)) return added;
     index.lessons = index.lessons || {};
     for (const t of gen.topics) {
-      if (!t || typeof t.id !== 'string' || !/^gen-[a-z0-9]+(-[a-z0-9]+)*$/.test(t.id) || cat.topics.some(x => x.id === t.id)) continue;
+      if (!t || typeof t.id !== 'string' || !/^gen-[a-z0-9]+(-[a-z0-9]+)*$/.test(t.id)) continue;
+      const had = cat.topics.find(x => x.id === t.id);
+      if (had && !had.generated) continue;
       if (typeof t.path !== 'string' || t.path !== 'content/generated/' + t.id + '/' || !Array.isArray(t.lessons)) continue;
-      const lessons = t.lessons.filter(n => Number.isInteger(n) && n >= 1 && n <= SESSIONS);
-      if (!lessons.length || typeof t.name_es !== 'string') continue;
-      cat.topics.push(Object.assign({}, t, { kind: t.kind === 'job' ? 'job' : 'hobby', sessions: Math.max(...lessons),
-        keywords: Array.isArray(t.keywords) ? t.keywords : [], search_en: Array.isArray(t.search_en) ? t.search_en : [], generated: true }));
-      index.lessons[t.id] = lessons;
+      const lessons = t.lessons.filter(n => Number.isInteger(n) && n >= 1 && (n <= SESSIONS || (n <= LAST_SESSION && strandOf(n) === 'topic')));
+      const first = lessons.filter(n => n <= SESSIONS);
+      if (!first.length || typeof t.name_es !== 'string') continue;
+      const topic = Object.assign({}, t, { kind: t.kind === 'job' ? 'job' : 'hobby', sessions: Math.max(...first),
+        keywords: Array.isArray(t.keywords) ? t.keywords : [], search_en: Array.isArray(t.search_en) ? t.search_en : [], generated: true });
+      index.lessons[t.id] = lessons.sort((a, b) => a - b);
+      if (had) { Object.assign(had, topic); continue; }
+      cat.topics.push(topic);
       added.push(t.id);
     }
     return added;
+  }
+  /* Generated topics past session 3 (docs/course-plan.md, decision 5): the generator writes only their topic strand,
+     a week at a time, one week ahead of the furthest learner. From week 2, for each of the learner's generated
+     topics that lacks a week up to the one after theirs: {topic, unit: the week after theirs, missing: the first
+     week it lacks}. The page asks for it (js/app/generated.js); the server writes the week missing first. */
+  const strandSessions = u => [UNIT_FROM + 4 * (u - 3), UNIT_FROM + 4 * (u - 3) + 2];
+  function genUnitsWanted(user, cat, index) {
+    const plan = planNext(user, cat, index);
+    if (!plan.u || plan.u < 2 || plan.u > LAST_UNIT) return [];
+    const unit = Math.min(plan.u + 1, LAST_UNIT), out = [];
+    for (const id of myTopics(user)) {
+      const t = topicById(cat, id);
+      if (!t || !t.generated) continue;
+      for (let v = 3; v <= unit; v++) {
+        if (!strandSessions(v).every(n => hasLesson(index, id, n))) { out.push({ topic: id, unit, missing: v }); break; }
+      }
+    }
+    return out;
   }
   /* What the home screen offers next (spec 8, "The path"). The position is the lowest session not done yet.
      It never skips: a later session is not offered while this one is open.
@@ -819,7 +845,7 @@
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
     UNIT_FROM, LAST_UNIT, UNIT_NAMES, UNIT_GOALS, UNIT_MOMENTS, unitOf, soundShown, strandOf, builtId, builtOf, BUILT_NAMES, unitSteps, whereOf, classWhere, unitWritten,
     repasoKeys, unitClasses, minutoRefs, unitQuestions,
-    lessonParts, doneSessions, hasLesson, topicById, ownTopics, myTopics, petGone, likedAnimals, planNext, genFirst, mergeGenerated, otraVuelta, weekDays, newestMilestone,
+    lessonParts, doneSessions, hasLesson, topicById, ownTopics, myTopics, petGone, likedAnimals, planNext, genFirst, mergeGenerated, genUnitsWanted, otraVuelta, weekDays, newestMilestone,
     weekLine, addLog, phraseKey, learn, recallResult, duePhrases, recalled7, bytes, fitProfile,
     ANIMALS, AVATAR_SLOTS, KEEPSAKES, lostAnimal, animalsFor, animalById, animalOfferDue, avatarFile, livedAt, keepsakesOf, wornItems, avatarLayers, avatarLabel, cleanAvatar };
 });

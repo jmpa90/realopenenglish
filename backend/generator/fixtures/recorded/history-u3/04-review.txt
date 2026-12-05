@@ -1,0 +1,16 @@
+```json
+{
+ "decision": "approved",
+ "reason_es": "",
+ "issues": [],
+ "lexicon": [],
+ "lessons": [],
+ "nits": [
+  {
+   "lesson": "gen-history-15",
+   "find": "¿Dónde aprendes sobre {era}?",
+   "replace": "¿Dónde aprendes de {era}?"
+  }
+ ]
+}
+```

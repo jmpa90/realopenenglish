@@ -462,6 +462,42 @@ test('a generated topic joins the catalogue, takes the generic topic\'s place, a
   free.unmatched = false; assert.strictEqual(YE.genReport(free), null);
   assert.deepStrictEqual(YE.migrate(JSON.parse(JSON.stringify(u))).profile.gen, { use: 'gen-vegetable-garden' });
 });
+test('a generated topic goes on past session 3, one week ahead of its learner (course plan, decision 5)', () => {
+  const gcat = JSON.parse(JSON.stringify(cat)), upto = k => Array.from({ length: k }, (_, i) => i + 1);
+  const index = { lessons: { 'daily-life': upto(52), 'my-interest': upto(12) } };
+  const entry = { id: 'gen-history', name_es: 'Historia', kind: 'hobby', path: 'content/generated/gen-history/', lessons: [1, 2, 3], generated: true };
+  assert.deepStrictEqual(YE.mergeGenerated(gcat, index, { topics: [entry] }), ['gen-history']);
+  const u = YE.newProfile(); u.name = 'Ana'; u.topics = ['gen-history']; u.gen = { use: 'gen-history' };
+  assert.deepStrictEqual(YE.genUnitsWanted(u, gcat, index), [], 'week 1: nothing to ask yet');
+  const did = (topic, n) => u.classes.push({ lesson: topic + '-' + n, date: '2026-12-01', t: 'x', n: 3, values: {} });
+  for (const n of [1, 2, 3]) did('gen-history', n);
+  for (const n of [4, 5, 6]) did('daily-life', n);
+  assert.deepStrictEqual(YE.genUnitsWanted(u, gcat, index), [{ topic: 'gen-history', unit: 3, missing: 3 }], 'week 2 asks for week 3');
+  for (const n of [7, 8, 9, 10, 11, 12]) did('daily-life', n);
+  let plan = YE.planNext(u, gcat, index);
+  assert.deepStrictEqual([plan.n, plan.strand, plan.skins, plan.fallback], [13, 'topic', [], 'daily-life'], 'not written yet: daily-life meanwhile');
+  assert.deepStrictEqual(YE.genUnitsWanted(u, gcat, index), [{ topic: 'gen-history', unit: 4, missing: 3 }], 'week 3 asks for week 4; week 3 first');
+  // Published: read again, the catalogue adds weeks 3 and 4 (topic strand only, never past week 12), and nothing twice.
+  const later = Object.assign({}, entry, { lessons: [1, 2, 3, 13, 15, 14, 17, 19, 53, 0] });
+  assert.deepStrictEqual(YE.mergeGenerated(gcat, index, { topics: [later] }), []);
+  assert.deepStrictEqual(index.lessons['gen-history'], [1, 2, 3, 13, 15, 17, 19]);
+  assert.strictEqual(gcat.topics.filter(t => t.id === 'gen-history').length, 1);
+  assert.strictEqual(YE.topicById(gcat, 'gen-history').sessions, 3, 'its own sessions are still 1 to 3');
+  plan = YE.planNext(u, gcat, index);
+  assert.deepStrictEqual([plan.n, plan.skins], [13, ['gen-history']]);
+  assert.deepStrictEqual(YE.genUnitsWanted(u, gcat, index), [], 'weeks 3 and 4 are there');
+  did('gen-history', 13); did('daily-life', 14);
+  assert.deepStrictEqual(YE.planNext(u, gcat, index).skins, [], 'Tu repaso next');
+  // A hand-made topic is never touched, and a topic the learner did not take is not asked for.
+  assert.deepStrictEqual(YE.mergeGenerated(gcat, index, { topics: [{ id: 'gen-x', path: 'content/generated/gen-x/', lessons: [13, 15], name_es: 'x' }] }), [], 'no sessions 1 to 3');
+  const other = YE.newProfile(); other.name = 'Bo'; other.topics = ['soccer'];
+  for (const n of upto(12)) other.classes.push({ lesson: 'soccer-' + n, date: '2026-12-01', t: 'x', n: 3, values: {} });
+  assert.deepStrictEqual(YE.genUnitsWanted(other, gcat, index), []);
+  // What the page keeps about the week it asked for comes back after a reload.
+  u.gu = { 'gen-history': { u: 5, s: 'running', k: 'unit:gen-history:5', t: '2026-12-05' } };
+  assert.deepStrictEqual(YE.migrate(JSON.parse(JSON.stringify(u))).profile.gu, u.gu);
+  assert.deepStrictEqual(YE.newProfile().gu, {});
+});
 /* Where an interest goes (docs/lesson-generator.md lists these fifteen): the topic, and whether a topic of its
    own is asked for. want: the words sent to the generator; near: the broad topic the learner starts with. */
 const WHERE = [

@@ -21,6 +21,7 @@ import urllib.parse
 import checks
 import interest
 import llm
+import units
 import mail.owner
 import mail.ready
 import prompts
@@ -56,7 +57,11 @@ class Stop(Exception):
     """The job left the running state; the message says why."""
 
 
-class Worker:
+class Worker(units.UnitJobs):
+    RETRY_AFTER = RETRY_AFTER
+    LESSON_MAX_AGE = LESSON_MAX_AGE
+    Stop = Stop
+
     def __init__(self, store, bucket, queue, notifier, params, claude=None, now=time.time,
                  prefix=None, base_url=None, queue_url=None, mailer=None, metrics=None):
         self.store, self.bucket, self.queue, self.notifier, self.params = store, bucket, queue, notifier, params
@@ -65,6 +70,7 @@ class Worker:
         self.queue_url = queue_url or os.environ.get("QUEUE_URL", "")
         self._base = base_url
         self._system = None
+        self._unit_system = None
         self.mailer = mailer   # email through SES (backend/mail), used only while /realopenenglish/mail-from is set
         self.tally = metrics or tally.Tally()   # the owner's counters (tally.py); off without a metrics table
 
@@ -125,7 +131,12 @@ class Worker:
         item["updated"] = int(self.now())
         self.store.put(item)
 
-    def system(self):
+    def system(self, job=None):
+        """The cached system prompt: the topic's (sessions 1 to 3), or the units' for a unit job."""
+        if job and job.get("unit"):
+            if self._unit_system is None:
+                self._unit_system = prompts.unit_system_prefix(checks.respellings())
+            return self._unit_system
         if self._system is None:
             self._system = prompts.system_prefix(checks.respellings())
         return self._system
@@ -145,6 +156,8 @@ class Worker:
                 self.withdraw(str(msg.get("topic", "")))
             elif "key" in msg:
                 self.screen(str(msg["key"]))
+            elif "unit" in msg:   # a learner reached the unit before it (backend/app.py, units.py)
+                self.start_unit(str(msg.get("topic", "")), msg.get("unit"))
             elif "job" in msg:
                 self.run_job(str(msg["job"]), context)
 
@@ -268,7 +281,9 @@ class Worker:
                 if self.spend() > MONTHLY_CAP_USD - CALL_RESERVE_USD:
                     job["state"] = "capped"
                     raise Stop("capped: the month's spend reached the cap")
-                if float(job.get("cost", 0)) >= TOPIC_BUDGET_USD:
+                if job.get("unit") and units.budget_left(job) <= 0:
+                    raise Stop(f"failed: the unit's budget is spent (US$ {units.UNIT_BUDGET_USD:.2f} in all, its tries together)")
+                if not job.get("unit") and float(job.get("cost", 0)) >= TOPIC_BUDGET_USD:
                     raise Stop("failed: the topic's budget is spent")
                 self.step(job)
                 self.save(job)
@@ -295,7 +310,7 @@ class Worker:
     def call(self, job, kind, user):
         """One call for a job; its cost is charged whatever happens. Refusals end the job, a cut answer is retried once."""
         try:
-            r = self.claude().call(system=self.system(), user=user, schema=None, effort=EFFORT[kind],
+            r = self.claude().call(system=self.system(job), user=user, schema=None, effort=EFFORT[kind],
                                    max_tokens=64000)
         except llm.Refused as e:
             self.charge(job, e.cost, e.usage)
@@ -426,8 +441,11 @@ class Worker:
                 continue
             lesson.clear(); lesson.update(fixed); applied.append(line)
         if applied:
-            entry = checks.catalogue_entry(job["topic"], d["topic"])
-            errors, warnings = checks.validate_all(entry, d["lessons"], d["lexicon"], self.generated(), job.get("row"))
+            if job.get("unit"):   # a unit: checked with the whole topic, as its validate phase does (units.py)
+                errors, warnings = self.validate_unit(dict(job, draft=json.dumps(d, ensure_ascii=False)))
+            else:
+                entry = checks.catalogue_entry(job["topic"], d["topic"])
+                errors, warnings = checks.validate_all(entry, d["lessons"], d["lexicon"], self.generated(), job.get("row"))
             if errors:
                 dropped, applied = dropped + [a + " (the validator refused the result)" for a in applied], []
             else:
@@ -439,6 +457,8 @@ class Worker:
         return prompts.near_keywords(job, checks.existing_keywords(self.generated()))
 
     def step(self, job):
+        if job.get("unit"):
+            return self.step_unit(job)
         phase = job.get("phase", "write")
         if phase == "write":
             self.write_session(job)
@@ -490,6 +510,51 @@ class Worker:
         else:
             raise Stop(f"failed: unknown phase {phase}")
 
+    def step_unit(self, job):
+        """The phases of a unit's job (units.py): as a topic's, on the unit's two lessons."""
+        phase = job.get("phase", "write")
+        if phase == "write":
+            self.write_unit_session(job)
+        elif phase == "repair":
+            job["repairs"] = int(job.get("repairs", 0)) + 1
+            if job["repairs"] > MAX_REPAIRS:
+                raise Stop("failed: still invalid after %d repairs: %s" % (MAX_REPAIRS, "; ".join(job.get("errors", []))))
+            draft = json.loads(job["draft"]) if job.get("draft") else {}
+            data = self.call(job, "repair", prompts.repair_user(job, draft, job.get("errors") or [], job.get("warnings") or [],
+                                                                (), job.get("fixed") or []))
+            if data is not None:
+                job["phase"] = "validate" if self.take_unit(job, data, partial=bool(draft)) else "repair"
+        elif phase == "validate":
+            errors, warnings = self.validate_unit(job)
+            job["warnings"] = warnings[:40]
+            job["rounds"] = int(job.get("rounds", 0)) + 1
+            log.info("job %s: validator round %d: %d errors, %d warnings%s", job["pk"], job["rounds"], len(errors),
+                     len(warnings), (": " + " | ".join(errors[:8])) if errors else "")
+            job["errors"] = errors[:120]
+            job["phase"] = "repair" if errors else ("publish" if job.get("approved") else "review")
+        elif phase == "review":
+            data = self.call(job, "review", prompts.unit_review_user(job, json.loads(job["draft"]), self.unit_context(job),
+                                                                     job.get("warnings") or []))
+            if data is None:
+                return
+            job["reviews"] = int(job.get("reviews", 0)) + 1
+            if data.get("issues"):
+                job["issues"] = [str(i)[:300] for i in data["issues"]][:40]
+            if data.get("decision") == "approved":
+                self.apply_nits(job, data.get("nits") or [])
+                job["approved"], job["phase"] = True, "publish"
+            elif job["reviews"] >= MAX_REVIEWS:
+                job["state"] = "failed-review"
+                raise Stop("failed-review: not approved after %d review rounds" % MAX_REVIEWS)
+            elif self.take_unit(job, data, partial=True):
+                job["approved"], job["repairs"], job["phase"] = False, 0, "validate"
+            else:
+                raise Stop("failed: the review answered neither approval nor a lesson set")
+        elif phase == "publish":
+            self.publish_unit(job)
+        else:
+            raise Stop(f"failed: unknown phase {phase}")
+
     # ---------- 3. publishing and withdrawing ----------
     def with_catalogue(self, change):
         """Runs change(list of generated topics) -> new list under a lease, then writes the table and the public file."""
@@ -536,7 +601,7 @@ class Worker:
         if not re.fullmatch(r"gen-[a-z0-9]+(-[a-z0-9]+)*", topic):
             return
         self.with_catalogue(lambda ts: [t for t in ts if t["id"] != topic])
-        for n in (1, 2, 3):
+        for n in [1, 2, 3] + [k for u in units.UNITS for k in units.sessions_of(u)]:
             self.bucket.delete(f"{self.prefix}{topic}/{topic}-{n}.json")
         self.bucket.delete(f"{self.prefix}{topic}/lexicon.json")
         self.bucket.delete(f"{self.prefix}{topic}/meta.json")

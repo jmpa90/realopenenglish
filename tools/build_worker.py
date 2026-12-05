@@ -23,7 +23,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 from build_mail import write_mail  # noqa: E402  (backend/mail: the owner's HTML emails, "your topic is ready")
 GEN = ROOT / "backend" / "generator"
 REPO_FILES = ["tools/validate_content.py", "content/catalogue.json", "content/interests.json", "content/handoff.json",
-              "content/say-lexicon.json", "docs/content-spec.md", "docs/content-plan.md", "docs/content-authoring.md"]
+              "content/say-lexicon.json", "docs/content-spec.md", "docs/content-plan.md", "docs/content-authoring.md",
+              # what the prompt of a week past session 3 reads besides (generator/prompts.py, unit_system_prefix)
+              "docs/course-plan.md", "docs/examples/daily-life-17.json", "docs/examples/daily-life-21.json"]
 REPO_DIRS = [("content/lexicon", "*.json"), ("content/lessons", "*.json")]
 # What the validator's data rules read (tools/content_check/data/README.md), never without its licence or terms.
 DATA = "tools/content_check/data/"
