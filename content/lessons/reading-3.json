@@ -10,6 +10,7 @@
   "slots": [
     {"id": "goalread", "type": "choice", "ask_es": "¿Qué quieres leer en inglés?", "options": [
       {"en": "a book", "es": "un libro", "say": "a buk"},
+      {"en": "science fiction", "es": "ciencia ficción", "say": "SAI-ens FIK-shon"},
       {"en": "a novel", "es": "una novela", "say": "a NA-vel"},
       {"en": "short stories", "es": "cuentos", "say": "short STO-ris"},
       {"en": "comics", "es": "cómics", "say": "KA-miks"},

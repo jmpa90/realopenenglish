@@ -115,7 +115,7 @@ A row adds to the rows above it.
 
 ## 6. The parts of a lesson, briefly
 
-- `slots`: 2 to 4 questions in Spanish. `choice` with 2 to 8 options `{en, es, say}` (at most 3 English
+- `slots`: 2 to 4 questions in Spanish. `choice` with 2 to 8 options (9 at most where one was added later) `{en, es, say}` (at most 3 English
   words), or `name` for a proper name (at most one per lesson). `other: true` only on lists of proper names.
   **Free text goes into an English phrase only as a proper name.** A `name` slot and an `other: true` slot carry
   `name_of`: `person`, `pet`, `team`, `place`, `title` (a book, series, game or band) or `brand` (a make, a

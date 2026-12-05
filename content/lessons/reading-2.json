@@ -19,6 +19,7 @@
     ]},
     {"id": "nokind", "type": "choice", "ask_es": "¿Qué no lees?", "options": [
       {"en": "poetry", "es": "poesía", "say": "POU-e-tri"},
+      {"en": "science fiction", "es": "ciencia ficción", "say": "SAI-ens FIK-shon"},
       {"en": "comics", "es": "cómics", "say": "KA-miks"},
       {"en": "horror books", "es": "libros de terror", "say": "JO-rer buks"},
       {"en": "self-help books", "es": "libros de autoayuda", "say": "SELF-jelp buks"},

@@ -9,7 +9,7 @@
   "goal_es": "Vas a poder decir cómo te sientes con un buen libro, qué libro crees que es muy bueno y por qué quieres leer hoy.",
   "slots": [
     {"id": "mfeel", "type": "choice", "ask_es": "¿Cómo te sientes con un buen libro?", "options": [{"en": "happy", "es": "feliz", "say": "JA-pi"}, {"en": "great", "es": "muy bien", "say": "greit"}, {"en": "good", "es": "bien", "say": "gud"}, {"en": "calm", "es": "[tranquilo/a]", "say": "kam"}, {"en": "relaxed", "es": "[relajado/a]", "say": "ri-LAKST"}]},
-    {"id": "title", "name_of": "title", "type": "name", "optional": true, "ask_es": "¿Cuál es tu libro favorito?", "placeholder_es": "Escribe el título"},
+    {"id": "title", "name_of": "title", "type": "name", "optional": true, "ask_es": "¿Cuál es tu libro favorito?", "placeholder_es": "El título, por ejemplo: Fundación"},
     {"id": "mood", "type": "choice", "ask_es": "¿Cómo estás hoy?", "options": [{"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}, {"en": "bored", "es": "[aburrido/a]", "say": "bord"}, {"en": "sad", "es": "triste", "say": "sad"}, {"en": "happy", "es": "feliz", "say": "JA-pi"}, {"en": "calm", "es": "[tranquilo/a]", "say": "kam"}]}
   ],
   "phrases": [

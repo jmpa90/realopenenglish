@@ -107,12 +107,9 @@ Their whole sentences:
 
 ## Remaining (not fixed here)
 
-- **Science fiction in the reading lessons.** «ciencia ficción» lands in 📚 Libros y lectura, but its "¿Qué lees
-  más?" slot has eight options (the most allowed) and none is "science fiction"; B would pick "history books" or
-  "novels". A content change (one option replaced in `reading-1`, `-4`, `-13`), stopped by the owner's decision.
 - **WhatsApp's own browser on an iPhone.** If WhatsApp opens links inside the app, whether it keeps the progress
-  from one day to the next cannot be checked from here; Safari does. The first-day messages below say to open the
-  same link again; if B loses his progress, the fix is to open it once in Safari and add the icon.
+  from one day to the next cannot be checked from here; Safari does, and the icon on the home screen does. Hence
+  "Día 1 en persona" below, and the fallback line in the first-day messages.
 - **«Sobre mí» is about eight screens long** for a guest: settings an older learner will not need. A shorter page
   needs the owner's design.
 - **A generic topic for conspiracies.** «conspiraciones» has no topic and no row: B starts with his other topics,
@@ -141,22 +138,50 @@ landed while this walk ran. Each is marked with the commit that answers it.
   1 and 2, not 3, then again after 4 and 5: class 3, where it was not offered, breaks the "two in a row". Counting
   the learner's last two answers, not the last two classes, would keep it on home.
 
+## Science fiction in the reading lessons (done after the walk)
+
+The owner's decision, through the coordinator: «ciencia ficción» is an answer wherever reading asks for a kind of book
+or story, as an added option, nothing rewritten: "science fiction" («ciencia ficción», SAI-ens FIK-shon) in
+`kind` (reading 1, 4, 13, 51), `nokind` (2, 13), `goalread` (3), `bkind` (5), `breads` (21), `nowread` (29),
+`section` (33), `wantread` (35) and `oldlike` (49); "a sci-fi novel" («una novela de ciencia ficción») in `nextkind`
+(11); "sci-fi books" («los libros de ciencia ficción») in `bdis` (21, after «No le gustan»). Four slots already
+had eight options, the most the validator allowed, so the limit is now nine (`tools/content_check/limits.py`; the
+spec says 2 to 8, 9 at most where one was added later). The favourite book's example is a science-fiction title:
+"El título, por ejemplo: Fundación" (reading 1 and 41, one definition of the slot).
+
+## Día 1 en persona (for the owner, with B, and with A if possible)
+
+What WhatsApp's own browser keeps from one day to the next is the biggest unknown. The icon on the home screen keeps
+everything, so on day 1, in person:
+
+1. Open the link in **Safari** (if it opens inside WhatsApp: the Safari button or «Abrir en Safari», or copy the
+   link into Safari).
+2. Before the first run, add the icon: Share ⬆️ → «Agregar a inicio» → «Agregar».
+3. Close Safari and open **«Ya Entendí» from the icon**, once: the first run and class 1 are done there, so the
+   progress lives in the icon. Tomorrow he opens the icon, not the link.
+4. If a class was already done in Safari: there, «Sobre mí» → «Cómo instalarla» → «Copiar mi avance»; in the
+   icon, «Pegar mi avance». Inside WhatsApp's browser there is no way to carry it: start again in the icon (the
+   first run takes two minutes).
+5. Optional, in the icon: «Sobre mí» → «Un aviso en tu teléfono» → an hour → «Avisarme cada día» → allow.
+6. Sound: the silent switch off and the volume up; tap «Lento» once together.
+
 ## First-day WhatsApp messages
 
-Sent by whoever invites them, with the link on its own line after the text. No app, no ChatGPT, no install.
+Sent by whoever invites them, with the link on its own line after the text. No app, no ChatGPT, no install. Five
+lines at most.
 
 **For A**
 
 > ¡Hola! Te mando Ya Entendí: clases cortas de inglés armadas con lo que te gusta.
 > Escribe tu nombre y lo que te gusta (marketing, música, tus gatos, datos…), separado con comas.
-> Cada clase dura unos 6 minutos: sube el volumen, escucha la frase y dila en voz alta; después toca «Ya la dije».
-> «Lento» y «Normal» son la misma frase a dos velocidades.
-> Mañana abre este mismo link y sigues donde quedaste. 😊
+> Cada clase dura unos 6 minutos: sube el volumen, toca «Lento» o «Normal», dila en voz alta y toca «Ya la dije».
+> Mañana abre este mismo link (o el ícono, si lo agregaste) y sigues donde quedaste.
+> Si mañana no ves tu avance, avísame. 😊
 
 **For B**
 
 > ¡Hola! Te mando unas clases de inglés para empezar desde cero, con lo que a ti te gusta.
 > Toca el link, escribe tu nombre y cuéntale lo que te gusta, como me lo contarías a mí.
-> Cada clase dura unos 6 minutos: escuchas una frase, la dices en voz alta y tocas el botón azul.
-> Nadie te pone nota, y lo que diga «opcional» lo puedes saltar.
-> Mañana toca este mismo link y sigues donde quedaste. 😊
+> Cada clase dura unos 6 minutos: escuchas una frase, la dices en voz alta y tocas el botón azul. Nadie te pone nota.
+> Mañana toca el ícono «Ya Entendí» (o este mismo link) y sigues donde quedaste.
+> Si mañana no ves tu avance, avísame. 😊
