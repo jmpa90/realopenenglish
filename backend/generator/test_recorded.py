@@ -1,0 +1,192 @@
+"""Whole runs of the lesson generator, replayed: the real worker, prompts, answer parser, validator, repair rounds and
+review, with only the network call replaced. Run from the repository root:
+    python3 -m unittest discover -s backend/generator -p 'test_*.py'
+
+Each case is a folder of fixtures/recorded/: case.json (the learner's request and what must happen) and one file per
+call, NN-<kind>.txt, holding the model's answer as the model writes it (the JSON of the screening call; a ```json
+block for the others). The answers were written offline to the prompts the worker really sends (rendered from this
+code), playing the model, never by calling the API: docs/lesson-generator.md, "Recorded runs". A run that makes a
+call with no answer left fails the test, and so does an answer left over: a prompt or a rule that changes what the
+worker asks, or what the validator accepts, shows up here before a real run pays for it.
+
+Token counts are estimated from the text (no tokenizer offline): input and output at 3.2 characters a token, plus
+the thinking each effort is assumed to cost (THINKING). The cost asserted is that estimate, priced as llm.cost_of
+prices a real response.
+"""
+import json
+import re
+import sys
+import time
+import types
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent)]
+try:
+    import anthropic  # noqa: F401
+except ImportError:      # the worker imports llm, which imports anthropic; nothing here reaches the SDK
+    sys.modules["anthropic"] = types.ModuleType("anthropic")
+
+import checks   # noqa: E402
+import llm      # noqa: E402
+import prompts  # noqa: E402
+import worker   # noqa: E402
+from test_worker import Bucket, Notifier, Params, Queue, Store  # noqa: E402
+
+CASES = HERE / "fixtures" / "recorded"
+THINKING = {"low": 300, "medium": 4000, "high": 12000}
+
+
+def tokens(text):
+    return int(len(text) / 3.2) + 1
+
+
+class Recorded:
+    """Stands in for the SDK client: each request is answered with the next file of the case."""
+
+    def __init__(self, case):
+        self.answers = sorted(p for p in case.glob("[0-9][0-9]-*.txt"))
+        self.requests, self.cached = [], False
+        self.beta = types.SimpleNamespace(messages=self)
+
+    def with_options(self, **kw):
+        return self
+
+    def stream(self, **kw):
+        if len(self.requests) >= len(self.answers):
+            raise AssertionError(f"call {len(self.requests) + 1} has no recorded answer:\n"
+                                 + kw["messages"][0]["content"][:3000])
+        path = self.answers[len(self.requests)]
+        self.requests.append(dict(kw, answer=path.name))
+        text = path.read_text(encoding="utf-8")
+        system, user = kw["system"][0]["text"], kw["messages"][0]["content"]
+        cache = "cache_control" in kw["system"][0]
+        write = tokens(system) if cache and not self.cached else 0
+        read = tokens(system) if cache and self.cached else 0
+        self.cached = self.cached or cache
+        usage = types.SimpleNamespace(
+            input_tokens=tokens(user) + (0 if cache else tokens(system)),
+            output_tokens=tokens(text) + THINKING[kw["output_config"]["effort"]],
+            cache_read_input_tokens=read, cache_creation_input_tokens=write, iterations=None,
+            cache_creation=types.SimpleNamespace(ephemeral_1h_input_tokens=write, ephemeral_5m_input_tokens=0))
+        message = types.SimpleNamespace(stop_reason="end_turn", stop_details=None, model=llm.MODEL, usage=usage,
+                                        content=[types.SimpleNamespace(type="thinking", thinking=""),
+                                                 types.SimpleNamespace(type="text", text=text)])
+
+        class Stream:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def get_final_message(self):
+                return message
+        return Stream()
+
+
+class Replay(unittest.TestCase):
+    system = None
+
+    @classmethod
+    def setUpClass(cls):
+        cls.system = prompts.system_prefix(checks.respellings())   # the real prompt, as a cold start builds it
+
+    def run_case(self, name):
+        case = CASES / name
+        spec = json.loads((case / "case.json").read_text(encoding="utf-8"))
+        self.store, self.bucket, self.queue, self.notifier = Store(), Bucket(), Queue(), Notifier()
+        self.client = Recorded(case)
+        params = Params({"anthropic-api-key": "sk-ant-test", "session-key": "s" * 40, "public-base-url": "https://site.test"})
+        self.w = worker.Worker(self.store, self.bucket, self.queue, self.notifier, params,
+                               claude=llm.Claude(client=self.client), queue_url="https://sqs.test/q")
+        self.w._system = self.system
+        req = dict(spec["request"], pk="req#" + spec["request"]["key"], state="queued", created=1, updated=1)
+        key = req.pop("key")
+        self.store.put(req)
+        self.w.handle({"Records": [{"body": json.dumps({"key": key})}]})
+        while self.queue.sent:
+            msg, _ = self.queue.sent.pop(0)
+            self.w.handle({"Records": [{"body": json.dumps(msg)}]})
+        job = self.store.items["gen#" + spec["topic"]]
+        expect = spec["expect"]
+        self.assertEqual(job["state"], expect["state"], job.get("reason") or job.get("errors"))
+        self.assertEqual(len(self.client.requests), len(self.client.answers), "an answer was left over")
+        self.assertEqual([r["output_config"]["effort"] for r in self.client.requests], expect["efforts"])
+        self.assertEqual((int(job.get("repairs", 0)), int(job.get("reviews", 0)), int(job.get("rounds", 0))),
+                         (expect["repairs"], expect["reviews"], expect["rounds"]))
+        self.assertLessEqual(job["cost"] + float(self.store.items["req#" + key].get("cost", 0)), expect["max_usd"])
+        if job["state"] == "ready":
+            for n in (1, 2, 3):
+                lesson = self.bucket.files[f"content/generated/{spec['topic']}/{spec['topic']}-{n}.json"][0]
+                self.assertFalse({"sound", "listen"} & set(lesson), lesson["id"])
+                self.assertFalse(any("reply" in p for p in lesson["phrases"]), lesson["id"])
+            # The additions kept: those of the answers that no list respells yet (content written later may respell
+            # one; then the worker drops it, and the lessons take that form).
+            known = set(checks.shared_lexicon()) | set(checks.respellings())
+            lexicon = self.bucket.files.get(f"content/generated/{spec['topic']}/lexicon.json")
+            self.assertEqual(sorted((lexicon or [{}])[0].get("words", {})), sorted(w for w in expect["lexicon"] if w not in known))
+        return job, [r["messages"][0]["content"] for r in self.client.requests]
+
+    def test_marketing_digital_publishes_after_the_write_and_one_review(self):
+        # The live request of 5 Dec 2026, written to the prompt as it is now. "redes sociales" belongs to the
+        # social-media interest: left out, and no round is spent on it.
+        job, users = self.run_case("marketing")
+        self.assertIn("marketing (topic office)", users[1])           # the writer is told which keywords are taken
+        self.assertEqual(job["dropped"], ["redes sociales"])
+        self.assertEqual((len(job["nits"]), job["nits_dropped"]), (1, []))
+        lesson = self.bucket.files["content/generated/gen-digital-marketing/gen-digital-marketing-2.json"][0]
+        self.assertIn("los anuncios que aparecen solos", json.dumps(lesson, ensure_ascii=False))
+
+    def test_yoga_publishes_with_the_reviewers_nits(self):
+        job, users = self.run_case("yoga")
+        self.assertIn("yoga (topic fitness)", users[1])
+        self.assertEqual(job["dropped"], ["meditacion"])               # the meditation interest has it
+        self.assertEqual((len(job["nits"]), job["nits_dropped"]), (4, []))
+        lesson = self.bucket.files["content/generated/gen-yoga/gen-yoga-3.json"][0]
+        self.assertIn({"en": "the pose names", "es": "las posturas", "say": "de pous neims"}, lesson["slots"][1]["options"])
+
+    def test_photography_a_row_topic_rewritten_in_part_by_the_reviewer(self):
+        job, users = self.run_case("photography")
+        self.assertIn("The row's keywords are this topic's own: fotografia, fotos, sacar fotos, camara.", users[1])
+        lesson = self.bucket.files["content/generated/gen-photography/gen-photography-2.json"][0]
+        self.assertIn({"en": "golden hour", "es": "la hora dorada", "say": "GOUL-den AU-er", "heard": True}, lesson["hunt"])
+        self.assertIn("lexicon: 'editing' is already respelled 'E-di-ting'", " ".join(job["fixed"]))   # the rewrite's
+        self.assertTrue(users[3].startswith("JOB: REVIEW (round 2 of 2)"))
+        lesson = self.bucket.files["content/generated/gen-photography/gen-photography-3.json"][0]
+        self.assertEqual(lesson["phrases"][0]["en"], "I want to learn about {learn}.")   # the one lesson rewritten
+        lesson = self.bucket.files["content/generated/gen-photography/gen-photography-1.json"][0]
+        self.assertEqual(lesson["phrases"][0]["en"], "I love photography.")               # the others kept
+
+    def test_the_failed_live_run_now_publishes(self):
+        # The answers of a run that ends as the live one did, written to the old prompt: a sound notice in every
+        # lesson, "hour" added to the lexicon as "aur" (seven lessons of other topics say AU-er, and became errors the
+        # model never saw), and a phrase over 48 characters. The model fixed what it could see and sent the same set
+        # three times: "failed: still invalid after 3 repairs". Now the worker drops the notice and the addition; the
+        # one real error goes back, named, and the first repair passes.
+        job, users = self.run_case("photography-before")
+        self.assertIn("gen-photography-1:\n- phrases[3] (p4): longer than 48 characters", users[2])
+        self.assertNotIn("cooking-17", users[2])
+        fixed = " ".join(job["fixed"])
+        self.assertIn("'sound' left out", fixed)
+        self.assertIn("«golden hour» respelled 'GOUL-den AU-er'", fixed)
+
+    def test_an_answer_to_the_old_prompt_is_repaired_and_keeps_its_lexicon(self):
+        # "I'm a big fan." was in the old prompt's list of right phrases; "I'm a big fan of yoga." is refused. Its
+        # repair copied the lexicon as the old repair prompt showed it (an object), which used to lose every addition.
+        job, users = self.run_case("yoga-before")
+        self.assertIn("gen-yoga-1:\n- phrases[4] (p5): \"I'm a big fan of yoga.\" says what the learner is", users[2])
+        self.assertIn('"lexicon": [{"word": "aerial", "say": "E-ri-al"}', users[2])
+        self.assertIn("keep at least 8 others: yoga.", users[2])
+
+
+class Stale(unittest.TestCase):
+    def test_every_case_has_its_expectations(self):
+        for case in sorted(p for p in CASES.iterdir() if p.is_dir()):
+            spec = json.loads((case / "case.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(spec["expect"]["efforts"]), len(list(case.glob("[0-9][0-9]-*.txt"))), case.name)
+
+
+if __name__ == "__main__":
+    unittest.main()

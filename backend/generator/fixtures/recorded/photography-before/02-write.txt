@@ -1,0 +1,287 @@
+```json
+{
+ "decision": "lessons",
+ "reason_es": "",
+ "issues": [],
+ "topic": {
+  "name_es": "Fotografía",
+  "emoji": "📷",
+  "kind": "hobby",
+  "search_en": ["photography for beginners", "how to take better photos", "photography tips"],
+  "keywords": ["fotografia", "fotos", "sacar fotos", "camara", "fotografo", "fotografa", "camara de fotos", "fotos de paisajes", "retratos", "fotografia digital", "camara reflex", "fotografia analogica", "edicion de fotos", "fotos con celular", "instagram"]
+ },
+ "lessons": [
+  {
+   "format": 2,
+   "id": "gen-photography-1",
+   "topic": "gen-photography",
+   "lesson": 1,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "Me encanta la fotografía",
+   "goal_es": "Vas a poder decir en inglés que te encanta la fotografía, qué fotos te gustan y quién es tu fotógrafo o fotógrafa favorita.",
+   "slots": [
+    {"id": "subject", "type": "choice", "ask_es": "¿De qué te gustan las fotos?", "options": [
+     {"en": "nature", "es": "la naturaleza", "say": "NEI-cher"},
+     {"en": "people", "es": "personas", "say": "PII-pol"},
+     {"en": "animals", "es": "animales", "say": "A-ni-mals"},
+     {"en": "the city", "es": "la ciudad", "say": "de SI-ti"},
+     {"en": "the sea", "es": "el mar", "say": "de sii"},
+     {"en": "food", "es": "comida", "say": "fud"},
+     {"en": "the sky", "es": "el cielo", "say": "de skai"}
+    ]},
+    {"id": "kind", "type": "choice", "ask_es": "¿Qué fotos te encantan?", "options": [
+     {"en": "black and white", "es": "en blanco y negro", "say": "blak and uait"},
+     {"en": "old", "es": "antiguas", "say": "ould"},
+     {"en": "funny", "es": "divertidas", "say": "FA-ni"},
+     {"en": "colorful", "es": "coloridas", "say": "KA-ler-ful"},
+     {"en": "night", "es": "nocturnas", "say": "nait"}
+    ]},
+    {"id": "who", "type": "name", "name_of": "person", "ask_es": "¿Cómo se llama tu fotógrafo o fotógrafa favorita?", "placeholder_es": "Escribe el nombre"}
+   ],
+   "phrases": [
+    {"id": "p1", "en": "I love photography.", "es": "Me encanta la fotografía.", "say": "ai lav fo-TA-gra-fi"},
+    {"id": "p2", "en": "I like photos of {subject}.", "es": "Me gustan las fotos de {subject}.", "say": "ai laik FOU-tous ov {subject}"},
+    {"id": "p3", "en": "I love {kind} photos.", "es": "Me encantan las fotos {kind}.", "say": "ai lav {kind} FOU-tous"},
+    {"id": "p4", "en": "My favorite photographer is {who}.", "es": "Mi fotógrafo favorito es {who}.", "say": "mai FEI-vrit fo-TA-gra-fer is {who}"},
+    {"id": "p5", "en": "I'm interested in photography.", "es": "Me interesa la fotografía.", "say": "aim IN-tres-tid in fo-TA-gra-fi"}
+   ],
+   "words": [
+    {"en": "I love", "es": "me encanta, me encantan", "say": "ai lav"},
+    {"en": "photography", "es": "fotografía", "say": "fo-TA-gra-fi"},
+    {"en": "I like", "es": "me gusta, me gustan", "say": "ai laik"},
+    {"en": "photos", "es": "fotos", "say": "FOU-tous"},
+    {"en": "of", "es": "de", "say": "ov"},
+    {"en": "my favorite", "es": "mi favorito, mi favorita", "say": "mai FEI-vrit"},
+    {"en": "photographer", "es": "fotógrafo, fotógrafa", "say": "fo-TA-gra-fer"},
+    {"en": "is", "es": "es", "say": "is"},
+    {"en": "I'm interested in", "es": "me interesa", "say": "aim IN-tres-tid in"}
+   ],
+   "tip": {
+    "id": "adjective-first",
+    "title_es": "Primero cómo es, después la cosa",
+    "scene_es": "Cuentas qué fotos te encantan.",
+    "phrases": ["p3"],
+    "focus": ["{kind}"],
+    "show": {"kind": "place"},
+    "text_es": "En inglés primero va cómo es y después la cosa: «old photos», «funny photos».",
+    "why_es": "En español decimos «fotos antiguas». En inglés el orden es al revés: primero la palabra que dice cómo es y después la cosa. Por eso se dice «old photos» y también «favorite photographer»."
+   },
+   "sound": {
+    "id": "o-a",
+    "title_es": "La o de photography suena a",
+    "text_es": "En «photography» la o fuerte suena como una «a».",
+    "words": [
+     {"en": "photography", "say": "fo-TA-gra-fi", "mark": "phot<o>graphy", "mark_say": "TA"}
+    ],
+    "why_es": "En inglés americano muchas o se dicen con la boca abierta, casi como una a. Por eso photography suena «fo-TA-gra-fi»."
+   },
+   "hunt": [
+    {"en": "photos", "es": "fotos", "say": "FOU-tous"},
+    {"en": "photography", "es": "fotografía", "say": "fo-TA-gra-fi"},
+    {"en": "say cheese", "es": "di whisky", "say": "sei chiis", "heard": true}
+   ],
+   "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "of", "options": ["of", "love", "is"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+   ],
+   "dialogue": [
+    {"id": "q1", "en": "Do you like photography?", "es": "¿Te gusta la fotografía?", "say": "du iu laik fo-TA-gra-fi", "answer": "p1", "keywords": ["love", "photography"]},
+    {"id": "q2", "en": "What photos do you like?", "es": "¿Qué fotos te gustan?", "say": "uat FOU-tous du iu laik", "answer": "p2", "keywords": ["photos"]},
+    {"id": "q3", "en": "Who's your favorite photographer?", "es": "¿Quién es tu fotógrafo favorito?", "say": "jus ior FEI-vrit fo-TA-gra-fer", "answer": "p4", "keywords": ["favorite", "photographer"]}
+   ]
+  },
+  {
+   "format": 2,
+   "id": "gen-photography-2",
+   "topic": "gen-photography",
+   "lesson": 2,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "Cómo es la fotografía",
+   "goal_es": "Vas a poder decir en inglés cómo es la fotografía, qué fotos no te gustan y cómo es la luz.",
+   "slots": [
+    {"id": "feel", "type": "choice", "ask_es": "¿Cómo es la fotografía para ti?", "options": [
+     {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"},
+     {"en": "creative", "es": "creativa", "say": "kri-EI-tiv"},
+     {"en": "fun", "es": "entretenida", "say": "fan"},
+     {"en": "beautiful", "es": "linda", "say": "BIU-ti-ful"},
+     {"en": "interesting", "es": "interesante", "say": "IN-tres-ting"},
+     {"en": "hard", "es": "difícil", "say": "jard"}
+    ]},
+    {"id": "dislike", "type": "choice", "ask_es": "¿Qué fotos no te gustan?", "options": [
+     {"en": "blurry photos", "es": "las fotos borrosas", "say": "BLE-ri FOU-tous"},
+     {"en": "dark photos", "es": "las fotos oscuras", "say": "dark FOU-tous"},
+     {"en": "selfies", "es": "las selfies", "say": "SEL-fis"},
+     {"en": "filters", "es": "los filtros", "say": "FIL-ters"}
+    ]},
+    {"id": "light", "type": "choice", "ask_es": "¿Cómo es la luz en una foto?", "options": [
+     {"en": "important", "es": "importante", "say": "im-POR-tant"},
+     {"en": "different", "es": "distinta", "say": "DI-frent"},
+     {"en": "beautiful", "es": "linda", "say": "BIU-ti-ful"}
+    ]}
+   ],
+   "phrases": [
+    {"id": "p1", "en": "It's {feel}.", "es": "Es {feel}.", "say": "its {feel}"},
+    {"id": "p2", "en": "I don't like {dislike}.", "es": "No me gustan {dislike}.", "say": "ai dount laik {dislike}"},
+    {"id": "p3", "en": "It's never boring.", "es": "Nunca es aburrida.", "say": "its NE-ver BO-ring"},
+    {"id": "p4", "en": "The light is always {light}.", "es": "La luz siempre es {light}.", "say": "de lait is OL-ueis {light}"},
+    {"id": "p5", "en": "I love the light.", "es": "Me encanta la luz.", "say": "ai lav de lait"}
+   ],
+   "words": [
+    {"en": "it's", "es": "es, está", "say": "its", "note_es": "Es la forma corta de it is."},
+    {"en": "I don't", "es": "yo no", "say": "ai dount", "note_es": "Va antes de la acción: I don't like."},
+    {"en": "never", "es": "nunca", "say": "NE-ver"},
+    {"en": "boring", "es": "aburrido, aburrida", "say": "BO-ring"},
+    {"en": "the", "es": "el, la, los, las", "say": "de"},
+    {"en": "light", "es": "luz", "say": "lait"},
+    {"en": "always", "es": "siempre", "say": "OL-ueis"}
+   ],
+   "tip": {
+    "id": "dont",
+    "title_es": "Para decir que no: don't",
+    "scene_es": "Cuentas qué fotos no te gustan.",
+    "phrases": ["p2"],
+    "focus": ["don't"],
+    "show": {"kind": "missing", "options": ["don't", "no"]},
+    "text_es": "En español basta «no». En inglés va «don't» antes de la acción.",
+    "why_es": "En español basta con poner «no» adelante: «No me gustan las selfies». En inglés se pone don't antes de la acción: «I don't like selfies». No se dice «I no like»."
+   },
+   "sound": {
+    "id": "th-d",
+    "title_es": "La th de the",
+    "text_es": "La th de «the» se dice casi como la d de «nada», suave.",
+    "words": [
+     {"en": "the", "say": "de", "mark": "th", "mark_say": "d"}
+    ],
+    "why_es": "En «the» la lengua toca apenas los dientes de arriba. Suena muy parecido a la d suave de «nada», no a una t."
+   },
+   "hunt": [
+    {"en": "light", "es": "luz", "say": "lait"},
+    {"en": "selfies", "es": "selfies", "say": "SEL-fis"},
+    {"en": "golden hour", "es": "la hora dorada", "say": "GOUL-den aur", "heard": true}
+   ],
+   "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "don't", "options": ["don't", "light", "the"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "light", "options": ["light", "never", "boring"]},
+    {"type": "choose_meaning", "phrase": "p4"}
+   ],
+   "dialogue": [
+    {"id": "q1", "en": "What's photography like?", "es": "¿Cómo es la fotografía?", "say": "uats fo-TA-gra-fi laik", "answer": "p1", "keywords": ["it's"]},
+    {"id": "q2", "en": "What don't you like?", "es": "¿Qué no te gusta?", "say": "uat dount iu laik", "answer": "p2", "keywords": ["don't", "like"]},
+    {"id": "q3", "en": "Is the light important?", "es": "¿La luz es importante?", "say": "is de lait im-POR-tant", "answer": "p4", "keywords": ["light"]}
+   ],
+   "review": [
+    {"lesson": "gen-photography-1", "phrase": "p1"},
+    {"lesson": "gen-photography-1", "phrase": "p2"}
+   ]
+  },
+  {
+   "format": 2,
+   "id": "gen-photography-3",
+   "topic": "gen-photography",
+   "lesson": 3,
+   "kind": "lesson",
+   "level": "a0",
+   "title_es": "Hablemos de fotografía",
+   "goal_es": "Vas a poder decir en inglés qué quieres aprender y ver, que puedes hablar de fotos y hacerle dos preguntas a otra persona.",
+   "slots": [
+    {"id": "learn", "type": "choice", "ask_es": "¿Qué quieres aprender?", "options": [
+     {"en": "about light", "es": "sobre la luz", "say": "a-BAUT lait"},
+     {"en": "about cameras", "es": "sobre cámaras", "say": "a-BAUT KAM-ras"},
+     {"en": "to edit photos", "es": "a editar fotos", "say": "tu E-dit FOU-tous"},
+     {"en": "night photos", "es": "a sacar fotos de noche", "say": "nait FOU-tous"}
+    ]},
+    {"id": "see", "type": "choice", "ask_es": "¿Qué quieres ver?", "options": [
+     {"en": "a photo exhibition", "es": "una exposición de fotos", "say": "a FOU-tou ek-si-BI-shon"},
+     {"en": "the stars", "es": "las estrellas", "say": "de stars"},
+     {"en": "old cameras", "es": "cámaras antiguas", "say": "ould KAM-ras"},
+     {"en": "famous photos", "es": "fotos famosas", "say": "FEI-mas FOU-tous"}
+    ]}
+   ],
+   "phrases": [
+    {"id": "p1", "en": "I want to learn {learn}.", "es": "Quiero aprender {learn}.", "say": "ai uant tu lern {learn}"},
+    {"id": "p2", "en": "I want to see {see}.", "es": "Quiero ver {see}.", "say": "ai uant tu sii {see}"},
+    {"id": "p3", "en": "I can talk about photos.", "es": "Puedo hablar de fotos.", "say": "ai kan tok a-BAUT FOU-tous"},
+    {"id": "p4", "en": "Do you like photography?", "es": "¿Te gusta la fotografía?", "say": "du iu laik fo-TA-gra-fi"},
+    {"id": "p5", "en": "What photos do you like?", "es": "¿Qué fotos te gustan?", "say": "uat FOU-tous du iu laik"}
+   ],
+   "words": [
+    {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},
+    {"en": "learn", "es": "aprender", "say": "lern"},
+    {"en": "see", "es": "ver", "say": "sii"},
+    {"en": "I can", "es": "puedo, sé (hacer algo)", "say": "ai kan"},
+    {"en": "talk about", "es": "hablar de", "say": "tok a-BAUT"},
+    {"en": "do you", "es": "¿tú…? (para preguntar)", "say": "du iu", "note_es": "Do no se traduce: avisa que viene una pregunta."},
+    {"en": "what", "es": "qué", "say": "uat"}
+   ],
+   "tip": {
+    "id": "questions-do",
+    "title_es": "Las preguntas empiezan con Do you",
+    "scene_es": "Le preguntas a alguien si le gusta la fotografía.",
+    "phrases": ["p4"],
+    "focus": ["Do"],
+    "show": {"kind": "missing", "options": ["Do", "nada"]},
+    "text_es": "En español la pregunta se nota en la voz. En inglés empieza con «Do».",
+    "why_es": "En español una pregunta se nota por el tono: «¿Te gusta la fotografía?». En inglés se pone Do you al principio: «Do you like photography». Do no se traduce: solo avisa que viene una pregunta."
+   },
+   "sound": {
+    "id": "w",
+    "title_es": "La w de want",
+    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
+    "words": [
+     {"en": "want", "say": "uant", "mark": "w", "mark_say": "u"}
+    ],
+    "why_es": "La w del inglés es una u rápida, pegada a la vocal que viene. Want suena «uant», en una sola sílaba."
+   },
+   "hunt": [
+    {"en": "learn", "es": "aprender", "say": "lern"},
+    {"en": "see", "es": "ver", "say": "sii"},
+    {"en": "nice shot", "es": "buena foto", "say": "nais shat", "heard": true}
+   ],
+   "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "can", "options": ["can", "want", "see"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+   ],
+   "dialogue": [
+    {"id": "q1", "en": "What do you want to learn?", "es": "¿Qué quieres aprender?", "say": "uat du iu uant tu lern", "answer": "p1", "keywords": ["want", "learn"]},
+    {"id": "q2", "en": "What do you want to see?", "es": "¿Qué quieres ver?", "say": "uat du iu uant tu sii", "answer": "p2", "keywords": ["see"]},
+    {"id": "q3", "en": "Can you talk about photos?", "es": "¿Puedes hablar de fotos?", "say": "kan iu tok a-BAUT FOU-tous", "answer": "p3", "keywords": ["can", "talk"]}
+   ],
+   "review": [
+    {"lesson": "gen-photography-1", "phrase": "p1"},
+    {"lesson": "gen-photography-2", "phrase": "p1"}
+   ]
+  }
+ ],
+ "lexicon": [
+  {"word": "photographer", "say": "fo-TA-gra-fer"},
+  {"word": "interested", "say": "IN-tres-tid"},
+  {"word": "nature", "say": "NEI-cher"},
+  {"word": "sky", "say": "skai"},
+  {"word": "colorful", "say": "KA-ler-ful"},
+  {"word": "blurry", "say": "BLE-ri"},
+  {"word": "dark", "say": "dark"},
+  {"word": "selfies", "say": "SEL-fis"},
+  {"word": "filters", "say": "FIL-ters"},
+  {"word": "cameras", "say": "KAM-ras"},
+  {"word": "edit", "say": "E-dit"},
+  {"word": "exhibition", "say": "ek-si-BI-shon"},
+  {"word": "cheese", "say": "chiis"},
+  {"word": "golden", "say": "GOUL-den"},
+  {"word": "hour", "say": "aur"},
+  {"word": "shot", "say": "shat"}
+ ]
+}
+```

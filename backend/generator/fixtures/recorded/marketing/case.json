@@ -1,0 +1,43 @@
+{
+ "request": {
+  "key": "marketing digital",
+  "label": "Marketing digital",
+  "near": "office"
+ },
+ "topic": "gen-digital-marketing",
+ "expect": {
+  "state": "ready",
+  "efforts": [
+   "low",
+   "high",
+   "medium"
+  ],
+  "repairs": 0,
+  "reviews": 1,
+  "rounds": 1,
+  "max_usd": 1.2,
+  "lexicon": [
+   "ad",
+   "ads",
+   "advertising",
+   "bio",
+   "campaigns",
+   "clever",
+   "content",
+   "creativity",
+   "examples",
+   "facebook",
+   "ideas",
+   "instagram",
+   "link",
+   "linkedin",
+   "pop-up",
+   "seo",
+   "spam",
+   "tiktok",
+   "trends",
+   "whatsapp",
+   "youtube"
+  ]
+ }
+}

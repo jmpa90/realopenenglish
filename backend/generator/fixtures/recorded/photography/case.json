@@ -1,0 +1,35 @@
+{
+ "request": {
+  "key": "row:photography"
+ },
+ "topic": "gen-photography",
+ "expect": {
+  "state": "ready",
+  "efforts": [
+   "low",
+   "high",
+   "medium",
+   "medium"
+  ],
+  "repairs": 0,
+  "reviews": 2,
+  "rounds": 2,
+  "max_usd": 1.6,
+  "lexicon": [
+   "blurry",
+   "cameras",
+   "colorful",
+   "dark",
+   "edit",
+   "exhibition",
+   "filters",
+   "golden",
+   "interested",
+   "nature",
+   "photographer",
+   "selfies",
+   "shot",
+   "sky"
+  ]
+ }
+}

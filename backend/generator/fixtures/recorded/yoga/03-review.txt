@@ -1,0 +1,34 @@
+```json
+{
+ "decision": "approved",
+ "reason_es": "",
+ "issues": [
+  "2: «No me gusta» no concuerda con las opciones en plural",
+  "3: «I can say the poses» se dice «I can say the pose names»"
+ ],
+ "nits": [
+  {
+   "lesson": "gen-yoga-2",
+   "find": "No me gusta {dislike}.",
+   "replace": "No me gustan {dislike}."
+  },
+  {
+   "lesson": "gen-yoga-2",
+   "find": "la música fuerte",
+   "replace": "las canciones fuertes"
+  },
+  {
+   "lesson": "gen-yoga-3",
+   "find": "the poses",
+   "replace": "the pose names"
+  },
+  {
+   "lesson": "gen-yoga-3",
+   "find": "de POU-sis",
+   "replace": "de pous neims"
+  }
+ ],
+ "lessons": [],
+ "lexicon": []
+}
+```

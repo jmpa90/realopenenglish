@@ -1,0 +1,43 @@
+{
+ "request": {
+  "key": "yoga",
+  "label": "Yoga",
+  "near": "fitness"
+ },
+ "topic": "gen-yoga",
+ "expect": {
+  "state": "ready",
+  "efforts": [
+   "low",
+   "high",
+   "high",
+   "medium"
+  ],
+  "repairs": 1,
+  "reviews": 1,
+  "rounds": 2,
+  "max_usd": 1.6,
+  "lexicon": [
+   "aerial",
+   "breathe",
+   "breathing",
+   "bridge",
+   "child's",
+   "cobra",
+   "downward",
+   "hatha",
+   "headstand",
+   "kundalini",
+   "lotus",
+   "namaste",
+   "names",
+   "pose",
+   "poses",
+   "retreat",
+   "stretching",
+   "vinyasa",
+   "warrior",
+   "yin"
+  ]
+ }
+}

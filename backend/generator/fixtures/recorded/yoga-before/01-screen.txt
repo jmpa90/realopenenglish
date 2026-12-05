@@ -1,0 +1,1 @@
+{"ok": true, "reason": "", "slug": "yoga", "name_es": "Yoga", "kind": "hobby"}
