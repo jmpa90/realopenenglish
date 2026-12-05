@@ -1,0 +1,54 @@
+{
+  "format": 2,
+  "id": "cars-17",
+  "topic": "cars",
+  "lesson": 17,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Años, días y horas",
+  "goal_es": "Vas a poder preguntar cuántos años tiene un auto, decir la edad de tu auto favorito, qué día tienes tiempo para los autos y a qué hora puedes llamar.",
+  "slots": [
+    {"id": "carage", "type": "choice", "ask_es": "Piensa en un auto que te gusta mucho. ¿Cuántos años tiene?", "options": [{"en": "two", "es": "dos", "say": "tu"}, {"en": "five", "es": "cinco", "say": "faiv"}, {"en": "ten", "es": "diez", "say": "ten"}, {"en": "twenty", "es": "veinte", "say": "TUEN-ti"}, {"en": "thirty", "es": "treinta", "say": "ZER-ti"}, {"en": "forty", "es": "cuarenta", "say": "FOR-ti"}, {"en": "fifty", "es": "cincuenta", "say": "FIF-ti"}, {"en": "sixty", "es": "sesenta", "say": "SIKS-ti"}]},
+    {"id": "carday", "type": "choice", "ask_es": "¿Qué día tienes más tiempo para los autos o las motos?", "options": [{"en": "Mondays", "es": "lunes", "say": "MAN-deis"}, {"en": "Tuesdays", "es": "martes", "say": "TUS-deis"}, {"en": "Wednesdays", "es": "miércoles", "say": "UENS-deis"}, {"en": "Thursdays", "es": "jueves", "say": "ZERS-deis"}, {"en": "Fridays", "es": "viernes", "say": "FRAI-deis"}, {"en": "Saturdays", "es": "sábados", "say": "SA-ter-deis"}, {"en": "Sundays", "es": "domingos", "say": "SAN-deis"}]},
+    {"id": "calltime", "type": "choice", "ask_es": "Hoy, ¿a qué hora puedes hablar por teléfono?", "options": [{"en": "six", "es": "las seis", "say": "siks"}, {"en": "seven", "es": "las siete", "say": "SE-ven"}, {"en": "seven thirty", "es": "las siete y media", "say": "SE-ven ZER-ti"}, {"en": "eight", "es": "las ocho", "say": "eit"}, {"en": "eight thirty", "es": "las ocho y media", "say": "eit ZER-ti"}, {"en": "nine", "es": "las nueve", "say": "nain"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "How old is your car?", "es": "¿Cuántos años tiene tu auto?", "say": "jau ould is ior kar", "reply": {"en": "It's fifteen years old.", "es": "Tiene quince años.", "say": "its fif-TIIN yirs ould"}},
+    {"id": "p2", "en": "My favorite car is {carage} years old.", "es": "Mi auto favorito tiene {carage} años.", "say": "mai FEI-vrit kar is {carage} yirs ould"},
+    {"id": "p3", "en": "I have time for cars on {carday}.", "es": "Tengo tiempo para los autos los {carday}.", "say": "ai jav taim for kars on {carday}"},
+    {"id": "p4", "en": "What time is the race?", "es": "¿A qué hora es la carrera?", "say": "uat taim is de reis", "reply": {"en": "At two thirty.", "es": "A las dos y media.", "say": "at tu ZER-ti"}},
+    {"id": "p5", "en": "I can call you at {calltime}.", "es": "Te puedo llamar a {calltime}.", "say": "ai kan kol iu at {calltime}"}
+  ],
+  "words": [
+    {"en": "How old", "es": "cuántos años (tiene)", "say": "jau ould"},
+    {"en": "years old", "es": "años (de edad)", "say": "yirs ould", "note_es": "Después del número: ten years old, diez años."},
+    {"en": "time", "es": "tiempo, hora", "say": "taim"},
+    {"en": "for", "es": "para", "say": "for"},
+    {"en": "What time", "es": "a qué hora, qué hora", "say": "uat taim"},
+    {"en": "call", "es": "llamar", "say": "kol"}
+  ],
+  "tip": {"id": "age-is", "title_es": "La edad va con is", "scene_es": "Te preguntan por un auto que te gusta mucho.", "phrases": ["p2"], "focus": ["is"], "show": {"kind": "missing", "options": ["is", "has"]}, "text_es": "En español un auto «tiene» diez años. En inglés «es»: «is ten years old»."},
+  "hunt": [
+    {"en": "years old", "es": "años (de edad)", "say": "yirs ould"},
+    {"en": "What time", "es": "a qué hora", "say": "uat taim"},
+    {"en": "low mileage", "es": "poco kilometraje", "say": "lou MAI-lich", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "years", "options": ["years", "time", "call"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "time", "options": ["time", "years", "call"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How old is your favorite car?", "es": "¿Cuántos años tiene tu auto favorito?", "say": "jau ould is ior FEI-vrit kar", "answer": "p2", "keywords": ["years", "old"]},
+    {"id": "q2", "en": "When do you have time for cars?", "es": "¿Cuándo tienes tiempo para los autos?", "say": "uen du iu jav taim for kars", "answer": "p3", "keywords": ["time", "on"]},
+    {"id": "q3", "en": "What time can you call me?", "es": "¿A qué hora me puedes llamar?", "say": "uat taim kan iu kol mi", "answer": "p5", "keywords": ["call", "at"]}
+  ],
+  "review": [
+    {"lesson": "cars-7", "phrase": "p2"},
+    {"lesson": "cars-11", "phrase": "p1"},
+    {"lesson": "cars-1", "phrase": "p2"}
+  ]
+}

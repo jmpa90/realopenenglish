@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "cars-19",
+  "topic": "cars",
+  "lesson": 19,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Cuánto cuesta?",
+  "goal_es": "Vas a poder preguntar cuánto cuesta un auto, decir el precio en millones de pesos, si te parece caro, y cuánto cuesta un lavado.",
+  "slots": [
+    {"id": "price", "type": "choice", "ask_es": "¿Cuánto cuesta el auto o la moto de tus sueños?", "options": [{"en": "two", "es": "dos", "say": "tu"}, {"en": "five", "es": "cinco", "say": "faiv"}, {"en": "ten", "es": "diez", "say": "ten"}, {"en": "twenty", "es": "veinte", "say": "TUEN-ti"}, {"en": "thirty", "es": "treinta", "say": "ZER-ti"}, {"en": "fifty", "es": "cincuenta", "say": "FIF-ti"}, {"en": "one hundred", "es": "cien", "say": "uan JAN-dred"}]},
+    {"id": "costly", "type": "choice", "ask_es": "¿Qué te parece ese precio?", "options": [{"en": "expensive", "es": "caro", "say": "ik-SPEN-siv"}, {"en": "very expensive", "es": "muy caro", "say": "VE-ri ik-SPEN-siv"}, {"en": "OK", "es": "un precio justo", "say": "ou-KEI"}, {"en": "cheap", "es": "barato", "say": "chiip"}]},
+    {"id": "wash", "type": "choice", "ask_es": "¿Cuánto cuesta lavar un auto por donde vives?", "options": [{"en": "five", "es": "cinco", "say": "faiv"}, {"en": "six", "es": "seis", "say": "siks"}, {"en": "eight", "es": "ocho", "say": "eit"}, {"en": "ten", "es": "diez", "say": "ten"}, {"en": "twelve", "es": "doce", "say": "tuelv"}, {"en": "fifteen", "es": "quince", "say": "fif-TIIN"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "How much is it?", "es": "¿Cuánto cuesta?", "say": "jau mach is it", "reply": {"en": "It's twelve million pesos.", "es": "Cuesta doce millones de pesos.", "say": "its tuelv MI-lion PEI-sous"}},
+    {"id": "p2", "en": "It's about {price} million pesos.", "es": "Cuesta unos {price} millones de pesos.", "say": "its a-BAUT {price} MI-lion PEI-sous"},
+    {"id": "p3", "en": "It's {costly} for me.", "es": "Para mí es {costly}.", "say": "its {costly} for mi"},
+    {"id": "p4", "en": "How much is a car wash?", "es": "¿Cuánto cuesta un lavado de auto?", "say": "jau mach is a kar uash", "reply": {"en": "Eight thousand pesos.", "es": "Ocho mil pesos.", "say": "eit ZAU-sand PEI-sous"}},
+    {"id": "p5", "en": "It's {wash} thousand pesos near me.", "es": "Por donde vivo cuesta {wash} mil pesos.", "say": "its {wash} ZAU-sand PEI-sous nir mi"}
+  ],
+  "words": [
+    {"en": "How much", "es": "cuánto", "say": "jau mach"},
+    {"en": "million", "es": "millón, millones", "say": "MI-lion", "note_es": "No cambia con el número: one million, ten million."},
+    {"en": "pesos", "es": "pesos", "say": "PEI-sous", "note_es": "En inglés el número va antes: ten million pesos."},
+    {"en": "car wash", "es": "lavado de autos", "say": "kar uash"},
+    {"en": "thousand", "es": "mil", "say": "ZAU-sand"}
+  ],
+  "tip": {"id": "how-much", "title_es": "Cuánto cuesta: How much", "scene_es": "Ves el auto de tus sueños y quieres saber el precio.", "phrases": ["p1", "p4"], "focus": ["How much"], "show": {"kind": "place"}, "text_es": "Para preguntar un precio, «How much» va primero. Después, lo que quieres comprar."},
+  "hunt": [
+    {"en": "How much", "es": "cuánto", "say": "jau mach"},
+    {"en": "million", "es": "millón, millones", "say": "MI-lion"},
+    {"en": "best price", "es": "el mejor precio", "say": "best prais", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "wash", "options": ["wash", "pesos", "million"]},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "million", "options": ["million", "much", "wash"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How much is your dream car?", "es": "¿Cuánto cuesta el auto de tus sueños?", "say": "jau mach is ior driim kar", "answer": "p2", "keywords": ["million", "pesos"]},
+    {"id": "q2", "en": "Is it expensive?", "es": "¿Es caro?", "say": "is it ik-SPEN-siv", "answer": "p3", "keywords": ["for", "me"]},
+    {"id": "q3", "en": "How much is it near you?", "es": "¿Cuánto cuesta por donde vives?", "say": "jau mach is it nir iu", "answer": "p5", "keywords": ["thousand", "pesos"]}
+  ],
+  "review": [
+    {"lesson": "cars-17", "phrase": "p2"},
+    {"lesson": "cars-3", "phrase": "p1"},
+    {"lesson": "cars-4", "phrase": "p1"}
+  ]
+}
