@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "music-43",
+  "topic": "music",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que pienso de la música de hoy",
+  "goal_es": "Vas a poder decir qué opinas de la música de hoy, qué escuchas cuando estás [cansado/a], cómo te sientes con canciones antiguas y preguntar si algo está fuerte.",
+  "slots": [
+    {"id": "mtoday", "type": "choice", "ask_es": "¿Qué te parece la música de hoy?", "options": [
+      {"en": "great", "es": "buenísima", "say": "greit"},
+      {"en": "very good", "es": "muy buena", "say": "VE-ri gud"},
+      {"en": "OK", "es": "más o menos", "say": "ou-KEI"},
+      {"en": "very different", "es": "muy distinta", "say": "VE-ri DI-frent"},
+      {"en": "too loud", "es": "demasiado fuerte", "say": "tu laud"},
+      {"en": "boring", "es": "aburrida", "say": "BO-ring"}
+    ]},
+    {"id": "quietmus", "type": "choice", "ask_es": "¿Qué escuchas cuando estás [cansado/a]?", "options": [
+      {"en": "quiet music", "es": "música tranquila", "say": "KUAI-et MIU-sik"},
+      {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
+      {"en": "boleros", "es": "boleros", "say": "bo-LE-ros"},
+      {"en": "classical music", "es": "música clásica", "say": "KLA-si-kal MIU-sik"},
+      {"en": "love songs", "es": "canciones románticas", "say": "lav songs"},
+      {"en": "jazz", "es": "jazz", "say": "yas"}
+    ]},
+    {"id": "feelold", "type": "choice", "ask_es": "¿Cómo te sientes cuando escuchas canciones antiguas?", "options": [
+      {"en": "happy", "es": "feliz", "say": "JA-pi"},
+      {"en": "very happy", "es": "muy feliz", "say": "VE-ri JA-pi"},
+      {"en": "young again", "es": "joven otra vez", "say": "iang a-GUEN"},
+      {"en": "sad", "es": "triste", "say": "sad"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "at home", "es": "como en casa", "say": "at joum"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I think music today is {mtoday}.", "es": "Creo que la música de hoy es {mtoday}.", "say": "ai zink MIU-sik tu-DEI is {mtoday}"},
+    {"id": "p2", "en": "I'm tired, so I'm listening to {quietmus}.", "es": "Estoy [cansado/a], así que estoy escuchando {quietmus}.", "say": "aim TAI-erd sou aim LI-se-ning tu {quietmus}"},
+    {"id": "p3", "en": "I feel {feelold} when I hear old songs.", "es": "Me siento {feelold} cuando escucho canciones antiguas.", "say": "ai fiil {feelold} uen ai jir ould songs"},
+    {"id": "p4", "en": "Is it too loud for you?", "es": "¿Está muy fuerte para ti?", "say": "is it tu laud for iu",
+     "reply": {"en": "No, I think it's OK.", "es": "No, creo que está bien.", "say": "nou ai zink its ou-KEI"}},
+    {"id": "p5", "en": "Maybe. I'm not sure.", "es": "Puede ser. No estoy [seguro/a].", "say": "MEI-bi aim nat shur"}
+  ],
+  "words": [
+    {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"},
+    {"en": "so", "es": "así que", "say": "sou"},
+    {"en": "old", "es": "antiguo, antigua, viejo", "say": "ould"},
+    {"en": "Maybe", "es": "puede ser, a lo mejor", "say": "MEI-bi"},
+    {"en": "not sure", "es": "no [seguro/a]", "say": "nat shur"}
+  ],
+  "tip": {
+    "id": "so",
+    "title_es": "So es «así que»",
+    "scene_es": "Cuentas por qué estás escuchando música tranquila.",
+    "phrases": ["p2"],
+    "focus": ["so"],
+    "show": {"kind": "missing", "options": ["so", "because"]},
+    "text_es": "«So» es «así que»: «I'm tired, so…». «Because» es «porque».",
+    "why_es": "Con so cuentas lo que pasa por eso: «I'm tired, so I'm listening to quiet music». Con because das la razón al revés: «I'm listening to quiet music because I'm tired». Las dos dicen lo mismo."
+  },
+  "hunt": [
+    {"en": "maybe", "es": "puede ser", "say": "MEI-bi"},
+    {"en": "old songs", "es": "canciones antiguas", "say": "ould songs"},
+    {"en": "a classic", "es": "un clásico", "say": "a KLA-sik", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "so", "options": ["so", "old", "not"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you think of music today?", "es": "¿Qué te parece la música de hoy?", "say": "uat du iu zink ov MIU-sik tu-DEI", "answer": "p1", "keywords": ["think", "today"]},
+    {"id": "q2", "en": "Why are you listening to that?", "es": "¿Por qué estás escuchando eso?", "say": "uai ar iu LI-se-ning tu dat", "answer": "p2", "keywords": ["tired", "so"]},
+    {"id": "q3", "en": "How do you feel with old songs?", "es": "¿Cómo te sientes con las canciones antiguas?", "say": "jau du iu fiil uiz ould songs", "answer": "p3", "keywords": ["feel", "old"]}
+  ],
+  "review": [
+    {"lesson": "music-41", "phrase": "p1"},
+    {"lesson": "music-41", "phrase": "p2"},
+    {"lesson": "music-37", "phrase": "p3"}
+  ],
+  "listen": {
+    "title_es": "Dos personas en una fiesta",
+    "lines": [
+      {"who": "a", "en": "Do you like this song?", "es": "¿Te gusta esta canción?", "say": "du iu laik dis song"},
+      {"who": "b", "en": "Yes, I think it's great.", "es": "Sí, creo que es buenísima.", "say": "ies ai zink its greit"},
+      {"who": "a", "en": "Really? It's too loud for me.", "es": "¿En serio? Para mí está muy fuerte.", "say": "RII-li its tu laud for mi"},
+      {"who": "b", "en": "Maybe. But I love it.", "es": "Puede ser. Pero a mí me encanta.", "say": "MEI-bi bat ai lav it"}
+    ],
+    "gloss": [{"en": "But", "es": "pero", "say": "bat"}],
+    "about_es": ["De una canción", "De la comida", "Del trabajo"]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "format": 2,
+  "id": "music-41",
+  "topic": "music",
+  "lesson": 41,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que siento con la música",
+  "goal_es": "Vas a poder decir cómo te sientes con la música, qué música crees que es la mejor, qué escuchas cuando estás triste y que algo está demasiado fuerte.",
+  "slots": [
+    {"id": "feelmus", "type": "choice", "ask_es": "¿Cómo te sientes cuando escuchas música?", "options": [
+      {"en": "happy", "es": "feliz", "say": "JA-pi"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "relaxed", "es": "[relajado/a]", "say": "ri-LAKST"},
+      {"en": "free", "es": "libre", "say": "fri"},
+      {"en": "young again", "es": "joven otra vez", "say": "iang a-GUEN"},
+      {"en": "better", "es": "mejor", "say": "BE-ter"}
+    ]},
+    {"id": "genre", "type": "choice", "ask_es": "¿Qué música te gusta más?", "options": [
+      {"en": "rock", "es": "el rock", "say": "rak"},
+      {"en": "pop", "es": "el pop", "say": "pap"},
+      {"en": "reggaeton", "es": "el reguetón", "say": "re-guei-TOUN"},
+      {"en": "cumbia", "es": "la cumbia", "say": "KUM-bi-a"},
+      {"en": "Latin music", "es": "la música latina", "say": "LA-tin MIU-sik"},
+      {"en": "romantic music", "es": "la música romántica", "say": "rou-MAN-tik MIU-sik"},
+      {"en": "classical music", "es": "la música clásica", "say": "KLA-si-kal MIU-sik"},
+      {"en": "folk music", "es": "la música folclórica", "say": "fouk MIU-sik"}
+    ]},
+    {"id": "sadmus", "type": "choice", "ask_es": "¿Qué escuchas cuando estás triste?", "options": [
+      {"en": "boleros", "es": "boleros", "say": "bo-LE-ros"},
+      {"en": "love songs", "es": "canciones románticas", "say": "lav songs"},
+      {"en": "happy music", "es": "música alegre", "say": "JA-pi MIU-sik"},
+      {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
+      {"en": "cumbia", "es": "cumbia", "say": "KUM-bi-a"},
+      {"en": "classical music", "es": "música clásica", "say": "KLA-si-kal MIU-sik"},
+      {"en": "old songs", "es": "canciones antiguas", "say": "ould songs"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I feel {feelmus} when I listen to music.", "es": "Me siento {feelmus} cuando escucho música.", "say": "ai fiil {feelmus} uen ai LI-sen tu MIU-sik"},
+    {"id": "p2", "en": "I think {genre} is the best.", "es": "Creo que {genre} es lo mejor.", "say": "ai zink {genre} is de best"},
+    {"id": "p3", "en": "I listen to {sadmus} when I'm sad.", "es": "Cuando estoy triste, escucho {sadmus}.", "say": "ai LI-sen tu {sadmus} uen aim sad"},
+    {"id": "p4", "en": "What do you think of this song?", "es": "¿Qué te parece esta canción?", "say": "uat du iu zink ov dis song",
+     "reply": {"en": "I think it's beautiful.", "es": "Creo que es preciosa.", "say": "ai zink its BIU-ti-ful"}},
+    {"id": "p5", "en": "My ears hurt. It's too loud.", "es": "Me duelen los oídos. Está demasiado fuerte.", "say": "mai irs jert its tu laud"}
+  ],
+  "words": [
+    {"en": "I feel", "es": "me siento", "say": "ai fiil"},
+    {"en": "I think", "es": "creo, pienso", "say": "ai zink", "note_es": "I think + lo que opinas: «I think it's great»."},
+    {"en": "best", "es": "lo mejor, el mejor", "say": "best"},
+    {"en": "sad", "es": "triste", "say": "sad"},
+    {"en": "ears", "es": "oídos, orejas", "say": "irs"},
+    {"en": "hurt", "es": "duelen", "say": "jert", "note_es": "My ears hurt es «me duelen los oídos»."},
+    {"en": "loud", "es": "fuerte (de volumen)", "say": "laud"}
+  ],
+  "tip": {
+    "id": "i-think",
+    "title_es": "«Creo que» es I think",
+    "scene_es": "Alguien te pregunta qué música te parece la mejor.",
+    "phrases": ["p2"],
+    "focus": ["I think"],
+    "show": {"kind": "match", "chunks": [{"es": "Creo que", "en": "I think"}, {"es": "{genre}", "en": "{genre}"}, {"es": "es lo mejor", "en": "is the best."}]},
+    "text_es": "«Creo que» es «I think». En inglés no hace falta el «que».",
+    "why_es": "En español decimos «creo que» y después la opinión. En inglés basta con I think: «I think cumbia is the best». El «que» se puede saltar, y así se dice casi siempre."
+  },
+  "sound": {
+    "id": "th-z",
+    "title_es": "La th de think",
+    "text_es": "En «think» la th se dice con la lengua entre los dientes, como una s suave.",
+    "words": [{"en": "think", "say": "zink", "mark": "th", "mark_say": "z"}],
+    "why_es": "Esta th no es una t: «I think» con t suena a otra palabra. Pon la punta de la lengua entre los dientes y deja salir el aire, sin voz. Escucha y repite: think."
+  },
+  "hunt": [
+    {"en": "I think", "es": "creo", "say": "ai zink"},
+    {"en": "I feel", "es": "me siento", "say": "ai fiil"},
+    {"en": "feel good", "es": "sentirse bien", "say": "fiil gud", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "sad", "options": ["sad", "best", "loud"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How do you feel with music?", "es": "¿Cómo te sientes con la música?", "say": "jau du iu fiil uiz MIU-sik", "answer": "p1", "keywords": ["feel"]},
+    {"id": "q2", "en": "What music do you think is best?", "es": "¿Qué música crees que es la mejor?", "say": "uat MIU-sik du iu zink is best", "answer": "p2", "keywords": ["think", "best"]},
+    {"id": "q3", "en": "What do you play when you're sad?", "es": "¿Qué escuchas cuando estás triste?", "say": "uat du iu plei uen iur sad", "answer": "p3", "keywords": ["sad"]}
+  ],
+  "review": [
+    {"lesson": "music-37", "phrase": "p1"},
+    {"lesson": "music-39", "phrase": "p3"},
+    {"lesson": "music-35", "phrase": "p2"}
+  ]
+}
