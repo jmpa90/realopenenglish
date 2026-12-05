@@ -16,7 +16,7 @@
       {"en": "proud", "es": "[orgulloso/a]", "say": "praud"},
       {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}
     ]},
-    {"id": "feel", "type": "choice", "ask_es": "¿Cómo es tu trabajo?", "options": [
+    {"id": "feel", "type": "choice", "ask_es": "Para ti, ¿cómo es el trabajo con clientes?", "options": [
       {"en": "good", "es": "bueno", "say": "gud"},
       {"en": "fun", "es": "entretenido", "say": "fan"},
       {"en": "hard", "es": "difícil", "say": "jard"},

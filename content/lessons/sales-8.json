@@ -46,7 +46,7 @@
     {"id": "p2", "en": "It was a {daywas} day.", "es": "Fue {daywas}.", "say": "it uas a {daywas} dei"},
     {"id": "p3", "en": "I was {feltw} after work.", "es": "Después del trabajo estaba {feltw}.", "say": "ai uas {feltw} AF-ter uerk"},
     {"id": "p4", "en": "How was your day?", "es": "¿Cómo estuvo tu día?", "say": "jau uas ior dei"},
-    {"id": "p5", "en": "It was {lastwk} last week at work.", "es": "La semana pasada fue {lastwk} en el trabajo.", "say": "it uas {lastwk} last uiik at uerk"}
+    {"id": "p5", "en": "It was {lastwk} at work last week.", "es": "La semana pasada fue {lastwk} en el trabajo.", "say": "it uas {lastwk} at uerk last uiik"}
   ],
   "words": [
     {"en": "I was", "es": "estuve, estaba, fui", "say": "ai uas"},

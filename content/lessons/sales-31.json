@@ -51,7 +51,7 @@
   "hunt": [
     {"en": "waiting", "es": "esperando", "say": "UEI-ting"},
     {"en": "something", "es": "algo", "say": "SAM-zing"},
-    {"en": "just looking", "es": "solo estoy mirando", "say": "yast LU-king", "heard": true}
+    {"en": "on sale", "es": "en oferta", "say": "on seil", "heard": true}
   ],
   "exercises": [
     {"type": "choose_phrase", "phrase": "p1"},

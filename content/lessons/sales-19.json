@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Días, meses y descuentos",
-  "goal_es": "Vas a poder decir qué días atienden, en qué mes hay más movimiento, cuánto descuento tiene algo y preguntar qué día le acomoda a alguien.",
+  "goal_es": "Vas a poder decir qué días atienden, en qué mes hay más movimiento, cuánto descuento tiene algo y preguntar qué día le acomoda a alguien y cuál es su día libre.",
   "slots": [
     {"id": "opendays", "type": "choice", "ask_es": "¿Qué días atienden en tu trabajo?", "options": [
       {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
@@ -30,15 +30,6 @@
       {"en": "forty", "es": "cuarenta", "say": "FOR-ti"},
       {"en": "fifty", "es": "cincuenta", "say": "FIF-ti"},
       {"en": "seventy", "es": "setenta", "say": "SE-ven-ti"}
-    ]},
-    {"id": "dayoff", "type": "choice", "ask_es": "¿Qué día tienes libre esta semana?", "options": [
-      {"en": "Monday", "es": "el lunes", "say": "MAN-dei"},
-      {"en": "Tuesday", "es": "el martes", "say": "TUS-dei"},
-      {"en": "Wednesday", "es": "el miércoles", "say": "UENS-dei"},
-      {"en": "Thursday", "es": "el jueves", "say": "ZERS-dei"},
-      {"en": "Friday", "es": "el viernes", "say": "FRAI-dei"},
-      {"en": "Saturday", "es": "el sábado", "say": "SA-ter-dei"},
-      {"en": "Sunday", "es": "el domingo", "say": "SAN-dei"}
     ]}
   ],
   "phrases": [
@@ -46,11 +37,10 @@
     {"id": "p2", "en": "It's very busy in {month}.", "es": "Hay mucho movimiento en {month}.", "say": "its VE-ri BI-si in {month}"},
     {"id": "p3", "en": "What day is good for you?", "es": "¿Qué día te acomoda?", "say": "uat dei is gud for iu", "reply": {"en": "On Friday.", "es": "El viernes.", "say": "on FRAI-dei"}},
     {"id": "p4", "en": "Today it's {disc} percent off.", "es": "Hoy tiene un {disc} por ciento de descuento.", "say": "tu-DEI its {disc} per-SENT of"},
-    {"id": "p5", "en": "My day off is {dayoff}.", "es": "Mi día libre es {dayoff}.", "say": "mai dei of is {dayoff}"}
+    {"id": "p5", "en": "What's your day off?", "es": "¿Cuál es tu día libre?", "say": "uats ior dei of", "reply": {"en": "It's Sunday.", "es": "El domingo.", "say": "its SAN-dei"}}
   ],
   "words": [
     {"en": "in", "es": "en (antes de un mes)", "say": "in"},
-    {"en": "good", "es": "bueno, buena", "say": "gud"},
     {"en": "for", "es": "para", "say": "for"},
     {"en": "Today", "es": "hoy", "say": "tu-DEI"},
     {"en": "percent off", "es": "por ciento de descuento", "say": "per-SENT of"}

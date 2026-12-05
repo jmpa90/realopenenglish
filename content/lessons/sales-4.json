@@ -12,7 +12,7 @@
       {"en": "I like people", "es": "me gusta la gente", "say": "ai laik PII-pol"},
       {"en": "I like helping", "es": "me gusta ayudar", "say": "ai laik JEL-ping"},
       {"en": "it's fun", "es": "es entretenido", "say": "its fan"},
-      {"en": "I need it", "es": "lo necesito", "say": "ai niid it"},
+      {"en": "I need to", "es": "lo necesito", "say": "ai niid tu"},
       {"en": "I love it", "es": "me encanta", "say": "ai lav it"},
       {"en": "it's near home", "es": "queda cerca de mi casa", "say": "its nir joum"}
     ]},

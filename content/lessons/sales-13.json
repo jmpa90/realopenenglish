@@ -8,7 +8,7 @@
   "title_es": "¿Trabajas aquí?",
   "goal_es": "Vas a poder responder que sí o que no cuando te preguntan por tu trabajo, devolver la pregunta y reaccionar a lo que te cuentan.",
   "slots": [
-    {"id": "role", "type": "choice", "ask_es": "¿Cuál es tu trabajo hoy?", "options": [
+    {"id": "role", "type": "choice", "ask_es": "¿Qué trabajo haces, o hacías?", "options": [
       {"en": "a salesperson", "es": "[vendedor/a]", "say": "a SEILS-per-son"},
       {"en": "a cashier", "es": "[cajero/a]", "say": "a ka-SHIR"},
       {"en": "a sales rep", "es": "[ejecutivo/a] de ventas", "say": "a seils rep"},
@@ -18,13 +18,14 @@
       {"en": "a realtor", "es": "[corredor/a] de propiedades", "say": "a RIIL-ter"},
       {"en": "a market vendor", "es": "feriante", "say": "a MAR-ket VEN-der"}
     ]},
-    {"id": "off", "type": "choice", "ask_es": "¿Cuándo no trabajas?", "options": [
+    {"id": "off", "type": "choice", "ask_es": "¿Cuándo no trabajas? ¿O no trabajas ahora?", "options": [
       {"en": "on Sundays", "es": "los domingos", "say": "on SAN-deis"},
       {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
       {"en": "on Mondays", "es": "los lunes", "say": "on MAN-deis"},
       {"en": "at night", "es": "de noche", "say": "at nait"},
       {"en": "on holidays", "es": "los feriados", "say": "on JA-li-deis"},
-      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "now", "es": "ahora", "say": "nau"}
     ]}
   ],
   "phrases": [

@@ -39,7 +39,7 @@
       {"en": "work late", "es": "trabajo hasta tarde", "say": "uerk leit"},
       {"en": "close early", "es": "cierro temprano", "say": "klous ER-li"},
       {"en": "buy stock", "es": "compro mercadería", "say": "bai stak"},
-      {"en": "count everything", "es": "hago inventario", "say": "kaunt EV-ri-zing"},
+      {"en": "count the stock", "es": "hago inventario", "say": "kaunt de stak"},
       {"en": "rest all day", "es": "descanso todo el día", "say": "rest ol dei"}
     ]}
   ],
