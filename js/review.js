@@ -10,7 +10,8 @@
      - "Recuerda", at the start of a class, takes due phrases from any topic (the lesson's own list is the fallback);
      - a phrase missed twice in a row comes back in Tu minuto with its Spanish in sight;
      - after two weeks away the first class is "De vuelta": phrases they knew best, nothing new, no word about
-       the days missed; then the class they were at.
+       the days missed; then the class they were at. In weeks 1 to 3 it is lighter (VUELTA_LIGHT), because the
+       learners who leave early need it most (the coordinator's decision of 5 Dec 2026).
    A phrase is user.ph[key] = [day learned, gap, day due, recalled after 7+ days]; a fifth number, the misses in a
    row, is there only while it is not zero. user.rd = [day, phrases recalled that day]. */
 (function (root, factory) {
@@ -23,6 +24,8 @@
   const AWAY_DAYS = 14;     // days without a class after which the learner is welcomed back with a review
   const RECUERDA = 3;       // due phrases at the start of a class, at most
   const FROM_UNIT = 4;      // weeks 1 to 3 keep the review they were built with
+  // "De vuelta" in weeks 1 to 3: phrases said from memory, heard without the Spanish, questions answered.
+  const VUELTA_LIGHT = { recall: 4, listen: 3, questions: 2 };
 
   /* One answer to "¿te acordaste?": the gap moves as before, the misses in a row are kept, the day's count grows. */
   function recall(user, key, hit, today) {
@@ -73,13 +76,13 @@
   // The last day with a class: a new one (its date) or one played again (the log), so "De vuelta" ends it too.
   const lastClassDay = user => user.classes.concat((user.log || []).filter(e => e.w === 'lesson').map(e => ({ date: e.d })))
     .reduce((d, c) => (c.date && c.date > d ? c.date : d), '');
-  /* Null, or the class that welcomes the learner back: {id, u, days}. u: the week they are in (planNext), from
-     week 4 (weeks 1 to 3 are as they were). Asked for once a learner has phrases to review; a class taken today ends it. */
+  /* Null, or the class that welcomes the learner back: {id, u, days, light}. u: the week they are in (planNext);
+     light: weeks 1 to 3, the shorter one. Asked for once a learner has phrases to review; a class taken today ends it. */
   function comeback(user, today, u) {
     const last = lastClassDay(user);
-    if (!last || (u || 0) < FROM_UNIT || (u || 0) > L.LAST_UNIT || Object.keys(user.ph).length < 3) return null;
+    if (!last || (u || 0) < 1 || (u || 0) > L.LAST_UNIT || Object.keys(user.ph).length < 3) return null;
     const days = L.daysBetween(last, today);
-    return days >= AWAY_DAYS ? { id: 'vuelta-u' + u, u, days } : null;
+    return days >= AWAY_DAYS ? { id: 'vuelta-u' + u, u, days, light: u < FROM_UNIT } : null;
   }
   /* What "De vuelta" reviews: the phrases they knew best (the longest gap, then the newest), so the first minutes
      back are ones they can do. The page keeps the first six it can show. */
@@ -109,6 +112,6 @@
     return user;
   }
 
-  return { DAY_CAP, SLEEP_GAP, AWAY_DAYS, RECUERDA, FROM_UNIT, recall, recalledToday, budget, missedTwice, asleep, due,
+  return { DAY_CAP, SLEEP_GAP, AWAY_DAYS, RECUERDA, FROM_UNIT, VUELTA_LIGHT, recall, recalledToday, budget, missedTwice, asleep, due,
     recuerdaKeys, repasoKeys, minutoRefs, lastClassDay, comeback, vueltaKeys, fit };
 });

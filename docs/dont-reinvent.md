@@ -106,7 +106,8 @@ takes six classes a week and is never graded:
 
 So the scheduler stays the doubling rule, and the policy is in `js/review.js` (`tests/review.test.js`): six a day,
 phrases that sleep from a 32-day gap until week 12, due phrases from any topic in "Recuerda", "missed twice" heard
-with its Spanish in sight in Tu minuto, and "De vuelta" after two weeks away. Weeks 1 to 3 are as they were.
+with its Spanish in sight in Tu minuto, and "De vuelta" after two weeks away (lighter in weeks 1 to 3). Otherwise
+weeks 1 to 3 are as they were.
 Kept per phrase: the day learned, the gap, the day due (with the doubling rule the day of the last answer is the
 day due minus the gap) and the misses in a row, only while there are any. Not kept: hit and miss totals, which a
 later move to FSRS would want to replay; the "todavía no" taps per day would be the cheaper signal to add first.

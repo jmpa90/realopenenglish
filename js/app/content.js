@@ -48,6 +48,8 @@ const exists = id => !!L.builtOf(id) || L.hasLesson(C.index, L.lessonParts(id).t
 const R = window.YER;   // js/review.js: the review of the learner's own phrases over twelve weeks
 const BUILT_TEXT = {
   vuelta: ['De vuelta', 'Qué bueno verte. Empezamos con frases que ya son tuyas: seis de memoria, cuatro escuchadas y tres preguntas. Nada nuevo; después sigues donde quedaste.'],
+  // weeks 1 to 3 (R.VUELTA_LIGHT)
+  vueltaLight: ['De vuelta', 'Qué bueno verte. Empezamos con frases que ya son tuyas: cuatro de memoria, tres escuchadas y dos preguntas. Nada nuevo; después sigues donde quedaste.'],
   repaso: ['Tu repaso', 'Seis frases tuyas de memoria, cuatro escuchadas sin el español, tres preguntas para responder y una para hacer tú. Nada nuevo.'],
   minuto: ['Tu minuto', 'Tu semana en un minuto: doce frases tuyas de memoria, escucharlas sin el español, cinco preguntas y todas seguidas, como si te presentaras.']
 };
@@ -57,19 +59,20 @@ async function builtLesson(id, fresh) {
   const b = L.builtOf(id), c = !fresh && b.b !== 'vuelta' && user.classes.find(x => x.lesson === id);
   await preload(user.classes.map(x => x.lesson).filter(x => !L.builtOf(x)));
   // "De vuelta" (after two weeks away) is played as a review: the phrases they knew best, and nothing new.
+  const light = b.b === 'vuelta' && b.u < R.FROM_UNIT, text = BUILT_TEXT[light ? 'vueltaLight' : b.b];   // weeks 1 to 3: a lighter one
   const out = { format: 2, id, topic: '', lesson: 0, kind: 'checkpoint', level: 'a0', built: b.b === 'vuelta' ? 'repaso' : b.b, back: b.b === 'vuelta', unit: b.u,
-    title_es: BUILT_TEXT[b.b][0], goal_es: BUILT_TEXT[b.b][1], review: [], dialogue: [], ask: null };
+    light, title_es: text[0], goal_es: text[1], review: [], dialogue: [], ask: null };
   if (c && Array.isArray(c.refs)) return Object.assign(out, { review: c.refs, dialogue: c.qs || [], ask: c.ask || null });
   const later = b.u >= R.FROM_UNIT;   // weeks 1 to 3 keep the review they were built with
   if (b.b !== 'minuto') {
     const seen = new Set();
     for (const key of b.b === 'vuelta' ? R.vueltaKeys(user) : later ? R.repasoKeys(user, today(), b.u) : L.repasoKeys(user, today())) {
       const f = phraseByKey(key);
-      if (f && !seen.has(f.key) && out.review.length < 6) { seen.add(f.key); out.review.push(refOf(f, 'phrases')); }
+      if (f && !seen.has(f.key) && out.review.length < (light ? R.VUELTA_LIGHT.recall : 6)) { seen.add(f.key); out.review.push(refOf(f, 'phrases')); }
     }
     let qu = b.u;
     while (b.b === 'vuelta' && qu > 1 && !L.unitClasses(user, qu).length) qu--;   // back at the start of a week: the questions of the one before
-    out.dialogue = uniqueRefs(L.unitQuestions(user, qu), 'dialogue').slice(0, 3).map(f => refOf(f, 'dialogue'));
+    out.dialogue = uniqueRefs(L.unitQuestions(user, qu), 'dialogue').slice(0, light ? R.VUELTA_LIGHT.questions : 3).map(f => refOf(f, 'dialogue'));
     // One question of the week the learner asks, the newest that has a reply.
     for (const k of b.b === 'vuelta' ? [] : L.unitClasses(user, b.u).reverse()) {
       const l = C.lessons[k.lesson], p = l && l.phrases.slice(0, k.n || 5).filter(x => x.reply && /\?$/.test(x.en)).pop();
