@@ -16,11 +16,12 @@
     {"id": "from", "type": "choice", "ask_es": "¿De qué país eres?", "other": true, "name_of": "place", "options": [
       {"en": "Chile", "es": "Chile", "say": "CHI-li"},
       {"en": "Venezuela", "es": "Venezuela", "say": "ve-ne-SUEI-la"},
+      {"en": "Perú", "es": "Perú", "say": "pe-RU"},
       {"en": "Colombia", "es": "Colombia", "say": "ko-LAM-bi-a"},
+      {"en": "Haití", "es": "Haití", "say": "JEI-ti"},
       {"en": "Bolivia", "es": "Bolivia", "say": "bo-LI-vi-a"},
       {"en": "Argentina", "es": "Argentina", "say": "ar-yen-TII-na"},
-      {"en": "Ecuador", "es": "Ecuador", "say": "E-kua-dor"},
-      {"en": "Cuba", "es": "Cuba", "say": "KIU-ba"}
+      {"en": "Ecuador", "es": "Ecuador", "say": "E-kua-dor"}
     ]}
   ],
   "phrases": [
@@ -35,7 +36,6 @@
     {"en": "Slowly, please", "es": "más lento, por favor", "say": "SLOU-li pliis"},
     {"en": "I speak", "es": "hablo", "say": "ai spiik"},
     {"en": "What's", "es": "qué es, cuál es", "say": "uats", "note_es": "Es la forma corta de What is."},
-    {"en": "name", "es": "nombre", "say": "neim"},
     {"en": "Where", "es": "dónde", "say": "uer"},
     {"en": "from", "es": "de (de dónde viene)", "say": "from"}
   ],

@@ -46,7 +46,6 @@
     {"en": "open", "es": "abrir; abierto", "say": "OU-pen"},
     {"en": "close", "es": "cerrar", "say": "klous"},
     {"en": "How much", "es": "cuánto (precio)", "say": "jau mach"},
-    {"en": "is", "es": "es, está", "say": "is"},
     {"en": "this one", "es": "este, esta", "say": "dis uan"}
   ],
   "tip": {

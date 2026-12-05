@@ -14,9 +14,10 @@
       {"en": "learn English", "es": "aprender inglés", "say": "lern IN-glish"},
       {"en": "help tourists", "es": "atender turistas", "say": "jelp TU-rists"},
       {"en": "be a manager", "es": "ser [jefe/a]", "say": "bi a MA-ni-yer"},
-      {"en": "open a store", "es": "abrir una tienda", "say": "OU-pen a stor"}
+      {"en": "open a store", "es": "abrir una tienda", "say": "OU-pen a stor"},
+      {"en": "find a job", "es": "encontrar trabajo", "say": "faind a yab"}
     ]},
-    {"id": "offer", "type": "choice", "ask_es": "¿Qué le ofreces más seguido a un cliente?", "options": [
+    {"id": "offer", "type": "choice", "ask_es": "¿Qué le ofrecerías a un cliente?", "options": [
       {"en": "anything else", "es": "algo más", "say": "E-ni-zing els"},
       {"en": "help", "es": "ayuda", "say": "jelp"},
       {"en": "a bag", "es": "una bolsa", "say": "a bag"},
@@ -35,6 +36,7 @@
   "words": [
     {"en": "Hi", "es": "hola", "say": "jai", "note_es": "Es el saludo corto de todos los días. Hello es un poco más formal."},
     {"en": "I can", "es": "puedo", "say": "ai kan"},
+    {"en": "help", "es": "ayudar, atender", "say": "jelp", "note_es": "Con clientes, help es lo mismo que atender."},
     {"en": "you", "es": "tú, te, a ti", "say": "iu"},
     {"en": "I want to", "es": "quiero (hacer algo)", "say": "ai uant tu"},
     {"en": "Can I", "es": "¿puedo…?", "say": "kan ai"},

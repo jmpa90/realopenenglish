@@ -18,7 +18,7 @@
       {"en": "three", "es": "las tres", "say": "zrii"}
     ]},
     {"id": "ncust", "type": "choice", "ask_es": "¿A cuántos clientes atiendes en un día normal?", "options": [
-      {"en": "a few customers", "es": "pocos clientes", "say": "a fiu KAS-to-mers"},
+      {"en": "a few customers", "es": "unos pocos clientes", "say": "a fiu KAS-to-mers"},
       {"en": "about ten customers", "es": "unos diez clientes", "say": "a-BAUT ten KAS-to-mers"},
       {"en": "about twenty customers", "es": "unos veinte clientes", "say": "a-BAUT TUEN-ti KAS-to-mers"},
       {"en": "about fifty customers", "es": "unos cincuenta clientes", "say": "a-BAUT FIF-ti KAS-to-mers"},

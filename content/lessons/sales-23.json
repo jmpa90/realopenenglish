@@ -29,7 +29,7 @@
     {"id": "talkab", "type": "choice", "ask_es": "¿De qué conversan?", "options": [
       {"en": "soccer", "es": "de fútbol", "say": "SA-ker"},
       {"en": "the weather", "es": "del tiempo", "say": "de UE-der"},
-      {"en": "the family", "es": "de la familia", "say": "de FA-mi-li"},
+      {"en": "family", "es": "de la familia", "say": "FA-mi-li"},
       {"en": "prices", "es": "de los precios", "say": "PRAI-sis"},
       {"en": "work", "es": "del trabajo", "say": "uerk"},
       {"en": "the news", "es": "de las noticias", "say": "de nus"},

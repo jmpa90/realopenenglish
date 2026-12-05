@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Mi historia con clientes",
-  "goal_es": "Vas a poder contar dónde fue tu primer trabajo, qué recuerdas, dónde trabajas hoy y qué esperas lograr algún día.",
+  "goal_es": "Vas a poder contar dónde fue tu primer trabajo, qué recuerdas, cómo estás hoy con el trabajo y qué esperas lograr algún día.",
   "slots": [
     {"id": "firstjob", "type": "choice", "ask_es": "¿Dónde fue tu primer trabajo?", "options": [
       {"en": "at a store", "es": "en una tienda", "say": "at a stor"},
@@ -24,15 +24,15 @@
       {"en": "paycheck", "es": "sueldo", "say": "PEI-chek"},
       {"en": "mistake", "es": "error", "say": "mis-TEIK"}
     ]},
-    {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
-      {"en": "at a store", "es": "en una tienda", "say": "at a stor"},
-      {"en": "at a supermarket", "es": "en un supermercado", "say": "at a SU-per-mar-ket"},
-      {"en": "at the mall", "es": "en el mall", "say": "at de mol"},
-      {"en": "at a pharmacy", "es": "en una farmacia", "say": "at a FAR-ma-si"},
-      {"en": "in customer service", "es": "en atención al cliente", "say": "in KAS-to-mer SER-vis"},
-      {"en": "at a dealership", "es": "en una automotora", "say": "at a DII-ler-ship"},
-      {"en": "at an office", "es": "en una oficina", "say": "at an O-fis"},
-      {"en": "from home", "es": "desde mi casa", "say": "from joum"}
+    {"id": "status", "type": "choice", "ask_es": "¿Cuál te describe mejor hoy?", "options": [
+      {"en": "in sales", "es": "trabajo en ventas", "say": "in seils"},
+      {"en": "in retail", "es": "trabajo en el comercio", "say": "in RII-teil"},
+      {"en": "in customer service", "es": "trabajo en atención al cliente", "say": "in KAS-to-mer SER-vis"},
+      {"en": "my own boss", "es": "soy independiente", "say": "mai oun bos"},
+      {"en": "an employee", "es": "trabajo para una empresa", "say": "an em-PLOI-i"},
+      {"en": "retired", "es": "soy [jubilado/a]", "say": "ri-TAI-erd"},
+      {"en": "looking for work", "es": "estoy buscando trabajo", "say": "LU-king for uerk"},
+      {"en": "a student", "es": "soy estudiante", "say": "a STU-dent"}
     ]},
     {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
       {"en": "sell more", "es": "vender más", "say": "sel mor"},
@@ -40,13 +40,14 @@
       {"en": "learn English", "es": "aprender inglés", "say": "lern IN-glish"},
       {"en": "help tourists", "es": "atender turistas", "say": "jelp TU-rists"},
       {"en": "be a manager", "es": "ser [jefe/a]", "say": "bi a MA-ni-yer"},
-      {"en": "open a store", "es": "abrir una tienda", "say": "OU-pen a stor"}
+      {"en": "open a store", "es": "abrir una tienda", "say": "OU-pen a stor"},
+      {"en": "find a job", "es": "encontrar trabajo", "say": "faind a yab"}
     ]}
   ],
   "phrases": [
     {"id": "p1", "en": "My first job was {firstjob}.", "es": "Mi primer trabajo fue {firstjob}.", "say": "mai ferst yab uas {firstjob}"},
     {"id": "p2", "en": "I remember my first {firstwhat}.", "es": "Me acuerdo de mi primer {firstwhat}.", "say": "ai ri-MEM-ber mai ferst {firstwhat}"},
-    {"id": "p3", "en": "Today, I work {where}.", "es": "Hoy trabajo {where}.", "say": "tu-DEI ai uerk {where}"},
+    {"id": "p3", "en": "Today, I'm {status}.", "es": "Hoy {status}.", "say": "tu-DEI aim {status}"},
     {"id": "p4", "en": "How many years did you work there?", "es": "¿Cuántos años trabajaste ahí?", "say": "jau ME-ni yirs did iu uerk der", "reply": {"en": "Five years.", "es": "Cinco años.", "say": "faiv yirs"}},
     {"id": "p5", "en": "One day, I hope to {goal}.", "es": "Algún día espero {goal}.", "say": "uan dei ai joup tu {goal}"}
   ],
@@ -74,14 +75,14 @@
   "exercises": [
     {"type": "choose_meaning", "phrase": "p1"},
     {"type": "order_words", "phrase": "p2"},
-    {"type": "fill_gap", "phrase": "p3", "gap": "work", "options": ["work", "was", "hope"]},
+    {"type": "fill_gap", "phrase": "p3", "gap": "Today", "options": ["Today", "My", "There"]},
     {"type": "choose_phrase", "phrase": "p4"},
     {"type": "order_words", "phrase": "p5"}
   ],
   "dialogue": [
     {"id": "q1", "en": "Where was your first job?", "es": "¿Dónde fue tu primer trabajo?", "say": "uer uas ior ferst yab", "answer": "p1", "keywords": ["first"]},
     {"id": "q2", "en": "What do you remember?", "es": "¿De qué te acuerdas?", "say": "uat du iu ri-MEM-ber", "answer": "p2", "keywords": ["remember"]},
-    {"id": "q3", "en": "Where do you work today?", "es": "¿Dónde trabajas hoy?", "say": "uer du iu uerk tu-DEI", "answer": "p3", "keywords": ["today"]}
+    {"id": "q3", "en": "What about today?", "es": "¿Y hoy?", "say": "uat a-BAUT tu-DEI", "answer": "p3", "keywords": ["today"]}
   ],
   "review": [
     {"lesson": "sales-49", "phrase": "p1"},

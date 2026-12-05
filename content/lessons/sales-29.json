@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Ahora mismo",
-  "goal_es": "Vas a poder decir qué estás haciendo ahora, qué estás buscando para un cliente y pedir que te llamen más tarde.",
+  "goal_es": "Vas a poder decir qué estás haciendo ahora, dónde estás, qué estás buscando para un cliente y pedir que te llamen más tarde.",
   "slots": [
     {"id": "nowdoing", "type": "choice", "ask_es": "¿Qué estás haciendo ahora mismo?", "options": [
       {"en": "working", "es": "trabajando", "say": "UER-king"},
@@ -25,13 +25,20 @@
       {"en": "a bag", "es": "una bolsa", "say": "a bag"},
       {"en": "change", "es": "sencillo", "say": "cheinch"},
       {"en": "my phone", "es": "mi celular", "say": "mai foun"}
+    ]},
+    {"id": "wherenow", "type": "choice", "ask_es": "¿Dónde estás ahora?", "options": [
+      {"en": "at home", "es": "en la casa", "say": "at joum"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "on the bus", "es": "en la micro", "say": "on de bas"},
+      {"en": "on the metro", "es": "en el metro", "say": "on de ME-trou"},
+      {"en": "at the store", "es": "en la tienda", "say": "at de stor"}
     ]}
   ],
   "phrases": [
     {"id": "p1", "en": "What are you doing?", "es": "¿Qué estás haciendo?", "say": "uat ar iu DU-ing", "reply": {"en": "I'm at work.", "es": "Estoy en el trabajo.", "say": "aim at uerk"}},
     {"id": "p2", "en": "Right now, I'm {nowdoing}.", "es": "Ahora mismo estoy {nowdoing}.", "say": "rait nau aim {nowdoing}"},
     {"id": "p3", "en": "I'm looking for {lookfor}.", "es": "Estoy buscando {lookfor}.", "say": "aim LU-king for {lookfor}"},
-    {"id": "p4", "en": "I'm at work now.", "es": "Ahora estoy en el trabajo.", "say": "aim at uerk nau"},
+    {"id": "p4", "en": "I'm {wherenow} now.", "es": "Ahora estoy {wherenow}.", "say": "aim {wherenow} nau"},
     {"id": "p5", "en": "Sorry, I'm busy. Can I call you later?", "es": "Perdón, estoy [ocupado/a]. ¿Te llamo más rato?", "say": "SA-ri aim BI-si kan ai kol iu LEI-ter", "reply": {"en": "OK, bye.", "es": "Ya, chao.", "say": "ou-KEI bai"}}
   ],
   "words": [
@@ -54,7 +61,7 @@
   "hunt": [
     {"en": "now", "es": "ahora", "say": "nau"},
     {"en": "later", "es": "más rato", "say": "LEI-ter"},
-    {"en": "be right back", "es": "vuelvo altiro", "say": "bi rait bak", "heard": true}
+    {"en": "be right back", "es": "ya vuelvo", "say": "bi rait bak", "heard": true}
   ],
   "exercises": [
     {"type": "choose_phrase", "phrase": "p1"},
@@ -66,7 +73,7 @@
   "dialogue": [
     {"id": "q1", "en": "What are you doing right now?", "es": "¿Qué estás haciendo ahora mismo?", "say": "uat ar iu DU-ing rait nau", "answer": "p2", "keywords": ["now"]},
     {"id": "q2", "en": "What are you looking for?", "es": "¿Qué estás buscando?", "say": "uat ar iu LU-king for", "answer": "p3", "keywords": ["looking"]},
-    {"id": "q3", "en": "Where are you?", "es": "¿Dónde estás?", "say": "uer ar iu", "answer": "p4", "keywords": ["work"]}
+    {"id": "q3", "en": "Where are you?", "es": "¿Dónde estás?", "say": "uer ar iu", "answer": "p4", "keywords": ["now"]}
   ],
   "review": [
     {"lesson": "sales-25", "phrase": "p2"},
