@@ -1,0 +1,88 @@
+{
+  "format": 2,
+  "id": "music-9",
+  "topic": "music",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hice con la música",
+  "goal_es": "Vas a poder contar a quién escuchaste, dónde cantaste, qué viste, si te gustó y adónde fuiste el fin de semana pasado.",
+  "slots": [
+    {"id": "artist", "name_of": "person", "type": "name", "optional": true, "ask_es": "¿Quién es tu artista o banda favorita?", "placeholder_es": "Escribe el nombre"},
+    {"id": "sangwhere", "type": "choice", "ask_es": "¿Dónde cantaste esta semana, aunque sea un poco?", "options": [
+      {"en": "in the car", "es": "en el auto", "say": "in de kar"},
+      {"en": "in the shower", "es": "en la ducha", "say": "in de SHAU-er"},
+      {"en": "at home", "es": "en la casa", "say": "at joum"},
+      {"en": "at church", "es": "en misa", "say": "at cherch"},
+      {"en": "at a party", "es": "en una fiesta", "say": "at a PAR-ti"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "very quietly", "es": "muy despacito", "say": "VE-ri KUAI-et-li"}
+    ]},
+    {"id": "watched", "type": "choice", "ask_es": "¿Qué viste esta semana?", "options": [
+      {"en": "a concert", "es": "un concierto", "say": "a KAN-sert"},
+      {"en": "music videos", "es": "videos musicales", "say": "MIU-sik VI-di-ous"},
+      {"en": "a music show", "es": "un programa de música", "say": "a MIU-sik shou"},
+      {"en": "a dance show", "es": "un programa de baile", "say": "a dans shou"},
+      {"en": "a movie", "es": "una película", "say": "a MU-vi"},
+      {"en": "the news", "es": "las noticias", "say": "de nus"}
+    ]},
+    {"id": "wentmus", "type": "choice", "ask_es": "¿Qué hiciste el fin de semana pasado?", "options": [
+      {"en": "to a concert", "es": "fui a un concierto", "say": "tu a KAN-sert"},
+      {"en": "to a party", "es": "fui a una fiesta", "say": "tu a PAR-ti"},
+      {"en": "to a wedding", "es": "fui a un matrimonio", "say": "tu a UE-ding"},
+      {"en": "to church", "es": "fui a misa", "say": "tu cherch"},
+      {"en": "dancing", "es": "fui a bailar", "say": "DAN-sing"},
+      {"en": "out with friends", "es": "salí con amigos", "say": "aut uiz frends"},
+      {"en": "to the market", "es": "fui a la feria", "say": "tu de MAR-ket"},
+      {"en": "for a walk", "es": "salí a caminar", "say": "for a uok"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I listened to {artist} a lot.", "es": "Escuché mucho a {artist}.", "say": "ai LI-send tu {artist} a lat", "skip": {"en": "I listened to music a lot.", "es": "Escuché mucha música.", "say": "ai LI-send tu MIU-sik a lat"}},
+    {"id": "p2", "en": "I sang {sangwhere}.", "es": "Canté {sangwhere}.", "say": "ai sang {sangwhere}"},
+    {"id": "p3", "en": "I watched {watched}.", "es": "Vi {watched}.", "say": "ai uacht {watched}"},
+    {"id": "p4", "en": "I liked it a lot.", "es": "Me gustó mucho.", "say": "ai laikt it a lat"},
+    {"id": "p5", "en": "I went {wentmus} last weekend.", "es": "El fin de semana pasado {wentmus}.", "say": "ai uent {wentmus} last UIIK-end"}
+  ],
+  "words": [
+    {"en": "listened", "es": "escuché", "say": "LI-send", "note_es": "Es el pasado de listen. Lleva to igual: I listened to."},
+    {"en": "sang", "es": "canté", "say": "sang", "note_es": "Es el pasado de sing."},
+    {"en": "watched", "es": "vi (en la tele o en el celular)", "say": "uacht", "note_es": "Es el pasado de watch."},
+    {"en": "liked", "es": "me gustó", "say": "laikt", "note_es": "I liked it es «me gustó»."},
+    {"en": "went", "es": "fui", "say": "uent", "note_es": "Es el pasado de go."},
+    {"en": "last weekend", "es": "el fin de semana pasado", "say": "last UIIK-end"}
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Sing cambia a sang",
+    "scene_es": "Cuentas que cantaste esta semana.",
+    "phrases": ["p2"],
+    "focus": ["sang"],
+    "show": {"kind": "missing", "options": ["sang", "sing"]},
+    "text_es": "En pasado, «sing» cambia entera a «sang». Se aprende como una palabra nueva.",
+    "why_es": "Muchas acciones forman el pasado con -ed: listen, listened; watch, watched. Otras cambian entera: sing es sang, go es went. No hay regla: se aprenden de a una, como palabras nuevas. «I sang» es «canté»."
+  },
+  "hunt": [
+    {"en": "sang", "es": "canté, cantó", "say": "sang"},
+    {"en": "last weekend", "es": "el fin de semana pasado", "say": "last UIIK-end"},
+    {"en": "sing along", "es": "canten conmigo", "say": "sing a-LONG", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "sang", "options": ["sang", "liked", "went"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "watched", "options": ["watched", "sang", "went"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Who did you listen to this week?", "es": "¿A quién escuchaste esta semana?", "say": "ju did iu LI-sen tu dis uiik", "answer": "p1", "keywords": ["listened"]},
+    {"id": "q2", "en": "Did you sing this week?", "es": "¿Cantaste esta semana?", "say": "did iu sing dis uiik", "answer": "p2", "keywords": ["sang"]},
+    {"id": "q3", "en": "What did you watch?", "es": "¿Qué viste?", "say": "uat did iu uach", "answer": "p3", "keywords": ["watched"]}
+  ],
+  "review": [
+    {"lesson": "music-8", "phrase": "p1"},
+    {"lesson": "music-8", "phrase": "p3"},
+    {"lesson": "music-7", "phrase": "p1"}
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "format": 2,
+  "id": "music-10",
+  "topic": "music",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La música de mi infancia",
+  "goal_es": "Vas a poder contar qué escuchabas en tu infancia, qué no te gustaba, de quién aprendiste canciones y preguntarle a otra persona por su música de infancia.",
+  "slots": [
+    {"id": "kidlist", "type": "choice", "ask_es": "¿Qué escuchabas en tu infancia?", "options": [
+      {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
+      {"en": "my dad's records", "es": "los discos de mi papá", "say": "mai dads RE-kords"},
+      {"en": "my mom's records", "es": "los discos de mi mamá", "say": "mai mams RE-kords"},
+      {"en": "cassettes", "es": "casetes", "say": "ka-SETS"},
+      {"en": "folk music", "es": "música folclórica", "say": "fouk MIU-sik"},
+      {"en": "boleros", "es": "boleros", "say": "bo-LE-ros"},
+      {"en": "rock", "es": "rock", "say": "rak"},
+      {"en": "pop", "es": "pop", "say": "pap"}
+    ]},
+    {"id": "didntlike", "type": "choice", "ask_es": "¿Qué música no te gustaba en tu infancia?", "options": [
+      {"en": "classical music", "es": "la música clásica", "say": "KLA-si-kal MIU-sik"},
+      {"en": "rock", "es": "el rock", "say": "rak"},
+      {"en": "boleros", "es": "los boleros", "say": "bo-LE-ros"},
+      {"en": "folk music", "es": "la música folclórica", "say": "fouk MIU-sik"},
+      {"en": "loud music", "es": "la música fuerte", "say": "laud MIU-sik"},
+      {"en": "my dad's music", "es": "la música de mi papá", "say": "mai dads MIU-sik"},
+      {"en": "my mom's music", "es": "la música de mi mamá", "say": "mai mams MIU-sik"}
+    ]},
+    {"id": "learnfrom", "type": "choice", "ask_es": "¿De dónde o de quién aprendiste muchas canciones?", "options": [
+      {"en": "the radio", "es": "de la radio", "say": "de REI-di-ou"},
+      {"en": "TV", "es": "de la tele", "say": "ti-VII"},
+      {"en": "my mom", "es": "de mi mamá", "say": "mai mam"},
+      {"en": "my dad", "es": "de mi papá", "say": "mai dad"},
+      {"en": "my grandma", "es": "de mi abuela", "say": "mai GRAN-ma"},
+      {"en": "my friends", "es": "de mis amigos", "say": "mai frends"},
+      {"en": "school", "es": "del colegio", "say": "skul"},
+      {"en": "church", "es": "de la iglesia", "say": "cherch"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I listened to {kidlist} as a kid.", "es": "En mi infancia escuchaba {kidlist}.", "say": "ai LI-send tu {kidlist} as a kid"},
+    {"id": "p2", "en": "I didn't like {didntlike} as a kid.", "es": "En mi infancia no me gustaba {didntlike}.", "say": "ai DI-dent laik {didntlike} as a kid"},
+    {"id": "p3", "en": "I learned a lot of songs from {learnfrom}.", "es": "Aprendí muchas canciones {learnfrom}.", "say": "ai lernd a lat ov songs from {learnfrom}"},
+    {"id": "p4", "en": "What did you listen to as a kid?", "es": "¿Qué escuchabas en tu infancia?", "say": "uat did iu LI-sen tu as a kid"},
+    {"id": "p5", "en": "Did you like to dance?", "es": "¿Te gustaba bailar?", "say": "did iu laik tu dans"}
+  ],
+  "words": [
+    {"en": "as a kid", "es": "de niño, de niña, en mi infancia", "say": "as a kid"},
+    {"en": "I didn't", "es": "yo no… (en pasado)", "say": "ai DI-dent", "note_es": "Es la forma corta de I did not. Va antes de la acción: I didn't like."},
+    {"en": "I learned", "es": "aprendí", "say": "ai lernd"},
+    {"en": "songs", "es": "canciones", "say": "songs"},
+    {"en": "from", "es": "de (de dónde viene)", "say": "from"},
+    {"en": "Did you", "es": "así empieza una pregunta en pasado", "say": "did iu"},
+    {"en": "dance", "es": "bailar", "say": "dans"}
+  ],
+  "tip": {
+    "id": "didnt",
+    "title_es": "Para el pasado: didn't",
+    "scene_es": "Cuentas qué música no te gustaba en tu infancia.",
+    "phrases": ["p2"],
+    "focus": ["didn't"],
+    "show": {"kind": "missing", "options": ["didn't", "don't"]},
+    "text_es": "Hoy es «I don't like». Para lo que ya pasó, «don't» cambia a «didn't».",
+    "why_es": "Don't es para hoy: «I don't like rock». Para el pasado se usa didn't, la forma corta de did not: «I didn't like rock as a kid». La acción queda igual, like, sin -ed."
+  },
+  "hunt": [
+    {"en": "as a kid", "es": "de niño, de niña", "say": "as a kid"},
+    {"en": "songs", "es": "canciones", "say": "songs"},
+    {"en": "old records", "es": "discos antiguos", "say": "ould RE-kords", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "didn't", "options": ["didn't", "from", "songs"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "from", "options": ["from", "kid", "did"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did you listen to?", "es": "¿Qué escuchabas de [niño/a]?", "say": "uat did iu LI-sen tu", "answer": "p1", "keywords": ["listened", "kid"]},
+    {"id": "q2", "en": "Did you like all music?", "es": "¿Te gustaba toda la música?", "say": "did iu laik ol MIU-sik", "answer": "p2", "keywords": ["didn't", "like"]},
+    {"id": "q3", "en": "Where did you learn your songs?", "es": "¿Dónde aprendiste tus canciones?", "say": "uer did iu lern ior songs", "answer": "p3", "keywords": ["learned", "songs"]}
+  ],
+  "review": [
+    {"lesson": "music-9", "phrase": "p1"},
+    {"lesson": "music-9", "phrase": "p2"},
+    {"lesson": "music-8", "phrase": "p2"}
+  ]
+}
