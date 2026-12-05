@@ -2,7 +2,8 @@
 
     python3 tests/local_server.py [port]        then open http://localhost:8765
 
-Serves index.html, js/, content/, assets/ and preview/ as the site bucket does (a missing file answers the Spanish 404 page, like S3 behind
+Serves index.html, js/, content/, assets/ and preview/ as the site bucket does, and the public pages (/temas/, /blog/,
+sitemap.xml, robots.txt) that tools/site/build.js writes into site/ when this server starts (a missing file answers the Spanish 404 page, like S3 behind
 CloudFront), builds content/index.json on the fly as the deploy job does, and runs backend/app.py in memory
 with a fake Google that signs everybody in as the same person. --no-google leaves sign-in off, as in production.
 --mail turns email on (docs/email.md) with a mailer that only prints each email's subject and links: nothing is sent.
@@ -41,7 +42,7 @@ class PrintMailer(FakeMailer):
 mailer = PrintMailer()
 mstore = FakeMetrics()   # the beacon's counters in memory; the fake Google person is the owner of /api/admin/metrics
 WHO = {'sub': 'g-1', 'given_name': 'Cata', 'email': 'c@example.com', 'email_verified': True}
-TYPES = {'.png': 'image/png', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.md': 'text/plain; charset=utf-8', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webm': 'audio/webm', '.mp3': 'audio/mpeg'}
+TYPES = {'.xml': 'application/xml; charset=utf-8', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.md': 'text/plain; charset=utf-8', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webm': 'audio/webm', '.mp3': 'audio/mpeg'}
 
 
 def index_json():
@@ -74,6 +75,10 @@ class Edge(BaseHTTPRequestHandler):
             body = b'{"version": "k1", "formats": [], "idx": []}'
         elif rel == 'sw.js':   # stamped with the shell's hash, as the deploy job does (tools/pwa/stamp.py)
             body = stamp.stamped(ROOT).replace("';   // tools/pwa/stamp.py", SW_SALT[0] + "';   // tools/pwa/stamp.py", 1).encode()
+        elif rel.startswith(('temas/', 'blog/')) or rel in ('sitemap.xml', 'robots.txt'):   # the public pages, as the deploy job stores them
+            f = (ROOT / 'site' / (rel + 'index.html' if rel.endswith('/') else rel)).resolve()
+            if (ROOT / 'site') in f.parents and f.is_file():
+                body = f.read_bytes()
         elif rel == 'preview/design/':   # the deploy job stores the preview's index under this key too
             body = (ROOT / 'preview/design/index.html').read_bytes()
         elif rel in ('index.html', 'privacidad.html', 'terminos.html', '404.html', 'manifest.webmanifest') or rel.startswith(('js/', 'content/', 'intro/', 'assets/', 'preview/')):
@@ -110,6 +115,11 @@ class Edge(BaseHTTPRequestHandler):
 
 
 if __name__ == '__main__':
+    import subprocess
+    try:   # the public pages, built as the deploy job builds them
+        subprocess.run(['node', str(ROOT / 'tools/site/build.js')], check=True, stdout=subprocess.DEVNULL)
+    except Exception as e:
+        print('public pages not built:', e, flush=True)
     threading.Thread(target=ThreadingHTTPServer(('127.0.0.1', GPORT), Google).serve_forever, daemon=True).start()
     print(f'http://localhost:{PORT}  (Google sign-in {"on, simulated" if GOOGLE else "off"})', flush=True)
     ThreadingHTTPServer(('127.0.0.1', PORT), Edge).serve_forever()

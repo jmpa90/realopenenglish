@@ -46,6 +46,20 @@ the upload step of `.github/workflows/ci.yml` and the allow-list of `tests/local
 counters) and `dashboard.py` (the owner's page `/api/admin/metrics`) are small modules beside it; CI and
 `infra/deploy.sh` zip each one by name. Usage metrics: `docs/metrics.md`.
 
+## The public pages (search and sharing)
+
+`tools/site/build.js` (Node, no dependencies) writes static pages into `site/` (not committed): one landing page
+per catalogue topic (`/temas/<slug>/`), `/temas/`, the blog (`/blog/`, `/blog/<slug>/`), `sitemap.xml` and
+`robots.txt`. Words live in `tools/site/topics.json` and `tools/site/articles/NN-slug.html` (a JSON head, then the
+body; a line `[[lesson/phrase slot=value]]` becomes a real lesson phrase filled by `js/logic.js`, with its audio key).
+`tools/site/layout.js` is the frame (inline CSS, search and sharing tags, JSON-LD); `js/pages.js` plays a phrase
+from the lesson audio or the phone's voice. The site's address is one value, `base` in `tools/site/config.json`
+(`--rebase` rewrites the canonical addresses of `index.html`, `privacidad.html`, `terminos.html`). Sharing pictures
+are drawn by `tools/site/og.js` (Playwright) into `assets/og/` and committed. CI checks the pages (`--check`), the
+local server builds them on start, the walk's section 28 covers them, and the deploy job stores each page under its
+own address. A topic page's button opens `/?empezar=<topic>`: the first run starts with that topic chosen
+(`js/app/setup.js`).
+
 ## Content
 
 `content/lessons/<topic>-<session>.json`, one file per lesson; `content/lexicon/<name>.json`, one per author;
