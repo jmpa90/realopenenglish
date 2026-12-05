@@ -1,0 +1,311 @@
+{
+  "format": 2,
+  "id": "data-science-35",
+  "topic": "data-science",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En la reunión",
+  "goal_es": "Vas a poder pedir que repitan, decir que quieres mostrar algo, pedir volver a un gráfico, pedir la palabra y agradecer al final.",
+  "slots": [
+    {
+      "id": "show",
+      "type": "choice",
+      "ask_es": "¿Qué muestras cuando compartes tu pantalla?",
+      "options": [
+        {
+          "en": "a chart",
+          "es": "un gráfico",
+          "say": "a chart"
+        },
+        {
+          "en": "the dashboard",
+          "es": "el dashboard",
+          "say": "de DASH-bord"
+        },
+        {
+          "en": "the results",
+          "es": "los resultados",
+          "say": "de ri-SALTS"
+        },
+        {
+          "en": "my code",
+          "es": "mi código",
+          "say": "mai koud"
+        },
+        {
+          "en": "a table",
+          "es": "una tabla",
+          "say": "a TEI-bol"
+        },
+        {
+          "en": "the report",
+          "es": "el informe",
+          "say": "de ri-PORT"
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "type": "choice",
+      "ask_es": "En una presentación, ¿a qué pides volver?",
+      "options": [
+        {
+          "en": "the last slide",
+          "es": "a la diapositiva anterior",
+          "say": "de last slaid"
+        },
+        {
+          "en": "the first chart",
+          "es": "al primer gráfico",
+          "say": "de ferst chart"
+        },
+        {
+          "en": "the table",
+          "es": "a la tabla",
+          "say": "de TEI-bol"
+        },
+        {
+          "en": "the dashboard",
+          "es": "al dashboard",
+          "say": "de DASH-bord"
+        },
+        {
+          "en": "the results",
+          "es": "a los resultados",
+          "say": "de ri-SALTS"
+        },
+        {
+          "en": "the last number",
+          "es": "al último número",
+          "say": "de last NAM-ber"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Can you repeat that, please?",
+      "es": "¿Puedes repetir eso, por favor?",
+      "say": "kan iu ri-PIIT dat pliis",
+      "reply": {
+        "en": "Sure. No problem.",
+        "es": "Claro. No hay problema.",
+        "say": "shur nou PRA-blem"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I'd like to show you {show}.",
+      "es": "Quisiera mostrarte {show}.",
+      "say": "aid laik tu shou iu {show}"
+    },
+    {
+      "id": "p3",
+      "en": "I'd like to go back to {back}.",
+      "es": "Quisiera volver {back}.",
+      "say": "aid laik tu gou bak tu {back}"
+    },
+    {
+      "id": "p4",
+      "en": "Can I ask a question?",
+      "es": "¿Puedo hacer una pregunta?",
+      "say": "kan ai ask a KUES-chon",
+      "reply": {
+        "en": "Yes. Go ahead.",
+        "es": "Sí, adelante.",
+        "say": "ies gou a-JED"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Thank you. It's very useful.",
+      "es": "Gracias. Es muy útil.",
+      "say": "zank iu its VE-ri IUS-ful"
+    }
+  ],
+  "words": [
+    {
+      "en": "repeat",
+      "es": "repetir",
+      "say": "ri-PIIT"
+    },
+    {
+      "en": "that",
+      "es": "eso",
+      "say": "dat"
+    },
+    {
+      "en": "show",
+      "es": "mostrar",
+      "say": "shou"
+    },
+    {
+      "en": "go back",
+      "es": "volver",
+      "say": "gou bak"
+    }
+  ],
+  "tip": {
+    "id": "can-you",
+    "title_es": "Para pedirle algo a alguien: Can you",
+    "scene_es": "En una reunión, no alcanzaste a entender algo.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "Can you"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Can you",
+        "You can"
+      ]
+    },
+    "text_es": "Para pedir algo, la pregunta empieza con «Can you». Con «please» al final suena amable.",
+    "why_es": "«You can repeat» afirma: «puedes repetir». Para pedirlo se da vuelta el orden: «Can you repeat that?». Sirve para casi todo en una reunión: «Can you go back?», «Can you send me the file?»."
+  },
+  "listen": {
+    "title_es": "Dos personas en una videollamada",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Can you see my screen?",
+        "es": "¿Ves mi pantalla?",
+        "say": "kan iu sii mai skriin"
+      },
+      {
+        "who": "b",
+        "en": "Yes, I can see it.",
+        "es": "Sí, la veo.",
+        "say": "ies ai kan sii it"
+      },
+      {
+        "who": "a",
+        "en": "I'd like to show you the results.",
+        "es": "Quisiera mostrarte los resultados.",
+        "say": "aid laik tu shou iu de ri-SALTS"
+      },
+      {
+        "who": "b",
+        "en": "Sorry, can you repeat that, please?",
+        "es": "Perdón, ¿puedes repetir eso, por favor?",
+        "say": "SA-ri kan iu ri-PIIT dat pliis"
+      },
+      {
+        "who": "a",
+        "en": "Sure. No problem.",
+        "es": "Claro. No hay problema.",
+        "say": "shur nou PRA-blem"
+      }
+    ],
+    "about_es": [
+      "De lo que alguien muestra en su pantalla",
+      "De qué van a almorzar",
+      "De un partido de fútbol"
+    ],
+    "gloss": [
+      {
+        "en": "sure",
+        "es": "claro",
+        "say": "shur"
+      },
+      {
+        "en": "problem",
+        "es": "problema",
+        "say": "PRA-blem"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "repeat",
+      "es": "repetir",
+      "say": "ri-PIIT"
+    },
+    {
+      "en": "go back",
+      "es": "volver",
+      "say": "gou bak"
+    },
+    {
+      "en": "next slide please",
+      "es": "la siguiente diapositiva",
+      "say": "nekst slaid pliis",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "back",
+      "options": [
+        "back",
+        "show",
+        "that"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you want to show?",
+      "es": "¿Qué quieres mostrar?",
+      "say": "uat du iu uant tu shou",
+      "answer": "p2",
+      "keywords": [
+        "show"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Can I go to the next one?",
+      "es": "¿Puedo pasar a la siguiente?",
+      "say": "kan ai gou tu de nekst uan",
+      "answer": "p3",
+      "keywords": [
+        "back"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is that all?",
+      "es": "¿Eso es todo?",
+      "say": "is dat ol",
+      "answer": "p5",
+      "keywords": [
+        "thank",
+        "useful"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-33",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "data-science-31",
+      "phrase": "p1"
+    }
+  ]
+}
