@@ -1,0 +1,55 @@
+{
+  "format": 2,
+  "id": "cars-11",
+  "topic": "cars",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que voy a hacer",
+  "goal_es": "Vas a poder decir qué vas a hacer este fin de semana, cómo te vas a mover mañana, de qué quieres aprender más y preguntar por los planes de otra persona.",
+  "slots": [
+    {"id": "wkplan", "type": "choice", "ask_es": "¿Qué vas a hacer este fin de semana?", "options": [{"en": "watch a race", "es": "ver una carrera", "say": "uach a reis"}, {"en": "watch car videos", "es": "ver videos de autos", "say": "uach kar VI-di-ous"}, {"en": "wash my car", "es": "lavar mi auto", "say": "uash mai kar"}, {"en": "fix my car", "es": "arreglar mi auto", "say": "fiks mai kar"}, {"en": "take a drive", "es": "dar una vuelta en auto", "say": "teik a draiv"}, {"en": "ride my motorcycle", "es": "andar en moto", "say": "raid mai MOU-ter-sai-kol"}, {"en": "rest", "es": "descansar", "say": "rest"}]},
+    {"id": "move", "type": "choice", "ask_es": "¿Cómo te vas a mover mañana?", "options": [{"en": "drive", "es": "manejar", "say": "draiv"}, {"en": "take the bus", "es": "tomar la micro", "say": "teik de bas"}, {"en": "take the subway", "es": "tomar el metro", "say": "teik de SAB-uei"}, {"en": "walk", "es": "caminar", "say": "uok"}, {"en": "ride my motorcycle", "es": "andar en moto", "say": "raid mai MOU-ter-sai-kol"}, {"en": "ride my bike", "es": "andar en bicicleta", "say": "raid mai baik"}, {"en": "stay home", "es": "quedarme en la casa", "say": "stei joum"}]},
+    {"id": "topic", "type": "choice", "ask_es": "¿De qué quieres aprender más?", "options": [{"en": "engines", "es": "los motores", "say": "EN-yins"}, {"en": "electric cars", "es": "los autos eléctricos", "say": "i-LEK-trik kars"}, {"en": "classic cars", "es": "los autos clásicos", "say": "KLA-sik kars"}, {"en": "motorcycles", "es": "las motos", "say": "MOU-ter-sai-kols"}, {"en": "racing", "es": "las carreras", "say": "REI-sing"}, {"en": "car brands", "es": "las marcas de autos", "say": "kar brands"}]},
+    {"id": "wplan", "type": "choice", "ask_es": "Con alguien que ama los autos, ¿qué van a hacer?", "options": [{"en": "talk about cars", "es": "hablar de autos", "say": "tok a-BAUT kars"}, {"en": "watch a race", "es": "ver una carrera", "say": "uach a reis"}, {"en": "fix a car", "es": "arreglar un auto", "say": "fiks a kar"}, {"en": "look at cars", "es": "mirar autos", "say": "luk at kars"}, {"en": "take a drive", "es": "dar una vuelta en auto", "say": "teik a draiv"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to {wkplan} this weekend.", "es": "Este fin de semana voy a {wkplan}.", "say": "aim GOU-ing tu {wkplan} dis UIIK-end"},
+    {"id": "p2", "en": "I'm going to {move} tomorrow.", "es": "Mañana voy a {move}.", "say": "aim GOU-ing tu {move} tu-MA-rou"},
+    {"id": "p3", "en": "I'm going to learn more about {topic}.", "es": "Voy a aprender más de {topic}.", "say": "aim GOU-ing tu lern mor a-BAUT {topic}"},
+    {"id": "p4", "en": "We're going to {wplan}.", "es": "Vamos a {wplan}.", "say": "uir GOU-ing tu {wplan}"},
+    {"id": "p5", "en": "What are you going to do this weekend?", "es": "¿Qué vas a hacer este fin de semana?", "say": "uat ar iu GOU-ing tu du dis UIIK-end"}
+  ],
+  "words": [
+    {"en": "going to", "es": "ir a (hacer algo)", "say": "GOU-ing tu", "note_es": "Con I'm adelante: I'm going to drive es «voy a manejar»."},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "tomorrow", "es": "mañana (el día de mañana)", "say": "tu-MA-rou"},
+    {"en": "learn more", "es": "aprender más", "say": "lern mor"},
+    {"en": "We're", "es": "nosotros vamos, nosotras vamos", "say": "uir", "note_es": "Es la forma corta de We are: we're going to, vamos a."},
+    {"en": "What", "es": "qué", "say": "uat"}
+  ],
+  "tip": {"id": "going-to", "title_es": "I'm going to: lo que vas a hacer", "scene_es": "Cuentas qué vas a hacer este fin de semana.", "phrases": ["p1", "p2"], "focus": ["I'm going to"], "show": {"kind": "match", "chunks": [{"es": "Voy a", "en": "I'm going to"}, {"es": "{wkplan}", "en": "{wkplan}"}, {"es": "este fin de semana", "en": "this weekend"}]}, "text_es": "«Voy a» es «I'm going to», pieza por pieza. Después va la acción."},
+  "hunt": [
+    {"en": "going to", "es": "voy a, va a, vamos a…", "say": "GOU-ing tu"},
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "coming soon", "es": "muy pronto", "say": "KA-ming sun", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "tomorrow", "options": ["tomorrow", "more", "We're"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "going", "options": ["going", "more", "We're"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you doing this weekend?", "es": "¿Qué vas a hacer este fin de semana?", "say": "uat ar iu DU-ing dis UIIK-end", "answer": "p1", "keywords": ["going", "weekend"]},
+    {"id": "q2", "en": "And tomorrow?", "es": "¿Y mañana?", "say": "and tu-MA-rou", "answer": "p2", "keywords": ["going", "tomorrow"]},
+    {"id": "q3", "en": "What are you going to learn?", "es": "¿Qué vas a aprender?", "say": "uat ar iu GOU-ing tu lern", "answer": "p3", "keywords": ["learn", "more"]}
+  ],
+  "review": [
+    {"lesson": "cars-7", "phrase": "p1"},
+    {"lesson": "cars-9", "phrase": "p1"},
+    {"lesson": "cars-3", "phrase": "p1"}
+  ]
+}

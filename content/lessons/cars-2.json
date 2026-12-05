@@ -14,7 +14,8 @@
       {"en": "my motorcycle", "es": "mi moto", "say": "mai MOU-ter-sai-kol", "g": "f"},
       {"en": "my truck", "es": "mi camioneta", "say": "mai trak", "g": "f"},
       {"en": "the family car", "es": "el auto de la familia", "say": "de FA-mi-li kar", "g": "m"},
-      {"en": "my work truck", "es": "la camioneta del trabajo", "say": "mai uerk trak", "g": "f"}
+      {"en": "my work truck", "es": "la camioneta del trabajo", "say": "mai uerk trak", "g": "f"},
+      {"en": "my dream car", "es": "el auto de mis sueños", "say": "mai driim kar", "g": "m"}
     ]},
     {"id": "quality", "type": "choice", "ask_es": "¿Cómo es ese auto o esa moto?", "options": [
       {"en": "fast", "es": "rápido/a", "say": "fast"},

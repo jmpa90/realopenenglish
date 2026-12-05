@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "cars-10",
+  "topic": "cars",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Viste la carrera?",
+  "goal_es": "Vas a poder preguntar si alguien vio la carrera y si le gustó, y decir qué no viste, que tienes ganas de verlo y qué no entendiste.",
+  "slots": [
+    {"id": "missed", "type": "choice", "ask_es": "¿Qué no alcanzaste a ver esta semana?", "options": [{"en": "the race", "es": "la carrera", "say": "de reis"}, {"en": "the video", "es": "el video", "say": "de VI-di-ou"}, {"en": "the review", "es": "la reseña", "say": "de ri-VIU"}, {"en": "the news", "es": "las noticias", "say": "de nus"}, {"en": "the whole race", "es": "la carrera completa", "say": "de joul reis"}]},
+    {"id": "notund", "type": "choice", "ask_es": "Cuando ves algo de autos en inglés, ¿qué no entiendes?", "options": [{"en": "everything", "es": "todo", "say": "EV-ri-zing"}, {"en": "much", "es": "mucho", "say": "mach"}, {"en": "the hard words", "es": "las palabras difíciles", "say": "de jard uerds"}, {"en": "the fast parts", "es": "las partes rápidas", "say": "de fast parts"}, {"en": "the names", "es": "los nombres", "say": "de neims"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Did you watch the race?", "es": "¿Viste la carrera?", "say": "did iu uach de reis"},
+    {"id": "p2", "en": "I didn't watch {missed}.", "es": "No vi {missed}.", "say": "ai DI-dent uach {missed}"},
+    {"id": "p3", "en": "I really want to watch it.", "es": "Tengo muchas ganas de ver eso.", "say": "ai RII-li uant tu uach it"},
+    {"id": "p4", "en": "Did you like it?", "es": "¿Te gustó?", "say": "did iu laik it"},
+    {"id": "p5", "en": "I didn't understand {notund}.", "es": "No entendí {notund}.", "say": "ai DI-dent an-der-STAND {notund}"}
+  ],
+  "words": [
+    {"en": "Did you", "es": "así empieza una pregunta en pasado", "say": "did iu"},
+    {"en": "watch", "es": "ver, mirar (algo en una pantalla)", "say": "uach"},
+    {"en": "the", "es": "el, la, los, las", "say": "de"},
+    {"en": "race", "es": "carrera", "say": "reis"},
+    {"en": "I didn't", "es": "yo no… (en pasado)", "say": "ai DI-dent", "note_es": "Es la forma corta de I did not."},
+    {"en": "understand", "es": "entender", "say": "an-der-STAND"}
+  ],
+  "tip": {"id": "did-question", "title_es": "Did you: así se pregunta en pasado", "scene_es": "Le preguntas a alguien por la carrera.", "phrases": ["p1", "p4"], "focus": ["Did"], "show": {"kind": "missing", "options": ["Did", "Do"]}, "text_es": "Para preguntar por lo que ya pasó, la pregunta empieza con «Did».", "why_es": "«Do you watch…?» pregunta por lo que haces siempre. «Did you watch…?» pregunta por lo que ya pasó. Después de Did, la acción vuelve a su forma simple: watch, no watched."},
+  "hunt": [
+    {"en": "Did you", "es": "¿tú…? (en pasado)", "say": "did iu"},
+    {"en": "didn't", "es": "no (en pasado)", "say": "DI-dent"},
+    {"en": "what a race", "es": "qué carrera", "say": "uat a reis", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "didn't", "options": ["didn't", "really", "the"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "understand", "options": ["understand", "watch", "race"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Did you watch everything?", "es": "¿Viste todo?", "say": "did iu uach EV-ri-zing", "answer": "p2", "keywords": ["didn't", "watch"]},
+    {"id": "q2", "en": "Do you want to watch it?", "es": "¿Quieres ver eso?", "say": "du iu uant tu uach it", "answer": "p3", "keywords": ["really", "want"]},
+    {"id": "q3", "en": "Did you understand everything?", "es": "¿Entendiste todo?", "say": "did iu an-der-STAND EV-ri-zing", "answer": "p5", "keywords": ["didn't", "understand"]}
+  ],
+  "review": [
+    {"lesson": "cars-9", "phrase": "p1"},
+    {"lesson": "cars-9", "phrase": "p2"},
+    {"lesson": "cars-8", "phrase": "p1"}
+  ]
+}

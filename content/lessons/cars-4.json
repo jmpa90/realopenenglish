@@ -1,0 +1,56 @@
+{
+  "format": 2,
+  "id": "cars-4",
+  "topic": "cars",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué me gustan",
+  "goal_es": "Vas a poder decir por qué te gusta tu marca favorita, qué es lo que más te gusta de un auto o una moto, y preguntar por qué.",
+  "slots": [
+    {"id": "bwhy", "type": "choice", "ask_es": "¿Por qué te gusta tu marca favorita?", "options": [{"en": "reliable", "es": "confiable", "say": "ri-LAI-a-bol"}, {"en": "powerful", "es": "potente", "say": "PAU-er-ful"}, {"en": "elegant", "es": "elegante", "say": "E-le-gant"}, {"en": "different", "es": "diferente", "say": "DI-frent"}, {"en": "the best", "es": "la mejor", "say": "de best"}]},
+    {"id": "part", "type": "choice", "ask_es": "¿Qué es lo que más te gusta de un auto o una moto?", "options": [{"en": "the engine", "es": "el motor", "say": "de EN-yin"}, {"en": "the sound", "es": "el sonido", "say": "de saund"}, {"en": "the design", "es": "el diseño", "say": "de di-SAIN"}, {"en": "the speed", "es": "la velocidad", "say": "de spiid"}, {"en": "the interior", "es": "el interior", "say": "de in-TI-ri-er"}, {"en": "the color", "es": "el color", "say": "de KA-ler"}]},
+    {"id": "also", "type": "choice", "ask_es": "¿Qué más te gusta?", "options": [{"en": "cars", "es": "los autos", "say": "kars"}, {"en": "motorcycles", "es": "las motos", "say": "MOU-ter-sai-kols"}, {"en": "trucks", "es": "las camionetas", "say": "traks"}, {"en": "old cars", "es": "los autos antiguos", "say": "ould kars"}, {"en": "race cars", "es": "los autos de carrera", "say": "reis kars"}, {"en": "electric cars", "es": "los autos eléctricos", "say": "i-LEK-trik kars"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like it because it's {bwhy}.", "es": "Me gusta porque es {bwhy}.", "say": "ai laik it bi-KOS its {bwhy}"},
+    {"id": "p2", "en": "I really like {part}.", "es": "Me gusta mucho {part}.", "say": "ai RII-li laik {part}"},
+    {"id": "p3", "en": "I like {also} too.", "es": "También me gustan {also}.", "say": "ai laik {also} tu"},
+    {"id": "p4", "en": "It's a very expensive hobby.", "es": "Es un hobby muy caro.", "say": "its a VE-ri ik-SPEN-siv JA-bi"},
+    {"id": "p5", "en": "Why do you like cars?", "es": "¿Por qué te gustan los autos?", "say": "uai du iu laik kars"}
+  ],
+  "words": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad, mucho", "say": "RII-li", "note_es": "I really like es «me gusta mucho». Va antes de like."},
+    {"en": "too", "es": "también", "say": "tu", "note_es": "Va al final de la frase."},
+    {"en": "very", "es": "muy", "say": "VE-ri"},
+    {"en": "expensive", "es": "caro, cara", "say": "ik-SPEN-siv"},
+    {"en": "hobby", "es": "hobby, pasatiempo", "say": "JA-bi"},
+    {"en": "cars", "es": "autos", "say": "kars", "note_es": "Uno solo: a car."},
+    {"en": "Why", "es": "por qué", "say": "uai"}
+  ],
+  "tip": {"id": "because", "title_es": "Because y después la razón completa", "scene_es": "Te preguntan por qué te gusta esa marca.", "phrases": ["p1"], "focus": ["it's"], "show": {"kind": "missing", "options": ["it's", "is"]}, "text_es": "Después de «because» va una frase completa: «it's», no solo «is».", "why_es": "Because es «porque». En español decimos «porque es confiable» y basta. En inglés la razón es una frase completa y no puede faltar el it's: «because it's reliable»."},
+  "hunt": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "expensive", "es": "caro, cara", "say": "ik-SPEN-siv"},
+    {"en": "horsepower", "es": "caballos de fuerza", "say": "JORS-pau-er", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "because", "options": ["because", "really", "very"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "expensive", "options": ["expensive", "too", "why"]},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why do you like that brand?", "es": "¿Por qué te gusta esa marca?", "say": "uai du iu laik dat brand", "answer": "p1", "keywords": ["because"]},
+    {"id": "q2", "en": "What do you really like?", "es": "¿Qué es lo que te gusta mucho?", "say": "uat du iu RII-li laik", "answer": "p2", "keywords": ["really", "like"]},
+    {"id": "q3", "en": "Is it an expensive hobby?", "es": "¿Es un hobby caro?", "say": "is it an ik-SPEN-siv JA-bi", "answer": "p4", "keywords": ["very", "expensive"]}
+  ],
+  "review": [
+    {"lesson": "cars-1", "phrase": "p2"},
+    {"lesson": "cars-2", "phrase": "p1"},
+    {"lesson": "cars-3", "phrase": "p1"}
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": 2,
+  "id": "cars-7",
+  "topic": "cars",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Autos y tráfico donde vivo",
+  "goal_es": "Vas a poder decir qué se ve mucho por donde vives, a qué hora hay tráfico, qué hay cerca de tu casa y preguntar cuántos autos tiene alguien.",
+  "slots": [
+    {"id": "seen", "type": "choice", "ask_es": "¿Qué ves mucho por donde vives?", "options": [{"en": "old cars", "es": "muchos autos viejos", "say": "ould kars"}, {"en": "new cars", "es": "muchos autos nuevos", "say": "nu kars"}, {"en": "trucks", "es": "muchas camionetas", "say": "traks"}, {"en": "motorcycles", "es": "muchas motos", "say": "MOU-ter-sai-kols"}, {"en": "taxis", "es": "muchos taxis", "say": "TAK-sis"}, {"en": "buses", "es": "muchas micros", "say": "BA-sis"}]},
+    {"id": "hour", "type": "choice", "ask_es": "¿A qué hora hay más tráfico por donde vives?", "options": [{"en": "five", "es": "cinco", "say": "faiv"}, {"en": "six", "es": "seis", "say": "siks"}, {"en": "seven", "es": "siete", "say": "SE-ven"}, {"en": "eight", "es": "ocho", "say": "eit"}, {"en": "nine", "es": "nueve", "say": "nain"}]},
+    {"id": "badday", "type": "choice", "ask_es": "¿Qué días hay más tráfico?", "options": [{"en": "Mondays", "es": "lunes", "say": "MAN-deis"}, {"en": "Fridays", "es": "viernes", "say": "FRAI-deis"}, {"en": "Saturdays", "es": "sábados", "say": "SA-ter-deis"}, {"en": "Sundays", "es": "domingos", "say": "SAN-deis"}, {"en": "weekdays", "es": "días de semana", "say": "UIIK-deis"}]},
+    {"id": "nearme", "type": "choice", "ask_es": "¿Qué hay cerca de tu casa?", "options": [{"en": "a gas station", "es": "una bencinera", "say": "a gas STEI-shon"}, {"en": "a repair shop", "es": "un taller mecánico", "say": "a ri-PER shap"}, {"en": "a car wash", "es": "un lavado de autos", "say": "a kar uash"}, {"en": "a parking lot", "es": "un estacionamiento", "say": "a PAR-king lat"}, {"en": "a car dealer", "es": "una automotora", "say": "a kar DII-ler"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "There are a lot of {seen} near me.", "es": "Hay {seen} por donde vivo.", "say": "der ar a lat ov {seen} nir mi"},
+    {"id": "p2", "en": "There's a lot of traffic at {hour}.", "es": "Hay mucho tráfico a las {hour}.", "say": "ders a lat ov TRA-fik at {hour}"},
+    {"id": "p3", "en": "I don't like traffic on {badday}.", "es": "No me gusta el tráfico de los {badday}.", "say": "ai dount laik TRA-fik on {badday}"},
+    {"id": "p4", "en": "There's {nearme} near me.", "es": "Hay {nearme} cerca de mi casa.", "say": "ders {nearme} nir mi"},
+    {"id": "p5", "en": "How many cars do you have?", "es": "¿Cuántos autos tienes?", "say": "jau ME-ni kars du iu jav"}
+  ],
+  "words": [
+    {"en": "There are", "es": "hay", "say": "der ar", "note_es": "Se usa para varias cosas: there are a lot of cars."},
+    {"en": "a lot of", "es": "mucho, mucha, muchos, muchas", "say": "a lat ov"},
+    {"en": "near me", "es": "cerca de mí, por donde vivo", "say": "nir mi"},
+    {"en": "There's", "es": "hay", "say": "ders", "note_es": "Es la forma corta de There is. Se usa para una sola cosa."},
+    {"en": "at", "es": "a (va antes de la hora)", "say": "at"},
+    {"en": "How many", "es": "cuántos, cuántas", "say": "jau ME-ni"}
+  ],
+  "tip": {"id": "there-are", "title_es": "There's para una cosa, There are para varias", "scene_es": "Cuentas qué se ve mucho por donde vives.", "phrases": ["p1", "p2"], "focus": ["There are", "There's"], "show": {"kind": "missing", "options": ["There are", "There's"]}, "text_es": "Para varias cosas, «There are»; para una sola, «There's». Las dos son «hay»."},
+  "hunt": [
+    {"en": "a lot of", "es": "mucho, muchos", "say": "a lat ov"},
+    {"en": "near me", "es": "cerca de mí", "say": "nir mi"},
+    {"en": "rush hour", "es": "hora punta", "say": "rash AU-er", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "at", "options": ["at", "near", "many"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "many", "options": ["many", "lot", "near"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you see near you?", "es": "¿Qué ves por donde vives?", "say": "uat du iu sii nir iu", "answer": "p1", "keywords": ["lot"]},
+    {"id": "q2", "en": "When is there a lot of traffic?", "es": "¿Cuándo hay mucho tráfico?", "say": "uen is der a lat ov TRA-fik", "answer": "p2", "keywords": ["traffic", "at"]},
+    {"id": "q3", "en": "Is there a gas station near you?", "es": "¿Hay una bencinera cerca de tu casa?", "say": "is der a gas STEI-shon nir iu", "answer": "p4", "keywords": ["near"]}
+  ],
+  "review": [
+    {"lesson": "cars-5", "phrase": "p1"},
+    {"lesson": "cars-4", "phrase": "p1"},
+    {"lesson": "cars-2", "phrase": "p1"}
+  ]
+}
