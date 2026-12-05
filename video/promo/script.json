@@ -1,0 +1,68 @@
+{
+  "about": "Every Spanish word the promo videos say. 'text' is the caption; 'say', when present, is what the voice reads. Claims are the site's own (index.html, the class screens) or docs/course-plan.md; no testimonials, no numbers that are not in the product.",
+  "lang": "es-419",
+  "videos": {
+    "reel": {
+      "voice": "ef_dora",
+      "speed": 1.05,
+      "lines": {
+        "hook": { "text": "¿Te da vergüenza hablar inglés?" },
+        "zero": { "text": "Empieza desde cero, con frases sobre tu vida." },
+        "listen": { "text": "Escuchas tu frase…" },
+        "read": { "text": "lees cómo suena…" },
+        "say": { "text": "y la dices en voz alta." },
+        "true": { "text": "Frases verdaderas, sobre lo que te gusta." },
+        "free": { "text": "Gratis, sin anuncios, a tu ritmo." },
+        "end": { "text": "Ya entendí. Empieza hoy, sin crear cuenta." }
+      }
+    },
+    "explainer": {
+      "voice": "ef_dora",
+      "speed": 0.95,
+      "lines": {
+        "who": { "text": "Si nunca aprendiste inglés, o lo dejaste hace años, esto es para ti." },
+        "like": { "text": "Primero nos cuentas qué te gusta: el fútbol, tu familia, tu trabajo." },
+        "built": { "text": "Tus clases se arman con eso." },
+        "class": { "text": "Una clase dura unos minutos. Escuchas una frase, primero lento." },
+        "read": { "text": "Lees cómo suena, escrito como en español…" },
+        "say": { "text": "y la dices en voz alta, como te salga." },
+        "practice": { "text": "Después la practicas. Nadie te pone nota." },
+        "gpt": { "text": "Si quieres, sigues por voz en ChatGPT, con tu propia cuenta." },
+        "gpt2": { "text": "Conversas unos diez minutos con un profesor automático, que te espera y te habla en español cuando lo necesitas." },
+        "path": { "text": "El camino dura doce semanas: una clase al día, seis días a la semana." },
+        "goal": { "text": "La meta es contar tu vida en inglés, con frases simples. Y un día, entender algo sin buscarlo." },
+        "end": { "text": "Ya entendí. Gratis, sin anuncios, a tu ritmo." }
+      }
+    },
+    "spot-familia": {
+      "voice": "ef_dora",
+      "speed": 1.0,
+      "lines": {
+        "hook": { "text": "¿Tus nietos ya hablan inglés?" },
+        "you": { "text": "Tú también puedes empezar, desde cero." },
+        "family": { "text": "Frases sobre tu familia, despacio, con la ayuda en español." },
+        "end": { "text": "Ya entendí. Gratis y a tu ritmo." }
+      }
+    },
+    "spot-futbol": {
+      "voice": "em_alex",
+      "speed": 1.05,
+      "lines": {
+        "hook": { "text": "¿Eres de los que no se pierden un partido?" },
+        "team": { "text": "Aprende inglés hablando de tu equipo." },
+        "minutes": { "text": "Unos minutos al día, desde cero." },
+        "end": { "text": "Ya entendí. Gratis, sin anuncios." }
+      }
+    },
+    "spot-trabajo": {
+      "voice": "em_alex",
+      "speed": 1.05,
+      "lines": {
+        "hook": { "text": "¿En tu trabajo te piden inglés?" },
+        "work": { "text": "Empieza con frases sobre lo que haces." },
+        "pace": { "text": "Unos minutos al día, a tu ritmo, desde el celular." },
+        "end": { "text": "Ya entendí. Gratis, sin anuncios." }
+      }
+    }
+  }
+}
