@@ -45,7 +45,7 @@ function screenA11y(moveFocus) {
   if (moveFocus && h && ui.view !== 'boot') { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} }
 }
 const TOGGLES = new Set(['obToggle', 'topicToggle', 'slotPick', 'slotOther', 'huntPick', 'setDoor', 'setWhen', 'when', 'sayPick', 'gateAns',
-  'setPace', 'setSpeed', 'setBig', 'setMode', 'setTry', 'setEs', 'setG', 'setUsted']);
+  'setPace', 'setSpeed', 'setBig', 'setMode', 'setTry', 'setEs', 'setG', 'setUsted', 'setSfx']);
 function keepFocus(was, nextOn) {
   const v = $('view'), on = e => e && !e.disabled && e.offsetParent !== null;
   const same = [...v.querySelectorAll('[data-a]')].filter(e => e.dataset.a === was.a);

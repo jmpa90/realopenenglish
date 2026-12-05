@@ -60,6 +60,7 @@ jobs:
           node tests/notice.test.js
           node tests/review.test.js
           node tests/pwa.test.js
+          node tests/sounds.test.js
 
   # The browser walk (tests/live_check.js) against the local server, in Playwright's own Chromium, WebKit and
   # Firefox: the phones and the tablet in the engine they have, and a desktop window in all three. Linux WebKit is
@@ -174,6 +175,11 @@ jobs:
           aws s3 cp --only-show-errors manifest.webmanifest "s3://$SITE_BUCKET/manifest.webmanifest" \
             --content-type "application/manifest+json; charset=utf-8" --cache-control "no-cache"
           aws s3 cp --only-show-errors sw.js "s3://$SITE_BUCKET/sw.js" --content-type "text/javascript; charset=utf-8" --cache-control "no-cache"
+          # The page's sound effects (made by tools/sounds/render.py; a few kilobytes each).
+          aws s3 cp --only-show-errors --recursive assets/sounds/ "s3://$SITE_BUCKET/assets/sounds/" --exclude '*' --include '*.webm' \
+            --content-type "audio/webm" --cache-control "public, max-age=3600"
+          aws s3 cp --only-show-errors --recursive assets/sounds/ "s3://$SITE_BUCKET/assets/sounds/" --exclude '*' --include '*.mp3' \
+            --content-type "audio/mpeg" --cache-control "public, max-age=3600"
           for page in index.html privacidad.html terminos.html 404.html; do
             aws s3 cp --only-show-errors "$page" "s3://$SITE_BUCKET/$page" \
               --content-type "text/html; charset=utf-8" --cache-control "no-cache"
@@ -230,6 +236,8 @@ jobs:
           check /preview/emails/semanal.html 'Escuchar' || fail=1
           check /assets/email/cafe.png 'PNG' || fail=1
           check /preview/design/r/30-avatar.html 'noindex' || fail=1
+          check /preview/sounds/index.html 'noindex' || fail=1
+          check /js/app/sounds.js 'sfxPlay' || fail=1
           check /content/catalogue.json '"gate"' || fail=1
           check /content/generated/catalogue.json '"topics"' || fail=1
           check /js/app/generated.js 'genCard' || fail=1

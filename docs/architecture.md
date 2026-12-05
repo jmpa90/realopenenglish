@@ -10,7 +10,7 @@ Node in `tests/logic.test.js`), `js/review.js` (the review of the learner's own 
 size of the profile, `window.YER`, `tests/review.test.js`), `js/own.js` (where a learner's own words go: it adds its
 functions to `window.YE`, and Node `require`s it in place of `js/logic.js`), `js/audiokey.js` (the name of a phrase's
 audio file, shared with `tools/audio/`), `js/pwa-logic.js` (the installable app without the DOM, `window.YEPWA`,
-`tests/pwa.test.js`), the 23 files of `js/app/` (the screens), and `js/player.js` (the lesson
+`tests/pwa.test.js`), the 24 files of `js/app/` (the screens), and `js/player.js` (the lesson
 player). `intro/` is fetched by the landing only. CI uploads `js/` recursively with `no-cache`, as before. `sw.js` (the service worker) and `manifest.webmanifest` sit at the root,
 the icons in `assets/icons/` (`docs/pwa.md`).
 
@@ -33,7 +33,7 @@ use any); `boot.js` is last and publishes `window.YEApp` for `js/player.js`.
 | `animal.js` | the animal and its keepsakes | `handoff.js` | the conversation with ChatGPT (`docs/chatgpt-class.md`) |
 | `notice.js` | "Fíjate": a tip and a sound shown in the learner's phrase (plain data and markup; `tests/notice.test.js`) | `audio.js` | the lesson audio as files (Kokoro, `tools/audio/README.md`), fetched ahead; the words that light up while a phrase plays |
 | `hear.js` | "Escucha a alguien": two voices, then one tap (`window.YEHear`, shown by the player) | `mail.js` | "Correos" in «Sobre mí» and the weekly email's phrases (`docs/email.md`; shown only while email is on) |
-| `pwa.js` | the installable app: service worker, install card, daily reminder, offline (`docs/pwa.md`) | | |
+| `pwa.js` | the installable app: service worker, install card, daily reminder, offline (`docs/pwa.md`) | `sounds.js` | the sound effects and haptics, never over the voice (`tools/sounds/README.md`; `tests/sounds.test.js`) |
 
 A new screen is a new file of `js/app/` plus one `<script>` line in `index.html` before `boot.js` (and its name in
 `window.YEApp` if the player needs it). A new top-level folder (not under `js/`, `content/`, `assets/`) also needs
