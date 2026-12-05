@@ -141,12 +141,13 @@
     if (cur && cur.len === S.length && cur.i < S.length) { P.i = cur.i; P.known = cur.known || {}; P.ext = cur.ext == null ? null : cur.ext; P.cp = cur.cp || P.cp; }
     else if (cur) { App.writeLocal(App.LKEY, null); P.conf = []; }
     while (P.i < S.length - 1 && skip(S[P.i])) P.i++;
-    stash();
+    if (!cur && window.YEM) YEM.classStart(mTopic(), mWeek(), !user.classes.length); stash();   // counts: js/metrics.js
     App.go('lesson');
   }
+  const mTopic = () => (L.builtOf(P.id) ? L.builtOf(P.id).b : P.topic), mWeek = () => (L.builtOf(P.id) ? L.builtOf(P.id).u : L.unitOf(P.n));   // js/metrics.js
   // Where the class is, kept on the phone at every step, so a reload or the back button loses nothing.
-  const stash = () => App.writeLocal(App.LKEY, { id: P.id, i: P.i, len: P.screens.length, known: P.known, ext: P.ext, cp: P.cp, ask: P.ask, needG: P.needG, pre: P.pre, conf: P.conf, gq: P.gq, ni: P.ni,
-    bl: P.lesson.built ? P.lesson : undefined, rv: P.rv && P.rv.length ? P.rv : undefined });
+  const stash = () => (window.YEM && YEM.step(P.screens[P.i].t, mTopic(), mWeek()), App.writeLocal(App.LKEY, { id: P.id, i: P.i, len: P.screens.length, known: P.known, ext: P.ext, cp: P.cp, ask: P.ask, needG: P.needG, pre: P.pre, conf: P.conf, gq: P.gq, ni: P.ni,
+    bl: P.lesson.built ? P.lesson : undefined, rv: P.rv && P.rv.length ? P.rv : undefined }));
   // A question whose answer is said in neutral words (a name the learner skipped) is not asked: «¿Quién es tu
   // artista favorito?» answered with «Me gusta mi música» would put words in their mouth.
   const skippedTalk = s => s.t === 'talk' && s.q != null && L.isSkipped(P.lesson.phrases.find(x => x.id === P.lesson.dialogue[s.q].answer), V());
@@ -163,8 +164,8 @@
     return true;
   }
   A.back = () => advance(-1);
-  A.lessonBack = () => { if (!P || advance(-1) === false) App.go('hoy'); };   // the phone's back button: the screen before, or home from the first
-  A.quit = () => App.go('hoy');
+  A.lessonBack = () => { if (!P || advance(-1) === false) { if (window.YEM) YEM.classLeft(); App.go('hoy'); } };   // the phone's back button: the screen before, or home from the first
+  A.quit = () => { if (window.YEM) YEM.classLeft(); App.go('hoy'); };
   const rerender = () => App.render(true);
   const slotState = () => (P && ui.view === 'lesson' ? P.st : ui.edit);
 
@@ -639,7 +640,7 @@
       const short = id => (P.n <= L.SESSIONS ? App.topic(id).sessions < P.n : L.strandOf(P.n) === 'topic' && App.topic(id).kind !== 'life' && !L.hasLesson(C.index, id, P.n));
       if (!own.includes(P.topic)) own.filter(id => short(id) && !user.wanted.includes(id)).forEach(id => user.wanted.push(id));
     }
-    L.addLog(user, day, 'lesson');
+    L.addLog(user, day, 'lesson'); if (window.YEM) YEM.classDone(mTopic(), mWeek(), isNew ? user.classes.length : 0);
     if (firstCp && !built) App.gained('checkpoint', P.n);   // the animal keeps something of a checkpoint; a lesson leaves nothing
     App.writeLocal(App.LKEY, null);
     C.lessons[l.id] = l;
