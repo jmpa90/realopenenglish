@@ -1,0 +1,320 @@
+{
+  "format": 2,
+  "id": "health-49",
+  "topic": "health",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo empecé en salud",
+  "goal_es": "Vas a poder contar cuándo empezaste a trabajar en salud, qué querías hacer de [chico/a], qué eres ahora y qué aprendiste de tus pacientes.",
+  "slots": [
+    {
+      "id": "agos",
+      "type": "choice",
+      "ask_es": "¿Cuándo empezaste a trabajar en salud?",
+      "options": [
+        {
+          "en": "this year",
+          "es": "este año",
+          "say": "dis yir"
+        },
+        {
+          "en": "last year",
+          "es": "el año pasado",
+          "say": "last yir"
+        },
+        {
+          "en": "five years ago",
+          "es": "hace cinco años",
+          "say": "faiv yirs a-GOU"
+        },
+        {
+          "en": "ten years ago",
+          "es": "hace diez años",
+          "say": "ten yirs a-GOU"
+        },
+        {
+          "en": "twenty years ago",
+          "es": "hace veinte años",
+          "say": "TUEN-ti yirs a-GOU"
+        },
+        {
+          "en": "thirty years ago",
+          "es": "hace treinta años",
+          "say": "ZER-ti yirs a-GOU"
+        },
+        {
+          "en": "forty years ago",
+          "es": "hace cuarenta años",
+          "say": "FOR-ti yirs a-GOU"
+        }
+      ]
+    },
+    {
+      "id": "youngwant",
+      "type": "choice",
+      "ask_es": "De [chico/a], ¿qué querías ser o hacer?",
+      "options": [
+        {
+          "en": "help people",
+          "es": "ayudar a la gente",
+          "say": "jelp PII-pol"
+        },
+        {
+          "en": "travel",
+          "es": "viajar",
+          "say": "TRA-vel"
+        },
+        {
+          "en": "teach",
+          "es": "enseñar",
+          "say": "tiich"
+        },
+        {
+          "en": "sing",
+          "es": "cantar",
+          "say": "sing"
+        },
+        {
+          "en": "play soccer",
+          "es": "jugar fútbol",
+          "say": "plei SA-ker"
+        },
+        {
+          "en": "be famous",
+          "es": "ser [famoso/a]",
+          "say": "bi FEI-mas"
+        },
+        {
+          "en": "study",
+          "es": "estudiar",
+          "say": "STA-di"
+        }
+      ]
+    },
+    {
+      "id": "role",
+      "type": "choice",
+      "ask_es": "¿Cuál es tu profesión u oficio?",
+      "options": [
+        {
+          "en": "a nurse",
+          "es": "[enfermero/a]",
+          "say": "a ners"
+        },
+        {
+          "en": "a nursing assistant",
+          "es": "TENS",
+          "say": "a NER-sing a-SIS-tant"
+        },
+        {
+          "en": "a doctor",
+          "es": "[médico/a]",
+          "say": "a DAK-ter"
+        },
+        {
+          "en": "a dentist",
+          "es": "dentista",
+          "say": "a DEN-tist"
+        },
+        {
+          "en": "a physical therapist",
+          "es": "[kinesiólogo/a]",
+          "say": "a FI-si-kal ZE-ra-pist"
+        },
+        {
+          "en": "a midwife",
+          "es": "[matrón/a]",
+          "say": "a MID-uaif"
+        },
+        {
+          "en": "a psychologist",
+          "es": "[psicólogo/a]",
+          "say": "a sai-KA-lo-yist"
+        },
+        {
+          "en": "a caregiver",
+          "es": "[cuidador/a]",
+          "say": "a KER-gui-ver"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I started to work in health {agos}.",
+      "es": "Empecé a trabajar en salud {agos}.",
+      "say": "ai STAR-tid tu uerk in jelz {agos}"
+    },
+    {
+      "id": "p2",
+      "en": "When I was young, I wanted to {youngwant}.",
+      "es": "Cuando era [chico/a], quería {youngwant}.",
+      "say": "uen ai uas iang ai UAN-tid tu {youngwant}"
+    },
+    {
+      "id": "p3",
+      "en": "Now I'm {role}.",
+      "es": "Ahora soy {role}.",
+      "say": "nau aim {role}"
+    },
+    {
+      "id": "p4",
+      "en": "When did you start to work?",
+      "es": "¿Cuándo empezaste a trabajar?",
+      "say": "uen did iu start tu uerk",
+      "reply": {
+        "en": "Twenty years ago.",
+        "es": "Hace veinte años.",
+        "say": "TUEN-ti yirs a-GOU"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I learned a lot from my patients.",
+      "es": "Aprendí mucho de mis pacientes.",
+      "say": "ai lernd a lat from mai PEI-shents"
+    }
+  ],
+  "words": [
+    {
+      "en": "started",
+      "es": "empecé",
+      "say": "STAR-tid"
+    },
+    {
+      "en": "young",
+      "es": "joven; de [chico/a]",
+      "say": "iang"
+    },
+    {
+      "en": "wanted",
+      "es": "quería",
+      "say": "UAN-tid"
+    },
+    {
+      "en": "learned",
+      "es": "aprendí",
+      "say": "lernd"
+    },
+    {
+      "en": "from",
+      "es": "de (de dónde viene)",
+      "say": "from"
+    },
+    {
+      "en": "When",
+      "es": "cuando, cuándo",
+      "say": "uen"
+    }
+  ],
+  "tip": {
+    "id": "when-i-was",
+    "title_es": "Cuando era joven: When I was young",
+    "scene_es": "Cuentas qué querías hacer de [chico/a].",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "When"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "When",
+        "Then"
+      ]
+    },
+    "text_es": "«Cuando era joven» es «When I was young». Después va lo que pasaba.",
+    "why_es": "Para hablar de cuando eras [chico/a], el inglés usa When I was young y después lo que pasaba: «When I was young, I wanted to be a nurse». When es «cuando»; then es «después»."
+  },
+  "hunt": [
+    {
+      "en": "young",
+      "es": "joven",
+      "say": "iang"
+    },
+    {
+      "en": "started",
+      "es": "empecé",
+      "say": "STAR-tid"
+    },
+    {
+      "en": "back then",
+      "es": "en ese tiempo",
+      "say": "bak den",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "learned",
+      "options": [
+        "learned",
+        "started",
+        "wanted"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When did you start in health?",
+      "es": "¿Cuándo empezaste en salud?",
+      "say": "uen did iu start in jelz",
+      "answer": "p1",
+      "keywords": [
+        "started"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you want to be?",
+      "es": "¿Qué querías ser?",
+      "say": "uat did iu uant tu bi",
+      "answer": "p2",
+      "keywords": [
+        "wanted"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What do you do now?",
+      "es": "¿A qué te dedicas ahora?",
+      "say": "uat du iu du nau",
+      "answer": "p3",
+      "keywords": [
+        "now"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-47",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "health-45",
+      "phrase": "p1"
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "format": 2,
+  "id": "health-51",
+  "topic": "health",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia en salud",
+  "goal_es": "Vas a poder contar tu historia en salud: tu primer trabajo, qué estudiaste, dónde trabajas hoy y qué quieres lograr algún día.",
+  "slots": [
+    {
+      "id": "firstjob",
+      "type": "choice",
+      "ask_es": "¿Dónde fue tu primer trabajo?",
+      "options": [
+        {
+          "en": "at a hospital",
+          "es": "en un hospital",
+          "say": "at a JAS-pi-tal"
+        },
+        {
+          "en": "at a clinic",
+          "es": "en una clínica",
+          "say": "at a KLI-nik"
+        },
+        {
+          "en": "at a pharmacy",
+          "es": "en una farmacia",
+          "say": "at a FAR-ma-si"
+        },
+        {
+          "en": "in a store",
+          "es": "en una tienda",
+          "say": "in a stor"
+        },
+        {
+          "en": "in an office",
+          "es": "en una oficina",
+          "say": "in an O-fis"
+        },
+        {
+          "en": "in a restaurant",
+          "es": "en un restaurante",
+          "say": "in a RES-ta-rant"
+        }
+      ]
+    },
+    {
+      "id": "studied",
+      "type": "choice",
+      "ask_es": "¿Qué estudiaste, o cómo aprendiste?",
+      "options": [
+        {
+          "en": "nursing",
+          "es": "enfermería",
+          "say": "NER-sing"
+        },
+        {
+          "en": "medicine",
+          "es": "medicina",
+          "say": "ME-di-sin"
+        },
+        {
+          "en": "psychology",
+          "es": "psicología",
+          "say": "sai-KA-lo-yi"
+        },
+        {
+          "en": "physical therapy",
+          "es": "kinesiología",
+          "say": "FI-si-kal ZE-ra-pi"
+        },
+        {
+          "en": "on my own",
+          "es": "por mi cuenta",
+          "say": "on mai oun"
+        },
+        {
+          "en": "at night",
+          "es": "de noche",
+          "say": "at nait"
+        },
+        {
+          "en": "for years",
+          "es": "durante años",
+          "say": "for yirs"
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "type": "choice",
+      "ask_es": "¿Dónde trabajas?",
+      "options": [
+        {
+          "en": "at a hospital",
+          "es": "en un hospital",
+          "say": "at a JAS-pi-tal"
+        },
+        {
+          "en": "at a clinic",
+          "es": "en una clínica",
+          "say": "at a KLI-nik"
+        },
+        {
+          "en": "in primary care",
+          "es": "en atención primaria",
+          "say": "in PRAI-me-ri ker"
+        },
+        {
+          "en": "in elder care",
+          "es": "en cuidado de adultos mayores",
+          "say": "in EL-der ker"
+        },
+        {
+          "en": "in private practice",
+          "es": "en una consulta particular",
+          "say": "in PRAI-vet PRAK-tis"
+        },
+        {
+          "en": "in home care",
+          "es": "en atención a domicilio",
+          "say": "in joum ker"
+        }
+      ]
+    },
+    {
+      "id": "goal",
+      "type": "choice",
+      "ask_es": "¿Qué quieres lograr?",
+      "options": [
+        {
+          "en": "speak English",
+          "es": "hablar inglés",
+          "say": "spiik IN-glish"
+        },
+        {
+          "en": "help more people",
+          "es": "ayudar a más gente",
+          "say": "jelp mor PII-pol"
+        },
+        {
+          "en": "study more",
+          "es": "estudiar más",
+          "say": "STA-di mor"
+        },
+        {
+          "en": "work abroad",
+          "es": "trabajar en el extranjero",
+          "say": "uerk a-BROD"
+        },
+        {
+          "en": "learn more",
+          "es": "aprender más",
+          "say": "lern mor"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "My first job was {firstjob}.",
+      "es": "Mi primer trabajo fue {firstjob}.",
+      "say": "mai ferst yab uas {firstjob}"
+    },
+    {
+      "id": "p2",
+      "en": "Then I studied {studied}.",
+      "es": "Después estudié {studied}.",
+      "say": "den ai STA-did {studied}"
+    },
+    {
+      "id": "p3",
+      "en": "Today, I work {where}.",
+      "es": "Hoy trabajo {where}.",
+      "say": "tu-DEI ai uerk {where}"
+    },
+    {
+      "id": "p4",
+      "en": "How many years did you study?",
+      "es": "¿Cuántos años estudiaste?",
+      "say": "jau ME-ni yirs did iu STA-di",
+      "reply": {
+        "en": "Five years.",
+        "es": "Cinco años.",
+        "say": "faiv yirs"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "One day, I hope to {goal}.",
+      "es": "Algún día espero {goal}.",
+      "say": "uan dei ai joup tu {goal}"
+    }
+  ],
+  "words": [
+    {
+      "en": "study",
+      "es": "estudiar",
+      "say": "STA-di"
+    },
+    {
+      "en": "studied",
+      "es": "estudié",
+      "say": "STA-did"
+    },
+    {
+      "en": "years",
+      "es": "años",
+      "say": "yirs"
+    },
+    {
+      "en": "hope",
+      "es": "esperar (algo bueno)",
+      "say": "joup"
+    }
+  ],
+  "tip": {
+    "id": "story-order",
+    "title_es": "Después de cómo empezó, Then",
+    "scene_es": "Cuentas tu historia en salud.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "Then"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Then",
+        "When"
+      ]
+    },
+    "text_es": "Después de cómo empezó, sigue con «Then»: «después». Y al final, «Today».",
+    "why_es": "Una historia corta tiene tres pasos: cómo empezó, «My first job was…»; qué vino después, «Then I studied…»; y cómo es hoy, «Today, I work…»."
+  },
+  "listen": {
+    "title_es": "Dos personas cuentan cómo empezaron",
+    "lines": [
+      {
+        "who": "a",
+        "en": "How did you start in health?",
+        "es": "¿Cómo empezaste en salud?",
+        "say": "jau did iu start in jelz"
+      },
+      {
+        "who": "b",
+        "en": "I was a caregiver. Then I studied.",
+        "es": "Era [cuidador/a]. Después estudié.",
+        "say": "ai uas a KER-gui-ver den ai STA-did"
+      },
+      {
+        "who": "a",
+        "en": "Really? When?",
+        "es": "¿En serio? ¿Cuándo?",
+        "say": "RII-li uen"
+      },
+      {
+        "who": "b",
+        "en": "Many years ago.",
+        "es": "Hace muchos años.",
+        "say": "ME-ni yirs a-GOU"
+      }
+    ],
+    "about_es": [
+      "De cómo empezó a trabajar en salud",
+      "De lo que va a cocinar",
+      "De un partido de fútbol"
+    ],
+    "gloss": [
+      {
+        "en": "caregiver",
+        "es": "cuidador, cuidadora",
+        "say": "KER-gui-ver"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "first",
+      "es": "primero, primera",
+      "say": "ferst"
+    },
+    {
+      "en": "studied",
+      "es": "estudié",
+      "say": "STA-did"
+    },
+    {
+      "en": "my first day",
+      "es": "mi primer día",
+      "say": "mai ferst dei",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "work",
+      "options": [
+        "work",
+        "studied",
+        "was"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where was your first job?",
+      "es": "¿Dónde fue tu primer trabajo?",
+      "say": "uer uas ior ferst yab",
+      "answer": "p1",
+      "keywords": [
+        "first"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What did you study?",
+      "es": "¿Qué estudiaste?",
+      "say": "uat did iu STA-di",
+      "answer": "p2",
+      "keywords": [
+        "studied"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where do you work today?",
+      "es": "¿Dónde trabajas hoy?",
+      "say": "uer du iu uerk tu-DEI",
+      "answer": "p3",
+      "keywords": [
+        "today"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-49",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "health-49",
+      "phrase": "p3"
+    }
+  ]
+}
