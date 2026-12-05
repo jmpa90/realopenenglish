@@ -1,0 +1,15 @@
+Tus clases de Marketing digital están listas
+
+Hola, Catalina. Nos contaste que te interesa «marketing digital», y preparamos tres clases solo sobre eso. Ya están en tu página.
+
+Las frases hablan de lo que te gusta y de lo que quieres conocer del tema, para que puedas contarlo en inglés.
+
+Empezar con 📣 Marketing digital: /
+
+Las vas a ver en «Hoy», arriba de tu próxima clase. Si prefieres seguir como antes, también puedes.
+
+--
+Te llega porque pediste un aviso cuando tus clases propias estén listas (Sobre mí → Correos).
+Dejar de recibir estos avisos: /api/mail/unsubscribe?a=muestra&l=ready&s=0b6d5d201b8512c72a089f244c07fb05fb69ee8d
+Elegir qué correos recibo: /api/mail/prefs?a=muestra&s=f4592fcf9cbf87ae70bf795a4e84b347af377685
+Privacidad: /privacidad.html
