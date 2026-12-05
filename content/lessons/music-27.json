@@ -1,0 +1,86 @@
+{
+  "format": 2,
+  "id": "music-27",
+  "topic": "music",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi semana con música",
+  "goal_es": "Vas a poder contar qué haces con música puesta, qué te gusta escuchar en la noche, cada cuánto escuchas radio y preguntar cada cuánto alguien baila.",
+  "slots": [
+    {"id": "aftermus", "type": "choice", "ask_es": "Cuando pones música en la casa, ¿qué haces?", "options": [
+      {"en": "cook", "es": "cocino", "say": "kuk"},
+      {"en": "clean", "es": "hago aseo", "say": "kliin"},
+      {"en": "work", "es": "trabajo", "say": "uerk"},
+      {"en": "rest", "es": "descanso", "say": "rest"},
+      {"en": "read", "es": "leo", "say": "riid"},
+      {"en": "iron", "es": "plancho", "say": "AI-ern"}
+    ]},
+    {"id": "nightlike", "type": "choice", "ask_es": "¿Qué te gusta escuchar en la noche?", "options": [
+      {"en": "quiet music", "es": "música tranquila", "say": "KUAI-et MIU-sik"},
+      {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
+      {"en": "boleros", "es": "boleros", "say": "bo-LE-ros"},
+      {"en": "love songs", "es": "canciones románticas", "say": "lav songs"},
+      {"en": "jazz", "es": "jazz", "say": "yas"},
+      {"en": "the news", "es": "las noticias", "say": "de nus"}
+    ]},
+    {"id": "radiooften", "type": "choice", "ask_es": "¿Cada cuánto escuchas radio?", "options": [
+      {"en": "every day", "es": "todos los días", "say": "EV-ri dei"},
+      {"en": "every morning", "es": "todas las mañanas", "say": "EV-ri MOR-ning"},
+      {"en": "a lot", "es": "harto", "say": "a lat"},
+      {"en": "in the car", "es": "en el auto", "say": "in de kar"},
+      {"en": "sometimes", "es": "a veces", "say": "SAM-taims"},
+      {"en": "a little", "es": "poco", "say": "a LI-tol"}
+    ]},
+    {"id": "artist", "name_of": "person", "type": "name", "optional": true, "ask_es": "¿Quién es tu artista o banda favorita?", "placeholder_es": "Escribe el nombre"}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "First, I put on music. Then I {aftermus}.", "es": "Primero pongo música. Después {aftermus}.", "say": "ferst ai put on MIU-sik den ai {aftermus}"},
+    {"id": "p2", "en": "At night, I like to listen to {nightlike}.", "es": "En la noche me gusta escuchar {nightlike}.", "say": "at nait ai laik tu LI-sen tu {nightlike}"},
+    {"id": "p3", "en": "I listen to the radio {radiooften}.", "es": "Escucho radio {radiooften}.", "say": "ai LI-sen tu de REI-di-ou {radiooften}"},
+    {"id": "p4", "en": "How often do you dance?", "es": "¿Cada cuánto bailas?", "say": "jau O-fen du iu dans",
+     "reply": {"en": "Once a month.", "es": "Una vez al mes.", "say": "uans a manz"}},
+    {"id": "p5", "en": "I listen to {artist} every week.", "es": "Escucho a {artist} todas las semanas.", "say": "ai LI-sen tu {artist} EV-ri uiik", "skip": {"en": "I listen to music every week.", "es": "Escucho música todas las semanas.", "say": "ai LI-sen tu MIU-sik EV-ri uiik"}}
+  ],
+  "words": [
+    {"en": "First", "es": "primero", "say": "ferst"},
+    {"en": "put on", "es": "poner (música)", "say": "put on"},
+    {"en": "Then", "es": "después, luego", "say": "den"},
+    {"en": "night", "es": "noche", "say": "nait"},
+    {"en": "radio", "es": "radio", "say": "REI-di-ou"},
+    {"en": "often", "es": "seguido", "say": "O-fen", "note_es": "How often es «cada cuánto»."},
+    {"en": "every", "es": "todos, todas, cada", "say": "EV-ri", "note_es": "Every week es «todas las semanas»."}
+  ],
+  "tip": {
+    "id": "first-then",
+    "title_es": "First y después Then",
+    "scene_es": "Cuentas qué haces cuando pones música en la casa.",
+    "phrases": ["p1"],
+    "focus": ["Then"],
+    "show": {"kind": "missing", "options": ["Then", "First"]},
+    "text_es": "Para contar en orden: «First», primero, y después «Then».",
+    "why_es": "First es «primero» y then es «después» o «luego». Con las dos cuentas tu rutina en orden: «First, I put on music. Then I cook»."
+  },
+  "hunt": [
+    {"en": "radio", "es": "radio", "say": "REI-di-ou"},
+    {"en": "every", "es": "todos, cada", "say": "EV-ri"},
+    {"en": "good night", "es": "buenas noches", "say": "gud nait", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "radio", "options": ["radio", "night", "often"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do with music on?", "es": "¿Qué haces con música puesta?", "say": "uat du iu du uiz MIU-sik on", "answer": "p1", "keywords": ["first", "then"]},
+    {"id": "q2", "en": "What do you like at night?", "es": "¿Qué te gusta escuchar en la noche?", "say": "uat du iu laik at nait", "answer": "p2", "keywords": ["night"]},
+    {"id": "q3", "en": "Do you listen to the radio?", "es": "¿Escuchas radio?", "say": "du iu LI-sen tu de REI-di-ou", "answer": "p3", "keywords": ["radio"]}
+  ],
+  "review": [
+    {"lesson": "music-25", "phrase": "p1"},
+    {"lesson": "music-25", "phrase": "p3"},
+    {"lesson": "music-23", "phrase": "p2"}
+  ]
+}
