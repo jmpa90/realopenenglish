@@ -1,0 +1,268 @@
+{
+  "format": 2,
+  "id": "health-13",
+  "topic": "health",
+  "lesson": 13,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Y tú?",
+  "goal_es": "Vas a poder responder que sí o que no cuando te preguntan por tu trabajo, devolver la pregunta y reaccionar a lo que te cuentan.",
+  "slots": [
+    {
+      "id": "role",
+      "type": "choice",
+      "ask_es": "¿Cuál es tu profesión u oficio?",
+      "options": [
+        {
+          "en": "a nurse",
+          "es": "[enfermero/a]",
+          "say": "a ners"
+        },
+        {
+          "en": "a nursing assistant",
+          "es": "TENS",
+          "say": "a NER-sing a-SIS-tant"
+        },
+        {
+          "en": "a doctor",
+          "es": "[médico/a]",
+          "say": "a DAK-ter"
+        },
+        {
+          "en": "a dentist",
+          "es": "dentista",
+          "say": "a DEN-tist"
+        },
+        {
+          "en": "a physical therapist",
+          "es": "[kinesiólogo/a]",
+          "say": "a FI-si-kal ZE-ra-pist"
+        },
+        {
+          "en": "a midwife",
+          "es": "[matrón/a]",
+          "say": "a MID-uaif"
+        },
+        {
+          "en": "a psychologist",
+          "es": "[psicólogo/a]",
+          "say": "a sai-KA-lo-yist"
+        },
+        {
+          "en": "a caregiver",
+          "es": "[cuidador/a]",
+          "say": "a KER-gui-ver"
+        }
+      ]
+    },
+    {
+      "id": "off",
+      "type": "choice",
+      "ask_es": "¿Cuándo no trabajas?",
+      "options": [
+        {
+          "en": "nights",
+          "es": "de noche",
+          "say": "naits"
+        },
+        {
+          "en": "weekends",
+          "es": "los fines de semana",
+          "say": "UIIK-ends"
+        },
+        {
+          "en": "Sundays",
+          "es": "los domingos",
+          "say": "SAN-deis"
+        },
+        {
+          "en": "holidays",
+          "es": "los feriados",
+          "say": "JA-li-deis"
+        },
+        {
+          "en": "every day",
+          "es": "todos los días",
+          "say": "EV-ri dei"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Yes, I do. I'm {role}.",
+      "es": "Sí. Soy {role}.",
+      "say": "ies ai du aim {role}"
+    },
+    {
+      "id": "p2",
+      "en": "And you? What do you do?",
+      "es": "¿Y tú? ¿A qué te dedicas?",
+      "say": "and iu uat du iu du",
+      "reply": {
+        "en": "I'm a teacher.",
+        "es": "Soy profesora.",
+        "say": "aim a TII-cher"
+      }
+    },
+    {
+      "id": "p3",
+      "en": "I work with people. I help them.",
+      "es": "Trabajo con personas. Las ayudo.",
+      "say": "ai uerk uiz PII-pol ai jelp dem"
+    },
+    {
+      "id": "p4",
+      "en": "No, I don't. I don't work {off}.",
+      "es": "No. No trabajo {off}.",
+      "say": "nou ai dount ai dount uerk {off}"
+    },
+    {
+      "id": "p5",
+      "en": "Really? That's nice.",
+      "es": "¿En serio? Qué bueno.",
+      "say": "RII-li dats nais"
+    }
+  ],
+  "words": [
+    {
+      "en": "Yes, I do",
+      "es": "sí",
+      "say": "ies ai du",
+      "note_es": "Se repite el do de la pregunta. No basta con yes."
+    },
+    {
+      "en": "No",
+      "es": "no",
+      "say": "nou"
+    },
+    {
+      "en": "people",
+      "es": "gente, personas",
+      "say": "PII-pol"
+    },
+    {
+      "en": "them",
+      "es": "los, las (a ellos, a ellas)",
+      "say": "dem"
+    },
+    {
+      "en": "That's nice",
+      "es": "qué bueno, qué lindo",
+      "say": "dats nais"
+    }
+  ],
+  "tip": {
+    "id": "short-answers",
+    "title_es": "Para decir que sí, se repite el do",
+    "scene_es": "Te preguntan si trabajas en salud.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "do"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "do",
+        "work"
+      ]
+    },
+    "text_es": "Para decir que sí no basta «Yes». Se repite el «do» de la pregunta: «Yes, I do».",
+    "why_es": "En inglés la pregunta empieza con Do: «Do you work in health?». Para responder no basta con yes: se repite el do, «Yes, I do». Para decir que no: «No, I don't». Y para devolver la pregunta, «And you?»."
+  },
+  "hunt": [
+    {
+      "en": "people",
+      "es": "gente, personas",
+      "say": "PII-pol"
+    },
+    {
+      "en": "them",
+      "es": "los, las",
+      "say": "dem"
+    },
+    {
+      "en": "how about you",
+      "es": "¿y tú?",
+      "say": "jau a-BAUT iu",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "them",
+      "options": [
+        "them",
+        "work",
+        "with"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Do you work in health?",
+      "es": "¿Trabajas en salud?",
+      "say": "du iu uerk in jelz",
+      "answer": "p1",
+      "keywords": [
+        "yes"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Do you work with people?",
+      "es": "¿Trabajas con personas?",
+      "say": "du iu uerk uiz PII-pol",
+      "answer": "p3",
+      "keywords": [
+        "people"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you work {off}?",
+      "es": "¿Trabajas {off}?",
+      "say": "du iu uerk {off}",
+      "answer": "p4",
+      "keywords": [
+        "don't"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-1",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "health-3",
+      "phrase": "p2"
+    }
+  ]
+}

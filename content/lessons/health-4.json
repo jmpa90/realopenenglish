@@ -1,0 +1,287 @@
+{
+  "format": 2,
+  "id": "health-4",
+  "topic": "health",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué trabajo en salud",
+  "goal_es": "Vas a poder decir por qué trabajas en salud, qué te gusta mucho de tu trabajo y preguntarle a otra persona por qué trabaja en salud.",
+  "slots": [
+    {
+      "id": "why",
+      "type": "choice",
+      "ask_es": "¿Por qué trabajas en salud?",
+      "options": [
+        {
+          "en": "I like people",
+          "es": "me gusta la gente",
+          "say": "ai laik PII-pol"
+        },
+        {
+          "en": "I like helping",
+          "es": "me gusta ayudar",
+          "say": "ai laik JEL-ping"
+        },
+        {
+          "en": "it's important",
+          "es": "es importante",
+          "say": "its im-POR-tant"
+        },
+        {
+          "en": "it's interesting",
+          "es": "es interesante",
+          "say": "its IN-tres-ting"
+        },
+        {
+          "en": "I like science",
+          "es": "me gusta la ciencia",
+          "say": "ai laik SAI-ens"
+        },
+        {
+          "en": "I love it",
+          "es": "me encanta",
+          "say": "ai lav it"
+        }
+      ]
+    },
+    {
+      "id": "like",
+      "type": "choice",
+      "ask_es": "¿Qué te gusta más?",
+      "options": [
+        {
+          "en": "helping people",
+          "es": "ayudar a la gente",
+          "say": "JEL-ping PII-pol"
+        },
+        {
+          "en": "my job",
+          "es": "mi trabajo",
+          "say": "mai yab"
+        },
+        {
+          "en": "my team",
+          "es": "mi equipo",
+          "say": "mai tiim"
+        },
+        {
+          "en": "working with kids",
+          "es": "trabajar con niños",
+          "say": "UER-king uiz kids"
+        }
+      ]
+    },
+    {
+      "id": "mood",
+      "type": "choice",
+      "ask_es": "¿Cómo estás en el trabajo, la mayoría de los días?",
+      "options": [
+        {
+          "en": "happy",
+          "es": "[contento/a]",
+          "say": "JA-pi"
+        },
+        {
+          "en": "busy",
+          "es": "[ocupado/a]",
+          "say": "BI-si"
+        },
+        {
+          "en": "calm",
+          "es": "[tranquilo/a]",
+          "say": "kam"
+        },
+        {
+          "en": "tired",
+          "es": "[cansado/a]",
+          "say": "TAI-erd"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I work in health because {why}.",
+      "es": "Trabajo en salud porque {why}.",
+      "say": "ai uerk in jelz bi-KOS {why}"
+    },
+    {
+      "id": "p2",
+      "en": "I really like {like}.",
+      "es": "Me gusta mucho {like}.",
+      "say": "ai RII-li laik {like}"
+    },
+    {
+      "id": "p3",
+      "en": "My patients are very important to me.",
+      "es": "Mis pacientes son muy importantes para mí.",
+      "say": "mai PEI-shents ar VE-ri im-POR-tant tu mi"
+    },
+    {
+      "id": "p4",
+      "en": "I'm really {mood} at work.",
+      "es": "En el trabajo estoy muy {mood}.",
+      "say": "aim RII-li {mood} at uerk"
+    },
+    {
+      "id": "p5",
+      "en": "Why do you work in health?",
+      "es": "¿Por qué trabajas en salud?",
+      "say": "uai du iu uerk in jelz"
+    }
+  ],
+  "words": [
+    {
+      "en": "because",
+      "es": "porque",
+      "say": "bi-KOS"
+    },
+    {
+      "en": "in health",
+      "es": "en salud",
+      "say": "in jelz"
+    },
+    {
+      "en": "really",
+      "es": "de verdad, mucho",
+      "say": "RII-li"
+    },
+    {
+      "en": "very",
+      "es": "muy",
+      "say": "VE-ri"
+    },
+    {
+      "en": "to me",
+      "es": "para mí",
+      "say": "tu mi"
+    },
+    {
+      "en": "at work",
+      "es": "en el trabajo",
+      "say": "at uerk"
+    },
+    {
+      "en": "Why",
+      "es": "por qué",
+      "say": "uai"
+    }
+  ],
+  "tip": {
+    "id": "really-very",
+    "title_es": "Really antes de la acción, very antes de cómo es",
+    "scene_es": "Cuentas qué te gusta de tu trabajo.",
+    "phrases": [
+      "p2",
+      "p3"
+    ],
+    "focus": [
+      "really",
+      "very"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Really» va antes de la acción: «I really like». «Very» va antes de cómo es algo: «very important».",
+    "why_es": "En español decimos «me gusta mucho» y «muy importante». En inglés really va antes de la acción, «I really like my team», y very va antes de cómo es algo, «very important». Really también es «de verdad»."
+  },
+  "hunt": [
+    {
+      "en": "because",
+      "es": "porque",
+      "say": "bi-KOS"
+    },
+    {
+      "en": "very important",
+      "es": "muy importante",
+      "say": "VE-ri im-POR-tant"
+    },
+    {
+      "en": "you're doing great",
+      "es": "lo estás haciendo muy bien",
+      "say": "iur DU-ing greit",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "really",
+      "options": [
+        "really",
+        "very",
+        "because"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Why do you work in health?",
+      "es": "¿Por qué trabajas en salud?",
+      "say": "uai du iu uerk in jelz",
+      "answer": "p1",
+      "keywords": [
+        "because"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Do you like your job?",
+      "es": "¿Te gusta tu trabajo?",
+      "say": "du iu laik ior yab",
+      "answer": "p2",
+      "keywords": [
+        "really",
+        "like"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Are your patients important to you?",
+      "es": "¿Tus pacientes son importantes para ti?",
+      "say": "ar ior PEI-shents im-POR-tant tu iu",
+      "answer": "p3",
+      "keywords": [
+        "important"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-1",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "health-2",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "health-3",
+      "phrase": "p2"
+    }
+  ]
+}

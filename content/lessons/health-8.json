@@ -1,0 +1,340 @@
+{
+  "format": 2,
+  "id": "health-8",
+  "topic": "health",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo estuvo mi turno",
+  "goal_es": "Vas a poder contar dónde estuviste ayer, cómo fue tu día, cómo quedaste después del trabajo y cómo fue tu último turno.",
+  "slots": [
+    {
+      "id": "wasy",
+      "type": "choice",
+      "ask_es": "¿Dónde estuviste ayer?",
+      "options": [
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        },
+        {
+          "en": "at home",
+          "es": "en la casa",
+          "say": "at joum"
+        },
+        {
+          "en": "at the hospital",
+          "es": "en el hospital",
+          "say": "at de JAS-pi-tal"
+        },
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "with friends",
+          "es": "con amigos",
+          "say": "uiz frends"
+        }
+      ]
+    },
+    {
+      "id": "daywas",
+      "type": "choice",
+      "ask_es": "¿Cómo fue tu día ayer?",
+      "options": [
+        {
+          "en": "long",
+          "es": "un día largo",
+          "say": "long"
+        },
+        {
+          "en": "busy",
+          "es": "un día de mucho trabajo",
+          "say": "BI-si"
+        },
+        {
+          "en": "quiet",
+          "es": "un día tranquilo",
+          "say": "KUAI-et"
+        },
+        {
+          "en": "good",
+          "es": "un buen día",
+          "say": "gud"
+        },
+        {
+          "en": "hard",
+          "es": "un día difícil",
+          "say": "jard"
+        },
+        {
+          "en": "normal",
+          "es": "un día normal",
+          "say": "NOR-mal"
+        }
+      ]
+    },
+    {
+      "id": "feltw",
+      "type": "choice",
+      "ask_es": "¿Cómo quedaste después de tu último día de trabajo?",
+      "options": [
+        {
+          "en": "tired",
+          "es": "[cansado/a]",
+          "say": "TAI-erd"
+        },
+        {
+          "en": "happy",
+          "es": "[contento/a]",
+          "say": "JA-pi"
+        },
+        {
+          "en": "calm",
+          "es": "[tranquilo/a]",
+          "say": "kam"
+        },
+        {
+          "en": "hungry",
+          "es": "con hambre",
+          "say": "JAN-gri"
+        },
+        {
+          "en": "sleepy",
+          "es": "con sueño",
+          "say": "SLII-pi"
+        },
+        {
+          "en": "fine",
+          "es": "bien",
+          "say": "fain"
+        }
+      ]
+    },
+    {
+      "id": "lastsh",
+      "type": "choice",
+      "ask_es": "¿Cómo fue tu último turno?",
+      "options": [
+        {
+          "en": "long",
+          "es": "largo",
+          "say": "long"
+        },
+        {
+          "en": "short",
+          "es": "corto",
+          "say": "short"
+        },
+        {
+          "en": "quiet",
+          "es": "tranquilo",
+          "say": "KUAI-et"
+        },
+        {
+          "en": "busy",
+          "es": "de mucho trabajo",
+          "say": "BI-si"
+        },
+        {
+          "en": "hard",
+          "es": "difícil",
+          "say": "jard"
+        },
+        {
+          "en": "good",
+          "es": "bueno",
+          "say": "gud"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I was {wasy} yesterday.",
+      "es": "Ayer estuve {wasy}.",
+      "say": "ai uas {wasy} IES-ter-dei"
+    },
+    {
+      "id": "p2",
+      "en": "It was a {daywas} day.",
+      "es": "Fue {daywas}.",
+      "say": "it uas a {daywas} dei"
+    },
+    {
+      "id": "p3",
+      "en": "I was {feltw} after work.",
+      "es": "Después del trabajo estaba {feltw}.",
+      "say": "ai uas {feltw} AF-ter uerk"
+    },
+    {
+      "id": "p4",
+      "en": "How was your shift?",
+      "es": "¿Cómo estuvo tu turno?",
+      "say": "jau uas ior shift"
+    },
+    {
+      "id": "p5",
+      "en": "My last shift was {lastsh}.",
+      "es": "Mi último turno fue {lastsh}.",
+      "say": "mai last shift uas {lastsh}"
+    }
+  ],
+  "words": [
+    {
+      "en": "I was",
+      "es": "estuve, estaba, fui",
+      "say": "ai uas"
+    },
+    {
+      "en": "yesterday",
+      "es": "ayer",
+      "say": "IES-ter-dei"
+    },
+    {
+      "en": "It was",
+      "es": "fue, estuvo",
+      "say": "it uas"
+    },
+    {
+      "en": "after",
+      "es": "después de",
+      "say": "AF-ter"
+    },
+    {
+      "en": "your",
+      "es": "tu, tus",
+      "say": "ior"
+    },
+    {
+      "en": "shift",
+      "es": "turno",
+      "say": "shift"
+    },
+    {
+      "en": "last",
+      "es": "último, última",
+      "say": "last"
+    }
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Was: así se cuenta cómo estuvo",
+    "scene_es": "Cuentas cómo fue tu día de ayer.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "was"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "was",
+        "is"
+      ]
+    },
+    "text_es": "Para contar lo que ya pasó, «is» y «am» cambian a «was».",
+    "why_es": "Para hablar de algo que ya pasó, is cambia a was: «It is a long day» pasa a «It was a long day». Para hablar de ti también es was: «I was at work». En español hay varias formas (fue, estuvo, era, estaba); en inglés basta con was."
+  },
+  "hunt": [
+    {
+      "en": "yesterday",
+      "es": "ayer",
+      "say": "IES-ter-dei"
+    },
+    {
+      "en": "shift",
+      "es": "turno",
+      "say": "shift"
+    },
+    {
+      "en": "long day",
+      "es": "día largo",
+      "say": "long dei",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "was",
+      "options": [
+        "was",
+        "after",
+        "last"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where were you yesterday?",
+      "es": "¿Dónde estuviste ayer?",
+      "say": "uer uer iu IES-ter-dei",
+      "answer": "p1",
+      "keywords": [
+        "was"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How was your day yesterday?",
+      "es": "¿Cómo estuvo tu día ayer?",
+      "say": "jau uas ior dei IES-ter-dei",
+      "answer": "p2",
+      "keywords": [
+        "was"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How were you after work?",
+      "es": "¿Cómo quedaste después del trabajo?",
+      "say": "jau uer iu AF-ter uerk",
+      "answer": "p3",
+      "keywords": [
+        "after"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "health-7",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "health-5",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "health-4",
+      "phrase": "p2"
+    }
+  ]
+}

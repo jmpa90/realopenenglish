@@ -119,7 +119,7 @@
       "broad": ["corredor de propiedades", "corredora de propiedades", "inmobiliari*", "seguros"]
     },
     {
-      "id": "health", "kind": "job", "name_es": "Salud", "emoji": "🩺", "sessions": 3,
+      "id": "health", "kind": "job", "name_es": "Salud", "emoji": "🩺", "sessions": 12,
       "search_en": ["English for nurses", "a day in the life of a nurse"],
       "keywords": ["salud", "enfermer*", "medic*", "doctor", "doctora", "doctores", "hospital*", "clinica*", "consultorio", "cesfam", "posta", "paramedic*", "tens", "kinesiolog*", "kine", "dentista*", "odontolog*", "matron*", "nutricionista*", "nutricion", "psicolog*", "fonoaudiolog*", "terapeuta*", "terapia ocupacional", "paciente*", "cuidador*", "cuido a", "adultos mayores", "farmaceutic*", "urgencia*", "ambulancia", "samu"],
       "broad": ["kinesiolog*", "kine", "dentista*", "odontolog*", "matron*", "nutricionista*", "nutricion", "psicolog*", "fonoaudiolog*", "terapeuta*", "terapia ocupacional", "farmaceutic*"]
