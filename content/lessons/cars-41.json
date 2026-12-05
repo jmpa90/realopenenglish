@@ -1,0 +1,56 @@
+{
+  "format": 2,
+  "id": "cars-41",
+  "topic": "cars",
+  "lesson": 41,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que siento y lo que pienso",
+  "goal_es": "Vas a poder decir cómo te sientes en el tráfico, cuál crees que es la mejor marca, qué piensas de los autos eléctricos y preguntar una opinión.",
+  "slots": [
+    {"id": "carfeel", "type": "choice", "ask_es": "¿Cómo te sientes cuando hay mucho tráfico?", "options": [{"en": "calm", "es": "[tranquilo/a]", "say": "kam"}, {"en": "nervous", "es": "[nervioso/a]", "say": "NER-vas"}, {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}, {"en": "bored", "es": "[aburrido/a]", "say": "bord"}, {"en": "angry", "es": "[enojado/a]", "say": "AN-gri"}, {"en": "fine", "es": "bien", "say": "fain"}]},
+    {"id": "brand", "name_of": "brand", "type": "choice", "ask_es": "¿Cuál es tu marca favorita?", "other": true, "options": [{"en": "Toyota", "es": "Toyota", "say": "toi-OU-ta"}, {"en": "Ford", "es": "Ford", "say": "ford"}, {"en": "Chevrolet", "es": "Chevrolet", "say": "she-vro-LEI"}, {"en": "BMW", "es": "BMW", "say": "bi-em-DA-bol-iu"}, {"en": "Porsche", "es": "Porsche", "say": "POR-sha"}, {"en": "Subaru", "es": "Subaru", "say": "SU-ba-ru"}, {"en": "Honda", "es": "Honda", "say": "JAN-da"}, {"en": "Yamaha", "es": "Yamaha", "say": "IA-ma-ja"}]},
+    {"id": "ecars", "type": "choice", "ask_es": "¿Qué piensas de los autos eléctricos?", "options": [{"en": "the future", "es": "el futuro", "say": "de FIU-cher"}, {"en": "great", "es": "muy buenos", "say": "greit"}, {"en": "boring", "es": "aburridos", "say": "BO-ring"}, {"en": "expensive", "es": "caros", "say": "ik-SPEN-siv"}, {"en": "quiet", "es": "silenciosos", "say": "KUAI-et"}, {"en": "OK", "es": "aceptables", "say": "ou-KEI"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I feel {carfeel} in traffic.", "es": "En el tráfico me siento {carfeel}.", "say": "ai fiil {carfeel} in TRA-fik"},
+    {"id": "p2", "en": "I think {brand} is the best.", "es": "Creo que {brand} es la mejor.", "say": "ai zink {brand} is de best"},
+    {"id": "p3", "en": "I think electric cars are {ecars}.", "es": "Creo que los autos eléctricos son {ecars}.", "say": "ai zink i-LEK-trik kars ar {ecars}"},
+    {"id": "p4", "en": "Do you think it's a good car?", "es": "¿Crees que es un buen auto?", "say": "du iu zink its a gud kar", "reply": {"en": "I don't think so.", "es": "Yo creo que no.", "say": "ai dount zink sou"}},
+    {"id": "p5", "en": "It's very expensive, so I'm going to wait.", "es": "Es muy caro, así que voy a esperar.", "say": "its VE-ri ik-SPEN-siv sou aim GOU-ing tu ueit"}
+  ],
+  "words": [
+    {"en": "I feel", "es": "me siento", "say": "ai fiil"},
+    {"en": "I think", "es": "creo que, pienso que", "say": "ai zink"},
+    {"en": "the best", "es": "lo mejor, la mejor", "say": "de best"},
+    {"en": "electric", "es": "eléctrico, eléctrica", "say": "i-LEK-trik"},
+    {"en": "good", "es": "bueno, buena", "say": "gud"},
+    {"en": "so", "es": "así que", "say": "sou"},
+    {"en": "wait", "es": "esperar", "say": "ueit"}
+  ],
+  "tip": {"id": "i-think", "title_es": "Creo que: I think", "scene_es": "Te preguntan cuál es la mejor marca.", "phrases": ["p2"], "focus": ["I think"], "show": {"kind": "place"}, "text_es": "Tu opinión empieza con «I think». Después va la frase completa, sin «que»."},
+  "sound": {"id": "th-z", "title_es": "La th de think", "text_es": "En think, la punta de la lengua sale un poco entre los dientes y sopla.", "why_es": "No es una t ni una s. Pon la punta de la lengua entre los dientes, sin morder, y deja salir el aire. Sin eso, think puede sonar a «sink».", "words": [{"en": "think", "say": "zink", "mark": "th", "mark_say": "z"}]},
+  "hunt": [
+    {"en": "I think", "es": "creo que", "say": "ai zink"},
+    {"en": "the best", "es": "lo mejor, la mejor", "say": "de best"},
+    {"en": "game changer", "es": "algo que lo cambia todo", "say": "gueim CHEIN-yer", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "electric", "options": ["electric", "wait", "so"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "so", "options": ["so", "good", "best"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How do you feel in traffic?", "es": "¿Cómo te sientes en el tráfico?", "say": "jau du iu fiil in TRA-fik", "answer": "p1", "keywords": ["feel"]},
+    {"id": "q2", "en": "What's the best brand?", "es": "¿Cuál es la mejor marca?", "say": "uats de best brand", "answer": "p2", "keywords": ["think", "best"]},
+    {"id": "q3", "en": "What do you think of electric cars?", "es": "¿Qué piensas de los autos eléctricos?", "say": "uat du iu zink ov i-LEK-trik kars", "answer": "p3", "keywords": ["think", "electric"]}
+  ],
+  "review": [
+    {"lesson": "cars-39", "phrase": "p1"},
+    {"lesson": "cars-37", "phrase": "p1"},
+    {"lesson": "cars-4", "phrase": "p1"}
+  ]
+}
