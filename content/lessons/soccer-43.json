@@ -92,12 +92,12 @@
     {
       "id": "p1",
       "en": "What do you think of the game?",
-      "es": "¿Qué te parece el partido?",
+      "es": "¿Qué te pareció el partido?",
       "say": "uat du iu zink ov de gueim",
       "reply": {
-        "en": "I think it's very good.",
-        "es": "Creo que está muy bueno.",
-        "say": "ai zink its VE-ri gud"
+        "en": "I think it was great.",
+        "es": "Creo que estuvo muy bueno.",
+        "say": "ai zink it uas greit"
       }
     },
     {

@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "¿Cuánto cuesta una entrada?",
-  "goal_es": "Vas a poder preguntar cuánto cuesta una entrada, decir el precio en pesos y si te parece caro, y pedir tus entradas.",
+  "goal_es": "Vas a poder preguntar cuánto cuestan las entradas y una camiseta, decir el precio en pesos y si te parece caro, y pedir tus entradas.",
   "slots": [
     {
       "id": "price",
@@ -59,43 +59,6 @@
           "en": "OK",
           "es": "un precio justo",
           "say": "ou-KEI"
-        }
-      ]
-    },
-    {
-      "id": "age",
-      "type": "choice",
-      "ask_es": "¿Cuántos años tienes, más o menos?",
-      "options": [
-        {
-          "en": "twenty",
-          "es": "veinte",
-          "say": "TUEN-ti"
-        },
-        {
-          "en": "thirty",
-          "es": "treinta",
-          "say": "ZER-ti"
-        },
-        {
-          "en": "forty",
-          "es": "cuarenta",
-          "say": "FOR-ti"
-        },
-        {
-          "en": "fifty",
-          "es": "cincuenta",
-          "say": "FIF-ti"
-        },
-        {
-          "en": "sixty",
-          "es": "sesenta",
-          "say": "SIKS-ti"
-        },
-        {
-          "en": "seventy",
-          "es": "setenta",
-          "say": "SE-ven-ti"
         }
       ]
     },
@@ -153,9 +116,14 @@
     },
     {
       "id": "p4",
-      "en": "I'm over {age}, and I love soccer.",
-      "es": "Tengo más de {age} y me encanta el fútbol.",
-      "say": "aim OU-ver {age} and ai lav SA-ker"
+      "en": "How much is a team shirt?",
+      "es": "¿Cuánto cuesta una camiseta del equipo?",
+      "say": "jau mach is a tiim shert",
+      "reply": {
+        "en": "Forty thousand pesos.",
+        "es": "Cuarenta mil pesos.",
+        "say": "FOR-ti ZAU-sand PEI-sous"
+      }
     },
     {
       "id": "p5",
@@ -185,12 +153,6 @@
       "en": "for me",
       "es": "para mí",
       "say": "for mi"
-    },
-    {
-      "en": "I'm over",
-      "es": "tengo más de",
-      "say": "aim OU-ver",
-      "note_es": "Para la edad no se dice «tengo»: se dice I'm."
     }
   ],
   "tip": {
@@ -243,11 +205,11 @@
     {
       "type": "fill_gap",
       "phrase": "p4",
-      "gap": "over",
+      "gap": "shirt",
       "options": [
-        "over",
-        "much",
-        "tickets"
+        "shirt",
+        "tickets",
+        "for"
       ]
     },
     {
