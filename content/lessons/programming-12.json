@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "programming-12",
+  "topic": "programming",
+  "lesson": 12,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Mi semana de programación",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 7 a 11 y a contar tu semana en un minuto.",
+  "review": [
+    {"lesson": "programming-9", "phrase": "p1"},
+    {"lesson": "programming-11", "phrase": "p1"},
+    {"lesson": "programming-8", "phrase": "p1"},
+    {"lesson": "programming-7", "phrase": "p1"},
+    {"lesson": "programming-10", "phrase": "p1"},
+    {"lesson": "programming-11", "phrase": "p3"},
+    {"lesson": "programming-9", "phrase": "p2"},
+    {"lesson": "programming-10", "phrase": "p3"},
+    {"lesson": "programming-8", "phrase": "p3"},
+    {"lesson": "programming-7", "phrase": "p3"},
+    {"lesson": "programming-11", "phrase": "p2"},
+    {"lesson": "programming-8", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"lesson": "programming-9", "question": "q1"},
+    {"lesson": "programming-11", "question": "q1"},
+    {"lesson": "programming-8", "question": "q1"},
+    {"lesson": "programming-7", "question": "q1"},
+    {"lesson": "programming-10", "question": "q1"}
+  ]
+}

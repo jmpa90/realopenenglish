@@ -1,0 +1,76 @@
+{
+  "format": 2,
+  "id": "programming-15",
+  "topic": "programming",
+  "lesson": 15,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuando no entiendo",
+  "goal_es": "Vas a poder pedir que te hablen más lento y que te repitan, decir cuánto inglés hablas, preguntar un nombre y presentarte.",
+  "slots": [
+    {"id": "lang", "type": "choice", "ask_es": "¿Cuánto inglés hablas hoy?", "options": [
+      {"en": "a little English", "es": "un poco de inglés", "say": "a LI-tol IN-glish"},
+      {"en": "some English", "es": "algo de inglés", "say": "sam IN-glish"},
+      {"en": "Spanish and English", "es": "español e inglés", "say": "SPA-nish and IN-glish"}
+    ]},
+    {"id": "role", "type": "choice", "ask_es": "¿Cuál te describe mejor hoy?", "options": [
+      {"en": "a developer", "es": "[desarrollador/a]", "say": "a di-VE-lo-per"},
+      {"en": "a programmer", "es": "[programador/a]", "say": "a PROU-gra-mer"},
+      {"en": "a software engineer", "es": "[ingeniero/a] de software", "say": "a SOFT-uer en-yi-NIR"},
+      {"en": "a web developer", "es": "[desarrollador/a] web", "say": "a ueb di-VE-lo-per"},
+      {"en": "a QA engineer", "es": "[ingeniero/a] de QA", "say": "a kiu-EI en-yi-NIR"},
+      {"en": "a DevOps engineer", "es": "[ingeniero/a] DevOps", "say": "a DEV-aps en-yi-NIR"},
+      {"en": "a support technician", "es": "[técnico/a] de soporte", "say": "a sa-PORT tek-NI-shan"},
+      {"en": "a student", "es": "estudiante", "say": "a STU-dent"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Sorry? Slowly, please.", "es": "¿Perdón? Más lento, por favor.", "say": "SA-ri SLOU-li pliis"},
+    {"id": "p2", "en": "Can you say that again, please?", "es": "¿Puedes repetir eso, por favor?", "say": "kan iu sei dat a-GUEN pliis", "reply": {"en": "Sure. No problem.", "es": "Claro. No hay problema.", "say": "shur nou PRA-blem"}},
+    {"id": "p3", "en": "I speak {lang}.", "es": "Hablo {lang}.", "say": "ai spiik {lang}"},
+    {"id": "p4", "en": "What's your name?", "es": "¿Cómo te llamas?", "say": "uats ior neim", "reply": {"en": "I'm Sam.", "es": "Soy Sam.", "say": "aim sam"}},
+    {"id": "p5", "en": "I'm {role}. Nice to meet you.", "es": "Soy {role}. Mucho gusto.", "say": "aim {role} nais tu miit iu"}
+  ],
+  "words": [
+    {"en": "Sorry", "es": "¿perdón?, ¿cómo?", "say": "SA-ri", "note_es": "Dicho con tono de pregunta, pide que repitan."},
+    {"en": "Slowly, please", "es": "más lento, por favor", "say": "SLOU-li pliis"},
+    {"en": "say that again", "es": "decir eso de nuevo", "say": "sei dat a-GUEN"},
+    {"en": "I speak", "es": "hablo", "say": "ai spiik"},
+    {"en": "What's", "es": "qué es, cuál es", "say": "uats", "note_es": "Es la forma corta de What is."},
+    {"en": "name", "es": "nombre", "say": "neim"},
+    {"en": "Nice", "es": "qué bueno, un gusto", "say": "nais"},
+    {"en": "meet you", "es": "conocerte", "say": "miit iu", "note_es": "Nice to meet you es «mucho gusto»."}
+  ],
+  "tip": {
+    "id": "repair",
+    "title_es": "Si no entiendes, dos palabras bastan",
+    "scene_es": "En una llamada alguien te habla en inglés muy rápido.",
+    "phrases": ["p1"],
+    "focus": ["Sorry", "Slowly"],
+    "show": {"kind": "match", "chunks": [{"es": "¿Perdón?", "en": "Sorry?"}, {"es": "Más lento,", "en": "Slowly,"}, {"es": "por favor.", "en": "please."}]},
+    "text_es": "No hace falta una frase larga. Con dos palabras la otra persona repite más lento.",
+    "why_es": "Cuando no entiendes, no hace falta armar una frase larga ni pedir disculpas. Basta con «Sorry?», con tono de pregunta, y «Slowly, please». Es normal y la otra persona repite más lento."
+  },
+  "hunt": [
+    {"en": "slowly", "es": "más lento", "say": "SLOU-li"},
+    {"en": "again", "es": "de nuevo", "say": "a-GUEN"},
+    {"en": "one more time", "es": "una vez más", "say": "uan mor taim", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "again", "options": ["again", "name", "speak"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you speak English?", "es": "¿Hablas inglés?", "say": "du iu spiik IN-glish", "answer": "p3", "keywords": ["speak"]},
+    {"id": "q2", "en": "Do you understand me?", "es": "¿Me entiendes?", "say": "du iu an-der-STAND mi", "answer": "p1", "keywords": ["slowly", "please"]},
+    {"id": "q3", "en": "What do you do?", "es": "¿A qué te dedicas?", "say": "uat du iu du", "answer": "p5", "keywords": ["nice", "meet"]}
+  ],
+  "review": [
+    {"lesson": "programming-11", "phrase": "p3"},
+    {"lesson": "programming-1", "phrase": "p1"}
+  ]
+}

@@ -102,7 +102,7 @@
       "keywords": ["data science", "data sciense", "datascience", "data scientist", "data cientist", "datascientist", "cientifico de datos", "cientifica de datos", "ciencia de datos", "ciencias de datos", "analista de datos", "analisis de datos", "analitica*", "data analyst", "data analytics", "data engineer", "ingeniero de datos", "ingeniera de datos", "machine learning", "aprendizaje automatico", "inteligencia artificial", "ia", "big data", "estadistic*", "python", "phyton", "sql", "power bi", "powerbi", "tableau", "dashboard*", "modelos predictivos", "datos", "data"]
     },
     {
-      "id": "programming", "kind": "job", "name_es": "Programación y tecnología", "emoji": "💻", "sessions": 3,
+      "id": "programming", "kind": "job", "name_es": "Programación y tecnología", "emoji": "💻", "sessions": 12,
       "search_en": ["coding for beginners", "day in the life of a programmer"],
       "keywords": ["programador*", "programacion", "programar", "programo", "desarrollador*", "developer", "dev", "software", "informatic*", "computacion", "computador*", "en sistemas", "de sistemas", "codigo", "codear", "backend", "back end", "frontend", "front end", "full stack", "fullstack", "javascript", "java", "react", "web", "desarrollo web", "desarrollo de apps", "aplicaciones moviles", "soporte tecnico", "soporte ti", "area ti", "tecnologia*", "ciberseguridad", "devops", "cloud", "aws", "qa", "tester", "linux", "github", "hacker*", "tech"]
     },

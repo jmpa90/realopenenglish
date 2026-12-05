@@ -1,0 +1,81 @@
+{
+  "format": 2,
+  "id": "programming-47",
+  "topic": "programming",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Así está mejor?",
+  "goal_es": "Vas a poder comparar tu código nuevo con el de antes, comparar programar con el inglés, preguntar si algo quedó mejor y proponer otro intento.",
+  "slots": [
+    {"id": "comp", "type": "choice", "ask_es": "¿Cómo es tu código nuevo comparado con el de antes?", "options": [
+      {"en": "better", "es": "mejor", "say": "BE-ter"},
+      {"en": "faster", "es": "más rápido", "say": "FAS-ter"},
+      {"en": "shorter", "es": "más corto", "say": "SHOR-ter"},
+      {"en": "cleaner", "es": "más limpio", "say": "KLII-ner"},
+      {"en": "simpler", "es": "más simple", "say": "SIM-pler"},
+      {"en": "easier to read", "es": "más fácil de leer", "say": "II-si-er tu riid"}
+    ]},
+    {"id": "cmp", "type": "choice", "ask_es": "Para ti, programar comparado con el inglés es…", "options": [
+      {"en": "easier", "es": "más fácil", "say": "II-si-er"},
+      {"en": "harder", "es": "más difícil", "say": "JAR-der"},
+      {"en": "more fun", "es": "más entretenido", "say": "mor fan"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "My new code is {comp} than before.", "es": "Mi código nuevo es {comp} que antes.", "say": "mai nu koud is {comp} dan bi-FOR"},
+    {"id": "p2", "en": "I think code is {cmp} than English.", "es": "Creo que programar es {cmp} que el inglés.", "say": "ai zink koud is {cmp} dan IN-glish"},
+    {"id": "p3", "en": "Is this better?", "es": "¿Así está mejor?", "say": "is dis BE-ter", "reply": {"en": "Yes, it's much better.", "es": "Sí, está mucho mejor.", "say": "ies its mach BE-ter"}},
+    {"id": "p4", "en": "Let's try it again.", "es": "Probemos de nuevo.", "say": "lets trai it a-GUEN"},
+    {"id": "p5", "en": "I'll do it better next time.", "es": "La próxima vez lo hago mejor.", "say": "ail du it BE-ter nekst taim"}
+  ],
+  "words": [
+    {"en": "than", "es": "que (al comparar)", "say": "dan"},
+    {"en": "before", "es": "antes", "say": "bi-FOR"},
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "try", "es": "probar, intentar", "say": "trai"},
+    {"en": "next time", "es": "la próxima vez", "say": "nekst taim"}
+  ],
+  "tip": {
+    "id": "comparing",
+    "title_es": "Al comparar, «que» es than",
+    "scene_es": "Muestras una versión nueva de tu código.",
+    "phrases": ["p1"],
+    "focus": ["than"],
+    "show": {"kind": "missing", "options": ["than", "that"]},
+    "text_es": "Para comparar, «que» se dice «than»: «better than before».",
+    "why_es": "En español decimos «mejor que antes» y «más rápido que antes». En inglés ese «que» es than: «better than before», «faster than before». That es otro «que» y no sirve para comparar."
+  },
+  "listen": {
+    "title_es": "Dos personas comparan dos versiones",
+    "lines": [
+      {"who": "a", "en": "Is this better?", "es": "¿Así está mejor?", "say": "is dis BE-ter"},
+      {"who": "b", "en": "Yes, it's much better than before.", "es": "Sí, está mucho mejor que antes.", "say": "ies its mach BE-ter dan bi-FOR"},
+      {"who": "a", "en": "I think it's too long.", "es": "Yo creo que es demasiado largo.", "say": "ai zink its tu long"},
+      {"who": "b", "en": "Let's try it again together.", "es": "Probemos de nuevo en conjunto.", "say": "lets trai it a-GUEN tu-GUE-der"}
+    ],
+    "about_es": ["De si algo quedó mejor que antes", "Del precio de un curso", "De un día libre"]
+  },
+  "hunt": [
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "than", "es": "que", "say": "dan"},
+    {"en": "best practice", "es": "buena práctica", "say": "best PRAK-tis", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "try", "options": ["try", "than", "before"]},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "than", "options": ["than", "next", "try"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Is your new code better?", "es": "¿Tu código nuevo es mejor?", "say": "is ior nu koud BE-ter", "answer": "p1", "keywords": ["than", "before"]},
+    {"id": "q2", "en": "Is code easier than English?", "es": "¿Programar es más fácil que el inglés?", "say": "is koud II-si-er dan IN-glish", "answer": "p2", "keywords": ["think", "than"]},
+    {"id": "q3", "en": "Can you do it again?", "es": "¿Lo puedes hacer de nuevo?", "say": "kan iu du it a-GUEN", "answer": "p5", "keywords": ["next", "time"]}
+  ],
+  "review": [
+    {"lesson": "programming-45", "phrase": "p1"},
+    {"lesson": "programming-41", "phrase": "p2"}
+  ]
+}

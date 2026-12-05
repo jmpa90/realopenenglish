@@ -46,7 +46,7 @@
     {"en": "My job is", "es": "mi trabajo es", "say": "mai yab is", "note_es": "My es «mi», job es «trabajo» o «empleo», is es «es»."},
     {"en": "It's", "es": "es, está", "say": "its", "note_es": "Forma corta de It is. En inglés no se puede omitir."},
     {"en": "not easy", "es": "no fácil", "say": "nat II-si", "note_es": "Not es «no» y easy es «fácil»."},
-    {"en": "code", "es": "código", "say": "koud"},
+    {"en": "code", "es": "código", "say": "koud", "note_es": "También es la acción: I code es «programo»."},
     {"en": "never", "es": "nunca", "say": "NE-ver"},
     {"en": "perfect", "es": "perfecto", "say": "PER-fekt"}
   ],

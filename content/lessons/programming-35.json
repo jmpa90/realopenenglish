@@ -1,0 +1,82 @@
+{
+  "format": 2,
+  "id": "programming-35",
+  "topic": "programming",
+  "lesson": 35,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Revisión de código",
+  "goal_es": "Vas a poder pedir que revisen tu código, decir que tienes una pregunta, pedir que te expliquen algo y agradecer la revisión.",
+  "slots": [
+    {"id": "qabout", "type": "choice", "ask_es": "¿Sobre qué tienes una pregunta?", "options": [
+      {"en": "this line", "es": "esta línea", "say": "dis lain"},
+      {"en": "this function", "es": "esta función", "say": "dis FANK-shon"},
+      {"en": "this error", "es": "este error", "say": "dis E-ror"},
+      {"en": "the tests", "es": "las pruebas", "say": "de tests"},
+      {"en": "your comment", "es": "tu comentario", "say": "ior KA-ment"},
+      {"en": "this file", "es": "este archivo", "say": "dis fail"}
+    ]},
+    {"id": "revw", "type": "choice", "ask_es": "¿Qué agradeces después de una revisión?", "options": [
+      {"en": "review", "es": "la revisión", "say": "ri-VIU"},
+      {"en": "feedback", "es": "los comentarios", "say": "FIID-bak"},
+      {"en": "help", "es": "la ayuda", "say": "jelp"},
+      {"en": "tips", "es": "los consejos", "say": "tips"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Can you review my code, please?", "es": "¿Puedes revisar mi código, por favor?", "say": "kan iu ri-VIU mai koud pliis", "reply": {"en": "Sure. I can do it today.", "es": "Claro. Lo puedo hacer hoy.", "say": "shur ai kan du it tu-DEI"}},
+    {"id": "p2", "en": "I'd like to ask a question.", "es": "Quisiera hacer una pregunta.", "say": "aid laik tu ask a KUES-chon"},
+    {"id": "p3", "en": "I have a question about {qabout}.", "es": "Tengo una pregunta sobre {qabout}.", "say": "ai jav a KUES-chon a-BAUT {qabout}"},
+    {"id": "p4", "en": "Can you explain it, please?", "es": "¿Me lo puedes explicar, por favor?", "say": "kan iu ik-SPLEIN it pliis", "reply": {"en": "Sure. Look at this line.", "es": "Claro. Mira esta línea.", "say": "shur luk at dis lain"}},
+    {"id": "p5", "en": "Thanks for the {revw}.", "es": "Gracias por {revw}.", "say": "zanks for de {revw}"}
+  ],
+  "words": [
+    {"en": "review", "es": "revisar; revisión", "say": "ri-VIU"},
+    {"en": "I'd like", "es": "quisiera, me gustaría", "say": "aid laik", "note_es": "Más amable que I want."},
+    {"en": "question", "es": "pregunta", "say": "KUES-chon"},
+    {"en": "explain", "es": "explicar", "say": "ik-SPLEIN"},
+    {"en": "Thanks", "es": "gracias", "say": "zanks"}
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Para pedir con amabilidad, I'd like",
+    "scene_es": "En una reunión quieres preguntar algo.",
+    "phrases": ["p2"],
+    "focus": ["I'd like"],
+    "show": {"kind": "missing", "options": ["I'd like", "I want"]},
+    "text_es": "«I'd like» pide con amabilidad. «I want» suena más seco.",
+    "why_es": "«I want to ask a question» se entiende, pero suena a exigencia. «I'd like to ask a question» es lo que dice la gente en una reunión o en una revisión. Se aprende entero, como una sola pieza."
+  },
+  "listen": {
+    "title_es": "Dos personas hablan de un código",
+    "lines": [
+      {"who": "a", "en": "Can you review my code, please?", "es": "¿Puedes revisar mi código, por favor?", "say": "kan iu ri-VIU mai koud pliis"},
+      {"who": "b", "en": "Yes, I can do it today.", "es": "Sí, lo puedo hacer hoy.", "say": "ies ai kan du it tu-DEI"},
+      {"who": "a", "en": "Thanks. I have a question too.", "es": "Gracias. También tengo una pregunta.", "say": "zanks ai jav a KUES-chon tu"},
+      {"who": "b", "en": "What's the question?", "es": "¿Cuál es la pregunta?", "say": "uats de KUES-chon"}
+    ],
+    "about_es": ["De revisar un código", "De una reunión que se atrasó", "Del fin de semana"]
+  },
+  "hunt": [
+    {"en": "review", "es": "revisar; revisión", "say": "ri-VIU"},
+    {"en": "question", "es": "pregunta", "say": "KUES-chon"},
+    {"en": "looks good", "es": "se ve bien", "say": "luks gud", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "question", "options": ["question", "review", "code"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you have a question?", "es": "¿Tienes una pregunta?", "say": "du iu jav a KUES-chon", "answer": "p2", "keywords": ["question"]},
+    {"id": "q2", "en": "What's your question about?", "es": "¿Sobre qué es tu pregunta?", "say": "uats ior KUES-chon a-BAUT", "answer": "p3", "keywords": ["about"]},
+    {"id": "q3", "en": "Was my review OK?", "es": "¿Estuvo bien mi revisión?", "say": "uas mai ri-VIU ou-KEI", "answer": "p5", "keywords": ["thanks"]}
+  ],
+  "review": [
+    {"lesson": "programming-33", "phrase": "p2"},
+    {"lesson": "programming-29", "phrase": "p1"}
+  ]
+}

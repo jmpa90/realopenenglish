@@ -1,0 +1,75 @@
+{
+  "format": 2,
+  "id": "programming-41",
+  "topic": "programming",
+  "lesson": 41,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo me siento hoy",
+  "goal_es": "Vas a poder decir cómo te sientes hoy y qué opinas de tu código, preguntar una opinión y decir que vas a parar porque es tarde.",
+  "slots": [
+    {"id": "feelt", "type": "choice", "ask_es": "¿Cómo te sientes hoy?", "options": [
+      {"en": "good", "es": "bien", "say": "gud"},
+      {"en": "great", "es": "muy bien", "say": "greit"},
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"},
+      {"en": "stressed", "es": "[estresado/a]", "say": "strest"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "happy", "es": "[contento/a]", "say": "JA-pi"}
+    ]},
+    {"id": "codeis", "type": "choice", "ask_es": "¿Cómo crees que está tu código hoy?", "options": [
+      {"en": "good", "es": "bueno", "say": "gud"},
+      {"en": "OK", "es": "bien", "say": "ou-KEI"},
+      {"en": "clean", "es": "limpio", "say": "kliin"},
+      {"en": "slow", "es": "lento", "say": "slou"},
+      {"en": "ready", "es": "listo", "say": "RE-di"},
+      {"en": "too long", "es": "demasiado largo", "say": "tu long"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I feel {feelt} today.", "es": "Hoy me siento {feelt}.", "say": "ai fiil {feelt} tu-DEI"},
+    {"id": "p2", "en": "I think my code is {codeis}.", "es": "Creo que mi código está {codeis}.", "say": "ai zink mai koud is {codeis}"},
+    {"id": "p3", "en": "I feel great when I fix a bug.", "es": "Me siento muy bien cuando arreglo un error.", "say": "ai fiil greit uen ai fiks a bag"},
+    {"id": "p4", "en": "What do you think?", "es": "¿Qué opinas?", "say": "uat du iu zink", "reply": {"en": "I think it's good.", "es": "Creo que está bueno.", "say": "ai zink its gud"}},
+    {"id": "p5", "en": "It's late, so I'm going to stop.", "es": "Es tarde, así que voy a parar.", "say": "its leit sou aim GOU-ing tu stap"}
+  ],
+  "words": [
+    {"en": "I feel", "es": "me siento", "say": "ai fiil"},
+    {"en": "I think", "es": "creo, opino", "say": "ai zink"},
+    {"en": "great", "es": "muy bien, excelente", "say": "greit"},
+    {"en": "late", "es": "tarde", "say": "leit"},
+    {"en": "so", "es": "así que", "say": "sou"},
+    {"en": "stop", "es": "parar", "say": "stap"}
+  ],
+  "tip": {
+    "id": "i-think",
+    "title_es": "Tu opinión empieza con I think",
+    "scene_es": "Alguien revisa tu código y te pregunta cómo lo ves.",
+    "phrases": ["p2"],
+    "focus": ["I think"],
+    "show": {"kind": "missing", "options": ["I think", "I'm"]},
+    "text_es": "Para dar tu opinión, empieza con «I think»: «creo que». En inglés el «que» no hace falta.",
+    "why_es": "En español decimos «Creo que mi código está listo». En inglés se puede decir sin «que»: «I think my code is ready». Sirve para opinar sin sonar tajante."
+  },
+  "hunt": [
+    {"en": "think", "es": "creer, opinar", "say": "zink"},
+    {"en": "feel", "es": "sentir, sentirse", "say": "fiil"},
+    {"en": "no worries", "es": "no te preocupes", "say": "nou UE-ris", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "when", "options": ["when", "so", "today"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "so", "options": ["so", "when", "think"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How do you feel today?", "es": "¿Cómo te sientes hoy?", "say": "jau du iu fiil tu-DEI", "answer": "p1", "keywords": ["feel"]},
+    {"id": "q2", "en": "Is your code good?", "es": "¿Tu código está bueno?", "say": "is ior koud gud", "answer": "p2", "keywords": ["think"]},
+    {"id": "q3", "en": "Are you going to stop now?", "es": "¿Vas a parar ahora?", "say": "ar iu GOU-ing tu stap nau", "answer": "p5", "keywords": ["late", "stop"]}
+  ],
+  "review": [
+    {"lesson": "programming-39", "phrase": "p1"},
+    {"lesson": "programming-8", "phrase": "p1"}
+  ]
+}

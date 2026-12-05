@@ -1,0 +1,88 @@
+{
+  "format": 2,
+  "id": "programming-11",
+  "topic": "programming",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que voy a hacer",
+  "goal_es": "Vas a poder decir qué vas a terminar mañana, qué vas a aprender y que vas a pedir ayuda, y preguntarle a otra persona qué va a hacer.",
+  "slots": [
+    {"id": "unf", "type": "choice", "ask_es": "¿Qué no alcanzaste a terminar?", "options": [
+      {"en": "my task", "es": "lo que me tocaba", "say": "mai task"},
+      {"en": "the feature", "es": "la función", "say": "de FII-cher"},
+      {"en": "my code", "es": "mi código", "say": "mai koud"},
+      {"en": "the tests", "es": "las pruebas", "say": "de tests"},
+      {"en": "the exercise", "es": "el ejercicio", "say": "de EK-ser-sais"},
+      {"en": "my homework", "es": "mi tarea", "say": "mai JOUM-uerk"},
+      {"en": "the course", "es": "el curso", "say": "de kors"},
+      {"en": "the report", "es": "el informe", "say": "de ri-PORT"}
+    ]},
+    {"id": "newtech", "name_of": "brand", "type": "choice", "ask_es": "¿Qué quieres aprender?", "other": true, "options": [
+      {"en": "Python", "es": "Python", "say": "PAI-zan"},
+      {"en": "JavaScript", "es": "JavaScript", "say": "YA-va-skript"},
+      {"en": "TypeScript", "es": "TypeScript", "say": "TAIP-skript"},
+      {"en": "React", "es": "React", "say": "ri-AKT"},
+      {"en": "Go", "es": "Go", "say": "gou"},
+      {"en": "Rust", "es": "Rust", "say": "rast"},
+      {"en": "Kotlin", "es": "Kotlin", "say": "KAT-lin"},
+      {"en": "AWS", "es": "AWS", "say": "ei-da-bol-iu-ES"}
+    ]},
+    {"id": "plan", "type": "choice", "ask_es": "¿Qué vas a hacer este fin de semana?", "options": [
+      {"en": "rest", "es": "descansar", "say": "rest"},
+      {"en": "study", "es": "estudiar", "say": "STA-di"},
+      {"en": "code", "es": "programar", "say": "koud"},
+      {"en": "go out", "es": "salir", "say": "gou aut"},
+      {"en": "sleep", "es": "dormir", "say": "sliip"},
+      {"en": "see my family", "es": "ver a mi familia", "say": "sii mai FA-mi-li"},
+      {"en": "see my friends", "es": "ver a mis amigos", "say": "sii mai frends"},
+      {"en": "play video games", "es": "jugar videojuegos", "say": "plei VI-di-ou gueims"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to finish {unf} tomorrow.", "es": "Mañana voy a terminar {unf}.", "say": "aim GOU-ing tu FI-nish {unf} tu-MA-rou"},
+    {"id": "p2", "en": "I'm going to learn {newtech}.", "es": "Voy a aprender {newtech}.", "say": "aim GOU-ing tu lern {newtech}"},
+    {"id": "p3", "en": "I'm going to ask for help.", "es": "Voy a pedir ayuda.", "say": "aim GOU-ing tu ask for jelp"},
+    {"id": "p4", "en": "I'm going to {plan} this weekend.", "es": "Este fin de semana voy a {plan}.", "say": "aim GOU-ing tu {plan} dis UIIK-end"},
+    {"id": "p5", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou"}
+  ],
+  "words": [
+    {"en": "I'm going to", "es": "voy a", "say": "aim GOU-ing tu", "note_es": "Después va la acción: I’m going to finish."},
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "ask for", "es": "pedir", "say": "ask for"},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"}
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "Para un plan, I'm going to",
+    "scene_es": "En la reunión del equipo cuentas qué vas a hacer.",
+    "phrases": ["p1", "p3"],
+    "focus": ["going to"],
+    "show": {"kind": "missing", "options": ["going to", "go"]},
+    "text_es": "«Voy a terminar» es «I'm going to finish»: «I'm going to» y después la acción.",
+    "why_es": "Para decir lo que vas a hacer, I'm going to y después la acción sin cambios: «I'm going to finish my code», «I'm going to ask for help». Es igual que «voy a» en español."
+  },
+  "hunt": [
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "next sprint", "es": "el próximo sprint", "say": "nekst sprint", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "help", "options": ["help", "learn", "finish"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you going to finish?", "es": "¿Qué vas a terminar?", "say": "uat ar iu GOU-ing tu FI-nish", "answer": "p1", "keywords": ["finish"]},
+    {"id": "q2", "en": "What are you going to learn?", "es": "¿Qué vas a aprender?", "say": "uat ar iu GOU-ing tu lern", "answer": "p2", "keywords": ["learn"]},
+    {"id": "q3", "en": "And this weekend?", "es": "¿Y este fin de semana?", "say": "and dis UIIK-end", "answer": "p4", "keywords": ["weekend"]}
+  ],
+  "review": [
+    {"lesson": "programming-10", "phrase": "p1"},
+    {"lesson": "programming-9", "phrase": "p1"},
+    {"lesson": "programming-8", "phrase": "p3"}
+  ]
+}

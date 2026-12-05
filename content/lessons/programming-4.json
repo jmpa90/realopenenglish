@@ -1,0 +1,80 @@
+{
+  "format": 2,
+  "id": "programming-4",
+  "topic": "programming",
+  "lesson": 4,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Por qué programo",
+  "goal_es": "Vas a poder decir por qué te gusta programar, qué te gusta mucho y para qué necesitas inglés, y preguntarle a otra persona por qué programa.",
+  "slots": [
+    {"id": "why", "type": "choice", "ask_es": "¿Por qué te gusta programar?", "options": [
+      {"en": "it's fun", "es": "es entretenido", "say": "its fan"},
+      {"en": "it's creative", "es": "es creativo", "say": "its kri-EI-tiv"},
+      {"en": "I love learning", "es": "me encanta aprender", "say": "ai lav LER-ning"},
+      {"en": "it's interesting", "es": "es interesante", "say": "its IN-tres-ting"},
+      {"en": "it's my job", "es": "es mi trabajo", "say": "its mai yab"},
+      {"en": "it's the future", "es": "es el futuro", "say": "its de FIU-cher"},
+      {"en": "I love computers", "es": "me encantan los computadores", "say": "ai lav kom-PIU-ters"}
+    ]},
+    {"id": "like", "type": "choice", "ask_es": "¿Qué te gusta mucho?", "options": [
+      {"en": "my job", "es": "mi trabajo", "say": "mai yab"},
+      {"en": "my team", "es": "mi equipo", "say": "mai tiim"},
+      {"en": "my course", "es": "mi curso", "say": "mai kors"},
+      {"en": "solving problems", "es": "resolver problemas", "say": "SAL-ving PRA-blems"},
+      {"en": "learning new things", "es": "aprender cosas nuevas", "say": "LER-ning nu zings"},
+      {"en": "open source", "es": "el código abierto", "say": "OU-pen sors"},
+      {"en": "clean code", "es": "el código limpio", "say": "kliin koud"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I like to code because {why}.", "es": "Me gusta programar porque {why}.", "say": "ai laik tu koud bi-KOS {why}"},
+    {"id": "p2", "en": "I really like {like}.", "es": "Me gusta mucho {like}.", "say": "ai RII-li laik {like}"},
+    {"id": "p3", "en": "The docs are very important.", "es": "La documentación es muy importante.", "say": "de daks ar VE-ri im-POR-tant"},
+    {"id": "p4", "en": "I need English to read the docs.", "es": "Necesito inglés para leer la documentación.", "say": "ai niid IN-glish tu riid de daks"},
+    {"id": "p5", "en": "Why do you like to code?", "es": "¿Por qué te gusta programar?", "say": "uai du iu laik tu koud"}
+  ],
+  "words": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "really", "es": "de verdad, mucho", "say": "RII-li"},
+    {"en": "The docs are", "es": "la documentación es, está", "say": "de daks ar", "note_es": "Docs es la forma corta de documentation."},
+    {"en": "very important", "es": "muy importante", "say": "VE-ri im-POR-tant"},
+    {"en": "I need", "es": "necesito", "say": "ai niid"},
+    {"en": "English", "es": "inglés", "say": "IN-glish"},
+    {"en": "read", "es": "leer", "say": "riid"},
+    {"en": "Why", "es": "por qué", "say": "uai"}
+  ],
+  "tip": {
+    "id": "really-very",
+    "title_es": "Really antes de la acción, very antes de cómo es",
+    "scene_es": "Cuentas qué te gusta de programar.",
+    "phrases": ["p2", "p3"],
+    "focus": ["really", "very"],
+    "show": {"kind": "place"},
+    "text_es": "«Really» va antes de la acción: «I really like». «Very» va antes de cómo es algo: «very important».",
+    "why_es": "En español decimos «me gusta mucho» y «muy importante». En inglés really va antes de la acción, «I really like my team», y very va antes de cómo es algo, «very important». Really también es «de verdad»."
+  },
+  "hunt": [
+    {"en": "because", "es": "porque", "say": "bi-KOS"},
+    {"en": "very important", "es": "muy importante", "say": "VE-ri im-POR-tant"},
+    {"en": "open source", "es": "código abierto", "say": "OU-pen sors", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "really", "options": ["really", "very", "because"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Why do you like to code?", "es": "¿Por qué te gusta programar?", "say": "uai du iu laik tu koud", "answer": "p1", "keywords": ["because"]},
+    {"id": "q2", "en": "What do you really like?", "es": "¿Qué te gusta mucho?", "say": "uat du iu RII-li laik", "answer": "p2", "keywords": ["really", "like"]},
+    {"id": "q3", "en": "Why do you need English?", "es": "¿Para qué necesitas inglés?", "say": "uai du iu niid IN-glish", "answer": "p4", "keywords": ["read", "docs"]}
+  ],
+  "review": [
+    {"lesson": "programming-1", "phrase": "p1"},
+    {"lesson": "programming-3", "phrase": "p1"},
+    {"lesson": "programming-2", "phrase": "p1"}
+  ]
+}

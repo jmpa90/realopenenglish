@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "id": "programming-31",
+  "topic": "programming",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En una llamada",
+  "goal_es": "Vas a poder manejarte en una videollamada: preguntar si te escuchan y si ven tu pantalla, decir qué compartes y qué estás mirando.",
+  "slots": [
+    {"id": "share", "type": "choice", "ask_es": "¿Qué compartes en una llamada?", "options": [
+      {"en": "my screen", "es": "mi pantalla", "say": "mai skriin"},
+      {"en": "my code", "es": "mi código", "say": "mai koud"},
+      {"en": "a link", "es": "un enlace", "say": "a link"},
+      {"en": "a file", "es": "un archivo", "say": "a fail"},
+      {"en": "my notes", "es": "mis apuntes", "say": "mai nouts"}
+    ]},
+    {"id": "look", "type": "choice", "ask_es": "¿Qué miras en una llamada de trabajo o de estudio?", "options": [
+      {"en": "your code", "es": "tu código", "say": "ior koud"},
+      {"en": "the error", "es": "el error", "say": "de E-ror"},
+      {"en": "the logs", "es": "los logs", "say": "de logs"},
+      {"en": "the tests", "es": "las pruebas", "say": "de tests"},
+      {"en": "your message", "es": "tu mensaje", "say": "ior ME-sich"},
+      {"en": "the docs", "es": "la documentación", "say": "de daks"},
+      {"en": "your screen", "es": "tu pantalla", "say": "ior skriin"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Can you hear me?", "es": "¿Me escuchas?", "say": "kan iu jir mi", "reply": {"en": "Yes, I can hear you.", "es": "Sí, te escucho.", "say": "ies ai kan jir iu"}},
+    {"id": "p2", "en": "I'm sharing {share}.", "es": "Estoy compartiendo {share}.", "say": "aim SHE-ring {share}"},
+    {"id": "p3", "en": "I'm looking at {look}.", "es": "Estoy mirando {look}.", "say": "aim LU-king at {look}"},
+    {"id": "p4", "en": "Can you see my screen?", "es": "¿Ves mi pantalla?", "say": "kan iu sii mai skriin", "reply": {"en": "Yes, I can see it.", "es": "Sí, la veo.", "say": "ies ai kan sii it"}},
+    {"id": "p5", "en": "Sorry, you're on mute.", "es": "Perdón, tienes el micrófono apagado.", "say": "SA-ri iur on miut"}
+  ],
+  "words": [
+    {"en": "hear", "es": "escuchar, oír", "say": "jir"},
+    {"en": "sharing", "es": "compartiendo", "say": "SHE-ring"},
+    {"en": "looking at", "es": "mirando", "say": "LU-king at"},
+    {"en": "see", "es": "ver", "say": "sii"},
+    {"en": "screen", "es": "pantalla", "say": "skriin"},
+    {"en": "you're", "es": "tú estás, tú eres", "say": "iur", "note_es": "Es la forma corta de you are."},
+    {"en": "mute", "es": "en silencio", "say": "miut", "note_es": "On mute: con el micrófono apagado."}
+  ],
+  "tip": {
+    "id": "ing-now",
+    "title_es": "Lo que pasa en este momento lleva ing",
+    "scene_es": "En una videollamada muestras tu pantalla.",
+    "phrases": ["p2"],
+    "focus": ["sharing"],
+    "show": {"kind": "missing", "options": ["sharing", "share"]},
+    "text_es": "Lo que haces en este momento lleva «ing»: «I'm sharing». «I share» es lo de siempre.",
+    "why_es": "En una llamada casi todo es de este momento: «I'm sharing my screen», «I'm looking at your code». Por eso la acción va con I'm adelante y termina en ing."
+  },
+  "listen": {
+    "title_es": "Dos personas empiezan una videollamada",
+    "lines": [
+      {"who": "a", "en": "Can you hear me?", "es": "¿Me escuchas?", "say": "kan iu jir mi"},
+      {"who": "b", "en": "Yes, I can. Can you see my screen?", "es": "Sí. ¿Ves mi pantalla?", "say": "ies ai kan kan iu sii mai skriin"},
+      {"who": "a", "en": "Yes, I can see it.", "es": "Sí, la veo.", "say": "ies ai kan sii it"}
+    ],
+    "about_es": ["De si se escuchan y se ve la pantalla", "De un error en el código", "De la hora de almuerzo"]
+  },
+  "hunt": [
+    {"en": "screen", "es": "pantalla", "say": "skriin"},
+    {"en": "on mute", "es": "con el micrófono apagado", "say": "on miut"},
+    {"en": "share your screen", "es": "comparte tu pantalla", "say": "sher ior skriin", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "looking", "options": ["looking", "sharing", "hear"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you sharing?", "es": "¿Qué estás compartiendo?", "say": "uat ar iu SHE-ring", "answer": "p2", "keywords": ["sharing"]},
+    {"id": "q2", "en": "What are you looking at?", "es": "¿Qué estás mirando?", "say": "uat ar iu LU-king at", "answer": "p3", "keywords": ["looking"]},
+    {"id": "q3", "en": "Can you hear me?", "es": "¿Me escuchas?", "say": "kan iu jir mi", "answer": "p5", "keywords": ["mute"]}
+  ],
+  "review": [
+    {"lesson": "programming-29", "phrase": "p1"},
+    {"lesson": "programming-11", "phrase": "p3"}
+  ]
+}

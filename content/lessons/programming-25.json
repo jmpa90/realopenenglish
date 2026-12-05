@@ -1,0 +1,87 @@
+{
+  "format": 2,
+  "id": "programming-25",
+  "topic": "programming",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi día, en orden",
+  "goal_es": "Vas a poder contar tu día en orden: qué lees primero, qué haces después, cuándo programas y cada cuánto descansas.",
+  "slots": [
+    {"id": "firstc", "type": "choice", "ask_es": "¿Qué lees primero en la mañana?", "options": [
+      {"en": "email", "es": "mi correo", "say": "II-meil"},
+      {"en": "messages", "es": "mis mensajes", "say": "ME-si-yis"},
+      {"en": "tasks", "es": "mis tareas", "say": "tasks"},
+      {"en": "notes", "es": "mis apuntes", "say": "nouts"},
+      {"en": "code", "es": "mi código", "say": "koud"}
+    ]},
+    {"id": "thenc", "type": "choice", "ask_es": "¿Qué haces después?", "options": [
+      {"en": "write code", "es": "escribo código", "say": "rait koud"},
+      {"en": "fix bugs", "es": "arreglo errores", "say": "fiks bags"},
+      {"en": "go to class", "es": "voy a clases", "say": "gou tu klas"},
+      {"en": "have a meeting", "es": "tengo una reunión", "say": "jav a MII-ting"},
+      {"en": "review code", "es": "reviso código", "say": "ri-VIU koud"},
+      {"en": "study", "es": "estudio", "say": "STA-di"},
+      {"en": "have coffee", "es": "tomo café", "say": "jav KO-fi"}
+    ]},
+    {"id": "whenc", "type": "choice", "ask_es": "¿Cuándo programas normalmente?", "options": [
+      {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+      {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"},
+      {"en": "at night", "es": "en la noche", "say": "at nait"},
+      {"en": "all day", "es": "todo el día", "say": "ol dei"}
+    ]},
+    {"id": "breakf", "type": "choice", "ask_es": "¿Cada cuánto tomas un descanso?", "options": [
+      {"en": "every hour", "es": "cada hora", "say": "EV-ri AU-er"},
+      {"en": "every two hours", "es": "cada dos horas", "say": "EV-ri tu AU-ers"},
+      {"en": "twice a day", "es": "dos veces al día", "say": "tuais a dei"},
+      {"en": "at lunch", "es": "a la hora de almuerzo", "say": "at lanch"},
+      {"en": "when I can", "es": "cuando puedo", "say": "uen ai kan"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "First, I read my {firstc}.", "es": "Primero leo {firstc}.", "say": "ferst ai riid mai {firstc}"},
+    {"id": "p2", "en": "Then I {thenc}.", "es": "Después {thenc}.", "say": "den ai {thenc}"},
+    {"id": "p3", "en": "I usually code {whenc}.", "es": "Normalmente programo {whenc}.", "say": "ai IU-yu-a-li koud {whenc}"},
+    {"id": "p4", "en": "I take a break {breakf}.", "es": "Tomo un descanso {breakf}.", "say": "ai teik a breik {breakf}"},
+    {"id": "p5", "en": "When do you usually code?", "es": "¿Cuándo programas normalmente?", "say": "uen du iu IU-yu-a-li koud", "reply": {"en": "At night. It's quiet.", "es": "En la noche. Hay silencio.", "say": "at nait its KUAI-et"}}
+  ],
+  "words": [
+    {"en": "First", "es": "primero", "say": "ferst"},
+    {"en": "Then", "es": "después, luego", "say": "den"},
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+    {"en": "take a break", "es": "tomar un descanso", "say": "teik a breik"},
+    {"en": "When", "es": "cuándo", "say": "uen"}
+  ],
+  "tip": {
+    "id": "first-then",
+    "title_es": "First y después Then",
+    "scene_es": "En la reunión del equipo cuentas cómo parte tu día.",
+    "phrases": ["p1", "p2"],
+    "focus": ["First", "Then"],
+    "show": {"kind": "missing", "options": ["First", "Then"]},
+    "text_es": "«First» abre lo primero que haces. «Then» abre lo que viene después.",
+    "why_es": "Para contar tu día en orden bastan dos palabras: First para lo primero y Then para lo siguiente. «First, I read my email. Then I write code.»"
+  },
+  "hunt": [
+    {"en": "first", "es": "primero", "say": "ferst"},
+    {"en": "then", "es": "después", "say": "den"},
+    {"en": "coffee break", "es": "pausa para el café", "say": "KO-fi breik", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "usually", "options": ["usually", "first", "then"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do first?", "es": "¿Qué haces primero?", "say": "uat du iu du ferst", "answer": "p1", "keywords": ["first", "read"]},
+    {"id": "q2", "en": "And then?", "es": "¿Y después?", "say": "and den", "answer": "p2", "keywords": ["then"]},
+    {"id": "q3", "en": "When do you usually code?", "es": "¿Cuándo programas normalmente?", "say": "uen du iu IU-yu-a-li koud", "answer": "p3", "keywords": ["usually"]}
+  ],
+  "review": [
+    {"lesson": "programming-17", "phrase": "p2"},
+    {"lesson": "programming-9", "phrase": "p1"}
+  ]
+}

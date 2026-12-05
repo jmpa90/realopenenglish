@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "programming-8",
+  "topic": "programming",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo estuvo mi semana",
+  "goal_es": "Vas a poder decir cómo estuviste la semana pasada, cómo fue tu día y tu último error, y preguntarle a otra persona cómo estuvo su día.",
+  "slots": [
+    {"id": "feel", "type": "choice", "ask_es": "¿Cómo estuviste la semana pasada?", "options": [
+      {"en": "busy", "es": "[ocupado/a]", "say": "BI-si"},
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"},
+      {"en": "happy", "es": "[contento/a]", "say": "JA-pi"},
+      {"en": "stressed", "es": "[estresado/a]", "say": "strest"},
+      {"en": "relaxed", "es": "[relajado/a]", "say": "ri-LAKST"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "sick", "es": "[enfermo/a]", "say": "sik"},
+      {"en": "on vacation", "es": "de vacaciones", "say": "on vei-KEI-shon"}
+    ]},
+    {"id": "dayw", "type": "choice", "ask_es": "¿Cómo fue tu día de ayer?", "options": [
+      {"en": "good", "es": "bueno", "say": "gud"},
+      {"en": "great", "es": "muy bueno", "say": "greit"},
+      {"en": "long", "es": "largo", "say": "long"},
+      {"en": "hard", "es": "difícil", "say": "jard"},
+      {"en": "quiet", "es": "tranquilo", "say": "KUAI-et"},
+      {"en": "busy", "es": "de mucho trabajo", "say": "BI-si"},
+      {"en": "normal", "es": "normal", "say": "NOR-mal"}
+    ]},
+    {"id": "bug", "type": "choice", "ask_es": "¿Cómo fue tu último error en el código?", "options": [
+      {"en": "small", "es": "chico", "say": "smol"},
+      {"en": "big", "es": "grande", "say": "big"},
+      {"en": "easy to fix", "es": "fácil de arreglar", "say": "II-si tu fiks"},
+      {"en": "hard to find", "es": "difícil de encontrar", "say": "jard tu faind"},
+      {"en": "very silly", "es": "muy tonto", "say": "VE-ri SI-li"},
+      {"en": "a typo", "es": "un error de tipeo", "say": "a TAI-pou"}
+    ]},
+    {"id": "wherey", "type": "choice", "ask_es": "¿Dónde estuviste ayer?", "options": [
+      {"en": "at home", "es": "en la casa", "say": "at joum"},
+      {"en": "at the office", "es": "en la oficina", "say": "at de O-fis"},
+      {"en": "at the university", "es": "en la universidad", "say": "at de iu-ni-VER-si-ti"},
+      {"en": "in class", "es": "en clases", "say": "in klas"},
+      {"en": "with a client", "es": "con un cliente", "say": "uiz a KLAI-ent"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I was {feel} last week.", "es": "La semana pasada estuve {feel}.", "say": "ai uas {feel} last uiik"},
+    {"id": "p2", "en": "It was a {dayw} day.", "es": "Fue un día {dayw}.", "say": "it uas a {dayw} dei"},
+    {"id": "p3", "en": "My last bug was {bug}.", "es": "Mi último error fue {bug}.", "say": "mai last bag uas {bug}"},
+    {"id": "p4", "en": "I was {wherey} yesterday.", "es": "Ayer estuve {wherey}.", "say": "ai uas {wherey} IES-ter-dei"},
+    {"id": "p5", "en": "How was your day?", "es": "¿Cómo estuvo tu día?", "say": "jau uas ior dei"}
+  ],
+  "words": [
+    {"en": "I was", "es": "estuve, estaba, fui", "say": "ai uas", "note_es": "Es el pasado de I am."},
+    {"en": "last week", "es": "la semana pasada", "say": "last uiik", "note_es": "Last es «último» o «pasado»: my last bug."},
+    {"en": "It was", "es": "fue, estuvo", "say": "it uas", "note_es": "Es el pasado de It's."},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "How was", "es": "cómo estuvo", "say": "jau uas"},
+    {"en": "your", "es": "tu, tus", "say": "ior"}
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Para el pasado, was",
+    "scene_es": "Un lunes te preguntan por tu semana.",
+    "phrases": ["p1", "p2"],
+    "focus": ["was"],
+    "show": {"kind": "missing", "options": ["was", "am"]},
+    "text_es": "Hoy: «I am». Ayer o la semana pasada: «I was».",
+    "why_es": "Para hablar de cómo estuviste o cómo fue algo, am e is pasan a was: «I'm busy» es hoy, «I was busy last week» es la semana pasada. «It's a long day», «It was a long day»."
+  },
+  "hunt": [
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
+    {"en": "good catch", "es": "bien visto", "say": "gud kach", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "was", "options": ["was", "last", "your"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How was your week?", "es": "¿Cómo estuvo tu semana?", "say": "jau uas ior uiik", "answer": "p1", "keywords": ["was"]},
+    {"id": "q2", "en": "How was your day?", "es": "¿Cómo estuvo tu día?", "say": "jau uas ior dei", "answer": "p2", "keywords": ["day"]},
+    {"id": "q3", "en": "Where were you yesterday?", "es": "¿Dónde estuviste ayer?", "say": "uer uer iu IES-ter-dei", "answer": "p4", "keywords": ["yesterday"]}
+  ],
+  "review": [
+    {"lesson": "programming-7", "phrase": "p1"},
+    {"lesson": "programming-5", "phrase": "p1"},
+    {"lesson": "programming-4", "phrase": "p2"}
+  ]
+}

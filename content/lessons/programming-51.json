@@ -1,0 +1,94 @@
+{
+  "format": 2,
+  "id": "programming-51",
+  "topic": "programming",
+  "lesson": 51,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia en un minuto",
+  "goal_es": "Vas a poder contar tu historia: cómo aprendiste a programar, que fue difícil pero te gustó, qué puedes hacer ahora y qué quieres hacer algún día.",
+  "slots": [
+    {"id": "howl", "type": "choice", "ask_es": "¿Cómo aprendiste, o estás aprendiendo, a programar?", "options": [
+      {"en": "at university", "es": "en la universidad", "say": "at iu-ni-VER-si-ti"},
+      {"en": "in a course", "es": "en un curso", "say": "in a kors"},
+      {"en": "on my own", "es": "por mi cuenta", "say": "on mai oun"},
+      {"en": "online", "es": "en internet", "say": "ON-lain"},
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "with a friend", "es": "con un amigo o una amiga", "say": "uiz a frend"},
+      {"en": "at school", "es": "en el colegio", "say": "at skul"},
+      {"en": "in a bootcamp", "es": "en un bootcamp", "say": "in a BUT-kamp"}
+    ]},
+    {"id": "cando", "type": "choice", "ask_es": "¿Qué puedes hacer hoy?", "options": [
+      {"en": "build an app", "es": "armar una aplicación", "say": "bild an ap"},
+      {"en": "fix bugs", "es": "arreglar errores", "say": "fiks bags"},
+      {"en": "read the docs", "es": "leer la documentación", "say": "riid de daks"},
+      {"en": "help others", "es": "ayudar a otros", "say": "jelp A-ders"},
+      {"en": "write clean code", "es": "escribir código limpio", "say": "rait kliin koud"},
+      {"en": "ask in English", "es": "preguntar en inglés", "say": "ask in IN-glish"}
+    ]},
+    {"id": "oneday", "type": "choice", "ask_es": "¿Qué quieres hacer algún día?", "options": [
+      {"en": "work abroad", "es": "trabajar en el extranjero", "say": "uerk a-BROD"},
+      {"en": "lead a team", "es": "liderar un equipo", "say": "liid a tiim"},
+      {"en": "build my app", "es": "armar mi aplicación", "say": "bild mai ap"},
+      {"en": "teach", "es": "enseñar", "say": "tiich"},
+      {"en": "start a company", "es": "crear una empresa", "say": "start a KAM-pa-ni"},
+      {"en": "work in English", "es": "trabajar en inglés", "say": "uerk in IN-glish"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I learned to code {howl}.", "es": "Aprendí a programar {howl}.", "say": "ai lernd tu koud {howl}"},
+    {"id": "p2", "en": "It was hard, but I liked it.", "es": "Fue difícil, pero me gustó.", "say": "it uas jard bat ai laikt it"},
+    {"id": "p3", "en": "Now I can {cando}.", "es": "Ahora puedo {cando}.", "say": "nau ai kan {cando}"},
+    {"id": "p4", "en": "One day, I want to {oneday}.", "es": "Algún día quiero {oneday}.", "say": "uan dei ai uant tu {oneday}"},
+    {"id": "p5", "en": "What's your story?", "es": "¿Cuál es tu historia?", "say": "uats ior STO-ri", "reply": {"en": "I learned on my own.", "es": "Aprendí por mi cuenta.", "say": "ai lernd on mai oun"}}
+  ],
+  "words": [
+    {"en": "learned", "es": "aprendí", "say": "lernd"},
+    {"en": "hard", "es": "difícil", "say": "jard"},
+    {"en": "but", "es": "pero", "say": "bat"},
+    {"en": "One day", "es": "algún día", "say": "uan dei"},
+    {"en": "story", "es": "historia", "say": "STO-ri"}
+  ],
+  "tip": {
+    "id": "now-i",
+    "title_es": "Antes y ahora: Now",
+    "scene_es": "Terminas de contar cómo aprendiste y dices dónde estás hoy.",
+    "phrases": ["p3"],
+    "focus": ["Now"],
+    "show": {"kind": "missing", "options": ["Now", "Then"]},
+    "text_es": "«Now» abre lo de hoy, después de contar lo de antes.",
+    "why_es": "Una historia tiene un antes y un ahora. Lo de antes va en pasado: «I learned to code». Lo de hoy empieza con Now y va en presente: «Now I can fix bugs»."
+  },
+  "listen": {
+    "title_es": "Dos personas cuentan cómo aprendieron",
+    "lines": [
+      {"who": "a", "en": "How did you learn to code?", "es": "¿Cómo aprendiste a programar?", "say": "jau did iu lern tu koud"},
+      {"who": "b", "en": "I learned in a course.", "es": "Aprendí en un curso.", "say": "ai lernd in a kors"},
+      {"who": "a", "en": "Was it hard?", "es": "¿Fue difícil?", "say": "uas it jard"},
+      {"who": "b", "en": "Yes, but I liked it.", "es": "Sí, pero me gustó.", "say": "ies bat ai laikt it"}
+    ],
+    "about_es": ["De cómo aprendieron a programar", "De una revisión de código", "De un computador nuevo"]
+  },
+  "hunt": [
+    {"en": "story", "es": "historia", "say": "STO-ri"},
+    {"en": "learned", "es": "aprendí", "say": "lernd"},
+    {"en": "never stop learning", "es": "nunca dejes de aprender", "say": "NE-ver stap LER-ning", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "but", "options": ["but", "day", "now"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How did you learn to code?", "es": "¿Cómo aprendiste a programar?", "say": "jau did iu lern tu koud", "answer": "p1", "keywords": ["learned"]},
+    {"id": "q2", "en": "Was it hard?", "es": "¿Fue difícil?", "say": "uas it jard", "answer": "p2", "keywords": ["hard", "liked"]},
+    {"id": "q3", "en": "What can you do now?", "es": "¿Qué puedes hacer ahora?", "say": "uat kan iu du nau", "answer": "p3", "keywords": ["now", "can"]}
+  ],
+  "review": [
+    {"lesson": "programming-49", "phrase": "p1"},
+    {"lesson": "programming-11", "phrase": "p2"}
+  ]
+}

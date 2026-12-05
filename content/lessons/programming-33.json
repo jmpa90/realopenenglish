@@ -1,0 +1,72 @@
+{
+  "format": 2,
+  "id": "programming-33",
+  "topic": "programming",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Pedir ayuda",
+  "goal_es": "Vas a poder pedir ayuda con amabilidad, decir con qué te quedaste [pegado/a], preguntar si alguien tiene un minuto y dar las gracias.",
+  "slots": [
+    {"id": "stuck", "type": "choice", "ask_es": "¿Con qué te trabas más seguido?", "options": [
+      {"en": "this bug", "es": "este error", "say": "dis bag"},
+      {"en": "my code", "es": "mi código", "say": "mai koud"},
+      {"en": "the tests", "es": "las pruebas", "say": "de tests"},
+      {"en": "this exercise", "es": "este ejercicio", "say": "dis EK-ser-sais"},
+      {"en": "this task", "es": "esta tarea", "say": "dis task"},
+      {"en": "Git", "es": "Git", "say": "guit"},
+      {"en": "the setup", "es": "la instalación", "say": "de SET-ap"}
+    ]},
+    {"id": "helpw", "type": "choice", "ask_es": "¿Qué agradeces más?", "options": [
+      {"en": "help", "es": "tu ayuda", "say": "jelp"},
+      {"en": "time", "es": "tu tiempo", "say": "taim"},
+      {"en": "patience", "es": "tu paciencia", "say": "PEI-shens"},
+      {"en": "answer", "es": "tu respuesta", "say": "AN-ser"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Can you help me, please?", "es": "¿Me puedes ayudar, por favor?", "say": "kan iu jelp mi pliis", "reply": {"en": "Sure. Show me.", "es": "Claro. Muéstrame.", "say": "shur shou mi"}},
+    {"id": "p2", "en": "I'm stuck on {stuck}.", "es": "Estoy [pegado/a] con {stuck}.", "say": "aim stak on {stuck}"},
+    {"id": "p3", "en": "I don't know how to fix it.", "es": "No sé cómo arreglarlo.", "say": "ai dount nou jau tu fiks it"},
+    {"id": "p4", "en": "Excuse me, do you have a minute?", "es": "Disculpa, ¿tienes un minuto?", "say": "ik-SKIUS mi du iu jav a MI-nit", "reply": {"en": "Yes, of course.", "es": "Sí, por supuesto.", "say": "ies ov kors"}},
+    {"id": "p5", "en": "Thank you for your {helpw}.", "es": "Gracias por {helpw}.", "say": "zank iu for ior {helpw}"}
+  ],
+  "words": [
+    {"en": "stuck", "es": "sin poder avanzar", "say": "stak", "note_es": "I'm stuck: no sé cómo seguir."},
+    {"en": "Excuse me", "es": "disculpa, permiso", "say": "ik-SKIUS mi"},
+    {"en": "a minute", "es": "un minuto", "say": "a MI-nit"},
+    {"en": "Thank you", "es": "gracias", "say": "zank iu"}
+  ],
+  "tip": {
+    "id": "can-you",
+    "title_es": "Para pedir un favor, Can you",
+    "scene_es": "No logras avanzar y le escribes a alguien que sabe.",
+    "phrases": ["p1"],
+    "focus": ["Can you"],
+    "show": {"kind": "missing", "options": ["Can you", "Do you"]},
+    "text_es": "Un favor se pide con «Can you…?». Con «please» al final suena amable.",
+    "why_es": "«Can you help me?» es «¿me puedes ayudar?». Después de Can you va la acción directa: help, look, explain. Con please al final la frase queda amable y nadie la toma a mal."
+  },
+  "hunt": [
+    {"en": "stuck", "es": "sin poder avanzar", "say": "stak"},
+    {"en": "excuse me", "es": "disculpa", "say": "ik-SKIUS mi"},
+    {"en": "quick question", "es": "una pregunta cortita", "say": "kuik KUES-chon", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "stuck", "options": ["stuck", "minute", "help"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What's the problem?", "es": "¿Cuál es el problema?", "say": "uats de PRA-blem", "answer": "p2", "keywords": ["stuck"]},
+    {"id": "q2", "en": "Can you fix it?", "es": "¿Lo puedes arreglar?", "say": "kan iu fiks it", "answer": "p3", "keywords": ["know", "fix"]},
+    {"id": "q3", "en": "Do you need more help?", "es": "¿Necesitas más ayuda?", "say": "du iu niid mor jelp", "answer": "p5", "keywords": ["thank"]}
+  ],
+  "review": [
+    {"lesson": "programming-11", "phrase": "p3"},
+    {"lesson": "programming-31", "phrase": "p2"}
+  ]
+}

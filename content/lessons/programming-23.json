@@ -1,0 +1,86 @@
+{
+  "format": 2,
+  "id": "programming-23",
+  "topic": "programming",
+  "lesson": 23,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo trabaja",
+  "goal_es": "Vas a poder contar cómo es el código de esa persona, de qué sabe mucho y cómo trabaja, y preguntarle a alguien si trabaja desde la casa.",
+  "slots": [
+    {"id": "mate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien que conoces que también programa?", "placeholder_es": "Solo su nombre, por ejemplo: Dani", "max": 15},
+    {"id": "mcode", "type": "choice", "ask_es": "¿Cómo es su código?", "options": [
+      {"en": "clean", "es": "código limpio", "say": "kliin"},
+      {"en": "good", "es": "buen código", "say": "gud"},
+      {"en": "great", "es": "muy buen código", "say": "greit"},
+      {"en": "simple", "es": "código simple", "say": "SIM-pol"},
+      {"en": "fast", "es": "código rápido", "say": "fast"}
+    ]},
+    {"id": "mknow", "type": "choice", "ask_es": "¿De qué sabe mucho?", "options": [
+      {"en": "computers", "es": "computadores", "say": "kom-PIU-ters"},
+      {"en": "the web", "es": "la web", "say": "de ueb"},
+      {"en": "databases", "es": "bases de datos", "say": "DEI-ta-bei-sis"},
+      {"en": "security", "es": "seguridad", "say": "si-KIU-ri-ti"},
+      {"en": "AI", "es": "inteligencia artificial", "say": "ei-AI"},
+      {"en": "design", "es": "diseño", "say": "di-SAIN"},
+      {"en": "Linux", "es": "Linux", "say": "LI-naks"},
+      {"en": "video games", "es": "videojuegos", "say": "VI-di-ou gueims"}
+    ]},
+    {"id": "mwk", "type": "choice", "ask_es": "¿Cómo o cuándo trabaja?", "options": [
+      {"en": "a lot", "es": "mucho", "say": "a lat"},
+      {"en": "from home", "es": "desde la casa", "say": "from joum"},
+      {"en": "in an office", "es": "en una oficina", "say": "in an O-fis"},
+      {"en": "at night", "es": "de noche", "say": "at nait"},
+      {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"},
+      {"en": "part time", "es": "media jornada", "say": "part taim"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{mate} writes {mcode} code.", "es": "{mate} escribe {mcode}.", "say": "{mate} raits {mcode} koud"},
+    {"id": "p2", "en": "{he} knows a lot about {mknow}.", "es": "Sabe mucho de {mknow}.", "say": "{he} nous a lat a-BAUT {mknow}"},
+    {"id": "p3", "en": "{he} works {mwk}.", "es": "Trabaja {mwk}.", "say": "{he} uerks {mwk}"},
+    {"id": "p4", "en": "Do you work from home?", "es": "¿Trabajas desde la casa?", "say": "du iu uerk from joum", "reply": {"en": "Yes, three days a week.", "es": "Sí, tres días a la semana.", "say": "ies zrii deis a uiik"}},
+    {"id": "p5", "en": "I learn a lot from {mate}.", "es": "Aprendo mucho de {mate}.", "say": "ai lern a lat from {mate}"}
+  ],
+  "words": [
+    {"en": "writes", "es": "escribe", "say": "raits"},
+    {"en": "knows", "es": "sabe, conoce", "say": "nous"},
+    {"en": "a lot", "es": "mucho", "say": "a lat"},
+    {"en": "about", "es": "de, sobre", "say": "a-BAUT"},
+    {"en": "works", "es": "trabaja", "say": "uerks"},
+    {"en": "from", "es": "de, desde", "say": "from"},
+    {"en": "home", "es": "casa, hogar", "say": "joum"}
+  ],
+  "tip": {
+    "id": "he-she",
+    "title_es": "He para él, She para ella",
+    "scene_es": "Cuentas de qué sabe mucho esa persona.",
+    "phrases": ["p2"],
+    "focus": ["{he}"],
+    "show": {"kind": "missing", "options": ["He", "She"]},
+    "text_es": "«He» es él y «She» es ella. Después va la acción con s: «knows».",
+    "why_es": "En español basta «Sabe mucho». En inglés siempre se dice quién: He si es hombre, She si es mujer. Y la acción de otra persona lleva s: «He knows», «She writes»."
+  },
+  "hunt": [
+    {"en": "knows", "es": "sabe, conoce", "say": "nous"},
+    {"en": "works", "es": "trabaja", "say": "uerks"},
+    {"en": "team player", "es": "buen compañero de equipo", "say": "tiim PLEI-er", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "works", "options": ["works", "knows", "writes"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Does {mate} write good code?", "es": "¿{mate} escribe buen código?", "say": "das {mate} rait gud koud", "answer": "p1", "keywords": ["writes"]},
+    {"id": "q2", "en": "What does {mate} know about?", "es": "¿De qué sabe {mate}?", "say": "uat das {mate} nou a-BAUT", "answer": "p2", "keywords": ["knows"]},
+    {"id": "q3", "en": "When does {mate} work?", "es": "¿Cuándo trabaja {mate}?", "say": "uen das {mate} uerk", "answer": "p3", "keywords": ["works"]}
+  ],
+  "review": [
+    {"lesson": "programming-21", "phrase": "p1"},
+    {"lesson": "programming-9", "phrase": "p3"}
+  ]
+}

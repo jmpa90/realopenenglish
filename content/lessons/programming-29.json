@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "id": "programming-29",
+  "topic": "programming",
+  "lesson": 29,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En qué estoy ahora",
+  "goal_es": "Vas a poder decir en qué estás trabajando ahora y dónde, preguntarle lo mismo a otra persona y pedir que te llamen más tarde.",
+  "slots": [
+    {"id": "proj", "type": "choice", "ask_es": "¿En qué estás trabajando o estudiando estos días?", "options": [
+      {"en": "a new feature", "es": "una función nueva", "say": "a nu FII-cher"},
+      {"en": "a bug", "es": "un error", "say": "a bag"},
+      {"en": "the website", "es": "el sitio web", "say": "de UEB-sait"},
+      {"en": "the app", "es": "la aplicación", "say": "de ap"},
+      {"en": "my project", "es": "mi proyecto", "say": "mai PRA-yekt"},
+      {"en": "an exercise", "es": "un ejercicio", "say": "an EK-ser-sais"},
+      {"en": "the API", "es": "la API", "say": "de ei-pi-AI"},
+      {"en": "the database", "es": "la base de datos", "say": "de DEI-ta-beis"}
+    ]},
+    {"id": "doing", "type": "choice", "ask_es": "¿Qué haces a esta hora, un día normal?", "options": [
+      {"en": "writing code", "es": "escribiendo código", "say": "RAI-ting koud"},
+      {"en": "fixing a bug", "es": "arreglando un error", "say": "FIK-sing a bag"},
+      {"en": "testing my code", "es": "probando mi código", "say": "TES-ting mai koud"},
+      {"en": "reading the docs", "es": "leyendo la documentación", "say": "RII-ding de daks"},
+      {"en": "studying", "es": "estudiando", "say": "STA-di-ing"},
+      {"en": "in a meeting", "es": "en una reunión", "say": "in a MII-ting"},
+      {"en": "in class", "es": "en clases", "say": "in klas"}
+    ]},
+    {"id": "wtoday", "type": "choice", "ask_es": "¿Dónde estás trabajando o estudiando hoy?", "options": [
+      {"en": "from home", "es": "desde la casa", "say": "from joum"},
+      {"en": "at the office", "es": "en la oficina", "say": "at de O-fis"},
+      {"en": "at the university", "es": "en la universidad", "say": "at de iu-ni-VER-si-ti"},
+      {"en": "at the library", "es": "en la biblioteca", "say": "at de LAI-bre-ri"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm working on {proj} now.", "es": "Ahora estoy trabajando en {proj}.", "say": "aim UER-king on {proj} nau"},
+    {"id": "p2", "en": "What are you working on?", "es": "¿En qué estás trabajando?", "say": "uat ar iu UER-king on", "reply": {"en": "I'm fixing a bug.", "es": "Estoy arreglando un error.", "say": "aim FIK-sing a bag"}},
+    {"id": "p3", "en": "I'm {doing} right now.", "es": "Ahora mismo estoy {doing}.", "say": "aim {doing} rait nau"},
+    {"id": "p4", "en": "Sorry, can I call you later?", "es": "Perdón, ¿te puedo llamar más tarde?", "say": "SA-ri kan ai kol iu LEI-ter", "reply": {"en": "Sure. No problem.", "es": "Claro. No hay problema.", "say": "shur nou PRA-blem"}},
+    {"id": "p5", "en": "I'm working {wtoday} today.", "es": "Hoy estoy trabajando {wtoday}.", "say": "aim UER-king {wtoday} tu-DEI"}
+  ],
+  "words": [
+    {"en": "working", "es": "trabajando", "say": "UER-king"},
+    {"en": "now", "es": "ahora", "say": "nau"},
+    {"en": "right now", "es": "ahora mismo", "say": "rait nau"},
+    {"en": "call", "es": "llamar", "say": "kol"},
+    {"en": "later", "es": "más tarde", "say": "LEI-ter"}
+  ],
+  "tip": {
+    "id": "im-ing",
+    "title_es": "Lo que haces ahora lleva ing",
+    "scene_es": "En la reunión del equipo cuentas en qué estás.",
+    "phrases": ["p1"],
+    "focus": ["working"],
+    "show": {"kind": "missing", "options": ["working", "work"]},
+    "text_es": "Lo de este momento: «I'm» y la acción con «ing». «I'm working» es «estoy trabajando».",
+    "why_es": "«I work» es lo de siempre: trabajo. «I'm working» es lo de ahora: estoy trabajando. Se arma con I'm y la acción terminada en ing: «I'm working on a bug now»."
+  },
+  "hunt": [
+    {"en": "working", "es": "trabajando", "say": "UER-king"},
+    {"en": "right now", "es": "ahora mismo", "say": "rait nau"},
+    {"en": "work in progress", "es": "trabajo en curso", "say": "uerk in PRA-gres", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "later", "options": ["later", "today", "right"]},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "now", "options": ["now", "later", "call"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you working on?", "es": "¿En qué estás trabajando?", "say": "uat ar iu UER-king on", "answer": "p1", "keywords": ["working"]},
+    {"id": "q2", "en": "What are you doing right now?", "es": "¿Qué estás haciendo ahora mismo?", "say": "uat ar iu DU-ing rait nau", "answer": "p3", "keywords": ["right", "now"]},
+    {"id": "q3", "en": "Where are you working today?", "es": "¿Dónde estás trabajando hoy?", "say": "uer ar iu UER-king tu-DEI", "answer": "p5", "keywords": ["today"]}
+  ],
+  "review": [
+    {"lesson": "programming-9", "phrase": "p1"},
+    {"lesson": "programming-27", "phrase": "p3"}
+  ]
+}

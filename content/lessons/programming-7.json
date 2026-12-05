@@ -1,0 +1,90 @@
+{
+  "format": 2,
+  "id": "programming-7",
+  "topic": "programming",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi semana en números",
+  "goal_es": "Vas a poder decir cuántos días programas, a qué hora empiezas y qué tienes esta semana, y preguntarle a otra persona cuántos días programa.",
+  "slots": [
+    {"id": "ndays", "type": "choice", "ask_es": "¿Cuántos días a la semana programas?", "options": [
+      {"en": "two", "es": "dos", "say": "tu"},
+      {"en": "three", "es": "tres", "say": "zrii"},
+      {"en": "four", "es": "cuatro", "say": "for"},
+      {"en": "five", "es": "cinco", "say": "faiv"},
+      {"en": "six", "es": "seis", "say": "siks"},
+      {"en": "seven", "es": "siete", "say": "SE-ven"}
+    ]},
+    {"id": "start", "type": "choice", "ask_es": "¿A qué hora empiezas a trabajar o estudiar?", "options": [
+      {"en": "seven", "es": "las siete", "say": "SE-ven"},
+      {"en": "eight", "es": "las ocho", "say": "eit"},
+      {"en": "eight thirty", "es": "las ocho y media", "say": "eit ZER-ti"},
+      {"en": "nine", "es": "las nueve", "say": "nain"},
+      {"en": "nine thirty", "es": "las nueve y media", "say": "nain ZER-ti"},
+      {"en": "ten", "es": "las diez", "say": "ten"},
+      {"en": "two", "es": "las dos", "say": "tu"},
+      {"en": "seven at night", "es": "las siete de la noche", "say": "SE-ven at nait"}
+    ]},
+    {"id": "meet", "type": "choice", "ask_es": "¿Qué tienes esta semana?", "options": [
+      {"en": "a meeting", "es": "una reunión", "say": "a MII-ting"},
+      {"en": "a team meeting", "es": "una reunión de equipo", "say": "a tiim MII-ting"},
+      {"en": "a class", "es": "una clase", "say": "a klas"},
+      {"en": "a call", "es": "una llamada", "say": "a kol"},
+      {"en": "a demo", "es": "una demo", "say": "a DE-mou"},
+      {"en": "a deadline", "es": "una entrega", "say": "a DED-lain"},
+      {"en": "an exam", "es": "una prueba", "say": "an ik-SAM"},
+      {"en": "a day off", "es": "un día libre", "say": "a dei of"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I code {ndays} days a week.", "es": "Programo {ndays} días a la semana.", "say": "ai koud {ndays} deis a uiik"},
+    {"id": "p2", "en": "I start at {start}.", "es": "Empiezo a {start}.", "say": "ai start at {start}"},
+    {"id": "p3", "en": "There's a bug in my code.", "es": "Hay un error en mi código.", "say": "ders a bag in mai koud"},
+    {"id": "p4", "en": "I have {meet} this week.", "es": "Esta semana tengo {meet}.", "say": "ai jav {meet} dis uiik"},
+    {"id": "p5", "en": "How many days a week do you code?", "es": "¿Cuántos días a la semana programas?", "say": "jau ME-ni deis a uiik du iu koud"}
+  ],
+  "words": [
+    {"en": "days a week", "es": "días a la semana", "say": "deis a uiik"},
+    {"en": "I start at", "es": "empiezo a (una hora)", "say": "ai start at"},
+    {"en": "There's", "es": "hay", "say": "ders", "note_es": "Es la forma corta de There is. Se usa cuando hay una sola cosa."},
+    {"en": "a bug", "es": "un error en un programa", "say": "a bag"},
+    {"en": "in", "es": "en", "say": "in"},
+    {"en": "I have", "es": "tengo", "say": "ai jav"},
+    {"en": "this week", "es": "esta semana", "say": "dis uiik"},
+    {"en": "How many", "es": "cuántos, cuántas", "say": "jau ME-ni"}
+  ],
+  "tip": {
+    "id": "there-are",
+    "title_es": "«Hay» se dice There's",
+    "scene_es": "Tu programa no funciona y cuentas por qué.",
+    "phrases": ["p3"],
+    "focus": ["There's"],
+    "show": {"kind": "missing", "options": ["There's", "It's"]},
+    "text_es": "Para decir que hay una cosa: «There's». «It's» es «es» o «está».",
+    "why_es": "En español «hay» sirve para una cosa y para varias. En inglés, cuando es una sola, se dice There's: «There's a bug in my code». Cuando son varias, There are: «There are two bugs»."
+  },
+  "hunt": [
+    {"en": "bug", "es": "error en un programa", "say": "bag"},
+    {"en": "this week", "es": "esta semana", "say": "dis uiik"},
+    {"en": "daily stand-up", "es": "reunión diaria del equipo", "say": "DEI-li STAND-ap", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "There's", "options": ["There's", "have", "many"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "at", "options": ["at", "in", "this"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How many days do you code?", "es": "¿Cuántos días programas?", "say": "jau ME-ni deis du iu koud", "answer": "p1", "keywords": ["days", "week"]},
+    {"id": "q2", "en": "What time do you start?", "es": "¿A qué hora empiezas?", "say": "uat taim du iu start", "answer": "p2", "keywords": ["start"]},
+    {"id": "q3", "en": "What do you have this week?", "es": "¿Qué tienes esta semana?", "say": "uat du iu jav dis uiik", "answer": "p4", "keywords": ["have"]}
+  ],
+  "review": [
+    {"lesson": "programming-5", "phrase": "p1"},
+    {"lesson": "programming-4", "phrase": "p1"},
+    {"lesson": "programming-1", "phrase": "p3"}
+  ]
+}
