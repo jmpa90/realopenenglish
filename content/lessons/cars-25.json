@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "cars-25",
+  "topic": "cars",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi mañana",
+  "goal_es": "Vas a poder contar cómo te mueves normalmente en la mañana, qué haces primero y qué haces después, y preguntar cómo llega alguien al trabajo.",
+  "slots": [
+    {"id": "getaround", "type": "choice", "ask_es": "¿Cómo te mueves en la mañana, normalmente?", "options": [{"en": "drive", "es": "manejo", "say": "draiv"}, {"en": "take the bus", "es": "tomo la micro", "say": "teik de bas"}, {"en": "take the subway", "es": "tomo el metro", "say": "teik de SAB-uei"}, {"en": "walk", "es": "camino", "say": "uok"}, {"en": "ride my motorcycle", "es": "ando en moto", "say": "raid mai MOU-ter-sai-kol"}, {"en": "ride my bike", "es": "ando en bicicleta", "say": "raid mai baik"}, {"en": "stay home", "es": "me quedo en la casa", "say": "stei joum"}]},
+    {"id": "first", "type": "choice", "ask_es": "¿Qué haces primero en la mañana?", "options": [{"en": "have breakfast", "es": "tomo desayuno", "say": "jav BREK-fast"}, {"en": "have coffee", "es": "tomo café", "say": "jav KO-fi"}, {"en": "take a shower", "es": "me ducho", "say": "teik a SHAU-er"}, {"en": "check my phone", "es": "reviso el celular", "say": "chek mai foun"}, {"en": "make my bed", "es": "hago la cama", "say": "meik mai bed"}]},
+    {"id": "then", "type": "choice", "ask_es": "¿Y qué haces después?", "options": [{"en": "check the traffic", "es": "reviso el tráfico", "say": "chek de TRA-fik"}, {"en": "watch the news", "es": "veo las noticias", "say": "uach de nus"}, {"en": "read car news", "es": "leo noticias de autos", "say": "riid kar nus"}, {"en": "start my car", "es": "prendo el auto", "say": "start mai kar"}, {"en": "leave home", "es": "salgo de la casa", "say": "liiv joum"}, {"en": "listen to music", "es": "escucho música", "say": "LI-sen tu MIU-sik"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "In the morning, I usually {getaround}.", "es": "En la mañana, normalmente {getaround}.", "say": "in de MOR-ning ai IU-yu-a-li {getaround}"},
+    {"id": "p2", "en": "First, I {first}.", "es": "Primero, {first}.", "say": "ferst ai {first}"},
+    {"id": "p3", "en": "Then I {then}.", "es": "Después {then}.", "say": "den ai {then}"},
+    {"id": "p4", "en": "How do you get to work?", "es": "¿Cómo llegas al trabajo?", "say": "jau du iu guet tu uerk", "reply": {"en": "By bus, usually.", "es": "En micro, normalmente.", "say": "bai bas IU-yu-a-li"}},
+    {"id": "p5", "en": "There's a lot of traffic in the morning.", "es": "Hay mucho tráfico en la mañana.", "say": "ders a lat ov TRA-fik in de MOR-ning"}
+  ],
+  "words": [
+    {"en": "In the morning", "es": "en la mañana", "say": "in de MOR-ning"},
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li", "note_es": "Va entre I y la acción: I usually drive."},
+    {"en": "First", "es": "primero", "say": "ferst"},
+    {"en": "Then", "es": "después, luego", "say": "den"},
+    {"en": "get to work", "es": "llegar al trabajo", "say": "guet tu uerk"}
+  ],
+  "tip": {"id": "first-then", "title_es": "Primero First, después Then", "scene_es": "Cuentas cómo es tu mañana.", "phrases": ["p2", "p3"], "focus": ["First"], "show": {"kind": "missing", "options": ["First", "Then"]}, "text_es": "Lo primero empieza con «First». Lo que viene después, con «Then»."},
+  "hunt": [
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+    {"en": "First", "es": "primero", "say": "ferst"},
+    {"en": "buckle up", "es": "abróchate el cinturón", "say": "BA-kol ap", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "First", "options": ["First", "Then", "How"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "Then", "options": ["Then", "First", "How"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you do in the morning?", "es": "¿Qué haces en la mañana?", "say": "uat du iu du in de MOR-ning", "answer": "p1", "keywords": ["usually"]},
+    {"id": "q2", "en": "What do you do first?", "es": "¿Qué haces primero?", "say": "uat du iu du ferst", "answer": "p2", "keywords": ["first"]},
+    {"id": "q3", "en": "And then?", "es": "¿Y después?", "say": "and den", "answer": "p3", "keywords": ["then"]}
+  ],
+  "review": [
+    {"lesson": "cars-23", "phrase": "p1"},
+    {"lesson": "cars-11", "phrase": "p2"},
+    {"lesson": "cars-7", "phrase": "p2"}
+  ]
+}
