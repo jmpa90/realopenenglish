@@ -1,0 +1,76 @@
+{
+  "format": 2,
+  "id": "sales-10",
+  "topic": "sales",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Encontraste todo?",
+  "goal_es": "Vas a poder preguntarle a un cliente si encontró todo y si le gustó, y contar qué no hiciste o no alcanzaste a hacer.",
+  "slots": [
+    {"id": "didntw", "type": "choice", "ask_es": "¿Qué día no trabajaste hace poco?", "options": [
+      {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+      {"en": "today", "es": "hoy", "say": "tu-DEI"},
+      {"en": "on Sunday", "es": "el domingo", "say": "on SAN-dei"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"},
+      {"en": "last weekend", "es": "el fin de semana pasado", "say": "last UIIK-end"},
+      {"en": "last week", "es": "la semana pasada", "say": "last uiik"}
+    ]},
+    {"id": "notime", "type": "choice", "ask_es": "En tu último día de trabajo, ¿qué no alcanzaste a hacer?", "options": [
+      {"en": "eat", "es": "comer", "say": "iit"},
+      {"en": "rest", "es": "descansar", "say": "rest"},
+      {"en": "sit down", "es": "sentarme", "say": "sit daun"},
+      {"en": "drink water", "es": "tomar agua", "say": "drink UO-ter"},
+      {"en": "have lunch", "es": "almorzar", "say": "jav lanch"},
+      {"en": "call home", "es": "llamar a la casa", "say": "kol joum"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Did you find everything?", "es": "¿Encontraste todo?", "say": "did iu faind EV-ri-zing"},
+    {"id": "p2", "en": "I didn't work {didntw}.", "es": "No trabajé {didntw}.", "say": "ai DI-dent uerk {didntw}"},
+    {"id": "p3", "en": "I didn't have time to {notime}.", "es": "No alcancé a {notime}.", "say": "ai DI-dent jav taim tu {notime}"},
+    {"id": "p4", "en": "Did you like it?", "es": "¿Te gustó?", "say": "did iu laik it"},
+    {"id": "p5", "en": "I didn't understand.", "es": "No entendí.", "say": "ai DI-dent an-der-STAND"}
+  ],
+  "words": [
+    {"en": "Did you", "es": "¿tú…? (en pasado)", "say": "did iu", "note_es": "Did no se traduce: avisa que la pregunta es sobre algo que ya pasó."},
+    {"en": "find", "es": "encontrar", "say": "faind"},
+    {"en": "everything", "es": "todo", "say": "EV-ri-zing"},
+    {"en": "I didn't", "es": "yo no… (en pasado)", "say": "ai DI-dent"},
+    {"en": "have time", "es": "tener tiempo, alcanzar", "say": "jav taim"},
+    {"en": "understand", "es": "entender", "say": "an-der-STAND"}
+  ],
+  "tip": {
+    "id": "did-question",
+    "title_es": "Did para preguntar por lo que ya pasó",
+    "scene_es": "Un cliente llega a pagar y le preguntas si encontró todo.",
+    "phrases": ["p1"],
+    "focus": ["Did"],
+    "show": {"kind": "missing", "options": ["Did", "Do"]},
+    "text_es": "Para preguntar por lo que ya pasó, la pregunta empieza con «Did».",
+    "why_es": "En presente la pregunta empieza con Do: «Do you need help?». En pasado empieza con Did y la acción queda igual: «Did you find everything?». No se dice «Did you found»."
+  },
+  "hunt": [
+    {"en": "find", "es": "encontrar", "say": "faind"},
+    {"en": "everything", "es": "todo", "say": "EV-ri-zing"},
+    {"en": "no problem", "es": "no hay problema", "say": "nou PRA-blem", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "didn't", "options": ["didn't", "did", "find"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Did you work yesterday?", "es": "¿Trabajaste ayer?", "say": "did iu uerk IES-ter-dei", "answer": "p2", "keywords": ["didn't"]},
+    {"id": "q2", "en": "Did you have time to eat?", "es": "¿Alcanzaste a comer?", "say": "did iu jav taim tu iit", "answer": "p3", "keywords": ["time"]},
+    {"id": "q3", "en": "Did you understand?", "es": "¿Entendiste?", "say": "did iu an-der-STAND", "answer": "p5", "keywords": ["understand"]}
+  ],
+  "review": [
+    {"lesson": "sales-9", "phrase": "p1"},
+    {"lesson": "sales-8", "phrase": "p2"},
+    {"lesson": "sales-7", "phrase": "p1"}
+  ]
+}
