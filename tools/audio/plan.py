@@ -127,7 +127,49 @@ def main():
     stats.update(indexes_changed=changed, with_audio=len(total), of=len(doc['sentences']))
     stats['render_s'] = round(stats['render_s']); stats['audio_s'] = round(stats['audio_s'])
     print(json.dumps(stats))
+    # Loudness of every file, as tools/audio/measure.py measured it in each render job, added up with what the
+    # site already has for this version: audio/<version>/loudness.json (docs/audio-loudness.md).
+    fresh = [p for p in (get(u[:-len('.json')] + '-loudness.json', tries=2) for u in a.parts) if p]
+    merged = loudness_merge(fresh + [get(f'{site}/audio/{VER}/loudness.json')]) if fresh else None
+    if merged:
+        (site_dir / 'loudness.json').write_text(json.dumps(merged, separators=(',', ':')))
+        al = merged['groups'].get('all', {})
+        if al:
+            print(f"loudness: {al['lufs']['count']} files, {al['lufs']['min']} / {al['lufs']['median']} / {al['lufs']['max']} LUFS "
+                  f"(min / median / max), true peak at most {al['tp']['max']} dBTP, {len(merged['outside'])} outside the limits")
+        changed += 1
     print(f'changed={changed}')
+
+
+def loudness_merge(reports):
+    """One distribution from several tools/audio/measure.py reports: histograms added, min and max kept, the
+    median read from the histogram (to 0.25 LU)."""
+    reports = [r for r in reports if isinstance(r, dict) and r.get('version') == VER and isinstance(r.get('groups'), dict)]
+    if not reports:
+        return None
+    groups = {}
+    for r in reports:
+        for key, g in r['groups'].items():
+            m = groups.setdefault(key, {'lufs': {'count': 0, 'hist': {}}, 'tp': {'count': 0, 'hist': {}}})
+            for what in ('lufs', 'tp'):
+                src, dst = g.get(what) or {}, m[what]
+                if not src.get('count'):
+                    continue
+                dst['count'] += src['count']
+                dst['min'] = min(dst.get('min', src['min']), src['min'])
+                dst['max'] = max(dst.get('max', src['max']), src['max'])
+                for b, n in src.get('hist', {}).items():
+                    dst['hist'][b] = dst['hist'].get(b, 0) + n
+    for m in groups.values():
+        for d in m.values():
+            seen, half = 0, d['count'] / 2
+            for b in sorted(d['hist'], key=float):
+                seen += d['hist'][b]
+                if seen >= half:
+                    d['median'] = round(float(b) + 0.125, 2)
+                    break
+    return {'version': VER, 'limits': reports[0].get('limits'), 'groups': groups,
+            'outside': [o for r in reports for o in r.get('outside', [])][:200]}
 
 
 if __name__ == '__main__':
