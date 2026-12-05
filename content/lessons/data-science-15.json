@@ -1,0 +1,259 @@
+{
+  "format": 2,
+  "id": "data-science-15",
+  "topic": "data-science",
+  "lesson": 15,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuando no entiendo",
+  "goal_es": "Vas a poder pedir que te hablen más lento, decir qué no entiendes y pedir que te lo expliquen, y preguntar dónde trabaja alguien.",
+  "slots": [
+    {
+      "id": "unclear",
+      "type": "choice",
+      "ask_es": "¿Qué pedirías que te expliquen de nuevo?",
+      "options": [
+        {
+          "en": "this chart",
+          "es": "este gráfico",
+          "say": "dis chart"
+        },
+        {
+          "en": "this table",
+          "es": "esta tabla",
+          "say": "dis TEI-bol"
+        },
+        {
+          "en": "this word",
+          "es": "esta palabra",
+          "say": "dis uerd"
+        },
+        {
+          "en": "this number",
+          "es": "este número",
+          "say": "dis NAM-ber"
+        },
+        {
+          "en": "the question",
+          "es": "la pregunta",
+          "say": "de KUES-chon"
+        },
+        {
+          "en": "the results",
+          "es": "los resultados",
+          "say": "de ri-SALTS"
+        }
+      ]
+    },
+    {
+      "id": "place",
+      "type": "choice",
+      "ask_es": "¿Dónde trabajas la mayoría de los días?",
+      "options": [
+        {
+          "en": "at the office",
+          "es": "en la oficina",
+          "say": "at de O-fis"
+        },
+        {
+          "en": "from home",
+          "es": "desde la casa",
+          "say": "from joum"
+        },
+        {
+          "en": "at the university",
+          "es": "en la universidad",
+          "say": "at de iu-ni-VER-si-ti"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Sorry? Slowly, please.",
+      "es": "¿Perdón? Más lento, por favor.",
+      "say": "SA-ri SLOU-li pliis"
+    },
+    {
+      "id": "p2",
+      "en": "I don't understand {unclear}.",
+      "es": "No entiendo {unclear}.",
+      "say": "ai dount an-der-STAND {unclear}"
+    },
+    {
+      "id": "p3",
+      "en": "Can you explain it, please?",
+      "es": "¿Me lo puedes explicar, por favor?",
+      "say": "kan iu ik-SPLEIN it pliis",
+      "reply": {
+        "en": "Sure. No problem.",
+        "es": "Claro. No hay problema.",
+        "say": "shur nou PRA-blem"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "Where do you work?",
+      "es": "¿Dónde trabajas?",
+      "say": "uer du iu uerk",
+      "reply": {
+        "en": "I work from home.",
+        "es": "Trabajo desde la casa.",
+        "say": "ai uerk from joum"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I work {place} this week.",
+      "es": "Esta semana trabajo {place}.",
+      "say": "ai uerk {place} dis uiik"
+    }
+  ],
+  "words": [
+    {
+      "en": "Sorry",
+      "es": "perdón",
+      "say": "SA-ri"
+    },
+    {
+      "en": "Slowly, please",
+      "es": "más lento, por favor",
+      "say": "SLOU-li pliis"
+    },
+    {
+      "en": "understand",
+      "es": "entender",
+      "say": "an-der-STAND"
+    },
+    {
+      "en": "Where",
+      "es": "dónde",
+      "say": "uer"
+    }
+  ],
+  "tip": {
+    "id": "repair",
+    "title_es": "Dos palabras para pedir que repitan",
+    "scene_es": "En una reunión, alguien habla muy rápido.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "Sorry",
+      "Slowly"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "¿Perdón?",
+          "en": "Sorry?"
+        },
+        {
+          "es": "Más lento,",
+          "en": "Slowly,"
+        },
+        {
+          "es": "por favor.",
+          "en": "please."
+        }
+      ]
+    },
+    "text_es": "Con dos palabras basta: la otra persona repite más lento. No hace falta una frase larga."
+  },
+  "hunt": [
+    {
+      "en": "Sorry",
+      "es": "perdón",
+      "say": "SA-ri"
+    },
+    {
+      "en": "understand",
+      "es": "entender",
+      "say": "an-der-STAND"
+    },
+    {
+      "en": "one more time",
+      "es": "una vez más",
+      "say": "uan mor taim",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "Where",
+      "options": [
+        "Where",
+        "Sorry",
+        "Slowly"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Can you send it today?",
+      "es": "¿Lo puedes mandar hoy?",
+      "say": "kan iu send it tu-DEI",
+      "answer": "p1",
+      "keywords": [
+        "sorry",
+        "slowly"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Do you understand?",
+      "es": "¿Entiendes?",
+      "say": "du iu an-der-STAND",
+      "answer": "p2",
+      "keywords": [
+        "don't",
+        "understand"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where do you work this week?",
+      "es": "¿Dónde trabajas esta semana?",
+      "say": "uer du iu uerk dis uiik",
+      "answer": "p5",
+      "keywords": [
+        "work"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-3",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "data-science-13",
+      "phrase": "p1"
+    }
+  ]
+}
