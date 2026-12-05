@@ -1,0 +1,96 @@
+{
+  "format": 2,
+  "id": "travel-21",
+  "topic": "travel",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que le gusta de viajar",
+  "goal_es": "Vas a poder contar qué paisaje le encanta a la persona con quien viajas o quieres viajar, cómo le gusta viajar y qué no le gusta.",
+  "slots": [
+    {"id": "tripmate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien viajas o quieres viajar?", "placeholder_es": "Solo su nombre, por ejemplo: Carmen", "max": 15},
+    {"id": "tmscene", "type": "choice", "ask_es": "¿Qué paisaje le encanta a esa persona?", "options": [
+      {"en": "the beach", "es": "la playa", "say": "de biich"},
+      {"en": "the sea", "es": "el mar", "say": "de sii"},
+      {"en": "the mountains", "es": "la montaña", "say": "de MAUN-tens"},
+      {"en": "the countryside", "es": "el campo", "say": "de KAN-tri-said"},
+      {"en": "the south", "es": "el sur", "say": "de sauz"},
+      {"en": "the desert", "es": "el desierto", "say": "de DE-sert"},
+      {"en": "the snow", "es": "la nieve", "say": "de snou"},
+      {"en": "the city", "es": "la ciudad", "say": "de SI-ti"}
+    ]},
+    {"id": "tmhow", "type": "choice", "ask_es": "¿Cómo le gusta viajar?", "options": [
+      {"en": "by car", "es": "en auto", "say": "bai kar"},
+      {"en": "by bus", "es": "en bus", "say": "bai bas"},
+      {"en": "by plane", "es": "en avión", "say": "bai plein"},
+      {"en": "by train", "es": "en tren", "say": "bai trein"}
+    ]},
+    {"id": "tmdis", "type": "choice", "ask_es": "¿Qué no le gusta de viajar?", "options": [
+      {"en": "flying", "es": "volar", "say": "FLAI-ing"},
+      {"en": "waiting", "es": "esperar", "say": "UEI-ting"},
+      {"en": "packing", "es": "hacer la maleta", "say": "PA-king"},
+      {"en": "getting up early", "es": "levantarse temprano", "say": "GUE-ting ap ER-li"},
+      {"en": "the cold", "es": "el frío", "say": "de kould"},
+      {"en": "the heat", "es": "el calor", "say": "de jiit"},
+      {"en": "traffic", "es": "el tráfico", "say": "TRA-fik"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{tripmate} loves {tmscene}.", "es": "A {tripmate} le encanta {tmscene}.", "say": "{tripmate} lavs {tmscene}"},
+    {"id": "p2", "en": "{he} likes to travel {tmhow}.", "es": "Le gusta viajar {tmhow}.", "say": "{he} laiks tu TRA-vel {tmhow}"},
+    {"id": "p3", "en": "{he} doesn't like {tmdis}.", "es": "No le gusta {tmdis}.", "say": "{he} DA-sent laik {tmdis}"},
+    {"id": "p4", "en": "Do you like to fly?", "es": "¿Te gusta volar?", "say": "du iu laik tu flai",
+     "reply": {"en": "Not really.", "es": "No mucho.", "say": "nat RII-li"}},
+    {"id": "p5", "en": "We want to travel together.", "es": "Queremos viajar juntos.", "say": "ui uant tu TRA-vel tu-GUE-der"}
+  ],
+  "words": [
+    {"en": "He", "es": "él", "say": "ji"},
+    {"en": "loves", "es": "le encanta", "say": "lavs"},
+    {"en": "likes", "es": "le gusta", "say": "laiks"},
+    {"en": "doesn't like", "es": "no le gusta", "say": "DA-sent laik"},
+    {"en": "fly", "es": "volar", "say": "flai"},
+    {"en": "We", "es": "nosotros, nosotras", "say": "ui"},
+    {"en": "together", "es": "juntos, juntas", "say": "tu-GUE-der"}
+  ],
+  "tip": {
+    "id": "third-s",
+    "title_es": "Cuando hablas de otra persona, una s",
+    "scene_es": "Cuentas cómo le gusta viajar a esa persona.",
+    "phrases": ["p2"],
+    "focus": ["likes"],
+    "show": {"kind": "missing", "options": ["likes", "like"]},
+    "text_es": "Yo: «I like». Otra persona: «likes», con s al final.",
+    "why_es": "En español cambia el final: «me gusta», «le gusta». En inglés, cuando hablas de una sola persona que no eres tú, la acción lleva una s: «she likes», «he loves». Para decir que no, va doesn't y la acción sin s: «he doesn't like»."
+  },
+  "sound": {
+    "id": "final",
+    "title_es": "La s del final se oye",
+    "text_es": "La s final de likes y loves se pronuncia. Sin ella, parece que hablas de ti.",
+    "words": [
+      {"en": "likes", "say": "laiks", "mark": "s", "mark_say": "s"},
+      {"en": "loves", "say": "lavs", "mark": "s", "mark_say": "s"}
+    ]
+  },
+  "hunt": [
+    {"en": "loves", "es": "le encanta", "say": "lavs"},
+    {"en": "likes", "es": "le gusta", "say": "laiks"},
+    {"en": "she loves it", "es": "le encanta", "say": "shi lavs it", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "likes", "options": ["likes", "like", "together"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What place does {tripmate} love?", "es": "¿Qué lugar le encanta a {tripmate}?", "say": "uat pleis das {tripmate} lav", "answer": "p1", "keywords": ["loves"]},
+    {"id": "q2", "en": "How does {tripmate} like to travel?", "es": "¿Cómo le gusta viajar a {tripmate}?", "say": "jau das {tripmate} laik tu TRA-vel", "answer": "p2", "keywords": ["likes"]},
+    {"id": "q3", "en": "What doesn't {tripmate} like?", "es": "¿Qué no le gusta a {tripmate}?", "say": "uat DA-sent {tripmate} laik", "answer": "p3", "keywords": ["doesn't"]}
+  ],
+  "review": [
+    {"lesson": "travel-5", "phrase": "p1"},
+    {"lesson": "travel-5", "phrase": "p3"},
+    {"lesson": "travel-17", "phrase": "p2"}
+  ]
+}
