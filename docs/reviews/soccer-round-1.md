@@ -8,7 +8,7 @@ Overall: the topic is in good shape. The English is natural, the Spanish is Chil
 micro, un completo, el entretiempo, hincha, Ya*), units follow the rows of `docs/course-plan.md`, weeks 1 to 4 carry
 no sound notice, third person is only about the learner's named buddy, no result of a real team is stated.
 
-## Found and fixed (9)
+## Found and fixed (10)
 
 | # | Lesson | Found | Fix |
 |---|---|---|---|
@@ -21,6 +21,7 @@ no sound notice, third person is only about the learner's named buddy, no result
 | 7 | `soccer-43` p1 | Same English as q1 but «¿Qué te parece…?» against «¿Qué te pareció…?» in q1 and the listening; its reply was in the present | «¿Qué te pareció el partido?»; reply *I think it was great.* / «Creo que estuvo muy bueno.» |
 | 8 | `soccer-49` slot `oldwho` | Only individual relatives or friends; nothing for someone who watched with the family in general | Added "with my family" / «con mi familia» |
 | 9 | `soccer-37` title | Same title as `soccer-9` («Lo que hice el día del partido») | «Mi día de partido, en orden» |
+| 10 | `soccer-41` p5 | *After the game, my {throat/head/back} hurts.* made every learner pick a pain | Coordinator's decision, same rule as `daily-life-41/44`: *After the game, {hurtpart}.* with «no me duele nada» first, then throat, head and back as whole options; *hurts* leaves `words` (as in daily-life), *Do you think* is taught instead |
 
 ## Looked at and kept
 
@@ -32,7 +33,14 @@ no sound notice, third person is only about the learner's named buddy, no result
   *I think it was*): a spiral, not a repeat.
 - Respellings: no warning for any soccer file; `--complete soccer` is clean.
 
-## For the owner (3)
+## Decided by the coordinator (5 Dec 2026)
+
+1. `soccer-41` p5: «Nothing hurts» as a first-class option (fix 10).
+2. `soccer-51` p3 *Now I love it more than before.*: kept.
+3. Age stays with `daily-life-18`; `soccer-19` keeps the team-shirt question (fix 3).
+
+## Questions that went to the owner (now decided above)
+
 
 1. **`soccer-41` p5 *After the game, my {throat / head / back} hurts.*** Every learner must pick a pain; there is no
    "nothing hurts" option and the frame cannot take one. It is `p5` (only five-phrase learners) and the throat from
