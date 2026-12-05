@@ -1,0 +1,375 @@
+{
+  "format": 2,
+  "id": "family-52",
+  "topic": "family",
+  "lesson": 52,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi historia en familia",
+  "goal_es": "Vas a poder contar en pocas frases la historia de tu familia: cuándo nació alguien, cómo era la familia en que creciste y qué eres tú ahora.",
+  "slots": [
+    {
+      "id": "famname",
+      "type": "name",
+      "name_of": "person",
+      "ask_es": "¿Cómo se llama alguien de tu familia que ves seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Mateo",
+      "max": 20
+    },
+    {
+      "id": "bornwhen",
+      "type": "choice",
+      "ask_es": "¿Hace cuántos años nació esa persona, más o menos?",
+      "options": [
+        {
+          "en": "two",
+          "es": "dos",
+          "say": "tu"
+        },
+        {
+          "en": "five",
+          "es": "cinco",
+          "say": "faiv"
+        },
+        {
+          "en": "ten",
+          "es": "diez",
+          "say": "ten"
+        },
+        {
+          "en": "twenty",
+          "es": "veinte",
+          "say": "TUEN-ti"
+        },
+        {
+          "en": "forty",
+          "es": "cuarenta",
+          "say": "FOR-ti"
+        },
+        {
+          "en": "sixty",
+          "es": "sesenta",
+          "say": "SIKS-ti"
+        },
+        {
+          "en": "eighty",
+          "es": "ochenta",
+          "say": "EI-ti"
+        },
+        {
+          "en": "many",
+          "es": "muchos",
+          "say": "ME-ni"
+        }
+      ]
+    },
+    {
+      "id": "ytrait",
+      "type": "choice",
+      "ask_es": "Cuando eras chico o chica, ¿cómo era tu familia?",
+      "options": [
+        {
+          "en": "big",
+          "es": "grande",
+          "say": "big"
+        },
+        {
+          "en": "small",
+          "es": "chica",
+          "say": "smol"
+        },
+        {
+          "en": "poor",
+          "es": "pobre",
+          "say": "pur"
+        },
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "loud",
+          "es": "ruidosa",
+          "say": "laud"
+        },
+        {
+          "en": "close",
+          "es": "unida",
+          "say": "klous"
+        },
+        {
+          "en": "strict",
+          "es": "estricta",
+          "say": "strikt"
+        }
+      ]
+    },
+    {
+      "id": "role",
+      "type": "choice",
+      "ask_es": "¿Qué eres tú en tu familia? Elige una.",
+      "options": [
+        {
+          "en": "a mom",
+          "es": "mamá",
+          "say": "a mam"
+        },
+        {
+          "en": "a dad",
+          "es": "papá",
+          "say": "a dad"
+        },
+        {
+          "en": "a grandma",
+          "es": "abuela",
+          "say": "a GRAN-ma"
+        },
+        {
+          "en": "a grandpa",
+          "es": "abuelo",
+          "say": "a GRAN-pa"
+        },
+        {
+          "en": "an aunt",
+          "es": "tía",
+          "say": "an ant"
+        },
+        {
+          "en": "an uncle",
+          "es": "tío",
+          "say": "an AN-kol"
+        },
+        {
+          "en": "a sister",
+          "es": "hermana",
+          "say": "a SIS-ter"
+        },
+        {
+          "en": "a brother",
+          "es": "hermano",
+          "say": "a BRA-der"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{famname} was born {bornwhen} years ago.",
+      "es": "{famname} nació hace {bornwhen} años.",
+      "say": "{famname} uas born {bornwhen} yirs a-GOU"
+    },
+    {
+      "id": "p2",
+      "en": "I grew up in a very {ytrait} family.",
+      "es": "Crecí en una familia muy {ytrait}.",
+      "say": "ai gru ap in a VE-ri {ytrait} FA-mi-li"
+    },
+    {
+      "id": "p3",
+      "en": "Now I'm {role}.",
+      "es": "Ahora soy {role}.",
+      "say": "nau aim {role}"
+    },
+    {
+      "id": "p4",
+      "en": "Do you have old family photos?",
+      "es": "¿Tienes fotos antiguas de tu familia?",
+      "say": "du iu jav ould FA-mi-li FOU-tous",
+      "reply": {
+        "en": "Yes, a lot.",
+        "es": "Sí, muchas.",
+        "say": "ies a lat"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I'm proud of my family.",
+      "es": "Estoy [orgulloso/a] de mi familia.",
+      "say": "aim praud ov mai FA-mi-li"
+    }
+  ],
+  "words": [
+    {
+      "en": "was born",
+      "es": "nació",
+      "say": "uas born",
+      "note_es": "Born es «nacido»: I was born es «nací»."
+    },
+    {
+      "en": "years ago",
+      "es": "hace años",
+      "say": "yirs a-GOU",
+      "note_es": "Ten years ago es «hace diez años»."
+    },
+    {
+      "en": "grew up",
+      "es": "crecí",
+      "say": "gru ap",
+      "note_es": "Es el pasado de grow up: crecer."
+    },
+    {
+      "en": "proud",
+      "es": "[orgulloso/a]",
+      "say": "praud"
+    }
+  ],
+  "tip": {
+    "id": "years-ago",
+    "title_es": "«Hace» va al final: «ago»",
+    "scene_es": "Cuentas cuándo nació esa persona.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "ago"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Hace diez años» es «ten years ago»: primero el tiempo y «ago» al final."
+  },
+  "listen": {
+    "title_es": "Dos personas se conocen en una once",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Where did you live when you were young?",
+        "es": "¿Dónde vivías cuando eras [chico/a]?",
+        "say": "uer did iu liv uen iu uer iang"
+      },
+      {
+        "who": "b",
+        "en": "In the south, with my family.",
+        "es": "En el sur, con mi familia.",
+        "say": "in de sauz uiz mai FA-mi-li"
+      },
+      {
+        "who": "a",
+        "en": "And now?",
+        "es": "¿Y ahora?",
+        "say": "and nau"
+      },
+      {
+        "who": "b",
+        "en": "Now I live in the city.",
+        "es": "Ahora vivo en la ciudad.",
+        "say": "nau ai liv in de SI-ti"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "south",
+        "es": "sur",
+        "say": "sauz"
+      },
+      {
+        "en": "city",
+        "es": "ciudad",
+        "say": "SI-ti"
+      }
+    ],
+    "about_es": [
+      "De dónde vivía antes y dónde vive ahora",
+      "De su trabajo",
+      "De un viaje"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "grew up",
+      "es": "crecí",
+      "say": "gru ap"
+    },
+    {
+      "en": "was born",
+      "es": "nació",
+      "say": "uas born"
+    },
+    {
+      "en": "family tree",
+      "es": "árbol genealógico",
+      "say": "FA-mi-li trii",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "proud",
+      "options": [
+        "proud",
+        "born",
+        "grew"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When was {famname} born?",
+      "es": "¿Cuándo nació {famname}?",
+      "say": "uen uas {famname} born",
+      "answer": "p1",
+      "keywords": [
+        "born"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What was your family like?",
+      "es": "¿Cómo era tu familia?",
+      "say": "uat uas ior FA-mi-li laik",
+      "answer": "p2",
+      "keywords": [
+        "grew"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "And you, what are you now?",
+      "es": "¿Y tú? ¿Qué eres ahora?",
+      "say": "and iu uat ar iu nau",
+      "answer": "p3",
+      "keywords": [
+        "now"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-50",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-50",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-1",
+      "phrase": "p1"
+    }
+  ]
+}
