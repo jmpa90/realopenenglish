@@ -8,338 +8,46 @@
   "title_es": "Mi historia con el cine",
   "goal_es": "Vas a poder contar tu historia con las películas: dónde viste tu primera película, cuándo fue, qué te encanta hoy y lo que quieres lograr.",
   "slots": [
-    {
-      "id": "firstsaw",
-      "type": "choice",
-      "ask_es": "¿Dónde viste tu primera película?",
-      "options": [
-        {
-          "en": "at the movies",
-          "es": "en el cine",
-          "say": "at de MU-vis"
-        },
-        {
-          "en": "on TV",
-          "es": "en la tele",
-          "say": "on ti-VII"
-        },
-        {
-          "en": "with my family",
-          "es": "con mi familia",
-          "say": "uiz mai FA-mi-li"
-        },
-        {
-          "en": "at school",
-          "es": "en el colegio",
-          "say": "at skul"
-        }
-      ]
-    },
-    {
-      "id": "yearsago",
-      "type": "choice",
-      "ask_es": "¿Hace cuántos años fue eso, más o menos?",
-      "options": [
-        {
-          "en": "ten",
-          "es": "diez",
-          "say": "ten"
-        },
-        {
-          "en": "twenty",
-          "es": "veinte",
-          "say": "TUEN-ti"
-        },
-        {
-          "en": "thirty",
-          "es": "treinta",
-          "say": "ZER-ti"
-        },
-        {
-          "en": "forty",
-          "es": "cuarenta",
-          "say": "FOR-ti"
-        },
-        {
-          "en": "fifty",
-          "es": "cincuenta",
-          "say": "FIF-ti"
-        },
-        {
-          "en": "sixty",
-          "es": "sesenta",
-          "say": "SIKS-ti"
-        },
-        {
-          "en": "seventy",
-          "es": "setenta",
-          "say": "SE-ven-ti"
-        }
-      ]
-    },
-    {
-      "id": "kind",
-      "type": "choice",
-      "ask_es": "¿Qué te gusta ver?",
-      "options": [
-        {
-          "en": "comedies",
-          "es": "las comedias",
-          "say": "KA-me-dis"
-        },
-        {
-          "en": "action movies",
-          "es": "las películas de acción",
-          "say": "AK-shon MU-vis"
-        },
-        {
-          "en": "horror movies",
-          "es": "las películas de terror",
-          "say": "JO-rer MU-vis"
-        },
-        {
-          "en": "romantic movies",
-          "es": "las películas románticas",
-          "say": "rou-MAN-tik MU-vis"
-        },
-        {
-          "en": "documentaries",
-          "es": "los documentales",
-          "say": "da-kiu-MEN-ta-ris"
-        },
-        {
-          "en": "crime shows",
-          "es": "las series policiales",
-          "say": "kraim shous"
-        },
-        {
-          "en": "soap operas",
-          "es": "las teleseries",
-          "say": "soup A-pe-ras"
-        },
-        {
-          "en": "anime shows",
-          "es": "las series de anime",
-          "say": "A-ni-mei shous"
-        }
-      ]
-    }
+    {"id": "firstsaw", "type": "choice", "ask_es": "¿Dónde viste tu primera película?", "options": [{"en": "at the movies", "es": "en el cine", "say": "at de MU-vis"}, {"en": "on TV", "es": "en la tele", "say": "on ti-VII"}, {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"}, {"en": "at school", "es": "en el colegio", "say": "at skul"}]},
+    {"id": "yearsago", "type": "choice", "ask_es": "¿Hace cuántos años fue eso, más o menos?", "options": [{"en": "ten", "es": "diez", "say": "ten"}, {"en": "twenty", "es": "veinte", "say": "TUEN-ti"}, {"en": "thirty", "es": "treinta", "say": "ZER-ti"}, {"en": "forty", "es": "cuarenta", "say": "FOR-ti"}, {"en": "fifty", "es": "cincuenta", "say": "FIF-ti"}, {"en": "sixty", "es": "sesenta", "say": "SIKS-ti"}, {"en": "seventy", "es": "setenta", "say": "SE-ven-ti"}]},
+    {"id": "kind", "type": "choice", "ask_es": "¿Qué te gusta ver?", "options": [{"en": "comedies", "es": "las comedias", "say": "KA-me-dis"}, {"en": "action movies", "es": "las películas de acción", "say": "AK-shon MU-vis"}, {"en": "horror movies", "es": "las películas de terror", "say": "JO-rer MU-vis"}, {"en": "romantic movies", "es": "las películas románticas", "say": "rou-MAN-tik MU-vis"}, {"en": "documentaries", "es": "los documentales", "say": "da-kiu-MEN-ta-ris"}, {"en": "crime shows", "es": "las series policiales", "say": "kraim shous"}, {"en": "soap operas", "es": "las teleseries", "say": "soup A-pe-ras"}, {"en": "anime shows", "es": "las series de anime", "say": "A-ni-mei shous"}]}
   ],
   "phrases": [
-    {
-      "id": "p1",
-      "en": "I saw my first movie {firstsaw}.",
-      "es": "Vi mi primera película {firstsaw}.",
-      "say": "ai so mai ferst MU-vi {firstsaw}"
-    },
-    {
-      "id": "p2",
-      "en": "I was a kid. It was {yearsago} years ago.",
-      "es": "Era [niño/a]. Fue hace {yearsago} años.",
-      "say": "ai uas a kid it uas {yearsago} yirs a-GOU"
-    },
-    {
-      "id": "p3",
-      "en": "Now I love {kind} the most.",
-      "es": "Ahora lo que más me encanta son {kind}.",
-      "say": "nau ai lav {kind} de moust"
-    },
-    {
-      "id": "p4",
-      "en": "And you? What was your first movie?",
-      "es": "¿Y tú? ¿Cuál fue tu primera película?",
-      "say": "and iu uat uas ior ferst MU-vi",
-      "reply": {
-        "en": "A cartoon, I think.",
-        "es": "Unos dibujos animados, creo.",
-        "say": "a kar-TUN ai zink"
-      }
-    },
-    {
-      "id": "p5",
-      "en": "One day, I want to understand movies in English.",
-      "es": "Algún día quiero entender películas en inglés.",
-      "say": "uan dei ai uant tu an-der-STAND MU-vis in IN-glish"
-    }
+    {"id": "p1", "en": "I saw my first movie {firstsaw}.", "es": "Vi mi primera película {firstsaw}.", "say": "ai so mai ferst MU-vi {firstsaw}"},
+    {"id": "p2", "en": "I was a kid. It was {yearsago} years ago.", "es": "Era [niño/a]. Fue hace {yearsago} años.", "say": "ai uas a kid it uas {yearsago} yirs a-GOU"},
+    {"id": "p3", "en": "Now I love {kind} the most.", "es": "Ahora lo que más me encanta son {kind}.", "say": "nau ai lav {kind} de moust"},
+    {"id": "p4", "en": "And you? What was your first movie?", "es": "¿Y tú? ¿Cuál fue tu primera película?", "say": "and iu uat uas ior ferst MU-vi", "reply": {"en": "A cartoon, I think.", "es": "Unos dibujos animados, creo.", "say": "a kar-TUN ai zink"}},
+    {"id": "p5", "en": "One day, I want to understand movies in English.", "es": "Algún día quiero entender películas en inglés.", "say": "uan dei ai uant tu an-der-STAND MU-vis in IN-glish"}
   ],
   "words": [
-    {
-      "en": "the most",
-      "es": "lo que más",
-      "say": "de moust"
-    },
-    {
-      "en": "kid",
-      "es": "niño, niña",
-      "say": "kid"
-    },
-    {
-      "en": "years",
-      "es": "años",
-      "say": "yirs"
-    },
-    {
-      "en": "One day",
-      "es": "algún día",
-      "say": "uan dei"
-    }
+    {"en": "the most", "es": "lo que más", "say": "de moust"},
+    {"en": "kid", "es": "niño, niña", "say": "kid"},
+    {"en": "years", "es": "años", "say": "yirs"},
+    {"en": "One day", "es": "algún día", "say": "uan dei"}
   ],
-  "tip": {
-    "id": "years-ago",
-    "title_es": "Hace años: years ago",
-    "scene_es": "Cuentas cuándo viste tu primera película.",
-    "phrases": [
-      "p2"
-    ],
-    "focus": [
-      "ago"
-    ],
-    "show": {
-      "kind": "place"
-    },
-    "text_es": "«Hace veinte años» es «twenty years ago»: primero cuánto tiempo, al final «ago»."
-  },
-  "listen": {
-    "title_es": "Dos amigos recuerdan",
-    "gloss": [
-      {
-        "en": "cartoon",
-        "es": "dibujos animados",
-        "say": "kar-TUN"
-      },
-      {
-        "en": "mom",
-        "es": "mamá",
-        "say": "mam"
-      }
-    ],
-    "lines": [
-      {
-        "who": "a",
-        "en": "What was your first movie?",
-        "es": "¿Cuál fue tu primera película?",
-        "say": "uat uas ior ferst MU-vi"
-      },
-      {
-        "who": "b",
-        "en": "A cartoon. I was a kid.",
-        "es": "Unos dibujos animados. Era niño.",
-        "say": "a kar-TUN ai uas a kid"
-      },
-      {
-        "who": "a",
-        "en": "Did you see it at the movies?",
-        "es": "¿La viste en el cine?",
-        "say": "did iu sii it at de MU-vis"
-      },
-      {
-        "who": "b",
-        "en": "On TV, with my mom.",
-        "es": "En la tele, con mi mamá.",
-        "say": "on ti-VII uiz mai mam"
-      }
-    ],
-    "about_es": [
-      "De su primera película",
-      "De su primer trabajo",
-      "De un viaje"
-    ]
-  },
+  "tip": {"id": "years-ago", "title_es": "Hace años: years ago", "scene_es": "Cuentas cuándo viste tu primera película.", "phrases": ["p2"], "focus": ["ago"], "show": {"kind": "place"}, "text_es": "«Hace veinte años» es «twenty years ago»: primero cuánto tiempo, al final «ago»."},
+  "listen": {"title_es": "Dos amigos recuerdan", "gloss": [{"en": "cartoon", "es": "dibujos animados", "say": "kar-TUN"}, {"en": "mom", "es": "mamá", "say": "mam"}], "lines": [{"who": "a", "en": "What was your first movie?", "es": "¿Cuál fue tu primera película?", "say": "uat uas ior ferst MU-vi"}, {"who": "b", "en": "A cartoon. I was a kid.", "es": "Unos dibujos animados. Era niño.", "say": "a kar-TUN ai uas a kid"}, {"who": "a", "en": "Did you see it at the movies?", "es": "¿La viste en el cine?", "say": "did iu sii it at de MU-vis"}, {"who": "b", "en": "On TV, with my mom.", "es": "En la tele, con mi mamá.", "say": "on ti-VII uiz mai mam"}], "about_es": ["De su primera película", "De su primer trabajo", "De un viaje"]},
   "hunt": [
-    {
-      "en": "first",
-      "es": "primero",
-      "say": "ferst"
-    },
-    {
-      "en": "years ago",
-      "es": "hace años",
-      "say": "yirs a-GOU"
-    },
-    {
-      "en": "happy ending",
-      "es": "final feliz",
-      "say": "JA-pi EN-ding",
-      "heard": true
-    }
+    {"en": "first", "es": "primero", "say": "ferst"},
+    {"en": "years ago", "es": "hace años", "say": "yirs a-GOU"},
+    {"en": "happy ending", "es": "final feliz", "say": "JA-pi EN-ding", "heard": true}
   ],
   "exercises": [
-    {
-      "type": "choose_meaning",
-      "phrase": "p1"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p2"
-    },
-    {
-      "type": "fill_gap",
-      "phrase": "p3",
-      "gap": "Now",
-      "options": [
-        "Now",
-        "One",
-        "kid"
-      ]
-    },
-    {
-      "type": "choose_phrase",
-      "phrase": "p4"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p5"
-    },
-    {
-      "type": "choose_meaning",
-      "phrase": "p2"
-    }
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "Now", "options": ["Now", "One", "kid"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
   ],
   "dialogue": [
-    {
-      "id": "q1",
-      "en": "Where did you see your first movie?",
-      "es": "¿Dónde viste tu primera película?",
-      "say": "uer did iu sii ior ferst MU-vi",
-      "answer": "p1",
-      "keywords": [
-        "saw",
-        "first"
-      ]
-    },
-    {
-      "id": "q2",
-      "en": "When was it?",
-      "es": "¿Cuándo fue?",
-      "say": "uen uas it",
-      "answer": "p2",
-      "keywords": [
-        "ago"
-      ]
-    },
-    {
-      "id": "q3",
-      "en": "What do you love now?",
-      "es": "¿Qué te encanta ahora?",
-      "say": "uat du iu lav nau",
-      "answer": "p3",
-      "keywords": [
-        "love"
-      ]
-    }
+    {"id": "q1", "en": "Where did you see your first movie?", "es": "¿Dónde viste tu primera película?", "say": "uer did iu sii ior ferst MU-vi", "answer": "p1", "keywords": ["saw", "first"]},
+    {"id": "q2", "en": "When was it?", "es": "¿Cuándo fue?", "say": "uen uas it", "answer": "p2", "keywords": ["ago"]},
+    {"id": "q3", "en": "What do you love now?", "es": "¿Qué te encanta ahora?", "say": "uat du iu lav nau", "answer": "p3", "keywords": ["love"]}
   ],
   "review": [
-    {
-      "lesson": "movies-series-49",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "movies-series-49",
-      "phrase": "p3"
-    },
-    {
-      "lesson": "movies-series-4",
-      "phrase": "p1"
-    }
+    {"lesson": "movies-series-49", "phrase": "p1"},
+    {"lesson": "movies-series-49", "phrase": "p3"},
+    {"lesson": "movies-series-4", "phrase": "p1"}
   ]
 }

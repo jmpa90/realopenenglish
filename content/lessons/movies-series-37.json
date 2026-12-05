@@ -8,335 +8,46 @@
   "title_es": "Cuando fui a ver una película",
   "goal_es": "Vas a poder contar en orden la última vez que viste una película: cómo era, qué hiciste primero, con quién la viste y cuándo fue.",
   "slots": [
-    {
-      "id": "how",
-      "type": "choice",
-      "ask_es": "¿Cómo fue la última película que viste?",
-      "options": [
-        {
-          "en": "great",
-          "es": "muy buena",
-          "say": "greit"
-        },
-        {
-          "en": "good",
-          "es": "buena",
-          "say": "gud"
-        },
-        {
-          "en": "funny",
-          "es": "divertida",
-          "say": "FA-ni"
-        },
-        {
-          "en": "sad",
-          "es": "triste",
-          "say": "sad"
-        },
-        {
-          "en": "long",
-          "es": "larga",
-          "say": "long"
-        },
-        {
-          "en": "boring",
-          "es": "aburrida",
-          "say": "BO-ring"
-        },
-        {
-          "en": "scary",
-          "es": "de miedo",
-          "say": "SKE-ri"
-        }
-      ]
-    },
-    {
-      "id": "beforemovie",
-      "type": "choice",
-      "ask_es": "¿Qué hiciste antes de ver esa película?",
-      "options": [
-        {
-          "en": "had dinner",
-          "es": "comí",
-          "say": "jad DI-ner"
-        },
-        {
-          "en": "had a coffee",
-          "es": "me tomé un café",
-          "say": "jad a KO-fi"
-        },
-        {
-          "en": "took the bus",
-          "es": "tomé la micro",
-          "say": "tuk de bas"
-        },
-        {
-          "en": "bought popcorn",
-          "es": "compré cabritas",
-          "say": "bot PAP-korn"
-        },
-        {
-          "en": "made tea",
-          "es": "preparé té",
-          "say": "meid tii"
-        }
-      ]
-    },
-    {
-      "id": "who",
-      "type": "choice",
-      "ask_es": "¿Con quién ves televisión?",
-      "options": [
-        {
-          "en": "alone",
-          "es": "[solo/a]",
-          "say": "a-LOUN"
-        },
-        {
-          "en": "with my family",
-          "es": "con mi familia",
-          "say": "uiz mai FA-mi-li"
-        },
-        {
-          "en": "with my partner",
-          "es": "con mi pareja",
-          "say": "uiz mai PART-ner"
-        },
-        {
-          "en": "with my kids",
-          "es": "con mis hijos",
-          "say": "uiz mai kids"
-        },
-        {
-          "en": "with my grandkids",
-          "es": "con mis nietos",
-          "say": "uiz mai GRAND-kids"
-        },
-        {
-          "en": "with my friends",
-          "es": "con mis amigos",
-          "say": "uiz mai frends"
-        },
-        {
-          "en": "with my cat",
-          "es": "con mi gato",
-          "say": "uiz mai kat"
-        }
-      ]
-    },
-    {
-      "id": "agowhen",
-      "type": "choice",
-      "ask_es": "¿Cuándo fue eso?",
-      "options": [
-        {
-          "en": "two days",
-          "es": "dos días",
-          "say": "tu deis"
-        },
-        {
-          "en": "three days",
-          "es": "tres días",
-          "say": "zrii deis"
-        },
-        {
-          "en": "a week",
-          "es": "una semana",
-          "say": "a uiik"
-        },
-        {
-          "en": "a month",
-          "es": "un mes",
-          "say": "a manz"
-        },
-        {
-          "en": "a year",
-          "es": "un año",
-          "say": "a yir"
-        }
-      ]
-    }
+    {"id": "how", "type": "choice", "ask_es": "¿Cómo fue la última película que viste?", "options": [{"en": "great", "es": "muy buena", "say": "greit"}, {"en": "good", "es": "buena", "say": "gud"}, {"en": "funny", "es": "divertida", "say": "FA-ni"}, {"en": "sad", "es": "triste", "say": "sad"}, {"en": "long", "es": "larga", "say": "long"}, {"en": "boring", "es": "aburrida", "say": "BO-ring"}, {"en": "scary", "es": "de miedo", "say": "SKE-ri"}]},
+    {"id": "beforemovie", "type": "choice", "ask_es": "¿Qué hiciste antes de ver esa película?", "options": [{"en": "had dinner", "es": "comí", "say": "jad DI-ner"}, {"en": "had a coffee", "es": "me tomé un café", "say": "jad a KO-fi"}, {"en": "took the bus", "es": "tomé la micro", "say": "tuk de bas"}, {"en": "bought popcorn", "es": "compré cabritas", "say": "bot PAP-korn"}, {"en": "made tea", "es": "preparé té", "say": "meid tii"}]},
+    {"id": "who", "type": "choice", "ask_es": "¿Con quién ves televisión?", "options": [{"en": "alone", "es": "[solo/a]", "say": "a-LOUN"}, {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"}, {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"}, {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"}, {"en": "with my grandkids", "es": "con mis nietos", "say": "uiz mai GRAND-kids"}, {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"}, {"en": "with my cat", "es": "con mi gato", "say": "uiz mai kat"}]},
+    {"id": "agowhen", "type": "choice", "ask_es": "¿Cuándo fue eso?", "options": [{"en": "two days", "es": "dos días", "say": "tu deis"}, {"en": "three days", "es": "tres días", "say": "zrii deis"}, {"en": "a week", "es": "una semana", "say": "a uiik"}, {"en": "a month", "es": "un mes", "say": "a manz"}, {"en": "a year", "es": "un año", "say": "a yir"}]}
   ],
   "phrases": [
-    {
-      "id": "p1",
-      "en": "I saw a {how} movie.",
-      "es": "Vi una película {how}.",
-      "say": "ai so a {how} MU-vi"
-    },
-    {
-      "id": "p2",
-      "en": "First, I {beforemovie}.",
-      "es": "Primero, {beforemovie}.",
-      "say": "ferst ai {beforemovie}"
-    },
-    {
-      "id": "p3",
-      "en": "After that, I watched it {who}.",
-      "es": "Después de eso, la vi {who}.",
-      "say": "AF-ter dat ai uacht it {who}"
-    },
-    {
-      "id": "p4",
-      "en": "Did you see the new movie?",
-      "es": "¿Viste la película nueva?",
-      "say": "did iu sii de nu MU-vi",
-      "reply": {
-        "en": "Yes, I saw it last week.",
-        "es": "Sí, la vi la semana pasada.",
-        "say": "ies ai so it last uiik"
-      }
-    },
-    {
-      "id": "p5",
-      "en": "It was {agowhen} ago.",
-      "es": "Fue hace {agowhen}.",
-      "say": "it uas {agowhen} a-GOU"
-    }
+    {"id": "p1", "en": "I saw a {how} movie.", "es": "Vi una película {how}.", "say": "ai so a {how} MU-vi"},
+    {"id": "p2", "en": "First, I {beforemovie}.", "es": "Primero, {beforemovie}.", "say": "ferst ai {beforemovie}"},
+    {"id": "p3", "en": "After that, I watched it {who}.", "es": "Después de eso, la vi {who}.", "say": "AF-ter dat ai uacht it {who}"},
+    {"id": "p4", "en": "Did you see the new movie?", "es": "¿Viste la película nueva?", "say": "did iu sii de nu MU-vi", "reply": {"en": "Yes, I saw it last week.", "es": "Sí, la vi la semana pasada.", "say": "ies ai so it last uiik"}},
+    {"id": "p5", "en": "It was {agowhen} ago.", "es": "Fue hace {agowhen}.", "say": "it uas {agowhen} a-GOU"}
   ],
   "words": [
-    {
-      "en": "saw",
-      "es": "vi",
-      "say": "so",
-      "note_es": "Es el pasado de see. No lleva ed."
-    },
-    {
-      "en": "After that",
-      "es": "después de eso",
-      "say": "AF-ter dat"
-    },
-    {
-      "en": "see",
-      "es": "ver",
-      "say": "sii"
-    },
-    {
-      "en": "ago",
-      "es": "hace (tiempo)",
-      "say": "a-GOU",
-      "note_es": "Va al final: two days ago, hace dos días."
-    }
+    {"en": "saw", "es": "vi", "say": "so", "note_es": "Es el pasado de see. No lleva ed."},
+    {"en": "After that", "es": "después de eso", "say": "AF-ter dat"},
+    {"en": "see", "es": "ver", "say": "sii"},
+    {"en": "ago", "es": "hace (tiempo)", "say": "a-GOU", "note_es": "Va al final: two days ago, hace dos días."}
   ],
-  "tip": {
-    "id": "past-irregular",
-    "title_es": "Algunas acciones cambian en el pasado",
-    "scene_es": "Cuentas qué película viste.",
-    "phrases": [
-      "p1"
-    ],
-    "focus": [
-      "saw"
-    ],
-    "show": {
-      "kind": "missing",
-      "options": [
-        "saw",
-        "see"
-      ]
-    },
-    "text_es": "«See» es ver. En el pasado no lleva «ed»: cambia a «saw», vi."
-  },
+  "tip": {"id": "past-irregular", "title_es": "Algunas acciones cambian en el pasado", "scene_es": "Cuentas qué película viste.", "phrases": ["p1"], "focus": ["saw"], "show": {"kind": "missing", "options": ["saw", "see"]}, "text_es": "«See» es ver. En el pasado no lleva «ed»: cambia a «saw», vi."},
   "hunt": [
-    {
-      "en": "saw",
-      "es": "vi",
-      "say": "so"
-    },
-    {
-      "en": "ago",
-      "es": "hace (tiempo)",
-      "say": "a-GOU"
-    },
-    {
-      "en": "plot twist",
-      "es": "giro inesperado",
-      "say": "plat tuist",
-      "heard": true
-    }
+    {"en": "saw", "es": "vi", "say": "so"},
+    {"en": "ago", "es": "hace (tiempo)", "say": "a-GOU"},
+    {"en": "plot twist", "es": "giro inesperado", "say": "plat tuist", "heard": true}
   ],
   "exercises": [
-    {
-      "type": "choose_meaning",
-      "phrase": "p1"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p2"
-    },
-    {
-      "type": "fill_gap",
-      "phrase": "p3",
-      "gap": "that",
-      "options": [
-        "that",
-        "saw",
-        "ago"
-      ]
-    },
-    {
-      "type": "choose_phrase",
-      "phrase": "p4"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p5"
-    },
-    {
-      "type": "fill_gap",
-      "phrase": "p1",
-      "gap": "saw",
-      "options": [
-        "saw",
-        "see",
-        "ago"
-      ]
-    }
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "that", "options": ["that", "saw", "ago"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "saw", "options": ["saw", "see", "ago"]}
   ],
   "dialogue": [
-    {
-      "id": "q1",
-      "en": "What movie did you see?",
-      "es": "¿Qué película viste?",
-      "say": "uat MU-vi did iu sii",
-      "answer": "p1",
-      "keywords": [
-        "saw"
-      ]
-    },
-    {
-      "id": "q2",
-      "en": "What did you do first?",
-      "es": "¿Qué hiciste primero?",
-      "say": "uat did iu du ferst",
-      "answer": "p2",
-      "keywords": [
-        "first"
-      ]
-    },
-    {
-      "id": "q3",
-      "en": "When was it?",
-      "es": "¿Cuándo fue?",
-      "say": "uen uas it",
-      "answer": "p5",
-      "keywords": [
-        "ago"
-      ]
-    }
+    {"id": "q1", "en": "What movie did you see?", "es": "¿Qué película viste?", "say": "uat MU-vi did iu sii", "answer": "p1", "keywords": ["saw"]},
+    {"id": "q2", "en": "What did you do first?", "es": "¿Qué hiciste primero?", "say": "uat did iu du ferst", "answer": "p2", "keywords": ["first"]},
+    {"id": "q3", "en": "When was it?", "es": "¿Cuándo fue?", "say": "uen uas it", "answer": "p5", "keywords": ["ago"]}
   ],
   "review": [
-    {
-      "lesson": "movies-series-33",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "movies-series-29",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "movies-series-25",
-      "phrase": "p2"
-    }
+    {"lesson": "movies-series-33", "phrase": "p1"},
+    {"lesson": "movies-series-29", "phrase": "p1"},
+    {"lesson": "movies-series-25", "phrase": "p2"}
   ]
 }

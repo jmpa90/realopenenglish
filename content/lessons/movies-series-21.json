@@ -8,338 +8,49 @@
   "title_es": "Lo que le gusta ver",
   "goal_es": "Vas a poder contar qué le encanta ver a la persona con la que ves series o películas, cuándo ve tele y qué no le gusta.",
   "slots": [
-    {
-      "id": "buddy",
-      "name_of": "person",
-      "type": "name",
-      "max": 15,
-      "ask_es": "¿Cómo se llama alguien con quien ves series o películas?",
-      "placeholder_es": "Solo su nombre, por ejemplo: Rosa"
-    },
-    {
-      "id": "bkind",
-      "type": "choice",
-      "ask_es": "¿Qué le gusta ver a esa persona?",
-      "options": [
-        {
-          "en": "comedies",
-          "es": "las comedias",
-          "say": "KA-me-dis"
-        },
-        {
-          "en": "action movies",
-          "es": "las películas de acción",
-          "say": "AK-shon MU-vis"
-        },
-        {
-          "en": "horror movies",
-          "es": "las películas de terror",
-          "say": "JO-rer MU-vis"
-        },
-        {
-          "en": "romantic movies",
-          "es": "las películas románticas",
-          "say": "rou-MAN-tik MU-vis"
-        },
-        {
-          "en": "documentaries",
-          "es": "los documentales",
-          "say": "da-kiu-MEN-ta-ris"
-        },
-        {
-          "en": "crime shows",
-          "es": "las series policiales",
-          "say": "kraim shous"
-        },
-        {
-          "en": "soap operas",
-          "es": "las teleseries",
-          "say": "soup A-pe-ras"
-        },
-        {
-          "en": "cartoons",
-          "es": "los dibujos animados",
-          "say": "kar-TUNS"
-        }
-      ]
-    },
-    {
-      "id": "bwhen",
-      "type": "choice",
-      "ask_es": "¿Cuándo ve tele esa persona?",
-      "options": [
-        {
-          "en": "at night",
-          "es": "en la noche",
-          "say": "at nait"
-        },
-        {
-          "en": "in the afternoon",
-          "es": "en la tarde",
-          "say": "in de af-ter-NUN"
-        },
-        {
-          "en": "in the morning",
-          "es": "en la mañana",
-          "say": "in de MOR-ning"
-        },
-        {
-          "en": "every day",
-          "es": "todos los días",
-          "say": "EV-ri dei"
-        },
-        {
-          "en": "on weekends",
-          "es": "los fines de semana",
-          "say": "on UIIK-ends"
-        },
-        {
-          "en": "after work",
-          "es": "después del trabajo",
-          "say": "AF-ter uerk"
-        }
-      ]
-    },
-    {
-      "id": "bdis",
-      "type": "choice",
-      "ask_es": "¿Qué no le gusta ver?",
-      "options": [
-        {
-          "en": "horror movies",
-          "es": "las películas de terror",
-          "say": "JO-rer MU-vis"
-        },
-        {
-          "en": "sad movies",
-          "es": "las películas tristes",
-          "say": "sad MU-vis"
-        },
-        {
-          "en": "long movies",
-          "es": "las películas largas",
-          "say": "long MU-vis"
-        },
-        {
-          "en": "the news",
-          "es": "las noticias",
-          "say": "de nus"
-        },
-        {
-          "en": "reality shows",
-          "es": "los realities",
-          "say": "ri-A-li-ti shous"
-        },
-        {
-          "en": "soap operas",
-          "es": "las teleseries",
-          "say": "soup A-pe-ras"
-        },
-        {
-          "en": "subtitles",
-          "es": "los subtítulos",
-          "say": "SAB-tai-tols"
-        }
-      ]
-    }
+    {"id": "buddy", "name_of": "person", "type": "name", "max": 15, "ask_es": "¿Cómo se llama alguien con quien ves series o películas?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa"},
+    {"id": "bkind", "type": "choice", "ask_es": "¿Qué le gusta ver a esa persona?", "options": [{"en": "comedies", "es": "las comedias", "say": "KA-me-dis"}, {"en": "action movies", "es": "las películas de acción", "say": "AK-shon MU-vis"}, {"en": "horror movies", "es": "las películas de terror", "say": "JO-rer MU-vis"}, {"en": "romantic movies", "es": "las películas románticas", "say": "rou-MAN-tik MU-vis"}, {"en": "documentaries", "es": "los documentales", "say": "da-kiu-MEN-ta-ris"}, {"en": "crime shows", "es": "las series policiales", "say": "kraim shous"}, {"en": "soap operas", "es": "las teleseries", "say": "soup A-pe-ras"}, {"en": "cartoons", "es": "los dibujos animados", "say": "kar-TUNS"}]},
+    {"id": "bwhen", "type": "choice", "ask_es": "¿Cuándo ve tele esa persona?", "options": [{"en": "at night", "es": "en la noche", "say": "at nait"}, {"en": "in the afternoon", "es": "en la tarde", "say": "in de af-ter-NUN"}, {"en": "in the morning", "es": "en la mañana", "say": "in de MOR-ning"}, {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}, {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"}, {"en": "after work", "es": "después del trabajo", "say": "AF-ter uerk"}]},
+    {"id": "bdis", "type": "choice", "ask_es": "¿Qué no le gusta ver?", "options": [{"en": "horror movies", "es": "las películas de terror", "say": "JO-rer MU-vis"}, {"en": "sad movies", "es": "las películas tristes", "say": "sad MU-vis"}, {"en": "long movies", "es": "las películas largas", "say": "long MU-vis"}, {"en": "the news", "es": "las noticias", "say": "de nus"}, {"en": "reality shows", "es": "los realities", "say": "ri-A-li-ti shous"}, {"en": "soap operas", "es": "las teleseries", "say": "soup A-pe-ras"}, {"en": "subtitles", "es": "los subtítulos", "say": "SAB-tai-tols"}]}
   ],
   "phrases": [
-    {
-      "id": "p1",
-      "en": "{buddy} loves {bkind}.",
-      "es": "A {buddy} le encantan {bkind}.",
-      "say": "{buddy} lavs {bkind}"
-    },
-    {
-      "id": "p2",
-      "en": "{he} watches TV {bwhen}.",
-      "es": "Ve tele {bwhen}.",
-      "say": "{he} UA-chis ti-VII {bwhen}"
-    },
-    {
-      "id": "p3",
-      "en": "{he} doesn't like {bdis}.",
-      "es": "No le gustan {bdis}.",
-      "say": "{he} DA-sent laik {bdis}"
-    },
-    {
-      "id": "p4",
-      "en": "Do you watch movies on your phone?",
-      "es": "¿Ves películas en el celular?",
-      "say": "du iu uach MU-vis on ior foun",
-      "reply": {
-        "en": "No, only on TV.",
-        "es": "No, solo en la tele.",
-        "say": "nou OUN-li on ti-VII"
-      }
-    },
-    {
-      "id": "p5",
-      "en": "We watch movies together.",
-      "es": "Vemos películas juntos.",
-      "say": "ui uach MU-vis tu-GUE-der"
-    }
+    {"id": "p1", "en": "{buddy} loves {bkind}.", "es": "A {buddy} le encantan {bkind}.", "say": "{buddy} lavs {bkind}"},
+    {"id": "p2", "en": "{he} watches TV {bwhen}.", "es": "Ve tele {bwhen}.", "say": "{he} UA-chis ti-VII {bwhen}"},
+    {"id": "p3", "en": "{he} doesn't like {bdis}.", "es": "No le gustan {bdis}.", "say": "{he} DA-sent laik {bdis}"},
+    {"id": "p4", "en": "Do you watch movies on your phone?", "es": "¿Ves películas en el celular?", "say": "du iu uach MU-vis on ior foun", "reply": {"en": "No, only on TV.", "es": "No, solo en la tele.", "say": "nou OUN-li on ti-VII"}},
+    {"id": "p5", "en": "We watch movies together.", "es": "Vemos películas juntos.", "say": "ui uach MU-vis tu-GUE-der"}
   ],
   "words": [
-    {
-      "en": "He",
-      "es": "él",
-      "say": "ji",
-      "note_es": "La página pone He si es él y She si es ella."
-    },
-    {
-      "en": "loves",
-      "es": "le encanta",
-      "say": "lavs"
-    },
-    {
-      "en": "watches",
-      "es": "ve",
-      "say": "UA-chis",
-      "note_es": "Yo: I watch. Otra persona: watches."
-    },
-    {
-      "en": "doesn't like",
-      "es": "no le gusta",
-      "say": "DA-sent laik"
-    },
-    {
-      "en": "phone",
-      "es": "celular, teléfono",
-      "say": "foun"
-    },
-    {
-      "en": "together",
-      "es": "juntos, juntas",
-      "say": "tu-GUE-der"
-    }
+    {"en": "He", "es": "él", "say": "ji", "note_es": "La página pone He si es él y She si es ella."},
+    {"en": "loves", "es": "le encanta", "say": "lavs"},
+    {"en": "watches", "es": "ve", "say": "UA-chis", "note_es": "Yo: I watch. Otra persona: watches."},
+    {"en": "doesn't like", "es": "no le gusta", "say": "DA-sent laik"},
+    {"en": "phone", "es": "celular, teléfono", "say": "foun"},
+    {"en": "together", "es": "juntos, juntas", "say": "tu-GUE-der"}
   ],
-  "tip": {
-    "id": "third-s",
-    "title_es": "Cuando hablas de otra persona, una s",
-    "scene_es": "Cuentas cuándo ve tele esa persona.",
-    "phrases": [
-      "p2"
-    ],
-    "focus": [
-      "watches"
-    ],
-    "show": {
-      "kind": "missing",
-      "options": [
-        "watches",
-        "watch"
-      ]
-    },
-    "text_es": "Yo: «I watch». Otra persona: «watches», con «es» al final."
-  },
-  "sound": {
-    "id": "final",
-    "title_es": "La s del final se oye",
-    "text_es": "La s final de loves se dice. Sin ella, parece que hablas de ti.",
-    "words": [
-      {
-        "en": "loves",
-        "say": "lavs",
-        "mark": "s",
-        "mark_say": "s"
-      }
-    ]
-  },
+  "tip": {"id": "third-s", "title_es": "Cuando hablas de otra persona, una s", "scene_es": "Cuentas cuándo ve tele esa persona.", "phrases": ["p2"], "focus": ["watches"], "show": {"kind": "missing", "options": ["watches", "watch"]}, "text_es": "Yo: «I watch». Otra persona: «watches», con «es» al final."},
+  "sound": {"id": "final", "title_es": "La s del final se oye", "text_es": "La s final de loves se dice. Sin ella, parece que hablas de ti.", "words": [{"en": "loves", "say": "lavs", "mark": "s", "mark_say": "s"}]},
   "hunt": [
-    {
-      "en": "loves",
-      "es": "le encanta",
-      "say": "lavs"
-    },
-    {
-      "en": "together",
-      "es": "juntos, juntas",
-      "say": "tu-GUE-der"
-    },
-    {
-      "en": "binge watch",
-      "es": "ver una serie de corrido",
-      "say": "binch uach",
-      "heard": true
-    }
+    {"en": "loves", "es": "le encanta", "say": "lavs"},
+    {"en": "together", "es": "juntos, juntas", "say": "tu-GUE-der"},
+    {"en": "binge watch", "es": "ver una serie de corrido", "say": "binch uach", "heard": true}
   ],
   "exercises": [
-    {
-      "type": "choose_meaning",
-      "phrase": "p1"
-    },
-    {
-      "type": "fill_gap",
-      "phrase": "p2",
-      "gap": "watches",
-      "options": [
-        "watches",
-        "watch",
-        "together"
-      ]
-    },
-    {
-      "type": "order_words",
-      "phrase": "p3"
-    },
-    {
-      "type": "choose_phrase",
-      "phrase": "p4"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p5"
-    },
-    {
-      "type": "choose_meaning",
-      "phrase": "p2"
-    }
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "watches", "options": ["watches", "watch", "together"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
   ],
   "dialogue": [
-    {
-      "id": "q1",
-      "en": "What does {buddy} like to watch?",
-      "es": "¿Qué le gusta ver a {buddy}?",
-      "say": "uat das {buddy} laik tu uach",
-      "answer": "p1",
-      "keywords": [
-        "loves"
-      ]
-    },
-    {
-      "id": "q2",
-      "en": "When does {buddy} watch TV?",
-      "es": "¿Cuándo ve tele {buddy}?",
-      "say": "uen das {buddy} uach ti-VII",
-      "answer": "p2",
-      "keywords": [
-        "watches"
-      ]
-    },
-    {
-      "id": "q3",
-      "en": "What doesn't {buddy} like?",
-      "es": "¿Qué no le gusta a {buddy}?",
-      "say": "uat DA-sent {buddy} laik",
-      "answer": "p3",
-      "keywords": [
-        "doesn't"
-      ]
-    }
+    {"id": "q1", "en": "What does {buddy} like to watch?", "es": "¿Qué le gusta ver a {buddy}?", "say": "uat das {buddy} laik tu uach", "answer": "p1", "keywords": ["loves"]},
+    {"id": "q2", "en": "When does {buddy} watch TV?", "es": "¿Cuándo ve tele {buddy}?", "say": "uen das {buddy} uach ti-VII", "answer": "p2", "keywords": ["watches"]},
+    {"id": "q3", "en": "What doesn't {buddy} like?", "es": "¿Qué no le gusta a {buddy}?", "say": "uat DA-sent {buddy} laik", "answer": "p3", "keywords": ["doesn't"]}
   ],
   "review": [
-    {
-      "lesson": "movies-series-5",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "movies-series-5",
-      "phrase": "p3"
-    },
-    {
-      "lesson": "movies-series-17",
-      "phrase": "p3"
-    }
+    {"lesson": "movies-series-5", "phrase": "p1"},
+    {"lesson": "movies-series-5", "phrase": "p3"},
+    {"lesson": "movies-series-17", "phrase": "p3"}
   ]
 }
