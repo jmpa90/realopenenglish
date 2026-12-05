@@ -43,14 +43,19 @@
   "tip": {
     "id": "want-to",
     "title_es": "I want to + la acción",
-    "text_es": "«Quiero visitar» es «I want to visit». Entre want y la acción siempre va to: «I want to travel», «I want to visit». En español no hay nada entre «quiero» y «visitar»; en inglés ese to no se puede sacar.",
-    "phrases": ["p1", "p3"]
+    "scene_es": "Cuentas a quién quieres visitar.",
+    "phrases": ["p1", "p3"],
+    "focus": ["to"],
+    "show": {"kind": "missing", "options": ["to", "nada"]},
+    "text_es": "En español las dos acciones van pegadas. En inglés, entre «want» y la acción va «to».",
+    "why_es": "«Quiero visitar» es «I want to visit». Entre want y la acción siempre va to: «I want to travel», «I want to visit». En español no hay nada entre «quiero» y «visitar»; en inglés ese to no se puede sacar."
   },
   "sound": {
     "id": "w",
     "title_es": "La w de want",
-    "text_es": "La w en inglés es una u rápida, pegada a la vocal que sigue. Want se dice «uant», de un solo golpe, y with se dice «uiz». No es una v ni una «gu».",
-    "words": [{"en": "want", "say": "uant"}, {"en": "with", "say": "uiz"}]
+    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
+    "words": [{"en": "want", "say": "uant", "mark": "w", "mark_say": "u"}, {"en": "with", "say": "uiz", "mark": "w", "mark_say": "u"}],
+    "why_es": "La w en inglés es una u rápida, pegada a la vocal que sigue. Want se dice «uant», de un solo golpe, y with se dice «uiz». No es una v ni una «gu»."
   },
   "hunt": [
     {"en": "visit", "es": "visitar", "say": "VI-sit"},

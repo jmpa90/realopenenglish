@@ -53,14 +53,19 @@
   "tip": {
     "id": "because",
     "title_es": "Because: después va la frase completa",
-    "text_es": "«Porque» es because. Después va una frase entera, con su I: «because I have a cat». En español decimos «porque tengo», sin el «yo»; en inglés el I no se puede sacar. Así se une todo: «I'm happy because I have…».",
-    "phrases": ["p1", "p5"]
+    "scene_es": "Cuentas por qué estás feliz.",
+    "phrases": ["p1", "p5"],
+    "focus": ["I"],
+    "show": {"kind": "missing", "options": ["I", "nada"]},
+    "text_es": "Después de «because» va una frase completa, con su «I».",
+    "why_es": "«Porque» es because. Después va una frase entera, con su I: «because I have a cat». En español decimos «porque tengo», sin el «yo»; en inglés el I no se puede sacar. Así se une todo: «I'm happy because I have…»."
   },
   "sound": {
     "id": "silent-e",
     "title_es": "La e final de like no suena",
-    "text_es": "Like, love y have terminan en una e que se escribe pero no se dice. Like es «laik», no «li-ke». Love es «lav», no «lo-ve». Termina la palabra en la consonante y corta ahí.",
-    "words": [{"en": "like", "say": "laik"}, {"en": "love", "say": "lav"}, {"en": "have", "say": "jav"}]
+    "text_es": "La e del final se escribe pero no se dice. La palabra termina en la consonante.",
+    "words": [{"en": "like", "say": "laik", "mark": "lik<e>"}, {"en": "love", "say": "lav", "mark": "lov<e>"}, {"en": "have", "say": "jav", "mark": "hav<e>"}],
+    "why_es": "Like, love y have terminan en una e que se escribe pero no se dice. Like es «laik», no «li-ke». Love es «lav», no «lo-ve». Termina la palabra en la consonante y corta ahí."
   },
   "hunt": [
     {"en": "because", "es": "porque", "say": "bi-KOS"},
@@ -110,18 +115,19 @@
       "tip": {
         "id": "because",
         "title_es": "Because: después va la frase completa",
-        "text_es": "«Porque» es because. Después va una frase entera, con su I: «because I love animals». En español decimos «porque quiero», sin el «yo»; en inglés el I no se puede sacar. Así se une todo: «I'm happy because I know…».",
-        "phrases": ["p1", "p5"]
+        "scene_es": "Cuentas por qué estás feliz.",
+        "phrases": ["p1", "p5"],
+        "focus": ["I"],
+        "show": {"kind": "missing", "options": ["I", "nada"]},
+        "text_es": "Después de «because» va una frase completa, con su «I».",
+        "why_es": "«Porque» es because. Después va una frase entera, con su I: «because I love animals». En español decimos «porque quiero», sin el «yo»; en inglés el I no se puede sacar. Así se une todo: «I'm happy because I know…»."
       },
       "sound": {
         "id": "silent-e",
         "title_es": "La e final de like no suena",
-        "text_es": "Like, love y smile terminan en una e que se escribe pero no se dice. Like es «laik», no «li-ke». Love es «lav», no «lo-ve». Termina la palabra en la consonante y corta ahí.",
-        "words": [
-          {"en": "like", "say": "laik"},
-          {"en": "love", "say": "lav"},
-          {"en": "smile", "say": "smail"}
-        ]
+        "text_es": "La e del final se escribe pero no se dice. La palabra termina en la consonante.",
+        "words": [{"en": "like", "say": "laik", "mark": "lik<e>"}, {"en": "love", "say": "lav", "mark": "lov<e>"}, {"en": "smile", "say": "smail", "mark": "smil<e>"}],
+        "why_es": "Like, love y smile terminan en una e que se escribe pero no se dice. Like es «laik», no «li-ke». Love es «lav», no «lo-ve». Termina la palabra en la consonante y corta ahí."
       },
       "exercises": [
         {"type": "choose_meaning", "phrase": "p1"},

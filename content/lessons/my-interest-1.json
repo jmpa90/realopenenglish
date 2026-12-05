@@ -38,14 +38,19 @@
   "tip": {
     "id": "i-like",
     "title_es": "I like: primero va la persona",
-    "text_es": "En español decimos «Me gusta» y después la cosa. En inglés la frase parte por la persona: «I like» y después lo que te gusta. No existe un «me» adelante. Lo mismo pasa con todo lo que cuentas de ti: siempre partes por «I».",
-    "phrases": ["p1", "p2"]
+    "scene_es": "Cuentas qué te gusta.",
+    "phrases": ["p1", "p2"],
+    "focus": ["I"],
+    "show": {"kind": "missing", "options": ["I", "Me"]},
+    "text_es": "En inglés la frase parte por la persona: «I like». El «me» del español no se usa.",
+    "why_es": "En español decimos «Me gusta» y después la cosa. En inglés la frase parte por la persona: «I like» y después lo que te gusta. No existe un «me» adelante. Lo mismo pasa con todo lo que cuentas de ti: siempre partes por «I»."
   },
   "sound": {
     "id": "silent-e",
     "title_es": "La e del final no suena",
-    "text_es": "En muchas palabras en inglés, la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Love no termina en «ve»: es «lav».",
-    "words": [{"en": "like", "say": "laik"}, {"en": "love", "say": "lav"}]
+    "text_es": "La e del final se escribe pero no se dice. La palabra termina en la consonante.",
+    "words": [{"en": "like", "say": "laik", "mark": "lik<e>"}, {"en": "love", "say": "lav", "mark": "lov<e>"}],
+    "why_es": "En muchas palabras en inglés, la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Love no termina en «ve»: es «lav»."
   },
   "hunt": [
     {"en": "I like", "es": "me gusta", "say": "ai laik"},

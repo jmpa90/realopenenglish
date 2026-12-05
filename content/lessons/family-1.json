@@ -54,14 +54,19 @@
   "tip": {
     "id": "im",
     "title_es": "I'm sirve para «soy» y para «estoy»",
-    "text_es": "I'm es la forma corta de I am, y sirve para «soy» y para «estoy». «Soy mamá» es «I'm a mom». Fíjate en la a: en inglés se dice «a mom», «a son», «a sister», aunque en español no pongamos nada antes.",
-    "phrases": ["p4"]
+    "scene_es": "Cuentas quién eres en tu familia.",
+    "phrases": ["p4"],
+    "focus": ["I'm"],
+    "show": {"kind": "match", "chunks": [{"es": "soy, estoy", "en": "I'm"}, {"es": "{role}", "en": "{role}"}]},
+    "text_es": "«I'm» sirve para «soy» y también para «estoy». En inglés es una sola palabra.",
+    "why_es": "I'm es la forma corta de I am, y sirve para «soy» y para «estoy». «Soy mamá» es «I'm a mom». Fíjate en la a: en inglés se dice «a mom», «a son», «a sister», aunque en español no pongamos nada antes."
   },
   "sound": {
     "id": "v",
     "title_es": "La v de live, love y have",
-    "text_es": "En inglés la v no suena como la b. Apoya los dientes de arriba en el labio de abajo y deja salir el aire con voz, como una f que vibra. Escucha y repite: live, love, have.",
-    "words": [{"en": "live", "say": "liv"}, {"en": "love", "say": "lav"}, {"en": "have", "say": "jav"}]
+    "text_es": "La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b».",
+    "words": [{"en": "live", "say": "liv", "mark": "v", "mark_say": "v"}, {"en": "love", "say": "lav", "mark": "v", "mark_say": "v"}, {"en": "have", "say": "jav", "mark": "v", "mark_say": "v"}],
+    "why_es": "En inglés la v no suena como la b. Apoya los dientes de arriba en el labio de abajo y deja salir el aire con voz, como una f que vibra. Escucha y repite: live, love, have."
   },
   "hunt": [
     {"en": "family", "es": "familia", "say": "FA-mi-li"},

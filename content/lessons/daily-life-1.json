@@ -58,14 +58,19 @@
   "tip": {
     "id": "im",
     "title_es": "I'm sirve para «soy» y para «estoy»",
-    "text_es": "En español elegimos entre «soy» y «estoy». En inglés las dos son I'm: «Hello, I'm…» es «Hola, soy…» y «I'm from…» es «Soy de…». Y hay algo que no se puede saltar: en español basta con «Soy de Santiago», pero en inglés siempre va I'm adelante.",
-    "phrases": ["p1", "p2"]
+    "scene_es": "Te presentas a alguien nuevo.",
+    "phrases": ["p1", "p2"],
+    "focus": ["I'm"],
+    "show": {"kind": "match", "chunks": [{"es": "Hola,", "en": "Hello,"}, {"es": "soy, estoy", "en": "I'm"}, {"es": "{name}", "en": "{name}"}]},
+    "text_es": "«I'm» sirve para «soy» y también para «estoy». En inglés es una sola palabra.",
+    "why_es": "En español elegimos entre «soy» y «estoy». En inglés las dos son I'm: «Hello, I'm…» es «Hola, soy…» y «I'm from…» es «Soy de…». Y hay algo que no se puede saltar: en español basta con «Soy de Santiago», pero en inglés siempre va I'm adelante."
   },
   "sound": {
     "id": "h",
     "title_es": "La h de Hello sí suena",
-    "text_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave, sin raspar. Hello no es «elou»: es «je-LOU». Pon la mano frente a la boca al decirlo: tienes que sentir el aire.",
-    "words": [{"en": "Hello", "say": "je-LOU"}]
+    "text_es": "En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave.",
+    "words": [{"en": "Hello", "say": "je-LOU", "mark": "H", "mark_say": "j"}],
+    "why_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave, sin raspar. Hello no es «elou»: es «je-LOU». Pon la mano frente a la boca al decirlo: tienes que sentir el aire."
   },
   "hunt": [
     {"en": "hello", "es": "hola", "say": "je-LOU"},

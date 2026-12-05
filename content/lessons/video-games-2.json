@@ -54,14 +54,19 @@
   "tip": {
     "id": "and-but",
     "title_es": "But une dos ideas, como «pero»",
-    "text_es": "«But» es «pero» y va en medio de las dos ideas, igual que en español: «It's only a game, but I love it». Fíjate que cada mitad es una frase completa: la primera parte con «It's» y la segunda con «I». Para sumar ideas en vez de contrastarlas se usa «and», que es «y».",
-    "phrases": ["p5"]
+    "scene_es": "Alguien te dice que juegas mucho.",
+    "phrases": ["p5"],
+    "focus": ["but"],
+    "show": {"kind": "match", "chunks": [{"es": "Es solo un juego,", "en": "It's only a game,"}, {"es": "pero", "en": "but"}, {"es": "me encanta", "en": "I love it"}]},
+    "text_es": "«But» es «pero» y va igual que en español: entre las dos ideas.",
+    "why_es": "«But» es «pero» y va en medio de las dos ideas, igual que en español: «It's only a game, but I love it». Fíjate que cada mitad es una frase completa: la primera parte con «It's» y la segunda con «I». Para sumar ideas en vez de contrastarlas se usa «and», que es «y»."
   },
   "sound": {
     "id": "final",
     "title_es": "La consonante del final se dice",
-    "text_es": "En español casi ninguna palabra termina en t, y tendemos a comérnosla. En inglés hay que decirla, aunque sea cortita: don't es «dount», but es «bat» e it's es «its». Sin ese final, la palabra no se entiende.",
-    "words": [{"en": "don't", "say": "dount"}, {"en": "but", "say": "bat"}, {"en": "it's", "say": "its"}]
+    "text_es": "En inglés las letras del final se dicen, cortitas y claras.",
+    "words": [{"en": "don't", "say": "dount", "mark": "don'<t>", "mark_say": "doun<t>"}, {"en": "but", "say": "bat", "mark": "bu<t>", "mark_say": "ba<t>"}, {"en": "it's", "say": "its", "mark": "i<t's>", "mark_say": "i<ts>"}],
+    "why_es": "En español casi ninguna palabra termina en t, y tendemos a comérnosla. En inglés hay que decirla, aunque sea cortita: don't es «dount», but es «bat» e it's es «its». Sin ese final, la palabra no se entiende."
   },
   "hunt": [
     {"en": "hard", "es": "difícil", "say": "jard"},

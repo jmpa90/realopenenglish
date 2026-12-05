@@ -66,14 +66,19 @@
   "tip": {
     "id": "subject-i",
     "title_es": "En inglés siempre se dice I",
-    "text_es": "En español decimos «Trabajo» y ya se entiende quién. En inglés hay que decir siempre quién hace la acción: «I work», nunca solo «work». Por eso todas tus frases de hoy empiezan con I. Se escribe siempre con mayúscula y se dice «ai».",
-    "phrases": ["p2", "p4"]
+    "scene_es": "Cuentas con qué trabajas.",
+    "phrases": ["p2", "p4"],
+    "focus": ["I"],
+    "show": {"kind": "missing", "options": ["I", "My"]},
+    "text_es": "«Trabajo» ya dice quién. En inglés la acción sola no basta: siempre va «I» adelante.",
+    "why_es": "En español decimos «Trabajo» y ya se entiende quién. En inglés hay que decir siempre quién hace la acción: «I work», nunca solo «work». Por eso todas tus frases de hoy empiezan con I. Se escribe siempre con mayúscula y se dice «ai»."
   },
   "sound": {
     "id": "th-z",
     "title_es": "La th de with",
-    "text_es": "Para la th de with, la punta de la lengua se asoma entre los dientes y sale aire, como una s dicha con la punta de la lengua afuera. With se dice «uiz». Si te cuesta, una s suave también se entiende.",
-    "words": [{"en": "with", "say": "uiz"}]
+    "text_es": "Para esta th, la punta de la lengua va entre los dientes y sale aire.",
+    "words": [{"en": "with", "say": "uiz", "mark": "th", "mark_say": "z"}],
+    "why_es": "Para la th de with, la punta de la lengua se asoma entre los dientes y sale aire, como una s dicha con la punta de la lengua afuera. With se dice «uiz». Si te cuesta, una s suave también se entiende."
   },
   "hunt": [
     {"en": "code", "es": "código", "say": "koud"},

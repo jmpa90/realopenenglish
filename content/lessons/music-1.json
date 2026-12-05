@@ -55,14 +55,19 @@
   "tip": {
     "id": "adjective-first",
     "title_es": "Primero favorite, después artist",
-    "text_es": "En español decimos «artista favorito». En inglés el orden es al revés: primero cómo es y después la cosa o la persona. Por eso se dice «favorite artist», y también «romantic music» o «classical music».",
-    "phrases": ["p2"]
+    "scene_es": "Hablas de tu artista. En español dices «artista favorito».",
+    "phrases": ["p2"],
+    "focus": ["favorite"],
+    "show": {"kind": "place"},
+    "text_es": "En inglés primero va cómo es y después la cosa: «favorite artist».",
+    "why_es": "En español decimos «artista favorito». En inglés el orden es al revés: primero cómo es y después la cosa o la persona. Por eso se dice «favorite artist», y también «romantic music» o «classical music»."
   },
   "sound": {
     "id": "v",
     "title_es": "La v no es una b",
-    "text_es": "En español la v y la b suenan igual. En inglés no: para la v, los dientes de arriba tocan el labio de abajo y sale aire. Pruébalo con favorite y con love.",
-    "words": [{"en": "favorite", "say": "FEI-vrit"}, {"en": "love", "say": "lav"}]
+    "text_es": "La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b».",
+    "words": [{"en": "favorite", "say": "FEI-vrit", "mark": "v", "mark_say": "v"}, {"en": "love", "say": "lav", "mark": "v", "mark_say": "v"}],
+    "why_es": "En español la v y la b suenan igual. En inglés no: para la v, los dientes de arriba tocan el labio de abajo y sale aire. Pruébalo con favorite y con love."
   },
   "hunt": [
     {"en": "music", "es": "música", "say": "MIU-sik"},

@@ -52,7 +52,8 @@ HUNT = 3
 CHECKPOINT_REVIEW = 12
 CHECKPOINT_DIALOGUE = 5
 TEXT_LIMITS = {"title_es": 40, "goal_es": 160, "ask_es": 60, "placeholder_es": 40, "note_es": 90,
-               "tip.title_es": 50, "tip.text_es": 320, "sound.title_es": 50, "sound.text_es": 320,
+               "tip.title_es": 50, "tip.text_es": 140, "sound.title_es": 50, "sound.text_es": 140,
+               "tip.scene_es": 80, "tip.why_es": 320, "tip.chunk_es": 24, "sound.why_es": 320,
                "word.es": 40, "phrase.es": 70}
 LEVELS = {"a0"}
 

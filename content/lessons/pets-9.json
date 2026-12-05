@@ -52,14 +52,19 @@
   "tip": {
     "id": "past-irregular",
     "title_es": "Bought y took se aprenden enteras",
-    "text_es": "Muchas acciones forman el pasado con -ed: play pasa a played y clean pasa a cleaned. Otras cambian por completo y se aprenden como palabras nuevas: buy pasa a bought y take pasa a took. Con I y con We la forma es la misma.",
-    "phrases": ["p2", "p3"]
+    "scene_es": "Cuentas qué compraste para tu mascota.",
+    "phrases": ["p2", "p3"],
+    "focus": ["bought", "took"],
+    "show": {"kind": "missing", "options": ["bought", "buy"]},
+    "text_es": "En pasado, «buy» cambia entera a «bought». Se aprende como una palabra nueva.",
+    "why_es": "Muchas acciones forman el pasado con -ed: play pasa a played y clean pasa a cleaned. Otras cambian por completo y se aprenden como palabras nuevas: buy pasa a bought y take pasa a took. Con I y con We la forma es la misma."
   },
   "sound": {
     "id": "ed",
     "title_es": "La e de -ed no se dice",
-    "text_es": "Played no es «ple-yed»: es «pleid», una sola sílaba. Cleaned es «kliind». La e de -ed casi nunca suena; solo se agrega una d corta al final de la palabra.",
-    "words": [{"en": "played", "say": "pleid"}, {"en": "cleaned", "say": "kliind"}]
+    "text_es": "La e de -ed no se dice. Solo se agrega una «t» o una «d» corta al final.",
+    "words": [{"en": "played", "say": "pleid", "mark": "ed", "mark_say": "plei<d>"}, {"en": "cleaned", "say": "kliind", "mark": "ed", "mark_say": "kliin<d>"}],
+    "why_es": "Played no es «ple-yed»: es «pleid», una sola sílaba. Cleaned es «kliind». La e de -ed casi nunca suena; solo se agrega una d corta al final de la palabra."
   },
   "hunt": [
     {"en": "photo", "es": "foto", "say": "FOU-tou"},

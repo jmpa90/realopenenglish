@@ -49,14 +49,19 @@
   "tip": {
     "id": "frequency",
     "title_es": "Always va antes de la acción",
-    "text_es": "Always (siempre), sometimes (a veces) y never (nunca) van entre I y la acción: «I always have time», «I never have time». En español «siempre» puede ir en varios lugares; en inglés su lugar es ese.",
-    "phrases": ["p4"]
+    "scene_es": "Cuentas si tienes tiempo para tus cosas.",
+    "phrases": ["p4"],
+    "focus": ["{often}"],
+    "show": {"kind": "place"},
+    "text_es": "«Always», «sometimes» y «never» van entre «I» y la acción.",
+    "why_es": "Always (siempre), sometimes (a veces) y never (nunca) van entre I y la acción: «I always have time», «I never have time». En español «siempre» puede ir en varios lugares; en inglés su lugar es ese."
   },
   "sound": {
     "id": "silent-e",
     "title_es": "La e final de make no suena",
-    "text_es": "Make, time y have terminan en una e que se escribe pero no se dice. Make es «meik», no «ma-ke». Time es «taim», no «ti-me». Termina la palabra en la consonante y corta ahí.",
-    "words": [{"en": "make", "say": "meik"}, {"en": "time", "say": "taim"}, {"en": "have", "say": "jav"}]
+    "text_es": "La e del final se escribe pero no se dice. La palabra termina en la consonante.",
+    "words": [{"en": "make", "say": "meik", "mark": "mak<e>"}, {"en": "time", "say": "taim", "mark": "tim<e>"}, {"en": "have", "say": "jav", "mark": "hav<e>"}],
+    "why_es": "Make, time y have terminan en una e que se escribe pero no se dice. Make es «meik», no «ma-ke». Time es «taim», no «ti-me». Termina la palabra en la consonante y corta ahí."
   },
   "hunt": [
     {"en": "project", "es": "proyecto", "say": "PRA-yekt"},

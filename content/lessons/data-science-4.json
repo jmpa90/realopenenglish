@@ -62,14 +62,19 @@
   "tip": {
     "id": "really-very",
     "title_es": "Really con acciones, very con cualidades",
-    "text_es": "Para decir «mucho» o «muy» hay dos palabras. Really va antes de la acción: «I really like» es «me gusta mucho». Very va antes de la cualidad: «very useful» es «muy útil». No se dice «I very like».",
-    "phrases": ["p2", "p4"]
+    "scene_es": "Cuentas qué te gusta mucho de tu trabajo.",
+    "phrases": ["p2", "p4"],
+    "focus": ["really", "very"],
+    "show": {"kind": "place"},
+    "text_es": "«Really» va antes de la acción. «Very» va antes de cómo es algo.",
+    "why_es": "Para decir «mucho» o «muy» hay dos palabras. Really va antes de la acción: «I really like» es «me gusta mucho». Very va antes de la cualidad: «very useful» es «muy útil». No se dice «I very like»."
   },
   "sound": {
     "id": "v",
     "title_es": "La v se dice con los dientes",
-    "text_es": "En español la v y la b suenan igual. En inglés no: para la v, los dientes de arriba tocan el labio de abajo y sale un zumbido. Pruébalo con very: «VE-ri». Si la dices como b, suena a otra palabra.",
-    "words": [{"en": "very", "say": "VE-ri"}]
+    "text_es": "La v se dice con los dientes de arriba sobre el labio de abajo. No es una «b».",
+    "words": [{"en": "very", "say": "VE-ri", "mark": "v", "mark_say": "V"}],
+    "why_es": "En español la v y la b suenan igual. En inglés no: para la v, los dientes de arriba tocan el labio de abajo y sale un zumbido. Pruébalo con very: «VE-ri». Si la dices como b, suena a otra palabra."
   },
   "hunt": [
     {"en": "because", "es": "porque", "say": "bi-KOS"},

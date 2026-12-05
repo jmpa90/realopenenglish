@@ -56,14 +56,19 @@
   "tip": {
     "id": "frequency",
     "title_es": "Always, sometimes y never tienen su lugar",
-    "text_es": "En español «siempre» y «nunca» se mueven con libertad por la frase. En inglés van antes de la acción: «I always listen to music», «I never listen to music». Con I'm van justo después: «I'm always careful on the road».",
-    "phrases": ["p4", "p5"]
+    "scene_es": "Cuentas qué haces mientras manejas.",
+    "phrases": ["p4", "p5"],
+    "focus": ["{freq}", "always"],
+    "show": {"kind": "place"},
+    "text_es": "«Always», «sometimes» y «never» van entre «I» y la acción.",
+    "why_es": "En español «siempre» y «nunca» se mueven con libertad por la frase. En inglés van antes de la acción: «I always listen to music», «I never listen to music». Con I'm van justo después: «I'm always careful on the road»."
   },
   "sound": {
     "id": "th-d",
     "title_es": "The suena casi como «de»",
-    "text_es": "El sonido con que empieza the se parece mucho a la d suave de «nada» o «lado»: la punta de la lengua toca apenas los dientes de arriba. Por eso the suena «de», no «te» ni «ze». Prueba: the traffic, the road.",
-    "words": [{"en": "the", "say": "de"}]
+    "text_es": "Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes.",
+    "words": [{"en": "the", "say": "de", "mark": "th", "mark_say": "d"}],
+    "why_es": "El sonido con que empieza the se parece mucho a la d suave de «nada» o «lado»: la punta de la lengua toca apenas los dientes de arriba. Por eso the suena «de», no «te» ni «ze». Prueba: the traffic, the road."
   },
   "hunt": [
     {"en": "traffic", "es": "tráfico, tránsito", "say": "TRA-fik"},

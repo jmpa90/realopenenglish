@@ -44,14 +44,19 @@
   "tip": {
     "id": "can",
     "title_es": "I can + la acción, sin «to»",
-    "text_es": "Para decir que puedes hacer algo, pon can antes de la acción: «I can help you». No lleva «to». Para preguntar se da vuelta y queda «Can I»: así empieza «¿Te puedo ayudar?». En español cambia la forma (puedo, puedes); en inglés can no cambia nunca.",
-    "phrases": ["p2", "p4"]
+    "scene_es": "Un cliente necesita algo.",
+    "phrases": ["p2", "p4"],
+    "focus": ["can", "can't"],
+    "show": {"kind": "missing", "options": ["can", "can to"]},
+    "text_es": "Después de «can» la acción va directo, sin «to».",
+    "why_es": "Para decir que puedes hacer algo, pon can antes de la acción: «I can help you». No lleva «to». Para preguntar se da vuelta y queda «Can I»: así empieza «¿Te puedo ayudar?». En español cambia la forma (puedo, puedes); en inglés can no cambia nunca."
   },
   "sound": {
     "id": "final",
     "title_es": "Las consonantes del final se dicen",
-    "text_es": "En español casi ninguna palabra termina en p, d o t, y por costumbre no las decimos. En inglés hay que decirlas: help termina en p, need en d, want en t. Si no suenan, la otra persona escucha otra palabra.",
-    "words": [{"en": "help", "say": "jelp"}, {"en": "need", "say": "niid"}, {"en": "want", "say": "uant"}]
+    "text_es": "En inglés las letras del final se dicen, cortitas y claras.",
+    "words": [{"en": "help", "say": "jelp", "mark": "hel<p>", "mark_say": "jel<p>"}, {"en": "need", "say": "niid", "mark": "nee<d>", "mark_say": "nii<d>"}, {"en": "want", "say": "uant", "mark": "wan<t>", "mark_say": "uan<t>"}],
+    "why_es": "En español casi ninguna palabra termina en p, d o t, y por costumbre no las decimos. En inglés hay que decirlas: help termina en p, need en d, want en t. Si no suenan, la otra persona escucha otra palabra."
   },
   "hunt": [
     {"en": "need", "es": "necesitar", "say": "niid"},

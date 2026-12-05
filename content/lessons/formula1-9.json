@@ -47,14 +47,19 @@
   "tip": {
     "id": "past-irregular",
     "title_es": "Got y made: pasados que cambian",
-    "text_es": "Muchas acciones forman el pasado agregando -ed: watch pasa a watched, talk pasa a talked. Otras cambian completas y se aprenden como palabras nuevas: «I got up» es «me levanté» y «I made» es «preparé». No tienen regla; se van quedando de tanto oírlas y decirlas.",
-    "phrases": ["p2", "p3"]
+    "scene_es": "Cuentas tu día de carrera.",
+    "phrases": ["p2", "p3"],
+    "focus": ["got", "made"],
+    "show": {"kind": "missing", "options": ["got", "get"]},
+    "text_es": "En pasado, «get» cambia entera a «got». Se aprende como una palabra nueva.",
+    "why_es": "Muchas acciones forman el pasado agregando -ed: watch pasa a watched, talk pasa a talked. Otras cambian completas y se aprenden como palabras nuevas: «I got up» es «me levanté» y «I made» es «preparé». No tienen regla; se van quedando de tanto oírlas y decirlas."
   },
   "sound": {
     "id": "ed",
     "title_es": "Watched se dice de un solo golpe",
-    "text_es": "La terminación -ed del pasado casi nunca suena «ed». Watched no es «uach-ed»: es «uacht», una sola sílaba que termina en t. Talked es «tokt». Esa e se escribe, pero no se dice.",
-    "words": [{"en": "watched", "say": "uacht"}, {"en": "talked", "say": "tokt"}]
+    "text_es": "La e de -ed no se dice. Solo se agrega una «t» o una «d» corta al final.",
+    "words": [{"en": "watched", "say": "uacht", "mark": "ed", "mark_say": "uach<t>"}, {"en": "talked", "say": "tokt", "mark": "ed", "mark_say": "tok<t>"}],
+    "why_es": "La terminación -ed del pasado casi nunca suena «ed». Watched no es «uach-ed»: es «uacht», una sola sílaba que termina en t. Talked es «tokt». Esa e se escribe, pero no se dice."
   },
   "hunt": [
     {"en": "watched", "es": "vi, vio, vimos (pasado de watch)", "say": "uacht"},

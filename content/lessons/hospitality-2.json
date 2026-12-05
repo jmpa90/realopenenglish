@@ -62,14 +62,19 @@
   "tip": {
     "id": "its",
     "title_es": "No se puede omitir el it's",
-    "text_es": "En español decimos «Siempre hay mucho trabajo los sábados» o «Está lleno», sin nada antes. En inglés la frase no puede partir sin It's: «It's always busy on Saturdays». It's es la forma corta de It is.",
-    "phrases": ["p3"]
+    "scene_es": "Cuentas cuándo hay más trabajo.",
+    "phrases": ["p3"],
+    "focus": ["It's"],
+    "show": {"kind": "missing", "options": ["It's", "Is"]},
+    "text_es": "En español no hace falta nada antes. En inglés la frase necesita «It's» adelante.",
+    "why_es": "En español decimos «Siempre hay mucho trabajo los sábados» o «Está lleno», sin nada antes. En inglés la frase no puede partir sin It's: «It's always busy on Saturdays». It's es la forma corta de It is."
   },
   "sound": {
     "id": "th-z",
     "title_es": "La th de thank you",
-    "text_es": "Para decir thank, pon la punta de la lengua entre los dientes y sopla, como una s dicha con la punta de la lengua afuera. No es una t: se dice «zank iu», no «tank iu». Si al principio te cuesta, una s suave también se entiende.",
-    "words": [{"en": "thank", "say": "zank"}]
+    "text_es": "Para esta th, la punta de la lengua va entre los dientes y sale aire.",
+    "words": [{"en": "thank", "say": "zank", "mark": "th", "mark_say": "z"}],
+    "why_es": "Para decir thank, pon la punta de la lengua entre los dientes y sopla, como una s dicha con la punta de la lengua afuera. No es una t: se dice «zank iu», no «tank iu». Si al principio te cuesta, una s suave también se entiende."
   },
   "hunt": [
     {"en": "busy", "es": "con mucho trabajo, ocupado", "say": "BI-si"},

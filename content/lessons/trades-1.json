@@ -65,14 +65,19 @@
   "tip": {
     "id": "a-with-jobs",
     "title_es": "El oficio lleva «a» o «an» adelante",
-    "text_es": "En español decimos «Soy carpintero», sin nada antes. En inglés, el oficio lleva «a» adelante: «I'm a carpenter», «I'm a plumber». Si la palabra empieza con sonido de vocal, se usa «an»: «I'm an electrician».",
-    "phrases": ["p1"]
+    "scene_es": "Alguien te pregunta a qué te dedicas.",
+    "phrases": ["p1"],
+    "focus": ["a", "an"],
+    "show": {"kind": "missing", "options": ["a", "an"]},
+    "text_es": "En inglés tu ocupación lleva «a» adelante. Antes de un sonido de vocal es «an».",
+    "why_es": "En español decimos «Soy carpintero», sin nada antes. En inglés, el oficio lleva «a» adelante: «I'm a carpenter», «I'm a plumber». Si la palabra empieza con sonido de vocal, se usa «an»: «I'm an electrician»."
   },
   "sound": {
     "id": "h",
     "title_es": "La h de hands sí suena",
-    "text_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave, sin raspar. Hands suena «jands», no «ands».",
-    "words": [{"en": "hands", "say": "jands"}]
+    "text_es": "En inglés la h sí suena. Es un soplo de aire, como una «j» muy suave.",
+    "words": [{"en": "hands", "say": "jands", "mark": "h", "mark_say": "j"}],
+    "why_es": "En español la h es muda. En inglés se dice: es un soplo de aire, como una j muy suave, sin raspar. Hands suena «jands», no «ands»."
   },
   "hunt": [
     {"en": "build", "es": "construir", "say": "bild"},

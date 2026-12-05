@@ -66,14 +66,19 @@
   "tip": {
     "id": "frequency",
     "title_es": "Always y sometimes van antes de la acción",
-    "text_es": "En español «siempre» y «a veces» se mueven con libertad: «Siempre llevo…», «Llevo siempre…». En inglés tienen un lugar fijo: después de I y antes de la acción. «I always take…», «I sometimes travel…». Nunca «I take always».",
-    "phrases": ["p1", "p4"]
+    "scene_es": "Cuentas qué llevas cuando viajas.",
+    "phrases": ["p1", "p4"],
+    "focus": ["always", "sometimes"],
+    "show": {"kind": "place"},
+    "text_es": "«Always», «sometimes» y «never» van entre «I» y la acción.",
+    "why_es": "En español «siempre» y «a veces» se mueven con libertad: «Siempre llevo…», «Llevo siempre…». En inglés tienen un lugar fijo: después de I y antes de la acción. «I always take…», «I sometimes travel…». Nunca «I take always»."
   },
   "sound": {
     "id": "a-ei",
     "title_es": "La a de take y place suena «ei»",
-    "text_es": "En muchas palabras en inglés la letra a no suena «a», sino «ei»: take es «teik» y place es «pleis». La e del final no se dice: está ahí para avisar que la a cambia. No es «ta-ke» ni «pla-ce».",
-    "words": [{"en": "take", "say": "teik"}, {"en": "place", "say": "pleis"}]
+    "text_es": "En estas palabras la a suena «ei», como en «rey».",
+    "words": [{"en": "take", "say": "teik", "mark": "a", "mark_say": "ei"}, {"en": "place", "say": "pleis", "mark": "a", "mark_say": "ei"}],
+    "why_es": "En muchas palabras en inglés la letra a no suena «a», sino «ei»: take es «teik» y place es «pleis». La e del final no se dice: está ahí para avisar que la a cambia. No es «ta-ke» ni «pla-ce»."
   },
   "hunt": [
     {"en": "always", "es": "siempre", "say": "OL-ueis"},

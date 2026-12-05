@@ -54,14 +54,19 @@
   "tip": {
     "id": "frequency",
     "title_es": "Always, sometimes y never van antes de la acción",
-    "text_es": "En español podemos decir «Veo una película a veces» o «A veces veo una película». En inglés estas palabras van entre «I» y la acción: «I always watch», «I sometimes watch», «I never watch». Con never no se agrega don't: never ya dice que no.",
-    "phrases": ["p1", "p5"]
+    "scene_es": "Cuentas cada cuánto ves una película.",
+    "phrases": ["p1", "p5"],
+    "focus": ["{freq}", "never"],
+    "show": {"kind": "place"},
+    "text_es": "«Always», «sometimes» y «never» van entre «I» y la acción.",
+    "why_es": "En español podemos decir «Veo una película a veces» o «A veces veo una película». En inglés estas palabras van entre «I» y la acción: «I always watch», «I sometimes watch», «I never watch». Con never no se agrega don't: never ya dice que no."
   },
   "sound": {
     "id": "th-d",
     "title_es": "La th de the",
-    "text_es": "La th de the suena parecido a la d de «nada»: suave, con la lengua tocando apenas los dientes de arriba. The se dice «de», corto y sin fuerza: the story.",
-    "words": [{"en": "the", "say": "de"}]
+    "text_es": "Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes.",
+    "words": [{"en": "the", "say": "de", "mark": "th", "mark_say": "d"}],
+    "why_es": "La th de the suena parecido a la d de «nada»: suave, con la lengua tocando apenas los dientes de arriba. The se dice «de», corto y sin fuerza: the story."
   },
   "hunt": [
     {"en": "great", "es": "muy bueno, excelente", "say": "greit"},

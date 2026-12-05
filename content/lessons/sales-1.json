@@ -64,14 +64,19 @@
   "tip": {
     "id": "a-with-jobs",
     "title_es": "El cargo lleva una «a» adelante",
-    "text_es": "En español decimos «Soy cajera», sin nada antes. En inglés, el trabajo de una persona lleva «a» adelante: «I'm a cashier», «I'm a salesperson». Sin esa «a» la frase suena incompleta.",
-    "phrases": ["p2"]
+    "scene_es": "Alguien te pregunta a qué te dedicas.",
+    "phrases": ["p2"],
+    "focus": ["a", "an"],
+    "show": {"kind": "missing", "options": ["a", "an"]},
+    "text_es": "En inglés tu ocupación lleva «a» adelante. Antes de un sonido de vocal es «an».",
+    "why_es": "En español decimos «Soy cajera», sin nada antes. En inglés, el trabajo de una persona lleva «a» adelante: «I'm a cashier», «I'm a salesperson». Sin esa «a» la frase suena incompleta."
   },
   "sound": {
     "id": "w",
     "title_es": "Work y with empiezan con una u rápida",
-    "text_es": "La w en inglés suena como una u corta, pegada a la vocal que sigue. Work se dice «uerk» y with se dice «uiz». No es una v ni una «gu».",
-    "words": [{"en": "work", "say": "uerk"}, {"en": "with", "say": "uiz"}]
+    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
+    "words": [{"en": "work", "say": "uerk", "mark": "w", "mark_say": "u"}, {"en": "with", "say": "uiz", "mark": "w", "mark_say": "u"}],
+    "why_es": "La w en inglés suena como una u corta, pegada a la vocal que sigue. Work se dice «uerk» y with se dice «uiz». No es una v ni una «gu»."
   },
   "hunt": [
     {"en": "customer", "es": "cliente", "say": "KAS-to-mer"},

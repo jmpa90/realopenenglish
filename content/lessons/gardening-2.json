@@ -53,14 +53,19 @@
   "tip": {
     "id": "plural-s",
     "title_es": "Plants lleva s; beautiful no",
-    "text_es": "Para hablar de varias cosas, en inglés se agrega una s a la cosa: plant pasa a plants. Pero la palabra que dice cómo son no cambia: «My plants are beautiful», nunca «beautifuls». En español cambian las dos: «plantas lindas».",
-    "phrases": ["p4"]
+    "scene_es": "Cuentas cómo están tus plantas.",
+    "phrases": ["p4"],
+    "focus": ["plant<s>"],
+    "show": {"kind": "match", "chunks": [{"es": "Mis", "en": "My"}, {"es": "plantas", "en": "plants"}, {"es": "están", "en": "are"}, {"es": "{plantsare}", "en": "{plantsare}"}]},
+    "text_es": "Para varias cosas se agrega «s» a la cosa. La palabra que dice cómo son no cambia.",
+    "why_es": "Para hablar de varias cosas, en inglés se agrega una s a la cosa: plant pasa a plants. Pero la palabra que dice cómo son no cambia: «My plants are beautiful», nunca «beautifuls». En español cambian las dos: «plantas lindas»."
   },
   "sound": {
     "id": "a-ei",
     "title_es": "La a de take suena «ei»",
-    "text_es": "En muchas palabras la letra a se dice «ei»: take es «teik» y day es «dei». No es la a abierta del español. Y la e final de take no suena.",
-    "words": [{"en": "take", "say": "teik"}]
+    "text_es": "En estas palabras la a suena «ei», como en «rey».",
+    "words": [{"en": "take", "say": "teik", "mark": "a", "mark_say": "ei"}],
+    "why_es": "En muchas palabras la letra a se dice «ei»: take es «teik» y day es «dei». No es la a abierta del español. Y la e final de take no suena."
   },
   "hunt": [
     {"en": "take care", "es": "cuidar", "say": "teik ker"},

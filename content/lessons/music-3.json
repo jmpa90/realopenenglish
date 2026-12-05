@@ -46,14 +46,19 @@
   "tip": {
     "id": "want-to",
     "title_es": "I want to + la acción",
-    "text_es": "«Quiero ver» se dice «I want to see». Entre «want» y la acción siempre va «to»: en español no existe esa palabra, pero en inglés no se puede saltar. No se dice «I want see». Sirve con cualquier acción: I want to sing, I want to dance.",
-    "phrases": ["p1"]
+    "scene_es": "Cuentas a quién quieres ver en vivo.",
+    "phrases": ["p1"],
+    "focus": ["to"],
+    "show": {"kind": "missing", "options": ["to", "nada"]},
+    "text_es": "En español las dos acciones van pegadas. En inglés, entre «want» y la acción va «to».",
+    "why_es": "«Quiero ver» se dice «I want to see». Entre «want» y la acción siempre va «to»: en español no existe esa palabra, pero en inglés no se puede saltar. No se dice «I want see». Sirve con cualquier acción: I want to sing, I want to dance."
   },
   "sound": {
     "id": "w",
     "title_es": "La w es una «u» rápida",
-    "text_es": "La w en inglés suena como una «u» corta que se une a la vocal que sigue. Want es «uant» y what es «uat». No es una «b» ni una «gu».",
-    "words": [{"en": "want", "say": "uant"}, {"en": "what", "say": "uat"}]
+    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
+    "words": [{"en": "want", "say": "uant", "mark": "w", "mark_say": "u"}, {"en": "what", "say": "uat", "mark": "wh", "mark_say": "u"}],
+    "why_es": "La w en inglés suena como una «u» corta que se une a la vocal que sigue. Want es «uant» y what es «uat». No es una «b» ni una «gu»."
   },
   "hunt": [
     {"en": "sing", "es": "cantar", "say": "sing"},

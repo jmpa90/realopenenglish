@@ -50,14 +50,19 @@
   "tip": {
     "id": "dont",
     "title_es": "Para decir que no: don't",
-    "text_es": "En español basta con poner «no» antes: «Me gusta» pasa a «No me gusta». En inglés se pone «don't» entre «I» y la acción: «I like» pasa a «I don't like». Nunca se dice «I no like». Don't es la forma corta de do not, y al hablar casi siempre se usa la corta.",
-    "phrases": ["p2"]
+    "scene_es": "Cuentas qué no te gusta de tu trabajo.",
+    "phrases": ["p2"],
+    "focus": ["don't"],
+    "show": {"kind": "missing", "options": ["don't", "no"]},
+    "text_es": "En español basta «no». En inglés va «don't» antes de la acción.",
+    "why_es": "En español basta con poner «no» antes: «Me gusta» pasa a «No me gusta». En inglés se pone «don't» entre «I» y la acción: «I like» pasa a «I don't like». Nunca se dice «I no like». Don't es la forma corta de do not, y al hablar casi siempre se usa la corta."
   },
   "sound": {
     "id": "a-ei",
     "title_es": "La primera a de data suena «ei»",
-    "text_es": "En muchas palabras en inglés la letra a no suena «a», sino «ei», como en «rey». Data no se dice «da-ta»: se dice «DEI-ta», con la fuerza en la primera parte. La segunda a sí suena «a».",
-    "words": [{"en": "data", "say": "DEI-ta"}]
+    "text_es": "En estas palabras la a suena «ei», como en «rey».",
+    "words": [{"en": "data", "say": "DEI-ta", "mark": "a", "mark_say": "EI"}],
+    "why_es": "En muchas palabras en inglés la letra a no suena «a», sino «ei», como en «rey». Data no se dice «da-ta»: se dice «DEI-ta», con la fuerza en la primera parte. La segunda a sí suena «a»."
   },
   "hunt": [
     {"en": "work", "es": "trabajo; trabajar", "say": "uerk"},

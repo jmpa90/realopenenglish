@@ -53,14 +53,19 @@
   "tip": {
     "id": "its",
     "title_es": "No se puede omitir el it's",
-    "text_es": "En español decimos «No es fácil» y no hace falta decir qué cosa. En inglés la frase necesita siempre un «It's» adelante: «It's not easy». It's es la forma corta de It is. Para negar se agrega not justo después: «It's not easy».",
-    "phrases": ["p3"]
+    "scene_es": "Hablas de tu trabajo.",
+    "phrases": ["p3"],
+    "focus": ["It's"],
+    "show": {"kind": "missing", "options": ["It's", "Is"]},
+    "text_es": "En español basta «no es». En inglés la frase necesita «It's» adelante.",
+    "why_es": "En español decimos «No es fácil» y no hace falta decir qué cosa. En inglés la frase necesita siempre un «It's» adelante: «It's not easy». It's es la forma corta de It is. Para negar se agrega not justo después: «It's not easy»."
   },
   "sound": {
     "id": "o-a",
     "title_es": "La o de job y not suena casi «a»",
-    "text_es": "En el inglés de Estados Unidos, la o de job y de not no suena como la o del español. Se abre más la boca y suena casi como una «a»: job se dice «yab» y not se dice «nat».",
-    "words": [{"en": "job", "say": "yab"}, {"en": "not", "say": "nat"}]
+    "text_es": "Esta o se dice con la boca bien abierta. Suena casi como una «a».",
+    "words": [{"en": "job", "say": "yab", "mark": "o", "mark_say": "a"}, {"en": "not", "say": "nat", "mark": "o", "mark_say": "a"}],
+    "why_es": "En el inglés de Estados Unidos, la o de job y de not no suena como la o del español. Se abre más la boca y suena casi como una «a»: job se dice «yab» y not se dice «nat»."
   },
   "hunt": [
     {"en": "code", "es": "código", "say": "koud"},

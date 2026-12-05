@@ -153,25 +153,19 @@
   "tip": {
     "id": "them",
     "title_es": "Them va después de la acción",
-    "text_es": "En español decimos «las compro»: primero las, después la acción. En inglés es al revés: «I buy them». Them sirve para los y para las, para personas y para cosas.",
-    "phrases": [
-      "p2"
-    ]
+    "scene_es": "Te preguntan dónde compras las verduras.",
+    "phrases": ["p2"],
+    "focus": ["them"],
+    "show": {"kind": "place"},
+    "text_es": "En español «las» va antes de la acción. En inglés «them» va después.",
+    "why_es": "En español decimos «las compro»: primero las, después la acción. En inglés es al revés: «I buy them». Them sirve para los y para las, para personas y para cosas."
   },
   "sound": {
     "id": "th-d",
     "title_es": "La th de them y the",
-    "text_es": "Esta th se parece a la d suave de «nada»: la punta de la lengua toca apenas los dientes de arriba. Them suena «dem» y the suena «de». No es una t ni una d fuerte.",
-    "words": [
-      {
-        "en": "them",
-        "say": "dem"
-      },
-      {
-        "en": "the",
-        "say": "de"
-      }
-    ]
+    "text_es": "Esta th suena como la «d» suave de «nada». La lengua toca apenas los dientes.",
+    "words": [{"en": "them", "say": "dem", "mark": "th", "mark_say": "d"}, {"en": "the", "say": "de", "mark": "th", "mark_say": "d"}],
+    "why_es": "Esta th se parece a la d suave de «nada»: la punta de la lengua toca apenas los dientes de arriba. Them suena «dem» y the suena «de». No es una t ni una d fuerte."
   },
   "hunt": [
     {

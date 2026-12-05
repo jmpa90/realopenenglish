@@ -52,14 +52,19 @@
   "tip": {
     "id": "adjective-first",
     "title_es": "Primero favorite, después game",
-    "text_es": "En español decimos «juego favorito». En inglés el orden es al revés: primero cómo es y después la cosa. Por eso se dice «favorite game». Pasa lo mismo con «video games»: primero video, después games.",
-    "phrases": ["p2", "p1"]
+    "scene_es": "Hablas de tu juego. En español dices «juego favorito».",
+    "phrases": ["p2"],
+    "focus": ["favorite"],
+    "show": {"kind": "place"},
+    "text_es": "En inglés primero va cómo es y después la cosa: «favorite game».",
+    "why_es": "En español decimos «juego favorito». En inglés el orden es al revés: primero cómo es y después la cosa. Por eso se dice «favorite game». Pasa lo mismo con «video games»: primero video, después games."
   },
   "sound": {
     "id": "a-ei",
     "title_es": "La a que suena «ei»",
-    "text_es": "En muchas palabras en inglés la letra a no suena «a»: suena «ei». Play es «plei» y game es «gueim». Si dices «plai» o «ga-me», no se entiende.",
-    "words": [{"en": "play", "say": "plei"}, {"en": "game", "say": "gueim"}]
+    "text_es": "En estas palabras la a suena «ei», como en «rey».",
+    "words": [{"en": "play", "say": "plei", "mark": "a", "mark_say": "ei"}, {"en": "game", "say": "gueim", "mark": "a", "mark_say": "ei"}],
+    "why_es": "En muchas palabras en inglés la letra a no suena «a»: suena «ei». Play es «plei» y game es «gueim». Si dices «plai» o «ga-me», no se entiende."
   },
   "hunt": [
     {"en": "play", "es": "jugar", "say": "plei"},

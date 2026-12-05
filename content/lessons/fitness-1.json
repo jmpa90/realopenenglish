@@ -61,14 +61,19 @@
   "tip": {
     "id": "i-like",
     "title_es": "I like: primero va la persona",
-    "text_es": "En español decimos «Me gusta salir a correr». En inglés la frase parte por la persona: «I like». No existe un «me» adelante. Para decir que te gusta hacer algo, se agrega «to» y la acción: «I like to go running», «I like to do yoga».",
-    "phrases": ["p1"]
+    "scene_es": "Cuentas qué ejercicio te gusta.",
+    "phrases": ["p1"],
+    "focus": ["I"],
+    "show": {"kind": "missing", "options": ["I", "Me"]},
+    "text_es": "En inglés la frase parte por la persona: «I like». El «me» del español no se usa.",
+    "why_es": "En español decimos «Me gusta salir a correr». En inglés la frase parte por la persona: «I like». No existe un «me» adelante. Para decir que te gusta hacer algo, se agrega «to» y la acción: «I like to go running», «I like to do yoga»."
   },
   "sound": {
     "id": "silent-e",
     "title_es": "La e del final no suena",
-    "text_es": "En muchas palabras en inglés, la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Place no es «pla-ce»: es «pleis». Exercise termina en «sais», sin e al final.",
-    "words": [{"en": "like", "say": "laik"}, {"en": "place", "say": "pleis"}, {"en": "exercise", "say": "EK-ser-sais"}]
+    "text_es": "La e del final se escribe pero no se dice. La palabra termina en la consonante.",
+    "words": [{"en": "like", "say": "laik", "mark": "lik<e>"}, {"en": "place", "say": "pleis", "mark": "plac<e>"}, {"en": "exercise", "say": "EK-ser-sais", "mark": "exercis<e>"}],
+    "why_es": "En muchas palabras en inglés, la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Place no es «pla-ce»: es «pleis». Exercise termina en «sais», sin e al final."
   },
   "hunt": [
     {"en": "exercise", "es": "ejercicio, hacer ejercicio", "say": "EK-ser-sais"},

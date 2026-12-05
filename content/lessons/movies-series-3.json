@@ -46,14 +46,19 @@
   "tip": {
     "id": "can",
     "title_es": "I can va pegado a la acción",
-    "text_es": "Después de «I can» y de «I can't» viene la acción directamente, sin «to»: «I can understand», «I can't understand». En cambio «I want» sí lleva «to»: «I want to watch». Can no cambia nunca: es igual para «puedo», «puedes» y «podemos».",
-    "phrases": ["p2", "p3"]
+    "scene_es": "Cuentas cuánto entiendes.",
+    "phrases": ["p2", "p3"],
+    "focus": ["can", "can't"],
+    "show": {"kind": "missing", "options": ["can", "can to"]},
+    "text_es": "Después de «can» la acción va directo, sin «to».",
+    "why_es": "Después de «I can» y de «I can't» viene la acción directamente, sin «to»: «I can understand», «I can't understand». En cambio «I want» sí lleva «to»: «I want to watch». Can no cambia nunca: es igual para «puedo», «puedes» y «podemos»."
   },
   "sound": {
     "id": "sh",
     "title_es": "La sh de English",
-    "text_es": "La sh es el sonido que hacemos para pedir silencio: «shhh». No es la «ch» de «chao»: el aire sale suave y largo. English termina con ese sonido: «IN-glish».",
-    "words": [{"en": "English", "say": "IN-glish"}]
+    "text_es": "Es el sonido de pedir silencio: «shhh». No es la «ch» de «chao».",
+    "words": [{"en": "English", "say": "IN-glish", "mark": "sh", "mark_say": "sh"}],
+    "why_es": "La sh es el sonido que hacemos para pedir silencio: «shhh». No es la «ch» de «chao»: el aire sale suave y largo. English termina con ese sonido: «IN-glish»."
   },
   "hunt": [
     {"en": "English", "es": "inglés", "say": "IN-glish"},

@@ -48,14 +48,19 @@
   "tip": {
     "id": "can",
     "title_es": "Después de can, la acción va directo",
-    "text_es": "Con want se dice to antes de la acción: «I want to learn». Con can y can't no: «I can make», nunca «I can to make». Y can cubre dos ideas del español, «puedo» y «sé hacer algo». Por eso «I can make…» es «Sé preparar…».",
-    "phrases": ["p2", "p3"]
+    "scene_es": "Cuentas qué sabes preparar.",
+    "phrases": ["p2", "p3"],
+    "focus": ["can", "can't"],
+    "show": {"kind": "missing", "options": ["can", "can to"]},
+    "text_es": "Después de «can» la acción va directo, sin «to».",
+    "why_es": "Con want se dice to antes de la acción: «I want to learn». Con can y can't no: «I can make», nunca «I can to make». Y can cubre dos ideas del español, «puedo» y «sé hacer algo». Por eso «I can make…» es «Sé preparar…»."
   },
   "sound": {
     "id": "w",
     "title_es": "Want y What's empiezan con una u rápida",
-    "text_es": "La w en inglés suena como una u corta, pegada a la vocal que sigue: want es «uant» y What's es «uats». No es una v ni una «gu»: los labios parten redondos, como para decir «u», y se abren de inmediato.",
-    "words": [{"en": "want", "say": "uant"}, {"en": "What's", "say": "uats"}]
+    "text_es": "La w suena como una «u» corta, pegada a la vocal que sigue.",
+    "words": [{"en": "want", "say": "uant", "mark": "w", "mark_say": "u"}, {"en": "What's", "say": "uats", "mark": "Wh", "mark_say": "u"}],
+    "why_es": "La w en inglés suena como una u corta, pegada a la vocal que sigue: want es «uant» y What's es «uats». No es una v ni una «gu»: los labios parten redondos, como para decir «u», y se abren de inmediato."
   },
   "hunt": [
     {"en": "make", "es": "hacer, preparar", "say": "meik"},

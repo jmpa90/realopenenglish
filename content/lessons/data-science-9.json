@@ -59,14 +59,19 @@
   "tip": {
     "id": "past-irregular",
     "title_es": "Made, wrote, had: pasados que cambian",
-    "text_es": "Muchas acciones forman el pasado agregando -ed: clean pasa a cleaned, fix pasa a fixed. Otras cambian por completo y se aprenden como palabras nuevas: make pasa a made, write pasa a wrote, have pasa a had. Lo bueno: la forma es la misma para I y para We.",
-    "phrases": ["p1", "p2"]
+    "scene_es": "Cuentas qué hiciste la semana pasada.",
+    "phrases": ["p1", "p2"],
+    "focus": ["made", "wrote"],
+    "show": {"kind": "missing", "options": ["made", "make"]},
+    "text_es": "En pasado, «make» cambia entera a «made». Se aprende como una palabra nueva.",
+    "why_es": "Muchas acciones forman el pasado agregando -ed: clean pasa a cleaned, fix pasa a fixed. Otras cambian por completo y se aprenden como palabras nuevas: make pasa a made, write pasa a wrote, have pasa a had. Lo bueno: la forma es la misma para I y para We."
   },
   "sound": {
     "id": "ed",
     "title_es": "La -ed del pasado no agrega una sílaba",
-    "text_es": "La terminación -ed casi nunca se dice «ed». Cleaned se dice «kliind», de un golpe, no «cli-ned». Fixed se dice «fikst»: la -ed suena como una t corta. Escucha el final y repítelo.",
-    "words": [{"en": "cleaned", "say": "kliind"}, {"en": "fixed", "say": "fikst"}]
+    "text_es": "La e de -ed no se dice. Solo se agrega una «t» o una «d» corta al final.",
+    "words": [{"en": "cleaned", "say": "kliind", "mark": "ed", "mark_say": "kliin<d>"}, {"en": "fixed", "say": "fikst", "mark": "ed", "mark_say": "fiks<t>"}],
+    "why_es": "La terminación -ed casi nunca se dice «ed». Cleaned se dice «kliind», de un golpe, no «cli-ned». Fixed se dice «fikst»: la -ed suena como una t corta. Escucha el final y repítelo."
   },
   "hunt": [
     {"en": "made", "es": "hice, hizo, hecho", "say": "meid"},

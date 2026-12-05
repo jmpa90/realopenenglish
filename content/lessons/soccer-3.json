@@ -42,14 +42,19 @@
   "tip": {
     "id": "can",
     "title_es": "I can y I can't, directo a la acción",
-    "text_es": "Para decir lo que sabes o puedes hacer se usa I can, y para lo que no, I can't, seguidos de la acción: «I can play», «I can't play». No llevan to. Compara con querer, que sí lo lleva: «I want to see». En español a veces es «sé» y a veces «puedo»; en inglés siempre es can.",
-    "phrases": ["p2", "p3"]
+    "scene_es": "Te comparas con tu jugador favorito.",
+    "phrases": ["p3", "p2"],
+    "focus": ["can't", "{able}"],
+    "show": {"kind": "missing", "options": ["can't", "can't to"]},
+    "text_es": "Después de «can» y de «can't» la acción va directo, sin «to».",
+    "why_es": "Para decir lo que sabes o puedes hacer se usa I can, y para lo que no, I can't, seguidos de la acción: «I can play», «I can't play». No llevan to. Compara con querer, que sí lo lleva: «I want to see». En español a veces es «sé» y a veces «puedo»; en inglés siempre es can."
   },
   "sound": {
     "id": "final",
     "title_es": "La t de can't marca la diferencia",
-    "text_es": "Can y can't se parecen mucho, y la diferencia está al final: can't termina en t, «kant». En inglés las consonantes del final se dicen, aunque sea suave. Lo mismo pasa con want: «uant». Si no dices esa t, se entiende lo contrario.",
-    "words": [{"en": "can't", "say": "kant"}, {"en": "want", "say": "uant"}]
+    "text_es": "En inglés las letras del final se dicen, cortitas y claras.",
+    "words": [{"en": "can't", "say": "kant", "mark": "can'<t>", "mark_say": "kan<t>"}, {"en": "want", "say": "uant", "mark": "wan<t>", "mark_say": "uan<t>"}],
+    "why_es": "Can y can't se parecen mucho, y la diferencia está al final: can't termina en t, «kant». En inglés las consonantes del final se dicen, aunque sea suave. Lo mismo pasa con want: «uant». Si no dices esa t, se entiende lo contrario."
   },
   "hunt": [
     {"en": "play", "es": "jugar", "say": "plei"},

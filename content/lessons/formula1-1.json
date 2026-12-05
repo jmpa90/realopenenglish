@@ -52,14 +52,19 @@
   "tip": {
     "id": "adjective-first",
     "title_es": "Primero favorite, después team",
-    "text_es": "En español decimos «equipo favorito». En inglés el orden es al revés: primero cómo es y después la cosa. Por eso se dice «favorite team» y «favorite driver», siempre en ese orden.",
-    "phrases": ["p2", "p3"]
+    "scene_es": "Te preguntan por tu equipo. En español dices «equipo favorito».",
+    "phrases": ["p2", "p3"],
+    "focus": ["favorite"],
+    "show": {"kind": "place"},
+    "text_es": "En inglés primero va cómo es y después la cosa: «favorite team».",
+    "why_es": "En español decimos «equipo favorito». En inglés el orden es al revés: primero cómo es y después la cosa. Por eso se dice «favorite team» y «favorite driver», siempre en ese orden."
   },
   "sound": {
     "id": "silent-e",
     "title_es": "La e del final no suena",
-    "text_es": "En muchas palabras en inglés, la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Favorite no termina en «te»: es «FEI-vrit».",
-    "words": [{"en": "like", "say": "laik"}, {"en": "favorite", "say": "FEI-vrit"}]
+    "text_es": "La e del final se escribe pero no se dice. La palabra termina en la consonante.",
+    "words": [{"en": "like", "say": "laik", "mark": "lik<e>"}, {"en": "favorite", "say": "FEI-vrit", "mark": "favorit<e>"}],
+    "why_es": "En muchas palabras en inglés, la e del final se escribe pero no se dice. Like no es «li-ke»: es «laik». Favorite no termina en «te»: es «FEI-vrit»."
   },
   "hunt": [
     {"en": "race", "es": "carrera", "say": "reis"},

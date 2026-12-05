@@ -46,14 +46,19 @@
   "tip": {
     "id": "can",
     "title_es": "I can + la acción, sin «to»",
-    "text_es": "Para decir que puedes hacer algo, pon can antes de la acción: «I can help you». No lleva «to» y no cambia nunca. Para preguntar se da vuelta y queda «Can I»: así empieza «¿Te puedo ayudar?».",
-    "phrases": ["p1", "p4"]
+    "scene_es": "Un cliente necesita algo.",
+    "phrases": ["p1", "p4"],
+    "focus": ["can", "can't"],
+    "show": {"kind": "missing", "options": ["can", "can to"]},
+    "text_es": "Después de «can» la acción va directo, sin «to».",
+    "why_es": "Para decir que puedes hacer algo, pon can antes de la acción: «I can help you». No lleva «to» y no cambia nunca. Para preguntar se da vuelta y queda «Can I»: así empieza «¿Te puedo ayudar?»."
   },
   "sound": {
     "id": "sh",
     "title_es": "El sonido de pedir silencio",
-    "text_es": "English termina con el sonido que hacemos para pedir silencio: «shhh». En español no se escribe, pero lo conoces. No es «ch»: se dice «IN-glish», con el aire saliendo suave y largo.",
-    "words": [{"en": "English", "say": "IN-glish"}]
+    "text_es": "Es el sonido de pedir silencio: «shhh». No es la «ch» de «chao».",
+    "words": [{"en": "English", "say": "IN-glish", "mark": "sh", "mark_say": "sh"}],
+    "why_es": "English termina con el sonido que hacemos para pedir silencio: «shhh». En español no se escribe, pero lo conoces. No es «ch»: se dice «IN-glish», con el aire saliendo suave y largo."
   },
   "hunt": [
     {"en": "help", "es": "ayuda, ayudar", "say": "jelp"},

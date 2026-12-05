@@ -47,14 +47,19 @@
   "tip": {
     "id": "can",
     "title_es": "Después de can, la acción va directo",
-    "text_es": "Con want se dice to antes de la acción: «I want to learn». Con can y can't no: «I can say», nunca «I can to say». Y can cubre dos ideas del español: «puedo» y «sé hacer algo». Por eso «I can't» seguido de una acción muchas veces es «No sé…».",
-    "phrases": ["p2", "p3"]
+    "scene_es": "Cuentas qué puedes decir en inglés.",
+    "phrases": ["p2", "p3"],
+    "focus": ["can", "can't"],
+    "show": {"kind": "missing", "options": ["can", "can to"]},
+    "text_es": "Después de «can» la acción va directo, sin «to».",
+    "why_es": "Con want se dice to antes de la acción: «I want to learn». Con can y can't no: «I can say», nunca «I can to say». Y can cubre dos ideas del español: «puedo» y «sé hacer algo». Por eso «I can't» seguido de una acción muchas veces es «No sé…»."
   },
   "sound": {
     "id": "long-i",
     "title_es": "La i larga de please y repeat",
-    "text_es": "En please y en repeat, las letras «ea» suenan como una i estirada: «pliis», «ri-PIIT». En cambio, la i de in y de things es corta y rápida. Estira la i de please y te van a entender mucho mejor.",
-    "words": [{"en": "please", "say": "pliis"}, {"en": "repeat", "say": "ri-PIIT"}]
+    "text_es": "La i larga se estira, con la boca como en una sonrisa. La i corta es rápida.",
+    "words": [{"en": "please", "say": "pliis", "mark": "ea", "mark_say": "ii"}, {"en": "repeat", "say": "ri-PIIT", "mark": "ea", "mark_say": "II"}],
+    "why_es": "En please y en repeat, las letras «ea» suenan como una i estirada: «pliis», «ri-PIIT». En cambio, la i de in y de things es corta y rápida. Estira la i de please y te van a entender mucho mejor."
   },
   "hunt": [
     {"en": "please", "es": "por favor", "say": "pliis"},
