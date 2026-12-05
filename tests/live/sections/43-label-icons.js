@@ -16,7 +16,7 @@ async function noEmoji(page, where) {
 
 module.exports = {
   k: 43,
-  title: 'labels carry the icon set, never an emoji: dictation, the spoken class, the starting point, the log, the moments, the sound check',
+  title: 'labels carry the icon set, never an emoji: dictation, the spoken class, the starting point, the log, the moments, the sound check and the two speeds',
   async run(T) {
     const { browser } = T;
     let page = T.page;
@@ -46,9 +46,10 @@ module.exports = {
       else await btn(page, 'Continuar');
       await page.waitForFunction(old => !document.querySelector('#screen') || document.querySelector('#screen').dataset.t !== old || old === 'slot', t).catch(() => {});
     }
-    await page.locator('#screen[data-t=phrase] [data-a=play]').first().click();
+    if (!(await page.locator('#sndAsk').count())) await page.locator('#screen[data-t=phrase] [data-a=play]').first().click();
     await page.locator('#sndAsk').waitFor();
-    assert.strictEqual(await page.locator('#sndAsk .opt .e svg.ic').count(), 3, 'the three answers carry icons');
+    assert.strictEqual(await page.locator('#sndAsk .btn svg.ic').count(), 2, 'the two answers carry icons');
+    assert.strictEqual(await page.locator('#screen .speeds .btn svg.ic').count(), 2, 'so do the two speeds');
     await noEmoji(page, 'sound check'); await snap(page, 'icons-sound-check');
     // home: the log, the moments, the spoken class
     await page.context().close(); page = T.page = await open(browser);

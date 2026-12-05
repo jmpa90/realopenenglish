@@ -39,14 +39,13 @@ module.exports = {
     await page.locator('#screen[data-t=phrase]').waitFor();
     assert.strictEqual(screens, 4, 'screens between the landing and the first English phrase');
     let first = await check('camila first phrase');
-    for (const t of ['I love cats.', 'Me encantan los gatos.', 'Así suena:', 'La línea azul se lee como si fuera español', 'Toca el botón amarillo para escuchar tu frase.']) has(first, t);
+    for (const t of ['I love cats.', 'Me encantan los gatos.', 'Así suena:', 'La línea azul se lee como si fuera español', 'Dila en voz alta, como te salga, y toca «Ya la dije».']) has(first, t);
     assert.deepStrictEqual((await stored(page)).vals.pets, { animal: 'cats', pet: 'a female cat', petname: 'Luna' });
-    // the sound is checked here, when the first phrase plays
-    assert.ok(!(await page.locator('#sndAsk').count()));
-    await page.locator('#screen [data-a=play]').first().click();
-    has(await page.locator('#sndAsk').innerText(), '¿Se escuchó bien?');
+    // the sound is checked here, as her first phrase plays by itself (it opened from her tap on «Sí, así es»)
+    await page.locator('#sndAsk').waitFor();
+    has(await page.locator('#sndAsk').innerText(), '¿Se oye bien?');
     await page.locator('[data-a=sndNo]').click();
-    has(await page.locator('#noSound').innerText(), 'Revisa que tu teléfono no esté en silencio');
+    has(await page.locator('#noSound').innerText(), 'revisa que el teléfono no esté en silencio');
     assert.strictEqual((await stored(page)).set.snd, 1, 'asked once');
     // the microphone is tried when she first chooses it; here it hears nothing, says so, and she goes on without it
     if (await page.locator('[data-a=micOn]').count()) {
@@ -63,7 +62,7 @@ module.exports = {
     // a reload inside the first class goes on at the same phrase
     await page.reload(); await page.locator('#screen[data-t=phrase]').waitFor();
     has(await view(page), 'I love cats.');
-    hasNot(await view(page), '¿Se escuchó bien?');
+    hasNot(await view(page), '¿Se oye bien?');
     r = await play(page, 'pets-1 as Camila');
     assert.ok(!r.seen.includes('gender') && !r.seen.includes('intro') && r.seen.filter(x => x === 'slot').length === 1, 'only the one thing she had not said is asked: ' + r.seen.join(' '));
     has(r.es, "My pet's name is Luna."); has(r.slots, '¿Cuál te describe mejor?');

@@ -13,7 +13,7 @@ const lesson = id => read('lessons/' + id + '.json');
 const interests = read('interests.json');
 let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('ok ' + name); };
-const h = { play: t => `<button data-t="${t}"></button>`, next: () => '<button id="next">Continuar</button>' };
+const h = { play: t => `<button data-t="${t}"></button>`, next: (label, off, fb) => `${fb || ''}<button id="next">Continuar</button>` };
 const text = html => html.replace(/<span class="vh">[^<]*<\/span>/g, '').replace(/<[^>]+>/g, '').replace(/&#39;/g, "'");
 const marks = html => (html.match(/<mark class="hl[^"]*">[^<]*<\/mark>/g) || []).map(x => x.replace(/<[^>]+>/g, '').replace(/&#39;/g, "'"));
 // A lesson as a learner has it: slot answers by option number (the last one when the slot has fewer).

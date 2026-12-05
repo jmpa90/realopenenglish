@@ -56,7 +56,8 @@ module.exports = {
     await forwardInView(page, '#said', 'first phrase');
     has(await page.locator('#said').innerText(), 'Ya la dije');
     has(await page.locator('#sayInvite').innerText(), 'como te salga', 'the learner is invited to say it, never to get it right');
-    await page.locator('.btn[data-a=play][data-m=both]').click();
+    // a phrase that opened from a tap plays by itself; the first of all waits for «Lento»
+    if (!(await page.locator('#sndAsk').count())) await page.locator('.btn[data-a=play][data-m=slow]').click();
     await page.locator('#sndAsk').waitFor();
     await forwardInView(page, '#said', 'first phrase, after listening');
     // the button that plays shows it, and stops showing it when the phrase ends
@@ -87,26 +88,29 @@ module.exports = {
     for (const t of ['phrase', 'talk']) assert.ok(seen.includes(t), 'the class has a ' + t + ' step: ' + seen.join(' '));
     await page.context().close();
 
-    // 2. Chrome for Android: "Lento" tapped while the long button still speaks is heard (it used to be swallowed).
+    // 2. Chrome for Android: "Lento" tapped while "Normal" still speaks is heard (it used to be swallowed).
     page = await firstPhrase(T.browser, 'android');
-    await page.locator('.btn[data-a=play][data-m=both]').click();
+    await page.evaluate(() => { window.__spoken.length = 0; });
+    await page.locator('.btn[data-a=play][data-m=normal]').click();
     await page.waitForTimeout(300);
     await page.locator('.btn[data-a=play][data-m=slow]').click();
     await page.locator('.btn[data-a=play][data-m=slow].playing').waitFor();
     await page.waitForFunction(() => window.__spoken.length >= 2);
     const spoken = await page.evaluate(() => window.__spoken);
     assert.ok(!spoken.some(x => x.startsWith('DROPPED')), 'nothing is spoken right after a cancel: ' + spoken);
-    assert.deepStrictEqual(spoken.map(x => x.split(' ').pop()), ['0.7', '0.7'], 'slow, then slow again: ' + spoken);
+    assert.deepStrictEqual(spoken.slice(-2).map(x => x.split(' ').pop()), ['1', '0.7'], 'normal, then slow while it spoke: ' + spoken);
+    const n = spoken.length;
     await page.locator('.btn[data-a=play][data-m=normal]').click();
-    await page.waitForFunction(() => window.__spoken.length >= 3);
-    assert.strictEqual((await page.evaluate(() => window.__spoken))[2].split(' ').pop(), '1', '"Normal" is said at the normal speed');
+    await page.waitForFunction(k => window.__spoken.length > k, n);
+    assert.strictEqual((await page.evaluate(() => window.__spoken)).pop().split(' ').pop(), '1', '"Normal" is said at the normal speed');
     await page.context().close();
 
     // 3. Safari's joke voices come first in its list: the model is never one of them.
     page = await firstPhrase(T.browser, 'novelty');
+    await page.evaluate(() => { window.__spoken.length = 0; });
     await page.locator('.btn[data-a=play][data-m=normal]').click();
-    await page.waitForFunction(() => window.__spoken.length >= 1);
-    assert.strictEqual((await page.evaluate(() => window.__spoken))[0], 'Samantha 1');
+    await page.waitForFunction(() => window.__spoken.some(x => / 1$/.test(x)));
+    assert.deepStrictEqual((await page.evaluate(() => window.__spoken)).filter(x => / 1$/.test(x)), ['Samantha 1']);
     await page.context().close();
 
     // 4. When the phone cannot play: one line, and the class goes on.
@@ -124,14 +128,13 @@ module.exports = {
     }
 
     // 5. Inside WhatsApp on an iPhone: the browser has the recogniser's name and cannot listen. No microphone is
-    //    offered, the hint is given once with the link to copy, and the forward button is the main button.
+    //    offered and nothing sends the learner to another browser (a guest's progress would stay behind): the
+    //    forward button is the main button, and saying it aloud needs nothing else.
     page = await firstPhrase(T.browser, 'long', { userAgent: WHATSAPP, sr: true });
-    assert.ok(!(await page.locator('[data-a=micOn], [data-a=mic]').count()), 'no microphone inside an in-app browser');
-    has(await page.locator('#inApp').innerText(), 'abre esta página en Safari');
+    assert.ok(!(await page.locator('[data-a=micOn], [data-a=mic], [data-a=copyLink], #inApp').count()), 'no microphone and no way out inside an in-app browser');
+    for (const t of ['Safari', 'micrófono', 'enlace']) assert.ok(!(await page.locator('#view').innerText()).includes(t), 'nothing about ' + t);
     await forwardInView(page, '#said', 'in-app phrase');
-    await page.locator('[data-a=copyLink]').click();
-    has(await page.locator('#inApp').innerText(), 'Enlace copiado');
-    await clean(page, 'in-app hint');
+    await clean(page, 'in-app phrase');
     await page.locator('#said').click();
     await page.locator('#screen').waitFor();
     for (let k = 0; k < 30 && !(await page.locator('#said').count()); k++) {
@@ -140,7 +143,7 @@ module.exports = {
       await page.locator('#next:not([disabled])').click();
     }
     await page.locator('#said').waitFor();
-    assert.ok(!(await page.locator('#inApp').count()), 'the hint is given once');
+    assert.ok(!(await page.locator('[data-a=micOn], [data-a=mic], #inApp').count()), 'not later either');
     await page.context().close();
   }
 };

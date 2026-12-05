@@ -497,8 +497,10 @@
   const UNIT_MOMENTS = { 3: 'real_exchange', 4: 'got_question', 5: 'said_it', 6: 'caught_word', 7: 'whole_sentence', 8: 'read_it', 9: 'real_exchange',
     10: 'whole_sentence', 11: 'by_accident', 12: 'by_accident' };
   const unitOf = n => (n <= 6 ? 1 : n <= SESSIONS ? 2 : 3 + Math.floor((n - UNIT_FROM) / 4));
-  // Pronunciation by level (plan, decision 11): no sound notice before week 5, whatever the lesson file carries.
-  const soundShown = (lesson, n) => !!(lesson && lesson.sound) && unitOf(n) >= 5;
+  // Pronunciation by level (plan, decision 11): nothing on how a word is said before week 5, whatever the lesson file
+  // carries: no sound notice, and on the page no note on a letter of the blue line and no Spanish voice reading it.
+  const pronAids = n => unitOf(n) >= 5;
+  const soundShown = (lesson, n) => !!(lesson && lesson.sound) && pronAids(n);
   const strandOf = n => (n < UNIT_FROM ? '' : (n - UNIT_FROM) % 2 === 0 ? 'topic' : 'life');
   const builtId = (b, u) => b + '-u' + u;
   const BUILT_NAMES = { repaso: 'Tu repaso', minuto: 'Tu minuto', vuelta: 'De vuelta' };   // vuelta: js/review.js, not a step
@@ -843,7 +845,7 @@
     aboutFacts, notAName, SKIPPED, isSkipped, effective, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
     phraseKeywords, sayForSpanishVoice, buildHandoff, handoffStage, handoffScene, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
-    UNIT_FROM, LAST_UNIT, UNIT_NAMES, UNIT_GOALS, UNIT_MOMENTS, unitOf, soundShown, strandOf, builtId, builtOf, BUILT_NAMES, unitSteps, whereOf, classWhere, unitWritten,
+    UNIT_FROM, LAST_UNIT, UNIT_NAMES, UNIT_GOALS, UNIT_MOMENTS, unitOf, pronAids, soundShown, strandOf, builtId, builtOf, BUILT_NAMES, unitSteps, whereOf, classWhere, unitWritten,
     repasoKeys, unitClasses, minutoRefs, unitQuestions,
     lessonParts, doneSessions, hasLesson, topicById, ownTopics, myTopics, petGone, likedAnimals, planNext, genFirst, mergeGenerated, genUnitsWanted, otraVuelta, weekDays, newestMilestone,
     weekLine, addLog, phraseKey, learn, recallResult, duePhrases, recalled7, bytes, fitProfile,

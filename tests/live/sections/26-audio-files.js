@@ -94,15 +94,6 @@ module.exports = {
       assert.strictEqual(await page.locator('#view .card.phrase .en').evaluate(e => e.textContent), PHRASE);
       assert.strictEqual(await page.locator('#view .kw[aria-hidden], #view .kw[role], #view [aria-live] .kw').count(), 0);
       await clean(page, 'phrase with its words marked');
-      // the long button: the slow file, then the normal one, and the words light up both times
-      await page.evaluate(() => { window.__played.length = 0; });
-      await watch(page);
-      await page.locator('.btn[data-a=play][data-m=both]').click();
-      await page.waitForFunction(() => window.__played.some(s => s.includes('-n.')), null, { timeout: 15000 });
-      words = await lit(page, async () => !(await page.locator('.playing').count()));
-      assert.deepStrictEqual(await played(page), ['-s.wav', '-n.wav']);
-      has(words.map(w => w[0]).join(' '), 'cats.', 'lit at the normal speed too');
-      assert.deepStrictEqual(await page.evaluate(() => window.__spoken), []);
       // a file that is not sound: the phone's voice says it, with no warning
       await page.locator(`[data-a=play][data-t="${BROKEN}"]`).click();
       await page.waitForFunction(() => window.__spoken.length === 1, null, { timeout: 15000 });
@@ -110,6 +101,23 @@ module.exports = {
       // a word without a file (the learner's choice alone): the voice
       await page.locator('[data-a=play][data-t="cats"]').click();
       await page.waitForFunction(() => window.__spoken.length === 2);
+      // the next phrase opens from a tap and plays by itself: the slow file, then the normal one, and the words
+      // light up both times
+      await page.evaluate(() => { window.YEApp.say([]); window.__played.length = 0; window.__spoken.length = 0; });
+      await page.locator('#said').click();
+      for (let k = 0; k < 10 && (await page.locator('#screen').getAttribute('data-t')) !== 'phrase'; k++) {
+        if (await page.locator('#slotIn').count()) await page.fill('#slotIn', 'Luna');
+        else if (await page.locator('#screen [data-a=slotPick]').count() && !(await page.locator('.opt.sel').count())) await page.locator('#screen [data-a=slotPick]').first().click();
+        await page.locator('#screen .fwd .btn-primary:not([disabled]), [data-a=learnerG], [data-a=gender]').first().click();
+        await page.waitForTimeout(150);
+      }
+      has(await page.locator('#screen .phrase .en').innerText(), UNTIMED);
+      await watch(page);
+      await page.waitForFunction(() => window.__played.some(s => s.includes('-n.')), null, { timeout: 15000 });
+      words = await lit(page, async () => !(await page.locator('.playing').count()));
+      assert.deepStrictEqual(await played(page), ['-s.wav', '-n.wav']);
+      has(words.map(w => w[0]).join(' '), 'cat.', 'lit at the normal speed too');
+      assert.deepStrictEqual(await page.evaluate(() => window.__spoken), []);
       await page.context().close();
 
       // With "reduce motion": the word is underlined, not painted, and nothing moves.
@@ -142,6 +150,7 @@ module.exports = {
     // when it has them and by an estimate when it has not.
     for (const kind of ['boundary', 'long']) {
       page = await firstPhrase(T.browser, kind);
+      await page.evaluate(() => { window.YEApp.say([]); window.__spoken.length = 0; });   // what played by itself on arriving stops
       await watch(page);
       await page.locator('.btn[data-a=play][data-m=normal]').click();
       const words = await lit(page, async () => (await page.evaluate(() => window.__spoken.length)) >= 1 && !(await page.locator('.playing').count()));

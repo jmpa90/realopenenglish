@@ -36,7 +36,7 @@ module.exports = {
         t = await clean(p, 'tip, after the tap');
         has(t, 'Aquí va «an».'); has(t, "I'm an ML engineer."); has(t, 'Fíjate en: an.', 'the mark is named for a screen reader');
         assert.deepStrictEqual(await marks(p, '#nEn'), ['an']);
-        assert.strictEqual(await p.locator('#screen [role=status]').count(), 1);
+        await p.waitForFunction(() => /Mira cómo va/.test(document.getElementById('lessonLive').textContent));   // said to a screen reader too
         await short(p, 'a or an'); await snap(p, 'notice-missing-after');
         await p.locator('#screen details.nwhy summary').click();
         has(await p.locator('#screen details.nwhy').innerText(), 'sonido de vocal');

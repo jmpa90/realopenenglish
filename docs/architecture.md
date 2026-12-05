@@ -11,8 +11,8 @@ size of the profile, `window.YER`, `tests/review.test.js`), `js/own.js` (where a
 functions to `window.YE`, and Node `require`s it in place of `js/logic.js`), `js/audiokey.js` (the name of a phrase's
 audio file, shared with `tools/audio/`), `js/pwa-logic.js` (the installable app without the DOM, `window.YEPWA`,
 `tests/pwa.test.js`), `js/metrics.js` (the anonymous usage beacon, `window.YEM`,
-`tests/metrics.test.js`, `docs/metrics.md`), the 24 files of `js/app/` (the screens), and `js/player.js` (the lesson
-player). `intro/` is fetched by the landing only. CI uploads `js/` recursively with `no-cache`, as before. `sw.js` (the service worker) and `manifest.webmanifest` sit at the root,
+`tests/metrics.test.js`, `docs/metrics.md`), the 24 files of `js/app/` (the screens), `js/player.js` (the lesson
+player) and `js/player-end.js` (the last screens of a class and the recordings; it boots the page). `intro/` is fetched by the landing only. CI uploads `js/` recursively with `no-cache`, as before. `sw.js` (the service worker) and `manifest.webmanifest` sit at the root,
 the icons in `assets/icons/` (`docs/pwa.md`).
 
 The files of `js/app/` are **classic scripts that share one scope**: a top-level `const`, `let` or `function`
@@ -135,7 +135,7 @@ against that tile's colour, which axe cannot see.
 | Agent | Owns (edits freely) | Never edits |
 |---|---|---|
 | Content (one per topic and unit) | its `content/lessons/<topic>-<session>.json`; its `content/lexicon/u<NN>-<topic>.json` | everything else; asks the coordinator for catalogue or lexicon changes |
-| Engine (page) | `js/app/<its screen>.js`, `js/player.js`, `js/logic.js`, `tests/logic.test.js`, its `tests/live/sections/NN-*.js`; `UNIT_GOALS`/`UNIT_MOMENTS` lines of a unit | `content/`, `tools/` |
+| Engine (page) | `js/app/<its screen>.js`, `js/player.js`, `js/player-end.js`, `js/logic.js`, `tests/logic.test.js`, its `tests/live/sections/NN-*.js`; `UNIT_GOALS`/`UNIT_MOMENTS` lines of a unit | `content/`, `tools/` |
 | Validator | `tools/content_check/` (one `units/unitNN.py` per unit before its lessons; a new rule family as a new `lesson/` file), `tools/test_validate_content.py` | `content/`, `js/` |
 | Coordinator only | `index.html` script list, `content/catalogue.json`, `interests.json`, `handoff.json`, `say-lexicon.json`, `.github/workflows/ci.yml`, `tests/live/helpers.js`, `js/app/state.js`, `docs/` plans and spec | |
 
@@ -146,4 +146,6 @@ report and the coordinator merges the one-line changes.
 
 `js/logic.js` is one UMD module that Node `require`s in the tests; cutting it means a loader for both the page
 and Node. `js/player.js` is one closure whose names (`L`, `C`, `ui`, `start`...) would collide with `js/app/` in
-a shared scope. Both stay whole until a change needs it.
+a shared scope; it was cut once (5 Dec 2026, `docs/ux-lesson-player.md`): the last screens of a class went to
+`js/player-end.js`, a second closure that shares nothing with it but `window.YEApp`. Both stay as they are until a
+change needs more.
