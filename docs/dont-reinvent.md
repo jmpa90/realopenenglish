@@ -76,10 +76,28 @@ Why not now, critically:
   30 kB profile is already the named risk.
 - The v6 API is two weeks old.
 
-What to take from it today, free: keep **the date of the last review and the hit and miss counts** per phrase in E2's
-compact format. With those, a later move to ts-fsrs (vendored as one file in `js/vendor/`, loaded with
-`<script type="module">`) can replay history, and the owner can see whether doubling forgets too much before
-deciding.
+**Re-evaluated on 5 Dec 2026, when the scheduler for weeks 4 to 12 was built: still no, for the whole twelve
+weeks.** Checked on npm that day: ts-fsrs 6.0.1, MIT, 848 kB unpacked, and it now depends on a second package
+(`@open-spaced-repetition/srs-kit` 1.0.1). Vendoring it without a build step means two ESM packages behind
+`<script type="module">`, while every other script of the page is a classic one. Against that, for a learner who
+takes six classes a week and is never graded:
+
+1. FSRS picks *when* each card is due so as to hold a retention target, and it learns from four grades. We have
+   two taps, and the rule that matters to a beginner of 68 is the opposite one, a *ceiling*: six phrases a day
+   whatever is due, so that a week away adds nothing. Under a ceiling the order of the queue matters more than each
+   interval, and the order is ours either way.
+2. The course already re-meets phrases on its own calendar: "Recuerda" in every class, Tu repaso every third class,
+   Tu minuto every sixth. Finer intervals would mostly be overruled by it.
+3. Its state per phrase (stability, difficulty, due, last review, counters) takes 260 phrases from about 14 kB to
+   about 21 kB of a 30 kB profile that must also hold 72 classes and the tutor's notes.
+
+So the scheduler stays the doubling rule, and the policy is in `js/review.js` (`tests/review.test.js`): six a day,
+phrases that sleep from a 32-day gap until week 12, due phrases from any topic in "Recuerda", "missed twice" heard
+with its Spanish in sight in Tu minuto, and "De vuelta" after two weeks away. Weeks 1 to 3 are as they were.
+Kept per phrase: the day learned, the gap, the day due (with the doubling rule the day of the last answer is the
+day due minus the gap) and the misses in a row, only while there are any. Not kept: hit and miss totals, which a
+later move to FSRS would want to replay; the "todavía no" taps per day would be the cheaper signal to add first.
+Reopen only with data: if learners keep tapping "todavía no" on phrases with long gaps.
 
 ### 2.2 Text to speech: files instead of the phone's voice
 

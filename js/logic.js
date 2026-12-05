@@ -44,10 +44,11 @@
   /* ---------- Slots (spec 4.2) ---------- */
   const RESERVED = {
     pron: { he: { en: "he's", es: 'él', say: 'jiis' }, she: { en: "she's", es: 'ella', say: 'shiis' } },
-    poss: { he: { en: 'his', es: 'su', say: 'jis' }, she: { en: 'her', es: 'su', say: 'jer' } }
+    poss: { he: { en: 'his', es: 'su', say: 'jis' }, she: { en: 'her', es: 'su', say: 'jer' } },
+    he: { he: { en: 'he', es: 'él', say: 'ji' }, she: { en: 'she', es: 'ella', say: 'shi' } }   // from week 5: He / She as a subject
   };
-  const RESERVED_WORDS = { "he's": 'he', "she's": 'she', his: 'he', her: 'she' };
-  const usesPerson = lesson => /\{(pron|poss)\}/.test(JSON.stringify([lesson.phrases || [], lesson.dialogue || []]));
+  const RESERVED_WORDS = { "he's": 'he', "she's": 'she', his: 'he', her: 'she', he: 'he', she: 'she' };
+  const usesPerson = lesson => /\{(pron|poss|he)\}/.test(JSON.stringify([lesson.phrases || [], lesson.dialogue || []]));
   // The answer to "¿Él o ella?" is kept with the slot that names the person, so later lessons reuse it.
   const genderKey = lesson => { const s = (lesson.slots || []).find(x => x.type === 'name'); return s ? 'pron:' + s.id : 'pron'; };
   const cleanValue = (v, max) => String(v).replace(/[{}\r\n]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max || 24);
@@ -226,7 +227,7 @@
      {poss}) is said in its neutral words, item.skip (tester round 2). Nothing is ever said in the learner's place. */
   const SKIPPED = '-';
   const isSkipped = (item, V) => !!(item && item.skip && V && V.skip && slotsIn(item.en + ' ' + item.es).some(k => V.skip[k]
-    || ((k === 'pron' || k === 'poss') && Object.keys(V.skip).length)));
+    || ((k === 'pron' || k === 'poss' || k === 'he') && Object.keys(V.skip).length)));
   const effective = (item, V) => (isSkipped(item, V) ? Object.assign({}, item, { en: item.skip.en, es: item.skip.es, say: item.skip.say }) : item);
   function fillItem(item, V, lesson) {
     item = effective(item, V);
@@ -262,19 +263,20 @@
   }
   /* The lesson's new words that belong to a phrase: each word is listed once, under the first phrase that has it. */
   function wordsByPhrase(lesson, g) {
-    const out = {}, taken = new Set();
+    const out = {}, taken = new Set(), hasHe = lesson.phrases.some(p => slotsIn(p.en).includes('he'));
     for (const p of lesson.phrases) {
       const flat = ' ' + p.en.toLowerCase().replace(/\{[a-z]+\}/g, ' ').replace(/[.,?]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
       const used = slotsIn(p.en);
       out[p.id] = [];
       lesson.words.forEach((w, i) => {
         if (taken.has(i)) return;
-        const low = w.en.toLowerCase(), person = RESERVED_WORDS[low];
+        const low = w.en.toLowerCase(), slot = low === 'he' || low === 'she' ? 'he' : low === "he's" || low === "she's" ? 'pron' : 'poss';
+        const person = (slot !== 'he' || hasHe) && RESERVED_WORDS[low];   // "he", "she": plain words without {he}
         if (person) {
-          const slot = low === "he's" || low === "she's" ? 'pron' : 'poss';
           if (!used.includes(slot)) return;
           taken.add(i);
-          if (!g || person === g) out[p.id].push(w);
+          if (!g || person === g) out[p.id].push(w);   // a lesson teaches "He" once: for "ella" it is shown as "She"
+          else if (slot === 'he') out[p.id].push(Object.assign({}, w, { en: g === 'she' ? 'She' : 'He', es: RESERVED.he[g].es, say: RESERVED.he[g].say }));
         } else if (flat.includes(' ' + low + ' ')) { taken.add(i); out[p.id].push(w); }
       });
     }
@@ -469,14 +471,20 @@
   const UNIT_NAMES = ['Yo en un minuto', 'Mi semana', 'Conversemos de verdad', 'Números y horas', 'Mi gente hace cosas', 'Mi día',
     'Ahora mismo', 'Pedir y conseguir', 'Lo que pasó', 'Cómo me siento y qué pienso', 'Planes', 'Mi historia'];
   // What a learner can say at the end of each unit from 3 on, said when the unit starts (plan, sections 1 and 3.5).
-  const UNIT_GOALS = { 3: 'preguntar de vuelta y pedir que te hablen más lento' };
-  const UNIT_MOMENTS = { 3: 'real_exchange' };
+  const UNIT_GOALS = { 3: 'preguntar de vuelta y pedir que te hablen más lento', 4: 'decir y entender números, edades, horas, días y precios',
+    5: 'contar qué hace la gente de tu vida', 6: 'contar cómo es un día tuyo y tu semana', 7: 'decir qué estás haciendo ahora, como en una llamada',
+    8: 'pedir algo en una tienda o un café, y preguntar dónde queda y cuánto cuesta', 9: 'contar algo que pasó, en orden',
+    10: 'decir cómo te sientes, qué te duele y qué piensas', 11: 'hacer planes, invitar, ofrecer y comparar', 12: 'contar tu historia durante dos minutos' };
+  const UNIT_MOMENTS = { 3: 'real_exchange', 4: 'got_question', 5: 'said_it', 6: 'caught_word', 7: 'whole_sentence', 8: 'read_it', 9: 'real_exchange',
+    10: 'whole_sentence', 11: 'by_accident', 12: 'by_accident' };
   const unitOf = n => (n <= 6 ? 1 : n <= SESSIONS ? 2 : 3 + Math.floor((n - UNIT_FROM) / 4));
   // Pronunciation by level (plan, decision 11): no sound notice before week 5, whatever the lesson file carries.
   const soundShown = (lesson, n) => !!(lesson && lesson.sound) && unitOf(n) >= 5;
   const strandOf = n => (n < UNIT_FROM ? '' : (n - UNIT_FROM) % 2 === 0 ? 'topic' : 'life');
   const builtId = (b, u) => b + '-u' + u;
-  const builtOf = id => { const m = /^(repaso|minuto)-u(\d+)$/.exec(String(id)); return m ? { b: m[1], u: +m[2] } : null; };
+  // 'vuelta': the review that welcomes a learner back after two weeks away (js/review.js), not a step of the week
+  const BUILT_NAMES = { repaso: 'Tu repaso', minuto: 'Tu minuto', vuelta: 'De vuelta' };
+  const builtOf = id => { const m = /^(repaso|minuto|vuelta)-u(\d+)$/.exec(String(id)); return m ? { b: m[1], u: +m[2] } : null; };
   // The classes of a unit in order: {n} for a lesson, {b, id} for a built class; k is its place in the week (1 to 6).
   function unitSteps(u) {
     if (u <= 2) return Array.from({ length: 6 }, (_, i) => ({ n: (u - 1) * 6 + i + 1, u, k: i + 1 }));
@@ -487,14 +495,14 @@
   // Where a class sits in the weeks: {u, k, n} for a lesson id or a session number, {u, k, b} for a built class.
   function whereOf(id) {
     const b = builtOf(id);
-    if (b) return { u: b.u, k: b.b === 'repaso' ? 3 : 6, b: b.b };
+    if (b) return { u: b.u, k: b.b === 'repaso' ? 3 : b.b === 'minuto' ? 6 : 0, b: b.b };
     const n = typeof id === 'number' ? id : lessonParts(id).n, u = unitOf(n), st = unitSteps(u).find(x => x.n === n);
     return { u, k: st ? st.k : 0, n };
   }
   // How the page and the tutor name a class: "clase 5" in units 1 and 2, "semana 3, clase 4", "semana 3, Tu repaso".
   function classWhere(id) {
     const w = whereOf(id);
-    return w.b ? `semana ${w.u}, ${w.b === 'repaso' ? 'Tu repaso' : 'Tu minuto'}` : w.n <= SESSIONS ? `clase ${w.n}` : `semana ${w.u}, clase ${w.k}`;
+    return w.b ? `semana ${w.u}, ${BUILT_NAMES[w.b]}` : w.n <= SESSIONS ? `clase ${w.n}` : `semana ${w.u}, clase ${w.k}`;
   }
   // A unit is on the path when any topic has one of its lessons; units 1 and 2 always are.
   const unitWritten = (index, u) => u <= 2 || unitSteps(u).some(x => x.n && Object.values((index && index.lessons) || {}).some(ls => ls.includes(x.n)));
@@ -506,7 +514,7 @@
   function newProfile() {
     return { v: 2, name: '', door: '', about: '', unmatched: false, topics: [], interests: [], wanted: [], own: [], ownV: 0, asked: [],
       set: doorDefaults(''), vals: {}, classes: [], ph: {}, hid: [], cp: {}, log: [], days: 0, ms: {},
-      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {}, rc: '', gen: {}, lost: 0, petPick: 0 };
+      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {}, rc: '', gen: {}, lost: 0, petPick: 0, rd: [] };
   }
   /* Reads whatever was stored. Returns {profile, from}: from is 'v2', or 'v1' when a version-1 profile was
      converted (name and "about" kept, lesson progress reset, set-up to be finished), or null for nothing usable. */
@@ -546,12 +554,10 @@
   };
   const myTopics = user => user.topics.filter(id => id !== 'pets' || !petGone(user));
   const ownTopics = user => myTopics(user).concat(user.interests.length && !user.topics.includes('my-interest') ? ['my-interest'] : []);
-
   /* A topic written for this learner's interest (docs/lesson-generator.md) takes the place of the generic one
      for the sessions it has; my-interest comes back after them. A topic written for words that went to a broad topic
      (gen.near) replaces nothing. */
   const genFirst = (user, ids) => (user.gen && user.gen.use && ids.includes(user.gen.use) && (!user.gen.near || user.gen.near === 'my-interest') ? ids.filter(id => id !== 'my-interest') : ids);
-
   /* The generated catalogue (content/generated/catalogue.json) joined to the shipped one: each topic once, never
      over a hand-made one, its lessons in the index. Returns the ids added. Anything malformed is skipped. */
   function mergeGenerated(cat, index, gen) {
@@ -785,7 +791,7 @@
     aboutFacts, notAName, SKIPPED, isSkipped, effective, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
     phraseKeywords, sayForSpanishVoice, buildHandoff, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
-    UNIT_FROM, LAST_UNIT, UNIT_NAMES, UNIT_GOALS, UNIT_MOMENTS, unitOf, soundShown, strandOf, builtId, builtOf, unitSteps, whereOf, classWhere, unitWritten,
+    UNIT_FROM, LAST_UNIT, UNIT_NAMES, UNIT_GOALS, UNIT_MOMENTS, unitOf, soundShown, strandOf, builtId, builtOf, BUILT_NAMES, unitSteps, whereOf, classWhere, unitWritten,
     repasoKeys, unitClasses, minutoRefs, unitQuestions,
     lessonParts, doneSessions, hasLesson, topicById, ownTopics, myTopics, petGone, likedAnimals, planNext, genFirst, mergeGenerated, otraVuelta, weekDays, newestMilestone,
     weekLine, addLog, phraseKey, learn, recallResult, duePhrases, recalled7, bytes, fitProfile,
