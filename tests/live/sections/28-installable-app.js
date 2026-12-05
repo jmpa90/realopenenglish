@@ -1,7 +1,7 @@
 /* Live check, section 28 (run by tests/live_check.js): the installable app (docs/pwa.md).
-   Every engine: the install card comes after the first finished class and never before, with the steps of this
-   phone (Share → «Agregar a inicio» on an iPhone, Chrome's own prompt or its menu on Android), only the way to
-   Safari or Chrome inside WhatsApp's browser, and once dismissed it stays away; the daily reminder in «Sobre mí» is
+   Every engine: the install card comes on the second day with a class and never before, with the steps of this
+   phone (Share → «Agregar a inicio» on an iPhone, Chrome's own prompt or its menu on Android), never inside
+   WhatsApp's browser (nor «Continuar con Google», which Google refuses there), and once dismissed it stays away; the daily reminder in «Sobre mí» is
    hidden until our API answers that it is set up, then opt-in at a chosen time and easy to turn off (the browser's
    push service is a stand-in here); the screen of what still works offline.
    Chromium only (Playwright drives service workers there): what Lighthouse would check for installability (Chrome's
@@ -15,8 +15,9 @@ const path = require('path');
 const { assert, BASE, clean, DEVICE, ENGINE, errors, has, hasNot, open, seed, SET, targets } = require('../helpers');
 
 const SHOTS = process.env.PWA_SHOTS || '';
-const profile = (classes, extra) => Object.assign({ v: 2, name: 'Rosa', door: 'me-defiendo', topics: ['formula1'], interests: [], set: Object.assign({}, SET), vals: {},
-  classes: classes.map(lesson => ({ lesson, date: '2026-12-04', t: 'Una clase', n: 5, values: {} })), avatar: { b: '', w: {} } }, extra || {});
+const profile = (classes, extra, dates) => Object.assign({ v: 2, name: 'Rosa', door: 'me-defiendo', topics: ['formula1'], interests: [], set: Object.assign({}, SET), vals: {},
+  classes: classes.map((lesson, i) => ({ lesson, date: (dates || [])[i] || '2026-12-04', t: 'Una clase', n: 5, values: {} })), avatar: { b: '', w: {} } }, extra || {});
+const TWO_DAYS = ['2026-12-03', '2026-12-04'];   // she came back: the card's moment
 const card = page => page.locator('#installCard');
 const shot = async (page, name) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await card(page).scrollIntoViewIfNeeded(); await page.screenshot({ path: path.join(SHOTS, name) }); } };
 const IOS = ['iphone', 'ipad'].includes(DEVICE);
@@ -36,11 +37,14 @@ const fakePush = () => {
 
 async function installCardChecks(T) {
   let page = T.page;
-  // Before the first class: nothing about installing.
+  // Before the first class, and on the day of the first class (two classes that day): nothing about installing.
   await seed(page, profile([]));
-  assert.strictEqual(await card(page).count(), 0, 'the install card waits for the first finished class');
-  // After it: once, with the steps of this phone.
-  await seed(page, profile(['formula1-1']));
+  assert.strictEqual(await card(page).count(), 0, 'the install card waits for a class');
+  await seed(page, profile(['formula1-1', 'formula1-2']));
+  await page.waitForTimeout(300);
+  assert.strictEqual(await card(page).count(), 0, 'the first day asks enough of a beginner');
+  // On the second day with a class: once, with the steps of this phone.
+  await seed(page, profile(['formula1-1', 'formula1-2'], null, TWO_DAYS));
   await page.waitForTimeout(300);
   const want = IOS ? 'ios' : DEVICE === 'pixel' ? 'android' : 'none';
   if (want === 'none' && !(await card(page).count())) return page;   // a computer without Chrome's prompt: no card
@@ -80,18 +84,23 @@ async function installCardChecks(T) {
 }
 
 async function inAppChecks(T) {
-  // Inside WhatsApp's browser: no install steps, only the way to Safari or Chrome (the class's own hint).
+  /* Inside WhatsApp's browser nothing installs, and «abre esta página en Safari» was a dead end for a learner who
+     does not know what that means (the two learners, 5 Dec 2026): no install card, no reminder line that leads
+     nowhere, and no «Continuar con Google» (Google refuses to sign in inside an app's browser). */
   const ua = (IOS ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/2.24'
     : 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36 WhatsApp/2.24');
   const page = await open(T.browser, { userAgent: ua });
-  await seed(page, profile(['formula1-1']));
-  await card(page).waitFor();
-  const t = await card(page).innerText();
-  has(t, `abre esta página en ${IOS ? 'Safari' : 'Chrome'}`);
-  hasNot(t, 'Agregar a inicio'); hasNot(t, 'Instalar Ya Entendí');
-  await page.getByRole('button', { name: 'Copiar el enlace' }).click();
-  await page.getByRole('button', { name: 'Enlace copiado ✓' }).waitFor();
-  await clean(page, 'install card, WhatsApp');
+  await page.route('**/auth/providers', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"providers": ["google"]}' }));
+  await page.goto(BASE + '/');
+  await page.locator('[data-a=guest]').first().waitFor(); await page.waitForTimeout(300);
+  assert.strictEqual(await page.locator('[data-a=login]').count(), 0, 'no «Continuar con Google» where Google refuses to sign in');
+  await seed(page, profile(['formula1-1', 'formula1-2'], null, TWO_DAYS));
+  await page.waitForTimeout(300);
+  assert.strictEqual(await card(page).count(), 0, 'no install card inside WhatsApp');
+  await page.locator('[data-a=tab][data-v=yo]').click(); await page.locator('#reminder').waitFor();
+  assert.strictEqual(await page.locator('[data-a=toGoogle]').count(), 0, 'nor in «Sobre mí»');
+  hasNot(await page.locator('#guestNote').innerText(), 'Con una cuenta', 'no promise of an account that cannot be made here');
+  await clean(page, 'Sobre mí, WhatsApp');
   await page.context().close();
 }
 
@@ -262,7 +271,7 @@ async function serviceWorkerChecks(T) {
 
 module.exports = {
   k: 28,
-  title: 'the installable app: the install card after the first class, the daily reminder, offline, and (Chromium) the service worker',
+  title: 'the installable app: the install card on the second day (never in WhatsApp), the daily reminder, offline, and (Chromium) the service worker',
   async run(T) {
     await installCardChecks(T);
     await inAppChecks(T);

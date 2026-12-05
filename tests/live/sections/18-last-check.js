@@ -64,7 +64,7 @@ module.exports = {
     const row = ['beekeeping', 'astronomy', 'chess', 'birdwatching'].map(id => allRows.find(x => x.id === id)).find(x => x && !taken.has(x.id) && /^(la|el) /.test(x.thing.es));
     assert.ok(row, 'an interest that still goes to the generic topic');
     await page.context().close(); page = T.page = await open(browser);
-    await firstRun(page, { name: 'Sara', about: row.name_es, expectTopics: 'Todavía no tengo clases hechas a mano sobre ' + row.name_es });
+    await firstRun(page, { name: 'Sara', about: row.name_es, expectTopics: row.name_es + ', con tres clases generales' });
     let bees = '';
     for (const k of [1, 2, 3]) { r = await startClass(page, 'my-interest-' + k); bees += r.es + ' | ' + r.talk + ' | ' + r.slots + ' | ' + r.intro + ' | '; }
     const cap = x => x[0].toUpperCase() + x.slice(1);

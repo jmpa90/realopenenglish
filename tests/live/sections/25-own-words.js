@@ -99,6 +99,7 @@ module.exports = {
     t = await page.locator('#genNote').innerText();
     has(t, 'Esta vez no vamos a poder preparar clases propias de «Yoga».'); has(t, 'Mientras tanto, lo vemos en'); has(t, 'Deporte y ejercicio');
     assert.strictEqual(await page.locator('#classCard [data-a=start][data-v="fitness-1"]').count(), 1, 'the broad topic is offered');
+    assert.strictEqual(await page.locator('#genNote [data-a=genOther]').count(), 1, 'another topic is one tap away, right in the note');
     await check('home after a refusal');
     await btn(page, 'Entendido');
     assert.ok(!(await page.locator('#genNote').count()), 'read: the note goes');
@@ -106,7 +107,7 @@ module.exports = {
     await reload(page);
     assert.ok(!(await page.locator('#genNote').count()) && sent.posts.length === 1, 'a refusal is not asked again');
     // A topic that failed while it was written, and a month at its cap: said, and asked again another day.
-    for (const [st, said] of [['failed', 'Algo falló mientras escribíamos tus clases de «Yoga»'], ['capped', 'las de «Yoga» quedaron en espera'], ['failed-review', 'no quedaron lo bastante bien']]) {
+    for (const [st, said] of [['failed', 'Tus clases de «Yoga» todavía no quedaron listas'], ['capped', 'las de «Yoga» quedaron en espera'], ['failed-review', 'no quedaron lo bastante bien']]) {
       await page.evaluate(s => { const q = JSON.parse(localStorage.getItem('roe-guest-v1')); q.gen.state = s; delete q.gen.ok; localStorage.setItem('roe-guest-v1', JSON.stringify(q)); }, st);
       await reload(page);
       has(await page.locator('#genNote').innerText(), said); has(await page.locator('#genNote').innerText(), 'Deporte y ejercicio');
@@ -120,7 +121,8 @@ module.exports = {
     await firstRun(page, { name: 'Marcos', about: 'Me gusta la mecánica', stay: true, expectTopics: '«Mecánica» → lo vemos en' });
     await home(page, true);
     t = await page.locator('#genNote').innerText();
-    has(t, 'Todavía no pudimos enviar tu pedido de clases de «Mecánica»'); has(t, 'Lo intentamos de nuevo otro día'); has(t, 'Autos y motos');
+    has(t, 'Todavía no pudimos pedir tus clases de «Mecánica»'); has(t, 'Lo intentamos de nuevo otro día'); has(t, 'Autos y motos');
+    hasNot(t, 'falló', 'nothing that sounds broken'); assert.strictEqual(await page.locator('#genNote [data-a=genOther]').count(), 0, 'it may still come: no other topic offered');
     hasNot(t, 'Estamos preparando');
     await check('home when the request was lost');
     await reload(page);

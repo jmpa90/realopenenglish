@@ -174,23 +174,25 @@ const SHARE_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focus
 function installCard() {
   if (pwa.justInstalled) return `<div class="card quiet" id="installCard"><h3>Lista</h3><p>Ya Entendí está en tu teléfono. Ábrela desde tu pantalla de inicio.</p></div>`;
   const mode = pwaMode();
-  if (!pwa.ask && !PW.offerInstall({ classes: user.classes.length, dismissed: !!readLocal(PWA_KEY), mode })) return '';
+  const days = new Set(user.classes.map(c => c.date)).size;
+  if (!pwa.ask && !PW.offerInstall({ days, dismissed: !!readLocal(PWA_KEY), mode })) return '';
   if (mode === 'installed' || mode === 'none') return '';
   const app = IOS ? 'Safari' : 'Chrome';
   const later = '<p><button class="link" data-a="installNo">Ahora no</button></p>';
-  const head = '<h3>Instálala en tu teléfono</h3><p class="soft">Así la abres con un toque desde tu pantalla de inicio, como una aplicación, y tus clases guardadas funcionan también sin internet.</p>';
+  // Plain words: what it gives, compared with something the learner already has on the phone.
+  const head = '<h3>Instálala en tu teléfono</h3><p class="soft">Te queda un ícono en la pantalla, como el de WhatsApp: lo tocas y llegas directo a tu clase.</p>';
   if (mode === 'in-app') return `<div class="card" id="installCard">${head}
       <p>Para instalarla, abre esta página en ${app}. Aquí puedes seguir sin ella.</p>
       <p><button class="btn btn-ghost btn-sm" data-a="installLink">${pwa.copied ? 'Enlace copiado ✓' : 'Copiar el enlace'}</button></p>${later}</div>`;
   if (mode === 'ios' || mode === 'iosOther') {
     const where = mode === 'iosOther' ? 'arriba, junto a la dirección' : /iPad/.test(navigator.userAgent) || !/iPhone|iPod/.test(navigator.userAgent) ? 'arriba' : 'abajo, en la barra de Safari';
-    const carry = GUEST && user.classes.length ? `<p class="small soft">En iPhone, la aplicación instalada empieza aparte de ${mode === 'iosOther' ? 'este navegador' : 'Safari'}. Para llevar tu avance, cópialo antes y pégalo al abrirla.</p>
+    const carry = GUEST && user.classes.length ? `<p class="small soft">El ícono empieza aparte de ${mode === 'iosOther' ? 'este navegador' : 'Safari'}: copia tu avance antes, y al abrirlo lo pegas. Así tus clases siguen donde quedaron.</p>
       <p><button class="btn btn-ghost btn-sm" data-a="installCopy">${pwa.packed ? 'Avance copiado ✓' : 'Copiar mi avance'}</button></p>` : '';
     return `<div class="card" id="installCard">${head}${IOS_PIC}
       <ol>${carry ? '<li>Toca «Copiar mi avance» (abajo).</li>' : ''}
         <li>Toca el botón Compartir ${SHARE_ICON} (${where}).</li>
         <li>Elige «Agregar a inicio». Si no lo ves, desliza la lista hacia arriba.</li>
-        <li>Toca «Agregar».${carry ? ' Abre Ya Entendí desde tu pantalla de inicio y toca «Pegar mi avance».' : ''}</li></ol>${carry}${later}</div>`;
+        <li>Toca «Agregar».${carry ? ' Después toca el ícono nuevo, «Ya Entendí», y ahí toca «Pegar mi avance».' : ''}</li></ol>${carry}${later}</div>`;
   }
   if (mode === 'prompt') return `<div class="card" id="installCard">${head}
       <p><button class="btn btn-ghost full" data-a="installGo">Instalar Ya Entendí</button></p>${later}</div>`;
@@ -286,12 +288,13 @@ async function pwaPushResync() {
 function pushBox() {
   const on = pushOn();
   const intro = '<p><b>Un aviso en tu teléfono</b></p>';
+  // Inside WhatsApp's, Instagram's or Facebook's browser no aviso can be set up: nothing is said that leads nowhere.
+  if (IN_APP) return '';
   if (!pushable()) {
-    if (IOS && !standalone()) return `${intro}<p class="small soft">En iPhone, el aviso diario funciona solo con Ya Entendí instalada en tu pantalla de inicio (iOS 16.4 o más nuevo). Instálala y actívalo aquí desde la aplicación.</p>
-      ${pwaMode() !== 'in-app' ? '<p><button class="btn btn-ghost btn-sm" data-a="installHow">Cómo instalarla</button></p>' : ''}`;
+    if (IOS && !standalone()) return `${intro}<p class="small soft">En iPhone, el aviso funciona solo con Ya Entendí instalada, con su ícono en tu pantalla. Instálala y actívalo aquí, desde el ícono.</p>
+      <p><button class="btn btn-ghost btn-sm" data-a="installHow">Cómo instalarla</button></p>`;
     return '';
   }
-  if (IN_APP) return `${intro}<p class="small soft">Para recibir un aviso, abre esta página en ${IOS ? 'Safari' : 'Chrome'}.</p>`;
   if (Notification.permission === 'denied') return `${intro}<p class="small soft">Los avisos de esta página están bloqueados en tu teléfono. Si quieres recibirlos, actívalos en los ajustes del navegador.</p>`;
   const msg = pwa.msg ? `<div class="notice small" role="status">${esc(pwa.msg)}</div>` : '';
   const at = pwa.at || (on && on.at) || '19:00';

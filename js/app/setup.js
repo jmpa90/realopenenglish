@@ -51,29 +51,38 @@ const OB = {
   about: () => `<h2 class="q">Cuéntame qué te gusta, ${esc(ob.name.trim())}</h2><p class="soft">En español, como le contarías a un amigo: qué te gusta, a qué te dedicas, qué ves o escuchas. De aquí salen tus clases.</p>
       ${ob.pre ? `<p class="notice small">Tus clases van a empezar con ${topicLabelPlain(ob.pre)}. Si quieres, cuéntanos algo más y sumamos otros temas; si no, toca «Continuar».</p>` : ''}
       <textarea class="field" id="obAbout" data-i="obAbout" aria-label="Lo que te gusta, en español" maxlength="600" placeholder="Por ejemplo: Me gusta el fútbol, soy del Colo y trabajo en una panadería.">${esc(ob.about)}</textarea>
-      <p class="small soft">Con unas pocas palabras basta: «Continuar» se activa cuando escribes algo.</p>
+      <p class="small soft">Con unas pocas palabras basta. Si te gustan varias cosas, sepáralas con comas.</p>
       ${SR ? `<p><button class="btn btn-ghost btn-sm ${ob.dict ? 'live' : ''}" data-a="obDictate">${icon('mic')}${ob.dict ? 'Escuchando…' : 'Mejor lo cuento hablando'}</button></p>` : ''}
       <p><button class="link" data-a="obPick">Prefiero elegir de una lista</button></p>`,
   topics: () => {
     const rows = ob.interests.map(id => C.interests.rows.find(r => r.id === id)).filter(Boolean);
     const chosen = ob.topics.map(id => `<button class="chip on" data-a="obDrop" data-v="${id}" aria-label="Quitar ${esc(topic(id).name_es)}"><span>${topicLabelPlain(id)}${hasAny(id) ? '' : ' <span class="tag">pronto</span>'} <span aria-hidden="true">✕</span></span></button>`)
-      .concat(rows.map(r => `<button class="chip on" data-a="obDropRow" data-v="${r.id}" aria-label="Quitar ${esc(r.name_es)}"><span><span aria-hidden="true">⭐</span> ${esc(r.name_es)}${hasAny('my-interest') ? '' : ' <span class="tag">pronto</span>'} <span aria-hidden="true">✕</span></span></button>`)).join('');
-    const said = obFinds().map(o => [findLine(o), o.b || /^row:/.test(o.t)]).filter(x => x[0]);
+      .concat(rows.map(r => `<button class="chip on" data-a="obDropRow" data-v="${r.id}" aria-label="Quitar ${esc(r.name_es)}"><span><span aria-hidden="true">⭐</span> ${esc(upFirst(r.name_es))}${hasAny('my-interest') ? '' : ' <span class="tag">pronto</span>'} <span aria-hidden="true">✕</span></span></button>`)).join('');
+    /* One line for each thing the learner wrote (the two learners, 5 Dec 2026): where it goes and, for words that
+       went to a broad topic, to the general classes or nowhere, that a topic of their own may be prepared. */
+    const only = !ob.topics.length;   // the general classes are all there is: after them, the learner's day (spec 7.5)
+    const said = obFinds().map(o => { const l = findLine(o); return !l ? '' : !o.t ? `${l}. <span class="soft">Lo anotamos y, si podemos, te las preparamos.</span>`
+      : /^row:/.test(o.t) ? `${l}. <span class="soft">${only ? 'Después seguimos con tu día a día. ' : ''}Si podemos, además te preparamos clases propias y te avisamos.</span>`
+      : o.b ? `${l}. <span class="soft">Si podemos, además te preparamos clases propias y te avisamos.</span>` : l + '.'; }).filter(Boolean)
+      // a row with no words of the learner's to quote (the animals liked after a pet died): said all the same
+      .concat(rows.filter(r => !obFinds().some(o => o.t === 'row:' + r.id)).map(r => `Lo vemos en <span><span aria-hidden="true">⭐</span> ${esc(r.name_es)}</span>, con tres clases generales. <span class="soft">${only ? 'Después seguimos con tu día a día. ' : ''}Si podemos, además te preparamos clases propias y te avisamos.</span>`));
+    const stray = obFinds().filter(o => !o.t).map(o => `«${esc(o.w)}»`), list = stray.length > 1 ? stray.slice(0, -1).join(', ') + ' y ' + stray[stray.length - 1] : stray[0];
     const pronto = ob.topics.some(id => !hasAny(id)) || (rows.length && !hasAny('my-interest'));
     const first = firstTopic(), several = ob.topics.length + rows.length > 1;
-    return `${ob.unmatched ? '<h2 class="q">Elige tus temas</h2><p>Todavía no tengo clases sobre eso. Lo anotamos: si podemos prepararlas, te avisamos en tu inicio. Mientras tanto, elige lo que más se parezca a ti:</p>'
+    return `${ob.unmatched ? `<h2 class="q">${list ? 'Elige un tema para empezar' : 'Elige tus temas'}</h2><p>Todavía no tengo clases sobre ${list || 'eso'}. Lo anotamos y, si podemos, te las preparamos.</p><p class="soft">Mientras tanto, elige lo que más se parezca a ti:</p>`
       : chosen ? '<h2 class="q">Tus clases van a tratar de:</h2>' : '<h2 class="q">Elige tus temas</h2><p class="soft">Toca los que más se parezcan a ti. Puedes elegir varios.</p>'}
         ${chosen ? `<div class="chips">${chosen}</div><p class="small soft">Toca un tema para quitarlo.</p>` : ''}
-        ${said.length ? `<div id="obFinds">${said.map(x => `<p class="small">${x[0]}.${x[1] ? ' <span class="soft">Si podemos, además te preparamos clases propias y te avisamos en tu inicio.</span>' : ''}</p>`).join('')}</div>` : ''}
-        ${rows.map(r => `<div class="notice small">Todavía no tengo clases hechas a mano sobre ${esc(r.name_es)}. Tengo tres clases generales que hablan de eso, y después seguimos con tu día a día.</div>`).join('')}
+        ${said.length && !ob.unmatched ? `<div id="obFinds">${said.map(x => `<p class="small">${x}</p>`).join('')}</div>` : ''}
         ${pronto ? '<div class="notice small">Los temas marcados «pronto» todavía se están escribiendo. Mientras llegan, tus clases usan otro de tus temas.</div>' : ''}
         ${chosen ? `<div class="card warm" id="firstClass"><p><b>Tu primera clase dura unos seis minutos.</b> Todo se dice en voz alta, a tu ritmo, y nadie te pone nota.</p>
-          ${several && first ? `<p class="small soft">Empezamos con ${first === 'my-interest' ? '<span aria-hidden="true">⭐</span> ' + esc(rows[0].name_es) : topicLabelPlain(first)}. Los otros temas vienen después.</p>` : ''}</div>` : ''}
+          ${several && first ? `<p class="small soft">Empezamos con ${first === 'my-interest' ? '<span aria-hidden="true">⭐</span> ' + esc(upFirst(rows[0].name_es)) : topicLabelPlain(first)}.</p>` : ''}</div>` : ''}
         ${ob.picker ? topicChips(ob.topics, 'obToggle') : '<p><button class="btn btn-ghost btn-sm" data-a="obPicker">Elegir otros temas</button></p>'}`;
   }
 };
+const upFirst = s => String(s).slice(0, 1).toUpperCase() + String(s).slice(1);
 // What the learner wrote and where it went, for the topics still chosen (docs/lesson-generator.md, "Where an interest goes").
-const obFinds = () => (ob.finds || []).filter(o => (/^row:/.test(o.t) ? ob.interests.includes(o.t.slice(4)) : ob.topics.includes(o.t)));
+// Words that matched nothing (o.t '') stay: they are said, kept and asked for (js/own.js, strays).
+const obFinds = () => (ob.finds || []).filter(o => !o.t || (/^row:/.test(o.t) ? ob.interests.includes(o.t.slice(4)) : ob.topics.includes(o.t)));
 const topicLabelPlain = id => `<span>${emo(topic(id).emoji)}${esc(topic(id).name_es)}</span>`;
 views.onb = () => {
   if (!ob) return '';
@@ -83,19 +92,22 @@ views.onb = () => {
       <button class="btn btn-primary grow" id="obNext" data-a="obNext" ${obOk() ? '' : 'disabled'}>${last ? 'Empezar mi primera clase' : 'Continuar'}</button></div>
       <p class="small soft why" id="offWhy" ${obWhy() ? '' : 'hidden'}>${esc(obWhy())}</p>`;
 };
+// Up to eight topics: everything the learner wrote that has a topic stays theirs (the two learners, 5 Dec 2026).
+const OB_TOPICS = 8;
 function obMatch() {
   if (ob.matchedFor === ob.about) return;
-  // A pet the learner speaks of in the past ("tuve una perra… murió") is never a topic (tester round 2).
   // A pet the learner speaks of in the past ("tuve una perra… murió") is never a topic; liking those animals
-  // ("me gustan los gatos") leads to the generic topic about them, as the pets gate's "Tuve uno" does.
-  const gone = L.petGone({ about: ob.about, gates: {} }), all = L.matchTopics(ob.about, C.cat);
+  // ("me gustan los gatos") leads to the generic topic about them, as the pets gate's "Tuve uno" does (tester round 2).
+  // Words a longer keyword of a row or a topic covers count for that one only (js/own.js, placeText).
+  const gone = L.petGone({ about: ob.about, gates: {} }), place = L.placeText(ob.about, C.cat, C.interests), all = place.topics;
   const t = all.filter(id => id !== 'pets' || !gone), liked = gone && all.includes('pets') ? L.likedAnimals(ob.about) : '';
-  const r = (liked ? [liked] : []).concat(L.matchInterests(ob.about, C.interests).filter(row => !t.some(id => topic(id).row === row) && row !== liked));   // a topic written for the row wins
-  ob.topics = t.slice(0, 5); ob.interests = r.slice(0, 1);
-  if (ob.pre) ob.topics = [ob.pre].concat(ob.topics.filter(id => id !== ob.pre)).slice(0, 5);   // the topic page the learner came from
-  // The learner's own words for each match: said on the next screen, kept with the profile.
-  ob.finds = L.finds(ob.about, C.cat).filter(o => ob.topics.includes(o.t) && (o.t !== 'pets' || !gone))
-    .concat(L.findRows(ob.about, C.interests).filter(o => ob.interests.includes(o.t.slice(4)))).slice(0, 8);
+  const r = (liked ? [liked] : []).concat(place.rows.filter(row => !t.some(id => topic(id).row === row) && row !== liked));   // a topic written for the row wins
+  ob.topics = t.slice(0, OB_TOPICS); ob.interests = r.slice(0, 1);
+  if (ob.pre) ob.topics = [ob.pre].concat(ob.topics.filter(id => id !== ob.pre)).slice(0, OB_TOPICS);   // the topic page the learner came from
+  // The learner's own words for each match, and the items that matched nothing: said on the next screen, kept with the profile.
+  ob.finds = L.finds(ob.about, C.cat, place.rowSpans).filter(o => ob.topics.includes(o.t) && (o.t !== 'pets' || !gone))
+    .concat(L.findRows(ob.about, C.interests).filter(o => ob.interests.includes(o.t.slice(4))))
+    .concat(L.strays(ob.about, C.cat, C.interests)).slice(0, 12);
   ob.unmatched = ob.about.trim().length > 0 && !t.length && !r.length;   // spec 7.2: kept for the owner
   ob.picker = !ob.topics.length && !r.length; ob.matchedFor = ob.about;
 }

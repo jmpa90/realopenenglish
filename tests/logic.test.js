@@ -575,6 +575,73 @@ test('where an interest goes: the topic itself, a broad topic plus a request, a 
   old.own = YE.ownFromAbout(old, cat, interests);
   assert.deepStrictEqual(YE.genReport(old), { text: 'Marketing digital', near: 'office' });
 });
+/* The two learners (docs/ux-two-learners.md): what each will type, in their own words, and where the first run puts
+   it (js/app/setup.js, obMatch, mirrored here): the topics, the interest row, the lines the topics screen says
+   ([topic or 'row:<id>' or '' for nothing, their words, 1 when something is asked for]) and what is asked of the
+   lesson generator, in order. */
+function firstRunOf(text) {
+  const place = YE.placeText(text, cat, interests), topics = place.topics.slice(0, 8), rows = place.rows.slice(0, 1);
+  const own = YE.finds(text, cat, place.rowSpans).filter(o => topics.includes(o.t)).concat(YE.findRows(text, interests).filter(o => rows.includes(o.t.slice(4))))
+    .concat(YE.strays(text, cat, interests)).slice(0, 12);
+  const u = YE.newProfile(); u.name = 'Ana'; u.about = text; u.topics = topics; u.interests = rows; u.own = own; u.unmatched = !topics.length && !rows.length;
+  return { topics, rows, lines: own.map(o => [o.t, o.w, o.b]), asked: YE.genWants(u).map(w => w.body), u };
+}
+const TWO = [
+  // A: a little English, digital marketing, classical music, cats, an AWS certification, data, cooking, travel, series
+  ['marketing digital', { topics: ['office'], lines: [['office', 'Marketing digital', 1]], asked: [{ text: 'Marketing digital', near: 'office' }] }],
+  ['marketin digital', { topics: ['office'], lines: [['office', 'Marketin digital', 1]], asked: [{ text: 'Marketin digital', near: 'office' }] }],
+  ['me gusta la música clásica', { topics: ['music'], lines: [['music', 'Música clásica', 0]] }],
+  ['mis gatos', { topics: ['pets'], lines: [['pets', 'Gatos', 0]] }],
+  ['estoy estudiando para la certificación de AWS', { topics: ['programming'], lines: [['programming', 'AWS', 0]] }],
+  ['análisis de datos, SQL y Python', { topics: ['data-science'], lines: [['data-science', 'Análisis de datos', 0]] }],
+  ['me gusta cocinar', { topics: ['cooking'], lines: [['cooking', 'Cocinar', 0]] }],
+  ['trabajo en una oficina', { topics: ['office'], lines: [['office', 'Oficina', 0]] }],
+  ['viajar y ver series', { topics: ['travel', 'movies-series'], lines: [['travel', 'Viajar', 0], ['movies-series', 'Series', 0]] }],
+  // B: zero English, war history, conspiracies, «el ruso que escribe ciencia ficción»
+  ['guerra', { rows: ['history'], lines: [['row:history', 'Guerra', 0]], asked: [{ row: 'history' }] }],
+  ['historia de la guerra', { rows: ['history'], lines: [['row:history', 'Historia de la guerra', 0]], asked: [{ row: 'history' }] }],
+  ['la segunda guerra mundial', { rows: ['history'], lines: [['row:history', 'Segunda guerra mundial', 0]], asked: [{ row: 'history' }] }],
+  ['conspiraciones', { lines: [['', 'Conspiraciones', 1]], asked: [{ text: 'Conspiraciones' }] }],
+  ['soy fan de las teorías conspirativas', { lines: [['', 'Teorías conspirativas', 1]], asked: [{ text: 'Teorías conspirativas' }] }],
+  ['el ruso que escribe ciencia ficción', { topics: ['reading'], lines: [['reading', 'Ciencia ficción', 0]] }],
+  ['Isaac Asimov', { topics: ['reading'], lines: [['reading', 'Asimov', 0]] }],
+  ['la guerra de las galaxias', { topics: ['movies-series'], lines: [['movies-series', 'Guerra de las galaxias', 0]] }]
+];
+test('the two learners: every interest in their own words has a place, and what has none is asked for', () => {
+  for (const [text, x] of TWO) {
+    const r = firstRunOf(text);
+    assert.deepStrictEqual(r.topics, x.topics || [], text + ': topics');
+    assert.deepStrictEqual(r.rows, x.rows || [], text + ': row');
+    assert.deepStrictEqual(r.lines, x.lines, text + ': lines');
+    assert.deepStrictEqual(r.asked, x.asked || [], text + ': asked');
+  }
+  // A's whole sentence: eight topics, none left out without a word, and her words for each; «estudiando» is not her day.
+  let r = firstRunOf('Trabajo en marketing digital, me gusta la música clásica y mis gatos. Estoy estudiando para la certificación de AWS, análisis de datos, SQL y Python. Me gusta cocinar, viajar y ver series');
+  assert.deepStrictEqual(r.topics, ['data-science', 'music', 'office', 'pets', 'programming', 'cooking', 'travel', 'movies-series']);
+  assert.deepStrictEqual(r.lines.map(l => l[1]), ['Análisis de datos', 'Música clásica', 'Marketing digital', 'Gatos', 'AWS', 'Cocinar', 'Viajar', 'Series']);
+  assert.deepStrictEqual(r.asked, [{ text: 'Marketing digital', near: 'office' }]);
+  // B's sentence, with and without commas: reading for the science fiction (not the row of science), the general
+  // classes of history for the war in his words, and the conspiracies said and asked for after it.
+  for (const text of ['Me gusta la historia de la guerra, las conspiraciones y el ruso que escribe ciencia ficción', 'me gusta la guerra las conspiraciones y el ruso que escribe ciencia ficcion']) {
+    r = firstRunOf(text);
+    assert.deepStrictEqual([r.topics, r.rows], [['reading'], ['history']], text);
+    assert.deepStrictEqual(r.lines.filter(l => !l[0]), [['', 'Conspiraciones', 1]], text);
+    assert.deepStrictEqual(r.asked, [{ row: 'history' }, { text: 'Conspiraciones' }], text);
+    assert.strictEqual(YE.genWants(r.u)[0].w, r.lines.find(l => l[0] === 'row:history')[1], 'the request for the row carries his words');
+  }
+  // What is not an interest is never asked for: a greeting, a place, a person, the colours of a film, a sentence.
+  for (const text of ['Hola, soy Raúl, tengo 50 años y vivo en Viña', 'me gustan las películas en blanco y negro', 'mi señora y mis nietos',
+    'esto es para ti y para mí', 'quiero aprender inglés para mi trabajo', 'me llamo Rosa y me gusta leer', 'Me gusta el fútbol, soy del Colo y trabajo en una panadería.']) {
+    assert.deepStrictEqual(YE.strays(text, cat, interests), [], text);
+  }
+  assert.deepStrictEqual(YE.placeText('vivo en Viña del Mar', cat, interests).rows, [], 'a city is not wine');
+  // Words that matched nothing, kept from the first run, are asked for after the row, and the whole text is not sent again.
+  r = firstRunOf('guerra y conspiraciones');
+  assert.deepStrictEqual(r.asked, [{ row: 'history' }, { text: 'Conspiraciones' }]);
+  r = firstRunOf('conspiraciones y ovnis');
+  assert.ok(r.u.unmatched);
+  assert.deepStrictEqual(r.asked, [{ text: 'Conspiraciones' }, { text: 'Ovnis' }], 'each in his words, never the sentence too');
+});
 test('tester round 2: a pet that died is never a topic; names of several words; a skipped name says neutral words', () => {
   // r2b: "Tuve una perra que se llamaba Kira, murió el año pasado." matches pets, but pets is never her topic or class.
   const about = 'Me gusta la cumbia y cocinar. Soy enfermera en Concepción. Tuve una perra que se llamaba Kira, murió el año pasado.';

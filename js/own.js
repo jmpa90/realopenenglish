@@ -37,25 +37,32 @@
     + 'cuando donde mas muy hoy ayer manana todo toda todos todas no si ya solo sobre entre hasta desde hace es son era fue soy estoy esta estan tengo trabajo '
     + 'estudio hago voy veo juego mucho harto bastante tambien ahora siempre nunca cada veces vez dia dias semana semanas fin fines lunes martes miercoles '
     + 'jueves viernes sabado sabados domingo domingos uno dos tres cuatro cinco seis siete ocho nueve diez anos ano tiempo aqui alla alli casi poco').split(' '));
-  /* The learner's own words for a hit: the keyword's words as written and, for a broad match (more), one more word when it names the thing
-     ("marketing digital"), and "de …" once ("abogada de familia"). Never past punctuation. */
+  const ARTICLE = new Set(['el', 'la', 'los', 'las']);
+  /* The learner's own words for a hit: the keyword's words as written and, for a broad match or an interest row
+     (more), one more word when it names the thing ("marketing digital", "historia militar"), and "de …" once, with
+     its article ("abogada de familia", "historia de la guerra"). Never past punctuation. */
   function ownWords(W, hit, more) {
     let end = hit.i + hit.k;
     const free = j => j < W.length && !W[j - 1].brk && !NOT_NAME.has(W[j].f) && !/^\d/.test(W[j].f);
     const de = j => j < W.length && !W[j - 1].brk && (W[j].f === 'de' || W[j].f === 'del');
     if (more && free(end) && !de(end)) end++;
-    if (more && de(end) && free(end + 1) && !de(end + 1)) end += 2;
+    if (more && de(end)) {
+      const a = W[end].f === 'de' && end + 1 < W.length && !W[end].brk && ARTICLE.has(W[end + 1].f) ? 1 : 0;
+      if (free(end + 1 + a) && !de(end + 1 + a)) end += 2 + a;
+    }
     const w = W.slice(hit.i, end).map(x => x.o).join(' ').slice(0, 40).trim();
     return w.slice(0, 1).toUpperCase() + w.slice(1);
   }
   /* What a text matched, in the learner's words: [{t: topic id, w: their words, b: 1 for a broad match}], topics
      in the order of matchTopics. A topic gives one entry for what is the topic itself and one for each broad
      keyword (two at most). A broad keyword inside words another topic has as its own (a topic written since for
-     "marketing digital") is not broad any more. */
-  function finds(text, catalogue) {
+     "marketing digital") is not broad any more. drop: spans of words that belong to a longer keyword elsewhere
+     (placeText: «mundial» inside «la segunda guerra mundial», the row of history), whose hits are left out. */
+  function finds(text, catalogue, drop) {
     const W = textWords(text), per = {}, own = [];
+    const dropped = h => (drop || []).some(x => x.k > h.k && x.i <= h.i && h.i + h.k <= x.i + x.k);
     for (const t of catalogue.topics) {
-      const hits = wordHits(W, t.keywords || []), broad = new Set(t.broad || []);
+      const hits = wordHits(W, t.keywords || []).filter(h => !dropped(h)), broad = new Set(t.broad || []);
       if (!hits.length) continue;
       per[t.id] = hits.map(h => Object.assign(h, { b: broad.has(h.kw) }));
       for (const h of per[t.id]) if (!h.b) own.push(Object.assign({ t: t.id }, h));
@@ -63,6 +70,7 @@
     const out = [];
     for (const id of matchTopics(text, catalogue)) {
       const hits = per[id] || [], first = hits.find(h => !h.b), seen = new Set();
+      if (!hits.length) continue;
       const wide = hits.filter(h => h.b && !own.some(s => s.i < h.i + h.k && h.i < s.i + s.k && (s.t !== id || s.k > h.k)));
       if (first || !wide.length) out.push({ t: id, w: ownWords(W, first || hits[0]), b: 0 });
       let end = 0;   // a keyword inside the words already taken ("guardia de seguridad") is the same interest
@@ -73,14 +81,79 @@
     }
     return out;
   }
-  // The same for the interest rows of the generic topic: [{t: 'row:<id>', w, b: 0}].
+  // The same for the interest rows of the generic topic: [{t: 'row:<id>', w, b: 0}], in their words ("Historia de la guerra").
   function findRows(text, interests) {
     const W = textWords(text);
-    return matchInterests(text, interests).map(id => ({ t: 'row:' + id, w: ownWords(W, wordHits(W, interests.rows.find(r => r.id === id).keywords)[0]), b: 0 }));
+    return matchInterests(text, interests).map(id => ({ t: 'row:' + id, w: ownWords(W, wordHits(W, interests.rows.find(r => r.id === id).keywords)[0], true), b: 0 }));
+  }
+  /* Where a whole text goes: its topics and interest rows, in the order of matchTopics and matchInterests, where words
+     that a longer keyword of the other list covers count for that one only: «ciencia ficción» is the reading topic,
+     not the row of science; «la segunda guerra mundial» is the row of history, not soccer's «mundial». */
+  function placeText(text, catalogue, interests) {
+    const W = textWords(text);
+    const of = (ids, list) => ids.map(id => ({ id, hits: wordHits(W, (list.find(x => x.id === id) || {}).keywords || []) }));
+    const th = of(matchTopics(text, catalogue), catalogue.topics), rh = of(matchInterests(text, interests), interests.rows);
+    const covered = (h, others) => others.some(o => o.hits.some(x => x.k > h.k && x.i <= h.i && h.i + h.k <= x.i + x.k));
+    const keep = (mine, others) => mine.filter(m => !m.hits.length || !m.hits.every(h => covered(h, others))).map(m => m.id);
+    const rows = keep(rh, th);
+    return { topics: keep(th, rh), rows, rowSpans: rh.filter(r => rows.includes(r.id)).flatMap(r => r.hits.map(h => ({ i: h.i, k: h.k }))) };
   }
 
-  /* What the page reports to the generator for this learner: the interest row they matched (their classes use the
-     generic topic), or the free text when nothing matched. null when there is nothing to report. */
+  /* ---------- Words that went nowhere ---------- */
+  // Words that open a list item and never name an interest: greetings, the learner's life ("vivo en…"), people.
+  const NOT_INTEREST = new Set(('hola buenas buenos gracias saludos chao bueno ok okay nombre llamo soy estoy tengo tenia tuve vivo vivi '
+    + 'trabajo trabaje estudio estudie quiero queria quisiera necesito busco aprendo hablo uso hago hice voy fui era juego veo leo escucho '
+    + 'salgo puedo podria esto eso esa ese algo nada cosa cosas gente persona personas ingles senor senora marido esposa esposo '
+    + 'amigo amiga vecino vecina jefe jefa ano anos edad').split(' '));
+  const LIKE_VERB = new Set('gusta gustan gustaba gustaban gustaria encanta encantan encantaba interesa interesan apasiona apasionan fascina fascinan'.split(' '));
+  const LEAD = new Set('me tambien ademas y e mucho muchisimo harto bastante amo adoro disfruto el la los las'.split(' '));
+  const FAN = new Set(['fan', 'fanatico', 'fanatica']);
+  const likes = W => W.some((x, j) => (LIKE_VERB.has(x.f) && j > 0 && W[j - 1].f === 'me') || ['amo', 'adoro', 'disfruto'].includes(x.f) || FAN.has(x.f));
+  const PREP = new Set(['de', 'del', 'a', 'al', 'en', 'con', 'por', 'para', 'sobre', 'entre', 'sin', 'como', 'que']);
+  /* The items of a list that matched no topic and no interest row: «las conspiraciones» in "me gusta la historia de
+     la guerra, las conspiraciones y el ruso que escribe ciencia ficción". [{t: '', w, b: 1}] in the order written,
+     three at most: said where they were typed, kept, and asked for as a topic of their own, as «Mis temas» does
+     with words that match nothing. A list item is cut at commas, "y", "o", "también" and at an article that does not
+     follow a preposition ("la guerra las conspiraciones" is two; "la historia de la guerra" is one). It counts when
+     it opens with an article or a liking ("me gusta…", "soy fan de…"), or when its sentence is a bare list of short
+     items ("guerra y conspiraciones"); never when it opens with a greeting, a possessive or a verb of the learner's
+     life ("hola", "mi señora", "vivo en Viña"). Its words: up to four, as written, until an empty word
+     ("conspiraciones que veo" is «Conspiraciones»). */
+  function strays(text, catalogue, interests) {
+    const out = [];
+    for (const sentence of String(text).split(/[.;!?¡¿\n]+/)) {
+      const items = sentence.split(/[,:()]|\s+(?:y|e|o|u|ni|pero|aunque|tambi[eé]n|adem[aá]s)\s+/i).map(s => s.trim()).filter(Boolean);
+      const bare = items.every(s => textWords(s).length <= 4);
+      for (const item of items) {
+        const all = textWords(item), parts = [];
+        all.forEach((x, j) => { if (!parts.length || (ARTICLE.has(x.f) && j > 0 && !PREP.has(all[j - 1].f))) parts.push([]); parts[parts.length - 1].push(x); });
+        for (const W of parts) {
+          if (out.length >= 3 || !(bare || ARTICLE.has(W[0].f) || likes(W))) continue;
+          const words = W.map(x => x.o).join(' ');
+          if (matchTopics(words, catalogue).length || matchInterests(words, interests).length) continue;
+          // after "soy fan de", "soy fanática de las": what follows
+          const fan = W.findIndex((x, j) => FAN.has(x.f) && j + 1 < W.length && (W[j + 1].f === 'de' || W[j + 1].f === 'del'));
+          let i = fan >= 0 ? fan + 2 : 0;
+          while (i < W.length && (LEAD.has(W[i].f) || LIKE_VERB.has(W[i].f))) i++;
+          if (i >= W.length || NOT_INTEREST.has(W[i].f) || NOT_NAME.has(W[i].f) || /^\d/.test(W[i].f) || W[i].f.length < 4) continue;
+          let end = i;
+          while (end < W.length && end - i < 4 && (end === i || !W[end - 1].brk)) {
+            const f = W[end].f;
+            if (end > i && (f === 'de' || f === 'del')) {
+              const n = end + 1 + (f === 'de' && end + 1 < W.length && ARTICLE.has(W[end + 1].f) ? 1 : 0);
+              if (n < W.length && !NOT_NAME.has(W[n].f) && !/^\d/.test(W[n].f) && n - i < 5) { end = n + 1; continue; }
+              break;
+            }
+            if (NOT_NAME.has(f) || /^\d/.test(f)) break;
+            end++;
+          }
+          const w0 = W.slice(i, end).map(x => x.o).join(' ').slice(0, 40).trim(), w = w0.slice(0, 1).toUpperCase() + w0.slice(1);
+          if (w && !out.some(o => normText(o.w) === normText(w))) out.push({ t: '', w, b: 1 });
+        }
+      }
+    }
+    return out;
+  }
   /* The learner's own words for the topics and the row they have, read again from what they wrote in the first
      run: for a profile from before the words were kept (ownV 0), so that an interest that went silently to a broad
      topic is said, and asked for, the next time they come. */
@@ -88,20 +161,31 @@
     const t = finds(user.about || '', catalogue).filter(o => user.topics.includes(o.t) && (o.t !== 'pets' || !petGone(user)));
     return t.concat(findRows(user.about || '', interests).filter(o => user.interests[0] === o.t.slice(4))).slice(0, 8);
   }
+
+  /* ---------- What is asked of the lesson generator ---------- */
+  /* Everything this learner wants a topic of their own for, in the order it is asked: their words that went to a
+     broad topic, the interest row their classes use (in their words, when they wrote it), words that matched nothing
+     (a list item of the first run, «Mis temas»), and the whole text when nothing at all matched and no item of it
+     was kept. */
   function genWants(user) {
-    const out = [];
+    const out = [], free = [];
     for (const o of user.own || []) {   // a broad match, or words that matched nothing: a topic of their own, in their words
       if (!o || !o.b || o.n || typeof o.w !== 'string' || !o.w.trim() || (o.t && !user.topics.includes(o.t))) continue;
       const id = 'w:' + normText(o.w).trim();
-      if (!out.some(x => x.id === id)) out.push({ id, w: o.w, near: o.t || '', body: o.t ? { text: o.w, near: o.t } : { text: o.w } });
+      if (!out.concat(free).some(x => x.id === id)) (o.t ? out : free).push({ id, w: o.w, near: o.t || '', body: o.t ? { text: o.w, near: o.t } : { text: o.w } });
     }
-    if (user.interests.length) out.push({ id: 'row:' + user.interests[0], near: 'my-interest', body: { row: user.interests[0] } });
-    if (user.unmatched && user.about.trim()) out.push({ id: 'about', near: '', w: clip(user.about, 40), body: { text: user.about.trim().slice(0, 200) } });
+    if (user.interests.length) {
+      const mine = (user.own || []).find(o => o && o.t === 'row:' + user.interests[0] && typeof o.w === 'string' && o.w.trim());
+      out.push(Object.assign({ id: 'row:' + user.interests[0], near: 'my-interest', body: { row: user.interests[0] } }, mine ? { w: mine.w } : {}));
+    }
+    out.push(...free);
+    const about = normText(user.about || '');
+    if (user.unmatched && user.about.trim() && !free.some(x => about.includes(normText(x.w)))) out.push({ id: 'about', near: '', w: clip(user.about, 40), body: { text: user.about.trim().slice(0, 200) } });
     return out;
   }
   // The next one to ask for: the first not asked yet (user.asked). One request at a time per learner.
   const genNext = user => genWants(user).find(w => !(user.asked || []).includes(w.id)) || null;
   const genReport = user => { const w = genNext(user); return w ? w.body : null; };
 
-  return Object.assign(YE, { textWords, finds, findRows, ownFromAbout, genWants, genNext, genReport });
+  return Object.assign(YE, { textWords, finds, findRows, placeText, strays, ownFromAbout, genWants, genNext, genReport });
 });

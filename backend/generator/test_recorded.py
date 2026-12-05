@@ -228,11 +228,13 @@ class Replay(unittest.TestCase):
         return " ".join(x for n in (1, 2, 3) for x in strings(self.bucket.files[f"content/generated/{topic}/{topic}-{n}.json"][0]))
 
     def test_war_history_is_history_told_without_violence(self):
-        # «historia de la guerra» matches the interest row `history` (keywords "historia", "segunda guerra"): the topic
-        # written for it takes over the row.
+        # «historia de la guerra» (and «guerra» alone, since 5 Dec 2026) matches the interest row `history`: the topic
+        # written for it takes over the row, with every keyword of the row as its own.
         job, users = self.run_case("history")
         self.assertIn("History is an interest, wars included", self.client.requests[0]["system"][0]["text"])
-        self.assertIn("The row's keywords are this topic's own: historia, segunda guerra.", users[1])
+        row = next(r for r in json.loads((HERE.parent.parent / "content" / "interests.json").read_text(encoding="utf-8"))["rows"] if r["id"] == "history")
+        self.assertIn("guerra", row["keywords"])
+        self.assertIn("The row's keywords are this topic's own: " + ", ".join(row["keywords"]) + ".", users[1])
         self.assertIn("History is told without violence", self.client.requests[1]["system"][0]["text"])
         self.assertIn("10. History, war, mysteries, conspiracy theories", users[4] + self.system)
         lessons = [self.bucket.files[f"content/generated/gen-history/gen-history-{n}.json"][0] for n in (1, 2, 3)]

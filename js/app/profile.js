@@ -56,8 +56,8 @@ views.yo = () => {
         <p><b>Mis frases en español se escriben</b></p>${pick('setG', L.LEARNER_G, s.g)}
         <p><b>El profesor de ChatGPT me trata de</b></p>${pick('setUsted', [[0, 'Tú'], [1, 'Usted']], s.usted === 1 || s.usted === 0 ? s.usted : '')}</div>
       ${mailCard()}
-      <div class="card"><h3>Mi cuenta</h3>${GUEST ? `<p class="small soft" id="guestNote">Tu avance se guarda solo en este navegador: si borras sus datos o cambias de teléfono, se pierde. Con una cuenta, queda guardado y te sigue a cualquier teléfono o computador.</p>
-        ${ui.google ? '<p><button class="btn btn-ghost full" data-a="toGoogle">Guardar mi avance con mi cuenta de Google</button></p>' : ''}
+      <div class="card"><h3>Mi cuenta</h3>${GUEST ? `<p class="small soft" id="guestNote">Tu avance se guarda solo en este navegador: si borras sus datos o cambias de teléfono, se pierde.${ui.google && !IN_APP ? ' Con una cuenta, queda guardado y te sigue a cualquier teléfono o computador.' : ''}</p>
+        ${ui.google && !IN_APP ? '<p><button class="btn btn-ghost full" data-a="toGoogle">Guardar mi avance con mi cuenta de Google</button></p>' : ''}
         <p><button class="link" data-a="wipe">Borrar mi perfil de este teléfono</button></p>`
       : `<p class="small soft">${esc((account && account.email) || '')}</p><p><button class="btn btn-ghost full" data-a="logout">Cerrar sesión</button></p>
         <p><button class="link" data-a="delAcct">Borrar mi cuenta y todos mis datos</button></p>`}</div>`;
@@ -97,8 +97,9 @@ A.topicAdd = () => {
   const text = ($('topicAdd').value || '').replace(/\s+/g, ' ').trim().slice(0, 40);
   if (text.length < 3) { ui.addMsg = 'Escribe tu tema con una o dos palabras.'; return render(true); }
   const keep = o => { user.own = user.own.filter(x => !(x.t === o.t && L.normText(x.w) === L.normText(o.w))).concat(o).slice(-8); };
-  const found = L.finds(text, C.cat).filter(o => o.t !== 'my-interest'), said = [];
-  const rows = found.length ? [] : L.findRows(text, C.interests);
+  const place = L.placeText(text, C.cat, C.interests);   // «segunda guerra mundial» is history, not soccer's «mundial»
+  const found = L.finds(text, C.cat, place.rowSpans).filter(o => o.t !== 'my-interest' && place.topics.includes(o.t)), said = [];
+  const rows = found.length ? [] : L.findRows(text, C.interests).filter(o => place.rows.includes(o.t.slice(4)));
   const more = ' Si podemos, además te preparamos clases propias y te avisamos en «Hoy».';
   for (const o of found) {
     if (!user.topics.includes(o.t)) user.topics = user.topics.concat(o.t);
@@ -108,7 +109,7 @@ A.topicAdd = () => {
   if (!found.length && rows.length && (!user.interests.length || user.interests[0] === rows[0].t.slice(4))) {
     user.interests = [rows[0].t.slice(4)]; keep(rows[0]); said.push(findLine(rows[0]) + '.' + more);
   } else if (!found.length) {
-    const o = { t: '', w: text.slice(0, 1).toUpperCase() + text.slice(1), b: 1 };
+    const o = L.strays(text, C.cat, C.interests)[0] || { t: '', w: text.slice(0, 1).toUpperCase() + text.slice(1), b: 1 };   // «las conspiraciones» is «Conspiraciones»
     keep(o); said.push(findLine(o) + '. Lo anotamos: si podemos prepararlas, te avisamos en «Hoy».');
   }
   ui.addMsg = said.map(x => `<span>${x}</span>`).join('<br>');
