@@ -56,7 +56,7 @@ body; a line `[[lesson/phrase slot=value]]` becomes a real lesson phrase filled 
 from the lesson audio or the phone's voice. The site's address is one value, `base` in `tools/site/config.json`
 (`--rebase` rewrites the canonical addresses of `index.html`, `privacidad.html`, `terminos.html`). Sharing pictures
 are drawn by `tools/site/og.js` (Playwright) into `assets/og/` and committed. CI checks the pages (`--check`), the
-local server builds them on start, the walk's section 28 covers them, and the deploy job stores each page under its
+local server builds them on start, the walk's section 29 covers them, and the deploy job stores each page under its
 own address. A topic page's button opens `/?empezar=<topic>`: the first run starts with that topic chosen
 (`js/app/setup.js`).
 
