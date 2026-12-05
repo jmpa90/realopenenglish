@@ -5,6 +5,7 @@
 Serves index.html, js/, content/, assets/ and preview/ as the site bucket does (a missing file answers the Spanish 404 page, like S3 behind
 CloudFront), builds content/index.json on the fly as the deploy job does, and runs backend/app.py in memory
 with a fake Google that signs everybody in as the same person. --no-google leaves sign-in off, as in production.
+--mail turns email on (docs/email.md) with a mailer that only prints each email's subject and links: nothing is sent.
 """
 import json, mimetypes, sys, threading, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -14,17 +15,28 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'backend'))
 import app
 from test_app import FakeStore
+from mail.test_support import FakeMailer
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 PORT = int(args[0]) if args else 8765
 GPORT = PORT + 1
 GOOGLE = '--no-google' not in sys.argv
 store = FakeStore()
+MAIL = {'mail-from': 'Ya Entendí <hola@example.cl>', 'owner-email': 'owner@example.cl'} if '--mail' in sys.argv else {}
 cfg = app.Config(f'http://localhost:{PORT}', 'k' * 40, 'cid' if GOOGLE else '', 'shh' if GOOGLE else '', 'edge',
                  auth_url=f'http://localhost:{GPORT}/auth', token_url=f'http://localhost:{GPORT}/token',
-                 userinfo_url=f'http://localhost:{GPORT}/userinfo')
+                 userinfo_url=f'http://localhost:{GPORT}/userinfo', mail=MAIL)
+
+
+class PrintMailer(FakeMailer):
+    def send(self, msg, to, bcc=()):
+        print(f'[mail] to {to}: {msg.subject}', *[u for u in msg.text.split() if u.startswith('http')], sep='\n  ', flush=True)
+        return super().send(msg, to, bcc)
+
+
+mailer = PrintMailer()
 WHO = {'sub': 'g-1', 'given_name': 'Cata', 'email': 'c@example.com', 'email_verified': True}
-TYPES = {'.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.md': 'text/plain; charset=utf-8', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8'}
+TYPES = {'.png': 'image/png', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.md': 'text/plain; charset=utf-8', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8'}
 
 
 def index_json():
@@ -78,7 +90,7 @@ class Edge(BaseHTTPRequestHandler):
               'queryStringParameters': dict(urllib.parse.parse_qsl(u.query)) or None,
               'cookies': [c.strip() for c in self.headers.get('cookie', '').split(';') if c.strip()],
               'body': self.rfile.read(n).decode() if n else None}
-        r = app.handler(ev, store=store, cfg=cfg)
+        r = app.handler(ev, store=store, cfg=cfg, mailer=mailer)
         self.send_response(r['statusCode'])
         for k, v in r['headers'].items(): self.send_header(k, v)
         for c in r.get('cookies', []): self.send_header('set-cookie', c)

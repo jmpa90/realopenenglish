@@ -26,6 +26,12 @@ jobs:
       - name: Backend tests
         working-directory: backend
         run: python3 -m unittest -v test_app
+      # Email (docs/email.md): renderer, every email against its preview snapshot, the flows through the API, the
+      # scheduled sends, bounces. A mailer that only records: nothing is ever sent.
+      - name: Email tests
+        run: |
+          python3 -m unittest discover -v -s backend/mail -t backend -p 'test_*.py'
+          python3 backend/mail/preview.py --check
       # The lesson generator with Claude mocked. The SDK tests need the pinned SDK, built for the Lambda's Python
       # (3.13), so they run with the runner's 3.13 when it has one; the pipeline tests run either way.
       - name: Lesson generator tests
@@ -105,10 +111,13 @@ jobs:
       - name: API code
         run: |
           python3 - <<'PY'
-          import zipfile
+          import sys, zipfile
+          sys.path.insert(0, "tools")
+          from build_mail import write_mail
           with zipfile.ZipFile("api.zip", "w", zipfile.ZIP_DEFLATED) as z:
               z.write("backend/app.py", "app.py")
               z.write("backend/interest.py", "interest.py")
+              write_mail(z)   # backend/mail: /api/mail/* (off until a sending domain exists, docs/email.md)
               z.writestr("index.py", "from app import handler\n")
           PY
           aws lambda update-function-code --function-name "$API_FUNCTION" --zip-file fileb://api.zip --query CodeSha256 --output text
@@ -119,6 +128,17 @@ jobs:
           python3 tools/build_worker.py worker.zip
           aws lambda update-function-code --function-name "$WORKER_FUNCTION" --zip-file fileb://worker.zip --query CodeSha256 --output text
           aws lambda wait function-updated --function-name "$WORKER_FUNCTION"
+      # The email Lambda (docs/email.md). It exists once the stack update that adds it has been applied; until then,
+      # or while the deploy role may not read it, this step says so and skips.
+      - name: Mail code
+        run: |
+          if aws lambda get-function --function-name realopenenglish-mail --query Configuration.FunctionName --output text >/dev/null 2>&1; then
+            python3 tools/build_mail.py mail.zip
+            aws lambda update-function-code --function-name realopenenglish-mail --zip-file fileb://mail.zip --query CodeSha256 --output text
+            aws lambda wait function-updated --function-name realopenenglish-mail
+          else
+            echo "realopenenglish-mail is not deployed yet (docs/email.md, 'Switching it on'): skipped"
+          fi
       # The page asks content/index.json which lessons exist; the file is built here and is not in the repository.
       - name: Lesson index
         run: python3 tools/validate_content.py --write-index
@@ -137,6 +157,9 @@ jobs:
             --content-type "text/css; charset=utf-8" --cache-control "no-cache"
           aws s3 cp --only-show-errors --recursive assets/ "s3://$SITE_BUCKET/assets/" --exclude '*' --include '*.svg' \
             --content-type "image/svg+xml" --cache-control "public, max-age=3600"
+          # The emails' pictures (PNG: mail apps do not show SVG), from the site itself (docs/email.md).
+          aws s3 cp --only-show-errors --recursive assets/email/ "s3://$SITE_BUCKET/assets/email/" --exclude '*' --include '*.png' \
+            --content-type "image/png" --cache-control "public, max-age=86400"
           # The page's own fonts (OFL 1.1, licence texts beside them); no third-party font server.
           aws s3 cp --only-show-errors --recursive assets/fonts/ "s3://$SITE_BUCKET/assets/fonts/" --exclude '*' --include '*.woff2' \
             --content-type "font/woff2" --cache-control "public, max-age=86400"
@@ -194,6 +217,9 @@ jobs:
           check /assets/fonts/OFL-Lexend.txt 'SIL Open Font License' || fail=1
           check / 'lexend-wght.woff2' || fail=1
           check /preview/design/index.html 'noindex' || fail=1
+          check /preview/emails/index.html 'noindex' || fail=1
+          check /preview/emails/semanal.html 'Escuchar' || fail=1
+          check /assets/email/cafe.png 'PNG' || fail=1
           check /preview/design/r/30-avatar.html 'noindex' || fail=1
           check /content/catalogue.json '"gate"' || fail=1
           check /content/generated/catalogue.json '"topics"' || fail=1
