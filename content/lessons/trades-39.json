@@ -1,0 +1,93 @@
+{
+  "format": 2,
+  "id": "trades-39",
+  "topic": "trades",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien de mi trabajo, la semana pasada",
+  "goal_es": "Vas a poder contar cuándo viste a esa persona de tu trabajo, qué te dio y de qué hablaron, y escuchar a dos personas después de un trabajo.",
+  "slots": [
+    {"id": "mate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien que ves seguido por tu trabajo?", "placeholder_es": "Solo su nombre, por ejemplo: Luis", "max": 15},
+    {"id": "agow", "type": "choice", "ask_es": "¿Hace cuánto viste a esa persona?", "options": [
+      {"en": "a few days", "es": "unos días", "say": "a fiu deis"},
+      {"en": "two days", "es": "dos días", "say": "tu deis"},
+      {"en": "three days", "es": "tres días", "say": "zrii deis"},
+      {"en": "a week", "es": "una semana", "say": "a uiik"},
+      {"en": "a month", "es": "un mes", "say": "a manz"}
+    ]},
+    {"id": "gave", "type": "choice", "ask_es": "¿Qué te dio esa persona hace poco?", "options": [
+      {"en": "a coffee", "es": "un café", "say": "a KO-fi"},
+      {"en": "a good idea", "es": "una buena idea", "say": "a gud ai-DII-a"},
+      {"en": "a hand", "es": "una mano", "say": "a jand"},
+      {"en": "good advice", "es": "un buen consejo", "say": "gud ad-VAIS"},
+      {"en": "a new job", "es": "un trabajo nuevo", "say": "a nu yab"}
+    ]},
+    {"id": "talkabout", "type": "choice", "ask_es": "¿De qué hablaron?", "options": [
+      {"en": "work", "es": "trabajo", "say": "uerk"},
+      {"en": "soccer", "es": "fútbol", "say": "SA-ker"},
+      {"en": "the family", "es": "la familia", "say": "de FA-mi-li"},
+      {"en": "money", "es": "plata", "say": "MA-ni"},
+      {"en": "a new job", "es": "un trabajo nuevo", "say": "a nu yab"},
+      {"en": "cars", "es": "autos", "say": "kars"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I saw {mate} {agow} ago.", "es": "Vi a {mate} hace {agow}.", "say": "ai so {mate} {agow} a-GOU"},
+    {"id": "p2", "en": "{he} gave me {gave}.", "es": "Me dio {gave}.", "say": "{he} gueiv mi {gave}"},
+    {"id": "p3", "en": "We talked about {talkabout}.", "es": "Hablamos de {talkabout}.", "say": "ui tokt a-BAUT {talkabout}"},
+    {"id": "p4", "en": "Did you have a good day?", "es": "¿Tuviste un buen día?", "say": "did iu jav a gud dei", "reply": {"en": "Yes, it was quiet.", "es": "Sí, estuvo tranquilo.", "say": "ies it uas KUAI-et"}},
+    {"id": "p5", "en": "After that, I said thank you.", "es": "Después de eso le di las gracias.", "say": "AF-ter dat ai sed zank iu"}
+  ],
+  "words": [
+    {"en": "saw", "es": "vi (pasado de see)", "say": "so"},
+    {"en": "ago", "es": "hace (tiempo)", "say": "a-GOU"},
+    {"en": "gave", "es": "dio, di (pasado de give)", "say": "gueiv"},
+    {"en": "said", "es": "dije, dijo (pasado de say)", "say": "sed"}
+  ],
+  "tip": {
+    "id": "people-past",
+    "title_es": "En pasado, otra persona no lleva s",
+    "scene_es": "Cuentas qué te dio esa persona.",
+    "phrases": ["p2"],
+    "focus": ["gave"],
+    "show": {"kind": "missing", "options": ["gave", "gives"]},
+    "text_es": "En pasado no hay s para otra persona: «She gave», igual que «I gave».",
+    "why_es": "En presente, otra persona lleva s: «She gives». En pasado ya no: «She gave», «He gave», «I gave». Give cambia entera a gave, como go cambia a went."
+  },
+  "hunt": [
+    {"en": "gave", "es": "dio", "say": "gueiv"},
+    {"en": "ago", "es": "hace", "say": "a-GOU"},
+    {"en": "thanks a lot", "es": "muchas gracias", "say": "zanks a lat", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "gave", "options": ["gave", "said", "saw"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "listen": {
+    "title_es": "Dos compañeros después de un trabajo",
+    "lines": [
+      {"who": "a", "en": "How was the job?", "es": "¿Cómo estuvo el trabajo?", "say": "jau uas de yab"},
+      {"who": "b", "en": "It was long. We did a big job.", "es": "Fue largo. Hicimos un trabajo grande.", "say": "it uas long ui did a big yab"},
+      {"who": "a", "en": "Did you finish?", "es": "¿Terminaron?", "say": "did iu FI-nish"},
+      {"who": "b", "en": "Yes. We finished yesterday.", "es": "Sí. Terminamos ayer.", "say": "ies ui FI-nisht IES-ter-dei"}
+    ],
+    "about_es": ["De un trabajo largo", "De unas vacaciones", "De una receta de cocina"],
+    "gloss": [
+      {"en": "long", "es": "largo", "say": "long"},
+      {"en": "big", "es": "grande", "say": "big"}
+    ]
+  },
+  "dialogue": [
+    {"id": "q1", "en": "When did you see {mate}?", "es": "¿Cuándo viste a {mate}?", "say": "uen did iu sii {mate}", "answer": "p1", "keywords": ["ago"]},
+    {"id": "q2", "en": "What did {mate} give you?", "es": "¿Qué te dio {mate}?", "say": "uat did {mate} guiv iu", "answer": "p2", "keywords": ["gave"]},
+    {"id": "q3", "en": "What did you talk about?", "es": "¿De qué hablaron?", "say": "uat did iu tok a-BAUT", "answer": "p3", "keywords": ["talked"]}
+  ],
+  "review": [
+    {"lesson": "trades-37", "phrase": "p1"},
+    {"lesson": "trades-23", "phrase": "p1"}
+  ]
+}

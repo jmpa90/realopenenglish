@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "id": "trades-37",
+  "topic": "trades",
+  "lesson": 37,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi último día de trabajo, en orden",
+  "goal_es": "Vas a poder contar en orden tu último día de trabajo: a qué hora llegaste, qué te pusiste primero, qué trabajo hiciste y qué hiciste después.",
+  "slots": [
+    {"id": "arrived", "type": "choice", "ask_es": "¿A qué hora llegaste al trabajo? Elige la más cercana", "options": [
+      {"en": "six", "es": "las seis", "say": "siks"},
+      {"en": "seven", "es": "las siete", "say": "SE-ven"},
+      {"en": "seven thirty", "es": "las siete y media", "say": "SE-ven ZER-ti"},
+      {"en": "eight", "es": "las ocho", "say": "eit"},
+      {"en": "eight thirty", "es": "las ocho y media", "say": "eit ZER-ti"},
+      {"en": "nine", "es": "las nueve", "say": "nain"},
+      {"en": "eight at night", "es": "las ocho de la noche", "say": "eit at nait"}
+    ]},
+    {"id": "gear", "type": "choice", "ask_es": "¿Qué usas siempre para cuidarte?", "options": [
+      {"en": "gloves", "es": "guantes", "say": "glavs"},
+      {"en": "a hard hat", "es": "casco", "say": "a jard jat"},
+      {"en": "safety glasses", "es": "lentes de seguridad", "say": "SEIF-ti GLA-sis"},
+      {"en": "safety boots", "es": "zapatos de seguridad", "say": "SEIF-ti buts"},
+      {"en": "a mask", "es": "mascarilla", "say": "a mask"}
+    ]},
+    {"id": "did", "type": "choice", "ask_es": "Ese día, ¿qué trabajo hiciste?", "options": [
+      {"en": "a small job", "es": "un trabajo chico", "say": "a smol yab"},
+      {"en": "a big job", "es": "un trabajo grande", "say": "a big yab"},
+      {"en": "two jobs", "es": "dos trabajos", "say": "tu yabs"},
+      {"en": "three jobs", "es": "tres trabajos", "say": "zrii yabs"},
+      {"en": "many jobs", "es": "muchos trabajos", "say": "ME-ni yabs"}
+    ]},
+    {"id": "tookwhat", "type": "choice", "ask_es": "Después del trabajo, ¿qué tomaste?", "options": [
+      {"en": "the bus", "es": "la micro", "say": "de bas"},
+      {"en": "the metro", "es": "el metro", "say": "de ME-trou"},
+      {"en": "a break", "es": "un descanso", "say": "a breik"},
+      {"en": "a shower", "es": "una ducha", "say": "a SHAU-er"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I got to work at {arrived}.", "es": "Llegué al trabajo a {arrived}.", "say": "ai gat tu uerk at {arrived}"},
+    {"id": "p2", "en": "First, I put on {gear}.", "es": "Primero me puse {gear}.", "say": "ferst ai put on {gear}"},
+    {"id": "p3", "en": "Then I did {did}.", "es": "Después hice {did}.", "say": "den ai did {did}"},
+    {"id": "p4", "en": "After that, I took {tookwhat}.", "es": "Después de eso tomé {tookwhat}.", "say": "AF-ter dat ai tuk {tookwhat}"},
+    {"id": "p5", "en": "What did you do yesterday?", "es": "¿Qué hiciste ayer?", "say": "uat did iu du IES-ter-dei", "reply": {"en": "I worked all day.", "es": "Trabajé todo el día.", "say": "ai uerkt ol dei"}}
+  ],
+  "words": [
+    {"en": "got to", "es": "llegué a", "say": "gat tu"},
+    {"en": "put on", "es": "me puse (pasado de put on, ponerse)", "say": "put on"},
+    {"en": "After that", "es": "después de eso", "say": "AF-ter dat"},
+    {"en": "took", "es": "tomé", "say": "tuk"}
+  ],
+  "tip": {
+    "id": "first-then-after",
+    "title_es": "First, then, after that",
+    "scene_es": "Cuentas tu último día de trabajo en orden.",
+    "phrases": ["p4"],
+    "focus": ["After that"],
+    "show": {"kind": "missing", "options": ["After that", "First"]},
+    "text_es": "Para contar en orden: «First», después «Then» y al final «After that».",
+    "why_es": "Para contar algo en orden hay tres palabras: First, «primero»; Then, «después»; After that, «después de eso». Con ellas, tu día se entiende como una historia."
+  },
+  "hunt": [
+    {"en": "took", "es": "tomé", "say": "tuk"},
+    {"en": "after that", "es": "después de eso", "say": "AF-ter dat"},
+    {"en": "long day", "es": "día largo", "say": "long dei", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "did", "options": ["did", "after", "put"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What time did you get to work?", "es": "¿A qué hora llegaste al trabajo?", "say": "uat taim did iu guet tu uerk", "answer": "p1", "keywords": ["got"]},
+    {"id": "q2", "en": "What did you do first?", "es": "¿Qué hiciste primero?", "say": "uat did iu du ferst", "answer": "p2", "keywords": ["put"]},
+    {"id": "q3", "en": "What did you do then?", "es": "¿Qué hiciste después?", "say": "uat did iu du den", "answer": "p3", "keywords": ["did"]}
+  ],
+  "review": [
+    {"lesson": "trades-25", "phrase": "p2"},
+    {"lesson": "trades-9", "phrase": "p1"}
+  ]
+}
