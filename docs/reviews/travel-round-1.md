@@ -83,8 +83,9 @@ life-strand class had said one or two days before, in `daily-life` and in `famil
 ## Looked at and kept
 
 - **Abroad and money are only ever options**, never first: *abroad* closes the lists of 8, 9, 11 and 51 and is one of
-  seven in 2; *by plane*, *my flight*, *a hotel* sit among bus, car, cabin and relatives. Honest low answers are there: *very little* (27),
-  *one day* (11), *didn't travel* (49), *expensive for me* (19), *save money* (11), *Now I travel less* (49).
+  seven in 2; *by plane*, *my flight*, *a hotel* sit among bus, car, cabin and relatives. Honest low answers are there:
+  *very little* (27), *one day* (11), *didn't travel* (49), *expensive for me* (19), *save money* (11), *Now I travel
+  less* (49).
 - **The hotel and the airport (33, 35)**: every question is hypothetical («pedirías», «Practiquemos con…»). Kept, as the
   writer recommends. *Do you have a passport?* (23) is asked of someone else; the learner never claims one.
 - **`passport` above level** (B1, `u05-travel.json`): the reason holds.
@@ -100,6 +101,10 @@ life-strand class had said one or two days before, in `daily-life` and in `famil
 - **travel-35 tip `can-you`**: `daily-life-36` repeats it the next day. Kept here: *Can you speak slowly, please?* is the
   traveller's line.
 - **travel-23**: *has* keeps its phrase, exercise and question; only its Fíjate moved.
+- **The writer's doubts:** travel-10 p3 *I didn't {sleep well, spend much, want to leave, have much time, rest much}*
+  has no "nothing", but one of the five is true of any outing; travel-17 p5 *I can leave on {day}* reuses the favourite
+  day of session 7, which saves a question; travel-25 p1 asks about «un viaje o paseo». All three kept.
+- **No `sound` in weeks 9 to 12** (optional there; one in week 5, the *-s* of *likes*): left for the pronunciation pass.
 - Heard-only lines lean on air travel (*boarding pass, jet lag, last call*): it is what travel videos say; none is a claim.
 
 ## For the owner
