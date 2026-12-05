@@ -141,7 +141,7 @@
       "keywords": ["chofer*", "conductor*", "camion*", "uber", "didi", "cabify", "taxi*", "colectiv*", "micro", "micros", "bus", "buses", "transporte*", "transportista*", "repart*", "delivery", "rappi", "pedidosya", "pedidos ya", "uber eats", "despacho*", "flete", "fletes", "mudanza*", "furgon*", "ruta*", "licencia profesional", "grua*", "encomienda*", "courier", "mensajer*", "motoboy"]
     },
     {
-      "id": "hospitality", "kind": "job", "name_es": "Restaurantes, hoteles y turismo", "emoji": "🍽️", "sessions": 3,
+      "id": "hospitality", "kind": "job", "name_es": "Restaurantes, hoteles y turismo", "emoji": "🍽️", "sessions": 12,
       "search_en": ["English for waiters", "hotel English"],
       "keywords": ["restaurant*", "restoran*", "garzon*", "mesero*", "mesera", "chef", "cocinero*", "cocinera", "ayudante de cocina", "barista", "bartender", "barman", "bar", "cafeteria*", "hotel*", "hostal*", "hosteria", "recepcion", "turismo", "guia turistico", "guia turistica", "guia de turismo", "tour*", "agencia de viajes", "cabanas", "airbnb", "eventos", "banqueter*", "catering", "propina*", "fuente de soda", "sangucheria", "food truck", "foodtruck", "lodge"]
     },

@@ -1,0 +1,92 @@
+{
+  "format": 2,
+  "id": "hospitality-43",
+  "topic": "hospitality",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que recomiendo",
+  "goal_es": "Vas a poder recomendar algo, decir cómo crees que va a estar el tiempo, responder «no creo» y avisar que ya van a cerrar.",
+  "slots": [
+    {"id": "rec", "type": "choice", "ask_es": "¿Qué le recomendarías a un turista?", "options": [
+      {"en": "the fish", "es": "el pescado", "say": "de fish"},
+      {"en": "the seafood soup", "es": "la paila marina", "say": "de SII-fud sup"},
+      {"en": "the wine", "es": "el vino", "say": "de uain"},
+      {"en": "the market", "es": "el mercado", "say": "de MAR-ket"},
+      {"en": "the beach", "es": "la playa", "say": "de biich"},
+      {"en": "the lake", "es": "el lago", "say": "de leik"},
+      {"en": "the old town", "es": "el casco histórico", "say": "de ould taun"},
+      {"en": "the house special", "es": "la especialidad de la casa", "say": "de jaus SPE-shal"}
+    ]},
+    {"id": "wx", "type": "choice", "ask_es": "¿Cómo va a estar el tiempo mañana?", "options": [
+      {"en": "sunny", "es": "soleado", "say": "SA-ni"},
+      {"en": "cloudy", "es": "nublado", "say": "KLAU-di"},
+      {"en": "cold", "es": "helado", "say": "kould"},
+      {"en": "hot", "es": "caluroso", "say": "jat"},
+      {"en": "rainy", "es": "lluvioso", "say": "REI-ni"},
+      {"en": "windy", "es": "con viento", "say": "UIN-di"}
+    ]},
+    {"id": "neg", "type": "choice", "ask_es": "Un turista cree que algo es un problema: ¿qué le aclaras?", "options": [
+      {"en": "far", "es": "lejos", "say": "far"},
+      {"en": "expensive", "es": "caro", "say": "ik-SPEN-siv"},
+      {"en": "difficult", "es": "difícil", "say": "DI-fi-kalt"},
+      {"en": "dangerous", "es": "peligroso", "say": "DEIN-ye-ras"},
+      {"en": "boring", "es": "aburrido", "say": "BO-ring"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I think {rec} is great.", "es": "Creo que {rec} es excelente.", "say": "ai zink {rec} is greit"},
+    {"id": "p2", "en": "I think it's going to be {wx} tomorrow.", "es": "Creo que mañana va a estar {wx}.", "say": "ai zink its GOU-ing tu bi {wx} tu-MA-rou"},
+    {"id": "p3", "en": "I don't think so. It's not {neg}.", "es": "No creo. No es tan {neg}.", "say": "ai dount zink sou its nat {neg}"},
+    {"id": "p4", "en": "What do you think?", "es": "¿Qué piensas tú?", "say": "uat du iu zink", "reply": {"en": "I think it's a good idea.", "es": "Creo que es una buena idea.", "say": "ai zink its a gud ai-DII-a"}},
+    {"id": "p5", "en": "It's late, so we're closing.", "es": "Es tarde, así que estamos cerrando.", "say": "its leit sou uir KLOU-sing"}
+  ],
+  "words": [
+    {"en": "not", "es": "no", "say": "nat"},
+    {"en": "so", "es": "así que; en I don't think so, «no creo»", "say": "sou"},
+    {"en": "late", "es": "tarde", "say": "leit"},
+    {"en": "closing", "es": "cerrando", "say": "KLOU-sing"}
+  ],
+  "tip": {
+    "id": "dont-think-so",
+    "title_es": "«No creo» es I don't think so",
+    "scene_es": "Un turista te pregunta si la playa queda muy lejos.",
+    "phrases": ["p3"],
+    "focus": ["I don't think so"],
+    "show": {"kind": "match", "chunks": [{"es": "No creo.", "en": "I don't think so."}, {"es": "No es tan {neg}.", "en": "It's not {neg}."}]},
+    "text_es": "«No creo» es «I don't think so», completo. El «so» va siempre al final.",
+    "why_es": "Para decir que algo te parece que no, con amabilidad: «I don't think so». Es una sola pieza; no se dice «I don't think» a secas. Después puedes explicar: «It's not far»."
+  },
+  "hunt": [
+    {"en": "I think", "es": "creo, pienso", "say": "ai zink"},
+    {"en": "late", "es": "tarde", "say": "leit"},
+    {"en": "good choice", "es": "buena elección", "say": "gud chois", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "so", "options": ["so", "not", "late"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you recommend?", "es": "¿Qué recomiendas?", "say": "uat du iu re-ko-MEND", "answer": "p1", "keywords": ["think"]},
+    {"id": "q2", "en": "Is it going to rain tomorrow?", "es": "¿Va a llover mañana?", "say": "is it GOU-ing tu rein tu-MA-rou", "answer": "p2", "keywords": ["tomorrow"]},
+    {"id": "q3", "en": "Is it a problem?", "es": "¿Es un problema?", "say": "is it a PRA-blem", "answer": "p3", "keywords": ["think", "so"]}
+  ],
+  "review": [
+    {"lesson": "hospitality-41", "phrase": "p1"},
+    {"lesson": "hospitality-41", "phrase": "p2"}
+  ],
+  "listen": {
+    "title_es": "Un turista y una persona del lugar",
+    "lines": [
+      {"who": "a", "en": "Is the beach far?", "es": "¿La playa queda lejos?", "say": "is de biich far"},
+      {"who": "b", "en": "I don't think so. It's near here.", "es": "No creo. Queda cerca de aquí.", "say": "ai dount zink sou its nir jir"},
+      {"who": "a", "en": "Is it going to be cold?", "es": "¿Va a hacer frío?", "say": "is it GOU-ing tu bi kould"},
+      {"who": "b", "en": "I think it's going to be sunny.", "es": "Creo que va a estar soleado.", "say": "ai zink its GOU-ing tu bi SA-ni"}
+    ],
+    "about_es": ["De la playa y del tiempo", "De un hotel muy caro", "De una receta de cocina"]
+  }
+}

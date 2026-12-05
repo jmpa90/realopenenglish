@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "id": "hospitality-8",
+  "topic": "hospitality",
+  "lesson": 8,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo estuvo",
+  "goal_es": "Vas a poder contar dónde estuviste ayer, cómo estabas anoche y cómo estuvo el fin de semana, y preguntarle a un turista por su viaje y por la comida.",
+  "slots": [
+    {"id": "wasy", "type": "choice", "ask_es": "¿Dónde estuviste ayer?", "options": [
+      {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
+      {"en": "at home", "es": "en la casa", "say": "at joum"},
+      {"en": "in class", "es": "en clases", "say": "in klas"},
+      {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
+      {"en": "with friends", "es": "con amigos", "say": "uiz frends"},
+      {"en": "downtown", "es": "en el centro", "say": "daun-TAUN"}
+    ]},
+    {"id": "felt", "type": "choice", "ask_es": "¿Cómo estabas anoche?", "options": [
+      {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"},
+      {"en": "happy", "es": "[contento/a]", "say": "JA-pi"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "hungry", "es": "con hambre", "say": "JAN-gri"},
+      {"en": "sleepy", "es": "con sueño", "say": "SLII-pi"},
+      {"en": "fine", "es": "bien", "say": "fain"}
+    ]},
+    {"id": "wkd", "type": "choice", "ask_es": "¿Cómo estuvo el fin de semana pasado donde vives?", "options": [
+      {"en": "busy", "es": "con mucho movimiento", "say": "BI-si"},
+      {"en": "quiet", "es": "tranquilo", "say": "KUAI-et"},
+      {"en": "full of tourists", "es": "lleno de turistas", "say": "ful ov TU-rists"},
+      {"en": "slow", "es": "lento", "say": "slou"},
+      {"en": "normal", "es": "normal", "say": "NOR-mal"},
+      {"en": "great", "es": "muy bueno", "say": "greit"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I was {wasy} yesterday.", "es": "Ayer estuve {wasy}.", "say": "ai uas {wasy} IES-ter-dei"},
+    {"id": "p2", "en": "I was {felt} last night.", "es": "Anoche estaba {felt}.", "say": "ai uas {felt} last nait"},
+    {"id": "p3", "en": "It was {wkd} last weekend.", "es": "El fin de semana pasado estuvo {wkd}.", "say": "it uas {wkd} last UIIK-end"},
+    {"id": "p4", "en": "How was your trip?", "es": "¿Cómo estuvo tu viaje?", "say": "jau uas ior trip"},
+    {"id": "p5", "en": "How was the food?", "es": "¿Cómo estuvo la comida?", "say": "jau uas de fud"}
+  ],
+  "words": [
+    {"en": "I was", "es": "estuve, estaba, fui", "say": "ai uas"},
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "last night", "es": "anoche", "say": "last nait"},
+    {"en": "It was", "es": "fue, estuvo", "say": "it uas"},
+    {"en": "last weekend", "es": "el fin de semana pasado", "say": "last UIIK-end"},
+    {"en": "your trip", "es": "tu viaje", "say": "ior trip"},
+    {"en": "food", "es": "comida", "say": "fud"}
+  ],
+  "tip": {
+    "id": "was",
+    "title_es": "Was: así se cuenta cómo estuvo",
+    "scene_es": "Cuentas dónde estuviste ayer.",
+    "phrases": ["p1"],
+    "focus": ["was"],
+    "show": {"kind": "missing", "options": ["was", "am"]},
+    "text_es": "Para contar lo que ya pasó, «am» e «is» cambian a «was».",
+    "why_es": "Hoy: «I am at home», «It is busy». Ayer: «I was at home», «It was busy». Was sirve para «estuve», «estaba» y «fui». Con ella también se pregunta: «How was your trip?»."
+  },
+  "hunt": [
+    {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+    {"en": "trip", "es": "viaje", "say": "trip"},
+    {"en": "welcome back", "es": "qué bueno que volviste", "say": "UEL-kam bak", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "was", "options": ["was", "last", "night"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Where were you yesterday?", "es": "¿Dónde estuviste ayer?", "say": "uer uer iu IES-ter-dei", "answer": "p1", "keywords": ["was"]},
+    {"id": "q2", "en": "How were you last night?", "es": "¿Cómo estabas anoche?", "say": "jau uer iu last nait", "answer": "p2", "keywords": ["night"]},
+    {"id": "q3", "en": "How was last weekend?", "es": "¿Cómo estuvo el fin de semana pasado?", "say": "jau uas last UIIK-end", "answer": "p3", "keywords": ["weekend"]}
+  ],
+  "review": [
+    {"lesson": "hospitality-7", "phrase": "p1"},
+    {"lesson": "hospitality-5", "phrase": "p1"},
+    {"lesson": "hospitality-4", "phrase": "p2"}
+  ]
+}

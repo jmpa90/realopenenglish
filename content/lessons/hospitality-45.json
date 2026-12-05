@@ -1,0 +1,76 @@
+{
+  "format": 2,
+  "id": "hospitality-45",
+  "topic": "hospitality",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Yo me encargo",
+  "goal_es": "Vas a poder ofrecerte a hacer algo, decir que vuelves enseguida, invitar a una persona a hacer algo y mostrarle el camino.",
+  "slots": [
+    {"id": "illdo", "type": "choice", "ask_es": "¿Qué te ofrecerías a hacer por una persona?", "options": [
+      {"en": "bring the menu", "es": "te traigo la carta", "say": "bring de ME-niu"},
+      {"en": "bring water", "es": "te traigo agua", "say": "bring UO-ter"},
+      {"en": "get the check", "es": "te traigo la cuenta", "say": "guet de chek"},
+      {"en": "call a taxi", "es": "llamo un taxi", "say": "kol a TAK-si"},
+      {"en": "carry your bags", "es": "te llevo las maletas", "say": "KE-ri ior bags"},
+      {"en": "show you", "es": "te muestro", "say": "shou iu"},
+      {"en": "check for you", "es": "lo reviso", "say": "chek for iu"}
+    ]},
+    {"id": "invite", "type": "choice", "ask_es": "¿Qué le propones a una persona que recién llega?", "options": [
+      {"en": "see the room", "es": "ver la habitación", "say": "sii de rum"},
+      {"en": "sit here", "es": "sentarte aquí", "say": "sit jir"},
+      {"en": "try this", "es": "probar esto", "say": "trai dis"},
+      {"en": "take a photo", "es": "sacar una foto", "say": "teik a FOU-tou"},
+      {"en": "wait inside", "es": "esperar adentro", "say": "ueit in-SAID"},
+      {"en": "pay now", "es": "pagar ahora", "say": "pei nau"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'll {illdo}.", "es": "Ya, {illdo}.", "say": "ail {illdo}"},
+    {"id": "p2", "en": "I'll be right back.", "es": "Vuelvo enseguida.", "say": "ail bi rait bak"},
+    {"id": "p3", "en": "Do you want to {invite}?", "es": "¿Quieres {invite}?", "say": "du iu uant tu {invite}", "reply": {"en": "Yes, please.", "es": "Sí, por favor.", "say": "ies pliis"}},
+    {"id": "p4", "en": "Let's go. This way, please.", "es": "Vamos. Por aquí, por favor.", "say": "lets gou dis uei pliis"},
+    {"id": "p5", "en": "Sure, no problem. I'll help you.", "es": "Claro, no hay problema. Yo te ayudo.", "say": "shur nou PRA-blem ail jelp iu"}
+  ],
+  "words": [
+    {"en": "I'll", "es": "yo (lo hago)", "say": "ail", "note_es": "Sirve para ofrecerte: I'll help you, «yo te ayudo»."},
+    {"en": "back", "es": "de vuelta", "say": "bak"},
+    {"en": "Let's go", "es": "vamos", "say": "lets gou"},
+    {"en": "way", "es": "camino; this way es «por aquí»", "say": "uei"},
+    {"en": "Sure", "es": "claro", "say": "shur"},
+    {"en": "problem", "es": "problema", "say": "PRA-blem"}
+  ],
+  "tip": {
+    "id": "ill-offer",
+    "title_es": "I'll para ofrecerte",
+    "scene_es": "Una persona necesita algo y tú te ofreces.",
+    "phrases": ["p1"],
+    "focus": ["I'll"],
+    "show": {"kind": "missing", "options": ["I'll", "I"]},
+    "text_es": "Para ofrecerte a hacer algo: «I'll» y la acción: «I'll bring water».",
+    "why_es": "Cuando decides en el momento hacer algo por otra persona, la frase empieza con I'll: «I'll call a taxi», «I'll be right back». En español basta con «te traigo» o «yo llamo»."
+  },
+  "hunt": [
+    {"en": "I'll", "es": "yo (lo hago)", "say": "ail"},
+    {"en": "no problem", "es": "no hay problema", "say": "nou PRA-blem"},
+    {"en": "right away", "es": "enseguida", "say": "rait a-UEI", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "problem", "options": ["problem", "way", "back"]},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Can you help us, please?", "es": "¿Nos puedes ayudar, por favor?", "say": "kan iu jelp as pliis", "answer": "p1", "keywords": ["i'll"]},
+    {"id": "q2", "en": "Are you coming back?", "es": "¿Vas a volver?", "say": "ar iu KA-ming bak", "answer": "p2", "keywords": ["back"]},
+    {"id": "q3", "en": "Can you help me with this?", "es": "¿Me puedes ayudar con esto?", "say": "kan iu jelp mi uiz dis", "answer": "p5", "keywords": ["sure"]}
+  ],
+  "review": [
+    {"lesson": "hospitality-43", "phrase": "p1"},
+    {"lesson": "hospitality-41", "phrase": "p1"}
+  ]
+}

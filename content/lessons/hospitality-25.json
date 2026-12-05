@@ -1,0 +1,90 @@
+{
+  "format": 2,
+  "id": "hospitality-25",
+  "topic": "hospitality",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Un día normal",
+  "goal_es": "Vas a poder contar a qué hora te levantas, qué haces primero, a qué hora almuerzas y qué haces en la noche.",
+  "slots": [
+    {"id": "wake", "type": "choice", "ask_es": "¿A qué hora te levantas casi siempre?", "options": [
+      {"en": "five", "es": "las cinco", "say": "faiv"},
+      {"en": "five thirty", "es": "las cinco y media", "say": "faiv ZER-ti"},
+      {"en": "six", "es": "las seis", "say": "siks"},
+      {"en": "six thirty", "es": "las seis y media", "say": "siks ZER-ti"},
+      {"en": "seven", "es": "las siete", "say": "SE-ven"},
+      {"en": "eight", "es": "las ocho", "say": "eit"},
+      {"en": "ten", "es": "las diez", "say": "ten"}
+    ]},
+    {"id": "first", "type": "choice", "ask_es": "¿Qué haces primero en la mañana?", "options": [
+      {"en": "have coffee", "es": "tomo café", "say": "jav KO-fi"},
+      {"en": "have breakfast", "es": "tomo desayuno", "say": "jav BREK-fast"},
+      {"en": "take a shower", "es": "me ducho", "say": "teik a SHAU-er"},
+      {"en": "check my phone", "es": "reviso el celular", "say": "chek mai foun"},
+      {"en": "make my bed", "es": "hago mi cama", "say": "meik mai bed"}
+    ]},
+    {"id": "lunch", "type": "choice", "ask_es": "¿A qué hora almuerzas casi siempre?", "options": [
+      {"en": "twelve", "es": "las doce", "say": "tuelv"},
+      {"en": "one", "es": "la una", "say": "uan"},
+      {"en": "one thirty", "es": "la una y media", "say": "uan ZER-ti"},
+      {"en": "two", "es": "las dos", "say": "tu"},
+      {"en": "three", "es": "las tres", "say": "zrii"},
+      {"en": "four", "es": "las cuatro", "say": "for"}
+    ]},
+    {"id": "night", "type": "choice", "ask_es": "¿Qué haces en la noche?", "options": [
+      {"en": "rest", "es": "descanso", "say": "rest"},
+      {"en": "watch TV", "es": "veo tele", "say": "uach ti-VII"},
+      {"en": "work", "es": "trabajo", "say": "uerk"},
+      {"en": "study", "es": "estudio", "say": "STA-di"},
+      {"en": "cook dinner", "es": "preparo la cena", "say": "kuk DI-ner"},
+      {"en": "read", "es": "leo", "say": "riid"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I usually get up at {wake}.", "es": "Normalmente me levanto a {wake}.", "say": "ai IU-yu-a-li guet ap at {wake}"},
+    {"id": "p2", "en": "First, I {first}. Then I get ready.", "es": "Primero {first}. Después me preparo.", "say": "ferst ai {first} den ai guet RE-di"},
+    {"id": "p3", "en": "I usually have lunch at {lunch}.", "es": "Normalmente almuerzo a {lunch}.", "say": "ai IU-yu-a-li jav lanch at {lunch}"},
+    {"id": "p4", "en": "What time do you get up?", "es": "¿A qué hora te levantas?", "say": "uat taim du iu guet ap", "reply": {"en": "At six. I start early.", "es": "A las seis. Empiezo temprano.", "say": "at siks ai start ER-li"}},
+    {"id": "p5", "en": "At night, I {night}.", "es": "En la noche {night}.", "say": "at nait ai {night}"}
+  ],
+  "words": [
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+    {"en": "get up", "es": "levantarse", "say": "guet ap"},
+    {"en": "First", "es": "primero", "say": "ferst"},
+    {"en": "Then", "es": "después, luego", "say": "den"},
+    {"en": "lunch", "es": "almuerzo", "say": "lanch"}
+  ],
+  "tip": {
+    "id": "usually",
+    "title_es": "Usually va antes de la acción",
+    "scene_es": "Cuentas a qué hora te levantas.",
+    "phrases": ["p1"],
+    "focus": ["usually"],
+    "show": {"kind": "place"},
+    "text_es": "«Usually» va entre «I» y la acción: «I usually get up». Igual que «always».",
+    "why_es": "En español «normalmente» puede ir en varios lugares. En inglés usually va justo antes de la acción: «I usually get up at six», «I usually have lunch at one»."
+  },
+  "hunt": [
+    {"en": "usually", "es": "normalmente", "say": "IU-yu-a-li"},
+    {"en": "first", "es": "primero", "say": "ferst"},
+    {"en": "rush hour", "es": "hora punta", "say": "rash AU-er", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "lunch", "options": ["lunch", "ready", "then"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "usually", "options": ["usually", "first", "then"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What time do you get up?", "es": "¿A qué hora te levantas?", "say": "uat taim du iu guet ap", "answer": "p1", "keywords": ["get", "up"]},
+    {"id": "q2", "en": "What do you do first?", "es": "¿Qué haces primero?", "say": "uat du iu du ferst", "answer": "p2", "keywords": ["first"]},
+    {"id": "q3", "en": "When do you have lunch?", "es": "¿A qué hora almuerzas?", "say": "uen du iu jav lanch", "answer": "p3", "keywords": ["lunch"]}
+  ],
+  "review": [
+    {"lesson": "hospitality-17", "phrase": "p1"},
+    {"lesson": "hospitality-7", "phrase": "p2"}
+  ]
+}
