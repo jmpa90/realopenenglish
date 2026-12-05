@@ -1,0 +1,308 @@
+{
+  "format": 2,
+  "id": "travel-43",
+  "topic": "travel",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Qué te parece el lugar?",
+  "goal_es": "Vas a poder preguntar qué le parece un hotel a alguien, dar tu opinión de un lugar y de la comida, decir que no estás de acuerdo y que quizás vuelvas.",
+  "slots": [
+    {
+      "id": "placeop",
+      "type": "choice",
+      "ask_es": "Piensa en un lugar donde estuviste. ¿Qué te parece?",
+      "options": [
+        {
+          "en": "great",
+          "es": "muy bueno",
+          "say": "greit"
+        },
+        {
+          "en": "beautiful",
+          "es": "lindo",
+          "say": "BIU-ti-ful"
+        },
+        {
+          "en": "OK",
+          "es": "más o menos",
+          "say": "ou-KEI"
+        },
+        {
+          "en": "too expensive",
+          "es": "muy caro",
+          "say": "tu ik-SPEN-siv"
+        },
+        {
+          "en": "very noisy",
+          "es": "muy ruidoso",
+          "say": "VE-ri NOI-si"
+        },
+        {
+          "en": "very clean",
+          "es": "muy limpio",
+          "say": "VE-ri kliin"
+        },
+        {
+          "en": "small",
+          "es": "chico",
+          "say": "smol"
+        }
+      ]
+    },
+    {
+      "id": "foodis",
+      "type": "choice",
+      "ask_es": "¿Y la comida de ese lugar?",
+      "options": [
+        {
+          "en": "delicious",
+          "es": "muy rica",
+          "say": "di-LI-shas"
+        },
+        {
+          "en": "good",
+          "es": "buena",
+          "say": "gud"
+        },
+        {
+          "en": "OK",
+          "es": "más o menos",
+          "say": "ou-KEI"
+        },
+        {
+          "en": "too spicy",
+          "es": "muy picante",
+          "say": "tu SPAI-si"
+        },
+        {
+          "en": "too sweet",
+          "es": "muy dulce",
+          "say": "tu suiit"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "What do you think of the hotel?",
+      "es": "¿Qué te parece el hotel?",
+      "say": "uat du iu zink ov de jou-TEL",
+      "reply": {
+        "en": "I think it's very nice.",
+        "es": "Creo que es muy lindo.",
+        "say": "ai zink its VE-ri nais"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I think the place is {placeop}.",
+      "es": "Creo que el lugar es {placeop}.",
+      "say": "ai zink de pleis is {placeop}"
+    },
+    {
+      "id": "p3",
+      "en": "I think the food is {foodis}.",
+      "es": "Creo que la comida está {foodis}.",
+      "say": "ai zink de fud is {foodis}"
+    },
+    {
+      "id": "p4",
+      "en": "Really? I don't think so.",
+      "es": "¿En serio? Yo creo que no.",
+      "say": "RII-li ai dount zink sou"
+    },
+    {
+      "id": "p5",
+      "en": "Maybe I can go back next year.",
+      "es": "Quizás pueda volver el próximo año.",
+      "say": "MEI-bi ai kan gou bak nekst yir"
+    }
+  ],
+  "words": [
+    {
+      "en": "of",
+      "es": "de",
+      "say": "ov",
+      "note_es": "What do you think of…: ¿qué te parece…?"
+    },
+    {
+      "en": "hotel",
+      "es": "hotel",
+      "say": "jou-TEL"
+    },
+    {
+      "en": "food",
+      "es": "comida",
+      "say": "fud"
+    },
+    {
+      "en": "Maybe",
+      "es": "quizás",
+      "say": "MEI-bi"
+    },
+    {
+      "en": "back",
+      "es": "de vuelta (go back: volver)",
+      "say": "bak"
+    }
+  ],
+  "tip": {
+    "id": "dont-think-so",
+    "title_es": "Creo que no: I don't think so",
+    "scene_es": "Alguien dice que el lugar es caro, y tú no estás de acuerdo.",
+    "phrases": [
+      "p4"
+    ],
+    "focus": [
+      "don't"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "don't",
+        "think not"
+      ]
+    },
+    "text_es": "«Creo que no» se dice «I don't think so». El «no» va antes de «think»."
+  },
+  "listen": {
+    "title_es": "Dos personas en un viaje",
+    "lines": [
+      {
+        "who": "a",
+        "en": "What do you think of the hotel?",
+        "es": "¿Qué te parece el hotel?",
+        "say": "uat du iu zink ov de jou-TEL"
+      },
+      {
+        "who": "b",
+        "en": "I think it's very nice.",
+        "es": "Creo que es muy lindo.",
+        "say": "ai zink its VE-ri nais"
+      },
+      {
+        "who": "a",
+        "en": "Really? I don't think so.",
+        "es": "¿En serio? Yo creo que no.",
+        "say": "RII-li ai dount zink sou"
+      },
+      {
+        "who": "b",
+        "en": "Maybe. But the room is very small.",
+        "es": "Puede ser. Pero la habitación es muy chica.",
+        "say": "MEI-bi bat de rum is VE-ri smol"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "nice",
+        "es": "lindo, linda",
+        "say": "nais"
+      },
+      {
+        "en": "small",
+        "es": "chico, chica",
+        "say": "smol"
+      }
+    ],
+    "about_es": [
+      "De un hotel",
+      "De un partido de fútbol",
+      "De una receta"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "food",
+      "es": "comida",
+      "say": "fud"
+    },
+    {
+      "en": "Maybe",
+      "es": "quizás",
+      "say": "MEI-bi"
+    },
+    {
+      "en": "five stars",
+      "es": "cinco estrellas",
+      "say": "faiv stars",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "food",
+      "options": [
+        "food",
+        "back",
+        "maybe"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you think of the place?",
+      "es": "¿Qué te parece el lugar?",
+      "say": "uat du iu zink ov de pleis",
+      "answer": "p2",
+      "keywords": [
+        "think"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Do you like the food?",
+      "es": "¿Te gusta la comida?",
+      "say": "du iu laik de fud",
+      "answer": "p3",
+      "keywords": [
+        "food"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you want to go back?",
+      "es": "¿Quieres volver?",
+      "say": "du iu uant tu gou bak",
+      "answer": "p5",
+      "keywords": [
+        "back"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "travel-41",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "travel-33",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "travel-37",
+      "phrase": "p3"
+    }
+  ]
+}

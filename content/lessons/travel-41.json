@@ -1,0 +1,92 @@
+{
+  "format": 2,
+  "id": "travel-41",
+  "topic": "travel",
+  "lesson": 41,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo me siento cuando viajo",
+  "goal_es": "Vas a poder decir cómo te sientes cuando viajas, qué lugar te parece muy lindo y cómo quedas después de un viaje largo.",
+  "slots": [
+    {"id": "travelfeel", "type": "choice", "ask_es": "¿Cómo te sientes cuando viajas o sales de paseo?", "options": [
+      {"en": "happy", "es": "feliz", "say": "JA-pi"},
+      {"en": "free", "es": "libre", "say": "fri"},
+      {"en": "young", "es": "joven", "say": "iang"},
+      {"en": "relaxed", "es": "[relajado/a]", "say": "ri-LAKST"},
+      {"en": "calm", "es": "[tranquilo/a]", "say": "kam"},
+      {"en": "a little nervous", "es": "un poco [nervioso/a]", "say": "a LI-tol NER-vas"}
+    ]},
+    {"id": "thinkplace", "type": "choice", "ask_es": "¿Qué te parece muy lindo?", "options": [
+      {"en": "Chile", "es": "Chile", "say": "CHI-li"},
+      {"en": "the south", "es": "el sur", "say": "de sauz"},
+      {"en": "the north", "es": "el norte", "say": "de norz"},
+      {"en": "the desert", "es": "el desierto", "say": "de DE-sert"},
+      {"en": "the sea", "es": "el mar", "say": "de sii"},
+      {"en": "the countryside", "es": "el campo", "say": "de KAN-tri-said"}
+    ]},
+    {"id": "afterlong", "type": "choice", "ask_es": "¿Cómo quedas después de un viaje largo?", "options": [
+      {"en": "nothing hurts", "es": "no me duele nada", "say": "NA-zing jerts"},
+      {"en": "my back hurts", "es": "me duele la espalda", "say": "mai bak jerts"},
+      {"en": "my legs hurt", "es": "me duelen las piernas", "say": "mai legs jert"},
+      {"en": "my feet hurt", "es": "me duelen los pies", "say": "mai fiit jert"},
+      {"en": "my head hurts", "es": "me duele la cabeza", "say": "mai jed jerts"},
+      {"en": "I'm hungry", "es": "tengo hambre", "say": "aim JAN-gri"}
+    ]},
+    {"id": "take", "type": "choice", "ask_es": "¿Qué llevas siempre cuando viajas?", "options": [
+      {"en": "my phone", "es": "mi celular", "say": "mai foun"},
+      {"en": "my camera", "es": "mi cámara", "say": "mai KAM-ra"},
+      {"en": "a book", "es": "un libro", "say": "a buk"},
+      {"en": "a jacket", "es": "una chaqueta", "say": "a YA-ket"},
+      {"en": "a backpack", "es": "una mochila", "say": "a BAK-pak"},
+      {"en": "my pillow", "es": "mi almohada", "say": "mai PI-lou"},
+      {"en": "sunscreen", "es": "bloqueador solar", "say": "SAN-skrin"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I feel {travelfeel} when I travel.", "es": "Me siento {travelfeel} cuando viajo.", "say": "ai fiil {travelfeel} uen ai TRA-vel"},
+    {"id": "p2", "en": "I think {thinkplace} is very beautiful.", "es": "Creo que {thinkplace} es muy hermoso.", "say": "ai zink {thinkplace} is VE-ri BIU-ti-ful"},
+    {"id": "p3", "en": "After a long trip, {afterlong}.", "es": "Después de un viaje largo, {afterlong}.", "say": "AF-ter a long trip {afterlong}"},
+    {"id": "p4", "en": "Do you think it's far?", "es": "¿Crees que queda lejos?", "say": "du iu zink its far",
+     "reply": {"en": "I don't think so.", "es": "Creo que no.", "say": "ai dount zink sou"}},
+    {"id": "p5", "en": "So I always take {take}.", "es": "Por eso siempre llevo {take}.", "say": "sou ai OL-ueis teik {take}"}
+  ],
+  "words": [
+    {"en": "I feel", "es": "me siento", "say": "ai fiil"},
+    {"en": "I think", "es": "creo, pienso", "say": "ai zink"},
+    {"en": "beautiful", "es": "hermoso, hermosa, lindo, linda", "say": "BIU-ti-ful"},
+    {"en": "far", "es": "lejos", "say": "far"},
+    {"en": "So", "es": "así que, por eso", "say": "sou"}
+  ],
+  "tip": {
+    "id": "i-think",
+    "title_es": "Creo que: I think",
+    "scene_es": "Alguien te pregunta qué lugar te parece lindo.",
+    "phrases": ["p2"],
+    "focus": ["I think"],
+    "show": {"kind": "place"},
+    "text_es": "«I think» va al comienzo y después tu opinión. El «que» de «creo que» no se dice.",
+    "why_es": "En español decimos «Creo que el sur es muy hermoso». En inglés no hace falta nada entre I think y la opinión: «I think the south is very beautiful». Se puede poner that, pero casi nadie lo dice."
+  },
+  "hunt": [
+    {"en": "I feel", "es": "me siento", "say": "ai fiil"},
+    {"en": "I think", "es": "creo, pienso", "say": "ai zink"},
+    {"en": "home sweet home", "es": "hogar, dulce hogar", "say": "joum suiit joum", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "think", "options": ["think", "feel", "far"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How do you feel when you travel?", "es": "¿Cómo te sientes cuando viajas?", "say": "jau du iu fiil uen iu TRA-vel", "answer": "p1", "keywords": ["feel"]},
+    {"id": "q2", "en": "What place is very beautiful?", "es": "¿Qué lugar te parece muy lindo?", "say": "uat pleis is VE-ri BIU-ti-ful", "answer": "p2", "keywords": ["think"]},
+    {"id": "q3", "en": "How do you feel after a trip?", "es": "¿Cómo quedas después de un viaje?", "say": "jau du iu fiil AF-ter a trip", "answer": "p3", "keywords": ["after"]}
+  ],
+  "review": [
+    {"lesson": "travel-37", "phrase": "p1"},
+    {"lesson": "travel-2", "phrase": "p1"},
+    {"lesson": "travel-29", "phrase": "p3"}
+  ]
+}
