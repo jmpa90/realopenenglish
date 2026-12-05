@@ -358,6 +358,11 @@ def _report_interest(event, cfg, store, queue, headers, body):
     item = {"pk": "req#" + key, "state": "queued", "created": now, "updated": now}
     if label:
         item["label"] = label
+    # The broad topic the learner's words went to ("marketing digital" in the office topic): the screening call
+    # does not take it for "the same topic", so a topic of their own is written (docs/lesson-generator.md).
+    near = body.get("near")
+    if isinstance(near, str) and interest.ROW_RE.fullmatch(near) and len(near) <= 40 and not key.startswith("row:"):
+        item["near"] = near
     if known:   # a request that failed more than an hour ago starts again (the worker restarts its topic too)
         item.update(created=known.get("created", now), retries=int(known.get("retries", 0)) + 1)
         if known.get("topic") and interest.stale(store.get("gen#" + known["topic"])):

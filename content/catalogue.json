@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "about": "Interest catalogue. The site matches the learner's free Spanish text against these keywords (docs/content-spec.md, section 7). Keywords are lower case without accents; a trailing * means 'a word that starts like this'. 'sessions' is how far the topic goes on the spine (3 or 12). 'search_en' builds search links for daily contact. The generic topic has no keywords: content/interests.json feeds it.",
+  "about": "Interest catalogue. The site matches the learner's free Spanish text against these keywords (docs/content-spec.md, section 7). Keywords are lower case without accents; a trailing * means 'a word that starts like this'. 'sessions' is how far the topic goes on the spine (3 or 12). 'search_en' builds search links for daily contact. The generic topic has no keywords: content/interests.json feeds it. 'broad' lists the keywords of a topic that name a field of their own, which the topic only shelters: a learner who writes one gets the topic at once and a topic of their own is asked for (docs/lesson-generator.md, 'Where an interest goes').",
   "topics": [
     {
       "id": "soccer", "kind": "hobby", "name_es": "Fútbol", "emoji": "⚽", "sessions": 3,
@@ -15,7 +15,8 @@
     {
       "id": "fitness", "kind": "hobby", "name_es": "Deporte y ejercicio", "emoji": "🏃", "sessions": 3,
       "search_en": ["workout at home", "running tips"],
-      "keywords": ["deporte*", "ejercicio*", "gimnasio", "gym", "gim", "entren*", "pesas", "crossfit", "correr", "corro", "trot*", "running", "maraton*", "bicicleta", "bici", "ciclis*", "pedale*", "natacion", "nadar", "nado", "piscina", "yoga", "pilates", "tenis", "padel", "basquet*", "basket*", "voleibol", "volley", "voley", "caminar", "caminata*", "trekking", "senderismo", "subir cerros", "zumba", "boxeo", "artes marciales", "karate", "surf", "skate", "ski", "esqui*", "rugby", "handball", "golf", "atletismo"]
+      "keywords": ["deporte*", "ejercicio*", "gimnasio", "gym", "gim", "entren*", "pesas", "crossfit", "correr", "corro", "trot*", "running", "maraton*", "bicicleta", "bici", "ciclis*", "pedale*", "natacion", "nadar", "nado", "piscina", "yoga", "pilates", "tenis", "padel", "basquet*", "basket*", "voleibol", "volley", "voley", "caminar", "caminata*", "trekking", "senderismo", "subir cerros", "zumba", "boxeo", "artes marciales", "karate", "surf", "skate", "ski", "esqui*", "rugby", "handball", "golf", "atletismo"],
+      "broad": ["bicicleta", "bici", "ciclis*", "pedale*", "natacion", "nadar", "nado", "piscina", "yoga", "pilates", "tenis", "padel", "basquet*", "basket*", "voleibol", "volley", "voley", "trekking", "senderismo", "subir cerros", "zumba", "boxeo", "artes marciales", "karate", "surf", "skate", "ski", "esqui*", "rugby", "handball", "golf", "atletismo"]
     },
     {
       "id": "cooking", "kind": "hobby", "name_es": "Cocina", "emoji": "🍳", "sessions": 3,
@@ -45,12 +46,14 @@
     {
       "id": "reading", "kind": "hobby", "name_es": "Libros y lectura", "emoji": "📚", "sessions": 3,
       "search_en": ["book review", "short stories for beginners"],
-      "keywords": ["libro*", "leer", "leyendo", "lectura*", "lector*", "novela*", "cuento*", "poesia", "poema*", "literatura", "comic*", "manga", "mangas", "biblioteca", "kindle", "audiolibro*", "escribir", "escritor*", "club de lectura", "harry potter", "ciencia ficcion"]
+      "keywords": ["libro*", "leer", "leyendo", "lectura*", "lector*", "novela*", "cuento*", "poesia", "poema*", "literatura", "comic*", "manga", "mangas", "biblioteca", "kindle", "audiolibro*", "escribir", "escritor*", "club de lectura", "harry potter", "ciencia ficcion"],
+      "broad": ["escribir", "escritor*"]
     },
     {
       "id": "pets", "kind": "hobby", "name_es": "Gatos y mascotas", "emoji": "🐱", "sessions": 12,
       "search_en": ["funny cats", "cat videos"],
       "keywords": ["gato*", "gatito*", "gata", "gatuno*", "michi*", "mascota*", "perro*", "perrito*", "perra", "cachorro*", "animal*", "veterinari*", "pajaro*", "loro*", "conejo*", "hamster", "pez", "peces", "acuario", "caballo*", "equitacion", "perrhijo*"],
+      "broad": ["veterinari*", "caballo*", "equitacion", "acuario"],
       "gate": {"ask_es": "¿Tienes mascota?", "options": [
         {"id": "yes", "es": "Sí"},
         {"id": "loved", "es": "No es mío, pero hay un animal que quiero mucho", "variant": true},
@@ -74,12 +77,14 @@
     {
       "id": "cars", "kind": "hobby", "name_es": "Autos y motos", "emoji": "🚗", "sessions": 3,
       "search_en": ["car review", "car restoration"],
-      "keywords": ["auto", "autos", "automovil*", "moto", "motos", "motocicleta*", "mecanic*", "motor*", "tuerca*", "tuning", "rally", "motogp", "moto gp", "nascar", "camioneta*", "4x4", "jeep", "toyota", "karting", "kart", "drift*", "carrocer*", "motoquer*", "fierrero*"]
+      "keywords": ["auto", "autos", "automovil*", "moto", "motos", "motocicleta*", "mecanic*", "motor*", "tuerca*", "tuning", "rally", "motogp", "moto gp", "nascar", "camioneta*", "4x4", "jeep", "toyota", "karting", "kart", "drift*", "carrocer*", "motoquer*", "fierrero*"],
+      "broad": ["mecanic*"]
     },
     {
       "id": "crafts", "kind": "hobby", "name_es": "Manualidades y tejido", "emoji": "🧶", "sessions": 3,
       "search_en": ["knitting for beginners", "easy crafts"],
-      "keywords": ["manualidad*", "tejer", "tejo", "tejido*", "tejiendo", "crochet", "croche", "palillos", "lana*", "bordar", "bordado*", "coser", "costura*", "maquina de coser", "pintar", "pintura*", "dibuj*", "artesani*", "ceramica", "greda", "madera*", "muebles", "origami", "scrapbook*", "macrame", "bisuteria", "joyeria", "diy", "bricolaje", "amigurumi*", "patchwork", "arte", "acuarela*"]
+      "keywords": ["manualidad*", "tejer", "tejo", "tejido*", "tejiendo", "crochet", "croche", "palillos", "lana*", "bordar", "bordado*", "coser", "costura*", "maquina de coser", "pintar", "pintura*", "dibuj*", "artesani*", "ceramica", "greda", "madera*", "muebles", "origami", "scrapbook*", "macrame", "bisuteria", "joyeria", "diy", "bricolaje", "amigurumi*", "patchwork", "arte", "acuarela*"],
+      "broad": ["pintar", "pintura*", "dibuj*", "arte", "acuarela*", "ceramica", "greda", "madera*", "muebles", "origami", "bisuteria", "joyeria"]
     },
     {
       "id": "family", "kind": "life", "name_es": "Familia", "emoji": "👪", "sessions": 3,
@@ -104,17 +109,20 @@
     {
       "id": "office", "kind": "job", "name_es": "Oficina y administración", "emoji": "🗂️", "sessions": 3,
       "search_en": ["office day in the life", "business English for beginners"],
-      "keywords": ["oficina*", "administra*", "secretari*", "asistente*", "recepcionista", "contab*", "contador*", "finanzas", "financier*", "banco*", "bancari*", "recursos humanos", "rrhh", "rr hh", "excel", "planilla*", "reunion*", "correo*", "email*", "mail", "informes", "gerente*", "jefe*", "jefa", "jefatura", "ejecutiv*", "analista*", "abogad*", "estudio juridico", "ingenier*", "proyectos", "project manager", "logistica", "adquisiciones", "auditor*", "marketing", "publicidad", "comunicaciones", "periodis*", "funcionari*", "municipalidad", "sector publico"]
+      "keywords": ["oficina*", "administra*", "secretari*", "asistente*", "recepcionista", "contab*", "contador*", "finanzas", "financier*", "banco*", "bancari*", "recursos humanos", "rrhh", "rr hh", "excel", "planilla*", "reunion*", "correo*", "email*", "mail", "informes", "gerente*", "jefe*", "jefa", "jefatura", "ejecutiv*", "analista*", "abogad*", "estudio juridico", "ingenier*", "proyectos", "project manager", "logistica", "adquisiciones", "auditor*", "marketing", "publicidad", "comunicaciones", "periodis*", "funcionari*", "municipalidad", "sector publico"],
+      "broad": ["contab*", "contador*", "finanzas", "financier*", "banco*", "bancari*", "recursos humanos", "rrhh", "rr hh", "abogad*", "estudio juridico", "ingenier*", "logistica", "adquisiciones", "auditor*", "marketing", "publicidad", "comunicaciones", "periodis*"]
     },
     {
       "id": "sales", "kind": "job", "name_es": "Ventas y atención de público", "emoji": "🛍️", "sessions": 3,
       "search_en": ["customer service English", "at the store English"],
-      "keywords": ["venta*", "vendo", "vender", "vendedor*", "atencion al cliente", "atencion de publico", "atencion a publico", "call center", "callcenter", "cajer*", "caja", "tienda*", "retail", "supermercado", "comercio", "cliente", "clientes", "promotor*", "reponedor*", "corredor de propiedades", "corredora de propiedades", "inmobiliari*", "seguros", "farmacia", "mall", "vitrina*", "mostrador"]
+      "keywords": ["venta*", "vendo", "vender", "vendedor*", "atencion al cliente", "atencion de publico", "atencion a publico", "call center", "callcenter", "cajer*", "caja", "tienda*", "retail", "supermercado", "comercio", "cliente", "clientes", "promotor*", "reponedor*", "corredor de propiedades", "corredora de propiedades", "inmobiliari*", "seguros", "farmacia", "mall", "vitrina*", "mostrador"],
+      "broad": ["corredor de propiedades", "corredora de propiedades", "inmobiliari*", "seguros"]
     },
     {
       "id": "health", "kind": "job", "name_es": "Salud", "emoji": "🩺", "sessions": 3,
       "search_en": ["English for nurses", "a day in the life of a nurse"],
-      "keywords": ["salud", "enfermer*", "medic*", "doctor", "doctora", "doctores", "hospital*", "clinica*", "consultorio", "cesfam", "posta", "paramedic*", "tens", "kinesiolog*", "kine", "dentista*", "odontolog*", "matron*", "nutricionista*", "nutricion", "psicolog*", "fonoaudiolog*", "terapeuta*", "terapia ocupacional", "paciente*", "cuidador*", "cuido a", "adultos mayores", "farmaceutic*", "urgencia*", "ambulancia", "samu"]
+      "keywords": ["salud", "enfermer*", "medic*", "doctor", "doctora", "doctores", "hospital*", "clinica*", "consultorio", "cesfam", "posta", "paramedic*", "tens", "kinesiolog*", "kine", "dentista*", "odontolog*", "matron*", "nutricionista*", "nutricion", "psicolog*", "fonoaudiolog*", "terapeuta*", "terapia ocupacional", "paciente*", "cuidador*", "cuido a", "adultos mayores", "farmaceutic*", "urgencia*", "ambulancia", "samu"],
+      "broad": ["kinesiolog*", "kine", "dentista*", "odontolog*", "matron*", "nutricionista*", "nutricion", "psicolog*", "fonoaudiolog*", "terapeuta*", "terapia ocupacional", "farmaceutic*"]
     },
     {
       "id": "teaching", "kind": "job", "name_es": "Educación", "emoji": "🍎", "sessions": 3,
@@ -124,7 +132,8 @@
     {
       "id": "trades", "kind": "job", "name_es": "Construcción y oficios", "emoji": "🔧", "sessions": 3,
       "search_en": ["construction time lapse", "how to fix"],
-      "keywords": ["construccion", "construir", "constructor*", "obra", "obras", "maestro", "maestros", "albanil*", "electricista*", "electricidad", "gasfiter*", "plomer*", "carpinter*", "soldador*", "soldadura", "soldar", "pintor*", "jornal*", "contratista*", "ceramista*", "instalador*", "mantencion", "mantenimiento", "reparacion*", "reparar", "arreglar", "arreglo*", "herramienta*", "taladro", "operario*", "operador*", "fabrica", "bodega", "bodeguero", "mineria", "minero*", "mina", "faena*", "turnos", "prevencion de riesgos", "prevencionista*", "topograf*", "arquitect*", "guardia*", "seguridad"]
+      "keywords": ["construccion", "construir", "constructor*", "obra", "obras", "maestro", "maestros", "albanil*", "electricista*", "electricidad", "gasfiter*", "plomer*", "carpinter*", "soldador*", "soldadura", "soldar", "pintor*", "jornal*", "contratista*", "ceramista*", "instalador*", "mantencion", "mantenimiento", "reparacion*", "reparar", "arreglar", "arreglo*", "herramienta*", "taladro", "operario*", "operador*", "fabrica", "bodega", "bodeguero", "mineria", "minero*", "mina", "faena*", "turnos", "prevencion de riesgos", "prevencionista*", "topograf*", "arquitect*", "guardia*", "seguridad"],
+      "broad": ["mineria", "minero*", "mina", "prevencion de riesgos", "prevencionista*", "topograf*", "arquitect*", "guardia*", "seguridad"]
     },
     {
       "id": "driving", "kind": "job", "name_es": "Transporte y reparto", "emoji": "🚚", "sessions": 3,

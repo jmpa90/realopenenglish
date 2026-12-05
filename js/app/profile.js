@@ -38,6 +38,7 @@ views.yo = () => {
           <p><button class="btn btn-ghost btn-sm" data-a="animalEdit">Cambiar de animal</button></p>`
       : `<p class="small soft">Un animal que va contigo en esta página. Es opcional.</p><p><button class="btn btn-ghost btn-sm" data-a="animalEdit">Elegir un animal</button></p>`}</div>
       <div class="card"><h3>Mis temas</h3><div class="chips">${L.myTopics(user).map(id => `<span class="chip on">${topicLabelPlain(id)}</span>`).join('')}${rows.map(r => `<span class="chip on">⭐ ${esc(r.name_es)}</span>`).join('')}</div>
+        ${ownList()}
         ${user.about ? `<p class="small soft">Lo que me contaste: «${esc(user.about)}»</p>` : ''}
         <p><button class="btn btn-ghost btn-sm" data-a="topicsEdit">Cambiar mis temas</button></p></div>
       <div class="card"><h3>Lo que sé de ti</h3><p class="small soft">Tus frases se arman con esto. Puedes cambiarlo cuando quieras.</p>${knownFacts() || '<p class="soft">Todavía nada. Aparece aquí cuando respondas las preguntas de tu primera clase.</p>'}</div>
@@ -81,9 +82,36 @@ A.delAcct = async () => {
   try { if ((await api('/api/me/delete', 'POST', { confirm: 'ELIMINAR' })).ok) { writeLocal(LKEY, null); location.href = '/'; } } catch (e) {}
 };
 views.topics = () => `<h2 class="q">Mis temas</h2><p class="soft">Toca los que más se parezcan a ti. Puedes elegir varios; en cada clase eliges con cuál la haces.</p>
+    <div class="card" id="topicAddCard"><h3>¿No está tu tema?</h3><p class="small soft">Escríbelo con tus palabras, en español, y te digo dónde lo vemos.</p>
+      <input class="field" id="topicAdd" aria-label="Tu tema, con tus palabras" maxlength="40" placeholder="Por ejemplo: marketing digital" autocomplete="off">
+      <p><button class="btn btn-ghost btn-sm" data-a="topicAdd">Agregar</button></p>
+      ${ui.addMsg ? `<div class="notice small" id="topicAddMsg">${ui.addMsg}</div>` : ''}${ownList()}</div>
     ${topicChips(L.myTopics(user), 'topicToggle')}<div class="nav-row"><span></span><button class="btn btn-primary" data-a="tab" data-v="yo" ${L.myTopics(user).length + user.interests.length ? '' : 'disabled'}>Listo</button></div>
     ${L.myTopics(user).length + user.interests.length ? '' : '<p class="small soft why" id="offWhy">Para seguir, toca al menos un tema.</p>'}`;
-A.topicsEdit = () => go('topics');
+A.topicsEdit = () => go('topics', { addMsg: '' });
+/* A topic in the learner's own words: it goes to the topics it matches, said in one line each; a broad match and
+   words that match nothing are also asked for as a topic of their own (js/app/generated.js). */
+A.topicAdd = () => {
+  const text = ($('topicAdd').value || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  if (text.length < 3) { ui.addMsg = 'Escribe tu tema con una o dos palabras.'; return render(true); }
+  const keep = o => { user.own = user.own.filter(x => !(x.t === o.t && L.normText(x.w) === L.normText(o.w))).concat(o).slice(-8); };
+  const found = L.finds(text, C.cat).filter(o => o.t !== 'my-interest'), said = [];
+  const rows = found.length ? [] : L.findRows(text, C.interests);
+  const more = ' Si podemos, además te preparamos clases propias y te avisamos en «Hoy».';
+  for (const o of found) {
+    if (!user.topics.includes(o.t)) user.topics = user.topics.concat(o.t);
+    if (o.t === 'pets') user.petPick = 1;
+    keep(o); said.push(findLine(o) + '.' + (o.b ? more : ''));
+  }
+  if (!found.length && rows.length && (!user.interests.length || user.interests[0] === rows[0].t.slice(4))) {
+    user.interests = [rows[0].t.slice(4)]; keep(rows[0]); said.push(findLine(rows[0]) + '.' + more);
+  } else if (!found.length) {
+    const o = { t: '', w: text.slice(0, 1).toUpperCase() + text.slice(1), b: 1 };
+    keep(o); said.push(findLine(o) + '. Lo anotamos: si podemos prepararlas, te avisamos en «Hoy».');
+  }
+  ui.addMsg = said.map(x => `<span>${x}</span>`).join('<br>');
+  save(); genReport(true).catch(() => {}); render(true);
+};
 A.topicToggle = el => {
   const id = el.dataset.v, on = !L.myTopics(user).includes(id);
   user.topics = on ? user.topics.filter(x => x !== id).concat(id) : user.topics.filter(x => x !== id);

@@ -8,14 +8,15 @@
    the phone as they are given (SKEY), so a reload or the back button never loses them. */
 let ob = null;
 const obSteps = () => (ob.v1 ? ['v1'] : []).concat(['name', 'about', 'topics']);
-const obSave = () => { if (ob) writeLocal(SKEY, { step: ob.step, v1: ob.v1, name: ob.name, door: ob.door, about: ob.about, topics: ob.topics, interests: ob.interests,
+const obSave = () => { if (ob) writeLocal(SKEY, { step: ob.step, v1: ob.v1, name: ob.name, door: ob.door, about: ob.about, topics: ob.topics, interests: ob.interests, finds: ob.finds,
   unmatched: ob.unmatched, picker: ob.picker, matchedFor: ob.matchedFor, petPick: ob.petPick }); };
 function startOnboarding(from, saved) {
   ob = { step: 0, v1: !!from, name: from ? from.name : (account && account.display_name) || '', door: from ? from.door : '',
-    about: from ? from.about : '', topics: [], interests: [], unmatched: false, picker: false, matchedFor: null };
+    about: from ? from.about : '', topics: [], interests: [], finds: [], unmatched: false, picker: false, matchedFor: null };
   if (saved && typeof saved === 'object' && typeof saved.name === 'string') {   // a first run that was left half-way
     for (const k of ['name', 'about', 'door']) if (typeof saved[k] === 'string') ob[k] = saved[k];
     for (const k of ['topics', 'interests']) if (Array.isArray(saved[k])) ob[k] = saved[k].filter(x => typeof x === 'string');
+    if (Array.isArray(saved.finds)) ob.finds = saved.finds.filter(o => o && typeof o.w === 'string' && typeof o.t === 'string').map(o => ({ t: o.t, w: o.w.slice(0, 40), b: o.b ? 1 : 0 }));
     ob.v1 = ob.v1 || !!saved.v1; ob.unmatched = !!saved.unmatched; ob.picker = !!saved.picker; ob.petPick = !!saved.petPick; ob.matchedFor = typeof saved.matchedFor === 'string' ? saved.matchedFor : null;
     ob.step = Math.max(0, Math.min(obSteps().length - 1, saved.step | 0));
     while (ob.step > 0 && !obOkAt(ob.step - 1)) ob.step--;
@@ -50,11 +51,13 @@ const OB = {
     const rows = ob.interests.map(id => C.interests.rows.find(r => r.id === id)).filter(Boolean);
     const chosen = ob.topics.map(id => `<button class="chip on" data-a="obDrop" data-v="${id}" aria-label="Quitar ${esc(topic(id).name_es)}"><span>${topicLabelPlain(id)}${hasAny(id) ? '' : ' <span class="tag">pronto</span>'} <span aria-hidden="true">✕</span></span></button>`)
       .concat(rows.map(r => `<button class="chip on" data-a="obDropRow" data-v="${r.id}" aria-label="Quitar ${esc(r.name_es)}"><span><span aria-hidden="true">⭐</span> ${esc(r.name_es)}${hasAny('my-interest') ? '' : ' <span class="tag">pronto</span>'} <span aria-hidden="true">✕</span></span></button>`)).join('');
+    const said = obFinds().map(o => [findLine(o), o.b || /^row:/.test(o.t)]).filter(x => x[0]);
     const pronto = ob.topics.some(id => !hasAny(id)) || (rows.length && !hasAny('my-interest'));
     const first = firstTopic(), several = ob.topics.length + rows.length > 1;
-    return `${ob.unmatched ? '<h2 class="q">Elige tus temas</h2><p>Todavía no tengo clases sobre eso. Elige lo que más se parezca a ti:</p>'
+    return `${ob.unmatched ? '<h2 class="q">Elige tus temas</h2><p>Todavía no tengo clases sobre eso. Lo anotamos: si podemos prepararlas, te avisamos en tu inicio. Mientras tanto, elige lo que más se parezca a ti:</p>'
       : chosen ? '<h2 class="q">Tus clases van a tratar de:</h2>' : '<h2 class="q">Elige tus temas</h2><p class="soft">Toca los que más se parezcan a ti. Puedes elegir varios.</p>'}
         ${chosen ? `<div class="chips">${chosen}</div><p class="small soft">Toca un tema para quitarlo.</p>` : ''}
+        ${said.length ? `<div id="obFinds">${said.map(x => `<p class="small">${x[0]}.${x[1] ? ' <span class="soft">Si podemos, además te preparamos clases propias y te avisamos en tu inicio.</span>' : ''}</p>`).join('')}</div>` : ''}
         ${rows.map(r => `<div class="notice small">Todavía no tengo clases hechas a mano sobre ${esc(r.name_es)}. Tengo tres clases generales que hablan de eso, y después seguimos con tu día a día.</div>`).join('')}
         ${pronto ? '<div class="notice small">Los temas marcados «pronto» todavía se están escribiendo. Mientras llegan, tus clases usan otro de tus temas.</div>' : ''}
         ${chosen ? `<div class="card warm" id="firstClass"><p><b>Tu primera clase dura unos seis minutos.</b> Todo se dice en voz alta, a tu ritmo, y nadie te pone nota.</p>
@@ -62,6 +65,8 @@ const OB = {
         ${ob.picker ? topicChips(ob.topics, 'obToggle') : '<p><button class="btn btn-ghost btn-sm" data-a="obPicker">Elegir otros temas</button></p>'}`;
   }
 };
+// What the learner wrote and where it went, for the topics still chosen (docs/lesson-generator.md, "Where an interest goes").
+const obFinds = () => (ob.finds || []).filter(o => (/^row:/.test(o.t) ? ob.interests.includes(o.t.slice(4)) : ob.topics.includes(o.t)));
 const topicLabelPlain = id => `<span>${emo(topic(id).emoji)}${esc(topic(id).name_es)}</span>`;
 views.onb = () => {
   if (!ob) return '';
@@ -80,6 +85,9 @@ function obMatch() {
   const t = all.filter(id => id !== 'pets' || !gone), liked = gone && all.includes('pets') ? L.likedAnimals(ob.about) : '';
   const r = (liked ? [liked] : []).concat(L.matchInterests(ob.about, C.interests).filter(row => !t.some(id => topic(id).row === row) && row !== liked));   // a topic written for the row wins
   ob.topics = t.slice(0, 5); ob.interests = r.slice(0, 1);
+  // The learner's own words for each match: said on the next screen, kept with the profile.
+  ob.finds = L.finds(ob.about, C.cat).filter(o => ob.topics.includes(o.t) && (o.t !== 'pets' || !gone))
+    .concat(L.findRows(ob.about, C.interests).filter(o => ob.interests.includes(o.t.slice(4)))).slice(0, 8);
   ob.unmatched = ob.about.trim().length > 0 && !t.length && !r.length;   // spec 7.2: kept for the owner
   ob.picker = !t.length && !r.length; ob.matchedFor = ob.about;
 }
@@ -112,8 +120,9 @@ async function obFinish() {
   const p = L.newProfile(), first = firstTopic();
   p.name = L.cleanValue(ob.name, 30); p.door = ob.door; p.about = ob.about.trim().slice(0, 600); p.unmatched = ob.unmatched;
   p.topics = ob.topics.slice(); p.interests = ob.interests.slice(); p.petPick = ob.petPick && p.topics.includes('pets') ? 1 : 0;
-  p.set = L.doorDefaults(ob.door);
+  p.set = L.doorDefaults(ob.door); p.own = obFinds(); p.ownV = 1;
   user = p; ob = null; writeLocal(SKEY, null); relearn(); save();
+  genReport(true).catch(() => {});   // asked for now, while the learner takes the first class
   try {
     if (first) { ui.firstRun = true; await A.start({ dataset: { v: first + '-1' } }); }   // straight into the first class
     else await startApp();

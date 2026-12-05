@@ -149,7 +149,8 @@ class Worker:
             req.setdefault("label", text)   # what the page says while the topic is written
         else:
             text = req.get("label") or key
-        topics = [{"id": t["id"], "name_es": t["name_es"]} for t in cat["topics"]] + \
+        # The broad topic the learner's words went to is not "the same topic": it only sheltered them.
+        topics = [{"id": t["id"], "name_es": t["name_es"]} for t in cat["topics"] if t["id"] != req.get("near")] + \
                  [{"id": t["id"], "name_es": t["name_es"]} for t in self.generated()]
         try:
             r = self.claude().call(system=prompts.SCREEN_SYSTEM, user=prompts.screen_user(text, topics),

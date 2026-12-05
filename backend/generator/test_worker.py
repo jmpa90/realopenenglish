@@ -342,6 +342,19 @@ class Pipeline(unittest.TestCase):
         self.report("row:cats")       # a row the pets gate routes to: the generic topic is deliberate there
         self.assertEqual((self.store.items["req#row:cats"]["state"], self.claude.calls), ("declined", []))
 
+    def test_the_broad_topic_the_words_went_to_is_not_listed_as_existing(self):
+        self.make({**SCREEN_OK, "slug": "digital-marketing", "name_es": "Marketing digital", "kind": "job"})
+        self.store.put({"pk": "req#marketing digital", "state": "queued", "created": 1, "updated": 1,
+                        "label": "marketing digital", "near": "office"})
+        self.w.handle({"Records": [{"body": json.dumps({"key": "marketing digital"})}]})
+        user = self.claude.calls[0]["user"]
+        self.assertIn("«marketing digital»", user)
+        self.assertNotIn("office (", user)
+        self.assertIn("sales (", user)
+        self.assertEqual(self.store.items["req#marketing digital"]["topic"], "gen-digital-marketing")
+        self.assertEqual(self.store.items["gen#gen-digital-marketing"]["kind"], "job")
+        self.assertIn("wider topic", prompts.SCREEN_SYSTEM)
+
     def test_a_row_sends_its_spanish_name_and_takes_the_rows_keywords(self):
         self.make({**SCREEN_OK, "slug": "chess", "name_es": "Ajedrez"})
         self.report("row:chess")

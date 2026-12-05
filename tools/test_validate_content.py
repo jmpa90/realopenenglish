@@ -351,6 +351,11 @@ class ValidatorTest(unittest.TestCase):
         self.rejects("search_en", lambda d: d["topics"][0].pop("search_en"), f)
         self.rejects("already in", lambda d: d["topics"][0]["keywords"].append("ferrari"), f)
         self.rejects("exactly one topic must have kind: generic", lambda d: d["topics"].pop(), f)
+        # 'broad': keywords of the topic itself that only shelter a field of their own (docs/lesson-generator.md)
+        office = lambda d: next(t for t in d["topics"] if t["id"] == "office")
+        self.rejects("broad: a list of this topic's own keywords", lambda d: office(d)["broad"].append("futbol"), f)
+        self.rejects("broad: a list of this topic's own keywords", lambda d: office(d).update(broad=[]), f)
+        self.rejects("every keyword is broad", lambda d: office(d).update(broad=list(office(d)["keywords"])), f)
 
     # ----- lexicon: shared file plus one file per batch -----
     def test_batch_lexicon(self):

@@ -229,7 +229,9 @@ slug: the interest in English, 1 to 3 lower-case words joined by hyphens, the mo
 ("astronomy", "beekeeping", "bird-watching"); the same interest written differently must get the same slug.
 name_es: its usual Spanish name in Chile, without an article, at most 30 characters ("Astronomía").
 kind: "job" when it is a trade or profession, "hobby" otherwise.
-If it is the same as one of the existing topics listed in the request, ok is false and reason is "existing:<id>"."""
+If it is the same as one of the existing topics listed in the request, ok is false and reason is "existing:<id>". \
+A wider topic that merely includes it is not the same: "yoga" is not "Deporte y ejercicio", and "contabilidad" is \
+not "Oficina y administración"."""
 
 
 def screen_user(text, topics):

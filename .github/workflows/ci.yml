@@ -171,6 +171,7 @@ jobs:
           check /terminos.html 'Términos de uso' || fail=1
           check /404.html 'Volver al inicio' || fail=1
           check /js/logic.js 'buildHandoff' || fail=1
+          check /js/own.js 'genWants' || fail=1
           check /js/app/handoff.js 'handoffCard' || fail=1
           check /js/player.js 'listenAns' || fail=1
           check /js/app/landing.js 'introSlot' || fail=1

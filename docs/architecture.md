@@ -6,7 +6,8 @@ except `js/logic.js` and `js/player.js` (under 800; see the end).
 ## The page (no build step)
 
 `index.html` loads, in this order: `js/logic.js` (everything without the DOM, `window.YE`, also `require`d by
-Node in `tests/logic.test.js`), the 19 files of `js/app/` (the screens), and `js/player.js` (the lesson
+Node in `tests/logic.test.js`), `js/own.js` (where a learner's own words go: it adds its functions to `window.YE`, and
+Node `require`s it in place of `js/logic.js`), the 19 files of `js/app/` (the screens), and `js/player.js` (the lesson
 player). `intro/` is fetched by the landing only. CI uploads `js/` recursively with `no-cache`, as before.
 
 The files of `js/app/` are **classic scripts that share one scope**: a top-level `const`, `let` or `function`
@@ -22,7 +23,7 @@ use any); `boot.js` is last and publishes `window.YEApp` for `js/player.js`.
 | `content.js` | content files, lessons for this learner, Tu repaso / Tu minuto | `home.js` | "Hoy" |
 | `speech.js` | voices, listening, copy | `progress.js` | "Mis frases", "Mi avance" |
 | `render.js` | `render`, `go`, focus, click dispatch, back button | `profile.js` | "Sobre mí" |
-| `landing.js` | landing and intro | `generated.js` | topics written for an interest |
+| `landing.js` | landing and intro | `generated.js` | topics written for an interest; where the learner's own words went |
 | `setup.js` | first run | `sample.js` | the owner's sample week |
 | `classes.js` | classes done, references, what the tutor said | `boot.js` | entering, boot, `window.YEApp` |
 | `animal.js` | the animal and its keepsakes | `handoff.js` | the spoken class with ChatGPT |
