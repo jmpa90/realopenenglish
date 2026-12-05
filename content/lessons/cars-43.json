@@ -1,0 +1,52 @@
+{
+  "format": 2,
+  "id": "cars-43",
+  "topic": "cars",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Qué te parece este auto?",
+  "goal_es": "Vas a poder preguntar qué le parece un auto a otra persona, dar tu opinión, decir dónde te sientes más a gusto y no estar de acuerdo con suavidad.",
+  "slots": [
+    {"id": "opin", "type": "choice", "ask_es": "Imagina un auto que pasa. ¿Qué te parece?", "options": [{"en": "beautiful", "es": "hermoso", "say": "BIU-ti-ful"}, {"en": "perfect", "es": "perfecto", "say": "PER-fekt"}, {"en": "too big", "es": "demasiado grande", "say": "tu big"}, {"en": "too small", "es": "demasiado chico", "say": "tu smol"}, {"en": "too loud", "es": "demasiado ruidoso", "say": "tu laud"}, {"en": "very fast", "es": "muy rápido", "say": "VE-ri fast"}]},
+    {"id": "safein", "type": "choice", "ask_es": "¿Dónde te sientes más [seguro/a]?", "options": [{"en": "a big car", "es": "un auto grande", "say": "a big kar"}, {"en": "a small car", "es": "un auto chico", "say": "a smol kar"}, {"en": "a truck", "es": "una camioneta", "say": "a trak"}, {"en": "a taxi", "es": "un taxi", "say": "a TAK-si"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "What do you think of this new car?", "es": "¿Qué te parece este auto nuevo?", "say": "uat du iu zink ov dis nu kar", "reply": {"en": "I think it's beautiful.", "es": "Creo que es hermoso.", "say": "ai zink its BIU-ti-ful"}},
+    {"id": "p2", "en": "I think it's {opin}.", "es": "Creo que es {opin}.", "say": "ai zink its {opin}"},
+    {"id": "p3", "en": "I feel safe in {safein}.", "es": "Me siento [seguro/a] en {safein}.", "say": "ai fiil seif in {safein}"},
+    {"id": "p4", "en": "I don't think so. It's too big.", "es": "Yo creo que no. Es demasiado grande.", "say": "ai dount zink sou its tu big"},
+    {"id": "p5", "en": "Maybe it's not a car for the city.", "es": "Quizás no es un auto para la ciudad.", "say": "MEI-bi its nat a kar for de SI-ti"}
+  ],
+  "words": [
+    {"en": "new", "es": "nuevo, nueva", "say": "nu"},
+    {"en": "safe", "es": "seguro, segura", "say": "seif"},
+    {"en": "Maybe", "es": "quizás, a lo mejor", "say": "MEI-bi"},
+    {"en": "city", "es": "ciudad", "say": "SI-ti", "note_es": "Too big for the city: demasiado grande para la ciudad."}
+  ],
+  "tip": {"id": "dont-think-so", "title_es": "Yo creo que no: I don't think so", "scene_es": "Alguien dice que ese auto es perfecto para ti.", "phrases": ["p4"], "focus": ["so"], "show": {"kind": "place"}, "text_es": "Para no estar de acuerdo, con suavidad: «I don't think so», yo creo que no."},
+  "listen": {"title_es": "Dos amigos miran un auto", "lines": [{"who": "a", "en": "What do you think of this car?", "es": "¿Qué te parece este auto?", "say": "uat du iu zink ov dis kar"}, {"who": "b", "en": "I think it's beautiful.", "es": "Creo que es hermoso.", "say": "ai zink its BIU-ti-ful"}, {"who": "a", "en": "I don't think so. It's too big.", "es": "Yo creo que no. Es demasiado grande.", "say": "ai dount zink sou its tu big"}, {"who": "b", "en": "Maybe. But I love big cars.", "es": "Quizás. Pero me encantan los autos grandes.", "say": "MEI-bi bat ai lav big kars"}], "about_es": ["De un auto", "De una película", "Del almuerzo"]},
+  "hunt": [
+    {"en": "Maybe", "es": "quizás", "say": "MEI-bi"},
+    {"en": "safe", "es": "seguro, segura", "say": "seif"},
+    {"en": "not bad", "es": "nada mal", "say": "nat bad", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "think", "options": ["think", "city", "safe"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What do you think of it?", "es": "¿Qué te parece?", "say": "uat du iu zink ov it", "answer": "p2", "keywords": ["think"]},
+    {"id": "q2", "en": "Where do you feel safe?", "es": "¿Dónde te sientes [seguro/a]?", "say": "uer du iu fiil seif", "answer": "p3", "keywords": ["feel", "safe"]},
+    {"id": "q3", "en": "Is it good for the city?", "es": "¿Es bueno para la ciudad?", "say": "is it gud for de SI-ti", "answer": "p5", "keywords": ["maybe", "not"]}
+  ],
+  "review": [
+    {"lesson": "cars-41", "phrase": "p1"},
+    {"lesson": "cars-41", "phrase": "p2"},
+    {"lesson": "cars-8", "phrase": "p1"}
+  ]
+}
