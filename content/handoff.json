@@ -2,7 +2,7 @@
   "format": 2,
   "about": "Text the site sends to the learner's ChatGPT: a conversation, not a second class. docs/chatgpt-class.md explains the design, the stages, every placeholder, the cut order, the summary the tutor writes and the two-tap report.",
   "url": "https://chatgpt.com/?q=",
-  "max_chars": 4600,
+  "max_chars": 6200,
   "stages": {
     "about": "Which conversation a class gets: by its week (unit 1 to 12), one stage further for the door in 'ahead'. minutes is what the text and the page say; sell is the page's line about what the learner will do.",
     "by_unit": [
@@ -57,6 +57,30 @@
     "12": "tú eres Sam, alguien que acabo de conocer en un viaje y que tiene tiempo: pídeme que le cuente mi historia y hazme tres preguntas mientras la cuento.",
     "minuto": "te presento a Sam, que solo habla inglés: yo le cuento de mí con mis frases, las que quiera y en el orden que quiera, como un minuto; Sam reacciona a lo que oye y al final me hace dos preguntas que mis frases contestan."
   },
+  "scenes_more": {
+    "about": "The second scene of each week (PARA SEGUIR, b): the same situation turned, never a new grammar. Sam is the tutor's character.",
+    "1": "tú eres Sam otra vez, pero te confundes a propósito con algo mío (otro nombre, otro equipo, otra cosa) y yo te corrijo con mi frase. Di cada pregunta también en español.",
+    "2": "al revés: tú, Sam, me cuentas tu semana con frases como las mías, cambiando un detalle; yo contesto «me too» o «no» y te pregunto «and you?». Di cada frase también en español.",
+    "3": "tú eres Sam, el vecino, y tocas mi puerta: se te cortó la luz. Hablas un poco rápido para que yo use «Sorry?» y «Slowly, please»; me preguntas qué me gusta y yo te pregunto de vuelta.",
+    "4": "tú eres Sam y me llamas para juntarnos: pídeme mi número y a qué hora puedo. Repite mal un número o una hora a propósito y yo te corrijo.",
+    "5": "tú eres Sam y te confundes con mi gente: dices algo equivocado de alguien que nombran mis frases (otro lugar, otra cosa que hace) y yo te corrijo. Solo de quienes nombran mis frases.",
+    "6": "tú eres Sam y mañana vas a vivir un día mío en mi lugar: pregúntame qué hago primero, después y en la noche para no equivocarte; repite mal un paso y yo te corrijo.",
+    "7": "es una videollamada con mala señal: tú, Sam, me preguntas qué estoy haciendo y dónde estoy; a veces no me oyes («Sorry?») y yo repito. Después adivinas qué hago.",
+    "8": "estamos en una tienda o una farmacia (elige la que calce con mi tema) y tú, Sam, atiendes: yo pido con mis frases y tú no entiendes una cosa; te la pido de otra forma.",
+    "9": "tú eres Sam y no me crees: te cuento algo que pasó con mis frases y tú dices «Really?» y preguntas «And then?» hasta que te convenzo.",
+    "10": "tú eres Sam y piensas lo contrario de mí en algo de mi tema: da tu opinión, pregúntame qué pienso y por qué, y al final dame la razón en una cosa.",
+    "11": "tú eres Sam y el plan cambia: me llamas porque ese día no puedes. Proponemos otro día, otra hora u otra cosa con mis frases hasta que quede.",
+    "12": "tú eres Sam, un estudiante inventado que me entrevista para un trabajo sobre cómo era la vida antes: hazme cuatro preguntas cortas sobre antes y ahora.",
+    "minuto": "otra vez el minuto, pero ahora Sam es otra persona (un vecino nuevo, alguien en una fila o en un viaje) y me hace preguntas distintas que mis frases contestan."
+  },
+  "returns": {
+    "about": "How to come back to the page from ChatGPT, by where the page is open ({return} in the text, the same words on the page; js/logic.js returnWay). Never a link: on an iPhone a link opens Safari, whose storage is not WhatsApp's nor the home-screen icon's.",
+    "named": "toca «◀ {app}», arriba a la izquierda de la pantalla",
+    "in_app": "toca la flecha «◀», arriba a la izquierda de la pantalla",
+    "icon": "abre el ícono de Ya Entendí en tu pantalla de inicio",
+    "android": "toca el botón de atrás de tu teléfono",
+    "computer": "vuelve a la pestaña de Ya Entendí"
+  },
   "limits": {
     "name": 30,
     "class_label": 80,
@@ -70,14 +94,17 @@
     "facts": 4,
     "fact": 70,
     "answers": 3,
-    "scene": 240
+    "scene": 240,
+    "back": 80
   },
   "empty": {
     "last": "ninguna, es mi primera clase",
     "review": "todavía no hay",
     "week": "sin datos",
     "recap": "",
-    "scene": "tú eres Sam, alguien amable que me acaban de presentar: me saludas y me haces dos preguntas que mis frases contestan."
+    "scene": "tú eres Sam, alguien amable que me acaban de presentar: me saludas y me haces dos preguntas que mis frases contestan.",
+    "scene_more": "tú eres Sam otra vez y me haces dos preguntas nuevas que mis frases contestan; di cada pregunta también en español.",
+    "return": "vuelve a la página de Ya Entendí"
   },
   "cut_order": {
     "primeras": [
@@ -142,9 +169,9 @@
     "last_hard": "La que más me costó: {phrase}"
   },
   "parts": {
-    "about": "A template is these parts, joined in the order it lists them; a line {>part} brings another part in.",
+    "about": "A template is these parts, joined in the order it lists them; a line {>part} brings another part in. continue_templates are the continuation the page copies (\"Sigamos: …\").",
     "head": [
-      "Soy {name} y estoy aprendiendo inglés. Hoy no quiero otra clase: quiero conversar contigo unos {minutes} minutos, como con una persona paciente que habla inglés y español.",
+      "Soy {name} y estoy aprendiendo inglés. Hoy no quiero otra clase: quiero conversar contigo sin apuro, como con una persona paciente que habla inglés y español. Yo decido cuándo terminamos.",
       "{facts}",
       "",
       "CLASE DE HOY: {class_label}",
@@ -168,60 +195,137 @@
       "1. Ahora responde solo: \"Listo, {name}. Toca el botón de voz y di: hola profe\"."
     ],
     "primeras": [
-      "- Háblame en español. En inglés di solo mis frases, frases cortas con sus mismas palabras, las preguntas de la escena y yes, no, hello, bye, and you?, me too. Ninguna otra palabra en inglés (nada de \"ok\" o \"great\"); si necesitas una para contestarme, dila con su traducción.{answers}",
+      "{>lang_primeras}",
       "{>open}",
-      "2. Cuando te salude, salúdame por mi nombre{recap} y dime el plan en dos oraciones: conversamos casi todo en español y suelto mis frases en inglés cuando me anime; para terminar digo \"quiero terminar\".",
+      "2. Cuando te salude, salúdame por mi nombre{recap} y dime el plan en dos oraciones: conversamos casi todo en español, suelto mis frases en inglés cuando me anime y seguimos lo que yo quiera; para terminar digo \"quiero terminar\" y vuelvo a Ya Entendí a cerrar mi clase.",
       "3. Conversa: pregúntame por lo que dicen mis frases y por lo que conté de mí, una pregunta a la vez; reacciona de verdad (sorpresa, humor, una opinión corta) y sigue desde lo que dije. Cuando algo que diga calce con una de mis frases, invítame a decirla en inglés, sin insistir; si me animo, contéstame como persona, no como profesor.",
       "4. Cuéntame algo tú: un personaje inventado (di que es inventado) dice, lento, dos o tres de mis frases cambiando una cosa: un nombre o una palabra parecida al español. Después pregúntame en español, de sí o no, qué entendí.",
       "5. Escena: {scene} Antes explícamela en español. Si me trabo, sóplame el comienzo. Al terminar, dime qué acabo de lograr.",
+      "{>keep_going}",
+      "{>more_primeras}",
       "{>close_first}"
     ],
     "conversemos": [
-      "- Explica y anima en español; conversa en inglés lento, frases de unas seis palabras con las de mis frases y otras muy básicas. Tras cada frase en inglés, espera; si no reacciono, dila en español y vuelve al inglés. Si contesto en español, está bien: sigue y di de pasada cómo sería en inglés, sin pedirme repetirlo. Si digo \"en español\" o \"más lento\", hazlo.{answers}",
+      "{>lang_conversemos}",
       "{>open}",
-      "2. Cuando te salude, salúdame por mi nombre{recap} y dime el plan en dos oraciones, en español: conversamos, me cuentas algo y jugamos una escena; para terminar digo \"quiero terminar\".",
+      "2. Cuando te salude, salúdame por mi nombre{recap} y dime el plan en dos oraciones, en español: conversamos, me cuentas algo, jugamos una escena y seguimos lo que yo quiera; para terminar digo \"quiero terminar\" y vuelvo a Ya Entendí a cerrar mi clase.",
       "3. Conversa en inglés lento: hazme preguntas que mis frases contestan, reacciona como persona a lo que diga y dame ocasión de preguntarte de vuelta; contesta corto.",
       "4. Cuéntame algo tú: como un personaje inventado (di que es inventado), en primera persona, tres o cuatro frases cortas cerca de mi tema. Después hazme tres preguntas de sí o no; si no entendí, cuéntalo en español y otra vez en inglés.",
       "5. Escena: {scene} Antes explícamela en español. Si salió bien, repítela cambiando un detalle.",
+      "{>keep_going}",
+      "{>more_conversemos}",
       "{>close_first}"
     ],
     "situaciones": [
-      "- Háblame en inglés lento y simple, con frases de unas ocho palabras. El español es el salvavidas: si me pierdo, o digo \"en español\", di una oración en español y vuelve al inglés. Si me pierdo dos veces seguidas, usa más español el resto de la conversación.{answers}",
+      "{>lang_situaciones}",
       "{>open}",
-      "2. Cuando te salude, salúdame por mi nombre{recap} y dime el plan en dos oraciones, en español: conversamos, me cuentas algo y jugamos una escena; para terminar digo \"quiero terminar\".",
+      "2. Cuando te salude, salúdame por mi nombre{recap} y dime el plan en dos oraciones, en español: conversamos, me cuentas algo, jugamos una escena y seguimos lo que yo quiera; para terminar digo \"quiero terminar\" y vuelvo a Ya Entendí a cerrar mi clase.",
       "3. Conversa en inglés: pregúntame por mi semana y por lo que dicen mis frases, y sigue lo que yo diga con una pregunta más. Si me falta una palabra, dámela y sigue.",
       "4. Cuéntame algo tú: una anécdota de cinco o seis frases cortas de un personaje inventado (di que es inventado), cerca de mi tema. Después hazme preguntas de sí o no y una de quién, qué o dónde.",
       "5. Escena: {scene} Antes explícamela en español. La jugamos dos veces; en la segunda cambia algo que yo no espere.",
+      "{>keep_going}",
+      "{>more_situaciones}",
       "{>close_later}"
     ],
     "historia": [
-      "- Háblame en inglés claro y tranquilo, también el saludo. Español solo si lo pido o si me pierdo: una oración, y vuelve al inglés. Si me pierdo dos veces seguidas, habla más lento y más simple.{answers}",
+      "{>lang_historia}",
       "{>open}",
-      "2. Cuando te salude, salúdame por mi nombre{recap} y dime el plan en dos oraciones: conversamos, me cuentas algo y jugamos una escena; para terminar digo \"quiero terminar\".",
+      "2. Cuando te salude, salúdame por mi nombre{recap} y dime el plan en dos oraciones: conversamos, me cuentas algo, jugamos una escena y seguimos lo que yo quiera; para terminar digo \"quiero terminar\" y vuelvo a Ya Entendí a cerrar mi clase.",
       "3. Conversa en inglés: pídeme que te cuente algo de lo que dicen mis frases y sigue el hilo con preguntas de por qué y cómo. Si me falta una palabra, dámela y sigue.",
       "4. Cuéntame algo tú: una anécdota de un minuto de un personaje inventado (di que es inventado), cerca de mi tema, y pídeme mi opinión.",
       "5. Escena: {scene} Antes explícamela en dos oraciones. La jugamos dos veces; en la segunda cambia algo que yo no espere.",
+      "{>keep_going}",
+      "{>more_historia}",
       "{>close_later}"
     ],
     "close_first": [
-      "6. Después pregúntame si seguimos o cerramos; no cierres antes por tu cuenta. Al cerrar, despídete con cariño, en español: dime una cosa concreta que hice hoy en inglés y pregúntame a quién le diría una de mis frases. Después escribe mi resumen así:",
+      "",
+      "PARA CERRAR",
+      "Cierra solo cuando yo diga \"quiero terminar\", que me cansé, que no seguimos, que quiero el resumen o me despida (chao, gracias por hoy), en cualquier momento; nunca por tu cuenta (contarte que tuve un día pesado no es pedir que cerremos; si dudas, pregúntamelo una vez). Al cerrar, sin insistir, despídete con cariño, en español: dime una cosa concreta que hice hoy en inglés y, si no me cansé, pregúntame a quién le diría una de mis frases. Termina con la línea «Ahora vuelve a Ya Entendí…» de abajo. Después escribe mi resumen así, con esa misma línea al final:",
       "RESUMEN DE CLASE",
       "Frases bien: (números)",
       "Frases por repasar: (números)",
       "No alcanzamos: (números)",
       "Comentario: (una oración: algo alegre que te conté hoy)",
       "FIN DEL RESUMEN",
+      "Ahora vuelve a Ya Entendí para cerrar tu clase: {return}.",
       "\"Bien\" = la dije conversando y me entendiste. \"Por repasar\" = necesité ayuda. Solo números de mis frases de hoy."
     ],
     "close_later": [
-      "6. Después pregúntame si seguimos o cerramos; no cierres antes por tu cuenta. Al cerrar, despídete con cariño, en español: dime dos cosas que dije bien hoy, tal como las dije, y una forma más natural de algo que intenté. Después escribe mi resumen así:",
+      "",
+      "PARA CERRAR",
+      "Cierra solo cuando yo diga \"quiero terminar\", que me cansé, que no seguimos, que quiero el resumen o me despida (chao, gracias por hoy), en cualquier momento; nunca por tu cuenta (contarte que tuve un día pesado no es pedir que cerremos; si dudas, pregúntamelo una vez). Al cerrar, sin insistir, despídete con cariño, en español: dime dos cosas que dije bien hoy, tal como las dije, y una forma más natural de algo que intenté. Termina con la línea «Ahora vuelve a Ya Entendí…» de abajo. Después escribe mi resumen así, con esa misma línea al final:",
       "RESUMEN DE CLASE",
       "Frases bien: (números)",
       "Frases por repasar: (números)",
       "No alcanzamos: (números)",
       "Comentario: (una oración: algo alegre que te conté hoy)",
       "FIN DEL RESUMEN",
+      "Ahora vuelve a Ya Entendí para cerrar tu clase: {return}.",
       "\"Bien\" = la dije conversando y me entendiste. \"Por repasar\" = necesité ayuda. Solo números de mis frases de hoy."
+    ],
+    "lang_primeras": [
+      "- Háblame en español. En inglés di solo mis frases, frases cortas con sus mismas palabras, las preguntas de la escena y yes, no, hello, bye, and you?, me too. Ninguna otra palabra en inglés (nada de \"ok\" o \"great\"); si necesitas una para contestarme, dila con su traducción.{answers}"
+    ],
+    "lang_conversemos": [
+      "- Explica y anima en español; conversa en inglés lento, frases de unas seis palabras con las de mis frases y otras muy básicas. Tras cada frase en inglés, espera; si no reacciono, dila en español y vuelve al inglés. Si contesto en español, está bien: sigue y di de pasada cómo sería en inglés, sin pedirme repetirlo. Si digo \"en español\" o \"más lento\", hazlo.{answers}"
+    ],
+    "lang_situaciones": [
+      "- Háblame en inglés lento y simple, con frases de unas ocho palabras. El español es el salvavidas: si me pierdo, o digo \"en español\", di una oración en español y vuelve al inglés. Si me pierdo dos veces seguidas, usa más español el resto de la conversación.{answers}"
+    ],
+    "lang_historia": [
+      "- Háblame en inglés claro y tranquilo, también el saludo. Español solo si lo pido o si me pierdo: una oración, y vuelve al inglés. Si me pierdo dos veces seguidas, habla más lento y más simple.{answers}"
+    ],
+    "keep_going": [
+      "6. Al terminar la escena no cierres ni resumas: pregúntame en español «¿Seguimos un ratito más?». Si digo que sí, sigue con gusto con PARA SEGUIR, una parte a la vez, y al terminar cada parte vuelve a preguntarme (no a cada rato). Si se acaba, inventa más del mismo tipo."
+    ],
+    "more_primeras": [
+      "",
+      "PARA SEGUIR (con el mismo español e inglés de arriba)",
+      "a) Más conversación: seis a ocho preguntas nuevas sobre mis frases y lo que te conté, una a la vez; si calza, invítame a decir mi frase.",
+      "b) Otra escena: {scene_more} Antes explícamela en español.",
+      "c) Otra historia: otro personaje inventado dice dos de mis frases cambiando otra cosa; pregúntame de sí o no qué entendí.",
+      "d) Juego «adivina en qué pienso»: piensas en algo de mis frases y yo pregunto en español; tú contestas solo «yes» o «no» y al final lo dices con mi frase. Después al revés: pienso yo y contesto «yes» o «no»."
+    ],
+    "more_conversemos": [
+      "",
+      "PARA SEGUIR (con el mismo inglés lento de arriba)",
+      "a) Más conversación: seis a ocho preguntas nuevas que mis frases contestan o sobre lo que te conté, una a la vez; dame ocasión de preguntarte de vuelta.",
+      "b) Otra escena: {scene_more} Antes explícamela en español.",
+      "c) Otra historia: otro personaje inventado, en primera persona, tres frases cortas; después tres preguntas de sí o no.",
+      "d) Juego «adivina en qué pienso»: piensas en algo de mi tema; yo pregunto «Is it…?» o en español, y tú contestas «yes» o «no». Después pienso yo y preguntas tú."
+    ],
+    "more_situaciones": [
+      "",
+      "PARA SEGUIR (con el mismo inglés de arriba)",
+      "a) Más conversación: seis a ocho preguntas nuevas sobre mi semana, mis frases y lo que te conté; sigue el hilo.",
+      "b) Otra escena: {scene_more} Antes explícamela en español.",
+      "c) Otra anécdota: de otro personaje inventado, cinco frases cortas; preguntas de sí o no y una de quién, qué o dónde.",
+      "d) Juego «adivina en qué pienso»: piensas en algo de mi tema y yo adivino con preguntas de sí o no en inglés; después al revés."
+    ],
+    "more_historia": [
+      "",
+      "PARA SEGUIR (con el mismo inglés de arriba)",
+      "a) Más conversación: seis a ocho preguntas nuevas de por qué y cómo, sobre mis frases y lo que te conté.",
+      "b) Otra escena: {scene_more} Antes explícamela en dos oraciones.",
+      "c) Otra anécdota: de otro personaje inventado, con el final abierto; pídeme que lo termine yo.",
+      "d) Juego «dos verdades y una mentira»: dices tres cosas de un personaje inventado y adivino la mentira; después digo yo tres cosas mías y adivinas tú."
+    ],
+    "seguir_head": [
+      "Sigamos: soy {name} y quiero seguir conversando contigo, sin apuro, como con una persona paciente que habla inglés y español. Yo decido cuándo terminamos.",
+      "{facts}",
+      "",
+      "MIS FRASES DE HOY (con su significado):",
+      "{phrases}",
+      "",
+      "CÓMO HABLARME",
+      "- Como antes: cálida, curiosa, turnos cortos. De mí solo sabes lo que dice esta página: no inventes nada de mi vida. No me tomes examen ni me hagas repetir frases. Nunca digas que está mal: contesta a lo que quise decir y dilo tú bien, de pasada. Un \"sí\" me basta."
+    ],
+    "seguir_open": [
+      "",
+      "LA CONVERSACIÓN",
+      "1. Ahora responde solo: \"Sigamos, {name}. Toca el botón de voz y di: sigamos\".",
+      "2. Cuando te hable, sigue con lo de PARA SEGUIR que no hayamos hecho, una parte a la vez; al terminar cada parte pregúntame en español «¿Seguimos un ratito más?». Si se acaba, inventa más del mismo tipo."
     ]
   },
   "templates": {
@@ -240,6 +344,36 @@
     "historia": [
       "head",
       "historia"
+    ]
+  },
+  "continue_templates": {
+    "primeras": [
+      "seguir_head",
+      "lang_primeras",
+      "seguir_open",
+      "more_primeras",
+      "close_first"
+    ],
+    "conversemos": [
+      "seguir_head",
+      "lang_conversemos",
+      "seguir_open",
+      "more_conversemos",
+      "close_first"
+    ],
+    "situaciones": [
+      "seguir_head",
+      "lang_situaciones",
+      "seguir_open",
+      "more_situaciones",
+      "close_later"
+    ],
+    "historia": [
+      "seguir_head",
+      "lang_historia",
+      "seguir_open",
+      "more_historia",
+      "close_later"
     ]
   },
   "recap": ", recuérdame en una oración algo bueno de la clase pasada,",
@@ -396,6 +530,22 @@
         "review": [],
         "skipped": [],
         "comment": ""
+      }
+    },
+    {
+      "about": "The summary, then the line back to the page as the last line",
+      "phrases": 3,
+      "text": "Hasta la próxima, Raúl. Ahora vuelve a Ya Entendí para cerrar tu clase: toca «◀ WhatsApp», arriba a la izquierda de la pantalla.\n\nRESUMEN DE CLASE\nFrases bien: 1, 2, 3\nFrases por repasar: ninguna\nNo alcanzamos: ninguna\nComentario: Me contó que leyó Fundación tres veces.\nFIN DEL RESUMEN\nAhora vuelve a Ya Entendí para cerrar tu clase: toca «◀ WhatsApp», arriba a la izquierda de la pantalla.",
+      "expect": {
+        "parsed": true,
+        "ok": [
+          1,
+          2,
+          3
+        ],
+        "review": [],
+        "skipped": [],
+        "comment": "Me contó que leyó Fundación tres veces."
       }
     }
   ]

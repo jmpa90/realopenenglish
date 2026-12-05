@@ -422,6 +422,19 @@ class ValidatorTest(unittest.TestCase):
         self.rejects("role-play with Sam", lambda d: d["scenes"].pop("7"), f)
         self.rejects("the page's line", lambda d: d["stages"]["sell"].pop("situaciones"), f)
         self.rejects("lacks the promise", lambda d: d["parts"]["head"].pop(13), f)
+        # The learner ends it, never the tutor, and there is material ready to go on (a real learner, 5 Dec 2026).
+        self.rejects("lacks the promise '¿Seguimos un ratito más?'", lambda d: d["parts"]["keep_going"].pop(0), f)
+        self.rejects("lacks the promise 'nunca por tu cuenta'", lambda d: d["parts"]["close_later"].__setitem__(
+            2, d["parts"]["close_later"][2].replace("nunca por tu cuenta", "cuando te parezca")), f)
+        self.rejects("lacks {scene_more}", lambda d: d["parts"]["more_situaciones"].pop(3), f)
+        self.rejects("scenes_more.7", lambda d: d["scenes_more"].pop("7"), f)
+        self.rejects("continue_templates conversemos lacks {phrases}", lambda d: d["parts"]["seguir_head"].remove("{phrases}"), f)
+        self.rejects("continue_templates historia names a part", lambda d: d["continue_templates"]["historia"].append("nothing"), f)
+        # After the talk the learner comes back to close the class: the line back, by where the page is open.
+        self.rejects("lacks the line back to the page", lambda d: d["parts"]["close_first"].remove(
+            "Ahora vuelve a Ya Entendí para cerrar tu clase: {return}."), f)
+        self.rejects("returns.android", lambda d: d["returns"].pop("android"), f)
+        self.rejects("returns.computer", lambda d: d["returns"].update(computer="abre https://ejemplo.cl"), f)
         self.rejects("parsed as", lambda d: d["note_tests"][0]["expect"].update(ok=[1]), f)
         self.rejects("self_report", lambda d: d["self_report"].pop("ask_hard"), f)
 

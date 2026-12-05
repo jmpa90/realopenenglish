@@ -708,8 +708,12 @@ Offered from session 1 to everyone, never required: the site lesson is complete 
 
 > **Changed on 5 Dec 2026: it is a conversation, not a second class.** `docs/chatgpt-class.md` replaces 6.2, 6.4
 > and 6.5 below: the text is built from parts, by stage (`primeras`, `conversemos`, `situaciones`, `historia`,
-> chosen by week and door), with a role-play for each week; `max_chars` is 4,600. Section 6.1 and the summary and
+> chosen by week and door), with a role-play for each week; `max_chars` is 6,200. Section 6.1 and the summary and
 > two taps of 6.3 still hold; in the summary, "Frases bien" now means said in the conversation and understood.
+> The learner, never the tutor, ends the conversation; the text brings material to go on with (PARA SEGUIR), and
+> the page can copy a message to pick it up again («¿Quieres seguir conversando?»). The goodbye and the last line
+> send the learner back to the page with the words for where it is open, never a link, and the page welcomes her
+> back («¡Volviste!») and ends the class.
 
 > **Changed on 3 Dec 2026 after the learner walk (`docs/learner-walk-fixes.md`).** `content/handoff.json` is the
 > source of truth; where the text below differs, the file wins. What changed:

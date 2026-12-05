@@ -1,7 +1,7 @@
 """Output helpers: --render, --prompt and --catalogue-table."""
 import urllib.parse
 from .context import lesson_answers, pair, sample_values
-from .handoff import build_handoff, fill, scene_for, sentence, stage_for
+from .handoff import build_continue, build_handoff, fill, scene_for, sentence, stage_for
 from .limits import SLOT_RE, class_where, unit_of
 
 
@@ -57,7 +57,9 @@ def show_prompt(lesson, ctx, by_id, quiet=False):
                  review=["I like Formula 1. = Me gusta la Fórmula 1.", "My favorite team is Ferrari. = Mi equipo favorito es Ferrari."],
                  week=week, about="Soy mecánico y me gusta la Fórmula 1", facts=["Háblame en femenino.", "Trátame de tú."])
     unit = unit_of(lesson["lesson"])
-    stage, scene = stage_for(ctx.handoff, unit), scene_for(ctx.handoff, unit, lesson["kind"] == "checkpoint")
+    checkpoint = lesson["kind"] == "checkpoint"
+    stage, scene = stage_for(ctx.handoff, unit), scene_for(ctx.handoff, unit, checkpoint)
+    scene_more = scene_for(ctx.handoff, unit, checkpoint, more=True)
     if lesson["kind"] == "checkpoint":
         phrases = []
         for r in lesson["review"][: ctx.handoff["limits"]["checkpoint_phrases"]]:
@@ -77,11 +79,19 @@ def show_prompt(lesson, ctx, by_id, quiet=False):
         for _, extra in cases.values():
             extra["answers"] = lesson_answers(lesson, sample_values(lesson, ctx))
     for case, (template, extra) in cases.items():
-        text, cuts = build_handoff(ctx.handoff, template, phrases, "Camila", label, scene=scene, **extra)
+        text, cuts = build_handoff(ctx.handoff, template, phrases, "Camila", label, scene=scene, scene_more=scene_more,
+                                   **extra)
         url = ctx.handoff["url"] + urllib.parse.quote(text, safe="")
         print(f"  hand-off ({template}), {case}: {len(text)} characters, link {len(url)} bytes, cuts {cuts or 'none'}")
         if not quiet:
             print("-" * 72 + "\n" + text + "\n" + "-" * 72)
+    # "¿Quieres seguir conversando?": what the page copies to go on (never in a link, never cut).
+    extra = cases["checkpoint" if checkpoint else "first class"][1]
+    text = build_continue(ctx.handoff, stage, phrases, "Camila", about=extra.get("about", ""), facts=extra.get("facts", ()),
+                          answers=extra.get("answers", ()), scene_more=scene_more)
+    print(f"  continuation ({stage}): {len(text)} characters")
+    if not quiet:
+        print("-" * 72 + "\n" + text + "\n" + "-" * 72)
 
 
 def catalogue_table(cat):
