@@ -1,0 +1,303 @@
+{
+  "format": 2,
+  "id": "data-science-45",
+  "topic": "data-science",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Planes con el equipo",
+  "goal_es": "Vas a poder proponer una reunión, ofrecerte a mandar algo, invitar a alguien a ver tu trabajo y quedar de hablar mañana.",
+  "slots": [
+    {
+      "id": "meetwhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo te acomoda una reunión?",
+      "options": [
+        {
+          "en": "tomorrow",
+          "es": "mañana",
+          "say": "tu-MA-rou"
+        },
+        {
+          "en": "on Monday",
+          "es": "el lunes",
+          "say": "on MAN-dei"
+        },
+        {
+          "en": "next week",
+          "es": "la próxima semana",
+          "say": "nekst uiik"
+        },
+        {
+          "en": "after lunch",
+          "es": "después de almuerzo",
+          "say": "AF-ter lanch"
+        },
+        {
+          "en": "at ten",
+          "es": "a las diez",
+          "say": "at ten"
+        },
+        {
+          "en": "this afternoon",
+          "es": "esta tarde",
+          "say": "dis af-ter-NUN"
+        }
+      ]
+    },
+    {
+      "id": "sendme",
+      "type": "choice",
+      "ask_es": "¿Qué pides seguido que te manden?",
+      "options": [
+        {
+          "en": "the file",
+          "es": "el archivo",
+          "say": "de fail"
+        },
+        {
+          "en": "the data",
+          "es": "los datos",
+          "say": "de DEI-ta"
+        },
+        {
+          "en": "the link",
+          "es": "el link",
+          "say": "de link"
+        },
+        {
+          "en": "the report",
+          "es": "el informe",
+          "say": "de ri-PORT"
+        },
+        {
+          "en": "the dashboard",
+          "es": "el dashboard",
+          "say": "de DASH-bord"
+        },
+        {
+          "en": "the query",
+          "es": "la consulta",
+          "say": "de KUI-ri"
+        }
+      ]
+    },
+    {
+      "id": "show",
+      "type": "choice",
+      "ask_es": "¿Qué muestras cuando compartes tu pantalla?",
+      "options": [
+        {
+          "en": "a chart",
+          "es": "un gráfico",
+          "say": "a chart"
+        },
+        {
+          "en": "the dashboard",
+          "es": "el dashboard",
+          "say": "de DASH-bord"
+        },
+        {
+          "en": "the results",
+          "es": "los resultados",
+          "say": "de ri-SALTS"
+        },
+        {
+          "en": "my code",
+          "es": "mi código",
+          "say": "mai koud"
+        },
+        {
+          "en": "a table",
+          "es": "una tabla",
+          "say": "a TEI-bol"
+        },
+        {
+          "en": "the report",
+          "es": "el informe",
+          "say": "de ri-PORT"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Let's meet {meetwhen}.",
+      "es": "Juntémonos {meetwhen}.",
+      "say": "lets miit {meetwhen}"
+    },
+    {
+      "id": "p2",
+      "en": "I'll send you {sendme}.",
+      "es": "Te mando {sendme}.",
+      "say": "ail send iu {sendme}"
+    },
+    {
+      "id": "p3",
+      "en": "Do you want to see {show}?",
+      "es": "¿Quieres ver {show}?",
+      "say": "du iu uant tu sii {show}",
+      "reply": {
+        "en": "Sure. Show me.",
+        "es": "Claro. Muéstrame.",
+        "say": "shur shou mi"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "I'll check the data and call you.",
+      "es": "Reviso los datos y te llamo.",
+      "say": "ail chek de DEI-ta and kol iu"
+    },
+    {
+      "id": "p5",
+      "en": "OK. Let's talk tomorrow.",
+      "es": "Ya. Hablamos mañana.",
+      "say": "ou-KEI lets tok tu-MA-rou"
+    }
+  ],
+  "words": [
+    {
+      "en": "Let's",
+      "es": "hagamos…, vamos a…",
+      "say": "lets",
+      "note_es": "«Let's meet» es «juntémonos»; «Let's talk» es «hablemos»."
+    },
+    {
+      "en": "meet",
+      "es": "juntarse, reunirse",
+      "say": "miit"
+    },
+    {
+      "en": "I'll",
+      "es": "yo (lo hago)",
+      "say": "ail",
+      "note_es": "Sirve para ofrecerte: «I'll send you the file» es «te mando el archivo»."
+    },
+    {
+      "en": "OK",
+      "es": "ya, bueno",
+      "say": "ou-KEI"
+    },
+    {
+      "en": "talk",
+      "es": "hablar",
+      "say": "tok"
+    },
+    {
+      "en": "tomorrow",
+      "es": "mañana",
+      "say": "tu-MA-rou"
+    }
+  ],
+  "tip": {
+    "id": "lets",
+    "title_es": "Para proponer algo: Let's",
+    "scene_es": "Le propones una reunión a alguien de tu equipo.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "Let's"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Let's",
+        "I"
+      ]
+    },
+    "text_es": "Para proponer algo juntos: «Let's» y la acción. «Let's meet» es «juntémonos».",
+    "why_es": "«Let's» invita a hacer algo entre los dos o entre todos: «Let's meet tomorrow», «Let's talk», «Let's check the data». Después va la acción tal cual, sin «to». Para ofrecerte tú, en cambio, es «I'll»: «I'll send you the link»."
+  },
+  "hunt": [
+    {
+      "en": "let's",
+      "es": "hagamos…, vamos a…",
+      "say": "lets"
+    },
+    {
+      "en": "I'll",
+      "es": "yo (lo hago)",
+      "say": "ail"
+    },
+    {
+      "en": "let's get started",
+      "es": "empecemos",
+      "say": "lets guet STAR-tid",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "I'll",
+      "options": [
+        "I'll",
+        "Let's",
+        "OK"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When can we meet?",
+      "es": "¿Cuándo nos podemos juntar?",
+      "say": "uen kan ui miit",
+      "answer": "p1",
+      "keywords": [
+        "meet"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Can you send me {sendme}?",
+      "es": "¿Me puedes mandar {sendme}?",
+      "say": "kan iu send mi {sendme}",
+      "answer": "p2",
+      "keywords": [
+        "send"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Can we talk tomorrow?",
+      "es": "¿Podemos hablar mañana?",
+      "say": "kan ui tok tu-MA-rou",
+      "answer": "p5",
+      "keywords": [
+        "talk",
+        "tomorrow"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-43",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "data-science-11",
+      "phrase": "p2"
+    }
+  ]
+}

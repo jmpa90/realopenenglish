@@ -1,0 +1,320 @@
+{
+  "format": 2,
+  "id": "data-science-47",
+  "topic": "data-science",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Cuál es mejor?",
+  "goal_es": "Vas a poder decir qué te parece mejor, comparar algo con el inglés, pedir que agranden un gráfico y ofrecerte a hacerlo.",
+  "slots": [
+    {
+      "id": "cmpbetter",
+      "type": "choice",
+      "ask_es": "En tu trabajo, ¿qué prefieres?",
+      "options": [
+        {
+          "en": "a chart",
+          "es": "un gráfico",
+          "say": "a chart"
+        },
+        {
+          "en": "a table",
+          "es": "una tabla",
+          "say": "a TEI-bol"
+        },
+        {
+          "en": "a short meeting",
+          "es": "una reunión corta",
+          "say": "a short MII-ting"
+        },
+        {
+          "en": "a short report",
+          "es": "un informe corto",
+          "say": "a short ri-PORT"
+        },
+        {
+          "en": "a simple model",
+          "es": "un modelo simple",
+          "say": "a SIM-pol MA-del"
+        },
+        {
+          "en": "an email",
+          "es": "un correo",
+          "say": "an II-meil"
+        }
+      ]
+    },
+    {
+      "id": "easy",
+      "type": "choice",
+      "ask_es": "¿Qué te parece más fácil que el inglés?",
+      "options": [
+        {
+          "en": "Python",
+          "es": "Python",
+          "say": "PAI-zan"
+        },
+        {
+          "en": "SQL",
+          "es": "SQL",
+          "say": "es-kiu-EL"
+        },
+        {
+          "en": "Excel",
+          "es": "Excel",
+          "say": "ik-SEL"
+        },
+        {
+          "en": "R",
+          "es": "R",
+          "say": "ar"
+        },
+        {
+          "en": "statistics",
+          "es": "la estadística",
+          "say": "sta-TIS-tiks"
+        },
+        {
+          "en": "programming",
+          "es": "la programación",
+          "say": "PROU-gra-ming"
+        },
+        {
+          "en": "my work",
+          "es": "mi trabajo",
+          "say": "mai uerk"
+        },
+        {
+          "en": "nothing",
+          "es": "nada",
+          "say": "NA-zing"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I think {cmpbetter} is better.",
+      "es": "Creo que {cmpbetter} es mejor.",
+      "say": "ai zink {cmpbetter} is BE-ter"
+    },
+    {
+      "id": "p2",
+      "en": "I think {easy} is easier than English.",
+      "es": "Creo que {easy} es más fácil que el inglés.",
+      "say": "ai zink {easy} is II-si-er dan IN-glish"
+    },
+    {
+      "id": "p3",
+      "en": "Can you make it bigger, please?",
+      "es": "¿Lo puedes agrandar, por favor?",
+      "say": "kan iu meik it BI-guer pliis",
+      "reply": {
+        "en": "Sure. One moment.",
+        "es": "Claro. Un momento.",
+        "say": "shur uan MOU-ment"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "Do you want to go first?",
+      "es": "¿Quieres partir tú?",
+      "say": "du iu uant tu gou ferst",
+      "reply": {
+        "en": "No, you go first.",
+        "es": "No, parte tú.",
+        "say": "nou iu gou ferst"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Sure. I'll make it bigger.",
+      "es": "Claro. Lo agrando.",
+      "say": "shur ail meik it BI-guer"
+    }
+  ],
+  "words": [
+    {
+      "en": "better",
+      "es": "mejor",
+      "say": "BE-ter"
+    },
+    {
+      "en": "easier",
+      "es": "más fácil",
+      "say": "II-si-er"
+    },
+    {
+      "en": "than",
+      "es": "que (al comparar)",
+      "say": "dan"
+    },
+    {
+      "en": "make",
+      "es": "hacer",
+      "say": "meik",
+      "note_es": "«Make it bigger» es «agrandarlo»."
+    },
+    {
+      "en": "bigger",
+      "es": "más grande",
+      "say": "BI-guer"
+    },
+    {
+      "en": "Sure",
+      "es": "claro",
+      "say": "shur"
+    }
+  ],
+  "tip": {
+    "id": "comparing",
+    "title_es": "Al comparar, «que» es than",
+    "scene_es": "Comparas el inglés con algo que conoces bien.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "than"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "than",
+        "that"
+      ]
+    },
+    "text_es": "Al comparar, «que» es «than»: «easier than English». No es «that».",
+    "why_es": "Las palabras cortas se comparan con -er: «easy» pasa a «easier», «big» a «bigger». «Good» cambia entera: «better». Después va «than» y lo otro: «A chart is better than a table»."
+  },
+  "listen": {
+    "title_es": "Dos colegas preparan una presentación",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Can you make the chart bigger?",
+        "es": "¿Puedes agrandar el gráfico?",
+        "say": "kan iu meik de chart BI-guer"
+      },
+      {
+        "who": "b",
+        "en": "Sure. Is that better?",
+        "es": "Claro. ¿Así está mejor?",
+        "say": "shur is dat BE-ter"
+      },
+      {
+        "who": "a",
+        "en": "Yes, thank you. It's better.",
+        "es": "Sí, gracias. Está mejor.",
+        "say": "ies zank iu its BE-ter"
+      },
+      {
+        "who": "b",
+        "en": "I think a chart is better than a table.",
+        "es": "Creo que un gráfico es mejor que una tabla.",
+        "say": "ai zink a chart is BE-ter dan a TEI-bol"
+      },
+      {
+        "who": "a",
+        "en": "Me too. Let's use a chart.",
+        "es": "Yo también. Usemos un gráfico.",
+        "say": "mi tu lets ius a chart"
+      }
+    ],
+    "about_es": [
+      "De un gráfico y una tabla",
+      "De un partido de fútbol",
+      "De qué van a almorzar"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "better",
+      "es": "mejor",
+      "say": "BE-ter"
+    },
+    {
+      "en": "than",
+      "es": "que (al comparar)",
+      "say": "dan"
+    },
+    {
+      "en": "much better",
+      "es": "mucho mejor",
+      "say": "mach BE-ter",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "first",
+      "options": [
+        "first",
+        "better",
+        "than"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What's better, a chart or a table?",
+      "es": "¿Qué es mejor, un gráfico o una tabla?",
+      "say": "uats BE-ter a chart or a TEI-bol",
+      "answer": "p1",
+      "keywords": [
+        "better"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Is English easy?",
+      "es": "¿El inglés es fácil?",
+      "say": "is IN-glish II-si",
+      "answer": "p2",
+      "keywords": [
+        "easier",
+        "than"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Can you make the chart bigger?",
+      "es": "¿Puedes agrandar el gráfico?",
+      "say": "kan iu meik de chart BI-guer",
+      "answer": "p5",
+      "keywords": [
+        "bigger"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-45",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "data-science-43",
+      "phrase": "p3"
+    }
+  ]
+}
