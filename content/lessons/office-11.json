@@ -1,0 +1,89 @@
+{
+  "format": 2,
+  "id": "office-11",
+  "topic": "office",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que viene",
+  "goal_es": "Vas a poder decir qué vas a hacer: cuándo vas a mandar el correo, a quién vas a llamar y cuándo van a tener una reunión.",
+  "slots": [
+    {"id": "sendwhen", "type": "choice", "ask_es": "¿Cuándo vas a mandar el correo?", "options": [
+      {"en": "today", "es": "hoy", "say": "tu-DEI"},
+      {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+      {"en": "now", "es": "ahora", "say": "nau"},
+      {"en": "this afternoon", "es": "hoy en la tarde", "say": "dis af-ter-NUN"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"}
+    ]},
+    {"id": "called", "type": "choice", "ask_es": "¿A quién llamas por trabajo?", "options": [
+      {"en": "a client", "es": "a un cliente", "say": "a KLAI-ent"},
+      {"en": "my boss", "es": "a mi jefatura", "say": "mai bos"},
+      {"en": "a coworker", "es": "a alguien del trabajo", "say": "a KOU-uer-ker"},
+      {"en": "my team", "es": "a mi equipo", "say": "mai tiim"},
+      {"en": "a supplier", "es": "a un proveedor", "say": "a sa-PLAI-er"},
+      {"en": "my family", "es": "a mi familia", "say": "mai FA-mi-li"}
+    ]},
+    {"id": "meetfut", "type": "choice", "ask_es": "¿Cuándo van a tener una reunión?", "options": [
+      {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"},
+      {"en": "on Friday", "es": "el viernes", "say": "on FRAI-dei"},
+      {"en": "this week", "es": "esta semana", "say": "dis uiik"},
+      {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"}
+    ]},
+    {"id": "wkd", "type": "choice", "ask_es": "¿Qué vas a hacer este fin de semana?", "options": [
+      {"en": "rest", "es": "descansar", "say": "rest"},
+      {"en": "work", "es": "trabajar", "say": "uerk"},
+      {"en": "study English", "es": "estudiar inglés", "say": "STA-di IN-glish"},
+      {"en": "see my family", "es": "ver a mi familia", "say": "sii mai FA-mi-li"},
+      {"en": "go out", "es": "salir", "say": "gou aut"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to send the email {sendwhen}.", "es": "Voy a mandar el correo {sendwhen}.", "say": "aim GOU-ing tu send de II-meil {sendwhen}"},
+    {"id": "p2", "en": "I'm going to call {called} tomorrow.", "es": "Mañana voy a llamar {called}.", "say": "aim GOU-ing tu kol {called} tu-MA-rou"},
+    {"id": "p3", "en": "We're going to have a meeting {meetfut}.", "es": "Vamos a tener una reunión {meetfut}.", "say": "uir GOU-ing tu jav a MII-ting {meetfut}"},
+    {"id": "p4", "en": "I'm going to {wkd} this weekend.", "es": "Este fin de semana voy a {wkd}.", "say": "aim GOU-ing tu {wkd} dis UIIK-end"},
+    {"id": "p5", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou"}
+  ],
+  "words": [
+    {"en": "I'm going to", "es": "voy a", "say": "aim GOU-ing tu"},
+    {"en": "call", "es": "llamar", "say": "kol"},
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "We're going to", "es": "vamos a", "say": "uir GOU-ing tu"},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "What are you", "es": "¿qué vas a…?, ¿qué estás…?", "say": "uat ar iu"}
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "Lo que vas a hacer: I'm going to",
+    "scene_es": "Te piden un correo y avisas cuándo lo vas a mandar.",
+    "phrases": ["p1"],
+    "focus": ["going"],
+    "show": {"kind": "missing", "options": ["going", "go"]},
+    "text_es": "«I'm going to» es «voy a». Después va la acción, sin cambiar.",
+    "why_es": "Para un plan se dice I'm going to y después la acción: «I'm going to send the email», «I'm going to call a client». Con otra persona es «We're going to»: vamos a."
+  },
+  "hunt": [
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "talk soon", "es": "hablamos pronto", "say": "tok sun", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "call", "options": ["call", "tomorrow", "the"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When are you going to send it?", "es": "¿Cuándo lo vas a mandar?", "say": "uen ar iu GOU-ing tu send it", "answer": "p1", "keywords": ["going", "send"]},
+    {"id": "q2", "en": "Who are you going to call?", "es": "¿A quién vas a llamar?", "say": "ju ar iu GOU-ing tu kol", "answer": "p2", "keywords": ["call"]},
+    {"id": "q3", "en": "Are you going to have a meeting?", "es": "¿Van a tener una reunión?", "say": "ar iu GOU-ing tu jav a MII-ting", "answer": "p3", "keywords": ["meeting"]}
+  ],
+  "review": [
+    {"lesson": "office-10", "phrase": "p2"},
+    {"lesson": "office-9", "phrase": "p1"},
+    {"lesson": "office-8", "phrase": "p2"}
+  ]
+}

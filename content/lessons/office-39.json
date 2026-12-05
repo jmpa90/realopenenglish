@@ -1,0 +1,86 @@
+{
+  "format": 2,
+  "id": "office-39",
+  "topic": "office",
+  "lesson": 39,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Alguien que me ayudó",
+  "goal_es": "Vas a poder contar qué te mandó y qué te dio esa persona, hace cuántos días hablaron, y disculparte si se te olvidó una reunión.",
+  "slots": [
+    {"id": "mate", "name_of": "person", "type": "name", "ask_es": "¿Cómo se llama alguien con quien trabajas?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa", "max": 15},
+    {"id": "msent", "type": "choice", "ask_es": "¿Qué te mandó esa persona la semana pasada?", "options": [
+      {"en": "an email", "es": "un correo", "say": "an II-meil"},
+      {"en": "a report", "es": "un informe", "say": "a ri-PORT"},
+      {"en": "a message", "es": "un mensaje", "say": "a ME-sich"},
+      {"en": "a photo", "es": "una foto", "say": "a FOU-tou"},
+      {"en": "good news", "es": "buenas noticias", "say": "gud nus"}
+    ]},
+    {"id": "gave", "type": "choice", "ask_es": "Alguna vez, ¿qué te dio esa persona?", "options": [
+      {"en": "good advice", "es": "un buen consejo", "say": "gud ad-VAIS"},
+      {"en": "an idea", "es": "una idea", "say": "an ai-DII-a"},
+      {"en": "a hand", "es": "una mano", "say": "a jand"},
+      {"en": "more time", "es": "más tiempo", "say": "mor taim"},
+      {"en": "a coffee", "es": "un café", "say": "a KO-fi"}
+    ]},
+    {"id": "nago", "type": "choice", "ask_es": "¿Hace cuántos días hablaron?", "options": [
+      {"en": "two", "es": "dos", "say": "tu"},
+      {"en": "three", "es": "tres", "say": "zrii"},
+      {"en": "four", "es": "cuatro", "say": "for"},
+      {"en": "five", "es": "cinco", "say": "faiv"},
+      {"en": "ten", "es": "diez", "say": "ten"},
+      {"en": "a few", "es": "unos", "say": "a fiu"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Last week, {mate} sent me {msent}.", "es": "La semana pasada, {mate} me mandó {msent}.", "say": "last uiik {mate} sent mi {msent}"},
+    {"id": "p2", "en": "{he} gave me {gave}.", "es": "Me dio {gave}.", "say": "{he} gueiv mi {gave}"},
+    {"id": "p3", "en": "We spoke {nago} days ago.", "es": "Hablamos hace {nago} días.", "say": "ui spouk {nago} deis a-GOU"},
+    {"id": "p4", "en": "Did you see my email?", "es": "¿Viste mi correo?", "say": "did iu sii mai II-meil", "reply": {"en": "Yes, I saw it this morning.", "es": "Sí, lo vi hoy en la mañana.", "say": "ies ai so it dis MOR-ning"}},
+    {"id": "p5", "en": "I forgot the meeting. Sorry.", "es": "Se me olvidó la reunión. Perdón.", "say": "ai for-GAT de MII-ting SA-ri"}
+  ],
+  "words": [
+    {"en": "gave", "es": "dio", "say": "gueiv"},
+    {"en": "We spoke", "es": "hablamos (en pasado)", "say": "ui spouk"},
+    {"en": "ago", "es": "hace (tiempo atrás)", "say": "a-GOU"},
+    {"en": "I forgot", "es": "se me olvidó", "say": "ai for-GAT"}
+  ],
+  "tip": {
+    "id": "ago",
+    "title_es": "Hace dos días: two days ago",
+    "scene_es": "Te preguntan cuándo hablaste con esa persona.",
+    "phrases": ["p3"],
+    "focus": ["ago"],
+    "show": {"kind": "place"},
+    "text_es": "«Hace» va al final y se dice «ago»: «two days ago».",
+    "why_es": "En español «hace» va primero: «hace dos días». En inglés el orden es al revés: primero el tiempo y al final ago. «A week ago», «ten days ago»."
+  },
+  "listen": {
+    "title_es": "Dos personas hablan en la oficina",
+    "lines": [{"who": "a", "en": "Did you see my email?", "es": "¿Viste mi correo?", "say": "did iu sii mai II-meil"}, {"who": "b", "en": "Sorry, I was in a meeting.", "es": "Perdón, estaba en una reunión.", "say": "SA-ri ai uas in a MII-ting"}, {"who": "a", "en": "No problem. Can you read it today?", "es": "No hay problema. ¿Lo puedes leer hoy?", "say": "nou PRA-blem kan iu riid it tu-DEI"}, {"who": "b", "en": "Yes, I'm going to read it now.", "es": "Sí, lo voy a leer ahora.", "say": "ies aim GOU-ing tu riid it nau"}],
+    "gloss": [{"en": "No problem", "es": "no hay problema", "say": "nou PRA-blem"}],
+    "about_es": ["De un correo que falta leer", "De un almuerzo de ayer", "De un cliente nuevo"]
+  },
+  "hunt": [
+    {"en": "gave", "es": "dio", "say": "gueiv"},
+    {"en": "ago", "es": "hace", "say": "a-GOU"},
+    {"en": "thanks a lot", "es": "muchas gracias", "say": "zanks a lat", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "ago", "options": ["ago", "gave", "forgot"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did {mate} send you?", "es": "¿Qué te mandó {mate}?", "say": "uat did {mate} send iu", "answer": "p1", "keywords": ["sent"]},
+    {"id": "q2", "en": "What did {mate} give you?", "es": "¿Qué te dio {mate}?", "say": "uat did {mate} guiv iu", "answer": "p2", "keywords": ["gave"]},
+    {"id": "q3", "en": "When did you speak?", "es": "¿Cuándo hablaron?", "say": "uen did iu spiik", "answer": "p3", "keywords": ["spoke", "ago"]}
+  ],
+  "review": [
+    {"lesson": "office-37", "phrase": "p3"},
+    {"lesson": "office-23", "phrase": "p2"}
+  ]
+}

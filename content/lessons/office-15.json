@@ -1,0 +1,73 @@
+{
+  "format": 2,
+  "id": "office-15",
+  "topic": "office",
+  "lesson": 15,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuando no entiendo",
+  "goal_es": "Vas a poder pedir que te repitan, decir que no entendiste y presentarte con tu nombre, en una llamada o en una reunión.",
+  "slots": [
+    {"id": "lang", "type": "choice", "ask_es": "¿Qué idioma hablas?", "options": [
+      {"en": "Spanish", "es": "español", "say": "SPA-nish"},
+      {"en": "a little English", "es": "un poco de inglés", "say": "a LI-tol IN-glish"},
+      {"en": "very little English", "es": "muy poco inglés", "say": "VE-ri LI-tol IN-glish"}
+    ]},
+    {"id": "where", "type": "choice", "ask_es": "¿Dónde trabajas?", "options": [
+      {"en": "in an office", "es": "en una oficina", "say": "in an O-fis"},
+      {"en": "from home", "es": "desde la casa", "say": "from joum"},
+      {"en": "for a company", "es": "para una empresa", "say": "for a KAM-pa-ni"},
+      {"en": "at a bank", "es": "en un banco", "say": "at a bank"},
+      {"en": "at city hall", "es": "en la municipalidad", "say": "at SI-ti jol"},
+      {"en": "at a university", "es": "en una universidad", "say": "at a iu-ni-VER-si-ti"},
+      {"en": "at a school", "es": "en un colegio", "say": "at a skul"},
+      {"en": "at a hospital", "es": "en un hospital", "say": "at a JAS-pi-tal"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Sorry? Can you repeat that?", "es": "¿Perdón? ¿Puedes repetir eso?", "say": "SA-ri kan iu ri-PIIT dat", "reply": {"en": "Sure. No problem.", "es": "Claro. No hay problema.", "say": "shur nou PRA-blem"}},
+    {"id": "p2", "en": "I don't understand. I speak {lang}.", "es": "No entiendo. Hablo {lang}.", "say": "ai dount an-der-STAND ai spiik {lang}"},
+    {"id": "p3", "en": "My name is {name}.", "es": "Me llamo {name}.", "say": "mai neim is {name}"},
+    {"id": "p4", "en": "What's your name?", "es": "¿Cómo te llamas?", "say": "uats ior neim", "reply": {"en": "I'm Tom Smith.", "es": "Soy Tom Smith.", "say": "aim tam smiz"}},
+    {"id": "p5", "en": "Really? I work {where}.", "es": "¿En serio? Yo trabajo {where}.", "say": "RII-li ai uerk {where}"}
+  ],
+  "words": [
+    {"en": "Sorry", "es": "¿perdón?, ¿cómo?", "say": "SA-ri"},
+    {"en": "repeat that", "es": "repetir eso", "say": "ri-PIIT dat"},
+    {"en": "understand", "es": "entender", "say": "an-der-STAND"},
+    {"en": "What's", "es": "qué es, cuál es", "say": "uats", "note_es": "Es la forma corta de What is."},
+    {"en": "name", "es": "nombre", "say": "neim"}
+  ],
+  "tip": {
+    "id": "repair",
+    "title_es": "Si no entiendes, pide que repitan",
+    "scene_es": "En una llamada te hablan en inglés muy rápido.",
+    "phrases": ["p1"],
+    "focus": ["Sorry", "repeat"],
+    "show": {"kind": "match", "chunks": [{"es": "¿Perdón?", "en": "Sorry?"}, {"es": "¿Puedes repetir eso?", "en": "Can you repeat that?"}]},
+    "text_es": "Pedir que repitan es normal, también entre personas que hablan inglés. Nadie se molesta.",
+    "why_es": "Cuando no entiendes, no hace falta pedir disculpas ni cortar la llamada. Basta con «Sorry?», con tono de pregunta, y «Can you repeat that?». La otra persona repite, casi siempre más lento."
+  },
+  "hunt": [
+    {"en": "repeat", "es": "repetir", "say": "ri-PIIT"},
+    {"en": "understand", "es": "entender", "say": "an-der-STAND"},
+    {"en": "one moment", "es": "un momento", "say": "uan MOU-ment", "heard": true}
+  ],
+  "exercises": [
+    {"type": "order_words", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "understand", "options": ["understand", "repeat", "name"]},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you understand?", "es": "¿Entiendes?", "say": "du iu an-der-STAND", "answer": "p2", "keywords": ["understand"]},
+    {"id": "q2", "en": "What's your name?", "es": "¿Cómo te llamas?", "say": "uats ior neim", "answer": "p3", "keywords": ["name"]},
+    {"id": "q3", "en": "Where do you work?", "es": "¿Dónde trabajas?", "say": "uer du iu uerk", "answer": "p5", "keywords": ["work"]}
+  ],
+  "review": [
+    {"lesson": "office-13", "phrase": "p1"},
+    {"lesson": "office-10", "phrase": "p2"}
+  ]
+}
