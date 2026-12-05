@@ -1,0 +1,336 @@
+{
+  "format": 2,
+  "id": "family-42",
+  "topic": "family",
+  "lesson": 42,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que siento por mi familia",
+  "goal_es": "Vas a poder decir cómo te sientes con tu familia, qué piensas de alguien de ella y qué haces por ellos. Y preguntarle a otra persona cómo está.",
+  "slots": [
+    {
+      "id": "famname",
+      "type": "name",
+      "name_of": "person",
+      "ask_es": "¿Cómo se llama alguien de tu familia que ves seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Mateo",
+      "max": 20
+    },
+    {
+      "id": "feelwith",
+      "type": "choice",
+      "ask_es": "¿Cómo te sientes con tu familia?",
+      "options": [
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "calm",
+          "es": "[tranquilo/a]",
+          "say": "kam"
+        },
+        {
+          "en": "at home",
+          "es": "en casa",
+          "say": "at joum"
+        },
+        {
+          "en": "loved",
+          "es": "[querido/a]",
+          "say": "lavd"
+        },
+        {
+          "en": "safe",
+          "es": "[seguro/a]",
+          "say": "seif"
+        },
+        {
+          "en": "young",
+          "es": "joven",
+          "say": "iang"
+        },
+        {
+          "en": "lucky",
+          "es": "[afortunado/a]",
+          "say": "LA-ki"
+        }
+      ]
+    },
+    {
+      "id": "famthink",
+      "type": "choice",
+      "ask_es": "¿Qué piensas de esa persona?",
+      "options": [
+        {
+          "en": "very smart",
+          "es": "muy inteligente",
+          "say": "VE-ri smart"
+        },
+        {
+          "en": "a good person",
+          "es": "una buena persona",
+          "say": "a gud PER-son"
+        },
+        {
+          "en": "really special",
+          "es": "muy especial",
+          "say": "RII-li SPE-shal"
+        },
+        {
+          "en": "very strong",
+          "es": "muy fuerte",
+          "say": "VE-ri strong"
+        },
+        {
+          "en": "the best",
+          "es": "lo máximo",
+          "say": "de best"
+        },
+        {
+          "en": "very sweet",
+          "es": "muy dulce",
+          "say": "VE-ri suiit"
+        },
+        {
+          "en": "very brave",
+          "es": "muy valiente",
+          "say": "VE-ri breiv"
+        },
+        {
+          "en": "very patient",
+          "es": "muy paciente",
+          "say": "VE-ri PEI-shent"
+        }
+      ]
+    },
+    {
+      "id": "famso",
+      "type": "choice",
+      "ask_es": "Por tu familia, ¿qué haces?",
+      "options": [
+        {
+          "en": "cook for them",
+          "es": "cocino para ellos",
+          "say": "kuk for dem"
+        },
+        {
+          "en": "call them",
+          "es": "los llamo",
+          "say": "kol dem"
+        },
+        {
+          "en": "visit them",
+          "es": "los visito",
+          "say": "VI-sit dem"
+        },
+        {
+          "en": "help them",
+          "es": "los ayudo",
+          "say": "jelp dem"
+        },
+        {
+          "en": "work hard",
+          "es": "trabajo duro",
+          "say": "uerk jard"
+        },
+        {
+          "en": "worry a lot",
+          "es": "me preocupo mucho",
+          "say": "UE-ri a lat"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I feel {feelwith} with my family.",
+      "es": "Me siento {feelwith} con mi familia.",
+      "say": "ai fiil {feelwith} uiz mai FA-mi-li"
+    },
+    {
+      "id": "p2",
+      "en": "I think {famname} is {famthink}.",
+      "es": "Creo que {famname} es {famthink}.",
+      "say": "ai zink {famname} is {famthink}"
+    },
+    {
+      "id": "p3",
+      "en": "I love my family, so I {famso}.",
+      "es": "Quiero mucho a mi familia, así que {famso}.",
+      "say": "ai lav mai FA-mi-li sou ai {famso}"
+    },
+    {
+      "id": "p4",
+      "en": "How do you feel today?",
+      "es": "¿Cómo te sientes hoy?",
+      "say": "jau du iu fiil tu-DEI",
+      "reply": {
+        "en": "I feel great, thanks.",
+        "es": "Me siento muy bien, gracias.",
+        "say": "ai fiil greit zanks"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Is your family OK?",
+      "es": "¿Tu familia está bien?",
+      "say": "is ior FA-mi-li ou-KEI",
+      "reply": {
+        "en": "Yes, thank you.",
+        "es": "Sí, gracias.",
+        "say": "ies zank iu"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "I feel",
+      "es": "me siento",
+      "say": "ai fiil"
+    },
+    {
+      "en": "I think",
+      "es": "creo que, pienso que",
+      "say": "ai zink",
+      "note_es": "Para una opinión: I think Rosa is very smart."
+    },
+    {
+      "en": "OK",
+      "es": "bien",
+      "say": "ou-KEI"
+    },
+    {
+      "en": "today",
+      "es": "hoy",
+      "say": "tu-DEI"
+    }
+  ],
+  "tip": {
+    "id": "i-think",
+    "title_es": "Para dar tu opinión: «I think»",
+    "scene_es": "Cuentas qué piensas de esa persona.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "I think"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "Creo que",
+          "en": "I think"
+        },
+        {
+          "es": "{famname} es",
+          "en": "{famname} is"
+        },
+        {
+          "es": "{famthink}",
+          "en": "{famthink}."
+        }
+      ]
+    },
+    "text_es": "«I think» es «creo que». Después va la idea entera, sin «that»."
+  },
+  "hunt": [
+    {
+      "en": "I feel",
+      "es": "me siento",
+      "say": "ai fiil"
+    },
+    {
+      "en": "I think",
+      "es": "creo que",
+      "say": "ai zink"
+    },
+    {
+      "en": "I'm so proud",
+      "es": "estoy muy orgulloso",
+      "say": "aim sou praud",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "so",
+      "options": [
+        "so",
+        "think",
+        "feel"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How do you feel with your family?",
+      "es": "¿Cómo te sientes con tu familia?",
+      "say": "jau du iu fiil uiz ior FA-mi-li",
+      "answer": "p1",
+      "keywords": [
+        "feel"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you think of {famname}?",
+      "es": "¿Qué piensas de {famname}?",
+      "say": "uat du iu zink ov {famname}",
+      "answer": "p2",
+      "keywords": [
+        "think"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What do you do for your family?",
+      "es": "¿Qué haces por tu familia?",
+      "say": "uat du iu du for ior FA-mi-li",
+      "answer": "p3",
+      "keywords": [
+        "so"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-40",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-38",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "family-34",
+      "phrase": "p2"
+    }
+  ]
+}

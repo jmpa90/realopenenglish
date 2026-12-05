@@ -1,0 +1,332 @@
+{
+  "format": 2,
+  "id": "family-44",
+  "topic": "family",
+  "lesson": 44,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo estamos de salud",
+  "goal_es": "Vas a poder decir qué te duele, cómo se siente alguien de tu familia y qué crees que necesita. Y preguntarle a otra persona si está bien.",
+  "slots": [
+    {
+      "id": "famname",
+      "type": "name",
+      "name_of": "person",
+      "ask_es": "¿Cómo se llama alguien de tu familia que ves seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Mateo",
+      "max": 20
+    },
+    {
+      "id": "hurts",
+      "type": "choice",
+      "ask_es": "Si te duele algo, ¿qué es?",
+      "options": [
+        {
+          "en": "back",
+          "es": "la espalda",
+          "say": "bak"
+        },
+        {
+          "en": "knee",
+          "es": "la rodilla",
+          "say": "nii"
+        },
+        {
+          "en": "head",
+          "es": "la cabeza",
+          "say": "jed"
+        },
+        {
+          "en": "leg",
+          "es": "la pierna",
+          "say": "leg"
+        },
+        {
+          "en": "arm",
+          "es": "el brazo",
+          "say": "arm"
+        },
+        {
+          "en": "hand",
+          "es": "la mano",
+          "say": "jand"
+        },
+        {
+          "en": "foot",
+          "es": "el pie",
+          "say": "fut"
+        },
+        {
+          "en": "neck",
+          "es": "el cuello",
+          "say": "nek"
+        }
+      ]
+    },
+    {
+      "id": "famfeels",
+      "type": "choice",
+      "ask_es": "¿Cómo se siente esa persona hoy?",
+      "options": [
+        {
+          "en": "great",
+          "es": "muy bien",
+          "say": "greit"
+        },
+        {
+          "en": "much better",
+          "es": "mucho mejor",
+          "say": "mach BE-ter"
+        },
+        {
+          "en": "fine",
+          "es": "bien",
+          "say": "fain"
+        },
+        {
+          "en": "not very well",
+          "es": "no muy bien",
+          "say": "nat VE-ri uel"
+        },
+        {
+          "en": "a little sad",
+          "es": "un poco triste",
+          "say": "a LI-tol sad"
+        },
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "My {hurts} hurts.",
+      "es": "Me duele {hurts}.",
+      "say": "mai {hurts} jerts"
+    },
+    {
+      "id": "p2",
+      "en": "{famname} feels {famfeels} today.",
+      "es": "{famname} se siente {famfeels} hoy.",
+      "say": "{famname} fiils {famfeels} tu-DEI"
+    },
+    {
+      "id": "p3",
+      "en": "I think {he} needs to rest.",
+      "es": "Creo que necesita descansar.",
+      "say": "ai zink {he} niids tu rest"
+    },
+    {
+      "id": "p4",
+      "en": "Are you OK?",
+      "es": "¿Estás bien?",
+      "say": "ar iu ou-KEI",
+      "reply": {
+        "en": "Yes. I feel better, thanks.",
+        "es": "Sí. Me siento mejor, gracias.",
+        "say": "ies ai fiil BE-ter zanks"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I don't think so.",
+      "es": "Creo que no.",
+      "say": "ai dount zink sou"
+    }
+  ],
+  "words": [
+    {
+      "en": "hurts",
+      "es": "duele",
+      "say": "jerts",
+      "note_es": "My back hurts: «me duele la espalda»."
+    },
+    {
+      "en": "feels",
+      "es": "se siente",
+      "say": "fiils"
+    },
+    {
+      "en": "needs to",
+      "es": "necesita",
+      "say": "niids tu"
+    },
+    {
+      "en": "rest",
+      "es": "descansar",
+      "say": "rest"
+    }
+  ],
+  "tip": {
+    "id": "hurts",
+    "title_es": "Lo que duele: «My … hurts»",
+    "scene_es": "Le cuentas a alguien qué te duele.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "My",
+      "hurts"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "{hurts}",
+          "en": "My {hurts}"
+        },
+        {
+          "es": "Me duele",
+          "en": "hurts."
+        }
+      ]
+    },
+    "text_es": "En inglés primero va lo que duele, con «My», y «hurts» al final: «My back hurts»."
+  },
+  "listen": {
+    "title_es": "Dos amigas se saludan",
+    "lines": [
+      {
+        "who": "a",
+        "en": "How do you feel today?",
+        "es": "¿Cómo te sientes hoy?",
+        "say": "jau du iu fiil tu-DEI"
+      },
+      {
+        "who": "b",
+        "en": "My back hurts.",
+        "es": "Me duele la espalda.",
+        "say": "mai bak jerts"
+      },
+      {
+        "who": "a",
+        "en": "I think you need to rest.",
+        "es": "Creo que necesitas descansar.",
+        "say": "ai zink iu niid tu rest"
+      },
+      {
+        "who": "b",
+        "en": "I think so.",
+        "es": "Yo creo que sí.",
+        "say": "ai zink sou"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "back",
+        "es": "espalda",
+        "say": "bak"
+      },
+      {
+        "en": "need",
+        "es": "necesitas",
+        "say": "niid"
+      }
+    ],
+    "about_es": [
+      "De cómo se siente",
+      "De un viaje",
+      "De la comida"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "hurts",
+      "es": "duele",
+      "say": "jerts"
+    },
+    {
+      "en": "rest",
+      "es": "descansar",
+      "say": "rest"
+    },
+    {
+      "en": "get well soon",
+      "es": "que te mejores",
+      "say": "guet uel sun",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "needs",
+      "options": [
+        "needs",
+        "hurts",
+        "feels"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What hurts?",
+      "es": "¿Qué te duele?",
+      "say": "uat jerts",
+      "answer": "p1",
+      "keywords": [
+        "hurts"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How does {famname} feel today?",
+      "es": "¿Cómo se siente {famname} hoy?",
+      "say": "jau das {famname} fiil tu-DEI",
+      "answer": "p2",
+      "keywords": [
+        "feels"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is it bad?",
+      "es": "¿Es grave?",
+      "say": "is it bad",
+      "answer": "p5",
+      "keywords": [
+        "think"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-42",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-42",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-38",
+      "phrase": "p1"
+    }
+  ]
+}
