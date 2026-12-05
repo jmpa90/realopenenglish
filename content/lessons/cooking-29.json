@@ -1,0 +1,283 @@
+{
+  "format": 2,
+  "id": "cooking-29",
+  "topic": "cooking",
+  "lesson": 29,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Estoy cocinando",
+  "goal_es": "Vas a poder decir lo que estás preparando y picando ahora, preguntarle a alguien qué está haciendo y pedir llamarlo más rato.",
+  "slots": [
+    {
+      "id": "nowdish",
+      "type": "choice",
+      "ask_es": "¿Qué estás preparando hoy?",
+      "options": [
+        {
+          "en": "lunch",
+          "es": "el almuerzo",
+          "say": "lanch"
+        },
+        {
+          "en": "dinner",
+          "es": "la comida",
+          "say": "DI-ner"
+        },
+        {
+          "en": "soup",
+          "es": "una sopa",
+          "say": "sup"
+        },
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "a cake",
+          "es": "una torta",
+          "say": "a keik"
+        },
+        {
+          "en": "bread",
+          "es": "pan",
+          "say": "bred"
+        },
+        {
+          "en": "cazuela",
+          "es": "cazuela",
+          "say": "ka-SUEI-la"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "type": "choice",
+      "ask_es": "¿Qué estás picando?",
+      "options": [
+        {
+          "en": "onions",
+          "es": "cebolla",
+          "say": "A-nions"
+        },
+        {
+          "en": "tomatoes",
+          "es": "tomates",
+          "say": "to-MEI-tous"
+        },
+        {
+          "en": "garlic",
+          "es": "ajo",
+          "say": "GAR-lik"
+        },
+        {
+          "en": "meat",
+          "es": "carne",
+          "say": "miit"
+        },
+        {
+          "en": "potatoes",
+          "es": "papas",
+          "say": "po-TEI-tous"
+        },
+        {
+          "en": "vegetables",
+          "es": "verduras",
+          "say": "VECH-ta-bols"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "What are you doing?",
+      "es": "¿Qué estás haciendo?",
+      "say": "uat ar iu DU-ing",
+      "reply": {
+        "en": "I'm cooking lunch.",
+        "es": "Estoy cocinando el almuerzo.",
+        "say": "aim KU-king lanch"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I'm making {nowdish}.",
+      "es": "Estoy preparando {nowdish}.",
+      "say": "aim MEI-king {nowdish}"
+    },
+    {
+      "id": "p3",
+      "en": "I'm in the kitchen now.",
+      "es": "Ahora estoy en la cocina.",
+      "say": "aim in de KI-chen nau"
+    },
+    {
+      "id": "p4",
+      "en": "I'm cutting {cut}.",
+      "es": "Estoy picando {cut}.",
+      "say": "aim KA-ting {cut}"
+    },
+    {
+      "id": "p5",
+      "en": "Can I call you later?",
+      "es": "¿Te llamo más rato?",
+      "say": "kan ai kol iu LEI-ter",
+      "reply": {
+        "en": "OK, bye.",
+        "es": "Ya, chao.",
+        "say": "ou-KEI bai"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "doing",
+      "es": "haciendo",
+      "say": "DU-ing"
+    },
+    {
+      "en": "making",
+      "es": "preparando, haciendo",
+      "say": "MEI-king"
+    },
+    {
+      "en": "now",
+      "es": "ahora",
+      "say": "nau"
+    },
+    {
+      "en": "cutting",
+      "es": "picando, cortando",
+      "say": "KA-ting"
+    },
+    {
+      "en": "call",
+      "es": "llamar",
+      "say": "kol"
+    },
+    {
+      "en": "later",
+      "es": "más rato, más tarde",
+      "say": "LEI-ter"
+    }
+  ],
+  "tip": {
+    "id": "im-ing",
+    "title_es": "Lo que haces ahora: I'm y -ing",
+    "scene_es": "Te llaman y cuentas qué estás preparando.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "I'm"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "Estoy",
+          "en": "I'm"
+        },
+        {
+          "es": "preparando",
+          "en": "making"
+        },
+        {
+          "es": "{nowdish}",
+          "en": "{nowdish}"
+        }
+      ]
+    },
+    "text_es": "«Estoy preparando» es «I'm making», pieza por pieza. La acción termina en -ing.",
+    "why_es": "Para lo que haces en este momento, en español decimos «estoy» y la acción en -ando o -iendo. En inglés es igual: «I'm» y la acción con -ing. «I make bread» es algo que haces seguido; «I'm making bread» es ahora."
+  },
+  "hunt": [
+    {
+      "en": "now",
+      "es": "ahora",
+      "say": "nau"
+    },
+    {
+      "en": "making",
+      "es": "preparando",
+      "say": "MEI-king"
+    },
+    {
+      "en": "on my way",
+      "es": "en camino",
+      "say": "on mai uei",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "now",
+      "options": [
+        "now",
+        "later",
+        "doing"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What are you making?",
+      "es": "¿Qué estás preparando?",
+      "say": "uat ar iu MEI-king",
+      "answer": "p2",
+      "keywords": [
+        "making"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Where are you now?",
+      "es": "¿Dónde estás ahora?",
+      "say": "uer ar iu nau",
+      "answer": "p3",
+      "keywords": [
+        "kitchen"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What are you cutting?",
+      "es": "¿Qué estás picando?",
+      "say": "uat ar iu KA-ting",
+      "answer": "p4",
+      "keywords": [
+        "cutting"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-25",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-27",
+      "phrase": "p1"
+    }
+  ]
+}
