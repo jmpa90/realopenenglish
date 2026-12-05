@@ -320,7 +320,9 @@ Resources:
     Type: AWS::SNS::Topic
     Properties:
       TopicName: realopenenglish-mail-feedback
-      KmsMasterKeyId: alias/aws/sns
+      # No KmsMasterKeyId: SES cannot publish to a topic encrypted with the AWS-managed key alias/aws/sns (the stack
+      # update failed on it). Before switching email on, encrypt with a customer-managed key whose policy lets
+      # ses.amazonaws.com use it (docs/email.md). Until then no message flows through this topic.
 
   MailFeedbackTopicPolicy:
     Type: AWS::SNS::TopicPolicy
