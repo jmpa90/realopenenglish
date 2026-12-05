@@ -8,7 +8,7 @@ keeps the phone's own voice. No audio is in the repository: the files live in th
 |---|---|---|
 | which sentences | `sentences.js` | every text under an `en` key of every lesson, in every combination of its choice slots, filled by the page's own `js/logic.js`; the file name is `js/audiokey.js` of the text, the same function the page uses |
 | what is missing | `plan.py plan` | reads `audio/<version>/manifest.json` and the index files from the site: a key that is in an index is rendered. Only the rest is rendered (the cache is the hash of the text) |
-| render | `render.py` | Kokoro at two speeds: slow 0.65 with silences of 0.25–0.3 s between word groups (`slow_pauses`, about 1.8 times the normal length), and 1.0; one loudness for all (RMS -20 dBFS, peak under 0.89), 80 ms before and 150 ms after; Opus in WebM, and MP3 for Safari before iOS 17.4; when each word starts, from the model's own durations |
+| render | `render.py` | Kokoro (pins `normal_speed` 0.9; `slow` 0.65 with silences between word groups, before every word in phrases of four words or fewer and never after *a*, *the*, *to*...; where that is under 1.75 times the normal length, the `ladder` adds pauses, longer ones, then 0.6: 1.73 to 2.1 times, median 1.8, on 36 lesson phrases). The model's vowel before the first word is silenced (`clean_onset`). Loudness (`loudness`): EBU R128 by ffmpeg's loudnorm, the opening burst held by a lookahead limiter at 4x the rate, one gain to -15.8 LUFS (MP3 about -16.2, Opus about -15.9), true peak at most -1 dBTP in every encoded file (measured; a file over it is rendered again lower). 80 ms before and 150 ms after; Opus in WebM, and MP3 for Safari before iOS 17.4; when each word starts, from the model's phoneme times aligned to the words (`word_starts`), moved by the inserted silences |
 | publish | `plan.py publish` | one index per lesson (`idx/<lesson>.json`, key to word starts at both speeds) and the manifest; only changed files are uploaded |
 
 The workflow runs when content changes, by hand (`workflow_dispatch`, with "all" to render everything again), and
@@ -20,7 +20,7 @@ nothing else.
 ## Pinned, with licences
 
 `pins.json` holds the model file and the voice file with their SHA-256 (the render refuses any other), the
-voice, the speeds and the encoder settings. Changing any of them needs a new `version` there and in
+voices, the speeds and pauses (`slow`, with the reasons), the loudness and the encoder settings. Changing any of them needs a new `version` there and in
 `AUDIO_DIR` of `js/app/audio.js`: a new folder in the bucket, never a mix.
 
 | What | Version | Licence |
