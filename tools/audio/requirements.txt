@@ -1,0 +1,16 @@
+# The render pipeline only (tools/audio/render.py, run by .github/workflows/audio.yml). Nothing here is served.
+# The whole set is pinned (pip freeze of a clean install); licences are listed in tools/audio/README.md.
+kokoro-onnx==0.6.1
+onnxruntime==1.32.0
+numpy==2.5.5
+espeakng-loader==0.2.4
+phonemizer==3.6.0
+imageio-ffmpeg==0.6.0
+attrs==26.1.0
+cloudpickle==3.1.3
+dlinfo==2.0.0
+flatbuffers==25.12.19
+joblib==1.6.0
+packaging==26.4
+protobuf==7.36.2
+typing_extensions==4.16.0

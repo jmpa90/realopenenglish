@@ -24,6 +24,7 @@ function contextOptions(o) {
   delete d.defaultBrowserType;
   if (o.width) d.viewport = { width: o.width, height: o.height };
   if (o.userAgent) d.userAgent = o.userAgent;
+  if (o.reducedMotion) d.reducedMotion = o.reducedMotion;
   if (ENGINE === 'firefox') delete d.isMobile;
   return Object.assign(d, { locale: 'es-CL' });
 }

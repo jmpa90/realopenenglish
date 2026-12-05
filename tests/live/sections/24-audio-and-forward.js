@@ -23,19 +23,22 @@ const fakeSynth = kind => {
       if (kind === 'blocked') return void setTimeout(() => u.onerror && u.onerror({ error: 'not-allowed' }), 20);
       speaking = true;
       setTimeout(() => u.onstart && u.onstart(), 10);
-      setTimeout(() => { if (speaking) { speaking = false; u.onend && u.onend(); } }, kind === 'android' || kind === 'long' ? 1500 : 40);
+      // a voice that reports each word as it reaches it (the words are far apart, so an estimate would be wrong)
+      if (kind === 'boundary') { let at = 0; u.text.split(' ').forEach((w, k) => { const c = at; at += w.length + 1; setTimeout(() => speaking && u.onboundary && u.onboundary({ name: 'word', charIndex: c }), 30 + k * 450); }); }
+      setTimeout(() => { if (speaking) { speaking = false; u.onend && u.onend(); } }, kind === 'android' || kind === 'long' || kind === 'boundary' ? 1500 : 40);
     } } });
 };
 async function firstPhrase(browser, kind, o) {
   const page = await open(browser, o);
   if (kind) await page.context().addInitScript(fakeSynth, kind);
+  if (o && o.before) await o.before(page);
   await firstRun(page, { name: 'Ana', pick: ['pets'], stay: true });
-  for (let k = 0; k < 12 && !(await page.locator('#screen[data-t=phrase]').count()); k++) {
-    if (await page.locator('[data-a=gateAns]').count()) await page.locator('[data-a=gateAns]').first().click();
+  for (let k = 0; k < 60 && !(await page.locator('#screen[data-t=phrase]').count()); k++) {
+    if (await page.locator('[data-a=gateAns]').count()) await page.locator('[data-a=gateAns]').first().click().catch(() => {});
     else if (await page.locator('#slotIn').count()) { await page.fill('#slotIn', 'Luna'); await page.locator('#next').click(); }
     else if (await page.locator('[data-a=slotPick]').count() && !(await page.locator('.opt.sel').count())) await page.locator('[data-a=slotPick]').first().click();
-    else await page.locator('#next:not([disabled]), [data-a=learnerG], #confirmYes, [data-a=gateRow]').first().click();
-    await page.waitForTimeout(50);
+    else if (await page.locator('#next:not([disabled]), [data-a=learnerG], #confirmYes, [data-a=gateRow]').count()) await page.locator('#next:not([disabled]), [data-a=learnerG], #confirmYes, [data-a=gateRow]').first().click().catch(() => {});
+    await page.waitForTimeout(100);
   }
   await page.locator('#screen[data-t=phrase]').waitFor();
   return page;

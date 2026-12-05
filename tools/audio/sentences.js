@@ -1,0 +1,89 @@
+#!/usr/bin/env node
+/* Every English text the page can say that does not depend on what a learner types: each phrase, question, reply,
+   word and example of every lesson, in every combination of its choice slots (and "he's"/"she's", "his"/"her",
+   and every interest of the generic topic). A text with a typed name ({petname}, {name}) is left to the phone's
+   own voice.
+
+     node tools/audio/sentences.js [--site https://…] > all.json
+
+   Reads content/ of the repository; with --site also the topics the lesson generator published there
+   (content/generated/catalogue.json and their lessons). Prints {count, sentences: [{id, text}], groups: {lesson
+   id or "_shared": [ids]}}, sorted by id. The page's own code fills the slots (js/logic.js) and names the files
+   (js/audiokey.js). */
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROOT = path.resolve(__dirname, '..', '..');
+const L = require(path.join(ROOT, 'js', 'logic.js'));
+const audioKey = require(path.join(ROOT, 'js', 'audiokey.js'));
+const MAX_PER_TEMPLATE = 2000;   // a phrase with more combinations than this is reported, never silently cut
+const EXTRA = ['Hello. This is your English class.'];   // SAMPLE of js/app/setup.js, played by the speed setting
+
+const out = new Map(), groups = {}, skipped = { typed: 0, tooMany: [] };
+let group = '_shared';   // the index file a text is listed in: its lesson's, or the shared one
+const add = text => {
+  text = String(text).replace(/\s+/g, ' ').trim();
+  if (!text || /[{}\[\]_]/.test(text) || text.length > 300 || !/[A-Za-z0-9]/.test(text)) return;
+  text = text.slice(0, 1).toUpperCase() + text.slice(1);
+  const id = audioKey(text);
+  if (out.has(id) && out.get(id) !== text) throw new Error(`two texts share the key ${id}: «${out.get(id)}» and «${text}»`);
+  out.set(id, text);
+  (groups[group] = groups[group] || new Set()).add(id);
+};
+// Every string under a key "en", anywhere in a JSON value.
+const templates = (v, found) => {
+  if (Array.isArray(v)) v.forEach(x => templates(x, found));
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (k === 'en' && typeof x === 'string') found.add(x); else templates(x, found); }
+  return found;
+};
+function lesson(raw, rows) {
+  if (!raw || typeof raw.id !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(raw.id)) return;
+  group = raw.id;
+  const variants = [null].concat(Object.keys(raw.variants || {}));
+  for (const vid of variants) for (const g of ['she', 'he', '']) {
+    const les = L.lessonFor(raw, g, vid), slots = les.slots || [];
+    // What each slot can be in English: the options of a choice, both persons, every interest row. null: typed.
+    const values = id => {
+      if (L.RESERVED[id]) return [L.RESERVED[id].he.en, L.RESERVED[id].she.en];
+      if (id === 'thing' || id === 'do') return rows.map(r => r[id].en);
+      const s = slots.find(x => x.id === id);
+      return s && s.type === 'choice' ? [...new Set(s.options.map(o => o.en))] : null;
+    };
+    for (const tpl of templates(les, new Set())) {
+      const ids = [...new Set(L.slotsIn(tpl))], lists = ids.map(values);
+      if (lists.some(x => !x)) { skipped.typed++; continue; }
+      const n = lists.reduce((a, x) => a * x.length, 1);
+      if (n > MAX_PER_TEMPLATE) { skipped.tooMany.push(`${les.id}: ${tpl} (${n})`); continue; }
+      const walk = (k, V) => { if (k === ids.length) return add(L.fill(tpl, V)); for (const x of lists[k]) walk(k + 1, Object.assign({}, V, { [ids[k]]: x })); };
+      walk(0, {});
+    }
+  }
+}
+const readJSON = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+async function main() {
+  const site = (process.argv.includes('--site') ? process.argv[process.argv.indexOf('--site') + 1] : '').replace(/\/$/, '');
+  const interests = readJSON(path.join(ROOT, 'content', 'interests.json'));
+  const rows = interests.rows || [];
+  for (const t of templates(interests, new Set())) add(t);
+  for (const t of templates(readJSON(path.join(ROOT, 'content', 'catalogue.json')), new Set())) add(t);
+  EXTRA.forEach(add);
+  const dir = path.join(ROOT, 'content', 'lessons');
+  for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.json')).sort()) lesson(readJSON(path.join(dir, f)), rows);
+  let generated = 0;
+  if (site) {
+    // Topics the generator published: read from the site, as the page does. A failure here never stops the render
+    // of the repository's own lessons.
+    try {
+      const get = async p => { const r = await fetch(site + '/' + p, { cache: 'no-store' }); if (!r.ok) throw new Error(p + ': ' + r.status); return r.json(); };
+      const cat = await get('content/generated/catalogue.json');
+      for (const t of cat.topics || []) {
+        if (!/^gen-[a-z0-9]+(-[a-z0-9]+)*$/.test(t.id || '') || !Array.isArray(t.lessons)) continue;
+        for (const n of t.lessons) { try { lesson(await get(`content/generated/${t.id}/${t.id}-${n}.json`), rows); generated++; } catch (e) { process.stderr.write(`generated lesson skipped: ${e.message}\n`); } }
+      }
+    } catch (e) { process.stderr.write(`generated topics not read: ${e.message}\n`); }
+  }
+  const sentences = [...out].map(([id, text]) => ({ id, text })).sort((a, b) => (a.id < b.id ? -1 : 1));
+  process.stderr.write(`${sentences.length} sentences; ${skipped.typed} templates with a typed name left to the phone's voice; ${generated} generated lessons read\n`);
+  if (skipped.tooMany.length) { process.stderr.write('too many combinations:\n' + [...new Set(skipped.tooMany)].join('\n') + '\n'); process.exit(1); }
+  process.stdout.write(JSON.stringify({ count: sentences.length, sentences, groups: Object.fromEntries(Object.entries(groups).map(([k, v]) => [k, [...v].sort()])) }) + '\n');
+}
+main().catch(e => { console.error(e); process.exit(1); });

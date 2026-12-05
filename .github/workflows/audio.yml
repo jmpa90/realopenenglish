@@ -1,0 +1,149 @@
+name: Audio
+# The lesson audio (tools/audio/README.md): every English sentence of the lessons rendered once with Kokoro-82M and
+# stored in the site bucket under audio/<version>/. Only sentences the site does not have yet are rendered, so a
+# run with nothing new takes about a minute. No audio is ever committed.
+on:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Render everything again (after a change of tools/audio/pins.json)
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ['content/**', 'js/logic.js', 'js/audiokey.js', 'tools/audio/**', '.github/workflows/audio.yml']
+  # Topics written by the lesson generator are read from the site: they get their audio at the next run.
+  schedule:
+    - cron: '41 */6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: audio
+  cancel-in-progress: false
+env:
+  AWS_REGION: us-east-2
+  DEPLOY_ROLE: arn:aws:iam::<account-id>:role/realopenenglish-github-deploy
+  SITE_BUCKET: realopenenglish-site-sitebucket-yxehsqeyum7n
+  DISTRIBUTION_ID: E3NLA4606VQIAY
+  SITE_URL: https://d1r7cqnu0knji5.cloudfront.net
+  RUN_KEY: ${{ github.run_id }}-${{ github.run_attempt }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+      contents: read
+    outputs:
+      todo: ${{ steps.plan.outputs.todo }}
+      shards: ${{ steps.plan.outputs.shards }}
+      version: ${{ steps.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: What is not rendered yet
+        id: plan
+        run: |
+          node tools/audio/sentences.js --site "$SITE_URL" > all.json
+          python3 tools/audio/plan.py plan --sentences all.json --site "$SITE_URL" --out work ${{ inputs.all && '--all' || '' }} >> "$GITHUB_OUTPUT"
+          echo "version=$(python3 -c "import json; print(json.load(open('tools/audio/pins.json'))['version'])")" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ env.DEPLOY_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+      # The render jobs and the last job read the same lists, through the site (the role cannot read the bucket).
+      - name: Hand the lists to the other jobs
+        run: |
+          V="${{ steps.plan.outputs.version }}"
+          aws s3 cp --only-show-errors all.json "s3://$SITE_BUCKET/audio/$V/parts/$RUN_KEY-all.json" --content-type application/json --cache-control no-cache
+          aws s3 cp --only-show-errors work/todo.json "s3://$SITE_BUCKET/audio/$V/parts/$RUN_KEY-todo.json" --content-type application/json --cache-control no-cache
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.todo != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      id-token: write
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    name: render ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Kokoro, pinned
+        run: |
+          # The Python the pins were frozen with (3.13, in the runner's tool cache), else the system one.
+          PY="$(ls -d /opt/hostedtoolcache/Python/3.13*/x64/bin/python3 2>/dev/null | tail -1)"
+          "${PY:-python3}" -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --no-deps -r tools/audio/requirements.txt
+          mkdir -p model
+          for kind in model voices; do
+            url="$(python3 -c "import json; print(json.load(open('tools/audio/pins.json'))['$kind']['url'])")"
+            file="$(python3 -c "import json; print(json.load(open('tools/audio/pins.json'))['$kind']['file'])")"
+            curl -sSL --fail --retry 5 --retry-delay 5 -o "model/$file" "$url"
+          done
+      - name: Render
+        env:
+          SHARDS: ${{ needs.plan.outputs.shards }}
+        run: |
+          V="${{ needs.plan.outputs.version }}"
+          for i in $(seq 1 12); do curl -sS --fail -o todo.json "$SITE_URL/audio/$V/parts/$RUN_KEY-todo.json" && break; sleep 10; done
+          N="$(python3 -c "import json, os; print(len(json.loads(os.environ['SHARDS'])))")"
+          "$RUNNER_TEMP/venv/bin/python" tools/audio/render.py --sentences todo.json --out out --model-dir model --shard ${{ matrix.shard }} --of "$N"
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ env.DEPLOY_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+      # The files first, the report last: a sentence is only indexed when its files are in the bucket.
+      - name: Upload
+        run: |
+          V="${{ needs.plan.outputs.version }}"
+          aws s3 cp --only-show-errors --recursive out/f/ "s3://$SITE_BUCKET/audio/$V/f/" --exclude '*' --include '*.webm' \
+            --content-type audio/webm --cache-control "public, max-age=31536000, immutable"
+          aws s3 cp --only-show-errors --recursive out/f/ "s3://$SITE_BUCKET/audio/$V/f/" --exclude '*' --include '*.mp3' \
+            --content-type audio/mpeg --cache-control "public, max-age=31536000, immutable"
+          aws s3 cp --only-show-errors out/timings.json "s3://$SITE_BUCKET/audio/$V/parts/$RUN_KEY-${{ matrix.shard }}.json" \
+            --content-type application/json --cache-control no-cache
+
+  publish:
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Indexes and manifest
+        id: pub
+        env:
+          SHARDS: ${{ needs.plan.outputs.shards }}
+        run: |
+          V="${{ needs.plan.outputs.version }}"
+          for i in $(seq 1 12); do curl -sS --fail -o all.json "$SITE_URL/audio/$V/parts/$RUN_KEY-all.json" && break; sleep 10; done
+          PARTS="$(python3 -c "import json, os; print(' '.join('$SITE_URL/audio/$V/parts/$RUN_KEY-%d.json' % k for k in json.loads(os.environ['SHARDS'])))")"
+          python3 tools/audio/plan.py publish --sentences all.json --site "$SITE_URL" --out work --parts $PARTS | tee result.txt
+          grep '^changed=' result.txt >> "$GITHUB_OUTPUT"
+          { echo '### Audio'; echo '```'; head -1 result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        if: steps.pub.outputs.changed != '0'
+        with:
+          role-to-assume: ${{ env.DEPLOY_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Upload
+        if: steps.pub.outputs.changed != '0'
+        run: |
+          V="${{ needs.plan.outputs.version }}"
+          aws s3 cp --only-show-errors tools/audio/LICENSE-Kokoro-82M.txt "s3://$SITE_BUCKET/audio/$V/LICENSE.txt" --content-type "text/plain; charset=utf-8" --cache-control "public, max-age=86400"
+          aws s3 cp --only-show-errors tools/audio/pins.json "s3://$SITE_BUCKET/audio/$V/pins.json" --content-type application/json --cache-control "public, max-age=300"
+          # The indexes first and the manifest last: the page never asks for an index that is not there.
+          aws s3 cp --only-show-errors --recursive work/site/idx/ "s3://$SITE_BUCKET/audio/$V/idx/" --content-type "application/json; charset=utf-8" --cache-control "public, max-age=300"
+          if [ -f work/site/manifest.json ]; then
+            aws s3 cp --only-show-errors work/site/manifest.json "s3://$SITE_BUCKET/audio/$V/manifest.json" --content-type "application/json; charset=utf-8" --cache-control "public, max-age=300"
+          fi
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/audio/$V/manifest.json" "/audio/$V/idx/*" --query Invalidation.Id --output text

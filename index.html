@@ -87,6 +87,13 @@
   .audio-note { position: fixed; z-index: 30; left: 50%; top: .6rem; transform: translateX(-50%); width: min(34rem, calc(100vw - 1.2rem)); padding: .7rem 1rem; border-radius: 1rem;
     background: var(--ink); color: #fff; font-weight: 500; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
   .audio-note[hidden] { display: none; }
+  /* The word being said, and its piece of the blue line (js/app/audio.js). Only the look changes. */
+  .kw { border-radius: .25em; transition: background-color .12s, box-shadow .12s; }
+  .kw.on { background: var(--sun); box-shadow: 0 0 0 .14em var(--sun); color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) {
+    .kw { transition: none; }
+    .kw.on { background: none; box-shadow: none; color: inherit; text-decoration: underline; text-decoration-thickness: .14em; text-underline-offset: .2em; }
+  }
   /* The way forward of a step stays on the screen however long the step is (a learner got stuck under the fold). */
   .fwd { position: sticky; bottom: 0; z-index: 4; margin-bottom: 0; padding: .6rem 0 max(.6rem, env(safe-area-inset-bottom)); background: linear-gradient(to bottom, transparent, var(--page) 28%); }
   .fwd.said { margin-top: 1rem; }
@@ -211,7 +218,10 @@
   .phrase .saylab { background: var(--soft); border-radius: 1rem 1rem 0 0; padding: .6rem .9rem 0; }
   .phrase .say { font-size: min(1.5rem, max(6.6vw, 1.125rem)); line-height: 1.3; color: var(--blue); font-weight: 600; background: var(--soft); border-radius: 1rem; padding: .6rem .9rem; }
   .phrase .saylab + .say { border-radius: 0 0 1rem 1rem; padding-top: 0; }
-  .phrase .say::before { content: none; }
+  /* The blue line always says what it is, in the same words everywhere. */
+  .say::before { content: "Así suena: "; font-size: var(--t-min); font-weight: 600; color: var(--ink-2); }
+  .phrase .say::before { display: block; }
+  .phrase .saylab + .say::before { content: none; }
   .phrase > .play { margin-top: .75rem; }
   .cue { font-family: var(--font-read); font-size: var(--t-h2); font-weight: 700; letter-spacing: -.02em; text-align: center; padding: 1.25rem .5rem; }
   .line { display: flex; gap: min(.9rem, 3vw); align-items: center; padding: .8rem 0; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
@@ -446,11 +456,13 @@
 <noscript><style>#bootMsg { display: none; }</style><p style="padding:1rem">Esta página necesita JavaScript para funcionar. Actívalo en tu navegador y vuelve a abrirla.</p></noscript>
 <script src="js/logic.js"></script>
 <script src="js/own.js"></script>
+<script src="js/audiokey.js"></script>
 <!-- The screens: js/app/, in this order (docs/architecture.md); boot.js last. -->
 <script src="js/app/state.js"></script>
 <script src="js/app/storage.js"></script>
 <script src="js/app/content.js"></script>
 <script src="js/app/speech.js"></script>
+<script src="js/app/audio.js"></script>
 <script src="js/app/render.js"></script>
 <script src="js/app/landing.js"></script>
 <script src="js/app/setup.js"></script>

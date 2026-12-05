@@ -34,6 +34,7 @@ async function getLesson(id) {
     try { lesson = await getJSON(dir + id + '.json'); } catch (e) { return null; }   // maybe offline: try again later
     if (!lesson || lesson.format !== 2 || lesson.id !== id) lesson = null;
   }
+  if (lesson) await audioFor(id);   // which of its phrases have audio files (js/app/audio.js); never waits long
   C.raw[id] = lesson;
   return (C.lessons[id] = forMe(lesson));
 }
