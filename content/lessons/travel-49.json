@@ -1,0 +1,81 @@
+{
+  "format": 2,
+  "id": "travel-49",
+  "topic": "travel",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Viajes de cuando era joven",
+  "goal_es": "Vas a poder contar cómo eran tus viajes o paseos cuando eras joven, cuál era tu lugar favorito y cómo viajas ahora.",
+  "slots": [
+    {"id": "youngtrip", "type": "choice", "ask_es": "Cuando eras joven, ¿cómo eran tus viajes o paseos?", "options": [
+      {"en": "traveled a lot", "es": "viajaba mucho", "say": "TRA-veld a lat"},
+      {"en": "didn't travel", "es": "no viajaba", "say": "DI-dent TRA-vel"},
+      {"en": "went camping", "es": "iba de camping", "say": "uent KAM-ping"},
+      {"en": "visited family", "es": "visitaba a la familia", "say": "VI-si-tid FA-mi-li"},
+      {"en": "traveled by train", "es": "viajaba en tren", "say": "TRA-veld bai trein"},
+      {"en": "went on vacation", "es": "salía de vacaciones", "say": "uent on vei-KEI-shon"}
+    ]},
+    {"id": "oldplace", "type": "choice", "ask_es": "Cuando eras joven, ¿cuál era tu lugar favorito?", "options": [
+      {"en": "the beach", "es": "la playa", "say": "de biich"},
+      {"en": "the countryside", "es": "el campo", "say": "de KAN-tri-said"},
+      {"en": "my grandma's house", "es": "la casa de mi abuela", "say": "mai GRAN-mas jaus"},
+      {"en": "the river", "es": "el río", "say": "de RI-ver"},
+      {"en": "the park", "es": "el parque", "say": "de park"},
+      {"en": "the square", "es": "la plaza", "say": "de skuer"}
+    ]},
+    {"id": "nowtravel", "type": "choice", "ask_es": "¿Y ahora?", "options": [
+      {"en": "travel more", "es": "viajo más", "say": "TRA-vel mor"},
+      {"en": "travel less", "es": "viajo menos", "say": "TRA-vel les"},
+      {"en": "travel alone", "es": "viajo [solo/a]", "say": "TRA-vel a-LOUN"},
+      {"en": "travel with family", "es": "viajo con la familia", "say": "TRA-vel uiz FA-mi-li"},
+      {"en": "travel by plane", "es": "viajo en avión", "say": "TRA-vel bai plein"},
+      {"en": "want to travel", "es": "quiero viajar", "say": "uant tu TRA-vel"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "When I was young, I {youngtrip}.", "es": "Cuando era joven, {youngtrip}.", "say": "uen ai uas iang ai {youngtrip}"},
+    {"id": "p2", "en": "My favorite place was {oldplace}.", "es": "Mi lugar favorito era {oldplace}.", "say": "mai FEI-vrit pleis uas {oldplace}"},
+    {"id": "p3", "en": "Now I {nowtravel}.", "es": "Ahora {nowtravel}.", "say": "nau ai {nowtravel}"},
+    {"id": "p4", "en": "Where did you go when you were young?", "es": "¿A dónde ibas cuando eras joven?", "say": "uer did iu gou uen iu uer iang",
+     "reply": {"en": "To the beach, every summer.", "es": "A la playa, todos los veranos.", "say": "tu de biich EV-ri SA-mer"}},
+    {"id": "p5", "en": "It was all different years ago.", "es": "Todo era distinto hace años.", "say": "it uas ol DI-frent yirs a-GOU"}
+  ],
+  "words": [
+    {"en": "young", "es": "joven", "say": "iang"},
+    {"en": "were", "es": "eras, éramos (pasado de are)", "say": "uer"},
+    {"en": "years", "es": "años", "say": "yirs"},
+    {"en": "all", "es": "todo, todos", "say": "ol"}
+  ],
+  "tip": {
+    "id": "when-i-was",
+    "title_es": "Cuando era joven: When I was young",
+    "scene_es": "Cuentas cómo eran tus viajes de joven.",
+    "phrases": ["p1"],
+    "focus": ["When I was young"],
+    "show": {"kind": "place"},
+    "text_es": "«When I was young» abre el recuerdo. Después va lo que hacías, en pasado."
+  },
+  "hunt": [
+    {"en": "young", "es": "joven", "say": "iang"},
+    {"en": "years", "es": "años", "say": "yirs"},
+    {"en": "good old days", "es": "los buenos tiempos", "say": "gud ould deis", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "ago", "options": ["ago", "young", "were"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Did you travel when you were young?", "es": "¿Viajabas cuando eras joven?", "say": "did iu TRA-vel uen iu uer iang", "answer": "p1", "keywords": ["young"]},
+    {"id": "q2", "en": "What was your favorite place?", "es": "¿Cuál era tu lugar favorito?", "say": "uat uas ior FEI-vrit pleis", "answer": "p2", "keywords": ["was"]},
+    {"id": "q3", "en": "And now?", "es": "¿Y ahora?", "say": "and nau", "answer": "p3", "keywords": ["now"]}
+  ],
+  "review": [
+    {"lesson": "travel-37", "phrase": "p1"},
+    {"lesson": "travel-1", "phrase": "p1"},
+    {"lesson": "travel-27", "phrase": "p1"}
+  ]
+}
