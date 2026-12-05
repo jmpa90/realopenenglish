@@ -1,0 +1,257 @@
+{
+  "format": 2,
+  "id": "movies-series-29",
+  "topic": "movies-series",
+  "lesson": 29,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Estoy viendo una serie",
+  "goal_es": "Vas a poder decir que estás viendo una serie ahora mismo, dónde estás, en qué la estás viendo, y preguntar qué está viendo otra persona.",
+  "slots": [
+    {
+      "id": "nowplace",
+      "type": "choice",
+      "ask_es": "¿Dónde ves series, casi siempre?",
+      "options": [
+        {
+          "en": "at home",
+          "es": "en la casa",
+          "say": "at joum"
+        },
+        {
+          "en": "in bed",
+          "es": "en la cama",
+          "say": "in bed"
+        },
+        {
+          "en": "on the couch",
+          "es": "en el sillón",
+          "say": "on de kauch"
+        },
+        {
+          "en": "on the bus",
+          "es": "en la micro",
+          "say": "on de bas"
+        },
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        }
+      ]
+    },
+    {
+      "id": "screen",
+      "type": "choice",
+      "ask_es": "¿En qué ves series, normalmente?",
+      "options": [
+        {
+          "en": "TV",
+          "es": "la tele",
+          "say": "ti-VII"
+        },
+        {
+          "en": "my phone",
+          "es": "el celular",
+          "say": "mai foun"
+        },
+        {
+          "en": "my computer",
+          "es": "el computador",
+          "say": "mai kom-PIU-ter"
+        },
+        {
+          "en": "my tablet",
+          "es": "la tablet",
+          "say": "mai TA-blet"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'm watching a show right now.",
+      "es": "Estoy viendo una serie ahora mismo.",
+      "say": "aim UA-ching a shou rait nau"
+    },
+    {
+      "id": "p2",
+      "en": "I'm {nowplace}.",
+      "es": "Estoy {nowplace}.",
+      "say": "aim {nowplace}"
+    },
+    {
+      "id": "p3",
+      "en": "I'm watching it on {screen}.",
+      "es": "La estoy viendo en {screen}.",
+      "say": "aim UA-ching it on {screen}"
+    },
+    {
+      "id": "p4",
+      "en": "What are you watching?",
+      "es": "¿Qué estás viendo?",
+      "say": "uat ar iu UA-ching",
+      "reply": {
+        "en": "A comedy. It's very funny.",
+        "es": "Una comedia. Es muy divertida.",
+        "say": "a KA-me-di its VE-ri FA-ni"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Can I call you later?",
+      "es": "¿Te puedo llamar más tarde?",
+      "say": "kan ai kol iu LEI-ter",
+      "reply": {
+        "en": "OK. Talk to you later.",
+        "es": "Ya. Hablamos más tarde.",
+        "say": "ou-KEI tok tu iu LEI-ter"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "watching",
+      "es": "viendo",
+      "say": "UA-ching",
+      "note_es": "Con I'm adelante es algo que pasa ahora: I'm watching, estoy viendo."
+    },
+    {
+      "en": "show",
+      "es": "serie, programa",
+      "say": "shou"
+    },
+    {
+      "en": "right now",
+      "es": "ahora mismo",
+      "say": "rait nau"
+    },
+    {
+      "en": "call",
+      "es": "llamar",
+      "say": "kol"
+    },
+    {
+      "en": "later",
+      "es": "más tarde",
+      "say": "LEI-ter"
+    }
+  ],
+  "tip": {
+    "id": "ing-now",
+    "title_es": "Lo que pasa ahora termina en ing",
+    "scene_es": "Te llaman justo cuando estás viendo una serie.",
+    "phrases": [
+      "p1",
+      "p3"
+    ],
+    "focus": [
+      "watching"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "watching",
+        "watch"
+      ]
+    },
+    "text_es": "«I watch» es lo que haces siempre. «I'm watching» es lo que haces ahora."
+  },
+  "hunt": [
+    {
+      "en": "right now",
+      "es": "ahora mismo",
+      "say": "rait nau"
+    },
+    {
+      "en": "watching",
+      "es": "viendo",
+      "say": "UA-ching"
+    },
+    {
+      "en": "up next",
+      "es": "a continuación",
+      "say": "ap nekst",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "watching",
+      "options": [
+        "watching",
+        "call",
+        "later"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What are you doing right now?",
+      "es": "¿Qué estás haciendo ahora mismo?",
+      "say": "uat ar iu DU-ing rait nau",
+      "answer": "p1",
+      "keywords": [
+        "watching"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Where are you?",
+      "es": "¿Dónde estás?",
+      "say": "uer ar iu",
+      "answer": "p2",
+      "keywords": [
+        "i'm"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Are you watching it on TV?",
+      "es": "¿La estás viendo en la tele?",
+      "say": "ar iu UA-ching it on ti-VII",
+      "answer": "p3",
+      "keywords": [
+        "watching"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "movies-series-25",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "movies-series-27",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-21",
+      "phrase": "p2"
+    }
+  ]
+}

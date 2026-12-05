@@ -1,0 +1,252 @@
+{
+  "format": 2,
+  "id": "movies-series-31",
+  "topic": "movies-series",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una llamada en plena película",
+  "goal_es": "Vas a poder decir en una llamada que estás viendo una película, qué estás esperando y qué estás haciendo, y preguntar qué hace la otra persona.",
+  "slots": [
+    {
+      "id": "waitfor",
+      "type": "choice",
+      "ask_es": "Cuando ves una película, ¿qué esperas con ganas?",
+      "options": [
+        {
+          "en": "the end",
+          "es": "el final",
+          "say": "de end"
+        },
+        {
+          "en": "the funny part",
+          "es": "la parte divertida",
+          "say": "de FA-ni part"
+        },
+        {
+          "en": "the best part",
+          "es": "la mejor parte",
+          "say": "de best part"
+        },
+        {
+          "en": "the music",
+          "es": "la música",
+          "say": "de MIU-sik"
+        }
+      ]
+    },
+    {
+      "id": "doingnow",
+      "type": "choice",
+      "ask_es": "¿Qué haces mientras ves una película?",
+      "options": [
+        {
+          "en": "making popcorn",
+          "es": "haciendo cabritas",
+          "say": "MEI-king PAP-korn"
+        },
+        {
+          "en": "eating",
+          "es": "comiendo",
+          "say": "II-ting"
+        },
+        {
+          "en": "having tea",
+          "es": "tomando once",
+          "say": "JA-ving tii"
+        },
+        {
+          "en": "resting",
+          "es": "descansando",
+          "say": "RES-ting"
+        },
+        {
+          "en": "cooking",
+          "es": "cocinando",
+          "say": "KU-king"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Are you watching the movie?",
+      "es": "¿Estás viendo la película?",
+      "say": "ar iu UA-ching de MU-vi",
+      "reply": {
+        "en": "Yes, I am. It's great.",
+        "es": "Sí. Está muy buena.",
+        "say": "ies ai am its greit"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I'm waiting for {waitfor}.",
+      "es": "Estoy esperando {waitfor}.",
+      "say": "aim UEI-ting for {waitfor}"
+    },
+    {
+      "id": "p3",
+      "en": "Right now, I'm {doingnow}.",
+      "es": "Ahora mismo estoy {doingnow}.",
+      "say": "rait nau aim {doingnow}"
+    },
+    {
+      "id": "p4",
+      "en": "Sorry, I'm busy. I'm watching a movie.",
+      "es": "Perdón, estoy [ocupado/a]. Estoy viendo una película.",
+      "say": "SA-ri aim BI-si aim UA-ching a MU-vi"
+    },
+    {
+      "id": "p5",
+      "en": "What are you doing?",
+      "es": "¿Qué estás haciendo?",
+      "say": "uat ar iu DU-ing",
+      "reply": {
+        "en": "I'm cooking.",
+        "es": "Estoy cocinando.",
+        "say": "aim KU-king"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "waiting for",
+      "es": "esperando",
+      "say": "UEI-ting for"
+    },
+    {
+      "en": "Sorry",
+      "es": "perdón",
+      "say": "SA-ri"
+    },
+    {
+      "en": "busy",
+      "es": "[ocupado/a]",
+      "say": "BI-si"
+    },
+    {
+      "en": "doing",
+      "es": "haciendo",
+      "say": "DU-ing"
+    }
+  ],
+  "tip": {
+    "id": "im-ing",
+    "title_es": "Estoy: I'm, y la acción con ing",
+    "scene_es": "Te llaman y cuentas qué estás haciendo.",
+    "phrases": [
+      "p2",
+      "p3"
+    ],
+    "focus": [
+      "I'm"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'm",
+        "I"
+      ]
+    },
+    "text_es": "«Estoy esperando» son dos piezas: «I'm» y «waiting». Sin «I'm» no se entiende."
+  },
+  "hunt": [
+    {
+      "en": "waiting for",
+      "es": "esperando",
+      "say": "UEI-ting for"
+    },
+    {
+      "en": "Sorry",
+      "es": "perdón",
+      "say": "SA-ri"
+    },
+    {
+      "en": "best part",
+      "es": "la mejor parte",
+      "say": "best part",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "busy",
+      "options": [
+        "busy",
+        "doing",
+        "waiting"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What are you waiting for?",
+      "es": "¿Qué estás esperando?",
+      "say": "uat ar iu UEI-ting for",
+      "answer": "p2",
+      "keywords": [
+        "waiting"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Can you talk now?",
+      "es": "¿Puedes hablar ahora?",
+      "say": "kan iu tok nau",
+      "answer": "p3",
+      "keywords": [
+        "right",
+        "now"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Are you busy?",
+      "es": "¿Estás [ocupado/a]?",
+      "say": "ar iu BI-si",
+      "answer": "p4",
+      "keywords": [
+        "busy"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "movies-series-29",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "movies-series-29",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "movies-series-17",
+      "phrase": "p1"
+    }
+  ]
+}
