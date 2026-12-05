@@ -1,0 +1,337 @@
+{
+  "format": 2,
+  "id": "travel-9",
+  "topic": "travel",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hice en mi viaje",
+  "goal_es": "Vas a poder contar a dónde fuiste en tu último viaje o paseo, cómo viajaste, qué comiste y dónde te quedaste.",
+  "slots": [
+    {
+      "id": "lasttrip",
+      "type": "choice",
+      "ask_es": "¿A dónde fue tu último viaje o paseo?",
+      "options": [
+        {
+          "en": "to the beach",
+          "es": "a la playa",
+          "say": "tu de biich"
+        },
+        {
+          "en": "to the south",
+          "es": "al sur",
+          "say": "tu de sauz"
+        },
+        {
+          "en": "to the north",
+          "es": "al norte",
+          "say": "tu de norz"
+        },
+        {
+          "en": "to the countryside",
+          "es": "al campo",
+          "say": "tu de KAN-tri-said"
+        },
+        {
+          "en": "to another city",
+          "es": "a otra ciudad",
+          "say": "tu a-NA-der SI-ti"
+        },
+        {
+          "en": "to visit family",
+          "es": "a visitar a la familia",
+          "say": "tu VI-sit FA-mi-li"
+        },
+        {
+          "en": "abroad",
+          "es": "al extranjero",
+          "say": "a-BROD"
+        }
+      ]
+    },
+    {
+      "id": "lasthow",
+      "type": "choice",
+      "ask_es": "¿Cómo viajaste esa vez?",
+      "options": [
+        {
+          "en": "by car",
+          "es": "en auto",
+          "say": "bai kar"
+        },
+        {
+          "en": "by bus",
+          "es": "en bus",
+          "say": "bai bas"
+        },
+        {
+          "en": "by plane",
+          "es": "en avión",
+          "say": "bai plein"
+        },
+        {
+          "en": "by train",
+          "es": "en tren",
+          "say": "bai trein"
+        },
+        {
+          "en": "by boat",
+          "es": "en barco",
+          "say": "bai bout"
+        }
+      ]
+    },
+    {
+      "id": "ate",
+      "type": "choice",
+      "ask_es": "¿Qué comiste en ese viaje?",
+      "options": [
+        {
+          "en": "seafood",
+          "es": "mariscos",
+          "say": "SII-fud"
+        },
+        {
+          "en": "fish",
+          "es": "pescado",
+          "say": "fish"
+        },
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "ice cream",
+          "es": "helado",
+          "say": "ais kriim"
+        },
+        {
+          "en": "local food",
+          "es": "comida típica",
+          "say": "LOU-kal fud"
+        },
+        {
+          "en": "a lot",
+          "es": "mucho",
+          "say": "a lat"
+        }
+      ]
+    },
+    {
+      "id": "stayed",
+      "type": "choice",
+      "ask_es": "¿Dónde te quedaste?",
+      "options": [
+        {
+          "en": "in a hotel",
+          "es": "en un hotel",
+          "say": "in a jou-TEL"
+        },
+        {
+          "en": "in a cabin",
+          "es": "en una cabaña",
+          "say": "in a KA-bin"
+        },
+        {
+          "en": "in a hostel",
+          "es": "en un hostal",
+          "say": "in a JAS-tel"
+        },
+        {
+          "en": "with family",
+          "es": "donde unos familiares",
+          "say": "uiz FA-mi-li"
+        },
+        {
+          "en": "with a friend",
+          "es": "donde un amigo o una amiga",
+          "say": "uiz a frend"
+        },
+        {
+          "en": "at a campsite",
+          "es": "en un camping",
+          "say": "at a KAMP-sait"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I went {lasttrip}.",
+      "es": "Fui {lasttrip}.",
+      "say": "ai uent {lasttrip}"
+    },
+    {
+      "id": "p2",
+      "en": "I traveled {lasthow}.",
+      "es": "Viajé {lasthow}.",
+      "say": "ai TRA-veld {lasthow}"
+    },
+    {
+      "id": "p3",
+      "en": "I ate {ate}.",
+      "es": "Comí {ate}.",
+      "say": "ai eit {ate}"
+    },
+    {
+      "id": "p4",
+      "en": "I stayed {stayed}.",
+      "es": "Me quedé {stayed}.",
+      "say": "ai steid {stayed}"
+    },
+    {
+      "id": "p5",
+      "en": "I want to go there again.",
+      "es": "Quiero volver allá.",
+      "say": "ai uant tu gou der a-GUEN"
+    }
+  ],
+  "words": [
+    {
+      "en": "went",
+      "es": "fui",
+      "say": "uent",
+      "note_es": "Es el pasado de go (ir)."
+    },
+    {
+      "en": "traveled",
+      "es": "viajé",
+      "say": "TRA-veld"
+    },
+    {
+      "en": "ate",
+      "es": "comí",
+      "say": "eit",
+      "note_es": "Es el pasado de eat (comer)."
+    },
+    {
+      "en": "stayed",
+      "es": "me quedé",
+      "say": "steid"
+    },
+    {
+      "en": "again",
+      "es": "otra vez, de nuevo",
+      "say": "a-GUEN"
+    }
+  ],
+  "tip": {
+    "id": "past-irregular",
+    "title_es": "Fui se dice went",
+    "scene_es": "Cuentas a dónde fuiste en tu último paseo.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "went"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "went",
+        "go"
+      ]
+    },
+    "text_es": "Algunas acciones cambian entera en pasado: «go» es «went». Se aprenden como palabras nuevas.",
+    "why_es": "Muchas acciones en pasado solo agregan -ed: travel, traveled; stay, stayed. Otras cambian entera: go es went, eat es ate. No hay regla: se aprenden de a una, como palabras nuevas, y las más comunes llegan rápido."
+  },
+  "hunt": [
+    {
+      "en": "went",
+      "es": "fui",
+      "say": "uent"
+    },
+    {
+      "en": "stayed",
+      "es": "me quedé",
+      "say": "steid"
+    },
+    {
+      "en": "round trip",
+      "es": "ida y vuelta",
+      "say": "raund trip",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "traveled",
+      "options": [
+        "traveled",
+        "went",
+        "ate"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where did you go?",
+      "es": "¿A dónde fuiste?",
+      "say": "uer did iu gou",
+      "answer": "p1",
+      "keywords": [
+        "went"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How did you travel?",
+      "es": "¿Cómo viajaste?",
+      "say": "jau did iu TRA-vel",
+      "answer": "p2",
+      "keywords": [
+        "traveled"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What did you eat?",
+      "es": "¿Qué comiste?",
+      "say": "uat did iu iit",
+      "answer": "p3",
+      "keywords": [
+        "ate"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "travel-8",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "travel-7",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "travel-5",
+      "phrase": "p1"
+    }
+  ]
+}

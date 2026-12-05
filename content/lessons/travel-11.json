@@ -1,0 +1,91 @@
+{
+  "format": 2,
+  "id": "travel-11",
+  "topic": "travel",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi próximo viaje",
+  "goal_es": "Vas a poder contar cuándo y a dónde vas a viajar, aunque sea algún día, cómo te lo imaginas y qué vas a hacer para prepararlo.",
+  "slots": [
+    {"id": "nextwhen", "type": "choice", "ask_es": "¿Cuándo vas a viajar o salir de paseo?", "options": [
+      {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+      {"en": "next month", "es": "el próximo mes", "say": "nekst manz"},
+      {"en": "this summer", "es": "este verano", "say": "dis SA-mer"},
+      {"en": "in the winter", "es": "en invierno", "say": "in de UIN-ter"},
+      {"en": "next year", "es": "el próximo año", "say": "nekst yir"},
+      {"en": "one day", "es": "algún día", "say": "uan dei"}
+    ]},
+    {"id": "nextplace", "type": "choice", "ask_es": "¿A dónde vas a ir, o te gustaría ir?", "options": [
+      {"en": "to the beach", "es": "a la playa", "say": "tu de biich"},
+      {"en": "to the south", "es": "al sur", "say": "tu de sauz"},
+      {"en": "to the north", "es": "al norte", "say": "tu de norz"},
+      {"en": "to the countryside", "es": "al campo", "say": "tu de KAN-tri-said"},
+      {"en": "to another city", "es": "a otra ciudad", "say": "tu a-NA-der SI-ti"},
+      {"en": "to visit family", "es": "a visitar a la familia", "say": "tu VI-sit FA-mi-li"},
+      {"en": "abroad", "es": "al extranjero", "say": "a-BROD"}
+    ]},
+    {"id": "nextq", "type": "choice", "ask_es": "¿Cómo te imaginas ese viaje?", "options": [
+      {"en": "great", "es": "muy bueno", "say": "greit"},
+      {"en": "fun", "es": "entretenido", "say": "fan"},
+      {"en": "relaxing", "es": "relajante", "say": "ri-LAK-sing"},
+      {"en": "short", "es": "corto", "say": "short"},
+      {"en": "cheap", "es": "barato", "say": "chiip"},
+      {"en": "different", "es": "distinto", "say": "DI-frent"}
+    ]},
+    {"id": "prep", "type": "choice", "ask_es": "¿Qué vas a hacer para preparar ese viaje?", "options": [
+      {"en": "save money", "es": "ahorrar", "say": "seiv MA-ni"},
+      {"en": "buy the tickets", "es": "comprar los pasajes", "say": "bai de TI-kets"},
+      {"en": "pack my bag", "es": "hacer la maleta", "say": "pak mai bag"},
+      {"en": "look at maps", "es": "mirar mapas", "say": "luk at maps"},
+      {"en": "learn English", "es": "aprender inglés", "say": "lern IN-glish"},
+      {"en": "rest a lot", "es": "descansar mucho", "say": "rest a lat"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to travel {nextwhen}.", "es": "Voy a viajar {nextwhen}.", "say": "aim GOU-ing tu TRA-vel {nextwhen}"},
+    {"id": "p2", "en": "I'm going to go {nextplace}.", "es": "Voy a ir {nextplace}.", "say": "aim GOU-ing tu gou {nextplace}"},
+    {"id": "p3", "en": "It's going to be {nextq}.", "es": "Va a ser {nextq}.", "say": "its GOU-ing tu bi {nextq}"},
+    {"id": "p4", "en": "I'm going to {prep}.", "es": "Voy a {prep}.", "say": "aim GOU-ing tu {prep}"},
+    {"id": "p5", "en": "Are you going to travel this year?", "es": "¿Vas a viajar este año?", "say": "ar iu GOU-ing tu TRA-vel dis yir"}
+  ],
+  "words": [
+    {"en": "I'm going to", "es": "voy a", "say": "aim GOU-ing tu"},
+    {"en": "be", "es": "ser, estar", "say": "bi"},
+    {"en": "Are you", "es": "¿tú vas a…?, ¿tú estás…?", "say": "ar iu"},
+    {"en": "this year", "es": "este año", "say": "dis yir"}
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "Voy a: I'm going to",
+    "scene_es": "Cuentas cuándo vas a viajar.",
+    "phrases": ["p1", "p2"],
+    "focus": ["going to"],
+    "show": {"kind": "missing", "options": ["going to", "go to"]},
+    "text_es": "Para un plan se dice «I'm going to» y después la acción. Es igual que «voy a» en español.",
+    "why_es": "En español decimos «Voy a viajar». En inglés es casi lo mismo, pero con I'm al comienzo y to antes de la acción: «I'm going to travel». Sirve para planes, aunque sean para algún día: «I'm going to travel one day»."
+  },
+  "hunt": [
+    {"en": "going to", "es": "voy a, vas a", "say": "GOU-ing tu"},
+    {"en": "this year", "es": "este año", "say": "dis yir"},
+    {"en": "pack your bags", "es": "haz tus maletas", "say": "pak ior bags", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "be", "options": ["be", "this", "going"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_phrase", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When are you going to travel?", "es": "¿Cuándo vas a viajar?", "say": "uen ar iu GOU-ing tu TRA-vel", "answer": "p1", "keywords": ["going", "travel"]},
+    {"id": "q2", "en": "Where are you going to go?", "es": "¿A dónde vas a ir?", "say": "uer ar iu GOU-ing tu gou", "answer": "p2", "keywords": ["going", "go"]},
+    {"id": "q3", "en": "Is it going to be fun?", "es": "¿Va a ser entretenido?", "say": "is it GOU-ing tu bi fan", "answer": "p3", "keywords": ["going", "be"]}
+  ],
+  "review": [
+    {"lesson": "travel-9", "phrase": "p1"},
+    {"lesson": "travel-10", "phrase": "p1"},
+    {"lesson": "travel-8", "phrase": "p2"}
+  ]
+}
