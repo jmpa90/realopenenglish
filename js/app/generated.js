@@ -130,13 +130,16 @@ function genSays() {
 // The learner's own words that went to a broader topic, when no note above already says where.
 function ownHome() {
   const g = user.gen, told = genOpen(g) && g.w ? L.normText(g.w) : '';
-  return (user.own || []).filter(o => o && o.b && o.t && user.topics.includes(o.t) && L.topicById(C.cat, o.t) && L.normText(o.w) !== told).slice(0, 2)
+  return (user.own || []).filter(o => o && o.b && o.t && !ownHas(o) && user.topics.includes(o.t) && L.topicById(C.cat, o.t) && L.normText(o.w) !== told).slice(0, 2)
     .map(o => `<p class="small soft own-line">«${esc(o.w)}» → lo vemos en ${topicLabelPlain(o.t)}</p>`).join('');
 }
 const genHome = () => { const s = genSays(); return s.html + (s.kind === 'new' ? '' : ownHome()); };
 /* One line for what the learner wrote and where it went («Marketing digital» → lo vemos en «Oficina y
    administración»), as the first run, home and «Mis temas» say it. */
+// Words that have a topic of their own now: the learner started the one written for them (A.genStart, o.n).
+const ownHas = o => !!(o && o.n && user.topics.includes(o.n) && L.topicById(C.cat, o.n));
 function findLine(o) {
+  if (ownHas(o)) return `«${esc(o.w)}» → tus clases propias de ${topicLabelPlain(o.n)}`;
   if (/^row:/.test(o.t)) { const r = C.interests.rows.find(x => 'row:' + x.id === o.t); return r ? `«${esc(o.w)}» → lo vemos en <span><span aria-hidden="true">⭐</span> ${esc(r.name_es)}</span>, con clases generales` : ''; }
   if (!o.t) return `«${esc(o.w)}» → todavía no tengo clases sobre eso`;
   return L.topicById(C.cat, o.t) ? `«${esc(o.w)}» → lo vemos en ${topicLabelPlain(o.t)}` : '';
@@ -154,6 +157,8 @@ A.genStart = () => {
   const g = user.gen, t = g.topic && L.topicById(C.cat, g.topic), first = t && genFirstClass(t);
   if (!first) return render(true);
   if (!user.topics.includes(t.id)) user.topics = user.topics.concat(t.id);
+  // The words it was written for now point at it: home stops saying they are seen in the broad topic.
+  if (g.w) user.own = user.own.map(o => (o && o.b && L.normText(o.w) === L.normText(g.w) ? Object.assign({}, o, { n: t.id }) : o));
   g.use = t.id; save();
   return A.start({ dataset: { v: t.id + '-' + first.n } });
 };

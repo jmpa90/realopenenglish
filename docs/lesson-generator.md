@@ -68,10 +68,15 @@ keyword is the topic itself (`oficina*`, `enfermer*`, `gasfiter*`, `futbol`).
 - One request at a time per learner (`user.gen`), in the order written; `user.asked` remembers what was asked. A
   second interest waits until the first has been published and taken or left, or refused and read.
 
+Known edge: the matcher reads every keyword, so "abogada de familia" also matches the family topic (`familia`);
+the learner sees both lines and can drop the chip.
+
 The lists are the owner's to tune: moving a keyword into or out of `broad` is the whole change (the validator checks
 that each one is a keyword of its topic). A longer `broad` list means more requests, each about US$ 1 under the cap.
 
-**Fifteen interests an adult in Chile might write, and where each goes** (`tests/logic.test.js` holds the same table):
+**Fifteen interests an adult in Chile might write, and where each goes.** The table is what `finds`, `findRows`,
+`matchTopics` and `genReport` return today for each text typed alone; `tests/logic.test.js` (`WHERE`) asserts every row,
+so a catalogue change that moves one fails CI until this table is updated with it.
 
 | The learner writes | Topic at once | Match | Asked for |
 |---|---|---|---|
@@ -106,7 +111,9 @@ that each one is a keyword of its topic). A longer `broad` list means more reque
   "Tus clases de Marketing digital están listas", with *Empezar con 📣 Marketing digital* (the topic joins the
   learner's and its class starts: the next class when the topic has that session, else its first, as an extra) and
   *Seguir como antes*. A topic written for a row replaces the generic topic for the sessions it has; one written for
-  a broad match replaces nothing, and the broad topic stays.
+  a broad match replaces nothing, and the broad topic stays. Once started, the words it was written for point at it
+  (`n` on the `user.own` entry): home stops saying "lo vemos en 🗂️ Oficina y administración", «Mis temas» says
+  "«Marketing digital» → tus clases propias de 📣 Marketing digital", and they are never asked for again.
 - **Not written**: the note says so and names the topic the learner goes on with, until they tap *Entendido*.
   `declined` and `rejected`: "Esta vez no vamos a poder preparar clases propias de «…»". `failed-review`: written but
   not good enough to publish. `withdrawn`: taken back to be corrected. `failed`, `capped`, a request that did not get

@@ -473,6 +473,10 @@ test('where an interest goes: the topic itself, a broad topic plus a request, a 
   assert.deepStrictEqual(YE.genReport(u), { text: 'Yoga', near: 'fitness' });
   u.topics = ['office'];
   assert.deepStrictEqual(YE.genReport(u), { row: 'chess' });
+  // Words whose own topic the learner started (o.n) are not asked for again.
+  const done = YE.newProfile(); done.name = 'Ana'; done.topics = ['office', 'gen-digital-marketing'];
+  done.own = [{ t: 'office', w: 'Marketing digital', b: 1, n: 'gen-digital-marketing' }];
+  assert.deepStrictEqual(YE.genWants(done), []);
   // Words written under «Mis temas» that matched nothing are asked for as they are.
   u.asked = []; u.interests = []; u.own = [{ t: '', w: 'Corretaje de propiedades', b: 1 }];
   assert.deepStrictEqual(YE.genReport(u), { text: 'Corretaje de propiedades' });

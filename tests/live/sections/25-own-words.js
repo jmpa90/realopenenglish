@@ -82,6 +82,11 @@ module.exports = {
     await page.evaluate(() => localStorage.removeItem('ye-lesson'));
     await reload(page);
     assert.ok(!(await page.locator('#genCard, #genNote').count()), 'said once');
+    hasNot(await view(page), '«Marketing digital» → lo vemos en', 'her words have a topic of their own now: home no longer sends them to the office topic');
+    assert.strictEqual(p.own.find(o => o.w === 'Marketing digital').n, TOPIC, 'her words point at the topic written for them');
+    await tab(page, 'yo');
+    has(await page.locator('#ownList').innerText(), '«Marketing digital» → tus clases propias de');
+    await tab(page, 'hoy');
     assert.strictEqual(sent.posts.length, 1, 'never asked twice');
     await page.context().close();
 

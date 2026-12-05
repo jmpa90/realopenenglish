@@ -91,7 +91,7 @@
   function genWants(user) {
     const out = [];
     for (const o of user.own || []) {   // a broad match, or words that matched nothing: a topic of their own, in their words
-      if (!o || !o.b || typeof o.w !== 'string' || !o.w.trim() || (o.t && !user.topics.includes(o.t))) continue;
+      if (!o || !o.b || o.n || typeof o.w !== 'string' || !o.w.trim() || (o.t && !user.topics.includes(o.t))) continue;
       const id = 'w:' + normText(o.w).trim();
       if (!out.some(x => x.id === id)) out.push({ id, w: o.w, near: o.t || '', body: o.t ? { text: o.w, near: o.t } : { text: o.w } });
     }
