@@ -1,0 +1,297 @@
+{
+  "format": 2,
+  "id": "daily-life-34",
+  "topic": "daily-life",
+  "lesson": 34,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En el almacén y en la calle",
+  "goal_es": "Vas a poder pedir algo en el almacén, preguntar dónde queda un lugar y pedir ayuda con amabilidad.",
+  "slots": [
+    {
+      "id": "store",
+      "type": "choice",
+      "ask_es": "¿Qué compras en el almacén?",
+      "options": [
+        {
+          "en": "some bread",
+          "es": "pan",
+          "say": "sam bred"
+        },
+        {
+          "en": "some milk",
+          "es": "leche",
+          "say": "sam milk"
+        },
+        {
+          "en": "some eggs",
+          "es": "huevos",
+          "say": "sam egs"
+        },
+        {
+          "en": "some cheese",
+          "es": "queso",
+          "say": "sam chiis"
+        },
+        {
+          "en": "some ham",
+          "es": "jamón",
+          "say": "sam jam"
+        },
+        {
+          "en": "some tea",
+          "es": "té",
+          "say": "sam tii"
+        },
+        {
+          "en": "some sugar",
+          "es": "azúcar",
+          "say": "sam SHU-guer"
+        },
+        {
+          "en": "some fruit",
+          "es": "fruta",
+          "say": "sam frut"
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "type": "choice",
+      "ask_es": "¿Qué lugar buscas a veces en la calle?",
+      "options": [
+        {
+          "en": "the bus stop",
+          "es": "el paradero",
+          "say": "de bas stap"
+        },
+        {
+          "en": "the pharmacy",
+          "es": "la farmacia",
+          "say": "de FAR-ma-si"
+        },
+        {
+          "en": "the bank",
+          "es": "el banco",
+          "say": "de bank"
+        },
+        {
+          "en": "the metro",
+          "es": "el metro",
+          "say": "de ME-trou"
+        },
+        {
+          "en": "the market",
+          "es": "la feria",
+          "say": "de MAR-ket"
+        },
+        {
+          "en": "the bathroom",
+          "es": "el baño",
+          "say": "de BAZ-rum"
+        },
+        {
+          "en": "the hospital",
+          "es": "el hospital",
+          "say": "de JAS-pi-tal"
+        },
+        {
+          "en": "the supermarket",
+          "es": "el supermercado",
+          "say": "de SU-per-mar-ket"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Excuse me, where is {shop}?",
+      "es": "Disculpa, ¿dónde está {shop}?",
+      "say": "ik-SKIUS mi uer is {shop}",
+      "reply": {
+        "en": "It's near here.",
+        "es": "Está cerca de aquí.",
+        "say": "its nir jir"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I'd like {store}, please.",
+      "es": "Quisiera {store}, por favor.",
+      "say": "aid laik {store} pliis"
+    },
+    {
+      "id": "p3",
+      "en": "Thanks a lot.",
+      "es": "Muchas gracias.",
+      "say": "zanks a lat"
+    },
+    {
+      "id": "p4",
+      "en": "Can you help me, please?",
+      "es": "¿Me puedes ayudar, por favor?",
+      "say": "kan iu jelp mi pliis",
+      "reply": {
+        "en": "Sure.",
+        "es": "Claro.",
+        "say": "shur"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Here you are.",
+      "es": "Aquí está.",
+      "say": "jir iu ar"
+    }
+  ],
+  "words": [
+    {
+      "en": "Excuse me",
+      "es": "disculpa, permiso",
+      "say": "ik-SKIUS mi"
+    },
+    {
+      "en": "I'd like",
+      "es": "quisiera",
+      "say": "aid laik",
+      "note_es": "«I'd» va solo antes de «like»"
+    },
+    {
+      "en": "please",
+      "es": "por favor",
+      "say": "pliis"
+    },
+    {
+      "en": "Thanks",
+      "es": "gracias",
+      "say": "zanks"
+    },
+    {
+      "en": "help",
+      "es": "ayudar",
+      "say": "jelp"
+    },
+    {
+      "en": "Here you are",
+      "es": "aquí está, toma",
+      "say": "jir iu ar"
+    }
+  ],
+  "tip": {
+    "id": "excuse-me",
+    "title_es": "Para hablarle a alguien, Excuse me",
+    "scene_es": "Vas por la calle y quieres preguntarle algo a alguien.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "Excuse"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Excuse",
+        "Sorry"
+      ]
+    },
+    "text_es": "Para llamar la atención de alguien: «Excuse me». «Sorry» es para pedir perdón.",
+    "why_es": "En español decimos «disculpa» o «perdón» para las dos cosas. En inglés, antes de preguntar algo a un desconocido, «Excuse me». Si pisaste a alguien, «Sorry»."
+  },
+  "hunt": [
+    {
+      "en": "Excuse me",
+      "es": "disculpa",
+      "say": "ik-SKIUS mi"
+    },
+    {
+      "en": "Thanks",
+      "es": "gracias",
+      "say": "zanks"
+    },
+    {
+      "en": "you're welcome",
+      "es": "de nada",
+      "say": "iur UEL-kam",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "like",
+      "options": [
+        "like",
+        "help",
+        "here"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Can I help you?",
+      "es": "¿Te puedo ayudar?",
+      "say": "kan ai jelp iu",
+      "answer": "p2",
+      "keywords": [
+        "like"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Is this your phone?",
+      "es": "¿Este es tu celular?",
+      "say": "is dis ior foun",
+      "answer": "p3",
+      "keywords": [
+        "thanks"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Can you pay now?",
+      "es": "¿Puedes pagar ahora?",
+      "say": "kan iu pei nau",
+      "answer": "p5",
+      "keywords": [
+        "here"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-30",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-20",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "daily-life-26",
+      "phrase": "p2"
+    }
+  ]
+}

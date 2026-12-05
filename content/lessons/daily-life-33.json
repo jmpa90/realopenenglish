@@ -1,0 +1,283 @@
+{
+  "format": 2,
+  "id": "daily-life-33",
+  "topic": "daily-life",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En el café",
+  "goal_es": "Vas a poder pedir algo en un café con amabilidad, preguntar cuánto cuesta y dar las gracias.",
+  "slots": [
+    {
+      "id": "order",
+      "type": "choice",
+      "ask_es": "¿Qué te gusta pedir en un café?",
+      "options": [
+        {
+          "en": "a coffee",
+          "es": "un café",
+          "say": "a KO-fi"
+        },
+        {
+          "en": "a tea",
+          "es": "un té",
+          "say": "a tii"
+        },
+        {
+          "en": "a juice",
+          "es": "un jugo",
+          "say": "a yus"
+        },
+        {
+          "en": "a sandwich",
+          "es": "un sándwich",
+          "say": "a SAND-uich"
+        },
+        {
+          "en": "an empanada",
+          "es": "una empanada",
+          "say": "an em-pa-NA-da"
+        },
+        {
+          "en": "a hot chocolate",
+          "es": "un chocolate caliente",
+          "say": "a jat CHOK-lat"
+        },
+        {
+          "en": "a cake",
+          "es": "un pedazo de torta",
+          "say": "a keik"
+        }
+      ]
+    },
+    {
+      "id": "justd",
+      "type": "choice",
+      "ask_es": "Y cuando no quieres comer nada, ¿qué pides?",
+      "options": [
+        {
+          "en": "water",
+          "es": "agua",
+          "say": "UO-ter"
+        },
+        {
+          "en": "coffee",
+          "es": "café",
+          "say": "KO-fi"
+        },
+        {
+          "en": "tea",
+          "es": "té",
+          "say": "tii"
+        },
+        {
+          "en": "juice",
+          "es": "jugo",
+          "say": "yus"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'd like {order}, please.",
+      "es": "Quisiera {order}, por favor.",
+      "say": "aid laik {order} pliis"
+    },
+    {
+      "id": "p2",
+      "en": "Thank you. That's all.",
+      "es": "Gracias. Eso es todo.",
+      "say": "zank iu dats ol"
+    },
+    {
+      "id": "p3",
+      "en": "How much is it?",
+      "es": "¿Cuánto es?",
+      "say": "jau mach is it",
+      "reply": {
+        "en": "It's three thousand pesos.",
+        "es": "Son tres mil pesos.",
+        "say": "its zrii ZAU-sand PEI-sous"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "Just {justd}, please.",
+      "es": "Solo {justd}, por favor.",
+      "say": "yast {justd} pliis"
+    },
+    {
+      "id": "p5",
+      "en": "Excuse me, where is the bathroom?",
+      "es": "Disculpa, ¿dónde está el baño?",
+      "say": "ik-SKIUS mi uer is de BAZ-rum",
+      "reply": {
+        "en": "It's over there.",
+        "es": "Está allá.",
+        "say": "its OU-ver der"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "I'd like",
+      "es": "quisiera",
+      "say": "aid laik",
+      "note_es": "«I'd» va solo antes de «like»"
+    },
+    {
+      "en": "Thank you",
+      "es": "gracias",
+      "say": "zank iu"
+    },
+    {
+      "en": "That's all",
+      "es": "eso es todo",
+      "say": "dats ol"
+    },
+    {
+      "en": "Just",
+      "es": "solo",
+      "say": "yast"
+    },
+    {
+      "en": "Excuse me",
+      "es": "disculpa, permiso",
+      "say": "ik-SKIUS mi"
+    }
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Para pedir, I'd like",
+    "scene_es": "Estás en un café y quieres pedir algo.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "I'd like"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "Quisiera",
+          "en": "I'd like"
+        },
+        {
+          "es": "{order},",
+          "en": "{order},"
+        },
+        {
+          "es": "por favor.",
+          "en": "please."
+        }
+      ]
+    },
+    "text_es": "«I'd like» es «quisiera». Suena más amable que «I want».",
+    "why_es": "«I want a coffee» se entiende, pero suena brusco, como «quiero un café». Para pedir en un café o una tienda, «I'd like», y al final «please»."
+  },
+  "hunt": [
+    {
+      "en": "I'd like",
+      "es": "quisiera",
+      "say": "aid laik"
+    },
+    {
+      "en": "Thank you",
+      "es": "gracias",
+      "say": "zank iu"
+    },
+    {
+      "en": "to go",
+      "es": "para llevar",
+      "say": "tu gou",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "Just",
+      "options": [
+        "Just",
+        "Thank",
+        "Excuse"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "like",
+      "options": [
+        "like",
+        "much",
+        "all"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Can I help you?",
+      "es": "¿Te puedo ayudar?",
+      "say": "kan ai jelp iu",
+      "answer": "p1",
+      "keywords": [
+        "like"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Is that all?",
+      "es": "¿Eso es todo?",
+      "say": "is dat ol",
+      "answer": "p2",
+      "keywords": [
+        "all"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What do you want to drink?",
+      "es": "¿Qué quieres tomar?",
+      "say": "uat du iu uant tu drink",
+      "answer": "p4",
+      "keywords": [
+        "just"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-19",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-29",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-31",
+      "phrase": "p2"
+    }
+  ]
+}

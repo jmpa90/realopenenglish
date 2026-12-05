@@ -1,0 +1,278 @@
+{
+  "format": 2,
+  "id": "daily-life-36",
+  "topic": "daily-life",
+  "lesson": 36,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Pedir un favor",
+  "goal_es": "Vas a poder contar en qué te ayuda esa persona, pedir ayuda, pedir que te repitan algo y dar las gracias por la ayuda.",
+  "slots": [
+    {
+      "id": "person",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 20
+    },
+    {
+      "id": "helpwith",
+      "type": "choice",
+      "ask_es": "¿Con qué te ayuda esa persona a veces?",
+      "options": [
+        {
+          "en": "my phone",
+          "es": "el celular",
+          "say": "mai foun"
+        },
+        {
+          "en": "the computer",
+          "es": "el computador",
+          "say": "de kom-PIU-ter"
+        },
+        {
+          "en": "the shopping",
+          "es": "las compras",
+          "say": "de SHA-ping"
+        },
+        {
+          "en": "the house",
+          "es": "la casa",
+          "say": "de jaus"
+        },
+        {
+          "en": "the kitchen",
+          "es": "la cocina",
+          "say": "de KI-chen"
+        },
+        {
+          "en": "my English",
+          "es": "el inglés",
+          "say": "mai IN-glish"
+        },
+        {
+          "en": "the garden",
+          "es": "el jardín",
+          "say": "de GAR-den"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{person} helps me with {helpwith}.",
+      "es": "{person} me ayuda con {helpwith}.",
+      "say": "{person} jelps mi uiz {helpwith}"
+    },
+    {
+      "id": "p2",
+      "en": "Can you help me with {helpwith}?",
+      "es": "¿Me puedes ayudar con {helpwith}?",
+      "say": "kan iu jelp mi uiz {helpwith}",
+      "reply": {
+        "en": "Sure.",
+        "es": "Claro.",
+        "say": "shur"
+      }
+    },
+    {
+      "id": "p3",
+      "en": "Thanks for your help.",
+      "es": "Gracias por tu ayuda.",
+      "say": "zanks for ior jelp"
+    },
+    {
+      "id": "p4",
+      "en": "Can you say that again, please?",
+      "es": "¿Puedes decirlo otra vez, por favor?",
+      "say": "kan iu sei dat a-GUEN pliis",
+      "reply": {
+        "en": "Sure. Five, five, five.",
+        "es": "Claro. Cinco, cinco, cinco.",
+        "say": "shur faiv faiv faiv"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I'd like to see {person} more.",
+      "es": "Me gustaría ver más a {person}.",
+      "say": "aid laik tu sii {person} mor"
+    }
+  ],
+  "words": [
+    {
+      "en": "helps",
+      "es": "ayuda",
+      "say": "jelps"
+    },
+    {
+      "en": "Thanks for",
+      "es": "gracias por",
+      "say": "zanks for"
+    },
+    {
+      "en": "say that again",
+      "es": "decirlo otra vez",
+      "say": "sei dat a-GUEN"
+    },
+    {
+      "en": "more",
+      "es": "más",
+      "say": "mor"
+    }
+  ],
+  "tip": {
+    "id": "can-you",
+    "title_es": "Para pedir un favor, Can you",
+    "scene_es": "Necesitas que alguien te ayude con algo.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "Can you"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Can you…?» es «¿puedes…?». Va al comienzo, antes de lo que pides.",
+    "why_es": "Para pedir un favor no hace falta una frase larga: «Can you» y lo que necesitas. Con «please» al final suena todavía más amable."
+  },
+  "listen": {
+    "title_es": "Dos personas se piden un favor",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Can you help me with my phone?",
+        "es": "¿Me puedes ayudar con el celular?",
+        "say": "kan iu jelp mi uiz mai foun"
+      },
+      {
+        "who": "b",
+        "en": "Sure. Now?",
+        "es": "Claro. ¿Ahora?",
+        "say": "shur nau"
+      },
+      {
+        "who": "a",
+        "en": "Yes, please. Thanks a lot.",
+        "es": "Sí, por favor. Muchas gracias.",
+        "say": "ies pliis zanks a lat"
+      }
+    ],
+    "gloss": [
+      {
+        "en": "Sure",
+        "es": "claro",
+        "say": "shur"
+      },
+      {
+        "en": "Yes",
+        "es": "sí",
+        "say": "ies"
+      }
+    ],
+    "about_es": [
+      "De ayuda con el celular",
+      "De la comida de la noche",
+      "De a qué hora se levantan"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "helps",
+      "es": "ayuda",
+      "say": "jelps"
+    },
+    {
+      "en": "Thanks for",
+      "es": "gracias por",
+      "say": "zanks for"
+    },
+    {
+      "en": "no problem",
+      "es": "no hay problema",
+      "say": "nou PRA-blem",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "helps",
+      "options": [
+        "helps",
+        "more",
+        "again"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Does {person} help you?",
+      "es": "¿{person} te ayuda?",
+      "say": "das {person} jelp iu",
+      "answer": "p1",
+      "keywords": [
+        "helps"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Do you need help?",
+      "es": "¿Necesitas ayuda?",
+      "say": "du iu niid jelp",
+      "answer": "p3",
+      "keywords": [
+        "thanks"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you want to see {person}?",
+      "es": "¿Quieres ver a {person}?",
+      "say": "du iu uant tu sii {person}",
+      "answer": "p5",
+      "keywords": [
+        "more"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-34",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-30",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "daily-life-32",
+      "phrase": "p1"
+    }
+  ]
+}
