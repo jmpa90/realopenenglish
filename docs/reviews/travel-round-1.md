@@ -123,6 +123,6 @@ life-strand class had said one or two days before, in `daily-life` and in `famil
 4. The repeated class is probably not travel's alone: `daily-life` and `family` 14, 22, 38 and 42 shared their tip, and
    22 and 38 their sentence and question, with travel's lessons of the same week. Other topics were written the same
    way, one strand at a time. Worth one pass per topic, reading the week as the learner walks it.
-5. On main at `4345154`, outside travel: `node tests/notice.test.js` stops at `reading-43`, and `video-games-43` fails
-   the same way (a `place` tip on a two-sentence phrase loses the full stop between them). The test reads the lessons
-   in name order, so no topic after "r" is checked until those two are fixed; travel passes when run on its own.
+5. While this review ran, `node tests/notice.test.js` stopped at `reading-43` on main (a `place` tip on a two-sentence
+   phrase), so no topic after "r" was being checked; `72ef447` fixed it in the page. On that commit the whole test, the
+   logic test and `--complete` pass with travel as reviewed.
