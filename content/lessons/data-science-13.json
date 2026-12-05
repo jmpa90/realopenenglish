@@ -1,0 +1,300 @@
+{
+  "format": 2,
+  "id": "data-science-13",
+  "topic": "data-science",
+  "lesson": 13,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Y tú?",
+  "goal_es": "Vas a poder responder con «Yes, I do» y «No, I don't», devolver la pregunta con «And you?» y reaccionar a lo que te cuentan.",
+  "slots": [
+    {
+      "id": "role",
+      "type": "choice",
+      "ask_es": "¿Cuál te describe mejor hoy?",
+      "options": [
+        {
+          "en": "a data scientist",
+          "es": "[científico/a] de datos",
+          "say": "a DEI-ta SAI-en-tist"
+        },
+        {
+          "en": "a data analyst",
+          "es": "analista de datos",
+          "say": "a DEI-ta A-na-list"
+        },
+        {
+          "en": "a data engineer",
+          "es": "[ingeniero/a] de datos",
+          "say": "a DEI-ta en-yi-NIR"
+        },
+        {
+          "en": "an ML engineer",
+          "es": "[ingeniero/a] de machine learning",
+          "say": "an em-EL en-yi-NIR"
+        },
+        {
+          "en": "a BI analyst",
+          "es": "analista de BI",
+          "say": "a bi-AI A-na-list"
+        },
+        {
+          "en": "a statistician",
+          "es": "[estadístico/a]",
+          "say": "a sta-tis-TI-shan"
+        },
+        {
+          "en": "a student",
+          "es": "estudiante",
+          "say": "a STU-dent"
+        }
+      ]
+    },
+    {
+      "id": "dislike",
+      "type": "choice",
+      "ask_es": "¿Qué no te gusta de tu trabajo?",
+      "options": [
+        {
+          "en": "long meetings",
+          "es": "las reuniones largas",
+          "say": "long MII-tings"
+        },
+        {
+          "en": "messy data",
+          "es": "los datos sucios",
+          "say": "ME-si DEI-ta"
+        },
+        {
+          "en": "tight deadlines",
+          "es": "los plazos cortos",
+          "say": "tait DED-lains"
+        },
+        {
+          "en": "repetitive tasks",
+          "es": "las tareas repetitivas",
+          "say": "ri-PE-ti-tiv tasks"
+        },
+        {
+          "en": "Mondays",
+          "es": "los lunes",
+          "say": "MAN-deis"
+        }
+      ]
+    },
+    {
+      "id": "tool",
+      "name_of": "brand",
+      "type": "choice",
+      "ask_es": "¿Qué herramienta usas más?",
+      "other": true,
+      "options": [
+        {
+          "en": "Python",
+          "es": "Python",
+          "say": "PAI-zan"
+        },
+        {
+          "en": "SQL",
+          "es": "SQL",
+          "say": "es-kiu-EL"
+        },
+        {
+          "en": "Excel",
+          "es": "Excel",
+          "say": "ik-SEL"
+        },
+        {
+          "en": "R",
+          "es": "R",
+          "say": "ar"
+        },
+        {
+          "en": "Power BI",
+          "es": "Power BI",
+          "say": "PAU-er bi-AI"
+        },
+        {
+          "en": "Tableau",
+          "es": "Tableau",
+          "say": "ta-BLOU"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Yes, I do. I'm {role}.",
+      "es": "Sí. Soy {role}.",
+      "say": "ies ai du aim {role}"
+    },
+    {
+      "id": "p2",
+      "en": "And you? What do you do?",
+      "es": "¿Y tú? ¿A qué te dedicas?",
+      "say": "and iu uat du iu du",
+      "reply": {
+        "en": "I'm a student.",
+        "es": "Soy estudiante.",
+        "say": "aim a STU-dent"
+      }
+    },
+    {
+      "id": "p3",
+      "en": "No, I don't. I don't like {dislike}.",
+      "es": "No. No me gustan {dislike}.",
+      "say": "nou ai dount ai dount laik {dislike}"
+    },
+    {
+      "id": "p4",
+      "en": "Yes, I use {tool} every week.",
+      "es": "Sí, uso {tool} todas las semanas.",
+      "say": "ies ai ius {tool} EV-ri uiik"
+    },
+    {
+      "id": "p5",
+      "en": "Really? Me too.",
+      "es": "¿En serio? Yo también.",
+      "say": "RII-li mi tu"
+    }
+  ],
+  "words": [
+    {
+      "en": "Yes, I do",
+      "es": "sí",
+      "say": "ies ai du",
+      "note_es": "Se responde con el mismo «do» de la pregunta."
+    },
+    {
+      "en": "And",
+      "es": "y",
+      "say": "and"
+    },
+    {
+      "en": "No",
+      "es": "no",
+      "say": "nou"
+    },
+    {
+      "en": "Me too",
+      "es": "yo también, a mí también",
+      "say": "mi tu"
+    }
+  ],
+  "tip": {
+    "id": "short-answers",
+    "title_es": "Para decir que sí: Yes, I do",
+    "scene_es": "Te preguntan si trabajas con datos.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "do"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "do",
+        "work"
+      ]
+    },
+    "text_es": "Al «Yes» se le suma el «do» de la pregunta: «Yes, I do». Para decir que no: «No, I don't».",
+    "why_es": "La pregunta empieza con «Do you…?» y la respuesta corta devuelve ese mismo «do»: «Yes, I do» o «No, I don't». Un «Yes» solo se entiende, pero suena cortante. Después puedes agregar algo tuyo: «Yes, I do. I'm a data analyst»."
+  },
+  "hunt": [
+    {
+      "en": "Me too",
+      "es": "yo también",
+      "say": "mi tu"
+    },
+    {
+      "en": "And you",
+      "es": "¿y tú?",
+      "say": "and iu"
+    },
+    {
+      "en": "great job",
+      "es": "buen trabajo",
+      "say": "greit yab",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "use",
+      "options": [
+        "use",
+        "too",
+        "and"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Do you work with data?",
+      "es": "¿Trabajas con datos?",
+      "say": "du iu uerk uiz DEI-ta",
+      "answer": "p1",
+      "keywords": [
+        "yes",
+        "do"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Do you like {dislike}?",
+      "es": "¿Te gustan {dislike}?",
+      "say": "du iu laik {dislike}",
+      "answer": "p3",
+      "keywords": [
+        "no",
+        "don't"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you use {tool}?",
+      "es": "¿Usas {tool}?",
+      "say": "du iu ius {tool}",
+      "answer": "p4",
+      "keywords": [
+        "yes",
+        "use"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "data-science-1",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "data-science-3",
+      "phrase": "p2"
+    }
+  ]
+}
