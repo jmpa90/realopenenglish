@@ -8,295 +8,45 @@
   "title_es": "¿Qué te pareció la película?",
   "goal_es": "Vas a poder preguntar qué le pareció una película a alguien, dar tu opinión, decir cómo te sentiste y no estar de acuerdo.",
   "slots": [
-    {
-      "id": "how",
-      "type": "choice",
-      "ask_es": "¿Cómo fue la última película que viste?",
-      "options": [
-        {
-          "en": "great",
-          "es": "muy buena",
-          "say": "greit"
-        },
-        {
-          "en": "good",
-          "es": "buena",
-          "say": "gud"
-        },
-        {
-          "en": "funny",
-          "es": "divertida",
-          "say": "FA-ni"
-        },
-        {
-          "en": "sad",
-          "es": "triste",
-          "say": "sad"
-        },
-        {
-          "en": "long",
-          "es": "larga",
-          "say": "long"
-        },
-        {
-          "en": "boring",
-          "es": "aburrida",
-          "say": "BO-ring"
-        },
-        {
-          "en": "scary",
-          "es": "de miedo",
-          "say": "SKE-ri"
-        }
-      ]
-    },
-    {
-      "id": "endmood",
-      "type": "choice",
-      "ask_es": "¿Cómo te sentiste después de la última película que viste?",
-      "options": [
-        {
-          "en": "happy",
-          "es": "feliz",
-          "say": "JA-pi"
-        },
-        {
-          "en": "sad",
-          "es": "triste",
-          "say": "sad"
-        },
-        {
-          "en": "scared",
-          "es": "[asustado/a]",
-          "say": "skerd"
-        },
-        {
-          "en": "calm",
-          "es": "[tranquilo/a]",
-          "say": "kam"
-        },
-        {
-          "en": "tired",
-          "es": "[cansado/a]",
-          "say": "TAI-erd"
-        }
-      ]
-    }
+    {"id": "how", "type": "choice", "ask_es": "¿Cómo fue la última película que viste?", "options": [{"en": "great", "es": "muy buena", "say": "greit"}, {"en": "good", "es": "buena", "say": "gud"}, {"en": "funny", "es": "divertida", "say": "FA-ni"}, {"en": "sad", "es": "triste", "say": "sad"}, {"en": "long", "es": "larga", "say": "long"}, {"en": "boring", "es": "aburrida", "say": "BO-ring"}, {"en": "scary", "es": "de miedo", "say": "SKE-ri"}]},
+    {"id": "endmood", "type": "choice", "ask_es": "¿Cómo te sentiste después de la última película que viste?", "options": [{"en": "happy", "es": "feliz", "say": "JA-pi"}, {"en": "sad", "es": "triste", "say": "sad"}, {"en": "scared", "es": "[asustado/a]", "say": "skerd"}, {"en": "calm", "es": "[tranquilo/a]", "say": "kam"}, {"en": "tired", "es": "[cansado/a]", "say": "TAI-erd"}]}
   ],
   "phrases": [
-    {
-      "id": "p1",
-      "en": "What did you think of the movie?",
-      "es": "¿Qué te pareció la película?",
-      "say": "uat did iu zink ov de MU-vi",
-      "reply": {
-        "en": "I think it was great.",
-        "es": "Creo que estuvo muy buena.",
-        "say": "ai zink it uas greit"
-      }
-    },
-    {
-      "id": "p2",
-      "en": "I think it was a {how} movie.",
-      "es": "Creo que fue una película {how}.",
-      "say": "ai zink it uas a {how} MU-vi"
-    },
-    {
-      "id": "p3",
-      "en": "I felt {endmood} after the movie.",
-      "es": "Después de la película me sentí {endmood}.",
-      "say": "ai felt {endmood} AF-ter de MU-vi"
-    },
-    {
-      "id": "p4",
-      "en": "I don't think so. It was a bit long.",
-      "es": "Yo creo que no. Fue un poco larga.",
-      "say": "ai dount zink sou it uas a bit long"
-    },
-    {
-      "id": "p5",
-      "en": "So it was a fun night.",
-      "es": "Así que fue una noche entretenida.",
-      "say": "sou it uas a fan nait"
-    }
+    {"id": "p1", "en": "What did you think of the movie?", "es": "¿Qué te pareció la película?", "say": "uat did iu zink ov de MU-vi", "reply": {"en": "I think it was great.", "es": "Creo que estuvo muy buena.", "say": "ai zink it uas greit"}},
+    {"id": "p2", "en": "I think it was a {how} movie.", "es": "Creo que fue una película {how}.", "say": "ai zink it uas a {how} MU-vi"},
+    {"id": "p3", "en": "I felt {endmood} after the movie.", "es": "Después de la película me sentí {endmood}.", "say": "ai felt {endmood} AF-ter de MU-vi"},
+    {"id": "p4", "en": "I don't think so. It was a bit long.", "es": "Yo creo que no. Fue un poco larga.", "say": "ai dount zink sou it uas a bit long"},
+    {"id": "p5", "en": "So it was a fun night.", "es": "Así que fue una noche entretenida.", "say": "sou it uas a fan nait"}
   ],
   "words": [
-    {
-      "en": "felt",
-      "es": "me sentí",
-      "say": "felt",
-      "note_es": "Es el pasado de feel."
-    },
-    {
-      "en": "a bit",
-      "es": "un poco",
-      "say": "a bit"
-    },
-    {
-      "en": "long",
-      "es": "largo, larga",
-      "say": "long"
-    },
-    {
-      "en": "fun",
-      "es": "entretenido, entretenida",
-      "say": "fan"
-    }
+    {"en": "felt", "es": "me sentí", "say": "felt", "note_es": "Es el pasado de feel."},
+    {"en": "a bit", "es": "un poco", "say": "a bit"},
+    {"en": "long", "es": "largo, larga", "say": "long"},
+    {"en": "fun", "es": "entretenido, entretenida", "say": "fan"}
   ],
-  "tip": {
-    "id": "so",
-    "title_es": "Así que: So",
-    "scene_es": "Terminas de contar cómo te fue con la película.",
-    "phrases": [
-      "p5"
-    ],
-    "focus": [
-      "So"
-    ],
-    "show": {
-      "kind": "missing",
-      "options": [
-        "So",
-        "Maybe"
-      ]
-    },
-    "text_es": "Para cerrar con una conclusión, la frase empieza con «So»: así que."
-  },
-  "listen": {
-    "title_es": "Dos amigos salen del cine",
-    "gloss": [
-      {
-        "en": "sad",
-        "es": "triste",
-        "say": "sad"
-      }
-    ],
-    "lines": [
-      {
-        "who": "a",
-        "en": "What did you think of the movie?",
-        "es": "¿Qué te pareció la película?",
-        "say": "uat did iu zink ov de MU-vi"
-      },
-      {
-        "who": "b",
-        "en": "I think it was very good.",
-        "es": "Creo que estuvo muy buena.",
-        "say": "ai zink it uas VE-ri gud"
-      },
-      {
-        "who": "a",
-        "en": "Really? I felt sad at the end.",
-        "es": "¿En serio? Al final me sentí triste.",
-        "say": "RII-li ai felt sad at de end"
-      },
-      {
-        "who": "b",
-        "en": "It was a sad movie.",
-        "es": "Fue una película triste.",
-        "say": "it uas a sad MU-vi"
-      }
-    ],
-    "about_es": [
-      "De una película",
-      "De un partido",
-      "De un viaje"
-    ]
-  },
+  "tip": {"id": "so", "title_es": "Así que: So", "scene_es": "Terminas de contar cómo te fue con la película.", "phrases": ["p5"], "focus": ["So"], "show": {"kind": "missing", "options": ["So", "Maybe"]}, "text_es": "Para cerrar con una conclusión, la frase empieza con «So»: así que."},
+  "listen": {"title_es": "Dos amigos salen del cine", "gloss": [{"en": "sad", "es": "triste", "say": "sad"}], "lines": [{"who": "a", "en": "What did you think of the movie?", "es": "¿Qué te pareció la película?", "say": "uat did iu zink ov de MU-vi"}, {"who": "b", "en": "I think it was very good.", "es": "Creo que estuvo muy buena.", "say": "ai zink it uas VE-ri gud"}, {"who": "a", "en": "Really? I felt sad at the end.", "es": "¿En serio? Al final me sentí triste.", "say": "RII-li ai felt sad at de end"}, {"who": "b", "en": "It was a sad movie.", "es": "Fue una película triste.", "say": "it uas a sad MU-vi"}], "about_es": ["De una película", "De un partido", "De un viaje"]},
   "hunt": [
-    {
-      "en": "felt",
-      "es": "me sentí",
-      "say": "felt"
-    },
-    {
-      "en": "a bit",
-      "es": "un poco",
-      "say": "a bit"
-    },
-    {
-      "en": "I loved it",
-      "es": "me encantó",
-      "say": "ai lavd it",
-      "heard": true
-    }
+    {"en": "felt", "es": "me sentí", "say": "felt"},
+    {"en": "a bit", "es": "un poco", "say": "a bit"},
+    {"en": "I loved it", "es": "me encantó", "say": "ai lavd it", "heard": true}
   ],
   "exercises": [
-    {
-      "type": "choose_phrase",
-      "phrase": "p1"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p2"
-    },
-    {
-      "type": "fill_gap",
-      "phrase": "p3",
-      "gap": "felt",
-      "options": [
-        "felt",
-        "think",
-        "fun"
-      ]
-    },
-    {
-      "type": "choose_meaning",
-      "phrase": "p4"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p5"
-    },
-    {
-      "type": "choose_meaning",
-      "phrase": "p2"
-    }
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "felt", "options": ["felt", "think", "fun"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p2"}
   ],
   "dialogue": [
-    {
-      "id": "q1",
-      "en": "What did you think of it?",
-      "es": "¿Qué te pareció?",
-      "say": "uat did iu zink ov it",
-      "answer": "p2",
-      "keywords": [
-        "think"
-      ]
-    },
-    {
-      "id": "q2",
-      "en": "How did you feel?",
-      "es": "¿Cómo te sentiste?",
-      "say": "jau did iu fiil",
-      "answer": "p3",
-      "keywords": [
-        "felt"
-      ]
-    },
-    {
-      "id": "q3",
-      "en": "Was it a good night?",
-      "es": "¿Fue una buena noche?",
-      "say": "uas it a gud nait",
-      "answer": "p5",
-      "keywords": [
-        "night"
-      ]
-    }
+    {"id": "q1", "en": "What did you think of it?", "es": "¿Qué te pareció?", "say": "uat did iu zink ov it", "answer": "p2", "keywords": ["think"]},
+    {"id": "q2", "en": "How did you feel?", "es": "¿Cómo te sentiste?", "say": "jau did iu fiil", "answer": "p3", "keywords": ["felt"]},
+    {"id": "q3", "en": "Was it a good night?", "es": "¿Fue una buena noche?", "say": "uas it a gud nait", "answer": "p5", "keywords": ["night"]}
   ],
   "review": [
-    {
-      "lesson": "movies-series-41",
-      "phrase": "p2"
-    },
-    {
-      "lesson": "movies-series-37",
-      "phrase": "p3"
-    },
-    {
-      "lesson": "movies-series-39",
-      "phrase": "p2"
-    }
+    {"lesson": "movies-series-41", "phrase": "p2"},
+    {"lesson": "movies-series-37", "phrase": "p3"},
+    {"lesson": "movies-series-39", "phrase": "p2"}
   ]
 }

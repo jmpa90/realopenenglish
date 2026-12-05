@@ -8,287 +8,47 @@
   "title_es": "Una entrada para el cine",
   "goal_es": "Vas a poder preguntar cuánto cuesta una entrada al cine y las cabritas, decir el precio en pesos y si te parece caro, y pedir tus entradas.",
   "slots": [
-    {
-      "id": "price",
-      "type": "choice",
-      "ask_es": "¿Cuánto cuesta más o menos una entrada al cine donde vives?",
-      "options": [
-        {
-          "en": "four thousand",
-          "es": "cuatro mil",
-          "say": "for ZAU-sand"
-        },
-        {
-          "en": "five thousand",
-          "es": "cinco mil",
-          "say": "faiv ZAU-sand"
-        },
-        {
-          "en": "six thousand",
-          "es": "seis mil",
-          "say": "siks ZAU-sand"
-        },
-        {
-          "en": "seven thousand",
-          "es": "siete mil",
-          "say": "SE-ven ZAU-sand"
-        },
-        {
-          "en": "eight thousand",
-          "es": "ocho mil",
-          "say": "eit ZAU-sand"
-        },
-        {
-          "en": "ten thousand",
-          "es": "diez mil",
-          "say": "ten ZAU-sand"
-        }
-      ]
-    },
-    {
-      "id": "costly",
-      "type": "choice",
-      "ask_es": "¿Qué te parece ese precio?",
-      "options": [
-        {
-          "en": "expensive",
-          "es": "caro",
-          "say": "ik-SPEN-siv"
-        },
-        {
-          "en": "cheap",
-          "es": "barato",
-          "say": "chiip"
-        },
-        {
-          "en": "OK",
-          "es": "un precio justo",
-          "say": "ou-KEI"
-        }
-      ]
-    },
-    {
-      "id": "tix",
-      "type": "choice",
-      "ask_es": "¿Cuántas entradas quieres?",
-      "options": [
-        {
-          "en": "one ticket",
-          "es": "una entrada",
-          "say": "uan TI-ket"
-        },
-        {
-          "en": "two tickets",
-          "es": "dos entradas",
-          "say": "tu TI-kets"
-        },
-        {
-          "en": "three tickets",
-          "es": "tres entradas",
-          "say": "zrii TI-kets"
-        },
-        {
-          "en": "four tickets",
-          "es": "cuatro entradas",
-          "say": "for TI-kets"
-        }
-      ]
-    }
+    {"id": "price", "type": "choice", "ask_es": "¿Cuánto cuesta más o menos una entrada al cine donde vives?", "options": [{"en": "four thousand", "es": "cuatro mil", "say": "for ZAU-sand"}, {"en": "five thousand", "es": "cinco mil", "say": "faiv ZAU-sand"}, {"en": "six thousand", "es": "seis mil", "say": "siks ZAU-sand"}, {"en": "seven thousand", "es": "siete mil", "say": "SE-ven ZAU-sand"}, {"en": "eight thousand", "es": "ocho mil", "say": "eit ZAU-sand"}, {"en": "ten thousand", "es": "diez mil", "say": "ten ZAU-sand"}]},
+    {"id": "costly", "type": "choice", "ask_es": "¿Qué te parece ese precio?", "options": [{"en": "expensive", "es": "caro", "say": "ik-SPEN-siv"}, {"en": "cheap", "es": "barato", "say": "chiip"}, {"en": "OK", "es": "un precio justo", "say": "ou-KEI"}]},
+    {"id": "tix", "type": "choice", "ask_es": "¿Cuántas entradas quieres?", "options": [{"en": "one ticket", "es": "una entrada", "say": "uan TI-ket"}, {"en": "two tickets", "es": "dos entradas", "say": "tu TI-kets"}, {"en": "three tickets", "es": "tres entradas", "say": "zrii TI-kets"}, {"en": "four tickets", "es": "cuatro entradas", "say": "for TI-kets"}]}
   ],
   "phrases": [
-    {
-      "id": "p1",
-      "en": "How much are movie tickets?",
-      "es": "¿Cuánto cuestan las entradas al cine?",
-      "say": "jau mach ar MU-vi TI-kets",
-      "reply": {
-        "en": "Six thousand pesos.",
-        "es": "Seis mil pesos.",
-        "say": "siks ZAU-sand PEI-sous"
-      }
-    },
-    {
-      "id": "p2",
-      "en": "The tickets are {price} pesos.",
-      "es": "Las entradas cuestan {price} pesos.",
-      "say": "de TI-kets ar {price} PEI-sous"
-    },
-    {
-      "id": "p3",
-      "en": "It's {costly} for me.",
-      "es": "Para mí es {costly}.",
-      "say": "its {costly} for mi"
-    },
-    {
-      "id": "p4",
-      "en": "How much is the popcorn?",
-      "es": "¿Cuánto cuestan las cabritas?",
-      "say": "jau mach is de PAP-korn",
-      "reply": {
-        "en": "Four thousand pesos.",
-        "es": "Cuatro mil pesos.",
-        "say": "for ZAU-sand PEI-sous"
-      }
-    },
-    {
-      "id": "p5",
-      "en": "I want {tix}, please.",
-      "es": "Quiero {tix}, por favor.",
-      "say": "ai uant {tix} pliis"
-    }
+    {"id": "p1", "en": "How much are movie tickets?", "es": "¿Cuánto cuestan las entradas al cine?", "say": "jau mach ar MU-vi TI-kets", "reply": {"en": "Six thousand pesos.", "es": "Seis mil pesos.", "say": "siks ZAU-sand PEI-sous"}},
+    {"id": "p2", "en": "The tickets are {price} pesos.", "es": "Las entradas cuestan {price} pesos.", "say": "de TI-kets ar {price} PEI-sous"},
+    {"id": "p3", "en": "It's {costly} for me.", "es": "Para mí es {costly}.", "say": "its {costly} for mi"},
+    {"id": "p4", "en": "How much is the popcorn?", "es": "¿Cuánto cuestan las cabritas?", "say": "jau mach is de PAP-korn", "reply": {"en": "Four thousand pesos.", "es": "Cuatro mil pesos.", "say": "for ZAU-sand PEI-sous"}},
+    {"id": "p5", "en": "I want {tix}, please.", "es": "Quiero {tix}, por favor.", "say": "ai uant {tix} pliis"}
   ],
   "words": [
-    {
-      "en": "How much",
-      "es": "cuánto",
-      "say": "jau mach"
-    },
-    {
-      "en": "tickets",
-      "es": "entradas (para el cine)",
-      "say": "TI-kets",
-      "note_es": "Una sola: a ticket."
-    },
-    {
-      "en": "pesos",
-      "es": "pesos",
-      "say": "PEI-sous",
-      "note_es": "En inglés el número va antes: six thousand pesos."
-    },
-    {
-      "en": "for me",
-      "es": "para mí",
-      "say": "for mi"
-    },
-    {
-      "en": "popcorn",
-      "es": "cabritas",
-      "say": "PAP-korn"
-    },
-    {
-      "en": "please",
-      "es": "por favor",
-      "say": "pliis"
-    }
+    {"en": "How much", "es": "cuánto", "say": "jau mach"},
+    {"en": "tickets", "es": "entradas (para el cine)", "say": "TI-kets", "note_es": "Una sola: a ticket."},
+    {"en": "pesos", "es": "pesos", "say": "PEI-sous", "note_es": "En inglés el número va antes: six thousand pesos."},
+    {"en": "for me", "es": "para mí", "say": "for mi"},
+    {"en": "popcorn", "es": "cabritas", "say": "PAP-korn"},
+    {"en": "please", "es": "por favor", "say": "pliis"}
   ],
-  "tip": {
-    "id": "how-much",
-    "title_es": "Cuánto cuesta: How much",
-    "scene_es": "Quieres saber cuánto cuesta una entrada al cine.",
-    "phrases": [
-      "p1",
-      "p4"
-    ],
-    "focus": [
-      "How much"
-    ],
-    "show": {
-      "kind": "place"
-    },
-    "text_es": "Para preguntar un precio, «How much» va primero. Después, lo que quieres comprar."
-  },
+  "tip": {"id": "how-much", "title_es": "Cuánto cuesta: How much", "scene_es": "Quieres saber cuánto cuesta una entrada al cine.", "phrases": ["p1", "p4"], "focus": ["How much"], "show": {"kind": "place"}, "text_es": "Para preguntar un precio, «How much» va primero. Después, lo que quieres comprar."},
   "hunt": [
-    {
-      "en": "How much",
-      "es": "cuánto",
-      "say": "jau mach"
-    },
-    {
-      "en": "tickets",
-      "es": "entradas",
-      "say": "TI-kets"
-    },
-    {
-      "en": "sold out",
-      "es": "agotado",
-      "say": "sould aut",
-      "heard": true
-    }
+    {"en": "How much", "es": "cuánto", "say": "jau mach"},
+    {"en": "tickets", "es": "entradas", "say": "TI-kets"},
+    {"en": "sold out", "es": "agotado", "say": "sould aut", "heard": true}
   ],
   "exercises": [
-    {
-      "type": "choose_phrase",
-      "phrase": "p1"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p2"
-    },
-    {
-      "type": "choose_meaning",
-      "phrase": "p3"
-    },
-    {
-      "type": "fill_gap",
-      "phrase": "p4",
-      "gap": "popcorn",
-      "options": [
-        "popcorn",
-        "tickets",
-        "pesos"
-      ]
-    },
-    {
-      "type": "order_words",
-      "phrase": "p5"
-    },
-    {
-      "type": "fill_gap",
-      "phrase": "p1",
-      "gap": "much",
-      "options": [
-        "much",
-        "are",
-        "movie"
-      ]
-    }
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "popcorn", "options": ["popcorn", "tickets", "pesos"]},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "much", "options": ["much", "are", "movie"]}
   ],
   "dialogue": [
-    {
-      "id": "q1",
-      "en": "How much is a ticket?",
-      "es": "¿Cuánto cuesta una entrada?",
-      "say": "jau mach is a TI-ket",
-      "answer": "p2",
-      "keywords": [
-        "pesos"
-      ]
-    },
-    {
-      "id": "q2",
-      "en": "Is it expensive?",
-      "es": "¿Es caro?",
-      "say": "is it ik-SPEN-siv",
-      "answer": "p3",
-      "keywords": [
-        "for",
-        "me"
-      ]
-    },
-    {
-      "id": "q3",
-      "en": "How many tickets do you want?",
-      "es": "¿Cuántas entradas quieres?",
-      "say": "jau ME-ni TI-kets du iu uant",
-      "answer": "p5",
-      "keywords": [
-        "want",
-        "please"
-      ]
-    }
+    {"id": "q1", "en": "How much is a ticket?", "es": "¿Cuánto cuesta una entrada?", "say": "jau mach is a TI-ket", "answer": "p2", "keywords": ["pesos"]},
+    {"id": "q2", "en": "Is it expensive?", "es": "¿Es caro?", "say": "is it ik-SPEN-siv", "answer": "p3", "keywords": ["for", "me"]},
+    {"id": "q3", "en": "How many tickets do you want?", "es": "¿Cuántas entradas quieres?", "say": "jau ME-ni TI-kets du iu uant", "answer": "p5", "keywords": ["want", "please"]}
   ],
   "review": [
-    {
-      "lesson": "movies-series-17",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "movies-series-2",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "movies-series-11",
-      "phrase": "p1"
-    }
+    {"lesson": "movies-series-17", "phrase": "p1"},
+    {"lesson": "movies-series-2", "phrase": "p1"},
+    {"lesson": "movies-series-11", "phrase": "p1"}
   ]
 }

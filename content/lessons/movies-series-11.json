@@ -8,349 +8,49 @@
   "title_es": "Lo que voy a ver",
   "goal_es": "Vas a poder decir qué vas a ver este fin de semana, qué vas a hacer mañana, cuándo sale el próximo episodio y preguntar qué va a ver otra persona.",
   "slots": [
-    {
-      "id": "nextwatch",
-      "type": "choice",
-      "ask_es": "¿Qué vas a ver este fin de semana?",
-      "options": [
-        {
-          "en": "a movie",
-          "es": "una película",
-          "say": "a MU-vi"
-        },
-        {
-          "en": "a new show",
-          "es": "una serie nueva",
-          "say": "a nu shou"
-        },
-        {
-          "en": "a documentary",
-          "es": "un documental",
-          "say": "a da-kiu-MEN-ta-ri"
-        },
-        {
-          "en": "a comedy",
-          "es": "una comedia",
-          "say": "a KA-me-di"
-        },
-        {
-          "en": "the news",
-          "es": "las noticias",
-          "say": "de nus"
-        }
-      ]
-    },
-    {
-      "id": "tplan",
-      "type": "choice",
-      "ask_es": "¿Qué vas a hacer mañana?",
-      "options": [
-        {
-          "en": "watch TV",
-          "es": "ver tele",
-          "say": "uach ti-VII"
-        },
-        {
-          "en": "watch a movie",
-          "es": "ver una película",
-          "say": "uach a MU-vi"
-        },
-        {
-          "en": "rest",
-          "es": "descansar",
-          "say": "rest"
-        },
-        {
-          "en": "go out",
-          "es": "salir",
-          "say": "gou aut"
-        },
-        {
-          "en": "work",
-          "es": "trabajar",
-          "say": "uerk"
-        },
-        {
-          "en": "read",
-          "es": "leer",
-          "say": "riid"
-        }
-      ]
-    },
-    {
-      "id": "soon",
-      "type": "choice",
-      "ask_es": "¿Cuándo sale un episodio nuevo de tu serie?",
-      "options": [
-        {
-          "en": "on Friday",
-          "es": "el viernes",
-          "say": "on FRAI-dei"
-        },
-        {
-          "en": "on Sunday",
-          "es": "el domingo",
-          "say": "on SAN-dei"
-        },
-        {
-          "en": "this week",
-          "es": "esta semana",
-          "say": "dis uiik"
-        },
-        {
-          "en": "this weekend",
-          "es": "este fin de semana",
-          "say": "dis UIIK-end"
-        },
-        {
-          "en": "next week",
-          "es": "la próxima semana",
-          "say": "nekst uiik"
-        },
-        {
-          "en": "next month",
-          "es": "el próximo mes",
-          "say": "nekst manz"
-        }
-      ]
-    },
-    {
-      "id": "wplan",
-      "type": "choice",
-      "ask_es": "Cuando ves una película con alguien, ¿qué van a hacer?",
-      "options": [
-        {
-          "en": "make popcorn",
-          "es": "hacer cabritas",
-          "say": "meik PAP-korn"
-        },
-        {
-          "en": "order pizza",
-          "es": "pedir pizza",
-          "say": "OR-der PIIT-sa"
-        },
-        {
-          "en": "have tea",
-          "es": "tomar once",
-          "say": "jav tii"
-        },
-        {
-          "en": "watch two movies",
-          "es": "ver dos películas",
-          "say": "uach tu MU-vis"
-        }
-      ]
-    }
+    {"id": "nextwatch", "type": "choice", "ask_es": "¿Qué vas a ver este fin de semana?", "options": [{"en": "a movie", "es": "una película", "say": "a MU-vi"}, {"en": "a new show", "es": "una serie nueva", "say": "a nu shou"}, {"en": "a documentary", "es": "un documental", "say": "a da-kiu-MEN-ta-ri"}, {"en": "a comedy", "es": "una comedia", "say": "a KA-me-di"}, {"en": "the news", "es": "las noticias", "say": "de nus"}]},
+    {"id": "tplan", "type": "choice", "ask_es": "¿Qué vas a hacer mañana?", "options": [{"en": "watch TV", "es": "ver tele", "say": "uach ti-VII"}, {"en": "watch a movie", "es": "ver una película", "say": "uach a MU-vi"}, {"en": "rest", "es": "descansar", "say": "rest"}, {"en": "go out", "es": "salir", "say": "gou aut"}, {"en": "work", "es": "trabajar", "say": "uerk"}, {"en": "read", "es": "leer", "say": "riid"}]},
+    {"id": "soon", "type": "choice", "ask_es": "¿Cuándo sale un episodio nuevo de tu serie?", "options": [{"en": "on Friday", "es": "el viernes", "say": "on FRAI-dei"}, {"en": "on Sunday", "es": "el domingo", "say": "on SAN-dei"}, {"en": "this week", "es": "esta semana", "say": "dis uiik"}, {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"}, {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"}, {"en": "next month", "es": "el próximo mes", "say": "nekst manz"}]},
+    {"id": "wplan", "type": "choice", "ask_es": "Cuando ves una película con alguien, ¿qué van a hacer?", "options": [{"en": "make popcorn", "es": "hacer cabritas", "say": "meik PAP-korn"}, {"en": "order pizza", "es": "pedir pizza", "say": "OR-der PIIT-sa"}, {"en": "have tea", "es": "tomar once", "say": "jav tii"}, {"en": "watch two movies", "es": "ver dos películas", "say": "uach tu MU-vis"}]}
   ],
   "phrases": [
-    {
-      "id": "p1",
-      "en": "I'm going to watch {nextwatch} this weekend.",
-      "es": "Este fin de semana voy a ver {nextwatch}.",
-      "say": "aim GOU-ing tu uach {nextwatch} dis UIIK-end"
-    },
-    {
-      "id": "p2",
-      "en": "I'm going to {tplan} tomorrow.",
-      "es": "Mañana voy a {tplan}.",
-      "say": "aim GOU-ing tu {tplan} tu-MA-rou"
-    },
-    {
-      "id": "p3",
-      "en": "The next episode is {soon}.",
-      "es": "El próximo episodio sale {soon}.",
-      "say": "de nekst E-pi-soud is {soon}"
-    },
-    {
-      "id": "p4",
-      "en": "We're going to {wplan}.",
-      "es": "Vamos a {wplan}.",
-      "say": "uir GOU-ing tu {wplan}"
-    },
-    {
-      "id": "p5",
-      "en": "What are you going to watch?",
-      "es": "¿Qué vas a ver?",
-      "say": "uat ar iu GOU-ing tu uach"
-    }
+    {"id": "p1", "en": "I'm going to watch {nextwatch} this weekend.", "es": "Este fin de semana voy a ver {nextwatch}.", "say": "aim GOU-ing tu uach {nextwatch} dis UIIK-end"},
+    {"id": "p2", "en": "I'm going to {tplan} tomorrow.", "es": "Mañana voy a {tplan}.", "say": "aim GOU-ing tu {tplan} tu-MA-rou"},
+    {"id": "p3", "en": "The next episode is {soon}.", "es": "El próximo episodio sale {soon}.", "say": "de nekst E-pi-soud is {soon}"},
+    {"id": "p4", "en": "We're going to {wplan}.", "es": "Vamos a {wplan}.", "say": "uir GOU-ing tu {wplan}"},
+    {"id": "p5", "en": "What are you going to watch?", "es": "¿Qué vas a ver?", "say": "uat ar iu GOU-ing tu uach"}
   ],
   "words": [
-    {
-      "en": "I'm",
-      "es": "soy, estoy",
-      "say": "aim",
-      "note_es": "Es la forma corta de I am."
-    },
-    {
-      "en": "going to",
-      "es": "ir a (hacer algo)",
-      "say": "GOU-ing tu",
-      "note_es": "Con I'm adelante: I'm going to watch es «voy a ver»."
-    },
-    {
-      "en": "this weekend",
-      "es": "este fin de semana",
-      "say": "dis UIIK-end"
-    },
-    {
-      "en": "tomorrow",
-      "es": "mañana (el día de mañana)",
-      "say": "tu-MA-rou"
-    },
-    {
-      "en": "next",
-      "es": "próximo, próxima",
-      "say": "nekst"
-    },
-    {
-      "en": "What",
-      "es": "qué",
-      "say": "uat"
-    },
-    {
-      "en": "We're",
-      "es": "nosotros vamos, nosotras vamos",
-      "say": "uir",
-      "note_es": "Es la forma corta de We are: we're going to, vamos a."
-    }
+    {"en": "I'm", "es": "soy, estoy", "say": "aim", "note_es": "Es la forma corta de I am."},
+    {"en": "going to", "es": "ir a (hacer algo)", "say": "GOU-ing tu", "note_es": "Con I'm adelante: I'm going to watch es «voy a ver»."},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "tomorrow", "es": "mañana (el día de mañana)", "say": "tu-MA-rou"},
+    {"en": "next", "es": "próximo, próxima", "say": "nekst"},
+    {"en": "What", "es": "qué", "say": "uat"},
+    {"en": "We're", "es": "nosotros vamos, nosotras vamos", "say": "uir", "note_es": "Es la forma corta de We are: we're going to, vamos a."}
   ],
-  "tip": {
-    "id": "going-to",
-    "title_es": "I'm going to: lo que vas a hacer",
-    "scene_es": "Cuentas qué vas a ver este fin de semana.",
-    "phrases": [
-      "p1",
-      "p2"
-    ],
-    "focus": [
-      "I'm going to"
-    ],
-    "show": {
-      "kind": "match",
-      "chunks": [
-        {
-          "es": "Voy a",
-          "en": "I'm going to"
-        },
-        {
-          "es": "ver",
-          "en": "watch"
-        },
-        {
-          "es": "{nextwatch}",
-          "en": "{nextwatch}"
-        },
-        {
-          "es": "este fin de semana",
-          "en": "this weekend"
-        }
-      ]
-    },
-    "text_es": "«Voy a» es «I'm going to», pieza por pieza. Después va la acción."
-  },
+  "tip": {"id": "going-to", "title_es": "I'm going to: lo que vas a hacer", "scene_es": "Cuentas qué vas a ver este fin de semana.", "phrases": ["p1", "p2"], "focus": ["I'm going to"], "show": {"kind": "match", "chunks": [{"es": "Voy a", "en": "I'm going to"}, {"es": "ver", "en": "watch"}, {"es": "{nextwatch}", "en": "{nextwatch}"}, {"es": "este fin de semana", "en": "this weekend"}]}, "text_es": "«Voy a» es «I'm going to», pieza por pieza. Después va la acción."},
   "hunt": [
-    {
-      "en": "going to",
-      "es": "voy a, va a, vamos a…",
-      "say": "GOU-ing tu"
-    },
-    {
-      "en": "tomorrow",
-      "es": "mañana",
-      "say": "tu-MA-rou"
-    },
-    {
-      "en": "next week on",
-      "es": "la próxima semana en…",
-      "say": "nekst uiik on",
-      "heard": true
-    }
+    {"en": "going to", "es": "voy a, va a, vamos a…", "say": "GOU-ing tu"},
+    {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+    {"en": "next week on", "es": "la próxima semana en…", "say": "nekst uiik on", "heard": true}
   ],
   "exercises": [
-    {
-      "type": "choose_meaning",
-      "phrase": "p1"
-    },
-    {
-      "type": "fill_gap",
-      "phrase": "p2",
-      "gap": "tomorrow",
-      "options": [
-        "tomorrow",
-        "next",
-        "We're"
-      ]
-    },
-    {
-      "type": "order_words",
-      "phrase": "p3"
-    },
-    {
-      "type": "choose_phrase",
-      "phrase": "p4"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p5"
-    },
-    {
-      "type": "fill_gap",
-      "phrase": "p1",
-      "gap": "going",
-      "options": [
-        "going",
-        "next",
-        "We're"
-      ]
-    }
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "tomorrow", "options": ["tomorrow", "next", "We're"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "going", "options": ["going", "next", "We're"]}
   ],
   "dialogue": [
-    {
-      "id": "q1",
-      "en": "What are you watching this weekend?",
-      "es": "¿Qué vas a ver este fin de semana?",
-      "say": "uat ar iu UA-ching dis UIIK-end",
-      "answer": "p1",
-      "keywords": [
-        "going",
-        "watch"
-      ]
-    },
-    {
-      "id": "q2",
-      "en": "What are you going to do tomorrow?",
-      "es": "¿Qué vas a hacer mañana?",
-      "say": "uat ar iu GOU-ing tu du tu-MA-rou",
-      "answer": "p2",
-      "keywords": [
-        "going",
-        "tomorrow"
-      ]
-    },
-    {
-      "id": "q3",
-      "en": "When is the next episode?",
-      "es": "¿Cuándo sale el próximo episodio?",
-      "say": "uen is de nekst E-pi-soud",
-      "answer": "p3",
-      "keywords": [
-        "next",
-        "episode"
-      ]
-    }
+    {"id": "q1", "en": "What are you watching this weekend?", "es": "¿Qué vas a ver este fin de semana?", "say": "uat ar iu UA-ching dis UIIK-end", "answer": "p1", "keywords": ["going", "watch"]},
+    {"id": "q2", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou", "answer": "p2", "keywords": ["going", "tomorrow"]},
+    {"id": "q3", "en": "When is the next episode?", "es": "¿Cuándo sale el próximo episodio?", "say": "uen is de nekst E-pi-soud", "answer": "p3", "keywords": ["next", "episode"]}
   ],
   "review": [
-    {
-      "lesson": "movies-series-7",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "movies-series-9",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "movies-series-3",
-      "phrase": "p1"
-    }
+    {"lesson": "movies-series-7", "phrase": "p1"},
+    {"lesson": "movies-series-9", "phrase": "p1"},
+    {"lesson": "movies-series-3", "phrase": "p1"}
   ]
 }

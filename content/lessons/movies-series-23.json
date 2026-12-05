@@ -8,295 +8,48 @@
   "title_es": "Lo que hace esa persona",
   "goal_es": "Vas a poder contar cuánto habla de películas la persona con la que ves series, dónde vive y qué tiene para ver tele.",
   "slots": [
-    {
-      "id": "buddy",
-      "name_of": "person",
-      "type": "name",
-      "max": 15,
-      "ask_es": "¿Cómo se llama alguien con quien ves series o películas?",
-      "placeholder_es": "Solo su nombre, por ejemplo: Rosa"
-    },
-    {
-      "id": "often",
-      "type": "choice",
-      "ask_es": "¿Cuánto habla de películas esa persona?",
-      "options": [
-        {
-          "en": "all day",
-          "es": "todo el día",
-          "say": "ol dei"
-        },
-        {
-          "en": "a lot",
-          "es": "mucho",
-          "say": "a lat"
-        },
-        {
-          "en": "every day",
-          "es": "todos los días",
-          "say": "EV-ri dei"
-        },
-        {
-          "en": "sometimes",
-          "es": "a veces",
-          "say": "SAM-taims"
-        },
-        {
-          "en": "a little",
-          "es": "un poco",
-          "say": "a LI-tol"
-        }
-      ]
-    },
-    {
-      "id": "blives",
-      "type": "choice",
-      "ask_es": "¿Dónde vive esa persona?",
-      "options": [
-        {
-          "en": "near me",
-          "es": "cerca de mí",
-          "say": "nir mi"
-        },
-        {
-          "en": "with me",
-          "es": "conmigo",
-          "say": "uiz mi"
-        },
-        {
-          "en": "in my city",
-          "es": "en mi ciudad",
-          "say": "in mai SI-ti"
-        },
-        {
-          "en": "far away",
-          "es": "lejos",
-          "say": "far a-UEI"
-        },
-        {
-          "en": "next door",
-          "es": "al lado",
-          "say": "nekst dor"
-        }
-      ]
-    },
-    {
-      "id": "bhas",
-      "type": "choice",
-      "ask_es": "¿Qué tiene esa persona para ver tele?",
-      "options": [
-        {
-          "en": "a big TV",
-          "es": "Tiene una tele grande",
-          "say": "a big ti-VII"
-        },
-        {
-          "en": "a small TV",
-          "es": "Tiene una tele chica",
-          "say": "a smol ti-VII"
-        },
-        {
-          "en": "two TVs",
-          "es": "Tiene dos teles",
-          "say": "tu ti-VIIS"
-        },
-        {
-          "en": "many movies",
-          "es": "Tiene muchas películas",
-          "say": "ME-ni MU-vis"
-        },
-        {
-          "en": "no TV",
-          "es": "No tiene tele",
-          "say": "nou ti-VII"
-        }
-      ]
-    }
+    {"id": "buddy", "name_of": "person", "type": "name", "max": 15, "ask_es": "¿Cómo se llama alguien con quien ves series o películas?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa"},
+    {"id": "often", "type": "choice", "ask_es": "¿Cuánto habla de películas esa persona?", "options": [{"en": "all day", "es": "todo el día", "say": "ol dei"}, {"en": "a lot", "es": "mucho", "say": "a lat"}, {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}, {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}, {"en": "a little", "es": "un poco", "say": "a LI-tol"}]},
+    {"id": "blives", "type": "choice", "ask_es": "¿Dónde vive esa persona?", "options": [{"en": "near me", "es": "cerca de mí", "say": "nir mi"}, {"en": "with me", "es": "conmigo", "say": "uiz mi"}, {"en": "in my city", "es": "en mi ciudad", "say": "in mai SI-ti"}, {"en": "far away", "es": "lejos", "say": "far a-UEI"}, {"en": "next door", "es": "al lado", "say": "nekst dor"}]},
+    {"id": "bhas", "type": "choice", "ask_es": "¿Qué tiene esa persona para ver tele?", "options": [{"en": "a big TV", "es": "Tiene una tele grande", "say": "a big ti-VII"}, {"en": "a small TV", "es": "Tiene una tele chica", "say": "a smol ti-VII"}, {"en": "two TVs", "es": "Tiene dos teles", "say": "tu ti-VIIS"}, {"en": "many movies", "es": "Tiene muchas películas", "say": "ME-ni MU-vis"}, {"en": "no TV", "es": "No tiene tele", "say": "nou ti-VII"}]}
   ],
   "phrases": [
-    {
-      "id": "p1",
-      "en": "{buddy} talks about movies {often}.",
-      "es": "{buddy} habla de películas {often}.",
-      "say": "{buddy} toks a-BAUT MU-vis {often}"
-    },
-    {
-      "id": "p2",
-      "en": "{he} lives {blives}.",
-      "es": "Vive {blives}.",
-      "say": "{he} livs {blives}"
-    },
-    {
-      "id": "p3",
-      "en": "{he} has {bhas}.",
-      "es": "{bhas}.",
-      "say": "{he} jas {bhas}"
-    },
-    {
-      "id": "p4",
-      "en": "Who's your favorite actor?",
-      "es": "¿Qué actor o actriz te gusta más?",
-      "say": "jus ior FEI-vrit AK-ter",
-      "reply": {
-        "en": "I like a lot of actors.",
-        "es": "Me gustan muchos actores.",
-        "say": "ai laik a lat ov AK-ters"
-      }
-    },
-    {
-      "id": "p5",
-      "en": "We don't always like the same movies.",
-      "es": "No siempre nos gustan las mismas películas.",
-      "say": "ui dount OL-ueis laik de seim MU-vis"
-    }
+    {"id": "p1", "en": "{buddy} talks about movies {often}.", "es": "{buddy} habla de películas {often}.", "say": "{buddy} toks a-BAUT MU-vis {often}"},
+    {"id": "p2", "en": "{he} lives {blives}.", "es": "Vive {blives}.", "say": "{he} livs {blives}"},
+    {"id": "p3", "en": "{he} has {bhas}.", "es": "{bhas}.", "say": "{he} jas {bhas}"},
+    {"id": "p4", "en": "Who's your favorite actor?", "es": "¿Qué actor o actriz te gusta más?", "say": "jus ior FEI-vrit AK-ter", "reply": {"en": "I like a lot of actors.", "es": "Me gustan muchos actores.", "say": "ai laik a lat ov AK-ters"}},
+    {"id": "p5", "en": "We don't always like the same movies.", "es": "No siempre nos gustan las mismas películas.", "say": "ui dount OL-ueis laik de seim MU-vis"}
   ],
   "words": [
-    {
-      "en": "talks about",
-      "es": "habla de",
-      "say": "toks a-BAUT",
-      "note_es": "Yo: I talk. Otra persona: talks."
-    },
-    {
-      "en": "lives",
-      "es": "vive",
-      "say": "livs"
-    },
-    {
-      "en": "has",
-      "es": "tiene",
-      "say": "jas",
-      "note_es": "Yo: I have. Otra persona: has."
-    },
-    {
-      "en": "Who's",
-      "es": "quién es",
-      "say": "jus"
-    },
-    {
-      "en": "actor",
-      "es": "actor, actriz",
-      "say": "AK-ter"
-    },
-    {
-      "en": "same",
-      "es": "mismo, misma",
-      "say": "seim"
-    }
+    {"en": "talks about", "es": "habla de", "say": "toks a-BAUT", "note_es": "Yo: I talk. Otra persona: talks."},
+    {"en": "lives", "es": "vive", "say": "livs"},
+    {"en": "has", "es": "tiene", "say": "jas", "note_es": "Yo: I have. Otra persona: has."},
+    {"en": "Who's", "es": "quién es", "say": "jus"},
+    {"en": "actor", "es": "actor, actriz", "say": "AK-ter"},
+    {"en": "same", "es": "mismo, misma", "say": "seim"}
   ],
-  "tip": {
-    "id": "he-she",
-    "title_es": "He para él, She para ella",
-    "scene_es": "Cuentas dónde vive esa persona.",
-    "phrases": [
-      "p2"
-    ],
-    "focus": [
-      "{he}"
-    ],
-    "show": {
-      "kind": "missing",
-      "options": [
-        "He",
-        "She"
-      ]
-    },
-    "text_es": "En inglés la frase dice quién: «He» si es él, «She» si es ella."
-  },
+  "tip": {"id": "he-she", "title_es": "He para él, She para ella", "scene_es": "Cuentas dónde vive esa persona.", "phrases": ["p2"], "focus": ["{he}"], "show": {"kind": "missing", "options": ["He", "She"]}, "text_es": "En inglés la frase dice quién: «He» si es él, «She» si es ella."},
   "hunt": [
-    {
-      "en": "lives",
-      "es": "vive",
-      "say": "livs"
-    },
-    {
-      "en": "has",
-      "es": "tiene",
-      "say": "jas"
-    },
-    {
-      "en": "big screen",
-      "es": "pantalla grande",
-      "say": "big skriin",
-      "heard": true
-    }
+    {"en": "lives", "es": "vive", "say": "livs"},
+    {"en": "has", "es": "tiene", "say": "jas"},
+    {"en": "big screen", "es": "pantalla grande", "say": "big skriin", "heard": true}
   ],
   "exercises": [
-    {
-      "type": "choose_meaning",
-      "phrase": "p1"
-    },
-    {
-      "type": "choose_phrase",
-      "phrase": "p2"
-    },
-    {
-      "type": "fill_gap",
-      "phrase": "p3",
-      "gap": "has",
-      "options": [
-        "has",
-        "lives",
-        "talks"
-      ]
-    },
-    {
-      "type": "order_words",
-      "phrase": "p4"
-    },
-    {
-      "type": "choose_meaning",
-      "phrase": "p5"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p1"
-    }
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "choose_phrase", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "has", "options": ["has", "lives", "talks"]},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
   ],
   "dialogue": [
-    {
-      "id": "q1",
-      "en": "Does {buddy} talk about movies?",
-      "es": "¿{buddy} habla de películas?",
-      "say": "das {buddy} tok a-BAUT MU-vis",
-      "answer": "p1",
-      "keywords": [
-        "talks"
-      ]
-    },
-    {
-      "id": "q2",
-      "en": "Where does {buddy} live?",
-      "es": "¿Dónde vive {buddy}?",
-      "say": "uer das {buddy} liv",
-      "answer": "p2",
-      "keywords": [
-        "lives"
-      ]
-    },
-    {
-      "id": "q3",
-      "en": "Does {buddy} have a big TV?",
-      "es": "¿{buddy} tiene una tele grande?",
-      "say": "das {buddy} jav a big ti-VII",
-      "answer": "p3",
-      "keywords": [
-        "has"
-      ]
-    }
+    {"id": "q1", "en": "Does {buddy} talk about movies?", "es": "¿{buddy} habla de películas?", "say": "das {buddy} tok a-BAUT MU-vis", "answer": "p1", "keywords": ["talks"]},
+    {"id": "q2", "en": "Where does {buddy} live?", "es": "¿Dónde vive {buddy}?", "say": "uer das {buddy} liv", "answer": "p2", "keywords": ["lives"]},
+    {"id": "q3", "en": "Does {buddy} have a big TV?", "es": "¿{buddy} tiene una tele grande?", "say": "das {buddy} jav a big ti-VII", "answer": "p3", "keywords": ["has"]}
   ],
   "review": [
-    {
-      "lesson": "movies-series-21",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "movies-series-5",
-      "phrase": "p2"
-    },
-    {
-      "lesson": "movies-series-4",
-      "phrase": "p1"
-    }
+    {"lesson": "movies-series-21", "phrase": "p1"},
+    {"lesson": "movies-series-5", "phrase": "p2"},
+    {"lesson": "movies-series-4", "phrase": "p1"}
   ]
 }

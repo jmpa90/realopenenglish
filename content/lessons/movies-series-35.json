@@ -8,281 +8,45 @@
   "title_es": "Una película en la casa",
   "goal_es": "Vas a poder pedir que prendan la tele, decir qué te gustaría ver y en qué idioma, pedir subtítulos y dar las gracias.",
   "slots": [
-    {
-      "id": "wantmovie",
-      "type": "choice",
-      "ask_es": "¿Qué te gustaría ver hoy?",
-      "options": [
-        {
-          "en": "a comedy",
-          "es": "una comedia",
-          "say": "a KA-me-di"
-        },
-        {
-          "en": "an action movie",
-          "es": "una película de acción",
-          "say": "an AK-shon MU-vi"
-        },
-        {
-          "en": "a documentary",
-          "es": "un documental",
-          "say": "a da-kiu-MEN-ta-ri"
-        },
-        {
-          "en": "a romantic movie",
-          "es": "una película romántica",
-          "say": "a rou-MAN-tik MU-vi"
-        },
-        {
-          "en": "something funny",
-          "es": "algo divertido",
-          "say": "SAM-zing FA-ni"
-        },
-        {
-          "en": "an old movie",
-          "es": "una película antigua",
-          "say": "an ould MU-vi"
-        }
-      ]
-    },
-    {
-      "id": "lang",
-      "type": "choice",
-      "ask_es": "¿En qué idioma te gusta ver películas?",
-      "options": [
-        {
-          "en": "English",
-          "es": "inglés",
-          "say": "IN-glish"
-        },
-        {
-          "en": "Spanish",
-          "es": "español",
-          "say": "SPA-nish"
-        }
-      ]
-    }
+    {"id": "wantmovie", "type": "choice", "ask_es": "¿Qué te gustaría ver hoy?", "options": [{"en": "a comedy", "es": "una comedia", "say": "a KA-me-di"}, {"en": "an action movie", "es": "una película de acción", "say": "an AK-shon MU-vi"}, {"en": "a documentary", "es": "un documental", "say": "a da-kiu-MEN-ta-ri"}, {"en": "a romantic movie", "es": "una película romántica", "say": "a rou-MAN-tik MU-vi"}, {"en": "something funny", "es": "algo divertido", "say": "SAM-zing FA-ni"}, {"en": "an old movie", "es": "una película antigua", "say": "an ould MU-vi"}]},
+    {"id": "lang", "type": "choice", "ask_es": "¿En qué idioma te gusta ver películas?", "options": [{"en": "English", "es": "inglés", "say": "IN-glish"}, {"en": "Spanish", "es": "español", "say": "SPA-nish"}]}
   ],
   "phrases": [
-    {
-      "id": "p1",
-      "en": "Can you turn on the TV, please?",
-      "es": "¿Puedes prender la tele, por favor?",
-      "say": "kan iu tern on de ti-VII pliis",
-      "reply": {
-        "en": "Yes, of course.",
-        "es": "Sí, claro.",
-        "say": "ies ov kors"
-      }
-    },
-    {
-      "id": "p2",
-      "en": "I'd like to watch {wantmovie}.",
-      "es": "Me gustaría ver {wantmovie}.",
-      "say": "aid laik tu uach {wantmovie}"
-    },
-    {
-      "id": "p3",
-      "en": "In {lang}, please.",
-      "es": "En {lang}, por favor.",
-      "say": "in {lang} pliis"
-    },
-    {
-      "id": "p4",
-      "en": "Can you put on the subtitles?",
-      "es": "¿Puedes poner los subtítulos?",
-      "say": "kan iu put on de SAB-tai-tols",
-      "reply": {
-        "en": "Of course.",
-        "es": "Claro.",
-        "say": "ov kors"
-      }
-    },
-    {
-      "id": "p5",
-      "en": "Thanks. It's great now.",
-      "es": "Gracias. Ahora está muy bien.",
-      "say": "zanks its greit nau"
-    }
+    {"id": "p1", "en": "Can you turn on the TV, please?", "es": "¿Puedes prender la tele, por favor?", "say": "kan iu tern on de ti-VII pliis", "reply": {"en": "Yes, of course.", "es": "Sí, claro.", "say": "ies ov kors"}},
+    {"id": "p2", "en": "I'd like to watch {wantmovie}.", "es": "Me gustaría ver {wantmovie}.", "say": "aid laik tu uach {wantmovie}"},
+    {"id": "p3", "en": "In {lang}, please.", "es": "En {lang}, por favor.", "say": "in {lang} pliis"},
+    {"id": "p4", "en": "Can you put on the subtitles?", "es": "¿Puedes poner los subtítulos?", "say": "kan iu put on de SAB-tai-tols", "reply": {"en": "Of course.", "es": "Claro.", "say": "ov kors"}},
+    {"id": "p5", "en": "Thanks. It's great now.", "es": "Gracias. Ahora está muy bien.", "say": "zanks its greit nau"}
   ],
   "words": [
-    {
-      "en": "turn on",
-      "es": "prender (la tele, la luz)",
-      "say": "tern on"
-    },
-    {
-      "en": "put on",
-      "es": "poner",
-      "say": "put on"
-    },
-    {
-      "en": "subtitles",
-      "es": "subtítulos",
-      "say": "SAB-tai-tols"
-    },
-    {
-      "en": "Thanks",
-      "es": "gracias",
-      "say": "zanks"
-    }
+    {"en": "turn on", "es": "prender (la tele, la luz)", "say": "tern on"},
+    {"en": "put on", "es": "poner", "say": "put on"},
+    {"en": "subtitles", "es": "subtítulos", "say": "SAB-tai-tols"},
+    {"en": "Thanks", "es": "gracias", "say": "zanks"}
   ],
-  "tip": {
-    "id": "can-you",
-    "title_es": "Para pedir un favor: Can you",
-    "scene_es": "Quieres ver una película y la tele está apagada.",
-    "phrases": [
-      "p1",
-      "p4"
-    ],
-    "focus": [
-      "Can you"
-    ],
-    "show": {
-      "kind": "missing",
-      "options": [
-        "Can you",
-        "Do you"
-      ]
-    },
-    "text_es": "Para pedirle algo a alguien, la pregunta empieza con «Can you»: ¿puedes…?"
-  },
-  "listen": {
-    "title_es": "Dos personas eligen qué ver",
-    "gloss": [
-      {
-        "en": "comedy",
-        "es": "comedia",
-        "say": "KA-me-di"
-      }
-    ],
-    "lines": [
-      {
-        "who": "a",
-        "en": "What do you want to watch?",
-        "es": "¿Qué quieres ver?",
-        "say": "uat du iu uant tu uach"
-      },
-      {
-        "who": "b",
-        "en": "A comedy, please.",
-        "es": "Una comedia, por favor.",
-        "say": "a KA-me-di pliis"
-      },
-      {
-        "who": "a",
-        "en": "In English?",
-        "es": "¿En inglés?",
-        "say": "in IN-glish"
-      },
-      {
-        "who": "b",
-        "en": "With subtitles, please.",
-        "es": "Con subtítulos, por favor.",
-        "say": "uiz SAB-tai-tols pliis"
-      }
-    ],
-    "about_es": [
-      "De qué película ver",
-      "De un viaje al sur",
-      "Del precio del pan"
-    ]
-  },
+  "tip": {"id": "can-you", "title_es": "Para pedir un favor: Can you", "scene_es": "Quieres ver una película y la tele está apagada.", "phrases": ["p1", "p4"], "focus": ["Can you"], "show": {"kind": "missing", "options": ["Can you", "Do you"]}, "text_es": "Para pedirle algo a alguien, la pregunta empieza con «Can you»: ¿puedes…?"},
+  "listen": {"title_es": "Dos personas eligen qué ver", "gloss": [{"en": "comedy", "es": "comedia", "say": "KA-me-di"}], "lines": [{"who": "a", "en": "What do you want to watch?", "es": "¿Qué quieres ver?", "say": "uat du iu uant tu uach"}, {"who": "b", "en": "A comedy, please.", "es": "Una comedia, por favor.", "say": "a KA-me-di pliis"}, {"who": "a", "en": "In English?", "es": "¿En inglés?", "say": "in IN-glish"}, {"who": "b", "en": "With subtitles, please.", "es": "Con subtítulos, por favor.", "say": "uiz SAB-tai-tols pliis"}], "about_es": ["De qué película ver", "De un viaje al sur", "Del precio del pan"]},
   "hunt": [
-    {
-      "en": "subtitles",
-      "es": "subtítulos",
-      "say": "SAB-tai-tols"
-    },
-    {
-      "en": "turn on",
-      "es": "prender",
-      "say": "tern on"
-    },
-    {
-      "en": "the remote",
-      "es": "el control remoto",
-      "say": "de ri-MOUT",
-      "heard": true
-    }
+    {"en": "subtitles", "es": "subtítulos", "say": "SAB-tai-tols"},
+    {"en": "turn on", "es": "prender", "say": "tern on"},
+    {"en": "the remote", "es": "el control remoto", "say": "de ri-MOUT", "heard": true}
   ],
   "exercises": [
-    {
-      "type": "choose_phrase",
-      "phrase": "p1"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p2"
-    },
-    {
-      "type": "choose_meaning",
-      "phrase": "p3"
-    },
-    {
-      "type": "fill_gap",
-      "phrase": "p4",
-      "gap": "subtitles",
-      "options": [
-        "subtitles",
-        "please",
-        "TV"
-      ]
-    },
-    {
-      "type": "order_words",
-      "phrase": "p5"
-    },
-    {
-      "type": "choose_meaning",
-      "phrase": "p4"
-    }
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "fill_gap", "phrase": "p4", "gap": "subtitles", "options": ["subtitles", "please", "TV"]},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p4"}
   ],
   "dialogue": [
-    {
-      "id": "q1",
-      "en": "What do you want to watch?",
-      "es": "¿Qué quieres ver?",
-      "say": "uat du iu uant tu uach",
-      "answer": "p2",
-      "keywords": [
-        "like",
-        "watch"
-      ]
-    },
-    {
-      "id": "q2",
-      "en": "What language do you want?",
-      "es": "¿En qué idioma la quieres?",
-      "say": "uat LAN-güich du iu uant",
-      "answer": "p3",
-      "keywords": [
-        "please"
-      ]
-    },
-    {
-      "id": "q3",
-      "en": "Is it OK now?",
-      "es": "¿Ahora está bien?",
-      "say": "is it ou-KEI nau",
-      "answer": "p5",
-      "keywords": [
-        "great"
-      ]
-    }
+    {"id": "q1", "en": "What do you want to watch?", "es": "¿Qué quieres ver?", "say": "uat du iu uant tu uach", "answer": "p2", "keywords": ["like", "watch"]},
+    {"id": "q2", "en": "What language do you want?", "es": "¿En qué idioma la quieres?", "say": "uat LAN-güich du iu uant", "answer": "p3", "keywords": ["please"]},
+    {"id": "q3", "en": "Is it OK now?", "es": "¿Ahora está bien?", "say": "is it ou-KEI nau", "answer": "p5", "keywords": ["great"]}
   ],
   "review": [
-    {
-      "lesson": "movies-series-33",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "movies-series-29",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "movies-series-27",
-      "phrase": "p1"
-    }
+    {"lesson": "movies-series-33", "phrase": "p1"},
+    {"lesson": "movies-series-29", "phrase": "p1"},
+    {"lesson": "movies-series-27", "phrase": "p1"}
   ]
 }

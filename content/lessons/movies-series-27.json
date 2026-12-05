@@ -8,304 +8,47 @@
   "title_es": "Mi semana de películas",
   "goal_es": "Vas a poder decir cada cuánto ves películas, en qué parte del día ves tele, si ves varios episodios seguidos y qué haces después de comer.",
   "slots": [
-    {
-      "id": "mfreq",
-      "type": "choice",
-      "ask_es": "¿Cada cuánto ves películas?",
-      "options": [
-        {
-          "en": "once a week",
-          "es": "una vez a la semana",
-          "say": "uans a uiik"
-        },
-        {
-          "en": "twice a week",
-          "es": "dos veces a la semana",
-          "say": "tuais a uiik"
-        },
-        {
-          "en": "every day",
-          "es": "todos los días",
-          "say": "EV-ri dei"
-        },
-        {
-          "en": "on weekends",
-          "es": "los fines de semana",
-          "say": "on UIIK-ends"
-        },
-        {
-          "en": "once a month",
-          "es": "una vez al mes",
-          "say": "uans a manz"
-        }
-      ]
-    },
-    {
-      "id": "dpart",
-      "type": "choice",
-      "ask_es": "¿En qué parte del día ves tele, normalmente?",
-      "options": [
-        {
-          "en": "morning",
-          "es": "mañana",
-          "say": "MOR-ning"
-        },
-        {
-          "en": "afternoon",
-          "es": "tarde",
-          "say": "af-ter-NUN"
-        },
-        {
-          "en": "evening",
-          "es": "noche",
-          "say": "IIV-ning"
-        }
-      ]
-    },
-    {
-      "id": "many",
-      "type": "choice",
-      "ask_es": "A veces, ¿cuántos episodios ves seguidos?",
-      "options": [
-        {
-          "en": "two episodes",
-          "es": "dos episodios",
-          "say": "tu E-pi-souds"
-        },
-        {
-          "en": "three episodes",
-          "es": "tres episodios",
-          "say": "zrii E-pi-souds"
-        },
-        {
-          "en": "four episodes",
-          "es": "cuatro episodios",
-          "say": "for E-pi-souds"
-        },
-        {
-          "en": "five episodes",
-          "es": "cinco episodios",
-          "say": "faiv E-pi-souds"
-        },
-        {
-          "en": "ten episodes",
-          "es": "diez episodios",
-          "say": "ten E-pi-souds"
-        }
-      ]
-    },
-    {
-      "id": "afterdin",
-      "type": "choice",
-      "ask_es": "¿Qué haces después de comer, en la noche?",
-      "options": [
-        {
-          "en": "watch the news",
-          "es": "veo las noticias",
-          "say": "uach de nus"
-        },
-        {
-          "en": "watch a show",
-          "es": "veo una serie",
-          "say": "uach a shou"
-        },
-        {
-          "en": "read",
-          "es": "leo",
-          "say": "riid"
-        },
-        {
-          "en": "rest",
-          "es": "descanso",
-          "say": "rest"
-        },
-        {
-          "en": "go to bed",
-          "es": "me acuesto",
-          "say": "gou tu bed"
-        }
-      ]
-    }
+    {"id": "mfreq", "type": "choice", "ask_es": "¿Cada cuánto ves películas?", "options": [{"en": "once a week", "es": "una vez a la semana", "say": "uans a uiik"}, {"en": "twice a week", "es": "dos veces a la semana", "say": "tuais a uiik"}, {"en": "every day", "es": "todos los días", "say": "EV-ri dei"}, {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"}, {"en": "once a month", "es": "una vez al mes", "say": "uans a manz"}]},
+    {"id": "dpart", "type": "choice", "ask_es": "¿En qué parte del día ves tele, normalmente?", "options": [{"en": "morning", "es": "mañana", "say": "MOR-ning"}, {"en": "afternoon", "es": "tarde", "say": "af-ter-NUN"}, {"en": "evening", "es": "noche", "say": "IIV-ning"}]},
+    {"id": "many", "type": "choice", "ask_es": "A veces, ¿cuántos episodios ves seguidos?", "options": [{"en": "two episodes", "es": "dos episodios", "say": "tu E-pi-souds"}, {"en": "three episodes", "es": "tres episodios", "say": "zrii E-pi-souds"}, {"en": "four episodes", "es": "cuatro episodios", "say": "for E-pi-souds"}, {"en": "five episodes", "es": "cinco episodios", "say": "faiv E-pi-souds"}, {"en": "ten episodes", "es": "diez episodios", "say": "ten E-pi-souds"}]},
+    {"id": "afterdin", "type": "choice", "ask_es": "¿Qué haces después de comer, en la noche?", "options": [{"en": "watch the news", "es": "veo las noticias", "say": "uach de nus"}, {"en": "watch a show", "es": "veo una serie", "say": "uach a shou"}, {"en": "read", "es": "leo", "say": "riid"}, {"en": "rest", "es": "descanso", "say": "rest"}, {"en": "go to bed", "es": "me acuesto", "say": "gou tu bed"}]}
   ],
   "phrases": [
-    {
-      "id": "p1",
-      "en": "I watch movies {mfreq}.",
-      "es": "Veo películas {mfreq}.",
-      "say": "ai uach MU-vis {mfreq}"
-    },
-    {
-      "id": "p2",
-      "en": "I usually watch TV in the {dpart}.",
-      "es": "Normalmente veo tele en la {dpart}.",
-      "say": "ai IU-yu-a-li uach ti-VII in de {dpart}"
-    },
-    {
-      "id": "p3",
-      "en": "How often do you watch movies?",
-      "es": "¿Cada cuánto ves películas?",
-      "say": "jau O-fen du iu uach MU-vis",
-      "reply": {
-        "en": "Twice a week.",
-        "es": "Dos veces a la semana.",
-        "say": "tuais a uiik"
-      }
-    },
-    {
-      "id": "p4",
-      "en": "Sometimes I watch {many} in a row.",
-      "es": "A veces veo {many} seguidos.",
-      "say": "SAM-taims ai uach {many} in a rou"
-    },
-    {
-      "id": "p5",
-      "en": "After dinner, I {afterdin}.",
-      "es": "Después de comer, {afterdin}.",
-      "say": "AF-ter DI-ner ai {afterdin}"
-    }
+    {"id": "p1", "en": "I watch movies {mfreq}.", "es": "Veo películas {mfreq}.", "say": "ai uach MU-vis {mfreq}"},
+    {"id": "p2", "en": "I usually watch TV in the {dpart}.", "es": "Normalmente veo tele en la {dpart}.", "say": "ai IU-yu-a-li uach ti-VII in de {dpart}"},
+    {"id": "p3", "en": "How often do you watch movies?", "es": "¿Cada cuánto ves películas?", "say": "jau O-fen du iu uach MU-vis", "reply": {"en": "Twice a week.", "es": "Dos veces a la semana.", "say": "tuais a uiik"}},
+    {"id": "p4", "en": "Sometimes I watch {many} in a row.", "es": "A veces veo {many} seguidos.", "say": "SAM-taims ai uach {many} in a rou"},
+    {"id": "p5", "en": "After dinner, I {afterdin}.", "es": "Después de comer, {afterdin}.", "say": "AF-ter DI-ner ai {afterdin}"}
   ],
   "words": [
-    {
-      "en": "How often",
-      "es": "cada cuánto",
-      "say": "jau O-fen"
-    },
-    {
-      "en": "Sometimes",
-      "es": "a veces",
-      "say": "SAM-taims"
-    },
-    {
-      "en": "in a row",
-      "es": "seguidos, seguidas",
-      "say": "in a rou"
-    },
-    {
-      "en": "After",
-      "es": "después de",
-      "say": "AF-ter"
-    },
-    {
-      "en": "dinner",
-      "es": "la comida de la noche, la cena",
-      "say": "DI-ner"
-    }
+    {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
+    {"en": "Sometimes", "es": "a veces", "say": "SAM-taims"},
+    {"en": "in a row", "es": "seguidos, seguidas", "say": "in a rou"},
+    {"en": "After", "es": "después de", "say": "AF-ter"},
+    {"en": "dinner", "es": "la comida de la noche, la cena", "say": "DI-ner"}
   ],
-  "tip": {
-    "id": "in-the-morning",
-    "title_es": "Las partes del día: in the",
-    "scene_es": "Cuentas en qué parte del día ves tele.",
-    "phrases": [
-      "p2"
-    ],
-    "focus": [
-      "in"
-    ],
-    "show": {
-      "kind": "missing",
-      "options": [
-        "in",
-        "on",
-        "at"
-      ]
-    },
-    "text_es": "Mañana, tarde y noche llevan «in the»: «in the morning», «in the evening»."
-  },
+  "tip": {"id": "in-the-morning", "title_es": "Las partes del día: in the", "scene_es": "Cuentas en qué parte del día ves tele.", "phrases": ["p2"], "focus": ["in"], "show": {"kind": "missing", "options": ["in", "on", "at"]}, "text_es": "Mañana, tarde y noche llevan «in the»: «in the morning», «in the evening»."},
   "hunt": [
-    {
-      "en": "How often",
-      "es": "cada cuánto",
-      "say": "jau O-fen"
-    },
-    {
-      "en": "in a row",
-      "es": "seguidos",
-      "say": "in a rou"
-    },
-    {
-      "en": "whole season",
-      "es": "toda la temporada",
-      "say": "joul SII-son",
-      "heard": true
-    }
+    {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
+    {"en": "in a row", "es": "seguidos", "say": "in a rou"},
+    {"en": "whole season", "es": "toda la temporada", "say": "joul SII-son", "heard": true}
   ],
   "exercises": [
-    {
-      "type": "choose_meaning",
-      "phrase": "p1"
-    },
-    {
-      "type": "fill_gap",
-      "phrase": "p2",
-      "gap": "in",
-      "options": [
-        "in",
-        "how",
-        "dinner"
-      ]
-    },
-    {
-      "type": "choose_phrase",
-      "phrase": "p3"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p4"
-    },
-    {
-      "type": "choose_meaning",
-      "phrase": "p5"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p1"
-    }
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "in", "options": ["in", "how", "dinner"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p1"}
   ],
   "dialogue": [
-    {
-      "id": "q1",
-      "en": "Do you watch a lot of movies?",
-      "es": "¿Ves muchas películas?",
-      "say": "du iu uach a lat ov MU-vis",
-      "answer": "p1",
-      "keywords": [
-        "watch",
-        "movies"
-      ]
-    },
-    {
-      "id": "q2",
-      "en": "When do you usually watch TV?",
-      "es": "¿Cuándo ves tele, normalmente?",
-      "say": "uen du iu IU-yu-a-li uach ti-VII",
-      "answer": "p2",
-      "keywords": [
-        "usually"
-      ]
-    },
-    {
-      "id": "q3",
-      "en": "What do you do after dinner?",
-      "es": "¿Qué haces después de comer?",
-      "say": "uat du iu du AF-ter DI-ner",
-      "answer": "p5",
-      "keywords": [
-        "after"
-      ]
-    }
+    {"id": "q1", "en": "Do you watch a lot of movies?", "es": "¿Ves muchas películas?", "say": "du iu uach a lat ov MU-vis", "answer": "p1", "keywords": ["watch", "movies"]},
+    {"id": "q2", "en": "When do you usually watch TV?", "es": "¿Cuándo ves tele, normalmente?", "say": "uen du iu IU-yu-a-li uach ti-VII", "answer": "p2", "keywords": ["usually"]},
+    {"id": "q3", "en": "What do you do after dinner?", "es": "¿Qué haces después de comer?", "say": "uat du iu du AF-ter DI-ner", "answer": "p5", "keywords": ["after"]}
   ],
   "review": [
-    {
-      "lesson": "movies-series-25",
-      "phrase": "p2"
-    },
-    {
-      "lesson": "movies-series-25",
-      "phrase": "p3"
-    },
-    {
-      "lesson": "movies-series-7",
-      "phrase": "p3"
-    }
+    {"lesson": "movies-series-25", "phrase": "p2"},
+    {"lesson": "movies-series-25", "phrase": "p3"},
+    {"lesson": "movies-series-7", "phrase": "p3"}
   ]
 }

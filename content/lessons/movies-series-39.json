@@ -8,281 +8,46 @@
   "title_es": "La película que me recomendaron",
   "goal_es": "Vas a poder contar quién te habló de una película, dónde la encontraste, si te gustó y qué te dijo esa persona, y preguntar qué vio otra persona.",
   "slots": [
-    {
-      "id": "buddy",
-      "name_of": "person",
-      "type": "name",
-      "max": 15,
-      "ask_es": "¿Cómo se llama alguien con quien ves series o películas?",
-      "placeholder_es": "Solo su nombre, por ejemplo: Rosa"
-    },
-    {
-      "id": "screen",
-      "type": "choice",
-      "ask_es": "¿En qué ves series, normalmente?",
-      "options": [
-        {
-          "en": "TV",
-          "es": "la tele",
-          "say": "ti-VII"
-        },
-        {
-          "en": "my phone",
-          "es": "el celular",
-          "say": "mai foun"
-        },
-        {
-          "en": "my computer",
-          "es": "el computador",
-          "say": "mai kom-PIU-ter"
-        },
-        {
-          "en": "my tablet",
-          "es": "la tablet",
-          "say": "mai TA-blet"
-        }
-      ]
-    },
-    {
-      "id": "likedit",
-      "type": "choice",
-      "ask_es": "¿Te gustó la película?",
-      "options": [
-        {
-          "en": "loved it",
-          "es": "Me encantó",
-          "say": "lavd it"
-        },
-        {
-          "en": "liked it",
-          "es": "Me gustó",
-          "say": "laikt it"
-        },
-        {
-          "en": "didn't like it",
-          "es": "No me gustó",
-          "say": "DI-dent laik it"
-        }
-      ]
-    }
+    {"id": "buddy", "name_of": "person", "type": "name", "max": 15, "ask_es": "¿Cómo se llama alguien con quien ves series o películas?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa"},
+    {"id": "screen", "type": "choice", "ask_es": "¿En qué ves series, normalmente?", "options": [{"en": "TV", "es": "la tele", "say": "ti-VII"}, {"en": "my phone", "es": "el celular", "say": "mai foun"}, {"en": "my computer", "es": "el computador", "say": "mai kom-PIU-ter"}, {"en": "my tablet", "es": "la tablet", "say": "mai TA-blet"}]},
+    {"id": "likedit", "type": "choice", "ask_es": "¿Te gustó la película?", "options": [{"en": "loved it", "es": "Me encantó", "say": "lavd it"}, {"en": "liked it", "es": "Me gustó", "say": "laikt it"}, {"en": "didn't like it", "es": "No me gustó", "say": "DI-dent laik it"}]}
   ],
   "phrases": [
-    {
-      "id": "p1",
-      "en": "{buddy} told me about a movie.",
-      "es": "{buddy} me habló de una película.",
-      "say": "{buddy} tould mi a-BAUT a MU-vi"
-    },
-    {
-      "id": "p2",
-      "en": "Then I found it on {screen}.",
-      "es": "Después la encontré en {screen}.",
-      "say": "den ai faund it on {screen}"
-    },
-    {
-      "id": "p3",
-      "en": "I {likedit}.",
-      "es": "{likedit}.",
-      "say": "ai {likedit}"
-    },
-    {
-      "id": "p4",
-      "en": "What did you watch last night?",
-      "es": "¿Qué viste anoche?",
-      "say": "uat did iu uach last nait",
-      "reply": {
-        "en": "A documentary. It was good.",
-        "es": "Un documental. Estuvo bueno.",
-        "say": "a da-kiu-MEN-ta-ri it uas gud"
-      }
-    },
-    {
-      "id": "p5",
-      "en": "{he} said it was very good, and it was.",
-      "es": "Dijo que era muy buena, y tenía razón.",
-      "say": "{he} sed it uas VE-ri gud and it uas"
-    }
+    {"id": "p1", "en": "{buddy} told me about a movie.", "es": "{buddy} me habló de una película.", "say": "{buddy} tould mi a-BAUT a MU-vi"},
+    {"id": "p2", "en": "Then I found it on {screen}.", "es": "Después la encontré en {screen}.", "say": "den ai faund it on {screen}"},
+    {"id": "p3", "en": "I {likedit}.", "es": "{likedit}.", "say": "ai {likedit}"},
+    {"id": "p4", "en": "What did you watch last night?", "es": "¿Qué viste anoche?", "say": "uat did iu uach last nait", "reply": {"en": "A documentary. It was good.", "es": "Un documental. Estuvo bueno.", "say": "a da-kiu-MEN-ta-ri it uas gud"}},
+    {"id": "p5", "en": "{he} said it was very good, and it was.", "es": "Dijo que era muy buena, y tenía razón.", "say": "{he} sed it uas VE-ri gud and it uas"}
   ],
   "words": [
-    {
-      "en": "told me about",
-      "es": "me habló de, me contó de",
-      "say": "tould mi a-BAUT",
-      "note_es": "Es el pasado de tell. Igual para todos: I told, Ana told."
-    },
-    {
-      "en": "found",
-      "es": "encontré",
-      "say": "faund",
-      "note_es": "Es el pasado de find."
-    },
-    {
-      "en": "said",
-      "es": "dijo",
-      "say": "sed",
-      "note_es": "Es el pasado de say."
-    },
-    {
-      "en": "and",
-      "es": "y",
-      "say": "and"
-    }
+    {"en": "told me about", "es": "me habló de, me contó de", "say": "tould mi a-BAUT", "note_es": "Es el pasado de tell. Igual para todos: I told, Ana told."},
+    {"en": "found", "es": "encontré", "say": "faund", "note_es": "Es el pasado de find."},
+    {"en": "said", "es": "dijo", "say": "sed", "note_es": "Es el pasado de say."},
+    {"en": "and", "es": "y", "say": "and"}
   ],
-  "tip": {
-    "id": "people-past",
-    "title_es": "Tu gente en el pasado: la misma forma",
-    "scene_es": "Cuentas quién te habló de la película.",
-    "phrases": [
-      "p1"
-    ],
-    "focus": [
-      "told"
-    ],
-    "show": {
-      "kind": "missing",
-      "options": [
-        "told",
-        "tells"
-      ]
-    },
-    "text_es": "En el pasado no hay s para otra persona: «I told», «Ana told». Igual para todos."
-  },
-  "listen": {
-    "title_es": "Dos amigos se encuentran",
-    "gloss": [
-      {
-        "en": "sad",
-        "es": "triste",
-        "say": "sad"
-      }
-    ],
-    "lines": [
-      {
-        "who": "a",
-        "en": "Did you see the movie?",
-        "es": "¿Viste la película?",
-        "say": "did iu sii de MU-vi"
-      },
-      {
-        "who": "b",
-        "en": "I saw it last night.",
-        "es": "La vi anoche.",
-        "say": "ai so it last nait"
-      },
-      {
-        "who": "a",
-        "en": "Was it good?",
-        "es": "¿Estuvo buena?",
-        "say": "uas it gud"
-      },
-      {
-        "who": "b",
-        "en": "It was very sad.",
-        "es": "Fue muy triste.",
-        "say": "it uas VE-ri sad"
-      }
-    ],
-    "about_es": [
-      "De una película",
-      "De un partido de fútbol",
-      "De la comida"
-    ]
-  },
+  "tip": {"id": "people-past", "title_es": "Tu gente en el pasado: la misma forma", "scene_es": "Cuentas quién te habló de la película.", "phrases": ["p1"], "focus": ["told"], "show": {"kind": "missing", "options": ["told", "tells"]}, "text_es": "En el pasado no hay s para otra persona: «I told», «Ana told». Igual para todos."},
+  "listen": {"title_es": "Dos amigos se encuentran", "gloss": [{"en": "sad", "es": "triste", "say": "sad"}], "lines": [{"who": "a", "en": "Did you see the movie?", "es": "¿Viste la película?", "say": "did iu sii de MU-vi"}, {"who": "b", "en": "I saw it last night.", "es": "La vi anoche.", "say": "ai so it last nait"}, {"who": "a", "en": "Was it good?", "es": "¿Estuvo buena?", "say": "uas it gud"}, {"who": "b", "en": "It was very sad.", "es": "Fue muy triste.", "say": "it uas VE-ri sad"}], "about_es": ["De una película", "De un partido de fútbol", "De la comida"]},
   "hunt": [
-    {
-      "en": "told me",
-      "es": "me contó",
-      "say": "tould mi"
-    },
-    {
-      "en": "found",
-      "es": "encontré, encontró",
-      "say": "faund"
-    },
-    {
-      "en": "five stars",
-      "es": "cinco estrellas",
-      "say": "faiv stars",
-      "heard": true
-    }
+    {"en": "told me", "es": "me contó", "say": "tould mi"},
+    {"en": "found", "es": "encontré, encontró", "say": "faund"},
+    {"en": "five stars", "es": "cinco estrellas", "say": "faiv stars", "heard": true}
   ],
   "exercises": [
-    {
-      "type": "choose_meaning",
-      "phrase": "p1"
-    },
-    {
-      "type": "fill_gap",
-      "phrase": "p2",
-      "gap": "found",
-      "options": [
-        "found",
-        "told",
-        "said"
-      ]
-    },
-    {
-      "type": "choose_phrase",
-      "phrase": "p3"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p4"
-    },
-    {
-      "type": "choose_meaning",
-      "phrase": "p5"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p2"
-    }
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "found", "options": ["found", "told", "said"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "choose_meaning", "phrase": "p5"},
+    {"type": "order_words", "phrase": "p2"}
   ],
   "dialogue": [
-    {
-      "id": "q1",
-      "en": "Who told you about the movie?",
-      "es": "¿Quién te habló de la película?",
-      "say": "ju tould iu a-BAUT de MU-vi",
-      "answer": "p1",
-      "keywords": [
-        "told"
-      ]
-    },
-    {
-      "id": "q2",
-      "en": "Where did you watch it?",
-      "es": "¿Dónde la viste?",
-      "say": "uer did iu uach it",
-      "answer": "p2",
-      "keywords": [
-        "found"
-      ]
-    },
-    {
-      "id": "q3",
-      "en": "Was it good?",
-      "es": "¿Estuvo buena?",
-      "say": "uas it gud",
-      "answer": "p5",
-      "keywords": [
-        "said",
-        "good"
-      ]
-    }
+    {"id": "q1", "en": "Who told you about the movie?", "es": "¿Quién te habló de la película?", "say": "ju tould iu a-BAUT de MU-vi", "answer": "p1", "keywords": ["told"]},
+    {"id": "q2", "en": "Where did you watch it?", "es": "¿Dónde la viste?", "say": "uer did iu uach it", "answer": "p2", "keywords": ["found"]},
+    {"id": "q3", "en": "Was it good?", "es": "¿Estuvo buena?", "say": "uas it gud", "answer": "p5", "keywords": ["said", "good"]}
   ],
   "review": [
-    {
-      "lesson": "movies-series-37",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "movies-series-21",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "movies-series-29",
-      "phrase": "p3"
-    }
+    {"lesson": "movies-series-37", "phrase": "p1"},
+    {"lesson": "movies-series-21", "phrase": "p1"},
+    {"lesson": "movies-series-29", "phrase": "p3"}
   ]
 }

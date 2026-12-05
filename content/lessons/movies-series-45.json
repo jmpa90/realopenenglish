@@ -8,296 +8,47 @@
   "title_es": "¿Vemos una película?",
   "goal_es": "Vas a poder invitar a alguien a ver una película, proponer dónde, ofrecerte a preparar algo, decir dónde es mejor y quedar para un día.",
   "slots": [
-    {
-      "id": "meetplace",
-      "type": "choice",
-      "ask_es": "¿Dónde te gustaría ver una película con alguien?",
-      "options": [
-        {
-          "en": "my house",
-          "es": "mi casa",
-          "say": "mai jaus"
-        },
-        {
-          "en": "your house",
-          "es": "tu casa",
-          "say": "ior jaus"
-        },
-        {
-          "en": "the movies",
-          "es": "el cine",
-          "say": "de MU-vis"
-        }
-      ]
-    },
-    {
-      "id": "bring",
-      "type": "choice",
-      "ask_es": "¿Qué podrías preparar tú?",
-      "options": [
-        {
-          "en": "popcorn",
-          "es": "cabritas",
-          "say": "PAP-korn"
-        },
-        {
-          "en": "tea",
-          "es": "té",
-          "say": "tii"
-        },
-        {
-          "en": "coffee",
-          "es": "café",
-          "say": "KO-fi"
-        },
-        {
-          "en": "dinner",
-          "es": "la cena",
-          "say": "DI-ner"
-        },
-        {
-          "en": "a cake",
-          "es": "una torta",
-          "say": "a keik"
-        }
-      ]
-    },
-    {
-      "id": "betterwhere",
-      "type": "choice",
-      "ask_es": "¿Dónde es mejor ver una película?",
-      "options": [
-        {
-          "en": "at home",
-          "es": "en la casa",
-          "say": "at joum"
-        },
-        {
-          "en": "at the movies",
-          "es": "en el cine",
-          "say": "at de MU-vis"
-        },
-        {
-          "en": "with friends",
-          "es": "con amigos",
-          "say": "uiz frends"
-        },
-        {
-          "en": "in English",
-          "es": "en inglés",
-          "say": "in IN-glish"
-        }
-      ]
-    },
-    {
-      "id": "meetday",
-      "type": "choice",
-      "ask_es": "¿Qué día podrían verla?",
-      "options": [
-        {
-          "en": "Friday",
-          "es": "viernes",
-          "say": "FRAI-dei"
-        },
-        {
-          "en": "Saturday",
-          "es": "sábado",
-          "say": "SA-ter-dei"
-        },
-        {
-          "en": "Sunday",
-          "es": "domingo",
-          "say": "SAN-dei"
-        },
-        {
-          "en": "Monday",
-          "es": "lunes",
-          "say": "MAN-dei"
-        },
-        {
-          "en": "Wednesday",
-          "es": "miércoles",
-          "say": "UENS-dei"
-        }
-      ]
-    }
+    {"id": "meetplace", "type": "choice", "ask_es": "¿Dónde te gustaría ver una película con alguien?", "options": [{"en": "my house", "es": "mi casa", "say": "mai jaus"}, {"en": "your house", "es": "tu casa", "say": "ior jaus"}, {"en": "the movies", "es": "el cine", "say": "de MU-vis"}]},
+    {"id": "bring", "type": "choice", "ask_es": "¿Qué podrías preparar tú?", "options": [{"en": "popcorn", "es": "cabritas", "say": "PAP-korn"}, {"en": "tea", "es": "té", "say": "tii"}, {"en": "coffee", "es": "café", "say": "KO-fi"}, {"en": "dinner", "es": "la cena", "say": "DI-ner"}, {"en": "a cake", "es": "una torta", "say": "a keik"}]},
+    {"id": "betterwhere", "type": "choice", "ask_es": "¿Dónde es mejor ver una película?", "options": [{"en": "at home", "es": "en la casa", "say": "at joum"}, {"en": "at the movies", "es": "en el cine", "say": "at de MU-vis"}, {"en": "with friends", "es": "con amigos", "say": "uiz frends"}, {"en": "in English", "es": "en inglés", "say": "in IN-glish"}]},
+    {"id": "meetday", "type": "choice", "ask_es": "¿Qué día podrían verla?", "options": [{"en": "Friday", "es": "viernes", "say": "FRAI-dei"}, {"en": "Saturday", "es": "sábado", "say": "SA-ter-dei"}, {"en": "Sunday", "es": "domingo", "say": "SAN-dei"}, {"en": "Monday", "es": "lunes", "say": "MAN-dei"}, {"en": "Wednesday", "es": "miércoles", "say": "UENS-dei"}]}
   ],
   "phrases": [
-    {
-      "id": "p1",
-      "en": "Do you want to watch a movie with me?",
-      "es": "¿Quieres ver una película conmigo?",
-      "say": "du iu uant tu uach a MU-vi uiz mi",
-      "reply": {
-        "en": "Sure, at eight.",
-        "es": "Claro, a las ocho.",
-        "say": "shur at eit"
-      }
-    },
-    {
-      "id": "p2",
-      "en": "Let's watch it at {meetplace}.",
-      "es": "Veámosla en {meetplace}.",
-      "say": "lets uach it at {meetplace}"
-    },
-    {
-      "id": "p3",
-      "en": "I'll make {bring}.",
-      "es": "Yo preparo {bring}.",
-      "say": "ail meik {bring}"
-    },
-    {
-      "id": "p4",
-      "en": "It's better {betterwhere}.",
-      "es": "Es mejor {betterwhere}.",
-      "say": "its BE-ter {betterwhere}"
-    },
-    {
-      "id": "p5",
-      "en": "OK. See you on {meetday}.",
-      "es": "Ya. Nos vemos el {meetday}.",
-      "say": "ou-KEI sii iu on {meetday}"
-    }
+    {"id": "p1", "en": "Do you want to watch a movie with me?", "es": "¿Quieres ver una película conmigo?", "say": "du iu uant tu uach a MU-vi uiz mi", "reply": {"en": "Sure, at eight.", "es": "Claro, a las ocho.", "say": "shur at eit"}},
+    {"id": "p2", "en": "Let's watch it at {meetplace}.", "es": "Veámosla en {meetplace}.", "say": "lets uach it at {meetplace}"},
+    {"id": "p3", "en": "I'll make {bring}.", "es": "Yo preparo {bring}.", "say": "ail meik {bring}"},
+    {"id": "p4", "en": "It's better {betterwhere}.", "es": "Es mejor {betterwhere}.", "say": "its BE-ter {betterwhere}"},
+    {"id": "p5", "en": "OK. See you on {meetday}.", "es": "Ya. Nos vemos el {meetday}.", "say": "ou-KEI sii iu on {meetday}"}
   ],
   "words": [
-    {
-      "en": "Let's",
-      "es": "vamos a…",
-      "say": "lets",
-      "note_es": "Let's watch: veamos. Es para proponer algo juntos."
-    },
-    {
-      "en": "make",
-      "es": "preparar, hacer",
-      "say": "meik"
-    },
-    {
-      "en": "I'll",
-      "es": "yo…",
-      "say": "ail",
-      "note_es": "Para ofrecer algo: I'll make tea, yo preparo té."
-    },
-    {
-      "en": "better",
-      "es": "mejor",
-      "say": "BE-ter"
-    },
-    {
-      "en": "OK",
-      "es": "ya, bueno",
-      "say": "ou-KEI"
-    }
+    {"en": "Let's", "es": "vamos a…", "say": "lets", "note_es": "Let's watch: veamos. Es para proponer algo juntos."},
+    {"en": "make", "es": "preparar, hacer", "say": "meik"},
+    {"en": "I'll", "es": "yo…", "say": "ail", "note_es": "Para ofrecer algo: I'll make tea, yo preparo té."},
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "OK", "es": "ya, bueno", "say": "ou-KEI"}
   ],
-  "tip": {
-    "id": "lets",
-    "title_es": "Para proponer: Let's",
-    "scene_es": "Invitas a alguien a ver una película juntos.",
-    "phrases": [
-      "p2"
-    ],
-    "focus": [
-      "Let's"
-    ],
-    "show": {
-      "kind": "place"
-    },
-    "text_es": "Para proponer algo juntos, la frase empieza con «Let's»: «Let's watch it», veámosla."
-  },
+  "tip": {"id": "lets", "title_es": "Para proponer: Let's", "scene_es": "Invitas a alguien a ver una película juntos.", "phrases": ["p2"], "focus": ["Let's"], "show": {"kind": "place"}, "text_es": "Para proponer algo juntos, la frase empieza con «Let's»: «Let's watch it», veámosla."},
   "hunt": [
-    {
-      "en": "Let's",
-      "es": "vamos a…",
-      "say": "lets"
-    },
-    {
-      "en": "better",
-      "es": "mejor",
-      "say": "BE-ter"
-    },
-    {
-      "en": "movie night",
-      "es": "noche de película",
-      "say": "MU-vi nait",
-      "heard": true
-    }
+    {"en": "Let's", "es": "vamos a…", "say": "lets"},
+    {"en": "better", "es": "mejor", "say": "BE-ter"},
+    {"en": "movie night", "es": "noche de película", "say": "MU-vi nait", "heard": true}
   ],
   "exercises": [
-    {
-      "type": "choose_phrase",
-      "phrase": "p1"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p2"
-    },
-    {
-      "type": "fill_gap",
-      "phrase": "p3",
-      "gap": "make",
-      "options": [
-        "make",
-        "better",
-        "see"
-      ]
-    },
-    {
-      "type": "choose_meaning",
-      "phrase": "p4"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p5"
-    },
-    {
-      "type": "choose_meaning",
-      "phrase": "p3"
-    }
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "make", "options": ["make", "better", "see"]},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "choose_meaning", "phrase": "p3"}
   ],
   "dialogue": [
-    {
-      "id": "q1",
-      "en": "Where do you want to watch it?",
-      "es": "¿Dónde la quieres ver?",
-      "say": "uer du iu uant tu uach it",
-      "answer": "p2",
-      "keywords": [
-        "let's",
-        "watch"
-      ]
-    },
-    {
-      "id": "q2",
-      "en": "What can you make?",
-      "es": "¿Qué puedes preparar?",
-      "say": "uat kan iu meik",
-      "answer": "p3",
-      "keywords": [
-        "make"
-      ]
-    },
-    {
-      "id": "q3",
-      "en": "Where is it better?",
-      "es": "¿Dónde es mejor?",
-      "say": "uer is it BE-ter",
-      "answer": "p4",
-      "keywords": [
-        "better"
-      ]
-    }
+    {"id": "q1", "en": "Where do you want to watch it?", "es": "¿Dónde la quieres ver?", "say": "uer du iu uant tu uach it", "answer": "p2", "keywords": ["let's", "watch"]},
+    {"id": "q2", "en": "What can you make?", "es": "¿Qué puedes preparar?", "say": "uat kan iu meik", "answer": "p3", "keywords": ["make"]},
+    {"id": "q3", "en": "Where is it better?", "es": "¿Dónde es mejor?", "say": "uer is it BE-ter", "answer": "p4", "keywords": ["better"]}
   ],
   "review": [
-    {
-      "lesson": "movies-series-41",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "movies-series-29",
-      "phrase": "p1"
-    },
-    {
-      "lesson": "movies-series-33",
-      "phrase": "p1"
-    }
+    {"lesson": "movies-series-41", "phrase": "p1"},
+    {"lesson": "movies-series-29", "phrase": "p1"},
+    {"lesson": "movies-series-33", "phrase": "p1"}
   ]
 }
