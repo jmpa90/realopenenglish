@@ -1,0 +1,306 @@
+{
+  "format": 2,
+  "id": "daily-life-31",
+  "topic": "daily-life",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En la casa",
+  "goal_es": "Vas a poder decir en qué parte de la casa estás y qué estás viendo, y preguntarle a alguien qué está viendo.",
+  "slots": [
+    {
+      "id": "room",
+      "type": "choice",
+      "ask_es": "¿En qué parte de la casa estás ahora?",
+      "options": [
+        {
+          "en": "in the kitchen",
+          "es": "en la cocina",
+          "say": "in de KI-chen"
+        },
+        {
+          "en": "in my room",
+          "es": "en mi pieza",
+          "say": "in mai rum"
+        },
+        {
+          "en": "in the garden",
+          "es": "en el jardín",
+          "say": "in de GAR-den"
+        },
+        {
+          "en": "in bed",
+          "es": "en la cama",
+          "say": "in bed"
+        },
+        {
+          "en": "at the table",
+          "es": "en la mesa",
+          "say": "at de TEI-bol"
+        }
+      ]
+    },
+    {
+      "id": "watch",
+      "type": "choice",
+      "ask_es": "¿Qué estás viendo, en la tele o en el celular?",
+      "options": [
+        {
+          "en": "TV",
+          "es": "tele",
+          "say": "ti-VII"
+        },
+        {
+          "en": "the news",
+          "es": "las noticias",
+          "say": "de nus"
+        },
+        {
+          "en": "a movie",
+          "es": "una película",
+          "say": "a MU-vi"
+        },
+        {
+          "en": "a series",
+          "es": "una serie",
+          "say": "a SI-ris"
+        },
+        {
+          "en": "a soccer game",
+          "es": "un partido de fútbol",
+          "say": "a SA-ker gueim"
+        },
+        {
+          "en": "videos",
+          "es": "videos",
+          "say": "VI-di-ous"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'm at home, {room}.",
+      "es": "Estoy en la casa, {room}.",
+      "say": "aim at joum {room}"
+    },
+    {
+      "id": "p2",
+      "en": "I'm watching {watch}.",
+      "es": "Estoy viendo {watch}.",
+      "say": "aim UA-ching {watch}"
+    },
+    {
+      "id": "p3",
+      "en": "What are you watching?",
+      "es": "¿Qué estás viendo?",
+      "say": "uat ar iu UA-ching",
+      "reply": {
+        "en": "A movie. It's very good.",
+        "es": "Una película. Está muy buena.",
+        "say": "a MU-vi its VE-ri gud"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "It's very good.",
+      "es": "Está muy bueno.",
+      "say": "its VE-ri gud"
+    },
+    {
+      "id": "p5",
+      "en": "Can I call you later?",
+      "es": "¿Te puedo llamar más tarde?",
+      "say": "kan ai kol iu LEI-ter",
+      "reply": {
+        "en": "Yes, sure.",
+        "es": "Sí, claro.",
+        "say": "ies shur"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "watching",
+      "es": "viendo",
+      "say": "UA-ching"
+    },
+    {
+      "en": "good",
+      "es": "bueno",
+      "say": "gud"
+    },
+    {
+      "en": "Can I",
+      "es": "¿puedo…?",
+      "say": "kan ai"
+    },
+    {
+      "en": "call",
+      "es": "llamar",
+      "say": "kol"
+    },
+    {
+      "en": "later",
+      "es": "más tarde",
+      "say": "LEI-ter"
+    }
+  ],
+  "tip": {
+    "id": "ing-now",
+    "title_es": "Lo que pasa ahora lleva -ing",
+    "scene_es": "Te preguntan qué estás viendo.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "watching"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "watching",
+        "watch"
+      ]
+    },
+    "text_es": "Lo que haces en este momento termina en «-ing»: «watching», viendo.",
+    "why_es": "«I watch TV» es lo de siempre, «veo tele». «I'm watching TV» es lo de ahora, «estoy viendo tele». El «-ing» es como nuestro «-ando», «-iendo»."
+  },
+  "listen": {
+    "title_es": "Dos personas hablan por teléfono",
+    "lines": [
+      {
+        "who": "a",
+        "en": "What are you doing?",
+        "es": "¿Qué estás haciendo?",
+        "say": "uat ar iu DU-ing"
+      },
+      {
+        "who": "b",
+        "en": "I'm at home. I'm watching a movie.",
+        "es": "Estoy en la casa. Estoy viendo una película.",
+        "say": "aim at joum aim UA-ching a MU-vi"
+      },
+      {
+        "who": "a",
+        "en": "Is it good?",
+        "es": "¿Es buena?",
+        "say": "is it gud"
+      },
+      {
+        "who": "b",
+        "en": "Yes, it's very good.",
+        "es": "Sí, es muy buena.",
+        "say": "ies its VE-ri gud"
+      }
+    ],
+    "about_es": [
+      "De lo que una persona está viendo",
+      "De lo que van a comer",
+      "De a qué hora se levantan"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "watching",
+      "es": "viendo",
+      "say": "UA-ching"
+    },
+    {
+      "en": "later",
+      "es": "más tarde",
+      "say": "LEI-ter"
+    },
+    {
+      "en": "what's on TV",
+      "es": "qué dan en la tele",
+      "say": "uats on ti-VII",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "good",
+      "options": [
+        "good",
+        "very",
+        "home"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "watching",
+      "options": [
+        "watching",
+        "call",
+        "good"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where are you?",
+      "es": "¿Dónde estás?",
+      "say": "uer ar iu",
+      "answer": "p1",
+      "keywords": [
+        "home"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What are you watching?",
+      "es": "¿Qué estás viendo?",
+      "say": "uat ar iu UA-ching",
+      "answer": "p2",
+      "keywords": [
+        "watching"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is it good?",
+      "es": "¿Es bueno?",
+      "say": "is it gud",
+      "answer": "p4",
+      "keywords": [
+        "good"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-29",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-27",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-25",
+      "phrase": "p2"
+    }
+  ]
+}

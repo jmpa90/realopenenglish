@@ -1,0 +1,309 @@
+{
+  "format": 2,
+  "id": "daily-life-32",
+  "topic": "daily-life",
+  "lesson": 32,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Ahora, mi gente",
+  "goal_es": "Vas a poder contar qué está haciendo esa persona ahora y con quién estás tú en la casa, y preguntarle a alguien si está trabajando.",
+  "slots": [
+    {
+      "id": "person",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 20
+    },
+    {
+      "id": "pdoing",
+      "type": "choice",
+      "ask_es": "¿Qué está haciendo esa persona a esta hora, más o menos?",
+      "options": [
+        {
+          "en": "working",
+          "es": "trabajando",
+          "say": "UER-king"
+        },
+        {
+          "en": "resting",
+          "es": "descansando",
+          "say": "RES-ting"
+        },
+        {
+          "en": "cooking",
+          "es": "cocinando",
+          "say": "KU-king"
+        },
+        {
+          "en": "sleeping",
+          "es": "durmiendo",
+          "say": "SLII-ping"
+        },
+        {
+          "en": "watching TV",
+          "es": "viendo tele",
+          "say": "UA-ching ti-VII"
+        },
+        {
+          "en": "having lunch",
+          "es": "almorzando",
+          "say": "JA-ving lanch"
+        },
+        {
+          "en": "studying",
+          "es": "estudiando",
+          "say": "STA-di-ing"
+        }
+      ]
+    },
+    {
+      "id": "homenow",
+      "type": "choice",
+      "ask_es": "¿Con quién estás en la casa ahora?",
+      "options": [
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        },
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "with my partner",
+          "es": "con mi pareja",
+          "say": "uiz mai PART-ner"
+        },
+        {
+          "en": "with my kids",
+          "es": "con mis hijos",
+          "say": "uiz mai kids"
+        },
+        {
+          "en": "with my parents",
+          "es": "con mis papás",
+          "say": "uiz mai PE-rents"
+        },
+        {
+          "en": "with my cat",
+          "es": "con mi gato",
+          "say": "uiz mai kat"
+        },
+        {
+          "en": "with my dog",
+          "es": "con mi perro",
+          "say": "uiz mai dog"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "{person} is {pdoing} now.",
+      "es": "{person} está {pdoing} ahora.",
+      "say": "{person} is {pdoing} nau"
+    },
+    {
+      "id": "p2",
+      "en": "Right now I'm at home {homenow}.",
+      "es": "Ahora estoy en la casa {homenow}.",
+      "say": "rait nau aim at joum {homenow}"
+    },
+    {
+      "id": "p3",
+      "en": "Are you working now?",
+      "es": "¿Estás trabajando ahora?",
+      "say": "ar iu UER-king nau",
+      "reply": {
+        "en": "No, I'm at home.",
+        "es": "No, estoy en la casa.",
+        "say": "nou aim at joum"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "I can call {person} tonight.",
+      "es": "Puedo llamar a {person} en la noche.",
+      "say": "ai kan kol {person} tu-NAIT"
+    },
+    {
+      "id": "p5",
+      "en": "{pron} very busy today.",
+      "es": "{pron} está muy ocupado/a hoy.",
+      "say": "{pron} VE-ri BI-si tu-DEI"
+    }
+  ],
+  "words": [
+    {
+      "en": "working",
+      "es": "trabajando",
+      "say": "UER-king"
+    },
+    {
+      "en": "Right now",
+      "es": "ahora mismo",
+      "say": "rait nau"
+    },
+    {
+      "en": "tonight",
+      "es": "esta noche, en la noche",
+      "say": "tu-NAIT"
+    },
+    {
+      "en": "busy",
+      "es": "ocupado, ocupada",
+      "say": "BI-si"
+    }
+  ],
+  "tip": {
+    "id": "now",
+    "title_es": "Now va al final",
+    "scene_es": "Cuentas qué está haciendo esa persona en este momento.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "now"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«now» es «ahora». Va al final de la frase.",
+    "why_es": "En español «ahora» puede ir adelante o atrás. En inglés lo más común es al final: «Rosa is working now». Si quieres decir «ahora mismo», es «right now»."
+  },
+  "listen": {
+    "title_es": "Dos personas hablan por teléfono",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Are you working now?",
+        "es": "¿Estás trabajando ahora?",
+        "say": "ar iu UER-king nau"
+      },
+      {
+        "who": "b",
+        "en": "I'm at home. I'm cooking.",
+        "es": "Estoy en la casa. Estoy cocinando.",
+        "say": "aim at joum aim KU-king"
+      },
+      {
+        "who": "a",
+        "en": "Can I call you later?",
+        "es": "¿Te puedo llamar más tarde?",
+        "say": "kan ai kol iu LEI-ter"
+      },
+      {
+        "who": "b",
+        "en": "Tonight. I'm busy now.",
+        "es": "En la noche. Ahora no puedo.",
+        "say": "tu-NAIT aim BI-si nau"
+      }
+    ],
+    "about_es": [
+      "De lo que está haciendo una persona",
+      "De lo que compraron ayer",
+      "De su comida favorita"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "working",
+      "es": "trabajando",
+      "say": "UER-king"
+    },
+    {
+      "en": "tonight",
+      "es": "esta noche",
+      "say": "tu-NAIT"
+    },
+    {
+      "en": "call me",
+      "es": "llámame",
+      "say": "kol mi",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "now",
+      "options": [
+        "now",
+        "busy",
+        "tonight"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What is {person} doing now?",
+      "es": "¿Qué está haciendo {person} ahora?",
+      "say": "uat is {person} DU-ing nau",
+      "answer": "p1",
+      "keywords": [
+        "now"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Who are you with?",
+      "es": "¿Con quién estás?",
+      "say": "ju ar iu uiz",
+      "answer": "p2",
+      "keywords": [
+        "home"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "When can you call {person}?",
+      "es": "¿Cuándo puedes llamar a {person}?",
+      "say": "uen kan iu kol {person}",
+      "answer": "p4",
+      "keywords": [
+        "tonight"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-30",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "daily-life-28",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-26",
+      "phrase": "p2"
+    }
+  ]
+}
