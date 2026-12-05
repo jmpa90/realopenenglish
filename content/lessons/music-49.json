@@ -1,0 +1,85 @@
+{
+  "format": 2,
+  "id": "music-49",
+  "topic": "music",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "La música de mi juventud",
+  "goal_es": "Vas a poder contar qué escuchabas cuando eras joven, qué te encantaba, qué escuchas ahora y que cantabas en el colegio hace muchos años.",
+  "slots": [
+    {"id": "younglisten", "type": "choice", "ask_es": "¿Qué escuchabas cuando eras joven?", "options": [
+      {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
+      {"en": "rock", "es": "rock", "say": "rak"},
+      {"en": "boleros", "es": "boleros", "say": "bo-LE-ros"},
+      {"en": "cumbia", "es": "cumbia", "say": "KUM-bi-a"},
+      {"en": "folk music", "es": "música folclórica", "say": "fouk MIU-sik"},
+      {"en": "disco music", "es": "música disco", "say": "DIS-kou MIU-sik"},
+      {"en": "Nueva Ola", "es": "la Nueva Ola", "say": "NUE-va O-la"},
+      {"en": "pop", "es": "pop", "say": "pap"}
+    ]},
+    {"id": "lovedyoung", "type": "choice", "ask_es": "¿Qué te encantaba de joven?", "options": [
+      {"en": "dancing", "es": "bailar", "say": "DAN-sing"},
+      {"en": "singing", "es": "cantar", "say": "SING-ing"},
+      {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
+      {"en": "the jukebox", "es": "la wurlitzer", "say": "de YUK-baks"},
+      {"en": "cumbia", "es": "la cumbia", "say": "KUM-bi-a"},
+      {"en": "rock", "es": "el rock", "say": "rak"},
+      {"en": "disco music", "es": "la música disco", "say": "DIS-kou MIU-sik"}
+    ]},
+    {"id": "nowmus", "type": "choice", "ask_es": "¿Y qué escuchas ahora?", "options": [
+      {"en": "the same music", "es": "la misma música", "say": "de seim MIU-sik"},
+      {"en": "everything", "es": "de todo", "say": "EV-ri-zing"},
+      {"en": "new music", "es": "música nueva", "say": "nu MIU-sik"},
+      {"en": "the radio", "es": "la radio", "say": "de REI-di-ou"},
+      {"en": "quiet music", "es": "música tranquila", "say": "KUAI-et MIU-sik"},
+      {"en": "less music", "es": "menos música", "say": "les MIU-sik"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "When I was young, I listened to {younglisten}.", "es": "Cuando era joven, escuchaba {younglisten}.", "say": "uen ai uas iang ai LI-send tu {younglisten}"},
+    {"id": "p2", "en": "I loved {lovedyoung}.", "es": "Me encantaba {lovedyoung}.", "say": "ai lavd {lovedyoung}"},
+    {"id": "p3", "en": "Now I listen to {nowmus}.", "es": "Ahora escucho {nowmus}.", "say": "nau ai LI-sen tu {nowmus}"},
+    {"id": "p4", "en": "Who was your favorite artist?", "es": "¿Quién era tu artista favorito?", "say": "ju uas ior FEI-vrit AR-tist",
+     "reply": {"en": "A romantic singer.", "es": "Un cantante romántico.", "say": "a rou-MAN-tik SIN-guer"}},
+    {"id": "p5", "en": "I sang at school many years ago.", "es": "Hace muchos años cantaba en el colegio.", "say": "ai sang at skul ME-ni yirs a-GOU"}
+  ],
+  "words": [
+    {"en": "young", "es": "joven", "say": "iang", "note_es": "When I was young es «cuando era joven»."},
+    {"en": "school", "es": "colegio, escuela", "say": "skul"},
+    {"en": "many", "es": "muchos, muchas", "say": "ME-ni"},
+    {"en": "years ago", "es": "hace años", "say": "yirs a-GOU", "note_es": "Many years ago es «hace muchos años»."}
+  ],
+  "tip": {
+    "id": "years-ago",
+    "title_es": "«Hace años» va al final: years ago",
+    "scene_es": "Cuentas que cantabas en el colegio hace muchos años.",
+    "phrases": ["p5"],
+    "focus": ["ago"],
+    "show": {"kind": "place"},
+    "text_es": "«Hace» va al final y se dice «ago»: «many years ago».",
+    "why_es": "En español «hace muchos años» va primero. En inglés el tiempo va primero y ago al final: «many years ago», «two days ago». Ago siempre cierra."
+  },
+  "hunt": [
+    {"en": "young", "es": "joven", "say": "iang"},
+    {"en": "years ago", "es": "hace años", "say": "yirs a-GOU"},
+    {"en": "old days", "es": "los viejos tiempos", "say": "ould deis", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_meaning", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "ago", "options": ["ago", "young", "many"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did you listen to back then?", "es": "¿Qué escuchabas en esa época?", "say": "uat did iu LI-sen tu bak den", "answer": "p1", "keywords": ["young", "listened"]},
+    {"id": "q2", "en": "What did you love?", "es": "¿Qué te encantaba?", "say": "uat did iu lav", "answer": "p2", "keywords": ["loved"]},
+    {"id": "q3", "en": "What do you listen to now?", "es": "¿Qué escuchas ahora?", "say": "uat du iu LI-sen tu nau", "answer": "p3", "keywords": ["now"]}
+  ],
+  "review": [
+    {"lesson": "music-37", "phrase": "p1"},
+    {"lesson": "music-45", "phrase": "p1"},
+    {"lesson": "music-41", "phrase": "p1"}
+  ]
+}
