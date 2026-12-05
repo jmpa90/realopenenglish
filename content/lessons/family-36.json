@@ -1,0 +1,323 @@
+{
+  "format": 2,
+  "id": "family-36",
+  "topic": "family",
+  "lesson": 36,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "A la mesa",
+  "goal_es": "Vas a poder pedir cosas en la mesa de tu familia, decir que está rico, dar las gracias y preguntar dónde está el baño.",
+  "slots": [
+    {
+      "id": "pass",
+      "type": "choice",
+      "ask_es": "En la mesa, ¿qué pides más seguido?",
+      "options": [
+        {
+          "en": "bread",
+          "es": "el pan",
+          "say": "bred"
+        },
+        {
+          "en": "salt",
+          "es": "la sal",
+          "say": "solt"
+        },
+        {
+          "en": "water",
+          "es": "el agua",
+          "say": "UO-ter"
+        },
+        {
+          "en": "juice",
+          "es": "el jugo",
+          "say": "yus"
+        },
+        {
+          "en": "salad",
+          "es": "la ensalada",
+          "say": "SA-lad"
+        },
+        {
+          "en": "rice",
+          "es": "el arroz",
+          "say": "rais"
+        },
+        {
+          "en": "meat",
+          "es": "la carne",
+          "say": "miit"
+        },
+        {
+          "en": "wine",
+          "es": "el vino",
+          "say": "uain"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "type": "choice",
+      "ask_es": "¿De qué te gusta repetirte?",
+      "options": [
+        {
+          "en": "bread",
+          "es": "pan",
+          "say": "bred"
+        },
+        {
+          "en": "salad",
+          "es": "ensalada",
+          "say": "SA-lad"
+        },
+        {
+          "en": "rice",
+          "es": "arroz",
+          "say": "rais"
+        },
+        {
+          "en": "meat",
+          "es": "carne",
+          "say": "miit"
+        },
+        {
+          "en": "cake",
+          "es": "torta",
+          "say": "keik"
+        },
+        {
+          "en": "tea",
+          "es": "té",
+          "say": "tii"
+        },
+        {
+          "en": "coffee",
+          "es": "café",
+          "say": "KO-fi"
+        },
+        {
+          "en": "juice",
+          "es": "jugo",
+          "say": "yus"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Can you pass the {pass}, please?",
+      "es": "¿Me pasas {pass}, por favor?",
+      "say": "kan iu pas de {pass} pliis",
+      "reply": {
+        "en": "Here you go.",
+        "es": "Aquí tienes.",
+        "say": "jir iu gou"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I'd like some more {more}, please.",
+      "es": "Quisiera un poco más de {more}, por favor.",
+      "say": "aid laik sam mor {more} pliis"
+    },
+    {
+      "id": "p3",
+      "en": "Thank you. It's delicious.",
+      "es": "Gracias. Está muy rico.",
+      "say": "zank iu its di-LI-shas"
+    },
+    {
+      "id": "p4",
+      "en": "Thank you for lunch.",
+      "es": "Gracias por el almuerzo.",
+      "say": "zank iu for lanch"
+    },
+    {
+      "id": "p5",
+      "en": "Excuse me, where is the bathroom?",
+      "es": "Perdón, ¿dónde está el baño?",
+      "say": "ik-SKIUS mi uer is de BAZ-rum",
+      "reply": {
+        "en": "It's over there.",
+        "es": "Está allá.",
+        "say": "its OU-ver der"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "pass",
+      "es": "pasar",
+      "say": "pas",
+      "note_es": "«Can you pass the bread?» es «¿me pasas el pan?»."
+    },
+    {
+      "en": "some more",
+      "es": "un poco más",
+      "say": "sam mor"
+    },
+    {
+      "en": "delicious",
+      "es": "muy rico",
+      "say": "di-LI-shas"
+    },
+    {
+      "en": "Excuse me",
+      "es": "perdón, disculpa",
+      "say": "ik-SKIUS mi",
+      "note_es": "Para llamar la atención de alguien o pasar entre la gente."
+    },
+    {
+      "en": "bathroom",
+      "es": "baño",
+      "say": "BAZ-rum"
+    }
+  ],
+  "tip": {
+    "id": "please-thank-you",
+    "title_es": "«Please» al final",
+    "scene_es": "Pides algo en la mesa.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "please"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Please» va casi siempre al final, como «por favor». Sin él, la petición suena brusca."
+  },
+  "listen": {
+    "title_es": "Dos personas de una familia, a la mesa",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Can you pass the bread, please?",
+        "es": "¿Me pasas el pan, por favor?",
+        "say": "kan iu pas de bred pliis"
+      },
+      {
+        "who": "b",
+        "en": "Here you go.",
+        "es": "Aquí tienes.",
+        "say": "jir iu gou"
+      },
+      {
+        "who": "a",
+        "en": "Thank you. It's delicious.",
+        "es": "Gracias. Está muy rico.",
+        "say": "zank iu its di-LI-shas"
+      },
+      {
+        "who": "b",
+        "en": "Do you want some more?",
+        "es": "¿Quieres un poco más?",
+        "say": "du iu uant sam mor"
+      }
+    ],
+    "about_es": [
+      "De la comida en la mesa",
+      "De un viaje",
+      "Del trabajo"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "delicious",
+      "es": "muy rico",
+      "say": "di-LI-shas"
+    },
+    {
+      "en": "some more",
+      "es": "un poco más",
+      "say": "sam mor"
+    },
+    {
+      "en": "help yourself",
+      "es": "sírvete",
+      "say": "jelp ior-SELF",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "more",
+      "options": [
+        "more",
+        "pass",
+        "where"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Do you want more?",
+      "es": "¿Quieres más?",
+      "say": "du iu uant mor",
+      "answer": "p2",
+      "keywords": [
+        "more"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Do you like it?",
+      "es": "¿Te gusta?",
+      "say": "du iu laik it",
+      "answer": "p3",
+      "keywords": [
+        "delicious"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Was lunch good?",
+      "es": "¿Estuvo bueno el almuerzo?",
+      "say": "uas lanch gud",
+      "answer": "p4",
+      "keywords": [
+        "thank",
+        "lunch"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-34",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-32",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-26",
+      "phrase": "p2"
+    }
+  ]
+}

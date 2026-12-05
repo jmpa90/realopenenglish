@@ -1,0 +1,259 @@
+{
+  "format": 2,
+  "id": "family-34",
+  "topic": "family",
+  "lesson": 34,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Un regalo",
+  "goal_es": "Vas a poder comprar un regalo para alguien de tu familia: pedirlo con cortesía, decir qué le encanta, preguntar el precio y dar las gracias.",
+  "slots": [
+    {
+      "id": "famname",
+      "type": "name",
+      "name_of": "person",
+      "ask_es": "¿Cómo se llama alguien de tu familia que ves seguido?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Mateo",
+      "max": 20
+    },
+    {
+      "id": "famloves",
+      "type": "choice",
+      "ask_es": "¿Qué le encanta a esa persona?",
+      "options": [
+        {
+          "en": "music",
+          "es": "la música",
+          "say": "MIU-sik"
+        },
+        {
+          "en": "soccer",
+          "es": "el fútbol",
+          "say": "SA-ker"
+        },
+        {
+          "en": "cooking",
+          "es": "cocinar",
+          "say": "KU-king"
+        },
+        {
+          "en": "chocolate",
+          "es": "el chocolate",
+          "say": "CHOK-lat"
+        },
+        {
+          "en": "reading",
+          "es": "leer",
+          "say": "RII-ding"
+        },
+        {
+          "en": "drawing",
+          "es": "dibujar",
+          "say": "DRO-ing"
+        },
+        {
+          "en": "the garden",
+          "es": "el jardín",
+          "say": "de GAR-den"
+        },
+        {
+          "en": "coffee",
+          "es": "el café",
+          "say": "KO-fi"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'd like a gift for {famname}.",
+      "es": "Quisiera un regalo para {famname}.",
+      "say": "aid laik a guift for {famname}"
+    },
+    {
+      "id": "p2",
+      "en": "{he} loves {famloves}.",
+      "es": "Le encanta {famloves}.",
+      "say": "{he} lavs {famloves}"
+    },
+    {
+      "id": "p3",
+      "en": "Can I see it, please?",
+      "es": "¿Lo puedo ver, por favor?",
+      "say": "kan ai sii it pliis",
+      "reply": {
+        "en": "Yes, of course.",
+        "es": "Sí, claro.",
+        "say": "ies ov kors"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "How much is it?",
+      "es": "¿Cuánto cuesta?",
+      "say": "jau mach is it",
+      "reply": {
+        "en": "It's fifteen thousand pesos.",
+        "es": "Cuesta quince mil pesos.",
+        "say": "its fif-TIIN ZAU-sand PEI-sous"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Thank you. It's perfect.",
+      "es": "Gracias. Es perfecto.",
+      "say": "zank iu its PER-fekt"
+    }
+  ],
+  "words": [
+    {
+      "en": "I'd like",
+      "es": "quisiera, me gustaría",
+      "say": "aid laik",
+      "note_es": "Para pedir algo con cortesía."
+    },
+    {
+      "en": "gift",
+      "es": "regalo",
+      "say": "guift"
+    },
+    {
+      "en": "please",
+      "es": "por favor",
+      "say": "pliis"
+    },
+    {
+      "en": "loves",
+      "es": "le encanta",
+      "say": "lavs",
+      "note_es": "Para ti es I love; para otra persona, loves."
+    },
+    {
+      "en": "Thank you",
+      "es": "gracias",
+      "say": "zank iu"
+    },
+    {
+      "en": "perfect",
+      "es": "perfecto",
+      "say": "PER-fekt"
+    }
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Para pedir: «I'd like»",
+    "scene_es": "Entras a una tienda a buscar un regalo.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "I'd like"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'd like",
+        "I like"
+      ]
+    },
+    "text_es": "«I'd like» es «quisiera»: así se pide con cortesía. «I like» es «me gusta»."
+  },
+  "hunt": [
+    {
+      "en": "gift",
+      "es": "regalo",
+      "say": "guift"
+    },
+    {
+      "en": "please",
+      "es": "por favor",
+      "say": "pliis"
+    },
+    {
+      "en": "gift wrap",
+      "es": "papel de regalo",
+      "say": "guift rap",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "please",
+      "options": [
+        "please",
+        "gift",
+        "loves"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Can I help you?",
+      "es": "¿Te puedo ayudar?",
+      "say": "kan ai jelp iu",
+      "answer": "p1",
+      "keywords": [
+        "like",
+        "gift"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What does {famname} like?",
+      "es": "¿Qué le gusta a {famname}?",
+      "say": "uat das {famname} laik",
+      "answer": "p2",
+      "keywords": [
+        "loves"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you like it?",
+      "es": "¿Te gusta?",
+      "say": "du iu laik it",
+      "answer": "p5",
+      "keywords": [
+        "perfect"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "family-24",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "family-22",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "family-30",
+      "phrase": "p2"
+    }
+  ]
+}
