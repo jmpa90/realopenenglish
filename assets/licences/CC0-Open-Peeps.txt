@@ -1,0 +1,7 @@
+Open Peeps, a hand-drawn illustration library by Pablo Stanley (https://www.openpeeps.com).
+The drawings are released under CC0 1.0 Universal (public domain dedication):
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The busts in assets/people/ were composed from the library's parts with the npm package @opeepsfun/open-peeps 1.0.6
+(by Emre Çakır, https://opeeps.fun), which states the MIT licence in its package.json and README. The package
+ships no licence file; the colours of skin, hair, clothes and outline were set by us.
