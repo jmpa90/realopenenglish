@@ -1,0 +1,302 @@
+{
+  "format": 2,
+  "id": "soccer-43",
+  "topic": "soccer",
+  "lesson": 43,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Qué te pareció el partido?",
+  "goal_es": "Vas a poder preguntar qué le pareció el partido a alguien, dar tu opinión, contar cómo te sentiste y terminar con una conclusión.",
+  "slots": [
+    {
+      "id": "gamewas",
+      "type": "choice",
+      "ask_es": "¿Cómo fue el último partido que viste?",
+      "options": [
+        {
+          "en": "great",
+          "es": "muy bueno",
+          "say": "greit"
+        },
+        {
+          "en": "good",
+          "es": "bueno",
+          "say": "gud"
+        },
+        {
+          "en": "bad",
+          "es": "malo",
+          "say": "bad"
+        },
+        {
+          "en": "boring",
+          "es": "aburrido",
+          "say": "BO-ring"
+        },
+        {
+          "en": "hard",
+          "es": "difícil",
+          "say": "jard"
+        },
+        {
+          "en": "close",
+          "es": "reñido",
+          "say": "klous"
+        },
+        {
+          "en": "fun",
+          "es": "entretenido",
+          "say": "fan"
+        }
+      ]
+    },
+    {
+      "id": "mood",
+      "type": "choice",
+      "ask_es": "¿Cómo estabas tú?",
+      "options": [
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "nervous",
+          "es": "[nervioso/a]",
+          "say": "NER-vas"
+        },
+        {
+          "en": "excited",
+          "es": "[emocionado/a]",
+          "say": "ik-SAI-tid"
+        },
+        {
+          "en": "tired",
+          "es": "[cansado/a]",
+          "say": "TAI-erd"
+        },
+        {
+          "en": "sad",
+          "es": "triste",
+          "say": "sad"
+        },
+        {
+          "en": "calm",
+          "es": "[tranquilo/a]",
+          "say": "kam"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "What do you think of the game?",
+      "es": "¿Qué te parece el partido?",
+      "say": "uat du iu zink ov de gueim",
+      "reply": {
+        "en": "I think it's very good.",
+        "es": "Creo que está muy bueno.",
+        "say": "ai zink its VE-ri gud"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I think it was a {gamewas} game.",
+      "es": "Creo que fue un partido {gamewas}.",
+      "say": "ai zink it uas a {gamewas} gueim"
+    },
+    {
+      "id": "p3",
+      "en": "I felt {mood} after the game.",
+      "es": "Después del partido me sentí {mood}.",
+      "say": "ai felt {mood} AF-ter de gueim"
+    },
+    {
+      "id": "p4",
+      "en": "Maybe next year.",
+      "es": "Quizás el próximo año.",
+      "say": "MEI-bi nekst yir"
+    },
+    {
+      "id": "p5",
+      "en": "So it was a good day.",
+      "es": "Así que fue un buen día.",
+      "say": "sou it uas a gud dei"
+    }
+  ],
+  "words": [
+    {
+      "en": "felt",
+      "es": "me sentí",
+      "say": "felt",
+      "note_es": "Es el pasado de feel."
+    },
+    {
+      "en": "Maybe",
+      "es": "quizás",
+      "say": "MEI-bi"
+    },
+    {
+      "en": "So",
+      "es": "así que",
+      "say": "sou"
+    },
+    {
+      "en": "year",
+      "es": "año",
+      "say": "yir"
+    }
+  ],
+  "tip": {
+    "id": "so",
+    "title_es": "Así que: So",
+    "scene_es": "Terminas de contar cómo te fue con el partido.",
+    "phrases": [
+      "p5"
+    ],
+    "focus": [
+      "So"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "So",
+        "Maybe"
+      ]
+    },
+    "text_es": "Para cerrar con una conclusión, la frase empieza con «So»: así que.",
+    "why_es": "«So» une lo que pasó con lo que resultó: «I felt happy. So it was a good day». Sirve en cualquier historia, y se dice mucho al conversar."
+  },
+  "hunt": [
+    {
+      "en": "Maybe",
+      "es": "quizás",
+      "say": "MEI-bi"
+    },
+    {
+      "en": "felt",
+      "es": "me sentí",
+      "say": "felt"
+    },
+    {
+      "en": "next time",
+      "es": "la próxima vez",
+      "say": "nekst taim",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "felt",
+      "options": [
+        "felt",
+        "think",
+        "so"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you think of the game?",
+      "es": "¿Qué te pareció el partido?",
+      "say": "uat du iu zink ov de gueim",
+      "answer": "p2",
+      "keywords": [
+        "think"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How did you feel?",
+      "es": "¿Cómo te sentiste?",
+      "say": "jau did iu fiil",
+      "answer": "p3",
+      "keywords": [
+        "felt"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Was it a good day?",
+      "es": "¿Fue un buen día?",
+      "say": "uas it a gud dei",
+      "answer": "p5",
+      "keywords": [
+        "good",
+        "day"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-41",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "soccer-37",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "soccer-39",
+      "phrase": "p2"
+    }
+  ],
+  "listen": {
+    "title_es": "Dos amigos hablan después del partido",
+    "lines": [
+      {
+        "who": "a",
+        "en": "What do you think of the game?",
+        "es": "¿Qué te pareció el partido?",
+        "say": "uat du iu zink ov de gueim"
+      },
+      {
+        "who": "b",
+        "en": "I think it was very good.",
+        "es": "Creo que estuvo muy bueno.",
+        "say": "ai zink it uas VE-ri gud"
+      },
+      {
+        "who": "a",
+        "en": "Me too. I feel happy.",
+        "es": "Yo también. Me siento feliz.",
+        "say": "mi tu ai fiil JA-pi"
+      },
+      {
+        "who": "b",
+        "en": "Maybe we can win next week.",
+        "es": "Quizás ganemos la próxima semana.",
+        "say": "MEI-bi ui kan uin nekst uiik"
+      }
+    ],
+    "about_es": [
+      "De un partido",
+      "De una película",
+      "De la comida"
+    ]
+  }
+}
