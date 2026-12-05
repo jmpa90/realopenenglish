@@ -9,12 +9,14 @@ taps to come back), the daily log, milestones and the learner's own progress.
 
 ## Layout
 
+`docs/architecture.md` maps the modules and says which files each kind of agent owns.
+
 - `index.html`, `js/`: the page. `js/logic.js` is everything without the DOM (also run by Node in the tests),
   `js/app/` the screens (one file per screen or feature, `docs/architecture.md`), `js/player.js` the lesson player. `docs/page-v2-notes.md` lists the choices made where
   the plan and the spec were open, the divergences, and what is not verified.
 - `tests/`: `node tests/logic.test.js` (in CI); `python3 tests/local_server.py` serves the page, the content and
   the API locally with a simulated Google; `node tests/live_check.js <address>` walks the learner's path in Chromium at phone size, against that
-  server or the published site.
+  server or the published site (one file per section in `tests/live/sections/`).
 - `backend/app.py`: login (Google) and profile API, a single Lambda. Tests: `cd backend && python3 -m unittest test_app`.
 - `infra/site.yaml`, `infra/deploy.sh`: S3 + CloudFront + Lambda + DynamoDB, deployed with one command.
 - `docs/google-login.md`: how to turn on Google sign-in.
@@ -23,7 +25,8 @@ taps to come back), the daily log, milestones and the learner's own progress.
   stores an API key; the doc says how to turn it on and off and what it costs.
 - `content/`: version 2 lesson content as static files: lessons, the interest catalogue and table, the ChatGPT
   hand-off templates. `docs/content-plan.md` is the binding plan, `docs/content-spec.md` the design and
-  `docs/content-authoring.md` the brief for authors. `python3 tools/validate_content.py` checks it and runs in
+  `docs/content-authoring.md` the brief for authors. `python3 tools/validate_content.py` (rules in
+  `tools/content_check/`) checks it and runs in
   CI with its tests. The deploy job uploads `content/` and writes `content/index.json`, which tells the page
   which lessons exist; a lesson merged to `main` is live a few minutes later.
 

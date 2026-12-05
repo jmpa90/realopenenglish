@@ -258,3 +258,42 @@ not cover real answers, a word whose respelling you doubted, a phrase you could 
 word the shared lexicon lacks or has wrong, an adjective the validator took for a past tense. The reviewer
 would rather read a doubt than find it. Authors of `my-interest` also list every interest row that reads
 wrong inside one of their phrases.
+
+## 13. Working in parallel: a unit or a topic without touching shared files
+
+From week 4 on, several authors write at once, one per topic and unit. Each one touches only files that are
+theirs, so nothing has to be merged by hand. `docs/architecture.md` has the same rules for engine and
+validator work.
+
+**Never edited by hand:** `content/index.json` (which lessons exist). It is not in the repository: the deploy
+job writes it with `python3 tools/validate_content.py --write-index` and `tests/local_server.py` builds it on
+the fly. A new lesson file is live as soon as it is merged; nothing lists it.
+
+**Yours (one author per topic and unit):**
+
+- `content/lessons/<topic>-<session>.json` for your topic and your unit's sessions (unit N is sessions
+  13 + 4(N-3) to 16 + 4(N-3): unit 4 is 17 to 20). Your strand only: a hobby or job topic writes the topic
+  sessions (17, 19), a life topic the life sessions (18, 20); `daily-life`, the fallback, writes both.
+- Your own lexicon file, `content/lexicon/u<NN>-<topic>.json` (for example `u04-soccer.json`), in the format of
+  section 7. Before you add a word, look for it in `content/say-lexicon.json` and every file of
+  `content/lexicon/`: if it is there, use that form and do not repeat it. Two files may hold the same word only
+  with the same respelling (the validator fails otherwise, after the merge, not as a git conflict).
+
+**Written before the unit's lessons, by the unit's owner (an engine or validator agent, not a topic author):**
+
+- `tools/content_check/units/unitNN.py`: the unit's grammar rows from `docs/course-plan.md` (the words a phrase
+  may start with or use from its sessions, its tips) and what each session must contain. Until it is merged,
+  the validator refuses any lesson of the unit ("later units wait for their grammar rows"). Copy
+  `units/unit03.py`; nothing else in the validator changes.
+- In `js/logic.js`, the unit's line in `UNIT_GOALS` and `UNIT_MOMENTS` (the page's names of the units are
+  already there).
+
+**Shared, changed only by the coordinator:** `content/catalogue.json` (a new topic only: a new unit of an
+existing topic needs no change there), `content/interests.json`, `content/handoff.json`,
+`content/say-lexicon.json`, the docs of the plan and the spec, and the validator's tests.
+
+**Order for unit N:** (1) `units/unitNN.py` is merged; (2) `daily-life`'s sessions of the unit are merged, since
+the fallback must have every session of every unit that any topic has started and CI runs `--complete` on
+everything; (3) the topic authors, who may write in parallel with (2) but merge after it, each with
+`python3 tools/validate_content.py --complete <topic>` green. Until (2) is merged, that command also reports
+`topic daily-life: sessions [...] are missing`; that one line is expected and is not the author's to fix.

@@ -43,6 +43,8 @@ jobs:
       - name: Page logic tests
         run: |
           for f in js/*.js js/app/*.js intro/intro.js tests/live_check.js tests/live/*.js tests/live/sections/*.js; do node --check "$f"; done
+          # js/app/ shares one scope: read as one module, a top-level name declared in two files is an error.
+          cat js/app/*.js | node --input-type=module --check
           node tests/logic.test.js
 
   deploy:

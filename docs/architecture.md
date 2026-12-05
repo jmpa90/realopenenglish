@@ -1,0 +1,80 @@
+# Architecture: the map, and who owns which file
+
+One page so that several agents can work at once without editing the same file. No file is over about 500 lines
+except `js/logic.js` and `js/player.js` (under 800; see the end).
+
+## The page (no build step)
+
+`index.html` loads, in this order: `js/logic.js` (everything without the DOM, `window.YE`, also `require`d by
+Node in `tests/logic.test.js`), the 18 files of `js/app/` (the screens), and `js/player.js` (the lesson
+player). `intro/` is fetched by the landing only. CI uploads `js/` recursively with `no-cache`, as before.
+
+The files of `js/app/` are **classic scripts that share one scope**: a top-level `const`, `let` or `function`
+of one file is seen by the files after it (that is how the old single closure was cut without changing a line).
+Rules: a top-level name is declared once across all of `js/app/` (CI reads the folder as one module and fails on
+a second declaration, which in the browser would stop a file or silently replace a function); top-level code may only use names of earlier files (functions are called later, so they may
+use any); `boot.js` is last and publishes `window.YEApp` for `js/player.js`.
+
+| File | What | File | What |
+|---|---|---|---|
+| `state.js` | sample-week link, keys, helpers, learner, `C`, `ui`, `A`, `I`, `views` | `gate.js` | a topic's question before its first lesson |
+| `storage.js` | guest storage, profile API, `save` | `milestones.js` | moments |
+| `content.js` | content files, lessons for this learner, Tu repaso / Tu minuto | `home.js` | "Hoy" |
+| `speech.js` | voices, listening, copy | `progress.js` | "Mis frases", "Mi avance" |
+| `render.js` | `render`, `go`, focus, click dispatch, back button | `profile.js` | "Sobre mí" |
+| `landing.js` | landing and intro | `generated.js` | topics written for an interest |
+| `setup.js` | first run | `sample.js` | the owner's sample week |
+| `classes.js` | classes done, references, what the tutor said | `boot.js` | entering, boot, `window.YEApp` |
+| `animal.js` | the animal and its keepsakes | `handoff.js` | the spoken class with ChatGPT |
+
+A new screen is a new file of `js/app/` plus one `<script>` line in `index.html` before `boot.js` (and its name in
+`window.YEApp` if the player needs it). A new top-level folder (not under `js/`, `content/`, `assets/`) also needs
+the upload step of `.github/workflows/ci.yml` and the allow-list of `tests/local_server.py`.
+
+## Content
+
+`content/lessons/<topic>-<session>.json`, one file per lesson; `content/lexicon/<name>.json`, one per author;
+`catalogue.json`, `interests.json`, `handoff.json`, `say-lexicon.json` are shared. `content/index.json` is
+generated (deploy job and local server), never committed. `content/generated/` belongs to the lesson generator.
+How to add a unit or a topic without touching shared files: `docs/content-authoring.md`, section 13.
+
+## The validator
+
+`tools/validate_content.py` is the command line and the public module (`import validate_content` keeps every
+name; `ROOT`/`CONTENT` repoint it). The rules are the package `tools/content_check/`: `limits` (limits, base
+grammar tables), `registry` (the lists below), `say`, `spanish`, `english`, `catalogue`, `handoff` (reference
+algorithms), `context`, `checkpoint`, `generated`, `topic`, `output`, `cli`, and two folders that grow by files:
+
+- `units/unitNN.py`: one per unit of the course, `registry.unit(...)` for its grammar rows and `@needs` for what
+  its sessions must contain. Adding unit N is adding `unitNN.py`; `WRITTEN_UNTIL` follows.
+- `lesson/<family>.py`: one per rule family of a lesson file (`gender`, `slots`, `phrases`, `sessions`, `words`,
+  `tip_sound`, `hunt`, `exercises`, `dialogue`, `review`, `generated_topic`), each a `@lesson_rule(order)`
+  function on the shared `LessonState` (`lesson/state.py`), run in order by `check_lesson`.
+
+Its tests: `tools/test_validate_content.py`. The lesson generator (`backend/generator/checks.py`) runs it on a
+scratch copy, and `tools/build_worker.py` packs the package into the worker.
+
+## Tests
+
+`node tests/logic.test.js` (logic against the Python reference); `python3 -m unittest
+tools/test_validate_content.py`; `backend/test_app.py`, `backend/generator/test_*.py`; the browser walk
+`node tests/live_check.js <address>`: a runner over `tests/live/helpers.js` and one file per section in
+`tests/live/sections/NN-name.js` (`{k, title, run}`); a new section is a new file.
+
+## Who owns what
+
+| Agent | Owns (edits freely) | Never edits |
+|---|---|---|
+| Content (one per topic and unit) | its `content/lessons/<topic>-<session>.json`; its `content/lexicon/u<NN>-<topic>.json` | everything else; asks the coordinator for catalogue or lexicon changes |
+| Engine (page) | `js/app/<its screen>.js`, `js/player.js`, `js/logic.js`, `tests/logic.test.js`, its `tests/live/sections/NN-*.js`; `UNIT_GOALS`/`UNIT_MOMENTS` lines of a unit | `content/`, `tools/` |
+| Validator | `tools/content_check/` (one `units/unitNN.py` per unit before its lessons; a new rule family as a new `lesson/` file), `tools/test_validate_content.py` | `content/`, `js/` |
+| Coordinator only | `index.html` script list, `content/catalogue.json`, `interests.json`, `handoff.json`, `say-lexicon.json`, `.github/workflows/ci.yml`, `tests/live/helpers.js`, `js/app/state.js`, `docs/` plans and spec | |
+
+Two agents that must change the same shared file (a `<script>` line, `state.js`, `helpers.js`) say so in their
+report and the coordinator merges the one-line changes.
+
+## Not split
+
+`js/logic.js` is one UMD module that Node `require`s in the tests; cutting it means a loader for both the page
+and Node. `js/player.js` is one closure whose names (`L`, `C`, `ui`, `start`...) would collide with `js/app/` in
+a shared scope. Both stay whole until a change needs it.
