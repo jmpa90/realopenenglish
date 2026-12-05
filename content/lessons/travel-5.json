@@ -19,7 +19,7 @@
       {"en": "grandkid", "es": "nieto/a", "say": "GRAND-kid"},
       {"en": "mom", "es": "mamá", "say": "mam"}
     ]},
-    {"id": "tmtrait", "type": "choice", "ask_es": "¿Cómo es esa persona en un viaje?", "options": [
+    {"id": "tmtrait", "type": "choice", "ask_es": "¿Cómo es esa persona?", "options": [
       {"en": "funny", "es": "divertido/a", "say": "FA-ni"},
       {"en": "calm", "es": "tranquilo/a", "say": "kam"},
       {"en": "quiet", "es": "callado/a", "say": "KUAI-et"},
@@ -33,7 +33,7 @@
       {"en": "the north", "es": "el norte", "say": "de norz"},
       {"en": "the countryside", "es": "el campo", "say": "de KAN-tri-said"},
       {"en": "the city", "es": "la ciudad", "say": "de SI-ti"},
-      {"en": "the mountains", "es": "la cordillera", "say": "de MAUN-tens"}
+      {"en": "the mountains", "es": "la montaña", "say": "de MAUN-tens"}
     ]}
   ],
   "phrases": [

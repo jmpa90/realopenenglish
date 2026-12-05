@@ -125,6 +125,16 @@
       "ask_es": "¿Dónde te quedaste?",
       "options": [
         {
+          "en": "with family",
+          "es": "donde unos familiares",
+          "say": "uiz FA-mi-li"
+        },
+        {
+          "en": "with a friend",
+          "es": "donde un amigo o una amiga",
+          "say": "uiz a frend"
+        },
+        {
           "en": "in a hotel",
           "es": "en un hotel",
           "say": "in a jou-TEL"
@@ -140,19 +150,14 @@
           "say": "in a JAS-tel"
         },
         {
-          "en": "with family",
-          "es": "donde unos familiares",
-          "say": "uiz FA-mi-li"
-        },
-        {
-          "en": "with a friend",
-          "es": "donde un amigo o una amiga",
-          "say": "uiz a frend"
-        },
-        {
           "en": "at a campsite",
           "es": "en un camping",
           "say": "at a KAMP-sait"
+        },
+        {
+          "en": "for the day",
+          "es": "por el día",
+          "say": "for de dei"
         }
       ]
     }
@@ -235,8 +240,8 @@
         "go"
       ]
     },
-    "text_es": "Algunas acciones cambian entera en pasado: «go» es «went». Se aprenden como palabras nuevas.",
-    "why_es": "Muchas acciones en pasado solo agregan -ed: travel, traveled; stay, stayed. Otras cambian entera: go es went, eat es ate. No hay regla: se aprenden de a una, como palabras nuevas, y las más comunes llegan rápido."
+    "text_es": "Algunas acciones cambian enteras en pasado: «go» es «went». Se aprenden como palabras nuevas.",
+    "why_es": "Muchas acciones en pasado solo agregan -ed: travel, traveled; stay, stayed. Otras cambian enteras: go es went, eat es ate. No hay regla: se aprenden de a una, como palabras nuevas, y las más comunes llegan rápido."
   },
   "hunt": [
     {
@@ -267,8 +272,8 @@
       "gap": "traveled",
       "options": [
         "traveled",
-        "went",
-        "ate"
+        "ate",
+        "again"
       ]
     },
     {

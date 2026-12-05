@@ -9,11 +9,12 @@
   "goal_es": "Vas a poder decir en inglés que te gusta viajar, cuál es tu lugar favorito, con quién y cómo viajas, y qué paisaje te encanta.",
   "slots": [
     {"id": "place", "name_of": "place", "type": "name", "optional": true, "ask_es": "¿Cuál es tu lugar favorito para viajar?", "placeholder_es": "Escribe el lugar"},
-    {"id": "who", "type": "choice", "ask_es": "¿Con quién viajas?", "options": [
+    {"id": "who", "type": "choice", "ask_es": "¿Con quién viajas o sales de paseo?", "options": [
       {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"},
       {"en": "with my partner", "es": "con mi pareja", "say": "uiz mai PART-ner"},
       {"en": "with my friends", "es": "con mis amigos", "say": "uiz mai frends"},
       {"en": "with my kids", "es": "con mis hijos", "say": "uiz mai kids"},
+      {"en": "with my grandkids", "es": "con mis nietos", "say": "uiz mai GRAND-kids"},
       {"en": "alone", "es": "[solo/a]", "say": "a-LOUN"}
     ]},
     {"id": "how", "type": "choice", "ask_es": "¿Cómo viajas casi siempre?", "options": [

@@ -14,6 +14,11 @@
       "ask_es": "¿Hace cuánto fue tu último viaje o paseo?",
       "options": [
         {
+          "en": "a week",
+          "es": "una semana",
+          "say": "a uiik"
+        },
+        {
           "en": "two weeks",
           "es": "dos semanas",
           "say": "tu uiiks"
@@ -54,6 +59,11 @@
           "en": "the bus",
           "es": "tomé el bus",
           "say": "de bas"
+        },
+        {
+          "en": "the car",
+          "es": "me fui en auto",
+          "say": "de kar"
         },
         {
           "en": "a plane",
@@ -121,6 +131,11 @@
           "en": "old friends",
           "es": "a amigos de siempre",
           "say": "ould frends"
+        },
+        {
+          "en": "new places",
+          "es": "lugares nuevos",
+          "say": "nu PLEI-sis"
         }
       ]
     },

@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "En el aeropuerto o el terminal",
-  "goal_es": "Vas a poder preguntar dónde está tu puerta, decir a dónde vas, pedir un asiento y pedir que te hablen más lento.",
+  "goal_es": "Vas a poder preguntar dónde está la puerta de embarque, decir a dónde vas, pedir un asiento de ventana y pedir que te hablen más lento.",
   "slots": [
     {"id": "gate", "type": "choice", "ask_es": "Practiquemos con una puerta de embarque. ¿Qué número eliges?", "options": [
       {"en": "three", "es": "tres", "say": "zrii"},
@@ -19,7 +19,7 @@
     ]},
     {"id": "dest", "name_of": "place", "type": "choice", "other": true, "ask_es": "¿A qué ciudad te gustaría ir en bus?", "options": [
       {"en": "La Serena", "es": "La Serena", "say": "la se-RE-na"},
-      {"en": "Valdivia", "es": "Valdivia", "say": "bal-DI-bia"},
+      {"en": "Valdivia", "es": "Valdivia", "say": "val-DI-via"},
       {"en": "Puerto Montt", "es": "Puerto Montt", "say": "PUER-to mont"},
       {"en": "Santiago", "es": "Santiago", "say": "san-TIA-go"},
       {"en": "Arica", "es": "Arica", "say": "a-RI-ka"},
