@@ -1,0 +1,328 @@
+{
+  "format": 2,
+  "id": "gardening-41",
+  "topic": "gardening",
+  "lesson": 41,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cómo me siento con mis plantas",
+  "goal_es": "Vas a poder decir cómo te sientes con tus plantas, qué crees que necesitan, por qué riegas harto, y si algo te duele después de jardinear.",
+  "slots": [
+    {
+      "id": "gfeels",
+      "type": "choice",
+      "ask_es": "¿Cómo te sientes con tus plantas?",
+      "options": [
+        {
+          "en": "calm",
+          "es": "[tranquilo/a]",
+          "say": "kam"
+        },
+        {
+          "en": "happy",
+          "es": "feliz",
+          "say": "JA-pi"
+        },
+        {
+          "en": "relaxed",
+          "es": "[relajado/a]",
+          "say": "ri-LAKST"
+        },
+        {
+          "en": "good",
+          "es": "bien",
+          "say": "gud"
+        },
+        {
+          "en": "at peace",
+          "es": "en paz",
+          "say": "at piis"
+        },
+        {
+          "en": "free",
+          "es": "libre",
+          "say": "fri"
+        }
+      ]
+    },
+    {
+      "id": "pneed",
+      "type": "choice",
+      "ask_es": "¿Qué crees que necesitan tus plantas ahora?",
+      "options": [
+        {
+          "en": "more sun",
+          "es": "más sol",
+          "say": "mor san"
+        },
+        {
+          "en": "more water",
+          "es": "más agua",
+          "say": "mor UO-ter"
+        },
+        {
+          "en": "less water",
+          "es": "menos agua",
+          "say": "les UO-ter"
+        },
+        {
+          "en": "more space",
+          "es": "más espacio",
+          "say": "mor speis"
+        },
+        {
+          "en": "new soil",
+          "es": "tierra nueva",
+          "say": "nu soil"
+        },
+        {
+          "en": "new pots",
+          "es": "maceteros nuevos",
+          "say": "nu pats"
+        },
+        {
+          "en": "more time",
+          "es": "más tiempo",
+          "say": "mor taim"
+        },
+        {
+          "en": "more love",
+          "es": "más cariño",
+          "say": "mor lav"
+        }
+      ]
+    },
+    {
+      "id": "sowhy",
+      "type": "choice",
+      "ask_es": "¿Cuándo riegas harto?",
+      "options": [
+        {
+          "en": "summer",
+          "es": "Es verano",
+          "say": "SA-mer"
+        },
+        {
+          "en": "hot",
+          "es": "Hace calor",
+          "say": "jat"
+        },
+        {
+          "en": "dry",
+          "es": "Está seco",
+          "say": "drai"
+        },
+        {
+          "en": "sunny",
+          "es": "Hay sol",
+          "say": "SA-ni"
+        },
+        {
+          "en": "windy",
+          "es": "Hay viento",
+          "say": "UIN-di"
+        }
+      ]
+    },
+    {
+      "id": "hurtpart",
+      "type": "choice",
+      "ask_es": "Después de jardinear, ¿te duele algo?",
+      "options": [
+        {
+          "en": "nothing hurts",
+          "es": "no me duele nada",
+          "say": "NA-zing jerts"
+        },
+        {
+          "en": "my back hurts",
+          "es": "me duele la espalda",
+          "say": "mai bak jerts"
+        },
+        {
+          "en": "my knees hurt",
+          "es": "me duelen las rodillas",
+          "say": "mai niis jert"
+        },
+        {
+          "en": "my hands hurt",
+          "es": "me duelen las manos",
+          "say": "mai jands jert"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I feel {gfeels} with my plants.",
+      "es": "Me siento {gfeels} con mis plantas.",
+      "say": "ai fiil {gfeels} uiz mai plants"
+    },
+    {
+      "id": "p2",
+      "en": "I think my plants need {pneed}.",
+      "es": "Creo que mis plantas necesitan {pneed}.",
+      "say": "ai zink mai plants niid {pneed}"
+    },
+    {
+      "id": "p3",
+      "en": "It's {sowhy}, so I water a lot.",
+      "es": "{sowhy}, así que riego harto.",
+      "say": "its {sowhy} sou ai UO-ter a lat"
+    },
+    {
+      "id": "p4",
+      "en": "How do you feel today?",
+      "es": "¿Cómo te sientes hoy?",
+      "say": "jau du iu fiil tu-DEI",
+      "reply": {
+        "en": "I feel great.",
+        "es": "Me siento muy bien.",
+        "say": "ai fiil greit"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "After gardening, {hurtpart}.",
+      "es": "Después de jardinear, {hurtpart}.",
+      "say": "AF-ter GAR-de-ning {hurtpart}"
+    }
+  ],
+  "words": [
+    {
+      "en": "I feel",
+      "es": "me siento",
+      "say": "ai fiil"
+    },
+    {
+      "en": "I think",
+      "es": "creo que, pienso que",
+      "say": "ai zink"
+    },
+    {
+      "en": "need",
+      "es": "necesitar",
+      "say": "niid"
+    },
+    {
+      "en": "so",
+      "es": "así que",
+      "say": "sou"
+    }
+  ],
+  "tip": {
+    "id": "so",
+    "title_es": "So es «así que»",
+    "scene_es": "Cuentas por qué estás regando tanto.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "so"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "so",
+        "because"
+      ]
+    },
+    "text_es": "«So» es «así que»: «It's hot, so I water a lot». «Because» es «porque».",
+    "why_es": "Con so cuentas lo que pasa por eso: «It's hot, so I water a lot». Con because das la razón al revés: «I water a lot because it's hot». Las dos dicen lo mismo."
+  },
+  "hunt": [
+    {
+      "en": "I feel",
+      "es": "me siento",
+      "say": "ai fiil"
+    },
+    {
+      "en": "need",
+      "es": "necesitar",
+      "say": "niid"
+    },
+    {
+      "en": "stress relief",
+      "es": "alivio del estrés",
+      "say": "stres ri-LIIF",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "need",
+      "options": [
+        "need",
+        "feel",
+        "so"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How do you feel with your plants?",
+      "es": "¿Cómo te sientes con tus plantas?",
+      "say": "jau du iu fiil uiz ior plants",
+      "answer": "p1",
+      "keywords": [
+        "feel"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do your plants need?",
+      "es": "¿Qué necesitan tus plantas?",
+      "say": "uat du ior plants niid",
+      "answer": "p2",
+      "keywords": [
+        "think",
+        "need"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Why do you water a lot?",
+      "es": "¿Por qué riegas harto?",
+      "say": "uai du iu UO-ter a lat",
+      "answer": "p3",
+      "keywords": [
+        "so",
+        "water"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "gardening-37",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-29",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "gardening-4",
+      "phrase": "p1"
+    }
+  ]
+}

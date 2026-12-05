@@ -1,0 +1,267 @@
+{
+  "format": 2,
+  "id": "gardening-15",
+  "topic": "gardening",
+  "lesson": 15,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿De dónde sacas tus plantas?",
+  "goal_es": "Vas a poder preguntar de dónde saca sus plantas otra persona, decir de dónde las sacas tú y cuándo las riegas, y pedir que te hablen más lento.",
+  "slots": [
+    {
+      "id": "getwhere",
+      "type": "choice",
+      "ask_es": "¿De dónde sacas tus plantas, casi siempre?",
+      "options": [
+        {
+          "en": "at the nursery",
+          "es": "del vivero",
+          "say": "at de NER-se-ri"
+        },
+        {
+          "en": "at the market",
+          "es": "de la feria",
+          "say": "at de MAR-ket"
+        },
+        {
+          "en": "at the supermarket",
+          "es": "del supermercado",
+          "say": "at de SU-per-mar-ket"
+        },
+        {
+          "en": "from friends",
+          "es": "de amigos y amigas",
+          "say": "from frends"
+        },
+        {
+          "en": "from my family",
+          "es": "de mi familia",
+          "say": "from mai FA-mi-li"
+        },
+        {
+          "en": "from my neighbors",
+          "es": "de mis vecinos",
+          "say": "from mai NEI-bers"
+        },
+        {
+          "en": "online",
+          "es": "de internet",
+          "say": "ON-lain"
+        }
+      ]
+    },
+    {
+      "id": "waterwhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo riegas tus plantas?",
+      "options": [
+        {
+          "en": "every day",
+          "es": "todos los días",
+          "say": "EV-ri dei"
+        },
+        {
+          "en": "in the morning",
+          "es": "en la mañana",
+          "say": "in de MOR-ning"
+        },
+        {
+          "en": "at night",
+          "es": "en la noche",
+          "say": "at nait"
+        },
+        {
+          "en": "on weekends",
+          "es": "los fines de semana",
+          "say": "on UIIK-ends"
+        },
+        {
+          "en": "on Sundays",
+          "es": "los domingos",
+          "say": "on SAN-deis"
+        },
+        {
+          "en": "twice a week",
+          "es": "dos veces por semana",
+          "say": "tuais a uiik"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Where do you get your plants?",
+      "es": "¿De dónde sacas tus plantas?",
+      "say": "uer du iu guet ior plants",
+      "reply": {
+        "en": "At the market. I love it.",
+        "es": "De la feria. Me encanta.",
+        "say": "at de MAR-ket ai lav it"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I get them {getwhere}.",
+      "es": "Las saco {getwhere}.",
+      "say": "ai guet dem {getwhere}"
+    },
+    {
+      "id": "p3",
+      "en": "I water them {waterwhen}.",
+      "es": "Las riego {waterwhen}.",
+      "say": "ai UO-ter dem {waterwhen}"
+    },
+    {
+      "id": "p4",
+      "en": "Sorry? Slowly, please.",
+      "es": "¿Perdón? Más lento, por favor.",
+      "say": "SA-ri SLOU-li pliis"
+    },
+    {
+      "id": "p5",
+      "en": "Do you talk to them too?",
+      "es": "¿Tú también les hablas?",
+      "say": "du iu tok tu dem tu",
+      "reply": {
+        "en": "Yes, I do. Every day.",
+        "es": "Sí. Todos los días.",
+        "say": "ies ai du EV-ri dei"
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "get",
+      "es": "conseguir, sacar (de un lugar)",
+      "say": "guet"
+    },
+    {
+      "en": "them",
+      "es": "los, las, les",
+      "say": "dem"
+    },
+    {
+      "en": "Sorry",
+      "es": "¿perdón?",
+      "say": "SA-ri",
+      "note_es": "Con tono de pregunta, pide que te lo repitan."
+    },
+    {
+      "en": "Slowly, please",
+      "es": "más lento, por favor",
+      "say": "SLOU-li pliis"
+    }
+  ],
+  "tip": {
+    "id": "them",
+    "title_es": "Them va después de la acción",
+    "scene_es": "Cuentas cuándo riegas tus plantas.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "them"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "En español «las» va antes de la acción. En inglés «them» va después.",
+    "why_es": "En español decimos «las riego»: primero las, después la acción. En inglés es al revés: «I water them». Them sirve para los y para las, para personas y para cosas."
+  },
+  "hunt": [
+    {
+      "en": "them",
+      "es": "los, las",
+      "say": "dem"
+    },
+    {
+      "en": "slowly",
+      "es": "lento, despacio",
+      "say": "SLOU-li"
+    },
+    {
+      "en": "water them well",
+      "es": "riégalas bien",
+      "say": "UO-ter dem uel",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "them",
+      "options": [
+        "them",
+        "too",
+        "please"
+      ]
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Where do you get your plants?",
+      "es": "¿De dónde sacas tus plantas?",
+      "say": "uer du iu guet ior plants",
+      "answer": "p2",
+      "keywords": [
+        "get",
+        "them"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "When do you water them?",
+      "es": "¿Cuándo las riegas?",
+      "say": "uen du iu UO-ter dem",
+      "answer": "p3",
+      "keywords": [
+        "water",
+        "them"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you understand me?",
+      "es": "¿Me entiendes?",
+      "say": "du iu an-der-STAND mi",
+      "answer": "p4",
+      "keywords": [
+        "sorry",
+        "slowly"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "gardening-13",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "gardening-13",
+      "phrase": "p2"
+    },
+    {
+      "lesson": "gardening-9",
+      "phrase": "p3"
+    }
+  ]
+}
