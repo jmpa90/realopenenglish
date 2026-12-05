@@ -1,0 +1,317 @@
+{
+  "format": 2,
+  "id": "cooking-27",
+  "topic": "cooking",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi semana de comidas",
+  "goal_es": "Vas a poder contar qué haces después de almorzar, qué tomas en la mañana, qué comes dos veces a la semana y dónde almuerzas.",
+  "slots": [
+    {
+      "id": "aft",
+      "type": "choice",
+      "ask_es": "¿Qué haces después de almorzar?",
+      "options": [
+        {
+          "en": "rest",
+          "es": "descanso",
+          "say": "rest"
+        },
+        {
+          "en": "wash the dishes",
+          "es": "lavo la loza",
+          "say": "uash de DI-shis"
+        },
+        {
+          "en": "have coffee",
+          "es": "tomo café",
+          "say": "jav KO-fi"
+        },
+        {
+          "en": "take a nap",
+          "es": "duermo siesta",
+          "say": "teik a nap"
+        },
+        {
+          "en": "go to work",
+          "es": "me voy a trabajar",
+          "say": "gou tu uerk"
+        }
+      ]
+    },
+    {
+      "id": "mdrinkam",
+      "type": "choice",
+      "ask_es": "¿Qué tomas en la mañana?",
+      "options": [
+        {
+          "en": "coffee",
+          "es": "café",
+          "say": "KO-fi"
+        },
+        {
+          "en": "tea",
+          "es": "té",
+          "say": "tii"
+        },
+        {
+          "en": "mate",
+          "es": "mate",
+          "say": "MA-tei"
+        },
+        {
+          "en": "milk",
+          "es": "leche",
+          "say": "milk"
+        },
+        {
+          "en": "juice",
+          "es": "jugo",
+          "say": "yus"
+        },
+        {
+          "en": "water",
+          "es": "agua",
+          "say": "UO-ter"
+        }
+      ]
+    },
+    {
+      "id": "twice",
+      "type": "choice",
+      "ask_es": "¿Qué comes dos veces a la semana?",
+      "options": [
+        {
+          "en": "fish",
+          "es": "pescado",
+          "say": "fish"
+        },
+        {
+          "en": "beans",
+          "es": "porotos",
+          "say": "biins"
+        },
+        {
+          "en": "salad",
+          "es": "ensalada",
+          "say": "SA-lad"
+        },
+        {
+          "en": "chicken",
+          "es": "pollo",
+          "say": "CHI-ken"
+        },
+        {
+          "en": "eggs",
+          "es": "huevos",
+          "say": "egs"
+        },
+        {
+          "en": "pasta",
+          "es": "fideos",
+          "say": "PAS-ta"
+        }
+      ]
+    },
+    {
+      "id": "lwhere",
+      "type": "choice",
+      "ask_es": "¿Dónde almuerzas normalmente?",
+      "options": [
+        {
+          "en": "at home",
+          "es": "en la casa",
+          "say": "at joum"
+        },
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        },
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "with friends",
+          "es": "con amigos",
+          "say": "uiz frends"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "After lunch, I always {aft}.",
+      "es": "Después de almorzar siempre {aft}.",
+      "say": "AF-ter lanch ai OL-ueis {aft}"
+    },
+    {
+      "id": "p2",
+      "en": "I have {mdrinkam} in the morning.",
+      "es": "En la mañana tomo {mdrinkam}.",
+      "say": "ai jav {mdrinkam} in de MOR-ning"
+    },
+    {
+      "id": "p3",
+      "en": "Twice a week, I eat {twice}.",
+      "es": "Dos veces a la semana como {twice}.",
+      "say": "tuais a uiik ai iit {twice}"
+    },
+    {
+      "id": "p4",
+      "en": "How often do you cook?",
+      "es": "¿Cada cuánto cocinas?",
+      "say": "jau O-fen du iu kuk",
+      "reply": {
+        "en": "Every day.",
+        "es": "Todos los días.",
+        "say": "EV-ri dei"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I usually have lunch {lwhere}.",
+      "es": "Normalmente almuerzo {lwhere}.",
+      "say": "ai IU-yu-a-li jav lanch {lwhere}"
+    }
+  ],
+  "words": [
+    {
+      "en": "always",
+      "es": "siempre",
+      "say": "OL-ueis"
+    },
+    {
+      "en": "morning",
+      "es": "mañana (parte del día)",
+      "say": "MOR-ning"
+    },
+    {
+      "en": "Twice",
+      "es": "dos veces",
+      "say": "tuais"
+    },
+    {
+      "en": "often",
+      "es": "seguido",
+      "say": "O-fen",
+      "note_es": "How often es «cada cuánto»."
+    }
+  ],
+  "tip": {
+    "id": "once-a-week",
+    "title_es": "Once y twice: una vez, dos veces",
+    "scene_es": "Cuentas qué comes dos veces a la semana.",
+    "phrases": [
+      "p3"
+    ],
+    "focus": [
+      "Twice"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Twice",
+        "Once"
+      ]
+    },
+    "text_es": "Una vez es «once» y dos veces es «twice». Después va «a week».",
+    "why_es": "En español decimos «una vez a la semana» y «dos veces a la semana». En inglés hay palabras propias: once y twice. Desde tres se dice como en español: three times a week."
+  },
+  "hunt": [
+    {
+      "en": "morning",
+      "es": "mañana",
+      "say": "MOR-ning"
+    },
+    {
+      "en": "twice",
+      "es": "dos veces",
+      "say": "tuais"
+    },
+    {
+      "en": "every morning",
+      "es": "todas las mañanas",
+      "say": "EV-ri MOR-ning",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "Twice",
+      "options": [
+        "Twice",
+        "always",
+        "often"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you do after lunch?",
+      "es": "¿Qué haces después de almorzar?",
+      "say": "uat du iu du AF-ter lanch",
+      "answer": "p1",
+      "keywords": [
+        "always"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you have in the morning?",
+      "es": "¿Qué tomas en la mañana?",
+      "say": "uat du iu jav in de MOR-ning",
+      "answer": "p2",
+      "keywords": [
+        "morning"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Where do you have lunch?",
+      "es": "¿Dónde almuerzas?",
+      "say": "uer du iu jav lanch",
+      "answer": "p5",
+      "keywords": [
+        "lunch"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-25",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-25",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "cooking-23",
+      "phrase": "p1"
+    }
+  ]
+}

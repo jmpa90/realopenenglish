@@ -1,0 +1,314 @@
+{
+  "format": 2,
+  "id": "cooking-25",
+  "topic": "cooking",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi día y la cocina",
+  "goal_es": "Vas a poder decir cuándo cocinas normalmente, qué haces primero, a qué hora tomas desayuno y qué preparas una vez a la semana.",
+  "slots": [
+    {
+      "id": "cpart",
+      "type": "choice",
+      "ask_es": "¿Cuándo cocinas normalmente?",
+      "options": [
+        {
+          "en": "in the morning",
+          "es": "en la mañana",
+          "say": "in de MOR-ning"
+        },
+        {
+          "en": "in the afternoon",
+          "es": "en la tarde",
+          "say": "in de af-ter-NUN"
+        },
+        {
+          "en": "in the evening",
+          "es": "al final de la tarde",
+          "say": "in de IIV-ning"
+        },
+        {
+          "en": "at night",
+          "es": "en la noche",
+          "say": "at nait"
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "type": "choice",
+      "ask_es": "¿Qué haces antes de cocinar?",
+      "options": [
+        {
+          "en": "go shopping",
+          "es": "voy a comprar",
+          "say": "gou SHA-ping"
+        },
+        {
+          "en": "wash my hands",
+          "es": "me lavo las manos",
+          "say": "uash mai jands"
+        },
+        {
+          "en": "read the recipe",
+          "es": "leo la receta",
+          "say": "riid de RE-si-pi"
+        },
+        {
+          "en": "put on music",
+          "es": "pongo música",
+          "say": "put on MIU-sik"
+        }
+      ]
+    },
+    {
+      "id": "bfast",
+      "type": "choice",
+      "ask_es": "¿A qué hora tomas desayuno?",
+      "options": [
+        {
+          "en": "six",
+          "es": "las seis",
+          "say": "siks"
+        },
+        {
+          "en": "six thirty",
+          "es": "las seis y media",
+          "say": "siks ZER-ti"
+        },
+        {
+          "en": "seven",
+          "es": "las siete",
+          "say": "SE-ven"
+        },
+        {
+          "en": "seven thirty",
+          "es": "las siete y media",
+          "say": "SE-ven ZER-ti"
+        },
+        {
+          "en": "eight",
+          "es": "las ocho",
+          "say": "eit"
+        },
+        {
+          "en": "nine",
+          "es": "las nueve",
+          "say": "nain"
+        },
+        {
+          "en": "ten",
+          "es": "las diez",
+          "say": "ten"
+        }
+      ]
+    },
+    {
+      "id": "weekly",
+      "type": "choice",
+      "ask_es": "¿Qué preparas una vez a la semana?",
+      "options": [
+        {
+          "en": "bread",
+          "es": "pan",
+          "say": "bred"
+        },
+        {
+          "en": "a cake",
+          "es": "una torta",
+          "say": "a keik"
+        },
+        {
+          "en": "cazuela",
+          "es": "cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "soup",
+          "es": "sopa",
+          "say": "sup"
+        },
+        {
+          "en": "beans",
+          "es": "porotos",
+          "say": "biins"
+        },
+        {
+          "en": "something special",
+          "es": "algo especial",
+          "say": "SAM-zing SPE-shal"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I usually cook {cpart}.",
+      "es": "Normalmente cocino {cpart}.",
+      "say": "ai IU-yu-a-li kuk {cpart}"
+    },
+    {
+      "id": "p2",
+      "en": "First, I {first}. Then I cook.",
+      "es": "Primero {first}. Después cocino.",
+      "say": "ferst ai {first} den ai kuk"
+    },
+    {
+      "id": "p3",
+      "en": "I have breakfast at {bfast}.",
+      "es": "Tomo desayuno a {bfast}.",
+      "say": "ai jav BREK-fast at {bfast}"
+    },
+    {
+      "id": "p4",
+      "en": "What do you usually have for breakfast?",
+      "es": "¿Qué tomas normalmente al desayuno?",
+      "say": "uat du iu IU-yu-a-li jav for BREK-fast",
+      "reply": {
+        "en": "Bread and coffee.",
+        "es": "Pan con café.",
+        "say": "bred and KO-fi"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Once a week, I make {weekly}.",
+      "es": "Una vez a la semana preparo {weekly}.",
+      "say": "uans a uiik ai meik {weekly}"
+    }
+  ],
+  "words": [
+    {
+      "en": "usually",
+      "es": "normalmente",
+      "say": "IU-yu-a-li"
+    },
+    {
+      "en": "First",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "Then",
+      "es": "después, luego",
+      "say": "den"
+    },
+    {
+      "en": "breakfast",
+      "es": "desayuno",
+      "say": "BREK-fast"
+    },
+    {
+      "en": "Once",
+      "es": "una vez",
+      "say": "uans"
+    }
+  ],
+  "tip": {
+    "id": "usually",
+    "title_es": "Usually va antes de la acción",
+    "scene_es": "Cuentas cuándo cocinas en un día normal.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "usually"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Usually» va entre «I» y la acción: «I usually cook». Igual que «never» y «sometimes».",
+    "why_es": "En español «normalmente» puede ir en muchos lugares. En inglés usually, always, sometimes y never van justo antes de la acción: «I usually cook», «I never cook fish»."
+  },
+  "hunt": [
+    {
+      "en": "breakfast",
+      "es": "desayuno",
+      "say": "BREK-fast"
+    },
+    {
+      "en": "usually",
+      "es": "normalmente",
+      "say": "IU-yu-a-li"
+    },
+    {
+      "en": "wash your hands",
+      "es": "lávate las manos",
+      "say": "uash ior jands",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "breakfast",
+      "options": [
+        "breakfast",
+        "week",
+        "usually"
+      ]
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "When do you usually cook?",
+      "es": "¿Cuándo cocinas normalmente?",
+      "say": "uen du iu IU-yu-a-li kuk",
+      "answer": "p1",
+      "keywords": [
+        "usually"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do first?",
+      "es": "¿Qué haces primero?",
+      "say": "uat du iu du ferst",
+      "answer": "p2",
+      "keywords": [
+        "first",
+        "then"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What time do you have breakfast?",
+      "es": "¿A qué hora tomas desayuno?",
+      "say": "uat taim du iu jav BREK-fast",
+      "answer": "p3",
+      "keywords": [
+        "breakfast"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-21",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-19",
+      "phrase": "p2"
+    }
+  ]
+}
