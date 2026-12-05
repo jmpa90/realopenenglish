@@ -1,0 +1,348 @@
+{
+  "format": 2,
+  "id": "movies-series-25",
+  "topic": "movies-series",
+  "lesson": 25,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi noche de series",
+  "goal_es": "Vas a poder contar qué haces normalmente en la noche: qué haces primero, con quién ves tele después y a qué hora te acuestas.",
+  "slots": [
+    {
+      "id": "night",
+      "type": "choice",
+      "ask_es": "¿Qué haces normalmente en la noche?",
+      "options": [
+        {
+          "en": "watch a show",
+          "es": "veo una serie",
+          "say": "uach a shou"
+        },
+        {
+          "en": "watch a movie",
+          "es": "veo una película",
+          "say": "uach a MU-vi"
+        },
+        {
+          "en": "watch the news",
+          "es": "veo las noticias",
+          "say": "uach de nus"
+        },
+        {
+          "en": "read",
+          "es": "leo",
+          "say": "riid"
+        },
+        {
+          "en": "rest",
+          "es": "descanso",
+          "say": "rest"
+        },
+        {
+          "en": "go out",
+          "es": "salgo",
+          "say": "gou aut"
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "type": "choice",
+      "ask_es": "¿Qué haces primero, antes de ver tele?",
+      "options": [
+        {
+          "en": "have dinner",
+          "es": "ceno",
+          "say": "jav DI-ner"
+        },
+        {
+          "en": "have tea",
+          "es": "tomo once",
+          "say": "jav tii"
+        },
+        {
+          "en": "take a shower",
+          "es": "me ducho",
+          "say": "teik a SHAU-er"
+        },
+        {
+          "en": "wash the dishes",
+          "es": "lavo la loza",
+          "say": "uash de DI-shis"
+        },
+        {
+          "en": "make popcorn",
+          "es": "hago cabritas",
+          "say": "meik PAP-korn"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "type": "choice",
+      "ask_es": "¿Con quién ves televisión?",
+      "options": [
+        {
+          "en": "alone",
+          "es": "[solo/a]",
+          "say": "a-LOUN"
+        },
+        {
+          "en": "with my family",
+          "es": "con mi familia",
+          "say": "uiz mai FA-mi-li"
+        },
+        {
+          "en": "with my partner",
+          "es": "con mi pareja",
+          "say": "uiz mai PART-ner"
+        },
+        {
+          "en": "with my kids",
+          "es": "con mis hijos",
+          "say": "uiz mai kids"
+        },
+        {
+          "en": "with my grandkids",
+          "es": "con mis nietos",
+          "say": "uiz mai GRAND-kids"
+        },
+        {
+          "en": "with my friends",
+          "es": "con mis amigos",
+          "say": "uiz mai frends"
+        },
+        {
+          "en": "with my cat",
+          "es": "con mi gato",
+          "say": "uiz mai kat"
+        }
+      ]
+    },
+    {
+      "id": "bedtime",
+      "type": "choice",
+      "ask_es": "¿A qué hora te acuestas, normalmente?",
+      "options": [
+        {
+          "en": "nine thirty",
+          "es": "nueve y media",
+          "say": "nain ZER-ti"
+        },
+        {
+          "en": "ten",
+          "es": "diez",
+          "say": "ten"
+        },
+        {
+          "en": "ten thirty",
+          "es": "diez y media",
+          "say": "ten ZER-ti"
+        },
+        {
+          "en": "eleven",
+          "es": "once",
+          "say": "i-LE-ven"
+        },
+        {
+          "en": "eleven thirty",
+          "es": "once y media",
+          "say": "i-LE-ven ZER-ti"
+        },
+        {
+          "en": "twelve",
+          "es": "doce",
+          "say": "tuelv"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "At night, I usually {night}.",
+      "es": "En la noche, normalmente {night}.",
+      "say": "at nait ai IU-yu-a-li {night}"
+    },
+    {
+      "id": "p2",
+      "en": "First, I {first}.",
+      "es": "Primero, {first}.",
+      "say": "ferst ai {first}"
+    },
+    {
+      "id": "p3",
+      "en": "Then I watch TV {who}.",
+      "es": "Después veo tele {who}.",
+      "say": "den ai uach ti-VII {who}"
+    },
+    {
+      "id": "p4",
+      "en": "What do you watch before bed?",
+      "es": "¿Qué ves antes de dormir?",
+      "say": "uat du iu uach bi-FOR bed",
+      "reply": {
+        "en": "The news, usually.",
+        "es": "Las noticias, normalmente.",
+        "say": "de nus IU-yu-a-li"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I go to bed at {bedtime}.",
+      "es": "Me acuesto a las {bedtime}.",
+      "say": "ai gou tu bed at {bedtime}"
+    }
+  ],
+  "words": [
+    {
+      "en": "usually",
+      "es": "normalmente",
+      "say": "IU-yu-a-li",
+      "note_es": "Va entre I y la acción: I usually watch."
+    },
+    {
+      "en": "First",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "Then",
+      "es": "después, luego",
+      "say": "den"
+    },
+    {
+      "en": "before bed",
+      "es": "antes de dormir",
+      "say": "bi-FOR bed"
+    },
+    {
+      "en": "go to bed",
+      "es": "acostarse",
+      "say": "gou tu bed"
+    }
+  ],
+  "tip": {
+    "id": "first-then",
+    "title_es": "Primero First, después Then",
+    "scene_es": "Cuentas cómo es tu noche.",
+    "phrases": [
+      "p2",
+      "p3"
+    ],
+    "focus": [
+      "First"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "First",
+        "Then"
+      ]
+    },
+    "text_es": "Lo primero empieza con «First». Lo que viene después, con «Then»."
+  },
+  "hunt": [
+    {
+      "en": "First",
+      "es": "primero",
+      "say": "ferst"
+    },
+    {
+      "en": "Then",
+      "es": "después, luego",
+      "say": "den"
+    },
+    {
+      "en": "skip intro",
+      "es": "omitir la intro",
+      "say": "skip IN-trou",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "First",
+      "options": [
+        "First",
+        "What",
+        "bed"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p3",
+      "gap": "Then",
+      "options": [
+        "Then",
+        "What",
+        "bed"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you do at night?",
+      "es": "¿Qué haces en la noche?",
+      "say": "uat du iu du at nait",
+      "answer": "p1",
+      "keywords": [
+        "usually"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What do you do first?",
+      "es": "¿Qué haces primero?",
+      "say": "uat du iu du ferst",
+      "answer": "p2",
+      "keywords": [
+        "first"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "And then?",
+      "es": "¿Y después?",
+      "say": "and den",
+      "answer": "p3",
+      "keywords": [
+        "then",
+        "watch"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "movies-series-17",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "movies-series-1",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "movies-series-9",
+      "phrase": "p3"
+    }
+  ]
+}
