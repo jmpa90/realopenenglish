@@ -1,0 +1,303 @@
+{
+  "format": 2,
+  "id": "daily-life-42",
+  "topic": "daily-life",
+  "lesson": 42,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que pienso de esa persona",
+  "goal_es": "Vas a poder decir qué piensas de esa persona, cómo te sientes con ella y cómo se siente hoy, y proponerle algo para el fin de semana.",
+  "slots": [
+    {
+      "id": "person",
+      "name_of": "person",
+      "type": "name",
+      "ask_es": "¿Cómo se llama alguien con quien hablas todos los días?",
+      "placeholder_es": "Solo su nombre, por ejemplo: Rosa",
+      "max": 20
+    },
+    {
+      "id": "pthink",
+      "type": "choice",
+      "ask_es": "¿Qué piensas de esa persona?",
+      "options": [
+        {
+          "en": "works too much",
+          "es": "trabaja demasiado",
+          "say": "uerks tu mach"
+        },
+        {
+          "en": "is very funny",
+          "es": "es muy divertido/a",
+          "say": "is VE-ri FA-ni"
+        },
+        {
+          "en": "needs a vacation",
+          "es": "necesita vacaciones",
+          "say": "niids a vei-KEI-shon"
+        },
+        {
+          "en": "cooks very well",
+          "es": "cocina muy bien",
+          "say": "kuks VE-ri uel"
+        },
+        {
+          "en": "is very kind",
+          "es": "es muy amable",
+          "say": "is VE-ri kaind"
+        },
+        {
+          "en": "talks a lot",
+          "es": "habla mucho",
+          "say": "toks a lat"
+        }
+      ]
+    },
+    {
+      "id": "wecan",
+      "type": "choice",
+      "ask_es": "¿Qué podrían hacer juntos este fin de semana?",
+      "options": [
+        {
+          "en": "have lunch",
+          "es": "almorzar",
+          "say": "jav lanch"
+        },
+        {
+          "en": "have tea",
+          "es": "tomar once",
+          "say": "jav tii"
+        },
+        {
+          "en": "go walking",
+          "es": "salir a caminar",
+          "say": "gou UO-king"
+        },
+        {
+          "en": "cook together",
+          "es": "cocinar juntos",
+          "say": "kuk tu-GUE-der"
+        },
+        {
+          "en": "see a movie",
+          "es": "ver una película",
+          "say": "sii a MU-vi"
+        },
+        {
+          "en": "have coffee",
+          "es": "tomar café",
+          "say": "jav KO-fi"
+        }
+      ]
+    },
+    {
+      "id": "pfeel",
+      "type": "choice",
+      "ask_es": "¿Cómo crees que se siente hoy esa persona?",
+      "options": [
+        {
+          "en": "good",
+          "es": "bien",
+          "say": "gud"
+        },
+        {
+          "en": "great",
+          "es": "muy bien",
+          "say": "greit"
+        },
+        {
+          "en": "tired",
+          "es": "cansado/a",
+          "say": "TAI-erd"
+        },
+        {
+          "en": "happy",
+          "es": "contento/a",
+          "say": "JA-pi"
+        },
+        {
+          "en": "a little sad",
+          "es": "un poco triste",
+          "say": "a LI-tol sad"
+        },
+        {
+          "en": "sick",
+          "es": "enfermo/a",
+          "say": "sik"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I think {person} {pthink}.",
+      "es": "Creo que {person} {pthink}.",
+      "say": "ai zink {person} {pthink}"
+    },
+    {
+      "id": "p2",
+      "en": "I feel good when I talk to {person}.",
+      "es": "Me siento bien cuando hablo con {person}.",
+      "say": "ai fiil gud uen ai tok tu {person}"
+    },
+    {
+      "id": "p3",
+      "en": "What do you think?",
+      "es": "¿Tú qué crees?",
+      "say": "uat du iu zink",
+      "reply": {
+        "en": "I think it's great.",
+        "es": "Creo que está muy bien.",
+        "say": "ai zink its greit"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "Maybe we can {wecan} this weekend.",
+      "es": "A lo mejor podemos {wecan} este fin de semana.",
+      "say": "MEI-bi ui kan {wecan} dis UIIK-end"
+    },
+    {
+      "id": "p5",
+      "en": "{he} feels {pfeel} today.",
+      "es": "Hoy se siente {pfeel}.",
+      "say": "{he} fiils {pfeel} tu-DEI"
+    }
+  ],
+  "words": [
+    {
+      "en": "I think",
+      "es": "creo que",
+      "say": "ai zink"
+    },
+    {
+      "en": "feel",
+      "es": "sentirse",
+      "say": "fiil"
+    },
+    {
+      "en": "Maybe",
+      "es": "a lo mejor, quizás",
+      "say": "MEI-bi"
+    },
+    {
+      "en": "feels",
+      "es": "se siente",
+      "say": "fiils"
+    }
+  ],
+  "tip": {
+    "id": "i-think",
+    "title_es": "Creo que: I think",
+    "scene_es": "Cuentas qué piensas de esa persona.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "I think"
+    ],
+    "show": {
+      "kind": "place"
+    },
+    "text_es": "«Creo que» es «I think». Va al comienzo y no lleva «que».",
+    "why_es": "En español decimos «creo que Rosa trabaja mucho». En inglés el «que» no hace falta: «I think Rosa works too much»."
+  },
+  "hunt": [
+    {
+      "en": "I think",
+      "es": "creo que",
+      "say": "ai zink"
+    },
+    {
+      "en": "Maybe",
+      "es": "a lo mejor",
+      "say": "MEI-bi"
+    },
+    {
+      "en": "how are you",
+      "es": "cómo estás",
+      "say": "jau ar iu",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "feel",
+      "options": [
+        "feel",
+        "think",
+        "Maybe"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you think of {person}?",
+      "es": "¿Qué piensas de {person}?",
+      "say": "uat du iu zink ov {person}",
+      "answer": "p1",
+      "keywords": [
+        "think"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "How do you feel with {person}?",
+      "es": "¿Cómo te sientes con {person}?",
+      "say": "jau du iu fiil uiz {person}",
+      "answer": "p2",
+      "keywords": [
+        "feel",
+        "good"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "How is {person} today?",
+      "es": "¿Cómo está {person} hoy?",
+      "say": "jau is {person} tu-DEI",
+      "answer": "p5",
+      "keywords": [
+        "feels"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-40",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-38",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-36",
+      "phrase": "p1"
+    }
+  ]
+}

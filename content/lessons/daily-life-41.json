@@ -1,0 +1,346 @@
+{
+  "format": 2,
+  "id": "daily-life-41",
+  "topic": "daily-life",
+  "lesson": 41,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Cómo te sientes?",
+  "goal_es": "Vas a poder decir cómo te sientes hoy y qué te duele a veces, decir qué vas a hacer por eso y responder «creo que no».",
+  "slots": [
+    {
+      "id": "feeltoday",
+      "type": "choice",
+      "ask_es": "¿Cómo te sientes hoy?",
+      "options": [
+        {
+          "en": "good",
+          "es": "bien",
+          "say": "gud"
+        },
+        {
+          "en": "great",
+          "es": "muy bien",
+          "say": "greit"
+        },
+        {
+          "en": "tired",
+          "es": "[cansado/a]",
+          "say": "TAI-erd"
+        },
+        {
+          "en": "happy",
+          "es": "[contento/a]",
+          "say": "JA-pi"
+        },
+        {
+          "en": "a little sad",
+          "es": "un poco triste",
+          "say": "a LI-tol sad"
+        },
+        {
+          "en": "sick",
+          "es": "[enfermo/a]",
+          "say": "sik"
+        },
+        {
+          "en": "calm",
+          "es": "[tranquilo/a]",
+          "say": "kam"
+        },
+        {
+          "en": "nervous",
+          "es": "[nervioso/a]",
+          "say": "NER-vas"
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "type": "choice",
+      "ask_es": "Cuando te duele algo, ¿qué es muchas veces?",
+      "options": [
+        {
+          "en": "back",
+          "es": "la espalda",
+          "say": "bak"
+        },
+        {
+          "en": "head",
+          "es": "la cabeza",
+          "say": "jed"
+        },
+        {
+          "en": "knee",
+          "es": "la rodilla",
+          "say": "nii"
+        },
+        {
+          "en": "neck",
+          "es": "el cuello",
+          "say": "nek"
+        },
+        {
+          "en": "stomach",
+          "es": "el estómago",
+          "say": "STA-mak"
+        },
+        {
+          "en": "shoulder",
+          "es": "el hombro",
+          "say": "SHOUL-der"
+        },
+        {
+          "en": "leg",
+          "es": "la pierna",
+          "say": "leg"
+        },
+        {
+          "en": "hand",
+          "es": "la mano",
+          "say": "jand"
+        }
+      ]
+    },
+    {
+      "id": "sodo",
+      "type": "choice",
+      "ask_es": "¿Qué vas a hacer hoy para sentirte bien?",
+      "options": [
+        {
+          "en": "rest",
+          "es": "descansar",
+          "say": "rest"
+        },
+        {
+          "en": "see a doctor",
+          "es": "ir al doctor",
+          "say": "sii a DAK-ter"
+        },
+        {
+          "en": "take a walk",
+          "es": "salir a caminar",
+          "say": "teik a uok"
+        },
+        {
+          "en": "drink some tea",
+          "es": "tomar un té",
+          "say": "drink sam tii"
+        },
+        {
+          "en": "sleep a lot",
+          "es": "dormir harto",
+          "say": "sliip a lat"
+        },
+        {
+          "en": "call my family",
+          "es": "llamar a mi familia",
+          "say": "kol mai FA-mi-li"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I feel {feeltoday} today.",
+      "es": "Hoy me siento {feeltoday}.",
+      "say": "ai fiil {feeltoday} tu-DEI"
+    },
+    {
+      "id": "p2",
+      "en": "Sometimes my {body} hurts.",
+      "es": "A veces me duele {body}.",
+      "say": "SAM-taims mai {body} jerts"
+    },
+    {
+      "id": "p3",
+      "en": "How do you feel today?",
+      "es": "¿Cómo te sientes hoy?",
+      "say": "jau du iu fiil tu-DEI",
+      "reply": {
+        "en": "I feel great, thanks.",
+        "es": "Me siento muy bien, gracias.",
+        "say": "ai fiil greit zanks"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "So I'm going to {sodo}.",
+      "es": "Así que voy a {sodo}.",
+      "say": "sou aim GOU-ing tu {sodo}"
+    },
+    {
+      "id": "p5",
+      "en": "I don't think so.",
+      "es": "Creo que no.",
+      "say": "ai dount zink sou"
+    }
+  ],
+  "words": [
+    {
+      "en": "I feel",
+      "es": "me siento",
+      "say": "ai fiil"
+    },
+    {
+      "en": "today",
+      "es": "hoy",
+      "say": "tu-DEI"
+    },
+    {
+      "en": "hurts",
+      "es": "duele",
+      "say": "jerts"
+    },
+    {
+      "en": "So",
+      "es": "así que",
+      "say": "sou"
+    },
+    {
+      "en": "don't think so",
+      "es": "creo que no",
+      "say": "dount zink sou"
+    }
+  ],
+  "tip": {
+    "id": "i-feel",
+    "title_es": "Me siento: I feel",
+    "scene_es": "Alguien te pregunta cómo estás hoy.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "I feel"
+    ],
+    "show": {
+      "kind": "match",
+      "chunks": [
+        {
+          "es": "Me siento",
+          "en": "I feel"
+        },
+        {
+          "es": "{feeltoday}",
+          "en": "{feeltoday}"
+        },
+        {
+          "es": "hoy",
+          "en": "today."
+        }
+      ]
+    },
+    "text_es": "«Me siento» es «I feel». No lleva nada en lugar del «me».",
+    "why_es": "En español decimos «me siento». En inglés basta «I feel» y cómo estás: «I feel tired», «I feel good»."
+  },
+  "sound": {
+    "id": "th-z",
+    "title_es": "La th de think",
+    "text_es": "Pon la punta de la lengua entre los dientes y sopla suave. Así suena la th de «think».",
+    "words": [
+      {
+        "en": "think",
+        "say": "zink",
+        "mark": "th",
+        "mark_say": "z"
+      }
+    ]
+  },
+  "hunt": [
+    {
+      "en": "I feel",
+      "es": "me siento",
+      "say": "ai fiil"
+    },
+    {
+      "en": "hurts",
+      "es": "duele",
+      "say": "jerts"
+    },
+    {
+      "en": "take care",
+      "es": "cuídate",
+      "say": "teik ker",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order_words",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "hurts",
+      "options": [
+        "hurts",
+        "feel",
+        "today"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How do you feel?",
+      "es": "¿Cómo te sientes?",
+      "say": "jau du iu fiil",
+      "answer": "p1",
+      "keywords": [
+        "feel"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "Are you OK?",
+      "es": "¿Estás bien?",
+      "say": "ar iu ou-KEI",
+      "answer": "p2",
+      "keywords": [
+        "hurts"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "What are you going to do?",
+      "es": "¿Qué vas a hacer?",
+      "say": "uat ar iu GOU-ing tu du",
+      "answer": "p4",
+      "keywords": [
+        "so"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "daily-life-37",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-39",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "daily-life-33",
+      "phrase": "p1"
+    }
+  ]
+}
