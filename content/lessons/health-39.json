@@ -17,6 +17,38 @@
       "max": 15
     },
     {
+      "id": "helpwhen",
+      "type": "choice",
+      "ask_es": "¿Cuándo te ayudó mucho esa persona?",
+      "options": [
+        {
+          "en": "yesterday",
+          "es": "ayer",
+          "say": "IES-ter-dei"
+        },
+        {
+          "en": "this week",
+          "es": "esta semana",
+          "say": "dis uiik"
+        },
+        {
+          "en": "last week",
+          "es": "la semana pasada",
+          "say": "last uiik"
+        },
+        {
+          "en": "last month",
+          "es": "el mes pasado",
+          "say": "last manz"
+        },
+        {
+          "en": "last year",
+          "es": "el año pasado",
+          "say": "last yir"
+        }
+      ]
+    },
+    {
       "id": "gave",
       "type": "choice",
       "ask_es": "¿Qué te dio esa persona hace poco?",
@@ -45,6 +77,11 @@
           "en": "a hug",
           "es": "un abrazo",
           "say": "a jag"
+        },
+        {
+          "en": "a smile",
+          "es": "una sonrisa",
+          "say": "a smail"
         }
       ]
     },
@@ -53,6 +90,11 @@
       "type": "choice",
       "ask_es": "¿Hace cuánto trabajaron juntos la última vez?",
       "options": [
+        {
+          "en": "a few hours",
+          "es": "unas horas",
+          "say": "a fiu AU-ers"
+        },
         {
           "en": "a few days",
           "es": "unos días",
@@ -84,9 +126,9 @@
   "phrases": [
     {
       "id": "p1",
-      "en": "Last week, {mate} helped me a lot.",
-      "es": "La semana pasada {mate} me ayudó mucho.",
-      "say": "last uiik {mate} jelpt mi a lat"
+      "en": "{mate} helped me a lot {helpwhen}.",
+      "es": "{mate} me ayudó mucho {helpwhen}.",
+      "say": "{mate} jelpt mi a lat {helpwhen}"
     },
     {
       "id": "p2",
@@ -243,9 +285,9 @@
   "dialogue": [
     {
       "id": "q1",
-      "en": "Who helped you last week?",
-      "es": "¿Quién te ayudó la semana pasada?",
-      "say": "ju jelpt iu last uiik",
+      "en": "Who helped you a lot?",
+      "es": "¿Quién te ayudó mucho?",
+      "say": "ju jelpt iu a lat",
       "answer": "p1",
       "keywords": [
         "helped"

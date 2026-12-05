@@ -155,9 +155,9 @@
     },
     {
       "id": "p5",
-      "en": "I like to work with {mate}.",
-      "es": "Me gusta trabajar con {mate}.",
-      "say": "ai laik tu uerk uiz {mate}"
+      "en": "I see {mate} at work.",
+      "es": "Veo a {mate} en el trabajo.",
+      "say": "ai sii {mate} at uerk"
     }
   ],
   "words": [
@@ -289,12 +289,12 @@
     },
     {
       "id": "q3",
-      "en": "Do you like working with {mate}?",
-      "es": "¿Te gusta trabajar con {mate}?",
-      "say": "du iu laik UER-king uiz {mate}",
+      "en": "Where do you see {mate}?",
+      "es": "¿Dónde ves a {mate}?",
+      "say": "uer du iu sii {mate}",
       "answer": "p5",
       "keywords": [
-        "like"
+        "see"
       ]
     }
   ],

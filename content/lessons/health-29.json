@@ -81,6 +81,38 @@
           "say": "mai FA-mi-li"
         }
       ]
+    },
+    {
+      "id": "wherenow",
+      "type": "choice",
+      "ask_es": "¿Dónde estás ahora?",
+      "options": [
+        {
+          "en": "at work",
+          "es": "en el trabajo",
+          "say": "at uerk"
+        },
+        {
+          "en": "at home",
+          "es": "en la casa",
+          "say": "at joum"
+        },
+        {
+          "en": "on the bus",
+          "es": "en la micro",
+          "say": "on de bas"
+        },
+        {
+          "en": "on my way",
+          "es": "en camino",
+          "say": "on mai uei"
+        },
+        {
+          "en": "on a break",
+          "es": "en un descanso",
+          "say": "on a breik"
+        }
+      ]
     }
   ],
   "phrases": [
@@ -109,9 +141,9 @@
     },
     {
       "id": "p4",
-      "en": "I'm at work now.",
-      "es": "Ahora estoy en el trabajo.",
-      "say": "aim at uerk nau"
+      "en": "I'm {wherenow} now.",
+      "es": "Ahora estoy {wherenow}.",
+      "say": "aim {wherenow} nau"
     },
     {
       "id": "p5",
@@ -143,7 +175,7 @@
     },
     {
       "en": "busy",
-      "es": "con mucho trabajo, ocupado",
+      "es": "con mucho trabajo, [ocupado/a]",
       "say": "BI-si"
     },
     {
@@ -175,7 +207,7 @@
           "en": "I'm"
         },
         {
-          "es": "cuidando a",
+          "es": "cuidando",
           "en": "taking care of"
         },
         {
@@ -262,7 +294,7 @@
       "say": "uer ar iu",
       "answer": "p4",
       "keywords": [
-        "work"
+        "now"
       ]
     }
   ],

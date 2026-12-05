@@ -13,7 +13,9 @@
       {"en": "help more people", "es": "ayudar a más gente", "say": "jelp mor PII-pol"},
       {"en": "study more", "es": "estudiar más", "say": "STA-di mor"},
       {"en": "work abroad", "es": "trabajar en el extranjero", "say": "uerk a-BROD"},
-      {"en": "learn more", "es": "aprender más", "say": "lern mor"}
+      {"en": "learn more", "es": "aprender más", "say": "lern mor"},
+      {"en": "find a job", "es": "encontrar trabajo", "say": "faind a yab"},
+      {"en": "work in health", "es": "trabajar en salud", "say": "uerk in jelz"}
     ]},
     {"id": "offer", "type": "choice", "ask_es": "¿Qué le ofreces más seguido a una persona?", "options": [
       {"en": "help", "es": "ayuda", "say": "jelp"},
@@ -44,7 +46,7 @@
   "tip": {
     "id": "questions-do",
     "title_es": "Las preguntas empiezan con Do you",
-    "scene_es": "Le ofreces algo a un paciente.",
+    "scene_es": "Le ofreces algo a una persona.",
     "phrases": ["p4"],
     "focus": ["Do"],
     "show": {"kind": "missing", "options": ["Do", "nada"]},

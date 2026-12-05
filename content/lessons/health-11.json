@@ -116,6 +116,16 @@
           "en": "learn more",
           "es": "aprender más",
           "say": "lern mor"
+        },
+        {
+          "en": "find a job",
+          "es": "encontrar trabajo",
+          "say": "faind a yab"
+        },
+        {
+          "en": "work in health",
+          "es": "trabajar en salud",
+          "say": "uerk in jelz"
         }
       ]
     },
@@ -317,9 +327,9 @@
     },
     {
       "id": "q3",
-      "en": "Are you going to study next year?",
-      "es": "¿Vas a estudiar el próximo año?",
-      "say": "ar iu GOU-ing tu STA-di nekst yir",
+      "en": "What's your plan for next year?",
+      "es": "¿Qué plan tienes para el próximo año?",
+      "say": "uats ior plan for nekst yir",
       "answer": "p3",
       "keywords": [
         "year"

@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Cuando no entiendo",
-  "goal_es": "Vas a poder pedir que te hablen más lento, decir que no entiendes y qué idioma hablas, y preguntarle el nombre a una persona.",
+  "goal_es": "Vas a poder pedir que te hablen más lento, decir que no entiendes, qué idioma hablas y dónde trabajas, y preguntar el nombre.",
   "slots": [
     {
       "id": "lang",
@@ -83,9 +83,9 @@
     },
     {
       "id": "p3",
-      "en": "My name is {name}.",
-      "es": "Me llamo {name}.",
-      "say": "mai neim is {name}"
+      "en": "I work {where}.",
+      "es": "Trabajo {where}.",
+      "say": "ai uerk {where}"
     },
     {
       "id": "p4",
@@ -100,9 +100,9 @@
     },
     {
       "id": "p5",
-      "en": "Really? I work {where}.",
-      "es": "¿En serio? Yo trabajo {where}.",
-      "say": "RII-li ai uerk {where}"
+      "en": "My name is {name}.",
+      "es": "Me llamo {name}.",
+      "say": "mai neim is {name}"
     }
   ],
   "words": [
@@ -200,11 +200,11 @@
     {
       "type": "fill_gap",
       "phrase": "p3",
-      "gap": "name",
+      "gap": "work",
       "options": [
-        "name",
         "work",
-        "speak"
+        "name",
+        "please"
       ]
     },
     {
@@ -212,8 +212,14 @@
       "phrase": "p4"
     },
     {
-      "type": "order_words",
-      "phrase": "p5"
+      "type": "fill_gap",
+      "phrase": "p5",
+      "gap": "name",
+      "options": [
+        "name",
+        "work",
+        "speak"
+      ]
     },
     {
       "type": "order_words",
@@ -223,6 +229,16 @@
   "dialogue": [
     {
       "id": "q1",
+      "en": "Where is the bathroom, please?",
+      "es": "¿Dónde está el baño, por favor?",
+      "say": "uer is de BAZ-rum pliis",
+      "answer": "p1",
+      "keywords": [
+        "slowly"
+      ]
+    },
+    {
+      "id": "q2",
       "en": "Do you understand?",
       "es": "¿Entiendes?",
       "say": "du iu an-der-STAND",
@@ -232,21 +248,11 @@
       ]
     },
     {
-      "id": "q2",
-      "en": "What's your name?",
-      "es": "¿Cómo te llamas?",
-      "say": "uats ior neim",
-      "answer": "p3",
-      "keywords": [
-        "name"
-      ]
-    },
-    {
       "id": "q3",
       "en": "Where do you work?",
       "es": "¿Dónde trabajas?",
       "say": "uer du iu uerk",
-      "answer": "p5",
+      "answer": "p3",
       "keywords": [
         "work"
       ]

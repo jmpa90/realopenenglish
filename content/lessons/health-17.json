@@ -14,6 +14,11 @@
       "ask_es": "¿A qué hora sales del trabajo? Elige la más cercana",
       "options": [
         {
+          "en": "two",
+          "es": "las dos",
+          "say": "tu"
+        },
+        {
           "en": "three",
           "es": "las tres",
           "say": "zrii"
@@ -53,7 +58,7 @@
     {
       "id": "nhours",
       "type": "choice",
-      "ask_es": "¿De cuántas horas es tu turno?",
+      "ask_es": "¿De cuántas horas es tu turno? Elige lo más cercano",
       "options": [
         {
           "en": "four",
@@ -84,6 +89,11 @@
           "en": "twelve",
           "es": "doce",
           "say": "tuelv"
+        },
+        {
+          "en": "twenty-four",
+          "es": "veinticuatro",
+          "say": "tuen-ti-FOR"
         }
       ]
     },
@@ -243,7 +253,7 @@
       "gap": "finish",
       "options": [
         "finish",
-        "start",
+        "long",
         "hours"
       ]
     },

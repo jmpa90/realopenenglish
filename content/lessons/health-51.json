@@ -42,6 +42,11 @@
           "en": "in a restaurant",
           "es": "en un restaurante",
           "say": "in a RES-ta-rant"
+        },
+        {
+          "en": "in another field",
+          "es": "en otro rubro",
+          "say": "in a-NA-der fiild"
         }
       ]
     },
@@ -153,6 +158,16 @@
           "en": "learn more",
           "es": "aprender más",
           "say": "lern mor"
+        },
+        {
+          "en": "find a job",
+          "es": "encontrar trabajo",
+          "say": "faind a yab"
+        },
+        {
+          "en": "work in health",
+          "es": "trabajar en salud",
+          "say": "uerk in jelz"
         }
       ]
     }
@@ -166,9 +181,9 @@
     },
     {
       "id": "p2",
-      "en": "Then I studied {studied}.",
-      "es": "Después estudié {studied}.",
-      "say": "den ai STA-did {studied}"
+      "en": "I studied {studied}.",
+      "es": "Estudié {studied}.",
+      "say": "ai STA-did {studied}"
     },
     {
       "id": "p3",
@@ -218,23 +233,23 @@
   ],
   "tip": {
     "id": "story-order",
-    "title_es": "Después de cómo empezó, Then",
+    "title_es": "Lo de ahora va al final: Today",
     "scene_es": "Cuentas tu historia en salud.",
     "phrases": [
-      "p2"
+      "p3"
     ],
     "focus": [
-      "Then"
+      "Today"
     ],
     "show": {
       "kind": "missing",
       "options": [
-        "Then",
-        "When"
+        "Today",
+        "Yesterday"
       ]
     },
-    "text_es": "Después de cómo empezó, sigue con «Then»: «después». Y al final, «Today».",
-    "why_es": "Una historia corta tiene tres pasos: cómo empezó, «My first job was…»; qué vino después, «Then I studied…»; y cómo es hoy, «Today, I work…»."
+    "text_es": "Primero va lo que ya pasó. Lo de ahora va al final, con «Today»: «hoy».",
+    "why_es": "Una historia corta tiene tres pasos: cómo empezó, «My first job was…»; qué estudiaste o cómo aprendiste, «I studied…»; y cómo es hoy, «Today, I work…»."
   },
   "listen": {
     "title_es": "Dos personas cuentan cómo empezaron",
@@ -248,7 +263,7 @@
       {
         "who": "b",
         "en": "I was a caregiver. Then I studied.",
-        "es": "Era [cuidador/a]. Después estudié.",
+        "es": "Era cuidadora. Después estudié.",
         "say": "ai uas a KER-gui-ver den ai STA-did"
       },
       {
@@ -301,18 +316,18 @@
       "phrase": "p1"
     },
     {
-      "type": "order_words",
-      "phrase": "p2"
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "studied",
+      "options": [
+        "studied",
+        "years",
+        "hope"
+      ]
     },
     {
-      "type": "fill_gap",
-      "phrase": "p3",
-      "gap": "work",
-      "options": [
-        "work",
-        "studied",
-        "was"
-      ]
+      "type": "order_words",
+      "phrase": "p3"
     },
     {
       "type": "choose_phrase",

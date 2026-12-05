@@ -20,7 +20,7 @@
         },
         {
           "en": "a few patients",
-          "es": "pocos pacientes",
+          "es": "unos pocos pacientes",
           "say": "a fiu PEI-shents"
         },
         {
@@ -79,6 +79,11 @@
           "en": "nine",
           "es": "las nueve",
           "say": "nain"
+        },
+        {
+          "en": "two",
+          "es": "las dos de la tarde",
+          "say": "tu"
         },
         {
           "en": "seven at night",
@@ -163,6 +168,11 @@
           "en": "six",
           "es": "seis",
           "say": "siks"
+        },
+        {
+          "en": "seven",
+          "es": "siete",
+          "say": "SE-ven"
         }
       ]
     }

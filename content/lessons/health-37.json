@@ -39,6 +39,11 @@
           "say": "nain"
         },
         {
+          "en": "two",
+          "es": "las dos de la tarde",
+          "say": "tu"
+        },
+        {
           "en": "seven at night",
           "es": "las siete de la noche",
           "say": "SE-ven at nait"
@@ -66,14 +71,24 @@
           "say": "uasht mai jands"
         },
         {
-          "en": "read the notes",
-          "es": "leí las notas del turno",
-          "say": "riid de nouts"
+          "en": "changed clothes",
+          "es": "me cambié de ropa",
+          "say": "cheincht klous"
+        },
+        {
+          "en": "checked the notes",
+          "es": "revisé las notas del turno",
+          "say": "chekt de nouts"
         },
         {
           "en": "said hello",
           "es": "saludé",
           "say": "sed je-LOU"
+        },
+        {
+          "en": "ate something",
+          "es": "comí algo",
+          "say": "eit SAM-zing"
         }
       ]
     },
@@ -89,7 +104,7 @@
         },
         {
           "en": "a few patients",
-          "es": "a pocos pacientes",
+          "es": "a unos pocos pacientes",
           "say": "a fiu PEI-shents"
         },
         {
@@ -138,6 +153,11 @@
           "en": "a break",
           "es": "un descanso",
           "say": "a breik"
+        },
+        {
+          "en": "a shower",
+          "es": "una ducha",
+          "say": "a SHAU-er"
         }
       ]
     }
@@ -254,8 +274,8 @@
       "gap": "saw",
       "options": [
         "saw",
-        "got",
-        "did"
+        "first",
+        "yesterday"
       ]
     },
     {

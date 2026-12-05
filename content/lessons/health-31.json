@@ -175,7 +175,7 @@
     },
     {
       "en": "almost ready",
-      "es": "casi listo",
+      "es": "casi listo o lista",
       "say": "OL-moust RE-di",
       "heard": true
     }
@@ -192,7 +192,7 @@
       "options": [
         "waiting",
         "getting",
-        "working"
+        "today"
       ]
     },
     {

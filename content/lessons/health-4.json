@@ -115,15 +115,15 @@
     },
     {
       "id": "p3",
-      "en": "My patients are very important to me.",
-      "es": "Mis pacientes son muy importantes para mí.",
-      "say": "mai PEI-shents ar VE-ri im-POR-tant tu mi"
+      "en": "I'm very {mood} at work.",
+      "es": "En el trabajo estoy muy {mood}.",
+      "say": "aim VE-ri {mood} at uerk"
     },
     {
       "id": "p4",
-      "en": "I'm really {mood} at work.",
-      "es": "En el trabajo estoy muy {mood}.",
-      "say": "aim RII-li {mood} at uerk"
+      "en": "My patients are very important to me.",
+      "es": "Mis pacientes son muy importantes para mí.",
+      "say": "mai PEI-shents ar VE-ri im-POR-tant tu mi"
     },
     {
       "id": "p5",
@@ -154,14 +154,20 @@
       "say": "VE-ri"
     },
     {
-      "en": "to me",
-      "es": "para mí",
-      "say": "tu mi"
-    },
-    {
       "en": "at work",
       "es": "en el trabajo",
       "say": "at uerk"
+    },
+    {
+      "en": "My patients",
+      "es": "mis pacientes",
+      "say": "mai PEI-shents",
+      "note_es": "My es «mi» y «mis»: no cambia cuando son varios."
+    },
+    {
+      "en": "to me",
+      "es": "para mí",
+      "say": "tu mi"
     },
     {
       "en": "Why",
@@ -184,8 +190,8 @@
     "show": {
       "kind": "place"
     },
-    "text_es": "«Really» va antes de la acción: «I really like». «Very» va antes de cómo es algo: «very important».",
-    "why_es": "En español decimos «me gusta mucho» y «muy importante». En inglés really va antes de la acción, «I really like my team», y very va antes de cómo es algo, «very important». Really también es «de verdad»."
+    "text_es": "«Really» va antes de la acción: «I really like». «Very» va antes de cómo estás o cómo es algo: «very busy».",
+    "why_es": "En español decimos «me gusta mucho» y «muy importante». En inglés really va antes de la acción, «I really like my team», y very va antes de cómo estás o cómo es algo: «very busy», «very important». Really también es «de verdad»."
   },
   "hunt": [
     {
@@ -221,11 +227,11 @@
       ]
     },
     {
-      "type": "order_words",
+      "type": "choose_phrase",
       "phrase": "p3"
     },
     {
-      "type": "choose_phrase",
+      "type": "order_words",
       "phrase": "p4"
     },
     {
@@ -234,7 +240,7 @@
     },
     {
       "type": "choose_meaning",
-      "phrase": "p3"
+      "phrase": "p4"
     }
   ],
   "dialogue": [
@@ -264,7 +270,7 @@
       "en": "Are your patients important to you?",
       "es": "¿Tus pacientes son importantes para ti?",
       "say": "ar ior PEI-shents im-POR-tant tu iu",
-      "answer": "p3",
+      "answer": "p4",
       "keywords": [
         "important"
       ]

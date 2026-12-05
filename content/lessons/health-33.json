@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Pedir en el trabajo",
-  "goal_es": "Vas a poder pedir ayuda y cosas en el trabajo, dar las gracias, preguntar dónde está un lugar y pedir un café.",
+  "goal_es": "Vas a poder pedir ayuda y cosas en el trabajo, pedir un café, preguntar dónde está un lugar y dar las gracias.",
   "slots": [
     {
       "id": "gimme",
@@ -103,9 +103,9 @@
     },
     {
       "id": "p3",
-      "en": "Thank you. You're very kind.",
-      "es": "Gracias. Eres muy amable.",
-      "say": "zank iu iur VE-ri kaind"
+      "en": "I'd like a coffee, please.",
+      "es": "Quería un café, por favor.",
+      "say": "aid laik a KO-fi pliis"
     },
     {
       "id": "p4",
@@ -120,12 +120,29 @@
     },
     {
       "id": "p5",
-      "en": "I'd like a coffee, please.",
-      "es": "Quería un café, por favor.",
-      "say": "aid laik a KO-fi pliis"
+      "en": "Thank you. You're very kind.",
+      "es": "Gracias. Eres muy amable.",
+      "say": "zank iu iur VE-ri kaind"
     }
   ],
   "words": [
+    {
+      "en": "I'd like",
+      "es": "quería, quisiera",
+      "say": "aid laik",
+      "note_es": "Es la forma amable de pedir. I like es «me gusta»."
+    },
+    {
+      "en": "Excuse me",
+      "es": "perdón, disculpa",
+      "say": "ik-SKIUS mi",
+      "note_es": "Se dice para llamar la atención de alguien antes de preguntar."
+    },
+    {
+      "en": "where",
+      "es": "dónde",
+      "say": "uer"
+    },
     {
       "en": "Thank you",
       "es": "gracias",
@@ -141,23 +158,6 @@
       "en": "kind",
       "es": "amable",
       "say": "kaind"
-    },
-    {
-      "en": "Excuse me",
-      "es": "perdón, disculpa",
-      "say": "ik-SKIUS mi",
-      "note_es": "Se dice para llamar la atención de alguien antes de preguntar."
-    },
-    {
-      "en": "where",
-      "es": "dónde",
-      "say": "uer"
-    },
-    {
-      "en": "I'd like",
-      "es": "quería, quisiera",
-      "say": "aid laik",
-      "note_es": "Es la forma amable de pedir. I like es «me gusta»."
     }
   ],
   "tip": {
@@ -165,7 +165,7 @@
     "title_es": "Para pedir, I'd like",
     "scene_es": "Pides un café en la cafetería.",
     "phrases": [
-      "p5"
+      "p3"
     ],
     "focus": [
       "I'd like"
@@ -208,22 +208,22 @@
       "phrase": "p2"
     },
     {
-      "type": "choose_meaning",
-      "phrase": "p3"
-    },
-    {
-      "type": "order_words",
-      "phrase": "p4"
-    },
-    {
       "type": "fill_gap",
-      "phrase": "p5",
+      "phrase": "p3",
       "gap": "I'd",
       "options": [
         "I'd",
         "kind",
         "need"
       ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p4"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p5"
     }
   ],
   "dialogue": [
@@ -239,22 +239,22 @@
     },
     {
       "id": "q2",
-      "en": "Is that OK?",
-      "es": "¿Está bien así?",
-      "say": "is dat ou-KEI",
+      "en": "Do you want something to drink?",
+      "es": "¿Quieres algo para tomar?",
+      "say": "du iu uant SAM-zing tu drink",
       "answer": "p3",
       "keywords": [
-        "thank"
+        "coffee"
       ]
     },
     {
       "id": "q3",
-      "en": "Do you want something to drink?",
-      "es": "¿Quieres algo para tomar?",
-      "say": "du iu uant SAM-zing tu drink",
+      "en": "Is that OK?",
+      "es": "¿Está bien así?",
+      "say": "is dat ou-KEI",
       "answer": "p5",
       "keywords": [
-        "coffee"
+        "thank"
       ]
     }
   ],
