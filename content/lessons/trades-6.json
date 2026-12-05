@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "id": "trades-6",
+  "topic": "trades",
+  "lesson": 6,
+  "kind": "checkpoint",
+  "level": "a0",
+  "title_es": "Yo y mi oficio",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 1 a 5 y a presentarte en un minuto.",
+  "review": [
+    {"lesson": "trades-1", "phrase": "p1"},
+    {"lesson": "trades-1", "phrase": "p2"},
+    {"lesson": "trades-4", "phrase": "p1"},
+    {"lesson": "trades-3", "phrase": "p1"},
+    {"lesson": "trades-2", "phrase": "p1"},
+    {"lesson": "trades-5", "phrase": "p1"},
+    {"lesson": "trades-1", "phrase": "p3"},
+    {"lesson": "trades-2", "phrase": "p2"},
+    {"lesson": "trades-3", "phrase": "p3"},
+    {"lesson": "trades-4", "phrase": "p2"},
+    {"lesson": "trades-5", "phrase": "p2"},
+    {"lesson": "trades-2", "phrase": "p3"}
+  ],
+  "dialogue": [
+    {"lesson": "trades-1", "question": "q1"},
+    {"lesson": "trades-1", "question": "q2"},
+    {"lesson": "trades-4", "question": "q1"},
+    {"lesson": "trades-3", "question": "q1"},
+    {"lesson": "trades-5", "question": "q1"}
+  ]
+}

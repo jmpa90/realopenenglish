@@ -1,0 +1,88 @@
+{
+  "format": 2,
+  "id": "trades-11",
+  "topic": "trades",
+  "lesson": 11,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que viene",
+  "goal_es": "Vas a poder decir cuándo vuelves a trabajar, qué vas a hacer el fin de semana, qué vas a lograr el próximo año y cuándo vas a terminar un trabajo.",
+  "slots": [
+    {"id": "nextw", "type": "choice", "ask_es": "¿Cuándo vuelves a trabajar?", "options": [
+      {"en": "today", "es": "hoy", "say": "tu-DEI"},
+      {"en": "tonight", "es": "esta noche", "say": "tu-NAIT"},
+      {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+      {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"},
+      {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"}
+    ]},
+    {"id": "plan", "type": "choice", "ask_es": "¿Qué vas a hacer este fin de semana?", "options": [
+      {"en": "rest", "es": "descansar", "say": "rest"},
+      {"en": "sleep a lot", "es": "dormir harto", "say": "sliip a lat"},
+      {"en": "see my family", "es": "ver a mi familia", "say": "sii mai FA-mi-li"},
+      {"en": "work", "es": "trabajar", "say": "uerk"},
+      {"en": "go out", "es": "salir", "say": "gou aut"},
+      {"en": "fix my house", "es": "arreglar mi casa", "say": "fiks mai jaus"},
+      {"en": "watch soccer", "es": "ver fútbol", "say": "uach SA-ker"}
+    ]},
+    {"id": "goal", "type": "choice", "ask_es": "¿Qué quieres lograr?", "options": [
+      {"en": "get more work", "es": "conseguir más trabajo", "say": "guet mor uerk"},
+      {"en": "start a business", "es": "empezar un negocio", "say": "start a BIS-nes"},
+      {"en": "buy a truck", "es": "comprar una camioneta", "say": "bai a trak"},
+      {"en": "work abroad", "es": "trabajar en el extranjero", "say": "uerk a-BROD"},
+      {"en": "learn English", "es": "aprender inglés", "say": "lern IN-glish"}
+    ]},
+    {"id": "finby", "type": "choice", "ask_es": "¿Cuándo vas a terminar tu trabajo de estos días?", "options": [
+      {"en": "today", "es": "hoy", "say": "tu-DEI"},
+      {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
+      {"en": "on Friday", "es": "el viernes", "say": "on FRAI-dei"},
+      {"en": "this week", "es": "esta semana", "say": "dis uiik"},
+      {"en": "next week", "es": "la próxima semana", "say": "nekst uiik"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'm going to work {nextw}.", "es": "Voy a trabajar {nextw}.", "say": "aim GOU-ing tu uerk {nextw}"},
+    {"id": "p2", "en": "I'm going to {plan} this weekend.", "es": "Este fin de semana voy a {plan}.", "say": "aim GOU-ing tu {plan} dis UIIK-end"},
+    {"id": "p3", "en": "I'm going to {goal} next year.", "es": "El próximo año voy a {goal}.", "say": "aim GOU-ing tu {goal} nekst yir"},
+    {"id": "p4", "en": "I'm going to finish the job {finby}.", "es": "Voy a terminar el trabajo {finby}.", "say": "aim GOU-ing tu FI-nish de yab {finby}"},
+    {"id": "p5", "en": "What are you going to do this weekend?", "es": "¿Qué vas a hacer este fin de semana?", "say": "uat ar iu GOU-ing tu du dis UIIK-end"}
+  ],
+  "words": [
+    {"en": "I'm going to", "es": "voy a", "say": "aim GOU-ing tu"},
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "next year", "es": "el próximo año", "say": "nekst yir"},
+    {"en": "are you", "es": "¿tú estás…?, ¿tú vas…?", "say": "ar iu"}
+  ],
+  "tip": {
+    "id": "going-to",
+    "title_es": "«Voy a» es I'm going to",
+    "scene_es": "Cuentas cuándo vuelves a trabajar.",
+    "phrases": ["p1"],
+    "focus": ["I'm going to"],
+    "show": {"kind": "match", "chunks": [{"es": "Voy a", "en": "I'm going to"}, {"es": "trabajar", "en": "work"}, {"es": "{nextw}", "en": "{nextw}"}]},
+    "text_es": "«Voy a» es «I'm going to», pieza por pieza. Después va la acción.",
+    "why_es": "Para lo que viene, el inglés usa I'm going to, igual que nuestro «voy a»: «I'm going to work tomorrow», «voy a trabajar mañana». Sirve para decirle a un cliente cuándo terminas: «I'm going to finish the job on Friday»."
+  },
+  "hunt": [
+    {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"},
+    {"en": "next year", "es": "el próximo año", "say": "nekst yir"},
+    {"en": "see you tomorrow", "es": "nos vemos mañana", "say": "sii iu tu-MA-rou", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "going", "options": ["going", "work", "finish"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When are you going to work?", "es": "¿Cuándo vas a trabajar?", "say": "uen ar iu GOU-ing tu uerk", "answer": "p1", "keywords": ["going", "work"]},
+    {"id": "q2", "en": "Are you going to rest this weekend?", "es": "¿Vas a descansar este fin de semana?", "say": "ar iu GOU-ing tu rest dis UIIK-end", "answer": "p2", "keywords": ["going"]},
+    {"id": "q3", "en": "Are you going to learn English?", "es": "¿Vas a aprender inglés?", "say": "ar iu GOU-ing tu lern IN-glish", "answer": "p3", "keywords": ["year"]}
+  ],
+  "review": [
+    {"lesson": "trades-10", "phrase": "p2"},
+    {"lesson": "trades-9", "phrase": "p1"},
+    {"lesson": "trades-8", "phrase": "p1"}
+  ]
+}

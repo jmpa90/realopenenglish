@@ -1,0 +1,95 @@
+{
+  "format": 2,
+  "id": "trades-7",
+  "topic": "trades",
+  "lesson": 7,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cuántas horas, a qué hora y dónde",
+  "goal_es": "Vas a poder decir cuántas horas trabajas, a qué hora empiezas, qué hay cerca de tu casa y cuántos días trabajas.",
+  "slots": [
+    {"id": "nhours", "type": "choice", "ask_es": "¿Cuántas horas trabajas en un día normal?", "options": [
+      {"en": "four", "es": "cuatro", "say": "for"},
+      {"en": "six", "es": "seis", "say": "siks"},
+      {"en": "eight", "es": "ocho", "say": "eit"},
+      {"en": "nine", "es": "nueve", "say": "nain"},
+      {"en": "ten", "es": "diez", "say": "ten"},
+      {"en": "twelve", "es": "doce", "say": "tuelv"}
+    ]},
+    {"id": "startat", "type": "choice", "ask_es": "¿A qué hora empiezas a trabajar? Elige la más cercana", "options": [
+      {"en": "six", "es": "las seis", "say": "siks"},
+      {"en": "seven", "es": "las siete", "say": "SE-ven"},
+      {"en": "seven thirty", "es": "las siete y media", "say": "SE-ven ZER-ti"},
+      {"en": "eight", "es": "las ocho", "say": "eit"},
+      {"en": "eight thirty", "es": "las ocho y media", "say": "eit ZER-ti"},
+      {"en": "nine", "es": "las nueve", "say": "nain"},
+      {"en": "eight at night", "es": "las ocho de la noche", "say": "eit at nait"}
+    ]},
+    {"id": "nearh", "type": "choice", "ask_es": "¿Qué hay cerca de tu casa?", "options": [
+      {"en": "a hardware store", "es": "una ferretería", "say": "a JARD-uer stor"},
+      {"en": "a bus stop", "es": "un paradero", "say": "a bas stap"},
+      {"en": "a workshop", "es": "un taller", "say": "a UERK-shap"},
+      {"en": "a gas station", "es": "una bencinera", "say": "a gas STEI-shon"},
+      {"en": "a park", "es": "un parque", "say": "a park"},
+      {"en": "a supermarket", "es": "un supermercado", "say": "a SU-per-mar-ket"}
+    ]},
+    {"id": "ndays", "type": "choice", "ask_es": "¿Cuántos días a la semana trabajas?", "options": [
+      {"en": "two", "es": "dos", "say": "tu"},
+      {"en": "three", "es": "tres", "say": "zrii"},
+      {"en": "four", "es": "cuatro", "say": "for"},
+      {"en": "five", "es": "cinco", "say": "faiv"},
+      {"en": "six", "es": "seis", "say": "siks"},
+      {"en": "seven", "es": "siete", "say": "SE-ven"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I work {nhours} hours a day.", "es": "Trabajo {nhours} horas al día.", "say": "ai uerk {nhours} AU-ers a dei"},
+    {"id": "p2", "en": "I start at {startat}.", "es": "Empiezo a {startat}.", "say": "ai start at {startat}"},
+    {"id": "p3", "en": "There's {nearh} near my house.", "es": "Hay {nearh} cerca de mi casa.", "say": "ders {nearh} nir mai jaus"},
+    {"id": "p4", "en": "I work {ndays} days a week.", "es": "Trabajo {ndays} días a la semana.", "say": "ai uerk {ndays} deis a uiik"},
+    {"id": "p5", "en": "How many hours do you work?", "es": "¿Cuántas horas trabajas?", "say": "jau ME-ni AU-ers du iu uerk"}
+  ],
+  "words": [
+    {"en": "hours", "es": "horas", "say": "AU-ers"},
+    {"en": "a day", "es": "al día", "say": "a dei"},
+    {"en": "There's", "es": "hay", "say": "ders", "note_es": "Es la forma corta de There is. Se usa cuando hay una sola cosa."},
+    {"en": "near", "es": "cerca de", "say": "nir"},
+    {"en": "house", "es": "casa", "say": "jaus"},
+    {"en": "days", "es": "días", "say": "deis"},
+    {"en": "a week", "es": "a la semana", "say": "a uiik"},
+    {"en": "How many", "es": "cuántos, cuántas", "say": "jau ME-ni"}
+  ],
+  "tip": {
+    "id": "time-at-on",
+    "title_es": "At con la hora, on con el día",
+    "scene_es": "Un cliente te pregunta a qué hora empiezas.",
+    "phrases": ["p2"],
+    "focus": ["at"],
+    "show": {"kind": "missing", "options": ["at", "on"]},
+    "text_es": "La hora lleva «at»: «at eight». El día lleva «on»: «on Monday».",
+    "why_es": "En español decimos «a las ocho» y «el lunes». En inglés cada uno lleva su palabra: at antes de la hora y on antes del día. «I start at eight», «I don't work on Sundays»."
+  },
+  "hunt": [
+    {"en": "hours", "es": "horas", "say": "AU-ers"},
+    {"en": "near", "es": "cerca de", "say": "nir"},
+    {"en": "opening hours", "es": "horario de atención", "say": "OU-pe-ning AU-ers", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "fill_gap", "phrase": "p3", "gap": "There's", "options": ["There's", "My", "I"]},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "at", "options": ["at", "near", "a"]}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "How many hours do you work?", "es": "¿Cuántas horas trabajas?", "say": "jau ME-ni AU-ers du iu uerk", "answer": "p1", "keywords": ["hours"]},
+    {"id": "q2", "en": "What time do you start?", "es": "¿A qué hora empiezas?", "say": "uat taim du iu start", "answer": "p2", "keywords": ["start"]},
+    {"id": "q3", "en": "What's near your house?", "es": "¿Qué hay cerca de tu casa?", "say": "uats nir ior jaus", "answer": "p3", "keywords": ["near"]}
+  ],
+  "review": [
+    {"lesson": "trades-5", "phrase": "p1"},
+    {"lesson": "trades-1", "phrase": "p3"},
+    {"lesson": "trades-4", "phrase": "p1"}
+  ]
+}

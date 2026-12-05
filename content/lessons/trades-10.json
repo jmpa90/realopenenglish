@@ -1,0 +1,84 @@
+{
+  "format": 2,
+  "id": "trades-10",
+  "topic": "trades",
+  "lesson": 10,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "¿Terminaste el trabajo?",
+  "goal_es": "Vas a poder preguntar si alguien terminó el trabajo o cortó la luz, y contar cuándo no trabajaste, qué no alcanzaste a hacer y a qué hora te acostaste.",
+  "slots": [
+    {"id": "didntw", "type": "choice", "ask_es": "¿Qué día no trabajaste hace poco?", "options": [
+      {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+      {"en": "today", "es": "hoy", "say": "tu-DEI"},
+      {"en": "last night", "es": "anoche", "say": "last nait"},
+      {"en": "on Sunday", "es": "el domingo", "say": "on SAN-dei"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"},
+      {"en": "last weekend", "es": "el fin de semana pasado", "say": "last UIIK-end"}
+    ]},
+    {"id": "notime", "type": "choice", "ask_es": "En tu último día de trabajo, ¿qué no alcanzaste a hacer?", "options": [
+      {"en": "eat", "es": "comer", "say": "iit"},
+      {"en": "rest", "es": "descansar", "say": "rest"},
+      {"en": "finish", "es": "terminar", "say": "FI-nish"},
+      {"en": "clean up", "es": "ordenar", "say": "kliin ap"},
+      {"en": "have lunch", "es": "almorzar", "say": "jav lanch"},
+      {"en": "call home", "es": "llamar a la casa", "say": "kol joum"}
+    ]},
+    {"id": "bedt", "type": "choice", "ask_es": "¿A qué hora te acostaste anoche?", "options": [
+      {"en": "early", "es": "temprano", "say": "ER-li"},
+      {"en": "late", "es": "tarde", "say": "leit"},
+      {"en": "at ten", "es": "a las diez", "say": "at ten"},
+      {"en": "at eleven", "es": "a las once", "say": "at i-LE-ven"},
+      {"en": "at midnight", "es": "a medianoche", "say": "at MID-nait"},
+      {"en": "after midnight", "es": "después de medianoche", "say": "AF-ter MID-nait"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Did you finish the job?", "es": "¿Terminaste el trabajo?", "say": "did iu FI-nish de yab"},
+    {"id": "p2", "en": "I didn't work {didntw}.", "es": "No trabajé {didntw}.", "say": "ai DI-dent uerk {didntw}"},
+    {"id": "p3", "en": "I didn't have time to {notime}.", "es": "No alcancé a {notime}.", "say": "ai DI-dent jav taim tu {notime}"},
+    {"id": "p4", "en": "Did you turn off the power?", "es": "¿Cortaste la luz?", "say": "did iu tern of de PAU-er"},
+    {"id": "p5", "en": "I went to bed {bedt}.", "es": "Me acosté {bedt}.", "say": "ai uent tu bed {bedt}"}
+  ],
+  "words": [
+    {"en": "Did you", "es": "¿tú…? (en pasado)", "say": "did iu", "note_es": "Did no se traduce: avisa que la pregunta es sobre algo que ya pasó."},
+    {"en": "finish", "es": "terminar", "say": "FI-nish"},
+    {"en": "I didn't", "es": "yo no… (en pasado)", "say": "ai DI-dent"},
+    {"en": "have time", "es": "tener tiempo", "say": "jav taim"},
+    {"en": "turn off", "es": "apagar, cortar", "say": "tern of"},
+    {"en": "the power", "es": "la luz, la corriente", "say": "de PAU-er"},
+    {"en": "bed", "es": "cama", "say": "bed"}
+  ],
+  "tip": {
+    "id": "did-question",
+    "title_es": "Did para preguntar por lo que ya pasó",
+    "scene_es": "Le preguntas a alguien si terminó el trabajo.",
+    "phrases": ["p1"],
+    "focus": ["Did"],
+    "show": {"kind": "missing", "options": ["Did", "Do"]},
+    "text_es": "Para preguntar por lo que ya pasó, la pregunta empieza con «Did».",
+    "why_es": "Do you abre una pregunta de hoy: «Do you work?», «¿Trabajas?». Did you abre una pregunta de lo que ya pasó: «Did you finish the job?», «¿Terminaste el trabajo?». La acción queda igual, finish; el pasado lo lleva did."
+  },
+  "hunt": [
+    {"en": "finish", "es": "terminar", "say": "FI-nish"},
+    {"en": "power", "es": "luz, corriente", "say": "PAU-er"},
+    {"en": "all done", "es": "todo listo", "say": "ol dan", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_phrase", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "didn't", "options": ["didn't", "did", "finish"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Did you work yesterday?", "es": "¿Trabajaste ayer?", "say": "did iu uerk IES-ter-dei", "answer": "p2", "keywords": ["didn't"]},
+    {"id": "q2", "en": "Did you have time to eat?", "es": "¿Alcanzaste a comer?", "say": "did iu jav taim tu iit", "answer": "p3", "keywords": ["time"]},
+    {"id": "q3", "en": "When did you go to bed?", "es": "¿A qué hora te acostaste?", "say": "uen did iu gou tu bed", "answer": "p5", "keywords": ["bed"]}
+  ],
+  "review": [
+    {"lesson": "trades-9", "phrase": "p1"},
+    {"lesson": "trades-8", "phrase": "p2"},
+    {"lesson": "trades-7", "phrase": "p2"}
+  ]
+}

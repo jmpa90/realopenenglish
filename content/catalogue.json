@@ -130,7 +130,7 @@
       "keywords": ["profesor*", "profe", "profes", "docente*", "docencia", "maestra", "educador*", "parvulari*", "colegio*", "liceo", "escuela*", "jardin infantil", "sala cuna", "alumno*", "alumna*", "hago clases", "dar clases", "doy clases", "clases particulares", "pedagog*", "asistente de aula", "asistente de la educacion", "inspector*", "academic*", "tutor*", "capacita*", "relator*", "psicopedagog*", "educacion diferencial", "ensen*"]
     },
     {
-      "id": "trades", "kind": "job", "name_es": "Construcción y oficios", "emoji": "🔧", "sessions": 3,
+      "id": "trades", "kind": "job", "name_es": "Construcción y oficios", "emoji": "🔧", "sessions": 12,
       "search_en": ["construction time lapse", "how to fix"],
       "keywords": ["construccion", "construir", "constructor*", "obra", "obras", "maestro", "maestros", "albanil*", "electricista*", "electricidad", "gasfiter*", "plomer*", "carpinter*", "soldador*", "soldadura", "soldar", "pintor*", "jornal*", "contratista*", "ceramista*", "instalador*", "mantencion", "mantenimiento", "reparacion*", "reparar", "arreglar", "arreglo*", "herramienta*", "taladro", "operario*", "operador*", "fabrica", "bodega", "bodeguero", "mineria", "minero*", "mina", "faena*", "turnos", "prevencion de riesgos", "prevencionista*", "topograf*", "arquitect*", "guardia*", "seguridad"],
       "broad": ["mineria", "minero*", "mina", "prevencion de riesgos", "prevencionista*", "topograf*", "arquitect*", "guardia*", "seguridad"]

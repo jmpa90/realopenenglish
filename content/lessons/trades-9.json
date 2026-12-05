@@ -1,0 +1,95 @@
+{
+  "format": 2,
+  "id": "trades-9",
+  "topic": "trades",
+  "lesson": 9,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que hice en el trabajo",
+  "goal_es": "Vas a poder contar cuándo trabajaste, qué herramienta usaste, a qué hora terminaste, con quién hablaste y qué hiciste después.",
+  "slots": [
+    {"id": "wwhen", "type": "choice", "ask_es": "¿Cuándo fue la última vez que trabajaste?", "options": [
+      {"en": "today", "es": "hoy", "say": "tu-DEI"},
+      {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
+      {"en": "last night", "es": "anoche", "say": "last nait"},
+      {"en": "on Monday", "es": "el lunes", "say": "on MAN-dei"},
+      {"en": "on Friday", "es": "el viernes", "say": "on FRAI-dei"},
+      {"en": "last weekend", "es": "el fin de semana pasado", "say": "last UIIK-end"},
+      {"en": "last week", "es": "la semana pasada", "say": "last uiik"}
+    ]},
+    {"id": "tool", "type": "choice", "ask_es": "¿Qué herramienta usas más?", "options": [
+      {"en": "a drill", "es": "un taladro", "say": "a dril"},
+      {"en": "a hammer", "es": "un martillo", "say": "a JA-mer"},
+      {"en": "a screwdriver", "es": "un destornillador", "say": "a SKRU-drai-ver"},
+      {"en": "pliers", "es": "alicates", "say": "PLAI-ers"},
+      {"en": "a wrench", "es": "una llave de tuercas", "say": "a rench"},
+      {"en": "a brush", "es": "una brocha", "say": "a brash"},
+      {"en": "a welding machine", "es": "una soldadora", "say": "a UEL-ding ma-SHIIN"},
+      {"en": "a tape measure", "es": "una huincha de medir", "say": "a teip ME-yer"}
+    ]},
+    {"id": "fin", "type": "choice", "ask_es": "Ese día, ¿cuándo terminaste?", "options": [
+      {"en": "early", "es": "temprano", "say": "ER-li"},
+      {"en": "late", "es": "tarde", "say": "leit"},
+      {"en": "at five", "es": "a las cinco", "say": "at faiv"},
+      {"en": "at six", "es": "a las seis", "say": "at siks"},
+      {"en": "at seven", "es": "a las siete", "say": "at SE-ven"},
+      {"en": "at night", "es": "de noche", "say": "at nait"}
+    ]},
+    {"id": "talked", "type": "choice", "ask_es": "Ese día, ¿con quién hablaste?", "options": [
+      {"en": "a client", "es": "con un cliente", "say": "a KLAI-ent"},
+      {"en": "my team", "es": "con mi equipo", "say": "mai tiim"},
+      {"en": "my helper", "es": "con mi ayudante", "say": "mai JEL-per"},
+      {"en": "my coworkers", "es": "con mis compañeros", "say": "mai KOU-uer-kers"},
+      {"en": "my family", "es": "con mi familia", "say": "mai FA-mi-li"},
+      {"en": "many people", "es": "con mucha gente", "say": "ME-ni PII-pol"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I worked {wwhen}.", "es": "Trabajé {wwhen}.", "say": "ai uerkt {wwhen}"},
+    {"id": "p2", "en": "I used {tool}.", "es": "Usé {tool}.", "say": "ai iusd {tool}"},
+    {"id": "p3", "en": "I finished {fin}.", "es": "Terminé {fin}.", "say": "ai FI-nisht {fin}"},
+    {"id": "p4", "en": "I talked to {talked}.", "es": "Hablé {talked}.", "say": "ai tokt tu {talked}"},
+    {"id": "p5", "en": "I went home and slept.", "es": "Me fui a la casa y dormí.", "say": "ai uent joum and slept"}
+  ],
+  "words": [
+    {"en": "worked", "es": "trabajé", "say": "uerkt"},
+    {"en": "used", "es": "usé", "say": "iusd"},
+    {"en": "finished", "es": "terminé", "say": "FI-nisht"},
+    {"en": "talked to", "es": "hablé con", "say": "tokt tu"},
+    {"en": "went home", "es": "me fui a la casa", "say": "uent joum"},
+    {"en": "and", "es": "y", "say": "and"},
+    {"en": "slept", "es": "dormí", "say": "slept"}
+  ],
+  "tip": {
+    "id": "past-ed",
+    "title_es": "Lo que ya pasó lleva -ed",
+    "scene_es": "Cuentas cuándo trabajaste.",
+    "phrases": ["p1"],
+    "focus": ["worked"],
+    "show": {"kind": "missing", "options": ["worked", "work"]},
+    "text_es": "Para lo que ya pasó, la acción suma «-ed»: «I work» pasa a «I worked».",
+    "why_es": "En español cambia el final: trabajo, trabajé. En inglés muchas acciones suman -ed para el pasado: work, worked; use, used; finish, finished. Otras cambian enteras, como go, que pasa a went."
+  },
+  "hunt": [
+    {"en": "worked", "es": "trabajé", "say": "uerkt"},
+    {"en": "finished", "es": "terminé", "say": "FI-nisht"},
+    {"en": "good job", "es": "buen trabajo", "say": "gud yab", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "used", "options": ["used", "went", "talked"]},
+    {"type": "order_words", "phrase": "p3"},
+    {"type": "choose_phrase", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "When did you work?", "es": "¿Cuándo trabajaste?", "say": "uen did iu uerk", "answer": "p1", "keywords": ["worked"]},
+    {"id": "q2", "en": "What did you use?", "es": "¿Qué usaste?", "say": "uat did iu ius", "answer": "p2", "keywords": ["used"]},
+    {"id": "q3", "en": "When did you finish?", "es": "¿Cuándo terminaste?", "say": "uen did iu FI-nish", "answer": "p3", "keywords": ["finished"]}
+  ],
+  "review": [
+    {"lesson": "trades-8", "phrase": "p1"},
+    {"lesson": "trades-7", "phrase": "p1"},
+    {"lesson": "trades-8", "phrase": "p2"}
+  ]
+}
