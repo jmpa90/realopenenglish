@@ -1,0 +1,53 @@
+{
+  "format": 2,
+  "id": "reading-27",
+  "topic": "reading",
+  "lesson": 27,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Mi semana de lectura",
+  "goal_es": "Vas a poder decir cada cuánto tratas de leer en inglés, cuánto rato lees normalmente, qué haces después de almorzar y qué lees en la mañana.",
+  "slots": [
+    {"id": "enfreq", "type": "choice", "ask_es": "¿Cada cuánto tratas de leer algo en inglés?", "options": [{"en": "every day", "es": "todos los días", "say": "EV-ri dei"}, {"en": "once a week", "es": "una vez a la semana", "say": "uans a uiik"}, {"en": "twice a week", "es": "dos veces a la semana", "say": "tuais a uiik"}, {"en": "on weekends", "es": "los fines de semana", "say": "on UIIK-ends"}, {"en": "sometimes", "es": "a veces", "say": "SAM-taims"}]},
+    {"id": "mins", "type": "choice", "ask_es": "Cuando lees, ¿cuánto rato lees de una vez?", "options": [{"en": "ten minutes", "es": "diez minutos", "say": "ten MI-nits"}, {"en": "twenty minutes", "es": "veinte minutos", "say": "TUEN-ti MI-nits"}, {"en": "half an hour", "es": "media hora", "say": "jaf an AU-er"}, {"en": "an hour", "es": "una hora", "say": "an AU-er"}, {"en": "two hours", "es": "dos horas", "say": "tu AU-ers"}]},
+    {"id": "afterlunch", "type": "choice", "ask_es": "¿Qué haces después de almorzar?", "options": [{"en": "read a little", "es": "leo un poco", "say": "riid a LI-tol"}, {"en": "rest", "es": "descanso", "say": "rest"}, {"en": "take a nap", "es": "duermo siesta", "say": "teik a nap"}, {"en": "work", "es": "trabajo", "say": "uerk"}, {"en": "watch TV", "es": "veo tele", "say": "uach ti-VII"}, {"en": "wash the dishes", "es": "lavo la loza", "say": "uash de DI-shis"}]},
+    {"id": "mread", "type": "choice", "ask_es": "¿Qué lees en la mañana?", "options": [{"en": "the news", "es": "las noticias", "say": "de nus"}, {"en": "my messages", "es": "mis mensajes", "say": "mai ME-si-yis"}, {"en": "my email", "es": "mi correo", "say": "mai II-meil"}, {"en": "the Bible", "es": "la Biblia", "say": "de BAI-bol"}, {"en": "a few pages", "es": "unas páginas", "say": "a fiu PEI-yis"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I try to read in English {enfreq}.", "es": "Trato de leer en inglés {enfreq}.", "say": "ai trai tu riid in IN-glish {enfreq}"},
+    {"id": "p2", "en": "I usually read for {mins}.", "es": "Normalmente leo durante {mins}.", "say": "ai IU-yu-a-li riid for {mins}"},
+    {"id": "p3", "en": "How often do you read?", "es": "¿Cada cuánto lees?", "say": "jau O-fen du iu riid", "reply": {"en": "Every night, before bed.", "es": "Todas las noches, antes de dormir.", "say": "EV-ri nait bi-FOR bed"}},
+    {"id": "p4", "en": "After lunch, I {afterlunch}.", "es": "Después de almorzar, {afterlunch}.", "say": "AF-ter lanch ai {afterlunch}"},
+    {"id": "p5", "en": "Every morning, I read {mread}.", "es": "Todas las mañanas leo {mread}.", "say": "EV-ri MOR-ning ai riid {mread}"}
+  ],
+  "words": [
+    {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
+    {"en": "I try to", "es": "trato de", "say": "ai trai tu"},
+    {"en": "After lunch", "es": "después de almorzar", "say": "AF-ter lanch"},
+    {"en": "Every morning", "es": "todas las mañanas", "say": "EV-ri MOR-ning"}
+  ],
+  "tip": {"id": "usually", "title_es": "Usually va antes de la acción", "scene_es": "Cuentas cuánto rato lees normalmente.", "phrases": ["p2"], "focus": ["usually"], "show": {"kind": "place"}, "text_es": "«Usually» va entre «I» y la acción: «I usually read»."},
+  "hunt": [
+    {"en": "How often", "es": "cada cuánto", "say": "jau O-fen"},
+    {"en": "every morning", "es": "todas las mañanas", "say": "EV-ri MOR-ning"},
+    {"en": "page turner", "es": "libro que no puedes soltar", "say": "peich TER-ner", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "usually", "options": ["usually", "often", "after"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "morning", "options": ["morning", "lunch", "often"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Do you read in English every day?", "es": "¿Lees en inglés todos los días?", "say": "du iu riid in IN-glish EV-ri dei", "answer": "p1", "keywords": ["try", "english"]},
+    {"id": "q2", "en": "How long do you usually read?", "es": "¿Cuánto rato lees, normalmente?", "say": "jau long du iu IU-yu-a-li riid", "answer": "p2", "keywords": ["usually", "for"]},
+    {"id": "q3", "en": "What do you do after lunch?", "es": "¿Qué haces después de almorzar?", "say": "uat du iu du AF-ter lanch", "answer": "p4", "keywords": ["after"]}
+  ],
+  "review": [
+    {"lesson": "reading-25", "phrase": "p1"},
+    {"lesson": "reading-7", "phrase": "p3"},
+    {"lesson": "reading-3", "phrase": "p2"}
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "format": 2,
+  "id": "reading-33",
+  "topic": "reading",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En la librería",
+  "goal_es": "Vas a poder pedir un libro en una librería, decir qué andas buscando, preguntar dónde están los libros nuevos, pedir una bolsa y dar las gracias.",
+  "slots": [
+    {"id": "buy", "type": "choice", "ask_es": "¿Qué te gustaría comprar en una librería?", "options": [{"en": "this book", "es": "este libro", "say": "dis buk"}, {"en": "a novel", "es": "una novela", "say": "a NA-vel"}, {"en": "a comic", "es": "un cómic", "say": "a KA-mik"}, {"en": "a notebook", "es": "un cuaderno", "say": "a NOUT-buk"}, {"en": "a dictionary", "es": "un diccionario", "say": "a DIK-sho-ne-ri"}, {"en": "a magazine", "es": "una revista", "say": "a MA-ga-siin"}]},
+    {"id": "section", "type": "choice", "ask_es": "¿Qué buscas en una librería?", "options": [{"en": "books in English", "es": "libros en inglés", "say": "buks in IN-glish"}, {"en": "easy books", "es": "libros fáciles", "say": "II-si buks"}, {"en": "novels", "es": "novelas", "say": "NA-vels"}, {"en": "comics", "es": "cómics", "say": "KA-miks"}, {"en": "history books", "es": "libros de historia", "say": "JIS-to-ri buks"}, {"en": "a gift", "es": "un regalo", "say": "a guift"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "I'd like {buy}, please.", "es": "Quisiera {buy}, por favor.", "say": "aid laik {buy} pliis"},
+    {"id": "p2", "en": "I'm looking for {section}.", "es": "Estoy buscando {section}.", "say": "aim LU-king for {section}"},
+    {"id": "p3", "en": "Excuse me, where are the new books?", "es": "Perdón, ¿dónde están los libros nuevos?", "say": "ik-SKIUS mi uer ar de nu buks", "reply": {"en": "They're over there.", "es": "Están por allá.", "say": "der OU-ver der"}},
+    {"id": "p4", "en": "Can I have a bag, please?", "es": "¿Me das una bolsa, por favor?", "say": "kan ai jav a bag pliis", "reply": {"en": "Of course. Here you are.", "es": "Claro. Aquí está.", "say": "ov kors jir iu ar"}},
+    {"id": "p5", "en": "Thank you very much.", "es": "Muchas gracias.", "say": "zank iu VE-ri mach"}
+  ],
+  "words": [
+    {"en": "I'd like", "es": "quisiera", "say": "aid laik", "note_es": "Es más amable que I want."},
+    {"en": "Excuse me", "es": "perdón, disculpa", "say": "ik-SKIUS mi", "note_es": "Para llamar la atención de alguien antes de preguntar."},
+    {"en": "bag", "es": "bolsa", "say": "bag"},
+    {"en": "Thank you", "es": "gracias", "say": "zank iu"}
+  ],
+  "tip": {"id": "id-like", "title_es": "Para pedir con amabilidad: I'd like", "scene_es": "Compras un libro en una librería.", "phrases": ["p1"], "focus": ["I'd like"], "show": {"kind": "missing", "options": ["I'd like", "I like"]}, "text_es": "«I like» es «me gusta». Para pedir algo se dice «I'd like»: quisiera."},
+  "hunt": [
+    {"en": "I'd like", "es": "quisiera", "say": "aid laik"},
+    {"en": "Excuse me", "es": "perdón, disculpa", "say": "ik-SKIUS mi"},
+    {"en": "new arrivals", "es": "novedades", "say": "nu a-RAI-vols", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "looking", "options": ["looking", "like", "have"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "Thank", "options": ["Thank", "Excuse", "please"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "Can I help you?", "es": "¿Te puedo ayudar?", "say": "kan ai jelp iu", "answer": "p1", "keywords": ["like", "please"]},
+    {"id": "q2", "en": "What book are you looking for?", "es": "¿Qué libro estás buscando?", "say": "uat buk ar iu LU-king for", "answer": "p2", "keywords": ["looking"]},
+    {"id": "q3", "en": "Is that all?", "es": "¿Eso es todo?", "say": "is dat ol", "answer": "p5", "keywords": ["thank"]}
+  ],
+  "review": [
+    {"lesson": "reading-31", "phrase": "p2"},
+    {"lesson": "reading-19", "phrase": "p2"},
+    {"lesson": "reading-3", "phrase": "p1"}
+  ]
+}

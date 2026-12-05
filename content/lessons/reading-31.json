@@ -1,0 +1,51 @@
+{
+  "format": 2,
+  "id": "reading-31",
+  "topic": "reading",
+  "lesson": 31,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una llamada mientras leo",
+  "goal_es": "Vas a poder decir en una llamada que estás leyendo, qué andas buscando y qué estás haciendo ahora, y preguntar qué hace la otra persona.",
+  "slots": [
+    {"id": "lookfor", "type": "choice", "ask_es": "¿Qué andas buscando en estos días?", "options": [{"en": "a good book", "es": "un buen libro", "say": "a gud buk"}, {"en": "a new book", "es": "un libro nuevo", "say": "a nu buk"}, {"en": "my glasses", "es": "mis lentes", "say": "mai GLA-sis"}, {"en": "a gift", "es": "un regalo", "say": "a guift"}, {"en": "my keys", "es": "mis llaves", "say": "mai kiis"}]},
+    {"id": "doingnow", "type": "choice", "ask_es": "¿Qué estás haciendo ahora mismo?", "options": [{"en": "studying English", "es": "estudiando inglés", "say": "STA-di-ing IN-glish"}, {"en": "reading", "es": "leyendo", "say": "RII-ding"}, {"en": "resting", "es": "descansando", "say": "RES-ting"}, {"en": "having tea", "es": "tomando once", "say": "JA-ving tii"}, {"en": "cooking", "es": "cocinando", "say": "KU-king"}, {"en": "working", "es": "trabajando", "say": "UER-king"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "Are you reading right now?", "es": "¿Estás leyendo ahora mismo?", "say": "ar iu RII-ding rait nau", "reply": {"en": "Yes, I am. It's a great book.", "es": "Sí. Es un libro muy bueno.", "say": "ies ai am its a greit buk"}},
+    {"id": "p2", "en": "I'm looking for {lookfor}.", "es": "Estoy buscando {lookfor}.", "say": "aim LU-king for {lookfor}"},
+    {"id": "p3", "en": "I'm still {doingnow}.", "es": "Todavía estoy {doingnow}.", "say": "aim stil {doingnow}"},
+    {"id": "p4", "en": "Sorry, I'm busy. I'm reading.", "es": "Perdón, estoy [ocupado/a]. Estoy leyendo.", "say": "SA-ri aim BI-si aim RII-ding"},
+    {"id": "p5", "en": "What are you doing?", "es": "¿Qué estás haciendo?", "say": "uat ar iu DU-ing", "reply": {"en": "I'm making tea.", "es": "Estoy preparando té.", "say": "aim MEI-king tii"}}
+  ],
+  "words": [
+    {"en": "looking for", "es": "buscando", "say": "LU-king for"},
+    {"en": "still", "es": "todavía", "say": "stil"},
+    {"en": "busy", "es": "[ocupado/a]", "say": "BI-si"},
+    {"en": "doing", "es": "haciendo", "say": "DU-ing"}
+  ],
+  "tip": {"id": "im-ing", "title_es": "Estoy: I'm, y la acción con ing", "scene_es": "Te llaman y cuentas qué estás haciendo.", "phrases": ["p2", "p3"], "focus": ["I'm"], "show": {"kind": "missing", "options": ["I'm", "I"]}, "text_es": "«Estoy buscando» son dos piezas: «I'm» y «looking». Sin «I'm» no se entiende."},
+  "hunt": [
+    {"en": "looking for", "es": "buscando", "say": "LU-king for"},
+    {"en": "busy", "es": "[ocupado/a]", "say": "BI-si"},
+    {"en": "do not disturb", "es": "no molestar", "say": "du nat dis-TERB", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "looking", "options": ["looking", "doing", "busy"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "doing", "options": ["doing", "looking", "still"]},
+    {"type": "order_words", "phrase": "p2"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What are you looking for?", "es": "¿Qué estás buscando?", "say": "uat ar iu LU-king for", "answer": "p2", "keywords": ["looking"]},
+    {"id": "q2", "en": "What are you doing now?", "es": "¿Qué estás haciendo ahora?", "say": "uat ar iu DU-ing nau", "answer": "p3", "keywords": ["still"]},
+    {"id": "q3", "en": "Are you busy?", "es": "¿Estás [ocupado/a]?", "say": "ar iu BI-si", "answer": "p4", "keywords": ["busy"]}
+  ],
+  "review": [
+    {"lesson": "reading-29", "phrase": "p1"},
+    {"lesson": "reading-29", "phrase": "p2"},
+    {"lesson": "reading-25", "phrase": "p1"}
+  ]
+}

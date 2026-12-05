@@ -1,0 +1,57 @@
+{
+  "format": 2,
+  "id": "reading-21",
+  "topic": "reading",
+  "lesson": 21,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Lo que lee esa persona",
+  "goal_es": "Vas a poder contar qué lee la persona con la que hablas de libros, dónde vive y qué no le gusta leer.",
+  "slots": [
+    {"id": "buddy", "name_of": "person", "type": "name", "max": 15, "ask_es": "¿Cómo se llama alguien con quien hablas de lo que lees?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa"},
+    {"id": "breads", "type": "choice", "ask_es": "¿Qué lee esa persona?", "options": [{"en": "novels", "es": "novelas", "say": "NA-vels"}, {"en": "the news", "es": "las noticias", "say": "de nus"}, {"en": "comics", "es": "cómics", "say": "KA-miks"}, {"en": "history books", "es": "libros de historia", "say": "JIS-to-ri buks"}, {"en": "poetry", "es": "poesía", "say": "POU-e-tri"}, {"en": "magazines", "es": "revistas", "say": "MA-ga-siins"}, {"en": "everything", "es": "de todo", "say": "EV-ri-zing"}, {"en": "very little", "es": "muy poco", "say": "VE-ri LI-tol"}]},
+    {"id": "blives", "type": "choice", "ask_es": "¿Dónde vive esa persona?", "options": [{"en": "near me", "es": "cerca de mí", "say": "nir mi"}, {"en": "with me", "es": "conmigo", "say": "uiz mi"}, {"en": "in my city", "es": "en mi ciudad", "say": "in mai SI-ti"}, {"en": "far away", "es": "lejos", "say": "far a-UEI"}, {"en": "in another country", "es": "en otro país", "say": "in a-NA-der KAN-tri"}]},
+    {"id": "bdis", "type": "choice", "ask_es": "¿Qué no le gusta leer?", "options": [{"en": "horror books", "es": "los libros de terror", "say": "JO-rer buks"}, {"en": "sad stories", "es": "las historias tristes", "say": "sad STO-ris"}, {"en": "long books", "es": "los libros largos", "say": "long buks"}, {"en": "poems", "es": "los poemas", "say": "POU-ems"}, {"en": "e-books", "es": "los libros digitales", "say": "II-buks"}, {"en": "the news", "es": "las noticias", "say": "de nus"}]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "{buddy} reads {breads}.", "es": "{buddy} lee {breads}.", "say": "{buddy} riids {breads}"},
+    {"id": "p2", "en": "{he} lives {blives}.", "es": "Vive {blives}.", "say": "{he} livs {blives}"},
+    {"id": "p3", "en": "{he} doesn't like {bdis}.", "es": "No le gustan {bdis}.", "say": "{he} DA-sent laik {bdis}"},
+    {"id": "p4", "en": "Do you read on your phone?", "es": "¿Lees en el celular?", "say": "du iu riid on ior foun", "reply": {"en": "Yes, every day.", "es": "Sí, todos los días.", "say": "ies EV-ri dei"}},
+    {"id": "p5", "en": "We don't always like the same books.", "es": "No siempre nos gustan los mismos libros.", "say": "ui dount OL-ueis laik de seim buks"}
+  ],
+  "words": [
+    {"en": "He", "es": "él", "say": "ji", "note_es": "La página pone He si es él y She si es ella."},
+    {"en": "reads", "es": "lee", "say": "riids", "note_es": "Yo: I read. Otra persona: reads."},
+    {"en": "lives", "es": "vive", "say": "livs"},
+    {"en": "doesn't like", "es": "no le gusta", "say": "DA-sent laik"},
+    {"en": "on your phone", "es": "en el celular", "say": "on ior foun"},
+    {"en": "We", "es": "nosotros, nosotras", "say": "ui"},
+    {"en": "same", "es": "mismo, misma", "say": "seim"}
+  ],
+  "tip": {"id": "third-s", "title_es": "Cuando hablas de otra persona, una s", "scene_es": "Cuentas qué lee esa persona.", "phrases": ["p1"], "focus": ["reads"], "show": {"kind": "missing", "options": ["reads", "read"]}, "text_es": "Yo: «I read». Otra persona: «reads», con «s» al final."},
+  "sound": {"id": "final", "title_es": "La s del final se oye", "text_es": "La s final de reads se dice. Sin ella, parece que hablas de ti.", "words": [{"en": "reads", "say": "riids", "mark": "s", "mark_say": "s"}]},
+  "hunt": [
+    {"en": "reads", "es": "lee", "say": "riids"},
+    {"en": "lives", "es": "vive", "say": "livs"},
+    {"en": "must read", "es": "imperdible", "say": "mast riid", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p2", "gap": "lives", "options": ["lives", "reads", "same"]},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "order_words", "phrase": "p4"},
+    {"type": "fill_gap", "phrase": "p5", "gap": "same", "options": ["same", "reads", "lives"]},
+    {"type": "order_words", "phrase": "p1"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What does {buddy} read?", "es": "¿Qué lee {buddy}?", "say": "uat das {buddy} riid", "answer": "p1", "keywords": ["reads"]},
+    {"id": "q2", "en": "Where does {buddy} live?", "es": "¿Dónde vive {buddy}?", "say": "uer das {buddy} liv", "answer": "p2", "keywords": ["lives"]},
+    {"id": "q3", "en": "What doesn't {buddy} like?", "es": "¿Qué no le gusta a {buddy}?", "say": "uat DA-sent {buddy} laik", "answer": "p3", "keywords": ["doesn't"]}
+  ],
+  "review": [
+    {"lesson": "reading-5", "phrase": "p1"},
+    {"lesson": "reading-5", "phrase": "p2"},
+    {"lesson": "reading-4", "phrase": "p2"}
+  ]
+}
