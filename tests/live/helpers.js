@@ -26,7 +26,9 @@ function contextOptions(o) {
   if (o.userAgent) d.userAgent = o.userAgent;
   if (o.reducedMotion) d.reducedMotion = o.reducedMotion;
   if (ENGINE === 'firefox') delete d.isMobile;
-  return Object.assign(d, { locale: 'es-CL' });
+  // The service worker (sw.js) only where a section asks for it (o.sw): elsewhere the walk sees the network as before,
+  // and its routes (test audio, the lesson generator off) reach every request in every engine.
+  return Object.assign(d, { locale: 'es-CL', serviceWorkers: o.sw ? 'allow' : 'block' });
 }
 const BASE = (process.argv[2] || 'http://localhost:8765').replace(/\/$/, '');
 const SHOTS = process.env.SHOTS || '';

@@ -27,6 +27,10 @@ without the owner, and a private repository (so "free for open source" programme
 
 **Adopted so far** (what was built is in `docs/architecture.md`):
 
+- Action 7, 5 Dec 2026: a hand-written service worker (`sw.js`, no Workbox: range requests and size limits took about
+  twenty lines), the manifest and icons, the install card after the first class, the daily reminder by Web Push
+  through our own API (VAPID signed in plain Python, no payload) and the offline screens. `docs/pwa.md`.
+
 - Action 2, 5 Dec 2026: the walk runs in CI in Chromium, WebKit and Firefox (six device jobs). Against the local
   server all 21 sections pass in the three engines; it found no bug in `js/`, only two assumptions of the walk
   itself (a screen 664 px high does not show the animation without scrolling; WebKit's console line for a fetch

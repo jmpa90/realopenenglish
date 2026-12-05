@@ -1,0 +1,221 @@
+/* The installable app without a browser (docs/pwa.md): js/pwa-logic.js (install steps, when the card is offered,
+   quiet updates, the lessons kept, the reminder's time, the progress carried into the iPhone app), the helpers of
+   sw.js (the shell read from index.html, where each request goes, the audio of a lesson, range requests, the
+   reminder's words) and the manifest with its icons. Run: node tests/pwa.test.js */
+'use strict';
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const zlib = require('zlib');
+
+const YE = require('../js/own.js');
+const PW = require('../js/pwa-logic.js');
+const SW = require('../sw.js');
+
+const root = path.join(__dirname, '..');
+const read = f => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
+let n = 0;
+const test = (name, fn) => { fn(); n++; console.log('ok ' + name); };
+
+const UA = {
+  iphone: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1',
+  iphoneChrome: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/126.0 Mobile/15E148 Safari/604.1',
+  pixel: 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36',
+  desktop: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
+};
+
+test('install steps by browser: iPhone Safari, iPhone Chrome, the native prompt, the Android menu, in-app, installed', () => {
+  assert.strictEqual(PW.installMode({ ios: true, ua: UA.iphone }), 'ios');
+  assert.strictEqual(PW.installMode({ ios: true, ua: UA.iphoneChrome }), 'iosOther');
+  assert.strictEqual(PW.installMode({ ua: UA.pixel, prompt: true }), 'prompt');
+  assert.strictEqual(PW.installMode({ ua: UA.pixel }), 'android');
+  assert.strictEqual(PW.installMode({ ua: UA.desktop }), 'none');
+  assert.strictEqual(PW.installMode({ ua: UA.desktop, prompt: true }), 'prompt');
+  // WhatsApp's browser never installs, whatever else is true: it points to Safari or Chrome.
+  assert.strictEqual(PW.installMode({ inApp: true, ios: true, ua: UA.iphone, prompt: true }), 'in-app');
+  assert.strictEqual(PW.installMode({ standalone: true, inApp: true, ios: true }), 'installed');
+});
+
+test('the install card: after the first finished class, never before, never again once dismissed or installed', () => {
+  assert.strictEqual(PW.offerInstall({ classes: 0, mode: 'ios' }), false);
+  assert.strictEqual(PW.offerInstall({ classes: 1, mode: 'ios' }), true);
+  assert.strictEqual(PW.offerInstall({ classes: 7, mode: 'prompt' }), true);
+  assert.strictEqual(PW.offerInstall({ classes: 1, mode: 'in-app' }), true, 'in-app shows the way to Safari or Chrome');
+  assert.strictEqual(PW.offerInstall({ classes: 3, mode: 'ios', dismissed: true }), false);
+  assert.strictEqual(PW.offerInstall({ classes: 3, mode: 'installed' }), false);
+  assert.strictEqual(PW.offerInstall({ classes: 3, mode: 'none' }), false);
+});
+
+test('a new version takes over only on a quiet screen, never in a class', () => {
+  for (const v of ['landing', 'hoy', 'frases', 'avance', 'yo', 'boot']) assert.ok(PW.quiet(v), v);
+  for (const v of ['lesson', 'class', 'onb', 'gate', 'animal', 'topics']) assert.ok(!PW.quiet(v), v);
+});
+
+test('the reminder time: rounded down to the quarter hour, anything else refused', () => {
+  assert.strictEqual(PW.roundTime('19:07'), '19:00');
+  assert.strictEqual(PW.roundTime('7:59'), '07:45');
+  assert.strictEqual(PW.roundTime('23:59:00'), '23:45');
+  for (const bad of ['', '24:00', '19', '7pm', null, '19:60']) assert.strictEqual(PW.roundTime(bad), null, String(bad));
+  assert.deepStrictEqual([...PW.keyBytes('BAEC_-8')], [4, 1, 2, 255, 239]);
+});
+
+test('the progress carried from Safari into the iPhone app: the same profile, accents included', () => {
+  const p = YE.newProfile();
+  p.name = 'Ñuñoa José'; p.topics = ['soccer']; p.classes.push({ lesson: 'soccer-1', date: '2026-12-05', t: 'Mi equipo y yo', n: 5, values: {} });
+  const text = PW.packProfile(p);
+  assert.ok(text.startsWith(PW.PACK) && /^[A-Za-z0-9_:-]+$/.test(text));
+  assert.deepStrictEqual(PW.unpackProfile(text), p);
+  assert.deepStrictEqual(PW.unpackProfile('  copied:\n' + text.slice(0, 40) + '\n' + text.slice(40) + ' '), p, 'line breaks of a paste are ignored');
+  for (const bad of ['', 'hola', PW.PACK, PW.PACK + '!!!', PW.PACK + Buffer.from('[1,2]').toString('base64')]) assert.strictEqual(PW.unpackProfile(bad), null, bad);
+  assert.ok(YE.migrate(PW.unpackProfile(text)).profile, 'the page accepts it as a profile');
+});
+
+test('lessons kept on the phone: the one in progress, the next in every topic, the one after, and those done', () => {
+  const cat = read('content/catalogue.json');
+  const index = { format: 2, lessons: { formula1: [1, 2, 3, 4, 5, 6], 'daily-life': [1, 2, 3, 4, 5, 6], 'data-science': [1, 2] } };
+  const p = s => '/content/lessons/' + s + '.json';
+  const u = YE.newProfile(); u.name = 'Ana'; u.topics = ['formula1', 'data-science'];
+  let k = PW.keepList(YE, u, cat, index, null, p);
+  assert.deepStrictEqual(k.lessons, [p('formula1-1'), p('data-science-1'), p('formula1-2')]);
+  assert.deepStrictEqual(k.audio, ['formula1-1', 'formula1-2'], 'the sound of the current and the next class');
+  u.classes.push({ lesson: 'formula1-1', date: '2026-12-03', n: 5, values: {} });
+  k = PW.keepList(YE, u, cat, index, 'formula1-2', p);
+  assert.strictEqual(k.lessons[0], p('formula1-2'), 'the class in progress first');
+  assert.ok(k.lessons.includes(p('formula1-1')), 'a class done stays: its phrases are reviewed');
+  assert.ok(k.lessons.includes(p('formula1-3')) || k.lessons.includes(p('daily-life-3')), 'and the one after: ' + k.lessons);
+  assert.strictEqual(k.audio.length, 2);
+  assert.ok(k.lessons.every(x => !/repaso|minuto/.test(x)), 'built reviews have no file');
+  const gen = PW.keepList(YE, u, cat, { lessons: {} }, null, p);
+  assert.deepStrictEqual(gen.lessons, [], 'nothing that is not in the index');
+});
+
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+test("the worker's shell is everything index.html loads, and every file of it exists", () => {
+  const shell = SW.shellFrom(html);
+  const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => '/' + m[1]);
+  assert.ok(scripts.length > 20);
+  for (const s of scripts) assert.ok(shell.includes(s), 'missing from the shell: ' + s);
+  for (const f of ['/manifest.webmanifest', '/assets/icons/apple-touch-icon.png', '/assets/fonts/lexend-wght.woff2', '/intro/intro.js']) assert.ok(shell.includes(f), f);
+  for (const f of shell.filter(x => x !== '/')) assert.ok(fs.existsSync(path.join(root, f)), 'the shell names a file that does not exist: ' + f);
+  for (const f of SW.CONTENT_FIXED.filter(x => !/generated|audio|index\.json/.test(x))) assert.ok(fs.existsSync(path.join(root, f)), f);
+});
+
+test('where each request goes: never /api or /auth, never another site, never anything but GET', () => {
+  const O = 'https://site.test', r = (p, mode, m) => SW.route(m || 'GET', O + p, mode || 'cors', O);
+  assert.strictEqual(r('/api/push/key'), 'skip');
+  assert.strictEqual(r('/api/interest?key=1'), 'skip');
+  assert.strictEqual(r('/auth/google/start', 'navigate'), 'skip');
+  assert.strictEqual(r('/auth/providers'), 'skip');
+  assert.strictEqual(r('/content/lessons/pets-1.json', 'cors', 'POST'), 'skip');
+  assert.strictEqual(SW.route('GET', 'https://www.youtube.com/results', 'navigate', O), 'skip');
+  assert.strictEqual(r('/sw.js'), 'skip');
+  assert.strictEqual(r('/', 'navigate'), 'app');
+  assert.strictEqual(r('/?login=error', 'navigate'), 'app');
+  assert.strictEqual(r('/privacidad.html', 'navigate'), 'page');
+  assert.strictEqual(r('/blog/aprender-ingles', 'navigate'), 'page', 'other pages of the site stay the network\'s');
+  assert.strictEqual(r('/content/lessons/pets-1.json'), 'lesson');
+  assert.strictEqual(r('/content/generated/gen-cocina/gen-cocina-1.json'), 'lesson');
+  assert.strictEqual(r('/audio/k1/idx/pets-1.json'), 'lesson');
+  assert.strictEqual(r('/audio/k1/f/abc123-s.webm'), 'audio');
+  assert.strictEqual(r('/content/index.json'), 'content');
+  assert.strictEqual(r('/content/generated/catalogue.json'), 'content');
+  assert.strictEqual(r('/audio/k1/manifest.json'), 'content');
+  assert.strictEqual(r('/js/app/home.js'), 'shell');
+  assert.strictEqual(r('/assets/avatars/bases/fox.svg'), 'assets');
+  assert.strictEqual(r('/preview/design/index.html'), 'skip');
+});
+
+test('the audio of a lesson: both speeds in the format this browser plays, capped', () => {
+  const idx = { abc: [[1], [2]], 'd_e-f': [0, 0], 'bad/key': [0, 0] };
+  assert.deepStrictEqual(SW.audioFilesOf(idx, '/audio/k1/', 'webm', 100),
+    ['/audio/k1/f/abc-n.webm', '/audio/k1/f/abc-s.webm', '/audio/k1/f/d_e-f-n.webm', '/audio/k1/f/d_e-f-s.webm']);
+  assert.strictEqual(SW.audioFilesOf(idx, '/audio/k1/', 'mp3', 3).length, 3);
+  assert.deepStrictEqual(SW.audioFilesOf(idx, '/audio/k1/', '../x', 9), []);
+  assert.deepStrictEqual(SW.audioFilesOf(null, '/audio/k1/', 'webm', 9), []);
+});
+
+test('range requests answered from a cached file', () => {
+  assert.deepStrictEqual(SW.parseRange('bytes=0-', 100), [0, 99]);
+  assert.deepStrictEqual(SW.parseRange('bytes=10-19', 100), [10, 19]);
+  assert.deepStrictEqual(SW.parseRange('bytes=90-500', 100), [90, 99]);
+  assert.deepStrictEqual(SW.parseRange('bytes=-10', 100), [90, 99]);
+  assert.strictEqual(SW.parseRange('bytes=100-', 100), null);
+  assert.strictEqual(SW.parseRange('bytes=5-2', 100), null);
+  assert.strictEqual(SW.parseRange('items=0-1', 100), null);
+});
+
+test('the reminder is gentle: short, no guilt, no streaks, no numbers', () => {
+  assert.ok(SW.REMINDERS.length >= 3);
+  for (const t of SW.REMINDERS) {
+    assert.ok(t.length <= 80, t);
+    assert.ok(!/racha|perd|olvid|falta|debes|tienes que|!|\d/i.test(t), 'not gentle: ' + t);
+  }
+  assert.strictEqual(SW.reminderText(1), SW.REMINDERS[1]);
+  assert.ok(SW.REMINDERS.includes(SW.reminderText(-5)));
+});
+
+// The width and height of a PNG file (its IHDR), and whether it has transparency (colour type 6, RGBA).
+function png(file) {
+  const b = fs.readFileSync(file);
+  assert.strictEqual(b.toString('hex', 0, 8), '89504e470d0a1a0a', file + ' is not a PNG');
+  return { w: b.readUInt32BE(16), h: b.readUInt32BE(20), alpha: b[25] === 6 || b[25] === 4, b };
+}
+// Whether any pixel of an RGBA PNG is not fully opaque (the iPhone fills such pixels with black).
+function anyClear(b) {
+  const chunks = [];
+  for (let i = 8; i < b.length;) { const len = b.readUInt32BE(i), type = b.toString('ascii', i + 4, i + 8); if (type === 'IDAT') chunks.push(b.subarray(i + 8, i + 8 + len)); i += 12 + len; }
+  const raw = zlib.inflateSync(Buffer.concat(chunks)), w = b.readUInt32BE(16), bpp = 4, stride = w * bpp + 1;
+  // Filters do not change whether alpha is 255 on the first pixel of each row after unfiltering; read it properly.
+  const h = b.readUInt32BE(20), out = Buffer.alloc(w * h * bpp);
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * stride];
+    for (let x = 0; x < w * bpp; x++) {
+      const a = raw[y * stride + 1 + x], left = x >= bpp ? out[y * w * bpp + x - bpp] : 0, up = y ? out[(y - 1) * w * bpp + x] : 0, ul = y && x >= bpp ? out[(y - 1) * w * bpp + x - bpp] : 0;
+      const pa = Math.abs(up - ul), pb = Math.abs(left - ul), pc = Math.abs(left + up - 2 * ul);
+      const pred = [0, left, up, (left + up) >> 1, pa <= pb && pa <= pc ? left : pb <= pc ? up : ul][f];
+      out[y * w * bpp + x] = (a + pred) & 255;
+    }
+  }
+  for (let i = 3; i < out.length; i += 4) if (out[i] !== 255) return true;
+  return false;
+}
+
+test('the manifest: Spanish, standalone, its colours, and icons of the sizes they say (192, 512, maskable)', () => {
+  const m = read('manifest.webmanifest');
+  assert.strictEqual(m.lang, 'es');
+  assert.strictEqual(m.display, 'standalone');
+  assert.strictEqual(m.start_url, '/');
+  assert.strictEqual(m.scope, '/');
+  assert.strictEqual(m.short_name, 'Ya Entendí');
+  assert.ok(m.short_name.length <= 12, 'the short name fits under an icon');
+  assert.ok(/^#[0-9a-f]{6}$/i.test(m.theme_color) && /^#[0-9a-f]{6}$/i.test(m.background_color));
+  assert.ok(html.includes(`<meta name="theme-color" content="${m.theme_color}">`), 'the page says the same theme colour');
+  const sizes = new Set();
+  for (const ic of m.icons) {
+    const f = png(path.join(root, ic.src));
+    assert.strictEqual(`${f.w}x${f.h}`, ic.sizes, ic.src);
+    assert.strictEqual(ic.type, 'image/png');
+    sizes.add(ic.sizes + ' ' + ic.purpose);
+    if (ic.purpose === 'maskable') assert.ok(!f.alpha || !anyClear(f.b), ic.src + ': a maskable icon fills its whole square');
+  }
+  for (const s of ['192x192 any', '512x512 any', '192x192 maskable', '512x512 maskable']) assert.ok(sizes.has(s), s);
+});
+
+test("the iPhone's icons: 180 linked from the page, 167, 152 and 120 beside it, none with transparency", () => {
+  assert.ok(html.includes('<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">'));
+  assert.ok(html.includes('<link rel="manifest" href="manifest.webmanifest">'));
+  for (const [f, s] of [['apple-touch-icon.png', 180], ['apple-touch-icon-167.png', 167], ['apple-touch-icon-152.png', 152], ['apple-touch-icon-120.png', 120]]) {
+    const p = png(path.join(root, 'assets/icons', f));
+    assert.deepStrictEqual([p.w, p.h], [s, s], f);
+    assert.ok(!p.alpha || !anyClear(p.b), f + ' must be opaque');
+  }
+  assert.deepStrictEqual((({ w, h }) => [w, h])(png(path.join(root, 'assets/icons/icon-32.png'))), [32, 32]);
+});
+
+test("the worker's version: 'dev' in the repository, the shell's hash once stamped (tools/pwa/stamp.py)", () => {
+  assert.strictEqual(SW.VERSION, 'dev', 'sw.js is committed unstamped; the deploy job stamps it');
+  const v = require('child_process').execFileSync('python3', [path.join(root, 'tools/pwa/stamp.py'), '--print'], { encoding: 'utf8' }).trim();
+  assert.ok(/^[0-9a-f]{12}$/.test(v), v);
+});
+
+console.log(`\n${n} PWA tests passed`);

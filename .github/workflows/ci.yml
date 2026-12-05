@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Backend tests
         working-directory: backend
-        run: python3 -m unittest -v test_app
+        run: python3 -m unittest -v test_app test_push
       # Email (docs/email.md): renderer, every email against its preview snapshot, the flows through the API, the
       # scheduled sends, bounces. A mailer that only records: nothing is ever sent.
       - name: Email tests
@@ -53,12 +53,13 @@ jobs:
       # The page's own matching, hand-off and note code against the content files and the reference algorithms.
       - name: Page logic tests
         run: |
-          for f in js/*.js js/app/*.js intro/intro.js tests/*.test.js tests/live_check.js tests/live/*.js tests/live/sections/*.js; do node --check "$f"; done
+          for f in sw.js js/*.js js/app/*.js intro/intro.js tests/*.test.js tests/live_check.js tests/live/*.js tests/live/sections/*.js; do node --check "$f"; done
           # js/app/ shares one scope: read as one module, a top-level name declared in two files is an error.
           cat js/app/*.js | node --input-type=module --check
           node tests/logic.test.js
           node tests/notice.test.js
           node tests/review.test.js
+          node tests/pwa.test.js
 
   # The browser walk (tests/live_check.js) against the local server, in Playwright's own Chromium, WebKit and
   # Firefox: the phones and the tablet in the engine they have, and a desktop window in all three. Linux WebKit is
@@ -118,6 +119,7 @@ jobs:
               z.write("backend/app.py", "app.py")
               z.write("backend/interest.py", "interest.py")
               write_mail(z)   # backend/mail: /api/mail/* (off until a sending domain exists, docs/email.md)
+              z.write("backend/push.py", "push.py")
               z.writestr("index.py", "from app import handler\n")
           PY
           aws lambda update-function-code --function-name "$API_FUNCTION" --zip-file fileb://api.zip --query CodeSha256 --output text
@@ -147,6 +149,7 @@ jobs:
       # content/generated/ belongs to the worker: the repository's empty catalogue there is for the local server only.
       - name: Content and page
         run: |
+          python3 tools/pwa/stamp.py   # the service worker's version: the hash of the app shell (docs/pwa.md)
           aws s3 cp --only-show-errors --recursive content/ "s3://$SITE_BUCKET/content/" --exclude '*' --include '*.json' --exclude 'generated/*' \
             --content-type "application/json; charset=utf-8" --cache-control "public, max-age=300"
           aws s3 cp --only-show-errors --recursive js/ "s3://$SITE_BUCKET/js/" --exclude '*' --include '*.js' \
@@ -165,6 +168,12 @@ jobs:
             --content-type "font/woff2" --cache-control "public, max-age=86400"
           aws s3 cp --only-show-errors --recursive assets/fonts/ "s3://$SITE_BUCKET/assets/fonts/" --exclude '*' --include '*.txt' \
             --content-type "text/plain; charset=utf-8" --cache-control "public, max-age=86400"
+          # The installable app (docs/pwa.md): icons, manifest and the service worker, which must sit at the root.
+          aws s3 cp --only-show-errors --recursive assets/icons/ "s3://$SITE_BUCKET/assets/icons/" --exclude '*' --include '*.png' \
+            --content-type "image/png" --cache-control "public, max-age=86400"
+          aws s3 cp --only-show-errors manifest.webmanifest "s3://$SITE_BUCKET/manifest.webmanifest" \
+            --content-type "application/manifest+json; charset=utf-8" --cache-control "no-cache"
+          aws s3 cp --only-show-errors sw.js "s3://$SITE_BUCKET/sw.js" --content-type "text/javascript; charset=utf-8" --cache-control "no-cache"
           for page in index.html privacidad.html terminos.html 404.html; do
             aws s3 cp --only-show-errors "$page" "s3://$SITE_BUCKET/$page" \
               --content-type "text/html; charset=utf-8" --cache-control "no-cache"
@@ -228,6 +237,10 @@ jobs:
           check /content/lessons/formula1-12.json '"id": "formula1-12"' || fail=1
           check /content/handoff.json 'NOTA DE CLASE' || fail=1
           check /content/lessons/formula1-1.json '"id": "formula1-1"' || fail=1
+          check /manifest.webmanifest '"standalone"' || fail=1
+          check /sw.js 'ye-shell-' || fail=1
+          check /assets/icons/apple-touch-icon.png 'PNG' || fail=1
+          check /api/push/key '"on"' || fail=1
           type="$(curl -s -o /dev/null -w '%{content_type}' "$SITE_URL/content/lessons/formula1-1.json")"
           echo "lesson content type: $type"
           case "$type" in application/json*) ;; *) fail=1 ;; esac
