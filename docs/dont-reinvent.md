@@ -25,6 +25,13 @@ without the owner, and a private repository (so "free for open source" programme
 | 7 | **A small service worker and a manifest**: the page, the content and the audio of the next class available offline | none (hand-written) or MIT (Workbox, from our bucket) | S–M, after 1 | Learners on prepaid data; a class that plays on the bus. Only worth it once audio is files |
 | 8 | **Keep "record and listen back" as the speaking path; ask Chrome for on-device recognition** (`processLocally`) where it exists; ship no speech model | none (browser API) | S (spike) | Makes the privacy line true on Chrome too. Every downloadable recogniser is 40–150 MB and unreliable on a beginner's accent; a wrong "I did not understand you" is the shame the plan forbids |
 
+**Adopted so far** (what was built is in `docs/architecture.md`):
+
+- Action 2, 5 Dec 2026: the walk runs in CI in Chromium, WebKit and Firefox (six device jobs). Against the local
+  server all 21 sections pass in the three engines; it found no bug in `js/`, only two assumptions of the walk
+  itself (a screen 664 px high does not show the animation without scrolling; WebKit's console line for a fetch
+  cut off by leaving the page).
+
 Decisions the other way, just as useful: **do not adopt FSRS now** (2.1), **do not adopt a CSS framework** (6),
 **do not adopt LibreLingo or Oppia** (4), **do not use Piper's best-sounding English voices** (their datasets are
 non-commercial, 2.2), **do not use Tatoeba sentences as lesson content** (3.1), **no pronunciation scoring** (2.4).

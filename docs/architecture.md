@@ -61,6 +61,16 @@ tools/test_validate_content.py`; `backend/test_app.py`, `backend/generator/test_
 `node tests/live_check.js <address>`: a runner over `tests/live/helpers.js` and one file per section in
 `tests/live/sections/NN-name.js` (`{k, title, run}`); a new section is a new file.
 
+**The walk runs in CI in three engines** (job `browsers` of `.github/workflows/ci.yml`, six parallel jobs against
+`tests/local_server.py`, all required before a deploy): iPhone 13 and iPad in WebKit, Pixel 7 in Chromium, and a
+1440×900 desktop window in Chromium, WebKit and Firefox. The same locally: `ENGINE=webkit DEVICE=iphone node
+tests/live_check.js http://localhost:8765` (`ENGINE` chromium, webkit, firefox; `DEVICE` phone, iphone, pixel, ipad,
+desktop; no variables is the old Chromium at 375×812). A section that opens its own size keeps it on every device.
+A failing section no longer stops the walk: the run lists every section that failed. Playwright is pinned in
+`tests/package.json` and its lock file (test-only, Apache-2.0; `npm ci` in `tests/`, never served). Limits: Linux
+WebKit is Safari's engine and not iOS Safari, Firefox has no phone emulation, and speech is a stand-in in every
+engine. One message is let through, in WebKit only: its console error for a fetch cut off by leaving the page.
+
 ## Who owns what
 
 | Agent | Owns (edits freely) | Never edits |

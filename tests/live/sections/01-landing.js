@@ -12,11 +12,15 @@ module.exports = {
     const top0 = await page.evaluate(() => document.querySelector('[data-a=guest]').getBoundingClientRect().top);
     await page.locator('.yei-pic').waitFor();
     await page.waitForTimeout(1500);
+    const top1 = await page.evaluate(() => document.querySelector('[data-a=guest]').getBoundingClientRect().top);
+    assert.ok(Math.abs(top1 - top0) < 2, 'no layout jump: ' + top0 + ' -> ' + top1);
+    // The animation plays only while half of it is on the screen: on a short screen the learner scrolls to it.
+    await page.locator('.yei-pic').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.getAnimations().some(a => a.playState === 'running'), null, { timeout: 5000 }).catch(() => {});
     const land = await page.evaluate(() => ({ top: document.querySelector('[data-a=guest]').getBoundingClientRect().top,
       running: document.getAnimations().filter(a => a.playState === 'running').length, wide: document.documentElement.scrollWidth - innerWidth,
       small: Math.min(...[...document.querySelectorAll('.yei-in *')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
         .map(e => parseFloat(getComputedStyle(e).fontSize) * document.querySelector('.yei-in').getBoundingClientRect().width / document.querySelector('.yei-in').offsetWidth)) }));
-    assert.ok(Math.abs(land.top - top0) < 2, 'no layout jump: ' + top0 + ' -> ' + land.top);
     assert.ok(land.running > 0 && land.wide <= 0 && land.small >= 10.9, JSON.stringify(land));
     assert.ok(top0 < 560, 'the button is on the first screen, above the animation: ' + top0);
     const land2 = await clean(page, 'landing');
