@@ -47,13 +47,18 @@
           "en": "a student",
           "es": "estudiante",
           "say": "a STU-dent"
+        },
+        {
+          "en": "a retiree",
+          "es": "[jubilado/a]",
+          "say": "a ri-tai-RII"
         }
       ]
     },
     {
       "id": "dislike",
       "type": "choice",
-      "ask_es": "¿Qué no te gusta de tu trabajo?",
+      "ask_es": "¿Qué no te gusta?",
       "options": [
         {
           "en": "long meetings",
@@ -185,7 +190,7 @@
   "tip": {
     "id": "short-answers",
     "title_es": "Para decir que sí: Yes, I do",
-    "scene_es": "Te preguntan si trabajas con datos.",
+    "scene_es": "Te preguntan si te gusta trabajar con datos.",
     "phrases": [
       "p1"
     ],
@@ -255,9 +260,9 @@
   "dialogue": [
     {
       "id": "q1",
-      "en": "Do you work with data?",
-      "es": "¿Trabajas con datos?",
-      "say": "du iu uerk uiz DEI-ta",
+      "en": "Do you like to work with data?",
+      "es": "¿Te gusta trabajar con datos?",
+      "say": "du iu laik tu uerk uiz DEI-ta",
       "answer": "p1",
       "keywords": [
         "yes",

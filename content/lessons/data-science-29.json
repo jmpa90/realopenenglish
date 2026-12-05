@@ -89,6 +89,11 @@
           "en": "a new project",
           "es": "un proyecto nuevo",
           "say": "a nu PRA-yekt"
+        },
+        {
+          "en": "my English",
+          "es": "mi inglés",
+          "say": "mai IN-glish"
         }
       ]
     }
@@ -129,9 +134,9 @@
       "es": "¿Te puedo llamar más rato?",
       "say": "kan ai kol iu LEI-ter",
       "reply": {
-        "en": "Sure. No problem.",
-        "es": "Claro. No hay problema.",
-        "say": "shur nou PRA-blem"
+        "en": "Yes, call me later.",
+        "es": "Sí, llámame más rato.",
+        "say": "ies kol mi LEI-ter"
       }
     }
   ],

@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Cómo me siento en el trabajo",
-  "goal_es": "Vas a poder decir cómo te sientes antes de presentar, qué piensas de tu trabajo y qué haces para aprender, y reaccionar si no estás de acuerdo.",
+  "goal_es": "Vas a poder decir cómo te sientes antes de presentar, qué piensas de tu trabajo y qué haces para aprender, y responder «creo que no».",
   "slots": [
     {
       "id": "feelw",
@@ -147,9 +147,9 @@
     },
     {
       "id": "p5",
-      "en": "Really? I don't think so.",
-      "es": "¿En serio? Yo creo que no.",
-      "say": "RII-li ai dount zink sou"
+      "en": "No, I don't think so.",
+      "es": "No, creo que no.",
+      "say": "nou ai dount zink sou"
     }
   ],
   "words": [
@@ -263,9 +263,9 @@
     },
     {
       "id": "q3",
-      "en": "Is English very hard?",
-      "es": "¿El inglés es muy difícil?",
-      "say": "is IN-glish VE-ri jard",
+      "en": "Is it a big problem?",
+      "es": "¿Es un problema grande?",
+      "say": "is it a big PRA-blem",
       "answer": "p5",
       "keywords": [
         "think"

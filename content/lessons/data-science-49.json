@@ -11,7 +11,7 @@
     {
       "id": "agos",
       "type": "choice",
-      "ask_es": "¿Cuándo empezaste a trabajar con datos?",
+      "ask_es": "¿Cuándo empezaste a trabajar con datos? Lo más cercano",
       "options": [
         {
           "en": "this year",
@@ -47,6 +47,11 @@
           "en": "thirty years ago",
           "es": "hace treinta años",
           "say": "ZER-ti yirs a-GOU"
+        },
+        {
+          "en": "forty years ago",
+          "es": "hace cuarenta años",
+          "say": "FOR-ti yirs a-GOU"
         }
       ]
     },
@@ -136,6 +141,11 @@
           "en": "a student",
           "es": "estudiante",
           "say": "a STU-dent"
+        },
+        {
+          "en": "a retiree",
+          "es": "[jubilado/a]",
+          "say": "a ri-tai-RII"
         }
       ]
     },
@@ -180,9 +190,9 @@
   "phrases": [
     {
       "id": "p1",
-      "en": "I started to work with data {agos}.",
+      "en": "I started working with data {agos}.",
       "es": "Empecé a trabajar con datos {agos}.",
-      "say": "ai STAR-tid tu uerk uiz DEI-ta {agos}"
+      "say": "ai STAR-tid UER-king uiz DEI-ta {agos}"
     },
     {
       "id": "p2",

@@ -5,8 +5,8 @@
   "lesson": 6,
   "kind": "checkpoint",
   "level": "a0",
-  "title_es": "Mi trabajo en un minuto",
-  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 1 a 5 y a contar tu trabajo en un minuto.",
+  "title_es": "Yo y los datos en un minuto",
+  "goal_es": "Repaso, sin nada nuevo. Vas a decir de memoria tus frases de las clases 1 a 5 y a presentarte en un minuto.",
   "review": [
     {"lesson": "data-science-1", "phrase": "p1"},
     {"lesson": "data-science-1", "phrase": "p2"},

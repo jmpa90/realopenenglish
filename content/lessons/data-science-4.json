@@ -22,7 +22,8 @@
       {"en": "my team", "es": "mi equipo", "say": "mai tiim"},
       {"en": "statistics", "es": "la estadística", "say": "sta-TIS-tiks"},
       {"en": "programming", "es": "la programación", "say": "PROU-gra-ming"},
-      {"en": "machine learning", "es": "el machine learning", "say": "ma-SHIIN LER-ning"}
+      {"en": "machine learning", "es": "el machine learning", "say": "ma-SHIIN LER-ning"},
+      {"en": "AI", "es": "la inteligencia artificial", "say": "ei-AI"}
     ]},
     {"id": "second", "name_of": "brand", "type": "choice", "ask_es": "¿Qué otra herramienta usas?", "other": true, "options": [
       {"en": "Python", "es": "Python", "say": "PAI-zan"},
