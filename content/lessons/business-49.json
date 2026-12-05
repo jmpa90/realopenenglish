@@ -1,0 +1,86 @@
+{
+  "format": 2,
+  "id": "business-49",
+  "topic": "business",
+  "lesson": 49,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "De dónde vengo",
+  "goal_es": "Vas a poder contar qué querías cuando eras joven, cuál fue tu primer trabajo y qué haces o qué quieres ahora.",
+  "slots": [
+    {"id": "dream", "type": "choice", "ask_es": "Cuando eras joven, ¿qué querías?", "options": [
+      {"en": "to teach", "es": "enseñar", "say": "tu tiich"},
+      {"en": "to sing", "es": "cantar", "say": "tu sing"},
+      {"en": "to travel", "es": "viajar", "say": "tu TRA-vel"},
+      {"en": "to cook", "es": "cocinar", "say": "tu kuk"},
+      {"en": "to play soccer", "es": "jugar fútbol", "say": "tu plei SA-ker"},
+      {"en": "to help people", "es": "ayudar a la gente", "say": "tu jelp PII-pol"},
+      {"en": "my own store", "es": "mi propia tienda", "say": "mai oun stor"},
+      {"en": "a big family", "es": "una familia grande", "say": "a big FA-mi-li"}
+    ]},
+    {"id": "firstjob", "type": "choice", "ask_es": "¿Dónde fue tu primer trabajo?", "options": [
+      {"en": "in a store", "es": "en una tienda", "say": "in a stor"},
+      {"en": "in an office", "es": "en una oficina", "say": "in an O-fis"},
+      {"en": "at a restaurant", "es": "en un restaurante", "say": "at a RES-ta-rant"},
+      {"en": "in a factory", "es": "en una fábrica", "say": "in a FAK-to-ri"},
+      {"en": "at a school", "es": "en un colegio", "say": "at a skul"},
+      {"en": "in the country", "es": "en el campo", "say": "in de KAN-tri"},
+      {"en": "at home", "es": "en la casa", "say": "at joum"},
+      {"en": "with my family", "es": "con mi familia", "say": "uiz mai FA-mi-li"}
+    ]},
+    {"id": "nowi", "type": "choice", "ask_es": "¿Y ahora?", "options": [
+      {"en": "have my business", "es": "tengo mi negocio", "say": "jav mai BIS-nes"},
+      {"en": "work for myself", "es": "trabajo por mi cuenta", "say": "uerk for mai-SELF"},
+      {"en": "have a plan", "es": "tengo un plan", "say": "jav a plan"},
+      {"en": "have an idea", "es": "tengo una idea", "say": "jav an ai-DII-a"},
+      {"en": "want a business", "es": "quiero un negocio", "say": "uant a BIS-nes"},
+      {"en": "sell online", "es": "vendo por internet", "say": "sel ON-lain"}
+    ]}
+  ],
+  "phrases": [
+    {"id": "p1", "en": "When I was young, I wanted {dream}.", "es": "Cuando era joven, quería {dream}.", "say": "uen ai uas iang ai UAN-tid {dream}"},
+    {"id": "p2", "en": "My first job was {firstjob}.", "es": "Mi primer trabajo fue {firstjob}.", "say": "mai ferst yab uas {firstjob}"},
+    {"id": "p3", "en": "Now I {nowi}.", "es": "Ahora {nowi}.", "say": "nau ai {nowi}"},
+    {"id": "p4", "en": "What was your first job?", "es": "¿Cuál fue tu primer trabajo?", "say": "uat uas ior ferst yab", "reply": {"en": "I worked in a store.", "es": "Trabajé en una tienda.", "say": "ai uerkt in a stor"}},
+    {"id": "p5", "en": "I learned a lot there.", "es": "Ahí aprendí mucho.", "say": "ai lernd a lat der"}
+  ],
+  "words": [
+    {"en": "young", "es": "joven", "say": "iang"},
+    {"en": "wanted", "es": "quería", "say": "UAN-tid", "note_es": "Es el pasado de want."},
+    {"en": "job", "es": "trabajo, empleo", "say": "yab"},
+    {"en": "there", "es": "ahí, allá", "say": "der"}
+  ],
+  "tip": {
+    "id": "when-i-was",
+    "title_es": "Cuando era joven: When I was young",
+    "scene_es": "Alguien te pregunta por tu historia.",
+    "phrases": ["p1"],
+    "focus": ["I was"],
+    "show": {"kind": "match", "chunks": [{"es": "cuando", "en": "When"}, {"es": "era", "en": "I was"}, {"es": "joven,", "en": "young,"}, {"es": "quería", "en": "I wanted"}, {"es": "{dream}", "en": "{dream}."}]},
+    "text_es": "«Era» es «I was», y el «I» no puede faltar. La historia parte con «When I was young».",
+    "why_es": "En español «era» ya dice quién. En inglés hay que decirlo dos veces: «When I was young, I wanted to travel». Después de la coma viene lo que querías o hacías, también con su I."
+  },
+  "hunt": [
+    {"en": "young", "es": "joven", "say": "iang"},
+    {"en": "job", "es": "trabajo, empleo", "say": "yab"},
+    {"en": "family business", "es": "negocio familiar", "say": "FA-mi-li BIS-nes", "heard": true}
+  ],
+  "exercises": [
+    {"type": "choose_meaning", "phrase": "p1"},
+    {"type": "fill_gap", "phrase": "p1", "gap": "young", "options": ["young", "there", "job"]},
+    {"type": "order_words", "phrase": "p2"},
+    {"type": "choose_phrase", "phrase": "p3"},
+    {"type": "choose_meaning", "phrase": "p4"},
+    {"type": "order_words", "phrase": "p5"}
+  ],
+  "dialogue": [
+    {"id": "q1", "en": "What did you want to do?", "es": "¿Qué querías hacer?", "say": "uat did iu uant tu du", "answer": "p1", "keywords": ["wanted"]},
+    {"id": "q2", "en": "Where was your first job?", "es": "¿Dónde fue tu primer trabajo?", "say": "uer uas ior ferst yab", "answer": "p2", "keywords": ["job", "was"]},
+    {"id": "q3", "en": "What do you do now?", "es": "¿Qué haces ahora?", "say": "uat du iu du nau", "answer": "p3", "keywords": ["now"]}
+  ],
+  "review": [
+    {"lesson": "business-37", "phrase": "p1"},
+    {"lesson": "business-41", "phrase": "p1"},
+    {"lesson": "business-47", "phrase": "p2"}
+  ]
+}
