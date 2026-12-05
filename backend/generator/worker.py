@@ -24,6 +24,7 @@ import mail.owner
 import mail.ready
 import prompts
 from mail.config import MailConfig
+import tally
 from paths import REPO
 
 log = logging.getLogger("generator")
@@ -56,7 +57,7 @@ class Stop(Exception):
 
 class Worker:
     def __init__(self, store, bucket, queue, notifier, params, claude=None, now=time.time,
-                 prefix=None, base_url=None, queue_url=None, mailer=None):
+                 prefix=None, base_url=None, queue_url=None, mailer=None, metrics=None):
         self.store, self.bucket, self.queue, self.notifier, self.params = store, bucket, queue, notifier, params
         self._injected, self._claude, self._creds, self.now = claude, None, None, now
         self.prefix = prefix or os.environ.get("GEN_PREFIX", "content/generated/")
@@ -64,6 +65,7 @@ class Worker:
         self._base = base_url
         self._system = None
         self.mailer = mailer   # email through SES (backend/mail), used only while /realopenenglish/mail-from is set
+        self.tally = metrics or tally.Tally()   # the owner's counters (tally.py); off without a metrics table
 
     # ---------- small helpers ----------
     def api_key(self):
@@ -110,6 +112,7 @@ class Worker:
         """Adds a call's cost to the month and to the job or request it served."""
         if cost:
             self.store.add("spend#" + month(self.now()), "usd", cost)
+            self.tally.add({"gen_usd_e4": round(cost * 10000)})
         item["cost"] = round(float(item.get("cost", 0)) + cost, 6)
         t = item.setdefault("tokens", {})
         for k, v in (tokens or {}).items():
@@ -117,6 +120,7 @@ class Worker:
         item["calls"] = int(item.get("calls", 0)) + 1
 
     def save(self, item):
+        self.tally.ended(item)
         item["updated"] = int(self.now())
         self.store.put(item)
 
@@ -550,6 +554,6 @@ def handler(event, context=None):
     global _worker
     if _worker is None:
         import awsio
-        _worker = Worker(**awsio.from_env())
+        _worker = Worker(**awsio.from_env(), metrics=tally.Tally.from_env())
     _worker.handle(event, context)
     return {"ok": True}
