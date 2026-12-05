@@ -181,9 +181,19 @@ function installCard() {
   const later = '<p><button class="link" data-a="installNo">Ahora no</button></p>';
   // Plain words: what it gives, compared with something the learner already has on the phone.
   const head = '<h3>Instálala en tu teléfono</h3><p class="soft">Te queda un ícono en la pantalla, como el de WhatsApp: lo tocas y llegas directo a tu clase.</p>';
-  if (mode === 'in-app') return `<div class="card" id="installCard">${head}
-      <p>Para instalarla, abre esta página en ${app}. Aquí puedes seguir sin ella.</p>
-      <p><button class="btn btn-ghost btn-sm" data-a="installLink">${pwa.copied ? 'Enlace copiado ✓' : 'Copiar el enlace'}</button></p>${later}</div>`;
+  /* Inside WhatsApp's, Instagram's or Facebook's browser nothing installs, and what was done here stays here. In an
+     order that works, because one clipboard holds one thing: the link to Safari (or Chrome), where the icon is
+     added; then, back here, the progress; then the icon, which pastes it (the two learners, 5 Dec 2026). */
+  if (mode === 'in-app') {
+    const carry = GUEST && user.classes.length;
+    const add = IOS ? `toca Compartir ${SHARE_ICON} y elige «Agregar a inicio»` : 'toca el menú ⋮ y elige «Instalar aplicación»';
+    return `<div class="card" id="installCard">${head}
+      <ol><li>Toca «Copiar el enlace», abre ${app}, pega el enlace arriba y ábrelo. Ahí, ${add}. No abras el ícono todavía.
+          <p><button class="btn btn-ghost btn-sm" data-a="installLink">${pwa.copied ? 'Enlace copiado ✓' : 'Copiar el enlace'}</button></p></li>
+        ${carry ? `<li>Vuelve aquí, a este mismo enlace, y toca «Copiar mi avance».
+          <p><button class="btn btn-ghost btn-sm" data-a="installCopy">${pwa.packed ? 'Avance copiado ✓' : 'Copiar mi avance'}</button></p></li>
+        <li>Abre el ícono nuevo, «Ya Entendí», y toca «Pegar mi avance»: tus clases siguen ahí, donde quedaron.</li>` : '<li>Abre el ícono nuevo, «Ya Entendí».</li>'}</ol>${later}</div>`;
+  }
   if (mode === 'ios' || mode === 'iosOther') {
     const where = mode === 'iosOther' ? 'arriba, junto a la dirección' : /iPad/.test(navigator.userAgent) || !/iPhone|iPod/.test(navigator.userAgent) ? 'arriba' : 'abajo, en la barra de Safari';
     const carry = GUEST && user.classes.length ? `<p class="small soft">El ícono empieza aparte de ${mode === 'iosOther' ? 'este navegador' : 'Safari'}: copia tu avance antes, y al abrirlo lo pegas. Así tus clases siguen donde quedaron.</p>
@@ -214,8 +224,20 @@ function pwaRefocus() {
   if (el) try { el.focus({ preventScroll: true }); } catch (e) {}
 }
 A.installNo = () => { writeLocal(PWA_KEY, 'no'); pwa.ask = false; render(true); };
-A.installLink = () => { copyText(location.origin + '/'); pwa.copied = true; pwa.focus = 'installLink'; render(true); };
-A.installCopy = () => { copyText(PW.packProfile(user)); pwa.packed = true; pwa.focus = 'installCopy'; render(true); };
+// One clipboard holds one thing: copying the link undoes the progress copied before, and the other way round.
+A.installLink = () => { copyText(location.origin + '/'); pwa.copied = true; pwa.packed = false; pwa.focus = 'installLink'; render(true); };
+A.installCopy = () => { copyText(PW.packProfile(user)); pwa.packed = true; pwa.copied = false; pwa.focus = 'installCopy'; render(true); };
+/* «Sobre mí»: a guest's progress lives only in this browser («Mi cuenta» says so). Where an icon on the home screen
+   would start apart (WhatsApp's, Instagram's or Facebook's browser; Safari on an iPhone), the progress is one tap
+   from being carried: copied here, pasted in the icon («Pegar mi avance» on its first screen). */
+afterRender.push(() => {
+  if (ui.view !== 'yo' || !user || !GUEST || !user.classes.length || standalone() || !(IN_APP || IOS) || $('carryBox')) return;
+  const note = $('guestNote');
+  if (!note) return;
+  note.insertAdjacentHTML('afterend', `<div id="carryBox"><p class="small soft">Para seguir tus clases en el ícono de tu pantalla: toca «Copiar mi avance» aquí y, al abrir el ícono, «Pegar mi avance».</p>
+      <p><button class="btn btn-ghost btn-sm" data-a="installCopy">${pwa.packed ? 'Avance copiado ✓' : 'Copiar mi avance'}</button></p></div>`);
+  pwaRefocus();
+});
 A.installGo = async () => {
   const p = pwa.prompt;
   if (!p) return;
@@ -224,12 +246,12 @@ A.installGo = async () => {
   render(true);
 };
 
-/* ---------- In the app installed on an iPhone: the progress from Safari ---------- */
+/* ---------- In the app installed on the phone: the progress from Safari or from WhatsApp's browser ---------- */
 afterRender.push(() => {
   if (ui.view !== 'landing' || !standalone() || $('pasteBox')) return;
   const hero = document.querySelector('#view .hero');
-  const html = `<div class="card warm" id="pasteBox"><h3>¿Empezaste en Safari?</h3>
-      <p class="soft">Si copiaste tu avance antes de instalarla, tráelo aquí con un toque.</p>
+  const html = `<div class="card warm" id="pasteBox"><h3>¿Ya hiciste clases?</h3>
+      <p class="soft">Si copiaste tu avance en Safari o en WhatsApp, tráelo aquí con un toque.</p>
       <p><button class="btn btn-ghost full" data-a="pastePull">Pegar mi avance</button></p>
       ${pwa.paste ? `<label class="small soft" for="pasteIn">Si no funcionó, mantén el dedo aquí, elige «Pegar» y toca «Usar este avance».</label>
         <textarea id="pasteIn" autocomplete="off" spellcheck="false"></textarea><p><button class="btn btn-ghost btn-sm" data-a="pasteUse">Usar este avance</button></p>` : ''}
@@ -239,7 +261,7 @@ afterRender.push(() => {
 });
 function pwaTake(text) {
   const p = PW.unpackProfile(text);
-  if (!p || !L.migrate(p).profile) { pwa.pasteMsg = 'Eso no parece tu avance. Vuelve a Safari, toca «Copiar mi avance» y prueba otra vez.'; pwa.paste = true; return render(true); }
+  if (!p || !L.migrate(p).profile) { pwa.pasteMsg = 'Eso no parece tu avance. Vuelve a donde hiciste tus clases, toca «Copiar mi avance» y prueba otra vez.'; pwa.paste = true; return render(true); }
   writeLocal(GKEY, p);
   location.reload();
 }

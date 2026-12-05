@@ -73,7 +73,7 @@ Their whole sentences:
 | «Cuéntame qué te gusta» | "«Continuar» se activa cuando escribes algo": words about the screen, not about him. | "Con unas pocas palabras basta. Si te gustan varias cosas, sepáralas con comas." |
 | Topics | «Conspiraciones» gone; «Historia» instead of his words; a lower-case chip "⭐ la historia"; a second notice saying the same; the start button two screens down. | One line per thing he wrote, in his words; "⭐ La historia" on the chip; one notice fewer; «Atrás» and «Empezar mi primera clase» stay at the bottom of the screen, as the way on does in a lesson. |
 | End of class 1 | "¿Conversar un rato con tu profe?" before anything says who the "profe" is. | "¿Quieres conversar un rato, por voz, con un profesor automático?" (the explanation, "Es opcional… ChatGPT, una aplicación de otra empresa", is unchanged under it). |
-| Home, day 1 | Inside WhatsApp: "Instálala… Para instalarla, abre esta página en Safari… Copiar el enlace": a task he cannot do. In Safari: a picture, four steps and a paragraph on the first day. A note "falló la conexión" when a request did not get through. | No install card inside WhatsApp; in Safari it comes on the second day with a class, worded as "Te queda un ícono en la pantalla, como el de WhatsApp". Notes in plain words: "Todavía no pudimos pedir tus clases de «Historia de la guerra». Lo intentamos de nuevo otro día, sin que hagas nada." Nothing says "falló". |
+| Home, day 1 | Inside WhatsApp: "Instálala… Para instalarla, abre esta página en Safari… Copiar el enlace": a task he cannot do. In Safari: a picture, four steps and a paragraph on the first day. A note "falló la conexión" when a request did not get through. | From the second day with a class, worded as "Te queda un ícono en la pantalla, como el de WhatsApp"; inside WhatsApp its steps carry the progress, in an order that works with one clipboard (the link to Safari and the icon, then «Copiar mi avance» back in WhatsApp, then «Pegar mi avance» in the icon). Notes in plain words: "Todavía no pudimos pedir tus clases de «Historia de la guerra». Lo intentamos de nuevo otro día, sin que hagas nada." Nothing says "falló". |
 | «Sobre mí» → aviso | "(iOS 16.4 o más nuevo)"; inside WhatsApp, "abre esta página en Safari". | No version numbers; inside WhatsApp nothing about the aviso (nothing can be set up there). |
 | End of week 1 | Tu minuto, then the animal offer («Ahora no» is one tap), then home "Semana 2". | Unchanged: it reads well. |
 
@@ -100,7 +100,9 @@ Their whole sentences:
    run's way on stays at the bottom of the screen, however long the step (§11, §18, §49).
 7. «Continuar con Google» and the Google line of «Sobre mí» hidden inside app browsers (§28).
 8. The landing picture no longer covers the text in Safari (`index.html`, measured in WebKit and Chromium).
-9. The install card: from the second day with a class, never inside WhatsApp, plainer words (`tests/pwa.test.js`, §28).
+9. The install card: from the second day with a class, plainer words; inside WhatsApp, the steps that carry the
+   progress into the icon, and «Copiar mi avance» in «Sobre mí» (`tests/pwa.test.js`, §28: copied in WhatsApp's
+   browser, pasted in the icon, the same week, class and topics).
 10. The generator's notes: plain words, his own words, «Elegir otro tema» on a refusal (§25, §49).
 11. The ChatGPT offer's question says what it is.
 12. The reminder's line without version numbers, and nothing inside WhatsApp.
@@ -160,9 +162,12 @@ everything, so on day 1, in person:
 2. Before the first run, add the icon: Share ⬆️ → «Agregar a inicio» → «Agregar».
 3. Close Safari and open **«Ya Entendí» from the icon**, once: the first run and class 1 are done there, so the
    progress lives in the icon. Tomorrow he opens the icon, not the link.
-4. If a class was already done in Safari: there, «Sobre mí» → «Cómo instalarla» → «Copiar mi avance»; in the
-   icon, «Pegar mi avance». Inside WhatsApp's browser there is no way to carry it: start again in the icon (the
-   first run takes two minutes).
+4. If classes were already done inside WhatsApp's browser (A's case), in this order, because one clipboard holds
+   one thing: (a) in WhatsApp's browser, «Copiar el enlace» (the card on «Hoy», from her second day; or copy the
+   link in the chat), open Safari, paste it, and add the icon from there, without opening it yet; (b) back in WhatsApp, open the same link and tap «Copiar mi avance»
+   (the card, or «Sobre mí»); (c) open the icon: its first screen, «¿Ya hiciste clases?», has «Pegar mi avance»,
+   which brings her week, classes and topics, «Marketing digital» included. If they were done in Safari: «Copiar mi
+   avance» there («Sobre mí»), then «Pegar mi avance» in the icon.
 5. Optional, in the icon: «Sobre mí» → «Un aviso en tu teléfono» → an hour → «Avisarme cada día» → allow.
 6. Sound: the silent switch off and the volume up; tap «Lento» once together.
 

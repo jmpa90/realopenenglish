@@ -62,16 +62,22 @@ la pantalla, como el de WhatsApp: lo tocas y llegas directo a tu clase.» By bro
   (Share, «Agregar a inicio», «Agregar»). Chrome or Firefox on an iPhone: the same, the Share button at the top.
 - **Android or a computer with Chrome's prompt**: «Instalar Ya Entendí» opens Chrome's own dialog.
 - **Android without the prompt**: the menu ⋮ and «Instalar aplicación» / «Agregar a la pantalla principal».
-- **WhatsApp's, Instagram's or Facebook's browser**: no card (since 5 Dec 2026). Nothing installs there, and «abre
-  esta página en Safari» with «Copiar el enlace» was a dead end for a learner of 68 who does not know what Safari or
-  a link is. The landing and «Sobre mí» there show no «Continuar con Google» either: Google refuses to sign in inside
-  an app's browser.
+- **WhatsApp's, Instagram's or Facebook's browser**: nothing installs there, and what was done there stays there.
+  The card gives three steps in an order that carries the progress, because one clipboard holds one thing: «Copiar
+  el enlace», open it in Safari (Chrome on Android) and add the icon there, without opening it yet; back in the app's
+  browser, «Copiar mi avance»; in the icon, «Pegar mi avance». Each copy button says "copiado ✓" only while its
+  text is the one on the clipboard. The landing and «Sobre mí» there show no «Continuar con Google»: Google refuses
+  to sign in inside an app's browser.
 - A computer without the prompt, or the app already installed: no card.
 
-**The iPhone keeps the installed app's storage apart from Safari's.** A guest's progress would stay behind in Safari.
-So on an iPhone the card has a step before installing, «Copiar mi avance» (the profile as one line of text,
-`YAENTENDI1:…`, to the clipboard; nothing is sent anywhere), and the installed app's first screen offers «Pegar mi
-avance» (from the clipboard, or a box to paste into). With a Google account the progress is on our server anyway,
+**The iPhone keeps the installed app's storage apart from Safari's** (and every phone keeps an app's own browser,
+WhatsApp's, apart from both). A guest's progress would stay behind. So on an iPhone the card has a step before
+installing, «Copiar mi avance» (the profile as one line of text, `YAENTENDI1:…`, to the clipboard; nothing is sent
+anywhere), «Sobre mí» offers the same button next to "Tu avance se guarda solo en este navegador" (in an app's
+browser, and in Safari on an iPhone, for a guest with a class), and the installed app's first screen, «¿Ya hiciste
+clases?», offers «Pegar mi avance» (from the clipboard, or a box to paste into); the paste brings everything, her
+week, classes, topics and a topic written for her. Walk section 28 copies inside WhatsApp's browser and pastes in a
+context that stands for the icon. With a Google account the progress is on our server anyway,
 but the learner signs in again inside the app (sign-in is off on the live site today). Android shares Chrome's storage.
 
 ## The daily reminder (Web Push)
