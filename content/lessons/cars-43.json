@@ -24,7 +24,7 @@
     {"en": "Maybe", "es": "quizás, a lo mejor", "say": "MEI-bi"},
     {"en": "city", "es": "ciudad", "say": "SI-ti", "note_es": "Too big for the city: demasiado grande para la ciudad."}
   ],
-  "tip": {"id": "dont-think-so", "title_es": "Yo creo que no: I don't think so", "scene_es": "Alguien dice que ese auto es perfecto para ti.", "phrases": ["p4"], "focus": ["so"], "show": {"kind": "place"}, "text_es": "Para no estar de acuerdo, con suavidad: «I don't think so», yo creo que no."},
+  "tip": {"id": "i-feel", "title_es": "Me siento: I feel", "scene_es": "Cuentas en qué vehículo vas más a gusto.", "phrases": ["p3"], "focus": ["I feel"], "show": {"kind": "missing", "options": ["I feel", "Me feel"]}, "text_es": "«Me siento» es «I feel». En inglés no lleva «me»: la frase parte por «I»."},
   "listen": {"title_es": "Dos amigos miran un auto", "lines": [{"who": "a", "en": "What do you think of this car?", "es": "¿Qué te parece este auto?", "say": "uat du iu zink ov dis kar"}, {"who": "b", "en": "I think it's beautiful.", "es": "Creo que es hermoso.", "say": "ai zink its BIU-ti-ful"}, {"who": "a", "en": "I don't think so. It's too big.", "es": "Yo creo que no. Es demasiado grande.", "say": "ai dount zink sou its tu big"}, {"who": "b", "en": "Maybe. But I love big cars.", "es": "Quizás. Pero me encantan los autos grandes.", "say": "MEI-bi bat ai lav big kars"}], "about_es": ["De un auto", "De una película", "Del almuerzo"]},
   "hunt": [
     {"en": "Maybe", "es": "quizás", "say": "MEI-bi"},
