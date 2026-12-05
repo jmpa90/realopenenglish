@@ -119,7 +119,7 @@ language rule and moves 2 to 5; `open` and the two closes are shared.
 
 ```
 Soy Hernán y estoy aprendiendo inglés. Hoy no quiero otra clase: quiero conversar contigo unos 10 minutos, como con una persona paciente que habla inglés y español.
-Lo que conté de mí: "Soy jubilado, tengo dos nietos y me gusta el fútbol"
+Lo que conté de mí: "Tengo dos nietos y me gusta el fútbol"
 Háblame en masculino.
 Trátame de usted.
 

@@ -27,14 +27,14 @@ Not found: any test of browser recognition on an older Spanish-accented beginner
 
 ## What each needs that the other does not
 
-**She** (burned by a generic academy with no follow-up) [J]:
-- Proof inside two minutes that this is not the academy: her own names in the first sentence, and lesson 2 opening with what she said in lesson 1. Follow-up is the feature.
+**Learner A** (younger, burned by a generic course with no follow-up) [J]:
+- Proof inside two minutes that this is not that course: her own names in the first sentence, and lesson 2 opening with what she said in lesson 1. Follow-up is the feature.
 - A check of what she already knows. She took classes, so "too easy" can lose her as fast as "too hard".
 - A faster ramp: more new sentences, Spanish hidden sooner, past tense earlier.
 - The ChatGPT hand-off early, as a private replacement for the group class.
 - Not being monitored by anyone. Her progress is hers unless she shares it.
 
-**He** (older) [J, from the table]:
+**Learner B** (older) [J, from the table]:
 - Never being made to feel slow or wrong by a phone. Failures are worded as the microphone's.
 - No typing, Spanish visible under every English line, the same screen order every day.
 - Fewer new sentences, more returns, a longer wait before the microphone gives up.

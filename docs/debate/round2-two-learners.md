@@ -31,7 +31,7 @@ I hold; the spec and curriculum paper reached the same rule independently. The o
 
 Changed my mind: the spec's five phrases with a three-phrase core replaces my three-sentence lesson, and "contact" is a better daily ask than "a lesson".
 
-Agree with the refused list (no score, level, percentage or comparison). It matters most for him ([stereotype cues](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360754)) and for her (the academy).
+Agree with the refused list (no score, level, percentage or comparison). It matters most for him ([stereotype cues](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360754)) and for her (the old course).
 
 Disagree on three points [J]:
 

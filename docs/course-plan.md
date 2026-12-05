@@ -285,7 +285,7 @@ Order of need: E1, E2, E5 (units 3–4 rows), E3, E4, E6, then E7, E8, E9, E10.
 
 ## 7. A worked week: unit 3 for one learner
 
-The learner (an invented sample persona): zero English, three phrases a class. In units 1–2 he chose `soccer` (team Colo-Colo) and
+The learner (the invented sample persona of section 9): zero English, three phrases a class. In units 1–2 he chose `soccer` (team Colo-Colo) and
 `family` (he wrote "mis nietos"; the gate prefilled grandchildren). He has two grandchildren; one is Mateo.
 Phrases are shown with every slot filled as he would see them; options are listed once. Respellings use the shared
 lexicon; *them* `dem`, *that's* `dats`, *tell* `tel`, *grandson* `GRAND-san`, *granddaughter* `GRAND-do-ter` are new
