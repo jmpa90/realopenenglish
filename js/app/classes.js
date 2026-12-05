@@ -79,7 +79,15 @@ function buildFor(ci) {
   }
   const st = stageOf(ci);
   opt.scene = L.handoffScene(C.handoff, st.unit, st.checkpoint);
+  opt.sceneMore = L.handoffScene(C.handoff, st.unit, st.checkpoint, true);
+  opt.back = backText();   // how to come back here, said at the end of the talk (js/app/handoff.js)
   return L.buildHandoff(C.handoff, st.stage, info.phrases.map(pairOf), user.name, info.label, opt);
+}
+// "¿Quieres seguir conversando?": the message that picks the conversation up again (docs/chatgpt-class.md).
+function continueFor(ci) {
+  const info = classInfo(ci), st = stageOf(ci);
+  return L.buildContinue(C.handoff, st.stage, info.phrases.map(pairOf), user.name,
+    { about: user.about, facts: tutorFacts(), answers: info.answers, sceneMore: L.handoffScene(C.handoff, st.unit, st.checkpoint, true), back: backText() }).text;
 }
 // The conversation a class gets with the tutor: by its week and the learner's door (docs/chatgpt-class.md).
 function stageOf(ci) {

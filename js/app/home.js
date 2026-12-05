@@ -191,11 +191,15 @@ views.hoy = () => {
         <button class="btn btn-ghost full" data-a="openTutor" data-v="${last}">Ver cómo es</button></div>` : '';
   const gen = genSays(), own = gen.kind === 'new' ? '' : ownHome();
   const more = `${otherClasses()}${recallCard()}${tutorOffer}${sayCard()}${logCard()}${momentsCard()}${huntHome()}`;
-  return `<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver sus recuerdos.">${avatarPic(a.id, 'md')}</button>` : ''}
+  // Back from ChatGPT with the class waiting for the two taps: that comes first, before the greeting, and so does
+  // its ending right after the taps (the owner, 5 Dec 2026: after the talk "everything dies there"; a reload of
+  // WhatsApp's browser lands here).
+  const first = !!(pending && c.w) || (ui.noted === last && !!c && !!(c.note || c.self));
+  return `${first ? tutorFlow(last) : ''}<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver sus recuerdos.">${avatarPic(a.id, 'md')}</button>` : ''}
       <h2 class="q">${h < 12 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'}, ${esc(user.name)}</h2></div>
       ${ui.flash ? `<div class="notice">${ui.flash}</div>` : ''}
       <div class="side"><div class="days"><p class="small soft">Tus días con inglés esta semana${when ? ' · Quedamos ' + (when[0] === today() ? 'hoy ' : 'mañana ') + esc(when[1]) : ''}</p>${weekStrip()}</div>${saidBlock()}</div>
-      ${(pending && c.w) || (c && (c.note || c.self)) ? tutorFlow(last) : ''}
+      ${!first && c && (c.note || c.self) ? tutorFlow(last) : ''}
       ${gen.kind === 'new' ? gen.html : ''}${classCard()}${unitHome()}${gen.kind === 'new' ? '' : gen.html}${own}
       ${more.trim() ? `<p class="more-row"><button class="btn btn-quiet full" id="moreBtn" data-a="more" aria-expanded="${!!ui.more}" aria-controls="moreOpts">${ui.more ? 'Menos opciones' : 'Más opciones'}</button></p>
         ${ui.more ? `<div id="moreOpts">${more}</div>` : ''}` : ''}`;

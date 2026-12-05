@@ -325,13 +325,31 @@
     const st = handoff.stages, u = Math.min(Math.max(unit || 1, 1), st.by_unit.length);
     return st.order[Math.min(st.order.indexOf(st.by_unit[u - 1]) + (st.ahead[door] || 0), st.order.length - 1)];
   }
-  // The role-play of the week; a checkpoint has its own.
-  const handoffScene = (handoff, unit, checkpoint) => (checkpoint ? handoff.scenes.minuto : handoff.scenes[String(unit)]) || handoff.empty.scene;
-  // A template is a list of parts; a line "{>part}" inside a part brings another part in.
-  function handoffLines(handoff, template) {
+  // The role-play of the week; a checkpoint has its own. scenes_more: the second one, with a twist (PARA SEGUIR).
+  const handoffScene = (handoff, unit, checkpoint, more) => {
+    const s = more ? handoff.scenes_more : handoff.scenes;
+    return (checkpoint ? s.minuto : s[String(unit)]) || handoff.empty[more ? 'scene_more' : 'scene'];
+  };
+  /* How to come back to the page from ChatGPT, by where the page is open (the owner, 5 Dec 2026: after the talk
+     "everything dies there"). o: {ua, ios, inApp, standalone}. On an iPhone the way back is the «◀ App» at the top
+     left that iOS shows in the app opened from another; never a link, which would open Safari with an empty page. */
+  function returnWay(o) {
+    const ua = (o && o.ua) || '';
+    if (o && o.ios) {
+      if (o.standalone) return { k: 'icon' };
+      const app = /WhatsApp/.test(ua) ? 'WhatsApp' : /Instagram/.test(ua) ? 'Instagram' : /FBAN|FBAV|FBIOS|FB_IAB/.test(ua) ? 'Facebook'
+        : /CriOS\//.test(ua) ? 'Chrome' : /FxiOS\//.test(ua) ? 'Firefox' : /EdgiOS\//.test(ua) ? 'Edge' : o.inApp ? '' : 'Safari';
+      return app ? { k: 'named', app } : { k: 'in_app' };
+    }
+    return { k: /Android/.test(ua) ? 'android' : 'computer' };
+  }
+  const returnText = (handoff, way) => (handoff.returns[way && way.k] || handoff.empty.return).replace('{app}', (way && way.app) || '');
+  // A template is a list of parts; a line "{>part}" inside a part brings another part in. set: 'templates' (the
+  // text the link carries) or 'continue_templates' (the continuation the page copies).
+  function handoffLines(handoff, template, set) {
     const out = [];
     const add = part => handoff.parts[part].forEach(l => { const m = /^\{>(\w+)\}$/.exec(l); if (m) add(m[1]); else out.push(l); });
-    handoff.templates[template].forEach(add);
+    handoff[set || 'templates'][template].forEach(add);
     return out;
   }
   function buildHandoff(handoff, template, phrases, name, classLabel, opt) {
@@ -377,7 +395,9 @@
         phrases: phrases.map((s, i) => `${i + 1}. ${s}`).join('\n'),
         answers: answers.length && state.answers ? handoff.answers_line.replace('{answers}', answers.join('; ')) : '',
         minutes: handoff.stages.minutes[template],
-        scene: clip(opt.scene || empty.scene, lim.scene)
+        scene: clip(opt.scene || empty.scene, lim.scene),
+        scene_more: clip(opt.sceneMore || empty.scene_more, lim.scene),
+        return: clip(opt.back || empty.return, lim.back)
       };
       return lines.replace(/\{(\w+)\}/g, (m, k) => (parts[k] != null ? parts[k] : m))
         .replace(/\n{3,}/g, '\n\n');   // no facts: no empty paragraph
@@ -397,6 +417,27 @@
       text = render();
     }
     return { text, cuts, chars: codePoints(text), fits: codePoints(text) <= handoff.max_chars };
+  }
+  /* "¿Quieres seguir conversando?": the message the page copies when the tutor closed too soon or the chat was
+     closed. It stands alone (a new chat understands it too): who, today's phrases, the stage's language, the
+     material to go on with and the summary. Copied, never in a link, so it is never cut. */
+  function buildContinue(handoff, stage, phrases, name, opt) {
+    opt = opt || {};
+    const lim = handoff.limits, empty = handoff.empty;
+    const about = clip(opt.about || '', lim.about).replace(/"/g, "'");
+    const facts = (opt.facts || []).slice(0, lim.facts).filter(f => String(f).trim()).map(f => clip(f, lim.fact));
+    const answers = (opt.answers || []).slice(0, lim.answers || 3);
+    const parts = {
+      name: clip(name, lim.name),
+      facts: (about ? [handoff.about_line.replace('{about}', about)] : []).concat(facts).join('\n'),
+      phrases: phrases.map((s, i) => `${i + 1}. ${s}`).join('\n'),
+      answers: answers.length ? handoff.answers_line.replace('{answers}', answers.join('; ')) : '',
+      scene_more: clip(opt.sceneMore || empty.scene_more, lim.scene),
+      return: clip(opt.back || empty.return, lim.back)
+    };
+    const text = handoffLines(handoff, stage, 'continue_templates').join('\n').replace(/\{(\w+)\}/g, (m, k) => (parts[k] != null ? parts[k] : m))
+      .replace(/\n{3,}/g, '\n\n');
+    return { text, chars: codePoints(text) };
   }
 
   /* ---------- The tutor's note (spec 6.3) ---------- */
@@ -870,7 +911,7 @@
   return { stripAccents, normText, fill, sentence, clip, codePoints, matchTopics, matchInterests, RESERVED, usesPerson, genderKey,
     cleanValue, genderize, feminine, forLearner, applyVariant, lessonFor, optKey, optionOf, LEARNER_G, learnerWord,
     aboutFacts, notAName, SKIPPED, isSkipped, effective, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
-    phraseKeywords, sayForSpanishVoice, buildHandoff, handoffStage, handoffScene, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
+    phraseKeywords, sayForSpanishVoice, buildHandoff, buildContinue, handoffStage, handoffScene, returnWay, returnText, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
     UNIT_FROM, LAST_UNIT, UNIT_NAMES, UNIT_GOALS, UNIT_MOMENTS, unitOf, pronAids, soundShown, strandOf, builtId, builtOf, BUILT_NAMES, unitSteps, whereOf, classWhere, unitWritten,
     repasoKeys, unitClasses, minutoRefs, minuteSet, minuteQuestions, tutorAlone, unitQuestions,

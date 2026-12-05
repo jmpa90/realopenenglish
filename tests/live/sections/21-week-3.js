@@ -27,7 +27,7 @@ module.exports = {
         has(hand, 'CLASE DE HOY: Fútbol, semana 3, clase 1: ¿Y a ti te gusta?');
         has(hand, 'respuesta que va al lado: And you? Do you like soccer? → Yes, I do. Me too.');
         has(hand, 'conversa en inglés lento'); has(hand, 'Escena: tú eres Sam, un vecino nuevo'); hasNot(hand, 'Háblame en español.', 'from week 3 the conversation itself is in slow English');
-        assert.ok(hand.length <= 4600, 'the text fits the link: ' + hand.length);
+        assert.ok(hand.length <= 5900, 'the text fits the link: ' + hand.length);
       }
     }
     has(seen['family-14'].intro, 'Familia · semana 3, clase 2'); hasNot(seen['family-14'].intro, 'Empieza tu semana', 'said once a week');

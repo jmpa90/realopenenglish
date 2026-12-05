@@ -40,7 +40,7 @@ const five = f1.phrases.map(p => YE.fillItem(p, V, f1).en);
 const long = 'x'.repeat(140);
 const scene3 = handoff.scenes['3'];
 const cases = [
-  { template: 'primeras', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 1: La Fórmula 1 y yo', opt: { scene: handoff.scenes['1'] } },
+  { template: 'primeras', phrases: five, name: 'Camila', label: 'Fórmula 1, clase 1: La Fórmula 1 y yo', opt: { scene: handoff.scenes['1'], sceneMore: handoff.scenes_more['1'], back: 'toca «◀ WhatsApp», arriba a la izquierda de la pantalla' } },
   { template: 'primeras', phrases: five.slice(0, 3), name: 'José Miguel', label: 'Fórmula 1, clase 5: Con quién veo las carreras',
     opt: { last: { title: 'La Fórmula 1 y yo', ok: 3, total: 4, comment: 'Me contaste que ves las carreras con tu "compadre".' },
       review: ['My favorite driver is Alex.', 'I like Formula 1.', 'A third one.'], week: 'Tuve inglés 4 días. Reconocí una palabra mía en una canción o un video.',
@@ -74,7 +74,7 @@ h = json.load(open(${JSON.stringify(path.join(root, 'content', 'handoff.json'))}
 out = []
 for c in json.load(sys.stdin):
     o = c['opt']
-    text, cuts = v.build_handoff(h, c['template'], c['phrases'], c['name'], c['label'], last=o.get('last'), review=o.get('review', ()), week=o.get('week', ''), about=o.get('about', ''), facts=o.get('facts', ()), answers=o.get('answers', ()), scene=o.get('scene', ''))
+    text, cuts = v.build_handoff(h, c['template'], c['phrases'], c['name'], c['label'], last=o.get('last'), review=o.get('review', ()), week=o.get('week', ''), about=o.get('about', ''), facts=o.get('facts', ()), answers=o.get('answers', ()), scene=o.get('scene', ''), scene_more=o.get('sceneMore', ''), back=o.get('back', ''))
     out.append({'text': text, 'cuts': cuts})
 print(json.dumps(out))
 `;
@@ -111,18 +111,82 @@ test('the conversation with the tutor: a stage by week and door, a scene by week
   assert.strictEqual(YE.handoffScene(handoff, 8, false), handoff.scenes['8']);
   assert.strictEqual(YE.handoffScene(handoff, 8, true), handoff.scenes.minuto);
   assert.strictEqual(YE.handoffScene(handoff, 40, false), handoff.empty.scene);
+  assert.deepStrictEqual([YE.handoffScene(handoff, 8, false, true), YE.handoffScene(handoff, 8, true, true), YE.handoffScene(handoff, 40, false, true)],
+    [handoff.scenes_more['8'], handoff.scenes_more.minuto, handoff.empty.scene_more], 'the second scene of the week, with a twist');
   for (const st of handoff.stages.order) {
-    const t = YE.buildHandoff(handoff, st, five, 'Ana', 'x', { scene: handoff.scenes['8'] }).text;
+    const t = YE.buildHandoff(handoff, st, five, 'Ana', 'x', { scene: handoff.scenes['8'], sceneMore: handoff.scenes_more['8'] }).text;
     // Not a second class: a conversation, with nothing invented about the learner, no drill and no verdict.
-    for (const must of ['Hoy no quiero otra clase: quiero conversar contigo unos ' + handoff.stages.minutes[st] + ' minutos', 'De mí solo sabes lo que dice esta página',
+    for (const must of ['Hoy no quiero otra clase: quiero conversar contigo sin apuro', 'De mí solo sabes lo que dice esta página',
       'No inventes ni supongas nada de mi vida', 'No saques tú temas tristes', 'ni me hagas repetir frases en fila', 'Nunca digas que está mal', 'di tú mi parte y sigue',
-      'personaje inventado (di que es inventado)', 'Escena: ' + handoff.scenes['8'], 'no cierres antes por tu cuenta', 'RESUMEN DE CLASE', 'FIN DEL RESUMEN']) assert.ok(t.includes(must), st + ': ' + must);
+      'personaje inventado (di que es inventado)', 'Escena: ' + handoff.scenes['8'], 'RESUMEN DE CLASE', 'FIN DEL RESUMEN',
+      // The learner ends it, never the tutor; when the plan is done it asks, and there is more ready (a real learner, 5 Dec 2026).
+      'Yo decido cuándo terminamos', 'no cierres ni resumas', '«¿Seguimos un ratito más?»', 'Si se acaba, inventa más del mismo tipo', 'nunca por tu cuenta',
+      'sin insistir', 'PARA SEGUIR', 'Otra escena: ' + handoff.scenes_more['8'], 'seis a ocho preguntas nuevas']) assert.ok(t.includes(must), st + ': ' + must);
+    assert.ok(t.indexOf('PARA SEGUIR') < t.indexOf('PARA CERRAR') && t.indexOf('PARA CERRAR') < t.indexOf('RESUMEN DE CLASE'), st + ': the material comes before the close');
+    // After the talk she comes back to close her class (the owner, 5 Dec 2026): in the plan, in the goodbye, and the
+    // last line on the screen, after the summary; never a link (on an iPhone it would open an empty Safari).
+    assert.ok(t.includes('y vuelvo a Ya Entendí a cerrar mi clase') && t.includes('Termina con la línea «Ahora vuelve a Ya Entendí…» de abajo')
+      && t.includes('FIN DEL RESUMEN\nAhora vuelve a Ya Entendí para cerrar tu clase: ' + handoff.empty.return + '.') && !/https?:|www\./.test(t), st + ': the way back');
+    assert.ok(t.includes('o me despida (chao, gracias por hoy)'), st + ': a goodbye closes too');
+    assert.ok(!/minutos/.test(t), st + ': no clock in the text: the tutor does not wind down at minute ten');
     assert.ok(!/\{\w+\}|\{>/.test(t), st + ': nothing left unfilled');
     assert.strictEqual(YE.parseNote(t, 5).parsed, false, 'the unfilled summary in the text is not read as a summary');
   }
   const zero = YE.buildHandoff(handoff, 'primeras', five, 'Ana', 'x', {}).text, later = YE.buildHandoff(handoff, 'historia', five, 'Ana', 'x', {}).text;
   assert.ok(zero.includes('Háblame en español.') && zero.includes('Ninguna otra palabra en inglés') && !later.includes('Háblame en español.'));
   assert.ok(later.includes('Háblame en inglés claro y tranquilo') && later.includes('Español solo si lo pido o si me pierdo'), 'Spanish stays within reach in every stage');
+});
+
+test('the way back from ChatGPT, by where the page is open, in the same words on the page and in the text', () => {
+  const ua = {
+    whatsapp: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/24.20.79',
+    safari: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1',
+    chrome: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/126.0 Mobile/15E148 Safari/604.1',
+    webview: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148',
+    android: 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36 WhatsApp/2.24',
+    desktop: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
+  };
+  const said = (u, o) => YE.returnText(handoff, YE.returnWay(Object.assign({ ua: ua[u], ios: /iPhone/.test(ua[u]), inApp: /WhatsApp|^((?!Safari).)*Mobile\/15E148$/.test(ua[u]) }, o)));
+  assert.strictEqual(said('whatsapp'), 'toca «◀ WhatsApp», arriba a la izquierda de la pantalla');
+  assert.strictEqual(said('safari'), 'toca «◀ Safari», arriba a la izquierda de la pantalla');
+  assert.strictEqual(said('chrome'), 'toca «◀ Chrome», arriba a la izquierda de la pantalla');
+  assert.strictEqual(said('webview'), 'toca la flecha «◀», arriba a la izquierda de la pantalla');
+  assert.strictEqual(said('safari', { standalone: true }), 'abre el ícono de Ya Entendí en tu pantalla de inicio');
+  assert.strictEqual(said('android', { inApp: true }), 'toca el botón de atrás de tu teléfono');
+  assert.strictEqual(said('desktop'), 'vuelve a la pestaña de Ya Entendí');
+  assert.strictEqual(YE.returnText(handoff, null), handoff.empty.return);
+  const t = YE.buildHandoff(handoff, 'conversemos', five, 'Ana', 'x', { back: said('whatsapp') }).text;
+  assert.ok(t.endsWith('FIN DEL RESUMEN\nAhora vuelve a Ya Entendí para cerrar tu clase: toca «◀ WhatsApp», arriba a la izquierda de la pantalla.\n' + handoff.parts.close_first.slice(-1)[0]), t.slice(-400));
+  assert.ok(YE.buildContinue(handoff, 'historia', five, 'Ana', { back: said('android') }).text.includes('FIN DEL RESUMEN\nAhora vuelve a Ya Entendí para cerrar tu clase: toca el botón de atrás de tu teléfono.'));
+  assert.ok(Object.keys(handoff.returns).filter(k => k !== 'about').every(k => !/https?:|www\./.test(handoff.returns[k])), 'never a link');
+});
+
+test('"¿Quieres seguir conversando?": the continuation stands alone, by stage, identical to the reference builder', () => {
+  const ccases = handoff.stages.order.map((st, i) => ({ stage: st, phrases: i % 2 ? five : five.slice(0, 3), name: i ? 'Hernán' : 'W'.repeat(40),
+    opt: { about: i === 1 ? 'Soy jubilado y me gusta "el fútbol"' : '', facts: i === 2 ? ['Háblame en masculino.', 'Trátame de usted.'] : [],
+      answers: i === 1 ? ['And you? Do you like soccer? → Yes, I do. Me too.'] : [], sceneMore: i === 3 ? '' : handoff.scenes_more[String(i * 3 + 1)],
+      back: i === 2 ? 'toca el botón de atrás de tu teléfono' : '' } }));
+  const pyc = `
+import json, sys
+sys.path.insert(0, ${JSON.stringify(path.join(root, 'tools'))})
+import validate_content as v
+h = json.load(open(${JSON.stringify(path.join(root, 'content', 'handoff.json'))}, encoding='utf-8'))
+print(json.dumps([v.build_continue(h, c['stage'], c['phrases'], c['name'], about=c['opt']['about'], facts=c['opt']['facts'], answers=c['opt']['answers'], scene_more=c['opt']['sceneMore'], back=c['opt'].get('back', '')) for c in json.load(sys.stdin)]))
+`;
+  const refc = JSON.parse(execFileSync('python3', ['-c', pyc], { input: JSON.stringify(ccases), encoding: 'utf8' }));
+  ccases.forEach((c, i) => {
+    const t = YE.buildContinue(handoff, c.stage, c.phrases, c.name, c.opt).text;
+    assert.strictEqual(t, refc[i], 'continuation ' + c.stage);
+    for (const must of ['Sigamos: soy ', 'Yo decido cuándo terminamos', 'MIS FRASES DE HOY (con su significado):\n1. ', 'De mí solo sabes lo que dice esta página', 'Nunca digas que está mal',
+      'Toca el botón de voz y di: sigamos', '«¿Seguimos un ratito más?»', 'PARA SEGUIR', 'Otra escena: ' + (c.opt.sceneMore || handoff.empty.scene_more), 'nunca por tu cuenta',
+      'RESUMEN DE CLASE', 'FIN DEL RESUMEN', 'FIN DEL RESUMEN\nAhora vuelve a Ya Entendí para cerrar tu clase: ' + (c.opt.back || handoff.empty.return) + '.']) assert.ok(t.includes(must), c.stage + ': ' + must);
+    assert.ok(t.includes(handoff.parts['lang_' + c.stage][0].replace('{answers}', '').slice(0, 60)), c.stage + ': the language of its stage');
+    assert.ok(!/\{\w+\}|\{>/.test(t) && !t.includes('\n\n\n'), c.stage + ': nothing left unfilled');
+    assert.strictEqual(YE.parseNote(t, 5).parsed, false, 'the unfilled summary in the continuation is not read as a summary');
+  });
+  assert.ok(refc[0].startsWith('Sigamos: soy ' + 'W'.repeat(29) + '…'), 'the name is clipped as in the hand-off');
+  assert.ok(refc[1].includes('Lo que conté de mí: "Soy jubilado y me gusta \'el fútbol\'"') && refc[1].includes('respuesta que va al lado: And you? Do you like soccer?'));
+  assert.ok(refc[2].includes('Háblame en masculino.\nTrátame de usted.') && !refc[0].includes('Lo que conté de mí'), 'only what the learner gave');
 });
 
 test('what the learner already wrote is read: the pet, its name, its sex, the team; never a guess', () => {

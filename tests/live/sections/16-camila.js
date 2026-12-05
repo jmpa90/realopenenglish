@@ -80,7 +80,7 @@ module.exports = {
     const steps = await check('camila tutor steps');
     for (const t of ['Se abre otra ventana', 'alguien de tu casa', 'saltarte este paso', 'flecha que apunta hacia arriba, a la derecha', 'para enviar', 'redondo', '«hola profe»', '«quiero terminar»', 'son dos toques',
       'Tu clase ya está completa', 'una aplicación de otra empresa', 'está bien saltarlo', 'puede limitar el tiempo de voz', 'Hoy prefiero seguir solo aquí',
-      'Unos 10 minutos.', 'Si te pierdes, di: «en español»']) has(steps, t);
+      'Unos 10 minutos, o más si quieres: tú decides cuándo terminar.', 'Si te pierdes, di: «en español»', 'Tu profe sigue mientras tú quieras']) has(steps, t);
     for (const t of ['pantallas pueden estar en inglés', 'se crea con un correo', ' ,']) hasNot(steps, t, 'no English sign-up pushed on a learner with no English (tester round 2)');
     assert.ok(!/portapapeles|prompt|\blink\b/i.test(steps));
     const hand = await page.locator('#handoffText').evaluate(e => e.textContent), href = await page.locator('#gptOpen').getAttribute('href');
@@ -96,7 +96,7 @@ module.exports = {
     await page.locator('#handoffWait').waitFor();
     const wait = await check('camila back from the tutor');
     assert.ok(wait.indexOf('¿Cómo te fue con tu profe?') >= 0 && wait.indexOf('¿Cómo te fue con tu profe?') < wait.indexOf('resumen'), 'the two taps come first, the summary is the second way');
-    has(wait, 'Puedes traerlo (opcional)');
+    has(wait, 'Puedes traerlo (opcional)'); has(wait, '¿Quieres seguir conversando? (opcional)');
     await page.locator('[data-a=twoHow][data-v=mas-o-menos]').click();
     has(await view(page), '¿Cuál frase te costó más?');
     await page.locator('[data-a=twoHard][data-v="2"]').click();

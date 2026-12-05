@@ -23,7 +23,8 @@ def rule_review(st):
                                     [pair(sentence(p["en"], worst), sentence(p["es"], worst_es)) for p in phrases.values()],
                                     "W" * 30, "W" * 120, {"title": "W" * 80, "ok": 5, "total": 5, "comment": "W" * 200},
                                     [WORST_PAIR] * 2, "W" * 200, **WORST_EXTRA, answers=lesson_answers(lesson, worst),
-                                    scene="W" * h["limits"]["scene"])
+                                    scene="W" * h["limits"]["scene"], scene_more="W" * h["limits"]["scene"],
+                                    back="W" * h["limits"]["back"])
             if len(text) > h["max_chars"]:
                 rep.add(where, f"the hand-off ({stage}) is {len(text)} characters in the worst case, after every cut; "
                                f"the limit is {h['max_chars']}. Shorten the phrases or the slot options")

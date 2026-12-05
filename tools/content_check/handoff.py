@@ -31,13 +31,15 @@ def stage_for(handoff, unit, door=""):
     return st["order"][min(st["order"].index(st["by_unit"][u - 1]) + st["ahead"].get(door, 0), len(st["order"]) - 1)]
 
 
-def scene_for(handoff, unit, checkpoint=False):
-    """The role-play of the week; a checkpoint has its own."""
-    return (handoff["scenes"]["minuto"] if checkpoint else handoff["scenes"].get(str(unit))) or handoff["empty"]["scene"]
+def scene_for(handoff, unit, checkpoint=False, more=False):
+    """The role-play of the week; a checkpoint has its own. more: the second one, with a twist (PARA SEGUIR)."""
+    scenes = handoff["scenes_more" if more else "scenes"]
+    return (scenes["minuto"] if checkpoint else scenes.get(str(unit))) or handoff["empty"]["scene_more" if more else "scene"]
 
 
-def template_lines(handoff, template):
-    """A template is a list of parts; a line "{>part}" inside a part brings another part in."""
+def template_lines(handoff, template, kind="templates"):
+    """A template is a list of parts; a line "{>part}" inside a part brings another part in. kind: "templates"
+    (the text the link carries) or "continue_templates" (the continuation the page copies)."""
     out = []
 
     def add(part):
@@ -47,13 +49,13 @@ def template_lines(handoff, template):
                 add(m.group(1))
             else:
                 out.append(line)
-    for part in handoff["templates"][template]:
+    for part in handoff[kind][template]:
         add(part)
     return out
 
 
 def build_handoff(handoff, template, phrases, name, class_label, last=None, review=(), week="", about="", facts=(),
-                  answers=(), scene=""):
+                  answers=(), scene="", scene_more="", back=""):
     """Reference builder for the ChatGPT text (docs/chatgpt-class.md).
 
     template: a stage of handoff.json (stage_for gives it from the week and the learner's door).
@@ -67,7 +69,8 @@ def build_handoff(handoff, template, phrases, name, class_label, last=None, revi
     (how to address them, who is "ella"); both go under the first line.
     answers: from unit 3, "question → reply" for the questions the learner asks today: the tutor may say those
     replies in English (handoff.json answers_line; the owner's answer of 3 Dec 2026).
-    scene: the role-play of the week (scene_for).
+    scene: the role-play of the week (scene_for). scene_more: the second one, with a twist (scene_for(..., more=True)).
+    back: how to come back to the page from ChatGPT (returns of handoff.json, chosen by the page: returnWay).
     Applies the cut order from handoff.json until the text fits max_chars. Returns (text, cuts applied).
     """
     lim, empty, selfr = handoff["limits"], handoff["empty"], handoff["self_report"]
@@ -111,6 +114,8 @@ def build_handoff(handoff, template, phrases, name, class_label, last=None, revi
             if answers and state["answers"] else "",
             "minutes": handoff["stages"]["minutes"][template],
             "scene": clip(scene or empty["scene"], lim["scene"]),
+            "scene_more": clip(scene_more or empty["scene_more"], lim["scene"]),
+            "return": clip(back or empty["return"], lim["back"]),
         }
         text = re.sub(r"\{(\w+)\}", lambda m: parts.get(m.group(1), m.group(0)), lines)
         return re.sub(r"\n{3,}", "\n\n", text)   # no facts: no empty paragraph
@@ -143,6 +148,26 @@ NUMBER_WORDS = {"uno": 1, "una": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5
 NOTE_LABELS = [("ok", "frases bien"), ("review", "frases por repasar"), ("skipped", "no alcanzamos"),
                ("comment", "comentario"), ("end", "fin de nota"), ("end", "fin del resumen")]
 NOTE_STARTS = ("nota de clase", "resumen de clase")   # the tutor's summary, under its old and its new name
+
+
+def build_continue(handoff, stage, phrases, name, about="", facts=(), answers=(), scene_more="", back=""):
+    """Reference builder for "¿Quieres seguir conversando?" (buildContinue in js/logic.js): the message the page
+    copies when the tutor closed too soon or the chat was closed. It stands alone; copied, never cut."""
+    lim, empty = handoff["limits"], handoff["empty"]
+    about = clip(about, lim["about"]).replace('"', "'")
+    facts = [clip(f, lim["fact"]) for f in list(facts)[: lim["facts"]] if str(f).strip()]
+    answers = list(answers)[: lim.get("answers", 3)]
+    parts = {
+        "name": clip(name, lim["name"]),
+        "facts": "\n".join(([handoff["about_line"].replace("{about}", about)] if about else []) + facts),
+        "phrases": "\n".join(f"{i + 1}. {s}" for i, s in enumerate(phrases)),
+        "answers": handoff["answers_line"].replace("{answers}", "; ".join(answers)) if answers else "",
+        "scene_more": clip(scene_more or empty["scene_more"], lim["scene"]),
+        "return": clip(back or empty["return"], lim["back"]),
+    }
+    text = re.sub(r"\{(\w+)\}", lambda m: parts.get(m.group(1), m.group(0)),
+                  "\n".join(template_lines(handoff, stage, "continue_templates")))
+    return re.sub(r"\n{3,}", "\n\n", text)
 
 
 def parse_note(pasted, phrases=PHRASES, raw_limit=300):
@@ -191,8 +216,9 @@ def parse_note(pasted, phrases=PHRASES, raw_limit=300):
 
 def check_handoff(rep, h):
     where = "content/handoff.json"
-    for key in ("url", "max_chars", "stages", "scenes", "limits", "empty", "cut_order", "parts", "templates",
-                "self_report", "recap", "last_note", "last_comment", "about_line", "answers_line"):
+    for key in ("url", "max_chars", "stages", "scenes", "scenes_more", "returns", "limits", "empty", "cut_order", "parts",
+                "templates", "continue_templates", "self_report", "recap", "last_note", "last_comment", "about_line",
+                "answers_line"):
         if key not in h:
             rep.add(where, f"missing '{key}'")
             return False
@@ -203,38 +229,56 @@ def check_handoff(rep, h):
         rep.add(where, f"stages needs by_unit ({UNITS} weeks), order, ahead, minutes and sell")
         return False
     for stage in st["order"]:
-        if stage not in h["templates"] or stage not in st["minutes"] or not st["sell"].get(stage):
-            rep.add(where, f"stage {stage} needs a template, its minutes and the page's line (sell)")
+        if stage not in h["templates"] or stage not in h["continue_templates"] or stage not in st["minutes"] \
+                or not st["sell"].get(stage):
+            rep.add(where, f"stage {stage} needs a template, a continuation, its minutes and the page's line (sell)")
             return False
     for stage in st["by_unit"]:
         if stage not in st["order"]:
             rep.add(where, f"by_unit names the unknown stage {stage}")
             return False
-    for key in [str(u) for u in range(1, UNITS + 1)] + ["minuto"]:
-        scene = h["scenes"].get(key, "")
-        if not scene or len(scene) > h["limits"]["scene"] or "Sam" not in scene:
-            rep.add(where, f"scenes.{key}: every week has a role-play with Sam, of at most {h['limits']['scene']} characters")
-    for name in h["templates"]:
-        try:
-            text = "\n".join(template_lines(h, name))
-        except (KeyError, RecursionError):
-            rep.add(where, f"template {name} names a part that does not exist")
-            return False
-        for ph in ("{name}", "{class_label}", "{last}", "{week}", "{phrases}", "{review}", "{facts}", "{recap}",
-                   "{answers}", "{scene}", "{minutes}"):
-            if ph not in text:
-                rep.add(where, f"template {name} lacks {ph}")
-        for marker in ("RESUMEN DE CLASE", "Frases bien:", "Frases por repasar:", "No alcanzamos:", "Comentario:",
-                       "FIN DEL RESUMEN"):
-            if marker not in text:
-                rep.add(where, f"template {name} lacks the note line {marker!r} that the site parses")
-        # What every conversation promises (docs/chatgpt-class.md): nothing invented, no drill, no verdict.
-        for promise in ("De mí solo sabes lo que dice esta página", "ni me hagas repetir", "Nunca digas que está mal",
-                        "quiero terminar", "hola profe"):
-            if promise not in text:
-                rep.add(where, f"template {name} lacks the promise {promise!r}")
-        if name not in h["cut_order"]:
-            rep.add(where, f"template {name} has no cut order")
+    for kind in ("scenes", "scenes_more"):
+        for key in [str(u) for u in range(1, UNITS + 1)] + ["minuto"]:
+            scene = h[kind].get(key, "")
+            if not scene or len(scene) > h["limits"]["scene"] or "Sam" not in scene:
+                rep.add(where, f"{kind}.{key}: every week has a role-play with Sam, of at most {h['limits']['scene']} characters")
+    # The way back to the page, by where it is open (js/logic.js returnWay): each one short, never a link.
+    for k in ("named", "in_app", "icon", "android", "computer"):
+        way = h["returns"].get(k, "")
+        if not way or len(way.replace("{app}", "Instagram")) > h["limits"]["back"] or "http" in way or "{app}" in way and k != "named":
+            rep.add(where, f"returns.{k}: how to come back, at most {h['limits']['back']} characters, never a link")
+    # What every conversation promises (docs/chatgpt-class.md): nothing invented, no drill, no verdict, and the
+    # learner, never the tutor, ends it, with material ready to go on.
+    promises = ("De mí solo sabes lo que dice esta página", "me hagas repetir", "Nunca digas que está mal",
+                "quiero terminar", "Yo decido cuándo terminamos", "¿Seguimos un ratito más?", "nunca por tu cuenta",
+                "PARA SEGUIR", "Otra escena: {scene_more}")
+    for kind, needed, cut in (("templates", ("{name}", "{class_label}", "{last}", "{week}", "{phrases}", "{review}",
+                                             "{facts}", "{recap}", "{answers}", "{scene}", "{scene_more}", "{return}"), True),
+                              ("continue_templates", ("{name}", "{phrases}", "{facts}", "{answers}", "{scene_more}",
+                                                      "{return}"), False)):
+        for name in h[kind]:
+            try:
+                text = "\n".join(template_lines(h, name, kind))
+            except (KeyError, RecursionError):
+                rep.add(where, f"{kind} {name} names a part that does not exist")
+                return False
+            for ph in needed:
+                if ph not in text:
+                    rep.add(where, f"{kind} {name} lacks {ph}")
+            for marker in ("RESUMEN DE CLASE", "Frases bien:", "Frases por repasar:", "No alcanzamos:", "Comentario:",
+                           "FIN DEL RESUMEN"):
+                if marker not in text:
+                    rep.add(where, f"{kind} {name} lacks the note line {marker!r} that the site parses")
+            for promise in promises + (("hola profe",) if cut else ("Sigamos",)):
+                if promise not in text:
+                    rep.add(where, f"{kind} {name} lacks the promise {promise!r}")
+            # After the talk the learner comes back to close the class (the owner, 5 Dec 2026): the line back is in
+            # the plan, in the goodbye, and the last line on the screen, after the summary.
+            back = "Ahora vuelve a Ya Entendí para cerrar tu clase: {return}."
+            if back not in text.split("FIN DEL RESUMEN")[-1] or (cut and "vuelvo a Ya Entendí a cerrar mi clase" not in text):
+                rep.add(where, f"{kind} {name} lacks the line back to the page after the summary ({back!r})")
+            if cut and name not in h["cut_order"]:
+                rep.add(where, f"template {name} has no cut order")
     sr = h["self_report"]
     if not all(k in sr for k in ("ask_how", "how", "ask_hard", "hard_none", "last_hard")) \
             or "{phrase}" not in sr.get("last_hard", ""):
@@ -251,7 +295,8 @@ def check_handoff(rep, h):
         text, _ = build_handoff(h, stage, [WORST_PAIR] * h["limits"]["checkpoint_phrases"],
                                 "W" * 30, "W" * 120, worst_last, (), "W" * 200, **WORST_EXTRA,
                                 answers=["W" * MAX_PHRASE_CHARS + " → " + "W" * MAX_PHRASE_CHARS],
-                                scene="W" * h["limits"]["scene"])
+                                scene="W" * h["limits"]["scene"], scene_more="W" * h["limits"]["scene"],
+                                back="W" * h["limits"]["back"])
         if len(text) > h["max_chars"]:
             rep.add(where, f"the checkpoint hand-off of stage {stage} is {len(text)} characters in the worst case, "
                            f"after every cut; the limit is {h['max_chars']}")
