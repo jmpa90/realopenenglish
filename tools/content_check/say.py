@@ -70,7 +70,7 @@ def lower_tokens(text):
 
 # "live" is two words: the verb (liv) follows its subject or helper; anywhere else it is the adverb (laiv).
 LIVE_VERB_AFTER = {"i", "we", "you", "to", "don't", "didn't", "can", "can't", "they", "always",
-                   "never", "sometimes", "really", "just", "still", "also"}
+                   "never", "sometimes", "really", "just", "still", "also", "doesn't", "usually"}
 
 
 def check_say(rep, where, en, say, lexicon, seen):
@@ -98,7 +98,8 @@ def check_say(rep, where, en, say, lexicon, seen):
         if fixed is not None:
             allowed = fixed if isinstance(fixed, list) else [fixed]
             if key == "live":  # the verb after its subject or helper ("I live", "to live"); otherwise the adverb
-                allowed = ["liv"] if prev in LIVE_VERB_AFTER else ["liv", "laiv"] if len(et) == 1 else ["laiv"]
+                after_slot = i and et[i - 1][0] == "slot"  # "Where does {person} live?": the slot is the subject
+                allowed = ["liv"] if prev in LIVE_VERB_AFTER else ["liv", "laiv"] if len(et) == 1 or after_slot else ["laiv"]
             if sv not in allowed:
                 rep.add(where, f"'{ev}' must be respelled {' or '.join(allowed)} (the lexicon), found '{sv}'")
         else:

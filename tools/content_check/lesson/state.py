@@ -3,7 +3,8 @@
 Each rule reads what the rules before it found (slots, phrases, ...) and adds what it finds. The three helpers
 are the checks that several rules share."""
 from ..english import check_en_text
-from ..limits import ES_ONLY, NAME_SLOT_WORDS, RESERVED, SLOT_RE, TEXT_LIMITS, THIRD_PERSON_FROM
+from ..limits import (
+    ES_ONLY, NAME_SLOT_WORDS, PERSON_KINDS, RESERVED, SLOT_RE, TEXT_LIMITS, THIRD_PERSON_FROM, THIRD_S_FROM)
 from ..say import check_say
 from ..spanish import check_es
 
@@ -14,6 +15,11 @@ class LessonState:
         self.lexicon, self.seen = ctx.lexicon, ctx.seen
         self.slots, self.optional = {}, set()  # set by rule_slots
         self.reserved_used = set()  # the reserved slots ({name}, {pron}...) the phrases and questions use
+
+    def is_person(self, sid):
+        """A slot that stands for a person or pet the learner named: {he}, or a typed name of a person or a pet."""
+        s = self.slots.get(sid) or {}
+        return sid == "he" or ((s.get("type") == "name" or bool(s.get("other"))) and s.get("name_of") in PERSON_KINDS)
 
     def slot_words(self, sid):
         """How many words the longest value of a slot counts in a phrase."""
@@ -37,8 +43,9 @@ class LessonState:
         es = [ES_ONLY.get(x, x) for x in SLOT_RE.findall(item.get("es") or "")]
         if sorted(en) != sorted(say):
             rep.add(w, "en and say must carry the same slots")
-        if sorted(x for x in en if x != "poss") != sorted(x for x in es if x != "poss"):
-            rep.add(w, "en and es must carry the same slots (only {poss} may be missing in Spanish, where it is 'su')")
+        quiet = ("poss", "he")  # Spanish says "su" and may leave the subject out ("Vive en Viña.")
+        if sorted(x for x in en if x not in quiet) != sorted(x for x in es if x not in quiet):
+            rep.add(w, "en and es must carry the same slots (only {poss} and {he} may be missing in Spanish)")
         if any(x in ES_ONLY for x in en + say):
             rep.add(w, f"{sorted(ES_ONLY)} only exist in Spanish text")
         for sid in en:
@@ -46,6 +53,8 @@ class LessonState:
                 reserved_used.add(sid)
                 if sid in ("pron", "poss") and n < THIRD_PERSON_FROM:
                     rep.add(w, f"{{{sid}}} (he, she) starts at session {THIRD_PERSON_FROM}")
+                if sid == "he" and n < THIRD_S_FROM:
+                    rep.add(w, f"{{he}} (He, She as a subject) starts at session {THIRD_S_FROM}, unit 5")
                 if sid in ("thing", "do") and not generic:
                     rep.add(w, f"{{{sid}}} only exists in the generic topic")
             elif sid not in slots:

@@ -1,6 +1,6 @@
 """What a session must contain (section 4.4): questions, the needs each unit registers in units/, and
 the slots that make the lesson about the learner."""
-from ..limits import CORE, QUESTIONS_FROM_UNIT_3, UNIT_FROM
+from ..limits import CORE, QUESTIONS_FROM_UNIT_3, REPLY_FROM, UNIT_FROM
 from ..registry import lesson_rule
 from ..registry import session_needs
 from ..say import lower_tokens
@@ -25,6 +25,14 @@ def rule_sessions(st):
     if n < UNIT_FROM and in_core > (1 if n == 10 else 0):
         rep.add(where, "the core (p1 to p3) is made of statements"
                 + (", with at most one question in session 10" if n == 10 else ""))
+    if n >= REPLY_FROM:
+        if not asked:
+            rep.add(where, "from unit 4 every lesson has at least one question the learner asks, with its reply: "
+                           "the page answers it in «Pregúntame tú» (docs/content-authoring.md, section 14)")
+        for i in questions_at:
+            if "reply" not in list(phrases.values())[i]:
+                rep.add(f"{where}: phrases[{i}]", "from unit 4 a question the learner asks carries 'reply', the other "
+                                                  "person's short answer")
     st.texts, st.has, st.asked = texts, has, asked   # what the needs of units/ read
     for ok, what in session_needs(st):
         if not ok:

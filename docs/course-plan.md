@@ -21,6 +21,7 @@ The owner answered section 8.2; the coordinator took the plan's default for the 
 | 8 | The tutor in "Pregunta tú" | May say short listed English answers: only the replies written in the lesson | coordinator (default) |
 | 9 | Relatives in the life strand | A relative who died is handled exactly like a pet that died: never assumed alive, never a "what does X do now" lesson | coordinator (default) |
 | 10 | What the owner reads before bulk writing | Week 3 on the page (section 9), before anything else is written at scale | owner |
+| 11 | Pronunciation by level (5 Dec 2026) | **Weeks 1–4:** understanding and daring to say things; pronunciation is not a goal: no sound notice, no pronunciation notes, no "say it correctly" framing; the respelling stays only as a quiet aid. **Weeks 5–8:** light intelligibility, only for the few sounds that change the meaning or block understanding. **Weeks 9–12:** some deliberate pronunciation work on the learner's own phrases. The validator holds lessons to it (`sound`, `tools/content_check/limits.py`) and the page shows no sound notice before week 5 | owner |
 
 Read with: `docs/content-spec.md` (format, grammar table), `docs/content-authoring.md` (rules and quality bar),
 `docs/lesson-generator.md` (paid generation), the tester rounds (what hurt real learners).

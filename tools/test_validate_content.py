@@ -195,7 +195,7 @@ class ValidatorTest(unittest.TestCase):
 
     def test_no_third_person_verbs(self):
         self.rejects("no third-person verb", phrase(1, en="My favorite team wins {team}."))
-        self.rejects("'has' is not allowed", phrase(1, en="My team has {team}."))
+        self.rejects("'has' is allowed from session 21", phrase(1, en="My team has {team}."))
         self.rejects("only verbs allowed", phrase(1, en="My favorite team and {team}."))
         self.rejects("use the {pron} or {poss} slot", phrase(2, en="He's a big fan.", es="Él es muy fanático.", say="jiis a big fan"), F5)
         self.rejects("after a name as subject", phrase(0, en="{buddy} and the races.", es="{buddy} y las carreras.", say="{buddy} and de REI-sis"), F5)
@@ -419,7 +419,7 @@ class ValidatorTest(unittest.TestCase):
             en="Absolutely, I adore football matches.", es="Claro, adoro los partidos.", say="AB-so-lut-li ai a-DOR FUT-bol MA-chis"), S13)
         # Strands: a life topic writes only life sessions, a hobby only topic sessions; later units wait for their rows.
         self.rejects("is a life-strand class", lambda d: d.update(topic="soccer", id="soccer-14"), F14)
-        self.rejects("lesson must be a session number, 1 to 16", lambda d: d.update(id="soccer-17", lesson=17), S13)
+        self.rejects("lesson must be a session number, 1 to 52", lambda d: d.update(id="soccer-53", lesson=53), S13)
         # Each strand stands alone: no review from the other strand, no word only the other strand taught, no
         # sentence said again word for word.
         self.rejects("is in the other strand", lambda d: d["review"].__setitem__(0, {"lesson": "daily-life-14", "phrase": "p1"}),

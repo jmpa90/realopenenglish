@@ -37,9 +37,11 @@ def session_needs(st):
     return [x for fn in NEEDS.get(st.n, []) for x in fn(st)]
 
 
-def unit(number, sessions, statement_openers=None, question_openers=None, allowed_from=None, tips=None):
+def unit(number, sessions, statement_openers=None, question_openers=None, allowed_from=None, tips=None, my_verbs=None):
     """A unit's grammar rows (section 4.4). sessions: the session numbers of its lessons. statement_openers,
     question_openers, allowed_from: {word: first session}; tips: {tip id: sessions}, joined to the sessions a tip
-    already has. limits.py adds them to its tables and sets WRITTEN_UNTIL to the last session of the units."""
+    already has; a word of allowed_from that was banned (limits.NEVER) is allowed from its session; my_verbs:
+    {verb: first session}, verbs that may follow "My ..." (My head hurts). limits.py adds them to its tables and sets WRITTEN_UNTIL to the last session of the units."""
     UNITS.append({"number": number, "sessions": set(sessions), "statement_openers": statement_openers or {},
-                  "question_openers": question_openers or {}, "allowed_from": allowed_from or {}, "tips": tips or {}})
+                  "question_openers": question_openers or {}, "allowed_from": allowed_from or {}, "tips": tips or {},
+                  "my_verbs": my_verbs or {}})

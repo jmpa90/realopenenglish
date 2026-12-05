@@ -110,7 +110,8 @@ A row adds to the rows above it.
 - **Questions the learner hears** (`dialogue`): the same openers, and *Did* already in session 9.
 - **Never:** *he, she, they* as bare words, *would, could, should, will*, *have* + past.
 - **Tips** (`tip.id`) and **sounds** (`sound.id`) come from the lists in spec 4.2. The tip must be one for
-  your session. A sound is used once per topic.
+  your session. A sound is used once per topic in each stretch of the course (weeks 5 to 8, weeks 9 to 12).
+- **Units 4 to 12** (sessions 17 to 52): section 14 has their rows and the two new parts of a lesson.
 
 ## 6. The parts of a lesson, briefly
 
@@ -136,7 +137,7 @@ A row adds to the rows above it.
   slot; `show` is the picture: `missing` (a hole and two or three words to tap), `place` (three places to tap) or
   `match` (piece by piece over the Spanish); `text_es` says what the picture showed in at most 140 characters and two
   sentences; `why_es` (optional) is the longer reason, behind «¿Por qué?».
-- `sound`: one sound; each example word carries `mark`, the letters that make it (`"or"`, or `"exercis<e>"`), and
+- `sound`: **optional, and never in weeks 1 to 4** (section 14, "Pronunciation by level"). One sound; each example word carries `mark`, the letters that make it (`"or"`, or `"exercis<e>"`), and
   `mark_say` for the respelling. The same short `text_es` and optional `why_es`.
 - `hunt`: three `{en, es, say}`.
 - `exercises`: 5 or 6, at least three types, every phrase practised once or twice.
@@ -335,3 +336,117 @@ the fallback must have every session of every unit that any topic has started an
 everything; (3) the topic authors, who may write in parallel with (2) but merge after it, each with
 `python3 tools/validate_content.py --complete <topic>` green. Until (2) is merged, that command also reports
 `topic daily-life: sessions [...] are missing`; that one line is expected and is not the author's to fix.
+
+## 14. Units 4 to 12
+
+Everything of sections 4 to 6 still holds (five phrases, the first three a whole short lesson; 4 to 8 new words; 2
+to 4 slots; three dialogue questions; `review`; `hunt`; `exercises`). Each unit's rules are one file,
+`tools/content_check/units/unitNN.py`; what several units share is in `limits.py`. Two whole lessons that pass
+the validator are in `docs/examples/`: `daily-life-17.json` (unit 4) and `daily-life-21.json` (unit 5, with
+`{he}`, a sound of the short list and `listen`). `tools/test_units.py` keeps them valid. Copy their shape.
+
+### 14.1 What changes from unit 4 on (every unit)
+
+- **Every question the learner asks carries `reply`,** and every lesson has at least one such question (up to
+  three; they may sit in the core, and one in `p1` to `p3` reaches a three-phrase learner). The reply is the other
+  person's short answer, `{en, es, say}`, no slots, at most seven words, made of taught words plus at most two new
+  ones. The page uses it in **"Pregúntame tú"**: the learner asks the question aloud and the page answers with the
+  reply; "Tu repaso", "Tu minuto" and the tutor use the same line. Nothing else to write for that step.
+- **Pronunciation by level** (the owner's decision of 5 Dec 2026, `docs/course-plan.md`, decision 11).
+  Weeks 1 to 4: understanding and daring to say things. **No `sound` in a lesson of unit 4** (an error), no
+  `note_es` about how a word sounds, no tip about saying it correctly; `say` stays on every item as a quiet aid.
+  Weeks 5 to 8: `sound` is optional, and only one of `final`, `long-i`, `sh`, `v`, `j`: sounds that change the
+  meaning or block understanding (the *-s* of *likes*; *live* and *leave*). Use few. Weeks 9 to 12: `sound` is
+  optional, any id of the list, as deliberate work on a phrase of the learner's own.
+- **A new word above the unit's level is an error** (section 7): up to A2 in units 4 to 8, B1 in 9 to 12, unless
+  your lexicon file records it under `above_level` with its reason.
+- **At most 12 new words or chunks per strand in a unit** (your two lessons together; `daily-life` has two strands
+  of 12), and **at least three of a lesson's five phrases are made mostly of earlier words**: half or more of the
+  fixed words of the phrase were taught before this lesson (in sessions 1 to 12 your learners walked, or earlier in
+  your strand).
+- No sentence of an earlier session is repeated; a strand counts only on itself and on sessions 1 to 12 (as in
+  week 3).
+
+### 14.2 The rows
+
+Sessions of unit N: 13 + 4(N−3) to 16 + 4(N−3); the first and third are the topic strand, the second and fourth the
+life strand. A row adds to every row before it.
+
+| Unit | Sessions | New here | A statement may also start with | Each lesson must contain | Tips (`tip.id`) |
+|---|---|---|---|---|---|
+| 4 "Números y horas" | 17–20 | numbers to 100, age (*{name} is seven*), the time, days, months, prices in pesos, a phone number; *What time…? How old…? How much is it?* | *At, On, In, Today* | 2 phrases with a number, an age, a time, a day, a month or a price (fixed or in a slot's options) | `numbers`, `time-at-on`, `how-many`, `age-is`, `how-old`, `how-much`, `what-time`, `tens-teens`, `days-on`, `months-in`, `prices`, `phone-number` |
+| 5 "Mi gente hace cosas" | 21–24 | third person *-s* (*lives, plays, works, likes*), *has*, *doesn't*, *Does … ?*; the reserved slot `{he}` | | 2 phrases about a person or pet the learner named, with a verb in *-s*, *has*, *doesn't* or *Does…?* | `third-s`, `has`, `doesnt`, `does-question`, `he-she`, `his-her`, `be`, `too` |
+| 6 "Mi día" | 25–28 | *I get up, I have breakfast, I take the bus*; *usually*; *first, then*; *in the morning*; *once a week* | *First, Then, Usually, Every, Once, Twice, After, Sometimes, Always* | 2 phrases that say when or how often (*usually, first, then, every, once, in the morning…*) | `routine`, `usually`, `first-then`, `in-the-morning`, `once-a-week`, `have-breakfast`, `frequency`, `time-at-on` |
+| 7 "Ahora mismo" | 29–32 | *I'm watching / cooking*, *now*, *What are you doing?*, *I'm at home* | *Now, Right* (now) | 2 phrases with an action in *-ing* (fixed or in a slot's options; *going to* does not count) | `ing-now`, `im-ing`, `what-are-you-doing`, `now`, `at-home`, `im`, `routine` |
+| 8 "Pedir y conseguir" | 33–36 | *I'd like…* (a chunk), *Can I have…? Can you…?*, *please, thank you, Excuse me*, *Where is…?* | *I'd, Excuse, Thank, Thanks, Please, A, An, One, Two, Just, Here*; a question also with *Excuse* | 2 phrases that ask for something (*I'd like, Can I, Can you, please, Excuse me*); *I'd* only before *like*; **`listen` in the unit's third and fourth session, from here to unit 12** | `id-like`, `can-i-have`, `can-you`, `please-thank-you`, `excuse-me`, `where-is`, `how-much`, `can`, `prices` |
+| 9 "Lo que pasó" | 37–40 | about 20 irregular pasts as words over the four lessons (*saw, took, had, came, gave, got*), *first, then, after that*, *ago*; the past of the learner's own people | *Yesterday, Last, And, But* | 2 phrases in the past; 1 that says when or in what order (*first, then, after that, ago, yesterday, last*) | `past-irregular`, `past-ed`, `first-then-after`, `ago`, `people-past`, `did-question`, `didnt`, `was`, `last-yesterday` |
+| 10 "Cómo me siento y qué pienso" | 41–44 | *I feel…*, *My … hurts*, *I think…*, *I don't think so*, *so* | *So, Maybe* | 2 phrases with *I feel*, *My … hurts* or *I think* | `i-feel`, `hurts`, `i-think`, `dont-think-so`, `so`, `because`, `its`, `really-very` |
+| 11 "Planes" | 45–48 | *Let's…*, *Do you want to…?*, *I'll…* (a chunk, for offers), *better, bigger, more … than* | *Let's, I'll, Sure, OK, Okay* | 2 phrases that plan, invite, offer or compare | `lets`, `do-you-want-to`, `ill-offer`, `comparing`, `more-than`, `going-to`, `future-time`, `want-to` |
+| 12 "Mi historia" | 49–52 | *When I was young, I…*, *years ago*, *now I…* | *When* | 1 phrase in the past; 1 with *when, ago, now, then* or *today* | `when-i-was`, `years-ago`, `now-i`, `story-order`, and every tip of units 1 to 11 |
+
+Rules across the rows:
+
+- **Third person, from unit 5, only about a person or pet the learner named.** A sentence with a verb in *-s*,
+  *has*, *does* or *doesn't* carries `{he}` or the slot with their name (a `name` slot or an `other: true` list
+  with `name_of` `person` or `pet`): *{gkname} plays soccer.*, *{he} doesn't like Mondays.*, *Does {gkname} live
+  near you?* Never a team, a public figure or a relative by role: *Colo-Colo plays*, *My son lives in Viña* and a
+  bare *he* or *she* are refused; after *My …* the verbs stay *is, are, can, was, were* (and *hurts* from unit 10).
+  After the subject comes the verb in *-s* (*{he} usually cooks* is fine), never the bare verb.
+- **`{he}`** is reserved, like `{pron}`: the page writes *He* or *She* from the learner's answer to "¿él o ella?".
+  English and `say` carry it (`"say": "{he} laiks …"`); the Spanish may leave it out ("Le gusta la música."). Teach
+  it once as the word `He` (`{"en": "He", "es": "él", "say": "ji"}`). From unit 5 a phrase may carry the name slot
+  and one more slot of the lesson (*{person} lives {lives}.*). The slot that names the person is copied exactly
+  from the earlier lesson that asked for it, so the learner is not asked twice; a relative is someone the learner
+  *sees* or *talks to*, never assumed alive (decision 9).
+- **The past of their people, from unit 9:** *{gkname} came to my house.*, *{he} made a cake.* A past statement
+  still starts with *I, It, We, My*, or now their person, after an optional lead (*First, Then, After that,
+  Yesterday, Last week, When I was young,*). Never a result.
+- ***would, could, should, will* never.** *I'd* only in *I'd like*; *I'll* only as an offer or a plan of the learner
+  (*I'll bring the bread.*). No present perfect. *they, their* stay out; *They're* and *them* are there.
+- The validator cannot see a third-person or past verb it does not know, a comparative, or whether an *-ing* word
+  is an action: the reviewer reads for those.
+
+### 14.3 "Escucha a alguien": the `listen` field
+
+Two other people talk; the learner only hears them, with the Spanish hidden, and then taps what they talked about.
+Allowed from unit 5; **from unit 8 the second lesson of each strand (the unit's third and fourth session) must have
+it.** A tiny one, from `docs/examples/daily-life-21.json`:
+
+```json
+"listen": {
+  "title_es": "Dos personas hablan del barrio",
+  "lines": [
+    {"who": "a", "en": "Do you like your neighborhood?", "es": "¿Te gusta tu barrio?", "say": "du iu laik ior NEI-ber-jud"},
+    {"who": "b", "en": "Yes, I do. It's great.", "es": "Sí. Es muy bueno.", "say": "ies ai du its greit"},
+    {"who": "a", "en": "Really? Me too.", "es": "¿En serio? A mí también.", "say": "RII-li mi tu"}
+  ],
+  "about_es": ["De su barrio", "De su trabajo", "De la comida"]
+}
+```
+
+- `lines`: 3 to 5, voices `a` and `b` in turns, `a` first; no slots (they are not the learner); each at most nine
+  words and 48 characters; the session's grammar, as for a question the learner hears.
+- Every word is one the learner has (this lesson's words and options, earlier sessions), or is in `gloss`: at most
+  two `{en, es, say}` shown before listening. Leave `gloss` out when there is none.
+- `about_es`: three short answers to «¿De qué hablaron?», **the right one first** (the page shuffles them); the two
+  others plainly wrong for someone who understood.
+- `title_es` says who is talking, not what about.
+
+### 14.4 "Pregúntame tú": the `reply` field
+
+No new field: it is the `reply` of a question phrase (14.1). From `docs/examples/daily-life-17.json`:
+
+```json
+{"id": "p1", "en": "What time do you get up?", "es": "¿A qué hora te levantas?", "say": "uat taim du iu guet ap",
+ "reply": {"en": "At six thirty.", "es": "A las seis y media.", "say": "at siks ZER-ti"}}
+```
+
+The reply is what a real person might answer about themselves: short, true-sounding, never about the learner.
+
+### 14.5 Before you hand in a unit
+
+```
+python3 tools/validate_content.py --complete <topic>     # your strand of the unit is whole, nothing pending
+python3 tools/validate_content.py --render <topic>       # every option in every phrase, with He and She
+python3 -m unittest tools/test_units.py                  # the unit rules themselves (must stay green)
+```
