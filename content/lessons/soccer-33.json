@@ -1,0 +1,264 @@
+{
+  "format": 2,
+  "id": "soccer-33",
+  "topic": "soccer",
+  "lesson": 33,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "En el estadio",
+  "goal_es": "Vas a poder pedir entradas y algo para comer en el estadio, preguntar dónde está la entrada y pedir que te repitan algo.",
+  "slots": [
+    {
+      "id": "tix",
+      "type": "choice",
+      "ask_es": "¿Cuántas entradas quieres?",
+      "options": [
+        {
+          "en": "one ticket",
+          "es": "una entrada",
+          "say": "uan TI-ket"
+        },
+        {
+          "en": "two tickets",
+          "es": "dos entradas",
+          "say": "tu TI-kets"
+        },
+        {
+          "en": "three tickets",
+          "es": "tres entradas",
+          "say": "zrii TI-kets"
+        },
+        {
+          "en": "four tickets",
+          "es": "cuatro entradas",
+          "say": "for TI-kets"
+        }
+      ]
+    },
+    {
+      "id": "snack",
+      "type": "choice",
+      "ask_es": "¿Qué te gusta comprar en el estadio?",
+      "options": [
+        {
+          "en": "hot dog",
+          "es": "Un completo",
+          "say": "jat dog"
+        },
+        {
+          "en": "coffee",
+          "es": "Un café",
+          "say": "KO-fi"
+        },
+        {
+          "en": "water",
+          "es": "Un agua",
+          "say": "UO-ter"
+        },
+        {
+          "en": "soda",
+          "es": "Una bebida",
+          "say": "SOU-da"
+        },
+        {
+          "en": "sandwich",
+          "es": "Un sándwich",
+          "say": "SAND-uich"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "I'd like {tix}, please.",
+      "es": "Quisiera {tix}, por favor.",
+      "say": "aid laik {tix} pliis"
+    },
+    {
+      "id": "p2",
+      "en": "One {snack}, please.",
+      "es": "{snack}, por favor.",
+      "say": "uan {snack} pliis"
+    },
+    {
+      "id": "p3",
+      "en": "Excuse me, where is the entrance?",
+      "es": "Perdón, ¿dónde está la entrada?",
+      "say": "ik-SKIUS mi uer is de EN-trans",
+      "reply": {
+        "en": "It's over there.",
+        "es": "Es por allá.",
+        "say": "its OU-ver der"
+      }
+    },
+    {
+      "id": "p4",
+      "en": "Can you say it again, please?",
+      "es": "¿Me lo puedes repetir, por favor?",
+      "say": "kan iu sei it a-GUEN pliis",
+      "reply": {
+        "en": "Yes. It's over there.",
+        "es": "Sí. Es por allá.",
+        "say": "ies its OU-ver der"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "Thank you very much.",
+      "es": "Muchas gracias.",
+      "say": "zank iu VE-ri mach"
+    }
+  ],
+  "words": [
+    {
+      "en": "I'd like",
+      "es": "quisiera",
+      "say": "aid laik",
+      "note_es": "Es más amable que I want."
+    },
+    {
+      "en": "Excuse me",
+      "es": "perdón, disculpa",
+      "say": "ik-SKIUS mi",
+      "note_es": "Para llamar la atención de alguien antes de preguntar."
+    },
+    {
+      "en": "the entrance",
+      "es": "la entrada (la puerta)",
+      "say": "de EN-trans"
+    },
+    {
+      "en": "One",
+      "es": "uno, una",
+      "say": "uan"
+    },
+    {
+      "en": "say",
+      "es": "decir",
+      "say": "sei"
+    },
+    {
+      "en": "Thank you",
+      "es": "gracias",
+      "say": "zank iu"
+    }
+  ],
+  "tip": {
+    "id": "id-like",
+    "title_es": "Para pedir con amabilidad: I'd like",
+    "scene_es": "Compras entradas en la boletería del estadio.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "I'd like"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "I'd like",
+        "I like"
+      ]
+    },
+    "text_es": "«I like» es «me gusta». Para pedir algo se dice «I'd like»: quisiera.",
+    "why_es": "«I want two tickets» se entiende, pero suena brusco. «I'd like two tickets, please» es lo que dice la gente al pedir algo en una boletería, un café o una tienda. Ojo: «I like» es otra cosa, «me gusta»."
+  },
+  "hunt": [
+    {
+      "en": "Excuse me",
+      "es": "perdón",
+      "say": "ik-SKIUS mi"
+    },
+    {
+      "en": "Thank you",
+      "es": "gracias",
+      "say": "zank iu"
+    },
+    {
+      "en": "Here you are",
+      "es": "aquí tienes",
+      "say": "jir iu ar",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p1",
+      "gap": "like",
+      "options": [
+        "like",
+        "one",
+        "say"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p2"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "How many tickets?",
+      "es": "¿Cuántas entradas?",
+      "say": "jau ME-ni TI-kets",
+      "answer": "p1",
+      "keywords": [
+        "like",
+        "please"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What can I get you?",
+      "es": "¿Qué te doy?",
+      "say": "uat kan ai guet iu",
+      "answer": "p2",
+      "keywords": [
+        "please"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is that all?",
+      "es": "¿Eso es todo?",
+      "say": "is dat ol",
+      "answer": "p5",
+      "keywords": [
+        "thank"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "soccer-19",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-29",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "soccer-25",
+      "phrase": "p2"
+    }
+  ]
+}
