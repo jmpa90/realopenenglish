@@ -1,0 +1,330 @@
+{
+  "format": 2,
+  "id": "cooking-47",
+  "topic": "cooking",
+  "lesson": 47,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Una invitación a almorzar",
+  "goal_es": "Vas a poder invitar a alguien a almorzar, decir qué te gusta más, qué vas a preparar y decirle que su plato es mejor que el tuyo.",
+  "slots": [
+    {
+      "id": "other",
+      "type": "choice",
+      "ask_es": "¿Qué te gusta menos que cocinar?",
+      "options": [
+        {
+          "en": "eating out",
+          "es": "comer afuera",
+          "say": "II-ting aut"
+        },
+        {
+          "en": "ordering food",
+          "es": "pedir comida",
+          "say": "OR-de-ring fud"
+        },
+        {
+          "en": "baking",
+          "es": "hornear",
+          "say": "BEI-king"
+        },
+        {
+          "en": "going shopping",
+          "es": "ir a comprar",
+          "say": "GOU-ing SHA-ping"
+        },
+        {
+          "en": "washing dishes",
+          "es": "lavar la loza",
+          "say": "UA-shing DI-shis"
+        }
+      ]
+    },
+    {
+      "id": "main",
+      "type": "choice",
+      "ask_es": "¿Qué preparas cuando invitas?",
+      "options": [
+        {
+          "en": "cazuela",
+          "es": "cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "pastel de choclo",
+          "es": "pastel de choclo",
+          "say": "pas-TEL de CHO-klo"
+        },
+        {
+          "en": "a barbecue",
+          "es": "un asado",
+          "say": "a BAR-bi-kiu"
+        },
+        {
+          "en": "pasta",
+          "es": "pasta",
+          "say": "PAS-ta"
+        },
+        {
+          "en": "fish",
+          "es": "pescado",
+          "say": "fish"
+        }
+      ]
+    },
+    {
+      "id": "yourf",
+      "type": "choice",
+      "ask_es": "¿Qué plato de otra persona te gusta más que el tuyo?",
+      "options": [
+        {
+          "en": "cazuela",
+          "es": "la cazuela",
+          "say": "ka-SUEI-la"
+        },
+        {
+          "en": "bread",
+          "es": "el pan",
+          "say": "bred"
+        },
+        {
+          "en": "cake",
+          "es": "la torta",
+          "say": "keik"
+        },
+        {
+          "en": "soup",
+          "es": "la sopa",
+          "say": "sup"
+        },
+        {
+          "en": "rice",
+          "es": "el arroz",
+          "say": "rais"
+        },
+        {
+          "en": "salad",
+          "es": "la ensalada",
+          "say": "SA-lad"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Do you want to come for lunch?",
+      "es": "¿Quieres venir a almorzar?",
+      "say": "du iu uant tu kam for lanch",
+      "reply": {
+        "en": "Yes, thank you.",
+        "es": "Sí, gracias.",
+        "say": "ies zank iu"
+      }
+    },
+    {
+      "id": "p2",
+      "en": "I like cooking more than {other}.",
+      "es": "Me gusta más cocinar que {other}.",
+      "say": "ai laik KU-king mor dan {other}"
+    },
+    {
+      "id": "p3",
+      "en": "I'll make {main}.",
+      "es": "Yo preparo {main}.",
+      "say": "ail meik {main}"
+    },
+    {
+      "id": "p4",
+      "en": "What can I bring?",
+      "es": "¿Qué llevo?",
+      "say": "uat kan ai bring",
+      "reply": {
+        "en": "Just bread, please.",
+        "es": "Solo pan, por favor.",
+        "say": "yast bred pliis"
+      }
+    },
+    {
+      "id": "p5",
+      "en": "I think your {yourf} is better than mine.",
+      "es": "Creo que te queda mejor {yourf} que a mí.",
+      "say": "ai zink ior {yourf} is BE-ter dan main"
+    }
+  ],
+  "words": [
+    {
+      "en": "come",
+      "es": "venir",
+      "say": "kam"
+    },
+    {
+      "en": "more",
+      "es": "más",
+      "say": "mor"
+    },
+    {
+      "en": "than",
+      "es": "que (para comparar)",
+      "say": "dan"
+    },
+    {
+      "en": "mine",
+      "es": "el mío, la mía",
+      "say": "main"
+    }
+  ],
+  "tip": {
+    "id": "more-than",
+    "title_es": "Para comparar: more… than",
+    "scene_es": "Cuentas qué te gusta más que otra cosa.",
+    "phrases": [
+      "p2"
+    ],
+    "focus": [
+      "than"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "than",
+        "that",
+        "then"
+      ]
+    },
+    "text_es": "«Más… que» es «more… than». «Than» es el «que» de comparar.",
+    "why_es": "En español el «que» de comparar es el mismo de siempre: «más que». En inglés es otra palabra, than: «more than», «better than». No es then (después) ni that (eso)."
+  },
+  "listen": {
+    "title_es": "Dos amigos hacen un plan",
+    "lines": [
+      {
+        "who": "a",
+        "en": "Let's have lunch this weekend.",
+        "es": "Almorcemos este fin de semana.",
+        "say": "lets jav lanch dis UIIK-end"
+      },
+      {
+        "who": "b",
+        "en": "OK. What can I bring?",
+        "es": "Ya. ¿Qué llevo?",
+        "say": "ou-KEI uat kan ai bring"
+      },
+      {
+        "who": "a",
+        "en": "Just bread, please.",
+        "es": "Solo pan, por favor.",
+        "say": "yast bred pliis"
+      },
+      {
+        "who": "b",
+        "en": "OK. I'll bring bread.",
+        "es": "Ya. Yo llevo pan.",
+        "say": "ou-KEI ail bring bred"
+      }
+    ],
+    "about_es": [
+      "De un almuerzo",
+      "De un partido",
+      "De un viaje"
+    ]
+  },
+  "hunt": [
+    {
+      "en": "more",
+      "es": "más",
+      "say": "mor"
+    },
+    {
+      "en": "than",
+      "es": "que",
+      "say": "dan"
+    },
+    {
+      "en": "see you soon",
+      "es": "nos vemos pronto",
+      "say": "sii iu sun",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_phrase",
+      "phrase": "p1"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p2",
+      "gap": "than",
+      "options": [
+        "than",
+        "more",
+        "mine"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "choose_meaning",
+      "phrase": "p4"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "Do you like cooking?",
+      "es": "¿Te gusta cocinar?",
+      "say": "du iu laik KU-king",
+      "answer": "p2",
+      "keywords": [
+        "more",
+        "than"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What are you going to make?",
+      "es": "¿Qué vas a preparar?",
+      "say": "uat ar iu GOU-ing tu meik",
+      "answer": "p3",
+      "keywords": [
+        "make"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Do you like my food?",
+      "es": "¿Te gusta mi comida?",
+      "say": "du iu laik mai fud",
+      "answer": "p5",
+      "keywords": [
+        "better"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-45",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-45",
+      "phrase": "p3"
+    },
+    {
+      "lesson": "cooking-43",
+      "phrase": "p1"
+    }
+  ]
+}

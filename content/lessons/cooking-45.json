@@ -1,0 +1,268 @@
+{
+  "format": 2,
+  "id": "cooking-45",
+  "topic": "cooking",
+  "lesson": 45,
+  "kind": "lesson",
+  "level": "a0",
+  "title_es": "Cocinemos juntos",
+  "goal_es": "Vas a poder invitar a alguien a cocinar contigo, decir qué vas a llevar, ofrecer ayuda y opinar sobre la comida casera.",
+  "slots": [
+    {
+      "id": "letsmake",
+      "type": "choice",
+      "ask_es": "¿Qué te gustaría preparar con alguien?",
+      "options": [
+        {
+          "en": "empanadas",
+          "es": "empanadas",
+          "say": "em-pa-NA-das"
+        },
+        {
+          "en": "a cake",
+          "es": "una torta",
+          "say": "a keik"
+        },
+        {
+          "en": "pizza",
+          "es": "pizza",
+          "say": "PIIT-sa"
+        },
+        {
+          "en": "sopaipillas",
+          "es": "sopaipillas",
+          "say": "so-pai-PI-yas"
+        },
+        {
+          "en": "pastel de choclo",
+          "es": "pastel de choclo",
+          "say": "pas-TEL de CHO-klo"
+        },
+        {
+          "en": "bread",
+          "es": "pan",
+          "say": "bred"
+        }
+      ]
+    },
+    {
+      "id": "bring",
+      "type": "choice",
+      "ask_es": "¿Qué llevarías?",
+      "options": [
+        {
+          "en": "bread",
+          "es": "el pan",
+          "say": "bred"
+        },
+        {
+          "en": "wine",
+          "es": "el vino",
+          "say": "uain"
+        },
+        {
+          "en": "salad",
+          "es": "la ensalada",
+          "say": "SA-lad"
+        },
+        {
+          "en": "dessert",
+          "es": "el postre",
+          "say": "di-SERT"
+        },
+        {
+          "en": "drinks",
+          "es": "las bebidas",
+          "say": "drinks"
+        },
+        {
+          "en": "ice cream",
+          "es": "el helado",
+          "say": "ais kriim"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p1",
+      "en": "Let's make {letsmake} this weekend.",
+      "es": "Hagamos {letsmake} este fin de semana.",
+      "say": "lets meik {letsmake} dis UIIK-end"
+    },
+    {
+      "id": "p2",
+      "en": "Do you want to cook with me?",
+      "es": "¿Quieres cocinar conmigo?",
+      "say": "du iu uant tu kuk uiz mi",
+      "reply": {
+        "en": "Sure, that's great.",
+        "es": "Ya, buenísimo.",
+        "say": "shur dats greit"
+      }
+    },
+    {
+      "id": "p3",
+      "en": "I'll bring the {bring}.",
+      "es": "Yo llevo {bring}.",
+      "say": "ail bring de {bring}"
+    },
+    {
+      "id": "p4",
+      "en": "I think homemade food is better.",
+      "es": "Creo que la comida casera es mejor.",
+      "say": "ai zink JOUM-meid fud is BE-ter"
+    },
+    {
+      "id": "p5",
+      "en": "OK, I'll help you.",
+      "es": "Ya, te ayudo.",
+      "say": "ou-KEI ail jelp iu"
+    }
+  ],
+  "words": [
+    {
+      "en": "Let's",
+      "es": "hagamos, vamos a",
+      "say": "lets"
+    },
+    {
+      "en": "I'll",
+      "es": "yo (lo hago)",
+      "say": "ail",
+      "note_es": "Para ofrecer: I'll bring es «yo llevo»."
+    },
+    {
+      "en": "homemade",
+      "es": "casero, casera",
+      "say": "JOUM-meid"
+    },
+    {
+      "en": "better",
+      "es": "mejor",
+      "say": "BE-ter"
+    },
+    {
+      "en": "OK",
+      "es": "ya, bueno",
+      "say": "ou-KEI"
+    },
+    {
+      "en": "help",
+      "es": "ayudar",
+      "say": "jelp"
+    }
+  ],
+  "tip": {
+    "id": "lets",
+    "title_es": "Let's: para invitar a hacer algo juntos",
+    "scene_es": "Invitas a alguien a cocinar contigo el fin de semana.",
+    "phrases": [
+      "p1"
+    ],
+    "focus": [
+      "Let's"
+    ],
+    "show": {
+      "kind": "missing",
+      "options": [
+        "Let's",
+        "I"
+      ]
+    },
+    "text_es": "«Hagamos» es «Let's» + la acción: «Let's make…».",
+    "why_es": "En español la invitación está en la acción: «hagamos», «cocinemos», «comamos». En inglés va «Let's» delante y la acción no cambia: «Let's cook», «Let's eat»."
+  },
+  "hunt": [
+    {
+      "en": "let's",
+      "es": "hagamos",
+      "say": "lets"
+    },
+    {
+      "en": "homemade",
+      "es": "casero",
+      "say": "JOUM-meid"
+    },
+    {
+      "en": "let's eat",
+      "es": "¡a comer!",
+      "say": "lets iit",
+      "heard": true
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choose_meaning",
+      "phrase": "p1"
+    },
+    {
+      "type": "choose_phrase",
+      "phrase": "p2"
+    },
+    {
+      "type": "order_words",
+      "phrase": "p3"
+    },
+    {
+      "type": "fill_gap",
+      "phrase": "p4",
+      "gap": "better",
+      "options": [
+        "better",
+        "homemade",
+        "help"
+      ]
+    },
+    {
+      "type": "order_words",
+      "phrase": "p5"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "q1",
+      "en": "What do you want to make?",
+      "es": "¿Qué quieres preparar?",
+      "say": "uat du iu uant tu meik",
+      "answer": "p1",
+      "keywords": [
+        "let's"
+      ]
+    },
+    {
+      "id": "q2",
+      "en": "What can you bring?",
+      "es": "¿Qué puedes llevar?",
+      "say": "uat kan iu bring",
+      "answer": "p3",
+      "keywords": [
+        "bring"
+      ]
+    },
+    {
+      "id": "q3",
+      "en": "Is homemade food better?",
+      "es": "¿La comida casera es mejor?",
+      "say": "is JOUM-meid fud BE-ter",
+      "answer": "p4",
+      "keywords": [
+        "better"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "lesson": "cooking-41",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-37",
+      "phrase": "p1"
+    },
+    {
+      "lesson": "cooking-35",
+      "phrase": "p1"
+    }
+  ]
+}
