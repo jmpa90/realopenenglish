@@ -73,8 +73,10 @@ module.exports = {
     const home = async where => {
       const x = await page.evaluate(() => ({ primary: [...document.querySelectorAll('#view .btn-primary')].filter(b => b.offsetParent).map(b => b.innerText.trim()),
         // (the class's title is a button too, since tester round 3, M1: it starts the same class as the main button, so it
-        // is not one more thing to choose between)
-        buttons: [...document.querySelectorAll('#view button, #view a')].filter(b => b.offsetParent && b.dataset.a !== 'titleStart').length, more: document.querySelector('#moreBtn').getAttribute('aria-expanded') }));
+        // is not one more thing to choose between; and so is the line under the day's stamp, since round 3, p10: it says
+        // the stamp's English word, as the stamp itself does, and goes nowhere)
+        buttons: [...document.querySelectorAll('#view button, #view a')].filter(b => b.offsetParent && b.dataset.a !== 'titleStart' && !b.classList.contains('st-word')).length,
+        more: document.querySelector('#moreBtn').getAttribute('aria-expanded') }));
       assert.deepStrictEqual([x.primary.length, x.more], [1, 'false'], where + ': one primary next step, the rest closed: ' + JSON.stringify(x));
       assert.ok(x.buttons <= 4, where + ': few things to tap: ' + x.buttons);
       return x;
