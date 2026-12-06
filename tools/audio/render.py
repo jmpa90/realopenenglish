@@ -19,6 +19,8 @@ from pathlib import Path
 
 import numpy as np
 
+from measure import ebur128
+
 HERE = Path(__file__).resolve().parent
 PINS = json.loads((HERE / 'pins.json').read_text())
 SR = 24000
@@ -387,7 +389,7 @@ def main():
                     for codec in PINS['formats']:
                         p = out / 'f' / f'{s["id"]}-{tag}.{codec}'
                         encode(ffmpeg, pcm, p, codec)
-                        tps.append(loudness(ffmpeg, p))
+                        tps.append(ebur128(ffmpeg, p))   # the meter of measure.py: loudnorm's reads up to 0.35 LU apart
                     over = max(tp for _, tp in tps) - L['ceiling']
                     lo_ok, hi_ok = L['range'][0] + L['guard'], L['range'][1] - L['guard']   # measure.py reads with ebur128
                     off = [li for li, _ in tps if not lo_ok <= li <= hi_ok]
