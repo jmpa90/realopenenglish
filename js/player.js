@@ -655,12 +655,13 @@
 
   // Large text: a bar over a quarter of the screen would hide the step, so its words go back into the page, above
   // it, and only its buttons stay at the bottom; what the last tap did stays with them unless the bar is still big.
-  // On a phrase they go right under its two speeds, which they are about (tester round 3, M2), not after its notes.
+  // On a phrase they go right under its two speeds, which they are about, not after its notes; at the end of a class,
+  // «Tu estampilla de hoy» goes right over the stamp (tester round 3, M2 and m1).
   App.afterRender.push(() => {
     const b = document.querySelector('#view .fwd'), over = k => b.offsetHeight > innerHeight * k;
     if (!b) return;
-    const row = [...document.querySelectorAll('#screen .pmain > .speeds, #screen .pmain > .speeds + p.center, #sndAsk, #noSound')].pop();
-    for (const e of [...b.querySelectorAll(':scope > .lead, :scope > .why')]) if (over(0.25)) { if (row && e.classList.contains('lead')) row.after(e); else b.before(e); }
+    const row = [...document.querySelectorAll('#screen .pmain > .speeds, #screen .pmain > .speeds + p.center, #sndAsk, #noSound')].pop(), frame = $('framewrap');
+    for (const e of [...b.querySelectorAll(':scope > .lead, :scope > .why')]) if (over(0.25)) { if (!e.classList.contains('lead')) b.before(e); else if (row) row.after(e); else if (frame) frame.before(e); else b.before(e); }
     for (const e of [...b.querySelectorAll(':scope > .fb')]) if (over(0.4)) b.before(e);
   });
   views.lesson = () => {

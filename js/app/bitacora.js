@@ -155,7 +155,13 @@ A.strike = () => {
     const ln = sayOf(ci), b = $('cnext'), at = $('sayLine'), c = user.classes[ci];
     bitaLive(`Timbrada con la fecha de hoy. ${ln.text || (ln.en ? 'Ya puedes decir: ' + ln.en : '')}${B.editionOf(c) ? ` Edición especial. ${edLine(c)}` : cardOf(ci) ? ' Te llegó una postal.' : ''}`);
     if (b) try { b.focus({ preventScroll: true }); } catch (e) {}
-    if (at) at.scrollIntoView({ block: 'nearest', behavior: motionOff() ? 'auto' : 'smooth' });
+    // The line comes into sight, but never pushes the stamp off the screen: the postmark lands where the learner is
+    // looking (tester round 3, m1: with large text the page scrolled the stamp away).
+    if (at && w) {
+      const bar = document.querySelector('#cdone .fwd'), low = (bar ? bar.getBoundingClientRect().top : innerHeight) - 8;
+      const by = Math.min(at.getBoundingClientRect().bottom - low, w.getBoundingClientRect().top - 8);
+      if (by > 0) window.scrollBy({ top: by, behavior: motionOff() ? 'auto' : 'smooth' });
+    }
   }, 30);
 };
 // The haptic of «Timbrar» and of «Me pasó» sits under the finger before the tap (an iPhone gives one only for a real

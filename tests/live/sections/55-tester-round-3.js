@@ -140,5 +140,19 @@ module.exports = {
     where = '«Conversa» at 200 %';
     await clean(page, where); await targets(page, where);
     for (const s of ['#said', '#screen .qcard .en', '#screen .qcard .es', '#screen .cue']) await onFirstScreen(page, s, where);
+
+    // m1. The end of class 1 at 200 %: the stamp was half under «Timbrar», and after the tap the page scrolled it away.
+    // Now the day, what the stamp is, the stamp and «Timbrar» share the first screen, and the stamp stays in sight
+    // when its postmark strikes.
+    assert.strictEqual(await playTo(page, 'none'), null);
+    await page.locator('#strike').waitFor();
+    where = 'the end of class 1 at 200 %';
+    await page.waitForTimeout(900);   // the stamp settles into its frame
+    await clean(page, where); await targets(page, where);
+    for (const s of ['#strike', '#cdone .frame .st', '#cdone .lead']) await onFirstScreen(page, s, where);
+    await page.locator('#strike').click();
+    await page.locator('#cnext').waitFor();
+    await page.waitForTimeout(900);   // the line rises and the page has scrolled
+    for (const s of ['#cnext', '#cdone .frame .st']) await onFirstScreen(page, s, where + ', struck');
   }
 };
