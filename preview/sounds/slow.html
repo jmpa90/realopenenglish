@@ -1,13 +1,176 @@
 <!doctype html>
 <html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ya Entendí · lento antes y ahora</title><meta name="robots" content="noindex">
-<!-- The owner compares the slow audio: k1 (Kokoro speed 0.75) against k2 (0.65 with short pauses between word groups), and normal. tools/audio/pins.json. The files are in the site bucket, not in the repository. -->
-<style>body{margin:0;font:1.125rem/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f2ee;color:#17203a}.wrap{max-width:44rem;margin:0 auto;padding:1rem 1rem 4rem}h1{font-size:1.6rem}h2{font-size:1.3rem;margin:0}section{background:#fff;border-radius:1rem;padding:1rem;margin:1rem 0}.es{color:#4a5068;margin:.2rem 0 .6rem}.c{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.4rem 0}.c span{min-width:14rem;font-weight:600}audio{width:100%;max-width:20rem}</style></head>
-<body><main class="wrap"><h1>Lento: antes y ahora</h1><p>Seis frases de las clases. Escucha el lento de antes, el lento nuevo y el normal. El nuevo es más lento y hace pausas cortas entre grupos de palabras.</p>
-<section><h2>I love cats.</h2><p class="es">Me encantan los gatos.</p><div class="c"><span>Lento antes (0,75)</span><audio controls preload="none" src="/audio/k1/f/07z9i30b75p-s.mp3"></audio></div><div class="c"><span>Lento nuevo (0,65 + pausas)</span><audio controls preload="none" src="/audio/k2/f/07z9i30b75p-s.mp3"></audio></div><div class="c"><span>Normal</span><audio controls preload="none" src="/audio/k2/f/07z9i30b75p-n.mp3"></audio></div></section>
-<section><h2>Yes, I do.</h2><p class="es">Sí.</p><div class="c"><span>Lento antes (0,75)</span><audio controls preload="none" src="/audio/k1/f/0mxlxvr3r8m-s.mp3"></audio></div><div class="c"><span>Lento nuevo (0,65 + pausas)</span><audio controls preload="none" src="/audio/k2/f/0mxlxvr3r8m-s.mp3"></audio></div><div class="c"><span>Normal</span><audio controls preload="none" src="/audio/k2/f/0mxlxvr3r8m-n.mp3"></audio></div></section>
-<section><h2>Do you have a pet?</h2><p class="es">¿Tienes una mascota?</p><div class="c"><span>Lento antes (0,75)</span><audio controls preload="none" src="/audio/k1/f/0p9oj12x41w-s.mp3"></audio></div><div class="c"><span>Lento nuevo (0,65 + pausas)</span><audio controls preload="none" src="/audio/k2/f/0p9oj12x41w-s.mp3"></audio></div><div class="c"><span>Normal</span><audio controls preload="none" src="/audio/k2/f/0p9oj12x41w-n.mp3"></audio></div></section>
-<section><h2>I'm a cat person.</h2><p class="es">Soy de gatos.</p><div class="c"><span>Lento antes (0,75)</span><audio controls preload="none" src="/audio/k1/f/1psck5kv3qr-s.mp3"></audio></div><div class="c"><span>Lento nuevo (0,65 + pausas)</span><audio controls preload="none" src="/audio/k2/f/1psck5kv3qr-s.mp3"></audio></div><div class="c"><span>Normal</span><audio controls preload="none" src="/audio/k2/f/1psck5kv3qr-n.mp3"></audio></div></section>
-<section><h2>What did you do on Sunday?</h2><p class="es">¿Qué hiciste el domingo?</p><div class="c"><span>Lento antes (0,75)</span><audio controls preload="none" src="/audio/k1/f/0n67wk0fzw8-s.mp3"></audio></div><div class="c"><span>Lento nuevo (0,65 + pausas)</span><audio controls preload="none" src="/audio/k2/f/0n67wk0fzw8-s.mp3"></audio></div><div class="c"><span>Normal</span><audio controls preload="none" src="/audio/k2/f/0n67wk0fzw8-n.mp3"></audio></div></section>
-<section><h2>I can't talk about horror stories at night.</h2><p class="es">No puedo hablar de historias de terror de noche.</p><div class="c"><span>Lento antes (0,75)</span><audio controls preload="none" src="/audio/k1/f/1xlr0sx31bk-s.mp3"></audio></div><div class="c"><span>Lento nuevo (0,65 + pausas)</span><audio controls preload="none" src="/audio/k2/f/1xlr0sx31bk-s.mp3"></audio></div><div class="c"><span>Normal</span><audio controls preload="none" src="/audio/k2/f/1xlr0sx31bk-n.mp3"></audio></div></section>
+<title>Ya Entendí · lento y normal, antes y ahora</title><meta name="robots" content="noindex">
+<!-- For the owner: 30 lesson phrases as the page played them before (audio/k2) and now (audio/k6), with measurements
+     of the files themselves (tools/audio/pins.json; length from first to last sound, EBU R128 loudness by ffmpeg).
+     Made by the audio agent from the files in the bucket; no audio is in the repository. -->
+<style>body{margin:0;font:1.0625rem/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f2ee;color:#17203a}
+.wrap{max-width:48rem;margin:0 auto;padding:1rem 1rem 4rem}h1{font-size:1.6rem;margin:.5rem 0}h2{font-size:1.15rem;margin:0 0 .3rem}
+section,.sum{background:#fff;border-radius:1rem;padding:1rem;margin:1rem 0}.num{color:#4a5068;margin:.2rem 0 .6rem;font-size:.95rem}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #e6e0d8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.4rem .8rem}.pl span{display:block;font-weight:600;font-size:.95rem}audio{width:100%}</style></head>
+<body><main class="wrap"><h1>Lento y normal: antes y ahora</h1>
+<p>Treinta frases de las clases, como sonaban antes y como suenan ahora. Ahora el normal es un poco más pausado, el lento
+es claramente más lento (con pausas cortas entre grupos de palabras) y todo suena más fuerte en el teléfono: unos 7 dB más.
+En la primera versión el lento duraba 1,44 veces el normal; antes de este cambio, 1,8 veces un normal más rápido.</p>
+<div class="sum"><table>
+<tr><th></th><th>Antes</th><th>Ahora</th></tr>
+<tr><td>Lento / normal (veces)</td><td>1,81 (de 1,63 a 2,05)</td><td>1,80 (de 1,75 a 1,90)</td></tr>
+<tr><td>Volumen del normal (LUFS)</td><td>-23,6</td><td>-16,3</td></tr>
+<tr><td>Volumen del lento (LUFS)</td><td>-24,2</td><td>-16,3</td></tr>
+<tr><td>Pico más alto (dBTP)</td><td>-4,7</td><td>-1,8</td></tr>
+<tr><td>Duración del normal (s, mediana)</td><td>1,54</td><td>1,70</td></tr>
+<tr><td>Duración del lento (s, mediana)</td><td>2,84</td><td>3,04</td></tr>
+</table><p class="num">Valores medianos de las 30 frases (entre paréntesis, el mínimo y el máximo). LUFS: volumen percibido; -16 es
+el de un podcast. El pico no pasa de -1 dBTP, así el teléfono no distorsiona.</p></div>
+<section><h2>I don&#x27;t get bored with recycling.</h2>
+<p class="num">Antes: lento 1,87 veces el normal, volumen -23,4 LUFS ·
+Ahora: lento 1,77 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/18tge0yt5ku-s.mp3" aria-label="Antes, lento: I don&#x27;t get bored with recycling."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/18tge0yt5ku-n.mp3" aria-label="Antes, normal: I don&#x27;t get bored with recycling."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/18tge0yt5ku-s.mp3" aria-label="Ahora, lento: I don&#x27;t get bored with recycling."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/18tge0yt5ku-n.mp3" aria-label="Ahora, normal: I don&#x27;t get bored with recycling."></audio></div></div></section>
+<section><h2>I can&#x27;t talk about fencing at night.</h2>
+<p class="num">Antes: lento 1,81 veces el normal, volumen -23,5 LUFS ·
+Ahora: lento 1,75 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/0lfr5aiqce5-s.mp3" aria-label="Antes, lento: I can&#x27;t talk about fencing at night."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/0lfr5aiqce5-n.mp3" aria-label="Antes, normal: I can&#x27;t talk about fencing at night."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/0lfr5aiqce5-s.mp3" aria-label="Ahora, lento: I can&#x27;t talk about fencing at night."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/0lfr5aiqce5-n.mp3" aria-label="Ahora, normal: I can&#x27;t talk about fencing at night."></audio></div></div></section>
+<section><h2>I think about action figures every month.</h2>
+<p class="num">Antes: lento 1,79 veces el normal, volumen -23,9 LUFS ·
+Ahora: lento 1,79 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/1inck47brnq-s.mp3" aria-label="Antes, lento: I think about action figures every month."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/1inck47brnq-n.mp3" aria-label="Antes, normal: I think about action figures every month."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/1inck47brnq-s.mp3" aria-label="Ahora, lento: I think about action figures every month."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/1inck47brnq-n.mp3" aria-label="Ahora, normal: I think about action figures every month."></audio></div></div></section>
+<section><h2>My favorite part was the last lap.</h2>
+<p class="num">Antes: lento 1,63 veces el normal, volumen -24,3 LUFS ·
+Ahora: lento 1,76 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/06iluc3yh5y-s.mp3" aria-label="Antes, lento: My favorite part was the last lap."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/06iluc3yh5y-n.mp3" aria-label="Antes, normal: My favorite part was the last lap."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/06iluc3yh5y-s.mp3" aria-label="Ahora, lento: My favorite part was the last lap."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/06iluc3yh5y-n.mp3" aria-label="Ahora, normal: My favorite part was the last lap."></audio></div></div></section>
+<section><h2>What did you make last weekend?</h2>
+<p class="num">Antes: lento 1,92 veces el normal, volumen -23,7 LUFS ·
+Ahora: lento 1,78 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/09wotg1ntul-s.mp3" aria-label="Antes, lento: What did you make last weekend?"></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/09wotg1ntul-n.mp3" aria-label="Antes, normal: What did you make last weekend?"></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/09wotg1ntul-s.mp3" aria-label="Ahora, lento: What did you make last weekend?"></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/09wotg1ntul-n.mp3" aria-label="Ahora, normal: What did you make last weekend?"></audio></div></div></section>
+<section><h2>I work with JavaScript every day.</h2>
+<p class="num">Antes: lento 1,67 veces el normal, volumen -24,1 LUFS ·
+Ahora: lento 1,80 veces el normal, volumen -16,2 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/0d7m9unwoez-s.mp3" aria-label="Antes, lento: I work with JavaScript every day."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/0d7m9unwoez-n.mp3" aria-label="Antes, normal: I work with JavaScript every day."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/0d7m9unwoez-s.mp3" aria-label="Ahora, lento: I work with JavaScript every day."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/0d7m9unwoez-n.mp3" aria-label="Ahora, normal: I work with JavaScript every day."></audio></div></div></section>
+<section><h2>I love family time because it&#x27;s nice.</h2>
+<p class="num">Antes: lento 1,73 veces el normal, volumen -24,1 LUFS ·
+Ahora: lento 1,80 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/1efcric670p-s.mp3" aria-label="Antes, lento: I love family time because it&#x27;s nice."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/1efcric670p-n.mp3" aria-label="Antes, normal: I love family time because it&#x27;s nice."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/1efcric670p-s.mp3" aria-label="Ahora, lento: I love family time because it&#x27;s nice."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/1efcric670p-n.mp3" aria-label="Ahora, normal: I love family time because it&#x27;s nice."></audio></div></div></section>
+<section><h2>I think about badminton every day.</h2>
+<p class="num">Antes: lento 1,80 veces el normal, volumen -23,7 LUFS ·
+Ahora: lento 1,81 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/28bt8a3j3ya-s.mp3" aria-label="Antes, lento: I think about badminton every day."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/28bt8a3j3ya-n.mp3" aria-label="Antes, normal: I think about badminton every day."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/28bt8a3j3ya-s.mp3" aria-label="Ahora, lento: I think about badminton every day."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/28bt8a3j3ya-n.mp3" aria-label="Ahora, normal: I think about badminton every day."></audio></div></div></section>
+<section><h2>See animals</h2>
+<p class="num">Antes: lento 1,87 veces el normal, volumen -22,8 LUFS ·
+Ahora: lento 1,79 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/07tewq6wgcz-s.mp3" aria-label="Antes, lento: See animals"></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/07tewq6wgcz-n.mp3" aria-label="Antes, normal: See animals"></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/07tewq6wgcz-s.mp3" aria-label="Ahora, lento: See animals"></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/07tewq6wgcz-n.mp3" aria-label="Ahora, normal: See animals"></audio></div></div></section>
+<section><h2>I think about animals every summer.</h2>
+<p class="num">Antes: lento 1,80 veces el normal, volumen -23,6 LUFS ·
+Ahora: lento 1,84 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/1xmy23otnaf-s.mp3" aria-label="Antes, lento: I think about animals every summer."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/1xmy23otnaf-n.mp3" aria-label="Antes, normal: I think about animals every summer."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/1xmy23otnaf-s.mp3" aria-label="Ahora, lento: I think about animals every summer."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/1xmy23otnaf-n.mp3" aria-label="Ahora, normal: I think about animals every summer."></audio></div></div></section>
+<section><h2>I think about baseball every day.</h2>
+<p class="num">Antes: lento 1,84 veces el normal, volumen -23,6 LUFS ·
+Ahora: lento 1,76 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/0tz6libhpe7-s.mp3" aria-label="Antes, lento: I think about baseball every day."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/0tz6libhpe7-n.mp3" aria-label="Antes, normal: I think about baseball every day."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/0tz6libhpe7-s.mp3" aria-label="Ahora, lento: I think about baseball every day."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/0tz6libhpe7-n.mp3" aria-label="Ahora, normal: I think about baseball every day."></audio></div></div></section>
+<section><h2>We usually talk in the morning.</h2>
+<p class="num">Antes: lento 1,76 veces el normal, volumen -23,4 LUFS ·
+Ahora: lento 1,83 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/04z9c1nezs8-s.mp3" aria-label="Antes, lento: We usually talk in the morning."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/04z9c1nezs8-n.mp3" aria-label="Antes, normal: We usually talk in the morning."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/04z9c1nezs8-s.mp3" aria-label="Ahora, lento: We usually talk in the morning."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/04z9c1nezs8-n.mp3" aria-label="Ahora, normal: We usually talk in the morning."></audio></div></div></section>
+<section><h2>Can you cook?</h2>
+<p class="num">Antes: lento 1,66 veces el normal, volumen -24,1 LUFS ·
+Ahora: lento 1,82 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/1nvp2mqyfh7-s.mp3" aria-label="Antes, lento: Can you cook?"></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/1nvp2mqyfh7-n.mp3" aria-label="Antes, normal: Can you cook?"></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/1nvp2mqyfh7-s.mp3" aria-label="Ahora, lento: Can you cook?"></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/1nvp2mqyfh7-n.mp3" aria-label="Ahora, normal: Can you cook?"></audio></div></div></section>
+<section><h2>I can talk about astrology all day.</h2>
+<p class="num">Antes: lento 1,86 veces el normal, volumen -23,5 LUFS ·
+Ahora: lento 1,88 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/1ltyyri4njr-s.mp3" aria-label="Antes, lento: I can talk about astrology all day."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/1ltyyri4njr-n.mp3" aria-label="Antes, normal: I can talk about astrology all day."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/1ltyyri4njr-s.mp3" aria-label="Ahora, lento: I can talk about astrology all day."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/1ltyyri4njr-n.mp3" aria-label="Ahora, normal: I can talk about astrology all day."></audio></div></div></section>
+<section><h2>I think about soap making every summer.</h2>
+<p class="num">Antes: lento 1,82 veces el normal, volumen -23,5 LUFS ·
+Ahora: lento 1,81 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/09hz1e7apdb-s.mp3" aria-label="Antes, lento: I think about soap making every summer."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/09hz1e7apdb-n.mp3" aria-label="Antes, normal: I think about soap making every summer."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/09hz1e7apdb-s.mp3" aria-label="Ahora, lento: I think about soap making every summer."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/09hz1e7apdb-n.mp3" aria-label="Ahora, normal: I think about soap making every summer."></audio></div></div></section>
+<section><h2>Video editing</h2>
+<p class="num">Antes: lento 1,82 veces el normal, volumen -23,1 LUFS ·
+Ahora: lento 1,78 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/0xbw78mfhyy-s.mp3" aria-label="Antes, lento: Video editing"></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/0xbw78mfhyy-n.mp3" aria-label="Antes, normal: Video editing"></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/0xbw78mfhyy-s.mp3" aria-label="Ahora, lento: Video editing"></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/0xbw78mfhyy-n.mp3" aria-label="Ahora, normal: Video editing"></audio></div></div></section>
+<section><h2>I didn&#x27;t eat salad as a kid.</h2>
+<p class="num">Antes: lento 1,85 veces el normal, volumen -23,4 LUFS ·
+Ahora: lento 1,80 veces el normal, volumen -16,2 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/0cnki8ppl3a-s.mp3" aria-label="Antes, lento: I didn&#x27;t eat salad as a kid."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/0cnki8ppl3a-n.mp3" aria-label="Antes, normal: I didn&#x27;t eat salad as a kid."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/0cnki8ppl3a-s.mp3" aria-label="Ahora, lento: I didn&#x27;t eat salad as a kid."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/0cnki8ppl3a-n.mp3" aria-label="Ahora, normal: I didn&#x27;t eat salad as a kid."></audio></div></div></section>
+<section><h2>Sorry, I&#x27;m cooking. Can I call you later?</h2>
+<p class="num">Antes: lento 2,05 veces el normal, volumen -23,9 LUFS ·
+Ahora: lento 1,80 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/23q3jqvg53m-s.mp3" aria-label="Antes, lento: Sorry, I&#x27;m cooking. Can I call you later?"></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/23q3jqvg53m-n.mp3" aria-label="Antes, normal: Sorry, I&#x27;m cooking. Can I call you later?"></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/23q3jqvg53m-s.mp3" aria-label="Ahora, lento: Sorry, I&#x27;m cooking. Can I call you later?"></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/23q3jqvg53m-n.mp3" aria-label="Ahora, normal: Sorry, I&#x27;m cooking. Can I call you later?"></audio></div></div></section>
+<section><h2>I buy milk every week.</h2>
+<p class="num">Antes: lento 1,84 veces el normal, volumen -23,7 LUFS ·
+Ahora: lento 1,79 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/1mn4s4ddtpu-s.mp3" aria-label="Antes, lento: I buy milk every week."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/1mn4s4ddtpu-n.mp3" aria-label="Antes, normal: I buy milk every week."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/1mn4s4ddtpu-s.mp3" aria-label="Ahora, lento: I buy milk every week."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/1mn4s4ddtpu-n.mp3" aria-label="Ahora, normal: I buy milk every week."></audio></div></div></section>
+<section><h2>I like online courses a lot.</h2>
+<p class="num">Antes: lento 1,83 veces el normal, volumen -23,8 LUFS ·
+Ahora: lento 1,80 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/07yejl52b9r-s.mp3" aria-label="Antes, lento: I like online courses a lot."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/07yejl52b9r-n.mp3" aria-label="Antes, normal: I like online courses a lot."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/07yejl52b9r-s.mp3" aria-label="Ahora, lento: I like online courses a lot."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/07yejl52b9r-n.mp3" aria-label="Ahora, normal: I like online courses a lot."></audio></div></div></section>
+<section><h2>Took a nap</h2>
+<p class="num">Antes: lento 1,84 veces el normal, volumen -23,4 LUFS ·
+Ahora: lento 1,82 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/25xvl6t9m5j-s.mp3" aria-label="Antes, lento: Took a nap"></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/25xvl6t9m5j-n.mp3" aria-label="Antes, normal: Took a nap"></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/25xvl6t9m5j-s.mp3" aria-label="Ahora, lento: Took a nap"></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/25xvl6t9m5j-n.mp3" aria-label="Ahora, normal: Took a nap"></audio></div></div></section>
+<section><h2>Talk about work</h2>
+<p class="num">Antes: lento 1,77 veces el normal, volumen -23,5 LUFS ·
+Ahora: lento 1,81 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/0hk1s234oeb-s.mp3" aria-label="Antes, lento: Talk about work"></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/0hk1s234oeb-n.mp3" aria-label="Antes, normal: Talk about work"></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/0hk1s234oeb-s.mp3" aria-label="Ahora, lento: Talk about work"></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/0hk1s234oeb-n.mp3" aria-label="Ahora, normal: Talk about work"></audio></div></div></section>
+<section><h2>I can&#x27;t talk about dinosaurs at night.</h2>
+<p class="num">Antes: lento 1,78 veces el normal, volumen -23,6 LUFS ·
+Ahora: lento 1,80 veces el normal, volumen -16,4 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/0uyyw5js2gd-s.mp3" aria-label="Antes, lento: I can&#x27;t talk about dinosaurs at night."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/0uyyw5js2gd-n.mp3" aria-label="Antes, normal: I can&#x27;t talk about dinosaurs at night."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/0uyyw5js2gd-s.mp3" aria-label="Ahora, lento: I can&#x27;t talk about dinosaurs at night."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/0uyyw5js2gd-n.mp3" aria-label="Ahora, normal: I can&#x27;t talk about dinosaurs at night."></audio></div></div></section>
+<section><h2>I can&#x27;t talk about tea at work.</h2>
+<p class="num">Antes: lento 1,90 veces el normal, volumen -23,6 LUFS ·
+Ahora: lento 1,75 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/2f7n3ybbkfn-s.mp3" aria-label="Antes, lento: I can&#x27;t talk about tea at work."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/2f7n3ybbkfn-n.mp3" aria-label="Antes, normal: I can&#x27;t talk about tea at work."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/2f7n3ybbkfn-s.mp3" aria-label="Ahora, lento: I can&#x27;t talk about tea at work."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/2f7n3ybbkfn-n.mp3" aria-label="Ahora, normal: I can&#x27;t talk about tea at work."></audio></div></div></section>
+<section><h2>So I&#x27;m going to sleep a lot.</h2>
+<p class="num">Antes: lento 1,88 veces el normal, volumen -23,1 LUFS ·
+Ahora: lento 1,90 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/2eq9giye5yv-s.mp3" aria-label="Antes, lento: So I&#x27;m going to sleep a lot."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/2eq9giye5yv-n.mp3" aria-label="Antes, normal: So I&#x27;m going to sleep a lot."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/2eq9giye5yv-s.mp3" aria-label="Ahora, lento: So I&#x27;m going to sleep a lot."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/2eq9giye5yv-n.mp3" aria-label="Ahora, normal: So I&#x27;m going to sleep a lot."></audio></div></div></section>
+<section><h2>I feel sick today.</h2>
+<p class="num">Antes: lento 1,68 veces el normal, volumen -23,8 LUFS ·
+Ahora: lento 1,80 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/28ce7zgbri5-s.mp3" aria-label="Antes, lento: I feel sick today."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/28ce7zgbri5-n.mp3" aria-label="Antes, normal: I feel sick today."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/28ce7zgbri5-s.mp3" aria-label="Ahora, lento: I feel sick today."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/28ce7zgbri5-n.mp3" aria-label="Ahora, normal: I feel sick today."></audio></div></div></section>
+<section><h2>My favorite team is Inter Miami.</h2>
+<p class="num">Antes: lento 1,74 veces el normal, volumen -23,7 LUFS ·
+Ahora: lento 1,80 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/08fj4kadvk1-s.mp3" aria-label="Antes, lento: My favorite team is Inter Miami."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/08fj4kadvk1-n.mp3" aria-label="Antes, normal: My favorite team is Inter Miami."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/08fj4kadvk1-s.mp3" aria-label="Ahora, lento: My favorite team is Inter Miami."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/08fj4kadvk1-n.mp3" aria-label="Ahora, normal: My favorite team is Inter Miami."></audio></div></div></section>
+<section><h2>Go fencing</h2>
+<p class="num">Antes: lento 1,64 veces el normal, volumen -23,4 LUFS ·
+Ahora: lento 1,81 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/27nzm6x8ors-s.mp3" aria-label="Antes, lento: Go fencing"></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/27nzm6x8ors-n.mp3" aria-label="Antes, normal: Go fencing"></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/27nzm6x8ors-s.mp3" aria-label="Ahora, lento: Go fencing"></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/27nzm6x8ors-n.mp3" aria-label="Ahora, normal: Go fencing"></audio></div></div></section>
+<section><h2>Can you explain it again?</h2>
+<p class="num">Antes: lento 1,79 veces el normal, volumen -23,5 LUFS ·
+Ahora: lento 1,81 veces el normal, volumen -16,3 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/019h90put29-s.mp3" aria-label="Antes, lento: Can you explain it again?"></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/019h90put29-n.mp3" aria-label="Antes, normal: Can you explain it again?"></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/019h90put29-s.mp3" aria-label="Ahora, lento: Can you explain it again?"></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/019h90put29-n.mp3" aria-label="Ahora, normal: Can you explain it again?"></audio></div></div></section>
+<section><h2>I think about languages every day.</h2>
+<p class="num">Antes: lento 1,84 veces el normal, volumen -23,6 LUFS ·
+Ahora: lento 1,80 veces el normal, volumen -16,2 LUFS</p>
+<div class="grid"><div class="pl"><span>Antes, lento</span><audio controls preload="none" src="/audio/k2/f/1d4hdts527n-s.mp3" aria-label="Antes, lento: I think about languages every day."></audio></div><div class="pl"><span>Antes, normal</span><audio controls preload="none" src="/audio/k2/f/1d4hdts527n-n.mp3" aria-label="Antes, normal: I think about languages every day."></audio></div>
+<div class="pl"><span>Ahora, lento</span><audio controls preload="none" src="/audio/k6/f/1d4hdts527n-s.mp3" aria-label="Ahora, lento: I think about languages every day."></audio></div><div class="pl"><span>Ahora, normal</span><audio controls preload="none" src="/audio/k6/f/1d4hdts527n-n.mp3" aria-label="Ahora, normal: I think about languages every day."></audio></div></div></section>
 </main></body></html>

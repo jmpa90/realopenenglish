@@ -20,9 +20,9 @@ const IDX = { [audioKey(PHRASE)]: [[10, 70, 130], [5, 45, 85]], [audioKey(PHRASE
 // The site with audio for the first class: the manifest, the index of pets-1, and a tone for every file asked.
 async function withAudio(page, asked) {
   const ctx = page.context(), json = body => ({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
-  await ctx.route('**/audio/k2/manifest.json', r => r.fulfill(json({ version: 'k2', formats: ['webm-none', 'wav'], idx: ['_shared', 'pets-1'] })));
-  await ctx.route('**/audio/k2/idx/*.json', r => r.fulfill(json(r.request().url().includes('pets-1') ? IDX : {})));
-  await ctx.route('**/audio/k2/f/*', r => {
+  await ctx.route('**/audio/k6/manifest.json', r => r.fulfill(json({ version: 'k6', formats: ['webm-none', 'wav'], idx: ['_shared', 'pets-1'] })));
+  await ctx.route('**/audio/k6/idx/*.json', r => r.fulfill(json(r.request().url().includes('pets-1') ? IDX : {})));
+  await ctx.route('**/audio/k6/f/*', r => {
     const name = r.request().url().split('/').pop();
     asked.push(name);
     if (name.startsWith(audioKey(BROKEN))) return r.fulfill({ status: 200, contentType: 'audio/wav', body: 'this is not sound' });
@@ -59,7 +59,7 @@ module.exports = {
     let page = await firstPhrase(T.browser, 'long', { before: p => withAudio(p, asked) });
     // Whether this browser can play sound to its end here (a test machine has no sound card: Firefox starts a file,
     // then fails it when there is no device to play to).
-    const can = await page.evaluate(() => new Promise(ok => { const a = new Audio(document.baseURI + 'audio/k2/f/probe-n.wav'); a.onended = () => ok(true); a.onerror = () => ok(false); setTimeout(() => ok(false), 6000); const p = a.play(); if (p) p.catch(() => ok(false)); }));
+    const can = await page.evaluate(() => new Promise(ok => { const a = new Audio(document.baseURI + 'audio/k6/f/probe-n.wav'); a.onended = () => ok(true); a.onerror = () => ok(false); setTimeout(() => ok(false), 6000); const p = a.play(); if (p) p.catch(() => ok(false)); }));
     await page.evaluate(() => { window.__played.length = 0; });
     // the phrase on the screen was fetched ahead, at both speeds
     for (let k = 0; k < 100 && !(asked.includes(key + '-s.wav') && asked.includes(key + '-n.wav')); k++) await page.waitForTimeout(50);

@@ -6,7 +6,7 @@
    an iPhone's silent switch on, and inside WhatsApp's or Instagram's browser, where the phone's own voice often
    does not), and falls back to the phone's voice (js/app/speech.js) when there is no file or it cannot play. */
 'use strict';
-const AUDIO_DIR = 'audio/k2/';   // the version of tools/audio/pins.json
+const AUDIO_DIR = 'audio/k6/';   // the version of tools/audio/pins.json
 const AUDIO_TYPES = { webm: 'audio/webm; codecs="opus"', mp3: 'audio/mpeg', wav: 'audio/wav' };
 const audioFiles = { man: null, fmt: '', idx: new Map(), asked: new Map(), el: null, blobs: new Map(), cancel: null };
 const audioKeyOf = window.YEAudioKey || (() => '');

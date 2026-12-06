@@ -255,9 +255,9 @@ async function serviceWorkerChecks(T) {
   const ctx = page.context();
   // Audio for every lesson (a stand-in: the local server has none): two sentences each, as WAV.
   const audioAsked = [];
-  await ctx.route('**/audio/k2/manifest.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ version: 'k2', formats: ['wav'], idx: LESSONS }) }));
-  await ctx.route('**/audio/k2/idx/*.json', r => { const id = r.request().url().split('/').pop().replace('.json', ''); r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ [id.replace(/[^a-z0-9]/g, '') + 'a']: [[0], [0]], [id.replace(/[^a-z0-9]/g, '') + 'b']: [[0], [0]] }) }); });
-  await ctx.route('**/audio/k2/f/*', r => { audioAsked.push(r.request().url()); r.fulfill({ status: 200, contentType: 'audio/wav', body: wav }); });
+  await ctx.route('**/audio/k6/manifest.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ version: 'k6', formats: ['wav'], idx: LESSONS }) }));
+  await ctx.route('**/audio/k6/idx/*.json', r => { const id = r.request().url().split('/').pop().replace('.json', ''); r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ [id.replace(/[^a-z0-9]/g, '') + 'a']: [[0], [0]], [id.replace(/[^a-z0-9]/g, '') + 'b']: [[0], [0]] }) }); });
+  await ctx.route('**/audio/k6/f/*', r => { audioAsked.push(r.request().url()); r.fulfill({ status: 200, contentType: 'audio/wav', body: wav }); });
   await seed(page, profile(['formula1-1']));
   await controlled(page);
   const v1 = await swVersion(page);
@@ -280,10 +280,10 @@ async function serviceWorkerChecks(T) {
   // The next lessons and their sound are kept: formula1-2 is the next class (formula1 has one topic here).
   await inCache(page, '/content/lessons/formula1-2.json', 'ye-lessons-1');
   await inCache(page, '/content/lessons/formula1-1.json', 'ye-lessons-1');   // a class done stays for "Mis frases"
-  await inCache(page, '/audio/k2/f/formula12a-n.wav', 'ye-audio-1');
-  await inCache(page, '/audio/k2/f/formula12b-s.wav', 'ye-audio-1');
+  await inCache(page, '/audio/k6/f/formula12a-n.wav', 'ye-audio-1');
+  await inCache(page, '/audio/k6/f/formula12b-s.wav', 'ye-audio-1');
   // A range request (how an <audio> element asks) answered from the cached file.
-  const part = await page.evaluate(() => fetch('/audio/k2/f/formula12a-n.wav', { headers: { range: 'bytes=4-13' } }).then(async r => [r.status, (await r.arrayBuffer()).byteLength, r.headers.get('content-range')]));
+  const part = await page.evaluate(() => fetch('/audio/k6/f/formula12a-n.wav', { headers: { range: 'bytes=4-13' } }).then(async r => [r.status, (await r.arrayBuffer()).byteLength, r.headers.get('content-range')]));
   assert.deepStrictEqual(part, [206, 10, `bytes 4-13/${wav.length}`]);
   // /api is never answered by the worker.
   assert.ok(!(await page.evaluate(() => caches.keys().then(ks => Promise.all(ks.map(k => caches.open(k).then(c => c.keys())))).then(all => all.flat().some(r => /\/(api|auth)\//.test(r.url))))), 'nothing of /api or /auth is cached');

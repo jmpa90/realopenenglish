@@ -26,8 +26,10 @@ attack, a gentle low-pass and a small room (convolution with a decaying noise ta
 from one A-major pentatonic scale, so two cues close together agree.
 
 Loudness: K-weighted RMS (the filter of ITU-R BS.1770) over the 50 ms blocks within 20 dB of the loudest, i.e.
-what is heard and not the silence. The lesson voice is at RMS -20 dBFS (`tools/audio/README.md`); the cues are at
--30 (done, week, ready), -31 (said, keepsake), -33 (step) and -34 dB (tap), peaks under -14 dBFS. Together the
+what is heard and not the silence. The cues are at -30 (done, week, ready), -31 (said, keepsake), -33 (step) and
+-34 dB (tap), peaks under -14 dBFS. The lesson voice (audio/k6, `tools/audio/README.md`) is at -16 LUFS, about -15 dB
+in this measure (MP3 -15.2, Opus -14.9), so the page plays the cues 4.6 dB louder than their files (`SFX_GAIN` in
+`js/app/sounds.js`): about 10.5 to 14 dB under the voice, the small ones lowest. Together the
 seven are 38 kB as WebM and 51 kB as MP3; a browser fetches one format, after the first tap.
 
     python3 tools/sounds/render.py            # writes assets/sounds/*.webm and *.mp3
