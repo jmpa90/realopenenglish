@@ -82,7 +82,8 @@ test('without the list (it did not load), a stamp is its name in type with its E
   assert.deepStrictEqual([s[1].text, s[1].caption], ['Fútbol', 'SOCCER']);
   assert.deepStrictEqual([s[2].text, s[2].caption], ['Semana 1', 'SEMANA 1']);
   for (const t of cat.topics) if (art.topics[t.id] && art.topics[t.id].label_en && t.id !== 'my-interest') assert.strictEqual(B.TOPIC_EN[t.id], art.topics[t.id].label_en, 'the caption in type is the picture\'s: ' + t.id);
-  assert.strictEqual(B.labelOf(s[0]), 'Estampilla de la clase 1, La Fórmula 1 y yo, 30 de noviembre, con las palabras «Fórmula 1».');
+  // A class is named by its week, as its pill names it (tester round 3, m2).
+  assert.strictEqual(B.labelOf(s[0]), 'Estampilla de la semana 1, clase 1, La Fórmula 1 y yo, 30 de noviembre, con las palabras «Fórmula 1».');
   const g = B.stampsOf({ own: [], classes: [{ lesson: 'gen-digital-marketing-2', date: D }] }, { cat: { topics: cat.topics.concat({ id: 'gen-digital-marketing', kind: 'job', name_es: 'Marketing digital', generated: true }) } })[0];
   assert.deepStrictEqual([g.motif, g.text, g.caption, g.icon], ['type', 'Marketing digital', 'DIGITAL MARKETING', 'briefcase']);
 });
@@ -95,15 +96,16 @@ test('«De vuelta» is a special stamp, Tu repaso a class stamp, Tu minuto the w
 });
 test('a label names the class, its title, its day and its picture; before the strike it has no date', () => {
   const s = B.stampsOf(A(), { cat, art });
-  assert.strictEqual(B.labelOf(s[2]), 'Estampilla de la clase 3, Hablemos de música, 3 de diciembre, con un violín.');
-  assert.strictEqual(B.labelOf(s[0], { undated: true }), 'Estampilla de la clase 1, Mi mascota y yo, con un gato. Todavía sin fecha.');
+  // The class by its week from the first week on, as the pill and home say it (tester round 3, m2).
+  assert.strictEqual(B.labelOf(s[2]), 'Estampilla de la semana 1, clase 3, Hablemos de música, 3 de diciembre, con un violín.');
+  assert.strictEqual(B.labelOf(s[0], { undated: true }), 'Estampilla de la semana 1, clase 1, Mi mascota y yo, con un gato. Todavía sin fecha.');
   assert.strictEqual(B.labelOf(s[5]), 'Estampilla de tu semana 1, «Yo en un minuto», 6 de diciembre, con un camino que llega a una bandera.');
-  assert.strictEqual(B.labelOf(Object.assign({}, s[2], { ed: 'r7' })), 'Estampilla de la clase 3, Hablemos de música, edición especial, 3 de diciembre, con un violín.');
+  assert.strictEqual(B.labelOf(Object.assign({}, s[2], { ed: 'r7' })), 'Estampilla de la semana 1, clase 3, Hablemos de música, edición especial, 3 de diciembre, con un violín.');
   const later = B.stampsOf({ own: [], classes: [{ lesson: 'soccer-15', date: D, t: '¿Y a ti?' }, { lesson: 'vuelta-u4', date: D }] }, { cat, art });
   // soccer has its own picture now (phase 5), no longer its name in type
   assert.strictEqual(B.labelOf(later[0]), 'Estampilla de la semana 3, clase 4, ¿Y a ti?, 30 de noviembre, con una pelota de fútbol frente a un arco.');
   assert.strictEqual(B.labelOf(later[1]), 'Estampilla especial, de vuelta, 30 de noviembre, con una puerta abierta con luz.');
-  assert.strictEqual(B.labelOf(B.stampsOf(Bee(), ctxB)[1]), 'Estampilla de la clase 2, Cómo vivo lo mío, 1 de diciembre, con un reloj de arena y las palabras «Historia de la guerra».');
+  assert.strictEqual(B.labelOf(B.stampsOf(Bee(), ctxB)[1]), 'Estampilla de la semana 1, clase 2, Cómo vivo lo mío, 1 de diciembre, con un reloj de arena y las palabras «Historia de la guerra».');
   // every picture of the list has its words, after «Estampilla: »
   const all = [].concat(Object.values(art.topics), Object.values(art.built), [art.tutor], Object.values(art.moments), Object.values(art.weeks), Object.values(art.categories));
   for (const x of all) assert.ok(/^Estampilla: \S/.test(x.alt_es) && !B.pictureOf({ alt: x.alt_es.slice(12) }).startsWith('Estampilla'), x.file);

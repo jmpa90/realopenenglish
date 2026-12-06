@@ -22,8 +22,8 @@ function weekNow() {
   if (!last || last.date === today()) return last ? lastU : ahead;
   return bitaStamps().some(s => s.u === ahead) ? ahead : lastU;
 }
-// «Clase 4», «Tu repaso»: a class by its place, as home names it (weeks 1 and 2 count their twelve classes).
-const placeName = st => (st.b ? L.BUILT_NAMES[st.b] : `Clase ${st.n && st.n <= L.SESSIONS ? st.n : st.k}`);
+// «Clase 4», «Tu repaso»: a class by its place in its week, as home names it under «Semana N» (tester round 3, m2).
+const placeName = st => (st.b ? L.BUILT_NAMES[st.b] : `Clase ${st.k}`);
 const weekDone = w => bitaStamps().some(s => s.kind === 'week' && s.u === w);
 /* The first day a learner opens this version with classes from before it, one gentle line says where they are now
    (kept on this device: the profile stores nothing for the stamps). */
@@ -132,7 +132,7 @@ function momentsList() {
 // «Lo que ya sabes»: what is the learner's now, never a count; the week reviews in words.
 function knownCard() {
   const cps = Object.keys(user.cp).sort((a, b) => (L.whereOf(+a || a).u - L.whereOf(+b || b).u) || (L.whereOf(+a || a).k - L.whereOf(+b || b).k));
-  const cpName = k => (L.builtOf(k) ? `${L.BUILT_NAMES[L.builtOf(k).b]} de la semana ${L.builtOf(k).u}` : `Repaso de la clase ${k}`);
+  const cpName = k => (L.builtOf(k) ? `${L.BUILT_NAMES[L.builtOf(k).b]} de la semana ${L.builtOf(k).u}` : `Repaso de la semana ${L.whereOf(+k).u}`);
   return `<div class="card" id="progress"><h3>Lo que ya sabes</h3>
     ${L.recalled7(user) ? '<p>Ya recuerdas frases tuyas después de una semana o más.</p>' : ''}
     ${user.hid.length ? '<p>Ya entiendes frases tuyas sin ver el español.</p>' : ''}

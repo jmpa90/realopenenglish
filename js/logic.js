@@ -564,10 +564,12 @@
     const n = typeof id === 'number' ? id : lessonParts(id).n, u = unitOf(n), st = unitSteps(u).find(x => x.n === n);
     return { u, k: st ? st.k : 0, n };
   }
-  // How the page and the tutor name a class: "clase 5" in units 1 and 2, "semana 3, clase 4", "semana 3, Tu repaso".
+  /* How the page and the tutor name a class: by its week, "semana 2, clase 2", "semana 3, Tu repaso", from the first
+     week on (decision 7 of docs/course-plan.md: "Semana N", never a count; tester round 3, m2: one class was «Tu
+     clase 8» on home and «Semana 2 · clase 2» on its page). */
   function classWhere(id) {
     const w = whereOf(id);
-    return w.b ? `semana ${w.u}, ${BUILT_NAMES[w.b]}` : w.n <= SESSIONS ? `clase ${w.n}` : `semana ${w.u}, clase ${w.k}`;
+    return w.b ? `semana ${w.u}, ${BUILT_NAMES[w.b]}` : `semana ${w.u}, clase ${w.k}`;
   }
   // A unit is on the path when any topic has one of its lessons; units 1 and 2 always are.
   const unitWritten = (index, u) => u <= 2 || unitSteps(u).some(x => x.n && Object.values((index && index.lessons) || {}).some(ls => ls.includes(x.n)));

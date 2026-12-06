@@ -871,8 +871,10 @@ test('weeks: a unit\'s six classes, its strands, and how a class is named', () =
   assert.deepStrictEqual(YE.unitSteps(4).map(x => x.n || x.id), [17, 18, 'repaso-u4', 19, 20, 'minuto-u4']);
   assert.deepStrictEqual([1, 6, 7, 12, 13, 16, 17, 52].map(YE.unitOf), [1, 1, 2, 2, 3, 3, 4, 12]);
   assert.deepStrictEqual([12, 13, 14, 15, 16, 17].map(YE.strandOf), ['', 'topic', 'life', 'topic', 'life', 'topic']);
-  assert.deepStrictEqual(['soccer-5', 'soccer-13', 'family-14', 'repaso-u3', 'daily-life-16', 'minuto-u3'].map(YE.classWhere),
-    ['clase 5', 'semana 3, clase 1', 'semana 3, clase 2', 'semana 3, Tu repaso', 'semana 3, clase 5', 'semana 3, Tu minuto']);
+  // By its week from the first week on (decision 7 of docs/course-plan.md; tester round 3, m2: «clase 8» was
+  // «Semana 2 · clase 2» on its own page).
+  assert.deepStrictEqual(['soccer-5', 'soccer-8', 'soccer-13', 'family-14', 'repaso-u3', 'daily-life-16', 'minuto-u3'].map(YE.classWhere),
+    ['semana 1, clase 5', 'semana 2, clase 2', 'semana 3, clase 1', 'semana 3, clase 2', 'semana 3, Tu repaso', 'semana 3, clase 5', 'semana 3, Tu minuto']);
   assert.deepStrictEqual(YE.lessonParts('repaso-u3'), { topic: '', n: 0 }, 'a built class has no topic and no session');
   assert.ok(!YE.doneSessions({ classes: [{ lesson: 'minuto-u3' }] }).has(0));
 });

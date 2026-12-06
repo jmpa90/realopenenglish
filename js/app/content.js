@@ -88,7 +88,7 @@ async function builtLesson(id, fresh) {
   }
   return out;
 }
-// "Fútbol · semana 3, clase 1", "Semana 3 · Tu repaso", "Fútbol · clase 2": where a class sits, for the screens.
+// "Fútbol · semana 3, clase 1", "Semana 3 · Tu repaso", "Fútbol · semana 1, clase 2": where a class sits, for the screens.
 function classTag(id) {
   const w = L.whereOf(id), p = L.lessonParts(id);
   if (w.b) return `<span>Semana ${w.u} · ${L.BUILT_NAMES[w.b]}</span>`;

@@ -22,9 +22,11 @@ def strand_of(n):
 
 
 def class_where(n):
-    """How the learner and the tutor name a class: "clase 5" in units 1 and 2, "semana 3, clase 4" later (the unit's
-    classes are topic, life, Tu repaso, topic, life, Tu minuto)."""
-    return f"clase {n}" if n <= SESSIONS else f"semana {unit_of(n)}, clase {(1, 2, 4, 5)[(n - UNIT_FROM) % 4]}"
+    """How the learner and the tutor name a class, by its week: "semana 1, clase 5", "semana 3, clase 4" (the
+    classes of units 1 and 2 are the six of each week; from unit 3: topic, life, Tu repaso, topic, life, Tu minuto).
+    js/logic.js classWhere says the same (tester round 3, m2)."""
+    k = (n - 1) % 6 + 1 if n <= SESSIONS else (1, 2, 4, 5)[(n - UNIT_FROM) % 4]
+    return f"semana {unit_of(n)}, clase {k}"
 
 
 def unit_sessions(u):

@@ -74,7 +74,8 @@ module.exports = {
     assert.strictEqual((await page.locator('#cdone h1').innerText()).replace(/\s+/g, ' ').trim(), head);
     has(r.end, 'Tu estampilla de hoy'); has(r.end, 'Semana 1 · clase 4');
     const undated = await page.locator('#cdone .st').getAttribute('aria-label');
-    assert.ok(undated.startsWith(`Estampilla de la clase 4, ${title(4)}, con `) && undated.endsWith('Todavía sin fecha.'), undated);
+    // The stamp's label names the class by its week, as its pill does (tester round 3, m2).
+    assert.ok(undated.startsWith(`Estampilla de la semana 1, clase 4, ${title(4)}, con `) && undated.endsWith('Todavía sin fecha.'), undated);
     assert.strictEqual(await page.locator('#cdone .st').getAttribute('role'), 'img');
     assert.strictEqual(await page.locator('#cdone .pm').count(), 0, 'no postmark before the strike');
     assert.ok(!(await played(page)).includes('done'), 'the stamp settles in silence: the class\'s cue waits for the strike');

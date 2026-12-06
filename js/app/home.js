@@ -30,7 +30,8 @@ function classCard() {
         <p class="soft">${esc(what)}</p><p class="small soft">Unos ${plan.b === 'repaso' ? 'cinco' : 'diez'} minutos, hablando.</p>
         <button class="btn btn-primary full" data-a="start" data-v="${plan.id}"><span>${plan.b === 'repaso' ? 'Empezar mi repaso' : 'Empezar mi minuto'}</span></button></div>`;
   }
-  const later = plan.n > L.SESSIONS;   // from week 3 the card names the class by its place in the week
+  // The card names the class by its place in the week, under «Semana N», from the first week on (decision 7 of
+  // docs/course-plan.md; tester round 3, m2: «Tu clase 8» was «Semana 2 · clase 2» everywhere else).
   // The class's own title when there is one way to do it ("Mi mascota y yo"); the general one otherwise.
   const one = plan.skins.length === 1 ? C.lessons[plan.skins[0] + '-' + plan.n] : plan.fallback ? C.lessons[plan.fallback + '-' + plan.n] : null;
   const oneId = plan.skins.length === 1 ? plan.skins[0] + '-' + plan.n : plan.fallback ? plan.fallback + '-' + plan.n : '';
@@ -40,23 +41,22 @@ function classCard() {
   const lastTopic = user.classes.length ? L.lessonParts(user.classes[user.classes.length - 1].lesson).topic : '';
   const main = plan.main || (plan.skins.includes(lastTopic) ? lastTopic : plan.skins[0]);
   const mainLesson = main ? C.lessons[main + '-' + plan.n] : one;
-  const title = weekNo + `<h3>${first ? 'Tu primera clase' : 'Tu clase ' + (later ? plan.k : plan.n)}: ${esc(mainLesson ? mainLesson.title_es : L.SPINE[plan.n - 1] || L.UNIT_NAMES[plan.u - 1])}</h3>`
+  const title = weekNo + `<h3>${first ? 'Tu primera clase' : 'Tu clase ' + plan.k}: ${esc(mainLesson ? mainLesson.title_es : L.SPINE[plan.n - 1] || L.UNIT_NAMES[plan.u - 1])}</h3>`
     + (user.classes.some(c => c.date === today()) ? '<p class="small soft">Ya hiciste una clase hoy. Puedes seguir ahora o dejar esta para mañana: las dos cosas están bien.</p>' : '')
     + L.ownTopics(user).filter(id => topic(id).sessions === plan.n - 1 && user.classes.some(c => L.lessonParts(c.lesson).topic === id) && (plan.skins.length || plan.fallback))
-      .map(id => `<p class="small soft">${esc(topicName(id))} llega hasta la clase ${plan.n - 1} por ahora. Seguimos con ${esc(plan.skins.length ? topicName(main) : 'tu día a día')}.</p>`).join('');
+      .map(id => `<p class="small soft">${esc(topicName(id))} llega hasta aquí por ahora. Seguimos con ${esc(plan.skins.length ? topicName(main) : 'tu día a día')}.</p>`).join('');
   if (plan.skins.length) {
     h += `<div class="card" id="classCard">${title}<p class="soft">${topicLabel(main)} · unos ${user.set.pace === 3 ? 'seis' : 'diez'} minutos, hablando.</p>
-        ${skinButton(main, plan.n, first ? 'Empezar mi primera clase' : later ? 'Empezar mi clase' : 'Empezar mi clase ' + plan.n)}</div>`;
+        ${skinButton(main, plan.n, first ? 'Empezar mi primera clase' : 'Empezar mi clase')}</div>`;
   } else if (plan.fallback) {
     h += `<div class="card" id="classCard">${title}<p>${plan.why === 'ends' ? 'Tus temas llegan hasta aquí por ahora. Seguimos con tu día a día.'
       : plan.why === 'life' ? 'Hoy, una clase sobre tu vida de todos los días.'
-      : later ? 'La clase de hoy de tus temas todavía se está escribiendo. Hoy puedes hacerla con «' + esc(topic(plan.fallback).name_es) + '».'
-      : 'La clase ' + plan.n + ' de tus temas todavía se está escribiendo. Hoy puedes hacerla con «' + esc(topic(plan.fallback).name_es) + '».'}</p>
+      : 'La clase de hoy de tus temas todavía se está escribiendo. Hoy puedes hacerla con «' + esc(topic(plan.fallback).name_es) + '».'}</p>
         <p class="soft">${topicLabel(plan.fallback)} · unos ${user.set.pace === 3 ? 'seis' : 'diez'} minutos, hablando.</p>
-        ${skinButton(plan.fallback, plan.n, later ? 'Empezar mi clase' : 'Empezar mi clase ' + plan.n)}</div>`;
+        ${skinButton(plan.fallback, plan.n, 'Empezar mi clase')}</div>`;
   } else {
     h += `<div class="card" id="classCard">${title}<p>Esta clase todavía se está escribiendo. Va a aparecer aquí cuando esté lista.</p>
-        ${plan.others.length ? `<p class="soft" style="margin-top:1rem">Mientras tanto, puedes hacer ${later ? 'esta clase' : 'la clase ' + plan.n} con otro tema:</p>
+        ${plan.others.length ? `<p class="soft" style="margin-top:1rem">Mientras tanto, puedes hacer esta clase con otro tema:</p>
           <div class="stack">${plan.others.slice(0, 6).map(id => skinButton(id, plan.n, topicLabel(id), 'btn-ghost')).join('')}</div>` : ''}</div>`;
   }
   return h;
@@ -68,13 +68,12 @@ function otherClasses() {
   const main = plan.main || (plan.skins.includes(lastTopic) ? lastTopic : plan.skins[0]);
   const rest = plan.skins.filter(id => id !== main);
   let h = '';
-  if (rest.length) h += `<div class="card" id="otherTopics"><h3>${plan.n > L.SESSIONS ? 'Esta clase' : 'Tu clase ' + plan.n} con otro tema</h3><div class="stack">${rest.map(id => { const l = C.lessons[id + '-' + plan.n];
+  if (rest.length) h += `<div class="card" id="otherTopics"><h3>Esta clase con otro tema</h3><div class="stack">${rest.map(id => { const l = C.lessons[id + '-' + plan.n];
     return skinButton(id, plan.n, topicLabel(id) + (l ? ': ' + esc(l.title_es) : ''), 'btn-ghost'); }).join('')}</div></div>`;
   const again = L.otraVuelta(user, C.cat, C.index);
   if (again.length) {
-    const which = again[0].n > L.SESSIONS ? 'La clase' : 'La clase ' + again[0].n;
-    h += `<div class="card" id="againCard"><h3>Otra vuelta</h3><p class="soft">${which} que ya hiciste, con otro de tus temas. Es un extra para reforzar; tu camino sigue igual.</p>
-        <div class="stack">${again.map(x => skinButton(x.topic, x.n, (x.n > L.SESSIONS ? 'Repetirla' : 'Repetir la clase ' + x.n) + ' con ' + topicLabel(x.topic), 'btn-ghost')).join('')}</div></div>`;
+    h += `<div class="card" id="againCard"><h3>Otra vuelta</h3><p class="soft">Tu última clase, con otro de tus temas. Es un extra para reforzar; tu camino sigue igual.</p>
+        <div class="stack">${again.map(x => skinButton(x.topic, x.n, 'Repetirla con ' + topicLabel(x.topic), 'btn-ghost')).join('')}</div></div>`;
   }
   return h;
 }

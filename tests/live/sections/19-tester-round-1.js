@@ -58,7 +58,8 @@ module.exports = {
     await page.locator('#classCard [data-a=start][data-v="soccer-2"]').click();
     await page.locator('#screen[data-t=intro]').waitFor();
     const intro = await view(page);
-    has(intro, 'Fútbol · clase 2'); hasNot(intro, 'Clase terminada');
+    // Every class is named by its week, as its page and its stamp name it (tester round 3, m2).
+    has(intro, 'Fútbol · semana 1, clase 2'); hasNot(intro, 'Clase terminada');
     const title = await page.locator('#view h1').innerText();
     has(label, title, 'the home button and the class header say the same title');
     await page.goto(BASE + '/'); await more(page); await page.locator('#momentsCard').waitFor();

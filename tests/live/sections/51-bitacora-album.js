@@ -52,13 +52,15 @@ module.exports = {
       assert.ok(labels.some(l => l.includes(when)), `the stamp of ${c.lesson} carries its day (${when}): ${labels.join(' | ')}`);
       if (!/-6$/.test(c.lesson)) has(week, c.t, 'every class by its title');
     }
-    assert.ok(labels.every(l => /^Estampilla de (la clase \d|tu semana 1)/.test(l)), labels.join(' | '));
+    // A class by its week, as its pill names it (tester round 3, m2).
+    assert.ok(labels.every(l => /^Estampilla de (la semana 1, clase \d|tu semana 1)/.test(l)), labels.join(' | '));
     const atts = await page.locator('.wrow .att .st').evaluateAll(els => els.map(e => e.getAttribute('aria-label')));
     for (const w of ['tu primera conversación con tu profe', 'le dije una frase mía a alguien', 'reconocí una palabra mía en una canción o un video'])
       assert.ok(atts.some(l => l.startsWith('Estampilla especial, ' + w)), `«${w}» beside the class of its day: ${atts.join(' | ')}`);
     assert.strictEqual(await page.locator('.wrow.future').count(), 0, 'a week done has no frame left');
     has(await page.locator('#moments').innerText(), 'en una serie dijeron «cats»', 'her moments and her words stay');
-    has(await page.locator('#progress').innerText(), 'Repaso de la clase 6: Entendiste todas tus frases sin ver el español.');
+    // The week's review is named by its week, never by a running class number (tester round 3, m2).
+    has(await page.locator('#progress').innerText(), 'Repaso de la semana 1: Entendiste todas tus frases sin ver el español.');
     for (const w of FORBIDDEN) hasNot(week.toLowerCase(), w, 'no count, no prize');
     await targets(page, 'her week 1'); await pictures(page, 'her week 1'); await snap(page, 'bitacora-week');
     // the week she is in, ahead: its places, the next one named, never a day

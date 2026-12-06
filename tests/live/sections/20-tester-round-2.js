@@ -76,7 +76,10 @@ module.exports = {
       assert.ok(x.buttons <= 4, where + ': few things to tap: ' + x.buttons);
       return x;
     };
-    has((await home('day 1')).primary[0], 'Empezar mi clase 2');
+    // The class's number is in the card's title under «Semana 1»; the button no longer repeats a number, from the first
+    // week as from week 3 (tester round 3, m2: one class had two numbers).
+    assert.strictEqual((await home('day 1')).primary[0], 'Empezar mi clase');
+    has(await page.locator('#classCard').innerText(), 'Tu clase 2');
     hasNot(await view(page), '¿Con qué tema la quieres hoy?', 'the topic is not asked again');
     await more(page);
     for (const id of ['#otherTopics', '#logCard', '#momentsCard']) assert.ok(await page.locator(id).count(), id + ' under «Más opciones»');

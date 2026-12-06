@@ -447,7 +447,7 @@
         ${P.note ? `<div class="notice small">${esc(P.note)}</div>` : ''}${P.why === 'ends' ? '<div class="notice small">Tu tema llega hasta aquí por ahora. Seguimos con tu día a día.</div>' : ''}${nextBtn('Empezar')}`;
     },
     words0: () => `<div class="step">Antes de empezar</div><h2 class="q">Palabras de este tema</h2>
-      <p class="lead">Empiezas este tema en la clase ${P.n}. Estas son las palabras de sus clases anteriores: tócalas para escucharlas.</p>
+      <p class="lead">Empiezas este tema en la ${esc(L.classWhere(P.id))}. Estas son las palabras de sus clases anteriores: tócalas para escucharlas.</p>
       <div class="card">${P.words0.map(w => `<div class="line">${App.playBtn(w.en, 'both')}<div><div class="en">${esc(w.en)}</div><div class="say">${esc(w.say)}</div><div class="es">${esc(w.es)}</div></div></div>`).join('')}</div>${nextBtn()}`,
     slot: s => {
       const slot = P.lesson.slots[s.s], tv = U().vals[P.topic] || {};
