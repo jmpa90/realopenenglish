@@ -365,6 +365,9 @@ None.
 - **p4.** axe-core 4.14.1 found only `heading-order` (moderate), on home (`h1` then `#classCard > h3`), in «Sobre mí»
   («Mi nombre»), on the postcard and on the back card. There are no serious or critical violations on about 40
   distinct screens.
+  - **Fixed in 3a84d27:** the cards of home and «Sobre mí» (the class, «De vuelta», the class half-way, «Correos», the
+    install card), the topics screen's card and the postcards under a day's heading are h2 after the screen's h1, with
+    the same look, so no heading skips a level there. Walk section 55.
 - **p5.** With reduced motion, the line, the edition and the surprise postcard still appear late, after 0.22, 0.45, 0.7
   and 0.9 s. The `@media (prefers-reduced-motion: reduce)` rule (`index.html`) shortens durations but not
   `animation-delay`, and `both` keeps them invisible meanwhile. Nothing moves; things pop in instead of «simply
@@ -387,6 +390,11 @@ None.
     200 %), and both answers stay on the first screen.
 - **p10.** The stamp captions are English only (BOOKS, DATA, CRAFTS). This is the owner's decision 6. For B the only word
   on his stamp is one he cannot read.
+  - **Fixed in ce443f4:** the captions stay in English, a word to learn. On today's page, the end of a class, a day's
+    page and «Mi semana» a line under the stamp gives the word with its Spanish («BOOKS · libros»), and a tap on the
+    line or on the stamp says the English: its recording when there is one, else the phone's voice. A caption already in
+    Spanish has no line; the stamp keeps its VoiceOver label; the album's small stamps and the shared picture are as
+    they were. Walk section 55.
 
 ## Works well
 
