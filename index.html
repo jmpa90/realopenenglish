@@ -557,7 +557,9 @@
   #screen { container-type: inline-size; }
   @container (max-width: 17rem) {
     .speeds { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .speeds .btn { flex-direction: column; gap: .1rem; line-height: 1.15; font-size: min(var(--t-lead), max(20px, 1.125rem)); }
+    /* 4 px at the sides: a word wider than the room inside («Normal» at page zoom 150 % with «Muy grande») has the
+       button's whole width, centred as before, instead of running into its padding */
+    .speeds .btn { flex-direction: column; gap: .1rem; line-height: 1.15; font-size: min(var(--t-lead), max(20px, 1.125rem)); padding-inline: 4px; }
     .speeds .btn .ic { width: 1em; height: 1em; }
     .pmain { display: flex; flex-direction: column; }
     .pmain > * { order: 7; }
