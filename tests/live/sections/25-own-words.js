@@ -112,6 +112,10 @@ module.exports = {
       await reload(page);
       has(await page.locator('#genNote').innerText(), said); has(await page.locator('#genNote').innerText(), 'Deporte y ejercicio');
       await clean(page, 'home after ' + st);
+      // «Sobre mí» says it in a few words, the same news (tester round 3, m3)
+      await tab(page, 'yo'); await page.locator('#ownList').waitFor();
+      has(await page.locator('#ownList').innerText(), { failed: 'todavía no quedaron listas: lo intentamos de nuevo otro día', capped: 'quedaron en espera: lo intentamos de nuevo más adelante',
+        'failed-review': 'no quedaron lo bastante bien para dártelas' }[st]);
     }
     await page.context().close();
 
@@ -125,6 +129,13 @@ module.exports = {
     hasNot(t, 'falló', 'nothing that sounds broken'); assert.strictEqual(await page.locator('#genNote [data-a=genOther]').count(), 0, 'it may still come: no other topic offered');
     hasNot(t, 'Estamos preparando');
     await check('home when the request was lost');
+    // «Sobre mí» says the same true thing: it is asked again another day, without her (tester round 3, m3: it said
+    // «no pudimos preparar clases propias», which read as final).
+    await tab(page, 'yo'); await page.locator('#ownList').waitFor();
+    t = await page.locator('#ownList').innerText();
+    has(t, '«Mecánica» → lo vemos en'); has(t, 'todavía no pudimos pedir tus clases propias: lo intentamos de nuevo otro día, sin que hagas nada');
+    hasNot(t, 'no pudimos preparar');
+    await check('Sobre mí when the request was lost');
     await reload(page);
     assert.strictEqual(sent.posts.length, 1, 'not sent again the same day');
     await page.context().close();

@@ -188,10 +188,23 @@ function findLine(o) {
   if (!o.t) return `«${esc(o.w)}» → todavía no tengo clases sobre eso`;
   return L.topicById(C.cat, o.t) ? `«${esc(o.w)}» → lo vemos en ${topicLabelPlain(o.t)}` : '';
 }
+/* What home says (GEN_SAID), in a few words under «Mis temas»: a request that is tried again says so there too (tester
+   round 3, m3: home said «Lo intentamos de nuevo otro día» and «Sobre mí» «no pudimos», which read as final). */
+const GEN_SHORT = {
+  err: ' · todavía no pudimos pedir tus clases propias: lo intentamos de nuevo otro día, sin que hagas nada',
+  busy: ' · todavía no pudimos pedir tus clases propias: lo intentamos de nuevo otro día, sin que hagas nada',
+  failed: ' · tus clases propias todavía no quedaron listas: lo intentamos de nuevo otro día, sin que hagas nada',
+  unknown: ' · tus clases propias todavía no quedaron listas: lo intentamos de nuevo otro día, sin que hagas nada',
+  capped: ' · tus clases propias quedaron en espera: lo intentamos de nuevo más adelante, sin que hagas nada',
+  'failed-review': ' · las clases propias que escribimos no quedaron lo bastante bien para dártelas',
+  withdrawn: ' · retiramos tus clases propias para corregirlas',
+  declined: ' · esta vez no vamos a poder preparar clases propias',
+  rejected: ' · esta vez no vamos a poder preparar clases propias'
+};
 // The learner's words under «Mis temas», each with what is happening to it.
 function ownList() {
   const g = user.gen, says = genSays().kind;
-  const state = o => (g.src && (g.src === 'w:' + L.normText(o.w).trim() || g.src === o.t) ? { wait: ' · estamos preparando clases propias', new: ' · tus clases propias están listas', bad: ' · no pudimos preparar clases propias' }[says] || '' : '');
+  const state = o => (g.src && (g.src === 'w:' + L.normText(o.w).trim() || g.src === o.t) ? { wait: ' · estamos preparando clases propias', new: ' · tus clases propias están listas', bad: GEN_SHORT[g.err ? 'err' : g.state] }[says] || '' : '');
   const rows = (user.own || []).filter(o => o && typeof o.w === 'string' && (!o.t || (/^row:/.test(o.t) ? user.interests.includes(o.t.slice(4)) : user.topics.includes(o.t))));
   const lines = rows.map(o => [findLine(o), state(o)]).filter(x => x[0]);
   return lines.length ? `<div id="ownList"><p class="small soft" style="margin:.8rem 0 .2rem"><b>Lo que escribiste</b></p>${lines.map(x => `<p class="small">${x[0]}<span class="soft">${x[1]}</span></p>`).join('')}</div>` : '';
