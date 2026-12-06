@@ -19,8 +19,8 @@ import numpy as np
 SR = 48000
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'assets' / 'sounds'
-# Gated loudness (K-weighted RMS over the part that sounds, as LUFS does) of each cue. The lesson voice is rendered
-# at RMS -20 dBFS (tools/audio/README.md); the cues sit 10 to 14 dB under it, the small ones lowest.
+# Gated loudness (K-weighted RMS over the part that sounds, as LUFS does) of each cue, the small ones lowest. The page
+# plays them 4.6 dB louder (SFX_GAIN in js/app/sounds.js), 10 to 14 dB under the lesson voice (-16 LUFS, audio/k6).
 TARGET = {'tap': -34.0, 'step': -33.0, 'said': -31.0, 'done': -30.0, 'week': -30.0, 'keepsake': -31.0, 'ready': -30.0}
 PEAK = 10 ** (-6 / 20)   # never above -6 dBFS
 

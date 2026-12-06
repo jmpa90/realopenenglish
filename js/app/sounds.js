@@ -1,7 +1,7 @@
 /* Sound effects and haptics: a few quiet cues for the moments of a class (tools/sounds/README.md).
    Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope.
 
-   Seven short sounds of our own (tools/sounds/render.py), 10 to 14 dB under the voice. Rules:
+   Seven short sounds of our own (tools/sounds/render.py), played 10 to 14 dB under the voice (SFX_GAIN). Rules:
    - never over the lesson voice: a cue asked for while a phrase plays is skipped, and a phrase that starts cuts the
      cue short (say() in js/app/speech.js calls sfxHush);
    - never before the learner has touched the page (Web Audio starts only inside a tap), never in the in-app
@@ -14,6 +14,11 @@ const SFX_NAMES = ['tap', 'step', 'said', 'done', 'week', 'keepsake', 'ready'];
 const SFX_BUZZ = { tap: 6, step: 8, said: [10, 60, 14], done: [14, 70, 14], week: [14, 60, 14, 60, 24], keepsake: [8, 50, 8], ready: [18, 80, 18] };
 const sfx = { ctx: null, gain: null, buf: {}, fmt: '', asked: false, src: null, touched: false, last: '', lastAt: 0, played: [] };
 const sfxOn = () => !!user && !(user.set && user.set.sfx === 0);
+/* The cues are played 4.6 dB above their files: the lesson voice went to -16 LUFS in audio/k6 (tools/audio/pins.json),
+   about -15 dB in the measure of tools/sounds/render.py (MP3 -15.2, Opus -14.9), and the files sit at -30.5 to -33.6
+   there. With this gain they are about 10.5 to 14 dB under the voice. A gain here reaches every learner at once (the
+   files may be cached). */
+const SFX_GAIN = 1.7;
 // The lesson voice is playing (a file or the phone's voice), or about to.
 const voiceBusy = () => !!audio.now || !!(audioFiles.el && !audioFiles.el.paused && !audioFiles.el.ended) || !!(synth && (synth.speaking || synth.pending));
 /* The files: WebM/Opus where it decodes, MP3 on Apple's WebKit (as the lesson audio, js/app/audio.js). Fetched once,
@@ -40,6 +45,7 @@ function sfxWake() {
       if (!AC) { sfx.none = true; return; }
       sfx.ctx = new AC();
       sfx.gain = sfx.ctx.createGain();
+      sfx.gain.gain.value = SFX_GAIN;
       sfx.gain.connect(sfx.ctx.destination);
     }
     if (sfx.ctx.state !== 'running') sfx.ctx.resume().catch(() => {});
