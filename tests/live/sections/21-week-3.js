@@ -50,7 +50,8 @@ module.exports = {
     assert.ok(card.includes('se está escribiendo') || card.includes('Tu clase 1'), card);
     await tab(page, 'avance');
     const av = await clean(page, 'avance');
-    has(av, 'Semana 3: Conversemos de verdad'); has(av, 'Tu minuto de la semana 3');
+    // «Mi bitácora» (was «Mi avance», whose path named «Semana 3: Conversemos de verdad») opens on the week's page.
+    has(av, 'Semana 3'); has(av, '«Conversemos de verdad»'); has(av, 'Tu semana 3 está completa.'); has(av, 'Tu minuto de la semana 3');
     await page.locator('[data-a=tab][data-v=frases]').click();
     has(await clean(page, 'frases'), 'Semana 3');
     assert.strictEqual(await page.evaluate(() => localStorage.getItem('roe-guest-v1')), '{"v":2,"name":"Real"}', 'a real profile on the phone is untouched');

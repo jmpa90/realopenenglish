@@ -1,6 +1,6 @@
 /* Live check, section 9 (run by tests/live_check.js). */
 'use strict';
-const { assert, clean, firstRun, has, hasNot, lived, pictures, snap, startClass, stored } = require('../helpers');
+const { assert, BASE, clean, firstRun, has, hasNot, lived, pictures, snap, startClass, stored } = require('../helpers');
 
 module.exports = {
   k: 9,
@@ -21,15 +21,18 @@ module.exports = {
     }
     hasNot(all, 'Me gusta donde vivo'); hasNot(all, 'I like where I live');
     assert.ok(/sin ver el español/.test(r.end) && !/\d+ de \d+/.test(r.end), 'the checkpoint is told in words, never as a count: ' + r.end.slice(0, 300));
-    // the checkpoint leaves a keepsake, said in one quiet line under the result
+    /* The checkpoint's keepsake is its week's stamp now (the owner, 6 Dec 2026; docs/ux-bitacora.md): the quiet line
+       under the result and the animal's memories list are retired. The week ends on its stamp, struck, with what the
+       week was for in the learner's voice; the animal still has the book on, and the album says the week is done. */
     lived('Libro');
-    const kp = await page.locator('#cpResult .keepsake').innerText();
-    has(kp, 'Libro'); has(kp, 'Del repaso en que contaste quién eres en un minuto');
+    has(await page.locator('#cdone .st.week').getAttribute('aria-label'), 'Estampilla de tu semana 1, «Yo en un minuto», ');
+    has(r.end, 'Ya puedo hablar un minuto de mí, en inglés.');
     await pictures(page, 'checkpoint 6'); await snap(page, 'keepsake-checkpoint');
     assert.strictEqual((await stored(page)).avatar.w.held, 'held-book');
-    await page.locator('#cpResult .kp').click();
-    has(await clean(page, 'the memory of the checkpoint'), 'Sus recuerdos');
-    has(await page.locator('.av.big').getAttribute('aria-label'), 'Perro mestizo con libro');
-    await pictures(page, 'memories after the checkpoint');
+    await page.goto(BASE + '/'); await page.locator('#classCard').waitFor();
+    has(await page.locator('.hello .av').getAttribute('aria-label'), 'Perro mestizo con libro');
+    await page.locator('.hello [data-a=mem]').click();
+    has(await page.locator('.weekcard[data-v="1"]').innerText(), 'Completa');
+    await clean(page, 'the album after the checkpoint'); await pictures(page, 'the album after the checkpoint');
   }
 };

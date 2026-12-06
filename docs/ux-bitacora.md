@@ -77,6 +77,44 @@ Departures from the design, in phase 1:
 5. Until every topic has its picture (phase 5, by another agent), a topic without one is its name set in type with its
    English caption (FORMULA 1, SOCCER…) and a small icon of its kind.
 
+**Phase 2, «Mi semana» and «Mi álbum» (live).**
+- **The tab.** «Mi avance» is «Mi bitácora» (same place, an open book for its icon; its view keeps the name `avance`).
+  `js/app/album.js` draws it: «Mi semana» and «Mi álbum» are two buttons at its top. It opens on the week of today's
+  class; else on the week the learner is in, once it has a class; else on the last week lived, which ends by naming the
+  next one.
+- **The week** is a page with one place per class («Clase 7» to «Clase 12» in week 2; «Clase 1», «Tu repaso»… from week
+  3). Each stamp sits beside «Clase 4 · martes 1 dic», the class's title (a button that opens its day) and the line it
+  left. The special stamps of a day sit beside its class; a moment on a day without a class has a row of its own. A
+  place not done yet is a dotted frame, and the next one says «Tu próxima clase». A finished week says «Tu semana 1 está
+  completa.» and «La próxima semana: «Mi semana».». Buttons go to the week before and to the week ahead.
+- **The album.** A blue cover with the learner's name, «Desde el …», the three newest stamps and the animal; «Tus
+  semanas», each with its six small stamps or dotted places and «Completa»; the next page by its name only («Semana 2
+  «Mi semana» · Tu próxima página»); «Días especiales» (the special stamps, each opening its day).
+- **A day's page.** Its stamps, each class's title, its line and every phrase with its sound, what the tutor said («Con
+  tu profe · …»), «Repetir esta clase», «Ver la clase completa», the special stamps of the day with the learner's own
+  words, and the ink marks of the day.
+- **Kept from «Mi avance».** «Tus momentos» (named in advance, with «Me pasó»; a moment lived shows its special stamp),
+  «Lo que ya sabes» (without the week strip) and the recordings sit under the week. «Tu camino» and «Tu bitácora» became
+  the week and the day pages; their «Repetir» and «Ver esta clase» are on the day's page.
+- **The special stamps** (`specialsOf` in `js/bitacora.js`): «MI PROFE» for the first talk with the tutor and «ME PASÓ»
+  for each moment, with the keepsake's own picture. They replace every keepsake line: the moment's card shows its stamp
+  landing, the first talk's card says «Tu primera conversación con tu profe tiene su estampilla en tu bitácora.», and a
+  checkpoint's keepsake is its week stamp. Today's page lists the day's special stamps under «También hoy, en tu
+  bitácora:». «Me pasó» plays the `keepsake` cue.
+- **The animal** is an optional companion: its memories list and «Ponérselo / Quitárselo» are retired; it goes beside the
+  greeting and on the album's cover, wearing its newest keepsake of each kind, and its picture opens the album. Its offer
+  says «Va contigo en tu bitácora.».
+- **Learners who had classes before.** The first day they open this version, home says «Tus clases ya están en tu
+  bitácora, cada una con su estampilla.» with «Ver mi bitácora», and the tab says «Tus clases ya están aquí, cada una
+  con su estampilla.». The day is kept on the phone (`ye-bitacora`); the profile gets nothing new.
+
+Departures in phase 2:
+1. The album always names the week after the last one lived, also while that week is not done yet (decision 7 as the
+   coordinator gave it: the weeks lived, and the next one named).
+2. «Tus momentos», «Lo que ya sabes» and the recordings stay under the week, where «Mi avance» had them.
+3. A learner who once chose what the animal wears keeps that choice in the profile, and it still counts; nothing on the
+   page changes it now.
+
 ## Why a notebook fits these two learners
 
 - **B.** Stamp albums and postmarks belong to his generation. A postmark marks a day without making a game of it. Each

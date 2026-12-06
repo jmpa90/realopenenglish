@@ -12,7 +12,7 @@ functions to `window.YE`, and Node `require`s it in place of `js/logic.js`), `js
 audio file, shared with `tools/audio/`), `js/pwa-logic.js` (the installable app without the DOM, `window.YEPWA`,
 `tests/pwa.test.js`), `js/metrics.js` (the anonymous usage beacon, `window.YEM`,
 `tests/metrics.test.js`, `docs/metrics.md`), `js/bitacora.js` («Mi bitácora» without the DOM: the stamps read from
-the profile, `window.YEB`, `tests/bitacora.test.js`, `docs/ux-bitacora.md`), the 26 files of `js/app/` (the screens), `js/player.js` (the lesson
+the profile, `window.YEB`, `tests/bitacora.test.js`, `docs/ux-bitacora.md`), the 27 files of `js/app/` (the screens), `js/player.js` (the lesson
 player) and `js/player-end.js` (the last screens of a class and the recordings; it boots the page). `intro/` is fetched by the landing only. CI uploads `js/` recursively with `no-cache`, as before. `sw.js` (the service worker) and `manifest.webmanifest` sit at the root,
 the icons in `assets/icons/` (`docs/pwa.md`).
 
@@ -27,7 +27,7 @@ use any); `boot.js` is last and publishes `window.YEApp` for `js/player.js`.
 | `state.js` | sample-week link, keys, helpers, learner, `C`, `ui`, `A`, `I`, `views` | `gate.js` | a topic's question before its first lesson |
 | `storage.js` | guest storage, profile API, `save` | `milestones.js` | moments |
 | `content.js` | content files, lessons for this learner, Tu repaso / Tu minuto | `home.js` | "Hoy" |
-| `speech.js` | voices, listening, copy | `progress.js` | "Mis frases", "Mi avance" |
+| `speech.js` | voices, listening, copy | `progress.js` | "Mis frases" |
 | `render.js` | `render`, `go`, focus, click dispatch, back button | `profile.js` | "Sobre mí" |
 | `landing.js` | landing and intro | `generated.js` | topics written for an interest; where the learner's own words went |
 | `setup.js` | first run | `sample.js` | the owner's sample week |
@@ -37,6 +37,7 @@ use any); `boot.js` is last and publishes `window.YEApp` for `js/player.js`.
 | `hear.js` | "Escucha a alguien": two voices, then one tap (`window.YEHear`, shown by the player) | `mail.js` | "Correos" in «Sobre mí» and the weekly email's phrases (`docs/email.md`; shown only while email is on) |
 | `pwa.js` | the installable app: service worker, install card, daily reminder, offline (`docs/pwa.md`) | `sounds.js` | the sound effects and haptics, never over the voice (`tools/sounds/README.md`; `tests/sounds.test.js`) |
 | `stamps.js` | the stamps' art: postage stamps, the postmark (`docs/ux-bitacora.md`) | `bitacora.js` | today's page (home's top) and the stamp ritual at the end of a class |
+| `album.js` | «Mi bitácora», the tab that was «Mi avance»: the week, the album, a day's page | | |
 
 A new screen is a new file of `js/app/` plus one `<script>` line in `index.html` before `boot.js` (and its name in
 `window.YEApp` if the player needs it). A new top-level folder (not under `js/`, `content/`, `assets/`) also needs

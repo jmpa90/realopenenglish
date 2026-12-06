@@ -64,7 +64,8 @@ function tutorFlow(ci) {
           ${c.note.comment ? `<p>Tu profe anotó: «${esc(c.note.comment)}» Se lo recuerdo la próxima vez que conversen.</p>` : ''}`
       : `<p>Anotado. ${esc(noteLine(c))}</p>${hard ? `<p class="small">La que más te costó: <b>${esc(hard.en.replace(/[.]$/, ''))}</b>. Vuelve en tu próximo repaso.</p>` : ''}`}
         ${ending}
-        ${user.classes.findIndex(x => x.note || x.self) === ci ? `<div class="keepsake">${keepsake('chatgpt_note', null, 'Tu animal guarda un recuerdo de esta clase:')}</div>` : ''}
+        ${user.classes.findIndex(x => x.note || x.self) === ci ? `<div class="also-row" id="tutorStamp">${specialEl(x => x.sp === 'tutor', { land: ui.noted === ci })}
+          <p class="small soft">Tu primera conversación con tu profe tiene su estampilla en tu bitácora.</p></div>` : ''}
         ${moreBox(ci, true)}</div>
         ${closing ? '<p><button class="btn btn-primary full" id="cnext" data-a="cnext">Continuar</button></p>'
           : justNow ? '<p><button class="btn btn-primary full" id="doneNext" data-a="doneNext">Continuar</button></p>' : ''}`;

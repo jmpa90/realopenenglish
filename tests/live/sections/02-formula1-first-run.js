@@ -26,7 +26,10 @@ module.exports = {
     const done1 = await note(page, 'RESUMEN DE CLASE\nFrases bien: 1, 2\nFrases por repasar: 3\nNo alcanzamos: -\nComentario: Muy buen comienzo.\nFIN DEL RESUMEN', 'Estas vuelven en tu próximo repaso');
     has(done1, 'Estas ya te salen: I like Formula 1');
     lived('Audífonos');
-    has(done1, 'Audífonos'); has(done1, 'De tu primera clase con tu profe');
+    /* The animal's keepsake of the first talk became a special stamp (the owner, 6 Dec 2026; docs/ux-bitacora.md): the
+       line that named «Audífonos» is the stamp «MI PROFE», which lands on the card. The animal still has them on. */
+    has(done1, 'Tu primera conversación con tu profe tiene su estampilla en tu bitácora.');
+    has(await page.locator('#tutorStamp .st').getAttribute('aria-label'), 'Estampilla especial, tu primera conversación con tu profe, ');
     await pictures(page, 'first class with the tutor'); await snap(page, 'keepsake-tutor');
     assert.strictEqual((await stored(page)).avatar.w.head, 'head-headphones', 'the animal puts it on');
     r = await startClass(page, 'formula1-2');
@@ -35,7 +38,7 @@ module.exports = {
     const hand2 = await page.locator('#handoffText').evaluate(e => e.textContent);
     has(hand2, 'algunas quedaron para repasar'); has(hand2, 'Mi profe anotó: "Muy buen comienzo."', 'what the tutor wrote down is the thread of the next conversation'); has(hand2, 'R1. '); has(hand2, 'recuérdame en una oración algo bueno de la clase pasada');
     assert.ok(!/\d de \d/.test(hand2), 'the last class is never sent as a count');
-    hasNot(await note(page, 'NOTA DE CLASE\nFrases bien: -\nFrases por repasar: -\nNo alcanzamos: 1, 2, 3\nFIN DE NOTA', 'No alcanzaron a ver las frases'), 'Audífonos', 'only the first class with the tutor leaves a keepsake');
+    hasNot(await note(page, 'NOTA DE CLASE\nFrases bien: -\nFrases por repasar: -\nNo alcanzamos: 1, 2, 3\nFIN DE NOTA', 'No alcanzaron a ver las frases'), 'tiene su estampilla', 'only the first class with the tutor leaves a special stamp');
     r = await startClass(page, 'formula1-3');
     has(r.card, 'Tu clase 3');
     await toTutor(page);

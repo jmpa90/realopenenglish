@@ -21,8 +21,8 @@ function classCard() {
       <p><button class="link small" data-a="skipBack">Prefiero seguir con mi clase</button></p></div>`;
   // "Semana N": where the learner is, never a total or a countdown (the owner's answer of 3 Dec 2026).
   const weekNo = plan.u && plan.u <= L.LAST_UNIT ? `<p class="small soft" id="weekNo">Semana ${plan.u}</p>` : '';
-  if (plan.finished) return plan.u > L.LAST_UNIT ? `<div class="card" id="classCard"><h3>Terminaste las doce semanas</h3><p class="soft">Puedes repetir cualquier clase desde «Mi avance» y seguir con tu inglés de cada día.</p></div>`
-    : `<div class="card" id="classCard">${weekNo}<h3>Tu próxima semana se está escribiendo</h3><p class="soft">La semana ${plan.u}, «${esc(L.UNIT_NAMES[plan.u - 1])}», va a aparecer aquí cuando esté lista. Mientras tanto, puedes repetir cualquier clase desde «Mi avance» y seguir con tu inglés de cada día.</p></div>`;
+  if (plan.finished) return plan.u > L.LAST_UNIT ? `<div class="card" id="classCard"><h3>Terminaste las doce semanas</h3><p class="soft">Puedes repetir cualquier clase desde «Mi bitácora» y seguir con tu inglés de cada día.</p></div>`
+    : `<div class="card" id="classCard">${weekNo}<h3>Tu próxima semana se está escribiendo</h3><p class="soft">La semana ${plan.u}, «${esc(L.UNIT_NAMES[plan.u - 1])}», va a aparecer aquí cuando esté lista. Mientras tanto, puedes repetir cualquier clase desde «Mi bitácora» y seguir con tu inglés de cada día.</p></div>`;
   if (plan.b) {   // Tu repaso or Tu minuto: built from the learner's own phrases
     const [name, what] = BUILT_TEXT[plan.b];
     return `<div class="card" id="classCard">${weekNo}<h3>Tu clase ${plan.k}: ${name}</h3>
@@ -142,7 +142,7 @@ function momentsCard() {
   // What was lived stays on home: the latest moments with the learner's own words.
   const lived = L.MILESTONES.filter(m => user.ms[m.id] && m.id !== (just ? ui.msJust : '')).sort((x, y) => (user.ms[y.id].d > user.ms[x.id].d ? 1 : -1));
   const mine = lived.length ? `<div class="card quiet" id="myMoments"><h3>Tus momentos</h3>${lived.slice(0, 3).map(m => `<p><b>${esc(m.name)}</b><br><span class="small soft">${L.niceDay(user.ms[m.id].d)}${user.ms[m.id].w ? ' · «' + esc(user.ms[m.id].w) + '»' : ''}</span></p>`).join('')}
-      ${lived.length > 3 ? '<p><button class="link small" data-a="tab" data-v="avance">Ver todos en «Mi avance»</button></p>' : ''}</div>` : '';
+      ${lived.length > 3 ? '<p><button class="link small" data-a="tab" data-v="avance">Ver todos en «Mi bitácora»</button></p>' : ''}</div>` : '';
   if (!open.length) return just + mine;
   const shown = ui.msMore ? open : open.slice(0, 2);
   return `${just}${mine}<div class="card" id="momentsCard"><h3>¿Te pasó alguna de estas?</h3><p class="small soft">Son los momentos que valen. Anótalos con un toque cuando te pasen.</p>
@@ -198,7 +198,7 @@ views.hoy = () => {
      one goes, and inside the page the class to take. The heading is the day; the greeting stays beside the animal. The
      week strip of days is gone (the owner, 6 Dec 2026): it showed an empty box for a day without English. */
   const plan = L.planNext(user, C.cat, C.index), offer = !!readLocal(LKEY) || !plan.finished;
-  return `${first ? tutorFlow(last) : ''}<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver sus recuerdos.">${avatarPic(a.id, 'md')}</button>` : ''}
+  return `${first ? tutorFlow(last) : ''}<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver tu álbum.">${avatarPic(a.id, 'md')}</button>` : ''}
       <p class="hi">${h < 12 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'}, ${esc(user.name)}</p></div>
       ${ui.flash ? `<div class="notice">${ui.flash}</div>` : ''}
       ${gen.kind === 'new' ? gen.html : ''}${todayPage({ first, offer, card: classCard() })}
