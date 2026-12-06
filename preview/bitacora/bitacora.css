@@ -1,0 +1,211 @@
+/* «Mi bitácora», the prototype (docs/ux-bitacora.md). On top of the interaction prototypes' kit (design D: blue is the one
+   main action, yellow what makes sound, nothing is ever red). The notebook: a dotted page, a ribbon on today's page,
+   stamps that land and a postmark the learner strikes. With "reduce motion" (or the prototype's preview of it, html.rm)
+   nothing moves: the stamp is simply there. */
+[hidden] { display: none !important; }   /* the kit's .btn is inline-flex, which would show a hidden button */
+body { padding-bottom: calc(5.4rem + env(safe-area-inset-bottom)); }
+body.in-class { padding-bottom: 0; }
+body.in-class .tabs, body.in-class .proto { display: none; }
+.app { padding-bottom: 1rem; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.35rem; margin: 0 0 .4rem; }
+h3 { font-family: var(--read); font-weight: 800; letter-spacing: -.01em; line-height: 1.2; margin: 0; }
+.center { text-align: center; }
+.lead-h { font-size: 1.7rem; margin: .2rem 0 .5rem; }
+.card { margin: 0 0 1rem; }
+.link { min-height: 2.75rem; padding: .35rem 0; color: var(--primary-2); font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
+.link .ic { width: 1.1em; height: 1.1em; vertical-align: -.2em; }
+.opt { display: flex; gap: .75rem; align-items: center; width: 100%; min-height: 3.4rem; padding: .75rem .9rem; text-align: left; border: 2px solid var(--edge); border-radius: 1.1rem;
+  background: var(--sheet); box-shadow: 0 3px 0 var(--edge); margin-bottom: 3px; font-weight: 600; line-height: 1.3; touch-action: manipulation; }
+.opt:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.opt small { display: block; font-weight: 400; color: var(--ink-2); font-size: 1rem; margin-top: .15rem; }
+.opt .ic { color: var(--coral); }
+
+/* ---------- the prototype's own settings, above the app (for the owner) ---------- */
+.proto { margin: 0 0 .8rem; border: 2px dashed var(--rule); border-radius: 1.1rem; background: var(--page); }
+.proto summary { display: flex; align-items: center; gap: .5rem; min-height: 2.9rem; padding: .3rem .8rem; cursor: pointer; font-size: 1rem; color: var(--ink-2); list-style: none; }
+.proto summary::-webkit-details-marker { display: none; }
+.proto[open] summary { border-bottom: 2px dashed var(--rule); }
+.proto-body { padding: .6rem .8rem .8rem; }
+.pgrp { margin: 0 0 .7rem; }
+.pgrp p { margin: 0 0 .35rem; }
+.pbtns { display: flex; flex-wrap: wrap; gap: .45rem; }
+.tog { min-height: 2.9rem; padding: .3rem .8rem; border-radius: 1rem; border: 2px solid var(--edge); background: var(--sheet); font-weight: 600; font-size: 1rem; line-height: 1.2; }
+.tog[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); box-shadow: inset 0 0 0 2px var(--primary); }
+.tog[aria-pressed="true"]::before { content: "✓ "; }
+
+/* ---------- the tabs (as the page's own, at the bottom of a phone) ---------- */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; justify-content: center; gap: .4rem; background: var(--sheet); border-top: 2px solid var(--rule);
+  padding: .35rem max(.4rem, env(safe-area-inset-left)) calc(.35rem + env(safe-area-inset-bottom)) max(.4rem, env(safe-area-inset-right)); }
+.tabs button { flex: 1; max-width: 9rem; min-width: 0; min-height: 3.6rem; display: grid; justify-items: center; align-content: center; gap: .1rem; padding: .35rem .2rem;
+  border-radius: 1rem; font-weight: 600; font-size: min(.95rem, 4.2vw); line-height: 1.15; color: var(--ink-2); overflow-wrap: anywhere; }
+.tabs button .ic { width: min(1.6rem, 7vw); height: min(1.6rem, 7vw); }
+.tabs button.on { color: #fff; background: var(--primary); }
+
+/* ---------- a page of the notebook: dotted paper; a ribbon marks today ---------- */
+.page { position: relative; overflow: hidden; overflow: clip; margin: 0 0 1rem; padding: 1rem 1rem 1.2rem; border: 2px solid var(--rule); border-radius: 1.6rem;
+  background-color: #fffefb; background-image: radial-gradient(circle, #e6ddcf 1.1px, transparent 1.35px); background-size: 1.2rem 1.2rem; background-position: .6rem .6rem; }
+.ribbon { position: absolute; top: 0; right: 1.3rem; width: 1.15rem; height: 3.3rem; background: var(--primary); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+.date { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .35rem .8rem; margin: .1rem 0 .7rem; }
+.date h1 { margin: 0 2.3rem 0 0; }   /* clear of the ribbon */
+.date .wd { display: block; font-size: 2.1rem; }
+.date .dm { display: block; font-family: var(--ui); font-weight: 500; font-size: 1.15rem; letter-spacing: 0; color: var(--ink-2); margin-top: .15rem; }
+.pill { display: inline-block; margin: 0; padding: .2rem .75rem; border-radius: .8rem; background: var(--sun); color: var(--ink); font-weight: 600; font-size: 1rem; }
+hr.cut { border: 0; border-top: 2px dashed var(--rule); margin: 1.1rem 0 .6rem; }
+
+/* The place of today's stamp: a frame drawn in dots, until the stamp is in it. Room to its right for the postmark. */
+.framewrap { display: flex; padding: .5rem 0 .3rem .5rem; }
+.frame { --stw: min(10.5rem, 42vw, 30svh); width: var(--stw); aspect-ratio: 212 / 252; display: grid; place-items: center; padding: .6rem; border: 3px dotted #9d9385; border-radius: .7rem;
+  text-align: center; color: var(--ink-2); font-size: 1rem; line-height: 1.3; }
+.frame.full { width: auto; aspect-ratio: auto; padding: 0; border-color: transparent; place-items: start; }
+.frame-txt { max-width: 9rem; }
+.skin-ink .frame:not(.full) { aspect-ratio: 1; }
+
+/* ---------- a stamp: the picture (and, on a postage stamp, its postmark) ---------- */
+.st { --stw: min(10.5rem, 42vw, 30svh); position: relative; display: inline-block; width: var(--stw); line-height: 0; transform: rotate(var(--tilt, 0deg)); vertical-align: top; }
+.st.special.post { --stw: min(12.6rem, 50vw, 36svh); }
+.st svg.stamp-svg { display: block; width: 100%; height: auto; }
+.st .pm { position: absolute; left: 36%; top: 26%; width: 146%; line-height: 0; pointer-events: none; }
+.st.special .pm { left: 46%; top: 22%; width: 118%; }
+.st .pm svg { display: block; width: 100%; height: auto; }
+.st .pm.compact { left: 50%; top: -5%; width: 58%; }   /* a small stamp: the postmark on its upper corner, clear of its caption */
+.st.special .pm.compact { left: 62%; top: -6%; width: 44%; }
+.st.sm { --stw: 5.4rem; }
+.st.sm.special.post { --stw: 6.4rem; }
+.st.xs { --stw: 2.8rem; flex: none; }
+.st.xs.special.post { --stw: 3.3rem; }
+.st.xs .pm { display: none; }
+.st.mini { --stw: 100%; }
+.st.mini .pm { display: none; }
+
+/* The ritual. The stamp settles into its place by itself; the learner's tap strikes the postmark: a quick press of the page. */
+@keyframes land { from { opacity: 0; transform: translateY(-2.6rem) rotate(-9deg) scale(1.05); } 70% { opacity: 1; transform: translateY(.2rem) rotate(var(--tilt, 0deg)); } to { opacity: 1; transform: rotate(var(--tilt, 0deg)); } }
+@keyframes strike { from { opacity: 0; transform: scale(1.3); } 55% { opacity: 1; } to { opacity: 1; transform: scale(1); } }
+@keyframes thud { 0% { transform: none; } 30% { transform: translateY(3px) scale(.995); } 100% { transform: none; } }
+@keyframes inkin { from { opacity: 0; transform: rotate(var(--tilt, 0deg)) scale(1.14); filter: blur(1.4px); } to { opacity: 1; transform: rotate(var(--tilt, 0deg)); filter: none; } }
+.st.land { animation: land .8s cubic-bezier(.2, .8, .3, 1) both; }
+.pm.strike { animation: strike .17s ease-out both; transform-origin: 22% 50%; }
+.framewrap.thud { animation: thud .2s ease-out; }
+.st.ink.strike { animation: inkin .2s ease-out both; }
+.entry.rise { animation-delay: .22s; }
+
+/* What the class leaves on the page: the line in the learner's own voice. */
+.entry { margin: .7rem 0 0; }
+.said { margin: 0; font-weight: 600; color: var(--ink-2); }
+.said-row { display: flex; gap: .7rem; align-items: center; justify-content: space-between; margin: .1rem 0 .5rem; }
+.said-row > div { min-width: 0; }
+.entry .en { font-size: 1.6rem; margin: .1rem 0 0; }
+.said-list .en { font-size: 1.25rem; margin: 0; }
+.es { margin: .15rem 0 0; }
+.said-only { font-family: var(--read); font-weight: 800; font-size: 1.45rem; letter-spacing: -.01em; line-height: 1.2; margin: .3rem 0; }
+.said-only.sm { font-size: 1.1rem; }
+/* The way on of the ritual, in the kit's bar at the bottom; what it brought stays clear of the bar when scrolled to. */
+.bar .lead { margin: 0 0 .55rem; }
+#said, .postcard { scroll-margin: 1rem 0 7.5rem; }
+.ritual-page { margin-bottom: .4rem; }
+.cta { margin: 1.1rem 0 0; }
+.cta.later { padding-top: 1rem; border-top: 2px dashed var(--rule); }
+p.later { margin: 1rem 0 0; }
+.share-row { margin: 1rem 0 0; }
+.also { margin: 1rem 0 0; padding-top: .8rem; border-top: 2px dashed var(--rule); }
+.also-row { display: flex; gap: .8rem; align-items: center; margin: .5rem 0; }
+.also-row p { margin: 0; }
+.day-t { font-size: 1.35rem; margin: .6rem 0 .2rem; }
+
+/* ---------- the tutor's postcard, pinned to the day ---------- */
+.postcard { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .8rem; margin: 1.4rem .15rem .6rem; padding: 1rem .9rem .9rem;
+  background: #fff; border: 2px solid var(--rule); border-radius: .5rem; box-shadow: 0 2px 8px rgba(31, 45, 92, .13); transform: rotate(-1deg); }
+.postcard h2 { font-size: 1.15rem; margin: 0 0 .3rem; }
+.postcard p { margin: .3rem 0; }
+.pc-msg { padding-right: .8rem; border-right: 2px solid var(--rule); }
+.pc-side { display: grid; align-content: start; justify-items: end; gap: .5rem; width: 5.8rem; }
+.pc-box { min-height: 5rem; }
+.pc-box .frame { --stw: 4.8rem; padding: 0; }
+.pc-box .st.sm, .pc-box .st.sm.special.post { --stw: 5.6rem; }
+.pc-plain { display: block; width: 4.8rem; line-height: 0; }
+.pc-plain svg { width: 100%; height: auto; }
+.pc-to { width: 100%; font-size: 1rem; line-height: 1.6; color: var(--ink-2); background-image: linear-gradient(var(--rule) 2px, transparent 2px); background-size: 100% 1.6em; background-position: 0 1.45em; }
+.tape { position: absolute; top: -.75rem; left: 50%; width: 5.5rem; height: 1.4rem; transform: translateX(-50%) rotate(-3deg); background: rgba(255, 197, 61, .62); opacity: 0; }
+.postcard:not(.arriving) .tape { opacity: 1; }
+@keyframes arrive { from { opacity: 0; transform: translateX(3rem) rotate(4deg); } to { opacity: 1; transform: rotate(-1deg); } }
+@keyframes pinTape { from { opacity: 0; transform: translateX(-50%) translateY(-.6rem) rotate(-8deg); } to { opacity: 1; transform: translateX(-50%) rotate(-3deg); } }
+.postcard.arriving { animation: arrive .6s cubic-bezier(.2, .8, .3, 1) both; }
+.postcard.pinned .tape { animation: pinTape .22s ease-out both; }
+/* A narrow page (a small phone, large text): the stamp and the address go under the message. */
+.page { container-type: inline-size; }
+@container (max-width: 21rem) { .postcard { grid-template-columns: 1fr; } .pc-msg { border-right: 0; padding-right: 0; border-bottom: 2px solid var(--rule); padding-bottom: .6rem; }
+  .pc-side { width: auto; grid-template-columns: auto 1fr; align-items: end; justify-items: start; } }
+
+/* ---------- the week: six classes, each beside what it left ---------- */
+.sp-head { margin: 0 0 .8rem; }
+.sp-head h1 { margin: 0; }
+.sp-head .unit { font-size: 1.2rem; font-weight: 600; margin: .1rem 0 0; }
+.done-line { display: inline-block; margin: .6rem 0 0; padding: .35rem .8rem; border-radius: .9rem; border: 2px solid var(--green); background: var(--tint-green); color: var(--green); font-weight: 600; }
+.rows { list-style: none; padding: .4rem 1rem; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: flex-start; padding: .85rem 0; border-bottom: 2px dashed var(--rule); }
+.row:last-child { border-bottom: 0; }
+.row .stb { flex: none; cursor: pointer; }
+.tbtn { display: inline; min-height: 2.75rem; padding: .25rem 0; text-align: left; font: inherit; color: inherit; text-decoration: underline; text-decoration-color: var(--rule);
+  text-decoration-thickness: .12em; text-underline-offset: .2em; }
+@media (hover: hover) { .tbtn:hover { text-decoration-color: var(--primary); } }
+.row .txt { flex: 1 1 10rem; min-width: 0; }
+.row .when { margin: 0; font-size: 1rem; font-weight: 600; color: var(--ink-2); }
+.row h2 { font-size: 1.2rem; margin: .1rem 0 .25rem; }
+.row .en { font-size: 1.2rem; margin: 0; }
+.row.future .frame { --stw: 5.4rem; padding: 0; border-width: 2.5px; }
+.row.future .txt { align-self: center; }
+.att { display: flex; gap: .55rem; align-items: center; margin: .5rem 0 0; font-size: 1rem; font-weight: 600; }
+.next-week { font-weight: 600; margin: .2rem 0 0; }
+.pager { display: flex; justify-content: space-between; gap: .7rem; margin: 1rem 0 0; }
+.pager .btn { min-height: 3rem; padding-inline: .9rem; }
+
+/* ---------- the album ---------- */
+.cover { position: relative; overflow: hidden; margin: 0 0 1.2rem; padding: 1.3rem 1.2rem 6.4rem; border-radius: 1.4rem .9rem .9rem 1.4rem; color: #fff;
+  background: var(--primary) repeating-linear-gradient(45deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 6px); box-shadow: inset 10px 0 0 rgba(0, 0, 0, .14); }
+.cover h1 { font-size: 2.3rem; margin: .1rem 0 .2rem; }
+.cover p { margin: 0; font-weight: 500; }
+.cover .kicker { font-weight: 600; letter-spacing: .02em; }
+.cover.ink { color: var(--ink); background: #d6b88a repeating-linear-gradient(0deg, rgba(0, 0, 0, .025) 0 1px, transparent 1px 4px); box-shadow: inset 0 0 0 .45rem #d6b88a, inset 0 0 0 .6rem rgba(31, 45, 92, .45); }
+.cover-st { position: absolute; right: .8rem; bottom: .6rem; display: flex; gap: .2rem; }
+.cover-st .st { --stw: 4.2rem; }
+.cover-st .st:nth-child(2) { transform: rotate(4deg) translateY(.4rem); }
+.cover-st .st:nth-child(3) { transform: rotate(-3deg); }
+.sec { margin: 1.2rem 0 .6rem; }
+.weeks, .specials { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+.weekcard { display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center; width: 100%; min-height: 3rem; padding: .8rem; text-align: left; border: 2px solid var(--rule); border-radius: 1.2rem;
+  background-color: #fffefb; background-image: radial-gradient(circle, #e6ddcf 1px, transparent 1.25px); background-size: 1rem 1rem; box-shadow: 0 3px 0 var(--rule); margin-bottom: 3px; }
+.weekcard.blank { box-shadow: none; border-style: dashed; color: var(--ink-2); }
+.minis { flex: none; display: grid; grid-template-columns: repeat(3, min(2.6rem, 17vw)); gap: .3rem; }
+.minis .st { --stw: min(2.6rem, 17vw); }
+.frame.mini { --stw: min(2.6rem, 17vw); padding: 0; border-width: 2px; }
+.wt { flex: 1 1 9rem; min-width: 0; }
+.wt { display: block; font-size: 1.05rem; line-height: 1.35; }
+.wt b { display: block; font-family: var(--read); font-size: 1.25rem; }
+.wt small { display: block; font-size: 1rem; color: var(--ink-2); margin-top: .15rem; }
+.spc { display: flex; gap: .9rem; align-items: center; width: 100%; padding: .6rem .7rem; text-align: left; border: 2px solid var(--rule); border-radius: 1.2rem; background: var(--sheet); }
+.spc small { display: block; color: var(--ink-2); font-size: 1rem; }
+
+/* ---------- the English of a day besides the class: small ink marks in the margin ---------- */
+.marks { display: grid; gap: .45rem; margin: 1rem 0 0; }
+.mark { display: flex; width: fit-content; align-items: center; gap: .45rem; margin: 0; padding: .3rem .8rem; border: 2px solid #2f4cb3; border-radius: 2rem; color: #2f4cb3;
+  font-weight: 600; transform: rotate(-1.2deg); }
+
+/* ---------- sharing a page ---------- */
+dialog.share { width: min(28rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); overflow: auto; padding: 1.1rem; border: 2px solid var(--rule); border-radius: 1.5rem;
+  background: var(--page); color: var(--ink); }
+dialog.share::backdrop { background: rgba(31, 45, 92, .5); }
+dialog.share h2 { margin: 0 0 .2rem; }
+.share-pic { margin: .7rem 0 .9rem; text-align: center; }
+.share-pic img { display: block; width: auto; max-width: 100%; max-height: min(46vh, 26rem); margin: 0 auto; border-radius: 1rem; border: 2px solid var(--rule); background: var(--sheet); }
+.share-pic img:not([src]) { display: none; }
+.share .stack .btn { width: 100%; }
+
+/* ---------- a computer: the week as two facing pages ---------- */
+@media (min-width: 60rem) {
+  body.wide .app { max-width: 58rem; }
+  .rows { columns: 2; column-gap: 2.6rem; column-rule: 2px solid var(--rule); }   /* read as a book: the left page, then the right */
+  .row { break-inside: avoid; }
+}
+
+/* ---------- nothing moves with "reduce motion", nor in the prototype's preview of it ---------- */
+html.rm *, html.rm *::before, html.rm *::after { animation: none !important; transition: none !important; }
