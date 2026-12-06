@@ -155,6 +155,131 @@ test('a profile without classes, or with a broken entry, has no stamps and break
   assert.deepStrictEqual(B.stampsOf({ classes: [null, { lesson: 'pets-1' }, { date: D }] }, { cat }), []);
 });
 
+/* ---------- Sorpresas ---------- */
+const T0 = '2026-12-10';
+// A learner whose classes run one a day from `start` (as the class would tell, every one after a behaviour of its own).
+function learner(start, n, name) {
+  const ids = ['pets-1', 'pets-2', 'pets-3', 'pets-4', 'pets-5', 'pets-6', 'pets-7', 'pets-8', 'pets-9', 'pets-10', 'pets-11', 'pets-12',
+    'soccer-13', 'soccer-14', 'repaso-u3', 'soccer-15', 'soccer-16', 'minuto-u3', 'soccer-17', 'soccer-18', 'repaso-u4', 'soccer-19', 'soccer-20', 'minuto-u4'];
+  return { name: name || 'X', classes: ids.slice(0, n).map((lesson, i) => ({ lesson, date: day(start, i) })), ms: {}, log: [], ph: {} };
+}
+const CARDS = { pets: [{ l: [['a', 'b'], ['c', 'd']] }, { l: [['e', 'f'], ['g', 'h']] }], soccer: [{ l: [['i', 'j'], ['k', 'l']] }], 'row:history': [{ l: [['m', 'n'], ['o', 'p']] }] };
+// Every class of a learner decided as it ended, in order (what js/player.js keeps as c.ed).
+function decideAll(u, did, cards) { u.classes.forEach((c, ci) => { delete c.ed; const e = B.surpriseFor(u, ci, did, c.date, cards, null); if (e) c.ed = e; }); return u; }
+test('an edition comes only after a learning behaviour, one at most, never on the first class; the same every time', () => {
+  const u = learner(T0, 3);
+  assert.strictEqual(B.surpriseFor(u, 2, {}, u.classes[2].date, null, null), '', 'no behaviour, no edition (and no postcards to give)');
+  const did = { r7: { k: 'pets-1.p1' }, fr: { k: 'pets-2.p2' } };
+  const a = B.surpriseFor(u, 2, did, u.classes[2].date, null, null);
+  assert.strictEqual(a, B.surpriseFor(u, 2, did, u.classes[2].date, null, null), 'seeded: a reload never draws again');
+  assert.ok(a === '' || a === 'r7:pets-1.p1', 'one kind, the one that says most about learning: ' + a);
+  for (let s = 0; s < 50; s++) assert.strictEqual(B.surpriseFor(learner(T0, 1, 'L' + s), 0, did, T0, CARDS, null), '', 'the first stamp is the plain one');
+  // the seed is the learner and the class, never the day: the same path on another day decides the same
+  for (let s = 0; s < 30; s++) { const x = learner(T0, 8, 'N' + s), y = learner(day(T0, 40), 8, 'N' + s);
+    assert.deepStrictEqual(decideAll(x, { cl: {} }, CARDS).classes.map(c => c.ed || ''), decideAll(y, { cl: {} }, CARDS).classes.map(c => c.ed || '')); }
+});
+test('weeks 1 and 2: three classes in four that follow a behaviour; from week 3, about one in four', () => {
+  const early = [0, 0], later = [0, 0];
+  for (let s = 0; s < 400; s++) {
+    const u = learner(T0, 24, 'S' + s);
+    u.classes.forEach((c, ci) => {
+      const w = L.whereOf(c.lesson);
+      if (!ci || w.k === 6 || w.b) return;   // the first class has none; the week's last class has its own rule
+      const got = !!B.editionOf({ ed: B.surpriseFor(u, ci, { cl: {} }, c.date, null, null) });
+      if (w.u <= 2) { early[0]++; if (got) early[1]++; } else { later[0]++; if (got) later[1]++; }
+    });
+  }
+  const r1 = early[1] / early[0], r2 = later[1] / later[0];
+  assert.ok(r1 > 0.7 && r1 < 0.8, 'weeks 1-2: ' + r1.toFixed(3));
+  assert.ok(r2 > 0.2 && r2 < 0.3, 'from week 3: ' + r2.toFixed(3));
+});
+test('at least one a week: the week\'s last class gets one whenever a behaviour happened and none came that week', () => {
+  for (let s = 0; s < 60; s++) {
+    const u = learner(T0, 18, 'W' + s);
+    for (const ci of [5, 11, 17]) {   // pets-6, pets-12, minuto-u3
+      u.classes.forEach(c => { delete c.ed; });
+      assert.ok(B.surpriseFor(u, ci, { fr: { k: 'pets-1.p1' } }, u.classes[ci].date, null, null).startsWith('fr'), 'the week ends with one: ' + u.classes[ci].lesson);
+    }
+    // one that came earlier in the week: the last class follows the schedule like the others
+    const v = decideAll(learner(T0, 6, 'W' + s), { cl: {} }, null);
+    assert.ok(v.classes.some(c => B.editionOf(c)), 'week 1 had its edition');
+  }
+});
+test('the behaviours the profile tells: a moment or the English of a day, a talk with the tutor, a return after days away', () => {
+  const u = learner(T0, 3);
+  u.classes[1].self = { how: 'bien' };
+  assert.deepStrictEqual(Object.keys(B.behavioursOf(u, 2, u.classes[2].date)), ['tu']);
+  u.ms.said_it = { d: u.classes[1].date };
+  assert.deepStrictEqual(Object.keys(B.behavioursOf(u, 2, u.classes[2].date)), ['tu'], 'a moment on the day of the class before is that class\'s');
+  u.ms.said_it = { d: u.classes[2].date };
+  assert.deepStrictEqual(Object.keys(B.behavioursOf(u, 2, u.classes[2].date)).sort(), ['mo', 'tu']);
+  u.classes[2].date = day(u.classes[1].date, 4);
+  assert.ok('bk' in B.behavioursOf(u, 2, u.classes[2].date), 'back after three days or more');
+  u.log.push({ d: u.classes[0].date, w: 'song', u: 1 });
+  assert.ok(!('mo' in B.behavioursOf(u, 1, u.classes[1].date)), 'the English of a day before the last class is not counted again');
+  assert.deepStrictEqual(B.behavioursOf(learner(T0, 2), 1, day(T0, 1)), {}, 'opening the app is no behaviour');
+});
+test('the edition is kept as two letters and the recalled phrase, and read back with its line', () => {
+  const u = learner(T0, 2);
+  u.ph['pets-1.p1'] = [day(T0, -20), 4, T0, 1];
+  u.classes[1].ed = 'r7:pets-1.p1';
+  assert.deepStrictEqual(B.editionOf(u.classes[1]), { kind: 'r7', k: 'pets-1.p1' });
+  assert.strictEqual(B.editionLine(u, u.classes[1], k => (k === 'pets-1.p1' ? 'I love cats.' : '')), 'Te acordaste de «I love cats.», que aprendiste hace 21 días.');
+  u.ph['pets-1.p1'][0] = day(T0, 0);
+  assert.strictEqual(B.editionLine(Object.assign({}, u, { classes: [u.classes[0], Object.assign({}, u.classes[1], { ed: 'fr:pets-1.p1' })] }), { lesson: 'pets-2', date: day(T0, 1), ed: 'fr:pets-1.p1' }, () => 'I love cats.'),
+    'Te acordaste de «I love cats.», de ayer.');
+  u.classes[1].ed = 'cl';
+  assert.strictEqual(B.editionLine(u, u.classes[1]), 'Dijiste todas las frases de esta clase sin volver a escucharlas.');
+  assert.strictEqual(B.editionOf({}), null);
+  assert.strictEqual(B.editionOf({ ed: 'pc' }), null, 'a postcard is no edition');
+  const s = B.stampsOf(u, { cat });
+  assert.deepStrictEqual([s[0].ed, s[1].ed], ['', 'cl'], 'the stamp is drawn as its edition');
+  u.classes[1].ed = 'pc';
+  assert.strictEqual(B.stampsOf(u, { cat })[1].ed, '');
+  for (const k of B.ED_ORDER) { const t = (B.ED[k].name + ' ' + B.ED[k].hint).toLowerCase(); for (const w of ['gana', 'premio', 'colección', 'puntos', 'desbloque']) assert.ok(!t.includes(w), k + ': ' + w); assert.ok(B.ED[k].hint.startsWith('Aparece')); }
+});
+test('postcards: about one class in five of a topic that has some, never with an edition, its topic\'s cards in turn', () => {
+  let all = 0, with_ = 0;
+  for (let s = 0; s < 300; s++) {
+    const u = decideAll(learner(T0, 24, 'P' + s), {}, CARDS);   // no behaviour: no edition, only postcards
+    u.classes.forEach((c, ci) => {
+      const w = L.whereOf(c.lesson), pc = B.postcardFor(u, ci, CARDS, null);
+      if (!ci || w.k === 6 || w.b) { assert.strictEqual(pc, null, 'none on the first class, a week\'s review, Tu repaso: ' + c.lesson); return; }
+      all++; if (pc) with_++;
+      assert.strictEqual(!!pc, c.ed === 'pc');
+    });
+    // in turn: the pets ones go through its two cards, soccer's has one
+    const got = u.classes.map((c, ci) => [c.lesson, B.postcardFor(u, ci, CARDS, null)]).filter(x => x[1]);
+    got.filter(x => /^pets-/.test(x[0])).forEach((x, i) => assert.ok(x[1].topic === 'pets' && x[1].card === CARDS.pets[i % 2], JSON.stringify(x)));
+    got.filter(x => /^soccer-/.test(x[0])).forEach(x => assert.ok(x[1].topic === 'soccer' && x[1].card === CARDS.soccer[0]));
+  }
+  assert.ok(with_ / all > 0.15 && with_ / all < 0.25, 'about one in five: ' + (with_ / all).toFixed(3));
+  // with behaviours, a class has an edition or a postcard, never both
+  for (let s = 0; s < 100; s++) decideAll(learner(T0, 24, 'Q' + s), { cl: {} }, CARDS).classes.forEach((c, ci, cs) => assert.ok(!(B.editionOf(c) && B.postcardFor({ classes: cs }, ci, CARDS, null))));
+  // a «Lo mío» class takes its interest row's cards; without a row, or a topic without cards, none
+  const m = { name: 'M', classes: [{ lesson: 'pets-1', date: T0 }].concat(Array.from({ length: 30 }, (x, i) => ({ lesson: 'my-interest-' + (i + 2), date: day(T0, i + 1) }))) };
+  m.classes.forEach((c, ci) => { const e = B.surpriseFor(m, ci, {}, c.date, CARDS, { id: 'history' }); if (e) c.ed = e; });
+  const mine = m.classes.map((c, ci) => B.postcardFor(m, ci, CARDS, { id: 'history' })).filter(Boolean);
+  assert.ok(mine.length && mine.every(x => x.topic === 'row:history'), JSON.stringify(mine));
+  assert.ok(m.classes.every((c, ci) => !B.surpriseFor(m, ci, {}, c.date, CARDS, null)), 'no row, no card');
+  assert.ok(learner(T0, 12).classes.every((c, ci, cs) => B.surpriseFor({ name: 'X', classes: cs }, ci, {}, c.date, {}, null) === ''), 'no postcards for the topic, no postcard');
+});
+test('a class from before the surprises has none: its page stays as it was', () => {
+  const u = learner('2026-11-20', 6);   // classes kept with no decision on them
+  assert.ok(u.classes.every((c, ci) => !B.editionOf(c) && B.postcardFor(u, ci, CARDS, null) === null));
+  assert.ok(B.stampsOf(u, { cat }).every(s => !s.ed));
+});
+test('the postcards of content/postcards.json: two lines each, English with its Spanish, for every catalogue topic', () => {
+  const pc = require('../content/postcards.json');
+  for (const t of cat.topics) if (t.id !== 'my-interest') assert.ok((pc.topics[t.id] || []).length >= 2, 'postcards for ' + t.id);
+  const seen = new Set();
+  for (const [t, list] of Object.entries(pc.topics)) for (const c of list) {
+    assert.ok(Array.isArray(c.l) && c.l.length === 2 && c.l.every(x => x.length === 2 && x[0].trim() && x[1].trim()), t + ': ' + JSON.stringify(c));
+    for (const [en] of c.l) { assert.ok(!seen.has(en), 'the same line twice: ' + en); seen.add(en); assert.ok(en.length <= 90, 'short: ' + en); }
+    assert.ok(/^row:[a-z-]+$/.test(t) ? interests.rows.some(r => 'row:' + r.id === t) : cat.topics.some(x => x.id === t), 'a real topic: ' + t);
+  }
+});
+
 /* The name laid in type over a category's stamp (js/app/stamps.js, typeLines: the sheet's typeLayer, phase 5), run in a
    Node vm: up to three lines inside the panel, the English caption inside the stamp, a long word broken where Spanish
    would break it. */

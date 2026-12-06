@@ -1,0 +1,682 @@
+{
+ "format": 1,
+ "about": "Surprise postcards of «Mi bitácora» (docs/ux-bitacora.md, «Sorpresas»): about one class in five that brings no special edition ends with one, from the class's own topic (a «Lo mío» class: its interest row, 'row:<id>'), that topic's next card each time (postcardFor in js/bitacora.js). Two lines in English (A1-A2), each with its Spanish. Rules: original words; true, or told as a story people tell («People say…»); no country or group blamed or praised; no dark subjects. First drafts by the page's builder: content agents review them like lessons and render their audio (until then the phone's voice reads them).",
+ "topics": {
+  "soccer": [
+   {
+    "l": [
+     [
+      "A soccer team has eleven players on the field.",
+      "Un equipo de fútbol tiene once jugadores en la cancha."
+     ],
+     [
+      "Only one can use their hands: the goalkeeper.",
+      "Solo uno puede usar las manos: el arquero."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "A soccer match has two halves of forty-five minutes.",
+      "Un partido de fútbol tiene dos tiempos de cuarenta y cinco minutos."
+     ],
+     [
+      "The break in the middle is fifteen minutes.",
+      "El descanso del medio es de quince minutos."
+     ]
+    ]
+   }
+  ],
+  "formula1": [
+   {
+    "l": [
+     [
+      "The first Formula 1 world championship race was in 1950.",
+      "La primera carrera del campeonato mundial de Fórmula 1 fue en 1950."
+     ],
+     [
+      "Now there are races all over the world.",
+      "Hoy hay carreras en todo el mundo."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "A Formula 1 team can change four tires in less than three seconds.",
+      "Un equipo de Fórmula 1 puede cambiar cuatro neumáticos en menos de tres segundos."
+     ],
+     [
+      "Many people work together, very fast.",
+      "Mucha gente trabaja junta, muy rápido."
+     ]
+    ]
+   }
+  ],
+  "fitness": [
+   {
+    "l": [
+     [
+      "The first modern Olympic Games were in 1896.",
+      "Los primeros Juegos Olímpicos modernos fueron en 1896."
+     ],
+     [
+      "Today, athletes come from more than two hundred countries.",
+      "Hoy llegan deportistas de más de doscientos países."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "A marathon is forty-two kilometers long.",
+      "Una maratón mide cuarenta y dos kilómetros."
+     ],
+     [
+      "Many people walk part of it, and that is OK.",
+      "Mucha gente camina una parte, y está bien."
+     ]
+    ]
+   }
+  ],
+  "cooking": [
+   {
+    "l": [
+     [
+      "Tomatoes and potatoes first grew in the Americas.",
+      "Los tomates y las papas crecieron primero en América."
+     ],
+     [
+      "Now people cook them all over the world.",
+      "Hoy se cocinan en todo el mundo."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Honey can stay good for many, many years.",
+      "La miel puede durar buena muchos, muchos años."
+     ],
+     [
+      "People say they found very old honey that was still good.",
+      "Dicen que encontraron miel muy antigua que todavía estaba buena."
+     ]
+    ]
+   }
+  ],
+  "music": [
+   {
+    "l": [
+     [
+      "People say Beethoven could not hear the applause.",
+      "Dicen que Beethoven no podía oír los aplausos."
+     ],
+     [
+      "Someone turned him around to see the people clapping.",
+      "Alguien lo dio vuelta para que viera a la gente aplaudiendo."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "A piano has eighty-eight keys.",
+      "Un piano tiene ochenta y ocho teclas."
+     ],
+     [
+      "Fifty-two are white and thirty-six are black.",
+      "Cincuenta y dos son blancas y treinta y seis son negras."
+     ]
+    ]
+   }
+  ],
+  "movies-series": [
+   {
+    "l": [
+     [
+      "The first movies had no sound.",
+      "Las primeras películas no tenían sonido."
+     ],
+     [
+      "People read the words on the screen.",
+      "La gente leía las palabras en la pantalla."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Many movies use a green screen.",
+      "Muchas películas usan una pantalla verde."
+     ],
+     [
+      "The actors stand in front of a green wall, and the world comes later.",
+      "Los actores se paran frente a una pared verde, y el mundo se agrega después."
+     ]
+    ]
+   }
+  ],
+  "video-games": [
+   {
+    "l": [
+     [
+      "One of the first video games was a game of tennis.",
+      "Uno de los primeros videojuegos fue un juego de tenis."
+     ],
+     [
+      "It had two lines and a ball.",
+      "Tenía dos líneas y una pelota."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Some video games have music played by real orchestras.",
+      "Algunos videojuegos tienen música tocada por orquestas de verdad."
+     ],
+     [
+      "Many people listen to it at home.",
+      "Mucha gente la escucha en su casa."
+     ]
+    ]
+   }
+  ],
+  "travel": [
+   {
+    "l": [
+     [
+      "There are about seven thousand languages in the world.",
+      "En el mundo hay unos siete mil idiomas."
+     ],
+     [
+      "English is one of them, and now it is a little yours.",
+      "El inglés es uno, y ahora es un poco tuyo."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "The longest flights take about nineteen hours.",
+      "Los vuelos más largos duran unas diecinueve horas."
+     ],
+     [
+      "That is time for many movies!",
+      "¡Alcanza para ver muchas películas!"
+     ]
+    ]
+   }
+  ],
+  "reading": [
+   {
+    "l": [
+     [
+      "The word \"robot\" comes from a play written in 1920.",
+      "La palabra «robot» viene de una obra de teatro escrita en 1920."
+     ],
+     [
+      "Now robots are in many stories.",
+      "Hoy los robots están en muchas historias."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "The old robot read every book in the library.",
+      "El viejo robot leyó todos los libros de la biblioteca."
+     ],
+     [
+      "Then it asked: what is a friend?",
+      "Después preguntó: ¿qué es un amigo?"
+     ]
+    ]
+   }
+  ],
+  "pets": [
+   {
+    "l": [
+     [
+      "Cats sleep twelve to sixteen hours a day.",
+      "Los gatos duermen de doce a dieciséis horas al día."
+     ],
+     [
+      "Dogs sleep a lot too.",
+      "Los perros también duermen harto."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "A group of cats is called a clowder.",
+      "En inglés, un grupo de gatos se llama «clowder»."
+     ],
+     [
+      "Now you know a rare word.",
+      "Ahora sabes una palabra poco común."
+     ]
+    ]
+   }
+  ],
+  "gardening": [
+   {
+    "l": [
+     [
+      "Young sunflowers turn to follow the sun.",
+      "Los girasoles jóvenes se giran para seguir al sol."
+     ],
+     [
+      "Older sunflowers look to the east.",
+      "Los girasoles adultos miran hacia el este."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Some bamboo can grow almost one meter in one day.",
+      "Algunos bambúes pueden crecer casi un metro en un día."
+     ],
+     [
+      "It is one of the fastest plants in the world.",
+      "Es una de las plantas más rápidas del mundo."
+     ]
+    ]
+   }
+  ],
+  "cars": [
+   {
+    "l": [
+     [
+      "The first cars were slower than a running horse.",
+      "Los primeros autos eran más lentos que un caballo corriendo."
+     ],
+     [
+      "Now we drive them every day.",
+      "Hoy los manejamos todos los días."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Many cars today can park by themselves.",
+      "Muchos autos de hoy se pueden estacionar solos."
+     ],
+     [
+      "The driver just watches.",
+      "El conductor solo mira."
+     ]
+    ]
+   }
+  ],
+  "crafts": [
+   {
+    "l": [
+     [
+      "People have been knitting for more than a thousand years.",
+      "La gente teje desde hace más de mil años."
+     ],
+     [
+      "Your hands do what people did long ago.",
+      "Tus manos hacen lo que la gente hacía hace mucho."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Origami is the art of folding paper.",
+      "El origami es el arte de doblar papel."
+     ],
+     [
+      "You can make a bird with one sheet.",
+      "Puedes hacer un pájaro con una sola hoja."
+     ]
+    ]
+   }
+  ],
+  "family": [
+   {
+    "l": [
+     [
+      "In English, your mother's mother is your grandmother.",
+      "En inglés, la mamá de tu mamá es tu «grandmother»."
+     ],
+     [
+      "And her mother is your great-grandmother.",
+      "Y su mamá es tu «great-grandmother», tu bisabuela."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Some families have dinner together every day.",
+      "Algunas familias comen juntas todos los días."
+     ],
+     [
+      "Others meet on Sundays. Both are good.",
+      "Otras se juntan los domingos. Las dos cosas están bien."
+     ]
+    ]
+   }
+  ],
+  "daily-life": [
+   {
+    "l": [
+     [
+      "A day on Earth has twenty-four hours.",
+      "Un día en la Tierra tiene veinticuatro horas."
+     ],
+     [
+      "A day on Venus is longer than its year.",
+      "Un día en Venus es más largo que su año."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "People blink about fifteen times a minute.",
+      "Pestañeamos unas quince veces por minuto."
+     ],
+     [
+      "You are blinking right now.",
+      "Estás pestañeando ahora mismo."
+     ]
+    ]
+   }
+  ],
+  "data-science": [
+   {
+    "l": [
+     [
+      "People say the first computer bug was a real insect.",
+      "Dicen que el primer «bug» de computador fue un insecto de verdad."
+     ],
+     [
+      "In 1947, someone found a moth inside a computer.",
+      "En 1947, alguien encontró una polilla dentro de un computador."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "A spreadsheet has rows and columns.",
+      "Una planilla tiene filas y columnas."
+     ],
+     [
+      "Rows go across, columns go down.",
+      "Las filas van de lado a lado; las columnas, hacia abajo."
+     ]
+    ]
+   }
+  ],
+  "programming": [
+   {
+    "l": [
+     [
+      "Ada Lovelace wrote one of the first computer programs.",
+      "Ada Lovelace escribió uno de los primeros programas de computador."
+     ],
+     [
+      "She wrote it in the 1840s, before there were computers.",
+      "Lo escribió en la década de 1840, antes de que existieran los computadores."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "The first computer mouse was made of wood.",
+      "El primer mouse de computador era de madera."
+     ],
+     [
+      "It had two small metal wheels.",
+      "Tenía dos ruedas chicas de metal."
+     ]
+    ]
+   }
+  ],
+  "office": [
+   {
+    "l": [
+     [
+      "In marketing, a CTA is a call to action.",
+      "En marketing, un CTA es un llamado a la acción."
+     ],
+     [
+      "It's the button that says: Try it now!",
+      "Es el botón que dice: ¡Pruébalo ahora!"
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "In English, the @ sign is called \"at\".",
+      "En inglés, el signo @ se llama «at»."
+     ],
+     [
+      "In Spanish we call it arroba.",
+      "En español le decimos arroba."
+     ]
+    ]
+   }
+  ],
+  "sales": [
+   {
+    "l": [
+     [
+      "People say you can hear a smile in someone's voice.",
+      "Dicen que una sonrisa se escucha en la voz."
+     ],
+     [
+      "Customers hear it too.",
+      "Los clientes también la escuchan."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "\"How can I help you?\" starts many conversations.",
+      "«How can I help you?» empieza muchas conversaciones."
+     ],
+     [
+      "It is short and kind.",
+      "Es corta y amable."
+     ]
+    ]
+   }
+  ],
+  "health": [
+   {
+    "l": [
+     [
+      "Your heart beats about one hundred thousand times a day.",
+      "Tu corazón late unas cien mil veces al día."
+     ],
+     [
+      "Even when you sleep, it works for you.",
+      "Incluso cuando duermes, trabaja para ti."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "An adult has two hundred and six bones.",
+      "Un adulto tiene doscientos seis huesos."
+     ],
+     [
+      "A baby has more, and some of them join together.",
+      "Un bebé tiene más, y algunos se unen después."
+     ]
+    ]
+   }
+  ],
+  "teaching": [
+   {
+    "l": [
+     [
+      "The word \"school\" comes from an old Greek word for free time.",
+      "La palabra «school» viene de una palabra griega antigua que significaba tiempo libre."
+     ],
+     [
+      "Long ago, learning was what people did with their free time.",
+      "Hace mucho, aprender era lo que la gente hacía en su tiempo libre."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "People say you learn twice when you teach.",
+      "Dicen que uno aprende dos veces cuando enseña."
+     ],
+     [
+      "Your students teach you too.",
+      "Tus alumnos también te enseñan."
+     ]
+    ]
+   }
+  ],
+  "trades": [
+   {
+    "l": [
+     [
+      "The Eiffel Tower grows a little in summer.",
+      "La torre Eiffel crece un poquito en verano."
+     ],
+     [
+      "Hot metal gets bigger.",
+      "El metal caliente se agranda."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Some buildings are more than two thousand years old.",
+      "Algunos edificios tienen más de dos mil años."
+     ],
+     [
+      "Good work lasts a long time.",
+      "El buen trabajo dura mucho tiempo."
+     ]
+    ]
+   }
+  ],
+  "driving": [
+   {
+    "l": [
+     [
+      "The first traffic light used a gas lamp.",
+      "El primer semáforo usaba una lámpara a gas."
+     ],
+     [
+      "It was in London, in 1868.",
+      "Estaba en Londres, en 1868."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Road signs use shapes and colors.",
+      "Las señales de tránsito usan formas y colores."
+     ],
+     [
+      "You can understand many of them in other countries too.",
+      "Muchas se entienden también en otros países."
+     ]
+    ]
+   }
+  ],
+  "hospitality": [
+   {
+    "l": [
+     [
+      "The word \"restaurant\" comes from French.",
+      "La palabra «restaurant» viene del francés."
+     ],
+     [
+      "It first meant a soup that gives you strength.",
+      "Primero significaba una sopa que da fuerzas."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "In English, a guest \"checks in\" and \"checks out\".",
+      "En inglés, un huésped hace «check in» y «check out»."
+     ],
+     [
+      "You already use those words in Spanish!",
+      "¡Esas palabras ya las usas en español!"
+     ]
+    ]
+   }
+  ],
+  "business": [
+   {
+    "l": [
+     [
+      "People say many big companies started in a small garage.",
+      "Dicen que muchas empresas grandes empezaron en un garaje chico."
+     ],
+     [
+      "Every business starts small.",
+      "Todo negocio empieza chico."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "In English, a new, young company is a \"startup\".",
+      "En inglés, una empresa nueva y joven es una «startup»."
+     ],
+     [
+      "Maybe yours is one.",
+      "A lo mejor la tuya es una."
+     ]
+    ]
+   }
+  ],
+  "row:history": [
+   {
+    "l": [
+     [
+      "In 1872, sailors found a ship with nobody on board.",
+      "En 1872, unos marineros encontraron un barco sin nadie a bordo."
+     ],
+     [
+      "People still tell the story. Nobody knows what happened.",
+      "La gente todavía cuenta la historia. Nadie sabe qué pasó."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "There is a book, about 600 years old, that nobody can read.",
+      "Hay un libro de unos 600 años que nadie puede leer."
+     ],
+     [
+      "People still try.",
+      "La gente todavía lo intenta."
+     ]
+    ]
+   }
+  ]
+ }
+}

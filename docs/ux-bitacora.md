@@ -2,8 +2,8 @@
 
 An exploration for the owner's idea of 5 Dec ("a logbook or planner where I record my progress and earn stamps over
 time"). The owner approved it on 6 Dec 2026 (build it in phases, the postage-stamp skin, the animal as an optional
-companion whose keepsakes become special stamps, the week strip off home), and it is being built into the live page:
-see «In the live page» below for what is there and where it departs from this design. The clickable prototype is at
+companion whose keepsakes become special stamps, the week strip off home), and it is built into the live page (all
+six phases): see «In the live page» below for what is there and where it departs from this design. The clickable prototype is at
 <https://d1r7cqnu0knji5.cloudfront.net/preview/bitacora/> (unlinked, `noindex`, files in `preview/bitacora/`).
 The two learners are the neutral personas of `docs/ux-two-learners.md`: A (30s, iPhone, opens from WhatsApp; cats,
 music, digital marketing, data) and B (68, iPhone, WhatsApp, zero English; war history, mysteries, Asimov).
@@ -186,6 +186,53 @@ Departures in phase 4:
    the share sheet must open within the tap, and the picture takes a moment to draw.
 2. A day with two classes shares the last one's stamp and line.
 3. The ritual's last screen has no share button: today's page, one tap after it, has it.
+
+**Phase 6, surprises (live).**
+- Every class keeps its stamp. When a new class ends, the page decides once what it brings besides, and keeps it on
+  the class: `c.ed`, the one new stored value (`surpriseFor` in `js/bitacora.js`, called by `js/player.js`).
+  - A «Edición especial» after one of the six behaviours since the last class: `r7`, `cl` and `fr` are seen by the
+    player while the class runs (a «Me acordé» on a phrase of a week or more; every phrase said without hearing it
+    again on its own screen; the first «Me acordé» of a phrase from another day), `mo`, `tu` and `bk` are read from the
+    profile. The schedule is the one above: weeks 1 and 2, three classes in four that follow a behaviour; from week
+    3, one in four; the week's last class gets one whenever a behaviour happened and none came that week; at most one
+    a class. It is kept as two letters and, for a recall, the phrase's key (`r7:pets-1.p1`).
+  - Else, for a class of a topic that has postcards, about one in five ends with a postcard (`pc`).
+  - Nothing on the learner's first class, on Tu repaso or «De vuelta» (postcards), or on opening the app.
+- The reveal: the stamp settles plain; at the strike, 0.45 s later, the edition's file (warm margins, the ribbon, the
+  dotted gold frame, two sparkles) comes in and a light passes over the stamp. The two-note `ready` chime plays
+  instead of the class's cue; Android vibrates 10-70-10-70-26; the iPhone keeps the strike's single haptic. A line in a
+  sun-coloured box says what it was for: «Edición especial. Te acordaste de «I love cats.», que aprendiste hace 12
+  días.» A screen reader hears it with the strike, and the stamp's label says «edición especial». With "reduce
+  motion" it is simply there. Home and the day's page keep the line under the stamp.
+- A postcard: «Una postal para ti», two lines in English with their Spanish and a listen button each, «De: Gatos y
+  mascotas · Para: Ana» and the topic's own stamp. It comes in after the line at the strike («Te llegó una postal.»
+  for a screen reader) and stays under its stamp on today's page and on its day's page. `content/postcards.json`
+  holds 52 first drafts (two for each catalogue topic and two for the history interest row), written to the rules
+  above, for the content agents to review and give their audio; until then the phone's voice reads them.
+- «Mi álbum» ends with «Ediciones especiales»: «Aparecen de vez en cuando, después de algo que hiciste con tu
+  inglés.», and the six kinds by name. One lived shows its latest stamp and its day and opens that day; one not lived
+  yet is a stamp's shape in dots with a star, its name and how it comes («Aparece cuando recuerdas una frase que
+  aprendiste hace más de una semana.»). No count, no lock.
+- «What it is not» holds (the brief made it binding): nothing is spun, opened or tapped to reveal (the edition comes
+  with the strike that every class has, and a postcard simply arrives); no timer and nothing that expires; no streak;
+  nothing for opening the app (the decision is made only when a class ends); no notification mentions a surprise; no
+  surprise asks for more time or money.
+- Live section 54 walks it (the week's review that brings the edition, the reveal, its chime and vibration, home and a
+  reload, the album, a postcard at the strike and on home, "reduce motion", 375 × 667 with 200 % text); the unit tests
+  cover the schedule's rates, the rule for the week's last class, the behaviours, the kept decision and its line,
+  the postcards' turns and the content file.
+
+Departures in phase 6:
+1. The seed is the learner's name and first class, without the first class's day: the same path decides the same on
+   any day, so the walk is the same every day. Once decided, nothing is drawn again (a rename changes nothing kept).
+2. A postcard is decided and kept like an edition (`pc`) rather than recomputed from the seed: a class from before the
+   surprises has no decision, so no old day changes, with no date cut. Which card is still worked out (its topic's
+   next one).
+3. A postcard comes from its class's own topic (a «Lo mío» class: the interest row's), not from the learner's topics in
+   turn, so a past day's card stays the same when the topics change. Generated topics have none yet.
+4. Nothing on the learner's very first class: the first stamp is the plain one.
+5. `cl` counts a tap on «Lento» or «Normal» on a phrase's own screen after it played; «Así se lee» does not count.
+6. Two postcards a topic instead of about four, as first drafts.
 
 ## Why a notebook fits these two learners
 
@@ -517,7 +564,8 @@ that says most about learning, in the order `r7`, `cl`, `fr`, `mo`, `tu`, `bk`.
   when the class ends, and kept on the class: `c.ed`, two letters, plus the key of a recalled phrase.
 - That is about 20 bytes, only on the classes that got an edition, and travels with the profile like everything else.
   No endpoint, table or job changes.
-- It is the only new value in the whole design. A postcard is recomputed from the same seed.
+- It is the only new value in the whole design. In the live page a postcard is kept the same way (`c.ed` is `pc`,
+  phase 6's departure 2), and its card is worked out from its topic.
 
 **The album's mystery.**
 - «Ediciones especiales» lists the six kinds under «Aparecen de vez en cuando, después de algo que hiciste con tu

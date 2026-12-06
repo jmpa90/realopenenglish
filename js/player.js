@@ -36,7 +36,8 @@
     const lesson = built ? (saved0 && saved0.id === id && saved0.bl) || await App.builtLesson(id) : await App.getLesson(id);
     if (built) C.lessons[id] = lesson;
     if (!lesson) return App.go('hoy', { flash: (typeof isOffline === 'function' ? isOffline() : navigator.onLine === false) ? 'Esta clase necesita conexión: todavía no está guardada en tu teléfono. Va a estar aquí cuando vuelva internet.' : 'Esa clase todavía no está lista. Va a aparecer aquí cuando lo esté.' });
-    P = { id, lesson, topic, n, i: 0, known: {}, ext: null, st: {}, missed: 0, cp: { recall: 0, heard: 0 }, review: [], words0: [], items: [], qs: [], ask: [], needG: false, note, pre: {}, conf: [] };
+    P = { id, lesson, topic, n, i: 0, known: {}, ext: null, st: {}, missed: 0, cp: { recall: 0, heard: 0 }, review: [], words0: [], items: [], qs: [], ask: [], needG: false, note, pre: {}, conf: [],
+      did: {}, re: 0 };   // did, re: what only the class knows for the surprises (js/bitacora.js, surpriseFor)
     await App.preload(user.classes.map(c => c.lesson));
     const plan = L.planNext(user, C.cat, C.index);
     if (plan.n === n && plan.fallback === topic) P.why = plan.why;
@@ -145,7 +146,7 @@
     }
     P.screens = S;
     // Back from a reload or from another app: continue where it stopped.
-    if (cur && cur.len === S.length && cur.i < S.length) { P.i = cur.i; P.known = cur.known || {}; P.ext = cur.ext == null ? null : cur.ext; P.cp = cur.cp || P.cp; }
+    if (cur && cur.len === S.length && cur.i < S.length) { P.i = cur.i; P.known = cur.known || {}; P.ext = cur.ext == null ? null : cur.ext; P.cp = cur.cp || P.cp; P.did = cur.did || {}; P.re = cur.re || 0; }
     else if (cur) { App.writeLocal(App.LKEY, null); P.conf = []; }
     while (P.i < S.length - 1 && skip(S[P.i])) P.i++;
     if (!cur && window.YEM) YEM.classStart(mTopic(), mWeek(), !user.classes.length); stash();   // counts: js/metrics.js
@@ -154,7 +155,7 @@
   const mTopic = () => (L.builtOf(P.id) ? L.builtOf(P.id).b : P.topic), mWeek = () => (L.builtOf(P.id) ? L.builtOf(P.id).u : L.unitOf(P.n));   // js/metrics.js
   // Where the class is, kept on the phone at every step, so a reload or the back button loses nothing.
   const stash = () => (window.YEM && YEM.step(P.screens[P.i].t, mTopic(), mWeek()), App.writeLocal(App.LKEY, { id: P.id, i: P.i, len: P.screens.length, known: P.known, ext: P.ext, cp: P.cp, ask: P.ask, needG: P.needG, pre: P.pre, conf: P.conf, gq: P.gq, ni: P.ni,
-    bl: P.lesson.built ? P.lesson : undefined, rv: P.rv }));
+    bl: P.lesson.built ? P.lesson : undefined, rv: P.rv, did: P.did, re: P.re }));
   // A question whose answer is said in neutral words (a name the learner skipped) is not asked: «¿Quién es tu
   // artista favorito?» answered with «Me gusta mi música» would put words in their mouth.
   const skippedTalk = s => s.t === 'talk' && s.q != null && L.isSkipped(P.lesson.phrases.find(x => x.id === P.lesson.dialogue[s.q].answer), V());
@@ -232,7 +233,11 @@
   }
   const play0 = A.play, say0 = App.say;
   App.say = (...a) => { seq++; return say0(...a); };
-  A.play = el => { seq++; play0(el); if (P && ui.view === 'lesson' && !U().set.snd && !P.st.played) { P.st.played = true; rerender(); } };
+  A.play = el => {
+    // A phrase heard again on its own screen, after it played: the class is no longer said «de corrido» (cl).
+    if (P && ui.view === 'lesson' && P.st.played && (P.screens[P.i] || {}).t === 'phrase' && el.dataset.m !== 'read') { P.re++; stash(); }
+    seq++; play0(el); if (P && ui.view === 'lesson' && !U().set.snd && !P.st.played) { P.st.played = true; rerender(); }
+  };
   A.sndOk = () => { U().set.snd = 1; App.save(); rerender(); tell('Listo.'); };
   A.sndNo = () => { U().set.snd = 1; P.st.mute = true; App.save(); rerender(); };
   A.sndHelp = () => { P.st.mute = !P.st.mute; rerender(); };
@@ -596,7 +601,9 @@
   A.tipPick = el => { const m = tipModel(); P.st.pick = +el.dataset.v; App.sayEn(m.en, 'normal'); rerender(); const f = $('next'); if (f) f.focus({ preventScroll: true }); tell(P.st.pick === m.right ? 'Eso es.' : 'Mira cómo va.'); };
   A.reveal = () => { const s = P.screens[P.i]; P.st.shown = true; App.sayEn((s.t === 'try' ? phrase(s.p) : s.cp ? P.items[s.r] : P.review[s.r]).en, 'normal'); rerender(); };
   A.recallAns = el => {
-    const s = P.screens[P.i], p = s.cp ? P.items[s.r] : P.review[s.r], hit = el.dataset.v === '1';
+    const s = P.screens[P.i], p = s.cp ? P.items[s.r] : P.review[s.r], hit = el.dataset.v === '1', e = U().ph[p.key], day = App.today();
+    // For the surprises: a phrase learned more than a week ago, or one from another day remembered for the first time.
+    if (hit && e && e[0] < day) { if (L.daysBetween(e[0], day) >= 7) P.did.r7 = P.did.r7 || { k: p.key }; else if (e[1] === 1) P.did.fr = P.did.fr || { k: p.key }; }
     YER.recall(U(), p.key, hit, App.today());
     if (s.cp && hit) P.cp.recall++;
     App.save(); advance(1);
@@ -682,6 +689,11 @@
     }
     const isNew = !c;
     if (!c) { c = { lesson: l.id, date: day, t: l.title_es, n: taught, values }; user.classes.push(c); }
+    // «Edición especial» or a postcard (js/bitacora.js, surpriseFor): decided once, when a new class ends, and kept on
+    // it. A class whose phrases were all said without hearing one again is «de corrido».
+    if (isNew) { const did = Object.assign({}, P.did); if (!cp && !built && !P.re && P.screens.some(x => x.t === 'phrase')) did.cl = {};
+      const row = user.interests.length && C.interests ? C.interests.rows.find(r => r.id === user.interests[0]) : null;
+      const ed = window.YEB.surpriseFor(user, user.classes.length - 1, did, day, C.cards && C.cards.topics, row); if (ed) c.ed = ed; }
     else { c.values = values; c.n = Math.max(c.n || 0, taught); }
     // A week's review reads the same later: the phrases and questions it played (Tu minuto keeps six of the week's).
     if (cp) Object.assign(c, { refs: P.items.map(f => ({ lesson: f.src.id, phrase: f.item.id })), qs: P.qs.map(f => ({ lesson: f.src.id, question: f.item.id })) }, built ? { ask: l.ask || null } : {});

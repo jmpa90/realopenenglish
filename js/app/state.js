@@ -30,6 +30,6 @@ const writeLocal = (k, v) => { try { if (v == null) localStorage.removeItem(k); 
 const today = () => window.YE_NOW || L.dayStr(new Date());   // YE_NOW: a fixed day, for tests
 
 let user = null, account = null, GUEST = false, moveLocal = false;
-const C = { cat: null, interests: null, handoff: null, index: null, stamps: null, lessons: {}, raw: {} };
+const C = { cat: null, interests: null, handoff: null, index: null, stamps: null, cards: null, lessons: {}, raw: {} };
 const ui = { view: 'boot', google: false };
 const A = {}, I = {}, views = {}, afterRender = [];

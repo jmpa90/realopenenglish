@@ -12,7 +12,8 @@
    gives its own haptic only for a real tap on a switch, so a few taps carry a hidden one (sfxArm). */
 'use strict';
 const SFX_NAMES = ['tap', 'step', 'said', 'done', 'week', 'keepsake', 'ready', 'stamp'];
-const SFX_BUZZ = { tap: 6, step: 8, said: [10, 60, 14], done: [14, 70, 14], week: [14, 60, 14, 60, 24], keepsake: [8, 50, 8], ready: [18, 80, 18], stamp: [20] };
+const SFX_BUZZ = { tap: 6, step: 8, said: [10, 60, 14], done: [14, 70, 14], week: [14, 60, 14, 60, 24], keepsake: [8, 50, 8], ready: [18, 80, 18], stamp: [20],
+  edition: [10, 70, 10, 70, 26] };   // «Edición especial»: the ready chime with a vibration of its own (no sound of its own)
 const sfx = { ctx: null, gain: null, buf: {}, fmt: '', asked: false, src: null, touched: false, last: '', lastAt: 0, played: [] };
 const sfxOn = () => !!user && !(user.set && user.set.sfx === 0);
 /* The cues are played 4.6 dB above their files: the lesson voice went to -16 LUFS in audio/k6 (tools/audio/pins.json),
@@ -69,7 +70,7 @@ function sfxPlay(name, opts) {
   if (sfx.played.length > 30) sfx.played.shift();
   if (why && why !== 'in-app' && why !== 'no-audio') return why;
   sfx.last = name; sfx.lastAt = Date.now();
-  sfxBuzz(name);   // the vibration goes with the sound, or stands in for it where this browser plays none
+  sfxBuzz((opts && opts.buzz) || name);   // the vibration goes with the sound, or stands in for it where this browser plays none
   if (why) return why;
   try {
     const node = sfx.ctx.createBufferSource(), g = sfx.ctx.createGain();
@@ -144,8 +145,8 @@ afterRender.push(() => {
   const done = !!end && !v.querySelector('#strike'), heard = ui.view === 'lesson' && !!v.querySelector('#heardBox');
   if (done && !sfxSeen.done) {
     const week = !!v.querySelector('#cpResult'), cue = (end.dataset || {}).cue || (week ? 'week' : 'done');
-    const after = ui.struckAt && Date.now() - ui.struckAt < 1500 ? 0.4 : 0;
-    sfxPlay(cue, after ? { delay: after } : undefined);
+    const after = ui.struckAt && Date.now() - ui.struckAt < 1500 ? 0.4 : 0, buzz = (end.dataset || {}).buzz;
+    sfxPlay(cue, after || buzz ? Object.assign({}, after ? { delay: after } : {}, buzz ? { buzz } : {}) : undefined);
   }
   if (heard && !sfxSeen.heard) sfxPlay('said');
   sfxSeen.done = done; sfxSeen.heard = heard;

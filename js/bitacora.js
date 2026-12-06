@@ -106,8 +106,8 @@
     (user.classes || []).forEach((c, ci) => {
       if (!c || !c.lesson || !c.date) return;
       const w = L.whereOf(c.lesson);
-      out.push(Object.assign({ ci, lesson: c.lesson, d: c.date, u: w.u || 1, k: w.k || 0, b: w.b || '', kind: kindOf(c.lesson), t: c.t || '', seed: ci * 3 + 1 },
-        artOf(user, ci, ctx)));
+      out.push(Object.assign({ ci, lesson: c.lesson, d: c.date, u: w.u || 1, k: w.k || 0, b: w.b || '', kind: kindOf(c.lesson), t: c.t || '', seed: ci * 3 + 1,
+        ed: (editionOf(c) || {}).kind || '' }, artOf(user, ci, ctx)));
     });
     return out;
   }
@@ -136,6 +136,78 @@
         what: lower(m.name), seed: 50 + i }, S && S.moments[m.id] ? fileOf(S.moments[m.id]) : typed('Me pasó', 'star', 'ME PASÓ')));
     });
     return out;
+  }
+
+  /* ---------- Sorpresas (docs/ux-bitacora.md): a fixed base and a variable layer that rewards real learning only ----------
+     Every class gets its stamp, always. A «Edición especial» of a class's stamp comes only after one of six learning
+     behaviours since the last class ended, on a seeded schedule; else about one class in five ends with a short
+     postcard from its topic. Never both in one ending, never on the first class, never for opening the app, never a
+     timer, a count or a draw the learner makes. Decided once, when a new class ends, and kept on it (c.ed): a class
+     from before has none, so no old day changes. */
+  const ED = {
+    r7: { name: 'Una frase de hace más de una semana', hint: 'Aparece cuando recuerdas una frase que aprendiste hace más de una semana.',
+      line: e => (e.p ? `Te acordaste de «${e.p}», que aprendiste hace ${e.n} días.` : 'Te acordaste de una frase que aprendiste hace más de una semana.') },
+    cl: { name: 'Una clase de corrido', hint: 'Aparece cuando dices todas las frases de una clase sin volver a escucharlas.', line: () => 'Dijiste todas las frases de esta clase sin volver a escucharlas.' },
+    fr: { name: 'Me acordé', hint: 'Aparece cuando recuerdas por primera vez una frase de otro día.',
+      line: e => (e.p ? `Te acordaste de «${e.p}», ${e.n === 1 ? 'de ayer' : `de hace ${e.n} días`}.` : 'Te acordaste de una frase de otro día.') },
+    mo: { name: 'Inglés de verdad', hint: 'Aparece cuando anotas un momento en que usaste inglés de verdad.', line: () => 'Anotaste un momento con inglés de verdad.' },
+    tu: { name: 'Conversaste con tu profe', hint: 'Aparece después de conversar con tu profe.', line: () => 'Conversaste con tu profe por voz.' },
+    bk: { name: 'De vuelta a tus frases', hint: 'Aparece cuando vuelves a tus clases después de unos días.', line: () => 'Volviste a tus frases.' } };
+  const ED_ORDER = ['r7', 'cl', 'fr', 'mo', 'tu', 'bk'];   // when several happened, the one that says most about learning
+  /* A number in [0, 1) from the learner and the class (FNV-1a and a final mix): the same every time, so a reload never
+     draws again. The learner is their name and their first class. */
+  function roll(tag, user, lesson) {
+    const first = (user.classes || []).find(c => c && c.lesson) || {};
+    let h = 0x811c9dc5;
+    for (const ch of `bitacora|${tag}|${user.name || ''}|${first.lesson || ''}|${lesson}`) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193); }
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  }
+  /* The behaviours since the last class ended that the profile tells: a moment or the English of a day logged, a talk
+     with the tutor after the last class, a return after three days or more without one. The class adds what only it
+     knows (r7, cl, fr). ci: the class just ended; day: today. */
+  function behavioursOf(user, ci, day) {
+    const prev = ci > 0 ? user.classes[ci - 1] : null, since = prev ? prev.date : '', out = {};
+    if (Object.values(user.ms || {}).some(m => m && m.d > since && m.d <= day) || (user.log || []).some(e => e && e.u != null && e.d > since && e.d <= day)) out.mo = {};
+    if (prev && (prev.note || prev.self)) out.tu = {};
+    if (prev && L.daysBetween(prev.date, day) >= 3) out.bk = {};
+    return out;
+  }
+  // A class's edition, read: {kind, k} or null ('pc' is a postcard, not an edition).
+  const editionOf = c => { const m = /^(r7|cl|fr|mo|tu|bk)(?::([\w.-]+))?$/.exec((c && c.ed) || ''); return m ? { kind: m[1], k: m[2] || '' } : null; };
+  // The topic whose postcards a class takes: its own; a «Lo mío» class, its interest row's (row: the learner's).
+  const cardTopic = (c, row) => { const t = L.lessonParts(c.lesson).topic; return t === 'my-interest' ? (row ? 'row:' + row.id : '') : t; };
+  /* What a new class ends with, decided once and kept on it (c.ed): an edition, its kind and, for a recall, the key of
+     the phrase ('r7:pets-1.p1'); 'pc', a postcard; or '' (nothing is kept). Editions: weeks 1 and 2, three classes in
+     four that follow a behaviour; from week 3, one in four; the week's last class gets one whenever a behaviour
+     happened and none came that week. Postcards: one in five of the other classes of a topic that has some (not Tu
+     repaso, «De vuelta» or a week's review). did: what the class saw, {r7: {k}, cl: {}, fr: {k}}; cards:
+     content/postcards.json's topics; row: the learner's interest row. */
+  function surpriseFor(user, ci, did, day, cards, row) {
+    const c = user.classes[ci];
+    if (!c || !c.lesson || ci === 0) return '';
+    const all = Object.assign({}, behavioursOf(user, ci, day), did || {}), kind = ED_ORDER.find(k => all[k]), w = L.whereOf(c.lesson);
+    if (kind) {
+      const weekHas = user.classes.some((x, i) => i !== ci && editionOf(x) && L.whereOf(x.lesson).u === w.u);
+      if (roll('ed', user, c.lesson) < ((w.u || 1) <= 2 ? 0.75 : 0.25) || (w.k === 6 && !weekHas)) return kind + (all[kind].k ? ':' + all[kind].k : '');
+    }
+    const t = cardTopic(c, row);
+    return kindOf(c.lesson) === 'class' && !L.builtOf(c.lesson) && t && cards && (cards[t] || []).length && roll('pc', user, c.lesson) < 0.2 ? 'pc' : '';
+  }
+  /* The line under a special edition: what the learner did, never a count of anything. phrase(key): the phrase's
+     English, as the page writes it; the days run from the day it was learned to the day of the class. */
+  function editionLine(user, c, phrase) {
+    const e = editionOf(c);
+    if (!e) return '';
+    const ph = e.k && user.ph && user.ph[e.k], p = e.k && phrase ? phrase(e.k) : '';
+    return ED[e.kind].line({ p, n: ph ? L.daysBetween(ph[0], c.date) : 0 });
+  }
+  // A class's postcard: {topic, card}, its topic's next card (the ones before it of that topic in turn), or null.
+  function postcardFor(user, ci, cards, row) {
+    const c = user.classes[ci], t = c && c.ed === 'pc' ? cardTopic(c, row) : '', list = t && cards && cards[t];
+    if (!list || !list.length) return null;
+    const n = user.classes.slice(0, ci).filter(x => x && x.ed === 'pc' && cardTopic(x, row) === t).length;
+    return { topic: t, card: list[n % list.length] };
   }
 
   /* ---------- What VoiceOver says ----------
@@ -177,5 +249,5 @@
     .map(e => { const k = L.LOG_KINDS.find(x => x.id === e.w); return { w: e.w, icon: k.icon, text: `${k.label.charAt(0).toLowerCase() + k.label.slice(1)} (${GOT[e.u] || GOT[1]})` }; });
 
   return { WD, MO, cap, weekday, dayMonth, longDay, shortDay, pmDay, pmYear, placeOf, kindOf, artOf, categoryOf, stampsOf, tiltOf, weekOfDay, specialsOf,
-    labelOf, pictureOf, lineOf, marksOf, TOPIC_EN, WEEK_CAN };
+    labelOf, pictureOf, lineOf, marksOf, TOPIC_EN, WEEK_CAN, ED, ED_ORDER, roll, behavioursOf, surpriseFor, editionOf, editionLine, postcardFor };
 });
