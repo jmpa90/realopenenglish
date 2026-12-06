@@ -552,13 +552,14 @@
       st.auto = st.auto === undefined ? q.en : st.auto;
       st.helpEn = ans.en;
       // The question (it says itself on arriving), then what to answer, all on the first screen; the English of the
-      // answer one tap away, said as it appears.
-      return `${head('Conversa', k, of)}<p class="lead">Te preguntan en inglés:</p>
+      // answer one tap away, said as it appears. With large text the question's blue line waits under the answer
+      // (index.html, .tmain; tester round 3, M3).
+      return `${head('Conversa', k, of)}<div class="tmain"><p class="lead tq">Te preguntan en inglés:</p>
         <div class="card phrase qcard"><div class="qrow">${App.synth || !noVoice(q.en) ? `<button class="play" data-a="play" data-t="${esc(q.en)}" data-m="both" aria-label="Escuchar la pregunta">${App.icon('volume-2')}</button>` : ''}
         <div class="grow"><div class="en">${esc(q.en)}</div><div class="say">${esc(q.say)}</div></div></div>${esLine(q.es, st)}</div>
-        <p class="lead">Respóndela con tu frase:</p><div class="cue">${esc(ans.es)}</div>
+        <p class="lead ta">Respóndela con tu frase:</p><div class="cue">${esc(ans.es)}</div>
         ${st.help ? `<div class="card phrase" id="helpEn"><div class="en">${esc(ans.en)}</div><div class="say">${esc(ans.say)}</div>${App.playBtn(ans.en, 'both')}</div>` : '<p class="center help"><button class="btn btn-ghost btn-sm" data-a="help">Ver mi frase en inglés</button></p>'}
-        ${sayArea(keywords, SAY_IT)}`;
+        ${sayArea(keywords, SAY_IT)}</div>`;
     },
     hear: () => window.YEHear.html(P.lesson.listen, P.st, { noVoice: noVoice(), canPlay: !!App.synth || !noVoice(), play: App.playBtn, next: nextBtn }),
     askBack: s => {

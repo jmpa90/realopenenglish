@@ -508,6 +508,24 @@
     .pmain > #sndAsk, .pmain > #noSound { order: 4; }
     .pmain > .fwd { order: 9; }
     #screen h1.step, #screen .lead, #screen .phrase .es { line-height: 1.3; }
+    /* «Conversa» (tester round 3, M3): the question's English beside its listen button, its Spanish, then what to
+       answer and its help; the question's blue line after them. */
+    .tmain { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .6rem; align-items: center; }
+    .tmain > .qcard, .tmain .qrow, .tmain .qrow > .grow { display: contents; }
+    .tmain > *, .tmain > .qcard > *, .tmain .qrow > .grow > * { grid-column: 1 / -1; order: 7; }
+    .tmain > .tq { order: 1; }
+    .tmain .qrow > .play { grid-column: 1; order: 2; }
+    .tmain .qrow > .grow > .en { grid-column: 2; order: 2; margin: 0; }
+    .tmain > .qcard > * { order: 3; }
+    .tmain > .ta { order: 4; }
+    .tmain > .cue { order: 5; }
+    .tmain > .help, .tmain > #helpEn { order: 6; }
+    .tmain .qrow > .grow > .say { order: 8; margin-top: .4rem; }
+    .tmain > .fwd { order: 9; }
+    #screen[data-t=talk] .tmain > .lead { margin: 0 0 .25rem; }
+    #screen[data-t=talk] .tmain > .qcard > .es { margin: .15rem 0 .35rem; }
+    #screen[data-t=talk] .tmain > .cue { padding: .15rem .5rem; }
+    #screen[data-t=talk] .tmain > .help { margin: .2rem 0; }
   }
   .stephead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: .75rem; }
   .stephead > .step { margin: 0; }

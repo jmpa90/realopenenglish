@@ -10,6 +10,36 @@ const WHATSAPP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWe
 const SE = { width: 375, height: 667 };
 const B_ABOUT = 'guerra, conspiraciones, el ruso que escribe ciencia ficción';
 
+/* Plays the class on the screen, as B would, until a step of type `t` (or the end of the class) is on the screen. */
+async function playTo(page, t) {
+  for (let guard = 0; guard < 80; guard++) {
+    await page.waitForSelector('#screen, #cdone');
+    if (!(await page.locator('#screen').count())) return null;
+    const k = await page.locator('#screen').getAttribute('data-t');
+    if (k === t) return k;
+    if (k === 'phrase' || k === 'talk') await page.locator('#said').click();
+    else if (k === 'confirm') await page.locator('#confirmYes').click();
+    else if (k === 'gender') await page.locator('[data-a=gender][data-v=he]').click();
+    else if (k === 'learnerG') await page.locator('[data-a=learnerG][data-v=he]').click();
+    else if (k === 'slot') {
+      if (await page.locator('#slotIn').count()) await page.fill('#slotIn', 'Fundación');
+      else await page.locator('#screen [data-a=slotPick]').first().click();
+      await page.locator('#next').click();
+    } else if (k === 'ex') {
+      for (let n = 0; n < 40 && !(await page.locator('#next').count()); n++) {
+        const c = page.locator('#screen .opt:not([disabled]), #screen .piece:not(.used)');
+        await c.nth(n % Math.max(1, await c.count())).click();
+      }
+      await page.locator('#next').click();
+    } else if (k === 'tip' || k === 'sound') {
+      if (await page.locator('#screen [data-a=tipPick]').count()) await page.locator('#screen [data-a=tipPick]').first().click();
+      await page.locator('#next').click();
+    } else if (k === 'ext') await page.locator('[data-a=ext][data-v="0"]').click();
+    else await page.locator('#screen .fwd .btn-primary:not([disabled])').first().click();
+    await page.waitForTimeout(100);
+  }
+  throw new Error('no step ' + t);
+}
 /* The element (the first of the selector that shows) is on the first screen: inside it, above the tab bar when the
    tabs show, above a sticky bar it is not part of, and the element a tap at its centre reaches. */
 async function onFirstScreen(page, sel, where) {
@@ -78,5 +108,12 @@ module.exports = {
     await page.locator('#screen .speeds [data-m=slow].playing').waitFor();
     await page.waitForFunction(() => window.__spoken.length >= 1);
     assert.strictEqual((await page.evaluate(() => window.__spoken))[0].split(' ').pop(), '0.7', where + ': the English, tapped, plays it slowly, as «Lento»');
+
+    // M3. «Conversa» at 200 %: the question took the screen and the answer to give was 491 px under the bar. Now the
+    // question's blue line waits under the answer, so the question, its Spanish and the answer are over «Ya la dije».
+    assert.strictEqual(await playTo(page, 'talk'), 'talk');
+    where = '«Conversa» at 200 %';
+    await clean(page, where); await targets(page, where);
+    for (const s of ['#said', '#screen .qcard .en', '#screen .qcard .es', '#screen .cue']) await onFirstScreen(page, s, where);
   }
 };
