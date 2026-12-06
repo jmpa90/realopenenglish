@@ -72,7 +72,9 @@ module.exports = {
     await page.locator('#classCard').waitFor();
     const home = async where => {
       const x = await page.evaluate(() => ({ primary: [...document.querySelectorAll('#view .btn-primary')].filter(b => b.offsetParent).map(b => b.innerText.trim()),
-        buttons: [...document.querySelectorAll('#view button, #view a')].filter(b => b.offsetParent).length, more: document.querySelector('#moreBtn').getAttribute('aria-expanded') }));
+        // (the class's title is a button too, since tester round 3, M1: it starts the same class as the main button, so it
+        // is not one more thing to choose between)
+        buttons: [...document.querySelectorAll('#view button, #view a')].filter(b => b.offsetParent && b.dataset.a !== 'titleStart').length, more: document.querySelector('#moreBtn').getAttribute('aria-expanded') }));
       assert.deepStrictEqual([x.primary.length, x.more], [1, 'false'], where + ': one primary next step, the rest closed: ' + JSON.stringify(x));
       assert.ok(x.buttons <= 4, where + ': few things to tap: ' + x.buttons);
       return x;
