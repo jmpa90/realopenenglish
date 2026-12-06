@@ -220,10 +220,12 @@ Departures in phase 4:
   nothing for opening the app (the decision is made only when a class ends); no notification mentions a surprise; no
   surprise asks for more time or money.
 - Live section 54 walks it (the week's review that brings the edition, the reveal, its chime and vibration, home and a
-  reload, the album, a postcard at the strike and on home, a «Lo mío» postcard from its category, "reduce motion",
-  375 × 667 with 200 % text); the unit tests cover the schedule's rates, the rule for the week's last class, the
-  behaviours, the kept decision and its line, the postcards' turns (a topic's own, and a category's across a generated
-  topic and an interest row) and the content file (cards for every topic and category, copy and audio rules).
+  reload, the album, a postcard at the strike and on home, "reduce motion", 375 × 667 with 200 % text), and section 56
+  the postcards of a topic with no cards of its own (a «Lo mío» row's and a generated topic's, each from its category
+  and on its own stamp, the name in type over the picture); the unit tests cover the schedule's rates, the rule for
+  the week's last class, the behaviours, the kept decision and its line, the postcards' turns (a topic's own, and a
+  category's across a generated topic and an interest row) and the content file (cards for every topic and category,
+  copy and audio rules).
 
 Departures in phase 6:
 1. The seed is the learner's name and first class, without the first class's day: the same path decides the same on
