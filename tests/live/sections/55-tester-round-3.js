@@ -165,5 +165,17 @@ module.exports = {
     for (const s of ['#gptOpen', '#tutorSolo']) await onFirstScreen(page, s, where);
     await page.locator('#tutorSolo').click();
     await page.locator('#classCard').waitFor();
+
+    // m10. «Sobre mí» was 11.8 screens for B at 150 %, «Tamaño de la letra» on the eighth. Now the text size comes first,
+    // and what is rarely changed waits closed under «Lo que sé de ti» and «Más ajustes».
+    await page.locator('#nav [data-a=tab][data-v=yo]').click();
+    await page.locator('#settings').waitFor();
+    where = '«Sobre mí» at 200 %';
+    await clean(page, where); await targets(page, where);
+    await onFirstScreen(page, '#settings [data-a=setBig][data-v="0"]', where);
+    assert.deepStrictEqual(await page.locator('#knownFacts[open], #moreSettings[open]').count(), 0, where + ': the rare things wait closed');
+    await page.locator('#moreSettings summary').click();
+    await page.locator('#moreSettings [data-a=setPace][data-v="5"]').click();
+    assert.strictEqual(await page.locator('#moreSettings[open] [data-a=setPace][data-v="5"].sel').count(), 1, where + ': «Más ajustes» stays open while a setting in it changes');
   }
 };

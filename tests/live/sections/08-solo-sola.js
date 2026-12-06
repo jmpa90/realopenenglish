@@ -17,11 +17,12 @@ module.exports = {
     assert.strictEqual((await stored(page)).set.g, 'she');
     await snap(page, 'ask-once');
     await tab(page, 'yo');
-    assert.ok(await page.locator('#settings [data-a=setG][data-v=she].sel').count(), '"Sobre mí" shows the answer');
+    assert.ok(await page.locator('#moreSettings [data-a=setG][data-v=she].sel').count(), '"Sobre mí" shows the answer (under «Más ajustes»: tester round 3, m10)');
     r = await startClass(page, 'formula1-2');
     assert.ok(!r.seen.includes('learnerG'), 'and is not asked again');
     await page.goto(BASE + '/');
     await tab(page, 'yo');
+    await page.locator('#knownFacts summary').click();   // «Lo que sé de ti» waits closed (tester round 3, m10)
     await page.locator('[data-a=factEdit][data-v=who]').click();
     has(await view(page), 'sola'); hasNot(await view(page), 'solo o sola');
   }

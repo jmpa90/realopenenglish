@@ -31,7 +31,18 @@ function knownFacts() {
 views.yo = () => {
   const s = user.set, speed = SPEEDS.findIndex(x => Math.abs(x[1] - s.slow) < 0.07);
   const rows = user.interests.map(id => C.interests.rows.find(r => r.id === id)).filter(Boolean);
+  /* In groups, for a learner who comes here for one thing (tester round 3, m10: 11.8 screens at 150 %, «Tamaño de la
+     letra» on the eighth): how the classes read and sound first, then the reminder, then what the classes know of the
+     learner; what is rarely changed waits closed, under «Lo que sé de ti» and «Más ajustes» (each stays open while the
+     learner changes something in it). */
+  const open = id => ((ui.yoOpen || {})[id] ? 'open' : '');
   return `<div class="hello"><h2 class="q">Sobre mí</h2><span class="person" aria-hidden="true"><img src="assets/people/cafe.svg" alt="" width="76" height="92"></span></div>
+      <div class="card" id="settings"><h3>Mis clases</h3>
+        <p><b>Tamaño de la letra</b></p>${pick('setBig', [[0, 'Normal'], [1, 'Grande'], [2, 'Muy grande']], s.big)}
+        <p><b>Velocidad del audio</b></p>${pick('setSpeed', SPEEDS.map((x, i) => [i, x[0]]), speed < 0 ? 0 : speed)}
+        ${sfxRow()}</div>
+      <div class="card" id="reminder"><h3>Recordatorio</h3><p class="small soft">Si quieres, dime cuándo te viene bien mañana y te lo recuerdo aquí al entrar.</p>
+        <div class="chips">${WHEN.map(w => `<button class="chip ${remindAt() === w ? 'sel' : ''}" data-a="setWhen" data-v="${w}">${w[0].toUpperCase() + w.slice(1)}</button>`).join('')}</div></div>
       <div class="card"><h3>Mi nombre</h3><input class="field" id="nameEdit" aria-label="Mi nombre" maxlength="30" value="${esc(user.name)}"><p><button class="btn btn-ghost btn-sm" data-a="nameSave">Guardar</button></p></div>
       <div class="card" id="animalMine"><h3>Mi animal</h3>${myAnimal() ? `<div class="row">${avatarPic(myAnimal().id, 'md')}<div class="grow"><b>${esc(myAnimal().name)}</b>
           <div class="small soft">Va contigo en tu bitácora.</div></div></div>
@@ -41,20 +52,15 @@ views.yo = () => {
         ${ownList()}
         ${user.about ? `<p class="small soft">Lo que me contaste: «${esc(user.about)}»</p>` : ''}
         <p><button class="btn btn-ghost btn-sm" data-a="topicsEdit">Cambiar mis temas</button></p></div>
-      <div class="card"><h3>Lo que sé de ti</h3><p class="small soft">Tus frases se arman con esto. Puedes cambiarlo cuando quieras.</p>${knownFacts() || '<p class="soft">Todavía nada. Aparece aquí cuando respondas las preguntas de tu primera clase.</p>'}</div>
-      <div class="card"><h3>Mi punto de partida</h3><p class="small soft">No es una prueba y no hay respuesta mala.</p><div class="stack">${L.DOORS.map(d => `<button class="opt ${user.door === d.id ? 'sel' : ''}" data-a="setDoor" data-v="${d.id}"><span class="e">${icon(d.icon)}</span><span>${d.label}${d.hint ? `<small>${d.hint}</small>` : ''}</span></button>`).join('')}</div></div>
-      <div class="card" id="reminder"><h3>Recordatorio</h3><p class="small soft">Si quieres, dime cuándo te viene bien mañana y te lo recuerdo aquí al entrar.</p>
-        <div class="chips">${WHEN.map(w => `<button class="chip ${remindAt() === w ? 'sel' : ''}" data-a="setWhen" data-v="${w}">${w[0].toUpperCase() + w.slice(1)}</button>`).join('')}</div></div>
-      <div class="card" id="settings"><h3>Mis clases</h3>
+      <details class="card" id="knownFacts" ${open('knownFacts')}><summary>Lo que sé de ti</summary><p class="small soft">Tus frases se arman con esto. Puedes cambiarlo cuando quieras.</p>${knownFacts() || '<p class="soft">Todavía nada. Aparece aquí cuando respondas las preguntas de tu primera clase.</p>'}</details>
+      <details class="card" id="moreSettings" ${open('moreSettings')}><summary>Más ajustes</summary>
         <p><b>Frases por clase</b></p>${pick('setPace', [[3, 'Tres (unos 6 minutos)'], [5, 'Cinco (unos 10 minutos)']], s.pace)}
-        <p><b>Velocidad del audio</b></p>${pick('setSpeed', SPEEDS.map((x, i) => [i, x[0]]), speed < 0 ? 0 : speed)}
-        <p><b>Tamaño de la letra</b></p>${pick('setBig', [[0, 'Normal'], [1, 'Grande'], [2, 'Muy grande']], s.big)}
-        ${sfxRow()}
         <p><b>Para decir las frases</b></p>${pick('setMode', (SR && !IN_APP ? [['mic', icon('mic') + 'Con micrófono']] : []).concat([['said', 'Toco «Ya la dije»']]), s.mode)}
         <p><b>Intentar cada frase antes de verla</b></p>${pick('setTry', [[1, 'Sí'], [0, 'No']], s.try ? 1 : 0)}
         ${user.cp[6] || s.es === 'tap' ? `<p><b>El español de cada frase</b></p>${pick('setEs', [['show', 'Siempre visible'], ['tap', 'Lo veo con un toque']], s.es)}` : ''}
+        <p><b>Mi punto de partida</b> <span class="small soft">(no es una prueba y no hay respuesta mala)</span></p><div class="stack">${L.DOORS.map(d => `<button class="opt ${user.door === d.id ? 'sel' : ''}" data-a="setDoor" data-v="${d.id}"><span class="e">${icon(d.icon)}</span><span>${d.label}${d.hint ? `<small>${d.hint}</small>` : ''}</span></button>`).join('')}</div>
         <p><b>Mis frases en español se escriben</b></p>${pick('setG', L.LEARNER_G, s.g)}
-        <p><b>El profesor de ChatGPT me trata de</b></p>${pick('setUsted', [[0, 'Tú'], [1, 'Usted']], s.usted === 1 || s.usted === 0 ? s.usted : '')}</div>
+        <p><b>El profesor de ChatGPT me trata de</b></p>${pick('setUsted', [[0, 'Tú'], [1, 'Usted']], s.usted === 1 || s.usted === 0 ? s.usted : '')}</details>
       ${mailCard()}
       <div class="card"><h3>Mi cuenta</h3>${GUEST ? `<p class="small soft" id="guestNote">Tu avance se guarda solo en este navegador: si borras sus datos o cambias de teléfono, se pierde.${ui.google && !NO_GOOGLE ? ' Con una cuenta, queda guardado y te sigue a cualquier teléfono o computador.' : ''}</p>
         ${ui.google && !NO_GOOGLE ? '<p><button class="btn btn-ghost full" data-a="toGoogle">Guardar mi avance con mi cuenta de Google</button></p>' : ''}
@@ -62,6 +68,7 @@ views.yo = () => {
       : `<p class="small soft">${esc((account && account.email) || '')}</p><p><button class="btn btn-ghost full" data-a="logout">Cerrar sesión</button></p>
         <p><button class="link" data-a="delAcct">Borrar mi cuenta y todos mis datos</button></p>`}</div>`;
 };
+document.addEventListener('toggle', e => { if (e.target.id === 'knownFacts' || e.target.id === 'moreSettings') (ui.yoOpen = ui.yoOpen || {})[e.target.id] = e.target.open; }, true);
 const WHEN = ['en la mañana', 'a mediodía', 'en la tarde', 'en la noche'];
 const remindAt = () => (user.when && user.when.split('|')[0] >= today() ? user.when.split('|')[1] : '');
 A.setWhen = el => { user.when = L.addDays(today(), 1) + '|' + el.dataset.v; save(); render(true); };

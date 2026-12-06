@@ -18,8 +18,10 @@ module.exports = {
       if (g !== 'Prefiero no decir') continue;
       // "Sobre mí": the phrases already learned are rewritten at once, each way
       const mine = async () => { await tab(page, 'frases'); return clean(page, 'Mis frases'); };
-      const sw = async v => { await tab(page, 'yo'); await page.locator(`#settings [data-a=setG][data-v="${v}"]`).click();
-        assert.ok(await page.locator(`#settings [data-a=setG][data-v="${v}"].sel`).count(), 'the choice is marked'); };
+      // (it is under «Más ajustes», closed until opened: tester round 3, m10; it stays open while it is changed)
+      const sw = async v => { await tab(page, 'yo'); if (!(await page.locator('#moreSettings[open]').count())) await page.locator('#moreSettings summary').click();
+        await page.locator(`#moreSettings [data-a=setG][data-v="${v}"]`).click();
+        assert.ok(await page.locator(`#moreSettings[open] [data-a=setG][data-v="${v}"].sel`).count(), 'the choice is marked'); };
       has(await mine(), 'Soy científico o científica de datos.');
       await sw('she'); has(await mine(), 'Soy científica de datos.'); assert.strictEqual((await stored(page)).set.g, 'she');
       await sw('he'); has(await mine(), 'Soy científico de datos.');
