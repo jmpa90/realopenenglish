@@ -126,9 +126,19 @@ test('where each request goes: never /api or /auth, never another site, never an
   assert.strictEqual(r('/audio/k1/manifest.json'), 'content');
   assert.strictEqual(r('/js/app/home.js'), 'shell');
   assert.strictEqual(r('/assets/avatars/bases/fox.svg'), 'assets');
+  assert.strictEqual(r('/img/stamps/pets.svg'), 'assets', 'the stamps of «Mi bitácora», kept like the other pictures');
   assert.strictEqual(r('/preview/design/index.html'), 'skip');
 });
 
+test('the stamps of «Mi bitácora» kept at install: every file content/stamps.json lists, and nothing outside img/stamps/', () => {
+  const list = require('../content/stamps.json'), files = SW.stampFilesOf(list);
+  assert.ok(SW.CONTENT_FIXED.includes('/content/stamps.json'));
+  assert.ok(files.includes('/img/stamps/pets.svg') && files.includes('/img/stamps/edition.svg') && files.includes('/img/stamps/edition-wide.svg'), files.join(' '));
+  for (const f of files) assert.ok(fs.existsSync(path.join(root, f)), 'the list names a file that does not exist: ' + f);
+  assert.strictEqual(files.length, fs.readdirSync(path.join(root, 'img/stamps')).filter(f => f.endsWith('.svg')).length, 'every stamp, once');
+  assert.deepStrictEqual(SW.stampFilesOf({ topics: { a: { file: '../sw.js' }, b: { file: 'https://x.test/a.svg' }, c: { file: 'img/stamps/a b.svg' } } }), []);
+  assert.deepStrictEqual(SW.stampFilesOf(null), []);
+});
 test('the audio of a lesson: both speeds in the format this browser plays, capped', () => {
   const idx = { abc: [[1], [2]], 'd_e-f': [0, 0], 'bad/key': [0, 0] };
   assert.deepStrictEqual(SW.audioFilesOf(idx, '/audio/k1/', 'webm', 100),

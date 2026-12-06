@@ -36,7 +36,7 @@ use any); `boot.js` is last and publishes `window.YEApp` for `js/player.js`.
 | `notice.js` | "Fíjate": a tip and a sound shown in the learner's phrase (plain data and markup; `tests/notice.test.js`) | `audio.js` | the lesson audio as files (Kokoro, `tools/audio/README.md`), fetched ahead; the words that light up while a phrase plays |
 | `hear.js` | "Escucha a alguien": two voices, then one tap (`window.YEHear`, shown by the player) | `mail.js` | "Correos" in «Sobre mí» and the weekly email's phrases (`docs/email.md`; shown only while email is on) |
 | `pwa.js` | the installable app: service worker, install card, daily reminder, offline (`docs/pwa.md`) | `sounds.js` | the sound effects and haptics, never over the voice (`tools/sounds/README.md`; `tests/sounds.test.js`) |
-| `stamps.js` | the stamps' art: postage stamps, the postmark (`docs/ux-bitacora.md`) | `bitacora.js` | today's page (home's top) and the stamp ritual at the end of a class |
+| `stamps.js` | a stamp from its file in `img/stamps/` (`content/stamps.json`), the name in type over a category's, the postmark (`docs/ux-bitacora.md`) | `bitacora.js` | today's page (home's top) and the stamp ritual at the end of a class |
 | `album.js` | «Mi bitácora», the tab that was «Mi avance»: the week, the album, a day's page | | |
 
 A new screen is a new file of `js/app/` plus one `<script>` line in `index.html` before `boot.js` (and its name in

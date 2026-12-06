@@ -12,10 +12,13 @@ async function getJSON(path) {
 // without it the page is the same as before.
 const genCatalogue = () => fetch('content/generated/catalogue.json', { credentials: 'omit', cache: 'no-cache' })
   .then(r => (r.ok ? r.json() : null)).catch(() => null);
+// content/stamps.json: the pictures of «Mi bitácora» (docs/ux-bitacora.md, «Las estampillas»). Optional: without it a
+// stamp is its name in type.
+const stampList = () => fetch('content/stamps.json', { credentials: 'omit' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 async function loadContent() {
   let gen;
-  [C.cat, C.interests, C.handoff, C.index, gen] = await Promise.all(
-    ['catalogue', 'interests', 'handoff', 'index'].map(f => getJSON('content/' + f + '.json')).concat(genCatalogue()));
+  [C.cat, C.interests, C.handoff, C.index, gen, C.stamps] = await Promise.all(
+    ['catalogue', 'interests', 'handoff', 'index'].map(f => getJSON('content/' + f + '.json')).concat(genCatalogue(), stampList()));
   try { L.mergeGenerated(C.cat, C.index, gen); } catch (e) {}
 }
 // A lesson, or null when it is not written yet or cannot be read. The page never fails on a missing lesson.

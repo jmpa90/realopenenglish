@@ -134,6 +134,33 @@ Departures in phase 3:
 1. The postcard keeps the card's own sentences («Guardé el resumen de tu profe.», «Estas ya te salen: …») rather than
    the prototype's shorter «Te salieron: …», so what the page said about the talk does not change.
 
+**Phase 5's pictures in the page (live with phase 3).**
+- Every stamp on the page is now phase 5's file (`img/stamps/`, listed in `content/stamps.json`, which the page loads
+  with the other content and which is optional): `artOf` in `js/bitacora.js` picks the file, `ST.art` in
+  `js/app/stamps.js` lays it out as an `<img>` sized by its box (212 × 252, or 252 × 212 for a special one), the
+  topic's name in type over a category's stamp (`typeLines`/`typeLayer`, the sheet's code, in the page's own Bricolage
+  Grotesque), and the edition's file over it all. The postmark is still drawn by the page, over the file.
+- Which picture: a catalogue topic's own; a «Lo mío» class with an interest row, its row's category with the learner's
+  words for it (when they fit, 24 letters at most; else the row's name) and the row's English; a topic written for the
+  learner, its category by the sheet's rule with its Spanish name and its English from its id; Tu repaso, «De vuelta»,
+  the week's review, the first talk with the tutor and each moment, their own. VoiceOver's label takes the picture's
+  words from the list («…, con un reloj de arena y las palabras «Historia de la guerra».»).
+- The service worker keeps every stamp at install (67 files, about 69 kB gzipped; `stampFilesOf` in `sw.js`) with the
+  assets, so a class ended offline still gets its picture; `tests/local_server.py` serves `img/`.
+- The motifs the page drew until phase 5 are gone from `js/app/stamps.js`. Without the list (it did not load), a stamp
+  is its name in type with a small icon, as a topic without a picture was before.
+
+Departures with phase 5's pictures:
+1. A pet that is not a cat (her words or the class's answers name a dog, a fish, a bird…) takes the animals' stamp
+   with her words in type instead of the cat: a dog is never drawn as a cat. A cat and a dog: the cat's stamp.
+2. A catalogue topic keeps its own picture whatever the learner's words (her «ciencia ficción» under books is the book):
+   the prototype let the words choose among a few drawn motifs, and phase 5 has one picture a topic. A topic's second
+   class has the same picture as its first (phase 5 left the second pictures for later).
+3. «Tu minuto» and the checkpoints take the week's stamp everywhere, also on a day's page; `built.minuto` is not used.
+4. On a stamp with a name in type, the postmark is struck higher and a little smaller, off the words, so they stay readable.
+5. A later talk's postcard carries the tutor's stamp, undated and hidden from screen readers, where it had a drawn
+   «POSTAL»; the special stamp «MI PROFE» stays the first talk's.
+
 ## Why a notebook fits these two learners
 
 - **B.** Stamp albums and postmarks belong to his generation. A postmark marks a day without making a game of it. Each
@@ -347,7 +374,6 @@ copy, and it also serves the share canvas.
 
 **Not done:**
 - a second picture for a topic's second class (the plan's «one or two»), about 30 kB more;
-- `tests/local_server.py` does not serve `img/` yet; the deploy job uploads it.
 
 ## What it replaces or merges (one keepsake system, not two)
 
