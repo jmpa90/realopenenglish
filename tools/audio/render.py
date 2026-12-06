@@ -389,12 +389,13 @@ def main():
                         encode(ffmpeg, pcm, p, codec)
                         tps.append(loudness(ffmpeg, p))
                     over = max(tp for _, tp in tps) - L['ceiling']
-                    off = [li for li, _ in tps if not L['range'][0] <= li <= L['range'][1]]
+                    lo_ok, hi_ok = L['range'][0] + L['guard'], L['range'][1] - L['guard']   # measure.py reads with ebur128
+                    off = [li for li, _ in tps if not lo_ok <= li <= hi_ok]
                     if over <= 0 and not off:
                         break
                     extra += max(over, 0) + 0.3 if over > 0 else 0   # the encoder pushed a peak over: hold the peaks lower
-                    hi = max(li for li, _ in tps) - L['range'][1]
-                    lo = L['range'][0] - min(li for li, _ in tps)
+                    hi = max(li for li, _ in tps) - hi_ok
+                    lo = lo_ok - min(li for li, _ in tps)
                     shift += -(hi + 0.2) if hi > 0 else (lo + 0.2) if lo > 0 else 0
                 else:
                     raise RuntimeError(f'loudness {[round(li, 2) for li, _ in tps]} LUFS, true peak {max(tp for _, tp in tps):.2f} dBTP after five tries')

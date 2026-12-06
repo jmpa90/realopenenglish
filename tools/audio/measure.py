@@ -62,7 +62,7 @@ def main():
             outside.append({'file': p.name, 'lufs': i, 'tp': tp})
     report = {'version': PINS['version'], 'limits': {'lufs': [lo, hi], 'true_peak_max': ceiling},
               'groups': {k: {'lufs': summary(v['lufs']), 'tp': summary(v['tp'])} for k, v in sorted(groups.items())},
-              'outside': outside}
+              'outside': outside, 'files': [p.name for p, _ in got], 'readings': {p.name: [i, tp] for p, (i, tp) in got}}
     Path(a.out).write_text(json.dumps(report, separators=(',', ':')))
     al = report['groups'].get('all', {'lufs': {'count': 0}, 'tp': {'count': 0}})
     if al['lufs']['count']:
