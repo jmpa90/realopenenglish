@@ -12,14 +12,23 @@ const motionOff = () => { try { return matchMedia('(prefers-reduced-motion: redu
 /* A stamp on the page: the picture and, once it has its date, the postmark over it (compact on a small stamp). One
    labelled picture (role img): its caption and postmark are inside it, so nothing is read twice. The picture is
    phase 5's file (stamps.js, art); a small stamp waits until it is near the screen.
-   o: {undated, small, cls, strike: the postmark strikes now, hidden: inside a control that has its own name} */
+   o: {undated, small, cls, strike: the postmark strikes now, hidden: inside a control that has its own name, say: a tap
+   says its English caption (tester round 3, p10)} */
 function stampEl(s, o) {
   o = o || {};
+  const say = o.say && s.word ? ` data-a="play" data-t="${esc(s.word.en)}" data-m="normal"` : '';
   const tilt = B.tiltOf(s), svg = s.file ? ST.art(s, C.stamps, { lazy: o.small }) : ST.stamp(s);
   const pm = o.undated ? '' : `<span class="pm${o.small ? ' compact' : ''}${o.strike ? ' strike' : ''}">${ST.postmark({ day: B.pmDay(s.d), year: B.pmYear(s.d), bottom: 'SEMANA ' + s.u, seed: s.seed, waves: !o.small })}</span>`;
   const label = o.hidden ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(B.labelOf(s, { undated: o.undated }))}"`;
-  return `<span class="st ${s.kind}${s.type ? ' typed' : ''}${o.small ? ' sm' : ''}${o.cls ? ' ' + o.cls : ''}" style="--tilt:${(tilt * 0.35).toFixed(2)}deg"${label}>${svg}${pm}</span>`;
+  return `<span class="st ${s.kind}${s.type ? ' typed' : ''}${o.small ? ' sm' : ''}${o.cls ? ' ' + o.cls : ''}" style="--tilt:${(tilt * 0.35).toFixed(2)}deg"${label}${say}>${svg}${pm}</span>`;
 }
+/* A stamp's English caption with its Spanish, under the stamp where it has room (today's page, the ritual, a day's page,
+   «Mi semana»): «BOOKS · libros». It and the stamp say the English, from its recording when there is one, else with
+   the phone's voice (tester round 3, p10: the owner kept the captions in English, a word to learn, and B, with no
+   English, could not read his stamp's only word). The stamp keeps its own label for VoiceOver; the album's small
+   stamps and the shared picture stay as they were. */
+const wordBtn = s => (s.word ? `<button class="st-word" data-a="play" data-t="${esc(s.word.en)}" data-m="normal"><span class="vh">Escuchar: </span>${icon('volume-2')}<span class="st-en" lang="en">${esc(s.word.en)}</span><span class="st-sep" aria-hidden="true"> · </span><span class="st-es">${esc(s.word.es)}</span></button>` : '');
+const wordEl = s => (s.word ? `<p class="st-cap">${wordBtn(s)}</p>` : '');
 // The place of a stamp on a page: a frame drawn in dots until the stamp is in it.
 const frameEl = (inner, id) => `<div class="framewrap"${id ? ` id="${id}"` : ''}><div class="frame${inner ? ' full' : ''}">${inner || '<span class="frame-txt">Aquí va la estampilla de tu clase de hoy</span>'}</div></div>`;
 // A page's header: the day, and where the class of that day sits. The heading is the screen's h1, or an h2 when
@@ -103,7 +112,7 @@ function todayPage(o) {
   const day = today(), mine = bitaStamps().filter(s => s.d === day);
   const place = mine.length ? B.placeOf(mine[mine.length - 1].lesson) : '';
   const when = user.when && user.when.split('|')[0] >= day ? user.when.split('|') : null;
-  const stamps = mine.map((s, i) => `${i ? '<hr class="cut">' : ''}${frameEl(stampEl(s))}<div class="entry">${sayLine(s.ci)}${edNote(user.classes[s.ci], 'sm')}</div>${surpriseEl(s.ci)}`).join('');
+  const stamps = mine.map((s, i) => `${i ? '<hr class="cut">' : ''}${frameEl(stampEl(s, { say: true }))}${wordEl(s)}<div class="entry">${sayLine(s.ci)}${edNote(user.classes[s.ci], 'sm')}</div>${surpriseEl(s.ci)}`).join('');
   const card = o.card ? `<div class="${mine.length ? 'later' : 'next'}">${o.card}</div>` : '';
   const notes = `${when ? `<p class="small soft" id="whenLine">Quedamos ${when[0] === day ? 'hoy' : 'mañana'} ${esc(when[1])}</p>` : ''}${moved}`;
   return `<section class="page today" id="todayPage" aria-labelledby="pageH"><span class="ribbon" aria-hidden="true"></span>${pageHead(day, place, o.first ? 'h2' : 'h1')}
@@ -124,12 +133,12 @@ function ritual(ci, o) {
   const fresh = ui.ritual === 'new', struck = !fresh, now = struck && ui.struckAt && Date.now() - ui.struckAt < 1500;
   const old = c.date !== today() ? `<p class="small soft" id="hadStamp">Esta clase ya tiene su estampilla, del ${esc(B.longDay(c.date))}.</p>` : '';
   // The edition is a surprise: it shows only once the postmark is struck, and comes in a moment after it.
-  const art = fresh ? stampEl(Object.assign({}, s, { ed: '' }), { undated: true, cls: 'land' }) : stampEl(s, { strike: now, cls: now && s.ed ? 'reveal' : '' });
+  const art = fresh ? stampEl(Object.assign({}, s, { ed: '' }), { undated: true, cls: 'land', say: true }) : stampEl(s, { strike: now, cls: now && s.ed ? 'reveal' : '', say: true });
   // Its cue once struck (sounds.js): an edition's own chime; a review with its result (Tu repaso, a week's); a special
   // stamp; a class.
   const cue = s.ed ? 'ready' : s.kind === 'special' ? 'keepsake' : L.builtOf(c.lesson) || (C.lessons[c.lesson] || {}).kind === 'checkpoint' ? 'week' : 'done';
   return `<div id="cdone" class="ritual" data-cue="${cue}"${s.ed ? ' data-buzz="edition"' : ''}><section class="page today" aria-labelledby="pageH"><span class="ribbon" aria-hidden="true"></span>
-      ${pageHead(c.date, B.placeOf(c.lesson))}${frameEl(art, 'framewrap')}
+      ${pageHead(c.date, B.placeOf(c.lesson))}${frameEl(art, 'framewrap')}${wordEl(s)}
       ${struck ? `${old}<div class="entry${now ? ' rise' : ''}" id="sayLine">${sayLine(ci)}${edNote(c, now ? 'rise' : '')}</div>${surpriseEl(ci, now)}${o.after || ''}` : ''}</section>
     <div class="fwd">${fresh ? `<p class="lead">${s.kind === 'week' ? `La estampilla de tu semana ${s.u}` : s.kind === 'special' ? 'Tu estampilla de hoy: de vuelta' : 'Tu estampilla de hoy'}</p>
       <button class="btn btn-primary full" id="strike" data-a="strike">Timbrar con la fecha de hoy</button>`

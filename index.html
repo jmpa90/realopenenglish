@@ -269,6 +269,8 @@
     /* the end of a class: the day, what the stamp is, the stamp and «Timbrar» on one screen (tester round 3, m1) */
     #cdone .frame, #cdone .st { --stw: min(10.5rem, 34vw, 24svh); }
     #cdone .st.special { --stw: min(12.6rem, 41vw, 29svh); }
+    .st-word .st-sep { display: none; }   /* a stamp's word with its Spanish under it rather than a dot at a line's end (p10) */
+    .st-word .st-es { flex-basis: 100%; }
   }
   .date .dm { font-family: var(--font-ui); font-weight: 500; font-size: var(--t-lead); letter-spacing: 0; color: var(--ink-2); margin-top: .15rem; }
   .pill { display: inline-block; margin: 0; padding: .2rem .75rem; border-radius: .8rem; background: var(--sun); color: var(--ink); font-weight: 600; font-size: var(--t-min); }
@@ -291,6 +293,19 @@
   .st.special .pm.compact { left: 62%; top: -6%; width: 44%; }
   .st.sm { --stw: 5.4rem; }
   .st.sm.special { --stw: 6.4rem; }
+  /* A stamp's English caption with its Spanish, under the stamp; it and the stamp say the English (tester round 3, p10,
+     js/app/bitacora.js wordBtn). In «Mi semana» it sits under the small stamp, the Spanish under the English. */
+  .st[data-a] { cursor: pointer; }
+  .st-cap { margin: 0 0 .1rem .5rem; }
+  .st-word { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: .35rem; min-height: var(--tap); padding: .15rem .4rem;
+    border: 0; border-radius: .6rem; background: none; color: var(--ink-2); font: inherit; font-size: var(--t-min); line-height: 1.25; text-align: center; cursor: pointer; }
+  .st-word .ic { width: 1.15em; height: 1.15em; flex: none; color: var(--primary); }
+  .st-word .st-en { color: var(--ink); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .st-word.playing { outline: 3px solid var(--primary); outline-offset: 2px; }
+  .wrow .stb { display: flex; flex-direction: column; align-items: center; gap: .15rem; }
+  .wrow .st-word { width: 5.9rem; padding: .1rem 0; font-size: .875rem; }
+  .wrow .st-word .st-sep { display: none; }
+  .wrow .st-word .st-es { flex-basis: 100%; }
   @keyframes land { from { opacity: 0; transform: translateY(-2.6rem) rotate(-9deg) scale(1.05); } 70% { opacity: 1; transform: translateY(.2rem) rotate(var(--tilt, 0deg)); } to { opacity: 1; transform: rotate(var(--tilt, 0deg)); } }
   @keyframes strike { from { opacity: 0; transform: scale(1.3); } 55% { opacity: 1; } to { opacity: 1; transform: scale(1); } }
   @keyframes thud { 0% { transform: none; } 30% { transform: translateY(3px) scale(.995); } 100% { transform: none; } }
@@ -800,6 +815,7 @@
     .btn { min-height: min(3.25rem, 52px); padding-top: min(.6rem, 9.6px); padding-bottom: min(.6rem, 9.6px); }
     .btn-primary.full, .btn-dark.full { min-height: min(3.75rem, 60px); }
     .btn-sm { min-height: min(var(--tap), 48px); padding-top: min(.4rem, 6.4px); padding-bottom: min(.4rem, 6.4px); }
+    .st-word { min-height: min(var(--tap), 48px); }
     .top { min-height: min(4rem, 64px); padding: min(.5rem, 8px) 0; }
     .flow .top { min-height: min(3.25rem, 52px); padding: min(.25rem, 4px) 0; }
     .logo { font-size: min(1.6rem, max(25.6px, 1.125rem)); min-height: min(var(--tap), 48px); }

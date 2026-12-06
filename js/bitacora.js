@@ -49,8 +49,24 @@
   const short = s => (s && String(s).trim().length <= 24 ? cap(String(s).trim()) : '');
   // What a picture shows, after «Estampilla: », with a topic's name where it goes («un reloj de arena y las palabras «Historia»»).
   const altOf = (x, name) => String(x.alt_es || '').replace(/^Estampilla: /, '').replace('{name}', name || '');
-  const fileOf = (x, type) => ({ file: x.file, shape: x.shape, alt: altOf(x, type && type.name), type: type || null });
-  const typed = (text, icon, caption) => ({ motif: 'type', text: cap(text), icon, caption: String(caption || 'ENGLISH').toUpperCase() });
+  /* A stamp's English caption in Spanish, shown under the stamp where it has room, and the word to say when the stamp
+     is tapped (tester round 3, p10). The owner kept the captions in English, the word being part of what is learnt
+     (decision 6); B, with no English, could not read his stamp's only word. A caption already in Spanish (SEMANA 1,
+     MI PROFE, ME PASÓ, DE VUELTA, TU MINUTO) has none. An interest row and a topic written for the learner bring
+     their own Spanish. */
+  const GLOSS = { SOCCER: 'fútbol', RACES: 'carreras', EXERCISE: 'ejercicio', COOKING: 'cocina', MUSIC: 'música', MOVIES: 'películas',
+    'VIDEO GAMES': 'videojuegos', TRAVEL: 'viajes', BOOKS: 'libros', PETS: 'mascotas', PLANTS: 'plantas', CARS: 'autos', CRAFTS: 'manualidades',
+    FAMILY: 'familia', 'MY DAY': 'mi día', DATA: 'datos', TECH: 'tecnología', WORK: 'trabajo', SALES: 'ventas', HEALTH: 'salud',
+    TEACHING: 'enseñanza', 'MY TRADE': 'mi oficio', DRIVING: 'manejo', TOURISM: 'turismo', BUSINESS: 'negocios', 'I LOVE IT': 'me encanta',
+    HISTORY: 'historia', SCIENCE: 'ciencia', ARTS: 'artes', ANIMALS: 'animales', FOOD: 'comida', SPORT: 'deporte', NATURE: 'naturaleza',
+    HOME: 'hogar', REVIEW: 'repaso' };
+  // {en: 'Books' (as it is said), cap: 'BOOKS' (as the stamp says it), es: 'libros'}, or null.
+  function wordOf(caption, es) {
+    const c = String(caption || '').trim().toUpperCase(), sp = es ? String(es).trim().replace(/^(el|la|los|las) /i, '') : GLOSS[c];
+    return c && sp ? { en: cap(c.toLowerCase()), cap: c, es: sp } : null;
+  }
+  const fileOf = (x, type, es) => ({ file: x.file, shape: x.shape, alt: altOf(x, type && type.name), type: type || null, word: wordOf(type ? type.label : x.label_en, es) });
+  const typed = (text, icon, caption, es) => ({ motif: 'type', text: cap(text), icon, caption: String(caption || 'ENGLISH').toUpperCase(), word: caption ? wordOf(caption, es) : null });
   const enOfId = id => String(id).replace(/^gen-/, '').replace(/-/g, ' ').toUpperCase();   // gen-war-history: WAR HISTORY
   function keywordHits(t, kws) {   // as js/logic.js
     let hits = 0, first = t.length;
@@ -85,17 +101,19 @@
     const row = topic === 'my-interest' ? ctx.row : null, rowName = row ? cap(row.name_es.replace(/^(el|la|los|las) /, '')) : '';
     if (!S) {
       const text = (own && own.w) || (t && t.generated ? t.name_es : row ? rowName : t ? t.name_es : topic);
-      return typed(text, ICON_OF[(t && t.kind) || 'hobby'] || 'star', t && t.generated ? t.name_en || enOfId(topic) : row ? row.thing.en : TOPIC_EN[topic]);
+      return typed(text, ICON_OF[(t && t.kind) || 'hobby'] || 'star', t && t.generated ? t.name_en || enOfId(topic) : row ? row.thing.en : TOPIC_EN[topic],
+        t && t.generated ? t.name_es : row ? row.thing.es : '');
     }
     // A pet that is not a cat (her words, the class's answers): the animals' stamp with her words for it.
     const pet = topic === 'pets' ? norm(`${own ? own.w : ''} ${JSON.stringify(c.values || {})}`) : '';
     if (pet && /\b(perr|dog|pez|peces|fish|tortug|turtle|conej|rabbit|hamster|pajar|bird|loro|parrot|caball|horse)/.test(pet) && !/\b(gat|cat|michi)/.test(pet))
       return fileOf(S.categories.animals, { name: short(own && own.w) || (t ? t.name_es : 'Mascotas'), label: TOPIC_EN.pets });
-    if (row) return fileOf(S.categories[S.rows[row.id] || 'general'], { name: short(own && own.w) || rowName, label: row.thing.en.toUpperCase() });
+    if (row) return fileOf(S.categories[S.rows[row.id] || 'general'], { name: short(own && own.w) || rowName, label: row.thing.en.toUpperCase() }, row.thing.es);
     if (S.topics[topic]) return fileOf(S.topics[topic]);
     // A topic written for the learner, or one the list does not know: its category's stamp with its name.
     const k = t ? categoryOf(S, t) : 'general';
-    return fileOf(S.categories[k], { name: t ? t.name_es : cap(topic.replace(/^gen-/, '').replace(/-/g, ' ')), label: t && t.generated ? t.name_en || enOfId(topic) : S.categories[k].label_en });
+    return fileOf(S.categories[k], { name: t ? t.name_es : cap(topic.replace(/^gen-/, '').replace(/-/g, ' ')), label: t && t.generated ? t.name_en || enOfId(topic) : S.categories[k].label_en },
+      t && t.generated ? t.name_es : '');
   }
 
   /* ---------- The stamps of a profile ----------
@@ -271,5 +289,5 @@
     .map(e => { const k = L.LOG_KINDS.find(x => x.id === e.w); return { w: e.w, icon: k.icon, text: `${k.label.charAt(0).toLowerCase() + k.label.slice(1)} (${GOT[e.u] || GOT[1]})` }; });
 
   return { WD, MO, cap, weekday, dayMonth, longDay, shortDay, pmDay, pmYear, placeOf, kindOf, artOf, categoryOf, stampsOf, tiltOf, weekOfDay, specialsOf,
-    labelOf, pictureOf, lineOf, marksOf, TOPIC_EN, WEEK_CAN, ED, ED_ORDER, roll, behavioursOf, surpriseFor, editionOf, editionLine, cardsOf, postcardFor };
+    labelOf, pictureOf, lineOf, marksOf, TOPIC_EN, GLOSS, wordOf, WEEK_CAN, ED, ED_ORDER, roll, behavioursOf, surpriseFor, editionOf, editionLine, cardsOf, postcardFor };
 });

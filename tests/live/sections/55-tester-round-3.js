@@ -72,7 +72,7 @@ const afterClass1 = day => ({ v: 2, name: 'Raúl', door: '', about: 'guerra, con
 
 module.exports = {
   k: 55,
-  title: 'tester round 3: with large text the way on of every key screen is on the first screen of the smallest iPhone; headings go down one level at a time',
+  title: 'tester round 3: with large text the way on of every key screen is on the first screen of the smallest iPhone; a stamp\'s English has its Spanish and its sound; headings go down one level at a time',
   async run(T) {
     let page = T.page;
     // M1. Every morning home's way into the class was under the tabs, at any text size: now the class comes before the
@@ -101,6 +101,7 @@ module.exports = {
     // the question, and «Atrás» keeps its whole word.
     await page.context().close(); page = T.page = await open(T.browser, Object.assign({ userAgent: WHATSAPP, font: 200 }, SE));
     await page.context().addInitScript(fakeSynth, 'long');
+    await page.context().addInitScript(() => { const s = window.speechSynthesis, sp = s.speak.bind(s); window.__said = []; s.speak = u => { window.__said.push(u.text); return sp(u); }; });   // what is said
     await page.goto(BASE + '/');
     await page.locator('#view .hero [data-a=guest]').waitFor();
     let where = 'the landing at 200 %';
@@ -162,6 +163,14 @@ module.exports = {
     await page.waitForTimeout(900);   // the line rises and the page has scrolled
     for (const s of ['#cnext', '#cdone .frame .st']) await onFirstScreen(page, s, where + ', struck');
 
+    // p10. His stamp's only word was BOOKS, which B cannot read. Its Spanish is now under the stamp, and a tap on the
+    // stamp says the English (the phone's voice here: the walk has no recordings). VoiceOver still hears the picture.
+    assert.match(await page.locator('#cdone .st-cap .st-word').textContent(), /Books · libros/, where + ': the stamp\'s English with its Spanish');
+    assert.match(await page.locator('#cdone .frame .st').getAttribute('aria-label'), /^Estampilla de la semana 1, clase 1, .* con un libro abierto\.$/, where + ': the stamp keeps its label');
+    await page.evaluate(() => { window.__said.length = 0; });
+    await page.locator('#cdone .frame .st').click();
+    await page.waitForFunction(() => window.__said.includes('Books'), null, { timeout: 5000 });
+
     // m9. After a first talk with the tutor, every class ended on the talk's steps with both ways on three screens down.
     // Now they wait in the page's bar. (B has talked once, as A had.)
     await page.evaluate(() => { YEApp.user.set.gpt = 1; });
@@ -172,8 +181,9 @@ module.exports = {
     for (const s of ['#gptOpen', '#tutorSolo']) await onFirstScreen(page, s, where);
     await page.locator('#tutorSolo').click();
     await page.locator('#classCard').waitFor();
-    // p4 on home after the class: the day's h1, then the cards' h2.
+    // p4 and p10 on home after the class: the day's h1, then the cards' h2; the stamp's Spanish under it.
     await headingOrder(page, 'home after class 1 at 200 %');
+    assert.match(await page.locator('#todayPage .st-cap .st-word').textContent(), /Books · libros/, 'home after class 1: the stamp\'s English with its Spanish');
 
     // m10. «Sobre mí» was 11.8 screens for B at 150 %, «Tamaño de la letra» on the eighth. Now the text size comes first,
     // and what is rarely changed waits closed under «Lo que sé de ti» and «Más ajustes».
@@ -187,5 +197,22 @@ module.exports = {
     await page.locator('#moreSettings [data-a=setPace][data-v="5"]').click();
     assert.strictEqual(await page.locator('#moreSettings[open] [data-a=setPace][data-v="5"].sel').count(), 1, where + ': «Más ajustes» stays open while a setting in it changes');
     await headingOrder(page, where);
+
+    // p10 in «Mi semana» and on the day's page: the Spanish under the stamp; the small stamp says its word (its title
+    // opens the day).
+    await page.locator('#nav [data-a=tab][data-v=avance]').click();
+    await page.locator('.page.week .wrow .st-word').first().waitFor();
+    where = '«Mi semana» at 200 %';
+    await clean(page, where); await targets(page, where);
+    assert.match(await page.locator('.wrow .st-word').first().textContent(), /Books · libros/, where + ': the stamp\'s English with its Spanish');
+    await page.evaluate(() => { window.__said.length = 0; });
+    await page.locator('.wrow .stb .st').first().click();
+    await page.waitForFunction(() => window.__said.includes('Books'), null, { timeout: 5000 });
+    assert.strictEqual(await page.locator('.page.week').count(), 1, where + ': a tap on the stamp says its word and stays on the week');
+    await page.locator('.wrow h3 [data-a=bday]').first().click();
+    await page.locator('#pageH').waitFor();
+    where = 'the day\'s page at 200 %';
+    await clean(page, where); await targets(page, where);
+    assert.match(await page.locator('#view .st-cap .st-word').first().textContent(), /Books · libros/, where + ': the stamp\'s English with its Spanish');
   }
 };

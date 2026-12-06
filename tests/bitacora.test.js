@@ -74,6 +74,26 @@ test('every catalogue topic has its own picture; an interest row and a topic wri
   for (const t of cat.topics) assert.ok(art.topics[t.id], 'a picture for ' + t.id);
   for (const t of cat.topics) if (t.id !== 'my-interest') assert.ok(B.TOPIC_EN[t.id], 'English caption for ' + t.id);
 });
+/* Tester round 3, p10: the captions stay in English (the owner's decision 6, a word to learn), and the page shows the
+   word's Spanish under the stamp and says the English when it is tapped: B, with no English, could not read his
+   stamp's only word. A caption already in Spanish has none. */
+test('a stamp\'s English caption has its Spanish and the word to say; a caption in Spanish has none', () => {
+  const b = B.stampsOf(Object.assign(Bee(), { classes: Bee().classes.concat({ lesson: 'repaso-u3', date: D }, { lesson: 'minuto-u3', date: D }, { lesson: 'vuelta-u2', date: D }) }), ctxB);
+  assert.deepStrictEqual(b.map(s => s.word), [{ en: 'Books', cap: 'BOOKS', es: 'libros' }, { en: 'History', cap: 'HISTORY', es: 'historia' },
+    { en: 'Review', cap: 'REVIEW', es: 'repaso' }, null, null], 'his books, his history, Tu repaso; Tu minuto and «De vuelta» say theirs in Spanish');
+  const row = B.stampsOf({ own: [], interests: ['fishing'], classes: [{ lesson: 'my-interest-1', date: D }] }, { cat, art, row: interests.rows.find(r => r.id === 'fishing') })[0];
+  assert.deepStrictEqual(row.word, { en: 'Fishing', cap: 'FISHING', es: 'pesca' }, 'an interest row: its own Spanish, without the article');
+  const gcat = { topics: cat.topics.concat({ id: 'gen-digital-marketing', kind: 'job', name_es: 'Marketing digital', generated: true }) };
+  assert.deepStrictEqual(B.stampsOf({ own: [], classes: [{ lesson: 'gen-digital-marketing-2', date: D }] }, { cat: gcat, art })[0].word,
+    { en: 'Digital marketing', cap: 'DIGITAL MARKETING', es: 'Marketing digital' }, 'a topic written for the learner: its name');
+  const dog = B.stampsOf({ own: [{ t: 'pets', w: 'mi perro' }], classes: [{ lesson: 'pets-1', date: D, values: { pet: 'a dog' } }] }, { cat, art })[0];
+  assert.deepStrictEqual(dog.word, { en: 'Pets', cap: 'PETS', es: 'mascotas' });
+  assert.strictEqual(B.specialsOf(A(), { cat, art })[0].word, null, 'ME PASÓ');
+  assert.deepStrictEqual(B.stampsOf({ own: [], classes: [{ lesson: 'formula1-1', date: D }] }, { cat })[0].word, { en: 'Races', cap: 'RACES', es: 'carreras' }, 'without the list too');
+  // every English caption a stamp can carry has its Spanish
+  const caps = Object.values(B.TOPIC_EN).concat(Object.values(art.topics).map(t => t.label_en), Object.values(art.categories).map(c => c.label_en), [art.built.repaso.label_en]);
+  assert.deepStrictEqual(caps.filter(c => c && !B.GLOSS[c]), [], 'a caption without its Spanish');
+});
 test('without the list (it did not load), a stamp is its name in type with its English as the caption', () => {
   const u = { name: 'Pía', own: [], classes: [{ lesson: 'formula1-1', date: D, t: 'La Fórmula 1 y yo' }, { lesson: 'soccer-2', date: D, t: 'x' }, { lesson: 'pets-6', date: D }] };
   const s = B.stampsOf(u, { cat });

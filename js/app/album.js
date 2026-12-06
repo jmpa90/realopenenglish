@@ -49,7 +49,9 @@ function weekPage(wk) {
       <div class="txt"><p class="when">${esc(B.cap(B.shortDay(s.d)))}</p><h3><button class="tbtn" data-a="bday" data-v="${s.d}">${esc(B.cap(s.what))}</button></h3>
         ${s.w ? `<p class="small soft">«${esc(s.w)}»</p>` : ''}</div></li>`;
     const c = user.classes[s.ci], ln = sayOf(s.ci), w = L.whereOf(c.lesson);
-    return `<li class="wrow"><span class="stb" data-a="bday" data-v="${s.d}">${stampEl(s, { small: true })}</span>
+    // A stamp with an English caption says it, with its Spanish under it (bitacora.js, wordBtn); its title opens the day.
+    const tap = s.word ? ` data-a="play" data-t="${esc(s.word.en)}" data-m="normal"` : ` data-a="bday" data-v="${s.d}"`;
+    return `<li class="wrow"><span class="stb"${tap}>${stampEl(s, { small: true })}${wordBtn(s)}</span>
       <div class="txt"><p class="when">${esc(placeName(w))} · ${esc(B.shortDay(s.d))}</p>
         <h3><button class="tbtn" data-a="bday" data-v="${s.d}">${esc(c.t || L.BUILT_NAMES[w.b] || '')}</button></h3>
         ${ln.text ? `<p class="said-only sm">${esc(ln.text)}</p>` : ln.en ? `<p class="en" lang="en">${esc(ln.en)}</p><p class="es">${esc(ln.es)}</p>` : ''}
@@ -106,7 +108,7 @@ function dayPage(day) {
   const wk = cs.length ? cs[0].u : B.weekOfDay(user, day);
   const one = s => {
     const c = user.classes[s.ci], info = classInfo(s.ci), w = L.whereOf(c.lesson), talk = c.note || c.self;
-    return `${frameEl(stampEl(s))}<h3 class="day-t">${esc(c.t || L.BUILT_NAMES[w.b] || '')}</h3>
+    return `${frameEl(stampEl(s, { say: true }))}${wordEl(s)}<h3 class="day-t">${esc(c.t || L.BUILT_NAMES[w.b] || '')}</h3>
       <div class="entry">${sayLine(s.ci)}${edNote(c, 'sm')}</div>${surpriseEl(s.ci)}
       ${info.phrases.length ? `<div class="also-said">${info.phrases.map(p => line(p)).join('')}</div>` : ''}
       ${talk ? `<div class="pcq">${postcardEl(s.ci)}</div>` : ''}
