@@ -6,7 +6,7 @@
    an iPhone's silent switch on, and inside WhatsApp's or Instagram's browser, where the phone's own voice often
    does not), and falls back to the phone's voice (js/app/speech.js) when there is no file or it cannot play. */
 'use strict';
-const AUDIO_DIR = 'audio/k6/';   // the version of tools/audio/pins.json
+const AUDIO_DIR = 'audio/k8/';   // the version of tools/audio/pins.json
 const AUDIO_TYPES = { webm: 'audio/webm; codecs="opus"', mp3: 'audio/mpeg', wav: 'audio/wav' };
 const audioFiles = { man: null, fmt: '', idx: new Map(), asked: new Map(), el: null, blobs: new Map(), cancel: null };
 const audioKeyOf = window.YEAudioKey || (() => '');
@@ -41,7 +41,10 @@ function audioIndex(name) {
 const audioFor = id => Promise.race([audioIndex(id), new Promise(ok => setTimeout(ok, 1500))]);
 // voice: 'b' for the second person of a conversation (js/app/hear.js), a file of its own in another voice.
 const audioHas = (text, voice) => !!text && !!audioFiles.fmt && audioFiles.idx.has(audioKeyOf(text, voice));
-const audioUrl = (text, speed, voice) => (audioHas(text, voice) ? `${AUDIO_DIR}f/${audioKeyOf(text, voice)}-${speed === 'slow' ? 's' : 'n'}.${audioFiles.fmt}` : null);
+// A key the encoders could not make as Opus within the loudness limits has only MP3 files (its index entry says
+// 'mp3' as a third item; tools/audio/render.py): every browser here plays MP3.
+const audioFmtOf = key => { const t = audioFiles.idx.get(key); return Array.isArray(t) && t[2] === 'mp3' ? 'mp3' : audioFiles.fmt; };
+const audioUrl = (text, speed, voice) => (audioHas(text, voice) ? `${AUDIO_DIR}f/${audioKeyOf(text, voice)}-${speed === 'slow' ? 's' : 'n'}.${audioFmtOf(audioKeyOf(text, voice))}` : null);
 function audioTimings(text, speed, voice) {
   const t = audioFiles.idx.get(audioKeyOf(text, voice)), w = Array.isArray(t) ? t[speed === 'slow' ? 0 : 1] : null;
   return Array.isArray(w) ? w.map(x => x / 100) : null;

@@ -16,7 +16,7 @@ const SFX_BUZZ = { tap: 6, step: 8, said: [10, 60, 14], done: [14, 70, 14], week
   edition: [10, 70, 10, 70, 26] };   // «Edición especial»: the ready chime with a vibration of its own (no sound of its own)
 const sfx = { ctx: null, gain: null, buf: {}, fmt: '', asked: false, src: null, touched: false, last: '', lastAt: 0, played: [] };
 const sfxOn = () => !!user && !(user.set && user.set.sfx === 0);
-/* The cues are played 4.6 dB above their files: the lesson voice went to -16 LUFS in audio/k6 (tools/audio/pins.json),
+/* The cues are played 4.6 dB above their files: the lesson voice went to -16 LUFS in audio/k8 (tools/audio/pins.json),
    about -15 dB in the measure of tools/sounds/render.py (MP3 -15.2, Opus -14.9), and the files sit at -30.5 to -33.6
    there. With this gain they are about 10.5 to 14 dB under the voice. A gain here reaches every learner at once (the
    files may be cached). */
