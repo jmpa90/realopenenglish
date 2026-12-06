@@ -431,7 +431,8 @@
   .lhead { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
   /* The progress bar takes its own row when large text leaves it no room beside the buttons (tester round 2). */
   .lcq { container-type: inline-size; }
-  @container (max-width: 16rem) { .lhead { flex-wrap: wrap; } .lhead .lbar { order: 3; flex: 1 0 100%; } .lhead [data-a=quit] { margin-left: auto; } }
+  /* (tester round 3: only when beside them it would be a stub; at 150 % and 200 % on an SE it keeps the row, a line less) */
+  @container (max-width: 9.5rem) { .lhead { flex-wrap: wrap; } .lhead .lbar { order: 3; flex: 1 0 100%; } .lhead [data-a=quit] { margin-left: auto; } }
   .lbar { flex: 1; height: 1rem; border-radius: 1rem; background: var(--rule); overflow: hidden; }
   .lbar i { display: block; height: 100%; background: var(--primary); border-radius: 1rem; min-width: 1rem; }
   .step { font-size: var(--t-min); font-weight: 600; color: var(--coral); margin-bottom: .3rem; font-family: var(--font-ui); letter-spacing: 0; }
@@ -482,6 +483,32 @@
   .speeds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); gap: .75rem; margin: 0 0 .4rem; }
   .speeds .btn { min-width: 0; min-height: 3.5rem; font-size: var(--t-lead); padding-inline: .5rem; }
   .speeds .btn.slow { background: var(--sun); color: var(--ink); }
+  /* The English of a phrase plays when tapped, as «Lento» does (js/player.js, phrasePlay; tester round 3, M2): it reads
+     as the text it is, with a small speaker after it. */
+  .phrase button.en { display: block; width: 100%; min-height: min(3rem, 48px); padding: 0; text-align: left; color: inherit; }
+  .phrase button.en::after { content: ""; display: inline-block; width: .6em; height: .6em; margin-left: .3em; background: var(--blue);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z'/%3E%3Cpath d='M16 9a5 5 0 0 1 0 6'/%3E%3Cpath d='M19.364 18.364a9 9 0 0 0 0-12.728'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z'/%3E%3Cpath d='M16 9a5 5 0 0 1 0 6'/%3E%3Cpath d='M19.364 18.364a9 9 0 0 0 0-12.728'/%3E%3C/svg%3E") center / contain no-repeat; }
+  /* Large text in a step (tester round 3, M2): the two speeds stay side by side, each its sign over its word, right
+     under the English, with what to do under them; the blue line and its notes follow. The phrase's card lends its
+     lines to that order (the same lines, read in the same order by a screen reader). */
+  #screen { container-type: inline-size; }
+  @container (max-width: 17rem) {
+    .speeds { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .speeds .btn { flex-direction: column; gap: .1rem; line-height: 1.15; font-size: min(var(--t-lead), max(20px, 1.125rem)); }
+    .speeds .btn .ic { width: 1em; height: 1em; }
+    .pmain { display: flex; flex-direction: column; }
+    .pmain > * { order: 7; }
+    .pmain > .card.phrase { display: contents; }
+    .pmain > .card.phrase > * { order: 1; }
+    .pmain > .card.phrase > .saylab, .pmain > .card.phrase > .say { order: 5; }
+    .pmain > .card.phrase > p { order: 6; }
+    .pmain > .speeds, .pmain > .speeds + p.center { order: 2; margin-top: .25rem; }
+    .pmain > .lead { order: 3; margin: .2rem 0 .5rem; }
+    .pmain > #sndAsk, .pmain > #noSound { order: 4; }
+    .pmain > .fwd { order: 9; }
+    #screen h1.step, #screen .lead, #screen .phrase .es { line-height: 1.3; }
+  }
   .stephead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: .75rem; }
   .stephead > .step { margin: 0; }
   .stephead > .link { padding: 0; font-size: var(--t-min); margin: -.75rem 0; }   /* a 48 px target that adds no height */
@@ -551,6 +578,16 @@
     #classCard h3 { margin: min(.5rem, 8px) 0 min(.6rem, 9.6px); }
     .nav { padding-top: min(.35rem, 5.6px); padding-bottom: calc(min(.35rem, 5.6px) + env(safe-area-inset-bottom)); }
     .nav button { min-height: min(3.6rem, 57.6px); padding: min(.35rem, 5.6px) .2rem; }
+    /* a step of a class */
+    .wrap:has(#view[data-v=lesson]) { padding-top: min(.75rem, 12px); }
+    .lhead { gap: min(.75rem, 12px); }
+    .lcq .lhead { margin-bottom: min(.5rem, 8px); }
+    #screen .card { margin-bottom: min(.75rem, 12px); }
+    #screen .phrase { padding: min(1rem, 16px) min(1.1rem, 17.6px); }
+    #screen .phrase .en { margin: min(.2rem, 3.2px) 0 min(.5rem, 8px); }
+    .speeds { gap: min(.75rem, 12px); margin-bottom: min(.4rem, 6.4px); }
+    .speeds .btn { min-height: min(3.5rem, 56px); }
+    .fwd { margin-top: min(1rem, 16px); padding-top: min(.7rem, 11.2px); padding-bottom: max(min(.6rem, 9.6px), env(safe-area-inset-bottom)); }
   }
   @media (max-width: 37.49em) and (max-height: 700px) {
     #cdone .person.big { width: min(5rem, 24vw); }

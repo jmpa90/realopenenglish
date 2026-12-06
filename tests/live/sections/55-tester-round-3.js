@@ -3,10 +3,12 @@
    screen the way on is on its first screen, inside the screen, above the tabs and above a step's bar, and it is what a
    tap there reaches. The same at the phone's own text size. */
 'use strict';
-const { assert, BASE, clean, has, open, SET, targets } = require('../helpers');
+const { assert, BASE, clean, firstRun, has, open, SET, targets } = require('../helpers');
+const { fakeSynth } = require('./24-audio-and-forward');
 
 const WHATSAPP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/24.20.79';
 const SE = { width: 375, height: 667 };
+const B_ABOUT = 'guerra, conspiraciones, el ruso que escribe ciencia ficción';
 
 /* The element (the first of the selector that shows) is on the first screen: inside it, above the tab bar when the
    tabs show, above a sticky bar it is not part of, and the element a tap at its centre reaches. */
@@ -56,5 +58,25 @@ module.exports = {
     await page.locator('#classCard h3 [data-a=titleStart]').click();
     await page.locator('#screen').waitFor();
     assert.strictEqual((await page.evaluate(() => JSON.parse(localStorage.getItem('ye-lesson')))).id, 'reading-2', 'the class title starts the class');
+
+    // M2. Class 1's first phrase at 200 %: «Lento», «Normal» and what to do sat under the bar, and nothing played. Now the
+    // phrase plays by itself (the tap that started the class allows sound), the English plays it too, and the two speeds
+    // and the line that says what to do are on the first screen, over «Ya la dije».
+    await page.context().close(); page = T.page = await open(T.browser, Object.assign({ userAgent: WHATSAPP, font: 200 }, SE));
+    await page.context().addInitScript(fakeSynth, 'long');
+    await firstRun(page, { name: 'Raúl', about: B_ABOUT, stay: true });
+    await page.locator('#screen[data-t=phrase]').waitFor();
+    let where = 'class 1, the first phrase, at 200 %';
+    await clean(page, where);
+    for (const s of ['#said', '#screen .speeds [data-m=slow]', '#screen .speeds [data-m=normal]', '#sayInvite', '#screen .phrase .en']) await onFirstScreen(page, s, where);
+    await page.waitForFunction(() => window.__spoken.length >= 2, null, { timeout: 15000 });
+    const rates = (await page.evaluate(() => window.__spoken)).map(x => +x.split(' ').pop());
+    assert.ok(rates[0] < rates[1], where + ': it played by itself, slow and then normal: ' + rates);
+    await page.waitForFunction(() => !document.querySelector('#screen .playing'));
+    await page.evaluate(() => { window.__spoken.length = 0; });
+    await page.locator('#screen .phrase button.en').click();
+    await page.locator('#screen .speeds [data-m=slow].playing').waitFor();
+    await page.waitForFunction(() => window.__spoken.length >= 1);
+    assert.strictEqual((await page.evaluate(() => window.__spoken))[0].split(' ').pop(), '0.7', where + ': the English, tapped, plays it slowly, as «Lento»');
   }
 };

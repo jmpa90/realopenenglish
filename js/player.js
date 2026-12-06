@@ -12,6 +12,7 @@
   let starting = false;
   A.start = async el => {
     if (starting) return;   // a second tap while the lesson file is on its way
+    App.audioUnlock();   // under this tap, so the class's first phrase may play by itself (js/app/audio.js)
     starting = true;
     try { await start(el.dataset.v); } finally { starting = false; }
   };
@@ -149,6 +150,9 @@
     if (cur && cur.len === S.length && cur.i < S.length) { P.i = cur.i; P.known = cur.known || {}; P.ext = cur.ext == null ? null : cur.ext; P.cp = cur.cp || P.cp; P.did = cur.did || {}; P.rc = cur.rc || {}; }
     else if (cur) { App.writeLocal(App.LKEY, null); P.conf = []; }
     while (P.i < S.length - 1 && skip(S[P.i])) P.i++;
+    // A class that opens on a phrase plays it by itself, as every later phrase does, once the page has had a tap: the
+    // first phrase of all no longer waits for «Lento» (tester round 3, M2).
+    if (S[P.i].t === 'phrase' && App.mayPlay()) { const t = phrase(S[P.i].p).en; if (App.synth || !noVoice(t)) { P.st.both = t; P.st.played = true; } }
     if (!cur && window.YEM) YEM.classStart(mTopic(), mWeek(), !user.classes.length); stash();   // counts: js/metrics.js
     App.go('lesson');
   }
@@ -236,6 +240,7 @@
   A.play = el => {
     seq++; play0(el); if (P && ui.view === 'lesson' && !U().set.snd && !P.st.played) { P.st.played = true; rerender(); }
   };
+  A.phrasePlay = () => { const b = document.querySelector('#screen .speeds [data-m=slow]'); if (b) A.play(b); };   // the phrase's English: as «Lento»
   A.sndOk = () => { U().set.snd = 1; App.save(); rerender(); tell('Listo.'); };
   A.sndNo = () => { U().set.snd = 1; P.st.mute = true; App.save(); rerender(); };
   A.sndHelp = () => { P.st.mute = !P.st.mute; rerender(); };
@@ -483,13 +488,16 @@
       const notes = (P.st.jn ? '<p class="small soft" id="jHelp">La «j» de la línea azul es suave: como un soplo, sin raspar.</p>' : '')
         + (P.st.zn ? '<p class="small soft" id="zHelp">La «z» de la línea azul es la lengua entre los dientes, con aire, como una s con la punta de la lengua afuera.</p>' : '');
       // What to do, over the button: the first time it names the buttons, as nothing listens unless asked. A phrase that
-      // did not play by itself (the first one of all) asks for the tap that plays it.
+      // did not play by itself (a class opened with no tap since the page loaded) asks for the tap that plays it.
       const lead = !P.st.played ? '<span id="sndHint">Toca «Lento» para escucharla.</span> Después dila en voz alta, como te salga, y toca «Ya la dije».'
         : firstEver ? 'Dila en voz alta, como te salga, y toca «Ya la dije».' : SAY_IT;
+      // The English is a button too, the same as «Lento» (tester round 3, M2). With large text the card's lines are put
+      // in another order (index.html): the two speeds and what to do come right under the English.
+      const silent = noVoice(p.en) && !App.synth;
       return `<div class="stephead">${head('Escucha y repite', k, of)}${soundHelp()}</div>
-        <div class="pgrid${words.length ? '' : ' solo'}"><div class="pmain"><div class="card phrase">${esLine(p.es, P.st)}<div class="en">${esc(p.en)}</div><div class="saylab">Así suena:</div><div class="say">${esc(p.say)}</div>
+        <div class="pgrid${words.length ? '' : ' solo'}"><div class="pmain"><div class="card phrase">${esLine(p.es, P.st)}${silent ? `<div class="en">${esc(p.en)}</div>` : `<button class="en" data-a="phrasePlay">${esc(p.en)}</button>`}<div class="saylab">Así suena:</div><div class="say">${esc(p.say)}</div>
         ${firstEver ? '<p class="small soft" id="sayHelp">La línea azul se lee como si fuera español.</p>' : ''}${notes}</div>
-        ${noVoice(p.en) && !App.synth ? '<div class="fb soft" id="noSynth">Este navegador no puede leer en voz alta. Lee la línea azul: así suena.</div>' : audioRow(p.en, p.say)}
+        ${silent ? '<div class="fb soft" id="noSynth">Este navegador no puede leer en voz alta. Lee la línea azul: así suena.</div>' : audioRow(p.en, p.say)}
         ${sayArea(L.phraseKeywords(item, vals), lead)}</div>
         ${words.length ? `<div class="pwords"><div class="card" style="margin-top:1rem"><p class="small soft"><b>Palabras nuevas</b></p>${words.map(w => `<div class="line">${App.playBtn(w.en, 'slow')}<div><div class="en">${esc(w.en)}</div><div class="say">${esc(w.say)}</div><div class="es">${esc(w.es)}</div>${w.note_es ? `<div class="small soft">${esc(w.note_es)}</div>` : ''}</div></div>`).join('')}</div></div>` : ''}</div>`;
     },
@@ -646,10 +654,12 @@
 
   // Large text: a bar over a quarter of the screen would hide the step, so its words go back into the page, above
   // it, and only its buttons stay at the bottom; what the last tap did stays with them unless the bar is still big.
+  // On a phrase they go right under its two speeds, which they are about (tester round 3, M2), not after its notes.
   App.afterRender.push(() => {
     const b = document.querySelector('#view .fwd'), over = k => b.offsetHeight > innerHeight * k;
     if (!b) return;
-    for (const e of [...b.querySelectorAll(':scope > .lead, :scope > .why')]) if (over(0.25)) b.before(e);
+    const row = [...document.querySelectorAll('#screen .pmain > .speeds, #screen .pmain > .speeds + p.center, #sndAsk, #noSound')].pop();
+    for (const e of [...b.querySelectorAll(':scope > .lead, :scope > .why')]) if (over(0.25)) { if (row && e.classList.contains('lead')) row.after(e); else b.before(e); }
     for (const e of [...b.querySelectorAll(':scope > .fb')]) if (over(0.4)) b.before(e);
   });
   views.lesson = () => {

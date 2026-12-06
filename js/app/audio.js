@@ -64,6 +64,21 @@ function audioPreload(texts) {
   }
 }
 afterRender.push(() => audioPreload([...document.querySelectorAll('#view [data-a="play"][data-t]')].slice(0, 6).map(b => b.dataset.t)));
+/* A class's first phrase plays by itself when it opens, as every later one does, when the browser allows it: when the
+   class was started by the learner's tap (tester round 3, M2). An iPhone lets a media element play without a tap only
+   once a tap has started it, and the first phrase comes after the class's file is fetched: so that tap starts the one
+   <audio> element on a moment of silence (js/player.js, A.start). A class picked up again after a reload, with no tap,
+   waits for «Lento» as before. */
+const SILENT = 'data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';
+let tappedAt = -1e9, unlocked = false;
+document.addEventListener('click', () => { tappedAt = Date.now(); }, true);
+function audioUnlock() {
+  unlocked = Date.now() - tappedAt < 1000;   // under a tap, or a moment after it (the first run's last «Continuar»)
+  const el = audioFiles.el || (audioFiles.el = new Audio());
+  if (!unlocked || (el.src && !el.paused)) return;   // no tap, or a phrase is playing (it was started by a tap)
+  try { delete el.dataset.url; el.src = SILENT; const p = el.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+}
+const mayPlay = () => unlocked;
 function audioStop() {
   if (audioFiles.cancel) audioFiles.cancel();
   karaokeStop();

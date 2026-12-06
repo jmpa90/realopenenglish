@@ -151,16 +151,26 @@ module.exports = {
     await page.context().addInitScript(fakeSynth, 'long');
     await firstRun(page, { name: 'Hernán', about: 'me gusta el fútbol, soy del Colo, y mis nietos', stay: true });
     await page.locator('#screen[data-t=phrase]').waitFor();
-    // His first phrase of all opens from the start of the class, not from a tap of his on this screen: it waits, and
-    // the bar says which button plays it and what to do after. Nothing about a microphone or another browser.
+    await watchSpeeds(page);
+    // His first phrase of all opens from his tap on «Empezar mi primera clase», so it plays by itself, slow and then
+    // normal, as every later phrase does. (It used to wait for «Lento», and with large text «Lento» was under the bar:
+    // tester round 3, M2. The wait is checked below, after a reload, where there is no tap.) Nothing about a microphone
+    // or another browser.
     let first = await clean(page, 'hernan first phrase');
     await barInView(page, 'hernan first phrase'); await fingers(page, 'hernan first phrase');
-    has(await page.locator('#sayInvite').innerText(), 'Toca «Lento» para escucharla. Después dila en voz alta, como te salga, y toca «Ya la dije».');
+    has(await page.locator('#sayInvite').innerText(), 'Dila en voz alta, como te salga, y toca «Ya la dije».');
     for (const t of ['micrófono', 'Safari', 'Chrome', 'enlace']) hasNot(first, t, 'inside WhatsApp nothing is said about a microphone or another browser');
     assert.strictEqual(await page.locator('[data-a=micOn], [data-a=mic], [data-a=copyLink], #inApp').count(), 0);
-    await page.waitForTimeout(600);
-    assert.strictEqual(await page.locator('#screen .playing').count(), 0, 'nothing plays by itself before a tap on this screen');
+    await page.waitForFunction(() => window.__lit.includes('normal'), null, { timeout: 15000 });
+    assert.deepStrictEqual(await page.evaluate(() => window.__lit), ['slow', 'normal'], 'his first phrase plays by itself: slow first, then normal');
     await snap(page, 'player-first-phrase');
+    // Picked up again after a reload, with no tap on the page since, the phrase waits: nothing plays, and the bar says
+    // which button plays it and what to do after.
+    await page.reload(); await page.locator('#screen[data-t=phrase]').waitFor();
+    first = await clean(page, 'hernan first phrase, after a reload');
+    has(await page.locator('#sayInvite').innerText(), 'Toca «Lento» para escucharla. Después dila en voz alta, como te salga, y toca «Ya la dije».');
+    await page.waitForTimeout(600);
+    assert.strictEqual(await page.locator('#screen .playing').count(), 0, 'nothing plays by itself before a tap on this page');
     // "Lento" plays the slow speed, lit while it plays; then the sound is asked about once, right under the buttons
     await page.locator('#screen .speeds [data-m=slow]').click();
     await page.locator('#screen .speeds [data-m=slow].playing').waitFor();
@@ -248,7 +258,8 @@ module.exports = {
     await barInView(page, 'large text, first phrase');
     // with large text the bar keeps only its buttons (its words go back into the page): never over a quarter of the screen
     assert.ok(await page.evaluate(() => document.querySelector('#screen .fwd').offsetHeight <= innerHeight * 0.25 + 1), 'a small bar with large text');
-    has(await page.locator('#sayInvite').innerText(), 'Toca «Lento»');
+    // (the first phrase played by itself, from the tap that started the class: tester round 3, M2; it said «Toca «Lento»» before)
+    has(await page.locator('#sayInvite').innerText(), 'Dila en voz alta, como te salga');
     await page.locator('#said').click();
     await page.locator('#screen[data-t=confirm]').waitFor();
     await barInView(page, 'large text, confirmation');
