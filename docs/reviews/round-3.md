@@ -77,6 +77,11 @@ None.
 - **Suspected.** `js/app/bitacora.js` `todayPage()` draws the date header and `frameEl('')`, about 150 px, before
   `o.card`. `js/app/home.js` `views.hoy` adds the greeting above it. Before the class, the frame could be the start
   button, or the card could come before the frame.
+- **Fixed in 79cb3af:** before today's class the page shows the class right under the day and the empty frame under it;
+  «Empezar mi clase» sits in a bar that stays over the tabs until the card scrolls up to it, and the class's title
+  starts it too. It is on the first screen from 100 to 200 % on the SE and the iPhone 13, inside WhatsApp's bars, with
+  Display Zoom and with Safari's page zoom, and so are «Continuar mi clase» and «Empezar con mis frases». Walk
+  section 55.
 
 ### M2. Large text: on class 1's first phrase, «Lento» and its instruction are under the bar and nothing plays (B)
 
@@ -105,6 +110,12 @@ None.
     page, under the speeds row, so the instruction ends up 1 to 2 screens down.
   - The phrase card, «Así suena» and «La línea azul se lee…» come before `audioRow()`.
   - While nothing has played, the speeds row (or «Lento» alone) could live in the bar.
+- **Fixed in d7238cc and f9bb6f9:** a class started by a tap plays its first phrase by itself, slow then normal (that
+  tap starts the page's audio element on a moment of silence, so an iPhone lets it play after the class file arrives);
+  picked up after a reload, with no tap, it still waits for «Lento». The English is a button that plays it as «Lento»
+  does. With large text «Lento», «Normal» and the line that says what to do come right under the English, above the bar,
+  from 100 to 200 % on the SE and the iPhone 13, inside WhatsApp's bars, with Display Zoom and with page zoom. Walk
+  section 55.
 
 ### M3. Large text: «Conversa» shows the English question and «Ya la dije», but not what to answer (B)
 
@@ -123,6 +134,9 @@ None.
 - **Screenshot.** `tester3/report-B-conversa-150-se.png`
 - **Suspected.** `js/player.js` `SCREEN.talk`: the question card with its Spanish comes first. The same bar rule
   applies.
+- **Fixed in 1153caf:** with large text the question's blue line waits under the answer; the answer and «Ver mi frase en
+  inglés» are above the bar at 150 %, with page zoom and with Display Zoom plus «Muy grande», and at 200 % on the SE the
+  question, its Spanish and the answer are (its help is one short scroll down). Walk section 55.
 
 ### M4. Large text: the first run's way on is off the screen (B)
 
@@ -143,6 +157,12 @@ None.
   `tester3/report-B-about-200-se.png`
 - **Suspected.** `index.html`, the landing hero: the badge and paragraph come before the button. `js/app/setup.js`, the
   «Cuéntame qué te gusta» step: the explanation paragraph comes before the textarea.
+- **Fixed in ed42be7 and bbae2a4:** with large text the landing's button follows its heading (the badge and the
+  paragraph come after), and «Cuéntame qué te gusta» shows the box to write in right under the question, with why
+  «Continuar» is off; both are on the first screen at 150 and 200 %, inside WhatsApp's bars with «Muy grande», with
+  Display Zoom and with page zoom. In the icon, where the landing opens on «¿Ya hiciste clases?», the start follows the
+  heading at any size, so at 100 % «Pegar mi avance» and «Empezar ahora, sin cuenta» share an SE's first screen. Walk
+  section 55.
 
 ### M5. The home-screen icon counts as WhatsApp's browser: no reminder, no thunk, no haptic (A; B once moved)
 
@@ -228,6 +248,8 @@ None.
   - At 150 % it is fine.
 - **Screenshot.** `tester3/report-B-ritual-200-se.png`
 - **Suspected.** `js/app/bitacora.js` `ritual()` and `A.strike` (`scrollIntoView` of `#sayLine`).
+- **Fixed in d30e370:** at 200 % the day, «Tu estampilla de hoy», the whole stamp and «Timbrar» share the first screen,
+  and after the tap the page scrolls only as far as the stamp stays on it. Walk section 55.
 
 ### m2. One class, two numbers (A, and both from week 2)
 
@@ -315,20 +337,31 @@ None.
   - Neither «Abrir la conversación en ChatGPT» nor «Hoy prefiero seguir solo aquí» is on the first screen (iPhone 13).
   - The question with its two answers is not shown again.
 - **Suspected.** `js/app/handoff.js` `tutorFlow()` (`!user.set.gpt && ui.tstep !== 'steps'`).
+- **Fixed in 4f58ae4:** «Abrir la conversación en ChatGPT» and «Hoy prefiero seguir solo aquí» wait together in a bar at
+  the bottom of the steps, on the first screen at any size. Walk section 55.
 
 ### m10. «Sobre mí» is 11.8 screens for B at 150 %
 
 - **Actual.** «Tamaño de la letra», the only way to large text he controls, is at screen 7.9. Known from
   `docs/ux-two-learners.md`, and longer now.
 - **Screenshot.** Not saved at 2×. A full page at 1× is in the scratchpad's `t3work/shots/`.
+- **Fixed in fc7ee58:** «Sobre mí» opens on «Mis clases» with «Tamaño de la letra», «Velocidad del audio» and «Sonidos»;
+  «Lo que sé de ti» and «Más ajustes» wait closed. For B at 150 %: 6.4 screens, the text size on the first. Walk
+  section 55.
 
 ## Polish
 
 - **p1.** At 200 %, «Atrás» on the topics screen overflows its button (75 px wide, its word 83 px), and the bar's two
   buttons are 177 px tall, 27 % of the screen. Screenshot: `tester3/report-B-topics-200-se.png`.
+  - **Fixed in ed42be7:** «Atrás» keeps its whole word, and at 200 % the main button takes a row of its own instead of
+    four lines.
 - **p2.** The tab labels stay at 14.4–15 px at any text size (`index.html` `.nav button { font-size: min(.9rem, 4vw)
   }`), while the tab bar grows to 86 px at 150 %.
+  - **Fixed in 7cea9cc:** the labels grow with large text as far as «bitácora» fits whole in a tab (up to 18 px on an
+    SE), and the bar stops growing past what they need.
 - **p3.** «Quitar», beside a lived moment in «Tus momentos», is 26 px wide at 320 px with 200 % text (`js/app/album.js`).
+  - **Fixed in 7cea9cc:** the number and the small stamp stop growing with large text; «Quitar» is 103 px wide at 320 px
+    and 200 %.
 - **p4.** axe-core 4.14.1 found only `heading-order` (moderate), on home (`h1` then `#classCard > h3`), in «Sobre mí»
   («Mi nombre»), on the postcard and on the back card. There are no serious or critical violations on about 40
   distinct screens.
@@ -336,6 +369,7 @@ None.
   and 0.9 s. The `@media (prefers-reduced-motion: reduce)` rule (`index.html`) shortens durations but not
   `animation-delay`, and `both` keeps them invisible meanwhile. Nothing moves; things pop in instead of «simply
   there».
+  - **Fixed in 7cea9cc:** with reduced motion the delays are 0 too, so what comes after the strike is simply there.
 - **p6.** Under «Más opciones»: «⭐ Lo mío: la historia: Cómo vivo lo mío», with two colons and a generic title for war
   history (`js/app/home.js` `otherClasses()`).
   - **Fixed in 2d32514:** «⭐ Lo mío: la historia» alone, without the general class's title. Walk section 49.
@@ -349,6 +383,8 @@ None.
     cut with «…»; still the last cut, every lesson fits). Unit test with A's sentence.
 - **p9.** On the ChatGPT offer at 200 %, the question and its two answers are clamped to about 22 px (`#tutorExplain`,
   `6vw`), smaller than the 32 px paragraph under them.
+  - **Fixed in 7cea9cc:** the question and its answers are never smaller than the text under them (36 and 34 px at
+    200 %), and both answers stay on the first screen.
 - **p10.** The stamp captions are English only (BOOKS, DATA, CRAFTS). This is the owner's decision 6. For B the only word
   on his stamp is one he cannot read.
 
