@@ -442,3 +442,12 @@ None.
 - The haptic of «Timbrar».
 - Where iOS 26 Safari puts «Compartir» (m5).
 - How «Pegar mi avance» behaves with the system's paste prompt.
+
+## Follow-ups after round 3
+
+- **«Mi semana» and «Mi álbum» spilled at large text** (with «Muy grande» at page zoom 150 %, scrollWidth 118 and 109
+  against 103; at 200 %, 176 and 162 against 157). **Fixed in 6d58897:** side by side while both fit, else a row each.
+- **The phone's own text size did not reach the page.** **Fixed in 30956cf:** on an iPhone it sets «Tamaño de la letra»
+  until the learner taps one in «Sobre mí» (not yet seen on a real iPhone, `docs/page-v2-notes.md`).
+- **No walk guarded the sizes B reaches.** **Fixed in 215d543:** section 57, no text out of its box with «Muy grande» on
+  an SE, with Display Zoom and at page zoom 150 %; in Firefox it also found «Normal» of a class step, fixed in 1404eb5.
