@@ -448,7 +448,8 @@
   .nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--sheet); border-top: 2px solid var(--rule); display: flex; justify-content: space-around; gap: .2rem;
     padding: .35rem max(.4rem, env(safe-area-inset-left)) calc(.35rem + env(safe-area-inset-bottom)) max(.4rem, env(safe-area-inset-right)); z-index: 5; }
   .nav button { flex: 1; min-width: 0; max-width: 8rem; min-height: 3.6rem; overflow-wrap: anywhere; line-height: 1.15; padding: .35rem .2rem; border-radius: 1rem;
-    font-weight: 600; font-size: min(.9rem, 4vw); color: var(--ink-2); display: grid; gap: .1rem; justify-items: center; align-content: center; }
+    font-weight: 600; font-size: min(.9rem, calc(5.5vw - 2.7px)); color: var(--ink-2); display: grid; gap: .1rem; justify-items: center; align-content: center; }
+  /* (the labels grow with the reader's text as far as «bitácora» fits whole in a tab: tester round 3, p2) */
   .nav button span { display: grid; }
   .nav button .ic { width: min(1.6rem, 7vw); height: min(1.6rem, 7vw); }
   .nav button.on { color: #fff; background: var(--primary); }
@@ -600,54 +601,6 @@
     #screen[data-t=minute] .line .en { font-size: 1.125rem; line-height: 1.25; }
     #cdone .card.quiet h1, #cdone .card.quiet h2 { font-size: min(1.75rem, max(8vw, 1.125rem)) !important; }
   }
-  /* Large text on a phone (tester round 3): the words grow with the reader's text size, the room around them does not.
-     Each value is the one above at the phone's own text size and stops growing past it (a heading stops at the size
-     of the text), so with «Muy grande», a page zoom or 200 % a screen's way on stays on its first screen. */
-  @media (max-width: 37.49em) {
-    .btn { min-height: min(3.25rem, 52px); padding-top: min(.6rem, 9.6px); padding-bottom: min(.6rem, 9.6px); }
-    .btn-primary.full, .btn-dark.full { min-height: min(3.75rem, 60px); }
-    .btn-sm { min-height: min(var(--tap), 48px); padding-top: min(.4rem, 6.4px); padding-bottom: min(.4rem, 6.4px); }
-    .top { min-height: min(4rem, 64px); padding: min(.5rem, 8px) 0; }
-    .flow .top { min-height: min(3.25rem, 52px); padding: min(.25rem, 4px) 0; }
-    .logo { font-size: min(1.6rem, max(25.6px, 1.125rem)); min-height: min(var(--tap), 48px); }
-    .flow .logo { font-size: min(1.25rem, max(20px, 1.125rem)); }
-    .hello { margin: min(.5rem, 8px) 0 min(1rem, 16px); }
-    .hello .hi { font-size: min(var(--t-lead), max(20px, 1.125rem)); }
-    .page { padding: min(1rem, 16px) min(1.1rem, 4.5vw) min(1.25rem, 20px); }
-    .ribbon { right: min(1.3rem, 20.8px); width: min(1.15rem, 18.4px); height: min(3.3rem, 52.8px); }
-    .date { margin-bottom: min(.7rem, 11.2px); }
-    .date h1, .date h2 { margin-right: min(2.3rem, 36.8px); }
-    .date .dm { font-size: min(var(--t-lead), max(20px, 1.125rem)); }
-    .card h3 { font-size: min(var(--t-h3), max(21px, 1.125rem)); }
-    .card { margin-bottom: min(1.25rem, 20px); }
-    .chip { min-height: min(var(--tap), 48px); padding: min(.5rem, 8px) min(1rem, 16px); }
-    .chips, .row { gap: min(.6rem, 9.6px); }
-    .opt { min-height: min(3.6rem, 57.6px); padding: min(.75rem, 12px) min(1rem, 16px); }
-    .line { padding: min(.8rem, 12.8px) 0; }
-    #classCard h3 { margin: min(.5rem, 8px) 0 min(.6rem, 9.6px); }
-    .nav { padding-top: min(.35rem, 5.6px); padding-bottom: calc(min(.35rem, 5.6px) + env(safe-area-inset-bottom)); }
-    .nav button { min-height: min(3.6rem, 57.6px); padding: min(.35rem, 5.6px) .2rem; }
-    .framewrap { padding: min(.5rem, 8px) 0 min(.3rem, 4.8px) min(.5rem, 8px); }
-    #cdone .page > .lead { margin: 0 0 min(.3rem, 4.8px); font-weight: 600; line-height: 1.3; }
-    .wrap:has(#cdone) { padding-top: min(.75rem, 12px); }
-    /* the first run */
-    .nav-row { margin-top: min(1.5rem, 24px); gap: min(.75rem, 12px); }
-    .nav-row > .btn-ghost { flex: none; }   /* «Atrás» keeps its whole word (tester round 3, p1) */
-    .dots { margin: min(.4rem, 6.4px) 0 min(1.25rem, 20px); }
-    .dots i { height: min(.75rem, 12px); }
-    textarea.field { min-height: min(7.5rem, 160px); }
-    .field { min-height: min(3.4rem, 54.4px); padding: min(.625rem, 10px) min(1rem, 16px); }
-    /* a step of a class */
-    .wrap:has(#view[data-v=lesson]) { padding-top: min(.75rem, 12px); }
-    .lhead { gap: min(.75rem, 12px); }
-    .lcq .lhead { margin-bottom: min(.5rem, 8px); }
-    #screen .card { margin-bottom: min(.75rem, 12px); }
-    #screen .phrase { padding: min(1rem, 16px) min(1.1rem, 17.6px); }
-    #screen .phrase .en { margin: min(.2rem, 3.2px) 0 min(.5rem, 8px); }
-    .speeds { gap: min(.75rem, 12px); margin-bottom: min(.4rem, 6.4px); }
-    .speeds .btn { min-height: min(3.5rem, 56px); }
-    .fwd { margin-top: min(1rem, 16px); padding-top: min(.7rem, 11.2px); padding-bottom: max(min(.6rem, 9.6px), env(safe-area-inset-bottom)); }
-  }
   @media (max-width: 37.49em) and (max-height: 700px) {
     #cdone .person.big { width: min(5rem, 24vw); }
     #screen[data-t=minute] h2.q { margin-bottom: .4rem; }
@@ -733,8 +686,9 @@
   .said-home { display: none; }
   #view[data-v=hoy] > .more-row { order: 2; margin-top: 0; }
   #view[data-v=hoy] > #moreOpts { order: 3; margin-top: 1.25rem; }
-  #tutorExplain h2, #tutorExplain h1 { font-size: min(1.375rem, 7.5vw); }
-  #tutorExplain .opt { padding: .5rem .9rem; min-height: 3rem; font-size: min(1.0625rem, 6vw); }
+  /* (never smaller than the text under them, with large text: tester round 3, p9) */
+  #tutorExplain h2, #tutorExplain h1 { font-size: min(1.375rem, max(7.5vw, 1.125rem)); }
+  #tutorExplain .opt { padding: .5rem .9rem; min-height: 3rem; font-size: min(1.0625rem, max(6vw, 1.125rem)); }
   audio { width: 100%; margin-top: .3rem; }
   .site-foot { text-align: center; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
   .site-foot a { color: var(--ink-2); }
@@ -828,8 +782,64 @@
     #view[data-v=yo] > * { break-inside: avoid; }
     #view[data-v=yo] > .hello { column-span: all; }
   }
+  /* Large text on a phone (tester round 3): the words grow with the reader's text size, the room around them does not.
+     Each value is the one above at the phone's own text size and stops growing past it (a heading stops at the size
+     of the text), so with «Muy grande», a page zoom or 200 % a screen's way on stays on its first screen. (Last in the
+     sheet, so that it follows every rule it caps.) */
+  @media (max-width: 37.49em) {
+    .btn { min-height: min(3.25rem, 52px); padding-top: min(.6rem, 9.6px); padding-bottom: min(.6rem, 9.6px); }
+    .btn-primary.full, .btn-dark.full { min-height: min(3.75rem, 60px); }
+    .btn-sm { min-height: min(var(--tap), 48px); padding-top: min(.4rem, 6.4px); padding-bottom: min(.4rem, 6.4px); }
+    .top { min-height: min(4rem, 64px); padding: min(.5rem, 8px) 0; }
+    .flow .top { min-height: min(3.25rem, 52px); padding: min(.25rem, 4px) 0; }
+    .logo { font-size: min(1.6rem, max(25.6px, 1.125rem)); min-height: min(var(--tap), 48px); }
+    .flow .logo { font-size: min(1.25rem, max(20px, 1.125rem)); }
+    .hello { margin: min(.5rem, 8px) 0 min(1rem, 16px); }
+    .hello .hi { font-size: min(var(--t-lead), max(20px, 1.125rem)); }
+    .page { padding: min(1rem, 16px) min(1.1rem, 4.5vw) min(1.25rem, 20px); }
+    .ribbon { right: min(1.3rem, 20.8px); width: min(1.15rem, 18.4px); height: min(3.3rem, 52.8px); }
+    .date { margin-bottom: min(.7rem, 11.2px); }
+    .date h1, .date h2 { margin-right: min(2.3rem, 36.8px); }
+    .date .dm { font-size: min(var(--t-lead), max(20px, 1.125rem)); }
+    .card h3 { font-size: min(var(--t-h3), max(21px, 1.125rem)); }
+    .card { margin-bottom: min(1.25rem, 20px); }
+    .chip { min-height: min(var(--tap), 48px); padding: min(.5rem, 8px) min(1rem, 16px); }
+    .chips, .row { gap: min(.6rem, 9.6px); }
+    .opt { min-height: min(3.6rem, 57.6px); padding: min(.75rem, 12px) min(1rem, 16px); }
+    .line { padding: min(.8rem, 12.8px) 0; }
+    #tutorExplain .opt { padding: min(.5rem, 8px) min(.9rem, 14.4px); min-height: min(3rem, 48px); line-height: 1.2; }
+    .rung { gap: min(.75rem, 12px); }   /* «Tus momentos»: the words keep their room beside the number and the stamp (p3) */
+    .rung .n { width: min(2.25rem, 36px); height: min(2.25rem, 36px); }
+    .st.xs { --stw: min(2.8rem, 44.8px); }
+    .st.xs.special { --stw: min(3.3rem, 52.8px); }
+    #classCard h3 { margin: min(.5rem, 8px) 0 min(.6rem, 9.6px); }
+    .nav { padding-top: min(.35rem, 5.6px); padding-bottom: calc(min(.35rem, 5.6px) + env(safe-area-inset-bottom)); }
+    .nav { gap: min(.2rem, 3.2px); padding-left: max(min(.4rem, 6.4px), env(safe-area-inset-left)); padding-right: max(min(.4rem, 6.4px), env(safe-area-inset-right)); }
+    .nav button { min-height: min(3.6rem, 57.6px); padding: min(.35rem, 5.6px) min(.2rem, 3.2px); }
+    .framewrap { padding: min(.5rem, 8px) 0 min(.3rem, 4.8px) min(.5rem, 8px); }
+    #cdone .page > .lead { margin: 0 0 min(.3rem, 4.8px); font-weight: 600; line-height: 1.3; }
+    .wrap:has(#cdone) { padding-top: min(.75rem, 12px); }
+    /* the first run */
+    .nav-row { margin-top: min(1.5rem, 24px); gap: min(.75rem, 12px); }
+    .nav-row > .btn-ghost { flex: none; }   /* «Atrás» keeps its whole word (tester round 3, p1) */
+    .dots { margin: min(.4rem, 6.4px) 0 min(1.25rem, 20px); }
+    .dots i { height: min(.75rem, 12px); }
+    textarea.field { min-height: min(7.5rem, 160px); }
+    .field { min-height: min(3.4rem, 54.4px); padding: min(.625rem, 10px) min(1rem, 16px); }
+    /* a step of a class */
+    .wrap:has(#view[data-v=lesson]) { padding-top: min(.75rem, 12px); }
+    .lhead { gap: min(.75rem, 12px); }
+    .lcq .lhead { margin-bottom: min(.5rem, 8px); }
+    #screen .card { margin-bottom: min(.75rem, 12px); }
+    #screen .phrase { padding: min(1rem, 16px) min(1.1rem, 17.6px); }
+    #screen .phrase .en { margin: min(.2rem, 3.2px) 0 min(.5rem, 8px); }
+    .speeds { gap: min(.75rem, 12px); margin-bottom: min(.4rem, 6.4px); }
+    .speeds .btn { min-height: min(3.5rem, 56px); }
+    .fwd { margin-top: min(1rem, 16px); padding-top: min(.7rem, 11.2px); padding-bottom: max(min(.6rem, 9.6px), env(safe-area-inset-bottom)); }
+  }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    /* no delay either: what comes in after the strike (the line, the edition, a postcard) is simply there (tester round 3, p5) */
+    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
   }
   @media (forced-colors: active) {
     .btn, .chip, .opt, .card, .piece, .animal, .play { border: 2px solid CanvasText; }
