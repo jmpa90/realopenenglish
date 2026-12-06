@@ -426,7 +426,10 @@ def main():
              'slow_under_target': sum(1 for r in ratios if r < PINS['slow']['min_ratio']), 'slow_speeds': speeds}
     (out / 'timings.json').write_text(json.dumps({'timings': timings, 'stats': stats}, separators=(',', ':')))
     print(json.dumps(stats))
-    if failed and len(failed) > max(3, len(todo) // 20):
+    # A sentence that cannot be made within the limits (26 of 25,124 in k6: a sharp burst the Opus encoder pushes
+    # over the peak ceiling) keeps the phone's voice and is tried again by the next run; only many failures fail
+    # the job, which means something is broken.
+    if failed and len(failed) > max(30, len(todo) // 20):
         sys.exit('too many sentences failed')
 
 
