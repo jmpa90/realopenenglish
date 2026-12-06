@@ -14,7 +14,8 @@ function render(keepScroll) {
   const nextOn = !!v0.querySelector('#next:not([disabled]), #cnext');
   $('view').dataset.v = ui.view;   // the screen's name, for its layout
   $('view').innerHTML = (views[ui.view] || (() => ''))();
-  const tabs = user && NAV.some(n => n[0] === ui.view);
+  // A postcard waiting to be pinned is the end of a class (docs/ux-bitacora.md): its way on is in the bar, as in a class.
+  const tabs = user && NAV.some(n => n[0] === ui.view) && !$('view').querySelector('#pin');
   $('nav').classList.toggle('hidden', !tabs);
   if (tabs) $('nav').innerHTML = NAV.map(([k, e, n]) => `<button data-a="tab" data-v="${k}" class="${k === ui.view ? 'on' : ''}"><span>${icon(e)}</span>${n}</button>`).join('');
   $('topRight').innerHTML = user && !GUEST ? '<span class="badge demo hidden" id="saveWarn">No se pudo guardar. Revisa tu conexión.</span>' : '';

@@ -27,9 +27,12 @@ module.exports = {
     has(done1, 'Estas ya te salen: I like Formula 1');
     lived('Audífonos');
     /* The animal's keepsake of the first talk became a special stamp (the owner, 6 Dec 2026; docs/ux-bitacora.md): the
-       line that named «Audífonos» is the stamp «MI PROFE», which lands on the card. The animal still has them on. */
-    has(done1, 'Tu primera conversación con tu profe tiene su estampilla en tu bitácora.');
-    has(await page.locator('#tutorStamp .st').getAttribute('aria-label'), 'Estampilla especial, tu primera conversación con tu profe, ');
+       line that named «Audífonos» is the stamp «MI PROFE». The talk arrives as a postcard (phase 3); she pins it, and
+       the stamp lands in its stamp box. The animal still has them on. */
+    has(await page.locator('#handoffDone .postcard').innerText(), 'Postal de tu profe');
+    await page.locator('#pin').click();
+    has(await page.locator('#tutorStamp').innerText(), 'Tu primera conversación con tu profe tiene su estampilla en tu bitácora.');
+    has(await page.locator('#handoffDone .pc-box .st').getAttribute('aria-label'), 'Estampilla especial, tu primera conversación con tu profe, ');
     await pictures(page, 'first class with the tutor'); await snap(page, 'keepsake-tutor');
     assert.strictEqual((await stored(page)).avatar.w.head, 'head-headphones', 'the animal puts it on');
     r = await startClass(page, 'formula1-2');
@@ -93,10 +96,13 @@ module.exports = {
     for (const t of ['Sigamos: soy Camila', 'Háblame en femenino.', '1. ', 'Toca el botón de voz y di: sigamos', '«¿Seguimos un ratito más?»', 'PARA SEGUIR', 'Otra escena: tú eres Sam',
       'nunca por tu cuenta', 'RESUMEN DE CLASE', `FIN DEL RESUMEN\nAhora vuelve a Ya Entendí para cerrar tu clase: ${way}.`]) has(goOn, t);
     assert.ok(!/\{\w+\}|https?:/.test(goOn), 'nothing left unfilled, no link');
-    // The two taps, then a real ending: what she did today, what comes next, «Continuar».
+    // The two taps, then a real ending: what she did today, what comes next, «Continuar». The talk arrives as a postcard
+    // first, and she pins it to her page with «Guardar la postal en mi bitácora» (docs/ux-bitacora.md, phase 3).
     await page.locator('[data-a=twoHow][data-v=bien]').click();
     await page.locator('#handoffDone').waitFor();
     assert.ok(await page.evaluate(() => document.getElementById('view').firstElementChild.id === 'handoffDone'), 'the ending stays on top');
+    has(await page.locator('#handoffDone .postcard').innerText(), 'Tu conversación con tu profe');
+    await page.locator('#pin').click();
     const end3 = await page.locator('#doneEnd').innerText();
     has(end3, 'Hoy hiciste tu clase y además conversaste con tu profe.'); has(end3, 'Lo que sigue: tu próxima clase, «');
     assert.ok(await page.locator('#doneNext').isVisible(), '«Continuar» after the ending');

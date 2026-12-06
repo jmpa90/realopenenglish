@@ -83,7 +83,8 @@ module.exports = {
     // 4. A day's page, from the album: its class with every phrase and its sound, the tutor's note, her words.
     await page.locator('.specials [data-a=bday]').nth(1).click();
     const day = await clean(page, 'a day of her week');
-    has(day, title('music-2')); has(day, 'Con tu profe'); has(day, '«Me contaste de la música que te gusta.»'); has(day, 'Tu primera conversación con tu profe');
+    // what the tutor said is the postcard pinned to the day of its class (phase 3), as the logbook said it before
+    has(day, title('music-2')); has(day, 'Postal de tu profe'); has(day, '«Me contaste de la música que te gusta.»'); has(day, 'Tu primera conversación con tu profe');
     assert.ok(await page.locator('.also-said .line .play').count() >= 1, 'every phrase with its listen button');
     assert.strictEqual(await page.locator('[data-a=start][data-v="music-2"]').count(), 1, '«Repetir esta clase», as «Mi avance» had it');
     assert.strictEqual(await page.locator('[data-a=openClass]').count(), 1, 'and the whole class, as the logbook had it');

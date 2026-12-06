@@ -72,7 +72,7 @@ function todayPage(o) {
   const stamps = mine.map((s, i) => `${i ? '<hr class="cut">' : ''}${frameEl(stampEl(s))}<div class="entry">${sayLine(s.ci)}</div>`).join('');
   return `<section class="page today" id="todayPage" aria-labelledby="pageH"><span class="ribbon" aria-hidden="true"></span>${pageHead(day, place, o.first ? 'h2' : 'h1')}
     ${when ? `<p class="small soft" id="whenLine">Quedamos ${when[0] === day ? 'hoy' : 'mañana'} ${esc(when[1])}</p>` : ''}${moved}
-    ${stamps || (o.offer ? frameEl('') : '')}${alsoEl(day, 'También hoy, en tu bitácora:')}${marksEl(day)}
+    ${stamps || (o.offer ? frameEl('') : '')}${o.postcard || ''}${alsoEl(day, 'También hoy, en tu bitácora:')}${marksEl(day)}
     ${o.card ? `<div class="${mine.length ? 'later' : 'next'}">${o.card}</div>` : ''}</section>`;
 }
 
@@ -124,5 +124,6 @@ A.strike = () => {
 // tap on a switch: sounds.js, sfxArm).
 afterRender.push(() => {
   const b = $('strike'); if (b) sfxArm(b, 'stamp');
+  const pin = $('pin'); if (pin) sfxArm(pin, 'done');
   document.querySelectorAll('#view [data-a=ms]').forEach(m => sfxArm(m, 'keepsake'));
 });

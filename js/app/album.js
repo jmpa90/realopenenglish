@@ -97,7 +97,7 @@ function dayPage(day) {
     return `${frameEl(stampEl(s))}<h3 class="day-t">${esc(c.t || L.BUILT_NAMES[w.b] || '')}</h3>
       <div class="entry">${sayLine(s.ci)}</div>
       ${info.phrases.length ? `<div class="also-said">${info.phrases.map(p => line(p)).join('')}</div>` : ''}
-      ${talk ? `<div class="tnote"><p><b>Con tu profe</b> · ${esc(noteLine(c))}</p>${c.note && c.note.comment ? `<p class="soft">«${esc(c.note.comment)}»</p>` : ''}</div>` : ''}
+      ${talk ? `<div class="pcq">${postcardEl(s.ci)}</div>` : ''}
       <p class="day-acts">${w.b === 'vuelta' ? '' : `<button class="btn btn-ghost btn-sm" data-a="start" data-v="${esc(c.lesson)}">Repetir esta clase</button>`}
         <button class="link small" data-a="openClass" data-v="${s.ci}">Ver la clase completa</button></p>`;
   };

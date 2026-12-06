@@ -106,6 +106,8 @@ module.exports = {
     const done = await check('camila tutor recorded');
     has(done, 'Te fue más o menos.'); has(done, 'La que más te costó: I have a cat. Vuelve en tu próximo repaso.');
     assert.ok(!/\d de \d|\.\./.test(done), done);
+    // the talk arrives as a postcard, pinned to her page with one tap (docs/ux-bitacora.md, phase 3); then «Continuar»
+    await page.locator('#pin').click();
     // after the spoken class, home: no animal, no starting point, no hour (tester round 1, decision 3)
     await page.locator('#cnext').click();
     await page.locator('#classCard').getByText('Lo que hago por mi mascota').waitFor();

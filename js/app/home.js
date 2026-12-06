@@ -201,9 +201,9 @@ views.hoy = () => {
   return `${first ? tutorFlow(last) : ''}<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver tu álbum.">${avatarPic(a.id, 'md')}</button>` : ''}
       <p class="hi">${h < 12 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'}, ${esc(user.name)}</p></div>
       ${ui.flash ? `<div class="notice">${ui.flash}</div>` : ''}
-      ${gen.kind === 'new' ? gen.html : ''}${todayPage({ first, offer, card: classCard() })}
+      ${gen.kind === 'new' ? gen.html : ''}${todayPage({ first, offer, card: classCard(), postcard: !first && c && (c.note || c.self) && c.date === today() ? tutorFlow(last) : '' })}
       <div class="side">${saidBlock()}</div>
-      ${!first && c && (c.note || c.self) ? tutorFlow(last) : ''}
+      ${!first && c && (c.note || c.self) && c.date !== today() ? tutorFlow(last) : ''}
       ${unitHome()}${gen.kind === 'new' ? '' : gen.html}${own}
       ${more.trim() ? `<p class="more-row"><button class="btn btn-quiet full" id="moreBtn" data-a="more" aria-expanded="${!!ui.more}" aria-controls="moreOpts">${ui.more ? 'Menos opciones' : 'Más opciones'}</button></p>
         ${ui.more ? `<div id="moreOpts">${more}</div>` : ''}` : ''}`;

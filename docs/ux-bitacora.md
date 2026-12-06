@@ -115,6 +115,25 @@ Departures in phase 2:
 3. A learner who once chose what the animal wears keeps that choice in the profile, and it still counts; nothing on the
    page changes it now.
 
+**Phase 3, the tutor's postcard (live).**
+- Back from ChatGPT, «¡Volviste!» still sits on top of home. After the two taps (or the summary brought), the talk
+  arrives as a postcard (`postcardEl` in `js/app/handoff.js`): «Tu conversación con tu profe», or «Postal de tu profe»
+  when the summary came, with the words the card always said (what came out well, what comes back in the review, «Tu
+  profe anotó: «…»», or how it went and the phrase that was hardest), «Para: Ana · Mi bitácora» and a stamp box.
+- «Guardar la postal en mi bitácora», in the bar, pins it with tape (while it waits, the tabs step aside, as at the end of
+  a class, so the bar is not under them). On the first talk the special stamp «MI PROFE»
+  lands in the box with the thunk under the finger (the hidden switch on an iPhone), and the `keepsake` cue follows
+  (`done` on a later talk); a screen reader hears «Tu postal quedó en tu bitácora.». Then the page's own ending: «Hoy
+  hiciste tu clase y además conversaste con tu profe. Lo que sigue: …» and «Continuar». «¿Quieres seguir
+  conversando?» stays under the postcard, and a longer talk's new summary still comes in there.
+- It stays pinned to the day of its class: on today's page under the class's stamp, on that day's page in «Mi
+  bitácora», and, when the last class with a talk is from another day, under today's page as the card was. A reload
+  before the pin loses nothing: the postcard is simply pinned. Nothing new is stored.
+
+Departures in phase 3:
+1. The postcard keeps the card's own sentences («Guardé el resumen de tu profe.», «Estas ya te salen: …») rather than
+   the prototype's shorter «Te salieron: …», so what the page said about the talk does not change.
+
 ## Why a notebook fits these two learners
 
 - **B.** Stamp albums and postmarks belong to his generation. A postmark marks a day without making a game of it. Each
