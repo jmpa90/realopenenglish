@@ -1,5 +1,5 @@
 {
-  "version": "k6",
+  "version": "k7",
   "about": "What the audio in the bucket was made with. A change of model, voice, speeds, pauses, loudness or encoder settings needs a new 'version': the pipeline then renders everything again into audio/<version>/ and the page (AUDIO_DIR in js/app/audio.js) is pointed at it. 'voice_b' is the second person of a conversation (sentences marked voice 'b').",
   "model_card": "https://huggingface.co/hexgrad/Kokoro-82M (Kokoro-82M v1.0, Apache-2.0)",
   "model": {
@@ -18,27 +18,13 @@
   "normal_speed": 0.9,
   "slow": {
     "speed": 0.65,
-    "ladder": [
-      [
-        0.65,
-        false
-      ],
-      [
-        0.65,
-        true
-      ],
-      [
-        0.6,
-        true
-      ]
-    ],
     "min_ratio": 1.75,
     "stretch_to": 1.8,
-    "stretch_floor": 0.6,
+    "stretch_floor": 0.5,
+    "gate": 1.7,
     "every": 2,
     "short": 4,
-    "why": "k1 slow (0.75) was 1.3 to 1.6 times the normal length and a learner could not tell them apart. k4: normal is 0.9 (beginners found 1.0 fast); slow is 0.65 with a comma between word groups (before every word in phrases of four words or fewer, never after a/the/to/of...), so the model makes the pauses itself; where that stays under 1.75 times the normal length, the model's pauses grow (up to 0.4 s), then commas before every word, then 0.6; a single word or an article and its noun is stretched at the same pitch (ffmpeg atempo) to 1.8 times (render.py slow_take). Inserting silence into the model's audio cut through sounds; the model slurs under 0.6 ('c-cuck' for 'cook'); it sounded a vowel before the first word at slow speeds (render.py clean_onset).",
-    "pause_cap": 0.4
+    "why": "The learner hears slow as slow when the words themselves are slower, not only the silence between them. k1 slow (0.75) was 1.3 to 1.6 times the normal length; k6 counted the model's pauses and the silence around the words, and its words were 1.4 to 1.8 times as long as normal (1.44 to 1.59 for single words). k7: the model reads the text with a comma between word groups at 0.65 (it makes the pauses itself), then the audio is stretched at the same pitch (ffmpeg atempo) until the time with sound, pauses left out, is 1.8 times the normal file's (render.py, 'min_ratio' 1.75 to stop, never below 'stretch_floor' of the speed); tools/audio/measure.py fails any slow file under 'gate' times its normal file, in either format. Below 0.6 the model slurs ('c-cuck' for 'cook'), so the rest of the slowing is the stretch."
   },
   "loudness": {
     "lufs": -15.9,
