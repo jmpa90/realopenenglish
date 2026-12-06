@@ -205,6 +205,7 @@
     #view[data-v=onb]:has(#obAbout) > .fwd { order: 9; }
     /* the bar's two buttons: «Atrás» keeps its word, and the main one takes a row of its own rather than four lines */
     .fwd > .nav-row { flex-wrap: wrap; margin-top: 0; }
+    .fwd > .nav-row > .btn-ghost { flex: none; }
     .fwd > .nav-row > .grow { flex: 1 1 7rem; }
   }
   .flow .badge.demo { display: none; }
@@ -806,8 +807,9 @@
     .chip { min-height: min(var(--tap), 48px); padding: min(.5rem, 8px) min(1rem, 16px); }
     .chips, .row { gap: min(.6rem, 9.6px); }
     .opt { min-height: min(3.6rem, 57.6px); padding: min(.75rem, 12px) min(1rem, 16px); }
+    .nopt { min-height: min(3.75rem, 60px); }
     .line { padding: min(.8rem, 12.8px) 0; }
-    #tutorExplain .opt { padding: min(.5rem, 8px) min(.9rem, 14.4px); min-height: min(3rem, 48px); line-height: 1.2; }
+    #tutorExplain .opt { padding: min(.5rem, 8px) min(.9rem, 14.4px); min-height: min(3rem, 48px); }
     .rung { gap: min(.75rem, 12px); }   /* «Tus momentos»: the words keep their room beside the number and the stamp (p3) */
     .rung .n { width: min(2.25rem, 36px); height: min(2.25rem, 36px); }
     .st.xs { --stw: min(2.8rem, 44.8px); }
@@ -821,7 +823,6 @@
     .wrap:has(#cdone) { padding-top: min(.75rem, 12px); }
     /* the first run */
     .nav-row { margin-top: min(1.5rem, 24px); gap: min(.75rem, 12px); }
-    .nav-row > .btn-ghost { flex: none; }   /* «Atrás» keeps its whole word (tester round 3, p1) */
     .dots { margin: min(.4rem, 6.4px) 0 min(1.25rem, 20px); }
     .dots i { height: min(.75rem, 12px); }
     textarea.field { min-height: min(7.5rem, 160px); }
@@ -833,6 +834,7 @@
     #screen .card { margin-bottom: min(.75rem, 12px); }
     #screen .phrase { padding: min(1rem, 16px) min(1.1rem, 17.6px); }
     #screen .phrase .en { margin: min(.2rem, 3.2px) 0 min(.5rem, 8px); }
+    #screen .qcard { padding: min(.8rem, 12.8px) min(.9rem, 14.4px); margin-bottom: min(.5rem, 8px); }
     .speeds { gap: min(.75rem, 12px); margin-bottom: min(.4rem, 6.4px); }
     .speeds .btn { min-height: min(3.5rem, 56px); }
     .fwd { margin-top: min(1rem, 16px); padding-top: min(.7rem, 11.2px); padding-bottom: max(min(.6rem, 9.6px), env(safe-area-inset-bottom)); }
