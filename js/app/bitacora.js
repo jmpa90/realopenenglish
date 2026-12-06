@@ -75,6 +75,7 @@ function todayPage(o) {
   return `<section class="page today" id="todayPage" aria-labelledby="pageH"><span class="ribbon" aria-hidden="true"></span>${pageHead(day, place, o.first ? 'h2' : 'h1')}
     ${when ? `<p class="small soft" id="whenLine">Quedamos ${when[0] === day ? 'hoy' : 'mañana'} ${esc(when[1])}</p>` : ''}${moved}
     ${stamps || (o.offer ? frameEl('') : '')}${o.postcard || ''}${alsoEl(day, 'También hoy, en tu bitácora:')}${marksEl(day)}
+    ${mine.length || bitaSpecials().some(s => s.d === day) ? shareBtn('day:' + day, 'Compartir esta página') : ''}
     ${o.card ? `<div class="${mine.length ? 'later' : 'next'}">${o.card}</div>` : ''}</section>`;
 }
 

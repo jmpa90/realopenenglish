@@ -66,6 +66,7 @@ function weekPage(wk) {
       <ol class="rows">${rows.join('')}</ol>
       ${done && wk < L.LAST_UNIT ? `<p class="next-week">La próxima semana: «${esc(L.UNIT_NAMES[wk])}».</p>` : ''}
       ${done && wk === L.LAST_UNIT ? '<p class="next-week">Terminaste las doce semanas.</p>' : ''}</section>
+    ${mine.length ? shareBtn('week:' + wk, 'Compartir esta semana', 'weekShare') : ''}
     ${prev || after ? `<nav class="pager" aria-label="Otras semanas">${prev ? `<button class="btn btn-ghost" data-a="bweek" data-v="${prev}">${icon('arrow-left')}Semana ${prev}</button>` : '<span></span>'}
       ${after ? `<button class="btn btn-ghost" data-a="bweek" data-v="${after}">Semana ${after}${icon('arrow-right')}</button>` : ''}</nav>` : ''}`;
 }
@@ -106,7 +107,7 @@ function dayPage(day) {
       ${cs.map(one).join('<hr class="cut">')}
       ${sp.length ? `<div class="also"><p class="small soft">${cs.length ? 'También ese día, en tu bitácora:' : 'Ese día, en tu bitácora:'}</p>${sp.map(s => `<div class="also-row">${stampEl(s, { small: true })}
         <div><p><b>${esc(B.cap(s.what))}</b></p>${s.w ? `<p class="small soft">«${esc(s.w)}»</p>` : ''}</div></div>`).join('')}</div>` : ''}
-      ${marksEl(day)}</section>`;
+      ${marksEl(day)}${cs.length || sp.length ? shareBtn('day:' + day, 'Compartir esta página') : ''}</section>`;
 }
 
 /* ---------- What «Mi avance» said, kept ---------- */
