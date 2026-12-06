@@ -3,7 +3,7 @@
    screen the way on is on its first screen, inside the screen, above the tabs and above a step's bar, and it is what a
    tap there reaches. The same at the phone's own text size. */
 'use strict';
-const { assert, BASE, clean, firstRun, has, open, SET, targets } = require('../helpers');
+const { assert, BASE, clean, has, open, SET, targets } = require('../helpers');
 const { fakeSynth } = require('./24-audio-and-forward');
 
 const WHATSAPP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/24.20.79';
@@ -89,14 +89,39 @@ module.exports = {
     await page.locator('#screen').waitFor();
     assert.strictEqual((await page.evaluate(() => JSON.parse(localStorage.getItem('ye-lesson')))).id, 'reading-2', 'the class title starts the class');
 
+    // M4. B's first run at 200 %: the landing's button started 191 px under the first screen, and on «Cuéntame qué te
+    // gusta» the box to write in was 246 px under the bar. Now the landing's button follows its heading, the box follows
+    // the question, and «Atrás» keeps its whole word.
+    await page.context().close(); page = T.page = await open(T.browser, Object.assign({ userAgent: WHATSAPP, font: 200 }, SE));
+    await page.context().addInitScript(fakeSynth, 'long');
+    await page.goto(BASE + '/');
+    await page.locator('#view .hero [data-a=guest]').waitFor();
+    let where = 'the landing at 200 %';
+    await clean(page, where); await targets(page, where);
+    await onFirstScreen(page, '#view [data-a=guest]', where);
+    await page.locator('#view [data-a=guest]').first().click();
+    await page.locator('#obName').waitFor();
+    where = '«¿Cómo te llamas?» at 200 %';
+    await clean(page, where);
+    for (const s of ['#obName', '#obNext']) await onFirstScreen(page, s, where);
+    await page.fill('#obName', 'Raúl'); await page.locator('#obNext').click();
+    await page.locator('#obAbout').waitFor();
+    where = '«Cuéntame qué te gusta» at 200 %';
+    await clean(page, where);
+    for (const s of ['#obAbout', '#obNext', '[data-a=obBack]']) await onFirstScreen(page, s, where);
+    await page.fill('#obAbout', B_ABOUT); await page.locator('#obNext').click();
+    await page.locator('#obNext', { hasText: 'Empezar mi primera clase' }).waitFor();
+    where = 'the topics at 200 %';
+    await clean(page, where); await targets(page, where);
+    await onFirstScreen(page, '#obNext', where);
+    assert.deepStrictEqual(await page.locator('.fwd button').evaluateAll(els => els.filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.innerText)), [], where + ': a word wider than its button (p1)');
+    await page.locator('#obNext').click();
+
     // M2. Class 1's first phrase at 200 %: «Lento», «Normal» and what to do sat under the bar, and nothing played. Now the
     // phrase plays by itself (the tap that started the class allows sound), the English plays it too, and the two speeds
     // and the line that says what to do are on the first screen, over «Ya la dije».
-    await page.context().close(); page = T.page = await open(T.browser, Object.assign({ userAgent: WHATSAPP, font: 200 }, SE));
-    await page.context().addInitScript(fakeSynth, 'long');
-    await firstRun(page, { name: 'Raúl', about: B_ABOUT, stay: true });
     await page.locator('#screen[data-t=phrase]').waitFor();
-    let where = 'class 1, the first phrase, at 200 %';
+    where = 'class 1, the first phrase, at 200 %';
     await clean(page, where);
     for (const s of ['#said', '#screen .speeds [data-m=slow]', '#screen .speeds [data-m=normal]', '#sayInvite', '#screen .phrase .en']) await onFirstScreen(page, s, where);
     await page.waitForFunction(() => window.__spoken.length >= 2, null, { timeout: 15000 });

@@ -186,6 +186,27 @@
   .cta .peek { position: absolute; right: 1.25rem; bottom: calc(100% - 5px); width: min(6.25rem, 26vw); height: calc(min(6.25rem, 26vw) * .78); overflow: hidden; pointer-events: none; }
   /* The height is set, not an aspect-ratio: Safari let the picture grow the box over the last line of the text above. */
   .cta .peek img { display: block; width: 100%; }
+  /* Large text (tester round 3, M4): the first run's way on comes first. On the landing the button follows the heading,
+     with its line «Es gratis…» under it, and the badge and the paragraph after them; on «Cuéntame qué te gusta» the box
+     to write in follows the question, with why «Continuar» is off, and the explanation after them. */
+  .wrap { container: site / inline-size; }
+  @container site (max-width: 17rem) {
+    .hero { display: flex; flex-direction: column; }
+    .hero > * { order: 5; }
+    .hero > h1 { order: 1; }
+    .hero > .cta, .hero > .cta + p { order: 2; }
+    .hero > .badge { order: 3; align-self: flex-start; margin-top: .6rem; }
+    #view[data-v=onb]:has(#obAbout) { display: flex; flex-direction: column; }
+    #view[data-v=onb]:has(#obAbout) > * { order: 5; }
+    #view[data-v=onb]:has(#obAbout) > .dots { order: 1; }
+    #view[data-v=onb]:has(#obAbout) > h1 { order: 2; }
+    #view[data-v=onb]:has(#obAbout) > #obAbout { order: 3; }
+    #view[data-v=onb]:has(#obAbout) > .why { order: 4; margin: .4rem 0 0; }
+    #view[data-v=onb]:has(#obAbout) > .fwd { order: 9; }
+    /* the bar's two buttons: «Atrás» keeps its word, and the main one takes a row of its own rather than four lines */
+    .fwd > .nav-row { flex-wrap: wrap; margin-top: 0; }
+    .fwd > .nav-row > .grow { flex: 1 1 7rem; }
+  }
   .flow .badge.demo { display: none; }
   .flow .top { padding: .25rem 0; min-height: 3.25rem; }
   .flow .logo { font-size: 1.25rem; }
@@ -596,6 +617,13 @@
     #classCard h3 { margin: min(.5rem, 8px) 0 min(.6rem, 9.6px); }
     .nav { padding-top: min(.35rem, 5.6px); padding-bottom: calc(min(.35rem, 5.6px) + env(safe-area-inset-bottom)); }
     .nav button { min-height: min(3.6rem, 57.6px); padding: min(.35rem, 5.6px) .2rem; }
+    /* the first run */
+    .nav-row { margin-top: min(1.5rem, 24px); gap: min(.75rem, 12px); }
+    .nav-row > .btn-ghost { flex: none; }   /* «Atrás» keeps its whole word (tester round 3, p1) */
+    .dots { margin: min(.4rem, 6.4px) 0 min(1.25rem, 20px); }
+    .dots i { height: min(.75rem, 12px); }
+    textarea.field { min-height: min(7.5rem, 160px); }
+    .field { min-height: min(3.4rem, 54.4px); padding: min(.625rem, 10px) min(1rem, 16px); }
     /* a step of a class */
     .wrap:has(#view[data-v=lesson]) { padding-top: min(.75rem, 12px); }
     .lhead { gap: min(.75rem, 12px); }
