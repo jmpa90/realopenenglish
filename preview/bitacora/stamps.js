@@ -134,7 +134,13 @@ window.ST = (() => {
   function post(d) {
     const id = 'st' + (++uid), m = motifOf(d), wide = d.kind === 'special';
     const W = wide ? 240 : 200, H = wide ? 200 : 240, P = 16, pw = W - 2 * P, ph = H - 2 * P - 40;
-    const paper = d.kind === 'week' ? '#fff3c4' : '#fff', sc = Math.min(pw, ph) / 120 * 1.04;
+    const paper = d.ed ? '#fff7e8' : d.kind === 'week' ? '#fff3c4' : '#fff', sc = Math.min(pw, ph) / 120 * 1.04;
+    // «Edición especial»: a ribbon across the upper corner, a dotted gold frame and two sparkles, drawn last (the page
+    // reveals this group a moment after the strike).
+    const ed = d.ed ? `<g class="ed"><g mask="url(#${id}m)"><path d="M0 42L42 0h24L0 66z" fill="${HOT}"/>
+      <text transform="translate(27 27) rotate(-45)" text-anchor="middle" dy="3.6" font-family="${FONT}" font-weight="800" font-size="10.5" letter-spacing="1.2" fill="#fff">ESPECIAL</text></g>
+      <rect x="${P - 7}" y="${P - 7}" width="${pw + 14}" height="${H - 2 * P + 14}" rx="5" fill="none" stroke="${SUN2}" stroke-width="2.6" stroke-dasharray="0.5 5.5" stroke-linecap="round"/>
+      ${sparkle(W - P - 2, P + 6, 9, SUN)}${sparkle(P + 10, H - P - 30, 6, SUN)}</g>` : '';
     const mx = P + (pw - 120 * sc) / 2, my = P + (ph - 120 * sc) / 2;
     const cap = String(d.caption || '').toUpperCase(), fs = cap.length > 13 ? 15 : cap.length > 10 ? 18 : 21;
     // A margin of 6 around the paper keeps its shadow, which follows the perforation, inside the picture.
@@ -147,8 +153,12 @@ window.ST = (() => {
       <rect x="${P}" y="${P}" width="${pw}" height="${ph}" rx="3" fill="${m.tint}"/>
       <g clip-path="url(#${id}c)"><g transform="translate(${mx.toFixed(1)} ${my.toFixed(1)}) scale(${sc.toFixed(3)})">${m.draw()}</g></g>
       <rect x="${P}" y="${P}" width="${pw}" height="${ph}" rx="3" fill="none" stroke="${INK}" stroke-width="2.5"/>
-      <text x="${W / 2}" y="${H - P - 12}" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="${fs}" letter-spacing="1.5" fill="${INK}">${esc(cap)}</text></svg>`;
+      <text x="${W / 2}" y="${H - P - 12}" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="${fs}" letter-spacing="1.5" fill="${INK}">${esc(cap)}</text>${ed}</svg>`;
   }
+  // A special edition not lived yet, in the album: the shape of a stamp in dots and a star, nothing of its picture.
+  const ghost = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 212 252" class="ghost-svg" aria-hidden="true" focusable="false">
+    <rect x="2" y="2" width="196" height="236" rx="8" fill="#fffdf8" stroke="#a69c8e" stroke-width="4.5" stroke-dasharray="0.5 11" stroke-linecap="round"/>
+    <path d="M100 82l9 22 23 2-17 15 5 23-20-12-20 12 5-23-17-15 23-2z" fill="none" stroke="#a69c8e" stroke-width="4" stroke-linejoin="round"/></svg>`;
 
   /* ---------- the ink: a worn rubber impression (speckles where the ink did not take) ---------- */
   const speckle = (id, seed) => `<filter id="${id}" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${seed}" result="n"/>
@@ -198,12 +208,18 @@ window.ST = (() => {
         <g fill="${col}" stroke="none" font-family="${FONT}" font-weight="800" text-anchor="middle"><text x="100" y="76" font-size="15" letter-spacing="3">★ ${esc(d.sub || cap)} ★</text>
         <text x="100" y="116" font-size="29" letter-spacing="1">${esc(d.big || '')}</text><text x="100" y="146" font-size="14" letter-spacing="1.5">${date}</text></g>`;
     }
+    // «Edición especial» in ink: a second ring of gold dots that follows the stamp's shape, and four small stars.
+    const ring = shape === 'box' ? ['<rect x="2" y="14" width="196" height="172" rx="20"/>', [[6, 18], [194, 18], [6, 182], [194, 182]]]
+      : shape === 'hex' ? ['<path d="M100 -2l95 53v98l-95 53-95-53V51z"/>', [[100, 6], [100, 194], [8, 100], [192, 100]]]
+      : shape === 'week' ? ['<rect x="1" y="22" width="198" height="156" rx="16"/>', [[6, 28], [194, 28], [6, 172], [194, 172]]]
+      : ['<circle cx="100" cy="100" r="97"/>', [[18, 22], [182, 22], [18, 178], [182, 178]]];
+    const ed = d.ed ? `<g class="ed" fill="none" stroke="#b7791f" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.5 7">${ring[0]}
+      ${ring[1].map(([x, y]) => `<path d="M${x} ${y - 8}l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z" fill="#b7791f" stroke="none"/>`).join('')}</g>` : '';
     return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" width="200" height="200" class="stamp-svg ink-svg" aria-hidden="true" focusable="false">
       <defs>${speckle(id + 'f', ((d.seed || 0) * 7 + 5) % 97)}<style>#${id} .inked *{fill:none;stroke:${col};stroke-width:3px}#${id} .inked .solid{fill:${col};stroke:none}#${id} .inked .bg,#${id} .inked .dots{display:none}</style></defs>
-      <g id="${id}" filter="url(#${id}f)" fill="none" stroke="${col}" opacity=".9" transform="rotate(${d.tilt || 0} 100 100)">${body}</g></svg>`;
+      <g id="${id}" filter="url(#${id}f)" fill="none" stroke="${col}" opacity=".9" transform="rotate(${d.tilt || 0} 100 100)">${body}</g>${ed}</svg>`;
   }
 
-  /* ---------- the postcard from the tutor: its stamp box is the place of a stamp ---------- */
   const SKINS = { post, ink };
-  return { post, ink, postmark, draw: (skin, d) => (SKINS[skin] || post)(d), motifOf, M, INK };
+  return { post, ink, postmark, ghost, draw: (skin, d) => (SKINS[skin] || post)(d), motifOf, M, INK };
 })();

@@ -22,7 +22,13 @@ music, digital marketing, data) and B (older, iPhone, WhatsApp, zero English; wa
   - «Mi avance» becomes «Mi bitácora».
   - Retire the keepsake lines, «Mi animal»'s list and its wear/swap, «Tu camino», the «Tu bitácora» list and the week
     strip of days. Two of these need the owner's OK (open questions below).
-- **Effort:** about 8 to 11 agent-days in five phases, each shippable alone. No backend work and no new stored value.
+- **Surprises (intermittent reinforcement), added at the owner's question:**
+  - every class gets its stamp, always;
+  - a «Edición especial» of the stamp comes only after real learning behaviours, on a seeded schedule;
+  - about one class in five that brings no edition ends with a short postcard about the learner's interests;
+  - there are no loot boxes, timers or streaks (section «Sorpresas»).
+- **Effort:** about 11 to 15 agent-days in six phases, each shippable alone. No backend work. The only new stored value
+  is the edition a class got (`c.ed`).
 
 ## Why a notebook fits these two learners
 
@@ -54,8 +60,11 @@ music, digital marketing, data) and B (older, iPhone, WhatsApp, zero English; wa
    - The prototype keeps the brief's version as a switch, «Las doce semanas (para comparar)», so the owner can judge.
    - The six dotted places of the current week are allowed: they are the week's classes, which «Mi avance» already
      lists. The week's own stamp is never announced.
-2. **There are no "rarer" stamps.** The special stamps (the first talk with the tutor, a moment, «De vuelta») have no
-   tiers, no rarity and no count. Content plan §8 puts it this way: a keepsake measures nothing.
+   - The one exception came later, at the owner's request: the six kinds of special edition appear in the album as
+     dotted shapes with a plain hint («Sorpresas»).
+2. **The memory stamps have no tiers.** The special stamps (the first talk with the tutor, a moment, «De vuelta») keep
+   no rarity and no count. Content plan §8 puts it this way: a keepsake measures nothing. Rarity lives only in the
+   special editions, which reward learning behaviours («Sorpresas»).
 3. **The learner strikes the postmark.** iOS 26.5 stopped a script from playing the switch haptic. Only a real tap on
    the hidden switch still does (`preview/interactions/haptics.html`, `kit.js`). So nothing can vibrate when the stamp
    lands by itself.
@@ -109,7 +118,7 @@ the days away: there is no calendar, so they leave no hole.
   opens on this week and has the album above it. The prototype shows «Mi semana» and «Mi álbum» as two tabs only to
   make both easy to reach.
 
-## Every element read from the profile (no new server state)
+## Every element read from the profile (one stored value: the editions)
 
 | Element | From | Stored? |
 |---|---|---|
@@ -126,11 +135,14 @@ the days away: there is no calendar, so they leave no hole.
 | A moment's stamp | `user.ms[id]` (`d`, and `w` in the learner's words) | no |
 | «De vuelta» | a class record `vuelta-uN` (`R.comeback`, 14 days) | no |
 | The ink marks of a day | `user.log` entries with `u` (song, video, audio, game, talk) | no |
+| A special edition | decided once when the class ends, from the behaviours since the last class ended («Sorpresas») and a seeded draw | yes: `c.ed`, two letters, plus the key of a recalled phrase. Only on the classes that got one |
+| A surprise postcard | the same seeded draw, recomputed; the postcard is the next of the learner's topics | no |
 | The share picture | all of the above, drawn on a canvas in the browser | no, nothing is uploaded |
 | The skin | none: one skin ships | no |
 
 A reload during the ritual loses nothing, because a class that is done is a struck stamp. The profile's 30 kB budget
-(`R.fit`) is untouched, since no field is added.
+(`R.fit`) is barely touched: the editions add about 20 bytes to a class that got one, well under 1 kB over twelve
+weeks.
 
 ## Stamps: the kinds and their pictures
 
@@ -175,6 +187,8 @@ special stamps. That costs layered images inside a stamp and in the share pictur
   conversación. Martes 1 de diciembre.»
 - **Nothing is read twice.** The caption and the postmark live inside the picture.
 - **The strike is announced** through one live line, and the focus moves to «Continuar» (as in the lesson player).
+  A special edition adds «, edición especial» to the stamp's label and «Edición especial: …» to that line.
+- **The editions are words too.** The album's silhouettes are hidden from VoiceOver, and their name and hint are text.
 - **Names match what is on screen.** A day is opened by the class's title, which is a real button whose name is its
   text (axe's `label-content-name-mismatch`). The stamp beside it is a labelled picture that a finger can also tap.
 - **Large text** was tested at 149 % (an older learner's phone) and 200 % on 375 × 667.
@@ -201,7 +215,10 @@ special stamps. That costs layered images inside a stamp and in the share pictur
   in-app browsers of WhatsApp, Instagram or Facebook. «Sonidos» turns sound and vibration off together.
 - **iPhone haptics:** the kit's hidden switch (`arm`) under «Timbrar», «Guardar la postal…» and «Me pasó», and under
   the class's last tap. This needs iOS 18; inside WhatsApp it is unknown, and `haptics.html` is the test.
-- **Android haptics:** one `navigator.vibrate([20])` at the strike.
+- **Android haptics:** one `navigator.vibrate([20])` at the strike, and a special edition's own pattern,
+  `[10, 70, 10, 70, 26]`, at its reveal.
+- **A special edition plays the page's `ready` chime** (two notes, up a fourth) instead of `done`. The iPhone keeps the
+  strike's one haptic, since nothing is tapped to reveal it.
 - **Never:** a sound per stamp in the album, a fanfare, a sound for a day without a class, a buzz for anything wrong.
 
 ## What it is not
@@ -213,7 +230,104 @@ special stamps. That costs layered images inside a stamp and in the share pictur
 - No leaderboard, no comparison with anyone, no public profile. Sharing is a picture the learner sends.
 - No stamps for speed, accuracy or recall, since nothing is graded, and no stamp per phrase (no inflation).
 - No reminders that guilt ("¡no pierdas tu racha!").
+- No wheels, chests, loot boxes, timers, expiring rewards or notifications that tease a reward. The surprises reward
+  learning behaviours only («Sorpresas»).
 - No childish art: the stamps are adult illustrations.
+
+## Sorpresas (refuerzo intermitente)
+
+The owner asked how intermittent reinforcement applies here. The answer is a fixed base plus a variable layer that
+rewards real learning behaviours only. It never rewards opening the app, and nothing in it manipulates.
+
+**The base, always.** Every class gets its stamp and its postmark. Effort is always acknowledged, and in the first
+weeks this is what builds the habit.
+
+**«Edición especial».** A variant of the class's stamp.
+- **How it looks.** Warm paper, a dotted gold frame, an «ESPECIAL» ribbon across the corner and two sparkles. In ink it
+  is a second ring of gold dots that follows the stamp's shape, with four small stars.
+- **Its own reveal.** 0.45 s after the strike, the frame and ribbon come in and a light passes over the stamp.
+  - The page plays its two-note `ready` chime instead of `done`.
+  - Android vibrates its own pattern (10-70-10-70-26 ms). The iPhone keeps the strike's single haptic, because the
+    switch gives one haptic per tap and nothing is opened by a second tap.
+- **A line says what it was for, never a number.** For example: «Edición especial. Te acordaste de «I read science
+  fiction.», de ayer.»
+- **With reduced motion** the edition is simply there.
+
+| The behaviour | Its line | What it reads | Known |
+|---|---|---|---|
+| `r7` A «me acordé» 7 or more days after the phrase was learned | «Te acordaste de «I love cats.», que aprendiste hace 21 días.» | the hit in `recallResult` with `daysBetween(ph[k][0], today) >= 7`: the hit that sets `ph[k][3]`, counted by `L.recalled7`. The review brings old phrases back unannounced, so it comes on its own schedule and rewards retrieval itself | in the class («Recuerda») or the day's review |
+| `cl` All of a class's phrases said without replaying them | «Dijiste todas las frases de esta clase sin volver a escucharlas.» | the player's count of listens after each phrase's first play (in memory while the class runs) | in the class |
+| `fr` The first «me acordé» of a phrase from an earlier day | «Te acordaste de «I read science fiction.», de ayer.» | a hit on a phrase learned before today whose gap was still one day (`ph[k][1] === 1`): never remembered yet, or remembered again after a «todavía no» reset it. Both are worth marking | in the class or the day's review |
+| `mo` A real-life moment logged | «Anotaste un momento con inglés de verdad.» | `user.ms[id].d`, or a `user.log` entry with `u`, after the last class's day | the profile |
+| `tu` A talk with the tutor | «Conversaste con tu profe por voz.» | `note` or `self` on the previous class | the profile |
+| `bk` Coming back after three or more days without a class | «Volviste a tus frases.» (never the days away) | `daysBetween(last class's date, today) >= 3` | the profile |
+
+The behaviours since the last class ended are gathered when a class ends. When several happened, the line names the one
+that says most about learning, in the order `r7`, `cl`, `fr`, `mo`, `tu`, `bk`.
+
+**The schedule** (`surpriseFor` in `preview/bitacora/bitacora.js`):
+- In weeks 1 and 2, three classes in four that follow a behaviour get an edition: a small surprise in most classes.
+- From week 3, one in four.
+- **No droughts:** if no class of the week got one, the week's last class does whenever a behaviour happened, and «Tu
+  minuto» always has recalls.
+- At most one edition per class, and never two surprises in one ending: a postcard waits for another class.
+- **Seeded:** the draw is a hash of the learner (their first class's day and their name) and the class, mapped to
+  [0, 1). It is the same every time, so a reload never draws again.
+
+**What is stored.**
+- Three of the six behaviours (`r7`, `cl`, `fr`) are known only while the class runs. So the decision is made once,
+  when the class ends, and kept on the class: `c.ed`, two letters, plus the key of a recalled phrase.
+- That is about 20 bytes, only on the classes that got an edition, and travels with the profile like everything else.
+  No endpoint, table or job changes.
+- It is the only new value in the whole design. A postcard is recomputed from the same seed.
+
+**The album's mystery.**
+- «Ediciones especiales» lists the six kinds under «Aparecen de vez en cuando, después de algo que hiciste con tu
+  inglés.»
+  - A kind that has happened shows its latest stamp and its day.
+  - A kind not yet lived is the shape of a stamp in dots with a star, its name and a plain hint, for example «Aparece
+    cuando recuerdas una frase que aprendiste hace más de una semana.»
+  - There is no count ("2 de 6"), no progress bar and no lock.
+- **This bends the rule of `docs/avatars.md`** ("never a grey silhouette") for this one set, at the owner's request. It
+  follows the plan's own precedent: the eight moments are named in advance so a learner recognises them (content plan
+  §8). The hints name learning behaviours the same way; they do not name prizes.
+- **The hints say «Aparece cuando…» and never «Se gana…».** The walk forbids "gana", "ganar", "premio" and "colección"
+  on screens with keepsakes (`pictures()` in `tests/live/helpers.js`), because a keepsake is never a prize. The same
+  words stay out of the editions.
+- Everything else in the album still shows only what was lived.
+
+**Surprise postcards.**
+- About one class in five that brought no edition ends with a short postcard. It is seeded like the editions.
+- It holds two lines in English with their Spanish, from one of the learner's topics («De: Música y baile · Para: Ana»),
+  and stays on the day's page.
+- **Rules for their words:** original; true, or told as a story people tell ("People say…"); no country or group blamed
+  or praised; no dark subjects; A1–A2 English; the learner's own words where they fit (her cat, Mishi).
+- **In the app** they would be content files per topic, about four each, reviewed like lessons and with their audio
+  rendered like any phrase so they can be heard.
+- **The prototype's postcards for A:**
+  1. "Cats sleep twelve to sixteen hours a day. / Maybe Mishi is right."
+  2. "People say Beethoven could not hear the applause. / Someone turned him around to see the people clapping."
+  3. "In marketing, a CTA is a call to action. / It's the button that says: Try it now!"
+  4. "A group of cats is called a clowder. / Now you know a rare word."
+- **The prototype's postcards for B:**
+  1. "In 1872, sailors found a ship with nobody on board. / People still tell the story. Nobody knows what happened."
+  2. "The word "robot" comes from a play written in 1920. / Now robots are in many stories."
+  3. "There is a book, about 600 years old, that nobody can read. / People still try."
+  4. "The old robot read every book in the library. / Then it asked: what is a friend?" This is original, in the spirit
+     of the science fiction he reads, with none of its characters or text.
+
+**Why this is sound.**
+- Remembering a phrase a week later is the behaviour that makes it stay (retrieval practice). Rewarding it now and then
+  strengthens the habit of trying to remember, and a miss is never punished: the phrase just comes back, as now.
+- Each surprise says what real thing it celebrates. The base never depends on luck.
+
+**What it is not:**
+- no wheels, chests or loot boxes: nothing is spun, opened or tapped to reveal;
+- no timers and no reward that expires;
+- no streak that can be lost;
+- no points for opening the app;
+- no notification that teases a reward ("¡hoy podría tocarte…!");
+- no surprise that asks for more time or money.
 
 ## The two skins, and the recommendation
 
@@ -238,9 +352,10 @@ margin. A, who likes travel, loses little: her pictures are the same, now in col
 | 3. The postcard | `js/app/handoff.js`'s finished state becomes the postcard and «Guardar la postal en mi bitácora» | S, 1 |
 | 4. Share a page | `share.js` as in the prototype. A walk section renders the PNG in three engines. A real iPhone inside WhatsApp checks the share sheet | S, 1–2 |
 | 5. A picture for every topic | the 26 catalogue topics with one or two pictures each; interest rows and generated topics in type with about eight icons of their kinds | S–M, 1–2 |
+| 6. Sorpresas | The player tracks the three in-class behaviours. `L.surpriseFor` (Node-tested: seeded, at most one per class, at least one a week, a reload never changes a class's edition) and `c.ed`. The edition's frame for every stamp, the reveal and the album's «Ediciones especiales». Content agents write about four postcards per topic, with their audio. The walk checks the forbidden words on the album | M, 2–3, plus the postcards' content |
 
-The total is about 8 to 11 agent-days. There is no backend, no API spend and no new stored value. The week strip and
-the retired screens go in phases 1 and 2 if the owner agrees.
+The total is about 11 to 15 agent-days. There is no backend and no API spend. The only new stored value is `c.ed`. The
+week strip and the retired screens go in phases 1 and 2 if the owner agrees.
 
 ## Open questions for the owner (each with the default that applies)
 
@@ -252,24 +367,34 @@ the retired screens go in phases 1 and 2 if the owner agrees.
    stamps, and retire «Mi animal»'s wear/swap? Default: yes.
 5. **The shared picture carries the learner's first name?** Default: yes. They see the picture before sending it.
 6. **English captions on class stamps (CATS, MUSIC, HISTORY)?** Default: yes. They are words met in class.
+7. **The album's silhouettes of the six special editions** bend `docs/avatars.md`'s rule. Keep them? Default: yes, these
+   six only, with «Aparece cuando…» hints.
+8. **Who writes the surprise postcards?** Default: content agents, about four per topic, checked for facts like the
+   lessons.
 
 ## The prototype (`preview/bitacora/`)
 
 - **What it shows.** One class is simulated; everything around it is real. Each learner's days count back from today,
   so the postmark carries today's date. «Ajustes del prototipo» switches between:
-  - **A at the end of week 1:** her five classes, a day skipped without a mark, her first talk with the tutor and a
-    moment. Her class 6, «Tu minuto», closes the week.
-  - **B on day 2:** a rocket from yesterday (science fiction); today's class leaves a map (history). His first talk
-    with the tutor and the postcard can be tried live.
-  - **A back after 15 days:** «De vuelta».
+  - **A at the end of week 1:** her five classes, a day skipped without a mark, her first talk with the tutor, a
+    moment, three special editions and a postcard. Her class 6, «Tu minuto», closes the week. It ends with a surprise
+    postcard (Beethoven) and no edition: the behaviour happened and the draw said no, as it often will.
+  - **B on day 2:** a rocket from yesterday (science fiction). Today's class leaves a map (history), revealed as a
+    special edition because he remembered yesterday's phrase. His first talk with the tutor and its postcard can be
+    tried live.
+  - **A back after 15 days:** «De vuelta», as a special edition («Volviste a tus frases»). Her next class shows a recall
+    from 21 days before.
+  - The simulated class says what happened in it («En esta clase (simulado)»), so the surprise that may follow can be
+    read. The draw's salt is chosen so the three live classes show one of each surprise.
   - The two skins, the twelve-week album for comparison, a preview of reduced motion, and «Sonidos y vibración».
 - **Files.** `index.html`, `bitacora.css`, `bitacora.js` (the screens, the stamps read from a profile of the page's
   shape, the thunk), `stamps.js` (the art, both skins) and `share.js` (canvas, Web Share, the download fallback).
   - It reuses `../interactions/kit.js` and `kit.css` (cues, haptics, the lesson audio and its listen buttons) and the
     site's fonts and sound files.
   - It stores only `ye-bitacora-proto` in the browser.
-- **Size, gzipped.** The prototype's own files are 33 kB. With the shared kit they are 44 kB. The site's fonts (35 kB)
-  are cached, and two cues (`week`, `keepsake`) are fetched after the first tap. That is within the 60 kB budget.
+- **Size, gzipped.** The prototype's own files are 38 kB. With the shared kit they are 49 kB. The site's fonts (35 kB)
+  are cached, and three cues (`week`, `keepsake`, `ready`) are fetched after the first tap. That is within the 60 kB
+  budget.
 - **Sharing.** The picture is 1080 × 1350 PNG, about 0.3 MB.
   - It is made when the sheet opens, so «Enviar la imagen» calls `navigator.share({files})` inside the tap, which the
     share sheet requires.

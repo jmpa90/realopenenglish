@@ -62,29 +62,85 @@ window.BT = (() => {
   /* ---------- the two learners (neutral personas, docs/ux-two-learners.md), their days counted back from today ---------- */
   function seedA(away) {
     const d = n => addDays(TODAY, -(n + away));
-    return { name: 'Ana', door: 'otra-vez', own: [{ t: 'pets', w: 'gatos' }, { t: 'music', w: 'música clásica' }, { t: 'office', w: 'marketing digital', b: 1 }],
+    return { name: 'Ana', seed: away ? 'A2' : 'A', door: 'otra-vez', own: [{ t: 'pets', w: 'gatos' }, { t: 'music', w: 'música clásica' }, { t: 'office', w: 'marketing digital', b: 1 }],
       gen: { topic: 'gen-digital-marketing', name: 'Marketing digital', en: 'Digital marketing' },
       classes: [
-        { lesson: 'pets-1', date: d(6), t: 'Mi mascota y yo', n: 3 },
+        { lesson: 'pets-1', date: d(6), t: 'Mi mascota y yo', n: 3, pc: 0 },   // pc: a surprise postcard; ed: a special edition
         { lesson: 'gen-digital-marketing-2', date: d(5), t: 'Lo que hago en marketing', n: 3, self: { how: 'bien' },
           note: { ok: [1, 3], review: [2], comment: 'Me contaste de tu trabajo en marketing digital. «It\'s creative» te salió muy natural.' } },
-        { lesson: 'music-3', date: d(3), t: 'Hablemos de música', n: 3 },   // the day before had no class: it leaves nothing
-        { lesson: 'office-4', date: d(2), t: 'Por qué quiero hablar inglés', n: 3 },
-        { lesson: 'pets-5', date: d(1), t: 'Así es mi mascota', n: 3 }],
+        { lesson: 'music-3', date: d(3), t: 'Hablemos de música', n: 3, ed: 'tu' },   // the day before had no class: it leaves nothing
+        { lesson: 'office-4', date: d(2), t: 'Por qué quiero hablar inglés', n: 3, ed: 'mo' },
+        { lesson: 'pets-5', date: d(1), t: 'Así es mi mascota', n: 3, ed: 'fr', ede: { p: 'I have a cat.', n: 5 } }],
       ms: { caught_word: { d: d(2), w: 'en una serie dijeron «cats» y lo entendí' } },
       log: [{ d: d(3), w: 'video', u: 1 }, { d: d(1), w: 'song', u: 2 }] };
   }
   const SEED = {
     a: () => seedA(0),
     gap: () => seedA(15),
-    b: () => ({ name: 'Hernán', door: 'cero', own: [{ t: 'row:history', w: 'historia de la guerra' }, { t: 'reading', w: 'ciencia ficción' }], interests: ['history'],
+    b: () => ({ name: 'Hernán', seed: 'B', door: 'cero', own: [{ t: 'row:history', w: 'historia de la guerra' }, { t: 'reading', w: 'ciencia ficción' }], interests: ['history'],
       classes: [{ lesson: 'reading-1', date: addDays(TODAY, -1), t: 'Los libros y yo', n: 3 }], ms: {}, log: [] }) };
   const NEXT = { a: ['pets-6', 'pets-7'], gap: ['pets-6', 'pets-7'], b: ['my-interest-2', 'reading-3'] };
   const PERSONAS = [['a', 'A · al final de la semana 1'], ['b', 'B · día 2 de la semana 1'], ['gap', 'A · de vuelta tras 15 días']];
 
+  /* ---------- Sorpresas (docs/ux-bitacora.md): a fixed base, every class its stamp, and a variable layer that rewards real
+     learning only. A special edition of the class's stamp comes after one of six behaviours, on a seeded schedule; else,
+     about one class in five ends with a short postcard about the learner's interests. Never both in one ending. ---------- */
+  const ED = {
+    r7: { name: 'Una frase de hace más de una semana', hint: 'Aparece cuando recuerdas una frase que aprendiste hace más de una semana.', line: e => `Te acordaste de «${e.p}», que aprendiste hace ${e.n} días.` },
+    cl: { name: 'Una clase de corrido', hint: 'Aparece cuando dices todas las frases de una clase sin volver a escucharlas.', line: () => 'Dijiste todas las frases de esta clase sin volver a escucharlas.' },
+    fr: { name: 'Me acordé', hint: 'Aparece la primera vez que recuerdas una frase de otro día.', line: e => `Te acordaste de «${e.p}», ${e.n === 1 ? 'de ayer' : `de hace ${e.n} días`}.` },
+    mo: { name: 'Inglés de verdad', hint: 'Aparece cuando anotas un momento en que usaste inglés de verdad.', line: () => 'Anotaste un momento con inglés de verdad.' },
+    tu: { name: 'Conversaste con tu profe', hint: 'Aparece después de conversar con tu profe.', line: () => 'Conversaste con tu profe por voz.' },
+    bk: { name: 'De vuelta a tus frases', hint: 'Aparece cuando vuelves a tus clases después de unos días.', line: () => 'Volviste a tus frases.' } };
+  const ED_ORDER = ['r7', 'cl', 'fr', 'mo', 'tu', 'bk'];   // when several happened, the one that says most about learning
+  // Postcards: two lines in English with their Spanish, original, about what the learner likes. Nothing blames or praises a
+  // country or a group; the robots are in the spirit of the science fiction B reads, with none of its characters or text.
+  const POSTCARDS = {
+    a: [{ from: 'Gatos y mascotas', motif: 'catSleep', l: [['Cats sleep twelve to sixteen hours a day.', 'Los gatos duermen de doce a dieciséis horas al día.'], ['Maybe Mishi is right.', 'A lo mejor Mishi tiene razón.']] },
+      { from: 'Música y baile', motif: 'violin', l: [['People say Beethoven could not hear the applause.', 'Dicen que Beethoven no podía oír los aplausos.'], ['Someone turned him around to see the people clapping.', 'Alguien lo dio vuelta para que viera a la gente aplaudiendo.']] },
+      { from: 'Marketing digital', motif: 'laptop', l: [['In marketing, a CTA is a call to action.', 'En marketing, un CTA es un llamado a la acción.'], ["It's the button that says: Try it now!", 'Es el botón que dice: ¡Pruébalo ahora!']] },
+      { from: 'Gatos y mascotas', motif: 'cat', l: [['A group of cats is called a clowder.', 'En inglés, un grupo de gatos se llama «clowder».'], ['Now you know a rare word.', 'Ahora sabes una palabra poco común.']] }],
+    b: [{ from: 'Historia de la guerra', motif: 'map', l: [['In 1872, sailors found a ship with nobody on board.', 'En 1872, unos marineros encontraron un barco sin nadie a bordo.'], ['People still tell the story. Nobody knows what happened.', 'La gente todavía cuenta la historia. Nadie sabe qué pasó.']] },
+      { from: 'Libros y lectura', motif: 'robot', l: [['The word "robot" comes from a play written in 1920.', 'La palabra «robot» viene de una obra de teatro escrita en 1920.'], ['Now robots are in many stories.', 'Hoy los robots están en muchas historias.']] },
+      { from: 'Historia de la guerra', motif: 'book', l: [['There is a book, about 600 years old, that nobody can read.', 'Hay un libro de unos 600 años que nadie puede leer.'], ['People still try.', 'La gente todavía lo intenta.']] },
+      { from: 'Libros y lectura', motif: 'robot', l: [['The old robot read every book in the library.', 'El viejo robot leyó todos los libros de la biblioteca.'], ['Then it asked: what is a friend?', 'Después preguntó: ¿qué es un amigo?']] }] };
+  // What happened inside a (simulated) class: the page's player knows it when the class ends (a recall, no replay).
+  const DID = {
+    'b:my-interest-2': { fr: { p: 'I read science fiction.', n: 1 } },
+    'a:pets-6': { fr: { p: 'I love cats.', n: 6 }, cl: {} },
+    'gap:pets-6': { r7: { p: 'I love cats.', n: 21 } } };
+  /* A number in [0, 1) from the learner and the class (FNV-1a and a final mix): the same every time, so a reload never draws again. The
+     page would use a value of the learner that never changes (their first class's day and their name); the prototype
+     uses the persona and a salt chosen so that its three live classes show one of each: B's special edition, A's
+     postcard, and the special edition of A's return. */
+  const SALT = 'bitacora-44';
+  function roll(tag, u, lesson) {
+    let h = 0x811c9dc5;
+    for (const ch of `${SALT}|${tag}|${u.seed || u.name}|${lesson}`) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193); }
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;   // so "pets-6" and "pets-7" draw apart
+    return (h >>> 0) / 4294967296;
+  }
+  /* Decided once, when the class ends, and kept on the class (c.ed): the behaviours since the last class ended (a talk with
+     the tutor, a moment or the English of a day logged, a return after days without a class) and inside it (a recall, a
+     class without replays). Weeks 1–2: most classes; from week 3, about one in four; at least one a week; one a class. */
+  function surpriseFor(u, lesson) {
+    const prev = u.classes.filter(c => c.lesson !== lesson).pop(), since = prev ? prev.date : '';
+    const did = Object.assign({}, DID[st.persona + ':' + lesson] || {});
+    if (prev && (prev.note || prev.self)) did.tu = {};
+    // a moment, or the English of a day, logged after the last class's day (or today): counted once
+    if (Object.values(u.ms || {}).some(m => m.d > since || m.d === TODAY) || (u.log || []).some(e => e.u != null && (e.d > since || e.d === TODAY))) did.mo = {};
+    if (prev && daysBetween(prev.date, TODAY) >= 3) did.bk = {};
+    const kind = ED_ORDER.find(k => did[k]), w = whereOf(lesson);
+    const weekHas = u.classes.some(c => c.lesson !== lesson && c.ed && whereOf(c.lesson).u === w.u);
+    if (kind && (roll('ed', u, lesson) < (w.u <= 2 ? 0.75 : 0.25) || (w.k === 6 && !weekHas))) return { ed: kind, ede: did[kind] };
+    if (roll('pc', u, lesson) < 0.2) return { pc: u.classes.filter(c => c.pc != null).length };
+    return {};
+  }
+  const postcardsOf = () => POSTCARDS[st.persona === 'b' ? 'b' : 'a'];
+
   /* ---------- the prototype's settings and learners, kept in this browser only ---------- */
   const KEY = 'ye-bitacora-proto';
-  const st = (() => { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.v === 1) return s; } catch (e) {} return { v: 1, persona: 'a', skin: 'post', album: 'next', rm: 0, on: '', p: {} }; })();
+  const st = (() => { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.v === 2) return s; } catch (e) {} return { v: 2, persona: 'a', skin: 'post', album: 'next', rm: 0, on: '', p: {} }; })();
   if (st.on !== TODAY) { st.p = {}; st.on = TODAY; }   // a learner kept from another day starts again: their days count back from today
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
   const user = () => st.p[st.persona] || (st.p[st.persona] = SEED[st.persona]());
@@ -108,7 +164,7 @@ window.BT = (() => {
     return { kind: 'class', motif: base[0][nth % base[0].length], caption: base[1] };
   }
   function stampsOf(u) {
-    const out = u.classes.map((c, ci) => Object.assign({ ci, d: c.date, u: whereOf(c.lesson).u, k: whereOf(c.lesson).k, seed: ci * 3 + 1 }, artOf(u, ci)));
+    const out = u.classes.map((c, ci) => Object.assign({ ci, d: c.date, u: whereOf(c.lesson).u, k: whereOf(c.lesson).k, seed: ci * 3 + 1, ed: c.ed || '', ede: c.ede }, artOf(u, ci)));
     const t = u.classes.findIndex(c => c.note || c.self);   // the first talk with the tutor (L.livedAt 'tutor')
     if (t >= 0) out.push({ kind: 'special', motif: 'talk', caption: 'MI PROFE', d: u.classes[t].date, u: whereOf(u.classes[t].lesson).u, tutor: t, seed: 40, what: 'tu primera conversación con tu profe' });
     for (const m of MOMENTS) if (u.ms[m.id]) out.push({ kind: 'special', motif: m.art, caption: 'ME PASÓ', d: u.ms[m.id].d, u: weekOfDay(u, u.ms[m.id].d), ms: m.id, seed: 50 + MOMENTS.indexOf(m), what: m.name.charAt(0).toLowerCase() + m.name.slice(1) });
@@ -119,9 +175,22 @@ window.BT = (() => {
   const artName = s => (s.motif === 'type' ? `las palabras «${s.text}»` : ST.M[s.motif].name);
   function labelOf(s, dated) {
     const when = dated ? ` ${s.kind === 'special' ? cap(longDay(s.d)) : 'Timbrada el ' + longDay(s.d)}.` : ' Todavía sin fecha.';
-    if (s.kind === 'class') return `Estampilla de tu clase ${s.k}: ${artName(s)}.${when}`;
-    if (s.kind === 'week') return `Estampilla de ${s.what}: ${artName(s)}.${when}`;
-    return `Estampilla especial, ${s.what}: ${artName(s)}.${when}`;
+    const ed = s.ed ? ', edición especial' : '';
+    if (s.kind === 'class') return `Estampilla de tu clase ${s.k}${ed}: ${artName(s)}.${when}`;
+    if (s.kind === 'week') return `Estampilla de ${s.what}${ed}: ${artName(s)}.${when}`;
+    return `Estampilla especial, ${s.what}${ed}: ${artName(s)}.${when}`;
+  }
+  // The line under a special edition: what the learner did, never a count of anything.
+  const edText = s => (s.ed ? ED[s.ed].line(s.ede || {}) : '');
+  const edNote = (s, cls) => (s.ed ? `<p class="ed-note ${cls || ''}">${ic('sparkles')}<span><b>Edición especial.</b> ${esc(edText(s))}</span></p>` : '');
+  // A surprise postcard: from the learner's topic, two lines in English with their Spanish.
+  function surprisePc(u, ci, arriving) {
+    const c = u.classes[ci], p = c.pc != null ? postcardsOf()[c.pc % postcardsOf().length] : null;
+    if (!p) return '';
+    return `<article class="postcard surprise${arriving ? ' arriving' : ''}" aria-labelledby="sp${ci}"><span class="tape" aria-hidden="true"></span>
+      <div class="pc-msg"><h2 id="sp${ci}">Una postal para ti</h2>${p.l.map(x => `<p class="en" lang="en">${esc(x[0])}</p><p class="es">${esc(x[1])}</p>`).join('')}</div>
+      <div class="pc-side"><div class="pc-box"><span class="pc-plain" aria-hidden="true">${ST.draw(st.skin, { kind: 'class', motif: p.motif, caption: 'POSTAL', date: pmFull(c.date), seed: 7 + ci })}</span></div>
+      <p class="pc-to">De: ${esc(p.from)}<br>Para: ${esc(u.name)}</p></div></article>`;
   }
   const tiltOf = s => ((s.seed * 37) % 9) - 4;
   /* A stamp on the page. 'post': the picture, and the postmark once it has its date (compact on a small stamp).
@@ -152,14 +221,15 @@ window.BT = (() => {
 
   /* ---------- sound and touch: the thunk of the postmark, then the page's own cue (js/app/sounds.js rules) ---------- */
   K.BUZZ.stamp = [20];
+  K.BUZZ.edition = [10, 70, 10, 70, 26];   // Android: the reveal of a special edition has its own pattern
   const extra = { asked: false };
-  // The cues of a week and of a special stamp, fetched after the first tap like the kit's own.
+  // The cues of a week, a special stamp and a special edition, fetched after the first tap like the kit's own.
   document.addEventListener('pointerup', loadExtra, true); document.addEventListener('click', loadExtra, true);
   function loadExtra() {
     if (extra.asked || !K.fx.ctx) return;
     extra.asked = true;
     const ext = !K.APPLE && document.createElement('audio').canPlayType('audio/webm; codecs="opus"') ? 'webm' : 'mp3';
-    for (const n of ['week', 'keepsake']) fetch(`../../assets/sounds/${n}.${ext}`, { credentials: 'omit' }).then(r => (r.ok ? r.arrayBuffer() : null))
+    for (const n of ['week', 'keepsake', 'ready']) fetch(`../../assets/sounds/${n}.${ext}`, { credentials: 'omit' }).then(r => (r.ok ? r.arrayBuffer() : null))
       .then(b => b && new Promise((ok, no) => { const p = K.fx.ctx.decodeAudioData(b, ok, no); if (p && p.catch) p.catch(no); })).then(buf => { if (buf) K.fx.buf[n] = buf; }).catch(() => {});
   }
   /* A muted knock a phone's speaker can carry: a low body falling from 190 to 105 Hz and a short band of noise (the rubber
@@ -200,16 +270,17 @@ window.BT = (() => {
        at the bottom of the screen, as in a class (docs/ux-lesson-player.md), however large the text. */
     if ((ui.phase === 'ritual' || ui.phase === 'struck') && last) {
       const c = u.classes[last.ci], struck = ui.phase === 'struck';
-      const art = struck ? stampEl(last, { strike: true, cls: st.skin === 'ink' ? 'strike' : '' }) : stampEl(last, { undated: true, cls: 'land' });
+      const cls = [st.skin === 'ink' ? 'strike' : '', last.ed ? 'reveal' : ''].join(' ').trim();
+      const art = struck ? stampEl(last, { strike: true, cls }) : stampEl(Object.assign({}, last, { ed: '' }), { undated: true, cls: 'land' });
       return `<section class="page today ritual-page" aria-labelledby="pageH"><span class="ribbon" aria-hidden="true"></span>${head(TODAY, placeText(c.lesson))}
-        ${slot(art, true)}${struck ? `<div class="entry rise" id="said">${sayLine(c.lesson)}</div>` : ''}</section>
+        ${slot(art, true)}${struck ? `${edNote(last, 'rise late')}<div class="entry rise" id="said">${sayLine(c.lesson)}</div>${surprisePc(u, last.ci, true)}` : ''}</section>
         <div class="bar">${struck ? '<button class="btn btn-main full" id="goOn" data-a="goOn">Continuar</button>'
           : `<p class="lead">${last.kind === 'week' ? `La estampilla de tu semana ${last.u}` : last.kind === 'special' ? 'Tu estampilla de hoy: de vuelta' : 'Tu estampilla de hoy'}</p>
             <button class="btn btn-main full" id="strike" data-a="strike">Timbrar con la fecha de hoy</button>`}</div>`;
     }
     let page = '';
     if (todays.length) {   // today's classes, struck, each with its line
-      page = todays.map((s, i) => `${i ? '<hr class="cut">' : ''}${slot(stampEl(s))}<div class="entry">${sayLine(u.classes[s.ci].lesson)}</div>`).join('');
+      page = todays.map((s, i) => `${i ? '<hr class="cut">' : ''}${slot(stampEl(s))}${edNote(s)}<div class="entry">${sayLine(u.classes[s.ci].lesson)}</div>${surprisePc(u, s.ci)}`).join('');
     } else page = slot('');
     const tutorToday = u.classes.map((c, ci) => ({ c, ci })).filter(x => x.c.date === TODAY && (x.c.note || x.c.self)).pop();
     const alsoToday = all.filter(s => s.kind === 'special' && s.ci == null && s.tutor == null && s.d === TODAY), quiet = ui.phase === 'postcard' || ui.phase === 'pinned';
@@ -261,6 +332,8 @@ window.BT = (() => {
     return `<header class="top"><button class="x" data-a="tab" data-v="hoy" aria-label="Salir de la clase">${'<svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>'}</button><div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></header>
       <p class="step">${w.b ? 'De vuelta' : `Semana ${w.u} · clase ${w.k}`} · prototipo</p><h1 id="pageH" class="lead-h">${esc(l.t)}</h1>
       <p>Aquí va la clase de siempre. En este prototipo no se juega: lo que importa es lo que pasa al terminar.</p>
+      ${Object.keys(DID[st.persona + ':' + id] || {}).length ? `<div class="card did"><p class="small soft"><b>En esta clase (simulado)</b></p>${Object.entries(DID[st.persona + ':' + id]).map(([k, e]) =>
+        `<p>${k === 'cl' ? 'Dijiste todas las frases sin volver a escucharlas.' : `En «Recuerda» te acordaste de <span lang="en">«${esc(e.p)}»</span>, ${e.n === 1 ? 'de ayer' : `de hace ${e.n} días`}.`}</p>`).join('')}</div>` : ''}
       <div class="card said-list"><p class="small soft"><b>${w.k === 6 ? 'Las seis frases de tu minuto' : 'Tus frases de esta clase'}</b></p>${l.ph.map(p => `<div class="said-row"><div><p class="en" lang="en">${esc(p[0])}</p><p class="es">${esc(p[1])}</p></div>${playBtn(p[0])}</div>`).join('')}</div>
       <div class="bar"><button class="btn btn-main full" id="finish" data-a="finish">Terminar la clase</button></div>`;
   };
@@ -291,7 +364,8 @@ window.BT = (() => {
       // The title opens the day (its name is what it says); the stamp, a labelled picture, opens it too for a finger.
       return `<li class="row"><span class="stb" data-a="day" data-v="${s.d}">${stampEl(s, { small: true })}</span>
         <div class="txt"><p class="when">${w.b ? 'De vuelta' : 'Clase ' + w.k} · ${esc(shortDay(s.d))}</p><h2><button class="tbtn" data-a="day" data-v="${s.d}">${esc(c.t)}</button></h2>
-          ${ln.text ? `<p class="said-only sm">${esc(ln.text)}</p>` : `<p class="en" lang="en">${esc(ln.en)}</p><p class="es">${esc(ln.es)}</p>`}
+          ${ln.text ? `<p class="said-only sm">${esc(ln.text)}</p>` : `<p class="en" lang="en">${esc(ln.en)}</p><p class="es">${esc(ln.es)}</p>`}${edNote(s, 'sm')}
+          ${c.pc != null ? `<p class="att">${ic('mail')}<span>Una postal para ti</span></p>` : ''}
           ${att.map(x => `<p class="att">${stampEl(x, { small: true, cls: 'xs' })}<span>${esc(cap(x.what))}</span></p>`).join('')}</div></li>`;
     });
     const have = new Set(done.map(s => s.k)), nextW = next && whereOf(next);
@@ -325,6 +399,10 @@ window.BT = (() => {
       <h2 class="sec">Tus semanas</h2>
       <ul class="weeks">${pages.map(w => (lived.includes(w) ? `<li><button class="weekcard" data-a="week" data-v="${w}">${minis(w)}<span class="wt"><b>Semana ${w}</b> «${esc(UNIT_NAMES[w - 1])}»${doneWeek(w) ? '<small>Completa</small>' : ''}</span></button></li>`
         : `<li class="weekcard blank">${st.album === 'all' ? minis(w) : ''}<span class="wt"><b>Semana ${w}</b> «${esc(UNIT_NAMES[w - 1])}»<small>${w === lastW + 1 ? 'Tu próxima página' : 'Más adelante'}</small></span></li>`)).join('')}</ul>
+      <h2 class="sec">Ediciones especiales</h2><p class="small soft">Aparecen de vez en cuando, después de algo que hiciste con tu inglés.</p>
+      <ul class="editions">${ED_ORDER.map(k => { const e = all.filter(x => x.ed === k).pop();
+        return e ? `<li><button class="spc" data-a="day" data-v="${e.d}">${stampEl(e, { small: true, inButton: true })}<span><b>${esc(ED[k].name)}</b><small>${esc(cap(longDay(e.d)))}</small></span></button></li>`
+          : `<li class="spc ghosted"><span class="ghost" aria-hidden="true">${ST.ghost()}</span><span><b>${esc(ED[k].name)}</b><small>${esc(ED[k].hint)}</small></span></li>`; }).join('')}</ul>
       ${specials.length ? `<h2 class="sec">Días especiales</h2><ul class="specials">${specials.map(s => `<li><button class="spc" data-a="day" data-v="${s.d}">${stampEl(s, { small: true, inButton: true })}
         <span><b>${esc(cap(s.what))}</b><small>${esc(cap(longDay(s.d)))}</small></span></button></li>`).join('')}</ul>` : ''}`;
   };
@@ -337,8 +415,8 @@ window.BT = (() => {
     const logs = (u.log || []).filter(e => e.d === day && LOG[e.w]);
     return `<p class="step"><button class="link" data-a="week" data-v="${wk}">${ic('chevron-left')}Semana ${wk}</button></p>
       <section class="page" aria-labelledby="pageH">${head(day, cs.length ? placeText(u.classes[cs[0].ci].lesson) : '')}
-      ${cs.map(s => { const c = u.classes[s.ci], l = LESSONS[c.lesson]; return `${slot(stampEl(s))}<h2 class="day-t">${esc(c.t)}</h2>
-        <div class="said-list">${l.ph.map(p => `<div class="said-row"><div><p class="en" lang="en">${esc(p[0])}</p><p class="es">${esc(p[1])}</p></div>${playBtn(p[0])}</div>`).join('')}</div>`; }).join('<hr class="cut">')}
+      ${cs.map(s => { const c = u.classes[s.ci], l = LESSONS[c.lesson]; return `${slot(stampEl(s))}${edNote(s)}<h2 class="day-t">${esc(c.t)}</h2>
+        <div class="said-list">${l.ph.map(p => `<div class="said-row"><div><p class="en" lang="en">${esc(p[0])}</p><p class="es">${esc(p[1])}</p></div>${playBtn(p[0])}</div>`).join('')}</div>${surprisePc(u, s.ci)}`; }).join('<hr class="cut">')}
       ${sp.map(s => `<div class="also-row">${stampEl(s, { small: true })}<div><p><b>${esc(cap(s.what))}</b></p>${u.ms[s.ms] && u.ms[s.ms].w ? `<p class="small soft">«${esc(u.ms[s.ms].w)}»</p>` : ''}</div></div>`).join('')}
       ${tutor ? postcard(u, tutor.ci, '') : ''}
       ${logs.length ? `<div class="marks">${logs.map(e => `<p class="mark">${ic(LOG[e.w][0])}<span>También: ${LOG[e.w][1]} (${GOT[e.u]})</span></p>`).join('')}</div>` : ''}
@@ -375,7 +453,7 @@ window.BT = (() => {
   // The class's last tap: the class is recorded (as js/player.js does) and today's page opens with the stamp on it.
   A.finish = () => {
     const u = user(), id = ui.lesson;
-    if (!u.classes.some(c => c.lesson === id)) u.classes.push({ lesson: id, date: TODAY, t: LESSONS[id].t, n: LESSONS[id].ph.length });
+    if (!u.classes.some(c => c.lesson === id)) u.classes.push(Object.assign({ lesson: id, date: TODAY, t: LESSONS[id].t, n: LESSONS[id].ph.length }, surpriseFor(u, id)));
     save();
     K.later(() => { go('hoy', { phase: 'ritual' }, true); }, 30);   // the tap ends before the screen changes (its haptic)
   };
@@ -388,9 +466,10 @@ window.BT = (() => {
       render();
       const w = $('#framewrap'); if (w) w.classList.add('thud');
       const ln = lineOf(u.classes[s.ci].lesson);
-      K.live(`Timbrada con la fecha de hoy. ${ln.text || 'Ya puedes decir: ' + ln.en}`);
+      K.live(`Timbrada con la fecha de hoy. ${s.ed ? 'Edición especial: ' + edText(s) + ' ' : ''}${ln.text || 'Ya puedes decir: ' + ln.en}`);
       const b = $('#goOn'); if (b) b.focus({ preventScroll: true });
-      K.later(() => K.cue(s.kind === 'week' ? 'week' : s.kind === 'special' ? 'keepsake' : 'done'), 380);
+      if (s.ed) K.later(() => { K.cue('ready'); K.buzz('edition'); }, 520);
+      else K.later(() => K.cue(s.kind === 'week' ? 'week' : s.kind === 'special' ? 'keepsake' : 'done'), 380);
     }, 30);
   };
   A.goOn = () => {
@@ -450,7 +529,7 @@ window.BT = (() => {
     arm('#strike', 'stamp'); arm('#pin', 'done'); arm('#finish', 'step');
     document.querySelectorAll('#momentsCard [data-a=ms]').forEach(b => { if (!st.rm) K.arm(b, 'ok'); });
     if (focus) K.focusHead($('#pageH') || main);
-    const into = ui.phase === 'postcard' ? $('.postcard') : ui.phase === 'struck' || ui.phase === 'pinned' ? $('#said') : null;
+    const into = ui.phase === 'postcard' ? $('.postcard') : ui.phase === 'struck' || ui.phase === 'pinned' ? $('.postcard.surprise') || $('#said') : null;
     if (into) into.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });
   }
   document.documentElement.classList.toggle('rm', !!st.rm);
