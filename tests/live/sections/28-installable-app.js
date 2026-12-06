@@ -174,6 +174,8 @@ async function inAppChecks(T) {
   const got = await page.evaluate(() => JSON.parse(localStorage.getItem('roe-guest-v1')));
   assert.deepStrictEqual([got.name, got.topics, got.classes.map(c => c.lesson), got.gen.use], [hers.name, hers.topics, hers.classes.map(c => c.lesson), GEN], 'her name, topics, classes and her own topic');
   assert.strictEqual(await page.locator('#installCard').count(), 0, 'in the icon: nothing more to install');
+  // «Mi bitácora» was hers in WhatsApp already: no line for learners from before it (tester round 3, m6).
+  assert.strictEqual(await page.locator('#bitaMoved').count(), 0, 'no «Tus clases ya están en tu bitácora» after a paste');
   await page.locator('#moreBtn').click();
   has(await page.locator('#moreOpts').innerText(), 'Marketing digital', 'her own topic is there, under «Más opciones»');
   await clean(page, 'the icon after the paste');

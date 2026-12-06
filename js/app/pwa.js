@@ -266,6 +266,10 @@ function pwaTake(text) {
   const p = PW.unpackProfile(text);
   if (!p || !L.migrate(p).profile) { pwa.pasteMsg = 'Eso no parece tu avance. Vuelve a donde hiciste tus clases, toca «Copiar mi avance» y prueba otra vez.'; pwa.paste = true; return render(true); }
   writeLocal(GKEY, p);
+  /* Carried from WhatsApp or Safari, where «Mi bitácora» was already theirs: the line for learners from before it
+     (album.js, bitaMoved) is not for them, although this device sees their classes for the first time (tester round 3,
+     m6). */
+  writeLocal('ye-bitacora', L.addDays(today(), -1));
   location.reload();
 }
 A.pastePull = async () => {
