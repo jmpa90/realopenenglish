@@ -117,7 +117,7 @@
     background: var(--ink); color: #fff; font-weight: 500; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
   .audio-note[hidden] { display: none; }
   /* The word being said, and its piece of the blue line (js/app/audio.js). Only the look changes. */
-  .kw { border-radius: .25em; transition: background-color .12s, box-shadow .12s; }
+  .kw { border-radius: .25em; transition: background-color .12s, box-shadow .12s, color .12s; }   /* the colour fades with the background: never under 4.5:1 halfway */
   .kw.on { background: var(--sun); box-shadow: 0 0 0 .14em var(--sun); color: var(--ink); }
   @media (prefers-reduced-motion: reduce) {
     .kw { transition: none; }
