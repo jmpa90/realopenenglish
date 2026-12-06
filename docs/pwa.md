@@ -78,7 +78,9 @@ installing, «Copiar mi avance» (the profile as one line of text, `YAENTENDI1:�
 anywhere), «Sobre mí» offers the same button next to "Tu avance se guarda solo en este navegador" (in an app's
 browser, and in Safari on an iPhone, for a guest with a class), and the installed app's first screen, «¿Ya hiciste
 clases?», offers «Pegar mi avance» (from the clipboard, or a box to paste into); the paste brings everything, her
-week, classes, topics and a topic written for her. Walk section 28 copies inside WhatsApp's browser and pastes in a
+week, classes, topics and a topic written for her. «Sobre mí» in the icon offers it too, for an icon opened and used
+before the paste (its first screen is gone then), and asks first: «El avance que copiaste va a reemplazar el de este
+ícono: las clases que hiciste aquí se borran. ¿Lo usamos?» (tester round 3, m7). Walk section 28 copies inside WhatsApp's browser and pastes in a
 context that stands for the icon. With a Google account the progress is on our server anyway,
 but the learner signs in again inside the app (sign-in is off on the live site today). Android shares Chrome's storage.
 

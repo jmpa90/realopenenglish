@@ -14,6 +14,7 @@
 const fs = require('fs');
 const path = require('path');
 const { assert, BASE, clean, DEVICE, ENGINE, errors, has, hasNot, open, seed, SET, targets } = require('../helpers');
+const PW = require('../../../js/pwa-logic.js');
 
 const SHOTS = process.env.PWA_SHOTS || '';
 const profile = (classes, extra, dates) => Object.assign({ v: 2, name: 'Rosa', door: 'me-defiendo', topics: ['formula1'], interests: [], set: Object.assign({}, SET), vals: {},
@@ -179,6 +180,25 @@ async function inAppChecks(T) {
   await page.locator('#moreBtn').click();
   has(await page.locator('#moreOpts').innerText(), 'Marketing digital', 'her own topic is there, under «Más opciones»');
   await clean(page, 'the icon after the paste');
+  // «Sobre mí» in the icon offers «Pegar mi avance» too, and asks before the progress the icon has is replaced (tester
+  // round 3, m7: an icon used before the paste had no way to bring the progress in but «Borrar mi perfil»).
+  await page.locator('[data-a=tab][data-v=yo]').click();
+  await page.locator('#pasteBox [data-a=pastePull]').waitFor();
+  assert.strictEqual(await page.locator('#carryBox').count(), 0, 'in the icon: nothing to copy, only to paste');
+  await page.evaluate(t => { window.__clip = t; }, PW.packProfile(Object.assign({}, hers, { name: 'Rosa María' })));
+  await page.locator('#pasteBox [data-a=pastePull]').click();
+  await page.locator('#pasteAsk').waitFor();
+  has(await page.locator('#pasteAsk').innerText(), 'las clases que hiciste aquí se borran. ¿Lo usamos?');
+  await clean(page, 'Sobre mí in the icon, the paste asks first'); await targets(page, 'Sobre mí in the icon, the paste asks first');
+  await page.getByRole('button', { name: 'No, dejar el de este ícono' }).click();
+  await page.getByText('Listo: tu avance de este ícono sigue igual.').waitFor();
+  const name = () => page.evaluate(() => JSON.parse(localStorage.getItem('roe-guest-v1')).name);
+  assert.strictEqual(await name(), hers.name, 'nothing replaced without a yes');
+  await page.locator('#pasteBox [data-a=pastePull]').click();
+  await page.getByRole('button', { name: 'Sí, usar el avance copiado' }).click();
+  await page.waitForFunction(() => (JSON.parse(localStorage.getItem('roe-guest-v1')) || {}).name === 'Rosa María');
+  await page.locator('#classCard').waitFor();
+  has(await page.locator('#view').innerText(), 'Rosa María');
   await page.context().close();
 }
 

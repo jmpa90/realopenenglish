@@ -249,22 +249,40 @@ A.installGo = async () => {
   render(true);
 };
 
-/* ---------- In the app installed on the phone: the progress from Safari or from WhatsApp's browser ---------- */
+/* ---------- In the app installed on the phone: the progress from Safari or from WhatsApp's browser ----------
+   On the icon's first screen, and in «Sobre mí» there for a guest (tester round 3, m7: an icon opened, and used,
+   before the progress was copied has a first run of its own, and its first screen is gone). In «Sobre mí» the icon
+   has a progress of its own, so it is replaced only after the learner says so. */
+// The fallback when the clipboard cannot be read (the phone asks, or refuses), and what went wrong.
+const pasteMore = () => `${pwa.paste ? `<label class="small soft" for="pasteIn">Si no funcionó, mantén el dedo aquí, elige «Pegar» y toca «Usar este avance».</label>
+        <textarea id="pasteIn" autocomplete="off" spellcheck="false"></textarea><p><button class="btn btn-ghost btn-sm" data-a="pasteUse">Usar este avance</button></p>` : ''}
+      ${pwa.pasteMsg ? `<div class="notice small" role="alert">${esc(pwa.pasteMsg)}</div>` : ''}`;
 afterRender.push(() => {
   if (ui.view !== 'landing' || !standalone() || $('pasteBox')) return;
   const hero = document.querySelector('#view .hero');
   const html = `<div class="card warm" id="pasteBox"><h3>¿Ya hiciste clases?</h3>
       <p class="soft">Si copiaste tu avance en Safari o en WhatsApp, tráelo aquí con un toque.</p>
       <p><button class="btn btn-ghost full" data-a="pastePull">Pegar mi avance</button></p>
-      ${pwa.paste ? `<label class="small soft" for="pasteIn">Si no funcionó, mantén el dedo aquí, elige «Pegar» y toca «Usar este avance».</label>
-        <textarea id="pasteIn" autocomplete="off" spellcheck="false"></textarea><p><button class="btn btn-ghost btn-sm" data-a="pasteUse">Usar este avance</button></p>` : ''}
-      ${pwa.pasteMsg ? `<div class="notice small" role="alert">${esc(pwa.pasteMsg)}</div>` : ''}</div>`;
+      ${pasteMore()}</div>`;
   if (hero) hero.insertAdjacentHTML('beforebegin', html); else $('view').insertAdjacentHTML('afterbegin', html);
   pwaRefocus();
 });
-function pwaTake(text) {
+afterRender.push(() => {
+  if (ui.view !== 'yo' || !user || !GUEST || !standalone() || $('pasteBox')) return;
+  const note = $('guestNote');
+  if (!note) return;
+  note.insertAdjacentHTML('afterend', `<div id="pasteBox"><p class="small soft">¿Hiciste clases en WhatsApp o en Safari? Si copiaste tu avance ahí, tráelo a este ícono.</p>
+      ${pwa.pending ? `<div class="notice small" role="alert" id="pasteAsk">El avance que copiaste va a reemplazar el de este ícono: las clases que hiciste aquí se borran. ¿Lo usamos?</div>
+        <p><button class="btn btn-ghost btn-sm" data-a="pasteYes">Sí, usar el avance copiado</button></p>
+        <p><button class="link" data-a="pasteNo">No, dejar el de este ícono</button></p>`
+      : `<p><button class="btn btn-ghost btn-sm" data-a="pastePull">Pegar mi avance</button></p>${pasteMore()}`}</div>`);
+  pwaRefocus();
+});
+/* sure: the learner said yes to replacing the progress this icon has. */
+function pwaTake(text, sure) {
   const p = PW.unpackProfile(text);
   if (!p || !L.migrate(p).profile) { pwa.pasteMsg = 'Eso no parece tu avance. Vuelve a donde hiciste tus clases, toca «Copiar mi avance» y prueba otra vez.'; pwa.paste = true; return render(true); }
+  if (user && !sure) { pwa.pending = text; pwa.pasteMsg = ''; pwa.paste = false; pwa.focus = 'pasteYes'; return render(true); }
   writeLocal(GKEY, p);
   /* Carried from WhatsApp or Safari, where «Mi bitácora» was already theirs: the line for learners from before it
      (album.js, bitaMoved) is not for them, although this device sees their classes for the first time (tester round 3,
@@ -279,6 +297,8 @@ A.pastePull = async () => {
   pwa.paste = true; pwa.focus = 'pasteUse'; render(true);
 };
 A.pasteUse = () => pwaTake(($('pasteIn') || {}).value || '');
+A.pasteYes = () => { const t = pwa.pending; pwa.pending = ''; if (t) pwaTake(t, true); };
+A.pasteNo = () => { pwa.pending = ''; pwa.pasteMsg = 'Listo: tu avance de este ícono sigue igual.'; pwa.focus = 'pastePull'; render(true); };
 
 /* ---------- The daily reminder, in «Sobre mí» (backend/push.py) ----------
    Shown only once our API answers that it is set up; until then the card is as before. */
