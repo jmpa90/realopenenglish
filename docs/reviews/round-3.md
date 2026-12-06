@@ -167,6 +167,11 @@ None.
   - Its consumers: `js/app/pwa.js` `pushBox()` (`if (IN_APP) return ''`), `js/app/sounds.js` `sfxWhyNot()` and
     `js/app/share.js` (the hint).
   - `standalone()` should win over that test.
+- **Fixed in b8d113c:** standalone wins over the user agent (`YEPWA.inAppBrowser`): in the icon «Sobre mí» offers the
+  daily reminder, the cues play, and «Timbrar» keeps its haptic (the switch never depended on `IN_APP`). The mic follows
+  Safari's rule there; Google's sign-in stays out of the iPhone icon (`NO_GOOGLE`, not verified there). Unit test with
+  the icon's real user agent (`tests/pwa.test.js`); walk section 28 opens the icon in standalone emulation in three
+  engines.
 
 ### M6. A's interests: «Marketing digital» becomes two topics and «series» disappears without a word (A)
 
@@ -187,6 +192,11 @@ None.
   - `js/own.js` `placeText()`: `keep`/`covered` drops a topic hit only when a longer row hit covers it, never when a
     longer topic hit does (the generated «marketing digital» over Office's broad «marketin*»).
   - `js/app/setup.js` (`OB_TOPICS`) drops the ninth topic silently.
+- **Fixed in 11ddf12:** one interest takes one topic: `placeText` gives words another topic matches with a longer
+  keyword (or alike, earlier) to that topic only, so «marketing digital» is 📈 Marketing digital alone and «Series» keeps
+  its place. A topic past the eighth is said on the topics screen in the learner's words, «lo dejamos para más
+  adelante», with «Sumarlo ahora». The unit test and walk section 49 read the live catalogue
+  (`tests/fixtures/live-generated-catalogue.json`, as served on 6 Dec).
 
 ### M7. The tutor forgets the last talk unless it was the class right before (A)
 
@@ -202,6 +212,10 @@ None.
 - **Evidence.** `tester3/evidence-A-class8-text-sent-to-chatgpt.txt` and `tester3/report-A-postcard-promise-29nov.png`
 - **Suspected.** `js/app/classes.js` `buildFor()` reads `last` only from `user.classes[ci - 1]`. It should read the latest
   class with a `note` (or `self`).
+- **Fixed in 1ace02f:** when the class right before had no talk (or nothing was reached in it), CLASE PASADA carries the
+  last talk's note as «Mi profe anotó: "…"» (`last.thread`, cut like any note; page and Python reference). A later talk
+  with the two taps is the last talk. Unit test: the page's own `buildFor` in a vm, a note from class 1 in class 8's
+  text.
 
 ## Minor
 
@@ -224,6 +238,9 @@ None.
   9».
 - **Suspected.** `js/bitacora.js` `placeOf()` against `js/app/home.js` `classCard()` (`plan.n` up to `L.SESSIONS`) and
   `js/app/album.js`.
+- **Fixed in f4536c9:** one name, «Semana N · clase K», from the first week (decision 7): home's card under «Semana N»
+  («Tu clase 2», «Empezar mi clase»), the week page and its picture («Clase 2»), the class's intro, the stamps' labels,
+  «Otra vuelta» and the tutor's label (`classWhere` and its Python twin).
 
 ### m3. The aborted request is "we'll try again" on home and "we couldn't" in «Sobre mí» (B)
 
@@ -233,6 +250,9 @@ None.
 - **Screenshots.** `tester3/report-B-home-interest-note-150.png`, `tester3/report-B-sobre-mi-guerra-150.png`
 - **Suspected.** `js/app/generated.js` `ownList()`: its `bad` text does not tell a request that never arrived (`g.err`,
   asked again) from a refusal.
+- **Fixed in bb25354:** «Mis temas» gives home's news in a few words for each state (`GEN_SHORT`): «todavía no pudimos
+  pedir tus clases propias: lo intentamos de nuevo otro día, sin que hagas nada»; a refusal reads as home's. Walk
+  section 25 reads both screens.
 
 ### m4. «Una clase de corrido» rewards not listening again (B, A)
 
@@ -243,6 +263,10 @@ None.
     learner gets it less often.
 - **Screenshot.** `tester3/report-B-album-de-corrido-hint-150.png`
 - **Suspected.** `js/bitacora.js` editions (`cl`, line 150) and `surpriseFor()`.
+- **Fixed in 4e1fefe:** «Todo de memoria» replaces «Una clase de corrido»: it comes when every phrase of the class's
+  «Recuerda» (two or more) is said from memory, and the player no longer counts listens. A class that got the old
+  edition keeps its stamp, with «Dijiste todas las frases de esta clase.», and the album keeps it. Unit tests and
+  section 54.
 
 ### m5. The install card inside WhatsApp says «pega el enlace arriba» (both)
 
@@ -251,6 +275,9 @@ None.
 - **Not verified.** In iOS 26's compact Safari, «Compartir» sits under «···».
 - **Screenshot.** `tester3/report-A-install-card-wa.png`
 - **Suspected.** `js/app/pwa.js` `installCard()`, in-app branch (line 191).
+- **Fixed in 0bbd199:** «Toca la barra de la dirección (abajo, o arriba en algunos iPhone), pega el enlace y ábrelo»
+  («arriba» in Chrome and on an iPad), and for Compartir «si no lo ves, toca primero «···»» (iOS 26 not verified). Walk
+  section 28.
 
 ### m6. In the icon, right after «Pegar mi avance», home shows the migration line (A)
 
@@ -258,12 +285,16 @@ None.
   before «Mi bitácora». It shows because `ye-bitacora` is per device and does not travel with the progress.
 - **Screenshot.** `tester3/report-A-icon-after-paste-home.png`
 - **Suspected.** `js/app/album.js` `bitaMoved()`.
+- **Fixed in cc842d1:** «Pegar mi avance» marks «Mi bitácora» as seen on this device, so the line for learners from
+  before it does not show after a paste. Walk section 28.
 
 ### m7. «Pegar mi avance» exists only on the icon's very first screen (A)
 
 - **Actual.** If the icon was opened and a first run done there, which the card forbids («No abras el ícono todavía»)
   but a curious tap does, nothing can bring the WhatsApp progress in except «Borrar mi perfil de este teléfono».
 - **Suspected.** `js/app/pwa.js`, the `pasteBox` `afterRender` (`ui.view !== 'landing'`).
+- **Fixed in 61271b1:** «Sobre mí» in the icon offers «Pegar mi avance» to a guest, and replaces the icon's progress
+  only after «Sí, usar el avance copiado». Walk section 28, three engines.
 
 ### m8. «Ya puedo decir» puts forward the one phrase that has no recording (B)
 
@@ -273,6 +304,9 @@ None.
   - Inside WhatsApp that voice «often does not» sound (`js/app/audio.js`).
 - **Not verified.** Needs a real iPhone in WhatsApp.
 - **Suspected.** `js/app/bitacora.js` `sayOf()`.
+- **Fixed in 918fae1:** `sayOf` prefers a recorded phrase, a choice of theirs first; a phrase with words they typed only
+  when every phrase has some, and then with «Así suena: …» under it, while its button uses the phone's voice. «Dile esta
+  frase a alguien» follows the same choice. Walk section 50, both cases.
 
 ### m9. After one talk, every class ends on a 3.5-screen steps page whose way out is at its bottom (A)
 
@@ -304,10 +338,15 @@ None.
   there».
 - **p6.** Under «Más opciones»: «⭐ Lo mío: la historia: Cómo vivo lo mío», with two colons and a generic title for war
   history (`js/app/home.js` `otherClasses()`).
+  - **Fixed in 2d32514:** «⭐ Lo mío: la historia» alone, without the general class's title. Walk section 49.
 - **p7.** The landing's intro shows «Dilo tú» with a microphone and «Así se lee». A week-1 class inside WhatsApp has
   neither.
+  - **Fixed in d037824:** the intro says «Así suena» and «Ya la dije», with a speech balloon in place of the microphone.
+    Walk section 1.
 - **p8.** The tutor's text clips «Lo que conté de mí» at 140 characters, so A's cooking, travel and series never reach
   the tutor (`content/handoff.json` `limits.about`).
+  - **Fixed in 5d1dbef:** `limits.about` is 300 (a first-run sentence of a few interests travels whole, a longer one is
+    cut with «…»; still the last cut, every lesson fits). Unit test with A's sentence.
 - **p9.** On the ChatGPT offer at 200 %, the question and its two answers are clamped to about 22 px (`#tutorExplain`,
   `6vw`), smaller than the 32 px paragraph under them.
 - **p10.** The stamp captions are English only (BOOKS, DATA, CRAFTS). This is the owner's decision 6. For B the only word
