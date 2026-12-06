@@ -190,10 +190,13 @@ Departures in phase 4:
 **Phase 6, surprises (live).**
 - Every class keeps its stamp. When a new class ends, the page decides once what it brings besides, and keeps it on
   the class: `c.ed`, the one new stored value (`surpriseFor` in `js/bitacora.js`, called by `js/player.js`).
-  - A «Edición especial» after one of the six behaviours since the last class: `r7`, `cl` and `fr` are seen by the
-    player while the class runs (a «Me acordé» on a phrase of a week or more; every phrase said without hearing it
-    again on its own screen; the first «Me acordé» of a phrase from another day), `mo`, `tu` and `bk` are read from the
-    profile. The schedule is the one above: weeks 1 and 2, three classes in four that follow a behaviour; from week
+  - A «Edición especial» after one of the six behaviours since the last class: `r7`, `rm` and `fr` are seen by the
+    player while the class runs (a «Me acordé» on a phrase of a week or more; every phrase of the class's «Recuerda»,
+    two or more, said from memory; the first «Me acordé» of a phrase from another day), `mo`, `tu` and `bk` are read
+    from the profile. `rm` replaced `cl` («Una clase de corrido», every phrase said without hearing it again), which
+    rewarded not listening again while the class asks a beginner to tap «Lento» (tester round 3, m4): no new class
+    gets `cl`; a class that got it keeps its stamp, its line says only «Dijiste todas las frases de esta clase.», and
+    the album keeps it among the learner's editions. The schedule is the one above: weeks 1 and 2, three classes in four that follow a behaviour; from week
     3, one in four; the week's last class gets one whenever a behaviour happened and none came that week; at most one
     a class. It is kept as two letters and, for a recall, the phrase's key (`r7:pets-1.p1`).
   - Else, for a class of a topic that has postcards, about one in five ends with a postcard (`pc`).
@@ -238,7 +241,8 @@ Departures in phase 6:
    row, with no cards of its own takes its category's (the category of its stamp), in turn across that category; a
    class that kept no `pc` still gets none, so no old day changes.
 4. Nothing on the learner's very first class: the first stamp is the plain one.
-5. `cl` counts a tap on «Lento» or «Normal» on a phrase's own screen after it played; «Así se lee» does not count.
+5. `cl` counted a tap on «Lento» or «Normal» on a phrase's own screen after it played; since tester round 3 (m4) no
+   listen is counted at all: `rm`, «Recuerda» said from memory, took its place.
 6. Two postcards a catalogue topic instead of about four; the categories add three to eight each, more for the
    categories of the two learners' interests (history, science, animals, music, work, tech).
 
@@ -549,14 +553,14 @@ weeks this is what builds the habit.
 | The behaviour | Its line | What it reads | Known |
 |---|---|---|---|
 | `r7` A «me acordé» 7 or more days after the phrase was learned | «Te acordaste de «I love cats.», que aprendiste hace 21 días.» | the hit in `recallResult` with `daysBetween(ph[k][0], today) >= 7`: the hit that sets `ph[k][3]`, counted by `L.recalled7`. The review brings old phrases back unannounced, so it comes on its own schedule and rewards retrieval itself | in the class («Recuerda») or the day's review |
-| `cl` All of a class's phrases said without replaying them | «Dijiste todas las frases de esta clase sin volver a escucharlas.» | the player's count of listens after each phrase's first play (in memory while the class runs) | in the class |
+| `rm` Every phrase of the class's «Recuerda» said from memory, two or more (it replaced `cl`, which rewarded not listening again; tester round 3, m4) | «Dijiste de memoria todas las frases de «Recuerda».» | the answers to the class's «Recuerda» steps (`P.rc`, kept with the class in progress): all «Me acordé» | in the class |
 | `fr` The first «me acordé» of a phrase from an earlier day | «Te acordaste de «I read science fiction.», de ayer.» | a hit on a phrase learned before today whose gap was still one day (`ph[k][1] === 1`): never remembered yet, or remembered again after a «todavía no» reset it. Both are worth marking | in the class or the day's review |
 | `mo` A real-life moment logged | «Anotaste un momento con inglés de verdad.» | `user.ms[id].d`, or a `user.log` entry with `u`, after the last class's day | the profile |
 | `tu` A talk with the tutor | «Conversaste con tu profe por voz.» | `note` or `self` on the previous class | the profile |
 | `bk` Coming back after three or more days without a class | «Volviste a tus frases.» (never the days away) | `daysBetween(last class's date, today) >= 3` | the profile |
 
 The behaviours since the last class ended are gathered when a class ends. When several happened, the line names the one
-that says most about learning, in the order `r7`, `cl`, `fr`, `mo`, `tu`, `bk`.
+that says most about learning, in the order `r7`, `rm`, `fr`, `mo`, `tu`, `bk`.
 
 **The schedule** (`surpriseFor` in `preview/bitacora/bitacora.js`):
 - In weeks 1 and 2, three classes in four that follow a behaviour get an edition: a small surprise in most classes.
@@ -568,7 +572,7 @@ that says most about learning, in the order `r7`, `cl`, `fr`, `mo`, `tu`, `bk`.
   [0, 1). It is the same every time, so a reload never draws again.
 
 **What is stored.**
-- Three of the six behaviours (`r7`, `cl`, `fr`) are known only while the class runs. So the decision is made once,
+- Three of the six behaviours (`r7`, `rm`, `fr`) are known only while the class runs. So the decision is made once,
   when the class ends, and kept on the class: `c.ed`, two letters, plus the key of a recalled phrase.
 - That is about 20 bytes, only on the classes that got an edition, and travels with the profile like everything else.
   No endpoint, table or job changes.

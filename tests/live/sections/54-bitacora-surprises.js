@@ -4,6 +4,7 @@
    brings one when none came that week). It shows only once the postmark is struck, with its own chime and a line that
    says what it was for, never a number; with "reduce motion" it is simply there. A postcard now and then (the class
    keeps that it brought one) stays on its day. The album names the six kinds, with how each one comes, and no count.
+   «Todo de memoria» comes from «Recuerda» said from memory, never from not listening again (tester round 3, m4).
    The decisions are kept on the class: a reload changes nothing. */
 'use strict';
 const { assert, clean, ENGINE, has, hasNot, open, play, seed, SET, snap, stored, tab, targets } = require('../helpers');
@@ -96,12 +97,12 @@ module.exports = {
     has(await page.locator('#todayPage .postcard.surprise').innerText(), card.l[0][0]);
     // 5. "Reduce motion": the edition is simply there.
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await seed(page, profileA(t0, { 5: 'cl' }, true));
+    await seed(page, profileA(t0, { 5: 'rm' }, true));
     await page.evaluate(() => YEApp.go('class', { ci: YEApp.user.classes.length - 1, fresh: true, csteps: ['done'], cs: 0, tstep: '', ritual: 'new', struckAt: 0 }));
     await page.locator('#strike').click();
     await page.locator('#cdone .st .ed').waitFor();
     assert.ok(await page.locator('#cdone .st').evaluate(e => e.getAnimations({ subtree: true }).every(a => (a.effect.getComputedTiming().duration || 0) < 1)), 'nothing moves');
-    has(await page.locator('#cdone .ed-note').innerText(), 'Dijiste todas las frases de esta clase sin volver a escucharlas.');
+    has(await page.locator('#cdone .ed-note').innerText(), 'Dijiste de memoria todas las frases de «Recuerda».');
     // 6. The smallest iPhone with the largest text: the edition's line and the album's kinds fit.
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.setViewportSize({ width: 375, height: 667 });
@@ -113,5 +114,32 @@ module.exports = {
     await tab(page, 'avance');
     await page.locator('[data-a=bview][data-v=album]').click();
     await clean(page, 'the album\'s editions at 375×667, 200 %'); await targets(page, 'the album\'s editions at 375×667, 200 %');
+
+    /* 7. «Todo de memoria» (tester round 3, m4): what a class tells the surprises is its «Recuerda» said from memory,
+       never how often a phrase was heard («Una clase de corrido» rewarded not listening again, while the class asks a
+       beginner to tap «Lento»). A class that got that old edition keeps its stamp, with a line that says nothing of
+       listening, and the album keeps it among hers. */
+    await page.context().close(); page = T.page = await open(browser);
+    const three = profileA(t0);
+    three.classes = three.classes.slice(0, 3);   // her classes 1 to 3, days ago: their phrases are due
+    await seed(page, three);
+    await page.evaluate(() => { const f = window.YEB.surpriseFor; window.YEB.surpriseFor = (...a) => { window.__did = JSON.parse(JSON.stringify(a[2] || {})); return f(...a); }; });
+    await page.locator('#todayPage [data-a=start][data-v="pets-4"]').click();
+    await page.waitForSelector('#screen');
+    const r4 = await play(page, 'pets-4', { strike: false });
+    assert.ok(r4.seen.filter(t => t === 'recall').length >= 2, 'a «Recuerda» of two phrases or more: ' + r4.seen);
+    const did = await page.evaluate(() => window.__did);
+    assert.ok(did && did.rm && !('cl' in did), 'all of «Recuerda» from memory: ' + JSON.stringify(did));
+    await page.context().close(); page = T.page = await open(browser);
+    await seed(page, profileA(t0, { 3: 'cl' }));
+    await tab(page, 'avance');
+    await page.locator('[data-a=bview][data-v=album]').click();
+    const old = await page.locator('.editions').innerText();
+    has(old, 'Una clase de corrido'); has(old, 'Todo de memoria');
+    hasNot((await page.locator('#view').innerText()).toLowerCase(), 'sin volver a escuchar', 'never a rule against listening again');
+    await page.locator('.editions button.spc').click();
+    has(await page.locator('#view .page .ed-note').innerText(), 'Dijiste todas las frases de esta clase.');
+    hasNot(await page.locator('#view .page').innerText(), 'sin volver a escuchar');
+    await clean(page, 'the day of an old «de corrido» edition');
   }
 };

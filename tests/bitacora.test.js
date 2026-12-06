@@ -166,7 +166,9 @@ function learner(start, n, name) {
   return { name: name || 'X', classes: ids.slice(0, n).map((lesson, i) => ({ lesson, date: day(start, i) })), ms: {}, log: [], ph: {} };
 }
 const CARDS = { pets: [{ l: [['a', 'b'], ['c', 'd']] }, { l: [['e', 'f'], ['g', 'h']] }], soccer: [{ l: [['i', 'j'], ['k', 'l']] }], 'row:history': [{ l: [['m', 'n'], ['o', 'p']] }] };
-// Every class of a learner decided as it ended, in order (what js/player.js keeps as c.ed).
+// Every class of a learner decided as it ended, in order (what js/player.js keeps as c.ed). The behaviour the tests
+// give a class is rm, «Recuerda» said from memory (it was cl, every phrase said without hearing it again, until tester
+// round 3, m4: that rewarded not listening).
 function decideAll(u, did, cards) { u.classes.forEach((c, ci) => { delete c.ed; const e = B.surpriseFor(u, ci, did, c.date, cards, null); if (e) c.ed = e; }); return u; }
 test('an edition comes only after a learning behaviour, one at most, never on the first class; the same every time', () => {
   const u = learner(T0, 3);
@@ -178,7 +180,7 @@ test('an edition comes only after a learning behaviour, one at most, never on th
   for (let s = 0; s < 50; s++) assert.strictEqual(B.surpriseFor(learner(T0, 1, 'L' + s), 0, did, T0, CARDS, null), '', 'the first stamp is the plain one');
   // the seed is the learner and the class, never the day: the same path on another day decides the same
   for (let s = 0; s < 30; s++) { const x = learner(T0, 8, 'N' + s), y = learner(day(T0, 40), 8, 'N' + s);
-    assert.deepStrictEqual(decideAll(x, { cl: {} }, CARDS).classes.map(c => c.ed || ''), decideAll(y, { cl: {} }, CARDS).classes.map(c => c.ed || '')); }
+    assert.deepStrictEqual(decideAll(x, { rm: {} }, CARDS).classes.map(c => c.ed || ''), decideAll(y, { rm: {} }, CARDS).classes.map(c => c.ed || '')); }
 });
 test('weeks 1 and 2: three classes in four that follow a behaviour; from week 3, about one in four', () => {
   const early = [0, 0], later = [0, 0];
@@ -187,7 +189,7 @@ test('weeks 1 and 2: three classes in four that follow a behaviour; from week 3,
     u.classes.forEach((c, ci) => {
       const w = L.whereOf(c.lesson);
       if (!ci || w.k === 6 || w.b) return;   // the first class has none; the week's last class has its own rule
-      const got = !!B.editionOf({ ed: B.surpriseFor(u, ci, { cl: {} }, c.date, null, null) });
+      const got = !!B.editionOf({ ed: B.surpriseFor(u, ci, { rm: {} }, c.date, null, null) });
       if (w.u <= 2) { early[0]++; if (got) early[1]++; } else { later[0]++; if (got) later[1]++; }
     });
   }
@@ -203,7 +205,7 @@ test('at least one a week: the week\'s last class gets one whenever a behaviour 
       assert.ok(B.surpriseFor(u, ci, { fr: { k: 'pets-1.p1' } }, u.classes[ci].date, null, null).startsWith('fr'), 'the week ends with one: ' + u.classes[ci].lesson);
     }
     // one that came earlier in the week: the last class follows the schedule like the others
-    const v = decideAll(learner(T0, 6, 'W' + s), { cl: {} }, null);
+    const v = decideAll(learner(T0, 6, 'W' + s), { rm: {} }, null);
     assert.ok(v.classes.some(c => B.editionOf(c)), 'week 1 had its edition');
   }
 });
@@ -230,8 +232,16 @@ test('the edition is kept as two letters and the recalled phrase, and read back 
   u.ph['pets-1.p1'][0] = day(T0, 0);
   assert.strictEqual(B.editionLine(Object.assign({}, u, { classes: [u.classes[0], Object.assign({}, u.classes[1], { ed: 'fr:pets-1.p1' })] }), { lesson: 'pets-2', date: day(T0, 1), ed: 'fr:pets-1.p1' }, () => 'I love cats.'),
     'Te acordaste de «I love cats.», de ayer.');
+  u.classes[1].ed = 'rm';
+  assert.strictEqual(B.editionLine(u, u.classes[1]), 'Dijiste de memoria todas las frases de «Recuerda».');
+  // «Una clase de corrido» (cl) rewarded not hearing a phrase again; no new class gets it (tester round 3, m4). A class
+  // that got it keeps its stamp, and its line says nothing of listening.
   u.classes[1].ed = 'cl';
-  assert.strictEqual(B.editionLine(u, u.classes[1]), 'Dijiste todas las frases de esta clase sin volver a escucharlas.');
+  assert.deepStrictEqual(B.editionOf(u.classes[1]), { kind: 'cl', k: '' });
+  assert.strictEqual(B.editionLine(u, u.classes[1]), 'Dijiste todas las frases de esta clase.');
+  assert.ok(!B.ED_ORDER.includes('cl') && B.ED_ORDER.includes('rm') && B.ED_ORDER.length === 6);
+  assert.strictEqual(B.surpriseFor(learner(T0, 3, 'C'), 2, { cl: {} }, day(T0, 2), null, null), '', 'not listening again is no behaviour');
+  for (const k of Object.keys(B.ED)) assert.ok(!/escuch/.test(B.ED[k].name + B.ED[k].hint + B.ED[k].line({})), k + ': nothing says to listen less');
   assert.strictEqual(B.editionOf({}), null);
   assert.strictEqual(B.editionOf({ ed: 'pc' }), null, 'a postcard is no edition');
   const s = B.stampsOf(u, { cat });
@@ -257,7 +267,7 @@ test('postcards: about one class in five of a topic that has some, never with an
   }
   assert.ok(with_ / all > 0.15 && with_ / all < 0.25, 'about one in five: ' + (with_ / all).toFixed(3));
   // with behaviours, a class has an edition or a postcard, never both
-  for (let s = 0; s < 100; s++) decideAll(learner(T0, 24, 'Q' + s), { cl: {} }, CARDS).classes.forEach((c, ci, cs) => assert.ok(!(B.editionOf(c) && B.postcardFor({ classes: cs }, ci, CARDS, null))));
+  for (let s = 0; s < 100; s++) decideAll(learner(T0, 24, 'Q' + s), { rm: {} }, CARDS).classes.forEach((c, ci, cs) => assert.ok(!(B.editionOf(c) && B.postcardFor({ classes: cs }, ci, CARDS, null))));
   // a «Lo mío» class takes its interest row's cards; without a row, or a topic without cards, none
   const m = { name: 'M', classes: [{ lesson: 'pets-1', date: T0 }].concat(Array.from({ length: 30 }, (x, i) => ({ lesson: 'my-interest-' + (i + 2), date: day(T0, i + 1) }))) };
   m.classes.forEach((c, ci) => { const e = B.surpriseFor(m, ci, {}, c.date, CARDS, { id: 'history' }); if (e) c.ed = e; });

@@ -90,10 +90,12 @@ function albumPage() {
     ${editionsEl(classes)}`;
 }
 /* «Ediciones especiales» (docs/ux-bitacora.md, «Sorpresas»): the six kinds, named. One lived shows its latest stamp
-   and its day; one not lived yet is the shape of a stamp in dots, its name and what brings it. No count, no lock. */
+   and its day; one not lived yet is the shape of a stamp in dots, its name and what brings it. No count, no lock.
+   «Una clase de corrido» (cl), which no new class gets (tester round 3, m4), stays here for a learner who has one. */
 function editionsEl(classes) {
+  const kinds = B.ED_ORDER.concat(classes.some(s => s.ed === 'cl') ? ['cl'] : []);
   return `<h2 class="sec">Ediciones especiales</h2><p class="small soft">Aparecen de vez en cuando, después de algo que hiciste con tu inglés.</p>
-    <ul class="editions">${B.ED_ORDER.map(k => { const got = classes.filter(s => s.ed === k).pop();
+    <ul class="editions">${kinds.map(k => { const got = classes.filter(s => s.ed === k).pop();
       return got ? `<li><button class="spc" data-a="bday" data-v="${got.d}">${stampEl(got, { small: true, hidden: true })}<span><b>${esc(B.ED[k].name)}</b><small>${esc(B.cap(B.longDay(got.d)))}</small></span></button></li>`
         : `<li><div class="spc ghosted"><span class="ghost" aria-hidden="true">${ST.ghost()}</span><span><b>${esc(B.ED[k].name)}</b><small>${esc(B.ED[k].hint)}</small></span></div></li>`; }).join('')}</ul>`;
 }

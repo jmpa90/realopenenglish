@@ -147,13 +147,18 @@
   const ED = {
     r7: { name: 'Una frase de hace más de una semana', hint: 'Aparece cuando recuerdas una frase que aprendiste hace más de una semana.',
       line: e => (e.p ? `Te acordaste de «${e.p}», que aprendiste hace ${e.n} días.` : 'Te acordaste de una frase que aprendiste hace más de una semana.') },
-    cl: { name: 'Una clase de corrido', hint: 'Aparece cuando dices todas las frases de una clase sin volver a escucharlas.', line: () => 'Dijiste todas las frases de esta clase sin volver a escucharlas.' },
+    /* rm: every phrase of a class's «Recuerda» said from memory. It replaced cl («Una clase de corrido»: every phrase said
+       without hearing it again), which rewarded not listening again, while the class asks a beginner to tap «Lento»
+       (tester round 3, m4). A class that got cl keeps its stamp; its line no longer says how it was heard. */
+    rm: { name: 'Todo de memoria', hint: 'Aparece cuando, al empezar una clase, dices de memoria todas las frases de «Recuerda».',
+      line: () => 'Dijiste de memoria todas las frases de «Recuerda».' },
+    cl: { name: 'Una clase de corrido', hint: '', line: () => 'Dijiste todas las frases de esta clase.' },
     fr: { name: 'Me acordé', hint: 'Aparece cuando recuerdas por primera vez una frase de otro día.',
       line: e => (e.p ? `Te acordaste de «${e.p}», ${e.n === 1 ? 'de ayer' : `de hace ${e.n} días`}.` : 'Te acordaste de una frase de otro día.') },
     mo: { name: 'Inglés de verdad', hint: 'Aparece cuando anotas un momento en que usaste inglés de verdad.', line: () => 'Anotaste un momento con inglés de verdad.' },
     tu: { name: 'Conversaste con tu profe', hint: 'Aparece después de conversar con tu profe.', line: () => 'Conversaste con tu profe por voz.' },
     bk: { name: 'De vuelta a tus frases', hint: 'Aparece cuando vuelves a tus clases después de unos días.', line: () => 'Volviste a tus frases.' } };
-  const ED_ORDER = ['r7', 'cl', 'fr', 'mo', 'tu', 'bk'];   // when several happened, the one that says most about learning
+  const ED_ORDER = ['r7', 'rm', 'fr', 'mo', 'tu', 'bk'];   // when several happened, the one that says most about learning (cl: old classes only)
   /* A number in [0, 1) from the learner and the class (FNV-1a and a final mix): the same every time, so a reload never
      draws again. The learner is their name and their first class. */
   function roll(tag, user, lesson) {
@@ -165,7 +170,7 @@
   }
   /* The behaviours since the last class ended that the profile tells: a moment or the English of a day logged, a talk
      with the tutor after the last class, a return after three days or more without one. The class adds what only it
-     knows (r7, cl, fr). ci: the class just ended; day: today. */
+     knows (r7, rm, fr). ci: the class just ended; day: today. */
   function behavioursOf(user, ci, day) {
     const prev = ci > 0 ? user.classes[ci - 1] : null, since = prev ? prev.date : '', out = {};
     if (Object.values(user.ms || {}).some(m => m && m.d > since && m.d <= day) || (user.log || []).some(e => e && e.u != null && e.d > since && e.d <= day)) out.mo = {};
@@ -174,7 +179,7 @@
     return out;
   }
   // A class's edition, read: {kind, k} or null ('pc' is a postcard, not an edition).
-  const editionOf = c => { const m = /^(r7|cl|fr|mo|tu|bk)(?::([\w.-]+))?$/.exec((c && c.ed) || ''); return m ? { kind: m[1], k: m[2] || '' } : null; };
+  const editionOf = c => { const m = /^(r7|rm|cl|fr|mo|tu|bk)(?::([\w.-]+))?$/.exec((c && c.ed) || ''); return m ? { kind: m[1], k: m[2] || '' } : null; };
   // The topic whose postcards a class takes: its own; a «Lo mío» class, its interest row's (row: the learner's).
   const cardTopic = (c, row) => { const t = L.lessonParts(c.lesson).topic; return t === 'my-interest' ? (row ? 'row:' + row.id : '') : t; };
   /* The cards a topic takes (content/postcards.json), {key, list} or null: its own ('topics'); else, for a topic
@@ -196,7 +201,7 @@
      the phrase ('r7:pets-1.p1'); 'pc', a postcard; or '' (nothing is kept). Editions: weeks 1 and 2, three classes in
      four that follow a behaviour; from week 3, one in four; the week's last class gets one whenever a behaviour
      happened and none came that week. Postcards: one in five of the other classes of a topic that has cards, its own
-     or its category's (not Tu repaso, «De vuelta» or a week's review). did: what the class saw, {r7: {k}, cl: {},
+     or its category's (not Tu repaso, «De vuelta» or a week's review). did: what the class saw, {r7: {k}, rm: {},
      fr: {k}}; cards: content/postcards.json (or its topics alone); row: the learner's interest row; ctx: {cat, art},
      as for cardsOf. */
   function surpriseFor(user, ci, did, day, cards, row, ctx) {
