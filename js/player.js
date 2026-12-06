@@ -704,9 +704,9 @@
       l.phrases.slice(0, taught).forEach(p => L.learn(user, L.phraseKey(l.id, p.id), day));
       if (isNew) {
         user.hunt = { l: l.id, items: l.hunt.map(h => ({ en: h.en, es: h.es, say: h.say })) };
-        // The phrase to say to someone today: one with a name the learner gave ("Luna"), else the first.
-        const named = l.phrases.slice(0, taught).find(p => L.slotsIn(p.en).some(k => (l.slots.find(x => x.id === k) || {}).type === 'name'));
-        user.say = L.phraseKey(l.id, named ? named.id : 'p1');
+        // The phrase to say to someone today: the one the class's line puts forward (js/app/bitacora.js, sayOf), which
+        // the learner can hear as it was recorded; a name they typed only the phone's voice reads (tester round 3, m8).
+        user.say = App.sayOf(user.classes.length - 1).key || L.phraseKey(l.id, 'p1');
       }
       // A learner on three phrases who keeps asking for the other two is offered them first; the class stays the
       // one they chose, with "Terminar aquí" always there (the pace changes only under "Sobre mí").

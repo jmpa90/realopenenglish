@@ -93,6 +93,12 @@ module.exports = {
     const line = await page.locator('#sayLine').innerText();
     has(line, 'Ya puedo decir:');
     const en = await page.locator('#sayLine .en').innerText();
+    // A phrase she can hear as it was recorded, never the one with the name she typed, which only the phone's voice
+    // reads (tester round 3, m8); «Dile esta frase a alguien» is the same one.
+    hasNot(en, 'Mishi', 'the line is a recorded phrase');
+    assert.strictEqual(await page.locator('#sayLine .say').count(), 0, 'a recorded phrase needs no reading under it');
+    const sayKey = (await stored(page)).say;
+    assert.ok(/^pets-4\.p[23]$/.test(sayKey), 'the phrase to say to someone is the line\'s: ' + sayKey);
     assert.strictEqual(await page.locator('#sayLine .en').getAttribute('lang'), 'en');
     assert.strictEqual(await page.locator('#sayLine .play').getAttribute('aria-label'), 'Escuchar: ' + en);
     assert.deepStrictEqual((await played(page)).slice(0, 2), ['stamp', 'done'], 'the thunk, then the class\'s cue');
@@ -159,5 +165,18 @@ module.exports = {
       await clean(page, `the ritual struck at 375×667, ${font} %`);
       await snap(page, `bitacora-ritual-se-${font}`);
     }
+    // 10. Every phrase of the class with words she typed («otra cosa» for both choices, and Mishi): the line keeps one,
+    //     whose button the phone's voice reads, and says how it sounds, should that voice not sound (tester round 3, m8).
+    await page.context().close(); page = T.page = await open(browser, { userAgent: WA });
+    const typed = profileA(t0, true);
+    Object.assign(typed.vals.pets, { animal: 'axolotls', other: 'capybaras' });
+    await seed(page, typed); await toRitual(page);
+    await page.locator('#strike').click(); await page.locator('#cnext').waitFor();
+    const said = await page.locator('#sayLine .en').innerText();
+    has(said, 'Mishi');
+    assert.strictEqual(await page.locator('#sayLine .say').count(), 1, 'how it sounds, under it');
+    assert.ok((await page.locator('#sayLine .say').innerText()).trim().length > 5, 'its reading');
+    assert.strictEqual(await page.locator('#sayLine .play').getAttribute('data-t'), said, 'the button reads it');
+    await clean(page, 'the ritual of a class all in her own words, in WhatsApp'); await targets(page, 'the ritual of a class all in her own words, in WhatsApp');
   }
 };

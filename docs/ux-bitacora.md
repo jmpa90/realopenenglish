@@ -57,8 +57,10 @@ no silhouettes of the twelve weeks; decision 7). The other questions keep their 
   iPhone's haptic through the hidden switch under the button, strikes the postmark, dips the page, says «Timbrada con la
   fecha de hoy. Ya puedes decir: …» to a screen reader, moves the focus to the way on and scrolls to the line. 0.4 s
   later the class's own cue plays (`done`, `week` after a review with its result, `keepsake` for «De vuelta»).
-- **What the class leaves.** «Ya puedo decir:» with the phrase the learner was asked to say to someone (a phrase with a
-  name they gave, else the first), its listen button, and the other phrases of the class under «Y también:» (the old
+- **What the class leaves.** «Ya puedo decir:» with the phrase the learner was asked to say to someone (one they can
+  hear as it was recorded, a choice of theirs in it first; a phrase with words they typed, a name, which only the
+  phone's voice reads and inside WhatsApp often does not sound, only when every phrase has some, and then with how it
+  sounds under it: tester round 3, m8), its listen button, and the other phrases of the class under «Y también:» (the old
   screen listed them all). A review keeps its result card under its line. A week's review says what the week was for in
   the learner's voice («Ya puedo hablar un minuto de mí, en inglés.»); «De vuelta» says «Volví, y mis frases siguen
   aquí.»; Tu repaso, «Repasé mis frases de la semana.».
@@ -344,7 +346,7 @@ the days away: there is no calendar, so they leave no hole.
 | Its picture | the learner's own words for the topic (`user.own`, «gatos», «música clásica», «ciencia ficción», «historia de la guerra») mapped to a picture; else the class's answers (`c.values`: a dog); else the topic's picture. A generated topic (`gen-*`) or an interest row with no picture shows its name in type with an icon of its kind. A topic's second class takes its second picture | no |
 | Its caption | the topic in English, a word the learner meets in class: CATS, MUSIC, HISTORY, SCI-FI. A typeset topic gets its English name (`user.gen`) | no |
 | The postmark's date | `c.date` | no |
-| «Ya puedo decir: …» | `classInfo(ci).phrases`: the phrase `user.say` picked for "say it to someone", else `p1` | no |
+| «Ya puedo decir: …» | `classInfo(ci).phrases`: the phrase `user.say` picked for "say it to someone", else a recorded one (`sayOf`, tester round 3, m8) | no |
 | The week stamp | the class at place 6 of a week (`whereOf().k === 6`: checkpoint 6 or 12, `minuto-uN`); the week's name is `L.UNIT_NAMES` | no |
 | First talk with the tutor | the first class with `note` or `self` (`L.livedAt(user, 'tutor')`) | no |
 | The postcard | that class's `note` (`ok`, `review`, `comment`) or `self` (`how`, `hard`) | no |

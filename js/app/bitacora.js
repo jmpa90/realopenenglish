@@ -29,23 +29,29 @@ function pageHead(day, place, tag) {
   return `<header class="date"><${h} id="pageH"><span class="wd">${esc(B.cap(B.weekday(day)))}</span> <span class="dm">${esc(B.dayMonth(day))}</span></${h}>
     ${place ? `<p class="pill">${esc(place)}</p>` : ''}</header>`;
 }
-/* The line a class leaves: «Ya puedo decir:» and its phrase, the one the learner was asked to say to someone (a phrase
-   with a name they gave, else the first), with its listen button; a week's review, «De vuelta» and Tu repaso leave a
-   sentence of their own. {en, es, key} or {text}. */
+/* The line a class leaves: «Ya puedo decir:» and its phrase, the one the learner is asked to say to someone, with its
+   listen button; a week's review, «De vuelta» and Tu repaso leave a sentence of their own. {en, es, say, key, own}
+   or {text}. The phrase is one the learner can hear as it was recorded, the most theirs first (a choice of theirs in
+   it). Words they typed (a name, «otra cosa» in a choice) have no recording, and only the phone's voice reads them,
+   which inside WhatsApp often does not sound: such a phrase comes only when every phrase has some (own), and its line
+   says how it sounds (tester round 3, m8). The learner's own pick («Elegir otra frase», user.say) stays theirs. */
 function sayOf(ci) {
   const c = user.classes[ci], text = B.lineOf(c.lesson);
   if (text) return { text };
   const info = classInfo(ci);
   if (!info.phrases.length) return { text: '' };
-  const l = info.lesson, named = l && l.phrases.slice(0, c.n || 5).find(p => L.slotsIn(p.en).some(k => ((l.slots || []).find(x => x.id === k) || {}).type === 'name'));
-  const want = named ? L.phraseKey(l.id, named.id) : '';
-  const p = info.phrases.find(x => x.key === user.say) || info.phrases.find(x => x.key === want) || info.phrases[0];
-  return { en: p.en, es: p.es, key: p.key };
+  const l = info.lesson, tv = (l && user.vals[l.topic]) || {};
+  const slotsOf = p => { const t = l && l.phrases.find(x => L.phraseKey(l.id, x.id) === p.key); return t ? L.slotsIn(t.en).map(k => (l.slots || []).find(x => x.id === k)).filter(Boolean) : []; };
+  const typed = p => slotsOf(p).some(s => (s.type === 'name' ? tv[s.id] != null && tv[s.id] !== L.SKIPPED : tv[s.id] != null && !L.optionOf(s, tv[s.id])));
+  const heard = info.phrases.filter(p => !typed(p));
+  const p = info.phrases.find(x => x.key === user.say) || heard.find(x => slotsOf(x).length) || heard[0] || info.phrases[0];
+  return { en: p.en, es: p.es, say: p.say, key: p.key, own: typed(p) };
 }
 function sayLine(ci) {
   const ln = sayOf(ci);
   if (ln.text != null) return ln.text ? `<p class="said-only">${esc(ln.text)}</p>` : '';
-  return `<p class="said">Ya puedo decir:</p><div class="said-row"><div><p class="en" lang="en">${esc(ln.en)}</p><p class="es">${esc(ln.es)}</p></div>
+  // A phrase with the learner's own words: the phone's voice reads it, and, should it not sound, how it sounds is here.
+  return `<p class="said">Ya puedo decir:</p><div class="said-row"><div><p class="en" lang="en">${esc(ln.en)}</p><p class="es">${esc(ln.es)}</p>${ln.own && ln.say ? `<p class="say">${esc(ln.say)}</p>` : ''}</div>
     <button class="play" data-a="play" data-t="${esc(ln.en)}" data-m="both" aria-label="Escuchar: ${esc(ln.en)}">${icon('volume-2')}</button></div>`;
 }
 // A special stamp (js/bitacora.js, specialsOf): a moment lived or the first talk with the tutor, small. o.land: it lands now.
