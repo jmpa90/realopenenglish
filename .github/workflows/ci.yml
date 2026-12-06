@@ -172,6 +172,9 @@ jobs:
             --content-type "text/css; charset=utf-8" --cache-control "no-cache"
           aws s3 cp --only-show-errors --recursive assets/ "s3://$SITE_BUCKET/assets/" --exclude '*' --include '*.svg' \
             --content-type "image/svg+xml" --cache-control "public, max-age=3600"
+          # The stamps of «Mi bitácora» (tools/stamps/build.py; docs/ux-bitacora.md, «Las estampillas»).
+          aws s3 cp --only-show-errors --recursive img/ "s3://$SITE_BUCKET/img/" --exclude '*' --include '*.svg' \
+            --content-type "image/svg+xml" --cache-control "public, max-age=3600"
           # The emails' pictures (PNG: mail apps do not show SVG), from the site itself (docs/email.md).
           aws s3 cp --only-show-errors --recursive assets/email/ "s3://$SITE_BUCKET/assets/email/" --exclude '*' --include '*.png' \
             --content-type "image/png" --cache-control "public, max-age=86400"
@@ -266,6 +269,9 @@ jobs:
           check /preview/interactions/kit.js 'hapticsOn' || fail=1
           check /preview/bitacora/ 'noindex' || fail=1
           check /preview/bitacora/share.js 'canShare' || fail=1
+          check /preview/bitacora/stamps.html 'noindex' || fail=1
+          check /img/stamps/pets.svg '<svg' || fail=1
+          check /content/stamps.json '"categories"' || fail=1
           check /js/app/sounds.js 'sfxPlay' || fail=1
           check /temas/futbol/ '"@type":"Course"' || fail=1
           check /blog/ '"@type":"Blog"' || fail=1

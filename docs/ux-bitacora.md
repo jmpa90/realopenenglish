@@ -210,6 +210,88 @@ weeks.
   depicts war, even for a learner who reads war history: his stamp is a map and a compass.
 - **The full set:** about 35 pictures for the 26 catalogue topics and the specials, each 0.5 to 1 kB as SVG.
 
+## Las estampillas
+
+Phase 5's art, ready for the page: 65 stamps and the «Edición especial», all original, in design D's style. Every one
+is on the sheet <https://d1r7cqnu0knji5.cloudfront.net/preview/bitacora/stamps.html> (unlinked, `noindex`), at 160 and
+72 px, alone and with the edition.
+
+- **Files.** `img/stamps/*.svg`, one a stamp, each an `<img loading="lazy">` or a picture on the share canvas: no outside
+  reference, font or metadata. Captions are outlines of the site's Bricolage Grotesque 800, since an SVG image cannot
+  use the page's fonts. `content/stamps.json` gives each one `{file, label_en or label_es, alt_es, shape}`.
+  `tools/stamps/build.py` writes both (the pictures are in `art.py`).
+- **Size.** 67 files, 69 kB gzipped in all (about 1 kB each, against a budget of 120 kB); `content/stamps.json` 11 kB.
+- **Shapes.** A class stamp is portrait (viewBox `-6 -6 212 252`) and a special one is wide (`-6 -6 252 212`), as in the
+  prototype.
+- **What there is.**
+  - `topics`: the 26 catalogue topics. Each caption is the page's own English for the topic (`TOPIC_EN` in
+    `js/bitacora.js`): SOCCER, RACES, EXERCISE, COOKING, MUSIC, MOVIES, VIDEO GAMES, TRAVEL, BOOKS, PETS, PLANTS, CARS,
+    CRAFTS, FAMILY, MY DAY, DATA, TECH, WORK, SALES, HEALTH, TEACHING, MY TRADE, DRIVING, TOURISM, BUSINESS, and I LOVE
+    IT for `my-interest`. The one change is RACES for `formula1`: a stamp carries no trademark.
+  - `built`: «Tu repaso» (REVIEW), «Tu minuto» and «De vuelta».
+  - `tutor` (MI PROFE) and the eight `moments` (ME PASÓ), each with its keepsake's picture.
+  - `weeks`: one picture per week after its name, on warm paper with a double gold frame.
+  - `categories`: fifteen, for topics with no stamp of their own.
+  - The milestones keep the prototype's Spanish captions (`label_es`): MI PROFE, ME PASÓ, SEMANA N, TU MINUTO and DE
+    VUELTA.
+  - Phase 1's `artOf` already takes this file as `ctx.art`.
+- **«Edición especial»** is one more file per shape (`edition`), laid over any stamp in the same box. It adds warm
+  margins, the «ESPECIAL» ribbon, a dotted gold frame and two sparkles. The label gains «, edición especial».
+- **«Tu minuto»** closes its week, so in the ritual its class takes the week's stamp, as in the prototype.
+  `built.minuto` is for «Tu minuto» shown on its own, for example on a day's page.
+- **Labels.** `alt_es` is always «Estampilla: » and the picture («Estampilla: un gato»), so the page can put the kind
+  and the date around the picture's words.
+
+**The categories:**
+
+| Key | Icon | Examples |
+|---|---|---|
+| `history` | an hourglass | wars, ancient times, museums, coins, mysteries |
+| `science` | a rocket | science fiction, astronomy, dinosaurs, maths |
+| `music` | two notes | songs, instruments, dance, opera, radio |
+| `arts` | a palette | photography, theatre, writing, fashion, hair, crafts |
+| `animals` | a paw print | dogs, birds, bees, horses |
+| `food` | a plate | baking, wine, coffee, cheese |
+| `health` | a beating heart | nursing, yoga, meditation, psychology |
+| `sport` | a ball | climbing, surf, martial arts |
+| `nature` | mountains and a sun | fishing, the sea, mushrooms, recycling |
+| `travel` | a suitcase | backpacking, languages, maps, trains |
+| `tech` | a laptop | data, robotics, electronics, drones |
+| `family` | a family | parenting, family history |
+| `home` | a house | decorating, carpentry, plumbing |
+| `work` | a briefcase | marketing, accounting, law |
+| `general` | a star | everything else: chess, cards, news |
+
+**How a generated topic is mapped.** A generated topic (`gen-*`) and a «Lo mío» class take their category's stamp:
+1. With an interest row (`row` on the generated entry, or the row the learner matched), the topic takes `rows[row]`.
+   All 162 rows are mapped by hand.
+2. Otherwise it takes the category with the most keyword hits in the topic's id, Spanish name and keywords. Matching
+   works as `keywordHits` in `js/logic.js`, and the topic's emoji counts as one more hit. Ties go to the earliest hit,
+   then to `order`.
+3. With no hit, a job goes to `work` and anything else to `general`.
+
+The rule puts 161 of the 162 rows where the hand list does: `true-crime` goes to history by the rule and to general by
+hand. `categoryOf` in the sheet is the rule as code, with a table of examples.
+
+**The name in type.** Over the category's file the page lays an `<svg>` with the same viewBox. It carries:
+- the topic's Spanish name in capitals, at the panel's foot, as large as fits on up to three lines;
+- its English name as the caption: from the id (`gen-war-history` gives WAR HISTORY), or a row's `thing.en`, else the
+  category's `label_en`.
+
+`type` in `content/stamps.json` holds the measures and the letters' widths. `typeLayer` in the sheet is the code to
+copy, and it also serves the share canvas.
+
+**Checked:**
+- WebKit as an iPhone 13 and as a desktop at deviceScaleFactor 2: no console errors, all 67 files load, nothing wider
+  than the screen;
+- axe-core 4.14.1 finds no violation;
+- every SVG passes xmllint;
+- in greyscale every picture keeps its meaning (the sheet's «Ver en gris»).
+
+**Not done:**
+- a second picture for a topic's second class (the plan's «one or two»), about 30 kB more;
+- `tests/local_server.py` does not serve `img/` yet; the deploy job uploads it.
+
 ## What it replaces or merges (one keepsake system, not two)
 
 | Today | Becomes | Why |
