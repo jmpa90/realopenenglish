@@ -75,6 +75,13 @@ function buildFor(ci) {
     if (prev.note && prev.note.ok.length + prev.note.review.length > 0) {
       opt.last.ok = prev.note.ok.length; opt.last.total = prev.note.ok.length + prev.note.review.length; opt.last.comment = prev.note.comment;
     } else if (prev.self) { opt.last.how = prev.self.how; opt.last.hard = m.marked[0] ? m.marked[0].en : null; }
+    else {
+      /* The thread goes on from the last talk, whatever came between: its tutor's note travels, as its postcard
+         promised («Se lo recuerdo la próxima vez que conversen»; tester round 3, M7). Not after two taps: that talk
+         had no note, and an older one has been carried already. */
+      const talk = user.classes.slice(0, ci).reverse().find(c => c.note || c.self);
+      if (talk && talk.note && talk.note.comment) opt.last.thread = talk.note.comment;
+    }
     opt.review = m.marked.concat(m.sent.filter(p => !m.marked.includes(p))).map(pairOf);
   }
   const st = stageOf(ci);

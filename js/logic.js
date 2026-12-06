@@ -379,6 +379,10 @@
             const how = selfr.how.find(h => h.id === last.how);
             if (how) lastLine += ' ' + how.last;
             detail = last.hard ? clip(selfr.last_hard.replace('{phrase}', last.hard), lim.last_comment) : '';
+          } else if (last.thread) {
+            // No talk after the last class (or nothing reached in it): the last talk's note still travels, as its
+            // postcard promised («Se lo recuerdo la próxima vez que conversen»; tester round 3, M7).
+            detail = handoff.last_comment.replace('{comment}', clip(last.thread, lim.last_comment).replace(/"/g, "'"));
           }
           if (state.comment && detail) lastLine += ' ' + detail;
         }

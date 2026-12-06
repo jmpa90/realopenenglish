@@ -64,7 +64,13 @@ const cases = [
   { template: 'conversemos', phrases: Array(6).fill('W'.repeat(235)), name: 'W'.repeat(30), label: 'Semana 3, Tu repaso',
     opt: { last: { title: 'T'.repeat(40), ok: 4, total: 5, comment: long }, week: long, about: long, answers: ['Q'.repeat(48) + ' → ' + 'A'.repeat(48)] } },
   { template: 'historia', phrases: five, name: 'Paola', label: 'Vida diaria, semana 10, clase 2: Cómo me siento',
-    opt: { last: { title: 'Lo que pienso', how: 'dificil', hard: 'I think so.' }, about: 'Soy enfermera', scene: handoff.scenes['10'], week: 'Tuve inglés 6 días.' } }
+    opt: { last: { title: 'Lo que pienso', how: 'dificil', hard: 'I think so.' }, about: 'Soy enfermera', scene: handoff.scenes['10'], week: 'Tuve inglés 6 días.' } },
+  // Tester round 3, M7: classes without a talk came after the last one; its tutor's note still travels (thread), and
+  // is cut like any note when the text is long.
+  { template: 'primeras', phrases: five, name: 'Ana', label: 'Ciencia de datos, semana 2, clase 2: Cómo estuvo mi semana',
+    opt: { last: { title: 'Reuniones, equipo y lugar de trabajo', thread: 'Me contaste que tu gata "Mishi" duerme sobre tu teclado.' }, review: ['I have a meeting every day.'], week: 'Tuve inglés 6 días.' } },
+  { template: 'primeras', phrases: five.map(() => 'W'.repeat(200)), name: 'W'.repeat(40), label: 'L'.repeat(90),
+    opt: { last: { title: 'T'.repeat(50), thread: long }, review: ['R'.repeat(120), 'S'.repeat(120)], week: long, about: long + long, facts: ['F'.repeat(90)] } }
 ];
 const py = `
 import json, sys
@@ -96,6 +102,8 @@ test('the hand-off text is identical to the reference builder, cut by cut', () =
   // What the tutor wrote down comes back as the tutor's words, so the next conversation picks up the thread.
   assert.ok(ref[1].text.includes("algunas quedaron para repasar. Mi profe anotó: \"Me contaste que ves las carreras con tu 'compadre'.\"\n"), ref[1].text.slice(0, 600));
   assert.ok(ref[2].text.includes('Me fue más o menos. La que más me costó: My favorite driver is Alex.\n'));
+  assert.ok(ref[11].text.includes("CLASE PASADA: Reuniones, equipo y lugar de trabajo. Mi profe anotó: \"Me contaste que tu gata 'Mishi' duerme sobre tu teclado.\"\n"), ref[11].text.slice(0, 700));
+  assert.ok(ref[12].cuts.includes('last_comment') && !ref[12].text.includes('Mi profe anotó'), 'the thread is cut like a note: ' + JSON.stringify(ref[12].cuts));
   assert.ok(ref[5].cuts.length >= 3 && ref[7].cuts.length >= 1, 'the long cases are cut: ' + JSON.stringify([ref[5].cuts, ref[7].cuts]));
   // Units 1 and 2 send no answers line; week 3 lets the tutor say the lesson's own replies, and nothing else.
   for (const t of ref.slice(0, 8)) assert.ok(!t.text.includes('contéstame corto'), 'no answers line before week 3');
@@ -389,6 +397,48 @@ test('whole topics: every session in order, and a short topic says where it ends
 test('a note where nothing was reached never reads "0 de 0"', () => {
   const t = YE.buildHandoff(handoff, 'primeras', five, 'Camila', 'Fórmula 1, clase 2', { last: { title: 'Yo y mi tema', ok: 0, total: 0, comment: 'x' } }).text;
   assert.ok(t.includes('CLASE PASADA: Yo y mi tema.\n') && !t.includes('0 de 0'), t);
+});
+/* The page's own buildFor (js/app/classes.js, run in a vm with the few page names it reads): the thread between
+   sessions (docs/chatgpt-class.md). Tester round 3, M7: A talked after class 1 only, and class 8's text forgot it,
+   although the postcard had promised «Se lo recuerdo la próxima vez que conversen». */
+test('tester round 3, M7: the last talk\'s note reaches the next talk, whatever classes came between', () => {
+  const vm = require('vm');
+  const COMMENT = 'Me contaste que tu gata Mishi duerme sobre tu teclado mientras trabajas en marketing.';
+  const vals = { 'data-science': { role: 'a data scientist', tool: 'Python', task: 'make charts', like: 'my job', likework: 'in a team', dislike: 'long meetings', field: 'interesting',
+    skill: 'Python', what: 'a chart', reason: 'I like it', second: 'Python', mate: 'Mishi', 'pron:mate': 'she', rel: 'boss', trait: 'smart', group: 'my team', meetday: 'every day',
+    teamsize: 'two', time: 'at nine', place: 'at the office', feel: 'busy', week: 'busy', meet: 'long', wherey: 'at the office' } };
+  const textFor = (classes, ci) => {
+    const user = Object.assign(YE.newProfile(), { name: 'Ana', door: 'otra-vez', topics: ['data-science'], vals, classes });
+    user.set.g = 'she';
+    const lessons = {};
+    for (const c of classes) lessons[c.lesson] = lesson(c.lesson);
+    const sb = { L: YE, C: { lessons, handoff }, user, today: () => '2026-12-06', topicName: id => cat.topics.find(t => t.id === id).name_es,
+      Vfor: l => YE.valuesFor(l, user.vals[l.topic], { name: user.name, row: null }), backText: () => 'toca «◀ WhatsApp», arriba a la izquierda de la pantalla' };
+    vm.createContext(sb);
+    vm.runInContext(fs.readFileSync(path.join(root, 'js', 'app', 'classes.js'), 'utf8') + '\nthis.buildFor = buildFor;', sb);
+    return sb.buildFor(ci).text;
+  };
+  const days = ['2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-02', '2026-12-04', '2026-12-05', '2026-12-06'];
+  const A = () => days.map((date, i) => ({ lesson: 'data-science-' + (i + 1), date, t: lesson('data-science-' + (i + 1)).title_es, n: 3, values: {} }));
+  const note = { ok: [1, 2], review: [3], skipped: [], comment: COMMENT };
+  // Class 1 with a talk and its note; classes 2 to 7 alone; class 8's text carries the note.
+  let cs = A(); cs[0].note = note;
+  let t = textFor(cs, 7);
+  assert.ok(t.includes(`CLASE PASADA: ${cs[6].t}. Mi profe anotó: "${COMMENT}"\n`), t.slice(0, 900));
+  assert.ok(!/Me salieron/.test(t.split('CLASE PASADA')[1].split('\n')[0]), 'nothing is said of how a class without a talk went');
+  // The class right before had the talk: as before, how it went and the note.
+  cs = A(); cs[6].note = note;
+  assert.ok(textFor(cs, 7).includes(`CLASE PASADA: ${cs[6].t}. Me salieron varias frases; algunas quedaron para repasar. Mi profe anotó: "${COMMENT}"\n`));
+  // A later talk with the two taps is the last talk: its own line, and the older note is not carried again.
+  cs = A(); cs[0].note = note; cs[4].self = { how: 'bien' };
+  t = textFor(cs, 7);
+  assert.ok(t.includes(`CLASE PASADA: ${cs[6].t}.\n`) && !t.includes('Mi profe anotó'), t.slice(0, 900));
+  // A talk where nothing was reached: its note still travels (the postcard promised it too), never as a count.
+  cs = A(); cs[6].note = { ok: [], review: [], skipped: [1, 2, 3], comment: COMMENT };
+  t = textFor(cs, 7);
+  assert.ok(t.includes(`CLASE PASADA: ${cs[6].t}. Mi profe anotó: "${COMMENT}"\n`) && !t.includes('0 de 0'), t.slice(0, 900));
+  // No talk yet: the title alone, as before.
+  assert.ok(textFor(A(), 7).includes(`CLASE PASADA: ${A()[6].t}.\n`));
 });
 test('the week line, the log and seven-day recall', () => {
   const u = YE.newProfile();

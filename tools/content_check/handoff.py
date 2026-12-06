@@ -62,7 +62,8 @@ def build_handoff(handoff, template, phrases, name, class_label, last=None, revi
     phrases: today's sentences, filled in, each as "English = Spanish" (three or five; six for a checkpoint).
     last: None for a first class. With a pasted summary: {"title", "ok", "total", "comment"} (never sent as a count;
           the comment travels as the tutor's own words). With the two-tap report: {"title", "how": id from
-          self_report.how, "hard": English phrase or None}. With neither: {"title"}.
+          self_report.how, "hard": English phrase or None}. With neither: {"title"}, and "thread": the comment of the
+          last talk's note when classes without a talk came after it, or nothing was reached in it (tester round 3, M7).
     review: sentences of the last class, as "English = Spanish", most in need of review first.
     week: one Spanish line about the learner's week ("Tuve inglés 3 días. ...").
     about: what the learner wrote about themselves in the first run. facts: short Spanish lines the site knows
@@ -98,6 +99,9 @@ def build_handoff(handoff, template, phrases, name, class_label, last=None, revi
                 elif last.get("how"):
                     last_line += " " + next(h["last"] for h in selfr["how"] if h["id"] == last["how"])
                     detail = clip(selfr["last_hard"].format(phrase=last["hard"]), lim["last_comment"]) if last.get("hard") else ""
+                elif last.get("thread"):  # no talk after the last class: the last talk's note still travels
+                    detail = handoff["last_comment"].replace(
+                        "{comment}", clip(last["thread"], lim["last_comment"]).replace('"', "'"))
                 if state["comment"] and detail:
                     last_line += " " + detail
         about_line = [handoff["about_line"].replace("{about}", about)] if state["about"] and about else []

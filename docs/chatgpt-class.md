@@ -340,7 +340,10 @@ tutor is told; rule 2 of "CÓMO HABLARME" says the rest must be asked.
 conté hoy", so a sad subject is never carried into the next opening) is stored and travels in the next text as `Mi profe anotó: "…"`. The next tutor opens from it ("la vez
 pasada me contó que Mateo juega de arquero"). It is the learner's own telling, carried as the tutor's note, so
 it is never stated as a fact by the site. With the two taps instead of the summary, the next text says how it
-went and which phrase was hardest, as before.
+went and which phrase was hardest, as before. The note reaches the next talk whatever classes came between: when
+the class right before had no talk (or nothing was reached in it), CLASE PASADA names that class and carries the
+last talk's note (`last.thread`), as its postcard promised («Se lo recuerdo la próxima vez que conversen»; tester
+round 3, M7). A later talk with the two taps is the last talk, and the older note is not carried again.
 
 ### 4.4 Length
 
