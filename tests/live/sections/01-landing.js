@@ -25,6 +25,10 @@ module.exports = {
     assert.ok(top0 < 560, 'the button is on the first screen, above the animation: ' + top0);
     const land2 = await clean(page, 'landing');
     has(land2, 'Es gratis. No pide tarjeta.'); hasNot(land2, 'tu propio ChatGPT'); hasNot(land2, 'profe de IA'); hasNot(land2, 'te entendió');
+    // The intro shows what every class has: «Así suena» and «Ya la dije», no microphone, which a class uses only when
+    // asked and never inside WhatsApp (tester round 3, p7).
+    const intro = await page.locator('#introSlot').innerText();
+    has(intro, 'Así suena: '); has(intro, 'Ya la dije'); hasNot(intro, 'Dilo tú'); hasNot(intro, 'Así se lee');
     await targets(page, 'landing');
     await snap(page, 'landing');
   }

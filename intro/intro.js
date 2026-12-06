@@ -45,7 +45,9 @@
     return s + '</span>';
   }
   function tap(name) { return '<span class="yei-tap" data-a="' + name + '"></span>'; }
-  var MIC = '<svg width="SZ" height="SZ" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  /* Saying it aloud is a speech balloon (Lucide's message-circle, ISC, as on the page), not a microphone: a class does
+     not listen unless the learner asks, and inside WhatsApp it cannot (tester round 3, p7). */
+  var SAY = '<svg width="SZ" height="SZ" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>';
   var PLAY = '<svg width="11" height="11" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>';
   var catN = 0;
   /* The project's own avatar layers (orange cat, bow tie, microphone, light bulb): original simple shapes. */
@@ -96,8 +98,8 @@
       '<div class="yei-card" data-a="pc" style="' + at(18, 200, 354, 158) + 'padding:13px 16px">' +
         '<div class="yei-k">Tu clase 1 · ' + C.title + '</div>' +
         '<div class="yei-en" style="font-size:26px;margin-top:7px;white-space:nowrap"><span class="yei-mk" data-a="pc-lk">I like</span>' + rest + '</div>' +
-        '<div class="yei-say" style="font-size:14.5px;margin-top:5px">Así se lee: ' + C.say + '</div>' +
-        '<div class="yei-row" style="margin-top:12px"><span class="yei-btn">' + PLAY + ' Lento</span><span class="yei-btn">' + PLAY + ' Normal</span><span class="yei-btn">' + MIC.replace(/SZ/g, 15) + ' Dilo tú</span></div></div>' +
+        '<div class="yei-say" style="font-size:14.5px;margin-top:5px">Así suena: ' + C.say + '</div>' +
+        '<div class="yei-row" style="margin-top:12px"><span class="yei-btn">' + PLAY + ' Lento</span><span class="yei-btn">' + PLAY + ' Normal</span><span class="yei-btn">' + SAY.replace(/SZ/g, 15) + ' Ya la dije</span></div></div>' +
       '<div class="yei-bub" data-a="pb" style="' + at(150, 34, 222) + 'font-size:17px;padding:10px 13px"><span class="yei-who">Tú, en español</span><span class="yei-ul">Me gusta</span> la ' + C.topic + '.</div>' +
       '<svg class="yei-a" style="left:0;top:0" width="390" height="372" fill="none" stroke="var(--yei-accent)" stroke-width="3" stroke-linecap="round">' + dashes + '<path data-a="dash" d="M71 186l7 12 7-12"/></svg>' +
       /* shot 2: step 1, what do you like */
@@ -110,7 +112,7 @@
       /* shots 3a and 3b: step 2, one phrase card */
       '<div class="yei-card" data-a="s3" style="' + at(18, 44, 354, 312) + 'padding:16px">' + phrase +
         '<div class="yei-a" data-a="s3a" style="inset:0">' +
-          '<div class="yei-a" style="left:16px;right:16px;top:124px;background:#E8ECFA;border-radius:8px;padding:8px 11px"><div class="yei-k" style="color:var(--yei-focus)">Así se lee</div>' +
+          '<div class="yei-a" style="left:16px;right:16px;top:124px;background:#E8ECFA;border-radius:8px;padding:8px 11px"><div class="yei-k" style="color:var(--yei-focus)">Así suena</div>' +
           '<div class="yei-say" style="font-size:20px;white-space:nowrap">' + C.say.split(/([ -])/).map(function (w) {
             return /[ -]/.test(w) ? w : '<span class="yei-syl">' + w + '<b data-a="syl">' + w + '</b></span>';
           }).join('') + '</div></div>' +
@@ -118,7 +120,7 @@
           '<span class="yei-btn" style="flex:1;padding:10px">' + PLAY + ' Normal</span></div></div>' +
         '<div class="yei-a" data-a="s3b" style="inset:0">' +
           '<div class="yei-say yei-a" style="left:16px;top:120px;font-size:16px">' + C.say + '</div>' +
-          '<div class="yei-a" style="left:28px;top:164px"><div class="yei-mic">' + MIC.replace(/SZ/g, 30) + '</div><span class="yei-ring" data-a="ring"></span></div>' +
+          '<div class="yei-a" style="left:28px;top:164px"><div class="yei-mic">' + SAY.replace(/SZ/g, 30) + '</div><span class="yei-ring" data-a="ring"></span></div>' +
           '<div class="yei-a" style="left:124px;top:176px"><div style="font-size:17px;font-weight:800">Ahora dilo tú</div><span style="color:var(--yei-accent)">' + bars(11, 'me3', 18) + '</span></div>' +
           '<div class="yei-ok" data-a="s3-ok" style="left:16px;right:16px;bottom:16px">✓ Lo dijiste en voz alta</div></div></div>' +
       /* shot 4: step 3, the hand-off */
