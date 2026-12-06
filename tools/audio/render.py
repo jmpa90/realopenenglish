@@ -66,6 +66,8 @@ def normalise(x):
     rms = float(np.sqrt(np.mean(voiced[np.abs(voiced) > 0.01] ** 2)))
     gain = min(10 ** (-20 / 20) / max(rms, 1e-6), 0.89 / float(np.max(np.abs(voiced))))
     y = np.concatenate([np.zeros(pad_front, np.float32), body * gain, np.zeros(max(0, tail - (len(x) - b)), np.float32)])
+    if len(y) < int(0.6 * SR):   # EBU R128 needs a whole 400 ms block: a file of one short word gets more silence after
+        y = np.concatenate([y, np.zeros(int(0.6 * SR) - len(y), np.float32)])
     fade = int(0.01 * SR)   # the first 10 ms of sound fade in: a sharp start after silence makes the encoders overshoot
     y[lead:lead + fade] *= np.linspace(0, 1, len(y[lead:lead + fade]), dtype=np.float32)
     return y, (pad_front - start) / SR
@@ -175,12 +177,12 @@ def loudness(ffmpeg, path_or_pcm):
     return float(m['input_i']), float(m['input_tp'])
 
 
-def limit(ffmpeg, pcm, ceiling_db):
+def limit(ffmpeg, pcm, ceiling_db, release=30):
     """A lookahead limiter holding the samples to ceiling_db (dBFS), at the file's own rate: limiting at a higher rate
     and coming back down rings past the limit on a sharp burst ("Book club"), so the true peak is held by lowering
     the ceiling until the measured true peak fits (loudnorm)."""
     lim = max(0.0625, min(1.0, 10 ** (ceiling_db / 20)))
-    af = f'alimiter=limit={lim:.4f}:attack=1:release=30:level=disabled:latency=1'
+    af = f'alimiter=limit={lim:.4f}:attack=1:release={release}:level=disabled:latency=1'
     r = subprocess.run([ffmpeg, '-hide_banner', '-nostats', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', 'pipe:0', '-af', af,
                         '-f', 's16le', '-ar', str(SR), '-ac', '1', 'pipe:1'], input=pcm, capture_output=True)
     if r.returncode or len(r.stdout) < len(pcm) * 0.9:
@@ -201,7 +203,7 @@ def gain(ffmpeg, pcm, db):
     return r.stdout
 
 
-def loudnorm(ffmpeg, pcm, extra=0.0, shift=0.0):
+def loudnorm(ffmpeg, pcm, extra=0.0, shift=0.0, fast=False):
     """The PCM at the pinned loudness (pins.json 'loudness'), in two passes as ffmpeg's loudnorm does: the first
     measures it (EBU R128 integrated loudness and true peak, by loudnorm), the second applies one gain for the whole
     file (loudnorm's linear mode; its dynamic mode is audible on a two-second phrase). The model often starts a
@@ -215,9 +217,10 @@ def loudnorm(ffmpeg, pcm, extra=0.0, shift=0.0):
     peak = L['true_peak'] - L['margin'] - extra   # the true peak wanted once the gain is applied
     i, tp = loudness(ffmpeg, pcm)
     passes = 0
-    while tp + (target - i) > peak + 0.05 and passes < 8:
+    while tp + (target - i) > peak + 0.05 and passes < (12 if fast else 8):
         over = tp + (target - i) - peak
-        pcm = limit(ffmpeg, pcm, sample_peak_db(pcm) - over - 0.1)
+        # fast: a 5 ms release holds a short word's burst without pulling its vowel down with it
+        pcm = limit(ffmpeg, pcm, sample_peak_db(pcm) - over - 0.1, 5 if fast else 30)
         i, tp = loudness(ffmpeg, pcm)
         passes += 1
     return gain(ffmpeg, pcm, target - i), passes
@@ -337,7 +340,7 @@ def phase_rotate(ffmpeg, pcm):
     return r.stdout[:len(pcm)]
 
 
-def prepare(ffmpeg, audio, extra=0.0, nudge=0.0, rotate=False):
+def prepare(ffmpeg, audio, extra=0.0, nudge=0.0, rotate=False, fast=False):
     """normalise (phase_rotate when asked) and loudnorm: (pcm, shift of the word times, seconds, limiter passes)."""
     y, shift = normalise(audio)
     if len(y) < SR * 0.15:
@@ -345,7 +348,7 @@ def prepare(ffmpeg, audio, extra=0.0, nudge=0.0, rotate=False):
     raw = (np.clip(y, -1, 1) * 32767).astype('<i2').tobytes()
     if rotate:
         raw = phase_rotate(ffmpeg, raw)
-    pcm, passes = loudnorm(ffmpeg, raw, extra, nudge)
+    pcm, passes = loudnorm(ffmpeg, raw, extra, nudge, fast)
     return pcm, shift, len(y) / SR, passes
 
 
@@ -357,32 +360,44 @@ def scaled(pcm, db):
     return np.clip(np.round(x), -32768, 32767).astype('<i2').tobytes()
 
 
-def make_files(ffmpeg, audio, stem):
+def make_files(ffmpeg, audio, stem, formats=None):
     """The files of one speed, each format encoded and measured with ebur128 (measure.py's meter) until it is in the
-    loudness range and under the peak ceiling: the peaks held lower by the limiter, each format nudged to the middle
-    of the range on its own, never the loudness lowered. Returns (pcm, shift of the word times, seconds, readings, how)."""
-    L, extra, nudge = PINS['loudness'], 0.0, 0.0
+    loudness range and under the peak ceiling. Each format is held on its own, because the encoders overshoot
+    differently (Opus adds 2 to 3.5 dB on the burst of a short word such as "Fall", MP3 next to nothing): its peaks
+    held lower by the limiter (from the third try with an all-pass at 200 Hz that evens the waveform, and a faster
+    limiter), its level nudged to the middle of the range, and at last a little quieter, still in the range. Returns
+    (pcm, shift of the word times, seconds, readings, how)."""
+    L, formats = PINS['loudness'], formats or PINS['formats']
     lo_ok, hi_ok = L['range'][0] + L['guard'], L['range'][1] - L['guard']
-    per = {codec: 0.0 for codec in PINS['formats']}   # the encoders read a little apart (MP3 cuts the highest sounds)
-    for attempt in range(7):
-        pcm, shift, seconds, passes = prepare(ffmpeg, audio, extra, nudge, rotate=attempt >= 2)
-        readings = []
-        for codec in PINS['formats']:
+    extra = {codec: 0.0 for codec in formats}
+    per = {codec: 0.0 for codec in formats}
+    nudge = {codec: 0.0 for codec in formats}
+    for attempt in range(8):
+        made, readings = {}, []
+        for codec in formats:
+            key = (extra[codec], nudge[codec])
+            if key not in made:
+                made[key] = prepare(ffmpeg, audio, extra[codec], nudge[codec], rotate=attempt >= 2, fast=attempt >= 3)
+            pcm, shift, seconds, passes = made[key]
             p = stem.with_name(f'{stem.name}.{codec}')
             encode(ffmpeg, scaled(pcm, per[codec]), p, codec)
             readings.append(ebur128(ffmpeg, p))
-        over = max(tp for _, tp in readings) - L['ceiling']
-        if over <= 0 and all(lo_ok <= li <= hi_ok for li, _ in readings):
+        ok = True
+        for codec, (li, tp) in zip(formats, readings):
+            over = tp - L['ceiling']
+            if over > 0:   # the encoder pushed a peak over: hold this format's peaks lower, then a little quieter
+                ok = False
+                extra[codec] += over + 0.3
+                if attempt >= 4:
+                    nudge[codec] -= min(over + 0.1, max(0.0, li - lo_ok))
+            if not lo_ok <= li <= hi_ok:   # each format to the middle of the range on its own
+                ok = False
+                per[codec] += (lo_ok + hi_ok) / 2 - li
+        if ok:
+            pcm, shift, seconds, passes = made[(extra[formats[0]], nudge[formats[0]])]
             how = (f'limited x{passes}' if passes else 'gain only') + (' +again' if attempt else '') + (' +rotated' if attempt >= 2 else '')
             return pcm, shift, seconds, readings, how
-        if over > 0:   # the encoder pushed a peak over: hold the peaks lower; at last a little quieter, in the range
-            extra += over + 0.3
-            if attempt >= 3:
-                nudge -= min(over + 0.1, max(0.0, min(li for li, _ in readings) - lo_ok))
-        for codec, (li, _) in zip(PINS['formats'], readings):   # each format to the middle of the range on its own
-            if not lo_ok <= li <= hi_ok:
-                per[codec] += (lo_ok + hi_ok) / 2 - li
-    raise RuntimeError(f'loudness {[round(li, 2) for li, _ in readings]} LUFS, true peak {max(tp for _, tp in readings):.2f} dBTP after seven tries')
+    raise RuntimeError(f'loudness {[round(li, 2) for li, _ in readings]} LUFS, true peak {max(tp for _, tp in readings):.2f} dBTP after eight tries')
 
 
 def main():
@@ -398,7 +413,7 @@ def main():
         todo = todo[:a.limit]
     out = Path(a.out); (out / 'f').mkdir(parents=True, exist_ok=True)
     timings, failed, t0, seconds, size, lufs = {}, [], time.time(), 0.0, 0, {'i': [], 'tp': []}
-    ratios, factors = [], []
+    ratios, factors, mp3_only = [], [], []
     cfg = PINS['slow']
     if todo:
         k = load_model(a.model_dir)
@@ -409,7 +424,16 @@ def main():
             text, voice = s['text'], PINS['voice_b'] if s.get('voice') == 'b' else PINS['voice']
             # The normal file first: the slow one is measured against what it says, as measure.py measures them.
             a_n, starts_n = synth(k, text, voice, PINS['normal_speed'])
-            pcm_n, shift_n, sec_n, read_n, how_n = make_files(ffmpeg, a_n, out / 'f' / f'{s["id"]}-n')
+            # Opus pushes the burst of a few short words ("Fall", "Girl") over the peak ceiling whatever is done; such
+            # a sentence is made as MP3 only, and its index entry says so (the page and the service worker read it).
+            formats = PINS['formats']
+            try:
+                pcm_n, shift_n, sec_n, read_n, how_n = make_files(ffmpeg, a_n, out / 'f' / f'{s["id"]}-n')
+            except RuntimeError:
+                formats = ['mp3']
+                for p in (out / 'f').glob(s['id'] + '-*'):
+                    p.unlink()
+                pcm_n, shift_n, sec_n, read_n, how_n = make_files(ffmpeg, a_n, out / 'f' / f'{s["id"]}-n', formats)
             speech_n = speech_time(pcm_n)
             # The slow one: the model's slow reading with its pauses, stretched at the same pitch until what it says
             # (its time with sound, pauses left out) is 'stretch_to' times the normal one, so that the words
@@ -425,9 +449,17 @@ def main():
             # Then as measure.py will measure the files themselves, each format against its own normal file: the
             # encoders blur a short word's edges differently, so the files can read a little under the PCM.
             for attempt in range(6):
-                pcm_s, shift_s, sec_s, read_s, how_s = make_files(ffmpeg, y, out / 'f' / f'{s["id"]}-s')
+                try:
+                    pcm_s, shift_s, sec_s, read_s, how_s = make_files(ffmpeg, y, out / 'f' / f'{s["id"]}-s', formats)
+                except RuntimeError:
+                    if formats == ['mp3']:
+                        raise
+                    formats = ['mp3']
+                    for p in (out / 'f').glob(s['id'] + '-*.webm'):
+                        p.unlink()
+                    pcm_s, shift_s, sec_s, read_s, how_s = make_files(ffmpeg, y, out / 'f' / f'{s["id"]}-s', formats)
                 r = min(speech_seconds(ffmpeg, out / 'f' / f'{s["id"]}-s.{codec}') / speech_seconds(ffmpeg, out / 'f' / f'{s["id"]}-n.{codec}')
-                        for codec in PINS['formats'])
+                        for codec in formats)
                 if r >= cfg['min_ratio'] or factor <= cfg['stretch_floor'] + 1e-6:
                     break
                 factor = max(cfg['stretch_floor'], factor * r / cfg['stretch_to'])
@@ -438,11 +470,13 @@ def main():
             for how, rd in ((how_s, read_s), (how_n, read_n)):
                 lufs[how] = lufs.get(how, 0) + 1
                 lufs['i'].append(rd[-1][0]); lufs['tp'].append(max(tp for _, tp in rd))
-            size += sum((out / 'f' / f'{s["id"]}-{tag}.{codec}').stat().st_size for tag in 'sn' for codec in PINS['formats'])
+            size += sum((out / 'f' / f'{s["id"]}-{tag}.{codec}').stat().st_size for tag in 'sn' for codec in formats)
             seconds += sec_s + sec_n
             # when each word starts, in the files: the model's times, stretched, moved by what normalise trimmed
             slow_t = [max(0, round((t / factor + shift_s) * 100)) for t in starts0] if starts0 else 0
-            timings[s['id']] = [slow_t, [max(0, round((t + shift_n) * 100)) for t in starts_n] if starts_n else 0]
+            timings[s['id']] = [slow_t, [max(0, round((t + shift_n) * 100)) for t in starts_n] if starts_n else 0] + (['mp3'] if formats == ['mp3'] else [])
+            if formats == ['mp3']:
+                mp3_only.append(s['id'])
         except Exception as e:   # one sentence that cannot be rendered stays on the phone's own voice
             failed.append(s['id'])
             for p in (out / 'f').glob(s['id'] + '-*'):
@@ -452,14 +486,15 @@ def main():
             print(f'{n + 1}/{len(todo)} in {time.time() - t0:.0f} s', flush=True)
     ratios.sort(); factors.sort()
     stats = {'sentences': len(timings), 'failed': failed, 'render_s': round(time.time() - t0, 1), 'audio_s': round(seconds, 1), 'bytes': size,
-             'no_timings': sum(1 for v in timings.values() for x in v if not x),
+             'no_timings': sum(1 for v in timings.values() for x in v[:2] if not x),
              # loudness of the files as served (the last format of pins.json, MP3): integrated LUFS, true peak
              'lufs_min': min(lufs['i'], default=0), 'lufs_max': max(lufs['i'], default=0), 'tp_max': max(lufs['tp'], default=0),
              'loudnorm': {key: v for key, v in lufs.items() if key not in ('i', 'tp')},
              # slow speech over normal speech (time with sound, as measure.py counts it), and the stretch used
              'slow_ratio_min': round(ratios[0], 2) if ratios else 0, 'slow_ratio_median': round(ratios[len(ratios) // 2], 2) if ratios else 0,
              'slow_under_target': sum(1 for r in ratios if r < cfg['min_ratio']),
-             'stretch_min': round(factors[0], 2) if factors else 0, 'stretch_median': round(factors[len(factors) // 2], 2) if factors else 0}
+             'stretch_min': round(factors[0], 2) if factors else 0, 'stretch_median': round(factors[len(factors) // 2], 2) if factors else 0,
+             'mp3_only': mp3_only}
     (out / 'timings.json').write_text(json.dumps({'timings': timings, 'stats': stats}, separators=(',', ':')))
     print(json.dumps(stats))
     # A sentence that cannot be made within the limits keeps the phone's voice and is tried again by the next run;
