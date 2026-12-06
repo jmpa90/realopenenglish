@@ -154,5 +154,16 @@ module.exports = {
     await page.locator('#cnext').waitFor();
     await page.waitForTimeout(900);   // the line rises and the page has scrolled
     for (const s of ['#cnext', '#cdone .frame .st']) await onFirstScreen(page, s, where + ', struck');
+
+    // m9. After a first talk with the tutor, every class ended on the talk's steps with both ways on three screens down.
+    // Now they wait in the page's bar. (B has talked once, as A had.)
+    await page.evaluate(() => { YEApp.user.set.gpt = 1; });
+    await page.locator('#cnext').click();
+    await page.locator('#handoff').waitFor();
+    where = 'the talk\'s steps at 200 %';
+    await clean(page, where); await targets(page, where);
+    for (const s of ['#gptOpen', '#tutorSolo']) await onFirstScreen(page, s, where);
+    await page.locator('#tutorSolo').click();
+    await page.locator('#classCard').waitFor();
   }
 };

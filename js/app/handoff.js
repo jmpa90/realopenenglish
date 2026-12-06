@@ -132,17 +132,19 @@ function tutorFlow(ci) {
         <p class="soft" id="tutorSell">${esc(st.sell)}</p></div>`;
   }
   const st = stageOf(ci);
+  // Its two ways on wait in a bar at the bottom of the screen, however long the steps are: after a first talk this page
+  // ends every class, and both were three screens down (tester round 3, m9).
   return `<div id="handoff"><div class="step">Opcional</div><h2 class="q">Tu conversación con tu profe, paso a paso</h2>
       <p id="handoffSell"><b>Unos ${st.minutes} minutos, o más si quieres: tú decides cuándo terminar.</b> ${esc(st.sell)}</p>
       <p class="soft">Tu clase ya está completa. Esto es un extra, en ChatGPT, una aplicación de otra empresa. Si nunca lo has usado, está bien saltarlo, o hacerlo con alguien de tu casa al lado.</p>
       <p class="small soft">La versión gratis puede limitar el tiempo de voz; si te pide pagar, no hace falta.</p>
       <div class="card">${tutorSteps(ci, h)}
         <p id="backLine"><b>Cuando terminen, vuelve aquí: ${esc(backText())}. Te espera el cierre de tu clase.</b></p>
-        <a class="btn btn-primary full" id="gptOpen" href="${esc(url)}" target="_blank" rel="noopener" data-a="gptOpen" data-ci="${ci}">Abrir la conversación en ChatGPT</a>
         ${h.fits ? '<details><summary>¿El cuadro de ChatGPT aparece vacío?</summary><p class="small soft">El mensaje para tu profe quedó copiado en tu teléfono. Mantén el dedo apretado sobre el cuadro vacío hasta que aparezca la palabra «Pegar», y tócala.</p></details>' : ''}
         <details><summary>Ver lo que le enviamos al profe</summary><pre class="handoff" id="handoffText">${esc(h.text)}</pre>
         <button class="btn btn-ghost btn-sm" data-a="gptCopy" data-ci="${ci}">Copiar el texto</button></details></div>
-      ${solo}</div>`;
+      <div class="fwd"><div class="stack"><a class="btn btn-primary full" id="gptOpen" href="${esc(url)}" target="_blank" rel="noopener" data-a="gptOpen" data-ci="${ci}">Abrir la conversación en ChatGPT</a>
+        ${solo}</div></div></div>`;
 }
 A.tutorYes = () => { ui.tstep = 'steps'; render(); };
 A.tutorSolo = el => {   // the class is complete without the tutor; nothing more is asked about it
