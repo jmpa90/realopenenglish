@@ -576,8 +576,15 @@
 
   // g: how the learner wants to be addressed ('she', 'he', 'x' for "Prefiero no decir"; '' until asked).
   // An empty door is a learner who has not been asked yet: they get the gentlest start, the same as 'cero'.
-  const doorDefaults = door => ({ pace: door === 'cero' || !door ? 3 : 5, slow: 0.7, norm: 1, big: 0, es: 'show', mode: 'said',
+  const doorDefaults = door => ({ pace: door === 'cero' || !door ? 3 : 5, slow: 0.7, norm: 1, big: 0, bigPick: 0, es: 'show', mode: 'said',
     try: door !== 'cero' && !!door, first: '', g: '' });
+  /* The text size (big: 0 Normal, 1 Grande, 2 Muy grande). Until the learner picks one in «Sobre mí» (bigPick), it follows
+     the phone's own text size: px is the size of the iPhone's body text (17 at iOS's default, 0 when it is not known), and
+     up to 18 is Normal, 19 to 22 Grande, 23 or more Muy grande, never past it. A profile from before bigPick kept its
+     Grande or Muy grande as a choice; its Normal follows the phone. */
+  const phoneBig = px => { const n = Math.round(+px || 0); return n >= 23 ? 2 : n >= 19 ? 1 : 0; };
+  const bigFollows = set => !(set && (set.bigPick || +set.big > 0));
+  const bigNow = (set, px) => (bigFollows(set) ? phoneBig(px) : Math.max(0, Math.min(2, Math.round(+set.big) || 0)));
   function newProfile() {
     return { v: 2, name: '', door: '', about: '', unmatched: false, topics: [], interests: [], wanted: [], own: [], ownV: 0, asked: [],
       set: doorDefaults(''), vals: {}, classes: [], ph: {}, hid: [], cp: {}, log: [], days: 0, ms: {},
@@ -918,7 +925,7 @@
     cleanValue, genderize, feminine, forLearner, applyVariant, lessonFor, optKey, optionOf, LEARNER_G, learnerWord,
     aboutFacts, notAName, SKIPPED, isSkipped, effective, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
     phraseKeywords, sayForSpanishVoice, buildHandoff, buildContinue, handoffStage, handoffScene, returnWay, returnText, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
-    DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, newProfile, migrate,
+    DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, phoneBig, bigFollows, bigNow, newProfile, migrate,
     UNIT_FROM, LAST_UNIT, UNIT_NAMES, UNIT_GOALS, UNIT_MOMENTS, unitOf, pronAids, soundShown, strandOf, builtId, builtOf, BUILT_NAMES, unitSteps, whereOf, classWhere, unitWritten,
     repasoKeys, unitClasses, minutoRefs, minuteSet, minuteQuestions, tutorAlone, unitQuestions,
     lessonParts, doneSessions, hasLesson, topicById, ownTopics, myTopics, petGone, likedAnimals, planNext, genFirst, mergeGenerated, genUnitsWanted, otraVuelta, weekDays, newestMilestone,

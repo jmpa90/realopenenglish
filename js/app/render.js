@@ -19,7 +19,7 @@ function render(keepScroll) {
   $('nav').classList.toggle('hidden', !tabs);
   if (tabs) $('nav').innerHTML = NAV.map(([k, e, n]) => `<button data-a="tab" data-v="${k}" class="${k === ui.view ? 'on' : ''}"><span>${icon(e)}</span>${n}</button>`).join('');
   $('topRight').innerHTML = user && !GUEST ? '<span class="badge demo hidden" id="saveWarn">No se pudo guardar. Revisa tu conexión.</span>' : '';
-  document.documentElement.className = 'big' + ((user ? user.set.big : 0) || 0);
+  document.documentElement.className = 'big' + bigNow();
   document.body.classList.toggle('flow', ['onb', 'lesson', 'class', 'gate'].includes(ui.view));   // less on the screen while something is being done
   navRoom();
   window.scrollTo(0, keepScroll ? y : 0);
@@ -37,6 +37,26 @@ function navRoom() {
 }
 window.addEventListener('resize', navRoom);
 try { new ResizeObserver(navRoom).observe($('nav')); } catch (e) {}   // the fonts arriving change its height
+/* The text size in use (js/logic.js, bigNow): the learner's pick in «Sobre mí», else the phone's own text size. On an
+   iPhone or iPad that is the size of its body text, which #textProbe (index.html) takes with font: -apple-system-body:
+   WebKit sizes it by Settings › Display & Brightness › Text Size and Accessibility › Larger Text, in Safari, in the icon
+   and in an app's own browser, and changes it while the page is open (docs/page-v2-notes.md). Where the keyword is
+   unknown the probe keeps its 1px: 0, the phone's size is not known and nothing follows it. */
+function phonePx() {
+  const p = IOS && $('textProbe'), px = p ? parseFloat(getComputedStyle(p).fontSize) : 0;
+  return px > 1 ? px : 0;
+}
+const bigNow = () => L.bigNow(user && user.set, phonePx());
+// The learner may change the phone's size while away: read again when the page shows again and when the probe changes.
+function bigAgain() {
+  const c = 'big' + bigNow();
+  if (ui.view === 'boot' || document.documentElement.className === c) return;
+  document.documentElement.className = c;
+  if (ui.view === 'yo') render(true);   // «Sobre mí» marks the size in use
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) bigAgain(); });
+window.addEventListener('pageshow', bigAgain);
+try { new ResizeObserver(bigAgain).observe($('textProbe')); } catch (e) {}
 /* Every screen has one h1 (its question, its step or its greeting), English is marked as English, and on a new
    screen the focus goes to that heading, so a keyboard or a screen reader starts at the top of what changed. */
 function screenA11y(moveFocus) {

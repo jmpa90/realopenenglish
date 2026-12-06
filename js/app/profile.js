@@ -36,9 +36,11 @@ views.yo = () => {
      learner; what is rarely changed waits closed, under «Lo que sé de ti» and «Más ajustes» (each stays open while the
      learner changes something in it). */
   const open = id => ((ui.yoOpen || {})[id] ? 'open' : '');
+  // The size in use is marked; while it follows the phone's own size (js/app/render.js, phonePx), one line says so.
+  const phone = L.bigFollows(s) && phonePx() ? '<p class="small soft" id="bigPhone">Igual que en tu teléfono.</p>' : '';
   return `<div class="hello"><h2 class="q">Sobre mí</h2><span class="person" aria-hidden="true"><img src="assets/people/cafe.svg" alt="" width="76" height="92"></span></div>
       <div class="card" id="settings"><h2>Mis clases</h2>
-        <p><b>Tamaño de la letra</b></p>${pick('setBig', [[0, 'Normal'], [1, 'Grande'], [2, 'Muy grande']], s.big)}
+        <p><b>Tamaño de la letra</b></p>${pick('setBig', [[0, 'Normal'], [1, 'Grande'], [2, 'Muy grande']], bigNow())}${phone}
         <p><b>Velocidad del audio</b></p>${pick('setSpeed', SPEEDS.map((x, i) => [i, x[0]]), speed < 0 ? 0 : speed)}
         ${sfxRow()}</div>
       <div class="card" id="reminder"><h2>Recordatorio</h2><p class="small soft">Si quieres, dime cuándo te viene bien mañana y te lo recuerdo aquí al entrar.</p>
@@ -78,7 +80,7 @@ A.setG = el => { user.set.g = el.dataset.v; relearn(); save(); render(true); };
 A.setUsted = el => { user.set.usted = el.dataset.v === '1' ? 1 : 0; save(); render(true); };
 A.setPace = el => { user.set.pace = +el.dataset.v; user.extRun = 0; save(); render(true); };
 A.setSpeed = el => { const x = SPEEDS[+el.dataset.v]; user.set.slow = x[1]; user.set.norm = x[2]; save(); render(true); sayEn(SAMPLE.en, 'both'); };
-A.setBig = el => { user.set.big = +el.dataset.v; save(); render(true); };
+A.setBig = el => { user.set.big = +el.dataset.v; user.set.bigPick = 1; save(); render(true); };   // from now on the learner's pick wins over the phone
 A.setMode = el => { user.set.mode = el.dataset.v; save(); render(true); };
 A.setTry = el => { user.set.try = el.dataset.v === '1'; save(); render(true); };
 A.setEs = el => { user.set.es = el.dataset.v; save(); render(true); };

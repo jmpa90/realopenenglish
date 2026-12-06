@@ -106,7 +106,10 @@ async function clean(page, where) {
   await a11y(page, where);
   return t;
 }
-// o: {width, height, font: root font size in percent, as a phone set to large text gives}
+/* o: {width, height, font: root font size in percent, as a phone set to large text gives; phonePx: the size of an
+   iPhone's body text, as its own Text Size setting makes it (17 at iOS's default): the page's probe of it (#textProbe,
+   js/app/render.js) is forced to it, since these engines do not know font: -apple-system-body and leave the probe at
+   1px; the page reads it only with an iPhone's user agent} */
 async function open(browser, o) {
   o = o || {};
   const ctx = await browser.newContext(contextOptions(o));
@@ -119,6 +122,8 @@ async function open(browser, o) {
   if (o.novoice) await ctx.addInitScript(() => { window.speechSynthesis.getVoices = () => []; });   // a phone that cannot read aloud
   if (o.font) await ctx.addInitScript(f => { const add = () => { const st = document.createElement('style'); st.textContent = `html, html.big0 { font-size: ${f}% !important; }`; document.head.appendChild(st); };
     if (document.head) add(); else document.addEventListener('DOMContentLoaded', add); }, o.font);
+  if (o.phonePx) await ctx.addInitScript(px => { const add = () => { const st = document.createElement('style'); st.id = 'phonePx'; st.textContent = `#textProbe { font-size: ${px}px !important; }`; document.head.appendChild(st); };
+    if (document.head) add(); else document.addEventListener('DOMContentLoaded', add); }, o.phonePx);
   const page = await ctx.newPage();
   // WebKit writes a console error when the page leaves while a file is still being fetched ("Fetch API cannot
   // load <address> due to access control checks", on the site's own address, where no access control applies), and

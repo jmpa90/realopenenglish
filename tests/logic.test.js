@@ -488,6 +488,30 @@ test('a version-1 profile is converted and a full profile fits the server limit'
   assert.strictEqual(u.classes.length, 24); assert.ok(u.classes[23].note.raw);
   assert.ok(YE.MILESTONES.every(m2 => u.ms[m2.id].w === 'ñ'.repeat(80)), 'a moment and its note are never trimmed (tester round 1, t2 F1)');
 });
+test('the text size follows the phone\'s own until the learner picks one; a Grande or Muy grande from before stays a choice', () => {
+  // The iPhone's body text at each step of Text Size and then Larger Text, in px (17 is iOS's default).
+  const ios = [[14, 0], [15, 0], [16, 0], [17, 0], [19, 1], [21, 1], [23, 2], [28, 2], [33, 2], [40, 2], [47, 2], [53, 2]];
+  for (const [px, big] of ios) assert.strictEqual(YE.phoneBig(px), big, px + ' px');
+  // Up to 18 px Normal, 19 to 22 Grande, 23 or more Muy grande and never past it; a size not known is Normal.
+  const edges = [[18, 0], [18.4, 0], [18.5, 1], [22, 1], [22.4, 1], [22.5, 2], [200, 2], [0, 0], [1, 0], [NaN, 0], [undefined, 0], [null, 0]];
+  for (const [px, big] of edges) assert.strictEqual(YE.phoneBig(px), big, String(px));
+  // No profile yet (the landing, the first run), and a profile that never picked: the phone's size.
+  assert.strictEqual(YE.bigNow(null, 23), 2);
+  assert.strictEqual(YE.bigNow(YE.newProfile().set, 21), 1);
+  assert.strictEqual(YE.bigNow(YE.newProfile().set, 0), 0, 'the phone\'s size not known: Normal, as before');
+  assert.strictEqual(YE.newProfile().set.bigPick, 0);
+  // A pick in «Sobre mí» wins from then on, Normal included.
+  assert.strictEqual(YE.bigNow({ big: 0, bigPick: 1 }, 28), 0);
+  assert.strictEqual(YE.bigNow({ big: 1, bigPick: 1 }, 14), 1);
+  assert.strictEqual(YE.bigNow({ big: 2, bigPick: 1 }, 0), 2);
+  assert.strictEqual(YE.bigNow({ big: 7, bigPick: 1 }, 0), 2, 'never past Muy grande');
+  // Profiles from before bigPick: their Grande and Muy grande were picked and stay; their Normal follows the phone.
+  const before = big => YE.migrate(JSON.parse(JSON.stringify({ v: 2, name: 'Raúl', set: { pace: 3, big } }))).profile.set;
+  assert.deepStrictEqual([0, 1, 2].map(big => [YE.bigFollows(before(big)), YE.bigNow(before(big), 23), YE.bigNow(before(big), 17)]),
+    [[true, 2, 0], [false, 1, 1], [false, 2, 2]]);
+  const picked = YE.migrate(JSON.parse(JSON.stringify({ v: 2, name: 'Raúl', set: { big: 0, bigPick: 1 } }))).profile.set;
+  assert.deepStrictEqual([picked.bigPick, YE.bigNow(picked, 23)], [1, 0], 'the pick is kept with the profile');
+});
 test('the animal and its keepsakes: read from what was lived, files exist, older profiles migrate, the profile stays small', () => {
   const avatars = path.join(root, 'assets', 'avatars');
   // every animal and every keepsake has its file; the ids agree with the moments and the checkpoints

@@ -29,6 +29,18 @@ verified. The rule for an open detail was: the simplest behaviour that serves an
 - Door defaults: "Parto de cero" gets three phrases and no "Inténtalo primero"; the other two doors get five
   phrases and "Inténtalo primero". Everything can be changed under "Sobre mí"; one tap changes door.
 - "Más lento" lowers both rates by 0.12 per tap (floor 0.4 and 0.7). Text size has three steps.
+- Text size follows the phone's own until the learner picks one in «Sobre mí» (`set.bigPick`; a Grande or Muy grande
+  stored before that counts as a pick, a Normal follows the phone). On an iPhone or iPad the page reads the size of the
+  phone's body text from a hidden probe in `font: -apple-system-body` (17 px at iOS's default): up to 18 px Normal, 19
+  to 22 Grande, 23 and up Muy grande. It reads it on load and when the page shows again (`js/app/render.js`, `phonePx`).
+  Why it works in Safari, the icon and WhatsApp's browser (WebKit `f208a36082e5`, 6 Dec 2026; webkit.org/blog/3709): every
+  WKWebView passes the app's `preferredContentSizeCategory` to its page when it is made and observes
+  `UIContentSizeCategoryDidChangeNotification` (`WKWebView.mm:707-709`, `WKWebViewIOS.mm:326`, `:3889-3901`); the web
+  process stores it and clears its font caches (`WebPageIOS.mm:4049`), which restyles the page (`Page.cpp:631`);
+  `-apple-system-body` is the Body text style at that category (`SystemFontDatabaseCoreText.cpp:402-427`). The keyword exists only on Apple's platforms
+  (`SystemFontDatabase.h:51`), and on a Mac its category is fixed (`FontCacheCocoa.mm:60`), so the page reads it only
+  with an iPhone's or iPad's user agent. Playwright's WebKit 26.6, Chromium 158 and Firefox 155 drop the declaration
+  (`CSS.supports` is false): the probe keeps its 1px and nothing changes. Not yet seen on a real iPhone.
 - The microphone check asks the learner to say "hola" with Spanish recognition. A word heard turns the
   microphone on for classes; a failure, no recognition in the browser or "Prefiero no usar el micrófono" leaves
   the answer mode at "Lo dije en voz alta".
