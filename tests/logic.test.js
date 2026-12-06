@@ -394,6 +394,13 @@ test('whole topics: every session in order, and a short topic says where it ends
   const p = YE.planNext(m, short, whole);
   assert.deepStrictEqual([p.n, p.why, p.fallback, p.others], [4, 'ends', null, ['formula1']]);
 });
+test('tester round 3, p8: what the learner told of themselves reaches the tutor whole, up to 300 characters', () => {
+  const said = 'Trabajo en marketing digital, me gusta la música clásica y mis gatos. Estoy estudiando para la certificación de AWS, análisis de datos, SQL y Python. Me gusta cocinar, viajar y ver series';
+  assert.ok(handoff.limits.about >= 300, 'a first-run sentence of a few interests fits: ' + handoff.limits.about);
+  const t = YE.buildHandoff(handoff, 'primeras', five, 'Ana', 'Ciencia de datos, semana 1, clase 2: x', { about: said }).text;
+  assert.ok(t.includes(`Lo que conté de mí: "${said}"`), 'her cooking, travel and series reach the tutor: ' + t.slice(0, 500));
+  assert.ok(YE.buildHandoff(handoff, 'primeras', five, 'Ana', 'x', { about: said + ' '.repeat(2) + 'y'.repeat(400) }).text.includes('…"'), 'a longer one is still cut, with «…»');
+});
 test('a note where nothing was reached never reads "0 de 0"', () => {
   const t = YE.buildHandoff(handoff, 'primeras', five, 'Camila', 'Fórmula 1, clase 2', { last: { title: 'Yo y mi tema', ok: 0, total: 0, comment: 'x' } }).text;
   assert.ok(t.includes('CLASE PASADA: Yo y mi tema.\n') && !t.includes('0 de 0'), t);

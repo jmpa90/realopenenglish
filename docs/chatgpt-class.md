@@ -323,7 +323,7 @@ bien hoy, tal como las dije, y una forma más natural de algo que intenté."
 | Placeholder | Filled with | From |
 |---|---|---|
 | `{name}` | the learner's name | the profile |
-| `{facts}` | "Lo que conté de mí: …" (what they typed in the first run, 140 characters) and up to four lines: "Háblame en femenino.", "Trátame de usted.", "Cuando hables de Luna, di «ella»." | only the learner's own answers; nothing is guessed |
+| `{facts}` | "Lo que conté de mí: …" (what they typed in the first run, 300 characters; 140 until tester round 3, p8, which cut A's cooking, travel and series) and up to four lines: "Háblame en femenino.", "Trátame de usted.", "Cuando hables de Luna, di «ella»." | only the learner's own answers; nothing is guessed |
 | `{class_label}`, `{last}`, `{week}` | today's class; the last class and how it went (never a count); days with English this week and the newest moment | the profile |
 | `{phrases}`, `{review}` | today's phrases with their meaning, numbered; up to two of the last class, the ones marked for review first | the class, filled with the learner's own slot answers |
 | `{answers}` | from week 3, the replies the tutor may give when the learner asks one of today's questions | the lesson |
