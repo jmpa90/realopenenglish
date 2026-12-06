@@ -45,6 +45,7 @@ module.exports = {
     t = await clean(page, 'paola home, more');
     hasNot(t, 'Gatos y mascotas', 'no pet class, no "repeat with" the pets topic');
     await tab(page, 'yo');
+    for (const d of ['#knownFacts', '#moreSettings']) await page.locator(d + ' summary').click();   // read all of it: they wait closed (tester round 3, m10)
     t = await clean(page, 'paola sobre mi');
     hasNot(t, 'Gatos y mascotas'); assert.strictEqual(await page.locator('[data-a=setUsted][aria-pressed=true]').count(), 0, 'no preselected tú or usted');
     await page.locator('#animalMine [data-a=animalEdit]').click();

@@ -79,6 +79,7 @@ module.exports = {
     await page.locator('#settings [data-a=setBig][data-v="2"]').click();
     await page.setViewportSize({ width: 320, height: 640 });
     has(await page.locator('#animalMine').innerText(), 'Gato naranja');
+    for (const d of ['#knownFacts', '#moreSettings']) await page.locator(d + ' summary').click();   // all of it: they wait closed (tester round 3, m10)
     await clean(page, 'Sobre mí at 320 px, largest text');
     await tab(page, 'avance'); await page.locator('[data-a=bview][data-v=album]').click();   // the album took the memories' place
     await clean(page, 'the album at 320 px, largest text'); await snap(page, 'memories-320-big');

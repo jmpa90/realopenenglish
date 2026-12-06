@@ -16,6 +16,7 @@ module.exports = {
     r = await startClass(page, 'pets-3', { prefer: ["don't want"] });
     has(r.es, 'No quiero adoptar otra mascota.'); has(r.es, "I don't want to adopt another pet.");
     await tab(page, 'yo');
+    await page.locator('#knownFacts summary').click();   // «Lo que sé de ti» waits closed (tester round 3, m10)
     has(await view(page), '¿Tienes mascota?', '"Sobre mí" shows the answer');
   }
 };

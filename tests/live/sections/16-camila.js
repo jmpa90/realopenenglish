@@ -122,6 +122,7 @@ module.exports = {
     assert.ok(!r.gate && !r.seen.includes('gender') && !r.seen.includes('confirm'), r.seen.join(' '));
     hasNot(r.slots, '¿Cómo se llama'); has(r.es, 'Luna');
     await page.goto(BASE + '/'); await tab(page, 'yo');
+    for (const d of ['#knownFacts', '#moreSettings']) await page.locator(d + ' summary').click();   // they wait closed (tester round 3, m10)
     const yo = await check('camila sobre mi');
     has(yo, '¿Cómo se llama tu gata?'); hasNot(yo, 'tu gato o tu mascota');
   }

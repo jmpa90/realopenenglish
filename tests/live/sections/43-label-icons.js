@@ -66,6 +66,7 @@ module.exports = {
     await page.locator('[data-a=logHow][data-v="1"]').click();
     // Sobre mí: the starting point and the microphone setting
     await tab(page, 'yo');
+    for (const d of ['#knownFacts', '#moreSettings']) await page.locator(d + ' summary').click();   // they wait closed (tester round 3, m10)
     assert.strictEqual(await page.locator('[data-a=setDoor] .e svg.ic').count(), 3, 'the starting points carry icons');
     await noEmoji(page, 'about me'); await snap(page, 'icons-about-me');
   }
