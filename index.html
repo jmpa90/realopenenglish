@@ -151,7 +151,8 @@
 
   /* ---------- cards ---------- */
   .card { background: var(--sheet); border: var(--line) solid var(--rule); border-radius: var(--r-card); padding: min(1.4rem, 5vw) min(1.4rem, 5vw); margin: 0 0 1.25rem; }
-  .card h3 { font-size: var(--t-h3); margin-bottom: .5rem; }
+  /* A card's heading is an h2 where the screen's h1 comes right before it (home, «Sobre mí»: tester round 3, p4), an h3 elsewhere. */
+  .card h3, .card > h2:not(.q) { font-size: var(--t-h3); margin-bottom: .5rem; }
   .card.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
   .card.dark .soft { color: #e3e8f6; }
   .card.dark .btn-primary { background: var(--sun); border-color: var(--sun); color: var(--ink); box-shadow: 0 5px 0 var(--sun-2); }
@@ -159,7 +160,7 @@
   .card.warm { background: var(--sun-soft); border-color: var(--sun-line); }
   .card.quiet { background: var(--tint-green); border-color: var(--green-line); }
   #classCard { padding: min(1.6rem, 5.5vw); }
-  #classCard h3 { font-size: min(1.9rem, max(8.5vw, 1.125rem)); margin: .5rem 0 .6rem; }
+  #classCard h2 { font-size: min(1.9rem, max(8.5vw, 1.125rem)); margin: .5rem 0 .6rem; }
   #weekNo { display: inline-block; margin: 0; background: var(--sun); color: var(--ink); font-weight: 600; padding: .2rem .8rem; border-radius: .8rem; }
   #classCard .btn { margin-top: .6rem; }
   .notice { background: var(--soft); border-left: 5px solid var(--primary); border-radius: 1rem; padding: .8rem 1rem; margin: 0 0 1rem; }
@@ -395,7 +396,7 @@
   /* The tutor's postcard (js/app/handoff.js, postcardEl), pinned to the day of its class with a strip of tape. */
   .postcard { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .8rem; margin: 1.4rem .15rem .8rem; padding: 1rem .9rem .9rem;
     background: var(--sheet); border: 2px solid var(--rule); border-radius: .5rem; box-shadow: 0 2px 8px rgba(31, 45, 92, .13); transform: rotate(-1deg); }
-  .postcard h3, .postcard h1 { font-size: var(--t-lead); margin: 0 0 .3rem; }   /* h1 when it is the first thing on the screen (render.js) */
+  .postcard h3, .postcard h2, .postcard h1 { font-size: var(--t-lead); margin: 0 0 .3rem; }   /* h1 when it is the first thing on the screen (render.js) */
   .postcard p { margin: .3rem 0; }
   .pc-msg { min-width: 0; padding-right: .8rem; border-right: 2px solid var(--rule); }
   .pc-side { display: grid; align-content: start; justify-items: end; gap: .5rem; width: 5.8rem; }
@@ -764,12 +765,12 @@
     #view[data-v=hoy] .side > .said-home { margin: 0; background: var(--sheet); border: 2px solid var(--rule); border-radius: var(--r-card); padding: 1.4rem; }
     /* "Lo que ya dices": the learner's own phrases with their sound, under the week (design D) */
     .said-home { display: block; }
-    .said-home h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; color: var(--ink-2); margin: 0 0 .2rem; letter-spacing: 0; }
+    .said-home h2 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; color: var(--ink-2); margin: 0 0 .2rem; letter-spacing: 0; }
     .said-home .line .en { font-size: 1.25rem; }
     .said-home p { margin: .4rem 0 0; }
     #view[data-v=hoy] > .more-row, #view[data-v=hoy] > #moreOpts { order: 0; }
     #classCard { padding: 2.25rem; }
-    #classCard h3 { font-size: 2.4rem; }
+    #classCard h2 { font-size: 2.4rem; }
     #classCard .btn.full { width: auto; min-width: 18rem; }
     /* a phrase of a class: the phrase at the left, its new words at the right */
     .pgrid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 2.5rem; align-items: start; }
@@ -810,7 +811,7 @@
     .date { margin-bottom: min(.7rem, 11.2px); }
     .date h1, .date h2 { margin-right: min(2.3rem, 36.8px); }
     .date .dm { font-size: min(var(--t-lead), max(20px, 1.125rem)); }
-    .card h3 { font-size: min(var(--t-h3), max(21px, 1.125rem)); }
+    .card h3, .card > h2:not(.q) { font-size: min(var(--t-h3), max(21px, 1.125rem)); }
     .card { margin-bottom: min(1.25rem, 20px); }
     .chip { min-height: min(var(--tap), 48px); padding: min(.5rem, 8px) min(1rem, 16px); }
     .chips, .row { gap: min(.6rem, 9.6px); }
@@ -822,7 +823,7 @@
     .rung .n { width: min(2.25rem, 36px); height: min(2.25rem, 36px); }
     .st.xs { --stw: min(2.8rem, 44.8px); }
     .st.xs.special { --stw: min(3.3rem, 52.8px); }
-    #classCard h3 { margin: min(.5rem, 8px) 0 min(.6rem, 9.6px); }
+    #classCard h2 { margin: min(.5rem, 8px) 0 min(.6rem, 9.6px); }
     .nav { padding-top: min(.35rem, 5.6px); padding-bottom: calc(min(.35rem, 5.6px) + env(safe-area-inset-bottom)); }
     .nav { gap: min(.2rem, 3.2px); padding-left: max(min(.4rem, 6.4px), env(safe-area-inset-left)); padding-right: max(min(.4rem, 6.4px), env(safe-area-inset-right)); }
     .nav button { min-height: min(3.6rem, 57.6px); padding: min(.35rem, 5.6px) min(.2rem, 3.2px); }

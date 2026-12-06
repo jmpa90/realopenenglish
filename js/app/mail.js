@@ -22,7 +22,7 @@ function mailCard() {
   mailLoad();
   const m = MAIL.info;
   if (GUEST || !account || !m || !m.on) return '';
-  const head = '<div class="card" id="mailCard"><h3>Correos</h3>';
+  const head = '<div class="card" id="mailCard"><h2>Correos</h2>';
   if (!m.email) return head + '<p class="small soft">Tu cuenta de Google no nos dio un correo verificado, así que no podemos escribirte.</p></div>';
   if (m.state === 'blocked') return head + `<p class="small soft">No podemos enviar correos a ${esc(m.email)}: uno anterior rebotó o se marcó como no deseado.</p></div>`;
   const note = MAIL.msg || (m.state === 'pending' ? `Te enviamos un correo a <b>${esc(m.email)}</b>. Toca «Sí, quiero recibirlos» en ese correo para empezar. Si no llega, revisa la carpeta de spam.`

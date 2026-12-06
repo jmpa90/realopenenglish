@@ -37,18 +37,18 @@ views.yo = () => {
      learner changes something in it). */
   const open = id => ((ui.yoOpen || {})[id] ? 'open' : '');
   return `<div class="hello"><h2 class="q">Sobre mí</h2><span class="person" aria-hidden="true"><img src="assets/people/cafe.svg" alt="" width="76" height="92"></span></div>
-      <div class="card" id="settings"><h3>Mis clases</h3>
+      <div class="card" id="settings"><h2>Mis clases</h2>
         <p><b>Tamaño de la letra</b></p>${pick('setBig', [[0, 'Normal'], [1, 'Grande'], [2, 'Muy grande']], s.big)}
         <p><b>Velocidad del audio</b></p>${pick('setSpeed', SPEEDS.map((x, i) => [i, x[0]]), speed < 0 ? 0 : speed)}
         ${sfxRow()}</div>
-      <div class="card" id="reminder"><h3>Recordatorio</h3><p class="small soft">Si quieres, dime cuándo te viene bien mañana y te lo recuerdo aquí al entrar.</p>
+      <div class="card" id="reminder"><h2>Recordatorio</h2><p class="small soft">Si quieres, dime cuándo te viene bien mañana y te lo recuerdo aquí al entrar.</p>
         <div class="chips">${WHEN.map(w => `<button class="chip ${remindAt() === w ? 'sel' : ''}" data-a="setWhen" data-v="${w}">${w[0].toUpperCase() + w.slice(1)}</button>`).join('')}</div></div>
-      <div class="card"><h3>Mi nombre</h3><input class="field" id="nameEdit" aria-label="Mi nombre" maxlength="30" value="${esc(user.name)}"><p><button class="btn btn-ghost btn-sm" data-a="nameSave">Guardar</button></p></div>
-      <div class="card" id="animalMine"><h3>Mi animal</h3>${myAnimal() ? `<div class="row">${avatarPic(myAnimal().id, 'md')}<div class="grow"><b>${esc(myAnimal().name)}</b>
+      <div class="card"><h2>Mi nombre</h2><input class="field" id="nameEdit" aria-label="Mi nombre" maxlength="30" value="${esc(user.name)}"><p><button class="btn btn-ghost btn-sm" data-a="nameSave">Guardar</button></p></div>
+      <div class="card" id="animalMine"><h2>Mi animal</h2>${myAnimal() ? `<div class="row">${avatarPic(myAnimal().id, 'md')}<div class="grow"><b>${esc(myAnimal().name)}</b>
           <div class="small soft">Va contigo en tu bitácora.</div></div></div>
           <p><button class="btn btn-ghost btn-sm" data-a="animalEdit">Cambiar de animal</button></p>`
       : `<p class="small soft">Un animal que va contigo en esta página. Es opcional.</p><p><button class="btn btn-ghost btn-sm" data-a="animalEdit">Elegir un animal</button></p>`}</div>
-      <div class="card"><h3>Mis temas</h3><div class="chips">${L.myTopics(user).map(id => `<span class="chip on">${topicLabelPlain(id)}</span>`).join('')}${rows.map(r => `<span class="chip on"><span aria-hidden="true">⭐</span> ${esc(r.name_es)}</span>`).join('')}</div>
+      <div class="card"><h2>Mis temas</h2><div class="chips">${L.myTopics(user).map(id => `<span class="chip on">${topicLabelPlain(id)}</span>`).join('')}${rows.map(r => `<span class="chip on"><span aria-hidden="true">⭐</span> ${esc(r.name_es)}</span>`).join('')}</div>
         ${ownList()}
         ${user.about ? `<p class="small soft">Lo que me contaste: «${esc(user.about)}»</p>` : ''}
         <p><button class="btn btn-ghost btn-sm" data-a="topicsEdit">Cambiar mis temas</button></p></div>
@@ -62,7 +62,7 @@ views.yo = () => {
         <p><b>Mis frases en español se escriben</b></p>${pick('setG', L.LEARNER_G, s.g)}
         <p><b>El profesor de ChatGPT me trata de</b></p>${pick('setUsted', [[0, 'Tú'], [1, 'Usted']], s.usted === 1 || s.usted === 0 ? s.usted : '')}</details>
       ${mailCard()}
-      <div class="card"><h3>Mi cuenta</h3>${GUEST ? `<p class="small soft" id="guestNote">Tu avance se guarda solo en este navegador: si borras sus datos o cambias de teléfono, se pierde.${ui.google && !NO_GOOGLE ? ' Con una cuenta, queda guardado y te sigue a cualquier teléfono o computador.' : ''}</p>
+      <div class="card"><h2>Mi cuenta</h2>${GUEST ? `<p class="small soft" id="guestNote">Tu avance se guarda solo en este navegador: si borras sus datos o cambias de teléfono, se pierde.${ui.google && !NO_GOOGLE ? ' Con una cuenta, queda guardado y te sigue a cualquier teléfono o computador.' : ''}</p>
         ${ui.google && !NO_GOOGLE ? '<p><button class="btn btn-ghost full" data-a="toGoogle">Guardar mi avance con mi cuenta de Google</button></p>' : ''}
         <p><button class="link" data-a="wipe">Borrar mi perfil de este teléfono</button></p>`
       : `<p class="small soft">${esc((account && account.email) || '')}</p><p><button class="btn btn-ghost full" data-a="logout">Cerrar sesión</button></p>
@@ -91,7 +91,7 @@ A.delAcct = async () => {
   try { if ((await api('/api/me/delete', 'POST', { confirm: 'ELIMINAR' })).ok) { writeLocal(LKEY, null); location.href = '/'; } } catch (e) {}
 };
 views.topics = () => `<h2 class="q">Mis temas</h2><p class="soft">Toca los que más se parezcan a ti. Puedes elegir varios; en cada clase eliges con cuál la haces.</p>
-    <div class="card" id="topicAddCard"><h3>¿No está tu tema?</h3><p class="small soft">Escríbelo con tus palabras, en español, y te digo dónde lo vemos.</p>
+    <div class="card" id="topicAddCard"><h2>¿No está tu tema?</h2><p class="small soft">Escríbelo con tus palabras, en español, y te digo dónde lo vemos.</p>
       <input class="field" id="topicAdd" aria-label="Tu tema, con tus palabras" maxlength="40" placeholder="Por ejemplo: marketing digital" autocomplete="off">
       <p><button class="btn btn-ghost btn-sm" data-a="topicAdd">Agregar</button></p>
       ${ui.addMsg ? `<div class="notice small" id="topicAddMsg">${ui.addMsg}</div>` : ''}${ownList()}</div>

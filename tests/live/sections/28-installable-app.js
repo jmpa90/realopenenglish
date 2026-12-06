@@ -104,10 +104,11 @@ const clipboard = given => {
   const c = { writeText: t => { window.__clip = String(t); return Promise.resolve(); }, readText: () => Promise.resolve(window.__clip) };
   Object.defineProperty(navigator, 'clipboard', { configurable: true, get: () => c });
 };
-// The class card's title once its lesson has been read (it names the class by its lesson when that file is in).
+// The class card's title once its lesson has been read (it names the class by its lesson when that file is in). An h2
+// since tester round 3, p4: it follows the day's h1.
 const settled = async page => {
   let last = '', same = 0;
-  for (let k = 0; k < 50 && same < 3; k++) { const t = await page.locator('#classCard h3').innerText(); same = t === last ? same + 1 : 0; last = t; await page.waitForTimeout(200); }
+  for (let k = 0; k < 50 && same < 3; k++) { const t = await page.locator('#classCard h2').innerText(); same = t === last ? same + 1 : 0; last = t; await page.waitForTimeout(200); }
   return last;
 };
 // The app opened from the icon on the home screen.

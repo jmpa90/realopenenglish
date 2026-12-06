@@ -57,7 +57,7 @@ module.exports = {
     await startClass(page, 'formula1-1');
     await page.goto(BASE + '/'); await page.locator('#classCard').waitFor();
     await more(page);
-    assert.ok(await page.locator('#tutorOffer h3 svg.ic').count(), 'the spoken class has the conversation icon');
+    assert.ok(await page.locator('#tutorOffer h2 svg.ic').count(), 'the spoken class has the conversation icon');   // an h2 since tester round 3, p4
     assert.strictEqual(await page.locator('#logCard .logkinds .e svg.ic').count(), 5, 'the log kinds carry icons');
     assert.ok(await page.locator('#momentsCard .opt .e svg.ic').count() >= 2, 'the moments carry icons');
     await noEmoji(page, 'home, more options'); await snap(page, 'icons-home-more');

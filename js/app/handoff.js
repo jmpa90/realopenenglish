@@ -48,7 +48,7 @@ function postcardEl(ci, o) {
   const box = s ? (o.arriving ? '<span class="frame pc-empty" aria-hidden="true"></span>' : stampEl(s, { small: true, cls: o.pinned ? 'land' : '' }))
     : `<span class="pc-plain" aria-hidden="true">${plain}</span>`;
   return `<article class="postcard${o.arriving ? ' arriving' : ''}${o.pinned ? ' pinned' : ''}" aria-labelledby="pcH${ci}"><span class="tape" aria-hidden="true"></span>
-    <div class="pc-msg"><h3 id="pcH${ci}">${c.note ? 'Postal de tu profe' : 'Tu conversación con tu profe'}</h3>${msg}</div>
+    <div class="pc-msg"><h2 id="pcH${ci}">${c.note ? 'Postal de tu profe' : 'Tu conversación con tu profe'}</h2>${msg}</div>
     <div class="pc-side"><div class="pc-box">${box}</div><p class="pc-to">Para: ${esc(user.name)}<br>Mi bitácora</p></div></article>`;
 }
 /* «Guardar la postal en mi bitácora»: the tape goes on, and the first talk's special stamp lands with the thunk under the
@@ -106,7 +106,7 @@ function tutorFlow(ci) {
     // Back from ChatGPT (shown again, or a reload, which lands on home): a welcome first (the owner, 5 Dec 2026).
     const back = !(two && two.how) && (ui.back || ui.view === 'hoy');
     // The welcome is the screen's heading (h2.q, made the h1 by screenA11y), so focus and a screen reader start there.
-    return `<div class="card" id="handoffWait">${back ? `<h2 class="q">¡Volviste! ${esc(sr.ask_how)}</h2>` : `<h3>${icon('messages-square')} Tu conversación con tu profe</h3>`}
+    return `<div class="card" id="handoffWait">${back ? `<h2 class="q">¡Volviste! ${esc(sr.ask_how)}</h2>` : `<h2>${icon('messages-square')} Tu conversación con tu profe</h2>`}
         ${two && two.how ? `<p><b>${esc(sr.ask_hard)}</b></p><div class="stack">${info.phrases.map((p, i) => `<button class="opt" data-a="twoHard" data-v="${i + 1}">${esc(p.en)}</button>`).join('')}
             <button class="opt" data-a="twoHard" data-v="0">${esc(sr.hard_none)}</button></div>`
       : `${back ? '' : `<p><b>${esc(sr.ask_how)}</b></p>`}<p class="small soft">${back ? 'Dos toques y tu clase queda cerrada.' : 'Cuando termines de hablar con tu profe, cuéntame aquí.'} No es una nota: es para saber qué repasar.</p>

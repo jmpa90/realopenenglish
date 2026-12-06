@@ -85,7 +85,7 @@ function surpriseEl(ci, arriving) {
     : S && S.topics[got.topic] ? ST.art(S.topics[got.topic], S)
     : st && st.file ? ST.art({ file: st.file, shape: st.shape, type: st.type }, S) : ST.stamp({ kind: 'class', text: from, icon: 'star', caption: 'POSTAL' });
   return `<div class="pcq"><article class="postcard surprise${arriving ? ' rise-in' : ''}" id="surprise${ci}" aria-labelledby="spH${ci}"><span class="tape" aria-hidden="true"></span>
-    <div class="pc-msg"><h3 id="spH${ci}">Una postal para ti</h3>${got.card.l.map(x => `<div class="said-row"><div><p class="en" lang="en">${esc(x[0])}</p><p class="es">${esc(x[1])}</p></div>
+    <div class="pc-msg"><h2 id="spH${ci}">Una postal para ti</h2>${got.card.l.map(x => `<div class="said-row"><div><p class="en" lang="en">${esc(x[0])}</p><p class="es">${esc(x[1])}</p></div>
       <button class="play" data-a="play" data-t="${esc(x[0])}" data-m="both" aria-label="Escuchar: ${esc(x[0])}">${icon('volume-2')}</button></div>`).join('')}</div>
     <div class="pc-side"><div class="pc-box"><span class="pc-plain" aria-hidden="true">${pic}</span></div><p class="pc-to">De: ${esc(from)}<br>Para: ${esc(user.name)}</p></div></article></div>`;
 }

@@ -171,7 +171,7 @@ const IOS_PIC = `<svg class="ios-pic" viewBox="0 0 320 132" aria-hidden="true" f
 </svg>`;
 const SHARE_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg>';
 function installCard() {
-  if (pwa.justInstalled) return `<div class="card quiet" id="installCard"><h3>Lista</h3><p>Ya Entendí está en tu teléfono. Ábrela desde tu pantalla de inicio.</p></div>`;
+  if (pwa.justInstalled) return `<div class="card quiet" id="installCard"><h2>Lista</h2><p>Ya Entendí está en tu teléfono. Ábrela desde tu pantalla de inicio.</p></div>`;
   const mode = pwaMode();
   const days = new Set(user.classes.map(c => c.date)).size;
   if (!pwa.ask && !PW.offerInstall({ days, dismissed: !!readLocal(PWA_KEY), mode })) return '';
@@ -179,7 +179,7 @@ function installCard() {
   const app = IOS ? 'Safari' : 'Chrome';
   const later = '<p><button class="link" data-a="installNo">Ahora no</button></p>';
   // Plain words: what it gives, compared with something the learner already has on the phone.
-  const head = '<h3>Instálala en tu teléfono</h3><p class="soft">Te queda un ícono en la pantalla, como el de WhatsApp: lo tocas y llegas directo a tu clase.</p>';
+  const head = '<h2>Instálala en tu teléfono</h2><p class="soft">Te queda un ícono en la pantalla, como el de WhatsApp: lo tocas y llegas directo a tu clase.</p>';
   /* Inside WhatsApp's, Instagram's or Facebook's browser nothing installs, and what was done here stays here. In an
      order that works, because one clipboard holds one thing: the link to Safari (or Chrome), where the icon is
      added; then, back here, the progress; then the icon, which pastes it (the two learners, 5 Dec 2026). */

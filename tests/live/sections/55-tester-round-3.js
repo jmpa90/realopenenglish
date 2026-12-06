@@ -56,6 +56,13 @@ async function onFirstScreen(page, sel, where) {
   assert.ok(r.top >= 0 && r.bottom <= r.floor + 1 && r.hit, `${where}: ${sel} is not on the first screen (${r.top}–${r.bottom}, the screen ends at ${r.floor}${r.hit ? '' : ', covered'})`);
   return r;
 }
+/* The headings of the screen go down one level at a time (axe-core's heading-order, a moderate rule the walk does not
+   fail on; tester round 3, p4: home's h1 then its class's h3, «Sobre mí»'s h1 then «Mi nombre»'s h3). */
+async function headingOrder(page, where) {
+  const hs = await page.evaluate(() => [...document.querySelectorAll('#view h1, #view h2, #view h3, #view h4')].filter(h => h.getClientRects().length)
+    .map(h => h.tagName[1] + ' ' + h.textContent.trim().replace(/\s+/g, ' ').slice(0, 40)));
+  for (let i = 1; i < hs.length; i++) assert.ok(parseInt(hs[i], 10) <= parseInt(hs[i - 1], 10) + 1, `${where}: «${hs[i]}» skips a level after «${hs[i - 1]}» (${hs.join(' / ')})`);
+}
 // B's profile the morning after his first class: what his first run and class 1 stored (docs/reviews/round-3.md).
 const afterClass1 = day => ({ v: 2, name: 'Raúl', door: '', about: 'guerra, conspiraciones, el ruso que escribe ciencia ficción', topics: ['reading'], interests: ['history'],
   own: [{ t: 'reading', w: 'Ciencia ficción', b: 0 }, { t: 'row:history', w: 'Guerra', b: 0 }], ownV: 1, set: Object.assign({}, SET, { pace: 3, g: 'he' }),
@@ -65,7 +72,7 @@ const afterClass1 = day => ({ v: 2, name: 'Raúl', door: '', about: 'guerra, con
 
 module.exports = {
   k: 55,
-  title: 'tester round 3: with large text the way on of every key screen is on the first screen of the smallest iPhone',
+  title: 'tester round 3: with large text the way on of every key screen is on the first screen of the smallest iPhone; headings go down one level at a time',
   async run(T) {
     let page = T.page;
     // M1. Every morning home's way into the class was under the tabs, at any text size: now the class comes before the
@@ -83,9 +90,9 @@ module.exports = {
       await onFirstScreen(page, '#classCard [data-a=start]', where);
       assert.ok(await page.evaluate(() => document.querySelector('#classCard').compareDocumentPosition(document.querySelector('#todayPage .frame')) & Node.DOCUMENT_POSITION_FOLLOWING),
         where + ': the class comes before the empty frame of its stamp');
-      if (!font) await onFirstScreen(page, '#classCard h3 [data-a=titleStart]', where + ', the class title');
+      if (!font) await onFirstScreen(page, '#classCard h2 [data-a=titleStart]', where + ', the class title');
     }
-    await page.locator('#classCard h3 [data-a=titleStart]').click();
+    await page.locator('#classCard h2 [data-a=titleStart]').click();
     await page.locator('#screen').waitFor();
     assert.strictEqual((await page.evaluate(() => JSON.parse(localStorage.getItem('ye-lesson')))).id, 'reading-2', 'the class title starts the class');
 
@@ -165,6 +172,8 @@ module.exports = {
     for (const s of ['#gptOpen', '#tutorSolo']) await onFirstScreen(page, s, where);
     await page.locator('#tutorSolo').click();
     await page.locator('#classCard').waitFor();
+    // p4 on home after the class: the day's h1, then the cards' h2.
+    await headingOrder(page, 'home after class 1 at 200 %');
 
     // m10. «Sobre mí» was 11.8 screens for B at 150 %, «Tamaño de la letra» on the eighth. Now the text size comes first,
     // and what is rarely changed waits closed under «Lo que sé de ti» and «Más ajustes».
@@ -177,5 +186,6 @@ module.exports = {
     await page.locator('#moreSettings summary').click();
     await page.locator('#moreSettings [data-a=setPace][data-v="5"]').click();
     assert.strictEqual(await page.locator('#moreSettings[open] [data-a=setPace][data-v="5"].sel').count(), 1, where + ': «Más ajustes» stays open while a setting in it changes');
+    await headingOrder(page, where);
   }
 };
