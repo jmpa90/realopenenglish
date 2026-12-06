@@ -146,6 +146,8 @@ test('the audio of a lesson: both speeds in the format this browser plays, cappe
   assert.strictEqual(SW.audioFilesOf(idx, '/audio/k1/', 'mp3', 3).length, 3);
   assert.deepStrictEqual(SW.audioFilesOf(idx, '/audio/k1/', '../x', 9), []);
   assert.deepStrictEqual(SW.audioFilesOf(null, '/audio/k1/', 'webm', 9), []);
+  // a key made as MP3 only (tools/audio/render.py: the index entry's third item) is fetched as MP3 whatever the format
+  assert.deepStrictEqual(SW.audioFilesOf({ abc: [[0], [0], 'mp3'] }, '/audio/k1/', 'webm', 9), ['/audio/k1/f/abc-n.mp3', '/audio/k1/f/abc-s.mp3']);
 });
 
 test('range requests answered from a cached file', () => {
