@@ -1,6 +1,6 @@
 {
  "format": 1,
- "about": "Surprise postcards of «Mi bitácora» (docs/ux-bitacora.md, «Sorpresas»): about one class in five that brings no special edition ends with one, from the class's own topic (a «Lo mío» class: its interest row, 'row:<id>'), that topic's next card each time (postcardFor in js/bitacora.js). Two lines in English (A1-A2), each with its Spanish. Rules: original words; true, or told as a story people tell («People say…»); no country or group blamed or praised; no dark subjects. First drafts by the page's builder: content agents review them like lessons and render their audio (until then the phone's voice reads them).",
+ "about": "Surprise postcards of «Mi bitácora» (docs/ux-bitacora.md, «Sorpresas»): about one class in five that brings no special edition ends with one, from the class's own topic (a «Lo mío» class: its interest row, 'row:<id>'), that topic's next card each time (postcardFor in js/bitacora.js). A topic with no cards of its own (one written for the learner, gen-*, or an interest row) takes its category's, the category of its stamp (content/stamps.json), in turn across that category. Two lines in English (A1-A2), each with its Spanish. Rules: original words; true and stable (no records, no counts of today), or told as a story people tell («People say…»); a story made up says so («Imagine…»); no country or group blamed or praised; no dark subjects. Each card's sources: docs/postcards-sources.md. Every English line is voiced (tools/audio/sentences.js reads any key of this file).",
  "topics": {
   "soccer": [
    {
@@ -10,8 +10,8 @@
       "Un equipo de fútbol tiene once jugadores en la cancha."
      ],
      [
-      "Only one can use their hands: the goalkeeper.",
-      "Solo uno puede usar las manos: el arquero."
+      "During play, only the goalkeeper can use their hands, near their own goal.",
+      "Durante el juego, solo el arquero puede usar las manos, cerca de su propio arco."
      ]
     ]
    },
@@ -22,8 +22,8 @@
       "Un partido de fútbol tiene dos tiempos de cuarenta y cinco minutos."
      ],
      [
-      "The break in the middle is fifteen minutes.",
-      "El descanso del medio es de quince minutos."
+      "The break in the middle is not more than fifteen minutes.",
+      "El descanso del medio no dura más de quince minutos."
      ]
     ]
    }
@@ -36,16 +36,16 @@
       "La primera carrera del campeonato mundial de Fórmula 1 fue en 1950."
      ],
      [
-      "Now there are races all over the world.",
-      "Hoy hay carreras en todo el mundo."
+      "Now there are races in many countries.",
+      "Hoy hay carreras en muchos países."
      ]
     ]
    },
    {
     "l": [
      [
-      "A Formula 1 team can change four tires in less than three seconds.",
-      "Un equipo de Fórmula 1 puede cambiar cuatro neumáticos en menos de tres segundos."
+      "A Formula 1 team can change all four wheels in less than three seconds.",
+      "Un equipo de Fórmula 1 puede cambiar las cuatro ruedas en menos de tres segundos."
      ],
      [
       "Many people work together, very fast.",
@@ -62,16 +62,16 @@
       "Los primeros Juegos Olímpicos modernos fueron en 1896."
      ],
      [
-      "Today, athletes come from more than two hundred countries.",
-      "Hoy llegan deportistas de más de doscientos países."
+      "They were in Athens, in Greece.",
+      "Fueron en Atenas, en Grecia."
      ]
     ]
    },
    {
     "l": [
      [
-      "A marathon is forty-two kilometers long.",
-      "Una maratón mide cuarenta y dos kilómetros."
+      "A marathon is a little more than forty-two kilometers long.",
+      "Una maratón mide un poco más de cuarenta y dos kilómetros."
      ],
      [
       "Many people walk part of it, and that is OK.",
@@ -96,12 +96,12 @@
    {
     "l": [
      [
-      "Honey can stay good for many, many years.",
-      "La miel puede durar buena muchos, muchos años."
+      "Honey can stay good for many, many years if you keep it closed.",
+      "La miel puede durar muchos, muchos años si la guardas cerrada."
      ],
      [
-      "People say they found very old honey that was still good.",
-      "Dicen que encontraron miel muy antigua que todavía estaba buena."
+      "People say honey thousands of years old was found, and it was still good.",
+      "Dicen que encontraron miel de miles de años, y todavía estaba buena."
      ]
     ]
    }
@@ -110,20 +110,20 @@
    {
     "l": [
      [
-      "People say Beethoven could not hear the applause.",
-      "Dicen que Beethoven no podía oír los aplausos."
+      "In his last years, Beethoven could hear very little.",
+      "En sus últimos años, Beethoven oía muy poco."
      ],
      [
-      "Someone turned him around to see the people clapping.",
-      "Alguien lo dio vuelta para que viera a la gente aplaudiendo."
+      "People say someone turned him around to see the people clapping.",
+      "Dicen que alguien lo dio vuelta para que viera a la gente aplaudiendo."
      ]
     ]
    },
    {
     "l": [
      [
-      "A piano has eighty-eight keys.",
-      "Un piano tiene ochenta y ocho teclas."
+      "Most pianos have eighty-eight keys.",
+      "La mayoría de los pianos tienen ochenta y ocho teclas."
      ],
      [
       "Fifty-two are white and thirty-six are black.",
@@ -136,12 +136,12 @@
    {
     "l": [
      [
-      "The first movies had no sound.",
-      "Las primeras películas no tenían sonido."
+      "Early movies had no recorded sound.",
+      "Las primeras películas no tenían sonido grabado."
      ],
      [
-      "People read the words on the screen.",
-      "La gente leía las palabras en la pantalla."
+      "Often, someone played the piano in the room.",
+      "Muchas veces, alguien tocaba el piano en la sala."
      ]
     ]
    },
@@ -178,8 +178,8 @@
       "Algunos videojuegos tienen música tocada por orquestas de verdad."
      ],
      [
-      "Many people listen to it at home.",
-      "Mucha gente la escucha en su casa."
+      "There are concerts of video game music, too.",
+      "También hay conciertos de música de videojuegos."
      ]
     ]
    }
@@ -200,12 +200,12 @@
    {
     "l": [
      [
-      "The longest flights take about nineteen hours.",
-      "Los vuelos más largos duran unas diecinueve horas."
+      "In January, it is summer in Chile and winter in Canada.",
+      "En enero es verano en Chile e invierno en Canadá."
      ],
      [
-      "That is time for many movies!",
-      "¡Alcanza para ver muchas películas!"
+      "The north and the south have opposite seasons.",
+      "El norte y el sur tienen las estaciones al revés."
      ]
     ]
    }
@@ -226,12 +226,12 @@
    {
     "l": [
      [
-      "The old robot read every book in the library.",
-      "El viejo robot leyó todos los libros de la biblioteca."
+      "Imagine an old robot that reads every book in a library.",
+      "Imagina un robot viejo que lee todos los libros de una biblioteca."
      ],
      [
-      "Then it asked: what is a friend?",
-      "Después preguntó: ¿qué es un amigo?"
+      "Then it asks: what is a friend?",
+      "Después pregunta: ¿qué es un amigo?"
      ]
     ]
    }
@@ -240,12 +240,12 @@
    {
     "l": [
      [
-      "Cats sleep twelve to sixteen hours a day.",
-      "Los gatos duermen de doce a dieciséis horas al día."
+      "Adult cats often sleep twelve to sixteen hours a day.",
+      "Los gatos adultos suelen dormir entre doce y dieciséis horas al día."
      ],
      [
       "Dogs sleep a lot too.",
-      "Los perros también duermen harto."
+      "Los perros también duermen mucho."
      ]
     ]
    },
@@ -256,8 +256,8 @@
       "En inglés, un grupo de gatos se llama «clowder»."
      ],
      [
-      "Now you know a rare word.",
-      "Ahora sabes una palabra poco común."
+      "Not many people know this word.",
+      "Poca gente conoce esta palabra."
      ]
     ]
    }
@@ -282,8 +282,8 @@
       "Algunos bambúes pueden crecer casi un metro en un día."
      ],
      [
-      "It is one of the fastest plants in the world.",
-      "Es una de las plantas más rápidas del mundo."
+      "It is one of the fastest growing plants in the world.",
+      "Es una de las plantas que crecen más rápido en el mundo."
      ]
     ]
    }
@@ -304,12 +304,12 @@
    {
     "l": [
      [
-      "Many cars today can park by themselves.",
-      "Muchos autos de hoy se pueden estacionar solos."
+      "In 1888, a woman drove a car about one hundred kilometers to see her mother.",
+      "En 1888, una mujer manejó un auto unos cien kilómetros para ver a su mamá."
      ],
      [
-      "The driver just watches.",
-      "El conductor solo mira."
+      "On the way, she bought fuel at a pharmacy.",
+      "En el camino, compró combustible en una farmacia."
      ]
     ]
    }
@@ -318,8 +318,8 @@
    {
     "l": [
      [
-      "People have been knitting for more than a thousand years.",
-      "La gente teje desde hace más de mil años."
+      "Knitting is hundreds of years old.",
+      "El tejido a palillo tiene cientos de años."
      ],
      [
       "Your hands do what people did long ago.",
@@ -334,8 +334,8 @@
       "El origami es el arte de doblar papel."
      ],
      [
-      "You can make a bird with one sheet.",
-      "Puedes hacer un pájaro con una sola hoja."
+      "You can make a bird with one piece of paper.",
+      "Puedes hacer un pájaro con una sola hoja de papel."
      ]
     ]
    }
@@ -374,8 +374,8 @@
       "Un día en la Tierra tiene veinticuatro horas."
      ],
      [
-      "A day on Venus is longer than its year.",
-      "Un día en Venus es más largo que su año."
+      "Venus turns so slowly that one turn takes longer than its year.",
+      "Venus gira tan lento que una vuelta dura más que su año."
      ]
     ]
    },
@@ -426,8 +426,8 @@
       "Ada Lovelace escribió uno de los primeros programas de computador."
      ],
      [
-      "She wrote it in the 1840s, before there were computers.",
-      "Lo escribió en la década de 1840, antes de que existieran los computadores."
+      "She wrote it in 1843, for a machine that was never finished.",
+      "Lo escribió en 1843, para una máquina que nunca se terminó."
      ]
     ]
    },
@@ -452,8 +452,8 @@
       "En marketing, un CTA es un llamado a la acción."
      ],
      [
-      "It's the button that says: Try it now!",
-      "Es el botón que dice: ¡Pruébalo ahora!"
+      "It can be a button that says: Try it now!",
+      "Puede ser un botón que dice: ¡Pruébalo ahora!"
      ]
     ]
    },
@@ -512,12 +512,12 @@
    {
     "l": [
      [
-      "An adult has two hundred and six bones.",
-      "Un adulto tiene doscientos seis huesos."
+      "An adult usually has two hundred and six bones.",
+      "Un adulto suele tener doscientos seis huesos."
      ],
      [
-      "A baby has more, and some of them join together.",
-      "Un bebé tiene más, y algunos se unen después."
+      "A baby has more, and some of them join as it grows.",
+      "Un bebé tiene más, y algunos se unen al crecer."
      ]
     ]
    }
@@ -530,8 +530,8 @@
       "La palabra «school» viene de una palabra griega antigua que significaba tiempo libre."
      ],
      [
-      "Long ago, learning was what people did with their free time.",
-      "Hace mucho, aprender era lo que la gente hacía en su tiempo libre."
+      "Long ago, some people used their free time to learn.",
+      "Hace mucho, algunas personas usaban su tiempo libre para aprender."
      ]
     ]
    },
@@ -634,8 +634,8 @@
       "Dicen que muchas empresas grandes empezaron en un garaje chico."
      ],
      [
-      "Every business starts small.",
-      "Todo negocio empieza chico."
+      "Many businesses start small.",
+      "Muchos negocios empiezan chicos."
      ]
     ]
    },
@@ -674,6 +674,782 @@
      [
       "People still try.",
       "La gente todavía lo intenta."
+     ]
+    ]
+   }
+  ]
+ },
+ "categories": {
+  "history": [
+   {
+    "l": [
+     [
+      "At Christmas in 1914, in some places of the First World War, the fighting stopped.",
+      "En la Navidad de 1914, en algunos lugares de la Primera Guerra Mundial, se dejó de pelear."
+     ],
+     [
+      "Soldiers from both sides sang songs, and people say some played soccer.",
+      "Soldados de los dos bandos cantaron canciones, y dicen que algunos jugaron fútbol."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "The war machine called a \"tank\" got its name in 1915, as a secret.",
+      "La máquina de guerra llamada «tank» (tanque) recibió ese nombre en 1915, como un secreto."
+     ],
+     [
+      "Workers were told they were for carrying water.",
+      "A los trabajadores les dijeron que eran para llevar agua."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "In both World Wars, pigeons carried messages.",
+      "En las dos guerras mundiales, las palomas llevaron mensajes."
+     ],
+     [
+      "Some of them even got medals.",
+      "Algunas hasta recibieron medallas."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "When Cleopatra was born, the Great Pyramid was already about 2,500 years old.",
+      "Cuando nació Cleopatra, la Gran Pirámide ya tenía unos 2.500 años."
+     ],
+     [
+      "So she lived closer to our time than to the time it was built.",
+      "Así que ella vivió más cerca de nuestra época que de la época en que se construyó."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "The Rosetta Stone has the same text in three kinds of writing.",
+      "La piedra de Rosetta tiene el mismo texto en tres tipos de escritura."
+     ],
+     [
+      "In 1822, it helped people read old Egyptian writing again.",
+      "En 1822, ayudó a que se pudiera leer otra vez la escritura del antiguo Egipto."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "People say you can see the Great Wall of China from the Moon.",
+      "Dicen que la Gran Muralla China se ve desde la Luna."
+     ],
+     [
+      "Astronauts say you cannot. It is too thin to see from so far.",
+      "Los astronautas dicen que no. Es demasiado angosta para verla desde tan lejos."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "On Rapa Nui, Easter Island, there are hundreds of big stone statues: the moai.",
+      "En Rapa Nui, la Isla de Pascua, hay cientos de grandes estatuas de piedra: los moai."
+     ],
+     [
+      "Old stories there say the statues walked to their places.",
+      "Las historias antiguas de la isla dicen que las estatuas caminaron hasta su lugar."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "In many pictures, Vikings wear helmets with horns.",
+      "En muchos dibujos, los vikingos usan cascos con cuernos."
+     ],
+     [
+      "But the real Viking helmets we have found have no horns.",
+      "Pero los cascos vikingos de verdad que se han encontrado no tienen cuernos."
+     ]
+    ]
+   }
+  ],
+  "science": [
+   {
+    "l": [
+     [
+      "Light from the Sun takes about eight minutes to get to Earth.",
+      "La luz del Sol tarda unos ocho minutos en llegar a la Tierra."
+     ],
+     [
+      "So we always see the Sun as it was eight minutes ago.",
+      "Así que siempre vemos el Sol como era hace ocho minutos."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "There is no wind or rain on the Moon.",
+      "En la Luna no hay viento ni lluvia."
+     ],
+     [
+      "So the footprints from 1969 can stay there for a very long time.",
+      "Por eso las huellas de 1969 pueden durar ahí muchísimo tiempo."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "A day on Mars is a little longer than a day on Earth.",
+      "Un día en Marte es un poco más largo que un día en la Tierra."
+     ],
+     [
+      "It lasts about twenty-four hours and forty minutes.",
+      "Dura unas veinticuatro horas y cuarenta minutos."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "In 1977, two spaceships with no people on board left Earth.",
+      "En 1977, dos naves sin personas a bordo salieron de la Tierra."
+     ],
+     [
+      "Each one carries a golden record with music and hellos in many languages.",
+      "Cada una lleva un disco dorado con música y saludos en muchos idiomas."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Imagine a robot that takes care of a garden on Mars.",
+      "Imagina un robot que cuida un jardín en Marte."
+     ],
+     [
+      "Every morning, it says hello to each plant.",
+      "Cada mañana, saluda a cada planta."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Imagine a ship that travels for two hundred years to a far star.",
+      "Imagina una nave que viaja doscientos años hacia una estrella lejana."
+     ],
+     [
+      "The people who get there were born on the ship.",
+      "Las personas que llegan nacieron en la nave."
+     ]
+    ]
+   }
+  ],
+  "music": [
+   {
+    "l": [
+     [
+      "Mozart made his first short pieces of music when he was about five.",
+      "Mozart compuso sus primeras piezas cortas cuando tenía unos cinco años."
+     ],
+     [
+      "His father wrote them down for him.",
+      "Su papá las escribía por él."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "In one symphony by Haydn, quiet music suddenly becomes very loud.",
+      "En una sinfonía de Haydn, una música suave de repente se vuelve muy fuerte."
+     ],
+     [
+      "That is why people call it the Surprise Symphony.",
+      "Por eso la gente la llama la sinfonía «Sorpresa»."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Vivaldi's Four Seasons is music about spring, summer, autumn and winter.",
+      "«Las cuatro estaciones», de Vivaldi, es música sobre la primavera, el verano, el otoño y el invierno."
+     ],
+     [
+      "In it, you can hear birds, a storm and the cold.",
+      "En ella se escuchan pájaros, una tormenta y el frío."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "The piano's full name is \"pianoforte\": \"soft and loud\" in Italian.",
+      "El nombre completo del piano es «pianoforte»: «suave y fuerte» en italiano."
+     ],
+     [
+      "It could play soft or loud, and that was new.",
+      "Podía tocar suave o fuerte, y eso era nuevo."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Before a concert, the orchestra tunes to one note: A.",
+      "Antes de un concierto, la orquesta se afina con una sola nota: el la."
+     ],
+     [
+      "Usually, the oboe plays it first.",
+      "Normalmente, el oboe la toca primero."
+     ]
+    ]
+   }
+  ],
+  "arts": [
+   {
+    "l": [
+     [
+      "The oldest camera photo we still have is from about 1827.",
+      "La foto de cámara más antigua que todavía existe es de cerca de 1827."
+     ],
+     [
+      "The camera needed many hours of light to make it.",
+      "La cámara necesitó muchas horas de luz para hacerla."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Long ago, one blue paint was made from a stone.",
+      "Hace mucho, una pintura azul se hacía con una piedra."
+     ],
+     [
+      "It could cost as much as gold.",
+      "Podía costar tanto como el oro."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "In English, actors say \"break a leg!\" before a show.",
+      "En inglés, los actores se dicen «break a leg!» antes de una función."
+     ],
+     [
+      "It means: good luck!",
+      "Quiere decir: ¡buena suerte!"
+     ]
+    ]
+   }
+  ],
+  "animals": [
+   {
+    "l": [
+     [
+      "Cats cannot taste sweet things.",
+      "Los gatos no pueden sentir el sabor dulce."
+     ],
+     [
+      "For a cat, sugar tastes like nothing.",
+      "Para un gato, el azúcar no sabe a nada."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Most cats have eighteen toes.",
+      "La mayoría de los gatos tienen dieciocho dedos."
+     ],
+     [
+      "Five on each front foot and four on each back foot.",
+      "Cinco en cada pata de adelante y cuatro en cada pata de atrás."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "An octopus has three hearts.",
+      "Un pulpo tiene tres corazones."
+     ],
+     [
+      "And its blood is blue.",
+      "Y su sangre es azul."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Hummingbirds can fly backwards.",
+      "Los picaflores pueden volar hacia atrás."
+     ],
+     [
+      "They can also stay still in the air, like a small helicopter.",
+      "También pueden quedarse quietos en el aire, como un helicóptero chico."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "A giraffe has seven bones in its neck.",
+      "Una jirafa tiene siete huesos en el cuello."
+     ],
+     [
+      "You have seven too, but yours are much smaller.",
+      "Tú también tienes siete, pero los tuyos son mucho más chicos."
+     ]
+    ]
+   }
+  ],
+  "food": [
+   {
+    "l": [
+     [
+      "Chocolate comes from the seeds of the cacao tree.",
+      "El chocolate viene de las semillas del árbol del cacao."
+     ],
+     [
+      "Long ago, in Mexico and Central America, people drank it.",
+      "Hace mucho, en México y Centroamérica, la gente lo tomaba."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Long ago, most carrots were purple, white or yellow.",
+      "Hace mucho, la mayoría de las zanahorias eran moradas, blancas o amarillas."
+     ],
+     [
+      "Orange carrots became popular later.",
+      "Las zanahorias naranjas se hicieron populares después."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Peanuts are not really nuts.",
+      "En realidad, el maní no es un fruto seco."
+     ],
+     [
+      "They are in the same family as beans and peas.",
+      "Es de la misma familia que los porotos y las arvejas."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "On a high mountain, water boils before it gets to 100 degrees.",
+      "En una montaña alta, el agua hierve antes de llegar a 100 grados."
+     ],
+     [
+      "So pasta takes longer to cook up there.",
+      "Por eso la pasta se demora más en cocinarse allá arriba."
+     ]
+    ]
+   }
+  ],
+  "health": [
+   {
+    "l": [
+     [
+      "Your brain is only about two percent of your body weight.",
+      "Tu cerebro pesa solo cerca del dos por ciento de tu cuerpo."
+     ],
+     [
+      "But it uses about twenty percent of your energy.",
+      "Pero usa cerca del veinte por ciento de tu energía."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "You are a little taller in the morning than at night.",
+      "En la mañana mides un poco más que en la noche."
+     ],
+     [
+      "During the day, your back gets a little shorter, and at night it gets longer again.",
+      "Durante el día tu espalda se acorta un poco, y en la noche vuelve a estirarse."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "The smallest bone in your body is in your ear.",
+      "El hueso más chico de tu cuerpo está en tu oído."
+     ],
+     [
+      "It is only about three millimeters long.",
+      "Mide solo unos tres milímetros."
+     ]
+    ]
+   }
+  ],
+  "sport": [
+   {
+    "l": [
+     [
+      "Basketball started in 1891, with two fruit baskets.",
+      "El básquetbol nació en 1891, con dos canastos de fruta."
+     ],
+     [
+      "The baskets had no hole at the bottom, so someone had to get the ball out.",
+      "Los canastos no tenían hoyo abajo, así que alguien tenía que sacar la pelota."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "In tennis, \"love\" means zero.",
+      "En el tenis, «love» significa cero."
+     ],
+     [
+      "So \"fifteen-love\" means fifteen to zero.",
+      "Así que «fifteen-love» significa quince a cero."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Volleyball started in 1895 with another name: mintonette.",
+      "El vóleibol nació en 1895 con otro nombre: «mintonette»."
+     ],
+     [
+      "It was for people who found basketball too hard.",
+      "Era para gente a la que el básquetbol le parecía demasiado duro."
+     ]
+    ]
+   }
+  ],
+  "nature": [
+   {
+    "l": [
+     [
+      "The Atacama Desert, in Chile, is one of the driest places on Earth.",
+      "El desierto de Atacama, en Chile, es uno de los lugares más secos de la Tierra."
+     ],
+     [
+      "But after a rainy year, it can fill with flowers.",
+      "Pero después de un año de lluvias, se puede llenar de flores."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "A rainbow is really a full circle.",
+      "Un arcoíris en realidad es un círculo completo."
+     ],
+     [
+      "From a plane, you can sometimes see all of it.",
+      "Desde un avión, a veces se puede ver entero."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Lightning can make the air five times hotter than the surface of the Sun.",
+      "Un rayo puede dejar el aire cinco veces más caliente que la superficie del Sol."
+     ],
+     [
+      "That heat makes the air move very fast, and we hear thunder.",
+      "Ese calor hace que el aire se mueva muy rápido, y escuchamos un trueno."
+     ]
+    ]
+   }
+  ],
+  "travel": [
+   {
+    "l": [
+     [
+      "The English word \"travel\" comes from an old word for hard work.",
+      "La palabra inglesa «travel» viene de una palabra antigua que significaba trabajo duro."
+     ],
+     [
+      "Long ago, a trip was not easy!",
+      "¡Hace mucho, viajar no era fácil!"
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "The word \"passport\" comes from French: \"pass\" and \"port\".",
+      "La palabra «passport» (pasaporte) viene del francés: «pasar» y «puerto»."
+     ],
+     [
+      "It was a paper that let you go through a port.",
+      "Era un papel que te dejaba pasar por un puerto."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Big passenger planes usually fly about ten kilometers high.",
+      "Los aviones grandes de pasajeros suelen volar a unos diez kilómetros de altura."
+     ],
+     [
+      "That is higher than the highest mountain in the world.",
+      "Eso es más alto que la montaña más alta del mundo."
+     ]
+    ]
+   }
+  ],
+  "tech": [
+   {
+    "l": [
+     [
+      "The SQL language was first called SEQUEL, in the 1970s.",
+      "El lenguaje SQL primero se llamó SEQUEL, en los años setenta."
+     ],
+     [
+      "That is why many people still say \"sequel\".",
+      "Por eso mucha gente todavía dice «sequel»."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "The Python language is named after a funny TV show, not the snake.",
+      "El lenguaje Python se llama así por un programa de humor de la tele, no por la serpiente."
+     ],
+     [
+      "The man who made it was a fan of the show.",
+      "El hombre que lo creó era fan de ese programa."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Long ago, a \"computer\" was a person, not a machine.",
+      "Hace mucho, un «computer» era una persona, no una máquina."
+     ],
+     [
+      "It was a job: people who did math by hand.",
+      "Era un trabajo: personas que hacían cálculos a mano."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "The word \"emoji\" comes from Japanese.",
+      "La palabra «emoji» viene del japonés."
+     ],
+     [
+      "It means \"picture\" and \"letter\", not \"emotion\".",
+      "Significa «dibujo» y «letra», no «emoción»."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Email is older than the web.",
+      "El correo electrónico es más antiguo que la web."
+     ],
+     [
+      "People sent emails in 1971, about twenty years before the first website.",
+      "La gente ya mandaba correos en 1971, unos veinte años antes del primer sitio web."
+     ]
+    ]
+   }
+  ],
+  "family": [
+   {
+    "l": [
+     [
+      "In English, \"cousin\" is the same word for a boy or a girl.",
+      "En inglés, «cousin» es la misma palabra para un primo o una prima."
+     ],
+     [
+      "Your cousins are the children of your aunts and uncles.",
+      "Tus primos son los hijos de tus tías y tíos."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "You have two parents, four grandparents and eight great-grandparents.",
+      "Tienes dos padres, cuatro abuelos y ocho bisabuelos."
+     ],
+     [
+      "Ten generations back, there are 1,024 places in your family tree.",
+      "Diez generaciones atrás, hay 1.024 lugares en tu árbol genealógico."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "In English, the mother of your husband or wife is your \"mother-in-law\".",
+      "En inglés, la mamá de tu esposo o esposa es tu «mother-in-law», tu suegra."
+     ],
+     [
+      "\"In-law\" means family by law, not by blood.",
+      "«In-law» significa familia por ley, no por sangre."
+     ]
+    ]
+   }
+  ],
+  "home": [
+   {
+    "l": [
+     [
+      "The English word \"window\" comes from old words for \"wind\" and \"eye\".",
+      "La palabra inglesa «window» (ventana) viene de palabras antiguas para «viento» y «ojo»."
+     ],
+     [
+      "Long ago, a window was a hole for air and light.",
+      "Hace mucho, una ventana era un hoyo para el aire y la luz."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Long ago, people cut ice from lakes in winter.",
+      "Hace mucho, la gente cortaba hielo de los lagos en invierno."
+     ],
+     [
+      "They kept it in special houses, to have cold food in summer.",
+      "Lo guardaban en casas especiales, para tener comida fría en verano."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "The words \"Home, sweet home\" come from a song from 1823.",
+      "Las palabras «Home, sweet home» vienen de una canción de 1823."
+     ],
+     [
+      "People still put them on signs in their homes.",
+      "La gente todavía las pone en letreros en su casa."
+     ]
+    ]
+   }
+  ],
+  "work": [
+   {
+    "l": [
+     [
+      "The English word \"salary\" comes from \"sal\", the Latin word for salt.",
+      "La palabra inglesa «salary» (sueldo) viene de «sal», que en latín significa sal."
+     ],
+     [
+      "Why salt? Nobody knows for sure.",
+      "¿Por qué la sal? Nadie lo sabe con seguridad."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Brainstorming was made popular by a man who worked in advertising.",
+      "El «brainstorming» lo hizo popular un hombre que trabajaba en publicidad."
+     ],
+     [
+      "His rule: say every idea first, and judge them later.",
+      "Su regla: primero decir todas las ideas, y juzgarlas después."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "The words \"company\" and \"companion\" come from Latin: \"with bread\".",
+      "Las palabras «company» y «companion» vienen del latín: «con pan»."
+     ],
+     [
+      "A companion was someone you ate bread with.",
+      "Un compañero era alguien con quien comías pan."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "In an A/B test, some people see version A and others see version B.",
+      "En una prueba A/B, algunas personas ven la versión A y otras ven la versión B."
+     ],
+     [
+      "Then you can see which one works better.",
+      "Después puedes ver cuál funciona mejor."
+     ]
+    ]
+   }
+  ],
+  "general": [
+   {
+    "l": [
+     [
+      "The word \"OK\" first appeared in a newspaper in 1839, as a joke.",
+      "La palabra «OK» apareció por primera vez en un diario en 1839, como una broma."
+     ],
+     [
+      "It was a funny way to write \"all correct\".",
+      "Era una forma chistosa de escribir «all correct» (todo correcto)."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "The first crossword was in a newspaper in 1913.",
+      "El primer crucigrama salió en un diario en 1913."
+     ],
+     [
+      "It had the shape of a diamond.",
+      "Tenía forma de rombo."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "Socrates, a famous Greek philosopher, never wrote a book.",
+      "Sócrates, un famoso filósofo griego, nunca escribió un libro."
+     ],
+     [
+      "We know his ideas because his students wrote them down.",
+      "Conocemos sus ideas porque sus alumnos las escribieron."
+     ]
+    ]
+   },
+   {
+    "l": [
+     [
+      "An old Greek question: what walks on four legs, then two, then three?",
+      "Una pregunta griega antigua: ¿qué camina en cuatro patas, después en dos y después en tres?"
+     ],
+     [
+      "The answer: a person. A baby, an adult, and an old person with a stick.",
+      "La respuesta: una persona. Un bebé, un adulto y un anciano con bastón."
      ]
     ]
    }
