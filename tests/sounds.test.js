@@ -101,6 +101,11 @@ test('which tap asks for which cue; answers to practice questions ask for none',
   for (const a of ['exPick', 'exPiece', 'listenAns', 'recallAns', 'play', 'tab', 'setSfx']) p.click(a);
   assert.strictEqual(p.T.sfx.played.length, n, 'no cue for an answer, a listen button, a tab or the toggle itself');
   p.click('cAnimal'); assert.strictEqual(last(), 'keepsake');
+  // «Me pasó»: a moment lived brings its special stamp, with the keepsake's cue (docs/ux-bitacora.md); not twice
+  p.T.sfx.last = ''; const m = p.T.sfx.played.length;
+  p.click('ms', { dataset: { v: 'said_it' } }); assert.strictEqual(last(), 'keepsake');
+  p.sb.user.ms = { said_it: { d: '2026-12-06' } }; p.T.sfx.last = '';
+  p.click('ms', { dataset: { v: 'said_it' } }); assert.strictEqual(p.T.sfx.played.length, m + 1, 'a moment already lived asks for nothing');
 });
 test('a class finished: «done»; a review with its result: «week»; each once', async () => {
   const p = page(); p.fire('pointerdown'); await flush(); await flush(); await flush();

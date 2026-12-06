@@ -84,6 +84,32 @@
   }
   // A stamp's slight tilt, in degrees (-4 to 4), the same every time.
   const tiltOf = s => ((s.seed * 37) % 9) - 4;
+  // The week a day belongs to: the week of the last class on or before it (the first class's week before any).
+  function weekOfDay(user, day) {
+    const cs = (user.classes || []).filter(c => c && c.lesson && c.date);
+    const c = cs.filter(x => x.date <= day).pop() || cs[0];
+    return c ? L.whereOf(c.lesson).u || 1 : 1;
+  }
+  /* ---------- The special stamps ----------
+     The animal's keepsakes became stamps (the owner, 6 Dec 2026): the first talk with the tutor («MI PROFE», two
+     speech balloons) and each moment lived («ME PASÓ», with the keepsake's own picture); «De vuelta» is a class. They
+     have no tiers and no count (content plan §8: a keepsake measures nothing). The checkpoints' keepsakes are the week
+     stamps themselves. */
+  const MOMENT_ART = { said_it: 'hello', caught_word: 'vinyl', read_it: 'glasses', got_question: 'bulb', whole_sentence: 'clapper', real_exchange: 'mug',
+    by_accident: 'night', laughed: 'starGlasses' };
+  const lower = s => String(s).charAt(0).toLowerCase() + String(s).slice(1);
+  function specialsOf(user) {
+    const out = [], cs = user.classes || [];
+    const t = cs.findIndex(c => c && c.date && (c.note || c.self));
+    if (t >= 0) out.push({ kind: 'special', sp: 'tutor', tutor: t, d: cs[t].date, u: L.whereOf(cs[t].lesson).u || 1, motif: 'talk', caption: 'MI PROFE',
+      what: 'tu primera conversación con tu profe', seed: 40 });
+    L.MILESTONES.forEach((m, i) => {
+      const got = user.ms && user.ms[m.id];
+      if (got && got.d) out.push({ kind: 'special', sp: 'ms', ms: m.id, d: got.d, w: got.w || '', u: weekOfDay(user, got.d), motif: MOMENT_ART[m.id], caption: 'ME PASÓ',
+        what: lower(m.name), seed: 50 + i });
+    });
+    return out;
+  }
 
   /* ---------- What VoiceOver says ----------
      One picture, one label: «Estampilla de la clase 3, Hablemos de música, 3 de diciembre, con un violín.» Before
@@ -127,6 +153,6 @@
   const marksOf = (user, day) => (user.log || []).filter(e => e && e.d === day && e.u != null && L.LOG_KINDS.some(k => k.id === e.w))
     .map(e => { const k = L.LOG_KINDS.find(x => x.id === e.w); return { w: e.w, icon: k.icon, text: `${k.label.charAt(0).toLowerCase() + k.label.slice(1)} (${GOT[e.u] || GOT[1]})` }; });
 
-  return { WD, MO, cap, weekday, dayMonth, longDay, shortDay, pmDay, pmYear, placeOf, kindOf, artOf, stampsOf, tiltOf, labelOf, pictureOf, lineOf, marksOf,
-    TOPIC_EN, WEEK_CAN };
+  return { WD, MO, cap, weekday, dayMonth, longDay, shortDay, pmDay, pmYear, placeOf, kindOf, artOf, stampsOf, tiltOf, weekOfDay, specialsOf, labelOf, pictureOf,
+    lineOf, marksOf, TOPIC_EN, WEEK_CAN, MOMENT_ART };
 });

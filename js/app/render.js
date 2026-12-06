@@ -4,7 +4,8 @@
 /* ---------- Rendering ---------- */
 // An icon of the page's own set (the <symbol>s at the top of index.html); decoration only, the words say what it is.
 const icon = n => `<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;
-const NAV = [['hoy', 'sun', 'Hoy'], ['frases', 'message-circle', 'Mis frases'], ['avance', 'sprout', 'Mi avance'], ['yo', 'user', 'Sobre mí']];
+// «Mi bitácora» is the tab that was «Mi avance» (docs/ux-bitacora.md): its view keeps the name 'avance'.
+const NAV = [['hoy', 'sun', 'Hoy'], ['frases', 'message-circle', 'Mis frases'], ['avance', 'book-open', 'Mi bitácora'], ['yo', 'user', 'Sobre mí']];
 function render(keepScroll) {
   const y = window.scrollY, act = document.activeElement, v0 = $('view');
   // A tap that only changes this screen keeps the keyboard where it was (tester round 2): on the same control, on
@@ -79,9 +80,6 @@ A.home = () => goHome();
 const playBtn = (text, mode, label) => `<button class="play" data-a="play" data-t="${esc(text)}" data-m="${mode || 'both'}" aria-label="Escuchar">${label || icon('volume-2')}</button>`;
 // A phrase in the order the spec asks for: Spanish, English, respelling.
 const line = (p, mode) => `<div class="line">${playBtn(p.en, mode)}<div><div class="es">${esc(p.es)}</div><div class="en">${esc(p.en)}</div><div class="say">${esc(p.say)}</div></div></div>`;
-const DAY2 = ['do', 'lu', 'ma', 'mi', 'ju', 'vi', 'sá'], DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-const weekStrip = () => `<div class="week" aria-label="Tus días con inglés">${L.weekDays(user, today()).map(x =>
-  `<span class="${x.on ? 'on' : ''} ${x.d === today() ? 'today' : ''}" title="${x.d === today() ? 'hoy' : DAYS[L.parseDay(x.d).getDay()]}${x.on ? ': con inglés' : ''}">${x.d === today() ? 'hoy' : DAY2[L.parseDay(x.d).getDay()]}</span>`).join('')}</div>`;
 
 /* ---------- The phone's back button ----------
    It never leaves the site in the middle of something: it means "the screen before". One extra history entry is
@@ -99,7 +97,8 @@ function goBack() {
   if (v === 'lesson') return A.lessonBack();
   if (v === 'class') return A.classBack();
   if (v === 'gate') return ui.gate.route ? A.gateBack() : go(ui.gate.id ? 'hoy' : 'yo');
-  if (v === 'recuerdos' || v === 'animal') return go(ui.memBack || 'yo');
+  if (v === 'animal') return go(ui.memBack || 'yo');
+  if (v === 'avance' && bitaBack()) return;   // a day's page goes back to its week, the album to the week (js/app/album.js)
   if (v === 'topics' || v === 'editslot') return go('yo');
   if (!isRoot()) return go(user ? 'hoy' : 'landing');
 }

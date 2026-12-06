@@ -46,6 +46,15 @@ function sayLine(ci) {
   return `<p class="said">Ya puedo decir:</p><div class="said-row"><div><p class="en" lang="en">${esc(ln.en)}</p><p class="es">${esc(ln.es)}</p></div>
     <button class="play" data-a="play" data-t="${esc(ln.en)}" data-m="both" aria-label="Escuchar: ${esc(ln.en)}">${icon('volume-2')}</button></div>`;
 }
+// A special stamp (js/bitacora.js, specialsOf): a moment lived or the first talk with the tutor, small. o.land: it lands now.
+function specialEl(pred, o) {
+  const s = B.specialsOf(user).find(pred);
+  return s ? stampEl(s, { small: true, cls: o && o.land ? 'land' : '' }) : '';
+}
+// The special stamps of a day, with what each was and the learner's words for it.
+const alsoEl = (day, lead) => { const sp = B.specialsOf(user).filter(s => s.d === day);
+  return sp.length ? `<div class="also"><p class="small soft">${lead}</p>${sp.map(s => `<div class="also-row">${stampEl(s, { small: true })}
+    <div><p><b>${esc(B.cap(s.what))}</b></p>${s.w ? `<p class="small soft">«${esc(s.w)}»</p>` : ''}</div></div>`).join('')}</div>` : ''; };
 // The English of the day besides its classes, in the margin: «También: una canción (entendí algo)».
 const marksEl = day => { const m = B.marksOf(user, day); return m.length ? `<div class="marks">${m.map(x => `<p class="mark">${icon(x.icon)}<span>También: ${esc(x.text)}</span></p>`).join('')}</div>` : ''; };
 
@@ -55,13 +64,15 @@ const marksEl = day => { const m = B.marksOf(user, day); return m.length ? `<div
    take, from home.js). There is no calendar: a day without English leaves nothing anywhere. */
 function todayPage(o) {
   o = o || {};
+  // The first day a learner opens this version with classes from before, one line says where they are (album.js).
+  const moved = bitaMoved() ? `<p class="small" id="bitaMoved">Tus clases ya están en tu bitácora, cada una con su estampilla. <button class="link small" data-a="toBita">Ver mi bitácora</button></p>` : '';
   const day = today(), mine = bitaStamps().filter(s => s.d === day);
   const place = mine.length ? B.placeOf(mine[mine.length - 1].lesson) : '';
   const when = user.when && user.when.split('|')[0] >= day ? user.when.split('|') : null;
   const stamps = mine.map((s, i) => `${i ? '<hr class="cut">' : ''}${frameEl(stampEl(s))}<div class="entry">${sayLine(s.ci)}</div>`).join('');
   return `<section class="page today" id="todayPage" aria-labelledby="pageH"><span class="ribbon" aria-hidden="true"></span>${pageHead(day, place, o.first ? 'h2' : 'h1')}
-    ${when ? `<p class="small soft" id="whenLine">Quedamos ${when[0] === day ? 'hoy' : 'mañana'} ${esc(when[1])}</p>` : ''}
-    ${stamps || (o.offer ? frameEl('') : '')}${marksEl(day)}
+    ${when ? `<p class="small soft" id="whenLine">Quedamos ${when[0] === day ? 'hoy' : 'mañana'} ${esc(when[1])}</p>` : ''}${moved}
+    ${stamps || (o.offer ? frameEl('') : '')}${alsoEl(day, 'También hoy, en tu bitácora:')}${marksEl(day)}
     ${o.card ? `<div class="${mine.length ? 'later' : 'next'}">${o.card}</div>` : ''}</section>`;
 }
 

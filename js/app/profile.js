@@ -34,7 +34,7 @@ views.yo = () => {
   return `<div class="hello"><h2 class="q">Sobre mí</h2><span class="person" aria-hidden="true"><img src="assets/people/cafe.svg" alt="" width="76" height="92"></span></div>
       <div class="card"><h3>Mi nombre</h3><input class="field" id="nameEdit" aria-label="Mi nombre" maxlength="30" value="${esc(user.name)}"><p><button class="btn btn-ghost btn-sm" data-a="nameSave">Guardar</button></p></div>
       <div class="card" id="animalMine"><h3>Mi animal</h3>${myAnimal() ? `<div class="row">${avatarPic(myAnimal().id, 'md')}<div class="grow"><b>${esc(myAnimal().name)}</b>
-          ${L.keepsakesOf(user).length ? '<div><button class="link small" data-a="mem">Ver sus recuerdos</button></div>' : ''}</div></div>
+          <div class="small soft">Va contigo en tu bitácora.</div></div></div>
           <p><button class="btn btn-ghost btn-sm" data-a="animalEdit">Cambiar de animal</button></p>`
       : `<p class="small soft">Un animal que va contigo en esta página. Es opcional.</p><p><button class="btn btn-ghost btn-sm" data-a="animalEdit">Elegir un animal</button></p>`}</div>
       <div class="card"><h3>Mis temas</h3><div class="chips">${L.myTopics(user).map(id => `<span class="chip on">${topicLabelPlain(id)}</span>`).join('')}${rows.map(r => `<span class="chip on"><span aria-hidden="true">⭐</span> ${esc(r.name_es)}</span>`).join('')}</div>

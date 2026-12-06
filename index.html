@@ -222,18 +222,6 @@
   .chip .tag { font-size: .875rem; font-weight: 600; color: var(--ink); background: var(--sun-soft); border-radius: 99rem; padding: .05rem .5rem; }
   .nav-row { display: flex; justify-content: space-between; gap: .75rem; margin-top: 1.5rem; }
 
-  /* ---------- the week: a box a day, ticked when it had English ---------- */
-  .days { margin: 0 0 1.25rem; }
-  .days > p { margin: 0 0 .6rem; font-weight: 600; }
-  .week { display: flex; gap: .2rem; margin: 0; padding-bottom: .15rem; }
-  .week span { flex: 1; min-width: 0; display: grid; justify-items: center; gap: .25rem; text-align: center; font-weight: 500; font-size: min(.95rem, 4vw); line-height: 1.5; color: var(--ink-2); }
-  .week span::before { content: ""; width: min(2.1rem, 100%); aspect-ratio: 1; border: 2px solid var(--edge); border-radius: .8rem; background: var(--sheet); }
-  .week span.on::before { border-color: var(--ink); background: var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f2d5c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 62% no-repeat; }
-  .week span.today { color: #fff; font-weight: 600; }
-  .week span.today::after { content: ""; }
-  .week span.today { position: relative; z-index: 0; }
-  .week span.today::after { position: absolute; z-index: -1; left: 50%; bottom: 0; transform: translateX(-50%); width: min(100%, 3rem); height: 1.5em; border-radius: .6rem; background: var(--ink); }
-
   /* ---------- «Mi bitácora» (docs/ux-bitacora.md, js/app/bitacora.js): a page of a notebook, dotted, with a ribbon on
      today's. A stamp settles into its frame by itself and the learner's tap strikes the postmark; with "reduce motion"
      nothing lands, strikes or rises (the rule at the end of this sheet): the stamp is simply in its frame. ---------- */
@@ -290,6 +278,76 @@
   .page .next { margin-top: .6rem; }
   .page .later { margin-top: 1.1rem; padding-top: 1rem; border-top: 2px dashed var(--rule); }
   .page #classCard { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
+  /* «Mi bitácora», the tab (js/app/album.js): «Mi semana» and «Mi álbum», a week of six places, the album, a day's page. */
+  .seg { display: flex; gap: .5rem; margin: 0 0 1rem; }
+  .seg-b { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 0; min-height: 3rem; padding: .4rem .6rem; border-radius: var(--r-btn);
+    border: 2px solid var(--edge); background: var(--sheet); font-weight: 600; line-height: 1.2; }
+  .seg-b.on { border-color: var(--primary); background: var(--soft); box-shadow: inset 0 0 0 2px var(--primary); }
+  .seg-b.on::before { content: ""; flex: none; width: 1.1em; height: 1.1em; background: var(--primary);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .wk-head { margin: 0 2.3rem .4rem 0; }
+  .wk-head h2 { font-size: min(var(--t-h1), max(9vw, 1.125rem)); }
+  .unit { font-weight: 600; margin: .1rem 0 0; }
+  .done-line { display: inline-block; margin: .6rem 0 0; padding: .3rem .8rem; border-radius: .9rem; border: 2px solid var(--green); background: var(--tint-green); color: var(--green); font-weight: 600; }
+  ol.rows { list-style: none; margin: .4rem 0 0; padding: 0; }
+  .wrow { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: flex-start; padding: .85rem 0; border-bottom: 2px dashed var(--rule); }
+  .wrow:last-child { border-bottom: 0; }
+  .wrow .stb { flex: none; cursor: pointer; }
+  .wrow .txt { flex: 1 1 10rem; min-width: 0; }
+  .wrow .when { margin: 0; font-size: var(--t-min); font-weight: 600; color: var(--ink-2); }
+  .wrow h3 { font-size: var(--t-lead); margin: .1rem 0 .25rem; }
+  .tbtn { min-height: 2.75rem; padding: .25rem 0; text-align: left; font: inherit; color: inherit; text-decoration: underline; text-decoration-color: var(--edge);
+    text-decoration-thickness: .1em; text-underline-offset: .2em; }
+  .wrow .en { font-family: var(--font-read); font-weight: 700; letter-spacing: -.02em; font-size: 1.2rem; line-height: 1.25; margin: 0; }
+  .wrow .es { margin: .1rem 0 0; color: var(--ink-2); font-size: var(--t-min); }
+  .said-only.sm { font-size: 1.1rem; }
+  .wrow.future .frame { --stw: 5.4rem; padding: 0; border-width: 2.5px; }
+  .wrow.future .txt { align-self: center; }
+  .att { display: flex; gap: .55rem; align-items: center; margin: .5rem 0 0; font-size: var(--t-min); font-weight: 600; }
+  .st.xs { --stw: 2.8rem; flex: none; }
+  .st.xs.special { --stw: 3.3rem; }
+  .st.xs .pm, .minis .st .pm { display: none; }
+  .next-week { font-weight: 600; margin: .6rem 0 0; }
+  .pager { display: flex; justify-content: space-between; gap: .7rem; margin: 0 0 1.25rem; }
+  .pager .btn { min-height: 3rem; padding-inline: .9rem; }
+  .cover { position: relative; overflow: hidden; margin: 0 0 1.2rem; padding: 1.3rem 1.2rem 6.6rem; border-radius: 1.4rem .9rem .9rem 1.4rem; color: #fff;
+    background: var(--primary) repeating-linear-gradient(45deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 6px); box-shadow: inset 10px 0 0 rgba(0, 0, 0, .14); }
+  .cover h2 { font-size: min(2.3rem, max(10vw, 1.125rem)); margin: .1rem 0 .2rem; color: #fff; }
+  .cover p { margin: 0; font-weight: 500; }
+  .cover .kicker { font-weight: 600; }
+  .cover > .av { position: absolute; left: 1.2rem; bottom: 1rem; }
+  .cover-st { position: absolute; right: .8rem; bottom: .6rem; display: flex; gap: .2rem; }
+  .cover-st .st { --stw: 4.2rem; }
+  .cover-st .st:nth-child(2) { transform: rotate(4deg) translateY(.4rem); }
+  .cover-st .st:nth-child(3) { transform: rotate(-3deg); }
+  .sec { font-size: var(--t-h2); margin: 1.2rem 0 .6rem; }
+  .weeks, .specials { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .weekcard { display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center; width: 100%; min-height: 3rem; padding: .8rem; text-align: left; border: 2px solid var(--rule); border-radius: 1.2rem;
+    background-color: #fffefb; background-image: radial-gradient(circle, #e6ddcf 1px, transparent 1.25px); background-size: 1rem 1rem; box-shadow: 0 3px 0 var(--rule); margin-bottom: 3px; }
+  .weekcard.blank { box-shadow: none; border-style: dashed; color: var(--ink-2); }
+  .minis { flex: none; display: grid; grid-template-columns: repeat(3, min(2.6rem, 17vw)); gap: .3rem; }
+  .minis .st { --stw: min(2.6rem, 17vw); }
+  .frame.mini { --stw: min(2.6rem, 17vw); padding: 0; border-width: 2px; }
+  .wt { flex: 1 1 9rem; min-width: 0; display: block; line-height: 1.35; }
+  .wt b { display: block; font-family: var(--font-read); font-size: 1.25rem; }
+  .wt small { display: block; font-size: var(--t-min); color: var(--ink-2); margin-top: .15rem; }
+  .spc { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; width: 100%; min-height: 3rem; padding: .6rem .7rem; text-align: left; border: 2px solid var(--rule); border-radius: 1.2rem; background: var(--sheet); }
+  .spc > span:last-child { flex: 1 1 8rem; min-width: 0; }
+  .spc b { display: block; }
+  .spc small { display: block; color: var(--ink-2); font-size: var(--t-min); }
+  .also { margin: 1rem 0 0; padding-top: .8rem; border-top: 2px dashed var(--rule); }
+  .also > p { margin: 0; }
+  .also-row { display: flex; gap: .8rem; align-items: center; margin: .5rem 0; }
+  .also-row p { margin: 0; }
+  .ms-stamp:empty { display: none; }
+  .day-t { font-size: var(--t-h3); margin: .6rem 0 .2rem; }
+  .back-row { margin: 0 0 .5rem; }
+  .back-row .ic { margin-right: .3rem; }
+  .day-acts { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .8rem 0 0; }
+  .tnote { margin: .8rem 0 0; padding: .6rem .8rem; border-radius: 1rem; background: var(--sheet); border: 2px solid var(--rule); }
+  .tnote p { margin: .2rem 0; }
+  .rung > .st.xs { align-self: center; }
   /* The iPhone's haptic under a finger (js/app/sounds.js, sfxArm): an invisible switch over the whole control. */
   [data-hx] { position: relative; }
   .hx { position: absolute; inset: 0; z-index: 2; border-radius: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -459,7 +517,6 @@
   .rung > .grow { flex: 1; min-width: 0; }
   .rung .n { width: 2.25rem; height: 2.25rem; border-radius: .8rem; border: 2px solid var(--edge); display: grid; place-items: center; font-family: var(--font-read); font-weight: 800; flex: none; color: var(--ink-2); }
   .rung.got .n { background: var(--green); border-color: var(--green); color: #fff; }
-  .keepsake:empty { display: none; }
   /* The companion animal: same-size layers stacked, clipped to the drawing's corner radius (52 of 240). */
   .av { position: relative; display: block; flex: none; width: 4.5rem; aspect-ratio: 1; border-radius: 21.67%; overflow: hidden; background: #f1e2c8; }
   .av img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -469,7 +526,7 @@
   .hello { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin: .5rem 0 1rem; }
   .hello h1, .hello h2 { min-width: 0; overflow-wrap: anywhere; order: -1; }
   .av-btn { padding: 0; border-radius: 22%; flex: none; }
-  .av-btn:focus-visible, .kp:focus-visible, .animal:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .av-btn:focus-visible, .animal:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   /* The neighbours: at the end of a class and beside the title of "Sobre mí". */
   .person { display: block; position: relative; flex: none; width: min(4.75rem, 22vw); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--sun); }
   .person img { position: absolute; left: 6%; top: 10%; width: 88%; height: auto; display: block; }
@@ -481,15 +538,6 @@
     font-weight: 600; font-size: var(--t-min); line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
   .animal .av { width: min(100%, 4.6rem); }
   .animal.sel { border-color: var(--primary); background: var(--soft); box-shadow: inset 0 0 0 2px var(--primary); }
-  .kp { display: flex; align-items: center; gap: .75rem; width: 100%; text-align: left; padding: .5rem; border-radius: var(--r-btn); border: 2px solid var(--edge); background: var(--sheet); min-height: 3.25rem; }
-  .kp b { display: block; }
-  .kp small { display: block; color: var(--ink-2); font-size: var(--t-min); line-height: 1.3; }
-  .kp > span:last-child { min-width: 0; overflow-wrap: anywhere; }
-  .keepsake { margin-top: .75rem; }
-  .kp-lead { margin: 0 0 .35rem; }
-  .mem { margin-top: .6rem; }
-  .mem.open .kp { border-color: var(--ink); }
-  .mem-more { padding: .2rem .6rem .4rem; border-left: 3px solid var(--rule); margin: .4rem 0 0 .6rem; }
   /* The intro animation's place on the landing, kept free while it loads (height measured from the component). */
   .intro-slot { margin: 0 calc(-1 * var(--gutter)) 1rem; min-height: calc(min(100vw, 38rem) * .845 + 12.95rem); overflow-x: auto; }
   .intro-slot.plain { margin: 0; min-height: 0; }
@@ -566,7 +614,7 @@
     #view[data-v=hoy] > * { grid-column: 1; order: 0; }
     #view[data-v=hoy] > .hello { grid-column: 1 / -1; }
     #view[data-v=hoy] > .side { grid-column: 2; grid-row: 2 / span 4; order: 0; display: grid; gap: 1.25rem; }
-    #view[data-v=hoy] .side > .days, #view[data-v=hoy] .side > .said-home { margin: 0; background: var(--sheet); border: 2px solid var(--rule); border-radius: var(--r-card); padding: 1.4rem; }
+    #view[data-v=hoy] .side > .said-home { margin: 0; background: var(--sheet); border: 2px solid var(--rule); border-radius: var(--r-card); padding: 1.4rem; }
     /* "Lo que ya dices": the learner's own phrases with their sound, under the week (design D) */
     .said-home { display: block; }
     .said-home h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; color: var(--ink-2); margin: 0 0 .2rem; letter-spacing: 0; }
@@ -600,7 +648,7 @@
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   }
   @media (forced-colors: active) {
-    .btn, .chip, .opt, .card, .piece, .animal, .kp, .play { border: 2px solid CanvasText; }
+    .btn, .chip, .opt, .card, .piece, .animal, .play { border: 2px solid CanvasText; }
     .nav button.on, .opt.sel, .chip.sel { outline: 2px solid Highlight; }
   }
 </style>
@@ -610,6 +658,7 @@
 <svg class="sprite" aria-hidden="true" focusable="false">
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
 <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
 <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/><path d="M5 21h14"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
 <symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
@@ -669,6 +718,7 @@
 <script src="js/app/milestones.js"></script>
 <script src="js/app/stamps.js"></script>
 <script src="js/app/bitacora.js"></script>
+<script src="js/app/album.js"></script>
 <script src="js/app/home.js"></script>
 <script src="js/app/progress.js"></script>
 <script src="js/app/profile.js"></script>

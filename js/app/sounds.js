@@ -130,7 +130,8 @@ document.addEventListener('click', e => {
   else if (SFX_STEP.has(a)) sfxPlay('step');
   else if (a === 'setSfx') return;   // the toggle itself plays its own (A.setSfx)
   else if (TOGGLES.has(a) && !el.classList.contains('sel')) sfxPlay('tap');
-  else if (a === 'cAnimal' || a === 'animalSet' || (a === 'memOpen' && ui.mem !== el.dataset.v)) sfxPlay('keepsake');
+  else if (a === 'cAnimal' || a === 'animalSet') sfxPlay('keepsake');
+  else if (a === 'ms' && !(user.ms || {})[el.dataset.v]) sfxPlay('keepsake');   // a moment lived: its special stamp (docs/ux-bitacora.md)
 }, true);
 /* Screens that arrive: a class just finished (a week, when it is a review with its result), a phrase the
    microphone heard, the classes of the learner's own topic ready. Each once, when it appears. A class ends on today's
@@ -145,7 +146,6 @@ afterRender.push(() => {
     const week = !!v.querySelector('#cpResult'), cue = (end.dataset || {}).cue || (week ? 'week' : 'done');
     const after = ui.struckAt && Date.now() - ui.struckAt < 1500 ? 0.4 : 0;
     sfxPlay(cue, after ? { delay: after } : undefined);
-    if (week && v.querySelector('#cpResult .keepsake button, #cpResult .keepsake a')) setTimeout(() => { if (ui.view === 'class') sfxPlay('keepsake'); }, 1500 + after * 1000);
   }
   if (heard && !sfxSeen.heard) sfxPlay('said');
   sfxSeen.done = done; sfxSeen.heard = heard;

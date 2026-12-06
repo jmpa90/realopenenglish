@@ -97,6 +97,25 @@ test('the days in words', () => {
   assert.strictEqual(B.tiltOf({ seed: 1 }), B.tiltOf({ seed: 1 }), 'a steady tilt');
   for (let s = 0; s < 40; s++) assert.ok(Math.abs(B.tiltOf({ seed: s })) <= 4);
 });
+test('the special stamps: the first talk with the tutor and each moment lived, on their days; no tiers, no count', () => {
+  const a = A(), s = B.specialsOf(a);
+  assert.deepStrictEqual(s.map(x => [x.sp, x.ms || '', x.motif, x.caption, x.d, x.u]),
+    [['tutor', '', 'talk', 'MI PROFE', day(D, 1), 1], ['ms', 'caught_word', 'vinyl', 'ME PASÓ', day(D, 4), 1]]);
+  assert.strictEqual(B.labelOf(s[0]), 'Estampilla especial, tu primera conversación con tu profe, 1 de diciembre, con dos globos de conversación.');
+  assert.strictEqual(B.labelOf(s[1]), 'Estampilla especial, reconocí una palabra mía en una canción o un video, 4 de diciembre, con un disco de vinilo.');
+  assert.strictEqual(s[1].w, 'en una serie dijeron «cats»', 'the learner\'s own words stay with it');
+  // every moment has its picture: the animal's keepsake of it, drawn as a stamp
+  for (const m of L.MILESTONES) assert.ok(B.MOMENT_ART[m.id] && B.pictureOf({ motif: B.MOMENT_ART[m.id] }) !== 'un dibujo', m.id);
+  // the old keepsakes of a profile from before: every moment and the tutor, nothing dropped
+  const old = { classes: [{ lesson: 'formula1-1', date: '2026-11-18', self: { how: 'ok' } }], ms: { read_it: { d: '2026-11-20', w: 'En el metro' }, laughed: { d: '2026-11-28' } } };
+  assert.deepStrictEqual(B.specialsOf(old).map(x => x.what), ['tu primera conversación con tu profe', 'entendí un letrero o un botón sin traducir', 'me reí de un chiste sin intentarlo']);
+  assert.deepStrictEqual(B.specialsOf({ classes: [], ms: {} }), []);
+});
+test('a day belongs to the week of its last class: a moment between two weeks goes with the week before', () => {
+  const u = { classes: [{ lesson: 'pets-5', date: D }, { lesson: 'pets-6', date: day(D, 2) }, { lesson: 'pets-7', date: day(D, 5) }] };
+  assert.deepStrictEqual([day(D, -3), D, day(D, 3), day(D, 5), day(D, 9)].map(x => B.weekOfDay(u, x)), [1, 1, 1, 2, 2]);
+  assert.strictEqual(B.weekOfDay({ classes: [] }, D), 1);
+});
 test('a profile without classes, or with a broken entry, has no stamps and breaks nothing', () => {
   assert.deepStrictEqual(B.stampsOf({ classes: [] }, { cat }), []);
   assert.deepStrictEqual(B.stampsOf({ classes: [null, { lesson: 'pets-1' }, { date: D }] }, { cat }), []);

@@ -1,4 +1,4 @@
-/* The companion animal and its keepsakes (docs/avatars.md).
+/* The companion animal (docs/avatars.md; its keepsakes are special stamps now: docs/ux-bitacora.md).
    Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope. */
 'use strict';
 /* ---------- The companion animal and its keepsakes (plan, section 10; docs/avatars.md) ----------
@@ -19,38 +19,13 @@ function gained(kind, value) {
   const k = L.KEEPSAKES.find(x => x.ev === evOf(kind, value));
   if (k && myAnimal()) user.avatar.w[k.slot] = k.item;
 }
-// The keepsake of something lived, as a quiet line the learner can tap to see the memory. '' when there is none.
-function keepsake(kind, value, lead) {
-  const a = myAnimal(), ev = evOf(kind, value), k = a && L.KEEPSAKES.find(x => x.ev === ev);
-  if (!k || !L.livedAt(user, ev)) return '';
-  return `${lead ? `<p class="small soft kp-lead">${esc(lead)}</p>` : ''}<button class="kp" data-a="mem" data-v="${ev}">${avatarPic(a.id, 'sm', k)}<span><b>${esc(k.name)}</b><small>${esc(k.mem)}</small></span></button>`;
-}
-A.mem = el => go('recuerdos', { mem: el.dataset.v || '', memBack: NAV.some(n => n[0] === ui.view) ? ui.view : ui.memBack || 'hoy' });
-A.memOpen = el => { ui.mem = ui.mem === el.dataset.v ? '' : el.dataset.v; render(true); };
-A.memWear = el => {
-  const k = L.KEEPSAKES.find(x => x.ev === el.dataset.v);
-  if (!k || !myAnimal()) return;
-  user.avatar.w[k.slot] = L.wornItems(user)[k.slot] === k.item ? '' : k.item;
-  save(); render(true);
-};
-views.recuerdos = () => {
-  const a = myAnimal(), back = `<p style="margin-top:1rem"><button class="btn btn-ghost full" data-a="tab" data-v="${ui.memBack || 'hoy'}">Volver</button></p>`;
-  if (!a) return `<h2 class="q">Mi animal</h2><div class="card"><p class="soft">No tienes un animal elegido.</p><button class="btn btn-ghost full" data-a="animalEdit">Elegir un animal</button></div>${back}`;
-  const has = L.keepsakesOf(user).reverse(), worn = L.wornItems(user);
-  return `<h2 class="q">Mi animal</h2>
-      <div class="card center">${avatarPic(a.id, 'big')}<p><b>${esc(a.name)}</b></p>
-        ${has.length ? '<p class="small soft">Lo que lleva son recuerdos de cosas que ya viviste con tu inglés.</p>' : ''}</div>
-      ${has.length ? `<div class="card" id="memories"><h3>Sus recuerdos</h3><p class="small soft">Toca uno para ver de qué es.</p>
-        ${has.map(k => { const open = ui.mem === k.ev, on = worn[k.slot] === k.item; return `<div class="mem ${open ? 'open' : ''}">
-          <button class="kp" data-a="memOpen" data-v="${k.ev}" aria-expanded="${open}">${avatarPic(a.id, 'sm', k)}<span><b>${esc(k.name)}</b><small>${esc(k.mem)}</small></span></button>
-          ${open ? `<div class="mem-more"><p>Fue el ${L.niceDay(k.d)}.${k.w ? ` Anotaste: «${esc(k.w)}»` : ''}</p>
-            <p class="small soft">${on ? 'Tu animal lleva puesto este recuerdo.' : 'Tu animal no lleva puesto este recuerdo.'}</p>
-            <button class="btn btn-ghost btn-sm" data-a="memWear" data-v="${k.ev}">${on ? 'Quitárselo' : 'Ponérselo'}</button></div>` : ''}</div>`; }).join('')}</div>` : ''}
-      <p><button class="btn btn-ghost full" data-a="animalEdit">Cambiar de animal</button></p>${back}`;
-};
+/* The animal's keepsakes became special stamps in «Mi bitácora» (the owner, 6 Dec 2026; docs/ux-bitacora.md): its
+   list of memories and their «Ponérselo / Quitárselo» are retired. It stays an optional companion beside the greeting
+   and on the album's cover, wearing its newest keepsake of each kind (L.wornItems); its picture opens the album
+   (A.mem, js/app/album.js). */
 /* Choosing the animal: offered at the end of week 1 (and once more at the end of week 3), and under "Sobre mí"
    whenever the learner wants. Always skippable. */
-const ANIMAL_ASK = '<p class="soft">Va contigo en esta página. Con el tiempo guarda recuerdos de lo que vas viviendo en inglés.</p>';
+const ANIMAL_ASK = '<p class="soft">Va contigo en tu bitácora.</p>';
 function setAnimal(id) {
   user.avatar = { b: L.animalById(id) ? id : '', w: (user.avatar && user.avatar.w) || {} };
   save();
@@ -74,7 +49,7 @@ function animalLater() {
 const animalOffer = () => `<div id="canimal"><div class="step">Antes de irte</div>${ui.animalPick
   ? `<h2 class="q">Elige el que quieras</h2>${animalGrid('cAnimal', '')}<p><button class="btn btn-ghost full" data-a="cAnimalNo">Ahora no</button></p>`
   : `<div class="card quiet" id="animalOffer"><h2 class="q">¿Quieres un animal que te acompañe?</h2>
-      <p class="soft">Va contigo en esta página y, con el tiempo, guarda recuerdos de lo que vas viviendo en inglés. Es opcional.</p>
+      <p class="soft">Va contigo en tu bitácora. Es opcional.</p>
       <div class="opts2"><button class="btn btn-ghost" data-a="cAnimalNo">Ahora no</button><button class="btn btn-primary" data-a="cAnimalSee">Ver los animales</button></div></div>`}</div>`;
 A.cAnimalSee = () => { ui.animalPick = true; render(); };
 A.cAnimal = el => { ui.animalPick = false; setAnimal(el.dataset.v); A.cnext(); };
