@@ -21,6 +21,17 @@
     if (/Android/.test(o.ua || '')) return 'android';
     return 'none';
   }
+  /* WhatsApp's, Instagram's or Facebook's own browser (IN_APP of js/app/speech.js), told by the user agent,
+     conservatively: the apps' own marks, or an iPhone/iPad page that is WebKit without the word Safari (every
+     WKWebView). The app opened from its icon on the home screen is never one, although an iPhone's icon sends no
+     "Safari/" either: there the reminder, the sounds and the haptic work as in Safari (tester round 3, M5).
+     standalone: display-mode standalone, or navigator.standalone on an iPhone. */
+  function inAppBrowser(ua, standalone) {
+    if (standalone) return false;
+    ua = String(ua || '');
+    return /\b(WhatsApp|Instagram|FBAN|FBAV|FBIOS|FB_IAB|FB4A|MicroMessenger|Line\/)/.test(ua)
+      || (/\b(iPhone|iPad|iPod)\b/.test(ua) && /AppleWebKit/.test(ua) && !/Safari\//.test(ua));
+  }
   /* The card comes once the learner came back: a class on a second day (the first day already asks a lot of a
      beginner), and once dismissed it never comes back. Inside WhatsApp's, Instagram's or Facebook's browser it gives
      the steps in an order that carries the progress to the icon (js/app/pwa.js). o.days: the days with a class
@@ -106,5 +117,5 @@
     } catch (e) { return null; }
   }
 
-  return { installMode, offerInstall, QUIET, quiet, keepList, roundTime, keyBytes, packProfile, unpackProfile, PACK };
+  return { installMode, inAppBrowser, offerInstall, QUIET, quiet, keepList, roundTime, keyBytes, packProfile, unpackProfile, PACK };
 }));

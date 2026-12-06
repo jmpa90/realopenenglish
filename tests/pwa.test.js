@@ -36,6 +36,37 @@ test('install steps by browser: iPhone Safari, iPhone Chrome, the native prompt,
   assert.strictEqual(PW.installMode({ standalone: true, inApp: true, ios: true }), 'installed');
 });
 
+/* The app opened from its icon on an iPhone sends a user agent without "Safari/", the same shape as every app's own
+   browser (WKWebView); the page took it for WhatsApp's browser, with no reminder, no sound and the in-app hints
+   (tester round 3, M5). Standalone wins. */
+const ICON_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148';
+const WA_UA = ICON_UA + ' WhatsApp/24.20.79';
+test("an app's own browser (WhatsApp, Instagram, Facebook, any WKWebView), never the icon on the home screen", () => {
+  assert.strictEqual(PW.inAppBrowser(ICON_UA, true), false, 'the icon: standalone, although its user agent has no Safari/');
+  assert.strictEqual(PW.inAppBrowser(ICON_UA, false), true, 'the same user agent outside the icon is a WKWebView');
+  assert.strictEqual(PW.inAppBrowser(WA_UA, false), true, 'WhatsApp on an iPhone');
+  assert.strictEqual(PW.inAppBrowser(UA.pixel + ' WhatsApp/2.24.20', false), true, 'WhatsApp on Android');
+  assert.strictEqual(PW.inAppBrowser(ICON_UA + ' [FBAN/FBIOS;FBAV/450.0]', false), true, 'Facebook');
+  assert.strictEqual(PW.inAppBrowser(ICON_UA + ' Instagram 300.0', false), true, 'Instagram');
+  for (const k of ['iphone', 'iphoneChrome', 'pixel', 'desktop']) assert.strictEqual(PW.inAppBrowser(UA[k], false), false, k);
+  assert.strictEqual(PW.inAppBrowser('', false), false);
+  assert.strictEqual(PW.installMode({ standalone: true, inApp: PW.inAppBrowser(ICON_UA, true), ios: true, ua: ICON_UA }), 'installed');
+});
+// The page's own names (js/app/speech.js run in a vm, as the browser loads it after js/pwa-logic.js).
+function pageNames(ua, standalone) {
+  const vm = require('vm');
+  const sb = { window: { YEPWA: PW }, navigator: { userAgent: ua, platform: 'iPhone', maxTouchPoints: 5, standalone },
+    matchMedia: q => ({ matches: !!standalone && /display-mode:\s*standalone/.test(q) }), afterRender: [], console };
+  vm.createContext(sb);
+  vm.runInContext(fs.readFileSync(path.join(root, 'js/app/speech.js'), 'utf8') + '\nthis.T = { IN_APP, IOS, NO_GOOGLE, standalone: standalone() };', sb);
+  return Object.assign({}, sb.T);   // an object of this realm
+}
+test('the page in the icon is not in an app\'s browser: the reminder, the sounds and the haptic as in Safari; Google stays out', () => {
+  assert.deepStrictEqual(pageNames(ICON_UA, true), { IN_APP: false, IOS: true, NO_GOOGLE: true, standalone: true });
+  assert.deepStrictEqual(pageNames(WA_UA, false), { IN_APP: true, IOS: true, NO_GOOGLE: true, standalone: false });
+  assert.deepStrictEqual(pageNames(UA.iphone, false), { IN_APP: false, IOS: true, NO_GOOGLE: false, standalone: false });
+});
+
 test('the install card: from the second day with a class (inside WhatsApp too, with the steps that carry the progress), never again once dismissed or installed', () => {
   assert.strictEqual(PW.offerInstall({ days: 0, mode: 'ios' }), false);
   assert.strictEqual(PW.offerInstall({ days: 1, mode: 'ios' }), false, 'the first day already asks a lot');

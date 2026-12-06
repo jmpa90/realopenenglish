@@ -9,7 +9,6 @@ const PWA_KEY = 'ye-install';   // 'no' once the install card was dismissed, 'do
 const PUSH_KEY = 'ye-push';     // {at, offset}: this device has the daily reminder on
 const pwa = { reg: null, waiting: false, prompt: null, push: null, busy: false, msg: '', at: '', change: false, kept: '', touched: false,
   controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller), focus: '', paste: false, offline: null };
-const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
 const pwaMode = () => PW.installMode({ standalone: standalone(), inApp: IN_APP, ios: IOS, prompt: !!pwa.prompt, ua: navigator.userAgent || '' });
 const isOffline = () => navigator.onLine === false || pwa.netDown === true;
 

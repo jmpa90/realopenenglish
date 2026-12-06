@@ -177,6 +177,50 @@ async function inAppChecks(T) {
   await page.context().close();
 }
 
+/* The app opened from its icon on an iPhone sends the user agent of a home-screen app: no "Safari/", the shape of an
+   app's own browser (tester round 3, M5). It is not one: «Sobre mí» offers the daily reminder (the icon is the only
+   place it works on an iPhone, iOS 16.4 and later, where PushManager and Notification exist), the sound effects play
+   after a tap, and «Timbrar» carries the haptic's switch and its thunk. Google's sign-in stays out of the icon on an
+   iPhone (not verified there). */
+const ICON_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148';
+async function iconChecks(T) {
+  const page = await open(T.browser, { userAgent: ICON_UA });
+  const ctx = page.context();
+  await ctx.addInitScript(standaloneApp);
+  await ctx.addInitScript(fakePush);
+  await ctx.route('**/api/push/key', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"on": true, "key": "BAEC_-8"}' }));
+  await ctx.route('**/api/push/*subscribe', r => r.fulfill({ status: 204 }));
+  await page.route('**/auth/providers', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"providers": ["google"]}' }));
+  await page.goto(BASE + '/');
+  await page.locator('#pasteBox').waitFor(); await page.waitForTimeout(300);
+  assert.deepStrictEqual(await page.evaluate(() => [window.YEApp.IN_APP, window.YEApp.IOS]), [false, true], 'the icon is an iPhone, not an app\'s own browser');
+  assert.strictEqual(await page.locator('[data-a=login]').count(), 0, 'no «Continuar con Google» in the icon on an iPhone');
+  await seed(page, profile(['formula1-1', 'formula1-2'], null, TWO_DAYS));
+  await page.locator('[data-a=tab][data-v=yo]').click();
+  await page.locator('#pushBox').waitFor();
+  const box = await page.locator('#pushBox').innerText();
+  for (const x of ['Un aviso en tu teléfono', 'Avisarme cada día']) has(box, x);
+  hasNot(box, 'funciona solo con Ya Entendí instalada', 'the icon is the installed app');
+  assert.strictEqual(await page.locator('[data-a=toGoogle]').count() + await page.locator('#carryBox').count(), 0, 'no Google and nothing to carry in the icon');
+  await clean(page, 'Sobre mí in the icon, with the reminder'); await targets(page, 'Sobre mí in the icon, with the reminder');
+  // The sound effects: a choice gives its tap, then the files are in and a cue plays (inside WhatsApp: 'in-app').
+  await page.locator('[data-a=setBig][data-v="1"]').click();
+  const tap = await page.evaluate(() => window.YESfx.played.filter(x => x.name === 'tap').map(x => x.why));
+  assert.ok(tap.length && !tap.includes('in-app'), 'a choice asks for its tap, and the icon may play it: ' + tap);
+  await page.waitForFunction(() => !!window.YESfx.state.ctx && Object.keys(window.YESfx.state.buf).length === 8, null, { timeout: 10000 });
+  // Firefox without a screen keeps Web Audio suspended (its own autoplay rule, on any page): there a cue waits.
+  const ready = await page.evaluate(() => window.YESfx.whyNot('stamp'));
+  assert.ok(ready === '' || (ENGINE === 'firefox' && ready === 'no-gesture'), 'the cues are ready in the icon: ' + ready);
+  // «Timbrar»: the hidden switch of the iPhone's haptic, then the thunk under the tap.
+  await page.evaluate(() => YEApp.go('class', { ci: YEApp.user.classes.length - 1, fresh: true, csteps: ['done'], cs: 0, tstep: '', ritual: 'new', struckAt: 0 }));
+  await page.locator('#strike > label.hx > input[switch]').waitFor({ state: 'attached' });
+  await page.locator('#strike').click(); await page.locator('#cnext').waitFor();
+  const stamp = await page.evaluate(() => window.YESfx.played.filter(x => x.name === 'stamp').map(x => x.why));
+  assert.deepStrictEqual(stamp, [ready], 'the thunk of «Timbrar» plays in the icon');
+  await clean(page, 'the ritual in the icon');
+  await ctx.close();
+}
+
 async function reminderChecks(T) {
   // Until our API answers that the reminder is set up (the local server: {"on": false}), «Sobre mí» is as before.
   let page = await open(T.browser);
@@ -344,10 +388,11 @@ async function serviceWorkerChecks(T) {
 
 module.exports = {
   k: 28,
-  title: 'the installable app: the install card on the second day, from WhatsApp the progress carried into the icon, the daily reminder, offline, and (Chromium) the service worker',
+  title: 'the installable app: the install card on the second day, from WhatsApp the progress carried into the icon, the icon is never an app\'s browser, the daily reminder, offline, and (Chromium) the service worker',
   async run(T) {
     await installCardChecks(T);
     await inAppChecks(T);
+    await iconChecks(T);
     await reminderChecks(T);
     await offlineScreenChecks(T);
     if (ENGINE === 'chromium') await serviceWorkerChecks(T);

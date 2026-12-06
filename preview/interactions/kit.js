@@ -13,11 +13,12 @@
 window.K = (() => {
   const UA = navigator.userAgent || '';
   const IOS = /\b(iPhone|iPad|iPod)\b/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  // The same test as js/app/speech.js: the apps' own marks, or an iPhone browser that is WebKit without "Safari".
-  const IN_APP = /\b(WhatsApp|Instagram|FBAN|FBAV|FBIOS|FB_IAB|FB4A|MicroMessenger|Line\/)/.test(UA)
-    || (/\b(iPhone|iPad|iPod)\b/.test(UA) && /AppleWebKit/.test(UA) && !/Safari\//.test(UA));
-  const APPLE = IOS || (/Safari\//.test(UA) && !/Chrom(e|ium)|Android/.test(UA));
   const STANDALONE = (() => { try { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; } catch (e) { return false; } })();
+  // The same test as js/app/speech.js (YEPWA.inAppBrowser): the apps' own marks, or an iPhone browser that is WebKit
+  // without "Safari"; never the icon on the home screen, whose user agent has no "Safari" either.
+  const IN_APP = !STANDALONE && (/\b(WhatsApp|Instagram|FBAN|FBAV|FBIOS|FB_IAB|FB4A|MicroMessenger|Line\/)/.test(UA)
+    || (/\b(iPhone|iPad|iPod)\b/.test(UA) && /AppleWebKit/.test(UA) && !/Safari\//.test(UA)));
+  const APPLE = IOS || (/Safari\//.test(UA) && !/Chrom(e|ium)|Android/.test(UA));
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const $ = (s, el) => (el || document).querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

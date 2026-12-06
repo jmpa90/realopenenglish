@@ -92,6 +92,11 @@ and never before. The words are gentle and vary by day (`REMINDERS` in `sw.js`: 
 - **iPhone**: Web Push works only for the app installed on the home screen (iOS 16.4 or later). In Safari the card
   says so in plain words («con su ícono en tu pantalla», no version numbers) and offers «Cómo instalarla» (the
   install card, also before the second day). Inside WhatsApp's browser nothing is said: nothing there can be set up.
+  The icon is told from an app's own browser by its display mode, never by its user agent, which has no "Safari/" on
+  an iPhone either (`YEPWA.inAppBrowser`; tester round 3, M5): in the icon the reminder is offered and the sounds and
+  the haptic work as in Safari. «Continuar con Google» stays out of the icon on an iPhone (`NO_GOOGLE` of
+  `js/app/speech.js`): whether a sign-in comes back into it is not verified. Walk section 28 opens the icon with its
+  own user agent.
 - **No payload.** The push is empty; the worker shows its own text. Nothing about the learner reaches the push
   service, and nothing needs encrypting (RFC 8291 is not used).
 - **What the server stores** (table `PushTable`): the phone's push address, the time chosen, its time zone and UTC

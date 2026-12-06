@@ -51,7 +51,9 @@ content). The same numpy and ffmpeg give the same files byte for byte.
   `sfxHush`).
 - **«Sonidos» under «Sobre mí»** (`user.set.sfx`, on unless 0) turns sounds and vibration off together.
 - **In-app browsers** (WhatsApp, Instagram, Facebook: `IN_APP` of `js/app/speech.js`): no sound effects, because
-  their web views handle a second audio source badly and we cannot test each; the vibration stays.
+  their web views handle a second audio source badly and we cannot test each; the vibration stays. The app opened
+  from its icon is never one, although an iPhone's icon has no "Safari/" in its user agent either (tester round 3,
+  M5): there the cues play as in Safari.
 - **Haptics**: `navigator.vibrate` with 6 to 24 ms pulses on the same moments, Android only (iPhones give the web no
   haptics), and only after a tap (Chrome refuses it before one).
 - **iPhone silent switch**: the page sets its audio session to `playback` so the lesson voice sounds with the switch

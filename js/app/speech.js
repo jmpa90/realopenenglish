@@ -4,12 +4,18 @@
 /* ---------- Speech: synthesis for the model, recognition that never grades ---------- */
 const synth = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window ? window.speechSynthesis : null;
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+// The app opened from its icon on the home screen (js/app/pwa.js, docs/pwa.md).
+const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
 /* A link opened inside WhatsApp, Instagram or Facebook runs in the app's own browser: no speech recognition there,
-   and often no microphone. Told by the user agent, conservatively: the apps' own marks, or an iPhone/iPad
-   browser that is WebKit without the word Safari (every WKWebView). */
-const IN_APP = (ua => /\b(WhatsApp|Instagram|FBAN|FBAV|FBIOS|FB_IAB|FB4A|MicroMessenger|Line\/)/.test(ua)
-  || (/\b(iPhone|iPad|iPod)\b/.test(ua) && /AppleWebKit/.test(ua) && !/Safari\//.test(ua)))(navigator.userAgent || '');
+   often no microphone, no reminder and no sound effects. Told by the user agent, conservatively: the apps' own marks,
+   or an iPhone/iPad browser that is WebKit without the word Safari (every WKWebView). The icon on the home screen is
+   never one, although an iPhone's icon sends no "Safari/" either (YEPWA.inAppBrowser; tester round 3, M5). */
+const IN_APP = window.YEPWA.inAppBrowser(navigator.userAgent || '', standalone());
 const IOS = /\b(iPhone|iPad|iPod)\b/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+/* «Continuar con Google» is offered neither where Google refuses to sign in (the apps' own browsers) nor in the app
+   opened from its icon on an iPhone: Google's page opens over the app there, and whether the sign-in comes back into
+   the icon is not verified on a real iPhone (it was never offered there). */
+const NO_GOOGLE = IN_APP || (IOS && standalone());
 if (synth) {
   try { synth.getVoices(); } catch (e) {}
   // Chrome on Android (and Samsung Internet) has no voices until this event: a screen that said "no voice" is drawn again.
