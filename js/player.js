@@ -693,7 +693,8 @@
     // it. A class whose phrases were all said without hearing one again is «de corrido».
     if (isNew) { const did = Object.assign({}, P.did); if (!cp && !built && !P.re && P.screens.some(x => x.t === 'phrase')) did.cl = {};
       const row = user.interests.length && C.interests ? C.interests.rows.find(r => r.id === user.interests[0]) : null;
-      const ed = window.YEB.surpriseFor(user, user.classes.length - 1, did, day, C.cards && C.cards.topics, row); if (ed) c.ed = ed; }
+      // A topic with no postcards of its own (one written for the learner, an interest row) takes its category's.
+      const ed = window.YEB.surpriseFor(user, user.classes.length - 1, did, day, C.cards, row, { cat: C.cat, art: C.stamps }); if (ed) c.ed = ed; }
     else { c.values = values; c.n = Math.max(c.n || 0, taught); }
     // A week's review reads the same later: the phrases and questions it played (Tu minuto keeps six of the week's).
     if (cp) Object.assign(c, { refs: P.items.map(f => ({ lesson: f.src.id, phrase: f.item.id })), qs: P.qs.map(f => ({ lesson: f.src.id, question: f.item.id })) }, built ? { ask: l.ask || null } : {});
