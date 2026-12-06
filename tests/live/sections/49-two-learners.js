@@ -6,7 +6,7 @@
    did not mean («estudiando» is not her day). The lesson generator is never reached: open() aborts /api/interest
    first, and the answers below are written here. */
 'use strict';
-const { assert, BASE, btn, clean, forwardInView, has, hasNot, open, stored, targets } = require('../helpers');
+const { assert, BASE, btn, clean, forwardInView, has, hasNot, more, open, stored, targets } = require('../helpers');
 
 const WA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_6_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/2.24.17.78';
 const B_SAYS = 'me gusta la historia de la guerra, las conspiraciones y el ruso que escribe ciencia ficción';
@@ -62,6 +62,11 @@ module.exports = {
     await home(page);
     has(await page.locator('#genNote').innerText(), 'Estamos preparando tus clases de «Historia de la guerra»');
     await clean(page, 'home of B, history being written');
+    // «Más opciones»: the general classes by his interest alone, with no generic title after a second colon (tester
+    // round 3, p6: «⭐ Lo mío: la historia: Cómo vivo lo mío»).
+    await more(page);
+    const lomio = await page.locator('#otherTopics [data-a=start][data-v^="my-interest-"]').innerText();
+    assert.strictEqual(lomio.replace(/\s+/g, ' ').trim(), '⭐ Lo mío: la historia', lomio);
     // Not written: said kindly, with another topic one tap away.
     state = 'declined';
     await page.goto(BASE + '/'); await page.locator('#classCard').waitFor();

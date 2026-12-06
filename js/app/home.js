@@ -68,7 +68,9 @@ function otherClasses() {
   const main = plan.main || (plan.skins.includes(lastTopic) ? lastTopic : plan.skins[0]);
   const rest = plan.skins.filter(id => id !== main);
   let h = '';
-  if (rest.length) h += `<div class="card" id="otherTopics"><h3>Esta clase con otro tema</h3><div class="stack">${rest.map(id => { const l = C.lessons[id + '-' + plan.n];
+  // «⭐ Lo mío: la historia» alone: the general classes' titles say nothing of the learner's interest, and a second
+  // colon read oddly («Lo mío: la historia: Cómo vivo lo mío»; tester round 3, p6).
+  if (rest.length) h += `<div class="card" id="otherTopics"><h3>Esta clase con otro tema</h3><div class="stack">${rest.map(id => { const l = id !== 'my-interest' && C.lessons[id + '-' + plan.n];
     return skinButton(id, plan.n, topicLabel(id) + (l ? ': ' + esc(l.title_es) : ''), 'btn-ghost'); }).join('')}</div></div>`;
   const again = L.otraVuelta(user, C.cat, C.index);
   if (again.length) {
