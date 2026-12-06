@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#fffcf8">
+<title>Las estampillas · Mi bitácora · prototipo</title>
+<link rel="stylesheet" href="../interactions/kit.css">
+<style>
+  .sh { max-width: 74rem; margin: 0 auto; padding: 1rem max(1rem, env(safe-area-inset-right)) 3rem max(1rem, env(safe-area-inset-left)); }
+  .paper { margin: 0 0 1.2rem; padding: 1rem 1rem 1.3rem; border: 2px solid var(--rule); border-radius: 1.6rem;
+    background-color: #fffefb; background-image: radial-gradient(circle, #e6ddcf 1.1px, transparent 1.35px); background-size: 1.2rem 1.2rem; background-position: .6rem .6rem; }
+  .paper h2 { margin: 0 0 .3rem; }
+  .paper > p { max-width: 44rem; }
+  h1 { font-size: 2rem; margin: 0 0 .4rem; }
+  .tog { min-height: 2.9rem; padding: .3rem .9rem; border-radius: 1rem; border: 2px solid var(--edge); background: var(--sheet); font-weight: 600; font-size: 1rem; }
+  .tog[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); box-shadow: inset 0 0 0 2px var(--primary); }
+  .tog[aria-pressed="true"]::before { content: "✓ "; }
+  .items { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: 1.6rem 1.4rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+  .it { min-width: 0; }
+  .set { display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: flex-end; margin: 0 0 .7rem; }
+  .st { position: relative; display: inline-block; flex: none; line-height: 0; }
+  .st img, .st svg { display: block; width: 100%; height: auto; }
+  .st .over, .st .type { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .w160 { width: 160px; } .w72 { width: 72px; }
+  .it p { margin: .15rem 0 0; }
+  .nm { font-weight: 600; }
+  .alt { color: var(--ink-2); font-size: 1rem; line-height: 1.35; }
+  code { font-size: .95em; overflow-wrap: anywhere; }
+  .grey .st { filter: grayscale(1); }
+  table { width: 100%; border-collapse: collapse; margin: .6rem 0 0; font-size: 1rem; }
+  th, td { text-align: left; vertical-align: middle; padding: .45rem .5rem .45rem 0; border-bottom: 2px dashed var(--rule); }
+  th { font-weight: 600; }
+  th:last-child, td:last-child { white-space: nowrap; overflow-wrap: normal; padding-right: 0; }
+  td .st { vertical-align: middle; }
+</style>
+</head>
+<body>
+<!-- The stamps of «Mi bitácora» on one sheet, for the owner and the page's builders (docs/ux-bitacora.md, «Las estampillas»).
+     Unlinked from the site, noindex. Every stamp at 160 and 72 pixels wide, alone and under the «Edición especial»; a category's
+     stamp with an example name set in type the way the page sets it (typeLayer). Everything is read from content/stamps.json. -->
+<main class="sh" id="main">
+  <header class="paper">
+    <h1>Las estampillas</h1>
+    <p>La hoja de trabajo de «Mi bitácora»: cada estampilla a 160 y a 72 píxeles de ancho, y debajo con la «Edición especial» encima. No está enlazada desde el sitio.</p>
+    <p class="small soft">Archivos: <code>img/stamps/</code> · lista: <code>content/stamps.json</code> · reglas: <code>docs/ux-bitacora.md</code>, «Las estampillas».</p>
+    <button class="tog" id="grey" aria-pressed="false">Ver en gris</button>
+  </header>
+  <section class="paper" aria-labelledby="hTopics"><h2 id="hTopics">Los temas</h2>
+    <p>Una por tema del catálogo. La leyenda es el nombre del tema en inglés, una palabra que se ve en clase.</p><ul class="items" id="topics"></ul></section>
+  <section class="paper" aria-labelledby="hCats"><h2 id="hCats">Las categorías</h2>
+    <p>Un tema escrito a pedido (<code>gen-*</code>) o una fila de «Lo mío» lleva la estampilla de su categoría: su ícono y su nombre en letras, que pone la página. Aquí, con un ejemplo cada una.</p><ul class="items" id="cats"></ul></section>
+  <section class="paper" aria-labelledby="hBuilt"><h2 id="hBuilt">Las clases de la página</h2><ul class="items" id="built"></ul></section>
+  <section class="paper" aria-labelledby="hSpecial"><h2 id="hSpecial">Las especiales</h2>
+    <p>La primera conversación con tu profe y los ocho momentos con inglés de verdad, cada uno con su recuerdo.</p><ul class="items" id="special"></ul></section>
+  <section class="paper" aria-labelledby="hWeeks"><h2 id="hWeeks">Las semanas</h2>
+    <p>La que cierra cada semana, una por semana: papel tibio y doble marco dorado.</p><ul class="items" id="weeks"></ul></section>
+  <section class="paper" aria-labelledby="hMap"><h2 id="hMap">Cómo se elige la categoría</h2>
+    <p>Con las reglas de <code>content/stamps.json</code>, como las correría la página con la entrada del catálogo de cada tema escrito a pedido.</p>
+    <table><thead><tr><th scope="col"><span class="vh">Estampilla</span></th><th scope="col">Tema pedido</th><th scope="col">Categoría</th></tr></thead><tbody id="map"></tbody></table></section>
+</main>
+<p id="live" class="vh" role="status" aria-live="polite"></p>
+<script>
+'use strict';
+(async () => {
+  const BASE = '../../', $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let S;
+  try { S = await (await fetch(BASE + 'content/stamps.json', { credentials: 'omit' })).json(); } catch (e) { $('live').textContent = 'No se pudo leer content/stamps.json.'; return; }
+  const T = S.type;
+
+  /* ---------- a topic's name set in type over its category's stamp (content/stamps.json, "type") ---------- */
+  const chars = t => Array.from(t);
+  const width = (t, size, sp) => chars(t).reduce((w, ch) => w + (T.em[ch] != null ? T.em[ch] : .6), 0) * size + sp * Math.max(chars(t).length - 1, 0);
+  const VOWEL = /[AEIOUÁÉÍÓÚÜ]/;
+  function split(w) {   // a word too long for a line breaks where Spanish would: after a vowel, before a consonant, near its middle
+    let best = -1;
+    for (let i = 3; i < w.length - 2; i++) if (VOWEL.test(w[i - 1]) && !VOWEL.test(w[i]) && (best < 0 || Math.abs(i - w.length / 2) < Math.abs(best - w.length / 2))) best = i;
+    return best < 0 ? [w] : [w.slice(0, best) + '-', w.slice(best)];
+  }
+  function nameLines(text) {
+    const N = T.name, words = text.toLocaleUpperCase('es-CL').split(/\s+/).filter(Boolean), fit = l => width(l, size, N.spacing) <= N.width;
+    let size, lines;
+    for (size = N.size[1]; size >= N.size[0]; size--) {
+      lines = [];
+      for (const w of words) if (lines.length && fit(lines[lines.length - 1] + ' ' + w)) lines[lines.length - 1] += ' ' + w; else lines.push(w);
+      if (lines.length <= N.lines && lines.every(fit) && (lines.length < 3 || size <= N.size3)) return { size, lines };
+    }
+    size = N.size[0]; lines = [];
+    for (const w of [].concat(...words.map(w => (fit(w) ? [w] : split(w))))) {
+      const l = lines[lines.length - 1];
+      if (l && !l.endsWith('-') && fit(l + ' ' + w)) lines[lines.length - 1] += ' ' + w; else lines.push(w);
+    }
+    return { size, lines: lines.slice(0, N.lines) };
+  }
+  function captionLines(text) {
+    const C = T.caption, t = text.toLocaleUpperCase('es-CL'), fit = s => (C.width - C.spacing * (chars(s).length - 1)) / width(s, 1, 0);
+    const size = Math.min(C.size[1], fit(t));
+    if (size >= 13 || !t.includes(' ')) return { size: Math.max(size, C.size[0]), rows: [[t, C.base]] };
+    const ws = t.split(' ');
+    let cut = 1;
+    for (let i = 1; i < ws.length; i++) if (Math.abs(ws.slice(0, i).join(' ').length - ws.slice(i).join(' ').length) < Math.abs(ws.slice(0, cut).join(' ').length - ws.slice(cut).join(' ').length)) cut = i;
+    const a = ws.slice(0, cut).join(' '), b = ws.slice(cut).join(' ');
+    return { size: Math.max(Math.min(C.size2, fit(a), fit(b)), C.size[0]), rows: [[a, C.two[0]], [b, C.two[1]]] };
+  }
+  // The layer the page lays over a category's stamp: the same viewBox, the site's font. name: Spanish; label: English.
+  function typeLayer(name, label) {
+    const N = T.name, C = T.caption, n = nameLines(name), c = captionLines(label);
+    const txt = (s, x, y, size, sp, mid) => `<text x="${x}" y="${y.toFixed(1)}" font-size="${size.toFixed(1)}" letter-spacing="${sp}"${mid ? ' text-anchor="middle"' : ''}>${esc(s)}</text>`;
+    return `<svg class="type" viewBox="${T.viewBox}" aria-hidden="true" focusable="false"><g fill="${T.fill}" font-family="'${T.font}', system-ui, sans-serif" font-weight="${T.weight}">`
+      + n.lines.map((l, i) => txt(l, N.x, N.base - (n.lines.length - 1 - i) * N.step * n.size, n.size, N.spacing)).join('')
+      + c.rows.map(([l, y]) => txt(l, C.x, y, c.size, C.spacing, true)).join('') + '</g></svg>';
+  }
+
+  /* ---------- which category a topic written on request takes (its catalogue entry) ---------- */
+  const normText = t => ' ' + String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+  function keywordHits(t, kws) {   // as js/logic.js
+    let hits = 0, first = t.length;
+    for (const kw of kws) { const pos = t.indexOf(kw.endsWith('*') ? ' ' + kw.slice(0, -1) : ' ' + kw + ' '); if (pos >= 0) { hits++; first = Math.min(first, pos); } }
+    return [hits, first];
+  }
+  function categoryOf(topic) {
+    if (topic.row && S.rows[topic.row]) return S.rows[topic.row];
+    const t = normText([String(topic.id || '').replace(/^gen-/, '').replace(/-/g, ' '), topic.name_es || ''].concat(topic.keywords || []).join(' '));
+    const em = String(topic.emoji || '').replace(/️/g, '');
+    let best = null;
+    for (const k of S.order) {
+      let [n, first] = keywordHits(t, S.categories[k].keywords);
+      if (em && S.categories[k].emoji.includes(em)) n++;
+      if (n && (!best || n > best.n || (n === best.n && first < best.first))) best = { k, n, first };
+    }
+    return best ? best.k : topic.kind === 'job' ? 'work' : 'general';
+  }
+
+  /* ---------- the sheet ---------- */
+  const SIZE = { class: [212, 252], special: [252, 212] };
+  function stampEl(s, w, o) {
+    const [vw, vh] = SIZE[s.shape], h = Math.round(w * vh / vw), ed = o.ed ? S.edition[s.shape] : '';
+    const label = o.label ? ` role="img" aria-label="${esc(o.label + (o.ed ? S.edition.alt_es : ''))}"` : ' aria-hidden="true"';
+    return `<span class="st w${w}"${label}><img src="${BASE + s.file}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async">`
+      + (o.type || '') + (ed ? `<img class="over" src="${BASE + ed}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async">` : '') + '</span>';
+  }
+  function item(s, id, cap, alt, type) {
+    const one = ed => `<div class="set">${stampEl(s, 160, { label: alt, ed, type })}${stampEl(s, 72, { ed, type })}</div>`;
+    return `<li class="it">${one(false)}${one(true)}<p class="nm">${esc(id)} · ${esc(cap)}</p><p class="alt">«${esc(alt)}»</p></li>`;
+  }
+  const put = (id, html) => { $(id).innerHTML = html; };
+  const lab = s => s.label_en || s.label_es;   // the caption drawn on the stamp: English on a class, Spanish on a milestone
+  put('topics', Object.entries(S.topics).map(([id, s]) => item(s, id, lab(s), s.alt_es)).join(''));
+  const EX = { history: ['Historia de la guerra', 'War history'], science: ['Ciencia ficción', 'Science fiction'], music: ['Música clásica', 'Classical music'],
+    arts: ['Fotografía', 'Photography'], animals: ['Apicultura', 'Beekeeping'], food: ['Repostería', 'Baking'], health: ['Meditación', 'Meditation'],
+    sport: ['Escalada', 'Climbing'], nature: ['Pesca', 'Fishing'], travel: ['Mochileo', 'Backpacking'], tech: ['Robótica', 'Robotics'],
+    family: ['Genealogía', 'Family history'], home: ['Decoración', 'Decorating'], work: ['Marketing digital', 'Digital marketing'], general: ['Ajedrez', 'Chess'] };
+  put('cats', S.order.map(k => { const s = S.categories[k], [es, en] = EX[k] || [k, s.label_en];
+    return item(s, k, `${s.label_en} · «${es}»`, s.alt_es.replace('{name}', es), typeLayer(es, en)); }).join(''));
+  put('built', Object.entries(S.built).map(([id, s]) => item(s, id, lab(s), s.alt_es)).join(''));
+  put('special', [['tutor', S.tutor]].concat(Object.entries(S.moments)).map(([id, s]) => item(s, id, lab(s), s.alt_es)).join(''));
+  put('weeks', Object.entries(S.weeks).map(([n, s]) => item(s, 'semana ' + n, lab(s), s.alt_es)).join(''));
+  // Topics as the generator writes their catalogue entries (backend/generator/worker.py): an id, a Spanish name, an emoji, a kind.
+  const ASKED = [
+    { id: 'gen-war-history', name_es: 'Historia de la guerra', emoji: '📜' }, { id: 'gen-science-fiction', name_es: 'Ciencia ficción', emoji: '🚀' },
+    { id: 'gen-digital-marketing', name_es: 'Marketing digital', emoji: '📣', kind: 'job' }, { id: 'gen-beekeeping', name_es: 'Apicultura', emoji: '🐝' },
+    { id: 'gen-home-vegetable-garden', name_es: 'Huerta en casa', emoji: '🥕', keywords: ['horticultura', 'hortaliza*', 'semilla*', 'abono*'] },
+    { id: 'gen-k-pop', name_es: 'K-pop', emoji: '🎤' }, { id: 'gen-yoga', name_es: 'Yoga', emoji: '🧘' }, { id: 'gen-nursing', name_es: 'Enfermería', emoji: '🩺', kind: 'job' },
+    { id: 'gen-plumbing', name_es: 'Gasfitería', emoji: '🔧', kind: 'job' }, { id: 'gen-conspiracy-theories', name_es: 'Teorías conspirativas', emoji: '🕵️' },
+    { id: 'gen-news', name_es: 'Noticias', emoji: '📰' }, { id: 'gen-mining', name_es: 'Minería', emoji: '⛏️', kind: 'job' },
+    { id: 'my-interest', name_es: 'Pesca', row: 'fishing', en: 'Fishing' }];
+  put('map', ASKED.map(t => { const k = categoryOf(t), s = S.categories[k], en = t.en || t.id.replace(/^gen-/, '').replace(/-/g, ' ');
+    return `<tr><td>${stampEl(s, 72, { type: typeLayer(t.name_es, en) })}</td><td>«${esc(t.name_es)}»<br><code>${esc(t.row ? 'fila ' + t.row : t.id)}</code></td><td>${esc(k)}</td></tr>`; }).join(''));
+  $('grey').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(on)); $('main').classList.toggle('grey', on); });
+})();
+</script>
+</body></html>

@@ -1,0 +1,4 @@
+# tools/stamps/build.py: the font's outlines (fontTools, with brotli for WOFF2) and its shaping (HarfBuzz).
+fonttools==4.69.1
+brotli==1.2.1
+uharfbuzz==0.57.0
