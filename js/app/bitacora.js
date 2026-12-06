@@ -60,6 +60,26 @@ const alsoEl = (day, lead) => { const sp = bitaSpecials().filter(s => s.d === da
 // The English of the day besides its classes, in the margin: «También: una canción (entendí algo)».
 const marksEl = day => { const m = B.marksOf(user, day); return m.length ? `<div class="marks">${m.map(x => `<p class="mark">${icon(x.icon)}<span>También: ${esc(x.text)}</span></p>`).join('')}</div>` : ''; };
 
+/* ---------- Sorpresas (docs/ux-bitacora.md): a class's «Edición especial», and now and then a postcard ----------
+   Both are decided by js/bitacora.js when a class ends (surpriseFor) and kept on it as c.ed. The line under an
+   edition says what the learner did, never a count. */
+const edLine = c => B.editionLine(user, c, k => { const p = phraseByKey(k); return p ? p.en : ''; });
+const edNote = (c, cls) => (B.editionOf(c) ? `<p class="ed-note${cls ? ' ' + cls : ''}">${icon('sparkles')}<span><b>Edición especial.</b> ${esc(edLine(c))}</span></p>` : '');
+// The postcard a class brought: two lines in English with their Spanish, from its topic (content/postcards.json).
+const cardOf = ci => (C.cards ? B.postcardFor(user, ci, C.cards.topics, user.interests.length ? interestRow() : null) : null);
+function surpriseEl(ci, arriving) {
+  const got = cardOf(ci);
+  if (!got) return '';
+  const row = /^row:/.test(got.topic) ? C.interests.rows.find(r => 'row:' + r.id === got.topic) : null, S = C.stamps;
+  const from = row ? B.cap(row.name_es.replace(/^(el|la|los|las) /, '')) : topicName(got.topic);
+  const pic = S && row ? ST.art({ file: S.categories[S.rows[row.id] || 'general'].file, shape: 'class', type: { name: from, label: row.thing.en } }, S)
+    : S && S.topics[got.topic] ? ST.art(S.topics[got.topic], S) : ST.stamp({ kind: 'class', text: from, icon: 'star', caption: 'POSTAL' });
+  return `<div class="pcq"><article class="postcard surprise${arriving ? ' rise-in' : ''}" id="surprise${ci}" aria-labelledby="spH${ci}"><span class="tape" aria-hidden="true"></span>
+    <div class="pc-msg"><h3 id="spH${ci}">Una postal para ti</h3>${got.card.l.map(x => `<div class="said-row"><div><p class="en" lang="en">${esc(x[0])}</p><p class="es">${esc(x[1])}</p></div>
+      <button class="play" data-a="play" data-t="${esc(x[0])}" data-m="both" aria-label="Escuchar: ${esc(x[0])}">${icon('volume-2')}</button></div>`).join('')}</div>
+    <div class="pc-side"><div class="pc-box"><span class="pc-plain" aria-hidden="true">${pic}</span></div><p class="pc-to">De: ${esc(from)}<br>Para: ${esc(user.name)}</p></div></article></div>`;
+}
+
 /* ---------- Today's page, the top of «Hoy» ----------
    The day and where it is; the stamps of today's classes, each with its line (two classes are cut by a dashed line);
    before a class, the frame where its stamp will go; the marks of the day; and what comes next (o.card: the class to
@@ -71,7 +91,7 @@ function todayPage(o) {
   const day = today(), mine = bitaStamps().filter(s => s.d === day);
   const place = mine.length ? B.placeOf(mine[mine.length - 1].lesson) : '';
   const when = user.when && user.when.split('|')[0] >= day ? user.when.split('|') : null;
-  const stamps = mine.map((s, i) => `${i ? '<hr class="cut">' : ''}${frameEl(stampEl(s))}<div class="entry">${sayLine(s.ci)}</div>`).join('');
+  const stamps = mine.map((s, i) => `${i ? '<hr class="cut">' : ''}${frameEl(stampEl(s))}<div class="entry">${sayLine(s.ci)}${edNote(user.classes[s.ci], 'sm')}</div>${surpriseEl(s.ci)}`).join('');
   return `<section class="page today" id="todayPage" aria-labelledby="pageH"><span class="ribbon" aria-hidden="true"></span>${pageHead(day, place, o.first ? 'h2' : 'h1')}
     ${when ? `<p class="small soft" id="whenLine">Quedamos ${when[0] === day ? 'hoy' : 'mañana'} ${esc(when[1])}</p>` : ''}${moved}
     ${stamps || (o.offer ? frameEl('') : '')}${o.postcard || ''}${alsoEl(day, 'También hoy, en tu bitácora:')}${marksEl(day)}
@@ -90,12 +110,14 @@ function ritual(ci, o) {
   if (!c || !s) return '';
   const fresh = ui.ritual === 'new', struck = !fresh, now = struck && ui.struckAt && Date.now() - ui.struckAt < 1500;
   const old = c.date !== today() ? `<p class="small soft" id="hadStamp">Esta clase ya tiene su estampilla, del ${esc(B.longDay(c.date))}.</p>` : '';
-  const art = fresh ? stampEl(s, { undated: true, cls: 'land' }) : stampEl(s, { strike: now });
-  // Its cue once struck (sounds.js): a review with its result (Tu repaso, a week's), a special stamp, a class.
-  const cue = s.kind === 'special' ? 'keepsake' : L.builtOf(c.lesson) || (C.lessons[c.lesson] || {}).kind === 'checkpoint' ? 'week' : 'done';
-  return `<div id="cdone" class="ritual" data-cue="${cue}"><section class="page today" aria-labelledby="pageH"><span class="ribbon" aria-hidden="true"></span>
+  // The edition is a surprise: it shows only once the postmark is struck, and comes in a moment after it.
+  const art = fresh ? stampEl(Object.assign({}, s, { ed: '' }), { undated: true, cls: 'land' }) : stampEl(s, { strike: now, cls: now && s.ed ? 'reveal' : '' });
+  // Its cue once struck (sounds.js): an edition's own chime; a review with its result (Tu repaso, a week's); a special
+  // stamp; a class.
+  const cue = s.ed ? 'ready' : s.kind === 'special' ? 'keepsake' : L.builtOf(c.lesson) || (C.lessons[c.lesson] || {}).kind === 'checkpoint' ? 'week' : 'done';
+  return `<div id="cdone" class="ritual" data-cue="${cue}"${s.ed ? ' data-buzz="edition"' : ''}><section class="page today" aria-labelledby="pageH"><span class="ribbon" aria-hidden="true"></span>
       ${pageHead(c.date, B.placeOf(c.lesson))}${frameEl(art, 'framewrap')}
-      ${struck ? `${old}<div class="entry${now ? ' rise' : ''}" id="sayLine">${sayLine(ci)}</div>${o.after || ''}` : ''}</section>
+      ${struck ? `${old}<div class="entry${now ? ' rise' : ''}" id="sayLine">${sayLine(ci)}${edNote(c, now ? 'rise' : '')}</div>${surpriseEl(ci, now)}${o.after || ''}` : ''}</section>
     <div class="fwd">${fresh ? `<p class="lead">${s.kind === 'week' ? `La estampilla de tu semana ${s.u}` : s.kind === 'special' ? 'Tu estampilla de hoy: de vuelta' : 'Tu estampilla de hoy'}</p>
       <button class="btn btn-primary full" id="strike" data-a="strike">Timbrar con la fecha de hoy</button>`
       : `<button class="btn btn-primary full" id="cnext" data-a="cnext">${esc(o.onward || 'Continuar')}</button>`}</div></div>`;
@@ -117,8 +139,8 @@ A.strike = () => {
     if (ui.view !== 'class' || ui.ci !== ci) return;
     render(true);
     const w = $('framewrap'); if (w && !motionOff()) w.classList.add('thud');
-    const ln = sayOf(ci), b = $('cnext'), at = $('sayLine');
-    bitaLive(`Timbrada con la fecha de hoy. ${ln.text || (ln.en ? 'Ya puedes decir: ' + ln.en : '')}`);
+    const ln = sayOf(ci), b = $('cnext'), at = $('sayLine'), c = user.classes[ci];
+    bitaLive(`Timbrada con la fecha de hoy. ${ln.text || (ln.en ? 'Ya puedes decir: ' + ln.en : '')}${B.editionOf(c) ? ` Edición especial. ${edLine(c)}` : cardOf(ci) ? ' Te llegó una postal.' : ''}`);
     if (b) try { b.focus({ preventScroll: true }); } catch (e) {}
     if (at) at.scrollIntoView({ block: 'nearest', behavior: motionOff() ? 'auto' : 'smooth' });
   }, 30);

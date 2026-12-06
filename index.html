@@ -324,7 +324,7 @@
   .cover-st .st:nth-child(2) { transform: rotate(4deg) translateY(.4rem); }
   .cover-st .st:nth-child(3) { transform: rotate(-3deg); }
   .sec { font-size: var(--t-h2); margin: 1.2rem 0 .6rem; }
-  .weeks, .specials { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .weeks, .specials, .editions { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
   .weekcard { display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center; width: 100%; min-height: 3rem; padding: .8rem; text-align: left; border: 2px solid var(--rule); border-radius: 1.2rem;
     background-color: #fffefb; background-image: radial-gradient(circle, #e6ddcf 1px, transparent 1.25px); background-size: 1rem 1rem; box-shadow: 0 3px 0 var(--rule); margin-bottom: 3px; }
   .weekcard.blank { box-shadow: none; border-style: dashed; color: var(--ink-2); }
@@ -371,6 +371,26 @@
   .pcq { container-type: inline-size; }
   @container (max-width: 21rem) { .postcard { grid-template-columns: minmax(0, 1fr); } .pc-msg { border-right: 0; padding-right: 0; border-bottom: 2px solid var(--rule); padding-bottom: .6rem; }
     .pc-side { width: auto; grid-template-columns: auto minmax(0, 1fr); align-items: end; justify-items: start; } }
+  /* «Edición especial» (docs/ux-bitacora.md, «Sorpresas»): 0.45 s after the strike its frame and ribbon come in and a
+     light passes over the stamp; with "reduce motion" it is simply there. A surprise postcard comes in after the line. */
+  @keyframes edIn { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
+  @keyframes shine { from { background-position: 130% 0; opacity: 1; } to { background-position: -30% 0; opacity: 0; } }
+  .st.reveal .ed { animation: edIn .55s .45s cubic-bezier(.2, .8, .3, 1.2) both; }
+  @media (prefers-reduced-motion: no-preference) {
+    .st.reveal::after { content: ""; position: absolute; inset: 3%; pointer-events: none; border-radius: .3rem; background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .85) 50%, transparent 62%) no-repeat;
+      background-size: 260% 100%; animation: shine .9s .55s ease-out both; }
+  }
+  .ed-note { display: flex; gap: .55rem; align-items: flex-start; margin: .6rem 0 0; padding: .45rem .75rem; border: 2px solid var(--sun-2); border-radius: .9rem; background: var(--sun-soft); line-height: 1.35; }
+  .ed-note .ic { flex: none; color: var(--coral); margin-top: .1rem; }
+  .ed-note.sm { margin-top: .45rem; font-size: var(--t-min); }
+  .entry .ed-note.rise { animation: rise .45s .7s ease-out both; }
+  .spc.ghosted { border-style: dashed; background: none; }
+  .ghost { flex: none; display: block; width: 4.4rem; line-height: 0; }
+  .ghost svg { width: 100%; height: auto; }
+  .postcard.surprise .tape { background: rgba(62, 99, 221, .22); }
+  .postcard.surprise .en { font-family: var(--font-read); font-weight: 700; font-size: 1.15rem; line-height: 1.25; margin: .45rem 0 0; }
+  .postcard.surprise .es { margin: .1rem 0 0; color: var(--ink-2); }
+  .postcard.surprise.rise-in { animation: arrive .6s .9s cubic-bezier(.2, .8, .3, 1) both; }
   /* Sharing a page (js/app/share.js): the button that opens the sheet, and the sheet with the picture made in the phone. */
   .share-row { margin: 1.1rem 0 0; }
   dialog.share { width: min(28rem, calc(100vw - 1.5rem)); max-height: calc(100vh - 1.5rem); max-height: calc(100dvh - 1.5rem); overflow: auto; padding: 1.1rem;

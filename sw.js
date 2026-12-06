@@ -26,7 +26,7 @@ const SHELL_FIXED = ['/', '/manifest.webmanifest', '/intro/intro.js', '/intro/in
   '/assets/people/rosa.svg', '/assets/emoji/bullseye.svg', '/assets/emoji/headphone.svg',
   '/assets/emoji/speaking-head.svg', '/assets/sounds/stamp.webm', '/assets/sounds/stamp.mp3'];   // «Timbrar» (docs/ux-bitacora.md): the strike sounds offline too
 const CONTENT_FIXED = ['/content/catalogue.json', '/content/interests.json', '/content/handoff.json', '/content/index.json',
-  '/content/generated/catalogue.json', '/audio/k6/manifest.json', '/content/stamps.json'];
+  '/content/generated/catalogue.json', '/audio/k6/manifest.json', '/content/stamps.json', '/content/postcards.json'];
 
 // The files index.html loads from this site: its scripts, preloaded fonts, icons and manifest.
 function shellFrom(html) {

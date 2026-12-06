@@ -86,7 +86,16 @@ function albumPage() {
       <span class="cover-st" aria-hidden="true">${classes.slice(-3).map(s => stampEl(s, { small: true, hidden: true })).join('')}</span></div>
     <h2 class="sec">Tus semanas</h2><ul class="weeks">${weeks.join('')}</ul>
     ${specials.length ? `<h2 class="sec">Días especiales</h2><ul class="specials">${specials.map(s => `<li><button class="spc" data-a="bday" data-v="${s.d}">${stampEl(s, { small: true, hidden: true })}
-      <span><b>${esc(B.cap(s.what))}</b><small>${esc(B.cap(B.longDay(s.d)))}</small></span></button></li>`).join('')}</ul>` : ''}`;
+      <span><b>${esc(B.cap(s.what))}</b><small>${esc(B.cap(B.longDay(s.d)))}</small></span></button></li>`).join('')}</ul>` : ''}
+    ${editionsEl(classes)}`;
+}
+/* «Ediciones especiales» (docs/ux-bitacora.md, «Sorpresas»): the six kinds, named. One lived shows its latest stamp
+   and its day; one not lived yet is the shape of a stamp in dots, its name and what brings it. No count, no lock. */
+function editionsEl(classes) {
+  return `<h2 class="sec">Ediciones especiales</h2><p class="small soft">Aparecen de vez en cuando, después de algo que hiciste con tu inglés.</p>
+    <ul class="editions">${B.ED_ORDER.map(k => { const got = classes.filter(s => s.ed === k).pop();
+      return got ? `<li><button class="spc" data-a="bday" data-v="${got.d}">${stampEl(got, { small: true, hidden: true })}<span><b>${esc(B.ED[k].name)}</b><small>${esc(B.cap(B.longDay(got.d)))}</small></span></button></li>`
+        : `<li><div class="spc ghosted"><span class="ghost" aria-hidden="true">${ST.ghost()}</span><span><b>${esc(B.ED[k].name)}</b><small>${esc(B.ED[k].hint)}</small></span></div></li>`; }).join('')}</ul>`;
 }
 
 /* ---------- A day's page: its stamps, every phrase with its sound, what the tutor said, the day's marks ---------- */
@@ -96,7 +105,7 @@ function dayPage(day) {
   const one = s => {
     const c = user.classes[s.ci], info = classInfo(s.ci), w = L.whereOf(c.lesson), talk = c.note || c.self;
     return `${frameEl(stampEl(s))}<h3 class="day-t">${esc(c.t || L.BUILT_NAMES[w.b] || '')}</h3>
-      <div class="entry">${sayLine(s.ci)}</div>
+      <div class="entry">${sayLine(s.ci)}${edNote(c, 'sm')}</div>${surpriseEl(s.ci)}
       ${info.phrases.length ? `<div class="also-said">${info.phrases.map(p => line(p)).join('')}</div>` : ''}
       ${talk ? `<div class="pcq">${postcardEl(s.ci)}</div>` : ''}
       <p class="day-acts">${w.b === 'vuelta' ? '' : `<button class="btn btn-ghost btn-sm" data-a="start" data-v="${esc(c.lesson)}">Repetir esta clase</button>`}

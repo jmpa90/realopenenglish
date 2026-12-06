@@ -54,6 +54,12 @@ test('nothing before the first tap, then a cue plays once its file is in', async
   assert.strictEqual(p.started.length, 1);
   assert.deepStrictEqual(p.buzz, [8], 'the same moment vibrates');
 });
+test('«Edición especial»: the ready chime with a vibration of its own on Android (docs/ux-bitacora.md, «Sorpresas»)', async () => {
+  const p = page(); p.fire('pointerdown'); await flush(); await flush(); await flush();
+  assert.strictEqual(p.T.sfxPlay('ready', { buzz: 'edition' }), '');
+  assert.strictEqual(p.started.length, 1, 'the ready file plays');
+  assert.strictEqual(JSON.stringify(p.buzz), '[[10,70,10,70,26]]', 'its own pattern, not the ready one');
+});
 test('never over the voice: a file, the phone voice or a phrase about to be said', async () => {
   const p = page(); p.fire('pointerdown'); await flush(); await flush(); await flush();
   p.sb.audio.now = { text: 'x' };
