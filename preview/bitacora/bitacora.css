@@ -89,6 +89,21 @@ hr.cut { border: 0; border-top: 2px dashed var(--rule); margin: 1.1rem 0 .6rem; 
 .st.ink.strike { animation: inkin .2s ease-out both; }
 .entry.rise { animation-delay: .22s; }
 
+/* «Edición especial»: a moment after the strike its gold frame and ribbon come in and a light passes over the stamp.
+   With reduced motion it is simply there. */
+@keyframes edIn { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
+@keyframes shine { from { background-position: 130% 0; opacity: 1; } to { background-position: -30% 0; opacity: 0; } }
+.st.reveal .ed { transform-box: fill-box; transform-origin: center; animation: edIn .55s .45s cubic-bezier(.2, .8, .3, 1.2) both; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.rm) .st.reveal::after { content: ""; position: absolute; inset: 3% 3%; pointer-events: none; border-radius: .3rem; background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .85) 50%, transparent 62%) no-repeat;
+    background-size: 260% 100%; animation: shine .9s .55s ease-out both; }
+}
+.rise.late { animation-delay: .7s; }
+.ed-note { display: flex; gap: .55rem; align-items: flex-start; margin: .6rem 0 0; padding: .45rem .75rem; border: 2px solid var(--sun-2); border-radius: .9rem; background: var(--sun-soft); line-height: 1.35; }
+.ed-note .ic { color: var(--coral); margin-top: .1rem; }
+.ed-note.sm { margin-top: .45rem; font-size: 1rem; }
+.did p { margin: .25rem 0; }
+
 /* What the class leaves on the page: the line in the learner's own voice. */
 .entry { margin: .7rem 0 0; }
 .said { margin: 0; font-weight: 600; color: var(--ink-2); }
@@ -130,6 +145,10 @@ p.later { margin: 1rem 0 0; }
 @keyframes arrive { from { opacity: 0; transform: translateX(3rem) rotate(4deg); } to { opacity: 1; transform: rotate(-1deg); } }
 @keyframes pinTape { from { opacity: 0; transform: translateX(-50%) translateY(-.6rem) rotate(-8deg); } to { opacity: 1; transform: translateX(-50%) rotate(-3deg); } }
 .postcard.arriving { animation: arrive .6s cubic-bezier(.2, .8, .3, 1) both; }
+.postcard.surprise.arriving { animation-delay: .9s; }
+.postcard.surprise .tape { background: rgba(62, 99, 221, .22); }
+.postcard .en { font-size: 1.15rem; margin: .45rem 0 0; }
+.postcard .es { margin: .1rem 0 0; }
 .postcard.pinned .tape { animation: pinTape .22s ease-out both; }
 /* A narrow page (a small phone, large text): the stamp and the address go under the message. */
 .page { container-type: inline-size; }
@@ -182,6 +201,10 @@ p.later { margin: 1rem 0 0; }
 .wt { display: block; font-size: 1.05rem; line-height: 1.35; }
 .wt b { display: block; font-family: var(--read); font-size: 1.25rem; }
 .wt small { display: block; font-size: 1rem; color: var(--ink-2); margin-top: .15rem; }
+.editions { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .8rem; }
+.spc.ghosted { border-style: dashed; color: var(--ink); }
+.ghost { flex: none; display: block; width: 4.4rem; line-height: 0; }
+.ghost svg { width: 100%; height: auto; }
 .spc { display: flex; gap: .9rem; align-items: center; width: 100%; padding: .6rem .7rem; text-align: left; border: 2px solid var(--rule); border-radius: 1.2rem; background: var(--sheet); }
 .spc small { display: block; color: var(--ink-2); font-size: 1rem; }
 
