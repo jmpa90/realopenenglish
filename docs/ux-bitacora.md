@@ -161,6 +161,32 @@ Departures with phase 5's pictures:
 5. A later talk's postcard carries the tutor's stamp, undated and hidden from screen readers, where it had a drawn
    «POSTAL»; the special stamp «MI PROFE» stays the first talk's.
 
+**Phase 4, a page shared as a picture (live).**
+- «Compartir esta página» sits under today's page once it has a stamp and at the foot of a day's page; «Compartir esta
+  semana» under a week's page. It opens a sheet (`js/app/share.js`, a `<dialog>`) with the picture made in the phone,
+  so the learner sees what goes out: a 1080 × 1350 PNG on the notebook's dotted paper with «Mi bitácora de inglés ·
+  Ana», the day in words, the place («Semana 1 · clase 3»), the stamp with its postmark (its file, the name in type,
+  the edition), «Ya puedo decir:» with the phrase and its Spanish (or the line a week's review, «De vuelta» or Tu
+  repaso leaves), and the wordmark. A week shows its six places: the stamps of the classes done, dotted frames for the
+  rest, and its line once complete.
+- «Enviar la imagen» hands the PNG to the phone's share sheet as a file, with a short text («Mira mi bitácora de
+  inglés: ya puedo decir "I love cats"»). It shows only where the phone can share files (`navigator.canShare`), and
+  the picture is drawn when the sheet opens, so the share sheet opens inside the tap. «Guardar la imagen» downloads
+  the PNG, and is the main button where sharing files is missing. Inside an app's browser (WhatsApp, Instagram,
+  Facebook) a line says: «Si no se guarda, mantén el dedo sobre la imagen y elige «Guardar en Fotos». Después la mandas
+  desde WhatsApp.»
+- Nothing is uploaded: the canvas is drawn and shared on the phone. The sheet says «La imagen lleva tu nombre y tus
+  frases. Tú eliges a quién se la mandas.» A status line says when the picture is ready; «Cerrar» or Escape closes the
+  sheet and the focus goes back to the button that opened it.
+- Live section 53 walks it in every engine: the PNG's size and kind, the file handed to the share sheet and its text,
+  a week and a day, the download inside WhatsApp's browser, the sheet at 375 × 667 with 200 % text, nothing uploaded.
+
+Departures in phase 4:
+1. The sheet is the page's own, with the picture shown before sending, rather than sharing straight from the button:
+   the share sheet must open within the tap, and the picture takes a moment to draw.
+2. A day with two classes shares the last one's stamp and line.
+3. The ritual's last screen has no share button: today's page, one tap after it, has it.
+
 ## Why a notebook fits these two learners
 
 - **B.** Stamp albums and postmarks belong to his generation. A postmark marks a day without making a game of it. Each
