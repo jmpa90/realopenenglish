@@ -212,8 +212,8 @@ jobs:
           }
           put html "text/html; charset=utf-8"; put css "text/css; charset=utf-8"; put svg "image/svg+xml"
           put woff2 "font/woff2"; put md "text/plain; charset=utf-8"; put txt "text/plain; charset=utf-8"
-          put js "text/javascript; charset=utf-8"   # the interaction prototypes' shared scripts (preview/interactions/)
-          for dir in design interactions; do
+          put js "text/javascript; charset=utf-8"   # the prototypes' scripts (preview/interactions/, preview/bitacora/)
+          for dir in design interactions bitacora; do
             aws s3api put-object --bucket "$SITE_BUCKET" --key "preview/$dir/" --body "preview/$dir/index.html" \
               --content-type "text/html; charset=utf-8" --cache-control "no-cache" --query ETag --output text \
               || echo "the preview is still at /preview/$dir/index.html"
@@ -263,6 +263,8 @@ jobs:
           check /preview/sounds/index.html 'noindex' || fail=1
           check /preview/interactions/ 'noindex' || fail=1
           check /preview/interactions/kit.js 'hapticsOn' || fail=1
+          check /preview/bitacora/ 'noindex' || fail=1
+          check /preview/bitacora/share.js 'canShare' || fail=1
           check /js/app/sounds.js 'sfxPlay' || fail=1
           check /temas/futbol/ '"@type":"Course"' || fail=1
           check /blog/ '"@type":"Blog"' || fail=1
