@@ -207,8 +207,10 @@ Departures in phase 4:
 - A postcard: «Una postal para ti», two lines in English with their Spanish and a listen button each, «De: Gatos y
   mascotas · Para: Ana» and the topic's own stamp. It comes in after the line at the strike («Te llegó una postal.»
   for a screen reader) and stays under its stamp on today's page and on its day's page. `content/postcards.json`
-  holds 52 first drafts (two for each catalogue topic and two for the history interest row), written to the rules
-  above, for the content agents to review and give their audio; until then the phone's voice reads them.
+  holds 114 reviewed cards: two for each catalogue topic and two for the history interest row, and three to eight
+  for each stamp category, which a topic written for the learner or an interest row with no cards of its own takes
+  (`cardsOf` in `js/bitacora.js`: the category of its stamp). Every claim was checked against sources
+  (`docs/postcards-sources.md`), and every English line is voiced with the lessons (`tools/audio/sentences.js`).
 - «Mi álbum» ends with «Ediciones especiales»: «Aparecen de vez en cuando, después de algo que hiciste con tu
   inglés.», and the six kinds by name. One lived shows its latest stamp and its day and opens that day; one not lived
   yet is a stamp's shape in dots with a star, its name and how it comes («Aparece cuando recuerdas una frase que
@@ -218,9 +220,10 @@ Departures in phase 4:
   nothing for opening the app (the decision is made only when a class ends); no notification mentions a surprise; no
   surprise asks for more time or money.
 - Live section 54 walks it (the week's review that brings the edition, the reveal, its chime and vibration, home and a
-  reload, the album, a postcard at the strike and on home, "reduce motion", 375 × 667 with 200 % text); the unit tests
-  cover the schedule's rates, the rule for the week's last class, the behaviours, the kept decision and its line,
-  the postcards' turns and the content file.
+  reload, the album, a postcard at the strike and on home, a «Lo mío» postcard from its category, "reduce motion",
+  375 × 667 with 200 % text); the unit tests cover the schedule's rates, the rule for the week's last class, the
+  behaviours, the kept decision and its line, the postcards' turns (a topic's own, and a category's across a generated
+  topic and an interest row) and the content file (cards for every topic and category, copy and audio rules).
 
 Departures in phase 6:
 1. The seed is the learner's name and first class, without the first class's day: the same path decides the same on
@@ -229,10 +232,13 @@ Departures in phase 6:
    surprises has no decision, so no old day changes, with no date cut. Which card is still worked out (its topic's
    next one).
 3. A postcard comes from its class's own topic (a «Lo mío» class: the interest row's), not from the learner's topics in
-   turn, so a past day's card stays the same when the topics change. Generated topics have none yet.
+   turn, so a past day's card stays the same when the topics change. A topic written for the learner, or an interest
+   row, with no cards of its own takes its category's (the category of its stamp), in turn across that category; a
+   class that kept no `pc` still gets none, so no old day changes.
 4. Nothing on the learner's very first class: the first stamp is the plain one.
 5. `cl` counts a tap on «Lento» or «Normal» on a phrase's own screen after it played; «Así se lee» does not count.
-6. Two postcards a topic instead of about four, as first drafts.
+6. Two postcards a catalogue topic instead of about four; the categories add three to eight each, more for the
+   categories of the two learners' interests (history, science, animals, music, work, tech).
 
 ## Why a notebook fits these two learners
 
@@ -586,8 +592,10 @@ that says most about learning, in the order `r7`, `cl`, `fr`, `mo`, `tu`, `bk`.
 - About one class in five that brought no edition ends with a short postcard. It is seeded like the editions.
 - It holds two lines in English with their Spanish, from one of the learner's topics («De: Música y baile · Para: Ana»),
   and stays on the day's page.
-- **Rules for their words:** original; true, or told as a story people tell ("People say…"); no country or group blamed
-  or praised; no dark subjects; A1–A2 English; the learner's own words where they fit (her cat, Mishi).
+- **Rules for their words:** original; true and stable (no records, no counts of today), or told as a story people
+  tell ("People say…"); a story made up says so ("Imagine…"); a myth is told as a myth, never as true; no country or
+  group blamed or praised; no dark subjects and no violence; A1–A2 English; the learner's own words where they fit
+  (her cat, Mishi). Each card's sources are in `docs/postcards-sources.md`.
 - **In the app** they would be content files per topic, about four each, reviewed like lessons and with their audio
   rendered like any phrase so they can be heard.
 - **The prototype's postcards for A:**

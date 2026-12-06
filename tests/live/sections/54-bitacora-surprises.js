@@ -25,6 +25,14 @@ function profileA(t0, ed, today) {
     classes: days.map((n, i) => Object.assign({ lesson: 'pets-' + (i + 1), date: d(n), t: title(i + 1), n: 3, values: {}, solo: 1 }, (ed || {})[i] ? { ed: ed[i] } : {})),
     ph, ms: {}, log: [{ d: d(-8), w: 'lesson' }] };
 }
+/* The same A whose second class, today, is «Lo mío» about cats, kept as a postcard: the cats row has no cards of its
+   own, so it brings its category's (the animals', the category of its stamp: content/postcards.json, categories). */
+function profileLoMio(t0) {
+  const p = profileA(t0, {}, false), ph = {};
+  for (const k of Object.keys(p.ph).filter(x => x.startsWith('pets-1.'))) ph[k] = p.ph[k];
+  return Object.assign(p, { topics: ['pets', 'my-interest'], interests: ['cats'], ph, classes: [p.classes[0], { lesson: 'my-interest-2', date: t0,
+    t: require('../../../content/lessons/my-interest-2.json').title_es, n: 3, values: {}, solo: 1, ed: 'pc' }] });
+}
 const NAMES = B.ED_ORDER.map(k => B.ED[k].name);
 
 module.exports = {
@@ -94,6 +102,15 @@ module.exports = {
     await page.locator('#cnext').click();
     await page.locator('#todayPage .postcard.surprise').waitFor();
     has(await page.locator('#todayPage .postcard.surprise').innerText(), card.l[0][0]);
+    // A «Lo mío» class whose interest row has no postcards of its own brings its category's, from that row.
+    await seed(page, profileLoMio(t0));
+    await page.evaluate(() => YEApp.go('class', { ci: YEApp.user.classes.length - 1, fresh: true, csteps: ['done'], cs: 0, tstep: '', ritual: 'new', struckAt: 0 }));
+    await page.locator('#strike').click();
+    await page.locator('#cdone .postcard.surprise').waitFor();
+    const fromCat = await page.locator('#cdone .postcard.surprise').innerText();
+    has(fromCat, CARDS.categories.animals[0].l[0][0]); has(fromCat, CARDS.categories.animals[0].l[1][1]); has(fromCat, 'De: Gatos');
+    assert.strictEqual(await page.locator('#cdone .postcard.surprise .pc-box img').count(), 1, 'the animals\' stamp, with the row\'s name in type');
+    await clean(page, 'a «Lo mío» postcard from its category'); await targets(page, 'a «Lo mío» postcard from its category');
     // 5. "Reduce motion": the edition is simply there.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await seed(page, profileA(t0, { 5: 'cl' }, true));

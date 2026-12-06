@@ -65,15 +65,19 @@ const marksEl = day => { const m = B.marksOf(user, day); return m.length ? `<div
    edition says what the learner did, never a count. */
 const edLine = c => B.editionLine(user, c, k => { const p = phraseByKey(k); return p ? p.en : ''; });
 const edNote = (c, cls) => (B.editionOf(c) ? `<p class="ed-note${cls ? ' ' + cls : ''}">${icon('sparkles')}<span><b>Edición especial.</b> ${esc(edLine(c))}</span></p>` : '');
-// The postcard a class brought: two lines in English with their Spanish, from its topic (content/postcards.json).
-const cardOf = ci => (C.cards ? B.postcardFor(user, ci, C.cards.topics, user.interests.length ? interestRow() : null) : null);
+// The postcard a class brought: two lines in English with their Spanish, from its topic, or from its category when
+// the topic has none of its own (a topic written for the learner, an interest row; content/postcards.json).
+const cardOf = ci => (C.cards ? B.postcardFor(user, ci, C.cards, user.interests.length ? interestRow() : null, bitaCtx()) : null);
 function surpriseEl(ci, arriving) {
   const got = cardOf(ci);
   if (!got) return '';
   const row = /^row:/.test(got.topic) ? C.interests.rows.find(r => 'row:' + r.id === got.topic) : null, S = C.stamps;
   const from = row ? B.cap(row.name_es.replace(/^(el|la|los|las) /, '')) : topicName(got.topic);
+  // A topic written for the learner wears its class's stamp: its category's picture with its name in type (artOf).
+  const st = S && !row && !S.topics[got.topic] ? bitaStamps().find(x => x.ci === ci) : null;
   const pic = S && row ? ST.art({ file: S.categories[S.rows[row.id] || 'general'].file, shape: 'class', type: { name: from, label: row.thing.en } }, S)
-    : S && S.topics[got.topic] ? ST.art(S.topics[got.topic], S) : ST.stamp({ kind: 'class', text: from, icon: 'star', caption: 'POSTAL' });
+    : S && S.topics[got.topic] ? ST.art(S.topics[got.topic], S)
+    : st && st.file ? ST.art({ file: st.file, shape: st.shape, type: st.type }, S) : ST.stamp({ kind: 'class', text: from, icon: 'star', caption: 'POSTAL' });
   return `<div class="pcq"><article class="postcard surprise${arriving ? ' rise-in' : ''}" id="surprise${ci}" aria-labelledby="spH${ci}"><span class="tape" aria-hidden="true"></span>
     <div class="pc-msg"><h3 id="spH${ci}">Una postal para ti</h3>${got.card.l.map(x => `<div class="said-row"><div><p class="en" lang="en">${esc(x[0])}</p><p class="es">${esc(x[1])}</p></div>
       <button class="play" data-a="play" data-t="${esc(x[0])}" data-m="both" aria-label="Escuchar: ${esc(x[0])}">${icon('volume-2')}</button></div>`).join('')}</div>
