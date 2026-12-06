@@ -67,7 +67,10 @@ module.exports = {
     assert.ok(!r.seen.includes('gender') && !r.seen.includes('intro') && r.seen.filter(x => x === 'slot').length === 1, 'only the one thing she had not said is asked: ' + r.seen.join(' '));
     has(r.es, "My pet's name is Luna."); has(r.slots, '¿Cuál te describe mejor?');
     await check('camila class finished');
-    for (const t of ['¡Clase terminada, Camila!', 'I love cats.']) has(r.end, t);
+    // «¡Clase terminada!» became today's page with the class's stamp, struck by her (docs/ux-bitacora.md, the owner's
+    // OK of 6 Dec 2026): the class ends on what she can say now, in her own voice, and all its phrases are still there.
+    has(r.ritual, 'Timbrar con la fecha de hoy');
+    for (const t of ['Ya puedo decir:', "My pet's name is Luna.", 'I love cats.']) has(r.end, t);
     for (const t of ['ChatGPT', 'Mañana', 'animal que te acompañe', 'YouTube']) hasNot(r.end, t, 'one thing at a time');
     // the spoken class: what it is, before any button
     await page.locator('#cnext').click();

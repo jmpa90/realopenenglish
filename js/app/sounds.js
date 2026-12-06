@@ -1,17 +1,18 @@
 /* Sound effects and haptics: a few quiet cues for the moments of a class (tools/sounds/README.md).
    Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope.
 
-   Seven short sounds of our own (tools/sounds/render.py), played 10 to 14 dB under the voice (SFX_GAIN). Rules:
+   Eight short sounds of our own (tools/sounds/render.py), played 10 to 14 dB under the voice (SFX_GAIN). Rules:
    - never over the lesson voice: a cue asked for while a phrase plays is skipped, and a phrase that starts cuts the
      cue short (say() in js/app/speech.js calls sfxHush);
    - never before the learner has touched the page (Web Audio starts only inside a tap), never in the in-app
      browsers of WhatsApp, Instagram or Facebook (their web views handle a second sound source badly);
    - nothing for a wrong answer: there is no grading, so there is no sound for it;
    - "Sonidos" under "Sobre mí" turns sounds and vibration off together (user.set.sfx === 0; on by default).
-   On Android the same moments give a short vibration (navigator.vibrate; iPhones have none for the web). */
+   On Android the same moments give a short vibration (navigator.vibrate). An iPhone has no vibration for the web; it
+   gives its own haptic only for a real tap on a switch, so a few taps carry a hidden one (sfxArm). */
 'use strict';
-const SFX_NAMES = ['tap', 'step', 'said', 'done', 'week', 'keepsake', 'ready'];
-const SFX_BUZZ = { tap: 6, step: 8, said: [10, 60, 14], done: [14, 70, 14], week: [14, 60, 14, 60, 24], keepsake: [8, 50, 8], ready: [18, 80, 18] };
+const SFX_NAMES = ['tap', 'step', 'said', 'done', 'week', 'keepsake', 'ready', 'stamp'];
+const SFX_BUZZ = { tap: 6, step: 8, said: [10, 60, 14], done: [14, 70, 14], week: [14, 60, 14, 60, 24], keepsake: [8, 50, 8], ready: [18, 80, 18], stamp: [20] };
 const sfx = { ctx: null, gain: null, buf: {}, fmt: '', asked: false, src: null, touched: false, last: '', lastAt: 0, played: [] };
 const sfxOn = () => !!user && !(user.set && user.set.sfx === 0);
 /* The cues are played 4.6 dB above their files: the lesson voice went to -16 LUFS in audio/k6 (tools/audio/pins.json),
@@ -99,6 +100,24 @@ function sfxBuzz(name) {
     navigator.vibrate(SFX_BUZZ[name] || 0);
   } catch (e) {}
 }
+/* The iPhone's haptic (the owner's haptics test page, docs/ux-bitacora.md, "Sound and haptics"): since iOS 18 a switch
+   (<input type=checkbox switch>) plays the system haptic when it is toggled, and since iOS 26.5 only by a real tap (a
+   script's click no longer does). So a tap that should be felt («Timbrar», the class's last tap, «Me pasó») carries,
+   over its whole area, an invisible label holding a hidden switch: the learner's own tap toggles it. The page leaves
+   that element in place until the tap is over. Nothing is added on other phones (Android has navigator.vibrate, above),
+   with «Sonidos» off, or with "reduce motion". Untried inside WhatsApp: a real iPhone is the test. */
+function sfxArm(el, kind) {
+  let still = false;
+  try { still = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (!el || !IOS || !sfxOn() || still || el.querySelector(':scope > .hx')) return el;
+  el.dataset.hx = kind || '';
+  const label = document.createElement('label'), sw = document.createElement('input');
+  label.className = 'hx'; label.setAttribute('aria-hidden', 'true');
+  sw.type = 'checkbox'; sw.setAttribute('switch', ''); sw.tabIndex = -1;
+  sw.addEventListener('click', e => e.stopPropagation());   // the label passes the tap on: the page sees it once
+  label.appendChild(sw); el.appendChild(label);
+  return el;
+}
 /* ---------- When ----------
    Taps: a choice that stays chosen (the toggles of render.js), a step forward, a phrase said ("Ya la dije").
    Answers to a practice question make no sound: right or wrong, the page never grades. */
@@ -114,14 +133,19 @@ document.addEventListener('click', e => {
   else if (a === 'cAnimal' || a === 'animalSet' || (a === 'memOpen' && ui.mem !== el.dataset.v)) sfxPlay('keepsake');
 }, true);
 /* Screens that arrive: a class just finished (a week, when it is a review with its result), a phrase the
-   microphone heard, the classes of the learner's own topic ready. Each once, when it appears. */
+   microphone heard, the classes of the learner's own topic ready. Each once, when it appears. A class ends on today's
+   page with its stamp (js/app/bitacora.js): its cue (the ritual's data-cue: done, week, or keepsake for a special
+   stamp) waits for the postmark, and comes 0.4 s after the thunk of «Timbrar»; a class played again, whose stamp is
+   struck already, has it at once. */
 const sfxSeen = { done: false, heard: false };
 afterRender.push(() => {
-  const v = $('view'), done = ui.view === 'class' && ui.fresh && !!v.querySelector('#cdone'), heard = ui.view === 'lesson' && !!v.querySelector('#heardBox');
+  const v = $('view'), end = ui.view === 'class' && ui.fresh ? v.querySelector('#cdone') : null;
+  const done = !!end && !v.querySelector('#strike'), heard = ui.view === 'lesson' && !!v.querySelector('#heardBox');
   if (done && !sfxSeen.done) {
-    const week = !!v.querySelector('#cpResult');
-    sfxPlay(week ? 'week' : 'done');
-    if (week && v.querySelector('#cpResult .keepsake button, #cpResult .keepsake a')) setTimeout(() => { if (ui.view === 'class') sfxPlay('keepsake'); }, 1500);
+    const week = !!v.querySelector('#cpResult'), cue = (end.dataset || {}).cue || (week ? 'week' : 'done');
+    const after = ui.struckAt && Date.now() - ui.struckAt < 1500 ? 0.4 : 0;
+    sfxPlay(cue, after ? { delay: after } : undefined);
+    if (week && v.querySelector('#cpResult .keepsake button, #cpResult .keepsake a')) setTimeout(() => { if (ui.view === 'class') sfxPlay('keepsake'); }, 1500 + after * 1000);
   }
   if (heard && !sfxSeen.heard) sfxPlay('said');
   sfxSeen.done = done; sfxSeen.heard = heard;

@@ -132,6 +132,12 @@ async function walk(page, who, o) {
   await page.locator('#cdone').waitFor();
   await barInView(page, who + ' end of the class');
   await fingers(page, who + ' end of the class');
+  // The class ends on today's page with its stamp (docs/ux-bitacora.md): «Timbrar» strikes the postmark, then the
+  // way on is in the bar the same way.
+  if (await page.locator('#strike').count()) {
+    await page.locator('#strike').click(); await page.locator('#cnext').waitFor();
+    await barInView(page, who + ' end of the class, struck'); await fingers(page, who + ' end of the class, struck');
+  }
   return { seen, wrongShown };
 }
 

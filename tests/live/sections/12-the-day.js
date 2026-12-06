@@ -15,12 +15,14 @@ module.exports = {
     // the log: what, then how much
     has(await page.locator('#logCard').innerText(), '¿Tuviste inglés hoy?');
     assert.ok(!(await page.locator('#logDone').count()));
-    assert.strictEqual(await page.locator('.week span.on').count(), 0);
+    /* The week strip of days left home (the owner, 6 Dec 2026, docs/ux-bitacora.md: it showed an empty box for a day
+       without English). The English of a day is a small ink mark on today's page instead, so that is what is read. */
+    assert.strictEqual(await page.locator('#todayPage .mark').count(), 0);
     await page.locator('[data-a=logWhat][data-v=song]').click();
     has(await page.locator('#logCard').innerText(), '¿Cuánto entendiste?');
     await page.locator('[data-a=logHow][data-v="1"]').click();
     has(await page.locator('#logDone').innerText(), 'una canción');
-    assert.strictEqual(await page.locator('.week span.on').count(), 1, 'today is marked in the week');
+    has(await page.locator('#todayPage .marks').innerText(), 'También: una canción (entendí algo)', 'today\'s page keeps the English of the day');
     let p = await stored(page);
     assert.deepStrictEqual(p.log.map(e => [e.w, e.u]), [['song', 1]]); assert.strictEqual(p.days, 1);
     // the moments: the next two, the rest behind "Otra cosa", one tap to record

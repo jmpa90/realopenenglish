@@ -655,6 +655,8 @@
   // is said once. The next phrase's audio is fetched ahead.
   App.afterRender.push(() => {
     if (ui.view !== 'lesson' || !P) return;
+    // The class's last tap is felt on an iPhone (js/app/sounds.js, sfxArm): it brings today's page with the stamp.
+    if (!P.screens.slice(P.i + 1).some(s => !skip(s))) { const b = document.querySelector('#screen .fwd #next, #screen .fwd #said'); if (b) App.sfxArm(b, 'step'); }
     try { const n = P.screens[P.i + 1], t = !n ? '' : n.t === 'phrase' ? phrase(n.p).en : n.t === 'listen' ? P.items[n.r].en : ''; if (t) App.audioPreload([t]); } catch (e) {}
     if (P.st.both) { const t = P.st.both; P.st.both = null; return bothSpeeds(t); }
     if (!P.st.auto) return;
@@ -717,7 +719,9 @@
     const steps = ['done'], alone = L.tutorAlone(user.classes.filter(x => x !== c));
     if (cp && L.animalOfferDue(user, l.id)) steps.push('animal');
     else if (App.classInfo(ci).phrases.length && !c.note && !c.self && !alone) steps.push('tutor');
-    App.go('class', { ci, fresh: true, pickSay: false, only: '', csteps: steps, cs: 0, tstep: '', animalPick: false });
+    // ritual: a new class's stamp waits for the learner to strike its postmark (js/app/bitacora.js); a class played
+    // again keeps the stamp of its first day.
+    App.go('class', { ci, fresh: true, pickSay: false, only: '', csteps: steps, cs: 0, tstep: '', animalPick: false, ritual: isNew ? 'new' : '', struckAt: 0 });
   }
 
 })();

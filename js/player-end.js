@@ -1,6 +1,7 @@
-/* Ya Entendí, the last screens of a class (js/player.js plays the class and opens them): "¡Clase terminada!" with
-   what the learner can say now, then at most one optional thing (the spoken class, or the animal at the end of a
-   week), then home; a class opened again from the logbook; and the recordings, kept on this device only.
+/* Ya Entendí, the last screens of a class (js/player.js plays the class and opens them): today's page with the class's
+   stamp, struck by the learner, and what they can say now (js/app/bitacora.js), then at most one optional thing (the
+   spoken class, or the animal at the end of a week), then home; a class opened again from the logbook; and the
+   recordings, kept on this device only.
    Its own closure, loaded after js/player.js, which it shares nothing with but window.YEApp (docs/architecture.md). */
 (() => {
   'use strict';
@@ -56,8 +57,15 @@
       const step = ui.csteps[ui.cs] || 'done', lastStep = ui.cs >= ui.csteps.length - 1;
       const onward = label => bar(`<button class="btn btn-primary full" id="cnext" data-a="cnext">${label || (lastStep ? 'Listo, volver al inicio' : 'Continuar')}</button>`);
       const said = ui.flash ? `<div class="notice">${esc(ui.flash)}</div>` : '';
-      if (step === 'done') return `<div id="cdone"><div class="card quiet center"><div class="person big" aria-hidden="true"><img src="assets/people/explica.svg" alt="" width="160" height="192"></div><h2 class="q">¡Clase terminada, ${esc(user.name)}!</h2></div>
-        ${cpc ? cpResult() : `<div class="step">Ya puedes decir</div><div class="card" id="mine">${info.phrases.map(p => App.line(p)).join('')}</div>`}${onward()}</div>`;
+      /* The class ends on today's page (docs/ux-bitacora.md, js/app/bitacora.js): its stamp settles into the frame and
+         the learner strikes the postmark («Timbrar»). Then what it leaves: the line in their own voice, the other
+         phrases of the class with their sound («¡Clase terminada!» and «Ya puedes decir» said all of them), or the
+         result of a review; and the way on. */
+      if (step === 'done') {
+        const said = App.sayOf(ci), rest = cpc ? [] : info.phrases.filter(p => p.key !== said.key);
+        return App.ritual(ci, { onward: lastStep ? 'Listo, volver al inicio' : 'Continuar',
+          after: cpc ? cpResult() : rest.length ? `<div class="also-said" id="mine"><p class="said">Y también:</p>${rest.map(p => App.line(p)).join('')}</div>` : '' });
+      }
       if (step === 'tutor') return said + App.tutorFlow(ci) + (lastStep && (c.note || c.self) ? '' : '');
       if (step === 'animal') return said + App.animalOffer();
       if (step === 'door') return `${said}<div id="cdoor"><div class="step">Para tus próximas clases</div><h2 class="q">¿Cuál es tu punto de partida?</h2>

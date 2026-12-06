@@ -189,7 +189,7 @@ async function forwardInView(page, sel, where) {
 }
 let NOT_LIVED = [];
 /* Plays the class on screen to its last screen; returns what it showed.
-   o.prefer: answers to tap where a question offers one of them (the stored value of the option). */
+   o.prefer: answers to tap where a question offers one of them (the stored value of the option); o.strike: see below. */
 async function play(page, id, o) {
   const seen = [], es = [], slots = [], talk = [], intro = [], asked = [], heard = [], hear = [], prefer = (o && o.prefer) || [];
   for (let guard = 0; guard < 300; guard++) {
@@ -242,8 +242,19 @@ async function play(page, id, o) {
     }
     else throw new Error('unknown screen ' + t);
   }
+  /* The class's last tap brings today's page with the class's stamp (docs/ux-bitacora.md): its one way on is «Timbrar»,
+     in the bar, on the screen as it is drawn; the learner's tap strikes the postmark, and the class ends on the line it
+     left and the way on (#cnext). A class played again keeps the stamp of its first day, struck already. o.strike
+     false: stops before the strike, for a section that looks at the stamp waiting for its date. */
+  let ritual = '';
+  if (await page.locator('#strike').count() && !(o && o.strike === false)) {
+    ritual = await clean(page, id + ' ritual');
+    await forwardInView(page, '#strike', id + ' ritual');
+    await page.locator('#strike').click();
+    await page.locator('#cnext').waitFor();
+  }
   const end = await clean(page, id + ' end');
-  return { seen, es: es.join(' | '), slots: slots.join(' | '), talk: talk.join(' | '), intro: intro.join(' | '), asked: asked.join(' | '), heard: heard.join(' | '), hear: hear.join(' | '), end };
+  return { seen, es: es.join(' | '), slots: slots.join(' | '), talk: talk.join(' | '), intro: intro.join(' | '), asked: asked.join(' | '), heard: heard.join(' | '), hear: hear.join(' | '), ritual, end };
 }
 // From the first of the last screens of a class to the steps of the spoken class, where its text can be read.
 async function toTutor(page) {

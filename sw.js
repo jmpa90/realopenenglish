@@ -21,8 +21,8 @@ const SLOW = 3500;               // ms before a network-first request answers fr
 // Always in the shell, besides what index.html itself loads (read at install: shellFrom).
 const SHELL_FIXED = ['/', '/manifest.webmanifest', '/intro/intro.js', '/intro/intro.css', '/privacidad.html', '/terminos.html',
   '/404.html', '/assets/icons/icon-192.png', '/assets/icons/apple-touch-icon.png', '/assets/people/cafe.svg',
-  '/assets/people/explica.svg', '/assets/people/rosa.svg', '/assets/emoji/bullseye.svg', '/assets/emoji/headphone.svg',
-  '/assets/emoji/speaking-head.svg'];
+  '/assets/people/rosa.svg', '/assets/emoji/bullseye.svg', '/assets/emoji/headphone.svg',
+  '/assets/emoji/speaking-head.svg', '/assets/sounds/stamp.webm', '/assets/sounds/stamp.mp3'];   // «Timbrar» (docs/ux-bitacora.md): the strike sounds offline too
 const CONTENT_FIXED = ['/content/catalogue.json', '/content/interests.json', '/content/handoff.json', '/content/index.json',
   '/content/generated/catalogue.json', '/audio/k6/manifest.json'];
 

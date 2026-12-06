@@ -6,6 +6,7 @@ MP3 in assets/sounds/.
     python3 tools/sounds/render.py            # writes assets/sounds/<name>.webm and .mp3
     python3 tools/sounds/render.py --wav DIR  # also the 48 kHz WAV files, to listen before encoding
     python3 tools/sounds/render.py --check    # prints each sound's length and gated loudness, writes nothing
+    python3 tools/sounds/render.py --only stamp   # renders these cues only; the other files stay as they are
 
 One instrument for all of them: a soft mallet on a warm bar (a sine, a little second harmonic, a short
 inharmonic knock at the start), a felt-like attack and a small room. Notes come from one A-major pentatonic
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'assets' / 'sounds'
 # Gated loudness (K-weighted RMS over the part that sounds, as LUFS does) of each cue, the small ones lowest. The page
 # plays them 4.6 dB louder (SFX_GAIN in js/app/sounds.js), 10 to 14 dB under the lesson voice (-16 LUFS, audio/k6).
-TARGET = {'tap': -34.0, 'step': -33.0, 'said': -31.0, 'done': -30.0, 'week': -30.0, 'keepsake': -31.0, 'ready': -30.0}
+TARGET = {'tap': -34.0, 'step': -33.0, 'said': -31.0, 'done': -30.0, 'week': -30.0, 'keepsake': -31.0, 'ready': -30.0, 'stamp': -31.0}
 PEAK = 10 ** (-6 / 20)   # never above -6 dBFS
 
 A4 = 440.0
@@ -155,7 +156,22 @@ def ready():
     return fade_tail(room(lowpass(x, 4800), mix=0.2))
 
 
-SOUNDS = {'tap': tap, 'step': step, 'said': said, 'done': done, 'week': week, 'keepsake': keepsake, 'ready': ready}
+def stamp():
+    """«Timbrar» (docs/ux-bitacora.md): the postmark struck on today's page, a muted knock a phone's speaker can carry.
+    A low body whose pitch falls from 190 to 105 Hz as the rubber meets the paper, the bar's own short inharmonic knock
+    (the family's touch), and a little band of paper noise around 1.4 kHz; under 0.2 s. Nothing rings on."""
+    n = int(0.2 * SR)
+    t = np.arange(n) / SR
+    f = 105 + (190 - 105) * np.exp(-t / 0.03)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.045) * (1 - np.exp(-t / 0.002))
+    knock = 0.35 * np.sin(2 * np.pi * 3.93 * 190 * t) * np.exp(-t / 0.018)
+    noise = np.random.default_rng(11).standard_normal(n) * np.exp(-t / 0.012)
+    paper = fft_filter(noise, lambda fr: np.exp(-((fr - 1400) / 600) ** 2))
+    x = body + 0.5 * knock + 0.2 * paper / (np.max(np.abs(paper)) or 1)
+    return fade_tail(room(lowpass(x, 4000), mix=0.08, length=0.2), 20)
+
+
+SOUNDS = {'tap': tap, 'step': step, 'said': said, 'done': done, 'week': week, 'keepsake': keepsake, 'ready': ready, 'stamp': stamp}
 
 
 # ---------- Loudness ----------
@@ -213,10 +229,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--wav', help='also keep the WAV files in this folder')
     ap.add_argument('--check', action='store_true', help='print length and loudness only')
+    ap.add_argument('--only', help='comma-separated cue names: render only these, the other files stay as they are')
     args = ap.parse_args()
+    only = set(args.only.split(',')) if args.only else set(SOUNDS)
+    unknown = only - set(SOUNDS)
+    if unknown:
+        raise SystemExit('unknown cue: ' + ', '.join(sorted(unknown)))
     report = {}
     with tempfile.TemporaryDirectory() as tmp:
         for name, make in SOUNDS.items():
+            if name not in only:
+                continue
             x = finish(name, make())
             report[name] = {'seconds': round(len(x) / SR, 3), 'loudness_db': round(gated_loudness(x), 1), 'peak_db': round(20 * np.log10(np.max(np.abs(x))), 1)}
             if args.check:

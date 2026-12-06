@@ -1,7 +1,9 @@
 # Mi bitácora: the app as one notebook that fills up (6 Dec 2026)
 
 An exploration for the owner's idea of 5 Dec ("a logbook or planner where I record my progress and earn stamps over
-time"). Nothing in the live page changes. The clickable prototype is at
+time"). The owner approved it on 6 Dec 2026 (build it in phases, the postage-stamp skin, the animal as an optional
+companion whose keepsakes become special stamps, the week strip off home), and it is being built into the live page:
+see «In the live page» below for what is there and where it departs from this design. The clickable prototype is at
 <https://d1r7cqnu0knji5.cloudfront.net/preview/bitacora/> (unlinked, `noindex`, files in `preview/bitacora/`).
 The two learners are the neutral personas of `docs/ux-two-learners.md`: A (30s, iPhone, opens from WhatsApp; cats,
 music, digital marketing, data) and B (68, iPhone, WhatsApp, zero English; war history, mysteries, Asimov).
@@ -29,6 +31,51 @@ music, digital marketing, data) and B (68, iPhone, WhatsApp, zero English; war h
   - there are no loot boxes, timers or streaks (section «Sorpresas»).
 - **Effort:** about 11 to 15 agent-days in six phases, each shippable alone. No backend work. The only new stored value
   is the edition a class got (`c.ed`).
+
+## In the live page
+
+The owner's answers of 6 Dec 2026 settled open questions 1, 3 and 4 (the postage-stamp skin; the week strip leaves home;
+the animal stays as an optional companion, without its keepsake list or wear/swap, and its keepsakes become special
+stamps). The coordinator settled question 2 (the album shows the weeks lived and names the next one; no "3 de 12" and
+no silhouettes of the twelve weeks; decision 7). The other questions keep their defaults.
+
+**Phase 1, today's page and the ritual (live).**
+- **Files.** `js/bitacora.js` (`window.YEB`, no DOM; `tests/bitacora.test.js`): the stamps read from the profile, their
+  pictures, captions and labels, the line a class leaves, the marks of a day. `js/app/stamps.js`: the art (the
+  prototype's postage stamps, its postmark, and five new pictures for the moments that had none: a light bulb, a
+  clapperboard, two cups of coffee, a starry night, star-shaped glasses). `js/app/bitacora.js`: today's page and the
+  ritual. `assets/sounds/stamp.{webm,mp3}`: the thunk, rendered by `tools/sounds/render.py --only stamp`.
+- **Home.** The day is the heading («Domingo / 6 de diciembre»); the greeting stays as a line beside the animal. The
+  frame «Aquí va la estampilla de tu clase de hoy» waits until a class is done, and the class card (with its «Semana N»)
+  sits on the page under it. After a class the page holds its stamp, struck, with its line; the next class follows
+  under a dashed line with «Ya hiciste una clase hoy…». The English of the day logged with two taps is an ink mark
+  («También: una canción (entendí algo)»). «Quedamos hoy en la tarde» moved from the strip to the page. The week strip
+  is gone from home.
+- **The ritual** is the first of the class's last screens (`js/player-end.js`, the step that said «¡Clase terminada!»),
+  drawn as today's page without the tabs: the stamp settles into the frame, «Tu estampilla de hoy» and «Timbrar con la
+  fecha de hoy» wait in the bar at the bottom. The tap plays the `stamp` cue and a 20 ms pulse on Android, gives the
+  iPhone's haptic through the hidden switch under the button, strikes the postmark, dips the page, says «Timbrada con la
+  fecha de hoy. Ya puedes decir: …» to a screen reader, moves the focus to the way on and scrolls to the line. 0.4 s
+  later the class's own cue plays (`done`, `week` after a review with its result, `keepsake` for «De vuelta»).
+- **What the class leaves.** «Ya puedo decir:» with the phrase the learner was asked to say to someone (a phrase with a
+  name they gave, else the first), its listen button, and the other phrases of the class under «Y también:» (the old
+  screen listed them all). A review keeps its result card under its line. A week's review says what the week was for in
+  the learner's voice («Ya puedo hablar un minuto de mí, en inglés.»); «De vuelta» says «Volví, y mis frases siguen
+  aquí.»; Tu repaso, «Repasé mis frases de la semana.».
+- **Labels** follow the coordinator's example and add the picture: «Estampilla de la clase 3, Hablemos de música, 3 de
+  diciembre, con un violín.»; before the strike, «…, con un violín. Todavía sin fecha.».
+- **Haptics.** The hidden switch sits under «Timbrar», under «Me pasó» and under the class's last tap, only on an
+  iPhone, with «Sonidos» on and motion allowed.
+
+Departures from the design, in phase 1:
+1. The derivation is `js/bitacora.js`, not `L.stampsOf` in `js/logic.js`: that file is already past its size limit.
+2. The ritual is the class's own last screen, not a phase of home. «Continuar» goes to what the class offered before
+   (the spoken class or the animal at the end of week 1), and «Listo, volver al inicio» to home, as before.
+3. The postmark sits further right than in the prototype, over the stamp's right edge, so the picture stays readable.
+4. The page header names today's place («Semana 1 · clase 4») only after a class; before it the class card says
+   «Semana 1» and «Tu clase 4: …», as home did.
+5. Until every topic has its picture (phase 5, by another agent), a topic without one is its name set in type with its
+   English caption (FORMULA 1, SOCCER…) and a small icon of its kind.
 
 ## Why a notebook fits these two learners
 

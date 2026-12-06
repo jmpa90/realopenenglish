@@ -29,9 +29,11 @@ module.exports = {
         const block = await page.locator('#saidBlock').innerText();
         assert.strictEqual(await page.locator('#saidBlock .line').count(), 3, 'three of their phrases');
         assert.ok(!/\{|\[|\//.test(block), 'their phrases, filled in: ' + block);
-        // the newest class first, at the right of the next class, under the week
-        const [cc, sb, dy] = await Promise.all(['#classCard', '#saidBlock', '.days'].map(s => page.locator(s).boundingBox()));
-        assert.ok(sb.x >= cc.x + cc.width && sb.y > dy.y, 'at the right, under the week: ' + JSON.stringify([cc, sb, dy]));
+        /* the newest class first, at the right of the next class. It sat under the week strip of days, which left home
+           (the owner, 6 Dec 2026, docs/ux-bitacora.md): the next class is on today's page now, and the block is at the
+           right of that page, from its top down. */
+        const [cc, sb, tp] = await Promise.all(['#classCard', '#saidBlock', '#todayPage'].map(s => page.locator(s).boundingBox()));
+        assert.ok(sb.x >= cc.x + cc.width && sb.x >= tp.x + tp.width && sb.y >= tp.y - 1, 'at the right of today\'s page: ' + JSON.stringify([cc, sb, tp]));
         assert.strictEqual(await page.locator('#saidBlock .play').first().getAttribute('aria-label').then(a => a.startsWith('Escuchar: ')), true);
         await page.locator('#saidBlock .play').first().click();
         assert.ok((await stored(page)).log.some(e => e.w === 'phrases'), 'listening to them counts as English today');
