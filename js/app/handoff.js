@@ -28,6 +28,40 @@ const tutorSteps = (ci, h) => `<ol class="steps">
       <li><b>Para volver aquí: ${esc(backText())}.</b> ${esc(backElse())} Aquí te espera el cierre de tu clase: son dos toques.</li></ol>
     <p class="small soft">Los botones de ChatGPT pueden verse un poco distintos en tu teléfono.</p>`;
 const phraseList = ps => ps.map(p => `<b>${esc(p.en.replace(/[.]$/, ''))}</b>`).join(', ');
+/* The tutor's postcard (docs/ux-bitacora.md, phase 3): what the talk left, pinned with tape to the day of its class, on
+   today's page and on that day's page of «Mi bitácora». Its words are the ones this card always said; its stamp box
+   holds the first talk's special stamp («MI PROFE»), else a plain «POSTAL» stamp. o: {arriving: before it is pinned,
+   pinned: the tape goes on now} */
+function postcardEl(ci, o) {
+  o = o || {};
+  const c = user.classes[ci], info = classInfo(ci), hard = c.self && c.self.hard && info.phrases[c.self.hard - 1];
+  const at = k => (c.note[k] || []).map(n => info.phrases[n - 1]).filter(Boolean);
+  const msg = c.note ? `<p>Guardé el resumen de tu profe.</p>
+      ${at('ok').length ? `<p>Estas ya te salen: ${phraseList(at('ok'))}.</p>` : ''}
+      ${at('review').length ? `<p>Estas vuelven en tu próximo repaso: ${phraseList(at('review'))}.</p>` : ''}
+      ${!at('ok').length && !at('review').length ? '<p>No alcanzaron a ver las frases esta vez.</p>' : ''}
+      ${c.note.comment ? `<p>Tu profe anotó: «${esc(c.note.comment)}» Se lo recuerdo la próxima vez que conversen.</p>` : ''}`
+    : `<p>Anotado. ${esc(noteLine(c))}</p>${hard ? `<p class="small">La que más te costó: <b>${esc(hard.en.replace(/[.]$/, ''))}</b>. Vuelve en tu próximo repaso.</p>` : ''}`;
+  const s = user.classes.findIndex(x => x.note || x.self) === ci ? B.specialsOf(user).find(x => x.sp === 'tutor') : null;
+  const box = s ? (o.arriving ? '<span class="frame pc-empty" aria-hidden="true"></span>' : stampEl(s, { small: true, cls: o.pinned ? 'land' : '' }))
+    : `<span class="pc-plain" aria-hidden="true">${ST.stamp({ kind: 'class', motif: 'talk', caption: 'POSTAL' })}</span>`;
+  return `<article class="postcard${o.arriving ? ' arriving' : ''}${o.pinned ? ' pinned' : ''}" aria-labelledby="pcH${ci}"><span class="tape" aria-hidden="true"></span>
+    <div class="pc-msg"><h3 id="pcH${ci}">${c.note ? 'Postal de tu profe' : 'Tu conversación con tu profe'}</h3>${msg}</div>
+    <div class="pc-side"><div class="pc-box">${box}</div><p class="pc-to">Para: ${esc(user.name)}<br>Mi bitácora</p></div></article>`;
+}
+/* «Guardar la postal en mi bitácora»: the tape goes on, and the first talk's special stamp lands with the thunk under the
+   finger; the page's cue follows (keepsake for that stamp, done otherwise). */
+A.pin = el => {
+  const ci = +el.dataset.ci, first = user.classes.findIndex(x => x.note || x.self) === ci;
+  if (first) sfxPlay('stamp');
+  ui.pinned = ci;
+  setTimeout(() => {
+    render(true);
+    bitaLive('Tu postal quedó en tu bitácora.');
+    const b = $('cnext') || $('doneNext'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {}
+    setTimeout(() => sfxPlay(first ? 'keepsake' : 'done'), 380);
+  }, 30);
+};
 // Bringing the tutor's summary: the box and its button (the wait screen; after a longer talk, also the done screen).
 const noteFields = ci => `<textarea class="field" id="noteIn" data-i="noteIn" aria-label="El resumen de tu profe" placeholder="Aquí va el resumen de tu profe">${esc(ui.noteDraft || '')}</textarea>
             ${ui.noteMsg ? `<div class="fb soft">${ui.noteMsg}</div>` : ''}
@@ -51,24 +85,17 @@ function tutorFlow(ci) {
   if (!c || !info.phrases.length) return '';
   const closing = ui.view === 'class' && ui.fresh;   // inside the last screens of a class: "Continuar" goes on
   if (c.note || c.self) {
-    const hard = c.self && c.self.hard && info.phrases[c.self.hard - 1];
-    const at = k => c.note[k].map(n => info.phrases[n - 1]).filter(Boolean);
-    // Right after the two taps (or the summary): what she did today and what comes next, then «Continuar».
-    const justNow = ui.noted === ci && ci === user.classes.length - 1, next = justNow ? nextClassName() : '';
-    const ending = justNow ? `<div id="doneEnd"><p><b>Hoy hiciste tu clase y además conversaste con tu profe.</b>${next ? ` Lo que sigue: tu próxima clase, «${esc(next)}».` : ''}</p></div>` : '';
-    return `<div class="card quiet" id="handoffDone"><h3>Tu conversación con tu profe</h3>
-        ${c.note ? `<p>Guardé el resumen de tu profe.</p>
-          ${at('ok').length ? `<p>Estas ya te salen: ${phraseList(at('ok'))}.</p>` : ''}
-          ${at('review').length ? `<p>Estas vuelven en tu próximo repaso: ${phraseList(at('review'))}.</p>` : ''}
-          ${!at('ok').length && !at('review').length ? '<p>No alcanzaron a ver las frases esta vez.</p>' : ''}
-          ${c.note.comment ? `<p>Tu profe anotó: «${esc(c.note.comment)}» Se lo recuerdo la próxima vez que conversen.</p>` : ''}`
-      : `<p>Anotado. ${esc(noteLine(c))}</p>${hard ? `<p class="small">La que más te costó: <b>${esc(hard.en.replace(/[.]$/, ''))}</b>. Vuelve en tu próximo repaso.</p>` : ''}`}
-        ${ending}
-        ${user.classes.findIndex(x => x.note || x.self) === ci ? `<div class="also-row" id="tutorStamp">${specialEl(x => x.sp === 'tutor', { land: ui.noted === ci })}
-          <p class="small soft">Tu primera conversación con tu profe tiene su estampilla en tu bitácora.</p></div>` : ''}
-        ${moreBox(ci, true)}</div>
-        ${closing ? '<p><button class="btn btn-primary full" id="cnext" data-a="cnext">Continuar</button></p>'
-          : justNow ? '<p><button class="btn btn-primary full" id="doneNext" data-a="doneNext">Continuar</button></p>' : ''}`;
+    /* Right after the two taps (or the summary): the talk arrives as a postcard (docs/ux-bitacora.md, phase 3), and
+       «Guardar la postal en mi bitácora» pins it to the page; then what she did today, what comes next, «Continuar». */
+    const justNow = ui.noted === ci && ci === user.classes.length - 1, pinned = !justNow || ui.pinned === ci, next = justNow && pinned ? nextClassName() : '';
+    const ending = justNow && pinned ? `<div id="doneEnd"><p><b>Hoy hiciste tu clase y además conversaste con tu profe.</b>${next ? ` Lo que sigue: tu próxima clase, «${esc(next)}».` : ''}</p></div>` : '';
+    const first = user.classes.findIndex(x => x.note || x.self) === ci;
+    const way = justNow && !pinned ? `<div class="fwd"><button class="btn btn-primary full" id="pin" data-a="pin" data-ci="${ci}">Guardar la postal en mi bitácora</button></div>`
+      : closing ? '<p><button class="btn btn-primary full" id="cnext" data-a="cnext">Continuar</button></p>'
+      : justNow ? '<p><button class="btn btn-primary full" id="doneNext" data-a="doneNext">Continuar</button></p>' : '';
+    return `<div class="pcq" id="handoffDone">${postcardEl(ci, { arriving: !pinned, pinned: justNow && pinned })}
+        ${first && pinned ? '<p class="small soft" id="tutorStamp">Tu primera conversación con tu profe tiene su estampilla en tu bitácora.</p>' : ''}
+        ${ending}${moreBox(ci, true)}</div>${way}`;
   }
   const h = buildFor(ci), url = h.fits ? C.handoff.url + encodeURIComponent(h.text) : C.handoff.url.split('?')[0];
   const solo = `<button class="btn btn-ghost full" id="tutorSolo" data-a="tutorSolo" data-ci="${ci}">Hoy prefiero seguir solo aquí</button>`;
