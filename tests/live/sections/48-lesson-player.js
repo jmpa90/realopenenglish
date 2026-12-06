@@ -6,7 +6,7 @@
    the learner to another browser; what a tap did is said in the bar and to a screen reader; weeks 1 to 4 have no
    notes on how a word is said; every control a finger taps is at least 48 px. */
 'use strict';
-const { assert, clean, firstRun, has, hasNot, more, open, seed, SET, snap } = require('../helpers');
+const { assert, BASE, clean, firstRun, has, hasNot, more, open, seed, SET, snap, stored } = require('../helpers');
 const { fakeSynth } = require('./24-audio-and-forward');
 
 const WHATSAPP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/24.20.79';
@@ -250,12 +250,22 @@ module.exports = {
 
     // The spoken class waits on home once his last two answers to it were «Hoy prefiero seguir solo aquí»: answers,
     // not classes. Class 3 ended without the offer (it was waiting on home already); class 4 does not bring it back.
+    // And «Recuerda» in week 1 (decision 13): class 3's phrases, learned yesterday, are due; class 1's and 2's,
+    // answered «Me acordé» yesterday, wait for their gap, though class 4's own list names class 1's.
     page = T.page = await open(T.browser, Object.assign({ userAgent: WHATSAPP }, PHONE));
-    const yesterday = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
-    await seed(page, { v: 2, name: 'Hernán', door: 'cero', about: 'me gusta el fútbol', topics: ['soccer'], interests: [], set: Object.assign({}, SET, { pace: 3 }), vals: {}, avatar: { b: '', w: {} },
-      classes: [1, 2, 3].map(k => Object.assign({ lesson: 'soccer-' + k, date: yesterday, values: {}, t: 'Una clase', n: 3 }, k < 3 ? { solo: 1 } : {})) });
+    await page.goto(BASE + '/');
+    const [d3, d2, d1, d0, n1, n2] = await page.evaluate(() => [-3, -2, -1, 0, 1, 2].map(k => YE.addDays(YEApp.today(), k)));
+    const ph = {};
+    for (let p = 1; p <= 3; p++) Object.assign(ph, { ['soccer-1.p' + p]: [d3, 2, n1, 0], ['soccer-2.p' + p]: [d2, 2, n1, 0], ['soccer-3.p' + p]: [d1, 1, d0, 0] });
+    await seed(page, { v: 2, name: 'Hernán', door: 'cero', about: 'me gusta el fútbol', topics: ['soccer'], interests: [], set: Object.assign({}, SET, { pace: 3 }), avatar: { b: '', w: {} }, ph,
+      vals: { soccer: { team: 'Colo-Colo', player: 'Alexis', big: "my team's games", quality: 'exciting', play: 'play on weekends', able: 'can' } },
+      classes: [1, 2, 3].map(k => Object.assign({ lesson: 'soccer-' + k, date: [d3, d2, d1][k - 1], values: {}, t: 'Una clase', n: 3 }, k < 3 ? { solo: 1 } : {})) });
     await page.locator('#classCard [data-a=start][data-v="soccer-4"]').click();
-    await walk(page, 'hernan class 4', { g: 'he', ext: '0' });
+    const c4 = await walk(page, 'hernan class 4', { g: 'he', ext: '0' });
+    assert.strictEqual(c4.seen.filter(t => t === 'recall').length, 3, 'Recuerda: ' + c4.seen.join(' '));
+    const after = (await stored(page)).ph;
+    assert.deepStrictEqual([1, 2, 3].map(k => after['soccer-' + k + '.p1'].slice(1, 3)), [[2, n1], [2, n1], [2, n2]], 'Recuerda brought back class 3, not class 1 or 2');
+    assert.deepStrictEqual((await stored(page)).rd, [d0, 3], 'three of the day\'s six');
     has(await page.locator('#cnext').innerText(), 'Listo, volver al inicio', 'class 4 ends without the spoken class');
     await page.locator('#cnext').click();
     await more(page);

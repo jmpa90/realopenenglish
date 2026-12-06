@@ -44,9 +44,91 @@ test('at most six phrases come back in a day, whatever is due', () => {
   assert.strictEqual(R.budget(u, today), 2);
   assert.strictEqual(R.recuerdaKeys(u, today, 5).length, 2);
   R.recall(u, 'soccer-2.p2', true, today); R.recall(u, 'soccer-2.p3', false, today);
-  assert.deepStrictEqual(R.recuerdaKeys(u, today, 5), [], 'six came back today: no more');
+  assert.strictEqual(R.budget(u, today), 0, 'six came back today');
+  // Six came back today: no new one. The one just answered «todavía no» may come back in the next class (it is one of
+  // the six; the coordinator's decision of 5 Dec 2026: a missed phrase returns in the next class, even the same day).
+  assert.deepStrictEqual(R.recuerdaKeys(u, today, 5), ['soccer-2.p3'], 'six came back today: no more, only the one missed');
+  R.recall(u, 'soccer-2.p3', true, today);
+  assert.deepStrictEqual(u.rd, [today, 6], 'asked twice, it counts once');
+  assert.deepStrictEqual(R.recuerdaKeys(u, today, 5), [], 'and then nothing more today');
   assert.strictEqual(R.budget(u, day(31)), 6, 'tomorrow is a new day; nothing was added for the days away');
   assert.ok(R.recuerdaKeys(u, day(31), 5).length === 3);
+});
+/* «Recuerda» from week 1 (the owner's feedback of 5 Dec 2026: "we're at class 6 and it keeps reviewing things from
+   class one"). Learner A's week 1 in her topic, five phrases a class, as the page plays it: what is due, then the
+   lesson's own list (content/lessons) only to fill in. Six classes over six days, over three days and in one day,
+   «Me acordé» but for a couple of «Todavía no». Class 6 is «Repaso», a review by design: it is not simulated. */
+const listedOf = (topic, k) => (JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'content', 'lessons', topic + '-' + k + '.json'), 'utf8')).review || [])
+  .map(r => r.lesson + '.' + r.phrase);
+function weekOne(topic, dayOfClass, misses) {
+  const u = YE.newProfile(), shown = [], seen = {};
+  for (let k = 1; k <= 5; k++) {
+    const d = dayOfClass(k), keys = R.recuerda(u, d, 1, [], listedOf(topic, k));
+    const row = keys.map((key, i) => {
+      const e = u.ph[key], fresh = e[0] === d && !R.answeredOn(u, key);
+      (seen[key] = seen[key] || []).push({ d, due: e[2] <= d, fresh, gap: e[1] });
+      const hit = !misses.includes(k + ':' + i);
+      R.recall(u, key, hit, d);
+      return { key, hit };
+    });
+    shown.push({ k, d, row, due: keys.filter(x => u.ph[x] && !R.answeredOn(u, x)).length });
+    u.classes.push({ lesson: topic + '-' + k, date: d, t: 'x', n: 5, values: {} });
+    for (let p = 1; p <= 5; p++) YE.learn(u, topic + '-' + k + '.p' + p, d);
+  }
+  return { u, shown, seen };
+}
+test('«Recuerda» from week 1: what is due, the latest classes first; class 1 does not come back in every class', () => {
+  const of = key => YE.lessonParts(key.slice(0, key.lastIndexOf('.'))).n;
+  const schedules = { 'six days': k => day(k - 1), 'three days, two a day': k => day(Math.floor((k - 1) / 2)), 'one day': () => day(0) };
+  for (const topic of ['pets', 'soccer', 'cooking']) for (const [when, dayOfClass] of Object.entries(schedules)) {
+    const { shown, seen } = weekOne(topic, dayOfClass, ['3:0', '4:1']), at = `${topic}, ${when}: `;
+    const list = c => shown[c - 1].row;
+    assert.ok(shown.slice(1).some(c => c.row.length), at + 'something comes back');
+    for (let c = 1; c < 5; c++) for (const x of list(c)) {
+      const back = list(c + 1).some(y => y.key === x.key);
+      // (a) a phrase answered «Me acordé» never returns in the next class; (c) one answered «Todavía no» does
+      if (x.hit) assert.ok(!back, `${at}${x.key}, «Me acordé» in class ${c}, back in class ${c + 1}`);
+      else assert.ok(back, `${at}${x.key}, «Todavía no» in class ${c}, not back in class ${c + 1}`);
+    }
+    for (const [key, s] of Object.entries(seen)) {
+      // (b) never before its gap: due, or learned that day and not asked yet (once); for a class-1 phrase the days
+      // between its returns grow after each «Me acordé»
+      s.forEach((x, i) => assert.ok(x.due || (x.fresh && !s.slice(0, i).some(y => y.d === x.d)), `${at}${key} came back before its gap: ${JSON.stringify(s)}`));
+      if (of(key) === 1) for (let i = 2; i < s.length; i++) assert.ok(YE.daysBetween(s[i - 1].d, s[i].d) >= YE.daysBetween(s[i - 2].d, s[i - 1].d), `${at}${key}: ${s.map(x => x.d).join(' ')}`);
+    }
+    // (d) at least as many from the latest class or two as from class 1, not counting a phrase missed in the class
+    // before (it comes back whatever its class: (c))
+    for (let c = 3; c <= 5; c++) {
+      const missed = new Set(list(c - 1).filter(x => !x.hit).map(x => x.key));
+      const one = list(c).filter(x => of(x.key) === 1 && !missed.has(x.key)).length, latest = list(c).filter(x => of(x.key) >= Math.max(2, c - 2) && of(x.key) < c).length;
+      assert.ok(latest >= one, `${at}class ${c}: ${one} from class 1, ${latest} from the latest classes`);
+    }
+    // the day's six and three due a class hold from week 1
+    const perDay = {};
+    for (const c of shown) { for (const x of c.row) (perDay[c.d] = perDay[c.d] || new Set()).add(x.key); assert.ok(c.row.length <= R.RECUERDA, at + 'class ' + c.k); }
+    for (const [d, keys] of Object.entries(perDay)) assert.ok(keys.size <= R.DAY_CAP, `${at}${keys.size} phrases on ${d}`);
+  }
+  // before: class 1's phrases came back in classes 2, 3, 4 and 5 of pets; now one of them a class at most, after its gap
+  const { shown } = weekOne('pets', k => day(k - 1), []);
+  assert.deepStrictEqual(shown.map(c => c.row.map(x => of(x.key))), [[], [1, 1, 1], [2, 2, 2], [3, 1, 3], [4, 1, 4]]);
+});
+test('«Recuerda» fills in from the lesson\'s list: only what is due or new today, the newest first, never twice a day', () => {
+  const u = learner(['pets-1']), d1 = day(0);
+  // the day of class 1, a second class: its phrases were learned today, so they may come back, once
+  const listed = ['pets-1.p1', 'pets-1.p2', 'pets-1.p3'];
+  assert.deepStrictEqual(R.recuerda(u, d1, 1, [], listed), ['pets-1.p1', 'pets-1.p2'], 'two at most when nothing is due');
+  R.recall(u, 'pets-1.p1', true, d1); R.recall(u, 'pets-1.p2', true, d1);
+  assert.deepStrictEqual(R.recuerda(u, d1, 1, [], listed), ['pets-1.p3'], 'not the ones asked today');
+  // the newest class first, a phrase that sleeps never, nor one the learner does not have
+  u.classes.push({ lesson: 'pets-2', date: d1, t: 'x', n: 3 }); ['p1', 'p2', 'p3'].forEach(p => YE.learn(u, 'pets-2.' + p, d1));
+  assert.deepStrictEqual(R.recuerda(u, d1, 1, [], ['pets-1.p3', 'pets-2.p2', 'pets-9.p1']), ['pets-2.p2', 'pets-1.p3']);
+  // the next day: what is due comes first and the list only fills up to two
+  const d2 = day(1);
+  assert.deepStrictEqual(R.recuerda(u, d2, 1, [], ['pets-1.p1']), ['pets-2.p1', 'pets-2.p2', 'pets-2.p3'], 'three due: the list waits (pets-1.p1 was answered «Me acordé»)');
+  assert.deepStrictEqual(R.recuerda(u, d2, 1, ['pets-2.p1', 'pets-2.p2'], []), ['pets-2.p3', 'pets-1.p3'], 'what was marked is not asked twice');
+  assert.deepStrictEqual(R.recuerda(u, d2, 1, [], ['pets-2.p3'], true), ['pets-2.p3'], 'a class played again takes no due phrase, only its own list');
+  u.ph['pets-2.p3'][1] = 32;
+  assert.ok(!R.recuerda(u, d2, 1, [], ['pets-2.p3'], true).length, 'a phrase that sleeps does not fill in');
 });
 test('a phrase known well sleeps until week 12, and one missed twice comes first', () => {
   const u = learner(['soccer-1', 'soccer-2']);

@@ -82,8 +82,8 @@ function recallCard() {
   if (user.log.some(e => e.d === today() && e.w === 'lesson')) return '';
   if (user.rc === today() && !(ui.rc && ui.rc.day === today() && ui.rc.i < ui.rc.items.length)) return '<div class="card quiet" id="recallCard"><b>Repaso de hoy: listo.</b> <span class="soft">Cuenta como tu inglés de hoy.</span></div>';
   if (!ui.rc || ui.rc.day !== today()) {
-    const u = L.planNext(user, C.cat, C.index).u;   // from week 4 within the six of a day (js/review.js)
-    const items = (u >= R.FROM_UNIT ? R.recuerdaKeys(user, today(), u) : L.duePhrases(user, today())).map(phraseByKey).filter(Boolean).slice(0, 3);
+    const u = L.planNext(user, C.cat, C.index).u;   // within the six of a day, from week 1 (js/review.js)
+    const items = R.recuerdaKeys(user, today(), u).map(phraseByKey).filter(Boolean).slice(0, 3);
     ui.rc = { day: today(), items, i: 0, shown: false };
   }
   const rc = ui.rc;

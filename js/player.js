@@ -76,18 +76,14 @@
         const seen = new Set();
         earlier.forEach(l => (l && l.words || []).forEach(w => { if (!seen.has(w.en.toLowerCase())) { seen.add(w.en.toLowerCase()); P.words0.push(w); } }));
       }
-      // Recuerda: first what the tutor or the learner marked in the last class, then the lesson's own review.
-      const marked = user.classes.length && !done ? App.markedForReview(user.classes.length - 1).marked.slice(0, 2) : [];
-      const seenKeys = new Set(marked.map(p => p.key));
-      // From week 4 the learner's own due phrases come next, from any topic, within the six of a day (js/review.js);
-      // the lesson's list fills in when little is due.
+      // Recuerda, the same from week 1 (js/review.js, YER.recuerda): first what the tutor or the learner marked in the
+      // last class, then the learner's own due phrases from any topic, within the six of a day; the lesson's own list
+      // only fills in when little is due, never with a phrase answered «Me acordé» whose gap has not passed.
       // A class picked up again keeps the ones it started with (P.rv), as a recall answered moves the queue.
-      const later = n >= L.unitSteps(YER.FROM_UNIT)[0].n;
-      P.rv = cur && cur.rv ? cur.rv : later && !done ? YER.recuerdaKeys(user, App.today(), L.unitOf(n), [...seenKeys]) : [];
-      const dueNow = P.rv.map(App.phraseByKey).filter(Boolean);
-      dueNow.forEach(p => seenKeys.add(p.key));
-      const own = App.uniqueRefs(lesson.review || [], 'phrases').filter(p => !seenKeys.has(p.key));
-      P.review = later ? marked.concat(dueNow, own.slice(0, Math.max(0, 2 - dueNow.length))).slice(0, 4) : marked.concat(own).slice(0, 4);
+      const marked = user.classes.length && !done ? App.markedForReview(user.classes.length - 1).marked.slice(0, 2) : [];
+      const listed = App.uniqueRefs(lesson.review || [], 'phrases');
+      P.rv = cur && cur.rv ? cur.rv : YER.recuerda(user, App.today(), L.unitOf(n), marked.map(p => p.key), listed.map(p => p.key), done);
+      P.review = marked.concat(P.rv.map(k => listed.find(p => p.key === k) || App.phraseByKey(k)).filter(Boolean)).slice(0, 4);
       // "¿Escuchaste alguna?" is for another day: minutes after the class that asked, nobody has heard anything yet.
       if (user.hunt && user.classes.length && !done && user.classes[user.classes.length - 1].date !== App.today()) S.push({ t: 'hunt' });
       if (!P.ni) S.push({ t: 'intro' });
@@ -139,7 +135,7 @@
         // A question is asked in the part that teaches its answer: q3 is in the core when a core phrase answers it.
         lesson.dialogue.forEach((q, k) => { if (ids.includes(q.answer)) { need(q, 'dialogue', ext); S.push({ t: 'talk', q: k, ext }); } });
         // From week 4, "Pregúntame tú": the learner asks a question of this part and the page answers with its reply.
-        const asks = later ? ids.map(ph).find(p => p.reply && /\?$/.test(p.en)) : null;
+        const asks = n >= L.unitSteps(YER.FROM_UNIT)[0].n ? ids.map(ph).find(p => p.reply && /\?$/.test(p.en)) : null;
         if (asks) { need(asks, 'phrases', ext); S.push({ t: 'askBack', p: asks.id, ext }); }
         // "Escucha a alguien": two other people talk, in the learner's words, with the Spanish hidden (from week 5).
         if (!ext && lesson.listen && L.unitOf(n) >= 5) S.push({ t: 'hear' });
@@ -158,7 +154,7 @@
   const mTopic = () => (L.builtOf(P.id) ? L.builtOf(P.id).b : P.topic), mWeek = () => (L.builtOf(P.id) ? L.builtOf(P.id).u : L.unitOf(P.n));   // js/metrics.js
   // Where the class is, kept on the phone at every step, so a reload or the back button loses nothing.
   const stash = () => (window.YEM && YEM.step(P.screens[P.i].t, mTopic(), mWeek()), App.writeLocal(App.LKEY, { id: P.id, i: P.i, len: P.screens.length, known: P.known, ext: P.ext, cp: P.cp, ask: P.ask, needG: P.needG, pre: P.pre, conf: P.conf, gq: P.gq, ni: P.ni,
-    bl: P.lesson.built ? P.lesson : undefined, rv: P.rv && P.rv.length ? P.rv : undefined }));
+    bl: P.lesson.built ? P.lesson : undefined, rv: P.rv }));
   // A question whose answer is said in neutral words (a name the learner skipped) is not asked: «¿Quién es tu
   // artista favorito?» answered with «Me gusta mi música» would put words in their mouth.
   const skippedTalk = s => s.t === 'talk' && s.q != null && L.isSkipped(P.lesson.phrases.find(x => x.id === P.lesson.dialogue[s.q].answer), V());

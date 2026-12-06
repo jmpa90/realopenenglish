@@ -63,7 +63,7 @@ async function builtLesson(id, fresh) {
   const out = { format: 2, id, topic: '', lesson: 0, kind: 'checkpoint', level: 'a0', built: b.b === 'vuelta' ? 'repaso' : b.b, back: b.b === 'vuelta', unit: b.u,
     light, title_es: text[0], goal_es: text[1], review: [], dialogue: [], ask: null };
   if (c && Array.isArray(c.refs)) return Object.assign(out, { review: c.refs, dialogue: c.qs || [], ask: c.ask || null });
-  const later = b.u >= R.FROM_UNIT;   // weeks 1 to 3 keep the review they were built with
+  const later = b.u >= R.FROM_UNIT;   // weeks 1 to 3: Tu repaso and Tu minuto as built for them (js/review.js)
   if (b.b !== 'minuto') {
     const seen = new Set();
     for (const key of b.b === 'vuelta' ? R.vueltaKeys(user) : later ? R.repasoKeys(user, today(), b.u) : L.repasoKeys(user, today())) {

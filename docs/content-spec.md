@@ -89,7 +89,7 @@ setting (section 8).
 | 1 | ¿Te pasó? (from the learner's second lesson) | Three chips, one per thing the last lesson asked them to listen for: "¿Escuchaste alguna?". A yes records the milestone `caught_word` the first time | the last lesson's `hunt` |
 | 2 | Tu clase de hoy | Title and what the learner will be able to say, in Spanish | `title_es`, `goal_es` |
 | 3 | Cuéntame de ti | The learner answers 2 to 4 questions in Spanish by tapping options; at most one asks for a name, typed or dictated. Answers are saved and reused | `slots` |
-| 4 | Recuerda (from session 2) | Two or three earlier phrases: Spanish cue, the learner says it, then sees and hears it, and taps "me acordé" or "todavía no" | `review` |
+| 4 | Recuerda (from session 2) | Two or three earlier phrases: Spanish cue, the learner says it, then sees and hears it, and taps "me acordé" or "todavía no". The learner's own due phrases come first; the lesson's list fills in (course plan, decision 13) | `review` |
 | 5 | Inténtalo primero (doors 2 and 3) | Each new phrase as a Spanish cue first; the learner tries it and taps "lo sabía" or "todavía no". Known phrases are skipped in step 6 | `phrases` |
 | 6 | Escucha y repite | One phrase per screen: Spanish meaning, English, respelling, audio slow then normal, the learner repeats. New words of that phrase listed below | `phrases`, `words` |
 | 7 | Fíjate | One point about a pattern, shown in the learner's own phrase (a word to tap, a place to tap, or piece by piece over the Spanish), and one sound with its letters marked | `tip`, `sound` |
@@ -270,7 +270,7 @@ optional. Unknown fields are errors.
 | `hunt` | list | Exactly 3 things to listen for during the week |
 | `exercises` | list | 5 or 6 exercises |
 | `dialogue` | list | Exactly 3 questions the page asks aloud |
-| `review` | list | From session 2: 2 or 3 earlier phrases to recall. Absent in session 1 |
+| `review` | list | From session 2: 2 or 3 earlier phrases to recall, played when the learner has few due ones (course plan, decision 13). Absent in session 1 |
 
 A **checkpoint** has `format`, `id`, `topic`, `lesson`, `kind`, `level`, `title_es`, `goal_es`, and only two
 content fields: `review` and `dialogue` (4.2). It has no slots: it uses the learner's saved answers.
