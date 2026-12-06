@@ -1,0 +1,75 @@
+{
+ "format": 2,
+ "topics": [
+  {
+   "id": "gen-beekeeping",
+   "kind": "hobby",
+   "name_es": "Apicultura",
+   "emoji": "🐝",
+   "sessions": 3,
+   "search_en": [
+    "beekeeping for beginners",
+    "inside a beehive",
+    "honey bees"
+   ],
+   "keywords": [
+    "apicultura",
+    "abeja*",
+    "colmena*",
+    "panal*",
+    "polen",
+    "miel de abeja",
+    "apicol*",
+    "poliniz*",
+    "apiterapia",
+    "extraccion de miel"
+   ],
+   "generated": true,
+   "path": "content/generated/gen-beekeeping/",
+   "lessons": [
+    1,
+    2,
+    3
+   ],
+   "added": "2026-12-03",
+   "row": "beekeeping"
+  },
+  {
+   "id": "gen-digital-marketing",
+   "kind": "job",
+   "name_es": "Marketing digital",
+   "emoji": "📈",
+   "sessions": 3,
+   "search_en": [
+    "digital marketing explained",
+    "social media marketing tips"
+   ],
+   "keywords": [
+    "marketing digital",
+    "marketing online",
+    "community manager",
+    "social media manager",
+    "seo",
+    "posicionamiento web",
+    "publicidad digital",
+    "anuncios digitales",
+    "branding",
+    "email marketing",
+    "marketing de contenidos",
+    "estrategia digital",
+    "google ads",
+    "embudo de ventas",
+    "copywriting",
+    "growth marketing"
+   ],
+   "generated": true,
+   "path": "content/generated/gen-digital-marketing/",
+   "lessons": [
+    1,
+    2,
+    3
+   ],
+   "added": "2026-12-05"
+  }
+ ]
+}

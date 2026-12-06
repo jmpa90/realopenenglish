@@ -667,13 +667,23 @@ test('where an interest goes: the topic itself, a broad topic plus a request, a 
    it (js/app/setup.js, obMatch, mirrored here): the topics, the interest row, the lines the topics screen says
    ([topic or 'row:<id>' or '' for nothing, their words, 1 when something is asked for]) and what is asked of the
    lesson generator, in order. */
-function firstRunOf(text) {
-  const place = YE.placeText(text, cat, interests), topics = place.topics.slice(0, 8), rows = place.rows.slice(0, 1);
-  const own = YE.finds(text, cat, place.rowSpans).filter(o => topics.includes(o.t)).concat(YE.findRows(text, interests).filter(o => rows.includes(o.t.slice(4))))
-    .concat(YE.strays(text, cat, interests)).slice(0, 12);
+function firstRunOf(text, c) {
+  c = c || cat;
+  const place = YE.placeText(text, c, interests), { topics, later } = YE.firstRunTopics(place.topics, '', 8), rows = place.rows.slice(0, 1);
+  const found = YE.finds(text, c, place.rowSpans);
+  const own = found.filter(o => topics.includes(o.t)).concat(YE.findRows(text, interests).filter(o => rows.includes(o.t.slice(4))))
+    .concat(YE.strays(text, c, interests)).slice(0, 12);
   const u = YE.newProfile(); u.name = 'Ana'; u.about = text; u.topics = topics; u.interests = rows; u.own = own; u.unmatched = !topics.length && !rows.length;
-  return { topics, rows, lines: own.map(o => [o.t, o.w, o.b]), asked: YE.genWants(u).map(w => w.body), u };
+  return { topics, later, laterLines: found.filter(o => later.includes(o.t)).map(o => [o.t, o.w, o.b]), rows, lines: own.map(o => [o.t, o.w, o.b]), asked: YE.genWants(u).map(w => w.body), u };
 }
+/* The catalogue the page reads on the live site: the shipped one with the generated topics merged in (L.mergeGenerated).
+   tests/fixtures/live-generated-catalogue.json is the site's content/generated/catalogue.json as served on 6 Dec 2026
+   (Apicultura and Marketing digital); tester round 3 found M6 only with it (the shipped list alone hides it). */
+const liveCat = () => {
+  const c = JSON.parse(JSON.stringify(cat));
+  YE.mergeGenerated(c, { lessons: {} }, JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'live-generated-catalogue.json'), 'utf8')));
+  return c;
+};
 const TWO = [
   // A: a little English, digital marketing, classical music, cats, an AWS certification, data, cooking, travel, series
   ['marketing digital', { topics: ['office'], lines: [['office', 'Marketing digital', 1]], asked: [{ text: 'Marketing digital', near: 'office' }] }],
@@ -731,6 +741,38 @@ test('the two learners: every interest in their own words has a place, and what 
   r = firstRunOf('conspiraciones y ovnis');
   assert.ok(r.u.unmatched);
   assert.deepStrictEqual(r.asked, [{ text: 'Conspiraciones' }, { text: 'Ovnis' }], 'each in his words, never the sentence too');
+});
+test('tester round 3, M6: with the live catalogue one interest takes one topic, and no topic past eight goes without a word', () => {
+  const live = liveCat();
+  assert.ok(live.topics.some(t => t.id === 'gen-digital-marketing' && t.keywords.includes('marketing digital')), 'the live shape: a topic written for «marketing digital»');
+  // A's whole sentence: «marketing digital» is her own topic now, not also the office topic's broad «marketing»; so
+  // «series» keeps its place among the eight, and nothing is asked for (her topic exists).
+  const A_SAYS = 'Trabajo en marketing digital, me gusta la música clásica y mis gatos. Estoy estudiando para la certificación de AWS, análisis de datos, SQL y Python. Me gusta cocinar, viajar y ver series';
+  let r = firstRunOf(A_SAYS, live);
+  assert.deepStrictEqual(r.topics, ['data-science', 'music', 'gen-digital-marketing', 'pets', 'programming', 'cooking', 'travel', 'movies-series']);
+  assert.deepStrictEqual(r.later, []);
+  assert.deepStrictEqual(r.lines, [['data-science', 'Análisis de datos', 0], ['music', 'Música clásica', 0], ['gen-digital-marketing', 'Marketing digital', 0], ['pets', 'Gatos', 0],
+    ['programming', 'AWS', 0], ['cooking', 'Cocinar', 0], ['travel', 'Viajar', 0], ['movies-series', 'Series', 0]]);
+  assert.deepStrictEqual(r.asked, []);
+  for (const text of ['trabajo en marketing digital', 'marketing digital']) assert.deepStrictEqual(firstRunOf(text, live).topics, ['gen-digital-marketing'], text);
+  // The office topic still takes what is its own beside it (two words of hers, so it comes first), and «marketing»
+  // alone is still its broad match.
+  r = firstRunOf('trabajo en una oficina de marketing digital', live);
+  assert.deepStrictEqual(r.topics, ['office', 'gen-digital-marketing']);
+  assert.deepStrictEqual(r.lines, [['office', 'Oficina', 0], ['gen-digital-marketing', 'Marketing digital', 0]]);
+  assert.deepStrictEqual(firstRunOf('trabajo en marketing', live).lines, [['office', 'Marketing', 1]]);
+  // A ninth topic: kept for later, with her words for it, never dropped without a word (js/app/setup.js says it).
+  r = firstRunOf(A_SAYS + '. También me gusta el fútbol', live);
+  assert.strictEqual(r.topics.length, 8);
+  assert.deepStrictEqual(r.later, ['soccer']);
+  assert.deepStrictEqual(r.laterLines, [['soccer', 'Fútbol', 0]]);
+  assert.deepStrictEqual(YE.firstRunTopics(['a', 'b', 'c'], 'c', 2), { topics: ['c', 'a'], later: ['b'] }, 'the topic page the learner came from goes first');
+  // Words two topics match alike (the same words, keywords of the same length) go to the first of them only.
+  const twin = JSON.parse(JSON.stringify(live));
+  YE.mergeGenerated(twin, { lessons: {} }, { topics: [{ id: 'gen-tv-series', kind: 'hobby', name_es: 'Series de TV', emoji: '📺', path: 'content/generated/gen-tv-series/', lessons: [1, 2, 3], keywords: ['serie*'] }] });
+  const both = YE.matchTopics('me gusta ver series', twin);
+  assert.strictEqual(both.length, 2, 'both topics match the word: ' + both);
+  assert.deepStrictEqual(firstRunOf('me gusta ver series', twin).topics, [both[0]]);
 });
 test('tester round 2: a pet that died is never a topic; names of several words; a skipped name says neutral words', () => {
   // r2b: "Tuve una perra que se llamaba Kira, murió el año pasado." matches pets, but pets is never her topic or class.

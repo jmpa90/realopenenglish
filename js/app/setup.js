@@ -13,14 +13,14 @@ let ob = null;
 const PRE_TOPIC = (() => { try { const v = new URLSearchParams(location.search).get('empezar') || ''; return /^[a-z][a-z0-9-]{1,30}$/.test(v) ? v : ''; } catch (e) { return ''; } })();
 const preTopic = () => (PRE_TOPIC && C.cat && C.cat.topics.some(t => t.id === PRE_TOPIC && t.kind !== 'generic') ? PRE_TOPIC : '');
 const obSteps = () => (ob.v1 ? ['v1'] : []).concat(['name', 'about', 'topics']);
-const obSave = () => { if (ob) writeLocal(SKEY, { step: ob.step, v1: ob.v1, name: ob.name, door: ob.door, about: ob.about, topics: ob.topics, interests: ob.interests, finds: ob.finds, pre: ob.pre,
+const obSave = () => { if (ob) writeLocal(SKEY, { step: ob.step, v1: ob.v1, name: ob.name, door: ob.door, about: ob.about, topics: ob.topics, later: ob.later, interests: ob.interests, finds: ob.finds, pre: ob.pre,
   unmatched: ob.unmatched, picker: ob.picker, matchedFor: ob.matchedFor, petPick: ob.petPick }); };
 function startOnboarding(from, saved) {
   ob = { step: 0, v1: !!from, name: from ? from.name : (account && account.display_name) || '', door: from ? from.door : '',
-    about: from ? from.about : '', topics: [], interests: [], finds: [], unmatched: false, picker: false, matchedFor: null, pre: from ? '' : preTopic() };
+    about: from ? from.about : '', topics: [], later: [], interests: [], finds: [], unmatched: false, picker: false, matchedFor: null, pre: from ? '' : preTopic() };
   if (saved && typeof saved === 'object' && typeof saved.name === 'string') {   // a first run that was left half-way
     for (const k of ['name', 'about', 'door']) if (typeof saved[k] === 'string') ob[k] = saved[k];
-    for (const k of ['topics', 'interests']) if (Array.isArray(saved[k])) ob[k] = saved[k].filter(x => typeof x === 'string');
+    for (const k of ['topics', 'later', 'interests']) if (Array.isArray(saved[k])) ob[k] = saved[k].filter(x => typeof x === 'string');
     if (Array.isArray(saved.finds)) ob.finds = saved.finds.filter(o => o && typeof o.w === 'string' && typeof o.t === 'string').map(o => ({ t: o.t, w: o.w.slice(0, 40), b: o.b ? 1 : 0 }));
     if (typeof saved.pre === 'string' && !ob.pre) ob.pre = saved.pre;
     ob.v1 = ob.v1 || !!saved.v1; ob.unmatched = !!saved.unmatched; ob.picker = !!saved.picker; ob.petPick = !!saved.petPick; ob.matchedFor = typeof saved.matchedFor === 'string' ? saved.matchedFor : null;
@@ -66,6 +66,11 @@ const OB = {
       : o.b ? `${l}. <span class="soft">Si podemos, además te preparamos clases propias y te avisamos.</span>` : l + '.'; }).filter(Boolean)
       // a row with no words of the learner's to quote (the animals liked after a pet died): said all the same
       .concat(rows.filter(r => !obFinds().some(o => o.t === 'row:' + r.id)).map(r => `Lo vemos en <span><span aria-hidden="true">⭐</span> ${esc(r.name_es)}</span>, con tres clases generales. <span class="soft">${only ? 'Después seguimos con tu día a día. ' : ''}Si podemos, además te preparamos clases propias y te avisamos.</span>`));
+    /* Past the first eight topics, nothing goes without a word (tester round 3, M6): each is said in the learner's
+       words, left for later, with «Sumarlo ahora» right there. */
+    const later = (ob.later || []).filter(id => !ob.topics.includes(id) && topic(id)).map(id => { const o = (ob.finds || []).find(x => x.t === id);
+      return `${o ? `«${esc(o.w)}» → ` : ''}${topicLabelPlain(id)}: lo dejamos para más adelante, para no empezar con tantos temas. <span class="soft">Lo sumas cuando quieras en «Sobre mí».</span> <button class="link small" data-a="obLater" data-v="${id}">Sumarlo ahora</button>`; });
+    said.push(...later);
     const stray = obFinds().filter(o => !o.t).map(o => `«${esc(o.w)}»`), list = stray.length > 1 ? stray.slice(0, -1).join(', ') + ' y ' + stray[stray.length - 1] : stray[0];
     const pronto = ob.topics.some(id => !hasAny(id)) || (rows.length && !hasAny('my-interest'));
     const first = firstTopic(), several = ob.topics.length + rows.length > 1;
@@ -94,7 +99,8 @@ views.onb = () => {
       <button class="btn btn-primary grow" id="obNext" data-a="obNext" ${obOk() ? '' : 'disabled'}>${last ? 'Empezar mi primera clase' : 'Continuar'}</button></div>
       <p class="small soft why" id="offWhy" ${obWhy() ? '' : 'hidden'}>${esc(obWhy())}</p></div>`;
 };
-// Up to eight topics: everything the learner wrote that has a topic stays theirs (the two learners, 5 Dec 2026).
+// Up to eight topics: everything the learner wrote that has a topic stays theirs (the two learners, 5 Dec 2026). Past
+// eight, the rest is said and offered on the topics screen (ob.later; tester round 3, M6).
 const OB_TOPICS = 8;
 function obMatch() {
   if (ob.matchedFor === ob.about) return;
@@ -104,12 +110,14 @@ function obMatch() {
   const gone = L.petGone({ about: ob.about, gates: {} }), place = L.placeText(ob.about, C.cat, C.interests), all = place.topics;
   const t = all.filter(id => id !== 'pets' || !gone), liked = gone && all.includes('pets') ? L.likedAnimals(ob.about) : '';
   const r = (liked ? [liked] : []).concat(place.rows.filter(row => !t.some(id => topic(id).row === row) && row !== liked));   // a topic written for the row wins
-  ob.topics = t.slice(0, OB_TOPICS); ob.interests = r.slice(0, 1);
-  if (ob.pre) ob.topics = [ob.pre].concat(ob.topics.filter(id => id !== ob.pre)).slice(0, OB_TOPICS);   // the topic page the learner came from
+  const first = L.firstRunTopics(t, ob.pre, OB_TOPICS);   // ob.pre: the topic page the learner came from, first
+  ob.topics = first.topics; ob.later = first.later; ob.interests = r.slice(0, 1);
   // The learner's own words for each match, and the items that matched nothing: said on the next screen, kept with the profile.
-  ob.finds = L.finds(ob.about, C.cat, place.rowSpans).filter(o => ob.topics.includes(o.t) && (o.t !== 'pets' || !gone))
+  const found = L.finds(ob.about, C.cat, place.rowSpans).filter(o => o.t !== 'pets' || !gone);
+  ob.finds = found.filter(o => ob.topics.includes(o.t))
     .concat(L.findRows(ob.about, C.interests).filter(o => ob.interests.includes(o.t.slice(4))))
-    .concat(L.strays(ob.about, C.cat, C.interests)).slice(0, 12);
+    .concat(L.strays(ob.about, C.cat, C.interests)).slice(0, 12)
+    .concat(found.filter(o => ob.later.includes(o.t)));   // the topics past the first eight: their lines say where they wait
   ob.unmatched = ob.about.trim().length > 0 && !t.length && !r.length;   // spec 7.2: kept for the owner
   ob.picker = !ob.topics.length && !r.length; ob.matchedFor = ob.about;
 }
@@ -136,6 +144,7 @@ A.obPick = () => { ob.about = ob.about.trim(); ob.step++; obMatch(); ob.unmatche
 A.obPicker = () => { ob.picker = true; render(true); };
 A.obDrop = el => { ob.topics = ob.topics.filter(x => x !== el.dataset.v); if (!ob.topics.length && !ob.interests.length) ob.picker = true; render(true); };
 A.obDropRow = el => { ob.interests = ob.interests.filter(x => x !== el.dataset.v); if (!ob.topics.length && !ob.interests.length) ob.picker = true; render(true); };
+A.obLater = el => { const id = el.dataset.v; if (!ob.topics.includes(id)) ob.topics = ob.topics.concat(id); render(true); };
 A.obToggle = el => { const id = el.dataset.v; ob.topics = ob.topics.includes(id) ? ob.topics.filter(x => x !== id) : ob.topics.concat(id); if (id === 'pets') ob.petPick = ob.topics.includes(id); render(true); };
 async function obFinish() {
   finishing = true;

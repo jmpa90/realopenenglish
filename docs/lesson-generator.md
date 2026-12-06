@@ -148,7 +148,10 @@ so a catalogue change that moves one fails CI until this table is updated with i
   nothing: "«Conspiraciones» → todavía no tengo clases sobre eso. Lo anotamos y, si podemos, te las preparamos."; when
   nothing at all matched, the screen names them ("Todavía no tengo clases sobre «Guerra» y «Conspiraciones»") above
   the list to choose from. Up to eight topics are kept (it was five: a learner who wrote eleven interests lost three
-  without a word).
+  without a word). One interest takes one topic: words that a topic written for them matches («marketing digital»)
+  are that topic's, not also the office topic's broad «marketing» (`placeText`; tester round 3, M6). A topic past the
+  eighth is never dropped without a word: its line says, in the learner's words, that it is left for later, with
+  «Sumarlo ahora» beside it.
 - **Kept** in the profile (`user.own`: words, topic, broad or not) and shown under «Sobre mí → Mis temas» ("Lo que
   escribiste") and, for a broad match, on home under the next class.
 - **While the topic is written** (`queued`, `running`), on home, next to the next class and never under «Más

@@ -92,5 +92,47 @@ module.exports = {
     await page.waitForSelector('#screen, [data-a=gateAns]');
     p = await stored(page);
     assert.deepStrictEqual(p.topics, ['data-science', 'music', 'office', 'pets', 'programming', 'cooking', 'travel', 'movies-series']);
+    await page.context().close();
+
+    /* A again, with the catalogue the live site serves (tester round 3, M6): a topic written for «marketing digital»
+       joins the shipped ones (tests/fixtures/live-generated-catalogue.json). Her words take that topic only, not also
+       the office topic's broad «marketing», so «Series» keeps its place among the eight. */
+    page = T.page = await open(browser);
+    await liveGenerated(page.context());
+    t = await topicsScreen(page, 'Sofía', A_SAYS);
+    assert.strictEqual(await page.locator('[data-a=obDrop]').count(), 8, 'eight topics with the live catalogue too');
+    for (const s of ['«Marketing digital» → lo vemos en 📈 Marketing digital.', '«Series» → lo vemos en 🎬 Series y películas.']) has(t, s);
+    hasNot(t, 'Oficina y administración', 'one interest, one topic'); hasNot(t, 'más adelante');
+    assert.strictEqual(await page.locator('#obFinds p').count(), 8, 'one line for each thing she wrote');
+    await btn(page, 'Empezar mi primera clase');
+    await page.waitForSelector('#screen, [data-a=gateAns]');
+    assert.deepStrictEqual((await stored(page)).topics, ['data-science', 'music', 'gen-digital-marketing', 'pets', 'programming', 'cooking', 'travel', 'movies-series']);
+    await page.context().close();
+    // A ninth topic is never dropped without a word: said in her words, left for later, and one tap takes it now.
+    page = T.page = await open(browser);
+    await liveGenerated(page.context());
+    t = await topicsScreen(page, 'Sofía', A_SAYS + '. También me gusta el fútbol');
+    assert.strictEqual(await page.locator('[data-a=obDrop]').count(), 8);
+    has(t, '«Fútbol» → ⚽ Fútbol: lo dejamos para más adelante, para no empezar con tantos temas. Lo sumas cuando quieras en «Sobre mí».');
+    await targets(page, 'topics of A with a ninth topic');
+    await btn(page, 'Sumarlo ahora');
+    await page.locator('[data-a=obDrop][data-v=soccer]').waitFor();
+    t = await clean(page, 'topics of A, the ninth taken');
+    has(t, '«Fútbol» → lo vemos en ⚽ Fútbol.'); hasNot(t, 'más adelante');
+    await btn(page, 'Empezar mi primera clase');
+    await page.waitForSelector('#screen, [data-a=gateAns]');
+    p = await stored(page);
+    assert.ok(p.topics.length === 9 && p.topics.includes('soccer') && p.own.some(o => o.t === 'soccer' && o.w === 'Fútbol'), 'the ninth is hers, with her words: ' + p.topics);
   }
 };
+// The live site's generated topics (as section 28 serves its own): the catalogue as served on 6 Dec 2026, and their
+// lessons from a hand-made topic's, so nothing is asked of the generator and no file is missing.
+async function liveGenerated(ctx) {
+  const gen = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'fixtures', 'live-generated-catalogue.json'), 'utf8');
+  await ctx.route('**/content/generated/catalogue.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: gen }));
+  await ctx.route('**/content/generated/gen-*/*.json', async r => {
+    const [, id, n] = /\/(gen-[a-z0-9-]+)-(\d+)\.json$/.exec(r.request().url());
+    const body = (await (await ctx.request.get(`${BASE}/content/lessons/soccer-${n}.json`)).text()).split('"soccer-').join(`"${id}-`).replace('"topic": "soccer"', `"topic": "${id}"`);
+    return r.fulfill({ status: 200, contentType: 'application/json', body });
+  });
+}

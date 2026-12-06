@@ -88,15 +88,28 @@
   }
   /* Where a whole text goes: its topics and interest rows, in the order of matchTopics and matchInterests, where words
      that a longer keyword of the other list covers count for that one only: «ciencia ficción» is the reading topic,
-     not the row of science; «la segunda guerra mundial» is the row of history, not soccer's «mundial». */
+     not the row of science; «la segunda guerra mundial» is the row of history, not soccer's «mundial». So between two
+     topics: one interest takes one topic. «Marketing digital», a topic written for those words, takes them from the
+     office topic's broad «marketing», and words two topics match alike go to the first (tester round 3, M6). */
   function placeText(text, catalogue, interests) {
     const W = textWords(text);
     const of = (ids, list) => ids.map(id => ({ id, hits: wordHits(W, (list.find(x => x.id === id) || {}).keywords || []) }));
     const th = of(matchTopics(text, catalogue), catalogue.topics), rh = of(matchInterests(text, interests), interests.rows);
     const covered = (h, others) => others.some(o => o.hits.some(x => x.k > h.k && x.i <= h.i && h.i + h.k <= x.i + x.k));
     const keep = (mine, others) => mine.filter(m => !m.hits.length || !m.hits.every(h => covered(h, others))).map(m => m.id);
-    const rows = keep(rh, th);
-    return { topics: keep(th, rh), rows, rowSpans: rh.filter(r => rows.includes(r.id)).flatMap(r => r.hits.map(h => ({ i: h.i, k: h.k }))) };
+    const rows = keep(rh, th), topics = [];
+    for (const m of th) {
+      const taken = h => covered(h, rh.concat(th.filter(o => o !== m))) || th.some(o => topics.includes(o.id) && o.hits.some(x => x.i === h.i && x.k === h.k));
+      if (!m.hits.length || !m.hits.every(taken)) topics.push(m.id);
+    }
+    return { topics, rows, rowSpans: rh.filter(r => rows.includes(r.id)).flatMap(r => r.hits.map(h => ({ i: h.i, k: h.k }))) };
+  }
+  /* The topics a first run starts with (js/app/setup.js): the topic page the learner came from first (pre), then the
+     order of placeText, up to max. The rest (later) is never dropped without a word: the topics screen says it in the
+     learner's words and offers it there (tester round 3, M6). */
+  function firstRunTopics(ids, pre, max) {
+    const order = pre ? [pre].concat(ids.filter(id => id !== pre)) : ids.slice();
+    return { topics: order.slice(0, max), later: order.slice(max) };
   }
 
   /* ---------- Words that went nowhere ---------- */
@@ -221,6 +234,6 @@
     return next && (now || g.tried !== day) ? { want: next, quiet: false } : null;
   }
 
-  return Object.assign(YE, { textWords, finds, findRows, placeText, strays, ownFromAbout, genWants, genNext, genReport,
+  return Object.assign(YE, { textWords, finds, findRows, placeText, firstRunTopics, strays, ownFromAbout, genWants, genNext, genReport,
     GEN_WAIT, GEN_AGAIN, GEN_BAD, genOpen, genAsk });
 });
