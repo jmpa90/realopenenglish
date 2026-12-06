@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* Every English text the page can say that does not depend on what a learner types: each phrase, question, reply,
-   word and example of every lesson, in every combination of its choice slots (and "he's"/"she's", "his"/"her",
+   word and example of every lesson, in every combination of its choice slots, and the lines of the surprise
+   postcards (and "he's"/"she's", "his"/"her",
    and every interest of the generic topic). A text with a typed name ({petname}, {name}) is left to the phone's
    own voice.
 
@@ -64,6 +65,17 @@ function lesson(raw, rows) {
   }
 }
 const readJSON = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+/* The surprise postcards (content/postcards.json, played by js/app/bitacora.js on «Hoy» and in «Mi bitácora», outside
+   any class, so their texts go to the shared index the page loads at start): every card under any key of the file
+   ("topics" today, "categories" or another tomorrow) is {"l": [[English, Spanish], ...]}. Returns the English lines. */
+function postcardLines(v, found) {
+  if (Array.isArray(v)) v.forEach(x => postcardLines(x, found));
+  else if (v && typeof v === 'object') {
+    if (Array.isArray(v.l)) for (const pair of v.l) { if (Array.isArray(pair) && typeof pair[0] === 'string') found.push(pair[0]); }
+    for (const [k, x] of Object.entries(v)) if (k !== 'l') postcardLines(x, found);
+  }
+  return found;
+}
 async function main() {
   const site = (process.argv.includes('--site') ? process.argv[process.argv.indexOf('--site') + 1] : '').replace(/\/$/, '');
   const interests = readJSON(path.join(ROOT, 'content', 'interests.json'));
@@ -71,6 +83,9 @@ async function main() {
   for (const t of templates(interests, new Set())) add(t);
   for (const t of templates(readJSON(path.join(ROOT, 'content', 'catalogue.json')), new Set())) add(t);
   EXTRA.forEach(t => add(t));
+  const cards = path.join(ROOT, 'content', 'postcards.json');
+  let postcards = 0;
+  if (fs.existsSync(cards)) for (const t of postcardLines(readJSON(cards), [])) { add(t); postcards++; }
   const dir = path.join(ROOT, 'content', 'lessons');
   for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.json')).sort()) lesson(readJSON(path.join(dir, f)), rows);
   let generated = 0;
@@ -87,7 +102,7 @@ async function main() {
     } catch (e) { process.stderr.write(`generated topics not read: ${e.message}\n`); }
   }
   const sentences = [...out].map(([id, v]) => (v.voice === 'b' ? { id, text: v.text, voice: 'b' } : { id, text: v.text })).sort((a, b) => (a.id < b.id ? -1 : 1));
-  process.stderr.write(`${sentences.length} sentences; ${skipped.typed} templates with a typed name left to the phone's voice; ${generated} generated lessons read\n`);
+  process.stderr.write(`${sentences.length} sentences; ${skipped.typed} templates with a typed name left to the phone's voice; ${generated} generated lessons read; ${postcards} postcard lines\n`);
   if (skipped.tooMany.length) { process.stderr.write('too many combinations:\n' + [...new Set(skipped.tooMany)].join('\n') + '\n'); process.exit(1); }
   process.stdout.write(JSON.stringify({ count: sentences.length, sentences, groups: Object.fromEntries(Object.entries(groups).map(([k, v]) => [k, [...v].sort()])) }) + '\n');
 }
