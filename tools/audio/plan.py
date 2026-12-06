@@ -65,6 +65,7 @@ def main():
     ap.add_argument('--parts', nargs='*', default=[]); ap.add_argument('--all', action='store_true', help='plan: render everything again')
     ap.add_argument('--run-key', default='', help='plan: the name of this run\'s part files')
     ap.add_argument('--adopt', nargs='*', default=[], help='plan: part files of an earlier run whose publish did not happen')
+    ap.add_argument('--redo', default='', help='plan: keys to render again although they are rendered (comma-separated)')
     a = ap.parse_args()
     site = a.site.rstrip('/')
     doc = json.loads(Path(a.sentences).read_text())
@@ -80,7 +81,8 @@ def main():
             part = get(url, tries=2)
             if part and isinstance(part.get('timings'), dict) and any(k not in indexed for k in part['timings']):
                 have.update(part['timings']); carried.append(url)   # a part already in the indexes is done with
-        todo = [s for s in doc['sentences'] if a.all or s['id'] not in have]
+        redo = {x.strip() for x in a.redo.split(',') if x.strip()}
+        todo = [s for s in doc['sentences'] if a.all or s['id'] not in have or s['id'] in redo]
         (out / 'todo.json').write_text(json.dumps({'sentences': todo}, ensure_ascii=False))
         shards = min(MAX_SHARDS, math.ceil(len(todo) / PER_SHARD))
         mine = [f'{base}parts/{a.run_key}-{k}.json' for k in range(shards)]
@@ -130,7 +132,7 @@ def main():
     # Loudness of every file, as tools/audio/measure.py measured it in each render job, added up with what the
     # site already has for this version: audio/<version>/loudness.json (docs/audio-loudness.md).
     fresh = [p for p in (get(u[:-len('.json')] + '-loudness.json', tries=2) for u in a.parts) if p]
-    merged = loudness_merge(fresh + [get(f'{site}/audio/{VER}/loudness.json')]) if fresh else None
+    merged = loudness_merge(fresh, get(f'{site}/audio/{VER}/loudness.json')) if fresh else None
     if merged:
         (site_dir / 'loudness.json').write_text(json.dumps(merged, separators=(',', ':')))
         al = merged['groups'].get('all', {})
@@ -141,13 +143,61 @@ def main():
     print(f'changed={changed}')
 
 
-def loudness_merge(reports):
-    """One distribution from several tools/audio/measure.py reports: histograms added, min and max kept, the
-    median read from the histogram (to 0.25 LU)."""
-    reports = [r for r in reports if isinstance(r, dict) and r.get('version') == VER and isinstance(r.get('groups'), dict)]
-    if not reports:
+def loudness_report(readings, limits):
+    """The distribution of {file: [lufs, true peak]}, as tools/audio/measure.py writes it."""
+    import statistics
+    lo, hi, ceiling = limits['lufs'][0], limits['lufs'][1], limits['true_peak_max']
+    groups, outside = {}, []
+    for name, (i, tp) in sorted(readings.items()):
+        ext, speed = name.rsplit('.', 1)[1], 'slow' if name.rsplit('.', 1)[0].endswith('-s') else 'normal'
+        for key in ('all', ext, f'{ext} {speed}'):
+            g = groups.setdefault(key, {'lufs': [], 'tp': []})
+            g['lufs'].append(i); g['tp'].append(tp)
+        if not lo <= i <= hi or tp > ceiling:
+            outside.append({'file': name, 'lufs': i, 'tp': tp})
+
+    def summary(v):
+        v = sorted(v)
+        hist = {}
+        for x in v:
+            b = f'{(x * 4 // 1) / 4:.2f}'
+            hist[b] = hist.get(b, 0) + 1
+        return {'count': len(v), 'min': v[0], 'median': round(statistics.median(v), 2), 'max': v[-1], 'hist': hist}
+    return {'version': VER, 'limits': limits, 'groups': {k: {'lufs': summary(g['lufs']), 'tp': summary(g['tp'])} for k, g in groups.items()},
+            'outside': outside, 'readings': readings}
+
+
+def loudness_merge(fresh, old=None):
+    """One distribution from the tools/audio/measure.py reports of this run's jobs and the site's report so far:
+    histograms added, min and max kept, the median read from the histogram (to 0.25 LU). A file measured again (a
+    sentence rendered again) takes its old reading out of the site's report where that reading is known, i.e. when
+    it was outside the limits."""
+    ok = lambda r: isinstance(r, dict) and r.get('version') == VER and isinstance(r.get('groups'), dict)
+    fresh = [r for r in fresh if ok(r)]
+    if not fresh:
         return None
-    groups = {}
+    again = {f for r in fresh for f in r.get('files', [])}
+    old = old if ok(old) else {'groups': {}, 'outside': []}
+    if isinstance(old.get('readings'), dict):   # every file's reading is known: the fresh ones replace theirs
+        readings = dict(old['readings'])
+        for r in fresh:
+            readings.update(r.get('readings', {}))
+        return loudness_report(readings, fresh[0].get('limits'))
+    for o in [o for o in old.get('outside', []) if o['file'] in again]:
+        old['outside'].remove(o)
+        ext = o['file'].rsplit('.', 1)[1]
+        for key in ('all', ext, f"{ext} {'slow' if o['file'].rsplit('.', 1)[0].endswith('-s') else 'normal'}"):
+            g = old['groups'].get(key, {}).get('lufs', {})
+            b = f"{(o['lufs'] * 4 // 1) / 4:.2f}"
+            if g.get('hist', {}).get(b):
+                g['hist'][b] -= 1
+                g['count'] -= 1
+                bins = sorted(float(k) for k, n in g['hist'].items() if n)
+                if bins and g.get('max') == o['lufs']:
+                    g['max'] = min(bins[-1] + 0.25, max(bins[-1], *[x['lufs'] for x in old['outside']], -99))
+                if bins and g.get('min') == o['lufs']:
+                    g['min'] = bins[0]
+    groups, reports = {}, fresh + [old]
     for r in reports:
         for key, g in r['groups'].items():
             m = groups.setdefault(key, {'lufs': {'count': 0, 'hist': {}}, 'tp': {'count': 0, 'hist': {}}})
@@ -168,7 +218,7 @@ def loudness_merge(reports):
                 if seen >= half:
                     d['median'] = round(float(b) + 0.125, 2)
                     break
-    return {'version': VER, 'limits': reports[0].get('limits'), 'groups': groups,
+    return {'version': VER, 'limits': fresh[0].get('limits'), 'groups': groups,
             'outside': [o for r in reports for o in r.get('outside', [])][:200]}
 
 

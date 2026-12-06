@@ -49,6 +49,7 @@
       -17.0,
       -15.0
     ],
+    "guard": 0.25,
     "why": "Phones played k1 and k2 too quietly (k2: -24.9 to -22.4 LUFS, median -23.5, true peaks -5 to -9 dBTP). Every file is -16 LUFS integrated within 1 LU and at most -1.5 dBTP true peak, in both formats (EBU R128): aimed at -15.9 so that the MP3, which reads about 0.3 dB lower than the Opus file, and the Opus file both land near -16. tools/audio/measure.py checks every file after the render and fails the job otherwise (docs/audio-loudness.md)."
   },
   "formats": [

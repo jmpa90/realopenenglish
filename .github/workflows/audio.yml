@@ -13,6 +13,10 @@ on:
         description: Part files of an earlier run whose publish never ran, as RUNID-ATTEMPT:JOBS (e.g. 47528101332-1:20)
         type: string
         default: ''
+      redo:
+        description: Sentence keys to render again although they are rendered, comma-separated (a file outside the loudness limits)
+        type: string
+        default: ''
   push:
     branches: [main]
     paths: ['content/**', 'js/logic.js', 'js/audiokey.js', 'tools/audio/**', '.github/workflows/audio.yml']
@@ -50,6 +54,7 @@ jobs:
         id: plan
         env:
           ADOPT_INPUT: ${{ inputs.adopt }}
+          REDO_INPUT: ${{ inputs.redo }}
         run: |
           V="$(python3 -c "import json; print(json.load(open('tools/audio/pins.json'))['version'])")"
           echo "version=$V" >> "$GITHUB_OUTPUT"
@@ -67,7 +72,7 @@ jobs:
             [ -n "$1" ] && python3 -c "import sys; k, n = sys.argv[1].split(':'); print(' '.join('$SITE_URL/audio/%s/parts/%s-%d.json' % (sys.argv[2], k, i) for i in range(int(n))))" "$1" "$V"
           }
           python3 tools/audio/plan.py plan --sentences all.json --site "$SITE_URL" --out work --run-key "$RUN_KEY" \
-            --adopt $(adopt "$ADOPT_INPUT") ${{ inputs.all && '--all' || '' }} >> "$GITHUB_OUTPUT"
+            --adopt $(adopt "$ADOPT_INPUT") --redo "$REDO_INPUT" ${{ inputs.all && '--all' || '' }} >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         if: steps.plan.outputs.stale != '1'
@@ -126,6 +131,7 @@ jobs:
       # Every file this job made, measured on its own (EBU R128); one outside the pinned loudness fails the job, and
       # then nothing of it is uploaded (its sentences keep the phone's voice until a run that passes).
       - name: Measure every file
+        shell: bash   # with pipefail: the measurement's failure is the step's, not tee's success
         run: |
           "$RUNNER_TEMP/venv/bin/python" tools/audio/measure.py out/f --out out/loudness.json | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
@@ -157,6 +163,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Indexes and manifest
         id: pub
+        shell: bash
         env:
           SHARDS: ${{ needs.plan.outputs.shards }}
         run: |
@@ -174,6 +181,8 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
       - name: Upload
         if: steps.pub.outputs.changed != '0'
+        env:
+          REDO_INPUT: ${{ inputs.redo }}
         run: |
           V="${{ needs.plan.outputs.version }}"
           aws s3 cp --only-show-errors tools/audio/LICENSE-Kokoro-82M.txt "s3://$SITE_BUCKET/audio/$V/LICENSE.txt" --content-type "text/plain; charset=utf-8" --cache-control "public, max-age=86400"
@@ -187,4 +196,6 @@ jobs:
             aws s3 cp --only-show-errors work/site/loudness.json "s3://$SITE_BUCKET/audio/$V/loudness.json" --content-type application/json --cache-control "public, max-age=300"
           fi
           aws s3 cp --only-show-errors work/site/pending.json "s3://$SITE_BUCKET/audio/$V/pending.json" --content-type application/json --cache-control no-cache
-          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/audio/$V/manifest.json" "/audio/$V/idx/*" "/audio/$V/pending.json" "/audio/$V/loudness.json" --query Invalidation.Id --output text
+          # Files rendered again (redo) have the same address as before: the copies at the edge go too.
+          REDO_PATHS="$(python3 -c "import sys; print(' '.join('/audio/$V/f/%s-*' % k.strip() for k in sys.argv[1].split(',') if k.strip()))" "$REDO_INPUT")"
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/audio/$V/manifest.json" "/audio/$V/idx/*" "/audio/$V/pending.json" "/audio/$V/loudness.json" $REDO_PATHS --query Invalidation.Id --output text
