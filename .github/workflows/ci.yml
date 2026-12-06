@@ -69,6 +69,7 @@ jobs:
           node tests/pwa.test.js
           node tests/sounds.test.js
           node tests/metrics.test.js
+          node tests/bitacora.test.js
 
   # The browser walk (tests/live_check.js) against the local server, in Playwright's own Chromium, WebKit and
   # Firefox: the phones and the tablet in the engine they have, and a desktop window in all three. Linux WebKit is

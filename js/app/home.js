@@ -1,4 +1,4 @@
-/* Home ("Hoy"): the next class, the day, the log.
+/* Home ("Hoy"): today's page with the next class (js/app/bitacora.js), the day, the log.
    Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope. */
 'use strict';
 /* ---------- Home ---------- */
@@ -183,7 +183,6 @@ A.saidAll = () => go('frases');   // not data-a=tab: the tabs are found by that
 views.hoy = () => {
   const h = new Date().getHours(), last = user.classes.length - 1, c = last >= 0 ? user.classes[last] : null;
   const pending = c && !c.note && !c.self;
-  const when = user.when && user.when.split('|')[0] >= today() ? user.when.split('|') : null;
   const a = myAnimal();
   /* One clearly primary next step, the next class; everything else waits, closed, under «Más opciones»
      (tester round 2). What the tutor's summary said about the last class stays on home, also after a reload. */
@@ -195,12 +194,17 @@ views.hoy = () => {
   // its ending right after the taps (the owner, 5 Dec 2026: after the talk "everything dies there"; a reload of
   // WhatsApp's browser lands here).
   const first = !!(pending && c.w) || (ui.noted === last && !!c && !!(c.note || c.self));
+  /* Today's page is home (docs/ux-bitacora.md, js/app/bitacora.js): the day, today's stamps or the frame where the next
+     one goes, and inside the page the class to take. The heading is the day; the greeting stays beside the animal. The
+     week strip of days is gone (the owner, 6 Dec 2026): it showed an empty box for a day without English. */
+  const plan = L.planNext(user, C.cat, C.index), offer = !!readLocal(LKEY) || !plan.finished;
   return `${first ? tutorFlow(last) : ''}<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver sus recuerdos.">${avatarPic(a.id, 'md')}</button>` : ''}
-      <h2 class="q">${h < 12 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'}, ${esc(user.name)}</h2></div>
+      <p class="hi">${h < 12 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'}, ${esc(user.name)}</p></div>
       ${ui.flash ? `<div class="notice">${ui.flash}</div>` : ''}
-      <div class="side"><div class="days"><p class="small soft">Tus días con inglés esta semana${when ? ' · Quedamos ' + (when[0] === today() ? 'hoy ' : 'mañana ') + esc(when[1]) : ''}</p>${weekStrip()}</div>${saidBlock()}</div>
+      ${gen.kind === 'new' ? gen.html : ''}${todayPage({ first, offer, card: classCard() })}
+      <div class="side">${saidBlock()}</div>
       ${!first && c && (c.note || c.self) ? tutorFlow(last) : ''}
-      ${gen.kind === 'new' ? gen.html : ''}${classCard()}${unitHome()}${gen.kind === 'new' ? '' : gen.html}${own}
+      ${unitHome()}${gen.kind === 'new' ? '' : gen.html}${own}
       ${more.trim() ? `<p class="more-row"><button class="btn btn-quiet full" id="moreBtn" data-a="more" aria-expanded="${!!ui.more}" aria-controls="moreOpts">${ui.more ? 'Menos opciones' : 'Más opciones'}</button></p>
         ${ui.more ? `<div id="moreOpts">${more}</div>` : ''}` : ''}`;
 };

@@ -1,0 +1,117 @@
+/* «Mi bitácora» on the page (docs/ux-bitacora.md): today's page, which is home, and the ritual that closes every class
+   (the stamp settles into today's page by itself; the learner taps «Timbrar» and the postmark strikes under their
+   finger: one thunk, one haptic, one line in their own voice). The stamps are read from the profile by js/bitacora.js
+   (window.YEB) and drawn by stamps.js; nothing is stored for them.
+   Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope. */
+'use strict';
+const B = window.YEB;
+const bitaCtx = () => ({ cat: C.cat, row: user && user.interests.length ? interestRow() : null });
+const bitaStamps = () => B.stampsOf(user, bitaCtx());
+const motionOff = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+/* A stamp on the page: the picture and, once it has its date, the postmark over it (compact on a small stamp). One
+   labelled picture (role img): its caption and postmark are inside it, so nothing is read twice.
+   o: {undated, small, cls, strike: the postmark strikes now, hidden: inside a control that has its own name} */
+function stampEl(s, o) {
+  o = o || {};
+  const tilt = B.tiltOf(s), svg = ST.stamp(s);
+  const pm = o.undated ? '' : `<span class="pm${o.small ? ' compact' : ''}${o.strike ? ' strike' : ''}">${ST.postmark({ day: B.pmDay(s.d), year: B.pmYear(s.d), bottom: 'SEMANA ' + s.u, seed: s.seed, waves: !o.small })}</span>`;
+  const label = o.hidden ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(B.labelOf(s, { undated: o.undated }))}"`;
+  return `<span class="st ${s.kind}${o.small ? ' sm' : ''}${o.cls ? ' ' + o.cls : ''}" style="--tilt:${(tilt * 0.35).toFixed(2)}deg"${label}>${svg}${pm}</span>`;
+}
+// The place of a stamp on a page: a frame drawn in dots until the stamp is in it.
+const frameEl = (inner, id) => `<div class="framewrap"${id ? ` id="${id}"` : ''}><div class="frame${inner ? ' full' : ''}">${inner || '<span class="frame-txt">Aquí va la estampilla de tu clase de hoy</span>'}</div></div>`;
+// A page's header: the day, and where the class of that day sits. The heading is the screen's h1, or an h2 when
+// something else comes first on the screen (the welcome back from the tutor).
+function pageHead(day, place, tag) {
+  const h = tag || 'h1';
+  return `<header class="date"><${h} id="pageH"><span class="wd">${esc(B.cap(B.weekday(day)))}</span> <span class="dm">${esc(B.dayMonth(day))}</span></${h}>
+    ${place ? `<p class="pill">${esc(place)}</p>` : ''}</header>`;
+}
+/* The line a class leaves: «Ya puedo decir:» and its phrase, the one the learner was asked to say to someone (a phrase
+   with a name they gave, else the first), with its listen button; a week's review, «De vuelta» and Tu repaso leave a
+   sentence of their own. {en, es, key} or {text}. */
+function sayOf(ci) {
+  const c = user.classes[ci], text = B.lineOf(c.lesson);
+  if (text) return { text };
+  const info = classInfo(ci);
+  if (!info.phrases.length) return { text: '' };
+  const l = info.lesson, named = l && l.phrases.slice(0, c.n || 5).find(p => L.slotsIn(p.en).some(k => ((l.slots || []).find(x => x.id === k) || {}).type === 'name'));
+  const want = named ? L.phraseKey(l.id, named.id) : '';
+  const p = info.phrases.find(x => x.key === user.say) || info.phrases.find(x => x.key === want) || info.phrases[0];
+  return { en: p.en, es: p.es, key: p.key };
+}
+function sayLine(ci) {
+  const ln = sayOf(ci);
+  if (ln.text != null) return ln.text ? `<p class="said-only">${esc(ln.text)}</p>` : '';
+  return `<p class="said">Ya puedo decir:</p><div class="said-row"><div><p class="en" lang="en">${esc(ln.en)}</p><p class="es">${esc(ln.es)}</p></div>
+    <button class="play" data-a="play" data-t="${esc(ln.en)}" data-m="both" aria-label="Escuchar: ${esc(ln.en)}">${icon('volume-2')}</button></div>`;
+}
+// The English of the day besides its classes, in the margin: «También: una canción (entendí algo)».
+const marksEl = day => { const m = B.marksOf(user, day); return m.length ? `<div class="marks">${m.map(x => `<p class="mark">${icon(x.icon)}<span>También: ${esc(x.text)}</span></p>`).join('')}</div>` : ''; };
+
+/* ---------- Today's page, the top of «Hoy» ----------
+   The day and where it is; the stamps of today's classes, each with its line (two classes are cut by a dashed line);
+   before a class, the frame where its stamp will go; the marks of the day; and what comes next (o.card: the class to
+   take, from home.js). There is no calendar: a day without English leaves nothing anywhere. */
+function todayPage(o) {
+  o = o || {};
+  const day = today(), mine = bitaStamps().filter(s => s.d === day);
+  const place = mine.length ? B.placeOf(mine[mine.length - 1].lesson) : '';
+  const when = user.when && user.when.split('|')[0] >= day ? user.when.split('|') : null;
+  const stamps = mine.map((s, i) => `${i ? '<hr class="cut">' : ''}${frameEl(stampEl(s))}<div class="entry">${sayLine(s.ci)}</div>`).join('');
+  return `<section class="page today" id="todayPage" aria-labelledby="pageH"><span class="ribbon" aria-hidden="true"></span>${pageHead(day, place, o.first ? 'h2' : 'h1')}
+    ${when ? `<p class="small soft" id="whenLine">Quedamos ${when[0] === day ? 'hoy' : 'mañana'} ${esc(when[1])}</p>` : ''}
+    ${stamps || (o.offer ? frameEl('') : '')}${marksEl(day)}
+    ${o.card ? `<div class="${mine.length ? 'later' : 'next'}">${o.card}</div>` : ''}</section>`;
+}
+
+/* ---------- The ritual: the last screen of a class (js/player-end.js, step 'done') ----------
+   Still the class's last screen (no tabs), on today's page. ui.ritual: 'new' while the stamp waits for its date (it
+   settled into the frame by itself), 'struck' once the learner tapped «Timbrar». A class played again keeps the stamp
+   of its first day, already struck. o: {after: what the class leaves besides its line (the result of a review, its
+   phrases), onward: the label of the button that goes on}. */
+function ritual(ci, o) {
+  o = o || {};
+  const c = user.classes[ci], s = bitaStamps().find(x => x.ci === ci);
+  if (!c || !s) return '';
+  const fresh = ui.ritual === 'new', struck = !fresh, now = struck && ui.struckAt && Date.now() - ui.struckAt < 1500;
+  const old = c.date !== today() ? `<p class="small soft" id="hadStamp">Esta clase ya tiene su estampilla, del ${esc(B.longDay(c.date))}.</p>` : '';
+  const art = fresh ? stampEl(s, { undated: true, cls: 'land' }) : stampEl(s, { strike: now });
+  // Its cue once struck (sounds.js): a review with its result (Tu repaso, a week's), a special stamp, a class.
+  const cue = s.kind === 'special' ? 'keepsake' : L.builtOf(c.lesson) || (C.lessons[c.lesson] || {}).kind === 'checkpoint' ? 'week' : 'done';
+  return `<div id="cdone" class="ritual" data-cue="${cue}"><section class="page today" aria-labelledby="pageH"><span class="ribbon" aria-hidden="true"></span>
+      ${pageHead(c.date, B.placeOf(c.lesson))}${frameEl(art, 'framewrap')}
+      ${struck ? `${old}<div class="entry${now ? ' rise' : ''}" id="sayLine">${sayLine(ci)}</div>${o.after || ''}` : ''}</section>
+    <div class="fwd">${fresh ? `<p class="lead">${s.kind === 'week' ? `La estampilla de tu semana ${s.u}` : s.kind === 'special' ? 'Tu estampilla de hoy: de vuelta' : 'Tu estampilla de hoy'}</p>
+      <button class="btn btn-primary full" id="strike" data-a="strike">Timbrar con la fecha de hoy</button>`
+      : `<button class="btn btn-primary full" id="cnext" data-a="cnext">${esc(o.onward || 'Continuar')}</button>`}</div></div>`;
+}
+// What a screen reader hears when the postmark strikes (the screen is drawn again, so the words go to one live line).
+const bitaLive = (() => { let el = null; return text => {
+  if (!el) { el = document.createElement('div'); el.className = 'vh'; el.id = 'bitaLive'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = ''; setTimeout(() => { el.textContent = text; }, 80);
+}; })();
+/* «Timbrar»: the learner's own tap strikes the postmark. The thunk and the haptic happen under the finger (the hidden
+   switch of sounds.js on an iPhone, a 20 ms pulse on Android); the screen changes a moment after, once the tap is
+   over (else the switch would leave before it was toggled). The page's own cue follows (sounds.js, afterRender). */
+A.strike = () => {
+  if (ui.view !== 'class' || ui.ritual !== 'new') return;
+  const ci = ui.ci;
+  sfxPlay('stamp');
+  ui.ritual = 'struck'; ui.struckAt = Date.now();
+  setTimeout(() => {
+    if (ui.view !== 'class' || ui.ci !== ci) return;
+    render(true);
+    const w = $('framewrap'); if (w && !motionOff()) w.classList.add('thud');
+    const ln = sayOf(ci), b = $('cnext'), at = $('sayLine');
+    bitaLive(`Timbrada con la fecha de hoy. ${ln.text || (ln.en ? 'Ya puedes decir: ' + ln.en : '')}`);
+    if (b) try { b.focus({ preventScroll: true }); } catch (e) {}
+    if (at) at.scrollIntoView({ block: 'nearest', behavior: motionOff() ? 'auto' : 'smooth' });
+  }, 30);
+};
+// The haptic of «Timbrar» and of «Me pasó» sits under the finger before the tap (an iPhone gives one only for a real
+// tap on a switch: sounds.js, sfxArm).
+afterRender.push(() => {
+  const b = $('strike'); if (b) sfxArm(b, 'stamp');
+  document.querySelectorAll('#view [data-a=ms]').forEach(m => sfxArm(m, 'keepsake'));
+});

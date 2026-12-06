@@ -19,7 +19,8 @@ module.exports = {
     let s = await page.evaluate(() => ({ ctx: !!window.YESfx.state.ctx, why: window.YESfx.whyNot('step'), names: window.YESfx.names }));
     assert.strictEqual(s.ctx, false, 'no audio before the first tap');
     assert.ok(['no-gesture', 'no-audio'].includes(s.why), 'before a tap a cue is skipped: ' + s.why);
-    assert.deepStrictEqual(s.names, ['tap', 'step', 'said', 'done', 'week', 'keepsake', 'ready']);
+    // 'stamp' joined the seven with «Mi bitácora» (docs/ux-bitacora.md): the thunk of the postmark struck at «Timbrar».
+    assert.deepStrictEqual(s.names, ['tap', 'step', 'said', 'done', 'week', 'keepsake', 'ready', 'stamp']);
     for (const n of s.names) for (const ext of ['webm', 'mp3']) {
       const r = await page.request.get(`${BASE}/assets/sounds/${n}.${ext}`);
       assert.strictEqual(r.status(), 200, `${n}.${ext} is served`);
@@ -48,8 +49,10 @@ module.exports = {
     await page.evaluate(() => window.YESfx.played.splice(0));
     await startClass(page, 'pets-1', { gate: { id: 'yes' } });
     const names = (await played(page)).map(x => x.split(':')[0]);
-    for (const n of ['said', 'step', 'done']) assert.ok(names.includes(n), `the class asks for «${n}»: ${names}`);
-    assert.ok(names.every(n => ['tap', 'said', 'step', 'done'].includes(n)), 'only those cues in a first class: ' + names);
+    // A class ends with its stamp (docs/ux-bitacora.md): «Timbrar» asks for the thunk, and the class's «done» follows it.
+    for (const n of ['said', 'step', 'stamp', 'done']) assert.ok(names.includes(n), `the class asks for «${n}»: ${names}`);
+    assert.ok(names.every(n => ['tap', 'said', 'step', 'stamp', 'done'].includes(n)), 'only those cues in a first class: ' + names);
+    assert.ok(names.indexOf('stamp') < names.lastIndexOf('done') && names.filter(n => n === 'done').length === 1, 'the thunk, then the class\'s cue, once: ' + names);
     // 6. WhatsApp's browser: taps make no audio at all.
     const wa = await open(T.browser, { userAgent: WHATSAPP });
     await wa.goto(BASE + '/');

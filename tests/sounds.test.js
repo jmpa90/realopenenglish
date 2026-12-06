@@ -48,7 +48,8 @@ test('nothing before the first tap, then a cue plays once its file is in', async
   p.fire('pointerdown');
   await flush(); await flush(); await flush();
   assert.strictEqual(p.ctx.state, 'running');
-  assert.strictEqual(Object.keys(p.T.sfx.buf).length, 7, 'the seven files are fetched after the tap');
+  // Eight since «Mi bitácora» (docs/ux-bitacora.md): the thunk of the postmark, «stamp», joined the seven cues.
+  assert.strictEqual(Object.keys(p.T.sfx.buf).length, 8, 'the eight files are fetched after the tap');
   assert.strictEqual(p.T.sfxPlay('step'), '');
   assert.strictEqual(p.started.length, 1);
   assert.deepStrictEqual(p.buzz, [8], 'the same moment vibrates');
@@ -114,6 +115,51 @@ test('a class finished: «done»; a review with its result: «week»; each once'
   p.view.querySelector = s => (s === '#cdone' || s === '#cpResult' ? {} : null);
   run();
   assert.strictEqual(p.T.sfx.played[p.T.sfx.played.length - 1].name, 'week');
+});
+test('the end of a class on today\'s page: nothing while the stamp waits, its cue 0.4 s after «Timbrar», at once when played again', async () => {
+  const p = page(); p.fire('pointerdown'); await flush(); await flush(); await flush();
+  const run = () => p.sb.afterRender.forEach(f => f());
+  let strike = true;
+  const end = { dataset: { cue: 'done' } };
+  p.view.querySelector = s => (s === '#cdone' ? end : s === '#strike' && strike ? {} : null);
+  p.sb.ui = { view: 'class', fresh: true, ritual: 'new' };
+  run(); run();
+  assert.strictEqual(p.T.sfx.played.length, 0, 'the stamp settles in silence: no cue before the strike');
+  assert.strictEqual(p.T.sfxPlay('stamp'), '', 'the thunk at the tap');
+  assert.strictEqual(JSON.stringify(p.buzz), '[[20]]', 'and one 20 ms pulse on Android');
+  strike = false; p.sb.ui.ritual = 'struck'; p.sb.ui.struckAt = Date.now();
+  const at = [];
+  p.ctx.createBufferSource = () => ({ connect() {}, start(t) { at.push(t); }, stop() {} });
+  run(); run();
+  assert.strictEqual(p.T.sfx.played.map(x => x.name).join(), 'stamp,done', 'then the class\'s own cue, once');
+  assert.ok(Math.abs(at[0] - 0.4) < 1e-9, 'scheduled 0.4 s after the thunk: ' + at[0]);
+  // a special stamp («De vuelta») has the keepsake's cue; a class played again, struck already, has its cue at once
+  p.sb.ui = { view: 'hoy' }; run();
+  p.T.sfx.last = ''; end.dataset.cue = 'keepsake';
+  p.sb.ui = { view: 'class', fresh: true, ritual: '', struckAt: 0 };
+  run();
+  assert.strictEqual(p.T.sfx.played[p.T.sfx.played.length - 1].name, 'keepsake');
+  assert.strictEqual(at[at.length - 1], 0, 'at once');
+});
+test('the iPhone\'s haptic: a hidden switch under the tap, only on an iPhone, with sounds on', async () => {
+  const made = [];
+  const elOf = tag => ({ tag, attrs: {}, kids: [], dataset: {}, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener() {}, appendChild(k) { this.kids.push(k); }, querySelector() { return this.kids.find(k => k.className === 'hx') || null; } });
+  const arm = o => {
+    const p = page(o);
+    p.sb.document.createElement = tag => { const e = elOf(tag); made.push(e); if (tag === 'audio') e.canPlayType = () => 'probably'; return e; };
+    const el = elOf('button');
+    vm.runInContext('this.arm = sfxArm', p.sb);
+    p.sb.arm(el, 'stamp');
+    return el;
+  };
+  const ios = arm({ ios: true });
+  assert.strictEqual(ios.kids.length, 1, 'one label over the control');
+  const label = ios.kids[0], sw = label.kids[0];
+  assert.deepStrictEqual([label.tag, label.className, label.attrs['aria-hidden'], sw.tag, sw.type, 'switch' in sw.attrs, sw.tabIndex], ['label', 'hx', 'true', 'input', 'checkbox', true, -1]);
+  assert.strictEqual(ios.dataset.hx, 'stamp');
+  assert.strictEqual(ios.querySelector(), label);
+  assert.strictEqual(arm({ ios: false }).kids.length, 0, 'not on other phones (Android vibrates)');
+  assert.strictEqual(arm({ ios: true, set: { sfx: 0 } }).kids.length, 0, 'not with «Sonidos» off');
 });
 test('your topic is ready: a chime once per topic, only once heard', async () => {
   const p = page();
