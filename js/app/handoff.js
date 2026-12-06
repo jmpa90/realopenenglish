@@ -42,9 +42,11 @@ function postcardEl(ci, o) {
       ${!at('ok').length && !at('review').length ? '<p>No alcanzaron a ver las frases esta vez.</p>' : ''}
       ${c.note.comment ? `<p>Tu profe anotó: «${esc(c.note.comment)}» Se lo recuerdo la próxima vez que conversen.</p>` : ''}`
     : `<p>Anotado. ${esc(noteLine(c))}</p>${hard ? `<p class="small">La que más te costó: <b>${esc(hard.en.replace(/[.]$/, ''))}</b>. Vuelve en tu próximo repaso.</p>` : ''}`;
-  const s = user.classes.findIndex(x => x.note || x.self) === ci ? B.specialsOf(user).find(x => x.sp === 'tutor') : null;
+  const s = user.classes.findIndex(x => x.note || x.self) === ci ? bitaSpecials().find(x => x.sp === 'tutor') : null;
+  // A later talk's postcard carries the tutor's stamp as a plain one, with no date: the special stamp is the first talk's.
+  const plain = C.stamps ? ST.art({ file: C.stamps.tutor.file, shape: 'special' }, C.stamps) : ST.stamp({ kind: 'special', text: 'Postal', icon: 'star', caption: 'POSTAL' });
   const box = s ? (o.arriving ? '<span class="frame pc-empty" aria-hidden="true"></span>' : stampEl(s, { small: true, cls: o.pinned ? 'land' : '' }))
-    : `<span class="pc-plain" aria-hidden="true">${ST.stamp({ kind: 'class', motif: 'talk', caption: 'POSTAL' })}</span>`;
+    : `<span class="pc-plain" aria-hidden="true">${plain}</span>`;
   return `<article class="postcard${o.arriving ? ' arriving' : ''}${o.pinned ? ' pinned' : ''}" aria-labelledby="pcH${ci}"><span class="tape" aria-hidden="true"></span>
     <div class="pc-msg"><h3 id="pcH${ci}">${c.note ? 'Postal de tu profe' : 'Tu conversación con tu profe'}</h3>${msg}</div>
     <div class="pc-side"><div class="pc-box">${box}</div><p class="pc-to">Para: ${esc(user.name)}<br>Mi bitácora</p></div></article>`;

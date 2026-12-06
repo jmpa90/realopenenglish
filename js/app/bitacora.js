@@ -5,18 +5,20 @@
    Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope. */
 'use strict';
 const B = window.YEB;
-const bitaCtx = () => ({ cat: C.cat, row: user && user.interests.length ? interestRow() : null });
+const bitaCtx = () => ({ cat: C.cat, row: user && user.interests.length ? interestRow() : null, art: C.stamps });
 const bitaStamps = () => B.stampsOf(user, bitaCtx());
+const bitaSpecials = () => B.specialsOf(user, bitaCtx());
 const motionOff = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 /* A stamp on the page: the picture and, once it has its date, the postmark over it (compact on a small stamp). One
-   labelled picture (role img): its caption and postmark are inside it, so nothing is read twice.
+   labelled picture (role img): its caption and postmark are inside it, so nothing is read twice. The picture is
+   phase 5's file (stamps.js, art); a small stamp waits until it is near the screen.
    o: {undated, small, cls, strike: the postmark strikes now, hidden: inside a control that has its own name} */
 function stampEl(s, o) {
   o = o || {};
-  const tilt = B.tiltOf(s), svg = ST.stamp(s);
+  const tilt = B.tiltOf(s), svg = s.file ? ST.art(s, C.stamps, { lazy: o.small }) : ST.stamp(s);
   const pm = o.undated ? '' : `<span class="pm${o.small ? ' compact' : ''}${o.strike ? ' strike' : ''}">${ST.postmark({ day: B.pmDay(s.d), year: B.pmYear(s.d), bottom: 'SEMANA ' + s.u, seed: s.seed, waves: !o.small })}</span>`;
   const label = o.hidden ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(B.labelOf(s, { undated: o.undated }))}"`;
-  return `<span class="st ${s.kind}${o.small ? ' sm' : ''}${o.cls ? ' ' + o.cls : ''}" style="--tilt:${(tilt * 0.35).toFixed(2)}deg"${label}>${svg}${pm}</span>`;
+  return `<span class="st ${s.kind}${s.type ? ' typed' : ''}${o.small ? ' sm' : ''}${o.cls ? ' ' + o.cls : ''}" style="--tilt:${(tilt * 0.35).toFixed(2)}deg"${label}>${svg}${pm}</span>`;
 }
 // The place of a stamp on a page: a frame drawn in dots until the stamp is in it.
 const frameEl = (inner, id) => `<div class="framewrap"${id ? ` id="${id}"` : ''}><div class="frame${inner ? ' full' : ''}">${inner || '<span class="frame-txt">Aquí va la estampilla de tu clase de hoy</span>'}</div></div>`;
@@ -48,11 +50,11 @@ function sayLine(ci) {
 }
 // A special stamp (js/bitacora.js, specialsOf): a moment lived or the first talk with the tutor, small. o.land: it lands now.
 function specialEl(pred, o) {
-  const s = B.specialsOf(user).find(pred);
+  const s = bitaSpecials().find(pred);
   return s ? stampEl(s, { small: true, cls: o && o.land ? 'land' : '' }) : '';
 }
 // The special stamps of a day, with what each was and the learner's words for it.
-const alsoEl = (day, lead) => { const sp = B.specialsOf(user).filter(s => s.d === day);
+const alsoEl = (day, lead) => { const sp = bitaSpecials().filter(s => s.d === day);
   return sp.length ? `<div class="also"><p class="small soft">${lead}</p>${sp.map(s => `<div class="also-row">${stampEl(s, { small: true })}
     <div><p><b>${esc(B.cap(s.what))}</b></p>${s.w ? `<p class="small soft">«${esc(s.w)}»</p>` : ''}</div></div>`).join('')}</div>` : ''; };
 // The English of the day besides its classes, in the margin: «También: una canción (entendí algo)».

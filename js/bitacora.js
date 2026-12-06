@@ -30,17 +30,14 @@
   const kindOf = id => { const w = L.whereOf(id); return w.b === 'vuelta' ? 'special' : w.k === 6 ? 'week' : 'class'; };
 
   /* ---------- Pictures ----------
-     The learner's own words for a topic choose its picture («gatos», «música clásica», «ciencia ficción», «historia de
-     la guerra»); else the class's answers (a cat); else the topic's own picture. A topic without one (a topic written
-     for the learner, an interest row, most of the catalogue until every topic has its picture) is its name set in
-     type with a small icon of its kind. The caption is the topic in English, a word the learner meets in class. A
-     topic's second class takes its second picture. */
-  const OWN_ART = [[/\bgat|michi/, ['cat', 'catSleep'], 'CATS'], [/clasic|orquesta|violin|piano/, ['violin'], 'MUSIC'],
-    [/ciencia ficcion|asimov|sci.?fi|robot/, ['rocket', 'robot'], 'SCI-FI'], [/historia|guerra/, ['map'], 'HISTORY']];
-  const TOPIC_ART = { pets: [['cat', 'catSleep'], 'PETS'], music: [['violin'], 'MUSIC'], office: [['laptop'], 'WORK'], reading: [['book'], 'BOOKS'],
-    'data-science': [['laptop'], 'DATA'] };
-  // The English of each catalogue topic, as its first class says it ("I like soccer.", "I like to cook.").
-  const TOPIC_EN = { soccer: 'SOCCER', formula1: 'FORMULA 1', fitness: 'EXERCISE', cooking: 'COOKING', music: 'MUSIC', 'movies-series': 'MOVIES',
+     Every stamp is one of phase 5's pictures (content/stamps.json, docs/ux-bitacora.md, «Las estampillas»; ctx.art):
+     a catalogue topic has its own; a topic written for the learner and a «Lo mío» class take their category's, with
+     the topic's name laid over it in type; a week's review, Tu repaso, «De vuelta», the first talk with the tutor and
+     each moment have theirs. A pet that is not a cat takes the animals' stamp with the learner's own words: a dog is
+     never drawn as a cat. Without the list (it did not load) a stamp is its name in type with a small icon. */
+  // The English of each catalogue topic, as its first class says it ("I like soccer.", "I like to cook."): the caption
+  // of a stamp in type. RACES for formula1, as on its picture: a stamp carries no trademark.
+  const TOPIC_EN = { soccer: 'SOCCER', formula1: 'RACES', fitness: 'EXERCISE', cooking: 'COOKING', music: 'MUSIC', 'movies-series': 'MOVIES',
     'video-games': 'VIDEO GAMES', travel: 'TRAVEL', reading: 'BOOKS', pets: 'PETS', gardening: 'PLANTS', cars: 'CARS', crafts: 'CRAFTS', family: 'FAMILY',
     'daily-life': 'MY DAY', 'data-science': 'DATA', programming: 'TECH', office: 'WORK', sales: 'SALES', health: 'HEALTH', teaching: 'TEACHING',
     trades: 'MY TRADE', driving: 'DRIVING', hospitality: 'TOURISM', business: 'BUSINESS' };
@@ -48,25 +45,57 @@
   const norm = s => L.stripAccents(String(s || '').toLowerCase());
   // A class's own words: the learner's words for its topic ({t, w} of user.own; an interest row for my-interest).
   const ownOf = (user, topic) => (user.own || []).find(o => o && (o.t === topic || (topic === 'my-interest' && /^row:/.test(o.t)))) || null;
-  /* ctx: {cat: the catalogue, row: the learner's interest row (for my-interest), art: content/stamps.json when there
-     is one}. Returns {motif, caption} or, set in type, {motif: 'type', text, icon, caption}. */
+  // The learner's words as a stamp's name, when they fit on it (else the topic's own name is used).
+  const short = s => (s && String(s).trim().length <= 24 ? cap(String(s).trim()) : '');
+  // What a picture shows, after «Estampilla: », with a topic's name where it goes («un reloj de arena y las palabras «Historia»»).
+  const altOf = (x, name) => String(x.alt_es || '').replace(/^Estampilla: /, '').replace('{name}', name || '');
+  const fileOf = (x, type) => ({ file: x.file, shape: x.shape, alt: altOf(x, type && type.name), type: type || null });
+  const typed = (text, icon, caption) => ({ motif: 'type', text: cap(text), icon, caption: String(caption || 'ENGLISH').toUpperCase() });
+  const enOfId = id => String(id).replace(/^gen-/, '').replace(/-/g, ' ').toUpperCase();   // gen-war-history: WAR HISTORY
+  function keywordHits(t, kws) {   // as js/logic.js
+    let hits = 0, first = t.length;
+    for (const kw of kws) { const pos = t.indexOf(kw.endsWith('*') ? ' ' + kw.slice(0, -1) : ' ' + kw + ' '); if (pos >= 0) { hits++; first = Math.min(first, pos); } }
+    return [hits, first];
+  }
+  /* The category of a topic with no stamp of its own («Las estampillas»): its interest row's; else the one with the
+     most keyword hits in its id, Spanish name and keywords, its emoji one more, ties to the earliest hit and then to
+     the list's order; else work for a job and general for the rest. S: content/stamps.json; t: a catalogue entry. */
+  function categoryOf(S, t) {
+    if (t.row && S.rows[t.row]) return S.rows[t.row];
+    const text = L.normText([String(t.id || '').replace(/^gen-/, '').replace(/-/g, ' '), t.name_es || ''].concat(t.keywords || []).join(' '));
+    const em = String(t.emoji || '').replace(/️/g, '');
+    let best = null;
+    for (const k of S.order) {
+      let [n, first] = keywordHits(text, S.categories[k].keywords);
+      if (em && S.categories[k].emoji.includes(em)) n++;
+      if (n && (!best || n > best.n || (n === best.n && first < best.first))) best = { k, n, first };
+    }
+    return best ? best.k : t.kind === 'job' ? 'work' : 'general';
+  }
+  /* ctx: {cat: the catalogue, row: the learner's interest row (for my-interest), art: content/stamps.json}. Returns
+     {file, shape, alt, type: the name laid over a category's stamp {name, label} or null} or, without the list,
+     {motif: 'type', text, icon, caption}. */
   function artOf(user, ci, ctx) {
     ctx = ctx || {};
-    const c = user.classes[ci], w = L.whereOf(c.lesson), kind = kindOf(c.lesson);
-    if (kind === 'special') return { motif: 'door', caption: 'DE VUELTA' };
-    if (kind === 'week') return { motif: 'week', caption: 'SEMANA ' + w.u };
-    if (w.b) return { motif: 'type', text: L.BUILT_NAMES[w.b], icon: 'repeat', caption: 'REVIEW' };   // Tu repaso
-    const topic = L.lessonParts(c.lesson).topic, t = ctx.cat ? L.topicById(ctx.cat, topic) : null;
-    const own = ownOf(user, topic), words = norm(own && own.w), vals = norm(JSON.stringify(c.values || {}));
-    const hit = OWN_ART.find(x => x[0].test(words)) || (topic === 'pets' && /cat/.test(vals) ? OWN_ART[0] : null);
-    const base = hit ? [hit[1], hit[2]] : TOPIC_ART[topic] && !(topic === 'pets' && /dog|perr/.test(words + ' ' + vals)) ? TOPIC_ART[topic] : null;
-    const nth = user.classes.slice(0, ci).filter(x => L.lessonParts(x.lesson).topic === topic).length;
-    if (base) return { motif: base[0][nth % base[0].length], caption: base[1] };
-    // In type: the learner's own words when they named it, else the topic's name; its English as the caption.
-    const row = topic === 'my-interest' ? ctx.row : null;
-    const text = (own && own.w) || (t && t.generated ? t.name_es : row ? row.name_es.replace(/^(el|la|los|las) /, '') : t ? t.name_es : topic);
-    const en = t && t.generated ? t.name_en || (t.search_en || [])[0] || '' : row ? row.thing.en : TOPIC_EN[topic] || '';
-    return { motif: 'type', text: cap(text), icon: ICON_OF[(t && t.kind) || 'hobby'] || 'star', caption: String(en || 'ENGLISH').toUpperCase() };
+    const S = ctx.art, c = user.classes[ci], w = L.whereOf(c.lesson), kind = kindOf(c.lesson);
+    if (kind === 'special') return S ? fileOf(S.built.vuelta) : typed('De vuelta', 'home', 'DE VUELTA');
+    if (kind === 'week') return S && S.weeks[w.u] ? fileOf(S.weeks[w.u]) : typed('Semana ' + w.u, 'star', 'SEMANA ' + w.u);   // Tu minuto and the checkpoints
+    if (w.b) return S ? fileOf(S.built.repaso) : typed(L.BUILT_NAMES[w.b], 'repeat', 'REVIEW');   // Tu repaso
+    const topic = L.lessonParts(c.lesson).topic, t = ctx.cat ? L.topicById(ctx.cat, topic) : null, own = ownOf(user, topic);
+    const row = topic === 'my-interest' ? ctx.row : null, rowName = row ? cap(row.name_es.replace(/^(el|la|los|las) /, '')) : '';
+    if (!S) {
+      const text = (own && own.w) || (t && t.generated ? t.name_es : row ? rowName : t ? t.name_es : topic);
+      return typed(text, ICON_OF[(t && t.kind) || 'hobby'] || 'star', t && t.generated ? t.name_en || enOfId(topic) : row ? row.thing.en : TOPIC_EN[topic]);
+    }
+    // A pet that is not a cat (her words, the class's answers): the animals' stamp with her words for it.
+    const pet = topic === 'pets' ? norm(`${own ? own.w : ''} ${JSON.stringify(c.values || {})}`) : '';
+    if (pet && /\b(perr|dog|pez|peces|fish|tortug|turtle|conej|rabbit|hamster|pajar|bird|loro|parrot|caball|horse)/.test(pet) && !/\b(gat|cat|michi)/.test(pet))
+      return fileOf(S.categories.animals, { name: short(own && own.w) || (t ? t.name_es : 'Mascotas'), label: TOPIC_EN.pets });
+    if (row) return fileOf(S.categories[S.rows[row.id] || 'general'], { name: short(own && own.w) || rowName, label: row.thing.en.toUpperCase() });
+    if (S.topics[topic]) return fileOf(S.topics[topic]);
+    // A topic written for the learner, or one the list does not know: its category's stamp with its name.
+    const k = t ? categoryOf(S, t) : 'general';
+    return fileOf(S.categories[k], { name: t ? t.name_es : cap(topic.replace(/^gen-/, '').replace(/-/g, ' ')), label: t && t.generated ? t.name_en || enOfId(topic) : S.categories[k].label_en });
   }
 
   /* ---------- The stamps of a profile ----------
@@ -94,32 +123,26 @@
      The animal's keepsakes became stamps (the owner, 6 Dec 2026): the first talk with the tutor («MI PROFE», two
      speech balloons) and each moment lived («ME PASÓ», with the keepsake's own picture); «De vuelta» is a class. They
      have no tiers and no count (content plan §8: a keepsake measures nothing). The checkpoints' keepsakes are the week
-     stamps themselves. */
-  const MOMENT_ART = { said_it: 'hello', caught_word: 'vinyl', read_it: 'glasses', got_question: 'bulb', whole_sentence: 'clapper', real_exchange: 'mug',
-    by_accident: 'night', laughed: 'starGlasses' };
+     stamps themselves. ctx.art: content/stamps.json, as for stampsOf. */
   const lower = s => String(s).charAt(0).toLowerCase() + String(s).slice(1);
-  function specialsOf(user) {
-    const out = [], cs = user.classes || [];
+  function specialsOf(user, ctx) {
+    const S = ctx && ctx.art, out = [], cs = user.classes || [];
     const t = cs.findIndex(c => c && c.date && (c.note || c.self));
-    if (t >= 0) out.push({ kind: 'special', sp: 'tutor', tutor: t, d: cs[t].date, u: L.whereOf(cs[t].lesson).u || 1, motif: 'talk', caption: 'MI PROFE',
-      what: 'tu primera conversación con tu profe', seed: 40 });
+    if (t >= 0) out.push(Object.assign({ kind: 'special', sp: 'tutor', tutor: t, d: cs[t].date, u: L.whereOf(cs[t].lesson).u || 1,
+      what: 'tu primera conversación con tu profe', seed: 40 }, S ? fileOf(S.tutor) : typed('Mi profe', 'star', 'MI PROFE')));
     L.MILESTONES.forEach((m, i) => {
       const got = user.ms && user.ms[m.id];
-      if (got && got.d) out.push({ kind: 'special', sp: 'ms', ms: m.id, d: got.d, w: got.w || '', u: weekOfDay(user, got.d), motif: MOMENT_ART[m.id], caption: 'ME PASÓ',
-        what: lower(m.name), seed: 50 + i });
+      if (got && got.d) out.push(Object.assign({ kind: 'special', sp: 'ms', ms: m.id, d: got.d, w: got.w || '', u: weekOfDay(user, got.d),
+        what: lower(m.name), seed: 50 + i }, S && S.moments[m.id] ? fileOf(S.moments[m.id]) : typed('Me pasó', 'star', 'ME PASÓ')));
     });
     return out;
   }
 
   /* ---------- What VoiceOver says ----------
      One picture, one label: «Estampilla de la clase 3, Hablemos de música, 3 de diciembre, con un violín.» Before
-     the strike it has no date yet. A special edition (docs/ux-bitacora.md, «Sorpresas») says so. */
-  const PICTURES = { cat: 'un gato', catSleep: 'un gato que duerme', violin: 'un violín', laptop: 'un computador con un gráfico que sube',
-    rocket: 'un cohete entre estrellas', map: 'un mapa antiguo con una brújula', book: 'un libro abierto', talk: 'dos globos de conversación',
-    vinyl: 'un disco de vinilo', hello: 'un letrero que dice Hi', glasses: 'unos lentes frente a un letrero que dice Open', door: 'una puerta abierta con luz',
-    robot: 'un robot amable', week: 'un camino que llega a una bandera', bulb: 'una ampolleta encendida', clapper: 'una claqueta de cine',
-    mug: 'dos tazas de café', night: 'una noche estrellada', starGlasses: 'unos lentes de estrella' };
-  const pictureOf = s => (s.motif === 'type' ? `las palabras «${s.text}»` : PICTURES[s.motif] || 'un dibujo');
+     the strike it has no date yet. A special edition (docs/ux-bitacora.md, «Sorpresas») says so. The picture's words
+     are its list's (content/stamps.json, alt_es). */
+  const pictureOf = s => s.alt || (s.motif === 'type' ? `las palabras «${s.text}»` : 'un dibujo');
   function labelOf(s, o) {
     o = o || {};
     const ed = s.ed ? ', edición especial' : '', when = o.undated ? '' : ', ' + dayMonth(s.d), pic = ', con ' + pictureOf(s);
@@ -153,6 +176,6 @@
   const marksOf = (user, day) => (user.log || []).filter(e => e && e.d === day && e.u != null && L.LOG_KINDS.some(k => k.id === e.w))
     .map(e => { const k = L.LOG_KINDS.find(x => x.id === e.w); return { w: e.w, icon: k.icon, text: `${k.label.charAt(0).toLowerCase() + k.label.slice(1)} (${GOT[e.u] || GOT[1]})` }; });
 
-  return { WD, MO, cap, weekday, dayMonth, longDay, shortDay, pmDay, pmYear, placeOf, kindOf, artOf, stampsOf, tiltOf, weekOfDay, specialsOf, labelOf, pictureOf,
-    lineOf, marksOf, TOPIC_EN, WEEK_CAN, MOMENT_ART };
+  return { WD, MO, cap, weekday, dayMonth, longDay, shortDay, pmDay, pmYear, placeOf, kindOf, artOf, categoryOf, stampsOf, tiltOf, weekOfDay, specialsOf,
+    labelOf, pictureOf, lineOf, marksOf, TOPIC_EN, WEEK_CAN };
 });

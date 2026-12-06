@@ -2,7 +2,7 @@
 
     python3 tests/local_server.py [port]        then open http://localhost:8765
 
-Serves index.html, js/, content/, assets/ and preview/ as the site bucket does, and the public pages (/temas/, /blog/,
+Serves index.html, js/, content/, assets/, img/ and preview/ as the site bucket does, and the public pages (/temas/, /blog/,
 sitemap.xml, robots.txt) that tools/site/build.js writes into site/ when this server starts (a missing file answers the Spanish 404 page, like S3 behind
 CloudFront), builds content/index.json on the fly as the deploy job does, and runs backend/app.py in memory
 with a fake Google that signs everybody in as the same person. --no-google leaves sign-in off, as in production.
@@ -81,7 +81,7 @@ class Edge(BaseHTTPRequestHandler):
                 body = f.read_bytes()
         elif rel == 'preview/design/':   # the deploy job stores the preview's index under this key too
             body = (ROOT / 'preview/design/index.html').read_bytes()
-        elif rel in ('index.html', 'privacidad.html', 'terminos.html', '404.html', 'manifest.webmanifest') or rel.startswith(('js/', 'content/', 'intro/', 'assets/', 'preview/')):
+        elif rel in ('index.html', 'privacidad.html', 'terminos.html', '404.html', 'manifest.webmanifest') or rel.startswith(('js/', 'content/', 'intro/', 'assets/', 'img/', 'preview/')):
             f = (ROOT / rel).resolve()
             if ROOT in f.parents and f.is_file():
                 body = f.read_bytes()

@@ -9,6 +9,8 @@
    - Lessons and audio indexes: from the cache at once, refreshed in the background. The page names the lessons the
      learner is on and the next ones ("keep"); they are fetched ahead with the audio of the current and next class.
    - Audio files (audio/k6/f/...): cache first; a range request is answered from the cached file.
+   - The stamps of «Mi bitácora» (img/stamps/, listed in content/stamps.json): kept at install with the assets, so a
+     class ended offline still gets its picture.
    - Never touched: /api/*, /auth/*, other origins, anything but GET.
    Every runtime cache has a size limit; the oldest entries leave first. */
 'use strict';
@@ -24,7 +26,7 @@ const SHELL_FIXED = ['/', '/manifest.webmanifest', '/intro/intro.js', '/intro/in
   '/assets/people/rosa.svg', '/assets/emoji/bullseye.svg', '/assets/emoji/headphone.svg',
   '/assets/emoji/speaking-head.svg', '/assets/sounds/stamp.webm', '/assets/sounds/stamp.mp3'];   // «Timbrar» (docs/ux-bitacora.md): the strike sounds offline too
 const CONTENT_FIXED = ['/content/catalogue.json', '/content/interests.json', '/content/handoff.json', '/content/index.json',
-  '/content/generated/catalogue.json', '/audio/k6/manifest.json'];
+  '/content/generated/catalogue.json', '/audio/k6/manifest.json', '/content/stamps.json'];
 
 // The files index.html loads from this site: its scripts, preloaded fonts, icons and manifest.
 function shellFrom(html) {
@@ -38,6 +40,20 @@ function shellFrom(html) {
   }
   return [...out];
 }
+// The stamps' files that content/stamps.json lists (docs/ux-bitacora.md, «Las estampillas»): every 'file' and the
+// edition's, under /img/stamps/ only.
+function stampFilesOf(list) {
+  const out = new Set();
+  const walk = v => {
+    if (!v || typeof v !== 'object') return;
+    for (const [k, x] of Object.entries(v)) {
+      if (typeof x === 'string' && (k === 'file' || k === 'class' || k === 'special') && /^img\/stamps\/[a-z0-9_-]+\.svg$/.test(x)) out.add('/' + x);
+      else if (x && typeof x === 'object') walk(x);
+    }
+  };
+  walk(list);
+  return [...out];
+}
 // Where a request goes: 'skip' (the browser fetches it as if there were no worker), or the strategy's name.
 function route(method, url, mode, origin) {
   const u = new URL(url);
@@ -49,7 +65,7 @@ function route(method, url, mode, origin) {
   if (/^\/content\/lessons\/[^/]+\.json$/.test(p) || /^\/content\/generated\/[^/]+\/[^/]+\.json$/.test(p) || /^\/audio\/[^/]+\/idx\/[^/]+\.json$/.test(p)) return 'lesson';
   if (/^\/content\/[^/]+\.json$/.test(p) || p === '/content/generated/catalogue.json' || /^\/audio\/[^/]+\/manifest\.json$/.test(p)) return 'content';
   if (/^\/(js|intro)\/|^\/manifest\.webmanifest$/.test(p)) return 'shell';
-  if (/^\/assets\//.test(p)) return 'assets';
+  if (/^\/(assets|img)\//.test(p)) return 'assets';
   return 'skip';
 }
 // The audio files of a lesson's index (audio/k6/idx/<lesson>.json maps a sentence key to its word times).
@@ -85,7 +101,7 @@ h1{font-size:1.6rem;line-height:1.2}button{font:inherit;font-weight:600;min-heig
 <body><h1>Estás sin conexión</h1><p>Esta página todavía no está guardada en tu teléfono. Cuando vuelvas a tener internet, se abre sola.</p>
 <p><button onclick="location.reload()">Reintentar</button></p><script>addEventListener('online',()=>location.reload())</script></body></html>`;
 
-if (typeof module !== 'undefined') module.exports = { shellFrom, route, audioFilesOf, parseRange, reminderText, REMINDERS, SHELL_FIXED, CONTENT_FIXED, LIMIT, PER_LESSON, VERSION };
+if (typeof module !== 'undefined') module.exports = { shellFrom, route, stampFilesOf, audioFilesOf, parseRange, reminderText, REMINDERS, SHELL_FIXED, CONTENT_FIXED, LIMIT, PER_LESSON, VERSION };
 
 if (typeof self !== 'undefined' && typeof self.addEventListener === 'function' && typeof caches !== 'undefined') {
   const ok = r => r && r.ok && r.status === 200 && (r.type === 'basic' || r.type === 'default') && !r.redirected;
@@ -114,6 +130,11 @@ if (typeof self !== 'undefined' && typeof self.addEventListener === 'function' &
     await c.put('/', home);
     // The content indexes, so a page that is opened offline the next time has them (best effort).
     await Promise.all(CONTENT_FIXED.map(u => fetchInto(STORE.content, u).catch(() => null)));
+    // The stamps' pictures, a kilobyte each, the ones not kept yet (best effort).
+    try {
+      const list = await (await caches.match('/content/stamps.json', { cacheName: STORE.content })).clone().json(), ac = await caches.open(STORE.assets);
+      for (const u of stampFilesOf(list)) if (!(await ac.match(u))) await fetchInto(STORE.assets, u).catch(() => null);
+    } catch (x) {}
     // The very first worker takes over at once: there is no older page code it could disagree with.
     if (!self.registration.active) await self.skipWaiting();
   })()));

@@ -7,7 +7,7 @@
    Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope. */
 'use strict';
 // Every stamp of the learner: one per class, and the special ones (the first talk with the tutor, each moment lived).
-const bitaAll = () => bitaStamps().concat(B.specialsOf(user));
+const bitaAll = () => bitaStamps().concat(bitaSpecials());
 const byDay = (a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : (a.ci == null ? 99 : a.ci) - (b.ci == null ? 99 : b.ci));
 const weeksLived = () => [...new Set(bitaStamps().map(s => s.u))].sort((a, b) => a - b);
 // The week of the next class (the week the learner is in), else the last class's.
@@ -112,7 +112,7 @@ function dayPage(day) {
 /* ---------- What «Mi avance» said, kept ---------- */
 // The moments, named in advance with «Me pasó» (plan, section 8): a moment lived has its special stamp beside it.
 function momentsList() {
-  const sp = B.specialsOf(user);
+  const sp = bitaSpecials();
   return `<div class="card" id="moments"><h3>Tus momentos</h3><p class="small soft">La meta es el día en que entiendas inglés sin proponértelo. Estos son los pasos que llevan ahí.</p>
     ${L.MILESTONES.map((m, i) => { const got = user.ms[m.id], s = got && sp.find(x => x.ms === m.id); return `<div class="rung ${got ? 'got' : ''}"><div class="n">${got ? '✓' : i + 1}</div><div class="grow"><b>${esc(m.name)}</b>
       ${got ? `<div class="small soft">${L.niceDay(got.d)}${got.w ? ' · ' + esc(got.w) : ''} <button class="link small" data-a="msUndo" data-v="${m.id}">Quitar</button></div>`
