@@ -128,12 +128,13 @@ jobs:
           for i in $(seq 1 12); do curl -sS --fail -o todo.json "$SITE_URL/audio/$V/parts/$RUN_KEY-todo.json" && break; sleep 10; done
           N="$(python3 -c "import json, os; print(len(json.loads(os.environ['SHARDS'])))")"
           "$RUNNER_TEMP/venv/bin/python" tools/audio/render.py --sentences todo.json --out out --model-dir model --shard ${{ matrix.shard }} --of "$N"
-      # Every file this job made, measured on its own (EBU R128); one outside the pinned loudness fails the job, and
-      # then nothing of it is uploaded (its sentences keep the phone's voice until a run that passes).
+      # Every file this job made, measured on its own (EBU R128, and each slow file against its normal file); one
+      # outside the pinned loudness, or a slow file not slow enough, fails the job, and then nothing of it is
+      # uploaded (its sentences keep the phone's voice until a run that passes).
       - name: Measure every file
         shell: bash   # with pipefail: the measurement's failure is the step's, not tee's success
         run: |
-          "$RUNNER_TEMP/venv/bin/python" tools/audio/measure.py out/f --out out/loudness.json | tee -a "$GITHUB_STEP_SUMMARY"
+          "$RUNNER_TEMP/venv/bin/python" tools/audio/measure.py out/f --out out/loudness.json --sentences todo.json | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
           role-to-assume: ${{ env.DEPLOY_ROLE }}

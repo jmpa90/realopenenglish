@@ -139,12 +139,17 @@ def main():
         if al:
             print(f"loudness: {al['lufs']['count']} files, {al['lufs']['min']} / {al['lufs']['median']} / {al['lufs']['max']} LUFS "
                   f"(min / median / max), true peak at most {al['tp']['max']} dBTP, {len(merged['outside'])} outside the limits")
+        for g, v in (merged.get('slow') or {}).items():
+            if v.get('count'):
+                print(f"loudness: slow / normal, words only, {g}: {v['count']} pairs, {v['min']} / {v['median']} / {v['max']}")
         changed += 1
     print(f'changed={changed}')
 
 
-def loudness_report(readings, limits):
-    """The distribution of {file: [lufs, true peak]}, as tools/audio/measure.py writes it."""
+def loudness_report(readings, limits, ratios=None):
+    """The distribution of {file: [lufs, true peak]}, and of the slow/normal ratios, as tools/audio/measure.py
+    writes them."""
+    from measure import ratio_report
     import statistics
     lo, hi, ceiling = limits['lufs'][0], limits['lufs'][1], limits['true_peak_max']
     groups, outside = {}, []
@@ -163,8 +168,12 @@ def loudness_report(readings, limits):
             b = f'{(x * 4 // 1) / 4:.2f}'
             hist[b] = hist.get(b, 0) + 1
         return {'count': len(v), 'min': v[0], 'median': round(statistics.median(v), 2), 'max': v[-1], 'hist': hist}
+    ratios = ratios or {}
+    gate = PINS['slow']['gate']
     return {'version': VER, 'limits': limits, 'groups': {k: {'lufs': summary(g['lufs']), 'tp': summary(g['tp'])} for k, g in groups.items()},
-            'outside': outside, 'readings': readings}
+            'outside': outside, 'readings': readings, 'slow': ratio_report(ratios, gate), 'ratios': ratios,
+            'slow_short': [{'key': k, **{x: v for x, v in r.items() if x != 'words'}} for k, r in ratios.items()
+                           if any(v < gate for x, v in r.items() if x != 'words')]}
 
 
 def loudness_merge(fresh, old=None):
@@ -179,10 +188,18 @@ def loudness_merge(fresh, old=None):
     again = {f for r in fresh for f in r.get('files', [])}
     old = old if ok(old) else {'groups': {}, 'outside': []}
     if isinstance(old.get('readings'), dict):   # every file's reading is known: the fresh ones replace theirs
-        readings = dict(old['readings'])
+        readings, ratios = dict(old['readings']), dict(old.get('ratios', {}))
         for r in fresh:
             readings.update(r.get('readings', {}))
-        return loudness_report(readings, fresh[0].get('limits'))
+            ratios.update(r.get('ratios', {}))
+        return loudness_report(readings, fresh[0].get('limits'), ratios)
+    if not old['groups']:   # the first reports of a version: nothing to take out
+        readings, ratios = {}, {}
+        for r in fresh:
+            readings.update(r.get('readings', {}))
+            ratios.update(r.get('ratios', {}))
+        if readings:
+            return loudness_report(readings, fresh[0].get('limits'), ratios)
     for o in [o for o in old.get('outside', []) if o['file'] in again]:
         old['outside'].remove(o)
         ext = o['file'].rsplit('.', 1)[1]
