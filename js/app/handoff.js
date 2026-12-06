@@ -163,7 +163,7 @@ A.gptOpen = el => {   // a real link, so no browser blocks it; the text is also 
 A.doneNext = () => {
   ui.noted = null; render();
   const card = $('classCard');
-  if (card) { card.scrollIntoView({ block: 'start' }); const b = card.querySelector('button'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }
+  if (card) { card.scrollIntoView({ block: 'start' }); const b = card.querySelector('[data-a=start]') || card.querySelector('button'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }
 };
 // The next class by its name, for the ending ("Lo que sigue"), as home names it.
 function nextClassName() {

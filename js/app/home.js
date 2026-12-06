@@ -3,12 +3,18 @@
 'use strict';
 /* ---------- Home ---------- */
 const skinButton = (id, n, label, cls) => `<button class="btn ${cls || 'btn-primary'} full" data-a="start" data-v="${id}-${n}"><span>${label || topicLabel(id)}</span></button>`;
+/* The way into the class is on the first screen at any text size (tester round 3, M1): its bar stays at the bottom,
+   over the tabs, until the card scrolls up to it (index.html, #view[data-v=hoy] .fwd); and the class's title starts
+   it too, for a learner who taps what he reads. */
+const goBar = btn => `<div class="fwd">${btn}</div>`;
+const titleGo = (id, text) => (id ? `<button class="tbtn" data-a="titleStart" data-v="${esc(id)}">${text}</button>` : text);
+A.titleStart = el => A.start(el);
 A.skipBack = () => { ui.noBack = true; render(true); };
 function classCard() {
   const cur = readLocal(LKEY), plan = L.planNext(user, C.cat, C.index), first = !user.classes.length;
   let h = '';
   if (cur && cur.id && exists(cur.id)) {
-    h += `<div class="card warm"><h3>Tienes una clase a medias</h3><button class="btn btn-primary full" data-a="start" data-v="${esc(cur.id)}">Continuar mi clase</button>
+    h += `<div class="card warm"><h3>Tienes una clase a medias</h3>${goBar(`<button class="btn btn-primary full" data-a="start" data-v="${esc(cur.id)}">Continuar mi clase</button>`)}
         <p><button class="link small" data-a="dropLesson">Dejarla y empezar otra</button></p></div>`;
     return h;
   }
@@ -17,7 +23,7 @@ function classCard() {
   const back = !ui.noBack && R.comeback(user, today(), plan.u);   // also while the next week is being written
   if (back) return `<div class="card warm" id="backCard"><h3>Qué bueno verte de nuevo</h3>
       <p>Tus frases siguen aquí. Empecemos con algunas que ya son tuyas: unos ${back.light ? 'tres' : 'cinco'} minutos, nada nuevo.</p>
-      <button class="btn btn-primary full" data-a="start" data-v="${back.id}"><span>Empezar con mis frases</span></button>
+      ${goBar(`<button class="btn btn-primary full" data-a="start" data-v="${back.id}"><span>Empezar con mis frases</span></button>`)}
       <p><button class="link small" data-a="skipBack">Prefiero seguir con mi clase</button></p></div>`;
   // "Semana N": where the learner is, never a total or a countdown (the owner's answer of 3 Dec 2026).
   const weekNo = plan.u && plan.u <= L.LAST_UNIT ? `<p class="small soft" id="weekNo">Semana ${plan.u}</p>` : '';
@@ -25,10 +31,10 @@ function classCard() {
     : `<div class="card" id="classCard">${weekNo}<h3>Tu próxima semana se está escribiendo</h3><p class="soft">La semana ${plan.u}, «${esc(L.UNIT_NAMES[plan.u - 1])}», va a aparecer aquí cuando esté lista. Mientras tanto, puedes repetir cualquier clase desde «Mi bitácora» y seguir con tu inglés de cada día.</p></div>`;
   if (plan.b) {   // Tu repaso or Tu minuto: built from the learner's own phrases
     const [name, what] = BUILT_TEXT[plan.b];
-    return `<div class="card" id="classCard">${weekNo}<h3>Tu clase ${plan.k}: ${name}</h3>
+    return `<div class="card" id="classCard">${weekNo}<h3>${titleGo(plan.id, `Tu clase ${plan.k}: ${name}`)}</h3>
         ${user.classes.some(c => c.date === today()) ? '<p class="small soft">Ya hiciste una clase hoy. Puedes seguir ahora o dejar esta para mañana: las dos cosas están bien.</p>' : ''}
         <p class="soft">${esc(what)}</p><p class="small soft">Unos ${plan.b === 'repaso' ? 'cinco' : 'diez'} minutos, hablando.</p>
-        <button class="btn btn-primary full" data-a="start" data-v="${plan.id}"><span>${plan.b === 'repaso' ? 'Empezar mi repaso' : 'Empezar mi minuto'}</span></button></div>`;
+        ${goBar(`<button class="btn btn-primary full" data-a="start" data-v="${plan.id}"><span>${plan.b === 'repaso' ? 'Empezar mi repaso' : 'Empezar mi minuto'}</span></button>`)}</div>`;
   }
   // The card names the class by its place in the week, under «Semana N», from the first week on (decision 7 of
   // docs/course-plan.md; tester round 3, m2: «Tu clase 8» was «Semana 2 · clase 2» everywhere else).
@@ -41,19 +47,20 @@ function classCard() {
   const lastTopic = user.classes.length ? L.lessonParts(user.classes[user.classes.length - 1].lesson).topic : '';
   const main = plan.main || (plan.skins.includes(lastTopic) ? lastTopic : plan.skins[0]);
   const mainLesson = main ? C.lessons[main + '-' + plan.n] : one;
-  const title = weekNo + `<h3>${first ? 'Tu primera clase' : 'Tu clase ' + plan.k}: ${esc(mainLesson ? mainLesson.title_es : L.SPINE[plan.n - 1] || L.UNIT_NAMES[plan.u - 1])}</h3>`
+  const goId = plan.skins.length ? main + '-' + plan.n : plan.fallback ? plan.fallback + '-' + plan.n : '';
+  const title = weekNo + `<h3>${titleGo(goId, `${first ? 'Tu primera clase' : 'Tu clase ' + plan.k}: ${esc(mainLesson ? mainLesson.title_es : L.SPINE[plan.n - 1] || L.UNIT_NAMES[plan.u - 1])}`)}</h3>`
     + (user.classes.some(c => c.date === today()) ? '<p class="small soft">Ya hiciste una clase hoy. Puedes seguir ahora o dejar esta para mañana: las dos cosas están bien.</p>' : '')
     + L.ownTopics(user).filter(id => topic(id).sessions === plan.n - 1 && user.classes.some(c => L.lessonParts(c.lesson).topic === id) && (plan.skins.length || plan.fallback))
       .map(id => `<p class="small soft">${esc(topicName(id))} llega hasta aquí por ahora. Seguimos con ${esc(plan.skins.length ? topicName(main) : 'tu día a día')}.</p>`).join('');
   if (plan.skins.length) {
     h += `<div class="card" id="classCard">${title}<p class="soft">${topicLabel(main)} · unos ${user.set.pace === 3 ? 'seis' : 'diez'} minutos, hablando.</p>
-        ${skinButton(main, plan.n, first ? 'Empezar mi primera clase' : 'Empezar mi clase')}</div>`;
+        ${goBar(skinButton(main, plan.n, first ? 'Empezar mi primera clase' : 'Empezar mi clase'))}</div>`;
   } else if (plan.fallback) {
     h += `<div class="card" id="classCard">${title}<p>${plan.why === 'ends' ? 'Tus temas llegan hasta aquí por ahora. Seguimos con tu día a día.'
       : plan.why === 'life' ? 'Hoy, una clase sobre tu vida de todos los días.'
       : 'La clase de hoy de tus temas todavía se está escribiendo. Hoy puedes hacerla con «' + esc(topic(plan.fallback).name_es) + '».'}</p>
         <p class="soft">${topicLabel(plan.fallback)} · unos ${user.set.pace === 3 ? 'seis' : 'diez'} minutos, hablando.</p>
-        ${skinButton(plan.fallback, plan.n, 'Empezar mi clase')}</div>`;
+        ${goBar(skinButton(plan.fallback, plan.n, 'Empezar mi clase'))}</div>`;
   } else {
     h += `<div class="card" id="classCard">${title}<p>Esta clase todavía se está escribiendo. Va a aparecer aquí cuando esté lista.</p>
         ${plan.others.length ? `<p class="soft" style="margin-top:1rem">Mientras tanto, puedes hacer esta clase con otro tema:</p>

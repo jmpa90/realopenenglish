@@ -92,8 +92,10 @@ function surpriseEl(ci, arriving) {
 
 /* ---------- Today's page, the top of «Hoy» ----------
    The day and where it is; the stamps of today's classes, each with its line (two classes are cut by a dashed line);
-   before a class, the frame where its stamp will go; the marks of the day; and what comes next (o.card: the class to
-   take, from home.js). There is no calendar: a day without English leaves nothing anywhere. */
+   the marks of the day; and what comes next (o.card: the class to take, from home.js). Before a class, the class comes
+   right under the day, and the frame where its stamp will go and the day's notes wait under it: under the empty frame,
+   the class's button was below the tabs every morning on every phone (tester round 3, M1), and its bar can only stay
+   on the screen while the card has begun on it. There is no calendar: a day without English leaves nothing anywhere. */
 function todayPage(o) {
   o = o || {};
   // The first day a learner opens this version with classes from before, one line says where they are (album.js).
@@ -102,11 +104,12 @@ function todayPage(o) {
   const place = mine.length ? B.placeOf(mine[mine.length - 1].lesson) : '';
   const when = user.when && user.when.split('|')[0] >= day ? user.when.split('|') : null;
   const stamps = mine.map((s, i) => `${i ? '<hr class="cut">' : ''}${frameEl(stampEl(s))}<div class="entry">${sayLine(s.ci)}${edNote(user.classes[s.ci], 'sm')}</div>${surpriseEl(s.ci)}`).join('');
+  const card = o.card ? `<div class="${mine.length ? 'later' : 'next'}">${o.card}</div>` : '';
+  const notes = `${when ? `<p class="small soft" id="whenLine">Quedamos ${when[0] === day ? 'hoy' : 'mañana'} ${esc(when[1])}</p>` : ''}${moved}`;
   return `<section class="page today" id="todayPage" aria-labelledby="pageH"><span class="ribbon" aria-hidden="true"></span>${pageHead(day, place, o.first ? 'h2' : 'h1')}
-    ${when ? `<p class="small soft" id="whenLine">Quedamos ${when[0] === day ? 'hoy' : 'mañana'} ${esc(when[1])}</p>` : ''}${moved}
-    ${stamps || (o.offer ? frameEl('') : '')}${o.postcard || ''}${alsoEl(day, 'También hoy, en tu bitácora:')}${marksEl(day)}
+    ${stamps ? notes + stamps : card + (o.offer ? frameEl('') : '') + notes}${o.postcard || ''}${alsoEl(day, 'También hoy, en tu bitácora:')}${marksEl(day)}
     ${mine.length || bitaSpecials().some(s => s.d === day) ? shareBtn('day:' + day, 'Compartir esta página') : ''}
-    ${o.card ? `<div class="${mine.length ? 'later' : 'next'}">${o.card}</div>` : ''}</section>`;
+    ${stamps ? card : ''}</section>`;
 }
 
 /* ---------- The ritual: the last screen of a class (js/player-end.js, step 'done') ----------

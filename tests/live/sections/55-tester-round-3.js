@@ -1,0 +1,60 @@
+/* Live check, section 55 (run by tests/live_check.js): tester round 3's layout findings (docs/reviews/round-3.md). B, older,
+   no English, opens the link inside WhatsApp on the smallest iPhone (an SE, 375×667) and reads at 200 %: on every key
+   screen the way on is on its first screen, inside the screen, above the tabs and above a step's bar, and it is what a
+   tap there reaches. The same at the phone's own text size. */
+'use strict';
+const { assert, BASE, clean, has, open, SET, targets } = require('../helpers');
+
+const WHATSAPP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/24.20.79';
+const SE = { width: 375, height: 667 };
+
+/* The element (the first of the selector that shows) is on the first screen: inside it, above the tab bar when the
+   tabs show, above a sticky bar it is not part of, and the element a tap at its centre reaches. */
+async function onFirstScreen(page, sel, where) {
+  const r = await page.evaluate(s => {
+    const e = [...document.querySelectorAll(s)].find(x => x.getClientRects().length);
+    if (!e) return null;
+    const nav = document.getElementById('nav'), n = nav && !nav.classList.contains('hidden') ? nav.getBoundingClientRect() : null;
+    const bar = [...document.querySelectorAll('.fwd')].find(f => getComputedStyle(f).position === 'sticky' && f.getClientRects().length && !f.contains(e));
+    const floor = Math.min(n && n.height && n.top > innerHeight / 2 ? n.top : innerHeight, bar ? bar.getBoundingClientRect().top : innerHeight);
+    const x = e.getBoundingClientRect(), at = document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2);
+    return { top: Math.round(x.top), bottom: Math.round(x.bottom), floor: Math.round(floor), scrolled: Math.round(scrollY), hit: !!at && (at === e || e.contains(at)) };
+  }, sel);
+  assert.ok(r, `${where}: no ${sel}`);
+  assert.ok(r.top >= 0 && r.bottom <= r.floor + 1 && r.hit, `${where}: ${sel} is not on the first screen (${r.top}–${r.bottom}, the screen ends at ${r.floor}${r.hit ? '' : ', covered'})`);
+  return r;
+}
+// B's profile the morning after his first class: what his first run and class 1 stored (docs/reviews/round-3.md).
+const afterClass1 = day => ({ v: 2, name: 'Raúl', door: '', about: 'guerra, conspiraciones, el ruso que escribe ciencia ficción', topics: ['reading'], interests: ['history'],
+  own: [{ t: 'reading', w: 'Ciencia ficción', b: 0 }, { t: 'row:history', w: 'Guerra', b: 0 }], ownV: 1, set: Object.assign({}, SET, { pace: 3, g: 'he' }),
+  vals: { reading: { title: 'Fundación', kind: 'science fiction' } }, avatar: { b: '', w: {} },
+  classes: [{ lesson: 'reading-1', date: day, t: 'Los libros y yo', n: 3, values: { title: 'Fundación', kind: 'science fiction' }, solo: 1 }],
+  ph: { 'reading-1.p1': [day, 1, day, 0], 'reading-1.p2': [day, 1, day, 0], 'reading-1.p3': [day, 1, day, 0] }, log: [{ d: day, w: 'lesson' }], days: 1, say: 'reading-1.p2' });
+
+module.exports = {
+  k: 55,
+  title: 'tester round 3: with large text the way on of every key screen is on the first screen of the smallest iPhone',
+  async run(T) {
+    let page = T.page;
+    // M1. Every morning home's way into the class was under the tabs, at any text size: now the class comes before the
+    // frame its stamp goes in, its button stays over the tabs until the card scrolls up to it, and its title starts it too.
+    for (const font of [200, 0]) {
+      await page.context().close(); page = T.page = await open(T.browser, Object.assign({ userAgent: WHATSAPP, font }, SE));
+      await page.goto(BASE + '/');
+      const yesterday = await page.evaluate(() => YE.addDays(YEApp.today(), -1));
+      await page.evaluate(p => { localStorage.clear(); localStorage.setItem('roe-guest-v1', JSON.stringify(p)); }, afterClass1(yesterday));
+      await page.goto(BASE + '/');
+      await page.locator('#classCard [data-a=start]').waitFor();
+      const where = `home the next morning at ${font || 100} %`;
+      has(await clean(page, where), 'Tu clase 2');
+      await targets(page, where);
+      await onFirstScreen(page, '#classCard [data-a=start]', where);
+      assert.ok(await page.evaluate(() => document.querySelector('#classCard').compareDocumentPosition(document.querySelector('#todayPage .frame')) & Node.DOCUMENT_POSITION_FOLLOWING),
+        where + ': the class comes before the empty frame of its stamp');
+      if (!font) await onFirstScreen(page, '#classCard h3 [data-a=titleStart]', where + ', the class title');
+    }
+    await page.locator('#classCard h3 [data-a=titleStart]').click();
+    await page.locator('#screen').waitFor();
+    assert.strictEqual((await page.evaluate(() => JSON.parse(localStorage.getItem('ye-lesson')))).id, 'reading-2', 'the class title starts the class');
+  }
+};

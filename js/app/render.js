@@ -21,6 +21,7 @@ function render(keepScroll) {
   $('topRight').innerHTML = user && !GUEST ? '<span class="badge demo hidden" id="saveWarn">No se pudo guardar. Revisa tu conexión.</span>' : '';
   document.documentElement.className = 'big' + ((user ? user.set.big : 0) || 0);
   document.body.classList.toggle('flow', ['onb', 'lesson', 'class', 'gate'].includes(ui.view));   // less on the screen while something is being done
+  navRoom();
   window.scrollTo(0, keepScroll ? y : 0);
   screenA11y(!keepScroll);
   if (was) keepFocus(was, nextOn);
@@ -28,6 +29,14 @@ function render(keepScroll) {
   afterRender.forEach(f => f());
   arm();
 }
+/* The room the tab bar takes at the bottom of the screen, for what stays on the screen above it (home's way into the
+   class, index.html): measured, as the bar grows with large text; 0 while the tabs are hidden or sit at the top. */
+function navRoom() {
+  const n = $('nav'), r = n && !n.classList.contains('hidden') ? n.getBoundingClientRect() : null;
+  document.documentElement.style.setProperty('--navh', (r && r.height && r.top > innerHeight / 2 ? Math.ceil(r.height) : 0) + 'px');
+}
+window.addEventListener('resize', navRoom);
+try { new ResizeObserver(navRoom).observe($('nav')); } catch (e) {}   // the fonts arriving change its height
 /* Every screen has one h1 (its question, its step or its greeting), English is marked as English, and on a new
    screen the focus goes to that heading, so a keyboard or a screen reader starts at the top of what changed. */
 function screenA11y(moveFocus) {
