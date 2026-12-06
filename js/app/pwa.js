@@ -185,9 +185,13 @@ function installCard() {
      added; then, back here, the progress; then the icon, which pastes it (the two learners, 5 Dec 2026). */
   if (mode === 'in-app') {
     const carry = GUEST && user.classes.length;
-    const add = IOS ? `toca Compartir ${SHARE_ICON} y elige «Agregar a inicio»` : 'toca el menú ⋮ y elige «Instalar aplicación»';
+    const add = IOS ? `toca Compartir ${SHARE_ICON} (si no lo ves, toca primero «···») y elige «Agregar a inicio»` : 'toca el menú ⋮ y elige «Instalar aplicación»';
+    /* Where the address goes in: Safari has its bar at the bottom on an iPhone since iOS 15 (at the top on an iPad, and
+       for whoever moved it), Chrome on Android at the top (tester round 3, m5: «pega el enlace arriba» sent an iPhone
+       learner to the wrong end of the screen). */
+    const bar = !IOS || /iPad/.test(navigator.userAgent) || !/iPhone|iPod/.test(navigator.userAgent) ? 'arriba' : 'abajo, o arriba en algunos iPhone';
     return `<div class="card" id="installCard">${head}
-      <ol><li>Toca «Copiar el enlace», abre ${app}, pega el enlace arriba y ábrelo. Ahí, ${add}. No abras el ícono todavía.
+      <ol><li>Toca «Copiar el enlace» y abre ${app}. Toca la barra de la dirección (${bar}), pega el enlace y ábrelo. Ahí, ${add}. No abras el ícono todavía.
           <p><button class="btn btn-ghost btn-sm" data-a="installLink">${pwa.copied ? 'Enlace copiado ✓' : 'Copiar el enlace'}</button></p></li>
         ${carry ? `<li>Vuelve aquí, a este mismo enlace, y toca «Copiar mi avance».
           <p><button class="btn btn-ghost btn-sm" data-a="installCopy">${pwa.packed ? 'Avance copiado ✓' : 'Copiar mi avance'}</button></p></li>
@@ -199,7 +203,7 @@ function installCard() {
       <p><button class="btn btn-ghost btn-sm" data-a="installCopy">${pwa.packed ? 'Avance copiado ✓' : 'Copiar mi avance'}</button></p>` : '';
     return `<div class="card" id="installCard">${head}${IOS_PIC}
       <ol>${carry ? '<li>Toca «Copiar mi avance» (abajo).</li>' : ''}
-        <li>Toca el botón Compartir ${SHARE_ICON} (${where}).</li>
+        <li>Toca el botón Compartir ${SHARE_ICON} (${where}). Si no lo ves, toca primero «···».</li>
         <li>Elige «Agregar a inicio». Si no lo ves, desliza la lista hacia arriba.</li>
         <li>Toca «Agregar».${carry ? ' Después toca el ícono nuevo, «Ya Entendí», y ahí toca «Pegar mi avance».' : ''}</li></ol>${carry}${later}</div>`;
   }

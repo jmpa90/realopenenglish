@@ -66,7 +66,9 @@ la pantalla, como el de WhatsApp: lo tocas y llegas directo a tu clase.» By bro
   The card gives three steps in an order that carries the progress, because one clipboard holds one thing: «Copiar
   el enlace», open it in Safari (Chrome on Android) and add the icon there, without opening it yet; back in the app's
   browser, «Copiar mi avance»; in the icon, «Pegar mi avance». Each copy button says "copiado ✓" only while its
-  text is the one on the clipboard. The landing and «Sobre mí» there show no «Continuar con Google»: Google refuses
+  text is the one on the clipboard. The first step says where the address goes in: Safari's bar, at the bottom of an
+  iPhone since iOS 15 (at the top for whoever moved it, and on an iPad), Chrome's at the top; and, where Compartir is
+  not in sight (iOS 26 puts it under «···»), to tap «···» first (tester round 3, m5; not verified on iOS 26). The landing and «Sobre mí» there show no «Continuar con Google»: Google refuses
   to sign in inside an app's browser.
 - A computer without the prompt, or the app already installed: no card.
 

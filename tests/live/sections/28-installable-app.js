@@ -136,6 +136,9 @@ async function inAppChecks(T) {
   await card(page).waitFor();
   let t = await card(page).innerText();
   for (const x of ['Copiar el enlace', 'No abras el ícono todavía', 'Vuelve aquí, a este mismo enlace', 'Copiar mi avance', '«Pegar mi avance»']) has(t, x);
+  // Where the address goes in: Safari's bar is at the bottom of an iPhone, Chrome's at the top (tester round 3, m5).
+  has(t, IOS ? 'Toca la barra de la dirección (abajo, o arriba en algunos iPhone), pega el enlace' : 'Toca la barra de la dirección (arriba), pega el enlace');
+  hasNot(t, 'pega el enlace arriba');
   assert.ok(t.indexOf('Copiar el enlace') < t.indexOf('Copiar mi avance') && t.indexOf('Copiar mi avance') < t.indexOf('«Pegar mi avance»'), 'the link first, the progress after, the paste last');
   await clean(page, 'install card, WhatsApp'); await targets(page, 'install card, WhatsApp');
   // one clipboard: each copy undoes the other's "copied"
