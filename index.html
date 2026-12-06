@@ -340,10 +340,15 @@
   #view[data-v=hoy] .card.warm .fwd { background: linear-gradient(to bottom, rgba(255, 243, 196, 0), var(--sun-soft) min(.6rem, 2.6vw)); }
   #view[data-v=hoy] .fwd .btn { margin-top: 0; }
   html:has(#view[data-v=hoy] .fwd) { scroll-padding-bottom: calc(var(--navh, 0px) + 6rem); }   /* a control reached by keyboard is never under them */
-  /* «Mi bitácora», the tab (js/app/album.js): «Mi semana» and «Mi álbum», a week of six places, the album, a day's page. */
-  .seg { display: flex; gap: .5rem; margin: 0 0 1rem; }
-  .seg-b { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 0; min-height: 3rem; padding: .4rem .6rem; border-radius: var(--r-btn);
+  /* «Mi bitácora», the tab (js/app/album.js): «Mi semana» and «Mi álbum», a week of six places, the album, a day's page.
+     The two buttons share a row while each holds its check mark and its longest word, else they take a row each (Safari's
+     page zoom with «Muy grande», 200 %); on a page narrower still a word breaks inside its button. Nothing crosses a
+     border (the check mark and «semana» did, round 3). */
+  .seg { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+  .seg-b { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: min-content; min-height: 3rem; padding: .4rem .6rem; border-radius: var(--r-btn);
     border: 2px solid var(--edge); background: var(--sheet); font-weight: 600; line-height: 1.2; }
+  .seg-b > span { min-width: 0; }
+  @container site (max-width: 8rem) { .seg-b { flex-basis: 100%; min-width: 0; } }
   .seg-b.on { border-color: var(--primary); background: var(--soft); box-shadow: inset 0 0 0 2px var(--primary); }
   .seg-b.on::before { content: ""; flex: none; width: 1.1em; height: 1.1em; background: var(--primary);
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -839,6 +844,8 @@
     .rung .n { width: min(2.25rem, 36px); height: min(2.25rem, 36px); }
     .st.xs { --stw: min(2.8rem, 44.8px); }
     .st.xs.special { --stw: min(3.3rem, 52.8px); }
+    .seg { gap: min(.5rem, 8px); margin-bottom: min(1rem, 16px); }   /* «Mi semana» and «Mi álbum», a row each or side by side */
+    .seg-b { gap: min(.4rem, 6.4px); min-height: min(3rem, 48px); padding: min(.4rem, 6.4px) min(.6rem, 9.6px); }
     #classCard h2 { margin: min(.5rem, 8px) 0 min(.6rem, 9.6px); }
     .nav { padding-top: min(.35rem, 5.6px); padding-bottom: calc(min(.35rem, 5.6px) + env(safe-area-inset-bottom)); }
     .nav { gap: min(.2rem, 3.2px); padding-left: max(min(.4rem, 6.4px), env(safe-area-inset-left)); padding-right: max(min(.4rem, 6.4px), env(safe-area-inset-right)); }

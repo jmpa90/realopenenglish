@@ -148,7 +148,7 @@ function knownCard() {
 views.avance = () => {
   const v = ui.bv || 'semana', a = myAnimal(), wk = ui.bweek || weekNow();
   const seg = `<div class="seg" role="group" aria-label="Mi bitácora">${[['semana', 'Mi semana'], ['album', 'Mi álbum']].map(([k, t]) => { const on = v === k || (v === 'dia' && k === 'semana');
-    return `<button class="seg-b${on ? ' on' : ''}" data-a="bview" data-v="${k}" aria-pressed="${on}">${t}</button>`; }).join('')}</div>`;
+    return `<button class="seg-b${on ? ' on' : ''}" data-a="bview" data-v="${k}" aria-pressed="${on}"><span>${t}</span></button>`; }).join('')}</div>`;
   const head = `<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver tu álbum.">${avatarPic(a.id, 'md')}</button>` : ''}<h2 class="q">Mi bitácora</h2></div>`;
   if (v === 'album') return head + movedLine() + seg + albumPage();
   if (v === 'dia') return head + seg + dayPage(ui.bday);
