@@ -606,7 +606,26 @@
   };
   const tipModel = () => App.notice.tip(P.lesson.tip, P.lesson, V(), L, P.ext === true ? null : P.core);
   A.tipPick = el => { const m = tipModel(); P.st.pick = +el.dataset.v; App.sayEn(m.en, 'normal'); rerender(); const f = $('next'); if (f) f.focus({ preventScroll: true }); tell(P.st.pick === m.right ? 'Eso es.' : 'Mira cómo va.'); };
-  A.reveal = () => { const s = P.screens[P.i]; P.st.shown = true; App.sayEn((s.t === 'try' ? phrase(s.p) : s.cp ? P.items[s.r] : P.review[s.r]).en, 'normal'); rerender(); };
+  /* «Ver y escuchar»: the English it shows comes into sight over the bar when it is not, as the end of a class brings its
+     line (js/app/bitacora.js, A.strike). The page does not move when the English is in sight, moves at once with reduced
+     motion, and stays as it is when the learner is scrolling it or has touched it since the tap (tester round 4, a
+     follow-up: at B's sizes the English sat 16 to 43 px under the bar, both answers in sight). It is measured on the
+     second frame after the tap: in Firefox with reduced motion the first one still draws the step without its short
+     screen's rules (their changes go through the near-zero transitions of reduced motion), about 150 px lower. */
+  A.reveal = () => {
+    const s = P.screens[P.i], st = P.st, y = window.scrollY;
+    st.shown = true; App.sayEn((s.t === 'try' ? phrase(s.p) : s.cp ? P.items[s.r] : P.review[s.r]).en, 'normal'); rerender();
+    let touched = false;
+    const mark = () => { touched = true; }, evs = ['touchstart', 'wheel', 'keydown', 'pointerdown'];
+    evs.forEach(e => window.addEventListener(e, mark, { once: true, passive: true }));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      evs.forEach(e => window.removeEventListener(e, mark));
+      const en = document.querySelector('#screen .card.phrase .en'), bar = document.querySelector('#screen .fwd');
+      if (touched || !P || P.st !== st || !en || !bar || Math.abs(window.scrollY - y) > 1) return;
+      const r = en.getBoundingClientRect(), top = bar.getBoundingClientRect().top, by = Math.min(r.bottom - (top - 8), r.top - 8);
+      if (r.bottom > top + 1 && by > 0) window.scrollBy({ top: by, behavior: App.motionOff() ? 'auto' : 'smooth' });
+    }));
+  };
   A.recallAns = el => {
     const s = P.screens[P.i], p = s.cp ? P.items[s.r] : P.review[s.r], hit = el.dataset.v === '1', e = U().ph[p.key], day = App.today();
     // For the surprises: a phrase learned more than a week ago, or one from another day remembered for the first time.
