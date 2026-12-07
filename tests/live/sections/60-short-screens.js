@@ -8,16 +8,19 @@
    «Te llegó una postal» with the top of its card, comes before «Ya puedo decir» and in sight over «Continuar». The
    share sheet keeps its picture and its actions on the screen, the focus on one of them. After «Guardar la postal en mi
    bitácora», «Continuar» is in sight. «Muy grande» is the phone's own text size (section 58); the page zoom is the
-   same page made narrower. */
+   same page made narrower. After round 4 (its follow-ups): the same at both text sizes on an SE inside WhatsApp's bars
+   (375×548) and at 250×445, each step drawn afresh at each size; the quiz's last answer on the first screen; and in
+   «Recuerda», once «Ver y escuchar» is tapped, the English in sight over the bar, the page still when it already was. */
 'use strict';
 const { assert, BASE, open, SET } = require('../helpers');
 
 const WHATSAPP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/24.20.79';
 const B_ABOUT = 'guerra, conspiraciones, el ruso que escribe ciencia ficción';
-const BARS = { width: 320, height: 449 }, PAGE_ZOOM = { width: 250, height: 445 };
+const BARS = { width: 320, height: 449 }, SE_BARS = { width: 375, height: 548 }, PAGE_ZOOM = { width: 250, height: 445 };
 const STEP = {
   phrase: ['#screen .phrase .en', '#screen .speeds [data-m=slow]', '#screen .speeds [data-m=normal]', '#sayInvite', '#said'],
   talk: ['#screen .qcard .en', '#screen .qrow .play', '#screen .tmain .cue', '#screen .help button', '#said'],
+  quiz: ['#screen .stack > .opt:last-child'],   // the last answer; the others are over it
 };
 
 /* Each selector's first element that shows is whole on the first screen: inside it, above the tabs when they show,
@@ -34,17 +37,32 @@ async function inSight(page, sels, where) {
   }).filter(Boolean), sels);
   assert.deepStrictEqual(off, [], where + ': off the first screen');
 }
-// What every size checks on a step, the step on the screen measured at each of them.
+// What every size checks on a step, the step on the screen drawn afresh at each of them, as it opens there.
 async function step(page, sizes, where) {
-  const t = await page.locator('#screen').getAttribute('data-t');
+  let t = await page.locator('#screen').getAttribute('data-t');
+  if (t === 'ex') t = (await page.locator('#build').count()) ? 'build' : 'quiz';
   if (!STEP[t]) return;
   for (const [what, size] of sizes) {
     await page.setViewportSize(size);
+    await page.evaluate(() => YEApp.render());
     await inSight(page, STEP[t], `${where}, «${t}» ${what}`);
   }
 }
+/* «Ver y escuchar» (tester round 4, a follow-up): the English it shows ends in sight over the bar, the page moving only
+   when it was not in sight (measured at the tap, before the page's next frame). */
+async function reveal(page, where) {
+  const was = await page.evaluate(() => {
+    const y = scrollY;
+    document.querySelector('#screen [data-a=reveal]').click();
+    const en = document.querySelector('#screen .card.phrase .en'), bar = document.querySelector('#screen .fwd');
+    return { y, under: en.getBoundingClientRect().bottom > bar.getBoundingClientRect().top + 1, at: `${innerWidth}×${innerHeight}` };
+  });
+  for (let y = -1, n = 0; n < 12; n++) { const now = await page.evaluate(() => scrollY); if (now === y) break; y = now; await page.waitForTimeout(150); }
+  await inSight(page, ['#screen .card.phrase .en'], `${where}, «Recuerda» shown at ${was.at}`);
+  if (!was.under) assert.strictEqual(await page.evaluate(() => scrollY), was.y, `${where}, «Recuerda» shown at ${was.at}: the page moved with the English in sight`);
+}
 // One tap on, as B would answer (he is «él»).
-async function next(page, t) {
+async function next(page, t, where) {
   const tap = s => page.locator(s).first().click();
   if (t === 'phrase' || t === 'talk') return tap('#said');
   if (t === 'slot') { if (await page.locator('#slotIn').count()) await page.fill('#slotIn', 'Fundación'); else await tap('#screen [data-a=slotPick]'); return tap('#next'); }
@@ -59,16 +77,16 @@ async function next(page, t) {
   if (t === 'ext') return tap('[data-a=ext][data-v="0"]');
   if (t === 'hunt') return page.getByRole('button', { name: 'Todavía no' }).first().click();
   if (t === 'intro') return page.getByRole('button', { name: 'Empezar', exact: true }).first().click();
-  if (t === 'recall' || t === 'try') { await tap('[data-a=reveal]'); return page.getByRole('button', { name: t === 'try' ? 'Todavía no' : 'Me acordé' }).first().click(); }
+  if (t === 'recall' || t === 'try') { await reveal(page, where); return page.getByRole('button', { name: t === 'try' ? 'Todavía no' : 'Me acordé' }).first().click(); }
   return tap('#screen .fwd .btn-primary:not([disabled])');
 }
-// Plays the class on the screen to its end, checking every phrase and question at each size.
+// Plays the class on the screen to its end, checking every phrase, question and quiz at each size.
 async function play(page, sizes, where) {
   for (let guard = 0; guard < 80; guard++) {
     await page.waitForSelector('#screen, #cdone');
     if (!(await page.locator('#screen').count())) return;
     await step(page, sizes, where);
-    await next(page, await page.locator('#screen').getAttribute('data-t'));
+    await next(page, await page.locator('#screen').getAttribute('data-t'), where);
     await page.waitForTimeout(60);
   }
   throw new Error(where + ': the class did not end');
@@ -124,13 +142,14 @@ const afterTalk = day => ({ v: 2, name: 'Raúl', door: 'cero', about: B_ABOUT, t
 
 module.exports = {
   k: 60,
-  title: 'tester round 4: on B\'s short screens (Display Zoom in a browser\'s bars, page zoom with «Muy grande») his class, its end, the share sheet and the postcard keep their way on in sight',
+  title: 'tester round 4: on B\'s short screens (Display Zoom in a browser\'s bars, an SE in WhatsApp\'s, page zoom) his class, its end, the share sheet and the postcard keep their way on in sight',
   async run(T) {
-    // At the phone's own text size, 320×449: class 1 ending with an edition, class 2 the next day ending with a postcard.
-    // With «Muy grande» (the phone's text size), each step at 320×449 and at 250×445: class 1 ending with a postcard,
-    // class 2 with an edition.
+    // At the phone's own text size, each step at 320×449, 375×548 and 250×445: class 1 ending with an edition, class 2
+    // the next day ending with a postcard. With «Muy grande» (the phone's text size), the same sizes: class 1 ending with
+    // a postcard, class 2 with an edition. «Ver y escuchar» is tapped at 250×445, the last size.
     for (const [mg, ed1, ed2] of [[false, 'r7:reading-1.p2', 'pc'], [true, 'pc', 'r7:reading-1.p2']]) {
-      const sizes = mg ? [['at 320×449 with «Muy grande»', BARS], ['at 250×445 with «Muy grande»', PAGE_ZOOM]] : [['at 320×449', BARS]];
+      const with_ = mg ? ' with «Muy grande»' : '';
+      const sizes = [['at 320×449' + with_, BARS], ['at 375×548' + with_, SE_BARS], ['at 250×445' + with_, PAGE_ZOOM]];
       await T.page.context().close();
       const page = T.page = await open(T.browser, Object.assign({ userAgent: WHATSAPP }, BARS, mg ? { phonePx: 23 } : {}));
       await page.goto(BASE + '/');
