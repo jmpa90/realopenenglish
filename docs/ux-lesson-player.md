@@ -88,11 +88,15 @@ below shortened it.
   (its words go back into the page past a quarter of the screen; 17 % at 375×667) and the fade above the bar
   lets a tap through to what shows under it. Nothing is out of reach: a scroll brings it above the bar.
 - **A short screen** (Display Zoom inside a browser's bars, 320×449, at the phone's own size) takes the large-text
-  order too: under 37rem high where the step is under 20rem wide (`index.html`, the container query of `#screen`).
-  Under 29rem the step and its bar have less air; under 24rem (with «Muy grande» in those bars, or with page zoom)
-  the step's name is for VoiceOver only, «Recuerda», the quiz and the words in order are closer, and «Conversa» puts
-  what to answer and «Ver mi frase en inglés» right under the question, with the question's Spanish under the help:
-  B, with no English, has the question said aloud, and what he must do is say his phrase (tester round 4, M2).
+  order too: under 37rem high where the step is under 20rem wide, and under 35rem high where it is under 21.5rem (an
+  SE inside WhatsApp's bars, 375×548; `index.html`, the container queries of `#screen`). Large text and a short
+  screen are two rules with the same lines, so a phone that cannot read the height (written with `calc()` and `svh`)
+  keeps large text's order. Under 29rem the step and its bar have less air, and «Recuerda», the quiz and the words in
+  order are closer; under 24rem (with «Muy grande» in those bars, or with page zoom) the step's name is for VoiceOver
+  only, and «Conversa» puts what to answer and «Ver mi frase en inglés» right under the question, with the question's
+  Spanish under the help: B, with no English, has the question said aloud, and what he must do is say his phrase
+  (tester round 4, M2 and its follow-ups). The English «Ver y escuchar» shows comes into sight over the bar when it
+  is not, unless the learner touched the page since the tap.
 - **The spoken class waits on home** once the learner's last two answers to its offer were "Hoy prefiero seguir
   solo aquí": answers, not classes (`tutorAlone`; a class it was not offered after no longer brings it back).
 

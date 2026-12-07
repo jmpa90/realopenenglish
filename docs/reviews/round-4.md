@@ -478,3 +478,22 @@ no such size, so `#textProbe` was given it. A real iPhone is the test.
 - The icon's user agent, its reminder's permission prompt and its haptic (round 3's list stands).
 - How an iPhone hands a waiting service worker over (p8 was seen in Chromium only).
 - What the generator answers: every request was aborted, so its notes were seen only in their «todavía no» wording.
+
+## Follow-ups after round 4
+
+- **Round 3's large-text order rode on round 4's short-screen condition** (one rule: under 17rem wide, or a height
+  written with `calc()` and `svh`): with that condition made unreadable in a local copy, WebKit and Chromium dropped
+  the whole rule, and the order was gone at every step under 17rem, B's «Muy grande» included. **Fixed in 95f472d:**
+  two rules with the same lines, large text first (the end of a class's rule too); every class screen at the 13 sizes
+  and A's measures as before in WebKit, Chromium and Firefox, and with the condition unreadable the order holds under
+  17rem in all three.
+- **«Recuerda»: after «Ver y escuchar» the English sat under the bar** (16 px at 250×445 with «Muy grande», 21 at
+  213×379, 36 at 320×568 and 43 at 375×548 with «Muy grande»). **Fixed in b53c114:** the page brings it over the bar
+  when it is not in sight, as the end of a class brings its line, at once with reduced motion, and not when the
+  learner scrolled or touched the page since the tap; at the last two sizes the closer «Recuerda» of c09b062 already
+  shows it.
+- **«Ver mi frase en inglés» at 375×548 (27 px) and the quiz's last answer (48 px at 250×445, 45 at 375×548 with «Muy
+  grande»).** **Fixed in c09b062:** the SE inside WhatsApp's bars takes the short screen's order (under 35rem high
+  where the step is under 21.5rem wide), and «Recuerda», the quiz and the words in order are closer from 29rem instead
+  of 24rem; A's sizes (390×664 and 390×844, at each text size) measure exactly as before. Walk section 60 checks all
+  three (31f11ee).
