@@ -133,12 +133,17 @@ const SHARE = (() => {
     if (dlg) return dlg;
     dlg = document.createElement('dialog');
     dlg.className = 'share'; dlg.id = 'shareDlg'; dlg.setAttribute('aria-labelledby', 'shareH');
+    /* The title, then what scrolls (the picture, as large as the screen leaves it, and what it carries), then the
+       sheet's action («Enviar la imagen», else «Guardar la imagen») and «Cerrar» in a bar that never leaves its bottom,
+       as in a class (index.html; tester round 4, M3: with «Muy grande» the sheet opened with no button in sight). Where
+       «Enviar» is the action, «Guardar la imagen» waits under the picture. A button's sign sits in its words, so a long
+       label wraps under it rather than beside it. */
     dlg.innerHTML = `<h2 id="shareH">Compartir</h2>
-      <p class="small soft">La imagen lleva tu nombre y tus frases. Tú eliges a quién se la mandas.</p>
-      <div class="share-pic"><img id="shareImg" alt=""></div>
-      <p class="small soft" id="shareHint" role="status"></p>
-      <div class="stack"><button class="btn btn-primary full" id="shareGo" hidden>${icon('share')}Enviar la imagen</button>
-        <a class="btn btn-ghost full" id="shareSave" hidden>${icon('download')}Guardar la imagen</a>
+      <div class="share-body" tabindex="0"><img class="share-pic" id="shareImg" alt="">
+        <p class="small soft">La imagen lleva tu nombre y tus frases. Tú eliges a quién se la mandas.</p>
+        <p class="small soft" id="shareHint" role="status"></p></div>
+      <div class="share-acts stack"><button class="btn btn-primary full" id="shareGo" hidden><span>${icon('share')} Enviar la imagen</span></button>
+        <a class="btn btn-ghost full" id="shareSave" hidden><span>${icon('download')} Guardar la imagen</span></a>
         <button class="btn btn-ghost full" id="shareClose">Cerrar</button></div>`;
     document.body.appendChild(dlg);
     dlg.querySelector('#shareGo').addEventListener('click', () => {
@@ -156,6 +161,9 @@ const SHARE = (() => {
     $('shareH').textContent = spec.kind === 'week' ? 'Compartir esta semana' : 'Compartir esta página';
     img.removeAttribute('src'); img.alt = ''; go.hidden = true; keep.hidden = true; hint.textContent = 'Preparando la imagen…';
     if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', '');
+    // The focus on an action in sight: «Cerrar», in the bar (the picture's own buttons come when it is ready).
+    try { $('shareClose').focus({ preventScroll: true }); } catch (e) {}
+    d.querySelector('.share-body').scrollTop = 0;
     try {
       const r = await draw(spec);
       if (me !== n) return;
@@ -166,6 +174,7 @@ const SHARE = (() => {
       const can = !!(navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));
       go.hidden = !can;
       keep.hidden = false; keep.href = url; keep.download = r.name; keep.className = `btn full ${can ? 'btn-ghost' : 'btn-primary'}`;
+      if (can) hint.after(keep); else go.after(keep);
       hint.textContent = can ? 'La imagen está lista.' : IN_APP ? 'La imagen está lista. Si no se guarda, mantén el dedo sobre la imagen y elige «Guardar en Fotos». Después la mandas desde WhatsApp.'
         : 'La imagen está lista. Guárdala y después mándala desde WhatsApp.';
       api.last = { size: r.blob.size, name: r.name, text: r.text, can };

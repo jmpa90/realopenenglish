@@ -488,15 +488,21 @@
   .postcard.surprise.rise-in { animation: arrive .6s .9s cubic-bezier(.2, .8, .3, 1) both; }
   /* Sharing a page (js/app/share.js): the button that opens the sheet, and the sheet with the picture made in the phone. */
   .share-row { margin: 1.1rem 0 0; }
-  dialog.share { width: min(28rem, calc(100vw - 1.5rem)); max-height: calc(100vh - 1.5rem); max-height: calc(100dvh - 1.5rem); overflow: auto; padding: 1.1rem;
+  /* The sheet (tester round 4, M3): its title, then what scrolls, then the actions in a bar at its bottom that never
+     leaves the screen, as in a class. The picture takes what the screen leaves (100 % of the part that scrolls), and is
+     never over 46 % of the screen's height nor 26rem (its width, for a picture 4 by 5). */
+  dialog.share { width: min(28rem, calc(100vw - 1.5rem)); max-height: calc(100vh - 1.5rem); max-height: calc(100dvh - 1.5rem); overflow: hidden; padding: 0;
     border: 2px solid var(--rule); border-radius: 1.5rem; background: var(--page); color: var(--ink); }
+  dialog.share[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
   dialog.share::backdrop { background: rgba(31, 45, 92, .5); }
-  dialog.share h2 { margin: 0 0 .2rem; font-size: var(--t-h2); }
+  dialog.share h2 { margin: 0; padding: 1.1rem 1.1rem .5rem; font-size: var(--t-h2); }
   dialog.share [hidden] { display: none !important; }
+  .share-body { overflow: auto; overscroll-behavior: contain; padding: .2rem 1.1rem .4rem; }
+  .share-body > p, .share-body > .btn { margin: .5rem 0 0; }
+  .share-acts { padding: .7rem 1.1rem max(1.1rem, env(safe-area-inset-bottom)); border-top: 2px solid var(--rule); background: var(--page); }
   dialog.share .stack { display: grid; gap: .6rem; }
-  .share-pic { margin: .7rem 0 .5rem; text-align: center; }
-  .share-pic img { display: block; width: auto; max-width: 100%; max-height: min(46vh, 26rem); margin: 0 auto; border-radius: 1rem; border: 2px solid var(--rule); background: var(--sheet); }
-  .share-pic img:not([src]) { display: none; }
+  .share-pic { display: block; width: auto; height: auto; max-width: min(100%, 36.8vh, 20.8rem); max-height: 100%; margin: 0 auto; border-radius: 1rem; border: 2px solid var(--rule); background: var(--sheet); }
+  .share-pic:not([src]) { display: none; }
   #shareHint:empty { display: none; }
   /* The iPhone's haptic under a finger (js/app/sounds.js, sfxArm): an invisible switch over the whole control. */
   [data-hx] { position: relative; }
@@ -938,6 +944,12 @@
     .speeds { gap: min(.75rem, 12px); margin-bottom: min(.4rem, 6.4px); }
     .speeds .btn { min-height: min(3.5rem, 56px); }
     .fwd { margin-top: min(1rem, 16px); padding-top: min(.7rem, 11.2px); padding-bottom: max(min(.6rem, 9.6px), env(safe-area-inset-bottom)); }
+    /* the share sheet: its margins, title and paddings, so the picture keeps room over its bar (tester round 4, M3) */
+    dialog.share { width: min(28rem, calc(100vw - min(1.5rem, 24px))); max-width: none; max-height: calc(100vh - min(1.5rem, 24px)); max-height: calc(100dvh - min(1.5rem, 24px)); }
+    dialog.share h2 { font-size: min(var(--t-h2), max(24px, 1.125rem)); padding: min(1.1rem, 17.6px) min(1.1rem, 4vw) min(.5rem, 8px); }
+    .share-body { padding-inline: min(1.1rem, 4vw); }
+    .share-acts { padding: min(.7rem, 11.2px) min(1.1rem, 4vw) max(min(1.1rem, 17.6px), env(safe-area-inset-bottom)); }
+    dialog.share .stack { gap: min(.6rem, 9.6px); }
   }
   @media (prefers-reduced-motion: reduce) {
     /* no delay either: what comes in after the strike (the line, the edition, a postcard) is simply there (tester round 3, p5) */
