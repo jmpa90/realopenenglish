@@ -674,12 +674,14 @@
     #screen[data-t=talk] .tmain > .qcard > .es { margin: .15rem 0 .35rem; }
     #screen[data-t=talk] .tmain > .cue { padding: .15rem .5rem; }
     #screen[data-t=talk] .tmain > .help { margin: .2rem 0; }
-    /* «Arma la conversación»: a line takes the chat's width, its listen button at its top right, so a word is not cut */
+    /* «Arma la conversación»: a line takes the chat's width; its listen button sits beside the English, and the
+       Spanish has the whole width under both, so no word is cut */
     .msg { max-width: none; }
     .msg.f { margin-right: 8%; }
     .msg.me { margin-left: 8%; }
-    .bub { display: block; padding-right: 6px; }
-    .bub .play { float: right; margin: 0 0 4px 6px; }
+    .bub { padding-right: 6px; }
+    .bub .play { grid-row: 1; align-self: start; }
+    .bub .es { grid-column: 1 / -1; }
     .chatall .btn { flex-direction: column; gap: .1rem; line-height: 1.15; width: 100%; }
   }
   @container ((max-width: 20rem) and (max-width: calc((37rem - 100svh) * 1000))) or ((max-width: 21.5rem) and (max-width: calc((35rem - 100svh) * 1000))) {
