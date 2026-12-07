@@ -172,8 +172,9 @@ the live audio index after the render, 7 Dec 2026):
 
 There is no bar during the answers: the bar appears only at the end. On a very short screen (under 24rem high, so
 320×449 and 250×445 with «Muy grande»), the chat has gone up by the time the answers come. There the question's
-Spanish takes the place of «¿Qué le contestas?» over them («¿Cuándo tuviste tiempo para leer?»). A line takes the
-chat's whole width with large text, its listen button floating at its top right, so no word is cut.
+Spanish takes the place of «¿Qué le contestas?» over them («¿Cuándo tuviste tiempo para leer?»). With large text a
+line takes the chat's whole width, with its listen button beside the English and the Spanish under both, so no word
+is cut. At 320×449 with «Muy grande», Tomás's question, what to do and both answers then share the screen.
 
 **Accessibility:**
 - **VoiceOver.** Each line says who speaks («Tomás:», «Tú:»). When the answers come, the focus goes to what to do,
