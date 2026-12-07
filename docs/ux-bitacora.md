@@ -27,7 +27,8 @@ music, digital marketing, data) and B (older, iPhone, WhatsApp, zero English; wa
 - **Surprises (intermittent reinforcement), added at the owner's question:**
   - every class gets its stamp, always;
   - a «Edición especial» of the stamp comes only after real learning behaviours, on a seeded schedule;
-  - about one class in five that brings no edition ends with a short postcard about the learner's interests;
+  - a class that brings no edition may end with a short postcard about the learner's interests: the learner's first
+    early (from class 3), then about one class in five;
   - there are no loot boxes, timers or streaks (section «Sorpresas»).
 - **Effort:** about 11 to 15 agent-days in six phases, each shippable alone. No backend work. The only new stored value
   is the edition a class got (`c.ed`).
@@ -201,7 +202,10 @@ Departures in phase 4:
     the album keeps it among the learner's editions. The schedule is the one above: weeks 1 and 2, three classes in four that follow a behaviour; from week
     3, one in four; the week's last class gets one whenever a behaviour happened and none came that week; at most one
     a class. It is kept as two letters and, for a recall, the phrase's key (`r7:pets-1.p1`).
-  - Else, for a class of a topic that has postcards, about one in five ends with a postcard (`pc`).
+  - Else, for a class of a topic that has postcards, a postcard (`pc`): the learner's first in the first such class
+    from class 3 on, then about one in five (tester round 4, m6, the owner's decision: an engaged learner has an
+    edition in three classes in four in weeks 1 and 2, and 63 % of them saw no postcard in two weeks). Read from the
+    classes kept, like the rest: nothing new is stored.
   - Nothing on the learner's first class, on Tu repaso or «De vuelta» (postcards), or on opening the app.
 - The reveal: the stamp settles plain; at the strike, 0.45 s later, the edition's file (warm margins, the ribbon, the
   dotted gold frame, two sparkles) comes in and a light passes over the stamp. The two-note `ready` chime plays
@@ -354,7 +358,7 @@ the days away: there is no calendar, so they leave no hole.
 | «De vuelta» | a class record `vuelta-uN` (`R.comeback`, 14 days) | no |
 | The ink marks of a day | `user.log` entries with `u` (song, video, audio, game, talk) | no |
 | A special edition | decided once when the class ends, from the behaviours since the last class ended («Sorpresas») and a seeded draw | yes: `c.ed`, two letters, plus the key of a recalled phrase. Only on the classes that got one |
-| A surprise postcard | the same seeded draw, recomputed; the postcard is the next of the learner's topics | no |
+| A surprise postcard | decided once when the class ends, like an edition (the learner's first from class 3 on, then the seeded draw); the card is the next of its topic's | yes: `c.ed` is `pc` |
 | The share picture | all of the above, drawn on a canvas in the browser | no, nothing is uploaded |
 | The skin | none: one skin ships | no |
 
@@ -597,7 +601,12 @@ that says most about learning, in the order `r7`, `rm`, `fr`, `mo`, `tu`, `bk`.
 - Everything else in the album still shows only what was lived.
 
 **Surprise postcards.**
-- About one class in five that brought no edition ends with a short postcard. It is seeded like the editions.
+- A class that brought no edition may end with a short postcard: the learner's first comes in the first such class
+  from class 3 on, of a topic with cards; after it, about one class in five. It is seeded like the editions, and kept
+  like them (`pc`). Never on class 1, Tu repaso, «De vuelta» or a week's review, and never two surprises in a class.
+  Over 500 made-up learners for six weeks (`surpriseFor`, tester round 4, m6): of those who remember something in every
+  class, 88.8 % see a postcard in weeks 1 and 2 (37.2 % before), and postcards come in 10.0 % of their classes over six
+  weeks (7.9 % before), 3.6 a learner.
 - It holds two lines in English with their Spanish, from one of the learner's topics («De: Música y baile · Para: Ana»),
   and stays on the day's page.
 - **Rules for their words:** original; true and stable (no records, no counts of today), or told as a story people

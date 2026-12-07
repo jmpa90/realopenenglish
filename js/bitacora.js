@@ -158,10 +158,10 @@
 
   /* ---------- Sorpresas (docs/ux-bitacora.md): a fixed base and a variable layer that rewards real learning only ----------
      Every class gets its stamp, always. A «Edición especial» of a class's stamp comes only after one of six learning
-     behaviours since the last class ended, on a seeded schedule; else about one class in five ends with a short
-     postcard from its topic. Never both in one ending, never on the first class, never for opening the app, never a
-     timer, a count or a draw the learner makes. Decided once, when a new class ends, and kept on it (c.ed): a class
-     from before has none, so no old day changes. */
+     behaviours since the last class ended, on a seeded schedule; else a short postcard from its topic: the learner's
+     first from class 3 on, then about one class in five. Never both in one ending, never on the first class, never
+     for opening the app, never a timer, a count or a draw the learner makes. Decided once, when a new class ends, and
+     kept on it (c.ed): a class from before has none, so no old day changes. */
   const ED = {
     r7: { name: 'Una frase de hace más de una semana', hint: 'Aparece cuando recuerdas una frase que aprendiste hace más de una semana.',
       line: e => (e.p ? `Te acordaste de «${e.p}», que aprendiste hace ${e.n} días.` : 'Te acordaste de una frase que aprendiste hace más de una semana.') },
@@ -218,19 +218,24 @@
   /* What a new class ends with, decided once and kept on it (c.ed): an edition, its kind and, for a recall, the key of
      the phrase ('r7:pets-1.p1'); 'pc', a postcard; or '' (nothing is kept). Editions: weeks 1 and 2, three classes in
      four that follow a behaviour; from week 3, one in four; the week's last class gets one whenever a behaviour
-     happened and none came that week. Postcards: one in five of the other classes of a topic that has cards, its own
-     or its category's (not Tu repaso, «De vuelta» or a week's review). did: what the class saw, {r7: {k}, rm: {},
-     fr: {k}}; cards: content/postcards.json (or its topics alone); row: the learner's interest row; ctx: {cat, art},
-     as for cardsOf. */
+     happened and none came that week. Postcards, in a class of a topic that has cards, its own or its category's (not
+     Tu repaso, «De vuelta» or a week's review), that brought no edition: the learner's first comes in the first such
+     class from class 3 on (tester round 4, m6: an engaged learner had an edition in three classes in four, and 63 % of
+     them saw no postcard in two weeks), then one in five. All of it read from the classes kept before this one. did:
+     what the class saw, {r7: {k}, rm: {}, fr: {k}}; cards: content/postcards.json (or its topics alone); row: the
+     learner's interest row; ctx: {cat, art}, as for cardsOf. */
   function surpriseFor(user, ci, did, day, cards, row, ctx) {
     const c = user.classes[ci];
     if (!c || !c.lesson || ci === 0) return '';
+    const before = user.classes.slice(0, ci);
     const all = Object.assign({}, behavioursOf(user, ci, day), did || {}), kind = ED_ORDER.find(k => all[k]), w = L.whereOf(c.lesson);
     if (kind) {
       const weekHas = user.classes.some((x, i) => i !== ci && editionOf(x) && L.whereOf(x.lesson).u === w.u);
       if (roll('ed', user, c.lesson) < ((w.u || 1) <= 2 ? 0.75 : 0.25) || (w.k === 6 && !weekHas)) return kind + (all[kind].k ? ':' + all[kind].k : '');
     }
-    return kindOf(c.lesson) === 'class' && !L.builtOf(c.lesson) && cardsOf(cardTopic(c, row), cards, ctx) && roll('pc', user, c.lesson) < 0.2 ? 'pc' : '';
+    if (kindOf(c.lesson) !== 'class' || L.builtOf(c.lesson) || !cardsOf(cardTopic(c, row), cards, ctx)) return '';
+    const first = ci >= 2 && !before.some(x => x && x.ed === 'pc');
+    return first || roll('pc', user, c.lesson) < 0.2 ? 'pc' : '';
   }
   /* The line under a special edition: what the learner did, never a count of anything. phrase(key): the phrase's
      English, as the page writes it; the days run from the day it was learned to the day of the class. */

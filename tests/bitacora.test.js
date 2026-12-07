@@ -296,6 +296,33 @@ test('postcards: about one class in five of a topic that has some, never with an
   assert.ok(m.classes.every((c, ci) => !B.surpriseFor(m, ci, {}, c.date, CARDS, null)), 'no row, no card');
   assert.ok(learner(T0, 12).classes.every((c, ci, cs) => B.surpriseFor({ name: 'X', classes: cs }, ci, {}, c.date, {}, null) === ''), 'no postcards for the topic, no postcard');
 });
+/* The learner's first postcard comes early (tester round 4, m6, the owner's decision): the first class from class 3 on
+   that brings no edition, of a topic that has cards, brings one if none came yet; then one class in five, as before.
+   Never on the first class, Tu repaso, «De vuelta» or a week's review, never with an edition; read from the classes kept. */
+test('a first postcard by the first class from class 3 on that brings no edition; then one in five', () => {
+  let early = 0, later = [0, 0];
+  for (let s = 0; s < 300; s++) {
+    const u = decideAll(learner(T0, 24, 'F' + s), { rm: {} }, CARDS);   // an engaged learner: a behaviour in every class
+    const open = u.classes.findIndex((c, ci) => ci >= 2 && !B.editionOf(c) && B.kindOf(c.lesson) === 'class' && !L.builtOf(c.lesson));
+    const first = u.classes.findIndex(c => c.ed === 'pc');
+    if (open >= 0) assert.ok(first >= 0 && first <= open, `S${s}: the first class without an edition from class 3 on brings one (${open}, ${first})`);
+    if (first >= 0 && first < 12) early++;
+    u.classes.forEach((c, ci) => { if (ci <= first || B.editionOf(c) || B.kindOf(c.lesson) !== 'class' || L.builtOf(c.lesson)) return; later[0]++; if (c.ed === 'pc') later[1]++; });
+    assert.ok(!B.editionOf(u.classes[0]) && u.classes[0].ed !== 'pc', 'nothing on the first class');
+    assert.deepStrictEqual(decideAll(learner(T0, 24, 'F' + s), { rm: {} }, CARDS).classes.map(c => c.ed || ''), u.classes.map(c => c.ed || ''), 'the same every time');
+  }
+  assert.ok(early / 300 > 0.85, 'most engaged learners see a postcard in their first two weeks: ' + early);
+  assert.ok(later[1] / later[0] > 0.12 && later[1] / later[0] < 0.28, 'after the first, about one in five: ' + (later[1] / later[0]).toFixed(3));
+  // a learner who already had one gets no other for being early; a class 2 never gets one but by the draw
+  const u = learner(T0, 4, 'G');
+  u.classes[1].ed = 'pc';
+  const v = learner(T0, 4, 'G');
+  for (const ci of [2, 3]) assert.strictEqual(B.surpriseFor(u, ci, {}, u.classes[ci].date, CARDS, null), B.roll('pc', u, u.classes[ci].lesson) < 0.2 ? 'pc' : '', 'after the first: the draw');
+  assert.strictEqual(B.surpriseFor(v, 2, {}, v.classes[2].date, CARDS, null), 'pc', 'class 3, none yet: its postcard');
+  assert.strictEqual(B.surpriseFor(v, 2, {}, v.classes[2].date, {}, null), '', 'a topic without cards waits for one that has them');
+  const r = { name: 'R', classes: [{ lesson: 'pets-1', date: T0 }, { lesson: 'pets-2', date: day(T0, 1) }, { lesson: 'repaso-u3', date: day(T0, 2) }, { lesson: 'vuelta-u3', date: day(T0, 3) }, { lesson: 'pets-6', date: day(T0, 4) }] };
+  for (const ci of [2, 3, 4]) assert.strictEqual(B.surpriseFor(r, ci, {}, r.classes[ci].date, CARDS, null), '', 'never on Tu repaso, «De vuelta» or a week\'s review: ' + r.classes[ci].lesson);
+});
 test('a class from before the surprises has none: its page stays as it was', () => {
   const u = learner('2026-11-20', 6);   // classes kept with no decision on them
   assert.ok(u.classes.every((c, ci) => !B.editionOf(c) && B.postcardFor(u, ci, CARDS, null) === null));
