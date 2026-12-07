@@ -126,6 +126,10 @@
       const all = lesson.phrases.map(p => p.id);
       P.coreFirst = set.pace === 3 || (n >= 8 && n <= 11);                // spec 8: in 8 to 11 everyone gets the core first
       P.core = P.coreFirst ? all.slice(0, 3) : all;
+      /* «Arma la conversación» (js/chat.js, js/app/chat.js): the core's questions as a chat with a friend, when every line
+         is a recording. Decided once, as the class starts, and kept with it: a class picked up again keeps the steps it
+         had, and one kept before the step existed (nothing under 'chat') keeps the steps it had then. */
+      P.chat = cur ? cur.chat || 0 : (window.YEChat && YEChat.plan(lesson, V(), { taught: P.core, has: App.audioHas })) || 0;
       const cycle = (ids, ext) => {
         if (set.try) ids.forEach(p => { need(ph(p), 'phrases', ext); S.push({ t: 'try', p, ext }); });
         ids.forEach(p => { need(ph(p), 'phrases', ext); S.push({ t: 'phrase', p, ext }); });
@@ -133,9 +137,12 @@
         const tipHere = ids.includes((lesson.tip.phrases || [])[0]) || (!ext && !all.includes((lesson.tip.phrases || [])[0]));
         if (tipHere) { askG(raw.tip, ext); S.push({ t: 'tip', ext }); }
         if (!ext && L.soundShown(lesson, n)) { askG(raw.sound, false); S.push({ t: 'sound' }); }
-        lesson.exercises.forEach((e, k) => { if (ids.includes(e.phrase)) S.push({ t: 'ex', e: k, ext }); });
+        // (the «Practica» «Arma la conversación» takes the place of is not here: the step comes after «Conversa»)
+        lesson.exercises.forEach((e, k) => { if (ids.includes(e.phrase) && !(P.chat && !ext && k === P.chat.ex)) S.push({ t: 'ex', e: k, ext }); });
         // A question is asked in the part that teaches its answer: q3 is in the core when a core phrase answers it.
         lesson.dialogue.forEach((q, k) => { if (ids.includes(q.answer)) { need(q, 'dialogue', ext); S.push({ t: 'talk', q: k, ext }); } });
+        // «Arma la conversación»: right after the core's «Conversa», one step for the «Practica» it replaced (e)
+        if (P.chat && !ext) S.push({ t: 'chat', e: P.chat.ex });
         // From week 4, "Pregúntame tú": the learner asks a question of this part and the page answers with its reply.
         const asks = n >= L.unitSteps(YER.FROM_UNIT)[0].n ? ids.map(ph).find(p => p.reply && /\?$/.test(p.en)) : null;
         if (asks) { need(asks, 'phrases', ext); S.push({ t: 'askBack', p: asks.id, ext }); }
@@ -159,7 +166,7 @@
   const mTopic = () => (L.builtOf(P.id) ? L.builtOf(P.id).b : P.topic), mWeek = () => (L.builtOf(P.id) ? L.builtOf(P.id).u : L.unitOf(P.n));   // js/metrics.js
   // Where the class is, kept on the phone at every step, so a reload or the back button loses nothing.
   const stash = () => (window.YEM && YEM.step(P.screens[P.i].t, mTopic(), mWeek()), App.writeLocal(App.LKEY, { id: P.id, i: P.i, len: P.screens.length, known: P.known, ext: P.ext, cp: P.cp, ask: P.ask, needG: P.needG, pre: P.pre, conf: P.conf, gq: P.gq, ni: P.ni,
-    bl: P.lesson.built ? P.lesson : undefined, rv: P.rv, did: P.did, rc: P.rc }));
+    bl: P.lesson.built ? P.lesson : undefined, rv: P.rv, did: P.did, rc: P.rc, chat: P.chat || 0 }));
   // A question whose answer is said in neutral words (a name the learner skipped) is not asked: «¿Quién es tu
   // artista favorito?» answered with «Me gusta mi música» would put words in their mouth.
   const skippedTalk = s => s.t === 'talk' && s.q != null && L.isSkipped(P.lesson.phrases.find(x => x.id === P.lesson.dialogue[s.q].answer), V());
@@ -562,6 +569,13 @@
         ${sayArea(keywords, SAY_IT)}</div>`;
     },
     hear: () => window.YEHear.html(P.lesson.listen, P.st, { noVoice: noVoice(), canPlay: !!App.synth || !noVoice(), play: App.playBtn, next: nextBtn }),
+    // «Arma la conversación» (js/app/chat.js). A line that is not a recording after all (an answer written with «Otro»):
+    // the «Practica» it took the place of comes here instead, so nothing plays in the phone's voice.
+    chat: s => {
+      const ls = window.YEChat && window.YEConv ? YEChat.lines(P.chat, P.lesson, V()) : null;
+      if (!ls || !YEChat.recorded(ls, App.audioHas)) { s.t = 'ex'; s.ext = false; return SCREEN.ex(s); }
+      return window.YEConv.html(ls, P.st, { head, next: nextBtn, tell });
+    },
     askBack: s => {
       const q = askOf(s), r = q.item.reply, st = P.st;
       st.helpEn = q.en;
@@ -704,7 +718,7 @@
     if (ui.view !== 'lesson' || !P) return;
     // The class's last tap is felt on an iPhone (js/app/sounds.js, sfxArm): it brings today's page with the stamp.
     if (!P.screens.slice(P.i + 1).some(s => !skip(s))) { const b = document.querySelector('#screen .fwd #next, #screen .fwd #said'); if (b) App.sfxArm(b, 'step'); }
-    try { const n = P.screens[P.i + 1], t = !n ? '' : n.t === 'phrase' ? phrase(n.p).en : n.t === 'listen' ? P.items[n.r].en : ''; if (t) App.audioPreload([t]); } catch (e) {}
+    try { const n = P.screens[P.i + 1], t = !n ? '' : n.t === 'phrase' ? phrase(n.p).en : n.t === 'listen' ? P.items[n.r].en : ''; if (t) App.audioPreload([t]); if (n && n.t === 'chat') YEConv.preload(YEChat.lines(P.chat, P.lesson, V())); } catch (e) {}
     if (P.st.both) { const t = P.st.both; P.st.both = null; return bothSpeeds(t); }
     if (!P.st.auto) return;
     const t = P.st.auto; P.st.auto = null; App.sayEn(t, 'normal');

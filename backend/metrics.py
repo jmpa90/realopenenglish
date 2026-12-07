@@ -34,7 +34,7 @@ BATCH_MAX = 25
 DEVICES = ("android_phone", "android_tablet", "iphone", "ipad", "desktop", "other")
 # The screens of a class (js/player.js, S.push({ t: ... })) and "end", the last screen of a class.
 STEPS = ("hunt", "intro", "words0", "recall", "confirm", "learnerG", "slot", "gender", "try", "phrase", "tip", "sound",
-         "ex", "talk", "askBack", "hear", "ext", "listenIntro", "listen", "minute", "end", "other")
+         "ex", "talk", "chat", "askBack", "hear", "ext", "listenIntro", "listen", "minute", "end", "other")
 MILESTONES = ("first_start", "first_class", "back_next_day", "week2", "week4", "week8", "week12")
 RETURN = ("new", "d1", "d2_6", "d7_29", "d30")
 WEEKS = tuple(str(n) for n in range(1, 13))

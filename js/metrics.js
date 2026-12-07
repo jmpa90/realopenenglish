@@ -11,7 +11,7 @@
   'use strict';
   const KEY = 'ye-m', URL = '/api/e', BATCH = 10, LEFT_AFTER = 30 * 60 * 1000;
   const STEPS = ['hunt', 'intro', 'words0', 'recall', 'confirm', 'learnerG', 'slot', 'gender', 'try', 'phrase', 'tip', 'sound',
-    'ex', 'talk', 'askBack', 'hear', 'ext', 'listenIntro', 'listen', 'minute', 'end'];
+    'ex', 'talk', 'chat', 'askBack', 'hear', 'ext', 'listenIntro', 'listen', 'minute', 'end'];
   const WEEKS = [2, 4, 8, 12];
 
   /* ---------- pure helpers ---------- */

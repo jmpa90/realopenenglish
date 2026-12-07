@@ -592,6 +592,39 @@
   .phrase button.en::after { content: ""; display: inline-block; width: .6em; height: .6em; margin-left: .3em; background: var(--blue);
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z'/%3E%3Cpath d='M16 9a5 5 0 0 1 0 6'/%3E%3Cpath d='M19.364 18.364a9 9 0 0 0 0-12.728'/%3E%3C/svg%3E") center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z'/%3E%3Cpath d='M16 9a5 5 0 0 1 0 6'/%3E%3Cpath d='M19.364 18.364a9 9 0 0 0 0-12.728'/%3E%3C/svg%3E") center / contain no-repeat; }
+  /* ---------- «Arma la conversación»: a chat with Tomás, who writes with voice notes (js/app/chat.js) ----------
+     Tomás on the left, the learner on the right, as in a chat; the line that plays has a yellow edge. The two answers
+     follow the chat in the page, with no bar; once the conversation is whole, «Armaste…» and «Escuchar la conversación»
+     follow it, over the bar with «Continuar». */
+  .chathead { display: flex; align-items: center; gap: .6rem; margin: 0 0 .6rem; }
+  .chathead img { width: min(3rem, 48px); height: min(3rem, 48px); flex: none; border-radius: 50%; }
+  #screen .chathead .lead { margin: 0; line-height: 1.35; }
+  .chat { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+  .msg { display: flex; max-width: 92%; }
+  .msg.f { align-self: flex-start; }
+  .msg.me { align-self: flex-end; }
+  .bub { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .5rem; align-items: center; min-width: 0; background: var(--sheet); border: 2px solid var(--rule);
+    border-radius: 1.2rem 1.2rem 1.2rem .35rem; padding: .45rem .45rem .5rem .85rem; }
+  .msg.me .bub { background: var(--soft); border-color: var(--soft-2); border-radius: 1.2rem 1.2rem .35rem 1.2rem; }
+  .bub .en { grid-column: 1; margin: 0; font-family: var(--font-read); font-weight: 700; letter-spacing: -.02em; font-size: min(1.375rem, max(6vw, 1.125rem)); line-height: 1.2; }
+  .bub .es { grid-column: 1; margin: .15rem 0 0; color: var(--ink-2); font-size: var(--t-min); line-height: 1.35; }
+  .bub .play { grid-column: 2; grid-row: 1 / span 2; width: min(3rem, 52px); height: min(3rem, 52px); min-width: 48px; min-height: 48px; border-radius: 1rem; }
+  .msg.now .bub { box-shadow: 0 0 0 3px var(--sun); }
+  .msg.rise { animation: rise .35s ease-out both; }
+  .typing .bub { display: flex; gap: .35rem; padding: .9rem 1rem; }
+  .typing .bub i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--edge); animation: typing 1s ease-in-out infinite; }
+  .typing .bub i:nth-child(2) { animation-delay: .15s; }
+  .typing .bub i:nth-child(3) { animation-delay: .3s; }
+  @keyframes typing { 50% { transform: translateY(-.3rem); opacity: .5; } }
+  .chatask { margin-top: .8rem; }
+  #screen .chatask .lead { margin: 0 0 .5rem; font-weight: 600; }
+  .chatq { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* the question's Spanish: in the chat above */
+  #screen > #chatDone { margin: .8rem 0 .5rem; }
+  .chatall { margin: 0; text-align: center; }
+  .chatall .btn { min-width: min(100%, 16rem); }
+  .chatopt { flex-direction: column; align-items: flex-start; gap: .1rem; }
+  .chatopt .en { font-family: var(--font-read); font-weight: 700; letter-spacing: -.02em; font-size: min(1.25rem, max(5.6vw, 1.125rem)); line-height: 1.2; }
+  .chatopt .es { color: var(--ink-2); font-weight: 400; font-size: var(--t-min); line-height: 1.3; }
   /* Large text in a step (tester round 3, M2): the two speeds stay side by side, each its sign over its word, right
      under the English, with what to do under them; the blue line and its notes follow. The phrase's card lends its
      lines to that order (the same lines, read in the same order by a screen reader). A short screen takes the same
@@ -641,6 +674,13 @@
     #screen[data-t=talk] .tmain > .qcard > .es { margin: .15rem 0 .35rem; }
     #screen[data-t=talk] .tmain > .cue { padding: .15rem .5rem; }
     #screen[data-t=talk] .tmain > .help { margin: .2rem 0; }
+    /* «Arma la conversación»: a line takes the chat's width, its listen button at its top right, so a word is not cut */
+    .msg { max-width: none; }
+    .msg.f { margin-right: 8%; }
+    .msg.me { margin-left: 8%; }
+    .bub { display: block; padding-right: 6px; }
+    .bub .play { float: right; margin: 0 0 4px 6px; }
+    .chatall .btn { flex-direction: column; gap: .1rem; line-height: 1.15; width: 100%; }
   }
   @container ((max-width: 20rem) and (max-width: calc((37rem - 100svh) * 1000))) or ((max-width: 21.5rem) and (max-width: calc((35rem - 100svh) * 1000))) {
     /* the same lines as large text's, above */
@@ -695,6 +735,14 @@
       #screen .gapline { font-size: var(--t-lead); line-height: 1.25; margin: 4px 0 8px; }
       #screen .build { min-height: min(2.75rem, 48px); padding: .3rem; margin-bottom: .4rem; }
       #screen .piece { min-height: min(var(--tap), 48px); padding: .3rem .7rem; line-height: 1.2; }
+      /* «Arma la conversación»: Tomás's question and its two answers on one screen (320×449 with «Muy grande») */
+      #screen .chat { gap: 6px; }
+      #screen .bub { padding: 4px 4px 4px 10px; }
+      #screen .bub .en { line-height: 1.15; }
+      #screen .bub .es { margin: 0; line-height: 1.25; }
+      #screen .chatask { margin-top: 6px; }
+      #screen .chatask .lead { margin: 0 0 4px; line-height: 1.25; }
+      #screen > #chatDone { margin: 6px 0; padding: 6px 10px; }
     }
     /* A very short screen (under 24rem: Display Zoom in the bars, or page zoom, with «Muy grande»): the step's name is
        for VoiceOver only, as what to do is said under it; «Conversa» keeps the question with its listen button, what to
@@ -709,6 +757,8 @@
       #screen[data-t=talk] .tmain > .cue { font-size: var(--t-body); line-height: 1.25; padding: 0 .5rem; }
       #screen[data-t=talk] .tmain > .help { display: flex; justify-content: center; margin: 0; }
       #screen .help .btn-sm { line-height: 1.15; padding: 4px 8px; }
+      #screen .chatq { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+      #screen .chatask .lead:not(.no) .chatdo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
       /* the narrowest of them (page zoom with «Muy grande»): «Te preguntan en inglés:» too, as the question says itself */
       @container (max-width: 11rem) {
         #screen[data-t=talk] .tmain > .tq { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -1065,6 +1115,7 @@
 <noscript><style>#bootMsg { display: none; }</style><p style="padding:1rem">Esta página necesita JavaScript para funcionar. Actívalo en tu navegador y vuelve a abrirla.</p></noscript>
 <script src="js/logic.js"></script>
 <script src="js/review.js"></script>
+<script src="js/chat.js"></script>
 <script src="js/bitacora.js"></script>
 <script src="js/own.js"></script>
 <script src="js/audiokey.js"></script>
@@ -1096,6 +1147,7 @@
 <script src="js/app/sample.js"></script>
 <script src="js/app/notice.js"></script>
 <script src="js/app/hear.js"></script>
+<script src="js/app/chat.js"></script>
 <script src="js/app/pwa.js"></script>
 <script src="js/app/sounds.js"></script>
 <script src="js/app/boot.js"></script>

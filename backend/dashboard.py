@@ -23,7 +23,7 @@ DEVICES = {"android_phone": "Teléfono Android", "iphone": "iPhone", "android_ta
 STEPS = {"hunt": "¿Escuchaste alguna?", "intro": "Inicio de la clase", "words0": "Palabras anteriores", "recall": "Recuerda",
          "confirm": "Confirmar lo que dijo", "learnerG": "¿Cansado o cansada?", "slot": "Pregunta personal",
          "gender": "Él o ella", "try": "Inténtalo primero", "phrase": "Frase nueva", "tip": "Fíjate", "sound": "Sonido",
-         "ex": "Ejercicio", "talk": "Conversación", "askBack": "Pregúntame tú", "hear": "Escucha a alguien",
+         "ex": "Ejercicio", "talk": "Conversación", "chat": "Arma la conversación", "askBack": "Pregúntame tú", "hear": "Escucha a alguien",
          "ext": "¿Dos frases más?", "listenIntro": "Repaso: escuchar", "listen": "Repaso: escuchar una frase",
          "minute": "Tu minuto", "end": "Pantalla final", "other": "Otro"}
 GEN_STATES = {"queued": "En cola", "running": "Escribiéndose", "ready": "Publicado", "declined": "No corresponde",
