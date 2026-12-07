@@ -365,6 +365,9 @@ class ValidatorTest(unittest.TestCase):
         text, _ = v.build_handoff(h, "primeras", ["I like tea."], "Ana", "x", {"title": "Yo y mi tema", "ok": 0, "total": 0})
         self.assertIn("CLASE PASADA: Yo y mi tema.\n", text)
         self.assertNotIn("0 de 0", text)
+        # a title that is a question keeps its own mark (tester round 4, p9: «¿Tienes mascota?.»)
+        text, _ = v.build_handoff(h, "primeras", ["I like tea."], "Ana", "x", {"title": "¿Tienes mascota?", "ok": 0, "total": 0})
+        self.assertIn("CLASE PASADA: ¿Tienes mascota?\n", text)
 
     # ----- the generic topic and the interest table -----
     def test_generic_topic(self):

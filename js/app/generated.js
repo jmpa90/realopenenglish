@@ -94,15 +94,17 @@ async function genUnits() {
     if (JSON.stringify(g) !== before) save();
   }
 }
-// What home says about it: while the learner's generated topic waits for its next week, they go on in «Día a día».
+// What home says about it: while the learner's generated topic waits for its next week, they go on with the topic the
+// class card offers, by its name (tester round 4, p9: «sigues con tu día a día» beside a card in «Programación»).
 function unitHome() {
-  const plan = L.planNext(user, C.cat, C.index), out = [];
+  const plan = L.planNext(user, C.cat, C.index), out = [], on = plan.n ? goesOn(plan) : '';
+  const meanwhile = id => (on === id ? '' : ` Mientras tanto, sigues con ${!on ? 'tus otros temas' : on === (C.cat.topics.find(x => x.fallback) || {}).id ? 'tu día a día' : topicSaid(on)}.`);
   for (const w of L.genUnitsWanted(user, C.cat, C.index)) {
     const g = (user.gu || {})[w.topic], t = L.topicById(C.cat, w.topic);
     if (!g || !t || g.s === 'off' || ['rejected', 'unknown', 'ready'].includes(g.s)) continue;
-    if (GEN_WAIT.includes(g.s)) out.push(`Estamos preparando tu próxima semana de «${esc(t.name_es)}». Mientras tanto, sigues con tu día a día.`);
+    if (GEN_WAIT.includes(g.s)) out.push(`Estamos preparando tu próxima semana de «${esc(t.name_es)}».${meanwhile(w.topic)}`);
     // Not ready on the day the learner needs it, and not being written (asked again tomorrow): said without a promise.
-    else if (plan.strand === 'topic' && plan.u >= w.missing) out.push(`Tu próxima semana de «${esc(t.name_es)}» todavía no está lista. Mientras tanto, sigues con tu día a día.`);
+    else if (plan.strand === 'topic' && plan.u >= w.missing) out.push(`Tu próxima semana de «${esc(t.name_es)}» todavía no está lista.${meanwhile(w.topic)}`);
   }
   return out.length ? `<div class="notice small" id="unitNote">${out.join('<br>')}</div>` : '';
 }

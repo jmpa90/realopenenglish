@@ -368,7 +368,8 @@
       let lastLine;
       if (!last) lastLine = empty.last;
       else {
-        lastLine = clip(last.title, lim.last_title) + '.';
+        lastLine = clip(last.title, lim.last_title);
+        if (!/[.!?…]$/.test(lastLine)) lastLine += '.';   // «¿Tienes mascota?» keeps its own mark (tester round 4, p9)
         if (!state.lastTitleOnly) {
           let detail = '';
           if (last.ok != null && last.total) {   // nothing reached: the title alone

@@ -446,6 +446,12 @@ test('tester round 3, M7: the last talk\'s note reaches the next talk, whatever 
   assert.ok(t.includes(`CLASE PASADA: ${cs[6].t}. Mi profe anotó: "${COMMENT}"\n`) && !t.includes('0 de 0'), t.slice(0, 900));
   // No talk yet: the title alone, as before.
   assert.ok(textFor(A(), 7).includes(`CLASE PASADA: ${A()[6].t}.\n`));
+  // A title that is a question keeps its own mark, with no full stop after it (tester round 4, p9: «¿Tienes mascota?.»).
+  cs = A(); cs[0].note = note; cs[6].t = '¿Tienes mascota?';
+  t = textFor(cs, 7);
+  assert.ok(t.includes(`CLASE PASADA: ¿Tienes mascota? Mi profe anotó: "${COMMENT}"\n`) && !t.includes('?.'), t.slice(0, 900));
+  cs = A(); cs[6].t = 'Me encanta cocinar!';
+  assert.ok(textFor(cs, 7).includes('CLASE PASADA: Me encanta cocinar!\n'));
 });
 test('the week line, the log and seven-day recall', () => {
   const u = YE.newProfile();

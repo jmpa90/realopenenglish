@@ -88,7 +88,9 @@ def build_handoff(handoff, template, phrases, name, class_label, last=None, revi
         if last is None:
             last_line = empty["last"]
         else:
-            last_line = clip(last["title"], lim["last_title"]) + "."
+            last_line = clip(last["title"], lim["last_title"])
+            if not last_line.endswith((".", "!", "?", "…")):  # a title that is a question keeps its own mark
+                last_line += "."
             if not state["last_title_only"]:
                 detail = ""
                 if last.get("ok") is not None and last.get("total"):  # nothing reached: the title alone
