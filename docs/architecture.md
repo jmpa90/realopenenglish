@@ -12,7 +12,7 @@ functions to `window.YE`, and Node `require`s it in place of `js/logic.js`), `js
 audio file, shared with `tools/audio/`), `js/pwa-logic.js` (the installable app without the DOM, `window.YEPWA`,
 `tests/pwa.test.js`), `js/metrics.js` (the anonymous usage beacon, `window.YEM`,
 `tests/metrics.test.js`, `docs/metrics.md`), `js/bitacora.js` («Mi bitácora» without the DOM: the stamps read from
-the profile, `window.YEB`, `tests/bitacora.test.js`, `docs/ux-bitacora.md`), the 28 files of `js/app/` (the screens), `js/player.js` (the lesson
+the profile, `window.YEB`, `tests/bitacora.test.js`, `docs/ux-bitacora.md`), `js/chat.js` («Arma la conversación» without the DOM: the conversation a class builds from its own lesson, `window.YEChat`, `tests/chat.test.js`), the 29 files of `js/app/` (the screens), `js/player.js` (the lesson
 player) and `js/player-end.js` (the last screens of a class and the recordings; it boots the page). `intro/` is fetched by the landing only. CI uploads `js/` recursively with `no-cache`, as before. `sw.js` (the service worker) and `manifest.webmanifest` sit at the root,
 the icons in `assets/icons/` (`docs/pwa.md`).
 
@@ -34,7 +34,7 @@ use any); `boot.js` is last and publishes `window.YEApp` for `js/player.js`.
 | `classes.js` | classes done, references, what the tutor said | `boot.js` | entering, boot, `window.YEApp` |
 | `animal.js` | the animal and its keepsakes | `handoff.js` | the conversation with ChatGPT (`docs/chatgpt-class.md`) |
 | `notice.js` | "Fíjate": a tip and a sound shown in the learner's phrase (plain data and markup; `tests/notice.test.js`) | `audio.js` | the lesson audio as files (Kokoro, `tools/audio/README.md`), fetched ahead; the words that light up while a phrase plays |
-| `hear.js` | "Escucha a alguien": two voices, then one tap (`window.YEHear`, shown by the player) | `mail.js` | "Correos" in «Sobre mí» and the weekly email's phrases (`docs/email.md`; shown only while email is on) |
+| `hear.js` | "Escucha a alguien": two voices, then one tap (`window.YEHear`, shown by the player); `chat.js`: «Arma la conversación», a chat with Tomás in two voices (`window.YEConv`, shown by the player; `docs/ux-lesson-player.md`) | `mail.js` | "Correos" in «Sobre mí» and the weekly email's phrases (`docs/email.md`; shown only while email is on) |
 | `pwa.js` | the installable app: service worker, install card, daily reminder, offline (`docs/pwa.md`) | `sounds.js` | the sound effects and haptics, never over the voice (`tools/sounds/README.md`; `tests/sounds.test.js`) |
 | `stamps.js` | a stamp from its file in `img/stamps/` (`content/stamps.json`), the name in type over a category's, the postmark (`docs/ux-bitacora.md`) | `bitacora.js` | today's page (home's top) and the stamp ritual at the end of a class |
 | `album.js` | «Mi bitácora», the tab that was «Mi avance»: the week, the album, a day's page | | |

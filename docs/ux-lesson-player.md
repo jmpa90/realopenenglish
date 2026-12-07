@@ -100,6 +100,108 @@ below shortened it.
 - **The spoken class waits on home** once the learner's last two answers to its offer were "Hoy prefiero seguir
   solo aquí": answers, not classes (`tutorAlone`; a class it was not offered after no longer brings it back).
 
+## «Arma la conversación» (7 Dec 2026)
+
+The owner asked for more interactive classes; of the three prototypes (`preview/interactions/`), this is the first
+one in the real classes. Tomás, a friend, writes to the learner with voice notes, and the learner answers each one
+by tapping the right one of two of their own phrases, which then plays. The chat grows line by line, and at the end
+the whole conversation can be heard in two voices. A wrong answer only steps back: it is struck out, the line over
+the answers says «Esa no le responde. Prueba la otra.», and nothing sounds.
+
+**Nothing is written for it.** The prototype's chats were written by hand; these are built from the lesson
+(`js/chat.js`, `YEChat.plan`):
+
+- **The questions** are those of the core's «Conversa» (two or three, in the lesson's order), and the answers are
+  the learner's own phrases with their own answers to the class's questions. A question whose answer uses a skipped
+  name is left out, as its «Conversa» is.
+- **Every line is a recording in its voice**: Tomás's questions in the lessons' second voice (`am_michael`), the
+  learner's answers in the first. The second voice used to be rendered only for «Escucha a alguien», so the render
+  now voices every question in it too (`tools/audio/sentences.js`: 1,656 more sentences, no new English). An answer
+  the class has still to ask counts as each of its options. A name the learner types has no recording, so a class
+  with one keeps its «Practica» (as does a class whose answer turns out to be one the learner wrote with «Otro»).
+  Nothing in the step plays in the phone's voice.
+- **The wrong option** is the answer to another question of the conversation (the next one first) that does not
+  answer this one too. That rules out an answer inside the right one or containing it («I like history.» and «I like
+  history a lot.»), a yes or no to a yes-or-no question («Yes, I do.» to «Do you read everything?»), and a line with
+  every word the question's answer needs (its keywords; "can't" counts as "can"). With no such option the class keeps
+  its «Practica».
+- **The friend** is always Tomás («tu amigo»), because the second voice is a man's. His portrait is an Open Peeps bust
+  (CC0) from the prototypes' people (`assets/people/amigo.svg`), and he is no one real.
+
+**Where it goes, and why.** The step comes right after the core's «Conversa», and it replaces one «Practica» of the
+core where the learner taps an option (a choose-the-phrase first, then a choose-the-meaning, then a missing word), on
+a phrase that answers one of its questions. So a class has the same number of steps: three «Practica» instead of four
+for B's classes. «Conversa» is where each answer is said aloud, one at a time. Right after it, the same questions come
+back as one conversation, now to be understood by ear (Tomás's voice notes), with the answers recognised among the
+learner's own. Speaking keeps all its steps, and of the four «Practica» the one that goes is a tap among options,
+which is what the conversation asks for. It is one step for one, not an extra step, because B's class must not grow:
+he takes about six minutes a class. «Escuchar la conversación» at the end is optional. «Continuar» stays the
+one button in the bar.
+
+**Taps and time in a class** (each answer right the first time; the reading and choosing time is assumed: 3 s for each
+of A's answers, 6 s for each of B's, 4 s and 8 s for a «Practica»; the voices are the live files of their classes,
+measured):
+
+| | The «Practica» it replaces | «Arma la conversación» | Difference in a class of about six minutes |
+|---|---|---|---|
+| A (weeks 3 and 4, six classes, two questions each) | 2 taps, about 5 s | 3 taps, about 14.5 s | +1 tap, about +9 s |
+| B (weeks 2 to 4, eight classes, two or three questions) | 2 taps, about 9.5 s | 3 or 4 taps, about 21.5 s (31 s with three) | +1 tap (+2 with three questions), about +12 s (+22 s) |
+| «Escuchar la conversación», if tapped | | +1 tap, 6 to 12 s | |
+
+B's class 9, for example: 34 taps before, 36 after (37 with the whole conversation heard).
+
+**Who gets it** (A's and B's saved states; the classes the page offers them next, and every topic they could pick;
+the live audio index after the render, 7 Dec 2026):
+
+| Learner | Default path | Any of their topics | Without it, and why |
+|---|---|---|---|
+| A, weeks 3 and 4 | 6 of 8 classes | 23 of 30 | a yes-and-no pair (programming 13), a name typed (daily life 16; pets 17 asks about her cat by name) |
+| A, digital marketing (classes 1 to 3, generated) | | 3 of 3 | |
+| B, from day 1 (reading 2 to 11) | 8 of 9 | 10 of 11 | the friend B names (reading 5) |
+| B, from day 12 (reading 9 to 19, daily life) | 8 of 10 | 8 of 10 | a yes-and-no pair (reading 13), a name typed (daily life 16) |
+| B, war history («Lo mío», classes 1 to 3) | | 2 of 3 | «I like history.» inside «I like history a lot.» (class 1) |
+
+**It holds what was validated.** On every size of A and B (390×664, 390×844, 375×548, 375×667, 320×568, 320×449,
+250×445, 213×379), at Normal and «Muy grande»:
+
+- the two answers are whole on the screen with no bar over them, and so is what to do (213×379 with «Muy grande»
+  apart: see the end of this section);
+- at the end, «Armaste una conversación en inglés.» and «Escuchar la conversación» are over the bar, with «Continuar»
+  in it;
+- the newest line comes into sight as it arrives.
+
+There is no bar during the answers: the bar appears only at the end. On a very short screen (under 24rem high, so
+320×449 and 250×445 with «Muy grande»), the chat has gone up by the time the answers come. There the question's
+Spanish takes the place of «¿Qué le contestas?» over them («¿Cuándo tuviste tiempo para leer?»). A line takes the
+chat's whole width with large text, its listen button floating at its top right, so no word is cut.
+
+**Accessibility:**
+- **VoiceOver.** Each line says who speaks («Tomás:», «Tú:»). When the answers come, the focus goes to what to do,
+  which says the question with it. After a wrong answer the focus is on the other answer. At the end it is on
+  «Continuar». What a tap did is said in the live line, as in every step.
+- **Reduced motion.** Nothing moves: no line rises, the dots do not bounce, and the page jumps instead of scrolling.
+- **Sound.** No sound effect or haptic is added: an answer, right or wrong, makes none, as in «Practica». «Continuar»
+  has the step's sound as everywhere, and «Sonidos» works as before.
+
+**An old saved class resumes.** What the class keeps on the phone (`ye-lesson`) now says whether it has the
+conversation and which one (`chat`). A class kept by the page before the step existed has nothing there, so it is
+rebuilt with the steps it had, and it resumes on the same step: walk section 61 resumes one saved by `d4bc07f` at
+«Practica · 2 de 4». A class kept with the step resumes on it, with the same conversation.
+
+**Tests:**
+- `tests/chat.test.js`: the plan from the lessons' data, against the render's own list of recordings. It checks every
+  question in the second voice, typed names, skipped names, an option missing its file, the wrong option, the
+  «Practica» it replaces, and two or three questions.
+- `tests/live/sections/61-arma-conversacion.js`: B's class 2 at 390×664, 375×548 and 320×449, at the phone's own size
+  and with «Muy grande», as listed above, plus the old saved class and reduced motion.
+
+**Left as they are:**
+- At 213×379 with «Muy grande» (Display Zoom and a page zoom of 150 %), the question's Spanish over the answers can
+  start up to about 30 px above the screen when both answers are long. The answers themselves are whole.
+- The learner's answers are in the first voice, a woman's, also for B. The render has no man's voice for them yet.
+- The wrong option is chosen by its words, not by its meaning. Lines that ask to repeat («Sorry? Slowly, please.»,
+  week 3) count as answers, as the lessons have them.
+
 ## What changed, step by step
 
 Screenshots (iPhone 13, what the learner sees before any scroll) are in `docs/ux-lesson-player/`, `before-*` and
