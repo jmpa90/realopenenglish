@@ -229,7 +229,9 @@ views.hoy = () => {
   const a = myAnimal();
   /* One clearly primary next step, the next class; everything else waits, closed, under «Más opciones»
      (tester round 2). What the tutor's summary said about the last class stays on home, also after a reload. */
-  const tutorOffer = pending && !c.w && !c.solo && classInfo(last).phrases.length ? `<div class="card" id="tutorOffer"><h2>${icon('messages-square')} Practicar ${L.lessonParts(c.lesson).n && L.lessonParts(c.lesson).n <= L.SESSIONS ? 'tu clase ' + L.lessonParts(c.lesson).n : L.builtOf(c.lesson) ? 'tu ' + (L.builtOf(c.lesson).b === 'repaso' ? 'repaso' : 'minuto') : 'esta clase'} conversando</h2><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional: tu clase ya está completa.</p>
+  // The class by its place in the week, as everywhere else (tester round 4, m5: «Practicar tu clase 8 conversando» beside
+  // the pill «Semana 2 · clase 2»).
+  const tutorOffer = pending && !c.w && !c.solo && classInfo(last).phrases.length ? `<div class="card" id="tutorOffer"><h2>${icon('messages-square')} Practicar conversando: ${esc(B.placeOf(c.lesson))}</h2><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional: tu clase ya está completa.</p>
         <button class="btn btn-ghost full" data-a="openTutor" data-v="${last}">Ver cómo es</button></div>` : '';
   const gen = genSays(), own = gen.kind === 'new' ? '' : ownHome(), card = classCard();
   const more = `${otherClasses()}${recallCard()}${tutorOffer}${sayCard()}${logCard()}${momentsCard()}${huntHome()}`;
