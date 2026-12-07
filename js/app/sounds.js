@@ -161,5 +161,7 @@ A.setSfx = el => {
   user.set.sfx = el.dataset.v === '1' ? 1 : 0; save(); render(true);
   if (user.set.sfx) { sfxWake(); setTimeout(() => sfxPlay('tap'), 120); } else sfxHush();
 };
-const sfxRow = () => `<p><b>Sonidos</b> <span class="small soft">(efectos suaves y vibración, nunca encima de la voz)</span></p>${pick('setSfx', [[1, 'Sí'], [0, 'No']], user.set.sfx === 0 ? 0 : 1)}`;
+// Not offered where no cue plays (WhatsApp's, Instagram's or Facebook's browser, IN_APP: tester round 4, p1), as the
+// reminder is not; in Safari and in the icon it stays.
+const sfxRow = () => (IN_APP ? '' : `<p><b>Sonidos</b> <span class="small soft">(efectos suaves y vibración, nunca encima de la voz)</span></p>${pick('setSfx', [[1, 'Sí'], [0, 'No']], user.set.sfx === 0 ? 0 : 1)}`);
 window.YESfx = { play: sfxPlay, whyNot: sfxWhyNot, played: sfx.played, names: SFX_NAMES, state: sfx };
