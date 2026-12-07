@@ -92,9 +92,10 @@ function tutorFlow(ci) {
     const justNow = ui.noted === ci && ci === user.classes.length - 1, pinned = !justNow || ui.pinned === ci, next = justNow && pinned ? nextClassName() : '';
     const ending = justNow && pinned ? `<div id="doneEnd"><p><b>Hoy hiciste tu clase y además conversaste con tu profe.</b>${next ? ` Lo que sigue: tu próxima clase, «${esc(next)}».` : ''}</p></div>` : '';
     const first = user.classes.findIndex(x => x.note || x.self) === ci;
+    // Its way on stays in the bar once the postcard is pinned too: «Continuar» came under the tabs (tester round 4, p7).
     const way = justNow && !pinned ? `<div class="fwd"><button class="btn btn-primary full" id="pin" data-a="pin" data-ci="${ci}">Guardar la postal en mi bitácora</button></div>`
-      : closing ? '<p><button class="btn btn-primary full" id="cnext" data-a="cnext">Continuar</button></p>'
-      : justNow ? '<p><button class="btn btn-primary full" id="doneNext" data-a="doneNext">Continuar</button></p>' : '';
+      : closing ? '<div class="fwd"><button class="btn btn-primary full" id="cnext" data-a="cnext">Continuar</button></div>'
+      : justNow ? '<div class="fwd"><button class="btn btn-primary full" id="doneNext" data-a="doneNext">Continuar</button></div>' : '';
     return `<div class="pcq" id="handoffDone">${postcardEl(ci, { arriving: !pinned, pinned: justNow && pinned })}
         ${first && pinned ? '<p class="small soft" id="tutorStamp">Tu primera conversación con tu profe tiene su estampilla en tu bitácora.</p>' : ''}
         ${ending}${moreBox(ci, true)}</div>${way}`;
