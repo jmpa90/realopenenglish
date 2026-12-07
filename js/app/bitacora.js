@@ -83,6 +83,9 @@ const edNote = (c, cls) => (B.editionOf(c) ? `<p class="ed-note${cls ? ' ' + cls
 // The postcard a class brought: two lines in English with their Spanish, from its topic, or from its category when
 // the topic has none of its own (a topic written for the learner, an interest row; content/postcards.json).
 const cardOf = ci => (C.cards ? B.postcardFor(user, ci, C.cards, user.interests.length ? interestRow() : null, bitaCtx()) : null);
+/* «Te llegó una postal», over the postcard at the end of a class: shown with large text or on a short screen, where the
+   card comes before «Ya puedo decir» (index.html; tester round 4, m1). A screen reader hears it with the strike. */
+const pcNote = (ci, now) => (cardOf(ci) ? `<p class="pc-note${now ? ' rise' : ''}">${icon('sparkles')}<span><b>Te llegó una postal.</b></span></p>` : '');
 function surpriseEl(ci, arriving) {
   const got = cardOf(ci);
   if (!got) return '';
@@ -139,7 +142,7 @@ function ritual(ci, o) {
   const cue = s.ed ? 'ready' : s.kind === 'special' ? 'keepsake' : L.builtOf(c.lesson) || (C.lessons[c.lesson] || {}).kind === 'checkpoint' ? 'week' : 'done';
   return `<div id="cdone" class="ritual" data-cue="${cue}"${s.ed ? ' data-buzz="edition"' : ''}><section class="page today" aria-labelledby="pageH"><span class="ribbon" aria-hidden="true"></span>
       ${pageHead(c.date, B.placeOf(c.lesson))}${frameEl(art, 'framewrap')}${wordEl(s)}
-      ${struck ? `${old}<div class="entry${now ? ' rise' : ''}" id="sayLine">${sayLine(ci)}${edNote(c, now ? 'rise' : '')}</div>${surpriseEl(ci, now)}${o.after || ''}` : ''}</section>
+      ${struck ? `${old}<div class="ends"><div class="entry${now ? ' rise' : ''}" id="sayLine">${sayLine(ci)}${edNote(c, now ? 'rise' : '')}</div>${pcNote(ci, now)}${surpriseEl(ci, now)}</div>${o.after || ''}` : ''}</section>
     <div class="fwd">${fresh ? `<p class="lead">${s.kind === 'week' ? `La estampilla de tu semana ${s.u}` : s.kind === 'special' ? 'Tu estampilla de hoy: de vuelta' : 'Tu estampilla de hoy'}</p>
       <button class="btn btn-primary full" id="strike" data-a="strike">Timbrar con la fecha de hoy</button>`
       : `<button class="btn btn-primary full" id="cnext" data-a="cnext">${esc(o.onward || 'Continuar')}</button>`}</div></div>`;
@@ -165,11 +168,28 @@ A.strike = () => {
     bitaLive(`Timbrada con la fecha de hoy. ${ln.text || (ln.en ? 'Ya puedes decir: ' + ln.en : '')}${B.editionOf(c) ? ` Edición especial. ${edLine(c)}` : cardOf(ci) ? ' Te llegó una postal.' : ''}`);
     if (b) try { b.focus({ preventScroll: true }); } catch (e) {}
     // The line comes into sight, but never pushes the stamp off the screen: the postmark lands where the learner is
-    // looking (tester round 3, m1: with large text the page scrolled the stamp away).
+    // looking (tester round 3, m1: with large text the page scrolled the stamp away). With large text or on a short
+    // screen a special edition's line, or «Te llegó una postal» with the top of its card, comes first (index.html): once
+    // the stamp has shown its edition it comes into sight over «Continuar», the stamp going up if it must, unless the
+    // learner has touched the page meanwhile (tester round 4, m1).
     if (at && w) {
-      const bar = document.querySelector('#cdone .fwd'), low = (bar ? bar.getBoundingClientRect().top : innerHeight) - 8;
-      const by = Math.min(at.getBoundingClientRect().bottom - low, w.getBoundingClientRect().top - 8);
+      const bar = document.querySelector('#cdone .fwd'), low = () => (bar ? bar.getBoundingClientRect().top : innerHeight) - 8;
+      const said = at.querySelector('.said-row, .said-only') || at, ed = at.querySelector(':scope > .ed-note');
+      const sur = [ed, $('cdone').querySelector('.ends > .pc-note')].find(e => e && e.getClientRects().length && e.getBoundingClientRect().top < said.getBoundingClientRect().top);
+      const goal = () => (!sur ? ed || said : sur === ed ? ed : $('cdone').querySelector('.ends .postcard h2') || sur);
+      const by = Math.min(goal().getBoundingClientRect().bottom - low(), w.getBoundingClientRect().top - 8);
       if (by > 0) window.scrollBy({ top: by, behavior: motionOff() ? 'auto' : 'smooth' });
+      if (sur) {
+        let touched = false;
+        const mark = () => { touched = true; }, evs = ['touchstart', 'wheel', 'keydown', 'pointerdown'];
+        evs.forEach(e => window.addEventListener(e, mark, { once: true, passive: true }));
+        setTimeout(() => {
+          evs.forEach(e => window.removeEventListener(e, mark));
+          if (touched || ui.view !== 'class' || ui.ci !== ci || !goal().isConnected) return;
+          const g = goal().getBoundingClientRect(), more = Math.min(g.bottom - low(), sur.getBoundingClientRect().top - 8);
+          if (more > 0) window.scrollBy({ top: more, behavior: motionOff() ? 'auto' : 'smooth' });
+        }, motionOff() ? 0 : 1100);
+      }
     }
   }, 30);
 };

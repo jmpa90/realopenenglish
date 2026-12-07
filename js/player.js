@@ -669,6 +669,10 @@
       else b.before(e);
     }
     for (const e of [...b.querySelectorAll(':scope > .fb')]) if (over(0.4)) b.before(e);
+    // «Timbrar» covers none of the stamp waiting for its date: where the day, what the stamp is and the stamp do not all
+    // fit over the bar, the page opens as far down as the stamp needs (tester round 4, m1).
+    const box = $('strike') && frame && frame.querySelector('.frame');
+    if (box) { const by = Math.min(box.getBoundingClientRect().bottom - b.getBoundingClientRect().top + 4, frame.getBoundingClientRect().top - 4); if (by > 0) window.scrollBy(0, by); }
   });
   views.lesson = () => {
     const s = P.screens[P.i], html = SCREEN[s.t](s), pct = Math.round(100 * P.i / P.screens.length);

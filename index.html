@@ -452,10 +452,33 @@
     .st.reveal::after { content: ""; position: absolute; inset: 3%; pointer-events: none; border-radius: .3rem; background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .85) 50%, transparent 62%) no-repeat;
       background-size: 260% 100%; animation: shine .9s .55s ease-out both; }
   }
-  .ed-note { display: flex; gap: .55rem; align-items: flex-start; margin: .6rem 0 0; padding: .45rem .75rem; border: 2px solid var(--sun-2); border-radius: .9rem; background: var(--sun-soft); line-height: 1.35; }
-  .ed-note .ic { flex: none; color: var(--coral); margin-top: .1rem; }
+  .ed-note, .pc-note { display: flex; gap: .55rem; align-items: flex-start; margin: .6rem 0 0; padding: .45rem .75rem; border: 2px solid var(--sun-2); border-radius: .9rem; background: var(--sun-soft); line-height: 1.35; }
+  .ed-note .ic, .pc-note .ic { flex: none; color: var(--coral); margin-top: .1rem; }
   .ed-note.sm { margin-top: .45rem; font-size: var(--t-min); }
-  .entry .ed-note.rise { animation: rise .45s .7s ease-out both; }
+  .entry .ed-note.rise, .ends .pc-note.rise { animation: rise .45s .7s ease-out both; }
+  /* With large text or on a short screen, the end of a class puts a special edition's line, or «Te llegó una postal» and
+     its card, before «Ya puedo decir» (js/app/bitacora.js, A.strike brings it into sight): under it, at B's sizes, it
+     came under «Continuar» (tester round 4, m1). The line takes the page's whole width, its sign in the text. */
+  .pc-note { display: none; }
+  @container (max-width: 15rem) or (max-width: calc((37rem - 100svh) * 1000)) {
+    #cdone .ends, #cdone #sayLine { display: flex; flex-direction: column; }
+    #cdone #sayLine > .ed-note, #cdone .ends > .pc-note, #cdone .ends > .pcq { order: -1; }
+    #cdone #sayLine > .ed-note, #cdone .ends > .pc-note { display: block; margin: 0 0 .5rem; padding: .35rem .6rem; font-size: var(--t-min); }
+    #cdone #sayLine > .ed-note .ic, #cdone .ends > .pc-note .ic { margin-right: .3rem; vertical-align: -.2em; }
+    #cdone .ends > .pc-note { margin-top: .7rem; }
+    #cdone .ends > .pcq .postcard { margin-top: 1.2rem; }
+  }
+  /* The end of a class on a very short screen (under 24rem: Display Zoom in the bars, or page zoom, with «Muy grande»):
+     less air around the day, what the stamp is and the stamp, so «Timbrar» covers none of it (tester round 4, m1). */
+  @container (max-width: calc((24rem - 100svh) * 1000)) {
+    #cdone .page { padding-top: 8px; }
+    #cdone .date { margin-bottom: 4px; }
+    #cdone .pill { padding: 0 .5rem; line-height: 1.3; }
+    #cdone .page > p.lead { font-size: var(--t-min); margin-bottom: 0; }
+    #cdone .framewrap { padding-top: 4px; padding-bottom: 2px; }
+    #cdone .fwd { margin-top: 8px; padding-top: 4px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+    #cdone .fwd .btn-primary.full { line-height: 1.15; }
+  }
   .spc.ghosted { border-style: dashed; background: none; }
   .ghost { flex: none; display: block; width: 4.4rem; line-height: 0; }
   .ghost svg { width: 100%; height: auto; }
