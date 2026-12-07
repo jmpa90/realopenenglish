@@ -458,9 +458,19 @@
   .entry .ed-note.rise, .ends .pc-note.rise { animation: rise .45s .7s ease-out both; }
   /* With large text or on a short screen, the end of a class puts a special edition's line, or «Te llegó una postal» and
      its card, before «Ya puedo decir» (js/app/bitacora.js, A.strike brings it into sight): under it, at B's sizes, it
-     came under «Continuar» (tester round 4, m1). The line takes the page's whole width, its sign in the text. */
+     came under «Continuar» (tester round 4, m1). The line takes the page's whole width, its sign in the text. Large
+     text and a short screen are two rules with the same lines: a phone that cannot read the short screen's condition
+     (an older iPhone) drops that rule alone, and large text keeps the order. */
   .pc-note { display: none; }
-  @container (max-width: 15rem) or (max-width: calc((37rem - 100svh) * 1000)) {
+  @container (max-width: 15rem) {
+    #cdone .ends, #cdone #sayLine { display: flex; flex-direction: column; }
+    #cdone #sayLine > .ed-note, #cdone .ends > .pc-note, #cdone .ends > .pcq { order: -1; }
+    #cdone #sayLine > .ed-note, #cdone .ends > .pc-note { display: block; margin: 0 0 .5rem; padding: .35rem .6rem; font-size: var(--t-min); }
+    #cdone #sayLine > .ed-note .ic, #cdone .ends > .pc-note .ic { margin-right: .3rem; vertical-align: -.2em; }
+    #cdone .ends > .pc-note { margin-top: .7rem; }
+    #cdone .ends > .pcq .postcard { margin-top: 1.2rem; }
+  }
+  @container (max-width: calc((37rem - 100svh) * 1000)) {
     #cdone .ends, #cdone #sayLine { display: flex; flex-direction: column; }
     #cdone #sayLine > .ed-note, #cdone .ends > .pc-note, #cdone .ends > .pcq { order: -1; }
     #cdone #sayLine > .ed-note, #cdone .ends > .pc-note { display: block; margin: 0 0 .5rem; padding: .35rem .6rem; font-size: var(--t-min); }
@@ -588,9 +598,12 @@
      order (tester round 4, M2): under 37rem high where the step is under 20rem wide, as with Display Zoom inside a
      browser's bars at the phone's own size (320×449), where the card's order needed about 590 px for a phrase of three
      lines. The height is written as a width the step cannot have unless 100svh is under 37rem; svh is the screen with
-     the browser's bars shown, so nothing moves when they hide on a scroll. */
+     the browser's bars shown, so nothing moves when they hide on a scroll. Large text and a short screen are two rules
+     with the same lines, large text first: a phone that cannot read the short screen's condition (an older iPhone)
+     drops that rule alone, and large text keeps round 3's order. The rules for a shorter screen (29rem, 24rem) live in
+     the short screen's rule only: a screen under 29rem is under 37rem, and a step under 17rem is under 20rem. */
   #screen { container-type: inline-size; }
-  @container (max-width: 17rem) or ((max-width: 20rem) and (max-width: calc((37rem - 100svh) * 1000))) {
+  @container (max-width: 17rem) {
     .speeds { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     /* 4 px at the sides: a word wider than the room inside («Normal» at page zoom 150 % with «Muy grande») has the
        button's whole width, centred as before, instead of running into its padding */
@@ -609,6 +622,39 @@
     #screen h1.step, #screen .lead, #screen .phrase .es { line-height: 1.3; }
     /* «Conversa» (tester round 3, M3): the question's English beside its listen button, its Spanish, then what to
        answer and its help; the question's blue line after them. */
+    .tmain { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .6rem; align-items: center; }
+    .tmain > .qcard, .tmain .qrow, .tmain .qrow > .grow { display: contents; }
+    .tmain > *, .tmain > .qcard > *, .tmain .qrow > .grow > * { grid-column: 1 / -1; order: 7; }
+    .tmain > .tq { order: 1; }
+    .tmain .qrow > .play { grid-column: 1; order: 2; }
+    .tmain .qrow > .grow > .en { grid-column: 2; order: 2; margin: 0; }
+    .tmain > .qcard > * { order: 3; }
+    .tmain > .ta { order: 4; }
+    .tmain > .cue { order: 5; }
+    .tmain > .help, .tmain > #helpEn { order: 6; }
+    .tmain .qrow > .grow > .say { order: 8; margin-top: .4rem; }
+    .tmain > .fwd { order: 9; }
+    #screen[data-t=talk] .tmain > .lead { margin: 0 0 .25rem; }
+    #screen[data-t=talk] .tmain > .qcard > .es { margin: .15rem 0 .35rem; }
+    #screen[data-t=talk] .tmain > .cue { padding: .15rem .5rem; }
+    #screen[data-t=talk] .tmain > .help { margin: .2rem 0; }
+  }
+  @container (max-width: 20rem) and (max-width: calc((37rem - 100svh) * 1000)) {
+    /* the same lines as large text's, above */
+    .speeds { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .speeds .btn { flex-direction: column; gap: .1rem; line-height: 1.15; font-size: min(var(--t-lead), max(20px, 1.125rem)); padding-inline: 4px; }
+    .speeds .btn .ic { width: 1em; height: 1em; }
+    .pmain { display: flex; flex-direction: column; }
+    .pmain > * { order: 7; }
+    .pmain > .card.phrase { display: contents; }
+    .pmain > .card.phrase > * { order: 1; }
+    .pmain > .card.phrase > .saylab, .pmain > .card.phrase > .say { order: 5; }
+    .pmain > .card.phrase > p { order: 6; }
+    .pmain > .speeds, .pmain > .speeds + p.center { order: 2; margin-top: .25rem; }
+    .pmain > .lead { order: 3; margin: .2rem 0 .5rem; }
+    .pmain > #sndAsk, .pmain > #noSound { order: 4; }
+    .pmain > .fwd { order: 9; }
+    #screen h1.step, #screen .lead, #screen .phrase .es { line-height: 1.3; }
     .tmain { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .6rem; align-items: center; }
     .tmain > .qcard, .tmain .qrow, .tmain .qrow > .grow { display: contents; }
     .tmain > *, .tmain > .qcard > *, .tmain .qrow > .grow > * { grid-column: 1 / -1; order: 7; }
