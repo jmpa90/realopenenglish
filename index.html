@@ -214,14 +214,14 @@
     .fwd > .nav-row > .btn-ghost { flex: none; }
     .fwd > .nav-row > .grow { flex: 1 1 7rem; }
   }
-  /* In the icon the landing opens on «¿Ya hiciste clases?» and its «Pegar mi avance» (js/app/pwa.js), for whoever did
-     classes in Safari or WhatsApp; the start for someone new then follows the heading at any text size, as above, so at
-     the phone's own size both are on an SE's first screen. */
-  #pasteBox + .hero { display: flex; flex-direction: column; }
-  #pasteBox + .hero > * { order: 5; }
-  #pasteBox + .hero > h1 { order: 1; }
-  #pasteBox + .hero > .cta, #pasteBox + .hero > .cta + p { order: 2; }
-  #pasteBox + .hero > .badge { order: 3; align-self: flex-start; margin-top: .6rem; }
+  /* In the icon the landing's heading is followed by «¿Ya hiciste clases?» and its «Pegar mi avance» (js/app/pwa.js), for
+     whoever did classes in Safari or WhatsApp, as its h2 (tester round 4, p6); the start for someone new then follows
+     at any text size, as above, so at the phone's own size both are on an SE's first screen. */
+  .hero:has(> #pasteBox) { display: flex; flex-direction: column; }
+  .hero:has(> #pasteBox) > * { order: 5; }
+  .hero:has(> #pasteBox) > h1, .hero > #pasteBox { order: 1; }
+  .hero:has(> #pasteBox) > .cta, .hero:has(> #pasteBox) > .cta + p { order: 2; }
+  .hero:has(> #pasteBox) > .badge { order: 3; align-self: flex-start; margin-top: .6rem; }
   .flow .badge.demo { display: none; }
   .flow .top { padding: .25rem 0; min-height: 3.25rem; }
   .flow .logo { font-size: 1.25rem; }

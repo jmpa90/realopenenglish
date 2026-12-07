@@ -270,14 +270,20 @@ A.installGo = async () => {
 const pasteMore = () => `${pwa.paste ? `<label class="small soft" for="pasteIn">Si no funcionó, mantén el dedo aquí, elige «Pegar» y toca «Usar este avance».</label>
         <textarea id="pasteIn" autocomplete="off" spellcheck="false"></textarea><p><button class="btn btn-ghost btn-sm" data-a="pasteUse">Usar este avance</button></p>` : ''}
       ${pwa.pasteMsg ? `<div class="notice small" role="alert">${esc(pwa.pasteMsg)}</div>` : ''}`;
+// A message of the paste belongs to the screen it was said on: a failed paste on the icon's first screen is not still
+// there in «Sobre mí» later (tester round 4, p6).
+afterRender.push(() => { if (pwa.pasteAt && pwa.pasteAt !== ui.view) Object.assign(pwa, { pasteMsg: '', paste: false, pending: '', pasteAt: '' }); });
+const pasteSaid = (msg, open) => Object.assign(pwa, { pasteMsg: msg, paste: !!open, pasteAt: ui.view });
 afterRender.push(() => {
   if (ui.view !== 'landing' || !standalone() || $('pasteBox')) return;
-  const hero = document.querySelector('#view .hero');
-  const html = `<div class="card warm" id="pasteBox"><h3>¿Ya hiciste clases?</h3>
+  // Right after the screen's h1, as its h2 (tester round 4, p6: an h3 before the h1); the layout keeps it before the
+  // start for someone new (index.html).
+  const h1 = document.querySelector('#view .hero > h1');
+  const html = `<div class="card warm" id="pasteBox"><h2>¿Ya hiciste clases?</h2>
       <p class="soft">Si copiaste tu avance en Safari o en WhatsApp, tráelo aquí con un toque.</p>
       <p><button class="btn btn-ghost full" data-a="pastePull">Pegar mi avance</button></p>
       ${pasteMore()}</div>`;
-  if (hero) hero.insertAdjacentHTML('beforebegin', html); else $('view').insertAdjacentHTML('afterbegin', html);
+  if (h1) h1.insertAdjacentHTML('afterend', html); else $('view').insertAdjacentHTML('afterbegin', html);
   pwaRefocus();
 });
 afterRender.push(() => {
@@ -294,8 +300,8 @@ afterRender.push(() => {
 /* sure: the learner said yes to replacing the progress this icon has. */
 function pwaTake(text, sure) {
   const p = PW.unpackProfile(text);
-  if (!p || !L.migrate(p).profile) { pwa.pasteMsg = 'Eso no parece tu avance. Vuelve a donde hiciste tus clases, toca «Copiar mi avance» y prueba otra vez.'; pwa.paste = true; return render(true); }
-  if (user && !sure) { pwa.pending = text; pwa.pasteMsg = ''; pwa.paste = false; pwa.focus = 'pasteYes'; return render(true); }
+  if (!p || !L.migrate(p).profile) { pasteSaid('Eso no parece tu avance. Vuelve a donde hiciste tus clases, toca «Copiar mi avance» y prueba otra vez.', true); return render(true); }
+  if (user && !sure) { pwa.pending = text; pasteSaid(''); pwa.focus = 'pasteYes'; return render(true); }
   writeLocal(GKEY, p);
   /* A class left half-way here, or a first run, was the replaced profile's: it goes with it (tester round 4, m4:
      «Continuar mi clase» resumed the other profile's class 1 and added it to the pasted record). */
@@ -310,11 +316,11 @@ A.pastePull = async () => {
   let text = '';
   try { text = await navigator.clipboard.readText(); } catch (e) {}
   if (text) return pwaTake(text);
-  pwa.paste = true; pwa.focus = 'pasteUse'; render(true);
+  pasteSaid(pwa.pasteMsg, true); pwa.focus = 'pasteUse'; render(true);
 };
 A.pasteUse = () => pwaTake(($('pasteIn') || {}).value || '');
 A.pasteYes = () => { const t = pwa.pending; pwa.pending = ''; if (t) pwaTake(t, true); };
-A.pasteNo = () => { pwa.pending = ''; pwa.pasteMsg = 'Listo: tu avance de este ícono sigue igual.'; pwa.focus = 'pastePull'; render(true); };
+A.pasteNo = () => { pwa.pending = ''; pasteSaid('Listo: tu avance de este ícono sigue igual.'); pwa.focus = 'pastePull'; render(true); };
 
 /* ---------- The daily reminder, in «Sobre mí» (backend/push.py) ----------
    Shown only once our API answers that it is set up; until then the card is as before. */
@@ -350,6 +356,10 @@ async function pwaPushResync() {
     if (on.offset !== offsetNow()) await pushSend(on.at);
   } catch (e) {}
 }
+/* Where a refused permission is given again. In the icon on an iPhone there is no browser: its own settings, as Apple
+   gives them (Configuración › Notificaciones › the app › «Permitir notificaciones»; WebKit: a Home Screen web app's
+   notifications are managed per app in Notifications, like any app's). Elsewhere, the browser's (tester round 4, p6). */
+const iconSettings = 'abre Configuración, toca Notificaciones y luego Ya Entendí, y activa «Permitir notificaciones»';
 function pushBox() {
   const on = pushOn();
   const intro = '<p><b>Un aviso en tu teléfono</b></p>';
@@ -360,7 +370,8 @@ function pushBox() {
       <p><button class="btn btn-ghost btn-sm" data-a="installHow">Cómo instalarla</button></p>`;
     return '';
   }
-  if (Notification.permission === 'denied') return `${intro}<p class="small soft">Los avisos de esta página están bloqueados en tu teléfono. Si quieres recibirlos, actívalos en los ajustes del navegador.</p>`;
+  if (Notification.permission === 'denied') return `${intro}<p class="small soft">${IOS && standalone() ? `Los avisos de Ya Entendí están desactivados en tu teléfono. Si quieres recibirlos, ${iconSettings}.`
+    : 'Los avisos de esta página están bloqueados en tu teléfono. Si quieres recibirlos, actívalos en los ajustes del navegador.'}</p>`;
   const msg = pwa.msg ? `<div class="notice small" role="status">${esc(pwa.msg)}</div>` : '';
   const at = pwa.at || (on && on.at) || '19:00';
   const picker = label => `<div class="row"><label for="pushAt">Hora</label><input type="time" id="pushAt" data-i="pushAt" step="900" value="${esc(at)}">
@@ -389,7 +400,8 @@ A.pushSave = async () => {
   const perm = Notification.permission === 'granted' ? 'granted' : await Promise.resolve(Notification.requestPermission()).catch(() => 'default');
   if (perm !== 'granted') {
     pwa.busy = false;
-    pwa.msg = perm === 'denied' ? 'Sin permiso no puedo avisarte. Puedes cambiarlo en los ajustes del navegador.' : 'Cuando quieras, vuelve a tocar el botón y acepta los avisos.';
+    pwa.msg = perm !== 'denied' ? 'Cuando quieras, vuelve a tocar el botón y acepta los avisos.'
+      : IOS && standalone() ? `Sin permiso no puedo avisarte. Si cambias de idea, ${iconSettings}.` : 'Sin permiso no puedo avisarte. Puedes cambiarlo en los ajustes del navegador.';
     return render(true);
   }
   render(true);
