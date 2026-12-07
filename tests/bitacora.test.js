@@ -323,6 +323,32 @@ test('a first postcard by the first class from class 3 on that brings no edition
   const r = { name: 'R', classes: [{ lesson: 'pets-1', date: T0 }, { lesson: 'pets-2', date: day(T0, 1) }, { lesson: 'repaso-u3', date: day(T0, 2) }, { lesson: 'vuelta-u3', date: day(T0, 3) }, { lesson: 'pets-6', date: day(T0, 4) }] };
   for (const ci of [2, 3, 4]) assert.strictEqual(B.surpriseFor(r, ci, {}, r.classes[ci].date, CARDS, null), '', 'never on Tu repaso, «De vuelta» or a week\'s review: ' + r.classes[ci].lesson);
 });
+/* Among the behaviours of a class, one whose edition the learner has not had yet comes first (tester round 4, m3: a
+   learner who remembers anything had r7, rm or fr nearly every class, so «Inglés de verdad», «Conversaste con tu profe»
+   and «De vuelta a tus frases» never came). */
+test('the edition names first a behaviour the learner has no edition of yet', () => {
+  const u = learner(T0, 12, 'M');
+  u.classes[1].ed = 'fr:pets-1.p1';
+  u.ms.said_it = { d: u.classes[11].date };   // a moment on the day of the week's last class, before it ended
+  const did = { fr: { k: 'pets-2.p1' } };
+  assert.ok('mo' in B.behavioursOf(u, 11, u.classes[11].date));
+  assert.strictEqual(B.surpriseFor(u, 11, did, u.classes[11].date, null, null), 'mo', 'the week\'s last class: «Inglés de verdad», not a second «Me acordé»');
+  u.classes[5].ed = 'mo';
+  assert.strictEqual(B.surpriseFor(u, 11, did, u.classes[11].date, null, null), 'fr:pets-2.p1', 'both had: the order');
+  // week 3: a talk with the tutor after the class before, and a recall of a kind had already
+  const v = learner(T0, 13, 'M');
+  v.classes[1].ed = 'r7:pets-1.p1'; v.classes[11].self = { how: 'bien' };
+  assert.strictEqual(B.surpriseFor(v, 12, { r7: { k: 'pets-3.p1' } }, v.classes[12].date, null, null), B.roll('ed', v, 'soccer-13') < 0.25 ? 'tu' : '', '«Conversaste con tu profe» first');
+  // over many learners who remember every class and talk now and then, every kind they lived comes
+  const seen = new Set();
+  for (let s = 0; s < 200; s++) {
+    const w = learner(T0, 24, 'K' + s);
+    w.classes.forEach((c, ci) => { if (ci % 4 === 1) c.self = { how: 'bien' }; if (ci % 5 === 2) w.ms['m' + ci] = { d: c.date }; });
+    w.classes.forEach((c, ci) => { delete c.ed; const e = B.surpriseFor(w, ci, { fr: { k: 'pets-1.p1' } }, c.date, null, null); if (e) c.ed = e; });
+    w.classes.forEach(c => { const e = B.editionOf(c); if (e) seen.add(e.kind); });
+  }
+  assert.deepStrictEqual([...seen].sort(), ['fr', 'mo', 'tu'], 'a moment and a talk come too, not only «Me acordé»');
+});
 test('a class from before the surprises has none: its page stays as it was', () => {
   const u = learner('2026-11-20', 6);   // classes kept with no decision on them
   assert.ok(u.classes.every((c, ci) => !B.editionOf(c) && B.postcardFor(u, ci, CARDS, null) === null));

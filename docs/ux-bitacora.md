@@ -206,6 +206,9 @@ Departures in phase 4:
     from class 3 on, then about one in five (tester round 4, m6, the owner's decision: an engaged learner has an
     edition in three classes in four in weeks 1 and 2, and 63 % of them saw no postcard in two weeks). Read from the
     classes kept, like the rest: nothing new is stored.
+  - When the class saw several behaviours, the edition names first one the learner has no edition of yet (tester
+    round 4, m3: «Inglés de verdad», «Conversaste con tu profe» and «De vuelta a tus frases» never came to a learner
+    who remembers something in every class), then the one that says most about learning.
   - Nothing on the learner's first class, on Tu repaso or «De vuelta» (postcards), or on opening the app.
 - The reveal: the stamp settles plain; at the strike, 0.45 s later, the edition's file (warm margins, the ribbon, the
   dotted gold frame, two sparkles) comes in and a light passes over the stamp. The two-note `ready` chime plays
@@ -565,8 +568,10 @@ weeks this is what builds the habit.
 | `tu` A talk with the tutor | «Conversaste con tu profe por voz.» | `note` or `self` on the previous class | the profile |
 | `bk` Coming back after three or more days without a class | «Volviste a tus frases.» (never the days away) | `daysBetween(last class's date, today) >= 3` | the profile |
 
-The behaviours since the last class ended are gathered when a class ends. When several happened, the line names the one
-that says most about learning, in the order `r7`, `rm`, `fr`, `mo`, `tu`, `bk`.
+The behaviours since the last class ended are gathered when a class ends. When several happened, the line names first
+one the learner has no edition of yet, then the one that says most about learning, in the order `r7`, `rm`, `fr`, `mo`,
+`tu`, `bk` (tester round 4, m3: a learner who remembers anything had one of the first three nearly every class, so the
+last three never came).
 
 **The schedule** (`surpriseFor` in `preview/bitacora/bitacora.js`):
 - In weeks 1 and 2, three classes in four that follow a behaviour get an edition: a small surprise in most classes.

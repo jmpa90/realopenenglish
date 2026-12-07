@@ -176,7 +176,9 @@
     mo: { name: 'Inglés de verdad', hint: 'Aparece cuando anotas un momento en que usaste inglés de verdad.', line: () => 'Anotaste un momento con inglés de verdad.' },
     tu: { name: 'Conversaste con tu profe', hint: 'Aparece después de conversar con tu profe.', line: () => 'Conversaste con tu profe por voz.' },
     bk: { name: 'De vuelta a tus frases', hint: 'Aparece cuando vuelves a tus clases después de unos días.', line: () => 'Volviste a tus frases.' } };
-  const ED_ORDER = ['r7', 'rm', 'fr', 'mo', 'tu', 'bk'];   // when several happened, the one that says most about learning (cl: old classes only)
+  // When several happened: first one the learner has no edition of yet (tester round 4, m3: the first kinds came nearly
+  // every class, and the last three never), then the one that says most about learning (cl: old classes only).
+  const ED_ORDER = ['r7', 'rm', 'fr', 'mo', 'tu', 'bk'];
   /* A number in [0, 1) from the learner and the class (FNV-1a and a final mix): the same every time, so a reload never
      draws again. The learner is their name and their first class. */
   function roll(tag, user, lesson) {
@@ -227,8 +229,9 @@
   function surpriseFor(user, ci, did, day, cards, row, ctx) {
     const c = user.classes[ci];
     if (!c || !c.lesson || ci === 0) return '';
-    const before = user.classes.slice(0, ci);
-    const all = Object.assign({}, behavioursOf(user, ci, day), did || {}), kind = ED_ORDER.find(k => all[k]), w = L.whereOf(c.lesson);
+    const before = user.classes.slice(0, ci), had = new Set(before.map(x => (editionOf(x) || {}).kind));
+    const all = Object.assign({}, behavioursOf(user, ci, day), did || {}), w = L.whereOf(c.lesson);
+    const kind = ED_ORDER.find(k => all[k] && !had.has(k)) || ED_ORDER.find(k => all[k]);
     if (kind) {
       const weekHas = user.classes.some((x, i) => i !== ci && editionOf(x) && L.whereOf(x.lesson).u === w.u);
       if (roll('ed', user, c.lesson) < ((w.u || 1) <= 2 ? 0.75 : 0.25) || (w.k === 6 && !weekHas)) return kind + (all[kind].k ? ':' + all[kind].k : '');
