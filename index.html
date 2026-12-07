@@ -597,11 +597,14 @@
      lines to that order (the same lines, read in the same order by a screen reader). A short screen takes the same
      order (tester round 4, M2): under 37rem high where the step is under 20rem wide, as with Display Zoom inside a
      browser's bars at the phone's own size (320×449), where the card's order needed about 590 px for a phrase of three
-     lines. The height is written as a width the step cannot have unless 100svh is under 37rem; svh is the screen with
-     the browser's bars shown, so nothing moves when they hide on a scroll. Large text and a short screen are two rules
-     with the same lines, large text first: a phone that cannot read the short screen's condition (an older iPhone)
-     drops that rule alone, and large text keeps round 3's order. The rules for a shorter screen (29rem, 24rem) live in
-     the short screen's rule only: a screen under 29rem is under 37rem, and a step under 17rem is under 20rem. */
+     lines; and under 35rem high where it is under 21.5rem, as on an SE inside WhatsApp's bars (375×548) at the phone's
+     own size, where «Ver mi frase en inglés» was cut by 27 px (a 390 px phone is wider at that size, and with larger
+     text its step is under 20rem anyway). The height is written as a width the step cannot have unless 100svh is under
+     37rem (35rem); svh is the screen with the browser's bars shown, so nothing moves when they hide on a scroll. Large
+     text and a short screen are two rules with the same lines, large text first: a phone that cannot read the short
+     screen's condition (an older iPhone) drops that rule alone, and large text keeps round 3's order. The rules for a
+     shorter screen (29rem, 24rem) live in the short screen's rule only: a screen under 29rem is under 35rem, and a step
+     under 17rem is under 20rem. */
   #screen { container-type: inline-size; }
   @container (max-width: 17rem) {
     .speeds { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -639,7 +642,7 @@
     #screen[data-t=talk] .tmain > .cue { padding: .15rem .5rem; }
     #screen[data-t=talk] .tmain > .help { margin: .2rem 0; }
   }
-  @container (max-width: 20rem) and (max-width: calc((37rem - 100svh) * 1000)) {
+  @container ((max-width: 20rem) and (max-width: calc((37rem - 100svh) * 1000))) or ((max-width: 21.5rem) and (max-width: calc((35rem - 100svh) * 1000))) {
     /* the same lines as large text's, above */
     .speeds { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .speeds .btn { flex-direction: column; gap: .1rem; line-height: 1.15; font-size: min(var(--t-lead), max(20px, 1.125rem)); padding-inline: 4px; }
@@ -672,7 +675,9 @@
     #screen[data-t=talk] .tmain > .cue { padding: .15rem .5rem; }
     #screen[data-t=talk] .tmain > .help { margin: .2rem 0; }
     /* A short screen (under 29rem high): less air around the step and in its bar, and the phrase's Spanish at the size
-       of the text, so what to do stays over «Ya la dije» (320×449 at the phone's own size). */
+       of the text, so what to do stays over «Ya la dije» (320×449 at the phone's own size). «Recuerda», the quiz and the
+       words in order bring the Spanish to say closer to its question and its answers (a round 4 follow-up: from 24rem
+       up to here the quiz's last answer was cut, by 48 px at 250×445 and by 45 with «Muy grande» at 375×548). */
     @container (max-width: calc((29rem - 100svh) * 1000)) {
       #view .lcq .lhead { margin-bottom: 4px; }
       #screen .fwd { margin-top: 8px; padding-top: 4px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
@@ -681,15 +686,6 @@
       #screen .pmain > .card.phrase > .en { margin: 2px 0 4px; }
       #screen .pmain > .speeds, #screen .pmain > .speeds + p.center { margin: 3px 0; }
       #screen .pmain > .lead { margin: 3px 0 6px; }
-    }
-    /* A very short screen (under 24rem: Display Zoom in the bars, or page zoom, with «Muy grande»): the step's name is
-       for VoiceOver only, as what to do is said under it; «Conversa» keeps the question with its listen button, what to
-       answer and «Ver mi frase en inglés» together, and the question's Spanish comes under the help (tester round 4, M2:
-       the answer was 77 px under the bar). */
-    @container (max-width: calc((24rem - 100svh) * 1000)) {
-      #screen .step { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-      .lcq .lhead .btn-sm { min-height: 44px; }
-      /* «Recuerda», the quiz and the words in order: the Spanish to say closer to its question and its answers */
       #screen .lead { margin: 0 0 4px; }
       #screen .cue, #screen .cue.cue-build { padding-top: 2px; padding-bottom: 2px; font-size: var(--t-lead); line-height: 1.25; }
       #screen .fwd .opts2 { grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr)); }
@@ -699,6 +695,14 @@
       #screen .gapline { font-size: var(--t-lead); line-height: 1.25; margin: 4px 0 8px; }
       #screen .build { min-height: min(2.75rem, 48px); padding: .3rem; margin-bottom: .4rem; }
       #screen .piece { min-height: min(var(--tap), 48px); padding: .3rem .7rem; line-height: 1.2; }
+    }
+    /* A very short screen (under 24rem: Display Zoom in the bars, or page zoom, with «Muy grande»): the step's name is
+       for VoiceOver only, as what to do is said under it; «Conversa» keeps the question with its listen button, what to
+       answer and «Ver mi frase en inglés» together, and the question's Spanish comes under the help (tester round 4, M2:
+       the answer was 77 px under the bar). */
+    @container (max-width: calc((24rem - 100svh) * 1000)) {
+      #screen .step { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .lcq .lhead .btn-sm { min-height: 44px; }
       .tmain > .qcard > * { order: 7; }
       #screen[data-t=talk] .tmain > .lead { font-size: var(--t-min); margin: 0; }
       #screen[data-t=talk] .tmain .qrow > .grow > .en { margin: 0 0 2px; }
