@@ -63,6 +63,8 @@ function lesson(raw, rows) {
     for (const tpl of templates(les, new Set())) expand(tpl, 'a');
     // The lines the second person says in "Escucha a alguien" are also rendered in voice b (js/app/hear.js).
     for (const x of ((les.listen || {}).lines || [])) if (x && x.who === 'b' && typeof x.en === 'string') expand(x.en, 'b');
+    // So are the questions of «Conversa»: the friend's voice notes of «Arma la conversación» (js/chat.js).
+    for (const q of les.dialogue || []) if (q && typeof q.en === 'string') expand(q.en, 'b');
   }
 }
 const readJSON = f => JSON.parse(fs.readFileSync(f, 'utf8'));
