@@ -568,6 +568,7 @@
   .lhead [data-a=back]:disabled { visibility: hidden; }
   #screen .lead { color: var(--ink); margin: .25rem 0 .75rem; line-height: 1.45; }
   #screen .cue { padding: .75rem .5rem; }
+  #screen .cue.cue-build { padding: .6rem; }
   #screen .link, #cdone .link { min-height: 3rem; }
   #screen details summary { min-height: 3rem; display: flex; align-items: center; }
   .piece { min-width: 3rem; }
@@ -644,8 +645,14 @@
       .lcq .lhead .btn-sm { min-height: 44px; }
       /* «Recuerda», the quiz and the words in order: the Spanish to say closer to its question and its answers */
       #screen .lead { margin: 0 0 4px; }
-      #screen .cue { padding-top: 2px; padding-bottom: 2px; font-size: var(--t-lead); line-height: 1.25; }
+      #screen .cue, #screen .cue.cue-build { padding-top: 2px; padding-bottom: 2px; font-size: var(--t-lead); line-height: 1.25; }
       #screen .fwd .opts2 { grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr)); }
+      #screen .stack { gap: 8px; }
+      #screen .opt { min-height: 48px; padding-top: 6px; padding-bottom: 6px; }
+      #screen p.center.soft { margin: 4px 0; line-height: 1.3; }
+      #screen .gapline { font-size: var(--t-lead); line-height: 1.25; margin: 4px 0 8px; }
+      #screen .build { min-height: min(2.75rem, 48px); padding: .3rem; margin-bottom: .4rem; }
+      #screen .piece { min-height: min(var(--tap), 48px); padding: .3rem .7rem; line-height: 1.2; }
       .tmain > .qcard > * { order: 7; }
       #screen[data-t=talk] .tmain > .lead { font-size: var(--t-min); margin: 0; }
       #screen[data-t=talk] .tmain .qrow > .grow > .en { margin: 0 0 2px; }

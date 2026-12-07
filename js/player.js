@@ -535,7 +535,7 @@
         st.pieces = mix; st.used = [];
       }
       const full = st.built.length === st.target.length;
-      return `${head('Practica', k, of)}<p class="lead">Toca las palabras en orden.</p><div class="cue" style="padding:.6rem">${esc(p.es)}</div>
+      return `${head('Practica', k, of)}<p class="lead">Toca las palabras en orden.</p><div class="cue cue-build">${esc(p.es)}</div>
         <div class="build" id="build">${st.built.map(t => `<span>${esc(t)}</span>`).join(' ')}</div>
         <div class="chips">${st.pieces.map((x, i) => `<button class="piece ${st.used.includes(i) ? 'used' : ''} ${st.hint && !st.used.includes(i) && x.text === st.target[st.built.length] ? 'hint' : ''}" data-a="exPiece" data-v="${i}">${esc(x.text)}</button>`).join('')}</div>
         ${full ? nextBtn('', false, fbBox('ok', `✓ Eso es. <b lang="en">${esc(p.en)}</b>`)) : st.miss ? bar('', fbBox('soft', 'Esa va después. Prueba con otra.')) : ''}`;
