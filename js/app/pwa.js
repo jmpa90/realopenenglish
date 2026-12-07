@@ -49,11 +49,12 @@ function pwaReload() {
 function pwaWatch(reg) {
   pwa.reg = reg;
   const found = () => { if (reg.waiting) { pwa.waiting = true; pwaApply(); } };
+  // A new version installing when the page begins to watch (found as the page loaded) is followed too: its
+  // 'updatefound' came before this listener, and the page would wait for the next one.
+  const track = w => { if (w) w.addEventListener('statechange', () => { if (w.state === 'installed') found(); }); };
   found();
-  reg.addEventListener('updatefound', () => {
-    const w = reg.installing;
-    if (w) w.addEventListener('statechange', () => { if (w.state === 'installed') found(); });
-  });
+  track(reg.installing);
+  reg.addEventListener('updatefound', () => track(reg.installing));
   navigator.serviceWorker.ready.then(() => pwaKeep()).catch(() => {});
 }
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
