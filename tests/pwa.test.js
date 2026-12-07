@@ -86,6 +86,15 @@ test('a new version takes over only on a quiet screen, never in a class', () => 
   for (const v of ['lesson', 'class', 'onb', 'gate', 'animal', 'topics']) assert.ok(!PW.quiet(v), v);
 });
 
+// Tester round 4, p8: the takeover came 301 s after the page asked, in the middle of her review, and the page reloaded.
+test('once the new version has the page, it reloads only if the moment is still quiet, else at the next one', () => {
+  assert.strictEqual(PW.reloadNow({ view: 'hoy', busy: false, hidden: false, touched: false }), true, 'home, untouched since it asked');
+  assert.strictEqual(PW.reloadNow({ view: 'hoy', busy: false, hidden: false, touched: true }), false, 'touched since: it waits');
+  assert.strictEqual(PW.reloadNow({ view: 'hoy', busy: false, hidden: true, touched: true }), true, 'the next quiet moment: the page in the background');
+  assert.strictEqual(PW.reloadNow({ view: 'hoy', busy: true, hidden: true, touched: false }), false, 'the day\'s review begun, or a postcard to pin: never');
+  for (const view of ['lesson', 'class', 'onb', 'gate', 'topics']) assert.strictEqual(PW.reloadNow({ view, busy: false, hidden: true, touched: false }), false, view + ': never mid-step');
+});
+
 test('the reminder time: rounded down to the quarter hour, anything else refused', () => {
   assert.strictEqual(PW.roundTime('19:07'), '19:00');
   assert.strictEqual(PW.roundTime('7:59'), '07:45');

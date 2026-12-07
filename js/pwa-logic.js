@@ -43,6 +43,12 @@
      first run or in a topic's question. */
   const QUIET = ['landing', 'hoy', 'frases', 'avance', 'yo', 'boot', 'error', 'offline'];
   const quiet = view => QUIET.includes(view);
+  /* Once the new version has taken the page (controllerchange), the page reloads only if the moment is still quiet: a
+     quiet screen with nothing half-done on it (the day's review on «Hoy», a postcard waiting to be pinned), hidden or
+     not touched since the update was asked for. Otherwise it waits for the next quiet moment, the page in the
+     background: a reload never comes in the middle of a step (tester round 4, p8: the takeover came 301 s after the
+     page asked, in the middle of her review, which began again). o: {view, busy, hidden, touched}. */
+  const reloadNow = o => quiet(o.view) && !o.busy && (!!o.hidden || !o.touched);
 
   /* The lessons kept on the phone: the one in progress, the next class in every topic it can be taken in, the
      class after it, and every class already done (their phrases make "Mis frases" and the reviews). audio: the
@@ -117,5 +123,5 @@
     } catch (e) { return null; }
   }
 
-  return { installMode, inAppBrowser, offerInstall, QUIET, quiet, keepList, roundTime, keyBytes, packProfile, unpackProfile, PACK };
+  return { installMode, inAppBrowser, offerInstall, QUIET, quiet, reloadNow, keepList, roundTime, keyBytes, packProfile, unpackProfile, PACK };
 }));

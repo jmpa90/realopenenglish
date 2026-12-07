@@ -33,12 +33,18 @@ const isOffline = () => navigator.onLine === false || pwa.netDown === true;
 /* ---------- The service worker: registration, quiet updates, lessons kept ---------- */
 // A new version waits until nothing is going on: never in a class or its end. Before the first tap it takes over at
 // once (the page reloads as it opens); later only while the page is in the background, on a quiet screen.
+// Half-done on a quiet screen: the day's review on «Hoy» once begun, a postcard waiting to be pinned.
+const pwaBusy = () => ui.view === 'hoy' && (!!$('pin') || !!(ui.rc && ui.rc.day === today() && (ui.rc.i > 0 || ui.rc.shown) && ui.rc.i < ui.rc.items.length));
 function pwaApply() {
   const w = pwa.reg && pwa.reg.waiting;
-  if (!w || !pwa.controlled || !PW.quiet(ui.view)) return;
+  if (!w || !pwa.controlled || !PW.quiet(ui.view) || pwaBusy()) return;
   if (pwa.touched && !document.hidden) return;
-  pwa.reloading = true;
+  pwa.reloading = true; pwa.since = false;   // since: a tap or a key after the update was asked for
   w.postMessage({ type: 'skipWaiting' });
+}
+// The new version has the page: it reloads now if the moment is still quiet, else at the next one (PW.reloadNow).
+function pwaReload() {
+  if (pwa.due && PW.reloadNow({ view: ui.view, busy: pwaBusy(), hidden: document.hidden, touched: pwa.since })) location.reload();
 }
 function pwaWatch(reg) {
   pwa.reg = reg;
@@ -52,15 +58,16 @@ function pwaWatch(reg) {
 }
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    // The first worker of this phone takes the page without a reload; a new version reloads only a quiet page.
-    if (pwa.controlled && pwa.reloading && PW.quiet(ui.view)) location.reload();
+    // The first worker of this phone takes the page without a reload; a new version reloads only a quiet page, and
+    // looks again at whether it still is (tester round 4, p8).
+    if (pwa.controlled && pwa.reloading) { pwa.due = true; pwaReload(); }
     pwa.controlled = true;
   });
   const reg = () => navigator.serviceWorker.register('/sw.js').then(pwaWatch).catch(() => {});
   if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg);
 }
-['pointerdown', 'keydown'].forEach(t => document.addEventListener(t, () => { pwa.touched = true; }, { capture: true, passive: true }));
-document.addEventListener('visibilitychange', () => { if (document.hidden) pwaApply(); });
+['pointerdown', 'keydown'].forEach(t => document.addEventListener(t, () => { pwa.touched = true; pwa.since = true; }, { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (pwa.due) pwaReload(); else pwaApply(); } });
 
 // The lesson's file, as js/app/content.js reads it.
 const lessonPath = id => { const t = L.topicById(C.cat, L.lessonParts(id).topic); return '/' + (t && t.generated ? t.path : 'content/lessons/') + id + '.json'; };

@@ -188,7 +188,6 @@ jobs:
             --content-type "image/png" --cache-control "public, max-age=86400"
           aws s3 cp --only-show-errors manifest.webmanifest "s3://$SITE_BUCKET/manifest.webmanifest" \
             --content-type "application/manifest+json; charset=utf-8" --cache-control "no-cache"
-          aws s3 cp --only-show-errors sw.js "s3://$SITE_BUCKET/sw.js" --content-type "text/javascript; charset=utf-8" --cache-control "no-cache"
           # The page's sound effects (made by tools/sounds/render.py; a few kilobytes each).
           aws s3 cp --only-show-errors --recursive assets/sounds/ "s3://$SITE_BUCKET/assets/sounds/" --exclude '*' --include '*.webm' \
             --content-type "audio/webm" --cache-control "public, max-age=3600"
@@ -222,6 +221,9 @@ jobs:
               --content-type "text/html; charset=utf-8" --cache-control "no-cache" --query ETag --output text \
               || echo "the preview is still at /preview/$dir/index.html"
           done
+          # The service worker last, once the page and its scripts are all up: its new version is what makes a phone
+          # fetch the shell again, so it never pairs the old page with the new scripts (tester round 4, p8).
+          aws s3 cp --only-show-errors sw.js "s3://$SITE_BUCKET/sw.js" --content-type "text/javascript; charset=utf-8" --cache-control "no-cache"
           aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths '/*' --query Invalidation.Id --output text
       # The invalidation takes a moment and the role cannot wait for it, so each address is retried for two minutes.
       - name: Smoke check

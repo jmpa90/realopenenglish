@@ -414,6 +414,29 @@ async function serviceWorkerChecks(T) {
   const v2 = await swVersion(page);
   assert.ok(v2 !== v1 && v2.split('-')[0] === v1.split('-')[0], `the new version took over: ${v1} → ${v2}`);
   assert.ok(!(await page.evaluate(v => caches.keys().then(k => k.includes('ye-shell-' + v)), v1)), 'the old shell was removed');
+
+  // A takeover that comes after the learner touched the page (tester round 4, p8: it came 301 s after the page asked,
+  // in the middle of her review, and the page jumped to its top): no reload then; it waits for the next quiet moment,
+  // the page in the background. Here the touch comes as the page asks the new version to take over.
+  await page.locator('#todayPage').waitFor();   // home, with the class left half-way before
+  await page.evaluate(() => {
+    const post = ServiceWorker.prototype.postMessage;
+    ServiceWorker.prototype.postMessage = function (m, t) { if (m && m.type === 'skipWaiting') document.dispatchEvent(new Event('pointerdown')); return post.call(this, m, t); };
+    window.__same = 1;
+  });
+  await page.request.get(BASE + '/__test/sw-bump');
+  await page.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()));
+  // (the new worker caches the whole shell as it installs: given up to 45 s)
+  for (let k = 0; k < 3; k++) {
+    try { await until(page, v => new Promise(ok => { const ch = new MessageChannel(); ch.port1.onmessage = e => ok(e.data.version !== v); navigator.serviceWorker.controller.postMessage({ type: 'version' }, [ch.port2]); setTimeout(() => ok(false), 1000); }), v2, 'the newer version has the page'); break; }
+    catch (e) { if (k === 2) throw e; }
+  }
+  await page.waitForTimeout(800);
+  assert.strictEqual(await page.evaluate(() => window.__same), 1, 'touched since it asked: no reload in front of the learner');
+  const again = page.waitForEvent('load', { timeout: 15000 });
+  await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
+  await again;
+  assert.strictEqual(await page.evaluate(() => window.__same), undefined, 'the page in the background: it reloads then');
   await ctx.close();
 }
 

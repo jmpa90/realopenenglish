@@ -44,7 +44,12 @@ The oldest entries leave a cache first when it passes its limit.
 on its own, installs it in the background and it waits. The page lets it take over only on a quiet screen («Hoy»,
 the landing, the tabs; never a class, its end, the first run or a topic's question), and only before the learner's
 first tap (the page reloads as it opens) or while the page is in the background. Otherwise the next opening takes it.
-The very first worker of a phone takes the page at once without a reload. The old shell cache is removed then.
+When it has the page (`controllerchange`, which a phone may give long after it was asked for), the page reloads only if
+the moment is still quiet: a quiet screen with nothing half-done on it (the day's review on «Hoy», a postcard to pin),
+hidden or untouched since the update was asked for; else it waits for the page to go to the background on a quiet
+screen, and a reload never comes in the middle of a step (`reloadNow`; tester round 4, p8). The very first worker of a
+phone takes the page at once without a reload. The old shell cache is removed then. The deploy uploads `sw.js` last,
+after the page and its scripts, so a phone that finds the new worker never pairs the old page with new scripts.
 
 **If the worker ever misbehaves:** deploy an `sw.js` that only unregisters itself
 (`self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', () => self.registration.unregister());`);
