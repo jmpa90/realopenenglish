@@ -195,11 +195,16 @@ async function inAppChecks(T) {
   await page.getByText('Listo: tu avance de este ícono sigue igual.').waitFor();
   const name = () => page.evaluate(() => JSON.parse(localStorage.getItem('roe-guest-v1')).name);
   assert.strictEqual(await name(), hers.name, 'nothing replaced without a yes');
+  // A class the icon's own profile left half-way goes with it (tester round 4, m4: «Continuar mi clase» resumed it in the
+  // pasted profile, and added it to her record).
+  await page.evaluate(() => localStorage.setItem('ye-lesson', JSON.stringify({ id: 'formula1-1', at: 2 })));
   await page.locator('#pasteBox [data-a=pastePull]').click();
   await page.getByRole('button', { name: 'Sí, usar el avance copiado' }).click();
   await page.waitForFunction(() => (JSON.parse(localStorage.getItem('roe-guest-v1')) || {}).name === 'Rosa María');
   await page.locator('#classCard').waitFor();
   has(await page.locator('#view').innerText(), 'Rosa María');
+  assert.strictEqual(await page.evaluate(() => localStorage.getItem('ye-lesson')), null, 'the class left half-way here went with the profile it was');
+  hasNot(await page.locator('#view').innerText(), 'Tienes una clase a medias');
   await page.context().close();
 }
 

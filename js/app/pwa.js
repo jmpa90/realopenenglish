@@ -284,6 +284,9 @@ function pwaTake(text, sure) {
   if (!p || !L.migrate(p).profile) { pwa.pasteMsg = 'Eso no parece tu avance. Vuelve a donde hiciste tus clases, toca «Copiar mi avance» y prueba otra vez.'; pwa.paste = true; return render(true); }
   if (user && !sure) { pwa.pending = text; pwa.pasteMsg = ''; pwa.paste = false; pwa.focus = 'pasteYes'; return render(true); }
   writeLocal(GKEY, p);
+  /* A class left half-way here, or a first run, was the replaced profile's: it goes with it (tester round 4, m4:
+     «Continuar mi clase» resumed the other profile's class 1 and added it to the pasted record). */
+  writeLocal(LKEY, null); writeLocal(SKEY, null);
   /* Carried from WhatsApp or Safari, where «Mi bitácora» was already theirs: the line for learners from before it
      (album.js, bitaMoved) is not for them, although this device sees their classes for the first time (tester round 3,
      m6). */
