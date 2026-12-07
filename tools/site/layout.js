@@ -151,7 +151,7 @@ ${crumbs}
 ${o.body}
 </main>
 <footer class="foot small soft"><nav aria-label="Pie de página"><ul>${FOOT.map(([p, n]) => `<li><a href="${p}">${n}</a></li>`).join('')}</ul></nav>
-<p>${esc(cfg.name)}: clases de inglés gratis, sin anuncios. Versión de prueba.</p></footer>
+<p>${esc(cfg.name)}: clases de inglés gratis, sin anuncios.</p></footer>
 </div>
 <script src="/js/pages.js" defer></script>
 </body>
