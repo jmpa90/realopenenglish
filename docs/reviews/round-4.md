@@ -121,6 +121,10 @@ None.
   classes, and fires for every topic when the plan reaches class 13.
 - **Smallest fix.** Say it only for a topic with no lesson for this class (`!L.hasLesson(C.index, id, plan.n)`) and
   never for the topic the card goes on with.
+- **Fixed in af07cac:** the line is said only of a topic the learner had a class in that has no lesson for this class nor
+  after it, on the class right after its last one, and never of the topic the card goes on with: on the first morning of
+  week 3 nothing ends, for A (pets included: it goes on in week 4) and for B. Walk section 59 (5767549; its seeding
+  made steady in 6923285).
 
 ### M2. Display Zoom inside a browser's bars: «Lento», «Normal» and the answer are under the bar again (B)
 
@@ -223,6 +227,11 @@ None.
 - **Suspected.** `js/app/audio.js` `audioHas()` and the indexes loaded; `tools/audio/sentences.js` (the shared list).
 - **Smallest fix.** Add the captions (`GLOSS` in `js/bitacora.js`, the generated topics' English names) to the shared
   list of the audio render.
+- **Fixed in 1b89094:** the render's list puts every caption a stamp can show in the shared index the page always
+  loads, as the page says it: the glossed captions, the stamps' own, each interest row's thing and each generated topic's
+  English name (195 captions with the site's topics). The Audio run 47721448733 rendered the eight that had no recording
+  (Pets, Tech, Arts, Crafts, Teaching, Tourism, My trade, Rc cars: slow against normal 1.756 / 1.8 / 2.107, loudness
+  -16.3 to -16.1 LUFS, true peak at most -1.6 dBTP) and indexed the rest. Unit test in `tests/bitacora.test.js`.
 
 ### m3. The album promises three editions that her own behaviours do not bring (both)
 
@@ -241,6 +250,8 @@ None.
 - **Screenshot.** `tester4/A-album-dias-especiales-y-ediciones.png`
 - **Suspected.** `js/bitacora.js` `surpriseFor()`: `ED_ORDER.find(k => all[k])` always names the first kind of the list.
 - **Smallest fix.** Among the behaviours of a class, name first one whose edition the learner has not had yet.
+- **Fixed in 5eea3d6:** among the behaviours of a class, the edition names first one whose edition the learner has
+  not had yet, then the order says most about learning. Unit test in `tests/bitacora.test.js`.
 
 ### m4. The icon: a class left half-way there survives «Sí, usar el avance copiado» (A)
 
@@ -256,6 +267,8 @@ None.
 - **Screenshots.** `tester4/A-icono-reemplazar-avance.png`, `tester4/A-icono-clase-a-medias-ajena.png`
 - **Suspected.** `js/app/pwa.js` `pwaTake()` writes the profile and `ye-bitacora`, and leaves `ye-lesson`.
 - **Smallest fix.** Clear the class in progress there.
+- **Fixed in a486064:** the paste takes away `ye-lesson` (and a first run left half-way) with the profile it
+  replaces. Walk section 28.
 
 ### m5. Week 2: home still says «Practicar tu clase 8 conversando» (both)
 
@@ -267,6 +280,7 @@ None.
   - Week 1 reads the same either way; in week 3 it said «esta clase» and «tu repaso».
 - **Screenshot.** `tester4/A-home-practicar-clase-8.png`
 - **Suspected.** `js/app/home.js` `views.hoy`, `tutorOffer`: `'tu clase ' + L.lessonParts(c.lesson).n`.
+- **Fixed in 51dc240:** «Practicar conversando: Semana 2 · clase 2» («Semana 3 · Tu repaso»). Walk section 59.
 
 ### m6. A postcard comes to about 1 class in 23 in the first two weeks, not 1 in 5 (both)
 
@@ -281,30 +295,53 @@ None.
 - **Why.** A postcard is drawn only when the class brought no edition (`docs/ux-bitacora.md` says so; the brief for this
   round says «about 1 class in 5»). The 114 cards are written and voiced; the two learners will meet one or none.
 - **Suspected.** `js/bitacora.js` `surpriseFor()`: `roll('pc') < 0.2` after the edition's draw. For the owner to decide.
+- **Fixed in b896e4f:** the owner's decision: the rule stays, and a learner's first postcard comes in the first class
+  from class 3 on that brings no edition, of a topic with cards; then one in five. Kept as `pc`, from the classes kept.
+  The tester's 500 learners again: of those who remember something in every class, 88.8 % see a postcard in weeks 1 and 2
+  (37.2 % before), and postcards come in 10.0 % of their classes over six weeks (7.9 % before), 3.6 a learner. Unit test
+  in `tests/bitacora.test.js`; `docs/ux-bitacora.md` says so.
 
 ## Polish
 
 - **p1.** Inside WhatsApp, «Sobre mí» offers «Sonidos (efectos suaves y vibración…) Sí / No», and no cue plays there
   (`YESfx.whyNot('tap')` is `in-app`). The reminder is rightly absent there. Screenshot:
   `tester4/A-sobre-mi-whatsapp.png`. `js/app/sounds.js` `sfxRow()`.
+  - **Fixed in 55f9105:** not offered inside WhatsApp's, Instagram's or Facebook's browser; in Safari and the icon it
+    stays. Walk section 59.
 - **p2.** «Mi semana»: a tap on a stamp says its word, and the underlined title opens the day. That reads clearly at
   the phone's own size (`tester4/B-se-mi-semana.png`): the 🔊 is under the stamp and the title looks like a link. Two
   things blur it. A stamp with no English word (the week's, «De vuelta») opens the day instead, so one gesture has two
   results in one list. And all of B's stamps say «Books». `js/app/album.js` `weekPage()`.
+  - **Fixed in 320ce32:** a stamp with an English word says it; one without is no button and does nothing; every
+    row's title opens its day. Walk section 59.
 - **p3.** From the second day with a class, the install card sits inside today's page, between the class and the frame
   «Aquí va la estampilla de tu clase de hoy». It is over three screens at B's size, and home is 6.3 screens every
   morning until «Ahora no». Screenshot: `tester4/A-home-dia-3-pagina.png`. `js/app/pwa.js` puts it after
   `#classCard`, which since round 3's M1 comes before the frame.
+  - **Fixed in d0a57be:** the card comes after today's page, under the frame, with what it gives, «Ver cómo» (which
+    opens the same steps) and «Ahora no»: 447 px at B's size, home 3.4 screens there. Walk sections 28 and 59.
 - **p4.** After his third class, B's home says «Lo mío llega hasta aquí por ahora. Seguimos con Libros y lectura.» He
   wrote «guerra», and the button he tapped said «⭐ Lo mío: la historia». His history is three classes, reached only
   through «Más opciones».
+  - **Fixed in af07cac:** «Las tres clases generales de ⭐ la historia llegan hasta aquí.», then, when it is true, «Estamos
+    preparando tus clases de «Guerra». Te avisamos aquí cuando estén.» or «Todavía no pudimos pedir tus clases de «Guerra».
+    Lo intentamos de nuevo otro día, sin que hagas nada.», and «Seguimos con Libros y lectura.»; the note below does not
+    repeat it, and after the general classes it no longer says he sees «guerra» there. Walk section 59.
 - **p5.** The first run says of «Series»: «Lo sumas cuando quieras en «Sobre mí»». There, «Mis temas» lists her eight
   lines and nothing about «Series»; she has to open «Cambiar mis temas» and find it among 26.
+  - **Fixed in d273008:** the profile keeps what was left for later, and «Mis temas» says «Series» → Series y
+    películas: lo dejamos para más adelante, with «Sumarlo ahora»; a profile from before reads it again once from her
+    words. Walk section 59, unit test in `tests/logic.test.js`.
 - **p6.** In the icon:
   - a refused permission says «Puedes cambiarlo en los ajustes del navegador», and the account note says «este
     navegador»: there is no browser there;
   - the first screen's «¿Ya hiciste clases?» is an `h3` before the page's `h1`;
   - a paste that failed on the first screen leaves its «Eso no parece tu avance…» in «Sobre mí» later.
+  - **Fixed in 06ff117:** a refused reminder in the icon on an iPhone says «abre Configuración, toca Notificaciones y
+    luego Ya Entendí, y activa «Permitir notificaciones»» (Apple's iPhone guide, es-lamr: Configuración › Notificaciones ›
+    the app › «Permitir notificaciones»; WebKit: a Home Screen web app's permission is managed per app in Notifications);
+    the account note says «solo en este ícono, en este teléfono»; «¿Ya hiciste clases?» is an h2 right after the h1; a
+    paste's message stays on the screen it was said on. Walk section 59.
 - **p7.** After «Guardar la postal en mi bitácora» on home, «Continuar» is 34 px under the tabs (iPhone 13).
 - **p8.** A deploy (local run below).
   - The page reloads for a new worker when the worker takes over on a quiet screen, and does not look again at whether
@@ -314,10 +351,16 @@ None.
   - `.github/workflows/ci.yml` uploads `sw.js` before `index.html`. A phone that looks for an update between the two
     keeps the old page with the new scripts under the new version, until the next deploy. Not walked. The fix is to
     upload `sw.js` last.
+  - **Fixed in c26302e and 4ab15e9:** once the new version has the page it reloads only if the moment is still quiet
+    (nothing half-done on a quiet screen, and hidden or untouched since it asked), else the next time the page goes to the
+    background; a version found while the page loads is followed too; `sw.js` is uploaded last. Unit test in
+    `tests/pwa.test.js`, walk section 28 (Chromium, local copy).
 - **p9.** Two wordings.
   - The tutor's text says «CLASE PASADA: ¿Tienes mascota?. Mi profe anotó…», with two marks.
   - With the request aborted, home says «Tu próxima semana de «Marketing digital» todavía no está lista. Mientras tanto,
     sigues con tu día a día.» while the card offers «Programación y tecnología».
+  - **Fixed in e1ebda0:** «CLASE PASADA: ¿Tienes mascota? Mi profe anotó…» (the page and the validator's reference
+    alike), and «Mientras tanto, sigues con Programación y tecnología.». Unit tests, walk section 59.
 - **p10.** At Display Zoom the tab labels stay at 14.9 px with «Muy grande», beside 25 px text. They are as large as
   «bitácora» allows in a 74 px tab (round 3's p2).
 

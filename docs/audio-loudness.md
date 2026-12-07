@@ -34,7 +34,7 @@ of that job is uploaded. Every reading of a version is in `audio/<version>/loudn
 | webm normal | 25,224 | -16.9 | -16.0 | -15.1 | -1.5 |
 | webm slow | 25,224 | -16.8 | -15.9 | -15.1 | -1.5 |
 
-Files outside the loudness limits: 0; slow files under 1.7: 0. Four single words ("Girl", "Fall", "Give", "Stuck") are made as MP3 only: Opus adds 2 to 3.5 dB on their burst whatever the limiter does, and their index entry says 'mp3', so the page and its service worker fetch MP3 for them. The 104 lines of the surprise postcards (`content/postcards.json`) are in the shared index.
+Files outside the loudness limits: 0; slow files under 1.7: 0. Four single words ("Girl", "Fall", "Give", "Stuck") are made as MP3 only: Opus adds 2 to 3.5 dB on their burst whatever the limiter does, and their index entry says 'mp3', so the page and its service worker fetch MP3 for them. The 104 lines of the surprise postcards (`content/postcards.json`) are in the shared index. So are the stamps' English captions, as the page says them («BOOKS» is "Books"; tester round 4, m2): the eight that had no recording (Pets, Tech, Arts, Crafts, Teaching, Tourism, My trade, Rc cars) were rendered on 7 Dec 2026 (Audio run 47721448733), slow against normal 1.756 / 1.8 / 2.107, -16.3 to -16.1 LUFS, true peak at most -1.6 dBTP.
 
 ## Before: k6 (5 to 6 December 2026), every sentence, MP3
 
