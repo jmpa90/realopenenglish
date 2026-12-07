@@ -10,9 +10,47 @@ const goBar = btn => `<div class="fwd">${btn}</div>`;
 const titleGo = (id, text) => (id ? `<button class="tbtn" data-a="titleStart" data-v="${esc(id)}">${text}</button>` : text);
 A.titleStart = el => A.start(el);
 A.skipBack = () => { ui.noBack = true; render(true); };
+/* The learner's topic the card goes on with (tester round 2): the topic of the last class when it has this one, else
+   the first. goesOn: that one, or the topic of everyday life when none of the learner's has this class. */
+function mainOf(plan) {
+  const last = user.classes.length ? L.lessonParts(user.classes[user.classes.length - 1].lesson).topic : '';
+  return plan.main || (plan.skins.includes(last) ? last : plan.skins[0]) || '';
+}
+const goesOn = plan => (plan.skins.length ? mainOf(plan) : plan.fallback || '');
+// A topic as the page names it in a sentence: «Lo mío» by the learner's interest, as its button says it (⭐ la historia).
+const topicSaid = id => (id === 'my-interest' && interestRow() ? emo('⭐') + esc(interestRow().name_es) : esc(topicName(id)));
+/* ---------- A topic whose classes end before this one (tester round 4, M1 and p4) ----------
+   Said only for a topic the learner had a class in that has no lesson for this class nor after it, on the class right
+   after its last one, and never for the topic the card goes on with. From week 3 every catalogue topic goes on (pets
+   after a week without), and the line had said all of them ended, the card's own topic too. */
+const lessonsOf = id => ((C.index && C.index.lessons) || {})[id] || [];
+const endsHere = plan => (!plan.n ? [] : L.ownTopics(user).filter(id => id !== goesOn(plan) && topic(id).sessions === plan.n - 1
+  && !lessonsOf(id).some(n => n >= plan.n) && user.classes.some(c => L.lessonParts(c.lesson).topic === id)));
+/* What is happening to the learner's own classes for their interest row (js/app/generated.js), in a sentence, or '':
+   being written; not asked yet or not ready, and asked again on a later day. Nothing is promised that will not be
+   tried (a request refused, a generator that is off, retries used up). */
+function rowState() {
+  const r = interestRow(), g = user.gen || {};
+  if (!r || (g.src || g.key) !== 'row:' + r.id) return '';
+  const name = genName(g) || r.name_es;
+  if (!g.err && g.on === true && GEN_WAIT.includes(g.state)) return `Estamos preparando tus clases de «${name}». Te avisamos aquí cuando estén.`;
+  if (!g.err && !(g.on === true && GEN_AGAIN.includes(g.state))) return '';
+  const again = L.genAsk(user, L.addDays(today(), 1));
+  return again && again.want.id === g.src ? GEN_SAID[g.err ? 'err' : g.state](name) : '';
+}
+/* «Lo mío» ends after its three general classes: named as the learner knows it, with what becomes of their own classes
+   (tester round 4, p4: «Lo mío llega hasta aquí por ahora» named nothing he knew, and promised nothing true). */
+const mineEnds = next => `Las tres clases generales de ${topicSaid('my-interest')} llegan hasta aquí.${rowState() ? ' ' + esc(rowState()) : ''} Seguimos con ${next}.`;
+let rowTold = false;   // the card's line said what becomes of the learner's own classes: home's note does not repeat it
+function endLines(plan) {
+  const next = plan.skins.length ? topicSaid(mainOf(plan)) : 'tu día a día', ids = endsHere(plan);
+  rowTold = ids.includes('my-interest') && !!rowState();
+  return ids.map(id => `<p class="small soft ends-line">${id === 'my-interest' ? mineEnds(next) : `${esc(topicName(id))} llega hasta aquí por ahora. Seguimos con ${next}.`}</p>`).join('');
+}
 function classCard() {
   const cur = readLocal(LKEY), plan = L.planNext(user, C.cat, C.index), first = !user.classes.length;
   let h = '';
+  rowTold = false;
   if (cur && cur.id && exists(cur.id)) {
     h += `<div class="card warm"><h2>Tienes una clase a medias</h2>${goBar(`<button class="btn btn-primary full" data-a="start" data-v="${esc(cur.id)}">Continuar mi clase</button>`)}
         <p><button class="link small" data-a="dropLesson">Dejarla y empezar otra</button></p></div>`;
@@ -44,19 +82,17 @@ function classCard() {
   for (const k of plan.skins.map(id => id + '-' + plan.n).concat(oneId || [])) if (!(k in C.lessons)) getLesson(k).then(l => { if (l && ui.view === 'hoy') render(true); });
   /* One clearly primary next step (tester round 2): the next class, in the topic of the last class when it has
      one, else the first. The other topics wait under «Más opciones» (otherSkins). */
-  const lastTopic = user.classes.length ? L.lessonParts(user.classes[user.classes.length - 1].lesson).topic : '';
-  const main = plan.main || (plan.skins.includes(lastTopic) ? lastTopic : plan.skins[0]);
-  const mainLesson = main ? C.lessons[main + '-' + plan.n] : one;
+  const main = mainOf(plan), mainLesson = main ? C.lessons[main + '-' + plan.n] : one, ends = endLines(plan);
   const goId = plan.skins.length ? main + '-' + plan.n : plan.fallback ? plan.fallback + '-' + plan.n : '';
   const title = weekNo + `<h2>${titleGo(goId, `${first ? 'Tu primera clase' : 'Tu clase ' + plan.k}: ${esc(mainLesson ? mainLesson.title_es : L.SPINE[plan.n - 1] || L.UNIT_NAMES[plan.u - 1])}`)}</h2>`
     + (user.classes.some(c => c.date === today()) ? '<p class="small soft">Ya hiciste una clase hoy. Puedes seguir ahora o dejar esta para mañana: las dos cosas están bien.</p>' : '')
-    + L.ownTopics(user).filter(id => topic(id).sessions === plan.n - 1 && user.classes.some(c => L.lessonParts(c.lesson).topic === id) && (plan.skins.length || plan.fallback))
-      .map(id => `<p class="small soft">${esc(topicName(id))} llega hasta aquí por ahora. Seguimos con ${esc(plan.skins.length ? topicName(main) : 'tu día a día')}.</p>`).join('');
+    + ends;
   if (plan.skins.length) {
     h += `<div class="card" id="classCard">${title}<p class="soft">${topicLabel(main)} · unos ${user.set.pace === 3 ? 'seis' : 'diez'} minutos, hablando.</p>
         ${goBar(skinButton(main, plan.n, first ? 'Empezar mi primera clase' : 'Empezar mi clase'))}</div>`;
   } else if (plan.fallback) {
-    h += `<div class="card" id="classCard">${title}<p>${plan.why === 'ends' ? 'Tus temas llegan hasta aquí por ahora. Seguimos con tu día a día.'
+    // A topic just ended has said so above, by its name: «Tus temas…» would say it twice.
+    h += `<div class="card" id="classCard">${title}<p>${plan.why === 'ends' ? (ends ? 'Hoy, una clase sobre tu vida de todos los días.' : 'Tus temas llegan hasta aquí por ahora. Seguimos con tu día a día.')
       : plan.why === 'life' ? 'Hoy, una clase sobre tu vida de todos los días.'
       : 'La clase de hoy de tus temas todavía se está escribiendo. Hoy puedes hacerla con «' + esc(topic(plan.fallback).name_es) + '».'}</p>
         <p class="soft">${topicLabel(plan.fallback)} · unos ${user.set.pace === 3 ? 'seis' : 'diez'} minutos, hablando.</p>
@@ -71,8 +107,7 @@ function classCard() {
 // What waits under «Más opciones»: the next class with another topic, and «Otra vuelta».
 function otherClasses() {
   if (readLocal(LKEY)) return '';
-  const plan = L.planNext(user, C.cat, C.index), lastTopic = user.classes.length ? L.lessonParts(user.classes[user.classes.length - 1].lesson).topic : '';
-  const main = plan.main || (plan.skins.includes(lastTopic) ? lastTopic : plan.skins[0]);
+  const plan = L.planNext(user, C.cat, C.index), main = mainOf(plan);
   const rest = plan.skins.filter(id => id !== main);
   let h = '';
   // «⭐ Lo mío: la historia» alone: the general classes' titles say nothing of the learner's interest, and a second
@@ -196,7 +231,7 @@ views.hoy = () => {
      (tester round 2). What the tutor's summary said about the last class stays on home, also after a reload. */
   const tutorOffer = pending && !c.w && !c.solo && classInfo(last).phrases.length ? `<div class="card" id="tutorOffer"><h2>${icon('messages-square')} Practicar ${L.lessonParts(c.lesson).n && L.lessonParts(c.lesson).n <= L.SESSIONS ? 'tu clase ' + L.lessonParts(c.lesson).n : L.builtOf(c.lesson) ? 'tu ' + (L.builtOf(c.lesson).b === 'repaso' ? 'repaso' : 'minuto') : 'esta clase'} conversando</h2><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional: tu clase ya está completa.</p>
         <button class="btn btn-ghost full" data-a="openTutor" data-v="${last}">Ver cómo es</button></div>` : '';
-  const gen = genSays(), own = gen.kind === 'new' ? '' : ownHome();
+  const gen = genSays(), own = gen.kind === 'new' ? '' : ownHome(), card = classCard();
   const more = `${otherClasses()}${recallCard()}${tutorOffer}${sayCard()}${logCard()}${momentsCard()}${huntHome()}`;
   // Back from ChatGPT with the class waiting for the two taps: that comes first, before the greeting, and so does
   // its ending right after the taps (the owner, 5 Dec 2026: after the talk "everything dies there"; a reload of
@@ -209,10 +244,10 @@ views.hoy = () => {
   return `${first ? tutorFlow(last) : ''}<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver tu álbum.">${avatarPic(a.id, 'md')}</button>` : ''}
       <p class="hi">${h < 12 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'}, ${esc(user.name)}</p></div>
       ${ui.flash ? `<div class="notice">${ui.flash}</div>` : ''}
-      ${gen.kind === 'new' ? gen.html : ''}${todayPage({ first, offer, card: classCard(), postcard: !first && c && (c.note || c.self) && c.date === today() ? tutorFlow(last) : '' })}
+      ${gen.kind === 'new' ? gen.html : ''}${todayPage({ first, offer, card, postcard: !first && c && (c.note || c.self) && c.date === today() ? tutorFlow(last) : '' })}
       <div class="side">${saidBlock()}</div>
       ${!first && c && (c.note || c.self) && c.date !== today() ? tutorFlow(last) : ''}
-      ${unitHome()}${gen.kind === 'new' ? '' : gen.html}${own}
+      ${unitHome()}${gen.kind === 'new' || rowTold ? '' : gen.html}${own}
       ${more.trim() ? `<p class="more-row"><button class="btn btn-quiet full" id="moreBtn" data-a="more" aria-expanded="${!!ui.more}" aria-controls="moreOpts">${ui.more ? 'Menos opciones' : 'Más opciones'}</button></p>
         ${ui.more ? `<div id="moreOpts">${more}</div>` : ''}` : ''}`;
 };

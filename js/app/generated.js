@@ -124,6 +124,9 @@ function genName(g) {
 // Where the learner's classes go on meanwhile: the broad topic by its name, the generic one, or their other topics.
 function genNear(g) {
   const near = g.near || (/^row:/.test(g.key || '') ? 'my-interest' : '');
+  // After its three general classes the interest is no longer seen there (tester round 4, p4): where the classes go on.
+  const n = L.planNext(user, C.cat, C.index).n, general = !!n && n <= topic('my-interest').sessions;
+  if (near === 'my-interest' && !general) return `Mientras tanto, tus clases siguen con ${L.myTopics(user).length ? 'tus otros temas' : 'tu día a día'}.`;
   if (near === 'my-interest') { const r = interestRow(); return r ? `Mientras tanto, lo vemos en <span><span aria-hidden="true">⭐</span> ${esc(r.name_es)}</span>, con tres clases generales.` : ''; }
   if (near && user.topics.includes(near) && L.topicById(C.cat, near)) return `Mientras tanto, lo vemos en ${topicLabelPlain(near)}.`;
   return 'Mientras tanto, tus clases siguen con tus otros temas.';
