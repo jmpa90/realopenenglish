@@ -237,6 +237,10 @@ async function play(page, id, o) {
       await page.getByText('✓ Eso es').waitFor(); await btn(page, 'Continuar');
     } else if (t === 'talk') { talk.push(text); await forwardInView(page, '#said', id + ' talk'); await page.locator('#said').click(); }
     else if (t === 'ext') await btn(page, 'Sí, dos frases más');
+    else if (t === 'chat') {   // «Arma la conversación» (section 61): each question's first answer that is still there, then «Continuar»
+      for (let k = 0; k < 60 && !(await page.locator('#chatAll').count()); k++) { if (await page.locator('#screen .chatopt:not([disabled])').count()) await page.locator('#screen .chatopt:not([disabled])').first().click(); await page.waitForTimeout(200); }
+      await btn(page, 'Continuar');
+    }
     else if (t === 'listen') { heard.push(text); await forwardInView(page, '[data-a=listenAns][data-v="1"]', id + ' listen'); await btn(page, 'La entendí', true); await btn(page, 'Continuar'); }
     else if (t === 'minute') { await forwardInView(page, '#next', id + ' minute'); await btn(page, 'Listo, las dije'); }
     else if (t === 'askBack') { asked.push(text); await forwardInView(page, '#said', id + ' askBack'); await page.locator('#said').click(); asked.push(await page.locator('#reply').innerText()); await btn(page, 'Continuar'); }
