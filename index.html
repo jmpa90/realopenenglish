@@ -761,6 +761,7 @@
       #screen .help .btn-sm { line-height: 1.15; padding: 4px 8px; }
       #screen .chatq { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
       #screen .chatask .lead:not(.no) .chatdo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      #screen .chatopt.no .es { display: none; }   /* an answer struck out keeps its English only: the other one and what to do stay in sight */
       /* the narrowest of them (page zoom with «Muy grande»): «Te preguntan en inglés:» too, as the question says itself */
       @container (max-width: 11rem) {
         #screen[data-t=talk] .tmain > .tq { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

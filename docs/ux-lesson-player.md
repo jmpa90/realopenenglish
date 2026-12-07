@@ -197,10 +197,11 @@ rebuilt with the steps it had, and it resumes on the same step: walk section 61 
   and with «Muy grande», as listed above, plus the old saved class and reduced motion.
 
 **Left as they are:**
-- At 213×379 with «Muy grande» (Display Zoom and a page zoom of 150 %), what is over the answers can start above the
-  screen when both answers are long: about 25 px of the question's Spanish, and up to about 85 px after a wrong
-  answer, when «Esa no le responde. Prueba la otra.» joins it. The answers themselves are whole, at that size and at
-  every other.
+- At 213×379 with «Muy grande» (Display Zoom and a page zoom of 150 %), the first line of the question's Spanish over
+  the answers can start about 25 px above the screen when both answers are long. The answers themselves are whole, at
+  that size and at every other. After a wrong answer everything fits there: on a very short screen an answer struck
+  out keeps its English only (before that, «Esa no le responde. Prueba la otra.» pushed what is over the answers up
+  to 85 px off the screen).
 - The learner's answers are in the first voice, a woman's, also for B. The render has no man's voice for them yet.
 - The wrong option is chosen by its words, not by its meaning. Lines that ask to repeat («Sorry? Slowly, please.»,
   week 3) count as answers, as the lessons have them.
