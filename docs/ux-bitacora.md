@@ -181,6 +181,10 @@ Departures with phase 5's pictures:
 - Nothing is uploaded: the canvas is drawn and shared on the phone. The sheet says «La imagen lleva tu nombre y tus
   frases. Tú eliges a quién se la mandas.» A status line says when the picture is ready; «Cerrar» or Escape closes the
   sheet and the focus goes back to the button that opened it.
+- The sheet's action («Enviar la imagen», else «Guardar la imagen») and «Cerrar» wait in a bar at its bottom, in sight
+  at any size, as in a class; the focus is on «Cerrar» there. The title stays over the part that scrolls, and the
+  picture takes what the screen leaves; the line about the name, the status and, where «Enviar» is the action,
+  «Guardar la imagen» follow it (tester round 4, M3: with «Muy grande» the sheet opened with no button in sight).
 - Live section 53 walks it in every engine: the PNG's size and kind, the file handed to the share sheet and its text,
   a week and a day, the download inside WhatsApp's browser, the sheet at 375 × 667 with 200 % text, nothing uploaded.
 
@@ -215,10 +219,14 @@ Departures in phase 4:
   instead of the class's cue; Android vibrates 10-70-10-70-26; the iPhone keeps the strike's single haptic. A line in a
   sun-coloured box says what it was for: «Edición especial. Te acordaste de «I love cats.», que aprendiste hace 12
   días.» A screen reader hears it with the strike, and the stamp's label says «edición especial». With "reduce
-  motion" it is simply there. Home and the day's page keep the line under the stamp.
+  motion" it is simply there. Home and the day's page keep the line under the stamp. With large text or on a short
+  screen the line comes before «Ya puedo decir», and once the stamp has shown its edition the page brings it into
+  sight over «Continuar» (tester round 4, m1: at B's sizes it arrived under the button).
 - A postcard: «Una postal para ti», two lines in English with their Spanish and a listen button each, «De: Gatos y
   mascotas · Para: Ana» and the topic's own stamp. It comes in after the line at the strike («Te llegó una postal.»
-  for a screen reader) and stays under its stamp on today's page and on its day's page. `content/postcards.json`
+  for a screen reader) and stays under its stamp on today's page and on its day's page. With large text or on a short
+  screen «Te llegó una postal.», in the edition's sun-coloured box, and the card come before «Ya puedo decir», brought
+  into sight as an edition's line is. `content/postcards.json`
   holds 114 reviewed cards: two for each catalogue topic and two for the history interest row, and three to eight
   for each stamp category, which a topic written for the learner or an interest row with no cards of its own takes
   (`cardsOf` in `js/bitacora.js`: the category of its stamp). Every claim was checked against sources
@@ -500,7 +508,8 @@ special stamps. That costs layered images inside a stamp and in the share pictur
 - **Large text** was tested at 149 % (an older learner's phone) and 200 % on 375 × 667.
   - There is no horizontal scroll.
   - The ritual's way on stays in a bar at the bottom, as in a class (`docs/ux-lesson-player.md`). After the strike
-    the page scrolls to the line.
+    the page scrolls to the line. On a short screen (Display Zoom inside a browser's bars, page zoom, with «Muy
+    grande») the page opens as far down as the stamp needs, so «Timbrar» covers none of it (tester round 4, m1).
   - A stamp never takes more than about 30 % of the screen's height.
   - A week's text wraps under its stamp, and the postcard stacks under 21 rem.
 - **Reduced motion.** Nothing lands, strikes, dips or rises: the stamp is in its frame when the page opens, and the

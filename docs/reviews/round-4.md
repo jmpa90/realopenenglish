@@ -167,6 +167,16 @@ None.
   «Conversa» still holds five blocks before the answer's help.
 - **Smallest fix.** Let a short screen switch the same order on (a height in rem beside the width). For «Conversa» the
   fix is not obvious: at these heights the answer has to come before the question's Spanish.
+- **Fixed in ae9be43 and 11c3939:** a short screen takes the large-text order too: under 37rem high where the step is
+  under 20rem wide, the height read from `100svh` so nothing moves while Safari's bars hide. Under 29rem the step and
+  its bar have less air; under 24rem (320×449 or 250×445 with «Muy grande») the step's name is for VoiceOver only, and
+  «Conversa» puts what to answer and «Ver mi frase en inglés» right under the question with its listen button, the
+  question's Spanish under the help (with page zoom «Te preguntan en inglés:» also goes to VoiceOver). B has no English,
+  the question says itself, and what he must do is say his phrase; a Spanish line shrunk under the size he reads would
+  be one he cannot read. At 320×449 at the phone's own size and with «Muy grande», at 250×445 with «Muy grande» and at
+  213×379, every phrase and question of class 1 and class 2 keeps the English, «Lento», «Normal», what to do and «Ya la
+  dije», or the question with its button, the answer, its help and «Ya la dije», on the first screen; «Recuerda», the
+  quiz and the words in order keep their answers in sight. Walk section 60.
 
 ### M3. With «Muy grande» or page zoom, the share sheet opens with no button on it (B)
 
@@ -188,6 +198,10 @@ None.
 - **Suspected.** `js/app/share.js` `sheet()`: the buttons follow the picture and the hint. `index.html`: `dialog.share`
   scrolls as a whole, and `.share-pic img` keeps `max-height: min(46vh, 26rem)`.
 - **Smallest fix.** Keep the sheet's buttons in a bar at its bottom, as a class step does.
+- **Fixed in cb7f3a5:** the sheet is its title, then what scrolls, then a bar at its bottom with «Enviar la imagen»
+  (else «Guardar la imagen») and «Cerrar», in sight at every size; the picture comes first in what scrolls and takes
+  what the title and the bar leave (with «Enviar», «Guardar la imagen» waits under it), and the focus is on «Cerrar» in
+  the bar. Walk section 60.
 
 ## Minor
 
@@ -210,6 +224,11 @@ None.
 - **Suspected.** `js/app/bitacora.js` `A.strike`: the page scrolls only as far as the stamp stays (round 3's m1), which
   at these sizes leaves the note under the bar.
 - **Smallest fix.** With large text, put the edition's note (or «Te llegó una postal») before «Ya puedo decir».
+- **Fixed in 43c2621:** with large text or on a short screen the edition's line, or «Te llegó una postal» with the
+  card, comes before «Ya puedo decir»; the strike still keeps the stamp in sight, and once it has shown its edition the
+  page brings the line, or the card's heading, over «Continuar» (not if the learner touched the page meanwhile). On a
+  very short screen the day, «Tu estampilla de hoy» and the stamp are closer, and the page opens as far down as the
+  stamp needs: «Timbrar» covers none of it in the bars or with page zoom and «Muy grande». Walk section 60.
 
 ### m2. Nine of A's ten stamp words have no recording when she taps them (A)
 
@@ -343,6 +362,8 @@ None.
     the account note says «solo en este ícono, en este teléfono»; «¿Ya hiciste clases?» is an h2 right after the h1; a
     paste's message stays on the screen it was said on. Walk section 59.
 - **p7.** After «Guardar la postal en mi bitácora» on home, «Continuar» is 34 px under the tabs (iPhone 13).
+  - **Fixed in d39432f:** «Continuar» stays in the bar once the postcard is pinned, and the tabs wait until it is
+    tapped, as while the postcard waits. Walk section 60.
 - **p8.** A deploy (local run below).
   - The page reloads for a new worker when the worker takes over on a quiet screen, and does not look again at whether
     the learner has touched the page since it asked. In Chromium under automation the takeover came 301 s after the
