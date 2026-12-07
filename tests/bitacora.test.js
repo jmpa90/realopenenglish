@@ -387,6 +387,25 @@ test('the postcards of content/postcards.json: two lines each, English with its 
   }
 });
 
+/* A tap on a stamp or on its caption says its English word from a recording (tester round 3, p10). The page finds a
+   recording through the shared index it always loads, so every word a stamp can show is in that list
+   (tools/audio/sentences.js; tester round 4, m2: 32 of the 35 captions were only in some lesson's index), with the key
+   the page asks for: the word as the page says it («BOOKS» is "Books"). */
+test('every stamp caption a learner can tap is in the shared list of the audio render', () => {
+  const run = require('child_process').execFileSync(process.execPath, [path.join(__dirname, '../tools/audio/sentences.js')], { maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
+  const all = JSON.parse(run.toString()), shared = new Set(all.groups._shared), key = require('../js/audiokey.js');
+  const words = Object.keys(B.GLOSS).map(c => B.wordOf(c).en).concat(interests.rows.map(r => B.wordOf(r.thing.en.toUpperCase(), r.thing.es).en));
+  // and the stamps of a learner who had a class in every topic, «Lo mío» by an interest row, Tu repaso and a week's review
+  const every = { name: 'X', interests: ['history'], classes: cat.topics.map((t, i) => ({ lesson: t.id + '-' + (i % 5 + 1), date: day(D, i) }))
+    .concat({ lesson: 'repaso-u3', date: day(D, 40) }, { lesson: 'pets-6', date: day(D, 41) }) };
+  const stamps = B.stampsOf(every, ctxB).filter(s => s.word);
+  assert.ok(stamps.length >= cat.topics.length, 'every topic\'s stamp has a word to say');
+  for (const w of words.concat(stamps.map(s => s.word.en))) assert.ok(shared.has(key(w)), `«${w}» is in the shared list`);
+  // A's and B's words (docs/reviews/round-4.md); a topic the generator published («Digital marketing») is read from the
+  // site by the render, with --site.
+  for (const w of ['Pets', 'Music', 'Cooking', 'Work', 'Travel', 'Tech', 'My day', 'Review', 'Data', 'Books', 'History']) assert.ok(shared.has(key(w)), w);
+});
+
 /* The name laid in type over a category's stamp (js/app/stamps.js, typeLines: the sheet's typeLayer, phase 5), run in a
    Node vm: up to three lines inside the panel, the English caption inside the stamp, a long word broken where Spanish
    would break it. */

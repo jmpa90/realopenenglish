@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Every English text the page can say that does not depend on what a learner types: each phrase, question, reply,
-   word and example of every lesson, in every combination of its choice slots, and the lines of the surprise
-   postcards (and "he's"/"she's", "his"/"her",
+   word and example of every lesson, in every combination of its choice slots, the lines of the surprise postcards and
+   the English captions of the stamps (and "he's"/"she's", "his"/"her",
    and every interest of the generic topic). A text with a typed name ({petname}, {name}) is left to the phone's
    own voice.
 
@@ -15,6 +15,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const L = require(path.join(ROOT, 'js', 'logic.js'));
+const B = require(path.join(ROOT, 'js', 'bitacora.js'));
 const audioKey = require(path.join(ROOT, 'js', 'audiokey.js'));
 const MAX_PER_TEMPLATE = 2000;   // a phrase with more combinations than this is reported, never silently cut
 const EXTRA = ['Hello. This is your English class.'];   // SAMPLE of js/app/setup.js, played by the speed setting
@@ -76,6 +77,22 @@ function postcardLines(v, found) {
   }
   return found;
 }
+/* The English captions of the stamps of «Mi bitácora» (js/bitacora.js, wordOf): a tap on a stamp or on its caption says
+   the word (tester round 3, p10). Like the postcards they are said outside any class, so they go to the shared index
+   the page loads at start: the page found a word only while a lesson whose index held it was loaded, and most had none
+   (tester round 4, m2). Each is said as the page says it («BOOKS» is "Books"): every caption with a Spanish gloss, the
+   stamps' own (content/stamps.json), each interest row's thing, and (generated) each topic the generator published,
+   by its English name or its id («gen-digital-marketing»: "Digital marketing"). */
+const said = caption => (B.wordOf(caption, '-') || {}).en || '';
+function captionWords(stamps, rows, generated) {
+  const out = new Set(Object.keys(B.GLOSS).map(said));
+  const walk = v => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') { if (typeof v.label_en === 'string') out.add(said(v.label_en)); Object.values(v).forEach(walk); } };
+  walk(stamps);
+  for (const r of rows) if (r && r.thing && typeof r.thing.en === 'string') out.add(said(r.thing.en));
+  for (const t of generated || []) if (t && typeof t.id === 'string') out.add(said(t.name_en || t.id.replace(/^gen-/, '').replace(/-/g, ' ')));   // as js/bitacora.js, enOfId
+  out.delete('');
+  return [...out];
+}
 async function main() {
   const site = (process.argv.includes('--site') ? process.argv[process.argv.indexOf('--site') + 1] : '').replace(/\/$/, '');
   const interests = readJSON(path.join(ROOT, 'content', 'interests.json'));
@@ -86,6 +103,9 @@ async function main() {
   const cards = path.join(ROOT, 'content', 'postcards.json');
   let postcards = 0;
   if (fs.existsSync(cards)) for (const t of postcardLines(readJSON(cards), [])) { add(t); postcards++; }
+  const stampsFile = path.join(ROOT, 'content', 'stamps.json');
+  const captions = captionWords(fs.existsSync(stampsFile) ? readJSON(stampsFile) : {}, rows);
+  captions.forEach(t => add(t));
   const dir = path.join(ROOT, 'content', 'lessons');
   for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.json')).sort()) lesson(readJSON(path.join(dir, f)), rows);
   let generated = 0;
@@ -95,6 +115,8 @@ async function main() {
     try {
       const get = async p => { const r = await fetch(site + '/' + p, { cache: 'no-store' }); if (!r.ok) throw new Error(p + ': ' + r.status); return r.json(); };
       const cat = await get('content/generated/catalogue.json');
+      group = '_shared';   // their stamps' captions, said outside any class
+      for (const w of captionWords({}, [], (cat.topics || []).filter(t => /^gen-[a-z0-9]+(-[a-z0-9]+)*$/.test((t && t.id) || '')))) if (!captions.includes(w)) { add(w); captions.push(w); }
       for (const t of cat.topics || []) {
         if (!/^gen-[a-z0-9]+(-[a-z0-9]+)*$/.test(t.id || '') || !Array.isArray(t.lessons)) continue;
         for (const n of t.lessons) { try { lesson(await get(`content/generated/${t.id}/${t.id}-${n}.json`), rows); generated++; } catch (e) { process.stderr.write(`generated lesson skipped: ${e.message}\n`); } }
@@ -102,7 +124,7 @@ async function main() {
     } catch (e) { process.stderr.write(`generated topics not read: ${e.message}\n`); }
   }
   const sentences = [...out].map(([id, v]) => (v.voice === 'b' ? { id, text: v.text, voice: 'b' } : { id, text: v.text })).sort((a, b) => (a.id < b.id ? -1 : 1));
-  process.stderr.write(`${sentences.length} sentences; ${skipped.typed} templates with a typed name left to the phone's voice; ${generated} generated lessons read; ${postcards} postcard lines\n`);
+  process.stderr.write(`${sentences.length} sentences; ${skipped.typed} templates with a typed name left to the phone's voice; ${generated} generated lessons read; ${postcards} postcard lines; ${captions.length} stamp captions\n`);
   if (skipped.tooMany.length) { process.stderr.write('too many combinations:\n' + [...new Set(skipped.tooMany)].join('\n') + '\n'); process.exit(1); }
   process.stdout.write(JSON.stringify({ count: sentences.length, sentences, groups: Object.fromEntries(Object.entries(groups).map(([k, v]) => [k, [...v].sort()])) }) + '\n');
 }
