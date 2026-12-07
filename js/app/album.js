@@ -45,12 +45,14 @@ function weekPage(wk) {
   const rows = mine.concat(lone).sort(byDay).map(s => {
     const at = all.filter(x => x.sp && x.d === s.d && x !== s && !besides.has(x) && s.ci != null);
     at.forEach(x => besides.add(x));
-    if (s.ci == null) return `<li class="wrow"><span class="stb" data-a="bday" data-v="${s.d}">${stampEl(s, { small: true })}</span>
+    // One gesture, one result (tester round 4, p2): a stamp with an English word says it; one without (the week's,
+    // «De vuelta», a special stamp) is no button; the row's title opens its day.
+    if (s.ci == null) return `<li class="wrow"><span class="stb">${stampEl(s, { small: true })}</span>
       <div class="txt"><p class="when">${esc(B.cap(B.shortDay(s.d)))}</p><h3><button class="tbtn" data-a="bday" data-v="${s.d}">${esc(B.cap(s.what))}</button></h3>
         ${s.w ? `<p class="small soft">«${esc(s.w)}»</p>` : ''}</div></li>`;
     const c = user.classes[s.ci], ln = sayOf(s.ci), w = L.whereOf(c.lesson);
     // A stamp with an English caption says it, with its Spanish under it (bitacora.js, wordBtn); its title opens the day.
-    const tap = s.word ? ` data-a="play" data-t="${esc(s.word.en)}" data-m="normal"` : ` data-a="bday" data-v="${s.d}"`;
+    const tap = s.word ? ` data-a="play" data-t="${esc(s.word.en)}" data-m="normal"` : '';
     return `<li class="wrow"><span class="stb"${tap}>${stampEl(s, { small: true })}${wordBtn(s)}</span>
       <div class="txt"><p class="when">${esc(placeName(w))} · ${esc(B.shortDay(s.d))}</p>
         <h3><button class="tbtn" data-a="bday" data-v="${s.d}">${esc(c.t || L.BUILT_NAMES[w.b] || '')}</button></h3>

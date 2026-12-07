@@ -365,7 +365,8 @@
   ol.rows { list-style: none; margin: .4rem 0 0; padding: 0; }
   .wrow { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: flex-start; padding: .85rem 0; border-bottom: 2px dashed var(--rule); }
   .wrow:last-child { border-bottom: 0; }
-  .wrow .stb { flex: none; cursor: pointer; }
+  .wrow .stb { flex: none; }
+  .wrow .stb[data-a] { cursor: pointer; }   /* a stamp without a word to say is no button (tester round 4, p2) */
   .wrow .txt { flex: 1 1 10rem; min-width: 0; }
   .wrow .when { margin: 0; font-size: var(--t-min); font-weight: 600; color: var(--ink-2); }
   .wrow h3 { font-size: var(--t-lead); margin: .1rem 0 .25rem; }
