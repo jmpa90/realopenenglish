@@ -18,6 +18,8 @@ function enter(stored) {
   user = m.profile;
   // A profile from before the learner's own words were kept: they are read again from what was written then.
   if (!user.ownV) { try { if (!user.own.length) user.own = L.ownFromAbout(user, C.cat, C.interests); } catch (e) {} user.ownV = 1; save(); }
+  // One from before the topics left for later were kept: read again too (tester round 4, p5).
+  if (user.ownV < 2) { try { if (!user.later.length) user.later = L.laterFromAbout(user, C.cat, C.interests, OB_TOPICS); } catch (e) {} user.ownV = 2; save(); }
   relearn();
   startApp();
 }

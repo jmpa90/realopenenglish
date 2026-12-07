@@ -182,6 +182,18 @@
     return t.concat(findRows(user.about || '', interests).filter(o => user.interests[0] === o.t.slice(4))).slice(0, 8);
   }
 
+  /* The topics a first run left for later, past its first eight ({t, w, b}: the topic, the learner's words for it and
+     whether it is broad, as finds gives them), read again from what the learner wrote: for a profile from before they
+     were kept (ownV under 2), so that «Lo sumas cuando quieras en «Sobre mí»» is true for it too (tester round 4, p5).
+     Only what the first run would have left: none when the text named eight topics or fewer, nor one already theirs. */
+  function laterFromAbout(user, catalogue, interests, max) {
+    const gone = petGone({ about: user.about || '', gates: {} }), place = placeText(user.about || '', catalogue, interests);
+    const ids = place.topics.filter(id => id !== 'pets' || !gone);
+    const later = firstRunTopics(ids, '', max || 8).later.filter(id => !(user.topics || []).includes(id));
+    const found = finds(user.about || '', catalogue, place.rowSpans);
+    return later.map(id => { const o = found.find(x => x.t === id); return { t: id, w: o ? o.w : '', b: o && o.b ? 1 : 0 }; });
+  }
+
   /* ---------- What is asked of the lesson generator ---------- */
   /* Everything this learner wants a topic of their own for, in the order it is asked: their words that went to a
      broad topic, the interest row their classes use (in their words, when they wrote it), words that matched nothing
@@ -234,6 +246,6 @@
     return next && (now || g.tried !== day) ? { want: next, quiet: false } : null;
   }
 
-  return Object.assign(YE, { textWords, finds, findRows, placeText, firstRunTopics, strays, ownFromAbout, genWants, genNext, genReport,
+  return Object.assign(YE, { textWords, finds, findRows, placeText, firstRunTopics, strays, ownFromAbout, laterFromAbout, genWants, genNext, genReport,
     GEN_WAIT, GEN_AGAIN, GEN_BAD, genOpen, genAsk });
 });

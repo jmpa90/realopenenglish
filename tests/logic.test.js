@@ -848,6 +848,15 @@ test('tester round 3, M6: with the live catalogue one interest takes one topic, 
   assert.deepStrictEqual(r.later, ['soccer']);
   assert.deepStrictEqual(r.laterLines, [['soccer', 'Fútbol', 0]]);
   assert.deepStrictEqual(YE.firstRunTopics(['a', 'b', 'c'], 'c', 2), { topics: ['c', 'a'], later: ['b'] }, 'the topic page the learner came from goes first');
+  // Tester round 4, p5: A's list as she typed it in round 4 leaves «Series» for later, and the profile keeps it (setup.js)
+  // so «Sobre mí» offers it; a profile from before is read again from her words (laterFromAbout), unless it is hers already.
+  const A_LIST = 'marketing digital, música clásica, gatos, certificación de AWS, análisis de datos, SQL, Python, cocinar, oficina, viajar, series';
+  r = firstRunOf(A_LIST, live);
+  assert.deepStrictEqual([r.topics.length, r.later, r.laterLines], [8, ['movies-series'], [['movies-series', 'Series', 0]]]);
+  assert.deepStrictEqual(YE.laterFromAbout(r.u, live, interests, 8), [{ t: 'movies-series', w: 'Series', b: 0 }]);
+  assert.deepStrictEqual(YE.laterFromAbout(Object.assign({}, r.u, { topics: r.u.topics.concat('movies-series') }), live, interests, 8), [], 'one already hers is not waiting');
+  assert.deepStrictEqual(YE.laterFromAbout(firstRunOf(A_SAYS, live).u, live, interests, 8), [], 'eight topics or fewer: nothing waits');
+  assert.deepStrictEqual(YE.newProfile().later, [], 'a new profile keeps what waits');
   // Words two topics match alike (the same words, keywords of the same length) go to the first of them only.
   const twin = JSON.parse(JSON.stringify(live));
   YE.mergeGenerated(twin, { lessons: {} }, { topics: [{ id: 'gen-tv-series', kind: 'hobby', name_es: 'Series de TV', emoji: '📺', path: 'content/generated/gen-tv-series/', lessons: [1, 2, 3], keywords: ['serie*'] }] });

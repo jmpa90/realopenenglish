@@ -51,7 +51,7 @@ views.yo = () => {
           <p><button class="btn btn-ghost btn-sm" data-a="animalEdit">Cambiar de animal</button></p>`
       : `<p class="small soft">Un animal que va contigo en esta página. Es opcional.</p><p><button class="btn btn-ghost btn-sm" data-a="animalEdit">Elegir un animal</button></p>`}</div>
       <div class="card"><h2>Mis temas</h2><div class="chips">${L.myTopics(user).map(id => `<span class="chip on">${topicLabelPlain(id)}</span>`).join('')}${rows.map(r => `<span class="chip on"><span aria-hidden="true">⭐</span> ${esc(r.name_es)}</span>`).join('')}</div>
-        ${ownList()}
+        ${ownList()}${laterList()}
         ${user.about ? `<p class="small soft">Lo que me contaste: «${esc(user.about)}»</p>` : ''}
         <p><button class="btn btn-ghost btn-sm" data-a="topicsEdit">Cambiar mis temas</button></p></div>
       <details class="card" id="knownFacts" ${open('knownFacts')}><summary>Lo que sé de ti</summary><p class="small soft">Tus frases se arman con esto. Puedes cambiarlo cuando quieras.</p>${knownFacts() || '<p class="soft">Todavía nada. Aparece aquí cuando respondas las preguntas de tu primera clase.</p>'}</details>
@@ -69,6 +69,21 @@ views.yo = () => {
         <p><button class="link" data-a="wipe">Borrar mi perfil de este teléfono</button></p>`
       : `<p class="small soft">${esc((account && account.email) || '')}</p><p><button class="btn btn-ghost full" data-a="logout">Cerrar sesión</button></p>
         <p><button class="link" data-a="delAcct">Borrar mi cuenta y todos mis datos</button></p>`}</div>`;
+};
+/* The topics the first run left for later, past its first eight (tester round 4, p5: it said «Lo sumas cuando quieras en
+   «Sobre mí»», and nothing here named them): each in the learner's words, with «Sumarlo ahora». */
+const laterOf = () => (user.later || []).filter(o => o && typeof o.t === 'string' && !user.topics.includes(o.t) && L.topicById(C.cat, o.t));
+const laterList = () => (laterOf().length ? `<div id="laterList">${laterOf().map(o => `<p class="small">${o.w ? `«${esc(o.w)}» → ` : ''}${topicLabelPlain(o.t)}: lo dejamos para más adelante.
+    <button class="link small" data-a="laterAdd" data-v="${esc(o.t)}">Sumarlo ahora</button></p>`).join('')}</div>` : '');
+A.laterAdd = el => {
+  const o = laterOf().find(x => x.t === el.dataset.v);
+  if (!o) return render(true);
+  user.topics = user.topics.concat(o.t);
+  if (o.t === 'pets') user.petPick = 1;
+  // Its words now go with it, as when it is added on the topics screen: said where it went, and asked for when broad.
+  if (o.w && !user.own.some(x => x && x.t === o.t && L.normText(x.w) === L.normText(o.w))) user.own = user.own.concat({ t: o.t, w: o.w, b: o.b ? 1 : 0 });
+  user.later = user.later.filter(x => x && x.t !== o.t);
+  save(); render(true);
 };
 document.addEventListener('toggle', e => { if (e.target.id === 'knownFacts' || e.target.id === 'moreSettings') (ui.yoOpen = ui.yoOpen || {})[e.target.id] = e.target.open; }, true);
 const WHEN = ['en la mañana', 'a mediodía', 'en la tarde', 'en la noche'];

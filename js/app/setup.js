@@ -151,7 +151,10 @@ async function obFinish() {
   const p = L.newProfile(), first = firstTopic();
   p.name = L.cleanValue(ob.name, 30); p.door = ob.door; p.about = ob.about.trim().slice(0, 600); p.unmatched = ob.unmatched;
   p.topics = ob.topics.slice(); p.interests = ob.interests.slice(); p.petPick = ob.petPick && p.topics.includes('pets') ? 1 : 0;
-  p.set = L.doorDefaults(ob.door); p.own = obFinds(); p.ownV = 1;
+  p.set = L.doorDefaults(ob.door); p.own = obFinds(); p.ownV = 2;
+  // What was left for later is kept, so «Sobre mí» can offer it as the topics screen said (tester round 4, p5).
+  p.later = (ob.later || []).filter(id => !p.topics.includes(id) && L.topicById(C.cat, id)).map(id => { const o = (ob.finds || []).find(x => x.t === id);
+    return { t: id, w: o ? o.w : '', b: o && o.b ? 1 : 0 }; });
   user = p; ob = null; writeLocal(SKEY, null); relearn(); save();
   genReport(true).catch(() => {});   // asked for now, while the learner takes the first class
   try {
