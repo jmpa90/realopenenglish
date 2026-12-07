@@ -21,6 +21,15 @@ const profile = (classes, extra, dates) => Object.assign({ v: 2, name: 'Rosa', d
   classes: classes.map((lesson, i) => ({ lesson, date: (dates || [])[i] || '2026-12-04', t: 'Una clase', n: 5, values: {} })), avatar: { b: '', w: {} } }, extra || {});
 const TWO_DAYS = ['2026-12-03', '2026-12-04'];   // she came back: the card's moment
 const card = page => page.locator('#installCard');
+// The card is compact until «Ver cómo» opens its steps (tester round 4, p3); returns its text with the steps.
+async function steps(page) {
+  if (await page.locator('#installCard [data-a=installSteps]').count()) {
+    await page.locator('#installCard [data-a=installSteps]').click();
+    await page.locator('#installSteps').waitFor();
+    assert.ok(await page.evaluate(() => document.activeElement && document.activeElement.id === 'installSteps'), 'the focus goes to the steps');
+  }
+  return card(page).innerText();
+}
 const shot = async (page, name) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await card(page).scrollIntoViewIfNeeded(); await page.screenshot({ path: path.join(SHOTS, name) }); } };
 const IOS = ['iphone', 'ipad'].includes(DEVICE);
 // The browser's push service, a stand-in: permission granted, a subscription with a push address.
@@ -52,7 +61,14 @@ async function installCardChecks(T) {
   if (want === 'none' && !(await card(page).count())) return page;   // a computer without Chrome's prompt: no card
   await card(page).waitFor();
   let t = await card(page).innerText();
-  has(t, 'Instálala en tu teléfono');
+  has(t, 'Instálala en tu teléfono'); has(t, 'Ahora no');
+  // After today's page, under the frame of the stamp, never between the class and the frame (tester round 4, p3).
+  assert.ok(await page.evaluate(() => document.querySelector('#todayPage').compareDocumentPosition(document.querySelector('#installCard')) & Node.DOCUMENT_POSITION_FOLLOWING
+    && !document.querySelector('#todayPage').contains(document.querySelector('#installCard'))), 'the install card comes after today\'s page');
+  if (want !== 'none' && !(await page.locator('[data-a=installGo]').count())) {
+    hasNot(t, 'Agregar a inicio', 'compact: the steps wait for «Ver cómo»');
+    t = await steps(page);
+  }
   if (want === 'ios') {
     has(t, 'Compartir'); has(t, '«Agregar a inicio»'); has(t, 'Copiar mi avance');
     assert.strictEqual(await page.locator('#installCard .ios-pic').count(), 1, 'the small picture of the Share button');
@@ -136,7 +152,8 @@ async function inAppChecks(T) {
   const hers = profile(['formula1-1', 'formula1-2'], { topics: ['formula1', GEN], gen: { on: true, state: 'ready', src: 'w:marketing digital', w: 'Marketing digital', near: 'office', topic: GEN, use: GEN } }, TWO_DAYS);
   await seed(page, hers);
   await card(page).waitFor();
-  let t = await card(page).innerText();
+  hasNot(await card(page).innerText(), 'Copiar el enlace', 'compact until «Ver cómo»');
+  let t = await steps(page);
   for (const x of ['Copiar el enlace', 'No abras el ícono todavía', 'Vuelve aquí, a este mismo enlace', 'Copiar mi avance', '«Pegar mi avance»']) has(t, x);
   // Where the address goes in: Safari's bar is at the bottom of an iPhone, Chrome's at the top (tester round 3, m5).
   has(t, IOS ? 'Toca la barra de la dirección (abajo, o arriba en algunos iPhone), pega el enlace' : 'Toca la barra de la dirección (arriba), pega el enlace');

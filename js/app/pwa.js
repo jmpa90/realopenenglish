@@ -187,6 +187,9 @@ function installCard() {
   const later = '<p><button class="link" data-a="installNo">Ahora no</button></p>';
   // Plain words: what it gives, compared with something the learner already has on the phone.
   const head = '<h2>Instálala en tu teléfono</h2><p class="soft">Te queda un ícono en la pantalla, como el de WhatsApp: lo tocas y llegas directo a tu clase.</p>';
+  /* Compact until the learner asks for the steps (tester round 4, p3: open, it was over three screens at B's size, every
+     morning until «Ahora no»): what it gives, «Ver cómo» and «Ahora no». first: where «Ver cómo» puts the focus. */
+  const steps = (html, first) => (pwa.how ? html : `<p><button class="btn btn-ghost btn-sm" data-a="installSteps" data-v="${first}">Ver cómo</button></p>`);
   /* Inside WhatsApp's, Instagram's or Facebook's browser nothing installs, and what was done here stays here. In an
      order that works, because one clipboard holds one thing: the link to Safari (or Chrome), where the icon is
      added; then, back here, the progress; then the icon, which pastes it (the two learners, 5 Dec 2026). */
@@ -197,39 +200,42 @@ function installCard() {
        for whoever moved it), Chrome on Android at the top (tester round 3, m5: «pega el enlace arriba» sent an iPhone
        learner to the wrong end of the screen). */
     const bar = !IOS || /iPad/.test(navigator.userAgent) || !/iPhone|iPod/.test(navigator.userAgent) ? 'arriba' : 'abajo, o arriba en algunos iPhone';
-    return `<div class="card" id="installCard">${head}
-      <ol><li>Toca «Copiar el enlace» y abre ${app}. Toca la barra de la dirección (${bar}), pega el enlace y ábrelo. Ahí, ${add}. No abras el ícono todavía.
+    return `<div class="card" id="installCard">${head}${steps(`
+      <ol id="installSteps" tabindex="-1"><li>Toca «Copiar el enlace» y abre ${app}. Toca la barra de la dirección (${bar}), pega el enlace y ábrelo. Ahí, ${add}. No abras el ícono todavía.
           <p><button class="btn btn-ghost btn-sm" data-a="installLink">${pwa.copied ? 'Enlace copiado ✓' : 'Copiar el enlace'}</button></p></li>
         ${carry ? `<li>Vuelve aquí, a este mismo enlace, y toca «Copiar mi avance».
           <p><button class="btn btn-ghost btn-sm" data-a="installCopy">${pwa.packed ? 'Avance copiado ✓' : 'Copiar mi avance'}</button></p></li>
-        <li>Abre el ícono nuevo, «Ya Entendí», y toca «Pegar mi avance»: tus clases siguen ahí, donde quedaron.</li>` : '<li>Abre el ícono nuevo, «Ya Entendí».</li>'}</ol>${later}</div>`;
+        <li>Abre el ícono nuevo, «Ya Entendí», y toca «Pegar mi avance»: tus clases siguen ahí, donde quedaron.</li>` : '<li>Abre el ícono nuevo, «Ya Entendí».</li>'}</ol>`, '#installSteps')}${later}</div>`;
   }
   if (mode === 'ios' || mode === 'iosOther') {
     const where = mode === 'iosOther' ? 'arriba, junto a la dirección' : /iPad/.test(navigator.userAgent) || !/iPhone|iPod/.test(navigator.userAgent) ? 'arriba' : 'abajo, en la barra de Safari';
     const carry = GUEST && user.classes.length ? `<p class="small soft">El ícono empieza aparte de ${mode === 'iosOther' ? 'este navegador' : 'Safari'}: copia tu avance antes, y al abrirlo lo pegas. Así tus clases siguen donde quedaron.</p>
       <p><button class="btn btn-ghost btn-sm" data-a="installCopy">${pwa.packed ? 'Avance copiado ✓' : 'Copiar mi avance'}</button></p>` : '';
-    return `<div class="card" id="installCard">${head}${IOS_PIC}
-      <ol>${carry ? '<li>Toca «Copiar mi avance» (abajo).</li>' : ''}
+    return `<div class="card" id="installCard">${head}${steps(`${IOS_PIC}
+      <ol id="installSteps" tabindex="-1">${carry ? '<li>Toca «Copiar mi avance» (abajo).</li>' : ''}
         <li>Toca el botón Compartir ${SHARE_ICON} (${where}). Si no lo ves, toca primero «···».</li>
         <li>Elige «Agregar a inicio». Si no lo ves, desliza la lista hacia arriba.</li>
-        <li>Toca «Agregar».${carry ? ' Después toca el ícono nuevo, «Ya Entendí», y ahí toca «Pegar mi avance».' : ''}</li></ol>${carry}${later}</div>`;
+        <li>Toca «Agregar».${carry ? ' Después toca el ícono nuevo, «Ya Entendí», y ahí toca «Pegar mi avance».' : ''}</li></ol>${carry}`, '#installSteps')}${later}</div>`;
   }
   if (mode === 'prompt') return `<div class="card" id="installCard">${head}
       <p><button class="btn btn-ghost full" data-a="installGo">Instalar Ya Entendí</button></p>${later}</div>`;
-  return `<div class="card" id="installCard">${head}
-      <ol><li>Toca el menú ⋮ de tu navegador (arriba a la derecha).</li><li>Elige «Instalar aplicación» o «Agregar a la pantalla principal».</li></ol>${later}</div>`;
+  return `<div class="card" id="installCard">${head}${steps(`
+      <ol id="installSteps" tabindex="-1"><li>Toca el menú ⋮ de tu navegador (arriba a la derecha).</li><li>Elige «Instalar aplicación» o «Agregar a la pantalla principal».</li></ol>`, '#installSteps')}${later}</div>`;
 }
+// After today's page, under the frame its class's stamp goes in, never between the class and the frame (tester round 4, p3).
 afterRender.push(() => {
   if (ui.view !== 'hoy' || !user || $('installCard')) return;
   const html = installCard();
   if (!html) return;
-  const after = $('classCard') || document.querySelector('#view > .days');
+  const after = $('todayPage') || $('classCard');
   if (after) after.insertAdjacentHTML('afterend', html); else $('view').insertAdjacentHTML('beforeend', html);
   pwaRefocus();
 });
+A.installSteps = el => { pwa.how = true; pwa.focus = el.dataset.v; render(true); };
+// pwa.focus: the action of the control to focus, or '#id' of an element.
 function pwaRefocus() {
   if (!pwa.focus) return;
-  const el = document.querySelector(`#view [data-a="${pwa.focus}"]`);
+  const el = pwa.focus[0] === '#' ? document.querySelector('#view ' + pwa.focus) : document.querySelector(`#view [data-a="${pwa.focus}"]`);
   pwa.focus = '';
   if (el) try { el.focus({ preventScroll: true }); } catch (e) {}
 }
@@ -373,7 +379,7 @@ afterRender.push(() => {
   pwaRefocus();
 });
 I.pushAt = el => { pwa.at = el.value; };
-A.installHow = () => { pwa.ask = true; localStorage.removeItem(PWA_KEY); go('hoy'); };
+A.installHow = () => { pwa.ask = true; pwa.how = true; localStorage.removeItem(PWA_KEY); go('hoy'); };
 A.pushChange = () => { pwa.change = true; pwa.focus = 'pushSave'; render(true); };
 A.pushSave = async () => {
   const at = PW.roundTime(pwa.at || (pushOn() || {}).at || '19:00');
