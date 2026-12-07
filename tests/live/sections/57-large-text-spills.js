@@ -1,6 +1,7 @@
 /* Live check, section 57 (run by tests/live_check.js): no text spills out of its box at the sizes B reaches on his
    iPhone (docs/ux-two-learners.md; tester round 3): «Muy grande», here from the phone's own text size (section 58), on
-   an SE (375×667), with Display Zoom (320×568) and with Safari's page zoom at 150 % (the 250×445 page it makes). B's
+   an SE (375×667), with Display Zoom (320×568), with Display Zoom inside a browser's bars (320×449, tester round 4) and
+   with Safari's page zoom at 150 % (the 250×445 page it makes). B's
    first days in WhatsApp's browser, from the landing to the next morning's class, each screen measured at the three
    sizes: no element whose own text is wider than its box (scrollWidth > clientWidth + 2 with its overflow visible; the
    check mark and «semana» of «Mi semana» did), no page wider than the phone and no target under 44 px. One step of
@@ -9,7 +10,7 @@
 const { assert, BASE, open } = require('../helpers');
 
 const WHATSAPP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/24.20.79';
-const SIZES = [['an SE', 375, 667], ['Display Zoom', 320, 568], ['page zoom 150 %', 250, 445]];
+const SIZES = [['an SE', 375, 667], ['Display Zoom', 320, 568], ['Display Zoom in the bars', 320, 449], ['page zoom 150 %', 250, 445]];
 const B_ABOUT = 'guerra, conspiraciones, el ruso que escribe ciencia ficción';
 
 /* In the page: what spills on the screen as it is now. The landing's animated picture (.yei-pic, intro/intro.js) is a
@@ -91,7 +92,7 @@ async function play(page, where, seen, stop) {
 
 module.exports = {
   k: 57,
-  title: 'with «Muy grande» on an SE, with Display Zoom and with page zoom at 150 %, no text spills out of its box on any screen of B\'s first days',
+  title: 'with «Muy grande» on an SE, with Display Zoom (the whole screen, and inside a browser\'s bars) and with page zoom at 150 %, no text spills out of its box on any screen of B\'s first days',
   async run(T) {
     await T.page.context().close();
     const page = T.page = await open(T.browser, { userAgent: WHATSAPP, phonePx: 23, width: SIZES[0][1], height: SIZES[0][2] });
