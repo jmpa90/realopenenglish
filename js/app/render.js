@@ -100,7 +100,7 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('input', e => { const el = e.target.closest('[data-i]'); if (el && I[el.dataset.i]) I[el.dataset.i](el); });
 A.tab = el => go(el.dataset.v);
-A.play = el => sayEn(el.dataset.t, el.dataset.m || 'both');
+A.play = el => sayEn(el.dataset.t, el.dataset.m || 'both', el.dataset.voice);   // data-voice="b": a line of the second person
 // Home, with the next class already read, so its card shows the class's own title at once.
 async function goHome(extra) {
   const plan = L.planNext(user, C.cat, C.index);

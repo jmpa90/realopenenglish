@@ -59,7 +59,7 @@ function cancelSpeech() {
 }
 function audioPaint() {
   const n = audio.now;
-  document.querySelectorAll('[data-a="play"], [data-a="playMine"]').forEach(b => {
+  document.querySelectorAll('[data-a="play"], [data-a="playMine"], [data-a="chatAll"]').forEach(b => {
     const on = !!n && b.dataset.t === n.text && (b.dataset.m || 'both') === n.mode;
     b.classList.toggle('playing', on);
     if (on) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy');
@@ -143,12 +143,13 @@ function say(parts, key) {
 // (js/app/audio.js, playPart), or the phone has a voice.
 const canSay = text => audioHas(text) || (!!synth && voiceList().length > 0);
 // mode: 'both' (slow, a second and a half, normal: spec 2.5), 'slow', 'normal', 'read' (a Spanish voice reads the respelling: spec 3.4)
-function sayEn(text, mode) {
-  const s = user ? user.set : L.doorDefaults(''), key = { text, mode: mode || 'both' };
+// voice: 'b' for a line of the second person (js/app/chat.js), its own file; else the lesson voice.
+function sayEn(text, mode, voice) {
+  const s = user ? user.set : L.doorDefaults(''), key = { text, mode: mode || 'both' }, v = voice === 'b' ? { voice: 'b' } : {};
   if (mode === 'read') return say([{ text: L.sayForSpanishVoice(text), lang: 'es', rate: 0.85 }], key);
-  if (mode === 'slow') return say([{ text, lang: 'en', rate: s.slow, speed: 'slow' }], key);
-  if (mode === 'normal') return say([{ text, lang: 'en', rate: s.norm, speed: 'normal' }], key);
-  say([{ text, lang: 'en', rate: s.slow, speed: 'slow', pause: 1500 }, { text, lang: 'en', rate: s.norm, speed: 'normal' }], key);
+  if (mode === 'slow') return say([Object.assign({ text, lang: 'en', rate: s.slow, speed: 'slow' }, v)], key);
+  if (mode === 'normal') return say([Object.assign({ text, lang: 'en', rate: s.norm, speed: 'normal' }, v)], key);
+  say([Object.assign({ text, lang: 'en', rate: s.slow, speed: 'slow', pause: 1500 }, v), Object.assign({ text, lang: 'en', rate: s.norm, speed: 'normal' }, v)], key);
 }
 let rec = null;
 function stopListening() { if (rec) { try { rec.abort(); } catch (e) {} rec = null; } }

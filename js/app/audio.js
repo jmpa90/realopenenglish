@@ -51,9 +51,9 @@ function audioTimings(text, speed, voice) {
 }
 /* The next phrases are fetched ahead and kept as blobs (at most 40), so a tap plays at once and a class already
    opened keeps sounding through a tunnel. */
-function audioPreload(texts) {
-  for (const text of texts) for (const speed of ['slow', 'normal']) {
-    const url = audioUrl(text, speed);
+function audioPreload(texts, voice, speeds) {
+  for (const text of texts) for (const speed of speeds || ['slow', 'normal']) {
+    const url = audioUrl(text, speed, voice);
     if (!url || audioFiles.blobs.has(url)) continue;
     audioFiles.blobs.set(url, '');
     fetch(url, { credentials: 'omit' }).then(r => (r.ok ? r.blob() : null)).then(b => {
@@ -63,7 +63,11 @@ function audioPreload(texts) {
     }).catch(() => audioFiles.blobs.delete(url));
   }
 }
-afterRender.push(() => audioPreload([...document.querySelectorAll('#view [data-a="play"][data-t]')].slice(0, 6).map(b => b.dataset.t)));
+afterRender.push(() => {
+  const bs = [...document.querySelectorAll('#view [data-a="play"][data-t]')].slice(0, 6);
+  audioPreload(bs.filter(b => b.dataset.voice !== 'b').map(b => b.dataset.t));
+  audioPreload(bs.filter(b => b.dataset.voice === 'b').map(b => b.dataset.t), 'b');   // a line of the second person (js/app/chat.js)
+});
 /* A class's first phrase plays by itself when it opens, as every later one does, when the browser allows it: when the
    class was started by the learner's tap (tester round 3, M2). An iPhone lets a media element play without a tap only
    once a tap has started it, and the first phrase comes after the class's file is fetched: so that tap starts the one
