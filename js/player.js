@@ -51,7 +51,7 @@
       : !built && App.exists(id) ? `No pude bajar esta clase. Revisa tu conexión y vuelve a intentarlo. <button class="link" data-a="start" data-v="${esc(id)}">Intentar de nuevo</button>`
       : 'Esa clase todavía no está lista. Va a aparecer aquí cuando lo esté.' });
     P = { id, lesson, topic, n, i: 0, known: {}, ext: null, st: {}, missed: 0, cp: { recall: 0, heard: 0 }, review: [], words0: [], items: [], qs: [], ask: [], needG: false, note, pre: {}, conf: [],
-      did: {}, rc: {} };   // did, rc (each «Recuerda» answered, 1 from memory): what only the class knows for the surprises (js/bitacora.js, surpriseFor)
+      did: {}, rc: {}, ra: {} };   // did, rc (each «Recuerda» answered, 1 from memory): what only the class knows for the surprises (js/bitacora.js, surpriseFor); ra: the «Recuerda» screens answered
     await App.preload(user.classes.map(c => c.lesson));
     const plan = L.planNext(user, C.cat, C.index);
     if (plan.n === n && plan.fallback === topic) P.why = plan.why;
@@ -194,7 +194,7 @@
     }
     P.screens = S;
     // Back from a reload or from another app: continue where it stopped.
-    if (cur && cur.len === S.length && cur.i < S.length) { P.i = cur.i; P.known = cur.known || {}; P.ext = cur.ext == null ? null : cur.ext; P.cp = cur.cp || P.cp; P.did = cur.did || {}; P.rc = cur.rc || {}; }
+    if (cur && cur.len === S.length && cur.i < S.length) { P.i = cur.i; P.known = cur.known || {}; P.ext = cur.ext == null ? null : cur.ext; P.cp = cur.cp || P.cp; P.did = cur.did || {}; P.rc = cur.rc || {}; P.ra = cur.ra || {}; }
     else if (cur) { App.writeLocal(App.LKEY, null); P.conf = []; }
     while (P.i < S.length - 1 && skip(S[P.i])) P.i++;
     // A class that opens on a phrase plays it by itself, as every later phrase does, once the page has had a tap: the
@@ -206,7 +206,7 @@
   const mTopic = () => (L.builtOf(P.id) ? L.builtOf(P.id).b : P.topic), mWeek = () => (L.builtOf(P.id) ? L.builtOf(P.id).u : L.unitOf(P.n));   // js/metrics.js
   // Where the class is, kept on the phone at every step, so a reload or the back button loses nothing.
   const stash = () => (window.YEM && YEM.step(P.screens[P.i].t, mTopic(), mWeek()), App.writeLocal(App.LKEY, { id: P.id, i: P.i, len: P.screens.length, known: P.known, ext: P.ext, cp: P.cp, ask: P.ask, needG: P.needG, pre: P.pre, conf: P.conf, gq: P.gq, ni: P.ni,
-    bl: P.lesson.built ? P.lesson : undefined, rv: P.rv, did: P.did, rc: P.rc, chat: P.chat || 0,
+    bl: P.lesson.built ? P.lesson : undefined, rv: P.rv, did: P.did, rc: P.rc, ra: P.ra, chat: P.chat || 0,
     hu: P.hu == null ? undefined : P.hu ? 1 : 0, mk: P.mk, tr: P.tr == null ? undefined : P.tr ? 1 : 0, cf: P.coreFirst == null ? undefined : P.coreFirst ? 1 : 0 }));
   // A question whose answer is said in neutral words (a name the learner skipped) is not asked: «¿Quién es tu
   // artista favorito?» answered with «Me gusta mi música» would put words in their mouth.
@@ -699,6 +699,10 @@
     }));
   };
   A.recallAns = el => {
+    // A «Recuerda» answered once and opened again with the class's arrow: its first answer stands, nothing is recorded
+    // twice (tester B-19: a second «Me acordé» doubled the phrase's gap again)
+    if (P.ra[P.i]) return advance(1);
+    P.ra[P.i] = 1;
     const s = P.screens[P.i], p = s.cp ? P.items[s.r] : P.review[s.r], hit = el.dataset.v === '1', e = U().ph[p.key], day = App.today();
     // For the surprises: a phrase learned more than a week ago, or one from another day remembered for the first time.
     if (hit && e && e[0] < day) { if (L.daysBetween(e[0], day) >= 7) P.did.r7 = P.did.r7 || { k: p.key }; else if (e[1] === 1) P.did.fr = P.did.fr || { k: p.key }; }
