@@ -185,7 +185,8 @@ so a catalogue change that moves one fails CI until this table is updated with i
   no pudimos pedir tus clases de «…»."; `capped`: said; each "Lo intentamos de nuevo otro día, sin que hagas nada.",
   and the page asks again by itself on a later day, at most once a day, also after *Entendido*
   (`L.genAsk`): read, it is asked again quietly (home says nothing while it is written, nor if it fails again; a
-  published topic is still announced with its card), twice at most, and the next interest waits meanwhile. Nothing
+  published topic is still announced with its card), twice at most (`capped`: every day until it starts, as every new
+  interest waits alike until the month has room), and the next interest waits meanwhile. Nothing
   says "falló" (5 Dec 2026: an older learner reads it as something he broke). «Mis temas» says the same news in a few
   words after the learner's line (`GEN_SHORT`), so what is tried again reads so there too ("· todavía no pudimos
   pedir tus clases propias: lo intentamos de nuevo otro día, sin que hagas nada"; tester round 3, m3).

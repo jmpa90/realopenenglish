@@ -643,7 +643,7 @@ test('a generated topic whose name or emoji is not plain text is skipped (tester
   const live = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'live-generated-catalogue.json'), 'utf8'));
   assert.deepStrictEqual(YE.mergeGenerated(JSON.parse(JSON.stringify(cat)), { lessons: {} }, live), live.topics.map(x => x.id));
 });
-test('a failed interest is asked again on a later day, also after «Entendido», quietly and twice at most', () => {
+test('a failed interest is asked again on a later day, also after «Entendido», quietly and twice at most (one held at the cap, every day)', () => {
   const u = YE.newProfile(); u.name = 'Ana'; u.interests = ['news']; u.asked = ['row:news'];
   u.own = [{ w: 'Marketing digital', t: 'office', b: 1 }]; u.topics = ['office'];
   u.gen = { src: 'row:news', near: 'my-interest', tried: '2026-12-05', on: true, state: 'failed', key: 'row:news' };
@@ -664,6 +664,9 @@ test('a failed interest is asked again on a later day, also after «Entendido»,
   }
   u.gen = { src: 'row:news', tried: '2026-12-05', on: true, state: 'capped', key: 'row:news', ok: 1 };
   assert.deepStrictEqual(ask('2026-12-06'), ['row:news', true], 'capped may change too');
+  u.gen = Object.assign(u.gen, { retry: 5, tried: '2026-12-09' });   // new topics wait alike until the month has room
+  assert.deepStrictEqual(ask('2026-12-10'), ['row:news', true], 'held at the month\'s cap: asked quietly every day until it starts');
+  assert.deepStrictEqual(ask('2026-12-09'), null, 'once a day');
   u.gen = { src: 'row:news', tried: '2026-12-05', on: true, state: 'running', key: 'row:news' };
   assert.deepStrictEqual(ask('2026-12-06'), null, 'being written: nothing to ask');
 });

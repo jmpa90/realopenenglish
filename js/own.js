@@ -232,12 +232,13 @@
      may change, is asked again on a later day. So is one whose note the learner read («Entendido», g.ok): the note
      promised it ("Lo intentamos de nuevo otro día, sin que hagas nada"). That retry is quiet (home says nothing while
      it is written, nor if it fails again; a published topic is still announced), at most GEN_QUIET_TRIES times
-     (g.retry); meanwhile the next interest waits. Otherwise the next interest not asked yet. now: the learner's own
-     action, so today's try does not count. */
+     (g.retry); one held at the month's cap (capped) every day until it starts, as every new interest waits alike until
+     the month has room (backend/app.py, NEW_TOPIC_RESERVE_USD). Meanwhile the next interest waits. Otherwise the next
+     interest not asked yet. now: the learner's own action, so today's try does not count. */
   function genAsk(user, day, now) {
     const g = user.gen || {};
     const want = g.src ? genWants(user).find(w => w.id === g.src) : null;
-    const quiet = !!want && !!g.ok && (!!g.err || (g.on === true && GEN_AGAIN.includes(g.state))) && (g.retry || 0) < GEN_QUIET_TRIES;
+    const quiet = !!want && !!g.ok && (!!g.err || (g.on === true && GEN_AGAIN.includes(g.state))) && ((g.retry || 0) < GEN_QUIET_TRIES || g.state === 'capped');
     if (genOpen(g) || quiet) {
       if (!want || g.tried === day || (g.ok && !quiet) || !(g.err || GEN_AGAIN.includes(g.state))) return null;
       return { want, quiet };
