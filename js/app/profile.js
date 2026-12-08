@@ -129,8 +129,14 @@ views.topics = () => `<h2 class="q">Mis temas</h2><p class="soft">Toca los que m
       <input class="field" id="topicAdd" aria-label="Tu tema, con tus palabras" maxlength="40" placeholder="Por ejemplo: marketing digital" autocomplete="off">
       <p><button class="btn btn-ghost btn-sm" data-a="topicAdd">Agregar</button></p>
       ${ui.addMsg ? `<div class="notice small" id="topicAddMsg">${ui.addMsg}</div>` : ''}${ownList()}</div>
-    ${topicChips(L.myTopics(user), 'topicToggle')}<div class="nav-row"><span></span><button class="btn btn-primary" data-a="tab" data-v="yo" ${L.myTopics(user).length + user.interests.length ? '' : 'disabled'}>Listo</button></div>
-    ${L.myTopics(user).length + user.interests.length ? '' : '<p class="small soft why" id="offWhy">Para seguir, toca al menos un tema.</p>'}`;
+    ${topicChips(L.myTopics(user), 'topicToggle', genMine())}
+    <div class="fwd"><button class="btn btn-primary full" id="topicsDone" data-a="tab" data-v="yo" ${L.myTopics(user).length + user.interests.length ? '' : 'disabled'}>Listo</button>
+    ${L.myTopics(user).length + user.interests.length ? '' : '<p class="small soft why" id="offWhy">Para seguir, toca al menos un tema.</p>'}</div>`;
+/* «Listo» waits in the bar at the bottom of the screen (tester army, A-16: it was the last line, 3.9 screens down, and
+   the screen has no tabs). A topic written for the learner stays among the chips once it is theirs, chosen or not: a
+   tap took «Marketing digital» off, and its chip went with it; only typing it again brought it back. */
+const genMine = () => C.cat.topics.filter(t => t.generated && (user.topics.includes(t.id) || (user.gen && (user.gen.use === t.id || user.gen.topic === t.id))
+  || (user.own || []).some(o => o && (o.n === t.id || o.t === t.id)) || user.classes.some(c => L.lessonParts(c.lesson).topic === t.id))).map(t => t.id);
 A.topicsEdit = () => go('topics', { addMsg: '' });
 /* A topic in the learner's own words: it goes to the topics it matches, said in one line each; a broad match and
    words that match nothing are also asked for as a topic of their own (js/app/generated.js). */

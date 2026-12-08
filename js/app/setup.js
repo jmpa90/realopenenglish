@@ -37,9 +37,10 @@ const OB_WHY = { name: 'Para seguir, escribe tu nombre.', about: 'Para seguir, e
 const obWhy = () => (obOk() ? '' : OB_WHY[obSteps()[ob.step]] || '');
 const showWhy = (b, why) => { if (b) b.disabled = !!why; const w = $('offWhy'); if (w) { w.textContent = why; w.hidden = !why; } };
 const SAMPLE = { en: 'Hello. This is your English class.', es: 'Hola. Esta es tu clase de inglés.', say: 'je-LOU dis is ior IN-glish klas' };
-const topicChips = (sel, act) => ['hobby', 'life', 'job'].map(kind => `
+// keep: topics written for a learner that stay among the chips when not chosen (profile.js, genMine).
+const topicChips = (sel, act, keep) => ['hobby', 'life', 'job'].map(kind => `
     <p class="small soft" style="margin:.8rem 0 .3rem"><b>${{ hobby: 'Lo que te gusta', life: 'Tu vida', job: 'Tu trabajo' }[kind]}</b></p>
-    <div class="chips">${C.cat.topics.filter(t => t.kind === kind && (!t.generated || sel.includes(t.id))).map(t => `<button class="chip ${sel.includes(t.id) ? 'sel' : ''}" data-a="${act}" data-v="${t.id}"><span>${sel.includes(t.id) ? '<span aria-hidden="true">✓</span> ' : emo(t.emoji)}${esc(t.name_es)}${hasAny(t.id) ? '' : ' <span class="tag">pronto</span>'}</span></button>`).join('')}</div>`).join('');
+    <div class="chips">${C.cat.topics.filter(t => t.kind === kind && (!t.generated || sel.includes(t.id) || (keep || []).includes(t.id))).map(t => `<button class="chip ${sel.includes(t.id) ? 'sel' : ''}" data-a="${act}" data-v="${t.id}"><span>${sel.includes(t.id) ? '<span aria-hidden="true">✓</span> ' : emo(t.emoji)}${esc(t.name_es)}${hasAny(t.id) ? '' : ' <span class="tag">pronto</span>'}</span></button>`).join('')}</div>`).join('');
 // The class a first run goes into: the first of the learner's topics that has its first lesson.
 const firstTopic = () => ob.topics.find(id => L.hasLesson(C.index, id, 1)) || (ob.interests.length && L.hasLesson(C.index, 'my-interest', 1) ? 'my-interest' : '');
 const OB = {
