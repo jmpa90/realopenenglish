@@ -99,9 +99,9 @@ window.YEConv = (() => {
     audioPreload(ls.map(t => t.q.en), 'b', ['normal']);
     audioPreload(ls.map(t => t.a.en), 'a', ['normal']);
   }
-  // A line of the chat: who says it (for VoiceOver), the English (its words light up as it plays), its Spanish, and the
-  // button that plays it again in its voice.
-  const bubble = (line, me, cls, i) => `<li class="msg ${me ? 'me' : 'f'}${cls}" id="chatL${i}"><div class="bub"><span class="vh">${me ? 'Tú:' : FRIEND.name + ':'}</span><p class="en">${esc(line.en)}</p><p class="es">${esc(line.es)}</p>
+  // A line of the chat: who says it (for VoiceOver), the English (its words light up as it plays), its Spanish (es: the
+  // learner's setting lets it show), and the button that plays it again in its voice.
+  const bubble = (line, me, cls, i, es) => `<li class="msg ${me ? 'me' : 'f'}${cls}" id="chatL${i}"><div class="bub"><span class="vh">${me ? 'Tú:' : FRIEND.name + ':'}</span><p class="en">${esc(line.en)}</p>${es ? `<p class="es">${esc(line.es)}</p>` : ''}
     <button class="play" data-a="play" data-t="${esc(line.en)}" data-m="normal" data-voice="${me ? 'a' : 'b'}" aria-label="${me ? 'Escuchar tu respuesta' : `Escuchar a ${FRIEND.name}`}">${icon('volume-2')}</button></div></li>`;
   /* The step. ls: the lines (js/chat.js, lines); st: the screen's state; helpers of the player: head (the step's name),
      next (the bar with «Continuar»), tell (the live line for VoiceOver). */
@@ -112,28 +112,29 @@ window.YEConv = (() => {
       preload(ls);
       later(st, TYPING, () => friend(st));
     }
-    const msgs = [];
+    // «El español de cada frase: lo veo con un toque»: the Spanish waits for «Ver en español», as in every step (A-21)
+    const es = !(user && user.set && user.set.es === 'tap') || !!st.es, msgs = [];
     for (let i = 0; i < st.shown; i++) {
       const playing = i === st.shown - 1 && (st.phase === 'say' || st.phase === 'mine');
-      msgs.push(bubble(lineAt(i), i % 2 === 1, (i === st.anim ? ' rise' : '') + (playing ? ' now' : ''), i));
+      msgs.push(bubble(lineAt(i), i % 2 === 1, (i === st.anim ? ' rise' : '') + (playing ? ' now' : ''), i, es));
     }
     if (st.phase === 'typing') msgs.push(`<li class="msg f typing" aria-hidden="true"><div class="bub"><i></i><i></i><i></i></div></li>`);
     /* The two answers, under what to do: to tap one (it is not said aloud, as in «Conversa»: learner B's tester, B-10).
        The question it answers is in the chat right above; on a very short screen, where the chat has gone up by the
        time the answers are there, its Spanish takes the place of «¿Qué le contestas?» (index.html, .chatq), and «Toca
-       la frase que le responde.» stays. VoiceOver hears all of it. */
+       la que le responde.» stays, smaller. VoiceOver hears all of it. */
     let ask = '';
     if (st.phase === 'pick') {
       const t = lines[st.t], two = st.flip[st.t] ? [t.w, t.a] : [t.a, t.w];
-      ask = `<div class="chatask"><p class="lead${st.no.length ? ' no' : ''}" id="chatAsk" tabindex="-1"><span class="chatq"><span class="vh">${FRIEND.name} te pregunta: </span>«${esc(t.q.es)}» </span><span class="chatdo">${st.no.length ? esc(WRONG) : '¿Qué le contestas?'}</span>${st.no.length ? '' : ' <span class="chattap">Toca la frase que le responde.</span>'}</p>
+      ask = `<div class="chatask"><p class="lead${st.no.length ? ' no' : ''}" id="chatAsk" tabindex="-1"><span class="chatq"><span class="vh">${FRIEND.name} te pregunta: </span>«${esc(es ? t.q.es : t.q.en)}» </span><span class="chatdo">${st.no.length ? esc(WRONG) : '¿Qué le contestas?'}</span>${st.no.length ? '' : ' <span class="chattap">Toca la que le responde.</span>'}</p>
         <div class="stack chatopts" role="group" aria-labelledby="chatAsk">${two.map((l, k) => `<button class="opt chatopt${st.no.includes(k) ? ' no' : ''}" data-a="chatPick" data-v="${k}"${st.no.includes(k) ? ' disabled' : ''}>
-          <span class="en">${esc(l.en)}</span><span class="es">${esc(l.es)}</span></button>`).join('')}</div></div>`;
+          <span class="en">${esc(l.en)}</span>${es ? `<span class="es">${esc(l.es)}</span>` : ''}</button>`).join('')}</div></div>`;
     }
     // The end: what was done and «Escuchar la conversación» in the page, «Continuar» alone in the bar (the one way on).
     const end = st.phase !== 'done' ? '' : `<div class="fb ok" id="chatDone">✓ ${DONE}</div>
       <p class="chatall"><button class="btn btn-dark" id="chatAll" data-a="chatAll" data-t="chat-all" data-m="all">${icon('volume-2')}<span>Escuchar la conversación</span></button></p>${helpers.next()}`;
     return `${helpers.head('Arma la conversación')}<div class="chathead"><img src="${FRIEND.face}" alt="" width="48" height="48"><p class="lead">${FRIEND.name}, tu amigo, te manda audios. Contéstale: toca una de tus frases.</p></div>
-      <ol class="chat">${msgs.join('')}</ol>${ask}${end}`;
+      <ol class="chat">${msgs.join('')}</ol>${es ? '' : '<p class="center"><button class="link" data-a="showEs">Ver en español</button></p>'}${ask}${end}`;
   }
   /* What just arrived comes into sight, over the bar when there is one: the newest line, and with it the two answers
      (they come first when both do not fit: they are what to tap). At once with reduced motion. */

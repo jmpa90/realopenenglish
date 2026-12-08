@@ -143,7 +143,7 @@ async function chat(page, where, o) {
     await inSight(page, ['#screen .chatopts > .chatopt:nth-child(1)', '#screen .chatopts > .chatopt:nth-child(2)', '#chatAsk'], w);
     const qIn = await page.evaluate(() => { const e = [...document.querySelectorAll('#screen .chat > li.msg.f')].pop().getBoundingClientRect(); return e.top >= -1 && e.bottom <= innerHeight + 1; });
     if (!qIn) has(await page.locator('#chatAsk').innerText(), lines[t].q.es, w + ': the question\'s Spanish over the answers when the chat has gone up');
-    has(await page.locator('#chatAsk').innerText(), 'Toca la frase que le responde.', w + ': what to do is to tap (B\'s tester, B-10), on a very short screen too');
+    has(await page.locator('#chatAsk').innerText(), 'Toca la que le responde.', w + ': what to do is to tap (B\'s tester, B-10), on a very short screen too');
     await targets(page, w);
     await clean(page, w);
     if (o.shot) await o.shot(`q${t + 1}`);

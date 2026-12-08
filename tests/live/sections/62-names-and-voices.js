@@ -22,8 +22,8 @@ const B_ABOUT = 'guerra, conspiraciones, el ruso que escribe ciencia ficción';
 const DAY = '2026-12-08', NOW = '2026-12-09';
 const B = o => Object.assign({ v: 2, name: 'Mateo', door: 'cero', about: B_ABOUT, topics: ['reading'], interests: ['history'], own: [{ t: 'reading', w: 'Ciencia ficción', b: 0 }, { t: 'row:history', w: 'Guerra', b: 0 }], ownV: 1,
   set: Object.assign({}, SET, { pace: 3, g: 'he', snd: 1 }), vals: {}, avatar: { b: '', w: {} }, classes: [], ph: {}, log: [], days: 0 }, o || {});
-// After his first class (as section 61's B): «science fiction» is what he reads.
-const B2 = () => B({ vals: { reading: { title: 'Fundación', kind: 'science fiction' } }, classes: [{ lesson: 'reading-1', date: DAY, t: 'Los libros y yo', n: 3, values: { title: 'Fundación', kind: 'science fiction' } }],
+// After his first class (as section 61's B): «science fiction» is what he reads. set: settings of his to change.
+const B2 = set => B({ set: Object.assign({}, SET, { pace: 3, g: 'he', snd: 1 }, set || {}), vals: { reading: { title: 'Fundación', kind: 'science fiction' } }, classes: [{ lesson: 'reading-1', date: DAY, t: 'Los libros y yo', n: 3, values: { title: 'Fundación', kind: 'science fiction' } }],
   ph: { 'reading-1.p1': [DAY, 1, NOW, 0], 'reading-1.p2': [DAY, 1, NOW, 0], 'reading-1.p3': [DAY, 1, NOW, 0] }, log: [{ d: DAY, w: 'lesson' }], days: 1 });
 // After four classes: class 5 asks for the friend he talks about books with.
 const B5 = () => {
@@ -150,9 +150,10 @@ module.exports = {
     has(await page.locator('#screen .card.phrase').innerText(), 'I talk about books with María de los Ángeles.');
     await clean(page, '320×449 «Muy grande», his friend');
 
-    // Class 2: «¿Qué no lees?» without «ciencia ficción»; «Conversa» in the second voice; the chat says to tap
+    // Class 2: «¿Qué no lees?» without «ciencia ficción»; «Conversa» in the second voice; the chat says to tap, and with
+    // «El español de cada frase: lo veo con un toque» its Spanish waits for «Ver en español» (A's tester, A-21)
     await T.page.context().close();
-    page = await page0(T, { profile: B2() });
+    page = await page0(T, { profile: B2({ es: 'tap' }) });
     await playTo(page, 'slot', { ask: '¿Qué no lees?' });
     const opts = await page.locator('#screen [data-a=slotPick]').allInnerTexts();
     assert.ok(opts.length >= 5 && !opts.some(x => /ciencia ficción/i.test(x)), 'what he reads is not offered: ' + opts.join(', '));
@@ -163,8 +164,12 @@ module.exports = {
     assert.ok(!(await page.evaluate(f => window.__played.some(u => u.endsWith(f)), audioKey(q, 'a') + '-n.wav')), 'and not the learner\'s');
     await playTo(page, 'chat');
     await page.locator('#screen .chatopt').first().waitFor({ timeout: 15000 });
-    has(await page.locator('#chatAsk').innerText(), 'Toca la frase que le responde.');
+    has(await page.locator('#chatAsk').innerText(), 'Toca la que le responde.');
     has(await page.locator('#screen .chathead').innerText(), 'toca una de tus frases');
+    assert.strictEqual(await page.locator('#screen .chat .bub .es, #screen .chatopt .es').count(), 0, 'no Spanish until a tap');
+    await page.getByRole('button', { name: 'Ver en español' }).click();
+    await page.locator('#screen .chatopt .es').nth(1).waitFor();
+    assert.ok(await page.locator('#screen .chat .bub .es').count() >= 1, 'then every line has its Spanish');
 
     // The same chat when its recordings never come and the phone says nothing: it goes on, one line at a time
     for (const size of [{ width: 390, height: 664 }, { width: 320, height: 449, mg: true }]) {
@@ -175,7 +180,7 @@ module.exports = {
       const t0 = Date.now();
       for (let turn = 0; turn < 2; turn++) {
         await page.locator('#screen .chatopt:not([disabled])').nth(1).waitFor({ timeout: 10000 });   // was 48 to 104 s for the whole chat
-        assert.ok(await page.evaluate(() => { const e = document.querySelector('#screen .chattap'), r = e && e.getBoundingClientRect(); return !!r && r.width > 20 && r.height > 10; }), where + ': «Toca la frase…» is shown');
+        assert.ok(await page.evaluate(() => { const e = document.querySelector('#screen .chattap'), r = e && e.getBoundingClientRect(); return !!r && r.width > 20 && r.height > 10; }), where + ': «Toca la que le responde.» is shown');
         const p = JSON.parse(await page.evaluate(() => localStorage.getItem('ye-lesson'))), prof = await page.evaluate(() => JSON.parse(localStorage.getItem('roe-guest-v1')));
         const lesson = L.lessonFor(require('../../../content/lessons/reading-2.json'), 'he'), V = L.valuesFor(lesson, prof.vals.reading, { name: prof.name });
         const ls = CH.lines(CH.check(p.chat, lesson, V), lesson, V);

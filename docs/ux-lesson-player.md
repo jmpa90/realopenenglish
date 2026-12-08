@@ -110,12 +110,15 @@ the answers says «Esa no le responde. Prueba la otra.», and nothing sounds.
 
 What to do is said as a tap, since 8 Dec 2026 (B's tester, B-10: «Contéstale con tus frases» read like «Conversa»,
 where the learner speaks): «Tomás, tu amigo, te manda audios. Contéstale: toca una de tus frases.» at the top, and
-«¿Qué le contestas? Toca la frase que le responde.» over the answers; on a very short screen the question's Spanish
-takes the place of «¿Qué le contestas?» and «Toca la frase que le responde.» stays. A voice note that has not begun
-2.5 s after it is asked for, or has not ended after its own length (2.5 s and 0.6 s a word), is stopped, and the chat
-goes on in writing with «Los audios no se escuchan, pero la conversación sigue: lee cada mensaje y elige tu
-respuesta.» at the top (logic tester, L-6: with the recordings stalled and the phone's voice silent, as inside
-WhatsApp, the chat stood still 48 to 104 s with nothing to tap, under «Puedes seguir igual»).
+«¿Qué le contestas? Toca la que le responde.» over the answers; on a very short screen the question's Spanish takes
+the place of «¿Qué le contestas?» and «Toca la que le responde.» stays, smaller (at 213×379 with «Muy grande» the
+question's Spanish then starts 1 px from the top of the screen, where it was 30 px above it in a longer line). A
+voice note that has not begun 2.5 s after it is asked for, or has not ended after its own length (2.5 s and 0.6 s a
+word), is stopped, and the chat goes on in writing with «Los audios no se escuchan, pero la conversación sigue: lee
+cada mensaje y elige tu respuesta.» at the top (logic tester, L-6: with the recordings stalled and the phone's voice
+silent, as inside WhatsApp, the chat stood still 48 to 104 s with nothing to tap, under «Puedes seguir igual»). With
+«El español de cada frase: lo veo con un toque» the lines and the answers have no Spanish until «Ver en español»,
+under the chat, as in every step, and a very short screen shows the question in English (A's tester, A-21).
 
 **Nothing is written for it.** The prototype's chats were written by hand; these are built from the lesson
 (`js/chat.js`, `YEChat.plan`):
