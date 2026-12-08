@@ -136,5 +136,5 @@ async function boot() {
 window.YEApp = { L, C, ui, A, I, views, $, esc, readLocal, writeLocal, LKEY, today, save, render, go, getLesson, preload, topic, topicLabel, topicName,
   exists, builtLesson, classTag, BUILT_TEXT, SAMPLE_WEEK,
   afterRender, askHere, Vfor, needsGate, sayEn, say, canSay, audioHas, audioPreload, audioUnlock, mayPlay, IN_APP, IOS, listen, stopListening, synth, SR, playBtn, icon, line, resolveRef, uniqueRefs, phraseByKey, classInfo, markedForReview,
-  goHome, handoffCard, tutorFlow, ritual, sayOf, sfxArm, motionOff, recordMilestone, msCard, gained, avatarPic, animalGrid, animalOffer, setAnimal, searchLinks, interestRow, relearn, gateOf, askOf, petOption, cpLine, copyText, notice: Notice,
+  goHome, liveLine, handoffCard, tutorFlow, ritual, sayOf, sfxArm, motionOff, recordMilestone, msCard, gained, avatarPic, animalGrid, animalOffer, setAnimal, searchLinks, interestRow, relearn, gateOf, askOf, petOption, cpLine, copyText, notice: Notice,
   get user() { return user; }, boot };

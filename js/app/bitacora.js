@@ -148,11 +148,9 @@ function ritual(ci, o) {
       <button class="btn btn-primary full" id="strike" data-a="strike">Timbrar con la fecha de hoy</button>`
       : `<button class="btn btn-primary full" id="cnext" data-a="cnext">${esc(o.onward || 'Continuar')}</button>`}</div></div>`;
 }
-// What a screen reader hears when the postmark strikes (the screen is drawn again, so the words go to one live line).
-const bitaLive = (() => { let el = null; return text => {
-  if (!el) { el = document.createElement('div'); el.className = 'vh'; el.id = 'bitaLive'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
-  el.textContent = ''; setTimeout(() => { el.textContent = text; }, 80);
-}; })();
+// What a screen reader hears when the postmark strikes (the screen is drawn again, so the words go to one live line,
+// js/app/render.js: emptied on a new screen, its English marked as English).
+const bitaLive = liveLine('bitaLive');
 /* «Timbrar»: the learner's own tap strikes the postmark. The thunk and the haptic happen under the finger (the hidden
    switch of sounds.js on an iPhone, a 20 ms pulse on Android); the screen changes a moment after, once the tap is
    over (else the switch would leave before it was toggled). The page's own cue follows (sounds.js, afterRender). */
@@ -166,7 +164,8 @@ A.strike = () => {
     render(true);
     const w = $('framewrap'); if (w && !motionOff()) w.classList.add('thud');
     const ln = sayOf(ci), b = $('cnext'), at = $('sayLine'), c = user.classes[ci];
-    bitaLive(`Timbrada con la fecha de hoy. ${ln.text || (ln.en ? 'Ya puedes decir: ' + ln.en : '')}${B.editionOf(c) ? ` Edición especial. ${edLine(c)}` : cardOf(ci) ? ' Te llegó una postal.' : ''}`);
+    bitaLive('Timbrada con la fecha de hoy.', ln.text || (ln.en ? 'Ya puedes decir:' : ''), !ln.text && ln.en ? { en: ln.en } : '',
+      B.editionOf(c) ? `Edición especial. ${edLine(c)}` : cardOf(ci) ? 'Te llegó una postal.' : '');
     if (b) try { b.focus({ preventScroll: true }); } catch (e) {}
     // The line comes into sight, but never pushes the stamp off the screen: the postmark lands where the learner is
     // looking (tester round 3, m1: with large text the page scrolled the stamp away). With large text or on a short

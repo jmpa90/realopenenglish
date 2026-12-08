@@ -241,9 +241,9 @@
   const fbBox = (kind, html, id) => `<div class="fb ${kind}"${id ? ` id="${id}"` : ''}>${html}</div>`;
   const nextBtn = (label, off, fb) => bar(`<button class="btn btn-primary full" id="next" data-a="next" ${off ? 'disabled' : ''}>${label || 'Continuar'}</button>`, fb);
   const saidBtn = (label, action, lead) => bar(`${lead ? `<p class="lead" id="sayInvite">${lead}</p>` : ''}<button class="btn btn-primary full" id="said" data-a="${action}"><span>${label}</span>${App.icon('arrow-right')}</button>`);
-  // What a tap did, said to a screen reader as well (the screen is drawn again, so the words go to one live line).
-  const live = (() => { const d = document.createElement('div'); d.className = 'vh'; d.id = 'lessonLive'; d.setAttribute('role', 'status'); document.body.appendChild(d); return d; })();
-  const tell = text => { live.textContent = ''; setTimeout(() => { live.textContent = text; }, 80); };
+  // What a tap did, said to a screen reader as well (the screen is drawn again, so the words go to one live line,
+  // js/app/render.js: emptied on a new screen; tell(...parts), English as {en}).
+  const tell = App.liveLine('lessonLive');
   const NO_SOUND = '<div class="fb soft" id="noSound">Sube el volumen con los botones del costado y revisa que el teléfono no esté en silencio. Si igual no suena, sigue: la línea azul dice cómo se lee.</div>';
   /* The sound is checked where the first phrase plays, never before, in one line under the listen buttons: asked
      once, two answers. Afterwards "¿No se oye?" stays beside the step's name, at the top (soundHelp), where it takes

@@ -11,6 +11,7 @@ function render(keepScroll) {
   // A tap that only changes this screen keeps the keyboard where it was (tester round 2): on the same control, on
   // «Continuar» when it has just appeared, on the control's first sibling when it left, else on the heading.
   const was = keepScroll && act && act !== document.body && v0.contains(act) ? { a: act.dataset.a || '', v: act.dataset.v || '', id: act.id || '' } : null;
+  if (!keepScroll) liveLines.forEach(s => s.hush());   // a new screen: what the live lines said was about the last one
   const nextOn = !!v0.querySelector('#next:not([disabled]), #cnext');
   ui.drawnOn = today();   // a screen drawn on another day is drawn again when the page shows again (storage.js, dayCheck)
   $('view').dataset.v = ui.view;   // the screen's name, for its layout
@@ -87,6 +88,29 @@ function keepFocus(was, nextOn) {
   const next = $('next') || $('cnext');
   const el = (!nextOn && on(next) && next) || (was.id && on($(was.id)) && $(was.id)) || same.find(e => (e.dataset.v || '') === was.v && on(e)) || same.find(on) || v.querySelector('h1');
   if (el) { if (el.tagName === 'H1') el.setAttribute('tabindex', '-1'); try { el.focus({ preventScroll: true }); } catch (e) {} }
+}
+/* The live lines where a screen reader hears what a tap did (the screen is drawn again, so the words go to a line
+   outside it): #lessonLive (js/player.js) and #bitaLive (js/app/bitacora.js). say(...parts): Spanish as text, English
+   as {en}, which is marked as English; empty parts are left out. A line speaks of its own screen only: a new screen
+   (render) empties every line and drops words still on their way (tester army, X-6: «Eso es.» was read again at the
+   end of «Hoy», and «I read novels.» in a Spanish voice). */
+const liveLines = [];
+function liveLine(id) {
+  const el = document.createElement('div');
+  el.className = 'vh'; el.id = id; el.setAttribute('role', 'status');
+  document.body.appendChild(el);
+  let t = 0;
+  const say = (...parts) => {
+    clearTimeout(t); el.textContent = '';
+    t = setTimeout(() => parts.filter(p => p && (typeof p === 'string' || p.en)).forEach((p, i) => {
+      if (i) el.append(' ');
+      if (typeof p === 'string') { el.append(p); return; }
+      const s = document.createElement('span'); s.lang = 'en'; s.textContent = p.en; el.append(s);
+    }), 80);
+  };
+  say.hush = () => { clearTimeout(t); el.textContent = ''; };
+  liveLines.push(say);
+  return say;
 }
 function go(view, extra) { stopListening(); stopSaying(); audioNote(''); Object.assign(ui, { flash: '', noted: null, acctMsg: '' }, extra || {}, { view }); render(); }   // acctMsg: profile.js
 /* A second tap that lands on the next screen (tester army, L-3 and B-1): a learner who taps twice, 0.1 to 0.6 s apart,
