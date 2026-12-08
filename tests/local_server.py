@@ -7,6 +7,9 @@ sitemap.xml, robots.txt) that tools/site/build.js writes into site/ when this se
 CloudFront), builds content/index.json on the fly as the deploy job does, and runs backend/app.py in memory
 with a fake Google that signs everybody in as the same person. --no-google leaves sign-in off, as in production.
 --mail turns email on (docs/email.md) with a mailer that only prints each email's subject and links: nothing is sent.
+Every answer carries the security headers CloudFront adds (infra/site.yaml's response headers policies, read by
+tests/edge_headers.py, which needs PyYAML), so the walk runs under the site's Content-Security-Policy; --no-headers
+leaves them out.
 """
 import json, mimetypes, re, sys, threading, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -18,6 +21,7 @@ import app
 sys.path.insert(0, str(ROOT / 'tools' / 'pwa'))
 import stamp
 from test_app import FakeStore
+sys.path.insert(0, str(ROOT / 'tests'))
 from mail.test_support import FakeMailer
 from test_metrics import FakeMetrics
 
@@ -25,6 +29,14 @@ args = [a for a in sys.argv[1:] if not a.startswith('--')]
 PORT = int(args[0]) if args else 8765
 GPORT = PORT + 1
 GOOGLE = '--no-google' not in sys.argv
+if '--no-headers' in sys.argv:
+    EDGE = None
+else:
+    try:
+        import edge_headers
+        EDGE = edge_headers.Edge()   # not the request handler below, which is also called Edge
+    except ImportError as e:
+        sys.exit(f'tests/local_server.py: reading the security headers of infra/site.yaml needs PyYAML ({e}); pass --no-headers to run without them')
 store = FakeStore()
 MAIL = {'mail-from': 'Ya Entendí <hola@example.cl>', 'owner-email': 'owner@example.cl'} if '--mail' in sys.argv else {}
 SW_SALT = ['']   # added to the worker's version by /__test/sw-bump
@@ -88,9 +100,16 @@ class Edge(BaseHTTPRequestHandler):
         if body is None:
             # S3 answers 403 and CloudFront turns it into the Spanish page with a 404 (infra/site.yaml).
             page = (ROOT / '404.html').read_bytes()
-            self.send_response(404); self.send_header('content-type', 'text/html; charset=utf-8'); self.end_headers(); self.wfile.write(page); return
-        self.send_response(200); self.send_header('content-type', TYPES.get(Path(rel).suffix or '.html', 'application/octet-stream'))
-        self.send_header('cache-control', 'no-cache'); self.send_header('content-length', str(len(body))); self.end_headers(); self.wfile.write(body)
+            self.send_response(404); self._headers('/404.html', {'content-type': 'text/html; charset=utf-8'}); self.end_headers(); self.wfile.write(page); return
+        self.send_response(200)
+        self._headers(path, {'content-type': TYPES.get(Path(rel).suffix or '.html', 'application/octet-stream'), 'cache-control': 'no-cache',
+                             'content-length': str(len(body))})
+        self.end_headers(); self.wfile.write(body)
+
+    def _headers(self, path, headers):
+        """The answer's headers, with the security headers CloudFront adds for that path (tests/edge_headers.py)."""
+        for k, v in (EDGE.apply(path, headers) if EDGE else headers).items():
+            self.send_header(k, v)
 
     def _go(self):
         u = urllib.parse.urlsplit(self.path)
@@ -107,7 +126,7 @@ class Edge(BaseHTTPRequestHandler):
               'body': self.rfile.read(n).decode() if n else None}
         r = app.handler(ev, store=store, cfg=cfg, mailer=mailer, mstore=mstore)
         self.send_response(r['statusCode'])
-        for k, v in r['headers'].items(): self.send_header(k, v)
+        self._headers(u.path, r['headers'])
         for c in r.get('cookies', []): self.send_header('set-cookie', c)
         body = (r.get('body') or '').encode(); self.send_header('content-length', str(len(body))); self.end_headers(); self.wfile.write(body)
     do_GET = do_POST = do_PUT = _go
@@ -121,5 +140,5 @@ if __name__ == '__main__':
     except Exception as e:
         print('public pages not built:', e, flush=True)
     threading.Thread(target=ThreadingHTTPServer(('127.0.0.1', GPORT), Google).serve_forever, daemon=True).start()
-    print(f'http://localhost:{PORT}  (Google sign-in {"on, simulated" if GOOGLE else "off"})', flush=True)
+    print(f'http://localhost:{PORT}  (Google sign-in {"on, simulated" if GOOGLE else "off"}; security headers {"on" if EDGE else "off"})', flush=True)
     ThreadingHTTPServer(('127.0.0.1', PORT), Edge).serve_forever()

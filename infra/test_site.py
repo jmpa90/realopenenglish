@@ -107,5 +107,103 @@ class Site(unittest.TestCase):
         self.assertEqual({r for r in refs if not r.startswith("AWS::")} - names, set())
 
 
+class SecurityHeaders(unittest.TestCase):
+    """The response headers policies (docs/security-headers.md; tester sec, S-4)."""
+    @classmethod
+    def setUpClass(cls):
+        cls.t = load()
+        cls.res = cls.t["Resources"]
+        cls.dist = cls.res["Distribution"]["Properties"]["DistributionConfig"]
+
+    def csp(self, name):
+        return self.res[name]["Properties"]["ResponseHeadersPolicyConfig"]["SecurityHeadersConfig"]["ContentSecurityPolicy"]
+
+    def test_every_behaviour_has_its_policy(self):
+        self.assertEqual(self.dist["DefaultCacheBehavior"]["ResponseHeadersPolicyId"], {"Ref": "SiteHeaders"})
+        got = {b["PathPattern"]: b.get("ResponseHeadersPolicyId") for b in self.dist["CacheBehaviors"]}
+        self.assertEqual(got, {"/auth/*": {"Ref": "ApiHeaders"}, "/api/*": {"Ref": "ApiHeaders"}, "/preview/*": {"Ref": "PreviewHeaders"}})
+        preview = [b for b in self.dist["CacheBehaviors"] if b["PathPattern"] == "/preview/*"][0]
+        default = self.dist["DefaultCacheBehavior"]
+        for k in ("TargetOriginId", "ViewerProtocolPolicy", "CachePolicyId", "AllowedMethods", "Compress"):
+            self.assertEqual(preview[k], default[k], k)   # served as before, with its own headers
+        for name in ("SiteHeaders", "PreviewHeaders", "ApiHeaders"):
+            sec = self.res[name]["Properties"]["ResponseHeadersPolicyConfig"]["SecurityHeadersConfig"]
+            self.assertGreaterEqual(sec["StrictTransportSecurity"]["AccessControlMaxAgeSec"], 31536000, name)
+            self.assertTrue(sec["ContentTypeOptions"]["Override"], name)
+            self.assertEqual(sec["FrameOptions"], {"FrameOption": "DENY", "Override": True}, name)
+            self.assertIn("frame-ancestors 'none'", sec["ContentSecurityPolicy"]["ContentSecurityPolicy"], name)
+            self.assertLessEqual(len(sec["ContentSecurityPolicy"]["ContentSecurityPolicy"]), 1783, name)   # CloudFront's limit
+
+    def test_the_pages_csp_allows_only_their_own_files_and_no_page_has_an_inline_script(self):
+        """script-src 'self' and nothing else: CI deploys the pages but never the stack, so an inline script allowed by
+        its hash would break on the site the day it changed. A script is a file (js/noindex.js was the one inline)."""
+        import re
+        csp = self.csp("SiteHeaders")
+        self.assertTrue(csp["Override"])
+        policy = dict((d.split(" ", 1) + [""])[:2] for d in csp["ContentSecurityPolicy"].split("; "))
+        self.assertEqual(policy["default-src"], "'self'")
+        self.assertEqual(policy["script-src"], "'self'")
+        self.assertNotIn("unsafe-eval", csp["ContentSecurityPolicy"])
+        self.assertEqual(policy["object-src"], "'none'")
+        root = TEMPLATE.parent.parent
+        inline = re.compile(r"<script(?![^>]*(?:\bsrc=|application/ld\+json))[^>]*>")   # JSON-LD is data, never run
+        for page in ("index.html", "privacidad.html", "terminos.html", "404.html", "tools/site/layout.js"):
+            self.assertEqual(inline.findall((root / page).read_text(encoding="utf-8")), [], page + " has an inline script")
+        self.assertEqual(re.findall(r"\son[a-z]+=", (root / "index.html").read_text(encoding="utf-8")), [], "an inline handler")
+
+    def test_the_apis_own_headers_win(self):
+        api = self.res["ApiHeaders"]["Properties"]["ResponseHeadersPolicyConfig"]["SecurityHeadersConfig"]
+        self.assertFalse(api["ContentSecurityPolicy"]["Override"])   # the dashboard's stricter CSP stays
+        self.assertFalse(api["ReferrerPolicy"]["Override"])          # the email pages' no-referrer stays
+        self.assertTrue(api["ContentSecurityPolicy"]["ContentSecurityPolicy"].startswith("default-src 'none'"))
+
+    def test_the_local_server_sends_what_the_template_says(self):
+        import sys
+        sys.path.insert(0, str(TEMPLATE.parent.parent / "tests"))
+        import edge_headers
+        e = edge_headers.Edge(self.t)
+        site = e.apply("/", {})
+        self.assertEqual(site["Content-Security-Policy"], self.csp("SiteHeaders")["ContentSecurityPolicy"])
+        self.assertEqual((site["X-Frame-Options"], site["X-Content-Type-Options"], site["Strict-Transport-Security"]),
+                         ("DENY", "nosniff", "max-age=31536000"))
+        self.assertEqual(e.apply("/preview/design/", {})["Content-Security-Policy"], self.csp("PreviewHeaders")["ContentSecurityPolicy"])
+        dash = e.apply("/api/admin/metrics", {"content-security-policy": "default-src 'none'; form-action 'none'"})
+        self.assertEqual(dash["content-security-policy"], "default-src 'none'; form-action 'none'")
+        self.assertNotIn("Content-Security-Policy", dash)
+        self.assertEqual(e.apply("/auth/providers", {})["Content-Security-Policy"], self.csp("ApiHeaders")["ContentSecurityPolicy"])
+
+
+class Budget(unittest.TestCase):
+    """A monthly AWS budget to the owner's alarm email (tester sec, S-7; docs/security-headers.md)."""
+    @classmethod
+    def setUpClass(cls):
+        cls.t = load()
+        cls.res = cls.t["Resources"]
+
+    def test_the_budget_tells_the_owners_alarm_topic(self):
+        b = self.res["MonthlyBudget"]["Properties"]
+        self.assertEqual((b["Budget"]["BudgetType"], b["Budget"]["TimeUnit"]), ("COST", "MONTHLY"))
+        self.assertEqual(b["Budget"]["BudgetLimit"], {"Amount": {"Ref": "MonthlyBudgetUsd"}, "Unit": "USD"})
+        self.assertEqual(self.t["Parameters"]["MonthlyBudgetUsd"]["Type"], "Number")
+        kinds = sorted((n["Notification"]["NotificationType"], n["Notification"]["Threshold"]) for n in b["NotificationsWithSubscribers"])
+        self.assertEqual(kinds, [("ACTUAL", 80), ("FORECASTED", 100)])
+        for n in b["NotificationsWithSubscribers"]:
+            self.assertEqual(n["Subscribers"], [{"SubscriptionType": "SNS", "Address": {"Ref": "GeneratorTopic"}}])
+
+    def test_the_topic_lets_the_budget_and_the_alarms_publish_and_keeps_the_owner(self):
+        pol = self.res["GeneratorTopicPolicy"]["Properties"]
+        self.assertEqual(pol["Topics"], [{"Ref": "GeneratorTopic"}])
+        st = {s["Sid"]: s for s in pol["PolicyDocument"]["Statement"]}
+        self.assertEqual(st["MonthlyBudget"]["Principal"], {"Service": "budgets.amazonaws.com"})
+        self.assertEqual(st["CloudWatchAlarms"]["Principal"], {"Service": "cloudwatch.amazonaws.com"})
+        for sid in ("MonthlyBudget", "CloudWatchAlarms"):
+            self.assertEqual(st[sid]["Action"], "sns:Publish")
+            self.assertEqual(st[sid]["Condition"]["StringEquals"], {"aws:SourceAccount": {"Ref": "AWS::AccountId"}})
+        self.assertIn("sns:Publish", st["AccountOwner"]["Action"])
+        self.assertEqual(st["AccountOwner"]["Condition"], {"StringEquals": {"AWS:SourceOwner": {"Ref": "AWS::AccountId"}}})
+        alarms = [r for r in self.res.values() if r["Type"] == "AWS::CloudWatch::Alarm"]
+        self.assertTrue(alarms and all(a["Properties"]["AlarmActions"] == [{"Ref": "GeneratorTopic"}] for a in alarms))
+
+
 if __name__ == "__main__":
     unittest.main()

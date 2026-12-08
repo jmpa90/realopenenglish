@@ -118,6 +118,10 @@ async function open(browser, o) {
   await ctx.route('**/api/interest**', r => r.abort());
   await ctx.route('**/api/interest**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"on": false}' }));
   await ctx.addInitScript(stubs);
+  // A Content-Security-Policy violation is an error of the walk: tests/local_server.py sends the policy the site gets
+  // (infra/site.yaml, docs/security-headers.md), so a page that needs something it does not allow fails here first.
+  await ctx.addInitScript(() => addEventListener('securitypolicyviolation', e => console.error(`CSP violation: ${e.effectiveDirective} `
+    + `blocked ${e.blockedURI || '(inline)'} at ${(e.sourceFile || location.href).replace(location.origin, '')}:${e.lineNumber}`), true));
   if (o.sr) await ctx.addInitScript(() => { window.webkitSpeechRecognition = function () { this.start = () => setTimeout(() => { this.onerror && this.onerror({ error: 'service-not-allowed' }); this.onend && this.onend(); }, 10); this.abort = this.stop = () => {}; }; });   // a browser that has the recogniser's name and refuses to listen
   if (o.novoice) await ctx.addInitScript(() => { window.speechSynthesis.getVoices = () => []; });   // a phone that cannot read aloud
   if (o.font) await ctx.addInitScript(f => { const add = () => { const st = document.createElement('style'); st.textContent = `html, html.big0 { font-size: ${f}% !important; }`; document.head.appendChild(st); };

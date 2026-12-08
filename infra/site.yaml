@@ -12,6 +12,11 @@ Parameters:
     Default: ''
     AllowedPattern: '^$|^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$'
     Description: The domain email is sent from (docs/email.md). Empty until one exists; then the SES identity is made with DKIM and a MAIL FROM subdomain.
+  MonthlyBudgetUsd:
+    Type: Number
+    Default: 25
+    MinValue: 1
+    Description: The AWS budget of a month, in US$, for the whole account (docs/security-headers.md). The owner's alarm email hears at 80 % of it spent and when the month is forecast past it.
 
 Conditions:
   HasMailDomain: !Not [!Equals [!Ref MailDomain, '']]
@@ -214,6 +219,81 @@ Resources:
     Properties:
       TopicName: realopenenglish-generated
       DisplayName: Ya Entendi
+
+  # Who may publish to the owner's alarm topic. A topic policy replaces SNS's default one, so it says again what that
+  # one allowed (the account's own users and roles), then the two services that publish here without a role: the
+  # CloudWatch alarms below and the monthly budget (docs/security-headers.md).
+  GeneratorTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics: [!Ref GeneratorTopic]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AccountOwner
+            Effect: Allow
+            Principal:
+              AWS: '*'
+            Action: [sns:GetTopicAttributes, sns:SetTopicAttributes, sns:AddPermission, sns:RemovePermission,
+                     sns:DeleteTopic, sns:Subscribe, sns:ListSubscriptionsByTopic, sns:Publish]
+            Resource: !Ref GeneratorTopic
+            Condition:
+              StringEquals:
+                AWS:SourceOwner: !Ref AWS::AccountId
+          - Sid: CloudWatchAlarms
+            Effect: Allow
+            Principal:
+              Service: cloudwatch.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref GeneratorTopic
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+              ArnLike:
+                aws:SourceArn: !Sub 'arn:${AWS::Partition}:cloudwatch:${AWS::Region}:${AWS::AccountId}:alarm:*'
+          - Sid: MonthlyBudget
+            Effect: Allow
+            Principal:
+              Service: budgets.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref GeneratorTopic
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+              ArnLike:
+                aws:SourceArn: !Sub 'arn:${AWS::Partition}:budgets::${AWS::AccountId}:*'
+
+  # The month's AWS bill, for the whole account (everything in it, not only this site), to the owner's alarm email: at
+  # 80 % spent, and when the month is forecast past the budget. Tester sec, S-7: profile writes or a flood of requests
+  # cost money by the hour, and nothing told the owner (docs/security-headers.md).
+  MonthlyBudget:
+    Type: AWS::Budgets::Budget
+    DependsOn: GeneratorTopicPolicy
+    Properties:
+      Budget:
+        BudgetName: !Sub '${AWS::StackName}-monthly'
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: !Ref MonthlyBudgetUsd
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 80
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: SNS
+              Address: !Ref GeneratorTopic
+        - Notification:
+            NotificationType: FORECASTED
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: SNS
+              Address: !Ref GeneratorTopic
 
   WorkerRole:
     Type: AWS::IAM::Role
@@ -532,6 +612,90 @@ Resources:
           - ServerSideEncryptionByDefault:
               SSEAlgorithm: AES256
 
+  # ---------- The security headers CloudFront adds to every answer (docs/security-headers.md) ----------
+  # tests/local_server.py reads these three policies from this file and sends the same headers, so the browser walk
+  # runs under them in every CI job; infra/test_site.py checks that no page has an inline script.
+  # The page: its scripts are its own files only (none inline, so a page change never needs a stack update), its styles
+  # its own and inline ones; audio and the share picture use blob: URLs (also read back), the CSS icons and a silent
+  # sound data: URLs; nothing loads from another site; nothing may frame it. Links (ChatGPT, YouTube) and the sign-in
+  # redirect are navigations, which CSP does not limit.
+  SiteHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub '${AWS::StackName}-site'
+        Comment: Ya Entendi page, public pages, content
+        SecurityHeadersConfig:
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 31536000
+            IncludeSubdomains: false
+            Preload: false
+            Override: true
+          ContentTypeOptions:
+            Override: true
+          FrameOptions:
+            FrameOption: DENY
+            Override: true
+          ReferrerPolicy:
+            ReferrerPolicy: same-origin
+            Override: true
+          ContentSecurityPolicy:
+            ContentSecurityPolicy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+            Override: true
+
+  # The design mock-ups under /preview/ (noindex, for the owner): their scripts are inline, so script-src allows that
+  # there and nowhere else.
+  PreviewHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub '${AWS::StackName}-preview'
+        Comment: Ya Entendi design mock-ups
+        SecurityHeadersConfig:
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 31536000
+            IncludeSubdomains: false
+            Preload: false
+            Override: true
+          ContentTypeOptions:
+            Override: true
+          FrameOptions:
+            FrameOption: DENY
+            Override: true
+          ReferrerPolicy:
+            ReferrerPolicy: same-origin
+            Override: true
+          ContentSecurityPolicy:
+            ContentSecurityPolicy: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+            Override: true
+
+  # The API: JSON, and a few small pages (the owner's withdraw page and dashboard, the email links' pages) with inline
+  # styles and a form that posts to itself. Override false where the function sets its own (the dashboard's stricter
+  # CSP, the pages' no-referrer), which then wins.
+  ApiHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub '${AWS::StackName}-api'
+        Comment: Ya Entendi API and sign-in
+        SecurityHeadersConfig:
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 31536000
+            IncludeSubdomains: false
+            Preload: false
+            Override: true
+          ContentTypeOptions:
+            Override: true
+          FrameOptions:
+            FrameOption: DENY
+            Override: true
+          ReferrerPolicy:
+            ReferrerPolicy: same-origin
+            Override: false
+          ContentSecurityPolicy:
+            ContentSecurityPolicy: "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+            Override: false
+
   OriginAccessControl:
     Type: AWS::CloudFront::OriginAccessControl
     Properties:
@@ -571,6 +735,7 @@ Resources:
           AllowedMethods: [GET, HEAD]
           # AWS managed policy "CachingOptimized"
           CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          ResponseHeadersPolicyId: !Ref SiteHeaders
         CacheBehaviors:
           - PathPattern: /auth/*
             TargetOriginId: api
@@ -579,6 +744,7 @@ Resources:
             # AWS managed policies "CachingDisabled" and "AllViewerExceptHostHeader"
             CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
             OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+            ResponseHeadersPolicyId: !Ref ApiHeaders
           - PathPattern: /api/*
             TargetOriginId: api
             ViewerProtocolPolicy: https-only
@@ -586,6 +752,15 @@ Resources:
             # AWS managed policies "CachingDisabled" and "AllViewerExceptHostHeader"
             CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
             OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+            ResponseHeadersPolicyId: !Ref ApiHeaders
+          - PathPattern: /preview/*
+            TargetOriginId: site
+            ViewerProtocolPolicy: redirect-to-https
+            Compress: true
+            AllowedMethods: [GET, HEAD]
+            # AWS managed policy "CachingOptimized", as the default behaviour
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            ResponseHeadersPolicyId: !Ref PreviewHeaders
         # A path that is not in the bucket answers 403 through the origin access control: a short Spanish page
         # with the right status instead of the storage's XML. Only 403, so the API's own 404 answers stay JSON.
         CustomErrorResponses:
@@ -697,3 +872,7 @@ Outputs:
     Value: !Ref PushTable
   MetricsTable:
     Value: !Ref MetricsTable
+  SiteHeadersPolicy:
+    Value: !Ref SiteHeaders
+  MonthlyBudgetName:
+    Value: !Ref MonthlyBudget
