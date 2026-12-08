@@ -135,6 +135,13 @@
   const bare = es => normText(es).trim().replace(/^(los|las|el|la|un|una|mi|mis) /, '');
   /* Answers the learner already gave in their own words, for the slots of this lesson that have no answer yet:
      {slot id: the value to store}. */
+  /* A slot whose phrases ask what the learner's own words answer: what they use, like or do, said of themselves, today
+     («I use {tool}.», «My favorite team is {team}.»). A slot of what they want to learn, do not know, a second or a
+     first one, another person's, a past day's or an opinion is never filled from their words: «…SQL, Python…» gave
+     «No conozco Python.» and «Quiero aprender Python.» (learner A's tester, A-2). */
+  const OWN_SAY = /^(?:(?:yes, i do\. |yes, |today, |now )?i(?: (?:really |usually |always )?(?:use|like|love|play|work with|watch|listen to|follow|support)\b|'m a fan of\b|'m \{x\})|my favou?rite [a-z ]+ is \{x\})/i;
+  const ownSlot = (lesson, id) => { const ps = ((lesson && lesson.phrases) || []).filter(p => slotsIn(p.en).includes(id));
+    return ps.length > 0 && ps.every(p => { const t = p.en.replace('{' + id + '}', '{x}'); return OWN_SAY.test(t) && !NOT_RE.test(t) && !/\b(?:too|first)\b/i.test(t); }); };
   function prefillSlots(lesson, about, known) {
     const t = normText(about || ''), facts = aboutFacts(about), out = {};
     if (!t.trim() || !lesson) return out;
@@ -155,6 +162,7 @@
         const proper = /^[A-ZÑÁÉÍÓÚ]/.test(o.es), full = normText(o.es), b = bare(o.es);
         let at = -1;
         if (proper) {
+          if (!ownSlot(lesson, s.id)) continue;
           at = t.indexOf(full);
           for (const a of TEAM_ALIASES[o.es.toLowerCase()] || []) if (at < 0) at = t.indexOf(' ' + a + ' ');
         } else if (likeSlots.has(s.id)) at = b.includes(' ') ? t.indexOf(' ' + b + ' ') : LIKES.test(t) ? t.indexOf(full) : -1;   // two words are enough on their own
@@ -168,6 +176,9 @@
       }
       if (best) out[s.id] = optKey(best.o);
     }
+    // never one answer in two slots of a lesson («Uso Python.» and «También uso Python.»): the first keeps it
+    const seen = new Set();
+    for (const k of Object.keys(out)) { if (seen.has(out[k])) delete out[k]; else seen.add(out[k]); }
     return out;
   }
   // The answer to a topic's gate, when the learner already said it: they have a pet.

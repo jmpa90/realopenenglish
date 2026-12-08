@@ -215,6 +215,20 @@ test('what the learner already wrote is read: the pet, its name, its sex, the te
   assert.deepStrictEqual(YE.learnerWord(lesson('soccer-1')), ['solo', 'sola']);
   assert.strictEqual(YE.doorDefaults('').pace, 3, 'a learner who was not asked gets the gentlest start');
 });
+test('her words fill only what they answer: what she uses, likes or does, never its opposite or someone else\'s (A\'s tester, A-2)', () => {
+  const lesson = n => YE.lessonFor(JSON.parse(fs.readFileSync(path.join(root, 'content', 'lessons', n + '.json'), 'utf8')), 'she');
+  const words = 'marketing digital, música clásica, gatos, certificación de AWS, análisis de datos, SQL, Python, cocinar, oficina, viajar, series';
+  const pre = n => YE.prefillSlots(lesson(n), words, {});
+  assert.deepStrictEqual(pre('data-science-1'), { tool: 'Python' }, '«Uso Python.»');
+  assert.deepStrictEqual(pre('programming-13'), { tech: 'Python' }, '«Sí. Uso Python.», never «No conozco Python.»');
+  for (const n of ['data-science-3', 'data-science-4', 'data-science-11', 'data-science-21', 'data-science-47', 'programming-3', 'programming-11', 'programming-21', 'programming-49'])
+    assert.deepStrictEqual(pre(n), {}, n + ': what she wants to learn, a second one, a first one, someone else\'s, an opinion');
+  assert.deepStrictEqual(pre('data-science-51'), { tool: 'Python' }, '«Hoy uso mucho Python.» only');
+  // never one answer in two slots of a lesson
+  const two = { slots: [{ id: 'a', type: 'choice', options: [{ en: 'Python', es: 'Python' }] }, { id: 'b', type: 'choice', options: [{ en: 'Python', es: 'Python' }] }],
+    phrases: [{ en: 'I use {a}.', es: 'Uso {a}.' }, { en: 'I work with {b} every day.', es: 'Trabajo con {b} todos los días.' }] };
+  assert.deepStrictEqual(YE.prefillSlots(two, words, {}), { a: 'Python' });
+});
 test('slots: reserved slots, él o ella, o/a endings', () => {
   const f5 = lesson('formula1-5');
   const she = YE.valuesFor(f5, { buddy: 'Ana', 'pron:buddy': 'she', relation: 'friend', trait: 'funny', buddyteam: 'Audi' }, { name: 'Camila' });
