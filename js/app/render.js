@@ -6,6 +6,7 @@
 const icon = n => `<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;
 // «Mi bitácora» is the tab that was «Mi avance» (docs/ux-bitacora.md): its view keeps the name 'avance'.
 const NAV = [['hoy', 'sun', 'Hoy'], ['frases', 'message-circle', 'Mis frases'], ['avance', 'book-open', 'Mi bitácora'], ['yo', 'user', 'Sobre mí']];
+let drawnHtml = '';   // the screen's own markup as last drawn: a redraw that would change nothing is skipped (boot.js, readRest)
 function render(keepScroll) {
   const y = window.scrollY, act = document.activeElement, v0 = $('view');
   // A tap that only changes this screen keeps the keyboard where it was (tester round 2): on the same control, on
@@ -14,7 +15,7 @@ function render(keepScroll) {
   const nextOn = !!v0.querySelector('#next:not([disabled]), #cnext');
   ui.drawnOn = today();   // a screen drawn on another day is drawn again when the page shows again (storage.js, dayCheck)
   $('view').dataset.v = ui.view;   // the screen's name, for its layout
-  $('view').innerHTML = (views[ui.view] || (() => ''))();
+  $('view').innerHTML = drawnHtml = (views[ui.view] || (() => ''))();
   // A postcard waiting to be pinned, and then its «Continuar», are the end of a class (docs/ux-bitacora.md): its way on
   // is in the bar, as in a class (tester round 4, p7).
   const tabs = user && NAV.some(n => n[0] === ui.view) && !$('view').querySelector('#pin, #doneNext');

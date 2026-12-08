@@ -25,8 +25,10 @@ async function readRest(plan) {
   await new Promise(ok => setTimeout(ok, 800));
   await Promise.all([one(), one()]);
   lessonsIn = true;
+  // Drawn again only when the screen would show something new (a redraw moves the focus: tester army, a walk's check),
+  // and never while something is being typed.
   const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
-  if (user && !typing && ['hoy', 'frases', 'avance'].includes(ui.view)) render(true);
+  if (user && !typing && ['hoy', 'frases', 'avance'].includes(ui.view) && (views[ui.view] || (() => ''))() !== drawnHtml) render(true);
 }
 async function startApp(flash) {
   genRefresh();   // the learner's interest without a topic of its own: asked for, and home says what became of it
