@@ -16,6 +16,6 @@ module.exports = {
     const fish = await page.locator('#handoffText').evaluate(e => e.textContent);
     has(fish, '1. I like fishing. = '); has(fish, 'Lo que conté de mí: "Me gusta la pesca"');
     await page.context().close(); page = T.page = await open(browser);
-    await firstRun(page, { name: 'Rosa', about: 'xyzzy qwerty plugh', pick: ['cooking'], expectTopics: 'Todavía no tengo clases sobre «Xyzzy qwerty plugh»' });
+    await firstRun(page, { name: 'Rosa', about: 'xyzzy qwerty plugh', pick: ['cooking'], expectTopics: 'Todavía no hay clases sobre «Xyzzy qwerty plugh»' });
   }
 };

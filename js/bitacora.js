@@ -174,7 +174,8 @@
     fr: { name: 'Me acordé', hint: 'Aparece cuando recuerdas por primera vez una frase de otro día.',
       line: e => (e.p ? `Te acordaste de «${e.p}», ${e.n === 1 ? 'de ayer' : `de hace ${e.n} días`}.` : 'Te acordaste de una frase de otro día.') },
     mo: { name: 'Inglés de verdad', hint: 'Aparece cuando anotas un momento en que usaste inglés de verdad.', line: () => 'Anotaste un momento con inglés de verdad.' },
-    tu: { name: 'Conversaste con tu profe', hint: 'Aparece después de conversar con tu profe.', line: () => 'Conversaste con tu profe por voz.' },
+    // named as the class's offer names it: «tu profe» meant nothing to a learner who never met one (tester B-17)
+    tu: { name: 'Conversaste con el profesor automático', hint: 'Aparece después de conversar por voz con el profesor automático, si quieres probarlo al final de una clase.', line: () => 'Conversaste por voz con el profesor automático.' },
     bk: { name: 'De vuelta a tus frases', hint: 'Aparece cuando vuelves a tus clases después de unos días.', line: () => 'Volviste a tus frases.' } };
   // When several happened: first one the learner has no edition of yet (tester round 4, m3: the first kinds came nearly
   // every class, and the last three never), then the one that says most about learning (cl: old classes only).

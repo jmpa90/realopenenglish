@@ -179,14 +179,14 @@ module.exports = {
     await check('Mis temas after her own words');
     hasNot(await add('fútbol', '«Fútbol» → lo vemos en'), 'clases propias', 'the topic itself: nothing more is asked for');
     await add('fotografía', '«Fotografía» → lo vemos en', 'la fotografía', 'clases generales');
-    await add('corretaje de propiedades', '«Corretaje de propiedades» → todavía no tengo clases sobre eso', 'Lo anotamos');
+    await add('corretaje de propiedades', '«Corretaje de propiedades» → todavía no hay clases sobre eso', 'Lo anotamos');
     await check('Mis temas with words that matched nothing');
     p = await stored(page);
     assert.deepStrictEqual([p.topics, p.interests], [['health', 'office', 'soccer'], ['photography']]);
     assert.deepStrictEqual(p.own.map(o => [o.w, o.t, o.b]), [['Psicología', 'health', 1], ['Marketing digital', 'office', 1], ['Fútbol', 'soccer', 0], ['Fotografía', 'row:photography', 0], ['Corretaje de propiedades', '', 1]]);
     await btn(page, 'Listo', true);
     t = await page.locator('#ownList').innerText();
-    for (const s of ['«Psicología» → lo vemos en', '«Marketing digital» → lo vemos en', '«Corretaje de propiedades» → todavía no tengo clases sobre eso']) has(t, s);
+    for (const s of ['«Psicología» → lo vemos en', '«Marketing digital» → lo vemos en', '«Corretaje de propiedades» → todavía no hay clases sobre eso']) has(t, s);
     await check('Sobre mi with everything she wrote');
   }
 };

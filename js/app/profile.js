@@ -64,7 +64,7 @@ views.yo = () => {
         <p><b>Mis frases en español se escriben</b></p>${pick('setG', L.LEARNER_G, s.g)}
         <p><b>El profesor de ChatGPT me trata de</b></p>${pick('setUsted', [[0, 'Tú'], [1, 'Usted']], s.usted === 1 || s.usted === 0 ? s.usted : '')}</details>
       ${mailCard()}
-      <div class="card"><h2>Mi cuenta</h2>${GUEST ? `<p class="small soft" id="guestNote">${standalone() ? 'Tu avance se guarda solo en este ícono, en este teléfono: si cambias de teléfono, se pierde.' : 'Tu avance se guarda solo en este navegador: si borras sus datos o cambias de teléfono, se pierde.'}${ui.google && !NO_GOOGLE ? ' Con una cuenta, queda guardado y te sigue a cualquier teléfono o computador.' : ''}</p>
+      <div class="card"><h2>Mi cuenta</h2>${GUEST ? `<p class="small soft" id="guestNote">${standalone() ? 'Tu avance se guarda solo en este ícono, en este teléfono: si cambias de teléfono, se pierde.' : 'Tu avance se guarda solo aquí, en este teléfono: si cambias de teléfono o borras el historial, se pierde.'}${ui.google && !NO_GOOGLE ? ' Con una cuenta, queda guardado y te sigue a cualquier teléfono o computador.' : ''}</p>
         ${ui.google && !NO_GOOGLE ? '<p><button class="btn btn-ghost full" data-a="toGoogle">Guardar mi avance con mi cuenta de Google</button></p>' : ''}
         <p><button class="link" data-a="wipe">Borrar mi perfil de este teléfono</button></p>`
       : `<p class="small soft">${esc((account && account.email) || '')}</p><p><button class="btn btn-ghost full" data-a="logout">Cerrar sesión</button></p>

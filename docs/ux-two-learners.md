@@ -47,7 +47,7 @@ What the first run does with each text typed alone (`js/own.js`: `placeText`, `f
 | guerra, la guerra, guerras | ⭐ la historia, three general classes | «Guerra» → lo vemos en ⭐ la historia, con tres clases generales. Si podemos, además te preparamos clases propias… | the row `history` |
 | historia de la guerra | the same | «Historia de la guerra» → … | the row `history`; home names it «Historia de la guerra» |
 | la segunda guerra mundial | the same (no longer ⚽ Fútbol for «mundial») | «Segunda guerra mundial» → … | the row `history` |
-| conspiraciones, teorías conspirativas | nothing matches: he chooses a topic to start | Todavía no tengo clases sobre «Conspiraciones». Lo anotamos y, si podemos, te las preparamos. | «Conspiraciones» |
+| conspiraciones, teorías conspirativas | nothing matches: he chooses a topic to start | Todavía no hay clases sobre «Conspiraciones». Lo anotamos y, si podemos, te las preparamos. | «Conspiraciones» |
 | el ruso que escribe ciencia ficción | 📚 Libros y lectura (no longer also the row of science) | «Ciencia ficción» → lo vemos en 📚 Libros y lectura. | nothing |
 | Asimov, Isaac Asimov | 📚 Libros y lectura | «Asimov» → … | nothing |
 

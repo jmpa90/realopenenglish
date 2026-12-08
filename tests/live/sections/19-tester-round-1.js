@@ -71,7 +71,7 @@ module.exports = {
     await tab(page, 'avance'); has(await view(page), 'en el trabajo, a una clienta');
     // reminder and storage note live in "Sobre mí"
     await tab(page, 'yo'); await a11y('sobre mi');
-    has(await page.locator('#reminder').innerText(), 'Recordatorio'); has(await page.locator('#guestNote').innerText(), 'solo en este navegador');
+    has(await page.locator('#reminder').innerText(), 'Recordatorio'); has(await page.locator('#guestNote').innerText(), 'solo aquí, en este teléfono');
     // another day, a learner whose dog died: no animal is suggested to her (tester round 2); under "Sobre mí" the
     // choice has neutral animals first and a way to say she has none
     await page.context().close(); page = T.page = await open(browser);

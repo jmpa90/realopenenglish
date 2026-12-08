@@ -47,7 +47,7 @@ module.exports = {
     });
     let t = await topicsScreen(page, 'Raúl', B_SAYS);
     for (const s of ['«Ciencia ficción» → lo vemos en', 'Libros y lectura', '«Historia de la guerra» → lo vemos en', 'la historia, con tres clases generales',
-      '«Conspiraciones» → todavía no tengo clases sobre eso', 'Lo anotamos']) has(t, s);
+      '«Conspiraciones» → todavía no hay clases sobre eso', 'Lo anotamos']) has(t, s);
     hasNot(t, 'la ciencia', 'science fiction is not the row of science'); hasNot(t, 'hechas a mano', 'said once, in the line');
     assert.strictEqual(await page.locator('#obFinds p').count(), 3, 'one line for each thing he wrote');
     await targets(page, 'topics of B');

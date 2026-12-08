@@ -202,7 +202,7 @@ function findLine(o) {
   if (ownHas(o)) return `«${esc(o.w)}» → tus clases propias de ${topicLabelPlain(o.n)}`;
   // The general classes are three (spec 7.5: the screen is honest about the limit).
   if (/^row:/.test(o.t)) { const r = C.interests.rows.find(x => 'row:' + x.id === o.t); return r ? `«${esc(o.w)}» → lo vemos en <span><span aria-hidden="true">⭐</span> ${esc(r.name_es)}</span>, con tres clases generales` : ''; }
-  if (!o.t) return `«${esc(o.w)}» → todavía no tengo clases sobre eso`;
+  if (!o.t) return `«${esc(o.w)}» → todavía no hay clases sobre eso`;   // one voice with «Lo anotamos» (tester B-17)
   return L.topicById(C.cat, o.t) ? `«${esc(o.w)}» → lo vemos en ${topicLabelPlain(o.t)}` : '';
 }
 /* What home says (GEN_SAID), in a few words under «Mis temas»: a request that is tried again says so there too (tester

@@ -75,7 +75,7 @@ const OB = {
     const stray = obFinds().filter(o => !o.t).map(o => `«${esc(o.w)}»`), list = stray.length > 1 ? stray.slice(0, -1).join(', ') + ' y ' + stray[stray.length - 1] : stray[0];
     const pronto = ob.topics.some(id => !hasAny(id)) || (rows.length && !hasAny('my-interest'));
     const first = firstTopic(), several = ob.topics.length + rows.length > 1;
-    return `${ob.unmatched ? `<h2 class="q">${list ? 'Elige un tema para empezar' : 'Elige tus temas'}</h2><p>Todavía no tengo clases sobre ${list || 'eso'}. Lo anotamos y, si podemos, te las preparamos.</p><p class="soft">Mientras tanto, elige lo que más se parezca a ti:</p>`
+    return `${ob.unmatched ? `<h2 class="q">${list ? 'Elige un tema para empezar' : 'Elige tus temas'}</h2><p>Todavía no hay clases sobre ${list || 'eso'}. Lo anotamos y, si podemos, te las preparamos.</p><p class="soft">Mientras tanto, elige lo que más se parezca a ti:</p>`
       : chosen ? '<h2 class="q">Tus clases van a tratar de:</h2>' : '<h2 class="q">Elige tus temas</h2><p class="soft">Toca los que más se parezcan a ti. Puedes elegir varios.</p>'}
         ${chosen ? `<div class="chips">${chosen}</div><p class="small soft">Toca un tema para quitarlo.</p>` : ''}
         ${said.length && !ob.unmatched ? `<div id="obFinds">${said.map(x => `<p class="small">${x}</p>`).join('')}</div>` : ''}
