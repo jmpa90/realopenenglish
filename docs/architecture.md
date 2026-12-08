@@ -25,10 +25,10 @@ use any); `boot.js` is last and publishes `window.YEApp` for `js/player.js`.
 | File | What | File | What |
 |---|---|---|---|
 | `state.js` | sample-week link, keys, helpers, learner, `C`, `ui`, `A`, `I`, `views` | `gate.js` | a topic's question before its first lesson |
-| `storage.js` | guest storage, profile API, `save` | `milestones.js` | moments |
+| `storage.js` | guest storage, profile API, `save`; an account's copy on the phone and its sends; the same learner in two tabs; a screen drawn on another day | `milestones.js` | moments |
 | `content.js` | content files, lessons for this learner, Tu repaso / Tu minuto | `home.js` | "Hoy" |
 | `speech.js` | voices, listening, copy | `progress.js` | "Mis frases" |
-| `render.js` | `render`, `go`, focus, click dispatch, back button | `profile.js` | "Sobre mí" |
+| `render.js` | `render`, `go`, focus, click dispatch and the second tap that does nothing, questions asked in the page, back button | `profile.js` | "Sobre mí" |
 | `landing.js` | landing and intro | `generated.js` | topics written for an interest; where the learner's own words went |
 | `setup.js` | first run | `sample.js` | the owner's sample week |
 | `classes.js` | classes done, references, what the tutor said | `boot.js` | entering, boot, `window.YEApp` |
