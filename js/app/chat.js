@@ -20,11 +20,26 @@ window.YEConv = (() => {
   const rate = () => (user && user.set && user.set.norm) || 1;
   // The line of chat i: the friend's question of turn i / 2, or the learner's answer to it.
   const lineAt = i => (i % 2 ? lines[i >> 1].a : lines[i >> 1].q);
-  // Says a line in its voice and calls back once it has ended, could not play, or another sound took its place.
+  /* Says a line in its voice and calls back once it has ended, could not play, or another sound took its place. A voice
+     note is fetched ahead and starts at once: one that has not begun after START ms, or has not ended after its own
+     length (about 0.6 s a word, at the learner's speed), is stopped, and the chat goes on in writing, the top line
+     saying so (logic tester, L-6: with the recordings stalled and the phone's voice silent, as inside WhatsApp, the chat
+     stood still 48 to 104 s with nothing to tap, under «Puedes seguir igual»). */
+  const START = 2500, END = 2500, PER_WORD = 600;
+  const silent = () => [AUDIO_NOTES.fail, AUDIO_NOTES.none, AUDIO_NOTES.quiet].includes(audio.note);
   function sayLine(st, line, voice, then) {
-    const key = { text: line.en, mode: 'normal' };
+    const key = { text: line.en, mode: 'normal' }, t0 = Date.now(), long = END + PER_WORD * line.en.split(/\s+/).length / Math.min(1, rate());
     window.YEApp.say([{ text: line.en, lang: 'en', rate: rate(), speed: 'normal', voice }], key);
-    const wait = () => { if (!mine(st)) return; if (audio.now === key) return void setTimeout(wait, 100); then(); };
+    let began = false;
+    const wait = () => {
+      if (!mine(st)) return;
+      began = began || kara.text === line.en;   // its words light up once the sound has begun (js/app/audio.js)
+      const on = audio.now === key;
+      if (on && Date.now() - t0 < (began ? long : START)) return void setTimeout(wait, 100);
+      if (on) stopSaying();
+      if (on || (!began && silent())) { st.mute = true; audioNote('chat'); }
+      then();
+    };
     setTimeout(wait, 100);
   }
   // The friend's turn: a moment of writing, then the voice note, which plays; then the two answers.
@@ -103,20 +118,21 @@ window.YEConv = (() => {
       msgs.push(bubble(lineAt(i), i % 2 === 1, (i === st.anim ? ' rise' : '') + (playing ? ' now' : ''), i));
     }
     if (st.phase === 'typing') msgs.push(`<li class="msg f typing" aria-hidden="true"><div class="bub"><i></i><i></i><i></i></div></li>`);
-    /* The two answers, under what to do. The question it answers is in the chat right above; on a very short screen,
-       where the chat has gone up by the time the answers are there, its Spanish takes the place of «¿Qué le contestas?»
-       (index.html, .chatq). VoiceOver hears both. */
+    /* The two answers, under what to do: to tap one (it is not said aloud, as in «Conversa»: learner B's tester, B-10).
+       The question it answers is in the chat right above; on a very short screen, where the chat has gone up by the
+       time the answers are there, its Spanish takes the place of «¿Qué le contestas?» (index.html, .chatq), and «Toca
+       la frase que le responde.» stays. VoiceOver hears all of it. */
     let ask = '';
     if (st.phase === 'pick') {
       const t = lines[st.t], two = st.flip[st.t] ? [t.w, t.a] : [t.a, t.w];
-      ask = `<div class="chatask"><p class="lead${st.no.length ? ' no' : ''}" id="chatAsk" tabindex="-1"><span class="chatq"><span class="vh">${FRIEND.name} te pregunta: </span>«${esc(t.q.es)}» </span><span class="chatdo">${st.no.length ? esc(WRONG) : '¿Qué le contestas?'}</span></p>
+      ask = `<div class="chatask"><p class="lead${st.no.length ? ' no' : ''}" id="chatAsk" tabindex="-1"><span class="chatq"><span class="vh">${FRIEND.name} te pregunta: </span>«${esc(t.q.es)}» </span><span class="chatdo">${st.no.length ? esc(WRONG) : '¿Qué le contestas?'}</span>${st.no.length ? '' : ' <span class="chattap">Toca la frase que le responde.</span>'}</p>
         <div class="stack chatopts" role="group" aria-labelledby="chatAsk">${two.map((l, k) => `<button class="opt chatopt${st.no.includes(k) ? ' no' : ''}" data-a="chatPick" data-v="${k}"${st.no.includes(k) ? ' disabled' : ''}>
           <span class="en">${esc(l.en)}</span><span class="es">${esc(l.es)}</span></button>`).join('')}</div></div>`;
     }
     // The end: what was done and «Escuchar la conversación» in the page, «Continuar» alone in the bar (the one way on).
     const end = st.phase !== 'done' ? '' : `<div class="fb ok" id="chatDone">✓ ${DONE}</div>
       <p class="chatall"><button class="btn btn-dark" id="chatAll" data-a="chatAll" data-t="chat-all" data-m="all">${icon('volume-2')}<span>Escuchar la conversación</span></button></p>${helpers.next()}`;
-    return `${helpers.head('Arma la conversación')}<div class="chathead"><img src="${FRIEND.face}" alt="" width="48" height="48"><p class="lead">${FRIEND.name}, tu amigo, te manda audios. Contéstale con tus frases.</p></div>
+    return `${helpers.head('Arma la conversación')}<div class="chathead"><img src="${FRIEND.face}" alt="" width="48" height="48"><p class="lead">${FRIEND.name}, tu amigo, te manda audios. Contéstale: toca una de tus frases.</p></div>
       <ol class="chat">${msgs.join('')}</ol>${ask}${end}`;
   }
   /* What just arrived comes into sight, over the bar when there is one: the newest line, and with it the two answers

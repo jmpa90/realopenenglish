@@ -108,6 +108,15 @@ by tapping the right one of two of their own phrases, which then plays. The chat
 the whole conversation can be heard in two voices. A wrong answer only steps back: it is struck out, the line over
 the answers says «Esa no le responde. Prueba la otra.», and nothing sounds.
 
+What to do is said as a tap, since 8 Dec 2026 (B's tester, B-10: «Contéstale con tus frases» read like «Conversa»,
+where the learner speaks): «Tomás, tu amigo, te manda audios. Contéstale: toca una de tus frases.» at the top, and
+«¿Qué le contestas? Toca la frase que le responde.» over the answers; on a very short screen the question's Spanish
+takes the place of «¿Qué le contestas?» and «Toca la frase que le responde.» stays. A voice note that has not begun
+2.5 s after it is asked for, or has not ended after its own length (2.5 s and 0.6 s a word), is stopped, and the chat
+goes on in writing with «Los audios no se escuchan, pero la conversación sigue: lee cada mensaje y elige tu
+respuesta.» at the top (logic tester, L-6: with the recordings stalled and the phone's voice silent, as inside
+WhatsApp, the chat stood still 48 to 104 s with nothing to tap, under «Puedes seguir igual»).
+
 **Nothing is written for it.** The prototype's chats were written by hand; these are built from the lesson
 (`js/chat.js`, `YEChat.plan`):
 
@@ -124,7 +133,16 @@ the answers says «Esa no le responde. Prueba la otra.», and nothing sounds.
   answer this one too. That rules out an answer inside the right one or containing it («I like history.» and «I like
   history a lot.»), a yes or no to a yes-or-no question («Yes, I do.» to «Do you read everything?»), and a line with
   every word the question's answer needs (its keywords; "can't" counts as "can"). With no such option the class keeps
-  its «Practica».
+  its «Practica». Since the testers of 8 Dec 2026 (content tester C-2, C-3), also never a line that fits any question
+  («Sorry? Slowly, please.», «Can you repeat that, please?»), nor one that answers the question in its words or its
+  frame: every word a do/does/did question asks about («I like to cook for my family.» to «Do you like to cook?»), a
+  line on what the learner did to «What did you do last week?» («I cleaned the data.»), another «I didn't…» where the
+  answer is «I didn't…» («I didn't have time.» to «Did you finish the report?»), a line on the week to «How was your
+  week?» («I was busy last week.»). The plan is made as the class starts, before the class asks its questions; when
+  the step opens each wrong option is checked again with the learner's answers (`YEChat.check`): kept while it holds,
+  else the next one, else the «Practica» comes back. Over every lesson of sessions 1 to 28, both paces and both
+  persons, 442 of 492 classes keep the step; it leaves data science 8, 9, 10 and 15, programming 9, 10 and 15, office
+  10, travel 10, cooking 13 and 15, daily life 9, 13 and 15, and reading 15.
 - **The friend** is always Tomás («tu amigo»), because the second voice is a man's. His portrait is an Open Peeps bust
   (CC0) from the prototypes' people (`assets/people/amigo.svg`), and he is no one real.
 
@@ -197,6 +215,8 @@ rebuilt with the steps it had, and it resumes on the same step: walk section 61 
   «Practica» it replaces, and two or three questions.
 - `tests/live/sections/61-arma-conversacion.js`: B's class 2 at 390×664, 375×548 and 320×449, at the phone's own size
   and with «Muy grande», as listed above, plus the old saved class and reduced motion.
+- `tests/live/sections/62-names-and-voices.js`: the step says to tap, and with its recordings stalled and the phone's
+  voice silent it goes on, one line at a time (the whole chat in under 20 s), never under «Puedes seguir igual».
 
 **Left as they are:**
 - At 213×379 with «Muy grande» (Display Zoom and a page zoom of 150 %), the first line of the question's Spanish over
@@ -205,8 +225,8 @@ rebuilt with the steps it had, and it resumes on the same step: walk section 61 
   over the one answer left (the question for VoiceOver only), and the answer struck out keeps its English only, so
   both fit there; with the question added, they started up to 85 px off the screen.
 - The learner's answers are in the first voice, a woman's, also for B. The render has no man's voice for them yet.
-- The wrong option is chosen by its words, not by its meaning. Lines that ask to repeat («Sorry? Slowly, please.»,
-  week 3) count as answers, as the lessons have them.
+- The wrong option is chosen by its words and a few frames, not by its meaning. A line that asks to repeat («Sorry?
+  Slowly, please.», week 3) is never the wrong option, but it stays a right answer where the lesson has it as one.
 
 ## What changed, step by step
 

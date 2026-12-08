@@ -48,7 +48,9 @@ const AUDIO_NOTES = {
   fail: 'No se pudo reproducir el sonido. Lee la línea azul: así suena. Puedes seguir.',
   quiet: 'Si no suena, sube el volumen y quita el modo silencio. Puedes seguir igual.',
   tap: 'Toca el botón de escuchar para oírla.',
-  es: 'Tu teléfono no tiene una voz en inglés: puede sonar con acento. Puedes seguir igual.'
+  es: 'Tu teléfono no tiene una voz en inglés: puede sonar con acento. Puedes seguir igual.',
+  // «Arma la conversación» when a voice note does not sound: the chat goes on by itself (js/app/chat.js, sayLine).
+  chat: 'Los audios no se escuchan, pero la conversación sigue: lee cada mensaje y elige tu respuesta.'
 };
 const audio = { now: null, note: '', noteT: 0, live: null, cancelAt: 0 };
 /* Stops the phone's voice, only when it is speaking, and remembers when: a phrase spoken right after a cancel is

@@ -16,7 +16,11 @@
      - the wrong option of a question is the answer of another question of the conversation, the next one first, that
        does not also answer it: not inside the right answer and the right answer not inside it, no yes or no to a
        question answered yes or no, and not every word the question's answer needs (its keywords; "can't" counts as
-       "can");
+       "can"); nor a line that fits any question («Sorry? Slowly, please.»), nor one that answers it in the same
+       words or frame («I like to cook for my family.» to «Do you like to cook?», «I cleaned the data.» to «What did
+       you do last week?», «I didn't have time.» to «Did you finish the report?», «I was busy last week.» to «How was
+       your week?»: the content tester, C-3). As the step opens it is checked again with the answers the learner gave
+       in the class (check): the step's «Practica» comes back when no option is left (C-2);
      - it takes the place of one «Practica» of the core where the learner taps one of the options (choose_phrase
        first, then choose_meaning, then fill_gap) on a phrase that answers one of its questions, so a class keeps its
        number of steps.
@@ -45,11 +49,51 @@
      needs (its keywords, which js/player.js gives the microphone). In a question with "what", "when", "how"… a keyword
      that only repeats the question («When do you read?»: "read") or is its verb («How was the story?»: "was") says
      nothing about the answer, so it is left out. */
-  function answers(q, line) {
-    const w = words(line).map(base), has = new Set(w), yn = yesNo(q.en), asked = new Set(words(q.en).map(base));
+  /* q: the question ({en, keywords}); right: its answer, which the lines below need (none: the first two rules only). */
+  function answers(q, line, right) {
+    const w = words(line).map(base), has = new Set(w), yn = yesNo(q.en), qw = words(q.en).map(base), asked = new Set(qw);
     if (yn && (w[0] === 'yes' || w[0] === 'no')) return true;
     const need = (q.keywords || []).map(k => base(String(k).toLowerCase())).filter(k => yn || (!AUX.has(k) && !asked.has(k)));
-    return need.length > 0 && need.every(k => has.has(k));
+    if (need.length > 0 && need.every(k => has.has(k))) return true;
+    if (right == null) return false;
+    const lw = words(line), rw = words(right), said = x => forms(x).some(f => has.has(f));
+    // «Do you like to cook?»: a line with every word it asks about is a yes («I like to cook for my family.»)
+    const about = qw.filter(x => !SMALL.has(x) && !/^\{/.test(x));
+    if (yn && /^(do|does|did)$/.test(qw[0]) && about.length && about.every(said)) return true;
+    // «Did you finish?» answered «I didn't…»: another «I didn't…» is a no as well («I didn't have time.»)
+    if (yn && /n't$/.test(rw[1] || '') && rw[0] === lw[0] && rw[1] === lw[1]) return true;
+    // «What did you do last week?»: any line on what the learner did, in the frame of the answer («I cleaned the
+    // data.»); «What do you do?» alone asks for a job
+    const you = qw.indexOf('you'), rest = you < 0 ? [] : qw.slice(you + 1);
+    if (qw[0] === 'what' && rest.includes('do') && !(rest.length === 1 && qw[1] !== 'did') && frame(right) && frame(line) === frame(right)) return true;
+    // «How was your week?»: a line on how the week was («I was busy last week.»)
+    const m = /^how (?:was|is|were|are) (?:your|the|my) ([a-z]+)/.exec(qw.join(' '));
+    return !!m && said(m[1]) && w.some(x => /^(was|is|were|are|it's|i'm)$/.test(x));
+  }
+  // A line that asks to repeat or to slow down fits any question: never the wrong option.
+  const REPAIR = /^(?:sorry|pardon)\?|\bslowly,? please\b|\b(?:say|repeat) that\b|^i (?:don't|didn't) understand(?:[.!]|$)/i;
+  // The words a question asks about: not who asks, its helpers, articles or prepositions.
+  const SMALL = new Set([...AUX, 'you', 'your', 'i', 'me', 'my', 'it', "it's", 'we', 'our', 'they', 'their', 'them', 'he', 'she', 'his', 'her', 'what', "what's", 'when',
+    'where', 'who', "who's", 'why', 'how', 'which', 'a', 'an', 'the', 'this', 'that', 'to', 'for', 'of', 'in', 'on', 'at', 'with', 'about', 'from', 'by', 'and',
+    'or', 'there', "there's", 'any', 'some']);
+  // A word and its regular forms: "cook", "cooks", "cooked", "cooking".
+  const forms = w => [w, w + 's', w + 'es', w + 'd', w + 'ed', w + 'ing', w.replace(/e$/, 'ing'), w.replace(/y$/, 'ied')];
+  const PAST = new Set(['made', 'went', 'had', 'was', 'were', 'ate', 'saw', 'took', 'got', 'did', 'wrote', 'bought', 'sat', 'slept', 'came', 'met', 'gave',
+    'found', 'left', 'felt', 'kept', 'spent', 'told', 'thought', 'lost', 'ran', 'drank', 'drove', 'sent', 'won', 'heard', 'paid', 'sang', 'swam', 'taught',
+    'brought', 'built', 'fell', 'forgot', 'knew', 'rode', 'said', 'sold', 'spoke', 'stood', 'understood', 'woke', 'wore', 'began', 'broke', 'caught', 'chose',
+    'drew', 'flew', 'grew', 'meant', 'became']);
+  const ADV = new Set(['usually', 'always', 'often', 'never', 'sometimes', 'really', 'also', 'still', 'just', 'almost', 'only', 'even', 'already']);
+  /* How a line about the learner is said: 'going' («I'm going to…»), 'past' («I made…»), its helper when it says how
+     («can», "don't", 'want'…), else 'now' («I cook…», «I like to go to the park.»); '' when it is not about I or we. */
+  function frame(line) {
+    const w = words(line);
+    if (!/^(i|we|i'm|we're)$/.test(w[0] || '')) return '';
+    if (/\bgoing to\b/.test(w.join(' '))) return 'going';
+    let k = 1;
+    while (ADV.has(w[k]) && k < w.length - 1) k++;
+    const v = w[k] || '';
+    if (/^(can|can't|will|won't|would|should|must|want|wants|need|needs|have|has|don't|didn't|am|was|were)$/.test(v)) return v;
+    return /ed$/.test(v) || PAST.has(v) ? 'past' : 'now';
   }
 
   /* Every way a line can be said once the class has asked what it still asks: the values known, and each option of a
@@ -69,16 +113,36 @@
   }
 
   // The wrong option of question t: the answer of another question, the next one first, that does not answer t too.
-  function wrongFor(qs, t, phrase, V) {
-    const q = qs[t], right = words(L.effective(phrase(q.answer), V).en);
-    for (let k = 1; k < qs.length; k++) {
-      const other = qs[(t + k) % qs.length];
-      if (other.answer === q.answer) continue;
-      const line = L.effective(phrase(other.answer), V).en, cand = words(line);
-      if (inside(right, cand) || inside(cand, right) || answers(q, line)) continue;
-      return other.answer;
-    }
+  // keep: the one planned, kept while it still fits (check).
+  function wrongFor(qs, t, phrase, V, keep) {
+    const q = qs[t];
+    if (keep && fits(q, keep, phrase, V)) return keep;
+    for (let k = 1; k < qs.length; k++) { const other = qs[(t + k) % qs.length]; if (fits(q, other.answer, phrase, V)) return other.answer; }
     return null;
+  }
+  // A line with the values known so far (a slot not answered yet stays {slot}).
+  const en = (item, V) => L.sentence(L.effective(item, V).en, V.en);
+  // Whether the answer `w` may be the wrong option of question q.
+  function fits(q, w, phrase, V) {
+    if (!w || w === q.answer || !phrase(w) || !phrase(q.answer)) return false;
+    const right = en(phrase(q.answer), V), line = en(phrase(w), V), rw = words(right), cw = words(line);
+    return !REPAIR.test(line) && !inside(rw, cw) && !inside(cw, rw) && !answers({ en: en(q, V), keywords: q.keywords }, line, right);
+  }
+  /* The plan as its step opens, with the answers the learner gave in the class since it was made (content tester, C-2):
+     each wrong option checked again, kept while it still fits, else the next that does («I'm going to read tomorrow.»
+     answers «What are you reading this weekend?» once "read" is what they chose for tomorrow). null when a turn has no
+     option left, or the lesson changed: the player shows the «Practica» the step took the place of. */
+  function check(p, lesson, V) {
+    if (!p || !Array.isArray(p.turns) || !lesson) return null;
+    const phrase = id => (lesson.phrases || []).find(x => x.id === id), qs = p.turns.map(t => (lesson.dialogue || []).find(x => x && x.id === t.q));
+    if (qs.some((q, t) => !q || q.answer !== p.turns[t].a)) return null;
+    const turns = [];
+    for (let t = 0; t < qs.length; t++) {
+      const w = wrongFor(qs, t, phrase, V, p.turns[t].w);
+      if (!w) return null;
+      turns.push(Object.assign({}, p.turns[t], { w }));
+    }
+    return Object.assign({}, p, { turns });
   }
 
   // The «Practica» of the core it takes the place of: a choice on a phrase that answers one of its questions; -1 when none.
@@ -127,5 +191,5 @@
   // of their own has none): else the step is not shown, and the «Practica» it replaced is.
   const recorded = (ls, has) => !!ls && ls.length >= MIN && ls.every(t => t.q.ok && t.a.ok && t.w.ok && has(t.q.en, 'b') && has(t.a.en, 'a'));
 
-  return { plan, lines, recorded, sayings, wrongFor, exerciseFor, words, inside, base, MIN, MAX, CHOICE };
+  return { plan, check, lines, recorded, sayings, wrongFor, answers, frame, REPAIR, exerciseFor, words, inside, base, MIN, MAX, CHOICE };
 });

@@ -635,10 +635,10 @@
         ${sayArea(keywords, SAY_IT)}</div>`;
     },
     hear: () => window.YEHear.html(P.lesson.listen, P.st, { noVoice: noVoice(), canPlay: !!App.synth || !noVoice(), play: App.playBtn, next: nextBtn }),
-    // «Arma la conversación» (js/app/chat.js). A line that is not a recording after all (an answer written with «Otro»):
-    // the «Practica» it took the place of comes here instead, so nothing plays in the phone's voice.
+    // «Arma la conversación» (js/app/chat.js). A line that is not a recording after all (an answer written with «Otro»), or
+    // no wrong option left with the class's answers (YEChat.check): the «Practica» it took the place of comes here instead.
     chat: s => {
-      const ls = window.YEChat && window.YEConv ? YEChat.lines(P.chat, P.lesson, V()) : null;
+      const ls = window.YEChat && window.YEConv ? YEChat.lines(YEChat.check(P.chat, P.lesson, V()), P.lesson, V()) : null;
       if (!ls || !YEChat.recorded(ls, App.audioHas)) { s.t = 'ex'; s.ext = false; return SCREEN.ex(s); }
       return window.YEConv.html(ls, P.st, { head, next: nextBtn, tell });
     },

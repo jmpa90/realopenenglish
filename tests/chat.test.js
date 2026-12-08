@@ -156,4 +156,58 @@ test('two questions at least, three at most, from the core only', () => {
   assert.ok(!CH.recorded(null, has));
 });
 
+test('a line that fits any question («Sorry? Slowly, please.») is never the wrong option (content tester, C-3)', () => {
+  for (const r of ['Sorry? Slowly, please.', 'Can you speak slowly, please?', 'Can you say that again, please?', 'Can you repeat that, please?', "I didn't understand.", "I don't understand. I speak Spanish."]) assert.ok(CH.REPAIR.test(r), r);
+  for (const r of ["I don't understand this chart.", 'Sorry, I can\'t talk now.', 'I read slowly.']) assert.ok(!CH.REPAIR.test(r), r);
+  // B's reading 15 and daily life 15: two questions, and the other answer is the repair line the class teaches
+  for (const id of ['reading-15', 'daily-life-15', 'cooking-15', 'programming-15']) assert.strictEqual(setup(id, {}).plan, null, id);
+  // with three questions another answer takes its place: «I like old songs.» for «Where do you listen to them?»
+  const m15 = setup('music-15', {}, { five: true, g: 'she' });
+  assert.ok(m15.plan, 'music 15 with five phrases');
+  assert.ok(m15.plan.turns.every(t => !CH.REPAIR.test(m15.lesson.phrases.find(x => x.id === t.w).en)), 'no repair line offered as wrong');
+});
+
+test('two answers about the same thing that answer either question: no step, or another wrong option (content tester, C-3)', () => {
+  // A's path: data science 8 to 10, programming 10, cooking 13 (core of three phrases)
+  for (const id of ['data-science-8', 'data-science-9', 'data-science-10', 'programming-10', 'cooking-13']) assert.strictEqual(setup(id, {}, { g: 'she' }).plan, null, id);
+  const q = (en, keywords) => ({ en, keywords: keywords || [] });
+  assert.ok(CH.answers(q('Do you like to cook?', ['yes', 'love']), 'I like to cook for my family.', 'Yes, I do. I love to cook.'), 'a yes in the same words');
+  assert.ok(CH.answers(q('What did you do last week?', ['made']), 'I cleaned the data.', 'I made a chart last week.'), 'what I did');
+  assert.ok(CH.answers(q('Did you finish the report?', ["didn't", 'finish']), "I didn't have time.", "I didn't finish the report."), 'a no');
+  assert.ok(CH.answers(q('How was your week?', ['was', 'week']), 'I was busy last week.', 'It was a busy week.'), 'how the week was');
+  // what still may be the wrong option: «What do you do?» asks for a job; a past line to a present question; another verb
+  assert.ok(!CH.answers(q('What do you do?'), 'I use Python.', "I'm a data analyst."));
+  assert.ok(!CH.answers(q('What did you do last week?'), 'I have a meeting this week.', 'I made a chart last week.'));
+  assert.ok(!CH.answers(q('Who do you cook for?', ['cook']), 'I like to cook.', 'I cook for my family.'));
+  assert.ok(!CH.answers(q('Can you read in English?', ['can', 'read']), 'I want to read a book in English.', 'I can read a little in English.'));
+  assert.ok(!CH.answers(q('How was the story?', ['was']), 'My favorite part was the end.', 'It was a great story.'));
+  // A with all five phrases: cooking 13 asks three questions, and «Do you like to cook?» gets «I can teach you…»
+  const c13 = setup('cooking-13', {}, { five: true, g: 'she' });
+  assert.deepStrictEqual(c13.plan.turns.map(t => [t.q, t.w]), [['q1', 'p5'], ['q2', 'p5'], ['q3', 'p2']]);
+});
+
+test('as the step opens, the wrong options are checked again with the answers given in the class (content tester, C-2)', () => {
+  // B's reading 11: planned before he says what he does tomorrow; «I'm going to read tomorrow.» then answers «What are
+  // you reading this weekend?» too, and the next answer takes its place
+  const r11 = setup('reading-11', {});
+  assert.deepStrictEqual(r11.plan.turns.map(t => t.w), ['p2', 'p3', 'p1']);
+  const V = L.valuesFor(r11.lesson, { nextread: 'my book', tplan: 'read', nextkind: 'a novel' }, { name: 'Mateo' });
+  const now = CH.check(r11.plan, r11.lesson, V);
+  assert.deepStrictEqual(now.turns.map(t => t.w), ['p3', 'p3', 'p1'], 'p2 no longer fits the first question');
+  assert.deepStrictEqual(CH.lines(now, r11.lesson, V)[0].w.en, 'My next book is a novel.');
+  const other = L.valuesFor(r11.lesson, { nextread: 'my book', tplan: 'rest', nextkind: 'a novel' }, { name: 'Mateo' });
+  assert.deepStrictEqual(CH.check(r11.plan, r11.lesson, other), r11.plan, 'kept as planned while it fits');
+  // music 8: «It was great.» inside «It was great music.»
+  const m8 = setup('music-8', {}, { g: 'she' }), V8 = L.valuesFor(m8.lesson, { wasat: 'at a concert', itwas: 'great', muswas: 'great' }, { name: 'Mateo' });
+  assert.strictEqual(CH.lines(CH.check(m8.plan, m8.lesson, V8), m8.lesson, V8)[1].w.en, 'I was at a concert last week.');
+  // B's reading 2 (two questions): «It's easy to read.» answers «Do you read every day?»: nothing is left, the «Practica»
+  const r2 = setup('reading-2', {});
+  assert.ok(r2.plan);
+  assert.strictEqual(CH.check(r2.plan, r2.lesson, L.valuesFor(r2.lesson, { often: 'every day', feel: 'easy to read' }, { name: 'Mateo' })), null);
+  assert.ok(CH.check(r2.plan, r2.lesson, L.valuesFor(r2.lesson, { often: 'every day', feel: 'interesting' }, { name: 'Mateo' })));
+  // a plan whose lesson changed under it
+  assert.strictEqual(CH.check({ turns: [{ q: 'q1', a: 'p9', w: 'p2' }, { q: 'q2', a: 'p2', w: 'p1' }] }, r2.lesson, r2.V), null);
+  assert.strictEqual(CH.check(null, r2.lesson, r2.V), null);
+});
+
 console.log(`\nchat: ${n} tests passed`);
