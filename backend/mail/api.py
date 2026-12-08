@@ -6,8 +6,9 @@ Signed in (the session cookie; x-roe header on writes, like every other write of
   PUT  /api/mail/digest   {"ph": [{"en", "es", "say", "a"}], "days", "name"}: the weekly email's material
 Signed links from the emails (no session, no x-roe header: the signature is the proof):
   GET|POST /api/mail/confirm       a page with one button (a scanner that opens links confirms nothing); POST confirms
-  GET      /api/mail/unsubscribe   stops that list at once (one tap) and says so
-  POST     /api/mail/unsubscribe   RFC 8058 one-click, what a mail app's own "unsubscribe" button sends
+  GET      /api/mail/unsubscribe   a page with one button (a scanner that opens links unsubscribes nobody)
+  POST     /api/mail/unsubscribe   the button: stops that list and says so; or RFC 8058 one-click, what a mail app's
+                                   own "unsubscribe" button sends (body List-Unsubscribe=One-Click)
   GET|POST /api/mail/prefs         the preference page
 """
 import base64
@@ -42,8 +43,11 @@ def signed(event, method, path, mcfg, store, mailer, now=None):
         acct = links.read(mcfg, "unsub", q)
         if not acct:
             return pages.invalid()
-        prefs.unsubscribe(store, acct, q["l"], now, how="one-click" if method == "POST" else "link")
-        if method == "POST":
+        if method == "GET":   # mail scanners open every link: only the button below unsubscribes (tester sec, S-13)
+            return pages.unsubscribe_ask(q)
+        one_click = form.get("List-Unsubscribe") == "One-Click"
+        prefs.unsubscribe(store, acct, q["l"], now, how="one-click" if one_click else "link")
+        if one_click:
             return {"statusCode": 200, "headers": {"cache-control": "no-store", "content-type": "text/plain; charset=utf-8"},
                     "body": "unsubscribed"}
         return pages.unsubscribed(q["l"], links.prefs(mcfg, acct))

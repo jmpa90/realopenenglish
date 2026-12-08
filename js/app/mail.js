@@ -26,7 +26,7 @@ function mailCard() {
   if (!m.email) return head + '<p class="small soft">Tu cuenta de Google no nos dio un correo verificado, así que no podemos escribirte.</p></div>';
   if (m.state === 'blocked') return head + `<p class="small soft">No podemos enviar correos a ${esc(m.email)}: uno anterior rebotó o se marcó como no deseado.</p></div>`;
   const note = MAIL.msg || (m.state === 'pending' ? `Te enviamos un correo a <b>${esc(m.email)}</b>. Toca «Sí, quiero recibirlos» en ese correo para empezar. Si no llega, revisa la carpeta de spam.`
-    : m.state === 'confirmed' && MAIL_LISTS.some(([k]) => m.lists[k]) ? `Te escribimos a ${esc(m.email)}. Cada correo trae un enlace para dejar de recibirlo con un toque.` : '');
+    : m.state === 'confirmed' && MAIL_LISTS.some(([k]) => m.lists[k]) ? `Te escribimos a ${esc(m.email)}. Cada correo trae un enlace para dejar de recibirlo, sin iniciar sesión.` : '');
   return head + `<p class="small soft">Si quieres, te escribimos a ${esc(m.email)}. Nada de publicidad, y lo apagas cuando quieras.</p>
     <div class="stack">${MAIL_LISTS.map(([k, label, hint]) => `<button class="opt ${m.lists[k] ? 'sel' : ''}" data-a="mailToggle" data-v="${k}" ${MAIL.busy ? 'disabled' : ''}><span>${label}<small>${hint}</small></span></button>`).join('')}</div>
     ${note ? `<div class="notice small" id="mailNote" role="status">${note}</div>` : ''}</div>`;

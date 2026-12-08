@@ -25,7 +25,9 @@ Once confirmed, switches apply at once. Every change is kept (`consent`: when, w
 
 **Leaving.** Every learner email has, in the footer and as `List-Unsubscribe` + `List-Unsubscribe-Post:
 List-Unsubscribe=One-Click` headers (RFC 2369/8058, what Gmail and Apple Mail use for their own button):
-- *Dejar de recibir…*: stops that list at once on a GET (one tap, no sign-in) and says so; the POST is the one-click;
+- *Dejar de recibir…*: opens a page with one button, no sign-in (a GET changes nothing, so a mail scanner that opens
+  every link unsubscribes nobody; tester sec, S-13); the button stops that list and says so. A POST with
+  `List-Unsubscribe=One-Click` is the RFC 8058 one-click;
   the confirmation email's link stops everything. It works even after email is switched off.
 - *Elegir qué correos recibo*: a preference page with three checkboxes, no sign-in (the signed link is the proof).
 Signed links (HMAC with `/realopenenglish/session-key`): unsubscribe and preferences never expire; confirmation lasts

@@ -142,10 +142,17 @@ class Flows(unittest.TestCase):
     def q(self, url):
         return dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
 
-    def test_one_tap_unsubscribe_link(self):
+    def test_unsubscribe_link_opens_a_page_with_one_button(self):
+        """A mail scanner opens every link: a GET only shows the button (tester sec, S-13); the button's POST, with the
+        link's own query, unsubscribes."""
         self.confirmed()
-        r = self.call("GET", "/api/mail/unsubscribe", query=self.q(links.unsubscribe(self.cfg.mail, "a1", "weekly")),
-                      roe=False, signed_in=False)
+        q = self.q(links.unsubscribe(self.cfg.mail, "a1", "weekly"))
+        r = self.call("GET", "/api/mail/unsubscribe", query=q, roe=False, signed_in=False)
+        self.assertEqual(r["statusCode"], 200)
+        self.assertIn('<form method="post">', r["body"])
+        self.assertIn("Dejar de recibirlo", r["body"])
+        self.assertTrue(prefs.active(prefs.get(self.store, "a1"), "weekly"), "opening the link changes nothing")
+        r = self.call("POST", "/api/mail/unsubscribe", query=q, raw=urllib.parse.urlencode(q), roe=False, signed_in=False)
         self.assertIn("Ya no vas a recibir", r["body"])
         item = prefs.get(self.store, "a1")
         self.assertFalse(prefs.active(item, "weekly"))
@@ -164,13 +171,14 @@ class Flows(unittest.TestCase):
         self.confirmed()
         q = self.q(links.unsubscribe(self.cfg.mail, "a1", "news"))
         self.assertEqual(self.call("GET", "/api/mail/unsubscribe", query=dict(q, l="weekly"), roe=False)["statusCode"], 403)
-        self.call("GET", "/api/mail/unsubscribe", query=q, roe=False, c=cfg(on=False))
+        self.assertEqual(self.call("POST", "/api/mail/unsubscribe", query=dict(q, l="weekly"), raw="", roe=False)["statusCode"], 403)
+        self.call("POST", "/api/mail/unsubscribe", query=q, raw="", roe=False, c=cfg(on=False))
         self.assertFalse(prefs.active(prefs.get(self.store, "a1"), "news"))
 
     def test_unsubscribe_cancels_a_pending_confirmation(self):
         self.opt_in()
         q = self.confirm_query()
-        self.call("GET", "/api/mail/unsubscribe", query=self.q(links.unsubscribe(self.cfg.mail, "a1", "all")), roe=False)
+        self.call("POST", "/api/mail/unsubscribe", query=self.q(links.unsubscribe(self.cfg.mail, "a1", "all")), raw="", roe=False)
         self.assertEqual(self.call("POST", "/api/mail/confirm", query=q, roe=False)["statusCode"], 403)
 
     def test_preference_page(self):

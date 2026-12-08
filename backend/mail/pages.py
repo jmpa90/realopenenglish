@@ -63,7 +63,16 @@ def confirm_ask(q, item):
 def confirmed(item, prefs_url):
     return page(200, "¡Listo! Correo confirmado", f"<p>Vas a recibir: <b>{escape(_names(item['lists']))}</b>.</p>"
                 f'<p class="soft">Puedes cambiarlo cuando quieras en «Sobre mí» o en <a href="{escape(prefs_url)}">esta página</a>. '
-                'Cada correo trae un enlace para dejar de recibirlo con un toque.</p><p><a href="/">Ir a mi clase</a></p>')
+                'Cada correo trae un enlace para dejar de recibirlo, sin iniciar sesión.</p><p><a href="/">Ir a mi clase</a></p>')
+
+
+def unsubscribe_ask(q):
+    """What the link in an email opens: one button, so a scanner that follows every link unsubscribes nobody."""
+    lst = q.get("l", "all")
+    what = "ningún correo de Ya Entendí" if lst == "all" else f"el correo «{LIST_INFO[lst][0]}»"
+    return page(200, "¿Dejar de recibirlo?", f"<p>Si tocas el botón, ya no vas a recibir {escape(what)}.</p>"
+                f'<form method="post">{_hidden(q)}<button type="submit">Dejar de recibirlo</button></form>'
+                '<p class="soft" style="margin-top:1rem">Si llegaste aquí sin querer, cierra esta página: no cambia nada.</p>')
 
 
 def unsubscribed(lst, prefs_url):
