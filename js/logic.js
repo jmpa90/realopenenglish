@@ -772,17 +772,19 @@
   }
   /* Tu repaso (plan 3.1, day 3), «Repasé mis frases de la semana»: two due phrases of the week's own classes, then one
      older, and again (four and two in its six). The week's: its classes in order, taking turns, each in the order of
-     duePhrases. The older: the ones furthest past their day for their gap first (lateOf), so the one that waited
-     longest for its first time back, or a phrase of the first weeks well known and long unasked, comes back here while
-     «Recuerda» takes the newest (tester A-5, 8 Dec 2026: it held none of the week's own and the oldest weeks only).
-     Then the rest, the newest learned first. u: the week (else the one of the learner's latest lesson). Keys
-     "lesson.p1"; the page keeps the first six it can show. */
+     duePhrases; one learned today and not asked yet counts as due (class 2 and Tu repaso on one day). The older: the
+     ones furthest past their day for their gap first (lateOf), so the one that waited longest for its first time back,
+     or a phrase of the first weeks well known and long unasked, comes back here while «Recuerda» takes the newest
+     (tester A-5, 8 Dec 2026: it held none of the week's own and the oldest weeks only). Then the rest, the newest
+     learned first. u: the week (else the one of the learner's latest lesson). Keys "lesson.p1"; the page keeps the
+     first six it can show. */
   function repasoKeys(user, today, u) {
     const ph = user.ph, cls = k => k.slice(0, k.lastIndexOf('.')), last = user.classes.slice().reverse().find(c => lessonParts(c.lesson).n > 0);
     const week = u || (last ? unitOf(lessonParts(last.lesson).n) : 0);
     const ofWeek = k => { const n = lessonParts(cls(k)).n; return n > 0 && !CHECKPOINTS[n] && unitOf(n) === week; };
     const due0 = duePhrases(user, today), by = new Map();
-    due0.filter(ofWeek).sort((a, b) => placeOf(a)[0] - placeOf(b)[0]).forEach(k => { if (!by.has(cls(k))) by.set(cls(k), []); by.get(cls(k)).push(k); });
+    inOrder(ph, today, Object.keys(ph).filter(k => ofWeek(k) && (ph[k][2] <= today || (ph[k][0] === today && !askedYet(ph[k])))))
+      .sort((a, b) => placeOf(a)[0] - placeOf(b)[0]).forEach(k => { if (!by.has(cls(k))) by.set(cls(k), []); by.get(cls(k)).push(k); });
     const mine = [];
     for (let r = 0; [...by.values()].some(l => l.length > r); r++) for (const l of by.values()) if (l[r]) mine.push(l[r]);
     const older = due0.filter(k => !ofWeek(k)).sort(furthest(ph, today)), due = [];
@@ -853,15 +855,15 @@
   // The furthest past its day first; then the smaller gap (fewer times back), the oldest, the week's order.
   const furthest = (ph, today) => (a, b) => lateOf(ph[b], today) - lateOf(ph[a], today) || ph[a][1] - ph[b][1]
     || (ph[a][0] < ph[b][0] ? -1 : ph[a][0] > ph[b][0] ? 1 : 0) || placeOf(a)[0] - placeOf(b)[0] || placeOf(a)[1] - placeOf(b)[1];
-  /* The due phrases, in the order «Recuerda» (js/review.js) takes the older ones: first those not asked yet since
-     their class, the newest first, and of one class its last phrases first (the first three come back in Tu minuto
-     too); then those asked before, the furthest past their day for their gap first. So the queue moves on with the
-     weeks and the first ones wait their gap like any other; Tu repaso takes the ones that waited longest. */
-  function duePhrases(user, today) {
-    const ph = user.ph, keys = Object.keys(ph).filter(k => ph[k][2] <= today);
+  /* Phrases in the order «Recuerda» (js/review.js) takes the older ones: first those not asked yet since their class,
+     the newest first, and of one class its last phrases first (the first three come back in Tu minuto too); then those
+     asked before, the furthest past their day for their gap first. So the queue moves on with the weeks and the first
+     ones wait their gap like any other; Tu repaso takes the ones that waited longest. duePhrases: the due ones so. */
+  function inOrder(ph, today, keys) {
     const newest = (a, b) => (ph[a][0] < ph[b][0] ? 1 : ph[a][0] > ph[b][0] ? -1 : 0) || placeOf(b)[0] - placeOf(a)[0] || placeOf(b)[1] - placeOf(a)[1];
     return keys.filter(k => !askedYet(ph[k])).sort(newest).concat(keys.filter(k => askedYet(ph[k])).sort(furthest(ph, today)));
   }
+  const duePhrases = (user, today) => inOrder(user.ph, today, Object.keys(user.ph).filter(k => user.ph[k][2] <= today));
   const recalled7 = user => Object.keys(user.ph).filter(k => user.ph[k][3]).length;
 
   /* ---------- The companion animal and its keepsakes (plan, section 10; docs/avatars.md) ----------

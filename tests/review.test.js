@@ -170,6 +170,10 @@ test('Tu repaso: four of the week\'s own phrases, its classes in turns, and two 
   // the older ones: never asked since week 1 (30 days), before week 4's not asked yet (5 days) or week 1's known well
   assert.deepStrictEqual(six.filter(k => !week5(k)), ['soccer-1.p4', 'soccer-1.p5']);
   assert.strictEqual(B.lineOf('repaso-u5'), 'Repasé mis frases de la semana.', 'what its stamp says, now true');
+  // class 2 and Tu repaso on one day: what was learned today and not asked yet is of the week too
+  const v = JSON.parse(JSON.stringify(u));
+  for (let p = 1; p <= 5; p++) v.ph['daily-life-22.p' + p] = [today, 1, YE.addDays(today, 1), 0];
+  assert.deepStrictEqual(R.repasoKeys(v, today, 5).slice(0, 6).filter(week5), ['soccer-21.p5', 'daily-life-22.p5', 'soccer-21.p4', 'daily-life-22.p4']);
   // weeks 1 to 3 (L.repasoKeys, as the page calls it there): the same, the week given or not
   assert.deepStrictEqual(YE.repasoKeys(u, today, 5).slice(0, 6), six);
   assert.deepStrictEqual(YE.repasoKeys(u, today).slice(0, 6), six);
