@@ -18,7 +18,10 @@ const L = require(path.join(ROOT, 'js', 'logic.js'));
 const B = require(path.join(ROOT, 'js', 'bitacora.js'));
 const audioKey = require(path.join(ROOT, 'js', 'audiokey.js'));
 const MAX_PER_TEMPLATE = 2000;   // a phrase with more combinations than this is reported, never silently cut
-const EXTRA = ['Hello. This is your English class.'];   // SAMPLE of js/app/setup.js, played by the speed setting
+/* SAMPLE of js/app/setup.js, played by the speed setting; "He" and "She", the word of «Palabras nuevas» a lesson with
+   {he} shows as the person is (js/logic.js, wordsByPhrase: a lesson lists "He", and for «ella» it is "She", which no
+   lesson writes: content tester C-7, audio tester U-2). */
+const EXTRA = ['Hello. This is your English class.', 'He', 'She'];
 
 const out = new Map(), groups = {}, skipped = { typed: 0, tooMany: [] };
 let group = '_shared';   // the index file a text is listed in: its lesson's, or the shared one
