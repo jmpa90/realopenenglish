@@ -103,7 +103,15 @@ const SHARE = (() => {
         g.fillText(placeName(steps[k - 1] || { k }), x + sw / 2, y + sh + 44); g.textAlign = 'left';
       }
       const last = done ? all.find(s => s.kind === 'week' && s.u === wk) : null, ln = last ? B.lineOf(last.lesson) : '';
-      if (ln) { g.font = `800 42px ${HEAD}`; g.fillStyle = INK; lines(g, ln, W - 140).forEach((l, i) => g.fillText(l, 70, 380 + 2 * (sh + 92) + 40 + i * 50)); }
+      /* The week's sentence under its stamps, clear of the foot (its rule at H - 150): a sentence of two lines had its
+         second line on the rule, its tails cut (tester army, A-11). It starts higher when it needs the room, and past
+         two lines its type is smaller. */
+      if (ln) {
+        let size = 42, ls = [];
+        for (size of [42, 38, 34]) { g.font = `800 ${size}px ${HEAD}`; ls = lines(g, ln, W - 140); if (ls.length <= 2) break; }
+        const lh = Math.round(size * 1.2), y0 = Math.min(380 + 2 * (sh + 92) + 40, H - 150 - 30 - (ls.length - 1) * lh);
+        g.fillStyle = INK; ls.forEach((l, i) => g.fillText(l, 70, y0 + i * lh));
+      }
       out = { name: `mi-bitacora-semana-${wk}.png`, text: `Mira mi bitácora de inglés: mi semana ${wk}${done ? ', completa' : ''}.`,
         alt: `La semana ${wk} de tu bitácora, «${L.UNIT_NAMES[wk - 1]}», con las estampillas de sus clases.` };
     } else {
