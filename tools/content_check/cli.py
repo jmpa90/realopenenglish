@@ -12,7 +12,7 @@ from .limits import FORMAT, SESSIONS, UNIT_FROM, WRITTEN_UNTIL, unit_of, unit_se
 from .output import catalogue_table, render_lesson, show_prompt
 from .pronounce import check_respellings
 from .report import Report
-from .say import say_token_problem
+from .say import say_sound_problem, say_token_problem
 from .topic import check_topic, check_variants
 
 
@@ -41,7 +41,8 @@ def load_lexicon(rep):
         for word, value in data["words"].items():
             forms = value if isinstance(value, list) else [value]
             for form in forms:
-                problem = say_token_problem(form) if isinstance(form, str) else "must be text"
+                problem = (say_token_problem(form) or say_sound_problem(word, form)) if isinstance(form, str) \
+                    else "must be text"
                 if problem:
                     rep.add(where, f"'{word}' -> '{form}': {problem}")
             if (word != word.lower() and not word.isupper()) or " " in word:

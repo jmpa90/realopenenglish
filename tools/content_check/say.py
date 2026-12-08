@@ -42,6 +42,19 @@ def say_token_problem(tok):
     return None
 
 
+def say_sound_problem(word, tok):
+    """Returns None when the respelling of one English word writes the sounds section 3.3 gives its letters, as far as
+    a machine can tell, else what is wrong: z is the th of think and nothing else (the English s and z sounds are s:
+    "sandwiches" is SAND-ui-chis), and a th before a final s keeps the s ("months" is manzs, not month's manz). A number
+    is spelled as it sounds ("3" is zrii). Army round 5, tester `content`, C-19."""
+    w, t = word.lower(), tok.lower()
+    if "z" in t and "th" not in w and not w.isdigit():
+        return "z is the th of think (section 3.3); the English s and z sounds are written s"
+    if re.search(r"ths$", w) and not t.endswith("s"):
+        return f"the final s of '{word}' is said: write it (months: manzs)"
+    return None
+
+
 def en_tokens(text):
     """Splits an English sentence into ('slot', id) and ('word', text) tokens, without punctuation."""
     out = []
@@ -89,7 +102,7 @@ def check_say(rep, where, en, say, lexicon, seen):
             if (ek, ev) != (sk, sv):
                 rep.add(where, f"slot placeholders are not in the same position in 'en' and 'say' ({en!r} / {say!r})")
             continue
-        problem = say_token_problem(sv)
+        problem = say_token_problem(sv) or say_sound_problem(ev, sv)
         if problem:
             rep.add(where, f"respelling '{sv}' (for '{ev}'): {problem}")
             continue

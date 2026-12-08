@@ -340,6 +340,24 @@ class ValidatorTest(unittest.TestCase):
         self.rejects("option key 'Big dog'", lambda d: d["slots"][1]["options"][5].update(k="Big dog"), p1)
         self.accepts(lambda d: d["slots"][1]["options"][0].update(k="now"), "content/lessons/pets-19.json")
 
+    # ----- what a line says once it is filled (army round 5, tester `content`) -----
+    def test_respelling_sounds(self):
+        # z is the th of think and nothing else; a th before a final s keeps the s; a number is spelled as it sounds
+        sys.path.insert(0, str(ROOT / "tools"))
+        from content_check.say import say_sound_problem
+        for word, say in (("sandwiches", "SAND-ui-chis"), ("think", "zink"), ("months", "manzs"), ("baths", "bazs"),
+                          ("myths", "mizs"), ("clothes", "klous"), ("3", "zrii"), ("music", "MIU-sik")):
+            self.assertIsNone(say_sound_problem(word, say), word)
+        self.assertIn("z is the th of think", say_sound_problem("sandwiches", "SAND-ui-chiz"))
+        self.assertIn("z is the th of think", say_sound_problem("jazz", "yaz"))
+        self.assertIn("the final s of 'months' is said", say_sound_problem("months", "manz"))
+        self.rejects("slots[2].options[2]: respelling 'SAND-ui-chiz' (for 'sandwiches'): z is the th of think",
+                     lambda d: d["slots"][2]["options"][2].update(say="de SAND-ui-chiz"), "content/lessons/travel-45.json")
+        self.rejects("respelling 'manz' (for 'months'): the final s of 'months' is said",
+                     lambda d: d["slots"][1]["options"][0].update(say="a fiu manz"), "content/lessons/pets-17.json")
+        self.rejects("'jazz' -> 'yaz': z is the th of think",
+                     write={"content/lexicon/zz-test.json": {"format": 2, "words": {"jazz": "yaz"}}})
+
     def test_review_is_core_only(self):
         self.rejects("review names core phrases only", lambda d: d["review"][0].update(phrase="p4"), F8)
 

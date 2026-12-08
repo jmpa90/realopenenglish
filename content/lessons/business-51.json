@@ -10,7 +10,7 @@
   "slots": [
     {"id": "ago", "type": "choice", "ask_es": "¿Hace cuánto tuviste la idea de tu negocio?", "options": [
       {"en": "a month", "es": "un mes", "say": "a manz"},
-      {"en": "six months", "es": "seis meses", "say": "siks manz"},
+      {"en": "six months", "es": "seis meses", "say": "siks manzs"},
       {"en": "a year", "es": "un año", "say": "a yir"},
       {"en": "two years", "es": "dos años", "say": "tu yirs"},
       {"en": "five years", "es": "cinco años", "say": "faiv yirs"},

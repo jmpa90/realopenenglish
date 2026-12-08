@@ -12,7 +12,7 @@
       {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},
       {"en": "last week", "es": "la semana pasada", "say": "last uiik"},
       {"en": "last month", "es": "el mes pasado", "say": "last manz"},
-      {"en": "two months ago", "es": "hace dos meses", "say": "tu manz a-GOU"},
+      {"en": "two months ago", "es": "hace dos meses", "say": "tu manzs a-GOU"},
       {"en": "a year ago", "es": "hace un año", "say": "a yir a-GOU"},
       {"en": "years ago", "es": "hace años", "say": "yirs a-GOU"}
     ]},
@@ -37,8 +37,8 @@
       {"en": "a week", "es": "una semana", "say": "a uiik"},
       {"en": "two weeks", "es": "dos semanas", "say": "tu uiiks"},
       {"en": "a month", "es": "un mes", "say": "a manz"},
-      {"en": "three months", "es": "tres meses", "say": "zrii manz"},
-      {"en": "six months", "es": "seis meses", "say": "siks manz"},
+      {"en": "three months", "es": "tres meses", "say": "zrii manzs"},
+      {"en": "six months", "es": "seis meses", "say": "siks manzs"},
       {"en": "a year", "es": "un año", "say": "a yir"}
     ]}
   ],

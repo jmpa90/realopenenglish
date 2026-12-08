@@ -27,7 +27,7 @@
     {"id": "bring", "type": "choice", "ask_es": "¿Qué ofrecerías llevar?", "options": [
       {"en": "the food", "es": "la comida", "say": "de fud"},
       {"en": "the drinks", "es": "las bebidas", "say": "de drinks"},
-      {"en": "the sandwiches", "es": "los sándwiches", "say": "de SAND-ui-chiz"},
+      {"en": "the sandwiches", "es": "los sándwiches", "say": "de SAND-ui-chis"},
       {"en": "the car", "es": "el auto", "say": "de kar"},
       {"en": "my camera", "es": "mi cámara", "say": "mai KAM-ra"},
       {"en": "a blanket", "es": "una manta", "say": "a BLAN-ket"}

@@ -21,7 +21,7 @@
       {"en": "this year", "es": "este año", "say": "dis yir"},
       {"en": "last year", "es": "el año pasado", "say": "last yir"},
       {"en": "this month", "es": "este mes", "say": "dis manz"},
-      {"en": "two months ago", "es": "hace dos meses", "say": "tu manz a-GOU"},
+      {"en": "two months ago", "es": "hace dos meses", "say": "tu manzs a-GOU"},
       {"en": "many years ago", "es": "hace muchos años", "say": "ME-ni yirs a-GOU"},
       {"en": "at school", "es": "en el colegio", "say": "at skul"}
     ]},
