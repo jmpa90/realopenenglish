@@ -138,10 +138,18 @@ function momentsList() {
   const sp = bitaSpecials();
   return `<div class="card" id="moments"><h3>Tus momentos</h3><p class="small soft">La meta es el día en que entiendas inglés sin proponértelo. Estos son los pasos que llevan ahí.</p>
     ${L.MILESTONES.map((m, i) => { const got = user.ms[m.id], s = got && sp.find(x => x.ms === m.id); return `<div class="rung ${got ? 'got' : ''}"><div class="n">${got ? '✓' : i + 1}</div><div class="grow"><b>${esc(m.name)}</b>
-      ${got ? `<div class="small soft">${L.niceDay(got.d)}${got.w ? ' · ' + esc(got.w) : ''} <button class="link small" data-a="msUndo" data-v="${m.id}">Quitar</button></div>`
+      ${got ? `<div class="small soft">${L.niceDay(got.d)}${got.w ? ' · ' + esc(got.w) : ''}${ui.msAsk === m.id ? '' : ` <button class="link small" data-a="msAsk" data-v="${m.id}">Quitar</button>`}</div>${msAskEl(m.id)}`
         : `${m.hint ? `<div class="small soft">${esc(m.hint)}</div>` : ''}<div><button class="btn btn-ghost btn-sm" style="margin-top:.4rem" data-a="ms" data-v="${m.id}">Me pasó</button></div>`}</div>
       ${s ? stampEl(s, { small: true, cls: 'xs' }) : ''}</div>`; }).join('')}</div>`;
 }
+/* «Quitar» asks first, drawn in the page under the moment (tester army, A-12: one tap deleted a moment kept for weeks,
+   with its day, the learner's words and its stamp, and nothing brought it back). Not window.confirm, which may never
+   show inside WhatsApp's browser. The safe answer first, and the focus on it. */
+const msAskEl = id => (ui.msAsk !== id ? '' : `<div class="ms-ask notice small" role="group" aria-labelledby="msAskH"><p id="msAskH"><b>¿Lo quitamos de tu bitácora?</b> Se borra con su día${user.ms[id] && user.ms[id].w ? ', lo que escribiste' : ''} y su estampilla.</p>
+    <div class="row"><button class="btn btn-ghost btn-sm" id="msNo" data-a="msNo" data-v="${id}">No, dejarlo</button><button class="btn btn-ghost btn-sm" data-a="msUndo" data-v="${id}">Sí, quitarlo</button></div></div>`);
+const msFocus = sel => { const b = document.querySelector(sel); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} };
+A.msAsk = el => { ui.msAsk = el.dataset.v; render(true); msFocus('#msNo'); };
+A.msNo = el => { ui.msAsk = null; render(true); msFocus(`#view [data-a=msAsk][data-v="${el.dataset.v}"]`); };
 // «Lo que ya sabes»: what is the learner's now, never a count; the week reviews in words.
 function knownCard() {
   const cps = Object.keys(user.cp).sort((a, b) => (L.whereOf(+a || a).u - L.whereOf(+b || b).u) || (L.whereOf(+a || a).k - L.whereOf(+b || b).k));
@@ -163,7 +171,7 @@ views.avance = () => {
   if (v === 'dia') return head + seg + dayPage(ui.bday);
   return `${head}${movedLine()}${seg}${weekPage(wk)}${ui.msJust && user.ms[ui.msJust] ? msCard(ui.msJust) : ''}${momentsList()}${knownCard()}<div id="takes"></div>`;
 };
-const bitaGo = o => { go('avance', Object.assign({ bv: 'semana', bweek: 0, bday: '' }, o)); };
+const bitaGo = o => { go('avance', Object.assign({ bv: 'semana', bweek: 0, bday: '', msAsk: null }, o)); };
 A.bview = el => bitaGo({ bv: el.dataset.v });
 A.bweek = el => bitaGo({ bweek: +el.dataset.v });
 A.bday = el => bitaGo({ bv: 'dia', bday: el.dataset.v });
@@ -172,7 +180,7 @@ A.mem = () => bitaGo({ bv: 'album' });
 A.toBita = () => bitaGo({});   // not data-a=tab: the tabs are found by that
 // The tab always opens on this week's page.
 const tabBefore = A.tab;
-A.tab = el => { if (el.dataset.v === 'avance') Object.assign(ui, { bv: 'semana', bweek: 0, bday: '' }); tabBefore(el); };
+A.tab = el => { if (el.dataset.v === 'avance') Object.assign(ui, { bv: 'semana', bweek: 0, bday: '', msAsk: null }); tabBefore(el); };
 // The phone's back button inside the tab: the day goes back to its week, the album to the week; else home.
 function bitaBack() {
   if (ui.view !== 'avance' || !ui.bv || ui.bv === 'semana') return false;

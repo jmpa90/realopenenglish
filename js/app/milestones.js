@@ -23,7 +23,8 @@ const msCard = id => {
 };
 A.ms = el => { recordMilestone(el.dataset.v); ui.msJust = el.dataset.v; ui.msEdit = el.dataset.v; ui.msMore = false; render(true); };
 A.msMore = () => { ui.msMore = !ui.msMore; render(true); };
-A.msUndo = el => { delete user.ms[el.dataset.v]; if (ui.msJust === el.dataset.v) ui.msJust = null; save(); render(true); };
+// A moment taken back: «Lo toqué sin querer: deshacer» right after it was noted, or «Sí, quitarlo» after «Quitar» asked.
+A.msUndo = el => { delete user.ms[el.dataset.v]; if (ui.msJust === el.dataset.v) ui.msJust = null; ui.msAsk = null; save(); render(true); };
 function msNote(id, value) {
   const m = user.ms[id];
   if (!m) return;
