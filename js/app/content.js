@@ -96,12 +96,13 @@ function classTag(id) {
 }
 const topic = id => L.topicById(C.cat, id) || { id, name_es: id, emoji: '', sessions: 0, search_en: [] };
 const interestRow = () => (C.interests.rows.find(r => r.id === user.interests[0]) || null);
-// An emoji is decoration: a screen reader reads only the name (tester round 2).
-const emo = e => (e ? `<span aria-hidden="true">${e}</span> ` : '');
+// An emoji is decoration: a screen reader reads only the name (tester round 2). Both are text, escaped: a generated
+// topic's name and emoji come from a model fed by a stranger's words (tester sec, S-1).
+const emo = e => (e ? `<span aria-hidden="true">${esc(e)}</span> ` : '');
 const topicName = id => (id === 'my-interest' ? 'Lo mío' : topic(id).name_es);
 function topicLabel(id) {
   const t = topic(id), row = id === 'my-interest' && user ? interestRow() : null;
-  return `<span>${emo(t.emoji)}${t.name_es}${row ? ': ' + row.name_es : ''}</span>`;
+  return `<span>${emo(t.emoji)}${esc(t.name_es)}${row ? ': ' + esc(row.name_es) : ''}</span>`;
 }
 const hasAny = id => ((C.index.lessons || {})[id] || []).length > 0;
 const Vfor = lesson => L.valuesFor(lesson, user.vals[lesson.topic], { name: user.name, row: lesson.topic === 'my-interest' ? interestRow() : null });

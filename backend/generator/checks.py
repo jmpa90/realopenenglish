@@ -236,7 +236,9 @@ def split_errors(errors, topic, sessions, entry=True, words=None):
         elif line.startswith(f"content/lexicon/{topic}.json"):
             ok = words is None or any(f"'{w}'" in line for w in words)
         elif line.startswith("content/catalogue.json"):
-            ok = entry and (line.startswith(f"content/catalogue.json: {topic}:") or f"gate of {topic}:" in line)
+            # the entry itself, or one of its fields ("<topic>.name_es: ..."): a name the validator refused was taken
+            # for another file's line and published as it was (tester sec, S-1)
+            ok = entry and (re.match(rf"content/catalogue\.json: {t}[:.]", line) is not None or f"gate of {topic}:" in line)
         elif line.startswith("content/interests.json"):
             ok = entry and re.search(rf"already in topic {t}(?![\w-])", line) is not None
         elif line.startswith(f"topic {topic}:"):

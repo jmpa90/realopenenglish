@@ -182,6 +182,35 @@ class Pipeline(unittest.TestCase):
         self.assertAlmostEqual(self.store.items["spend#" + worker.month(time.time())]["usd"], 0.75)
         self.assertNotIn("sk-ant-test", text)
 
+    def test_a_screening_name_with_markup_is_not_kept(self):
+        """The topic's name comes from a model fed by a stranger's words: one with markup is replaced by the learner's
+        own words, which the API kept to letters (tester sec, S-1)."""
+        self.make({**SCREEN_OK, "name_es": "Huerta<img src=x onerror=alert(1)>"})
+        self.report("huerta", "huerta")
+        self.assertEqual(self.job()["name_es"], "huerta")
+
+    def test_a_topic_entry_with_markup_or_a_bad_emoji_is_repaired_and_never_published(self):
+        bad = answer(topic=dict(FIXTURE["topic"], name_es="Huerta <b>en casa</b>", emoji="🥕<img src=x onerror=alert(1)>"))
+        self.make(SCREEN_OK, bad, answer(), answer("approved", lessons=[], lexicon=[]))
+        self.report("huerta")
+        self.drain()
+        repair = self.claude.calls[2]["user"]
+        self.assertTrue(repair.startswith("JOB: REPAIR"))
+        self.assertIn("no <, > or &", repair)
+        self.assertIn("must be one emoji", repair)
+        self.assertEqual(self.job()["state"], "ready")
+        entry = self.bucket.files["content/generated/catalogue.json"][0]["topics"][0]
+        self.assertEqual((entry["name_es"], entry["emoji"]), ("Huerta en casa", "🥕"))
+
+    def test_publishing_refuses_a_name_or_emoji_that_is_not_plain_text(self):
+        """Never reached (the validator refuses both first), but nothing that is not plain text is ever written."""
+        w = self.make()
+        draft = {"topic": dict(FIXTURE["topic"], emoji="<svg onload=alert(1)>"), "lessons": FIXTURE["lessons"], "lexicon": {}}
+        job = {"pk": "gen#" + TOPIC, "topic": TOPIC, "state": "running", "phase": "publish", "draft": json.dumps(draft)}
+        with self.assertRaises(worker.Stop):
+            w.publish(job)
+        self.assertEqual(self.bucket.files, {})
+
     def test_validator_errors_go_back_for_repair(self):
         broken = answer()
         del broken["lessons"][1]["hunt"]
@@ -693,11 +722,13 @@ class Validator(unittest.TestCase):
         t = TOPIC
         own = [f"content/lessons/{t}-2.json: phrases[1]: x", f"[variant v1] content/lessons/{t}-1.json: hunt: x",
                f"content/lexicon/{t}.json: 'seo': x", f"content/catalogue.json: {t}: keyword 'jardin' is already in gardening",
+               f"content/catalogue.json: {t}.name_es: no <, > or &: Spanish text is shown as text",
                f"content/interests.json: gardening: keyword 'huerta' is already in topic {t}", f"topic {t}: sessions [2] are missing",
                f"respelling: 'hour' is respelled in different ways: 'aur' in {t}-1; 'AU-er' in cooking-17. Pick one",
                "the validator failed without a message: boom"]
         foreign = ["content/interests.json: beekeeping: keyword 'apicultura' is already in topic gen-beekeeping",
                    f"content/interests.json: x: keyword 'y' is already in topic {t}-2", "content/catalogue.json: topics[3]: x",
+                   f"content/catalogue.json: {t}-2.name_es: x",
                    f"content/lessons/{t}-13.json: phrases[1]: x", "content/lessons/cooking-17.json: phrases[1]: x",
                    "topic gen-beekeeping: sessions [2] are missing", "content/say-lexicon.json: x",
                    "respelling: 'hour' is respelled in different ways: 'aur' in gen-news-1; 'AU-er' in cooking-17. Pick one"]

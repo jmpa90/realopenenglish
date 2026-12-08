@@ -5,7 +5,7 @@ import re
 from .english import is_past_verb
 from .limits import ALLOWED_FROM, FORMAT, NEVER, OPTION_EN_CHARS, OPTION_ES_CHARS, TEXT_LIMITS, VARIANT_BY_ID
 from .say import check_say
-from .spanish import check_es, check_slash, strip_accents
+from .spanish import check_es, check_slash, is_emoji, strip_accents
 
 
 # ---------- Catalogue and interests ----------
@@ -142,6 +142,8 @@ def check_catalogue(rep, cat, owner):
         check_es(rep, f"{w}.name_es", t.get("name_es"), 40)
         if not t.get("emoji"):
             rep.add(w, "missing emoji")
+        elif not is_emoji(t["emoji"]):
+            rep.add(w, f"emoji {t['emoji']!r} must be one emoji, nothing else")
         se = t.get("search_en")
         if not isinstance(se, list) or not 1 <= len(se) <= 3 or any(not isinstance(x, str) or not x for x in se):
             rep.add(w, "search_en: one to three English search phrases")

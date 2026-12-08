@@ -72,6 +72,12 @@ the worker does nothing and the page is exactly as before.
    Only the interest text reaches Claude: nothing about the learner.
 4. **The page** loads `content/generated/catalogue.json` with the catalogue (a missing file changes nothing). New
    learners whose words match a generated topic get it like any topic. What a learner who reported the interest sees on home is in "What the learner is told", below.
+   **A topic's name and emoji are text** (tester sec, S-1: they come from a model fed by a stranger's words, and two
+   labels inserted them as HTML): the page escapes them wherever it shows them; `mergeGenerated` skips a generated
+   topic whose name has `<`, `>` or `&` or whose emoji is not one emoji (`isEmoji`); the validator refuses both in
+   any topic (`check_es`, `is_emoji` in `tools/content_check/spanish.py`), so a draft with them goes to repair (the
+   entry's own lines, `<topic>.name_es: …`, are the job's to answer); the screening's name falls back to the learner's
+   words; and `publish` writes nothing for an entry that is not plain text.
    Home checks once a minute while open (15 times at most per visit), with `GET /api/interest?id=<id>`: the `id` the
    report answered (an HMAC of the request's key with the session key, then the key). Asked by the words alone
    (`?key=`, as the page did before 8 Dec 2026), the answer says nothing about them (`running`), so nobody learns

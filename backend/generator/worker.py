@@ -46,6 +46,7 @@ TRANSIENT_DELAY = 180
 RETRY_AFTER = 3600            # a failed request or topic may start again after an hour, when a learner asks again
 WITHDRAW_DAYS = 90
 KEY_OFF = ("", "unset")
+MARKUP = re.compile(r"[<>&]")   # never in a name the page shows (the validator refuses it too: check_es)
 EFFORT = {"screen": "low", "write": "high", "repair": "high", "review": "medium"}
 LESSON_MAX_AGE, CATALOGUE_MAX_AGE = 300, 60
 FOREIGN_NOTE = ("Errores del validador en archivos que este trabajo no escribió (no impidieron publicar; no son de este "
@@ -226,6 +227,8 @@ class Worker(units.UnitJobs):
             return self.save(req)
         topic = "gen-" + slug
         name_es = re.sub(r"\s+", " ", str(d.get("name_es") or text)).strip()[:30]
+        if MARKUP.search(name_es) or not name_es:   # a model fed by a stranger's words: plain text only (tester sec, S-1)
+            name_es = re.sub(r"\s+", " ", MARKUP.sub("", str(text))).strip()[:30] or slug
         job = self.new_job(topic, text, name_es, d.get("kind"), row["id"] if row else None, key)
         old = None if self.store.put(job, only_if_absent=True) else self.store.get("gen#" + topic)
         if old is None or (old.get("state") == "failed" and self.now() - int(old.get("updated", 0)) > RETRY_AFTER):
@@ -589,6 +592,10 @@ class Worker(units.UnitJobs):
 
     def publish(self, job):
         topic, d = job["topic"], self.draft(job)
+        # The validator refused both before this point (check_es, is_emoji); nothing but plain text is ever published.
+        named = d.get("topic") if isinstance(d.get("topic"), dict) else {}
+        if MARKUP.search(str(named.get("name_es", ""))) or not checks.validator().is_emoji(named.get("emoji")):
+            raise Stop("failed: the topic's name or emoji is not plain text")
         path = f"{self.prefix}{topic}/"
         for lesson in d["lessons"]:
             self.bucket.put_json(f"{path}{lesson['id']}.json", lesson, LESSON_MAX_AGE)

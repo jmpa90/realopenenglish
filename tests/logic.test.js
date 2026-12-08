@@ -613,6 +613,22 @@ test('a generated topic joins the catalogue, takes the generic topic\'s place, a
   free.unmatched = false; assert.strictEqual(YE.genReport(free), null);
   assert.deepStrictEqual(YE.migrate(JSON.parse(JSON.stringify(u))).profile.gen, { use: 'gen-vegetable-garden' });
 });
+test('a generated topic whose name or emoji is not plain text is skipped (tester sec, S-1)', () => {
+  // The name and the emoji come from a model fed by a stranger's words; the page also escapes both wherever it shows them.
+  const gcat = JSON.parse(JSON.stringify(cat)), index = { lessons: {} };
+  const t = (id, name_es, emoji) => ({ id, name_es, emoji, kind: 'hobby', path: `content/generated/${id}/`, lessons: [1, 2, 3], generated: true });
+  const got = YE.mergeGenerated(gcat, index, { topics: [
+    t('gen-a', 'Apicultura<img src=x onerror=X(1)>', '🐝'), t('gen-b', 'Marketing & ventas', '📈'), t('gen-c', 'Ajedrez', '♟️<img src=x onerror=X(2)>'),
+    t('gen-d', 'Ajedrez', 'ajedrez'), t('gen-e', 'Ajedrez', ''), t('gen-f', 'Ajedrez', undefined), t('gen-g', 'x'.repeat(61), '🐝'),
+    t('gen-h', 'Apicultura', '🐝'), t('gen-i', 'Mi familia', '👨‍👩‍👧‍👦'), t('gen-j', 'Chile', '🇨🇱'), t('gen-k', 'Viajes', '✈️')] });
+  assert.deepStrictEqual(got, ['gen-h', 'gen-i', 'gen-j', 'gen-k']);
+  for (const e of ['⚽', '🏎️', '☀️', '🗂️', '⭐', '👍🏽', '🏴󠁧󠁢󠁳󠁣󠁴󠁿']) assert.ok(YE.isEmoji(e), e);
+  for (const e of ['a', '<b>', '\u200d', '\ufe0f', ' 🐝', '1️⃣', '🐝'.repeat(11), 7, null]) assert.ok(!YE.isEmoji(e), JSON.stringify(e));
+  // every topic of the shipped catalogue has one, and so do the generated topics published so far
+  for (const x of cat.topics) assert.ok(YE.isEmoji(x.emoji), x.id);
+  const live = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'live-generated-catalogue.json'), 'utf8'));
+  assert.deepStrictEqual(YE.mergeGenerated(JSON.parse(JSON.stringify(cat)), { lessons: {} }, live), live.topics.map(x => x.id));
+});
 test('a failed interest is asked again on a later day, also after «Entendido», quietly and twice at most', () => {
   const u = YE.newProfile(); u.name = 'Ana'; u.interests = ['news']; u.asked = ['row:news'];
   u.own = [{ w: 'Marketing digital', t: 'office', b: 1 }]; u.topics = ['office'];
@@ -640,7 +656,7 @@ test('a failed interest is asked again on a later day, also after «Entendido»,
 test('a generated topic goes on past session 3, one week ahead of its learner (course plan, decision 5)', () => {
   const gcat = JSON.parse(JSON.stringify(cat)), upto = k => Array.from({ length: k }, (_, i) => i + 1);
   const index = { lessons: { 'daily-life': upto(52), 'my-interest': upto(12) } };
-  const entry = { id: 'gen-history', name_es: 'Historia', kind: 'hobby', path: 'content/generated/gen-history/', lessons: [1, 2, 3], generated: true };
+  const entry = { id: 'gen-history', name_es: 'Historia', emoji: '📜', kind: 'hobby', path: 'content/generated/gen-history/', lessons: [1, 2, 3], generated: true };
   assert.deepStrictEqual(YE.mergeGenerated(gcat, index, { topics: [entry] }), ['gen-history']);
   const u = YE.newProfile(); u.name = 'Ana'; u.topics = ['gen-history']; u.gen = { use: 'gen-history' };
   assert.deepStrictEqual(YE.genUnitsWanted(u, gcat, index), [], 'week 1: nothing to ask yet');

@@ -402,6 +402,14 @@ class ValidatorTest(unittest.TestCase):
         self.rejects("broad: a list of this topic's own keywords", lambda d: office(d)["broad"].append("futbol"), f)
         self.rejects("broad: a list of this topic's own keywords", lambda d: office(d).update(broad=[]), f)
         self.rejects("every keyword is broad", lambda d: office(d).update(broad=list(office(d)["keywords"])), f)
+        # A name and an emoji are text, never markup: a generated topic's come from a model fed by a stranger's words
+        # (tester sec, S-1), and the worker validates each one with these rules before it is published.
+        self.rejects("no <, > or &", lambda d: d["topics"][0].update(name_es="Fútbol<img src=x onerror=alert(1)>"), f)
+        self.rejects("no <, > or &", lambda d: d["topics"][0].update(name_es="Fútbol & más"), f)
+        for bad in ("<b>⚽</b>", "⚽<img src=x>", "pelota", "⚽⚽⚽⚽⚽⚽⚽⚽⚽⚽⚽"):
+            self.rejects("must be one emoji", lambda d, e=bad: d["topics"][0].update(emoji=e), f)
+        self.accepts(lambda d: d["topics"][0].update(emoji="👨‍👩‍👧‍👦"), f)
+        self.rejects("no <, > or &", lambda d: d["phrases"][0].update(es="Hola <b>soy</b> {name}."))
 
     # ----- lexicon: shared file plus one file per batch -----
     def test_batch_lexicon(self):

@@ -5,6 +5,20 @@ from .limits import ES_BANNED
 
 
 # ---------- Spanish ----------
+MARKUP_RE = re.compile(r"[<>&]")
+# One emoji: pictographs, with their joiners and modifiers, nothing else (a topic's "emoji"). The same ranges as the
+# page's isEmoji (js/logic.js), which skips a generated topic whose emoji is anything else.
+EMOJI_RE = re.compile("(?:[\u00a9\u00ae\u203c\u2049\u2122\u2139\u2190-\u21ff\u2300-\u23ff\u24c2\u25a0-\u25ff"
+                      "\u2600-\u27bf\u2900-\u297f\u2b00-\u2bff\u3030\u303d\u3297\u3299\u200d\ufe0e\ufe0f\u20e3]"
+                      "|[\U0001f000-\U0001faff]|[\U000e0020-\U000e007f]){1,10}")
+EMOJI_PART = re.compile("[\u200d\ufe0e\ufe0f\u20e3\U000e0020-\U000e007f]")
+
+
+def is_emoji(text):
+    """True for one emoji (up to ten code points with its joiners and modifiers), never text or markup."""
+    return isinstance(text, str) and bool(EMOJI_RE.fullmatch(text)) and bool(EMOJI_PART.sub("", text))
+
+
 def strip_accents(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
 
@@ -31,6 +45,9 @@ def check_es(rep, where, text, limit=None):
         rep.add(where, "Spanish questions and exclamations need the opening mark (¿ ¡)")
     if text != text.strip() or "  " in text:
         rep.add(where, "stray spaces")
+    if MARKUP_RE.search(text):
+        rep.add(where, "no <, > or &: Spanish text is shown as text, never as markup (a generated topic's text comes "
+                       "from a model fed by a stranger's words)")
 
 
 # Spanish written with both genders (section 4.2). The learner never reads a slash, so every such form says whom

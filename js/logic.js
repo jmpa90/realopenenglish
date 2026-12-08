@@ -638,6 +638,14 @@
      lessons of the weeks written so far (docs/lesson-generator.md, "Past session 3"). Read again, it adds what was
      published since. Returns the ids added. Anything malformed is skipped. */
   const LAST_SESSION = UNIT_FROM + 4 * (LAST_UNIT - 2) - 1;
+  /* A generated topic's name and emoji come from a model fed by a stranger's words (tester sec, S-1): a name with <, >
+     or &, or an emoji field that is not one emoji, is not one the worker publishes (the validator refuses both), and
+     its topic is skipped. One emoji: pictographs with their joiners and modifiers, the ranges of is_emoji in
+     tools/content_check/spanish.py. */
+  const PLAIN_NAME = /^[^<>&]{1,60}$/;
+  const EMOJI_RE = /^(?:[\u00A9\u00AE\u203C\u2049\u2122\u2139\u2190-\u21FF\u2300-\u23FF\u24C2\u25A0-\u25FF\u2600-\u27BF\u2900-\u297F\u2B00-\u2BFF\u3030\u303D\u3297\u3299\u200D\uFE0E\uFE0F\u20E3]|[\u{1F000}-\u{1FAFF}]|[\u{E0020}-\u{E007F}]){1,10}$/u;
+  const EMOJI_PART = /[\u200D\uFE0E\uFE0F\u20E3\u{E0020}-\u{E007F}]/gu;
+  const isEmoji = e => typeof e === 'string' && EMOJI_RE.test(e) && e.replace(EMOJI_PART, '').length > 0;
   function mergeGenerated(cat, index, gen) {
     const added = [];
     if (!cat || !index || !gen || !Array.isArray(gen.topics)) return added;
@@ -649,7 +657,7 @@
       if (typeof t.path !== 'string' || t.path !== 'content/generated/' + t.id + '/' || !Array.isArray(t.lessons)) continue;
       const lessons = t.lessons.filter(n => Number.isInteger(n) && n >= 1 && (n <= SESSIONS || (n <= LAST_SESSION && strandOf(n) === 'topic')));
       const first = lessons.filter(n => n <= SESSIONS);
-      if (!first.length || typeof t.name_es !== 'string') continue;
+      if (!first.length || typeof t.name_es !== 'string' || !PLAIN_NAME.test(t.name_es) || !isEmoji(t.emoji)) continue;
       const topic = Object.assign({}, t, { kind: t.kind === 'job' ? 'job' : 'hobby', sessions: Math.max(...first),
         keywords: Array.isArray(t.keywords) ? t.keywords : [], search_en: Array.isArray(t.search_en) ? t.search_en : [], generated: true });
       index.lessons[t.id] = lessons.sort((a, b) => a - b);
@@ -929,7 +937,7 @@
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, phoneBig, bigFollows, bigNow, newProfile, migrate,
     UNIT_FROM, LAST_UNIT, UNIT_NAMES, UNIT_GOALS, UNIT_MOMENTS, unitOf, pronAids, soundShown, strandOf, builtId, builtOf, BUILT_NAMES, unitSteps, whereOf, classWhere, unitWritten,
     repasoKeys, unitClasses, minutoRefs, minuteSet, minuteQuestions, tutorAlone, unitQuestions,
-    lessonParts, doneSessions, hasLesson, topicById, ownTopics, myTopics, petGone, likedAnimals, planNext, genFirst, mergeGenerated, genUnitsWanted, otraVuelta, weekDays, newestMilestone,
+    lessonParts, doneSessions, hasLesson, topicById, ownTopics, myTopics, petGone, likedAnimals, planNext, genFirst, mergeGenerated, isEmoji, genUnitsWanted, otraVuelta, weekDays, newestMilestone,
     weekLine, addLog, phraseKey, learn, recallResult, duePhrases, recalled7, bytes, fitProfile,
     ANIMALS, AVATAR_SLOTS, KEEPSAKES, lostAnimal, animalsFor, animalById, animalOfferDue, avatarFile, livedAt, keepsakesOf, wornItems, avatarLayers, avatarLabel, cleanAvatar };
 });
