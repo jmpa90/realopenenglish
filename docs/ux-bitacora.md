@@ -127,8 +127,10 @@ Departures in phase 2:
   a class, so the bar is not under them). On the first talk the special stamp «MI PROFE»
   lands in the box with the thunk under the finger (the hidden switch on an iPhone), and the `keepsake` cue follows
   (`done` on a later talk); a screen reader hears «Tu postal quedó en tu bitácora.». Then the page's own ending: «Hoy
-  hiciste tu clase y además conversaste con tu profe. Lo que sigue: …» and «Continuar». «¿Quieres seguir
-  conversando?» stays under the postcard, and a longer talk's new summary still comes in there.
+  hiciste tu clase y además conversaste con tu profe. Lo que sigue: …» and «Continuar», which ends on home with the next
+  class in view however the talk was opened. «¿Quieres seguir conversando?» stays under the postcard, and a longer
+  talk's new summary still comes in there. The postcard arrives in sight, the focus on its heading, also after
+  «Guardar el resumen» far down the screen (tester army, A-14).
 - It stays pinned to the day of its class: on today's page under the class's stamp, on that day's page in «Mi
   bitácora», and, when the last class with a talk is from another day, under today's page as the card was. A reload
   before the pin loses nothing: the postcard is simply pinned. Nothing new is stored.

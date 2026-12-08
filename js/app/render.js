@@ -272,3 +272,8 @@ window.addEventListener('popstate', () => {
   goBack();
   arm();
 });
+/* The page puts every screen at its own place (render: the top, or where it was): the browser never puts back a place
+   it kept for an entry of its history. Home came back at its top after «Continuar» had brought the next class into
+   sight: going home from another screen takes back the entry that screen had added (arm), and with it the place the
+   browser had kept (tester army, A-1). */
+try { history.scrollRestoration = 'manual'; } catch (e) {}

@@ -90,7 +90,7 @@ function tutorFlow(ci) {
     /* Right after the two taps (or the summary): the talk arrives as a postcard (docs/ux-bitacora.md, phase 3), and
        «Guardar la postal en mi bitácora» pins it to the page; then what she did today, what comes next, «Continuar». */
     const justNow = ui.noted === ci && ci === user.classes.length - 1, pinned = !justNow || ui.pinned === ci, next = justNow && pinned ? nextClassName() : '';
-    const ending = justNow && pinned ? `<div id="doneEnd"><p><b>Hoy hiciste tu clase y además conversaste con tu profe.</b>${next ? ` Lo que sigue: tu próxima clase, «${esc(next)}».` : ''}</p></div>` : '';
+    const ending = justNow && pinned ? `<div id="doneEnd"><p><b>Hoy hiciste tu clase y además conversaste con tu profe.</b>${next ? ` Lo que sigue: ${esc(next)}.` : ''}</p></div>` : '';
     const first = user.classes.findIndex(x => x.note || x.self) === ci;
     // Its way on stays in the bar once the postcard is pinned too: «Continuar» came under the tabs (tester round 4, p7).
     const way = justNow && !pinned ? `<div class="fwd"><button class="btn btn-primary full" id="pin" data-a="pin" data-ci="${ci}">Guardar la postal en mi bitácora</button></div>`
@@ -162,21 +162,36 @@ A.gptOpen = el => {   // a real link, so no browser blocks it; the text is also 
   if (window.YEM) YEM.handoff();   // an anonymous count (js/metrics.js)
   setTimeout(() => render(true), 600);
 };
-// On home, «Continuar» after the ending: the card stays as it is on home, and the next class is in view.
-A.doneNext = () => {
-  ui.noted = null; render();
-  const card = $('classCard');
-  if (card) { card.scrollIntoView({ block: 'start' }); const b = card.querySelector('[data-a=start]') || card.querySelector('button'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }
+/* «Continuar» after the ending: home, with the next class in view and the focus on its button, whichever way the talk
+   was opened. Back from ChatGPT after a reload, the talk was on home already; opened from home's «Más opciones» or from
+   a day of «Mi bitácora», it had a screen of its own, which «Continuar» drew again without its ending and without a way
+   on (tester army, A-1). */
+A.doneNext = async () => {
+  ui.noted = null;
+  if (ui.view === 'hoy') render(); else await goHome();
+  if (ui.view !== 'hoy') return;
+  const start = document.querySelector('#view [data-a=start]'), card = $('classCard') || (start && start.closest('.card'));
+  if (!card) return;
+  toSight(card);
+  const b = card.querySelector('[data-a=start]') || card.querySelector('button');
+  if (b) try { b.focus({ preventScroll: true }); } catch (e) {}
 };
-// The next class by its name, for the ending ("Lo que sigue"), as home names it.
+// An element brought to the top of the screen, under the bar that stays at the top on a tablet or a computer.
+const barUnder = () => { const bar = document.querySelector('.top'); return bar && getComputedStyle(bar).position === 'sticky' ? bar.getBoundingClientRect().bottom : 0; };
+const toSight = (el, gap) => window.scrollTo(0, Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - barUnder() - (gap || 8))));
+/* The next class as home's card names it, for the ending: «Lo que sigue: tu clase 3, «Lo que hice en mi viaje».» Its
+   lesson is read first, and the ending is drawn again once it is in: a lesson not read yet was named by the general
+   name of its place («Lo que hago»), while home named the same class by its own title («Cómo me gusta trabajar»;
+   tester army, A-13). Until it is in, only its number. */
 function nextClassName() {
   const plan = L.planNext(user, C.cat, C.index);
-  if (!plan || plan.finished) return '';
-  if (plan.b) return BUILT_TEXT[plan.b][0];
-  const lastTopic = user.classes.length ? L.lessonParts(user.classes[user.classes.length - 1].lesson).topic : '';
-  const main = plan.main || (plan.skins.includes(lastTopic) ? lastTopic : plan.skins[0]) || plan.fallback;
-  const l = main ? C.lessons[main + '-' + plan.n] : null;
-  return l ? l.title_es : L.SPINE[plan.n - 1] || L.UNIT_NAMES[plan.u - 1] || '';
+  if (!plan || plan.finished || !plan.k) return '';
+  if (plan.b) return `tu clase ${plan.k}, «${BUILT_TEXT[plan.b][0]}»`;
+  const id = plan.skins.length ? mainOf(plan) + '-' + plan.n : plan.fallback ? plan.fallback + '-' + plan.n : '';
+  const l = id ? C.lessons[id] : null;
+  if (id && !(id in C.lessons)) getLesson(id).then(x => { if (x && ui.noted != null && $('doneEnd')) render(true); }).catch(() => {});
+  const name = l ? l.title_es : id ? '' : L.SPINE[plan.n - 1] || L.UNIT_NAMES[plan.u - 1] || '';
+  return `tu clase ${plan.k}${name ? `, «${name}»` : ''}`;
 }
 /* Back from ChatGPT: the page shown again (another app or tab, then back) or restored by the browser, while the
    last class waits for the two taps on this screen: drawn again from the top, with the welcome. A reload lands on
@@ -227,4 +242,12 @@ function spokenClassRecorded(ci) {
   markedForReview(ci).marked.forEach(p => L.recallResult(user, p.key, false, today()));
   if (user.classes.findIndex(x => x.note || x.self) === ci) gained('chatgpt_note');
   save(); render(true);
+  /* The postcard arrives in sight, and the focus on its heading: after «Guardar el resumen», far down the screen, the
+     page kept its place and the card began above the screen, with the focus nowhere (tester army, A-14). */
+  // Measured by its box: the card itself comes up from a little below, tilted, and its tape sits over its top edge.
+  const box = $('handoffDone'), h = box && box.querySelector('.postcard h1, .postcard h2');
+  if (!box) return;
+  const r = box.getBoundingClientRect();
+  if (r.top < barUnder() + 24 || r.top > innerHeight / 2) toSight(box, 24);
+  if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} }
 }

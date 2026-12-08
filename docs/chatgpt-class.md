@@ -380,8 +380,10 @@ Unchanged in mechanics (spec 6.3), changed in meaning:
   may do, home puts that card before the greeting. At 375×667 with the largest letters the welcome and the first answer are on the first
   screen (walk `02`).
 - **A real ending after the two taps**: «Hoy hiciste tu clase y además conversaste con tu profe. Lo que sigue: tu
-  próxima clase, «…».» and «Continuar» (in the class's last screens, the next of them; on home, the next class
-  comes into view). On home this ending also comes first.
+  clase 3, «…».» (the next class named as home's card names it, its lesson read first) and «Continuar» (in the class's
+  last screens, the next of them; anywhere else, home, with the next class in view and the focus on its button). On
+  home this ending also comes first. A talk opened from home's «Más opciones» or from a day of «Mi bitácora» has a
+  screen of its own; its «Continuar» drew that screen again, with no ending and no way on (tester army, A-1).
 - **The summary after a longer talk**: the box on the return screen takes it as before; after the two taps, the
   «¿Quieres seguir conversando?» box also takes a new summary, so the note of a longer talk still comes back
   (it replaces the two taps' answer on that class).
