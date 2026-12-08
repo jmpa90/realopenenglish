@@ -28,15 +28,19 @@ async function readRest(plan) {
   await new Promise(ok => setTimeout(ok, 800));
   await Promise.all([one(), one()]);
   lessonsIn = true;
-  // Drawn again only when the screen would show something new (a redraw moves the focus: tester army, a walk's check),
-  // and never while something is being typed.
-  const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
-  if (user && !typing && ['hoy', 'frases', 'avance'].includes(ui.view) && (views[ui.view] || (() => ''))() !== drawnHtml) render(true);
+  // Drawn again only where they show: «Mis frases», «Mi bitácora», home with «Más opciones» open (the day's review, the
+  // other topics); the rest of home was read before it was drawn. A redraw replaces what the learner was on (tester army,
+  // the walk's sections 28 and 53: the focus, the button that opened the share sheet), and never comes while typing.
+  if (user && !typing() && (['frases', 'avance'].includes(ui.view) || (ui.view === 'hoy' && ui.more))) render(true);
 }
+const typing = () => !!document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
 async function startApp(flash) {
   genRefresh();   // the learner's interest without a topic of its own: asked for, and home says what became of it
   const plan = L.planNext(user, C.cat, C.index);   // the next class too, for its title on the home screen
-  try { await Promise.race([preload(homeNeeds(plan)), new Promise(ok => setTimeout(ok, 2500))]); } catch (e) {}
+  let late = false;
+  const needs = preload(homeNeeds(plan)).catch(() => {});
+  await Promise.race([needs, new Promise(ok => setTimeout(() => { late = true; ok(); }, 2500))]);
+  if (late) needs.then(() => { if (user && ui.view === 'hoy' && !typing()) render(true); });   // a slow network: home drawn whole once they are in
   readRest(plan);
   // A first class that was interrupted (a reload, the phone's back button) goes on where it stopped.
   const cur = readLocal(LKEY);
