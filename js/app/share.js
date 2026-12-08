@@ -137,9 +137,10 @@ const SHARE = (() => {
        sheet's action («Enviar la imagen», else «Guardar la imagen») and «Cerrar» in a bar that never leaves its bottom,
        as in a class (index.html; tester round 4, M3: with «Muy grande» the sheet opened with no button in sight). Where
        «Enviar» is the action, «Guardar la imagen» waits under the picture. A button's sign sits in its words, so a long
-       label wraps under it rather than beside it. */
+       label wraps under it rather than beside it. What scrolls takes the keyboard, to be scrolled with it, and says what it
+       is (tester army, X-13). */
     dlg.innerHTML = `<h2 id="shareH">Compartir</h2>
-      <div class="share-body" tabindex="0"><img class="share-pic" id="shareImg" alt="">
+      <div class="share-body" tabindex="0" role="region" aria-label="La imagen"><img class="share-pic" id="shareImg" alt="">
         <p class="small soft">La imagen lleva tu nombre y tus frases. Tú eliges a quién se la mandas.</p>
         <p class="small soft" id="shareHint" role="status"></p></div>
       <div class="share-acts stack"><button class="btn btn-primary full" id="shareGo" hidden><span>${icon('share')} Enviar la imagen</span></button>
