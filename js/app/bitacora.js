@@ -134,7 +134,8 @@ function ritual(ci, o) {
   const c = user.classes[ci], s = bitaStamps().find(x => x.ci === ci);
   if (!c || !s) return '';
   const fresh = ui.ritual === 'new', struck = !fresh, now = struck && ui.struckAt && Date.now() - ui.struckAt < 1500;
-  const old = c.date !== today() ? `<p class="small soft" id="hadStamp">Esta clase ya tiene su estampilla, del ${esc(B.longDay(c.date))}.</p>` : '';
+  // Only a class played again had its stamp already: one struck now, after midnight, is new (tester army, L-12).
+  const old = !ui.ritual && c.date !== today() ? `<p class="small soft" id="hadStamp">Esta clase ya tiene su estampilla, del ${esc(B.longDay(c.date))}.</p>` : '';
   // The edition is a surprise: it shows only once the postmark is struck, and comes in a moment after it.
   const art = fresh ? stampEl(Object.assign({}, s, { ed: '' }), { undated: true, cls: 'land', say: true }) : stampEl(s, { strike: now, cls: now && s.ed ? 'reveal' : '', say: true });
   // Its cue once struck (sounds.js): an edition's own chime; a review with its result (Tu repaso, a week's); a special
