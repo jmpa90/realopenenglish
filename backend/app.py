@@ -7,7 +7,7 @@ Routes (all behind CloudFront, same origin as the page):
   GET  /auth/providers          {"providers": ["google"]} when Google credentials are configured
   GET  /auth/google/start       redirects to Google
   GET  /auth/google/callback    finishes the login, sets the session cookie, redirects to /
-  POST /auth/logout             204
+  POST /auth/logout             204; the session's token is refused from then on (an "out#" mark until it expires)
   GET  /api/me                  {"account": {...}, "profile": {...} | null} or 401
   PUT  /api/profile             stores the learner's profile (JSON object, 32 KiB at most), 204
   POST /api/me/delete           body {"confirm": "ELIMINAR"}; deletes the account, 204
@@ -362,7 +362,8 @@ def _callback(event, cfg, store, http):
             account_id = store.get(f"google#{sub}")["account"]
     else:
         account_id = ident["account"]
-    session = sign({"sub": account_id}, cfg.session_key, "web", SESSION_TTL)
+    # sid: two sign-ins in the same second are two sessions, each ended on its own (_logout).
+    session = sign({"sub": account_id, "sid": secrets.token_urlsafe(9)}, cfg.session_key, "web", SESSION_TTL)
     back = flow.get("next") if flow.get("next") in NEXT_ALLOWED else "/"
     return _redirect(cfg.base_url + back, _session_cookies(cfg, session, SESSION_TTL) +
                      [_cookie(cfg, FLOW_COOKIE, "", 0, path="/auth")])
@@ -641,16 +642,38 @@ def _wait_for_mail(event, cfg, store, out):
         mail.api.remember_waiting(store, acct["pk"].split("#", 1)[1], body["key"], req.get("topic"))
 
 
-def _profile_busy(store, account_id, now):
+def _profile_busy(cfg, store, account_id, now):
     """Counts a profile write of this account in its minute and its day; True past either limit (the answer is 429 and
-    the page keeps the change and sends it with its next save)."""
-    gm = time.gmtime(now)
-    return (store.add(f"rl#prof#{account_id}#{time.strftime('%Y%m%d%H%M', gm)}", "n", 1, now + 3600) > PROFILE_PER_MINUTE
-            or store.add(f"rl#prof#{account_id}#{time.strftime('%Y%m%d', gm)}", "n", 1, now + COUNTER_TTL) > PROFILE_PER_DAY)
+    the page sends the profile again a minute later). Keyed like every limit, never by the account's own id."""
+    gm, who = time.gmtime(now), _hash(cfg, "acct|" + account_id)
+    return (store.add(f"rl#prof#{who}#{time.strftime('%Y%m%d%H%M', gm)}", "n", 1, now + 3600) > PROFILE_PER_MINUTE
+            or store.add(f"rl#prof#{who}#{time.strftime('%Y%m%d', gm)}", "n", 1, now + COUNTER_TTL) > PROFILE_PER_DAY)
+
+
+def _token_id(token):
+    return hashlib.sha256(token.encode()).hexdigest()[:32]
+
+
+def _session(event, cfg, store):
+    """The session's claims, or None when its token is missing, forged, expired, or ended by «Cerrar sesión»."""
+    token = _cookies_of(event).get(SESSION_COOKIE, "")
+    s = verify(token, cfg.session_key, "web")
+    return s if s and store.get("out#" + _token_id(token)) is None else None
+
+
+def _logout(event, cfg, store):
+    """«Cerrar sesión» ends the session here too, not only on the phone (tester sec, S-12): its token is marked as ended
+    until it would have expired anyway (then DynamoDB deletes the mark). Only that token: the learner's other phones
+    stay signed in."""
+    token = _cookies_of(event).get(SESSION_COOKIE, "")
+    s = verify(token, cfg.session_key, "web")
+    if s:
+        store.put({"pk": "out#" + _token_id(token), "ttl": int(s["exp"])})
+    return _resp(204, cookies=_session_cookies(cfg, "", 0))
 
 
 def _account(event, cfg, store):
-    s = verify(_cookies_of(event).get(SESSION_COOKIE, ""), cfg.session_key, "web")
+    s = _session(event, cfg, store)
     return store.get(f"acct#{s['sub']}") if s else None
 
 
@@ -738,7 +761,7 @@ def handler(event, context=None, store=None, cfg=None, http=_http, queue=None, m
     if (method, path) == ("GET", "/auth/google/callback"):
         return _callback(event, cfg, store, http)
     if (method, path) == ("POST", "/auth/logout"):
-        return _resp(204, cookies=clear)
+        return _logout(event, cfg, store)
 
     if path.startswith("/api/push/"):
         body = None
@@ -790,7 +813,7 @@ def handler(event, context=None, store=None, cfg=None, http=_http, queue=None, m
         if (method, path) == ("PUT", "/api/profile"):
             if not isinstance(body, dict):
                 return _resp(400, {"error": "invalid_profile"})
-            if _profile_busy(store, account_id, int(time.time())):
+            if _profile_busy(cfg, store, account_id, int(time.time())):
                 return _resp(429, {"error": "busy"})
             store.put(dict(acct, profile=json.dumps(body, ensure_ascii=False), updated=int(time.time())))
             return _resp(204)

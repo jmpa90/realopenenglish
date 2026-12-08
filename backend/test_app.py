@@ -188,13 +188,25 @@ class Flow(unittest.TestCase):
     def test_logout_and_delete(self):
         _, _, r = self.login()
         s = self.jar(r)
+        _, _, r2 = self.login()   # the same learner on another phone
+        other = self.jar(r2)
         out = self.call("POST", "/auth/logout", cookies=s)
         self.assertEqual(out["statusCode"], 204)
         self.assertEqual(self.jar(out)["roe_session"], "")
-        self.assertEqual(self.call("POST", "/api/me/delete", cookies=s, body={"confirm": "no"})["statusCode"], 400)
-        self.assertEqual(self.call("POST", "/api/me/delete", cookies=s, body={"confirm": "ELIMINAR"})["statusCode"], 204)
-        self.assertEqual(self.store.items, {})
+        # The session ends on the server too: the same token, kept by whoever had it, is refused from now on (tester
+        # sec, S-12); it was still 200 on /api/me for 30 days. The other phone stays signed in.
         self.assertEqual(self.call("GET", "/api/me", cookies=s)["statusCode"], 401)
+        self.assertEqual(self.call("PUT", "/api/profile", cookies=s, body={"a": 1})["statusCode"], 401)
+        self.assertEqual(self.call("GET", "/api/me", cookies=other)["statusCode"], 200)
+        mark = [v for k, v in self.store.items.items() if k.startswith("out#")]
+        self.assertEqual(len(mark), 1)
+        self.assertLessEqual(mark[0]["ttl"], time.time() + app.SESSION_TTL + 5)
+        self.assertNotIn(s["roe_session"], json.dumps(self.store.items))
+        self.assertEqual(self.call("POST", "/auth/logout", cookies={"roe_session": "forged.token.x"})["statusCode"], 204)
+        self.assertEqual(self.call("POST", "/api/me/delete", cookies=other, body={"confirm": "no"})["statusCode"], 400)
+        self.assertEqual(self.call("POST", "/api/me/delete", cookies=other, body={"confirm": "ELIMINAR"})["statusCode"], 204)
+        self.assertEqual([k for k in self.store.items if not k.startswith("out#")], [])
+        self.assertEqual(self.call("GET", "/api/me", cookies=other)["statusCode"], 401)
 
     def test_login_is_off_without_google_credentials(self):
         self.cfg.client_id = ""
@@ -664,10 +676,12 @@ class ProfileWrites(unittest.TestCase):
         self.assertEqual(json.loads(self.store.get("acct#a-1")["profile"]), {"n": app.PROFILE_PER_MINUTE - 1})
         self.assertEqual(self.put("a-2", {"n": 1}), 204)   # another account is not held back
         # the next minute writes again, until the day's limit
-        for k in [k for k in self.store.items if k.startswith("rl#prof#a-1#") and len(k.rsplit("#", 1)[1]) == 12]:
+        mine = app._hash(self.cfg, "acct|a-1")
+        self.assertFalse([k for k in self.store.items if "a-1" in k and not k.startswith("acct#")], "keyed, never by the id")
+        for k in [k for k in self.store.items if k.startswith(f"rl#prof#{mine}#") and len(k.rsplit("#", 1)[1]) == 12]:
             del self.store.items[k]
         self.assertEqual(self.put("a-1", {"n": "next minute"}), 204)
-        day = [k for k in self.store.items if k.startswith("rl#prof#a-1#") and len(k.rsplit("#", 1)[1]) == 8][0]
+        day = [k for k in self.store.items if k.startswith(f"rl#prof#{mine}#") and len(k.rsplit("#", 1)[1]) == 8][0]
         self.store.items[day]["n"] = app.PROFILE_PER_DAY
         self.assertEqual(self.put("a-1", {"n": "past the day"}), 429)
         self.assertEqual(json.loads(self.store.get("acct#a-1")["profile"]), {"n": "next minute"})
