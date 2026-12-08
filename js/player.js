@@ -85,11 +85,22 @@
       if (lesson.built !== 'repaso') S.push({ t: 'minute' });
     } else {
       const done = user.classes.some(c => c.lesson === id);
-      // A topic that is new to the learner: its earlier words first (spec 7.3).
+      // A topic that is new to the learner: its earlier words first (spec 7.3), only those this class says that the
+      // learner has not met in a class of theirs, six at most (tester B-7, A-15: 69 words in 23 screens, some already
+      // theirs, of classes they never took). The step stays in the class when none is left, and is passed (skip), so a
+      // class picked up again keeps its steps.
+      let w0 = false;
       if (n > 1 && !user.classes.some(c => L.lessonParts(c.lesson).topic === topic)) {
         const earlier = await App.preload(Array.from({ length: n - 1 }, (_, k) => topic + '-' + (k + 1)));
-        const seen = new Set();
-        earlier.forEach(l => (l && l.words || []).forEach(w => { if (!seen.has(w.en.toLowerCase())) { seen.add(w.en.toLowerCase()); P.words0.push(w); } }));
+        const flat = t => ' ' + String(t).toLowerCase().replace(/\{[a-z]+\}/g, ' ').replace(/[.,?!¿¡]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+        const says = lesson.phrases.concat(lesson.dialogue || []).map(x => flat(x.en)).join(' ');
+        const seen = new Set(user.classes.flatMap(c => ((C.lessons[c.lesson] || {}).words || []).map(w => w.en.toLowerCase())));
+        earlier.forEach(l => (l && l.words || []).forEach(w => {
+          const low = w.en.toLowerCase();
+          if (l.words.length) w0 = true;
+          if (!seen.has(low) && says.includes(flat(low))) { seen.add(low); P.words0.push(w); }
+        }));
+        P.words0 = P.words0.slice(0, 6);
       }
       // Recuerda, the same from week 1 (js/review.js, YER.recuerda): first what the tutor or the learner marked in the
       // last class, then the learner's own due phrases from any topic, within the six of a day; the lesson's own list
@@ -107,7 +118,7 @@
       P.hu = !!user.hunt && (cur && cur.hu != null ? !!cur.hu : user.classes.length > 0 && !done && user.classes[user.classes.length - 1].date !== App.today());
       if (P.hu) S.push({ t: 'hunt' });
       if (!P.ni) S.push({ t: 'intro' });
-      if (P.words0.length) S.push({ t: 'words0' });
+      if (w0) S.push({ t: 'words0' });
       const person = L.usesPerson(lesson), gk = L.genderKey(lesson), tv = user.vals[topic] = user.vals[topic] || {};
       const V0 = App.Vfor(lesson);
       // Saved answers are reused (spec 2.4): only what is still unknown is asked. A class picked up again
@@ -199,7 +210,7 @@
   // artista favorito?» answered with «Me gusta mi música» would put words in their mouth.
   const skippedTalk = s => s.t === 'talk' && s.q != null && L.isSkipped(P.lesson.phrases.find(x => x.id === P.lesson.dialogue[s.q].answer), V());
   const skip = s => (s.ext && P.ext !== true) || (s.t === 'gender' && Object.keys(V().skip).length > 0) || skippedTalk(s) || (s.t === 'phrase' && P.known[s.p]) || (s.t === 'slot' && P.conf.includes(s.s))
-    || (s.t === 'confirm' && P.noConf) || (s.t === 'learnerG' && !!U().set.g && s !== P.screens[P.i]);
+    || (s.t === 'confirm' && P.noConf) || (s.t === 'learnerG' && !!U().set.g && s !== P.screens[P.i]) || (s.t === 'words0' && !P.words0.length);
   // tap: the screen opens from a tap, so a phrase may play by itself (a phone plays sound only after a tap).
   function advance(d, tap) {
     let i = P.i + d;
@@ -501,7 +512,7 @@
         ${P.note ? `<div class="notice small">${esc(P.note)}</div>` : ''}${P.why === 'ends' ? '<div class="notice small">Tu tema llega hasta aquí por ahora. Seguimos con tu día a día.</div>' : ''}${nextBtn('Empezar')}`;
     },
     words0: () => `<div class="step">Antes de empezar</div><h2 class="q">Palabras de este tema</h2>
-      <p class="lead">Empiezas este tema en la ${esc(L.classWhere(P.id))}. Estas son las palabras de sus clases anteriores: tócalas para escucharlas.</p>
+      <p class="lead">Empiezas este tema en la ${esc(L.classWhere(P.id))}. Hoy vas a oír ${P.words0.length === 1 ? 'esta palabra' : 'estas palabras'} de sus clases anteriores: ${P.words0.length === 1 ? 'tócala para escucharla' : 'tócalas para escucharlas'}.</p>
       <div class="card">${P.words0.map(w => `<div class="line">${App.playBtn(w.en, 'both')}<div><div class="en">${esc(w.en)}</div><div class="say">${esc(w.say)}</div><div class="es">${esc(w.es)}</div></div></div>`).join('')}</div>${nextBtn()}`,
     slot: s => {
       const slot = P.lesson.slots[s.s], tv = U().vals[P.topic] || {};
