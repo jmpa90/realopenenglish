@@ -163,7 +163,11 @@ class Flow(unittest.TestCase):
     def test_sessions_cannot_be_forged_or_reused_after_expiry(self):
         _, _, r = self.login()
         s = self.jar(r)["roe_session"]
-        self.assertEqual(self.call("GET", "/api/me", cookies={"roe_session": s[:-2] + "xx"})["statusCode"], 401)
+        # One character inside the signature, changed: all six of its bits are the signature's. The last character's
+        # two low bits are padding, which decoding drops, so "xx" over the last two left about 1 session in 1,000 valid.
+        i = s.rindex(".") + 21
+        forged = s[:i] + ("A" if s[i] != "A" else "B") + s[i + 1:]
+        self.assertEqual(self.call("GET", "/api/me", cookies={"roe_session": forged})["statusCode"], 401)
         other = app.sign({"sub": "someone"}, b"another-key", "web", 60)
         self.assertEqual(self.call("GET", "/api/me", cookies={"roe_session": other})["statusCode"], 401)
         flow_as_session = app.sign({"sub": "x"}, self.cfg.session_key, "flow", 60)
