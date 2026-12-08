@@ -1053,4 +1053,25 @@ test('«juntas» when the learner and the woman she names are both «ella» (con
   assert.ok(es('she', 'she').length >= 2 && es('she', 'she').every(t => /juntas/.test(t) && !/juntos/.test(t)), es('she', 'she').join(' | '));
   for (const [lg, g] of [['she', 'he'], ['he', 'she'], ['he', 'he'], ['x', 'she']]) assert.ok(es(lg, g).every(t => /juntos/.test(t)), `${lg}/${g}: ${es(lg, g).join(' | ')}`);
 });
+test('Tu minuto and Tu repaso: a phrase with a name the learner typed is not «own», and recordings come first (audio tester, U-4)', () => {
+  const raw = JSON.parse(fs.readFileSync(path.join(root, 'content/lessons/daily-life-22.json'), 'utf8')), l = YE.lessonFor(raw, 'she');
+  const tv = { person: 'Sofía', 'pron:person': 'she' }, typed = l.phrases.filter(p => YE.typedIn(p, l, tv)).map(p => p.id);
+  assert.ok(typed.length > 0 && typed.length < l.phrases.length, 'some phrases name her: ' + typed);
+  assert.ok(!l.phrases.filter(p => !typed.includes(p.id)).some(p => /\{person\}/.test(p.en)), 'the others do not');
+  assert.ok(!YE.typedIn(l.phrases.find(p => p.skip && /\{person\}/.test(p.en)) || { en: '' }, l, { person: YE.SKIPPED }), 'a name skipped: neutral words, recorded');
+  assert.ok(YE.typedIn({ en: 'I use {tool}.' }, { slots: [{ id: 'tool', type: 'choice', other: true, options: [{ en: 'Python' }] }] }, { tool: 'Kotlin' }), '«Otro» with a word of their own');
+  assert.ok(!YE.typedIn({ en: 'I use {tool}.' }, { slots: [{ id: 'tool', type: 'choice', other: true, options: [{ en: 'Python' }] }] }, { tool: 'Python' }));
+  // within a class a recording first; spaced across the week as before
+  const items = [{ key: 'daily-life-22.p1', own: false, rec: false }, { key: 'daily-life-22.p2', own: false, rec: true }, { key: 'daily-life-22.p3', own: true, rec: true },
+    { key: 'programming-21.p1', own: false, rec: false }, { key: 'programming-21.p2', own: false, rec: false }, { key: 'programming-21.p3', own: true, rec: true }];
+  assert.deepStrictEqual(YE.minuteSet(items, 4), ['programming-21.p1', 'programming-21.p3', 'daily-life-22.p2', 'daily-life-22.p3'], 'in the week\'s order; daily-life-22.p1 left out');
+  // questions: recordings first, then those answered by a phrase kept
+  assert.deepStrictEqual(YE.minuteQuestions(['a.p1', 'a.p2', 'b.p1', 'b.p3'], ['a.p1', 'b.p1'], 2, [true, false, true, false]), [1, 3]);
+  assert.deepStrictEqual(YE.minuteQuestions(['a.p1', 'a.p2', 'b.p1', 'b.p3'], ['a.p1', 'b.p1'], 2), [0, 2], 'no names typed: as before');
+  // heard without the Spanish: Tu minuto its second half, a review its first four, as before; a phrase with a typed name last
+  const F = [false, false, false, false, false, false];
+  assert.deepStrictEqual([YE.heardOf(F, 3, true).sort(), YE.heardOf(F, 4, false)], [[3, 4, 5], [0, 1, 2, 3]]);
+  assert.deepStrictEqual([YE.heardOf([false, false, false, true, true, false], 3, true).sort(), YE.heardOf([true, true, false, false, false, false], 4, false).sort()], [[1, 2, 5], [2, 3, 4, 5]], 'the last three that are recordings; the first four');
+  assert.ok(YE.choiceIn({ en: 'I read {kind}.' }, { slots: [{ id: 'kind', type: 'choice' }] }) && !YE.choiceIn({ en: 'I talk with {buddy}.' }, { slots: [{ id: 'buddy', type: 'name' }] }));
+});
 console.log(`\n${n} tests passed`);

@@ -92,7 +92,7 @@ async function builtLesson(id, fresh) {
     }
     let qu = b.u;
     while (b.b === 'vuelta' && qu > 1 && !L.unitClasses(user, qu).length) qu--;   // back at the start of a week: the questions of the one before
-    out.dialogue = uniqueRefs(L.unitQuestions(user, qu), 'dialogue').slice(0, light ? R.VUELTA_LIGHT.questions : 3).map(f => refOf(f, 'dialogue'));
+    out.dialogue = heardFirst(uniqueRefs(L.unitQuestions(user, qu), 'dialogue')).slice(0, light ? R.VUELTA_LIGHT.questions : 3).map(f => refOf(f, 'dialogue'));
     // One question of the week the learner asks, the newest that has a reply.
     for (const k of b.b === 'vuelta' ? [] : L.unitClasses(user, b.u).reverse()) {
       const l = C.lessons[k.lesson], p = l && l.phrases.slice(0, k.n || 5).filter(x => x.reply && /\?$/.test(x.en)).pop();
@@ -100,7 +100,7 @@ async function builtLesson(id, fresh) {
     }
   } else {
     out.review = uniqueRefs(later ? R.minutoRefs(user, b.u) : L.minutoRefs(user, b.u), 'phrases').slice(0, 12).map(f => refOf(f, 'phrases'));
-    out.dialogue = uniqueRefs(L.unitQuestions(user, b.u), 'dialogue').slice(0, 5).map(f => refOf(f, 'dialogue'));
+    out.dialogue = heardFirst(uniqueRefs(L.unitQuestions(user, b.u), 'dialogue')).slice(0, 5).map(f => refOf(f, 'dialogue'));
   }
   return out;
 }

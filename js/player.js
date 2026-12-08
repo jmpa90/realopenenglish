@@ -70,16 +70,17 @@
       // learner's own words first, half said from memory and half heard; two questions; then all of them in a row
       // (the coordinator's decision of 5 Dec 2026: under 25 taps and about five minutes for an older learner).
       const minute = lesson.built !== 'repaso';
+      const typed = f => L.typedIn(f.item, f.src, U().vals[f.src.topic]);   // a name typed is only the phone's voice: never «own», a recording first (U-4)
       if (minute) {
-        const keep = L.minuteSet(P.items.map(f => ({ key: f.key, own: L.slotsIn(f.item.en).length > 0 })), MINUTE.phrases);
+        const keep = L.minuteSet(P.items.map(f => ({ key: f.key, own: !typed(f) && L.choiceIn(f.item, f.src), rec: !typed(f) })), MINUTE.phrases);
         P.items = keep.map(k => P.items.find(f => f.key === k));
-        P.qs = L.minuteQuestions(P.qs.map(q => q.key), keep, MINUTE.questions).map(i => P.qs[i]);
+        P.qs = L.minuteQuestions(P.qs.map(q => q.key), keep, MINUTE.questions, P.qs.map(typed)).map(i => P.qs[i]);
       }
-      const half = Math.ceil(P.items.length / 2);
+      const half = Math.ceil(P.items.length / 2), heard = new Set(L.heardOf(P.items.map(typed), minute ? P.items.length - half : lesson.light ? YER.VUELTA_LIGHT.listen : 4, minute));
       S.push({ t: 'intro' });
-      P.items.forEach((_, k) => { if (!minute || k < half) S.push({ t: 'recall', r: k, cp: true }); });
+      P.items.forEach((_, k) => { if (!minute || !heard.has(k)) S.push({ t: 'recall', r: k, cp: true }); });
       S.push({ t: 'listenIntro' });
-      P.items.forEach((_, k) => { if (minute ? k >= half : k < (lesson.light ? YER.VUELTA_LIGHT.listen : 4)) S.push({ t: 'listen', r: k }); });   // a review hears four
+      P.items.forEach((_, k) => { if (heard.has(k)) S.push({ t: 'listen', r: k }); });
       P.qs.forEach((_, k) => S.push({ t: 'talk', cq: k }));
       if (P.back) S.push({ t: 'askBack' });
       if (lesson.built !== 'repaso') S.push({ t: 'minute' });

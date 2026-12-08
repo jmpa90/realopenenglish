@@ -244,6 +244,26 @@
   }
   // Which slots a text uses, in order.
   const slotsIn = text => { const out = []; String(text).replace(SLOT_RE, (m, k) => { out.push(k); return m; }); return out; };
+  // Whether a phrase says one of the learner's choices (a slot of options).
+  const choiceIn = (item, lesson) => slotsIn((item && item.en) || '').some(id => ((lesson && lesson.slots) || []).some(x => x.id === id && x.type === 'choice'));
+  /* The phrases of a week's review heard without the Spanish (the rest are said from memory first): n of them, those
+     that are a recording first, so a silent phone never decides «No la entendí» (audio tester, U-4); Tu minuto hears
+     its last ones (last), a review its first. typed: per phrase, true when it has words the learner typed. Indexes. */
+  const heardOf = (typed, n, last) => typed.map((t, k) => k).sort((a, b) => typed[a] - typed[b] || (last ? b - a : a - b)).slice(0, n);
+  /* Whether a phrase or a question, as the learner has it, says words they typed: a name, a word of their own in a
+     choice («Otro»), their own name. No recording has those words, so only the phone's voice says it (and inside
+     WhatsApp often nothing does). A name skipped is said in neutral words, which are recorded. tv: the topic's answers. */
+  function typedIn(item, lesson, tv) {
+    tv = tv || {};
+    const slots = (lesson && lesson.slots) || [], skip = {};
+    slots.forEach(s => { if (s.type === 'name' && tv[s.id] === SKIPPED) skip[s.id] = true; });
+    if (!item || isSkipped(item, { skip })) return false;
+    return slotsIn(item.en).some(k => {
+      const s = slots.find(x => x.id === k), v = tv[k];
+      if (k === 'name') return true;
+      return !!s && v != null && v !== '' && v !== SKIPPED && (s.type === 'name' || !optionOf(s, v));
+    });
+  }
 
   /* Pieces for "order_words": one per word, a slot value is one piece (spec 4.2). */
   function orderPieces(item, V) {
@@ -817,22 +837,25 @@
   }
   /* Tu minuto, the week's own review, for an older learner (the coordinator's decision of 5 Dec 2026, the owner's
      to delegate: under 25 taps and about five minutes). At most `n` of the week's phrases, spaced across its classes:
-     one a class in the week's order, then a second round, the learner's own words (a slot) first within a class.
-     items: [{key: 'soccer-1.p2', own: true}] in the order the lesson lists them; returns their keys in the week's
-     order. The questions: those answered by a phrase kept, then the others, at most `m`, as indexes in their order. */
+     one a class in the week's order, then a second round. Within a class, a phrase that is a recording first (one
+     with a name the learner typed only the phone's voice says: audio tester, U-4), the learner's own answer (a choice)
+     before the rest. items: [{key: 'soccer-1.p2', own: true, rec: true}] in the order the lesson lists them (rec:
+     false for a phrase with words the learner typed; absent is true); returns their keys in the week's order. The
+     questions: those that are a recording first (typed: true for one that is not), then those answered by a phrase
+     kept, at most `m`, as indexes in their order. */
   function minuteSet(items, n) {
-    const by = new Map();
+    const by = new Map(), rec = it => (it.rec === false ? 0 : 1);
     items.forEach((it, i) => { const c = it.key.slice(0, it.key.lastIndexOf('.')); if (!by.has(c)) by.set(c, []); by.get(c).push(Object.assign({ i }, it)); });
     const classes = [...by.keys()].sort((a, b) => lessonParts(a).n - lessonParts(b).n);
-    classes.forEach(c => by.get(c).sort((x, y) => (y.own ? 1 : 0) - (x.own ? 1 : 0) || x.i - y.i));
+    classes.forEach(c => by.get(c).sort((x, y) => rec(y) - rec(x) || (y.own ? 1 : 0) - (x.own ? 1 : 0) || x.i - y.i));
     const out = [];
     for (let r = 0; out.length < n && classes.some(c => by.get(c).length > r); r++) for (const c of classes) if (out.length < n && by.get(c)[r]) out.push(by.get(c)[r]);
     const at = it => [lessonParts(it.key.slice(0, it.key.lastIndexOf('.'))).n, +it.key.slice(it.key.lastIndexOf('.') + 2) || 0];
     return out.sort((x, y) => at(x)[0] - at(y)[0] || at(x)[1] - at(y)[1]).map(it => it.key);
   }
-  function minuteQuestions(answerKeys, kept, m) {
-    const idx = answerKeys.map((k, i) => i), first = idx.filter(i => kept.includes(answerKeys[i]));
-    return first.concat(idx.filter(i => !first.includes(i))).slice(0, m).sort((a, b) => a - b);
+  function minuteQuestions(answerKeys, kept, m, typed) {
+    const rank = i => (typed && typed[i] ? 2 : 0) + (kept.includes(answerKeys[i]) ? 0 : 1);
+    return answerKeys.map((k, i) => i).sort((a, b) => rank(a) - rank(b) || a - b).slice(0, m).sort((a, b) => a - b);
   }
   /* The spoken class (ChatGPT) waits on home, under «Más opciones», once the learner's last two answers to its offer
      were "Hoy prefiero seguir solo aquí" (c.solo). Answers, not classes: a class it was not offered after (a week's
@@ -972,7 +995,7 @@
 
   return { stripAccents, normText, fill, sentence, clip, codePoints, matchTopics, matchInterests, RESERVED, usesPerson, genderKey,
     cleanValue, genderize, feminine, forLearner, applyVariant, lessonFor, optKey, optionOf, LEARNER_G, learnerWord,
-    aboutFacts, notAName, SKIPPED, isSkipped, effective, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
+    aboutFacts, notAName, typedIn, choiceIn, heardOf, SKIPPED, isSkipped, effective, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
     phraseKeywords, sayForSpanishVoice, buildHandoff, buildContinue, handoffStage, handoffScene, returnWay, returnText, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, phoneBig, bigFollows, bigNow, newProfile, migrate,
     UNIT_FROM, LAST_UNIT, UNIT_NAMES, UNIT_GOALS, UNIT_MOMENTS, unitOf, pronAids, soundShown, strandOf, builtId, builtOf, BUILT_NAMES, unitSteps, whereOf, classWhere, unitWritten,

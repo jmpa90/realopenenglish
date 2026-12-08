@@ -35,6 +35,9 @@ function uniqueRefs(refs, part) {
   for (const r of refs) { const f = resolveRef(r, part); if (f && !seen.has(f.key + f.id)) { seen.add(f.key + f.id); out.push(f); } }
   return out;
 }
+// Resolved phrases or questions, the recordings first, each group in its order: one with words the learner typed (a
+// name) only the phone's voice says, and inside WhatsApp often nothing does (audio tester, U-4).
+const heardFirst = fs => { const typed = f => L.typedIn(f.item, f.src, user.vals[f.src.topic]); return fs.filter(f => !typed(f)).concat(fs.filter(typed)); };
 // The phrases of a class, in the order they are numbered in the hand-off and in the tutor's note.
 function classInfo(ci) {
   const c = user.classes[ci], lesson = C.lessons[c.lesson] || null, parts = L.lessonParts(c.lesson), built = L.builtOf(c.lesson);
