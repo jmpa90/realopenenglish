@@ -168,7 +168,7 @@ A.gptOpen = el => {   // a real link, so no browser blocks it; the text is also 
    on (tester army, A-1). */
 A.doneNext = async () => {
   ui.noted = null;
-  if (ui.view === 'hoy') render(); else await goHome();
+  if (ui.view === 'hoy') render(); else await goHome({ only: '' });   // only: the talk's own screen is left behind
   if (ui.view !== 'hoy') return;
   const start = document.querySelector('#view [data-a=start]'), card = $('classCard') || (start && start.closest('.card'));
   if (!card) return;
