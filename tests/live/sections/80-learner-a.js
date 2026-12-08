@@ -195,8 +195,17 @@ const PARTS = [
     await page.context().close();
     page = T.page = await open(T.browser, { userAgent: WHATSAPP });
     await seeded(page, d => Object.assign(learnerA(d, W1.slice(0, 3)), { classes: W1.slice(0, 3).map((lesson, i) => ({ lesson, date: dayAt(d, i - 2), t: 'Clase', n: 3, values: {}, solo: 1 })) }));
+    await page.context().addInitScript(clipboard);
+    // «Copiar mi avance» and then «Ahora no», without leaving the page: she is not carrying it now, and the next time
+    // the page opens it is home, not «Tus clases siguen en el ícono».
+    await page.locator('#installCard [data-a=installSteps]').click();
+    await page.locator('#installCard [data-a=installCopy]').click();
+    await page.getByRole('button', { name: 'Avance copiado ✓' }).waitFor();
     await page.locator('#installCard [data-a=installNo]').click();
     assert.strictEqual(await page.locator('#installCard').count(), 0);
+    assert.ok(!(await stored(page)).carried, '«Ahora no» right after the copy: not carried');
+    await page.goto(BASE + '/'); await page.locator('#classCard').waitFor();
+    assert.strictEqual(await page.locator('#carriedCard').count() + await page.locator('#installCard').count(), 0);
     await page.locator('#nav [data-a=tab][data-v=yo]').click();
     has(await page.locator('#carryBox').innerText(), 'Cómo tener el ícono');
     await clean(page, '«Sobre mí» in WhatsApp, after «Ahora no»');

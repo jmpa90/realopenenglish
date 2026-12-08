@@ -261,7 +261,13 @@ function pwaRefocus() {
   pwa.focus = '';
   if (el) try { el.focus({ preventScroll: true }); } catch (e) {}
 }
-A.installNo = () => { writeLocal(PWA_KEY, 'no'); pwa.ask = false; render(true); };
+/* «Ahora no» right after «Copiar mi avance» on this page, never left since: she is not carrying it now, and this copy is
+   not told it was carried (the copy left behind, below). */
+A.installNo = () => {
+  writeLocal(PWA_KEY, 'no'); pwa.ask = false;
+  if (pwa.carriedNow && user && user.carried) { user.carried = null; pwa.carriedNow = false; save(); }
+  render(true);
+};
 // One clipboard holds one thing: copying the link undoes the progress copied before, and the other way round.
 A.installLink = () => { copyText(location.origin + '/'); pwa.copied = true; pwa.packed = false; pwa.focus = 'installLink'; render(true); };
 /* The progress copied for the icon. The copy that stays here keeps the day it was carried (user.carried; js/logic.js,

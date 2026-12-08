@@ -100,6 +100,8 @@ one card: «Tus clases siguen en el ícono», the day it was copied, that what i
 line for a class done here after the copy, and two ways: «Seguir en el ícono» (how to open it: leave WhatsApp, the home
 screen, the icon, with its picture) and «Seguir aquí de todos modos» (kept as `here`; home as before, with one line
 that what is done here stays here). Until she chooses to stay, every opening asks again; a new copy asks again too.
+«Ahora no» on the install card right after the copy, without leaving the page, means she is not carrying it now: the
+mark goes.
 «Sobre mí» says it for good, with the day: «Avance copiado ✓» lasted only while the page was open. The install card
 is not offered again in that copy (she has the icon), unless she asks for its steps. Nothing is joined and nothing is
 dropped: carrying again still replaces the icon's progress only after the icon asks.
