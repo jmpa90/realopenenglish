@@ -30,6 +30,7 @@ GEN_STATES = {"queued": "En cola", "running": "Escribiéndose", "ready": "Public
               "failed": "Falló", "failed-review": "No pasó la revisión", "capped": "Tope del mes", "withdrawn": "Retirado",
               "rejected": "Texto rechazado", "busy": "Demasiadas seguidas"}
 C1, C2 = "#3e63dd", "#d5662f"   # categorical slots 1 and 2, validated against white (dataviz validator, light)
+TOPIC_ROWS = 40                 # rows of the topics chart at most; past them, one row adds up the rest
 
 
 # ---------- numbers ----------
@@ -83,6 +84,9 @@ def model(data, today, days=30, by="day", spend_usd=0.0, cap_usd=50.0, ready=Tru
     funnel = [(label, total(data, span, attr)) for attr, label in FUNNEL]
     starts, dones = by_value(data, span, "class_start|topic"), by_value(data, span, "class_done|topic")
     topics = sorted(((t, dones.get(t, 0), starts.get(t, 0)) for t in set(starts) | set(dones)), key=lambda x: (-x[1], x[0]))
+    if len(topics) > TOPIC_ROWS:   # days counted before topics were a closed list (tester sec, S-5) stay readable
+        rest = topics[TOPIC_ROWS - 1:]
+        topics = topics[:TOPIC_ROWS - 1] + [(f"otros ({len(rest)})", sum(x[1] for x in rest), sum(x[2] for x in rest))]
     every = sorted(data)   # cohorts use every loaded day: a milestone comes weeks after the cohort's first day
     cohorts = {}
     for d in every:

@@ -371,17 +371,7 @@ def _hash(cfg, text):
     return hmac.new(cfg.session_key, b"limit|" + str(text).encode(), hashlib.sha256).hexdigest()[:20]
 
 
-def _client_ip(headers, event):
-    """The viewer's address, for the per-IP limit. CloudFront appends the address it saw to x-forwarded-for, so
-    the entries before it are whatever the client sent and are never trusted: the last entry is taken, after
-    dropping trailing copies of the address that connected to the function (CloudFront's own edge, in case the
-    function URL appends it). cloudfront-viewer-address is not used: the distribution's origin request policy
-    (AllViewerExceptHostHeader) does not add it, so a value there could come from the client."""
-    source = event.get("requestContext", {}).get("http", {}).get("sourceIp", "")
-    hops = [h.strip() for h in headers.get("x-forwarded-for", "").split(",") if h.strip()]
-    while hops and source and hops[-1] == source:
-        hops.pop()
-    return hops[-1] if hops else source
+_client_ip = metrics.viewer_address   # the address CloudFront saw, never one the client wrote (for every per-IP limit)
 
 
 def _guest(body):

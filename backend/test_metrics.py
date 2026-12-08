@@ -1,4 +1,5 @@
 """The beacon (POST /api/e), the daily counters, the owner's dashboard and its sign-in, with in-memory stores."""
+import datetime
 import json
 import random
 import re
@@ -324,3 +325,53 @@ class Dashboard(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ClosedLists(unittest.TestCase):
+    """Nothing a caller makes up can fill a day's item or the owner's dashboard (tester sec, S-5)."""
+    def test_topics_are_the_catalogues_and_the_classes_the_page_builds(self):
+        root = __import__("pathlib").Path(__file__).resolve().parent.parent
+        cat = json.loads((root / "content" / "catalogue.json").read_text(encoding="utf-8"))
+        self.assertEqual(metrics.TOPICS, {t["id"] for t in cat["topics"]},
+                         "a topic was added to or taken from content/catalogue.json: list it in metrics.TOPICS")
+        logic = (root / "js" / "logic.js").read_text(encoding="utf-8")
+        built = re.search(r"const builtOf = id => \{ const m = /\^\(([a-z|]+)\)", logic).group(1).split("|")
+        self.assertEqual(metrics.BUILT, set(built))
+
+    def test_a_made_up_topic_counts_as_other(self):
+        self.assertEqual(metrics.clean("left", {"topic": "zz0001x01aaaaaaaaaaaaaaa", "step": "intro"})[1], {"topic": "other", "step": "intro"})
+        self.assertEqual(metrics.clean("class_done", {"topic": "repaso", "wk": 3})[1], {"topic": "repaso", "wk": "3"})
+        m = FakeMetrics()
+        for i in range(40):
+            evs = [("left", {"dev": "iphone", "topic": f"zz{i:04d}x{j:02d}aaaaaaaaaaaaaaa", "step": "intro"}) for j in range(25)]
+            call("/api/e", "POST", beacon_body(*evs), mstore=m, headers={"x-forwarded-for": f"10.1.0.{i}"})
+        day = m.items["m#" + metrics.chile_day(time.time())]
+        self.assertEqual(sorted(k for k in day if k.startswith("left|topic=")), ["left|topic=other"])
+        self.assertLess(len(day), 10)
+
+    def test_cohorts_are_weeks_from_the_sites_first_to_next(self):
+        this = datetime.datetime.now(datetime.timezone.utc).date().isocalendar()
+        week = f"{this[0]}-W{this[1]:02d}"
+        for cohort, kept in ((week, True), ("2026-W49", True), ("2026-W47", False), ("2021-W10", False),
+                             (f"{this[0] + 1}-W30", False), ("2099-W01", False)):
+            got = metrics.clean("milestone", {"m": "week2", "cohort": cohort})[1]
+            self.assertEqual(got.get("cohort"), cohort if kept else None, cohort)
+
+    def test_the_limit_keys_on_the_address_cloudfront_saw(self):
+        """The first x-forwarded-for entry is whatever the client wrote; a new one each beacon no longer resets the
+        day's 300 events of one address."""
+        m = FakeMetrics()
+        body = beacon_body(*[("class_done", {"dev": "iphone", "topic": "pets", "wk": "1"})] * 25)
+        for i in range(40):
+            call("/api/e", "POST", body, mstore=m, headers={"x-forwarded-for": f"10.0.{i // 250}.{i % 250}, 203.0.113.7"})
+        self.assertEqual(m.items["m#" + metrics.chile_day(time.time())]["class_done"], metrics.LIMIT_PER_ADDRESS_DAY)
+        self.assertIs(app._client_ip, metrics.viewer_address)
+
+    def test_the_dashboard_lists_a_bounded_number_of_topics(self):
+        today = metrics.chile_day(time.time())
+        data = {today: {f"class_done|topic=t{i:03d}": i + 1 for i in range(300)}}
+        m = dashboard.model(data, today, 30)
+        self.assertEqual(len(m["topics"]), dashboard.TOPIC_ROWS)
+        self.assertEqual(m["topics"][-1][0], f"otros ({300 - dashboard.TOPIC_ROWS + 1})")
+        self.assertEqual(sum(t[1] for t in m["topics"]), sum(range(1, 301)))
+        self.assertLess(len(dashboard.render(m)), 200 * 1024)

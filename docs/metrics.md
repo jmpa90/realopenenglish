@@ -35,7 +35,13 @@ the beacon (`js/metrics.js`), the counters (`backend/metrics.py`, `backend/gener
 
 `dev` is `android_phone`, `android_tablet`, `iphone`, `ipad`, `desktop` or `other`, read from the user agent on the
 phone. `topic` is the catalogue id; every generated topic (`gen-*`) is counted as `gen`, because a generated topic
-came from one learner's own words; Tu repaso, Tu minuto and Otra vuelta count as `repaso`, `minuto`, `vuelta`.
+came from one learner's own words; Tu repaso, Tu minuto and Otra vuelta count as `repaso`, `minuto`, `vuelta`. The
+server keeps a closed list of them (`metrics.TOPICS`, checked against `content/catalogue.json` by
+`backend/test_metrics.py`: **a new topic in the catalogue needs its id there too**); any other id counts as `other`.
+`cohort` is a week from 2026-W48 to next week; any other is dropped. So no caller can fill a day's item (DynamoDB
+keeps 400 KB at most; past it every update of that day, the worker's cost tally too, fails silently) or the
+dashboard (tester sec, S-5: about 430 beacons of made-up topics did the first, 19,000 the second). The dashboard
+also lists 40 topics at most, the rest added up in one row, for days counted before the list was closed.
 
 ## Privacy design
 
@@ -48,7 +54,9 @@ came from one learner's own words; Tu repaso, Tu minuto and Otra vuelta count as
   retention grid is.
 - **No address stored.** The abuse limit (300 events per address per day) keys on
   `HMAC(session-key, day | address)`, cut to 20 hex characters: unlinkable across days, untestable without the key,
-  deleted by TTL after two days.
+  deleted by TTL after two days. The address is the one CloudFront saw (the last `x-forwarded-for` entry, as the
+  generator's limits take it); the first entry is whatever the client wrote, and a new one each beacon skipped the
+  limit.
 - **No free text.** Every property is from a fixed list or a strict pattern; a batch is at most 25 events and 4 kB.
 - **Retention:** a day's counters expire after 400 days (DynamoDB TTL); the metrics table has no point-in-time
   recovery, so no backup outlives that.
