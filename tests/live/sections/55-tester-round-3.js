@@ -164,7 +164,9 @@ module.exports = {
     for (const s of ['#cnext', '#cdone .frame .st']) await onFirstScreen(page, s, where + ', struck');
     // B-15 (tester army): once the postmark has landed, the line in his voice comes over «Continuar» with its Spanish,
     // the stamp going up if it must
-    await page.waitForTimeout(1600);
+    await page.waitForFunction(() => { const e = document.querySelector('#sayLine .said-row .es'), b = document.querySelector('#cdone .fwd');
+      return e && b && e.getBoundingClientRect().bottom <= b.getBoundingClientRect().top + 1; }, null, { timeout: 8000 }).catch(() => {});   // the page has brought it up
+    await page.waitForTimeout(400);   // and stopped there
     for (const s of ['#cnext', '#sayLine .said', '#sayLine .said-row .en', '#sayLine .said-row .es']) await onFirstScreen(page, s, where + ', the line once struck');
 
     // p10. His stamp's only word was BOOKS, which B cannot read. Its Spanish is now under the stamp, and a tap on the

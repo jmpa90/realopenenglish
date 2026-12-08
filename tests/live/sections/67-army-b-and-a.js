@@ -117,7 +117,9 @@ module.exports = {
     await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => {}))).then(() => 0));
     await page.locator('#strike').click();
     await page.locator('#cnext').waitFor();
-    await page.waitForTimeout(2600);
+    await page.waitForFunction(() => { const e = document.querySelector('#cdone .postcard.surprise h2'), b = document.querySelector('#cdone .fwd');
+      return e && b && e.getBoundingClientRect().bottom <= b.getBoundingClientRect().top + 1; }, null, { timeout: 8000 }).catch(() => {});   // the page has brought it up
+    await page.waitForTimeout(400);
     await inSight(page, ['#cdone .postcard.surprise h2', '#cnext'], 'A-8: after «Timbrar» at 390×664 with a postcard');
 
     // A-17: A's very first phrase at 390×664: «¿Se oye bien?» with both answers over the bar
