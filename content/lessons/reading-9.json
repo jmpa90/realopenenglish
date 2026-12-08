@@ -30,7 +30,7 @@
     {"en": "new", "es": "nuevo, nueva", "say": "nu"},
     {"en": "word", "es": "palabra", "say": "uerd"}
   ],
-  "tip": {"id": "past-irregular", "title_es": "Went y sat: pasados que cambian", "scene_es": "Cuentas qué hiciste la última vez que leíste un rato.", "phrases": ["p3", "p2"], "focus": ["went", "sat"], "show": {"kind": "missing", "options": ["went", "go"]}, "text_es": "En pasado, «go» cambia entera a «went». Se aprende como una palabra nueva.", "why_es": "Muchas acciones forman el pasado con ed: talked, learned. Otras cambian enteras: go es went, sit es sat. Esas se aprenden una por una, como palabras nuevas."},
+  "tip": {"id": "past-irregular", "title_es": "En pasado, go es went y sit es sat", "scene_es": "Cuentas qué hiciste la última vez que leíste un rato.", "phrases": ["p3", "p2"], "focus": ["went", "sat"], "show": {"kind": "missing", "options": ["went", "go"]}, "text_es": "En pasado, «go» cambia entera a «went». Se aprende como una palabra nueva.", "why_es": "Muchas acciones forman el pasado con ed: talked, learned. Otras cambian enteras: go es went, sit es sat. Esas se aprenden una por una, como palabras nuevas."},
   "hunt": [
     {"en": "went", "es": "fui, fue (pasado de go)", "say": "uent"},
     {"en": "talked", "es": "hablé, habló, hablamos (pasado de talk)", "say": "tokt"},

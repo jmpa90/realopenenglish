@@ -55,7 +55,7 @@
   ],
   "tip": {
     "id": "can",
-    "title_es": "I can + la acción, sin «to»",
+    "title_es": "Can y can't van sin to",
     "scene_es": "Cuentas qué puedes arreglar.",
     "phrases": ["p1", "p3"],
     "focus": ["can", "can't"],

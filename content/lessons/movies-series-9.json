@@ -28,7 +28,7 @@
     {"en": "We", "es": "nosotros, nosotras", "say": "ui", "note_es": "La acción no cambia: I talk, we talk."},
     {"en": "always", "es": "siempre", "say": "OL-ueis", "note_es": "Va antes de la acción: we always talk."}
   ],
-  "tip": {"id": "past-irregular", "title_es": "Went y made: pasados que cambian", "scene_es": "Cuentas tu noche de película.", "phrases": ["p3", "p2"], "focus": ["went", "made"], "show": {"kind": "missing", "options": ["went", "go"]}, "text_es": "En pasado, «go» cambia entera a «went». Se aprende como una palabra nueva.", "why_es": "Muchas acciones forman el pasado con ed: watched, talked. Otras cambian enteras: go es went, make es made. Esas se aprenden una por una, como palabras nuevas."},
+  "tip": {"id": "past-irregular", "title_es": "En pasado, go es went y make es made", "scene_es": "Cuentas tu noche de película.", "phrases": ["p3", "p2"], "focus": ["went", "made"], "show": {"kind": "missing", "options": ["went", "go"]}, "text_es": "En pasado, «go» cambia entera a «went». Se aprende como una palabra nueva.", "why_es": "Muchas acciones forman el pasado con ed: watched, talked. Otras cambian enteras: go es went, make es made. Esas se aprenden una por una, como palabras nuevas."},
   "hunt": [
     {"en": "watched", "es": "vi, vio, vimos (pasado de watch)", "say": "uacht"},
     {"en": "went to bed", "es": "me acosté", "say": "uent tu bed"},

@@ -46,7 +46,7 @@
   ],
   "tip": {
     "id": "past-irregular",
-    "title_es": "Got y made: pasados que cambian",
+    "title_es": "En pasado, get es got y make es made",
     "scene_es": "Cuentas tu día de carrera.",
     "phrases": ["p2", "p3"],
     "focus": ["got", "made"],

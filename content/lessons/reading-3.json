@@ -45,7 +45,7 @@
   ],
   "tip": {
     "id": "want-to",
-    "title_es": "I want to + la acción",
+    "title_es": "Después de I want va to",
     "scene_es": "Cuentas qué quieres leer en inglés.",
     "phrases": ["p1", "p2"],
     "focus": ["to"],

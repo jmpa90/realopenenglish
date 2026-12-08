@@ -38,7 +38,7 @@
   ],
   "tip": {
     "id": "want-to",
-    "title_es": "I want to + lo que quieres hacer",
+    "title_es": "Después de I want va to",
     "scene_es": "Cuentas a dónde quieres ir.",
     "phrases": ["p1", "p3"],
     "focus": ["to"],

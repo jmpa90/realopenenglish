@@ -58,7 +58,7 @@
   ],
   "tip": {
     "id": "past-irregular",
-    "title_es": "Made, wrote, had: pasados que cambian",
+    "title_es": "En pasado, make es made y write es wrote",
     "scene_es": "Cuentas qué hiciste la semana pasada.",
     "phrases": ["p1", "p2"],
     "focus": ["made", "wrote"],
