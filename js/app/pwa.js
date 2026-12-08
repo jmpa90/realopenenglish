@@ -26,7 +26,8 @@ const isOffline = () => navigator.onLine === false || pwa.netDown === true;
   #pushBox { margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--rule); }
   #pushBox input[type=time] { min-height: var(--tap); padding: .3rem .6rem; border: 2px solid var(--edge); border-radius: .8rem; background: var(--sheet); font-size: var(--t-body); }
   #pasteBox textarea { width: 100%; min-height: 6rem; border: 2px solid var(--edge); border-radius: .8rem; padding: .5rem; }
-  .ok-line { color: var(--green); font-weight: 600; }`;
+  .ok-line { color: var(--green); font-weight: 600; }
+  #carriedCard .carry-icon { display: block; width: 4rem; height: 4rem; border-radius: 1rem; margin: .2rem 0 .8rem; }`;
   document.head.appendChild(st);
 })();
 
@@ -242,7 +243,7 @@ function installCard() {
 }
 // After today's page, under the frame its class's stamp goes in, never between the class and the frame (tester round 4, p3).
 afterRender.push(() => {
-  if (ui.view !== 'hoy' || !user || $('installCard')) return;
+  if (ui.view !== 'hoy' || !user || $('installCard') || carriedAway()) return;   // carriedAway: below, the icon is there already
   const html = installCard();
   if (!html) return;
   const after = $('todayPage') || $('classCard');
@@ -260,17 +261,84 @@ function pwaRefocus() {
 A.installNo = () => { writeLocal(PWA_KEY, 'no'); pwa.ask = false; render(true); };
 // One clipboard holds one thing: copying the link undoes the progress copied before, and the other way round.
 A.installLink = () => { copyText(location.origin + '/'); pwa.copied = true; pwa.packed = false; pwa.focus = 'installLink'; render(true); };
-A.installCopy = () => { copyText(PW.packProfile(user)); pwa.packed = true; pwa.copied = false; pwa.focus = 'installCopy'; render(true); };
+/* The progress copied for the icon. The copy that stays here keeps the day it was carried (user.carried; js/logic.js,
+   newProfile), and the one that goes never does: the next time this page opens, home says where the classes are now
+   (carriedPage, below). */
+A.installCopy = () => {
+  copyText(PW.packProfile(Object.assign({}, user, { carried: null })));
+  pwa.packed = true; pwa.copied = false; pwa.focus = 'installCopy';
+  if (GUEST && !standalone()) { user.carried = { d: today(), n: user.classes.length }; pwa.carriedNow = true; save(); }
+  render(true);
+};
 /* «Sobre mí»: a guest's progress lives only in this browser («Mi cuenta» says so). Where an icon on the home screen
    would start apart (WhatsApp's, Instagram's or Facebook's browser; Safari on an iPhone), the progress is one tap
    from being carried: copied here, pasted in the icon («Pegar mi avance» on its first screen). */
 afterRender.push(() => {
-  if (ui.view !== 'yo' || !user || !GUEST || !user.classes.length || standalone() || !(IN_APP || IOS) || $('carryBox')) return;
+  if (ui.view !== 'yo' || !user || !GUEST || standalone() || !(IN_APP || IOS) || $('carryBox')) return;
   const note = $('guestNote');
   if (!note) return;
-  note.insertAdjacentHTML('afterend', `<div id="carryBox"><p class="small soft">Para seguir tus clases en el ícono de tu pantalla: toca «Copiar mi avance» aquí y, al abrir el ícono, «Pegar mi avance».</p>
-      <p><button class="btn btn-ghost btn-sm" data-a="installCopy">${pwa.packed ? 'Avance copiado ✓' : 'Copiar mi avance'}</button></p></div>`);
+  // Once carried, it says so here for good, with the day: «Avance copiado ✓» lasted only while the page was open.
+  const c = carriedAt();
+  const said = c ? `<p class="small" id="carriedLine">${esc(B.cap(dayWords(c.d)))} copiaste tu avance para el ícono «Ya Entendí».${c.here
+    ? ' Después elegiste seguir aquí también: lo que haces aquí no llega al ícono. Para llevarlo, copia tu avance de nuevo y pégalo en el ícono.'
+    : ' Tus clases siguen en el ícono: ábrelo desde la pantalla de inicio de tu teléfono.'}</p>` : '';
+  const carry = user.classes.length ? `<p class="small soft">Para seguir tus clases en el ícono de tu pantalla: toca «Copiar mi avance» aquí y, al abrir el ícono, «Pegar mi avance».</p>
+      <p><button class="btn btn-ghost btn-sm" data-a="installCopy">${pwa.packed ? 'Avance copiado ✓' : 'Copiar mi avance'}</button></p>` : '';
+  // Inside WhatsApp's browser, once the install card was put away («Ahora no»), its steps were nowhere (tester army, A-24).
+  const how = IN_APP && !c ? `<p class="small soft">¿Quieres Ya Entendí como un ícono en tu pantalla de inicio, como el de WhatsApp?</p>
+      <p><button class="btn btn-ghost btn-sm" data-a="iconHow">Cómo tener el ícono</button></p>` : '';
+  if (!said && !carry && !how) return;
+  note.insertAdjacentHTML('afterend', `<div id="carryBox">${said}${carry}${how}</div>`);
   pwaRefocus();
+});
+// The install card's steps on home, in sight and open, from «Sobre mí» (its «Ahora no» is undone: the card was asked for).
+A.iconHow = () => {
+  pwa.ask = true; pwa.how = true; writeLocal(PWA_KEY, null); go('hoy');
+  const card = $('installCard'), ol = $('installSteps');
+  if (card) toSight(card);   // handoff.js
+  if (ol) try { ol.focus({ preventScroll: true }); } catch (e) {}
+};
+
+/* ---------- The copy left behind (tester army, A-3) ----------
+   After «Copiar mi avance» the classes go on in the icon, and this copy (WhatsApp's browser, Safari) stayed as it was:
+   the next day it offered a class already done, as if nothing had happened, and the two went on apart without a word.
+   It keeps the day it was carried (user.carried: {d, n: its classes then, here: the day the learner chose to go on
+   here}), and the next time it opens (a new page, or this one shown again) home says plainly where the classes are
+   now, and offers to go on there or here anyway. «Sobre mí» says it too, for good. Nothing is joined and nothing is
+   dropped; a new copy asks again. pwa.carriedNow: copied on this page, and not left since. */
+const carriedAt = () => (GUEST && user && !standalone() && user.carried && typeof user.carried.d === 'string' ? user.carried : null);
+const carriedAway = () => !!carriedAt() && !pwa.ask && !pwa.carriedNow;   // the install card is not offered again
+const carryAsk = () => carriedAway() && !carriedAt().here;
+const dayWords = d => (d === today() ? 'hoy' : d === L.addDays(today(), -1) ? 'ayer' : 'el ' + B.longDay(d));
+const appNow = () => { const w = backWay(); return w.k === 'named' ? w.app : ''; };   // backWay: handoff.js
+function carriedPage() {
+  const c = carriedAt(), app = appNow(), after = Math.max(0, user.classes.length - (+c.n || 0));
+  const pic = '<img class="carry-icon" src="assets/icons/icon-192.png" alt="" width="64" height="64">';
+  if (pwa.there) return `<div class="card" id="carriedCard"><h2 class="q">Abre el ícono «Ya Entendí»</h2>${pic}
+      <p>${app ? `Sal de ${esc(app)}` : 'Cierra esta ventana'}, ve a la pantalla de inicio de tu teléfono y toca el ícono «Ya Entendí». Ahí siguen tus clases.</p>
+      <div class="fwd"><button class="btn btn-ghost full" data-a="carryHere">Seguir aquí de todos modos</button></div></div>`;
+  const one = after === 1;
+  return `<div class="card" id="carriedCard"><h2 class="q">Tus clases siguen en el ícono</h2>${pic}
+      <p>${esc(B.cap(dayWords(c.d)))} copiaste tu avance para el ícono «Ya Entendí», en la pantalla de inicio de tu teléfono. Ahí sigues donde quedaste.</p>
+      ${after ? `<p>Después hiciste ${one ? 'una clase' : after + ' clases'} aquí, que no ${one ? 'está' : 'están'} en el ícono. Para ${one ? 'llevarla' : 'llevarlas'}, en «Sobre mí» toca «Copiar mi avance» y pégalo en el ícono.</p>` : ''}
+      <p class="soft">Lo que hagas aquí${app ? `, en ${esc(app)},` : ''} no llega al ícono.</p>
+      <p class="small soft">¿No alcanzaste a pegarlo en el ícono? Toca «Seguir aquí de todos modos»: aquí está todo lo que hiciste.</p>
+      <div class="fwd"><div class="stack"><button class="btn btn-primary full" data-a="carryThere">Seguir en el ícono</button>
+        <button class="btn btn-ghost full" data-a="carryHere">Seguir aquí de todos modos</button></div></div></div>`;
+}
+const homeAll = views.hoy;   // js/app/home.js
+views.hoy = () => (carryAsk() ? carriedPage() : homeAll());
+A.carryThere = () => { pwa.there = true; render(); };
+A.carryHere = () => {
+  const c = carriedAt();
+  if (c) { c.here = today(); save(); }
+  pwa.there = false;
+  go('hoy', { flash: 'Listo, sigues aquí. Lo que hagas aquí no llega al ícono.' });
+};
+// Left and opened again: the classes may be in the icon now.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { pwa.carriedNow = false; return; }
+  if (ui.view === 'hoy' && carryAsk() && !$('carriedCard')) render();
 });
 A.installGo = async () => {
   const p = pwa.prompt;
@@ -320,6 +388,7 @@ function pwaTake(text, sure) {
   const p = PW.unpackProfile(text);
   if (!p || !L.migrate(p).profile) { pasteSaid('Eso no parece tu avance. Vuelve a donde hiciste tus clases, toca «Copiar mi avance» y prueba otra vez.', true); return render(true); }
   if (user && !sure) { pwa.pending = text; pasteSaid(''); pwa.focus = 'pasteYes'; return render(true); }
+  delete p.carried;   // carried away from the copy it came from, not from here
   writeLocal(GKEY, p);
   /* A class left half-way here, or a first run, was the replaced profile's: it goes with it (tester round 4, m4:
      «Continuar mi clase» resumed the other profile's class 1 and added it to the pasted record). */

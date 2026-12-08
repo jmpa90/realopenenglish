@@ -587,7 +587,7 @@
   const bigFollows = set => !(set && (set.bigPick || +set.big > 0));
   const bigNow = (set, px) => (bigFollows(set) ? phoneBig(px) : Math.max(0, Math.min(2, Math.round(+set.big) || 0)));
   function newProfile() {
-    return { v: 2, name: '', door: '', about: '', unmatched: false, topics: [], interests: [], wanted: [], own: [], ownV: 0, asked: [], later: [],
+    return { v: 2, name: '', door: '', about: '', unmatched: false, topics: [], interests: [], wanted: [], own: [], ownV: 0, asked: [], later: [], carried: null,
       set: doorDefaults(''), vals: {}, classes: [], ph: {}, hid: [], cp: {}, log: [], days: 0, ms: {},
       hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {}, rc: '', gen: {}, gu: {}, lost: 0, petPick: 0, rd: [],
       sv: 0 };   // sv: the number of its last save, on this phone or in the account (js/pwa-logic.js, svOf)

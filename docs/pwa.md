@@ -91,6 +91,23 @@ before the paste (its first screen is gone then), and asks first: «El avance qu
 context that stands for the icon. With a Google account the progress is on our server anyway,
 but the learner signs in again inside the app (sign-in is off on the live site today). Android shares Chrome's storage.
 
+**The copy left behind** (tester army, A-3). After the carry the classes go on in the icon, and the copy in WhatsApp's
+browser (or Safari) stays as it was: the next day it offered a class already done, as if nothing had happened, and a
+class taken there made the two differ for good, without a word. «Copiar mi avance» now keeps in this copy the day it was
+carried and how many classes it had (`user.carried`, `{d, n}`; the copy that goes to the icon never carries it, and a
+paste drops it). The next time this copy opens (a new page, or the same page shown again after leaving it), «Hoy» is
+one card: «Tus clases siguen en el ícono», the day it was copied, that what is done here does not reach the icon, a
+line for a class done here after the copy, and two ways: «Seguir en el ícono» (how to open it: leave WhatsApp, the home
+screen, the icon, with its picture) and «Seguir aquí de todos modos» (kept as `here`; home as before, with one line
+that what is done here stays here). Until she chooses to stay, every opening asks again; a new copy asks again too.
+«Sobre mí» says it for good, with the day: «Avance copiado ✓» lasted only while the page was open. The install card
+is not offered again in that copy (she has the icon), unless she asks for its steps. Nothing is joined and nothing is
+dropped: carrying again still replaces the icon's progress only after the icon asks.
+
+**Its steps from «Sobre mí»** (tester army, A-24). Inside WhatsApp's browser, after «Ahora no» on the install card, the
+steps to make the icon were nowhere. «Sobre mí» there offers «Cómo tener el ícono» (until a copy was carried): home
+with the install card open at its steps, in sight.
+
 ## The daily reminder (Web Push)
 
 Opt-in only, in «Sobre mí», inside the existing «Recordatorio» card: a time (quarter hours) and «Avisarme cada día»;
