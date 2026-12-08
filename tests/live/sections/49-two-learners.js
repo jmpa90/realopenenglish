@@ -42,7 +42,8 @@ module.exports = {
     let state = 'queued';
     await page.context().route('**/api/interest**', r => {
       if (r.request().method() === 'POST') posts.push(JSON.parse(r.request().postData()));
-      return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ on: true, state, key: 'row:history', label: 'la historia' }) });
+      // As the API answers since 8 Dec 2026: with the id the page asks the state by (tester sec, S-10).
+      return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ on: true, state, key: 'row:history', id: 'f00d.row:history', label: 'la historia' }) });
     });
     let t = await topicsScreen(page, 'Raúl', B_SAYS);
     for (const s of ['«Ciencia ficción» → lo vemos en', 'Libros y lectura', '«Historia de la guerra» → lo vemos en', 'la historia, con tres clases generales',
