@@ -14,7 +14,8 @@ env:
   AWS_REGION: us-east-2
   # The deploy ids are repository variables (Settings > Secrets and variables > Actions > Variables). The deploy role
   # is not here, because every step's log prints this block: its ARN carries the AWS account number. Only the deploy
-  # job's sign-in reads it, from the secret DEPLOY_ROLE (the log masks a secret), else from the variable of that name.
+  # job's sign-in and the step before it read it, from the secret DEPLOY_ROLE (the log masks a secret), else from
+  # the variable of that name.
   SITE_BUCKET: ${{ vars.SITE_BUCKET }}
   API_FUNCTION: ${{ vars.API_FUNCTION }}
   DISTRIBUTION_ID: ${{ vars.DISTRIBUTION_ID }}
@@ -120,6 +121,12 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      # The account number out of the log: masked before the sign-in prints the role and the role's id (which also
+      # carries it, tools/ci_mask.py), and by the sign-in itself (mask-aws-account-id) for the rest of the job.
+      - name: Mask the account number
+        env:
+          ROLE: ${{ secrets.DEPLOY_ROLE || vars.DEPLOY_ROLE }}
+        run: python3 tools/ci_mask.py
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
           role-to-assume: ${{ secrets.DEPLOY_ROLE || vars.DEPLOY_ROLE }}

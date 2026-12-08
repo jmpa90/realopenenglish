@@ -20,7 +20,8 @@ concurrency:
 env:
   AWS_REGION: us-east-2
   # The deploy role is not here: every step's log prints this block, and its ARN carries the AWS account number. Only
-  # the sign-in reads it, from the secret DEPLOY_ROLE (the log masks a secret), else from the variable of that name.
+  # the sign-in and the step before it read it, from the secret DEPLOY_ROLE (the log masks a secret), else from the
+  # variable of that name.
   SITE_BUCKET: ${{ vars.SITE_BUCKET }}
   DISTRIBUTION_ID: ${{ vars.DISTRIBUTION_ID }}
   SITE_URL: ${{ vars.SITE_URL }}
@@ -48,6 +49,11 @@ jobs:
           cd video/promo && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
           ./build.sh $VIDEOS
           { echo '### Promo videos'; echo '```'; ls -la out; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      # The account number out of the log, before the sign-in prints the role and the role's id (tools/ci_mask.py).
+      - name: Mask the account number
+        env:
+          ROLE: ${{ secrets.DEPLOY_ROLE || vars.DEPLOY_ROLE }}
+        run: python3 tools/ci_mask.py
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
           role-to-assume: ${{ secrets.DEPLOY_ROLE || vars.DEPLOY_ROLE }}

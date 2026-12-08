@@ -32,7 +32,8 @@ env:
   AWS_REGION: us-east-2
   # The deploy ids are repository variables (Settings > Secrets and variables > Actions > Variables). The deploy role
   # is not here, because every step's log prints this block: its ARN carries the AWS account number. Only the sign-in
-  # steps read it, from the secret DEPLOY_ROLE (the log masks a secret), else from the variable of that name.
+  # steps and the steps right before them read it, from the secret DEPLOY_ROLE (the log masks a secret), else from
+  # the variable of that name.
   SITE_BUCKET: ${{ vars.SITE_BUCKET }}
   DISTRIBUTION_ID: ${{ vars.DISTRIBUTION_ID }}
   SITE_URL: ${{ vars.SITE_URL }}
@@ -75,6 +76,12 @@ jobs:
           python3 tools/audio/plan.py plan --sentences all.json --site "$SITE_URL" --out work --run-key "$RUN_KEY" \
             --adopt $(adopt "$ADOPT_INPUT") --redo "$REDO_INPUT" ${{ inputs.all && '--all' || '' }} >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
+      # The account number out of the log, before the sign-in prints the role and the role's id (tools/ci_mask.py).
+      - name: Mask the account number
+        if: steps.plan.outputs.stale != '1'
+        env:
+          ROLE: ${{ secrets.DEPLOY_ROLE || vars.DEPLOY_ROLE }}
+        run: python3 tools/ci_mask.py
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         if: steps.plan.outputs.stale != '1'
         with:
@@ -137,6 +144,10 @@ jobs:
         shell: bash   # with pipefail: the measurement's failure is the step's, not tee's success
         run: |
           "$RUNNER_TEMP/venv/bin/python" tools/audio/measure.py out/f --out out/loudness.json --sentences todo.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Mask the account number
+        env:
+          ROLE: ${{ secrets.DEPLOY_ROLE || vars.DEPLOY_ROLE }}
+        run: python3 tools/ci_mask.py
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
           role-to-assume: ${{ secrets.DEPLOY_ROLE || vars.DEPLOY_ROLE }}
@@ -178,6 +189,11 @@ jobs:
           python3 tools/audio/plan.py publish --sentences all.json --site "$SITE_URL" --out work --parts $PARTS | tee result.txt
           grep '^changed=' result.txt >> "$GITHUB_OUTPUT"
           { echo '### Audio'; echo '```'; head -1 result.txt; grep '^loudness' result.txt || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Mask the account number
+        if: steps.pub.outputs.changed != '0'
+        env:
+          ROLE: ${{ secrets.DEPLOY_ROLE || vars.DEPLOY_ROLE }}
+        run: python3 tools/ci_mask.py
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         if: steps.pub.outputs.changed != '0'
         with:
