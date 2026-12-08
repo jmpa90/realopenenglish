@@ -1,6 +1,6 @@
 """What a lesson check needs besides the lesson, and the sample and worst-case slot values."""
 from .handoff import sentence
-from .limits import NAME_SLOT_MAX, OPTION_EN_CHARS, OPTION_ES_CHARS, RESERVED_VALUES
+from .limits import OPTION_EN_CHARS, OPTION_ES_CHARS, RESERVED_VALUES, name_max
 
 
 class Context:
@@ -20,16 +20,17 @@ class Context:
         self.walked = None  # the words of daily-life sessions 4 to 12, set once the lessons are read
 
 
-def worst_values(lesson, ctx):
-    """The longest value for every slot: the case the length limits must survive."""
+def worst_values(lesson, ctx, typed=name_max):
+    """The longest value for every slot: the case the length limits must survive. typed: how long a typed name is
+    taken to be (name_max, what the page lets a learner type; limits.name_allowance for the 48-character rule)."""
     vals = {"name": "W" * 30, "pron": "she's", "poss": "his", "thing": ctx.thing_long, "do": ctx.do_long}
     for s in lesson.get("slots", []):
         if s.get("type") == "name":
-            vals[s["id"]] = "W" * min(int(s.get("max", NAME_SLOT_MAX)), NAME_SLOT_MAX)
+            vals[s["id"]] = "W" * typed(s)
         else:
             opts = [o.get("en", "") for o in s.get("options", [])]
             longest = max(opts, key=len, default="")
-            vals[s["id"]] = max(longest, "W" * NAME_SLOT_MAX, key=len) if s.get("other") else longest
+            vals[s["id"]] = max(longest, "W" * typed(s), key=len) if s.get("other") else longest
     return vals
 
 
@@ -42,9 +43,9 @@ def worst_values_es(lesson, ctx):
             "doinf": longest([str(r["do"].get("es_inf", "")) for r in ctx.rows]) or "W" * OPTION_ES_CHARS}
     for s in lesson.get("slots", []):
         if s.get("type") == "name":
-            vals[s["id"]] = "W" * min(int(s.get("max", NAME_SLOT_MAX)), NAME_SLOT_MAX)
+            vals[s["id"]] = "W" * name_max(s)
         else:
-            vals[s["id"]] = longest([o.get("es", "") for o in s.get("options", [])] + (["W" * NAME_SLOT_MAX] if s.get("other") else []))
+            vals[s["id"]] = longest([o.get("es", "") for o in s.get("options", [])] + (["W" * name_max(s)] if s.get("other") else []))
     return vals
 
 

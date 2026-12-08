@@ -143,6 +143,22 @@ class ValidatorTest(unittest.TestCase):
         self.rejects("asks for the name", lambda d: slot("buddy")(d).update(ask_es="¿Con quién hablas de las carreras?"), file=F5)
         self.rejects("name_of is only for", lambda d: next(s for s in d["slots"] if s["type"] == "choice" and not s.get("other")).update(name_of="person"))
 
+    def test_typed_names_as_the_page_takes_them(self):
+        # js/logic.js nameMax (the coordinator, 8 Dec 2026): a title or an artist's name 40 characters, a person's 30,
+        # whatever the slot's max says; the hand-off is checked with those, and the 48-character rule still counts a
+        # typed name at its slot's max (24 if absent), which no learner's name can make an author break.
+        sys.path.insert(0, str(ROOT / "tools"))
+        from content_check.context import worst_values, worst_values_es
+        from content_check.limits import name_allowance, name_max
+        slots = [{"id": "title", "type": "name", "name_of": "title"}, {"id": "artist", "type": "name", "name_of": "person", "max": 20},
+                 {"id": "buddy", "type": "name", "name_of": "person", "max": 15}, {"id": "pet", "type": "name", "name_of": "pet", "max": 12},
+                 {"id": "team", "type": "choice", "other": True, "name_of": "team", "options": [{"en": "Colo-Colo", "es": "Colo-Colo"}]}]
+        ctx, lesson = type("Ctx", (), {"thing_long": "x", "do_long": "y", "rows": []})(), {"slots": slots}
+        self.assertEqual([name_max(s) for s in slots], [40, 40, 30, 12, 24])
+        self.assertEqual([len(worst_values(lesson, ctx)[s["id"]]) for s in slots], [40, 40, 30, 12, 24])
+        self.assertEqual([len(worst_values_es(lesson, ctx)[s["id"]]) for s in slots], [40, 40, 30, 12, 24])
+        self.assertEqual([len(worst_values(lesson, ctx, name_allowance)[s["id"]]) for s in slots], [24, 20, 15, 12, 24])
+
     def test_spanish_accents_only_in_names(self):
         # A Chilean place keeps its accents (Valparaíso, Pucón); an English word may not carry one, nor punctuation.
         def option(slot, **kw):

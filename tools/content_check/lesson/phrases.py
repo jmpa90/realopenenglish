@@ -8,7 +8,7 @@ from ..limits import (
     BE_PAST, CORE, MAX_PHRASE_CHARS, MIN_WORDS_IN_PHRASE, MY_VERBS, NOUN_AFTER, OWN_PAST_OPENERS, PAST_LEADS,
     PAST_NOUNS, PERSON_PAST_FROM, PHRASES, QUESTION_OPENERS, QUESTION_WORDS, REACTION_OPENERS, RESERVED, SLOT_RE,
     STATEMENT_OPENERS, SUBJECT_ADVERBS, SUBJECT_VERBS, TEXT_LIMITS, THIRD_PERSON_FROM, THIRD_S_FROM, UNIT_FROM,
-    max_words)
+    max_words, name_allowance)
 from ..registry import lesson_rule
 from ..say import check_say, en_tokens, lower_tokens
 from ..spanish import check_es
@@ -48,7 +48,8 @@ def rule_phrases(st):
     slot_words, check_slot_use, check_skip = st.slot_words, st.check_slot_use, st.check_skip
     # Phrases
     phrases, used_slots, personalised, third_person, questions_at = {}, set(), 0, 0, []
-    worst = worst_values(lesson, ctx)
+    worst = worst_values(lesson, ctx)   # what a learner can type: the hand-off is checked with it (review.py)
+    shown = worst_values(lesson, ctx, name_allowance)   # the 48-character rule counts a typed name at its max
     if not isinstance(lesson["phrases"], list) or len(lesson["phrases"]) != PHRASES:
         rep.add(where, f"phrases: exactly {PHRASES} are needed")
     for i, p in enumerate(lesson["phrases"] if isinstance(lesson["phrases"], list) else []):
@@ -150,7 +151,7 @@ def rule_phrases(st):
         if not MIN_WORDS_IN_PHRASE <= count <= max_words(n):
             rep.add(w, f"{count} words with its longest slot value; session {n} allows "
                        f"{MIN_WORDS_IN_PHRASE} to {max_words(n)}")
-        if len(fill(p["en"], worst)) > MAX_PHRASE_CHARS:
+        if len(fill(p["en"], shown)) > MAX_PHRASE_CHARS:
             rep.add(w, f"longer than {MAX_PHRASE_CHARS} characters with its longest slot value")
     st.phrases = phrases
     st.used_slots = used_slots

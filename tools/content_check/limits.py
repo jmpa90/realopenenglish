@@ -44,7 +44,11 @@ OPTIONS = (2, 9)          # 9 since 5 Dec 2026: «science fiction» added to the
 OPTION_WORDS = 3
 OPTION_EN_CHARS = 24
 OPTION_ES_CHARS = 32
-NAME_SLOT_MAX = 24
+NAME_SLOT_MAX = 24        # a slot's max: how the 48-character rule counts a typed name (24 if absent)
+# What the page lets a learner type (js/logic.js nameMax): a title, or an artist's name, 40 characters; a person's
+# name 30, whatever the slot's max says (content tester C-1, B's tester B-2; the coordinator, 8 Dec 2026).
+TITLE_MAX, PERSON_MAX = 40, 30
+ARTIST_SLOTS = {"artist", "liveact", "author"}   # a person's slot that takes an artist's name (js/logic.js nameKind)
 NAME_SLOT_WORDS = 2
 EXERCISES = (5, 6)
 DIALOGUE = 3
@@ -58,6 +62,20 @@ TEXT_LIMITS = {"title_es": 40, "goal_es": 160, "ask_es": 60, "placeholder_es": 4
                "tip.scene_es": 80, "tip.why_es": 320, "tip.chunk_es": 24, "sound.why_es": 320,
                "word.es": 40, "phrase.es": 70}
 LEVELS = {"a0"}
+
+
+def name_max(s):
+    """The longest name a learner can type into a slot (type 'name' or 'other'), as the page takes it."""
+    kind = s.get("name_of") or ""
+    if kind == "title" or (kind == "person" and s.get("id") in ARTIST_SLOTS):
+        return TITLE_MAX
+    return PERSON_MAX if kind == "person" else name_allowance(s)
+
+
+def name_allowance(s):
+    """A typed name as the 48-character rule counts it: its slot's max, 24 if absent. A longer name a learner types
+    wraps on the page; the hand-off is checked with name_max."""
+    return min(int(s.get("max", NAME_SLOT_MAX)), NAME_SLOT_MAX)
 
 
 def max_words(n):

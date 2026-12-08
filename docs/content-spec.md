@@ -294,7 +294,7 @@ content fields: `review` and `dialogue` (4.2). It has no slots: it uses the lear
 |---|---|
 | `id`, `type`, `ask_es` | As above, with `type: "name"` |
 | `placeholder_es` | Hint inside the box, at most 40 characters. Do not name a real person in it |
-| `max` | Optional. Longest text accepted, 2 to 24 characters; 24 if absent |
+| `max` | Optional, 2 to 24 characters (24 if absent): the longest name of a pet, a team, a place or a brand, and how the 48-character rule counts a typed name. A title or an artist's name takes 40 characters and a person's 30, whatever `max` says (js/logic.js `nameMax`: real titles, long Chilean names); the hand-off is checked with those |
 | `name_of` | Required: `person`, `pet`, `team`, `place`, `title` or `brand`. For a person or a pet, `ask_es` asks for the name ("¿Cómo se llama…?"). Free text never goes into an English phrase unless it is a proper name; anything else is a `choice` (tester round 1) |
 
 A given value is shown and spoken as given; its respelling is the value itself. At most one `name` slot per
@@ -520,7 +520,7 @@ different sessions. Nothing new is written in a checkpoint except its title and 
 |---|---|
 | Phrases per lesson | exactly 5 |
 | Words in a phrase, counting a slot as its longest value (a name as 2, `{thing}` as 3, `{do}` as 4) | 2 to 7 in session 1, 8 in session 2, 9 from session 3 |
-| Characters in a phrase with its longest slot value | 48 |
+| Characters in a phrase with its longest slot value (a typed name counted at its slot's `max`, 24 if absent) | 48 |
 | New words or chunks (`words`) | 6 to 9 in session 1; 4 to 8 afterwards |
 | New words in the core (`p1` to `p3`) | at most 5 |
 | Slots | 2 to 4, at most one of type `name`; at most one per phrase, plus one reserved slot |
