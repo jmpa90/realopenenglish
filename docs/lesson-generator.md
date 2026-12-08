@@ -16,8 +16,10 @@ the worker does nothing and the page is exactly as before.
    answer: the first class starts at once.
 2. **The API** (`backend/app.py`, `backend/interest.py`) normalises the text to a key (`me gusta la astronomía` →
    `astronomia`), rejects anything that is not a hobby or a job (names, sex, drugs, weapons, politics, English itself,
-   too long), rate-limits per IP (6 an hour) and per guest id (4 a day), dedupes on the key, checks the spend cap and
-   a daily limit of new interests (25), and queues `{"key"}` on SQS.
+   too long), rate-limits per IP (6 an hour, the address CloudFront saw) and per guest id (4 a day; every request
+   without one is counted as one and the same guest, so leaving it out skips nothing), dedupes on the key, checks the
+   spend cap and a daily limit of new interests (25), and queues `{"key"}` on SQS. The counters' keys are an HMAC of
+   the address or guest id with the session key, never the address itself, and expire after three days.
 3. **The worker** (`backend/generator/worker.py`, a Lambda fed by the queue, at most 2 at a time):
    - *screen*: a short, cheap call (effort low, no cache) decides whether the text is a hobby or a job and gives the
      topic id (`gen-<slug>`) and Spanish name. Two texts with one slug share one job.
@@ -261,7 +263,12 @@ a time, one week ahead of its furthest learner, at most US$ 2 a week.** The life
 - **The API** (`_report_unit` in `backend/app.py`): a generated topic id and a week from 3 to 12, the topic in the
   generated catalogue; the **lowest week the topic lacks** up to that one is the one queued (`{"unit", "topic"}`),
   deduped on `unit:<topic>:<week>`; a week already published answers `ready`. The same limits as an interest: per IP
-  and per guest, and the month's cap (`capped`). A stalled week is queued again after an hour.
+  and per guest, and the month's cap (`capped`). A stalled week is queued again after an hour. **One new week of a
+  topic a day** (`LIMIT_WEEKS_PER_TOPIC_DAY`), and ten a day for every topic together (`LIMIT_WEEKS_PER_DAY`): past
+  them the answer is `busy` and the page asks again the next day. A week a learner needs is the lowest one missing,
+  so this is as fast as anyone can need it (a week is six classes), and nobody can walk a topic to week 12 in an
+  afternoon with `{"unit": 12}` and spend the month's cap on it (tester sec, S-2). A week that failed or waited at
+  the cap starts again outside these limits: its two tries and its budget bound it.
 - **The worker** (`backend/generator/units.py`, mixed into `Worker`): one job per week, `gen#<topic>#u<N>`, with the
   phases of a topic's job: write (one call per session; the second sees the first) → validate → (repair →
   validate)×3 at most → review ×2 at most (nits as for a topic) → publish. It is validated **with the whole topic**

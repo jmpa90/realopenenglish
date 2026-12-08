@@ -13,8 +13,10 @@ Routes (all behind CloudFront, same origin as the page):
   POST /api/me/delete           body {"confirm": "ELIMINAR"}; deletes the account, 204
 
 The lesson generator (docs/lesson-generator.md), off while /realopenenglish/anthropic-api-key is missing or "unset":
-  POST /api/interest            body {"row": id} or {"text": "..."}, optional "gid"; reports an interest with no
-                                topic. {"on": false} when off; otherwise {"on": true, "state", "key", ...}
+  POST /api/interest            body {"row": id} or {"text": "..."}, and the page's "gid" (without one, the request
+                                shares one guest's limit with every other); reports an interest with no topic, or
+                                {"topic", "unit"} the next week of a generated topic. {"on": false} when off;
+                                otherwise {"on": true, "state", "key", ...}
   GET  /api/interest?key=...    the state of a reported interest: queued, running, ready (with topic), declined,
                                 failed, capped, withdrawn, rejected, unknown
   GET  /api/admin/withdraw      the owner's signed link from the notification email: a page with one button
@@ -66,8 +68,10 @@ SSM_BATCH = 10   # the most names one SSM GetParameters call accepts (more is a 
 MONTHLY_CAP_USD = 50.0          # the owner's cap, as in generator/worker.py (US$ 50 since 5 Dec 2026)
 START_MARGIN_USD = 2.0          # a new topic starts only while the month has at least this much left under the cap
 LIMIT_PER_IP_HOUR = 6
-LIMIT_PER_GUEST_DAY = 4
+LIMIT_PER_GUEST_DAY = 4         # per guest id; requests without one share one guest's limit
 LIMIT_NEW_PER_DAY = 25          # new interests queued per day, for everyone together
+LIMIT_WEEKS_PER_TOPIC_DAY = 1   # new weeks of one generated topic started per day: a learner needs one a week
+LIMIT_WEEKS_PER_DAY = 10        # new weeks started per day, every generated topic together
 COUNTER_TTL = 3 * 24 * 3600
 KEY_OFF = ("", "unset")
 NUDGE_AFTER = 3600
@@ -311,8 +315,10 @@ def _callback(event, cfg, store, http):
 
 
 # ---------- lesson generator ----------
-def _hash(text):
-    return hashlib.sha256(str(text).encode()).hexdigest()[:20]
+def _hash(cfg, text):
+    """The key of a rate-limit counter for an address or a guest id: an HMAC with the session key, so the stored key
+    cannot be tested against an address without that key (a plain hash of an IPv4 address is undone in minutes)."""
+    return hmac.new(cfg.session_key, b"limit|" + str(text).encode(), hashlib.sha256).hexdigest()[:20]
 
 
 def _client_ip(headers, event):
@@ -326,6 +332,29 @@ def _client_ip(headers, event):
     while hops and source and hops[-1] == source:
         hops.pop()
     return hops[-1] if hops else source
+
+
+def _guest(body):
+    """The guest id the page sends (js/app/generated.js, guestId). Every request without one is counted as one and the
+    same guest: leaving it out never skips the per-guest limit."""
+    gid = body.get("gid")
+    return gid[:64] if isinstance(gid, str) and gid.strip() else "-"
+
+
+def _over_limits(cfg, store, headers, event, body, now):
+    """Counts the request for its address (this hour) and its guest (this day); True when either is past its limit."""
+    gm, ttl = time.gmtime(now), now + COUNTER_TTL
+    if store.add(f"rl#ip#{_hash(cfg, _client_ip(headers, event))}#{time.strftime('%Y%m%d%H', gm)}", "n", 1, ttl) > LIMIT_PER_IP_HOUR:
+        return True
+    return store.add(f"rl#gid#{_hash(cfg, _guest(body))}#{time.strftime('%Y%m%d', gm)}", "n", 1, ttl) > LIMIT_PER_GUEST_DAY
+
+
+def _weeks_full(store, topic, now):
+    """Counts a new week of a generated topic for that topic and for every topic together, this day; True when either is
+    past its limit. Checked in that order, so a topic already at its limit never uses up everyone's."""
+    day, ttl = time.strftime("%Y%m%d", time.gmtime(now)), now + COUNTER_TTL
+    return (store.add(f"rl#weeks#{topic}#{day}", "n", 1, ttl) > LIMIT_WEEKS_PER_TOPIC_DAY
+            or store.add(f"rl#weeks#{day}", "n", 1, ttl) > LIMIT_WEEKS_PER_DAY)
 
 
 def _month_spend(store):
@@ -398,11 +427,13 @@ GEN_TOPIC_RE = re.compile(r"gen-[a-z0-9]+(-[a-z0-9]+)*")
 UNIT_TRIES, UNIT_BUDGET_USD, UNIT_RETRY_USD = 2, 2.0, 1.0   # as in generator/units.py
 
 
-def _report_unit(event, store, queue, headers, body):
+def _report_unit(event, cfg, store, queue, headers, body):
     """A learner of a generated topic reached the unit before `unit` (docs/lesson-generator.md, "Past session 3"): the
     lowest unit of the topic strand not published yet, up to that one, is written, one unit ahead of the furthest
     learner. The same limits as any request: per IP and guest, the month's cap; a unit that failed starts again an
-    hour later, when a learner reports it again."""
+    hour later, when a learner reports it again. A unit never started counts against its topic's day and everyone's
+    (LIMIT_WEEKS_PER_TOPIC_DAY, LIMIT_WEEKS_PER_DAY): a topic goes at most one week further a day, as fast as a learner
+    can need it, so nobody can walk a topic to week 12 and spend the month's cap on it."""
     topic, unit = body.get("topic"), body.get("unit")
     if (not isinstance(topic, str) or len(topic) > 60 or not GEN_TOPIC_RE.fullmatch(topic) or not isinstance(unit, int)
             or isinstance(unit, bool) or not 3 <= unit <= 12):
@@ -415,12 +446,8 @@ def _report_unit(event, store, queue, headers, body):
     todo = [u for u in range(3, unit + 1) if not {13 + 4 * (u - 3), 15 + 4 * (u - 3)} <= have]
     if not todo:
         return _resp(200, {"on": True, "state": "ready", "topic": topic, "unit": unit})
-    now, gm = int(time.time()), time.gmtime()
-    hour, day, ttl = time.strftime("%Y%m%d%H", gm), time.strftime("%Y%m%d", gm), now + COUNTER_TTL
-    if store.add(f"rl#ip#{_hash(_client_ip(headers, event))}#{hour}", "n", 1, ttl) > LIMIT_PER_IP_HOUR:
-        return _resp(429, {"on": True, "state": "busy"})
-    gid = body.get("gid")
-    if isinstance(gid, str) and gid and store.add(f"rl#gid#{_hash(gid[:64])}#{day}", "n", 1, ttl) > LIMIT_PER_GUEST_DAY:
+    now = int(time.time())
+    if _over_limits(cfg, store, headers, event, body, now):
         return _resp(429, {"on": True, "state": "busy"})
     u = todo[0]
     key = f"unit:{topic}:{u}"
@@ -436,6 +463,9 @@ def _report_unit(event, store, queue, headers, body):
         return _resp(200, _interest_state(store, known))
     if _month_spend(store) > MONTHLY_CAP_USD - START_MARGIN_USD:
         return _resp(200, {"on": True, "state": "capped", "topic": topic, "unit": u})
+    # A week that failed or waited at the cap starts again outside the day's limits: its tries and budget bound it.
+    if (job is None or state == "ready") and _weeks_full(store, topic, now):
+        return _resp(200, {"on": True, "state": "busy", "topic": topic, "unit": u})
     item = {"pk": "req#" + key, "state": "queued", "topic": topic, "unit": u, "created": now, "updated": now}
     store.put(item)
     queue.enqueue({"unit": u, "topic": topic})
@@ -448,16 +478,13 @@ def _report_interest(event, cfg, store, queue, headers, body):
     if not isinstance(body, dict):
         return _resp(400, {"error": "invalid_body"})
     if "unit" in body:
-        return _report_unit(event, store, queue, headers, body)
+        return _report_unit(event, cfg, store, queue, headers, body)
     key, label = interest.request_key(text=body.get("text") if "row" not in body else None, row=body.get("row"))
     if key is None:
         return _resp(200, {"on": True, "state": "rejected"})
-    now, gm = int(time.time()), time.gmtime()
-    hour, day, ttl = time.strftime("%Y%m%d%H", gm), time.strftime("%Y%m%d", gm), int(time.time()) + COUNTER_TTL
-    if store.add(f"rl#ip#{_hash(_client_ip(headers, event))}#{hour}", "n", 1, ttl) > LIMIT_PER_IP_HOUR:
-        return _resp(429, {"on": True, "state": "busy"})
-    gid = body.get("gid")
-    if isinstance(gid, str) and gid and store.add(f"rl#gid#{_hash(gid[:64])}#{day}", "n", 1, ttl) > LIMIT_PER_GUEST_DAY:
+    now = int(time.time())
+    day, ttl = time.strftime("%Y%m%d", time.gmtime(now)), now + COUNTER_TTL
+    if _over_limits(cfg, store, headers, event, body, now):
         return _resp(429, {"on": True, "state": "busy"})
     known = store.get("req#" + key)
     if known and not _retryable(store, known, now):
@@ -646,7 +673,7 @@ def handler(event, context=None, store=None, cfg=None, http=_http, queue=None, m
                 return _resp(400, {"error": "invalid_json"})
         got = push.handle(method, path, body, cfg, push_store or _push_store(),
                           lambda k: store.add(k, "n", 1, int(time.time()) + COUNTER_TTL),
-                          _hash(_client_ip(headers, event)))
+                          _hash(cfg, _client_ip(headers, event)))
         return _resp(got[0], got[1])
 
     if (method, path) == ("GET", "/api/interest"):

@@ -6,6 +6,7 @@ import threading
 import time
 import unittest
 import urllib.parse
+import uuid
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import app
@@ -269,7 +270,7 @@ class Generator(unittest.TestCase):
         self.cfg = app.Config("https://site.test", "k" * 32, "", "", "edge", generator_on=True)
         self.store, self.queue = FakeStore(), FakeQueue()
 
-    def call(self, method, path, body=None, query=None, ip="1.2.3.4", roe=True, raw=None, xff=None):
+    def call(self, method, path, body=None, query=None, ip="1.2.3.4", roe=True, raw=None, xff=None, gid=True):
         # CloudFront appends the viewer's address to x-forwarded-for; the function sees the edge as its source.
         h = {"x-origin-verify": "edge", "x-forwarded-for": xff if xff is not None else ip}
         if roe:
@@ -277,6 +278,8 @@ class Generator(unittest.TestCase):
         ev = {"rawPath": path, "requestContext": {"http": {"method": method, "sourceIp": EDGE_IP}}, "headers": h,
               "queryStringParameters": query}
         if body is not None:
+            if gid is True and isinstance(body, dict) and "gid" not in body:   # the page always sends its guest id
+                body = dict(body, gid=uuid.uuid4().hex[:24])
             ev["body"] = json.dumps(body)
         if raw is not None:
             ev["body"] = raw
@@ -534,3 +537,68 @@ class GeneratorNudge(unittest.TestCase):
         self.store.put({"pk": "gen#gen-chess", "topic": "gen-chess", "state": "ready", "updated": 1})
         self.assertEqual(self.call("POST", "/api/interest", {"row": "chess"})[1]["state"], "ready")
         self.assertEqual(len(self.queue.sent), 1)
+
+
+class GeneratorAbuse(unittest.TestCase):
+    """What a stranger can make the paid generator do (tester sec, S-2 and S-9)."""
+    setUp, call = Generator.setUp, Generator.call
+
+    def published(self, *topics):
+        self.store.put({"pk": "gencat", "topics": json.dumps([{"id": t, "name_es": t, "lessons": [1, 2, 3]} for t in topics])})
+
+    def test_requests_without_a_guest_id_share_one_guest_limit(self):
+        """The page always sends its guest id; leaving it out (or sending something that is not one) no longer skips
+        the per-guest limit: all of them are one guest."""
+        for i, gid in enumerate((None, "", 7, "  ")):
+            body = {"row": f"n{i}"} if gid is None else {"row": f"n{i}", "gid": gid}
+            self.assertEqual(self.call("POST", "/api/interest", body, ip=f"9.9.8.{i}", gid=False)[0], 200, gid)
+        self.assertEqual(self.call("POST", "/api/interest", {"row": "nx"}, ip="9.9.8.9", gid=False), (429, {"on": True, "state": "busy"}))
+        self.published("gen-history")
+        self.assertEqual(self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 12}, ip="9.9.8.10", gid=False)[0], 429)
+        self.assertEqual(len(self.queue.sent), 4)
+
+    def test_a_topic_goes_one_week_further_a_day(self):
+        """{"topic", "unit": 12} from anyone queued the next missing week again and again, to week 12, with no limit
+        but the month's cap. Now one new week of a topic a day, the lowest it lacks, which is what a learner needs."""
+        self.published("gen-history")
+        body = self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 12}, ip="7.0.0.1")[1]
+        self.assertEqual((body["state"], body["unit"]), ("queued", 3))
+        cat = json.loads(self.store.items["gencat"]["topics"])
+        cat[0]["lessons"] += [13, 15]   # week 3 published
+        self.store.items["gencat"]["topics"] = json.dumps(cat)
+        busy = self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 12}, ip="7.0.0.2")
+        self.assertEqual(busy, (200, {"on": True, "state": "busy", "topic": "gen-history", "unit": 4}))
+        self.assertEqual(self.queue.sent, [{"unit": 3, "topic": "gen-history"}])
+        # the next day the topic goes one week further
+        day = time.strftime("%Y%m%d", time.gmtime())
+        self.store.items[f"rl#weeks#gen-history#{day}"]["n"] = 0
+        self.assertEqual(self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 12}, ip="7.0.0.3")[1]["state"], "queued")
+        self.assertEqual(self.queue.sent[-1], {"unit": 4, "topic": "gen-history"})
+
+    def test_weeks_of_every_topic_together_have_a_day_limit(self):
+        topics = [f"gen-t{i}" for i in range(app.LIMIT_WEEKS_PER_DAY + 2)]
+        self.published(*topics)
+        states = [self.call("POST", "/api/interest", {"topic": t, "unit": 3}, ip=f"7.1.0.{i}")[1]["state"] for i, t in enumerate(topics)]
+        self.assertEqual(states, ["queued"] * app.LIMIT_WEEKS_PER_DAY + ["busy", "busy"])
+        self.assertEqual(len(self.queue.sent), app.LIMIT_WEEKS_PER_DAY)
+
+    def test_a_learner_asking_again_for_the_week_being_written_is_not_refused(self):
+        """The week a learner needs is the one being written: asking about it again joins it, whatever the day's limits."""
+        self.published("gen-history")
+        self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 4}, ip="7.2.0.1")
+        for i in range(3):
+            self.assertEqual(self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 4}, ip=f"7.2.1.{i}")[1]["state"], "queued")
+        self.assertEqual(len(self.queue.sent), 1)
+
+    def test_rate_limit_keys_are_keyed_hashes_of_the_address(self):
+        """sha256(ip)[:20] is undone for any IPv4 address in minutes; the key is now an HMAC with the session key."""
+        import hashlib
+        import hmac
+        self.call("POST", "/api/interest", {"row": "chess"}, ip="203.0.113.9")
+        keys = [k for k in self.store.items if k.startswith("rl#ip#")]
+        self.assertEqual(len(keys), 1)
+        plain = hashlib.sha256(b"203.0.113.9").hexdigest()[:20]
+        keyed = hmac.new(self.cfg.session_key, b"limit|203.0.113.9", hashlib.sha256).hexdigest()[:20]
+        self.assertNotIn(plain, keys[0])
+        self.assertEqual(keys[0].split("#")[2], keyed)
+        self.assertFalse([k for k in self.store.items if "203.0.113.9" in k or plain in k])
