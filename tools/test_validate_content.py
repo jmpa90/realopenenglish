@@ -4,12 +4,15 @@ Run: python3 -m unittest tools/test_validate_content.py   (from the repository r
 """
 import copy
 import json
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 F1 = "content/lessons/formula1-1.json"
@@ -357,6 +360,51 @@ class ValidatorTest(unittest.TestCase):
                      lambda d: d["slots"][1]["options"][0].update(say="a fiu manz"), "content/lessons/pets-17.json")
         self.rejects("'jazz' -> 'yaz': z is the th of think",
                      write={"content/lexicon/zz-test.json": {"format": 2, "words": {"jazz": "yaz"}}})
+
+    def test_what_a_filled_line_says(self):
+        def my_code(d):
+            d["slots"][0]["options"][6].update(en="my code", es="mi código", say="mai koud")
+            d["slots"][0]["options"][6].pop("k")
+        # a question someone asks the learner never says the learner's own «my» (C-5)
+        self.rejects("dialogue[1]: 'Did you finish {unfinished}?' with ['my code']: the one who asks would say «my»",
+                     my_code, "content/lessons/data-science-10.json")
+        # «And you?» gives the question back: what follows asks about the other person (C-11)
+        self.rejects("phrases[4]: 'And you? What day is it today?': «And you?» gives the question back",
+                     phrase(4, en="And you? What day is it today?", es="¿Y tú? ¿Qué día es hoy?", say="and iu uat dei is it tu-DEI"),
+                     "content/lessons/daily-life-20.json")
+        # «a few» is «unos pocos» or «unos» (C-13)
+        self.rejects("«a few books» = «pocos libros»: «a few» is «unos pocos» or «unos»",
+                     lambda d: d["slots"][1]["options"][1].update(es="pocos libros"), "content/lessons/reading-23.json")
+        # Spanish about the learner takes their gender; written out in both forms it passes (C-19)
+        dl43 = "content/lessons/daily-life-43.json"
+        self.rejects("tip.title_es: «estás seguro»: Spanish about the learner takes their gender, «[seguro/a]»",
+                     lambda d: d["tip"].update(title_es="Cuando no estás seguro"), dl43)
+        self.accepts(lambda d: d["tip"].update(title_es="Cuando no estás seguro o segura"), dl43)
+        # straight apostrophes, as in the phrases (C-19)
+        self.rejects("words[0].note_es: 'Después va la acción sin cambios: I didn’t finish.': write the straight apostrophe",
+                     lambda d: d["words"][0].update(note_es="Después va la acción sin cambios: I didn’t finish."),
+                     "content/lessons/programming-10.json")
+        # a generated topic gets warnings, which never send a draft to repair
+        sys.path.insert(0, str(ROOT / "tools"))
+        from content_check.lesson.sense import rule_sense
+        from content_check.report import Report
+        lesson = json.loads((ROOT / dl43).read_text(encoding="utf-8"))
+        lesson["tip"]["title_es"] = "Cuando no estás seguro"
+        for topic, errors, warnings in (("daily-life", 1, 0), ("gen-beekeeping", 0, 1)):
+            st = types.SimpleNamespace(rep=Report(), where="x", lesson=dict(lesson, topic=topic))
+            rule_sense(st)
+            self.assertEqual((len(st.rep.errors), len(st.rep.warnings)), (errors, warnings), (topic, st.rep.errors, st.rep.warnings))
+
+    def test_years_still_answer(self):
+        # «this year», «last year», then every year before them, whatever the year (C-12): a warning, as it depends on
+        # the date
+        p19 = "content/lessons/pets-19.json"
+        with mock.patch.dict(os.environ, {"CONTENT_TODAY": "2027-12-31"}):
+            self.assertNotIn("no answer for", self.accepts(file=p19))
+        with mock.patch.dict(os.environ, {"CONTENT_TODAY": "2028-01-01"}):
+            out = self.accepts(file=p19)
+        self.assertIn("WARNING content/lessons/pets-19.json: slots[1]: no answer for [2026] in 2028", out)
+        self.assertIn("WARNING [variant loved] content/lessons/pets-19.json: slots[1]: no answer for [2026] in 2028", out)
 
     def test_review_is_core_only(self):
         self.rejects("review names core phrases only", lambda d: d["review"][0].update(phrase="p4"), F8)

@@ -603,6 +603,13 @@ named person is a public figure: those are the reviewer's.
   cat. The topic asks first whether the learner has a pet (section 4.6): nobody says "I have a cat" untruly.
 - **Nobody is made to claim a wish or a liking.** "I want to adopt…", "I like where I live…" need an answer
   that makes them true for everyone ("I {want} to adopt…": want / don't want), or other wording.
+- **Filled, every line still means what it says** (army round 5; `tools/content_check/lesson/sense.py`). A
+  question someone asks the learner never carries the learner's own «my» through a slot (*Did you finish my
+  code?*): word the options without it (*the code*). *And you?* gives the question back, so what follows asks
+  about the other person. «a few» is «unos pocos» or «unos», never «pocos» alone. Spanish about the learner
+  takes their gender even outside the phrases: «no estoy [seguro/a]» in a tip or a goal too. Straight
+  apostrophes everywhere. A list of years with *this year* and *last year* has every year before them; the
+  validator warns when the calendar leaves one without an answer.
 
 ### 4.6 A topic's gate, variants, and options that share their English
 

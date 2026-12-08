@@ -278,6 +278,14 @@ topic with all twelve.
 | A `hunt` line that states a fact | *Hamilton wins* | *lights out*, *what a race* |
 | A checkpoint with something new | a new question in session 6 | only entries that point at earlier sessions |
 | Assuming a life | *I play with my kids.* | a slot with options, none preselected |
+| «my» through a slot, in a question someone asks | *Did you finish {unfinished}?* with "my code" | "the code", «el código» |
+| A question that names one answer | *Is your favorite book long?*, answered «It's interesting.» | *What's your favorite book like?* |
+| *And you?* before a question not about them | *And you? What day is it today?* | *And you? What do you do on Sundays?* |
+| «a few» as «pocos» | *a few books*: «pocos libros» | «unos pocos libros» |
+| The learner's gender left out of a tip or a goal | «no estoy seguro» | «no estoy [seguro/a]» |
+| `z` for an s sound, a final s lost | *sandwiches* → `SAND-ui-chiz`, *months* → `manz` | `SAND-ui-chis`, `manzs` |
+| Curly apostrophes | «I didn’t» | «I didn't» |
+| Years that run out | *this year, last year, in twenty twenty-four* in 2027 | every year before *last year*; the validator warns |
 
 ## 11. What the validator cannot see
 

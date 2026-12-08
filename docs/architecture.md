@@ -81,7 +81,7 @@ algorithms), `context`, `checkpoint`, `generated`, `topic`, `output`, `cli`, and
 - `units/unitNN.py`: one per unit of the course, `registry.unit(...)` for its grammar rows and `@needs` for what
   its sessions must contain. Adding unit N is adding `unitNN.py`; `WRITTEN_UNTIL` follows.
 - `lesson/<family>.py`: one per rule family of a lesson file (`gender`, `slots`, `phrases`, `sessions`, `words`,
-  `tip_sound`, `hunt`, `exercises`, `notice`, `dialogue`, `review`, `generated_topic`, `level`, `third_s`, `listen`), each a `@lesson_rule(order)`
+  `tip_sound`, `hunt`, `exercises`, `notice`, `dialogue`, `review`, `generated_topic`, `level`, `third_s`, `listen`, `sense`), each a `@lesson_rule(order)`
   function on the shared `LessonState` (`lesson/state.py`), run in order by `check_lesson`.
 
 **Rules that read vendored data** (most only warn: `Report.warn`, printed as `WARNING`, never a failure) use
