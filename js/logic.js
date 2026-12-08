@@ -200,6 +200,8 @@
   const nameMax = slot => { const k = nameKind(slot); return WORK.has(k) ? 40 : k === 'person' ? 30 : (slot && slot.max) || 24; };
   // A sentence about the work, not its name: «me gusta Dune», «mi libro favorito es Fundación», «no sé».
   const SAYS = /^(?:me (?:gusta|gustan|encanta|encantan)|mis? (?:\S+ )?(?:favorit|preferid)[oa]s? (?:es|son)|no (?:s[eé]|tengo|leo|veo|juego|escucho))(?=[\s.,!?]|$)/i;
+  // A word no name has and a sentence about a person does: «se llama Juan Carlos», «es mi amigo Pedro», «él es Juan».
+  const NOT_IN_NAME = /(?:^|\s)(?:mi|mis|tu|tus|tú|es|era|fue|soy|eres|est[aá]n?|estaba|se|me|llama|llamo|llamaba|llaman|tengo|tiene|ten[ií]a|vive|conozco|quiero|que|porque|pero|él)(?=\s|$)/i;
   /* Typed text goes into an English sentence only as a proper name: a sentence, a list or "mi abuela" is not one.
      kind: the slot's kind (nameKind), or its name_of. */
   function notAName(value, kind) {
@@ -208,8 +210,11 @@
     // A title or an artist: more than eight words, a list («Fundación, Dune y 1984») or a sentence about it; an
     // artist is never «mi abuela» either («Mi villano favorito» is a title).
     if (WORK.has(kind)) return v.split(/\s+/).length > 8 || /;/.test(v) || /,[^,]*\s(?:y|e|o)\s/i.test(v) || SAYS.test(v) || (kind === 'artist' && /^(mi|mis|tu|tus|su|sus)\s/i.test(v));
-    if (/[,;:.!?¿¡]/.test(v) || v.split(/\s+/).length > 4) return true;
+    // A person's name has up to six words, as a Chilean one can («Juan Carlos de la Fuente»; the coordinator, 8 Dec
+    // 2026), and is never a sentence about the person («se llama Juan», «no sé»); other names up to four.
+    if (/[,;:.!?¿¡]/.test(v) || v.split(/\s+/).length > (kind === 'person' ? 6 : 4)) return true;
     if ((kind === 'person' || kind === 'pet') && /^(mi|mis|tu|tus|su|sus)\s/i.test(v)) return true;
+    if (kind === 'person' && (SAYS.test(v) || NOT_IN_NAME.test(v))) return true;
     // "la abuela", "un amigo" are not names; "Los Ángeles Azules", "Los Prisioneros" are (tester round 2).
     return (kind === 'person' || kind === 'pet') && /^(el|la|los|las|un|una|unos|unas)\s+(abuel|mam[aá]|pap[aá]|madre|padre|herman|hij[oa]|t[ií][oa]s?\b|prim[oa]|amig|espos|marido|novi[oa]|pareja|vecin|jef[ea]|señor|compañer|profe|niet|suegr|cuñad|perr|gat|mascota|cachorr)/i.test(v);
   }

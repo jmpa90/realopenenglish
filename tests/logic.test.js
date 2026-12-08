@@ -1061,8 +1061,13 @@ test('a title or an artist is written as on its cover: punctuation, up to eight 
   // still not a title: a sentence about it, a list, more than eight words; an artist is never «mi abuela»
   for (const v of ['Mi libro favorito es Fundación', 'me gusta Dune', 'Fundación, Dune y 1984', 'No sé', 'uno de esos que leí hace muchos años en el colegio']) assert.ok(YE.notAName(v, 'title'), v);
   for (const v of ['mi abuela', 'me gusta Bach']) assert.ok(YE.notAName(v, 'artist'), v);
-  // a person keeps the rules of a name
-  for (const v of ['J. S. Bach', 'Juan Carlos de la Fuente', 'mi señora']) assert.ok(YE.notAName(v, 'person'), v);
+  // a person's name has up to six words, as a Chilean one can (the coordinator, 8 Dec 2026); never a sentence about the
+  // person, a list, «mi», a relative or sentence punctuation; a pet, a team or a place keeps four words
+  for (const v of ['Juan Carlos de la Fuente', 'juan carlos de la fuente', 'José Miguel Carrera Verdugo', 'María de los Ángeles', 'Ella', 'Son Heung-min'])
+    assert.ok(!YE.notAName(v, 'person'), v);
+  for (const v of ['J. S. Bach', 'mi señora', 'Inés mi amiga', 'la abuela', 'se llama Juan Carlos Pérez', 'Juan Pérez es mi amigo', 'él es Juan', 'no sé',
+    'me gusta Juan', 'tengo una amiga Inés', 'Juan Carlos de la Fuente Pérez Soto']) assert.ok(YE.notAName(v, 'person'), v);
+  for (const k of ['pet', 'team', 'place']) assert.ok(YE.notAName('Luna Sol de la Mañana', k), k);
   // the title goes into the phrase whole, and a stop of its own takes the place of the phrase's
   const l = YE.lessonFor(JSON.parse(fs.readFileSync(path.join(root, 'content/lessons/reading-1.json'), 'utf8')), 'he');
   const p2 = v => YE.fillItem(l.phrases[1], YE.valuesFor(l, { title: v }, {}), l);
