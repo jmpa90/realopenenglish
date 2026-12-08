@@ -77,7 +77,7 @@ const refOf = (f, part) => (part === 'dialogue' ? { lesson: f.src.id, question: 
 async function builtLesson(id, fresh) {
   // "De vuelta" is built afresh each time a learner comes back; the others read the same later.
   const b = L.builtOf(id), c = !fresh && b.b !== 'vuelta' && user.classes.find(x => x.lesson === id);
-  await pastLessons();
+  if (!(c && Array.isArray(c.refs))) await pastLessons();   // one already played is made of what it kept (below)
   // "De vuelta" (after two weeks away) is played as a review: the phrases they knew best, and nothing new.
   const light = b.b === 'vuelta' && b.u < R.FROM_UNIT, text = BUILT_TEXT[light ? 'vueltaLight' : b.b];   // weeks 1 to 3: a lighter one
   const out = { format: 2, id, topic: '', lesson: 0, kind: 'checkpoint', level: 'a0', built: b.b === 'vuelta' ? 'repaso' : b.b, back: b.b === 'vuelta', unit: b.u,

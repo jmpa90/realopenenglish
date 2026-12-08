@@ -13,8 +13,11 @@ function homeNeeds(plan) {
   const ids = [], last = user.classes[user.classes.length - 1];
   if (plan.n) ids.push((plan.skins.length ? mainOf(plan) : plan.fallback || '') + '-' + plan.n);
   if (last) ids.push(last.lesson);
+  // a week's review just done: the lessons its phrases come from (its line and the spoken class name them)
+  if (last && L.builtOf(last.lesson)) for (const r of (last.refs || []).concat(last.qs || [])) if (r && r.lesson) ids.push(r.lesson);
   if (user.say) ids.push(user.say.slice(0, user.say.lastIndexOf('.')));
   for (const c of user.classes) if (c.date === today()) ids.push(c.lesson);
+  ids.push(...user.classes.map(c => c.lesson).filter(id => !L.builtOf(id)).slice(-3));   // «Lo que ya dices» (home.js, saidBlock)
   return ids.filter(id => id && id[0] !== '-' && !L.builtOf(id));
 }
 async function readRest(plan) {
