@@ -4,7 +4,7 @@
 /* ---------- Boot ---------- */
 /* Home waits only for what it shows at once (tester army, U-1: it waited for every lesson ever done and the next class
    in every topic, 40 to 85 requests in its first second): the next class, the last one, today's and the phrase to say
-   to someone, 2.5 s at most. The rest is read a moment after home is drawn, two lessons at a time, and a screen that
+   to someone, 2.5 s at most. The rest is read as soon as home is drawn, two lessons at a time, and a screen that
    lists them is drawn again once they are in (lessonsIn: the day's review is made from them). A class reads what it
    needs as it starts (js/player.js); in the icon, the worker keeps every lesson of the learner's for offline use
    (js/pwa-logic.js, keepList). */
@@ -25,7 +25,9 @@ async function readRest(plan) {
   const ids = [...new Set(want)].filter(id => !(id in C.lessons)), order = ids.filter(id => !L.builtOf(id)).concat(ids.filter(id => L.builtOf(id)));
   let k = 0;
   const one = async () => { while (k < order.length) { const id = order[k++]; try { await getLesson(id); } catch (e) {} } };
-  await new Promise(ok => setTimeout(ok, 800));
+  // Right after home is drawn (startApp), not later: «Mi bitácora» is one tap away, and a day's page lists the phrases
+  // of its class (the walk's section 51 opened one half a second after home, before a later start had read it).
+  await new Promise(ok => setTimeout(ok, 0));
   await Promise.all([one(), one()]);
   lessonsIn = true;
   // Drawn again only where they show: «Mis frases», «Mi bitácora», home with «Más opciones» open (the day's review, the
