@@ -61,6 +61,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline
 .phrase .say { display: inline-block; color: var(--blue); font-weight: 600; background: var(--soft); border-radius: .8rem; padding: .2rem .7rem; margin: 0 0 .35rem; }
 .phrase .es { color: var(--ink-2); margin: 0; }
 .phrase .from { font-size: 1rem; color: var(--ink-2); margin: .3rem 0 0; }
+.phrase > div { min-width: 0; }
+@media (max-width: 15.5em) { .phrase { flex-direction: column; } }
 .play { display: inline-grid; place-items: center; flex: none; width: 3.25rem; height: 3.25rem; border-radius: 1.1rem; border: 2px solid var(--sun-2); background: var(--sun); color: var(--ink);
   box-shadow: 0 3px 0 var(--sun-2); margin-bottom: 3px; cursor: pointer; padding: 0; }
 .play:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--sun-2); }
@@ -93,7 +95,10 @@ h1, h2, h3, p, li, a { overflow-wrap: break-word; }
 const VOLUME = '<svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>';
 
 /* A real phrase of a lesson: the English with its listen button (yellow: it makes sound), the respelling and the
-   Spanish. p: {en, es, say, lesson, key, from}. The button stays hidden until js/pages.js can play something. */
+   Spanish. p: {en, es, say, lesson, key, from}. The button stays hidden until js/pages.js can play something. The words
+   never push the card past the screen (CSS, .phrase): at 213 px, Display Zoom with Safari's page zoom at 150 %, a long
+   word («salesperson.») made the page scroll sideways by up to 22 px (tester army, X-4); there the button goes over
+   the words, which get the card's whole width, and anywhere a word wider than that wraps rather than spill. */
 const phraseCard = p => `<div class="phrase">
 <button class="play" type="button" hidden data-say="${esc(p.en)}" data-l="${esc(p.lesson)}" data-k="${esc(p.key)}" aria-label="Escuchar: ${esc(p.en)}">${VOLUME}</button>
 <div><p class="en" lang="en">${esc(p.en)}</p><p class="say"><span class="soft small">Así suena: </span>${esc(p.say)}</p><p class="es">${esc(p.es)}</p>${p.from ? `<p class="from">${esc(p.from)}</p>` : ''}</div>
