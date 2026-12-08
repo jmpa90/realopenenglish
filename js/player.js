@@ -545,7 +545,7 @@
       const pool = () => { const taught = P.ext === true ? P.lesson.phrases : P.lesson.phrases.filter(x => P.core.includes(x.id)); return shuffle(taught.filter(x => x.id !== e.phrase)).slice(0, 2).map(x => L.fillItem(x, vals, P.lesson)); };
       // What the tap did is said in the bar, where the eye goes next: the right answer with its English, or one more try.
       const done = st.ok ? nextBtn('', false, fbBox('ok', `✓ Eso es. <b lang="en">${esc(p.en)}</b>`)) : st.miss ? bar('', fbBox('soft', 'Esa no es. Prueba con otra.')) : '';
-      const opts = (list, big) => `<div class="stack">${list.map((o, i) => `<button class="opt ${st.ok && o.right ? 'ok' : ''} ${st.tried && st.tried.includes(i) ? 'no' : ''}" data-a="exPick" data-v="${i}" ${st.ok || (st.tried && st.tried.includes(i)) ? 'disabled' : ''} ${big ? 'style="font-size:1.1rem"' : ''}>${esc(o.text)}</button>`).join('')}</div>`;
+      const opts = (list, big) => `<div class="stack exans">${list.map((o, i) => `<button class="opt ${st.ok && o.right ? 'ok' : ''} ${st.tried && st.tried.includes(i) ? 'no' : ''}" data-a="exPick" data-v="${i}" ${st.ok || (st.tried && st.tried.includes(i)) ? 'disabled' : ''} ${big ? 'style="font-size:1.1rem"' : ''}>${esc(o.text)}</button>`).join('')}</div>`;
       if (e.type === 'choose_meaning') {
         if (!st.opts) { st.opts = shuffle([{ text: p.es, right: true }].concat(pool().map(x => ({ text: x.es })))); st.auto = p.en; }
         return `${head('Practica', k, of)}<p class="lead">¿Qué significa?</p><div class="card phrase qcard"><div class="qrow">${App.playBtn(p.en, 'normal')}<div class="grow"><div class="en">${esc(p.en)}</div></div></div></div>${opts(st.opts)}${done}`;
@@ -572,8 +572,8 @@
       const full = st.built.length === st.target.length;
       return `${head('Practica', k, of)}<p class="lead">Toca las palabras en orden.</p><div class="cue cue-build">${esc(p.es)}</div>
         <div class="build" id="build">${st.built.map(t => `<span>${esc(t)}</span>`).join(' ')}</div>
-        <div class="chips">${st.pieces.map((x, i) => `<button class="piece ${st.used.includes(i) ? 'used' : ''} ${st.hint && !st.used.includes(i) && x.text === st.target[st.built.length] ? 'hint' : ''}" data-a="exPiece" data-v="${i}">${esc(x.text)}</button>`).join('')}</div>
-        ${full ? nextBtn('', false, fbBox('ok', `✓ Eso es. <b lang="en">${esc(p.en)}</b>`)) : st.miss ? bar('', fbBox('soft', 'Esa va después. Prueba con otra.')) : ''}`;
+        <div class="chips exans">${st.pieces.map((x, i) => `<button class="piece ${st.used.includes(i) ? 'used' : ''} ${st.hint && !st.used.includes(i) && x.text === st.target[st.built.length] ? 'hint' : ''}" data-a="exPiece" data-v="${i}">${esc(x.text)}</button>`).join('')}</div>
+        ${full ? nextBtn('', false, fbBox('ok', `✓ Eso es. <b lang="en">${esc(p.en)}</b>`)) : st.miss ? bar('', fbBox('soft', 'Esa va después.')) : ''}`;
     },
     talk: s => {
       const st = P.st, cp = s.cq != null;
@@ -696,7 +696,7 @@
     // A word put in its place is said too, with the line so far, in English (tester army, X-1: only a miss and the end
     // were), and the end with the whole phrase, as the bar shows it.
     const done = st.built.length === st.target.length;
-    if (st.miss) tell('Esa va después. Prueba con otra.');
+    if (st.miss) tell('Esa va después.');
     else tell(done ? 'Eso es.' : '', { en: done ? en() : st.built.join(' ') });
   };
   // The English the learner asked to see is said as it appears, slowly, to be repeated; the focus goes to it (X-5).
@@ -733,7 +733,18 @@
       else if (frame) frame.before(e);
       else b.before(e);
     }
-    for (const e of [...b.querySelectorAll(':scope > .fb')]) if (over(0.4)) b.before(e);
+    /* «Practica»: what the tap did goes right over the answers, in place of what to do, where the bar would cover an
+       answer left or the word the page marks, or would take over 40 % of the screen; the bar keeps «Continuar» (tester
+       B-3: at B's sizes «Esa no es. Prueba con otra.» covered the answers left; B-15: «✓ Eso es.» went under «Continuar»).
+       Elsewhere, past 40 % it goes back into the page, above the bar. */
+    const ans = document.querySelector('#screen .exans'), top = b.getBoundingClientRect().top, fbs = [...b.querySelectorAll(':scope > .fb')];
+    const covers = () => !!ans && [...ans.querySelectorAll('.opt:not([disabled]), .piece:not(.used)')].some(x => x.getBoundingClientRect().bottom > top + 1);
+    const only = fbs.length && fbs.length === b.children.length;
+    for (const e of fbs) {
+      if (ans && (over(0.4) || covers())) { ans.before(e); $('screen').dataset.fb = 'in'; }
+      else if (over(0.4)) b.before(e);
+    }
+    if (only && !b.children.length) b.remove();   // a bar that only said what the tap did
     // «Timbrar» covers none of the stamp waiting for its date: where the day, what the stamp is and the stamp do not all
     // fit over the bar, the page opens as far down as the stamp needs (tester round 4, m1).
     const box = $('strike') && frame && frame.querySelector('.frame');
