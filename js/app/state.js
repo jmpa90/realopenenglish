@@ -5,7 +5,7 @@
    The files of js/app/ are classic scripts that index.html loads in order, before js/player.js. They share one
    scope: the top-level let, const and function names of each file are seen by the files after it. This one comes
    first: the shared state of the page: the owner's sample-week link, the storage keys, the small helpers ($, esc,
-   readLocal, writeLocal, today) and the learner (user, account, GUEST), the content (C), the screen state (ui) and
+   readLocal, writeLocal, today, hourNow) and the learner (user, account, GUEST), the content (C), the screen state (ui) and
    the action, input and view tables (A, I, views, afterRender) every other file adds to. */
 'use strict';
 const L = window.YE;
@@ -28,6 +28,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const readLocal = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const writeLocal = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const today = () => window.YE_NOW || L.dayStr(new Date());   // YE_NOW: a fixed day, for tests
+const hourNow = () => (window.YE_HOUR == null ? new Date().getHours() : +window.YE_HOUR);   // YE_HOUR: a fixed hour (0-23), for tests
 // Site storage this browser refuses (cookies and site data blocked): nothing would be kept (tester army, L-10; pwa.js says so).
 const STORE_OK = (() => { try { localStorage.setItem('ye-probe', '1'); localStorage.removeItem('ye-probe'); return true; } catch (e) { return false; } })();
 

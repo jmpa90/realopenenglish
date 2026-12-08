@@ -5,7 +5,7 @@
    class: on today's page, and on that day's page of «Mi bitácora». A reload before the pin loses nothing; with reduced
    motion it is simply there; the smallest iPhone with the largest text stacks it. */
 'use strict';
-const { assert, BASE, clean, forwardInView, has, hasNot, open, seed, SET, snap, stored, tab, targets } = require('../helpers');
+const { assert, BASE, clean, forwardInView, has, hasNot, open, seed, SET, snap, stored, tab, targets, WALK_DAY } = require('../helpers');
 const L = require('../../../js/logic.js');
 
 const title = n => require(`../../../content/lessons/pets-${n}.json`).title_es;
@@ -27,7 +27,7 @@ module.exports = {
   async run(T) {
     const { browser } = T;
     let page = T.page;
-    const t0 = L.dayStr(new Date());
+    const t0 = WALK_DAY;
     // 1. Back from ChatGPT: the welcome is on top of home, before today's page.
     await seed(page, profileA(t0));
     await page.locator('#handoffWait').waitFor();

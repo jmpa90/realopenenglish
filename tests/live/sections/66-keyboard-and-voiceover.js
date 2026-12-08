@@ -8,7 +8,7 @@
    first run's bar. Every public page fits 213 px. The install card names the device, and WhatsApp's icon only on a phone. The
    privacy and terms pages carry their sharing tags. The share sheet's scrolling area says what it is. */
 'use strict';
-const { assert, BASE, clean, ENGINE, errors, firstRun, has, hasNot, open, SET, stored, stubs } = require('../helpers');
+const { assert, BASE, clean, ENGINE, errors, firstRun, has, hasNot, open, SET, stored, stubs, walkClock } = require('../helpers');
 
 const DESK_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const IPAD_UA = 'Mozilla/5.0 (iPad; CPU OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
@@ -22,6 +22,7 @@ const TITLE = 'Ya Entendí — clases de inglés que tratan de ti';
 async function device(T, o) {
   const ctx = await T.browser.newContext({ viewport: { width: o.width, height: o.height }, deviceScaleFactor: 1, userAgent: o.ua, locale: 'es-CL', serviceWorkers: 'block',
     hasTouch: !!o.touch });
+  await walkClock(ctx);   // the walk's day and hour (helpers.js)
   await ctx.route('**/api/interest**', r => r.abort());
   await ctx.route('**/api/interest**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"on": false}' }));
   await ctx.addInitScript(stubs);

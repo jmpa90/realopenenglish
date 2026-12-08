@@ -7,7 +7,7 @@
    «Todo de memoria» comes from «Recuerda» said from memory, never from not listening again (tester round 3, m4).
    The decisions are kept on the class: a reload changes nothing. */
 'use strict';
-const { assert, clean, ENGINE, has, hasNot, open, play, seed, SET, snap, stored, tab, targets } = require('../helpers');
+const { assert, clean, ENGINE, has, hasNot, open, play, seed, SET, snap, stored, tab, targets, WALK_DAY } = require('../helpers');
 const L = require('../../../js/logic.js');
 const B = require('../../../js/bitacora.js');
 const CARDS = require('../../../content/postcards.json');
@@ -34,7 +34,7 @@ module.exports = {
   async run(T) {
     const { browser } = T;
     let page = T.page;
-    const t0 = L.dayStr(new Date());
+    const t0 = WALK_DAY;
     await page.context().addInitScript(buzzStub);
     // 1. The week's review, eight days after her class 5: she remembers phrases of more than a week. The stamp settles
     //    plain; the strike brings the edition, its chime and its line.

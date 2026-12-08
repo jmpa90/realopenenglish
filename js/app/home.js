@@ -229,7 +229,7 @@ function saidBlock() {
 }
 A.saidAll = () => go('frases');   // not data-a=tab: the tabs are found by that
 views.hoy = () => {
-  const h = new Date().getHours(), last = user.classes.length - 1, c = last >= 0 ? user.classes[last] : null;
+  const h = hourNow(), last = user.classes.length - 1, c = last >= 0 ? user.classes[last] : null;
   const pending = c && !c.note && !c.self;
   const a = myAnimal();
   /* One clearly primary next step, the next class; everything else waits, closed, under «Más opciones»

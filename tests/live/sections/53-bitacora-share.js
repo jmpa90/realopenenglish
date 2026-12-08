@@ -4,7 +4,7 @@
    (Web Share), «Enviar la imagen» sends it; where it cannot, «Guardar la imagen» keeps it, and inside an app's browser
    a line says how to keep it. Nothing is uploaded. Every engine of the walk draws it. */
 'use strict';
-const { assert, clean, has, open, seed, SET, snap, tab, targets } = require('../helpers');
+const { assert, clean, has, open, seed, SET, snap, tab, targets, WALK_DAY } = require('../helpers');
 const L = require('../../../js/logic.js');
 
 const WA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/24.20.79';
@@ -43,7 +43,7 @@ module.exports = {
   async run(T) {
     const { browser } = T;
     let page = T.page;
-    const t0 = L.dayStr(new Date());
+    const t0 = WALK_DAY;
     // 1. Today's page after a class: «Compartir esta página» opens the sheet with the picture.
     await page.context().addInitScript(() => {   // a phone that can share files: what it is asked to share is kept
       window.__shared = [];

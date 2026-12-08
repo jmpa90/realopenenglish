@@ -6,7 +6,7 @@ const { assert, BASE, btn, clean, firstRun, has, hasNot, lived, pictures, play, 
 // Changes the learner kept on this phone: fn(profile, today, L) runs in the page.
 const change = (page, fn) => page.evaluate(src => {
   const p = JSON.parse(localStorage.getItem('roe-guest-v1')), L = window.YE;
-  new Function('p', 'today', 'L', 'return (' + src + ')(p, today, L)')(p, L.dayStr(new Date()), L);
+  new Function('p', 'today', 'L', 'return (' + src + ')(p, today, L)')(p, window.YEApp.today(), L);   // the page's own day (the walk's, helpers.js)
   localStorage.setItem('roe-guest-v1', JSON.stringify(p));
 }, fn.toString());
 

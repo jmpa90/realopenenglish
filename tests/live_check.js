@@ -14,6 +14,7 @@
    a serious or critical violation fails the walk (AXE=0 turns it off). Needs Playwright and axe-core: "npm ci"
    in tests/ (or NODE_PATH pointing at them). ENGINE=chromium|webkit|firefox and DEVICE=phone|iphone|pixel|ipad|desktop choose the browser and the
    device it stands for (CI runs six pairs, see .github/workflows/ci.yml). SHOTS=dir saves pictures. ONLY=3,5 runs only those sections. EDGE404=0 skips the CloudFront 404 check.
+   The page's day and hour are the walk's, not the runner's clock: WALK_DAY=2026-12-08 and WALK_HOUR=22 by default (helpers.js).
    This file is the runner: the helpers are tests/live/helpers.js and each section is one file of
    tests/live/sections/ (NN-name.js, exporting {k, title, run}), run in the order of k. A new section is a new file. */
 'use strict';

@@ -24,7 +24,7 @@ const SKEY = 'ye-sample-daily-life';
 // Changes the sample learner kept on this device: fn(profile, today, addDays) runs in the page.
 const change = (page, fn) => page.evaluate(([key, src]) => {
   const p = JSON.parse(localStorage.getItem(key)), L = window.YE;
-  new Function('p', 'today', 'L', 'return (' + src + ')(p, today, L)')(p, L.dayStr(new Date()), L);
+  new Function('p', 'today', 'L', 'return (' + src + ')(p, today, L)')(p, window.YEApp.today(), L);   // the page's own day (the walk's, helpers.js)
   localStorage.setItem(key, JSON.stringify(p));
 }, [SKEY, fn.toString()]);
 

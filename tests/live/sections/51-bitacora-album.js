@@ -6,7 +6,7 @@
    phrase with its sound; the phone's back button goes from a day to its week. No count, no lock, no silhouette of the
    weeks to come; the smallest iPhone with the largest text. */
 'use strict';
-const { assert, BASE, clean, has, hasNot, open, pictures, seed, SET, snap, stored, tab, targets, view } = require('../helpers');
+const { assert, BASE, clean, has, hasNot, open, pictures, seed, SET, snap, stored, tab, targets, view, WALK_DAY } = require('../helpers');
 const L = require('../../../js/logic.js');
 
 const title = id => require(`../../../content/lessons/${id}.json`).title_es;
@@ -34,7 +34,7 @@ module.exports = {
   async run(T) {
     const { browser } = T;
     let page = T.page;
-    const t0 = L.dayStr(new Date()), A = profileA(t0);
+    const t0 = WALK_DAY, A = profileA(t0);
     // 1. The first day of the new version: one gentle line on home, and the way to her bitácora.
     await seed(page, A);
     has(await page.locator('#bitaMoved').innerText(), 'Tus clases ya están en tu bitácora, cada una con su estampilla.');

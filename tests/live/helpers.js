@@ -33,6 +33,15 @@ function contextOptions(o) {
 const BASE = (process.argv[2] || 'http://localhost:8765').replace(/\/$/, '');
 const SHOTS = process.env.SHOTS || '';
 const ONLY = (process.env.ONLY || '').split(',').filter(Boolean).map(Number);
+/* The page's day and hour are the walk's, never the runner's: CI's runners are on UTC, and from 12:00 UTC home's «Buenos
+   días» became the longer «Buenas tardes», which put the class's title under its bar at 213×379 (section 65 failed in the
+   afternoon only). Every page believes it is WALK_DAY (YE_NOW, js/app/state.js) at WALK_HOUR (YE_HOUR, the greeting of
+   js/app/home.js), the same before and after midnight and in any time zone: by default 8 December 2026 in the evening,
+   whose «Buenas noches» is the widest greeting. A section that needs another day sets YE_NOW after this. */
+const WALK_DAY = process.env.WALK_DAY || '2026-12-08';
+const WALK_HOUR = process.env.WALK_HOUR ? +process.env.WALK_HOUR : 22;
+assert.ok(/^\d{4}-\d\d-\d\d$/.test(WALK_DAY) && WALK_HOUR >= 0 && WALK_HOUR <= 23, 'WALK_DAY is YYYY-MM-DD and WALK_HOUR 0 to 23');
+const walkClock = ctx => ctx.addInitScript(([d, h]) => { window.YE_NOW = d; window.YE_HOUR = h; }, [WALK_DAY, WALK_HOUR]);
 const stubs = () => {
   window.SpeechSynthesisUtterance = function (t) { this.text = t; };
   Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
@@ -114,6 +123,7 @@ async function clean(page, where) {
 async function open(browser, o) {
   o = o || {};
   const ctx = await browser.newContext(contextOptions(o));
+  await walkClock(ctx);   // first, so that a section's own YE_NOW comes after it
   // Never reaches the lesson generator (it costs money): the request is aborted first, and the route registered
   // after it (which Playwright tries first) answers every interest report "off".
   await ctx.route('**/api/interest**', r => r.abort());
@@ -351,4 +361,4 @@ const pageChecks = current => ({
   check: async where => { const page = current(); const t = await clean(page, where); await targets(page, where); await snap(page, where.replace(/[^a-z0-9]+/gi, '-')); return t; }
 });
 
-module.exports = { a11y, a11yFound, a11ySeen, assert, BASE, btn, clean, DEVICE, DOOR_ID, ENGINE, engine, errors, firstRun, forwardInView, G_ID, has, hasNot, ITEMS, lived, more, note, ONLY, open, pictures, play, seed, SET, SHOTS, snap, startClass, stored, stubs, tab, targets, toTutor, view, pageChecks };
+module.exports = { a11y, a11yFound, a11ySeen, assert, BASE, btn, clean, DEVICE, DOOR_ID, ENGINE, engine, errors, firstRun, forwardInView, G_ID, has, hasNot, ITEMS, lived, more, note, ONLY, open, pictures, play, seed, SET, SHOTS, snap, startClass, stored, stubs, tab, targets, toTutor, view, pageChecks, WALK_DAY, WALK_HOUR, walkClock };

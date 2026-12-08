@@ -6,7 +6,7 @@
    own voice. A learner who already had classes keeps them; a reload loses nothing. Also: an iPhone's hidden switch
    under «Timbrar», "reduce motion", WhatsApp's browser (no audio at all), and the smallest iPhone with large text. */
 'use strict';
-const { assert, BASE, clean, ENGINE, forwardInView, has, hasNot, more, open, play, seed, SET, snap, stored, targets } = require('../helpers');
+const { assert, BASE, clean, ENGINE, forwardInView, has, hasNot, more, open, play, seed, SET, snap, stored, targets, WALK_DAY } = require('../helpers');
 const L = require('../../../js/logic.js');
 const B = require('../../../js/bitacora.js');
 
@@ -46,7 +46,7 @@ module.exports = {
   async run(T) {
     const { browser } = T;
     let page = T.page;
-    const t0 = L.dayStr(new Date()), head = `${B.cap(B.weekday(t0))} ${B.dayMonth(t0)}`;
+    const t0 = WALK_DAY, head = `${B.cap(B.weekday(t0))} ${B.dayMonth(t0)}`;
     await page.context().addInitScript(buzzStub);
     // 1. Home with classes from before: today's page, the frame for today's stamp, the class on the page.
     await seed(page, profileA(t0));

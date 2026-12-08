@@ -1,19 +1,28 @@
 /* Live check, section 65 (run by tests/live_check.js): the tester army's layout findings for learner B (docs/ux-two-
    learners.md: older, no English, «Muy grande»), on his class 8 inside WhatsApp, each step drawn afresh at his sizes: home's
-   class title over «Empezar mi clase» (B-14); «Fíjate»'s question and its answers on the first screen (B-4); the quiz's
+   class title over «Empezar mi clase» (B-14) at each hour's greeting, with a name of twelve letters and with an animal, on
+   the day with the longest name; «Fíjate»'s question and its answers on the first screen (B-4); the quiz's
    answers as it opens (B-11), and after a wrong tap the answers left and what the tap did, nothing under a bar (B-3);
    every order of the words to put in order with no word under the screen's end (B-6), and after two wrong taps the word
    the page marks in sight; what to do over «Ya la dije» (B-11); «Ver mi frase en inglés» over the bar (B-11); a phone on
    its side (B-12). At A's 390×664 the message of a wrong tap stays in its bar, as before. What the page moves after
    drawing keeps the keyboard's focus («¿No se oye?» at 213×379). */
 'use strict';
-const { assert, BASE, open, SET } = require('../helpers');
+const { assert, BASE, open, SET, WALK_HOUR } = require('../helpers');
 
 const WHATSAPP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/24.20.79';
 // [width, height, text size]: «Muy grande» is 2, the phone's own size 0, «Grande» 1
 const S = { zwMg: [320, 449, 2], swMg: [375, 548, 2], zmMg: [320, 568, 2], seMg: [375, 667, 2], pzMg: [250, 445, 2], pzN: [250, 445, 0], zpzN: [213, 379, 0],
   zwN: [320, 449, 0], a664: [390, 664, 0], a664G: [390, 664, 1], landMg: [667, 290, 2], landN: [750, 300, 0] };
 const name = s => `${s[0]}×${s[1]}${['', ' «Grande»', ' «Muy grande»'][s[2]]}`;
+/* Home's greeting goes with the hour (js/app/home.js): «Buenos días» before 12:00, «Buenas tardes» until 21:00, then
+   «Buenas noches», the widest. The walk's own hour is the evening's (helpers.js); here every one is drawn, on the day
+   with the longest name, «Miércoles 30 de septiembre». CI's runners are on UTC: from 12:00 UTC «Buenas tardes» had put
+   the title 7 px under the bar at 213×379. */
+const LONG_DAY = '2026-09-30', HELLO = { 9: 'Buenos días', 15: 'Buenas tardes', 22: 'Buenas noches' };
+// B as he is; with a name of twelve letters; and with an animal beside the greeting (he said «Ahora no» at the end of
+// week 1, and the page asks once more at the end of week 3)
+const PEOPLE = [['Raúl', ''], ['Hermenegildo', ''], ['Raúl', 'owl']];
 // The step drawn afresh at a size, as it would open there.
 async function at(page, s) {
   await page.setViewportSize({ width: s[0], height: s[1] });
@@ -66,18 +75,31 @@ const everyOrder = page => page.evaluate(() => {
 
 module.exports = {
   k: 65,
-  title: 'tester army, learner B: on his short screens home\'s title, «Fíjate»\'s question, the quiz\'s answers, every order of the words, what a wrong tap leaves and what to do stay on the first screen; a phone on its side',
+  title: 'tester army, learner B: on his short screens home\'s title at every hour, «Fíjate»\'s question, the quiz\'s answers, every order of the words, what a wrong tap leaves and what to do stay on the first screen; a phone on its side',
   async run(T) {
     await T.page.context().close();
     const page = T.page = await open(T.browser, { userAgent: WHATSAPP, width: 320, height: 449 });
+    await page.context().addInitScript(d => { window.YE_NOW = d; }, LONG_DAY);
     await page.goto(BASE + '/');
     await page.locator('#view [data-a=guest]').first().waitFor();
     const today = await page.evaluate(() => YEApp.today());
     await page.evaluate(p => { localStorage.clear(); localStorage.setItem('roe-guest-v1', JSON.stringify(p)); }, week1(today));
     await page.goto(BASE + '/');
     await page.locator('#classCard [data-a=start]').waitFor();
-    // B-14: the class's title over its button
-    for (const s of [S.zwMg, S.swMg, S.zmMg, S.seMg, S.zwN, S.pzN, S.zpzN]) { await at(page, s); await inSight(page, ['#classCard h2', '#classCard [data-a=start]'], `home at ${name(s)}`); }
+    assert.strictEqual(today, LONG_DAY, 'the page\'s day is the one the section asked for');
+    // B-14: the class's title over its button, at every hour, whoever he is
+    const as = (who, animal, h) => page.evaluate(([n, a, hr]) => { YEApp.user.name = n; YEApp.user.avatar = { b: a, w: {} }; window.YE_HOUR = hr; }, [who, animal, h]);
+    for (const [who, animal] of PEOPLE) for (const h of Object.keys(HELLO).map(Number)) {
+      await as(who, animal, h);
+      for (const s of [S.zwMg, S.swMg, S.zmMg, S.seMg, S.zwN, S.pzN, S.zpzN]) {
+        await at(page, s);
+        const where = `home at ${name(s)}, «${HELLO[h]}, ${who}»${animal ? ' with an animal' : ''}`;
+        assert.strictEqual((await page.locator('.hello .hi').innerText()).trim(), `${HELLO[h]}, ${who}`, `${where}: the hour's greeting`);
+        assert.strictEqual(await page.locator('.hello .av').count(), animal ? 1 : 0, `${where}: the animal is there only when he has one`);
+        await inSight(page, ['#classCard h2', '#classCard [data-a=start]'], where);
+      }
+    }
+    await as('Raúl', '', WALK_HOUR);
     await at(page, S.zwMg);
     await page.locator('#classCard [data-a=start]').first().click();
     const known = {}, seen = new Set(), types = new Set();

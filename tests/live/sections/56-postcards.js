@@ -7,7 +7,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { assert, clean, has, seed, SET, targets } = require('../helpers');
+const { assert, clean, has, seed, SET, targets, WALK_DAY } = require('../helpers');
 const L = require('../../../js/logic.js');
 const CARDS = require('../../../content/postcards.json');
 
@@ -54,7 +54,7 @@ module.exports = {
   title: 'surprise postcards of a topic with no cards of its own: a «Lo mío» row\'s and a generated topic\'s come from their category, on their own stamp',
   async run(T) {
     const { page } = T;
-    const t0 = L.dayStr(new Date());
+    const t0 = WALK_DAY;
     // 1. «Lo mío» about cats: the row has no cards of its own, so the animals' first card, «De: Gatos».
     await seed(page, profile(t0, ['pets', 'my-interest'], ['cats'], { lesson: 'my-interest-2', t: title('my-interest-2') }));
     let pc = await struck(page), text = await pc.innerText();
