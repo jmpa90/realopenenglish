@@ -233,6 +233,16 @@
     #view[data-v=hoy] > .hello { margin: 0 0 8px; }
     #todayPage { padding-top: 10px; }
     #todayPage .date { margin-bottom: 6px; }
+    /* The lines over the title take a heading's room, not a paragraph's: a greeting on two lines (the evening's «Buenas
+       noches», a long name) at a heading's line height, the animal beside it a tap's size, the day at the size of the
+       text and the week's pill on its own line height. At 213×379 the afternoon's greeting had put the title 7 px under
+       the bar, and a name of twelve letters 24 px at 320×449 «Muy grande» (walk section 65, at every hour). */
+    #view[data-v=hoy] > .hello { gap: 8px; }
+    #view[data-v=hoy] > .hello .hi { line-height: 1.25; }
+    #view[data-v=hoy] > .hello .av { width: min(3.6rem, 44px); }
+    #todayPage .date h1, #todayPage .date h2 { font-size: var(--t-body); }
+    #todayPage .date .dm { font-size: inherit; }
+    #weekNo { line-height: 1.25; }
   }
   .flow .badge.demo { display: none; }
   .flow .top { padding: .25rem 0; min-height: 3.25rem; }
