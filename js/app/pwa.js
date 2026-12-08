@@ -117,6 +117,14 @@ window.addEventListener('online', () => {
   else if (ui.view === 'offline') render(true);
 });
 afterRender.push(pwaOfflineBar);
+/* A browser that refuses this site's storage keeps nothing: after a reload everything was gone, without a word (tester
+   army, L-10). One line says so, and what to change, on every screen but a class and its end. */
+afterRender.push(() => {
+  let bar = $('storeBar');
+  if (STORE_OK || ['lesson', 'class'].includes(ui.view)) { if (bar) bar.remove(); return; }
+  if (!bar) { bar = document.createElement('p'); bar.id = 'storeBar'; bar.className = 'offline-bar'; $('view').before(bar); }
+  bar.textContent = 'Este navegador no está guardando tu avance: si cierras la página, se pierde. Para que se guarde, permite las cookies en los ajustes del navegador.';
+});
 A.offlineWhat = () => { pwa.back = ui.view; go('offline'); pwaOfflineCheck(); };
 A.offlineBack = () => (user ? go(PW.quiet(pwa.back) && pwa.back !== 'offline' ? pwa.back || 'hoy' : 'hoy') : location.reload());
 // Which of the next classes are on the phone: asked to the worker's caches, then the screen is drawn again.
@@ -391,7 +399,7 @@ afterRender.push(() => {
   pwaRefocus();
 });
 I.pushAt = el => { pwa.at = el.value; };
-A.installHow = () => { pwa.ask = true; pwa.how = true; localStorage.removeItem(PWA_KEY); go('hoy'); };
+A.installHow = () => { pwa.ask = true; pwa.how = true; writeLocal(PWA_KEY, null); go('hoy'); };   // writeLocal: site storage may be blocked (L-10)
 A.pushChange = () => { pwa.change = true; pwa.focus = 'pushSave'; render(true); };
 A.pushSave = async () => {
   const at = PW.roundTime(pwa.at || (pushOn() || {}).at || '19:00');
@@ -410,6 +418,22 @@ A.pushSave = async () => {
   catch (e) { pwa.msg = 'No pude activar el aviso. Revisa tu conexión y vuelve a intentarlo.'; }
   pwa.busy = false; pwa.focus = 'pushChange'; render(true);
 };
+/* The daily reminder off, on the server and on this phone, before a profile or an account is deleted (tester army, L-11:
+   both left it on, and «Tus frases te esperan» kept arriving). False when neither could be done (no connection): the
+   delete waits, and the learner is told. */
+async function pushOffAll() {
+  let sub = null;
+  try {
+    const reg = pushable() ? await navigator.serviceWorker.getRegistration() : null;   // none: nothing to turn off
+    if (reg && reg.pushManager) sub = await reg.pushManager.getSubscription();
+  } catch (e) {}
+  if (!sub) { writeLocal(PUSH_KEY, null); return true; }
+  let told = false, gone = false;
+  try { told = (await api('/api/push/unsubscribe', 'POST', { endpoint: sub.endpoint })).ok; } catch (e) {}
+  try { gone = await sub.unsubscribe(); } catch (e) {}   // a push service that no longer knows it answers the server 410, which forgets it
+  if (told || gone) writeLocal(PUSH_KEY, null);
+  return told || gone;
+}
 A.pushOff = async () => {
   pwa.busy = true; render(true);
   try {

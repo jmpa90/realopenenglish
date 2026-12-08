@@ -68,7 +68,8 @@ views.yo = () => {
         ${ui.google && !NO_GOOGLE ? '<p><button class="btn btn-ghost full" data-a="toGoogle">Guardar mi avance con mi cuenta de Google</button></p>' : ''}
         <p><button class="link" data-a="wipe">Borrar mi perfil de este teléfono</button></p>`
       : `<p class="small soft">${esc((account && account.email) || '')}</p><p><button class="btn btn-ghost full" data-a="logout">Cerrar sesión</button></p>
-        <p><button class="link" data-a="delAcct">Borrar mi cuenta y todos mis datos</button></p>`}</div>`;
+        <p><button class="link" data-a="delAcct">Borrar mi cuenta y todos mis datos</button></p>`}
+      ${ui.acctMsg ? `<div class="notice small" role="alert" id="acctMsg">${esc(ui.acctMsg)}</div>` : ''}</div>`;
 };
 /* The topics the first run left for later, past its first eight (tester round 4, p5: it said «Lo sumas cuando quieras en
    «Sobre mí»», and nothing here named them): each in the learner's words, with «Sumarlo ahora». */
@@ -101,11 +102,27 @@ A.setTry = el => { user.set.try = el.dataset.v === '1'; save(); render(true); };
 A.setEs = el => { user.set.es = el.dataset.v; save(); render(true); };
 A.factGender = el => { const tv = user.vals[el.dataset.t]; tv[el.dataset.v] = tv[el.dataset.v] === 'she' ? 'he' : 'she'; save(); render(true); };
 A.toGoogle = () => { location.href = '/auth/google/start'; };
-A.wipe = () => { if (confirm('Esto borra tu perfil y tus clases de este teléfono. No se puede deshacer. ¿Seguir?')) { writeLocal(GKEY, null); writeLocal(LKEY, null); location.href = '/'; } };
-A.logout = async () => { try { await api('/auth/logout', 'POST'); } catch (e) {} writeLocal(LKEY, null); location.href = '/'; };
+/* The two deletes ask in the page (window.confirm may never show inside WhatsApp's browser), turn the daily reminder off
+   first, on the server and on this phone (pwa.js, pushOffAll), and leave nothing of the learner here (storage.js,
+   forgetHere): no guest copy comes back after «Borrar mi cuenta» (tester army, L-9 and L-11). What fails is said, and
+   nothing is deleted then. */
+const deleteSaid = msg => { ui.acctMsg = msg; render(true); const m = $('acctMsg'); if (m) m.scrollIntoView({ block: 'nearest' }); };
+A.wipe = async () => {
+  if (!(await askHere({ title: '¿Borrar tu perfil de este teléfono?', text: `Se borran tus clases y todo lo que hiciste aquí${pushOn() ? ', y se apaga tu aviso diario' : ''}. No se puede deshacer.`, yes: 'Sí, borrar', no: 'No, dejarlo' }))) return;
+  if (!(await pushOffAll())) return deleteSaid('No pude apagar tu aviso diario, así que no borré nada. Revisa tu conexión y vuelve a intentarlo.');
+  forgetHere();
+  location.href = '/';
+};
+// What the account has not got yet goes first; a copy it still lacks waits on this phone for the next sign-in.
+A.logout = async () => { if (pending()) await pushProfile(); try { await api('/auth/logout', 'POST'); } catch (e) {} if (!pending()) writeLocal(acctKey(), null); writeLocal(ALAST, null); writeLocal(LKEY, null); location.href = '/'; };
 A.delAcct = async () => {
-  if (!confirm('Esto borra tu cuenta y todo lo que sé de ti. No se puede deshacer. ¿Seguir?')) return;
-  try { if ((await api('/api/me/delete', 'POST', { confirm: 'ELIMINAR' })).ok) { writeLocal(LKEY, null); location.href = '/'; } } catch (e) {}
+  if (!(await askHere({ title: '¿Borrar tu cuenta?', text: 'Se borran tu cuenta y todo lo que sé de ti, también en este teléfono, y se apaga tu aviso diario. No se puede deshacer.', yes: 'Sí, borrar mi cuenta', no: 'No, dejarla' }))) return;
+  if (!(await pushOffAll())) return deleteSaid('No pude apagar tu aviso diario, así que no borré tu cuenta. Revisa tu conexión y vuelve a intentarlo.');
+  let ok = false;
+  try { ok = (await api('/api/me/delete', 'POST', { confirm: 'ELIMINAR' })).ok; } catch (e) {}
+  if (!ok) return deleteSaid('No pude borrar tu cuenta. Revisa tu conexión y vuelve a intentarlo.');
+  forgetHere();
+  location.href = '/';
 };
 views.topics = () => `<h2 class="q">Mis temas</h2><p class="soft">Toca los que más se parezcan a ti. Puedes elegir varios; en cada clase eliges con cuál la haces.</p>
     <div class="card" id="topicAddCard"><h2>¿No está tu tema?</h2><p class="small soft">Escríbelo con tus palabras, en español, y te digo dónde lo vemos.</p>

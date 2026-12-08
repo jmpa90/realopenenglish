@@ -28,6 +28,8 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const readLocal = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const writeLocal = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const today = () => window.YE_NOW || L.dayStr(new Date());   // YE_NOW: a fixed day, for tests
+// Site storage this browser refuses (cookies and site data blocked): nothing would be kept (tester army, L-10; pwa.js says so).
+const STORE_OK = (() => { try { localStorage.setItem('ye-probe', '1'); localStorage.removeItem('ye-probe'); return true; } catch (e) { return false; } })();
 
 let user = null, account = null, GUEST = false, moveLocal = false;
 const C = { cat: null, interests: null, handoff: null, index: null, stamps: null, cards: null, lessons: {}, raw: {} };
