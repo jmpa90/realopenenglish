@@ -143,7 +143,14 @@ A.topicsEdit = () => go('topics', { addMsg: '' });
 A.topicAdd = () => {
   const text = ($('topicAdd').value || '').replace(/\s+/g, ' ').trim().slice(0, 40);
   if (text.length < 3) { ui.addMsg = 'Escribe tu tema con una o dos palabras.'; return render(true); }
-  const keep = o => { user.own = user.own.filter(x => !(x.t === o.t && L.normText(x.w) === L.normText(o.w))).concat(o).slice(-8); };
+  /* Her words as she first wrote them stay, and are what is said back (tester army, A-23: «aws» typed later became
+     «Aws» and replaced her «AWS»); new words join the list, which no longer drops her first day's after eight. */
+  const keep = o => {
+    const had = user.own.find(x => x && x.t === o.t && L.normText(x.w) === L.normText(o.w));
+    if (had) return had;
+    user.own = ownTrim(user.own.concat(o));
+    return o;
+  };
   const place = L.placeText(text, C.cat, C.interests);   // «segunda guerra mundial» is history, not soccer's «mundial»
   const found = L.finds(text, C.cat, place.rowSpans).filter(o => o.t !== 'my-interest' && place.topics.includes(o.t)), said = [];
   const rows = found.length ? [] : L.findRows(text, C.interests).filter(o => place.rows.includes(o.t.slice(4)));
@@ -151,17 +158,23 @@ A.topicAdd = () => {
   for (const o of found) {
     if (!user.topics.includes(o.t)) user.topics = user.topics.concat(o.t);
     if (o.t === 'pets') user.petPick = 1;
-    keep(o); said.push(findLine(o) + '.' + (o.b ? more : ''));
+    said.push(findLine(keep(o)) + '.' + (o.b ? more : ''));
   }
   if (!found.length && rows.length && (!user.interests.length || user.interests[0] === rows[0].t.slice(4))) {
-    user.interests = [rows[0].t.slice(4)]; keep(rows[0]); said.push(findLine(rows[0]) + '.' + more);
+    user.interests = [rows[0].t.slice(4)]; said.push(findLine(keep(rows[0])) + '.' + more);
   } else if (!found.length) {
     const o = L.strays(text, C.cat, C.interests)[0] || { t: '', w: text.slice(0, 1).toUpperCase() + text.slice(1), b: 1 };   // «las conspiraciones» is «Conspiraciones»
-    keep(o); said.push(findLine(o) + '. Lo anotamos: si podemos prepararlas, te avisamos en «Hoy».');
+    said.push(findLine(keep(o)) + '. Lo anotamos: si podemos prepararlas, te avisamos en «Hoy».');
   }
   ui.addMsg = said.map(x => `<span>${x}</span>`).join('<br>');
   save(); genReport(true).catch(() => {}); render(true);
 };
+// Past thirty, the oldest words written here go first; her first day's («Lo que me contaste») stay.
+function ownTrim(list) {
+  const about = L.normText(user.about || '');
+  while (list.length > 30) { const i = list.findIndex(x => !(x && about.includes(L.normText(x.w)))); list.splice(i >= 0 ? i : 0, 1); }
+  return list;
+}
 A.topicToggle = el => {
   const id = el.dataset.v, on = !L.myTopics(user).includes(id);
   user.topics = on ? user.topics.filter(x => x !== id).concat(id) : user.topics.filter(x => x !== id);
