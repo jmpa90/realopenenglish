@@ -780,8 +780,10 @@
     const ans = document.querySelector('#screen .exans'), top = b.getBoundingClientRect().top, fbs = [...b.querySelectorAll(':scope > .fb')];
     const covers = () => !!ans && [...ans.querySelectorAll('.opt:not([disabled]), .piece:not(.used)')].some(x => x.getBoundingClientRect().bottom > top + 1);
     const only = fbs.length && fbs.length === b.children.length;
+    const card = document.querySelector('#screen .nmain > .nbox');   // «Fíjate», answered: what the tap did under its phrase
     for (const e of fbs) {
       if (ans && (over(0.4) || covers())) { ans.before(e); $('screen').dataset.fb = 'in'; }
+      else if (over(0.4) && card) card.after(e);
       else if (over(0.4)) b.before(e);
     }
     if (only && !b.children.length) b.remove();   // a bar that only said what the tap did

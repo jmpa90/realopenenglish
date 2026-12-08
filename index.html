@@ -646,7 +646,9 @@
      text and a short screen are two rules with the same lines, large text first: a phone that cannot read the short
      screen's condition (an older iPhone) drops that rule alone, and large text keeps round 3's order. The rules for a
      shorter screen (29rem, 24rem) live in the short screen's rule only: a screen under 29rem is under 35rem, and a step
-     under 17rem is under 20rem. */
+     under 17rem is under 20rem. A phone on its side (667×290 with «Muy grande», 750×300 inside WhatsApp's bars) takes
+     the short screen's order too, whatever the step's width, under 24rem high: there the phrase hid under its own bar
+     (tester B-12, X-3). */
   #screen { container-type: inline-size; }
   @container (max-width: 17rem) {
     .speeds { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -712,7 +714,7 @@
     #screen .nmain > .opts2 { grid-template-columns: repeat(auto-fit, minmax(min(5.5rem, 100%), 1fr)); gap: .5rem; }
     #screen .nmain .nopt { font-size: var(--t-lead); min-height: min(3.25rem, 52px); padding: 4px 8px; }
   }
-  @container ((max-width: 20rem) and (max-width: calc((37rem - 100svh) * 1000))) or ((max-width: 21.5rem) and (max-width: calc((35rem - 100svh) * 1000))) {
+  @container ((max-width: 20rem) and (max-width: calc((37rem - 100svh) * 1000))) or ((max-width: 21.5rem) and (max-width: calc((35rem - 100svh) * 1000))) or (max-width: calc((24rem - 100svh) * 1000)) {
     /* the same lines as large text's, above */
     .speeds { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .speeds .btn { flex-direction: column; gap: .1rem; line-height: 1.15; font-size: min(var(--t-lead), max(20px, 1.125rem)); padding-inline: 4px; }
@@ -824,6 +826,22 @@
       #screen .pmain > #sndAsk { margin: 2px 0 6px; }
       #screen .fwd > .sndq { margin-bottom: 4px; }
       #screen .fwd > .sndq .ic { display: none; }
+      /* a phone on its side (tester B-12, X-3): headings and English no larger than a step over the text (9vw made them
+         44 px at 667 px wide), and each speed with its sign beside its word, as at the phone's own size */
+      #screen h1.q, #screen h2.q { font-size: min(var(--t-h2), max(9vw, 1.125rem)); }
+      #screen .qcard .en, #screen .nen { font-size: min(var(--t-lead), max(6.6vw, 1.125rem)); }
+      @container (min-width: 26rem) {
+        #screen .speeds .btn { flex-direction: row; gap: .5rem; min-height: 44px; }
+        #screen .fwd > .stack:has(> .btn.full + .btn.full) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        #screen .fwd .btn-primary.full { min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
+        #screen .fwd { margin-top: 4px; }
+        #screen[data-t=talk] .tmain > .tq { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* the question says itself */
+        /* what to do beside its button, in one row: the bar takes no more of the screen than the button */
+        #screen .fwd:has(> .lead + .btn) { display: flex; align-items: center; gap: .75rem; }
+        #screen .fwd:has(> .lead + .btn) > .lead { flex: 1 1 0; margin: 0; text-align: left; line-height: 1.25; }
+        #screen .fwd:has(> .lead + .btn) > .btn.full { width: auto; flex: 0 1 auto; }
+        #screen .stack.exans { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); }
+      }
       .tmain > .qcard > * { order: 7; }
       #screen[data-t=talk] .tmain > .lead { font-size: var(--t-min); margin: 0; }
       #screen[data-t=talk] .tmain .qrow > .grow > .en { margin: 0 0 2px; }
