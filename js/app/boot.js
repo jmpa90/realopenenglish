@@ -34,6 +34,7 @@ async function readRest(plan) {
   // other topics); the rest of home was read before it was drawn. A redraw replaces what the learner was on (tester army,
   // the walk's sections 28 and 53: the focus, the button that opened the share sheet), and never comes while typing.
   if (user && !typing() && (['frases', 'avance'].includes(ui.view) || (ui.view === 'hoy' && ui.more))) render(true);
+  else if (user && ui.view === 'hoy') homeInvite();   // «Repaso de hoy» under the class, home left as it is (home.js)
 }
 const typing = () => !!document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
 async function startApp(flash) {

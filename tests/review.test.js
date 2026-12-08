@@ -255,6 +255,33 @@ test('a phrase known well sleeps until week 12, and one missed twice comes first
   const refs = R.minutoRefs(u, 12).map(r => r.lesson + '.' + r.phrase);
   assert.deepStrictEqual(refs.slice(0, 6), ['soccer-2.p3', 'soccer-49.p1', 'soccer-49.p2', 'soccer-49.p3', 'soccer-1.p1', 'soccer-1.p2']);
 });
+test('home invites to «Repaso de hoy» after the day\'s class or on a day without one, once a day (the owner, 8 Dec 2026)', () => {
+  const u = learner(['soccer-1', 'soccer-2', 'soccer-3', 'soccer-4', 'soccer-5']), today = day(5);
+  assert.ok(!R.invites(u, today, true), 'a class waits: the class comes first');
+  assert.ok(R.invites(u, today, false), 'no class to take today (the next week being written)');
+  // the day's class: its «Recuerda» takes three due phrases of the day's six; home asks three more, none of them
+  const inClass = R.recuerdaKeys(u, today, 1);
+  inClass.forEach(k => R.recall(u, k, true, today));
+  u.classes.push({ lesson: 'soccer-6', date: today, t: 'x', n: 3, values: {} });
+  ['p1', 'p2', 'p3'].forEach(p => YE.learn(u, 'soccer-6.' + p, today));
+  assert.ok(R.invites(u, today, true), 'after the day\'s class, while the next one waits');
+  const home = R.recuerdaKeys(u, today, 1).slice(0, 3);
+  assert.strictEqual(home.length, 3, 'three phrases, «3 frases, 1 minuto»');
+  assert.ok(home.every(k => !inClass.includes(k) && !k.startsWith('soccer-6.')), 'none the class asked, none it taught: ' + home.join(' '));
+  home.forEach(k => R.recall(u, k, true, today));
+  assert.deepStrictEqual([R.recalledToday(u, today), R.recuerdaKeys(u, today, 1)], [6, []], 'within the day\'s six: nothing more today');
+  u.rc = today;
+  assert.ok(!R.invites(u, today, true) && !R.invites(u, today, false), 'done: gone for the day');
+  u.rc = ''; u.rcNo = today;
+  assert.ok(!R.invites(u, today, true), '«Ahora no»: gone for the day');
+  u.classes.push({ lesson: 'soccer-7', date: day(6), t: 'x', n: 3, values: {} });
+  assert.ok(R.invites(u, day(6), true), 'the next day\'s class brings it back');
+  assert.ok(!R.invites(null, today, false));
+  // a profile saved before the invitation keeps loading, and so does the day put off
+  const before = JSON.parse(JSON.stringify(u)); delete before.rcNo;
+  assert.strictEqual(YE.migrate(before).profile.rcNo, '');
+  assert.strictEqual(YE.migrate(JSON.parse(JSON.stringify(u))).profile.rcNo, today);
+});
 test('coming back after two weeks: a review of what they knew best, and nothing about the days away', () => {
   const u = learner(['soccer-1', 'soccer-2', 'soccer-3']);   // the last class on day 2
   assert.strictEqual(R.comeback(u, day(10), 4), null, 'eight days is not a gap');

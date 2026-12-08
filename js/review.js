@@ -131,6 +131,14 @@
     return hard.concat(week, slept, refs.filter(r => !week.includes(r)));
   }
 
+  /* Home's «Repaso de hoy» as an invitation (the owner's decision of 8 Dec 2026: «En el inicio la invito a hacer el repaso
+     del día: 3 frases, un minuto. Las clases no cambian.»): on a day the learner took a class, or has none to take
+     (classWaits: home offers one to start, one half done or «De vuelta», and that comes first), once a day, until it
+     is done (user.rc) or put off with «Ahora no» (user.rcNo). What it asks is «Recuerda»'s, within the day's six: the
+     page invites only while some phrase is due. */
+  const invites = (user, today, classWaits) => !!user && user.rc !== today && user.rcNo !== today
+    && ((user.classes || []).some(c => c.date === today) || !classWaits);
+
   /* ---------- Coming back after a long gap (E10) ---------- */
   // The last day with a class: a new one (its date) or one played again (the log), so "De vuelta" ends it too.
   const lastClassDay = user => user.classes.concat((user.log || []).filter(e => e.w === 'lesson').map(e => ({ date: e.d })))
@@ -172,5 +180,5 @@
   }
 
   return { DAY_CAP, SLEEP_GAP, AWAY_DAYS, RECUERDA, FRESH_DAYS, FROM_UNIT, VUELTA_LIGHT, recall, answeredOn, recalledToday, budget, missedTwice, asleep, due,
-    recuerdaKeys, recuerda, repasoKeys, minutoRefs, lastClassDay, comeback, vueltaKeys, fit };
+    recuerdaKeys, recuerda, repasoKeys, minutoRefs, invites, lastClassDay, comeback, vueltaKeys, fit };
 });

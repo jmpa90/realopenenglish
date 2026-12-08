@@ -360,6 +360,11 @@
   .page .next { margin-top: .6rem; }
   .page .later { margin-top: 1.1rem; padding-top: 1rem; border-top: 2px dashed var(--rule); }
   .page #classCard { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
+  /* «Repaso de hoy» under the class, and its steps once begun there (js/app/home.js, recallInvite): on the page after a
+     dashed line, as what comes next, with the page's width (a card in it had its button on two lines at 320×449, «Muy
+     grande»). */
+  .page #rcInvite, .page #recallCard { background: none; border: 0; border-radius: 0; margin: min(1.1rem, 17.6px) 0 0; padding: min(1rem, 16px) 0 0; border-top: 2px dashed var(--rule); }
+  .page #rcInvite p { margin: min(.5rem, 8px) 0 0; }
   /* Home's way into the class (js/app/home.js, goBar): a bar that stays on the screen over the tabs (--navh, measured
      by js/app/render.js) until the card scrolls up to it, at any text size (tester round 3, M1). Its fade is the paper
      it sits on. */

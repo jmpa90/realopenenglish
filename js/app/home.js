@@ -123,18 +123,21 @@ function otherClasses() {
   }
   return h;
 }
-function recallCard() {
-  if (user.log.some(e => e.d === today() && e.w === 'lesson')) return '';
-  if (user.rc === today() && !(ui.rc && ui.rc.day === today() && ui.rc.i < ui.rc.items.length)) return '<div class="card quiet" id="recallCard"><b>Repaso de hoy: listo.</b> <span class="soft">Cuenta como tu inglés de hoy.</span></div>';
-  if (!ui.rc || ui.rc.day !== today()) {
-    if (!lessonsIn) return '';   // made once a day, from the lessons of every class: once they are read (boot.js)
-    const u = L.planNext(user, C.cat, C.index).u;   // within the six of a day, from week 1 (js/review.js)
-    const items = R.recuerdaKeys(user, today(), u, [], k => !!phraseByKey(k)).map(phraseByKey).filter(Boolean).slice(0, 3);
-    ui.rc = { day: today(), items, i: 0, shown: false };
-  }
-  const rc = ui.rc;
-  if (!rc.items.length) return '';
-  if (rc.i >= rc.items.length) return `<div class="card quiet" id="recallCard"><b>Repaso de hoy: listo.</b> <span class="soft">Repasaste ${rc.items.length === 1 ? 'una frase' : rc.items.length + ' frases'}. Cuenta como tu inglés de hoy.</span></div>`;
+/* «Repaso de hoy»: up to three of the learner's due phrases a day, said from memory: «Recuerda»'s, within the day's six
+   (js/review.js). Made once a day, from the lessons of every class: once they are read (boot.js). On home under the
+   class as an invitation (recallInvite), else under «Más opciones» as before (recallCard). */
+function rcToday() {
+  // Made again while untouched if phrases came back since (a class's «Recuerda»): never what the class just asked.
+  const rd = R.recalledToday(user, today()), rc = ui.rc;
+  if (rc && rc.day === today() && (rc.i || rc.shown || rc.home || rc.rd === rd)) return rc;
+  if (!lessonsIn) return null;
+  const u = L.planNext(user, C.cat, C.index).u;   // within the six of a day, from week 1 (js/review.js)
+  const items = R.recuerdaKeys(user, today(), u, [], k => !!phraseByKey(k)).map(phraseByKey).filter(Boolean).slice(0, 3);
+  return (ui.rc = { day: today(), items, i: 0, shown: false, rd });
+}
+const rcDone = n => `<div class="card quiet" id="recallCard"><b>Repaso de hoy: listo.</b> <span class="soft">${n ? `Repasaste ${n === 1 ? 'una frase' : n + ' frases'}. ` : ''}Cuenta como tu inglés de hoy.</span></div>`;
+function rcSteps(rc) {
+  if (rc.i >= rc.items.length) return rcDone(rc.items.length);
   const p = rc.items[rc.i];
   return `<div class="card" id="recallCard"><div class="step">Repaso de hoy · ${rc.i + 1} de ${rc.items.length}</div>
       <p class="soft">¿Cómo dices esto en inglés? Dilo en voz alta y después mira.</p><div class="cue">${esc(p.es)}</div>
@@ -142,6 +145,39 @@ function recallCard() {
         <div class="opts2"><button class="btn btn-ghost" data-a="rcAns" data-v="0">Todavía no</button><button class="btn btn-primary" data-a="rcAns" data-v="1">Me acordé</button></div>`
     : '<button class="btn btn-dark full" data-a="rcShow">Ver y escuchar</button>'}</div>`;
 }
+function recallCard() {
+  if (ui.rcHome) return '';   // on home today, under the class (recallInvite)
+  if (user.log.some(e => e.d === today() && e.w === 'lesson')) return '';
+  if (user.rc === today() && !(ui.rc && ui.rc.day === today() && ui.rc.i < ui.rc.items.length)) return rcDone(0);
+  const rc = rcToday();
+  return rc && rc.items.length ? rcSteps(rc) : '';
+}
+/* On home, under the class (the owner's decision of 8 Dec 2026: «En el inicio la invito a hacer el repaso del día: 3
+   frases, un minuto. Las clases no cambian.»): on a day the learner took a class or has none to take, while some phrase
+   is due, once a day until it is done or «Ahora no» (R.invites; waits: home offers a class first). Begun here, its steps
+   and its end stay here. It is never over the class: the class's title and its button keep B's first screen. */
+function recallInvite(waits) {
+  const rc = ui.rc && ui.rc.day === today() ? ui.rc : null;
+  if (rc && rc.home) return rcSteps(rc);
+  if (!R.invites(user, today(), waits)) return '';
+  const r = rcToday();
+  if (!r || !r.items.length || r.i || r.shown) return '';   // begun under «Más opciones»: it ends there
+  const n = r.items.length;
+  return `<div class="card" id="rcInvite"><h2>Repaso de hoy: ${n === 1 ? '1 frase' : n + ' frases'}, 1 minuto</h2>
+      <p><button class="btn btn-ghost full" data-a="rcGo">Empezar el repaso</button></p>
+      <p><button class="link small" data-a="rcNo">Ahora no</button></p></div>`;
+}
+// What waits on home before the review: a class to start, one half done, or «De vuelta» (as classCard decides).
+const classWaits = plan => !!readLocal(LKEY) || !plan.finished || !!(!ui.noBack && R.comeback(user, today(), plan.u));
+// Once the lessons are read (boot.js, readRest), the invitation goes in under the class without drawing home again.
+function homeInvite() {
+  const at = document.querySelector('#todayPage > .next, #todayPage > .later');
+  if (ui.view !== 'hoy' || !at || $('rcInvite') || $('recallCard')) return;
+  const html = recallInvite(classWaits(L.planNext(user, C.cat, C.index)));
+  if (html) { ui.rcHome = true; at.insertAdjacentHTML('beforeend', html); }
+}
+A.rcGo = () => { if (!ui.rc) return; ui.rc.home = true; ui.land = '#recallCard .step'; render(true); };
+A.rcNo = () => { user.rcNo = today(); save(); render(true); };
 A.rcShow = () => { ui.rc.shown = true; sayEn(ui.rc.items[ui.rc.i].en, 'normal'); render(true); };
 A.rcAns = el => {
   const rc = ui.rc;
@@ -239,6 +275,10 @@ views.hoy = () => {
   const tutorOffer = pending && !c.w && !c.solo && classInfo(last).phrases.length ? `<div class="card" id="tutorOffer"><h2>${icon('messages-square')} Practicar conversando: ${esc(B.placeOf(c.lesson))}</h2><p class="soft">Con un profesor automático, por voz, en otra aplicación (ChatGPT). Es opcional: tu clase ya está completa.</p>
         <button class="btn btn-ghost full" data-a="openTutor" data-v="${last}">Ver cómo es</button></div>` : '';
   const gen = genSays(), own = gen.kind === 'new' ? '' : ownHome(), card = classCard();
+  const plan = L.planNext(user, C.cat, C.index), offer = !!readLocal(LKEY) || !plan.finished;
+  // «Repaso de hoy» under the class when home invites to it, and then not under «Más opciones» (recallInvite)
+  const invite = recallInvite(classWaits(plan));
+  ui.rcHome = !!invite;
   const more = `${otherClasses()}${recallCard()}${tutorOffer}${sayCard()}${logCard()}${momentsCard()}${huntHome()}`;
   // Back from ChatGPT with the class waiting for the two taps: that comes first, before the greeting, and so does
   // its ending right after the taps (the owner, 5 Dec 2026: after the talk "everything dies there"; a reload of
@@ -247,11 +287,10 @@ views.hoy = () => {
   /* Today's page is home (docs/ux-bitacora.md, js/app/bitacora.js): the day, today's stamps or the frame where the next
      one goes, and inside the page the class to take. The heading is the day; the greeting stays beside the animal. The
      week strip of days is gone (the owner, 6 Dec 2026): it showed an empty box for a day without English. */
-  const plan = L.planNext(user, C.cat, C.index), offer = !!readLocal(LKEY) || !plan.finished;
   return `${first ? tutorFlow(last) : ''}<div class="hello">${a ? `<button class="av-btn" data-a="mem" aria-label="Tu animal: ${esc(L.avatarLabel(user, a.id))}. Ver tu álbum.">${avatarPic(a.id, 'md')}</button>` : ''}
       <p class="hi">${h < 12 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'}, ${esc(user.name)}</p></div>
       ${ui.flash ? `<div class="notice">${ui.flash}</div>` : ''}
-      ${gen.kind === 'new' ? gen.html : ''}${todayPage({ first, offer, card, postcard: !first && c && (c.note || c.self) && c.date === today() ? tutorFlow(last) : '' })}
+      ${gen.kind === 'new' ? gen.html : ''}${todayPage({ first, offer, card: card + invite, postcard: !first && c && (c.note || c.self) && c.date === today() ? tutorFlow(last) : '' })}
       <div class="side">${saidBlock()}</div>
       ${!first && c && (c.note || c.self) && c.date !== today() ? tutorFlow(last) : ''}
       ${unitHome()}${gen.kind === 'new' || rowTold ? '' : gen.html}${own}
