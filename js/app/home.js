@@ -181,7 +181,7 @@ A.logUndo = () => {
   save(); render(true);
 };
 A.logWhat = el => { ui.logKind = el.dataset.v; render(true); };
-A.logHow = el => { L.addLog(user, today(), ui.logKind, +el.dataset.v); ui.logKind = null; save(); render(true); };
+A.logHow = el => { L.addLog(user, today(), ui.logKind, +el.dataset.v, Date.now()); ui.logKind = null; save(); render(true); };
 function momentsCard() {
   const open = L.MILESTONES.filter(m => !user.ms[m.id]);
   const just = ui.msJust && user.ms[ui.msJust] ? msCard(ui.msJust) : '';

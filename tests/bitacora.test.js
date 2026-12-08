@@ -243,6 +243,25 @@ test('the behaviours the profile tells: a moment or the English of a day, a talk
   assert.ok(!('mo' in B.behavioursOf(u, 1, u.classes[1].date)), 'the English of a day before the last class is not counted again');
   assert.deepStrictEqual(B.behavioursOf(learner(T0, 2), 1, day(T0, 1)), {}, 'opening the app is no behaviour');
 });
+test('a moment or a song noted after a class, on its day, is the next class\'s (logic tester, L-5)', () => {
+  const u = learner(T0, 3), prev = u.classes[1], d = prev.date;
+  prev.at = Date.UTC(2026, 11, 8, 15, 0);   // the class before ended at 12:00 in Santiago
+  u.ms.said_it = { d, at: prev.at + 3600e3 };   // noted an hour later, the same day
+  assert.ok('mo' in B.behavioursOf(u, 2, u.classes[2].date), 'after that class ended: since then');
+  u.ms.said_it = { d, at: prev.at - 3600e3 };
+  assert.ok(!('mo' in B.behavioursOf(u, 2, u.classes[2].date)), 'before it ended: that class\'s');
+  u.ms.said_it = { d };
+  assert.ok(!('mo' in B.behavioursOf(u, 2, u.classes[2].date)), 'one kept before the time was: as before');
+  delete u.ms.said_it;
+  u.log.push({ d, w: 'song', u: 1, at: prev.at + 60e3 });
+  assert.ok('mo' in B.behavioursOf(u, 2, u.classes[2].date), 'a song heard after it, the same day');
+  delete prev.at;
+  assert.ok(!('mo' in B.behavioursOf(u, 2, u.classes[2].date)), 'a class kept before the time was: as before');
+  // the logic: the two-tap log keeps the time it is given
+  const L = require('../js/logic.js'), v = L.newProfile();
+  L.addLog(v, d, 'song', 1, 1765206000000); L.addLog(v, d, 'lesson');
+  assert.deepStrictEqual(v.log, [{ d, w: 'song', u: 1, at: 1765206000000 }, { d, w: 'lesson' }]);
+});
 test('the edition is kept as two letters and the recalled phrase, and read back with its line', () => {
   const u = learner(T0, 2);
   u.ph['pets-1.p1'] = [day(T0, -20), 4, T0, 1];

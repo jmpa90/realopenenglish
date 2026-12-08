@@ -748,12 +748,14 @@
     if (!n && !m) return '';
     return (n ? `Tuve inglés ${n === 1 ? '1 día' : n + ' días'}.` : '') + (m ? `${n ? ' ' : ''}${m.name}.` : '');
   }
-  // One entry per day for what logs itself (a lesson, "Mis frases"); the two-tap log keeps every entry.
-  function addLog(user, today, what, understood) {
+  // One entry per day for what logs itself (a lesson, "Mis frases"); the two-tap log keeps every entry. at: when (ms),
+  // for an entry of the two-tap log, so a song noted after a class on its day counts for the next (js/bitacora.js).
+  function addLog(user, today, what, understood, at) {
     if (understood == null && user.log.some(e => e.d === today && e.w === what)) return false;
     if (!user.log.some(e => e.d === today)) user.days = (user.days || 0) + 1;
     const e = { d: today, w: what };
     if (understood != null) e.u = understood;
+    if (understood != null && at) e.at = at;
     user.log.push(e);
     if (user.log.length > 120) user.log = user.log.slice(-120);
     return true;

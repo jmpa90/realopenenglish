@@ -875,7 +875,7 @@
       if (L.usesPerson(l) && tv[gk]) values.pron = tv[gk];
     }
     const isNew = !c;
-    if (!c) { c = { lesson: l.id, date: day, t: l.title_es, n: taught, values }; user.classes.push(c); }
+    if (!c) { c = { lesson: l.id, date: day, at: Date.now(), t: l.title_es, n: taught, values }; user.classes.push(c); }   // at: a moment noted later that day counts for the next class (js/bitacora.js)
     // «Edición especial» or a postcard (js/bitacora.js, surpriseFor): decided once, when a new class ends, and kept on
     // it. A class whose «Recuerda» was all said from memory (two phrases or more) is «Todo de memoria». Hearing a phrase
     // again never counts against anything (tester round 3, m4).

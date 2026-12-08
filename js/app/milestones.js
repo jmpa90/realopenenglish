@@ -4,7 +4,7 @@
 /* ---------- Milestones (plan, section 8) ---------- */
 function recordMilestone(id, where) {
   if (user.ms[id]) return false;
-  user.ms[id] = { d: today() };
+  user.ms[id] = { d: today(), at: Date.now() };   // at: so one noted after a class, its day, counts for the next (js/bitacora.js)
   if (where) user.ms[id].w = L.cleanValue(where, 80);
   gained('milestone', id);
   save();

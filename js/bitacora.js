@@ -191,10 +191,13 @@
   }
   /* The behaviours since the last class ended that the profile tells: a moment or the English of a day logged, a talk
      with the tutor after the last class, a return after three days or more without one. The class adds what only it
-     knows (r7, rm, fr). ci: the class just ended; day: today. */
+     knows (r7, rm, fr). ci: the class just ended; day: today. A moment or a song noted on the last class's own day
+     counts when it came after that class ended: both carry the time (at, ms) since 8 Dec 2026; older ones only from the
+     next day on (logic tester, L-5: one noted after a class, the same day, never counted for any class). */
   function behavioursOf(user, ci, day) {
     const prev = ci > 0 ? user.classes[ci - 1] : null, since = prev ? prev.date : '', out = {};
-    if (Object.values(user.ms || {}).some(m => m && m.d > since && m.d <= day) || (user.log || []).some(e => e && e.u != null && e.d > since && e.d <= day)) out.mo = {};
+    const after = e => e.d <= day && (e.d > since || (e.d === since && !!prev && prev.at > 0 && e.at > prev.at));
+    if (Object.values(user.ms || {}).some(m => m && after(m)) || (user.log || []).some(e => e && e.u != null && after(e))) out.mo = {};
     if (prev && (prev.note || prev.self)) out.tu = {};
     if (prev && L.daysBetween(prev.date, day) >= 3) out.bk = {};
     return out;
