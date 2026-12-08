@@ -1034,4 +1034,23 @@ test('the spoken class waits on home after two «Hoy prefiero seguir solo aquí�
   assert.strictEqual(A([solo, solo, { note: 'Frases bien: 1, 2' }]), false, 'a note from the tutor is a yes');
   assert.strictEqual(A([solo, solo, { self: { how: 'bien' } }]), false, 'so are the two taps of how it went');
 });
+test('«Palabras nuevas» finds a word with a comma in it: «Yes, I do», «No, I don\'t», «Slowly, please» (content tester, C-4)', () => {
+  const words = (id, g) => { const l = YE.lessonFor(JSON.parse(fs.readFileSync(path.join(root, 'content/lessons', id + '.json'), 'utf8')), g || 'he'); return [].concat(...Object.values(YE.wordsByPhrase(l, g))).map(w => w.en); };
+  assert.ok(words('reading-13').includes('Yes, I do'));
+  assert.ok(words('daily-life-13').includes("No, I don't"));
+  assert.ok(words('reading-15').includes('Slowly, please'));
+  // every new word of every lesson is shown under one of its phrases (a word of {he} only for its person)
+  for (const f of fs.readdirSync(path.join(root, 'content/lessons'))) {
+    const raw = JSON.parse(fs.readFileSync(path.join(root, 'content/lessons', f), 'utf8'));
+    if (raw.kind !== 'lesson') continue;
+    const shown = words(raw.id.replace(/\.json$/, ''), 'he'), she = words(raw.id, 'she');
+    for (const w of raw.words || []) if (!/^(he|she|he's|she's|his|her)$/i.test(w.en)) assert.ok(shown.includes(w.en) || she.includes(w.en), `${raw.id}: «${w.en}» is never shown`);
+  }
+});
+test('«juntas» when the learner and the woman she names are both «ella» (content tester, C-6)', () => {
+  const raw = JSON.parse(fs.readFileSync(path.join(root, 'content/lessons/daily-life-16.json'), 'utf8'));
+  const es = (lg, g) => { const l = YE.lessonFor(raw, lg), V = YE.valuesFor(l, { person: 'Rosa', 'pron:person': g }, {}); return l.phrases.concat(l.dialogue).map(p => YE.fillItem(p, V, l).es).filter(t => /junt/.test(t)); };
+  assert.ok(es('she', 'she').length >= 2 && es('she', 'she').every(t => /juntas/.test(t) && !/juntos/.test(t)), es('she', 'she').join(' | '));
+  for (const [lg, g] of [['she', 'he'], ['he', 'she'], ['he', 'he'], ['x', 'she']]) assert.ok(es(lg, g).every(t => /juntos/.test(t)), `${lg}/${g}: ${es(lg, g).join(' | ')}`);
+});
 console.log(`\n${n} tests passed`);

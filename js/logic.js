@@ -73,11 +73,12 @@
     }
     return out;
   }
-  // A copy of a lesson for this learner: their variant of it, and every "[x/a]" written out, in all its texts.
+  // A copy of a lesson for this learner: their variant of it, and every "[x/a]" written out, in all its texts. lg: the
+  // learner's own answer ('he', 'she' or 'x'), which fillItem needs where a word is about them and the person together.
   function lessonFor(lesson, g, vid) {
     const walk = v => (typeof v === 'string' ? forLearner(v, g) : Array.isArray(v) ? v.map(walk)
       : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v);
-    return lesson ? walk(applyVariant(lesson, vid)) : lesson;
+    return lesson ? Object.assign(walk(applyVariant(lesson, vid)), { lg: g || '' }) : lesson;
   }
   // The stored answer of a choice slot: the option's English text, or its key where two options share the English.
   const optKey = o => o.k || o.en;
@@ -237,6 +238,7 @@
     let es = sentence(item.es, V.es);
     if (V.g && lesson && (usesPerson(lesson) || lesson.agree)) es = genderize(es, V.g);
     es = es.replace(/\b(gusta|encanta)((?: (?:mucho|muchísimo|tanto|un poco))?) (?=(?:los|las) )/gi, '$1n$2 ');   // "Me gustan los gatos"
+    if (V.g === 'she' && lesson && lesson.lg === 'she' && usesPerson(lesson)) es = es.replace(/\b([Jj])untos\b/g, '$1untas');   // she and the woman she names: "Almorzamos juntas"
     const say = fill(item.say, V.say);
     return { id: item.id, en, es, say, ok: !/\{[a-z]+\}/.test(en + es + say) };
   }
@@ -263,11 +265,13 @@
     });
     return sentence(toks.join(' '), V.en);
   }
-  /* The lesson's new words that belong to a phrase: each word is listed once, under the first phrase that has it. */
+  /* The lesson's new words that belong to a phrase: each word is listed once, under the first phrase that has it. A
+     word is looked for as the phrase is, without its commas and stops: «Yes, I do» in «Yes, I do. I love to read.». */
   function wordsByPhrase(lesson, g) {
     const out = {}, taken = new Set(), hasHe = lesson.phrases.some(p => slotsIn(p.en).includes('he'));
+    const flatOf = s => ' ' + s.toLowerCase().replace(/\{[a-z]+\}/g, ' ').replace(/[.,?!]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
     for (const p of lesson.phrases) {
-      const flat = ' ' + p.en.toLowerCase().replace(/\{[a-z]+\}/g, ' ').replace(/[.,?]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+      const flat = flatOf(p.en);
       const used = slotsIn(p.en);
       out[p.id] = [];
       lesson.words.forEach((w, i) => {
@@ -279,7 +283,7 @@
           taken.add(i);
           if (!g || person === g) out[p.id].push(w);   // a lesson teaches "He" once: for "ella" it is shown as "She"
           else if (slot === 'he') out[p.id].push(Object.assign({}, w, { en: g === 'she' ? 'She' : 'He', es: RESERVED.he[g].es, say: RESERVED.he[g].say }));
-        } else if (flat.includes(' ' + low + ' ')) { taken.add(i); out[p.id].push(w); }
+        } else if (flatOf(low).trim() && flat.includes(flatOf(low))) { taken.add(i); out[p.id].push(w); }
       });
     }
     return out;
