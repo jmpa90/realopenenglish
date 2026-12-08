@@ -27,7 +27,9 @@ function render(keepScroll) {
   // is in the bar, as in a class (tester round 4, p7).
   const tabs = user && NAV.some(n => n[0] === ui.view) && !$('view').querySelector('#pin, #doneNext');
   $('nav').classList.toggle('hidden', !tabs);
-  if (tabs) $('nav').innerHTML = NAV.map(([k, e, n]) => `<button data-a="tab" data-v="${k}" class="${k === ui.view ? 'on' : ''}"><span>${icon(e)}</span>${n}</button>`).join('');
+  // The open tab is said, not only shown (tester army, X-7).
+  if (tabs) $('nav').innerHTML = NAV.map(([k, e, n]) => `<button data-a="tab" data-v="${k}" class="${k === ui.view ? 'on' : ''}"${k === ui.view ? ' aria-current="page"' : ''}><span>${icon(e)}</span>${n}</button>`).join('');
+  document.title = TITLES[ui.view] ? TITLES[ui.view] + ' — Ya Entendí' : TITLE0;
   // An account's save that has not reached it yet: kept on this phone, and sent when the connection comes back (storage.js).
   $('topRight').innerHTML = user && !GUEST ? `<span class="badge demo${saveWarnOn() ? '' : ' hidden'}" id="saveWarn">Guardado en este teléfono. Falta subirlo a tu cuenta.</span>` : '';
   document.documentElement.className = 'big' + bigNow();
@@ -130,6 +132,10 @@ document.addEventListener('focusin', e => {
     if (Math.abs(by) >= 1) window.scrollBy(0, by);
   }));
 });
+// The page's title names the screen (tester army, X-9); the landing and the screens before it keep the site's own.
+const TITLE0 = document.title;
+const TITLES = { onb: 'Empezar', lesson: 'Tu clase', class: 'Tu clase', gate: 'Tu clase', hoy: 'Hoy', frases: 'Mis frases', avance: 'Mi bitácora', yo: 'Sobre mí',
+  topics: 'Mis temas', editslot: 'Sobre mí', animal: 'Tu animal' };
 /* The live lines where a screen reader hears what a tap did (the screen is drawn again, so the words go to a line
    outside it): #lessonLive (js/player.js) and #bitaLive (js/app/bitacora.js). say(...parts): Spanish as text, English
    as {en}, which is marked as English; empty parts are left out. A line speaks of its own screen only: a new screen
@@ -234,7 +240,8 @@ async function goHome(extra) {
   go('hoy', extra);
 }
 A.home = () => goHome();
-const playBtn = (text, mode, label) => `<button class="play" data-a="play" data-t="${esc(text)}" data-m="${mode || 'both'}" aria-label="Escuchar">${label || icon('volume-2')}</button>`;
+// Each listen button says which phrase it plays, as home's do (tester army, X-8): a list of «Escuchar» says nothing.
+const playBtn = (text, mode, label) => `<button class="play" data-a="play" data-t="${esc(text)}" data-m="${mode || 'both'}" aria-label="Escuchar: ${esc(text)}">${label || icon('volume-2')}</button>`;
 // A phrase in the order the spec asks for: Spanish, English, respelling.
 const line = (p, mode) => `<div class="line">${playBtn(p.en, mode)}<div><div class="es">${esc(p.es)}</div><div class="en">${esc(p.en)}</div><div class="say">${esc(p.say)}</div></div></div>`;
 
