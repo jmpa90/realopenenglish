@@ -90,7 +90,7 @@ const SHARE = (() => {
     let out;
     if (spec.kind === 'week') {
       const wk = +spec.v, by = {}, done = all.some(s => s.kind === 'week' && s.u === wk);
-      all.filter(s => s.u === wk && s.k).forEach(s => { by[s.k] = s; });
+      all.filter(s => s.u === wk && s.k).forEach(s => { by[s.k] = by[s.k] || s; });   // the class of each place, not one played again later (tester army, A-9)
       g.font = `800 84px ${HEAD}`; g.fillStyle = INK; g.fillText(`Semana ${wk}`, 70, 205);
       g.font = `600 40px ${BODY}`; g.fillText(`«${L.UNIT_NAMES[wk - 1]}»`, 70, 262);
       if (done) pill(g, 70, 292, 'Completa', '#e9f6e9', '#18794e');

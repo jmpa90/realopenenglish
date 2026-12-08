@@ -42,6 +42,9 @@ function weekPage(wk) {
   const lone = all.filter(s => s.sp && B.weekOfDay(user, s.d) === wk && !days.has(s.d));
   const besides = new Set();
   const plan = L.planNext(user, C.cat, C.index), next = !plan.finished && plan.u === wk ? plan.k : 0;
+  // «Otra vuelta» (home.js) is a class played again with another topic: a second stamp at its place, named as the extra it
+  // is (tester army, A-9: the week had two «Clase 1»).
+  const placed = new Set();
   const rows = mine.concat(lone).sort(byDay).map(s => {
     const at = all.filter(x => x.sp && x.d === s.d && x !== s && !besides.has(x) && s.ci != null);
     at.forEach(x => besides.add(x));
@@ -50,11 +53,12 @@ function weekPage(wk) {
     if (s.ci == null) return `<li class="wrow"><span class="stb">${stampEl(s, { small: true })}</span>
       <div class="txt"><p class="when">${esc(B.cap(B.shortDay(s.d)))}</p><h3><button class="tbtn" data-a="bday" data-v="${s.d}">${esc(B.cap(s.what))}</button></h3>
         ${s.w ? `<p class="small soft">«${esc(s.w)}»</p>` : ''}</div></li>`;
-    const c = user.classes[s.ci], ln = sayOf(s.ci), w = L.whereOf(c.lesson);
+    const c = user.classes[s.ci], ln = sayOf(s.ci), w = L.whereOf(c.lesson), again = !!s.k && placed.has(s.k);
+    if (s.k) placed.add(s.k);
     // A stamp with an English caption says it, with its Spanish under it (bitacora.js, wordBtn); its title opens the day.
     const tap = s.word ? ` data-a="play" data-t="${esc(s.word.en)}" data-m="normal"` : '';
     return `<li class="wrow"><span class="stb"${tap}>${stampEl(s, { small: true })}${wordBtn(s)}</span>
-      <div class="txt"><p class="when">${esc(placeName(w))} · ${esc(B.shortDay(s.d))}</p>
+      <div class="txt"><p class="when">${esc(placeName(w))}${again ? ', otra vuelta' : ''} · ${esc(B.shortDay(s.d))}</p>
         <h3><button class="tbtn" data-a="bday" data-v="${s.d}">${esc(c.t || L.BUILT_NAMES[w.b] || '')}</button></h3>
         ${ln.text ? `<p class="said-only sm">${esc(ln.text)}</p>` : ln.en ? `<p class="en" lang="en">${esc(ln.en)}</p><p class="es">${esc(ln.es)}</p>` : ''}
         ${at.map(x => `<p class="att">${stampEl(x, { small: true, cls: 'xs' })}<span>${esc(B.cap(x.what))}</span></p>`).join('')}</div></li>`;
@@ -79,9 +83,12 @@ function weekPage(wk) {
 function albumPage() {
   const all = bitaAll(), classes = all.filter(s => s.ci != null), lived = weeksLived(), a = myAnimal();
   const first = user.classes.length ? user.classes[0].date : today(), last = lived[lived.length - 1] || weekNow();
-  const minis = w => { const by = {}; classes.filter(s => s.u === w && s.k).forEach(s => { by[s.k] = s; });
+  // Each place shows the stamp of its class; one played again later («Otra vuelta») took its place (tester army, A-9).
+  const minis = w => { const by = {}; classes.filter(s => s.u === w && s.k).forEach(s => { by[s.k] = by[s.k] || s; });
     return `<span class="minis" aria-hidden="true">${[1, 2, 3, 4, 5, 6].map(k => (by[k] ? stampEl(by[k], { small: true, hidden: true, cls: 'mini' }) : '<span class="frame mini"></span>')).join('')}</span>`; };
-  const specials = all.filter(s => s.kind === 'special').sort(byDay);
+  // «De vuelta» is a class whose stamp is a special one: it has no «what» of its own, and was listed as «Undefined»
+  // (tester army, A-7); it is named as its week names it.
+  const specials = all.filter(s => s.kind === 'special').sort(byDay).map(s => (s.what ? s : Object.assign({}, s, { what: placeName(L.whereOf(s.lesson)) })));
   const weeks = lived.map(w => `<li><button class="weekcard" data-a="bweek" data-v="${w}">${minis(w)}<span class="wt"><b>Semana ${w}</b> «${esc(L.UNIT_NAMES[w - 1])}»${weekDone(w) ? '<small>Completa</small>' : ''}</span></button></li>`);
   // The next page by its name alone, never the twelve (decision 7): it is where the learner goes on.
   if (!lived.length) weeks.push(`<li class="weekcard blank"><span class="wt"><b>Semana ${last}</b> «${esc(L.UNIT_NAMES[last - 1])}»<small>Tu próxima página</small></span></li>`);
