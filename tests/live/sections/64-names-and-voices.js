@@ -66,6 +66,9 @@ async function withAudio(ctx, o) {
       .observe(document, { subtree: true, childList: true, characterData: true, attributes: true });
   }, [!!o.stall, !!o.mute]);
 }
+// Off the page before its context closes: the walk lets go of a context's routes first (helpers.js, open), and a voice
+// note the page asked for then would reach the local server, which has none (a 404 fails the walk).
+const leave = page => page.goto('about:blank').catch(() => {});
 async function page0(T, o) {
   const page = T.page = await open(T.browser, Object.assign({ userAgent: WHATSAPP, width: 390, height: 664 }, o.size || {}, o.mg ? { phonePx: 23 } : {}));
   await withAudio(page.context(), o);
@@ -135,7 +138,7 @@ module.exports = {
     has(await page.locator('#screen .card.phrase').innerText(), 'My favorite book is El fin de la eternidad.');
 
     // Class 5: his friend's long name, typed in small letters
-    await T.page.context().close();
+    await leave(T.page); await T.page.context().close();
     page = await page0(T, { profile: B5(), size: { width: 320, height: 449 }, mg: true });
     await playTo(page, 'slot', { typed: true });
     assert.strictEqual(await page.locator('#slotIn').getAttribute('maxlength'), '30', 'a Chilean name of thirty letters');
@@ -152,7 +155,7 @@ module.exports = {
 
     // Class 2: «¿Qué no lees?» without «ciencia ficción»; «Conversa» in the second voice; the chat says to tap, and with
     // «El español de cada frase: lo veo con un toque» its Spanish waits for «Ver en español» (A's tester, A-21)
-    await T.page.context().close();
+    await leave(T.page); await T.page.context().close();
     page = await page0(T, { profile: B2({ es: 'tap' }) });
     await playTo(page, 'slot', { ask: '¿Qué no lees?' });
     const opts = await page.locator('#screen [data-a=slotPick]').allInnerTexts();
@@ -174,7 +177,7 @@ module.exports = {
     // The same chat when its recordings never come and the phone says nothing: it goes on, one line at a time
     for (const size of [{ width: 390, height: 664 }, { width: 320, height: 449, mg: true }]) {
       const where = `${size.width}×${size.height}${size.mg ? ' «Muy grande»' : ''}, no sound`;
-      await T.page.context().close();
+      await leave(T.page); await T.page.context().close();
       page = await page0(T, { profile: B2(), size, mg: size.mg, stall: true, mute: true });
       await playTo(page, 'chat');
       const t0 = Date.now();
@@ -193,5 +196,6 @@ module.exports = {
       assert.ok(!notes.some(n => /seguir igual/.test(n.text) && !n.tap), where + ': never «Puedes seguir igual» with nothing to tap: ' + JSON.stringify(notes));
       await clean(page, where + ', the end');
     }
+    await leave(page);
   }
 };
