@@ -114,7 +114,11 @@ const Notice = (() => {
   const VOID = '<span class="nvoid" aria-hidden="true">—</span><span class="vh">nada</span>';
   const row = (lab, cls, html, id, side) => `<div class="nrow"><div class="nlab">${lab}${side || ''}</div><div class="${cls}"${id ? ` id="${id}"` : ''}>${html}</div></div>`;
   const why = text => (text ? `<details class="nwhy"><summary>¿Por qué?</summary><p>${E(text)}</p></details>` : '');
-  function tipHtml(m, st, h) {
+  /* The step in one box (.nmain), so that with large text or on a short screen index.html can put the question and its
+     answers right under the phrase, the scene after them (tester B-4: at 320×449 with «Muy grande» the question was 70 px
+     under the screen's end, the answers 169 and 244 px); in the same order for a screen reader. */
+  const tipHtml = (m, st, h) => `<div class="nmain">${tipBody(m, st, h)}</div>`;
+  function tipBody(m, st, h) {
     const done = st.pick != null, ok = st.pick === m.right;
     // the scene says what the phrase is about, for the question; once answered, the room goes to the answer
     const head = `<div class="step">Fíjate</div><h2 class="q">${E(m.title)}</h2>${m.scene && !done ? `<p class="nscene">${E(m.scene)}</p>` : ''}`;
