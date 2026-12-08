@@ -223,6 +223,12 @@
   .hero:has(> #pasteBox) > h1, .hero > #pasteBox { order: 1; }
   .hero:has(> #pasteBox) > .cta, .hero:has(> #pasteBox) > .cta + p { order: 2; }
   .hero:has(> #pasteBox) > .badge { order: 3; align-self: flex-start; margin-top: .6rem; }
+  /* Home on a short screen (under 29rem high: 320×449, 375×548 with «Muy grande», 250×445): no wordmark over the day,
+     so the class's title is over its «Empezar mi clase» rather than under it (tester B-14) */
+  @container site (max-width: calc((29rem - 100svh) * 1000)) {
+    .wrap:has(#view[data-v=hoy]):not(:has(#saveWarn:not(.hidden))) > .top { display: none; }
+    .wrap:has(#view[data-v=hoy]) { padding-top: 6px; }
+  }
   .flow .badge.demo { display: none; }
   .flow .top { padding: .25rem 0; min-height: 3.25rem; }
   .flow .logo { font-size: 1.25rem; }
