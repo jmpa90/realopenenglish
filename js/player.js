@@ -799,6 +799,18 @@
       <div class="lbar" role="progressbar" aria-label="Avance de la clase" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><button class="btn btn-ghost btn-sm" data-a="quit">Salir</button></div></div><div id="screen" data-t="${s.t}">${html}</div>`;
   };
   App.afterRender.push(() => { if (ui.view === 'lesson' && P) talkPlace(); });
+  /* A name's box keeps its example whole (tester B-16: «El título, por ejemp» at 320×449 with «Muy grande», and at the
+     phone's own size): where its line does not fit the box, the box shows what follows «por ejemplo:», as «Por ejemplo:
+     Fundación» or «Ej.: Fundación»; the whole line stays the box's name for VoiceOver (aria-label). */
+  let fitCtx = null;
+  App.afterRender.push(() => {
+    const f = $('slotIn'), m = f && /por ejemplo:\s*(.+)$/i.exec(f.placeholder || '');
+    if (!m) return;
+    const cs = getComputedStyle(f), c = fitCtx = fitCtx || document.createElement('canvas').getContext('2d');
+    c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const room = f.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), fits = t => c.measureText(t).width <= room;
+    if (!fits(f.placeholder)) f.placeholder = [`Por ejemplo: ${m[1]}`, `Ej.: ${m[1]}`].find(fits) || m[1];
+  });
   // A phrase plays by itself at both speeds when its screen opens from a tap; a question, or a phrase to recognise,
   // is said once. The next phrase's audio is fetched ahead.
   App.afterRender.push(() => {
