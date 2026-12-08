@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Lo que opino",
-  "goal_es": "Vas a poder decir qué piensas de tu barrio y del inglés, decir «a lo mejor, no estoy seguro» y preguntarle a alguien qué opina.",
+  "goal_es": "Vas a poder decir qué piensas de tu barrio y del inglés, decir «a lo mejor, no estoy [seguro/a]» y preguntarle a alguien qué opina.",
   "slots": [
     {
       "id": "nbq",
@@ -139,7 +139,7 @@
   ],
   "tip": {
     "id": "dont-think-so",
-    "title_es": "Cuando no estás seguro",
+    "title_es": "Cuando no estás [seguro/a]",
     "scene_es": "Alguien te pregunta algo y no sabes qué decir.",
     "phrases": [
       "p4"
@@ -154,8 +154,8 @@
         "Yes"
       ]
     },
-    "text_es": "«Maybe» es «a lo mejor». Con «I'm not sure» dices que no estás seguro.",
-    "why_es": "No siempre hay que responder sí o no. «Maybe» (a lo mejor) y «I'm not sure» (no estoy seguro) te dan tiempo para pensar."
+    "text_es": "«Maybe» es «a lo mejor». Con «I'm not sure» dices que no estás [seguro/a].",
+    "why_es": "No siempre hay que responder sí o no. «Maybe» (a lo mejor) y «I'm not sure» (no estoy [seguro/a]) te dan tiempo para pensar."
   },
   "listen": {
     "title_es": "Dos personas hablan del inglés",

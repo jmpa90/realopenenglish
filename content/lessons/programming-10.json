@@ -35,7 +35,7 @@
     {"id": "p5", "en": "What did you do yesterday?", "es": "¿Qué hiciste ayer?", "say": "uat did iu du IES-ter-dei"}
   ],
   "words": [
-    {"en": "I didn't", "es": "no (en pasado)", "say": "ai DI-dent", "note_es": "Después va la acción sin cambios: I didn’t finish."},
+    {"en": "I didn't", "es": "no (en pasado)", "say": "ai DI-dent", "note_es": "Después va la acción sin cambios: I didn't finish."},
     {"en": "finish", "es": "terminar", "say": "FI-nish"},
     {"en": "Did you", "es": "¿…? (pregunta en pasado, para ti)", "say": "did iu"},
     {"en": "test", "es": "probar", "say": "test"},

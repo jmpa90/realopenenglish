@@ -22,7 +22,7 @@
       {"en": "at home", "es": "en mi casa", "say": "at joum"},
       {"en": "in the car", "es": "en el auto", "say": "in de kar"},
       {"en": "at work", "es": "en el trabajo", "say": "at uerk"},
-      {"en": "on the bus", "es": "en el bus", "say": "on de bas"},
+      {"en": "on the bus", "es": "en la micro", "say": "on de bas"},
       {"en": "on the subway", "es": "en el metro", "say": "on de SAB-uei"},
       {"en": "at the gym", "es": "en el gimnasio", "say": "at de yim"}
     ]}

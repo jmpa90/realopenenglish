@@ -55,7 +55,7 @@
     "focus": ["yesterday", "last week"],
     "show": {"kind": "place"},
     "text_es": "En español «ayer» suele ir primero. En inglés «yesterday» y «last week» van al final.",
-    "why_es": "«Ayer estuve muy ocupado» es «I was very busy yesterday». Lo mismo con last week: «It was slow last week». Primero lo que pasó, después cuándo."
+    "why_es": "«Ayer estuve muy [ocupado/a]» es «I was very busy yesterday». Lo mismo con last week: «It was slow last week». Primero lo que pasó, después cuándo."
   },
   "hunt": [
     {"en": "yesterday", "es": "ayer", "say": "IES-ter-dei"},

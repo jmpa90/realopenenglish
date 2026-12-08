@@ -9,7 +9,7 @@
   "goal_es": "Vas a poder contar qué libros tiene la persona con la que hablas de lo que lees, de qué te cuenta, y preguntar por su escritor favorito.",
   "slots": [
     {"id": "buddy", "name_of": "person", "type": "name", "max": 15, "ask_es": "¿Cómo se llama alguien con quien hablas de lo que lees?", "placeholder_es": "Solo su nombre, por ejemplo: Rosa"},
-    {"id": "bhas", "type": "choice", "ask_es": "¿Qué tiene esa persona en su casa?", "options": [{"en": "many books", "es": "muchos libros", "say": "ME-ni buks"}, {"en": "a few books", "es": "pocos libros", "say": "a fiu buks"}, {"en": "many comics", "es": "muchos cómics", "say": "ME-ni KA-miks"}, {"en": "a big library", "es": "una gran biblioteca", "say": "a big LAI-bre-ri"}, {"en": "an e-reader", "es": "un lector digital", "say": "an II-rii-der"}]},
+    {"id": "bhas", "type": "choice", "ask_es": "¿Qué tiene esa persona en su casa?", "options": [{"en": "many books", "es": "muchos libros", "say": "ME-ni buks"}, {"en": "a few books", "es": "unos pocos libros", "say": "a fiu buks"}, {"en": "many comics", "es": "muchos cómics", "say": "ME-ni KA-miks"}, {"en": "a big library", "es": "una gran biblioteca", "say": "a big LAI-bre-ri"}, {"en": "an e-reader", "es": "un lector digital", "say": "an II-rii-der"}]},
     {"id": "btells", "type": "choice", "ask_es": "¿De qué te cuenta esa persona?", "options": [{"en": "new books", "es": "libros nuevos", "say": "nu buks"}, {"en": "good stories", "es": "buenas historias", "say": "gud STO-ris"}, {"en": "the news", "es": "las noticias", "say": "de nus"}, {"en": "movies", "es": "películas", "say": "MU-vis"}, {"en": "everything", "es": "todo", "say": "EV-ri-zing"}]}
   ],
   "phrases": [

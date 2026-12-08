@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Una llamada en plena partida",
-  "goal_es": "Vas a poder preguntar si alguien todavía está jugando, decir qué estás esperando, qué más estás haciendo y avisar que estás ocupado.",
+  "goal_es": "Vas a poder preguntar si alguien todavía está jugando, decir qué estás esperando, qué más estás haciendo y avisar que estás [ocupado/a].",
   "slots": [
     {"id": "waitfor", "type": "choice", "ask_es": "En un juego, ¿qué esperas a veces?", "options": [{"en": "my turn", "es": "mi turno", "say": "mai tern"}, {"en": "my friends", "es": "a mis amigos", "say": "mai frends"}, {"en": "the next level", "es": "el siguiente nivel", "say": "de nekst LE-vel"}, {"en": "a new game", "es": "un juego nuevo", "say": "a nu gueim"}]},
     {"id": "doingnow", "type": "choice", "ask_es": "¿Qué más haces mientras juegas?", "options": [{"en": "listening to music", "es": "escuchando música", "say": "LI-se-ning tu MIU-sik"}, {"en": "eating", "es": "comiendo", "say": "II-ting"}, {"en": "having tea", "es": "tomando once", "say": "JA-ving tii"}, {"en": "watching TV", "es": "viendo tele", "say": "UA-ching ti-VII"}, {"en": "resting", "es": "descansando", "say": "RES-ting"}]}

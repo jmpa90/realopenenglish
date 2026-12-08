@@ -6,7 +6,7 @@
   "kind": "lesson",
   "level": "a0",
   "title_es": "Mira ese auto",
-  "goal_es": "Vas a poder contar que estás mirando un auto o una moto, que le estás sacando una foto y a quién se la mandas, y decir que no estás ocupado.",
+  "goal_es": "Vas a poder contar que estás mirando un auto o una moto, que le estás sacando una foto y a quién se la mandas, y decir que no estás [ocupado/a].",
   "slots": [
     {"id": "lookcar", "type": "choice", "ask_es": "Imagina que pasa un auto o una moto. ¿Qué es?", "options": [{"en": "a red car", "es": "un auto rojo", "say": "a red kar"}, {"en": "a classic car", "es": "un auto clásico", "say": "a KLA-sik kar"}, {"en": "a new truck", "es": "una camioneta nueva", "say": "a nu trak"}, {"en": "an old motorcycle", "es": "una moto antigua", "say": "an ould MOU-ter-sai-kol"}, {"en": "a sports car", "es": "un auto deportivo", "say": "a sports kar"}, {"en": "a race car", "es": "un auto de carrera", "say": "a reis kar"}]},
     {"id": "photos", "type": "choice", "ask_es": "¿Qué haces con el celular?", "options": [{"en": "a photo", "es": "sacando una foto", "say": "a FOU-tou"}, {"en": "two photos", "es": "sacando dos fotos", "say": "tu FOU-tous"}, {"en": "many photos", "es": "sacando muchas fotos", "say": "ME-ni FOU-tous"}, {"en": "a video", "es": "grabando un video", "say": "a VI-di-ou"}]},

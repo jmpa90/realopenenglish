@@ -13,7 +13,7 @@
       {"en": "about twenty students", "es": "tengo unos veinte alumnos", "say": "a-BAUT TUEN-ti STU-dents"},
       {"en": "about thirty students", "es": "tengo unos treinta alumnos", "say": "a-BAUT ZER-ti STU-dents"},
       {"en": "about forty students", "es": "tengo unos cuarenta alumnos", "say": "a-BAUT FOR-ti STU-dents"},
-      {"en": "a few students", "es": "tengo pocos alumnos", "say": "a fiu STU-dents"},
+      {"en": "a few students", "es": "tengo unos pocos alumnos", "say": "a fiu STU-dents"},
       {"en": "one student", "es": "tengo un solo alumno", "say": "uan STU-dent"},
       {"en": "many students", "es": "tengo muchos alumnos", "say": "ME-ni STU-dents"},
       {"en": "no students now", "es": "no tengo alumnos por ahora", "say": "nou STU-dents nau"}

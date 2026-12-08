@@ -47,7 +47,7 @@
     {"id": "p5", "en": "What are you going to do tomorrow?", "es": "¿Qué vas a hacer mañana?", "say": "uat ar iu GOU-ing tu du tu-MA-rou"}
   ],
   "words": [
-    {"en": "I'm going to", "es": "voy a", "say": "aim GOU-ing tu", "note_es": "Después va la acción: I’m going to finish."},
+    {"en": "I'm going to", "es": "voy a", "say": "aim GOU-ing tu", "note_es": "Después va la acción: I'm going to finish."},
     {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
     {"en": "ask for", "es": "pedir", "say": "ask for"},
     {"en": "this weekend", "es": "este fin de semana", "say": "dis UIIK-end"}

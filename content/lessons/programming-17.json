@@ -46,7 +46,7 @@
   ],
   "words": [
     {"en": "the meeting", "es": "la reunión", "say": "de MII-ting"},
-    {"en": "free", "es": "libre, con tiempo", "say": "fri", "note_es": "También es «gratis»: It’s free."},
+    {"en": "free", "es": "libre, con tiempo", "say": "fri", "note_es": "También es «gratis»: It's free."},
     {"en": "today", "es": "hoy", "say": "tu-DEI"},
     {"en": "hours", "es": "horas", "say": "AU-ers"}
   ],
@@ -58,7 +58,7 @@
     "focus": ["on"],
     "show": {"kind": "missing", "options": ["on", "at"]},
     "text_es": "El día lleva «on»: «on Friday». La hora lleva «at»: «at six».",
-    "why_es": "En español decimos «el viernes» y «a las seis». En inglés cada uno lleva su palabra: on antes del día y at antes de la hora. «I’m free on Friday», «I finish at six»."
+    "why_es": "En español decimos «el viernes» y «a las seis». En inglés cada uno lleva su palabra: on antes del día y at antes de la hora. «I'm free on Friday», «I finish at six»."
   },
   "hunt": [
     {"en": "meeting", "es": "reunión", "say": "MII-ting"},

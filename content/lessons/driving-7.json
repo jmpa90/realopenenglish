@@ -10,7 +10,7 @@
   "slots": [
     {"id": "ntrips", "type": "choice", "ask_es": "¿Cuántos viajes o entregas haces en un día normal?", "options": [
       {"en": "one long trip", "es": "un viaje largo", "say": "uan long trip"},
-      {"en": "a few trips", "es": "pocos viajes", "say": "a fiu trips"},
+      {"en": "a few trips", "es": "unos pocos viajes", "say": "a fiu trips"},
       {"en": "about ten trips", "es": "unos diez viajes", "say": "a-BAUT ten trips"},
       {"en": "about twenty trips", "es": "unos veinte viajes", "say": "a-BAUT TUEN-ti trips"},
       {"en": "many trips", "es": "muchos viajes", "say": "ME-ni trips"},

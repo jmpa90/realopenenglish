@@ -17,11 +17,11 @@
       {"en": "scared", "es": "[asustado/a]", "say": "skerd"}
     ]},
     {"id": "how", "type": "choice", "ask_es": "¿Cómo fue la visita al veterinario?", "options": [
-      {"en": "quick", "es": "rápido", "say": "kuik"},
-      {"en": "expensive", "es": "caro", "say": "ik-SPEN-siv"},
+      {"en": "quick", "es": "rápida", "say": "kuik"},
+      {"en": "expensive", "es": "cara", "say": "ik-SPEN-siv"},
       {"en": "easy", "es": "fácil", "say": "II-si"},
       {"en": "hard", "es": "difícil", "say": "jard"},
-      {"en": "long", "es": "largo", "say": "long"}
+      {"en": "long", "es": "larga", "say": "long"}
     ]},
     {"id": "now", "type": "choice", "ask_es": "¿Cómo está tu mascota ahora?", "options": [
       {"en": "fine now", "es": "está bien ahora", "say": "fain nau"},
@@ -33,7 +33,7 @@
   "phrases": [
     {"id": "p1", "en": "I was at the vet with {petname}.", "es": "Estuve en el veterinario con {petname}.", "say": "ai uas at de vet uiz {petname}"},
     {"id": "p2", "en": "I was {feel}.", "es": "Estaba {feel}.", "say": "ai uas {feel}"},
-    {"id": "p3", "en": "It was {how}.", "es": "Fue {how}.", "say": "it uas {how}"},
+    {"id": "p3", "en": "It was {how}.", "es": "La visita fue {how}.", "say": "it uas {how}"},
     {"id": "p4", "en": "{pron} {now}.", "es": "{pron} {now}.", "say": "{pron} {now}"},
     {"id": "p5", "en": "I was with {petname} yesterday.", "es": "Ayer estuve con {petname}.", "say": "ai uas uiz {petname} IES-ter-dei"}
   ],
@@ -88,6 +88,7 @@
       ],
       "phrases": [
         {"id": "p1", "en": "I was with {petname} one day.", "es": "Un día estuve con {petname}.", "say": "ai uas uiz {petname} uan dei"},
+        {"id": "p3", "en": "It was {how}.", "es": "Fue {how}.", "say": "it uas {how}"},
         {"id": "p5", "en": "I was so happy with {petname}.", "es": "Estaba muy feliz con {petname}.", "say": "ai uas sou JA-pi uiz {petname}"}
       ],
       "words": [
