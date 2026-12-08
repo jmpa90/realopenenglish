@@ -94,12 +94,16 @@ module.exports = {
     assert.ok(!(srv.profile.when || '').includes('en la tarde'), 'the account did not get it');
     const warn = await page.evaluate(() => { const b = document.querySelector('#saveWarn'); return b && !b.classList.contains('hidden') ? b.innerText : ''; });
     assert.strictEqual(warn, 'Guardado en este teléfono. Falta subirlo a tu cuenta.', 'said in its words');
-    await page.reload(); await page.locator('#todayPage, #classCard').first().waitFor();
-    assert.ok((await page.evaluate(() => YEApp.user.when)).endsWith('|en la tarde'), 'after a reload the phone\'s copy, not the account\'s older one');
+    /* The page opened again: a second tab stands in for a reload, which in Chromium sends the save that leaves with the
+       page past the test's stand-in for the server (to the local server, with no session: it answers 401 and the sign-in
+       cookie goes). */
+    const again = await page.context().newPage();
+    await again.goto(BASE + '/'); await again.locator('#todayPage, #classCard').first().waitFor();
+    assert.ok((await again.evaluate(() => YEApp.user.when)).endsWith('|en la tarde'), 'opened again, the phone\'s copy, not the account\'s older one');
     srv.failPut = false;
-    await page.evaluate(() => window.dispatchEvent(new Event('online'))); await page.waitForTimeout(800);
+    await again.evaluate(() => window.dispatchEvent(new Event('online'))); await again.waitForTimeout(800);
     assert.ok((srv.profile.when || '').endsWith('|en la tarde'), 'sent when the connection comes back');
-    assert.strictEqual(await page.evaluate(() => document.querySelector('#saveWarn').classList.contains('hidden')), true, 'and the line goes');
+    assert.strictEqual(await again.evaluate(() => document.querySelector('#saveWarn').classList.contains('hidden')), true, 'and the line goes');
     await page.context().close();
 
     // ---- «Borrar mi cuenta y todos mis datos», with the reminder on (L-11, L-9) ----
