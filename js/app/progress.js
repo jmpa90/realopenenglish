@@ -2,13 +2,19 @@
    Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope. */
 'use strict';
 /* ---------- Mis frases ---------- */
+/* By week, each a section that opens and closes; the week of the last class is open (tester army, A-22: one list of 110
+   phrases at week 5, 25.8 screens, with nothing to find a week by). Open or closed stays as the learner left it while
+   the page is open (ui.frOpen). */
 views.frases = () => {
   const blocks = user.classes.map((c, ci) => ({ c, info: classInfo(ci) })).filter(x => x.info.lesson && x.info.lesson.kind === 'lesson' && x.info.phrases.length);
+  const weeks = [...new Set(blocks.map(b => L.unitOf(b.info.n)))], last = weeks[weeks.length - 1], was = ui.frOpen || {};
+  const head = b => { const w = L.unitOf(b.info.n); return `<details class="frweek" data-w="${w}" ${(w in was ? was[w] : w === last) ? 'open' : ''}><summary class="chapter"><b>Semana ${w}</b> <span class="soft">«${esc(L.UNIT_NAMES[w - 1] || '')}»</span></summary>`; };
   return `<h2 class="q">Mis frases</h2><p class="soft">Todo lo que ya sabes decir de ti. Escucharlas y repetirlas cuenta como tu inglés de hoy.</p>
-      ${blocks.length ? blocks.map((b, i) => `${i === 0 || L.unitOf(blocks[i - 1].info.n) !== L.unitOf(b.info.n) ? `<p class="chapter"><b>Semana ${L.unitOf(b.info.n)}</b></p>` : ''}<div class="card"><p class="small soft">${classTag(b.c.lesson)}</p>
+      ${blocks.length ? blocks.map((b, i) => `${i === 0 ? head(b) : L.unitOf(blocks[i - 1].info.n) !== L.unitOf(b.info.n) ? '</details>' + head(b) : ''}<div class="card"><p class="small soft">${classTag(b.c.lesson)}</p>
         ${b.info.phrases.map(p => `<div class="line"><button class="play" data-a="playMine" data-t="${esc(p.en)}" aria-label="Escuchar: ${esc(p.en)}">${icon('volume-2')}</button><div><div class="es">${esc(p.es)}</div><div class="en">${esc(p.en)}</div><div class="say">${esc(p.say)}</div></div></div>`).join('')}</div>`).join('')
-    : '<div class="card"><p class="soft">Aquí van a aparecer tus frases después de tu primera clase.</p></div>'}`;
+      + '</details>' : '<div class="card"><p class="soft">Aquí van a aparecer tus frases después de tu primera clase.</p></div>'}`;
 };
+document.addEventListener('toggle', e => { const d = e.target; if (d.classList && d.classList.contains('frweek')) (ui.frOpen = ui.frOpen || {})[d.dataset.w] = d.open; }, true);
 A.playMine = el => { sayEn(el.dataset.t, 'both'); if (L.addLog(user, today(), 'phrases')) save(); };
 
 // A checkpoint in words. Never a count: what was not understood by ear comes back in the daily review.
