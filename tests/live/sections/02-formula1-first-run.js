@@ -104,7 +104,7 @@ module.exports = {
     has(await page.locator('#handoffDone .postcard').innerText(), 'Tu conversación con tu profe');
     await page.locator('#pin').click();
     const end3 = await page.locator('#doneEnd').innerText();
-    has(end3, 'Hoy hiciste tu clase y además conversaste con tu profe.'); has(end3, 'Lo que sigue: tu próxima clase, «');
+    has(end3, 'Hoy hiciste tu clase y además conversaste con tu profe.'); has(end3, 'Lo que sigue: tu clase 4');   // as home names it (tester army, A-13)
     assert.ok(await page.locator('#doneNext').isVisible(), '«Continuar» after the ending');
     await page.locator('#moreBox > summary').click();   // after a longer talk, the new summary comes in here
     await page.fill('#noteIn', 'Seguimos un buen rato.\n\nRESUMEN DE CLASE\nFrases bien: 1, 2, 3\nFrases por repasar: -\nNo alcanzamos: -\nComentario: Me contaste de tu piloto favorito.\nFIN DEL RESUMEN\nAhora vuelve a Ya Entendí para cerrar tu clase: ' + way + '.');
