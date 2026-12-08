@@ -14,7 +14,8 @@
 const SFX_NAMES = ['tap', 'step', 'said', 'done', 'week', 'keepsake', 'ready', 'stamp'];
 const SFX_BUZZ = { tap: 6, step: 8, said: [10, 60, 14], done: [14, 70, 14], week: [14, 60, 14, 60, 24], keepsake: [8, 50, 8], ready: [18, 80, 18], stamp: [20],
   edition: [10, 70, 10, 70, 26] };   // «Edición especial»: the ready chime with a vibration of its own (no sound of its own)
-const sfx = { ctx: null, gain: null, buf: {}, fmt: '', asked: false, src: null, touched: false, last: '', lastAt: 0, played: [] };
+// src: the newest cue playing; on: every cue still playing (a newer one does not cut an older one short: audio tester, U-5)
+const sfx = { ctx: null, gain: null, buf: {}, fmt: '', asked: false, src: null, on: new Set(), touched: false, last: '', lastAt: 0, played: [] };
 const sfxOn = () => !!user && !(user.set && user.set.sfx === 0);
 /* The cues are played 4.6 dB above their files: the lesson voice went to -16 LUFS in audio/k8 (tools/audio/pins.json),
    about -15 dB in the measure of tools/sounds/render.py (MP3 -15.2, Opus -14.9), and the files sit at -30.5 to -33.6
@@ -56,12 +57,12 @@ function sfxWake() {
 }
 // Created at the first touch and resumed at the end of it as well: iPhones count only the end of a tap as the gesture.
 ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click'].forEach(t => document.addEventListener(t, sfxWake, { capture: true, passive: true }));
-// A phrase is about to be said: a cue still sounding fades out in a few hundredths of a second.
+// A phrase is about to be said: every cue still sounding fades out in a few hundredths of a second.
 function sfxHush() {
-  const s = sfx.src;
-  if (!s || !sfx.ctx) return;
-  sfx.src = null;
-  try { const t = sfx.ctx.currentTime; s.g.gain.cancelScheduledValues(t); s.g.gain.setValueAtTime(s.g.gain.value, t); s.g.gain.linearRampToValueAtTime(0, t + 0.06); s.node.stop(t + 0.07); } catch (e) {}
+  const all = [...sfx.on];
+  sfx.src = null; sfx.on.clear();
+  if (!sfx.ctx) return;
+  for (const s of all) try { const t = sfx.ctx.currentTime; s.g.gain.cancelScheduledValues(t); s.g.gain.setValueAtTime(s.g.gain.value, t); s.g.gain.linearRampToValueAtTime(0, t + 0.06); s.node.stop(t + 0.07); } catch (e) {}
 }
 /* Plays a cue now, or decides not to. Returns why it did not ('' when it played), for the tests (window.YESfx). */
 function sfxPlay(name, opts) {
@@ -79,7 +80,8 @@ function sfxPlay(name, opts) {
     const at = sfx.ctx.currentTime + ((opts && opts.delay) || 0);
     node.start(at);
     const me = sfx.src = { node, g };
-    node.onended = () => { if (sfx.src === me) sfx.src = null; };
+    sfx.on.add(me);
+    node.onended = () => { sfx.on.delete(me); if (sfx.src === me) sfx.src = null; };
   } catch (e) { return 'error'; }
   return '';
 }

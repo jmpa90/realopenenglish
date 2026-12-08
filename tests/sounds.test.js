@@ -172,6 +172,21 @@ test('the iPhone\'s haptic: a hidden switch under the tap, only on an iPhone, wi
   assert.strictEqual(arm({ ios: false }).kids.length, 0, 'not on other phones (Android vibrates)');
   assert.strictEqual(arm({ ios: true, set: { sfx: 0 } }).kids.length, 0, 'not with «Sonidos» off');
 });
+test('a voice that starts fades every cue still sounding, not only the newest (audio tester, U-5)', async () => {
+  const p = page(); p.fire('pointerdown'); await flush(); await flush(); await flush();
+  const stopped = [];
+  p.ctx.createBufferSource = () => ({ connect() {}, start() {}, stop() { stopped.push(this.buffer); } });
+  assert.strictEqual(p.T.sfxPlay('said'), '');
+  p.T.sfx.last = '';
+  assert.strictEqual(p.T.sfxPlay('tap'), '', 'a tap within the first cue');
+  assert.strictEqual(p.T.sfx.on.size, 2, 'both are sounding');
+  p.T.sfxHush();
+  assert.deepStrictEqual(stopped, [p.T.sfx.buf.said, p.T.sfx.buf.tap], 'both fade and stop');
+  assert.strictEqual(p.T.sfx.on.size, 0);
+  assert.strictEqual(p.T.sfx.src, null);
+  p.T.sfxHush();
+  assert.strictEqual(stopped.length, 2, 'nothing is stopped twice');
+});
 test('your topic is ready: a chime once per topic, only once heard', async () => {
   const p = page();
   p.sb.user.gen = { topic: 'gen-ajedrez' };
