@@ -29,6 +29,7 @@ function render(keepScroll) {
   if (ui.view === 'onb') obSave();
   afterRender.forEach(f => f());
   arm();
+  tapGuard[keepScroll ? 'redrawn' : 'drawn'] = performance.now();   // a new screen, or the same one drawn again (below)
 }
 /* The room the tab bar takes at the bottom of the screen, for what stays on the screen above it (home's way into the
    class, index.html): measured, as the bar grows with large text; 0 while the tabs are hidden or sit at the top. */
@@ -85,7 +86,65 @@ function keepFocus(was, nextOn) {
   const el = (!nextOn && on(next) && next) || (was.id && on($(was.id)) && $(was.id)) || same.find(e => (e.dataset.v || '') === was.v && on(e)) || same.find(on) || v.querySelector('h1');
   if (el) { if (el.tagName === 'H1') el.setAttribute('tabindex', '-1'); try { el.focus({ preventScroll: true }); } catch (e) {} }
 }
-function go(view, extra) { stopListening(); stopSaying(); audioNote(''); Object.assign(ui, { flash: '', noted: null }, extra || {}, { view }); render(); }
+function go(view, extra) { stopListening(); stopSaying(); audioNote(''); Object.assign(ui, { flash: '', noted: null, acctMsg: '' }, extra || {}, { view }); render(); }   // acctMsg: profile.js
+/* A second tap that lands on the next screen (tester army, L-3 and B-1): a learner who taps twice, 0.1 to 0.6 s apart,
+   had the second tap fall on the next screen's button in the same bar, and it skipped a phrase, a «Conversa» question,
+   the topics of the first run or the struck stamp, or picked an answer he never chose. For a moment after a new screen
+   is drawn a tap on it does nothing, nor does a tap that began on the screen before; on a screen drawn again in place,
+   a tap on the very spot of the last one whose button was just replaced («Ver y escuchar», then «Me acordé»;
+   «Timbrar», then «Continuar») waits as long. After that moment every tap works at once. Keys and the page's own clicks
+   are never held back. window.YE_TAPGUARD: the moment in ms, for tests (0: off). */
+const tapGuard = { drawn: -1e9, redrawn: -1e9, down: -1e9, last: null };
+const tapQuiet = () => (window.YE_TAPGUARD == null ? 700 : Math.max(0, +window.YE_TAPGUARD || 0));
+['pointerdown', 'touchstart', 'mousedown'].forEach(t => window.addEventListener(t, () => { tapGuard.down = performance.now(); }, { capture: true, passive: true }));
+const tapSig = el => (el ? [el.dataset.a || el.tagName, el.dataset.v || '', el.dataset.m || '', el.id || ''].join('|') : '');
+window.addEventListener('click', e => {
+  if (!e.isTrusted || !e.detail) return;   // detail 0: a key (Enter, Space), never a finger
+  const quiet = tapQuiet(), g = tapGuard, last = g.last, now = performance.now();
+  const el = e.target.closest ? e.target.closest('[data-a], a, button, summary, label, input') : null, sig = tapSig(el);
+  const same = last && Math.abs(e.clientX - last.x) < 24 && Math.abs(e.clientY - last.y) < 24;   // the very spot of the last tap
+  if (quiet && (now - g.drawn < quiet || g.down < g.drawn || (same && g.redrawn > last.t && now - last.t < quiet && sig !== last.sig))) {
+    e.preventDefault(); e.stopImmediatePropagation(); return;
+  }
+  g.last = { t: now, x: e.clientX, y: e.clientY, sig };
+}, true);
+/* A question with two answers, drawn in the page: window.confirm may never show inside WhatsApp's browser, and then
+   «Dejarla y empezar otra» and «Borrar mi perfil de este teléfono» did nothing (tester army, B). The same sheet as
+   «Compartir» (index.html, dialog.share): its two answers in a bar at its bottom, in sight at any text size; the safe
+   one first, and the focus on it. o: {title, text, yes, no}; resolves true for «yes». It is a new screen for the tap
+   guard above: the second tap of the tap that opened it does nothing. */
+(() => {
+  const st = document.createElement('style');
+  st.textContent = `dialog.ask .share-body p { margin: .2rem 0 .6rem; }
+  dialog.share.ask.flat { position: fixed; inset: 0; margin: auto; z-index: 60; height: fit-content; box-shadow: 0 0 0 100vmax rgba(31, 45, 92, .5); }`;   // without showModal
+  document.head.appendChild(st);
+})();
+function askHere(o) {
+  const old = $('askDlg');
+  if (old) old.remove();
+  const from = document.activeElement, d = document.createElement('dialog');
+  d.className = 'share ask'; d.id = 'askDlg'; d.setAttribute('aria-labelledby', 'askH'); d.setAttribute('aria-describedby', 'askT');
+  d.innerHTML = `<h2 id="askH">${esc(o.title)}</h2><div class="share-body"><p id="askT">${esc(o.text)}</p></div>
+    <div class="share-acts stack"><button class="btn btn-primary full" id="askNo">${esc(o.no)}</button><button class="btn btn-ghost full" id="askYes">${esc(o.yes)}</button></div>`;
+  document.body.appendChild(d);
+  return new Promise(done => {
+    let said = false;
+    const end = yes => {
+      if (said) return;
+      said = true;
+      try { if (d.open && d.close) d.close(); } catch (e) {}
+      d.remove();
+      if (!yes && from && from.isConnected && from.focus) try { from.focus({ preventScroll: true }); } catch (e) {}
+      done(yes);
+    };
+    d.querySelector('#askNo').addEventListener('click', () => end(false));
+    d.querySelector('#askYes').addEventListener('click', () => end(true));
+    d.addEventListener('cancel', e => { e.preventDefault(); end(false); });   // Esc, or the phone's own way back
+    if (d.showModal) d.showModal(); else { d.setAttribute('open', ''); d.classList.add('flat'); }
+    tapGuard.drawn = performance.now();
+    try { d.querySelector('#askNo').focus({ preventScroll: true }); } catch (e) {}
+  });
+}
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]');
   if (!el || el.disabled) return;

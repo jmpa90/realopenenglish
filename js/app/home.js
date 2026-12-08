@@ -260,4 +260,6 @@ views.hoy = () => {
 A.more = () => { ui.more = !ui.more; try { sessionStorage.setItem('ye-more', ui.more ? '1' : ''); } catch (e) {} render(true); };
 try { ui.more = sessionStorage.getItem('ye-more') === '1'; } catch (e) {}
 A.openClass = el => go('class', { ci: +el.dataset.v, fresh: false });
-A.dropLesson = () => { if (confirm('Vas a dejar la clase que tienes a medias. Lo que ya respondiste de ti queda guardado. ¿Seguir?')) { writeLocal(LKEY, null); render(true); } };
+// Asked in the page, not with window.confirm, which may never show inside WhatsApp's browser (tester army, B).
+const DROP_HALF = { title: '¿Dejas la clase que tienes a medias?', text: 'Lo que ya respondiste de ti queda guardado.', yes: 'Sí, dejarla', no: 'No, mantenerla' };
+A.dropLesson = async () => { if (await askHere(DROP_HALF)) { writeLocal(LKEY, null); render(true); } };

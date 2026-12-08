@@ -14,7 +14,16 @@
     if (starting) return;   // a second tap while the lesson file is on its way
     App.audioUnlock();   // under this tap, so the class's first phrase may play by itself (js/app/audio.js)
     starting = true;
-    try { await start(el.dataset.v); } finally { starting = false; }
+    try {
+      // Another class left half-way is never dropped without a word (tester army, L-8: «Repetir esta clase» in «Mi
+      // bitácora» did): asked first, in the page, as «Dejarla y empezar otra» asks on home.
+      const half = App.readLocal(App.LKEY);
+      if (half && half.id && half.id !== el.dataset.v && App.exists(half.id)) {
+        if (!(await App.askHere({ title: 'Tienes una clase a medias', text: 'Si empiezas esta, dejas la otra. Lo que ya respondiste de ti queda guardado.', yes: 'Sí, empezar esta', no: 'No, mantener la otra' }))) return;
+        App.writeLocal(App.LKEY, null);
+      }
+      await start(el.dataset.v);
+    } finally { starting = false; }
   };
   const HAS_G = /\[[a-zñáéíóú]+\/a\]/i;   // a word written differently for a man and a woman
   const MINUTE = { phrases: 6, questions: 2 };   // Tu minuto: the week's phrases and questions it takes

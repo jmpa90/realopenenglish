@@ -109,7 +109,8 @@ async function clean(page, where) {
 /* o: {width, height, font: root font size in percent, as a phone set to large text gives; phonePx: the size of an
    iPhone's body text, as its own Text Size setting makes it (17 at iOS's default): the page's probe of it (#textProbe,
    js/app/render.js) is forced to it, since these engines do not know font: -apple-system-body and leave the probe at
-   1px; the page reads it only with an iPhone's user agent} */
+   1px; the page reads it only with an iPhone's user agent; tapGuard: the page's moment after a new screen, when a tap
+   on it does nothing (js/app/render.js), left on: the walk taps as fast as a script can, so elsewhere it is off} */
 async function open(browser, o) {
   o = o || {};
   const ctx = await browser.newContext(contextOptions(o));
@@ -122,6 +123,7 @@ async function open(browser, o) {
   // (infra/site.yaml, docs/security-headers.md), so a page that needs something it does not allow fails here first.
   await ctx.addInitScript(() => addEventListener('securitypolicyviolation', e => console.error(`CSP violation: ${e.effectiveDirective} `
     + `blocked ${e.blockedURI || '(inline)'} at ${(e.sourceFile || location.href).replace(location.origin, '')}:${e.lineNumber}`), true));
+  if (!o.tapGuard) await ctx.addInitScript(() => { window.YE_TAPGUARD = 0; });
   if (o.sr) await ctx.addInitScript(() => { window.webkitSpeechRecognition = function () { this.start = () => setTimeout(() => { this.onerror && this.onerror({ error: 'service-not-allowed' }); this.onend && this.onend(); }, 10); this.abort = this.stop = () => {}; }; });   // a browser that has the recogniser's name and refuses to listen
   if (o.novoice) await ctx.addInitScript(() => { window.speechSynthesis.getVoices = () => []; });   // a phone that cannot read aloud
   if (o.font) await ctx.addInitScript(f => { const add = () => { const st = document.createElement('style'); st.textContent = `html, html.big0 { font-size: ${f}% !important; }`; document.head.appendChild(st); };
