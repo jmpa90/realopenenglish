@@ -8,12 +8,12 @@ const TOPIC = 'gen-test-marketing';
 /* A generator that answers from this file. o.post: the answer to the report; o.get(): the answer to each check;
    o.published(): whether the new topic is on the site. Returns what the page sent. */
 async function generator(page, o) {
-  const sent = { posts: [], gets: 0 };
+  const sent = { posts: [], gets: 0, urls: [] };
   const ctx = page.context();
   await ctx.route('**/api/interest**', async r => {
     const req = r.request();
     if (req.method() === 'POST') { sent.posts.push(JSON.parse(req.postData())); return r.fulfill({ status: 200, contentType: 'application/json', body: typeof o.post === 'string' ? o.post : JSON.stringify(o.post) }); }
-    sent.gets++;
+    sent.gets++; sent.urls.push(new URL(req.url()).search);
     return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o.get ? o.get() : o.post) });
   });
   // The site's own generated topics are kept out, so the walk reads the same before and after one is published.
@@ -50,9 +50,10 @@ module.exports = {
     const { check } = pageChecks(() => page);
 
     // 1. The generator writes the topic: said where she typed it, on home while it is written, new when published.
-    let state = 'running', sent = await generator(page, { post: { on: true, state: 'queued', key: 'marketing digital', label: 'marketing digital' },
-      get: () => (state === 'ready' ? { on: true, state: 'ready', key: 'marketing digital', label: 'marketing digital', name_es: 'Marketing digital', topic: TOPIC }
-        : { on: true, state, key: 'marketing digital', label: 'marketing digital', name_es: 'Marketing digital' }), published: () => state === 'ready' });
+    const MD = { key: 'marketing digital', id: 'f00d.marketing digital', label: 'marketing digital' };
+    let state = 'running', sent = await generator(page, { post: Object.assign({ on: true, state: 'queued' }, MD),
+      get: () => (state === 'ready' ? Object.assign({ on: true, state: 'ready', name_es: 'Marketing digital', topic: TOPIC }, MD)
+        : Object.assign({ on: true, state, name_es: 'Marketing digital' }, MD)), published: () => state === 'ready' });
     await firstRun(page, { name: 'Camila', about: 'Trabajo en marketing digital', stay: true, expectTopics: '«Marketing digital» → lo vemos en' });
     await home(page, true);
     assert.deepStrictEqual(sent.posts.map(p => [p.text, p.near, typeof p.gid]), [['Marketing digital', 'office', 'string']], 'her words and the broad topic, once');
@@ -88,11 +89,13 @@ module.exports = {
     has(await page.locator('#ownList').innerText(), '«Marketing digital» → tus clases propias de');
     await tab(page, 'hoy');
     assert.strictEqual(sent.posts.length, 1, 'never asked twice');
+    // Its state is asked by the id its report answered, never by her words (tester sec, S-10).
+    assert.ok(sent.urls.length && sent.urls.every(u => u === '?id=' + encodeURIComponent(MD.id)), 'asked by its id: ' + sent.urls.join(' '));
     await page.context().close();
 
     // 2. Declined: said kindly, with the broad topic, until she has read it.
     page = T.page = await open(browser);
-    sent = await generator(page, { post: { on: true, state: 'queued', key: 'yoga', label: 'yoga' }, get: () => ({ on: true, state: 'declined', key: 'yoga', label: 'yoga' }) });
+    sent = await generator(page, { post: { on: true, state: 'queued', key: 'yoga', id: 'beef.yoga', label: 'yoga' }, get: () => ({ on: true, state: 'declined', key: 'yoga', id: 'beef.yoga', label: 'yoga' }) });
     await firstRun(page, { name: 'Paula', about: 'Me gusta el yoga', stay: true, expectTopics: '«Yoga» → lo vemos en' });
     await home(page, true);
     await page.waitForFunction(() => /no vamos a poder/.test((document.querySelector('#genNote') || {}).textContent || ''));
@@ -117,6 +120,21 @@ module.exports = {
       has(await page.locator('#ownList').innerText(), { failed: 'todavía no quedaron listas: lo intentamos de nuevo otro día', capped: 'quedaron en espera: lo intentamos de nuevo más adelante',
         'failed-review': 'no quedaron lo bastante bien para dártelas' }[st]);
     }
+    await page.context().close();
+
+    // A request reported before ids (a profile that kept only its key): reported again once, which answers its id;
+    // its words alone are never asked about (tester sec, S-10).
+    page = T.page = await open(browser);
+    sent = await generator(page, { post: { on: true, state: 'running', key: 'yoga', id: 'beef.yoga', label: 'yoga' }, get: () => ({ on: true, state: 'running', key: 'yoga', id: 'beef.yoga', label: 'yoga' }) });
+    await firstRun(page, { name: 'Paula', about: 'Me gusta el yoga', stay: true, expectTopics: '«Yoga» → lo vemos en' });
+    await home(page, true);
+    await page.evaluate(() => { const q = JSON.parse(localStorage.getItem('roe-guest-v1')); q.gen.state = 'queued'; delete q.gen.id; localStorage.setItem('roe-guest-v1', JSON.stringify(q)); });
+    sent.posts.length = 0; sent.urls.length = 0;
+    await reload(page);
+    await page.waitForFunction(() => !!(JSON.parse(localStorage.getItem('roe-guest-v1')).gen || {}).id);
+    assert.deepStrictEqual(sent.posts.map(x => [x.text, x.row, typeof x.gid]), [['yoga', undefined, 'string']], 'its key, reported once more');
+    assert.ok(sent.urls.every(u => /^\?id=/.test(u)), 'never asked by its words: ' + sent.urls.join(' '));
+    has(await page.locator('#genNote').innerText(), 'Estamos preparando tus clases de «Yoga»');
     await page.context().close();
 
     // 3. The request did not get through: said, with the broad topic; nothing is promised.

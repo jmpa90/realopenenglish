@@ -17,8 +17,8 @@ The lesson generator (docs/lesson-generator.md), off while /realopenenglish/anth
                                 shares one guest's limit with every other); reports an interest with no topic, or
                                 {"topic", "unit"} the next week of a generated topic. {"on": false} when off;
                                 otherwise {"on": true, "state", "key", ...}
-  GET  /api/interest?key=...    the state of a reported interest: queued, running, ready (with topic), declined,
-                                failed, capped, withdrawn, rejected, unknown
+  GET  /api/interest?id=...     the state of a reported interest, by the "id" its report answered: queued, running,
+                                ready (with topic), declined, failed, capped, withdrawn, rejected, unknown
   GET  /api/admin/withdraw      the owner's signed link from the notification email: a page with one button
   POST /api/admin/withdraw      takes a generated topic off the site (signed; no x-roe header: the signature is
                                 the proof)
@@ -365,14 +365,28 @@ def _month_spend(store):
 STATES = ("queued", "running", "ready", "declined", "failed", "failed-review", "capped", "withdrawn")
 
 
-def _interest_state(store, item):
+def request_id(cfg, key):
+    """The id GET /api/interest asks a request's state by: an HMAC of its key with the session key, then the key. Only
+    its report (POST /api/interest) hands it out, so nobody learns what someone else typed, or that it was refused, by
+    guessing words (tester sec, S-10)."""
+    return interest.sign(cfg.session_key, "request", key)[:32] + "." + key
+
+
+def _key_of(cfg, rid):
+    """The request key of an id from request_id, or None when it is not one."""
+    sig, _, key = rid.partition(".")
+    return key if key and len(key) <= 80 and interest.verify(cfg.session_key, sig, "request", key, size=32) else None
+
+
+def _interest_state(cfg, store, item):
     """A request's state as the page sees it. Once the worker has linked it to a topic, the topic's state wins."""
+    key = item["pk"].split("#", 1)[1]
     if item.get("unit"):   # a unit of a generated topic: its job's state
         job = store.get(f"gen#{item['topic']}#u{item['unit']}") or {}
         state = job.get("state", item.get("state", "queued"))
-        return {"on": True, "state": state if state in STATES else "running", "key": item["pk"].split("#", 1)[1],
+        return {"on": True, "state": state if state in STATES else "running", "key": key, "id": request_id(cfg, key),
                 "topic": item["topic"], "unit": item["unit"]}
-    out = {"on": True, "state": item.get("state", "queued"), "key": item["pk"].split("#", 1)[1]}
+    out = {"on": True, "state": item.get("state", "queued"), "key": key, "id": request_id(cfg, key)}
     if item.get("label"):
         out["label"] = item["label"]
     topic = item.get("topic")
@@ -460,7 +474,7 @@ def _report_unit(event, cfg, store, queue, headers, body):
         and int(job.get("tries", 1)) < UNIT_TRIES and spent <= UNIT_BUDGET_USD - UNIT_RETRY_USD)
     if known and not again:
         _nudge(store, queue, known)
-        return _resp(200, _interest_state(store, known))
+        return _resp(200, _interest_state(cfg, store, known))
     if _month_spend(store) > MONTHLY_CAP_USD - START_MARGIN_USD:
         return _resp(200, {"on": True, "state": "capped", "topic": topic, "unit": u})
     # A week that failed or waited at the cap starts again outside the day's limits: its tries and budget bound it.
@@ -469,7 +483,7 @@ def _report_unit(event, cfg, store, queue, headers, body):
     item = {"pk": "req#" + key, "state": "queued", "topic": topic, "unit": u, "created": now, "updated": now}
     store.put(item)
     queue.enqueue({"unit": u, "topic": topic})
-    return _resp(200, {"on": True, "state": "queued", "key": key, "topic": topic, "unit": u})
+    return _resp(200, {"on": True, "state": "queued", "key": key, "id": request_id(cfg, key), "topic": topic, "unit": u})
 
 
 def _report_interest(event, cfg, store, queue, headers, body):
@@ -489,7 +503,7 @@ def _report_interest(event, cfg, store, queue, headers, body):
     known = store.get("req#" + key)
     if known and not _retryable(store, known, now):
         _nudge(store, queue, known)
-        return _resp(200, _interest_state(store, known))
+        return _resp(200, _interest_state(cfg, store, known))
     if _month_spend(store) > MONTHLY_CAP_USD - START_MARGIN_USD:
         return _resp(200, {"on": True, "state": "capped"})
     if store.add(f"rl#new#{day}", "n", 1, ttl) > LIMIT_NEW_PER_DAY:
@@ -508,21 +522,30 @@ def _report_interest(event, cfg, store, queue, headers, body):
             item["regen"] = known["topic"]   # the worker writes that topic again, without screening the text
         store.put(item)
         queue.enqueue({"key": key})
-        return _resp(200, _interest_state(store, item))
+        return _resp(200, _interest_state(cfg, store, item))
     if not store.put(item, only_if_absent=True):   # the same interest, reported at the same moment by someone else
-        return _resp(200, _interest_state(store, store.get("req#" + key)))
+        return _resp(200, _interest_state(cfg, store, store.get("req#" + key)))
     queue.enqueue({"key": key})
-    return _resp(200, _interest_state(store, item))
+    return _resp(200, _interest_state(cfg, store, item))
 
 
 def _interest_status(event, cfg, store, queue):
+    """GET /api/interest?id=<request_id>. A page from before ids asks ?key=<the request key>: a week of a generated
+    topic is still answered that way (a public topic and a week number, nothing a learner typed); for words or an
+    interest row, which anyone could guess, the answer says nothing about them, and that page's next version reports
+    the request again, which answers its state and its id."""
     if not cfg.generator_on:
         return _resp(200, {"on": False})
-    key = (event.get("queryStringParameters") or {}).get("key", "")
+    q = event.get("queryStringParameters") or {}
+    rid, key = q.get("id"), q.get("key")
+    if isinstance(rid, str) and rid:
+        key = _key_of(cfg, rid)
+    elif isinstance(key, str) and key and not key.startswith("unit:"):
+        return _resp(200, {"on": True, "state": "running"})
     item = store.get("req#" + key) if isinstance(key, str) and 0 < len(key) <= 80 else None
     if item:
         _nudge(store, queue, item)
-    return _resp(200, _interest_state(store, item) if item else {"on": True, "state": "unknown"})
+    return _resp(200, _interest_state(cfg, store, item) if item else {"on": True, "state": "unknown"})
 
 
 def _page(status, title, body):

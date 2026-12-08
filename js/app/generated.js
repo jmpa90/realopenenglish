@@ -24,6 +24,7 @@ function genTake(j) {
   if (j.on !== true) { g.on = false; } else {
     g.on = true; g.state = String(j.state || '');
     for (const [k, v] of [['key', j.key], ['label', j.label], ['name', j.name_es], ['topic', j.topic]]) if (typeof v === 'string' && v) g[k] = v.slice(0, 80);
+    if (typeof j.id === 'string' && j.id && j.id.length <= 160) g.id = j.id;   // what its state is asked by (genCheck)
   }
   if (JSON.stringify(g) !== before) save();
 }
@@ -53,12 +54,23 @@ async function genReport(now) {
   if (!user.asked.includes(want.id)) user.asked = user.asked.concat(want.id).slice(-12);
   genTake(j); save();
 }
+/* The state is asked by the request's id, which only its report answers: words anyone could guess tell nothing
+   (tester sec, S-10). A request reported before ids existed is reported again, once a page load: the same key, so
+   that answers its state and its id and starts nothing new. */
+const genAgain = new Set();
 async function genCheck() {
   const g = user && user.gen;
   if (!g || !g.on || !g.key) return;
   const waiting = GEN_WAIT.includes(g.state), missing = g.state === 'ready' && g.topic && !L.topicById(C.cat, g.topic);
   if (!waiting && !missing) return;
-  try { const r = await api('/api/interest?key=' + encodeURIComponent(g.key)); if (r.ok) genTake(await r.json()); } catch (e) {}
+  const again = !g.id && !genAgain.has(g.key) && !/^unit:/.test(g.key);
+  if (!g.id && !again) return;
+  if (again) genAgain.add(g.key);
+  const body = again ? Object.assign({ gid: guestId() }, /^row:/.test(g.key) ? { row: g.key.slice(4) } : { text: g.key }) : undefined;
+  try {
+    const r = again ? await api('/api/interest', 'POST', body) : await api('/api/interest?id=' + encodeURIComponent(g.id));
+    if (r.ok) genTake(await r.json());
+  } catch (e) {}
   if (g.state === 'ready' && g.topic && !L.topicById(C.cat, g.topic)) L.mergeGenerated(C.cat, C.index, await genCatalogue());
 }
 /* ---------- The next week of a generated topic (docs/lesson-generator.md, "Past session 3") ----------

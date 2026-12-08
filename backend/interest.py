@@ -9,7 +9,8 @@ docs/lesson-generator.md explains the rules.
       only), after "me gusta", "soy", articles and the like are taken off; anything longer, anything on the
       block list, and anything that is about learning English itself is refused. The key is that clause
       lower case, without accents, with a plural "s" dropped; the label keeps the learner's accents.
-  sign(key, *parts) / verify(key, sig, *parts): HMAC-SHA256 for the owner's withdraw link.
+  sign(key, *parts) / verify(key, sig, *parts): HMAC-SHA256 for the owner's withdraw link and the ids of reported
+      requests (backend/app.py, request_id).
   stale(job): a published generated topic the owner approved to be written again under the current rules.
 """
 import hashlib
@@ -124,5 +125,7 @@ def sign(key, *parts):
     return hmac.new(k, "|".join(str(p) for p in parts).encode(), hashlib.sha256).hexdigest()
 
 
-def verify(key, sig, *parts):
-    return isinstance(sig, str) and hmac.compare_digest(sign(key, *parts), sig)
+def verify(key, sig, *parts, size=64):
+    """True when sig is the first `size` hex digits of sign(key, *parts). Compared as bytes: a forged signature with a
+    character outside ASCII is a mismatch, never an error."""
+    return isinstance(sig, str) and hmac.compare_digest(sign(key, *parts)[:size].encode(), sig.encode())

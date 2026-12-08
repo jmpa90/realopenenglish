@@ -72,7 +72,12 @@ the worker does nothing and the page is exactly as before.
    Only the interest text reaches Claude: nothing about the learner.
 4. **The page** loads `content/generated/catalogue.json` with the catalogue (a missing file changes nothing). New
    learners whose words match a generated topic get it like any topic. What a learner who reported the interest sees on home is in "What the learner is told", below.
-   Home checks once a minute while open (15 times at most per visit).
+   Home checks once a minute while open (15 times at most per visit), with `GET /api/interest?id=<id>`: the `id` the
+   report answered (an HMAC of the request's key with the session key, then the key). Asked by the words alone
+   (`?key=`, as the page did before 8 Dec 2026), the answer says nothing about them (`running`), so nobody learns
+   what someone else typed, or that it was refused, by guessing words (tester sec, S-10); a page that kept a request
+   from before ids reports it again once (the same key: its state and its id, nothing new queued). A week of a
+   generated topic may still be asked by its key (`unit:<topic>:<week>`: a public topic and a number).
 
 ## Where an interest goes (5 Dec 2026)
 

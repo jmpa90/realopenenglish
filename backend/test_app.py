@@ -321,7 +321,7 @@ class Generator(unittest.TestCase):
         code, again = self.call("POST", "/api/interest", {"row": "chess", "gid": "g2"}, ip="5.6.7.8")
         self.assertEqual(again["state"], "queued")
         self.assertEqual(self.queue.sent, [{"key": "row:chess"}])
-        self.assertEqual(self.call("GET", "/api/interest", query={"key": "row:chess"})[1]["state"], "queued")
+        self.assertEqual(self.call("GET", "/api/interest", query={"id": body["id"]})[1]["state"], "queued")
 
     def test_words_that_went_to_a_broad_topic_are_queued_with_that_topic(self):
         """«Marketing digital» matched the office topic on the page: the request names it (near), so the screening
@@ -362,9 +362,10 @@ class Generator(unittest.TestCase):
         self.call("POST", "/api/interest", {"row": "chess"})
         self.store.put({"pk": "req#row:chess", "state": "running", "topic": "gen-chess", "created": 1})
         self.store.put({"pk": "gen#gen-chess", "state": "running", "name_es": "Ajedrez"})
-        self.assertNotIn("topic", self.call("GET", "/api/interest", query={"key": "row:chess"})[1])
+        rid = {"id": app.request_id(self.cfg, "row:chess")}
+        self.assertNotIn("topic", self.call("GET", "/api/interest", query=rid)[1])
         self.store.items["gen#gen-chess"]["state"] = "ready"
-        body = self.call("GET", "/api/interest", query={"key": "row:chess"})[1]
+        body = self.call("GET", "/api/interest", query=rid)[1]
         self.assertEqual((body["state"], body["topic"], body["name_es"]), ("ready", "gen-chess", "Ajedrez"))
 
     def test_rate_limits_per_ip_and_per_guest(self):
@@ -417,15 +418,17 @@ class GeneratorUnits(unittest.TestCase):
     def test_the_lowest_week_missing_is_queued_once(self):
         self.published()
         code, body = self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 4, "gid": "g1"})
-        self.assertEqual((code, body), (200, {"on": True, "state": "queued", "key": "unit:gen-history:3",
+        rid = app.request_id(self.cfg, "unit:gen-history:3")
+        self.assertEqual((code, body), (200, {"on": True, "state": "queued", "key": "unit:gen-history:3", "id": rid,
                                               "topic": "gen-history", "unit": 3}))
         self.assertEqual(self.queue.sent, [{"unit": 3, "topic": "gen-history"}])
         again = self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 3, "gid": "g2"}, ip="5.6.7.8")[1]
         self.assertEqual((again["state"], again["key"]), ("queued", "unit:gen-history:3"))
         self.store.put({"pk": "gen#gen-history#u3", "state": "running", "updated": int(time.time())})
         self.assertEqual(self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 4})[1]["state"], "running")
-        self.assertEqual(self.call("GET", "/api/interest", query={"key": "unit:gen-history:3"})[1],
-                         {"on": True, "state": "running", "key": "unit:gen-history:3", "topic": "gen-history", "unit": 3})
+        running = {"on": True, "state": "running", "key": "unit:gen-history:3", "id": rid, "topic": "gen-history", "unit": 3}
+        self.assertEqual(self.call("GET", "/api/interest", query={"key": "unit:gen-history:3"})[1], running)
+        self.assertEqual(self.call("GET", "/api/interest", query={"id": rid})[1], running)
         self.assertEqual(len(self.queue.sent), 1)
 
     def test_a_published_week_is_ready_and_the_next_one_is_asked(self):
@@ -490,15 +493,15 @@ class GeneratorNudge(unittest.TestCase):
     setUp, call = Generator.setUp, Generator.call
 
     def test_stalled_work_is_queued_again_after_an_hour(self):
-        self.call("POST", "/api/interest", {"row": "chess"})
+        rid = {"id": self.call("POST", "/api/interest", {"row": "chess"})[1]["id"]}
         self.store.items["req#row:chess"]["updated"] = int(time.time()) - app.NUDGE_AFTER - 5
-        self.call("GET", "/api/interest", query={"key": "row:chess"})
-        self.call("GET", "/api/interest", query={"key": "row:chess"})
+        self.call("GET", "/api/interest", query=rid)
+        self.call("GET", "/api/interest", query=rid)
         self.assertEqual(self.queue.sent, [{"key": "row:chess"}, {"key": "row:chess"}])   # the report, then one nudge
         self.store.items["req#row:chess"].update(state="running", topic="gen-chess")
         self.store.put({"pk": "gen#gen-chess", "state": "running", "updated": int(time.time()) - app.NUDGE_AFTER - 5})
-        self.call("GET", "/api/interest", query={"key": "row:chess"})
-        self.call("GET", "/api/interest", query={"key": "row:chess"})
+        self.call("GET", "/api/interest", query=rid)
+        self.call("GET", "/api/interest", query=rid)
         self.assertEqual(self.queue.sent[-1], {"job": "gen-chess"})
         self.assertEqual(len(self.queue.sent), 3)
 
@@ -602,3 +605,38 @@ class GeneratorAbuse(unittest.TestCase):
         self.assertNotIn(plain, keys[0])
         self.assertEqual(keys[0].split("#")[2], keyed)
         self.assertFalse([k for k in self.store.items if "203.0.113.9" in k or plain in k])
+
+
+class InterestIds(unittest.TestCase):
+    """GET /api/interest by an id only its report hands out (tester sec, S-10): on a two-learner site, guessing words
+    told an outsider what someone had typed and whether it was refused."""
+    setUp, call = Generator.setUp, Generator.call
+
+    def test_the_state_of_words_needs_the_id_their_report_gave(self):
+        body = self.call("POST", "/api/interest", {"text": "ajedrez"})[1]
+        self.assertEqual((body["state"], body["key"], body["id"]), ("queued", "ajedrez", app.request_id(self.cfg, "ajedrez")))
+        self.store.items["req#ajedrez"].update(state="declined")
+        # guessing the words tells nothing, and touches nothing
+        for q in ({"key": "ajedrez"}, {"key": "row:chess"}, {"key": "nadie escribio esto"}):
+            self.assertEqual(self.call("GET", "/api/interest", query=q), (200, {"on": True, "state": "running"}), q)
+        self.assertEqual(self.call("GET", "/api/interest", query={"id": body["id"]})[1],
+                         {"on": True, "state": "declined", "key": "ajedrez", "id": body["id"], "label": "ajedrez"})
+        sig = body["id"].split(".")[0]
+        for forged in ("0" * 32 + ".ajedrez", sig + ".damas", sig, "." + "ajedrez", "é" * 32 + ".ajedrez", sig[:31] + ".ajedrez"):
+            self.assertEqual(self.call("GET", "/api/interest", query={"id": forged}), (200, {"on": True, "state": "unknown"}), forged)
+        self.assertEqual(self.queue.sent, [{"key": "ajedrez"}])
+
+    def test_the_id_depends_on_the_session_key(self):
+        other = app.Config("https://site.test", "z" * 32, "", "", "edge", generator_on=True)
+        self.assertNotEqual(app.request_id(self.cfg, "ajedrez"), app.request_id(other, "ajedrez"))
+        self.assertTrue(app.request_id(self.cfg, "ajedrez").endswith(".ajedrez"))
+
+    def test_a_page_from_before_ids_reports_again_and_gets_its_id(self):
+        """What js/app/generated.js (genCheck) does for a request it reported before ids: the same words, so the same
+        request, its state and its id, and nothing new queued."""
+        first = self.call("POST", "/api/interest", {"row": "chess"})[1]
+        self.store.items["req#row:chess"].update(state="running", topic="gen-chess")
+        self.store.put({"pk": "gen#gen-chess", "state": "ready", "name_es": "Ajedrez", "updated": int(time.time())})
+        again = self.call("POST", "/api/interest", {"row": "chess"}, ip="5.6.7.8")[1]
+        self.assertEqual((again["state"], again["topic"], again["id"]), ("ready", "gen-chess", first["id"]))
+        self.assertEqual(self.queue.sent, [{"key": "row:chess"}])
