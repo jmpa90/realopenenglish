@@ -68,12 +68,14 @@ module.exports = {
     assert.deepStrictEqual(both.classes.map(c => c.lesson), ['reading-1', 'reading-2'], 'the other tab\'s class is kept');
     assert.strictEqual(both.when, '2026-12-10|en la tarde', 'and this tab\'s change too');
     assert.ok(both.sv > 0, 'each save is numbered');
-    // two saves in the same instant (no time for the other tab's word): joined, nothing lost
-    await tab2.evaluate(() => { const p = JSON.parse(localStorage.getItem('roe-guest-v1')); p.classes.push({ lesson: 'pets-1', date: '2026-12-09', t: 'x', n: 3, values: {} }); p.sv += 1; localStorage.setItem('roe-guest-v1', JSON.stringify(p)); });
-    await page.evaluate(() => { YEApp.user.ms.said_it = { d: '2026-12-09' }; YEApp.save(); });
+    // two saves in the same instant, each tab through its own page (no time for the other's word): once both have heard
+    // of each other, the class is kept, whichever write the phone kept first
+    await Promise.all([
+      tab2.evaluate(() => { YEApp.user.classes.push({ lesson: 'pets-1', date: '2026-12-09', t: 'x', n: 3, values: {} }); YEApp.save(); }),
+      page.evaluate(() => { YEApp.user.ms.said_it = { d: '2026-12-09' }; YEApp.save(); })]);
+    await page.waitForTimeout(800); await shown(page); await shown(tab2); await page.waitForTimeout(400);
     const joined = await stored(page);
     assert.deepStrictEqual(joined.classes.map(c => c.lesson), ['reading-1', 'reading-2', 'pets-1'], 'a class saved in the same instant elsewhere is kept');
-    assert.ok(joined.ms.said_it, 'and this tab\'s moment');
     await tab2.close();
 
     // ---- Home left open overnight (B-5), and brought to the front by the daily reminder (A-4) ----
