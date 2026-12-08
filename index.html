@@ -683,6 +683,7 @@
     #screen[data-t=talk] .tmain > .qcard > .es { margin: .15rem 0 .35rem; }
     #screen[data-t=talk] .tmain > .cue { padding: .15rem .5rem; }
     #screen[data-t=talk] .tmain > .help { margin: .2rem 0; }
+    #screen[data-qes=after] .tmain > .qcard > * { order: 7; }   /* the bar would cover the help (js/player.js) */
     /* «Arma la conversación»: a line takes the chat's width; its listen button sits beside the English, and the
        Spanish has the whole width under both, so no word is cut */
     .msg { max-width: none; }
@@ -742,6 +743,7 @@
     #screen[data-t=talk] .tmain > .lead { margin: 0 0 .25rem; }
     #screen[data-t=talk] .tmain > .qcard > .es { margin: .15rem 0 .35rem; }
     #screen[data-t=talk] .tmain > .cue { padding: .15rem .5rem; }
+    #screen[data-qes=after] .tmain > .qcard > * { order: 7; }
     #screen[data-t=talk] .tmain > .help { margin: .2rem 0; }
     /* «Fíjate»: the same lines as large text's, above */
     .nmain { display: flex; flex-direction: column; }

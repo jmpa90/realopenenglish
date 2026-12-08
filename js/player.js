@@ -717,6 +717,12 @@
   };
   // The English the learner asked to see is said as it appears, slowly, to be repeated; the focus goes to it (X-5).
   A.help = () => { P.st.help = true; ui.land = '#helpEn'; rerender(); if (P.st.helpEn) App.sayEn(P.st.helpEn, 'slow'); };
+  // «Conversa» on a short screen: where the bar would cover «Ver mi frase en inglés», the question's Spanish waits under
+  // it, as under 24rem high (index.html; tester B-11: 24 px under the bar at 320×449 in class 8). After the bar's rule.
+  const talkPlace = () => {
+    const b = document.querySelector('#screen .fwd'), help = document.querySelector('#screen .tmain > .help');
+    if (b && help && help.getBoundingClientRect().bottom > b.getBoundingClientRect().top + 1) $('screen').dataset.qes = 'after';
+  };
   // The question the learner asks: the one of Tu repaso (P.back), or a phrase of this lesson that has a reply.
   const askOf = s => (s && s.p ? Object.assign(phrase(s.p), { item: P.lesson.phrases.find(x => x.id === s.p) }) : P.back);
   A.askDone = () => { P.st.done = true; App.sayEn(askOf(P.screens[P.i]).item.reply.en, 'normal'); rerender(); };
@@ -772,6 +778,7 @@
     return `<div class="lcq"><div class="lhead"><button class="btn btn-ghost btn-sm" data-a="back" ${P.i ? '' : 'disabled'} aria-label="Atrás">${App.icon('arrow-left')}</button>
       <div class="lbar" role="progressbar" aria-label="Avance de la clase" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><button class="btn btn-ghost btn-sm" data-a="quit">Salir</button></div></div><div id="screen" data-t="${s.t}">${html}</div>`;
   };
+  App.afterRender.push(() => { if (ui.view === 'lesson' && P) talkPlace(); });
   // A phrase plays by itself at both speeds when its screen opens from a tap; a question, or a phrase to recognise,
   // is said once. The next phrase's audio is fetched ahead.
   App.afterRender.push(() => {
