@@ -347,7 +347,7 @@ class Generator(unittest.TestCase):
         self.assertEqual(self.queue.sent, [{"key": "astronomia"}])
 
     def test_war_history_conspiracies_and_hobbies_near_the_block_list_are_interests(self):
-        # An older learner writes these, and only the generator can cover them (docs/lesson-generator.md).
+        # A learner writes these, and only the generator can cover them (docs/lesson-generator.md).
         for text, key in (("guerra", "guerra"), ("Me gusta la historia de la guerra", "historia guerra"),
                           ("conspiraciones", "conspiracione"), ("armar maquetas", "armar maqueta"),
                           ("bombero", "bombero"), ("la robótica", "robotica"), ("historia de la armada", "historia armada")):

@@ -241,7 +241,7 @@ class Replay(unittest.TestCase):
         self.assertIn("keep at least 8 others: yoga.", users[2])
 
 
-    # Two interests an older learner types, which only the generator can cover (the owner, 5 Dec 2026).
+    # Two interests a learner types, which only the generator can cover (the owner, 5 Dec 2026).
     def published_text(self, topic):
         """Every text of the three published lessons (their strings, not their JSON)."""
         def strings(v):
