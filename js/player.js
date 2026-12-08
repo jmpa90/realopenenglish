@@ -85,13 +85,18 @@
       // Recuerda, the same from week 1 (js/review.js, YER.recuerda): first what the tutor or the learner marked in the
       // last class, then the learner's own due phrases from any topic, within the six of a day; the lesson's own list
       // only fills in when little is due, never with a phrase answered «Me acordé» whose gap has not passed.
-      // A class picked up again keeps the ones it started with (P.rv), as a recall answered moves the queue.
-      const marked = user.classes.length && !done ? App.markedForReview(user.classes.length - 1).marked.slice(0, 2) : [];
+      // A class picked up again keeps the ones it started with (P.rv), as a recall answered moves the queue; so does
+      // what was marked (P.mk), which a tutor's note pasted meanwhile would change (tester army, L-4).
+      const marked = cur && Array.isArray(cur.mk) ? cur.mk.map(App.phraseByKey).filter(Boolean)
+        : user.classes.length && !done ? App.markedForReview(user.classes.length - 1).marked.slice(0, 2) : [];
+      P.mk = marked.map(p => p.key);
       const listed = App.uniqueRefs(lesson.review || [], 'phrases');
       P.rv = cur && cur.rv ? cur.rv : YER.recuerda(user, App.today(), L.unitOf(n), marked.map(p => p.key), listed.map(p => p.key), done);
       P.review = marked.concat(P.rv.map(k => listed.find(p => p.key === k) || App.phraseByKey(k)).filter(Boolean)).slice(0, 4);
       // "¿Escuchaste alguna?" is for another day: minutes after the class that asked, nobody has heard anything yet.
-      if (user.hunt && user.classes.length && !done && user.classes[user.classes.length - 1].date !== App.today()) S.push({ t: 'hunt' });
+      // Decided as the class starts and kept with it (P.hu): a class picked up after midnight has the same steps.
+      P.hu = !!user.hunt && (cur && cur.hu != null ? !!cur.hu : user.classes.length > 0 && !done && user.classes[user.classes.length - 1].date !== App.today());
+      if (P.hu) S.push({ t: 'hunt' });
       if (!P.ni) S.push({ t: 'intro' });
       if (P.words0.length) S.push({ t: 'words0' });
       const person = L.usesPerson(lesson), gk = L.genderKey(lesson), tv = user.vals[topic] = user.vals[topic] || {};
@@ -128,14 +133,17 @@
       const ph = pid => lesson.phrases.find(x => x.id === pid);
       P.review.forEach((_, k) => S.push({ t: 'recall', r: k }));
       const all = lesson.phrases.map(p => p.id);
-      P.coreFirst = set.pace === 3 || (n >= 8 && n <= 11);                // spec 8: in 8 to 11 everyone gets the core first
+      // The pace and «Intentar cada frase antes de verla» as the class started: changed in «Sobre mí» meanwhile, they
+      // apply from the next class (a class picked up again keeps its steps).
+      P.coreFirst = cur && cur.cf != null ? !!cur.cf : set.pace === 3 || (n >= 8 && n <= 11);   // spec 8: in 8 to 11 everyone gets the core first
+      P.tr = cur && cur.tr != null ? !!cur.tr : !!set.try;
       P.core = P.coreFirst ? all.slice(0, 3) : all;
       /* «Arma la conversación» (js/chat.js, js/app/chat.js): the core's questions as a chat with a friend, when every line
          is a recording. Decided once, as the class starts, and kept with it: a class picked up again keeps the steps it
          had, and one kept before the step existed (nothing under 'chat') keeps the steps it had then. */
       P.chat = cur ? cur.chat || 0 : (window.YEChat && YEChat.plan(lesson, V(), { taught: P.core, has: App.audioHas })) || 0;
       const cycle = (ids, ext) => {
-        if (set.try) ids.forEach(p => { need(ph(p), 'phrases', ext); S.push({ t: 'try', p, ext }); });
+        if (P.tr) ids.forEach(p => { need(ph(p), 'phrases', ext); S.push({ t: 'try', p, ext }); });
         ids.forEach(p => { need(ph(p), 'phrases', ext); S.push({ t: 'phrase', p, ext }); });
         // "Fíjate" comes in the part that teaches the phrase its point is shown in (the sound, in the first part).
         const tipHere = ids.includes((lesson.tip.phrases || [])[0]) || (!ext && !all.includes((lesson.tip.phrases || [])[0]));
@@ -156,6 +164,12 @@
       cycle(P.core, false);
       if (P.coreFirst) { S.push({ t: 'ext' }); cycle(all.slice(3), true); }
     }
+    // A class kept before its hunt decision was (nothing under 'hu'), picked up on another day: the decision it had then
+    // is the one its length gives.
+    if (cur && cur.hu == null && lesson.kind !== 'checkpoint' && U().hunt && cur.len !== S.length) {
+      if (S[0] && S[0].t === 'hunt' && cur.len === S.length - 1) { S.shift(); P.hu = false; }
+      else if (!(S[0] && S[0].t === 'hunt') && cur.len === S.length + 1) { S.unshift({ t: 'hunt' }); P.hu = true; }
+    }
     P.screens = S;
     // Back from a reload or from another app: continue where it stopped.
     if (cur && cur.len === S.length && cur.i < S.length) { P.i = cur.i; P.known = cur.known || {}; P.ext = cur.ext == null ? null : cur.ext; P.cp = cur.cp || P.cp; P.did = cur.did || {}; P.rc = cur.rc || {}; }
@@ -170,7 +184,8 @@
   const mTopic = () => (L.builtOf(P.id) ? L.builtOf(P.id).b : P.topic), mWeek = () => (L.builtOf(P.id) ? L.builtOf(P.id).u : L.unitOf(P.n));   // js/metrics.js
   // Where the class is, kept on the phone at every step, so a reload or the back button loses nothing.
   const stash = () => (window.YEM && YEM.step(P.screens[P.i].t, mTopic(), mWeek()), App.writeLocal(App.LKEY, { id: P.id, i: P.i, len: P.screens.length, known: P.known, ext: P.ext, cp: P.cp, ask: P.ask, needG: P.needG, pre: P.pre, conf: P.conf, gq: P.gq, ni: P.ni,
-    bl: P.lesson.built ? P.lesson : undefined, rv: P.rv, did: P.did, rc: P.rc, chat: P.chat || 0 }));
+    bl: P.lesson.built ? P.lesson : undefined, rv: P.rv, did: P.did, rc: P.rc, chat: P.chat || 0,
+    hu: P.hu == null ? undefined : P.hu ? 1 : 0, mk: P.mk, tr: P.tr == null ? undefined : P.tr ? 1 : 0, cf: P.coreFirst == null ? undefined : P.coreFirst ? 1 : 0 }));
   // A question whose answer is said in neutral words (a name the learner skipped) is not asked: «¿Quién es tu
   // artista favorito?» answered with «Me gusta mi música» would put words in their mouth.
   const skippedTalk = s => s.t === 'talk' && s.q != null && L.isSkipped(P.lesson.phrases.find(x => x.id === P.lesson.dialogue[s.q].answer), V());
