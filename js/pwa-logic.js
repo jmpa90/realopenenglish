@@ -32,6 +32,16 @@
     return /\b(WhatsApp|Instagram|FBAN|FBAV|FBIOS|FB_IAB|FB4A|MicroMessenger|Line\/)/.test(ua)
       || (/\b(iPhone|iPad|iPod)\b/.test(ua) && /AppleWebKit/.test(ua) && !/Safari\//.test(ua));
   }
+  /* What the page runs on, for the install card's words (tester army, X-10: «en tu teléfono…, como el de WhatsApp» on a
+     computer and on an iPad): an iPad (also Safari on an iPad, which calls itself a Mac with a touch screen), another
+     tablet (Android without "Mobile"), a phone, else a computer. touch: navigator.maxTouchPoints. */
+  function deviceKind(ua, touch) {
+    ua = String(ua || '');
+    if (/\biPad\b/.test(ua) || (/\bMacintosh\b/.test(ua) && (touch || 0) > 1)) return 'ipad';
+    if (/\b(iPhone|iPod)\b/.test(ua) || /\bMobi/.test(ua)) return 'phone';
+    if (/\bAndroid\b/.test(ua)) return 'tablet';
+    return 'computer';
+  }
   /* The card comes once the learner came back: a class on a second day (the first day already asks a lot of a
      beginner), and once dismissed it never comes back. Inside WhatsApp's, Instagram's or Facebook's browser it gives
      the steps in an order that carries the progress to the icon (js/app/pwa.js). o.days: the days with a class
@@ -181,5 +191,5 @@
     return mine;
   }
 
-  return { installMode, inAppBrowser, offerInstall, QUIET, quiet, reloadNow, keepList, roundTime, keyBytes, packProfile, unpackProfile, PACK, svOf, pickProfile, addClasses, mergeProfile };
+  return { installMode, inAppBrowser, deviceKind, offerInstall, QUIET, quiet, reloadNow, keepList, roundTime, keyBytes, packProfile, unpackProfile, PACK, svOf, pickProfile, addClasses, mergeProfile };
 }));

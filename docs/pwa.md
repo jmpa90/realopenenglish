@@ -61,7 +61,9 @@ On «Hoy», after the class card, from the second day with a class (5 Dec 2026, 
 already asks a lot of a beginner, and a learner who came back once is the one an icon helps), until the learner taps
 «Ahora no» or installs; then never again on that device (`localStorage` `ye-install`). One card, white, a ghost
 button: the class stays the one blue action. Its words compare it with what the learner has: «Te queda un ícono en
-la pantalla, como el de WhatsApp: lo tocas y llegas directo a tu clase.» By browser (`PW.installMode`):
+la pantalla, como el de WhatsApp: lo tocas y llegas directo a tu clase.» They name the device (`PW.deviceKind`): «tu
+teléfono» and WhatsApp's icon on a phone only; «tu iPad» (also Safari on an iPad, which calls itself a Mac with a touch
+screen), «tu tablet» or «tu computador» elsewhere, without WhatsApp (tester army, X-10). By browser (`PW.installMode`):
 
 - **iPhone or iPad, Safari**: a small picture of the Share button and the «Agregar a inicio» line, and three steps
   (Share, «Agregar a inicio», «Agregar»). Chrome or Firefox on an iPhone: the same, the Share button at the top.

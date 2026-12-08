@@ -61,7 +61,10 @@ async function installCardChecks(T) {
   if (want === 'none' && !(await card(page).count())) return page;   // a computer without Chrome's prompt: no card
   await card(page).waitFor();
   let t = await card(page).innerText();
-  has(t, 'Instálala en tu teléfono'); has(t, 'Ahora no');
+  // It names the device it is on, and compares the icon with WhatsApp's only on a phone (tester army, X-10).
+  const kind = PW.deviceKind(...await page.evaluate(() => [navigator.userAgent, navigator.maxTouchPoints]));
+  has(t, 'Instálala en tu ' + { phone: 'teléfono', ipad: 'iPad', tablet: 'tablet', computer: 'computador' }[kind]); has(t, 'Ahora no');
+  if (kind === 'phone') has(t, 'como el de WhatsApp'); else hasNot(t, 'WhatsApp');
   // After today's page, under the frame of the stamp, never between the class and the frame (tester round 4, p3).
   assert.ok(await page.evaluate(() => document.querySelector('#todayPage').compareDocumentPosition(document.querySelector('#installCard')) & Node.DOCUMENT_POSITION_FOLLOWING
     && !document.querySelector('#todayPage').contains(document.querySelector('#installCard'))), 'the install card comes after today\'s page');

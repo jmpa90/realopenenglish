@@ -52,6 +52,21 @@ test("an app's own browser (WhatsApp, Instagram, Facebook, any WKWebView), never
   assert.strictEqual(PW.inAppBrowser('', false), false);
   assert.strictEqual(PW.installMode({ standalone: true, inApp: PW.inAppBrowser(ICON_UA, true), ios: true, ua: ICON_UA }), 'installed');
 });
+
+/* The install card names the device it is on; only a phone hears of WhatsApp's icon (tester army, X-10: a computer
+   and an iPad were told «Instálala en tu teléfono… como el de WhatsApp»). */
+test('the device the install card speaks of: a phone, an iPad (also as Safari on an iPad, a Mac with touch), a tablet, a computer', () => {
+  for (const ua of [UA.iphone, UA.iphoneChrome, UA.pixel, ICON_UA, WA_UA, UA.pixel + ' WhatsApp/2.24.20', 'Mozilla/5.0 (Android 14; Mobile; rv:133.0) Gecko/133.0 Firefox/133.0'])
+    assert.strictEqual(PW.deviceKind(ua, 5), 'phone', ua);
+  assert.strictEqual(PW.deviceKind('Mozilla/5.0 (iPad; CPU OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1', 5), 'ipad');
+  const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15';
+  assert.strictEqual(PW.deviceKind(mac, 5), 'ipad', 'Safari on an iPad asks for the computer page: a Mac with a touch screen');
+  assert.strictEqual(PW.deviceKind(mac, 0), 'computer');
+  assert.strictEqual(PW.deviceKind('Mozilla/5.0 (Linux; Android 13; SM-X200) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36', 10), 'tablet');
+  assert.strictEqual(PW.deviceKind(UA.desktop, 0), 'computer');
+  assert.strictEqual(PW.deviceKind('Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0', 10), 'computer', 'a laptop with a touch screen');
+  assert.strictEqual(PW.deviceKind('', 0), 'computer');
+});
 // The page's own names (js/app/speech.js run in a vm, as the browser loads it after js/pwa-logic.js).
 function pageNames(ua, standalone) {
   const vm = require('vm');

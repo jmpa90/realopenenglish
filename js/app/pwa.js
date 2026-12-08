@@ -186,8 +186,17 @@ const IOS_PIC = `<svg class="ios-pic" viewBox="0 0 320 132" aria-hidden="true" f
   <g transform="translate(148 84)" fill="none" stroke="#1f2d5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></g>
 </svg>`;
 const SHARE_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg>';
+/* The card names the device it is on, and compares the icon with WhatsApp's only on a phone (tester army, X-10: a
+   computer and an iPad were told «tu teléfono… como el de WhatsApp»): where, what it gives, where to open it. */
+const INSTALL_ON = {
+  phone: ['tu teléfono', 'Te queda un ícono en la pantalla, como el de WhatsApp: lo tocas y llegas directo a tu clase.', 'Ábrela desde tu pantalla de inicio.'],
+  ipad: ['tu iPad', 'Te queda un ícono en la pantalla: lo tocas y llegas directo a tu clase.', 'Ábrela desde tu pantalla de inicio.'],
+  tablet: ['tu tablet', 'Te queda un ícono en la pantalla: lo tocas y llegas directo a tu clase.', 'Ábrela desde tu pantalla de inicio.'],
+  computer: ['tu computador', 'Te queda un ícono en el computador: lo abres y llegas directo a tu clase.', 'Ábrela desde su ícono.']
+};
 function installCard() {
-  if (pwa.justInstalled) return `<div class="card quiet" id="installCard"><h2>Lista</h2><p>Ya Entendí está en tu teléfono. Ábrela desde tu pantalla de inicio.</p></div>`;
+  const [where, gives, openIt] = INSTALL_ON[PW.deviceKind(navigator.userAgent, navigator.maxTouchPoints)];
+  if (pwa.justInstalled) return `<div class="card quiet" id="installCard"><h2>Lista</h2><p>Ya Entendí está en ${where}. ${openIt}</p></div>`;
   const mode = pwaMode();
   const days = new Set(user.classes.map(c => c.date)).size;
   if (!pwa.ask && !PW.offerInstall({ days, dismissed: !!readLocal(PWA_KEY), mode })) return '';
@@ -195,7 +204,7 @@ function installCard() {
   const app = IOS ? 'Safari' : 'Chrome';
   const later = '<p><button class="link" data-a="installNo">Ahora no</button></p>';
   // Plain words: what it gives, compared with something the learner already has on the phone.
-  const head = '<h2>Instálala en tu teléfono</h2><p class="soft">Te queda un ícono en la pantalla, como el de WhatsApp: lo tocas y llegas directo a tu clase.</p>';
+  const head = `<h2>Instálala en ${where}</h2><p class="soft">${gives}</p>`;
   /* Compact until the learner asks for the steps (tester round 4, p3: open, it was over three screens at B's size, every
      morning until «Ahora no»): what it gives, «Ver cómo» and «Ahora no». first: where «Ver cómo» puts the focus. */
   const steps = (html, first) => (pwa.how ? html : `<p><button class="btn btn-ghost btn-sm" data-a="installSteps" data-v="${first}">Ver cómo</button></p>`);
