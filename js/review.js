@@ -62,9 +62,12 @@
   const missedTwice = (user, key) => ((user.ph[key] || [])[4] || 0) >= 2;
   // Week 12 tells the whole story, so nothing sleeps there.
   const asleep = (user, key, u) => (u || 0) < L.LAST_UNIT && ((user.ph[key] || [])[1] || 0) >= SLEEP_GAP;
-  /* The due phrases that are awake, in the order of L.duePhrases; phrases missed twice in a row before the rest. */
+  /* The due phrases that are awake, in the order of L.duePhrases; phrases missed twice in a row before the rest. Only
+     phrases of a class the learner has: one whose class is gone cannot be shown, and at the head of the queue it would
+     leave «Recuerda» empty. */
   function due(user, today, u) {
-    const keys = L.duePhrases(user, today).filter(k => !asleep(user, k, u));
+    const has = new Set(user.classes.map(c => c.lesson));
+    const keys = L.duePhrases(user, today).filter(k => has.has(k.slice(0, k.lastIndexOf('.'))) && !asleep(user, k, u));
     return keys.filter(k => missedTwice(user, k)).concat(keys.filter(k => !missedTwice(user, k)));
   }
   // The newest first: the day it was learned, then its class, then its place in the class.
@@ -77,8 +80,9 @@
      classes' (learned in the last two days, the newest first) and older ones take turns, so a beginner's first
      classes do not come back in every class while the last one waits. The older ones in the order of L.duePhrases:
      not asked yet, the newest first, then the furthest past their day for their gap. skip: keys already on the list
-     (what the tutor or the learner marked). */
-  function recuerdaKeys(user, today, u, skip) {
+     (what the tutor or the learner marked). can: the page's own test that it can show a phrase (its lesson read, its
+     words filled); one it cannot is passed over and takes nothing of the day's six. */
+  function recuerdaKeys(user, today, u, skip, can) {
     const not = new Set(skip || []), ph = user.ph;
     const keys = due(user, today, u).filter(k => !not.has(k));
     const missed = keys.filter(k => ph[k][4]), rest = keys.filter(k => !ph[k][4]);
@@ -89,6 +93,7 @@
     const out = [];
     for (const k of missed.concat(turns)) {
       if (out.length >= RECUERDA) break;
+      if (can && !can(k)) continue;
       if (answeredOn(user, k) === today) out.push(k);
       else if (left > 0) { out.push(k); left--; }
     }
@@ -98,9 +103,9 @@
      when fewer than two are due, the lesson's own list (listed: the learner's keys for it) fills in, within the day's
      six. It fills only with a phrase that is due, or was learned today and not asked yet (it may come back once the
      same day, not in every class of that day), never with one answered "me acordé" whose gap has not passed, nor one
-     that sleeps; the newest first. again: a class played again, which takes no due phrases. */
-  function recuerda(user, today, u, marked, listed, again) {
-    const ph = user.ph, dueNow = again ? [] : recuerdaKeys(user, today, u, marked);
+     that sleeps; the newest first. again: a class played again, which takes no due phrases. can: as in recuerdaKeys. */
+  function recuerda(user, today, u, marked, listed, again, can) {
+    const ph = user.ph, dueNow = again ? [] : recuerdaKeys(user, today, u, marked, can);
     const on = new Set((marked || []).concat(dueNow));
     const fill = (listed || []).filter(k => ph[k] && !on.has(k) && !asleep(user, k, u) && (ph[k][2] <= today || (ph[k][0] === today && !answeredOn(user, k))))
       .filter((k, i, a) => a.indexOf(k) === i).sort(newest(user));

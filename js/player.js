@@ -100,7 +100,7 @@
         : user.classes.length && !done ? App.markedForReview(user.classes.length - 1).marked.slice(0, 2) : [];
       P.mk = marked.map(p => p.key);
       const listed = App.uniqueRefs(lesson.review || [], 'phrases');
-      P.rv = cur && cur.rv ? cur.rv : YER.recuerda(user, App.today(), L.unitOf(n), marked.map(p => p.key), listed.map(p => p.key), done);
+      P.rv = cur && cur.rv ? cur.rv : YER.recuerda(user, App.today(), L.unitOf(n), marked.map(p => p.key), listed.map(p => p.key), done, k => !!App.phraseByKey(k));
       P.review = marked.concat(P.rv.map(k => listed.find(p => p.key === k) || App.phraseByKey(k)).filter(Boolean)).slice(0, 4);
       // "¿Escuchaste alguna?" is for another day: minutes after the class that asked, nobody has heard anything yet.
       // Decided as the class starts and kept with it (P.hu): a class picked up after midnight has the same steps.

@@ -139,21 +139,30 @@ test('«Recuerda» fills in from the lesson\'s list: only what is due or new tod
    weeks never came back, and Tu repaso («Repasé mis frases de la semana») held none of its week's own. */
 test('«Recuerda»: the older half moves on with the weeks, and a phrase known well waits its gap (tester A-5)', () => {
   const u = YE.newProfile(), today = day(24);
-  const add = (id, learned, e) => { for (let p = 1; p <= 5; p++) u.ph[id + '.p' + p] = (e || [learned, 1, YE.addDays(learned, 1), 0]).slice(); };
+  const take = (id, learned) => u.classes.push({ lesson: id, date: learned, t: 'x', n: 5 });
+  const add = (id, learned, e) => { take(id, learned); for (let p = 1; p <= 5; p++) u.ph[id + '.p' + p] = (e || [learned, 1, YE.addDays(learned, 1), 0]).slice(); };
   add('soccer-1', day(0), [day(0), 16, day(30), 1]);   // week 1, back four times: its gap has not passed
   add('soccer-2', day(1), [day(1), 8, day(20), 1]);    // week 1, back three times, due four days ago: 1.5 gaps late
   add('soccer-8', day(8), [day(8), 2, day(19), 1]);    // week 2, back once, due five days ago: 3.5 gaps late
   add('soccer-13', day(18)); add('family-14', day(19)); // week 3, not asked since their classes
   add('soccer-17', day(23));                           // week 4, yesterday
+  take('soccer-9', day(9)); take('soccer-10', day(10));
   u.ph['soccer-9.p1'] = [day(9), 1, day(21), 0];      // saved before misses were kept: «Todavía no» three days ago
   u.ph['soccer-10.p2'] = [day(10), 1, day(23), 0, 1]; // «Todavía no» yesterday
+  u.ph['pets-30.p1'] = [day(20), 1, day(21), 0];      // a phrase whose class the learner no longer has
   const due = YE.duePhrases(u, today), at = id => due.findIndex(k => k.startsWith(id + '.'));
+  assert.ok(at('pets-30') > 0 && !R.due(u, today, 4).includes('pets-30.p1'), 'a phrase the page cannot show never takes a place in «Recuerda»');
   assert.ok(at('soccer-1') < 0, 'a phrase known well waits its gap');
   assert.deepStrictEqual(due.slice(0, 3), ['soccer-17.p5', 'soccer-17.p4', 'soccer-17.p3'], 'not asked yet: the newest first, its last phrases first');
   // a phrase of a recent week before one of week 1 remembered several times; among those asked, the furthest past its gap
   assert.ok(at('family-14') < at('soccer-13') && at('soccer-13') < at('soccer-9') && at('soccer-9') < at('soccer-8') && at('soccer-8') < at('soccer-2'), due.join(' '));
   assert.deepStrictEqual(R.recuerdaKeys(u, today, 4), ['soccer-10.p2', 'soccer-17.p1', 'family-14.p5'], '«Todavía no» first, then yesterday\'s and an older one in turns');
   assert.deepStrictEqual(R.recuerdaKeys(u, today, 4, ['soccer-10.p2']), ['soccer-17.p1', 'family-14.p5', 'soccer-17.p2']);
+  // one the page cannot show (its lesson not read, its words not filled) is passed over, taking nothing of the day's six
+  assert.deepStrictEqual(R.recuerdaKeys(u, today, 4, [], k => k !== 'soccer-17.p1'), ['soccer-10.p2', 'family-14.p5', 'soccer-17.p2']);
+  u.rd = [today, 4];
+  assert.deepStrictEqual(R.recuerda(u, today, 4, [], [], false, k => !k.startsWith('soccer-17.')), ['soccer-10.p2', 'family-14.p5'], 'two left of the six, both shown');
+  u.rd = [];
   // a phrase answered «Me acordé» waits its new gap; one answered «Todavía no» is back in the next class
   R.recall(u, 'family-14.p5', true, today); R.recall(u, 'soccer-17.p1', false, today);
   assert.ok(!R.recuerdaKeys(u, today, 4).includes('family-14.p5') && R.recuerdaKeys(u, today, 4)[0] === 'soccer-10.p2' && R.recuerdaKeys(u, today, 4).includes('soccer-17.p1'));

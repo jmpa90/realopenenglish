@@ -129,7 +129,7 @@ function recallCard() {
   if (!ui.rc || ui.rc.day !== today()) {
     if (!lessonsIn) return '';   // made once a day, from the lessons of every class: once they are read (boot.js)
     const u = L.planNext(user, C.cat, C.index).u;   // within the six of a day, from week 1 (js/review.js)
-    const items = R.recuerdaKeys(user, today(), u).map(phraseByKey).filter(Boolean).slice(0, 3);
+    const items = R.recuerdaKeys(user, today(), u, [], k => !!phraseByKey(k)).map(phraseByKey).filter(Boolean).slice(0, 3);
     ui.rc = { day: today(), items, i: 0, shown: false };
   }
   const rc = ui.rc;
