@@ -179,8 +179,9 @@ is cut. At 320×449 with «Muy grande», Tomás's question, what to do and both 
 
 **Accessibility:**
 - **VoiceOver.** Each line says who speaks («Tomás:», «Tú:»). When the answers come, the focus goes to what to do,
-  which says the question with it. After a wrong answer the focus is on the other answer. At the end it is on
-  «Continuar». What a tap did is said in the live line, as in every step.
+  which says the question with it. After a wrong answer the focus is on the other answer; after the right one, on the
+  line it put in the chat, never back on the step's name (tester army, X-5). At the end it is on «Continuar». What a
+  tap did is said in the live line, as in every step.
 - **Reduced motion.** Nothing moves: no line rises, the dots do not bounce, and the page jumps instead of scrolling.
 - **Sound.** No sound effect or haptic is added: an answer, right or wrong, makes none, as in «Practica». «Continuar»
   has the step's sound as everywhere, and «Sonidos» works as before.
@@ -245,8 +246,13 @@ Screenshots (iPhone 13, what the learner sees before any scroll) are in `docs/ux
   the middle of a fade is a colour the contrast rules cannot vouch for.
 - **Screen readers.** What a tap did ("Eso es.", "Esa no es. Prueba con otra.", "Entendida sin ver el español.",
   "Hablaron de otra cosa.") is also said through one live line (`#lessonLive`, `role="status"`), because the step
-  is drawn again and a new live region is not reliably read. The question's listen button is named «Escuchar la
-  pregunta»; "No" of the sound check is named «No, no se oye».
+  is drawn again and a new live region is not reliably read. A word of «Toca las palabras en orden» put in its place
+  is said too, with the line so far, and the focus stays on a word still to place. English in the line is marked as
+  English, and a new screen empties it (tester army, X-1, X-6). What a tap brings in the place of its button («Ver mi
+  frase en inglés», «Ver y escuchar», the tip of «¿Se oye bien?» «No», «Ver en español») takes the focus, so it is read
+  instead of the step's name (X-5). The question's listen button is named «Escuchar la pregunta», a line's of the chat
+  «Escuchar a Tomás» or «Escuchar tu respuesta», any other «Escuchar: » and its phrase (X-8); "No" of the sound check
+  is named «No, no se oye».
 
 ## Tests
 
