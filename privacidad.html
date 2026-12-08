@@ -47,7 +47,7 @@
   <header class="top"><a class="logo" href="/" aria-label="Ya Entendí, inicio"><span aria-hidden="true">Ya</span> <i aria-hidden="true">entendí</i></a></header>
   <main class="card">
     <h1>Política de privacidad</h1>
-    <p class="soft small">Última actualización: 5 de diciembre de 2026</p>
+    <p class="soft small">Última actualización: 8 de diciembre de 2026</p>
 
     <p>Ya Entendí es una página gratuita para practicar inglés. Es un proyecto personal sin fines de lucro: no tiene publicidad, no vende datos y no comparte tus datos para hacer negocios. Aquí te contamos, en simple, qué datos usa y dónde quedan.</p>
 
@@ -63,7 +63,7 @@
     </ul>
     <p>No guardamos tu foto ni pedimos acceso a tu correo, tus contactos ni tus archivos. Junto a tu cuenta guardamos tu perfil y tu avance en las clases, para que no se pierdan si cambias de teléfono.</p>
     <p>Estos datos quedan en servidores de Amazon Web Services (AWS) en Estados Unidos (región us-east-2, Ohio). Las copias de seguridad automáticas pueden conservarlos hasta 35 días después de borrarlos.</p>
-    <p>Usamos cookies solo para mantener tu sesión abierta y para que el inicio de sesión funcione. No hay cookies de seguimiento.</p>
+    <p>Usamos cookies solo para mantener tu sesión abierta y para que el inicio de sesión funcione. No hay cookies de seguimiento. Cuando tocas «Cerrar sesión», esa sesión deja de valer también en nuestro servidor: guardamos una huella de ella (no la sesión misma) hasta el día en que habría vencido, 30 días como máximo.</p>
 
     <h2>Correos</h2>
     <p>Por ahora Ya Entendí no envía correos. Cuando empiece, funcionará así:</p>
@@ -75,14 +75,24 @@
       <li><b>Qué guardamos.</b> Tu dirección, qué correos elegiste y cuándo dijiste que sí o que no (para poder mostrar que lo pediste). Para el ánimo semanal, las últimas frases de tus clases, tu nombre y cuántos días practicaste esa semana.</li>
       <li><b>Quién los envía.</b> Amazon SES, de Amazon Web Services, en Estados Unidos: recibe tu dirección y el contenido de cada correo solo para entregarlo. Quien administra Ya Entendí recibe una copia del correo de confirmación y de los avisos de clases propias, para revisar que lleguen bien.</li>
     </ul>
-    <p><b>Cómo dejar de recibirlos:</b> cada correo trae el enlace «Dejar de recibir», que funciona con un toque y sin iniciar sesión. También puedes apagarlos en «Sobre mí» → «Correos», o en la página «Elegir qué correos recibo» que aparece al final de cada correo.</p>
+    <p><b>Cómo dejar de recibirlos:</b> cada correo trae el enlace «Dejar de recibir», que abre una página con un botón, sin iniciar sesión. También puedes apagarlos en «Sobre mí» → «Correos», o en la página «Elegir qué correos recibo» que aparece al final de cada correo.</p>
     <p>Si un correo nuestro rebota o lo marcas como spam, dejamos de escribir a esa dirección. Para recordarlo guardamos una huella cifrada de la dirección (no la dirección misma), también después de que borres tu cuenta, solo para no volver a escribirle.</p>
 
     <h2>Clases nuevas escritas con IA</h2>
-    <p>Si escribes un interés para el que aún no hay clases, ese texto (por ejemplo, «me gusta la astronomía») puede enviarse a la API de Claude, de Anthropic, para escribir clases nuevas sobre ese tema. Se envía <b>solo el texto del interés</b>, sin tu nombre, tu correo ni otro dato tuyo. Las clases que resultan quedan disponibles para todas las personas con ese interés. Para evitar abusos, contamos cuántas solicitudes llegan desde cada conexión usando una versión cifrada de tu dirección IP, que se borra a los pocos días.</p>
+    <p>Si escribes un interés para el que aún no hay clases, ese texto (por ejemplo, «me gusta la astronomía») puede enviarse a la API de Claude, de Anthropic, para escribir clases nuevas sobre ese tema. A Claude se envía <b>solo el texto del interés</b>, sin tu nombre, tu correo ni otro dato tuyo. Las clases que resultan quedan disponibles para todas las personas con ese interés.</p>
+    <p>Junto con el interés, la página nos manda un número al azar que tu teléfono inventa y guarda la primera vez. No lleva tu nombre ni nada tuyo: solo nos deja contar cuántos pedidos llegan de un mismo teléfono en el día (lo explicamos en «Para evitar abusos», más abajo).</p>
 
     <h2>Tu clase con ChatGPT</h2>
-    <p>Cuando tocas el botón para abrir ChatGPT, eres tú quien lleva el texto de la clase a ChatGPT (se abre chatgpt.com con el texto y además se copia). Ese texto puede incluir tu nombre, tu nivel y las frases de tus clases. Desde ese momento, lo que pasa en ChatGPT queda en tu cuenta de OpenAI y se rige por los términos y la política de privacidad de OpenAI, no por los nuestros.</p>
+    <p>Cuando tocas el botón para abrir ChatGPT, eres tú quien lleva el texto de la clase a ChatGPT: se abre una dirección de chatgpt.com que lleva el texto completo dentro (y además se copia). Ese texto puede incluir:</p>
+    <ul>
+      <li>tu nombre o apodo, tu nivel y la semana del curso;</li>
+      <li>las frases de tu clase, con lo que significan;</li>
+      <li>lo que contaste de ti en la página (va como «Lo que conté de mí»);</li>
+      <li>los nombres que diste en tus respuestas (por ejemplo, de tu mascota o de alguien de tu familia), cada uno con «él» o «ella»;</li>
+      <li>cómo quieres que te hable, si lo elegiste: «Háblame en femenino» o «en masculino», «Trátame de usted» o «de tú»;</li>
+      <li>lo último que te anotó tu profe en ChatGPT, si lo pegaste aquí.</li>
+    </ul>
+    <p>Como va dentro de la dirección, ese texto también puede quedar en el historial de tu navegador. Desde ese momento, lo que pasa en ChatGPT queda en tu cuenta de OpenAI y se rige por los términos y la política de privacidad de OpenAI, no por los nuestros.</p>
 
     <h2>Tu voz</h2>
     <ul>
@@ -91,7 +101,7 @@
     </ul>
 
     <h2>Recordatorio diario</h2>
-    <p>Es opcional y lo activas tú en «Sobre mí». Si lo activas, guardamos solo lo que tu teléfono nos entrega para poder avisarte y la hora que elegiste. El aviso pasa por el servicio de notificaciones de tu teléfono (Apple, Google o Mozilla), que solo recibe el texto del aviso. Al desactivarlo, se borra.</p>
+    <p>Es opcional y lo activas tú en «Sobre mí». Si lo activas, guardamos solo la dirección de avisos que tu teléfono nos entrega, la hora que elegiste y tu zona horaria. El aviso pasa por el servicio de notificaciones de tu teléfono (Apple, Google o Mozilla), que recibe un aviso vacío: el texto lo escribe tu propio teléfono. Al desactivarlo se borra, y también si ese servicio nos dice que la dirección ya no existe o la rechaza tres días seguidos.</p>
 
     <h2 id="lo-que-contamos">Lo que contamos</h2>
     <p>Para saber si el curso le sirve a la gente y en qué parte se complica, la página cuenta algunas cosas, <b>sin saber quién eres</b>. Funciona así:</p>
@@ -102,6 +112,13 @@
       <li>En el servidor cada aviso solo suma 1 a un contador del día (por ejemplo, «clases terminadas de fútbol: 37»). No guardamos tu dirección IP. Para evitar abusos, contamos cuántos avisos llegan desde cada conexión en el día con una versión cifrada de la dirección, que cambia cada día y se borra a los dos días.</li>
       <li>Los contadores se borran solos a los 400 días. Solo el administrador del sitio los ve, en una página privada.</li>
       <li>Si tu navegador tiene activado «No rastrear» o «Control Global de Privacidad» (GPC), la página no manda nada.</li>
+    </ul>
+
+    <h2 id="abusos">Para evitar abusos</h2>
+    <p>Para que nadie pueda llenar el sitio de pedidos, contamos cuántos llegan de cada conexión: los de clases nuevas, los del recordatorio y los avisos de «Lo que contamos». <b>No guardamos tu dirección IP.</b> Guardamos una huella de ella hecha con una clave secreta, que sin esa clave no sirve para saber cuál era la dirección. Igual con el número al azar de tu teléfono.</p>
+    <ul>
+      <li>Las huellas de los pedidos de clases nuevas y del recordatorio se borran solas a los 3 días. Las copias de seguridad automáticas de nuestra base de datos pueden conservarlas hasta 35 días.</li>
+      <li>La de «Lo que contamos» cambia cada día y se borra a los 2 días, sin copias de seguridad.</li>
     </ul>
 
     <h2>Lo que no hacemos</h2>
