@@ -86,7 +86,7 @@ async function builtLesson(id, fresh) {
   const later = b.u >= R.FROM_UNIT;   // weeks 1 to 3: Tu repaso and Tu minuto as built for them (js/review.js)
   if (b.b !== 'minuto') {
     const seen = new Set();
-    for (const key of b.b === 'vuelta' ? R.vueltaKeys(user) : later ? R.repasoKeys(user, today(), b.u) : L.repasoKeys(user, today())) {
+    for (const key of b.b === 'vuelta' ? R.vueltaKeys(user) : later ? R.repasoKeys(user, today(), b.u) : L.repasoKeys(user, today(), b.u)) {
       const f = phraseByKey(key);
       if (f && !seen.has(f.key) && out.review.length < (light ? R.VUELTA_LIGHT.recall : 6)) { seen.add(f.key); out.review.push(refOf(f, 'phrases')); }
     }

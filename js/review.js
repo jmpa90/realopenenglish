@@ -8,9 +8,12 @@
      - at most six of their phrases come back in a day, whatever is due: nothing piles up;
      - a phrase known well (a gap of 32 days or more) sleeps until week 12, where the story wakes it;
      - "Recuerda", at the start of a class, from week 1: what was marked, then due phrases from any topic, a phrase
-       answered "todavía no" first and the latest classes' taking turns with the ones due longest ago; the lesson's
-       own list only fills in, and never with a phrase whose gap has not passed (the coordinator's decision of
-       5 Dec 2026, on the owner's "we're at class 6 and it keeps reviewing things from class one");
+       answered "todavía no" first and the latest classes' taking turns with older ones; the lesson's own list only
+       fills in, and never with a phrase whose gap has not passed (the coordinator's decision of 5 Dec 2026, on the
+       owner's "we're at class 6 and it keeps reviewing things from class one"). The older ones: those not asked yet
+       since their class, the newest first, then the ones furthest past their day for their gap (L.duePhrases);
+       Tu repaso takes the week's own and the ones that waited longest (tester A-5, 8 Dec 2026: the older half had
+       stayed on weeks 1 and 2, and half the phrases of later weeks never came back);
      - a phrase missed twice in a row comes back in Tu minuto with its Spanish in sight;
      - after two weeks away the first class is "De vuelta": phrases they knew best, nothing new, no word about
        the days missed; then the class they were at. In weeks 1 to 3 it is lighter (VUELTA_LIGHT), because the
@@ -59,7 +62,7 @@
   const missedTwice = (user, key) => ((user.ph[key] || [])[4] || 0) >= 2;
   // Week 12 tells the whole story, so nothing sleeps there.
   const asleep = (user, key, u) => (u || 0) < L.LAST_UNIT && ((user.ph[key] || [])[1] || 0) >= SLEEP_GAP;
-  /* The due phrases that are awake, the one due longest ago first; phrases missed twice in a row before the rest. */
+  /* The due phrases that are awake, in the order of L.duePhrases; phrases missed twice in a row before the rest. */
   function due(user, today, u) {
     const keys = L.duePhrases(user, today).filter(k => !asleep(user, k, u));
     return keys.filter(k => missedTwice(user, k)).concat(keys.filter(k => !missedTwice(user, k)));
@@ -71,9 +74,10 @@
   };
   /* "Recuerda": up to three due phrases from any topic, within what is left of the day's six. First the ones answered
      "todavía no" (back in the next class, even the same day: they are among the day's six already); then the latest
-     classes' (learned in the last two days, the newest first) and the ones due longest ago take turns, so a
-     beginner's first classes do not come back in every class while the last one waits. skip: keys already on the
-     list (what the tutor or the learner marked). */
+     classes' (learned in the last two days, the newest first) and older ones take turns, so a beginner's first
+     classes do not come back in every class while the last one waits. The older ones in the order of L.duePhrases:
+     not asked yet, the newest first, then the furthest past their day for their gap. skip: keys already on the list
+     (what the tutor or the learner marked). */
   function recuerdaKeys(user, today, u, skip) {
     const not = new Set(skip || []), ph = user.ph;
     const keys = due(user, today, u).filter(k => !not.has(k));
@@ -103,10 +107,10 @@
     const room = Math.min(2 - dueNow.length, budget(user, today) - dueNow.filter(k => answeredOn(user, k) !== today).length);
     return dueNow.concat(fill.slice(0, Math.max(0, room)));
   }
-  /* Tu repaso from week 4: as L.repasoKeys (due ones, old and new in turns, then the newest learned), without the
-     phrases that sleep. */
+  /* Tu repaso from week 4: as L.repasoKeys (the week's own and the older ones that waited longest, two and one in
+     turns, then the newest learned), without the phrases that sleep. */
   function repasoKeys(user, today, u) {
-    const keys = L.repasoKeys(user, today), awake = keys.filter(k => !asleep(user, k, u));
+    const keys = L.repasoKeys(user, today, u), awake = keys.filter(k => !asleep(user, k, u));
     return awake.concat(keys.filter(k => asleep(user, k, u)));   // sleeping ones only if nothing else is left
   }
   /* Tu minuto from week 4: the phrases missed twice in a row come first (three at most; the page shows their

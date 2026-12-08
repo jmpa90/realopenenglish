@@ -38,8 +38,11 @@ test('at most six phrases come back in a day, whatever is due', () => {
   assert.strictEqual(R.due(u, today, 5).length, 12, 'everything is due after a month');
   assert.strictEqual(R.budget(u, today), 6);
   assert.strictEqual(R.recuerdaKeys(u, today, 5).length, 3, 'three at the start of a class');
-  assert.deepStrictEqual(R.recuerdaKeys(u, today, 5), ['soccer-1.p1', 'soccer-1.p2', 'soccer-1.p3'], 'the ones due longest ago');
-  assert.deepStrictEqual(R.recuerdaKeys(u, today, 5, ['soccer-1.p1']), ['soccer-1.p2', 'soccer-1.p3', 'soccer-2.p1'], 'never one already on the list');
+  // None asked yet: «Recuerda» takes the newest class first, its last phrases first (its first three come back in Tu
+  // minuto too); Tu repaso takes the ones that waited longest (tester A-5).
+  assert.deepStrictEqual(R.recuerdaKeys(u, today, 5), ['family-1.p3', 'family-1.p2', 'family-1.p1'], 'the newest not asked yet');
+  assert.deepStrictEqual(R.recuerdaKeys(u, today, 5, ['family-1.p3']), ['family-1.p2', 'family-1.p1', 'soccer-3.p3'], 'never one already on the list');
+  assert.deepStrictEqual(R.repasoKeys(u, today, 5).slice(0, 3), ['soccer-1.p1', 'soccer-1.p2', 'soccer-1.p3'], 'Tu repaso: the ones that waited longest');
   for (const k of ['soccer-1.p1', 'soccer-1.p2', 'soccer-1.p3', 'soccer-2.p1']) R.recall(u, k, true, today);
   assert.strictEqual(R.budget(u, today), 2);
   assert.strictEqual(R.recuerdaKeys(u, today, 5).length, 2);
@@ -108,9 +111,10 @@ test('«Recuerda» from week 1: what is due, the latest classes first; class 1 d
     for (const c of shown) { for (const x of c.row) (perDay[c.d] = perDay[c.d] || new Set()).add(x.key); assert.ok(c.row.length <= R.RECUERDA, at + 'class ' + c.k); }
     for (const [d, keys] of Object.entries(perDay)) assert.ok(keys.size <= R.DAY_CAP, `${at}${keys.size} phrases on ${d}`);
   }
-  // before: class 1's phrases came back in classes 2, 3, 4 and 5 of pets; now one of them a class at most, after its gap
+  // before 5 Dec: class 1's phrases came back in classes 2, 3, 4 and 5 of pets; then one of them a class at most, after
+  // its gap ([4, 1, 4] in class 5); since tester A-5 the older half takes the newest not asked yet, class 2's last one
   const { shown } = weekOne('pets', k => day(k - 1), []);
-  assert.deepStrictEqual(shown.map(c => c.row.map(x => of(x.key))), [[], [1, 1, 1], [2, 2, 2], [3, 1, 3], [4, 1, 4]]);
+  assert.deepStrictEqual(shown.map(c => c.row.map(x => of(x.key))), [[], [1, 1, 1], [2, 2, 2], [3, 1, 3], [4, 2, 4]]);
 });
 test('«Recuerda» fills in from the lesson\'s list: only what is due or new today, the newest first, never twice a day', () => {
   const u = learner(['pets-1']), d1 = day(0);
@@ -129,6 +133,97 @@ test('«Recuerda» fills in from the lesson\'s list: only what is due or new tod
   assert.deepStrictEqual(R.recuerda(u, d2, 1, [], ['pets-2.p3'], true), ['pets-2.p3'], 'a class played again takes no due phrase, only its own list');
   u.ph['pets-2.p3'][1] = 32;
   assert.ok(!R.recuerda(u, d2, 1, [], ['pets-2.p3'], true).length, 'a phrase that sleeps does not fill in');
+});
+/* Tester A-5 (8 Dec 2026), the owner's question of 5 Dec ("class 6 and it keeps reviewing class one: is that
+   right?"): the older half of «Recuerda» stayed on weeks 1 and 2 from week 3 to week 7, half the phrases of later
+   weeks never came back, and Tu repaso («Repasé mis frases de la semana») held none of its week's own. */
+test('«Recuerda»: the older half moves on with the weeks, and a phrase known well waits its gap (tester A-5)', () => {
+  const u = YE.newProfile(), today = day(24);
+  const add = (id, learned, e) => { for (let p = 1; p <= 5; p++) u.ph[id + '.p' + p] = (e || [learned, 1, YE.addDays(learned, 1), 0]).slice(); };
+  add('soccer-1', day(0), [day(0), 16, day(30), 1]);   // week 1, back four times: its gap has not passed
+  add('soccer-2', day(1), [day(1), 8, day(20), 1]);    // week 1, back three times, due four days ago: 1.5 gaps late
+  add('soccer-8', day(8), [day(8), 2, day(19), 1]);    // week 2, back once, due five days ago: 3.5 gaps late
+  add('soccer-13', day(18)); add('family-14', day(19)); // week 3, not asked since their classes
+  add('soccer-17', day(23));                           // week 4, yesterday
+  u.ph['soccer-9.p1'] = [day(9), 1, day(21), 0];      // saved before misses were kept: «Todavía no» three days ago
+  u.ph['soccer-10.p2'] = [day(10), 1, day(23), 0, 1]; // «Todavía no» yesterday
+  const due = YE.duePhrases(u, today), at = id => due.findIndex(k => k.startsWith(id + '.'));
+  assert.ok(at('soccer-1') < 0, 'a phrase known well waits its gap');
+  assert.deepStrictEqual(due.slice(0, 3), ['soccer-17.p5', 'soccer-17.p4', 'soccer-17.p3'], 'not asked yet: the newest first, its last phrases first');
+  // a phrase of a recent week before one of week 1 remembered several times; among those asked, the furthest past its gap
+  assert.ok(at('family-14') < at('soccer-13') && at('soccer-13') < at('soccer-9') && at('soccer-9') < at('soccer-8') && at('soccer-8') < at('soccer-2'), due.join(' '));
+  assert.deepStrictEqual(R.recuerdaKeys(u, today, 4), ['soccer-10.p2', 'soccer-17.p1', 'family-14.p5'], '«Todavía no» first, then yesterday\'s and an older one in turns');
+  assert.deepStrictEqual(R.recuerdaKeys(u, today, 4, ['soccer-10.p2']), ['soccer-17.p1', 'family-14.p5', 'soccer-17.p2']);
+  // a phrase answered «Me acordé» waits its new gap; one answered «Todavía no» is back in the next class
+  R.recall(u, 'family-14.p5', true, today); R.recall(u, 'soccer-17.p1', false, today);
+  assert.ok(!R.recuerdaKeys(u, today, 4).includes('family-14.p5') && R.recuerdaKeys(u, today, 4)[0] === 'soccer-10.p2' && R.recuerdaKeys(u, today, 4).includes('soccer-17.p1'));
+});
+test('Tu repaso: four of the week\'s own phrases, its classes in turns, and two older ones that waited longest (tester A-5)', () => {
+  const u = YE.newProfile(), today = day(30), B = require('../js/bitacora.js');
+  const take = (id, d) => { u.classes.push({ lesson: id, date: d, t: 'x', n: 5 }); for (let p = 1; p <= 5; p++) YE.learn(u, id + '.p' + p, d); };
+  take('soccer-1', day(0)); take('soccer-19', day(25)); take('soccer-21', day(28)); take('daily-life-22', day(29));
+  ['p1', 'p2', 'p3'].forEach(p => { R.recall(u, 'soccer-1.' + p, true, day(1)); R.recall(u, 'soccer-1.' + p, true, day(4)); R.recall(u, 'soccer-1.' + p, true, day(12)); });
+  ['p1', 'p2'].forEach(p => R.recall(u, 'soccer-21.' + p, true, day(29)));   // class 1's first two came back in class 2
+  const six = R.repasoKeys(u, today, 5).slice(0, 6), week5 = k => /-2[12]\./.test(k);
+  assert.deepStrictEqual(six.map(week5), [true, true, false, true, true, false], six.join(' '));
+  assert.deepStrictEqual(six.filter(week5), ['soccer-21.p5', 'daily-life-22.p5', 'soccer-21.p4', 'daily-life-22.p4'], 'the week\'s, its two classes in turns');
+  // the older ones: never asked since week 1 (30 days), before week 4's not asked yet (5 days) or week 1's known well
+  assert.deepStrictEqual(six.filter(k => !week5(k)), ['soccer-1.p4', 'soccer-1.p5']);
+  assert.strictEqual(B.lineOf('repaso-u5'), 'Repasé mis frases de la semana.', 'what its stamp says, now true');
+  // weeks 1 to 3 (L.repasoKeys, as the page calls it there): the same, the week given or not
+  assert.deepStrictEqual(YE.repasoKeys(u, today, 5).slice(0, 6), six);
+  assert.deepStrictEqual(YE.repasoKeys(u, today).slice(0, 6), six);
+});
+/* Twelve weeks of a learner who takes one class a day (Sundays off) and always says «Me acordé», as the page plays
+   them: «Recuerda» in every lesson, Tu repaso (six from memory), Tu minuto and the reviews of weeks 1 and 2 (six of the
+   week, three from memory). What came back, by the week it was learned in. */
+function twelveWeeks(per) {
+  const u = YE.newProfile(), back = {}, older = {}, repasoOwn = [], weekOf = k => YE.unitOf(YE.lessonParts(k.slice(0, k.lastIndexOf('.'))).n);
+  let d = '2026-11-23';   // a Monday
+  const came = (keys, w) => keys.forEach(k => (back[k] = back[k] || []).push({ w, d }));
+  for (let w = 1; w <= 12; w++) for (const st of YE.unitSteps(w)) {
+    if (st.b || YE.CHECKPOINTS[st.n]) {
+      let keys;
+      if (st.b === 'repaso') { keys = (w >= R.FROM_UNIT ? R.repasoKeys(u, d, w) : YE.repasoKeys(u, d, w)).slice(0, 6); repasoOwn.push(keys.filter(k => weekOf(k) === w).length); }
+      else keys = YE.minuteSet((w >= R.FROM_UNIT ? R.minutoRefs(u, w) : YE.minutoRefs(u, w)).map(r => r.lesson + '.' + r.phrase).filter((k, i, a) => u.ph[k] && a.indexOf(k) === i).slice(0, 12).map(key => ({ key, own: false })), 6);
+      (st.b === 'repaso' ? keys : keys.slice(0, Math.ceil(keys.length / 2))).forEach(k => R.recall(u, k, true, d));
+      came(keys, w);
+      u.classes.push({ lesson: st.id || 'soccer-' + st.n, date: d, t: 'x', n: 6 });
+    } else {
+      const id = (w <= 2 || YE.strandOf(st.n) === 'topic' ? 'soccer-' : 'daily-life-') + st.n, keys = R.recuerda(u, d, w, [], [], false);
+      assert.ok(keys.length <= R.RECUERDA, d + ': ' + keys);
+      keys.forEach(k => { R.recall(u, k, true, d); if (YE.daysBetween(u.ph[k][0], d) > R.FRESH_DAYS) (older[w] = older[w] || []).push(weekOf(k)); });
+      came(keys, w);
+      u.classes.push({ lesson: id, date: d, t: 'x', n: per });
+      for (let p = 1; p <= per; p++) YE.learn(u, id + '.p' + p, d);
+    }
+    d = YE.addDays(d, YE.parseDay(d).getDay() === 6 ? 2 : 1);
+  }
+  return { u, back, older, repasoOwn, weekOf };
+}
+test('twelve weeks at three and five phrases a class: nearly all come back, each week alike, weeks 1 and 2 still and less (tester A-5)', () => {
+  for (const per of [3, 5]) {
+    const { u, back, older, repasoOwn, weekOf } = twelveWeeks(per), keys = Object.keys(u.ph), at = `${per} a class: `;
+    // before: 16 of 138 (three a class) and 74 of 230 (five) learned before week 12 never came back
+    const never = keys.filter(k => weekOf(k) < 12 && !back[k]);
+    assert.ok(never.length <= (per === 3 ? 0 : 23), at + never.length + ' never came back: ' + never.slice(0, 8));
+    // each week's phrases come back about as often (before: weeks 1 and 2 1.4 to 1.6 times as often as the most of
+    // weeks 3 to 8, and weeks 5 to 11 0.75 a phrase at five a class)
+    const rate = w => { const ks = keys.filter(k => weekOf(k) === w); return ks.reduce((s, k) => s + (back[k] || []).length, 0) / ks.length; };
+    for (let w = 1; w <= 11; w++) assert.ok(rate(w) >= (per === 3 ? 1.4 : 1), `${at}week ${w}: ${rate(w)}`);
+    assert.ok(Math.max(rate(1), rate(2)) <= 1.25 * Math.max(...[3, 4, 5, 6, 7, 8].map(rate)), at + 'weeks 1 and 2 do not take the place of the others');
+    // weeks 1 and 2 still come back from week 5 on, but «Recuerda»'s older half is mostly the weeks just before
+    const late = keys.filter(k => weekOf(k) <= 2).reduce((s, k) => s + back[k].filter(x => x.w >= 5).length, 0);
+    const old = [5, 6, 7, 8, 9, 10, 11, 12].reduce((a, w) => a.concat(older[w] || []), []);
+    assert.ok(late >= 8 && old.filter(w => w <= 2).length * 4 <= old.length, `${at}${late} back from week 5; «Recuerda» older: ${old}`);
+    assert.ok(repasoOwn.every(n => n === 4), at + 'Tu repaso, the week\'s own of six: ' + repasoOwn);
+    // at three a class, back after a few days, then a week or two, then longer (medians in days)
+    if (per === 3) {
+      const gaps = [0, 1, 2].map(i => keys.filter(k => back[k] && back[k].length > i).map(k => YE.daysBetween(i ? back[k][i - 1].d : u.ph[k][0], back[k][i].d)).sort((a, b) => a - b));
+      const mid = gaps.map(g => g[Math.floor(g.length / 2)]);
+      assert.ok(mid[0] <= 3 && mid[1] >= 4 && mid[1] <= 14 && mid[2] >= 14, 'spacing: ' + mid);
+    }
+  }
 });
 test('a phrase known well sleeps until week 12, and one missed twice comes first', () => {
   const u = learner(['soccer-1', 'soccer-2']);

@@ -770,26 +770,37 @@
       e[1] = Math.min(e[1] * 2, 64); e[2] = addDays(today, e[1]);   // a hit doubles its gap
     } else { e[1] = 1; e[2] = today; }                              // a miss returns next time
   }
-  /* Tu repaso (plan 3.1, day 3): the learner's own phrases, the due ones first (earliest due day first), then the
-     newest learned. Keys "lesson.p1"; the page keeps the first six it can show. Due ones of the last seven days and
-     older due ones take turns. */
-  function repasoKeys(user, today) {
-    // Due phrases of this week and older ones take turns, so the review mixes the new with the old.
-    const due0 = duePhrases(user, today), recent = due0.filter(k => daysBetween(user.ph[k][0], today) <= 7), old = due0.filter(k => !recent.includes(k));
-    const due = [];
-    for (let i = 0; i < Math.max(recent.length, old.length); i++) { if (old[i]) due.push(old[i]); if (recent[i]) due.push(recent[i]); }
-    const rest = Object.keys(user.ph).filter(k => !due.includes(k));
-    rest.sort((a, b) => (user.ph[a][0] < user.ph[b][0] ? 1 : user.ph[a][0] > user.ph[b][0] ? -1 : 0));
+  /* Tu repaso (plan 3.1, day 3), «Repasé mis frases de la semana»: two due phrases of the week's own classes, then one
+     older, and again (four and two in its six). The week's: its classes in order, taking turns, each in the order of
+     duePhrases. The older: the ones furthest past their day for their gap first (lateOf), so the one that waited
+     longest for its first time back, or a phrase of the first weeks well known and long unasked, comes back here while
+     «Recuerda» takes the newest (tester A-5, 8 Dec 2026: it held none of the week's own and the oldest weeks only).
+     Then the rest, the newest learned first. u: the week (else the one of the learner's latest lesson). Keys
+     "lesson.p1"; the page keeps the first six it can show. */
+  function repasoKeys(user, today, u) {
+    const ph = user.ph, cls = k => k.slice(0, k.lastIndexOf('.')), last = user.classes.slice().reverse().find(c => lessonParts(c.lesson).n > 0);
+    const week = u || (last ? unitOf(lessonParts(last.lesson).n) : 0);
+    const ofWeek = k => { const n = lessonParts(cls(k)).n; return n > 0 && !CHECKPOINTS[n] && unitOf(n) === week; };
+    const due0 = duePhrases(user, today), by = new Map();
+    due0.filter(ofWeek).sort((a, b) => placeOf(a)[0] - placeOf(b)[0]).forEach(k => { if (!by.has(cls(k))) by.set(cls(k), []); by.get(cls(k)).push(k); });
+    const mine = [];
+    for (let r = 0; [...by.values()].some(l => l.length > r); r++) for (const l of by.values()) if (l[r]) mine.push(l[r]);
+    const older = due0.filter(k => !ofWeek(k)).sort(furthest(ph, today)), due = [];
+    while (mine.length || older.length) for (const want of [mine, mine, older]) { const from = want.length ? want : want === mine ? older : mine; if (from.length) due.push(from.shift()); }
+    const rest = Object.keys(ph).filter(k => !due.includes(k));
+    rest.sort((a, b) => (ph[a][0] < ph[b][0] ? 1 : ph[a][0] > ph[b][0] ? -1 : 0));
     return due.concat(rest);
   }
   // The learner's lesson classes of a unit, in the order of the week.
   const unitClasses = (user, u) => user.classes.filter(c => { const n = lessonParts(c.lesson).n; return n >= 1 && unitOf(n) === u && !CHECKPOINTS[n]; })
     .sort((a, b) => lessonParts(a.lesson).n - lessonParts(b.lesson).n);
   /* Tu minuto (plan 3.1, day 6): the core phrases of the week's classes in order, then older ones, newest first,
-     one per class. The page keeps the first twelve it can show. */
+     one per class. Within a class, one not asked since its class first (minuteSet keeps the order), so the week's
+     minute brings back what nothing else did yet (tester A-5). The page keeps the first twelve it can show. */
   function minutoRefs(user, u) {
     const refs = [], core = c => ['p1', 'p2', 'p3'].slice(0, Math.min(3, c.n || 3));
-    for (const c of unitClasses(user, u)) for (const p of core(c)) refs.push({ lesson: c.lesson, phrase: p });
+    const asked = (c, p) => { const e = user.ph[c.lesson + '.' + p]; return !e || askedYet(e) ? 1 : 0; };
+    for (const c of unitClasses(user, u)) for (const p of core(c).sort((a, b) => asked(c, a) - asked(c, b))) refs.push({ lesson: c.lesson, phrase: p });
     for (const c of user.classes.slice().reverse()) {
       const n = lessonParts(c.lesson).n;
       if (n >= 1 && unitOf(n) < u && !CHECKPOINTS[n]) refs.push({ lesson: c.lesson, phrase: 'p1' });
@@ -829,8 +840,28 @@
     for (const q of ['q1', 'q2', 'q3']) for (const c of cs) out.push({ lesson: c.lesson, question: q });
     return out;
   }
-  const duePhrases = (user, today) => Object.keys(user.ph).filter(k => user.ph[k][2] <= today)
-    .sort((a, b) => (user.ph[a][2] < user.ph[b][2] ? -1 : user.ph[a][2] > user.ph[b][2] ? 1 : 0));
+  /* The order phrases come back in (tester A-5, 8 Dec 2026). Before, the one due longest ago came first: a
+     beginner's first two weeks stayed at the head of the queue for weeks while the phrases of weeks 4 to 6 never came
+     back. A phrase was asked once it was answered (a gap of 2 or more, or misses; a miss from before misses were kept
+     left its due day off the day after it was learned). */
+  const askedYet = e => e[1] > 1 || !!e[4] || e[2] !== addDays(e[0], 1);
+  // How late it is, in its own gaps: since its last answer over its gap (the day due less the gap, by the doubling
+  // rule); a phrase never asked, the days since it was learned. Two gaps late is as late for a phrase of week 1 known
+  // well (a gap of 16) as for a phrase of last week answered once (a gap of 2).
+  const lateOf = (e, today) => (daysBetween(e[2], today) + e[1]) / e[1];
+  const placeOf = k => { const i = k.lastIndexOf('.'); return [lessonParts(k.slice(0, i)).n, +k.slice(i + 2) || 0]; };
+  // The furthest past its day first; then the smaller gap (fewer times back), the oldest, the week's order.
+  const furthest = (ph, today) => (a, b) => lateOf(ph[b], today) - lateOf(ph[a], today) || ph[a][1] - ph[b][1]
+    || (ph[a][0] < ph[b][0] ? -1 : ph[a][0] > ph[b][0] ? 1 : 0) || placeOf(a)[0] - placeOf(b)[0] || placeOf(a)[1] - placeOf(b)[1];
+  /* The due phrases, in the order «Recuerda» (js/review.js) takes the older ones: first those not asked yet since
+     their class, the newest first, and of one class its last phrases first (the first three come back in Tu minuto
+     too); then those asked before, the furthest past their day for their gap first. So the queue moves on with the
+     weeks and the first ones wait their gap like any other; Tu repaso takes the ones that waited longest. */
+  function duePhrases(user, today) {
+    const ph = user.ph, keys = Object.keys(ph).filter(k => ph[k][2] <= today);
+    const newest = (a, b) => (ph[a][0] < ph[b][0] ? 1 : ph[a][0] > ph[b][0] ? -1 : 0) || placeOf(b)[0] - placeOf(a)[0] || placeOf(b)[1] - placeOf(a)[1];
+    return keys.filter(k => !askedYet(ph[k])).sort(newest).concat(keys.filter(k => askedYet(ph[k])).sort(furthest(ph, today)));
+  }
   const recalled7 = user => Object.keys(user.ph).filter(k => user.ph[k][3]).length;
 
   /* ---------- The companion animal and its keepsakes (plan, section 10; docs/avatars.md) ----------

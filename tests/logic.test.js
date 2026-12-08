@@ -980,19 +980,26 @@ test('weeks: soccer and family take their strands; daily-life fills the rest; no
   assert.deepStrictEqual([YE.planNext(f1, cat, old).finished, YE.planNext(f1, cat, old).u], [true, 3]);
   assert.strictEqual(YE.planNext(f1, cat, week3).fallback, 'daily-life', 'Formula 1 goes on in daily-life');
 });
-test('weeks: Tu repaso mixes due phrases of this week and older ones; Tu minuto takes the week in order', () => {
+test('weeks: Tu repaso holds the week\'s own phrases, older ones in turns; Tu minuto takes the week in order', () => {
   const u = doneWithUnits12(['soccer', 'family']);
   walk(u, ['soccer-13', 'family-14']);
   for (const c of u.classes) for (const p of ['p1', 'p2', 'p3']) YE.learn(u, YE.phraseKey(c.lesson, p), c.lesson.endsWith('-13') || c.lesson.endsWith('-14') ? '2026-12-02' : '2026-11-01');
-  const keys = YE.repasoKeys(u, '2026-12-03');
+  const keys = YE.repasoKeys(u, '2026-12-03', 3), ofWeek = k => /-1[34]\./.test(k);
   assert.strictEqual(keys.length, Object.keys(u.ph).length);
-  assert.ok(/-1[34]\./.test(keys[1]) && !/-1[34]\./.test(keys[0]), 'old and new take turns: ' + keys.slice(0, 4));
+  // «Repasé mis frases de la semana» (tester A-5: it held none of them): two of the week, one older, and again; the
+  // week's classes take turns
+  assert.deepStrictEqual(keys.slice(0, 6).map(ofWeek), [true, true, false, true, true, false], 'the week and older ones in turns: ' + keys.slice(0, 6));
+  assert.deepStrictEqual(keys.slice(0, 6).filter(ofWeek).map(k => k.split('.')[0]), ['soccer-13', 'family-14', 'soccer-13', 'family-14']);
+  assert.deepStrictEqual(YE.repasoKeys(u, '2026-12-03'), keys, 'without the week given: the week of the latest lesson');
   assert.deepStrictEqual(YE.unitQuestions(u, 3).slice(0, 3), [{ lesson: 'soccer-13', question: 'q1' }, { lesson: 'family-14', question: 'q1' }, { lesson: 'soccer-13', question: 'q2' }]);
   walk(u, ['repaso-u3', 'soccer-15', 'family-16']);
   const refs = YE.minutoRefs(u, 3);
   assert.deepStrictEqual(refs.slice(0, 4).map(r => r.lesson + '.' + r.phrase), ['soccer-13.p1', 'soccer-13.p2', 'soccer-13.p3', 'family-14.p1']);
   assert.ok(refs.length >= 12 && refs.slice(12).every(r => r.phrase === 'p1'), 'then older classes, one phrase each');
   assert.ok(!refs.some(r => r.lesson === 'repaso-u3' || /-(6|12)$/.test(r.lesson)), 'never a built class or a checkpoint');
+  // within a class, a phrase not asked since its class first (tester A-5): the minute brings back what nothing else did
+  YE.recallResult(u, 'soccer-13.p1', true, '2026-12-03');
+  assert.deepStrictEqual(YE.minutoRefs(u, 3).slice(0, 4).map(r => r.lesson + '.' + r.phrase), ['soccer-13.p2', 'soccer-13.p3', 'soccer-13.p1', 'family-14.p1']);
 });
 test('pronunciation by level (decision 11): no aid on how a word is said before week 5, then always', () => {
   assert.deepStrictEqual([1, 6, 7, 12, 13, 20].map(YE.pronAids), [false, false, false, false, false, false], 'weeks 1 to 4');
