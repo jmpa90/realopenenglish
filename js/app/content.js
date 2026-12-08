@@ -28,8 +28,13 @@ const learnerG = () => (user ? user.set.g : '');
 const variantOf = lesson => (user && lesson ? (user.gates || {})[lesson.topic] : null);   // the learner's answer to the topic's gate
 const forMe = lesson => L.lessonFor(lesson, learnerG(), variantOf(lesson));
 const relearn = () => { for (const id of Object.keys(C.raw)) C.lessons[id] = forMe(C.raw[id]); };
-async function getLesson(id) {
-  if (id in C.lessons) return C.lessons[id];
+// One request per lesson at a time (tester army, U-1: the same file was asked for up to three times at once).
+const lessonReads = {};
+function getLesson(id) {
+  if (id in C.lessons) return Promise.resolve(C.lessons[id]);
+  return lessonReads[id] || (lessonReads[id] = readLesson(id).finally(() => { delete lessonReads[id]; }));
+}
+async function readLesson(id) {
   if (L.builtOf(id)) return (C.lessons[id] = await builtLesson(id));
   const { topic, n } = L.lessonParts(id);
   let lesson = null;
@@ -43,6 +48,17 @@ async function getLesson(id) {
   return (C.lessons[id] = forMe(lesson));
 }
 const preload = ids => Promise.all([...new Set(ids)].map(getLesson));
+// The lessons of the classes done, read once for every class built from them (U-1: each built class read them all
+// again); again only when a class was added or a file could not be read.
+let pastRead = null, pastIds = '';
+function pastLessons() {
+  const ids = [...new Set(user.classes.map(x => x.lesson).filter(x => !L.builtOf(x)))], key = ids.join();
+  if (key !== pastIds || !pastRead) {
+    pastIds = key;
+    pastRead = preload(ids).then(r => { if (ids.some(id => !(id in C.lessons))) pastIds = ''; return r; });
+  }
+  return pastRead;
+}
 // A class that can be started: a written lesson, or a class the page builds (Tu repaso, Tu minuto).
 const exists = id => !!L.builtOf(id) || L.hasLesson(C.index, L.lessonParts(id).topic, L.lessonParts(id).n);
 /* ---------- Tu repaso and Tu minuto (docs/course-plan.md, 3.1 and 5: E3, E4) ----------
@@ -61,7 +77,7 @@ const refOf = (f, part) => (part === 'dialogue' ? { lesson: f.src.id, question: 
 async function builtLesson(id, fresh) {
   // "De vuelta" is built afresh each time a learner comes back; the others read the same later.
   const b = L.builtOf(id), c = !fresh && b.b !== 'vuelta' && user.classes.find(x => x.lesson === id);
-  await preload(user.classes.map(x => x.lesson).filter(x => !L.builtOf(x)));
+  await pastLessons();
   // "De vuelta" (after two weeks away) is played as a review: the phrases they knew best, and nothing new.
   const light = b.b === 'vuelta' && b.u < R.FROM_UNIT, text = BUILT_TEXT[light ? 'vueltaLight' : b.b];   // weeks 1 to 3: a lighter one
   const out = { format: 2, id, topic: '', lesson: 0, kind: 'checkpoint', level: 'a0', built: b.b === 'vuelta' ? 'repaso' : b.b, back: b.b === 'vuelta', unit: b.u,

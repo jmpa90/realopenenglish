@@ -36,7 +36,11 @@
     const saved0 = built ? App.readLocal(App.LKEY) : null;
     const lesson = built ? (saved0 && saved0.id === id && saved0.bl) || await App.builtLesson(id) : await App.getLesson(id);
     if (built) C.lessons[id] = lesson;
-    if (!lesson) return App.go('hoy', { flash: (typeof isOffline === 'function' ? isOffline() : navigator.onLine === false) ? 'Esta clase necesita conexión: todavía no está guardada en tu teléfono. Va a estar aquí cuando vuelva internet.' : 'Esa clase todavía no está lista. Va a aparecer aquí cuando lo esté.' });
+    // A lesson the index has and the page could not read is the connection, never «not ready» (tester army, L-7): said
+    // so, with the way to try again.
+    if (!lesson) return App.go('hoy', { flash: (typeof isOffline === 'function' ? isOffline() : navigator.onLine === false) ? 'Esta clase necesita conexión: todavía no está guardada en tu teléfono. Va a estar aquí cuando vuelva internet.'
+      : !built && App.exists(id) ? `No pude bajar esta clase. Revisa tu conexión y vuelve a intentarlo. <button class="link" data-a="start" data-v="${esc(id)}">Intentar de nuevo</button>`
+      : 'Esa clase todavía no está lista. Va a aparecer aquí cuando lo esté.' });
     P = { id, lesson, topic, n, i: 0, known: {}, ext: null, st: {}, missed: 0, cp: { recall: 0, heard: 0 }, review: [], words0: [], items: [], qs: [], ask: [], needG: false, note, pre: {}, conf: [],
       did: {}, rc: {} };   // did, rc (each «Recuerda» answered, 1 from memory): what only the class knows for the surprises (js/bitacora.js, surpriseFor)
     await App.preload(user.classes.map(c => c.lesson));

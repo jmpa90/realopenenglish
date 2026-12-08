@@ -78,13 +78,15 @@ function classCard() {
   // docs/course-plan.md; tester round 3, m2: «Tu clase 8» was «Semana 2 · clase 2» everywhere else).
   // The class's own title when there is one way to do it ("Mi mascota y yo"); the general one otherwise.
   const one = plan.skins.length === 1 ? C.lessons[plan.skins[0] + '-' + plan.n] : plan.fallback ? C.lessons[plan.fallback + '-' + plan.n] : null;
-  const oneId = plan.skins.length === 1 ? plan.skins[0] + '-' + plan.n : plan.fallback ? plan.fallback + '-' + plan.n : '';
-  for (const k of plan.skins.map(id => id + '-' + plan.n).concat(oneId || [])) if (!(k in C.lessons)) getLesson(k).then(l => { if (l && ui.view === 'hoy') render(true); });
   /* One clearly primary next step (tester round 2): the next class, in the topic of the last class when it has
-     one, else the first. The other topics wait under «Más opciones» (otherSkins). */
+     one, else the first. The other topics wait under «Más opciones» (otherSkins), read after home (boot.js, readRest). */
   const main = mainOf(plan), mainLesson = main ? C.lessons[main + '-' + plan.n] : one, ends = endLines(plan);
   const goId = plan.skins.length ? main + '-' + plan.n : plan.fallback ? plan.fallback + '-' + plan.n : '';
-  const title = weekNo + `<h2>${titleGo(goId, `${first ? 'Tu primera clase' : 'Tu clase ' + plan.k}: ${esc(mainLesson ? mainLesson.title_es : L.SPINE[plan.n - 1] || L.UNIT_NAMES[plan.u - 1])}`)}</h2>`
+  if (goId && !(goId in C.lessons)) getLesson(goId).then(l => { if (l && ui.view === 'hoy') render(true); });
+  // The class's own title once its lesson is read, and none until then: a general name, then the lesson's own, read as
+  // two different classes (tester army, L-7: «Conversemos», then «Leer en inglés»). A class not written yet keeps it.
+  const named = mainLesson ? mainLesson.title_es : goId ? '' : L.SPINE[plan.n - 1] || L.UNIT_NAMES[plan.u - 1];
+  const title = weekNo + `<h2>${titleGo(goId, `${first ? 'Tu primera clase' : 'Tu clase ' + plan.k}${named ? ': ' + esc(named) : ''}`)}</h2>`
     + (user.classes.some(c => c.date === today()) ? '<p class="small soft">Ya hiciste una clase hoy. Puedes seguir ahora o dejar esta para mañana: las dos cosas están bien.</p>' : '')
     + ends;
   if (plan.skins.length) {
@@ -125,6 +127,7 @@ function recallCard() {
   if (user.log.some(e => e.d === today() && e.w === 'lesson')) return '';
   if (user.rc === today() && !(ui.rc && ui.rc.day === today() && ui.rc.i < ui.rc.items.length)) return '<div class="card quiet" id="recallCard"><b>Repaso de hoy: listo.</b> <span class="soft">Cuenta como tu inglés de hoy.</span></div>';
   if (!ui.rc || ui.rc.day !== today()) {
+    if (!lessonsIn) return '';   // made once a day, from the lessons of every class: once they are read (boot.js)
     const u = L.planNext(user, C.cat, C.index).u;   // within the six of a day, from week 1 (js/review.js)
     const items = R.recuerdaKeys(user, today(), u).map(phraseByKey).filter(Boolean).slice(0, 3);
     ui.rc = { day: today(), items, i: 0, shown: false };
