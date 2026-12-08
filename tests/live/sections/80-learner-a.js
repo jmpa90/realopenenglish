@@ -140,7 +140,8 @@ const PARTS = [
     assert.strictEqual(await page.locator('#installCard').count() + await page.locator('#classCard').count(), 0, 'no class to start here before she chooses, no install card');
     await inSight(page, '[data-a=carryThere]', 'its two ways'); await inSight(page, '[data-a=carryHere]', 'its two ways');
     await page.locator('[data-a=carryThere]').click();
-    has(await page.locator('#carriedCard').innerText(), 'Sal de WhatsApp, ve a la pantalla de inicio de tu teléfono y toca el ícono «Ya Entendí».');
+    has(await page.locator('#carriedCard').innerText(), 'Sal de WhatsApp, ve a la pantalla de inicio de tu teléfono y toca este ícono, «Ya Entendí».');
+    assert.ok(await page.locator('#carriedCard img.carry-icon').isVisible(), 'with the icon\'s picture');
     await clean(page, 'WhatsApp, how to open the icon');
     await page.goto(BASE + '/');
     await page.locator('[data-a=carryHere]').click();
@@ -168,6 +169,28 @@ const PARTS = [
     assert.ok(!(await stored(page)).carried, 'in the icon the classes are not somewhere else');
     assert.strictEqual(await page.locator('#carriedCard').count(), 0);
 
+  }],
+  ['A-3, A-12 at B\'s size', async T => {
+    // B (older, «Muy grande», 250×445 with Safari's page zoom): the copy left behind keeps its heading and words clear of
+    // its two ways, which follow them; «Quitar»'s question takes the card's width, its answers whole.
+    await T.page.context().close();
+    const page = T.page = await open(T.browser, { userAgent: WHATSAPP, width: 250, height: 445 });
+    await seeded(page, d => Object.assign(learnerA(d, W1.slice(0, 3)), { name: 'Raúl', set: Object.assign({}, SET, { pace: 3, big: 2, bigPick: 1 }),
+      carried: { d: dayAt(d, -1), n: 3 }, ms: { caught_word: { d: dayAt(d, -2), w: 'en una película' } } }), '#carriedCard');
+    const h = await where(page, '#carriedCard h1'), nav = await where(page, '#nav');
+    assert.ok(h.top >= 0 && h.bottom <= nav.top, 'the heading clear of anything over it: ' + JSON.stringify([h, nav]));
+    const bar = await where(page, '#carriedCard .fwd'), words = await where(page, '#carriedCard > p');
+    assert.ok(bar.top >= words.bottom - 1, 'its two ways follow its words: ' + JSON.stringify([words, bar]));
+    await clean(page, 'the copy left behind, «Muy grande» at 250×445'); await targets(page, 'the copy left behind, «Muy grande» at 250×445');
+    await page.locator('[data-a=carryHere]').click();
+    await page.locator('#classCard').waitFor();
+    await page.locator('#nav [data-a=tab][data-v=avance]').click();
+    await page.locator('#moments [data-a=msAsk]').click();
+    await page.locator('.ms-ask').waitFor();
+    const sizes = await page.evaluate(() => [...document.querySelectorAll('.ms-ask button')].map(b => { const r = b.getBoundingClientRect(), c = b.closest('.card').getBoundingClientRect(); return { w: r.width, in: r.left >= c.left && r.right <= c.right }; }));
+    assert.ok(sizes.length === 2 && sizes.every(x => x.w >= 120 && x.in), 'its answers whole, inside the card: ' + JSON.stringify(sizes));
+    await inSight(page, '.ms-ask', 'the question in sight');
+    await clean(page, '«Quitar» asks, «Muy grande» at 250×445'); await targets(page, '«Quitar» asks, «Muy grande» at 250×445');
   }],
   ['A-24', async T => {
     let page = T.page, t = '';

@@ -27,7 +27,10 @@ const isOffline = () => navigator.onLine === false || pwa.netDown === true;
   #pushBox input[type=time] { min-height: var(--tap); padding: .3rem .6rem; border: 2px solid var(--edge); border-radius: .8rem; background: var(--sheet); font-size: var(--t-body); }
   #pasteBox textarea { width: 100%; min-height: 6rem; border: 2px solid var(--edge); border-radius: .8rem; padding: .5rem; }
   .ok-line { color: var(--green); font-weight: 600; }
-  #carriedCard .carry-icon { display: block; width: 4rem; height: 4rem; border-radius: 1rem; margin: .2rem 0 .8rem; }`;
+  #carriedCard .carry-icon { display: block; width: 4rem; height: 4rem; border-radius: 1rem; margin: .2rem 0 .8rem; }
+  /* the copy left behind on a very short screen (under 24rem: B's sizes with «Muy grande»): its two ways follow its words
+     instead of staying over them, which they would cover (as the end of a class, index.html) */
+  @container (max-width: calc((24rem - 100svh) * 1000)) { #carriedCard .fwd { position: static; } }`;
   document.head.appendChild(st);
 })();
 
@@ -314,17 +317,17 @@ const appNow = () => { const w = backWay(); return w.k === 'named' ? w.app : '';
 function carriedPage() {
   const c = carriedAt(), app = appNow(), after = Math.max(0, user.classes.length - (+c.n || 0));
   const pic = '<img class="carry-icon" src="assets/icons/icon-192.png" alt="" width="64" height="64">';
-  if (pwa.there) return `<div class="card" id="carriedCard"><h2 class="q">Abre el ícono «Ya Entendí»</h2>${pic}
-      <p>${app ? `Sal de ${esc(app)}` : 'Cierra esta ventana'}, ve a la pantalla de inicio de tu teléfono y toca el ícono «Ya Entendí». Ahí siguen tus clases.</p>
+  if (pwa.there) return `<div class="card" id="carriedCard"><h2 class="q">Abre el ícono «Ya Entendí»</h2>
+      <p>${app ? `Sal de ${esc(app)}` : 'Cierra esta ventana'}, ve a la pantalla de inicio de tu teléfono y toca este ícono, «Ya Entendí». Ahí siguen tus clases.</p>${pic}
       <div class="fwd"><button class="btn btn-ghost full" data-a="carryHere">Seguir aquí de todos modos</button></div></div>`;
   const one = after === 1;
-  return `<div class="card" id="carriedCard"><h2 class="q">Tus clases siguen en el ícono</h2>${pic}
-      <p>${esc(B.cap(dayWords(c.d)))} copiaste tu avance para el ícono «Ya Entendí», en la pantalla de inicio de tu teléfono. Ahí sigues donde quedaste.</p>
+  // The words that decide first, then its two ways, then the rest; the icon's picture goes with how to open it.
+  return `<div class="card" id="carriedCard"><h2 class="q">Tus clases siguen en el ícono</h2>
+      <p>${esc(B.cap(dayWords(c.d)))} copiaste tu avance para el ícono «Ya Entendí», en la pantalla de inicio de tu teléfono: ahí sigues donde quedaste. Lo que hagas aquí${app ? `, en ${esc(app)},` : ''} no llega al ícono.</p>
       ${after ? `<p>Después hiciste ${one ? 'una clase' : after + ' clases'} aquí, que no ${one ? 'está' : 'están'} en el ícono. Para ${one ? 'llevarla' : 'llevarlas'}, en «Sobre mí» toca «Copiar mi avance» y pégalo en el ícono.</p>` : ''}
-      <p class="soft">Lo que hagas aquí${app ? `, en ${esc(app)},` : ''} no llega al ícono.</p>
-      <p class="small soft">¿No alcanzaste a pegarlo en el ícono? Toca «Seguir aquí de todos modos»: aquí está todo lo que hiciste.</p>
       <div class="fwd"><div class="stack"><button class="btn btn-primary full" data-a="carryThere">Seguir en el ícono</button>
-        <button class="btn btn-ghost full" data-a="carryHere">Seguir aquí de todos modos</button></div></div></div>`;
+        <button class="btn btn-ghost full" data-a="carryHere">Seguir aquí de todos modos</button></div></div>
+      <p class="small soft">¿No alcanzaste a pegarlo en el ícono? Toca «Seguir aquí de todos modos»: aquí está todo lo que hiciste.</p></div>`;
 }
 const homeAll = views.hoy;   // js/app/home.js
 views.hoy = () => (carryAsk() ? carriedPage() : homeAll());
