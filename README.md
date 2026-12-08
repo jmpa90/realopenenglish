@@ -55,7 +55,10 @@ Next steps, in order:
 3. Later: a ChatGPT plugin so the spoken class runs inside ChatGPT without copy and paste
    (`reports/Competencia para aprender inglés.md` has the background).
 
-Deploying: the stack's ids are repository variables (`vars.*`), not in the repository. Every push to `main` runs the tests and then deploys the API code, the lesson content and the page
+Deploying: the stack's ids are repository variables (`vars.*`), not in the repository. The deploy role is read from
+the repository secret `DEPLOY_ROLE` when it exists, else from the variable of that name: its ARN carries the AWS
+account number, and the logs mask a secret but not a variable. Every push to `main` runs the tests and then deploys
+the API code, the lesson content and the page
 (`.github/workflows/ci.yml`). GitHub authenticates through OIDC as the role `realopenenglish-github-deploy`
 (stack `realopenenglish-ci`, `infra/ci.yaml`): no keys are stored anywhere, and the role can only update this
 function, write to this bucket and invalidate this distribution. Infrastructure changes (`infra/site.yaml`,

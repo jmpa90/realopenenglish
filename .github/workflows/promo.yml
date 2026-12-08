@@ -19,7 +19,8 @@ concurrency:
   cancel-in-progress: false
 env:
   AWS_REGION: us-east-2
-  DEPLOY_ROLE: ${{ vars.DEPLOY_ROLE }}
+  # The deploy role is not here: every step's log prints this block, and its ARN carries the AWS account number. Only
+  # the sign-in reads it, from the secret DEPLOY_ROLE (the log masks a secret), else from the variable of that name.
   SITE_BUCKET: ${{ vars.SITE_BUCKET }}
   DISTRIBUTION_ID: ${{ vars.DISTRIBUTION_ID }}
   SITE_URL: ${{ vars.SITE_URL }}
@@ -49,8 +50,9 @@ jobs:
           { echo '### Promo videos'; echo '```'; ls -la out; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
-          role-to-assume: ${{ env.DEPLOY_ROLE }}
+          role-to-assume: ${{ secrets.DEPLOY_ROLE || vars.DEPLOY_ROLE }}
           aws-region: ${{ env.AWS_REGION }}
+          mask-aws-account-id: true
       - name: Upload
         run: |
           aws s3 cp --only-show-errors --recursive video/promo/out/ "s3://$SITE_BUCKET/promo/" --exclude '*' --include '*.mp4' \

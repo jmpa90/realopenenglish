@@ -12,8 +12,9 @@ permissions:
   contents: read
 env:
   AWS_REGION: us-east-2
-  # The deploy ids are repository variables (Settings > Secrets and variables > Actions > Variables).
-  DEPLOY_ROLE: ${{ vars.DEPLOY_ROLE }}
+  # The deploy ids are repository variables (Settings > Secrets and variables > Actions > Variables). The deploy role
+  # is not here, because every step's log prints this block: its ARN carries the AWS account number. Only the deploy
+  # job's sign-in reads it, from the secret DEPLOY_ROLE (the log masks a secret), else from the variable of that name.
   SITE_BUCKET: ${{ vars.SITE_BUCKET }}
   API_FUNCTION: ${{ vars.API_FUNCTION }}
   DISTRIBUTION_ID: ${{ vars.DISTRIBUTION_ID }}
@@ -36,6 +37,9 @@ jobs:
       # infra/site.yaml read with PyYAML: the metrics table, its rights, references that resolve (no AWS call).
       - name: Stack template tests
         run: python3 -m unittest -v infra/test_site.py
+      # The AWS account number stays out of the logs: how the workflows read the deploy role and sign in to AWS.
+      - name: Workflow tests
+        run: python3 -m unittest -v tools/test_workflows.py
       # The lesson generator with Claude mocked. The SDK tests need the pinned SDK, built for the Lambda's Python
       # (3.13), so they run with the runner's 3.13 when it has one; the pipeline tests run either way.
       - name: Lesson generator tests
@@ -118,8 +122,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
-          role-to-assume: ${{ env.DEPLOY_ROLE }}
+          role-to-assume: ${{ secrets.DEPLOY_ROLE || vars.DEPLOY_ROLE }}
           aws-region: ${{ env.AWS_REGION }}
+          mask-aws-account-id: true
       - name: API code
         run: |
           python3 - <<'PY'
