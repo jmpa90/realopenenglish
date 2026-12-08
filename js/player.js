@@ -114,7 +114,9 @@
       P.rv = cur && cur.rv ? cur.rv : YER.recuerda(user, App.today(), L.unitOf(n), marked.map(p => p.key), listed.map(p => p.key), done, k => !!App.phraseByKey(k));
       P.review = marked.concat(P.rv.map(k => listed.find(p => p.key === k) || App.phraseByKey(k)).filter(Boolean)).slice(0, 4);
       // "¿Escuchaste alguna?" is for another day: minutes after the class that asked, nobody has heard anything yet.
-      // Decided as the class starts and kept with it (P.hu): a class picked up after midnight has the same steps.
+      // Decided as the class starts and kept with it (P.hu): a class picked up after midnight has the same steps. And only
+      // about words the learner was shown (home's «Esta semana, pon atención a estas palabras», opened, or the class's own
+      // page): they lived only behind «Más opciones» (tester B-9); the step stays and is passed (skip), as «Palabras».
       P.hu = !!user.hunt && (cur && cur.hu != null ? !!cur.hu : user.classes.length > 0 && !done && user.classes[user.classes.length - 1].date !== App.today());
       if (P.hu) S.push({ t: 'hunt' });
       if (!P.ni) S.push({ t: 'intro' });
@@ -210,7 +212,8 @@
   // artista favorito?» answered with «Me gusta mi música» would put words in their mouth.
   const skippedTalk = s => s.t === 'talk' && s.q != null && L.isSkipped(P.lesson.phrases.find(x => x.id === P.lesson.dialogue[s.q].answer), V());
   const skip = s => (s.ext && P.ext !== true) || (s.t === 'gender' && Object.keys(V().skip).length > 0) || skippedTalk(s) || (s.t === 'phrase' && P.known[s.p]) || (s.t === 'slot' && P.conf.includes(s.s))
-    || (s.t === 'confirm' && P.noConf) || (s.t === 'learnerG' && !!U().set.g && s !== P.screens[P.i]) || (s.t === 'words0' && !P.words0.length);
+    || (s.t === 'confirm' && P.noConf) || (s.t === 'learnerG' && !!U().set.g && s !== P.screens[P.i]) || (s.t === 'words0' && !P.words0.length)
+    || (s.t === 'hunt' && !(U().hunt && U().hunt.seen));
   // tap: the screen opens from a tap, so a phrase may play by itself (a phone plays sound only after a tap).
   function advance(d, tap) {
     let i = P.i + d;

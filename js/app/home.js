@@ -199,10 +199,12 @@ function momentsCard() {
 function huntHome() {
   const h = user.hunt;
   if (!h || !Array.isArray(h.items) || !h.items.length) return '';
-  return `<details class="card" id="huntHome"><summary>Esta semana, pon atención a estas palabras</summary>
+  return `<details class="card" id="huntHome"><summary data-a="huntSeen">Esta semana, pon atención a estas palabras</summary>
       ${h.items.map(x => `<div class="line">${playBtn(x.en, 'both')}<div><div class="en">${esc(x.en)}</div><div class="say">${esc(x.say)}</div><div class="es">${esc(x.es)}</div></div></div>`).join('')}
       <p class="small soft">Aparecen en canciones, videos o series en inglés.</p></details>`;
 }
+// Opened, the words were shown: the next class may ask whether one was heard (js/player.js, tester B-9).
+A.huntSeen = () => { if (user.hunt && !user.hunt.seen) { user.hunt.seen = 1; save(); } };
 function sayCard() {
   if (!user.say || user.ms.said_it) return '';
   const p = phraseByKey(user.say);

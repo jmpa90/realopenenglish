@@ -152,6 +152,11 @@
     drawRecorder();
   };
   App.afterRender.push(() => { if (ui.view === 'class' || ui.view === 'avance') drawRecorder(); });
+  // The words to listen for this week, shown on the class's own page: the next class may ask about them (tester B-9).
+  App.afterRender.push(() => {
+    const user = U(), c = ui.view === 'class' && user && user.classes[ui.ci];
+    if (c && $('huntCard') && user.hunt && user.hunt.l === c.lesson && !user.hunt.seen) { user.hunt.seen = 1; App.save(); }
+  });
 
   App.boot();
 })();
