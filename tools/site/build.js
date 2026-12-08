@@ -213,9 +213,14 @@ function check(res) {
     if (!a.phrases.length) problem(`article ${a.slug}: no example from the lessons`);
   }
   for (const f of HAND_WRITTEN) {
-    const m = /<link rel="canonical" href="([^"]+)"/.exec(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+    const src = fs.readFileSync(path.join(ROOT, f), 'utf8'), m = /<link rel="canonical" href="([^"]+)"/.exec(src);
     if (!m) problem(`${f}: no canonical address`);
     else if (!m[1].startsWith(cfg.base + '/')) problem(`${f}: its canonical address is not under ${cfg.base} (run: node tools/site/build.js --rebase)`);
+    // Its sharing tags, as a built page has them: a link sent by WhatsApp shows a picture and words (tester army, X-11).
+    const meta = k => (new RegExp(`<meta (?:property|name)="${k}" content="([^"]+)"`).exec(src) || [])[1];
+    for (const k of ['og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt', 'twitter:card', 'twitter:image']) if (!meta(k)) problem(`${f}: no ${k}`);
+    if (m && meta('og:url') && meta('og:url') !== m[1]) problem(`${f}: og:url is not its canonical address`);
+    if (meta('og:image') && !fs.existsSync(path.join(ROOT, meta('og:image').replace(cfg.base, '')))) problem(`${f}: no sharing picture ${meta('og:image')}`);
   }
 }
 // The hand-written pages carry absolute addresses (canonical, Open Graph): the origin of each is set to base.
