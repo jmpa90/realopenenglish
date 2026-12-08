@@ -218,7 +218,7 @@ rebuilt with the steps it had, and it resumes on the same step: walk section 61 
   «Practica» it replaces, and two or three questions.
 - `tests/live/sections/61-arma-conversacion.js`: B's class 2 at 390×664, 375×548 and 320×449, at the phone's own size
   and with «Muy grande», as listed above, plus the old saved class and reduced motion.
-- `tests/live/sections/62-names-and-voices.js`: the step says to tap, and with its recordings stalled and the phone's
+- `tests/live/sections/64-names-and-voices.js`: the step says to tap, and with its recordings stalled and the phone's
   voice silent it goes on, one line at a time (the whole chat in under 20 s), never under «Puedes seguir igual».
 
 **Left as they are:**

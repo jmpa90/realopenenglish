@@ -1,4 +1,4 @@
-/* Live check, section 62 (run by tests/live_check.js against the local server): what the testers of 8 Dec 2026 found
+/* Live check, section 64 (run by tests/live_check.js against the local server): what the testers of 8 Dec 2026 found
    in a class, as B lives it (docs/ux-two-learners.md: inside WhatsApp, «Muy grande» at
    320×449):
    - his favourite book is a real title: «Yo, robot», «2001: Una odisea del espacio», forty letters; what is not a
@@ -106,7 +106,7 @@ const inSight = (page, sel) => page.evaluate(s => { const e = document.querySele
 const vals = page => page.evaluate(() => JSON.parse(localStorage.getItem('roe-guest-v1')).vals.reading || {});
 
 module.exports = {
-  k: 62,
+  k: 64,
   title: 'B\'s titles and names whole, «¿Qué no lees?» without what he reads, «Conversa» in the friend\'s voice, «Arma la conversación» says to tap and goes on without its sound',
   async run(T) {
     // His favourite book at 320×449 with «Muy grande»: a real title passes, a sentence is refused in words about a title
