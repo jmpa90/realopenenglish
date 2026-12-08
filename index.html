@@ -147,8 +147,10 @@
   .row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
   .row > .grow { flex: 1; }
   .logkinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); gap: .5rem; }
-  .logkinds .btn { justify-content: flex-start; text-align: left; min-height: var(--tap); font-size: min(1rem, 4.6vw); gap: .4rem; padding: .5rem .6rem; }
-  .logkinds .e { font-size: min(1.4rem, 7vw); line-height: 1; }
+  /* «Una conversación» ended 1 px from its border at 390 px and crossed it at 375 (tester A-18): a smaller sign, less air
+     beside it, and a long word may break with a hyphen */
+  .logkinds .btn { justify-content: flex-start; text-align: left; min-height: var(--tap); font-size: min(1rem, 4.6vw); gap: .25rem; padding: .5rem .45rem; -webkit-hyphens: auto; hyphens: auto; }
+  .logkinds .e { font-size: min(1.15rem, 6vw); line-height: 1; }
   .opt .e .ic, .logkinds .e .ic { width: 1em; height: 1em; vertical-align: -.15em; color: var(--blue); }
   .gi { width: 1.5em; height: 1.5em; vertical-align: -.4em; margin-left: .3em; }
   .saylab { font-size: var(--t-min); font-weight: 600; color: var(--ink-2); }
