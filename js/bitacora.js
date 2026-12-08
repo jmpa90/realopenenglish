@@ -202,6 +202,13 @@
   const editionOf = c => { const m = /^(r7|rm|cl|fr|mo|tu|bk)(?::([\w.-]+))?$/.exec((c && c.ed) || ''); return m ? { kind: m[1], k: m[2] || '' } : null; };
   // The topic whose postcards a class takes: its own; a «Lo mío» class, its interest row's (row: the learner's).
   const cardTopic = (c, row) => { const t = L.lessonParts(c.lesson).topic; return t === 'my-interest' ? (row ? 'row:' + row.id : '') : t; };
+  /* The category whose cards a catalogue topic goes on with once its own were all given (tester army, A-10: a topic has
+     two, and the third came again as new): the nearest in meaning, chosen by hand. categoryOf matches words, and a
+     topic's words can mislead it (Educación's «jardín» is a kindergarten, not a garden). */
+  const CARDS_AFTER = { soccer: 'sport', formula1: 'sport', fitness: 'health', cooking: 'food', music: 'music', 'movies-series': 'arts',
+    'video-games': 'tech', travel: 'travel', reading: 'general', pets: 'animals', gardening: 'nature', cars: 'general', crafts: 'arts', family: 'family',
+    'daily-life': 'home', 'data-science': 'tech', programming: 'tech', office: 'work', sales: 'work', health: 'health', teaching: 'general',
+    trades: 'home', driving: 'travel', hospitality: 'travel', business: 'work' };
   /* The cards a topic takes (content/postcards.json), {key, list} or null: its own ('topics'); else, for a topic
      written for the learner (gen-*) or an interest row that has none, its category's ('categories'): the category of
      its stamp («Las estampillas»: a row's in stamps.json's rows, a topic's by categoryOf). key: the cards that go in
@@ -216,6 +223,29 @@
     const k = !S ? '' : row ? S.rows[t.slice(4)] || 'general' : e ? categoryOf(S, e) : '';
     const list = k && cards.categories ? cards.categories[k] : null;
     return Array.isArray(list) && list.length ? { key: 'cat:' + k, list } : null;
+  }
+  /* Every card a topic may bring, in the order they come: its own, then its category's (CARDS_AFTER for a catalogue
+     topic, as cardsOf for the rest), each once: [{id, card}], id being the card's words. */
+  function cardSeq(t, cards, ctx) {
+    const got = cardsOf(t, cards, ctx), out = [], ids = new Set();
+    if (!got) return out;
+    const add = list => (Array.isArray(list) ? list : []).forEach(card => { const id = JSON.stringify(card && card.l); if (card && !ids.has(id)) { ids.add(id); out.push({ id, card }); } });
+    add(got.list);
+    const after = got.key === t && cards.categories ? CARDS_AFTER[t] || (/^row:/.test(t) && ctx && ctx.art ? ctx.art.rows[t.slice(4)] || 'general' : '') : '';
+    if (after) add(cards.categories[after]);
+    return out;
+  }
+  /* The card each class that kept 'pc' shows, from the first class on: the first card of its topic's (cardSeq) that no
+     class before it showed, or none once every one was shown: a card is never given twice (tester army, A-10). out:
+     the cards by class; shown: the ids given. upTo: the classes read, the first ones. */
+  function cardsGiven(user, upTo, cards, row, ctx) {
+    const out = [], shown = new Set();
+    (user.classes || []).slice(0, upTo).forEach((c, ci) => {
+      if (!c || c.ed !== 'pc') return;
+      const t = cardTopic(c, row), next = cardSeq(t, cards, ctx).find(x => !shown.has(x.id));
+      if (next) { shown.add(next.id); out[ci] = { topic: t, card: next.card }; }
+    });
+    return { out, shown };
   }
   /* What a new class ends with, decided once and kept on it (c.ed): an edition, its kind and, for a recall, the key of
      the phrase ('r7:pets-1.p1'); 'pc', a postcard; or '' (nothing is kept). Editions: weeks 1 and 2, three classes in
@@ -236,7 +266,10 @@
       const weekHas = user.classes.some((x, i) => i !== ci && editionOf(x) && L.whereOf(x.lesson).u === w.u);
       if (roll('ed', user, c.lesson) < ((w.u || 1) <= 2 ? 0.75 : 0.25) || (w.k === 6 && !weekHas)) return kind + (all[kind].k ? ':' + all[kind].k : '');
     }
-    if (kindOf(c.lesson) !== 'class' || L.builtOf(c.lesson) || !cardsOf(cardTopic(c, row), cards, ctx)) return '';
+    if (kindOf(c.lesson) !== 'class' || L.builtOf(c.lesson)) return '';
+    // A postcard only while its topic has one the learner has not had: never one given before, as new.
+    const shown = cardsGiven(user, ci, cards, row, ctx).shown;
+    if (!cardSeq(cardTopic(c, row), cards, ctx).some(x => !shown.has(x.id))) return '';
     const first = ci >= 2 && !before.some(x => x && x.ed === 'pc');
     return first || roll('pc', user, c.lesson) < 0.2 ? 'pc' : '';
   }
@@ -248,14 +281,13 @@
     const ph = e.k && user.ph && user.ph[e.k], p = e.k && phrase ? phrase(e.k) : '';
     return ED[e.kind].line({ p, n: ph ? L.daysBetween(ph[0], c.date) : 0 });
   }
-  /* A class's postcard: {topic, card}, the next card of its topic's own (the ones before it of that topic in turn) or,
-     for a topic that has none, of its category's (the category's before it in turn), or null. Only a class that kept
-     'pc' has one, so no old day changes. cards, row, ctx: as for surpriseFor. */
+  /* A class's postcard: {topic, card}, its topic's next card that no class before it showed (cardsGiven), or null. Only a
+     class that kept 'pc' has one, so no old day gains one; one kept when every card had been given shows none, rather
+     than one given before. cards, row, ctx: as for surpriseFor. */
   function postcardFor(user, ci, cards, row, ctx) {
-    const c = user.classes[ci], t = c && c.ed === 'pc' ? cardTopic(c, row) : '', got = cardsOf(t, cards, ctx);
-    if (!got) return null;
-    const n = user.classes.slice(0, ci).filter(x => x && x.ed === 'pc' && (cardsOf(cardTopic(x, row), cards, ctx) || {}).key === got.key).length;
-    return { topic: t, card: got.list[n % got.list.length] };
+    const c = user.classes[ci];
+    if (!c || c.ed !== 'pc') return null;
+    return cardsGiven(user, ci + 1, cards, row, ctx).out[ci] || null;
   }
 
   /* ---------- What VoiceOver says ----------
@@ -297,5 +329,6 @@
     .map(e => { const k = L.LOG_KINDS.find(x => x.id === e.w); return { w: e.w, icon: k.icon, text: `${k.label.charAt(0).toLowerCase() + k.label.slice(1)} (${GOT[e.u] || GOT[1]})` }; });
 
   return { WD, MO, cap, weekday, dayMonth, longDay, shortDay, pmDay, pmYear, placeOf, kindOf, artOf, categoryOf, stampsOf, tiltOf, weekOfDay, specialsOf,
-    labelOf, pictureOf, lineOf, marksOf, TOPIC_EN, GLOSS, wordOf, WEEK_CAN, ED, ED_ORDER, roll, behavioursOf, surpriseFor, editionOf, editionLine, cardsOf, postcardFor };
+    labelOf, pictureOf, lineOf, marksOf, TOPIC_EN, GLOSS, wordOf, WEEK_CAN, ED, ED_ORDER, roll, behavioursOf, surpriseFor, editionOf, editionLine, cardsOf, postcardFor,
+    CARDS_AFTER, cardSeq };
 });

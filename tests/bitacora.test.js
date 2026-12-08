@@ -277,13 +277,19 @@ test('postcards: about one class in five of a topic that has some, never with an
     u.classes.forEach((c, ci) => {
       const w = L.whereOf(c.lesson), pc = B.postcardFor(u, ci, CARDS, null);
       if (!ci || w.k === 6 || w.b) { assert.strictEqual(pc, null, 'none on the first class, a week\'s review, Tu repaso: ' + c.lesson); return; }
-      all++; if (pc) with_++;
       assert.strictEqual(!!pc, c.ed === 'pc');
+      // once given, a card never comes again: a topic whose cards were all given brings none (tester army, A-10). The
+      // rate is the draw's: the classes after the learner's first postcard (the next test) whose topic had one left.
+      const t = L.lessonParts(c.lesson).topic, given = u.classes.slice(0, ci).filter(x => x.ed === 'pc' && L.lessonParts(x.lesson).topic === t).length;
+      if (given >= (CARDS[t] || []).length) { assert.strictEqual(pc, null, 'every card of ' + t + ' given: none'); return; }
+      if (ci <= u.classes.findIndex(x => x.ed === 'pc')) return;
+      all++; if (pc) with_++;
     });
-    // in turn: the pets ones go through its two cards, soccer's has one
+    // in turn, each once: the pets ones are its two cards, soccer's its one; then none (no categories in these cards)
     const got = u.classes.map((c, ci) => [c.lesson, B.postcardFor(u, ci, CARDS, null)]).filter(x => x[1]);
-    got.filter(x => /^pets-/.test(x[0])).forEach((x, i) => assert.ok(x[1].topic === 'pets' && x[1].card === CARDS.pets[i % 2], JSON.stringify(x)));
-    got.filter(x => /^soccer-/.test(x[0])).forEach(x => assert.ok(x[1].topic === 'soccer' && x[1].card === CARDS.soccer[0]));
+    got.filter(x => /^pets-/.test(x[0])).forEach((x, i) => assert.ok(x[1].topic === 'pets' && x[1].card === CARDS.pets[i], JSON.stringify(x)));
+    got.filter(x => /^soccer-/.test(x[0])).forEach((x, i) => assert.ok(x[1].topic === 'soccer' && x[1].card === CARDS.soccer[i], JSON.stringify(x)));
+    assert.strictEqual(new Set(got.map(x => x[1].card)).size, got.length, 'never a card twice');
   }
   assert.ok(with_ / all > 0.15 && with_ / all < 0.25, 'about one in five: ' + (with_ / all).toFixed(3));
   // with behaviours, a class has an edition or a postcard, never both
@@ -389,12 +395,13 @@ test('a generated history topic gets the history cards, in turn; without the sta
 test('a «Lo mío» class takes its row\'s cards, else its row\'s category\'s; two topics of one category share its turn', () => {
   const lomio = id => ({ name: 'M', interests: [id], classes: [{ lesson: 'pets-1', date: T0 }].concat(Array.from({ length: 30 }, (x, i) => ({ lesson: 'my-interest-' + (i + 2), date: day(T0, i + 1) }))) });
   // history has its own cards; archaeology (a history row) and cats (an animals row) take their category's
-  for (const [id, want] of [['history', PC.topics['row:history']], ['archaeology', PC.categories.history], ['cats', PC.categories.animals], ['chess', PC.categories.general]]) {
+  // history's own come first, then its category's (tester army, A-10: the third card was the first again); each once
+  for (const [id, want] of [['history', PC.topics['row:history'].concat(PC.categories.history)], ['archaeology', PC.categories.history], ['cats', PC.categories.animals], ['chess', PC.categories.general]]) {
     const m = lomio(id), row = interests.rows.find(r => r.id === id);
     m.classes.forEach((c, ci) => { const e = B.surpriseFor(m, ci, {}, c.date, PC, row, { cat, art }); if (e) c.ed = e; });
     const got = m.classes.map((c, ci) => B.postcardFor(m, ci, PC, row, { cat, art })).filter(Boolean);
-    assert.ok(got.length, id);
-    got.forEach((x, i) => assert.ok(x.topic === 'row:' + id && x.card === want[i % want.length], id + ': ' + JSON.stringify(x)));
+    assert.ok(got.length && got.length <= want.length, id + ': ' + got.length);
+    got.forEach((x, i) => assert.ok(x.topic === 'row:' + id && x.card === want[i], id + ': ' + JSON.stringify(x)));
   }
   // a generated history topic and a «Lo mío» archaeology class: the history cards go on in turn across both
   const u = { name: 'B', interests: ['archaeology'], classes: [{ lesson: 'reading-1', date: T0, ed: '' }, { lesson: GEN.id + '-1', date: day(T0, 1), ed: 'pc' },
@@ -402,17 +409,59 @@ test('a «Lo mío» class takes its row\'s cards, else its row\'s category\'s; t
   const row = interests.rows.find(r => r.id === 'archaeology'), H = PC.categories.history;
   assert.deepStrictEqual(u.classes.map((c, ci) => (B.postcardFor(u, ci, PC, row, ctxGen) || {}).card), [undefined, H[0], H[1], H[2], PC.topics.reading[0]]);
 });
-test('the kept decision stays: a catalogue topic\'s cards turn as before, and a class that kept none gets none', () => {
+test('the kept decision stays: a catalogue topic\'s cards come as before, and a class that kept none gets none', () => {
   // the same profile read with the topics alone (before the categories) and with the whole file shows the same cards
   for (let s = 0; s < 60; s++) {
     const u = decideAll(learner(T0, 24, 'K' + s), {}, PC.topics), ctx = { cat, art };
     assert.deepStrictEqual(u.classes.map((c, ci) => B.postcardFor(u, ci, PC.topics, null)), u.classes.map((c, ci) => B.postcardFor(u, ci, PC, null, ctx)));
-    assert.deepStrictEqual(u.classes.map((c, ci) => B.surpriseFor(u, ci, {}, c.date, PC.topics, null)), u.classes.map((c, ci) => B.surpriseFor(u, ci, {}, c.date, PC, null, ctx)));
+    // and decides the same while a topic's own cards last; once they were all given, the topics alone have none to
+    // give, and the whole file goes on with its category's (tester army, A-10)
+    u.classes.forEach((c, ci) => {
+      const a = B.surpriseFor(u, ci, {}, c.date, PC.topics, null), b = B.surpriseFor(u, ci, {}, c.date, PC, null, ctx);
+      if (a === b) return;
+      const t = L.lessonParts(c.lesson).topic, given = u.classes.slice(0, ci).filter(x => x.ed === 'pc' && L.lessonParts(x.lesson).topic === t).length;
+      assert.ok(a === '' && b === 'pc' && given >= PC.topics[t].length, `${c.lesson}: ${a} / ${b} after ${given} of its own`);
+    });
   }
   // a generated topic's class that ended before its category had cards kept nothing: it stays without one
   const u = genLearner(12, 'Z');
   u.classes.forEach(c => { if (c.ed === 'pc') c.ed = ''; });
   assert.ok(u.classes.every((c, ci) => B.postcardFor(u, ci, PC, null, ctxGen) === null));
+});
+/* A card is never given twice (tester army, A-10): every topic has two of its own, and the third came again as new
+   (500 learners on one topic: 48 % had a repeat within six weeks, 93 % within twelve). The topic's own come first,
+   then its category's, then none; a profile that kept a postcard when every card had been given shows none. */
+test('a postcard is never one given before: the topic\'s own, then its category\'s, then none', () => {
+  const TOPICS = ['data-science', 'programming', 'office', 'music', 'pets', 'cooking', 'travel', 'reading'], ctx = { cat, art };
+  let given = 0, after = 0;
+  for (let i = 0; i < 200; i++) {
+    const topic = TOPICS[i % TOPICS.length], u = { name: 'R' + i, classes: [], ms: {}, log: [], interests: [], ph: {} };
+    let d = T0;
+    for (let w = 1; w <= 12; w++) for (const st of L.unitSteps(w)) {
+      const id = st.b ? st.id : (st.n > 12 && L.strandOf(st.n) === 'life' ? 'daily-life' : topic) + '-' + st.n;
+      u.classes.push({ lesson: id, date: d });
+      const ed = B.surpriseFor(u, u.classes.length - 1, st.b ? {} : { fr: { k: 'x.p1' } }, d, PC, null, ctx);
+      if (ed) u.classes[u.classes.length - 1].ed = ed;
+      d = day(d, 1);
+    }
+    const got = u.classes.map((c, ci) => B.postcardFor(u, ci, PC, null, ctx));
+    assert.ok(u.classes.every((c, ci) => !!got[ci] === (c.ed === 'pc')), 'a postcard exactly where one was kept');
+    const words = got.filter(Boolean).map(x => JSON.stringify(x.card.l));
+    assert.strictEqual(new Set(words).size, words.length, `${u.name} (${topic}): a card twice`);
+    const mine = got.filter(x => x && x.topic === topic).map(x => x.card), own = PC.topics[topic], cat2 = PC.categories[B.CARDS_AFTER[topic]];
+    mine.forEach((card, k) => assert.strictEqual(card, k < own.length ? own[k] : cat2[k - own.length], `${topic}: its own first, then its category's`));
+    given += words.length; after += Math.max(0, mine.length - own.length);
+  }
+  assert.ok(given / 200 > 4, 'postcards still come over twelve weeks: ' + (given / 200).toFixed(1) + ' a learner');
+  assert.ok(after > 0, 'a topic goes on with its category\'s cards');
+  for (const t of Object.keys(B.CARDS_AFTER)) assert.ok(PC.topics[t] && (PC.categories[B.CARDS_AFTER[t]] || []).length, t + ': its own cards and its category\'s');
+  assert.deepStrictEqual(Object.keys(B.CARDS_AFTER).sort(), cat.topics.map(t => t.id).filter(id => id !== 'my-interest').sort(), 'every catalogue topic has its category');
+  // a profile from before the rule: a third pets postcard was kept; it shows none, never the first card again
+  const old = { name: 'V', classes: ['pets-1', 'pets-2', 'pets-3', 'pets-4', 'pets-5'].map((lesson, k) => ({ lesson, date: day(T0, k), ed: k ? 'pc' : '' })) };
+  const shown = old.classes.map((c, ci) => (B.postcardFor(old, ci, PC.topics, null) || {}).card);
+  assert.deepStrictEqual(shown, [undefined, PC.topics.pets[0], PC.topics.pets[1], undefined, undefined]);
+  assert.deepStrictEqual(old.classes.map((c, ci) => (B.postcardFor(old, ci, PC, null, { cat, art }) || {}).card),
+    [undefined, PC.topics.pets[0], PC.topics.pets[1], PC.categories.animals[0], PC.categories.animals[1]], 'with the categories: the animals\' cards');
 });
 // The copy rules a postcard follows: the page's banned words (keepsakes are never prizes, tests/live/helpers.js), the
 // validator's Spanish (tools/content_check/limits.py, ES_BANNED), the audio's limits (tools/audio/sentences.js).

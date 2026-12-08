@@ -212,6 +212,11 @@ Departures in phase 4:
     from class 3 on, then about one in five (tester round 4, m6, the owner's decision: an engaged learner has an
     edition in three classes in four in weeks 1 and 2, and 63 % of them saw no postcard in two weeks). Read from the
     classes kept, like the rest: nothing new is stored.
+  - A card is never given twice (tester army, A-10: a topic has two, and the third came again as new: 48 % of the
+    learners on one topic had a repeat within six weeks). A class's card is the first of its topic's that no class
+    before it showed: the topic's own, then its category's (`CARDS_AFTER` in `js/bitacora.js` for a catalogue topic,
+    chosen by hand; a generated topic's or an interest row's as its stamp's, as before). Once every one was given, the
+    topic brings no postcard, and a class that kept one then (decided before this rule) shows none.
   - When the class saw several behaviours, the edition names first one the learner has no edition of yet (tester
     round 4, m3: «Inglés de verdad», «Conversaste con tu profe» and «De vuelta a tus frases» never came to a learner
     who remembers something in every class), then the one that says most about learning.
@@ -258,7 +263,9 @@ Departures in phase 6:
 3. A postcard comes from its class's own topic (a «Lo mío» class: the interest row's), not from the learner's topics in
    turn, so a past day's card stays the same when the topics change. A topic written for the learner, or an interest
    row, with no cards of its own takes its category's (the category of its stamp), in turn across that category; a
-   class that kept no `pc` still gets none, so no old day changes.
+   class that kept no `pc` still gets none, so no old day changes. Since the tester army (A-10) no card comes twice:
+   a topic goes on with its category's once its own were given, then has none, and a day whose card was one given
+   before shows none.
 4. Nothing on the learner's very first class: the first stamp is the plain one.
 5. `cl` counted a tap on «Lento» or «Normal» on a phrase's own screen after it played; since tester round 3 (m4) no
    listen is counted at all: `rm`, «Recuerda» said from memory, took its place.
