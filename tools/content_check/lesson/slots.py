@@ -69,16 +69,20 @@ def rule_slots(st):
             opts = s.get("options") or []
             if not OPTIONS[0] <= len(opts) <= OPTIONS[1]:
                 rep.add(w, f"between {OPTIONS[0]} and {OPTIONS[1]} options are needed")
-            # The learner's answer is stored as the option's English text, or as its key "k" where two options
-            # share the English ("a cat": "un gato", "una gata").
+            # The learner's answer is stored as the option's English text, or as its key "k": where two options
+            # share the English ("a cat": "un gato", "una gata"), or where an option's English was corrected after
+            # learners saved it, the key being its earlier English ("the code", "k": "my code"), so a saved answer
+            # still finds it (army round 5, C-5).
             if len({o.get("k", o.get("en")) for o in opts}) != len(opts):
                 rep.add(w, "two options have the same English text: give one of them a key (\"k\")")
             ens = [o.get("en") for o in opts]
             for o in opts:
-                if "k" in o and (not re.fullmatch(r"[a-z]+( [a-z]+)*", str(o["k"])) or len(o["k"]) > OPTION_EN_CHARS
-                                 or ens.count(o.get("en")) < 2 or o["k"] in ens):
-                    rep.add(w, f"option key {o['k']!r}: lower-case words, not an option's English text, and only "
-                               f"where another option has the same English")
+                k = str(o.get("k", ""))
+                if "k" in o and (not re.fullmatch(r"[a-z]+( [a-z]+)*", k) or len(k) > OPTION_EN_CHARS or k in ens
+                                 or (ens.count(o.get("en")) < 2 and len(k.split()) > OPTION_WORDS)):
+                    rep.add(w, f"option key {o['k']!r}: lower-case words, not an option's English text; where no other "
+                               f"option has the same English, the option's earlier English (at most {OPTION_WORDS} "
+                               f"words), which learners saved")
             for j, o in enumerate(opts):
                 ow = f"{w}.options[{j}]"
                 if set(o) - ({"g"} if sid == agree else set()) - {"k"} != {"en", "es", "say"}:

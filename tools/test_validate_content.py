@@ -331,10 +331,14 @@ class ValidatorTest(unittest.TestCase):
         self.rejects("[variant loved] content/lessons/pets-2.json: slot {petname} differs",
                      lambda d: d["variants"]["loved"]["slots"][0].update(ask_es="¿Cómo se llama?"), p2)
         self.accepts(lambda d: d.pop("variants"), "content/lessons/pets-12.json")  # a lesson may have no variant
-        # two options with the same English need a key, and a key is only for that
+        # two options with the same English need a key; a key is also an option's earlier English, which learners
+        # saved before it was corrected (data-science-10: «the code», "k": "my code", army round 5), and nothing else
         self.rejects("two options have the same English text", lambda d: d["slots"][1]["options"][1].pop("k"), p1)
         self.rejects("option key 'a cat'", lambda d: d["slots"][1]["options"][1].update(k="a cat"), p1)
-        self.rejects("option key 'big dog'", lambda d: d["slots"][1]["options"][5].update(k="big dog"), p1)
+        self.rejects("option key 'two cats'", lambda d: d["slots"][1]["options"][5].update(k="two cats"), p1)
+        self.rejects("option key 'a very big dog'", lambda d: d["slots"][1]["options"][5].update(k="a very big dog"), p1)
+        self.rejects("option key 'Big dog'", lambda d: d["slots"][1]["options"][5].update(k="Big dog"), p1)
+        self.accepts(lambda d: d["slots"][1]["options"][0].update(k="now"), "content/lessons/pets-19.json")
 
     def test_review_is_core_only(self):
         self.rejects("review names core phrases only", lambda d: d["review"][0].update(phrase="p4"), F8)

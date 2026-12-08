@@ -632,7 +632,9 @@ Some topics are only true for some learners (`pets` assumes a pet). The topic's 
 
 **Options that share their English.** The learner's answer to a choice slot is stored as the option's English
 text. Where two options have the same English ("a cat": "un gato", "una gata"), one of them carries a key,
-`"k": "a female cat"` (lower-case words, not shown), and that is what is stored.
+`"k": "a female cat"` (lower-case words, not shown), and that is what is stored. An option whose English is
+corrected after learners saved it keeps its earlier English as its key, so their answer still finds it: «the code»
+in `data-science-10` carries `"k": "my code"` (army round 5).
 
 ## 5. The spine and the topics
 

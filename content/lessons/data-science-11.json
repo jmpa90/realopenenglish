@@ -25,7 +25,7 @@
       {"en": "the analysis", "es": "el análisis", "say": "de a-NA-li-sis"},
       {"en": "the presentation", "es": "la presentación", "say": "de pre-sen-TEI-shon"},
       {"en": "the pipeline", "es": "el pipeline", "say": "de PAIP-lain"},
-      {"en": "my code", "es": "mi código", "say": "mai koud"}
+      {"en": "the code", "es": "el código", "say": "de koud", "k": "my code"}
     ]},
     {"id": "when", "type": "choice", "ask_es": "¿Cuándo vas a presentar tu trabajo?", "options": [
       {"en": "tomorrow", "es": "mañana", "say": "tu-MA-rou"},
