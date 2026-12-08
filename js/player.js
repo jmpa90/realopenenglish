@@ -622,13 +622,13 @@
         q = L.fillItem(item, vals, P.lesson); ans = L.fillItem(a, vals, P.lesson); keywords = (item.keywords || []).concat(L.phraseKeywords(a, vals));
       }
       const [k, of] = count('talk', s, s.ext);
-      st.auto = st.auto === undefined ? q.en : st.auto;
+      const qv = App.audioHas(q.en, 'b') ? 'b' : ''; if (st.auto === undefined) { st.auto = q.en; st.autoV = qv; }   // the other person's: the second voice, as Tomás's (U-3)
       st.helpEn = ans.en;
       // The question (it says itself on arriving), then what to answer, all on the first screen; the English of the
       // answer one tap away, said as it appears. With large text the question's blue line waits under the answer
       // (index.html, .tmain; tester round 3, M3).
       return `${head('Conversa', k, of)}<div class="tmain"><p class="lead tq">Te preguntan en inglés:</p>
-        <div class="card phrase qcard"><div class="qrow">${App.synth || !noVoice(q.en) ? `<button class="play" data-a="play" data-t="${esc(q.en)}" data-m="both" aria-label="Escuchar la pregunta">${App.icon('volume-2')}</button>` : ''}
+        <div class="card phrase qcard"><div class="qrow">${App.synth || !noVoice(q.en) ? `<button class="play" data-a="play" data-t="${esc(q.en)}" data-m="both"${qv ? ' data-voice="b"' : ''} aria-label="Escuchar la pregunta">${App.icon('volume-2')}</button>` : ''}
         <div class="grow"><div class="en">${esc(q.en)}</div><div class="say">${esc(q.say)}</div></div></div>${esLine(q.es, st)}</div>
         <p class="lead ta">Respóndela con tu frase:</p><div class="cue">${esc(ans.es)}</div>
         ${st.help ? `<div class="card phrase" id="helpEn"><div class="en">${esc(ans.en)}</div><div class="say">${esc(ans.say)}</div>${App.playBtn(ans.en, 'both')}</div>` : '<p class="center help"><button class="btn btn-ghost btn-sm" data-a="help">Ver mi frase en inglés</button></p>'}
@@ -853,7 +853,7 @@
     try { const n = P.screens[P.i + 1], t = !n ? '' : n.t === 'phrase' ? phrase(n.p).en : n.t === 'listen' ? P.items[n.r].en : ''; if (t) App.audioPreload([t]); if (n && n.t === 'chat') YEConv.preload(YEChat.lines(P.chat, P.lesson, V())); } catch (e) {}
     if (P.st.both) { const t = P.st.both; P.st.both = null; return bothSpeeds(t); }
     if (!P.st.auto) return;
-    const t = P.st.auto; P.st.auto = null; App.sayEn(t, 'normal');
+    const t = P.st.auto; P.st.auto = null; App.sayEn(t, 'normal', P.st.autoV);
   });
   // Leaving a phrase with its Spanish still hidden counts as understood without it (plan, section 9).
   A.next = () => {
