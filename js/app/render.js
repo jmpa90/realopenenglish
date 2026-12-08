@@ -9,8 +9,15 @@ const NAV = [['hoy', 'sun', 'Hoy'], ['frases', 'message-circle', 'Mis frases'], 
 function render(keepScroll) {
   const y = window.scrollY, act = document.activeElement, v0 = $('view');
   // A tap that only changes this screen keeps the keyboard where it was (tester round 2): on the same control, on
-  // «Continuar» when it has just appeared, on the control's first sibling when it left, else on the heading.
+  // «Continuar» when it has just appeared, on the control's first sibling when it left, on what the tap brought when
+  // the control left with its siblings (ui.land), else on the heading.
   const was = keepScroll && act && act !== document.body && v0.contains(act) ? { a: act.dataset.a || '', v: act.dataset.v || '', t: act.dataset.t || '', m: act.dataset.m || '', id: act.id || '' } : null;
+  /* ui.land: what a tap brings into this screen in the place of the control tapped (the English of «Ver mi frase en
+     inglés», the tip of «¿Se oye bien?» «No», the learner's line in «Arma la conversación»). The focus goes there, also
+     from a page with no focus (a finger on an iPhone, where VoiceOver follows it), and a screen reader reads what came,
+     not the step's name again (tester army, X-5). */
+  const land = keepScroll && ui.land && (was || !act || act === document.body) ? ui.land : '';
+  ui.land = '';
   if (!keepScroll) liveLines.forEach(s => s.hush());   // a new screen: what the live lines said was about the last one
   const nextOn = !!v0.querySelector('#next:not([disabled]), #cnext');
   ui.drawnOn = today();   // a screen drawn on another day is drawn again when the page shows again (storage.js, dayCheck)
@@ -28,7 +35,8 @@ function render(keepScroll) {
   navRoom();
   window.scrollTo(0, keepScroll ? y : 0);
   screenA11y(!keepScroll);
-  if (was) keepFocus(was, nextOn);
+  if (was) keepFocus(was, nextOn, land);
+  else if (land) focusFirst([$('view').querySelector(land)]);
   if (ui.view === 'onb') obSave();
   afterRender.forEach(f => f());
   arm();
@@ -83,17 +91,17 @@ function screenA11y(moveFocus) {
 const TOGGLES = new Set(['obToggle', 'topicToggle', 'slotPick', 'slotOther', 'huntPick', 'setDoor', 'setWhen', 'when', 'sayPick', 'gateAns',
   'setPace', 'setSpeed', 'setBig', 'setMode', 'setTry', 'setEs', 'setG', 'setUsted', 'setSfx']);
 /* Where the keyboard goes after a tap that only changed this screen: «Continuar» when it has just appeared, the control
-   itself (by its id, else by what it does and on what: a listen button keeps its own phrase), else a sibling, else the
-   heading. Only an element that can hold the focus counts: a word of «Toca las palabras en orden» already placed keeps
-   its room with visibility: hidden and refuses it, which left the keyboard on the page itself, back at «Atrás» (tester
-   army, X-1). */
-function keepFocus(was, nextOn) {
+   itself (by its id, else by what it does and on what: a listen button keeps its own phrase), else a sibling, else what
+   the tap brought (land), else the heading. Only an element that can hold the focus counts: a word of «Toca las
+   palabras en orden» already placed keeps its room with visibility: hidden and refuses it, which left the keyboard on
+   the page itself, back at «Atrás» (tester army, X-1). */
+function keepFocus(was, nextOn, land) {
   const v = $('view');
   const same = [...v.querySelectorAll('[data-a]')].filter(e => e.dataset.a === was.a);
   const at = (k, e) => (e.dataset[k] || '') === was[k];
   const next = $('next') || $('cnext');
   focusFirst([!nextOn && next, was.id && $(was.id), ...same.filter(e => at('v', e) && at('t', e) && at('m', e)), ...same.filter(e => at('v', e)), ...same,
-    v.querySelector('h1')]);
+    land && v.querySelector(land), v.querySelector('h1')]);
 }
 // The first of these elements that takes the focus; one that is not a control takes it from the script only.
 function focusFirst(list) {

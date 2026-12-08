@@ -277,15 +277,15 @@
   };
   A.phrasePlay = () => { const b = document.querySelector('#screen .speeds [data-m=slow]'); if (b) A.play(b); };   // the phrase's English: as «Lento»
   A.sndOk = () => { U().set.snd = 1; App.save(); rerender(); tell('Listo.'); };
-  A.sndNo = () => { U().set.snd = 1; P.st.mute = true; App.save(); rerender(); };
+  A.sndNo = () => { U().set.snd = 1; P.st.mute = true; App.save(); ui.land = '#noSound'; rerender(); };   // the focus on the tip (tester army, X-5)
   A.sndHelp = () => { P.st.mute = !P.st.mute; rerender(); };
   // One button a speed, each saying what it plays. "Así se lee" (a Spanish voice reads the blue line) is a
   // pronunciation aid: from week 5 only (course plan, decision 11).
   const audioRow = (text, sayText) => `<div class="speeds"><button class="btn btn-dark slow" data-a="play" data-t="${esc(text)}" data-m="slow">${App.icon('snail')}<span>Lento</span></button>
     <button class="btn btn-dark" data-a="play" data-t="${esc(text)}" data-m="normal">${App.icon('volume-2')}<span>Normal</span></button></div>
     ${READ_ALOUD && sayText && P.n && L.pronAids(P.n) && App.synth && App.canSay() ? `<p class="center"><button class="btn btn-ghost btn-sm" data-a="play" data-t="${esc(sayText)}" data-m="read" aria-label="Así se lee: escucharlo con voz en español"><span class="nw">${App.icon('ear')} Así se lee</span></button></p>` : ''}${soundCheck()}`;
-  const esLine = (es, st) => (U().set.es === 'tap' && !st.es ? '<button class="link" data-a="showEs">Ver en español</button>' : `<div class="es">${esc(es)}</div>`);
-  A.showEs = () => { P.st.es = true; rerender(); };
+  const esLine = (es, st) => (U().set.es === 'tap' && !st.es ? '<button class="link" data-a="showEs">Ver en español</button>' : `<div class="es"${st.es ? ' id="esShown"' : ''}>${esc(es)}</div>`);
+  A.showEs = () => { P.st.es = true; ui.land = '#esShown'; rerender(); };
   /* Saying it aloud. Nothing listens unless the learner turns the microphone on (Safari and Chrome only, never inside
      WhatsApp, where it cannot work and the way out would lose a guest's progress): the bar says what to do, and
      "Ya la dije" is always the main button, always on the screen. Recognition shows what it heard and never grades. */
@@ -305,7 +305,7 @@
     if (st.ok) return nextBtn('', false, fbBox('ok', `¡La dijiste! Lo importante es atreverse.${st.heardShown ? `<div class="small">El micrófono captó: «${esc(st.heard)}». No siempre capta bien, y no importa.</div>` : ' <button class="link small" data-a="heardShow">Ver qué captó el micrófono</button>'}`, 'heardBox'));
     return `${micBits()}${saidBtn('Ya la dije', 'next', lead)}`;
   }
-  A.heardShow = () => { P.st.heardShown = true; rerender(); };
+  A.heardShow = () => { P.st.heardShown = true; ui.land = '#heardBox'; rerender(); };
   // The microphone is tried the moment the learner chooses it: no test before the class.
   A.micOn = () => { U().set.mode = 'mic'; App.save(); A.mic(); };
   A.micOff = () => { const set = U().set; set.mode = 'said'; set.nomic = 1; App.stopListening(); P.st.listening = false; App.save(); rerender(); };
@@ -328,7 +328,7 @@
   // Recuerda and Inténtalo primero: say it from the Spanish, then see and hear it, then say how it went. Two taps.
   // The whole instruction on the first of a row; after it the question alone (a week's review asks several in a row).
   const recallBody = (p, act, yes, show, k) => `<p class="lead">${act === 'tryAns' ? '¿Sabes decirlo en inglés?' : '¿Cómo se dice en inglés?'}${k > 1 ? '' : ' Dilo en voz alta y después mira.'}</p><div class="cue">${esc(p.es)}</div>
-    ${P.st.shown ? `<div class="card phrase"><div class="en">${esc(p.en)}</div><div class="say">${esc(p.say)}</div>${App.playBtn(p.en, 'normal')}</div>`
+    ${P.st.shown ? `<div class="card phrase" id="shownEn"><div class="en">${esc(p.en)}</div><div class="say">${esc(p.say)}</div>${App.playBtn(p.en, 'normal')}</div>`
       + bar(`<div class="opts2"><button class="btn btn-ghost" data-a="${act}" data-v="0">Todavía no</button><button class="btn btn-primary" data-a="${act}" data-v="1">${yes}</button></div>`)
     : bar(`<button class="btn btn-dark full" data-a="reveal">${App.icon('volume-2')}${show}</button>`)}`;
   const count = (t, s, ext) => { const same = P.screens.filter(x => x.t === t && !!x.ext === !!ext && !skip(x)); return [same.indexOf(s) + 1, same.length]; };
@@ -656,7 +656,7 @@
      screen's rules (their changes go through the near-zero transitions of reduced motion), about 150 px lower. */
   A.reveal = () => {
     const s = P.screens[P.i], st = P.st, y = window.scrollY;
-    st.shown = true; App.sayEn((s.t === 'try' ? phrase(s.p) : s.cp ? P.items[s.r] : P.review[s.r]).en, 'normal'); rerender();
+    st.shown = true; App.sayEn((s.t === 'try' ? phrase(s.p) : s.cp ? P.items[s.r] : P.review[s.r]).en, 'normal'); ui.land = '#shownEn'; rerender();
     let touched = false;
     const mark = () => { touched = true; }, evs = ['touchstart', 'wheel', 'keydown', 'pointerdown'];
     evs.forEach(e => window.addEventListener(e, mark, { once: true, passive: true }));
@@ -699,16 +699,16 @@
     if (st.miss) tell('Esa va después. Prueba con otra.');
     else tell(done ? 'Eso es.' : '', { en: done ? en() : st.built.join(' ') });
   };
-  // The English the learner asked to see is said as it appears, slowly, to be repeated.
-  A.help = () => { P.st.help = true; rerender(); if (P.st.helpEn) App.sayEn(P.st.helpEn, 'slow'); };
+  // The English the learner asked to see is said as it appears, slowly, to be repeated; the focus goes to it (X-5).
+  A.help = () => { P.st.help = true; ui.land = '#helpEn'; rerender(); if (P.st.helpEn) App.sayEn(P.st.helpEn, 'slow'); };
   // The question the learner asks: the one of Tu repaso (P.back), or a phrase of this lesson that has a reply.
   const askOf = s => (s && s.p ? Object.assign(phrase(s.p), { item: P.lesson.phrases.find(x => x.id === s.p) }) : P.back);
   A.askDone = () => { P.st.done = true; App.sayEn(askOf(P.screens[P.i]).item.reply.en, 'normal'); rerender(); };
   A.hearPlay = el => { const set = U().set; const v = el.dataset.v === 'slow' ? 'slow' : 'normal'; App.say(window.YEHear.parts(P.lesson.listen, v === 'slow' ? set.slow : set.norm, v), { text: P.lesson.listen.title_es, mode: v }); };
-  A.hearSee = () => { P.st.see = true; rerender(); };
+  A.hearSee = () => { P.st.see = true; ui.land = '#hearLines'; rerender(); };
   A.hearPick = el => { P.st.pick = +el.dataset.v; rerender(); tell(P.st.opts[P.st.pick].right ? 'Eso es.' : 'Hablaron de otra cosa.'); };
   A.ext = el => { P.ext = el.dataset.v === '1'; advance(1); };
-  A.listenSee = () => { P.st.see = true; rerender(); };
+  A.listenSee = () => { P.st.see = true; ui.land = '#listenText'; rerender(); };
   A.listenAns = el => {
     const s = P.screens[P.i], p = P.items[s.r], user = U();
     P.st.ans = el.dataset.v === '1';

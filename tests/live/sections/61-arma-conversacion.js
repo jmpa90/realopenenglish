@@ -137,6 +137,7 @@ async function chat(page, where, o) {
     assert.ok((await played(page)).includes(fileOf(lines[t].q.en, 'b')), w + ': his question plays in voice b');
     assert.strictEqual(await page.locator('#screen .chat > li.msg.f .vh').last().innerText(), 'Tomás:', 'who says it, for VoiceOver');
     assert.strictEqual(await page.evaluate(() => document.activeElement && document.activeElement.id), 'chatAsk', w + ': the focus on what to do');
+    assert.ok(!(await page.evaluate(() => window.__focusTo || [])).includes('H1'), w + ': from the last answer to this question, never on the step\'s name');
     assert.strictEqual(await page.locator('#screen .chatopts').getAttribute('aria-labelledby'), 'chatAsk');
     // the two answers and what to do, in sight (the last pick too); the question as well, or its Spanish over them
     await inSight(page, ['#screen .chatopts > .chatopt:nth-child(1)', '#screen .chatopts > .chatopt:nth-child(2)', '#chatAsk'], w);
@@ -158,9 +159,12 @@ async function chat(page, where, o) {
     has(await page.evaluate(() => (document.activeElement && document.activeElement.innerText) || ''), lines[t].a.en, w + ': the focus on the other answer');
     assert.strictEqual(await page.locator('#screen .chatopt .hx, #screen .chat .hx').count(), 0, 'no haptic on an answer');
     if (o.shot) await o.shot(`q${t + 1}-wrong`);
-    // the right one goes into the chat and plays, in the first voice
+    // the right one goes into the chat and plays, in the first voice; the focus goes to it, where a screen reader hears
+    // it, and never back to the step's name before the next question (tester army, X-5)
+    await page.evaluate(() => { window.__focusTo = []; if (!window.__focusLog) { window.__focusLog = 1; document.addEventListener('focusin', e => window.__focusTo.push(e.target.tagName), true); } });
     await page.locator('#screen .chatopt:not([disabled])', { hasText: lines[t].a.en }).click();
     await page.waitForFunction(en => [...document.querySelectorAll('#screen .chat > li.msg.me .en')].some(e => e.textContent === en), lines[t].a.en);
+    has(await page.evaluate(() => ([...document.querySelectorAll('#screen .chat > li.msg.me')].pop() === document.activeElement ? document.activeElement.innerText : '')), lines[t].a.en, w + ': the focus on the answer put in the chat');
     await page.waitForFunction(f => window.__played.some(u => u.endsWith(f)), fileOf(lines[t].a.en, 'a'));
     assert.strictEqual(await page.locator('#screen .chat > li.msg.me .vh').last().innerText(), 'Tú:');
   }
@@ -169,6 +173,7 @@ async function chat(page, where, o) {
   await settle(page);
   await inSight(page, ['#chatDone', '#chatAll', '#next'], where + ', the end');
   assert.strictEqual(await page.evaluate(() => document.activeElement && document.activeElement.id), 'next', where + ': the focus on «Continuar»');
+  assert.ok(!(await page.evaluate(() => window.__focusTo)).includes('H1'), where + ': from the last answer to «Continuar», never on the step\'s name');
   assert.strictEqual(await page.locator('#screen .fwd #chatAll').count(), 0, 'the bar keeps the one way on');
   await page.waitForFunction(() => document.getElementById('lessonLive').textContent === 'Armaste una conversación en inglés.');
   await targets(page, where + ', the end');

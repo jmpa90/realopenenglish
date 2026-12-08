@@ -33,9 +33,12 @@ window.YEConv = (() => {
     draw(st, 'line');
     sayLine(st, lines[st.t].q, 'b', () => later(st, BREATH, () => { st.phase = 'pick'; st.no = []; draw(st, 'pick'); }));
   }
-  // The right answer goes into the chat and plays; then the friend writes again, or the conversation is whole.
+  /* The right answer goes into the chat and plays; then the friend writes again, or the conversation is whole. The
+     focus goes to that line, where a screen reader hears it, not back to the step's name (tester army, X-5), and stays
+     on it (js/app/render.js, by its id) until the next question asks for it. */
   function answered(st) {
     st.shown = st.t * 2 + 2; st.phase = 'mine'; st.anim = st.shown - 1;
+    ui.land = '#chatL' + (st.shown - 1);
     draw(st, 'line');
     sayLine(st, lines[st.t].a, 'a', () => later(st, BREATH, () => {
       if (st.t + 1 < lines.length) { st.t++; st.phase = 'typing'; draw(st, 'line'); later(st, TYPING, () => friend(st)); }
@@ -83,7 +86,7 @@ window.YEConv = (() => {
   }
   // A line of the chat: who says it (for VoiceOver), the English (its words light up as it plays), its Spanish, and the
   // button that plays it again in its voice.
-  const bubble = (line, me, cls) => `<li class="msg ${me ? 'me' : 'f'}${cls}"><div class="bub"><span class="vh">${me ? 'Tú:' : FRIEND.name + ':'}</span><p class="en">${esc(line.en)}</p><p class="es">${esc(line.es)}</p>
+  const bubble = (line, me, cls, i) => `<li class="msg ${me ? 'me' : 'f'}${cls}" id="chatL${i}"><div class="bub"><span class="vh">${me ? 'Tú:' : FRIEND.name + ':'}</span><p class="en">${esc(line.en)}</p><p class="es">${esc(line.es)}</p>
     <button class="play" data-a="play" data-t="${esc(line.en)}" data-m="normal" data-voice="${me ? 'a' : 'b'}" aria-label="${me ? 'Escuchar tu respuesta' : `Escuchar a ${FRIEND.name}`}">${icon('volume-2')}</button></div></li>`;
   /* The step. ls: the lines (js/chat.js, lines); st: the screen's state; helpers of the player: head (the step's name),
      next (the bar with «Continuar»), tell (the live line for VoiceOver). */
@@ -97,7 +100,7 @@ window.YEConv = (() => {
     const msgs = [];
     for (let i = 0; i < st.shown; i++) {
       const playing = i === st.shown - 1 && (st.phase === 'say' || st.phase === 'mine');
-      msgs.push(bubble(lineAt(i), i % 2 === 1, (i === st.anim ? ' rise' : '') + (playing ? ' now' : '')));
+      msgs.push(bubble(lineAt(i), i % 2 === 1, (i === st.anim ? ' rise' : '') + (playing ? ' now' : ''), i));
     }
     if (st.phase === 'typing') msgs.push(`<li class="msg f typing" aria-hidden="true"><div class="bub"><i></i><i></i><i></i></div></li>`);
     /* The two answers, under what to do. The question it answers is in the chat right above; on a very short screen,
