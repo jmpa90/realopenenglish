@@ -662,7 +662,7 @@
     .pmain > .card.phrase > p { order: 6; }
     .pmain > .speeds, .pmain > .speeds + p.center { order: 2; margin-top: .25rem; }
     .pmain > .lead { order: 3; margin: .2rem 0 .5rem; }
-    .pmain > #sndAsk, .pmain > #noSound { order: 4; }
+    .pmain > #sndAsk, .pmain > #noSound, .pmain > [data-a=sndHelp] { order: 4; }
     .pmain > .fwd { order: 9; }
     #screen h1.step, #screen .lead, #screen .phrase .es { line-height: 1.3; }
     /* «Conversa» (tester round 3, M3): the question's English beside its listen button, its Spanish, then what to
@@ -724,7 +724,7 @@
     .pmain > .card.phrase > p { order: 6; }
     .pmain > .speeds, .pmain > .speeds + p.center { order: 2; margin-top: .25rem; }
     .pmain > .lead { order: 3; margin: .2rem 0 .5rem; }
-    .pmain > #sndAsk, .pmain > #noSound { order: 4; }
+    .pmain > #sndAsk, .pmain > #noSound, .pmain > [data-a=sndHelp] { order: 4; }
     .pmain > .fwd { order: 9; }
     #screen h1.step, #screen .lead, #screen .phrase .es { line-height: 1.3; }
     .tmain { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .6rem; align-items: center; }
@@ -814,6 +814,14 @@
     @container (max-width: calc((24rem - 100svh) * 1000)) {
       #screen .step { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
       .lcq .lhead .btn-sm { min-height: 44px; }
+      /* «Escucha y repite» (tester B-8, B-11): the English a step over the text and the speeds closer, so what to do stays
+         over «Ya la dije»; «¿Se oye bien?» over «Ya la dije» (js/player.js), «Sí» and «No» in words only, on one line */
+      #screen .pmain > .card.phrase > .en { font-size: var(--t-lead); line-height: 1.15; margin: 1px 0 2px; }
+      #screen .pmain > .lead { margin-top: 1px; }
+      #screen .speeds .btn { min-height: 48px; padding-top: 3px; padding-bottom: 3px; }
+      #screen .pmain > #sndAsk { margin: 2px 0 6px; }
+      #screen .fwd > .sndq { margin-bottom: 4px; }
+      #screen .fwd > .sndq .ic { display: none; }
       .tmain > .qcard > * { order: 7; }
       #screen[data-t=talk] .tmain > .lead { font-size: var(--t-min); margin: 0; }
       #screen[data-t=talk] .tmain .qrow > .grow > .en { margin: 0 0 2px; }
@@ -847,8 +855,18 @@
   .stephead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: .75rem; }
   .stephead > .step { margin: 0; }
   .stephead > .link { padding: 0; font-size: var(--t-min); margin: -.75rem 0; }   /* a 48 px target that adds no height */
-  .sndq { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; margin: .4rem 0; }
-  .sndq b { margin-right: auto; }
+  /* «¿Se oye bien?» beside the step's name, or on the line under it: its two answers side by side (tester B-8, A-17) */
+  .sndq { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin: .2rem 0 .25rem; }
+  .sndq b { margin-right: auto; font-size: var(--t-min); }
+  .stephead > .sndq { flex: 1 1 auto; margin-top: 0; }
+  .fwd > .sndq { margin: 0 0 .4rem; }
+  .sndbtns { display: flex; gap: .4rem; margin-left: auto; }
+  .sndbtns .btn-sm { min-height: 44px; padding-inline: .55rem; gap: .3rem; }
+  .sndbtns .btn-sm .ic { width: 1.15em; height: 1.15em; }
+  /* the bar's line says what to do right over its button (it took the lead's margins of the page, 12 px under it), and
+     the first phrase's note on the blue line is closer: «¿Se oye bien?» fits over the bar on a 390×664 screen (A-17) */
+  #screen .fwd > .lead { margin: 0 0 .4rem; }
+  #sayHelp { line-height: 1.4; margin: .3rem 0 0; }
   /* «Conversa»: the question with its listen button, compact, so the answer fits on the first screen too */
   .qcard { padding: min(1.1rem, 4.5vw); margin-bottom: .75rem; }
   .qrow { display: flex; gap: .75rem; align-items: flex-start; }

@@ -245,16 +245,17 @@
   // js/app/render.js: emptied on a new screen; tell(...parts), English as {en}).
   const tell = App.liveLine('lessonLive');
   const NO_SOUND = '<div class="fb soft" id="noSound">Sube el volumen con los botones del costado y revisa que el teléfono no esté en silencio. Si igual no suena, sigue: la línea azul dice cómo se lee.</div>';
-  /* The sound is checked where the first phrase plays, never before, in one line under the listen buttons: asked
-     once, two answers. Afterwards "¿No se oye?" stays beside the step's name, at the top (soundHelp), where it takes
-     no room from the phrase even on the smallest iPhone; its tip opens under the buttons. */
-  const soundHelp = () => (U().set.snd ? `<button class="link" data-a="sndHelp" aria-expanded="${P.st.mute ? 'true' : 'false'}">¿No se oye?</button>` : '');
-  function soundCheck() {
+  /* The sound is checked where the first phrase plays, never before: asked once, two answers, at the top beside the
+     step's name, where "¿No se oye?" stays afterwards (soundHelp) and takes no room from the phrase. Under the listen
+     buttons the two answers were under «Ya la dije» on the smallest screens (tester B-8, A-17). Going on without an
+     answer counts as heard (A.next): it is not asked on every phrase after. The tip opens under the buttons. */
+  function soundHelp() {
     const set = U().set, st = P.st;
-    if (set.snd) return st.mute ? NO_SOUND : '';
+    if (set.snd) return `<button class="link" data-a="sndHelp" aria-expanded="${st.mute ? 'true' : 'false'}">¿No se oye?</button>`;
     if (!st.played) return '';   // nothing played yet: the bar says to tap «Lento»
-    return `<div class="sndq" id="sndAsk"><b>¿Se oye bien?</b><button class="btn btn-ghost btn-sm" data-a="sndOk">${App.icon('thumbs-up')}Sí</button><button class="btn btn-ghost btn-sm" data-a="sndNo" aria-label="No, no se oye">${App.icon('volume-x')}No</button></div>`;
+    return `<div class="sndq" id="sndAsk"><b>¿Se oye bien?</b><span class="sndbtns"><button class="btn btn-ghost btn-sm" data-a="sndOk">${App.icon('thumbs-up')}Sí</button><button class="btn btn-ghost btn-sm" data-a="sndNo" aria-label="No, no se oye">${App.icon('volume-x')}No</button></span></div>`;
   }
+  const soundCheck = () => (U().set.snd && P.st.mute ? NO_SOUND : '');
   /* A phrase plays by itself when its screen opens from a tap: slow, a pause, then normal (spec 2.5), each lighting
      its own button, so the two speeds are told apart by sight as well as by ear (a learner could not tell them
      apart). Any other sound stops it: a tap on a listen button, a new screen. */
@@ -276,9 +277,24 @@
     seq++; play0(el); if (P && ui.view === 'lesson' && !U().set.snd && !P.st.played) { P.st.played = true; rerender(); }
   };
   A.phrasePlay = () => { const b = document.querySelector('#screen .speeds [data-m=slow]'); if (b) A.play(b); };   // the phrase's English: as «Lento»
+  // What to do when nothing is heard comes into sight over the bar (on a short screen it opens under what to do).
+  const tipInSight = () => { const n = $('noSound'); if (n) n.scrollIntoView({ block: 'nearest', behavior: App.motionOff() ? 'auto' : 'smooth' }); };
   A.sndOk = () => { U().set.snd = 1; App.save(); rerender(); tell('Listo.'); };
-  A.sndNo = () => { U().set.snd = 1; P.st.mute = true; App.save(); ui.land = '#noSound'; rerender(); };   // the focus on the tip (tester army, X-5)
-  A.sndHelp = () => { P.st.mute = !P.st.mute; rerender(); };
+  A.sndNo = () => { U().set.snd = 1; P.st.mute = true; App.save(); ui.land = '#noSound'; rerender(); tipInSight(); };   // the focus on the tip (tester army, X-5)
+  A.sndHelp = () => { P.st.mute = !P.st.mute; rerender(); tipInSight(); };
+  /* «¿Se oye bien?» waits at the top, beside the step's name; on a very short screen, where the step's name is for
+     VoiceOver only, right over «Ya la dije». Wherever the phrase, its two speeds or what to do would leave the screen for
+     it, it goes under the speeds (with large text, after what to do): those come first. «¿No se oye?», once it is
+     answered, stays at the top where there is room for it (tester B-8, B-11, A-17). After the bar's own rule, below. */
+  const soundPlace = () => {
+    const b = document.querySelector('#screen .fwd'), row = [...document.querySelectorAll('#screen .pmain > .speeds, #screen .pmain > .speeds + p.center')].pop();
+    const ask = $('sndAsk'), help = document.querySelector('#screen .stephead > [data-a=sndHelp]'), name = document.querySelector('#screen .stephead > .step');
+    if (!b || !row || (!ask && !help)) return;
+    const tiny = !!name && name.getBoundingClientRect().height <= 1;
+    const covered = () => [...document.querySelectorAll('#screen .pmain > .speeds .btn, #screen .pmain > .lead')].some(e => e.getBoundingClientRect().bottom > b.getBoundingClientRect().top + 1);
+    if (ask) { if (tiny) b.prepend(ask); if (covered()) row.after(ask); }
+    if (help && (tiny || covered())) row.after(help);
+  };
   // One button a speed, each saying what it plays. "Así se lee" (a Spanish voice reads the blue line) is a
   // pronunciation aid: from week 5 only (course plan, decision 11).
   const audioRow = (text, sayText) => `<div class="speeds"><button class="btn btn-dark slow" data-a="play" data-t="${esc(text)}" data-m="slow">${App.icon('snail')}<span>Lento</span></button>
@@ -750,6 +766,7 @@
     const box = $('strike') && frame && frame.querySelector('.frame');
     if (box) { const by = Math.min(box.getBoundingClientRect().bottom - b.getBoundingClientRect().top + 4, frame.getBoundingClientRect().top - 4); if (by > 0) window.scrollBy(0, by); }
   });
+  App.afterRender.push(() => { if (ui.view === 'lesson' && P) soundPlace(); });
   views.lesson = () => {
     const s = P.screens[P.i], html = SCREEN[s.t](s), pct = Math.round(100 * P.i / P.screens.length);
     return `<div class="lcq"><div class="lhead"><button class="btn btn-ghost btn-sm" data-a="back" ${P.i ? '' : 'disabled'} aria-label="Atrás">${App.icon('arrow-left')}</button>
@@ -770,6 +787,7 @@
   A.next = () => {
     const s = P.screens[P.i], user = U();
     if (s.t === 'phrase' && user.set.es === 'tap' && !P.st.es) { const key = L.phraseKey(P.id, s.p); if (!user.hid.includes(key)) user.hid.push(key); }
+    if (s.t === 'phrase' && P.st.played && !user.set.snd) { user.set.snd = 1; App.save(); }   // the sound question, asked once: going on says it was heard
     advance(1);
   };
 
