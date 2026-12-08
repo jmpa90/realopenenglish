@@ -5,9 +5,9 @@
    ten minutes, or six, where the class said five): a class of three phrases about six, of five about ten; a review (Tu
    repaso, Tu minuto, the week's review of weeks 1 and 2) about five, the lighter «De vuelta» of weeks 1 to 3 about three.
    lesson: the class, or {kind: 'checkpoint'} for one built from the learner's phrases. */
-function classMinutes(lesson, set) {
+function classMinutes(lesson, set, n) {
   if (lesson && lesson.light) return 'tres';
-  if (lesson && lesson.kind === 'checkpoint') return 'cinco';
+  if ((lesson && lesson.kind === 'checkpoint') || (!lesson && L.CHECKPOINTS[n])) return 'cinco';   // n: a class not read yet
   return set && set.pace === 3 ? 'seis' : 'diez';
 }
 /* ---------- Classes done: what was said, what the tutor said ---------- */
