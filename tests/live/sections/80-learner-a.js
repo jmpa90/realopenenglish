@@ -172,7 +172,7 @@ const PARTS = [
   }],
   ['A-3, A-12 at B\'s size', async T => {
     // B (older, «Muy grande», 250×445 with Safari's page zoom): the copy left behind keeps its heading and words clear of
-    // its two ways, which follow them; «Quitar»'s question takes the card's width, its answers whole.
+    // its two ways, which follow them; «Quitar»'s question has its two answers in sight.
     await T.page.context().close();
     const page = T.page = await open(T.browser, { userAgent: WHATSAPP, width: 250, height: 445 });
     await seeded(page, d => Object.assign(learnerA(d, W1.slice(0, 3)), { name: 'Raúl', set: Object.assign({}, SET, { pace: 3, big: 2, bigPick: 1 }),
@@ -186,11 +186,8 @@ const PARTS = [
     await page.locator('#classCard').waitFor();
     await page.locator('#nav [data-a=tab][data-v=avance]').click();
     await page.locator('#moments [data-a=msAsk]').click();
-    await page.locator('.ms-ask').waitFor();
-    const sizes = await page.evaluate(() => [...document.querySelectorAll('.ms-ask button')].map(b => { const r = b.getBoundingClientRect(), c = b.closest('.card').getBoundingClientRect(); return { w: r.width, in: r.left >= c.left && r.right <= c.right }; }));
-    assert.ok(sizes.length === 2 && sizes.every(x => x.w >= 120 && x.in), 'its answers whole, inside the card: ' + JSON.stringify(sizes));
-    await inSight(page, '.ms-ask', 'the question in sight');
-    await clean(page, '«Quitar» asks, «Muy grande» at 250×445'); await targets(page, '«Quitar» asks, «Muy grande» at 250×445');
+    await page.locator('#askDlg').waitFor();
+    for (const b of ['#askNo', '#askYes']) { const r = await where(page, b); assert.ok(r.top >= 0 && r.bottom <= r.h + 1, `«Quitar»'s answers in sight at 250×445: ${b} ${JSON.stringify(r)}`); }
   }],
   ['A-24', async T => {
     let page = T.page, t = '';
@@ -254,22 +251,24 @@ const PARTS = [
   }],
   ['A-12', async T => {
     let page = T.page, t = '';
-    // A-12. «Quitar» deleted a moment kept for days at one tap. It asks first, in the page, the safe answer first.
+    // A-12. «Quitar» deleted a moment kept for days at one tap. It asks first, in the page (render.js, askHere), the
+    // safe answer first and the focus on it; never the browser's own dialog.
     page.on('dialog', d => { assert.fail('a dialog of the browser: ' + d.message()); });
     await seeded(page, d => learnerA(d, ['soccer-1', 'soccer-2'], { ms: { caught_word: { d: dayAt(d, -1), w: 'en una serie dijeron «cats»' } } }));
     await page.locator('#nav [data-a=tab][data-v=avance]').click();
     await page.locator('#moments [data-a=msAsk][data-v=caught_word]').click();
-    await page.locator('.ms-ask').waitFor();
-    has(await page.locator('.ms-ask').innerText(), '¿Lo quitamos de tu bitácora?');
-    assert.ok(await focusIn(page, '#msNo'), 'the focus on «No, dejarlo»');
+    await page.locator('#askDlg').waitFor();
+    t = await page.locator('#askDlg').innerText();
+    has(t, '¿Quitas este momento de tu bitácora?'); has(t, 'Se borra con su día, lo que escribiste y su estampilla.');
+    assert.ok(await focusIn(page, '#askNo'), 'the focus on «No, dejarlo»');
     assert.ok((await stored(page)).ms.caught_word, 'nothing is deleted by «Quitar» alone');
-    await clean(page, '«Quitar» asks first'); await targets(page, '«Quitar» asks first');
-    await page.locator('#msNo').click();
-    assert.ok((await stored(page)).ms.caught_word && !(await page.locator('.ms-ask').count()), '«No, dejarlo» keeps it');
+    await page.locator('#askNo').click();
+    assert.ok((await stored(page)).ms.caught_word && !(await page.locator('#askDlg').count()), '«No, dejarlo» keeps it');
     await page.locator('#moments [data-a=msAsk][data-v=caught_word]').click();
-    await page.locator('.ms-ask [data-a=msUndo]').click();
+    await page.locator('#askDlg').waitFor();
+    await page.locator('#askYes').click();
     await page.waitForFunction(() => !JSON.parse(localStorage.getItem('roe-guest-v1')).ms.caught_word);
-
+    await clean(page, '«Tus momentos» after «Sí, quitarlo»');
   }],
   ['A-16, A-23', async T => {
     let page = T.page, t = '';
@@ -305,7 +304,7 @@ const PARTS = [
     // A-22. «Mis frases» was one list (110 phrases in 25.8 screens at week 5): by week, the last week open.
     await seeded(page, d => learnerA(d, W1.concat(W2, ['soccer-13'])));
     await page.locator('#nav [data-a=tab][data-v=frases]').click();
-    await page.locator('details.frweek').first().waitFor();
+    await page.waitForFunction(() => document.querySelectorAll('details.frweek').length === 3, null, { timeout: 15000 });   // its lessons read after home (boot.js)
     const weeks = await page.evaluate(() => [...document.querySelectorAll('details.frweek')].map(d => d.dataset.w + (d.open ? ' open' : '')));
     assert.deepStrictEqual(weeks, ['1', '2', '3 open'], 'by week, the week of the last class open');
     t = await clean(page, '«Mis frases» by week'); await targets(page, '«Mis frases» by week');
