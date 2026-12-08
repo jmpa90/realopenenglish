@@ -406,6 +406,34 @@ class ValidatorTest(unittest.TestCase):
         self.assertIn("WARNING content/lessons/pets-19.json: slots[1]: no answer for [2026] in 2028", out)
         self.assertIn("WARNING [variant loved] content/lessons/pets-19.json: slots[1]: no answer for [2026] in 2028", out)
 
+    def test_lines_of_round_5_stay_fixed(self):
+        """What tester content found in round 5 and no rule of the validator reads: each line as it is fixed."""
+        les = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in (ROOT / "content/lessons").glob("*.json")}
+        item = lambda lid, part, i: next(x for x in les[lid][part] if x["id"] == i)
+        slot = lambda lesson, sid: next(s for s in lesson["slots"] if s["id"] == sid)
+        # C-8: «I use Python.» and then «I don't know Python.»: p5 says it is not known well
+        self.assertEqual(item("programming-13", "phrases", "p5")["en"], "I don't know {newtech} well.")
+        # C-10: reading-2's second question names no one answer of «¿Cómo es tu libro favorito?»
+        q2 = item("reading-2", "dialogue", "q2")
+        self.assertEqual(q2["answer"], "p3")
+        named = [o["en"] for o in slot(les["reading-2"], "feel")["options"] if f" {o['en']} " in " " + q2["en"].rstrip("?") + " "]
+        self.assertEqual(named, [], q2["en"])
+        # C-14
+        self.assertIn({"en": "gardening", "es": "la jardinería", "say": "GAR-de-ning"}, slot(les["daily-life-24"], "plike")["options"])
+        # C-15: «¿Cómo fue la visita…?»: words that agree with «la visita»; the «loved» variant keeps «ese día»
+        p8 = les["pets-8"]
+        self.assertEqual([o["es"] for o in slot(p8, "how")["options"]], ["rápida", "cara", "fácil", "difícil", "larga"])
+        self.assertEqual(item("pets-8", "phrases", "p3")["es"], "La visita fue {how}.")
+        self.assertEqual(next(x for x in p8["variants"]["loved"]["phrases"] if x["id"] == "p3")["es"], "Fue {how}.")
+        # C-16: one Spanish for «on the bus» in every lesson
+        bus = {o["es"] for lesson in les.values() for s in lesson.get("slots", []) for o in s.get("options", []) if o["en"] == "on the bus"}
+        self.assertEqual(bus, {"en la micro"})
+        # C-17: every kind of reading in reading-5's list has its article («muy fanático de la ciencia ficción»)
+        self.assertTrue(all(o["es"].split()[0] in ("el", "la", "los", "las") for o in slot(les["reading-5"], "bkind")["options"]))
+        # C-19: a man's voice says «chico»
+        line = next(x for x in les["cooking-51"]["listen"]["lines"] if x["en"] == "My mom. When I was young.")
+        self.assertEqual((line["who"], line["es"]), ("b", "Mi mamá. Cuando era chico."))
+
     def test_review_is_core_only(self):
         self.rejects("review names core phrases only", lambda d: d["review"][0].update(phrase="p4"), F8)
 
