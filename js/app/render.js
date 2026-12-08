@@ -10,7 +10,7 @@ function render(keepScroll) {
   const y = window.scrollY, act = document.activeElement, v0 = $('view');
   // A tap that only changes this screen keeps the keyboard where it was (tester round 2): on the same control, on
   // «Continuar» when it has just appeared, on the control's first sibling when it left, else on the heading.
-  const was = keepScroll && act && act !== document.body && v0.contains(act) ? { a: act.dataset.a || '', v: act.dataset.v || '', id: act.id || '' } : null;
+  const was = keepScroll && act && act !== document.body && v0.contains(act) ? { a: act.dataset.a || '', v: act.dataset.v || '', t: act.dataset.t || '', m: act.dataset.m || '', id: act.id || '' } : null;
   if (!keepScroll) liveLines.forEach(s => s.hush());   // a new screen: what the live lines said was about the last one
   const nextOn = !!v0.querySelector('#next:not([disabled]), #cnext');
   ui.drawnOn = today();   // a screen drawn on another day is drawn again when the page shows again (storage.js, dayCheck)
@@ -82,12 +82,28 @@ function screenA11y(moveFocus) {
 }
 const TOGGLES = new Set(['obToggle', 'topicToggle', 'slotPick', 'slotOther', 'huntPick', 'setDoor', 'setWhen', 'when', 'sayPick', 'gateAns',
   'setPace', 'setSpeed', 'setBig', 'setMode', 'setTry', 'setEs', 'setG', 'setUsted', 'setSfx']);
+/* Where the keyboard goes after a tap that only changed this screen: «Continuar» when it has just appeared, the control
+   itself (by its id, else by what it does and on what: a listen button keeps its own phrase), else a sibling, else the
+   heading. Only an element that can hold the focus counts: a word of «Toca las palabras en orden» already placed keeps
+   its room with visibility: hidden and refuses it, which left the keyboard on the page itself, back at «Atrás» (tester
+   army, X-1). */
 function keepFocus(was, nextOn) {
-  const v = $('view'), on = e => e && !e.disabled && e.offsetParent !== null;
+  const v = $('view');
   const same = [...v.querySelectorAll('[data-a]')].filter(e => e.dataset.a === was.a);
+  const at = (k, e) => (e.dataset[k] || '') === was[k];
   const next = $('next') || $('cnext');
-  const el = (!nextOn && on(next) && next) || (was.id && on($(was.id)) && $(was.id)) || same.find(e => (e.dataset.v || '') === was.v && on(e)) || same.find(on) || v.querySelector('h1');
-  if (el) { if (el.tagName === 'H1') el.setAttribute('tabindex', '-1'); try { el.focus({ preventScroll: true }); } catch (e) {} }
+  focusFirst([!nextOn && next, was.id && $(was.id), ...same.filter(e => at('v', e) && at('t', e) && at('m', e)), ...same.filter(e => at('v', e)), ...same,
+    v.querySelector('h1')]);
+}
+// The first of these elements that takes the focus; one that is not a control takes it from the script only.
+function focusFirst(list) {
+  for (const el of list) {
+    if (!el || el.disabled || el.offsetParent === null || getComputedStyle(el).visibility === 'hidden') continue;
+    if (!el.matches('a[href], button, input, select, textarea, summary, [tabindex]')) el.setAttribute('tabindex', '-1');
+    try { el.focus({ preventScroll: true }); } catch (e) {}
+    if (document.activeElement === el) return el;
+  }
+  return null;
 }
 /* The live lines where a screen reader hears what a tap did (the screen is drawn again, so the words go to a line
    outside it): #lessonLive (js/player.js) and #bitaLive (js/app/bitacora.js). say(...parts): Spanish as text, English

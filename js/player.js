@@ -686,14 +686,18 @@
     tell(st.ok ? 'Eso es.' : 'Esa no es. Prueba con otra.');
   };
   A.exPiece = el => {
-    const st = P.st, i = +el.dataset.v;
+    const st = P.st, i = +el.dataset.v, en = () => phrase(P.lesson.exercises[P.screens[P.i].e].phrase).en;
     if (st.used.includes(i)) return;
     if (st.pieces[i].text === st.target[st.built.length]) {
       st.used.push(i); st.built.push(st.pieces[i].text); st.miss = false; st.wrong = 0; st.hint = false;
-      if (st.built.length === st.target.length) App.sayEn(phrase(P.lesson.exercises[P.screens[P.i].e].phrase).en, 'normal');
+      if (st.built.length === st.target.length) App.sayEn(en(), 'normal');
     } else { st.miss = true; st.wrong = (st.wrong || 0) + 1; if (st.wrong >= 2) st.hint = true; }
     rerender();
-    if (st.miss || st.built.length === st.target.length) tell(st.miss ? 'Esa va después. Prueba con otra.' : 'Eso es.');
+    // A word put in its place is said too, with the line so far, in English (tester army, X-1: only a miss and the end
+    // were), and the end with the whole phrase, as the bar shows it.
+    const done = st.built.length === st.target.length;
+    if (st.miss) tell('Esa va después. Prueba con otra.');
+    else tell(done ? 'Eso es.' : '', { en: done ? en() : st.built.join(' ') });
   };
   // The English the learner asked to see is said as it appears, slowly, to be repeated.
   A.help = () => { P.st.help = true; rerender(); if (P.st.helpEn) App.sayEn(P.st.helpEn, 'slow'); };
