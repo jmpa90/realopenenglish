@@ -415,7 +415,7 @@ What only a real key can verify: that the prompts give lessons that pass the val
 real token counts and cost, refusals and fallbacks as the API sends them, and the end-to-end path from a learner's
 report to the email.
 
-**The one live run (5 Dec 2026, «marketing digital», site at 79e6b83).** A fresh iPhone 13 (WebKit) context typed
+**The one live run (5 Dec 2026, «marketing digital», site at fd19560).** A fresh iPhone 13 (WebKit) context typed
 "marketing digital" on the published site. The topics screen said «Marketing digital» → lo vemos en 🗂️ Oficina y
 administración; one `POST /api/interest` (`{"text": "Marketing digital", "near": "office"}`) was answered `queued`;
 home showed "Estamos preparando tus clases de «Marketing digital»…" next to the office class. The screening passed
@@ -431,7 +431,7 @@ whole interest table, so each round had two lines no answer could fix: "content/
 'apicultura' is already in topic gen-beekeeping" and the same for 'colmena*'. The writes passed; three repairs
 later the job ended `failed`. It killed «noticias» (gen-news, US$ 1.63), «moda» (gen-fashion, 1.38), «ciencia»
 (gen-science, 1.97) and the second «marketing digital» run (gen-digital-marketing, 6 calls, US$ 1.29, at
-e06c1c9). Fixed: the row counts as replaced, and only the job's own lines count (*validate*, above). Recorded runs
+32b99c8). Fixed: the row counts as replaced, and only the job's own lines count (*validate*, above). Recorded runs
 `marketing-live` (the live catalogue, publishes in 5 calls) and `marketing-live-norow` (the two lines exactly as
 logged, kept apart and emailed). Those requests start again by the normal path: the page reports a failed interest
 again on a later day, and the API re-queues it once an hour has passed (`RETRY_AFTER`).

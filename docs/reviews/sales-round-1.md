@@ -4,7 +4,7 @@ Independent review of `sales` sessions 1 to 51 (all 32 files: units 1 and 2, wee
 units 4 to 12), read three times from `--render sales` and the lesson JSON (slots, words, tips, replies, `listen`,
 exercises): as an older Chilean with no English, as a Chilean English teacher, and as a course designer. Read with
 the writer's notes and the review backlog (job topics: sessions 1 to 3 must not assume a current job; sales-19 p5
-assumes a day off). Sales 4 to 51 on main were checked against the writer's branch after the restore of 8f2289b:
+assumes a day off). Sales 4 to 51 on main were checked against the writer's branch after the restore of f78cb4f:
 identical.
 
 Counts: **24 found, 17 fixed, 3 for the owner (one is the coordinator's file), 4 left as they are.**

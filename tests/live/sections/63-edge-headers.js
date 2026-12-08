@@ -56,7 +56,7 @@ module.exports = {
     await page.goto(BASE + '/');
     // The landing drawn first, and the link pinned where the click goes: a link added to the end of the page while the
     // landing was still being drawn moved under the click, which landed on the page itself (Firefox on CI, run
-    // 47986470983; it happens on 72b5634 too when the landing comes 0.3 s late).
+    // 47986470983; it happens on 1c99a7f too when the landing comes 0.3 s late).
     await page.locator('#view [data-a=guest]').first().waitFor();
     for (const href of ['https://chatgpt.com/?q=' + encodeURIComponent('Hola, soy Ana. Practiquemos inglés.'), 'https://www.youtube.com/results?search_query=formula%201']) {
       await page.evaluate(h => { const a = document.createElement('a'); a.href = h; a.target = '_blank'; a.rel = 'noopener'; a.id = 'away'; a.textContent = 'away';

@@ -512,7 +512,7 @@ So the lessons of units 1 to 3 lost their «Fíjate en este sonido» step (119 n
 and 22 notes or lines on how a word is said; three lines that called a slip an error now say that the learner is understood
 anyway. A class is one step shorter: 21.3 steps on average instead of 22.3 (the five-phrase path of a first run:
 intro, recalls, questions, phrases, tip, exercises, talk). Nothing was put in the gap; the tip, about meaning, is now
-the only «Fíjate». The lessons as they were are at commit `5da4cb2` (`git show 5da4cb2:content/lessons/<id>.json`),
+the only «Fíjate». The lessons as they were are at commit `60ce432` (`git show 60ce432:content/lessons/<id>.json`),
 with each notice's longer `why_es`.
 
 ### 10.1 The sound notices, by sound

@@ -1,8 +1,8 @@
 # Tester round 3 (6 Dec 2026): the two learners on the live site, after a day of large changes
 
 Two real learners, as neutral personas (`docs/ux-two-learners.md`), walked the live site at
-<https://d1r7cqnu0knji5.cloudfront.net> as it stood after `b0b71d2` («Mi bitácora», phase 6; the page plays `audio/k6/`,
-service worker `5177f01cbbde`). Main has moved since (`f0288bd`, audio k8, not yet played by the page during the walk).
+<https://d1r7cqnu0knji5.cloudfront.net> as it stood after `d1d9299` («Mi bitácora», phase 6; the page plays `audio/k6/`,
+service worker `5177f01cbbde`). Main has moved since (`157912d`, audio k8, not yet played by the page during the walk).
 
 - **A**: younger, iPhone, opens the link from WhatsApp, week 2 day 2, uses the ChatGPT talk, carries her progress to the
   home-screen icon.
@@ -77,7 +77,7 @@ None.
 - **Suspected.** `js/app/bitacora.js` `todayPage()` draws the date header and `frameEl('')`, about 150 px, before
   `o.card`. `js/app/home.js` `views.hoy` adds the greeting above it. Before the class, the frame could be the start
   button, or the card could come before the frame.
-- **Fixed in 79cb3af:** before today's class the page shows the class right under the day and the empty frame under it;
+- **Fixed in 35f31bb:** before today's class the page shows the class right under the day and the empty frame under it;
   «Empezar mi clase» sits in a bar that stays over the tabs until the card scrolls up to it, and the class's title
   starts it too. It is on the first screen from 100 to 200 % on the SE and the iPhone 13, inside WhatsApp's bars, with
   Display Zoom and with Safari's page zoom, and so are «Continuar mi clase» and «Empezar con mis frases». Walk
@@ -110,7 +110,7 @@ None.
     page, under the speeds row, so the instruction ends up 1 to 2 screens down.
   - The phrase card, «Así suena» and «La línea azul se lee…» come before `audioRow()`.
   - While nothing has played, the speeds row (or «Lento» alone) could live in the bar.
-- **Fixed in d7238cc and f9bb6f9:** a class started by a tap plays its first phrase by itself, slow then normal (that
+- **Fixed in 3fc8bf9 and bffa502:** a class started by a tap plays its first phrase by itself, slow then normal (that
   tap starts the page's audio element on a moment of silence, so an iPhone lets it play after the class file arrives);
   picked up after a reload, with no tap, it still waits for «Lento». The English is a button that plays it as «Lento»
   does. With large text «Lento», «Normal» and the line that says what to do come right under the English, above the bar,
@@ -134,7 +134,7 @@ None.
 - **Screenshot.** `tester3/report-B-conversa-150-se.png`
 - **Suspected.** `js/player.js` `SCREEN.talk`: the question card with its Spanish comes first. The same bar rule
   applies.
-- **Fixed in 1153caf:** with large text the question's blue line waits under the answer; the answer and «Ver mi frase en
+- **Fixed in 7cfe041:** with large text the question's blue line waits under the answer; the answer and «Ver mi frase en
   inglés» are above the bar at 150 %, with page zoom and with Display Zoom plus «Muy grande», and at 200 % on the SE the
   question, its Spanish and the answer are (its help is one short scroll down). Walk section 55.
 
@@ -157,7 +157,7 @@ None.
   `tester3/report-B-about-200-se.png`
 - **Suspected.** `index.html`, the landing hero: the badge and paragraph come before the button. `js/app/setup.js`, the
   «Cuéntame qué te gusta» step: the explanation paragraph comes before the textarea.
-- **Fixed in ed42be7 and bbae2a4:** with large text the landing's button follows its heading (the badge and the
+- **Fixed in 6fb88fb and c15884f:** with large text the landing's button follows its heading (the badge and the
   paragraph come after), and «Cuéntame qué te gusta» shows the box to write in right under the question, with why
   «Continuar» is off; both are on the first screen at 150 and 200 %, inside WhatsApp's bars with «Muy grande», with
   Display Zoom and with page zoom. In the icon, where the landing opens on «¿Ya hiciste clases?», the start follows the
@@ -187,7 +187,7 @@ None.
   - Its consumers: `js/app/pwa.js` `pushBox()` (`if (IN_APP) return ''`), `js/app/sounds.js` `sfxWhyNot()` and
     `js/app/share.js` (the hint).
   - `standalone()` should win over that test.
-- **Fixed in b8d113c:** standalone wins over the user agent (`YEPWA.inAppBrowser`): in the icon «Sobre mí» offers the
+- **Fixed in 0d35a80:** standalone wins over the user agent (`YEPWA.inAppBrowser`): in the icon «Sobre mí» offers the
   daily reminder, the cues play, and «Timbrar» keeps its haptic (the switch never depended on `IN_APP`). The mic follows
   Safari's rule there; Google's sign-in stays out of the iPhone icon (`NO_GOOGLE`, not verified there). Unit test with
   the icon's real user agent (`tests/pwa.test.js`); walk section 28 opens the icon in standalone emulation in three
@@ -212,7 +212,7 @@ None.
   - `js/own.js` `placeText()`: `keep`/`covered` drops a topic hit only when a longer row hit covers it, never when a
     longer topic hit does (the generated «marketing digital» over Office's broad «marketin*»).
   - `js/app/setup.js` (`OB_TOPICS`) drops the ninth topic silently.
-- **Fixed in 11ddf12:** one interest takes one topic: `placeText` gives words another topic matches with a longer
+- **Fixed in ff76e9c:** one interest takes one topic: `placeText` gives words another topic matches with a longer
   keyword (or alike, earlier) to that topic only, so «marketing digital» is 📈 Marketing digital alone and «Series» keeps
   its place. A topic past the eighth is said on the topics screen in the learner's words, «lo dejamos para más
   adelante», with «Sumarlo ahora». The unit test and walk section 49 read the live catalogue
@@ -232,7 +232,7 @@ None.
 - **Evidence.** `tester3/evidence-A-class8-text-sent-to-chatgpt.txt` and `tester3/report-A-postcard-promise-29nov.png`
 - **Suspected.** `js/app/classes.js` `buildFor()` reads `last` only from `user.classes[ci - 1]`. It should read the latest
   class with a `note` (or `self`).
-- **Fixed in 1ace02f:** when the class right before had no talk (or nothing was reached in it), CLASE PASADA carries the
+- **Fixed in ef5571c:** when the class right before had no talk (or nothing was reached in it), CLASE PASADA carries the
   last talk's note as «Mi profe anotó: "…"» (`last.thread`, cut like any note; page and Python reference). A later talk
   with the two taps is the last talk. Unit test: the page's own `buildFor` in a vm, a note from class 1 in class 8's
   text.
@@ -248,7 +248,7 @@ None.
   - At 150 % it is fine.
 - **Screenshot.** `tester3/report-B-ritual-200-se.png`
 - **Suspected.** `js/app/bitacora.js` `ritual()` and `A.strike` (`scrollIntoView` of `#sayLine`).
-- **Fixed in d30e370:** at 200 % the day, «Tu estampilla de hoy», the whole stamp and «Timbrar» share the first screen,
+- **Fixed in c48d74e:** at 200 % the day, «Tu estampilla de hoy», the whole stamp and «Timbrar» share the first screen,
   and after the tap the page scrolls only as far as the stamp stays on it. Walk section 55.
 
 ### m2. One class, two numbers (A, and both from week 2)
@@ -260,7 +260,7 @@ None.
   9».
 - **Suspected.** `js/bitacora.js` `placeOf()` against `js/app/home.js` `classCard()` (`plan.n` up to `L.SESSIONS`) and
   `js/app/album.js`.
-- **Fixed in f4536c9:** one name, «Semana N · clase K», from the first week (decision 7): home's card under «Semana N»
+- **Fixed in cb6ee1d:** one name, «Semana N · clase K», from the first week (decision 7): home's card under «Semana N»
   («Tu clase 2», «Empezar mi clase»), the week page and its picture («Clase 2»), the class's intro, the stamps' labels,
   «Otra vuelta» and the tutor's label (`classWhere` and its Python twin).
 
@@ -272,7 +272,7 @@ None.
 - **Screenshots.** `tester3/report-B-home-interest-note-150.png`, `tester3/report-B-sobre-mi-guerra-150.png`
 - **Suspected.** `js/app/generated.js` `ownList()`: its `bad` text does not tell a request that never arrived (`g.err`,
   asked again) from a refusal.
-- **Fixed in bb25354:** «Mis temas» gives home's news in a few words for each state (`GEN_SHORT`): «todavía no pudimos
+- **Fixed in f24cdef:** «Mis temas» gives home's news in a few words for each state (`GEN_SHORT`): «todavía no pudimos
   pedir tus clases propias: lo intentamos de nuevo otro día, sin que hagas nada»; a refusal reads as home's. Walk
   section 25 reads both screens.
 
@@ -285,7 +285,7 @@ None.
     learner gets it less often.
 - **Screenshot.** `tester3/report-B-album-de-corrido-hint-150.png`
 - **Suspected.** `js/bitacora.js` editions (`cl`, line 150) and `surpriseFor()`.
-- **Fixed in 4e1fefe:** «Todo de memoria» replaces «Una clase de corrido»: it comes when every phrase of the class's
+- **Fixed in 4c97d92:** «Todo de memoria» replaces «Una clase de corrido»: it comes when every phrase of the class's
   «Recuerda» (two or more) is said from memory, and the player no longer counts listens. A class that got the old
   edition keeps its stamp, with «Dijiste todas las frases de esta clase.», and the album keeps it. Unit tests and
   section 54.
@@ -297,7 +297,7 @@ None.
 - **Not verified.** In iOS 26's compact Safari, «Compartir» sits under «···».
 - **Screenshot.** `tester3/report-A-install-card-wa.png`
 - **Suspected.** `js/app/pwa.js` `installCard()`, in-app branch (line 191).
-- **Fixed in 0bbd199:** «Toca la barra de la dirección (abajo, o arriba en algunos iPhone), pega el enlace y ábrelo»
+- **Fixed in 79e7c3a:** «Toca la barra de la dirección (abajo, o arriba en algunos iPhone), pega el enlace y ábrelo»
   («arriba» in Chrome and on an iPad), and for Compartir «si no lo ves, toca primero «···»» (iOS 26 not verified). Walk
   section 28.
 
@@ -307,7 +307,7 @@ None.
   before «Mi bitácora». It shows because `ye-bitacora` is per device and does not travel with the progress.
 - **Screenshot.** `tester3/report-A-icon-after-paste-home.png`
 - **Suspected.** `js/app/album.js` `bitaMoved()`.
-- **Fixed in cc842d1:** «Pegar mi avance» marks «Mi bitácora» as seen on this device, so the line for learners from
+- **Fixed in c78ad2d:** «Pegar mi avance» marks «Mi bitácora» as seen on this device, so the line for learners from
   before it does not show after a paste. Walk section 28.
 
 ### m7. «Pegar mi avance» exists only on the icon's very first screen (A)
@@ -315,7 +315,7 @@ None.
 - **Actual.** If the icon was opened and a first run done there, which the card forbids («No abras el ícono todavía»)
   but a curious tap does, nothing can bring the WhatsApp progress in except «Borrar mi perfil de este teléfono».
 - **Suspected.** `js/app/pwa.js`, the `pasteBox` `afterRender` (`ui.view !== 'landing'`).
-- **Fixed in 61271b1:** «Sobre mí» in the icon offers «Pegar mi avance» to a guest, and replaces the icon's progress
+- **Fixed in cc4bbbe:** «Sobre mí» in the icon offers «Pegar mi avance» to a guest, and replaces the icon's progress
   only after «Sí, usar el avance copiado». Walk section 28, three engines.
 
 ### m8. «Ya puedo decir» puts forward the one phrase that has no recording (B)
@@ -326,7 +326,7 @@ None.
   - Inside WhatsApp that voice «often does not» sound (`js/app/audio.js`).
 - **Not verified.** Needs a real iPhone in WhatsApp.
 - **Suspected.** `js/app/bitacora.js` `sayOf()`.
-- **Fixed in 918fae1:** `sayOf` prefers a recorded phrase, a choice of theirs first; a phrase with words they typed only
+- **Fixed in b73cefe:** `sayOf` prefers a recorded phrase, a choice of theirs first; a phrase with words they typed only
   when every phrase has some, and then with «Así suena: …» under it, while its button uses the phone's voice. «Dile esta
   frase a alguien» follows the same choice. Walk section 50, both cases.
 
@@ -337,7 +337,7 @@ None.
   - Neither «Abrir la conversación en ChatGPT» nor «Hoy prefiero seguir solo aquí» is on the first screen (iPhone 13).
   - The question with its two answers is not shown again.
 - **Suspected.** `js/app/handoff.js` `tutorFlow()` (`!user.set.gpt && ui.tstep !== 'steps'`).
-- **Fixed in 4f58ae4:** «Abrir la conversación en ChatGPT» and «Hoy prefiero seguir solo aquí» wait together in a bar at
+- **Fixed in d9b1bcd:** «Abrir la conversación en ChatGPT» and «Hoy prefiero seguir solo aquí» wait together in a bar at
   the bottom of the steps, on the first screen at any size. Walk section 55.
 
 ### m10. «Sobre mí» is 11.8 screens for B at 150 %
@@ -345,7 +345,7 @@ None.
 - **Actual.** «Tamaño de la letra», the only way to large text he controls, is at screen 7.9. Known from
   `docs/ux-two-learners.md`, and longer now.
 - **Screenshot.** Not saved at 2×. A full page at 1× is in the scratchpad's `t3work/shots/`.
-- **Fixed in fc7ee58:** «Sobre mí» opens on «Mis clases» with «Tamaño de la letra», «Velocidad del audio» and «Sonidos»;
+- **Fixed in a795a5a:** «Sobre mí» opens on «Mis clases» with «Tamaño de la letra», «Velocidad del audio» and «Sonidos»;
   «Lo que sé de ti» and «Más ajustes» wait closed. For B at 150 %: 6.4 screens, the text size on the first. Walk
   section 55.
 
@@ -353,44 +353,44 @@ None.
 
 - **p1.** At 200 %, «Atrás» on the topics screen overflows its button (75 px wide, its word 83 px), and the bar's two
   buttons are 177 px tall, 27 % of the screen. Screenshot: `tester3/report-B-topics-200-se.png`.
-  - **Fixed in ed42be7:** «Atrás» keeps its whole word, and at 200 % the main button takes a row of its own instead of
+  - **Fixed in 6fb88fb:** «Atrás» keeps its whole word, and at 200 % the main button takes a row of its own instead of
     four lines.
 - **p2.** The tab labels stay at 14.4–15 px at any text size (`index.html` `.nav button { font-size: min(.9rem, 4vw)
   }`), while the tab bar grows to 86 px at 150 %.
-  - **Fixed in 7cea9cc:** the labels grow with large text as far as «bitácora» fits whole in a tab (up to 18 px on an
+  - **Fixed in 983c89c:** the labels grow with large text as far as «bitácora» fits whole in a tab (up to 18 px on an
     SE), and the bar stops growing past what they need.
 - **p3.** «Quitar», beside a lived moment in «Tus momentos», is 26 px wide at 320 px with 200 % text (`js/app/album.js`).
-  - **Fixed in 7cea9cc:** the number and the small stamp stop growing with large text; «Quitar» is 103 px wide at 320 px
+  - **Fixed in 983c89c:** the number and the small stamp stop growing with large text; «Quitar» is 103 px wide at 320 px
     and 200 %.
 - **p4.** axe-core 4.14.1 found only `heading-order` (moderate), on home (`h1` then `#classCard > h3`), in «Sobre mí»
   («Mi nombre»), on the postcard and on the back card. There are no serious or critical violations on about 40
   distinct screens.
-  - **Fixed in 3a84d27:** the cards of home and «Sobre mí» (the class, «De vuelta», the class half-way, «Correos», the
+  - **Fixed in 606057f:** the cards of home and «Sobre mí» (the class, «De vuelta», the class half-way, «Correos», the
     install card), the topics screen's card and the postcards under a day's heading are h2 after the screen's h1, with
     the same look, so no heading skips a level there. Walk section 55.
 - **p5.** With reduced motion, the line, the edition and the surprise postcard still appear late, after 0.22, 0.45, 0.7
   and 0.9 s. The `@media (prefers-reduced-motion: reduce)` rule (`index.html`) shortens durations but not
   `animation-delay`, and `both` keeps them invisible meanwhile. Nothing moves; things pop in instead of «simply
   there».
-  - **Fixed in 7cea9cc:** with reduced motion the delays are 0 too, so what comes after the strike is simply there.
+  - **Fixed in 983c89c:** with reduced motion the delays are 0 too, so what comes after the strike is simply there.
 - **p6.** Under «Más opciones»: «⭐ Lo mío: la historia: Cómo vivo lo mío», with two colons and a generic title for war
   history (`js/app/home.js` `otherClasses()`).
-  - **Fixed in 2d32514:** «⭐ Lo mío: la historia» alone, without the general class's title. Walk section 49.
+  - **Fixed in 36f1e55:** «⭐ Lo mío: la historia» alone, without the general class's title. Walk section 49.
 - **p7.** The landing's intro shows «Dilo tú» with a microphone and «Así se lee». A week-1 class inside WhatsApp has
   neither.
-  - **Fixed in d037824:** the intro says «Así suena» and «Ya la dije», with a speech balloon in place of the microphone.
+  - **Fixed in 1fe8609:** the intro says «Así suena» and «Ya la dije», with a speech balloon in place of the microphone.
     Walk section 1.
 - **p8.** The tutor's text clips «Lo que conté de mí» at 140 characters, so A's cooking, travel and series never reach
   the tutor (`content/handoff.json` `limits.about`).
-  - **Fixed in 5d1dbef:** `limits.about` is 300 (a first-run sentence of a few interests travels whole, a longer one is
+  - **Fixed in 6df3993:** `limits.about` is 300 (a first-run sentence of a few interests travels whole, a longer one is
     cut with «…»; still the last cut, every lesson fits). Unit test with A's sentence.
 - **p9.** On the ChatGPT offer at 200 %, the question and its two answers are clamped to about 22 px (`#tutorExplain`,
   `6vw`), smaller than the 32 px paragraph under them.
-  - **Fixed in 7cea9cc:** the question and its answers are never smaller than the text under them (36 and 34 px at
+  - **Fixed in 983c89c:** the question and its answers are never smaller than the text under them (36 and 34 px at
     200 %), and both answers stay on the first screen.
 - **p10.** The stamp captions are English only (BOOKS, DATA, CRAFTS). This is the owner's decision 6. For B the only word
   on his stamp is one he cannot read.
-  - **Fixed in ce443f4:** the captions stay in English, a word to learn. On today's page, the end of a class, a day's
+  - **Fixed in 7580177:** the captions stay in English, a word to learn. On today's page, the end of a class, a day's
     page and «Mi semana» a line under the stamp gives the word with its Spanish («BOOKS · libros»), and a tap on the
     line or on the stamp says the English: its recording when there is one, else the phone's voice. A caption already in
     Spanish has no line; the stamp keeps its VoiceOver label; the album's small stamps and the shared picture are as
@@ -446,8 +446,8 @@ None.
 ## Follow-ups after round 3
 
 - **«Mi semana» and «Mi álbum» spilled at large text** (with «Muy grande» at page zoom 150 %, scrollWidth 118 and 109
-  against 103; at 200 %, 176 and 162 against 157). **Fixed in 6d58897:** side by side while both fit, else a row each.
-- **The phone's own text size did not reach the page.** **Fixed in 30956cf:** on an iPhone it sets «Tamaño de la letra»
+  against 103; at 200 %, 176 and 162 against 157). **Fixed in e971b6b:** side by side while both fit, else a row each.
+- **The phone's own text size did not reach the page.** **Fixed in ea3f104:** on an iPhone it sets «Tamaño de la letra»
   until the learner taps one in «Sobre mí» (not yet seen on a real iPhone, `docs/page-v2-notes.md`).
-- **No walk guarded the sizes B reaches.** **Fixed in 215d543:** section 57, no text out of its box with «Muy grande» on
-  an SE, with Display Zoom and at page zoom 150 %; in Firefox it also found «Normal» of a class step, fixed in 1404eb5.
+- **No walk guarded the sizes B reaches.** **Fixed in a635fd8:** section 57, no text out of its box with «Muy grande» on
+  an SE, with Display Zoom and at page zoom 150 %; in Firefox it also found «Normal» of a class step, fixed in 55ea61b.

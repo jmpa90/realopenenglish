@@ -95,7 +95,7 @@ Counts: 58 items. Fixed and verified live: 40 (item 8 is a test only; it did not
 
 ## Notes
 
-- The tester reproductions were run again on the live site after the deploy of `3935727`, at each tester's device
+- The tester reproductions were run again on the live site after the deploy of `50f4629`, at each tester's device
   setup (scripts in the session scratchpad); none logged a console error or a failed request.
 - `tests/live_check.js` section 19 walks this round; every context answers `/api/interest` with "off", so no run
   reaches the paid generator. Against the live site, section 18 stops at the beekeeping check: the live generator

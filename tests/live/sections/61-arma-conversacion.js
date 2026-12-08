@@ -7,7 +7,7 @@
    said in the live line, no sound, the other answer in sight and focused); the right one plays in the first voice;
    at the end «Armaste…» and «Escuchar la conversación» in sight over the bar and the focus on «Continuar»; the whole
    conversation plays, each line in its voice, never the phone's voice. A class saved mid-way by the page before the
-   step existed (d4bc07f) resumes where it was, with its four «Practica»; one saved at the step resumes on it. With
+   step existed (03f2b1f) resumes where it was, with its four «Practica»; one saved at the step resumes on it. With
    reduced motion nothing moves; no sound effect or haptic is added. The audio is stood in by the site's own list of
    recordings (tools/audio/sentences.js) and a media element that plays at once. */
 'use strict';
@@ -27,7 +27,7 @@ const B = () => ({ v: 2, name: 'Raúl', door: 'cero', about: B_ABOUT, topics: ['
   set: Object.assign({}, SET, { pace: 3, g: 'he', snd: 1 }), vals: { reading: { title: 'Fundación', kind: 'science fiction' } }, avatar: { b: '', w: {} },
   classes: [{ lesson: 'reading-1', date: DAY, t: 'Los libros y yo', n: 3, values: { title: 'Fundación', kind: 'science fiction' } }],
   ph: { 'reading-1.p1': [DAY, 1, NOW, 0], 'reading-1.p2': [DAY, 1, NOW, 0], 'reading-1.p3': [DAY, 1, NOW, 0] }, log: [{ d: DAY, w: 'lesson' }], days: 1 });
-/* Saved by the page as it was before the step (d4bc07f, B's profile above, the first answer of each question): his
+/* Saved by the page as it was before the step (03f2b1f, B's profile above, the first answer of each question): his
    class 2 at «Practica · 2 de 4». Nothing under 'chat'. */
 const OLD = { id: 'reading-2', i: 11, len: 24, known: {}, ext: null, cp: { recall: 0, heard: 0 }, ask: [0, 1, 2, 3], needG: false, pre: {}, conf: [], gq: false, ni: false,
   rv: ['reading-1.p1', 'reading-1.p2', 'reading-1.p3'], did: { fr: { k: 'reading-1.p1' } }, rc: { 0: 1, 1: 1, 2: 1 } };

@@ -120,12 +120,12 @@ Their whole sentences:
 
 ## For the lesson-player agent (in-lesson findings)
 
-Seen on the live site before `b14dc97` and `7b1d5c8`, the lesson player's own rounds for these two learners, which
+Seen on the live site before `236e298` and `f1f13b7`, the lesson player's own rounds for these two learners, which
 landed while this walk ran. Each is marked with the commit that answers it.
 
 - **The speak step (A's "stuck").** The phrase screen had three listen buttons (the yellow «Escuchar: lento y
   después normal», then «Lento» and «Normal»), the respelling with a line about it, the new words, and «Ya la dije»,
-  which was reached after scrolling. *Answered by `b14dc97`: one way on per step, in a bar that stays on the screen.*
+  which was reached after scrolling. *Answered by `236e298`: one way on per step, in a bar that stays on the screen.*
 - **Inside WhatsApp, every first phrase said "Para usar el micrófono, abre esta página en Safari… Copiar el
   enlace"**, the same dead end the install card had. *Answered: nothing about a microphone or another browser there.*
 - **Slow and normal (A could not tell them apart).** One button played both in a row. *Answered: «Lento» and
@@ -133,9 +133,9 @@ landed while this walk ran. Each is marked with the commit that answers it.
 - **A pronunciation note in week 1** (the «z» of the blue line on A's first phrase), against decision 11.
   *Answered: no note on a letter in weeks 1 to 4.*
 - **"Mi libro favorito es {title}"** took any name; B would type an author ("Asimov") and the phrase would say "My
-  favorite book is Asimov." *Answered by `7b1d5c8`: the title of the work is asked for, not its author.*
+  favorite book is Asimov." *Answered by `f1f13b7`: the title of the work is asked for, not its author.*
 - **The conversation with ChatGPT was offered at the end of every class**, a whole screen each time for a learner
-  who always says no. *Answered by `7b1d5c8`: after two «Hoy prefiero seguir solo aquí» in a row it waits on home,
+  who always says no. *Answered by `f1f13b7`: after two «Hoy prefiero seguir solo aquí» in a row it waits on home,
   under «Más opciones».* Seen live after it: for both learners, who always say no, it came after classes 1 and 2,
   not 3, then again after 4 and 5: class 3, where it was not offered, broke the "two in a row". *Answered by the
   lesson player's second round: the learner's last two answers count, not the last two classes (`tutorAlone`,

@@ -1,9 +1,9 @@
 # Tester round 4 (6 Dec 2026): the two learners on the live site, after round 3's fixes
 
 Two real learners, as neutral personas (`docs/ux-two-learners.md`), walked the live site at
-<https://d1r7cqnu0knji5.cloudfront.net> as it stood at `56a47ba`. The page and its 37 scripts were compared byte for
+<https://d1r7cqnu0knji5.cloudfront.net> as it stood at `cca6756`. The page and its 37 scripts were compared byte for
 byte with that commit; the service worker is `694e7e97e6ef` and the page plays `audio/k8/`. The version was the same at
-every look from 22:05 to 23:20 UTC, so the whole walk is that build. At 23:28 UTC the live site was `5f0929b`, where the
+every look from 22:05 to 23:20 UTC, so the whole walk is that build. At 23:28 UTC the live site was `0764c74`, where the
 page takes the phone's own text size: a short look at it is in its own section, after the findings.
 
 - **A**: younger, iPhone, opens the link from WhatsApp, uses the ChatGPT talk, carries her progress to the home-screen icon.
@@ -121,10 +121,10 @@ None.
   classes, and fires for every topic when the plan reaches class 13.
 - **Smallest fix.** Say it only for a topic with no lesson for this class (`!L.hasLesson(C.index, id, plan.n)`) and
   never for the topic the card goes on with.
-- **Fixed in af07cac:** the line is said only of a topic the learner had a class in that has no lesson for this class nor
+- **Fixed in 24a1573:** the line is said only of a topic the learner had a class in that has no lesson for this class nor
   after it, on the class right after its last one, and never of the topic the card goes on with: on the first morning of
-  week 3 nothing ends, for A (pets included: it goes on in week 4) and for B. Walk section 59 (5767549; its seeding
-  made steady in 6923285).
+  week 3 nothing ends, for A (pets included: it goes on in week 4) and for B. Walk section 59 (4cfd056; its seeding
+  made steady in b4ed213).
 
 ### M2. Display Zoom inside a browser's bars: «Lento», «Normal» and the answer are under the bar again (B)
 
@@ -167,7 +167,7 @@ None.
   «Conversa» still holds five blocks before the answer's help.
 - **Smallest fix.** Let a short screen switch the same order on (a height in rem beside the width). For «Conversa» the
   fix is not obvious: at these heights the answer has to come before the question's Spanish.
-- **Fixed in ae9be43 and 11c3939:** a short screen takes the large-text order too: under 37rem high where the step is
+- **Fixed in 6f7b719 and 7852e42:** a short screen takes the large-text order too: under 37rem high where the step is
   under 20rem wide, the height read from `100svh` so nothing moves while Safari's bars hide. Under 29rem the step and
   its bar have less air; under 24rem (320×449 or 250×445 with «Muy grande») the step's name is for VoiceOver only, and
   «Conversa» puts what to answer and «Ver mi frase en inglés» right under the question with its listen button, the
@@ -198,7 +198,7 @@ None.
 - **Suspected.** `js/app/share.js` `sheet()`: the buttons follow the picture and the hint. `index.html`: `dialog.share`
   scrolls as a whole, and `.share-pic img` keeps `max-height: min(46vh, 26rem)`.
 - **Smallest fix.** Keep the sheet's buttons in a bar at its bottom, as a class step does.
-- **Fixed in cb7f3a5:** the sheet is its title, then what scrolls, then a bar at its bottom with «Enviar la imagen»
+- **Fixed in c0abae1:** the sheet is its title, then what scrolls, then a bar at its bottom with «Enviar la imagen»
   (else «Guardar la imagen») and «Cerrar», in sight at every size; the picture comes first in what scrolls and takes
   what the title and the bar leave (with «Enviar», «Guardar la imagen» waits under it), and the focus is on «Cerrar» in
   the bar. Walk section 60.
@@ -224,7 +224,7 @@ None.
 - **Suspected.** `js/app/bitacora.js` `A.strike`: the page scrolls only as far as the stamp stays (round 3's m1), which
   at these sizes leaves the note under the bar.
 - **Smallest fix.** With large text, put the edition's note (or «Te llegó una postal») before «Ya puedo decir».
-- **Fixed in 43c2621:** with large text or on a short screen the edition's line, or «Te llegó una postal» with the
+- **Fixed in 432c3b5:** with large text or on a short screen the edition's line, or «Te llegó una postal» with the
   card, comes before «Ya puedo decir»; the strike still keeps the stamp in sight, and once it has shown its edition the
   page brings the line, or the card's heading, over «Continuar» (not if the learner touched the page meanwhile). On a
   very short screen the day, «Tu estampilla de hoy» and the stamp are closer, and the page opens as far down as the
@@ -246,7 +246,7 @@ None.
 - **Suspected.** `js/app/audio.js` `audioHas()` and the indexes loaded; `tools/audio/sentences.js` (the shared list).
 - **Smallest fix.** Add the captions (`GLOSS` in `js/bitacora.js`, the generated topics' English names) to the shared
   list of the audio render.
-- **Fixed in 1b89094:** the render's list puts every caption a stamp can show in the shared index the page always
+- **Fixed in 9310f81:** the render's list puts every caption a stamp can show in the shared index the page always
   loads, as the page says it: the glossed captions, the stamps' own, each interest row's thing and each generated topic's
   English name (195 captions with the site's topics). The Audio run 47721448733 rendered the eight that had no recording
   (Pets, Tech, Arts, Crafts, Teaching, Tourism, My trade, Rc cars: slow against normal 1.756 / 1.8 / 2.107, loudness
@@ -269,7 +269,7 @@ None.
 - **Screenshot.** `tester4/A-album-dias-especiales-y-ediciones.png`
 - **Suspected.** `js/bitacora.js` `surpriseFor()`: `ED_ORDER.find(k => all[k])` always names the first kind of the list.
 - **Smallest fix.** Among the behaviours of a class, name first one whose edition the learner has not had yet.
-- **Fixed in 5eea3d6:** among the behaviours of a class, the edition names first one whose edition the learner has
+- **Fixed in 8fbee8b:** among the behaviours of a class, the edition names first one whose edition the learner has
   not had yet, then the order says most about learning. Unit test in `tests/bitacora.test.js`.
 
 ### m4. The icon: a class left half-way there survives «Sí, usar el avance copiado» (A)
@@ -286,7 +286,7 @@ None.
 - **Screenshots.** `tester4/A-icono-reemplazar-avance.png`, `tester4/A-icono-clase-a-medias-ajena.png`
 - **Suspected.** `js/app/pwa.js` `pwaTake()` writes the profile and `ye-bitacora`, and leaves `ye-lesson`.
 - **Smallest fix.** Clear the class in progress there.
-- **Fixed in a486064:** the paste takes away `ye-lesson` (and a first run left half-way) with the profile it
+- **Fixed in b184d37:** the paste takes away `ye-lesson` (and a first run left half-way) with the profile it
   replaces. Walk section 28.
 
 ### m5. Week 2: home still says «Practicar tu clase 8 conversando» (both)
@@ -299,7 +299,7 @@ None.
   - Week 1 reads the same either way; in week 3 it said «esta clase» and «tu repaso».
 - **Screenshot.** `tester4/A-home-practicar-clase-8.png`
 - **Suspected.** `js/app/home.js` `views.hoy`, `tutorOffer`: `'tu clase ' + L.lessonParts(c.lesson).n`.
-- **Fixed in 51dc240:** «Practicar conversando: Semana 2 · clase 2» («Semana 3 · Tu repaso»). Walk section 59.
+- **Fixed in 151211b:** «Practicar conversando: Semana 2 · clase 2» («Semana 3 · Tu repaso»). Walk section 59.
 
 ### m6. A postcard comes to about 1 class in 23 in the first two weeks, not 1 in 5 (both)
 
@@ -314,7 +314,7 @@ None.
 - **Why.** A postcard is drawn only when the class brought no edition (`docs/ux-bitacora.md` says so; the brief for this
   round says «about 1 class in 5»). The 114 cards are written and voiced; the two learners will meet one or none.
 - **Suspected.** `js/bitacora.js` `surpriseFor()`: `roll('pc') < 0.2` after the edition's draw. For the owner to decide.
-- **Fixed in b896e4f:** the owner's decision: the rule stays, and a learner's first postcard comes in the first class
+- **Fixed in 93bdd43:** the owner's decision: the rule stays, and a learner's first postcard comes in the first class
   from class 3 on that brings no edition, of a topic with cards; then one in five. Kept as `pc`, from the classes kept.
   The tester's 500 learners again: of those who remember something in every class, 88.8 % see a postcard in weeks 1 and 2
   (37.2 % before), and postcards come in 10.0 % of their classes over six weeks (7.9 % before), 3.6 a learner. Unit test
@@ -325,30 +325,30 @@ None.
 - **p1.** Inside WhatsApp, «Sobre mí» offers «Sonidos (efectos suaves y vibración…) Sí / No», and no cue plays there
   (`YESfx.whyNot('tap')` is `in-app`). The reminder is rightly absent there. Screenshot:
   `tester4/A-sobre-mi-whatsapp.png`. `js/app/sounds.js` `sfxRow()`.
-  - **Fixed in 55f9105:** not offered inside WhatsApp's, Instagram's or Facebook's browser; in Safari and the icon it
+  - **Fixed in 833bb74:** not offered inside WhatsApp's, Instagram's or Facebook's browser; in Safari and the icon it
     stays. Walk section 59.
 - **p2.** «Mi semana»: a tap on a stamp says its word, and the underlined title opens the day. That reads clearly at
   the phone's own size (`tester4/B-se-mi-semana.png`): the 🔊 is under the stamp and the title looks like a link. Two
   things blur it. A stamp with no English word (the week's, «De vuelta») opens the day instead, so one gesture has two
   results in one list. And all of B's stamps say «Books». `js/app/album.js` `weekPage()`.
-  - **Fixed in 320ce32:** a stamp with an English word says it; one without is no button and does nothing; every
+  - **Fixed in abc8fd6:** a stamp with an English word says it; one without is no button and does nothing; every
     row's title opens its day. Walk section 59.
 - **p3.** From the second day with a class, the install card sits inside today's page, between the class and the frame
   «Aquí va la estampilla de tu clase de hoy». It is over three screens at B's size, and home is 6.3 screens every
   morning until «Ahora no». Screenshot: `tester4/A-home-dia-3-pagina.png`. `js/app/pwa.js` puts it after
   `#classCard`, which since round 3's M1 comes before the frame.
-  - **Fixed in d0a57be:** the card comes after today's page, under the frame, with what it gives, «Ver cómo» (which
+  - **Fixed in 851b5eb:** the card comes after today's page, under the frame, with what it gives, «Ver cómo» (which
     opens the same steps) and «Ahora no»: 447 px at B's size, home 3.4 screens there. Walk sections 28 and 59.
 - **p4.** After his third class, B's home says «Lo mío llega hasta aquí por ahora. Seguimos con Libros y lectura.» He
   wrote «guerra», and the button he tapped said «⭐ Lo mío: la historia». His history is three classes, reached only
   through «Más opciones».
-  - **Fixed in af07cac:** «Las tres clases generales de ⭐ la historia llegan hasta aquí.», then, when it is true, «Estamos
+  - **Fixed in 24a1573:** «Las tres clases generales de ⭐ la historia llegan hasta aquí.», then, when it is true, «Estamos
     preparando tus clases de «Guerra». Te avisamos aquí cuando estén.» or «Todavía no pudimos pedir tus clases de «Guerra».
     Lo intentamos de nuevo otro día, sin que hagas nada.», and «Seguimos con Libros y lectura.»; the note below does not
     repeat it, and after the general classes it no longer says he sees «guerra» there. Walk section 59.
 - **p5.** The first run says of «Series»: «Lo sumas cuando quieras en «Sobre mí»». There, «Mis temas» lists her eight
   lines and nothing about «Series»; she has to open «Cambiar mis temas» and find it among 26.
-  - **Fixed in d273008:** the profile keeps what was left for later, and «Mis temas» says «Series» → Series y
+  - **Fixed in 68e98a5:** the profile keeps what was left for later, and «Mis temas» says «Series» → Series y
     películas: lo dejamos para más adelante, with «Sumarlo ahora»; a profile from before reads it again once from her
     words. Walk section 59, unit test in `tests/logic.test.js`.
 - **p6.** In the icon:
@@ -356,13 +356,13 @@ None.
     navegador»: there is no browser there;
   - the first screen's «¿Ya hiciste clases?» is an `h3` before the page's `h1`;
   - a paste that failed on the first screen leaves its «Eso no parece tu avance…» in «Sobre mí» later.
-  - **Fixed in 06ff117:** a refused reminder in the icon on an iPhone says «abre Configuración, toca Notificaciones y
+  - **Fixed in 5aa773e:** a refused reminder in the icon on an iPhone says «abre Configuración, toca Notificaciones y
     luego Ya Entendí, y activa «Permitir notificaciones»» (Apple's iPhone guide, es-lamr: Configuración › Notificaciones ›
     the app › «Permitir notificaciones»; WebKit: a Home Screen web app's permission is managed per app in Notifications);
     the account note says «solo en este ícono, en este teléfono»; «¿Ya hiciste clases?» is an h2 right after the h1; a
     paste's message stays on the screen it was said on. Walk section 59.
 - **p7.** After «Guardar la postal en mi bitácora» on home, «Continuar» is 34 px under the tabs (iPhone 13).
-  - **Fixed in d39432f:** «Continuar» stays in the bar once the postcard is pinned, and the tabs wait until it is
+  - **Fixed in d659cc9:** «Continuar» stays in the bar once the postcard is pinned, and the tabs wait until it is
     tapped, as while the postcard waits. Walk section 60.
 - **p8.** A deploy (local run below).
   - The page reloads for a new worker when the worker takes over on a quiet screen, and does not look again at whether
@@ -372,7 +372,7 @@ None.
   - `.github/workflows/ci.yml` uploads `sw.js` before `index.html`. A phone that looks for an update between the two
     keeps the old page with the new scripts under the new version, until the next deploy. Not walked. The fix is to
     upload `sw.js` last.
-  - **Fixed in c26302e and 4ab15e9:** once the new version has the page it reloads only if the moment is still quiet
+  - **Fixed in 005b799 and c743ad8:** once the new version has the page it reloads only if the moment is still quiet
     (nothing half-done on a quiet screen, and hidden or untouched since it asked), else the next time the page goes to the
     background; a version found while the page loads is followed too; `sw.js` is uploaded last. Unit test in
     `tests/pwa.test.js`, walk section 28 (Chromium, local copy).
@@ -380,7 +380,7 @@ None.
   - The tutor's text says «CLASE PASADA: ¿Tienes mascota?. Mi profe anotó…», with two marks.
   - With the request aborted, home says «Tu próxima semana de «Marketing digital» todavía no está lista. Mientras tanto,
     sigues con tu día a día.» while the card offers «Programación y tecnología».
-  - **Fixed in e1ebda0:** «CLASE PASADA: ¿Tienes mascota? Mi profe anotó…» (the page and the validator's reference
+  - **Fixed in a1ca499:** «CLASE PASADA: ¿Tienes mascota? Mi profe anotó…» (the page and the validator's reference
     alike), and «Mientras tanto, sigues con Programación y tecnología.». Unit tests, walk section 59.
 - **p10.** At Display Zoom the tab labels stay at 14.9 px with «Muy grande», beside 25 px text. They are as large as
   «bitácora» allows in a 74 px tab (round 3's p2).
@@ -390,7 +390,7 @@ with page zoom (see the deploy at the end).
 
 ## A deploy landing mid-class (local copy only)
 
-`tests/local_server.py` on localhost served build A (`863568d`), then build B (`56a47ba`) copied over it; its stamped
+`tests/local_server.py` on localhost served build A (`e70395b`), then build B (`cca6756`) copied over it; its stamped
 worker is the live one, `694e7e97e6ef`. Chromium, service workers allowed, a profile that asks nothing of the generator
 («me gusta cocinar»), first proven with the worker blocked.
 
@@ -403,9 +403,9 @@ worker is the live one, `694e7e97e6ef`. Chromium, service workers allowed, a pro
 - **The page is open on home, untouched,** when the deploy is found: it reloads within 1.5 s on the new build.
 - A new version never reloaded a learner in a class or lost anything. The one soft spot is p8.
 
-## The deploy that landed as the walk ended: the phone's own text size (`5f0929b`)
+## The deploy that landed as the walk ended: the phone's own text size (`0764c74`)
 
-At 23:28 UTC the live site was `5f0929b` (service worker `c0c879435d3e`; its page and the scripts it changes compared
+At 23:28 UTC the live site was `0764c74` (service worker `c0c879435d3e`; its page and the scripts it changes compared
 with that commit). A short look on the live site, with a phone whose body text is 23 px stood in for: this engine has
 no such size, so `#textProbe` was given it. A real iPhone is the test.
 
@@ -472,7 +472,7 @@ no such size, so `#textProbe` was given it. A real iPhone is the test.
 ## Not verifiable here (a real iPhone)
 
 - Whether Safari's page zoom and Display Zoom give the pages assumed here (250×445, 320×568, 119 px of bars).
-- Whether the phone's own text size reaches the page in Safari, in WhatsApp's browser and in the icon (`5f0929b`), and
+- Whether the phone's own text size reaches the page in Safari, in WhatsApp's browser and in the icon (`0764c74`), and
   which sizes of the phone's slider give «Grande» and «Muy grande».
 - Whether the phone's voice sounds inside WhatsApp for a typed name and for the stamp words of m2.
 - The icon's user agent, its reminder's permission prompt and its haptic (round 3's list stands).
@@ -483,17 +483,17 @@ no such size, so `#textProbe` was given it. A real iPhone is the test.
 
 - **Round 3's large-text order rode on round 4's short-screen condition** (one rule: under 17rem wide, or a height
   written with `calc()` and `svh`): with that condition made unreadable in a local copy, WebKit and Chromium dropped
-  the whole rule, and the order was gone at every step under 17rem, B's «Muy grande» included. **Fixed in 95f472d:**
+  the whole rule, and the order was gone at every step under 17rem, B's «Muy grande» included. **Fixed in b6703ac:**
   two rules with the same lines, large text first (the end of a class's rule too); every class screen at the 13 sizes
   and A's measures as before in WebKit, Chromium and Firefox, and with the condition unreadable the order holds under
   17rem in all three.
 - **«Recuerda»: after «Ver y escuchar» the English sat under the bar** (16 px at 250×445 with «Muy grande», 21 at
-  213×379, 36 at 320×568 and 43 at 375×548 with «Muy grande»). **Fixed in b53c114:** the page brings it over the bar
+  213×379, 36 at 320×568 and 43 at 375×548 with «Muy grande»). **Fixed in 2d62e0d:** the page brings it over the bar
   when it is not in sight, as the end of a class brings its line, at once with reduced motion, and not when the
-  learner scrolled or touched the page since the tap; at the last two sizes the closer «Recuerda» of c09b062 already
+  learner scrolled or touched the page since the tap; at the last two sizes the closer «Recuerda» of ab90576 already
   shows it.
 - **«Ver mi frase en inglés» at 375×548 (27 px) and the quiz's last answer (48 px at 250×445, 45 at 375×548 with «Muy
-  grande»).** **Fixed in c09b062:** the SE inside WhatsApp's bars takes the short screen's order (under 35rem high
+  grande»).** **Fixed in ab90576:** the SE inside WhatsApp's bars takes the short screen's order (under 35rem high
   where the step is under 21.5rem wide), and «Recuerda», the quiz and the words in order are closer from 29rem instead
   of 24rem; A's sizes (390×664 and 390×844, at each text size) measure exactly as before. Walk section 60 checks all
-  three (31f11ee).
+  three (cbb87b9).

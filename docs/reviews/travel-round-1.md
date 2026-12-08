@@ -115,7 +115,7 @@ life-strand class had said one or two days before, in `daily-life` and in `famil
    Antofagasta (the list also takes a typed city).
 2. **travel-23 and travel-39 lost a phrase the writer chose** (*lives*, *gave me*) to avoid saying the same thing as the
    life strand two days before. *Recommendation:* keep the new ones (*travels*, *sent me*); if you would rather have the
-   originals, the lessons as written are at commit `8f2289b`.
+   originals, the lessons as written are at commit `f78cb4f`.
 3. **The hotel and airport lessons** stay, with hypothetical questions. *Recommendation:* keep.
 
 ## For the coordinator (outside travel)
@@ -129,5 +129,5 @@ life-strand class had said one or two days before, in `daily-life` and in `famil
    22 and 38 their sentence and question, with travel's lessons of the same week. Other topics were written the same
    way, one strand at a time. Worth one pass per topic, reading the week as the learner walks it.
 5. While this review ran, `node tests/notice.test.js` stopped at `reading-43` on main (a `place` tip on a two-sentence
-   phrase), so no topic after "r" was being checked; `72ef447` fixed it in the page. On that commit the whole test, the
+   phrase), so no topic after "r" was being checked; `b4816ba` fixed it in the page. On that commit the whole test, the
    logic test and `--complete` pass with travel as reviewed.

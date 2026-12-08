@@ -21,8 +21,8 @@ every step as it arrives and after each tap that changes it, and measures what t
 the page height in screens, whether the main button is on the screen, the words of instruction (everything that is
 not a phrase, an option or a button), controls under 48 px, text under 16 px, and taps (each "listen" tap counted).
 
-- **Before**: the live site at `cee7a8c` (the player as of `dd69367`), 5 Dec 2026 20:04 UTC.
-- **After**: the live site at `4adba64`, 5 Dec 2026 21:50 UTC (B) and 21:52 UTC (A), with `b14dc97`, `44ac27f` and `7b1d5c8`
+- **Before**: the live site at `c7733f9` (the player as of `8fccc1f`), 5 Dec 2026 20:04 UTC.
+- **After**: the live site at `92abae5`, 5 Dec 2026 21:50 UTC (B) and 21:52 UTC (A), with `236e298`, `d7914b1` and `f1f13b7`
   deployed (CI run 47569930391: all six browser walks and the tests green, deployed 21:48 UTC).
 
 ## Learner A's three complaints
@@ -209,7 +209,7 @@ is cut. At 320×449 with «Muy grande», Tomás's question, what to do and both 
 
 **An old saved class resumes.** What the class keeps on the phone (`ye-lesson`) now says whether it has the
 conversation and which one (`chat`). A class kept by the page before the step existed has nothing there, so it is
-rebuilt with the steps it had, and it resumes on the same step: walk section 61 resumes one saved by `d4bc07f` at
+rebuilt with the steps it had, and it resumes on the same step: walk section 61 resumes one saved by `03f2b1f` at
 «Practica · 2 de 4». A class kept with the step resumes on it, with the same conversation.
 
 **Tests:**
