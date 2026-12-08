@@ -32,7 +32,7 @@
       for (const k of reviewed) for (const id of L.ownTopics(user)) if (L.hasLesson(C.index, id, k) && !have.has(id + '-' + k) && again.length < 3) again.push({ topic: id, n: k });
       return `<div class="step">${esc(l.title_es)}</div>
         <div class="card" id="cpResult"><h3>${esc(App.cpLine(r) || 'Repaso terminado.')}</h3>
-        <p>${r.of && r.recall >= rof ? 'Y las dijiste todas de memoria.' : 'Las que no salieron de memoria o de oído vuelven en tu repaso de cada día.'}</p>${nextWeek}</div>
+        <p>${r.of && r.recall >= rof ? cpSaid(rof) : 'Las que no salieron de memoria o de oído vuelven en tu repaso de cada día.'}</p>${nextWeek}</div>
         ${weak && ui.fresh && !(info.built && info.built.b === 'vuelta') ? `<div class="card warm"><h3>Si quieres, otra vuelta</h3><p>Antes de seguir puedes repetir una clase anterior${again.length ? ' con otro de tus temas' : ''} para reforzar. No es obligación: tu próxima clase está disponible igual.</p>
           ${again.length ? '<div class="stack">' + again.map(x => `<button class="btn btn-ghost full" data-a="start" data-v="${x.topic}-${x.n}"><span>${App.classTag(x.topic + '-' + x.n)}</span></button>`).join('') + '</div>' : '<p class="small soft">Las encuentras en «Mi bitácora»: abre el día de la clase y toca «Repetir esta clase».</p>'}</div>` : ''}
         ${info.n === 6 && user.set.es === 'show' && ui.fresh ? `<div class="card" id="esOffer"><h3>¿Probamos con el español escondido?</h3><p class="soft">Desde ahora puedes ver primero la frase en inglés y mirar el español solo si lo necesitas, con un toque.</p>

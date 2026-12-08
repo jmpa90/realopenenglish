@@ -17,5 +17,12 @@ views.frases = () => {
 document.addEventListener('toggle', e => { const d = e.target; if (d.classList && d.classList.contains('frweek')) (ui.frOpen = ui.frOpen || {})[d.dataset.w] = d.open; }, true);
 A.playMine = el => { sayEn(el.dataset.t, 'both'); if (L.addLog(user, today(), 'phrases')) save(); };
 
-// A checkpoint in words. Never a count: what was not understood by ear comes back in the daily review.
-const cpLine = r => (!r || !r.of ? '' : r.heard >= r.of ? 'Entendiste todas tus frases sin ver el español.' : r.heard > 0 ? 'Ya entiendes varias de tus frases sin ver el español.' : 'Esta vez necesitaste ver el español, y está bien.');
+// A checkpoint in words. Never a count: what was not understood by ear comes back in the daily review. It says what was
+// asked: Tu minuto hears three of its six phrases and asks the other three from memory (tester A-20: «todas tus frases»
+// and «las dijiste todas de memoria» said more than happened).
+const CP_NUM = ['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'];
+const cpThose = n => (n === 1 ? 'la' : 'las' + (CP_NUM[n] ? ' ' + CP_NUM[n] : ''));
+const cpLine = r => (!r || !r.of ? '' : r.heard >= r.of ? `Entendiste de oído ${cpThose(r.of)} ${r.of === 1 ? 'frase' : 'frases'} que escuchaste, sin ver el español.`
+  : r.heard > 0 ? 'Ya entiendes varias de tus frases sin ver el español.' : 'Esta vez necesitaste ver el español, y está bien.');
+// What was said from memory, when all of it was: «Y dijiste de memoria las tres que te pregunté.» (js/player-end.js)
+const cpSaid = rof => `Y dijiste de memoria ${cpThose(rof)} que te pregunté.`;

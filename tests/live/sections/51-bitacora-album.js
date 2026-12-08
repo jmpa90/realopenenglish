@@ -60,7 +60,7 @@ module.exports = {
     assert.strictEqual(await page.locator('.wrow.future').count(), 0, 'a week done has no frame left');
     has(await page.locator('#moments').innerText(), 'en una serie dijeron «cats»', 'her moments and her words stay');
     // The week's review is named by its week, never by a running class number (tester round 3, m2).
-    has(await page.locator('#progress').innerText(), 'Repaso de la semana 1: Entendiste todas tus frases sin ver el español.');
+    has(await page.locator('#progress').innerText(), 'Repaso de la semana 1: Entendiste de oído las tres frases que escuchaste, sin ver el español.');   // what was asked (tester A-20)
     for (const w of FORBIDDEN) hasNot(week.toLowerCase(), w, 'no count, no prize');
     await targets(page, 'her week 1'); await pictures(page, 'her week 1'); await snap(page, 'bitacora-week');
     // the week she is in, ahead: its places, the next one named, never a day
