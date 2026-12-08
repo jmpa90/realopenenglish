@@ -12,6 +12,7 @@ function render(keepScroll) {
   // «Continuar» when it has just appeared, on the control's first sibling when it left, else on the heading.
   const was = keepScroll && act && act !== document.body && v0.contains(act) ? { a: act.dataset.a || '', v: act.dataset.v || '', id: act.id || '' } : null;
   const nextOn = !!v0.querySelector('#next:not([disabled]), #cnext');
+  ui.drawnOn = today();   // a screen drawn on another day is drawn again when the page shows again (storage.js, dayCheck)
   $('view').dataset.v = ui.view;   // the screen's name, for its layout
   $('view').innerHTML = (views[ui.view] || (() => ''))();
   // A postcard waiting to be pinned, and then its «Continuar», are the end of a class (docs/ux-bitacora.md): its way on
@@ -19,7 +20,8 @@ function render(keepScroll) {
   const tabs = user && NAV.some(n => n[0] === ui.view) && !$('view').querySelector('#pin, #doneNext');
   $('nav').classList.toggle('hidden', !tabs);
   if (tabs) $('nav').innerHTML = NAV.map(([k, e, n]) => `<button data-a="tab" data-v="${k}" class="${k === ui.view ? 'on' : ''}"><span>${icon(e)}</span>${n}</button>`).join('');
-  $('topRight').innerHTML = user && !GUEST ? '<span class="badge demo hidden" id="saveWarn">No se pudo guardar. Revisa tu conexión.</span>' : '';
+  // An account's save that has not reached it yet: kept on this phone, and sent when the connection comes back (storage.js).
+  $('topRight').innerHTML = user && !GUEST ? `<span class="badge demo${saveWarnOn() ? '' : ' hidden'}" id="saveWarn">Guardado en este teléfono. Falta subirlo a tu cuenta.</span>` : '';
   document.documentElement.className = 'big' + bigNow();
   document.body.classList.toggle('flow', ['onb', 'lesson', 'class', 'gate'].includes(ui.view));   // less on the screen while something is being done
   navRoom();
@@ -175,7 +177,7 @@ const line = (p, mode) => `<div class="line">${playBtn(p.en, mode)}<div><div cla
    It never leaves the site in the middle of something: it means "the screen before". One extra history entry is
    kept while the learner is anywhere but the first screen (the landing or "Hoy"); taking it back runs goBack and
    the entry is put again. On the first screen there is no extra entry, so back leaves as on any site. */
-const isRoot = () => ['landing', 'hoy', 'boot', 'error'].includes(ui.view);
+const isRoot = () => ['landing', 'hoy', 'boot', 'error', 'keep'].includes(ui.view);   // keep: boot.js, the choice after a sign-in
 let armed = false, ignorePop = 0;
 function arm() {
   if (isRoot()) { if (armed) { armed = false; ignorePop++; try { history.back(); } catch (e) { ignorePop--; } } return; }

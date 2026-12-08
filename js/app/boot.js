@@ -38,11 +38,14 @@ async function startApp(flash) {
   if (!user.classes.length && cur && cur.id && !ui.resumed) { ui.resumed = true; ui.firstRun = !!cur.ni; return A.start({ dataset: { v: cur.id } }); }
   go('hoy', { flash: flash || '' });
 }
-function enter(stored) {
+// synced: for an account, the number of the profile the server has (storage.js).
+function enter(stored, synced) {
   const m = L.migrate(stored);
   if (!m.profile) return startOnboarding(null, readLocal(SKEY));
   if (m.from === 'v1') return startOnboarding(m.profile, readLocal(SKEY));   // version 1: name and "about" kept, set-up to finish
   user = m.profile;
+  if (!GUEST && account) writeAcct(user, synced != null ? synced : svOf(user));   // an account's profile is kept on this phone too
+  else seenRaw = rawLocal(GKEY);   // the profile as this tab read it (storage.js)
   // A profile from before the learner's own words were kept: they are read again from what was written then.
   if (!user.ownV) { try { if (!user.own.length) user.own = L.ownFromAbout(user, C.cat, C.interests); } catch (e) {} user.ownV = 1; save(); }
   // One from before the topics left for later were kept: read again too (tester round 4, p5).
@@ -50,6 +53,46 @@ function enter(stored) {
   relearn();
   startApp();
 }
+/* ---------- An account, and what this phone has of the same learner (tester army, L-2 and L-9) ----------
+   js/pwa-logic.js (pickProfile) says which profile it starts with: the account's; this phone's copy of it, which the
+   account has not got yet (a save that failed, then a reload); a guest's, on the first sign-in. When the account and
+   this phone each have a class the other lacks, the learner chooses: nothing is hidden without a word, nothing joined. */
+function startAccount(me, guest) {
+  account = me.account;
+  const server = L.migrate(me.profile).profile ? me.profile : null, local = readAcct();
+  const pick = window.YEPWA.pickProfile({ server, local, guest });
+  if (pick.ask) return go('keep', { keep: { ask: pick.ask, server, local, guest } });
+  if (pick.use === 'guest') { moveLocal = true; enter(guest, 0); if (user) save(); return; }   // it goes from this phone once the account has it
+  if (pick.dropGuest) writeLocal(GKEY, null);   // its classes are all in the account's: nothing comes back after a sign-out
+  if (pick.use === 'local') { enter(local.p, local.synced); if (pick.push && user) pushProfile(); return; }
+  if (pick.use === 'server') return enter(server, svOf(server));
+  return startOnboarding(null, readLocal(SKEY));
+}
+const classesLine = p => { const n = p.classes.length, last = n ? p.classes[n - 1].date : ''; return n ? `${n === 1 ? 'Una clase' : n + ' clases'}; la última, el ${esc(B.longDay(last))}.` : 'Ninguna clase todavía.'; };
+views.keep = () => {
+  const k = ui.keep, acct = k.ask.acct === 'local' ? k.local.p : k.server, phone = k.ask.phone === 'local' ? k.local.p : k.guest;
+  return `<div class="card" id="keepCard"><h1>¿Con qué avance sigues?</h1>
+    <p>${k.ask.phone === 'guest' ? 'Tu cuenta de Google ya tiene clases guardadas, y en este teléfono hiciste otras sin entrar a tu cuenta.'
+      : 'Tu cuenta tiene clases que hiciste en otro teléfono, y este teléfono tiene otras que todavía no se subían a tu cuenta.'} No se pueden juntar: elige con cuáles sigues.</p>
+    <div class="stack"><button class="opt" data-a="keepPick" data-v="acct"><span><b>Las de mi cuenta</b><small>${classesLine(acct)}</small></span></button>
+      <button class="opt" data-a="keepPick" data-v="phone"><span><b>Las de este teléfono</b><small>${classesLine(phone)}</small></span></button></div></div>`;
+};
+A.keepPick = async el => {
+  const k = ui.keep, phone = el.dataset.v === 'phone';
+  if (!k || !(await askHere(phone ? { title: '¿Sigues con las de este teléfono?', text: 'Las clases que tiene tu cuenta se borran, y quedan las de este teléfono. No se puede deshacer.', yes: 'Sí, seguir con las de este teléfono', no: 'No, volver' }
+    : { title: '¿Sigues con las de tu cuenta?', text: 'Las clases de este teléfono se borran. No se puede deshacer.', yes: 'Sí, seguir con las de mi cuenta', no: 'No, volver' }))) return;
+  ui.keep = null;
+  if (!phone) {   // the account's: this phone's other profile goes
+    if (k.ask.phone === 'guest') writeLocal(GKEY, null);
+    if (k.ask.acct === 'local') { enter(k.local.p, k.local.synced); if (user) pushProfile(); return; }
+    return enter(k.server, svOf(k.server));   // a copy not sent yet goes too: the server's takes its place
+  }
+  const p = k.ask.phone === 'local' ? k.local.p : k.guest;
+  p.sv = Math.max(svOf(k.server), k.local ? svOf(k.local.p) : 0, svOf(p));   // over the account's number: it is the account's now
+  if (k.ask.phone === 'guest') moveLocal = true;   // the guest's profile goes once the account has it
+  enter(p, svOf(k.server));
+  if (user) save();
+};
 views.boot = () => '<p class="soft">Cargando…</p>';
 views.error = () => (isOffline() ? offlineScreen() : `<div class="card"><h3>No pude cargar las clases</h3><p class="soft">Revisa tu conexión a internet y vuelve a intentarlo.</p><button class="btn btn-primary full" data-a="reload">Reintentar</button></div>`);   // offline: js/app/pwa.js
 A.reload = () => location.reload();
@@ -65,21 +108,12 @@ async function boot() {
   const local = readLocal(GKEY), hasLocal = !!L.migrate(local).profile;
   api('/auth/providers').then(r => r.json()).then(j => { ui.google = (j.providers || []).includes('google'); if (ui.view === 'landing' || ui.view === 'yo') render(true); }).catch(() => {});
   if (document.cookie.includes('roe_logged_in=1')) {
-    try {
-      const r = await api('/api/me');
-      if (r.ok) {
-        const me = await r.json();
-        account = me.account;
-        if (L.migrate(me.profile).profile) return enter(me.profile);
-        if (hasLocal) {   // first sign-in after using the site as a guest: keep what the learner already did
-          moveLocal = true;
-          enter(local);
-          if (user) save();
-          return;
-        }
-        return startOnboarding(null, readLocal(SKEY));
-      }
-    } catch (e) {}
+    let me = null, down = false;
+    try { const r = await api('/api/me'); if (r.ok) me = await r.json(); else down = r.status >= 500; } catch (e) { down = true; }
+    if (me && me.account) return startAccount(me, hasLocal ? local : null);
+    // No connection: the account's copy on this phone, as it was left; it goes to the account when the connection comes back.
+    const id = down ? readLocal(ALAST) : null, c = id ? readAcct(id) : null;
+    if (c && c.a && c.a.id === id && L.migrate(c.p).profile) { account = c.a; return enter(c.p, c.synced); }
   }
   if (hasLocal) { GUEST = true; return enter(local); }
   const setup = readLocal(SKEY);

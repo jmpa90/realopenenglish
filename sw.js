@@ -266,7 +266,8 @@ if (typeof self !== 'undefined' && typeof self.addEventListener === 'function' &
     e.waitUntil((async () => {
       const open = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
       const mine = open.find(c => new URL(c.url).origin === self.location.origin);
-      if (mine) return mine.focus();
+      // An open page comes to the front, and is told so: it draws again a home left open since another day (A-4).
+      if (mine) { const c = await mine.focus(); try { (c || mine).postMessage({ type: 'shown' }); } catch (x) {} return c; }
       return self.clients.openWindow('/');
     })());
   });

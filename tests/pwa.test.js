@@ -274,4 +274,57 @@ test("the worker's version: 'dev' in the repository, the shell's hash once stamp
   assert.ok(/^[0-9a-f]{12}$/.test(v), v);
 });
 
+/* The same learner in two places (tester army, L-1, L-2 and L-9): which profile an account starts with, and what two
+   tabs saved in the same instant, joined. */
+const prof = (classes, sv, extra) => Object.assign({ v: 2, name: 'Rosa', sv, classes: classes.map(([lesson, date]) => ({ lesson, date: date || '2026-12-07' })),
+  ph: {}, cp: {}, ms: {}, vals: {}, gates: {}, gu: {}, hid: [], wanted: [], asked: [], rd: [], own: [], later: [], log: [], days: 0 }, extra || {});
+
+test('an account starts with the server\'s profile, or this phone\'s copy the server has not got yet (L-2)', () => {
+  const server = prof([['reading-1'], ['reading-2']], 5);
+  assert.deepStrictEqual(PW.pickProfile({ server, local: null, guest: null }), { use: 'server', push: false, dropGuest: false, ask: null });
+  // a copy as the server has it: the server's
+  assert.strictEqual(PW.pickProfile({ server, local: { p: prof([['reading-1'], ['reading-2']], 5), synced: 5 } }).use, 'server');
+  // a class whose save failed, then a reload: the server is as this phone last saw it, so the copy goes up
+  const local = { p: prof([['reading-1'], ['reading-2'], ['reading-3']], 8), synced: 5 };
+  assert.deepStrictEqual(PW.pickProfile({ server, local, guest: null }), { use: 'local', push: true, dropGuest: false, ask: null });
+  // the same before any server profile (the first sign-in's save failed)
+  assert.strictEqual(PW.pickProfile({ server: null, local: { p: prof([['reading-1']], 2), synced: 0 } }).use, 'local');
+  // a profile from before the numbers (no sv) on the server, and a copy made from it
+  assert.strictEqual(PW.pickProfile({ server: prof([['reading-1']]), local: { p: prof([['reading-1'], ['reading-2']], 1), synced: 0 } }).use, 'local');
+  // another phone saved meanwhile: the copy's class the server lacks is never dropped without a word
+  assert.deepStrictEqual(PW.pickProfile({ server: prof([['reading-1'], ['reading-2'], ['pets-3']], 7), local }).ask, { acct: 'server', phone: 'local' });
+  // another phone saved meanwhile, and this copy has nothing the server lacks: the server's
+  assert.strictEqual(PW.pickProfile({ server: prof([['reading-1'], ['reading-2'], ['reading-3']], 7), local }).use, 'server');
+});
+
+test('a guest\'s classes at sign-in: carried to a new account, asked about when the account has others, dropped when the account has them all (L-9)', () => {
+  const guest = prof([['reading-1'], ['reading-2']], 3);
+  assert.deepStrictEqual(PW.pickProfile({ server: null, local: null, guest }), { use: 'guest', push: true, dropGuest: true, ask: null });
+  assert.deepStrictEqual(PW.pickProfile({ server: prof([['pets-1']], 4), local: null, guest }).ask, { acct: 'server', phone: 'guest' });
+  assert.deepStrictEqual(PW.pickProfile({ server: prof([['reading-1'], ['reading-2'], ['reading-3']], 4), local: null, guest }), { use: 'server', push: false, dropGuest: true, ask: null });
+  // the account's side is this phone's copy not sent yet
+  const local = { p: prof([['pets-1'], ['pets-2']], 6), synced: 4 };
+  assert.deepStrictEqual(PW.pickProfile({ server: prof([['pets-1']], 4), local, guest }).ask, { acct: 'local', phone: 'guest' });
+  // nothing anywhere: the first run
+  assert.deepStrictEqual(PW.pickProfile({ server: null, local: null, guest: null }), { use: '', push: false, dropGuest: false, ask: null });
+});
+
+test('two tabs that saved in the same instant: neither class nor phrase nor moment is lost (L-1)', () => {
+  const mine = prof([['reading-1', '2026-12-07'], ['reading-2', '2026-12-08'], ['reading-4', '2026-12-10']], 9,
+    { ph: { 'reading-1.p1': [1], 'reading-4.p1': [4] }, ms: { said_it: { d: '2026-12-08' } }, log: [{ d: '2026-12-10', w: 'lesson' }], days: 3, hid: ['a'] });
+  const theirs = prof([['reading-1', '2026-12-07'], ['reading-2', '2026-12-08'], ['reading-3', '2026-12-09']], 10,
+    { ph: { 'reading-1.p1': [9], 'reading-3.p1': [3] }, ms: { caught_word: { d: '2026-12-09' } }, log: [{ d: '2026-12-09', w: 'lesson' }], days: 4, hid: ['b'], vals: { reading: { title: 'Fundación' } } });
+  const out = PW.mergeProfile(mine, theirs);
+  assert.strictEqual(out, mine, 'joined into this tab\'s own profile');
+  assert.deepStrictEqual(mine.classes.map(c => c.lesson), ['reading-1', 'reading-2', 'reading-3', 'reading-4'], 'by date');
+  assert.deepStrictEqual(Object.keys(mine.ph).sort(), ['reading-1.p1', 'reading-3.p1', 'reading-4.p1']);
+  assert.deepStrictEqual(mine.ph['reading-1.p1'], [1], 'what this tab has stays');
+  assert.deepStrictEqual(Object.keys(mine.ms).sort(), ['caught_word', 'said_it']);
+  assert.deepStrictEqual(mine.log.map(e => e.d), ['2026-12-09', '2026-12-10']);
+  assert.deepStrictEqual(mine.hid, ['a', 'b']);
+  assert.strictEqual(mine.vals.reading.title, 'Fundación');
+  assert.deepStrictEqual([mine.days, mine.sv], [4, 10]);
+  assert.strictEqual(PW.svOf({ sv: 3 }), 3); assert.strictEqual(PW.svOf({}), 0); assert.strictEqual(PW.svOf(null), 0);
+});
+
 console.log(`\n${n} PWA tests passed`);

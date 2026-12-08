@@ -123,5 +123,63 @@
     } catch (e) { return null; }
   }
 
-  return { installMode, inAppBrowser, offerInstall, QUIET, quiet, reloadNow, keepList, roundTime, keyBytes, packProfile, unpackProfile, PACK };
+  /* ---------- The same learner in two places (tester army, L-1, L-2 and L-9) ----------
+     Each save numbers the profile (sv). A tab that finds on the phone a higher number than the one it read or wrote
+     last is behind another tab: it reads the newer profile again, and never writes over it. */
+  const svOf = p => (p && Number.isInteger(p.sv) && p.sv > 0 ? p.sv : 0);
+  const lessonsOf = p => new Set(((p && Array.isArray(p.classes)) ? p.classes : []).map(c => c && c.lesson));
+  // a has a class that b has not
+  const hasMore = (a, b) => { const have = lessonsOf(b); return ((a && Array.isArray(a.classes)) ? a.classes : []).some(c => c && c.lesson && !have.has(c.lesson)); };
+  /* Which profile an account starts with. server: the account's profile (null: none yet); local: the account's copy on
+     this phone, {p, synced: the number the server had when it was last read or sent}; guest: the profile of a guest on
+     this phone. Returns {use: 'server' | 'local' | 'guest' | '' (a first run), push: send it to the account now,
+     dropGuest: the guest's profile goes (its classes are in the account's, or it becomes the account's), ask: null, or
+     {acct: 'server' | 'local', phone: 'local' | 'guest'} when each has a class the other lacks: the learner chooses,
+     nothing is joined and nothing is dropped without a word}. */
+  function pickProfile(o) {
+    const local = o.local && o.local.p && svOf(o.local.p) > (o.local.synced || 0) ? o.local : null;   // a copy not sent yet
+    let acct = o.server ? 'server' : '', push = false;
+    if (local) {
+      // The server's is as this phone last saw it: the copy goes up as it is (a save that failed, then a reload).
+      if (!o.server || svOf(o.server) === (local.synced || 0)) { acct = 'local'; push = true; }
+      // Another phone saved meanwhile, and this one has a class the server's lacks.
+      else if (hasMore(local.p, o.server)) return { use: '', push: false, dropGuest: false, ask: { acct: 'server', phone: 'local' } };
+    }
+    const base = acct === 'local' ? local.p : o.server;
+    if (o.guest) {
+      if (!base) return { use: 'guest', push: true, dropGuest: true, ask: null };   // the first sign-in after classes as a guest
+      if (hasMore(o.guest, base)) return { use: '', push: false, dropGuest: false, ask: { acct: acct || 'server', phone: 'guest' } };
+    }
+    return { use: acct, push, dropGuest: !!o.guest && !!base, ask: null };
+  }
+  /* The classes of `from` that `into` lacks, put into it (changed in place) with their phrases and checkpoints, in the
+     order of their days. True when one was added. A class is never taken away anywhere, so a class one tab has and the
+     other lacks can only be a class that other tab has not seen. */
+  function addClasses(into, from) {
+    if (!into || !from || !Array.isArray(from.classes) || !Array.isArray(into.classes)) return false;
+    const have = lessonsOf(into), added = [];
+    for (const c of from.classes) if (c && c.lesson && !have.has(c.lesson)) { into.classes.push(c); have.add(c.lesson); added.push(c.lesson); }
+    if (!added.length) return false;
+    into.classes = into.classes.map((c, i) => [c, i]).sort((x, y) => (String(x[0].date) < String(y[0].date) ? -1 : String(x[0].date) > String(y[0].date) ? 1 : x[1] - y[1])).map(x => x[0]);
+    for (const f of ['ph', 'cp']) if (into[f] && from[f] && typeof from[f] === 'object') for (const k of Object.keys(from[f])) if (!(k in into[f]) && added.some(l => k === l || k.startsWith(l + '.'))) into[f][k] = from[f][k];
+    return true;
+  }
+  /* What another tab saved in the same instant as this one, joined into this tab's profile (mine, changed in place),
+     so the save that follows loses neither: classes, phrases, checkpoints, moments, answers, the log. Rare: a tab reads
+     the other's profile again as soon as it is told (the storage event) or shown. */
+  function mergeProfile(mine, theirs) {
+    if (!mine || !theirs || typeof theirs !== 'object') return mine;
+    addClasses(mine, theirs);
+    const keys = (into, from) => { if (from && typeof from === 'object' && !Array.isArray(from)) for (const k of Object.keys(from)) if (!(k in into)) into[k] = from[k]; };
+    for (const f of ['ph', 'cp', 'ms', 'gates', 'gu']) if (mine[f] && typeof mine[f] === 'object') keys(mine[f], theirs[f]);
+    if (mine.vals && theirs.vals && typeof theirs.vals === 'object') for (const t of Object.keys(theirs.vals)) { if (!mine.vals[t]) mine.vals[t] = theirs.vals[t]; else keys(mine.vals[t], theirs.vals[t]); }
+    const union = (a, b) => { const seen = new Set(a.map(x => JSON.stringify(x))); return a.concat((Array.isArray(b) ? b : []).filter(x => !seen.has(JSON.stringify(x)))); };
+    for (const f of ['hid', 'wanted', 'asked', 'rd', 'own', 'later']) if (Array.isArray(mine[f])) mine[f] = union(mine[f], theirs[f]);
+    if (Array.isArray(mine.log)) mine.log = union(mine.log, theirs.log).sort((x, y) => (String(x.d) < String(y.d) ? -1 : String(x.d) > String(y.d) ? 1 : 0)).slice(-120);
+    mine.days = Math.max(mine.days || 0, theirs.days || 0);
+    mine.sv = Math.max(svOf(mine), svOf(theirs));
+    return mine;
+  }
+
+  return { installMode, inAppBrowser, offerInstall, QUIET, quiet, reloadNow, keepList, roundTime, keyBytes, packProfile, unpackProfile, PACK, svOf, pickProfile, addClasses, mergeProfile };
 }));

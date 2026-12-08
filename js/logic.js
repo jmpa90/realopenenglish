@@ -589,7 +589,8 @@
   function newProfile() {
     return { v: 2, name: '', door: '', about: '', unmatched: false, topics: [], interests: [], wanted: [], own: [], ownV: 0, asked: [], later: [],
       set: doorDefaults(''), vals: {}, classes: [], ph: {}, hid: [], cp: {}, log: [], days: 0, ms: {},
-      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {}, rc: '', gen: {}, gu: {}, lost: 0, petPick: 0, rd: [] };
+      hunt: null, say: '', when: '', whyAt: '', extRun: 0, avatar: null, gates: {}, rc: '', gen: {}, gu: {}, lost: 0, petPick: 0, rd: [],
+      sv: 0 };   // sv: the number of its last save, on this phone or in the account (js/pwa-logic.js, svOf)
   }
   /* Reads whatever was stored. Returns {profile, from}: from is 'v2', or 'v1' when a version-1 profile was
      converted (name and "about" kept, lesson progress reset, set-up to be finished), or null for nothing usable. */
