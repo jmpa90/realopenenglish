@@ -500,7 +500,7 @@
         ${bar(`<div class="opts2"><button class="btn btn-ghost" data-a="next">Todavía no</button><button class="btn btn-primary" data-a="huntYes" ${st.sel.length ? '' : 'disabled'}>Sí, la escuché</button></div>${whyLine(st.sel.length ? '' : 'Para «Sí», primero toca la palabra que oíste.')}`)}`;
     },
     intro: () => {
-      const l = P.lesson, cp = l.kind === 'checkpoint', mins = l.light ? 'Unos tres minutos.' : cp ? 'Unos cinco minutos.' : U().set.pace === 3 ? 'Unos seis minutos.' : 'Unos diez minutos.';
+      const l = P.lesson, cp = l.kind === 'checkpoint', mins = `Unos ${classMinutes(l, U().set)} minutos.`;   // as home says it (js/app/classes.js)
       // The first class of a week says what the week is for, the moment it may bring, and the honest limit (plan 1).
       const w = L.whereOf(P.id), m = w.k === 1 && w.u >= 3 && !l.built ? L.MILESTONES.find(x => x.id === L.UNIT_MOMENTS[w.u]) : null;
       const weekStart = w.k === 1 && w.u >= 3 && !l.built ? `<div class="card warm" id="weekStart"><p><b>Empieza tu semana ${w.u}: «${esc(L.UNIT_NAMES[w.u - 1])}».</b>

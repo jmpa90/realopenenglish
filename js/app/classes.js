@@ -1,6 +1,15 @@
 /* Classes done: references to earlier phrases, what was said, what the tutor said (review and checkpoints read them).
    Ya Entendí, part of js/app/ (docs/architecture.md): classic scripts loaded in order by index.html, sharing one scope. */
 'use strict';
+/* How long a class takes, in one word, the same on home and on the class's first screen (tester B-13, A-19: home said
+   ten minutes, or six, where the class said five): a class of three phrases about six, of five about ten; a review (Tu
+   repaso, Tu minuto, the week's review of weeks 1 and 2) about five, the lighter «De vuelta» of weeks 1 to 3 about three.
+   lesson: the class, or {kind: 'checkpoint'} for one built from the learner's phrases. */
+function classMinutes(lesson, set) {
+  if (lesson && lesson.light) return 'tres';
+  if (lesson && lesson.kind === 'checkpoint') return 'cinco';
+  return set && set.pace === 3 ? 'seis' : 'diez';
+}
 /* ---------- Classes done: what was said, what the tutor said ---------- */
 // A reference {lesson, phrase} or {lesson, question}, as the learner has it: from the class they did for that
 // session, whatever its topic (spec 4.2, "Review entry"). null when they have nothing for it.

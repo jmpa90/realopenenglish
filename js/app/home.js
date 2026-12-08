@@ -71,7 +71,7 @@ function classCard() {
     const [name, what] = BUILT_TEXT[plan.b];
     return `<div class="card" id="classCard">${weekNo}<h2>${titleGo(plan.id, `Tu clase ${plan.k}: ${name}`)}</h2>
         ${user.classes.some(c => c.date === today()) ? '<p class="small soft">Ya hiciste una clase hoy. Puedes seguir ahora o dejar esta para mañana: las dos cosas están bien.</p>' : ''}
-        <p class="soft">${esc(what)}</p><p class="small soft">Unos ${plan.b === 'repaso' ? 'cinco' : 'diez'} minutos, hablando.</p>
+        <p class="soft">${esc(what)}</p><p class="small soft">Unos ${classMinutes({ kind: 'checkpoint' }, user.set)} minutos, hablando.</p>
         ${goBar(`<button class="btn btn-primary full" data-a="start" data-v="${plan.id}"><span>${plan.b === 'repaso' ? 'Empezar mi repaso' : 'Empezar mi minuto'}</span></button>`)}</div>`;
   }
   // The card names the class by its place in the week, under «Semana N», from the first week on (decision 7 of
@@ -90,14 +90,14 @@ function classCard() {
     + (user.classes.some(c => c.date === today()) ? '<p class="small soft">Ya hiciste una clase hoy. Puedes seguir ahora o dejar esta para mañana: las dos cosas están bien.</p>' : '')
     + ends;
   if (plan.skins.length) {
-    h += `<div class="card" id="classCard">${title}<p class="soft">${topicLabel(main)} · unos ${user.set.pace === 3 ? 'seis' : 'diez'} minutos, hablando.</p>
+    h += `<div class="card" id="classCard">${title}<p class="soft">${topicLabel(main)} · unos ${classMinutes(mainLesson, user.set)} minutos, hablando.</p>
         ${goBar(skinButton(main, plan.n, first ? 'Empezar mi primera clase' : 'Empezar mi clase'))}</div>`;
   } else if (plan.fallback) {
     // A topic just ended has said so above, by its name: «Tus temas…» would say it twice.
     h += `<div class="card" id="classCard">${title}<p>${plan.why === 'ends' ? (ends ? 'Hoy, una clase sobre tu vida de todos los días.' : 'Tus temas llegan hasta aquí por ahora. Seguimos con tu día a día.')
       : plan.why === 'life' ? 'Hoy, una clase sobre tu vida de todos los días.'
       : 'La clase de hoy de tus temas todavía se está escribiendo. Hoy puedes hacerla con «' + esc(topic(plan.fallback).name_es) + '».'}</p>
-        <p class="soft">${topicLabel(plan.fallback)} · unos ${user.set.pace === 3 ? 'seis' : 'diez'} minutos, hablando.</p>
+        <p class="soft">${topicLabel(plan.fallback)} · unos ${classMinutes(C.lessons[plan.fallback + '-' + plan.n], user.set)} minutos, hablando.</p>
         ${goBar(skinButton(plan.fallback, plan.n, 'Empezar mi clase'))}</div>`;
   } else {
     h += `<div class="card" id="classCard">${title}<p>Esta clase todavía se está escribiendo. Va a aparecer aquí cuando esté lista.</p>
