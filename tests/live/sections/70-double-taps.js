@@ -19,10 +19,19 @@ const B = () => ({ v: 2, name: 'Raúl', door: 'cero', about: 'guerra, conspiraci
   classes: [{ lesson: 'reading-1', date: DAY, t: 'Los libros y yo', n: 3, values: { title: 'Fundación', kind: 'science fiction' } }],
   ph: { 'reading-1.p1': [DAY, 1, NOW, 0], 'reading-1.p2': [DAY, 1, NOW, 0], 'reading-1.p3': [DAY, 1, NOW, 0] }, log: [{ d: DAY, w: 'lesson' }], days: 1 });
 
+/* What a second tap could change (the screen, the step, an answer chosen, the class's end), taken in the page at each
+   finger down: nothing travels between the two taps, so a busy test machine does not stretch them apart. */
+const recorder = () => {
+  window.__snap = () => ({ v: ui.view, t: (document.querySelector('#screen') || { dataset: {} }).dataset.t || '', i: (JSON.parse(localStorage.getItem('ye-lesson') || 'null') || {}).i,
+    sel: document.querySelectorAll('#view .sel, #view [aria-pressed=true]').length, cs: ui.cs, rit: ui.ritual || '', onb: typeof ob !== 'undefined' && ob ? ob.step : -1 });
+  window.__downs = [];
+  addEventListener('pointerdown', () => { try { window.__downs.push({ at: performance.now(), s: window.__snap() }); } catch (e) {} }, true);
+};
 async function page0(T, o) {
   o = o || {};
   const page = T.page = await open(T.browser, Object.assign({ tapGuard: true }, o.size || {}, o.ua ? { userAgent: o.ua } : {}, o.mg ? { phonePx: 23 } : {}));
   await page.context().addInitScript(d => { window.YE_NOW = d; }, NOW);
+  await page.context().addInitScript(recorder);
   page.on('dialog', d => { page.__dialogs = (page.__dialogs || 0) + 1; d.dismiss().catch(() => {}); });
   await page.goto(BASE + '/');
   await page.evaluate(([p, l]) => { localStorage.clear(); localStorage.setItem('roe-guest-v1', JSON.stringify(p)); if (l) localStorage.setItem('ye-lesson', JSON.stringify(l)); }, [o.profile || B(), o.lesson || null]);
@@ -30,24 +39,27 @@ async function page0(T, o) {
   await page.locator('#view [data-a=start]').first().waitFor();
   return page;
 }
-// What a second tap could change: the screen, the step, an answer chosen, the class's end.
-const state = page => page.evaluate(() => ({ v: ui.view, t: (document.querySelector('#screen') || { dataset: {} }).dataset.t || '', i: (JSON.parse(localStorage.getItem('ye-lesson') || 'null') || {}).i,
-  sel: document.querySelectorAll('#view .sel, #view [aria-pressed=true]').length, cs: ui.cs, rit: ui.ritual || '', onb: typeof ob !== 'undefined' && ob ? ob.step : -1 }));
+const state = page => page.evaluate(() => window.__snap());
 const tapAt = (page, x, y) => (TOUCH ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
 /* A person's moment on the screen (0.75 s), then two taps `gap` ms apart on the centre of sel. Returns the state before,
-   right before the second tap, and after it. */
+   at the second finger down (mid) and after it, and how far apart the two taps came (ms). */
 async function twice(page, sel, gap) {
   await page.waitForTimeout(750);
   const el = page.locator(sel).first();
   await el.scrollIntoViewIfNeeded();
   const b = await el.boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2;
   const before = await state(page);
-  await tapAt(page, x, y); await page.waitForTimeout(gap);
-  const mid = await state(page);
-  await tapAt(page, x, y); await page.waitForTimeout(400);
-  return { before, mid, after: await state(page) };
+  await page.evaluate(() => { window.__downs = []; });
+  await tapAt(page, x, y); await page.waitForTimeout(gap); await tapAt(page, x, y);
+  await page.waitForTimeout(400);
+  const downs = await page.evaluate(() => window.__downs);
+  assert.ok(downs.length >= 2, sel + ': two fingers down, ' + downs.length + ' seen');
+  const second = downs[downs.length - 1];
+  return { before, mid: second.s, ms: Math.round(second.at - downs[0].at), after: await state(page) };
 }
-const same = (r, where) => assert.deepStrictEqual(r.after, r.mid, `${where}: the second tap changed the screen that followed`);
+// Judged when the two taps came under the page's 0.7 s, with room (a very busy machine may part them more).
+let judged = 0;
+const same = (r, where) => { if (r.ms >= 650) return; judged++; assert.deepStrictEqual(r.after, r.mid, `${where}: the second tap, ${r.ms} ms after the first, changed the screen that followed`); };
 const moved = (r, where) => assert.notDeepStrictEqual(r.mid, r.before, `${where}: the first tap, after a moment on the screen, did nothing`);
 const GAPS = [100, 300, 500];   // to 0.5 s here, with room under the page's 0.7 s on a busy test machine (the testers' scripts go to 0.6 s)
 
@@ -55,6 +67,7 @@ module.exports = {
   k: 70,
   title: 'A tap that lands twice changes nothing on the next screen (0.1 to 0.5 s); a question that drops a class half-way is asked in the page',
   async run(T) {
+    judged = 0;
     // ---- B's class 2, every main button tapped twice ----
     let page = await page0(T, { ua: WHATSAPP });
     let r = await twice(page, '#classCard [data-a=start]', 150);
@@ -97,6 +110,7 @@ module.exports = {
     assert.strictEqual(await page.locator('#cnext').count(), 1, 'the struck stamp and «Ya puedo decir» are on the screen');
     r = await twice(page, '#cnext', 500);
     moved(r, '«Continuar» after the stamp'); same(r, '«Continuar» after the stamp');
+    assert.ok(judged >= 8, `most double taps came within the page's moment (${judged} judged)`);
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('roe-guest-v1')));
     assert.deepStrictEqual(saved.classes.map(c => c.lesson), ['reading-1', 'reading-2'], 'one class recorded');
     assert.ok(!page.__dialogs, 'no window dialog');
@@ -105,6 +119,7 @@ module.exports = {
     // ---- The first run: «Continuar» tapped twice never skips the topics ----
     page = await open(T.browser, { tapGuard: true, userAgent: WHATSAPP });
     T.page = page;
+    await page.context().addInitScript(recorder);
     await page.goto(BASE + '/');
     await page.getByRole('button', { name: 'Empezar ahora' }).first().waitFor();
     await page.waitForTimeout(750); await page.getByRole('button', { name: 'Empezar ahora' }).first().click();
