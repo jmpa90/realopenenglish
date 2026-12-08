@@ -854,7 +854,7 @@
     if (ui.view !== 'lesson' || !P) return;
     // The class's last tap is felt on an iPhone (js/app/sounds.js, sfxArm): it brings today's page with the stamp.
     if (!P.screens.slice(P.i + 1).some(s => !skip(s))) { const b = document.querySelector('#screen .fwd #next, #screen .fwd #said'); if (b) App.sfxArm(b, 'step'); }
-    try { const n = P.screens[P.i + 1], t = !n ? '' : n.t === 'phrase' ? phrase(n.p).en : n.t === 'listen' ? P.items[n.r].en : ''; if (t) App.audioPreload([t]); if (n && n.t === 'chat') YEConv.preload(YEChat.lines(P.chat, P.lesson, V())); } catch (e) {}
+    try { const n = P.screens[P.i + 1], t = !n ? '' : n.t === 'phrase' ? phrase(n.p).en : n.t === 'listen' ? P.items[n.r].en : ''; if (t) App.audioPreload([t]); if (n && n.t === 'chat') YEConv.preload(YEChat.lines(YEChat.check(P.chat, P.lesson, V()) || P.chat, P.lesson, V())); } catch (e) {}
     if (P.st.both) { const t = P.st.both; P.st.both = null; return bothSpeeds(t); }
     if (!P.st.auto) return;
     const t = P.st.auto; P.st.auto = null; App.sayEn(t, 'normal', P.st.autoV);
