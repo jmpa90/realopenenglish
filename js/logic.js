@@ -13,7 +13,9 @@
   const normText = text => ' ' + stripAccents(String(text).toLowerCase()).replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
   const codePoints = s => Array.from(String(s)).length;
   const SLOT_RE = /\{([a-z]+)\}/g;
-  const fill = (text, values) => String(text).replace(SLOT_RE, (m, k) => (values[k] != null ? values[k] : m));
+  // A value that ends with its own stop (a title the learner typed: «E.T.», «¿Qué pasó ayer?») takes the place of the
+  // full stop after it.
+  const fill = (text, values) => String(text).replace(/\{([a-z]+)\}(\.?)/g, (m, k, dot) => (values[k] != null ? values[k] + (dot && /[.!?]$/.test(values[k]) ? '' : dot) : m));
   const sentence = (text, values) => { const s = fill(text, values); return s.slice(0, 1).toUpperCase() + s.slice(1); };
   const clip = (text, limit) => {
     text = String(text).replace(/\s+/g, ' ').trim();
@@ -175,15 +177,44 @@
   const lostAnimal = (user) => !!(user && (user.lost || aboutFacts(user.about).past));
   const NEUTRAL_FIRST = ['fox', 'penguin', 'owl'];
   const animalsFor = user => (lostAnimal(user) ? ANIMALS.filter(a => NEUTRAL_FIRST.includes(a.id)).concat(ANIMALS.filter(a => !NEUTRAL_FIRST.includes(a.id))) : ANIMALS);
+  /* What a typed name names (the slot's name_of): a title ('title': a book, a show, a game) and the name of an
+     artist, a band or a writer ('artist': the slots that ask for one) are written as on a cover, with their own
+     punctuation and up to eight words («Yo, robot», «2001: Una odisea del espacio», «J. S. Bach», «La Sonora de Tommy
+     Rey»); a person the learner knows, a pet, a place, a team or a brand keep the rules of a name (content tester, C-1). */
+  const ARTIST_SLOTS = new Set(['artist', 'liveact', 'author']);
+  const nameKind = slot => (!slot ? '' : slot.name_of === 'person' && ARTIST_SLOTS.has(slot.id) ? 'artist' : slot.name_of || '');
+  const WORK = new Set(['title', 'artist']);
+  // The longest answer a typed slot keeps: 40 for a title or an artist («Crónica de una muerte anunciada»), 30 for a
+  // person, whose Chilean name can be long («María de los Ángeles»: learner B's tester, B-2), else its max.
+  const nameMax = slot => { const k = nameKind(slot); return WORK.has(k) ? 40 : k === 'person' ? 30 : (slot && slot.max) || 24; };
+  // A sentence about the work, not its name: «me gusta Dune», «mi libro favorito es Fundación», «no sé».
+  const SAYS = /^(?:me (?:gusta|gustan|encanta|encantan)|mis? (?:\S+ )?(?:favorit|preferid)[oa]s? (?:es|son)|no (?:s[eé]|tengo|leo|veo|juego|escucho))(?=[\s.,!?]|$)/i;
   /* Typed text goes into an English sentence only as a proper name: a sentence, a list or "mi abuela" is not one.
-     kind: the slot's name_of. */
+     kind: the slot's kind (nameKind), or its name_of. */
   function notAName(value, kind) {
     const v = String(value || '').trim();
     if (!v) return false;
+    // A title or an artist: more than eight words, a list («Fundación, Dune y 1984») or a sentence about it; an
+    // artist is never «mi abuela» either («Mi villano favorito» is a title).
+    if (WORK.has(kind)) return v.split(/\s+/).length > 8 || /;/.test(v) || /,[^,]*\s(?:y|e|o)\s/i.test(v) || SAYS.test(v) || (kind === 'artist' && /^(mi|mis|tu|tus|su|sus)\s/i.test(v));
     if (/[,;:.!?¿¡]/.test(v) || v.split(/\s+/).length > 4) return true;
     if ((kind === 'person' || kind === 'pet') && /^(mi|mis|tu|tus|su|sus)\s/i.test(v)) return true;
     // "la abuela", "un amigo" are not names; "Los Ángeles Azules", "Los Prisioneros" are (tester round 2).
     return (kind === 'person' || kind === 'pet') && /^(el|la|los|las|un|una|unos|unas)\s+(abuel|mam[aá]|pap[aá]|madre|padre|herman|hij[oa]|t[ií][oa]s?\b|prim[oa]|amig|espos|marido|novi[oa]|pareja|vecin|jef[ea]|señor|compañer|profe|niet|suegr|cuñad|perr|gat|mascota|cachorr)/i.test(v);
+  }
+  /* A typed name as it is written: «maría josé» is «María José», «juan carlos de la fuente» «Juan Carlos de la Fuente».
+     Only a word typed all in small letters changes («iPhone», «McDonald» stay); after the first word a particle (de,
+     la, y, van…) stays small, and so does a first word that is a preposition («de la Fuente», «van Gogh»). A title
+     takes a capital on its first word only, as Spanish writes titles («El fin de la eternidad»); a brand is left as
+     typed («pandas», «jQuery»). kind: as nameKind (content tester, C-9). */
+  const PARTICLES = new Set(['de', 'del', 'la', 'las', 'los', 'el', 'y', 'e', 'van', 'von', 'der', 'den', 'di', 'da', 'du', 'des', 'do', 'dos', 'das', 'of', 'the', 'and']);
+  const PREPS = new Set(['de', 'del', 'van', 'von', 'der', 'den', 'di', 'da', 'du', 'des', 'do', 'dos', 'das']);
+  const upFirst = w => w.replace(/^([^\p{L}\p{N}]*)(\p{Ll})/u, (m, p, c) => p + c.toUpperCase());
+  function nameCase(value, kind) {
+    const v = String(value == null ? '' : value), words = v.split(' '), low = w => w === w.toLowerCase();
+    if (!v || kind === 'brand') return v;
+    if (kind === 'title') return low(words[0]) ? [upFirst(words[0])].concat(words.slice(1)).join(' ') : v;
+    return words.map((w, i) => (!low(w) || (i ? PARTICLES : PREPS).has(w) ? w : w.split('-').map(upFirst).join('-'))).join(' ');
   }
   // "una gata" is "ella", "un gato" is "él": the animal's sex when the learner's own word says it. '' otherwise.
   const sexOfEs = es => (/^una (gata|perra|gatita|perrita|yegua)$/i.test(es || '') ? 'she' : /^un (gato|perro)$/i.test(es || '') ? 'he' : '');
@@ -202,7 +233,7 @@
       V.g = g;
       for (const k of Object.keys(RESERVED)) put(k, RESERVED[k][g].en, RESERVED[k][g].es, RESERVED[k][g].say);
     } else if (usesPerson(lesson)) {   // gender not known: {he} is the person's name, never a guessed He or She
-      const s = (lesson.slots || []).find(x => x.type === 'name'), v = s && tv[s.id] && tv[s.id] !== SKIPPED ? cleanValue(tv[s.id], s.max) : '';
+      const s = (lesson.slots || []).find(x => x.type === 'name'), v = s && tv[s.id] && tv[s.id] !== SKIPPED ? nameCase(cleanValue(tv[s.id], nameMax(s)), nameKind(s)) : '';
       if (v) put('he', v, v, v);
     } else if (lesson.agree) {   // "o/a" follows the thing the learner chose ("mi moto": "rápida")
       const s = (lesson.slots || []).find(x => x.id === lesson.agree);
@@ -218,11 +249,13 @@
       const v = tv[s.id];
       if (v === SKIPPED && s.type === 'name') { V.skip[s.id] = true; continue; }   // «Prefiero saltar esta»
       if (v == null || v === '') continue;
+      // A name the learner typed reads as a name, also one saved before names were written so («pedro»).
+      const typed = () => { const n = nameCase(v, nameKind(s)); put(s.id, n, n, n); };
       if (s.type === 'choice') {
         const o = optionOf(s, v);
         if (o) put(s.id, o.en, V.g ? genderize(o.es, V.g) : o.es, o.say);
-        else if (s.other) put(s.id, v, v, v);
-      } else put(s.id, v, v, v);
+        else if (s.other) typed();
+      } else typed();
     }
     return V;
   }
@@ -250,6 +283,21 @@
      that are a recording first, so a silent phone never decides «No la entendí» (audio tester, U-4); Tu minuto hears
      its last ones (last), a review its first. typed: per phrase, true when it has words the learner typed. Indexes. */
   const heardOf = (typed, n, last) => typed.map((t, k) => k).sort((a, b) => typed[a] - typed[b] || (last ? b - a : a - b)).slice(0, n);
+  /* The options of a choice that would have the learner say the opposite of what they said in the topic: «I don't read
+     {nokind}.» does not offer «science fiction» to one whose «I read {kind}.» is «science fiction» (learner B's tester,
+     B-18). Two phrases are the same statement when, with their slot and their "not" taken out, the words are the same.
+     slot: the choice asked; lesson: the one asking; lessons: those of the topic the page has; tv: the topic's answers.
+     Returns the option keys to leave out. */
+  const NOT_RE = /\b(?:don't|doesn't|didn't|can't|won't|never|not)\b/i;
+  function contradicted(slot, lesson, lessons, tv) {
+    const out = new Set(), said = (en, id) => en.toLowerCase().replace('{' + id + '}', '{}').replace(new RegExp(NOT_RE.source, 'gi'), '').replace(/[^a-z{}' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const asks = ((lesson && lesson.phrases) || []).filter(p => slotsIn(p.en).includes(slot.id));
+    for (const l of lessons || []) for (const q of (l && l.phrases) || []) for (const id of slotsIn(q.en)) {
+      const t = id !== slot.id && (l.slots || []).find(x => x.id === id), o = t && t.type === 'choice' && optionOf(t, (tv || {})[id]);
+      if (o && asks.some(p => NOT_RE.test(p.en) !== NOT_RE.test(q.en) && said(p.en, slot.id) === said(q.en, id))) (slot.options || []).forEach(x => { if (x.en === o.en) out.add(optKey(x)); });
+    }
+    return out;
+  }
   /* Whether a phrase or a question, as the learner has it, says words they typed: a name, a word of their own in a
      choice («Otro»), their own name. No recording has those words, so only the phone's voice says it (and inside
      WhatsApp often nothing does). A name skipped is said in neutral words, which are recorded. tv: the topic's answers. */
@@ -995,7 +1043,7 @@
 
   return { stripAccents, normText, fill, sentence, clip, codePoints, matchTopics, matchInterests, RESERVED, usesPerson, genderKey,
     cleanValue, genderize, feminine, forLearner, applyVariant, lessonFor, optKey, optionOf, LEARNER_G, learnerWord,
-    aboutFacts, notAName, typedIn, choiceIn, heardOf, SKIPPED, isSkipped, effective, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
+    aboutFacts, notAName, nameKind, nameMax, nameCase, typedIn, choiceIn, heardOf, contradicted, SKIPPED, isSkipped, effective, prefillSlots, gateFromAbout, sexOfEs, yourOf, valuesFor, fillItem, slotsIn, orderPieces, gapSentence, wordsByPhrase, heardOk, valueWords,
     phraseKeywords, sayForSpanishVoice, buildHandoff, buildContinue, handoffStage, handoffScene, returnWay, returnText, parseNote, dayStr, parseDay, addDays, daysBetween, niceDay,
     DOORS, MILESTONES, LOG_KINDS, UNDERSTOOD, SPINE, CHECKPOINTS, SESSIONS, doorDefaults, phoneBig, bigFollows, bigNow, newProfile, migrate,
     UNIT_FROM, LAST_UNIT, UNIT_NAMES, UNIT_GOALS, UNIT_MOMENTS, unitOf, pronAids, soundShown, strandOf, builtId, builtOf, BUILT_NAMES, unitSteps, whereOf, classWhere, unitWritten,

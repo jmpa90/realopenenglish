@@ -380,33 +380,36 @@
       st.val = cur == null ? '' : cur;
       st.other = slot.type === 'choice' && !!cur && !L.optionOf(slot, cur);
     }
-    const input = (ph, max) => `<div class="row"><input class="field grow" id="slotIn" data-i="slotIn" aria-label="${esc(ph)}" maxlength="${max}" placeholder="${esc(ph)}" value="${esc(st.other || slot.type === 'name' ? (st.val === L.SKIPPED ? '' : st.val) : '')}" autocomplete="off">
+    const kind = L.nameKind(slot), caps = kind === 'brand' ? '' : ` autocapitalize="${kind === 'title' ? 'sentences' : 'words'}"`;   // as L.nameCase
+    const input = ph => `<div class="row"><input class="field grow" id="slotIn" data-i="slotIn" aria-label="${esc(ph)}" maxlength="${L.nameMax(slot)}" placeholder="${esc(ph)}" value="${esc(st.other || slot.type === 'name' ? (st.val === L.SKIPPED ? '' : st.val) : '')}" autocomplete="off"${caps}>
       ${App.SR ? `<button class="btn btn-ghost btn-sm ${st.dict ? 'live' : ''}" data-a="slotDictate" aria-label="Dictar con el micrófono">${App.icon('mic')}</button>` : ''}</div>`;
-    const ask = App.askOf(slot, P && ui.view === 'lesson' ? P.topic : ui.edit.topic);
+    const topic = P && ui.view === 'lesson' ? P.topic : ui.edit.topic, ask = App.askOf(slot, topic);
     // A question about a favourite or a place can always be skipped (tester round 2): the class then says neutral words.
-    if (slot.type === 'name') return `<h2 class="q">${esc(ask)}</h2>${input(slot.placeholder_es || 'Escribe el nombre', slot.max || 24)}
+    if (slot.type === 'name') return `<h2 class="q">${esc(ask)}</h2>${input(slot.placeholder_es || 'Escribe el nombre')}
       <p class="small soft" id="nameHint">${nameHint(slot, st.val)}</p>
       ${slot.optional ? '<p><button class="btn btn-ghost full" id="slotSkip" data-a="slotSkip">Prefiero saltar esta</button></p>' : ''}`;
+    const no = L.contradicted(slot, P && ui.view === 'lesson' ? P.lesson : ui.edit.lesson, Object.values(C.lessons).filter(l => l && l.topic === topic && l.kind === 'lesson'), U().vals[topic]);   // never the opposite of an answer given (B-18)
     return `<h2 class="q">${esc(ask)}</h2><div class="stack">
-      ${slot.options.map(o => `<button class="opt ${!st.other && st.val === L.optKey(o) ? 'sel' : ''}" data-a="slotPick" data-v="${esc(L.optKey(o))}">${esc(g ? L.genderize(o.es, g) : o.es)}</button>`).join('')}
-      ${slot.other ? `<button class="opt ${st.other ? 'sel' : ''}" data-a="slotOther">Otro</button>${st.other ? input('Escribe el nombre', 24) : ''}` : ''}</div>`;
+      ${slot.options.filter(o => !no.has(L.optKey(o)) || L.optKey(o) === cur).map(o => `<button class="opt ${!st.other && st.val === L.optKey(o) ? 'sel' : ''}" data-a="slotPick" data-v="${esc(L.optKey(o))}">${esc(g ? L.genderize(o.es, g) : o.es)}</button>`).join('')}
+      ${slot.other ? `<button class="opt ${st.other ? 'sel' : ''}" data-a="slotOther">Otro</button>${st.other ? input('Escribe el nombre') : ''}` : ''}</div>`;
   }
-  // A name is all that is typed: it goes into the English phrase as it is. A title is the work's, not its author's.
-  const NAME_EG = { person: 'Rosa', pet: 'Luna', team: 'Colo-Colo', place: 'Valparaíso', title: 'el título tal como se llama', brand: 'Python' };
+  // A name is all that is typed, as it goes in the phrase; a title is the work's; what to write says which (C-1, X-12).
+  const NAME_EG = { person: 'Rosa', pet: 'Luna', team: 'Colo-Colo', place: 'Valparaíso', brand: 'Python' };
   const NOT_WHO = { reading: ' (no el autor)', 'movies-series': ' (no un actor)' };
-  function nameHint(slot, val) {
-    if (L.notAName(val, slot.name_of)) return `<b>Escribe solo el nombre</b>, sin «mi» ni frases. Por ejemplo: ${esc(NAME_EG[slot.name_of] || 'Rosa')}.`;
-    if (slot.name_of === 'title') return `Escribe solo el título, tal como se llama${NOT_WHO[P && ui.view === 'lesson' ? P.topic : (ui.edit || {}).topic] || ''}. Va tal cual en tu frase en inglés.`;
-    return `Escribe solo el nombre, de una o varias palabras${App.SR ? '; también puedes dictarlo con el micrófono' : ''}. Va tal cual en tu frase en inglés.`;
+  const nounOf = slot => ({ title: 'el título', place: 'el lugar' })[L.nameKind(slot)] || 'el nombre';
+  function nameHint(slot, val, kind = L.nameKind(slot)) {
+    if (L.notAName(val, kind)) return kind === 'title' ? '<b>Escribe solo el título</b>, tal como se llama, sin frases.' : `<b>Escribe solo ${nounOf(slot)}</b>, sin «mi» ni frases.${NAME_EG[kind] ? ` Por ejemplo: ${esc(NAME_EG[kind])}.` : ''}`;
+    if (kind === 'title') return `Escribe solo el título, tal como se llama${NOT_WHO[P && ui.view === 'lesson' ? P.topic : (ui.edit || {}).topic] || ''}. Va tal cual en tu frase en inglés.`;
+    return `Escribe solo el nombre${kind === 'place' ? ' del lugar' : ''}, de una o varias palabras${App.SR ? '; también puedes dictarlo con el micrófono' : ''}. Va tal cual en tu frase en inglés.`;
   }
   const curSlot = () => (P && ui.view === 'lesson' ? P.lesson.slots[P.screens[P.i].s] : ui.edit && ui.edit.slot);
   // Why «Continuar» cannot be tapped yet, in one line next to it (tester round 2); '' when it can.
   const slotWhy = (slot, st) => {
     const v = st.val === L.SKIPPED ? '' : st.val || '';
     if (!slot) return '';
-    if ((slot.type === 'name' || st.other) && v && L.notAName(v, slot.name_of)) return 'Para seguir, escribe solo el nombre.';
+    if ((slot.type === 'name' || st.other) && v && L.notAName(v, L.nameKind(slot))) return `Para seguir, escribe solo ${nounOf(slot)}.`;
     if (L.cleanValue(v)) return '';
-    return slot.type === 'name' || st.other ? `Para seguir, escribe el nombre${slot.optional ? ' o toca «Prefiero saltar esta»' : ''}.` : 'Para seguir, toca una respuesta.';
+    return slot.type === 'name' || st.other ? `Para seguir, escribe ${nounOf(slot)}${slot.optional ? ' o toca «Prefiero saltar esta»' : ''}.` : 'Para seguir, toca una respuesta.';
   };
   const whyLine = why => `<p class="small soft why" id="offWhy" ${why ? '' : 'hidden'}>${esc(why)}</p>`;
   const slotOk = () => {
@@ -428,12 +431,12 @@
   I.slotIn = el => { slotState().val = el.value; slotOk(); };
   A.slotDictate = () => {
     const st = slotState(); st.dict = true; rerender();
-    App.listen('es-CL', t => { st.dict = false; st.val = L.cleanValue(t.replace(/[.]$/, ''), 24); rerender(); }, () => { st.dict = false; rerender(); });
+    App.listen('es-CL', t => { st.dict = false; st.val = L.cleanValue(t.replace(/[.]$/, ''), L.nameMax(curSlot())); rerender(); }, () => { st.dict = false; rerender(); });
   };
   function saveSlot(topicId, slot, st) {
-    const user = U(), v = L.cleanValue(st.val === L.SKIPPED ? '' : st.val, slot.max || 24);
-    if (!v || ((slot.type === 'name' || st.other) && L.notAName(v, slot.name_of))) return false;
-    (user.vals[topicId] = user.vals[topicId] || {})[slot.id] = v;
+    const user = U(), typed = slot.type === 'name' || st.other, v = L.cleanValue(st.val === L.SKIPPED ? '' : st.val, L.nameMax(slot));
+    if (!v || (typed && L.notAName(v, L.nameKind(slot)))) return false;
+    (user.vals[topicId] = user.vals[topicId] || {})[slot.id] = typed ? L.nameCase(v, L.nameKind(slot)) : v;
     App.save();
     return true;
   }

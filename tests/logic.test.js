@@ -1034,6 +1034,40 @@ test('the spoken class waits on home after two «Hoy prefiero seguir solo aquí�
   assert.strictEqual(A([solo, solo, { note: 'Frases bien: 1, 2' }]), false, 'a note from the tutor is a yes');
   assert.strictEqual(A([solo, solo, { self: { how: 'bien' } }]), false, 'so are the two taps of how it went');
 });
+test('a title or an artist is written as on its cover: punctuation, up to eight words, 40 characters (content tester, C-1)', () => {
+  const slot = id => JSON.parse(fs.readFileSync(path.join(root, 'content/lessons', id + '.json'), 'utf8')).slots;
+  const title = slot('reading-1').find(s => s.id === 'title'), artist = slot('music-1').find(s => s.id === 'artist'), author = slot('reading-43').find(s => s.id === 'author');
+  const game = slot('video-games-1').find(s => s.id === 'game'), buddy = slot('reading-5').find(s => s.id === 'buddy');
+  assert.deepStrictEqual([title, artist, author, game, buddy].map(YE.nameKind), ['title', 'artist', 'artist', 'title', 'person']);
+  assert.deepStrictEqual([title, artist, game, buddy].map(YE.nameMax), [40, 40, 40, 30], 'and a person\'s Chilean name, thirty: «María de los Ángeles» (B-2)');
+  for (const v of ['Yo, robot', 'El fin de la eternidad', 'La guerra de los mundos', 'Sin novedad en el frente', 'El señor de los anillos', 'Don Quijote de la Mancha',
+    '2001: Una odisea del espacio', 'Dr. House', 'Mr. Robot', 'How I Met Your Mother', 'E.T.', '¿Qué pasó ayer?', 'Mi villano favorito', 'Crónica de una muerte anunciada'])
+    assert.ok(!YE.notAName(v, 'title'), v);
+  for (const v of ['La Sonora de Tommy Rey', 'J. S. Bach', 'Earth, Wind & Fire', 'Juan Luis Guerra y 4.40', 'Arthur C. Clarke', 'Orquesta Sinfónica de Chile']) assert.ok(!YE.notAName(v, 'artist'), v);
+  // still not a title: a sentence about it, a list, more than eight words; an artist is never «mi abuela»
+  for (const v of ['Mi libro favorito es Fundación', 'me gusta Dune', 'Fundación, Dune y 1984', 'No sé', 'uno de esos que leí hace muchos años en el colegio']) assert.ok(YE.notAName(v, 'title'), v);
+  for (const v of ['mi abuela', 'me gusta Bach']) assert.ok(YE.notAName(v, 'artist'), v);
+  // a person keeps the rules of a name
+  for (const v of ['J. S. Bach', 'Juan Carlos de la Fuente', 'mi señora']) assert.ok(YE.notAName(v, 'person'), v);
+  // the title goes into the phrase whole, and a stop of its own takes the place of the phrase's
+  const l = YE.lessonFor(JSON.parse(fs.readFileSync(path.join(root, 'content/lessons/reading-1.json'), 'utf8')), 'he');
+  const p2 = v => YE.fillItem(l.phrases[1], YE.valuesFor(l, { title: v }, {}), l);
+  assert.deepStrictEqual([p2('Crónica de una muerte anunciada').en, p2('E.T.').en, p2('¿Qué pasó ayer?').es], ['My favorite book is Crónica de una muerte anunciada.', 'My favorite book is E.T.', 'Mi libro favorito es ¿Qué pasó ayer?']);
+});
+
+test('a typed name is written with its capitals, as in «de la Fuente»; a title on its first word; a brand as typed (content tester, C-9)', () => {
+  const c = YE.nameCase;
+  assert.deepStrictEqual(['maría josé', 'pedro', 'juan carlos de la fuente', 'de la Fuente', 'María josé', 'McDonald', 'colo-colo', 'viña del mar', 'la serena', 'j. s. bach'].map(v => c(v, 'person')),
+    ['María José', 'Pedro', 'Juan Carlos de la Fuente', 'de la Fuente', 'María José', 'McDonald', 'Colo-Colo', 'Viña del Mar', 'La Serena', 'J. S. Bach']);
+  assert.deepStrictEqual(['el fin de la eternidad', '¿qué pasó ayer?', 'eFootball', '1984'].map(v => c(v, 'title')), ['El fin de la eternidad', '¿Qué pasó ayer?', 'eFootball', '1984']);
+  assert.deepStrictEqual(['pandas', 'jQuery'].map(v => c(v, 'brand')), ['pandas', 'jQuery']);
+  // a name saved before, as it was typed, reads as a name in every phrase (the hand-off takes the same values)
+  const l = YE.lessonFor(JSON.parse(fs.readFileSync(path.join(root, 'content/lessons/reading-5.json'), 'utf8')), 'he');
+  const V = YE.valuesFor(l, { buddy: 'maría josé', 'pron:buddy': 'she', relation: 'friend' }, {});
+  const lines = l.phrases.concat(l.dialogue).filter(p => /\{buddy\}/.test(p.en)).map(p => YE.fillItem(p, V, l).en);
+  assert.ok(lines.length && lines.every(t => t.includes('María José') && !t.includes('josé')), lines.join(' | '));
+});
+
 test('«Palabras nuevas» finds a word with a comma in it: «Yes, I do», «No, I don\'t», «Slowly, please» (content tester, C-4)', () => {
   const words = (id, g) => { const l = YE.lessonFor(JSON.parse(fs.readFileSync(path.join(root, 'content/lessons', id + '.json'), 'utf8')), g || 'he'); return [].concat(...Object.values(YE.wordsByPhrase(l, g))).map(w => w.en); };
   assert.ok(words('reading-13').includes('Yes, I do'));
@@ -1047,12 +1081,22 @@ test('«Palabras nuevas» finds a word with a comma in it: «Yes, I do», «No, 
     for (const w of raw.words || []) if (!/^(he|she|he's|she's|his|her)$/i.test(w.en)) assert.ok(shown.includes(w.en) || she.includes(w.en), `${raw.id}: «${w.en}» is never shown`);
   }
 });
+
+test('a choice never offers the opposite of what the learner said in the topic: «¿Qué no lees?» without what they read (B\'s tester, B-18)', () => {
+  const les = id => YE.lessonFor(JSON.parse(fs.readFileSync(path.join(root, 'content/lessons', id + '.json'), 'utf8')), 'he');
+  const r1 = les('reading-1'), r2 = les('reading-2'), nokind = r2.slots.find(s => s.id === 'nokind'), kind = r1.slots.find(s => s.id === 'kind');
+  assert.deepStrictEqual([...YE.contradicted(nokind, r2, [r1, r2], { kind: 'science fiction' })], ['science fiction']);
+  assert.deepStrictEqual([...YE.contradicted(kind, r1, [r1, r2], { nokind: 'poetry' })], ['poetry'], 'and the other way round');
+  assert.deepStrictEqual([...YE.contradicted(nokind, r2, [r1, r2], {})], [], 'nothing said: every option');
+  assert.deepStrictEqual([...YE.contradicted(r2.slots.find(s => s.id === 'feel'), r2, [r1, r2], { kind: 'science fiction' })], [], 'another statement keeps its options');
+});
 test('«juntas» when the learner and the woman she names are both «ella» (content tester, C-6)', () => {
   const raw = JSON.parse(fs.readFileSync(path.join(root, 'content/lessons/daily-life-16.json'), 'utf8'));
   const es = (lg, g) => { const l = YE.lessonFor(raw, lg), V = YE.valuesFor(l, { person: 'Rosa', 'pron:person': g }, {}); return l.phrases.concat(l.dialogue).map(p => YE.fillItem(p, V, l).es).filter(t => /junt/.test(t)); };
   assert.ok(es('she', 'she').length >= 2 && es('she', 'she').every(t => /juntas/.test(t) && !/juntos/.test(t)), es('she', 'she').join(' | '));
   for (const [lg, g] of [['she', 'he'], ['he', 'she'], ['he', 'he'], ['x', 'she']]) assert.ok(es(lg, g).every(t => /juntos/.test(t)), `${lg}/${g}: ${es(lg, g).join(' | ')}`);
 });
+
 test('Tu minuto and Tu repaso: a phrase with a name the learner typed is not «own», and recordings come first (audio tester, U-4)', () => {
   const raw = JSON.parse(fs.readFileSync(path.join(root, 'content/lessons/daily-life-22.json'), 'utf8')), l = YE.lessonFor(raw, 'she');
   const tv = { person: 'Sofía', 'pron:person': 'she' }, typed = l.phrases.filter(p => YE.typedIn(p, l, tv)).map(p => p.id);
