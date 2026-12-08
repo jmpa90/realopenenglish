@@ -172,24 +172,28 @@ A.strike = () => {
     // screen a special edition's line, or «Te llegó una postal» with the top of its card, comes first (index.html): once
     // the stamp has shown its edition it comes into sight over «Continuar», the stamp going up if it must, unless the
     // learner has touched the page meanwhile (tester round 4, m1).
+    // Once the postmark has landed (and an edition shown), the line in the learner's voice with its Spanish, or the
+    // surprise, is brought over «Continuar» too, its top kept in sight: at B's sizes the Spanish of «Ya puedo decir»
+    // stayed 50 px under «Continuar» (tester B-15), and at the phone's own size a postcard after the line was wholly
+    // under the bar at 390×664 (A-8).
     if (at && w) {
       const bar = document.querySelector('#cdone .fwd'), low = () => (bar ? bar.getBoundingClientRect().top : innerHeight) - 8;
       const said = at.querySelector('.said-row, .said-only') || at, ed = at.querySelector(':scope > .ed-note');
       const sur = [ed, $('cdone').querySelector('.ends > .pc-note')].find(e => e && e.getClientRects().length && e.getBoundingClientRect().top < said.getBoundingClientRect().top);
-      const goal = () => (!sur ? ed || said : sur === ed ? ed : $('cdone').querySelector('.ends .postcard h2') || sur);
+      const after = !sur && $('cdone').querySelector('.ends .postcard.surprise h2');   // a postcard after the line (the phone's own size)
+      const goal = () => (!sur ? after || ed || said : sur === ed ? ed : $('cdone').querySelector('.ends .postcard h2') || sur);
       const by = Math.min(goal().getBoundingClientRect().bottom - low(), w.getBoundingClientRect().top - 8);
       if (by > 0) window.scrollBy({ top: by, behavior: motionOff() ? 'auto' : 'smooth' });
-      if (sur) {
-        let touched = false;
-        const mark = () => { touched = true; }, evs = ['touchstart', 'wheel', 'keydown', 'pointerdown'];
-        evs.forEach(e => window.addEventListener(e, mark, { once: true, passive: true }));
-        setTimeout(() => {
-          evs.forEach(e => window.removeEventListener(e, mark));
-          if (touched || ui.view !== 'class' || ui.ci !== ci || !goal().isConnected) return;
-          const g = goal().getBoundingClientRect(), more = Math.min(g.bottom - low(), sur.getBoundingClientRect().top - 8);
-          if (more > 0) window.scrollBy({ top: more, behavior: motionOff() ? 'auto' : 'smooth' });
-        }, motionOff() ? 0 : 1100);
-      }
+      let touched = false;
+      const mark = () => { touched = true; }, evs = ['touchstart', 'wheel', 'keydown', 'pointerdown'];
+      evs.forEach(e => window.addEventListener(e, mark, { once: true, passive: true }));
+      setTimeout(() => {
+        evs.forEach(e => window.removeEventListener(e, mark));
+        if (touched || ui.view !== 'class' || ui.ci !== ci || !goal().isConnected) return;
+        // the line with its Spanish under the surprise that came first, as far as the surprise's top allows
+        const g = (sur ? said : goal()).getBoundingClientRect(), more = Math.min(g.bottom - low(), (sur || at).getBoundingClientRect().top - 8);
+        if (more > 0) window.scrollBy({ top: more, behavior: motionOff() ? 'auto' : 'smooth' });
+      }, motionOff() ? 0 : 1100);
     }
   }, 30);
 };

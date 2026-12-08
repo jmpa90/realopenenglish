@@ -160,8 +160,12 @@ module.exports = {
     for (const s of ['#strike', '#cdone .frame .st', '#cdone .lead']) await onFirstScreen(page, s, where);
     await page.locator('#strike').click();
     await page.locator('#cnext').waitFor();
-    await page.waitForTimeout(900);   // the line rises and the page has scrolled
+    await page.waitForTimeout(600);   // the postmark strikes, the line rises and the page has scrolled as far as the stamp allows
     for (const s of ['#cnext', '#cdone .frame .st']) await onFirstScreen(page, s, where + ', struck');
+    // B-15 (tester army): once the postmark has landed, the line in his voice comes over «Continuar» with its Spanish,
+    // the stamp going up if it must
+    await page.waitForTimeout(1600);
+    for (const s of ['#cnext', '#sayLine .said', '#sayLine .said-row .en', '#sayLine .said-row .es']) await onFirstScreen(page, s, where + ', the line once struck');
 
     // p10. His stamp's only word was BOOKS, which B cannot read. Its Spanish is now under the stamp, and a tap on the
     // stamp says the English (the phone's voice here: the walk has no recordings). VoiceOver still hears the picture.
