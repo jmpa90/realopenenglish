@@ -23,6 +23,7 @@ import datetime
 import hashlib
 import hmac
 import json
+import math
 import os
 import re
 
@@ -88,6 +89,8 @@ def clean(name, props):
         if k not in props:
             continue
         v = props[k]
+        if isinstance(v, float) and not math.isfinite(v):   # 1e999 and NaN parse; int() of them is an error
+            continue
         if isinstance(v, (int, float)) and not isinstance(v, bool):
             v = str(int(v))
         if not isinstance(v, str):
@@ -104,7 +107,7 @@ def parse(raw):
         return []
     try:
         body = json.loads(raw)
-    except ValueError:
+    except (ValueError, RecursionError):
         return []
     events = body.get("e") if isinstance(body, dict) else None
     if not isinstance(events, list):

@@ -141,10 +141,17 @@ WORKERS = 8
 
 
 def endpoint_ok(endpoint):
+    """An https address of a known push service, on its own port. A port that is not a number or is out of range, or
+    an address that does not parse, is refused, never an error; so is port 0, which "not u.port" let through."""
     if not isinstance(endpoint, str) or not 20 <= len(endpoint) <= 1024:
         return False
-    u = urllib.parse.urlsplit(endpoint)
-    return u.scheme == "https" and not u.port and bool(PUSH_HOSTS.fullmatch(u.hostname or "")) and not u.username
+    try:
+        u = urllib.parse.urlsplit(endpoint)
+        port = u.port
+    except ValueError:
+        return False
+    return (u.scheme == "https" and port in (None, 443) and bool(PUSH_HOSTS.fullmatch(u.hostname or ""))
+            and u.username is None and u.password is None)
 
 
 def sub_id(endpoint):

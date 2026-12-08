@@ -134,7 +134,7 @@ def request(store, acct, email, lists, now):
 def confirm(store, acct, nonce, now):
     """The confirmation link's button. Returns the item, or None when the link is used or stale."""
     item = get(store, acct)
-    if not item or item.get("state") != "pending" or not nonce or not secrets.compare_digest(str(item.get("nonce", "")), nonce):
+    if not item or item.get("state") != "pending" or not nonce or not secrets.compare_digest(str(item.get("nonce", "")).encode(), str(nonce).encode()):
         return None
     if suppressed(store, item.get("email")):
         return None

@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Backend tests
         working-directory: backend
-        run: python3 -m unittest -v test_app test_push test_metrics
+        run: python3 -m unittest -v test_app test_push test_metrics test_malformed
       # Email (docs/email.md): renderer, every email against its preview snapshot, the flows through the API, the
       # scheduled sends, bounces. A mailer that only records: nothing is ever sent.
       - name: Email tests

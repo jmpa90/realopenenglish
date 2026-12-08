@@ -7,6 +7,7 @@
 """
 import hashlib
 import hmac
+import re
 import time
 import urllib.parse
 
@@ -20,7 +21,8 @@ def sign(key, *parts):
 
 
 def check(key, sig, *parts):
-    return isinstance(sig, str) and hmac.compare_digest(sign(key, *parts), sig)
+    """Compared as bytes: a forged signature with a character outside ASCII is a mismatch, never an error."""
+    return isinstance(sig, str) and hmac.compare_digest(sign(key, *parts).encode(), sig.encode())
 
 
 def _url(cfg, path, **q):
@@ -52,7 +54,7 @@ def read(cfg, kind, q, now=None):
         ok = check(cfg.key, sig, "prefs", acct)
     elif kind == "confirm":
         nonce, exp = str(q.get("n", "")), str(q.get("e", ""))
-        ok = (exp.isdigit() and int(exp) > (now if now is not None else time.time())
+        ok = (re.fullmatch(r"[0-9]{1,12}", exp) and int(exp) > (now if now is not None else time.time())
               and check(cfg.key, sig, "confirm", acct, nonce, exp))
     else:
         ok = False

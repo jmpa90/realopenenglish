@@ -25,8 +25,11 @@ WAIT_MAX = 50
 
 def _form(event):
     raw = event.get("body") or ""
-    if event.get("isBase64Encoded"):
-        raw = base64.b64decode(raw).decode("utf-8", "replace")
+    try:
+        if event.get("isBase64Encoded"):
+            raw = base64.b64decode(raw).decode("utf-8", "replace")
+    except ValueError:   # a base64 body that is not base64: no form
+        return {}
     return dict(urllib.parse.parse_qsl(raw))
 
 
@@ -84,7 +87,7 @@ def session(event, method, path, mcfg, store, mailer, acct, account_id, resp, no
         return resp(200, dict(prefs.view(item, store), on=True, email=email or None))
     try:
         body = json.loads(event.get("body") or "null")
-    except ValueError:
+    except (ValueError, RecursionError):   # not JSON, or nested past the parser's limit
         return resp(400, {"error": "invalid_json"})
     if method == "PUT" and path == "/api/mail/digest":
         digest = prefs.clean_digest(body, now)

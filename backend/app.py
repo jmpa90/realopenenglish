@@ -61,6 +61,8 @@ FLOW_COOKIE = "roe_flow"         # protects the OAuth round trip
 SESSION_TTL = 30 * 24 * 3600
 FLOW_TTL = 600
 PROFILE_MAX = 32 * 1024
+JSON_MAX = 64 * 1024            # the most a JSON body may be (the profile, the largest, is 32 KiB at most)
+JSON_DEPTH = 32                 # nesting levels a JSON body may have (the page's profile has six)
 SSM_PREFIX = os.environ.get("SSM_PREFIX", "/realopenenglish")
 CONFIG_TTL = 300
 SSM_BATCH = 10   # the most names one SSM GetParameters call accepts (more is a ValidationException)
@@ -252,11 +254,59 @@ def _cookies_of(event):
     return jar
 
 
-def _body_json(event):
+def _raw_body(event):
+    """The request's body as text. ValueError (binascii.Error) for a base64 body that is not base64."""
     raw = event.get("body") or ""
     if event.get("isBase64Encoded"):
         raw = base64.b64decode(raw).decode("utf-8", "replace")
-    return raw, json.loads(raw)
+    return raw
+
+
+def _too_deep(raw, limit):
+    """True when the JSON text nests arrays and objects deeper than `limit` (what is inside strings is skipped). One
+    pass over the text, so "[[[[..." is refused before a parser recurses into it."""
+    if raw.count("[") + raw.count("{") <= limit:
+        return False
+    depth, in_str, esc = 0, False, False
+    for c in raw:
+        if in_str:
+            if esc:
+                esc = False
+            elif c == "\\":
+                esc = True
+            elif c == '"':
+                in_str = False
+        elif c == '"':
+            in_str = True
+        elif c in "[{":
+            depth += 1
+            if depth > limit:
+                return True
+        elif c in "]}":
+            depth -= 1
+    return False
+
+
+def _parse_json(raw):
+    """A JSON body, or ValueError when it is not JSON, is too large or nests too deep: every caller answers 400, and a
+    malformed request never reaches the parser's recursion limit, which ended the function (502; tester sec, S-6)."""
+    if len(raw) > JSON_MAX or _too_deep(raw, JSON_DEPTH):
+        raise ValueError("the body is too large or nested too deep")
+    try:
+        return json.loads(raw)
+    except RecursionError as e:
+        raise ValueError("the body is nested too deep") from e
+
+
+def _body_json(event):
+    raw = _raw_body(event)
+    return raw, _parse_json(raw)
+
+
+def _same(a, b):
+    """A constant-time comparison of two texts that is never an error: compare_digest refuses str with characters
+    outside ASCII (a TypeError), which anyone could send in a query or a header."""
+    return hmac.compare_digest(str(a).encode(), str(b).encode())
 
 
 # ---------- routes ----------
@@ -285,7 +335,7 @@ def _callback(event, cfg, store, http):
     q = event.get("queryStringParameters") or {}
     flow = verify(_cookies_of(event).get(FLOW_COOKIE, ""), cfg.session_key, "flow")
     code, state = q.get("code"), q.get("state")
-    if not (cfg.google_enabled and flow and code and state and hmac.compare_digest(state, flow["state"])):
+    if not (cfg.google_enabled and flow and code and state and _same(state, flow["state"])):
         return fail
     try:
         tok = http(cfg.token_url, form={
@@ -566,12 +616,13 @@ def _withdraw(event, cfg, queue, method):
     if method == "GET":
         fields = event.get("queryStringParameters") or {}
     else:
-        raw = event.get("body") or ""
-        if event.get("isBase64Encoded"):
-            raw = base64.b64decode(raw).decode("utf-8", "replace")
-        fields = dict(urllib.parse.parse_qsl(raw))
+        try:
+            fields = dict(urllib.parse.parse_qsl(_raw_body(event)))
+        except ValueError:
+            fields = {}
     topic, exp, sig = str(fields.get("topic", "")), str(fields.get("exp", "")), str(fields.get("sig", ""))
-    ok = (re.fullmatch(r"gen-[a-z0-9]+(-[a-z0-9]+)*", topic) and exp.isdigit() and int(exp) > time.time()
+    # exp: ASCII digits, as many as a time has ("²".isdigit() is True, and 5000 digits are past int()'s limit).
+    ok = (re.fullmatch(r"gen-[a-z0-9]+(-[a-z0-9]+)*", topic) and re.fullmatch(r"[0-9]{1,12}", exp) and int(exp) > time.time()
           and interest.verify(cfg.session_key, sig, "withdraw", topic, exp))
     if not ok:
         return _page(403, "Enlace no válido", "<p>El enlace venció o no es correcto. Usa el comando del correo.</p>")
@@ -663,7 +714,7 @@ def handler(event, context=None, store=None, cfg=None, http=_http, queue=None, m
     queue = queue or SqsQueue(os.environ.get("QUEUE_URL", ""))
     headers = {k.lower(): v for k, v in (event.get("headers") or {}).items()}
     # Only CloudFront knows the origin secret. With no secret configured nothing is let through (fail closed).
-    if not cfg.origin_secret or not hmac.compare_digest(headers.get("x-origin-verify", ""), cfg.origin_secret):
+    if not cfg.origin_secret or not _same(headers.get("x-origin-verify", ""), cfg.origin_secret):
         return _resp(403, {"error": "forbidden"})
     method = event.get("requestContext", {}).get("http", {}).get("method", "GET")
     path = event.get("rawPath", "/")
@@ -728,12 +779,13 @@ def handler(event, context=None, store=None, cfg=None, http=_http, queue=None, m
             return _resp(200, {"account": {"id": account_id, "display_name": acct.get("name") or "",
                                            "email": acct.get("email")}, "profile": profile})
         try:
-            raw, body = _body_json(event)
+            raw = _raw_body(event)
+            if (method, path) == ("PUT", "/api/profile") and len(raw.encode()) > PROFILE_MAX:
+                return _resp(413, {"error": "too_large"})
+            body = _parse_json(raw)
         except ValueError:
             return _resp(400, {"error": "invalid_json"})
         if (method, path) == ("PUT", "/api/profile"):
-            if len(raw.encode()) > PROFILE_MAX:
-                return _resp(413, {"error": "too_large"})
             if not isinstance(body, dict):
                 return _resp(400, {"error": "invalid_profile"})
             store.put(dict(acct, profile=json.dumps(body, ensure_ascii=False), updated=int(time.time())))
