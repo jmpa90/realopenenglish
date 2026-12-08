@@ -42,7 +42,7 @@
     {"id": "p2", "en": "And you? Do you code too?", "es": "¿Y tú? ¿También programas?", "say": "and iu du iu koud tu", "reply": {"en": "No, I don't. I'm a designer.", "es": "No. Soy diseñadora.", "say": "nou ai dount aim a di-SAI-ner"}},
     {"id": "p3", "en": "No, I don't. I don't code {nocode}.", "es": "No. No programo {nocode}.", "say": "nou ai dount ai dount koud {nocode}"},
     {"id": "p4", "en": "Really? Me too.", "es": "¿En serio? Yo también.", "say": "RII-li mi tu"},
-    {"id": "p5", "en": "I don't know {newtech}.", "es": "No conozco {newtech}.", "say": "ai dount nou {newtech}"}
+    {"id": "p5", "en": "I don't know {newtech} well.", "es": "No conozco bien {newtech}.", "say": "ai dount nou {newtech} uel"}
   ],
   "words": [
     {"en": "Yes, I do", "es": "sí", "say": "ies ai du", "note_es": "Se repite el do de la pregunta. No basta con yes."},
@@ -50,7 +50,8 @@
     {"en": "And you", "es": "¿y tú?", "say": "and iu"},
     {"en": "too", "es": "también", "say": "tu", "note_es": "Va al final de la frase."},
     {"en": "Me too", "es": "yo también", "say": "mi tu"},
-    {"en": "know", "es": "conocer, saber", "say": "nou"}
+    {"en": "know", "es": "conocer, saber", "say": "nou"},
+    {"en": "well", "es": "bien", "say": "uel", "note_es": "En inglés va al final de la frase: I don't know Rust well."}
   ],
   "tip": {
     "id": "short-answers",

@@ -40,7 +40,7 @@
       {"en": "in bed", "es": "en la cama", "say": "in bed"},
       {"en": "at home", "es": "en mi casa", "say": "at joum"},
       {"en": "outside", "es": "al aire libre", "say": "aut-SAID"},
-      {"en": "on the bus", "es": "en el bus", "say": "on de bas"},
+      {"en": "on the bus", "es": "en la micro", "say": "on de bas"},
       {"en": "on the subway", "es": "en el metro", "say": "on de SAB-uei"},
       {"en": "at the library", "es": "en la biblioteca", "say": "at de LAI-bre-ri"},
       {"en": "on my phone", "es": "en el celular", "say": "on mai foun"}
@@ -86,7 +86,7 @@
   ],
   "dialogue": [
     {"id": "q1", "en": "Do you read every day?", "es": "¿Lees todos los días?", "say": "du iu riid EV-ri dei", "answer": "p1", "keywords": ["read"]},
-    {"id": "q2", "en": "Is your favorite book long?", "es": "¿Tu libro favorito es largo?", "say": "is ior FEI-vrit buk long", "answer": "p3", "keywords": ["it's"]},
+    {"id": "q2", "en": "What's your favorite book like?", "es": "¿Cómo es tu libro favorito?", "say": "uats ior FEI-vrit buk laik", "answer": "p3", "keywords": ["it's"]},
     {"id": "q3", "en": "Where do you read?", "es": "¿Dónde lees?", "say": "uer du iu riid", "answer": "p4", "keywords": ["always", "read"]}
   ],
   "review": [

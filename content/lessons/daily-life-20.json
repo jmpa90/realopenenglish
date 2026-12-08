@@ -172,13 +172,13 @@
     },
     {
       "id": "p5",
-      "en": "And you? What day is it today?",
-      "es": "¿Y tú? ¿Qué día es hoy?",
-      "say": "and iu uat dei is it tu-DEI",
+      "en": "And you? What do you do on Sundays?",
+      "es": "¿Y tú? ¿Qué haces los domingos?",
+      "say": "and iu uat du iu du on SAN-deis",
       "reply": {
-        "en": "It's Friday.",
-        "es": "Es viernes.",
-        "say": "its FRAI-dei"
+        "en": "I see my family.",
+        "es": "Veo a mi familia.",
+        "say": "ai sii mai FA-mi-li"
       }
     }
   ],
