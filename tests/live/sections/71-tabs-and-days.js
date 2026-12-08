@@ -14,7 +14,7 @@ const DAY = '2026-12-08', NOW = '2026-12-09', NEXT = '2026-12-10';
 const B = () => ({ v: 2, name: 'Raúl', door: 'cero', about: 'guerra', topics: ['reading'], interests: [], ownV: 2,
   set: Object.assign({}, SET, { pace: 3, g: 'he', snd: 1 }), vals: { reading: { title: 'Fundación', kind: 'science fiction' } }, avatar: { b: '', w: {} },
   classes: [{ lesson: 'reading-1', date: DAY, t: 'Los libros y yo', n: 3, values: { title: 'Fundación', kind: 'science fiction' } }],
-  hunt: { l: 'reading-1', items: [{ en: 'book', es: 'libro', say: 'buk' }] },
+  hunt: { l: 'reading-1', items: [{ en: 'book', es: 'libro', say: 'buk' }], seen: 1 },   // seen on home: the next class asks (tester B-9)
   ph: { 'reading-1.p1': [DAY, 1, NOW, 0], 'reading-1.p2': [DAY, 1, NOW, 0], 'reading-1.p3': [DAY, 1, NOW, 0] }, log: [{ d: DAY, w: 'lesson' }], days: 1 });
 // The day the page believes: kept in this tab's sessionStorage, so a reload keeps it.
 const dayScript = d => { try { window.YE_NOW = sessionStorage.getItem('walk-now') || d; } catch (e) { window.YE_NOW = d; } };
