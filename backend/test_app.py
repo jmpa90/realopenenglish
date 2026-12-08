@@ -640,3 +640,35 @@ class InterestIds(unittest.TestCase):
         again = self.call("POST", "/api/interest", {"row": "chess"}, ip="5.6.7.8")[1]
         self.assertEqual((again["state"], again["topic"], again["id"]), ("ready", "gen-chess", first["id"]))
         self.assertEqual(self.queue.sent, [{"key": "row:chess"}])
+
+
+class ProfileWrites(unittest.TestCase):
+    """PUT /api/profile is limited per account (tester sec, S-7): a 32 KiB write costs 32 write units, and one account
+    could make about 31 a second (US$ 2 an hour)."""
+    def setUp(self):
+        self.cfg = app.Config("https://site.test", "k" * 32, "", "", "edge")
+        self.store = FakeStore()
+        for a in ("a-1", "a-2"):
+            self.store.put({"pk": f"acct#{a}", "google_sub": a, "name": "N", "email": None})
+
+    def put(self, account, body):
+        tok = app.sign({"sub": account}, self.cfg.session_key, "web", 3600)
+        ev = {"rawPath": "/api/profile", "requestContext": {"http": {"method": "PUT"}}, "body": json.dumps(body),
+              "headers": {"x-origin-verify": "edge", "x-roe": "1"}, "cookies": [f"roe_session={tok}"]}
+        return app.handler(ev, store=self.store, cfg=self.cfg)["statusCode"]
+
+    def test_a_minute_and_a_day_of_writes_per_account(self):
+        for i in range(app.PROFILE_PER_MINUTE):
+            self.assertEqual(self.put("a-1", {"n": i}), 204)
+        self.assertEqual(self.put("a-1", {"n": "too many"}), 429)
+        self.assertEqual(json.loads(self.store.get("acct#a-1")["profile"]), {"n": app.PROFILE_PER_MINUTE - 1})
+        self.assertEqual(self.put("a-2", {"n": 1}), 204)   # another account is not held back
+        # the next minute writes again, until the day's limit
+        for k in [k for k in self.store.items if k.startswith("rl#prof#a-1#") and len(k.rsplit("#", 1)[1]) == 12]:
+            del self.store.items[k]
+        self.assertEqual(self.put("a-1", {"n": "next minute"}), 204)
+        day = [k for k in self.store.items if k.startswith("rl#prof#a-1#") and len(k.rsplit("#", 1)[1]) == 8][0]
+        self.store.items[day]["n"] = app.PROFILE_PER_DAY
+        self.assertEqual(self.put("a-1", {"n": "past the day"}), 429)
+        self.assertEqual(json.loads(self.store.get("acct#a-1")["profile"]), {"n": "next minute"})
+        self.assertLess(self.store.items[day]["ttl"], time.time() + app.COUNTER_TTL + 5)

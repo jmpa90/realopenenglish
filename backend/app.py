@@ -61,6 +61,10 @@ FLOW_COOKIE = "roe_flow"         # protects the OAuth round trip
 SESSION_TTL = 30 * 24 * 3600
 FLOW_TTL = 600
 PROFILE_MAX = 32 * 1024
+# Profile writes per account. The page saves 400 ms after a change, so a learner tapping through a class writes a few
+# times a minute; a script writing 32 KiB 30 times a second cost about US$ 2 an hour (tester sec, S-7).
+PROFILE_PER_MINUTE = 30
+PROFILE_PER_DAY = 1500
 JSON_MAX = 64 * 1024            # the most a JSON body may be (the profile, the largest, is 32 KiB at most)
 JSON_DEPTH = 32                 # nesting levels a JSON body may have (the page's profile has six)
 SSM_PREFIX = os.environ.get("SSM_PREFIX", "/realopenenglish")
@@ -637,6 +641,14 @@ def _wait_for_mail(event, cfg, store, out):
         mail.api.remember_waiting(store, acct["pk"].split("#", 1)[1], body["key"], req.get("topic"))
 
 
+def _profile_busy(store, account_id, now):
+    """Counts a profile write of this account in its minute and its day; True past either limit (the answer is 429 and
+    the page keeps the change and sends it with its next save)."""
+    gm = time.gmtime(now)
+    return (store.add(f"rl#prof#{account_id}#{time.strftime('%Y%m%d%H%M', gm)}", "n", 1, now + 3600) > PROFILE_PER_MINUTE
+            or store.add(f"rl#prof#{account_id}#{time.strftime('%Y%m%d', gm)}", "n", 1, now + COUNTER_TTL) > PROFILE_PER_DAY)
+
+
 def _account(event, cfg, store):
     s = verify(_cookies_of(event).get(SESSION_COOKIE, ""), cfg.session_key, "web")
     return store.get(f"acct#{s['sub']}") if s else None
@@ -778,6 +790,8 @@ def handler(event, context=None, store=None, cfg=None, http=_http, queue=None, m
         if (method, path) == ("PUT", "/api/profile"):
             if not isinstance(body, dict):
                 return _resp(400, {"error": "invalid_profile"})
+            if _profile_busy(store, account_id, int(time.time())):
+                return _resp(429, {"error": "busy"})
             store.put(dict(acct, profile=json.dumps(body, ensure_ascii=False), updated=int(time.time())))
             return _resp(204)
         if (method, path) == ("POST", "/api/me/delete"):

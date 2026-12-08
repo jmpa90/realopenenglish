@@ -8,8 +8,10 @@ const api = (path, method, body) => fetch(path, { method: method || 'GET', crede
 let saveTimer = null;
 async function pushProfile() {
   saveTimer = null;
-  let ok = false;
-  try { ok = (await api('/api/profile', 'PUT', user)).ok; } catch (e) {}
+  let ok = false, busy = false;
+  try { const r = await api('/api/profile', 'PUT', user); ok = r.ok; busy = r.status === 429; } catch (e) {}
+  // Too many saves of this account in a minute (backend/app.py, PROFILE_PER_MINUTE): sent again a minute later.
+  if (busy && !saveTimer) saveTimer = setTimeout(pushProfile, 60000);
   if (ok && moveLocal) { writeLocal(GKEY, null); moveLocal = false; }
   const b = $('saveWarn'); if (b) b.classList.toggle('hidden', ok);
 }
