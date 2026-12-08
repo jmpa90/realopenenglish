@@ -113,6 +113,23 @@ function focusFirst(list) {
   }
   return null;
 }
+/* A control the keyboard reaches is never left under a bar (tester army, X-2): the top bar of a computer or an iPad, the
+   tabs at the bottom of a phone, a step's bar. The page's scroll-padding (index.html) brings most of them out; Firefox
+   leaves one a bar covers only in part where it is. Only after a key: a tap is never followed by a scroll. */
+let keyNav = false;
+window.addEventListener('keydown', () => { keyNav = true; }, true);
+['pointerdown', 'touchstart'].forEach(t => window.addEventListener(t, () => { keyNav = false; }, { capture: true, passive: true }));
+document.addEventListener('focusin', e => {
+  const el = e.target;
+  if (!keyNav || !el.getBoundingClientRect || !$('view').contains(el) || el.closest('.fwd')) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (document.activeElement !== el) return;
+    const pad = getComputedStyle(document.documentElement), r = el.getBoundingClientRect();
+    const top = parseFloat(pad.scrollPaddingTop) || 0, bottom = innerHeight - (parseFloat(pad.scrollPaddingBottom) || 0);
+    const by = r.top < top ? r.top - top : r.bottom > bottom ? Math.min(r.bottom - bottom, r.top - top) : 0;
+    if (Math.abs(by) >= 1) window.scrollBy(0, by);
+  }));
+});
 /* The live lines where a screen reader hears what a tap did (the screen is drawn again, so the words go to a line
    outside it): #lessonLive (js/player.js) and #bitaLive (js/app/bitacora.js). say(...parts): Spanish as text, English
    as {en}, which is marked as English; empty parts are left out. A line speaks of its own screen only: a new screen

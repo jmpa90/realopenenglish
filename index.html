@@ -345,6 +345,7 @@
   #view[data-v=hoy] .card.warm .fwd { background: linear-gradient(to bottom, rgba(255, 243, 196, 0), var(--sun-soft) min(.6rem, 2.6vw)); }
   #view[data-v=hoy] .fwd .btn { margin-top: 0; }
   html:has(#view[data-v=hoy] .fwd) { scroll-padding-bottom: calc(var(--navh, 0px) + 6rem); }   /* a control reached by keyboard is never under them */
+  html:has(#nav:not(.hidden)) { scroll-padding-bottom: calc(var(--navh, 0px) + 1rem); }   /* nor under the tabs, on the other screens (tester army, X-2) */
   /* «Mi bitácora», the tab (js/app/album.js): «Mi semana» and «Mi álbum», a week of six places, the album, a day's page.
      The two buttons share a row while each holds its check mark and its longest word, else they take a row each (Safari's
      page zoom with «Muy grande», 200 %); on a page narrower still a word breaks inside its button. Nothing crosses a
@@ -574,7 +575,7 @@
   .wrap:has(#cdone) { padding-top: .75rem; }
   .wrap:has(#view[data-v=lesson]) { padding-top: .75rem; padding-bottom: 0; }
   .wrap:has(#cdone) { padding-bottom: 0; }
-  html:has(#view[data-v=lesson]), html:has(#cdone) { scroll-padding-bottom: min(10rem, 35vh); }   /* a control reached by keyboard is never under the bar */
+  html:has(#view[data-v=lesson]), html:has(#cdone), html:has(#view[data-v=onb] .fwd) { scroll-padding-bottom: min(10rem, 35vh); }   /* a control reached by keyboard is never under the bar (the first run's too: tester army, X-2) */
   .lhead [data-a=back]:disabled { visibility: hidden; }
   #screen .lead { color: var(--ink); margin: .25rem 0 .75rem; line-height: 1.45; }
   #screen .cue { padding: .75rem .5rem; }
@@ -936,6 +937,7 @@
   @media (min-width: 48em) {
     html:not(.big1):not(.big2) body:has(#nav:not(.hidden))::before { content: ""; position: fixed; inset: 0 0 auto 0; height: var(--bar); background: var(--sheet); border-bottom: 2px solid var(--rule); z-index: 4; }
     html:not(.big1):not(.big2) body:has(#nav:not(.hidden)) .top { position: sticky; top: 0; z-index: 5; height: var(--bar); min-height: 0; padding: 0; margin-bottom: 1.5rem; }
+    html:not(.big1):not(.big2):has(#nav:not(.hidden)) { scroll-padding-top: calc(var(--bar) + 1rem); }   /* a control reached by keyboard is never under the bar (tester army, X-2) */
     html:not(.big1):not(.big2) body:has(#nav:not(.hidden)) .wrap { padding-bottom: 4rem; }
     html:not(.big1):not(.big2) .nav { top: 0; bottom: auto; left: auto; right: max(var(--gutter), calc((100vw - 46rem) / 2 + var(--gutter))); height: var(--bar); width: auto; padding: 0; background: none; border: 0; z-index: 6; align-items: center; gap: .25rem; }
     html:not(.big1):not(.big2) .nav button { flex: none; max-width: none; min-height: 3rem; grid-auto-flow: column; gap: .45rem; padding: .5rem .9rem; font-size: 1rem; }
@@ -948,6 +950,7 @@
     html.big2 { font-size: 137.5%; }
     body:has(#nav:not(.hidden))::before { content: ""; position: fixed; inset: 0 0 auto 0; height: var(--bar); background: var(--sheet); border-bottom: 2px solid var(--rule); z-index: 4; }
     body:has(#nav:not(.hidden)) .top { position: sticky; top: 0; z-index: 5; height: var(--bar); min-height: 0; padding: 0; margin-bottom: 2rem; }
+    html:has(#nav:not(.hidden)) { scroll-padding-top: calc(var(--bar) + 1rem); }
     .nav, html.big1 .nav, html.big2 .nav { top: 0; bottom: auto; left: auto; right: max(var(--gutter), calc((100vw - 62rem) / 2 + var(--gutter))); height: var(--bar); width: auto; padding: 0; background: none; border: 0; z-index: 6; align-items: center; gap: .25rem; }
     .nav button, html.big1 .nav button, html.big2 .nav button { flex: none; max-width: none; min-height: 3rem; grid-auto-flow: column; gap: .45rem; padding: .6rem 1.1rem; font-size: 1rem; }
     .nav button .ic { width: 1.35rem; height: 1.35rem; }
