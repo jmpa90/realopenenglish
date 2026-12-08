@@ -290,11 +290,11 @@ afterRender.push(() => {
   const c = carriedAt();
   const said = c ? `<p class="small" id="carriedLine">${esc(B.cap(dayWords(c.d)))} copiaste tu avance para el ícono «Ya Entendí».${c.here
     ? ' Después elegiste seguir aquí también: lo que haces aquí no llega al ícono. Para llevarlo, copia tu avance de nuevo y pégalo en el ícono.'
-    : ' Tus clases siguen en el ícono: ábrelo desde la pantalla de inicio de tu teléfono.'}</p>` : '';
+    : ` Tus clases siguen en el ícono: ábrelo desde la pantalla de inicio de ${devWord()}.`}</p>` : '';
   const carry = user.classes.length ? `<p class="small soft">Para seguir tus clases en el ícono de tu pantalla: toca «Copiar mi avance» aquí y, al abrir el ícono, «Pegar mi avance».</p>
       <p><button class="btn btn-ghost btn-sm" data-a="installCopy">${pwa.packed ? 'Avance copiado ✓' : 'Copiar mi avance'}</button></p>` : '';
   // Inside WhatsApp's browser, once the install card was put away («Ahora no»), its steps were nowhere (tester army, A-24).
-  const how = IN_APP && !c ? `<p class="small soft">¿Quieres Ya Entendí como un ícono en tu pantalla de inicio, como el de WhatsApp?</p>
+  const how = IN_APP && !c ? `<p class="small soft">¿Quieres Ya Entendí como un ícono en la pantalla de inicio de ${devWord()}?</p>
       <p><button class="btn btn-ghost btn-sm" data-a="iconHow">Cómo tener el ícono</button></p>` : '';
   if (!said && !carry && !how) return;
   note.insertAdjacentHTML('afterend', `<div id="carryBox">${said}${carry}${how}</div>`);
@@ -320,16 +320,17 @@ const carriedAway = () => !!carriedAt() && !pwa.ask && !pwa.carriedNow;   // the
 const carryAsk = () => carriedAway() && !carriedAt().here;
 const dayWords = d => (d === today() ? 'hoy' : d === L.addDays(today(), -1) ? 'ayer' : 'el ' + B.longDay(d));
 const appNow = () => { const w = backWay(); return w.k === 'named' ? w.app : ''; };   // backWay: handoff.js
+const devWord = () => INSTALL_ON[PW.deviceKind(navigator.userAgent, navigator.maxTouchPoints)][0];   // «tu teléfono», «tu iPad»
 function carriedPage() {
   const c = carriedAt(), app = appNow(), after = Math.max(0, user.classes.length - (+c.n || 0));
   const pic = '<img class="carry-icon" src="assets/icons/icon-192.png" alt="" width="64" height="64">';
   if (pwa.there) return `<div class="card" id="carriedCard"><h2 class="q">Abre el ícono «Ya Entendí»</h2>
-      <p>${app ? `Sal de ${esc(app)}` : 'Cierra esta ventana'}, ve a la pantalla de inicio de tu teléfono y toca este ícono, «Ya Entendí». Ahí siguen tus clases.</p>${pic}
+      <p>${app ? `Sal de ${esc(app)}` : 'Cierra esta ventana'}, ve a la pantalla de inicio de ${devWord()} y toca este ícono, «Ya Entendí». Ahí siguen tus clases.</p>${pic}
       <div class="fwd"><button class="btn btn-ghost full" data-a="carryHere">Seguir aquí de todos modos</button></div></div>`;
   const one = after === 1;
   // The words that decide first, then its two ways, then the rest; the icon's picture goes with how to open it.
   return `<div class="card" id="carriedCard"><h2 class="q">Tus clases siguen en el ícono</h2>
-      <p>${esc(B.cap(dayWords(c.d)))} copiaste tu avance para el ícono «Ya Entendí», en la pantalla de inicio de tu teléfono: ahí sigues donde quedaste. Lo que hagas aquí${app ? `, en ${esc(app)},` : ''} no llega al ícono.</p>
+      <p>${esc(B.cap(dayWords(c.d)))} copiaste tu avance para el ícono «Ya Entendí», en la pantalla de inicio de ${devWord()}: ahí sigues donde quedaste. Lo que hagas aquí${app ? `, en ${esc(app)},` : ''} no llega al ícono.</p>
       ${after ? `<p>Después hiciste ${one ? 'una clase' : after + ' clases'} aquí, que no ${one ? 'está' : 'están'} en el ícono. Para ${one ? 'llevarla' : 'llevarlas'}, en «Sobre mí» toca «Copiar mi avance» y pégalo en el ícono.</p>` : ''}
       <div class="fwd"><div class="stack"><button class="btn btn-primary full" data-a="carryThere">Seguir en el ícono</button>
         <button class="btn btn-ghost full" data-a="carryHere">Seguir aquí de todos modos</button></div></div>
