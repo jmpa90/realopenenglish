@@ -744,7 +744,32 @@
   // The question the learner asks: the one of Tu repaso (P.back), or a phrase of this lesson that has a reply.
   const askOf = s => (s && s.p ? Object.assign(phrase(s.p), { item: P.lesson.phrases.find(x => x.id === s.p) }) : P.back);
   A.askDone = () => { P.st.done = true; App.sayEn(askOf(P.screens[P.i]).item.reply.en, 'normal'); rerender(); };
-  A.hearPlay = el => { const set = U().set; const v = el.dataset.v === 'slow' ? 'slow' : 'normal'; App.say(window.YEHear.parts(P.lesson.listen, v === 'slow' ? set.slow : set.norm, v), { text: P.lesson.listen.title_es, mode: v }); };
+  /* «Escucha a alguien»: the speed that plays is lit while the conversation lasts; once it has played, the line over the
+     speeds says so and «¿De qué hablaron?» with its answers comes into sight over the screen's end, unless the learner
+     moved the page meanwhile (tester A-6: they were under the screen, and nothing changed when it ended). */
+  let hearTok = 0;
+  A.hearPlay = el => {
+    const set = U().set, v = el.dataset.v === 'slow' ? 'slow' : 'normal', st = P.st, key = { text: P.lesson.listen.title_es, mode: v }, tok = ++hearTok;
+    App.say(window.YEHear.parts(P.lesson.listen, v === 'slow' ? set.slow : set.norm, v), key);
+    document.querySelectorAll('#screen [data-a=hearPlay]').forEach(b => b.classList.toggle('playing', b === el));
+    let touched = false;
+    const mark = () => { touched = true; }, evs = ['touchstart', 'wheel', 'keydown'];
+    evs.forEach(e => window.addEventListener(e, mark, { passive: true }));
+    const playing = () => typeof audio === 'object' && !!audio.now && audio.now.text === key.text && audio.now.mode === v;
+    const end = () => {
+      if (tok !== hearTok) return void evs.forEach(e => window.removeEventListener(e, mark));   // another tap plays it now
+      if (P && P.st === st && playing()) return void setTimeout(end, 250);
+      evs.forEach(e => window.removeEventListener(e, mark));
+      if (!P || P.st !== st || ui.view !== 'lesson') return;
+      if (typeof audio === 'object' && audio.note) return void rerender();   // it did not play: that line says why
+      st.heard = v; rerender();
+      const ask = $('hearAsk'), last = [...document.querySelectorAll('#screen .hopts .opt')].pop();
+      if (!ask || !last || touched) return;
+      const by = Math.min(last.getBoundingClientRect().bottom - innerHeight + 12, ask.getBoundingClientRect().top - 12);
+      if (by > 0) window.scrollBy({ top: by, behavior: App.motionOff() ? 'auto' : 'smooth' });
+    };
+    setTimeout(end, 400);
+  };
   A.hearSee = () => { P.st.see = true; ui.land = '#hearLines'; rerender(); };
   A.hearPick = el => { P.st.pick = +el.dataset.v; rerender(); tell(P.st.opts[P.st.pick].right ? 'Eso es.' : 'Hablaron de otra cosa.'); };
   A.ext = el => { P.ext = el.dataset.v === '1'; advance(1); };

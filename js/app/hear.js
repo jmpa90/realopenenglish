@@ -16,17 +16,24 @@ window.YEHear = (() => {
       ${lis.gloss.map(g => `<div class="line">${h.canPlay ? h.play(g.en, 'slow') : ''}<div><div class="en">${esc(g.en)}</div><div class="say">${esc(g.say)}</div><div class="es">${esc(g.es)}</div></div></div>`).join('')}</div>` : '';
     const line = (x, es) => `<div class="line hline"><div><div class="small soft">${WHO[x.who] || ''}</div><div class="en">${esc(x.en)}</div>${es ? `<div class="es">${esc(x.es)}</div>` : ''}</div></div>`;
     // the same two buttons as a phrase of the class: one a speed, each saying which it is
-    const play = h.canPlay ? `<div class="speeds"><button class="btn btn-dark slow" data-a="hearPlay" data-v="slow">${icon('snail')}<span>Lento</span></button>
-      <button class="btn btn-dark" data-a="hearPlay" data-v="normal">${icon('volume-2')}<span>Normal</span></button></div>` : '';
+    // the one that has played keeps a check: what the learner did is seen where it was done (tester A-6)
+    const was = (v, name) => (st.heard === v ? ` heard" aria-label="${name}, ya la escuchaste` : '');
+    const play = h.canPlay ? `<div class="speeds"><button class="btn btn-dark slow${was('slow', 'Lento')}" data-a="hearPlay" data-v="slow">${icon('snail')}<span>Lento</span></button>
+      <button class="btn btn-dark${was('normal', 'Normal')}" data-a="hearPlay" data-v="normal">${icon('volume-2')}<span>Normal</span></button></div>` : '';
     const text = done ? `<div class="card" id="hearLines">${lis.lines.map(x => line(x, true)).join('')}</div>`
       : written ? `<div class="card" id="hearLines">${lis.lines.map(x => line(x, false)).join('')}<p class="small soft">${h.noVoice ? 'Tu teléfono no puede leerla en voz alta ahora: léela tú.' : 'Aquí está escrita, sin el español.'}</p></div>`
-      : '<p><button class="link small" data-a="hearSee">¿No suena? Ver la conversación escrita</button></p>';
+      : '<p class="hsee"><button class="link small" data-a="hearSee">¿No suena? Ver la conversación escrita</button></p>';
     // what the tap did goes over the button of the action bar (h.next), where the eye goes next
     const said = done ? `<div class="fb ${st.opts[st.pick].right ? 'ok' : 'soft'}">${st.opts[st.pick].right ? '✓ Eso es.' : 'Hablaron de otra cosa.'} <b>${esc(right.text)}.</b></div>` : '';
-    const ask = done ? '' : `<p style="margin-top:1.2rem"><b>¿De qué hablaron?</b></p><div class="stack">${st.opts.map((o, i) => `<button class="opt" data-a="hearPick" data-v="${i}">${esc(o.text)}</button>`).join('')}</div>`;
-    return `<div class="step">Escucha a alguien</div><h2 class="q">${esc(lis.title_es)}</h2>
-      <p class="soft">${done ? 'Esto dijeron. Puedes escucharla de nuevo, ahora viendo el español.' : h.noVoice ? 'Lee la conversación. No hace falta entender cada palabra.' : 'Escucha la conversación, sin ver el español. No hace falta entender cada palabra.'}</p>
-      ${gloss}${play}${text}${ask}${done ? h.next('', false, said) : ''}`;
+    const ask = done ? '' : `<p class="hask" id="hearAsk"><b>¿De qué hablaron?</b> Toca una.</p><div class="stack hopts">${st.opts.map((o, i) => `<button class="opt" data-a="hearPick" data-v="${i}">${esc(o.text)}</button>`).join('')}</div>`;
+    /* Once it has played (js/player.js, A.hearPlay), the line says so, and the page brings «¿De qué hablaron?» and its
+       answers into sight: they were under the screen with nothing changing (tester A-6). «¿No suena?» comes after the
+       answers. With large text or on a short screen the two speeds, the question and its answers come first (index.html). */
+    const intro = done ? 'Esto dijeron. Puedes escucharla de nuevo, ahora viendo el español.' : h.noVoice ? 'Lee la conversación. No hace falta entender cada palabra.'
+      : st.heard ? 'Ya la escuchaste. Si quieres, escúchala otra vez.' : 'Escucha la conversación, sin ver el español. No hace falta entender cada palabra.';
+    return `<div class="hmain"><div class="step">Escucha a alguien</div><h2 class="q">${esc(lis.title_es)}</h2>
+      <p class="soft hintro${st.heard && !done ? ' heard' : ''}" id="hearIntro">${intro}</p>
+      ${gloss}${play}${done || written ? text : ''}${ask}${done || written ? '' : text}${done ? h.next('', false, said) : ''}</div>`;
   }
   return { html, parts, WHO };
 })();
