@@ -17,6 +17,7 @@ except ImportError:      # the worker imports llm, which imports anthropic; noth
     sys.modules["anthropic"] = types.ModuleType("anthropic")
 
 import prompts  # noqa: E402
+import llm      # noqa: E402
 import units    # noqa: E402
 import worker   # noqa: E402
 from test_worker import FIXTURE, TOPIC, Bucket, Notifier, Params, Queue, ScriptedClaude, Store  # noqa: E402
@@ -62,6 +63,8 @@ class SameNumbers(unittest.TestCase):
         import app
         self.assertEqual(app.MONTHLY_CAP_USD, worker.MONTHLY_CAP_USD)
         self.assertEqual(worker.MONTHLY_CAP_USD, 50.0)   # the owner's decision of 5 Dec 2026 (it was 20)
+        self.assertEqual((app.START_MARGIN_USD, app.NEW_TOPIC_RESERVE_USD), (worker.START_MARGIN_USD, worker.NEW_TOPIC_RESERVE_USD))
+        self.assertEqual(worker.NEW_TOPIC_RESERVE_USD, 15.0)   # the coordinator's decision of 8 Dec 2026
         self.assertEqual((app.UNIT_TRIES, app.UNIT_BUDGET_USD, app.UNIT_RETRY_USD),
                          (units.UNIT_TRIES, units.UNIT_BUDGET_USD, units.UNIT_RETRY_USD))
 
@@ -109,6 +112,15 @@ class StartUnit(unittest.TestCase):
         self.store.put({"pk": f"gen#{TOPIC}#u3", "state": "ready", "updated": self.now, "cost": 0.9})   # the topic was rewritten
         job = self.ask()
         self.assertEqual((job["state"], "earlier_cost" in job), ("running", False))
+
+    def test_a_week_goes_on_past_the_new_topics_share(self):
+        """The next week of a topic in use keeps the whole cap, minus the start margin: past the new topics' share its
+        first call is made (here a passing API error, which sends the job again later)."""
+        self.store.put({"pk": "spend#" + worker.month(self.now), "usd": worker.MONTHLY_CAP_USD - worker.NEW_TOPIC_RESERVE_USD + 5})
+        self.ask()
+        self.claude.script = [llm.Transient("overloaded", 0.0)]
+        self.w.handle({"Records": [{"body": json.dumps({"job": f"{TOPIC}#u3"})}]})
+        self.assertEqual((len(self.claude.calls), self.store.items[f"gen#{TOPIC}#u3"]["state"]), (1, "running"))
 
     def test_a_topic_being_written_again_holds_its_weeks(self):
         self.store.items["gen#" + TOPIC]["state"] = "running"   # its rules changed: sessions 1 to 3 are rewritten

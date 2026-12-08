@@ -505,6 +505,48 @@ class GeneratorUnits(unittest.TestCase):
         self.assertEqual(self.queue.sent[2:], [{"unit": 3, "topic": "gen-history"}])
 
 
+class GeneratorReserve(unittest.TestCase):
+    """New topics stop at their share of the month; the next weeks of the topics learners already have keep the whole cap,
+    minus the start margin (the coordinator's decision of 8 Dec 2026, tester sec S-2: a stranger's new topics could spend
+    the month in two days, and a learner's next week would wait)."""
+    setUp, call = Generator.setUp, Generator.call
+    published = GeneratorUnits.published
+
+    def spend(self, usd):
+        self.store.put({"pk": "spend#" + time.strftime("%Y-%m", time.gmtime()), "usd": usd})
+
+    def test_past_the_new_topics_share_a_new_topic_waits_and_a_week_starts(self):
+        self.published()
+        self.spend(app.MONTHLY_CAP_USD - app.NEW_TOPIC_RESERVE_USD + 0.5)
+        self.assertEqual(self.call("POST", "/api/interest", {"row": "chess"})[1], {"on": True, "state": "capped"})
+        self.assertEqual(self.call("POST", "/api/interest", {"text": "astronomía"}, ip="5.6.7.8")[1], {"on": True, "state": "capped"})
+        self.assertEqual([k for k in self.store.items if k.startswith("req#")], [])
+        self.assertEqual(self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 3}, ip="9.9.9.9")[1]["state"], "queued")
+        self.assertEqual(self.queue.sent, [{"unit": 3, "topic": "gen-history"}])
+        # under the share a new topic starts; within the start margin of the cap a week waits too
+        self.spend(app.MONTHLY_CAP_USD - app.NEW_TOPIC_RESERVE_USD - 0.5)
+        self.assertEqual(self.call("POST", "/api/interest", {"row": "chess"}, ip="1.1.1.1")[1]["state"], "queued")
+        self.store.delete("req#unit:gen-history:3")
+        self.spend(app.MONTHLY_CAP_USD - app.START_MARGIN_USD + 0.5)
+        self.assertEqual(self.call("POST", "/api/interest", {"topic": "gen-history", "unit": 3}, ip="2.2.2.2")[1]["state"], "capped")
+
+    def test_a_request_that_waited_starts_again_once_the_month_has_room(self):
+        self.spend(app.MONTHLY_CAP_USD - app.NEW_TOPIC_RESERVE_USD + 0.5)
+        # held by the worker: queued just before the month got there, and a topic screened then that waited before its
+        # first call. Until the month has room again each stays as it was, and says so.
+        self.store.put({"pk": "req#row:chess", "state": "capped", "created": 1, "updated": 1})
+        self.store.put({"pk": "req#row:pottery", "state": "running", "topic": "gen-pottery", "created": 1, "updated": 1})
+        self.store.put({"pk": "gen#gen-pottery", "state": "capped", "updated": 1, "cost": 0.0})
+        for row, ip in (("chess", "1.1.1.1"), ("pottery", "2.2.2.2")):
+            self.assertEqual(self.call("POST", "/api/interest", {"row": row}, ip=ip)[1]["state"], "capped")
+        self.assertEqual((self.queue.sent, self.store.items["req#row:chess"]["state"]), ([], "capped"))
+        self.spend(1.0)   # a new month
+        for row, ip in (("chess", "3.3.3.3"), ("pottery", "4.4.4.4")):
+            self.assertEqual(self.call("POST", "/api/interest", {"row": row}, ip=ip)[1]["state"], "queued")
+            self.assertEqual(self.store.items["req#row:" + row]["retries"], 1)
+        self.assertEqual(self.queue.sent, [{"key": "row:chess"}, {"key": "row:pottery"}])
+
+
 class GeneratorNudge(unittest.TestCase):
     setUp, call = Generator.setUp, Generator.call
 

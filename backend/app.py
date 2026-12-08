@@ -72,7 +72,12 @@ CONFIG_TTL = 300
 SSM_BATCH = 10   # the most names one SSM GetParameters call accepts (more is a ValidationException)
 # Lesson generator: what the API enforces before anything is queued (the worker enforces the spend cap too).
 MONTHLY_CAP_USD = 50.0          # the owner's cap, as in generator/worker.py (US$ 50 since 5 Dec 2026)
-START_MARGIN_USD = 2.0          # a new topic starts only while the month has at least this much left under the cap
+START_MARGIN_USD = 2.0          # a week of a topic in use starts only while the month has at least this much left
+# A new topic starts only while the month has this much left: the rest is kept for the next weeks of the topics learners
+# already have (the coordinator's decision of 8 Dec 2026, tester sec S-2: a stranger's new topics could spend the month's
+# cap in two days). Weeks keep US$ 13 after new topics stop (48 - 35): at most US$ 2 a week, six weeks at least; about
+# thirteen at the US$ 0.85-1.05 a week of the recorded runs (docs/lesson-generator.md, "Spend").
+NEW_TOPIC_RESERVE_USD = 15.0
 LIMIT_PER_IP_HOUR = 6
 LIMIT_PER_GUEST_DAY = 4         # per guest id; requests without one share one guest's limit
 LIMIT_NEW_PER_DAY = 25          # new interests queued per day, for everyone together
@@ -450,11 +455,15 @@ def _interest_state(cfg, store, item):
 
 def _retryable(store, item, now):
     """A request whose request or topic failed, at least RETRY_AFTER ago, or whose topic the owner approved to be
-    written again under the current rules (interest.stale): a new report may start it again."""
+    written again under the current rules (interest.stale): a new report may start it again. So may one that waited
+    at the month's cap or past the new topics' share of it (`capped`, the request or its topic): the check that follows
+    decides, and the worker takes its topic up where it stopped (generator/worker.py, screen)."""
+    if item.get("state") == "capped":
+        return True
     if item.get("state") == "failed":
         return now - int(item.get("updated", now)) > RETRY_AFTER
     job = store.get("gen#" + item["topic"]) if item.get("topic") else None
-    if interest.stale(job):
+    if interest.stale(job) or (job or {}).get("state") == "capped":
         return True
     return bool(job) and job.get("state") == "failed" and now - int(job.get("updated", now)) > RETRY_AFTER
 
@@ -549,7 +558,7 @@ def _report_interest(event, cfg, store, queue, headers, body):
     if known and not _retryable(store, known, now):
         _nudge(store, queue, known)
         return _resp(200, _interest_state(cfg, store, known))
-    if _month_spend(store) > MONTHLY_CAP_USD - START_MARGIN_USD:
+    if _month_spend(store) > MONTHLY_CAP_USD - NEW_TOPIC_RESERVE_USD:   # the rest of the month is for weeks (above)
         return _resp(200, {"on": True, "state": "capped"})
     if store.add(f"rl#new#{day}", "n", 1, ttl) > LIMIT_NEW_PER_DAY:
         return _resp(200, {"on": True, "state": "capped"})
@@ -561,7 +570,7 @@ def _report_interest(event, cfg, store, queue, headers, body):
     near = body.get("near")
     if isinstance(near, str) and interest.ROW_RE.fullmatch(near) and len(near) <= 40 and not key.startswith("row:"):
         item["near"] = near
-    if known:   # a request that failed more than an hour ago starts again (the worker restarts its topic too)
+    if known:   # a request that failed more than an hour ago, or waited at the cap, starts again (and so does its topic)
         item.update(created=known.get("created", now), retries=int(known.get("retries", 0)) + 1)
         if known.get("topic") and interest.stale(store.get("gen#" + known["topic"])):
             item["regen"] = known["topic"]   # the worker writes that topic again, without screening the text

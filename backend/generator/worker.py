@@ -34,7 +34,9 @@ log.setLevel(logging.INFO)
 
 # The owner's cap (US$ 50 from 5 Dec 2026; it was 20): estimated from each response's usage, per calendar month (UTC).
 MONTHLY_CAP_USD = 50.0
-START_MARGIN_USD = 2.0      # a new topic starts only while the month has this much left under the cap
+START_MARGIN_USD = 2.0      # a week of a topic in use starts only while the month has this much left (backend/app.py)
+NEW_TOPIC_RESERVE_USD = 15.0  # a new topic starts only while the month has this much left: the rest is for the weeks of
+                              # topics learners already have (backend/app.py; the coordinator's decision of 8 Dec 2026)
 CALL_RESERVE_USD = 1.5      # the most one call can cost (64k output tokens at US$ 20/M, plus input): no call starts
                             # unless it fits under the cap, so the month never goes past it
 TOPIC_BUDGET_USD = 8.0      # one topic never costs more than this; past it the job fails
@@ -174,7 +176,7 @@ class Worker(units.UnitJobs):
         if not self.api_key():
             log.info("generator off: %s stays queued", key)
             return
-        if self.spend() > MONTHLY_CAP_USD - START_MARGIN_USD:
+        if self.spend() > MONTHLY_CAP_USD - NEW_TOPIC_RESERVE_USD:   # a request queued before the month got there waits too
             req["state"] = "capped"
             return self.save(req)
         if req.get("regen"):
@@ -237,6 +239,12 @@ class Worker(units.UnitJobs):
                 self.store.put(job)
             log.info("new topic %s for %s", topic, key)
             self.queue.send({"job": topic})
+        elif old.get("state") == "capped":   # it waited at the cap or past the new topics' share: it goes on where it stopped
+            old.update(state="running", updated=int(self.now()))
+            old.pop("reason", None)
+            self.store.put(old)
+            log.info("topic %s goes on for %s", topic, key)
+            self.queue.send({"job": topic})
         req.update(topic=topic, state="running")
         self.save(req)
         mail.ready.link(self.store, key, topic)   # whoever waits by email for this interest now waits for the topic
@@ -288,6 +296,12 @@ class Worker(units.UnitJobs):
                 if self.spend() > MONTHLY_CAP_USD - CALL_RESERVE_USD:
                     job["state"] = "capped"
                     raise Stop("capped: the month's spend reached the cap")
+                # A new topic that has not made its first call waits once the month is past the new topics' share (it
+                # may have been screened before): the rest is the weeks'. One already begun goes on, as a week does.
+                if (not job.get("unit") and not float(job.get("cost", 0))
+                        and self.spend() > MONTHLY_CAP_USD - NEW_TOPIC_RESERVE_USD):
+                    job["state"] = "capped"
+                    raise Stop("capped: the month's spend reached the new topics' share of the cap")
                 if job.get("unit") and units.budget_left(job) <= 0:
                     raise Stop(f"failed: the unit's budget is spent (US$ {units.UNIT_BUDGET_USD:.2f} in all, its tries together)")
                 if not job.get("unit") and float(job.get("cost", 0)) >= TOPIC_BUDGET_USD:

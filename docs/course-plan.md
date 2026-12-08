@@ -16,7 +16,7 @@ The owner answered section 8.2; the coordinator took the plan's default for the 
 | 3 | Who pays for hand-written lessons | Written by authoring agents in work sessions: no API spend | coordinator |
 | 4 | Depth first | `soccer`, `family`, `cooking` | owner |
 | 5 | Generated topics past session 3 | The generator writes only the topic strand of interest topics, one unit ahead, at most US$ 2 a unit. Built 5 Dec 2026: a learner's page asks for the week after theirs (`docs/lesson-generator.md`, "Past session 3") | coordinator (default) |
-| 6 | The cap | US$ 20 a month stays. Raised to US$ 50 a month on 5 Dec 2026 | coordinator (default); owner (US$ 50) |
+| 6 | The cap | US$ 20 a month stays. Raised to US$ 50 a month on 5 Dec 2026. From 8 Dec 2026 new topics stop at US$ 35, keeping US$ 15 for the next weeks of the topics learners already have, which keep the whole cap less US$ 2 (`NEW_TOPIC_RESERVE_USD`; docs/lesson-generator.md, "Spend") | coordinator (default, the reserve); owner (US$ 50) |
 | 7 | "Semana N" on home | Yes, with no total ("Semana 3", never "3 de 12") | owner |
 | 8 | The tutor in "Pregunta tú" | May say short listed English answers: only the replies written in the lesson | coordinator (default) |
 | 9 | Relatives in the life strand | A relative who died is handled exactly like a pet that died: never assumed alive, never a "what does X do now" lesson | coordinator (default) |

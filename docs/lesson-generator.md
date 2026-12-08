@@ -18,7 +18,7 @@ the worker does nothing and the page is exactly as before.
    `astronomia`), rejects anything that is not a hobby or a job (names, sex, drugs, weapons, politics, English itself,
    too long), rate-limits per IP (6 an hour, the address CloudFront saw) and per guest id (4 a day; every request
    without one is counted as one and the same guest, so leaving it out skips nothing), dedupes on the key, checks the
-   spend cap and a daily limit of new interests (25), and queues `{"key"}` on SQS. The counters' keys are an HMAC of
+   new topics' share of the spend cap ("Spend", below) and a daily limit of new interests (25), and queues `{"key"}` on SQS. The counters' keys are an HMAC of
    the address or guest id with the session key, never the address itself, and expire after three days.
 3. **The worker** (`backend/generator/worker.py`, a Lambda fed by the queue, at most 2 at a time):
    - *screen*: a short, cheap call (effort low, no cache) decides whether the text is a hobby or a job and gives the
@@ -343,9 +343,20 @@ the API are stored whole (up to 1500 characters, with anything shaped like a key
 - The worker estimates the cost of every response from its `usage` (per iteration, when the server-side fallback
   served part of it) and adds it to `spend#YYYY-MM` in DynamoDB.
 - **The month's cap is US$ 50** (`MONTHLY_CAP_USD`, in the worker and the API; the owner raised it from US$ 20 on
-  5 Dec 2026). No new interest starts with less than US$ 2 left, and no call
-  starts unless its worst case (US$ 1.5) fits under the cap. At the cap jobs stop as `capped` and learners keep the
-  generic topic. The count restarts on the 1st (UTC).
+  5 Dec 2026). No call starts unless its worst case (US$ 1.5) fits under the cap. At the cap jobs stop as `capped`
+  and learners keep the generic topic. The count restarts on the 1st (UTC).
+- **New topics have the first US$ 35 of it; the next weeks of the topics learners already have keep the whole cap**
+  (the coordinator's decision of 8 Dec 2026, on tester sec S-2: a stranger rotating guest ids could use the day's 25
+  new-topic slots, about US$ 30 a day, and reach the cap in two days, while a learner's next week waited). No new
+  interest starts once the month has less than US$ 15 left (`NEW_TOPIC_RESERVE_USD`, in the worker and the API): a
+  request queued before that waits as `capped` before its screening, and a topic screened before it waits before its
+  first call; a topic already begun goes on, bounded by its budget and the cap. A week starts while the month has
+  US$ 2 left (`START_MARGIN_USD`). That keeps US$ 13 for weeks once new topics stop: at least six weeks at their US$ 2
+  budget, about thirteen at the US$ 0.85–1.05 of the recorded runs, a month of weeks for three learners' topics. The
+  learner of a held topic sees what the cap says ("Este mes ya escribimos todas las clases nuevas que podíamos…
+  Lo intentamos de nuevo más adelante, sin que hagas nada."): the page asks again by itself every day, also after
+  *Entendido* (every new interest waits alike), and once the month has room the request starts again and its topic
+  goes on where it stopped (`_retryable` in `backend/app.py`, `screen` in the worker).
 - One topic may cost at most US$ 8 (`TOPIC_BUDGET_USD`); one week past session 3, at most US$ 2 with its tries
   together (`UNIT_BUDGET_USD`, "Past session 3").
 - Expected calls and cost per topic (Opus 5.5: US$ 4 in, 20 out, 0.20 cache read per million tokens; a 1-hour cache

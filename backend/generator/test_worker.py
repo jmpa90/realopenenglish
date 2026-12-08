@@ -359,6 +359,36 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(len(self.claude.calls), 1)       # the screen only
         self.assertEqual(self.bucket.files, {})
 
+    def test_past_the_new_topics_share_a_new_topic_waits_and_goes_on_later(self):
+        """New topics stop at the cap minus NEW_TOPIC_RESERVE_USD: the rest of the month is for the weeks of the topics
+        learners already have (the coordinator's decision of 8 Dec 2026). A request queued before the month got there
+        waits without a call; a topic screened before it waits before its first call; reported again once the month has
+        room, it goes on where it stopped. One already begun goes on."""
+        share, spend = worker.MONTHLY_CAP_USD - worker.NEW_TOPIC_RESERVE_USD, "spend#" + worker.month(time.time())
+        self.make(spend=share + 0.5)
+        self.report("huerta")
+        self.assertEqual((self.store.items["req#huerta"]["state"], self.claude.calls), ("capped", []))
+        self.make(SCREEN_OK, SCREEN_OK, answer(), answer("approved", lessons=[], lexicon=[]), spend=share - 0.5)
+        self.report("huerta")
+        self.store.items[spend]["usd"] = share + 0.5
+        self.drain()
+        self.assertEqual(self.job()["state"], "capped")
+        self.assertIn("the new topics' share", self.job()["reason"])
+        self.assertEqual(len(self.claude.calls), 1)       # the screen only
+        self.store.items[spend]["usd"] = 1.0                # a new month: the page reports it again (backend/app.py)
+        self.report("huerta")
+        self.assertEqual((self.job()["state"], self.store.items["req#huerta"]["topic"]), ("running", TOPIC))
+        self.drain()
+        self.assertEqual(self.job()["state"], "ready")
+        self.assertEqual(len(self.claude.calls), 4)       # two screens, one write, one review
+        # a topic that has made its first call goes on past the share, bounded by its budget and the cap
+        self.make(SCREEN_OK, answer(), answer("approved", lessons=[], lexicon=[]), spend=share - 0.5)
+        self.report("huerta")
+        self.job()["cost"] = 0.4
+        self.store.items[spend]["usd"] = share + 0.5
+        self.drain()
+        self.assertEqual(self.job()["state"], "ready")
+
     def test_the_same_interest_from_two_texts_is_written_once(self):
         self.make(SCREEN_OK, SCREEN_OK, answer(), answer("approved", lessons=[], lexicon=[]))
         self.report("huerta")
