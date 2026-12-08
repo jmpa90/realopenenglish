@@ -109,18 +109,22 @@ and never before. The words are gentle and vary by day (`REMINDERS` in `sw.js`: 
 - **No payload.** The push is empty; the worker shows its own text. Nothing about the learner reaches the push
   service, and nothing needs encrypting (RFC 8291 is not used).
 - **What the server stores** (table `PushTable`): the phone's push address, the time chosen, its time zone and UTC
-  offset, the day it was set. Nothing else, no name, no profile. A push service that answers 404/410 (the learner
-  revoked permission or uninstalled) deletes the row. «Dejar de avisarme» deletes it too. The privacy page should
-  say this in one line before the reminder is switched on (owner's text).
+  offset, the day it was set, and how many runs in a row it failed. Nothing else, no name, no profile. A push
+  service that answers 404/410 (the learner revoked permission or uninstalled) deletes the row, and so do three
+  failed runs in a row whatever the answer (a host that does not exist, a refusal, a timeout; tester sec, S-8: those
+  were kept and posted every day). «Dejar de avisarme» deletes it too. The privacy page says this.
 - **Time zones**: the slot is the UTC quarter hour of the learner's time in their IANA zone; after each send the next
   day's slot is computed again, so a change to or from summer time (Chile: April and September) moves it. If the
   Lambda runtime has no time zone data, the offset the phone sent is used, and the page sends it again when the
   phone's offset changes.
-- **Abuse**: only push services of the browsers we serve are accepted (FCM, Mozilla, Apple, Windows), 12 changes per
-  IP an hour; the run is started only by a direct invocation (a request through the function URL always has a
-  `requestContext` and is refused).
-- **Capacity**: one run sends with 8 threads within the API's 15 s timeout: a few hundred phones per quarter hour.
-  Raise the timeout or move the run to its own function before that.
+- **Abuse**: only push services of the browsers we serve are accepted (FCM, Mozilla, Apple, Windows), on port 443
+  only, 12 changes per IP an hour; the run is started only by a direct invocation (a request through the function URL
+  always has a `requestContext` and is refused).
+- **Capacity**: a quarter hour holds 40 subscriptions (`SLOT_MAX`; one more is refused with 429 `full` and the page
+  says it could not set the reminder). A run sends with 8 threads, 4 s at most each (`POST_TIMEOUT`), those that
+  worked last time first, and starts no post after 7 s (`RUN_BUDGET`), so it ends inside the API's 15 s timeout
+  however slow the addresses are; one not tried is tried in the next run. Raise the timeout or move the run to its
+  own function before a quarter hour needs more.
 
 ## What the stack update adds (the coordinator runs it; CI never changes the stack)
 
@@ -168,7 +172,8 @@ Check after the update: `curl -s https://d1r7cqnu0knji5.cloudfront.net/api/push/
   manifest and the size and opacity of every icon.
 - `backend/test_push.py`: ES256 against OpenSSL (OpenSSL makes the key; we derive the same public key and OpenSSL
   verifies our signatures), the VAPID header, the routes through `app.handler` (off until set up, refusals, rate
-  limit), slots with summer time, a scheduled run against a fake push service (sent, gone, kept), and the run never
+  limit), slots with summer time, a scheduled run against a fake push service (sent, gone, kept, dropped after three
+  failures, the working ones first, nothing started past the budget, a full quarter hour), and the run never
   reachable through the URL.
 - Walk section 28 (`tests/live/sections/28-installable-app.js`), all six CI jobs: the card on the second day with a
   class and not before, per device, dismissed for good, none in WhatsApp's browser (nor a Google button), the reminder hidden until the API answers then on

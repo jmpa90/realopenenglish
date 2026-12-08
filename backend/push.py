@@ -12,7 +12,8 @@ Routes (backend/app.py calls handle()):
   POST /api/push/unsubscribe    {"endpoint"}
 
 Storage: its own table (PUSH_TABLE, partition key pk and sort key sk; infra/site.yaml):
-  pk "slot#HHMM" (UTC quarter hour), sk <id>   the subscription: endpoint, at, tz, offset, created
+  pk "slot#HHMM" (UTC quarter hour), sk <id>   the subscription: endpoint, at, tz, offset, created, and "fails", the
+                                               runs in a row its push service did not take it (dropped at FAILS_MAX)
   pk "sub#<id>", sk "-"                         where it is: its slot (to move or delete it)
 <id> is a hash of the endpoint. Off (every route answers {"on": false}) until the table exists and the private
 key is stored in SSM as /realopenenglish/vapid-private-key (docs/pwa.md).
@@ -138,6 +139,10 @@ TZ_RE = re.compile(r"[A-Za-z][A-Za-z0-9_+-]*(/[A-Za-z0-9_+-]+){0,2}")
 LIMIT_PER_IP_HOUR = 12
 TTL = 4 * 3600          # a reminder the phone gets four hours late is no longer a reminder
 WORKERS = 8
+POST_TIMEOUT = 4        # seconds a push service has to answer one post
+RUN_BUDGET = 7          # seconds of a run in which posts may start: the function has 15 (infra/site.yaml, Timeout)
+SLOT_MAX = 40           # subscriptions a quarter hour holds; a full one refuses another (429 "full")
+FAILS_MAX = 3           # runs in a row a subscription may fail, whatever the answer, before it is dropped
 
 
 def endpoint_ok(endpoint):
@@ -220,8 +225,13 @@ class DynamoPushStore:
 
 
 def save(store, endpoint, at, tz, offset, now):
+    """The subscription's slot, or None when that quarter hour already holds SLOT_MAX others (junk an address can
+    store, 12 an hour, could otherwise fill one past what a run can send in time)."""
     sid = sub_id(endpoint)
     slot = slot_for(at, tz, offset, local_today(tz, offset, now))
+    others = [x for x in store.query("slot#" + slot) if x.get("sk") != sid]
+    if len(others) >= SLOT_MAX:
+        return None
     old = store.get("sub#" + sid, "-")
     if old and old.get("slot") != slot:
         store.delete("slot#" + old["slot"], sid)
@@ -268,7 +278,8 @@ def handle(method, path, body, cfg, store, counter, ip_hash, now=None):
         return 400, {"error": "invalid_offset"}
     if not isinstance(tz, str) or (tz and (len(tz) > 64 or not TZ_RE.fullmatch(tz))):
         return 400, {"error": "invalid_tz"}
-    save(store, body["endpoint"], at, tz, offset, now)
+    if save(store, body["endpoint"], at, tz, offset, now) is None:
+        return 429, {"error": "full"}
     return 204, None
 
 
@@ -276,7 +287,7 @@ def handle(method, path, body, cfg, store, counter, ip_hash, now=None):
 def _post(url, headers):
     req = urllib.request.Request(url, data=b"", method="POST", headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=6) as r:
+        with urllib.request.urlopen(req, timeout=POST_TIMEOUT) as r:
             return r.status
     except urllib.error.HTTPError as e:
         return e.code
@@ -284,18 +295,25 @@ def _post(url, headers):
         return 0
 
 
-def run(store, cfg, when, post=None):
+def run(store, cfg, when, post=None, clock=time.monotonic):
     """Sends the reminders of the quarter hour `when` falls in. A subscription the push service no longer knows
-    (404, 410) is deleted; one whose next day falls in another quarter hour (daylight saving) is moved there."""
+    (404, 410) is deleted, and so is one that failed FAILS_MAX runs in a row whatever the answer (an address that
+    never answers, a host that does not exist); one whose next day falls in another quarter hour (daylight saving)
+    is moved there. The ones that worked last time go first, and no post starts past RUN_BUDGET seconds, so a slot of
+    addresses that never answer can neither hold back a learner's reminder nor run past the function's timeout; one
+    not tried for lack of time is tried in the next run, not counted as failed."""
     d = private_key(cfg.vapid_key) if cfg.vapid_key else None
     if not (d and store):
         return {"on": False}
     post = post or _post
     slot = slot_of(when)
-    subs = store.query("slot#" + slot)
+    subs = sorted(store.query("slot#" + slot), key=lambda x: int(x.get("fails", 0)))
     auth = {}   # one token per push service and run
+    deadline = clock() + RUN_BUDGET
 
     def one(item):
+        if clock() > deadline:
+            return None
         key = urllib.parse.urlsplit(item["endpoint"]).netloc
         return post(item["endpoint"], {"Authorization": auth[key], "TTL": str(TTL), "Urgency": "normal",
                                        "Content-Length": "0"})
@@ -306,19 +324,26 @@ def run(store, cfg, when, post=None):
             auth[key] = vapid_auth(item["endpoint"], d, cfg.vapid_subject, now=when.timestamp())
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         codes = list(pool.map(one, subs))
-    out = {"on": True, "slot": slot, "sent": 0, "gone": 0, "failed": 0, "moved": 0}
+    out = {"on": True, "slot": slot, "sent": 0, "gone": 0, "failed": 0, "dropped": 0, "moved": 0, "later": 0}
     for item, code in zip(subs, codes):
-        if code in (404, 410):
+        if code is None:
+            out["later"] += 1
+            continue
+        was = int(item.get("fails", 0))
+        fails = 0 if 200 <= code < 300 else was + 1
+        if code in (404, 410) or fails >= FAILS_MAX:
             store.delete("slot#" + slot, item["sk"])
             store.delete("sub#" + item["sk"], "-")
-            out["gone"] += 1
+            out["gone" if code in (404, 410) else "dropped"] += 1
             continue
-        out["sent" if 200 <= code < 300 else "failed"] += 1
+        out["sent" if not fails else "failed"] += 1
         tomorrow = local_today(item.get("tz"), item.get("offset"), when) + dt.timedelta(days=1)
         nxt = slot_for(item["at"], item.get("tz"), item.get("offset"), tomorrow)
         if nxt != slot:
             store.delete("slot#" + slot, item["sk"])
-            store.put(dict(item, pk="slot#" + nxt))
+            store.put(dict(item, pk="slot#" + nxt, fails=fails))
             store.put({"pk": "sub#" + item["sk"], "sk": "-", "slot": nxt})
             out["moved"] += 1
+        elif fails != was:
+            store.put(dict(item, fails=fails))
     return out
