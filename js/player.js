@@ -294,6 +294,14 @@
   // What to do when nothing is heard comes into sight over the bar (on a short screen it opens under what to do).
   const tipInSight = () => { const n = $('noSound'); if (n) n.scrollIntoView({ block: 'nearest', behavior: App.motionOff() ? 'auto' : 'smooth' }); };
   A.sndOk = () => { U().set.snd = 1; App.save(); rerender(); tell('Listo.'); };
+  /* What the rules below move once the page is drawn keeps the keyboard's focus: js/app/render.js places it before they
+     run, and an element taken out of its place loses it (a keyboard or VoiceOver user on «¿No se oye?» at 213×379 was
+     sent back to the start of the page). put(): where it goes. */
+  const move = (e, put) => {
+    const a = document.activeElement, had = !!a && a !== document.body && e.contains(a);
+    put();
+    if (had && document.activeElement !== a) try { a.focus({ preventScroll: true }); } catch (x) {}
+  };
   A.sndNo = () => { U().set.snd = 1; P.st.mute = true; App.save(); ui.land = '#noSound'; rerender(); tipInSight(); };   // the focus on the tip (tester army, X-5)
   A.sndHelp = () => { P.st.mute = !P.st.mute; rerender(); tipInSight(); };
   /* «¿Se oye bien?» waits at the top, beside the step's name; on a very short screen, where the step's name is for
@@ -306,8 +314,8 @@
     if (!b || !row || (!ask && !help)) return;
     const tiny = !!name && name.getBoundingClientRect().height <= 1;
     const covered = () => [...document.querySelectorAll('#screen .pmain > .speeds .btn, #screen .pmain > .lead')].some(e => e.getBoundingClientRect().bottom > b.getBoundingClientRect().top + 1);
-    if (ask) { if (tiny) b.prepend(ask); if (covered()) row.after(ask); }
-    if (help && (tiny || covered())) row.after(help);
+    if (ask) { if (tiny) move(ask, () => b.prepend(ask)); if (covered()) move(ask, () => row.after(ask)); }
+    if (help && (tiny || covered())) move(help, () => row.after(help));
   };
   // One button a speed, each saying what it plays. "Así se lee" (a Spanish voice reads the blue line) is a
   // pronunciation aid: from week 5 only (course plan, decision 11).
@@ -807,9 +815,9 @@
     const only = fbs.length && fbs.length === b.children.length;
     const card = document.querySelector('#screen .nmain > .nbox');   // «Fíjate», answered: what the tap did under its phrase
     for (const e of fbs) {
-      if (ans && (over(0.4) || covers())) { ans.before(e); $('screen').dataset.fb = 'in'; }
-      else if (over(0.4) && card) card.after(e);
-      else if (over(0.4)) b.before(e);
+      if (ans && (over(0.4) || covers())) { move(e, () => ans.before(e)); $('screen').dataset.fb = 'in'; }
+      else if (over(0.4) && card) move(e, () => card.after(e));
+      else if (over(0.4)) move(e, () => b.before(e));   // «Ver qué captó el micrófono» brings the focus to its box (X-5)
     }
     if (only && !b.children.length) b.remove();   // a bar that only said what the tap did
     // «Timbrar» covers none of the stamp waiting for its date: where the day, what the stamp is and the stamp do not all

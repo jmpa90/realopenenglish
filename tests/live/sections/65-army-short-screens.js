@@ -4,7 +4,8 @@
    answers as it opens (B-11), and after a wrong tap the answers left and what the tap did, nothing under a bar (B-3);
    every order of the words to put in order with no word under the screen's end (B-6), and after two wrong taps the word
    the page marks in sight; what to do over «Ya la dije» (B-11); «Ver mi frase en inglés» over the bar (B-11); a phone on
-   its side (B-12). At A's 390×664 the message of a wrong tap stays in its bar, as before. */
+   its side (B-12). At A's 390×664 the message of a wrong tap stays in its bar, as before. What the page moves after
+   drawing keeps the keyboard's focus («¿No se oye?» at 213×379). */
 'use strict';
 const { assert, BASE, open, SET } = require('../helpers');
 
@@ -94,6 +95,16 @@ module.exports = {
         if (!seen.has('land')) {   // B-12: on its side
           seen.add('land');
           for (const s of [S.landN, S.landMg]) { await at(page, s); await inSight(page, ['#screen .phrase .en', '#screen .speeds .btn', '#sayInvite', '#said'], `${where}, the phone on its side at ${name(s)}`); }
+        }
+        if (!seen.has('keys')) {
+          // «¿No se oye?» by keyboard where the page moves it under the speeds after drawing (213×379): the focus stays on it
+          seen.add('keys');
+          await at(page, S.zpzN);
+          for (const shown of [true, false]) {
+            await page.locator('#screen [data-a=sndHelp]').focus(); await page.keyboard.press('Enter');
+            await page.locator('#noSound').waitFor({ state: shown ? 'visible' : 'detached' });
+            assert.strictEqual(await page.evaluate(() => document.activeElement && document.activeElement.dataset.a), 'sndHelp', `${where}: «¿No se oye?» by keyboard at ${name(S.zpzN)} keeps the focus`);
+          }
         }
         await at(page, S.zwMg); await tap('#said');
       } else if (t === 'tip') {
