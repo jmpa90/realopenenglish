@@ -3,7 +3,7 @@
    screen the way on is on its first screen, inside the screen, above the tabs and above a step's bar, and it is what a
    tap there reaches. The same at the phone's own text size. */
 'use strict';
-const { assert, BASE, clean, has, open, SET, targets } = require('../helpers');
+const { assert, BASE, clean, has, landed, open, SET, targets } = require('../helpers');
 const { fakeSynth } = require('./24-audio-and-forward');
 
 const WHATSAPP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/24.20.79';
@@ -103,7 +103,7 @@ module.exports = {
     await page.context().addInitScript(fakeSynth, 'long');
     await page.context().addInitScript(() => { const s = window.speechSynthesis, sp = s.speak.bind(s); window.__said = []; s.speak = u => { window.__said.push(u.text); return sp(u); }; });   // what is said
     await page.goto(BASE + '/');
-    await page.locator('#view .hero [data-a=guest]').waitFor();
+    await landed(page);
     let where = 'the landing at 200 %';
     await clean(page, where); await targets(page, where);
     await onFirstScreen(page, '#view [data-a=guest]', where);

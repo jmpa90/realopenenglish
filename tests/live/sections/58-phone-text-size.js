@@ -6,7 +6,7 @@
    profile from before kept its Grande or Muy grande as a pick. These engines do not know the keyword: open's phonePx
    stands in for the phone, and without it the probe keeps its 1px and nothing changes. */
 'use strict';
-const { assert, BASE, open, SET, stored, targets } = require('../helpers');
+const { assert, BASE, landed, open, SET, stored, targets } = require('../helpers');
 
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
 const SE = { width: 375, height: 667 };
@@ -49,7 +49,7 @@ module.exports = {
     await T.page.context().close();
     let page = T.page = await open(T.browser, Object.assign({ userAgent: IPHONE }, SE));
     await page.goto(BASE + '/');
-    await page.locator('#view .hero [data-a=guest]').waitFor();
+    await landed(page);
     assert.strictEqual(await page.locator('#textProbe').evaluate(e => getComputedStyle(e).fontSize), '1px', 'this engine does not know font: -apple-system-body');
     assert.deepStrictEqual(await size(page), ['big0', '16px'], 'the landing at the size it always had');
     await seedAs(page, { big: 0 });
@@ -60,7 +60,7 @@ module.exports = {
     await page.context().close();
     page = T.page = await open(T.browser, Object.assign({ userAgent: IPHONE, phonePx: 23 }, SE));
     await page.goto(BASE + '/');
-    await page.locator('#view .hero [data-a=guest]').waitFor();
+    await landed(page);
     assert.deepStrictEqual(await size(page), ['big2', '22px'], 'the landing at «Muy grande»');
     await seedAs(page, { big: 0 });   // a profile that never picked a size
     assert.strictEqual(await big(page), 'big2', 'home at «Muy grande»');
