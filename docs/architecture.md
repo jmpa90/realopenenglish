@@ -5,7 +5,7 @@ except `js/logic.js` and `js/player.js` (under 800; see the end).
 
 ## The page (no build step)
 
-`index.html` loads, in this order: `js/logic.js` (everything without the DOM, `window.YE`, also `require`d by
+`index.html` carries the landing as plain HTML for its first paint, and `js/shell.js` in its head says who must not see it (`docs/landing-first-paint.md`; the landing is changed in `js/app/landing.js`, then `node tests/shell.test.js --write`). It then loads, deferred and in this order: `js/logic.js` (everything without the DOM, `window.YE`, also `require`d by
 Node in `tests/logic.test.js`), `js/review.js` (the review of the learner's own phrases over twelve weeks and the
 size of the profile, `window.YER`, `tests/review.test.js`), `js/own.js` (where a learner's own words go: it adds its
 functions to `window.YE`, and Node `require`s it in place of `js/logic.js`), `js/audiokey.js` (the name of a phrase's

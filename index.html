@@ -21,6 +21,7 @@
 <link rel="alternate" hreflang="es-CL" href="https://d1r7cqnu0knji5.cloudfront.net/">
 <link rel="alternate" hreflang="x-default" href="https://d1r7cqnu0knji5.cloudfront.net/">
 <script src="js/noindex.js"></script>
+<script src="js/shell.js"></script>
 <meta property="og:site_name" content="Ya Entendí">
 <meta property="og:locale" content="es_CL">
 <meta property="og:type" content="website">
@@ -41,14 +42,19 @@
      pictures are self-hosted (assets/THIRD-PARTY.md lists sources and licences). Colours are Radix steps. */
   @font-face { font-family: "Bricolage Grotesque"; src: url("assets/fonts/bricolage-grotesque-wght.woff2") format("woff2"); font-weight: 600 800; font-style: normal; font-display: swap; }
   @font-face { font-family: "Lexend"; src: url("assets/fonts/lexend-wght.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+  /* Fallback faces with the two fonts' metrics (docs/landing-first-paint.md): the system's Arial, scaled to the width and
+     the line of each font, so that the swap moves no line (the technique of next/font and fontaine; web.dev/articles/css-size-adjust).
+     Numbers from the font files, weighted by the landing's own words (tests/shell.test.js checks they are declared). */
+  @font-face { font-family: "Lexend fallback"; src: local("Arial"), local("ArialMT"); size-adjust: 108.33%; ascent-override: 92.31%; descent-override: 23.08%; line-gap-override: 0%; }
+  @font-face { font-family: "Bricolage Grotesque fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial"); size-adjust: 99.83%; ascent-override: 93.16%; descent-override: 27.05%; line-gap-override: 0%; }
   :root {
     --page: #fffcf8; --sheet: #fff; --ink: #1f2d5c; --ink-2: #555a63;
     --primary: #3e63dd; --primary-2: #2f4cb3; --soft: #eef3ff; --soft-2: #d2deff;
     --sun: #ffc53d; --sun-2: #e2a336; --sun-soft: #fff3c4; --sun-line: #ecd9a0;
     --green: #18794e; --tint-green: #e9f6e9; --green-line: #94ce9a; --rose: #ffe9e2; --sky: #e1f6fd;
     --coral: #c2290c; --rule: #e6e0d8; --edge: #80838d; --focus: #1f2d5c; --blue: #3a5bc7; --blue-soft: var(--soft);
-    --font-read: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-ui: "Lexend", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-read: "Bricolage Grotesque", "Bricolage Grotesque fallback", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-ui: "Lexend", "Lexend fallback", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --t-min: 1rem; --t-body: 1.125rem; --t-lead: 1.25rem; --t-h3: 1.3125rem; --t-h2: 1.5rem; --t-h1: 2rem; --t-en: 2.25rem;
     --r-btn: 1.1rem; --r-card: 1.6rem; --tap: 3rem; --gutter: min(1.25rem, 5vw); --line: 2px; --bar: 4.75rem;
     /* the names the page's markup and the intro animation already use */
@@ -186,6 +192,16 @@
   textarea.field { min-height: 7.5rem; resize: vertical; line-height: 1.5; font-size: var(--t-body); font-weight: 400; }
 
   /* ---------- landing ---------- */
+  /* index.html's first paint is the landing (js/shell.js): «Cargando…» only for whoever the app greets otherwise, and no
+     «Continuar con Google» where the app never offers it. Both rules end once the app draws its first screen. */
+  #bootMsg { display: none; }
+  html[data-boot~=app] #view:has(> #bootMsg) > #bootMsg { display: block; }
+  html[data-boot~=app] #view:has(> #bootMsg) > :not(#bootMsg) { display: none; }
+  html[data-boot~=nog] #view:has(> #bootMsg) p:has(> [data-a=login]), html[data-boot~=nog] #view:has(> #bootMsg) p:has(> [data-a=login]) + p { display: none; }
+  .explore { margin-top: 2rem; }
+  .explore h2 { font-size: var(--t-h2); margin-bottom: .8rem; }
+  .explore ul { list-style: none; margin: 0; padding: 0; }
+  .explore p { margin-top: 1rem; }
   .hero h1 { font-size: min(clamp(2.25rem, 1.5rem + 3.8vw, 3.75rem), max(11vw, 1.125rem)); line-height: 1.05; margin: .6rem 0; }
   .hero h1 em { font-style: normal; background: var(--sun); border-radius: .3em; padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .hero .badge { background: var(--sun-soft); color: var(--ink); }
@@ -1281,50 +1297,72 @@
     <div class="logo" role="img" aria-label="Ya Entendí"><span aria-hidden="true">Ya</span> <i aria-hidden="true">entendí</i></div>
     <div id="topRight"></div>
   </header>
-  <main id="view"><p class="soft" id="bootMsg">Cargando…</p></main>
+  <main id="view" data-v="landing"><p class="soft" id="bootMsg">Cargando…</p>
+<!-- first paint: js/app/landing.js, views.landing (node tests/shell.test.js --write) -->
+    <section class="hero">
+      <span class="badge">Gratis · sin anuncios · hablas desde el primer día</span>
+      <h1>Clases de inglés que tratan <em>de ti</em>.</h1>
+      <p class="lead">Nos cuentas qué te gusta y tus clases se arman con eso: frases cortas y verdaderas sobre ti.</p>
+      <div class="cta"><span class="peek" aria-hidden="true"><img src="assets/people/rosa.svg" alt="" width="88" height="106"></span><button class="btn btn-primary full" data-a="guest">Empezar ahora, sin cuenta</button></div>
+      <p class="small soft">Es gratis. No pide tarjeta. Tu avance queda guardado en este teléfono o computador.</p>
+      <p><button class="btn btn-ghost full" data-a="login">Continuar con Google</button></p><p class="small soft">Con una cuenta, tu avance te sigue en cualquier teléfono o computador.</p>
+      <p class="small soft" style="margin-top:1.2rem"><b>Así funciona</b>, en medio minuto:</p>
+      <div class="intro-slot" id="introSlot"></div>
+    </section>
+    <div class="card stack">
+      <div class="feat"><div class="ico" aria-hidden="true"><img src="assets/emoji/bullseye.svg" alt="" width="40" height="40"></div><div><b>Se trata de ti</b><div class="soft">Cada frase habla de ti: tu equipo, tu trabajo, tu gente.</div></div></div>
+      <div class="feat"><div class="ico" aria-hidden="true"><img src="assets/emoji/speaking-head.svg" alt="" width="40" height="40"></div><div><b>Hablas en cada clase</b><div class="soft">Escuchas cada frase lento y normal, y la repites en voz alta. Nadie te pone nota.</div></div></div>
+      <div class="feat"><div class="ico" aria-hidden="true"><img src="assets/emoji/headphone.svg" alt="" width="40" height="40"></div><div><b>Si quieres, conversas de verdad</b><div class="soft">Al terminar puedes conversar unos diez minutos por voz con un profesor automático que te pregunta por lo tuyo y usa tus frases, en una aplicación de otra empresa (ChatGPT). Es opcional: aquí te explicamos cómo.</div></div></div>
+    </div>
+    <section class="explore" aria-labelledby="exploreH">
+      <h2 id="exploreH">Temas para empezar</h2>
+      <ul class="chips"><li><a class="chip" href="/temas/futbol/">Fútbol</a></li><li><a class="chip" href="/temas/formula-1/">Fórmula 1</a></li><li><a class="chip" href="/temas/cocina/">Cocina</a></li><li><a class="chip" href="/temas/musica-y-baile/">Música y baile</a></li><li><a class="chip" href="/temas/series-y-peliculas/">Series y películas</a></li><li><a class="chip" href="/temas/viajes/">Viajes</a></li><li><a class="chip" href="/temas/gatos-y-mascotas/">Mascotas</a></li><li><a class="chip" href="/temas/familia/">Tu familia</a></li><li><a class="chip" href="/temas/">Ver todos los temas</a></li></ul>
+      <p class="soft"><a href="/blog/">El blog</a>: consejos cortos para aprender inglés de adulto.</p>
+    </section>
+    <p><button class="btn btn-primary full" data-a="guest">Empezar ahora, sin cuenta</button></p><!-- /first paint --></main>
+  <noscript><style>#view .cta, #view .cta + p, #view p:has(> [data-a]), #view p:has(> [data-a=login]) + p, #view p:has(+ .intro-slot), #view .intro-slot { display: none !important; }</style><p class="card">Las clases necesitan JavaScript: actívalo en tu navegador para empezar. Mientras tanto puedes leer los <a href="/temas/">temas</a> y el <a href="/blog/">blog</a>.</p></noscript>
   <footer class="small soft site-foot"><a href="/temas/">Temas</a> · <a href="/blog/">Blog</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/terminos.html">Términos de uso</a></footer>
 </div>
 <nav class="nav hidden" id="nav"></nav>
-<noscript><style>#bootMsg { display: none; }</style><p style="padding:1rem">Esta página necesita JavaScript para funcionar. Actívalo en tu navegador y vuelve a abrirla.</p></noscript>
-<script src="js/logic.js"></script>
-<script src="js/review.js"></script>
-<script src="js/chat.js"></script>
-<script src="js/bitacora.js"></script>
-<script src="js/own.js"></script>
-<script src="js/audiokey.js"></script>
-<script src="js/pwa-logic.js"></script>
-<script src="js/metrics.js"></script>
+<script src="js/logic.js" defer></script>
+<script src="js/review.js" defer></script>
+<script src="js/chat.js" defer></script>
+<script src="js/bitacora.js" defer></script>
+<script src="js/own.js" defer></script>
+<script src="js/audiokey.js" defer></script>
+<script src="js/pwa-logic.js" defer></script>
+<script src="js/metrics.js" defer></script>
 <!-- The screens: js/app/, in this order (docs/architecture.md); boot.js last. -->
-<script src="js/app/state.js"></script>
-<script src="js/app/storage.js"></script>
-<script src="js/app/content.js"></script>
-<script src="js/app/speech.js"></script>
-<script src="js/app/audio.js"></script>
-<script src="js/app/render.js"></script>
-<script src="js/app/landing.js"></script>
-<script src="js/app/setup.js"></script>
-<script src="js/app/classes.js"></script>
-<script src="js/app/animal.js"></script>
-<script src="js/app/handoff.js"></script>
-<script src="js/app/gate.js"></script>
-<script src="js/app/milestones.js"></script>
-<script src="js/app/stamps.js"></script>
-<script src="js/app/bitacora.js"></script>
-<script src="js/app/album.js"></script>
-<script src="js/app/share.js"></script>
-<script src="js/app/home.js"></script>
-<script src="js/app/progress.js"></script>
-<script src="js/app/profile.js"></script>
-<script src="js/app/generated.js"></script>
-<script src="js/app/mail.js"></script>
-<script src="js/app/sample.js"></script>
-<script src="js/app/notice.js"></script>
-<script src="js/app/hear.js"></script>
-<script src="js/app/chat.js"></script>
-<script src="js/app/pwa.js"></script>
-<script src="js/app/sounds.js"></script>
-<script src="js/app/boot.js"></script>
-<script src="js/player.js"></script>
-<script src="js/player-end.js"></script>
+<script src="js/app/state.js" defer></script>
+<script src="js/app/storage.js" defer></script>
+<script src="js/app/content.js" defer></script>
+<script src="js/app/speech.js" defer></script>
+<script src="js/app/audio.js" defer></script>
+<script src="js/app/render.js" defer></script>
+<script src="js/app/landing.js" defer></script>
+<script src="js/app/setup.js" defer></script>
+<script src="js/app/classes.js" defer></script>
+<script src="js/app/animal.js" defer></script>
+<script src="js/app/handoff.js" defer></script>
+<script src="js/app/gate.js" defer></script>
+<script src="js/app/milestones.js" defer></script>
+<script src="js/app/stamps.js" defer></script>
+<script src="js/app/bitacora.js" defer></script>
+<script src="js/app/album.js" defer></script>
+<script src="js/app/share.js" defer></script>
+<script src="js/app/home.js" defer></script>
+<script src="js/app/progress.js" defer></script>
+<script src="js/app/profile.js" defer></script>
+<script src="js/app/generated.js" defer></script>
+<script src="js/app/mail.js" defer></script>
+<script src="js/app/sample.js" defer></script>
+<script src="js/app/notice.js" defer></script>
+<script src="js/app/hear.js" defer></script>
+<script src="js/app/chat.js" defer></script>
+<script src="js/app/pwa.js" defer></script>
+<script src="js/app/sounds.js" defer></script>
+<script src="js/app/boot.js" defer></script>
+<script src="js/player.js" defer></script>
+<script src="js/player-end.js" defer></script>
 </body>
 </html>

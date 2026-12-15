@@ -76,6 +76,7 @@ jobs:
           node tests/metrics.test.js
           node tests/bitacora.test.js
           node tests/chat.test.js
+          node tests/shell.test.js
 
   # The browser walk (tests/live_check.js) against the local server, in Playwright's own Chromium, WebKit and
   # Firefox: the phones and the tablet in the engine they have, and a desktop window in all three. Linux WebKit is
@@ -262,6 +263,8 @@ jobs:
           check /js/app/handoff.js 'handoffCard' || fail=1
           check /js/player.js 'listenAns' || fail=1
           check /js/app/landing.js 'introSlot' || fail=1
+          check /js/shell.js 'data-boot' || fail=1
+          check / 'first paint' || fail=1
           check /intro/intro.js 'YaEntendiIntro' || fail=1
           check /intro/intro.css 'yei-pic' || fail=1
           check /auth/providers 'providers' || fail=1

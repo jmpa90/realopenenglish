@@ -115,10 +115,12 @@ async function boot() {
   }
   ui.loginError = new URLSearchParams(location.search).get('login') === 'error';
   if (location.search && !SAMPLE_WEEK) history.replaceState(null, '', location.pathname);
+  // Asked with the lessons, not after them: the landing waits for it (below), so «Continuar con Google» is drawn once.
+  const providers = api('/auth/providers').then(r => r.json()).then(j => { ui.google = (j.providers || []).includes('google'); }).catch(() => {});
   try { await loadContent(); } catch (e) { return go('error'); }
   if (SAMPLE_WEEK) { GUEST = true; return startSample(); }
   const local = readLocal(GKEY), hasLocal = !!L.migrate(local).profile;
-  api('/auth/providers').then(r => r.json()).then(j => { ui.google = (j.providers || []).includes('google'); if (ui.view === 'landing' || ui.view === 'yo') render(true); }).catch(() => {});
+  providers.then(() => { if (ui.view === 'landing' || ui.view === 'yo') render(true); });
   if (document.cookie.includes('roe_logged_in=1')) {
     let me = null, down = false;
     try { const r = await api('/api/me'); if (r.ok) me = await r.json(); else down = r.status >= 500; } catch (e) { down = true; }
@@ -131,6 +133,24 @@ async function boot() {
   const setup = readLocal(SKEY);
   if (setup && typeof setup.name === 'string' && setup.name.trim()) { GUEST = true; return startOnboarding(null, setup); }   // a first run left half-way
   if (preTopic()) return A.guest();   // from a topic page's start button: straight into the first run, that topic chosen
+  // The landing is already on the screen as index.html's first paint (js/shell.js): its button may have been tapped
+  // (A.guest, A.login), and it is drawn over in place, where the learner may have scrolled or put the focus.
+  await Promise.race([providers, new Promise(ok => setTimeout(ok, 2000))]);
+  if (ui.view !== 'boot') return;   // its button, tapped once the lessons were in: the first run has begun
+  if (ui.loginSoon && ui.google) { location.href = '/auth/google/start'; return; }
+  if (ui.startSoon || ui.loginSoon) return A.guest();
+  if ($('bootMsg') && ui.view === 'boot') {
+    ui.view = 'landing';
+    // The first paint is this very landing (tests/shell.test.js), drawn with «Continuar con Google»: its nodes are kept,
+    // so nothing is painted again (the largest paint stays the first one); where Google is not offered, its button and
+    // line go (js/shell.js already hid them in the browsers that never offer it). Otherwise it is drawn over, in place.
+    if (!ui.loginError && !/\bapp\b/.test(document.documentElement.getAttribute('data-boot') || '')) {
+      const g = $('view').querySelector('[data-a=login]'), p = g && g.parentElement;
+      if (p && (!ui.google || NO_GOOGLE)) { if (p.nextElementSibling) p.nextElementSibling.remove(); p.remove(); }
+      ui.adopt = views.landing();
+    }
+    return render(true);
+  }
   go('landing');
 }
 
