@@ -361,4 +361,12 @@ const pageChecks = current => ({
   check: async where => { const page = current(); const t = await clean(page, where); await targets(page, where); await snap(page, where.replace(/[^a-z0-9]+/gi, '-')); return t; }
 });
 
-module.exports = { a11y, a11yFound, a11ySeen, assert, BASE, btn, clean, DEVICE, DOOR_ID, ENGINE, engine, errors, firstRun, forwardInView, G_ID, has, hasNot, ITEMS, lived, more, note, ONLY, open, pictures, play, seed, SET, SHOTS, snap, startClass, stored, stubs, tab, targets, toTutor, view, pageChecks, WALK_DAY, WALK_HOUR, walkClock };
+/* The landing on the screen and the app's own: since the landing is index.html's first paint (docs/landing-first-paint.md),
+   its button is there before any script has run, so a check of what the app sets (the text size's class, the view)
+   waits for the app to have adopted it, not for the button. */
+async function landed(page) {
+  await page.locator('#view .hero [data-a=guest]').waitFor();
+  await page.waitForFunction(() => window.YEApp && YEApp.ui.view === 'landing' && !document.getElementById('bootMsg'), null, { timeout: 15000 });
+}
+
+module.exports = { a11y, a11yFound, a11ySeen, assert, BASE, btn, clean, DEVICE, DOOR_ID, ENGINE, engine, errors, firstRun, forwardInView, G_ID, has, hasNot, ITEMS, landed, lived, more, note, ONLY, open, pictures, play, seed, SET, SHOTS, snap, startClass, stored, stubs, tab, targets, toTutor, view, pageChecks, WALK_DAY, WALK_HOUR, walkClock };

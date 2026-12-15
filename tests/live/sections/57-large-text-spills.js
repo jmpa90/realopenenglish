@@ -7,7 +7,7 @@
    check mark and «semana» of «Mi semana» did), no page wider than the phone and no target under 44 px. One step of
    each type of a class is measured (class 1, then what class 2 adds). */
 'use strict';
-const { assert, BASE, open } = require('../helpers');
+const { assert, BASE, landed, open } = require('../helpers');
 
 const WHATSAPP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/24.20.79';
 const SIZES = [['an SE', 375, 667], ['Display Zoom', 320, 568], ['Display Zoom in the bars', 320, 449], ['page zoom 150 %', 250, 445]];
@@ -98,7 +98,7 @@ module.exports = {
     const page = T.page = await open(T.browser, { userAgent: WHATSAPP, phonePx: 23, width: SIZES[0][1], height: SIZES[0][2] });
     // The landing and the first run.
     await page.goto(BASE + '/');
-    await page.locator('#view .hero [data-a=guest]').waitFor();
+    await landed(page);
     await check(page, 'the landing');
     await page.locator('#view [data-a=guest]').first().click();
     await page.locator('#obName').waitFor();

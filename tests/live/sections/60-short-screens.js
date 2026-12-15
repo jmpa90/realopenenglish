@@ -12,7 +12,7 @@
    (375×548) and at 250×445, each step drawn afresh at each size; the quiz's last answer on the first screen; and in
    «Recuerda», once «Ver y escuchar» is tapped, the English in sight over the bar, the page still when it already was. */
 'use strict';
-const { assert, BASE, open, SET } = require('../helpers');
+const { assert, BASE, landed, open, SET } = require('../helpers');
 
 const WHATSAPP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/24.20.79';
 const B_ABOUT = 'guerra, conspiraciones, el ruso que escribe ciencia ficción';
@@ -153,7 +153,7 @@ module.exports = {
       await T.page.context().close();
       const page = T.page = await open(T.browser, Object.assign({ userAgent: WHATSAPP }, BARS, mg ? { phonePx: 23 } : {}));
       await page.goto(BASE + '/');
-      await page.locator('#view .hero [data-a=guest]').waitFor();
+      await landed(page);
       assert.strictEqual(await page.evaluate(() => document.documentElement.className), mg ? 'big2' : 'big0', 'the text size');
       await page.locator('#view [data-a=guest]').first().click();
       await page.fill('#obName', 'Raúl'); await page.locator('#obNext').click();
