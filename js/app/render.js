@@ -22,7 +22,10 @@ function render(keepScroll) {
   const nextOn = !!v0.querySelector('#next:not([disabled]), #cnext');
   ui.drawnOn = today();   // a screen drawn on another day is drawn again when the page shows again (storage.js, dayCheck)
   $('view').dataset.v = ui.view;   // the screen's name, for its layout
-  $('view').innerHTML = (views[ui.view] || (() => ''))();
+  // ui.adopt: the very markup already on the screen (index.html's first paint, js/app/boot.js) is kept, not drawn again.
+  const html = (views[ui.view] || (() => ''))();
+  if (ui.adopt && ui.adopt === html && $('bootMsg')) $('bootMsg').remove(); else $('view').innerHTML = html;
+  ui.adopt = '';
   // A postcard waiting to be pinned, and then its «Continuar», are the end of a class (docs/ux-bitacora.md): its way on
   // is in the bar, as in a class (tester round 4, p7).
   const tabs = user && NAV.some(n => n[0] === ui.view) && !$('view').querySelector('#pin, #doneNext');
